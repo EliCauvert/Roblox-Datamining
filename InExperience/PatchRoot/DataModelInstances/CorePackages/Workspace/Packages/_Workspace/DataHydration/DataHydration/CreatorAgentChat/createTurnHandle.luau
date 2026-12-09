@@ -4,12 +4,12 @@ local AcpProtocolModule = require(script.Parent.Acp.AcpProtocol)
 local TurnStateModule = require(script.Parent.turnState)
 local _ = require(script.Parent.types)
 local DecodeFundingErrorModule = require(script.Parent.decodeFundingError)
-local FFlagBuildExperienceModelPickerData = require(Parent.SharedFlags).FFlagBuildExperienceModelPickerData
+local FFlagDataHydrationAccountReset = require(Parent.SharedFlags).FFlagDataHydrationAccountReset
 local FFlagBuildExperiencePromptFailureTelemetry = require(Parent.SharedFlags).FFlagBuildExperiencePromptFailureTelemetry
 local FFlagBuildExperienceLibrary = require(Parent.SharedFlags).FFlagBuildExperienceLibrary
 
 return function(p1, RequestId, Cancel, p2, List)
-	-- upvalues: CreateSignalFunction (copy), TurnStateModule (copy), FFlagBuildExperienceModelPickerData (copy), DecodeFundingErrorModule (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), AcpProtocolModule (copy), FFlagBuildExperienceLibrary (copy)
+	-- upvalues: CreateSignalFunction (copy), TurnStateModule (copy), FFlagDataHydrationAccountReset (copy), DecodeFundingErrorModule (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), AcpProtocolModule (copy), FFlagBuildExperienceLibrary (copy)
 	local Signal, Signal2 = CreateSignalFunction(p2 or TurnStateModule.createEmptyTurnState(p1, RequestId))
 	local ExtractTurnIdResult = nil
 	local t = {}
@@ -136,16 +136,16 @@ return function(p1, RequestId, Cancel, p2, List)
 	end
 	
 	local _ = function(p3)
-		-- upvalues: FFlagBuildExperienceModelPickerData (upval), DecodeFundingErrorModule (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), Signal2 (copy)
+		-- upvalues: FFlagDataHydrationAccountReset (upval), DecodeFundingErrorModule (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), Signal2 (copy)
 		if p3.error then
 			local Error = p3.error
 			
 			local function v44(p4)
-				-- upvalues: Error (copy), FFlagBuildExperienceModelPickerData (upval), DecodeFundingErrorModule (upval), FFlagBuildExperiencePromptFailureTelemetry (upval)
+				-- upvalues: Error (copy), FFlagDataHydrationAccountReset (upval), DecodeFundingErrorModule (upval), FFlagBuildExperiencePromptFailureTelemetry (upval)
 				p4.error = tostring(Error.message or "JSON-RPC error")
 				p4.errorCode = tonumber(Error.code)
 				
-				if FFlagBuildExperienceModelPickerData then
+				if FFlagDataHydrationAccountReset then
 					p4.fundingReason, p4.fundingDetails = DecodeFundingErrorModule(Error)
 				end
 				if FFlagBuildExperiencePromptFailureTelemetry then
@@ -216,7 +216,7 @@ return function(p1, RequestId, Cancel, p2, List)
 	end
 	
 	local function dispatchFrame(p3, p4, Enabled): boolean
-		-- upvalues: Signal (copy), AcpProtocolModule (upval), FFlagBuildExperienceModelPickerData (upval), v3 (ref), t2 (copy), v1 (ref), v2 (ref), Total (ref), ExtractTurnIdResult (ref), TurnStateModule (upval), Signal2 (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), fireUpdateHandlers (copy), fireHandlers (copy), DecodeFundingErrorModule (upval)
+		-- upvalues: Signal (copy), AcpProtocolModule (upval), FFlagDataHydrationAccountReset (upval), v3 (ref), t2 (copy), v1 (ref), v2 (ref), Total (ref), ExtractTurnIdResult (ref), TurnStateModule (upval), Signal2 (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), fireUpdateHandlers (copy), fireHandlers (copy), DecodeFundingErrorModule (upval)
 		if Signal(false).isDone then
 			return false
 		end
@@ -236,7 +236,7 @@ return function(p1, RequestId, Cancel, p2, List)
 						local SequenceNumber = if p4 == nil then nil else p4.sequenceNumber
 						SequenceId1 = if typeof(SequenceNumber) == "number" then SequenceNumber else nil
 					end
-					if FFlagBuildExperienceModelPickerData and SequenceId1 ~= nil and v3 ~= nil and SequenceId1 <= v3 then
+					if FFlagDataHydrationAccountReset and SequenceId1 ~= nil and v3 ~= nil and SequenceId1 <= v3 then
 						return false
 					end
 					local Flag = true
@@ -262,7 +262,7 @@ return function(p1, RequestId, Cancel, p2, List)
 							Flag = true
 						end
 					end
-					if FFlagBuildExperienceModelPickerData and not Flag then
+					if FFlagDataHydrationAccountReset and not Flag then
 						return false
 					end
 					if ExtractTurnIdResult == nil then
@@ -315,11 +315,11 @@ return function(p1, RequestId, Cancel, p2, List)
 				local Error = Response.error
 				
 				local function v60(p5)
-					-- upvalues: Error (copy), FFlagBuildExperienceModelPickerData (upval), DecodeFundingErrorModule (upval), FFlagBuildExperiencePromptFailureTelemetry (upval)
+					-- upvalues: Error (copy), FFlagDataHydrationAccountReset (upval), DecodeFundingErrorModule (upval), FFlagBuildExperiencePromptFailureTelemetry (upval)
 					p5.error = tostring(Error.message or "JSON-RPC error")
 					p5.errorCode = tonumber(Error.code)
 					
-					if FFlagBuildExperienceModelPickerData then
+					if FFlagDataHydrationAccountReset then
 						p5.fundingReason, p5.fundingDetails = DecodeFundingErrorModule(Error)
 					end
 					if FFlagBuildExperiencePromptFailureTelemetry then
@@ -347,13 +347,13 @@ return function(p1, RequestId, Cancel, p2, List)
 	end
 	
 	local function fail(p3, ErrorCode, RequestFailure, FundingReason, FundingDetails)
-		-- upvalues: FFlagBuildExperienceModelPickerData (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), Signal2 (copy)
+		-- upvalues: FFlagDataHydrationAccountReset (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), Signal2 (copy)
 		local function v61(p4)
-			-- upvalues: p3 (copy), ErrorCode (copy), FFlagBuildExperienceModelPickerData (upval), FundingReason (copy), FundingDetails (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), RequestFailure (copy)
+			-- upvalues: p3 (copy), ErrorCode (copy), FFlagDataHydrationAccountReset (upval), FundingReason (copy), FundingDetails (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), RequestFailure (copy)
 			p4.error = p3
 			p4.errorCode = ErrorCode
 			
-			if FFlagBuildExperienceModelPickerData then
+			if FFlagDataHydrationAccountReset then
 				p4.fundingReason = FundingReason
 				p4.fundingDetails = FundingDetails
 			end
@@ -449,7 +449,7 @@ return function(p1, RequestId, Cancel, p2, List)
 				Total -= 1
 			end
 		end,
-		setHistoryBoundary = if FFlagBuildExperienceModelPickerData then function(p3)
+		setHistoryBoundary = if FFlagDataHydrationAccountReset then function(p3)
 			-- upvalues: v3 (ref)
 			if v3 == nil then
 				v3 = p3

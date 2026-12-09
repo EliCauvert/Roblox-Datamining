@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("CapturesInExpAttachScene3DSnapshot", false)
+﻿return game:DefineFastFlag("CapturesInExpAttachScene3DSnapshot", false) and (game:GetEngineFeature("CaptureServiceScene3DSnapshot") and game:GetEngineFeature("CaptureServiceScreenshotSaveId"))

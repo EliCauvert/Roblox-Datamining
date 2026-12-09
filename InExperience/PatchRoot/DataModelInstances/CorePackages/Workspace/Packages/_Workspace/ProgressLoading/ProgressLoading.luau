@@ -21,6 +21,7 @@ return {
 	end),
 	GetDeferredAssetStore = require(script.Stores.GetDeferredAssetStore),
 	PregameOverride = require(script.Stores.PregameOverride),
+	PregameSwitchBlockers = require(script.Stores.PregameSwitchBlockers),
 	TiltLoadingScreen = CreateLazyComponentFunction(function()
 		return require(script.TiltLoadingScreen)
 	end),

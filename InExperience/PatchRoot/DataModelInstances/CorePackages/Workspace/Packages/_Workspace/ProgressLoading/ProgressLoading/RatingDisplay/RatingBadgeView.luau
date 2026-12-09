@@ -31,11 +31,25 @@ return ReactModule.memo(function(Frame: Frame)
 	end, { HasIcon, OnPresentedFunction })
 	local IsCard = Frame.variant == "Card"
 	local IsHidden = Frame.hidden == true
-	local None = if IsHidden then UseTokensResult.Color.None else nil
+	local Fade = Frame.fade
+	
+	local function _(p1)
+		-- upvalues: IsHidden (copy), UseTokensResult (copy), Fade (copy)
+		return if IsHidden then UseTokensResult.Color.None elseif Fade then Fade:map(function(p2)
+			-- upvalues: p1 (copy)
+			local Transparency = if p1 and p1.Transparency then p1.Transparency else 0
+			
+			return {
+				Color3 = if p1 then p1.Color3 else nil,
+				Transparency = Transparency + (1 - Transparency) * p2
+			}
+		end) else nil
+	end
+	
 	local Size850 = if Frame.compact then UseTokensResult.Size.Size_850 else UseTokensResult.Size.Size_1600
 	local _Vector2 = Vector2.new(UseTokensResult.Size.Size_1000 * 7, 1e999)
-	
-	return ReactModule.createElement(View, {
+	local CreateElementFunction2 = ReactModule.createElement
+	local config = {
 		testId = "rating-badge",
 		tag = {
 			["row align-y-center gap-medium auto-xy"] = true,
@@ -44,39 +58,113 @@ return ReactModule.memo(function(Frame: Frame)
 		},
 		LayoutOrder = Frame.LayoutOrder,
 		AnchorPoint = Frame.AnchorPoint,
-		Position = Frame.Position,
-		ref = Frame.rootRef
-	}, {
-		Icon = if Icon then ReactModule.createElement(Image, {
+		Position = Frame.Position
+	}
+	local None = nil
+	
+	if IsCard and not IsHidden then
+		local Surface0 = UseTokensResult.Color.Surface.Surface_0
+		None = if IsHidden then UseTokensResult.Color.None elseif Fade then Fade:map(function(p1)
+			-- upvalues: Surface0 (copy)
+			local Transparency = if Surface0 and Surface0.Transparency then Surface0.Transparency else 0
+			
+			return {
+				Color3 = if Surface0 then Surface0.Color3 else nil,
+				Transparency = Transparency + (1 - Transparency) * p1
+			}
+		end) else nil
+	else
+		None = nil
+	end
+	config.backgroundStyle = None
+	config.ref = Frame.rootRef
+	local t = {}
+	local Icon1 = nil
+	
+	if Icon then
+		local CreateElementFunction = ReactModule.createElement
+		local config1 = {
 			LayoutOrder = 1,
 			testId = "rating-badge-icon",
 			Image = Icon.image,
 			ScaleType = Enum.ScaleType.Fit,
-			Size = UDim2.fromOffset(Size850 * Icon.aspectRatio, Size850),
-			imageStyle = None,
-			onLoaded = UseResult
-		}) else nil,
-		TextColumn = ReactModule.createElement(View, { tag = "col auto-xy", LayoutOrder = 2 }, {
-			Title = ReactModule.createElement(Text, {
-				LayoutOrder = 1,
-				tag = {
-					["auto-xy text-title-small text-wrap text-align-x-left"] = true,
-					["content-emphasis"] = not IsHidden
-				},
-				Text = Content.title,
-				textStyle = None,
-				sizeConstraint = { MaxSize = _Vector2 }
-			}),
-			Description = if Content.description then ReactModule.createElement(Text, {
-				LayoutOrder = 2,
-				tag = {
-					["auto-xy text-body-small text-wrap text-align-x-left"] = true,
-					["content-muted"] = not IsHidden
-				},
-				Text = Content.description,
-				textStyle = None,
-				sizeConstraint = { MaxSize = _Vector2 }
-			}) else nil
+			Size = UDim2.fromOffset(Size850 * Icon.aspectRatio, Size850)
+		}
+		local None1 = nil
+		
+		if IsHidden then
+			None1 = UseTokensResult.Color.None
+		elseif Fade then
+			local v1 = nil
+			None1 = Fade:map(function(p1)
+				-- upvalues: v1 (copy)
+				local Transparency = if v1 and v1.Transparency then v1.Transparency else 0
+				
+				return {
+					Color3 = if v1 then v1.Color3 else nil,
+					Transparency = Transparency + (1 - Transparency) * p1
+				}
+			end)
+		else
+			None1 = nil
+		end
+		config1.imageStyle = None1
+		config1.onLoaded = UseResult
+		Icon1 = CreateElementFunction(Image, config1)
+	else
+		Icon1 = nil
+	end
+	t.Icon = Icon1
+	local CreateElementFunction1 = ReactModule.createElement
+	local config2 = { tag = "col auto-xy", LayoutOrder = 2 }
+	local Emphasis = UseTokensResult.Color.Content.Emphasis
+	local config3 = {
+		Title = ReactModule.createElement(Text, {
+			LayoutOrder = 1,
+			tag = {
+				["auto-xy text-title-small text-wrap text-align-x-left"] = true,
+				["content-emphasis"] = not IsHidden
+			},
+			Text = Content.title,
+			textStyle = if IsHidden then UseTokensResult.Color.None elseif Fade then Fade:map(function(p1)
+				-- upvalues: Emphasis (copy)
+				local Transparency = if Emphasis and Emphasis.Transparency then Emphasis.Transparency else 0
+				
+				return {
+					Color3 = if Emphasis then Emphasis.Color3 else nil,
+					Transparency = Transparency + (1 - Transparency) * p1
+				}
+			end) else nil,
+			sizeConstraint = { MaxSize = _Vector2 }
 		})
-	})
+	}
+	local Element = nil
+	
+	if Content.description then
+		local Muted = UseTokensResult.Color.Content.Muted
+		Element = ReactModule.createElement(Text, {
+			LayoutOrder = 2,
+			tag = {
+				["auto-xy text-body-small text-wrap text-align-x-left"] = true,
+				["content-muted"] = not IsHidden
+			},
+			Text = Content.description,
+			textStyle = if IsHidden then UseTokensResult.Color.None elseif Fade then Fade:map(function(p1)
+				-- upvalues: Muted (copy)
+				local Transparency = if Muted and Muted.Transparency then Muted.Transparency else 0
+				
+				return {
+					Color3 = if Muted then Muted.Color3 else nil,
+					Transparency = Transparency + (1 - Transparency) * p1
+				}
+			end) else nil,
+			sizeConstraint = { MaxSize = _Vector2 }
+		})
+	else
+		Element = nil
+	end
+	config3.Description = Element
+	t.TextColumn = CreateElementFunction1(View, config2, config3)
+	
+	return CreateElementFunction2(View, config, t)
 end)

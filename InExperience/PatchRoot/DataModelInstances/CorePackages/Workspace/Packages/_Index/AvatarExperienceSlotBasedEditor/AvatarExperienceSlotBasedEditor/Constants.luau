@@ -13,6 +13,7 @@ local FFlagAXInventoryDurablesExpiredFilter = AvatarExperienceFlagsModule.FFlagA
 local FFlagAXCustomizeBackgrounds = AvatarExperienceFlagsModule.FFlagAXCustomizeBackgrounds
 local FFlagAXDownrankMakeupCustomize = AvatarExperienceFlagsModule.FFlagAXDownrankMakeupCustomize
 local FFlagAXSpawnEffects = AvatarExperienceFlagsModule.FFlagAXSpawnEffects
+local FFlagAXSpawnEffectsNewIcon = AvatarExperienceFlagsModule.FFlagAXSpawnEffectsNewIcon
 local FFlagAXEnableInventorySearch = AvatarExperienceFlagsModule.FFlagAXEnableInventorySearch
 local IconName = require(Parent.Foundation).Enums.IconName
 local IconVariant = require(Parent.Foundation).Enums.IconVariant
@@ -124,7 +125,7 @@ local Character = {
 	Eyebrows = if FFlagAXMigrateBuilderIcons then { name = IconName.Eyebrows, variant = IconVariant.Regular } else IconName.Eyebrows,
 	Backgrounds = { name = IconName.Image, variant = IconVariant.Filled },
 	SpawnEffects = {
-		name = IconName.SquareDashedPersonStanding,
+		name = if FFlagAXSpawnEffectsNewIcon then IconName.PersonStandingInEllipse else IconName.SquareDashedPersonStanding,
 		variant = IconVariant.Filled
 	}
 }

@@ -3,9 +3,9 @@ local Parent = script:FindFirstAncestor("DataHydration").Parent
 local SignalsModule = require(Parent.Signals)
 local _ = require(script.Parent.Types.acpSession)
 local SharedFlagsModule = require(Parent.SharedFlags)
-local FFlagBuildExperienceModelPickerData = SharedFlagsModule.FFlagBuildExperienceModelPickerData
+local FFlagDataHydrationAccountReset = SharedFlagsModule.FFlagDataHydrationAccountReset
 local FFlagBuildExperienceAdvancedPreviewSpecs = SharedFlagsModule.FFlagBuildExperienceAdvancedPreviewSpecs
-local CreateSessionScopedSignal = if FFlagBuildExperienceModelPickerData and DebugMyStatsExperienceAgentSpec then require(Parent.SignalsUtils).createSessionScopedSignal else SignalsModule.createSignal
+local CreateSessionScopedSignal = if FFlagDataHydrationAccountReset and DebugMyStatsExperienceAgentSpec then require(Parent.SignalsUtils).createSessionScopedSignal else SignalsModule.createSignal
 local SessionScopedSignal, SessionScopedSignal2 = CreateSessionScopedSignal({})
 local SessionScopedSignal1, SessionScopedSignal2_1 = CreateSessionScopedSignal({})
 local t = {}
@@ -17,7 +17,7 @@ end
 
 local function v14(_) end
 
-if FFlagBuildExperienceModelPickerData and DebugMyStatsExperienceAgentSpec then
+if FFlagDataHydrationAccountReset and DebugMyStatsExperienceAgentSpec then
 	v13, v14 = CreateSessionScopedSignal({})
 end
 local function getState(Key, p1)

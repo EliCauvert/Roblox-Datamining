@@ -1,5 +1,5 @@
 ﻿return {
-	PrivateServer = "PrivateServer",
+	VIPServer = "VIPServer",
 	ReservedServer = "ReservedServer",
 	StandardServer = "StandardServer"
 }

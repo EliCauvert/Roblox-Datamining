@@ -1512,7 +1512,6 @@ Feature.AgeVerificationUpsell.Modal.ContentText,"Verifica la tua età per accede
 Feature.AgeVerificationUpsell.Modal.Title,
 Feature.AgeVerificationUpsell.Title.AgeSettingsRedirect,Effettua la verifica dell'età nelle impostazioni
 Feature.AppealsPortal.Action.OK,
-Feature.AppealsPortal.Label.ReportAndAppeals,Violazioni E Ricorsi
 Feature.Avatar.Action.AddNewMakeupLook,Aggiungi nuovo look
 Feature.Avatar.Action.Cancel,
 Feature.Avatar.Action.CancelSelection,Annulla selezione
@@ -4269,6 +4268,23 @@ Feature.Moments.Label.VoiceTimeoutBody,Tempo di generazione della voce fuori cam
 Feature.Moments.Label.VoiceTooManyNumbersError,Lo script contiene troppi numeri
 Feature.Moments.Label.WriteComment,Scrivi un commento
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,
+Feature.Moments.Reframe.Distance.Far,Lontano
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,Inverti direzione
+Feature.Moments.Reframe.Editor.Section.Adjust,Regolazioni della telecamera
+Feature.Moments.Reframe.Editor.Section.Camera,Scegli una telecamera
+Feature.Moments.Reframe.Editor.Section.Distance,Distanza
+Feature.Moments.Reframe.Editor.Section.Frame,Ritaglia
+Feature.Moments.Reframe.Editor.Title,Riquadra
+Feature.Moments.Reframe.Preset.Above,Sopra
+Feature.Moments.Reframe.Preset.Action,Inquadratura d'azione
+Feature.Moments.Reframe.Preset.Drone,Drone
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,Davanti
+Feature.Moments.Reframe.Preset.Orbit,Orbita
+Feature.Moments.Reframe.Preset.YourCamera,La tua telecamera
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Commenti
 Feature.Moments.Title.CommentsWithCappedCount,Più di {count} commenti
 Feature.Moments.Title.CommentsWithCount,{count} commenti
@@ -4398,6 +4414,7 @@ Feature.PlayerSearchResults.Label.YouAreFriends,Sei amico
 Feature.PrivateServers.Action.CreatePrivateServer,Crea server privato
 Feature.PrivateServers.Action.FreeWithBlackbird,Gratis con il piano Plus
 Feature.PrivateServers.Action.Generate,Genera
+Feature.PrivateServers.Description.AnyFriendCanJoin,Qualsiasi amico può unirsi in qualsiasi momento senza un invito. Funziona allo stesso modo dell'opzione Amici consentiti nelle impostazioni del server.
 Feature.PrivateServers.Description.FriendsAllowed,Chiunque nella tua lista di amici può unirsi senza un invito
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Gli acquisti di server privati non sono supportati in Studio.
 Feature.PrivateServers.Description.VipServersNotSupported,Questo gioco non supporta i server privati.
@@ -4405,6 +4422,7 @@ Feature.PrivateServers.Heading.ConfigurePrivateServer,Configura server privato
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,Chiunque con questo link può unirsi
 Feature.PrivateServers.Label.FriendsAllowed,Amici consentiti
 Feature.PrivateServers.Label.InThisServer,In questo server
+Feature.PrivateServers.Label.LetAllFriendsJoin,Consenti a tutti gli amici di partecipare
 Feature.PrivateServers.Label.OwnersServer,Il server di {displayName}
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,Genera un collegamento server privato
 Feature.PrivateServers.Label.PrivateServerLink,Collegamento server privato

@@ -6,5 +6,6 @@
 	Trimming = "Trimming",
 	Description = "Description",
 	StickerOverlay = "StickerOverlay",
-	Voice = "Voice"
+	Voice = "Voice",
+	Reframe = "Reframe"
 }

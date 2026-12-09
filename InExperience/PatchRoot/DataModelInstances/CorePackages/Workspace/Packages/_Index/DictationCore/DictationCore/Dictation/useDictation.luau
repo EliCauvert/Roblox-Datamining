@@ -151,7 +151,8 @@ return {
 		local UseRefResult9 = ReactModule.useRef(nil)
 		
 		local function transitionTo(Idle)
-			-- upvalues: SetFunction (copy), FFlagDictationSharedMicModule (upval), DictationStateModule (upval), MicStoreModule (copy), UseMemoResult1 (copy), UseRefResult1 (copy), UseRefResult (copy)
+			-- upvalues: GetFunction (copy), SetFunction (copy), FFlagDictationSharedMicModule (upval), DictationStateModule (upval), MicStoreModule (copy), UseMemoResult1 (copy), UseRefResult1 (copy), UseRefResult (copy)
+			local GetResult = GetFunction(false)
 			SetFunction(Idle)
 			
 			if not FFlagDictationSharedMicModule and Idle ~= DictationStateModule.Recording and Idle ~= DictationStateModule.Listening then
@@ -165,6 +166,13 @@ return {
 				
 				if Current ~= nil and Current.onActivityChanged ~= nil then
 					Current.onActivityChanged(IsIdleMatch)
+				end
+			end
+			if Idle ~= GetResult then
+				local Current = UseRefResult.current
+				
+				if Current ~= nil and Current.onStateChanged ~= nil then
+					Current.onStateChanged(Idle)
 				end
 			end
 		end
@@ -214,9 +222,9 @@ return {
 		end
 		
 		ReactModule.useEffect(function()
-			-- upvalues: UseRefResult8 (copy), UseRefResult7 (copy), UseRefResult6 (copy), FFlagDictationSharedMicModule (upval), MicStoreModule (copy), UseMemoResult1 (copy)
+			-- upvalues: UseRefResult8 (copy), UseRefResult7 (copy), UseRefResult6 (copy), FFlagDictationSharedMicModule (upval), MicStoreModule (copy), UseMemoResult1 (copy), GetFunction (copy), DictationStateModule (upval), UseRefResult (copy)
 			return function()
-				-- upvalues: UseRefResult8 (upval), UseRefResult7 (upval), UseRefResult6 (upval), FFlagDictationSharedMicModule (upval), MicStoreModule (upval), UseMemoResult1 (upval)
+				-- upvalues: UseRefResult8 (upval), UseRefResult7 (upval), UseRefResult6 (upval), FFlagDictationSharedMicModule (upval), MicStoreModule (upval), UseMemoResult1 (upval), GetFunction (upval), DictationStateModule (upval), UseRefResult (upval)
 				UseRefResult8.current += 1
 				
 				if UseRefResult7.current then
@@ -230,8 +238,15 @@ return {
 				if not FFlagDictationSharedMicModule then
 					MicStoreModule.drop(UseMemoResult1)
 				end
+				if GetFunction(false) ~= DictationStateModule.Idle then
+					local Current = UseRefResult.current
+					
+					if Current ~= nil and Current.onStateChanged ~= nil then
+						Current.onStateChanged(DictationStateModule.Idle)
+					end
+				end
 			end
-		end, {})
+		end, { GetFunction, MicStoreModule, UseMemoResult1 })
 		
 		local _ = function(p4, p5)
 			-- upvalues: UseRefResult9 (copy), UseRefResult (copy)

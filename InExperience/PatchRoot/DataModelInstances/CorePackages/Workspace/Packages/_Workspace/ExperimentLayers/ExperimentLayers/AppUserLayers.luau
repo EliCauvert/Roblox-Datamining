@@ -106,6 +106,7 @@ return {
 	ExpChatOpenChatWindowHasChatAccessLayer = "User.Communication.OpenChatWindow.HasChatAccess.UserId",
 	ExpChatPortraitWidthLayer = "User.Communication.ChatOpenedInPortrait.HasChatAccess.UserId",
 	ExpChatRightShiftLayer = "User.Communication.ChatOpenedInLandscape.HasChatAccess.UserId",
+	InGameFriendsInviteLayer = "User.Communication.InGameFriendsInvite",
 	ExperienceDetailsPageLayer = "PlayerApp.GameDetailsPage",
 	ExperienceDetailsPageExposureLayer = "PlayerApp.GameDetailsPage.Exposure",
 	ExperienceMenuLayer = "Experience.Menu",

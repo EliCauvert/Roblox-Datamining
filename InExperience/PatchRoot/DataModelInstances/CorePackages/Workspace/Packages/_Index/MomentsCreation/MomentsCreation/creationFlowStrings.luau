@@ -1,4 +1,7 @@
-﻿local CreationFlowStringsModule = {
+﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
+local FFlagMomentsReframeToolModule = require(MomentsCreation.Flags.FFlagMomentsReframeTool)
+local FFlagMomentsTextOverlayDragToDeleteRefinementModule = require(MomentsCreation.Flags.FFlagMomentsTextOverlayDragToDeleteRefinement)
+local CreationFlowStringsModule = {
 	CommunityStandardsText = "Feature.Moments.Description.CommunityStandards",
 	CreationTooltip = "Feature.Moments.Disclaimer.EveryoneMoments",
 	EditingCtaMusic = "Feature.Moments.Label.Music",
@@ -39,7 +42,25 @@
 	StayFriendlyModeration = "Feature.Moments.Label.StayFriendlyModeration"
 }
 
-if require(script:FindFirstAncestor("MomentsCreation").Flags.FFlagMomentsTextOverlayDragToDeleteRefinement) then
+if FFlagMomentsTextOverlayDragToDeleteRefinementModule then
 	CreationFlowStringsModule.TextOverlayDragHereToDelete = "Feature.Moments.Label.DragHereToDelete"
+end
+if FFlagMomentsReframeToolModule then
+	CreationFlowStringsModule.ReframeTitle = "Feature.Moments.Reframe.Editor.Title"
+	CreationFlowStringsModule.ReframeCropHeading = "Feature.Moments.Reframe.Editor.Section.Frame"
+	CreationFlowStringsModule.ReframeCameraHeading = "Feature.Moments.Reframe.Editor.Section.Camera"
+	CreationFlowStringsModule.ReframeAdjustHeading = "Feature.Moments.Reframe.Editor.Section.Adjust"
+	CreationFlowStringsModule.ReframeReset = "Feature.Moments.Reframe.Editor.Reset"
+	CreationFlowStringsModule.ReframeDistance = "Feature.Moments.Reframe.Editor.Section.Distance"
+	CreationFlowStringsModule.ReframeDistanceClose = "Feature.Moments.Reframe.Distance.Close"
+	CreationFlowStringsModule.ReframeDistanceFar = "Feature.Moments.Reframe.Distance.Far"
+	CreationFlowStringsModule.ReframeReverseDirection = "Feature.Moments.Reframe.Editor.ReverseDirection"
+	CreationFlowStringsModule.ReframeModeOriginal = "Feature.Moments.Reframe.Preset.YourCamera"
+	CreationFlowStringsModule.ReframeModeFollow = "Feature.Moments.Reframe.Preset.Follow"
+	CreationFlowStringsModule.ReframeModeFront = "Feature.Moments.Reframe.Preset.Front"
+	CreationFlowStringsModule.ReframeModeAbove = "Feature.Moments.Reframe.Preset.Above"
+	CreationFlowStringsModule.ReframeModeOrbit = "Feature.Moments.Reframe.Preset.Orbit"
+	CreationFlowStringsModule.ReframeModeDrone = "Feature.Moments.Reframe.Preset.Drone"
+	CreationFlowStringsModule.ReframeModeAction = "Feature.Moments.Reframe.Preset.Action"
 end
 return CreationFlowStringsModule

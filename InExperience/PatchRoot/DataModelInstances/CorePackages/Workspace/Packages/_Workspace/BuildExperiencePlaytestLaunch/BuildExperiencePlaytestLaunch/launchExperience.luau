@@ -6,14 +6,15 @@ local FFlagDeferInExperienceRbxmDownload = SharedFlagsModule.FFlagDeferInExperie
 local FFlagEnableDeferredAssetManagerService = SharedFlagsModule.FFlagEnableDeferredAssetManagerService
 local FFlagLuaAppPrivatePlaytestEarlyTesting = SharedFlagsModule.FFlagLuaAppPrivatePlaytestEarlyTesting
 local FFlagLuaAppPrivatePlaytestWithoutBuildMode = SharedFlagsModule.FFlagLuaAppPrivatePlaytestWithoutBuildMode
+local FFlagLuaAppPlayButtonShowedMaturityRating = SharedFlagsModule.FFlagLuaAppPlayButtonShowedMaturityRating
 local ExperienceServiceModule = require(Parent.ExperienceService)
 local ExperienceService = ExperienceServiceModule.ExperienceService
 local GameParams = ExperienceServiceModule.GameParams
 local BuildModeLaunchModule = require(script.Parent.BuildModeLaunch)
 local Debug = require(Parent.DataHydration.CreatorAgentChat).debug
 
-return function(JoiningPlaceId, Source, p1, p2, p3)
-	-- upvalues: FFlagLuaAppPrivatePlaytestEarlyTesting (copy), FFlagLuaAppPrivatePlaytestWithoutBuildMode (copy), BuildModeLaunchModule (copy), FFlagConnectionRelaunchBuildPlaytest (copy), GameParams (copy), FFlagBuildExperienceLibrary (copy), Parent (copy), FFlagDeferInExperienceRbxmDownload (copy), FFlagEnableDeferredAssetManagerService (copy), Debug (copy), ExperienceService (copy)
+return function(JoiningPlaceId, Source, p1, p2, p3, Enabled)
+	-- upvalues: FFlagLuaAppPrivatePlaytestEarlyTesting (copy), FFlagLuaAppPrivatePlaytestWithoutBuildMode (copy), BuildModeLaunchModule (copy), FFlagConnectionRelaunchBuildPlaytest (copy), GameParams (copy), FFlagLuaAppPlayButtonShowedMaturityRating (copy), FFlagBuildExperienceLibrary (copy), Parent (copy), FFlagDeferInExperienceRbxmDownload (copy), FFlagEnableDeferredAssetManagerService (copy), Debug (copy), ExperienceService (copy)
 	local FFlagLuaAppPrivatePlaytestEarlyTesting1 = p3 and FFlagLuaAppPrivatePlaytestEarlyTesting
 	local NoFFlagLuaAppPrivatePlaytestEarlyTesting = p3 and not FFlagLuaAppPrivatePlaytestEarlyTesting or p1
 	
@@ -25,6 +26,9 @@ return function(JoiningPlaceId, Source, p1, p2, p3)
 	end
 	local FromParamsResult = if FFlagLuaAppPrivatePlaytestEarlyTesting1 then GameParams.fromParams({ isEarlyTesting = true, placeId = JoiningPlaceId }) else GameParams.fromPlaceId(JoiningPlaceId, NoFFlagLuaAppPrivatePlaytestEarlyTesting)
 	
+	if FFlagLuaAppPlayButtonShowedMaturityRating then
+		FromParamsResult.showedMaturityRating = Enabled == true
+	end
 	if FFlagBuildExperienceLibrary then
 		FromParamsResult.isTeamCreateViewer = p2 ~= nil or nil
 		

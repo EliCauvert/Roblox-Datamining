@@ -164,8 +164,8 @@ return function(p1)
 					Track.hasReadUnreadWithoutList = true
 				end
 				if NoHasReadUnreadWithoutList or isRatingListedAsUnread(UnreadStore1, UniverseId) then
-					UnreadStore1.refreshCategory("game")
-					UnreadStore1.refreshSummary()
+					UnreadStore1.refreshCategory("game", "Rating")
+					UnreadStore1.refreshSummary("Rating")
 				end
 			end
 			if not Flag then

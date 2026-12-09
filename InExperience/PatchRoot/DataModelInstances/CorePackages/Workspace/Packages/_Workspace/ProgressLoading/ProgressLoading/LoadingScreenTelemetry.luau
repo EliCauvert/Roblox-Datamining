@@ -64,6 +64,16 @@ return {
 			customFields = { outcome = Outcome }
 		}, 1)
 	end,
+	countRatingBadgePresentTimedOut = function()
+		-- upvalues: TelemetryService (copy), StandardizedFields (copy)
+		TelemetryService:LogCounter({
+			eventName = "RatingBadgePresentTimedOut",
+			description = "Counter to track when the rating badge's icon gives no final load status in time, so its display time starts without it.",
+			links = "https://grafana.rbx.com/goto/cfe9j31p1wge8a?orgId=1",
+			backends = { "RobloxTelemetryCounter" },
+			lastUpdated = { 2026, 12, 8 }
+		}, { standardizedFields = StandardizedFields }, 1)
+	end,
 	countJoiningUniverseIdHintMismatch = function()
 		-- upvalues: TelemetryService (copy), StandardizedFields (copy)
 		TelemetryService:LogCounter({

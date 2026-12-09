@@ -1,6 +1,6 @@
 ﻿local Parent = script:FindFirstAncestor("DataHydration").Parent
 local UrlBase = require(Parent.UrlBuilder).UrlBase
-local FFlagBuildExperienceModelPickerData = require(Parent.SharedFlags).FFlagBuildExperienceModelPickerData
+local FFlagDataHydrationAccountReset = require(Parent.SharedFlags).FFlagDataHydrationAccountReset
 local _ = require(script.Parent.Parent.Types.model)
 local MyStatsExperienceStatsPath = game:DefineFastString("MyStatsExperienceStatsPath", "/my-stats-service/v1")
 
@@ -62,7 +62,7 @@ return {
 		end
 	end,
 	buildSessionNewWireParams = function(_roblox)
-		-- upvalues: FFlagBuildExperienceModelPickerData (copy)
+		-- upvalues: FFlagDataHydrationAccountReset (copy)
 		local config = {
 			universeId = _roblox.project.universeId,
 			placeId = _roblox.project.placeId
@@ -71,7 +71,7 @@ return {
 		if _roblox.experiment ~= nil then
 			config.experiment = _roblox.experiment
 		end
-		if FFlagBuildExperienceModelPickerData and _roblox.model ~= nil then
+		if FFlagDataHydrationAccountReset and _roblox.model ~= nil then
 			config.model = _roblox.model
 		end
 		if _roblox.application ~= nil then
@@ -87,10 +87,10 @@ return {
 		}
 	end,
 	buildSessionPromptWireParams = function(p1)
-		-- upvalues: FFlagBuildExperienceModelPickerData (copy)
+		-- upvalues: FFlagDataHydrationAccountReset (copy)
 		local config = { sessionId = p1.sessionId, prompt = p1.prompt }
 		
-		if FFlagBuildExperienceModelPickerData and (p1.model ~= nil or p1.experiment ~= nil) then
+		if FFlagDataHydrationAccountReset and (p1.model ~= nil or p1.experiment ~= nil) then
 			local T = if p1.meta == nil then {} else table.clone(p1.meta)
 			local T1 = if T._roblox == nil then {} else table.clone(T._roblox)
 			

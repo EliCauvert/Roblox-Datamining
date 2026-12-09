@@ -5,7 +5,7 @@ local _ = require(Markdown.Types)
 local RendererParserModule = {
 	parse = function(p1, p2)
 		-- upvalues: ParentModule (copy)
-		return (ParentModule.toRendererAst(ParentModule.parse(p1), p2))
+		return (ParentModule.toRendererAst(ParentModule.parse(p1, p2), p2))
 	end
 }
 

@@ -31,7 +31,6 @@ local ScrollToLatestButtonModule = require(script.Parent.ScrollToLatest.ScrollTo
 local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
 local FFlagAppChatScrollToLatestModule = require(AppChat.Flags.FFlagAppChatScrollToLatest)
 local GetReplyingToStoreModule = require(AppChat.Stores.GetReplyingToStore)
-local FFlagAppChatSignalsReplyStoreModule = require(AppChat.Flags.FFlagAppChatSignalsReplyStore)
 local SmartSuggestionsChipRowContainerModule = require(script.Parent.SmartSuggestions.SmartSuggestionsChipRowContainer)
 local FFlagAppChatSmartSuggestionsModule = require(AppChat.Flags.FFlagAppChatSmartSuggestions)
 local GetEmojiSetsStoreModule = require(AppChat.Stores.GetEmojiSetsStore)
@@ -89,8 +88,6 @@ ChatConversation.defaultProps = {
 	moreMenuEnabled = false,
 	keyboardOffset = nil,
 	replyingToMessageId = nil,
-	replyingToMessage = nil,
-	replyingToMessageDispatch = function() end,
 	shouldShowChatInputBar = true,
 	shouldDisableChatInputBar = false,
 	shouldShowLegacyBottomModal = false,
@@ -102,7 +99,7 @@ ChatConversation.defaultProps = {
 }
 
 function ChatConversation.init(p1)
-	-- upvalues: RoactModule (copy), FFlagAppChatEnableReactions (copy), UserInputService (copy), MemoizeFunction (copy), NewResult (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatMessageTTIMilestonesModule (copy), AppChatPerfTrackerModule (copy), FFlagAppChatSignalsReplyStoreModule (copy), StatusCodes (copy), SendMessageErrorModule (copy), ChatConversationTelemetryEventsModule (copy), _DateTime (copy), ConversationExitTypeModule (copy), GetReplyingToStoreModule (copy), GlobalLongPressSignalModule (copy), FocusNavigationService (copy), CoreGui (copy)
+	-- upvalues: RoactModule (copy), FFlagAppChatEnableReactions (copy), UserInputService (copy), MemoizeFunction (copy), NewResult (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatMessageTTIMilestonesModule (copy), AppChatPerfTrackerModule (copy), StatusCodes (copy), SendMessageErrorModule (copy), ChatConversationTelemetryEventsModule (copy), _DateTime (copy), ConversationExitTypeModule (copy), GetReplyingToStoreModule (copy), GlobalLongPressSignalModule (copy), FocusNavigationService (copy), CoreGui (copy)
 	p1.state = {
 		inputBarHeight = 0,
 		keyboardOffset = 0,
@@ -225,13 +222,13 @@ function ChatConversation.init(p1)
 		})
 	end
 	
-	p1.onSendChat = MemoizeFunction(function(Callback3, p2, Callback, p3, p4, Callback2, Callback1, p5)
-		-- upvalues: NewResult (upval), FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), AppChatPerfTrackerModule (upval), FFlagAppChatSignalsReplyStoreModule (upval), p1 (copy), StatusCodes (upval), SendMessageErrorModule (upval), ChatConversationTelemetryEventsModule (upval), _DateTime (upval)
+	p1.onSendChat = MemoizeFunction(function(Callback, p2, Callback3, p3, p4, Callback1, Callback2, p5)
+		-- upvalues: NewResult (upval), FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), AppChatPerfTrackerModule (upval), p1 (copy), StatusCodes (upval), SendMessageErrorModule (upval), ChatConversationTelemetryEventsModule (upval), _DateTime (upval)
 		return function(p6)
-			-- upvalues: p4 (copy), NewResult (upval), p2 (ref), Callback2 (copy), p3 (copy), Callback1 (copy), FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), AppChatPerfTrackerModule (upval), FFlagAppChatSignalsReplyStoreModule (upval), p1 (upval), Callback3 (copy), StatusCodes (upval), Callback (copy), SendMessageErrorModule (upval), p5 (copy), ChatConversationTelemetryEventsModule (upval), _DateTime (upval)
+			-- upvalues: p4 (copy), NewResult (upval), p2 (ref), Callback1 (copy), p3 (copy), Callback2 (copy), FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), AppChatPerfTrackerModule (upval), p1 (upval), Callback (copy), StatusCodes (upval), Callback3 (copy), SendMessageErrorModule (upval), p5 (copy), ChatConversationTelemetryEventsModule (upval), _DateTime (upval)
 			if p4 and p4.source == "friends" then
 				NewResult:info("Creating a conversation for friend conversation {} via onSendChat", p2)
-				local v1, v2 = Callback2(p2, p3):await()
+				local v1, v2 = Callback1(p2, p3):await()
 				
 				if not v1 or not v2 then
 					NewResult:error("Could not create conversation. Error: {}", (tostring(v2)))
@@ -240,7 +237,7 @@ function ChatConversation.init(p1)
 				end
 				NewResult:debug("Created conversation {} for friend conversation {} via onSendChat", v2.id, p2)
 				p2 = v2.id
-				Callback1(v2.id)
+				Callback2(v2.id)
 			end
 			NewResult:info("Sending message '{}' to conversationId {} via onSendChat", p6, p2)
 			
@@ -252,22 +249,22 @@ function ChatConversation.init(p1)
 					AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.MessageSendToFinalRender, { conversationId = tostring(p2) })
 				end
 			end
-			local CallbackResult = Callback3(p2, p6, if FFlagAppChatSignalsReplyStoreModule and p1.props.replyingToMessageId then { id = p1.props.replyingToMessageId } elseif FFlagAppChatSignalsReplyStoreModule then nil else p1.props.replyingToMessage)
+			local CallbackResult = Callback(p2, p6, if p1.props.replyingToMessageId then { id = p1.props.replyingToMessageId } else nil)
 			
 			if CallbackResult then
 				CallbackResult:andThen(function(Result)
-					-- upvalues: StatusCodes (upval), p1 (upval), Callback (upval), p2 (upval)
+					-- upvalues: StatusCodes (upval), p1 (upval), Callback3 (upval), p2 (upval)
 					if Result and Result.StatusCode == StatusCodes.CONFLICT then
 						p1.showNetworkErrorToast()
 						
 						return
 					end
-					if Callback then
-						Callback(p2)
+					if Callback3 then
+						Callback3(p2)
 					end
 				end)
-			elseif Callback then
-				Callback(p2)
+			elseif Callback3 then
+				Callback3(p2)
 			end
 			p1.closeReplying()
 			local config = {
@@ -394,14 +391,8 @@ function ChatConversation.init(p1)
 	end
 	
 	function p1.closeReplying()
-		-- upvalues: FFlagAppChatSignalsReplyStoreModule (upval), GetReplyingToStoreModule (upval), p1 (copy)
-		if FFlagAppChatSignalsReplyStoreModule then
-			GetReplyingToStoreModule(false).clear()
-			
-			return
-		else
-			p1.props.replyingToMessageDispatch(nil)
-		end
+		-- upvalues: GetReplyingToStoreModule (upval)
+		GetReplyingToStoreModule(false).clear()
 	end
 	
 	function p1.onPointerInput()
@@ -467,15 +458,15 @@ function ChatConversation.willUpdate(p1, p2, _)
 end
 
 function ChatConversation.didUpdate(p1, DefaultProps, p2)
-	-- upvalues: FFlagAppChatConsoleFocusFixesModule (copy), FFlagAppChatSignalsReplyStoreModule (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatScrollToLatestModule (copy), RoactModule (copy), FFlagAppChatEnableReactions (copy), GetEmojiSetsStoreModule (copy), GetMessageReactionsSheetStoreModule (copy)
+	-- upvalues: FFlagAppChatConsoleFocusFixesModule (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatScrollToLatestModule (copy), RoactModule (copy), FFlagAppChatEnableReactions (copy), GetEmojiSetsStoreModule (copy), GetMessageReactionsSheetStoreModule (copy)
 	if p1.props.wideMode and p1.props.navigation.getParam("navigatedWithFocus") then
 		local Value = p1.inputBarRef:getValue()
 		p1.props.navigation.setParams({ navigatedWithFocus = false })
 		p1.focusNavigationService:focusGuiObject(Value)
 	end
 	if FFlagAppChatConsoleFocusFixesModule and DefaultProps.conversationId == p1.props.conversationId then
-		local ReplyingToMessageId = if FFlagAppChatSignalsReplyStoreModule then DefaultProps.replyingToMessageId else DefaultProps.replyingToMessage
-		local ReplyingToMessageId1 = if FFlagAppChatSignalsReplyStoreModule then p1.props.replyingToMessageId else p1.props.replyingToMessage
+		local ReplyingToMessageId = DefaultProps.replyingToMessageId
+		local ReplyingToMessageId1 = p1.props.replyingToMessageId
 		
 		if ReplyingToMessageId1 ~= nil and ReplyingToMessageId1 ~= ReplyingToMessageId and p1.focusNavigationService.focusedGuiObject:getValue() ~= nil then
 			local Value = p1.inputBarRef:getValue()
@@ -538,7 +529,7 @@ function ChatConversation.willUnmount(p1)
 end
 
 function ChatConversation.render(p1)
-	-- upvalues: FFlagAppChatScrollToLatestModule (copy), SignalsMigrationConfigModule (copy), RoactModule (copy), AppChat (copy), ScrollToLatestButtonModule (copy), WithRoactChatAnalyticsModule (copy), WithStyleFunction (copy), WithChatPagePaddingModule (copy), KeyboardOffsetEventHandlerModule (copy), FFlagAppChatEnableReactions (copy), MessageReactionsSheetModule (copy), MessageReactionPickerModule (copy), ConversationTopModalContainerModule (copy), MessageListModule (copy), UserTypingIndicatorModule (copy), ReactModule (copy), FoundationModule (copy), FFlagAppChatSignalsReplyStoreModule (copy), FFlagAppChatSmartSuggestionsModule (copy), SmartSuggestionsChipRowContainerModule (copy), ReplyComposeBarContainerModule (copy), ChatConversationMoreMenuModule (copy), ChatInputBarModule (copy), ConversationBottomModalContainerModule (copy)
+	-- upvalues: FFlagAppChatScrollToLatestModule (copy), SignalsMigrationConfigModule (copy), RoactModule (copy), AppChat (copy), ScrollToLatestButtonModule (copy), WithRoactChatAnalyticsModule (copy), WithStyleFunction (copy), WithChatPagePaddingModule (copy), KeyboardOffsetEventHandlerModule (copy), FFlagAppChatEnableReactions (copy), MessageReactionsSheetModule (copy), MessageReactionPickerModule (copy), ConversationTopModalContainerModule (copy), MessageListModule (copy), UserTypingIndicatorModule (copy), ReactModule (copy), FoundationModule (copy), FFlagAppChatSmartSuggestionsModule (copy), SmartSuggestionsChipRowContainerModule (copy), ReplyComposeBarContainerModule (copy), ChatConversationMoreMenuModule (copy), ChatInputBarModule (copy), ConversationBottomModalContainerModule (copy)
 	local DisplayNamesAvailable = #p1.props.usersTyping > 0 and p1.props.displayNamesAvailable
 	local IsFriends: boolean = if p1.props.conversation then p1.props.conversation.source == "friends" else false
 	local Text = "MessageList" .. tostring(p1.props.conversationId)
@@ -576,11 +567,11 @@ function ChatConversation.render(p1)
 	}) else nil
 	
 	return WithRoactChatAnalyticsModule(function(p2)
-		-- upvalues: WithStyleFunction (upval), WithChatPagePaddingModule (upval), p1 (copy), RoactModule (upval), KeyboardOffsetEventHandlerModule (upval), FFlagAppChatEnableReactions (upval), MessageReactionsSheetModule (upval), MessageReactionPickerModule (upval), ConversationTopModalContainerModule (upval), Element (copy), Text (copy), MessageListModule (upval), IsFriends (copy), OnScrolledAwayFromLatestChanged (copy), ScrollToLatestRef (copy), Element1 (copy), DisplayNamesAvailable (copy), UserTypingIndicatorModule (upval), ReactModule (upval), FoundationModule (upval), FFlagAppChatSignalsReplyStoreModule (upval), FFlagAppChatSmartSuggestionsModule (upval), SmartSuggestionsChipRowContainerModule (upval), ReplyComposeBarContainerModule (upval), ChatConversationMoreMenuModule (upval), ChatInputBarModule (upval), ConversationBottomModalContainerModule (upval)
+		-- upvalues: WithStyleFunction (upval), WithChatPagePaddingModule (upval), p1 (copy), RoactModule (upval), KeyboardOffsetEventHandlerModule (upval), FFlagAppChatEnableReactions (upval), MessageReactionsSheetModule (upval), MessageReactionPickerModule (upval), ConversationTopModalContainerModule (upval), Element (copy), Text (copy), MessageListModule (upval), IsFriends (copy), OnScrolledAwayFromLatestChanged (copy), ScrollToLatestRef (copy), Element1 (copy), DisplayNamesAvailable (copy), UserTypingIndicatorModule (upval), ReactModule (upval), FoundationModule (upval), FFlagAppChatSmartSuggestionsModule (upval), SmartSuggestionsChipRowContainerModule (upval), ReplyComposeBarContainerModule (upval), ChatConversationMoreMenuModule (upval), ChatInputBarModule (upval), ConversationBottomModalContainerModule (upval)
 		return WithStyleFunction(function(p3)
-			-- upvalues: WithChatPagePaddingModule (upval), p1 (upval), RoactModule (upval), KeyboardOffsetEventHandlerModule (upval), FFlagAppChatEnableReactions (upval), MessageReactionsSheetModule (upval), MessageReactionPickerModule (upval), ConversationTopModalContainerModule (upval), Element (upval), Text (upval), MessageListModule (upval), IsFriends (upval), OnScrolledAwayFromLatestChanged (upval), ScrollToLatestRef (upval), Element1 (upval), DisplayNamesAvailable (upval), UserTypingIndicatorModule (upval), ReactModule (upval), FoundationModule (upval), FFlagAppChatSignalsReplyStoreModule (upval), FFlagAppChatSmartSuggestionsModule (upval), SmartSuggestionsChipRowContainerModule (upval), ReplyComposeBarContainerModule (upval), ChatConversationMoreMenuModule (upval), ChatInputBarModule (upval), p2 (copy), ConversationBottomModalContainerModule (upval)
+			-- upvalues: WithChatPagePaddingModule (upval), p1 (upval), RoactModule (upval), KeyboardOffsetEventHandlerModule (upval), FFlagAppChatEnableReactions (upval), MessageReactionsSheetModule (upval), MessageReactionPickerModule (upval), ConversationTopModalContainerModule (upval), Element (upval), Text (upval), MessageListModule (upval), IsFriends (upval), OnScrolledAwayFromLatestChanged (upval), ScrollToLatestRef (upval), Element1 (upval), DisplayNamesAvailable (upval), UserTypingIndicatorModule (upval), ReactModule (upval), FoundationModule (upval), FFlagAppChatSmartSuggestionsModule (upval), SmartSuggestionsChipRowContainerModule (upval), ReplyComposeBarContainerModule (upval), ChatConversationMoreMenuModule (upval), ChatInputBarModule (upval), p2 (copy), ConversationBottomModalContainerModule (upval)
 			return WithChatPagePaddingModule(function(p4)
-				-- upvalues: p1 (upval), RoactModule (upval), p3 (copy), KeyboardOffsetEventHandlerModule (upval), FFlagAppChatEnableReactions (upval), MessageReactionsSheetModule (upval), MessageReactionPickerModule (upval), ConversationTopModalContainerModule (upval), Element (upval), Text (upval), MessageListModule (upval), IsFriends (upval), OnScrolledAwayFromLatestChanged (upval), ScrollToLatestRef (upval), Element1 (upval), DisplayNamesAvailable (upval), UserTypingIndicatorModule (upval), ReactModule (upval), FoundationModule (upval), FFlagAppChatSignalsReplyStoreModule (upval), FFlagAppChatSmartSuggestionsModule (upval), SmartSuggestionsChipRowContainerModule (upval), ReplyComposeBarContainerModule (upval), ChatConversationMoreMenuModule (upval), ChatInputBarModule (upval), p2 (upval), ConversationBottomModalContainerModule (upval)
+				-- upvalues: p1 (upval), RoactModule (upval), p3 (copy), KeyboardOffsetEventHandlerModule (upval), FFlagAppChatEnableReactions (upval), MessageReactionsSheetModule (upval), MessageReactionPickerModule (upval), ConversationTopModalContainerModule (upval), Element (upval), Text (upval), MessageListModule (upval), IsFriends (upval), OnScrolledAwayFromLatestChanged (upval), ScrollToLatestRef (upval), Element1 (upval), DisplayNamesAvailable (upval), UserTypingIndicatorModule (upval), ReactModule (upval), FoundationModule (upval), FFlagAppChatSmartSuggestionsModule (upval), SmartSuggestionsChipRowContainerModule (upval), ReplyComposeBarContainerModule (upval), ChatConversationMoreMenuModule (upval), ChatInputBarModule (upval), p2 (upval), ConversationBottomModalContainerModule (upval)
 				return RoactModule.createElement("TextButton", {
 					AutoButtonColor = false,
 					BackgroundColor3 = p3.Theme.BackgroundDefault.Color,
@@ -662,7 +653,7 @@ function ChatConversation.render(p1)
 						LayoutOrder = 3,
 						tag = {
 							["col size-full-0 auto-y gap-medium padding-y-medium"] = true,
-							["bg-surface-100"] = if FFlagAppChatSignalsReplyStoreModule then p1.props.replyingToMessageId ~= nil else p1.props.replyingToMessage
+							["bg-surface-100"] = p1.props.replyingToMessageId ~= nil
 						},
 						onAbsoluteSizeChanged = p1.onHeightChanged,
 						padding = {
@@ -676,9 +667,8 @@ function ChatConversation.render(p1)
 							sendMessage = p1.props.sendMessage,
 							sendGameLinkChatMessage = p1.props.sendGameLinkChatMessage
 						}) else nil,
-						ReplyComposeBar = if if FFlagAppChatSignalsReplyStoreModule then p1.props.replyingToMessageId else p1.props.replyingToMessage then RoactModule.createElement(ReplyComposeBarContainerModule, {
+						ReplyComposeBar = if p1.props.replyingToMessageId then RoactModule.createElement(ReplyComposeBarContainerModule, {
 							LayoutOrder = 1,
-							message = if FFlagAppChatSignalsReplyStoreModule then nil else p1.props.replyingToMessage,
 							close = p1.closeReplying,
 							inputBoxRef = p1.inputBoxRef
 						}) else nil,

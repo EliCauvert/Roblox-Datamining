@@ -474,6 +474,7 @@
 	FFlagAXSpawnEffectAnalytics = require(script.FFlagAXSpawnEffectAnalytics),
 	FFlagAXSpawnEffectTilesForSubscribers = require(script.FFlagAXSpawnEffectTilesForSubscribers),
 	FFlagAXSpawnEffectSheetSubtitle = require(script.FFlagAXSpawnEffectSheetSubtitle),
+	FFlagAXSpawnEffectsNewIcon = require(script.FFlagAXSpawnEffectsNewIcon),
 	FStringAXPlusSpawnEffectIds = require(script.FStringAXPlusSpawnEffectIds),
 	FFlagAXSduiCatalogLegacyCategoryMenu = require(script.FFlagAXSduiCatalogLegacyCategoryMenu),
 	FFlagAXPrefetchSduiWidgetThumbnails = require(script.FFlagAXPrefetchSduiWidgetThumbnails),

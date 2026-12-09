@@ -2,7 +2,6 @@
 local FFlagAppChatIncrementalPaginationProjectionModule = require(script.Parent.FFlagAppChatIncrementalPaginationProjection)
 
 return {
-	shouldReadConversationListFromSignalsStore = require(script.Parent.FFlagAppChatReadConversationListFromSignalsStore),
 	shouldReadMessageListFromSignalsStore = FFlagAppChatReadMessageListFromSignalsStoreModule,
 	shouldUseViewRecyclerMessageList = require(script.Parent.FFlagAppChatUseViewRecyclerMessageList) and (FFlagAppChatIncrementalPaginationProjectionModule and FFlagAppChatReadMessageListFromSignalsStoreModule)
 }

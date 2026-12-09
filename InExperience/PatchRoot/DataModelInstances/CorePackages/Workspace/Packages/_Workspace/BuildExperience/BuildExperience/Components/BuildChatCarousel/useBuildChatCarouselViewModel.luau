@@ -21,12 +21,16 @@ return function(Frame)
 	local UseRefResult2 = ReactModule.useRef(false)
 	local UseRefResult3 = ReactModule.useRef({
 		selectedIndex = 1,
+		selectedKeyIndex = 1,
+		selectedKey = if Frame.cards[1] == nil then nil else Frame.cards[1].key,
 		cards = Frame.cards,
 		setComposerText = Frame.setComposerText,
+		onSelectedIndexChanged = Frame.onSelectedIndexChanged,
 		cardWidth = MaxResult.X
 	})
 	UseRefResult3.current.cards = Frame.cards
 	UseRefResult3.current.setComposerText = Frame.setComposerText
+	UseRefResult3.current.onSelectedIndexChanged = Frame.onSelectedIndexChanged
 	UseRefResult3.current.cardWidth = MaxResult.X
 	local UseResult = ReactModule.useCallback(function(p1)
 		-- upvalues: UseRefResult3 (copy), BuildChatCarouselSnapModule (upval), Medium (copy)
@@ -44,19 +48,29 @@ return function(Frame)
 			UseAnimatedBindingResult2((ReactOtterModule.spring(UseResultResult, config)))
 		end
 	end, { UseResult, UseAnimatedBindingResult2 })
-	local UseResult2 = ReactModule.useCallback(function(p1)
+	local UseResult2 = ReactModule.useCallback(function(p1, p2)
 		-- upvalues: UseRefResult3 (copy), BuildChatCarouselSnapModule (upval), UseResult1 (copy), UseStateResult2 (copy)
 		local Current = UseRefResult3.current
 		local ClampIndexResult = BuildChatCarouselSnapModule.clampIndex(p1, #Current.cards)
 		UseResult1(ClampIndexResult, false)
 		
-		if ClampIndexResult == Current.selectedIndex then return end
-		Current.selectedIndex = ClampIndexResult
-		UseStateResult2(ClampIndexResult)
-		local Card = Current.cards[ClampIndexResult]
-		
-		if Card ~= nil and Card.onSelected ~= nil then
-			Card.onSelected(Current.setComposerText)
+		if ClampIndexResult ~= Current.selectedIndex then
+			Current.selectedIndex = ClampIndexResult
+			UseStateResult2(ClampIndexResult)
+			
+			if Current.onSelectedIndexChanged ~= nil then
+				Current.onSelectedIndexChanged(ClampIndexResult, #Current.cards)
+			end
+			local Card = Current.cards[ClampIndexResult]
+			Current.selectedKey = if Card == nil then nil else Card.key
+			Current.selectedKeyIndex = ClampIndexResult
+			
+			if Card ~= nil and Card.onSelected ~= nil then
+				Card.onSelected(Current.setComposerText)
+			end
+			return
+		elseif p2 and Current.onSelectedIndexChanged ~= nil then
+			Current.onSelectedIndexChanged(ClampIndexResult, #Current.cards)
 		end
 	end, { UseResult1 })
 	ReactModule.useEffect(function()
@@ -70,6 +84,29 @@ return function(Frame)
 		end
 		UseResult1(ClampIndexResult, true)
 	end, { MaxResult.X, CountCards, UseResult1 })
+	ReactModule.useEffect(function()
+		-- upvalues: UseRefResult3 (copy), CountCards (copy)
+		local Current = UseRefResult3.current
+		
+		if Current.onSelectedIndexChanged ~= nil then
+			Current.onSelectedIndexChanged(Current.selectedIndex, CountCards)
+		end
+	end, { CountCards })
+	local Card = Frame.cards[UseStateResult]
+	local Key = if Card == nil then nil else Card.key
+	ReactModule.useEffect(function()
+		-- upvalues: UseRefResult3 (copy), Key (copy), UseStateResult (copy)
+		local Current = UseRefResult3.current
+		
+		if Key == Current.selectedKey then return end
+		Current.selectedKey = Key
+		Current.selectedKeyIndex = UseStateResult
+		local Card = Current.cards[UseStateResult]
+		
+		if Current.selectedKeyIndex == UseStateResult and Card ~= nil and Card.onSelected ~= nil then
+			Card.onSelected(Current.setComposerText)
+		end
+	end, { Key, UseStateResult })
 	
 	return {
 		LayoutOrder = Frame.LayoutOrder,
@@ -104,7 +141,7 @@ return function(Frame)
 				local Current = UseRefResult3.current
 				
 				if UseRefResult2.current then
-					UseResult2(BuildChatCarouselSnapModule.resolveSnapIndex(UseRefResult1.current, UseRefResult.current + p1 - UseResult(UseRefResult1.current), p2, Current.cardWidth + Medium, #Current.cards, p1))
+					UseResult2(BuildChatCarouselSnapModule.resolveSnapIndex(UseRefResult1.current, UseRefResult.current + p1 - UseResult(UseRefResult1.current), p2, Current.cardWidth + Medium, #Current.cards, p1), true)
 					
 					return
 				else

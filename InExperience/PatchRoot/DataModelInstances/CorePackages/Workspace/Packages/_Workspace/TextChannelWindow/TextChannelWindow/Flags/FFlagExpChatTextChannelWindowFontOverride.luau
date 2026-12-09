@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("ExpChatTextChannelWindowFontOverride", false) and game:GetEngineFeature("EnableTextChannelWindowFontOverride")
+﻿return game:GetEngineFeature("EnableTextChannelWindowFontOverride")

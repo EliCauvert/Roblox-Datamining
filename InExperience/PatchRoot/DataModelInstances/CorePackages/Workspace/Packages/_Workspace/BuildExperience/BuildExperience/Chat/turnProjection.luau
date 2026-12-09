@@ -2,7 +2,6 @@
 local CreatorAgentChatModule = require(BuildExperience.Parent.DataHydration.CreatorAgentChat)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local _ = require(script.Parent.chatTypes)
-local FFlagBuildExperienceAnswerFormModule = require(BuildExperience.Flags.FFlagBuildExperienceAnswerForm)
 local TurnDisplayModule = require(script.Parent.turnDisplay)
 local FFlagBuildExperienceManageDevProductModule = require(BuildExperience.Flags.FFlagBuildExperienceManageDevProduct)
 local FFlagBuildAgentAdCampaignCardModule = require(BuildExperience.Flags.FFlagBuildAgentAdCampaignCard)
@@ -307,7 +306,7 @@ local _ = function(p7, ToolCallId, Entry)
 end
 
 local function projectAskUserSegments(p7, p8, ToolCallId, p9, p10)
-	-- upvalues: FFlagBuildExperienceAnswerFormModule (copy), makeSegmentKey (copy), StudioAskUserTool (copy)
+	-- upvalues: makeSegmentKey (copy), StudioAskUserTool (copy)
 	local ToolCall = p7.toolCalls[ToolCallId]
 	
 	if ToolCall == nil then
@@ -316,64 +315,7 @@ local function projectAskUserSegments(p7, p8, ToolCallId, p9, p10)
 	local List = {}
 	local AnsweredPrompts = p9[ToolCallId]
 	
-	if AnsweredPrompts == nil or #AnsweredPrompts <= 0 then
-		local ExtractQuestionsFromToolCallResult = StudioAskUserTool.extractQuestionsFromToolCall(ToolCall)
-		local AskUserByToolCallIdEntry = p10.askUserByToolCallId[ToolCallId]
-		
-		if ExtractQuestionsFromToolCallResult == nil or AskUserByToolCallIdEntry == nil then
-			return List
-		end
-		local Selection = nil
-		for i1, Question in ExtractQuestionsFromToolCallResult do
-			Selection = AskUserByToolCallIdEntry.selections[i1]
-			
-			if i1 == AskUserByToolCallIdEntry.currentIndex and not p10.submittedToolCallIds[ToolCallId] then
-				table.insert(List, {
-					kind = "client_tool",
-					isActive = true,
-					planProposal = nil,
-					devProductProposal = nil,
-					key = makeSegmentKey(p8, "client-tool", ToolCallId, i1),
-					toolCallId = ToolCallId,
-					callOrder = AskUserByToolCallIdEntry.callOrder,
-					answerStackPrompt = {
-						question = Question,
-						selectedOptionId = if Selection == nil then nil else Selection.selectedOptionId,
-						customResponseText = if Selection == nil then nil else Selection.customResponseText,
-						toolCallId = ToolCallId,
-						callOrder = AskUserByToolCallIdEntry.callOrder,
-						isLastQuestion = #ExtractQuestionsFromToolCallResult <= i1
-					}
-				})
-				break
-			end
-			if Selection == nil then break end
-			table.insert(List, {
-				kind = "client_tool",
-				isActive = false,
-				planProposal = nil,
-				devProductProposal = nil,
-				key = makeSegmentKey(p8, "client-tool", ToolCallId, i1),
-				toolCallId = ToolCallId,
-				callOrder = AskUserByToolCallIdEntry.callOrder,
-				answerStackPrompt = {
-					question = Question,
-					selectedOptionId = Selection.selectedOptionId,
-					customResponseText = Selection.customResponseText,
-					toolCallId = ToolCallId,
-					callOrder = AskUserByToolCallIdEntry.callOrder,
-					isLastQuestion = #ExtractQuestionsFromToolCallResult <= i1
-				}
-			})
-		end
-		if not FFlagBuildExperienceAnswerFormModule or not p10.submittedToolCallIds[ToolCallId] or AskUserByToolCallIdEntry.isSubmitting or #List <= 0 then
-			return List
-		end
-		local AnsweredPrompts1 = {}
-		
-		for _, value in List do
-			table.insert(AnsweredPrompts1, value.answerStackPrompt)
-		end
+	if AnsweredPrompts ~= nil and #AnsweredPrompts > 0 then
 		return {
 			{
 				kind = "client_tool",
@@ -383,40 +325,81 @@ local function projectAskUserSegments(p7, p8, ToolCallId, p9, p10)
 				devProductProposal = nil,
 				key = makeSegmentKey(p8, "client-tool", ToolCallId, 1),
 				toolCallId = ToolCallId,
-				callOrder = AnsweredPrompts1[1].callOrder or 0,
-				answeredPrompts = AnsweredPrompts1
+				callOrder = AnsweredPrompts[1].callOrder or 0,
+				answeredPrompts = AnsweredPrompts
 			}
 		}
-	else
-		if FFlagBuildExperienceAnswerFormModule then
-			return {
-				{
-					kind = "client_tool",
-					isActive = false,
-					answerStackPrompt = nil,
-					planProposal = nil,
-					devProductProposal = nil,
-					key = makeSegmentKey(p8, "client-tool", ToolCallId, 1),
-					toolCallId = ToolCallId,
-					callOrder = AnsweredPrompts[1].callOrder or 0,
-					answeredPrompts = AnsweredPrompts
-				}
-			}
-		end
-		for i, answeredPrompt in AnsweredPrompts do
+	end
+	local ExtractQuestionsFromToolCallResult = StudioAskUserTool.extractQuestionsFromToolCall(ToolCall)
+	local AskUserByToolCallIdEntry = p10.askUserByToolCallId[ToolCallId]
+	
+	if ExtractQuestionsFromToolCallResult == nil or AskUserByToolCallIdEntry == nil then
+		return List
+	end
+	local Selection = nil
+	for i, Question in ExtractQuestionsFromToolCallResult do
+		Selection = AskUserByToolCallIdEntry.selections[i]
+		
+		if i == AskUserByToolCallIdEntry.currentIndex and not p10.submittedToolCallIds[ToolCallId] then
 			table.insert(List, {
 				kind = "client_tool",
-				isActive = false,
+				isActive = true,
 				planProposal = nil,
 				devProductProposal = nil,
 				key = makeSegmentKey(p8, "client-tool", ToolCallId, i),
 				toolCallId = ToolCallId,
-				callOrder = answeredPrompt.callOrder or i,
-				answerStackPrompt = answeredPrompt
+				callOrder = AskUserByToolCallIdEntry.callOrder,
+				answerStackPrompt = {
+					question = Question,
+					selectedOptionId = if Selection == nil then nil else Selection.selectedOptionId,
+					customResponseText = if Selection == nil then nil else Selection.customResponseText,
+					toolCallId = ToolCallId,
+					callOrder = AskUserByToolCallIdEntry.callOrder,
+					isLastQuestion = #ExtractQuestionsFromToolCallResult <= i
+				}
 			})
+			break
 		end
+		if Selection == nil then break end
+		table.insert(List, {
+			kind = "client_tool",
+			isActive = false,
+			planProposal = nil,
+			devProductProposal = nil,
+			key = makeSegmentKey(p8, "client-tool", ToolCallId, i),
+			toolCallId = ToolCallId,
+			callOrder = AskUserByToolCallIdEntry.callOrder,
+			answerStackPrompt = {
+				question = Question,
+				selectedOptionId = Selection.selectedOptionId,
+				customResponseText = Selection.customResponseText,
+				toolCallId = ToolCallId,
+				callOrder = AskUserByToolCallIdEntry.callOrder,
+				isLastQuestion = #ExtractQuestionsFromToolCallResult <= i
+			}
+		})
+	end
+	if not p10.submittedToolCallIds[ToolCallId] or AskUserByToolCallIdEntry.isSubmitting or #List <= 0 then
 		return List
 	end
+	local AnsweredPrompts1 = {}
+	
+	for _, value in List do
+		table.insert(AnsweredPrompts1, value.answerStackPrompt)
+	end
+	return {
+		{
+			kind = "client_tool",
+			isActive = false,
+			answerStackPrompt = nil,
+			planProposal = nil,
+			devProductProposal = nil,
+			key = makeSegmentKey(p8, "client-tool", ToolCallId, 1),
+			toolCallId = ToolCallId,
+			callOrder = AnsweredPrompts1[1].callOrder or 0,
+			answeredPrompts = AnsweredPrompts1
+		}
+	}
 end
 
 local function projectPlanSegments(p11, p12, ToolCallId, p13, p14)

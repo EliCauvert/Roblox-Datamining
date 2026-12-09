@@ -20,7 +20,7 @@ local function decodeCard(p1)
 		local Prompt = p1.prompt
 		local VideoAssetId = p1.videoAssetId
 		
-		return if typeof(Template) == "string" and Template ~= "" and typeof(Variant) == "string" and Variant ~= "" and typeof(Prompt) == "string" and typeof(VideoAssetId) == "number" then {
+		return if typeof(Template) == "string" and Template ~= "" and typeof(Variant) == "string" and Variant ~= "" and typeof(Prompt) == "string" and (VideoAssetId == nil or typeof(VideoAssetId) == "number") then {
 			template = Template,
 			variant = Variant,
 			prompt = Prompt,

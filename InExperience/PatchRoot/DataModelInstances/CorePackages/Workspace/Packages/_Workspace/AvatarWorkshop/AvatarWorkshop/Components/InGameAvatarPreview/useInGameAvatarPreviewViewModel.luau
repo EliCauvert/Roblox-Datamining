@@ -4,6 +4,7 @@ local DataHydrationModule = require(Parent.DataHydration)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopDisableExperienceAvatarClassification)
+local FFlagAvatarWorkshopPreviewCategoryFocusModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewCategoryFocus)
 local _ = require(AvatarWorkshop.PreBuildFilters.PreBuildFilterTypes)
 local CreateAvatarSettingsFilterModule = require(AvatarWorkshop.PreBuildFilters.AvatarSettings.createAvatarSettingsFilter)
 local CreateExperienceAvatarSupportFilterModule = require(AvatarWorkshop.PreBuildFilters.ExperienceAvatarSupport.createExperienceAvatarSupportFilter)
@@ -20,7 +21,7 @@ local function readInExperienceAvatarSettings()
 end
 
 return function(Frame: Frame)
-	-- upvalues: ReactModule (copy), readInExperienceAvatarSettings (copy), UseSignalStateFunction (copy), GetExperienceAvatarSupportStoreModule (copy), FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule (copy), CreateExperienceAvatarSupportFilterModule (copy), CreateAvatarSettingsFilterModule (copy), DataStatus (copy)
+	-- upvalues: ReactModule (copy), readInExperienceAvatarSettings (copy), UseSignalStateFunction (copy), GetExperienceAvatarSupportStoreModule (copy), FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule (copy), CreateExperienceAvatarSupportFilterModule (copy), CreateAvatarSettingsFilterModule (copy), DataStatus (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy)
 	local UseStateResult = ReactModule.useState(readInExperienceAvatarSettings)
 	local UseSignalStateResult = UseSignalStateFunction(GetExperienceAvatarSupportStoreModule)
 	local Support = UseSignalStateResult.getSupport()
@@ -60,6 +61,8 @@ return function(Frame: Frame)
 		previewProps = if IsUseSignalStateResultMatch then {
 			avatarState = Frame.avatarState,
 			preBuildFilters = UseMemoResult3,
+			followsCategory = if FFlagAvatarWorkshopPreviewCategoryFocusModule then true else nil,
+			pageData = if FFlagAvatarWorkshopPreviewCategoryFocusModule then Frame.pageData else nil,
 			LayoutOrder = Frame.LayoutOrder
 		} else nil,
 		LayoutOrder = Frame.LayoutOrder,

@@ -90,7 +90,6 @@
 		ReasonText = "Feature.NotApproved.Label.Reason",
 		ModeratorNoteLabel = "Feature.NotApproved.Label.ModeratorNote",
 		OkText = "Feature.AppealsPortal.Action.OK",
-		AppealsPortalTitleText = "Feature.AppealsPortal.Label.ReportAndAppeals",
 		AccountStatusTitleText = "Feature.SafetyDashboard.Heading.AccountStatus.V2"
 	}
 }

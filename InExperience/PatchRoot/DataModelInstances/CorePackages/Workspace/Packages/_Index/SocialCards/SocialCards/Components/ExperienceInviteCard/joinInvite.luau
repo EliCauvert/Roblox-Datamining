@@ -5,6 +5,7 @@ local ExperienceServiceModule = require(Parent1.ExperienceService)
 local RobloxAppSessionizationModule = require(Parent1.RobloxAppSessionization)
 local DiscoveryAnalyticsModule = require(Parent1.DiscoveryAnalytics)
 local FFlagEnableExperienceInviteCardJoinAnalytics = require(Parent1.SharedFlags).FFlagEnableExperienceInviteCardJoinAnalytics
+local FFlagExperienceInviteCardFollowInviterModule = require(Parent:FindFirstAncestor("SocialCards").Flags.FFlagExperienceInviteCardFollowInviter)
 local _ = require(Parent.InviteTypes)
 local LeaveCurrentExperienceModule = require(Parent.leaveCurrentExperience)
 local LogJoinClickFunction = require(Parent.logJoinClick).logJoinClick
@@ -17,7 +18,7 @@ local GamePlayIntent = DiscoveryAnalyticsModule.Events.gamePlayIntent
 local ChatInviteCard = DiscoveryAnalyticsModule.Constants.Context.ChatInviteCard
 
 return function(p1, p2)
-	-- upvalues: FFlagEnableExperienceInviteCardJoinAnalytics (copy), SetGamePlaySessionFunction (copy), SessionType (copy), LogJoinClickFunction (copy), GamePlayIntent (copy), EventIngest (copy), ChatInviteCard (copy), GameParams (copy), LeaveCurrentExperienceModule (copy), ExperienceService (copy)
+	-- upvalues: FFlagEnableExperienceInviteCardJoinAnalytics (copy), SetGamePlaySessionFunction (copy), SessionType (copy), LogJoinClickFunction (copy), GamePlayIntent (copy), EventIngest (copy), ChatInviteCard (copy), GameParams (copy), FFlagExperienceInviteCardFollowInviterModule (copy), LeaveCurrentExperienceModule (copy), ExperienceService (copy)
 	local PlaceId = p1.placeId
 	local v1: ((any) -> ())? = nil
 	
@@ -41,8 +42,10 @@ return function(p1, p2)
 	end
 	local FromParamsResult = GameParams.fromParams({
 		placeId = tonumber(PlaceId),
+		userId = if FFlagExperienceInviteCardFollowInviterModule and p1.followUserId then tonumber(p1.followUserId) else nil,
 		gameInstanceId = p1.gameInstanceId,
 		launchData = p1.launchData,
+		referredByPlayerId = if FFlagExperienceInviteCardFollowInviterModule and p1.referredByPlayerId then tonumber(p1.referredByPlayerId) else nil,
 		referralPage = ChatInviteCard
 	})
 	LeaveCurrentExperienceModule()

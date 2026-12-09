@@ -1,8 +1,10 @@
-﻿local HttpService = game:GetService("HttpService")
+﻿local Parent = script:FindFirstAncestor("BuildExperiencePlaytestLaunch").Parent
+local HttpService = game:GetService("HttpService")
 local MemStorageService = game:GetService("MemStorageService")
 local MessageBusService = game:GetService("MessageBusService")
-local Logger = require(script:FindFirstAncestor("BuildExperiencePlaytestLaunch").Parent.Loggers).Logger
+local Logger = require(Parent.Loggers).Logger
 local LaunchExperienceModule = require(script.Parent.launchExperience)
+local FFlagLuaAppPlayButtonShowedMaturityRating = require(Parent.SharedFlags).FFlagLuaAppPlayButtonShowedMaturityRating
 local BuildExperiencePlaytestRejoinDelayMs = game:DefineFastInt("BuildExperiencePlaytestRejoinDelayMs", 250)
 local BuildExperiencePlaytestRejoinExpiryMs = game:DefineFastInt("BuildExperiencePlaytestRejoinExpiryMs", 60000)
 local GameMessageId = MessageBusService:GetMessageId("Game", "onGameLeave")
@@ -36,32 +38,33 @@ local function takeIntent()
 end
 
 local PlaytestRejoinModule = {
-	request = function(PlaceId, Source, IsTeamTest, IsEarlyTesting)
-		-- upvalues: MemStorageService (copy), HttpService (copy)
+	request = function(PlaceId, Source, IsTeamTest, IsEarlyTesting, p1)
+		-- upvalues: FFlagLuaAppPlayButtonShowedMaturityRating (copy), MemStorageService (copy), HttpService (copy)
 		MemStorageService:SetItem("BuildExperiencePlaytestRejoin", HttpService:JSONEncode({
 			placeId = PlaceId,
 			source = Source,
 			isTeamTest = IsTeamTest,
 			isEarlyTesting = IsEarlyTesting,
+			showedMaturityRating = if FFlagLuaAppPlayButtonShowedMaturityRating then p1 else nil,
 			createdAt = DateTime.now().UnixTimestampMillis
 		}))
 	end,
 	resume = function(p1): boolean
-		-- upvalues: takeIntent (copy), BuildExperiencePlaytestRejoinDelayMs (copy), LaunchExperienceModule (copy)
+		-- upvalues: takeIntent (copy), BuildExperiencePlaytestRejoinDelayMs (copy), LaunchExperienceModule (copy), FFlagLuaAppPlayButtonShowedMaturityRating (copy)
 		local TakeIntentResult = takeIntent()
 		
 		if TakeIntentResult == nil then
 			return false
 		end
-		local P4 = p1 or BuildExperiencePlaytestRejoinDelayMs
+		local P5 = p1 or BuildExperiencePlaytestRejoinDelayMs
 		
-		if P4 > 0 then
-			task.delay(P4 / 1000, function()
-				-- upvalues: LaunchExperienceModule (upval), TakeIntentResult (copy)
-				LaunchExperienceModule(TakeIntentResult.placeId, TakeIntentResult.source, TakeIntentResult.isTeamTest, nil, TakeIntentResult.isEarlyTesting)
+		if P5 > 0 then
+			task.delay(P5 / 1000, function()
+				-- upvalues: LaunchExperienceModule (upval), TakeIntentResult (copy), FFlagLuaAppPlayButtonShowedMaturityRating (upval)
+				LaunchExperienceModule(TakeIntentResult.placeId, TakeIntentResult.source, TakeIntentResult.isTeamTest, nil, TakeIntentResult.isEarlyTesting, if FFlagLuaAppPlayButtonShowedMaturityRating then TakeIntentResult.showedMaturityRating else nil)
 			end)
 		else
-			LaunchExperienceModule(TakeIntentResult.placeId, TakeIntentResult.source, TakeIntentResult.isTeamTest, nil, TakeIntentResult.isEarlyTesting)
+			LaunchExperienceModule(TakeIntentResult.placeId, TakeIntentResult.source, TakeIntentResult.isTeamTest, nil, TakeIntentResult.isEarlyTesting, if FFlagLuaAppPlayButtonShowedMaturityRating then TakeIntentResult.showedMaturityRating else nil)
 		end
 		return true
 	end

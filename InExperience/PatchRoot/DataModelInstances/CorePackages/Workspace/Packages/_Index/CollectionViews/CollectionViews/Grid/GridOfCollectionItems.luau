@@ -5,7 +5,7 @@ local CryoModule = require(Parent.Cryo)
 local ArgCheckModule = require(Parent.ArgCheck)
 local CalculateRelativeColumnGapModule = require(CollectionViews.Grid.calculateRelativeColumnGap)
 local LuaAppFixCollectionGridWindowAbsoluteCanvasSize = game:DefineFastFlag("LuaAppFixCollectionGridWindowAbsoluteCanvasSize", false)
-local LuaAppGridReuseUnchangedTileElements = game:DefineFastFlag("LuaAppGridReuseUnchangedTileElements", false)
+local LuaAppGridReuseUnchangedTileElements2 = game:DefineFastFlag("LuaAppGridReuseUnchangedTileElements2", false)
 local FFlagLuaAppCollectionGridRemeasureOnMove = require(Parent.SharedFlags).FFlagLuaAppCollectionGridRemeasureOnMove
 local LuaAppCollectionGridScrollSettleMs = game:DefineFastInt("LuaAppCollectionGridScrollSettleMs", 150)
 local config = {
@@ -20,7 +20,7 @@ local config = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), LuaAppFixCollectionGridWindowAbsoluteCanvasSize (copy), FFlagLuaAppCollectionGridRemeasureOnMove (copy), LuaAppCollectionGridScrollSettleMs (copy), LuaAppGridReuseUnchangedTileElements (copy), ArgCheckModule (copy), CalculateRelativeColumnGapModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), LuaAppFixCollectionGridWindowAbsoluteCanvasSize (copy), FFlagLuaAppCollectionGridRemeasureOnMove (copy), LuaAppCollectionGridScrollSettleMs (copy), LuaAppGridReuseUnchangedTileElements2 (copy), ArgCheckModule (copy), CalculateRelativeColumnGapModule (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseRefResult = ReactModule.useRef(nil)
 	local Smallest = math.min(math.ceil(#JoinResult.items / JoinResult.numColumns), JoinResult.maxNumRows)
@@ -164,7 +164,7 @@ return ReactModule.memo(function(p1)
 		JoinResult.onReachedThresholdFromEnd,
 		JoinResult.items
 	})
-	local UseRefResult2 = if LuaAppGridReuseUnchangedTileElements then ReactModule.useRef({}) else nil
+	local UseRefResult2 = if LuaAppGridReuseUnchangedTileElements2 then ReactModule.useRef({}) else nil
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
@@ -175,89 +175,90 @@ return ReactModule.memo(function(p1)
 		LayoutOrder = JoinResult.LayoutOrder,
 		Position = JoinResult.Position
 	}, (ReactModule.useMemo(function()
-		-- upvalues: UseStateResult (copy), Smallest1 (ref), Largest (copy), Largest1 (copy), JoinResult (copy), Smallest (copy), ArgCheckModule (upval), ReactModule (upval), CalculateRelativeColumnGapModule (upval), LuaAppGridReuseUnchangedTileElements (upval), UseRefResult2 (copy), UseStateResult3 (copy)
+		-- upvalues: UseStateResult (copy), Smallest1 (ref), Largest (copy), Largest1 (copy), JoinResult (copy), Smallest (copy), LuaAppGridReuseUnchangedTileElements2 (upval), UseRefResult2 (copy), ArgCheckModule (upval), ReactModule (upval), CalculateRelativeColumnGapModule (upval), UseStateResult3 (copy)
 		local Elements = {}
 		
-		if UseStateResult <= 0 or Smallest1 < UseStateResult then
-			return nil
-		end
-		if Largest <= 0 or Largest1 < Largest then
-			return nil
-		end
-		if JoinResult.numColumns <= 0 or Smallest - UseStateResult < 0 then
-			return nil
-		end
-		ArgCheckModule.assert(UseStateResult >= 1)
-		ArgCheckModule.assert(UseStateResult <= Smallest1 and Smallest1 <= Smallest)
-		
-		if UseStateResult > 1 then
-			local UseStateResultDelta = UseStateResult - 1
-			Elements.Padding = ReactModule.createElement("UIPadding", {
-				PaddingTop = JoinResult.itemSizeBinding:map(function(p2): UDim
-					-- upvalues: UseStateResultDelta (copy), JoinResult (upval)
-					return UDim.new(0, UseStateResultDelta * (p2.Y + JoinResult.verticalPadding))
-				end)
-			})
-		end
-		local NewSmallest = Smallest - UseStateResult + 1
-		ArgCheckModule.assert(NewSmallest >= 1)
-		ArgCheckModule.assert(JoinResult.numColumns >= 1)
-		local NumColumnsDelta = JoinResult.numColumns - 1
-		local NewColumnGap = JoinResult.columnGap + (math.floor(NumColumnsDelta / JoinResult.numColumns * JoinResult.columnGap) * JoinResult.numColumns - JoinResult.columnGap * NumColumnsDelta) / NumColumnsDelta
-		Elements.Layout = ReactModule.createElement("UIGridLayout", {
-			FillDirectionMaxCells = JoinResult.numColumns,
-			CellPadding = if JoinResult.disableRelativeGap then UDim2.new(0, NewColumnGap, 0, JoinResult.verticalPadding) else JoinResult.itemSizeBinding:map(function(p2): UDim2
-				-- upvalues: CalculateRelativeColumnGapModule (upval), JoinResult (upval)
-				return UDim2.new(CalculateRelativeColumnGapModule(JoinResult.numColumns, JoinResult.columnGap, p2.X, JoinResult.sideMargin), 0, 0, JoinResult.verticalPadding)
-			end),
-			CellSize = UDim2.new(1 / JoinResult.numColumns, math.floor(-(NumColumnsDelta / JoinResult.numColumns) * JoinResult.columnGap), 1 / NewSmallest, (math.floor(-((NewSmallest - 1) / NewSmallest) * JoinResult.verticalPadding))),
-			FillDirection = Enum.FillDirection.Horizontal,
-			HorizontalAlignment = Enum.HorizontalAlignment.Left,
-			VerticalAlignment = Enum.VerticalAlignment.Top,
-			SortOrder = Enum.SortOrder.LayoutOrder
-		})
-		ArgCheckModule.assert(Largest >= 1)
-		ArgCheckModule.assert(Largest <= Largest1 and Largest1 <= #JoinResult.items)
-		
-		if LuaAppGridReuseUnchangedTileElements then
-			local Current = UseRefResult2.current
-			local Current1 = {}
-			
-			for i = Largest, Largest1 do
-				if i <= #JoinResult.items then
-					local Ceiled = math.ceil(i / JoinResult.numColumns)
-					local Item = JoinResult.items[i]
-					local CurrentEntry = Current[i]
-					local RenderItemResult = nil
-					local RenderItemResult2 = nil
-					
-					if CurrentEntry and CurrentEntry.entry == Item and (CurrentEntry.renderItem == JoinResult.renderItem and CurrentEntry.rowNum == Ceiled) then
-						RenderItemResult = CurrentEntry.element
-						RenderItemResult2 = CurrentEntry.keyPrefix
-					else
-						RenderItemResult, RenderItemResult2 = JoinResult.renderItem(Item, i, UDim2.fromScale(1, 1), Ceiled)
-					end
-					Current1[i] = {
-						entry = Item,
-						renderItem = JoinResult.renderItem,
-						rowNum = Ceiled,
-						element = RenderItemResult,
-						keyPrefix = RenderItemResult2
-					}
-					Elements[`{RenderItemResult2}{i % (UseStateResult3 * JoinResult.numColumns)}`] = RenderItemResult
-				end
+		if UseStateResult <= 0 or Smallest1 < UseStateResult or Largest <= 0 or Largest1 < Largest or JoinResult.numColumns <= 0 or Smallest - UseStateResult < 0 then
+			if LuaAppGridReuseUnchangedTileElements2 then
+				UseRefResult2.current = {}
 			end
-			UseRefResult2.current = Current1
-			
-			return Elements
+			return nil
 		else
-			for i1 = Largest, Largest1 do
-				if i1 <= #JoinResult.items then
-					local RenderItemResult2_1
-					Elements[`{RenderItemResult2_1}{i1 % (UseStateResult3 * JoinResult.numColumns)}`], RenderItemResult2_1 = JoinResult.renderItem(JoinResult.items[i1], i1, UDim2.fromScale(1, 1), (math.ceil(i1 / JoinResult.numColumns)))
-				end
+			ArgCheckModule.assert(UseStateResult >= 1)
+			ArgCheckModule.assert(UseStateResult <= Smallest1 and Smallest1 <= Smallest)
+			
+			if UseStateResult > 1 then
+				local UseStateResultDelta = UseStateResult - 1
+				Elements.Padding = ReactModule.createElement("UIPadding", {
+					PaddingTop = JoinResult.itemSizeBinding:map(function(p2): UDim
+						-- upvalues: UseStateResultDelta (copy), JoinResult (upval)
+						return UDim.new(0, UseStateResultDelta * (p2.Y + JoinResult.verticalPadding))
+					end)
+				})
 			end
-			return Elements
+			local NewSmallest = Smallest - UseStateResult + 1
+			ArgCheckModule.assert(NewSmallest >= 1)
+			ArgCheckModule.assert(JoinResult.numColumns >= 1)
+			local NumColumnsDelta = JoinResult.numColumns - 1
+			local NewColumnGap = JoinResult.columnGap + (math.floor(NumColumnsDelta / JoinResult.numColumns * JoinResult.columnGap) * JoinResult.numColumns - JoinResult.columnGap * NumColumnsDelta) / NumColumnsDelta
+			Elements.Layout = ReactModule.createElement("UIGridLayout", {
+				FillDirectionMaxCells = JoinResult.numColumns,
+				CellPadding = if JoinResult.disableRelativeGap then UDim2.new(0, NewColumnGap, 0, JoinResult.verticalPadding) else JoinResult.itemSizeBinding:map(function(p2): UDim2
+					-- upvalues: CalculateRelativeColumnGapModule (upval), JoinResult (upval)
+					return UDim2.new(CalculateRelativeColumnGapModule(JoinResult.numColumns, JoinResult.columnGap, p2.X, JoinResult.sideMargin), 0, 0, JoinResult.verticalPadding)
+				end),
+				CellSize = UDim2.new(1 / JoinResult.numColumns, math.floor(-(NumColumnsDelta / JoinResult.numColumns) * JoinResult.columnGap), 1 / NewSmallest, (math.floor(-((NewSmallest - 1) / NewSmallest) * JoinResult.verticalPadding))),
+				FillDirection = Enum.FillDirection.Horizontal,
+				HorizontalAlignment = Enum.HorizontalAlignment.Left,
+				VerticalAlignment = Enum.VerticalAlignment.Top,
+				SortOrder = Enum.SortOrder.LayoutOrder
+			})
+			ArgCheckModule.assert(Largest >= 1)
+			ArgCheckModule.assert(Largest <= Largest1 and Largest1 <= #JoinResult.items)
+			
+			if LuaAppGridReuseUnchangedTileElements2 then
+				local Current = UseRefResult2.current
+				local Current1 = {}
+				local ScaledUseStateResult = UseStateResult3 * JoinResult.numColumns
+				
+				for i = Largest, Largest1 do
+					if i <= #JoinResult.items then
+						local Ceiled = math.ceil(i / JoinResult.numColumns)
+						local Item = JoinResult.items[i]
+						local IRemainder = i % ScaledUseStateResult
+						local CurrentEntry = Current[i]
+						local Element = nil
+						local KeyPrefix = nil
+						
+						if CurrentEntry and CurrentEntry.entry == Item and CurrentEntry.renderItem == JoinResult.renderItem and CurrentEntry.rowNum == Ceiled and CurrentEntry.keySlot == IRemainder then
+							Element = CurrentEntry.element
+							KeyPrefix = CurrentEntry.keyPrefix
+						else
+							Element, KeyPrefix = JoinResult.renderItem(Item, i, UDim2.fromScale(1, 1), Ceiled)
+						end
+						Current1[i] = {
+							entry = Item,
+							renderItem = JoinResult.renderItem,
+							rowNum = Ceiled,
+							keySlot = IRemainder,
+							element = Element,
+							keyPrefix = KeyPrefix
+						}
+						Elements[`{KeyPrefix}{IRemainder}`] = Element
+					end
+				end
+				UseRefResult2.current = Current1
+				
+				return Elements
+			else
+				for i1 = Largest, Largest1 do
+					if i1 <= #JoinResult.items then
+						local RenderItemResult2
+						Elements[`{RenderItemResult2}{i1 % (UseStateResult3 * JoinResult.numColumns)}`], RenderItemResult2 = JoinResult.renderItem(JoinResult.items[i1], i1, UDim2.fromScale(1, 1), (math.ceil(i1 / JoinResult.numColumns)))
+					end
+				end
+				return Elements
+			end
 		end
 	end, {
 		JoinResult.columnGap, JoinResult.numColumns, JoinResult.itemSizeBinding,

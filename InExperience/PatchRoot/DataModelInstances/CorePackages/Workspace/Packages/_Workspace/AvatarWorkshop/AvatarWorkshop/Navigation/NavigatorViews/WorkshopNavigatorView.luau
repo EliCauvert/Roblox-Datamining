@@ -12,18 +12,28 @@ local CurrentAvatarPreviewModule = require(AvatarWorkshop.Components.AvatarPrevi
 local SaveAvatarFlowModule = require(AvatarWorkshop.Components.SaveAvatarFlow.SaveAvatarFlow)
 local WorkshopToastHostModule = require(AvatarWorkshop.Components.WorkshopToastHost.WorkshopToastHost)
 local ScreenTitlesModule = require(AvatarWorkshop.Constants.ScreenTitles)
+local GetActiveLeafRouteModule = require(AvatarWorkshop.Navigation.getActiveLeafRoute)
 local GetActiveRouteModule = require(AvatarWorkshop.Navigation.getActiveRoute)
+local FFlagAvatarWorkshopPreviewCategoryFocusModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewCategoryFocus)
+local UseWorkshopSessionCountersModule = require(AvatarWorkshop.Telemetry.useWorkshopSessionCounters)
+local FFlagAvatarWorkshopTelemetryModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopTelemetry)
 local FFlagAlignSideSheetWindowCloseRight = require(Parent.SharedFlags).FFlagAlignSideSheetWindowCloseRight
 local FFlagAvatarWorkshopAlignCloseRightModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopAlignCloseRight)
 local FFlagAlignSideSheetWindowCloseRight1 = FFlagAlignSideSheetWindowCloseRight or FFlagAvatarWorkshopAlignCloseRightModule
 
 local function WorkshopLayout(p1)
-	-- upvalues: ReactModule (copy), WorkshopWindowContextModule (copy), GetActiveRouteModule (copy), FFlagAlignSideSheetWindowCloseRight1 (copy), TopBarModule (copy), ScreenTitlesModule (copy), RoactNavigationModule (copy), VerticalLayoutModule (copy), CurrentAvatarPreviewModule (copy), FoundationModule (copy), HorizontalLayoutModule (copy)
+	-- upvalues: ReactModule (copy), WorkshopWindowContextModule (copy), GetActiveRouteModule (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy), GetActiveLeafRouteModule (copy), FFlagAlignSideSheetWindowCloseRight1 (copy), TopBarModule (copy), ScreenTitlesModule (copy), RoactNavigationModule (copy), VerticalLayoutModule (copy), CurrentAvatarPreviewModule (copy), FoundationModule (copy), HorizontalLayoutModule (copy)
 	local UseContextResult = ReactModule.useContext(WorkshopWindowContextModule)
 	local Navigation = p1.navigation
 	local ActiveRouteModule = GetActiveRouteModule(Navigation)
 	local RouteName = ActiveRouteModule.routeName
 	local RouteName1 = Navigation.state.routes[1].routeName
+	local v1 = nil
+	
+	if FFlagAvatarWorkshopPreviewCategoryFocusModule then
+		local Params = GetActiveLeafRouteModule(Navigation.state).params
+		v1 = { pageData = if Params then Params.pageData else nil }
+	end
 	local IsRouteNameMatch: boolean = FFlagAlignSideSheetWindowCloseRight1 and (not UseContextResult.verticalLayout and RouteName == RouteName1)
 	local Element = ReactModule.createElement(TopBarModule, {
 		titleKey = ScreenTitlesModule[RouteName],
@@ -42,7 +52,7 @@ local function WorkshopLayout(p1)
 	
 	return if UseContextResult.verticalLayout then ReactModule.createElement(VerticalLayoutModule, {
 		headerSlot = Element,
-		topItemSlot = ReactModule.createElement(CurrentAvatarPreviewModule),
+		topItemSlot = ReactModule.createElement(CurrentAvatarPreviewModule, v1),
 		bottomItemSlot = ReactModule.createElement(FoundationModule.View, { tag = "size-full-full padding-top-xlarge" }, { Content = Element1 }),
 		footerSlot = if Element2 then ReactModule.createElement(FoundationModule.View, {
 			tag = "size-full-0 auto-y padding-top-medium padding-x-xlarge padding-bottom-large"
@@ -53,7 +63,7 @@ local function WorkshopLayout(p1)
 		leftItemSlot = ReactModule.createElement(FoundationModule.View, { tag = "size-full-full" }, { Content = Element1 }),
 		rightItemSlot = ReactModule.createElement(FoundationModule.View, { tag = "col size-full-full" }, {
 			Preview = ReactModule.createElement(FoundationModule.View, { tag = "fill size-full-0", LayoutOrder = 1 }, {
-				AvatarPreview = ReactModule.createElement(CurrentAvatarPreviewModule)
+				AvatarPreview = ReactModule.createElement(CurrentAvatarPreviewModule, v1)
 			}),
 			ActionBar = if Element2 then ReactModule.createElement(FoundationModule.View, {
 				tag = "size-full-0 auto-y padding-medium",
@@ -64,7 +74,10 @@ local function WorkshopLayout(p1)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FoundationModule (copy), WorkshopLayout (copy), SaveAvatarFlowModule (copy), WorkshopToastHostModule (copy)
+	-- upvalues: FFlagAvatarWorkshopTelemetryModule (copy), UseWorkshopSessionCountersModule (copy), GetActiveRouteModule (copy), ReactModule (copy), FoundationModule (copy), WorkshopLayout (copy), SaveAvatarFlowModule (copy), WorkshopToastHostModule (copy)
+	if FFlagAvatarWorkshopTelemetryModule then
+		UseWorkshopSessionCountersModule(GetActiveRouteModule(p1.navigation).routeName)
+	end
 	return ReactModule.createElement(FoundationModule.View, { tag = "size-full-full" }, {
 		Layout = ReactModule.createElement(WorkshopLayout, p1),
 		SaveAvatarFlow = ReactModule.createElement(SaveAvatarFlowModule),

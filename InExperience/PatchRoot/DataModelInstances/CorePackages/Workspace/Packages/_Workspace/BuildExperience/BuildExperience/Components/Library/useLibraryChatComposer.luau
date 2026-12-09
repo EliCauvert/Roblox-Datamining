@@ -7,7 +7,6 @@ local GetLibraryStoreModule = require(BuildExperience.Stores.GetLibraryStore)
 local _ = require(BuildExperience.Stores.GetLibraryStore.createLibraryStore)
 local LibraryTypesModule = require(script.Parent.LibraryTypes)
 local _ = require(BuildExperience.Chat.chatTypes)
-local FFlagBuildExperienceAnswerFormModule = require(BuildExperience.Flags.FFlagBuildExperienceAnswerForm)
 local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
 local FFlagBuildChatAttachPhotosModule = require(BuildExperience.Flags.FFlagBuildChatAttachPhotos)
 local FFlagBuildChatAttachTextFilesModule = require(BuildExperience.Flags.FFlagBuildChatAttachTextFiles)
@@ -15,7 +14,7 @@ local FFlagBuildLibraryAttachPhotosAndFilesModule = require(BuildExperience.Flag
 local _ = require(BuildExperience.Components.ModelPicker.ModelPickerTypes)
 
 return function(Current, p1, IsReadOnly, ModelPicker)
-	-- upvalues: GetLibraryStoreModule (copy), SignalsReactModule (copy), ReactModule (copy), LibraryTypesModule (copy), FFlagBuildExperienceAnswerFormModule (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy), FFlagBuildExperienceComposerDictationModule (copy)
+	-- upvalues: GetLibraryStoreModule (copy), SignalsReactModule (copy), ReactModule (copy), LibraryTypesModule (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy), FFlagBuildExperienceComposerDictationModule (copy)
 	local LibraryStoreModule = GetLibraryStoreModule()
 	local UseSignalStateResult = SignalsReactModule.useSignalState(LibraryStoreModule.getChatResourceRequest)
 	local UseRefResult = ReactModule.useRef(0)
@@ -49,9 +48,9 @@ return function(Current, p1, IsReadOnly, ModelPicker)
 		end
 	end, {})
 	local IsComposerSendBlocked = Current.isComposerSendBlocked or Current.isAssistantResponding and #Current.composerResourceAttachments > 0
-	local AnswerForm = if FFlagBuildExperienceAnswerFormModule then Current.answerForm else nil
-	local LocalToolActions = if FFlagBuildExperienceAnswerFormModule then Current.localToolActions else nil
-	local SubmitAnswerText = if FFlagBuildExperienceAnswerFormModule then Current.submitAnswerText else nil
+	local AnswerForm = Current.answerForm
+	local LocalToolActions = Current.localToolActions
+	local SubmitAnswerText = Current.submitAnswerText
 	ReactModule.useEffect(function()
 		-- upvalues: UseSignalStateResult (copy), UseRefResult (copy), UseResult1 (copy), UseResult (copy), LibraryStoreModule (copy), p1 (copy), AnswerForm (copy), Current (copy)
 		if UseSignalStateResult == nil or UseSignalStateResult.token <= UseRefResult.current then return end

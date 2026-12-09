@@ -5,17 +5,15 @@ local FoundationModule = require(Parent.Foundation)
 local ChatUIPrimitivesModule = require(Parent.ChatUIPrimitives)
 local MessageModule = require(script.Parent.Message)
 local MessageWriterContextModule = require(script.Parent.MessageWriterContext)
-local FFlagExpChatTextChannelWindowWelcomeAndSummaryModule = require(script.Parent.Flags.FFlagExpChatTextChannelWindowWelcomeAndSummary)
 local UseInExperienceLocalizationFunction = ChatUIPrimitivesModule.Hooks.useInExperienceLocalization
 local self = setmetatable({}, { __mode = "k" })
 
 return function(p1, Callback)
-	-- upvalues: MessageWriterContextModule (copy), UseInExperienceLocalizationFunction (copy), ReactModule (copy), FFlagExpChatTextChannelWindowWelcomeAndSummaryModule (copy), SignalsModule (copy), self (copy), MessageModule (copy), FoundationModule (copy)
+	-- upvalues: MessageWriterContextModule (copy), UseInExperienceLocalizationFunction (copy), ReactModule (copy), SignalsModule (copy), self (copy), MessageModule (copy), FoundationModule (copy)
 	local UseMessageWriterResult = MessageWriterContextModule.useMessageWriter()
 	local UseInExperienceLocalizationResult = UseInExperienceLocalizationFunction()
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagExpChatTextChannelWindowWelcomeAndSummaryModule (upval), UseMessageWriterResult (copy), p1 (copy), SignalsModule (upval), Callback (copy), self (upval), UseInExperienceLocalizationResult (copy), MessageModule (upval), FoundationModule (upval)
-		if not FFlagExpChatTextChannelWindowWelcomeAndSummaryModule then return end
+		-- upvalues: UseMessageWriterResult (copy), p1 (copy), SignalsModule (upval), Callback (copy), self (upval), UseInExperienceLocalizationResult (copy), MessageModule (upval), FoundationModule (upval)
 		if not UseMessageWriterResult or p1 == nil then return end
 		if p1.Name ~= "RBXGeneral" then return end
 		return (SignalsModule.createEffect(function(p2)

@@ -8,9 +8,13 @@ return {
 	FFlagBuildAgentAdCampaignCard = require(script.FFlagBuildAgentAdCampaignCard),
 	FFlagBuildExperienceThoughtStatus = require(script.FFlagBuildExperienceThoughtStatus),
 	FFlagBuildExperienceGameListLiveHeader = require(script.FFlagBuildExperienceGameListLiveHeader),
+	FFlagBuildExperienceGameListSaveTitle = require(script.FFlagBuildExperienceGameListSaveTitle),
 	getCreatorAgentChatStore = require(script.getCreatorAgentChatStore),
 	getUnreadStore = require(script.getUnreadStore),
 	unreadGameDots = require(script.unreadGameDots),
+	setUnreadStoreReporter = function(p1)
+		require(script.unreadStoreTelemetry).setReporter(p1)
+	end,
 	createUnreadStore = require(script.createUnreadStore),
 	createCreatorAgentChatStore = require(script.createCreatorAgentChatStore),
 	createMockStore = require(script.createMockStore),

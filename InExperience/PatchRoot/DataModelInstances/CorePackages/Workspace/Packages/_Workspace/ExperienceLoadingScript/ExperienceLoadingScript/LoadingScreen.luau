@@ -45,7 +45,7 @@ else
 	local GetFFlagReportFirstExperienceCancelledModule = require(ExperienceLoadingScript.Flags.GetFFlagReportFirstExperienceCancelled)
 	local Game1 = require(Parent.MockableProxyServices).game
 	local CreateNetworking = ProgressLoadingModule.createNetworking
-	local DisplayOrder: number = if require(Parent.SharedFlags).FFlagIncreaseLoadingScreenOrder then 8 else 7
+	local LOADINGSCREENDISPLAYORDER = require(Parent.ProgressLoading.Constants).LOADING_SCREEN_DISPLAY_ORDER
 	local _Vector2 = Vector2.new(768, 432)
 	local _Color3 = Color3.fromRGB(101, 102, 104)
 	local config = {
@@ -321,10 +321,10 @@ else
 	end
 	
 	function LoadingScreen.renderBackground(p1, p2)
-		-- upvalues: RoactModule (copy), DisplayOrder (ref), ExternalEventConnection (copy), RunService (copy)
+		-- upvalues: RoactModule (copy), LOADINGSCREENDISPLAYORDER (copy), ExternalEventConnection (copy), RunService (copy)
 		return RoactModule.createElement("ScreenGui", {
 			IgnoreGuiInset = true,
-			DisplayOrder = DisplayOrder,
+			DisplayOrder = LOADINGSCREENDISPLAYORDER,
 			ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 		}, {
 			RoactModule.createElement("Frame", {
@@ -566,14 +566,14 @@ else
 	end
 	
 	function LoadingScreen.renderMain(p1, p2)
-		-- upvalues: IsPlatformMatch (copy), config (copy), IsTenFootInterface (copy), RoactModule (copy), DisplayOrder (ref), Loading (copy), IconSize (copy), FFlagLoadingScreenRatingBadge (copy)
+		-- upvalues: IsPlatformMatch (copy), config (copy), IsTenFootInterface (copy), RoactModule (copy), LOADINGSCREENDISPLAYORDER (copy), Loading (copy), IconSize (copy), FFlagLoadingScreenRatingBadge (copy)
 		local IsPortrait = p1.isPortrait
 		local MOBILEPORTRAIT = if IsPlatformMatch then IsPortrait and config.MOBILE_PORTRAIT or config.MOBILE_LANDSCAPE elseif IsTenFootInterface then config.CONSOLE else config.DESKTOP
 		
 		return RoactModule.createElement("ScreenGui", {
 			IgnoreGuiInset = true,
 			OnTopOfCoreBlur = true,
-			DisplayOrder = DisplayOrder + 1,
+			DisplayOrder = LOADINGSCREENDISPLAYORDER + 1,
 			ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 		}, {
 			DarkGradient = RoactModule.createElement("Frame", {

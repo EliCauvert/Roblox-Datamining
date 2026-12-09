@@ -34,11 +34,11 @@ local FFlagProfileCurrentlyPlayingEDPFromCardModule = require(ProfilePlatform.Fl
 local FFlagProfilePlatformImproveGameDetailsAnalytics = require(Parent.SharedFlags).FFlagProfilePlatformImproveGameDetailsAnalytics
 local FFlagJoinabilityCTAContextCopy = require(Parent.SharedFlags).FFlagJoinabilityCTAContextCopy
 local FFlagExperienceGuidelinesRatingDisplayStoreModule = require(Parent.DataHydration.FFlagExperienceGuidelinesRatingDisplayStore)
-local UseGetMinimizedRatingIcon = if require(Parent.SharedFlags).FFlagSocialPlayIarcRatingLogo_DEV and FFlagExperienceGuidelinesRatingDisplayStoreModule then require(Parent.SocialCommon).Hooks.useGetMinimizedRatingIcon else nil
+local UseGetFullRatingIcon = if require(Parent.SharedFlags).FFlagSocialPlayIarcRatingLogo_DEV and FFlagExperienceGuidelinesRatingDisplayStoreModule then require(Parent.SocialCommon).Hooks.useGetFullRatingIcon else nil
 local AppendIarcRatingIconFunction = require(Parent.SocialCommon).Components.appendIarcRatingIcon
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseProfileJsonComponentModule (copy), EnumsModule (copy), UseDispatchFunction (copy), FFlagProfileCurrentlyPlayingEDPFromCardModule (copy), FFlagProfileCurrentlyPlayingEDPFromNameAndThumbnailModule (copy), UseNavigationFunction (copy), UseProfileWrapperContextModule (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (copy), UseRoactServiceFunction (copy), RoactAnalyticsCommonGameEvents (copy), FFlagJoinabilityCTAContextCopy (copy), UseLocalizationFunction (copy), TextKeysModule (copy), UseGetMinimizedRatingIcon (copy), ReactModule (copy), NetworkingGamesModule (copy), UseSelectorFunction (copy), GetDeepValueModule (copy), AppPage (copy), OpenGameDetailsFunction (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), ContentProvider (copy), HorizontalPageMargin (copy), View (copy), StateLayerAffordance (copy), AppendIarcRatingIconFunction (copy), Image (copy), Skeleton (copy), Radius (copy), Text (copy)
+	-- upvalues: UseTokensFunction (copy), UseProfileJsonComponentModule (copy), EnumsModule (copy), UseDispatchFunction (copy), FFlagProfileCurrentlyPlayingEDPFromCardModule (copy), FFlagProfileCurrentlyPlayingEDPFromNameAndThumbnailModule (copy), UseNavigationFunction (copy), UseProfileWrapperContextModule (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (copy), UseRoactServiceFunction (copy), RoactAnalyticsCommonGameEvents (copy), FFlagJoinabilityCTAContextCopy (copy), UseLocalizationFunction (copy), TextKeysModule (copy), UseGetFullRatingIcon (copy), ReactModule (copy), NetworkingGamesModule (copy), UseSelectorFunction (copy), GetDeepValueModule (copy), AppPage (copy), OpenGameDetailsFunction (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), ContentProvider (copy), HorizontalPageMargin (copy), View (copy), StateLayerAffordance (copy), AppendIarcRatingIconFunction (copy), Image (copy), Skeleton (copy), Radius (copy), Text (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseProfileJsonComponentModuleResult = UseProfileJsonComponentModule(EnumsModule.Components.CurrentlyPlaying)
 	local UseDispatchResult = UseDispatchFunction()
@@ -54,8 +54,8 @@ return function(p1)
 	local v1 = nil
 	local v2 = nil
 	
-	if UseGetMinimizedRatingIcon ~= nil then
-		v1, v39 = UseGetMinimizedRatingIcon(if UniverseId == nil then nil else tostring(UniverseId))
+	if UseGetFullRatingIcon ~= nil then
+		v1, v39 = UseGetFullRatingIcon(if UniverseId == nil then nil else tostring(UniverseId))
 	end
 	local Size1300 = UseTokensResult.Size.Size_1300
 	ReactModule.useEffect(function()

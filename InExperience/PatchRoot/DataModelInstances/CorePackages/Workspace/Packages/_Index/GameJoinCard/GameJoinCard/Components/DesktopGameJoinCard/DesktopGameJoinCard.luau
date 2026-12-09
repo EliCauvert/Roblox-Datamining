@@ -33,7 +33,7 @@ local FFlagGameJoinCardContent = SharedFlagsModule.FFlagGameJoinCardContent
 local FFlagLuaAppAddTestIdsForArrow = SharedFlagsModule.FFlagLuaAppAddTestIdsForArrow
 local FFlagSocialPlayIarcRatingLogoDEV = SharedFlagsModule.FFlagSocialPlayIarcRatingLogo_DEV
 local FFlagExperienceGuidelinesRatingDisplayStoreModule = require(Parent.DataHydration.FFlagExperienceGuidelinesRatingDisplayStore)
-local UseGetMinimizedRatingIcon = if FFlagSocialPlayIarcRatingLogoDEV and FFlagExperienceGuidelinesRatingDisplayStoreModule then require(Parent.SocialCommon).Hooks.useGetMinimizedRatingIcon else nil
+local UseGetFullRatingIcon = if FFlagSocialPlayIarcRatingLogoDEV and FFlagExperienceGuidelinesRatingDisplayStoreModule then require(Parent.SocialCommon).Hooks.useGetFullRatingIcon else nil
 local AppendIarcRatingIconFunction = require(Parent.SocialCommon).Components.appendIarcRatingIcon
 local UseGameJoinCardGamepadNavigationFunction = nil
 local AssignPrimaryFocusRefFunction = nil
@@ -50,7 +50,7 @@ local ContextCopyTextKeysModule = require(GameJoinCard.Components.Actions.Contex
 local v1: number = if FFlagSocialPlayIarcRatingLogoDEV and FFlagExperienceGuidelinesRatingDisplayStoreModule then 300 else 260
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseScaledValueFunction (copy), v1 (copy), UseLocalizationFunction (copy), FFlagCoplayHistoryGameJoinCard (copy), ContextCopyTextKeysModule (copy), FFlagSocialPlayIarcRatingLogoDEV (copy), UseGetMinimizedRatingIcon (copy), ReactModule (copy), GetBuilderIconForCurrentPlatformFunction (copy), ViewEDPsourceValues (copy), ViewProfileSourceValues (copy), ControlState (copy), FFlagConsoleOpenGameJoinCard (copy), FFlagDesktopGameJoinCardGamepadSupport (copy), UseGameJoinCardGamepadNavigationFunction (ref), UseComposedRefFunction (copy), FFlagJoinabilityCTARefactor (copy), FFlagGameJoinCardContent (copy), Skeleton (copy), Radius (copy), AssignPrimaryFocusRefFunction (ref), BuildJoinCardActionsComponentModule (copy), Button (copy), FFlagLuaAppAddTestIdsForArrow (copy), FFlagJoinabilityCTAContextCopy (copy), View (copy), AppendIarcRatingIconFunction (copy), Image (copy), FFlagBlockEDPClickthrough (copy), StateLayerAffordance (copy), Text (copy), Icon (copy), IconSize (copy), AgeCheckUpsellCTAModule (copy), ButtonVariant (copy), InputSize (copy), FoundationModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseScaledValueFunction (copy), v1 (copy), UseLocalizationFunction (copy), FFlagCoplayHistoryGameJoinCard (copy), ContextCopyTextKeysModule (copy), FFlagSocialPlayIarcRatingLogoDEV (copy), UseGetFullRatingIcon (copy), ReactModule (copy), GetBuilderIconForCurrentPlatformFunction (copy), ViewEDPsourceValues (copy), ViewProfileSourceValues (copy), ControlState (copy), FFlagConsoleOpenGameJoinCard (copy), FFlagDesktopGameJoinCardGamepadSupport (copy), UseGameJoinCardGamepadNavigationFunction (ref), UseComposedRefFunction (copy), FFlagJoinabilityCTARefactor (copy), FFlagGameJoinCardContent (copy), Skeleton (copy), Radius (copy), AssignPrimaryFocusRefFunction (ref), BuildJoinCardActionsComponentModule (copy), Button (copy), FFlagLuaAppAddTestIdsForArrow (copy), FFlagJoinabilityCTAContextCopy (copy), View (copy), AppendIarcRatingIconFunction (copy), Image (copy), FFlagBlockEDPClickthrough (copy), StateLayerAffordance (copy), Text (copy), Icon (copy), IconSize (copy), AgeCheckUpsellCTAModule (copy), ButtonVariant (copy), InputSize (copy), FoundationModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseScaledValueResult = UseScaledValueFunction(v1)
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -72,8 +72,8 @@ return function(p1)
 	local Size1500 = 0
 	
 	if FFlagSocialPlayIarcRatingLogoDEV then
-		if UseGetMinimizedRatingIcon ~= nil then
-			v2, v45 = UseGetMinimizedRatingIcon(if p1.isOpen then p1.universeId else nil)
+		if UseGetFullRatingIcon ~= nil then
+			v2, v45 = UseGetFullRatingIcon(if p1.isOpen then p1.universeId else nil)
 		end
 		Size1500 = if p1.isConsole then UseTokensResult.Size.Size_1500 else UseTokensResult.Size.Size_1300
 	end

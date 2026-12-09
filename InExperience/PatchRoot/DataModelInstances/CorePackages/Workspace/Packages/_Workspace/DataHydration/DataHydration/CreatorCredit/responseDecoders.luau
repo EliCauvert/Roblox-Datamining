@@ -1,5 +1,5 @@
 ﻿local _ = require(script.Parent.types)
-local FFlagBuildExperienceModelPickerData = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags).FFlagBuildExperienceModelPickerData
+local FFlagDataHydrationAccountReset = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags).FFlagDataHydrationAccountReset
 local config = {
 	BLOCK_REASON_FREE_TRIAL_EXHAUSTED = "FreeTrialExhausted",
 	BLOCK_REASON_DAILY_LIMIT_REACHED = "DailyLimitReached",
@@ -62,7 +62,7 @@ local _ = function(p1)
 end
 
 local function decodeQuotaSummary(p1)
-	-- upvalues: decodeDailyLimitSettings (copy), config (copy), config2 (copy), FFlagBuildExperienceModelPickerData (copy), config1 (copy)
+	-- upvalues: decodeDailyLimitSettings (copy), config (copy), config2 (copy), FFlagDataHydrationAccountReset (copy), config1 (copy)
 	local T = if typeof(p1) == "table" then p1 else {}
 	local Summary = if typeof(T.summary) == "table" then T.summary else T
 	local FreeTrialDailyAllowance = Summary.freeTrialDailyAllowance
@@ -94,7 +94,7 @@ local function decodeQuotaSummary(p1)
 		freeTrialResetPeriod = typeof(FreeTrialResetPeriod) == "string" and config2[FreeTrialResetPeriod] or "Daily"
 	}
 	
-	if FFlagBuildExperienceModelPickerData then
+	if FFlagDataHydrationAccountReset then
 		local BlockDetails1 = Summary.blockDetails
 		
 		if typeof(BlockDetails1) == "table" then

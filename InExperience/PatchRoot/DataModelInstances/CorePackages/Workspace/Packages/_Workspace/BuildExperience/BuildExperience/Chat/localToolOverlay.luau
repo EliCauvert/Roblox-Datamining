@@ -1,10 +1,8 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
-local SignalsModule = require(BuildExperience.Parent.Signals)
-local FFlagBuildExperienceAnswerFormModule = require(BuildExperience.Flags.FFlagBuildExperienceAnswerForm)
+﻿local SignalsModule = require(script:FindFirstAncestor("BuildExperience").Parent.Signals)
 local _ = require(script.Parent.chatTypes)
 
 return function()
-	-- upvalues: SignalsModule (copy), FFlagBuildExperienceAnswerFormModule (copy)
+	-- upvalues: SignalsModule (copy)
 	local Signal, Signal2 = SignalsModule.createSignal({
 		submittedToolCallIds = {},
 		askUserByToolCallId = {},
@@ -14,7 +12,7 @@ return function()
 	local Signal1, Signal2_1 = SignalsModule.createSignal({
 		onAnswerSelectedByToolCallId = {},
 		onAnswerConfirmedByToolCallId = {},
-		onAnswerBackByToolCallId = if FFlagBuildExperienceAnswerFormModule then {} else nil,
+		onAnswerBackByToolCallId = {},
 		onPlanAcceptedByToolCallId = {},
 		onDevProductApprovedByToolCallId = {},
 		onDevProductRejectedByToolCallId = {}
@@ -34,12 +32,12 @@ return function()
 	end
 	
 	local function updateActions(Callback: (any) -> ())
-		-- upvalues: Signal1 (copy), FFlagBuildExperienceAnswerFormModule (upval), Signal2_1 (copy)
+		-- upvalues: Signal1 (copy), Signal2_1 (copy)
 		local SignalResult = Signal1(false)
 		local config = {
 			onAnswerSelectedByToolCallId = table.clone(SignalResult.onAnswerSelectedByToolCallId),
 			onAnswerConfirmedByToolCallId = table.clone(SignalResult.onAnswerConfirmedByToolCallId),
-			onAnswerBackByToolCallId = if FFlagBuildExperienceAnswerFormModule then table.clone(SignalResult.onAnswerBackByToolCallId) else nil,
+			onAnswerBackByToolCallId = table.clone(SignalResult.onAnswerBackByToolCallId),
 			onPlanAcceptedByToolCallId = table.clone(SignalResult.onPlanAcceptedByToolCallId),
 			onDevProductApprovedByToolCallId = table.clone(SignalResult.onDevProductApprovedByToolCallId),
 			onDevProductRejectedByToolCallId = table.clone(SignalResult.onDevProductRejectedByToolCallId)
@@ -94,9 +92,9 @@ return function()
 			end)
 		end,
 		setAnswerAction = function(p1, p2, p3, p4)
-			-- upvalues: updateActions (copy), FFlagBuildExperienceAnswerFormModule (upval)
+			-- upvalues: updateActions (copy)
 			updateActions(function(p5)
-				-- upvalues: p1 (copy), p2 (copy), p3 (copy), FFlagBuildExperienceAnswerFormModule (upval), p4 (copy)
+				-- upvalues: p1 (copy), p2 (copy), p3 (copy), p4 (copy)
 				p5.onAnswerSelectedByToolCallId[p1] = p2
 				
 				if p3 == nil then
@@ -104,26 +102,22 @@ return function()
 				else
 					p5.onAnswerConfirmedByToolCallId[p1] = p3
 				end
-				if FFlagBuildExperienceAnswerFormModule then
-					if p4 ~= nil then
-						p5.onAnswerBackByToolCallId[p1] = p4
-						
-						return
-					end
+				if p4 == nil then
 					p5.onAnswerBackByToolCallId[p1] = nil
+					
+					return
+				else
+					p5.onAnswerBackByToolCallId[p1] = p4
 				end
 			end)
 		end,
 		removeAnswerAction = function(p1)
-			-- upvalues: updateActions (copy), FFlagBuildExperienceAnswerFormModule (upval)
+			-- upvalues: updateActions (copy)
 			updateActions(function(p2)
-				-- upvalues: p1 (copy), FFlagBuildExperienceAnswerFormModule (upval)
+				-- upvalues: p1 (copy)
 				p2.onAnswerSelectedByToolCallId[p1] = nil
 				p2.onAnswerConfirmedByToolCallId[p1] = nil
-				
-				if FFlagBuildExperienceAnswerFormModule then
-					p2.onAnswerBackByToolCallId[p1] = nil
-				end
+				p2.onAnswerBackByToolCallId[p1] = nil
 			end)
 		end,
 		setPlanAction = function(p1, p2)

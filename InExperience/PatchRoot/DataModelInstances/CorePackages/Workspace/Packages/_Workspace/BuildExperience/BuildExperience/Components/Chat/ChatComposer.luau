@@ -100,8 +100,7 @@ return function(Frame)
 			local Value = Frame.text:getValue()
 			local SplitPastedTextModuleResult = SplitPastedTextModule(Value, Text, Current.getCursorPosition() or -1)
 			
-			if SplitPastedTextModuleResult ~= nil then
-				Frame.onTextPasted(SplitPastedTextModuleResult.pastedText)
+			if SplitPastedTextModuleResult ~= nil and Frame.onTextPasted(SplitPastedTextModuleResult.pastedText) then
 				task.defer(function()
 					-- upvalues: Frame (upval), Value (copy), Current (copy), SplitPastedTextModuleResult (copy)
 					Frame.onChanged(Value)

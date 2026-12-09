@@ -17,6 +17,10 @@ local _ = require(v1.parser.beta.LinkProcessor)
 local _ = require(v1.parser.block.MatchedBlockParser)
 local _ = require(v1.parser.block.ParserState)
 local _ = require(v1.parser.beta.Position)
+local _ = require(v1.ext.gfm.tables.TableBlock)
+local _ = require(v1.ext.gfm.tables.TableBody)
+local _ = require(v1.ext.gfm.tables.TableHead)
+local _ = require(v1.ext.gfm.tables.TableRow)
 local _ = require(v1.node.Visitor)
 
 return {
@@ -102,6 +106,10 @@ return {
 		Gfm = table.freeze({
 			Strikethrough = table.freeze({
 				StrikethroughExtension = require(v1.ext.gfm.strikethrough.StrikethroughExtension)
+			}),
+			Tables = table.freeze({
+				TableCell = require(v1.ext.gfm.tables.TableCell),
+				TablesExtension = require(v1.ext.gfm.tables.TablesExtension)
 			})
 		})
 	}),

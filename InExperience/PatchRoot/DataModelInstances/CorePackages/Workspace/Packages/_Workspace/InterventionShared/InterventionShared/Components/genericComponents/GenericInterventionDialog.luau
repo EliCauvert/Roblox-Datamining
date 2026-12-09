@@ -40,7 +40,6 @@ local UseSinkCoreShortcutsModule = require(InterventionShared.Hooks.useSinkCoreS
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseWebViewModule = require(InterventionShared.Hooks.useWebView)
 local FFlagInterventionDialogBlockExperienceInputModule = require(InterventionShared.Flags.FFlagInterventionDialogBlockExperienceInput)
-local FFlagNavigateToSafetyDashboardForAppeals = require(Parent.SharedFlags).FFlagNavigateToSafetyDashboardForAppeals
 local FFlagUFRDialogContentCutoffFixModule = require(InterventionShared.Flags.FFlagUFRDialogContentCutoffFix)
 local IconsActionsAccept = Images["icons/actions/accept"]
 
@@ -49,7 +48,7 @@ local function _(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), UseRefFunction (copy), UseInterventionPlacementModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), FFlagNavigateToSafetyDashboardForAppeals (copy), UrlBuilder (copy), UseWebViewModule (copy), LinkingProtocol (copy), UseInterventionFocusRootModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagInterventionDialogBlockExperienceInputModule (copy), UseSinkCoreShortcutsModule (copy), UseEffectFunction (copy), InterventionAnalyticsModule (copy), UseCallbackFunction (copy), PostDismissInterventionModule (copy), NotificationModalsManagerModule (copy), IconsActionsAccept (copy), VRService (copy), ReactModule (copy), Text (copy), View (copy), Divider (copy), EvidenceFieldModule (copy), FFlagUFRDialogContentCutoffFixModule (copy), Badge (copy), BadgeVariant (copy), IconName (copy), IconPosition (copy), IconVariant (copy), CryoModule (copy), Button (copy), ButtonVariant (copy), ButtonSize (copy), Dialog (copy), DialogSize (copy), InterventionDialogLoadingSkeletonModule (copy), InterventionDialogFooterModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseRefFunction (copy), UseInterventionPlacementModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), UrlBuilder (copy), UseWebViewModule (copy), LinkingProtocol (copy), UseInterventionFocusRootModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagInterventionDialogBlockExperienceInputModule (copy), UseSinkCoreShortcutsModule (copy), UseEffectFunction (copy), InterventionAnalyticsModule (copy), UseCallbackFunction (copy), PostDismissInterventionModule (copy), NotificationModalsManagerModule (copy), IconsActionsAccept (copy), VRService (copy), ReactModule (copy), Text (copy), View (copy), Divider (copy), EvidenceFieldModule (copy), FFlagUFRDialogContentCutoffFixModule (copy), Badge (copy), BadgeVariant (copy), IconName (copy), IconPosition (copy), IconVariant (copy), CryoModule (copy), Button (copy), ButtonVariant (copy), ButtonSize (copy), Dialog (copy), DialogSize (copy), InterventionDialogLoadingSkeletonModule (copy), InterventionDialogFooterModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local InterventionId = p1.interventionId
 	local InterventionId1 = if InterventionId == "" then nil else InterventionId
@@ -69,8 +68,8 @@ return ReactModule.memo(function(p1)
 	local UseInterventionPlacementModuleResult = UseInterventionPlacementModule()
 	local UseLocalizationResult = UseLocalizationFunction(ConstantsModule.localizationKeys)
 	local IsUsePreferredInputResultMatch = UsePreferredInputFunction() == ResponsiveModule.Input.Directional
-	local ViolationResult = if FFlagNavigateToSafetyDashboardForAppeals then if ViolationUid1 then UrlBuilder.static.safetyDashboard.violation({ id = ViolationUid1 }) else UrlBuilder.static.safetyDashboard.violations() else UrlBuilder.static.appealsPortal.main()
-	local UseWebViewModuleResult = UseWebViewModule(ViolationResult, if FFlagNavigateToSafetyDashboardForAppeals then UseLocalizationResult.AccountStatusTitleText else UseLocalizationResult.AppealsPortalTitleText)
+	local ViolationResult = if ViolationUid1 then UrlBuilder.static.safetyDashboard.violation({ id = ViolationUid1 }) else UrlBuilder.static.safetyDashboard.violations()
+	local UseWebViewModuleResult = UseWebViewModule(ViolationResult, UseLocalizationResult.AccountStatusTitleText)
 	local Default = LinkingProtocol.default
 	local UseInterventionFocusRootModuleResult = UseInterventionFocusRootModule({
 		isAutoFocusRoot = true,

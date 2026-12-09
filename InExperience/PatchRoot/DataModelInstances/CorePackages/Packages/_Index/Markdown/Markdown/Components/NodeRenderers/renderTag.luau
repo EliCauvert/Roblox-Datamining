@@ -38,15 +38,16 @@ local config = {
 	code = code,
 	kbd = code
 }
+local RecycledElementsModule = require(script.Parent.recycledElements)
 
 return function(p1, p2)
-	-- upvalues: ImageElement (copy), ReactModule (copy), JoinTagsModule (copy), FoundationModule (copy), MergeContextsModule (copy), Flags (copy), DashModule (copy), NodeTypeModule (copy), config (copy)
+	-- upvalues: RecycledElementsModule (copy), ImageElement (copy), ReactModule (copy), JoinTagsModule (copy), FoundationModule (copy), MergeContextsModule (copy), Flags (copy), DashModule (copy), NodeTypeModule (copy), config (copy)
 	if p1.text == "img" then
 		local Size = p2.imageStyles.size
 		local Width = if p1.attributes and p1.attributes.width then p1.attributes.width else Size.Width.Offset
 		local Height = if p1.attributes and p1.attributes.height then p1.attributes.height else Size.Height.Offset
 		
-		return if p2.isInline then ImageElement.new({
+		return if p2.isInline and p2.recycledInlineLayout then RecycledElementsModule.image(p2.recycledInlineLayout, if p1.attributes and p1.attributes.src then tostring(p1.attributes.src) else "", tonumber(Width) or Size.Width.Offset, tonumber(Height) or Size.Height.Offset, p2.imageStyles) elseif p2.isInline then ImageElement.new({
 			LayoutOrder = p1.index,
 			Image = if p1.attributes and p1.attributes.src then p1.attributes.src else "",
 			Size = UDim2.fromOffset(Width, Height),
@@ -99,7 +100,7 @@ return function(p1, p2)
 	else
 		local Href = p1.attributes and p1.attributes.href
 		
-		if p1.text == "a" and (Href and p2.renderers and p2.renderers.LINK) then
+		if p1.text == "a" and Href and p2.renderers and p2.renderers.LINK then
 			return p2.renderers.LINK(DashModule.join(p1, {
 				attributes = DashModule.join(p1.attributes, { url = Href })
 			}), p2)

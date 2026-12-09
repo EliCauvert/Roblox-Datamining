@@ -17,7 +17,10 @@ return function(Frame)
 			Size = UDim2.fromOffset(CardSize.X, CardSize.Y),
 			testId = `{TestId}.Card{LayoutOrder}`
 		}, {
-			Content = card.render({ isSelected = LayoutOrder == Frame.selectedIndex })
+			Content = card.render({
+				isSelected = LayoutOrder == Frame.selectedIndex,
+				distanceFromSelected = math.abs(LayoutOrder - Frame.selectedIndex)
+			})
 		})
 	end
 	return ReactModule.createElement(View, {

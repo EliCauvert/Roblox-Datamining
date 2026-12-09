@@ -3,18 +3,26 @@ local CryoModule = require(Parent.Cryo)
 local DataHydrationModule = require(Parent.DataHydration)
 local _ = require(Parent.DiscoveryTypes)
 local TutilsModule = require(Parent.tutils)
+local FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon = require(Parent.SharedFlags).FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon
 local config = { creator = true }
 
-local function toStoreItem(p1)
+local function toStoreItem(StoreItem)
+	-- upvalues: FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon (copy)
 	return {
-		universeId = p1.universeId,
-		rootPlaceId = p1.placeId,
-		name = p1.name,
-		playerCount = p1.playerCount,
-		contentMaturity = p1.contentMaturity,
-		gameMinimumAge = p1.minimumAge,
-		gameAgeDisplayName = p1.ageRecommendationDisplayName,
-		creator = if p1.creatorId or p1.creatorName then { id = p1.creatorId, name = p1.creatorName } else nil
+		universeId = StoreItem.universeId,
+		rootPlaceId = StoreItem.placeId,
+		name = StoreItem.name,
+		playerCount = StoreItem.playerCount,
+		contentMaturity = StoreItem.contentMaturity,
+		gameMinimumAge = StoreItem.minimumAge,
+		gameAgeDisplayName = StoreItem.ageRecommendationDisplayName,
+		creator = if StoreItem.creatorId or StoreItem.creatorName then { id = StoreItem.creatorId, name = StoreItem.creatorName } else nil,
+		ratingAuthority = if FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon then StoreItem.ratingAuthority else nil,
+		ageRatingDisplayText = if FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon then StoreItem.ageRatingDisplayText else nil,
+		ratingMinimizedIconContentId = if FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon then StoreItem.ratingMinimizedIconContentId else nil,
+		ratingMinimizedIconAspectRatio = if FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon then StoreItem.ratingMinimizedIconAspectRatio else nil,
+		ratingFullIconContentId = if FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon then StoreItem.ratingFullIconContentId else nil,
+		ratingFullIconAspectRatio = if FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon then StoreItem.ratingFullIconAspectRatio else nil
 	}
 end
 

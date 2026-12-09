@@ -2,11 +2,9 @@
 local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
 local ReactModule = require(Parent.React)
-local LocalizationModule = require(Parent.Localization)
-local MomentsCommonModule = require(Parent.MomentsCommon)
 local LaunchGameFunction = require(Parent.GameLaunch).LaunchGame
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
-local Analytics = MomentsCommonModule.Analytics
+local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local Analytics = require(Parent.MomentsCommon).Analytics
 local EventNames = Analytics.EventNames
 local FireAnalyticsEventFunction = Analytics.fireAnalyticsEvent
 local ConstantsModule = require(Moments.Constants)
@@ -21,6 +19,8 @@ local GetToastStoreModule = require(Moments.Stores.GetToastStore)
 local ListenForTeleportFailureModule = require(script.Parent.listenForTeleportFailure)
 local FFlagMomentsPlayEventModule = require(Moments.Flags.FFlagMomentsPlayEvent)
 local FFlagMomentsRecommendationFeedTypeModule = require(Moments.Flags.FFlagMomentsRecommendationFeedType)
+local FFlagMomentsShowIarcRatingModule = require(Moments.Flags.FFlagMomentsShowIarcRating)
+local FFlagGameJoinRatingContextParams = require(Parent.SharedFlags).FFlagGameJoinRatingContextParams
 local config = { joining = ConstantsModule1.LocalizationKeys.joining }
 
 local function _(Following)
@@ -29,7 +29,7 @@ local function _(Following)
 end
 
 return function()
-	-- upvalues: UseLocalizationFunction (copy), config (copy), UseMomentsSessionFunction (copy), ReactModule (copy), GetMomentsPreferencesStoreModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), Analytics (copy), FFlagMomentsRecommendationFeedTypeModule (copy), HttpService (copy), EmitRecommendationActionModule (copy), ConstantsModule (copy), MomentsFeedTypeModule (copy), GetToastStoreModule (copy), SessionUtilModule (copy), FFlagMomentsPlayEventModule (copy), Moments (copy), ListenForTeleportFailureModule (copy), LaunchGameFunction (copy), ConstantsModule1 (copy)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), UseMomentsSessionFunction (copy), ReactModule (copy), GetMomentsPreferencesStoreModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), Analytics (copy), FFlagMomentsRecommendationFeedTypeModule (copy), HttpService (copy), EmitRecommendationActionModule (copy), ConstantsModule (copy), MomentsFeedTypeModule (copy), GetToastStoreModule (copy), SessionUtilModule (copy), FFlagMomentsPlayEventModule (copy), Moments (copy), ListenForTeleportFailureModule (copy), LaunchGameFunction (copy), ConstantsModule1 (copy), FFlagMomentsShowIarcRatingModule (copy), FFlagGameJoinRatingContextParams (copy)
 	local UseLocalizationResult = UseLocalizationFunction(config)
 	local UseMomentsSessionResult = UseMomentsSessionFunction()
 	local UseRefResult = ReactModule.useRef(nil)
@@ -45,7 +45,7 @@ return function()
 	end, {})
 	
 	return ReactModule.useCallback(function(p1, p2, ViewId)
-		-- upvalues: GetMomentsPreferencesStoreModule (upval), UseRefResult (copy), UseMomentsSessionResult (copy), FireAnalyticsEventFunction (upval), EventNames (upval), Analytics (upval), FFlagMomentsRecommendationFeedTypeModule (upval), HttpService (upval), EmitRecommendationActionModule (upval), ConstantsModule (upval), MomentsFeedTypeModule (upval), GetToastStoreModule (upval), UseLocalizationResult (copy), SessionUtilModule (upval), FFlagMomentsPlayEventModule (upval), Moments (upval), ListenForTeleportFailureModule (upval), LaunchGameFunction (upval), ConstantsModule1 (upval)
+		-- upvalues: GetMomentsPreferencesStoreModule (upval), UseRefResult (copy), UseMomentsSessionResult (copy), FireAnalyticsEventFunction (upval), EventNames (upval), Analytics (upval), FFlagMomentsRecommendationFeedTypeModule (upval), HttpService (upval), EmitRecommendationActionModule (upval), ConstantsModule (upval), MomentsFeedTypeModule (upval), GetToastStoreModule (upval), UseLocalizationResult (copy), SessionUtilModule (upval), FFlagMomentsPlayEventModule (upval), Moments (upval), ListenForTeleportFailureModule (upval), LaunchGameFunction (upval), ConstantsModule1 (upval), FFlagMomentsShowIarcRatingModule (upval), FFlagGameJoinRatingContextParams (upval)
 		local MomentsPreferencesStoreModule = GetMomentsPreferencesStoreModule(false)
 		
 		if UseRefResult.current ~= nil then
@@ -110,6 +110,9 @@ return function()
 			UseRefResult.current = nil
 			MomentsPreferencesStoreModule.setTeleporting(false)
 		end)
-		LaunchGameFunction(tostring(P2), ConstantsModule1.JoinReferralPage, { moments_play_intent_id = Guid }, nil, ConstantsModule1.JoinLaunchSource)
+		LaunchGameFunction(tostring(P2), ConstantsModule1.JoinReferralPage, {
+			moments_play_intent_id = Guid,
+			universeId = if FFlagMomentsShowIarcRatingModule and FFlagGameJoinRatingContextParams and p1.universeId > 0 then p1.universeId else nil
+		}, nil, ConstantsModule1.JoinLaunchSource)
 	end, { UseLocalizationResult.joining, UseMomentsSessionResult })
 end

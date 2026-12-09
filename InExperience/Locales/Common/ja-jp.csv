@@ -1531,7 +1531,6 @@ Feature.AgeVerificationUpsell.Modal.ContentText,"このバーチャル空間に�
 Feature.AgeVerificationUpsell.Modal.Title,
 Feature.AgeVerificationUpsell.Title.AgeSettingsRedirect,設定で年齢確認を受ける
 Feature.AppealsPortal.Action.OK,
-Feature.AppealsPortal.Label.ReportAndAppeals,違反と異議申し立て
 Feature.Avatar.Action.AddNewMakeupLook,新しいルックを追加
 Feature.Avatar.Action.Cancel,
 Feature.Avatar.Action.CancelSelection,選択をキャンセル
@@ -4288,6 +4287,23 @@ Feature.Moments.Label.VoiceTimeoutBody,ボイスオーバーの生成がタイ�
 Feature.Moments.Label.VoiceTooManyNumbersError,スクリプトに含まれる桁数が多すぎます
 Feature.Moments.Label.WriteComment,コメントを書く
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,近接
+Feature.Moments.Reframe.Distance.Far,遠隔
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,方向を逆転
+Feature.Moments.Reframe.Editor.Section.Adjust,
+Feature.Moments.Reframe.Editor.Section.Camera,カメラを選択
+Feature.Moments.Reframe.Editor.Section.Distance,距離
+Feature.Moments.Reframe.Editor.Section.Frame,トリミング
+Feature.Moments.Reframe.Editor.Title,再フレーム
+Feature.Moments.Reframe.Preset.Above,上から
+Feature.Moments.Reframe.Preset.Action,複数アングルを自動切りかえ
+Feature.Moments.Reframe.Preset.Drone,ドローン
+Feature.Moments.Reframe.Preset.Follow,後ろから
+Feature.Moments.Reframe.Preset.Front,前から
+Feature.Moments.Reframe.Preset.Orbit,周囲を回転
+Feature.Moments.Reframe.Preset.YourCamera,ご利用のカメラ
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,コメント
 Feature.Moments.Title.CommentsWithCappedCount,{count}件以上のコメント
 Feature.Moments.Title.CommentsWithCount,{count}件のコメント
@@ -4416,6 +4432,7 @@ Feature.PlayerSearchResults.Label.YouAreFriends,友達になりました
 Feature.PrivateServers.Action.CreatePrivateServer,プライベートサーバーを作成
 Feature.PrivateServers.Action.FreeWithBlackbird,Plusで無料
 Feature.PrivateServers.Action.Generate,生成
+Feature.PrivateServers.Description.AnyFriendCanJoin,友達なら誰でも、招待なしでいつでも参加できます。サーバー設定の「友達の参加を許可」と同じ設定です。
 Feature.PrivateServers.Description.FriendsAllowed,友達リストにいる人は誰でも招待なしで参加できます
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studioは、プライベートサーバーの購入には対応していません。
 Feature.PrivateServers.Description.VipServersNotSupported,このゲームはプライベートサーバーに対応していません。
@@ -4423,6 +4440,7 @@ Feature.PrivateServers.Heading.ConfigurePrivateServer,プライベートサー�
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,このリンクを持っている人は誰でも参加できます
 Feature.PrivateServers.Label.FriendsAllowed,許可された友達
 Feature.PrivateServers.Label.InThisServer,このサーバー上
+Feature.PrivateServers.Label.LetAllFriendsJoin,すべての友達の参加を許可
 Feature.PrivateServers.Label.OwnersServer,{displayName}のサーバー
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,プライベートサーバーリンクを生成する
 Feature.PrivateServers.Label.PrivateServerLink,プライベートサーバーリンク

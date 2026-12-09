@@ -1,11 +1,12 @@
 ﻿local Parent = script:FindFirstAncestor("RoactUtils").Parent
-local UserInputService = game:GetService("UserInputService")
+local UserInputService = require(Parent.MockableProxyServices).UserInputService
 local ReactModule = require(Parent.React)
+local FixIsTvRemoteDeviceOnDisconnect = game:DefineFastFlag("FixIsTvRemoteDeviceOnDisconnect", false)
 local FFlagLuaSupportMicroGamepadPreferredInput = require(Parent.SharedFlags).FFlagLuaSupportMicroGamepadPreferredInput
 local ButtonCenter = if game:GetEngineFeature("EnableMicroGamepadKeycodes") then Enum.KeyCode.ButtonCenter else Enum.KeyCode.Return
 
 return function()
-	-- upvalues: ReactModule (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), UserInputService (copy), ButtonCenter (copy)
+	-- upvalues: ReactModule (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), UserInputService (copy), ButtonCenter (copy), FixIsTvRemoteDeviceOnDisconnect (copy)
 	local UseResult = ReactModule.useCallback(function(): boolean
 		-- upvalues: FFlagLuaSupportMicroGamepadPreferredInput (upval), UserInputService (upval), ButtonCenter (upval)
 		local IsPreferredInputMatch: boolean = FFlagLuaSupportMicroGamepadPreferredInput and UserInputService.PreferredInput == Enum.PreferredInput.MicroGamepad
@@ -25,11 +26,15 @@ return function()
 		return UseResult()
 	end)
 	ReactModule.useEffect(function()
-		-- upvalues: UserInputService (upval), UseStateResult2 (copy), UseResult (copy)
+		-- upvalues: UserInputService (upval), UseStateResult2 (copy), UseResult (copy), FixIsTvRemoteDeviceOnDisconnect (upval)
 		local GamepadConnectedConnection = UserInputService.GamepadConnected:Connect(function()
 			-- upvalues: UseStateResult2 (upval), UseResult (upval)
 			UseStateResult2(UseResult())
 		end)
+		local GamepadDisconnectedConnection = if FixIsTvRemoteDeviceOnDisconnect then UserInputService.GamepadDisconnected:Connect(function()
+			-- upvalues: UseStateResult2 (upval), UseResult (upval)
+			UseStateResult2(UseResult())
+		end) else nil
 		local Connection = UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(function()
 			-- upvalues: UseStateResult2 (upval), UseResult (upval)
 			UseStateResult2(UseResult())
@@ -37,8 +42,12 @@ return function()
 		UseStateResult2(UseResult())
 		
 		return function()
-			-- upvalues: GamepadConnectedConnection (copy), Connection (copy)
+			-- upvalues: GamepadConnectedConnection (copy), FixIsTvRemoteDeviceOnDisconnect (upval), GamepadDisconnectedConnection (ref), Connection (copy)
 			GamepadConnectedConnection:Disconnect()
+			
+			if FixIsTvRemoteDeviceOnDisconnect then
+				GamepadDisconnectedConnection:Disconnect()
+			end
 			Connection:Disconnect()
 		end
 	end, { UseResult })

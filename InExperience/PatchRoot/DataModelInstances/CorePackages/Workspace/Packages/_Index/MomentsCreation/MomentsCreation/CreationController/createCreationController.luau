@@ -28,6 +28,7 @@ local GetFFlagMomentsGenerateTextInTextOverlayModule = require(MomentsCreation.F
 local FFlagMomentsTextOverlayOnPhotosModule = require(MomentsCreation.Flags.FFlagMomentsTextOverlayOnPhotos)
 local FFlagMomentsAvatarMomentAutoAddMusicModule = require(MomentsCreation.Flags.FFlagMomentsAvatarMomentAutoAddMusic)
 local FIntMomentsAvatarMomentAutoAddMusicTopNModule = require(MomentsCreation.Flags.FIntMomentsAvatarMomentAutoAddMusicTopN)
+local FFlagMomentsReframeToolModule = require(MomentsCreation.Flags.FFlagMomentsReframeTool)
 local FFlagMomentsCreateAvatarPosts = require(Parent.SharedFlags).FFlagMomentsCreateAvatarPosts
 local FFlagMomentsRenderCreatePostStatus = require(Parent.SharedFlags).FFlagMomentsRenderCreatePostStatus
 local FFlagMomentsAvatarLookPublishErrors = require(Parent.SharedFlags).FFlagMomentsAvatarLookPublishErrors
@@ -46,7 +47,7 @@ local CreateComputedFunction = SignalsModule.createComputed
 local CreateSignalFunction = SignalsModule.createSignal
 
 return function(p1)
-	-- upvalues: DefaultCreationToolsModule (copy), CreationToolRegistryModule (copy), SessionManager (copy), FunnelEventNames (copy), MomentsCreation (copy), ConstantsModule (copy), FIntMomentsAvatarMomentAutoAddMusicTopNModule (copy), FFlagMomentsCreateAvatarPosts (copy), CreationFlowStateModule (copy), FFlagMomentsAvatarMomentAutoAddMusicModule (copy), CreateSignalFunction (copy), FFlagMomentsRenderCreatePostStatus (copy), CreateComputedFunction (copy), GetFFlagEnableMomentTextGenerationFunction (copy), IsAvatarMomentModule (copy), MomentTypeModule (copy), GetFFlagMomentsTTSAudioOverlayModule (copy), CreateCapturePreviewControllerModule (copy), CreateTTSAudioManagerModule (copy), CryoModule (copy), MakeCreationEventFieldsModule (copy), GetFFlagMomentsCreationSaveDraftFunction (copy), MomentsDraftStorageModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), FFlagMomentsCreationGalleryExitAnalytics (copy), MomentsCommonModule (copy), CreateEditSessionModule (copy), GetFFlagMomentsTTSStartTimePositioningModule (copy), ClampTtsStartTimeModule (copy), FFlagMomentTextGenerationFilteredSignal (copy), Parent (copy), FFlagMomentsAvatarLookPublishErrors (copy), DialogTypeModule (copy), FFlagMomentsCreationSkipPublishWithoutCaptureModule (copy), FFlagMomentsTTSDraftRestoreModule (copy), FFlagMomentsCommentsCreatorControlModule (copy), FFlagMomentsTTSPublishMetadataEditsModule (copy), FFlagMomentsTTSVoiceSelectorModule (copy), FFlagMomentsTextOverlayV2Redesign (copy), FFlagMomentsTextOverlayOnPhotosModule (copy), MakeDefaultTextOverlayEditModule (copy), GetFFlagMomentsGenerateTextInTextOverlayModule (copy)
+	-- upvalues: DefaultCreationToolsModule (copy), FFlagMomentsReframeToolModule (copy), CreationToolRegistryModule (copy), SessionManager (copy), FunnelEventNames (copy), MomentsCreation (copy), ConstantsModule (copy), FIntMomentsAvatarMomentAutoAddMusicTopNModule (copy), FFlagMomentsCreateAvatarPosts (copy), CreationFlowStateModule (copy), FFlagMomentsAvatarMomentAutoAddMusicModule (copy), CreateSignalFunction (copy), FFlagMomentsRenderCreatePostStatus (copy), CreateComputedFunction (copy), GetFFlagEnableMomentTextGenerationFunction (copy), IsAvatarMomentModule (copy), MomentTypeModule (copy), GetFFlagMomentsTTSAudioOverlayModule (copy), CreateCapturePreviewControllerModule (copy), CreateTTSAudioManagerModule (copy), CryoModule (copy), MakeCreationEventFieldsModule (copy), GetFFlagMomentsCreationSaveDraftFunction (copy), MomentsDraftStorageModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), FFlagMomentsCreationGalleryExitAnalytics (copy), MomentsCommonModule (copy), CreateEditSessionModule (copy), GetFFlagMomentsTTSStartTimePositioningModule (copy), ClampTtsStartTimeModule (copy), FFlagMomentTextGenerationFilteredSignal (copy), Parent (copy), FFlagMomentsAvatarLookPublishErrors (copy), DialogTypeModule (copy), FFlagMomentsCreationSkipPublishWithoutCaptureModule (copy), FFlagMomentsTTSDraftRestoreModule (copy), FFlagMomentsCommentsCreatorControlModule (copy), FFlagMomentsTTSPublishMetadataEditsModule (copy), FFlagMomentsTTSVoiceSelectorModule (copy), FFlagMomentsTextOverlayV2Redesign (copy), FFlagMomentsTextOverlayOnPhotosModule (copy), MakeDefaultTextOverlayEditModule (copy), GetFFlagMomentsGenerateTextInTextOverlayModule (copy)
 	local Store = p1.store
 	local Host = p1.host or {}
 	local List = DefaultCreationToolsModule
@@ -62,6 +63,16 @@ return function(p1)
 		for _, value in DefaultCreationToolsModule do
 			if t[value.kind] then
 				table.insert(List, value)
+			end
+		end
+	end
+	if FFlagMomentsReframeToolModule and Host.excludeToolKinds ~= nil then
+		local List1 = List
+		List = {}
+		
+		for _, value1 in List1 do
+			if table.find(Host.excludeToolKinds, value1.kind) == nil then
+				table.insert(List, value1)
 			end
 		end
 	end
@@ -113,11 +124,11 @@ return function(p1)
 	GetActiveSessionFunction = Store.getActiveSession
 	SetActiveSessionFunction = Store.setActiveSession
 	local Signal, Signal2 = CreateSignalFunction(nil)
-	local Callback1 = nil
 	local Callback = nil
+	local Callback1 = nil
 	
 	if FFlagMomentsRenderCreatePostStatus then
-		Callback1, Callback = CreateSignalFunction(false)
+		Callback, Callback1 = CreateSignalFunction(false)
 	end
 	local Computed = CreateComputedFunction(function(p2)
 		-- upvalues: Store (copy), Registry (copy)
@@ -365,15 +376,15 @@ return function(p1)
 	end
 	
 	local function settlePublishResult(Promise)
-		-- upvalues: Parent (upval), FFlagMomentsRenderCreatePostStatus (upval), Callback (ref), Host (copy), FFlagMomentsAvatarLookPublishErrors (upval), dismiss (copy)
+		-- upvalues: Parent (upval), FFlagMomentsRenderCreatePostStatus (upval), Callback1 (ref), Host (copy), FFlagMomentsAvatarLookPublishErrors (upval), dismiss (copy)
 		local PromiseModule = require(Parent.Promise)
 		
 		if FFlagMomentsRenderCreatePostStatus and PromiseModule.is(Promise) then
-			Callback(true)
+			Callback1(true)
 			
 			local function _(p5, p6)
-				-- upvalues: Callback (upval), Host (upval), FFlagMomentsAvatarLookPublishErrors (upval), dismiss (upval)
-				Callback(false)
+				-- upvalues: Callback1 (upval), Host (upval), FFlagMomentsAvatarLookPublishErrors (upval), dismiss (upval)
+				Callback1(false)
 				
 				if Host.onPublishFinished ~= nil then
 					if FFlagMomentsAvatarLookPublishErrors and p6 ~= nil then
@@ -388,11 +399,11 @@ return function(p1)
 			end
 			
 			Promise:andThen(function(Result)
-				-- upvalues: FFlagMomentsAvatarLookPublishErrors (upval), Callback (upval), Host (upval), dismiss (upval)
+				-- upvalues: FFlagMomentsAvatarLookPublishErrors (upval), Callback1 (upval), Host (upval), dismiss (upval)
 				if FFlagMomentsAvatarLookPublishErrors and type(Result) == "table" then
 					local IsDidPublish = Result.didPublish == true
 					local ErrorMessageKey = Result.errorMessageKey
-					Callback(false)
+					Callback1(false)
 					
 					if Host.onPublishFinished ~= nil then
 						if FFlagMomentsAvatarLookPublishErrors and ErrorMessageKey ~= nil then
@@ -408,7 +419,7 @@ return function(p1)
 					end
 				else
 					local Result1 = type(Result) == "boolean" and Result
-					Callback(false)
+					Callback1(false)
 					
 					if Host.onPublishFinished ~= nil then
 						Host.onPublishFinished(Result1)
@@ -418,8 +429,8 @@ return function(p1)
 					end
 				end
 			end, function()
-				-- upvalues: Callback (upval), Host (upval)
-				Callback(false)
+				-- upvalues: Callback1 (upval), Host (upval)
+				Callback1(false)
 				
 				if Host.onPublishFinished ~= nil then
 					Host.onPublishFinished(false)
@@ -640,10 +651,10 @@ return function(p1)
 		end,
 		getSelectedVoiceId = Signal3,
 		setSelectedVoiceId = Signal2_2,
-		getIsPublishing = Callback1,
+		getIsPublishing = Callback,
 		publish = function()
-			-- upvalues: FFlagMomentsRenderCreatePostStatus (upval), Callback1 (ref), Store (copy), Host (copy), Signal2 (copy), DialogTypeModule (upval), dismissModal (copy), FFlagMomentsCreationSkipPublishWithoutCaptureModule (upval), p1 (copy), v2 (ref), FFlagMomentsAvatarMomentAutoAddMusicModule (upval), FFlagMomentsTTSDraftRestoreModule (upval), FFlagMomentTextGenerationFilteredSignal (upval), emitGeneratedTextFeedback (copy), SessionManager (upval), FunnelEventNames (upval), Preview (copy), FFlagMomentsCommentsCreatorControlModule (upval), Computed (copy), CryoModule (upval), MakeCreationEventFieldsModule (upval), EventNames (upval), GetFFlagEnableMomentTextGenerationFunction (upval), GetFFlagMomentsTTSAudioOverlayModule (upval), FFlagMomentsTTSPublishMetadataEditsModule (upval), FFlagMomentsTTSVoiceSelectorModule (upval), GetFFlagMomentsTTSStartTimePositioningModule (upval), TtsAudio (ref), FFlagMomentsTextOverlayV2Redesign (upval), makeMusicAutoAddPublishFields (copy), FireAnalyticsEventModule (upval), MomentsCommonModule (upval), settlePublishResult (copy), dismiss (copy)
-			if FFlagMomentsRenderCreatePostStatus and Callback1(false) then return end
+			-- upvalues: FFlagMomentsRenderCreatePostStatus (upval), Callback (ref), Store (copy), Host (copy), Signal2 (copy), DialogTypeModule (upval), dismissModal (copy), FFlagMomentsCreationSkipPublishWithoutCaptureModule (upval), p1 (copy), v2 (ref), FFlagMomentsAvatarMomentAutoAddMusicModule (upval), FFlagMomentsTTSDraftRestoreModule (upval), FFlagMomentTextGenerationFilteredSignal (upval), emitGeneratedTextFeedback (copy), SessionManager (upval), FunnelEventNames (upval), Preview (copy), FFlagMomentsCommentsCreatorControlModule (upval), Computed (copy), CryoModule (upval), MakeCreationEventFieldsModule (upval), EventNames (upval), GetFFlagEnableMomentTextGenerationFunction (upval), GetFFlagMomentsTTSAudioOverlayModule (upval), FFlagMomentsTTSPublishMetadataEditsModule (upval), FFlagMomentsTTSVoiceSelectorModule (upval), GetFFlagMomentsTTSStartTimePositioningModule (upval), TtsAudio (ref), FFlagMomentsTextOverlayV2Redesign (upval), makeMusicAutoAddPublishFields (copy), FireAnalyticsEventModule (upval), MomentsCommonModule (upval), settlePublishResult (copy), dismiss (copy)
+			if FFlagMomentsRenderCreatePostStatus and Callback(false) then return end
 			local Description = Store.getDescription(false)
 			
 			if Host.isTextFiltered ~= nil and Host.isTextFiltered(Description) then

@@ -1,7 +1,7 @@
 ﻿local HttpService = game:GetService("HttpService")
 local AcpProtocolModule = require(script.Parent.Acp.AcpProtocol)
 local _ = require(script.Parent.types)
-local FFlagBuildExperienceModelPickerData = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags).FFlagBuildExperienceModelPickerData
+local FFlagDataHydrationAccountReset = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags).FFlagDataHydrationAccountReset
 local CreateCreatorAgentChatStoreModule = require(script.Parent.createCreatorAgentChatStore)
 
 local function _()
@@ -49,7 +49,7 @@ local function httpStatusForCode(Code): number
 end
 
 return function(p1)
-	-- upvalues: AcpProtocolModule (copy), streamWords (copy), FFlagBuildExperienceModelPickerData (copy), jsonError (copy), httpStatusForCode (copy), jsonOk (copy), HttpService (copy), CreateCreatorAgentChatStoreModule (copy)
+	-- upvalues: AcpProtocolModule (copy), streamWords (copy), FFlagDataHydrationAccountReset (copy), jsonError (copy), httpStatusForCode (copy), jsonOk (copy), HttpService (copy), CreateCreatorAgentChatStoreModule (copy)
 	local P8 = p1 or {}
 	local ChunkDelay = P8.chunkDelay or 0.04
 	local t = {}
@@ -450,7 +450,7 @@ return function(p1)
 			}, nil
 		end,
 		[AcpProtocolModule.Methods.SessionNew] = function(p6)
-			-- upvalues: AcpProtocolModule (upval), Count (ref), t (copy), FFlagBuildExperienceModelPickerData (upval), P8 (copy)
+			-- upvalues: AcpProtocolModule (upval), Count (ref), t (copy), FFlagDataHydrationAccountReset (upval), P8 (copy)
 			local ExtractSessionNewProjectResult = AcpProtocolModule.extractSessionNewProject(p6)
 			
 			if ExtractSessionNewProjectResult == nil then
@@ -471,7 +471,7 @@ return function(p1)
 				project = ExtractSessionNewProjectResult
 			}
 			
-			if FFlagBuildExperienceModelPickerData and P8.models ~= nil then
+			if FFlagDataHydrationAccountReset and P8.models ~= nil then
 				return {
 					sessionId = MockName,
 					_meta = { _roblox = { models = P8.models } }
@@ -517,7 +517,7 @@ return function(p1)
 			return { sessions = List }, nil
 		end,
 		[AcpProtocolModule.Methods.SessionLoad] = function(p7)
-			-- upvalues: t (copy), AcpProtocolModule (upval), FFlagBuildExperienceModelPickerData (upval), P8 (copy)
+			-- upvalues: t (copy), AcpProtocolModule (upval), FFlagDataHydrationAccountReset (upval), P8 (copy)
 			local Entry = t[p7.sessionId]
 			local v2 = nil
 			local config = nil
@@ -538,7 +538,7 @@ return function(p1)
 				return {
 					_meta = {
 						_roblox = {
-							models = if FFlagBuildExperienceModelPickerData then P8.models else nil,
+							models = if FFlagDataHydrationAccountReset then P8.models else nil,
 							universeId = if v2.project == nil then nil else v2.project.universeId
 						}
 					}
@@ -683,7 +683,7 @@ return function(p1)
 	}
 	
 	local function dispatch(p7)
-		-- upvalues: AcpProtocolModule (upval), t (copy), jsonError (upval), httpStatusForCode (upval), runResponder (copy), FFlagBuildExperienceModelPickerData (upval), jsonOk (upval), config (copy)
+		-- upvalues: AcpProtocolModule (upval), t (copy), jsonError (upval), httpStatusForCode (upval), runResponder (copy), FFlagDataHydrationAccountReset (upval), jsonOk (upval), config (copy)
 		if p7.method == AcpProtocolModule.Methods.SessionPrompt then
 			local Entry = t[p7.params.sessionId]
 			local v2 = nil
@@ -705,7 +705,7 @@ return function(p1)
 				v2.updatedUtc = DateTime.now():ToIsoDate()
 				runResponder(p7.id, p7.params.sessionId, p7.params.prompt or {})
 				
-				return if FFlagBuildExperienceModelPickerData then { statusCode = 202, responseBody = "" } else jsonOk(p7.id, {})
+				return if FFlagDataHydrationAccountReset then { statusCode = 202, responseBody = "" } else jsonOk(p7.id, {})
 			end
 		else
 			local Entry1 = config[p7.method]

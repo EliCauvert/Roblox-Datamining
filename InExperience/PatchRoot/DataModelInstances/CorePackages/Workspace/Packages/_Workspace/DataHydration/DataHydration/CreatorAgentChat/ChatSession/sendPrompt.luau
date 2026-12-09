@@ -3,22 +3,22 @@ local SharedFlagsModule = require(Parent.SharedFlags)
 local SignalsModule = require(Parent.Signals)
 local _ = require(script.Parent.Parent.types)
 local SendConfigurationModule = require(script.Parent.Parent.sendConfiguration)
-local FFlagBuildExperienceModelPickerData = SharedFlagsModule.FFlagBuildExperienceModelPickerData
+local FFlagDataHydrationAccountReset = SharedFlagsModule.FFlagDataHydrationAccountReset
 local FFlagBuildExperiencePromptFailureTelemetry = SharedFlagsModule.FFlagBuildExperiencePromptFailureTelemetry
 local FFlagBuildExperienceLibrary = SharedFlagsModule.FFlagBuildExperienceLibrary
 local FFlagBuildExperienceChatOpenId = SharedFlagsModule.FFlagBuildExperienceChatOpenId
 
 return {
 	createSendPrompt = function(p1)
-		-- upvalues: FFlagBuildExperienceChatOpenId (copy), FFlagBuildExperienceModelPickerData (copy), SendConfigurationModule (copy), SignalsModule (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), FFlagBuildExperienceLibrary (copy)
+		-- upvalues: FFlagBuildExperienceChatOpenId (copy), FFlagDataHydrationAccountReset (copy), SendConfigurationModule (copy), SignalsModule (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), FFlagBuildExperienceLibrary (copy)
 		return {
 			sendPrompt = function(p2)
-				-- upvalues: FFlagBuildExperienceChatOpenId (upval), p1 (copy), FFlagBuildExperienceModelPickerData (upval), SendConfigurationModule (upval), SignalsModule (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), FFlagBuildExperienceLibrary (upval)
+				-- upvalues: FFlagBuildExperienceChatOpenId (upval), p1 (copy), FFlagDataHydrationAccountReset (upval), SendConfigurationModule (upval), SignalsModule (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), FFlagBuildExperienceLibrary (upval)
 				local SendChatOpenId = if FFlagBuildExperienceChatOpenId and p1.getSendChatOpenId ~= nil then p1.getSendChatOpenId() else nil
-				local CaptureResult = if FFlagBuildExperienceModelPickerData and p2.sendConfiguration ~= nil then SendConfigurationModule.capture(p2.sendConfiguration.tier, p2.sendConfiguration.experiment) else nil
-				local Model = if CaptureResult == nil then if FFlagBuildExperienceModelPickerData then p2.model else nil else CaptureResult.tier
+				local CaptureResult = if FFlagDataHydrationAccountReset and p2.sendConfiguration ~= nil then SendConfigurationModule.capture(p2.sendConfiguration.tier, p2.sendConfiguration.experiment) else nil
+				local Model = if CaptureResult == nil then if FFlagDataHydrationAccountReset then p2.model else nil else CaptureResult.tier
 				
-				if FFlagBuildExperienceModelPickerData then
+				if FFlagDataHydrationAccountReset then
 					assert(CaptureResult == nil or (p2.model == nil or p2.model == Model), "conflicting model tiers")
 					local Model1 = p2.promptMeta and (p2.promptMeta._roblox and p2.promptMeta._roblox.model)
 					assert(Model == nil or (Model1 == nil or Model1 == Model), "conflicting model tiers")
@@ -61,17 +61,17 @@ return {
 				end
 				
 				local function start()
-					-- upvalues: Flag (ref), Flag4 (ref), FFlagBuildExperienceModelPickerData (upval), p2 (copy), fireCompleted (copy), p1 (upval), Signal2_1 (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), Model (copy), CaptureResult (copy), FFlagBuildExperienceChatOpenId (upval), SendChatOpenId (copy), v1 (ref), Signal2 (copy), Callback1 (ref), Callback (ref), SignalsModule (upval), FFlagBuildExperienceLibrary (upval), Flag3 (ref), Flag2 (ref)
+					-- upvalues: Flag (ref), Flag4 (ref), FFlagDataHydrationAccountReset (upval), p2 (copy), fireCompleted (copy), p1 (upval), Signal2_1 (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), Model (copy), CaptureResult (copy), FFlagBuildExperienceChatOpenId (upval), SendChatOpenId (copy), v1 (ref), Signal2 (copy), Callback1 (ref), Callback (ref), SignalsModule (upval), FFlagBuildExperienceLibrary (upval), Flag3 (ref), Flag2 (ref)
 					if not Flag then
 						Flag = true
 						task.spawn(function()
-							-- upvalues: Flag4 (upval), FFlagBuildExperienceModelPickerData (upval), p2 (upval), fireCompleted (upval), p1 (upval), Signal2_1 (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), Model (upval), CaptureResult (upval), FFlagBuildExperienceChatOpenId (upval), SendChatOpenId (upval), v1 (upval), Signal2 (upval), Callback1 (upval), Callback (upval), SignalsModule (upval), FFlagBuildExperienceLibrary (upval), Flag3 (upval), Flag2 (upval)
-							if Flag4 or FFlagBuildExperienceModelPickerData and p2.isCancelled ~= nil and p2.isCancelled() then
+							-- upvalues: Flag4 (upval), FFlagDataHydrationAccountReset (upval), p2 (upval), fireCompleted (upval), p1 (upval), Signal2_1 (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), Model (upval), CaptureResult (upval), FFlagBuildExperienceChatOpenId (upval), SendChatOpenId (upval), v1 (upval), Signal2 (upval), Callback1 (upval), Callback (upval), SignalsModule (upval), FFlagBuildExperienceLibrary (upval), Flag3 (upval), Flag2 (upval)
+							if Flag4 or FFlagDataHydrationAccountReset and p2.isCancelled ~= nil and p2.isCancelled() then
 								fireCompleted(nil)
 								
 								return
 							end
-							if not FFlagBuildExperienceModelPickerData then
+							if not FFlagDataHydrationAccountReset then
 								local EnsureInitializedResult, EnsureInitializedResult2, EnsureInitializedResult3 = p1.ensureInitialized()
 								
 								if not EnsureInitializedResult then
@@ -87,20 +87,20 @@ return {
 							end
 							local EnsureCasSessionResult2 = nil
 							local EnsureCasSessionResult = nil
-							if FFlagBuildExperienceModelPickerData then
+							if FFlagDataHydrationAccountReset then
 								EnsureCasSessionResult, EnsureCasSessionResult2 = p1.ensureCasSession(Model, p2.isCancelled, CaptureResult, true, if FFlagBuildExperienceChatOpenId then SendChatOpenId else nil)
 							else
 								EnsureCasSessionResult, EnsureCasSessionResult2 = p1.ensureCasSession(Model, nil, nil, nil, if FFlagBuildExperienceChatOpenId then SendChatOpenId else nil)
 							end
 							if EnsureCasSessionResult == nil then
-								if not FFlagBuildExperienceModelPickerData or EnsureCasSessionResult2 ~= nil then
+								if not FFlagDataHydrationAccountReset or EnsureCasSessionResult2 ~= nil then
 									Signal2_1(EnsureCasSessionResult2 or { stage = "session_new" })
 								end
 								fireCompleted(nil)
 								
 								return
 							else
-								if Flag4 or FFlagBuildExperienceModelPickerData and (p2.isCancelled ~= nil and p2.isCancelled() or p2.expectedSessionId ~= nil and p2.expectedSessionId ~= EnsureCasSessionResult) then
+								if Flag4 or FFlagDataHydrationAccountReset and (p2.isCancelled ~= nil and p2.isCancelled() or p2.expectedSessionId ~= nil and p2.expectedSessionId ~= EnsureCasSessionResult) then
 									fireCompleted(nil)
 									
 									return
@@ -126,10 +126,10 @@ return {
 									onDroppedChatMessage = p2.onDroppedChatMessage
 								})
 								Callback = SignalsModule.createEffect(function(p3)
-									-- upvalues: SessionPromptResult (copy), FFlagBuildExperienceModelPickerData (upval), SessionPromptResult2 (ref), FFlagBuildExperienceLibrary (upval), p2 (upval), Flag3 (upval), Flag2 (upval), fireCompleted (upval)
+									-- upvalues: SessionPromptResult (copy), FFlagDataHydrationAccountReset (upval), SessionPromptResult2 (ref), FFlagBuildExperienceLibrary (upval), p2 (upval), Flag3 (upval), Flag2 (upval), fireCompleted (upval)
 									local StateResult = SessionPromptResult.state(p3)
 									
-									if FFlagBuildExperienceModelPickerData and SessionPromptResult2 ~= nil and (StateResult.status == "streaming" or (StateResult.status == "succeeded" or FFlagBuildExperienceLibrary and (SessionPromptResult.isAccepted(p3) and not StateResult.isDone))) then
+									if FFlagDataHydrationAccountReset and SessionPromptResult2 ~= nil and (StateResult.status == "streaming" or (StateResult.status == "succeeded" or FFlagBuildExperienceLibrary and (SessionPromptResult.isAccepted(p3) and not StateResult.isDone))) then
 										SessionPromptResult2()
 										SessionPromptResult2 = nil
 									end

@@ -4,5 +4,6 @@
 	AutoPause = "auto_pause",
 	AutoChunk = "auto_chunk",
 	SafetyIntervention = "safety_intervention",
+	RateLimited = "rate_limited",
 	MicStolen = "mic_stolen"
 }

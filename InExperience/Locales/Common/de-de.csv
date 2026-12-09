@@ -1456,7 +1456,6 @@ Feature.AgeVerificationUpsell.Modal.ContentText,"Verifiziere dein Alter, um auf 
 Feature.AgeVerificationUpsell.Modal.Title,
 Feature.AgeVerificationUpsell.Title.AgeSettingsRedirect,Führe eine Altersprüfung in den Einstellungen durch
 Feature.AppealsPortal.Action.OK,
-Feature.AppealsPortal.Label.ReportAndAppeals,Verstöße & Widersprüche
 Feature.Avatar.Action.AddNewMakeupLook,Neuen Look hinzufügen
 Feature.Avatar.Action.Cancel,
 Feature.Avatar.Action.CancelSelection,Auswahl abbrechen
@@ -4213,6 +4212,23 @@ Feature.Moments.Label.VoiceTimeoutBody,Zeitüberschreitung bei der Erstellung de
 Feature.Moments.Label.VoiceTooManyNumbersError,Das Skript enthält zu viele Ziffern
 Feature.Moments.Label.WriteComment,Verfasse einen Kommentar
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,Nah
+Feature.Moments.Reframe.Distance.Far,Fern
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,Richtung umkehren
+Feature.Moments.Reframe.Editor.Section.Adjust,Kameraeinstellungen
+Feature.Moments.Reframe.Editor.Section.Camera,Wähle eine Kamera aus
+Feature.Moments.Reframe.Editor.Section.Distance,Entfernung
+Feature.Moments.Reframe.Editor.Section.Frame,Zuschneiden
+Feature.Moments.Reframe.Editor.Title,Neu ausrichten
+Feature.Moments.Reframe.Preset.Above,Oben
+Feature.Moments.Reframe.Preset.Action,Action-Aufnahme
+Feature.Moments.Reframe.Preset.Drone,Drohne
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,Vorne
+Feature.Moments.Reframe.Preset.Orbit,Orbit
+Feature.Moments.Reframe.Preset.YourCamera,Deine Kamera
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Kommentare
 Feature.Moments.Title.CommentsWithCappedCount,Über {count} Kommentare
 Feature.Moments.Title.CommentsWithCount,{count} Kommentare
@@ -4342,6 +4358,7 @@ Feature.PlayerSearchResults.Label.YouAreFriends,Ihr seid befreundet
 Feature.PrivateServers.Action.CreatePrivateServer,Privaten Server erstellen
 Feature.PrivateServers.Action.FreeWithBlackbird,Mit Plus-Abo gratis
 Feature.PrivateServers.Action.Generate,Generieren
+Feature.PrivateServers.Description.AnyFriendCanJoin,Alle Freunde können jederzeit ohne Einladung mitmachen. Dies funktioniert genauso wie die Option “Freunde erlaubt” in deinen Servereinstellungen.
 Feature.PrivateServers.Description.FriendsAllowed,Jede Person auf deiner Freundschaftsliste kann ohne Einladung mitmachen
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Käufe von privaten Servern werden in Studio nicht unterstützt.
 Feature.PrivateServers.Description.VipServersNotSupported,Dieses Spiel unterstützt keine privaten Server.
@@ -4349,6 +4366,7 @@ Feature.PrivateServers.Heading.ConfigurePrivateServer,Privaten Server konfigurie
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,Alle mit diesem Link können mitmachen
 Feature.PrivateServers.Label.FriendsAllowed,Freunde erlaubt
 Feature.PrivateServers.Label.InThisServer,Auf diesem Server
+Feature.PrivateServers.Label.LetAllFriendsJoin,Alle Freunde mitmachen lassen
 Feature.PrivateServers.Label.OwnersServer,Server von {displayName}
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,Privaten Serverlink generieren
 Feature.PrivateServers.Label.PrivateServerLink,Privater Serverlink

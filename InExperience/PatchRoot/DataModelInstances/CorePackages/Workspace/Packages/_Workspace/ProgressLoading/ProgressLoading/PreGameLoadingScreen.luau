@@ -13,24 +13,19 @@ local ResponsiveModule = require(Parent.Responsive)
 local CachedPolicyServiceModule = require(Parent.CachedPolicyService)
 local LoadingScreenViewModule = require(script.Parent.LoadingScreenView)
 local IsTiltLoadingScreenEnabledModule = require(script.Parent.TiltLoadingScreen.isTiltLoadingScreenEnabled)
-local GetDeferredAssetStoreModule = require(script.Parent.Stores.GetDeferredAssetStore)
+local GetIsPregameLoadingModule = require(script.Parent.Stores.getIsPregameLoading)
 local PregameOverrideModule = require(script.Parent.Stores.PregameOverride)
 local GetJoiningPlaceModule = require(script.Parent.getJoiningPlace)
 local CreateNetworkingModule = require(script.Parent.createNetworking)
 local Url = require(Parent.Http).Url
-local EngineFeatureEnableDeferredAssetManagerServiceModule = require(ProgressLoading.Flags.EngineFeatureEnableDeferredAssetManagerService)
 local FFlagBuildExperienceLibrary = require(Parent.SharedFlags).FFlagBuildExperienceLibrary
-local DeferredAssetManagerService = if EngineFeatureEnableDeferredAssetManagerServiceModule then game:GetService("DeferredAssetManagerService") else nil
+local EngineFeatureDeferredRbxmLuaControlledSwapModule = require(ProgressLoading.Flags.EngineFeatureDeferredRbxmLuaControlledSwap)
+local FFlagPregameHoldSwitchToGameModule = require(ProgressLoading.Flags.FFlagPregameHoldSwitchToGame)
+local UseHoldSwitchToGameModule = require(ProgressLoading.Hooks.useHoldSwitchToGame)
+local DeferredAssetManagerService = if require(ProgressLoading.Flags.EngineFeatureEnableDeferredAssetManagerService) then game:GetService("DeferredAssetManagerService") else nil
 local NewResult = RoduxModule.Store.new(function(p1)
 	return p1 or {}
 end, {})
-
-local function getIsLoadingAssets(p1)
-	-- upvalues: GetDeferredAssetStoreModule (copy)
-	local DeferredAssetStoreModule = GetDeferredAssetStoreModule(p1)
-	
-	return if DeferredAssetStoreModule then DeferredAssetStoreModule.getDownloadStatus(p1) == Enum.PrefetchDownloadStatus.InProgress or DeferredAssetStoreModule.getPregameLoadingScreenOnly(p1) else false
-end
 
 local function onCancel()
 	-- upvalues: DeferredAssetManagerService (copy)
@@ -55,10 +50,14 @@ local function PregameOverrideScreen(p1)
 end
 
 return ReactModule.memo(function(_)
-	-- upvalues: SignalsReactModule (copy), getIsLoadingAssets (copy), GetJoiningPlaceModule (copy), ReactModule (copy), FFlagBuildExperienceLibrary (copy), PregameOverrideModule (copy), ResponsiveModule (copy), IsTiltLoadingScreenEnabledModule (copy), MarketplaceService (copy), Url (copy), CreateNetworkingModule (copy), CachedPolicyServiceModule (copy), PregameOverrideScreen (copy), DeferredAssetManagerService (copy), onCancel (copy), RoactRoduxModule (copy), NewResult (copy), UiModeStyleProvider (copy), ColorMode (copy), Constants (copy), LoadingScreenViewModule (copy)
-	local UseSignalStateResult = SignalsReactModule.useSignalState(getIsLoadingAssets)
+	-- upvalues: SignalsReactModule (copy), GetIsPregameLoadingModule (copy), GetJoiningPlaceModule (copy), FFlagPregameHoldSwitchToGameModule (copy), EngineFeatureDeferredRbxmLuaControlledSwapModule (copy), UseHoldSwitchToGameModule (copy), DeferredAssetManagerService (copy), ReactModule (copy), FFlagBuildExperienceLibrary (copy), PregameOverrideModule (copy), ResponsiveModule (copy), IsTiltLoadingScreenEnabledModule (copy), MarketplaceService (copy), Url (copy), CreateNetworkingModule (copy), CachedPolicyServiceModule (copy), PregameOverrideScreen (copy), onCancel (copy), RoactRoduxModule (copy), NewResult (copy), UiModeStyleProvider (copy), ColorMode (copy), Constants (copy), LoadingScreenViewModule (copy)
+	local UseSignalStateResult = SignalsReactModule.useSignalState(GetIsPregameLoadingModule)
 	local JoiningPlaceId = if UseSignalStateResult then GetJoiningPlaceModule.getJoiningPlaceId() else 0
 	local JoiningUniverseId = if UseSignalStateResult then GetJoiningPlaceModule.getJoiningUniverseId() else 0
+	
+	if FFlagPregameHoldSwitchToGameModule and EngineFeatureDeferredRbxmLuaControlledSwapModule then
+		UseHoldSwitchToGameModule(UseSignalStateResult and JoiningPlaceId > 0, DeferredAssetManagerService)
+	end
 	local UseSignalStateResult1 = nil
 	local UseRefResult = ReactModule.useRef(nil)
 	

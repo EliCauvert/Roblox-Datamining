@@ -21,7 +21,7 @@ local RpcDecoderModule = require(script.Parent.rpcDecoder)
 local GetFundingErrorModule = require(script.Parent.getFundingError)
 local _ = require(script.Parent.types)
 local WithCsrfRetryModule = require(DataHydration.withCsrfRetry)
-local FFlagBuildExperienceModelPickerData = SharedFlagsModule.FFlagBuildExperienceModelPickerData
+local FFlagDataHydrationAccountReset = SharedFlagsModule.FFlagDataHydrationAccountReset
 local FFlagBuildExperienceChatOpenId = SharedFlagsModule.FFlagBuildExperienceChatOpenId
 local FFlagBuildExperiencePromptFailureTelemetry = SharedFlagsModule.FFlagBuildExperiencePromptFailureTelemetry
 local FFlagBuildExperienceLibrary = SharedFlagsModule.FFlagBuildExperienceLibrary
@@ -69,7 +69,7 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: WithCsrfRetryModule (copy), HttpClientModule (copy), AcpProtocolModule (copy), config (copy), FFlagBuildExperienceModelPickerData (copy), SignalsUtilsModule (copy), RpcDecoderModule (copy), FFlagBuildExperienceChatOpenId (copy), SignalsModule (copy), OnTerminalModule (copy), appendSessionListEntries (copy), FFlagBuildAgentAdCampaignCardModule (copy), DecodeAdCampaignToolCallStatusResultModule (copy), CreateTurnHandleModule (copy), ExperimentOverrideModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), ClassifyRequestFailureModule (copy), GetFundingErrorModule (copy), HistoryIngestModule (copy), FFlagBuildExperienceGameListLiveHeaderModule (copy), SessionRegistryModule (copy), ConstantsModule (copy), IngestFrameHandlerModule (copy), FFlagBuildAgentAdCampaignToolCallStatusFallback (copy)
+	-- upvalues: WithCsrfRetryModule (copy), HttpClientModule (copy), AcpProtocolModule (copy), config (copy), FFlagDataHydrationAccountReset (copy), SignalsUtilsModule (copy), RpcDecoderModule (copy), FFlagBuildExperienceChatOpenId (copy), SignalsModule (copy), OnTerminalModule (copy), appendSessionListEntries (copy), FFlagBuildAgentAdCampaignCardModule (copy), DecodeAdCampaignToolCallStatusResultModule (copy), CreateTurnHandleModule (copy), ExperimentOverrideModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), ClassifyRequestFailureModule (copy), GetFundingErrorModule (copy), HistoryIngestModule (copy), FFlagBuildExperienceGameListLiveHeaderModule (copy), SessionRegistryModule (copy), ConstantsModule (copy), IngestFrameHandlerModule (copy), FFlagBuildAgentAdCampaignToolCallStatusFallback (copy)
 	local P5 = p1 or {}
 	local Network = P5.network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork())
 	local BaseUrl = P5.baseUrl or AcpProtocolModule.acpUrl()
@@ -103,7 +103,7 @@ return function(p1)
 	end
 	
 	local ActiveTurns = createActiveTurns()
-	local SessionScopedSignal = if FFlagBuildExperienceModelPickerData then SignalsUtilsModule.createSessionScopedSignal(createActiveTurns) else function(_)
+	local SessionScopedSignal = if FFlagDataHydrationAccountReset then SignalsUtilsModule.createSessionScopedSignal(createActiveTurns) else function(_)
 		-- upvalues: ActiveTurns (copy)
 		return ActiveTurns
 	end
@@ -233,13 +233,13 @@ return function(p1)
 	end
 	
 	local function sessionNew(p2)
-		-- upvalues: FFlagBuildExperienceModelPickerData (upval), rpcCallSync (copy), AcpProtocolModule (upval), FFlagBuildExperienceChatOpenId (upval)
+		-- upvalues: FFlagDataHydrationAccountReset (upval), rpcCallSync (copy), AcpProtocolModule (upval), FFlagBuildExperienceChatOpenId (upval)
 		assert(p2 ~= nil, "sessionNew requires params")
 		assert(typeof(p2.project) == "table", "sessionNew requires params.project")
 		assert(typeof(p2.project.universeId) == "number", "sessionNew requires params.project.universeId")
 		assert(typeof(p2.project.placeId) == "number", "sessionNew requires params.project.placeId")
 		
-		if FFlagBuildExperienceModelPickerData then
+		if FFlagDataHydrationAccountReset then
 			local Model = p2.model
 			assert(Model == nil or (Model == "default" or Model == "advanced"), "invalid model tier")
 		end
@@ -247,7 +247,7 @@ return function(p1)
 			cwd = p2.cwd or "/",
 			mcpServers = p2.mcpServers,
 			project = p2.project,
-			model = if FFlagBuildExperienceModelPickerData then p2.model else nil,
+			model = if FFlagDataHydrationAccountReset then p2.model else nil,
 			experiment = p2.experiment,
 			application = p2.application,
 			chatOpenId = if FFlagBuildExperienceChatOpenId then p2.chatOpenId else nil
@@ -409,13 +409,13 @@ return function(p1)
 	end
 	
 	local function sessionCancel(SessionId)
-		-- upvalues: SessionScopedSignal (copy), FFlagBuildExperienceModelPickerData (upval), AcpProtocolModule (upval), rpcCall (copy), P5 (copy), Count (ref), OnTerminalModule (upval), unregisterHandle (copy)
+		-- upvalues: SessionScopedSignal (copy), FFlagDataHydrationAccountReset (upval), AcpProtocolModule (upval), rpcCall (copy), P5 (copy), Count (ref), OnTerminalModule (upval), unregisterHandle (copy)
 		assert(typeof(SessionId) == "string" and SessionId ~= "", "sessionId is required")
 		local SessionScopedSignalResult = SessionScopedSignal(false)
 		local ActiveBySessionEntry = SessionScopedSignalResult.activeBySession[SessionId]
 		local PendingCancel = SessionScopedSignalResult.pendingCancels[SessionId]
 		
-		if FFlagBuildExperienceModelPickerData and PendingCancel ~= nil and PendingCancel.turn == ActiveBySessionEntry then
+		if FFlagDataHydrationAccountReset and PendingCancel ~= nil and PendingCancel.turn == ActiveBySessionEntry then
 			return PendingCancel.handle
 		end
 		local SessionCancel = AcpProtocolModule.Methods.SessionCancel
@@ -431,15 +431,15 @@ return function(p1)
 		local RpcCallResult = rpcCall(RequestId, SessionCancel, config, nil)
 		local PendingCancel1 = { handle = RpcCallResult, turn = ActiveBySessionEntry }
 		
-		if FFlagBuildExperienceModelPickerData then
+		if FFlagDataHydrationAccountReset then
 			SessionScopedSignalResult.pendingCancels[SessionId] = PendingCancel1
 		end
 		OnTerminalModule(RpcCallResult.state, function()
-			-- upvalues: SessionScopedSignalResult (copy), SessionId (copy), PendingCancel1 (copy), FFlagBuildExperienceModelPickerData (upval), ActiveBySessionEntry (copy), SessionScopedSignal (upval), unregisterHandle (upval)
+			-- upvalues: SessionScopedSignalResult (copy), SessionId (copy), PendingCancel1 (copy), FFlagDataHydrationAccountReset (upval), ActiveBySessionEntry (copy), SessionScopedSignal (upval), unregisterHandle (upval)
 			if SessionScopedSignalResult.pendingCancels[SessionId] == PendingCancel1 then
 				SessionScopedSignalResult.pendingCancels[SessionId] = nil
 			end
-			local ActiveBySessionEntry1 = if FFlagBuildExperienceModelPickerData then ActiveBySessionEntry else SessionScopedSignal(false).activeBySession[SessionId]
+			local ActiveBySessionEntry1 = if FFlagDataHydrationAccountReset then ActiveBySessionEntry else SessionScopedSignal(false).activeBySession[SessionId]
 			
 			if ActiveBySessionEntry1 then
 				ActiveBySessionEntry1.markCancelled()
@@ -549,11 +549,11 @@ return function(p1)
 	end
 	
 	local function registerTurnHandle(SessionId, RequestId, p2, p3)
-		-- upvalues: SessionScopedSignal (copy), CreateTurnHandleModule (upval), FFlagBuildExperienceModelPickerData (upval), sessionCancel (copy)
+		-- upvalues: SessionScopedSignal (copy), CreateTurnHandleModule (upval), FFlagDataHydrationAccountReset (upval), sessionCancel (copy)
 		local SessionScopedSignalResult = SessionScopedSignal(false)
 		local TurnHandleModule, TurnHandleModule2 = CreateTurnHandleModule(SessionId, RequestId, function()
-			-- upvalues: FFlagBuildExperienceModelPickerData (upval), SessionScopedSignal (upval), SessionScopedSignalResult (copy), sessionCancel (upval), SessionId (copy)
-			if not FFlagBuildExperienceModelPickerData or SessionScopedSignal(false) == SessionScopedSignalResult then
+			-- upvalues: FFlagDataHydrationAccountReset (upval), SessionScopedSignal (upval), SessionScopedSignalResult (copy), sessionCancel (upval), SessionId (copy)
+			if not FFlagDataHydrationAccountReset or SessionScopedSignal(false) == SessionScopedSignalResult then
 				sessionCancel(SessionId)
 			end
 		end, p2, p3)
@@ -563,7 +563,7 @@ return function(p1)
 		if RequestId ~= nil then
 			SessionScopedSignal(false).activeByRequestId[tostring(RequestId)] = TurnHandleModule2
 		end
-		if FFlagBuildExperienceModelPickerData then
+		if FFlagDataHydrationAccountReset then
 			function TurnHandleModule.isCurrentOwner(): boolean
 				-- upvalues: SessionScopedSignal (upval), SessionScopedSignalResult (copy)
 				return SessionScopedSignal(false) == SessionScopedSignalResult
@@ -573,11 +573,11 @@ return function(p1)
 	end
 	
 	local function sessionPrompt(p2)
-		-- upvalues: FFlagBuildExperienceModelPickerData (upval), P5 (copy), Count (ref), registerTurnHandle (copy), SessionScopedSignal (copy), AcpProtocolModule (upval), ExperimentOverrideModule (upval), rpcCall (copy), FFlagBuildExperienceLibrary (upval), OnTerminalModule (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), ClassifyRequestFailureModule (upval), GetFundingErrorModule (upval), unregisterHandle (copy)
+		-- upvalues: FFlagDataHydrationAccountReset (upval), P5 (copy), Count (ref), registerTurnHandle (copy), SessionScopedSignal (copy), AcpProtocolModule (upval), ExperimentOverrideModule (upval), rpcCall (copy), FFlagBuildExperienceLibrary (upval), OnTerminalModule (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), ClassifyRequestFailureModule (upval), GetFundingErrorModule (upval), unregisterHandle (copy)
 		assert(p2 and (typeof(p2.sessionId) == "string" and p2.sessionId ~= ""), "sessionId is required")
 		assert(p2.prompt, "prompt is required")
 		
-		if FFlagBuildExperienceModelPickerData then
+		if FFlagDataHydrationAccountReset then
 			local Model = p2.model
 			assert(Model == nil or (Model == "default" or Model == "advanced"), "invalid model tier")
 			local Model1 = p2._meta and (p2._meta._roblox and p2._meta._roblox.model)
@@ -599,19 +599,19 @@ return function(p1)
 			sessionId = SessionId,
 			prompt = if typeof(Prompt) == "string" then { { type = "text", text = Prompt } } else Prompt,
 			meta = p2._meta,
-			model = if FFlagBuildExperienceModelPickerData then p2.model else nil,
-			experiment = if FFlagBuildExperienceModelPickerData or ExperimentOverrideModule.isEnabled() then p2.experiment else nil
+			model = if FFlagDataHydrationAccountReset then p2.model else nil,
+			experiment = if FFlagDataHydrationAccountReset or ExperimentOverrideModule.isEnabled() then p2.experiment else nil
 		})))
 		OnTerminalModule(RpcCallResult.state, if FFlagBuildExperienceLibrary then ActiveBySessionEntry.markAccepted else nil, function(p3, p4)
-			-- upvalues: FFlagBuildExperiencePromptFailureTelemetry (upval), ClassifyRequestFailureModule (upval), RpcCallResult (copy), ActiveBySessionEntry (copy), FFlagBuildExperienceModelPickerData (upval), GetFundingErrorModule (upval), unregisterHandle (upval)
+			-- upvalues: FFlagBuildExperiencePromptFailureTelemetry (upval), ClassifyRequestFailureModule (upval), RpcCallResult (copy), ActiveBySessionEntry (copy), FFlagDataHydrationAccountReset (upval), GetFundingErrorModule (upval), unregisterHandle (upval)
 			local ClassifyRequestFailureModuleResult = if FFlagBuildExperiencePromptFailureTelemetry then ClassifyRequestFailureModule(RpcCallResult.state(false)) else nil
 			task.defer(function()
-				-- upvalues: ActiveBySessionEntry (upval), FFlagBuildExperienceModelPickerData (upval), GetFundingErrorModule (upval), RpcCallResult (upval), p3 (copy), p4 (copy), ClassifyRequestFailureModuleResult (copy), unregisterHandle (upval)
+				-- upvalues: ActiveBySessionEntry (upval), FFlagDataHydrationAccountReset (upval), GetFundingErrorModule (upval), RpcCallResult (upval), p3 (copy), p4 (copy), ClassifyRequestFailureModuleResult (copy), unregisterHandle (upval)
 				if ActiveBySessionEntry.isDone() then return end
 				local v3 = nil
 				local v4 = nil
 				
-				if FFlagBuildExperienceModelPickerData then
+				if FFlagDataHydrationAccountReset then
 					v3, v138 = GetFundingErrorModule(RpcCallResult.state(false))
 				end
 				ActiveBySessionEntry.fail(p3, p4, ClassifyRequestFailureModuleResult, v3, v4)

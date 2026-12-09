@@ -5,10 +5,9 @@ local _ = require(BuildExperience.Components.ModelPicker.ModelPickerTypes)
 local UseCreatorCreditChatUpsellViewModelModule = require(BuildExperience.Components.BuildChatPage.useCreatorCreditChatUpsellViewModel)
 local _ = require(BuildExperience.Components.BuildPillMenu.BuildPillMenuPageHost)
 local FFlagBuildExperienceAdsAndRobuxTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceAdsAndRobuxTelemetry)
-local FFlagBuildExperienceAnswerFormModule = require(BuildExperience.Flags.FFlagBuildExperienceAnswerForm)
 
 return function(p1, p2, UniverseId, PlaceId, SessionId, p3)
-	-- upvalues: ReactModule (copy), FFlagBuildExperienceAnswerFormModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), UseCreatorCreditChatUpsellViewModelModule (copy)
+	-- upvalues: ReactModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), UseCreatorCreditChatUpsellViewModelModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), UseStateResult2 (copy)
@@ -28,7 +27,7 @@ return function(p1, p2, UniverseId, PlaceId, SessionId, p3)
 		UseStateResult2(false)
 	end, { UniverseId, SessionId })
 	local CurrentSessionId = p1.currentSessionId or SessionId
-	local P5 = (not FFlagBuildExperienceAnswerFormModule or p1.answerForm == nil) and ((not UseStateResult or UniverseId == nil) and p3)
+	local P5 = p1.answerForm == nil and ((not UseStateResult or UniverseId == nil) and p3)
 	local FundingFailure = p1.fundingFailure
 	
 	return {

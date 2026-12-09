@@ -14,8 +14,7 @@ local FFlagBuildCheckGamePermissionsModule = require(BuildExperience.Flags.FFlag
 local ChatCardEmphasisPositionProviderModule = require(script.Parent.ChatCardEmphasis.ChatCardEmphasisPositionProvider)
 local FFlagBuildExperienceChatCardEmphasisModule = require(BuildExperience.Flags.FFlagBuildExperienceChatCardEmphasis)
 local _ = require(BuildExperience.Chat.chatTypes)
-local FFlagBuildExperienceAnswerFormModule = require(BuildExperience.Flags.FFlagBuildExperienceAnswerForm)
-local AnswersCardContainerModule = if FFlagBuildExperienceAnswerFormModule then require(script.Parent.AnswersCardContainer) else nil
+local AnswersCardContainerModule = require(script.Parent.AnswersCardContainer)
 local FFlagBuildExperienceStepListModule = require(BuildExperience.Flags.FFlagBuildExperienceStepList)
 local FFlagBuildExperienceTurnWorkTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceTurnWorkTelemetry)
 local FFlagBuildExperienceTurnWorkTelemetryModule1 = FFlagBuildExperienceStepListModule and FFlagBuildExperienceTurnWorkTelemetryModule
@@ -43,8 +42,6 @@ local GetMarkdownRendererPropsModule = require(BuildExperience.utils.getMarkdown
 local FFlagBuildExperienceMarkdownCommonMarkProfileModule = require(BuildExperience.Flags.FFlagBuildExperienceMarkdownCommonMarkProfile)
 local AgentPlanCardModule = require(BuildExperience.Components.AgentCard.AgentPlanCard)
 local AgentDevProductCardModule = if FFlagBuildExperienceManageDevProductModule then require(BuildExperience.Components.AgentCard.AgentDevProductCard) else nil
-local AnswerStackModule = require(BuildExperience.Components.AnswerStack.AnswerStack)
-local OptionSelectorModule = require(BuildExperience.Components.AnswerStack.OptionSelector)
 local AgentTurnFeedbackModule = require(script.Parent.AgentTurnFeedback)
 local ChatUserMessageModule = require(script.Parent.ChatUserMessage)
 local PlaytestCompletedCardModule = require(script.Parent.PlaytestCompletedCard)
@@ -66,7 +63,7 @@ local t1 = {}
 local config = {
 	onAnswerSelectedByToolCallId = {},
 	onAnswerConfirmedByToolCallId = {},
-	onAnswerBackByToolCallId = if FFlagBuildExperienceAnswerFormModule then {} else nil,
+	onAnswerBackByToolCallId = {},
 	onPlanAcceptedByToolCallId = {},
 	onDevProductApprovedByToolCallId = {},
 	onDevProductRejectedByToolCallId = {}
@@ -99,90 +96,6 @@ local function _(): boolean
 	else
 		return false
 	end
-end
-
-local _ = function(p1): boolean
-	return typeof(p1) == "string" or typeof(p1) == "table" and #p1 > 0
-end
-
-local function AnswerStackSection(Frame)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildCheckGamePermissionsModule (copy), ReactModule (copy), ChatPermissionsContextModule (copy), View (copy), Text (copy), OptionSelectorModule (copy), AnswerStackModule (copy)
-	local UseLocalizationResult = UseLocalizationFunction({
-		customAnswer = LocalizationStringsModule.ANSWER_STACK_CUSTOM_ANSWER,
-		next = LocalizationStringsModule.ANSWER_STACK_NEXT,
-		submit = LocalizationStringsModule.ANSWER_STACK_SUBMIT
-	})
-	local NoCanEditOnBuild = nil
-	
-	if FFlagBuildCheckGamePermissionsModule then
-		local UseContextResult = ReactModule.useContext(ChatPermissionsContextModule)
-		NoCanEditOnBuild = UseContextResult ~= nil and not UseContextResult.canEditOnBuild
-	else
-		NoCanEditOnBuild = false
-	end
-	local Prompt = Frame.prompt
-	local Question = Prompt.question
-	local CustomResponseText = Prompt.customResponseText
-	local NoNoCanEditOnBuild: boolean = Frame.isActive == true and not NoCanEditOnBuild
-	local OnAnswerSelected = if NoCanEditOnBuild then nil else Frame.onAnswerSelected
-	local IsMultiSelect = Question.responseType == "multi_select"
-	local Next = if Prompt.isLastQuestion == false then UseLocalizationResult.next else UseLocalizationResult.submit
-	local CreateElementFunction = ReactModule.createElement
-	local config = {
-		tag = "col gap-medium size-full-0 auto-y",
-		LayoutOrder = Frame.LayoutOrder,
-		testId = `ChatTurnBlock.AnswerStack.{Question.id}`
-	}
-	local config1 = {
-		Question = ReactModule.createElement(Text, {
-			LayoutOrder = 1,
-			tag = "size-full-0 auto-y text-title-medium text-wrap text-align-x-left content-emphasis",
-			Text = Question.question
-		})
-	}
-	local Element = nil
-	
-	if CustomResponseText == nil then
-		if #Question.options > 0 then
-			local SelectedOptionId = Prompt.selectedOptionId
-			Element = ReactModule.createElement(AnswerStackModule, {
-				LayoutOrder = 2,
-				options = Question.options,
-				selectedOptionId = Prompt.selectedOptionId,
-				selectionMode = if IsMultiSelect then "multi" else "single",
-				confirmLabel = Next,
-				isConfirmDisabled = not (typeof(SelectedOptionId) == "string" or typeof(SelectedOptionId) == "table" and #SelectedOptionId > 0),
-				onConfirm = if IsMultiSelect and NoNoCanEditOnBuild then Frame.onAnswerConfirmed else nil,
-				testId = `AnswerStack.{Question.id}`,
-				onOptionSelected = function(p1)
-					-- upvalues: OnAnswerSelected (copy), IsMultiSelect (copy), NoNoCanEditOnBuild (copy), Question (copy), Prompt (copy)
-					if OnAnswerSelected == nil then return end
-					if IsMultiSelect then
-						if NoNoCanEditOnBuild then
-							OnAnswerSelected(Question, p1)
-						end
-						return
-					elseif Prompt.selectedOptionId == nil then
-						OnAnswerSelected(Question, p1)
-					end
-				end
-			})
-		else
-			Element = nil
-		end
-	else
-		Element = ReactModule.createElement(OptionSelectorModule, {
-			LayoutOrder = 2,
-			isSelected = true,
-			title = UseLocalizationResult.customAnswer,
-			description = CustomResponseText,
-			testId = `AnswerStack.{Question.id}.CustomAnswer`,
-			onActivated = function() end
-		})
-	end
-	config1.Answers = Element
-	
-	return CreateElementFunction(View, config, config1)
 end
 
 local function PlanProposalSection(Frame: Frame)
@@ -333,11 +246,8 @@ local function DevProductProposalSection(Frame)
 end
 
 local function renderClientToolSegment(Segment, LayoutOrder, p1)
-	-- upvalues: FFlagBuildExperienceAnswerFormModule (copy), ReactModule (copy), AnswersCardContainerModule (copy), AnswerStackSection (copy), PlanProposalSection (copy), FFlagBuildExperienceManageDevProductModule (copy), DevProductProposalSection (copy)
-	return if FFlagBuildExperienceAnswerFormModule and Segment.answeredPrompts ~= nil then ReactModule.createElement(AnswersCardContainerModule, {
-		LayoutOrder = LayoutOrder,
-		prompts = Segment.answeredPrompts
-	}) elseif FFlagBuildExperienceAnswerFormModule and Segment.answerStackPrompt ~= nil then nil elseif Segment.answerStackPrompt == nil then if Segment.planProposal == nil then if FFlagBuildExperienceManageDevProductModule and Segment.devProductProposal ~= nil then ReactModule.createElement(DevProductProposalSection, {
+	-- upvalues: ReactModule (copy), AnswersCardContainerModule (copy), PlanProposalSection (copy), FFlagBuildExperienceManageDevProductModule (copy), DevProductProposalSection (copy)
+	return if Segment.answeredPrompts == nil then if Segment.answerStackPrompt == nil then if Segment.planProposal == nil then if FFlagBuildExperienceManageDevProductModule and Segment.devProductProposal ~= nil then ReactModule.createElement(DevProductProposalSection, {
 		LayoutOrder = LayoutOrder,
 		devProductProposal = Segment.devProductProposal,
 		onApprove = if Segment.isActive then p1.onDevProductApprovedByToolCallId[Segment.toolCallId] else nil,
@@ -346,12 +256,9 @@ local function renderClientToolSegment(Segment, LayoutOrder, p1)
 		LayoutOrder = LayoutOrder,
 		planProposal = Segment.planProposal,
 		onPlanAccepted = if Segment.isActive then p1.onPlanAcceptedByToolCallId[Segment.toolCallId] else nil
-	}) else ReactModule.createElement(AnswerStackSection, {
+	}) else nil else ReactModule.createElement(AnswersCardContainerModule, {
 		LayoutOrder = LayoutOrder,
-		prompt = Segment.answerStackPrompt,
-		isActive = Segment.isActive,
-		onAnswerSelected = if Segment.isActive then p1.onAnswerSelectedByToolCallId[Segment.toolCallId] else nil,
-		onAnswerConfirmed = if Segment.isActive then p1.onAnswerConfirmedByToolCallId[Segment.toolCallId] else nil
+		prompts = Segment.answeredPrompts
 	})
 end
 
@@ -510,14 +417,14 @@ local function useStepListState(List, WasDone)
 		end
 	end
 	local UseReactiveValueResult = useReactiveValue(if HeaderSegment == nil then t1 else HeaderSegment.activityItems)
-	local V135 = v1 or StepSentencesModule.hasSteps(UseReactiveValueResult)
+	local V116 = v1 or StepSentencesModule.hasSteps(UseReactiveValueResult)
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: V135 (copy), UseStateResult2_1 (copy)
-		if V135 then
+		-- upvalues: V116 (copy), UseStateResult2_1 (copy)
+		if V116 then
 			UseStateResult2_1(true)
 		end
 		return nil
-	end, { V135 })
+	end, { V116 })
 	local UseReactiveValueResult1 = useReactiveValue(HeaderSegment ~= nil and (HeaderSegment.isLoading or false))
 	local LoadingRowId: string? = nil
 	

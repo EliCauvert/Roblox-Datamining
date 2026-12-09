@@ -1,9 +1,9 @@
 ﻿local Parent = script:FindFirstAncestor("DataHydration").Parent
 local SignalsUtilsModule = require(Parent.SignalsUtils)
-local FFlagBuildExperienceModelPickerData = require(Parent.SharedFlags).FFlagBuildExperienceModelPickerData
+local FFlagDataHydrationAccountReset = require(Parent.SharedFlags).FFlagDataHydrationAccountReset
 local FFlagBuildExperienceGameListLiveHeaderModule = require(script.Parent.Parent.FFlagBuildExperienceGameListLiveHeader)
 local CreateChatSessionModule = require(script.Parent.Parent.createChatSession)
-local IsEnabled = FFlagBuildExperienceModelPickerData and require(script.Parent.Parent.experimentOverride).isEnabled()
+local IsEnabled = FFlagDataHydrationAccountReset and require(script.Parent.Parent.experimentOverride).isEnabled()
 local _ = require(script.Parent.Parent.ChatSession.sessionDeps)
 local _ = require(script.Parent.Parent.types)
 
@@ -113,8 +113,8 @@ end
 
 return {
 	createSessionRegistry = function(p4)
-		-- upvalues: FFlagBuildExperienceModelPickerData (copy), createAccountRegistry (copy), SignalsUtilsModule (copy)
-		if FFlagBuildExperienceModelPickerData then
+		-- upvalues: FFlagDataHydrationAccountReset (copy), createAccountRegistry (copy), SignalsUtilsModule (copy)
+		if FFlagDataHydrationAccountReset then
 			local SessionScopedSignal = SignalsUtilsModule.createSessionScopedSignal(function()
 				-- upvalues: createAccountRegistry (upval), p4 (copy)
 				return (createAccountRegistry(p4))

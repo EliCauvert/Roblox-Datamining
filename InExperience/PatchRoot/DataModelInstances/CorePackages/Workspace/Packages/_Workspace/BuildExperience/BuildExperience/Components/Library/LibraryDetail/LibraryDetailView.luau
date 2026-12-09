@@ -3,8 +3,7 @@ local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ChatActionsModule = require(BuildExperience.Components.Chat.ChatActions)
-local FFlagBuildExperienceAnswerFormModule = require(BuildExperience.Flags.FFlagBuildExperienceAnswerForm)
-local AnswerFormContainerModule = if FFlagBuildExperienceAnswerFormModule then require(BuildExperience.Components.AnswerForm.AnswerFormContainer) else nil
+local AnswerFormContainerModule = require(BuildExperience.Components.AnswerForm.AnswerFormContainer)
 local _ = require(BuildExperience.Components.Chat.ChatComposer)
 local ChatTypesModule = require(BuildExperience.Chat.chatTypes)
 local LibraryTypesModule = require(BuildExperience.Components.Library.LibraryTypes)
@@ -26,20 +25,10 @@ local function isRemovableOnDetail(p1): boolean
 end
 
 return function(p1)
-	-- upvalues: UseHardwareInsetsModule (copy), FFlagBuildExperienceAnswerFormModule (copy), FoundationModule (copy), ReactModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), isRemovableOnDetail (copy), View (copy), ModelViewportModule (copy), Text (copy), Image (copy), ScrollView (copy), LibraryAudioPlayerContainerModule (copy), Skeleton (copy), Radius (copy), AnswerFormContainerModule (copy), ChatActionsModule (copy)
+	-- upvalues: UseHardwareInsetsModule (copy), FoundationModule (copy), ReactModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), isRemovableOnDetail (copy), View (copy), ModelViewportModule (copy), Text (copy), Image (copy), ScrollView (copy), LibraryAudioPlayerContainerModule (copy), Skeleton (copy), Radius (copy), AnswerFormContainerModule (copy), ChatActionsModule (copy)
 	local Bottom: number = UseHardwareInsetsModule().bottom
-	local UseScaledValueResult = nil
-	local Callback = nil
-	local UseBindingResult = nil
-	
-	if FFlagBuildExperienceAnswerFormModule then
-		UseScaledValueResult = FoundationModule.Hooks.useScaledValue(400)
-		UseBindingResult, Callback = ReactModule.useBinding(0)
-	else
-		UseScaledValueResult = nil
-		UseBindingResult = nil
-		Callback = nil
-	end
+	local UseScaledValueResult = FoundationModule.Hooks.useScaledValue(400)
+	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseResult = ReactModule.useCallback(function(Frame)
 		-- upvalues: UseStateResult2 (copy)
@@ -71,7 +60,7 @@ return function(p1)
 			return OnSendResult
 		end
 	end
-	local HasAnswerForm: boolean = FFlagBuildExperienceAnswerFormModule and (p1.isActive ~= false and (Copy ~= nil and Copy.answerForm ~= nil))
+	local HasAnswerForm: boolean = p1.isActive ~= false and (Copy ~= nil and Copy.answerForm ~= nil)
 	local LiveModel = p1.liveModel
 	local ModelName = if LiveModel == nil then p1.modelName or "" else LiveModel.displayName
 	
@@ -163,12 +152,12 @@ return function(p1)
 			tag = "shrink size-full-0 padding-x-medium",
 			testId = "Library.Preview.AnswerFormScroll",
 			Size = UseBindingResult:map(function(p2: number): UDim2
-				-- upvalues: UseScaledValueResult (ref)
+				-- upvalues: UseScaledValueResult (copy)
 				return UDim2.new(1, 0, 0, (math.min(p2, UseScaledValueResult)))
 			end),
 			onAbsoluteCanvasSizeChanged = function(ScrollFrame)
-				-- upvalues: Callback (ref)
-				Callback(ScrollFrame.AbsoluteCanvasSize.Y)
+				-- upvalues: UseBindingResult2 (copy)
+				UseBindingResult2(ScrollFrame.AbsoluteCanvasSize.Y)
 			end,
 			scroll = {
 				AutomaticCanvasSize = Enum.AutomaticSize.Y,

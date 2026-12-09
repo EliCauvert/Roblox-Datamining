@@ -1530,7 +1530,6 @@ Feature.AgeVerificationUpsell.Modal.ContentText,"이 체험에 액세스하려�
 Feature.AgeVerificationUpsell.Modal.Title,
 Feature.AgeVerificationUpsell.Title.AgeSettingsRedirect,설정에서 나이 확인 받기
 Feature.AppealsPortal.Action.OK,
-Feature.AppealsPortal.Label.ReportAndAppeals,규정 위반 및 이의 신청
 Feature.Avatar.Action.AddNewMakeupLook,새로운 룩 추가
 Feature.Avatar.Action.Cancel,
 Feature.Avatar.Action.CancelSelection,
@@ -4289,6 +4288,23 @@ Feature.Moments.Label.VoiceTimeoutBody,보이스오버 생성 시간이 초과�
 Feature.Moments.Label.VoiceTooManyNumbersError,스크립트에 숫자가 너무 많습니다
 Feature.Moments.Label.WriteComment,코멘트를 남기세요
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,근거리
+Feature.Moments.Reframe.Distance.Far,원거리
+Feature.Moments.Reframe.Editor.Reset,초기화
+Feature.Moments.Reframe.Editor.ReverseDirection,방향 반전
+Feature.Moments.Reframe.Editor.Section.Adjust,카메라 조정
+Feature.Moments.Reframe.Editor.Section.Camera,카메라를 선택하세요
+Feature.Moments.Reframe.Editor.Section.Distance,거리
+Feature.Moments.Reframe.Editor.Section.Frame,자르기
+Feature.Moments.Reframe.Editor.Title,구도 다시 잡기
+Feature.Moments.Reframe.Preset.Above,위
+Feature.Moments.Reframe.Preset.Action,액션 샷
+Feature.Moments.Reframe.Preset.Drone,드론
+Feature.Moments.Reframe.Preset.Follow,따라가기
+Feature.Moments.Reframe.Preset.Front,정면
+Feature.Moments.Reframe.Preset.Orbit,궤도
+Feature.Moments.Reframe.Preset.YourCamera,내 카메라
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,코멘트
 Feature.Moments.Title.CommentsWithCappedCount,코멘트 {count}개 이상
 Feature.Moments.Title.CommentsWithCount,코멘트 {count}개
@@ -4418,6 +4434,7 @@ Feature.PlayerSearchResults.Label.YouAreFriends,여러분은 친구예요
 Feature.PrivateServers.Action.CreatePrivateServer,비공개 서버 만들기
 Feature.PrivateServers.Action.FreeWithBlackbird,Plus로 무료 이용
 Feature.PrivateServers.Action.Generate,생성
+Feature.PrivateServers.Description.AnyFriendCanJoin,모든 친구가 초대 없이 언제든지 참가할 수 있습니다. 이 기능은 서버 설정에서 '허용된 친구'와 동일하게 작동합니다.
 Feature.PrivateServers.Description.FriendsAllowed,친구 목록에 있는 사람은 누구나 초대 없이 참가할 수 있습니다.
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studio에서는 비공개 서버 구매가 지원되지 않습니다.
 Feature.PrivateServers.Description.VipServersNotSupported,이 게임은 비공개 서버를 지원하지 않습니다.
@@ -4425,6 +4442,7 @@ Feature.PrivateServers.Heading.ConfigurePrivateServer,비공개 서버 구성
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,링크가 있는 모든 사용자가 참가할 수 있습니다.
 Feature.PrivateServers.Label.FriendsAllowed,허용된 친구
 Feature.PrivateServers.Label.InThisServer,이 서버 내
+Feature.PrivateServers.Label.LetAllFriendsJoin,모든 친구가 참여하도록 허용
 Feature.PrivateServers.Label.OwnersServer,{displayName} 님의 서버
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,비공개 서버 링크 생성
 Feature.PrivateServers.Label.PrivateServerLink,비공개 서버 링크

@@ -1530,7 +1530,6 @@ Feature.AgeVerificationUpsell.Modal.ContentText,"請驗證年齡，再存取此�
 Feature.AgeVerificationUpsell.Modal.Title,
 Feature.AgeVerificationUpsell.Title.AgeSettingsRedirect,在設定中進行年齡驗證
 Feature.AppealsPortal.Action.OK,
-Feature.AppealsPortal.Label.ReportAndAppeals,違規和上訴
 Feature.Avatar.Action.AddNewMakeupLook,新增外觀
 Feature.Avatar.Action.Cancel,
 Feature.Avatar.Action.CancelSelection,清除選擇
@@ -4287,6 +4286,23 @@ Feature.Moments.Label.VoiceTimeoutBody,旁白生成逾時。
 Feature.Moments.Label.VoiceTooManyNumbersError,指令碼包含過多數字
 Feature.Moments.Label.WriteComment,撰寫留言
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,
+Feature.Moments.Reframe.Distance.Far,遠
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,反向
+Feature.Moments.Reframe.Editor.Section.Adjust,攝影機調整
+Feature.Moments.Reframe.Editor.Section.Camera,選擇攝影機
+Feature.Moments.Reframe.Editor.Section.Distance,距離
+Feature.Moments.Reframe.Editor.Section.Frame,裁切
+Feature.Moments.Reframe.Editor.Title,重新取景
+Feature.Moments.Reframe.Preset.Above,上方
+Feature.Moments.Reframe.Preset.Action,動作鏡頭
+Feature.Moments.Reframe.Preset.Drone,空拍機
+Feature.Moments.Reframe.Preset.Follow,跟隨
+Feature.Moments.Reframe.Preset.Front,前方
+Feature.Moments.Reframe.Preset.Orbit,環繞
+Feature.Moments.Reframe.Preset.YourCamera,你的攝影機
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,留言
 Feature.Moments.Title.CommentsWithCappedCount,超過 {count} 則留言
 Feature.Moments.Title.CommentsWithCount,{count} 則留言
@@ -4416,6 +4432,7 @@ Feature.PlayerSearchResults.Label.YouAreFriends,您們是好友
 Feature.PrivateServers.Action.CreatePrivateServer,建立私人伺服器
 Feature.PrivateServers.Action.FreeWithBlackbird,透過 Plus 免費使用
 Feature.PrivateServers.Action.Generate,
+Feature.PrivateServers.Description.AnyFriendCanJoin,任何好友都可以隨時加入，無需邀請。這與伺服器設定中「允許好友加入」的作用相同。
 Feature.PrivateServers.Description.FriendsAllowed,好友名單中的任何人無需邀請就能加入
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studio 不支援購買私人伺服器。
 Feature.PrivateServers.Description.VipServersNotSupported,此遊戲不支援私人伺服器。
@@ -4423,6 +4440,7 @@ Feature.PrivateServers.Heading.ConfigurePrivateServer,設定私人伺服器
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,有此連結的人都可以加入
 Feature.PrivateServers.Label.FriendsAllowed,允許好友加入
 Feature.PrivateServers.Label.InThisServer,在此伺服器的玩家
+Feature.PrivateServers.Label.LetAllFriendsJoin,讓所有好友加入
 Feature.PrivateServers.Label.OwnersServer,{displayName} 的伺服器
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,生成私人伺服器連結
 Feature.PrivateServers.Label.PrivateServerLink,私人伺服器連結

@@ -1,17 +1,17 @@
 ﻿local Parent = script:FindFirstAncestor("DataHydration").Parent
 local SignalsModule = require(Parent.Signals)
 local _ = require(script.Parent.Parent.Types.model)
-local FFlagBuildExperienceModelPickerData = require(Parent.SharedFlags).FFlagBuildExperienceModelPickerData
+local FFlagDataHydrationAccountReset = require(Parent.SharedFlags).FFlagDataHydrationAccountReset
 
 return {
 	createSessionScalarState = function(p1)
-		-- upvalues: FFlagBuildExperienceModelPickerData (copy), SignalsModule (copy)
+		-- upvalues: FFlagDataHydrationAccountReset (copy), SignalsModule (copy)
 		local GetModels = nil
 		local SetModels = nil
 		local HasObservedModels = nil
 		local SetHasObservedModels = nil
 		
-		if FFlagBuildExperienceModelPickerData then
+		if FFlagDataHydrationAccountReset then
 			GetModels, SetModels = SignalsModule.createSignal(nil)
 			HasObservedModels, SetHasObservedModels = SignalsModule.createSignal(false)
 		end

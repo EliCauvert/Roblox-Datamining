@@ -4,6 +4,7 @@ local ChildrenModule = require(script.Parent.Children)
 local _ = require(Markdown.Parent.CommonMark)
 local FlattenBlocksModule = require(script.Parent.FlattenBlocks)
 local PassesModule = require(script.Parent.Passes)
+local PlainTextModule = require(script.Parent.PlainText)
 local _ = require(script.Parent.Registry)
 local RendererNodesModule = require(script.Parent.RendererNodes)
 local _ = require(Markdown.Types)
@@ -181,26 +182,26 @@ function Module.append(p2, p3, p4, p5)
 	return (append(p2._run, p3, p4, p5))
 end
 
-function Module.text(FirstChild, p2)
+function Module.text(p2, p3)
 	-- upvalues: RendererNodesModule (copy), emitText (copy)
-	if RendererNodesModule.holdsBlocks(FirstChild.parent) then
-		error(`ctx:text needs an inline target, not {FirstChild.parent.name}`)
+	if RendererNodesModule.holdsBlocks(p2.parent) then
+		error(`ctx:text needs an inline target, not {p2.parent.name}`)
 	end
-	local Run = FirstChild._run
-	local Parent = FirstChild.parent
-	local Token = FirstChild._token
+	local Run = p2._run
+	local Parent = p2.parent
+	local Token = p2._token
 	local LastTextToken = nil
 	
 	if Token == nil then
-		local Run1 = FirstChild._run
+		local Run1 = p2._run
 		Run1.lastToken += 1
 		local LastToken = Run1.lastToken
-		FirstChild._token = LastToken
+		p2._token = LastToken
 		LastTextToken = LastToken
 	else
 		LastTextToken = Token
 	end
-	emitText(Run, Parent, p2, LastTextToken)
+	emitText(Run, Parent, p3, LastTextToken)
 end
 
 function Module.adaptChildrenOf(p2, Node, p3)
@@ -295,49 +296,21 @@ function Module:childrenOf(p2)
 	end
 end
 
-function Module.plainText(p2, Parent): string
-	local Registry = p2._run.registry
-	local List = {}
-	local FirstChild = Parent:getFirstChild()
-	while FirstChild ~= nil do
-		local InlineEntry = Registry.inline[FirstChild.kind] or Registry.unknownInline
-		local Flag = false
-		
-		if InlineEntry.form == "text" then
-			table.insert(List, InlineEntry.text(FirstChild))
-		elseif InlineEntry.form ~= "drop" then
-			local Literal = if FirstChild.kind == "HardLineBreak" then "\n" else FirstChild.literal
-			
-			if type(Literal) == "string" then
-				table.insert(List, Literal)
-			end
-			Flag = true
-		end
-		local FirstChild1 = if Flag then FirstChild:getFirstChild() else nil
-		
-		if FirstChild1 == nil then
-			local Parent1 = FirstChild
-			while Parent1 ~= Parent and Parent1:getNext() == nil do
-				Parent1 = Parent1:getParent()
-			end
-			FirstChild = if Parent1 == Parent then nil else Parent1:getNext()
-		else
-			FirstChild = FirstChild1
-		end
-	end
-	return table.concat(List)
+function Module.plainText(p2, p3)
+	-- upvalues: PlainTextModule (copy)
+	return PlainTextModule(p2._run.registry, p3)
 end
 
-function Module.gap(p3, Kind, Node)
-	table.insert(p3._run.gaps, { kind = Kind, node = Node })
+function Module.gap(p2, Kind, Node)
+	table.insert(p2._run.gaps, { kind = Kind, node = Node })
 end
 
-function Module._units(p3, p4, p5)
+function Module._units(p2, p3, p4)
 	-- upvalues: ChildrenModule (copy)
-	return ChildrenModule.units(p4, p3._run.registry, p5)
+	return ChildrenModule.units(p3, p2._run.registry, p4)
 end
 
-function Module._flattenUnits(p3, Units, Into, Options, Node)
+function Module._flattenUnits(p2, Units, Into, Options, Node)
 	local config = {
 		kind = "flatten",
 		index = 0,
@@ -347,13 +320,13 @@ function Module._flattenUnits(p3, Units, Into, Options, Node)
 		node = Node
 	}
 	
-	if p3._closed then
+	if p2._closed then
 		error("An adapter context schedules work only while its handler runs")
 	end
-	local Pending = p3._pending
+	local Pending = p2._pending
 	
 	if Pending == nil then
-		p3._pending = { config }
+		p2._pending = { config }
 		
 		return
 	else
@@ -418,13 +391,13 @@ local function adaptUnit(Run, Unit, Into)
 	end
 end
 
-local function adaptInline(Run, Cursor, p3)
+local function adaptInline(Run, Cursor, p2)
 	-- upvalues: emitText (copy), append (copy), callHandler (copy)
 	local Registry = Run.registry
 	local InlineEntry = Registry.inline[Cursor.kind] or Registry.unknownInline
 	local Form = InlineEntry.form
-	local Into = p3.into
-	local Token = p3.token
+	local Into = p2.into
+	local Token = p2.token
 	
 	if Form == "text" then
 		emitText(Run, Into, InlineEntry.text(Cursor), Token)
@@ -442,7 +415,7 @@ local function adaptInline(Run, Cursor, p3)
 				into = STYLEDTEXT,
 				cursor = FirstChild,
 				token = Token,
-				depth = p3.depth
+				depth = p2.depth
 			})
 			
 			return
@@ -457,26 +430,26 @@ local function adaptInline(Run, Cursor, p3)
 				into = Into,
 				cursor = FirstChild,
 				token = Token,
-				depth = p3.depth
+				depth = p2.depth
 			})
 			
 			return
 		end
 	elseif Form == "handler" then
-		callHandler(Run, InlineEntry.handler, Cursor, Into, Token, p3.depth)
+		callHandler(Run, InlineEntry.handler, Cursor, Into, Token, p2.depth)
 	end
 end
 
 local Frozen = table.freeze({})
 
-local function startFlatten(p3, p4)
+local function startFlatten(p2, p3)
 	-- upvalues: Frozen (copy), ChildrenModule (copy), FlattenBlocksModule (copy)
-	local Options = p4.options or Frozen
-	local Units = p4.units or ChildrenModule.units(p4.node, p3.registry, false)
+	local Options = p3.options or Frozen
+	local Units = p3.units or ChildrenModule.units(p3.node, p2.registry, false)
 	local Except = Options.except
 	local Units1 = Units
 	
-	if Except ~= nil or p4.inlineOnly then
+	if Except ~= nil or p3.inlineOnly then
 		local List = {}
 		local AfterExcept = {}
 		local Flag = false
@@ -484,25 +457,25 @@ local function startFlatten(p3, p4)
 		for _, unit in Units do
 			if Except ~= nil and unit.block == Except then
 				Flag = true
-			elseif not p4.inlineOnly or unit.block == nil then
+			elseif not p3.inlineOnly or unit.block == nil then
 				table.insert(List, unit)
 				AfterExcept[unit] = Flag
 			end
 		end
 		Units1 = List
-		p4.afterExcept = AfterExcept
+		p3.afterExcept = AfterExcept
 	end
-	p4.flattening = FlattenBlocksModule.start(Units1, p4.into, p3.registry, Options.drop)
+	p3.flattening = FlattenBlocksModule.start(Units1, p3.into, p2.registry, Options.drop)
 end
 
-local function finishFlatten(p5, p6)
+local function finishFlatten(p4, p5)
 	-- upvalues: Frozen (copy), FlattenBlocksModule (copy), ChildrenModule (copy)
-	local Gap = (p6.options or Frozen).gap
+	local Gap = (p5.options or Frozen).gap
 	
 	if Gap == nil then return end
-	local DrawnUnitsResult = FlattenBlocksModule.drawnUnits(p6.flattening)
+	local DrawnUnitsResult = FlattenBlocksModule.drawnUnits(p5.flattening)
 	local v1: boolean = #DrawnUnitsResult > 1 or #DrawnUnitsResult == 1 and not ChildrenModule.isParagraphLike(DrawnUnitsResult[1])
-	local AfterExcept = p6.afterExcept
+	local AfterExcept = p5.afterExcept
 	
 	if AfterExcept ~= nil then
 		for _, value in DrawnUnitsResult do
@@ -510,57 +483,57 @@ local function finishFlatten(p5, p6)
 		end
 	end
 	if v1 then
-		table.insert(p5.gaps, { kind = Gap, node = p6.node })
+		table.insert(p4.gaps, { kind = Gap, node = p5.node })
 	end
 end
 
-local function stepFlatten(p7, p8)
+local function stepFlatten(p6, p7)
 	-- upvalues: startFlatten (copy), FlattenBlocksModule (copy), finishFlatten (copy)
-	if p8.flattening == nil then
-		startFlatten(p7, p8)
+	if p7.flattening == nil then
+		startFlatten(p6, p7)
 	end
-	local ResumeResult, ResumeResult2 = FlattenBlocksModule.resume(p8.flattening)
+	local ResumeResult, ResumeResult2 = FlattenBlocksModule.resume(p7.flattening)
 	
 	if ResumeResult == nil and ResumeResult2 == nil then
-		table.remove(p7.stack)
-		finishFlatten(p7, p8)
+		table.remove(p6.stack)
+		finishFlatten(p6, p7)
 		
 		return
 	end
-	local Into = p8.into
-	local Depth = p7.depths[Into] or 0
+	local Into = p7.into
+	local Depth = p6.depths[Into] or 0
 	
 	if ResumeResult == nil then
-		local Stack = p7.stack
+		local Stack = p6.stack
 		local FirstChild = ResumeResult2:getFirstChild()
-		p7.lastToken += 1
+		p6.lastToken += 1
 		table.insert(Stack, {
 			kind = "inlines",
 			index = 0,
 			into = Into,
 			cursor = FirstChild,
-			token = p7.lastToken,
+			token = p6.lastToken,
 			depth = Depth
 		})
 		
 		return
 	else
-		local Stack = p7.stack
-		p7.lastToken += 1
+		local Stack = p6.stack
+		p6.lastToken += 1
 		table.insert(Stack, {
 			kind = "inlines",
 			index = 0,
 			into = Into,
 			list = ResumeResult,
-			token = p7.lastToken,
+			token = p6.lastToken,
 			depth = Depth
 		})
 	end
 end
 
-local function drain(p7)
+local function drain(p6)
 	-- upvalues: adaptUnit (copy), adaptInline (copy), stepFlatten (copy)
-	local Stack = p7.stack
+	local Stack = p6.stack
 	while #Stack > 0 do
 		local StackEntry = Stack[#Stack]
 		local Kind = StackEntry.kind
@@ -572,11 +545,11 @@ local function drain(p7)
 			if Unit == nil then
 				table.remove(Stack)
 			else
-				adaptUnit(p7, Unit, StackEntry.into)
+				adaptUnit(p6, Unit, StackEntry.into)
 			end
 		else
 			if Kind ~= "inlines" then
-				stepFlatten(p7, StackEntry)
+				stepFlatten(p6, StackEntry)
 				continue
 			end
 			local List = StackEntry.list
@@ -595,7 +568,7 @@ local function drain(p7)
 			if Entry == nil then
 				Stack[#Stack] = nil
 			else
-				adaptInline(p7, Entry, StackEntry)
+				adaptInline(p6, Entry, StackEntry)
 			end
 		end
 	end
@@ -604,7 +577,7 @@ end
 local Frozen1 = table.freeze({})
 
 return {
-	adapt = function(Registry, Node, p8)
+	adapt = function(Registry, Node, p7)
 		-- upvalues: RendererNodesModule (copy), Frozen1 (copy), childrenFrame (copy), drain (copy), PassesModule (copy)
 		local ROOT = RendererNodesModule.create("ROOT")
 		ROOT.index = 1
@@ -617,7 +590,7 @@ return {
 			root = ROOT,
 			stack = {},
 			gaps = {},
-			options = p8 or Frozen1,
+			options = p7 or Frozen1,
 			textParts = {},
 			droppable = {},
 			depths = { [ROOT] = 0 }
