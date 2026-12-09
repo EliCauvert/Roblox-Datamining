@@ -545,6 +545,7 @@ Authentication.SignUp.Label.BirthdayWithAge,วันเกิด ({yearsOld} �
 Authentication.SignUp.Label.ConfirmBirthday,ยืนยันวันเกิด
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,วัน
+Authentication.SignUp.Label.DontUseRealName,อย่าใช้ชื่อจริง
 Authentication.SignUp.Label.EmailAddress,
 Authentication.SignUp.Label.EnterYourEmail,กรอกอีเมลของคุณ
 Authentication.SignUp.Label.EnterYourParentsEmail,กรอกอีเมลของผู้ปกครองคุณ
@@ -588,6 +589,7 @@ Authentication.SignUp.Label.SetUpPasskey,หรือตั้งค่าพา
 Authentication.SignUp.Label.SignUp,ลงทะเบียน
 Authentication.SignUp.Label.Skip,ข้าม
 Authentication.SignUp.Label.Use8CharPassword,ต้องมีความยาวอย่างน้อย 8 อักขระ
+Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,ต้องประกอบด้วยตัวอักษร ตัวเลข และ _ เท่านั้น
 Authentication.SignUp.Label.UsernameError2,มีความยาวระหว่าง 3 ถึง 20 อักขระ
 Authentication.SignUp.Label.UsernameError3,ยังไม่ถูกใช้ไป
@@ -1100,7 +1102,6 @@ CommonUI.Features.Label.RM,ช่วงเวลา
 CommonUI.Features.Label.Redeem,แลกใช้รหัส
 CommonUI.Features.Label.ReportLogs,รายงานการบันทึก
 CommonUI.Features.Label.ReportLogsSentenceCase,
-CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,เริ่มต้น
 CommonUI.Features.Label.SupportCenter,ประวัติการบริการช่วยเหลือเกี่ยวกับประสบการณ์
@@ -1121,7 +1122,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox เปลี่ยนเป�
 CommonUI.Features.Label.VRFTUX,คู่มือการใช้งาน VR
 CommonUI.Features.Label.Version,เวอร์ชัน
 CommonUI.Features.Label.VersionWithNumber,Version: {versionNumber}
-CommonUI.Features.Label.X,
+CommonUI.Features.Label.X,Roblox Plus
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,เชื่อมต่อกับ
 CommonUI.Features.Labels.OrYouCan,หรือคุณสามารถ
@@ -3786,6 +3787,7 @@ Feature.Durables.TimeRemaining.Hours,
 Feature.Durables.TimeRemaining.Minutes,
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} วัน (เริ่มหลังจากซื้อเสร็จ)
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,หากต้องการรายงานเกี่ยวกับเนื้อหาที่ผิดกฎหมายภายใต้กฎหมายการให้บริการดิจิทัล (DSA) ของสหภาพยุโรป โปรดไปที่: https://www.roblox.com/illegal-content-reporting
+Feature.EditUserBio.Label.Title,แก้ไขประวัติ
 Feature.EmptyStatePage.Message.NoInternet,ไม่มีการเชื่อมต่ออินเทอร์เน็ต
 Feature.EnhancedVideo.Label.Ad,
 Feature.ExperienceDetails.Action.ExitFullScreen,ออกจากโหมดเต็มหน้าจอ
@@ -4605,8 +4607,6 @@ Feature.Moments.Label.HowToUseCaptureTitle,วิธีใช้การจั�
 Feature.Moments.Label.LinkCopied,คัดลอกลิงก์แล้ว
 Feature.Moments.Label.LinkCopyFailed,คัดลอกลิงก์ไม่สำเร็จ
 Feature.Moments.Label.ModeratedRodeoBody,เราลบโมเมนต์นี้ออกเนื่องจากขัดต่อมาตรฐานชุมชนของเรา โปรดตรวจสอบให้แน่ใจว่าคุณเข้าใจและปฏิบัติตามกฎ เพื่อให่แสดงโมเมนต์ของคุณต่อ
-Feature.Moments.Label.MomentDeletedBody,เมื่อลบไปแล้ว คุณจะไม่สามารถกู้คืนโมเมนต์ได้
-Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,
 Feature.Moments.Label.MomentFailedToPostTitle,โพสต์โมเมนต์ไม่สำเร็จ
 Feature.Moments.Label.MomentNoLongerAvailable,ไม่สามารถใช้โมเมนต์นี้ได้อีกต่อไป
@@ -4674,23 +4674,6 @@ Feature.Moments.Label.VoiceTimeoutBody,การสร้างเสียง�
 Feature.Moments.Label.VoiceTooManyNumbersError,สคริปต์มีตัวเลขมากเกินไป
 Feature.Moments.Label.WriteComment,เขียนความคิดเห็น
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Distance.Close,ใกล้
-Feature.Moments.Reframe.Distance.Far,ไกล
-Feature.Moments.Reframe.Editor.Reset,
-Feature.Moments.Reframe.Editor.ReverseDirection,กลับทิศทาง
-Feature.Moments.Reframe.Editor.Section.Adjust,การปรับแต่งมุมกล้อง
-Feature.Moments.Reframe.Editor.Section.Camera,เลือกกล้อง
-Feature.Moments.Reframe.Editor.Section.Distance,ระยะทาง
-Feature.Moments.Reframe.Editor.Section.Frame,ครอบตัด
-Feature.Moments.Reframe.Editor.Title,ปรับเฟรม
-Feature.Moments.Reframe.Preset.Above,ด้านบน
-Feature.Moments.Reframe.Preset.Action,ตัดสลับมุมกล้อง
-Feature.Moments.Reframe.Preset.Drone,โดรน
-Feature.Moments.Reframe.Preset.Follow,
-Feature.Moments.Reframe.Preset.Front,
-Feature.Moments.Reframe.Preset.Orbit,ออร์บิต
-Feature.Moments.Reframe.Preset.YourCamera,กล้องของคุณ
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,ความคิดเห็น
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ ความคิดเห็น
 Feature.Moments.Title.CommentsWithCount,{count} ความคิดเห็น
@@ -5177,6 +5160,7 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,การสแปมนั�
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,ห้ามสบถ
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,ห้ามแสดงความรุนแรงสุดโต่ง
 Feature.NotApproved.Title.AvatarBrokeRules,อวาตาร์ของคุณละเมิดกฎ
+Feature.NotApproved.ViewStandard.RuleExpl.Asset,ดูมาตรฐานชุมชนของเรา
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 นาที
@@ -5312,6 +5296,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,อัปเดตชื่อแล้ว
+Feature.Profile.Heading.Bio,
 Feature.Profile.Heading.DisplayName,
 Feature.Profile.Heading.DisplayNameUpdated,อัปเดตชื่อที่แสดงแล้ว
 Feature.Profile.Heading.EditAgedUpDisplayName,แก้ไขชื่อ
@@ -5323,6 +5308,7 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,อัปเดตชื่อผู้ใช้แล้ว
+Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,เกี่ยวกับ {name}
 Feature.Profile.Label.AboutPlaceholder,พูดอะไรสักหน่อยสิ...
 Feature.Profile.Label.AddFriend,

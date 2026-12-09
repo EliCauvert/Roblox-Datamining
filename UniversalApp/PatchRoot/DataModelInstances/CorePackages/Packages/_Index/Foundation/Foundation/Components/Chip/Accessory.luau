@@ -14,7 +14,6 @@ local AvatarGroupModule = require(Foundation.Components.AvatarGroup)
 local _ = require(Foundation.Enums.AvatarGroupType)
 local UseBackgroundStyleFunction = require(Foundation.Providers.Style.BackgroundStyleContext).useBackgroundStyle
 local _ = require(Foundation.Components.Types)
-local FlagsModule = require(Foundation.Utility.Flags)
 local UseAccessoryVariantsModule = require(script.Parent.useAccessoryVariants)
 local _ = require(Foundation.Enums.ChipSize)
 local ReactionNameModule = require(Foundation.Enums.ReactionName)
@@ -39,12 +38,12 @@ local function AvatarGroupWrapper(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensModule (copy), ReactModule (copy), UseAccessoryVariantsModule (copy), FlagsModule (copy), AvatarGroupWrapper (copy), ImageModule (copy), config (copy), ViewModule (copy), IsBuilderOrMigratedIconFunction (copy), IconModule (copy), IsMigratedFunction (copy), Uiblox (copy)
+	-- upvalues: UseTokensModule (copy), ReactModule (copy), UseAccessoryVariantsModule (copy), AvatarGroupWrapper (copy), ImageModule (copy), config (copy), ViewModule (copy), IsBuilderOrMigratedIconFunction (copy), IconModule (copy), IsMigratedFunction (copy), Uiblox (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy)
 		return if type(p1.config) == "string" then { isCircular = false, iconName = p1.config } else p1.config
 	end, { p1.config })
-	local UseAccessoryVariantsModuleResult = UseAccessoryVariantsModule(UseTokensModule(), p1.size, p1.isLeading, if FlagsModule.FoundationFixChipAccessoryLayout then UseMemoResult.type == "AvatarGroup" else UseMemoResult.type == "AvatarGroup" or (UseMemoResult.isCircular or false), p1.isIconOnly)
+	local UseAccessoryVariantsModuleResult = UseAccessoryVariantsModule(UseTokensModule(), p1.size, p1.isLeading, UseMemoResult.type == "AvatarGroup", p1.isIconOnly)
 	local Element = nil
 	
 	if UseMemoResult.type == "AvatarGroup" then

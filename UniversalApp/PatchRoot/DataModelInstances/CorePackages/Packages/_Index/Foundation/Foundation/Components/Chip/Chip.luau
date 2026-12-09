@@ -3,7 +3,6 @@ local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local IconVariant = require(Parent.BuilderIcons).IconVariant
 local ConstantsModule = require(Foundation.Constants)
-local FlagsModule = require(Foundation.Utility.Flags)
 local PresentationContextModule = require(Foundation.Providers.Style.PresentationContext)
 local TextModule = require(Foundation.Components.Text)
 local _ = require(Foundation.Components.Types)
@@ -29,7 +28,7 @@ local config = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), IconPositionModule (copy), IconVariant (copy), FlagsModule (copy), UseChipVariantsModule (copy), ColorNamespaceModule (copy), ViewModule (copy), WithCommonPropsModule (copy), StateLayerModeModule (copy), ConstantsModule (copy), PresentationContextModule (copy), AccessoryModule (copy), TextModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), IconPositionModule (copy), IconVariant (copy), UseChipVariantsModule (copy), ColorNamespaceModule (copy), ViewModule (copy), WithCommonPropsModule (copy), StateLayerModeModule (copy), ConstantsModule (copy), PresentationContextModule (copy), AccessoryModule (copy), TextModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseMemoResult, UseMemoResult2 = ReactModule.useMemo(function()
@@ -63,7 +62,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		WithDefaultsModuleResult.trailing
 	})
 	local IsNotTextMatch: boolean = WithDefaultsModuleResult.text ~= nil and WithDefaultsModuleResult.text ~= ""
-	local IsIconOnly = if FlagsModule.FoundationFixChipAccessoryLayout then not IsNotTextMatch and UseMemoResult == nil ~= (UseMemoResult2 == nil) else nil
+	local IsIconOnly: boolean = not IsNotTextMatch and UseMemoResult == nil ~= (UseMemoResult2 == nil)
 	local UseChipVariantsModuleResult = UseChipVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.size, WithDefaultsModuleResult.variant, WithDefaultsModuleResult.isChecked, UseMemoResult ~= nil, UseMemoResult2 ~= nil)
 	local Floored = math.floor(UseTokensModuleResult.Stroke.Thicker)
 	

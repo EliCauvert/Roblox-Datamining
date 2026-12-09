@@ -7,11 +7,12 @@ local MediaScrimModule = require(script.Parent.MediaScrim)
 local ImageModule = require(Foundation.Components.Image)
 local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
+local CardMediaLayoutModule = require(script.Parent.Parent.cardMediaLayout)
 local GetStateLayerStyleModule = require(Foundation.Components.Interactable.getStateLayerStyle)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 
 return function(p1)
-	-- upvalues: UseTokensModule (copy), ReactModule (copy), GetStateLayerStyleModule (copy), CardMediaPlacementModule (copy), ImageModule (copy), MediaScrimModule (copy), ViewModule (copy)
+	-- upvalues: UseTokensModule (copy), ReactModule (copy), GetStateLayerStyleModule (copy), CardMediaLayoutModule (copy), CardMediaPlacementModule (copy), ImageModule (copy), MediaScrimModule (copy), ViewModule (copy)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(1)
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -37,7 +38,7 @@ return function(p1)
 	local SizeConstraint = nil
 	local FlexItem = nil
 	
-	if p1.placement == CardMediaPlacementModule.End then
+	if CardMediaLayoutModule.isSidePlacement(p1.placement) then
 		Size = UDim2.new(0, p1.width, if p1.isFillHeight then 1 else 0, 0)
 		SizeConstraint = { MaxSize = Vector2.new(p1.width, 1e999) }
 		FlexItem = {
@@ -48,13 +49,13 @@ return function(p1)
 		Size = UDim2.new(1, 0, 0, p1.bottomHeight)
 	end
 	local Element = ReactModule.createElement(ImageModule, {
-		LayoutOrder = 2,
 		Image = p1.image,
 		ScaleType = Enum.ScaleType.Crop,
 		tag = p1.tag,
 		Size = Size,
 		sizeConstraint = SizeConstraint,
 		flexItem = FlexItem,
+		LayoutOrder = if p1.placement == CardMediaPlacementModule.Start then 0 else 2,
 		testId = `{p1.testId}--image`
 	}, if p1.placement == CardMediaPlacementModule.Background then {
 		MediaScrim = ReactModule.createElement(MediaScrimModule, {

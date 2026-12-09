@@ -56,6 +56,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			if ClampedValue1 > 1 and WithDefaultsModuleResult.hasSeparator then
 				Elements[`Separator{ClampedValue1 - 1}`] = ReactModule.createElement(TextModule, {
 					Text = "·",
+					fontStyle = UseMetadataVariantsModuleResult.text.fontStyleOverride,
 					tag = UseMetadataVariantsModuleResult.text.tag,
 					LayoutOrder = ClampedValue1 * 2 - 1,
 					testId = `{WithDefaultsModuleResult.testId}--separator-{ClampedValue1 - 1}`
@@ -75,6 +76,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				Text = ReactModule.createElement(TextModule, {
 					LayoutOrder = 3,
 					Text = item.text,
+					fontStyle = UseMetadataVariantsModuleResult.text.fontStyleOverride,
 					OpenTypeFeatures = UseMetadataVariantsModuleResult.text.openTypeFeatures,
 					tag = if Largest > 1 then UseMetadataVariantsModuleResult.wrappedText.tag elseif ClampedValue1 == ClampedValue then UseMetadataVariantsModuleResult.truncatedText.tag else UseMetadataVariantsModuleResult.text.tag,
 					sizeConstraint = if Largest > 1 then { MaxSize = Vector2.new(1e999, MultiLineTextHeightModule) } else nil,

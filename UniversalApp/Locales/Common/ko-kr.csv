@@ -563,6 +563,7 @@ Authentication.SignUp.Label.BirthdayWithAge,생년월일({yearsOld}세)
 Authentication.SignUp.Label.ConfirmBirthday,생년월일 확인
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,일
+Authentication.SignUp.Label.DontUseRealName,실명을 사용하지 마세요
 Authentication.SignUp.Label.EmailAddress,
 Authentication.SignUp.Label.EnterYourEmail,
 Authentication.SignUp.Label.EnterYourParentsEmail,보호자 이메일 입력
@@ -606,6 +607,7 @@ Authentication.SignUp.Label.SetUpPasskey,또는 패스키 설정
 Authentication.SignUp.Label.SignUp,회원가입
 Authentication.SignUp.Label.Skip,건너뛰기
 Authentication.SignUp.Label.Use8CharPassword,8자 이상 사용하세요
+Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,"영문 알파벳, 숫자, 특수문자 '_' 만 사용할 수 있습니다"
 Authentication.SignUp.Label.UsernameError2,3-20자여야 합니다
 Authentication.SignUp.Label.UsernameError3,누군가가 이미 사용 중인 이름이 아니어야 합니다
@@ -617,7 +619,7 @@ Authentication.SignUp.Label.WhensYourBirthday,생일을 알려주시겠어요?
 Authentication.SignUp.Label.Year,년
 Authentication.SignUp.Label.YearsOld,({yearsOld}세)
 Authentication.SignUp.Labely.Boy,남자아이
-Authentication.SignUp.Message.Username.NoRealNameUse,실명을 사용하지 마세요
+Authentication.SignUp.Message.Username.NoRealNameUse,
 Authentication.SignUp.PasswordErrorLength,8자에서 200자 사이여야 합니다.
 Authentication.SignUp.Response.AgedUpDisplayNameSetFirst,먼저 이름을 설정해야 합니다.
 Authentication.SignUp.Response.BirthdayMustBeSetFirst,먼저 생년월일을 설정해야 합니다.
@@ -708,6 +710,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"헤드 케이지�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,수정된 외부 케이지 버텍스의 {irrelevant_percent}%가 장신구를 포함하지 않습니다. 장신구 모양에 더 잘 맞도록 케이지를 조정하세요.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name}에 잘못된 UV 값이 있습니다. 잘못된 UV {incorrect_uv_count}개(미참조 {unreferenced_vertex_count}개, 템플릿 외 {non_template_uv_count}개, 중복 매핑 {duplicate_mapping_count}개), 일치하지 않는 템플릿 버텍스 {unmatched_template_count}개가 있습니다."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName}에는 퇴화 삼각형이 {degenerate_triangle_percent}% 존재합니다.
+Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"다이내믹 헤드에 표정 품질 문제가 있습니다. 화면의 왼쪽 눈(시각화 플러그인에서 머리 왼쪽의 빨간색 점) 감기: {left_eye_close}, 화면의 오른쪽 눈(시각화 플러그인에서 머리 오른쪽의 파란색 점) 감기: {right_eye_close}, 입 벌리기(시각화 플러그인에서 녹색 점): {mouth_open}, 행복: {is_happy}, 슬픔: {is_sad}. 점수가 높을수록 좋으며, 점수가 {threshold} 이하인 경우 업로드에 실패합니다. 눈이 완전히 감기면 눈 감기 점수는 1.00이고, 눈이 움직이지 않으면 0입니다. 음수 점수는 표정이 잘못된 방향으로 움직였거나 너무 많이 움직였다는 것을 의미합니다. 예를 들어, 눈이 더 크게 떠지거나 위쪽 눈꺼풀이 아래쪽 눈꺼풀을 훨씬 지나쳐 내려갔을 수 있습니다. 점수가 -1.00인 경우, 해당 눈이나 입의 위쪽과 아래쪽 점이 중립적인 포즈에서 같은 높이에 있어 측정할 수 있을 정도로 열리지 않는다는 의미일 수도 있습니다."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"예상치 못한 조인트 구성입니다. 총 조인트 수: {joint_number}, 왼손 조인트 수: {left_hand_joint_number}, 오른손 조인트 수: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName}에 총 {num_disconnected_components}개의 구성 요소 중 {num_small_volume_islands}개의 소형 메시 분리 영역이 존재합니다. 플로팅 지오메트리를 제거하세요.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName}에 비다양체 지오메트리가 있습니다. 비평면 면, 자기 교차면 또는 두 개 이상의 면이 공유하는 모서리가 있는지 확인하세요."
@@ -716,7 +719,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,메시 버텍스의
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,입력 데이터가 불완전하거나 유효하지 않아 {measureName}의 검증 데이터를 계산할 수 없습니다. 이로 인해 업로드가 차단되지는 않습니다.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,텍스처 {textureName}의 복잡도가 낮습니다. 텍스처에 세부 사항이나 변화가 충분하지 않을 수 있습니다.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,텍스처 {textureName}의 해상도가 {texture_width}x{texture_height}로 낮습니다. 해상도가 더 높은 텍스처를 사용하는 것이 좋습니다.
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName}에 존재하는 자기 교차 면이 {intersecting_tri_face_percent}%로, 허용치인 {threshold}%를 초과합니다."
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName}에 존재하는 자기 교차 면이 {intersecting_tri_face_percent}%로, 허용치인 {threshold}%를 초과합니다. 시각화 플러그인은 이러한 면을 빨간색으로 표시합니다. 표면이 더 이상 자신을 통과하지 않도록 해당 버텍스를 이동하세요. 케이지의 경우, 일반적으로 케이지가 스스로 접히는 지점입니다."
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,"{partName}에는 [0,1] 경계 밖에 있는 UV 버텍스가 {uv_outside_bound_vert_percent}% 존재합니다."
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,"{partName}에 존재하는 유사한 버텍스가 {similar_vertex_percent}%로, 허용치인 {threshold}%를 초과합니다."
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,'{AttachmentName}'의 액세서리 부착물 '{PartName}'은(는) 메쉬 표면 근처에 배치해야 합니다. 현재 위치 [{CurrentPosition}]이(가) 유효 영역을 벗어났습니다. [{ClosestValidPosition}]에 더 가깝게 이동하세요.
@@ -850,11 +853,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,{lowerPart}은(는) {upp
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,FaceControls의 InternalOverrideFACSData 속성은 업로드 시 비워두어야 합니다.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,기본 얼굴에 필수 눈 특징이 없습니다. 기본 얼굴에 눈을 추가하고 다시 시도하세요.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,기본 얼굴에 필수 입이 없습니다. 기본 얼굴에 입을 추가하고 다시 시도하세요.
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,행복한 표정을 감지할 수 없습니다. 투사된 입 메쉬가 예상대로 변형되도록 입 케이지 또는 행복한 표정 FACS를 조정하세요.
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,행복한 표정을 감지할 수 없습니다. 투사된 입 메시가 예상대로 변형되도록 입 케이지(시각화 플러그인에서 녹색 점) 또는 행복한 표정 FACS를 조정하세요.
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,화면의 왼쪽 눈(시각화 플러그인에서 머리 왼쪽의 빨간색 점)이 충분히 감기지 않습니다. 오른쪽 눈 FACS 컨트롤과 해당 케이지를 확인하세요.
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,입을 벌린 표정을 감지할 수 없습니다. 투사된 입 메쉬가 예상대로 변형되도록 입 케이지 또는 입 벌림 FACS를 조정하세요.
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,입을 벌린 표정을 감지할 수 없습니다. 투사된 입 메시가 예상대로 변형되도록 입 케이지(시각화 플러그인에서 녹색 점) 또는 입 벌림 FACS를 조정하세요.
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,화면의 오른쪽 눈(시각화 플러그인에서 머리 오른쪽의 파란색 점)이 충분히 감기지 않습니다. 왼쪽 눈 FACS 컨트롤과 해당 케이지를 확인하세요.
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,슬픈 표정을 감지할 수 없습니다. 투사된 입 메쉬가 예상대로 변형되도록 입 케이지 또는 슬픈 표정 FACS를 조정하세요.
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,슬픈 표정을 감지할 수 없습니다. 투사된 입 메시가 예상대로 변형되도록 입 케이지(시각화 플러그인에서 녹색 점) 또는 슬픈 표정 FACS를 조정하세요.
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,FACS(표정 코딩 시스템)이 사용자의 머리가 {modPercent}% 확대된 것을 감지했습니다. 머리를 변경하는 것은 얼굴 애니메이션에 대한 마켓플레이스 정책에 위배됩니다.
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,"다이내믹 헤드에는 최대 {maxFacsJointCount}개의 FACS 조인트를 포함할 수 있지만, 이 헤드에는 {actualJointCount}개가 있습니다. FACS 조인트 개수를 줄이고 다시 시도하세요."
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,FACS(표정 코딩 시스템)이 사용자의 머리가 {modPercent}% 축소된 것을 감지했습니다. 머리를 변경하는 것은 얼굴 애니메이션에 대한 마켓플레이스 정책에 위배됩니다.
@@ -910,13 +913,13 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,'{fullName}'에서 찾
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,{instanceName}의 ColorMap의 불투명 픽셀이 애셋 유형 {assetTypeName}의 제한된 UV 범위인 [{minBound}] 및 [{maxBound}] 내에서 발견되었습니다.
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,{instanceName}의 ColorMap의 불투명 영역이 애셋 유형 {assetTypeName}의 혀용된 UV 범위인 [{minBound}] 및 [{maxBound}] 내에 존재하지 않습니다.
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,다음 인스턴스에 유효하지 않은 재질이 있습니다: {InstanceNameList}. 다음 재질만 허용됩니다: {AllowedMaterials}.
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,바디 케이지가 바디 메시와 교차합니다. 바디 케이지 정점의 {negtiveSDFPercent}%가 바디 메시 내부에 있습니다.
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,바디 케이지가 바디 메시와 교차합니다. 바디 케이지 버텍스의 {negtiveSDFPercent}%가 바디 메시 내부에 있습니다. 근육과 같은 추가된 세부 사항을 포함해 해당 케이지 꼭짓점이 메시 바로 바깥쪽에 위치할 때까지 바깥쪽으로 이동하세요.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,"헤드 케이지가 헤드 메시에서 너무 멀리 떨어져 있습니다. 헤드 케이지와 메시 사이의 최대 거리가 {max_sdf}이며, 이는 허용 한도 {max_sdf_threshold}을(를) 초과합니다"
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,헤드 케이지가 헤드 메시와 교차합니다. 헤드 케이지 정점의 {negtiveSDFPercent}%가 헤드 메시 내부에 있습니다.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,외부 케이지가 렌더링 메시와 교차합니다. 외부 케이지 정점의 {negtiveSDFPercent}%가 렌더링 메시 내부에 있습니다.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,"외부 케이지가 렌더 메시에서 너무 멀리 떨어져 있습니다. 외부 케이지와 메시 사이의 최대 거리가 {max_sdf}이며 , 이는 허용 한도 {max_sdf_threshold}을(를) 초과합니다."
-Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,수정된 외부 케이지 정점의 {outer_cage_face_irrelevant_percent}%가 장신구를 포함하지 않습니다. 반드시 필요한 경우에만 외부 케이지를 움직이세요.
+Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,수정된 외부 케이지 버텍스의 {outer_cage_face_irrelevant_percent}%가 장신구를 포함하지 않습니다. 반드시 필요한 경우에만 외부 케이지를 움직이세요. 이 문제를 해결하려면 장신구에서 멀리 떨어진 외부 케이지 버텍스를 내부 케이지와 정확히 동일한 위치로 다시 이동하세요. 일반적으로 액세서리 자체를 변경할 필요는 없습니다. 시각화 플러그인은 장신구를 포함하지 않는 케이지 면을 빨간색으로 표시합니다.
 Common.UGCValidation.ErrorLabel.MeasureCageUV,{cage_name} 케이지 내에 올바르지 않거나 템플릿에 속하지 않는 UV 값이 {incorrect_uv_count}개 있습니다. 케이지 UV를 수정하세요.
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,장신구의 메시 정점 중 {mesh_outside_outer_cage_percent}%가 외부 케이지 외부에 있습니다. 장신구의 더 많은 부분이 케이지 사이에 위치하도록 조정하세요.
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,"{meshName}의 크기가 허용되는 최대 경계 크기보다 큽니다. {assetTypeName}의 최대 크기는 [{maxSizeX}, {maxSizeY}, {maxSizeZ}]입니다."
@@ -946,7 +949,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,"{assetName}의 방향
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,{ClassName} '{InstancePath}'에 유효하지 않은 속성({ProblematicProperties})이 있습니다. 표시된 바이트 제한을 초과했습니다(제한이 0이면 속성이 비어 있어야 함). 다른 속성에는 NaN/Inf 값이 포함되어 있거나 기본 크기 제한을 초과합니다.
 Common.UGCValidation.ErrorLabel.PropertyNotFound,'{InstancePath}'에서 '{PropertyName}' 속성을 찾지 못했습니다.
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,'{InstancePath}'의 '{PropertyName}' 속성이 유효하지 않습니다. {ComparisonMethod} {ExpectedValue}이(가) 되어야 합니다.
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"렌더링된 애니메이션에 하나 이상의 필수 표정(눈 감기, 입 벌리기, 행복, 슬픔)이 없습니다."
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"렌더링된 애니메이션에 하나 이상의 필수 표정(눈 감기, 입 벌리기, 행복, 슬픔)이 없습니다. 시각화 플러그인에서 빨간색과 파란색 점은 화면의 왼쪽 눈과 오른쪽 눈을 나타내고, 녹색 점은 입을 나타냅니다."
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,'{AttachmentName}'의 리그 부착물 '{PartName}'은(는) 이 신체 부위가 인접 부위에 연결되는 조인트 경계 근처에 배치해야 합니다. 현재 위치 [{CurrentPosition}]가 연결 평면에서 너무 멀리 떨어져 있습니다. [{ClosestValidPosition}]에 더 가깝게 이동하세요.
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,SurfaceAppearance '{FullName}'의 '{FieldName}' 텍스처를 불러오지 못했습니다. 텍스처가 있는지 확인하고 다시 시도하세요.
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,SurfaceAppearance({FullName})의 AlphaMode가 유효하지 않습니다. 예상되는 항목은 Enum.AlphaMode.Overlay입니다.
@@ -1117,7 +1120,6 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,코드 사용
 CommonUI.Features.Label.ReportLogs,로그 보고
 CommonUI.Features.Label.ReportLogsSentenceCase,로그 전송
-CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,시작
 CommonUI.Features.Label.SupportCenter,체험 지원 기록
@@ -1138,7 +1140,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox가 이제 Roblox - VN으로 �
 CommonUI.Features.Label.VRFTUX,VR 튜토리얼
 CommonUI.Features.Label.Version,버전
 CommonUI.Features.Label.VersionWithNumber,버전: {versionNumber}
-CommonUI.Features.Label.X,
+CommonUI.Features.Label.X,Roblox Plus
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,연결 대상
 CommonUI.Features.Labels.OrYouCan,기타 방법:
@@ -2304,7 +2306,10 @@ Feature.Avatar.Message.LCSortUnequipBody,아이템을 장착 해제할까요?
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,장착된 레이어드 메이크업 아이템이 없습니다. 편집하려면 아이템을 장착하세요.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,조정을 적용하지 않았습니다. 정말로 나가시겠어요?
 Feature.Avatar.Message.LeavingComposerWithoutSave,종료하면 지금까지의 변경 사항이 저장되지 않습니다.
+Feature.Avatar.Message.LookApiAvatarHashModerated,이 의상은 규정에 맞지 않습니다.
 Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,감정 표현과 배경은 각각 하나만 선택할 수 있습니다.
+Feature.Avatar.Message.LookApiInvalidOutfit,이 의상은 모멘트에 업로드할 수 없습니다.
+Feature.Avatar.Message.LookApiInvalidOwnership,이 의상의 아이템을 모두 보유하고 있지 않습니다.
 Feature.Avatar.Message.LookApiItemNotPubliclyVisible,아바타에 공개적으로 제공되지 않는 아이템이 한 개 이상 있습니다.
 Feature.Avatar.Message.LookApiPlusIneligibleBackground,선택한 배경을 사용하려면 Roblox Plus가 필요합니다.
 Feature.Avatar.Message.LookApiUnownedBackground,선택한 배경을 보유하고 있지 않습니다.
@@ -2590,6 +2595,7 @@ Feature.Build.Content.NewGame,새 게임
 Feature.Build.CreateDeveloperProductDraft,내 게임을 위한 개발자 상품을 만드는 걸 도와줘.
 Feature.Build.CreatePassDraft,내 게임을 위한 패스를 만드는 걸 도와줘.
 Feature.Build.CreateSubscriptionDraft,내 게임을 위한 구독을 만드는 걸 도와줘.
+Feature.Build.Description.AcceptSuggestedRating,게임 등급을 업데이트하려면 수락하세요. 수락하지 않으면 '콘텐츠는 다를 수 있습니다'로 유지됩니다.
 Feature.Build.Description.ActivateDeveloperProduct,개발자 상품 {PRODUCT_ID}을(를) 구매할 수 있게 설정합니다.
 Feature.Build.Description.ActivateGamePass,게임 패스 {PRODUCT_ID}을(를) 구매할 수 있게 설정합니다.
 Feature.Build.Description.ActivateSubscription,{PRODUCT_ID} 구독을 구매할 수 있도록 설정합니다.
@@ -2661,6 +2667,7 @@ Feature.Build.Description.ShareLatest,최신 버전에서 변경된 사항을 �
 Feature.Build.Description.ShopButton,게임에 상점 버튼 표시
 Feature.Build.Description.ShortAdCampaign,사람들이 내 게임에 대해 어떻게 생각하는지 빠르게 확인할 수 있는 방법입니다.
 Feature.Build.Description.StopBuild,빌드가 아직 작동 중입니다. 지금 중지하면 다시 요청하셔야 합니다.
+Feature.Build.Description.SuggestedRatingContent,"게임을 게시하실 때, 게임에 등급이 필요한 경우 등급을 제안해 드리겠습니다. 등급 관련 질문에 직접 답변하실 수도 있습니다."
 Feature.Build.Description.UpdateDeveloperProduct,개발자 상품 {PRODUCT_ID}을(를) 업데이트하세요.
 Feature.Build.Description.UpdateGamePass,게임 패스 {PRODUCT_ID}을(를) 업데이트합니다.
 Feature.Build.Description.UpdateSubscription,구독({PRODUCT_ID})을 업데이트하세요.
@@ -2753,6 +2760,7 @@ Feature.Build.Label.GroupGames,그룹 게임
 Feature.Build.Label.Groups,
 Feature.Build.Label.Hi,안녕하세요
 Feature.Build.Label.IconThumbnails,아이콘 및 섬네일
+Feature.Build.Label.ImageNumber,이미지 {number}
 Feature.Build.Label.Images2D,2D 이미지
 Feature.Build.Label.InProgress,진행 중
 Feature.Build.Label.InputNeeded,입력 필요
@@ -2915,11 +2923,13 @@ Feature.Build.Message.AccountRequirements,회원님의 계정이 Build 사용 �
 Feature.Build.Message.AccountTooNew,계정을 새로 만든 지 얼마 안 돼서 게시할 수 없습니다. 2일 후에 다시 시도해 보세요.
 Feature.Build.Message.AdCampaignCreateFailed,캠페인을 생성하지 못했습니다. 다시 시도하세요.
 Feature.Build.Message.AdPerformanceLoadFailed,광고 결과를 불러오지 못했습니다. 나중에 다시 확인해 보세요.
+Feature.Build.Message.AdsDataDelayed,데이터가 최대 48시간 지연될 수 있습니다.
 Feature.Build.Message.AdsStatsEmpty,광고를 게재하여 더 많은 사람이 게임을 찾을 수 있도록 하세요.
 Feature.Build.Message.AdsStatsEmptyFree,무료 광고를 게재하여 더 많은 사람이 게임을 찾을 수 있도록 하세요.
 Feature.Build.Message.AllFriendsAdded,모든 친구를 얼리 테스터로 초대했습니다.
 Feature.Build.Message.AnswerBuildQuestion,아래에서 Build의 질문에 답하세요.
 Feature.Build.Message.AssetDetailsUnavailable,세부 정보를 불러오지 못했습니다.
+Feature.Build.Message.AttachmentsLoadFailed,일부 파일을 불러오지 못했습니다.
 Feature.Build.Message.AudienceIneligible,이 오디언스에 대한 자격 없음
 Feature.Build.Message.BuildAccountBlocked,현재 회원님의 계정에서는 Build를 이용할 수 없습니다.
 Feature.Build.Message.BuildBusy,Build 사용량이 많습니다. 잠시 후 다시 시도하세요.
@@ -2953,13 +2963,17 @@ Feature.Build.Message.GameSharedWith,{DISPLAY_NAME} 님에게 게임 공유됨
 Feature.Build.Message.HiDisplayName,"{DISPLAY_NAME} 님, 안녕하세요"
 Feature.Build.Message.ImageModRejected,일부 이미지가 Roblox 규정을 위반하여 추가할 수 없습니다.
 Feature.Build.Message.ImageUploadFailed,이미지를 업로드하지 못했습니다. 다시 시도해 보세요.
+Feature.Build.Message.ImageUploadFailedClickRetry,일부 이미지를 업로드하지 못했습니다. 다시 시도하려면 클릭하세요.
+Feature.Build.Message.ImageUploadFailedTapRetry,일부 이미지를 업로드하지 못했습니다. 다시 시도하려면 누르세요.
 Feature.Build.Message.ImagesTruncated,이미지 {count}개를 추가했습니다. 다음 메시지에 나머지 이미지를 추가하세요.
 Feature.Build.Message.InvalidMessage,메시지에 문제가 발생했어요. 메시지를 수정하고 다시 시도하세요.
 Feature.Build.Message.InvitesLoadFailed,초대를 불러오지 못함
 Feature.Build.Message.LimitBelowSpend,오늘 이미 {ALREADY_SPENT} Robux를 사용하셨습니다. 해당 금액 이상의 한도를 설정하세요.
 Feature.Build.Message.LinkCopied,링크가 클립보드에 복사되었습니다.
 Feature.Build.Message.LoadingVersions,버전 기록을 불러오는 중...
-Feature.Build.Message.MakeGamesByChatting,게임 아이디어가 있으신가요? 곧 채팅만으로 아이디어를 현실로 만들 수 있습니다.
+Feature.Build.Message.MakeGamesByChatting,다음 최애 게임은 바로 여러분이 만든 게임일 수도 있습니다.
+Feature.Build.Message.MaxFiles,파일을 최대 {limit}개 추가할 수 있습니다. 더 추가하려면 하나를 제거하세요.
+Feature.Build.Message.MaxImages,이미지를 최대 {limit}개 추가할 수 있습니다. 더 추가하려면 하나를 제거하세요.
 Feature.Build.Message.NoAssetsFound,아직 여기에 애셋이 없습니다.
 Feature.Build.Message.NoCapturesAvailable,아직 캡처가 없습니다
 Feature.Build.Message.NoDescriptionProvided,설명을 입력하지 않았습니다.
@@ -2977,6 +2991,7 @@ Feature.Build.Message.PublishExpandAudience,오디언스를 확대하려면 게�
 Feature.Build.Message.PublishNotReverted,게시한 내용을 되돌리지 못했습니다. 다시 시도하세요.
 Feature.Build.Message.PublishPromotionUpsell,게임을 게시하신 것을 축하드립니다! 더 많은 사람이 게임을 찾을 수 있도록 도와주는 무료 광고를 {promotionCount}번 이용할 수 있습니다.
 Feature.Build.Message.PublishPromotionUpsellSingular,게임을 게시하신 것을 축하드립니다! 더 많은 사람이 게임을 찾을 수 있도록 도와주는 무료 광고를 1건 이용할 수 있습니다.
+Feature.Build.Message.PublishedSuggestedRatingComing,게임이 게시되었습니다. 곧 검토하실 수 있도록 등급을 제안해 드리겠습니다.
 Feature.Build.Message.QuestionnaireNeeded,이 게임은 Build 외부에서 편집되었습니다. 게시하려면 콘텐츠 설문지를 작성해 주세요.
 Feature.Build.Message.ReadyToPlay,게임을 Roblox에서 플레이할 준비가 되었습니다!
 Feature.Build.Message.ResetHours,{HOURS}시간 후 재설정
@@ -2991,6 +3006,9 @@ Feature.Build.Message.ShareLinkFailed,공유 링크를 생성하지 못했습니
 Feature.Build.Message.SignedOut,로그아웃되었습니다. 로그인한 후 다시 시도해 주세요.
 Feature.Build.Message.StepForMinutesSeconds,{MINUTES}분 {REM_SECONDS}초 동안 {TITLE}
 Feature.Build.Message.StepForSeconds,{SECONDS}초 동안 {TITLE}
+Feature.Build.Message.SuggestedRatingFailed,게임 등급을 업데이트하지 못했습니다. 다시 시도해 보세요.
+Feature.Build.Message.SuggestedRatingNotAllowed,이 게임의 등급을 변경할 권한이 없습니다.
+Feature.Build.Message.SuggestedRatingOutOfDate,제안된 등급이 만료되었습니다. 게임에서 최신 등급을 확인하세요.
 Feature.Build.Message.TasksCompleted,{NUM_COMPLETED_TASKS}개 작업 완료
 Feature.Build.Message.ThinkingSeconds,{SECONDS}초 동안 생각 중
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,이 크리에이터의 게임을 플레이하려면 이 크리에이터와 신뢰할 수 있는 친구가 되세요.
@@ -3066,6 +3084,7 @@ Feature.Build.Title.PushNotifications,푸시 알림
 Feature.Build.Title.RevertLastChange,마지막 변경 사항을 실행 취소하시겠어요?
 Feature.Build.Title.StopBuild,이 요청을 중단하시겠어요?
 Feature.Build.Title.Subscription,
+Feature.Build.Title.SuggestedRating,권장 등급: {displayName}
 Feature.Build.Title.Tasks,작업
 Feature.Build.Title.TurnActivity,활동
 Feature.Build.Title.UseYourAdCredits,광고 크레딧 사용
@@ -3787,6 +3806,7 @@ Feature.Durables.TimeRemaining.Hours,
 Feature.Durables.TimeRemaining.Minutes,
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days}일(구매 후 시작)
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,유럽 연합 디지털 서비스법에 따른 불법 콘텐츠를 신고하려면 다음 페이지를 방문하세요. https://www.roblox.com/illegal-content-reporting
+Feature.EditUserBio.Label.Title,소개 편집
 Feature.EmptyStatePage.Message.NoInternet,인터넷에 연결되지 않음
 Feature.EnhancedVideo.Label.Ad,
 Feature.ExperienceDetails.Action.ExitFullScreen,
@@ -4607,8 +4627,6 @@ Feature.Moments.Label.HowToUseCaptureTitle,캡처 사용 방법
 Feature.Moments.Label.LinkCopied,링크 복사됨
 Feature.Moments.Label.LinkCopyFailed,링크를 복사하지 못했습니다.
 Feature.Moments.Label.ModeratedRodeoBody,이 모멘트는 당사 커뮤니티 규정에 위배되므로 삭제되었습니다. 모멘트가 계속 표시되도록 하려면 규정을 숙지하고 준수하세요.
-Feature.Moments.Label.MomentDeletedBody,
-Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,문제가 발생했습니다.
 Feature.Moments.Label.MomentFailedToPostTitle,모멘트를 게시하지 못했습니다
 Feature.Moments.Label.MomentNoLongerAvailable,이 모멘트는 더 이상 이용할 수 없습니다.
@@ -4676,23 +4694,6 @@ Feature.Moments.Label.VoiceTimeoutBody,보이스오버 생성 시간이 초과�
 Feature.Moments.Label.VoiceTooManyNumbersError,스크립트에 숫자가 너무 많습니다
 Feature.Moments.Label.WriteComment,코멘트를 남기세요
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Distance.Close,근거리
-Feature.Moments.Reframe.Distance.Far,원거리
-Feature.Moments.Reframe.Editor.Reset,초기화
-Feature.Moments.Reframe.Editor.ReverseDirection,방향 반전
-Feature.Moments.Reframe.Editor.Section.Adjust,카메라 조정
-Feature.Moments.Reframe.Editor.Section.Camera,카메라를 선택하세요
-Feature.Moments.Reframe.Editor.Section.Distance,거리
-Feature.Moments.Reframe.Editor.Section.Frame,자르기
-Feature.Moments.Reframe.Editor.Title,구도 다시 잡기
-Feature.Moments.Reframe.Preset.Above,위
-Feature.Moments.Reframe.Preset.Action,액션 샷
-Feature.Moments.Reframe.Preset.Drone,드론
-Feature.Moments.Reframe.Preset.Follow,따라가기
-Feature.Moments.Reframe.Preset.Front,정면
-Feature.Moments.Reframe.Preset.Orbit,궤도
-Feature.Moments.Reframe.Preset.YourCamera,내 카메라
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,코멘트
 Feature.Moments.Title.CommentsWithCappedCount,코멘트 {count}개 이상
 Feature.Moments.Title.CommentsWithCount,코멘트 {count}개
@@ -5179,6 +5180,7 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,스팸은 규칙에 위배�
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,욕설 금지
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,극단적인 폭력 금지
 Feature.NotApproved.Title.AvatarBrokeRules,아바타가 규칙을 위반했습니다
+Feature.NotApproved.ViewStandard.RuleExpl.Asset,커뮤니티 규정 보기
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15분
@@ -5314,6 +5316,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,이름이 업데이트되었습니다.
+Feature.Profile.Heading.Bio,
 Feature.Profile.Heading.DisplayName,
 Feature.Profile.Heading.DisplayNameUpdated,표시 이름이 업데이트되었습니다
 Feature.Profile.Heading.EditAgedUpDisplayName,이름 편집
@@ -5325,6 +5328,7 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,사용자 이름을 업데이트했습니다
+Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,{name} 정보
 Feature.Profile.Label.AboutPlaceholder,내용을 입력하세요...
 Feature.Profile.Label.AddFriend,

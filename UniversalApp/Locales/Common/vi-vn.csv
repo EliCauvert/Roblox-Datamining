@@ -562,6 +562,7 @@ Authentication.SignUp.Label.BirthdayWithAge,Ngày sinh ({yearsOld} tuổi)
 Authentication.SignUp.Label.ConfirmBirthday,Xác nhận ngày sinh
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,Ngày
+Authentication.SignUp.Label.DontUseRealName,Không dùng tên thật của bạn
 Authentication.SignUp.Label.EmailAddress,Địa chỉ email
 Authentication.SignUp.Label.EnterYourEmail,Nhập email của bạn
 Authentication.SignUp.Label.EnterYourParentsEmail,Nhập email của cha mẹ bạn
@@ -605,6 +606,7 @@ Authentication.SignUp.Label.SetUpPasskey,Hoặc thiết lập một mã xác nh�
 Authentication.SignUp.Label.SignUp,Đăng ký
 Authentication.SignUp.Label.Skip,Bỏ qua
 Authentication.SignUp.Label.Use8CharPassword,Sử dụng 8 ký tự trở lên
+Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,"Chỉ chứa chữ cái, chữ số, và ký tự _"
 Authentication.SignUp.Label.UsernameError2,Dài từ 3 đến 20 ký tự
 Authentication.SignUp.Label.UsernameError3,Chưa được sử dụng
@@ -616,7 +618,7 @@ Authentication.SignUp.Label.WhensYourBirthday,Ngày sinh của bạn?
 Authentication.SignUp.Label.Year,Năm
 Authentication.SignUp.Label.YearsOld,({yearsOld} tuổi)
 Authentication.SignUp.Labely.Boy,Bé Trai
-Authentication.SignUp.Message.Username.NoRealNameUse,Không dùng tên thật của bạn
+Authentication.SignUp.Message.Username.NoRealNameUse,
 Authentication.SignUp.PasswordErrorLength,Có độ dài từ 8 đến 200 ký tự
 Authentication.SignUp.Response.AgedUpDisplayNameSetFirst,Cần phải đặt tên trước.
 Authentication.SignUp.Response.BirthdayMustBeSetFirst,Phải chọn ngày sinh trước.
@@ -707,6 +709,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"Khung bao của đ
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,{irrelevant_percent}% các đỉnh của khung bao ngoài đã sửa đổi không bao phủ được phụ kiện. Vui lòng điều chỉnh khung bao để vừa vặn hơn với hình dáng phụ kiện.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name} có các giá trị UV không chính xác. Có {incorrect_uv_count} UV không chính xác ({unreferenced_vertex_count} chưa được tham chiếu, {non_template_uv_count} không phải mẫu, {duplicate_mapping_count} ánh xạ trùng lặp), {unmatched_template_count} điểm đỉnh mẫu không khớp."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} có {degenerate_triangle_percent}% tam giác suy biến.
+Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"Đầu hiệu ứng động có vấn đề về chất lượng biểu cảm. Mắt trái trên màn hình (các chấm đỏ ở phía bên trái của đầu trong Plugin trực quan hóa) đang nhắm: {left_eye_close}, mắt phải trên màn hình (các chấm xanh dương ở phía bên phải của đầu trong Plugin trực quan hóa) đang nhắm: {right_eye_close}, miệng mở (các chấm xanh lá trong Plugin trực quan hóa): {mouth_open}, vui: {is_happy}, buồn: {is_sad}. Điểm càng cao càng tốt, và điểm số từ {threshold} trở xuống là không đạt yêu cầu tải lên. Điểm nhắm mắt bằng 1,00 khi mắt nhắm hoàn toàn và bằng 0 khi mắt không cử động. Điểm âm nghĩa là biểu cảm di chuyển sai hướng hoặc quá mức, ví dụ như mắt mở to hơn hoặc mí trên vượt quá mí dưới đáng kể. Điểm -1,00 cũng có thể cho thấy các chấm trên và dưới của mắt hoặc miệng đó đang nằm ở cùng độ cao trong tư thế trung tính, nên không có khoảng hở để đo lường."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"Cấu hình khớp không hợp lệ. Tổng số khớp: {joint_number}, khớp tay trái: {left_hand_joint_number}, khớp tay phải: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} có {num_small_volume_islands} đảo lưới nhỏ không liên kết với nhau trong tổng số {num_disconnected_components} thành phần. Vui lòng xóa bớt các hình khối trôi nổi.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} có cấu trúc hình học không đa tạp. Vui lòng kiểm tra các mặt không đồng phẳng, các bề mặt tự cắt nhau hoặc các cạnh dùng chung cho nhiều hơn hai mặt."
@@ -715,7 +718,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,{mesh_outside_outer
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,Không tính toán được dữ liệu xác thực cho {measureName} do dữ liệu đầu vào không đầy đủ hoặc không hợp lệ. Điều này không ngăn cản quá trình đăng tải của bạn.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,Vân đồ họa {textureName} có độ phức tạp thấp. Vân đồ họa này có thể thiếu các chi tiết hoặc độ đa dạng cần thiết.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,Vân đồ họa {textureName} có độ phân giải thấp ({texture_width}x{texture_height}). Hãy cân nhắc sử dụng vân đồ họa có độ phân giải cao hơn.
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName} có {intersecting_tri_face_percent}% số bề mặt tự giao cắt, vượt quá mức {threshold}% cho phép."
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName} có {intersecting_tri_face_percent}% số mặt tự giao cắt, vượt quá ngưỡng {threshold}% cho phép. Plugin trực quan hóa sẽ tạo viền đỏ trên các mặt này. Hãy di chuyển các đỉnh để bề mặt không còn tự xuyên qua chính nó. Trên khung bao, đây thường là vị trí khung bao bị gập chồng lên nhau."
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,"{partName} có {uv_outside_bound_vert_percent}% điểm đỉnh UV nằm ngoài giới hạn [0,1]."
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,"{partName} có {similar_vertex_percent}% số đỉnh trùng lặp, vượt quá mức {threshold}% cho phép."
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,"Chỗ đính ""{AttachmentName}"" của phụ kiện trong ""{PartName}"" phải đặt gần bề mặt của lưới. Vị trí hiện tại [{CurrentPosition}] nằm ngoài vùng hợp lệ. Hãy di chuyển đến gần [{ClosestValidPosition}] hơn."
@@ -849,11 +852,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,{lowerPart} không thể
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,Thuộc tính InternalOverrideFACSData trên FaceControls phải để trống khi tải lên.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,Khuôn mặt gốc còn thiếu các đặc điểm bắt buộc của mắt. Hãy thêm mắt vào khuôn mặt gốc và thử lại.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,Khuôn mặt gốc còn thiếu phần bắt buộc là miệng. Hãy thêm miệng vào khuôn mặt gốc rồi thử lại.
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,Không phát hiện được biểu cảm vui. Hãy điều chỉnh khung bao miệng hoặc FACS biểu cảm vui để lưới miệng mô phỏng biến đổi hình dạng như dự kiến.
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,Không phát hiện được biểu cảm vui. Hãy điều chỉnh khung bao miệng (các chấm xanh lá cây trong Plugin trực quan hóa) hoặc FACS biểu cảm vui để lưới miệng được chiếu có sự biến đổi hình dạng như dự kiến.
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,Mắt trái trên màn hình (các chấm đỏ ở phía bên trái của đầu trong Plugin trực quan hóa) nhắm chưa đủ kín. Hãy kiểm tra các thao tác điều khiển FACS của mắt phải và khung bao tương ứng.
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,Không phát hiện được biểu cảm mở miệng. Hãy điều chỉnh khung bao miệng hoặc FACS miệng mở để lưới miệng mô phỏng biến đổi hình dạng như dự kiến.
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,Không phát hiện được biểu cảm mở miệng. Hãy điều chỉnh khung bao miệng (các chấm xanh lá cây trong Plugin trực quan hóa) hoặc FACS miệng mở để lưới miệng được chiếu có sự biến đổi hình dạng như dự kiến.
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,Mắt phải trên màn hình (các chấm xanh dương ở phía bên phải của đầu trong Plugin trực quan hóa) nhắm chưa đủ kín. Hãy kiểm tra các thao tác điều khiển FACS của mắt trái và khung bao tương ứng.
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,Không phát hiện được biểu cảm buồn. Hãy điều chỉnh khung bao miệng hoặc FACS biểu cảm buồn để lưới miệng mô phỏng biến đổi hình dạng như dự kiến.
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,Không phát hiện được biểu cảm buồn. Hãy điều chỉnh khung bao miệng (các chấm xanh lá cây trong Plugin trực quan hóa) hoặc FACS biểu cảm buồn để lưới miệng được chiếu có sự biến đổi hình dạng như dự kiến.
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,"FACS phát hiện đầu của bạn bị phóng to lên {modPercent}%, tuy nhiên việc thay đổi kích thước đầu là vi phạm chính sách về chợ đối với hiệu ứng khuôn mặt."
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,"Đầu hiệu ứng động có thể có tối đa {maxFacsJointCount} khớp FACS, nhưng đầu này có {actualJointCount}. Vui lòng giảm số lượng khớp FACS rồi thử lại."
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,"FACS phát hiện đầu của bạn bị thu nhỏ còn {modPercent}%, tuy nhiên việc thay đổi kích thước đầu là vi phạm chính sách về chợ đối với hiệu ứng khuôn mặt."
@@ -909,13 +912,13 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,"Độ phân giải k�
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,Phát hiện các pixel mờ trong ColorMap của {instanceName} nằm trong vùng UV bị hạn chế từ [{minBound}] đến [{maxBound}] đối với loại tài sản {assetTypeName}.
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,Vùng mờ trong ColorMap của {instanceName} không nằm trong vùng UV được phép từ [{minBound}] đến [{maxBound}] đối với loại tài sản {assetTypeName}.
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,Các đối tượng sau có vật liệu không hợp lệ: {InstanceNameList}. Chỉ các vật liệu sau mới được phép sử dụng: {AllowedMaterials}.
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,Khung bao và lưới bề mặt của thân giao nhau. {negtiveSDFPercent}% các đỉnh khung bao của thân nằm bên trong lưới bề mặt của thân.
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,"Khung bao của thân giao cắt với lưới của thân. Có {negtiveSDFPercent}% số đỉnh của khung bao thân nằm bên trong lưới của thân. Hãy di chuyển các đỉnh khung bao đó ra ngoài cho đến khi đỉnh nằm sát bên ngoài lưới, bao gồm cả các chi tiết được thêm vào, chẳng hạn như cơ bắp."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,"Khung bao và lưới bề mặt của thân cách nhau quá xa. Khoảng cách tối đa giữa khung bao và lưới bề mặt của thân là {max_sdf}, cao hơn ngưỡng cho phép {max_sdf_threshold}"
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,Khung bao và lưới bề mặt của đầu giao nhau. {negtiveSDFPercent}% các đỉnh khung bao của đầu nằm bên trong lưới bề mặt của đầu.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,"Khung bao và lưới bề mặt của đầu cách nhau quá xa. Khoảng cách tối đa giữa khung bao và lưới bề mặt của đầu là {max_sdf}, cao hơn ngưỡng cho phép {max_sdf_threshold}"
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,Khung bao ngoài và lưới bề mặt kết xuất giao nhau. {negtiveSDFPercent}% các đỉnh của khung bao ngoài nằm bên trong lưới bề mặt kết xuất.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,"Khung bao ngoài và lưới bề mặt kết xuất cách nhau quá xa. Khoảng cách tối đa giữa khung bao ngoài và lưới bề mặt kết xuất là {max_sdf}, cao hơn ngưỡng cho phép {max_sdf_threshold}"
-Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,{outer_cage_face_irrelevant_percent}% các đỉnh của khung bao ngoài đã sửa đổi không bao phủ phụ kiện. Hãy đảm bảo bạn chỉ di chuyển khung bao ngoài ở những vị trí cần thiết.
+Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,"Có {outer_cage_face_irrelevant_percent}% số đỉnh của khung bao ngoài đã chỉnh sửa không bao phủ phụ kiện. Hãy đảm bảo bạn chỉ di chuyển khung bao ngoài ở những vị trí cần thiết. Để khắc phục, hãy đưa các đỉnh khung bao ngoài đang nằm xa phụ kiện về đúng vị trí khớp với khung bao trong. Thông thường, bạn không cần chỉnh sửa bản thân phụ kiện. Plugin trực quan hóa sẽ tạo viền đỏ trên các mặt khung bao không bao phủ phụ kiện."
 Common.UGCValidation.ErrorLabel.MeasureCageUV,Có {incorrect_uv_count} giá trị UV trong khung bao {cage_name} không chính xác hoặc không thuộc về mẫu. Vui lòng sửa UV của khung bao.
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,{mesh_outside_outer_cage_percent}% các đỉnh của lưới bề mặt dành cho phụ kiện nằm bên ngoài khung bao ngoài của phụ kiện đó. Hãy điều chỉnh để phụ kiện được đặt trong các khung bao nhiều hơn.
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,"{meshName} có kích thước lớn hơn kích thước giới hạn tối đa cho phép. Kích thước tối đa cho loại {assetTypeName} là [{maxSizeX}, {maxSizeY}, {maxSizeZ}]."
@@ -945,7 +948,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,"{assetName} đang hư
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,"{ClassName} ""{InstancePath}"" có các thuộc tính không hợp lệ: {ProblematicProperties}. Đã vượt quá giới hạn số byte được hiển thị (giới hạn 0 có nghĩa là thuộc tính phải trống). Bất kỳ thuộc tính nào khác đều có thể chứa các giá trị NaN/Inf hoặc vượt quá giới hạn kích thước mặc định của nó."
 Common.UGCValidation.ErrorLabel.PropertyNotFound,"Không tìm thấy thuộc tính ""{PropertyName}"" trên ""{InstancePath}""."
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,"Thuộc tính ""{PropertyName}"" trên ""{InstancePath}"" không hợp lệ. Giá trị nên có là {ComparisonMethod} {ExpectedValue}."
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"Hiệu ứng động đã kết xuất bị thiếu một hoặc nhiều biểu cảm khuôn mặt bắt buộc (nhắm mắt, mở miệng, vui, buồn)."
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"Hiệu ứng động đã kết xuất bị thiếu một hoặc nhiều biểu cảm khuôn mặt bắt buộc (nhắm mắt, mở miệng, vui, buồn). Trong Plugin trực quan hóa, chấm đỏ và xanh dương lần lượt đánh dấu mắt trái và mắt phải trên màn hình, còn chấm xanh lá đánh dấu miệng."
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,"Chỗ đính ""{AttachmentName}"" của bộ khung trong ""{PartName}"" phải đặt gần vùng tiếp giáp của khớp kết nối bộ phận cơ thể này với bộ phận liền kề. Vị trí hiện tại [{CurrentPosition}] quá xa mặt phẳng kết nối. Hãy di chuyển đến gần [{ClosestValidPosition}] hơn."
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,"Không tải được kết cấu ""{FieldName}"" cho SurfaceAppearance ""{FullName}"". Hãy đảm bảo kết cấu có tồn tại rồi thử lại."
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,SurfaceAppearance ({FullName}) có AlphaMode không hợp lệ. Mức được mong đợi là Enum.AlphaMode.Overlay.
@@ -1116,7 +1119,6 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Đổi mã
 CommonUI.Features.Label.ReportLogs,Báo Cáo Nhật Ký
 CommonUI.Features.Label.ReportLogsSentenceCase,Gửi báo cáo nhật ký
-CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,Khởi động
 CommonUI.Features.Label.SupportCenter,Lịch sử hỗ trợ trải nghiệm
@@ -1137,7 +1139,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox giờ là Roblox – VN!
 CommonUI.Features.Label.VRFTUX,Hướng dẫn VR
 CommonUI.Features.Label.Version,Phiên bản
 CommonUI.Features.Label.VersionWithNumber,Phiên Bản: {versionNumber}
-CommonUI.Features.Label.X,
+CommonUI.Features.Label.X,Roblox Plus
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Kết nối với
 CommonUI.Features.Labels.OrYouCan,Hoặc bạn có thể
@@ -3802,6 +3804,7 @@ Feature.Durables.TimeRemaining.Hours,{number}g
 Feature.Durables.TimeRemaining.Minutes,{number}ph
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} ngày (Bắt đầu tính từ thời điểm mua)
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,"Để báo cáo nội dung bất hợp pháp theo Đạo luật Dịch vụ Kỹ thuật số của Liên minh châu Âu, hãy truy cập: https://www.roblox.com/illegal-content-reporting"
+Feature.EditUserBio.Label.Title,Chỉnh sửa tiểu sử
 Feature.EmptyStatePage.Message.NoInternet,Không có kết nối internet
 Feature.EnhancedVideo.Label.Ad,
 Feature.ExperienceDetails.Action.ExitFullScreen,Thoát chế độ toàn màn hình
@@ -4621,8 +4624,6 @@ Feature.Moments.Label.HowToUseCaptureTitle,Cách dùng Ảnh chụp/video quay m
 Feature.Moments.Label.LinkCopied,Đã sao chép đường liên kết
 Feature.Moments.Label.LinkCopyFailed,Không thể sao chép đường liên kết.
 Feature.Moments.Label.ModeratedRodeoBody,"Chúng tôi đã xóa Khoảnh khắc này do vi phạm Tiêu chuẩn cộng đồng của chúng tôi. Để Khoảnh khắc được hiển thị, bạn cần nắm rõ và tuân thủ quy tắc."
-Feature.Moments.Label.MomentDeletedBody,
-Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,Đã xảy ra sự cố.
 Feature.Moments.Label.MomentFailedToPostTitle,Không đăng được Khoảnh khắc
 Feature.Moments.Label.MomentNoLongerAvailable,Khoảnh khắc này không còn nữa.
@@ -4690,23 +4691,6 @@ Feature.Moments.Label.VoiceTimeoutBody,Đã hết thời gian chờ tạo phần
 Feature.Moments.Label.VoiceTooManyNumbersError,Tập lệnh chứa quá nhiều chữ số
 Feature.Moments.Label.WriteComment,Viết bình luận
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Distance.Close,Gần
-Feature.Moments.Reframe.Distance.Far,Xa
-Feature.Moments.Reframe.Editor.Reset,
-Feature.Moments.Reframe.Editor.ReverseDirection,Đảo ngược hướng
-Feature.Moments.Reframe.Editor.Section.Adjust,Điều chỉnh camera
-Feature.Moments.Reframe.Editor.Section.Camera,Chọn camera
-Feature.Moments.Reframe.Editor.Section.Distance,Khoảng cách
-Feature.Moments.Reframe.Editor.Section.Frame,Đổi tỷ lệ khung hình
-Feature.Moments.Reframe.Editor.Title,Chỉnh góc máy
-Feature.Moments.Reframe.Preset.Above,Quay từ trên xuống
-Feature.Moments.Reframe.Preset.Action,Góc quay hành động
-Feature.Moments.Reframe.Preset.Drone,Góc quay rộng từ trên cao xuống
-Feature.Moments.Reframe.Preset.Follow,Quay sau lưng
-Feature.Moments.Reframe.Preset.Front,Quay trước mặt
-Feature.Moments.Reframe.Preset.Orbit,Quay tròn quanh chủ thể
-Feature.Moments.Reframe.Preset.YourCamera,Góc quay của bạn
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Bình luận
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ bình luận
 Feature.Moments.Title.CommentsWithCount,{count} bình luận
@@ -5193,6 +5177,7 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,Spam là hành vi trái quy 
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,Không chửi thề
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,Không bạo lực cực đoan
 Feature.NotApproved.Title.AvatarBrokeRules,Avatar của bạn đã vi phạm quy định
+Feature.NotApproved.ViewStandard.RuleExpl.Asset,Xem Tiêu chuẩn cộng đồng của chúng tôi
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,Không phải lúc này
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 phút
@@ -5328,6 +5313,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Đã Cập Nhật Tên.
+Feature.Profile.Heading.Bio,Tiểu sử
 Feature.Profile.Heading.DisplayName,Tên Hiển Thị
 Feature.Profile.Heading.DisplayNameUpdated,Đã Cập Nhật Tên Hiển Thị
 Feature.Profile.Heading.EditAgedUpDisplayName,Chỉnh Sửa Tên
@@ -5339,6 +5325,7 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,Số Liệu
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,Đã Cập Nhật Tên Tài Khoản
+Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,Giới thiệu {name}
 Feature.Profile.Label.AboutPlaceholder,Hãy nói điều gì đó...
 Feature.Profile.Label.AddFriend,

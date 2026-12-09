@@ -35,7 +35,6 @@ return function(p1)
 		ref = p1.scrollViewProps.ref,
 		sizeConstraint = p1.scrollViewProps.sizeConstraint,
 		tag = p1.scrollViewProps.tag,
-		InputSink = p1.scrollViewProps.InputSink,
 		scrollingFrameRef = p1.scrollViewProps.scrollingFrameRef,
 		scroll = {
 			AutomaticCanvasSize = Enum.AutomaticSize.Y,

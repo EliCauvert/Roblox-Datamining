@@ -313,6 +313,7 @@ Authentication.SignUp.Label.BirthdayWithAge,Дата рождения ({yearsOld
 Authentication.SignUp.Label.ConfirmBirthday,Подтвердить дату рождения
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,День
+Authentication.SignUp.Label.DontUseRealName,Не используй своё настоящее имя
 Authentication.SignUp.Label.EmailAddress,
 Authentication.SignUp.Label.Error.MinimumAge5,Новые аккаунты не могут иметь возраст пользователя младше 5 лет
 Authentication.SignUp.Label.Error.UsernameAlreadyInUse,Это имя пользователя уже используется
@@ -347,6 +348,7 @@ Authentication.SignUp.Label.SetUpPasskey,Или настрой ключ дост
 Authentication.SignUp.Label.SignUp,Регистрация
 Authentication.SignUp.Label.Skip,Пропустить
 Authentication.SignUp.Label.Use8CharPassword,Используй не более 8 символов
+Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,"Содержит только буквы, цифры и символ «_»"
 Authentication.SignUp.Label.UsernameError2,Содержит от 3 до 20 символов
 Authentication.SignUp.Label.UsernameError3,Не используется другими пользователями
@@ -2570,6 +2572,7 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,Статистика
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,Имя пользователя обновлено
+Feature.Profile.Label.About,Информация
 Feature.Profile.Label.AboutPlaceholder,Напиши что-нибудь...
 Feature.Profile.Label.AgedUpDisplayNameCaption,"Это основное публичное имя, которое другие пользователи будут видеть в Roblox. Выбери имя, по которому тебя узнают друзья, например, своё настоящее имя."
 Feature.Profile.Label.AgedUpDisplayNameFailed,"Невозможно сохранить имя. Попробуй другое.
@@ -2766,7 +2769,7 @@ Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,
 Feature.SongDetails.Action.Report,
 Feature.SongDetails.Action.ReportAudio,Пожаловаться на аудио
-Feature.SongDetails.Body.DescriptionTitle,Информация
+Feature.SongDetails.Body.DescriptionTitle,
 Feature.SongDetails.Label.DateUploaded,Дата загрузки
 Feature.SongDetails.Label.ExperiencesFeaturing,Плейсы с треком
 Feature.SongDetails.Label.ExperiencesFeaturingTrack,"Плейсы, в которых играет {trackName}"

@@ -14,7 +14,7 @@ local function useSizedStableContainer(AutomaticSize)
 		StableContent.BackgroundTransparency = 1
 		StableContent.BorderSizePixel = 0
 		StableContent.AutomaticSize = AutomaticSize
-		StableContent.Size = if AutomaticSize == Enum.AutomaticSize.Y then UDim2.fromScale(1, 0) else UDim2.fromOffset(0, 0)
+		StableContent.Size = if AutomaticSize == Enum.AutomaticSize.Y then UDim2.fromScale(1, 0) elseif AutomaticSize == Enum.AutomaticSize.None then UDim2.fromScale(1, 1) else UDim2.fromOffset(0, 0)
 		
 		return StableContent
 	end, { AutomaticSize })

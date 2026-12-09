@@ -544,6 +544,7 @@ Authentication.SignUp.Label.BirthdayWithAge,تاريخ الميلاد ({yearsOld
 Authentication.SignUp.Label.ConfirmBirthday,تأكيد تاريخ الميلاد
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,يوم
+Authentication.SignUp.Label.DontUseRealName,لا تستخدم اسمك الحقيقي
 Authentication.SignUp.Label.EmailAddress,
 Authentication.SignUp.Label.EnterYourEmail,أدخل بريدك الإلكتروني
 Authentication.SignUp.Label.EnterYourParentsEmail,إدخال البريد الإلكتروني لوالديك
@@ -587,6 +588,7 @@ Authentication.SignUp.Label.SetUpPasskey,أو إعداد مفتاح مرور
 Authentication.SignUp.Label.SignUp,
 Authentication.SignUp.Label.Skip,تخطي
 Authentication.SignUp.Label.Use8CharPassword,استخدم 8 أحرف أو أكثر
+Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,يحتوي فقط على أحرف وأرقام والرمز _
 Authentication.SignUp.Label.UsernameError2,طول بين 3 و 20 حرفا
 Authentication.SignUp.Label.UsernameError3,غير مستخدم مسبقًا
@@ -598,7 +600,7 @@ Authentication.SignUp.Label.WhensYourBirthday,متى هو عيد ميلادك؟
 Authentication.SignUp.Label.Year,السنة
 Authentication.SignUp.Label.YearsOld,({yearsOld} سنة)
 Authentication.SignUp.Labely.Boy,ولد
-Authentication.SignUp.Message.Username.NoRealNameUse,لا تستخدم اسمك الحقيقي
+Authentication.SignUp.Message.Username.NoRealNameUse,
 Authentication.SignUp.PasswordErrorLength,
 Authentication.SignUp.Response.AgedUpDisplayNameSetFirst,لا بد من تعيين الاسم أولاً.
 Authentication.SignUp.Response.BirthdayMustBeSetFirst,لا بد من تعيين تاريخ الميلاد أولاً.
@@ -1099,7 +1101,6 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,تحصيل الأكواد
 CommonUI.Features.Label.ReportLogs,سجلات التقرير
 CommonUI.Features.Label.ReportLogsSentenceCase,الإبلاغ عن السجلات
-CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,Startup
 CommonUI.Features.Label.SupportCenter,سجل دعم التجربة
@@ -1120,7 +1121,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,منصّة Roblox أصبحت الآ�
 CommonUI.Features.Label.VRFTUX,دروس VR
 CommonUI.Features.Label.Version,الإصدار
 CommonUI.Features.Label.VersionWithNumber,الإصدار: {versionNumber}
-CommonUI.Features.Label.X,
+CommonUI.Features.Label.X,Roblox Plus
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,الاتصال بـ
 CommonUI.Features.Labels.OrYouCan,أو يمكنك
@@ -2054,6 +2055,7 @@ Feature.Avatar.Label.HeadSize,حجم الرأس
 Feature.Avatar.Label.Heads,رؤوس
 Feature.Avatar.Label.Idle,سكون
 Feature.Avatar.Label.IdleAnimations,هيئة سكون
+Feature.Avatar.Label.InspiredByRecentPurchases,مستوحاة من مشترياتك الأخيرة
 Feature.Avatar.Label.Jacket,جاكيت
 Feature.Avatar.Label.Jackets,
 Feature.Avatar.Label.Jump,قفز
@@ -3738,6 +3740,7 @@ Feature.Durables.TimeRemaining.Hours,
 Feature.Durables.TimeRemaining.Minutes,
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} من الأيام (تبدأ بعد الشراء)
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,للإبلاغ عن محتوى غير قانوني كما حدده قانون الخدمات الرقمية الأوروبي، يرجى زيارة الموقع التالي: https://www.roblox.com/illegal-content-reporting
+Feature.EditUserBio.Label.Title,تحرير السيرة الذاتية
 Feature.EmptyStatePage.Message.NoInternet,لا يوجد اتصال بالإنترنت
 Feature.EnhancedVideo.Label.Ad,
 Feature.ExperienceDetails.Action.ExitFullScreen,الخروج من وضع ملء الشاشة
@@ -4557,8 +4560,6 @@ Feature.Moments.Label.HowToUseCaptureTitle,كيفية استخدام اللقط�
 Feature.Moments.Label.LinkCopied,تم نسخ الرابط
 Feature.Moments.Label.LinkCopyFailed,تعذّر نسخ الرابط.
 Feature.Moments.Label.ModeratedRodeoBody,أزلنا هذه اللحظة لأنها تنتهك معايير مجتمعنا. ولضمان استمرار ظهور لحظاتك، احرص على معرفة القواعد واتباعها.
-Feature.Moments.Label.MomentDeletedBody,
-Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,حدث خطأ ما.
 Feature.Moments.Label.MomentFailedToPostTitle,تعذَّر نشر اللحظة
 Feature.Moments.Label.MomentNoLongerAvailable,لم تعد هذه اللحظة متاحة.
@@ -4626,23 +4627,6 @@ Feature.Moments.Label.VoiceTimeoutBody,انتهت المدة لإنشاء الت
 Feature.Moments.Label.VoiceTooManyNumbersError,يحتوي النص البرمجي على عدد كبير جدًا من الأرقام
 Feature.Moments.Label.WriteComment,اكتب تعليقًا
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Distance.Close,قريب
-Feature.Moments.Reframe.Distance.Far,بعيد
-Feature.Moments.Reframe.Editor.Reset,
-Feature.Moments.Reframe.Editor.ReverseDirection,عكس الاتجاه
-Feature.Moments.Reframe.Editor.Section.Adjust,ضبط الكاميرا
-Feature.Moments.Reframe.Editor.Section.Camera,اختر كاميرا
-Feature.Moments.Reframe.Editor.Section.Distance,المسافة
-Feature.Moments.Reframe.Editor.Section.Frame,اقتصاص
-Feature.Moments.Reframe.Editor.Title,إعادة التأطير
-Feature.Moments.Reframe.Preset.Above,من الأعلى
-Feature.Moments.Reframe.Preset.Action,لقطة أكشن
-Feature.Moments.Reframe.Preset.Drone,درون
-Feature.Moments.Reframe.Preset.Follow,تتبُّع
-Feature.Moments.Reframe.Preset.Front,من الأمام
-Feature.Moments.Reframe.Preset.Orbit,دوران
-Feature.Moments.Reframe.Preset.YourCamera,كاميرتك
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,التعليقات
 Feature.Moments.Title.CommentsWithCappedCount,{count} فأكثر من التعليقات
 Feature.Moments.Title.CommentsWithCount,{count} من التعليقات
@@ -5129,6 +5113,7 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,يُعد إرسال الرس
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,لا يُسمح باستخدام الألفاظ البذيئة
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,لا يُسمح بالعنف الشديد
 Feature.NotApproved.Title.AvatarBrokeRules,انتهك أفاتارك القواعد
+Feature.NotApproved.ViewStandard.RuleExpl.Asset,عرض معايير المجتمع
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 دقيقة
@@ -5264,6 +5249,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,تم تحديث الاسم.
+Feature.Profile.Heading.Bio,السيرة الذاتية
 Feature.Profile.Heading.DisplayName,
 Feature.Profile.Heading.DisplayNameUpdated,تم تحديث اسم العرض
 Feature.Profile.Heading.EditAgedUpDisplayName,تحرير الاسم
@@ -5275,6 +5261,7 @@ Feature.Profile.Heading.ProfileQRCode,مشاركة رمز QR
 Feature.Profile.Heading.Statistics,
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,تم تحديث اسم المستخدم
+Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,نبذة عن {name}
 Feature.Profile.Label.AboutPlaceholder,
 Feature.Profile.Label.AddFriend,

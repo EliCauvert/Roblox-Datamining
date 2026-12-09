@@ -545,6 +545,7 @@ Authentication.SignUp.Label.BirthdayWithAge,जन्मदिन ({yearsOld} �
 Authentication.SignUp.Label.ConfirmBirthday,जन्मदिन कंफ़र्म करें
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,दिन
+Authentication.SignUp.Label.DontUseRealName,असली नाम इस्तेमाल न करें
 Authentication.SignUp.Label.EmailAddress,ईमेल एड्रेस
 Authentication.SignUp.Label.EnterYourEmail,अपना ईमेल पता डालें
 Authentication.SignUp.Label.EnterYourParentsEmail,अपने पेरेंट का ईमेल पता डालें
@@ -588,6 +589,7 @@ Authentication.SignUp.Label.SetUpPasskey,या कोई पास-की स�
 Authentication.SignUp.Label.SignUp,साइन-अप करें
 Authentication.SignUp.Label.Skip,
 Authentication.SignUp.Label.Use8CharPassword,कम से कम 8 कैरेक्टर का इस्तेमाल करें
+Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,"इसमें सिर्फ़ अक्षर, संख्याएँ और _ शामिल हैं"
 Authentication.SignUp.Label.UsernameError2,3 से 20 कैरेक्टर के बीच का है
 Authentication.SignUp.Label.UsernameError3,यह पहले से इस्तेमाल में नहीं है
@@ -599,7 +601,7 @@ Authentication.SignUp.Label.WhensYourBirthday,
 Authentication.SignUp.Label.Year,साल
 Authentication.SignUp.Label.YearsOld,({yearsOld} साल)
 Authentication.SignUp.Labely.Boy,लड़का
-Authentication.SignUp.Message.Username.NoRealNameUse,असली नाम इस्तेमाल न करें
+Authentication.SignUp.Message.Username.NoRealNameUse,
 Authentication.SignUp.PasswordErrorLength,8 से 200 कैरेक्टर के बीच है
 Authentication.SignUp.Response.AgedUpDisplayNameSetFirst,नाम को पहले सेट किया जाना चाहिए.
 Authentication.SignUp.Response.BirthdayMustBeSetFirst,जन्मदिन सबसे पहले सेट किया जाना चाहिए.
@@ -1100,7 +1102,6 @@ CommonUI.Features.Label.RM,मोमेंट्स
 CommonUI.Features.Label.Redeem,कोड्स रिडीम करें
 CommonUI.Features.Label.ReportLogs,लॉग की रिपोर्ट करें
 CommonUI.Features.Label.ReportLogsSentenceCase,
-CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,स्टार्टअप
 CommonUI.Features.Label.SupportCenter,एक्सपीरिएंस सपोर्ट हिस्ट्री
@@ -1121,7 +1122,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox अब Roblox - VN है!
 CommonUI.Features.Label.VRFTUX,VR ट्यूटोरियल
 CommonUI.Features.Label.Version,वर्ज़न
 CommonUI.Features.Label.VersionWithNumber,वर्ज़न: {versionNumber}
-CommonUI.Features.Label.X,
+CommonUI.Features.Label.X,Roblox Plus
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,इससे कनेक्ट करें
 CommonUI.Features.Labels.OrYouCan,या आप
@@ -3784,6 +3785,7 @@ Feature.Durables.TimeRemaining.Hours,{number}घंटे
 Feature.Durables.TimeRemaining.Minutes,{number}मिनट
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} दिन (खरीदारी के बाद शुरू)
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,"EU डिजिटल सर्विसेज़ ऐक्ट के तहत गैर-कानूनी कॉन्टेंट की रिपोर्ट करने के लिए, यहाँ जाएँ : https://www.roblox.com/illegal-content-reporting"
+Feature.EditUserBio.Label.Title,बायो एडिट करें
 Feature.EmptyStatePage.Message.NoInternet,इंटरनेट कनेक्शन नहीं है
 Feature.EnhancedVideo.Label.Ad,
 Feature.ExperienceDetails.Action.ExitFullScreen,फ़ुलस्क्रीन से बाहर निकलें
@@ -4603,8 +4605,6 @@ Feature.Moments.Label.HowToUseCaptureTitle,कैप्चर का इस्�
 Feature.Moments.Label.LinkCopied,लिंक कॉपी किया गया
 Feature.Moments.Label.LinkCopyFailed,लिंक कॉपी नहीं हो सका.
 Feature.Moments.Label.ModeratedRodeoBody,"हमने इस Moment को हटा दिया, क्योंकि यह हमारे कम्यूनिटी स्टैंडर्ड के मुताबिक नहीं है. अपने Moments दिखाने के लिए, पक्का करें कि आपको नियम पता हों और उनका पालन किया जा रहा हो."
-Feature.Moments.Label.MomentDeletedBody,"किसी Moment के डिलीट होने के बाद, उसे रिकवर नहीं किया जा सकता."
-Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,
 Feature.Moments.Label.MomentFailedToPostTitle,Moment पोस्ट नहीं किया जा सका
 Feature.Moments.Label.MomentNoLongerAvailable,यह Moment अब उपलब्ध नहीं है.
@@ -4672,23 +4672,6 @@ Feature.Moments.Label.VoiceTimeoutBody,वॉइसओवर जेनरेश�
 Feature.Moments.Label.VoiceTooManyNumbersError,स्क्रिप्ट में बहुत ज़्यादा नंबर हैं
 Feature.Moments.Label.WriteComment,कमेंट लिखें
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Distance.Close,नज़दीक
-Feature.Moments.Reframe.Distance.Far,दूर
-Feature.Moments.Reframe.Editor.Reset,
-Feature.Moments.Reframe.Editor.ReverseDirection,उलटी दिशा में चलाएँ
-Feature.Moments.Reframe.Editor.Section.Adjust,कैमरे में एडजस्टमेंट
-Feature.Moments.Reframe.Editor.Section.Camera,कोई कैमरा चुनें
-Feature.Moments.Reframe.Editor.Section.Distance,दूरी
-Feature.Moments.Reframe.Editor.Section.Frame,क्रॉप करें
-Feature.Moments.Reframe.Editor.Title,रीफ़्रेम करें
-Feature.Moments.Reframe.Preset.Above,ऊपर से
-Feature.Moments.Reframe.Preset.Action,ऐक्शन शॉट
-Feature.Moments.Reframe.Preset.Drone,ड्रोन से
-Feature.Moments.Reframe.Preset.Follow,
-Feature.Moments.Reframe.Preset.Front,सामने से
-Feature.Moments.Reframe.Preset.Orbit,चक्कर लगाना
-Feature.Moments.Reframe.Preset.YourCamera,आपका कैमरा
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,कमेंट्स
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ कमेंट्स
 Feature.Moments.Title.CommentsWithCount,{count} कमेंट्स
@@ -5175,6 +5158,7 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,स्पैमिंग न
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,गाली-गलौज न करें
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,बहुत ज़्यादा हिंसा न दिखाएँ
 Feature.NotApproved.Title.AvatarBrokeRules,आपके अवतार ने नियमों का उल्लंघन किया है
+Feature.NotApproved.ViewStandard.RuleExpl.Asset,हमारे कम्यूनिटी स्टैंडर्ड्स देखें
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 मिनट
@@ -5310,6 +5294,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,नाम अपडेट किया गया.
+Feature.Profile.Heading.Bio,बायो
 Feature.Profile.Heading.DisplayName,
 Feature.Profile.Heading.DisplayNameUpdated,डिसप्ले नाम अपडेट किया गया
 Feature.Profile.Heading.EditAgedUpDisplayName,नाम एडिट करें
@@ -5321,6 +5306,7 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,यूज़रनेम अपडेट किया गया
+Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,{name} के बारे में जानकारी
 Feature.Profile.Label.AboutPlaceholder,कुछ कहें...
 Feature.Profile.Label.AddFriend,

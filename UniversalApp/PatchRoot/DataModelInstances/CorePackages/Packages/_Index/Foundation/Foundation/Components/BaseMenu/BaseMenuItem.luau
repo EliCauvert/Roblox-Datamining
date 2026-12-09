@@ -18,7 +18,6 @@ local _ = require(Foundation.Enums.InputSize)
 local PopoverAlignModule = require(Foundation.Enums.PopoverAlign)
 local PopoverSideModule = require(Foundation.Enums.PopoverSide)
 local RadiusModule = require(Foundation.Enums.Radius)
-local FlagsModule = require(Foundation.Utility.Flags)
 local BaseMenuItemAccessoryModule = require(script.Parent.BaseMenuItemAccessory)
 local BaseMenuContextModule = require(script.Parent.BaseMenuContext)
 local BaseMenuScrollContainerModule = require(script.Parent.BaseMenuScrollContainer)
@@ -30,24 +29,6 @@ local function _(IconName)
 	return if IconName == nil then nil elseif type(IconName) == "string" then { iconName = IconName } else IconName
 end
 
-local InputSink = (function()
-	-- upvalues: FlagsModule (copy)
-	if not FlagsModule.FoundationGuiObjectInputSinkProperty then
-		return nil
-	end
-	local Success, Result = pcall(game.GetEngineFeature, game, "GuiObjectInputSink")
-	
-	if Success and Result then
-		local Success1, Result1 = pcall(function()
-			return Enum.InputSink.All
-		end)
-		
-		return if Success1 then Result1 else nil
-	else
-		return nil
-	end
-end)()
-
 local function getContainerPadding(Container, IsIsChecked)
 	return {
 		left = UDim.new(0, (if IsIsChecked then Container.paddingLeftWithCheck else Container.paddingLeftWithoutCheck) or 0),
@@ -56,7 +37,7 @@ local function getContainerPadding(Container, IsIsChecked)
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), BaseMenuContextModule (copy), UseTokensModule (copy), UseBaseMenuItemVariantsModule (copy), UseMenuItemHoverModule (copy), LoggerModule (copy), UseBindableModule (copy), UseComposedRefFunction (copy), getContainerPadding (copy), ViewModule (copy), IconModule (copy), BuilderIconsModule (copy), BaseMenuItemAccessoryModule (copy), TextModule (copy), WithCommonPropsModule (copy), ConstantsModule (copy), BaseMenuScrollContainerModule (copy), InputSink (copy), PopoverModule (copy), PopoverSideModule (copy), PopoverAlignModule (copy), RadiusModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), BaseMenuContextModule (copy), UseTokensModule (copy), UseBaseMenuItemVariantsModule (copy), UseMenuItemHoverModule (copy), LoggerModule (copy), UseBindableModule (copy), UseComposedRefFunction (copy), getContainerPadding (copy), ViewModule (copy), IconModule (copy), BuilderIconsModule (copy), BaseMenuItemAccessoryModule (copy), TextModule (copy), WithCommonPropsModule (copy), ConstantsModule (copy), BaseMenuScrollContainerModule (copy), PopoverModule (copy), PopoverSideModule (copy), PopoverAlignModule (copy), RadiusModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseContextResult = ReactModule.useContext(BaseMenuContextModule)
 	local IsHasLeading = if WithDefaultsModuleResult.menuHasLeading == nil then UseContextResult.hasLeading == true else WithDefaultsModuleResult.menuHasLeading
@@ -255,12 +236,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 				}, if HasMaxHeight then ReactModule.createElement(BaseMenuScrollContainerModule, {
 					maxHeight = UseBindableModuleResult,
 					scrollViewProps = {
-						tag = UseBaseMenuItemVariantsModuleResult.submenuContent.tag,
-						InputSink = InputSink
+						tag = UseBaseMenuItemVariantsModuleResult.submenuContent.tag
 					}
 				}, Element1) else ReactModule.createElement(ViewModule, {
-					tag = UseBaseMenuItemVariantsModuleResult.submenuContent.tag,
-					InputSink = InputSink
+					tag = UseBaseMenuItemVariantsModuleResult.submenuContent.tag
 				}, Element1))
 			})
 		})

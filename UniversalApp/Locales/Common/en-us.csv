@@ -563,6 +563,7 @@ Authentication.SignUp.Label.BirthdayWithAge,Birthday ({yearsOld} years old)
 Authentication.SignUp.Label.ConfirmBirthday,Confirm Birthday
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,Day
+Authentication.SignUp.Label.DontUseRealName,Don’t use your real name
 Authentication.SignUp.Label.EmailAddress,Email Address
 Authentication.SignUp.Label.EnterYourEmail,Enter your email
 Authentication.SignUp.Label.EnterYourParentsEmail,Enter your parent's email
@@ -606,6 +607,7 @@ Authentication.SignUp.Label.SetUpPasskey,Or set up a passkey
 Authentication.SignUp.Label.SignUp,Sign Up
 Authentication.SignUp.Label.Skip,Skip
 Authentication.SignUp.Label.Use8CharPassword,Use 8 characters or more
+Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,"Contains only letters, numbers, and _"
 Authentication.SignUp.Label.UsernameError2,Is between 3 and 20 characters long
 Authentication.SignUp.Label.UsernameError3,Is not already in use
@@ -1121,7 +1123,6 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Redeem Codes
 CommonUI.Features.Label.ReportLogs,Report Logs
 CommonUI.Features.Label.ReportLogsSentenceCase,Report logs
-CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,Startup
 CommonUI.Features.Label.SupportCenter,Experience Support History
@@ -1142,7 +1143,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox is now Roblox - VN!
 CommonUI.Features.Label.VRFTUX,VR Tutorial
 CommonUI.Features.Label.Version,Version
 CommonUI.Features.Label.VersionWithNumber,Version: {versionNumber}
-CommonUI.Features.Label.X,
+CommonUI.Features.Label.X,Roblox Plus
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Connect to
 CommonUI.Features.Labels.OrYouCan,Or you can
@@ -2977,6 +2978,7 @@ Feature.Build.Message.LimitBelowSpend,You've already spent {ALREADY_SPENT} Robux
 Feature.Build.Message.LinkCopied,Link copied to clipboard.
 Feature.Build.Message.LoadingVersions,Loading version history...
 Feature.Build.Message.MakeGamesByChatting,Your next favorite game might be one you make.
+Feature.Build.Message.MakeTheGame,Make the game you've always wanted to play.
 Feature.Build.Message.MaxFiles,You can add up to {limit} files. Remove one to add more.
 Feature.Build.Message.MaxImages,You can add up to {limit} images. Remove one to add more.
 Feature.Build.Message.NoAssetsFound,No assets here yet.
@@ -2996,7 +2998,7 @@ Feature.Build.Message.PublishExpandAudience,Publish to expand your audience
 Feature.Build.Message.PublishNotReverted,Your publish wasn't reverted. Try again.
 Feature.Build.Message.PublishPromotionUpsell,Congratulations on publishing your game! You have {promotionCount} free ads to help more people find it.
 Feature.Build.Message.PublishPromotionUpsellSingular,Congratulations on publishing your game! You have 1 free ad to help more people find it.
-Feature.Build.Message.PublishedSuggestedRatingComing,Game published. We'll suggest a rating soon for you to review.
+Feature.Build.Message.PublishedSuggestedRatingComing,Game published. We’ll let you know if your rating should change.
 Feature.Build.Message.QuestionnaireNeeded,This game was edited outside of Build. Complete the content questionnaire to publish.
 Feature.Build.Message.ReadyToPlay,Your game is ready to play on Roblox!
 Feature.Build.Message.ResetHours,Resets in {HOURS} hours
@@ -3021,6 +3023,7 @@ Feature.Build.Message.TryAgain,Try again.
 Feature.Build.Message.TurnToPortrait,Turn your device to portrait mode to continue working on your game.
 Feature.Build.Message.UpdateSettingsToPlaytest,"To play this game, update your game preview setting."
 Feature.Build.Message.VersionHistoryLoad,Version history couldn't load.
+Feature.Build.Message.Welcome,Welcome to Build
 Feature.Build.Message.WhatToCreate,What do you want to create today?
 Feature.Build.Message.WorkedMinutesSeconds,Worked for {MINUTES}m{REM_SECONDS}s
 Feature.Build.Message.WorkedSeconds,Worked for {SECONDS}s
@@ -3122,7 +3125,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,Delete Avatar
 Feature.Catalog.Action.DescribeAvatar,Describe your avatar (Optional)
 Feature.Catalog.Action.Favorite,Favorite
-Feature.Catalog.Action.Favorites.BrowseMarketplace,Browse Marketplace
+Feature.Catalog.Action.Favorites.BrowseMarketplace,Shop Marketplace
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,Item Options
 Feature.Catalog.Action.LoadMore,Load More
@@ -3810,6 +3813,7 @@ Feature.Durables.TimeRemaining.Hours,{number}h
 Feature.Durables.TimeRemaining.Minutes,{number}m
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} days (Starts after purchase)
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,"To report illegal content under the EU Digital Services Act, visit: https://www.roblox.com/illegal-content-reporting"
+Feature.EditUserBio.Label.Title,Edit Bio
 Feature.EmptyStatePage.Message.NoInternet,No internet connection
 Feature.EnhancedVideo.Label.Ad,
 Feature.ExperienceDetails.Action.ExitFullScreen,Exit Fullscreen
@@ -4629,8 +4633,6 @@ Feature.Moments.Label.HowToUseCaptureTitle,How to use Capture
 Feature.Moments.Label.LinkCopied,Link copied
 Feature.Moments.Label.LinkCopyFailed,Failed to copy link.
 Feature.Moments.Label.ModeratedRodeoBody,"We removed this Moment because it goes against our Community Standards. To keep your Moments visible, make sure you know and follow the rules."
-Feature.Moments.Label.MomentDeletedBody,
-Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,Something went wrong.
 Feature.Moments.Label.MomentFailedToPostTitle,Moment failed to post
 Feature.Moments.Label.MomentNoLongerAvailable,This Moment is no longer available.
@@ -4698,23 +4700,6 @@ Feature.Moments.Label.VoiceTimeoutBody,Voiceover generation timed out.
 Feature.Moments.Label.VoiceTooManyNumbersError,Script contains too many numbers
 Feature.Moments.Label.WriteComment,Write a comment
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Distance.Close,
-Feature.Moments.Reframe.Distance.Far,Far
-Feature.Moments.Reframe.Editor.Reset,
-Feature.Moments.Reframe.Editor.ReverseDirection,Reverse direction
-Feature.Moments.Reframe.Editor.Section.Adjust,Camera adjustments
-Feature.Moments.Reframe.Editor.Section.Camera,Choose a camera
-Feature.Moments.Reframe.Editor.Section.Distance,Distance
-Feature.Moments.Reframe.Editor.Section.Frame,Crop
-Feature.Moments.Reframe.Editor.Title,Reframe
-Feature.Moments.Reframe.Preset.Above,Above
-Feature.Moments.Reframe.Preset.Action,Action shot
-Feature.Moments.Reframe.Preset.Drone,Drone
-Feature.Moments.Reframe.Preset.Follow,
-Feature.Moments.Reframe.Preset.Front,
-Feature.Moments.Reframe.Preset.Orbit,Orbit
-Feature.Moments.Reframe.Preset.YourCamera,Your camera
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Comments
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ comments
 Feature.Moments.Title.CommentsWithCount,{count} comments
@@ -5207,6 +5192,7 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,Spamming's against the rules
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,No swearing
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,No extreme violence
 Feature.NotApproved.Title.AvatarBrokeRules,Your avatar broke the rules
+Feature.NotApproved.ViewStandard.RuleExpl.Asset,View our Community Standards
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 minutes
@@ -5342,6 +5328,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Name Updated.
+Feature.Profile.Heading.Bio,Bio
 Feature.Profile.Heading.DisplayName,Display Name
 Feature.Profile.Heading.DisplayNameUpdated,Display Name Updated
 Feature.Profile.Heading.EditAgedUpDisplayName,Edit Name
@@ -5353,6 +5340,7 @@ Feature.Profile.Heading.ProfileQRCode,Share QR Code
 Feature.Profile.Heading.Statistics,Statistics
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,Username Updated
+Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,About {name}
 Feature.Profile.Label.AboutPlaceholder,Say something...
 Feature.Profile.Label.AddFriend,
@@ -5372,7 +5360,8 @@ Feature.Profile.Label.DisplayNameFailed,Display name cannot be saved. Try again.
 Feature.Profile.Label.DisplayNameModalCaption,Your display name can only be changed once every 7 days.
 Feature.Profile.Label.DisplayNameTooShort,Display name should have at least 3 characters.
 Feature.Profile.Label.EditBackground,Edit Background
-Feature.Profile.Label.InsigniaRobloxAdmin,Roblox Admin
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,Admin
 Feature.Profile.Label.InsigniaVerified,Verified
 Feature.Profile.Label.IsMakingGameIn,is making a game in
 Feature.Profile.Label.IsMakingGameInBuild,is making a game in Build
@@ -5583,6 +5572,7 @@ Feature.Schools.Body.EnterCode,UNiDAYS sent an email with your one-time code to 
 Feature.Schools.Body.UnidaysShare,Your email address won't be visible to others.
 Feature.Schools.Body.UnidaysTerms,"We partner with UNiDAYS to verify your school email address. By clicking ""Continue,"" you agree to UNiDAYS' Terms of Service and Privacy Policy."
 Feature.Schools.Body.UnidaysTermsCollege,"By selecting Continue, you agree to UNiDAYS Terms of Service and acknowledge that UNiDAYS may use your college email address according to their Privacy Policy."
+Feature.Schools.Body.UnidaysTermsUniversity,"By selecting Continue, you agree to UNiDAYS Terms of Service and acknowledge that UNiDAYS may use your university email address according to their Privacy Policy."
 Feature.Schools.Caption.AlumniGroupOnGraduate,"Once you graduate, you'll be in the {school} alumni group."
 Feature.Schools.Caption.RemovedOnGraduate,"Once you graduate, you'll be removed from {school}."
 Feature.Schools.Description.CantFindSchoolNotify,We'll notify you when your school is on Roblox.
@@ -5590,6 +5580,7 @@ Feature.Schools.Description.CantVerifySchool,"Based on the information you’ve 
 Feature.Schools.Description.ConnectWithFellowAlumni,Connect with fellow alumni
 Feature.Schools.Description.FeatureAvailableBody,Find friends from your school.
 Feature.Schools.Description.FeatureAvailableBodyCollege,Find friends from your college.
+Feature.Schools.Description.FeatureAvailableBodyUniversity,Find friends from your university.
 Feature.Schools.Description.InviteFriendsExclusiveItem,Invite others to verify. Get a free item when your school launches.
 Feature.Schools.Description.InviteFriendsUnlockSooner,Help launch your school's alumni group sooner.
 Feature.Schools.Description.InviteOthersToVerify,Invite others to verify
@@ -5601,8 +5592,10 @@ Feature.Schools.Description.SchoolIsLiveBody,
 Feature.Schools.Description.SchoolUnavailableBody,This school isn't currently available on Roblox.
 Feature.Schools.Description.UpsellDisclaimer,Your school will only be visible to people from the same school. You can update or remove your school anytime.
 Feature.Schools.Description.UpsellDisclaimerCollege,Your college will only be visible to people from the same college. You can update or remove your college anytime.
+Feature.Schools.Description.UpsellDisclaimerUniversity,Your university will only be visible to people from the same university. You can update or remove your university anytime.
 Feature.Schools.Description.UpsellTagline,"Discover, connect, and play with verified students from your school."
 Feature.Schools.Description.UpsellTaglineCollege,"Discover, connect, and play with verified students from your college."
+Feature.Schools.Description.UpsellTaglineUniversity,"Discover, connect, and play with verified students from your university."
 Feature.Schools.Description.WaitlistAlumniBody,You're all set. We'll notify you as soon as your school's alumni group is launched.
 Feature.Schools.Description.WaitlistBody,You're a founding member. Invite your classmates to launch your school together.
 Feature.Schools.Error.AlreadyLinked,This email address is already linked to another account.
@@ -5622,11 +5615,13 @@ Feature.Schools.GiftForYou,A gift for you
 Feature.Schools.Heading.AddCollege,Add college
 Feature.Schools.Heading.AddSchool,Add school
 Feature.Schools.Heading.AddSchoolNow,Join your classmates
+Feature.Schools.Heading.AddUniversity,Add university
 Feature.Schools.Heading.CantFindSchool,We can’t find your school
 Feature.Schools.Heading.CantVerifySchool,We can’t verify your school
 Feature.Schools.Heading.CheckYourEmail,Check your email
 Feature.Schools.Heading.EnterCollegeEmail,Enter your college email
 Feature.Schools.Heading.EnterSchoolEmail,Enter your school email
+Feature.Schools.Heading.EnterUniversityEmail,Enter your university email
 Feature.Schools.Heading.InviteYourClassmates,Invite your classmates
 Feature.Schools.Heading.InviteYourFriends,Invite your friends
 Feature.Schools.Heading.JoinClassmates,
@@ -5653,9 +5648,11 @@ Feature.Schools.Label.SuggestedEmail,Did you mean {email}?
 Feature.Schools.Label.UnlockAlumniGroup,Alumni group pending
 Feature.Schools.Label.UpsellPerkFindFriends,Find friends from your school
 Feature.Schools.Label.UpsellPerkFindFriendsCollege,Find friends from your college
+Feature.Schools.Label.UpsellPerkFindFriendsUniversity,Find friends from your university
 Feature.Schools.Label.UpsellPerkPlayAndChat,See who's online and play together easily
 Feature.Schools.Label.UpsellPerkTrends,Discover what's trending at your school
 Feature.Schools.Label.UpsellPerkTrendsCollege,Discover what's trending at your college
+Feature.Schools.Label.UpsellPerkTrendsUniversity,Discover what's trending at your university
 Feature.Schools.Placeholder.Email,Student email
 Feature.Schools.Placeholder.SchoolName,School name
 Feature.Schools.Placeholder.SixDigitCode,6-digit code

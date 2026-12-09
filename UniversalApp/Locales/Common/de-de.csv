@@ -562,6 +562,7 @@ Authentication.SignUp.Label.BirthdayWithAge,Geburtstag ({yearsOld} Jahre alt)
 Authentication.SignUp.Label.ConfirmBirthday,Geburtstag bestätigen
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,Tag
+Authentication.SignUp.Label.DontUseRealName,Verwende nicht deinen richtigen Namen.
 Authentication.SignUp.Label.EmailAddress,
 Authentication.SignUp.Label.EnterYourEmail,Gib deine E-Mail-Adresse ein
 Authentication.SignUp.Label.EnterYourParentsEmail,Gib die E-Mail-Adresse deiner Eltern ein
@@ -605,6 +606,7 @@ Authentication.SignUp.Label.SetUpPasskey,Oder richte einen Passkey ein
 Authentication.SignUp.Label.SignUp,Registrieren
 Authentication.SignUp.Label.Skip,Überspringen
 Authentication.SignUp.Label.Use8CharPassword,Verwende mindestens 8 Zeichen.
+Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,"Enthält nur Buchstaben, Zahlen und _"
 Authentication.SignUp.Label.UsernameError2,Ist zwischen 3 und 20 Zeichen lang
 Authentication.SignUp.Label.UsernameError3,Ist noch nicht im Gebrauch
@@ -1117,7 +1119,6 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Codes einlösen
 CommonUI.Features.Label.ReportLogs,Fehlerprotokolle
 CommonUI.Features.Label.ReportLogsSentenceCase,Fehler melden
-CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,Startup
 CommonUI.Features.Label.SupportCenter,Support-Verlauf der Experience
@@ -1138,7 +1139,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox ist jetzt Roblox – VN!
 CommonUI.Features.Label.VRFTUX,VR-Tutorial
 CommonUI.Features.Label.Version,Version
 CommonUI.Features.Label.VersionWithNumber,Version: {versionNumber}
-CommonUI.Features.Label.X,
+CommonUI.Features.Label.X,Roblox Plus
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Verbinden mit
 CommonUI.Features.Labels.OrYouCan,Oder du kannst
@@ -3793,6 +3794,7 @@ Feature.Durables.TimeRemaining.Hours,{number} Std.
 Feature.Durables.TimeRemaining.Minutes,
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} Tage (beginnt nach dem Kauf)
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,"Um illegale Inhalte im Sinne des EU Digital Services Acts zu melden, besuche: https://www.roblox.com/illegal-content-reporting"
+Feature.EditUserBio.Label.Title,Biografie bearbeiten
 Feature.EmptyStatePage.Message.NoInternet,Keine Internetverbindung
 Feature.EnhancedVideo.Label.Ad,
 Feature.ExperienceDetails.Action.ExitFullScreen,
@@ -4612,8 +4614,6 @@ Feature.Moments.Label.HowToUseCaptureTitle,So verwendest du Aufnahmen
 Feature.Moments.Label.LinkCopied,Link kopiert
 Feature.Moments.Label.LinkCopyFailed,Link wurde nicht kopiert.
 Feature.Moments.Label.ModeratedRodeoBody,"Wir haben diesen Moment entfernt, da er gegen unsere Community-Regeln verstößt. Damit deine Moments sichtbar bleiben, solltest du die Regeln kennen und einhalten."
-Feature.Moments.Label.MomentDeletedBody,
-Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,Ein Problem ist aufgetreten.
 Feature.Moments.Label.MomentFailedToPostTitle,Moment konnte nicht gepostet werden
 Feature.Moments.Label.MomentNoLongerAvailable,Dieser Moment ist nicht mehr verfügbar.
@@ -4681,23 +4681,6 @@ Feature.Moments.Label.VoiceTimeoutBody,Zeitüberschreitung bei der Erstellung de
 Feature.Moments.Label.VoiceTooManyNumbersError,Das Skript enthält zu viele Ziffern
 Feature.Moments.Label.WriteComment,Verfasse einen Kommentar
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Distance.Close,Nah
-Feature.Moments.Reframe.Distance.Far,Fern
-Feature.Moments.Reframe.Editor.Reset,
-Feature.Moments.Reframe.Editor.ReverseDirection,Richtung umkehren
-Feature.Moments.Reframe.Editor.Section.Adjust,Kameraeinstellungen
-Feature.Moments.Reframe.Editor.Section.Camera,Wähle eine Kamera aus
-Feature.Moments.Reframe.Editor.Section.Distance,Entfernung
-Feature.Moments.Reframe.Editor.Section.Frame,Zuschneiden
-Feature.Moments.Reframe.Editor.Title,Neu ausrichten
-Feature.Moments.Reframe.Preset.Above,Oben
-Feature.Moments.Reframe.Preset.Action,Action-Aufnahme
-Feature.Moments.Reframe.Preset.Drone,Drohne
-Feature.Moments.Reframe.Preset.Follow,
-Feature.Moments.Reframe.Preset.Front,Vorne
-Feature.Moments.Reframe.Preset.Orbit,Orbit
-Feature.Moments.Reframe.Preset.YourCamera,Deine Kamera
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Kommentare
 Feature.Moments.Title.CommentsWithCappedCount,Über {count} Kommentare
 Feature.Moments.Title.CommentsWithCount,{count} Kommentare
@@ -5184,6 +5167,7 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,Spam verstößt gegen die Re
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,Keine Schimpfwörter
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,Keine extreme Gewaltdarstellung
 Feature.NotApproved.Title.AvatarBrokeRules,Dein Avatar hat gegen die Regeln verstoßen
+Feature.NotApproved.ViewStandard.RuleExpl.Asset,Community-Regeln ansehen
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 Minuten
@@ -5319,6 +5303,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,Store
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Name aktualisiert.
+Feature.Profile.Heading.Bio,Biografie
 Feature.Profile.Heading.DisplayName,
 Feature.Profile.Heading.DisplayNameUpdated,Anzeigename aktualisiert
 Feature.Profile.Heading.EditAgedUpDisplayName,Namen bearbeiten
@@ -5330,6 +5315,7 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,Benutzername aktualisiert
+Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,Über {name}
 Feature.Profile.Label.AboutPlaceholder,Schreib etwas...
 Feature.Profile.Label.AddFriend,

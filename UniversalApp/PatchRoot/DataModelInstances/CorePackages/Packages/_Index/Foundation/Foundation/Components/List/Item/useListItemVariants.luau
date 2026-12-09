@@ -4,6 +4,7 @@ local InputSizeModule = require(Foundation.Enums.InputSize)
 local ComposeStyleVariantModule = require(Foundation.Utility.composeStyleVariant)
 local _ = require(Foundation.Providers.Style.Tokens)
 local VariantsContextModule = require(Foundation.Providers.Style.VariantsContext)
+local UseTextSizeOffsetModule = require(Foundation.Providers.Style.useTextSizeOffset)
 
 local function variantsFactory(_)
 	-- upvalues: InputSizeModule (copy), IconSizeModule (copy)
@@ -13,7 +14,7 @@ local function variantsFactory(_)
 				tag = "auto-xy text-wrap text-align-x-left content-emphasis"
 			},
 			metadata = { tag = "auto-xy text-align-x-left text-truncate-split" },
-			description = { tag = "auto-xy text-wrap text-align-x-left" }
+			description = { tag = "text-align-x-left" }
 		},
 		sizes = {
 			[InputSizeModule.XSmall] = {
@@ -40,13 +41,20 @@ local function variantsFactory(_)
 				description = { tag = "text-body-medium" },
 				icon = { size = IconSizeModule.Large }
 			}
+		},
+		descriptionClamp = {
+			[true] = {
+				description = { tag = "size-full-0 auto-y text-truncate-end" }
+			},
+			[false] = { description = { tag = "auto-xy text-wrap" } }
 		}
 	}
 end
 
-return function(p1, p2)
-	-- upvalues: VariantsContextModule (copy), variantsFactory (copy), ComposeStyleVariantModule (copy)
+return function(p1, p2, p3)
+	-- upvalues: VariantsContextModule (copy), variantsFactory (copy), UseTextSizeOffsetModule (copy), ComposeStyleVariantModule (copy)
 	local ListItem = VariantsContextModule.useVariants("ListItem", variantsFactory, p1)
+	local UseTextSizeOffsetModuleResult: number = UseTextSizeOffsetModule()
 	
-	return ComposeStyleVariantModule(ListItem.common, ListItem.sizes[p2])
+	return ComposeStyleVariantModule(ListItem.common, ListItem.sizes[p2], ListItem.descriptionClamp[p3 and UseTextSizeOffsetModuleResult <= 0])
 end

@@ -562,6 +562,7 @@ Authentication.SignUp.Label.BirthdayWithAge,Doğum Günü ({yearsOld} yaşında)
 Authentication.SignUp.Label.ConfirmBirthday,Doğum Gününü Onayla
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,Gün
+Authentication.SignUp.Label.DontUseRealName,Gerçek adını kullanma
 Authentication.SignUp.Label.EmailAddress,E-posta Adresi
 Authentication.SignUp.Label.EnterYourEmail,E-posta adresini gir
 Authentication.SignUp.Label.EnterYourParentsEmail,Ebeveyninin e-posta adresini gir
@@ -605,6 +606,7 @@ Authentication.SignUp.Label.SetUpPasskey,Veya bir geçiş anahtarı ayarla
 Authentication.SignUp.Label.SignUp,Kaydol
 Authentication.SignUp.Label.Skip,Atla
 Authentication.SignUp.Label.Use8CharPassword,8 veya daha fazla karakter kullan
+Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,"Yalnızca harfler, sayılar ve _ içeriyor"
 Authentication.SignUp.Label.UsernameError2,3 ila 20 karakter uzunluğunda
 Authentication.SignUp.Label.UsernameError3,Kullanımda değil
@@ -616,7 +618,7 @@ Authentication.SignUp.Label.WhensYourBirthday,
 Authentication.SignUp.Label.Year,Yıl
 Authentication.SignUp.Label.YearsOld,({yearsOld} yaşında)
 Authentication.SignUp.Labely.Boy,
-Authentication.SignUp.Message.Username.NoRealNameUse,Gerçek adını kullanma
+Authentication.SignUp.Message.Username.NoRealNameUse,
 Authentication.SignUp.PasswordErrorLength,8 ila 200 karakter uzunluğunda
 Authentication.SignUp.Response.AgedUpDisplayNameSetFirst,Önce ad ayarlanmalı.
 Authentication.SignUp.Response.BirthdayMustBeSetFirst,Önce doğum günü ayarlanmalı.
@@ -1117,7 +1119,6 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Kodları kullan
 CommonUI.Features.Label.ReportLogs,Kayıtları Bildir
 CommonUI.Features.Label.ReportLogsSentenceCase,Kayıtları bildir
-CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,Başlangıç
 CommonUI.Features.Label.SupportCenter,Deneyim Destek Geçmişi
@@ -1138,7 +1139,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox artık Roblox-VN oldu!
 CommonUI.Features.Label.VRFTUX,VR Eğitimi
 CommonUI.Features.Label.Version,Sürüm
 CommonUI.Features.Label.VersionWithNumber,Sürüm: {versionNumber}
-CommonUI.Features.Label.X,
+CommonUI.Features.Label.X,Roblox Plus
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Şuna bağlan:
 CommonUI.Features.Labels.OrYouCan,veya
@@ -3759,6 +3760,7 @@ Feature.Durables.TimeRemaining.Hours,
 Feature.Durables.TimeRemaining.Minutes,{number} dk.
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} gün (satın alımdan sonra başlar)
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,AB Dijital Hizmetler Yasası uyarınca yasa dışı içeriği bildirmek için aşağıdaki adresi ziyaret et: https://www.roblox.com/illegal-content-reporting (İngilizce)
+Feature.EditUserBio.Label.Title,Biyografiyi Düzenle
 Feature.EmptyStatePage.Message.NoInternet,İnternet bağlantısı yok
 Feature.EnhancedVideo.Label.Ad,
 Feature.ExperienceDetails.Action.ExitFullScreen,Tam Ekrandan Çık
@@ -4578,8 +4580,6 @@ Feature.Moments.Label.HowToUseCaptureTitle,Yakalama nasıl kullanılır?
 Feature.Moments.Label.LinkCopied,Bağlantı kopyalandı
 Feature.Moments.Label.LinkCopyFailed,Bağlantı kopyalanamadı.
 Feature.Moments.Label.ModeratedRodeoBody,Topluluk Standartlarımıza aykırı olduğu için bu Anı kaldırdık. Anlarının görünür kalması için kuralları öğrenip uygulamaya özen göstermelisin.
-Feature.Moments.Label.MomentDeletedBody,
-Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,Bir şeyler ters gitti.
 Feature.Moments.Label.MomentFailedToPostTitle,An paylaşılamadı
 Feature.Moments.Label.MomentNoLongerAvailable,Bu An artık mevcut değil.
@@ -4647,23 +4647,6 @@ Feature.Moments.Label.VoiceTimeoutBody,Seslendirme oluşturma işlemi zaman aş�
 Feature.Moments.Label.VoiceTooManyNumbersError,Komut dosyası çok fazla sayıda rakam içeriyor
 Feature.Moments.Label.WriteComment,Yorum yaz
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Distance.Close,
-Feature.Moments.Reframe.Distance.Far,Uzak
-Feature.Moments.Reframe.Editor.Reset,
-Feature.Moments.Reframe.Editor.ReverseDirection,Yönü tersine çevir
-Feature.Moments.Reframe.Editor.Section.Adjust,Kamera ayarlaması
-Feature.Moments.Reframe.Editor.Section.Camera,Bir kamera seç
-Feature.Moments.Reframe.Editor.Section.Distance,Mesafe
-Feature.Moments.Reframe.Editor.Section.Frame,Kırp
-Feature.Moments.Reframe.Editor.Title,Yeniden çerçevele
-Feature.Moments.Reframe.Preset.Above,Üstten
-Feature.Moments.Reframe.Preset.Action,Aksiyon çekimi
-Feature.Moments.Reframe.Preset.Drone,Drone
-Feature.Moments.Reframe.Preset.Follow,
-Feature.Moments.Reframe.Preset.Front,Önden
-Feature.Moments.Reframe.Preset.Orbit,Yörünge
-Feature.Moments.Reframe.Preset.YourCamera,Kameran
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Yorumlar
 Feature.Moments.Title.CommentsWithCappedCount,En az {count} yorum
 Feature.Moments.Title.CommentsWithCount,{count} yorum
@@ -5150,6 +5133,7 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,Spam göndermek kurallara ay
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,Küfür yasaktır
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,Aşırı şiddet yasaktır
 Feature.NotApproved.Title.AvatarBrokeRules,Avatarın kuralları ihlal etti
+Feature.NotApproved.ViewStandard.RuleExpl.Asset,Topluluk Standartlarımızı görüntüleyin
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 dakika
@@ -5285,6 +5269,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Ad Güncellendi.
+Feature.Profile.Heading.Bio,Biyografi
 Feature.Profile.Heading.DisplayName,Görünen Ad
 Feature.Profile.Heading.DisplayNameUpdated,Görünen Ad Güncellendi
 Feature.Profile.Heading.EditAgedUpDisplayName,Adı Düzenle
@@ -5296,6 +5281,7 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,Kullanıcı Adı Güncellendi
+Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,{name} hakkında
 Feature.Profile.Label.AboutPlaceholder,Bir şeyler söyle...
 Feature.Profile.Label.AddFriend,

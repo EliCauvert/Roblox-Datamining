@@ -554,6 +554,7 @@ Authentication.SignUp.Label.BirthdayWithAge,生日（{yearsOld} 岁）
 Authentication.SignUp.Label.ConfirmBirthday,确认生日
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,日
+Authentication.SignUp.Label.DontUseRealName,请勿使用真实姓名
 Authentication.SignUp.Label.EmailAddress,
 Authentication.SignUp.Label.EnterYourEmail,输入你的电子邮箱
 Authentication.SignUp.Label.EnterYourParentsEmail,输入你家长的电子邮箱
@@ -597,6 +598,7 @@ Authentication.SignUp.Label.SetUpPasskey,或设置通行密钥
 Authentication.SignUp.Label.SignUp,注册
 Authentication.SignUp.Label.Skip,跳过
 Authentication.SignUp.Label.Use8CharPassword,使用 8 个或更多字符
+Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,只包含字母、数字及“ _”
 Authentication.SignUp.Label.UsernameError2,3 到 20 个字符之间
 Authentication.SignUp.Label.UsernameError3,未被使用
@@ -1112,7 +1114,6 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,兑换兑换码
 CommonUI.Features.Label.ReportLogs,举报日志
 CommonUI.Features.Label.ReportLogsSentenceCase,报告日志
-CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,启动
 CommonUI.Features.Label.SupportCenter,体验支持历史记录
@@ -1133,7 +1134,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox 现已更名为 Roblox - VN�
 CommonUI.Features.Label.VRFTUX,VR 教程
 CommonUI.Features.Label.Version,版本
 CommonUI.Features.Label.VersionWithNumber,版本：{versionNumber}
-CommonUI.Features.Label.X,
+CommonUI.Features.Label.X,Roblox Plus
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,连接至
 CommonUI.Features.Labels.OrYouCan,或者你可以
@@ -2969,6 +2970,7 @@ Feature.Build.Message.LimitBelowSpend,你今天已经花费了 {ALREADY_SPENT} R
 Feature.Build.Message.LinkCopied,链接已复制到剪贴板。
 Feature.Build.Message.LoadingVersions,正在加载版本历史记录…
 Feature.Build.Message.MakeGamesByChatting,你的下一款心仪游戏可能就是你制作的游戏。
+Feature.Build.Message.MakeTheGame,
 Feature.Build.Message.MaxFiles,你最多可以添加 {limit} 个文件。请移除一个文件，以便添加更多。
 Feature.Build.Message.MaxImages,你最多可以添加 {limit} 个图片。请移除一个图片，以便添加更多。
 Feature.Build.Message.NoAssetsFound,这里尚无素材。
@@ -3013,6 +3015,7 @@ Feature.Build.Message.TryAgain,请重试。
 Feature.Build.Message.TurnToPortrait,将你的设备切换为竖向模式，以继续在游戏上操作。
 Feature.Build.Message.UpdateSettingsToPlaytest,要游玩此游戏，请更新你的游戏预览设置。
 Feature.Build.Message.VersionHistoryLoad,无法加载版本历史记录。
+Feature.Build.Message.Welcome,
 Feature.Build.Message.WhatToCreate,你今天想创作什么？
 Feature.Build.Message.WorkedMinutesSeconds,已完成（{MINUTES} 分 {REM_SECONDS} 秒）
 Feature.Build.Message.WorkedSeconds,已完成（{SECONDS} 秒）
@@ -3800,6 +3803,7 @@ Feature.Durables.TimeRemaining.Hours,
 Feature.Durables.TimeRemaining.Minutes,
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} 天（购买后开始计时）
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,若要举报《欧盟数字服务法》定义的非法内容，请访问 https://www.roblox.com/illegal-content-reporting
+Feature.EditUserBio.Label.Title,编辑个人简介
 Feature.EmptyStatePage.Message.NoInternet,无网络连接
 Feature.EnhancedVideo.Label.Ad,
 Feature.ExperienceDetails.Action.ExitFullScreen,退出全屏
@@ -4618,8 +4622,6 @@ Feature.Moments.Label.HowToUseCaptureTitle,如何使用截图
 Feature.Moments.Label.LinkCopied,链接已复制
 Feature.Moments.Label.LinkCopyFailed,无法复制链接。
 Feature.Moments.Label.ModeratedRodeoBody,该精彩瞬间因违反社区准则已被移除。为了让精彩瞬间正常展示，请务必了解并遵守相关规则。
-Feature.Moments.Label.MomentDeletedBody,
-Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,出错了。
 Feature.Moments.Label.MomentFailedToPostTitle,无法发布精彩瞬间
 Feature.Moments.Label.MomentNoLongerAvailable,此精彩瞬间已不再可用。
@@ -4687,23 +4689,6 @@ Feature.Moments.Label.VoiceTimeoutBody,旁白生成超时。
 Feature.Moments.Label.VoiceTooManyNumbersError,脚本包含的数字过多
 Feature.Moments.Label.WriteComment,留下评论
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Distance.Close,
-Feature.Moments.Reframe.Distance.Far,远
-Feature.Moments.Reframe.Editor.Reset,
-Feature.Moments.Reframe.Editor.ReverseDirection,反向
-Feature.Moments.Reframe.Editor.Section.Adjust,镜头调整
-Feature.Moments.Reframe.Editor.Section.Camera,选择镜头
-Feature.Moments.Reframe.Editor.Section.Distance,距离
-Feature.Moments.Reframe.Editor.Section.Frame,裁剪
-Feature.Moments.Reframe.Editor.Title,重新构图
-Feature.Moments.Reframe.Preset.Above,上方
-Feature.Moments.Reframe.Preset.Action,动作镜头
-Feature.Moments.Reframe.Preset.Drone,无人机
-Feature.Moments.Reframe.Preset.Follow,跟随
-Feature.Moments.Reframe.Preset.Front,前方
-Feature.Moments.Reframe.Preset.Orbit,轨道
-Feature.Moments.Reframe.Preset.YourCamera,你的镜头
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,评论
 Feature.Moments.Title.CommentsWithCappedCount,超过 {count} 条评论
 Feature.Moments.Title.CommentsWithCount,{count} 条评论
@@ -5197,6 +5182,7 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,发送垃圾信息违反规�
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,禁止使用脏话
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,禁止极端暴力
 Feature.NotApproved.Title.AvatarBrokeRules,你的虚拟形象违反了规定
+Feature.NotApproved.ViewStandard.RuleExpl.Asset,查看我们的社区准则
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 分钟
@@ -5332,6 +5318,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,名称已更新。
+Feature.Profile.Heading.Bio,个人简介
 Feature.Profile.Heading.DisplayName,
 Feature.Profile.Heading.DisplayNameUpdated,昵称已更新
 Feature.Profile.Heading.EditAgedUpDisplayName,编辑名称
@@ -5343,6 +5330,7 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,统计资料
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,用户名已更新
+Feature.Profile.Label.About,关于
 Feature.Profile.Label.AboutDetailsHeading,关于{name}
 Feature.Profile.Label.AboutPlaceholder,说点什么...
 Feature.Profile.Label.AddFriend,
@@ -5362,6 +5350,7 @@ Feature.Profile.Label.DisplayNameFailed,无法保存昵称，请重试。
 Feature.Profile.Label.DisplayNameModalCaption,你的昵称每 7 天只能更改一次。
 Feature.Profile.Label.DisplayNameTooShort,昵称应至少包含 3 个字符。
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaPlus,
 Feature.Profile.Label.InsigniaRobloxAdmin,Roblox 管理员
 Feature.Profile.Label.InsigniaVerified,已验证
 Feature.Profile.Label.IsMakingGameIn,正在使用以下工具制作游戏：
@@ -5573,6 +5562,7 @@ Feature.Schools.Body.EnterCode,UNiDAYS 已将一封包含一次性验证码的�
 Feature.Schools.Body.UnidaysShare,其他人不会看到你的电子邮件地址。
 Feature.Schools.Body.UnidaysTerms,我们与 UNiDAYS 合作，以验证你的学校电子邮件地址。点按“继续”即表示你同意 UNiDAYS 的服务条款和隐私政策。
 Feature.Schools.Body.UnidaysTermsCollege,选择“继续”，即表示你已同意 UNiDAYS 的服务条款，并确认 UNiDAYS 可以根据其隐私政策使用你的学院电子邮件地址。
+Feature.Schools.Body.UnidaysTermsUniversity,
 Feature.Schools.Caption.AlumniGroupOnGraduate,毕业后，你将加入{school}的校友群组。
 Feature.Schools.Caption.RemovedOnGraduate,毕业后，系统会将你从{school}移除。
 Feature.Schools.Description.CantFindSchoolNotify,你的学校加入 Roblox 时，我们会通知你。
@@ -5580,6 +5570,7 @@ Feature.Schools.Description.CantVerifySchool,根据你提供的信息，我们�
 Feature.Schools.Description.ConnectWithFellowAlumni,与其他校友建立联系
 Feature.Schools.Description.FeatureAvailableBody,寻找同校的好友。
 Feature.Schools.Description.FeatureAvailableBodyCollege,
+Feature.Schools.Description.FeatureAvailableBodyUniversity,
 Feature.Schools.Description.InviteFriendsExclusiveItem,邀请其他人进行验证。在你的学校上线时获得免费道具。
 Feature.Schools.Description.InviteFriendsUnlockSooner,让你们学校的校友群组尽快上线。
 Feature.Schools.Description.InviteOthersToVerify,邀请其他人进行验证
@@ -5591,8 +5582,10 @@ Feature.Schools.Description.SchoolIsLiveBody,
 Feature.Schools.Description.SchoolUnavailableBody,此学校目前在 Roblox 上不可用。
 Feature.Schools.Description.UpsellDisclaimer,你的学校信息只对同校的人可见。你可以随时更新或移除你的学校。
 Feature.Schools.Description.UpsellDisclaimerCollege,你的学院信息只对同校的人可见。你可以随时更新或移除你的学院。
+Feature.Schools.Description.UpsellDisclaimerUniversity,
 Feature.Schools.Description.UpsellTagline,找到已通过验证的同校学生，与他们交流并一起游玩。
 Feature.Schools.Description.UpsellTaglineCollege,
+Feature.Schools.Description.UpsellTaglineUniversity,
 Feature.Schools.Description.WaitlistAlumniBody,你已完成验证。你的学校校友群组上线后，我们会立即通知你。
 Feature.Schools.Description.WaitlistBody,你是创始成员。不妨邀请同学一起让你们的学校上线。
 Feature.Schools.Error.AlreadyLinked,此电子邮件地址已经与另一个帐户关联。
@@ -5612,11 +5605,13 @@ Feature.Schools.GiftForYou,为你准备的礼物
 Feature.Schools.Heading.AddCollege,添加学院
 Feature.Schools.Heading.AddSchool,添加学校
 Feature.Schools.Heading.AddSchoolNow,加入同学们的行列
+Feature.Schools.Heading.AddUniversity,
 Feature.Schools.Heading.CantFindSchool,我们找不到你的学校
 Feature.Schools.Heading.CantVerifySchool,我们无法验证你的学校
 Feature.Schools.Heading.CheckYourEmail,检查你的电子邮箱
 Feature.Schools.Heading.EnterCollegeEmail,输入你的学院电子邮箱
 Feature.Schools.Heading.EnterSchoolEmail,输入你学校的电子邮件地址
+Feature.Schools.Heading.EnterUniversityEmail,
 Feature.Schools.Heading.InviteYourClassmates,邀请你的同学
 Feature.Schools.Heading.InviteYourFriends,邀请你的好友
 Feature.Schools.Heading.JoinClassmates,
@@ -5643,9 +5638,11 @@ Feature.Schools.Label.SuggestedEmail,你是否想输入“{email}”？
 Feature.Schools.Label.UnlockAlumniGroup,校友群组待上线
 Feature.Schools.Label.UpsellPerkFindFriends,寻找同校的好友
 Feature.Schools.Label.UpsellPerkFindFriendsCollege,寻找同一学院的好友
+Feature.Schools.Label.UpsellPerkFindFriendsUniversity,
 Feature.Schools.Label.UpsellPerkPlayAndChat,查看在线好友，轻松一起游玩
 Feature.Schools.Label.UpsellPerkTrends,探索你学校的热门内容
 Feature.Schools.Label.UpsellPerkTrendsCollege,探索你所在学院的热门内容
+Feature.Schools.Label.UpsellPerkTrendsUniversity,
 Feature.Schools.Placeholder.Email,学生电子邮件
 Feature.Schools.Placeholder.SchoolName,学校名称
 Feature.Schools.Placeholder.SixDigitCode,
@@ -5742,7 +5739,7 @@ Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,
 Feature.SongDetails.Action.Report,
 Feature.SongDetails.Action.ReportAudio,举报音频
-Feature.SongDetails.Body.DescriptionTitle,关于
+Feature.SongDetails.Body.DescriptionTitle,
 Feature.SongDetails.Label.DateUploaded,上传日期
 Feature.SongDetails.Label.ExperiencesFeaturing,使用的体验
 Feature.SongDetails.Label.ExperiencesFeaturingTrack,使用“{trackName}”的体验
