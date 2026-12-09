@@ -5,7 +5,7 @@ rbxfsindex 1
 42	FoundationImages/FoundationImages/SpriteSheets/img_set_1x_1.png	35555
 101	0.png	27267
 100	2.png	31448
-100	3.png	57426
+100	3.png	57466
 100	4.png	40586
 100	5.png	25474
 100	6.png	5023
@@ -30,9 +30,9 @@ rbxfsindex 1
 101	3.png	11426
 101	4.png	8171
 101	5.png	9984
-100	3.png	32681
+100	3.png	32202
 100	4.png	12301
-100	5.png	91575
+100	5.png	91186
 100	6.png	31595
 100	7.png	53732
 100	8.png	42391
@@ -54,9 +54,9 @@ rbxfsindex 1
 101	2.png	14318
 100	3.png	41336
 100	4.png	34337
-100	5.png	97862
+100	5.png	96584
 100	6.png	53810
-100	7.png	57661
+100	7.png	57505
 100	8.png	42979
 100	9.png	140977
 14	Reactions/Emojis/roblox-angry.png	25357
@@ -74,7 +74,7 @@ rbxfsindex 1
 25	pirateIdleAnimation.rbxm	1989
 14	models/AccessoryAdjustment/Ring.rbxm	62028
 22	vatarContextMenu/AvatarContextArrow.rbxm	5220
-21	InExperience/InExperience.rbxm	15714082
+21	InExperience/InExperience.rbxm	16213491
 46	_checksum	128
 14	places/AbuseReportingTest.rbxl	54159
 21	Maquettes.rbxl	129262
@@ -364,8 +364,6 @@ rbxfsindex 1
 49	lightTheme.png	5829
 59	@2x.png	12847
 42	tarburst_center_classic_dark.png	25004
-66	kids_dark.png	23313
-71	light.png	27137
 66	light.png	31943
 33	icons/GameDetails/contentRating/igrs-13.png	40766
 71	5.png	39232
@@ -916,8 +914,13 @@ rbxfsindex 1
 39	R15.lua	35945
 42	_DEPRECATED_20260813.rbxm	13313
 58	1026.lua	32606
+39	SAuth/RunAnimate.Client.lua	527
+56	Server.lua	40
+45	humanoidAnimateSAuth.lua	58370
+65	_DEPRECATED_20261026.lua	54988
 32	HealthRegenScript.rbxmx	1307
-32	RunFamilyWithDiagonals.rbxm	1134
+32	R15AnimateLiveUpdates.lua	26086
+33	unFamilyWithDiagonals.rbxm	1134
 32	WalkFamilyWithDiagonals.rbxm	1134
 16	ugcValidation/CurveAnimTemplateRigClassicR15.rbxm	19509
 50	R15Plus.rbxm	30241
@@ -958,7 +961,7 @@ rbxfsindex 1
 55	_new.txt	594397
 17	InExperiencePatchConfig/InExperiencePatchConfig.json	252
 17	OtaPatchConfigs/DiscoveryOtaPatchConfig.json	179
-17	PerformanceConfigs/rofiler.js	408211
+17	PerformanceConfigs/rofiler.js	408265
 44	tools.js	369560
 18	laybackAppPatchConfig/PlaybackAppPatchConfig.json	79
 17	ReflectionLoggerConfig/EphemeralCounterWhitelist.json	234
@@ -1083,9 +1086,9 @@ rbxfsindex 1
 24	Zekton.json	155
 15	gamecontrollerdb.txt	23978
 15	zekton_rg.ttf	86964
-9	guac/defaultConfigs/GuacDefaultPolicy-CJVDist.json	12910
-47	GlobalDist.json	12537
-47	VNGGamesDist.json	12732
+9	guac/defaultConfigs/GuacDefaultPolicy-CJVDist.json	13033
+47	GlobalDist.json	12660
+47	VNGGamesDist.json	12855
 9	localization/numberFormats.json	3107
 9	models/AssetImporter/bonePreviewMesh.mesh	737
 30	previewMesh.mesh	175197
@@ -2910,5 +2913,5 @@ rbxfsindex 1
 24	idle.png	5324
 21	waypoint.png	14457
 18	whiteCircle.png	2593
-1	shaders/shaders_glsles3_web.pack	5171229
-17	webgpu.pack	32337360
+1	shaders/shaders_glsles3_web.pack	5475822
+17	webgpu.pack	44196538
