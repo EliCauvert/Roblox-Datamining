@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "caaecbe9-b16a-e9d3-ab00-827c29e5d3a6")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "78d817d0-df7d-a5db-02be-ed10c18db97e")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, (() => {
@@ -10561,7 +10561,7 @@
         };
         var kF = a.i(37819),
             kG = a.i(673386);
-        let kH = "".concat("".concat("https://assets.create.roblox.com/45e1ab70355e5af7586c4345e08420c00d499fa3/assets", "/opengraph"), "/global_og_image.png"),
+        let kH = "".concat("".concat("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/assets", "/opengraph"), "/global_og_image.png"),
             kI = (0, g$.K)(a => {
                 let {
                     openGraphMetadata: {
@@ -10777,7 +10777,7 @@
                 return a
             },
             lf = ((h = lf || {}).Default = "default", h.Kids = "kids", h.Select = "select", h),
-            lg = ((i = lg || {}).AccountReactivationPageRendered = "accountReactivationPageRendered", i.PageRendered = "pageRendered", i.UnmappedViolationKey = "unmappedViolationKey", i.CheckboxChecked = "checkboxChecked", i.LogoutClicked = "logoutClicked", i.ReactivateClicked = "reactivateClicked", i.ParentVerificationClicked = "parentVerificationClicked", i.EmailVerificationClicked = "emailVerificationClicked", i.TermsOfUseClicked = "termsOfUseClicked", i.AppealsProcessClicked = "appealsProcessClicked", i.CommunityGuidelineClicked = "communityGuidelineClicked", i.UGCGuidelinesClicked = "ugcGuidelinesClicked", i.AppealsPortalClicked = "appealsPortalClicked", i.ContinueClicked = "continueClicked", i.BackClicked = "backClicked", i.SecondChanceReactivateClicked = "secondChanceReactivateClicked", i.MissingTranslation = "missingTranslation", i.Error = "error", i.VerificationRedirectRendered = "verificationRedirectRendered", i.AccountReactivationRedirectRendered = "accountReactivationRedirectRendered", i),
+            lg = ((i = lg || {}).AccountReactivationPageRendered = "accountReactivationPageRendered", i.PageRendered = "pageRendered", i.UnmappedViolationKey = "unmappedViolationKey", i.CheckboxChecked = "checkboxChecked", i.LogoutClicked = "logoutClicked", i.WalletClicked = "walletClicked", i.ReactivateClicked = "reactivateClicked", i.ParentVerificationClicked = "parentVerificationClicked", i.EmailVerificationClicked = "emailVerificationClicked", i.TermsOfUseClicked = "termsOfUseClicked", i.AppealsProcessClicked = "appealsProcessClicked", i.CommunityGuidelineClicked = "communityGuidelineClicked", i.UGCGuidelinesClicked = "ugcGuidelinesClicked", i.AppealsPortalClicked = "appealsPortalClicked", i.ContinueClicked = "continueClicked", i.BackClicked = "backClicked", i.SecondChanceReactivateClicked = "secondChanceReactivateClicked", i.MissingTranslation = "missingTranslation", i.Error = "error", i.VerificationRedirectRendered = "verificationRedirectRendered", i.AccountReactivationRedirectRendered = "accountReactivationRedirectRendered", i),
             lh = ((j = lh || {}).NotApprovedPage = "NotApprovedPageV2", j);
         kJ.config(kK.en());
         var li = kW({
@@ -10966,9 +10966,9 @@
                     let b, c = new Set;
                     (null == o ? void 0 : o.violation) && lm(o) ? o.violation.abuseTypeTranslationKeys.forEach(a => {
                         c.add(a)
-                    }) : null == o || null == (a = o.badUtterances) || a.forEach(a => {
+                    }) : ((null == o ? void 0 : o.labelTranslationKey) && c.add(o.labelTranslationKey), null == o || null == (a = o.badUtterances) || a.forEach(a => {
                         c.add(a.labelTranslationKey)
-                    });
+                    }));
                     let e = [...c].filter(Boolean);
                     return {
                         translatedReasons: n ? (b = new Set, e.forEach(a => {
@@ -11146,28 +11146,61 @@
                 })
             },
             lD = () => {
+                let {
+                    httpGet: a,
+                    apiGatewayUrl: b,
+                    readOnly: c
+                } = le();
+                return (0, jO.f)({
+                    queryKey: ["wallet-view-eligibility"],
+                    enabled: !c,
+                    queryFn: async () => {
+                        try {
+                            var c;
+                            let d = await a("".concat(b, "/creator-wallets/v1/self/onboarding/state"));
+                            return (null == d || null == (c = d.walletCapabilityFlags) ? void 0 : c.evaluateWalletViewEligibility) === !0
+                        } catch (a) {
+                            return !1
+                        }
+                    },
+                    staleTime: 3e5
+                })
+            },
+            lE = () => {
                 let a = le().translate,
                     {
                         onLogout: b
                     } = le(),
-                    c = lt(),
-                    [d, e] = (0, gM.useState)(!1),
-                    f = (0, k5.f)({
+                    c = function() {
+                        let {
+                            websiteUrl: a
+                        } = le();
+                        return b => "".concat(a).concat(b)
+                    }(),
+                    d = lt(),
+                    [e, f] = (0, gM.useState)(!1),
+                    [g, h] = (0, gM.useState)(!1),
+                    {
+                        data: i = !1
+                    } = lD(),
+                    j = (0, k5.f)({
                         mutationFn: async () => {
                             await b()
                         },
                         onMutate: () => {
-                            e(!0), c("logoutClicked")
+                            h(!0), d("logoutClicked")
                         },
                         onError: a => {
                             let b = a instanceof Error ? a.message : "Unknown error";
-                            c("error", {
+                            d("error", {
                                 additionalInfo: "headerPopoverLogout: Error logging out - ".concat(b)
-                            }), e(!1)
+                            }), h(!1)
                         },
                         retry: 0
                     });
                 return (0, s.jsxs)(k6.V, {
+                    open: e,
+                    onOpenChange: f,
                     children: [(0, s.jsx)(k6.J, {
                         asChild: !0,
                         children: (0, s.jsx)(k8.f, {
@@ -11180,26 +11213,36 @@
                         side: "bottom",
                         align: "end",
                         ariaLabel: a("Label.MenuContent"),
-                        children: (0, s.jsx)(k7.k, {
+                        children: (0, s.jsxs)(k7.k, {
                             size: "Medium",
-                            children: (0, s.jsx)(k7.d, {
+                            children: [i && (0, s.jsx)(k7.d, {
+                                value: "wallet",
+                                as: "a",
+                                href: c("/wallet"),
+                                target: "_blank",
+                                rel: "noopener noreferrer",
+                                title: a("Label.MyWallet"),
+                                onSelect: () => {
+                                    d("walletClicked"), f(!1)
+                                }
+                            }), (0, s.jsx)(k7.d, {
                                 value: "one",
                                 title: a("Action.LogOut"),
                                 onSelect: () => {
-                                    f.mutate()
+                                    j.mutate()
                                 },
-                                disabled: d,
-                                trailing: d ? (0, s.jsx)(jW.f, {
+                                disabled: g,
+                                trailing: g ? (0, s.jsx)(jW.f, {
                                     size: "Small",
                                     ariaLabel: a("Label.LogoutProgress"),
                                     variant: "Indeterminate"
                                 }) : void 0
-                            })
+                            })]
                         })
                     })]
                 })
             },
-            lE = () => {
+            lF = () => {
                 let a = le().translate,
                     {
                         getProgress: b
@@ -11213,7 +11256,7 @@
                     }
                 })
             },
-            lF = () => {
+            lG = () => {
                 let a = le().translate,
                     {
                         goToPreviousPage: b
@@ -11228,7 +11271,7 @@
                     ariaLabel: a("Action.Back")
                 })
             },
-            lG = a => {
+            lH = a => {
                 var b;
                 let {
                     punishmentData: c
@@ -11255,17 +11298,20 @@
                                 className: "text-heading-small",
                                 children: j
                             })]
-                        }), !f && (0, s.jsx)(lD, {})]
+                        }), !f && (0, s.jsx)(lE, {})]
                     })
                 }) : (0, s.jsx)("div", {
                     "data-testid": "not-approved-dialog-header",
                     children: (0, s.jsxs)("div", {
                         className: "flex flex-col gap-large items-start",
-                        children: [(0, s.jsx)(lF, {}), e > 2 && (0, s.jsx)(lE, {})]
+                        children: [(0, s.jsxs)("div", {
+                            className: "flex justify-between items-center gap-medium self-stretch",
+                            children: [(0, s.jsx)(lG, {}), !f && (0, s.jsx)(lE, {})]
+                        }), e > 2 && (0, s.jsx)(lF, {})]
                     })
                 })
             },
-            lH = a => {
+            lI = a => {
                 let {
                     punishmentData: b,
                     setIsDialogOpen: c
@@ -11281,7 +11327,7 @@
                     }, e)
                 }) : null
             },
-            lI = a => {
+            lJ = a => {
                 let {
                     readOnly: b
                 } = a;
@@ -11294,7 +11340,7 @@
                     })]
                 })
             },
-            lJ = () => (0, s.jsxs)("div", {
+            lK = () => (0, s.jsxs)("div", {
                 className: "flex flex-col gap-large",
                 "data-testid": "loading-skeleton-content",
                 children: [(0, s.jsx)("div", {
@@ -11315,22 +11361,22 @@
                     })]
                 })]
             }),
-            lK = () => (0, s.jsx)("div", {
+            lL = () => (0, s.jsx)("div", {
                 className: "shrink-0 flex width-full justify-end medium:flex-row",
                 children: (0, s.jsx)("div", {
                     className: "bg-shift-100 height-[40px] width-full medium:width-[90px] radius-medium"
                 })
             }),
-            lL = () => {
+            lM = () => {
                 let {
                     readOnly: a
                 } = le();
                 return a ? null : (0, s.jsx)("div", {
                     className: "shrink-0 flex justify-end items-center",
-                    children: (0, s.jsx)(lD, {})
+                    children: (0, s.jsx)(lE, {})
                 })
             },
-            lM = a => {
+            lN = a => {
                 let {
                     error: b
                 } = a, c = le().translate;
@@ -11348,22 +11394,22 @@
                     })
                 })
             },
-            lN = (0, gM.createContext)(void 0),
-            lO = a => {
+            lO = (0, gM.createContext)(void 0),
+            lP = a => {
                 let {
                     children: b
                 } = a, {
                     currentPage: c,
                     currentPageName: d,
                     unmappedViolationKeys: e
-                } = lB(), f = lt(), g = (0, gM.useRef)(Date.now()), h = (0, gM.useRef)(c), i = (0, gM.useRef)(d), j = (0, gM.useRef)(!0), k = () => Date.now() - g.current;
+                } = lB(), f = lt(), g = (0, gM.useRef)(Date.now()), h = (0, gM.useRef)(c), i = (0, gM.useRef)(d), j = (0, gM.useRef)(!0), k = () => Date.now() - g.current, l = e.join("\n");
                 (0, gM.useEffect)(() => {
                     e.forEach(a => {
                         f("unmappedViolationKey", {
                             unmappedViolationKey: a
                         })
                     })
-                }, [e]), (0, gM.useEffect)(() => {
+                }, [l]), (0, gM.useEffect)(() => {
                     if (j.current) {
                         j.current = !1;
                         return
@@ -11374,7 +11420,7 @@
                         timeOnPageMs: a
                     }), g.current = Date.now(), h.current = c, i.current = d
                 }, [c, d]);
-                let l = (0, gM.useCallback)((a, b) => {
+                let m = (0, gM.useCallback)((a, b) => {
                         let c = k();
                         f(a, {
                             ...b,
@@ -11382,20 +11428,20 @@
                             timeOnPageMs: c
                         })
                     }, [d, f]),
-                    m = (0, gM.useMemo)(() => ({
-                        sendPageEvent: l
-                    }), [l]);
-                return (0, s.jsx)(lN.Provider, {
-                    value: m,
+                    n = (0, gM.useMemo)(() => ({
+                        sendPageEvent: m
+                    }), [m]);
+                return (0, s.jsx)(lO.Provider, {
+                    value: n,
                     children: b
                 })
             },
-            lP = () => {
-                let a = (0, gM.useContext)(lN);
+            lQ = () => {
+                let a = (0, gM.useContext)(lO);
                 if (!a) throw Error("usePageAnalytics must be used within PageAnalyticsProvider");
                 return a
             },
-            lQ = {
+            lR = {
                 ruleTitle: "Heading.RuleExplanation.Dating",
                 ruleSubtitle: "SubHeading.RuleExplanation.Dating",
                 ruleDescription: "Description.RuleExplanation.Dating",
@@ -11403,7 +11449,7 @@
                 importanceDescription: "Description.RuleImportance.Dating",
                 policyKey: "dating"
             },
-            lR = {
+            lS = {
                 ruleTitle: "Heading.RuleExplanation.BullyingHarassmentDiscrimination",
                 ruleSubtitle: "SubHeading.RuleExplanation.BullyingHarassmentDiscrimination",
                 ruleDescription: "Description.RuleExplanation.BullyingHarassmentDiscrimination",
@@ -11411,7 +11457,7 @@
                 importanceDescription: "Description.RuleImportance.BullyingHarassmentDiscrimination",
                 policyKey: "bullying-harassment-discrimination"
             },
-            lS = {
+            lT = {
                 ruleTitle: "Heading.RuleExplanation.MisusingRobloxSystems",
                 ruleSubtitle: "SubHeading.RuleExplanation.MisusingRobloxSystems",
                 ruleDescription: "Description.RuleExplanation.MisusingRobloxSystems",
@@ -11420,7 +11466,7 @@
                 importanceDescription: "Description.RuleImportance.MisusingRobloxSystems",
                 policyKey: "misusing-roblox-systems"
             },
-            lT = {
+            lU = {
                 ruleTitle: "Heading.RuleExplanation.PII",
                 ruleSubtitle: "SubHeading.RuleExplanation.PII",
                 ruleDescription: "Description.RuleExplanation.PII",
@@ -11429,7 +11475,7 @@
                 importanceDescription: "Description.RuleImportance.PII",
                 policyKey: "pii"
             },
-            lU = {
+            lV = {
                 ruleTitle: "Heading.RuleExplanation.SSHAndIllegalRegulatedActivities",
                 ruleSubtitle: "SubHeading.RuleExplanation.SSHAndIllegalRegulatedActivities",
                 ruleDescription: "Description.RuleExplanation.SSHAndIllegalRegulatedActivities",
@@ -11438,10 +11484,10 @@
                 importanceDescription: "Description.RuleImportance.SSHAndIllegalRegulatedActivities",
                 policyKey: "ssh-and-illegal-regulated-activities"
             },
-            lV = {
-                "Label.AbuseType.CheatandExploits": lS,
-                "Label.AbuseType.ContestsandSweepstakes": lU,
-                "Label.AbuseType.Dating": lQ,
+            lW = {
+                "Label.AbuseType.CheatandExploits": lT,
+                "Label.AbuseType.ContestsandSweepstakes": lV,
+                "Label.AbuseType.Dating": lR,
                 "Label.AbuseType.DirectingUsersOffPlatform": {
                     ruleTitle: "Heading.RuleExplanation.DirectingUsersOffPlatform",
                     ruleSubtitle: "SubHeading.RuleExplanation.DirectingUsersOffPlatform",
@@ -11450,21 +11496,21 @@
                     importanceDescription: "Description.RuleImportance.DirectingUsersOffPlatform",
                     policyKey: "directing-users-off-platform"
                 },
-                "Label.AbuseType.DiscriminatoryContent": lR,
-                "Label.AbuseType.DisruptiveAudio": lS,
-                "Label.AbuseType.EncouragingDangerousBehavior": lU,
-                "Label.AbuseType.ExtortionandBlackmail": lR,
-                "Label.AbuseType.Harassment": lR,
-                "Label.AbuseType.IllegalandRegulatedContent": lU,
-                "Label.AbuseType.Impersonation": lR,
-                "Label.AbuseType.IrlDangerousActivities": lU,
-                "Label.AbuseType.MisusingRobloxSystems": lS,
-                "Label.AbuseType.OffPlatformSpeechandBehavior": lR,
-                "Label.AbuseType.PrivacyAskingforPII": lT,
-                "Label.AbuseType.PrivacyGivingPII": lT,
-                "Label.AbuseType.RealLifeThreats": lR,
-                "Label.AbuseType.Scamming": lS,
-                "Label.AbuseType.SexualContent": lQ,
+                "Label.AbuseType.DiscriminatoryContent": lS,
+                "Label.AbuseType.DisruptiveAudio": lT,
+                "Label.AbuseType.EncouragingDangerousBehavior": lV,
+                "Label.AbuseType.ExtortionandBlackmail": lS,
+                "Label.AbuseType.Harassment": lS,
+                "Label.AbuseType.IllegalandRegulatedContent": lV,
+                "Label.AbuseType.Impersonation": lS,
+                "Label.AbuseType.IrlDangerousActivities": lV,
+                "Label.AbuseType.MisusingRobloxSystems": lT,
+                "Label.AbuseType.OffPlatformSpeechandBehavior": lS,
+                "Label.AbuseType.PrivacyAskingforPII": lU,
+                "Label.AbuseType.PrivacyGivingPII": lU,
+                "Label.AbuseType.RealLifeThreats": lS,
+                "Label.AbuseType.Scamming": lT,
+                "Label.AbuseType.SexualContent": lR,
                 "Label.AbuseType.Spam": {
                     ruleTitle: "Heading.RuleExplanation.Spam",
                     ruleSubtitle: "SubHeading.RuleExplanation.Spam",
@@ -11473,7 +11519,7 @@
                     importanceDescription: "Description.RuleImportance.Spam",
                     policyKey: "spam"
                 },
-                "Label.AbuseType.SuicideSelfHarm": lU,
+                "Label.AbuseType.SuicideSelfHarm": lV,
                 "Label.AbuseType.Swearing": {
                     ruleTitle: "Heading.RuleExplanation.Swearing",
                     ruleSubtitle: "SubHeading.RuleExplanation.Swearing",
@@ -11482,7 +11528,7 @@
                     importanceDescription: "Description.RuleImportance.Swearing",
                     policyKey: "swearing"
                 },
-                "Label.AbuseType.ThreatsOrAbuseOfRobloxEmployeesOrAffiliates": lR,
+                "Label.AbuseType.ThreatsOrAbuseOfRobloxEmployeesOrAffiliates": lS,
                 "Label.AbuseType.ViolentContentAndGore": {
                     ruleTitle: "Heading.RuleExplanation.ViolentContentAndGore",
                     ruleSubtitle: "SubHeading.RuleExplanation.ViolentContentAndGore",
@@ -11491,7 +11537,7 @@
                     importanceDescription: "Description.RuleImportance.ViolentContentAndGore",
                     policyKey: "violent-content-and-gore"
                 },
-                "Label.AbuseType.VirtualCasino": lU,
+                "Label.AbuseType.VirtualCasino": lV,
                 "Label.Sublabel.RealLifeEvents": {
                     ruleTitle: "Heading.RuleExplanation.RealLifeEvents",
                     ruleSubtitle: "SubHeading.RuleExplanation.RealLifeEvents",
@@ -11501,53 +11547,54 @@
                     importanceDescription: "Description.RuleImportance.RealLifeEvents",
                     policyKey: "real-life-events"
                 },
-                "Label.Sublabel.RomanceOrSex": lQ
+                "Label.Sublabel.RomanceOrSex": lR
             },
-            lW = (a, b) => {
+            lX = (a, b) => {
                 if (b) {
                     let b = lp[a];
                     if (b) return b.education
                 }
-                return lV[a]
+                return lW[a]
             },
-            lX = a => {
+            lY = a => {
                 let {
-                    size: b = "Medium"
-                } = a, c = le().translate, d = lt();
+                    punishmentData: b,
+                    size: c = "Medium"
+                } = a, d = le().translate, e = lt();
                 return (0, s.jsx)("div", {
                     "data-testid": "appeals-process",
                     children: (0, s.jsx)("p", {
                         children: (0, s.jsx)(la.f, {
-                            href: "https://en.help.roblox.com/hc/en-us/articles/360000245263-Appeal-Your-Content-Moderation",
+                            href: b.appealsProcessUrl || "https://en.help.roblox.com/hc/en-us/articles/360000245263-Appeal-Your-Content-Moderation",
                             target: "_blank",
                             rel: "noreferrer noopener",
-                            size: b,
+                            size: c,
                             color: "Standard",
                             variant: "Inline",
                             underline: "always",
                             isExternal: !1,
                             onClick: () => {
-                                d("appealsProcessClicked")
+                                e("appealsProcessClicked")
                             },
-                            children: c("Action.ViewAppealGuidelines")
+                            children: d("Action.ViewAppealGuidelines")
                         })
                     })
                 })
             },
-            lY = {
+            lZ = {
                 getIsVisible: a => a.showAppealsProcessLink,
-                renderComponent: lX,
+                renderComponent: lY,
                 configName: "appeals-process"
             },
-            lZ = "{startLink}",
-            l$ = "{endLink}",
-            l_ = (a, b) => (c, d, e, f) => {
+            l$ = "{startLink}",
+            l_ = "{endLink}",
+            l0 = (a, b) => (c, d, e, f) => {
                 var g;
                 let [h, i] = a(c, {
-                    startLink: lZ,
-                    endLink: l$,
+                    startLink: l$,
+                    endLink: l_,
                     ...e
-                }).split(lZ, 2), [j, k] = null != (g = null == i ? void 0 : i.split(l$, 2)) ? g : [];
+                }).split(l$, 2), [j, k] = null != (g = null == i ? void 0 : i.split(l_, 2)) ? g : [];
                 return (0, s.jsxs)("p", {
                     className: "text-body-large",
                     children: [h, (0, s.jsx)("a", {
@@ -11561,14 +11608,14 @@
                     }), k]
                 })
             },
-            l0 = {
+            l1 = {
                 getIsVisible: a => [lx, "VPC"].includes(a.verificationCategory),
                 renderComponent: a => {
                     let {
                         punishmentData: b
                     } = a, c = le().translate, {
                         websiteUrl: d
-                    } = le(), e = l_(c), {
+                    } = le(), e = l0(c), {
                         verificationCategory: f
                     } = b, g = "".concat(d, "/"), h = e("VPC" === f ? "Label.ParentReactivationNotice" : "Label.EmailReactivationNotice", g);
                     return (0, s.jsxs)("div", {
@@ -11581,7 +11628,7 @@
                 },
                 configName: "chargeback-steps"
             },
-            l1 = {
+            l2 = {
                 getIsVisible: a => "Delete" !== a.punishmentTypeDescription,
                 renderComponent: a => {
                     let {
@@ -11624,7 +11671,7 @@
                 },
                 configName: "prevention-steps"
             },
-            l2 = function(a, b, c, d) {
+            l3 = function(a, b, c, d) {
                 let e = arguments.length > 4 && void 0 !== arguments[4] && arguments[4],
                     f = arguments.length > 5 ? arguments[5] : void 0;
                 if (e) {
@@ -11657,7 +11704,7 @@
                     type: h
                 }) : d("Description.BrokeRulesGeneric")
             },
-            l3 = {
+            l4 = {
                 getIsVisible: () => !0,
                 renderComponent: a => {
                     var b, c, d;
@@ -11670,7 +11717,7 @@
                         violation: i,
                         punishmentTypeDescription: j,
                         endDate: k
-                    } = e, l = null == i || null == (d = i.evidence) || null == (c = d.displayMeta) ? void 0 : c.capitalizedKey, m = l2(null != (b = null == g ? void 0 : g.translatedReasons) ? b : [], l, j, f, h, k);
+                    } = e, l = null == i || null == (d = i.evidence) || null == (c = d.displayMeta) ? void 0 : c.capitalizedKey, m = l3(null != (b = null == g ? void 0 : g.translatedReasons) ? b : [], l, j, f, h, k);
                     return (0, s.jsx)("span", {
                         className: "text-body-medium",
                         children: m
@@ -11678,8 +11725,8 @@
                 },
                 configName: "punishment-description"
             },
-            l4 = "/safety-dashboard",
-            l5 = function() {
+            l5 = "/safety-dashboard",
+            l6 = function() {
                 var a;
                 let {
                     preferViolationDetail: b = !1
@@ -11695,15 +11742,15 @@
                         let a;
                         if (g("appealsPortalClicked"), e) return void e(h);
                         try {
-                            a = new URL(l4, c)
+                            a = new URL(l5, c)
                         } catch (b) {
-                            a = new URL(l4, "https://www.roblox.com")
+                            a = new URL(l5, "https://www.roblox.com")
                         }
                         a.searchParams.set("t_source", d), h ? a.searchParams.set("vid", h) : a.hash = "/violations", window.open(a.toString(), "_blank", "noopener,noreferrer")
                     }, [g, e, h, c, d])
                 }
             },
-            l6 = {
+            l7 = {
                 getIsVisible: (a, b, c) => {
                     var d;
                     return !(null != (d = null == c ? void 0 : c.educational_pass_eligible) && d) || "second-chance-intro" === b
@@ -11713,7 +11760,7 @@
                         punishmentData: b
                     } = a, c = le().translate, {
                         handleAppealsClick: d
-                    } = l5({
+                    } = l6({
                         preferViolationDetail: !0
                     }), {
                         isKidsTreatment: e
@@ -11729,7 +11776,7 @@
                             size: "Small",
                             onClick: d,
                             children: c("Action.SendAppeal")
-                        }), b.showAppealsProcessLink && (0, s.jsx)(lX, {
+                        }), b.showAppealsProcessLink && (0, s.jsx)(lY, {
                             punishmentData: b,
                             size: "Large"
                         })]
@@ -11737,7 +11784,7 @@
                 },
                 configName: "report-mistake"
             },
-            l7 = a => {
+            l8 = a => {
                 let {
                     url: b,
                     altLabelKey: c
@@ -11768,7 +11815,7 @@
                     })]
                 })
             },
-            l8 = a => new Date(a).toLocaleString(void 0, {
+            l9 = a => new Date(a).toLocaleString(void 0, {
                 month: "long",
                 day: "numeric",
                 year: "numeric",
@@ -11776,13 +11823,13 @@
                 minute: "numeric"
             });
 
-        function l9() {
+        function ma() {
             let {
                 formatFullDate: a
             } = le();
-            return null != a ? a : l8
+            return null != a ? a : l9
         }
-        var ma = a => {
+        var mb = a => {
                 let {
                     fieldLabel: b,
                     fieldValue: c,
@@ -11804,11 +11851,11 @@
                     })]
                 })
             },
-            mb = () => {
+            mc = () => {
                 let a = le().translate,
                     {
                         handleAppealsClick: b
-                    } = l5(),
+                    } = l6(),
                     {
                         readOnly: c
                     } = le();
@@ -11819,7 +11866,7 @@
                     children: a("Action.ViewMore")
                 })
             },
-            mc = {
+            md = {
                 getIsVisible: lm,
                 renderComponent: a => {
                     var b, c;
@@ -11828,13 +11875,13 @@
                     } = a, {
                         violation: e,
                         consequenceTransparencyMessage: f
-                    } = d, g = le().translate, h = l9(), i = lt(), j = null == e || null == (c = e.evidence) ? void 0 : c.elements, k = null != (b = null == j ? void 0 : j.filter(a => lk(a))) ? b : [], l = [], m = [];
+                    } = d, g = le().translate, h = ma(), i = lt(), j = null == e || null == (c = e.evidence) ? void 0 : c.elements, k = null != (b = null == j ? void 0 : j.filter(a => lk(a))) ? b : [], l = [], m = [];
                     k.forEach(a => {
                         var b;
-                        "image" === a.type ? l.push((0, s.jsx)(l7, {
+                        "image" === a.type ? l.push((0, s.jsx)(l8, {
                             url: a.url,
                             altLabelKey: a.labelKey
-                        }, a.url)) : m.push((0, s.jsx)(ma, {
+                        }, a.url)) : m.push((0, s.jsx)(mb, {
                             fieldLabel: g(a.labelKey),
                             fieldValue: a.textKey ? ((a, b, c, d) => {
                                 if (!c) return a(b);
@@ -11860,19 +11907,19 @@
                             children: l[0]
                         }), (0, s.jsxs)("div", {
                             className: "flex flex-col gap-small width-full",
-                            children: [m, (0, s.jsx)(ma, {
+                            children: [m, (0, s.jsx)(mb, {
                                 fieldLabel: g("Label.ReviewDate"),
                                 fieldValue: h(d.beginDate)
-                            }), f && (0, s.jsx)(ma, {
+                            }), f && (0, s.jsx)(mb, {
                                 fieldLabel: g("Label.DecisionMethod"),
                                 fieldValue: f
-                            }), (0, s.jsx)(mb, {})]
+                            }), (0, s.jsx)(mc, {})]
                         })]
                     })
                 },
                 configName: "violation-evidence"
             },
-            md = a => {
+            me = a => {
                 let {
                     badUtterances: b
                 } = a, [c, d] = (0, gM.useState)(!1), e = le().translate;
@@ -11911,7 +11958,7 @@
                     })]
                 })
             },
-            me = {
+            mf = {
                 getIsVisible: a => {
                     var b, c;
                     return !lm(a) && (null != (b = null == (c = a.badUtterances) ? void 0 : c.length) ? b : 0) > 0
@@ -11919,34 +11966,34 @@
                 renderComponent: a => {
                     let {
                         punishmentData: b
-                    } = a, c = le().translate, d = l9(), {
+                    } = a, c = le().translate, d = ma(), {
                         badUtterances: e,
                         consequenceTransparencyMessage: f
                     } = b;
                     return (0, s.jsxs)("div", {
                         className: "flex flex-col gap-small",
                         "data-testid": "bad-utterances",
-                        children: [(0, s.jsx)(md, {
+                        children: [(0, s.jsx)(me, {
                             badUtterances: null != e ? e : []
-                        }), (0, s.jsx)(kc.f, {}), (0, s.jsx)(ma, {
+                        }), (0, s.jsx)(kc.f, {}), (0, s.jsx)(mb, {
                             fieldLabel: c("Label.ReviewDate"),
                             fieldValue: d(b.beginDate)
-                        }), f && (0, s.jsx)(ma, {
+                        }), f && (0, s.jsx)(mb, {
                             fieldLabel: c("Label.DecisionMethod"),
                             fieldValue: f
-                        }), (0, s.jsx)(mb, {})]
+                        }), (0, s.jsx)(mc, {})]
                     })
                 },
                 configName: "bad-utterances"
             },
-            mf = {
+            mg = {
                 getIsVisible: a => {
                     var b, c;
                     return !lm(a) && (null != (b = null == (c = a.badUtterances) ? void 0 : c.length) ? b : 0) === 0
                 },
                 renderComponent: a => {
                     let b = le().translate,
-                        c = l9(),
+                        c = ma(),
                         {
                             punishmentData: d
                         } = a,
@@ -11957,25 +12004,25 @@
                     return (0, s.jsxs)("div", {
                         className: "flex flex-col gap-small",
                         "data-testid": "simple-evidence",
-                        children: [(0, s.jsx)(ma, {
+                        children: [(0, s.jsx)(mb, {
                             fieldLabel: b("Label.ReviewDate"),
                             fieldValue: c(e)
-                        }), f && (0, s.jsx)(ma, {
+                        }), f && (0, s.jsx)(mb, {
                             fieldLabel: b("Label.DecisionMethod"),
                             fieldValue: f
-                        }), (0, s.jsx)(mb, {})]
+                        }), (0, s.jsx)(mc, {})]
                     })
                 },
                 configName: "simple-evidence"
             },
-            mg = {
+            mh = {
                 getIsVisible: () => !0,
                 renderComponent: a => {
                     let {
                         punishmentData: b
                     } = a, c = le().translate, {
                         isKidsTreatment: d
-                    } = ls(), e = [mc, me, mf].map(a => a.getIsVisible(b) ? (0, s.jsx)("div", {
+                    } = ls(), e = [md, mf, mg].map(a => a.getIsVisible(b) ? (0, s.jsx)("div", {
                         children: a.renderComponent({
                             punishmentData: b
                         })
@@ -12000,7 +12047,7 @@
                 },
                 configName: "rewiewed-evidence"
             },
-            mh = {
+            mi = {
                 getIsVisible: () => !0,
                 renderComponent: () => {
                     let a = le().translate;
@@ -12017,7 +12064,7 @@
                 },
                 configName: "second-chance-conclusion"
             },
-            mi = {
+            mj = {
                 getIsVisible: () => !0,
                 renderComponent: () => {
                     let a = le().translate;
@@ -12034,7 +12081,18 @@
                 },
                 configName: "second-chance-intro"
             },
-            mj = {
+            mk = {
+                getIsVisible: () => !0,
+                renderComponent: () => {
+                    let a = le().translate;
+                    return (0, s.jsx)("p", {
+                        className: "text-body-large",
+                        children: a("Description.WalletInformation")
+                    })
+                },
+                configName: "wallet-information"
+            },
+            ml = {
                 getIsVisible: () => !0,
                 renderComponent: () => {
                     var a;
@@ -12053,16 +12111,16 @@
                             children: b(d ? "Heading.Why" : "Label.WhatHappened")
                         }), (0, s.jsx)("div", {
                             className: "padding-large bg-shift-100 radius-medium flex flex-col gap-small",
-                            children: d ? (0, s.jsx)(ma, {
+                            children: d ? (0, s.jsx)(mb, {
                                 fieldLabel: f,
                                 fieldValue: e,
                                 showColon: !1,
                                 preline: !0
                             }) : (0, s.jsxs)(gM.Fragment, {
-                                children: [(0, s.jsx)(ma, {
+                                children: [(0, s.jsx)(mb, {
                                     fieldLabel: b("Label.Reason"),
                                     fieldValue: f
-                                }), (0, s.jsx)(ma, {
+                                }), (0, s.jsx)(mb, {
                                     fieldLabel: b("Label.ModeratorNote"),
                                     fieldValue: e,
                                     preline: !0
@@ -12073,15 +12131,15 @@
                 },
                 configName: "what-happened"
             },
-            mk = a => a.split("\n").map(a => a.trim()).filter(Boolean),
-            ml = a => ({
+            mm = a => a.split("\n").map(a => a.trim()).filter(Boolean),
+            mn = a => ({
                 getIsVisible: () => !0,
                 renderComponent: () => {
                     let b = le().translate,
                         c = a.description ? b(a.description) : void 0,
-                        d = c ? mk(c) : [],
+                        d = c ? mm(c) : [],
                         e = a.descriptionBullets ? b(a.descriptionBullets) : void 0,
-                        f = e ? mk(e) : [];
+                        f = e ? mm(e) : [];
                     return (0, s.jsxs)("div", {
                         className: "flex flex-col gap-medium",
                         "data-testid": a.policyKey,
@@ -12117,7 +12175,7 @@
                 },
                 configName: a.policyKey
             }),
-            mm = a => {
+            mo = a => {
                 let {
                     isDisabled: b = !1
                 } = a, c = le().translate, {
@@ -12132,7 +12190,7 @@
                     children: c("Action.Continue")
                 })
             },
-            mn = a => {
+            mp = a => {
                 let {
                     setIsDialogOpen: b
                 } = a, c = le().translate;
@@ -12147,8 +12205,8 @@
                     children: c("Action.OK")
                 })
             },
-            mo = ((n = mo || {})[n.Reactivate = 0] = "Reactivate", n[n.Paused = 1] = "Paused", n[n.VerifyEmail = 2] = "VerifyEmail", n[n.VerifyVPC = 3] = "VerifyVPC", n),
-            mp = a => {
+            mq = ((n = mq || {})[n.Reactivate = 0] = "Reactivate", n[n.Paused = 1] = "Paused", n[n.VerifyEmail = 2] = "VerifyEmail", n[n.VerifyVPC = 3] = "VerifyVPC", n),
+            mr = a => {
                 let {
                     onClose: b
                 } = a, c = le().translate;
@@ -12178,7 +12236,7 @@
                     })]
                 })
             },
-            mq = a => {
+            ms = a => {
                 let b, {
                         proceedAction: c,
                         setIsDialogOpen: d,
@@ -12188,7 +12246,7 @@
                     g = le().translate,
                     {
                         sendPageEvent: h
-                    } = lP(),
+                    } = lQ(),
                     {
                         userModerationApiUrl: i,
                         httpPost: j,
@@ -12227,7 +12285,7 @@
                         console.warn("proceedAction has impossible value ".concat(c)), b = ""
                 }
                 return (0, s.jsxs)(gM.Fragment, {
-                    children: [p.isError && (0, s.jsx)(mp, {
+                    children: [p.isError && (0, s.jsx)(mr, {
                         onClose: () => {
                             p.reset()
                         }
@@ -12269,7 +12327,7 @@
                     })]
                 })
             },
-            mr = function(a) {
+            mt = function(a) {
                 let {
                     punishmentTypeDescription: b,
                     endDate: c,
@@ -12284,7 +12342,7 @@
                         return +!ly(b, c, d)
                 }
             },
-            ms = a => {
+            mu = a => {
                 let {
                     endDate: b
                 } = a, c = le().translate, d = ((a, b) => {
@@ -12320,14 +12378,14 @@
                     })]
                 })
             },
-            mt = a => {
+            mv = a => {
                 let {
                     punishmentData: b,
                     setIsDialogOpen: c
                 } = a, d = le().translate, e = lt(), {
                     endDate: f,
                     punishmentTypeDescription: g
-                } = b, h = mr(b), [i, j] = (0, gM.useState)(!1), [k, l] = (0, gM.useState)(!1);
+                } = b, h = mt(b), [i, j] = (0, gM.useState)(!1), [k, l] = (0, gM.useState)(!1);
                 return (0, gM.useEffect)(() => {
                     let a;
                     return Object.values(lu).includes(g) && g.startsWith("Ban") && (a = setTimeout(() => {
@@ -12337,9 +12395,9 @@
                     }
                 }, [k, g]), 1 === h ? (0, s.jsxs)("div", {
                     className: "flex flex-col gap-large medium:flex-row",
-                    children: [(0, s.jsx)(ms, {
+                    children: [(0, s.jsx)(mu, {
                         endDate: f
-                    }), (0, s.jsx)(mq, {
+                    }), (0, s.jsx)(ms, {
                         proceedAction: h,
                         setIsDialogOpen: c,
                         isAgreed: i,
@@ -12356,7 +12414,7 @@
                         },
                         className: "self-start",
                         "data-testid": "rule-confirmation-checkbox"
-                    }), (0, s.jsx)(mq, {
+                    }), (0, s.jsx)(ms, {
                         proceedAction: h,
                         setIsDialogOpen: c,
                         isAgreed: i,
@@ -12364,11 +12422,11 @@
                     })]
                 })
             },
-            mu = () => {
+            mw = () => {
                 let a = le().translate,
                     {
                         handleAppealsClick: b
-                    } = l5({
+                    } = l6({
                         preferViolationDetail: !0
                     });
                 return (0, s.jsx)(jU.f, {
@@ -12379,11 +12437,11 @@
                     children: a("Action.ReportMistake")
                 })
             },
-            mv = () => {
+            mx = () => {
                 let a = le().translate,
                     {
                         sendPageEvent: b
-                    } = lP(),
+                    } = lQ(),
                     {
                         httpPost: c,
                         apiGatewayUrl: d,
@@ -12391,7 +12449,7 @@
                     } = le(),
                     {
                         handleAppealsClick: f
-                    } = l5({
+                    } = l6({
                         preferViolationDetail: !0
                     }),
                     [g, h] = (0, gM.useState)(!1),
@@ -12413,7 +12471,7 @@
                         retry: 0
                     });
                 return (0, s.jsxs)(gM.Fragment, {
-                    children: [i.isError && (0, s.jsx)(mp, {
+                    children: [i.isError && (0, s.jsx)(mr, {
                         onClose: () => {
                             i.reset()
                         }
@@ -12440,7 +12498,7 @@
                     })]
                 })
             },
-            mw = () => {
+            my = () => {
                 let a = le().translate,
                     [b, c] = (0, gM.useState)(!1);
                 return (0, s.jsxs)(gM.Fragment, {
@@ -12454,12 +12512,12 @@
                         },
                         className: "self-start",
                         "data-testid": "understand-continue-checkbox"
-                    }), (0, s.jsx)(mm, {
+                    }), (0, s.jsx)(mo, {
                         isDisabled: !b
                     })]
                 })
             },
-            mx = function(a, b, c) {
+            mz = function(a, b, c) {
                 let d = arguments.length > 3 && void 0 !== arguments[3] && arguments[3],
                     e = [],
                     f = new Set,
@@ -12467,7 +12525,7 @@
                     h = new Map;
                 return a.forEach(a => {
                     var b;
-                    let c = lW(a, d);
+                    let c = lX(a, d);
                     if (!c) return void f.add(a);
                     let e = null != (b = c.deduplicationKey) ? b : c.policyKey,
                         i = h.get(e);
@@ -12475,10 +12533,10 @@
                 }), g.forEach(a => {
                     let d = h.get(a);
                     if (!d) return;
-                    let f = b && !c ? mw : mm;
+                    let f = b && !c ? my : mo;
                     e.push({
                         pageName: "policy-rule-".concat(d.policyKey),
-                        pageItems: [ml({
+                        pageItems: [mn({
                             title: d.ruleTitle,
                             subtitle: d.ruleSubtitle,
                             description: d.ruleDescription,
@@ -12488,7 +12546,7 @@
                         CtaComponent: f
                     }), e.push({
                         pageName: "policy-importance-".concat(d.policyKey),
-                        pageItems: [ml({
+                        pageItems: [mn({
                             title: d.importanceTitle,
                             description: d.importanceDescription,
                             descriptionBullets: d.importanceDescriptionBullets,
@@ -12501,45 +12559,50 @@
                     unmappedViolationKeys: [...f]
                 }
             },
-            my = function(a, b, c, d) {
+            mA = (a, b) => {
+                let c = a.at(-1);
+                b && c && c.pageItems.push(mk)
+            },
+            mB = function(a, b, c, d) {
                 var e;
                 let f = arguments.length > 4 && void 0 !== arguments[4] && arguments[4],
-                    g = [],
-                    h = "Delete" === a.punishmentTypeDescription,
-                    i = null != (e = null == c ? void 0 : c.educational_pass_eligible) && e;
-                if (g.push({
+                    g = arguments.length > 5 && void 0 !== arguments[5] && arguments[5],
+                    h = [],
+                    i = "Delete" === a.punishmentTypeDescription,
+                    j = null != (e = null == c ? void 0 : c.educational_pass_eligible) && e;
+                if (h.push({
                         pageName: "intro",
-                        pageItems: [l3, mj, mg, ...h ? [lY] : []],
-                        CtaComponent: h ? mu : mm
-                    }), h) return {
-                    pages: g,
+                        pageItems: [l4, ml, mh, ...i ? [lZ] : []],
+                        CtaComponent: i ? mw : mo
+                    }), i) return mA(h, g), {
+                    pages: h,
                     unmappedViolationKeys: []
                 };
-                i && !d && g.push({
+                j && !d && h.push({
                     pageName: "second-chance-intro",
-                    pageItems: [mi, l6],
-                    CtaComponent: mm
+                    pageItems: [mj, l7],
+                    CtaComponent: mo
                 });
                 let {
-                    educationalPages: j,
-                    unmappedViolationKeys: k
-                } = mx(b, i, d, f);
-                g.push(...j);
-                let l = d ? mn : i ? mw : mt;
-                return g.push({
+                    educationalPages: k,
+                    unmappedViolationKeys: l
+                } = mz(b, j, d, f);
+                h.push(...k);
+                let m = d ? mp : j ? my : mv;
+                return h.push({
                     pageName: "resolution",
-                    pageItems: [l1, l0, l6, ...d && i ? [lY] : []],
-                    CtaComponent: l
-                }), i && !d && g.push({
+                    pageItems: [l2, l1, l7, ...d && j ? [lZ] : []],
+                    CtaComponent: m
+                }), j && !d && h.push({
                     pageName: "second-chance-conclusion",
-                    pageItems: [mh],
-                    CtaComponent: mv
-                }), {
-                    pages: g,
-                    unmappedViolationKeys: k
+                    pageItems: [mi],
+                    CtaComponent: mx
+                }), mA(h, g), {
+                    pages: h,
+                    unmappedViolationKeys: l
                 }
             },
-            mz = a => {
+            mC = a => {
                 let {
                     onOpenChange: b,
                     children: c
@@ -12552,39 +12615,41 @@
                     error: h,
                     commutationEligibility: i,
                     isKidsTreatment: j
-                } = ls(), k = null == f ? void 0 : f.untranslatedReasons, l = (0, gM.useMemo)(() => (null != k ? k : []).some(a => lW(a, j)), [k, j]), {
-                    pages: m,
-                    unmappedViolationKeys: n
-                } = (0, gM.useMemo)(() => e ? my(e, null != k ? k : [], i, d, j) : {
+                } = ls(), {
+                    data: k = !1
+                } = lD(), l = null == f ? void 0 : f.untranslatedReasons, m = (0, gM.useMemo)(() => (null != l ? l : []).some(a => lX(a, j)), [l, j]), {
+                    pages: n,
+                    unmappedViolationKeys: o
+                } = (0, gM.useMemo)(() => e ? mB(e, null != l ? l : [], i, d, j, k) : {
                     pages: [],
                     unmappedViolationKeys: []
-                }, [e, k, i, d, j]);
+                }, [e, l, i, d, j, k]);
                 return g ? c({
-                    header: (0, s.jsx)(lI, {
+                    header: (0, s.jsx)(lJ, {
                         readOnly: !!d
                     }),
-                    body: (0, s.jsx)(lJ, {}),
-                    ctas: (0, s.jsx)(lK, {})
+                    body: (0, s.jsx)(lK, {}),
+                    ctas: (0, s.jsx)(lL, {})
                 }) : h || !e ? c({
-                    header: (0, s.jsx)(lL, {}),
-                    body: (0, s.jsx)(lM, {
+                    header: (0, s.jsx)(lM, {}),
+                    body: (0, s.jsx)(lN, {
                         error: h
                     })
                 }) : (0, s.jsx)(lA, {
-                    pages: m,
-                    unmappedViolationKeys: n,
-                    hasEducationalPages: l,
+                    pages: n,
+                    unmappedViolationKeys: o,
+                    hasEducationalPages: m,
                     commutationEligibility: i,
-                    children: (0, s.jsx)(lO, {
+                    children: (0, s.jsx)(lP, {
                         children: c({
-                            header: (0, s.jsx)(lG, {
+                            header: (0, s.jsx)(lH, {
                                 punishmentData: e
                             }),
                             body: (0, s.jsx)(lC, {
                                 punishmentData: e,
                                 commutationEligibility: i
                             }),
-                            ctas: (0, s.jsx)(lH, {
+                            ctas: (0, s.jsx)(lI, {
                                 punishmentData: e,
                                 setIsDialogOpen: b
                             })
@@ -12592,14 +12657,14 @@
                     })
                 })
             },
-            mA = a => {
+            mD = a => {
                 let {
                     impressionEvent: b
                 } = a, {
                     translate: c,
                     websiteUrl: d,
                     onLogout: e
-                } = le(), f = lt(), g = l_(c, f), [h, i] = (0, gM.useState)(!1);
+                } = le(), f = lt(), g = l0(c, f), [h, i] = (0, gM.useState)(!1);
                 (0, gM.useEffect)(() => {
                     f(b)
                 }, [f, b]);
@@ -12654,7 +12719,7 @@
                     })
                 })
             },
-            mB = a => {
+            mE = a => {
                 var b;
                 let {
                     open: c,
@@ -12684,11 +12749,11 @@
                     }, [q, m]), r && !l) return null;
                 if (q && (null == (b = m.context) ? void 0 : b.SelfServiceDeactivated)) return j ? (0, s.jsx)(gM.Fragment, {
                     children: j()
-                }) : (0, s.jsx)(mA, {
+                }) : (0, s.jsx)(mD, {
                     impressionEvent: "accountReactivationRedirectRendered"
                 });
                 let t = q && (null == k ? void 0 : k(m));
-                return t ? (0, s.jsx)(mA, {
+                return t ? (0, s.jsx)(mD, {
                     impressionEvent: t
                 }) : (0, s.jsx)(jV.N, {
                     open: null != c ? c : e,
@@ -12706,7 +12771,7 @@
                         },
                         children: (0, s.jsx)(jV.K, {
                             className: "flex flex-col height-[85vh] max-height-[800px]",
-                            children: (0, s.jsx)(mz, {
+                            children: (0, s.jsx)(mC, {
                                 onOpenChange: h,
                                 children: a => {
                                     let {
@@ -12743,7 +12808,7 @@
                     })
                 })
             },
-            mC = new gQ.f({
+            mF = new gQ.f({
                 defaultOptions: {
                     queries: {
                         refetchOnWindowFocus: !1,
@@ -12753,25 +12818,25 @@
                     }
                 }
             }),
-            mD = function(a) {
+            mG = function(a) {
                 let {
                     open: b,
                     onClose: c
                 } = a;
                 return (0, s.jsx)(gR.P, {
-                    client: mC,
+                    client: mF,
                     children: (0, s.jsx)(lr, {
                         enableIxp: !0,
-                        children: (0, s.jsx)(mB, {
+                        children: (0, s.jsx)(mE, {
                             open: b,
                             onClose: c
                         })
                     })
                 })
             },
-            mE = a.i(894244),
-            mF = a.i(839165);
-        let mG = function() {
+            mH = a.i(894244),
+            mI = a.i(839165);
+        let mJ = function() {
                 let {
                     translate: a
                 } = (0, g$.A)(), b = (0, jK.f)(), c = (0, gN.useRouter)(), d = "https://usermoderation.".concat("roblox.com"), e = "https://apis.roblox.com", f = "https://".concat("roblox.com"), g = "CreatorHub", h = (0, gM.useCallback)(a => {
@@ -12781,7 +12846,7 @@
                         properties: a.properties
                     })
                 }, []), i = (0, gM.useCallback)(a => !!a.verificationCategory && lg.VerificationRedirectRendered, []), j = (0, gM.useCallback)(async () => {
-                    let a = await (0, mE.f)({
+                    let a = await (0, mH.f)({
                         redirectUri: "https://create.roblox.com"
                     });
                     await b.logout(), await c.push(a)
@@ -12790,8 +12855,8 @@
                 }, [c]);
                 return (0, gM.useMemo)(() => ({
                     translate: a,
-                    httpGet: mF.J,
-                    httpPost: mF.d,
+                    httpGet: mI.J,
+                    httpPost: mI.d,
                     userModerationApiUrl: d,
                     apiGatewayUrl: e,
                     websiteUrl: f,
@@ -12802,56 +12867,56 @@
                     onAccountReactivated: k
                 }), [a, d, e, f, h, g, i, j, k])
             },
-            mH = () => {
-                let a = mG();
+            mK = () => {
+                let a = mJ();
                 return (0, s.jsx)(ld, {
                     config: a,
-                    children: (0, s.jsx)(mD, {})
+                    children: (0, s.jsx)(mG, {})
                 })
             },
-            mI = (0, g$.K)(() => {
+            mL = (0, g$.K)(() => {
                 let {
                     themeMode: a
                 } = (0, jJ.g)();
                 return (0, s.jsx)(jM.f, {
                     theme: a,
-                    children: (0, s.jsx)(mH, {})
+                    children: (0, s.jsx)(mK, {})
                 })
             }, [j0.f.NotApproved, j0.f.Moderation, j0.f.AppealsPortal, j0.f.CommonUIControls, j0.f.Error, j0.f.DashboardModeration]),
-            mJ = () => {
+            mM = () => {
                 let {
                     status: a
                 } = (0, jK.f)();
-                return "moderated" === a ? (0, s.jsx)(mI, {}) : null
+                return "moderated" === a ? (0, s.jsx)(mL, {}) : null
             };
-        var mK = a.i(637181),
-            mL = a.i(326792);
-        let mM = (0, mK.default)(() => a.A(14667), {
+        var mN = a.i(637181),
+            mO = a.i(326792);
+        let mP = (0, mN.default)(() => a.A(14667), {
                 loadableGenerated: {
                     modules: [573249]
                 },
                 ssr: !1
             }),
-            mN = a => {
+            mQ = a => {
                 let {
                     children: b
                 } = a;
-                return (0, s.jsx)(mL.N, {
-                    Surface: mM,
+                return (0, s.jsx)(mO.N, {
+                    Surface: mP,
                     children: b
                 })
             };
-        var mO = a.i(336964);
+        var mR = a.i(336964);
 
-        function mP(a) {
+        function mS(a) {
             return "object" == typeof a && null !== a && "Component" in a
         }
 
-        function mQ(a) {
+        function mT(a) {
             var b;
             let {
                 store: c
-            } = a, d = null != c ? c : mO.w, {
+            } = a, d = null != c ? c : mR.w, {
                 render: e,
                 options: f,
                 isOpen: g
@@ -12861,15 +12926,15 @@
                     let a = setTimeout(() => d.clearContent(), 150);
                     return () => clearTimeout(a)
                 }, [g, f, d]), null === e) return null;
-            if ((null == f ? void 0 : f.mode) === "standalone" && mP(e)) return (0, gM.createElement)(e.Component, {
+            if ((null == f ? void 0 : f.mode) === "standalone" && mS(e)) return (0, gM.createElement)(e.Component, {
                 ...e.props,
                 open: g,
                 onOpenChange: a => {
                     a || d.close()
                 }
             });
-            let h = null != f ? f : mO.u,
-                i = mP(e) ? (0, gM.createElement)(e.Component, e.props) : e;
+            let h = null != f ? f : mR.u,
+                i = mS(e) ? (0, gM.createElement)(e.Component, e.props) : e;
             return (0, s.jsx)(jV.N, {
                 open: g,
                 onOpenChange: a => {
@@ -12885,51 +12950,51 @@
                 children: i
             })
         }
-        var mR = a.i(303433),
-            mS = a.i(209534);
+        var mU = a.i(303433),
+            mV = a.i(209534);
 
-        function mT() {
+        function mW() {
             let {
                 current: a
-            } = (0, gM.useSyncExternalStore)(mS.f.subscribe, mS.f.getSnapshot, mS.f.getSnapshot);
-            return null === a ? null : (0, s.jsx)(mR.f, {
+            } = (0, gM.useSyncExternalStore)(mV.f.subscribe, mV.f.getSnapshot, mV.f.getSnapshot);
+            return null === a ? null : (0, s.jsx)(mU.f, {
                 ...a.props,
-                onClose: () => mS.f.dismiss()
+                onClose: () => mV.f.dismiss()
             }, a.id)
         }
-        var mU = a.i(428993),
-            mV = a.i(943758);
-        let mW = (0, gM.createContext)({
+        var mX = a.i(428993),
+            mY = a.i(943758);
+        let mZ = (0, gM.createContext)({
             primarySidebarExpanded: !1,
             setPrimarySidebarExpanded: () => {
                 throw Error("Function not implemented. You may be trying to use this context outside of a provider.")
             }
         });
-        mW.displayName = "LeftNavigationStateContext";
-        let mX = a => {
+        mZ.displayName = "LeftNavigationStateContext";
+        let m$ = a => {
             let {
                 children: b
             } = a, [c, d] = (0, gM.useState)(!0), e = (0, gM.useMemo)(() => ({
                 primarySidebarExpanded: c,
                 setPrimarySidebarExpanded: d
             }), [c]);
-            return (0, s.jsx)(mW.Provider, {
+            return (0, s.jsx)(mZ.Provider, {
                 value: e,
                 children: b
             })
         };
-        var mY = a.i(745873),
-            mZ = a.i(623127),
-            m$ = a.i(47277),
-            m_ = a.i(148792),
-            m0 = a.i(373488),
-            m1 = a.i(446475),
-            m2 = a.i(196990),
-            m3 = a.i(533968),
-            m4 = a.i(210205),
-            m5 = a.i(616931),
-            m6 = a.i(407881);
-        let m7 = (0, g$.K)(a => {
+        var m_ = a.i(745873),
+            m0 = a.i(623127),
+            m1 = a.i(47277),
+            m2 = a.i(148792),
+            m3 = a.i(373488),
+            m4 = a.i(446475),
+            m5 = a.i(196990),
+            m6 = a.i(533968),
+            m7 = a.i(210205),
+            m8 = a.i(616931),
+            m9 = a.i(407881);
+        let na = (0, g$.K)(a => {
                 var b, c;
                 let {
                     onDialogCompletion: d
@@ -12940,22 +13005,22 @@
                     logout: h
                 } = (0, jK.f)(), i = (0, gM.useRef)(!1), [j, k] = (0, gM.useState)(!1), {
                     completeCheck: l
-                } = (0, m6.c)(), {
+                } = (0, m9.c)(), {
                     captureError: m,
                     error: n,
                     info: o
-                } = (0, m4.f)(), [p, q] = (0, gM.useState)(!1), [r, t] = (0, gM.useState)(!1), [u, v] = (0, gM.useState)([]), w = (0, gM.useCallback)(async a => {
+                } = (0, m7.f)(), [p, q] = (0, gM.useState)(!1), [r, t] = (0, gM.useState)(!1), [u, v] = (0, gM.useState)([]), w = (0, gM.useCallback)(async a => {
                     await async function a(b, c) {
-                        if (c <= 0) return void n("User Agreement accept failed after retried ".concat(m5.N, " times"));
+                        if (c <= 0) return void n("User Agreement accept failed after retried ".concat(m8.N, " times"));
                         try {
                             var d;
-                            let e = null == (d = (await m2.f.acceptUserAgreements(b)).results) ? void 0 : d.filter(a => 0 !== a.errorCode).map(a => a.agreementId);
+                            let e = null == (d = (await m5.f.acceptUserAgreements(b)).results) ? void 0 : d.filter(a => 0 !== a.errorCode).map(a => a.agreementId);
                             e && e.length > 0 && await a(e, c - 1)
                         } catch (e) {
-                            let d = (0, m3.f)(e);
+                            let d = (0, m6.f)(e);
                             (null == d ? void 0 : d.status) === iW.R.UNAUTHORIZED ? (o("User Agreement accept failed with 401 from backend"), await gN.default.push("/login")) : (n("User Agreement accept failed with status code ".concat(null == d ? void 0 : d.status)), await a(b, c - 1))
                         }
-                    }(a, m5.N)
+                    }(a, m8.N)
                 }, [n, o]), x = (0, gM.useCallback)(async () => {
                     try {
                         await h()
@@ -12969,8 +13034,8 @@
                     t(!0), await w(a), k(!0), t(!1), q(!1), null == d || d()
                 }, [w, u, d]), z = (0, gM.useCallback)(async () => {
                     try {
-                        let a = m2.f.getUserAgreements({
-                                clientType: mZ.m.Studio
+                        let a = m5.f.getUserAgreements({
+                                clientType: m0.m.Studio
                             }),
                             b = await a;
                         b.length > 0 ? (v([...b]), q(!0)) : (l(), null == d || d())
@@ -12983,16 +13048,16 @@
                     }
                 }), [l, j]);
                 return (0, gM.useEffect)(() => {
-                    (null == g ? void 0 : g.id) === void 0 || i.current || !e.isReady || m5.y.some(a => e.pathname.startsWith(a)) || (z(), i.current = !0)
-                }, [g, z, e.isReady, e.pathname]), (0, s.jsx)(m_.f, {
+                    (null == g ? void 0 : g.id) === void 0 || i.current || !e.isReady || m8.y.some(a => e.pathname.startsWith(a)) || (z(), i.current = !0)
+                }, [g, z, e.isReady, e.pathname]), (0, s.jsx)(m2.f, {
                     open: p,
                     TransitionProps: A,
-                    children: (0, s.jsx)(m0.f, {
+                    children: (0, s.jsx)(m3.f, {
                         onConfirm: y,
                         onCancel: x,
                         title: f("Heading.AgreementsUpdate"),
                         content: (0, s.jsxs)(s.Fragment, {
-                            children: [(0, s.jsx)(m$.f, {
+                            children: [(0, s.jsx)(m1.f, {
                                 component: "p",
                                 variant: "body1",
                                 children: null != (b = null == (c = u.find(a => null != a.agreementBodyText)) ? void 0 : c.agreementBodyText) ? b : f("Description.AgreementsUpdate")
@@ -13001,10 +13066,10 @@
                                     var b;
                                     let c;
                                     return (0, s.jsx)("li", {
-                                        children: (0, s.jsx)(m1.f, {
+                                        children: (0, s.jsx)(m4.f, {
                                             href: a.displayUrl,
                                             target: "__blank",
-                                            children: (b = a.agreementType, void 0 === (c = m5.M[b]) ? f(c) : b)
+                                            children: (b = a.agreementType, void 0 === (c = m8.M[b]) ? f(c) : b)
                                         })
                                     }, a.id)
                                 })
@@ -13017,17 +13082,17 @@
                 })
             }, [j0.f.AgreementsUpdate]),
             {
-                authenticationApi: m8
+                authenticationApi: nb
             } = {
                 authenticationApi: jC
             },
             {
-                discoveryApi: m9
+                discoveryApi: nc
             } = i3.Z,
             {
-                usersApi: na
+                usersApi: nd
             } = jE.V,
-            nb = (d = kr.f, a => {
+            ne = (d = kr.f, a => {
                 var b, c, e, f, g, h, i, j, k;
                 let l, m;
                 return d.logWebVitalsEvent({
@@ -13054,7 +13119,7 @@
         (0, gX.c)({
             unifiedLogger: kr.f
         }), kn(), (0, gT.f)(() => window.location.reload());
-        let nc = (iL && (q = null != (o = document.querySelector('meta[name="'.concat("emotion-insertion-point-mui", '"]'))) ? o : void 0, r = null != (p = document.querySelector('meta[name="'.concat("emotion-insertion-point-tss", '"]'))) ? p : void 0), {
+        let nf = (iL && (q = null != (o = document.querySelector('meta[name="'.concat("emotion-insertion-point-mui", '"]'))) ? o : void 0, r = null != (p = document.querySelector('meta[name="'.concat("emotion-insertion-point-tss", '"]'))) ? p : void 0), {
             muiCache: (0, g2.c)({
                 key: iJ,
                 prepend: !0,
@@ -13066,18 +13131,18 @@
             })
         });
         (0, g_.g)((0, jF.V)("thumbnails"));
-        let nd = {
+        let ng = {
                 locale: kB.J,
                 nativeName: kB.n
             },
-            ne = new kA.f(nd, kB.E),
-            nf = {
+            nh = new kA.f(ng, kB.E),
+            ni = {
                 defaultLocale: kB.J,
                 title: kB.y["OpenGraph.Title"],
                 description: kB.y["OpenGraph.Description"]
             },
-            ng = a => a,
-            nh = () => ((() => {
+            nj = a => a,
+            nk = () => ((() => {
                 let {
                     trackerClient: a
                 } = (0, kq.l)(), b = (0, gM.useCallback)(() => {
@@ -13094,12 +13159,12 @@
                         gN.default.events.off("routeChangeStart", a.start), gN.default.events.off("routeChangeComplete", a.complete), gN.default.events.off("routeChangeError", a.cancel)
                     }
                 }, [])
-            })(), (0, gO.useReportWebVitals)(nb), null),
-            ni = {
+            })(), (0, gO.useReportWebVitals)(ne), null),
+            nl = {
                 enabled: !0,
                 isFetched: !0
             },
-            nj = a => {
+            nm = a => {
                 let {
                     children: b
                 } = a, {
@@ -13108,7 +13173,7 @@
                     let {
                         ready: a,
                         value: b
-                    } = (0, gZ.f)(mU.E);
+                    } = (0, gZ.f)(mX.E);
                     return (0, gM.useMemo)(() => ({
                         visible: a && b
                     }), [a, b])
@@ -13119,13 +13184,13 @@
                     robloxEnvironment: "production",
                     target: "global",
                     drawerVariant: "belowAppBar",
-                    signalRCrossTab: ni,
+                    signalRCrossTab: nl,
                     creatorWalletsNavigation: d,
                     enableGroupModeration: null != c && c,
                     children: b
                 })
             },
-            nk = new gQ.f({
+            nn = new gQ.f({
                 defaultOptions: {
                     queries: {
                         refetchOnWindowFocus: !1,
@@ -13133,8 +13198,8 @@
                     }
                 }
             }),
-            nl = (0, gS.x)(),
-            nm = a => {
+            no = (0, gS.x)(),
+            np = a => {
                 var b, c, d;
                 let {
                     Component: e,
@@ -13142,18 +13207,18 @@
                     cache: g
                 } = a, {
                     query: h
-                } = (0, gN.useRouter)(), i = null != (b = e.getPageLayout) ? b : ng, j = (0, gM.useMemo)(() => ({
-                    ...nf,
+                } = (0, gN.useRouter)(), i = null != (b = e.getPageLayout) ? b : nj, j = (0, gM.useMemo)(() => ({
+                    ...ni,
                     ...e.pageMetadata
                 }), [e.pageMetadata]), [k, l] = (0, gM.useState)(!1), m = (0, gM.useCallback)(() => l(!0), []);
                 return (0, gV.A)("https://create.roblox.com"), (0, gM.useEffect)(() => {
                     iM()
                 }, []), j$.U.setUnifiedLoggerClient(kr.f), (0, s.jsx)(gP.f, {
                     children: (0, s.jsx)(iN, {
-                        cache: null != g ? g : nc,
+                        cache: null != g ? g : nf,
                         children: (0, s.jsxs)(kt, {
-                            providers: [(0, s.jsx)(mV.U, {}), (0, s.jsx)(gR.P, {
-                                client: nk
+                            providers: [(0, s.jsx)(mY.U, {}), (0, s.jsx)(gR.P, {
+                                client: nn
                             }), (0, s.jsx)(gY.C, {
                                 client: jD.f
                             }), (0, s.jsx)(kz, {
@@ -13162,24 +13227,24 @@
                                 trackerClient: j$.U
                             }), (0, s.jsx)(gS.R, {
                                 clientId: "4273917941353191905",
-                                authenticationClient: m8,
-                                discoveryClient: m9,
-                                usersClient: na,
-                                store: nl
-                            }), (0, s.jsx)(mY.e, {}), (0, s.jsx)(jL, {}), (0, s.jsx)(jN, {
+                                authenticationClient: nb,
+                                discoveryClient: nc,
+                                usersClient: nd,
+                                store: no
+                            }), (0, s.jsx)(m_.e, {}), (0, s.jsx)(jL, {}), (0, s.jsx)(jN, {
                                 themeElement: "u" > typeof document ? document.documentElement : void 0
                             }), (0, s.jsx)(g$.N, {
-                                provider: ne
+                                provider: nh
                             }), (0, s.jsx)(i2, {}), (0, s.jsx)(iO.f, {}), (0, s.jsx)(iP.f, {}), (0, s.jsx)(g_.z, {
                                 baseUrl: j$.u
-                            }), (0, s.jsx)(nj, {}), (0, s.jsx)(ku.L, {}), (0, s.jsx)(kE, {}), (0, s.jsx)(ks.f, {}), (0, s.jsx)(mX, {}), (0, s.jsx)(gU.b, {
+                            }), (0, s.jsx)(nm, {}), (0, s.jsx)(ku.L, {}), (0, s.jsx)(kE, {}), (0, s.jsx)(ks.f, {}), (0, s.jsx)(m$, {}), (0, s.jsx)(gU.b, {
                                 robloxSiteDomain: "roblox.com"
-                            }), (0, s.jsx)(iS.G, {}), (0, s.jsx)(mN, {}), (0, s.jsx)(m6.U, {}), (0, s.jsx)(iU, {})],
-                            children: [(0, s.jsx)(nh, {}), (0, s.jsx)(jI, {
-                                provider: ne
-                            }), (0, s.jsx)(mT, {}), (0, s.jsx)(mQ, {}), (0, s.jsx)(mJ, {}), (0, s.jsx)(kj, {
+                            }), (0, s.jsx)(iS.G, {}), (0, s.jsx)(mQ, {}), (0, s.jsx)(m9.U, {}), (0, s.jsx)(iU, {})],
+                            children: [(0, s.jsx)(nk, {}), (0, s.jsx)(jI, {
+                                provider: nh
+                            }), (0, s.jsx)(mW, {}), (0, s.jsx)(mT, {}), (0, s.jsx)(mM, {}), (0, s.jsx)(kj, {
                                 isSuppressed: !k
-                            }), (0, s.jsx)(m7, {
+                            }), (0, s.jsx)(na, {
                                 onDialogCompletion: m
                             }), (0, s.jsx)(kp, {
                                 priority: null == (c = e.loggerConfig) ? void 0 : c.priority,
@@ -13195,7 +13260,7 @@
                     })
                 })
             };
-        a.s(["CustomApp", 0, nm, "default", 0, nm, "reportWebVitals", 0, nb], 656350)
+        a.s(["CustomApp", 0, np, "default", 0, np, "reportWebVitals", 0, ne], 656350)
     }]
 })(), 513154, (a, b, c) => {
     var d = a.i(694612),
@@ -16370,5 +16435,5 @@
     })
 }]);
 
-//# debugId=caaecbe9-b16a-e9d3-ab00-827c29e5d3a6
-//# sourceMappingURL=093bmouxrlwhr.js.map
+//# debugId=78d817d0-df7d-a5db-02be-ed10c18db97e
+//# sourceMappingURL=28z-gp4s_e4uz.js.map

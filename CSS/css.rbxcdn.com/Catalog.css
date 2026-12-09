@@ -111,6 +111,10 @@
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M17 9C17 8.44772 16.5523 8 16 8C15.4477 8 15 8.44772 15 9V16C15 16.2652 15.1054 16.5196 15.2929 16.7071L18.2929 19.7071C18.6834 20.0976 19.3166 20.0976 19.7071 19.7071C20.0976 19.3166 20.0976 18.6834 19.7071 18.2929L17 15.5858V9Z' fill='black'/%3E %3Cpath d='M16 2C8.26801 2 2 8.26801 2 16C2 23.732 8.26801 30 16 30C23.732 30 30 23.732 30 16C30 8.26801 23.732 2 16 2ZM4 16C4 9.37258 9.37258 4 16 4C22.6274 4 28 9.37258 28 16C28 22.6274 22.6274 28 16 28C9.37258 28 4 22.6274 4 16Z' fill='black'/%3E%3C/svg%3E")
 }
 
+.icon-regular-gear {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M17.8807 6.20909L17.0256 4.04306C16.688 4.01457 16.3461 4 16.0004 4C15.6548 4 15.3129 4.01456 14.9754 4.04305L14.1203 6.20907C13.8567 6.87669 13.3299 7.37564 12.7027 7.62278C12.2898 7.78548 11.8916 7.97797 11.5107 8.19772C10.9259 8.53513 10.2064 8.63632 9.51935 8.4259L7.29206 7.74376C6.82168 8.23971 6.39332 8.77561 6.01262 9.3457L7.17333 11.3655C7.53093 11.9877 7.59259 12.7106 7.39482 13.355C7.2667 13.7725 7.16811 14.2031 7.10155 14.6446C7.00088 15.3125 6.63136 15.9384 6.03825 16.3445L4.11431 17.6619C4.20928 18.3485 4.36227 19.016 4.56807 19.6595L6.87597 20.0121C7.58459 20.1204 8.18787 20.5221 8.56855 21.078C8.81846 21.4429 9.09466 21.7886 9.39445 22.1124C9.85277 22.6075 10.1108 23.2858 10.0586 24.0016L9.88886 26.3296C10.4739 26.6767 11.0907 26.9752 11.7336 27.2199L13.4488 25.6348C13.9751 25.1485 14.6651 24.9272 15.3369 24.976C15.5557 24.9919 15.777 25 16.0004 25C16.2239 25 16.4452 24.9919 16.664 24.976C17.3359 24.9272 18.0258 25.1485 18.5521 25.6348L20.2672 27.2198C20.9102 26.9752 21.527 26.6766 22.1121 26.3296L21.9423 24.0015C21.8901 23.2858 22.1482 22.6074 22.6065 22.1124C22.9062 21.7886 23.1824 21.4429 23.4323 21.078C23.813 20.5222 24.4163 20.1204 25.1249 20.0121L27.4327 19.6596C27.6385 19.016 27.7915 18.3485 27.8865 17.6618L25.9626 16.3445C25.3695 15.9384 25 15.3124 24.8993 14.6446C24.8328 14.2031 24.7342 13.7725 24.6061 13.3551C24.4083 12.7107 24.47 11.9878 24.8276 11.3655L25.9883 9.3458C25.6075 8.77569 25.1792 8.23976 24.7088 7.74379L22.4815 8.42591C21.7945 8.63633 21.075 8.53514 20.4902 8.19772C20.1093 7.97798 19.7111 7.78549 19.2982 7.62279C18.671 7.37565 18.1442 6.87671 17.8807 6.20909ZM18.178 2.16834C18.3496 2.19515 18.4927 2.31272 18.5565 2.47434L19.741 5.47468C19.7931 5.60682 19.8993 5.70996 20.0315 5.76205C20.5369 5.96122 21.024 6.19673 21.4897 6.46538C21.6129 6.53646 21.7599 6.55524 21.8959 6.51359L24.9794 5.56921C25.1454 5.51838 25.3263 5.55678 25.4543 5.67405C26.5275 6.65711 27.4469 7.80526 28.1724 9.07828C28.2584 9.2292 28.2556 9.41428 28.1691 9.56489L26.5616 12.362C26.4908 12.4852 26.4764 12.6325 26.5181 12.7683C26.675 13.2795 26.7956 13.8066 26.877 14.3465C26.8982 14.4872 26.9752 14.6139 27.0926 14.6943L29.7543 16.5168C29.8973 16.6148 29.9801 16.7799 29.9685 16.9529C29.8682 18.4452 29.534 19.8734 29.0024 21.2011C28.9379 21.3622 28.7917 21.4752 28.6202 21.5014L25.427 21.9892C25.2867 22.0106 25.1626 22.091 25.0824 22.2081C24.7772 22.6538 24.44 23.0759 24.0741 23.4711C23.9776 23.5754 23.9267 23.7144 23.937 23.8561L24.1718 27.0763C24.1844 27.2492 24.1069 27.4169 23.9644 27.5156C22.7769 28.3385 21.456 28.9823 20.0406 29.4082C19.8745 29.4582 19.695 29.4143 19.5676 29.2965L17.1947 27.1036C17.0905 27.0073 16.9504 26.9605 16.8089 26.9707C16.5419 26.9901 16.2723 27 16.0004 27C15.7286 27 15.459 26.9901 15.192 26.9707C15.0506 26.9605 14.9104 27.0074 14.8062 27.1036L12.4333 29.2966C12.3059 29.4143 12.1264 29.4582 11.9603 29.4082C10.545 28.9824 9.22402 28.3385 8.03651 27.5157C7.89398 27.417 7.81649 27.2493 7.8291 27.0764L8.06393 23.8561C8.07426 23.7144 8.02338 23.5754 7.92686 23.4712C7.56096 23.076 7.22372 22.6538 6.91844 22.2081C6.83826 22.091 6.7142 22.0106 6.57392 21.9892L3.38064 21.5013C3.20915 21.4751 3.06287 21.3622 2.99838 21.2011C2.46677 19.8734 2.13265 18.4452 2.03233 16.953C2.0207 16.78 2.10347 16.6149 2.24654 16.5169L4.9083 14.6943C5.0257 14.6139 5.10268 14.4872 5.12389 14.3465C5.20529 13.8066 5.32594 13.2795 5.48283 12.7683C5.52451 12.6324 5.51006 12.4852 5.43928 12.362L3.83178 9.56478C3.74523 9.41417 3.74247 9.22909 3.82847 9.07817C4.55395 7.80518 5.47336 6.65705 6.54649 5.67402C6.6745 5.55676 6.85544 5.51835 7.02143 5.56918L10.105 6.51358C10.241 6.55523 10.388 6.53645 10.5112 6.46537C10.9769 6.19672 11.464 5.9612 11.9695 5.76203C12.1017 5.70994 12.2078 5.6068 12.26 5.47466L13.4445 2.47432C13.5083 2.3127 13.6513 2.19513 13.823 2.16832C14.5325 2.05751 15.2598 2 16.0004 2C16.7411 2 17.4684 2.05752 18.178 2.16834ZM19.0005 16C19.0005 14.3431 17.6573 13 16.0005 13C14.3436 13 13.0005 14.3431 13.0005 16C13.0005 17.6569 14.3436 19 16.0005 19C17.6573 19 19.0005 17.6569 19.0005 16ZM21.0005 16C21.0005 18.7614 18.7619 21 16.0005 21C13.2391 21 11.0005 18.7614 11.0005 16C11.0005 13.2386 13.2391 11 16.0005 11C18.7619 11 21.0005 13.2386 21.0005 16Z' fill='black'/%3E%3C/svg%3E")
+}
+
 .icon-filled-roblox-plus {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M13.8555 2.5606C15.1824 1.81313 16.8176 1.81313 18.1445 2.5606L26.8555 7.46782C28.1824 8.21534 28.9999 9.59781 29 11.0928V20.9073C29 22.4024 28.1824 23.7847 26.8555 24.5323L18.1445 29.4395L17.8926 29.5704C16.6996 30.143 15.3004 30.143 14.1074 29.5704L13.8555 29.4395L11.0176 27.8409C10.3887 27.4864 10 26.8196 10 26.0977V12.001C10.0002 10.8967 10.8957 10.0012 12 10.001L20 10.0001C21.1044 10 21.9998 10.8957 22 12.0001V19.0001C22 20.1046 21.1046 21.0001 20 21.0001H16C15.4477 21.0001 15 20.5523 15 20.0001C15.0002 19.4479 15.4478 19.0001 16 19.0001H20V12.0001L12 12.001V26.0987L14.8369 27.6973C15.5545 28.1016 16.4455 28.1016 17.1631 27.6973L25.874 22.7891C26.5863 22.3877 27 21.6636 27 20.9073V11.0928C26.9999 10.3366 26.5863 9.61234 25.874 9.21099L17.1631 4.30278C16.4456 3.89864 15.5544 3.89864 14.8369 4.30278L6.12598 9.21099C5.41372 9.61234 5.00013 10.3366 5 11.0928V20.9073C5 21.6636 5.4137 22.3877 6.12598 22.7891L6.49023 22.9942C6.80495 23.1714 7 23.5051 7 23.8663C6.99984 24.6314 6.17549 25.1128 5.50879 24.7374L5.14453 24.5323C3.81763 23.7847 3 22.4024 3 20.9073V11.0928C3.00012 9.69126 3.71827 8.38846 4.90137 7.61528L5.14453 7.46782L13.8555 2.5606Z' fill='black'/%3E%3C/svg%3E")
 }
@@ -149,6 +153,10 @@
 
 .icon-filled-tag-sparkle-arrow-up {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M25.9998 20C26.2692 20.0001 26.5275 20.1089 26.7156 20.3018L31.2156 24.917C31.6008 25.3123 31.593 25.9455 31.198 26.3311C30.8027 26.7165 30.1695 26.7087 29.784 26.3135L26.9998 23.458V31C26.9998 31.5522 26.5519 31.9998 25.9998 32C25.4475 32 24.9998 31.5523 24.9998 31V23.458L22.2156 26.3135C21.8301 26.7088 21.197 26.7164 20.8015 26.3311C20.4063 25.9455 20.3985 25.3123 20.784 24.917L25.284 20.3018C25.4721 20.1089 25.7303 20 25.9998 20Z' fill='black'/%3E %3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M26.9998 3C28.1039 3.00058 28.9998 3.89579 28.9998 5V15.5859C28.9997 16.1161 28.7885 16.625 28.4138 17L27.9207 17.4922C27.3374 17.1727 26.6775 17.0001 25.9998 17C24.9216 17 23.8881 17.4357 23.1355 18.207L18.6355 22.8223L18.4959 22.9736C17.3833 24.2368 17.2056 26.0292 17.9509 27.4619L15.9138 29.5C15.133 30.2808 13.8668 30.2804 13.0857 29.5L2.49978 18.9141C1.71882 18.133 1.71882 16.867 2.49978 16.0859L14.9998 3.58594C15.3748 3.21125 15.8837 3.00004 16.4138 3H26.9998ZM15.9998 11C15.6054 11 15.2915 11.322 15.2263 11.7109C14.9263 13.5078 13.5075 14.9261 11.7107 15.2266C11.3217 15.2916 10.9998 15.6056 10.9998 16C10.9998 16.3944 11.3217 16.7084 11.7107 16.7734C13.5075 17.0739 14.9263 18.4922 15.2263 20.2891C15.2915 20.678 15.6054 21 15.9998 21C16.3936 20.9994 16.7072 20.6776 16.7722 20.2891C17.0724 18.4921 18.491 17.0737 20.2879 16.7734C20.6765 16.7081 20.9998 16.3942 20.9998 16C20.9998 15.6058 20.6765 15.2919 20.2879 15.2266C18.491 14.9263 17.0724 13.5079 16.7722 11.7109C16.7072 11.3224 16.3936 11.0006 15.9998 11ZM23.4998 7C22.6713 7 21.9998 7.67157 21.9998 8.5C21.9998 9.32843 22.6713 10 23.4998 10C24.3276 9.99933 24.9998 9.32801 24.9998 8.5C24.9998 7.67199 24.3276 7.00067 23.4998 7Z' fill='black'/%3E%3C/svg%3E")
+}
+
+.icon-regular-three-dots-horizontal {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M7.5715 14.5226C7.67226 14.1466 8.05877 13.9234 8.4348 14.0242L10.4774 14.5715C10.8534 14.6723 11.0766 15.0588 10.9758 15.4348L10.4285 17.4774C10.3277 17.8534 9.94123 18.0766 9.5652 17.9758L7.52262 17.4285C7.14659 17.3277 6.92344 16.9412 7.02419 16.5652L7.5715 14.5226ZM14.5715 14.5226C14.6723 14.1466 15.0588 13.9234 15.4348 14.0242L17.4774 14.5715C17.8534 14.6723 18.0766 15.0588 17.9758 15.4348L17.4285 17.4774C17.3277 17.8534 16.9412 18.0766 16.5652 17.9758L14.5226 17.4285C14.1466 17.3277 13.9234 16.9412 14.0242 16.5652L14.5715 14.5226ZM22.4348 14.0242C22.0588 13.9234 21.6723 14.1466 21.5715 14.5226L21.0242 16.5652C20.9234 16.9412 21.1466 17.3277 21.5226 17.4285L23.5652 17.9758C23.9412 18.0766 24.3277 17.8534 24.4285 17.4774L24.9758 15.4348C25.0766 15.0588 24.8534 14.6723 24.4774 14.5715L22.4348 14.0242Z' fill='black'/%3E%3C/svg%3E")
 }
 
 .icon-regular-x {
@@ -1307,16 +1315,51 @@
 }
 
 #catalog-react-container .catalog-revamp .catalog-heading-container .catalog-heading-actions .catalog-search-options-top-bar {
-    -ms-flex-direction: row;
-    flex-direction: row;
-    -ms-flex-pack: justify;
-    justify-content: space-between;
+    -ms-flex: 1;
+    flex: 1;
     -ms-flex-align: center;
     align-items: center;
     gap: 12px;
     display: -ms-flexbox;
-    display: flex;
+    display: flex
+}
+
+#catalog-react-container .catalog-revamp .catalog-heading-container .catalog-heading-actions .catalog-search-options-top-bar .catalog-search-options-filters {
+    -ms-flex: 1;
+    flex: 1;
     overflow-x: auto
+}
+
+#catalog-react-container .catalog-revamp .catalog-heading-container .catalog-heading-actions .catalog-search-options-top-bar .catalog-personalized-recommendations-menu:not(:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    margin-right: 3px
+}
+
+#catalog-react-container .catalog-revamp .catalog-heading-container .catalog-heading-actions .catalog-search-options-top-bar .catalog-personalized-recommendations-menu:not(:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    margin-right: 3px
+}
+
+#catalog-react-container .catalog-revamp .catalog-heading-container .catalog-heading-actions .catalog-search-options-top-bar .catalog-personalized-recommendations-menu:not(:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    margin-right: 3px
+}
+
+#catalog-react-container .catalog-revamp .catalog-heading-container .catalog-heading-actions .catalog-search-options-top-bar .catalog-personalized-recommendations-menu:not(:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    margin-right: 3px
+}
+
+#catalog-react-container .catalog-revamp .catalog-heading-container .catalog-heading-actions .catalog-search-options-top-bar .catalog-personalized-recommendations-menu:not(:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    margin-right: 3px
+}
+
+#catalog-react-container .catalog-revamp .catalog-heading-container .catalog-heading-actions .catalog-search-options-top-bar .catalog-personalized-recommendations-menu:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    margin-left: 3px
+}
+
+#catalog-react-container .catalog-revamp .catalog-heading-container .catalog-heading-actions .catalog-search-options-top-bar .catalog-personalized-recommendations-menu:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    margin-left: 3px
+}
+
+#catalog-react-container .catalog-revamp .catalog-heading-container .catalog-heading-actions .catalog-search-options-top-bar .catalog-personalized-recommendations-menu:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    margin-left: 3px
 }
 
 #catalog-react-container .catalog-revamp .catalog-results {
@@ -2118,6 +2161,46 @@
 
 #catalog-react-container #catalog-react-page .mobile-search-container .search-bar .input-group .input-field {
     border-radius: 8px
+}
+
+#catalog-react-container #catalog-react-page .mobile-search-container .search-bar .catalog-personalized-recommendations-menu-mobile:not(:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    margin-left: 8px;
+    margin-right: 2px
+}
+
+#catalog-react-container #catalog-react-page .mobile-search-container .search-bar .catalog-personalized-recommendations-menu-mobile:not(:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    margin-left: 8px;
+    margin-right: 2px
+}
+
+#catalog-react-container #catalog-react-page .mobile-search-container .search-bar .catalog-personalized-recommendations-menu-mobile:not(:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    margin-left: 8px;
+    margin-right: 2px
+}
+
+#catalog-react-container #catalog-react-page .mobile-search-container .search-bar .catalog-personalized-recommendations-menu-mobile:not(:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    margin-left: 8px;
+    margin-right: 2px
+}
+
+#catalog-react-container #catalog-react-page .mobile-search-container .search-bar .catalog-personalized-recommendations-menu-mobile:not(:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    margin-left: 8px;
+    margin-right: 2px
+}
+
+#catalog-react-container #catalog-react-page .mobile-search-container .search-bar .catalog-personalized-recommendations-menu-mobile:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    margin-left: 2px;
+    margin-right: 8px
+}
+
+#catalog-react-container #catalog-react-page .mobile-search-container .search-bar .catalog-personalized-recommendations-menu-mobile:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    margin-left: 2px;
+    margin-right: 8px
+}
+
+#catalog-react-container #catalog-react-page .mobile-search-container .search-bar .catalog-personalized-recommendations-menu-mobile:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    margin-left: 2px;
+    margin-right: 8px
 }
 
 @media (max-width:991px) {
