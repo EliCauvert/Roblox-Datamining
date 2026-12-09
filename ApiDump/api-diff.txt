@@ -1,466 +1,473 @@
-Version version-7f4fdf0456f844a4 (2026-12-01 17:28:33 UTC)
+Version version-1c723b482cbb4ba4 (2026-12-09 22:51:41 UTC)
 ============================================================
 
-Added Class DataModelChangeLogService : Instance [NotCreatable] [Service] [NotReplicated]
-Added Class NavigationGenerator : Instance
-Added Class NavigationLink : Instance
-Added Class NavigationModifier : Instance
-Added Class NavigationService : Instance [NotCreatable] [Service] [NotReplicated]
+Renamed Class
+"Blob" to "LoadedFile"
 
-Added Class QueueMessage : Instance [NotCreatable] [NotReplicated]
-	Added Property QueueMessage.Id: string [ReadOnly] {🚧DataStore}
-	Added Property QueueMessage.Key: string [ReadOnly] {🚧DataStore}
-	Added Property QueueMessage.PublishedAt: number [ReadOnly] {🚧DataStore}
-	Added Function QueueMessage:GetValue() -> any {🚧DataStore}
+Added Class ComputeFunctionEditingService : Instance [NotCreatable] [Service]
 
-Added Class ScriptDiagnosticsService : Instance {🔒RobloxScript} [NotCreatable] [Service] [NotReplicated]
-	Added Function ScriptDiagnosticsService:GetActiveDocumentUri() -> string {🔒RobloxScript}
-	Added Function ScriptDiagnosticsService:GetDiagnostics() -> { any } {🔒RobloxScript}
-	Added Function ScriptDiagnosticsService:OpenDiagnostic(uri: string, diagnosticIndex: number, tempTab: boolean? = false) -> () {🔒RobloxScript}
-	Added Function ScriptDiagnosticsService:OpenDiagnosticDocumentation(uri: string, diagnosticIndex: number) -> () {🔒RobloxScript}
-	Added Event ScriptDiagnosticsService.ActiveDocumentChanged(uri: string) {🔒RobloxScript}
-	Added Event ScriptDiagnosticsService.DiagnosticsChanged(updates: { any }) {🔒RobloxScript}
+Added Class LinkedInstanceService : Instance [NotCreatable] [Service] [NotReplicated]
+	Added Function LinkedInstanceService:GetLinkedInstances(source: Content, options: { [string]: any }? = nil) -> { any } {🚧PluginOrOpenCloud}
+	Added Function LinkedInstanceService:GetOverrides(scopeRoot: Instance) -> DataModelDiff {🚧PluginOrOpenCloud}
+	Added Function LinkedInstanceService:IsLinked(instance: Instance) -> boolean {🚧PluginOrOpenCloud}
+	Added Function LinkedInstanceService:RevertAttributeOverridesAsync(scopeRoot: Instance, identities: { any }, attributeNames: { any }) -> () [Yields] {🚧PluginOrOpenCloud}
+	Added Function LinkedInstanceService:RevertInstanceOverridesAsync(scopeRoot: Instance, identities: { any }) -> () [Yields] {🚧PluginOrOpenCloud}
+	Added Function LinkedInstanceService:RevertPackageOverridesAsync(packageRoots: { any }) -> () [Yields] {🚧PluginOrOpenCloud}
+	Added Function LinkedInstanceService:RevertPropertyOverridesAsync(scopeRoot: Instance, identities: { any }, propertyNames: { any }) -> () [Yields] {🚧PluginOrOpenCloud}
+	Added Function LinkedInstanceService:Unlink(root: Instance) -> () {🚧PluginOrOpenCloud}
+	Added Event LinkedInstanceService.OverrideStateChanged(scopeRoot: Instance, identity: ScopedInstanceIdentity, changeType: Enum.DataModelChangeType, propertyNames: { any }) {🚧PluginOrOpenCloud}
+	Added Event LinkedInstanceService.OverridesCleared(scopeRoot: Instance, identity: ScopedInstanceIdentity) {🚧PluginOrOpenCloud}
 
-Added Class CustomFaceControls : FaceControls {🔒RobloxScript}
-	Added Property CustomFaceControls.CustomControlNames: string {🚧Animation} {🔒RobloxScript}
-	Added Function CustomFaceControls:GetControl(name: string) -> number {🚧Animation} {🔒RobloxScript}
-	Added Function CustomFaceControls:GetControlNames() -> { any } {🚧Animation} {🔒RobloxScript}
-	Added Function CustomFaceControls:SetControl(name: string, value: number) -> () {🚧Animation} {🔒RobloxScript}
+Added Class VirtualFileSystem : Instance [NotCreatable] [Service] [NotReplicated]
+	Added Function VirtualFileSystem:CreateDirectoryAsync(path: string, options: { [string]: any }? = nil) -> () [Yields] {🔒Plugin}
+	Added Function VirtualFileSystem:ExistsAsync(path: string) -> boolean [Yields] {🔒Plugin}
+	Added Function VirtualFileSystem:GetInfoAsync(path: string) -> { [string]: any } [Yields] {🔒Plugin}
+	Added Function VirtualFileSystem:GetMountsAsync() -> { any } [Yields] {🔒Plugin}
+	Added Function VirtualFileSystem:ListAsync(path: string) -> { any } [Yields] {🔒Plugin}
+	Added Function VirtualFileSystem:ListInfoAsync(path: string) -> { any } [Yields] {🔒Plugin}
+	Added Function VirtualFileSystem:ReadAsync(path: string) -> buffer [Yields] {🔒Plugin}
+	Added Function VirtualFileSystem:RemoveAsync(path: string, options: { [string]: any }? = nil) -> () [Yields] {🔒Plugin}
+	Added Function VirtualFileSystem:UnmountAsync(pluginPath: string) -> () [Yields] {🔒Plugin}
+	Added Function VirtualFileSystem:WriteAsync(path: string, contents: buffer, options: { [string]: any }? = nil) -> () [Yields] {🔒Plugin}
+	Added Function VirtualFileSystem:GetRealPathAsync(path: string) -> string [Yields] {🔒RobloxScript}
+	Added Function VirtualFileSystem:MountAsync(realPath: string, pluginPath: string, options: { [string]: any }? = nil) -> string [Yields] {🔒RobloxScript}
 
-Added Property Atmosphere.StartDistance: number [NotBrowsable] {🚧Environment}
-Added Property AudioRecorder.Layout: Enum.AudioChannelLayout {🚧Audio}
-Added Property ParticleEmitter.AlphaErosion: NumberSequence {🚧Basic}
-Added Property ParticleEmitter.DetailContent: Content {🚧Basic}
-Added Property ParticleEmitter.DetailEnabled: boolean {🚧Basic}
-Added Property ParticleEmitter.DetailRotSpeed: NumberRange {🚧Basic}
-Added Property ParticleEmitter.DetailRotation: NumberRange {🚧Basic}
-Added Property ParticleEmitter.DetailScrollSpeedX: NumberSequence {🚧Basic}
-Added Property ParticleEmitter.DetailScrollSpeedY: NumberSequence {🚧Basic}
-Added Property ParticleEmitter.DetailSize: NumberSequence {🚧Basic}
-Added Property ParticleEmitter.DetailSquash: NumberSequence {🚧Basic}
-Added Property ParticleEmitter.BaseWarpStrength: NumberSequence {🚧Basic}
-Added Property ParticleEmitter.DetailWarpStrength: NumberSequence {🚧Basic}
-Added Property ParticleEmitter.WarpContent: Content {🚧Basic}
-Added Property ParticleEmitter.WarpEnabled: boolean {🚧Basic}
-Added Property ParticleEmitter.WarpRotSpeed: NumberRange {🚧Basic}
-Added Property ParticleEmitter.WarpRotation: NumberRange {🚧Basic}
-Added Property ParticleEmitter.WarpScrollSpeedX: NumberSequence {🚧Basic}
-Added Property ParticleEmitter.WarpScrollSpeedY: NumberSequence {🚧Basic}
-Added Property ParticleEmitter.WarpSize: NumberSequence {🚧Basic}
-Added Property ParticleEmitter.WarpSquash: NumberSequence {🚧Basic}
-Added Property ParticleEmitter2D.AlphaErosion: NumberSequence [NotBrowsable] {🚧Basic}
-Added Property ParticleEmitter2D.DetailContent: Content [NotBrowsable] {🚧Basic}
-Added Property ParticleEmitter2D.DetailEnabled: boolean [NotBrowsable] {🚧Basic}
-Added Property ParticleEmitter2D.DetailRotSpeed: NumberRange [NotBrowsable] {🚧Basic}
-Added Property ParticleEmitter2D.DetailRotation: NumberRange [NotBrowsable] {🚧Basic}
-Added Property ParticleEmitter2D.DetailScrollSpeedX: NumberSequence [NotBrowsable] {🚧Basic}
-Added Property ParticleEmitter2D.DetailScrollSpeedY: NumberSequence [NotBrowsable] {🚧Basic}
-Added Property ParticleEmitter2D.DetailSize: NumberSequence [NotBrowsable] {🚧Basic}
-Added Property ParticleEmitter2D.DetailSquash: NumberSequence [NotBrowsable] {🚧Basic}
-Added Property ParticleEmitter2D.BaseWarpStrength: NumberSequence [NotBrowsable] {🚧Basic}
-Added Property ParticleEmitter2D.DetailWarpStrength: NumberSequence [NotBrowsable] {🚧Basic}
-Added Property ParticleEmitter2D.WarpContent: Content [NotBrowsable] {🚧Basic}
-Added Property ParticleEmitter2D.WarpEnabled: boolean [NotBrowsable] {🚧Basic}
-Added Property ParticleEmitter2D.WarpRotSpeed: NumberRange [NotBrowsable] {🚧Basic}
-Added Property ParticleEmitter2D.WarpRotation: NumberRange [NotBrowsable] {🚧Basic}
-Added Property ParticleEmitter2D.WarpScrollSpeedX: NumberSequence [NotBrowsable] {🚧Basic}
-Added Property ParticleEmitter2D.WarpScrollSpeedY: NumberSequence [NotBrowsable] {🚧Basic}
-Added Property ParticleEmitter2D.WarpSize: NumberSequence [NotBrowsable] {🚧Basic}
-Added Property ParticleEmitter2D.WarpSquash: NumberSequence [NotBrowsable] {🚧Basic}
-Added Property StarterGui.InteractionMode: Enum.UIInteractionMode {🚧UI}
-Added Property TextChatCommand.DeliverMessage: boolean {🚧Chat}
-Added Property TextChatCommand.MatchMode: Enum.TextChatCommandMatchMode {🚧Chat}
-Added Property AvatarAccessoryRules.BackAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarAccessoryRules.FaceAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarAccessoryRules.FrontAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarAccessoryRules.HairAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarAccessoryRules.HeadAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarAccessoryRules.NeckAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarAccessoryRules.ShoulderAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarAccessoryRules.WaistAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarAnimationRules.ClimbAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarAnimationRules.FallAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarAnimationRules.IdleAltAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarAnimationRules.IdleAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarAnimationRules.JumpAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarAnimationRules.MoodAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarAnimationRules.RunAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarAnimationRules.SwimAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarAnimationRules.SwimIdleAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarAnimationRules.WalkAnimationOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarBodyRules.HeadOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarBodyRules.LeftArmOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarBodyRules.LeftLegOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarBodyRules.RightArmOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarBodyRules.RightLegOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarBodyRules.TorsoOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarClothingRules.ClassicPantsOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarClothingRules.ClassicShirtOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarClothingRules.ClassicTShirtOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarClothingRules.DressSkirtAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarClothingRules.JacketAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarClothingRules.LeftShoeAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarClothingRules.PantsAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarClothingRules.RightShoeAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarClothingRules.ShirtAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarClothingRules.ShortsAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarClothingRules.SweaterAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property AvatarClothingRules.TShirtAccessoryOverrideStorage: number [Hidden] [NotScriptable] {🚧AvatarAppearance}
-Added Property InputBinding.ReleasedThresholdStorage: number [Hidden] [NotReplicated] [NotScriptable] {🚧Input} {🔒RobloxEngine}
-Added Property Model.SlimNormalizationData: SharedString [Hidden] [NotReplicated] [NotScriptable] {🔒RobloxEngine}
-Added Property AvatarAbilityRules.HighFidelityMotionEnabled: boolean {🔒RobloxScript}
-Added Property LodDataEntity.NormalizationScale: Vector3 [Hidden] [NotScriptable] {🔒RobloxEngine}
+Added Class ComputeFunctionService : Instance {🔒RobloxScript} [NotCreatable] [Service] [NotReplicated]
+	Added Function ComputeFunctionService:CreateComputeFunctionAsync(name: string) -> string [Yields] {🔒RobloxScript}
+	Added Function ComputeFunctionService:Exists(computeFunctionId: string, path: string) -> boolean {🔒RobloxScript}
+	Added Function ComputeFunctionService:GetComputeFunctions() -> { any } {🔒RobloxScript}
+	Added Function ComputeFunctionService:GetPaths(computeFunctionId: string) -> { any } {🔒RobloxScript}
+	Added Function ComputeFunctionService:MoveAsync(computeFunctionId: string, fromPath: string, toPath: string) -> () [Yields] {🔒RobloxScript}
+	Added Function ComputeFunctionService:RemoveComputeFunctionAsync(computeFunctionId: string) -> () [Yields] {🔒RobloxScript}
+	Added Function ComputeFunctionService:RemovePathAsync(computeFunctionId: string, path: string) -> () [Yields] {🔒RobloxScript}
+	Added Function ComputeFunctionService:RenameComputeFunctionAsync(computeFunctionId: string, name: string) -> () [Yields] {🔒RobloxScript}
+	Added Event ComputeFunctionService.ComputeFunctionAdded(computeFunctionId: string) {🔒RobloxScript}
+	Added Event ComputeFunctionService.ComputeFunctionChanged(computeFunctionId: string) {🔒RobloxScript}
+	Added Event ComputeFunctionService.ComputeFunctionRemoved(computeFunctionId: string) {🔒RobloxScript}
+	Added Event ComputeFunctionService.FileMoved(computeFunctionId: string, fromPath: string, toPath: string) {🔒RobloxScript}
+	Added Event ComputeFunctionService.FileRemoved(computeFunctionId: string, path: string) {🔒RobloxScript}
 
-Added Function AdService:GetInterstitialAdStatus() -> string {🚧Monetization} {🔒RobloxScript}
-Added Function AnimationTrack:GetInternalDebugData() -> { [string]: any } {🚧Animation + InternalTest} {🚀SimAccess}
-Added Function AssetService:GetComposedDecalLayers(decal: Decal) -> { any } {🚧PluginOrOpenCloud}
-Added Function AvatarCreationService:ClearMockSelfieInput() -> () {🚧InternalTest}
-Added Function AvatarCreationService:SetMockSelfieInput(mockImage: EditableImage) -> () {🚧InternalTest}
-Added Function InputBinding:Recalibrate() -> () {🚧Input}
-Added Function StarterPlayer:GetLoadCharacterLayeredClothing() -> Enum.LoadCharacterLayeredClothing {🚧Players + PluginOrOpenCloud}
-Added Function StarterPlayer:SetLoadCharacterLayeredClothing(mode: Enum.LoadCharacterLayeredClothing) -> () {🚧Players + PluginOrOpenCloud}
-Added Function AssetQualityService:CloneAndFixUpForUpload(root: Instance) -> Instance? {🔒RobloxScript}
-Added Function AssetQualityService:GetBundleUploadParts(root: Instance, bundleTypeId: number) -> { any } {🔒RobloxScript}
-Added Function AssetQualityService:ValidateForUploadAsync(instances: { any }, assetTypeIds: { any }, bundleTypeId: number, consumerName: string) -> { [string]: any } [Yields] {🔒RobloxScript}
+Added Class CrossDMCommandService : Instance {🔒RobloxScript} [NotCreatable] [Service] [NotReplicated]
+	Added Function CrossDMCommandService:GetActivePlaceSession() -> any [CustomLuaState] {🔒RobloxScript}
+	Added Function CrossDMCommandService:InstallAsync(target: any, commandModule: Instance) -> ...any [CustomLuaState] {🔒RobloxScript}
+	Added Function CrossDMCommandService:Uninstall(handle: any) -> () [CustomLuaState] {🔒RobloxScript}
+	Added Event CrossDMCommandService.PlaceSessionClosed(session: { [string]: any }) {🔒RobloxScript}
+	Added Event CrossDMCommandService.PlaceSessionOpened(session: { [string]: any }) {🔒RobloxScript}
 
-Added Event Player.InitialSpawnPredicted(spawnCFrame: CFrame) [Hidden] {🚧Players} {🔒RobloxEngine}
-Added Event Player.JoinAdFinished() [Hidden] {🚧Players} {🔒RobloxEngine}
-Added Event ExperienceStateRecordingService.ScreenContextReplaying(fullscreenViewport: Rect, hardwareSafeAreaInsetTopLeft: Vector2, hardwareSafeAreaInsetBottomRight: Vector2, coreUISafeAreaInsetTopLeft: Vector2, coreUISafeAreaInsetBottomRight: Vector2, topbarInset: Rect, rawScreenScale: number) {🔒RobloxScript}
+Added Class InputDebugService : Instance {🔒RobloxScript} [NotCreatable] [Service] [NotReplicated]
+	Added Function InputDebugService:GetDeviceStates() -> { [string]: any } {🔒RobloxScript}
+	Added Function InputDebugService:GetDevices() -> { any } {🔒RobloxScript}
+	Added Function InputDebugService:SetDeviceMonitoringEnabled(enabled: boolean) -> () {🔒RobloxScript}
 
-Added Enum TextChatCommandMatchMode
-	Added EnumItem TextChatCommandMatchMode.StartsWith : 0
-	Added EnumItem TextChatCommandMatchMode.Exact : 1
-	Added EnumItem TextChatCommandMatchMode.WholeWord : 2
+Added Class LoadedFileService : Instance {🔒RobloxScript} [NotCreatable] [Service] [NotReplicated]
+	Added Function LoadedFileService:CompressImageAsync(loadedFile: LoadedFile, options: { [string]: any }) -> { [string]: any } [Yields] {🔒RobloxScript}
 
-Added Enum UIInteractionMode
-	Added EnumItem UIInteractionMode.AllowUserChoice : 0
-	Added EnumItem UIInteractionMode.FocusSelection : 1
-	Added EnumItem UIInteractionMode.VirtualCursor : 2
+Added Property AvatarAnimationRules.CheerEmoteOverride: number {🚧AvatarAppearance}
+Added Property AvatarAnimationRules.Dance2EmoteOverride: number {🚧AvatarAppearance}
+Added Property AvatarAnimationRules.Dance3EmoteOverride: number {🚧AvatarAppearance}
+Added Property AvatarAnimationRules.DanceEmoteOverride: number {🚧AvatarAppearance}
+Added Property AvatarAnimationRules.LaughEmoteOverride: number {🚧AvatarAppearance}
+Added Property AvatarAnimationRules.PointEmoteOverride: number {🚧AvatarAppearance}
+Added Property AvatarAnimationRules.WaveEmoteOverride: number {🚧AvatarAppearance}
+Added Property Lighting.AmbientOcclusionIntensity: number {🚧Environment}
+Added Property Player.Presence: Enum.PlayerPresence {🚧Players} {✏️RobloxEngine}
+Added Property ProximityPrompt.CollisionGroup: string {🚧Input + UI}
+Added Property TextChannelWindow.ShowAvatars: boolean {🚧UI}
+Added Property VirtualInput.ScreenInsets: Enum.ScreenInsets
+Added Property AnimationPlayer.IsActive: boolean [Hidden] [ReadOnly] {🔒RobloxScript}
+Added Property VideoFrame.InternalVideoUsageLabel: string [Hidden] {🚧Audio + UI}
+Added Property VideoPlayer.InternalVideoUsageLabel: string [Hidden] {🚧Audio + UI}
+Added Property PlayerEmulatorService.PrerollAdEnabled: boolean [Hidden] [NotReplicated] {🔒RobloxScript}
 
-Added Enum WindowFullscreenMethod
-	Added EnumItem WindowFullscreenMethod.OsWindowControl : 0
-	Added EnumItem WindowFullscreenMethod.KeyboardShortcut : 1
-	Added EnumItem WindowFullscreenMethod.InGameMenu : 2
-	Added EnumItem WindowFullscreenMethod.TitleBar : 3
-	Added EnumItem WindowFullscreenMethod.Programmatic : 4
+Added Function AssetService:ReadImageContentAsync(content: Content) -> buffer [Yields] {🔒RobloxScript}
+Added Function CaptureService:ApplySnapshotEnvironment(snapshot: SceneSnapshot) -> Instance? {🚧Capture} {🔒RobloxScript}
+Added Function CaptureService:AttachSnapshotAsync(capture: Capture, snapshot: SceneSnapshot, extraRoots: { Instance }) -> boolean [Yields] {🚧Capture} {🔒RobloxScript}
+Added Function CaptureService:GetTerrainRegionExtents(region: TerrainRegion) -> { [string]: any } {🚧Capture} {🔒RobloxScript}
+Added Function CaptureService:HasSnapshot(capture: Capture) -> boolean {🚧Capture} {🔒RobloxScript}
+Added Function CaptureService:LoadSnapshotAsync(capture: Capture) -> { [string]: any } [Yields] {🚧Capture} {🔒RobloxScript}
+Added Function CaptureService:RevertSnapshotEnvironment(handle: Instance) -> () {🚧Capture} {🔒RobloxScript}
+Added Function GenerationService:GetGenerationBalanceAsync() -> string [Yields] {🚧Assistant + DynamicGeneration}
+Added Function GenerationService:GetGenerationDetailsAsync(modelIds: { any }, input: { [string]: any }) -> string [Yields] {🚧Assistant + DynamicGeneration}
+Added Function GenerationService:GetGenerationModelSchemaAsync(modelId: string) -> string [Yields] {🚧Assistant + DynamicGeneration}
+Added Function GenerationService:GetModelGenerationStatus(jobIdOrKey: string) -> { [string]: any } {🚧Assistant + DynamicGeneration}
+Added Function GenerationService:ListGenerationModelsAsync(query: { [string]: any }) -> string [Yields] {🚧Assistant + DynamicGeneration}
+Added Function GenerationService:LoadModelGenerationResultAsync(jobIdOrKey: string) -> Instance? [Yields] {🚧Assistant + DynamicGeneration}
+Added Function GenerationService:StartModelGenerationAsync(request: { [string]: any }) -> string [Yields] {🚧Assistant + DynamicGeneration}
+Added Function PlaceSettings:GetAnimationClipsMode() -> Enum.AvatarSettingsAnimationClipsMode {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetAppearanceMode() -> Enum.AvatarSettingsAppearanceMode {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetAvatarType() -> Enum.GameAvatarType {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomAccessoryMode() -> Enum.AvatarSettingsCustomAccessoryMode {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomBackAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomBackAccessoryId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomBodyTypeScale() -> NumberRange {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomClassicPantsAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomClassicPantsAccessoryId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomClassicShirtsAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomClassicShirtsAccessoryId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomClassicTShirtsAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomClassicTShirtsAccessoryId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomClimbAnimationEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomClimbAnimationId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomClothingMode() -> Enum.AvatarSettingsCustomClothingMode {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomDressSkirtAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomDressSkirtAccessoryId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomEyebrowEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomEyebrowId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomEyelashEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomEyelashId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomFaceAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomFaceAccessoryId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomFaceEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomFaceId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomFallAnimationEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomFallAnimationId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomFrontAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomFrontAccessoryId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomHairAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomHairAccessoryId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomHeadAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomHeadAccessoryId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomHeadEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomHeadId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomHeadScale() -> NumberRange {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomHeight() -> NumberRange {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomHeightScale() -> NumberRange {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomIdleAlt1AnimationEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomIdleAlt1AnimationId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomIdleAnimationEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomIdleAnimationId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomJacketAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomJacketAccessoryId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomJumpAnimationEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomJumpAnimationId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomLeftArmEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomLeftArmId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomLeftLegEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomLeftLegId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomLeftShoesAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomLeftShoesAccessoryId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomMoodEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomMoodId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomNeckAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomNeckAccessoryId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomPantsAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomPantsAccessoryId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomProportionsScale() -> NumberRange {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomRightArmEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomRightArmId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomRightLegEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomRightLegId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomRightShoesAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomRightShoesAccessoryId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomRunAnimationEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomRunAnimationId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomShirtAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomShirtAccessoryId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomShortsAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomShortsAccessoryId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomShoulderAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomShoulderAccessoryId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomSweaterAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomSweaterAccessoryId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomSwimAnimationEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomSwimAnimationId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomSwimIdleAnimationEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomSwimIdleAnimationId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomTShirtAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomTShirtAccessoryId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomTorsoEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomTorsoId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomWaistAccessoryEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomWaistAccessoryId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomWalkAnimationEnabled() -> boolean {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomWalkAnimationId() -> number {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetCustomWidthScale() -> NumberRange {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:GetHitAndTouchDetectionMode() -> Enum.AvatarSettingsHitAndTouchDetectionMode {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:PublishToExperience() -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetAnimationClipsMode(animationClipsMode: Enum.AvatarSettingsAnimationClipsMode) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetAppearanceMode(appearanceMode: Enum.AvatarSettingsAppearanceMode) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetAvatarType(avatarType: Enum.GameAvatarType) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomAccessoryMode(customAccessoryMode: Enum.AvatarSettingsCustomAccessoryMode) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomBackAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomBackAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomBodyTypeScale(value: NumberRange) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomClassicPantsAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomClassicPantsAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomClassicShirtsAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomClassicShirtsAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomClassicTShirtsAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomClassicTShirtsAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomClimbAnimationEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomClimbAnimationId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomClothingMode(customClothingMode: Enum.AvatarSettingsCustomClothingMode) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomDressSkirtAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomDressSkirtAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomEyebrowEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomEyebrowId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomEyelashEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomEyelashId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomFaceAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomFaceAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomFaceEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomFaceId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomFallAnimationEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomFallAnimationId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomFrontAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomFrontAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomHairAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomHairAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomHeadAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomHeadAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomHeadEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomHeadId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomHeadScale(value: NumberRange) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomHeight(value: NumberRange) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomHeightScale(value: NumberRange) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomIdleAlt1AnimationEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomIdleAlt1AnimationId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomIdleAnimationEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomIdleAnimationId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomJacketAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomJacketAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomJumpAnimationEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomJumpAnimationId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomLeftArmEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomLeftArmId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomLeftLegEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomLeftLegId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomLeftShoesAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomLeftShoesAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomMoodEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomMoodId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomNeckAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomNeckAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomPantsAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomPantsAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomProportionsScale(value: NumberRange) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomRightArmEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomRightArmId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomRightLegEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomRightLegId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomRightShoesAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomRightShoesAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomRunAnimationEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomRunAnimationId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomShirtAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomShirtAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomShortsAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomShortsAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomShoulderAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomShoulderAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomSweaterAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomSweaterAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomSwimAnimationEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomSwimAnimationId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomSwimIdleAnimationEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomSwimIdleAnimationId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomTShirtAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomTShirtAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomTorsoEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomTorsoId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomWaistAccessoryEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomWaistAccessoryId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomWalkAnimationEnabled(enabled: boolean) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomWalkAnimationId(assetId: number) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetCustomWidthScale(value: NumberRange) -> () {🚧PluginOrOpenCloud}
+Added Function PlaceSettings:SetHitAndTouchDetectionMode(hitAndTouchDetectionMode: Enum.AvatarSettingsHitAndTouchDetectionMode) -> () {🚧PluginOrOpenCloud}
+Added Function Players:IsAdPlaying() -> boolean {🚧Players} {🔒RobloxScript}
+Added Function RunService:GetRobloxArchitecture() -> string {🚧Basic} {🔒RobloxScript}
+Added Function StudioDeviceSimulatorService:GetSimulatorStateAsync(simulatorName: string) -> { [string]: any } [Yields] {🚧Assistant}
+Added Function StudioDeviceSimulatorService:SetSimulatorControlAsync(simulatorName: string, controlId: string, value: any) -> () [Yields] {🚧Assistant}
+Added Function StudioService:PromptAccessDirectoryAsync(reason: string, mountDir: string, options: { [string]: any }? = nil) -> string? [Yields] {🔒Plugin}
+Added Function StudioService:PromptAccessFilesAsync(reason: string, mountDir: string, options: { [string]: any }? = nil) -> { any }? [Yields] {🔒Plugin}
+Added Function TweenService:GetValueFromTweenInfo(tweenInfo: TweenInfo, alpha: number) -> number {🚧Basic} {🔒RobloxScript} {🧬Safe} {🚀SimAccess}
+Added Function VirtualInput:SendTouch(touchId: number, state: Enum.UserInputState, position: Vector2) -> ()
+Added Function AvatarSettings:PublishAsync() -> () [Yields] {🔒RobloxScript}
+Added Function BranchService:ComputeDiffAsync(ancestorUrl: string, sourceUrl: string, uploadUrl: string) -> { [string]: any } [Yields] {🔒RobloxScript}
+Added Function ExperienceStateRecordingService:SetPlaybackFramesPerStep(framesPerStep: number) -> () {🔒RobloxScript}
+Added Function LoadedFile:CreateDataModelContentAsync() -> Content [Yields] {🔒RobloxScript}
+Added Function PermissionsService:GetFileAccessGrantsAsync() -> { any } [Yields] {🔒RobloxScript}
+Added Function PermissionsService:RemoveFileAccessGrantAsync(pluginId: string, path: string) -> boolean [Yields] {🔒RobloxScript}
+Added Function SceneSnapshot:GetEnvironment() -> { [string]: any } {🔒RobloxScript}
 
-Added EnumItem DomainType.Global : 4
-Added EnumItem InputActionType.CFrame : 5
-Added EnumItem InternalVideoUsage.InterstitialAd : 4
-Added EnumItem KeyCode.RotationRate : 1061
-Added EnumItem KeyCode.PitchRate : 1062
-Added EnumItem KeyCode.YawRate : 1063
-Added EnumItem KeyCode.RollRate : 1064
-Added EnumItem KeyCode.LinearAcceleration : 1070
-Added EnumItem KeyCode.Gravity : 1075
-Added EnumItem KeyCode.PitchTilt : 1080
-Added EnumItem KeyCode.RollTilt : 1081
-Added EnumItem KeyCode.SpatialOrientation : 1082
-Added EnumItem ModerationResultLabel.HighSeverity : 10
-Added EnumItem ModerationResultLabel.Bullying : 11
-Added EnumItem ModerationResultLabel.Discrimination : 12
-Added EnumItem ModerationResultLabel.Violence : 13
-Added EnumItem ModerationResultLabel.RomanticOrSexual : 14
+Added Event AudioSpeechToText.TranscriptionFinished(status: string, text: string, pendingCount: number) {🚧Audio} {🔒RobloxScript}
+Added Event DataModel.ClientMemoryPressureChanged(level: Enum.MemoryPressure) {🚧Basic}
+Added Event Player.ClientLoaded() [Hidden] {🚧Players} {🔒RobloxEngine}
+Added Event Players.AdPlayingChanged(isAdPlaying: boolean) {🚧Players} {🔒RobloxScript}
+Added Event StudioService.AccessRevoked(path: string) {🔒Plugin}
+Added Event FriendService.RemoteFriendStatusBatchSignal(userId: number, otherUserIds: { any }, statuses: { any }) [Hidden] {🔒RobloxEngine}
+Added Event PermissionsService.PermissionsChanged() {🔒RobloxScript}
 
-Added Tag [Deprecated] to Function Player:LoadCharacterBlocking
-Added Tag [Deprecated] to Function SocialService:CanSendCallInviteAsync
-Added Tag [Deprecated] to Function SocialService:PromptPhoneBook
-Added Tag [Deprecated] to Event SocialService.CallInviteStateChanged
-Added Tag [Deprecated] to Event SocialService.PhoneBookPromptClosed
-Added Tag [Deprecated] to Callback SocialService.OnCallInviteInvoked
-Added Tag [NotReplicated] to Property AvatarAccessoryRules.BackAccessoryOverride
-Added Tag [NotReplicated] to Property AvatarAccessoryRules.FaceAccessoryOverride
-Added Tag [NotReplicated] to Property AvatarAccessoryRules.FrontAccessoryOverride
-Added Tag [NotReplicated] to Property AvatarAccessoryRules.HairAccessoryOverride
-Added Tag [NotReplicated] to Property AvatarAccessoryRules.HeadAccessoryOverride
-Added Tag [NotReplicated] to Property AvatarAccessoryRules.NeckAccessoryOverride
-Added Tag [NotReplicated] to Property AvatarAccessoryRules.ShoulderAccessoryOverride
-Added Tag [NotReplicated] to Property AvatarAccessoryRules.WaistAccessoryOverride
-Added Tag [NotReplicated] to Property AvatarAnimationRules.ClimbAnimationOverride
-Added Tag [NotReplicated] to Property AvatarAnimationRules.FallAnimationOverride
-Added Tag [NotReplicated] to Property AvatarAnimationRules.IdleAltAnimationOverride
-Added Tag [NotReplicated] to Property AvatarAnimationRules.IdleAnimationOverride
-Added Tag [NotReplicated] to Property AvatarAnimationRules.JumpAnimationOverride
-Added Tag [NotReplicated] to Property AvatarAnimationRules.MoodAnimationOverride
-Added Tag [NotReplicated] to Property AvatarAnimationRules.RunAnimationOverride
-Added Tag [NotReplicated] to Property AvatarAnimationRules.SwimAnimationOverride
-Added Tag [NotReplicated] to Property AvatarAnimationRules.SwimIdleAnimationOverride
-Added Tag [NotReplicated] to Property AvatarAnimationRules.WalkAnimationOverride
-Added Tag [NotReplicated] to Property AvatarBodyRules.HeadOverride
-Added Tag [NotReplicated] to Property AvatarBodyRules.LeftArmOverride
-Added Tag [NotReplicated] to Property AvatarBodyRules.LeftLegOverride
-Added Tag [NotReplicated] to Property AvatarBodyRules.RightArmOverride
-Added Tag [NotReplicated] to Property AvatarBodyRules.RightLegOverride
-Added Tag [NotReplicated] to Property AvatarBodyRules.TorsoOverride
-Added Tag [NotReplicated] to Property AvatarClothingRules.ClassicPantsOverride
-Added Tag [NotReplicated] to Property AvatarClothingRules.ClassicShirtOverride
-Added Tag [NotReplicated] to Property AvatarClothingRules.ClassicTShirtOverride
-Added Tag [NotReplicated] to Property AvatarClothingRules.DressSkirtAccessoryOverride
-Added Tag [NotReplicated] to Property AvatarClothingRules.JacketAccessoryOverride
-Added Tag [NotReplicated] to Property AvatarClothingRules.LeftShoeAccessoryOverride
-Added Tag [NotReplicated] to Property AvatarClothingRules.PantsAccessoryOverride
-Added Tag [NotReplicated] to Property AvatarClothingRules.RightShoeAccessoryOverride
-Added Tag [NotReplicated] to Property AvatarClothingRules.ShirtAccessoryOverride
-Added Tag [NotReplicated] to Property AvatarClothingRules.ShortsAccessoryOverride
-Added Tag [NotReplicated] to Property AvatarClothingRules.SweaterAccessoryOverride
-Added Tag [NotReplicated] to Property AvatarClothingRules.TShirtAccessoryOverride
+Added Enum MemoryPressure
+	Added EnumItem MemoryPressure.Normal : 0
+	Added EnumItem MemoryPressure.Critical : 1
+	Added EnumItem MemoryPressure.Severe : 2
 
-Changed the security of Property AnimationPlayer.AnimationContent 
+Added Enum PlayerPresence
+	Added EnumItem PlayerPresence.Loading : 0
+	Added EnumItem PlayerPresence.Connected : 1
+
+Added Enum VirtualFileAccessMode
+	Added EnumItem VirtualFileAccessMode.Read : 0
+	Added EnumItem VirtualFileAccessMode.ReadWrite : 1
+
+Added EnumItem AnimationNodeType.CompositeNode : 15
+Added EnumItem ConnectionError.ServerOutOfMemory : 289
+
+Added Tag [CustomLuaState] to Function SerializationService:SerializeValue
+Added Tag [Deprecated] to EnumItem PurchaseOption.TimedOption
+Added Tag [Deprecated] to EnumItem SalesTypeFilter.TimedOptions
+
+Changed the memory category of Class AudioAnalyzer 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioChannelMixer 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioChannelSplitter 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioChorus 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioCompressor 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioDeviceInput 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioDeviceOutput 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioDistortion 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioEcho 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioEmitter 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioEqualizer 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioFader 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioFilter 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioFlanger 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioGate 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioLimiter 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioListener 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioPitchShifter 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioPlayer 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioRecorder 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioReverb 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioSpeechToText 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioStreamReader 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioStreamWriter 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioTextToSpeech 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioTremolo 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class AudioWindSynthesizer 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class Sound 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class SoundGroup 
+	from: "Internal"
+	  to: "Instances"
+
+Changed the memory category of Class SoundService 
+	from: "Instances"
+	  to: "Internal"
+
+Changed the memory category of Class SoundShimService 
+	from: "Instances"
+	  to: "Internal"
+
+Changed the security of Class DataModelDiff 
 	from: {🔒RobloxScript}
 	  to: 
 
-Changed the security of Property AnimationPlayer.AutoPlay 
+Changed the security of Class InstanceRegistryService 
 	from: {🔒RobloxScript}
 	  to: 
 
-Changed the security of Property AnimationPlayer.Enabled 
-	from: {🔒RobloxScript}
+Changed the capabilities of Function SerializationService:DeserializeValue 
+	from: {🚧PluginOrOpenCloud}
 	  to: 
 
-Changed the security of Property AnimationPlayer.IsPlaying 
-	from: {🔒RobloxScript}
+Changed the capabilities of Function SerializationService:SerializeValue 
+	from: {🚧PluginOrOpenCloud}
 	  to: 
 
-Changed the security of Property AnimationPlayer.Loop 
-	from: {🔒RobloxScript}
-	  to: 
+Changed the capabilities and security of Function HttpService:RequestAccessTokenScopesAsync 
+	from:  {🔒LocalUser}
+	  to: {🚧PluginOrOpenCloud} 
 
-Changed the security of Property AnimationPlayer.Speed 
-	from: {🔒RobloxScript}
-	  to: 
+Changed the capabilities and security of Function InstanceRegistryService:GetIdentity 
+	from:  {🔒RobloxScript}
+	  to: {🚧PluginOrOpenCloud} 
 
-Changed the security of Property AnimationPlayer.TimePosition 
-	from: {🔒RobloxScript}
-	  to: 
+Changed the parameters of Function CaptureService:CloneForSnapshot 
+	from: (instances: { Instance }, includeNonArchivable: boolean? = false)
+	  to: (instances: { Instance }, includeNonArchivable: boolean? = false, includeEnvironment: boolean? = false, terrainRegion: Region3?)
 
-Changed the security of Property AnimationPlayer.ParametersSerialize 
-	from: {🔒RobloxScript}
-	  to: {🔒RobloxEngine}
-
-Changed the serialization of Property AvatarAccessoryRules.BackAccessoryOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarAccessoryRules.FaceAccessoryOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarAccessoryRules.FrontAccessoryOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarAccessoryRules.HairAccessoryOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarAccessoryRules.HeadAccessoryOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarAccessoryRules.NeckAccessoryOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarAccessoryRules.ShoulderAccessoryOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarAccessoryRules.WaistAccessoryOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarAnimationRules.ClimbAnimationOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarAnimationRules.FallAnimationOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarAnimationRules.IdleAltAnimationOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarAnimationRules.IdleAnimationOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarAnimationRules.JumpAnimationOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarAnimationRules.MoodAnimationOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarAnimationRules.RunAnimationOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarAnimationRules.SwimAnimationOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarAnimationRules.SwimIdleAnimationOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarAnimationRules.WalkAnimationOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarBodyRules.HeadOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarBodyRules.LeftArmOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarBodyRules.LeftLegOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarBodyRules.RightArmOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarBodyRules.RightLegOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarBodyRules.TorsoOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarClothingRules.ClassicPantsOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarClothingRules.ClassicShirtOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarClothingRules.ClassicTShirtOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarClothingRules.DressSkirtAccessoryOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarClothingRules.JacketAccessoryOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarClothingRules.LeftShoeAccessoryOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarClothingRules.PantsAccessoryOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarClothingRules.RightShoeAccessoryOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarClothingRules.ShirtAccessoryOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarClothingRules.ShortsAccessoryOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarClothingRules.SweaterAccessoryOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the serialization of Property AvatarClothingRules.TShirtAccessoryOverride 
-	from: [💾|📁Serialized]
-	  to: [🚫None]
-
-Changed the value-type of Property FriendsCallingInstance.ConversationId 
-	from: number
-	  to: string
-
-Changed the parameters of Function AvatarCreationService:ValidateUGCAccessoryAsync 
-	from: (player: Player, accessory: Instance, accessoryType: Enum.AccessoryType)
-	  to: (player: Player? = nil, accessory: Instance? = nil, accessoryType: Enum.AccessoryType? = "Unknown")
-
-Changed the parameters of Function AvatarCreationService:ValidateUGCBodyPartAsync 
-	from: (player: Player, instance: Instance, bodyPart: Enum.BodyPart)
-	  to: (player: Player? = nil, instance: Instance? = nil, bodyPart: Enum.BodyPart? = "Head")
-
-Changed the parameters of Function AvatarCreationService:ValidateUGCFullBodyAsync 
-	from: (player: Player, humanoidDescription: HumanoidDescription)
-	  to: (player: Player? = nil, humanoidDescription: HumanoidDescription? = nil)
-
-Changed the parameters of Function GlobalSettings:SetFFlagOverrides 
-	from: (overrides: string)
-	  to: (overrides: string, applyFlagsDangerous: boolean? = false)
-
-Changed the parameters of Function StandardQueue:PublishAsync 
-	from: (data: any, messageKey: string? = "")
-	  to: (messageValue: any, messageKey: string? = "")
-
-Changed the security of Function AnimationClipProvider:AddAnimatedImageClipAsync 
-	from: {🔒RobloxScript}
-	  to: 
-
-Changed the security of Function AnimationClipProvider:GetAnimatedImageClipFramesAsync 
-	from: {🔒RobloxScript}
-	  to: 
-
-Changed the security of Function AnimationClipProvider:GetAnimatedImageClipsAsync 
-	from: {🔒RobloxScript}
-	  to: 
-
-Changed the security of Function AnimationClipProvider:GetAnimatedImageClipsChangedSignal 
-	from: {🔒RobloxScript}
-	  to: 
-
-Changed the security of Function AnimationClipProvider:GetAnimatedImageFrameIndexAtTimeAsync 
-	from: {🔒RobloxScript}
-	  to: 
-
-Changed the security of Function AnimationPlayer:GetParameter 
-	from: {🔒RobloxScript}
-	  to: 
-
-Changed the security of Function AnimationPlayer:Pause 
-	from: {🔒RobloxScript}
-	  to: 
-
-Changed the security of Function AnimationPlayer:Play 
-	from: {🔒RobloxScript}
-	  to: 
-
-Changed the security of Function AnimationPlayer:SetParameter 
-	from: {🔒RobloxScript}
-	  to: 
-
-Changed the security of Function AnimationPlayer:Stop 
-	from: {🔒RobloxScript}
-	  to: 
-
-Changed the security of Event AnimationPlayer.Ended 
-	from: {🔒RobloxScript}
-	  to: 
-
-Changed the security of Event AnimationPlayer.Stopped 
-	from: {🔒RobloxScript}
-	  to: 
-
-Removed Property Workspace.ReplicateInstanceDestroySetting
-
-Removed EnumItem ModerationResultLabel.ChildExploitation
-Removed EnumItem ModerationResultLabel.SuicideSelfInjuryAndHarmfulBehavior
-Removed EnumItem ModerationResultLabel.ThreatsBullyingAndHarassment
-Removed EnumItem ModerationResultLabel.TerrorismAndViolentExtremism
-Removed EnumItem ModerationResultLabel.DiscriminationSlursAndHateSpeech
-Removed EnumItem ModerationResultLabel.RealWorldSensitiveEvents
-Removed EnumItem ModerationResultLabel.ViolentContentAndGore
-Removed EnumItem ModerationResultLabel.RomanticAndSexualContent
-Removed EnumItem ModerationResultLabel.IllegalAndRegulatedGoodsAndActivities
+Removed Function HttpRbxApiService:GetDocumentationUrl
