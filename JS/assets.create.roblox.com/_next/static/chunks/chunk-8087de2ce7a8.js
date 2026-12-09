@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "1711b82e-a7de-bb12-84e4-07c18c1f6f9e")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "62bd110c-0570-85db-ac55-ff1773259131")
     } catch (e) {}
 }();
 (() => {
@@ -256,40 +256,45 @@
             }),
             H = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isExperimentSampleSizeEnabled",
+                name: "deferAnalyticsDataUntilVisible",
                 defaultValue: !1
             }),
             I = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isExperimentMetricsV2Enabled",
+                name: "isExperimentSampleSizeEnabled",
                 defaultValue: !1
             }),
             J = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isExperimentLiftChartEnabled",
+                name: "isExperimentMetricsV2Enabled",
                 defaultValue: !1
             }),
             K = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isExperimentSignificanceCaasEnabled",
+                name: "isExperimentLiftChartEnabled",
                 defaultValue: !1
             }),
             L = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isClientSessionDetailsV2Enabled",
+                name: "isExperimentSignificanceCaasEnabled",
                 defaultValue: !1
             }),
             M = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isObservabilityDataCapturesEnabled",
+                name: "isClientSessionDetailsV2Enabled",
                 defaultValue: !1
             }),
             N = (0, b.f)({
                 namespace: "creator-analytics",
+                name: "isObservabilityDataCapturesEnabled",
+                defaultValue: !1
+            }),
+            O = (0, b.f)({
+                namespace: "creator-analytics",
                 name: "isRaqiv2RequestQueryEnabled",
                 defaultValue: !1
             });
-        a.s(["C", 0, J, "D", 0, s, "E", 0, G, "G", 0, c, "H", 0, f, "J", 0, r, "L", 0, u, "P", 0, M, "R", 0, I, "S", 0, l, "T", 0, t, "U", 0, k, "V", 0, v, "W", 0, x, "X", 0, o, "Y", 0, N, "a", 0, q, "b", 0, z, "c", 0, w, "d", 0, H, "e", 0, n, "f", 0, j, "i", 0, D, "j", 0, i, "k", 0, E, "l", 0, F, "m", 0, g, "n", 0, e, "o", 0, p, "p", 0, m, "q", 0, h, "r", 0, C, "s", 0, d, "u", 0, K, "w", 0, y, "x", 0, B, "y", 0, A, "z", 0, L])
+        a.s(["C", 0, K, "D", 0, s, "E", 0, G, "G", 0, c, "H", 0, f, "J", 0, r, "L", 0, u, "P", 0, N, "R", 0, J, "S", 0, l, "T", 0, t, "U", 0, k, "V", 0, v, "W", 0, x, "X", 0, o, "Y", 0, O, "Z", 0, H, "a", 0, q, "b", 0, z, "c", 0, w, "d", 0, I, "e", 0, n, "f", 0, j, "i", 0, D, "j", 0, i, "k", 0, E, "l", 0, F, "m", 0, g, "n", 0, e, "o", 0, p, "p", 0, m, "q", 0, h, "r", 0, C, "s", 0, d, "u", 0, L, "w", 0, y, "x", 0, B, "y", 0, A, "z", 0, M])
     }, 97782, a => {
         var b = a.i(730530),
             c = a.i(881670);
@@ -1402,7 +1407,7 @@
                         color: "secondary",
                         component: "span",
                         children: [P, (0, b.jsx)("img", {
-                            src: "".concat("https://assets.create.roblox.com/e799b027c9f4e29345cff3b8514d60a0d824b074/assets", "/navigation/privacy_icon.png"),
+                            src: "".concat("https://assets.create.roblox.com/45e1ab70355e5af7586c4345e08420c00d499fa3/assets", "/navigation/privacy_icon.png"),
                             alt: "",
                             style: {
                                 marginLeft: "8px",
@@ -1472,5 +1477,5 @@
     }]);
 })()
 
-//# debugId=1711b82e-a7de-bb12-84e4-07c18c1f6f9e
-//# sourceMappingURL=3bgri7yc2b1nc.js.map
+//# debugId=62bd110c-0570-85db-ac55-ff1773259131
+//# sourceMappingURL=0pff_qyq4ivl0.js.map

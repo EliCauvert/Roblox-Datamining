@@ -2,10 +2,10 @@
     try {
         var e = "u" > typeof window ? window : "u" > typeof global ? global : "u" > typeof globalThis ? globalThis : "u" > typeof self ? self : {};
         e.SENTRY_RELEASE = {
-            id: "31ef0110583840d41c9948611b89b34de0966c67"
+            id: "52f8734a3993be6d5005e5692b8a97bf7e7ab0a3"
         };
         var t = (new e.Error).stack;
-        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "30668015-14c5-4417-bb7f-f46a2c70bd8e", e._sentryDebugIdIdentifier = "sentry-dbid-30668015-14c5-4417-bb7f-f46a2c70bd8e")
+        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "edf17ae8-e087-4805-971a-0a02fc1990ae", e._sentryDebugIdIdentifier = "sentry-dbid-edf17ae8-e087-4805-971a-0a02fc1990ae")
     } catch (e) {}
 }(),
 function() {
@@ -8030,22 +8030,29 @@ function() {
                     }), S)
                 }),
                 aY = "https://images.rbxcdn.com/d65c71b61f33c7a8.jpg",
-                aV = function(e) {
-                    var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 120,
-                        r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 16,
-                        n = t + r;
-                    return e <= 0 || n <= 0 ? 1 : Math.max(1, Math.floor((e + r) / n + 1e-4))
+                aV = function(e, t) {
+                    if (e <= 0) return {
+                        columns: 3,
+                        tileWidth: 150,
+                        isCompact: !1
+                    };
+                    var r = Math.min(6, Math.max(3, Math.floor((e + 12) / 162))),
+                        n = t > r && r < 6 ? r + .15 : r,
+                        i = (e - 12 * (Math.ceil(n) - 1)) / n;
+                    return {
+                        columns: r,
+                        tileWidth: i,
+                        isCompact: 3 === r && i < 150
+                    }
                 },
-                aQ = function(e) {
-                    var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 6,
-                        r = e.findIndex(function(e) {
-                            return !e.isExpired
-                        });
+                aQ = function(e, t) {
+                    var r = e.findIndex(function(e) {
+                        return !e.isExpired
+                    });
                     return r <= 0 ? 0 : Math.min(r, Math.max(0, e.length - t))
                 },
-                aX = function(e, t, r) {
-                    var n = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 6,
-                        i = Math.max(0, r - n);
+                aX = function(e, t, r, n) {
+                    var i = Math.max(0, r - n);
                     return t < 0 ? Math.max(0, e - n) : Math.min(i, e + n)
                 },
                 aK = function(e, t) {
@@ -8107,41 +8114,46 @@ function() {
                     }, [e]), r
                 },
                 a1 = window.Roblox["core-scripts"].http.http,
-                a2 = function(e) {
+                a2 = new Set(["AvatarSpawnEffect", "97"]),
+                a4 = function(e) {
                     if (null != e && "" !== e) {
                         var t = Number(e);
                         return Number.isFinite(t) ? t : void 0
                     }
                 },
-                a4 = function(e) {
+                a3 = function(e) {
                     if (null != e && "" !== e) {
                         var t = Number(e);
                         return Number.isFinite(t) && t > 0 ? 1e3 * t : void 0
                     }
                 },
-                a3 = function(e) {
+                a5 = function(e) {
                     var t = !0,
                         r = !1,
                         n = void 0;
                     try {
-                        for (var i, a, o = (null != (i = e.pageEntries) ? i : [])[Symbol.iterator](); !(t = (a = o.next()).done); t = !0) {
-                            var s = null == (f = a.value.inputData) || null == (d = f.verticalFeed) ? void 0 : d.entryMap;
-                            if (s) {
-                                var u = !0,
-                                    l = !1,
-                                    c = void 0;
+                        for (var i, a, o, s = (null != (i = e.pageEntries) ? i : [])[Symbol.iterator](); !(t = (o = s.next()).done); t = !0) {
+                            var u = null == (p = o.value.inputData) || null == (f = p.verticalFeed) ? void 0 : f.entryMap;
+                            if (u) {
+                                var l = !0,
+                                    c = !1,
+                                    d = void 0;
                                 try {
-                                    for (var d, f, p, h = Object.values(s)[Symbol.iterator](); !(u = (p = h.next()).done); u = !0) {
-                                        var m, v = null == (m = p.value.inputData) ? void 0 : m.campaignDropsHero;
-                                        if (v) return v
+                                    for (var f, p, h, m = Object.values(u)[Symbol.iterator](); !(l = (h = m.next()).done); l = !0) {
+                                        var v, g = h.value,
+                                            y = null == (v = g.inputData) ? void 0 : v.campaignDropsHero;
+                                        if (y) {
+                                            if ("CampaignSpawnEffectsHero" !== g.robloxComponent) return y;
+                                            null != a || (a = y)
+                                        }
                                     }
                                 } catch (e) {
-                                    l = !0, c = e
+                                    c = !0, d = e
                                 } finally {
                                     try {
-                                        u || null == h.return || h.return()
+                                        l || null == m.return || m.return()
                                     } finally {
-                                        if (l) throw c
+                                        if (c) throw d
                                     }
                                 }
                             }
@@ -8150,21 +8162,50 @@ function() {
                         r = !0, n = e
                     } finally {
                         try {
-                            t || null == o.return || o.return()
+                            t || null == s.return || s.return()
                         } finally {
                             if (r) throw n
                         }
                     }
+                    return a
                 },
-                a5 = function(e, t) {
+                a6 = function(e, t, r) {
+                    if (e && (void 0 === e ? "undefined" : (0, es._)(e)) === "object") {
+                        var n = e.translation;
+                        if (n && (void 0 === n ? "undefined" : (0, es._)(n)) === "object" && n.namespace === t && n.key === r && "string" == typeof n.mapKey) return n.mapKey;
+                        var i = !0,
+                            a = !1,
+                            o = void 0;
+                        try {
+                            for (var s, u = Object.values(e)[Symbol.iterator](); !(i = (s = u.next()).done); i = !0) {
+                                var l = s.value,
+                                    c = a6(l, t, r);
+                                if (c) return c
+                            }
+                        } catch (e) {
+                            a = !0, o = e
+                        } finally {
+                            try {
+                                i || null == u.return || u.return()
+                            } finally {
+                                if (a) throw o
+                            }
+                        }
+                    }
+                },
+                a8 = function(e) {
+                    var t, r, n = a6(e.templates, "Feature.Avatar", "Label.CampaignPlusExclusive");
+                    return null != (t = n ? null == (r = e.localizedLiterals) ? void 0 : r[n] : void 0) ? t : "Plus exclusive"
+                },
+                a7 = function(e, t) {
                     if (t.itemId) {
                         var r, n, i = e.hydrationData;
                         return "Bundle" === t.itemType ? null == i || null == (r = i.marketplaceBundle) ? void 0 : r[t.itemId] : null == i || null == (n = i.marketplaceAsset) ? void 0 : n[t.itemId]
                     }
                 },
-                a6 = function(e) {
+                a9 = function(e) {
                     var t = e.map(function(e) {
-                        return a4(e.startsAt)
+                        return a3(e.startsAt)
                     });
                     return t.some(function(e) {
                         return null == e
@@ -8181,59 +8222,64 @@ function() {
                         return e.drop
                     })
                 },
-                a8 = function(e, t, r, n) {
-                    var i, a, o, s = a4(t.startsAt),
-                        u = a4(t.endsAt),
-                        l = t.robloxComponent,
-                        c = l ? l.endsWith("ExpiredTile") : null != u && u <= n,
-                        d = l ? l.endsWith("FutureTile") : !c && null != s && s > n,
-                        f = d || !t.itemId,
-                        p = f ? void 0 : a5(e, t),
-                        h = c ? void 0 : a2(null == p ? void 0 : p.price),
-                        m = a2(null == p ? void 0 : p.originalPrice);
+                oe = function(e, t, r, n, i) {
+                    var a, o, s, u, l = a3(t.startsAt),
+                        c = a3(t.endsAt),
+                        d = t.robloxComponent,
+                        f = d ? d.endsWith("ExpiredTile") : null != c && c <= n,
+                        p = d ? d.endsWith("FutureTile") : !f && null != l && l > n,
+                        h = p || !t.itemId,
+                        m = h ? void 0 : a7(e, t),
+                        v = f ? void 0 : a4(null == m ? void 0 : m.price),
+                        g = 0 === v,
+                        y = g ? void 0 : v,
+                        b = a4(null == m ? void 0 : m.originalPrice);
                     return eI({
-                        id: f ? "upcoming-".concat(r) : null != (i = t.itemId) ? i : "drop-".concat(r),
+                        id: h ? "upcoming-".concat(r) : null != (a = t.itemId) ? a : "drop-".concat(r),
                         thumbnailId: "" === t.itemId ? void 0 : t.itemId,
-                        name: null != (a = null == p ? void 0 : p.name) ? a : "",
+                        name: null != (o = null == m ? void 0 : m.name) ? o : "",
                         itemType: t.itemType,
-                        isComingSoon: f,
-                        isExpired: c,
-                        price: h,
-                        compareAtPrice: null != h && null != m && m > h ? m : void 0,
-                        countdown: c ? void 0 : {
-                            targetMs: d ? s : u,
+                        isComingSoon: h,
+                        isExpired: f,
+                        price: y,
+                        compareAtPrice: null != y && null != b && b > y ? b : void 0,
+                        countdown: f ? void 0 : {
+                            targetMs: p ? l : c,
                             format: t.countdownFormat,
                             fallback: t.countdownDefault
                         },
-                        detail: null == h ? null != (o = t.subtitle) ? o : c ? t.countdownDefault : void 0 : void 0
-                    }, f && t.title ? {
+                        detail: g ? i : null == y ? null != (s = t.subtitle) ? s : f ? t.countdownDefault : void 0 : void 0
+                    }, h && t.title ? {
                         revealTitle: t.title
+                    } : {}, "CampaignSpawnEffectTile" === d || a2.has(null != (u = null == m ? void 0 : m.assetType) ? u : "") ? {
+                        isSpawnEffect: !0
                     } : {})
                 },
-                a7 = function(e) {
+                ot = function(e) {
                     var t, r = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : Date.now(),
-                        n = a3(e),
+                        n = a5(e),
                         i = null == n ? void 0 : n.drops;
                     if (!n || !i || 0 === i.length) return null;
-                    var a = null == (t = e.localizedLiterals) ? void 0 : t["Feature.Avatar.Heading.CampaignDailyDrops"];
+                    var a = null == (t = e.localizedLiterals) ? void 0 : t["Feature.Avatar.Heading.CampaignDailyDrops"],
+                        o = a8(e);
                     return eE(eI({
                         title: n.title,
                         subtitle: n.description
                     }, a ? {
                         dropsHeading: a
                     } : {}), {
-                        drops: a6(i).map(function(t, n) {
-                            return a8(e, t, n, r)
+                        drops: a9(i).map(function(t, n) {
+                            return oe(e, t, n, r, o)
                         })
                     })
                 },
-                a9 = function(e, t) {
+                or = function(e, t) {
                     return "https://".concat(t, ".").concat(e)
                 },
-                oe = function(e, t) {
+                on = function(e, t) {
                     return "https://apis.".concat(e, "/").concat(t)
                 },
-                ot = function(e) {
+                oi = function(e) {
                     var t = document.querySelector('meta[name="environment-meta"]');
                     if (null == t ? void 0 : t.dataset.domain) return {
                         production: "false" === t.dataset.isTestingSite,
@@ -8264,13 +8310,13 @@ function() {
                     }
                     throw Error("Unknown environment for ".concat(e))
                 },
-                or = function() {
-                    return ot(window.location.hostname).rootDomain
+                oa = function() {
+                    return oi(window.location.hostname).rootDomain
                 },
-                on = function(e) {
-                    return "".concat(oe(or(), "marketplace-widgets"), "/v1/campaign/").concat(e)
+                oo = function(e) {
+                    return "".concat(on(oa(), "marketplace-widgets"), "/v1/campaign/").concat(e)
                 },
-                oi = function(e, t) {
+                os = function(e, t) {
                     return ew(function() {
                         var r, n, i, a, o, s, u, l, c;
                         return eS(this, function(d) {
@@ -8278,7 +8324,7 @@ function() {
                                 case 0:
                                     if (n = new Map, 0 === t.length) return [2, n];
                                     return [4, a1.get({
-                                        url: "".concat(a9(or(), "thumbnails")).concat("Bundle" === e ? "/v1/bundles/thumbnails" : "/v1/assets"),
+                                        url: "".concat(or(oa(), "thumbnails")).concat("Bundle" === e ? "/v1/bundles/thumbnails" : "/v1/assets"),
                                         withCredentials: !0
                                     }, "Bundle" === e ? {
                                         bundleIds: t.join(","),
@@ -8308,7 +8354,7 @@ function() {
                         })
                     })()
                 },
-                oa = function() {
+                ou = function() {
                     return ew(function() {
                         var e, t, r, n, i, a, o, s;
                         return eS(this, function(u) {
@@ -8319,7 +8365,7 @@ function() {
                                             switch (e.label) {
                                                 case 0:
                                                     return [4, a1.get({
-                                                        url: on("eligibility"),
+                                                        url: oo("eligibility"),
                                                         withCredentials: !0,
                                                         headers: {
                                                             Accept: "application/json"
@@ -8333,7 +8379,7 @@ function() {
                                 case 1:
                                     if (!(t = u.sent()).isEligible) return [2, null];
                                     return [4, a1.post({
-                                        url: on("sdui"),
+                                        url: oo("sdui"),
                                         withCredentials: !0,
                                         headers: {
                                             Accept: "application/json"
@@ -8343,7 +8389,7 @@ function() {
                                         screenSize: "medium"
                                     })];
                                 case 2:
-                                    if (!(r = a7(u.sent().data))) return [2, null];
+                                    if (!(r = ot(u.sent().data))) return [2, null];
                                     n = "Subscribed" === t.eventStatus || "Claimed" === t.eventStatus, i = "Eligible" === t.eventStatus ? null == (e = t.localizedStrings) ? void 0 : e["Feature.RobloxSubscription.Action.TTClaim"] : void 0, a = eI(eE(eI({}, r), {
                                         hasPlus: n
                                     }), i ? {
@@ -8356,14 +8402,14 @@ function() {
                                         return eS(this, function(i) {
                                             switch (i.label) {
                                                 case 0:
-                                                    return [4, Promise.all([oi("Asset", (e = function(e) {
+                                                    return [4, Promise.all([os("Asset", (e = function(e) {
                                                         return eD(new Set(l.filter(function(t) {
                                                             return t.thumbnailId && "Bundle" === t.itemType == ("Bundle" === e)
                                                         }).map(function(e) {
                                                             var t;
                                                             return null != (t = e.thumbnailId) ? t : ""
                                                         })))
-                                                    })("Asset")), oi("Bundle", e("Bundle"))])];
+                                                    })("Asset")), os("Bundle", e("Bundle"))])];
                                                 case 1:
                                                     return r = (t = eC.apply(void 0, [i.sent(), 2]))[0], n = t[1], [2, l.map(function(e) {
                                                         return eE(eI({}, e), {
@@ -8383,13 +8429,13 @@ function() {
                         })
                     })()
                 },
-                oo = function(e) {
+                ol = function(e) {
                     if ((void 0 === e ? "undefined" : (0, es._)(e)) === "object" && null !== e) {
                         if ("status" in e && "number" == typeof e.status) return e.status;
                         if ("response" in e && "object" === (0, es._)(e.response) && null !== e.response && "status" in e.response && "number" == typeof e.response.status) return e.response.status
                     }
                 },
-                os = function(e) {
+                oc = function(e) {
                     var t, r = Date.now(),
                         n = null != (t = null == e ? void 0 : e.drops.map(function(e) {
                             return e.countdown
@@ -8399,33 +8445,33 @@ function() {
                         return (null == e ? void 0 : e.targetMs) != null
                     }) && 6e4
                 },
-                ou = ((p = {}).LIST_AVAILABLE_PRODUCTS_FAILED = "ListAvailableProductsFailed", p.LIST_AVAILABLE_PRODUCTS_EMPTY = "ListAvailableProductsEmpty", p.LIST_SUBSCRIPTIONS_FAILED = "ListSubscriptionsFailed", p.GET_USER_BENEFITS_FAILED = "GetUserBenefitsFailed", p.GUAC_APP_POLICY_FAILED = "GuacAppPolicyFailed", p.MEMBERSHIP_POLLING_TIMEOUT = "MembershipPollingTimeout", p.PURCHASE_VIEW_SHOWN = "PurchaseViewShown", p.PURCHASE_VIEW_OPEN_SHEET_CLICK = "PurchaseViewOpenSheetClick", p.BUNDLE_PICKER_SHEET_OPENED = "BundlePickerSheetOpened", p.BUNDLE_PICKER_TIER_SELECTED = "BundlePickerTierSelected", p.BUNDLE_PICKER_SUBSCRIBE_CLICK = "BundlePickerSubscribeClick", p.BUNDLE_PICKER_ROW_MISSING_ROBUX_ALLOWANCE = "BundlePickerRowMissingRobuxAllowance", p.BUNDLE_PICKER_ROW_MISSING_STRIKETHROUGH_PRICE = "BundlePickerRowMissingStrikethroughPrice", p.MISSING_FEATURE_CONFIG = "MissingFeatureConfig", p.UNSUPPORTED_PRODUCT_SKIPPED = "UnsupportedProductSkipped", p.REFERRAL_LANDING_DETECTED = "ReferralLandingDetected", p.REFERRAL_COPY_LINK_CLICK = "ReferralCopyLinkClick", p.SHARE_CARD_SHOWN = "ShareCardShown", p.SHARE_CARD_INVITE_CLICK = "ShareCardInviteClick", p.SUBSCRIBER_BENEFIT_CLICK = "SubscriberBenefitClick", p.UPGRADE_BANNER_SHOWN = "UpgradeBannerShown", p.UPGRADE_BANNER_CLICK = "UpgradeBannerClick", p.PLUS_DAYS_ELIGIBILITY_FAILED = "PlusDaysEligibilityFailed", p.PLUS_DAYS_EASTER_EGG_SHOWN = "PlusDaysEasterEggShown", p.PLUS_DAYS_EASTER_EGG_CLICK = "PlusDaysEasterEggClick", p.PLUS_DAYS_EASTER_EGG_CLAIM_FAILED = "PlusDaysEasterEggClaimFailed", p.PLUS_DAYS_RESTART_PROMPT_SHOWN = "PlusDaysRestartPromptShown", p.PLUS_DAYS_ITEM_ELIGIBILITY_FAILED = "PlusDaysItemEligibilityFailed", p.PLUS_DAYS_ITEM_LIST_FAILED = "PlusDaysItemListFailed", p.PLUS_DAYS_ITEM_SHOWN = "PlusDaysItemShown", p.PLUS_DAYS_ITEM_CLAIM_CLICK = "PlusDaysItemClaimClick", p.PLUS_DAYS_ITEM_CLAIM_REJECTED = "PlusDaysItemClaimRejected", p.PLUS_DAYS_ITEM_CLAIM_FAILED = "PlusDaysItemClaimFailed", p.PLUS_DAYS_ITEM_EQUIP_CLICK = "PlusDaysItemEquipClick", p.PLUS_DAYS_PAGE_SHOWN = "PlusDaysPageShown", p.PLUS_DAYS_PAGE_REDIRECTED = "PlusDaysPageRedirected", p),
-                ol = window.Roblox["core-scripts"].deepLink,
-                oc = "TurkeyTrot",
-                od = new Date(2026, 11, 7),
-                of = {
+                od = ((p = {}).LIST_AVAILABLE_PRODUCTS_FAILED = "ListAvailableProductsFailed", p.LIST_AVAILABLE_PRODUCTS_EMPTY = "ListAvailableProductsEmpty", p.LIST_SUBSCRIPTIONS_FAILED = "ListSubscriptionsFailed", p.GET_USER_BENEFITS_FAILED = "GetUserBenefitsFailed", p.GUAC_APP_POLICY_FAILED = "GuacAppPolicyFailed", p.MEMBERSHIP_POLLING_TIMEOUT = "MembershipPollingTimeout", p.PURCHASE_VIEW_SHOWN = "PurchaseViewShown", p.PURCHASE_VIEW_OPEN_SHEET_CLICK = "PurchaseViewOpenSheetClick", p.BUNDLE_PICKER_SHEET_OPENED = "BundlePickerSheetOpened", p.BUNDLE_PICKER_TIER_SELECTED = "BundlePickerTierSelected", p.BUNDLE_PICKER_SUBSCRIBE_CLICK = "BundlePickerSubscribeClick", p.BUNDLE_PICKER_ROW_MISSING_ROBUX_ALLOWANCE = "BundlePickerRowMissingRobuxAllowance", p.BUNDLE_PICKER_ROW_MISSING_STRIKETHROUGH_PRICE = "BundlePickerRowMissingStrikethroughPrice", p.MISSING_FEATURE_CONFIG = "MissingFeatureConfig", p.UNSUPPORTED_PRODUCT_SKIPPED = "UnsupportedProductSkipped", p.REFERRAL_LANDING_DETECTED = "ReferralLandingDetected", p.REFERRAL_COPY_LINK_CLICK = "ReferralCopyLinkClick", p.SHARE_CARD_SHOWN = "ShareCardShown", p.SHARE_CARD_INVITE_CLICK = "ShareCardInviteClick", p.SUBSCRIBER_BENEFIT_CLICK = "SubscriberBenefitClick", p.UPGRADE_BANNER_SHOWN = "UpgradeBannerShown", p.UPGRADE_BANNER_CLICK = "UpgradeBannerClick", p.PLUS_DAYS_ELIGIBILITY_FAILED = "PlusDaysEligibilityFailed", p.PLUS_DAYS_EASTER_EGG_SHOWN = "PlusDaysEasterEggShown", p.PLUS_DAYS_EASTER_EGG_CLICK = "PlusDaysEasterEggClick", p.PLUS_DAYS_EASTER_EGG_CLAIM_FAILED = "PlusDaysEasterEggClaimFailed", p.PLUS_DAYS_RESTART_PROMPT_SHOWN = "PlusDaysRestartPromptShown", p.PLUS_DAYS_ITEM_ELIGIBILITY_FAILED = "PlusDaysItemEligibilityFailed", p.PLUS_DAYS_ITEM_LIST_FAILED = "PlusDaysItemListFailed", p.PLUS_DAYS_ITEM_SHOWN = "PlusDaysItemShown", p.PLUS_DAYS_ITEM_CLAIM_CLICK = "PlusDaysItemClaimClick", p.PLUS_DAYS_ITEM_CLAIM_REJECTED = "PlusDaysItemClaimRejected", p.PLUS_DAYS_ITEM_CLAIM_FAILED = "PlusDaysItemClaimFailed", p.PLUS_DAYS_ITEM_EQUIP_CLICK = "PlusDaysItemEquipClick", p.PLUS_DAYS_PAGE_SHOWN = "PlusDaysPageShown", p.PLUS_DAYS_PAGE_REDIRECTED = "PlusDaysPageRedirected", p),
+                of = window.Roblox["core-scripts"].deepLink,
+                op = "TurkeyTrot",
+                oh = new Date(2026, 11, 7),
+                om = {
                     roblox: "149910181963235540",
                     sitetest1: "3401490850583284716"
                 },
-                op = "roblox://navigation/campaign?refresh=true",
-                oh = function(e) {
+                ov = "roblox://navigation/campaign?refresh=true",
+                og = function(e) {
                     try {
-                        return of [ot(e).domainName]
+                        return om[oi(e).domainName]
                     } catch (e) {
                         return
                     }
                 },
-                om = function() {
-                    return (0, ol.navigateToDeepLink)(op)
+                oy = function() {
+                    return (0, of.navigateToDeepLink)(ov)
                 };
 
-            function ov() {
+            function ob() {
                 return null != k || (k = "".concat(ei().apiGatewayUrl.replace(/\/$/, ""), "/experience-signals-ingest/public")), k
             }
-            var og = function() {};
+            var ow = function() {};
 
-            function oy(e, t) {
-                fetch("".concat(ov()).concat(e), {
+            function ox(e, t) {
+                fetch("".concat(ob()).concat(e), {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/x-protobuf"
@@ -8433,10 +8479,10 @@ function() {
                     body: t,
                     credentials: "include",
                     keepalive: !0
-                }).catch(og)
+                }).catch(ow)
             }
 
-            function ob(e, t) {
+            function oI(e, t) {
                 ew(function() {
                     var e, r, n, i, a, o, s, u, l, c, d, f, p;
                     return eS(this, function(h) {
@@ -8446,7 +8492,7 @@ function() {
                                     body: t.buffer,
                                     compressed: !1
                                 }];
-                                return (r = (e = new CompressionStream("gzip")).writable.getWriter()).write(t).catch(og), r.close().catch(og), n = [], [4, (i = e.readable.getReader()).read()];
+                                return (r = (e = new CompressionStream("gzip")).writable.getWriter()).write(t).catch(ow), r.close().catch(ow), n = [], [4, (i = e.readable.getReader()).read()];
                             case 1:
                                 a = h.sent(), h.label = 2;
                             case 2:
@@ -8481,48 +8527,48 @@ function() {
                         i = {
                             "Content-Type": "application/x-protobuf"
                         };
-                    return n && (i["Content-Encoding"] = "gzip"), fetch("".concat(ov()).concat(e), {
+                    return n && (i["Content-Encoding"] = "gzip"), fetch("".concat(ob()).concat(e), {
                         method: "POST",
                         headers: i,
                         body: r,
                         credentials: "include",
                         keepalive: !0
                     })
-                }).catch(og)
+                }).catch(ow)
             }
-            var ow = function(e, t) {
+            var oE = function(e, t) {
                     return e << 3 | t
                 },
-                ox = ow(1, 2),
-                oI = ow(2, 2),
-                oE = ow(5, 2),
-                oS = ow(6, 2),
-                oT = ow(8, 2),
-                oP = ow(1, 2),
-                oM = ow(2, 1),
-                oN = ow(3, 0),
-                oC = ow(5, 2),
-                oA = ow(1, 2),
-                oD = ow(2, 1),
-                oL = ow(3, 0),
-                oR = ow(4, 2),
-                o_ = ow(5, 2),
-                oO = ow(6, 0),
-                oj = ow(8, 2),
-                oU = ow(4, 0),
-                ok = ow(6, 2),
-                oB = ow(7, 2),
-                oz = ow(1, 0),
-                oF = ow(2, 2),
-                oG = ow(1, 2),
-                oH = ow(2, 2),
-                oW = ow(1, 2),
-                oq = ow(1, 2),
-                oY = ow(2, 2),
-                oV = ow(1, 2),
-                oQ = "eventstream.enginetelemetry.EngineTelemetryBatchEvent",
-                oX = new TextEncoder,
-                oK = function() {
+                oS = oE(1, 2),
+                oT = oE(2, 2),
+                oP = oE(5, 2),
+                oM = oE(6, 2),
+                oN = oE(8, 2),
+                oC = oE(1, 2),
+                oA = oE(2, 1),
+                oD = oE(3, 0),
+                oL = oE(5, 2),
+                oR = oE(1, 2),
+                o_ = oE(2, 1),
+                oO = oE(3, 0),
+                oj = oE(4, 2),
+                oU = oE(5, 2),
+                ok = oE(6, 0),
+                oB = oE(8, 2),
+                oz = oE(4, 0),
+                oF = oE(6, 2),
+                oG = oE(7, 2),
+                oH = oE(1, 0),
+                oW = oE(2, 2),
+                oq = oE(1, 2),
+                oY = oE(2, 2),
+                oV = oE(1, 2),
+                oQ = oE(1, 2),
+                oX = oE(2, 2),
+                oK = oE(1, 2),
+                oZ = "eventstream.enginetelemetry.EngineTelemetryBatchEvent",
+                oJ = new TextEncoder,
+                o$ = function() {
                     function e() {
                         ec(this, e), ex(this, "buf", [])
                     }
@@ -8536,7 +8582,7 @@ function() {
                     }, {
                         key: "writeString",
                         value: function(e) {
-                            var t = oX.encode(e);
+                            var t = oJ.encode(e);
                             this.writeVarint(t.length);
                             var r = !0,
                                 n = !1,
@@ -8593,13 +8639,13 @@ function() {
                     }]), e
                 }();
 
-            function oZ(e, t, r) {
-                var n = new oK;
-                return n.writeVarint(ow(1, 2)), n.writeString(e), n.writeVarint(t), r(n), n.toBytes()
+            function o0(e, t, r) {
+                var n = new o$;
+                return n.writeVarint(oE(1, 2)), n.writeString(e), n.writeVarint(t), r(n), n.toBytes()
             }
 
-            function oJ(e) {
-                var t = new oK,
+            function o1(e) {
+                var t = new o$,
                     r = !0,
                     n = !1,
                     i = void 0;
@@ -8609,42 +8655,42 @@ function() {
                             r = e[0],
                             n = e[1];
                         if ("string" == typeof n) {
-                            var i = oZ(r, ow(2, 2), function(e) {
+                            var i = o0(r, oE(2, 2), function(e) {
                                 e.writeString(n)
                             });
-                            t.writeVarint(oE), t.writeBytes(i)
+                            t.writeVarint(oP), t.writeBytes(i)
                         } else if ("boolean" == typeof n) {
-                            var o = oZ(r, ow(2, 0), function(e) {
+                            var o = o0(r, oE(2, 0), function(e) {
                                 e.writeVarint(+!!n)
                             });
-                            t.writeVarint(oS), t.writeBytes(o)
+                            t.writeVarint(oM), t.writeBytes(o)
                         } else if ((void 0 === n ? "undefined" : (0, es._)(n)) === "bigint") {
-                            var s = oZ(r, ow(2, 0), function(e) {
+                            var s = o0(r, oE(2, 0), function(e) {
                                 e.writeVarint(n)
                             });
-                            t.writeVarint(oI), t.writeBytes(s)
+                            t.writeVarint(oT), t.writeBytes(s)
                         } else if ("number" == typeof n)
                             if (Number.isFinite(n))
                                 if (Number.isInteger(n) && n >= -0x80000000 && n <= 0x7fffffff) {
-                                    var u = oZ(r, ow(2, 0), function(e) {
+                                    var u = o0(r, oE(2, 0), function(e) {
                                         e.writeVarint(n)
                                     });
-                                    t.writeVarint(ox), t.writeBytes(u)
+                                    t.writeVarint(oS), t.writeBytes(u)
                                 } else if (Number.isInteger(n)) {
-                            var l = oZ(r, ow(2, 0), function(e) {
+                            var l = o0(r, oE(2, 0), function(e) {
                                 e.writeVarint(BigInt(n))
                             });
-                            t.writeVarint(oI), t.writeBytes(l)
+                            t.writeVarint(oT), t.writeBytes(l)
                         } else {
-                            var c = oZ(r, ow(2, 1), function(e) {
+                            var c = o0(r, oE(2, 1), function(e) {
                                 e.writeDouble(n)
                             });
-                            t.writeVarint(oT), t.writeBytes(c)
+                            t.writeVarint(oN), t.writeBytes(c)
                         } else {
-                            var d = oZ(r, ow(2, 2), function(e) {
+                            var d = o0(r, oE(2, 2), function(e) {
                                 e.writeString(String(n))
                             });
-                            t.writeVarint(oE), t.writeBytes(d)
+                            t.writeVarint(oP), t.writeBytes(d)
                         }
                     }()
                 } catch (e) {
@@ -8659,19 +8705,19 @@ function() {
                 return t.toBytes()
             }
 
-            function o$(e) {
-                var t = new oK;
-                if (t.writeVarint(oP), t.writeString(e.name), t.writeVarint(oM), t.writeDouble(e.value), t.writeVarint(oN), t.writeVarint(e.timestampMs), e.attributes && Object.keys(e.attributes).length > 0) {
-                    var r = oJ(e.attributes);
-                    t.writeVarint(oC), t.writeBytes(r)
+            function o2(e) {
+                var t = new o$;
+                if (t.writeVarint(oC), t.writeString(e.name), t.writeVarint(oA), t.writeDouble(e.value), t.writeVarint(oD), t.writeVarint(e.timestampMs), e.attributes && Object.keys(e.attributes).length > 0) {
+                    var r = o1(e.attributes);
+                    t.writeVarint(oL), t.writeBytes(r)
                 }
                 return t.toBytes()
             }
 
-            function o0(e) {
-                var t = new oK;
-                if (t.writeVarint(oA), t.writeString(e.name), t.writeVarint(oD), t.writeDouble(e.sum), t.writeVarint(oL), t.writeVarint(e.count), e.countsInBuckets.length > 0) {
-                    var r = new oK,
+            function o4(e) {
+                var t = new o$;
+                if (t.writeVarint(oR), t.writeString(e.name), t.writeVarint(o_), t.writeDouble(e.sum), t.writeVarint(oO), t.writeVarint(e.count), e.countsInBuckets.length > 0) {
+                    var r = new o$,
                         n = !0,
                         i = !1,
                         a = void 0;
@@ -8690,10 +8736,10 @@ function() {
                         }
                     }
                     var l = r.toBytes();
-                    t.writeVarint(oR), t.writeBytes(l)
+                    t.writeVarint(oj), t.writeBytes(l)
                 }
                 if (e.bucketIndices.length > 0) {
-                    var c = new oK,
+                    var c = new o$,
                         d = !0,
                         f = !1,
                         p = void 0;
@@ -8712,25 +8758,25 @@ function() {
                         }
                     }
                     var g = c.toBytes();
-                    t.writeVarint(o_), t.writeBytes(g)
+                    t.writeVarint(oU), t.writeBytes(g)
                 }
-                if (t.writeVarint(oO), t.writeVarint(e.timestampMs), e.attributes && Object.keys(e.attributes).length > 0) {
-                    var y = oJ(e.attributes);
-                    t.writeVarint(oj), t.writeBytes(y)
+                if (t.writeVarint(ok), t.writeVarint(e.timestampMs), e.attributes && Object.keys(e.attributes).length > 0) {
+                    var y = o1(e.attributes);
+                    t.writeVarint(oB), t.writeBytes(y)
                 }
                 return t.toBytes()
             }
 
-            function o1(e, t, r) {
-                var n = new oK;
-                n.writeVarint(oU), n.writeVarint(r);
+            function o3(e, t, r) {
+                var n = new o$;
+                n.writeVarint(oz), n.writeVarint(r);
                 var i = !0,
                     a = !1,
                     o = void 0;
                 try {
                     for (var s, u = e[Symbol.iterator](); !(i = (s = u.next()).done); i = !0) {
                         var l = s.value;
-                        n.writeVarint(ok), n.writeBytes(l)
+                        n.writeVarint(oF), n.writeBytes(l)
                     }
                 } catch (e) {
                     a = !0, o = e
@@ -8747,7 +8793,7 @@ function() {
                 try {
                     for (var p, h = t[Symbol.iterator](); !(c = (p = h.next()).done); c = !0) {
                         var m = p.value;
-                        n.writeVarint(oB), n.writeBytes(m)
+                        n.writeVarint(oG), n.writeBytes(m)
                     }
                 } catch (e) {
                     d = !0, f = e
@@ -8761,16 +8807,16 @@ function() {
                 return n.toBytes()
             }
 
-            function o2(e, t, r, n, i) {
-                var a = new oK;
-                a.writeVarint(oz), a.writeVarint(n), a.writeVarint(oF), a.writeString(i), a.writeVarint(oU), a.writeVarint(r);
+            function o5(e, t, r, n, i) {
+                var a = new o$;
+                a.writeVarint(oH), a.writeVarint(n), a.writeVarint(oW), a.writeString(i), a.writeVarint(oz), a.writeVarint(r);
                 var o = !0,
                     s = !1,
                     u = void 0;
                 try {
                     for (var l, c = e[Symbol.iterator](); !(o = (l = c.next()).done); o = !0) {
                         var d = l.value;
-                        a.writeVarint(ok), a.writeBytes(d)
+                        a.writeVarint(oF), a.writeBytes(d)
                     }
                 } catch (e) {
                     s = !0, u = e
@@ -8787,7 +8833,7 @@ function() {
                 try {
                     for (var m, v = t[Symbol.iterator](); !(f = (m = v.next()).done); f = !0) {
                         var g = m.value;
-                        a.writeVarint(oB), a.writeBytes(g)
+                        a.writeVarint(oG), a.writeBytes(g)
                     }
                 } catch (e) {
                     p = !0, h = e
@@ -8801,24 +8847,24 @@ function() {
                 return a.toBytes()
             }
 
-            function o4(e) {
-                var t = new oK;
-                t.writeVarint(oG), t.writeString(oQ), t.writeVarint(oH), t.writeBytes(e);
+            function o6(e) {
+                var t = new o$;
+                t.writeVarint(oq), t.writeString(oZ), t.writeVarint(oY), t.writeBytes(e);
                 var r = t.toBytes(),
-                    n = new oK;
-                return n.writeVarint(oW), n.writeBytes(r), n.toBytes()
+                    n = new o$;
+                return n.writeVarint(oV), n.writeBytes(r), n.toBytes()
             }
 
-            function o3(e) {
-                var t = new oK;
-                t.writeVarint(oq), t.writeString(oQ);
+            function o8(e) {
+                var t = new o$;
+                t.writeVarint(oQ), t.writeString(oZ);
                 var r = !0,
                     n = !1,
                     i = void 0;
                 try {
                     for (var a, o = e[Symbol.iterator](); !(r = (a = o.next()).done); r = !0) {
                         var s = a.value;
-                        t.writeVarint(oY), t.writeBytes(s)
+                        t.writeVarint(oX), t.writeBytes(s)
                     }
                 } catch (e) {
                     n = !0, i = e
@@ -8830,23 +8876,23 @@ function() {
                     }
                 }
                 var u = t.toBytes(),
-                    l = new oK;
-                return l.writeVarint(oV), l.writeBytes(u), l.toBytes()
+                    l = new o$;
+                return l.writeVarint(oK), l.writeBytes(u), l.toBytes()
             }
-            var o5 = /^[a-zA-Z_][a-zA-Z0-9_]*$/;
+            var o7 = /^[a-zA-Z_][a-zA-Z0-9_]*$/;
 
-            function o6(e) {
-                return o5.test(e)
+            function o9(e) {
+                return o7.test(e)
             }
 
-            function o8() {
+            function se() {
                 return "function" == typeof BigInt
             }
-            var o7 = [],
-                o9 = !1,
-                se = !1;
+            var st = [],
+                sr = !1,
+                sn = !1;
 
-            function st(e, t, r) {
+            function si(e, t, r) {
                 try {
                     ! function(e, t) {
                         var r = e.map(function(e) {
@@ -8858,24 +8904,24 @@ function() {
                                 }
                             }),
                             n = BigInt(Date.now());
-                        !0 === t || se || "u" > typeof document && "hidden" === document.visibilityState ? oy("/v1/events/single", o4(o1(r.map(o$), [], n)).buffer) : ob("/v1/events/single", o4(o1(r.map(o$), [], n)))
+                        !0 === t || sn || "u" > typeof document && "hidden" === document.visibilityState ? ox("/v1/events/single", o6(o3(r.map(o2), [], n)).buffer) : oI("/v1/events/single", o6(o3(r.map(o2), [], n)))
                     }(e, r)
                 } catch (e) {
                     t(e)
                 }
             }
 
-            function sr() {
+            function sa() {
                 var e = !0,
                     t = !1,
                     r = void 0;
                 try {
-                    for (var n, i = o7[Symbol.iterator](); !(e = (n = i.next()).done); e = !0) {
+                    for (var n, i = st[Symbol.iterator](); !(e = (n = i.next()).done); e = !0) {
                         var a = n.value,
                             o = a.items,
                             s = a.onFlushError,
                             u = o.splice(0);
-                        0 !== u.length && st(u, s, !0)
+                        0 !== u.length && si(u, s, !0)
                     }
                 } catch (e) {
                     t = !0, r = e
@@ -8888,7 +8934,7 @@ function() {
                 }
             }
 
-            function sn(e, t) {
+            function so(e, t) {
                 var r, n, i, a = Math.max(1, null != (r = null == t ? void 0 : t.batchSize) ? r : 10),
                     o = null != (n = null == t ? void 0 : t.batchIntervalMs) ? n : 250;
 
@@ -8899,11 +8945,11 @@ function() {
                         console.error(e, r, t)
                     } else console.error(e, r)
                 }
-                if (!o6(e)) return s('@rbx/web-telemetry: invalid featureName "'.concat(e, '"'), {
+                if (!o9(e)) return s('@rbx/web-telemetry: invalid featureName "'.concat(e, '"'), {
                         name: e
                     }),
                     function() {};
-                if (!o8()) return function() {};
+                if (!se()) return function() {};
 
                 function u(t) {
                     s("@rbx/web-telemetry: failed to send counters: ".concat(String(t)), {
@@ -8911,18 +8957,18 @@ function() {
                     })
                 }
                 var l = [];
-                return o7.push({
+                return st.push({
                         items: l,
                         onFlushError: u
-                    }), o9 || ("u" > typeof document && document.addEventListener("visibilitychange", function() {
-                        "hidden" === document.visibilityState && sr()
+                    }), sr || ("u" > typeof document && document.addEventListener("visibilitychange", function() {
+                        "hidden" === document.visibilityState && sa()
                     }), "u" > typeof window && window.addEventListener("beforeunload", function() {
-                        se = !0, sr()
-                    }), o9 = !0),
+                        sn = !0, sa()
+                    }), sr = !0),
                     function(t, r, n) {
                         var c = "".concat(e, "_").concat(t);
                         if (! function(e, t) {
-                                if (!o6(e)) return !1;
+                                if (!o9(e)) return !1;
                                 if (t) {
                                     var r = !0,
                                         n = !1,
@@ -8930,7 +8976,7 @@ function() {
                                     try {
                                         for (var a, o = Object.keys(t)[Symbol.iterator](); !(r = (a = o.next()).done); r = !0) {
                                             var s = a.value;
-                                            if (!o6(s)) return !1
+                                            if (!o9(s)) return !1
                                         }
                                     } catch (e) {
                                         n = !0, i = e
@@ -8958,35 +9004,25 @@ function() {
                             attributes: f,
                             value: d,
                             timestampMs: BigInt(Date.now())
-                        }), l.length >= a ? (void 0 !== i && (clearTimeout(i), i = void 0), st(l.splice(0, a), u)) : void 0 === i && (i = setTimeout(function() {
-                            for (i = void 0; l.length > 0;) st(l.splice(0, a), u)
+                        }), l.length >= a ? (void 0 !== i && (clearTimeout(i), i = void 0), si(l.splice(0, a), u)) : void 0 === i && (i = setTimeout(function() {
+                            for (i = void 0; l.length > 0;) si(l.splice(0, a), u)
                         }, o))
                     }
             }
-            var si = sn("RobloxSubscription"),
-                sa = function(e) {
+            var ss = so("RobloxSubscription"),
+                su = function(e) {
                     if (!e.isComingSoon && /^\d+$/.test(e.id)) {
                         var t = (0, ax.formatSeoName)(e.name),
                             r = "Bundle" === e.itemType ? "bundles" : "catalog";
                         return (0, ih.getAbsoluteUrl)("/".concat(r, "/").concat(e.id).concat(t ? "/".concat(t) : ""))
                     }
                 },
-                so = function(e) {
-                    e.preventDefault(), om().catch(function() {})
+                sl = function(e) {
+                    e.preventDefault(), oy().catch(function() {})
                 },
-                ss = function(e) {
+                sc = function(e) {
                     var t;
                     return (null == (t = e.closest("[dir]")) ? void 0 : t.getAttribute("dir")) === "rtl"
-                },
-                su = "max(".concat(120, "px, calc((100% - ").concat(80, "px) / ").concat(6, "))"),
-                sl = "calc(max(".concat(120, "px, (100cqw - ").concat(80, "px) / ").concat(6, ") / 2)"),
-                sc = function(e) {
-                    var t, r, n = null != (t = null == (r = e.firstElementChild) ? void 0 : r.getBoundingClientRect().width) ? t : 0,
-                        i = n > 0 ? n : 120;
-                    return {
-                        stride: i + 16,
-                        visible: aV(e.clientWidth, i)
-                    }
                 },
                 sd = function(e) {
                     var t = e.drop,
@@ -9013,29 +9049,31 @@ function() {
                 },
                 sf = function(e) {
                     var t, r, n, i = e.drop,
-                        a = e.nowMs,
-                        o = (0, J.useTranslation)().translate,
-                        s = i.isComingSoon ? null != (t = i.revealTitle) ? t : o("Label.PlusDaysComingSoon", void 0, "Coming soon") : i.name,
-                        u = aJ(i.countdown, a),
-                        l = null != (r = i.endsInLabel) ? r : i.isComingSoon ? void 0 : u,
-                        c = null != (n = i.detail) ? n : i.isComingSoon ? u : void 0,
-                        d = sa(i);
+                        a = e.isCompact,
+                        o = e.nowMs,
+                        s = e.tileWidth,
+                        u = (0, J.useTranslation)().translate,
+                        l = i.isComingSoon ? null != (t = i.revealTitle) ? t : u("Label.PlusDaysComingSoon", void 0, "Coming soon") : i.name,
+                        c = aJ(i.countdown, o),
+                        d = null != (r = i.endsInLabel) ? r : i.isComingSoon || i.isSpawnEffect ? void 0 : c,
+                        f = null != (n = i.detail) ? n : i.isComingSoon ? c : void 0,
+                        p = su(i);
                     return (0, X.jsx)("a", {
-                        "aria-label": s,
+                        "aria-label": l,
                         className: "content-default flex shrink-0 flex-col [scroll-snap-align:start] [text-decoration:none] hover:[text-decoration:none] [&>*]:grow [&_div:has(>.foundation-web-badge)]:[min-width:0]",
-                        href: null != d ? d : op,
+                        href: null != p ? p : ov,
                         style: {
-                            width: su
+                            width: s
                         },
-                        onClick: d ? void 0 : so,
+                        onClick: p ? void 0 : sl,
                         children: (0, X.jsx)(aI, {
                             isContained: !1,
-                            label: l ? (0, X.jsx)(a_, {
+                            label: d ? (0, X.jsx)(a_, {
                                 className: "max-width-[calc(100%+8px)]",
-                                label: l,
+                                label: d,
                                 shape: "Pill",
-                                size: "Small",
-                                title: l,
+                                size: a ? "XSmall" : "Small",
+                                title: d,
                                 variant: "Contrast"
                             }) : void 0,
                             media: (0, X.jsx)(aj, {
@@ -9045,10 +9083,10 @@ function() {
                                 src: i.imageUrl
                             }),
                             metadata: (0, X.jsx)(sd, {
-                                detail: c,
+                                detail: f,
                                 drop: i
                             }),
-                            title: s
+                            title: l
                         })
                     })
                 },
@@ -9059,16 +9097,26 @@ function() {
                         i = (0, J.useTranslation)().translate,
                         a = (0, tp.useRef)(null),
                         o = (0, tp.useRef)(!1),
-                        s = eC((0, tp.useState)(!1), 2),
-                        u = s[0],
-                        l = s[1],
-                        c = eC((0, tp.useState)({
+                        s = (0, tp.useRef)(0),
+                        u = (0, tp.useRef)(null),
+                        l = eC((0, tp.useState)(0), 2),
+                        c = l[0],
+                        d = l[1],
+                        f = eC((0, tp.useState)(!1), 2),
+                        p = f[0],
+                        h = f[1],
+                        m = eC((0, tp.useState)({
                             back: !1,
                             forward: !1
                         }), 2),
-                        d = c[0],
-                        f = c[1],
-                        p = (0, tp.useCallback)(function() {
+                        v = m[0],
+                        g = m[1],
+                        y = aV(c, t.length),
+                        b = y.columns,
+                        w = y.isCompact,
+                        x = y.tileWidth,
+                        I = x + 12,
+                        E = (0, tp.useCallback)(function() {
                             var e = a.current;
                             if (e) {
                                 var t = Math.abs(e.scrollLeft),
@@ -9076,7 +9124,7 @@ function() {
                                         back: t > 0,
                                         forward: t + e.clientWidth < e.scrollWidth - 1
                                     };
-                                l(ss(e)), f(function(e) {
+                                h(sc(e)), g(function(e) {
                                     return e.back === r.back && e.forward === r.forward ? e : r
                                 })
                             }
@@ -9084,40 +9132,37 @@ function() {
                     (0, tp.useLayoutEffect)(function() {
                         var e = a.current;
                         if (e) {
-                            o.current = !1;
-                            var r = function() {
-                                if (!(e.clientWidth <= 0)) {
-                                    var r = sc(e),
-                                        n = r.stride,
-                                        i = r.visible,
-                                        a = o.current ? Math.min(Math.max(0, t.length - i), aK(e.scrollLeft, n)) : aQ(t, i);
-                                    e.scrollLeft = aZ(a, n, ss(e)), p()
-                                }
+                            var t = function() {
+                                d(e.clientWidth)
                             };
-                            r();
-                            var n = globalThis.ResizeObserver;
-                            if ("function" == typeof n) {
-                                var i = new n(r);
-                                return i.observe(e),
+                            t();
+                            var r = globalThis.ResizeObserver;
+                            if ("function" == typeof r) {
+                                var n = new r(t);
+                                return n.observe(e),
                                     function() {
-                                        i.disconnect()
+                                        n.disconnect()
                                     }
                             }
                         }
-                    }, [t, p]);
-                    var h = function() {
+                    }, []), (0, tp.useLayoutEffect)(function() {
+                        var e = a.current;
+                        if (e && !(c <= 0)) {
+                            u.current !== t && (u.current = t, o.current = !1);
+                            var r = o.current ? Math.min(Math.max(0, t.length - b), s.current) : aQ(t, b);
+                            s.current = r, e.scrollLeft = aZ(r, I, sc(e)), E()
+                        }
+                    }, [b, t, c, I, E]);
+                    var S = function() {
                             o.current = !0
                         },
-                        m = function(e) {
+                        T = function(e) {
                             var r = a.current;
-                            if (r && !(r.clientWidth <= 0)) {
+                            if (r && !(c <= 0)) {
                                 o.current = !0;
-                                var n = sc(r),
-                                    i = n.stride,
-                                    s = n.visible,
-                                    u = aX(aK(r.scrollLeft, i), e, t.length, s);
-                                r.scrollTo({
-                                    left: aZ(u, i, ss(r)),
+                                var n = aX(aK(r.scrollLeft, I), e, t.length, b);
+                                s.current = n, r.scrollTo({
+                                    left: aZ(n, I, sc(r)),
                                     behavior: "smooth"
                                 })
                             }
@@ -9128,48 +9173,53 @@ function() {
                             className: "text-heading-small content-emphasis margin-none text-align-x-start",
                             children: null != r ? r : i("Heading.PlusDaysDailyDrops", void 0, "Daily drops")
                         }), (0, X.jsxs)("div", {
-                            className: "relative [container-type:inline-size]",
+                            className: "relative",
                             children: [(0, X.jsx)("div", {
                                 ref: a,
-                                className: "gap-large flex flex-row [overflow-x:auto] [scroll-snap-type:x_mandatory] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-                                onPointerDown: h,
-                                onScroll: p,
-                                onTouchStart: h,
-                                onWheel: h,
+                                className: "gap-medium scroll-x flex flex-row [scroll-snap-type:x_mandatory] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+                                onPointerDown: S,
+                                onScroll: function() {
+                                    var e = a.current;
+                                    e && o.current && (s.current = aK(e.scrollLeft, I)), E()
+                                },
+                                onTouchStart: S,
+                                onWheel: S,
                                 children: t.map(function(e) {
                                     return (0, X.jsx)(sf, {
                                         drop: e,
-                                        nowMs: n
+                                        isCompact: w,
+                                        nowMs: n,
+                                        tileWidth: x
                                     }, e.id)
                                 })
-                            }), d.back ? (0, X.jsx)("div", {
-                                className: u ? "absolute [right:0] [transform:translate(50%,-50%)] [z-index:5]" : "absolute [left:0] [transform:translate(-50%,-50%)] [z-index:5]",
+                            }), v.back ? (0, X.jsx)("div", {
+                                className: p ? "absolute [right:0] [transform:translate(50%,-50%)] [z-index:5]" : "absolute [left:0] [transform:translate(-50%,-50%)] [z-index:5]",
                                 style: {
-                                    top: sl
+                                    top: x / 2
                                 },
                                 children: (0, X.jsx)(aq, {
                                     ariaLabel: i("Action.Previous"),
-                                    icon: u ? "icon-regular-chevron-large-right" : "icon-regular-chevron-large-left",
+                                    icon: p ? "icon-regular-chevron-large-right" : "icon-regular-chevron-large-left",
                                     isCircular: !0,
                                     size: "Small",
                                     variant: "OverMedia",
                                     onClick: function() {
-                                        m(-1)
+                                        T(-1)
                                     }
                                 })
-                            }) : null, d.forward ? (0, X.jsx)("div", {
-                                className: u ? "absolute [left:0] [transform:translate(-50%,-50%)] [z-index:5]" : "absolute [right:0] [transform:translate(50%,-50%)] [z-index:5]",
+                            }) : null, v.forward ? (0, X.jsx)("div", {
+                                className: p ? "absolute [left:0] [transform:translate(-50%,-50%)] [z-index:5]" : "absolute [right:0] [transform:translate(50%,-50%)] [z-index:5]",
                                 style: {
-                                    top: sl
+                                    top: x / 2
                                 },
                                 children: (0, X.jsx)(aq, {
                                     ariaLabel: i("Action.Next"),
-                                    icon: u ? "icon-regular-chevron-large-left" : "icon-regular-chevron-large-right",
+                                    icon: p ? "icon-regular-chevron-large-left" : "icon-regular-chevron-large-right",
                                     isCircular: !0,
                                     size: "Small",
                                     variant: "OverMedia",
                                     onClick: function() {
-                                        m(1)
+                                        T(1)
                                     }
                                 })
                             }) : null]
@@ -9181,12 +9231,12 @@ function() {
                         n = (0, J.useTranslation)().translate,
                         i = (0, rj.useQuery)({
                             queryKey: ["plus-days-campaign"],
-                            queryFn: oa,
+                            queryFn: ou,
                             retry: function(e, t) {
-                                return e < 2 && 404 !== oo(t)
+                                return e < 2 && 404 !== ol(t)
                             },
                             retryDelay: 500,
-                            refetchInterval: os,
+                            refetchInterval: oc,
                             refetchIntervalInBackground: !0
                         }),
                         a = a0(3e4),
@@ -9194,9 +9244,9 @@ function() {
                         s = (0, tp.useRef)(!1),
                         u = (0, tp.useRef)(!1);
                     if ((0, tp.useEffect)(function() {
-                            o && !s.current && (s.current = !0, si(ou.PLUS_DAYS_PAGE_SHOWN))
+                            o && !s.current && (s.current = !0, ss(od.PLUS_DAYS_PAGE_SHOWN))
                         }, [o]), (0, tp.useEffect)(function() {
-                            i.isFetching || o || u.current || (u.current = !0, si(ou.PLUS_DAYS_PAGE_REDIRECTED), window.location.href = (0, ih.getAbsoluteUrl)("/plus"))
+                            i.isFetching || o || u.current || (u.current = !0, ss(od.PLUS_DAYS_PAGE_REDIRECTED), window.location.href = (0, ih.getAbsoluteUrl)("/plus"))
                         }, [i.isFetching, o]), i.isLoading) return (0, X.jsx)(aw, {});
                     if (!o) return null;
                     var l = o.drops,
@@ -9227,7 +9277,7 @@ function() {
                         }), (0, X.jsx)("div", {
                             className: "padding-x-xlarge padding-bottom-xlarge padding-top-[300px] relative",
                             children: (0, X.jsxs)("div", {
-                                className: "margin-x-auto max-width-[850px] flex flex-col gap-[48px]",
+                                className: "margin-x-auto max-width-[970px] flex flex-col gap-[48px]",
                                 children: [(0, X.jsxs)("div", {
                                     className: "gap-xxlarge medium:flex-row medium:items-center medium:justify-between medium:[flex-wrap:wrap] flex flex-col items-start",
                                     children: [(0, X.jsxs)("div", {
@@ -9242,10 +9292,10 @@ function() {
                                     }), d || !r ? (0, X.jsx)(iZ, {
                                         as: "a",
                                         className: "min-width-[88px] max-width-full shrink-0",
-                                        href: op,
+                                        href: ov,
                                         size: "Large",
                                         variant: "Emphasis",
-                                        onClick: so,
+                                        onClick: sl,
                                         children: !d && h ? h : m
                                     }) : null]
                                 }), (0, X.jsx)(sp, {
@@ -11950,7 +12000,7 @@ function() {
                 cl = "plus_referral_share_card_shown",
                 cc = "plus_referral_share_card_invite_click",
                 cd = "plusReferral",
-                cf = sn("SubscriptionsCommon"),
+                cf = so("SubscriptionsCommon"),
                 cp = function(e) {
                     (0, cr.sendEventWithTarget)(e.type, e.context, e.params)
                 },
@@ -13890,7 +13940,7 @@ function() {
                         }
                     }
                 }({
-                    publish: sn(fj)
+                    publish: so(fj)
                 });
             fU.trackCounter;
             var fk = fU.trackError;
@@ -14624,10 +14674,10 @@ function() {
                         })]
                     })
                 },
-                f8 = ot(window.location.hostname),
+                f8 = oi(window.location.hostname),
                 f7 = new nY({
                     robloxSiteDomain: f8.rootDomain,
-                    basePath: oe(f8.rootDomain, "subscriptions"),
+                    basePath: on(f8.rootDomain, "subscriptions"),
                     credentials: "include"
                 }),
                 f9 = new ip(f7),
@@ -14835,7 +14885,7 @@ function() {
                         }
                     }, []);
                     var v = (0, tp.useCallback)(function() {
-                            c && (cm(), si(ou.REFERRAL_COPY_LINK_CLICK), navigator.clipboard.writeText(c).then(function() {
+                            c && (cm(), ss(od.REFERRAL_COPY_LINK_CLICK), navigator.clipboard.writeText(c).then(function() {
                                 p(!0), window.clearTimeout(h.current), h.current = window.setTimeout(function() {
                                     p(!1)
                                 }, 2e3)
@@ -15491,7 +15541,7 @@ function() {
                         }
                     }
                 },
-                pk = sn(pU.featureName),
+                pk = so(pU.featureName),
                 pB = pO(pU, {
                     publish: pk,
                     captureException: pj,
@@ -16509,7 +16559,7 @@ function() {
                         }
                     }
                 },
-                hw = sn(hb.featureName),
+                hw = so(hb.featureName),
                 hx = pO(hb, {
                     publish: hw,
                     captureException: pj
@@ -17316,7 +17366,7 @@ function() {
                         }
                     }
                 },
-                h9 = sn(h7.featureName),
+                h9 = so(h7.featureName),
                 me = function(e, t) {
                     var r, n, i = null != (r = t.flushIntervalMs) ? r : 5e3;
 
@@ -17327,11 +17377,11 @@ function() {
                             console.error(e, r, t)
                         } else console.error(e, r)
                     }
-                    if (!o6(e)) return a('@rbx/web-telemetry: invalid featureName "'.concat(e, '"'), {
+                    if (!o9(e)) return a('@rbx/web-telemetry: invalid featureName "'.concat(e, '"'), {
                             name: e
                         }),
                         function() {};
-                    if (!o8()) return function() {};
+                    if (!se()) return function() {};
                     var o = new Map;
 
                     function s() {
@@ -17383,7 +17433,7 @@ function() {
                                     }),
                                     i = BigInt(1),
                                     a = "u" > typeof crypto && "function" == typeof crypto.randomUUID ? crypto.randomUUID() : "web-telemetry-".concat(Date.now(), "-").concat(Math.random().toString(16).slice(2));
-                                e || h6 || "u" > typeof document && "hidden" === document.visibilityState ? oy("/v1/events/optimized", o3([o2([], n.map(o0), r, i, a)]).buffer) : ob("/v1/events/optimized", o3([o2([], n.map(o0), r, i, a)]))
+                                e || h6 || "u" > typeof document && "hidden" === document.visibilityState ? ox("/v1/events/optimized", o8([o5([], n.map(o4), r, i, a)]).buffer) : oI("/v1/events/optimized", o8([o5([], n.map(o4), r, i, a)]))
                             }(t)
                         } catch (t) {
                             a("@rbx/web-telemetry: failed to send histograms: ".concat(String(t)), {
@@ -17399,7 +17449,7 @@ function() {
                         function(t, r, u) {
                             var l, c = "".concat(e, "_").concat(t);
                             if (! function(e, t) {
-                                    if (!o6(e)) return !1;
+                                    if (!o9(e)) return !1;
                                     if (t) {
                                         var r = !0,
                                             n = !1,
@@ -17407,7 +17457,7 @@ function() {
                                         try {
                                             for (var a, o = Object.keys(t)[Symbol.iterator](); !(r = (a = o.next()).done); r = !0) {
                                                 var s = a.value;
-                                                if (!o6(s)) return !1
+                                                if (!o9(s)) return !1
                                             }
                                         } catch (e) {
                                             n = !0, i = e
@@ -18449,7 +18499,7 @@ function() {
                     var t = e.isClaiming,
                         r = e.onClaim,
                         n = (0, J.useTranslation)().translate,
-                        i = rf().dateTime(od, {
+                        i = rf().dateTime(oh, {
                             month: "short",
                             day: "numeric"
                         }),
@@ -18458,10 +18508,10 @@ function() {
                         }, "3 new items every day, 24 hours only. Try Plus for free until ".concat(i, " and explore its benefits.")),
                         o = (0, tp.useRef)(!1);
                     (0, tp.useEffect)(function() {
-                        o.current || (o.current = !0, si(ou.PLUS_DAYS_EASTER_EGG_SHOWN))
+                        o.current || (o.current = !0, ss(od.PLUS_DAYS_EASTER_EGG_SHOWN))
                     }, []);
                     var s = function() {
-                        t || (si(ou.PLUS_DAYS_EASTER_EGG_CLICK), r())
+                        t || (ss(od.PLUS_DAYS_EASTER_EGG_CLICK), r())
                     };
                     return (0, X.jsx)(m0, {
                         "aria-disabled": t,
@@ -18494,7 +18544,7 @@ function() {
                         n = (0, J.useTranslation)().translate,
                         i = (0, tp.useRef)(!1);
                     return (0, tp.useEffect)(function() {
-                        t && !i.current && (i.current = !0, si(ou.PLUS_DAYS_RESTART_PROMPT_SHOWN))
+                        t && !i.current && (i.current = !0, ss(od.PLUS_DAYS_RESTART_PROMPT_SHOWN))
                     }, [t]), (0, X.jsx)(mT, {
                         body: n("Description.PlusDaysRestartBody", void 0, "Close and reopen Roblox to see Plus Days. If you still don't see it, update the app."),
                         open: t,
@@ -18510,13 +18560,13 @@ function() {
                         r = e.failureEvent,
                         n = e.refetchOnMount,
                         i = (0, tp.useMemo)(function() {
-                            return oh(window.location.hostname)
+                            return og(window.location.hostname)
                         }, []),
                         a = (0, rj.useQuery)({
                             queryKey: m4(i),
                             queryFn: function() {
                                 return pe.subscriptionEventsGetEventEligibility({
-                                    eventType: oc,
+                                    eventType: op,
                                     subscriptionProductType: n2,
                                     subscriptionProductId: null != i ? i : ""
                                 })
@@ -18528,7 +18578,7 @@ function() {
                             refetchOnMount: !(void 0 !== n && n) || "always"
                         });
                     return (0, tp.useEffect)(function() {
-                        a.isError && si(r)
+                        a.isError && ss(r)
                     }, [a.isError, r]), {
                         productId: i,
                         eligibility: a.data
@@ -18541,7 +18591,7 @@ function() {
                         }, []),
                         i = m3({
                             enabled: e.isInApp,
-                            failureEvent: ou.PLUS_DAYS_ELIGIBILITY_FAILED
+                            failureEvent: od.PLUS_DAYS_ELIGIBILITY_FAILED
                         }),
                         a = i.productId,
                         o = i.eligibility,
@@ -18549,7 +18599,7 @@ function() {
                             mutationFn: function() {
                                 return pe.subscriptionEventsClaimEventEasterEgg({
                                     claimEventEasterEggRequest: {
-                                        eventType: oc,
+                                        eventType: op,
                                         subscriptionProductKey: {
                                             type: n2,
                                             id: null != a ? a : ""
@@ -18563,7 +18613,7 @@ function() {
                                         switch (t.label) {
                                             case 0:
                                                 if (r.setQueryData(m4(a), e), !(e.status === n5 && n)) return [3, 2];
-                                                return [4, om()];
+                                                return [4, oy()];
                                             case 1:
                                                 t.sent(), t.label = 2;
                                             case 2:
@@ -18573,7 +18623,7 @@ function() {
                                 })()
                             },
                             onError: function() {
-                                si(ou.PLUS_DAYS_EASTER_EGG_CLAIM_FAILED)
+                                ss(od.PLUS_DAYS_EASTER_EGG_CLAIM_FAILED)
                             }
                         });
                     return {
@@ -18587,7 +18637,7 @@ function() {
                 },
                 m6 = {
                     itemId: 0x4b45c0ee905a,
-                    itemType: ol.ItemType.Asset
+                    itemType: of.ItemType.Asset
                 },
                 m8 = function(e) {
                     var t = e.itemId,
@@ -18595,10 +18645,10 @@ function() {
                     return "roblox://navigation/item_details?itemId=".concat(t, "&itemType=").concat(r)
                 },
                 m7 = function(e) {
-                    return (0, ol.navigateToDeepLink)(m8(e))
+                    return (0, of.navigateToDeepLink)(m8(e))
                 },
                 m9 = function() {
-                    return (0, ol.navigateToDeepLink)("roblox://navigation/avatar")
+                    return (0, of.navigateToDeepLink)("roblox://navigation/avatar")
                 },
                 ve = {
                     enabled: !1,
@@ -18709,7 +18759,7 @@ function() {
                                 eventMetadata: l ? {
                                     paymentSessionId: l
                                 } : {}
-                            }), si(ou.PURCHASE_VIEW_SHOWN, {
+                            }), ss(od.PURCHASE_VIEW_SHOWN, {
                                 variant: P ? "multi" : "single",
                                 tierCount: String(E.length + 1),
                                 opensBillingPeriodSheet: String(M),
@@ -18719,14 +18769,14 @@ function() {
                         }
                     }, [l, L, P, E.length, M, h.kind]), (0, tp.useEffect)(function() {
                         S.forEach(function(e) {
-                            si(ou.UNSUPPORTED_PRODUCT_SKIPPED, {
+                            ss(od.UNSUPPORTED_PRODUCT_SKIPPED, {
                                 productId: e.productKey.id
                             })
                         })
                     }, [S]);
                     var B = (0, tp.useRef)(!1);
                     (0, tp.useEffect)(function() {
-                        B.current || "none" === h.kind || (B.current = !0, si(ou.REFERRAL_LANDING_DETECTED, {
+                        B.current || "none" === h.kind || (B.current = !0, ss(od.REFERRAL_LANDING_DETECTED, {
                             kind: h.kind,
                             hasReferrerId: String(void 0 !== m)
                         }))
@@ -18751,7 +18801,7 @@ function() {
                             })
                         }, [l]),
                         q = (0, tp.useCallback)(function(e) {
-                            W(e), si(ou.BUNDLE_PICKER_SUBSCRIBE_CLICK, {
+                            W(e), ss(od.BUNDLE_PICKER_SUBSCRIBE_CLICK, {
                                 productId: e.productKey.id,
                                 isFreeTrial: String(am(e))
                             })
@@ -18781,7 +18831,7 @@ function() {
                             trackSubscriptionButtonClick: void 0
                         }),
                         $ = function() {
-                            o || (si(ou.PURCHASE_VIEW_OPEN_SHEET_CLICK), b(!0))
+                            o || (ss(od.PURCHASE_VIEW_OPEN_SHEET_CLICK), b(!0))
                         },
                         ee = function(e) {
                             var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "Large";
@@ -21539,14 +21589,14 @@ function() {
                         o = (0, J.useTranslation)().translate,
                         s = (0, tp.useRef)(!1);
                     (0, tp.useEffect)(function() {
-                        s.current || (s.current = !0, si(ou.PLUS_DAYS_ITEM_SHOWN))
+                        s.current || (s.current = !0, ss(od.PLUS_DAYS_ITEM_SHOWN))
                     }, []);
                     var u = function() {
                             if (n) {
-                                si(ou.PLUS_DAYS_ITEM_EQUIP_CLICK), m9().catch(function() {});
+                                ss(od.PLUS_DAYS_ITEM_EQUIP_CLICK), m9().catch(function() {});
                                 return
                             }
-                            i || (si(ou.PLUS_DAYS_ITEM_CLAIM_CLICK), a())
+                            i || (ss(od.PLUS_DAYS_ITEM_CLAIM_CLICK), a())
                         },
                         l = null != r ? r : o("Description.PlusDaysItemTitle", void 0, "Today's Plus Days item");
                     return (0, X.jsx)(m0, {
@@ -21586,7 +21636,7 @@ function() {
                         a = n.intl.n(100),
                         o = (0, tp.useRef)(!1);
                     return (0, tp.useEffect)(function() {
-                        o.current || (o.current = !0, cb(), si(ou.SHARE_CARD_SHOWN))
+                        o.current || (o.current = !0, cb(), ss(od.SHARE_CARD_SHOWN))
                     }, []), (0, X.jsxs)("div", {
                         className: "radius-medium bg-shift-100 padding-large gap-y-small height-full min-height-[160px] ".concat("width-[235px]", " flex flex-col items-start"),
                         children: [(0, X.jsx)("span", {
@@ -21603,7 +21653,7 @@ function() {
                             size: "Small",
                             variant: "Standard",
                             onClick: function() {
-                                cw(), si(ou.SHARE_CARD_INVITE_CLICK), t ? window.location.href = "roblox://navigation/plus_referral_dashboard" : r()
+                                cw(), ss(od.SHARE_CARD_INVITE_CLICK), t ? window.location.href = "roblox://navigation/plus_referral_dashboard" : r()
                             },
                             children: i("Action.ReferralInvite", void 0, "Invite")
                         })]
@@ -21674,7 +21724,7 @@ function() {
                         }).eligibility ? l : void 0,
                         d = (0, tp.useRef)(!1);
                     (0, tp.useEffect)(function() {
-                        d.current || (d.current = !0, si(ou.UPGRADE_BANNER_SHOWN))
+                        d.current || (d.current = !0, ss(od.UPGRADE_BANNER_SHOWN))
                     }, []);
                     var f = (0, tp.useRef)(!1);
                     (0, tp.useEffect)(function() {
@@ -21690,7 +21740,7 @@ function() {
                         }))
                     }, [s]);
                     var p = (0, tp.useCallback)(function() {
-                        si(ou.UPGRADE_BANNER_CLICK), p2.sendUserPurchaseFlowEvent({
+                        ss(od.UPGRADE_BANNER_CLICK), p2.sendUserPurchaseFlowEvent({
                             triggerContext: p2.ENUM_TRIGGERING_CONTEXT.WEB_ROBLOX_PLUS_PURCHASE,
                             isMidPurchaseStep: !1,
                             viewName: p2.ENUM_VIEW_NAME.ROBLOX_PLUS_LANDING,
@@ -21871,7 +21921,7 @@ function() {
                 gJ = function(e, t) {
                     var r = null == e ? void 0 : e.appDeepLink;
                     if (t && null != r) return function() {
-                        (0, ol.navigateToDeepLink)(r).catch(function() {})
+                        (0, of.navigateToDeepLink)(r).catch(function() {})
                     };
                     var n = null == e ? void 0 : e.webUrl;
                     if (null != n) return function() {
@@ -21917,7 +21967,7 @@ function() {
                                             name: "icon-regular-chevron-small-right"
                                         }),
                                         onSelect: function() {
-                                            si(ou.SUBSCRIBER_BENEFIT_CLICK, {
+                                            ss(od.SUBSCRIBER_BENEFIT_CLICK, {
                                                 benefitId: e.id,
                                                 isInApp: String(l),
                                                 action: t ? "link" : "dialog"
@@ -22505,14 +22555,14 @@ function() {
                     })
                 })
             };
-            var yn = ot(window.location.hostname),
+            var yn = oi(window.location.hostname),
                 yi = new ye(new nY({
                     robloxSiteDomain: yn.rootDomain,
-                    basePath: a9(yn.rootDomain, "inventory"),
+                    basePath: or(yn.rootDomain, "inventory"),
                     credentials: "include"
                 })),
                 ya = function(e) {
-                    if (e === ol.ItemType.Asset) return 0;
+                    if (e === of.ItemType.Asset) return 0;
                     throw Error("Unsupported gift item type: ".concat(e))
                 },
                 yo = function(e, t) {
@@ -24350,17 +24400,17 @@ function() {
                     })
                 }
             }(nk);
-            var yW = ot(window.location.hostname),
+            var yW = oi(window.location.hostname),
                 yq = new yH(new nY({
                     robloxSiteDomain: yW.rootDomain,
-                    basePath: a9(yW.rootDomain, "catalog"),
+                    basePath: or(yW.rootDomain, "catalog"),
                     credentials: "include"
                 })),
                 yY = function() {
                     var e, t, r = (0, rj.useQueryClient)(),
                         n = m3({
                             enabled: !0,
-                            failureEvent: ou.PLUS_DAYS_ITEM_ELIGIBILITY_FAILED,
+                            failureEvent: od.PLUS_DAYS_ITEM_ELIGIBILITY_FAILED,
                             refetchOnMount: !0
                         }),
                         i = n.productId,
@@ -24374,7 +24424,7 @@ function() {
                                         switch (t.label) {
                                             case 0:
                                                 return [4, pe.subscriptionEventsListEventItems({
-                                                    eventType: oc
+                                                    eventType: op
                                                 })];
                                             case 1:
                                                 return [2, null != (e = t.sent().items[0]) ? e : null]
@@ -24392,12 +24442,12 @@ function() {
                             refetchIntervalInBackground: !0
                         });
                     (0, tp.useEffect)(function() {
-                        o.isError && si(ou.PLUS_DAYS_ITEM_LIST_FAILED)
+                        o.isError && ss(od.PLUS_DAYS_ITEM_LIST_FAILED)
                     }, [o.isError]);
                     var s = null == (t = o.data) ? void 0 : t.assetId,
                         u = {
                             itemId: null != s ? s : 0,
-                            itemType: ol.ItemType.Asset
+                            itemType: of.ItemType.Asset
                         },
                         l = ys(void 0 !== s, u).data,
                         c = (0, rj.useQuery)({
@@ -24428,7 +24478,7 @@ function() {
                             mutationFn: function(e) {
                                 return pe.subscriptionEventsClaimItem({
                                     claimItemRequest: {
-                                        eventType: oc,
+                                        eventType: op,
                                         subscriptionProductKey: {
                                             type: n2,
                                             id: null != i ? i : ""
@@ -24440,11 +24490,11 @@ function() {
                             onSuccess: function(e, t) {
                                 e.status === n6 ? r.setQueryData(yo((0, sm.userId)(), {
                                     itemId: t,
-                                    itemType: ol.ItemType.Asset
-                                }), !0) : si(ou.PLUS_DAYS_ITEM_CLAIM_REJECTED)
+                                    itemType: of.ItemType.Asset
+                                }), !0) : ss(od.PLUS_DAYS_ITEM_CLAIM_REJECTED)
                             },
                             onError: function() {
-                                si(ou.PLUS_DAYS_ITEM_CLAIM_FAILED)
+                                ss(od.PLUS_DAYS_ITEM_CLAIM_FAILED)
                             }
                         }),
                         f = d.variables === s && void 0 !== d.data && d.data.status !== n6,
@@ -24680,10 +24730,10 @@ function() {
                         })]
                     })
                 },
-                yX = ot(window.location.hostname),
+                yX = oi(window.location.hostname),
                 yK = new nj({
                     robloxSiteDomain: yX.rootDomain,
-                    basePath: oe(yX.rootDomain, "roblox-subscriptions"),
+                    basePath: on(yX.rootDomain, "roblox-subscriptions"),
                     credentials: "include"
                 });
             new gs(yK);
@@ -25004,4 +25054,4 @@ function() {
             })
         }()
 }(), window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected(document.currentScript && document.currentScript.getAttribute("data-bundlename") || "RobloxSubscription");
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/robloxSubscription-f3c9112d66bff2d9.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/robloxSubscription-e8077eead8b95c2b.js.map

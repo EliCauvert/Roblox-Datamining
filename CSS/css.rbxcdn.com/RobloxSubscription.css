@@ -306,8 +306,8 @@
     max-width: 480px
 }
 
-.max-width-\[850px\] {
-    max-width: 850px
+.max-width-\[970px\] {
+    max-width: 970px
 }
 
 .max-width-\[calc\(100\%\+8px\)\] {
@@ -573,10 +573,6 @@
     color: var(--color-extended-gray-600)
 }
 
-.\[container-type\:inline-size\] {
-    container-type: inline-size
-}
-
 .\[display\:-webkit-box\] {
     display: -webkit-box
 }
@@ -663,10 +659,6 @@
 
 .\[overflow-wrap\:anywhere\] {
     overflow-wrap: anywhere
-}
-
-.\[overflow-x\:auto\] {
-    overflow-x: auto
 }
 
 .\[overflow\:clip\] {

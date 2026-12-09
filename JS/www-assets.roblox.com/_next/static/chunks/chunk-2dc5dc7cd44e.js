@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "2c56ea6d-9302-1dd6-1e30-892630371162")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "64596664-9c8d-e702-3eea-4833d56bcca6")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 932598, e => {
@@ -544,6 +544,60 @@
             }
         });
     e.s(["QueryClient", 0, C], 910030)
+}, 371078, e => {
+    "use strict";
+    var t = e.i(519003);
+    e.s(["getAbsoluteUrl", 0, e => {
+        let a;
+        if (0 === e.length || /^([a-z]+:\/\/|\/\/)/.test(e)) return e;
+        let i = e;
+        if (!e.startsWith("/")) {
+            let t = window.location.pathname;
+            i = t.slice(0, t.lastIndexOf("/") + 1) + e
+        }
+        let n = (a = (0, t.getPageBaseUrls)().rootDomain, {
+            "/game/report-stats": `https://assetgame.${a}/game/report-stats`,
+            "/game/report-event": `https://metrics.${a}/v1/games/report-event`,
+            "/catalog/html": `https://search.${a}/catalog/html`,
+            "/catalog/json": `https://search.${a}/catalog/json`,
+            "/catalog/contents": `https://search.${a}/catalog/contents`,
+            "/catalog/items": `https://search.${a}/catalog/items`,
+            "/asset-hash-thumbnail/image": `https://assetgame.${a}/asset-hash-thumbnail/image`,
+            "/asset-hash-thumbnail/json": `https://assetgame.${a}/asset-hash-thumbnail/json`,
+            "/asset-thumbnail-3d/json": `https://assetgame.${a}/asset-thumbnail-3d/json`,
+            "/asset-thumbnail/image": `https://assetgame.${a}/asset-thumbnail/image`,
+            "/asset-thumbnail/json": `https://assetgame.${a}/asset-thumbnail/json`,
+            "/asset-thumbnail/url": `https://assetgame.${a}/asset-thumbnail/url`,
+            "/asset/request-thumbnail-fix": `https://assetgame.${a}/asset/request-thumbnail-fix`
+        })[i.toLowerCase()];
+        return void 0 === n && (n = `${window.location.protocol}//${window.location.hostname}${i}`), n
+    }])
+}, 309937, e => {
+    "use strict";
+    var t = e.i(126392);
+    let a = () => {
+        let e = (0, t.getCurrentUser)();
+        return e?.id == null ? null : {
+            ...e,
+            id: e.id
+        }
+    };
+    e.s(["authenticatedUser", 0, () => {
+        let e, i = a();
+        return null == i ? null : {
+            isAuthenticated: !0,
+            id: (0, t.userIdToNumber)(i.id),
+            name: i.userName ?? null,
+            displayName: i.displayName ?? null,
+            created: (e = document.querySelector('meta[name="user-data"]')?.dataset ?? document.documentElement.dataset).created ?? e.userCreated ?? null,
+            isUnder13: i.isUnder13,
+            isPremiumUser: i.isPremiumUser,
+            hasVerifiedBadge: i.isVerified
+        }
+    }, "isAuthenticated", 0, () => null != a(), "isBlackbirdUser", 0, () => a()?.membership === t.blackbirdMembership, "isUnder13", 0, () => a()?.isUnder13 ?? !1, "userId", 0, () => {
+        let e = a();
+        return null == e ? null : (0, t.userIdToNumber)(e.id)
+    }])
 }, 919403, 539181, e => {
     "use strict";
     let t, a, i;
@@ -944,7 +998,7 @@
                 }), "", {
                     credentials: "include",
                     keepalive: !0,
-                    signal: AbortSignal.timeout(3e4)
+                    signal: "u" > typeof AbortSignal && "function" == typeof AbortSignal.timeout ? AbortSignal.timeout(3e4) : void 0
                 })
             } catch {}
         },
@@ -1058,60 +1112,6 @@
         STUDIO: 2,
         DIAGNOSTIC: 3
     }], 778579)
-}, 309937, e => {
-    "use strict";
-    var t = e.i(126392);
-    let a = () => {
-        let e = (0, t.getCurrentUser)();
-        return e?.id == null ? null : {
-            ...e,
-            id: e.id
-        }
-    };
-    e.s(["authenticatedUser", 0, () => {
-        let e, i = a();
-        return null == i ? null : {
-            isAuthenticated: !0,
-            id: (0, t.userIdToNumber)(i.id),
-            name: i.userName ?? null,
-            displayName: i.displayName ?? null,
-            created: (e = document.querySelector('meta[name="user-data"]')?.dataset ?? document.documentElement.dataset).created ?? e.userCreated ?? null,
-            isUnder13: i.isUnder13,
-            isPremiumUser: i.isPremiumUser,
-            hasVerifiedBadge: i.isVerified
-        }
-    }, "isAuthenticated", 0, () => null != a(), "isBlackbirdUser", 0, () => a()?.membership === t.blackbirdMembership, "isUnder13", 0, () => a()?.isUnder13 ?? !1, "name", 0, () => a()?.userName ?? null, "userId", 0, () => {
-        let e = a();
-        return null == e ? null : (0, t.userIdToNumber)(e.id)
-    }])
-}, 371078, e => {
-    "use strict";
-    var t = e.i(519003);
-    e.s(["getAbsoluteUrl", 0, e => {
-        let a;
-        if (0 === e.length || /^([a-z]+:\/\/|\/\/)/.test(e)) return e;
-        let i = e;
-        if (!e.startsWith("/")) {
-            let t = window.location.pathname;
-            i = t.slice(0, t.lastIndexOf("/") + 1) + e
-        }
-        let n = (a = (0, t.getPageBaseUrls)().rootDomain, {
-            "/game/report-stats": `https://assetgame.${a}/game/report-stats`,
-            "/game/report-event": `https://metrics.${a}/v1/games/report-event`,
-            "/catalog/html": `https://search.${a}/catalog/html`,
-            "/catalog/json": `https://search.${a}/catalog/json`,
-            "/catalog/contents": `https://search.${a}/catalog/contents`,
-            "/catalog/items": `https://search.${a}/catalog/items`,
-            "/asset-hash-thumbnail/image": `https://assetgame.${a}/asset-hash-thumbnail/image`,
-            "/asset-hash-thumbnail/json": `https://assetgame.${a}/asset-hash-thumbnail/json`,
-            "/asset-thumbnail-3d/json": `https://assetgame.${a}/asset-thumbnail-3d/json`,
-            "/asset-thumbnail/image": `https://assetgame.${a}/asset-thumbnail/image`,
-            "/asset-thumbnail/json": `https://assetgame.${a}/asset-thumbnail/json`,
-            "/asset-thumbnail/url": `https://assetgame.${a}/asset-thumbnail/url`,
-            "/asset/request-thumbnail-fix": `https://assetgame.${a}/asset/request-thumbnail-fix`
-        })[i.toLowerCase()];
-        return void 0 === n && (n = `${window.location.protocol}//${window.location.hostname}${i}`), n
-    }])
 }, 423517, 257771, e => {
     "use strict";
     let t = "experimentation",
@@ -1166,5 +1166,5 @@
     }], 257771)
 }]);
 
-//# debugId=2c56ea6d-9302-1dd6-1e30-892630371162
-//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0b-z2sec4y4nc.js.map
+//# debugId=64596664-9c8d-e702-3eea-4833d56bcca6
+//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0jucyl3.i_8uq.js.map
