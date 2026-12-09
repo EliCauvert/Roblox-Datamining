@@ -1,10 +1,17 @@
 ﻿local Markdown = script:FindFirstAncestor("Markdown")
 local _ = require(script.Parent.AdapterTypes)
 local ChildrenModule = require(script.Parent.Children)
-local _ = require(Markdown.Parent.CommonMark)
 local _ = require(script.Parent.Engine)
 local ListMarkersModule = require(script.Parent.ListMarkers)
+local TableAlignmentModule = require(Markdown.Enums.TableAlignment)
+local TableKindModule = require(script.Parent.Tables.TableKind)
 local _ = require(Markdown.Types)
+local Alignment = require(Markdown.Parent.CommonMark).Ext.Gfm.Tables.TableCell.Alignment
+local config = {
+	[Alignment.LEFT] = TableAlignmentModule.Left,
+	[Alignment.CENTER] = TableAlignmentModule.Center,
+	[Alignment.RIGHT] = TableAlignmentModule.Right
+}
 
 local function _(Url, Title)
 	return if Url == nil and Title == nil then nil else { url = Url, title = Title }
@@ -123,43 +130,68 @@ return {
 			p3:block("DIVIDER")
 		end
 	end,
+	tableBlock = function(p3)
+		-- upvalues: TableKindModule (copy), config (copy)
+		return function(p4, p5)
+			-- upvalues: TableKindModule (upval), p3 (copy), config (upval)
+			local TABLE = p5:block("TABLE")
+			local Count = 0
+			
+			for i in p5:childrenOf(p4) do
+				local TABLEHEADER: string = if i.kind == TableKindModule.TableHead then "TABLE_HEADER" else "TABLE_ROW"
+				for i1 in p5:childrenOf(i) do
+					Count += 1
+					
+					if p3 ~= nil and p3 < Count then
+						error(`Aborting parsing because maximum number of table rows reached (maxCells = {p3})`, 0)
+					end
+					local AppendResult = p5:append(TABLE, TABLEHEADER)
+					
+					for i2 in p5:childrenOf(i1) do
+						local Alignment = i2.alignment
+						p5:adaptInlinesOf(i2, p5:append(AppendResult, "TABLE_CELL", if Alignment == nil then nil else { alignment = config[Alignment] }))
+					end
+				end
+			end
+		end
+	end,
 	htmlBlock = function()
-		return function(p3, p4)
-			local PARAGRAPH = p4:block("PARAGRAPH")
-			local Literal = p3.literal
+		return function(p6, p7)
+			local PARAGRAPH = p7:block("PARAGRAPH")
+			local Literal = p6.literal
 			
 			if Literal ~= nil and Literal ~= "" then
-				p4:append(PARAGRAPH, "TEXT").text = Literal
+				p7:append(PARAGRAPH, "TEXT").text = Literal
 			end
 		end
 	end,
 	code = function()
-		return function(p3, p4)
-			local STYLEDTEXT = p4:append(p4.parent, "STYLED_TEXT", { style = "INLINE_CODE" })
-			local Literal = p3.literal
+		return function(p6, p7)
+			local STYLEDTEXT = p7:append(p7.parent, "STYLED_TEXT", { style = "INLINE_CODE" })
+			local Literal = p6.literal
 			
 			if Literal ~= nil and Literal ~= "" then
-				p4:append(STYLEDTEXT, "TEXT").text = Literal
+				p7:append(STYLEDTEXT, "TEXT").text = Literal
 			end
 		end
 	end,
 	hardLineBreak = function()
-		return function(_, p3)
-			p3:append(p3.parent, "BREAK")
+		return function(_, p6)
+			p6:append(p6.parent, "BREAK")
 		end
 	end,
 	link = function()
-		return function(p3, p4)
-			local Destination = p3.destination
-			local Title = p3.title
-			p4:adaptInlinesOf(p3, (p4:append(p4.parent, "LINK", if Destination == nil and Title == nil then nil else { url = Destination, title = Title })))
+		return function(p6, p7)
+			local Destination = p6.destination
+			local Title = p6.title
+			p7:adaptInlinesOf(p6, (p7:append(p7.parent, "LINK", if Destination == nil and Title == nil then nil else { url = Destination, title = Title })))
 		end
 	end,
 	image = function()
-		return function(p3, p4)
-			local Destination = p3.destination
-			local Title = p3.title
-			p4:append(p4.parent, "IMAGE", if Destination == nil and Title == nil then nil else { url = Destination, title = Title }).text = p4:plainText(p3)
+		return function(p6, p7)
+			local Destination = p6.destination
+			local Title = p6.title
+			p7:append(p7.parent, "IMAGE", if Destination == nil and Title == nil then nil else { url = Destination, title = Title }).text = p7:plainText(p6)
 		end
 	end
 }

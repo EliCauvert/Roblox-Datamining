@@ -4647,6 +4647,23 @@ Feature.Moments.Label.VoiceTimeoutBody,Seslendirme oluşturma işlemi zaman aş�
 Feature.Moments.Label.VoiceTooManyNumbersError,Komut dosyası çok fazla sayıda rakam içeriyor
 Feature.Moments.Label.WriteComment,Yorum yaz
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,
+Feature.Moments.Reframe.Distance.Far,Uzak
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,Yönü tersine çevir
+Feature.Moments.Reframe.Editor.Section.Adjust,Kamera ayarlaması
+Feature.Moments.Reframe.Editor.Section.Camera,Bir kamera seç
+Feature.Moments.Reframe.Editor.Section.Distance,Mesafe
+Feature.Moments.Reframe.Editor.Section.Frame,Kırp
+Feature.Moments.Reframe.Editor.Title,Yeniden çerçevele
+Feature.Moments.Reframe.Preset.Above,Üstten
+Feature.Moments.Reframe.Preset.Action,Aksiyon çekimi
+Feature.Moments.Reframe.Preset.Drone,Drone
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,Önden
+Feature.Moments.Reframe.Preset.Orbit,Yörünge
+Feature.Moments.Reframe.Preset.YourCamera,Kameran
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Yorumlar
 Feature.Moments.Title.CommentsWithCappedCount,En az {count} yorum
 Feature.Moments.Title.CommentsWithCount,{count} yorum
@@ -5205,6 +5222,7 @@ Feature.Premium.Message.SomethingWentWrong,
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,Plus ile ücretsiz
 Feature.PrivateServers.Action.Generate,
+Feature.PrivateServers.Description.AnyFriendCanJoin,"Arkadaşların davet edilmeden de istedikleri zaman katılabilir. Bunun işleyişi, sunucu ayarlarındaki ""İzin verilen arkadaşlar"" ile aynıdır."
 Feature.PrivateServers.Description.FriendsAllowed,Arkadaş listendeki herkes davet edilmeden katılabilir
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Özel sunucu satın alma işlemleri Studio'da desteklenmiyor.
 Feature.PrivateServers.Description.VipServersNotSupported,"Bu oyun, özel sunucuları desteklemiyor."
@@ -5212,6 +5230,7 @@ Feature.PrivateServers.Heading.ConfigurePrivateServer,Özel Sunucuyu Yapılandı
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,Bu bağlantıya sahip olan herkes katılabilir
 Feature.PrivateServers.Label.FriendsAllowed,İzin verilen arkadaşlar
 Feature.PrivateServers.Label.InThisServer,Bu sunucuda
+Feature.PrivateServers.Label.LetAllFriendsJoin,Tüm arkadaşların katılmasına izin ver
 Feature.PrivateServers.Label.OwnersServer,{displayName} adlı kişinin sunucusu
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,Özel sunucu bağlantısı oluştur
 Feature.PrivateServers.Label.PrivateServerLink,Özel sunucu bağlantısı

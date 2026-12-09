@@ -4700,6 +4700,23 @@ Feature.Moments.Label.VoiceTimeoutBody,Voiceover generation timed out.
 Feature.Moments.Label.VoiceTooManyNumbersError,Script contains too many numbers
 Feature.Moments.Label.WriteComment,Write a comment
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,
+Feature.Moments.Reframe.Distance.Far,Far
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,Reverse direction
+Feature.Moments.Reframe.Editor.Section.Adjust,Camera adjustments
+Feature.Moments.Reframe.Editor.Section.Camera,Choose a camera
+Feature.Moments.Reframe.Editor.Section.Distance,Distance
+Feature.Moments.Reframe.Editor.Section.Frame,Crop
+Feature.Moments.Reframe.Editor.Title,Reframe
+Feature.Moments.Reframe.Preset.Above,Above
+Feature.Moments.Reframe.Preset.Action,Action shot
+Feature.Moments.Reframe.Preset.Drone,Drone
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,
+Feature.Moments.Reframe.Preset.Orbit,Orbit
+Feature.Moments.Reframe.Preset.YourCamera,Your camera
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Comments
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ comments
 Feature.Moments.Title.CommentsWithCount,{count} comments
@@ -5264,6 +5281,7 @@ Feature.Premium.Message.SomethingWentWrong,
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,Free with Plus
 Feature.PrivateServers.Action.Generate,Generate
+Feature.PrivateServers.Description.AnyFriendCanJoin,Any friend can join at any time without an invite. This works the same as Friends allowed in your server settings.
 Feature.PrivateServers.Description.FriendsAllowed,Anyone on your friends list can join without an invite
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Private server purchases are not supported in Studio.
 Feature.PrivateServers.Description.VipServersNotSupported,This game doesn't support private servers.
@@ -5271,6 +5289,7 @@ Feature.PrivateServers.Heading.ConfigurePrivateServer,Configure Private Server
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,Anyone with this link can join
 Feature.PrivateServers.Label.FriendsAllowed,Friends allowed
 Feature.PrivateServers.Label.InThisServer,In this server
+Feature.PrivateServers.Label.LetAllFriendsJoin,Let all friends join
 Feature.PrivateServers.Label.OwnersServer,{displayName}'s server
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,Generate a private server link
 Feature.PrivateServers.Label.PrivateServerLink,Private server link

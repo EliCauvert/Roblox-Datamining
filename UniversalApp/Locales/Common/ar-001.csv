@@ -4627,6 +4627,23 @@ Feature.Moments.Label.VoiceTimeoutBody,انتهت المدة لإنشاء الت
 Feature.Moments.Label.VoiceTooManyNumbersError,يحتوي النص البرمجي على عدد كبير جدًا من الأرقام
 Feature.Moments.Label.WriteComment,اكتب تعليقًا
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,قريب
+Feature.Moments.Reframe.Distance.Far,بعيد
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,عكس الاتجاه
+Feature.Moments.Reframe.Editor.Section.Adjust,ضبط الكاميرا
+Feature.Moments.Reframe.Editor.Section.Camera,اختر كاميرا
+Feature.Moments.Reframe.Editor.Section.Distance,المسافة
+Feature.Moments.Reframe.Editor.Section.Frame,اقتصاص
+Feature.Moments.Reframe.Editor.Title,إعادة التأطير
+Feature.Moments.Reframe.Preset.Above,من الأعلى
+Feature.Moments.Reframe.Preset.Action,لقطة أكشن
+Feature.Moments.Reframe.Preset.Drone,درون
+Feature.Moments.Reframe.Preset.Follow,تتبُّع
+Feature.Moments.Reframe.Preset.Front,من الأمام
+Feature.Moments.Reframe.Preset.Orbit,دوران
+Feature.Moments.Reframe.Preset.YourCamera,كاميرتك
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,التعليقات
 Feature.Moments.Title.CommentsWithCappedCount,{count} فأكثر من التعليقات
 Feature.Moments.Title.CommentsWithCount,{count} من التعليقات
@@ -5185,6 +5202,7 @@ Feature.Premium.Message.SomethingWentWrong,
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,مجانًا مع Plus
 Feature.PrivateServers.Action.Generate,
+Feature.PrivateServers.Description.AnyFriendCanJoin,"يمكن لأي صديق الانضمام في أي وقت دون الحاجة إلى دعوة. يعمل هذا الخيار بنفس طريقة خيار ""السماح للأصدقاء"" في إعدادات الخادم."
 Feature.PrivateServers.Description.FriendsAllowed,يمكن لأي شخص في قائمة أصدقائك الانضمام دون دعوة
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,عمليات شراء الخوادم الخاصة غير مدعومة في Studio.
 Feature.PrivateServers.Description.VipServersNotSupported,لا تدعم هذه اللعبة الخوادم الخاصة.
@@ -5192,6 +5210,7 @@ Feature.PrivateServers.Heading.ConfigurePrivateServer,تهيئة الخادم ا
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,يمكن لأي شخص أن ينضم بهذا الرابط
 Feature.PrivateServers.Label.FriendsAllowed,السماح للأصدقاء
 Feature.PrivateServers.Label.InThisServer,في هذا الخادم
+Feature.PrivateServers.Label.LetAllFriendsJoin,السماح لجميع الأصدقاء بالانضمام
 Feature.PrivateServers.Label.OwnersServer,خادم {displayName}
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,إنشاء رابط خادم خاص
 Feature.PrivateServers.Label.PrivateServerLink,رابط الخادم الخاص

@@ -4672,6 +4672,23 @@ Feature.Moments.Label.VoiceTimeoutBody,वॉइसओवर जेनरेश�
 Feature.Moments.Label.VoiceTooManyNumbersError,स्क्रिप्ट में बहुत ज़्यादा नंबर हैं
 Feature.Moments.Label.WriteComment,कमेंट लिखें
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,नज़दीक
+Feature.Moments.Reframe.Distance.Far,दूर
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,उलटी दिशा में चलाएँ
+Feature.Moments.Reframe.Editor.Section.Adjust,कैमरे में एडजस्टमेंट
+Feature.Moments.Reframe.Editor.Section.Camera,कोई कैमरा चुनें
+Feature.Moments.Reframe.Editor.Section.Distance,दूरी
+Feature.Moments.Reframe.Editor.Section.Frame,क्रॉप करें
+Feature.Moments.Reframe.Editor.Title,रीफ़्रेम करें
+Feature.Moments.Reframe.Preset.Above,ऊपर से
+Feature.Moments.Reframe.Preset.Action,ऐक्शन शॉट
+Feature.Moments.Reframe.Preset.Drone,ड्रोन से
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,सामने से
+Feature.Moments.Reframe.Preset.Orbit,चक्कर लगाना
+Feature.Moments.Reframe.Preset.YourCamera,आपका कैमरा
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,कमेंट्स
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ कमेंट्स
 Feature.Moments.Title.CommentsWithCount,{count} कमेंट्स
@@ -5230,6 +5247,7 @@ Feature.Premium.Message.SomethingWentWrong,
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,Plus सब्सक्रिप्शन के साथ फ़्री
 Feature.PrivateServers.Action.Generate,जेनरेट करें
+Feature.PrivateServers.Description.AnyFriendCanJoin,"कोई भी फ़्रेंड बिना इनवाइट के कभी भी जॉइन कर सकता है. यह वैसे ही काम करता है, जैसे आपके सर्वर की सेटिंग्स में फ़्रेंड्स को परमिशन दी जाती है."
 Feature.PrivateServers.Description.FriendsAllowed,आपके फ़्रेंड्स की लिस्ट में शामिल कोई भी व्यक्ति बिना इनवाइट के जॉइन कर सकता है
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studio में प्राइवेट सर्वर नहीं खरीदे जा सकते.
 Feature.PrivateServers.Description.VipServersNotSupported,इस गेम के लिए प्राइवेट सर्वर इस्तेमाल नहीं किए जा सकते.
@@ -5237,6 +5255,7 @@ Feature.PrivateServers.Heading.ConfigurePrivateServer,प्राइवेट �
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,इस लिंक वाला कोई भी व्यक्ति जॉइन कर सकता है
 Feature.PrivateServers.Label.FriendsAllowed,फ़्रेंड्स की परमिशन है
 Feature.PrivateServers.Label.InThisServer,इस सर्वर में
+Feature.PrivateServers.Label.LetAllFriendsJoin,सभी फ़्रेंड्स को जॉइन करने दें
 Feature.PrivateServers.Label.OwnersServer,{displayName} का सर्वर
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,प्राइवेट सर्वर लिंक जेनरेट करें
 Feature.PrivateServers.Label.PrivateServerLink,प्राइवेट सर्वर लिंक

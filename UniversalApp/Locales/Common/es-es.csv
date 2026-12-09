@@ -4691,6 +4691,23 @@ Feature.Moments.Label.VoiceTimeoutBody,Se agotó el tiempo de espera para la gen
 Feature.Moments.Label.VoiceTooManyNumbersError,El script contiene demasiados números
 Feature.Moments.Label.WriteComment,Escribe un comentario
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,
+Feature.Moments.Reframe.Distance.Far,Lejos
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,Dirección inversa
+Feature.Moments.Reframe.Editor.Section.Adjust,Ajustes de la cámara
+Feature.Moments.Reframe.Editor.Section.Camera,Elige una cámara
+Feature.Moments.Reframe.Editor.Section.Distance,Distancia
+Feature.Moments.Reframe.Editor.Section.Frame,Recortar
+Feature.Moments.Reframe.Editor.Title,Reencuadrar
+Feature.Moments.Reframe.Preset.Above,Arriba
+Feature.Moments.Reframe.Preset.Action,Toma de acción
+Feature.Moments.Reframe.Preset.Drone,Dron
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,Frontal
+Feature.Moments.Reframe.Preset.Orbit,Órbita
+Feature.Moments.Reframe.Preset.YourCamera,Tu cámara
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Comentarios
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ comentarios
 Feature.Moments.Title.CommentsWithCount,{count} comentarios
@@ -5249,6 +5266,7 @@ Feature.Premium.Message.SomethingWentWrong,
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,Gratis con Plus
 Feature.PrivateServers.Action.Generate,Generar
+Feature.PrivateServers.Description.AnyFriendCanJoin,Cualquier amistad puede unirse en cualquier momento sin una invitación. Esto funciona igual que la opción Amistades permitidas en la configuración de tu servidor.
 Feature.PrivateServers.Description.FriendsAllowed,Cualquier persona de tu lista de amistades puede unirse sin una invitación
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Las compras de servidores privados no son compatibles en Studio.
 Feature.PrivateServers.Description.VipServersNotSupported,Este juego no es compatible con servidores privados.
@@ -5256,6 +5274,7 @@ Feature.PrivateServers.Heading.ConfigurePrivateServer,Configurar servidor privad
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,Cualquier persona con este enlace puede unirse
 Feature.PrivateServers.Label.FriendsAllowed,Amistades permitidas
 Feature.PrivateServers.Label.InThisServer,En este servidor
+Feature.PrivateServers.Label.LetAllFriendsJoin,Permitir que todos los amigos se unan
 Feature.PrivateServers.Label.OwnersServer,Servidor de {displayName}
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,Generar un enlace al servidor privado
 Feature.PrivateServers.Label.PrivateServerLink,Enlace al servidor privado

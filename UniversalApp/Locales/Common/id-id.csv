@@ -4689,6 +4689,23 @@ Feature.Moments.Label.VoiceTimeoutBody,Waktu pembuatan voiceover habis.
 Feature.Moments.Label.VoiceTooManyNumbersError,Skrip berisi terlalu banyak angka
 Feature.Moments.Label.WriteComment,Tulis komentar
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,Dekat
+Feature.Moments.Reframe.Distance.Far,Jauh
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,Arah terbalik
+Feature.Moments.Reframe.Editor.Section.Adjust,Penyesuaian kamera
+Feature.Moments.Reframe.Editor.Section.Camera,Pilih kamera
+Feature.Moments.Reframe.Editor.Section.Distance,Jarak
+Feature.Moments.Reframe.Editor.Section.Frame,Pangkas
+Feature.Moments.Reframe.Editor.Title,Ubah bingkai
+Feature.Moments.Reframe.Preset.Above,Atas
+Feature.Moments.Reframe.Preset.Action,Foto aksi
+Feature.Moments.Reframe.Preset.Drone,Drone
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,
+Feature.Moments.Reframe.Preset.Orbit,Orbit
+Feature.Moments.Reframe.Preset.YourCamera,Kameramu
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Komentar
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ komentar
 Feature.Moments.Title.CommentsWithCount,{count} komentar
@@ -5247,6 +5264,7 @@ Feature.Premium.Message.SomethingWentWrong,
 Feature.PrivateServers.Action.CreatePrivateServer,Buat Server Pribadi
 Feature.PrivateServers.Action.FreeWithBlackbird,Gratis dengan Plus
 Feature.PrivateServers.Action.Generate,
+Feature.PrivateServers.Description.AnyFriendCanJoin,Teman mana pun bisa bergabung kapan saja tanpa undangan. Pengaturan ini berfungsi sama seperti opsi Teman diizinkan di pengaturan servermu.
 Feature.PrivateServers.Description.FriendsAllowed,Siapa pun di daftar temanmu dapat bergabung tanpa undangan
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Pembelian server privat tidak didukung di Studio.
 Feature.PrivateServers.Description.VipServersNotSupported,Game ini tidak mendukung server privat.
@@ -5254,6 +5272,7 @@ Feature.PrivateServers.Heading.ConfigurePrivateServer,Konfigurasi Server Privat
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,Siapa pun yang memiliki link ini dapat bergabung
 Feature.PrivateServers.Label.FriendsAllowed,Teman diizinkan
 Feature.PrivateServers.Label.InThisServer,Di server ini
+Feature.PrivateServers.Label.LetAllFriendsJoin,Izinkan semua teman bergabung
 Feature.PrivateServers.Label.OwnersServer,Server {displayName}
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,Buat link server privat
 Feature.PrivateServers.Label.PrivateServerLink,Link server privat

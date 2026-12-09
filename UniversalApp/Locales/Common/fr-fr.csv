@@ -4691,6 +4691,23 @@ Feature.Moments.Label.VoiceTimeoutBody,La génération de la voix off a expiré.
 Feature.Moments.Label.VoiceTooManyNumbersError,Le script contient trop de chiffres
 Feature.Moments.Label.WriteComment,Écrire un commentaire
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,Proche
+Feature.Moments.Reframe.Distance.Far,Éloignée
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,Inverser la direction
+Feature.Moments.Reframe.Editor.Section.Adjust,Réglages de la caméra
+Feature.Moments.Reframe.Editor.Section.Camera,Choisir une caméra
+Feature.Moments.Reframe.Editor.Section.Distance,Distance
+Feature.Moments.Reframe.Editor.Section.Frame,Cadrage
+Feature.Moments.Reframe.Editor.Title,Recadrer
+Feature.Moments.Reframe.Preset.Above,Plongée
+Feature.Moments.Reframe.Preset.Action,Plan d'action
+Feature.Moments.Reframe.Preset.Drone,Drone
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,De face
+Feature.Moments.Reframe.Preset.Orbit,Orbital
+Feature.Moments.Reframe.Preset.YourCamera,Ta caméra
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Commentaires
 Feature.Moments.Title.CommentsWithCappedCount,+{count} commentaires
 Feature.Moments.Title.CommentsWithCount,{count} commentaires
@@ -5249,6 +5266,7 @@ Feature.Premium.Message.SomethingWentWrong,
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,Gratuit avec Plus
 Feature.PrivateServers.Action.Generate,Générer
+Feature.PrivateServers.Description.AnyFriendCanJoin,"Tes amis peuvent rejoindre ton serveur à tout moment, sans invitation. Cette option fonctionne comme l'option Amis autorisés dans les paramètres de ton serveur."
 Feature.PrivateServers.Description.FriendsAllowed,Tous les amis de ta liste peuvent rejoindre le serveur sans invitation
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studio ne prend pas en charge les achats de serveurs privés.
 Feature.PrivateServers.Description.VipServersNotSupported,Ce jeu ne prend pas en charge les serveurs privés.
@@ -5256,6 +5274,7 @@ Feature.PrivateServers.Heading.ConfigurePrivateServer,Configurer le Serveur Priv
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,Toute personne avec ce lien peut rejoindre le serveur
 Feature.PrivateServers.Label.FriendsAllowed,Amis autorisés
 Feature.PrivateServers.Label.InThisServer,Sur ce serveur
+Feature.PrivateServers.Label.LetAllFriendsJoin,Autoriser tous tes amis
 Feature.PrivateServers.Label.OwnersServer,Serveur crée par {displayName}
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,Générer un lien de serveur privé
 Feature.PrivateServers.Label.PrivateServerLink,Lien du serveur privé

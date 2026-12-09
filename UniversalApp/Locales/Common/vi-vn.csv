@@ -4691,6 +4691,23 @@ Feature.Moments.Label.VoiceTimeoutBody,Đã hết thời gian chờ tạo phần
 Feature.Moments.Label.VoiceTooManyNumbersError,Tập lệnh chứa quá nhiều chữ số
 Feature.Moments.Label.WriteComment,Viết bình luận
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,Gần
+Feature.Moments.Reframe.Distance.Far,Xa
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,Đảo ngược hướng
+Feature.Moments.Reframe.Editor.Section.Adjust,Điều chỉnh camera
+Feature.Moments.Reframe.Editor.Section.Camera,Chọn camera
+Feature.Moments.Reframe.Editor.Section.Distance,Khoảng cách
+Feature.Moments.Reframe.Editor.Section.Frame,Đổi tỷ lệ khung hình
+Feature.Moments.Reframe.Editor.Title,Chỉnh góc máy
+Feature.Moments.Reframe.Preset.Above,Quay từ trên xuống
+Feature.Moments.Reframe.Preset.Action,Góc quay hành động
+Feature.Moments.Reframe.Preset.Drone,Góc quay rộng từ trên cao xuống
+Feature.Moments.Reframe.Preset.Follow,Quay sau lưng
+Feature.Moments.Reframe.Preset.Front,Quay trước mặt
+Feature.Moments.Reframe.Preset.Orbit,Quay tròn quanh chủ thể
+Feature.Moments.Reframe.Preset.YourCamera,Góc quay của bạn
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Bình luận
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ bình luận
 Feature.Moments.Title.CommentsWithCount,{count} bình luận
@@ -5249,6 +5266,7 @@ Feature.Premium.Message.SomethingWentWrong,
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,Miễn phí khi có gói Plus
 Feature.PrivateServers.Action.Generate,
+Feature.PrivateServers.Description.AnyFriendCanJoin,Bất kỳ người bạn nào cũng có thể tham gia vào bất cứ lúc nào mà không cần lời mời. Tính năng này hoạt động tương tự như tùy chọn Cho phép bạn bè tham gia trong cài đặt máy chủ của bạn.
 Feature.PrivateServers.Description.FriendsAllowed,Bất cứ ai trong danh sách bạn bè của bạn đều có thể tham gia mà không cần lời mời
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Không hỗ trợ giao dịch mua máy chủ riêng tư trong Studio.
 Feature.PrivateServers.Description.VipServersNotSupported,Trò chơi này không hỗ trợ máy chủ riêng.
@@ -5256,6 +5274,7 @@ Feature.PrivateServers.Heading.ConfigurePrivateServer,Điều Chỉnh Máy Chủ
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,Bất cứ ai có đường liên kết này đều có thể tham gia
 Feature.PrivateServers.Label.FriendsAllowed,Cho phép bạn bè tham gia
 Feature.PrivateServers.Label.InThisServer,Trong máy chủ này
+Feature.PrivateServers.Label.LetAllFriendsJoin,Cho phép tất cả bạn bè tham gia
 Feature.PrivateServers.Label.OwnersServer,Máy chủ của {displayName}
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,Tạo đường liên kết đến máy chủ riêng
 Feature.PrivateServers.Label.PrivateServerLink,Đường liên kết đến máy chủ riêng

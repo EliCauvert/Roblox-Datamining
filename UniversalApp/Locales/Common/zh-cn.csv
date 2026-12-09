@@ -4669,6 +4669,23 @@ Feature.Moments.Label.VoiceTimeoutBody,旁白生成超时。
 Feature.Moments.Label.VoiceTooManyNumbersError,脚本包含的数字过多
 Feature.Moments.Label.WriteComment,留下评论
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,
+Feature.Moments.Reframe.Distance.Far,远
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,反向
+Feature.Moments.Reframe.Editor.Section.Adjust,镜头调整
+Feature.Moments.Reframe.Editor.Section.Camera,选择镜头
+Feature.Moments.Reframe.Editor.Section.Distance,距离
+Feature.Moments.Reframe.Editor.Section.Frame,裁剪
+Feature.Moments.Reframe.Editor.Title,重新构图
+Feature.Moments.Reframe.Preset.Above,上方
+Feature.Moments.Reframe.Preset.Action,动作镜头
+Feature.Moments.Reframe.Preset.Drone,无人机
+Feature.Moments.Reframe.Preset.Follow,跟随
+Feature.Moments.Reframe.Preset.Front,前方
+Feature.Moments.Reframe.Preset.Orbit,轨道
+Feature.Moments.Reframe.Preset.YourCamera,你的镜头
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,评论
 Feature.Moments.Title.CommentsWithCappedCount,超过 {count} 条评论
 Feature.Moments.Title.CommentsWithCount,{count} 条评论
@@ -5227,6 +5244,7 @@ Feature.Premium.Message.SomethingWentWrong,
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,Plus 订阅用户免费
 Feature.PrivateServers.Action.Generate,生成
+Feature.PrivateServers.Description.AnyFriendCanJoin,任何好友都可以随时加入，无需邀请。此功能与服务器设置中“允许好友加入”的运作方式相同。
 Feature.PrivateServers.Description.FriendsAllowed,你的好友列表中的任何人都无需邀请即可加入
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studio 中不支持购买私人服务器。
 Feature.PrivateServers.Description.VipServersNotSupported,此游戏不支持私人服务器。
@@ -5234,6 +5252,7 @@ Feature.PrivateServers.Heading.ConfigurePrivateServer,配置私人服务器
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,任何有此链接的人都可以加入
 Feature.PrivateServers.Label.FriendsAllowed,允许好友加入
 Feature.PrivateServers.Label.InThisServer,在此服务器中
+Feature.PrivateServers.Label.LetAllFriendsJoin,让所有好友加入
 Feature.PrivateServers.Label.OwnersServer,{displayName}的服务器
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,生成私人服务器链接
 Feature.PrivateServers.Label.PrivateServerLink,私人服务器链接

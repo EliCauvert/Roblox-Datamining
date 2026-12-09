@@ -21,6 +21,7 @@ local ShouldUseTopPaddingModule = require(Utils.shouldUseTopPadding)
 local TextStyleModule = require(Utils.TextStyle)
 local MarkdownTableModule = require(script.Parent.Parent.NodeRenderers.MarkdownTable)
 local RenderInlineModule = require(script.Parent.Parent.NodeRenderers.renderInline)
+local RecycledElementsModule = require(script.Parent.Parent.NodeRenderers.recycledElements)
 local BulletList = MarkdownCoreModule.Components.BulletList
 local GetBaseTextElementEngineTagsFunction = TextStyleModule.getBaseTextElementEngineTags
 local GetCodeTextStylesFunction = TextStyleModule.getCodeTextStyles
@@ -36,7 +37,7 @@ local _UDim2 = UDim2.fromOffset(16, 16)
 local Code = Enum.Font.Code
 local _Font = Font.new("rbxasset://fonts/families/BuilderMono.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
 
-local function v33(p1)
+local function v34(p1)
 	print(`[Default link callback]: URL [{p1}] is clicked`)
 end
 
@@ -49,7 +50,7 @@ local function _(p1, p2)
 end
 
 local function render(JoinResult, JoinDeepResult)
-	-- upvalues: FFlagMarkdownTables (copy), MarkdownRendererModule (copy), GetNodeTypeConfigModule (copy)
+	-- upvalues: FFlagMarkdownTables (copy), MarkdownRendererModule (copy), GetNodeTypeConfigModule (copy), IsInlineElementFunction (copy)
 	if not JoinResult then
 		return nil
 	end
@@ -62,8 +63,9 @@ local function render(JoinResult, JoinDeepResult)
 	end
 	local RendererResult = Renderer(JoinResult, JoinDeepResult)
 	local NodeTypeConfigModule = GetNodeTypeConfigModule(JoinResult)
+	local IsElement = if JoinDeepResult.recycledInlineLayout then JoinDeepResult.recycledInlineLayout.isElement else IsInlineElementFunction
 	
-	if NodeTypeConfigModule and not NodeTypeConfigModule.validateRenderResult(RendererResult) then
+	if NodeTypeConfigModule and not NodeTypeConfigModule.validateRenderResult(RendererResult, IsElement) then
 		warn(`Invalid render result for node: {JoinResult.name} {JoinResult.text} of type: {JoinResult.type}`)
 	end
 	return RendererResult
@@ -139,15 +141,8 @@ local MemoizeResult = DashModule.memoize(function(Text)
 end)
 
 local function renderText(p3, p4)
-	-- upvalues: ProcessSoftBreaksModule (copy), GetBaseTextElementEngineTagsFunction (copy), Flags (copy), BuilderSans (copy), SelectableTextElement (copy), TextElement (copy)
-	local config = {
-		LayoutOrder = p3.index,
-		Text = ProcessSoftBreaksModule(p3.text),
-		EngineTags = GetBaseTextElementEngineTagsFunction(p4.textStyles)
-	}
-	local FontStyle = {}
+	-- upvalues: Flags (copy), BuilderSans (copy), RecycledElementsModule (copy), ProcessSoftBreaksModule (copy), GetBaseTextElementEngineTagsFunction (copy), SelectableTextElement (copy), TextElement (copy)
 	local FontFace = nil
-	
 	if Flags.FFlagMarkdownAssistantParity then
 		FontFace = p4.textStyles.fontFace
 	else
@@ -155,22 +150,31 @@ local function renderText(p3, p4)
 		local FontFace1 = TextStyles.fontFace or TextStyles.font
 		FontFace = if typeof(FontFace1) == "Font" then FontFace1 elseif FontFace1 then Font.fromEnum(FontFace1) else Font.fromEnum(BuilderSans)
 	end
-	FontStyle.Font = FontFace
-	FontStyle.FontSize = p4.textStyles.textSize
-	config.fontStyle = FontStyle
-	config.textStyle = {
-		Color3 = if typeof(p4.textStyles.color) == "string" then Color3.fromHex(p4.textStyles.color) else p4.textStyles.color,
-		Transparency = p4.textStyles.transparency
-	}
-	config.viewTags = p4.textStyles.viewTags
-	config.tag = if Flags.FFlagMarkdownTables then p4.textStyles.textTags else nil
+	local _Color3 = if typeof(p4.textStyles.color) == "string" then Color3.fromHex(p4.textStyles.color) else p4.textStyles.color
 	
-	return if p4.textStyles.selectable then SelectableTextElement.new(config) else TextElement.new(config)
+	if p4.recycledInlineLayout then
+		return RecycledElementsModule.text(p4.recycledInlineLayout, p3, p4.textStyles, FontFace, _Color3)
+	else
+		local config = {
+			LayoutOrder = p3.index,
+			Text = ProcessSoftBreaksModule(p3.text),
+			EngineTags = GetBaseTextElementEngineTagsFunction(p4.textStyles),
+			fontStyle = { Font = FontFace, FontSize = p4.textStyles.textSize },
+			textStyle = {
+				Color3 = _Color3,
+				Transparency = p4.textStyles.transparency
+			},
+			viewTags = p4.textStyles.viewTags,
+			tag = if Flags.FFlagMarkdownTables then p4.textStyles.textTags else nil
+		}
+		
+		return if p4.textStyles.selectable then SelectableTextElement.new(config) else TextElement.new(config)
+	end
 end
 
-local function renderHardBreak()
+local function renderHardBreak(_, p3)
 	-- upvalues: HardBreakElement (copy)
-	return HardBreakElement
+	return if p3.recycledInlineLayout then p3.recycledInlineLayout.HardBreak else HardBreakElement
 end
 
 MarkdownRendererModule.defaultRenderers = {
@@ -347,18 +351,19 @@ MarkdownRendererModule.defaultRenderers = {
 	end,
 	TEXT = renderText,
 	LINK = function(p3, p4)
-		-- upvalues: MergeContextsModule (copy), DashModule (copy), IsInlineElementFunction (copy), HardBreakElement (copy), LinkElement (copy)
+		-- upvalues: MergeContextsModule (copy), RecycledElementsModule (copy), DashModule (copy), IsInlineElementFunction (copy), HardBreakElement (copy), LinkElement (copy)
 		local Url = p3.attributes and p3.attributes.url or (p3.url or "")
+		local ProcessChildrenResult = p4.processChildren(p3, MergeContextsModule(p4, { textStyles = { color = p4.linkStyles.linkColor } }))
 		
-		return LinkElement.new(DashModule.filter(p4.processChildren(p3, MergeContextsModule(p4, { textStyles = { color = p4.linkStyles.linkColor } })), function(HardBreakElement1): boolean
+		local function onActivated()
+			-- upvalues: p4 (copy), Url (copy)
+			p4.linkCallback(Url)
+		end
+		
+		return if p4.recycledInlineLayout then RecycledElementsModule.link(p4.recycledInlineLayout, ProcessChildrenResult, onActivated) else LinkElement.new(DashModule.filter(ProcessChildrenResult, function(HardBreakElement1): boolean
 			-- upvalues: IsInlineElementFunction (upval), HardBreakElement (upval)
 			return IsInlineElementFunction(HardBreakElement1) and HardBreakElement1 ~= HardBreakElement
-		end), {
-			onActivated = function()
-				-- upvalues: p4 (copy), Url (copy)
-				p4.linkCallback(Url)
-			end
-		})
+		end), { onActivated = onActivated })
 	end,
 	LIST = function(p3, p4)
 		-- upvalues: ReactModule (copy), View (copy), render (copy), DashModule (copy), BulletList (copy), Flags (copy), BuilderSans (copy), ShouldUseTopPaddingModule (copy)
@@ -459,20 +464,28 @@ MarkdownRendererModule.defaultRenderers = {
 		})
 	end,
 	IMAGE = function(p5, p6)
-		-- upvalues: ImageElement (copy)
-		return ImageElement.new({
-			LayoutOrder = p5.index,
-			Image = p5.attributes and p5.attributes.url or (p5.url or nil),
-			Size = p6.imageStyles.size,
-			backgroundStyle = {
-				Transparency = p6.imageStyles.backgroundTransparency,
-				Color3 = p6.imageStyles.backgroundColor3
-			},
-			imageStyle = { Transparency = p6.imageStyles.transparency },
-			ScaleType = p6.imageStyles.scaleType,
-			ResampleMode = p6.imageStyles.resampleMode,
-			tag = p6.imageStyles.tags
-		})
+		-- upvalues: _UDim2 (copy), RecycledElementsModule (copy), ImageElement (copy)
+		local Url = p5.attributes and p5.attributes.url or (p5.url or nil)
+		
+		if p6.recycledInlineLayout then
+			local Size = p6.imageStyles.size or _UDim2
+			
+			return RecycledElementsModule.image(p6.recycledInlineLayout, Url, Size.X.Offset, Size.Y.Offset, p6.imageStyles)
+		else
+			return ImageElement.new({
+				LayoutOrder = p5.index,
+				Image = Url,
+				Size = p6.imageStyles.size,
+				backgroundStyle = {
+					Transparency = p6.imageStyles.backgroundTransparency,
+					Color3 = p6.imageStyles.backgroundColor3
+				},
+				imageStyle = { Transparency = p6.imageStyles.transparency },
+				ScaleType = p6.imageStyles.scaleType,
+				ResampleMode = p6.imageStyles.resampleMode,
+				tag = p6.imageStyles.tags
+			})
+		end
 	end,
 	TAG = require(script.Parent.Parent.NodeRenderers.renderTag),
 	BREAK = renderHardBreak,
@@ -489,7 +502,7 @@ if Flags.FFlagMarkdownTagFallbacks then
 	MarkdownRendererModule.defaultRenderers.ACTION = renderText
 end
 function MarkdownRendererModule.render(p5, p6)
-	-- upvalues: MarkdownRendererModule (copy), Flags (copy), NormalizeStyleFontFunction (copy), DashModule (copy), _Font (copy), BuilderSans (copy), Code (copy), _UDim2 (copy), v33 (copy), processChildren (copy), FFlagMarkdownTables (copy), render (copy)
+	-- upvalues: MarkdownRendererModule (copy), Flags (copy), NormalizeStyleFontFunction (copy), DashModule (copy), _Font (copy), BuilderSans (copy), Code (copy), _UDim2 (copy), v34 (copy), processChildren (copy), FFlagMarkdownTables (copy), render (copy)
 	MarkdownRendererModule.renderers = p6.userRenderers
 	local Copy = table.clone(p6.markdownRendererProps or {})
 	local config = nil
@@ -541,9 +554,10 @@ function MarkdownRendererModule.render(p5, p6)
 		linkStyles = {
 			linkColor = `#{p6.tokens.Color.Content.Link.Color3:ToHex()}`
 		},
-		linkCallback = p6.linkCallback or v33,
+		linkCallback = p6.linkCallback or v34,
 		colorScheme = p6.colorScheme,
-		processChildren = processChildren
+		processChildren = processChildren,
+		recycledInlineLayout = p6.recycledInlineLayout
 	}, Copy)
 	
 	if FFlagMarkdownTables then

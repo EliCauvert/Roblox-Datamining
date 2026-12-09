@@ -4674,6 +4674,23 @@ Feature.Moments.Label.VoiceTimeoutBody,การสร้างเสียง�
 Feature.Moments.Label.VoiceTooManyNumbersError,สคริปต์มีตัวเลขมากเกินไป
 Feature.Moments.Label.WriteComment,เขียนความคิดเห็น
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Distance.Close,ใกล้
+Feature.Moments.Reframe.Distance.Far,ไกล
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,กลับทิศทาง
+Feature.Moments.Reframe.Editor.Section.Adjust,การปรับแต่งมุมกล้อง
+Feature.Moments.Reframe.Editor.Section.Camera,เลือกกล้อง
+Feature.Moments.Reframe.Editor.Section.Distance,ระยะทาง
+Feature.Moments.Reframe.Editor.Section.Frame,ครอบตัด
+Feature.Moments.Reframe.Editor.Title,ปรับเฟรม
+Feature.Moments.Reframe.Preset.Above,ด้านบน
+Feature.Moments.Reframe.Preset.Action,ตัดสลับมุมกล้อง
+Feature.Moments.Reframe.Preset.Drone,โดรน
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,
+Feature.Moments.Reframe.Preset.Orbit,ออร์บิต
+Feature.Moments.Reframe.Preset.YourCamera,กล้องของคุณ
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,ความคิดเห็น
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ ความคิดเห็น
 Feature.Moments.Title.CommentsWithCount,{count} ความคิดเห็น
@@ -5232,6 +5249,7 @@ Feature.Premium.Message.SomethingWentWrong,
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,ฟรีเมื่อสมัคร Plus
 Feature.PrivateServers.Action.Generate,
+Feature.PrivateServers.Description.AnyFriendCanJoin,"เพื่อนทุกคนเข้าร่วมได้ทุกเมื่อโดยไม่ต้องมีคำเชิญ เช่นเดียวกับการเปิด ""อนุญาตให้เพื่อนเข้าร่วม"" ในการตั้งค่าเซิร์ฟเวอร์"
 Feature.PrivateServers.Description.FriendsAllowed,ทุกคนในรายชื่อเพื่อนของคุณสามารถเข้าร่วมได้โดยไม่ต้องมีคำเชิญ
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studio ไม่รองรับการซื้อเซิร์ฟเวอร์ส่วนตัว
 Feature.PrivateServers.Description.VipServersNotSupported,เกมนี้ไม่รองรับเซิร์ฟเวอร์ส่วนตัว
@@ -5239,6 +5257,7 @@ Feature.PrivateServers.Heading.ConfigurePrivateServer,กำหนดค่า�
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,ทุกคนที่มีลิงก์นี้สามารถเข้าร่วมได้
 Feature.PrivateServers.Label.FriendsAllowed,อนุญาตเพื่อน
 Feature.PrivateServers.Label.InThisServer,ในเซิร์ฟเวอร์นี้
+Feature.PrivateServers.Label.LetAllFriendsJoin,ให้เพื่อนทุกคนเข้าร่วมได้
 Feature.PrivateServers.Label.OwnersServer,เซิร์ฟเวอร์ของ {displayName}
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,สร้างลิงก์ของเซิร์ฟเวอร์ส่วนตัว
 Feature.PrivateServers.Label.PrivateServerLink,ลิงก์ของเซิร์ฟเวอร์ส่วนตัว
