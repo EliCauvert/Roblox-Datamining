@@ -115,32 +115,33 @@ return {
 		end
 		local Lowered = string.lower(p3.action)
 		
-		if table.find(List, Lowered) then
-			return Lowered, nil
-		else
-			return nil, ("Unsupported action '%s'."):format(p3.action)
-		end
-	end,
-	checkStringFields = function(p3, List): string?
 		for _, value in List do
-			if p3[value] ~= nil and typeof(p3[value]) ~= "string" then
+			if string.lower(value) == Lowered then
+				return value, nil
+			end
+		end
+		return nil, ("Unsupported action '%s'."):format(p3.action)
+	end,
+	checkStringFields = function(p4, List): string?
+		for _, value in List do
+			if p4[value] ~= nil and typeof(p4[value]) ~= "string" then
 				return ("%s must be a string."):format(value)
 			end
 		end
 		return nil
 	end,
-	createRequestFinder = function(p4)
+	createRequestFinder = function(p5)
 		-- upvalues: findRequestInTurnState (copy)
-		return function(p5, p6)
-			-- upvalues: findRequestInTurnState (upval), p4 (copy)
-			return findRequestInTurnState(p5, p4, p6)
+		return function(p6, p7)
+			-- upvalues: findRequestInTurnState (upval), p5 (copy)
+			return findRequestInTurnState(p6, p5, p7)
 		end
 	end,
-	formatResultContent = function(p4)
+	formatResultContent = function(p5)
 		-- upvalues: HttpService (copy)
-		local Action = if typeof(p4) == "table" and typeof(p4.action) == "string" then p4.action else "unknown"
-		local Kind = if typeof(p4) == "table" and typeof(p4.kind) == "string" then p4.kind else nil
-		local Success, Result = pcall(HttpService.JSONEncode, HttpService, p4)
+		local Action = if typeof(p5) == "table" and typeof(p5.action) == "string" then p5.action else "unknown"
+		local Kind = if typeof(p5) == "table" and typeof(p5.kind) == "string" then p5.kind else nil
+		local Success, Result = pcall(HttpService.JSONEncode, HttpService, p5)
 		
 		if Success and #Result <= 524288 then
 			return { text = Result }, false
@@ -169,7 +170,7 @@ return {
 			})
 		}
 	end,
-	getActionKind = function(p4): string
-		return if p4 == "list" then "read" else "mutation"
+	getActionKind = function(p5): string
+		return if p5 == "list" then "read" else "mutation"
 	end
 }

@@ -571,7 +571,6 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Codes verzilveren
 CommonUI.Features.Label.ReportLogs,Meldingslogboeken
 CommonUI.Features.Label.ReportLogsSentenceCase,
-CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,Verzonden
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,Voorwaarden
@@ -579,7 +578,7 @@ CommonUI.Features.Label.TermsOfUse,Gebruiksvoorwaarden
 CommonUI.Features.Label.TheHunt,Roblox-evenementen
 CommonUI.Features.Label.Trades,Ruilen
 CommonUI.Features.Label.Unchecked,Niet geverifieerd
-CommonUI.Features.Label.X,
+CommonUI.Features.Label.X,Roblox Plus
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Verbinding maken met
 CommonUI.Features.NavBar.Build,Bouwen
@@ -646,6 +645,8 @@ CoreScripts.Ads.Label.SkipIn,Overslaan over {RBX_NUMBER}
 CoreScripts.Ads.Label.SkipToGameIn,Doorgaan naar game over {RBX_NUMBER} sec
 CoreScripts.Ads.Label.SponsoredAds,Gesponsord
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"Gesponsorde ervaringsen worden betaald door makers. Gebruikers in de EU krijgen die te zien op basis van algemene informatie over je apparaattype, locatie en demografische gegevens. Buiten de EU worden dit soort advertenties ook getoond op basis van aanvullende informatie."
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,Plaatshouder voor preroll-advertentie
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,Advertentiesimulatie in-/uitschakelen in Player Emulator
 CoreScripts.Ads.Label.Teleporting,Teleporteren...
 CoreScripts.Ads.Label.WhyThisAd,Waarom deze advertentie?
 CoreScripts.AssetPreviewView.Action.ResetView,Weergave resetten
@@ -1366,7 +1367,6 @@ CoreScripts.TopBar.RobloxPermissionErrorHeader,Toegang tot camera toestaan
 CoreScripts.TopBar.SelfViewLabel,Zelfweergave
 CoreScripts.TopBar.ShowChat,Chat weergeven
 CoreScripts.TopBar.Title.ExperienceControls,Ervaringsbesturing
-CoreScripts.TopBar.ToggleMic,Jezelf dempen/dempen ongedaan maken
 CoreScripts.TopBar.Traversal.BackButtonDefault,Vorige ervaring
 CoreScripts.TopBar.Traversal.History,Geschiedenis
 CoreScripts.VRFTUX.Action.Next,
@@ -2121,11 +2121,14 @@ Feature.AvatarSwitcher.Message.SelectAvatar,Selecteer een avatar
 Feature.AvatarSwitcher.Message.SwitchingDeferred,Je ziet deze avatar na je volgende respawn of wanneer je deelneemt aan een ervaring. Je kunt op elk moment van avatar wisselen.
 Feature.AvatarSwitcher.Message.UnknownSupport,"Je kunt je avatar nog steeds wisselen, maar deze wordt mogelijk niet correct weergegeven in deze ervaring."
 Feature.AvatarSwitcher.Message.Unsupported,Deze ervaring maakt gebruik van een aangepaste avatar en ondersteunt geen Roblox-avatars.
+Feature.AvatarWorkshop.Action.AddAvatar,Avatar toevoegen
 Feature.AvatarWorkshop.Action.EditAvatar,Avatar bewerken
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,Deze avatar toevoegen aan je avatars?
+Feature.AvatarWorkshop.Description.AddAvatarFirst,Deze look zit nog niet in je avatars. Voeg deze toe als een nieuwe avatar. Daarna kun je deze vastzetten op {gameName}.
 Feature.AvatarWorkshop.Description.PinAvatarToGame,Je gebruikt deze avatar elke keer dat je deelneemt aan {gameName}. Je profielavatar verandert niet.
 Feature.AvatarWorkshop.Heading.AddAvatar,Avatar toevoegen?
+Feature.AvatarWorkshop.Heading.AddAvatarFirst,Voeg eerst deze avatar toe
 Feature.AvatarWorkshop.Heading.Customize,Aanpassen
 Feature.AvatarWorkshop.Heading.PinAvatarToGame,Avatar vastpinnen op {gameName}
 Feature.AvatarWorkshop.Heading.YourAvatars,Je avatars
@@ -3496,6 +3499,7 @@ Feature.Durables.PartiallyExpiredItems.BodyText,Sommige items in deze opgeslagen
 Feature.Durables.PartiallyExpiredItems.TitleText,Items verlopen
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} dagen (start na aankoop)
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,
+Feature.EditUserBio.Label.Title,Bio bewerken
 Feature.EmptyStatePage.Message.NoInternet,Geen internetverbinding
 Feature.EnhancedVideo.Label.Ad,Ad
 Feature.ExperienceDetails.Action.ExitFullScreen,Volledig scherm afsluiten
@@ -4199,8 +4203,6 @@ Feature.Moments.Label.HowToUseCaptureTitle,Zo gebruik je een opname
 Feature.Moments.Label.LinkCopied,Link gekopieerd
 Feature.Moments.Label.LinkCopyFailed,Link kon niet worden gekopieerd.
 Feature.Moments.Label.ModeratedRodeoBody,"We hebben dit moment verwijderd omdat het in strijd is met onze Communityrichtlijnen. Als je de regels kent en naleeft, blijven je momenten zichtbaar."
-Feature.Moments.Label.MomentDeletedBody,
-Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,Er is iets misgegaan.
 Feature.Moments.Label.MomentFailedToPostTitle,Moment kon niet worden gepost
 Feature.Moments.Label.MomentNoLongerAvailable,Dit moment is niet meer beschikbaar.
@@ -4268,23 +4270,6 @@ Feature.Moments.Label.VoiceTimeoutBody,De tijdslimiet voor het genereren van de 
 Feature.Moments.Label.VoiceTooManyNumbersError,Script bevat te veel getallen
 Feature.Moments.Label.WriteComment,Schrijf een reactie
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Distance.Close,Dichtbij
-Feature.Moments.Reframe.Distance.Far,Ver
-Feature.Moments.Reframe.Editor.Reset,
-Feature.Moments.Reframe.Editor.ReverseDirection,Richting omkeren
-Feature.Moments.Reframe.Editor.Section.Adjust,Camera-aanpassingen
-Feature.Moments.Reframe.Editor.Section.Camera,Een camera kiezen
-Feature.Moments.Reframe.Editor.Section.Distance,Afstand
-Feature.Moments.Reframe.Editor.Section.Frame,Bijsnijden
-Feature.Moments.Reframe.Editor.Title,Opnieuw kadreren
-Feature.Moments.Reframe.Preset.Above,Boven
-Feature.Moments.Reframe.Preset.Action,Actieshot
-Feature.Moments.Reframe.Preset.Drone,Drone
-Feature.Moments.Reframe.Preset.Follow,
-Feature.Moments.Reframe.Preset.Front,Voor
-Feature.Moments.Reframe.Preset.Orbit,Omloop
-Feature.Moments.Reframe.Preset.YourCamera,Jouw camera
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ reacties
 Feature.Moments.Title.CommentsWithCount,{count} reacties
@@ -4477,6 +4462,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Naam bijgewerkt.
+Feature.Profile.Heading.Bio,Biografie
 Feature.Profile.Heading.DisplayName,Schermnaam
 Feature.Profile.Heading.DisplayNameUpdated,Schermnaam bijgewerkt
 Feature.Profile.Heading.EditAgedUpDisplayName,Naam bewerken
@@ -4488,6 +4474,7 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,Gebruikersnaam bijgewerkt
+Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,Over {name}
 Feature.Profile.Label.AboutPlaceholder,Zeg iets ...
 Feature.Profile.Label.AddFriend,

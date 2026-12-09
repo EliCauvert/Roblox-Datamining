@@ -24,14 +24,13 @@ local UseMusicInfoModule = require(MomentsCreation.Hooks.useMusicInfo)
 local DockedEditorContextModule = require(MomentsCreation.Contexts.DockedEditorContext)
 local UseCreationFlowStringsModule = require(MomentsCreation.Hooks.useCreationFlowStrings)
 local FFlagMomentsCreationMusicEditorRedesignModule = require(MomentsCreation.Flags.FFlagMomentsCreationMusicEditorRedesign)
-local FFlagMomentsCreationStartAudioOnLoadModule = require(MomentsCreation.Flags.FFlagMomentsCreationStartAudioOnLoad)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local _ = require(Parent.MomentsTypes)
 local SegmentSelectorWidth = require(MomentsCreation.Constants).AudioWaveform.SegmentSelectorWidth
 local _UDim2 = UDim2.new(0, 48, 1, 0)
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseDeviceInsetsFunction (copy), UseCreationFlowStringsModule (copy), UseToggleStateFunction (copy), ReactModule (copy), UseMusicInfoModule (copy), UseEffectFunction (copy), SignalsModule (copy), UseCallbackFunction (copy), FFlagMomentsCreationStartAudioOnLoadModule (copy), UseMusicEditorControllerModule (copy), FFlagMomentsCreationMusicEditorRedesignModule (copy), UseContextFunction (copy), DockedEditorContextModule (copy), UseMemoFunction (copy), UseSignalBindingFunction (copy), View (copy), GradientBackdrop (copy), _UDim2 (copy), SegmentSelectorWidth (copy), WaveformModule (copy), Loading (copy), FoundationModule (copy), MusicPreviewItemModule (copy), EditorTopNavModule (copy), Button (copy)
+	-- upvalues: UseTokensFunction (copy), UseDeviceInsetsFunction (copy), UseCreationFlowStringsModule (copy), UseToggleStateFunction (copy), ReactModule (copy), UseMusicInfoModule (copy), UseEffectFunction (copy), SignalsModule (copy), UseCallbackFunction (copy), UseMusicEditorControllerModule (copy), FFlagMomentsCreationMusicEditorRedesignModule (copy), UseContextFunction (copy), DockedEditorContextModule (copy), UseMemoFunction (copy), UseSignalBindingFunction (copy), View (copy), GradientBackdrop (copy), _UDim2 (copy), SegmentSelectorWidth (copy), WaveformModule (copy), Loading (copy), FoundationModule (copy), MusicPreviewItemModule (copy), EditorTopNavModule (copy), Button (copy)
 	local Playback = p1.controller.preview.playback
 	local UseTokensResult = UseTokensFunction()
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
@@ -63,8 +62,8 @@ return function(p1)
 		UseToggleStateResult1.disable()
 	end, { Playback, UseToggleStateResult1.disable })
 	local UseCallbackResult2 = UseCallbackFunction(function()
-		-- upvalues: FFlagMomentsCreationStartAudioOnLoadModule (upval), UseRefResult (copy), p1 (copy), Playback (copy), UseToggleStateResult (copy)
-		if FFlagMomentsCreationStartAudioOnLoadModule and UseRefResult.current ~= p1.musicEdit.assetId then
+		-- upvalues: UseRefResult (copy), p1 (copy), Playback (copy), UseToggleStateResult (copy)
+		if UseRefResult.current ~= p1.musicEdit.assetId then
 			UseRefResult.current = p1.musicEdit.assetId
 			Playback.seek(0)
 		end

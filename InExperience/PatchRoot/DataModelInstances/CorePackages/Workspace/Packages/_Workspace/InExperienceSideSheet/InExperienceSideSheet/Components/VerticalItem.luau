@@ -14,10 +14,8 @@ local RegisterInGameMenuPeoplePageActionsModule = require(InExperienceSideSheet.
 local SideSheetBesideMenuPolicyModule = require(InExperienceSideSheet.Utils.sideSheetBesideMenuPolicy)
 local ToggleSideSheetModule = require(InExperienceSideSheet.Utils.toggleSideSheet)
 local FlagsModule = require(InExperienceSideSheet.Flags)
-local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagKeepSideSheetOpenBesideMenu = FlagsModule.FFlagKeepSideSheetOpenBesideMenu
 local FFlagSideSheetOpenPeoplePage = FlagsModule.FFlagSideSheetOpenPeoplePage
-local FFlagSideSheetFocusNav = SharedFlagsModule.FFlagSideSheetFocusNav
 
 local function _(People)
 	-- upvalues: GetSideSheetConfigStoreModule (copy), FFlagSideSheetOpenPeoplePage (copy), ConstantsModule (copy)
@@ -78,17 +76,8 @@ local _ = function(Callback: () -> ())
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), SideSheetBesideMenuPolicyModule (copy), activateBesideSideSheet (copy), FFlagSideSheetOpenPeoplePage (copy), ClosePeoplePageOpenedWithSideSheetModule (copy), ToggleSideSheetModule (copy), SidesheetAnalyticsModule (copy), AnalyticsConstantsModule (copy), FFlagSideSheetFocusNav (copy), View (copy), Text (copy)
-	local UseRefResult = if FFlagSideSheetFocusNav then ReactModule.useRef(nil) else nil
-	local UseResult = if FFlagSideSheetFocusNav then ReactModule.useCallback(function(Current)
-		-- upvalues: UseRefResult (copy), p1 (copy)
-		if UseRefResult then
-			UseRefResult.current = Current
-		end
-		if Current and p1.firstIntegrationToFocusCallback then
-			p1.firstIntegrationToFocusCallback(Current)
-		end
-	end, { p1.firstIntegrationToFocusCallback }) else nil
+	-- upvalues: ReactModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), SideSheetBesideMenuPolicyModule (copy), activateBesideSideSheet (copy), FFlagSideSheetOpenPeoplePage (copy), ClosePeoplePageOpenedWithSideSheetModule (copy), ToggleSideSheetModule (copy), SidesheetAnalyticsModule (copy), AnalyticsConstantsModule (copy), View (copy), Text (copy)
+	local UseRefResult = ReactModule.useRef(nil)
 	
 	return ReactModule.createElement(View, {
 		tag = "row align-y-center gap-none size-full-1000 padding-left-xsmall radius-medium",
@@ -108,11 +97,18 @@ return ReactModule.memo(function(p1)
 			ToggleSideSheetModule(false)
 			SidesheetAnalyticsModule.logSidesheetClosed(AnalyticsConstantsModule.Source.ItemSelected)
 		end, if FFlagKeepSideSheetOpenBesideMenu then { p1.onActivated, p1.sideSheetOpenBehavior } else { p1.onActivated }),
-		selection = if FFlagSideSheetFocusNav and p1.disableGamepadDirections then {
+		selection = if p1.disableGamepadDirections then {
 			NextSelectionRight = if p1.disableGamepadDirections.right then UseRefResult else nil,
 			NextSelectionLeft = if p1.disableGamepadDirections.left then UseRefResult else nil
 		} else nil,
-		ref = if FFlagSideSheetFocusNav then UseResult else nil
+		ref = ReactModule.useCallback(function(Current)
+			-- upvalues: UseRefResult (copy), p1 (copy)
+			UseRefResult.current = Current
+			
+			if Current and p1.firstIntegrationToFocusCallback then
+				p1.firstIntegrationToFocusCallback(Current)
+			end
+		end, { p1.firstIntegrationToFocusCallback })
 	}, {
 		IconContainer = ReactModule.createElement(View, {
 			tag = "align-x-center align-y-center size-1000",

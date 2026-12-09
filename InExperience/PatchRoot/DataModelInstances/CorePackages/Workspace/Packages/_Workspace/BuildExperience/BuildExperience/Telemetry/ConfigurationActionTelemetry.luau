@@ -1,6 +1,6 @@
 ﻿local SendBuildExperienceEventModule = require(script:FindFirstAncestor("BuildExperience").Telemetry.sendBuildExperienceEvent)
 
-local function getEventParameters(Action, p1, List)
+local function _(Action, p1, List)
 	local config = {
 		action = Action,
 		context = if p1 == nil then "unknown" else p1,
@@ -52,34 +52,71 @@ return {
 	getChangedFields = function(p2, p3): string
 		return if p2 and p3 then "title,description" elseif p2 then "title" else "description"
 	end,
-	sendClick = function(Action, p2, p3, p4)
-		-- upvalues: SendBuildExperienceEventModule (copy), getEventParameters (copy)
-		SendBuildExperienceEventModule("CONFIGURATION_ACTION_CLICK", p2, (getEventParameters(Action, p3, p4)))
+	getIsInExperience = function(): string
+		return if game.GameId == 0 then "false" else "true"
 	end,
-	sendSuccess = function(Action, p2, p3, p4)
-		-- upvalues: SendBuildExperienceEventModule (copy), getEventParameters (copy)
-		SendBuildExperienceEventModule("CONFIGURATION_ACTION_SUCCESS", p2, (getEventParameters(Action, p3, p4)))
+	sendClick = function(Action, p2, p3, List)
+		-- upvalues: SendBuildExperienceEventModule (copy)
+		local v1 = "CONFIGURATION_ACTION_CLICK"
+		local config = {
+			action = Action,
+			context = if p3 == nil then "unknown" else p3,
+			isInExperience = if game.GameId == 0 then "false" else "true"
+		}
+		
+		if List ~= nil then
+			for i, value in List do
+				config[i] = value
+			end
+		end
+		SendBuildExperienceEventModule(v1, p2, config)
 	end,
-	sendFailure = function(Action, p2, p3, p4, p5)
-		-- upvalues: getEventParameters (copy), SendBuildExperienceEventModule (copy)
-		local EventParameters = getEventParameters(Action, p4, p5)
-		EventParameters.reason = p3.reason
-		local Stage = p3.stage
+	sendSuccess = function(Action, p4, p5, List)
+		-- upvalues: SendBuildExperienceEventModule (copy)
+		local v2 = "CONFIGURATION_ACTION_SUCCESS"
+		local config = {
+			action = Action,
+			context = if p5 == nil then "unknown" else p5,
+			isInExperience = if game.GameId == 0 then "false" else "true"
+		}
+		
+		if List ~= nil then
+			for i, value in List do
+				config[i] = value
+			end
+		end
+		SendBuildExperienceEventModule(v2, p4, config)
+	end,
+	sendFailure = function(Action, p6, p7, p8, List)
+		-- upvalues: SendBuildExperienceEventModule (copy)
+		local config = {
+			action = Action,
+			context = if p8 == nil then "unknown" else p8,
+			isInExperience = if game.GameId == 0 then "false" else "true"
+		}
+		
+		if List ~= nil then
+			for i, value in List do
+				config[i] = value
+			end
+		end
+		config.reason = p7.reason
+		local Stage = p7.stage
 		
 		if Stage ~= nil then
-			EventParameters.stage = Stage
+			config.stage = Stage
 		end
-		local Error = if type(p3.error) == "table" then p3.error else nil
+		local Error = if type(p7.error) == "table" then p7.error else nil
 		local Number = if Error == nil then nil else tonumber(Error.responseCode)
 		local Response = if Error == nil or type(Error.response) ~= "table" then nil else Error.response
 		local Number1 = if Response == nil then nil else tonumber(Response.statusCode)
 		
 		if Number ~= nil then
-			EventParameters.errorCode = tostring(Number)
+			config.errorCode = tostring(Number)
 		end
 		if Number1 ~= nil then
-			EventParameters.httpStatus = tostring(Number1)
+			config.httpStatus = tostring(Number1)
 		end
-		SendBuildExperienceEventModule("CONFIGURATION_ACTION_FAILURE", p2, EventParameters)
+		SendBuildExperienceEventModule("CONFIGURATION_ACTION_FAILURE", p6, config)
 	end
 }

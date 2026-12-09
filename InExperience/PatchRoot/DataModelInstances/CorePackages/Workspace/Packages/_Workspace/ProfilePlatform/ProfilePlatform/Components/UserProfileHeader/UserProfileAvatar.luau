@@ -11,6 +11,8 @@ local View = FoundationModule.View
 local Image = FoundationModule.Image
 local ConstantsModule = require(ProfilePlatform.Common.Constants)
 local DisplayBackground = require(Parent.EditProfileBackground).DisplayBackground
+local EventNamesModule = require(ProfilePlatform.Analytics.EventNames)
+local UseProfileAnalyticsContextModule = require(ProfilePlatform.Contexts.useProfileAnalyticsContext)
 local EnumsModule = require(ProfilePlatform.Common.Enums)
 local UseAvatarBackgroundFromWrapperModule = require(ProfilePlatform.Hooks.useAvatarBackgroundFromWrapper)
 local UseProfileJsonComponentModule = require(ProfilePlatform.Hooks.useProfileJsonComponent)
@@ -21,12 +23,25 @@ local FFlagPPVEnable3DBackground = require(Parent.SharedFlags).FFlagPPVEnable3DB
 local FFlagProfileInspectAvatarSlideIn = require(Parent.SharedFlags).FFlagProfileInspectAvatarSlideIn
 local FFlagProfileInspectAvatarShopChip = require(Parent.SharedFlags).FFlagProfileInspectAvatarShopChip
 local FFlagProfilePlatformEnableAvatarBackground = require(Parent.SharedFlags).FFlagProfilePlatformEnableAvatarBackground
+local FFlagProfileAvatarSeamlessLoad = require(Parent.SharedFlags).FFlagProfileAvatarSeamlessLoad
+local FFlagProfileAvatarStandInBodyShape = require(Parent.SharedFlags).FFlagProfileAvatarStandInBodyShape
+local FFlagProfileAvatarLoadTelemetry = require(Parent.SharedFlags).FFlagProfileAvatarLoadTelemetry
 
 return function(p1)
-	-- upvalues: UseStyleFunction (copy), UseStyleMetadataFunction (copy), UseProfileJsonComponentModule (copy), EnumsModule (copy), FFlagPPVEnable3DBackground (copy), FFlagProfilePlatformEnableAvatarBackground (copy), UseAvatarBackgroundFromWrapperModule (copy), FFlagProfilePlatformNewProfileHeader (copy), ConstantsModule (copy), FFlagProfilePlatformMeTabMobileProfileHero (copy), ReactModule (copy), Image (copy), ImageSetLabel (copy), Images (copy), View (copy), DisplayBackground (copy), FFlagPPVBackgroundUse2DAsLoadingState (copy), FFlagProfileInspectAvatarSlideIn (copy), FFlagProfileInspectAvatarShopChip (copy)
+	-- upvalues: UseStyleFunction (copy), UseStyleMetadataFunction (copy), UseProfileJsonComponentModule (copy), EnumsModule (copy), FFlagProfileAvatarLoadTelemetry (copy), UseProfileAnalyticsContextModule (copy), ReactModule (copy), EventNamesModule (copy), FFlagProfileAvatarSeamlessLoad (copy), FFlagProfileAvatarStandInBodyShape (copy), FFlagPPVEnable3DBackground (copy), FFlagProfilePlatformEnableAvatarBackground (copy), UseAvatarBackgroundFromWrapperModule (copy), FFlagProfilePlatformNewProfileHeader (copy), ConstantsModule (copy), FFlagProfilePlatformMeTabMobileProfileHero (copy), Image (copy), ImageSetLabel (copy), Images (copy), View (copy), DisplayBackground (copy), FFlagPPVBackgroundUse2DAsLoadingState (copy), FFlagProfileInspectAvatarSlideIn (copy), FFlagProfileInspectAvatarShopChip (copy)
 	local UseStyleResult = UseStyleFunction()
 	local UseStyleMetadataResult = UseStyleMetadataFunction()
 	local UseProfileJsonComponentModuleResult = UseProfileJsonComponentModule(EnumsModule.Components.ProfileBackground)
+	local UseProfileAnalyticsContextModuleResult = if FFlagProfileAvatarLoadTelemetry then UseProfileAnalyticsContextModule() else nil
+	local UseResult = if FFlagProfileAvatarLoadTelemetry then ReactModule.useCallback(function(p2)
+		-- upvalues: UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), FFlagProfileAvatarSeamlessLoad (upval), FFlagProfileAvatarStandInBodyShape (upval)
+		UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.ProfileAvatarLoaded, {
+			statValue = p2.loadTimeMs,
+			status = if p2.succeeded then "Loaded" else "Failed",
+			variant = if FFlagProfileAvatarSeamlessLoad then if FFlagProfileAvatarStandInBodyShape then "SeamlessBodyShape" else "Seamless" else "Legacy",
+			compositionTimedOut = if p2.compositionTimedOut == nil then nil else tostring(p2.compositionTimedOut)
+		})
+	end, { UseProfileAnalyticsContextModuleResult }) else nil
 	local UseAvatarBackgroundFromWrapperModuleResult = if FFlagPPVEnable3DBackground or not FFlagProfilePlatformEnableAvatarBackground then nil else UseAvatarBackgroundFromWrapperModule()
 	local AssetId = if FFlagPPVEnable3DBackground then UseProfileJsonComponentModuleResult and UseProfileJsonComponentModuleResult.assetId or -1 else nil
 	local HasUseAvatarBackgroundFromWrapperModuleResult: boolean = FFlagProfilePlatformEnableAvatarBackground and UseAvatarBackgroundFromWrapperModuleResult ~= nil
@@ -75,15 +90,17 @@ return function(p1)
 				height = NewHeight,
 				currentBackgroundId = AssetId,
 				userId = p1.userId,
-				userThumbnail = if FFlagPPVBackgroundUse2DAsLoadingState then p1.userThumbnail else nil,
+				userThumbnail = if FFlagPPVBackgroundUse2DAsLoadingState or FFlagProfileAvatarSeamlessLoad then p1.userThumbnail else nil,
 				cameraDistanceScale = ConstantsModule.ME_TAB_MOBILE_CAMERA_DISTANCE_SCALE,
+				onAvatarLoadFinished = UseResult,
 				onSceneReady = if FFlagProfileInspectAvatarSlideIn or FFlagProfileInspectAvatarShopChip then p1.onSceneReady else nil
 			})
 		}) else ReactModule.createElement(DisplayBackground, {
 			height = Height,
 			currentBackgroundId = AssetId,
 			userId = p1.userId,
-			userThumbnail = if FFlagPPVBackgroundUse2DAsLoadingState then p1.userThumbnail else nil,
+			userThumbnail = if FFlagPPVBackgroundUse2DAsLoadingState or FFlagProfileAvatarSeamlessLoad then p1.userThumbnail else nil,
+			onAvatarLoadFinished = UseResult,
 			onSceneReady = if FFlagProfileInspectAvatarSlideIn or FFlagProfileInspectAvatarShopChip then p1.onSceneReady else nil
 		}),
 		TopGradient = if FFlagPPVEnable3DBackground or FFlagProfilePlatformEnableAvatarBackground and HasUseAvatarBackgroundFromWrapperModuleResult then nil elseif FFlagProfilePlatformNewProfileHeader then nil else ReactModule.createElement("Frame", {

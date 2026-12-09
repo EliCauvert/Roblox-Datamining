@@ -3,6 +3,7 @@ local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local FFlagBuildExperienceAdvancedPreviewSpecs = require(Parent.SharedFlags).FFlagBuildExperienceAdvancedPreviewSpecs
+local FFlagBuildExperienceModelPickerChipShrinkModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPickerChipShrink)
 local AgentSpecDebugSheetModule = if require(BuildExperience.Flags.FFlagBuildExperienceModelPicker) then require(BuildExperience.Components.AgentSpecDebug.AgentSpecDebugSheet) else nil
 local _ = require(script.Parent.ModelPickerTypes)
 local Chip = FoundationModule.Chip
@@ -41,7 +42,7 @@ local function Option(Frame)
 end
 
 return function(Frame)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), Option (copy), View (copy), Text (copy), IconButton (copy), Chip (copy), AgentSpecDebugSheetModule (copy), FFlagBuildExperienceAdvancedPreviewSpecs (copy), Sheet (copy)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), Option (copy), View (copy), Text (copy), IconButton (copy), FFlagBuildExperienceModelPickerChipShrinkModule (copy), Chip (copy), AgentSpecDebugSheetModule (copy), FFlagBuildExperienceAdvancedPreviewSpecs (copy), Sheet (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local Element = nil
 	local InternalTesting = Frame.internalTesting
@@ -161,8 +162,12 @@ return function(Frame)
 	end
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Chip = ReactModule.createElement(View, {
-			tag = "auto-xy stroke-standard stroke-default radius-circle",
-			LayoutOrder = Frame.LayoutOrder
+			LayoutOrder = Frame.LayoutOrder,
+			sizeConstraint = if FFlagBuildExperienceModelPickerChipShrinkModule then { MaxSize = Vector2.new(180, 1e999) } else nil,
+			tag = {
+				["auto-xy stroke-standard stroke-default radius-circle"] = true,
+				shrink = FFlagBuildExperienceModelPickerChipShrinkModule
+			}
 		}, {
 			Control = ReactModule.createElement(Chip, {
 				testId = "ModelPicker.Chip",

@@ -1,11 +1,13 @@
-﻿local Parent = script:FindFirstAncestor("AvatarWorkshop").Parent
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+local Parent = AvatarWorkshop.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local _ = FoundationModule.Enums.ButtonVariant
+local FFlagAXAvatarWorkshopPinningModule = require(AvatarWorkshop.Flags.FFlagAXAvatarWorkshopPinning)
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), FoundationModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), FoundationModule (copy), FFlagAXAvatarWorkshopPinningModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local CountActions = #p1.actions
 	local SmallRatio = if CountActions > 0 then UseTokensResult.Gap.Small * (CountActions - 1) / CountActions else 0
@@ -27,5 +29,8 @@ return function(p1)
 			})
 		})
 	end
-	return ReactModule.createElement(FoundationModule.View, { tag = "row gap-small size-full-0 auto-y" }, Elements)
+	return if FFlagAXAvatarWorkshopPinningModule and p1.trailing ~= nil then ReactModule.createElement(FoundationModule.View, { tag = "row gap-small size-full-0 auto-y" }, {
+		Actions = ReactModule.createElement(FoundationModule.View, { tag = "row fill gap-small auto-y", LayoutOrder = 1 }, Elements),
+		Trailing = ReactModule.createElement(FoundationModule.View, { tag = "auto-xy", LayoutOrder = 2 }, p1.trailing)
+	}) else ReactModule.createElement(FoundationModule.View, { tag = "row gap-small size-full-0 auto-y" }, Elements)
 end

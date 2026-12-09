@@ -30,8 +30,7 @@ return function(Frame)
 		languageUnsupported = LocalizationStringsModule.CHAT_DICTATION_LANGUAGE_UNSUPPORTED,
 		noMicAccess = LocalizationStringsModule.CHAT_DICTATION_NO_MIC_ACCESS,
 		openSettings = LocalizationStringsModule.CHAT_OPEN_SETTINGS,
-		u13Notice = LocalizationStringsModule.CHAT_DICTATION_U13_BODY,
-		u13PolicyNotice = LocalizationStringsModule.CHAT_DICTATION_U13_POLICY_BODY
+		u13Notice = LocalizationStringsModule.CHAT_DICTATION_U13_BODY
 	})
 	local OnNoticeChangedFunction = Frame.onNoticeChanged
 	local UseRefResult = ReactModule.useRef(nil)
@@ -149,24 +148,24 @@ return function(Frame)
 			UseLocalizationResult.failed
 		}),
 		onPermissionResolved = ReactModule.useCallback(function(p1)
-			-- upvalues: FFlagExpChatDictationU13PolicyToastModule (upval), DictationU13NoticeLatchModule (upval), IsLocalUserUnder13Module (upval), UseResult2 (copy), UseLocalizationResult (copy)
+			-- upvalues: FFlagExpChatDictationU13PolicyToastModule (upval), DictationU13NoticeLatchModule (upval), IsLocalUserUnder13Module (upval), DictationU13PolicyLatchModule (upval), UseResult2 (copy), UseLocalizationResult (copy)
 			if FFlagExpChatDictationU13PolicyToastModule and p1 == "granted" and not DictationU13NoticeLatchModule.hasShown() and IsLocalUserUnder13Module() then
 				DictationU13NoticeLatchModule.markShown()
+				DictationU13PolicyLatchModule.markTold()
 				UseResult2(UseLocalizationResult.u13Notice, nil)
 				
 				return
 			end
 		end, { UseResult2, UseLocalizationResult.u13Notice }),
 		onRecordingStart = ReactModule.useCallback(function()
-			-- upvalues: FFlagExpChatDictationU13PolicyToastModule (upval), IsLocalUserUnder13Module (upval), DictationU13PolicyLatchModule (upval), UseLocalizationResult (copy), UseResult2 (copy), LocalizationStringsModule (upval)
+			-- upvalues: FFlagExpChatDictationU13PolicyToastModule (upval), IsLocalUserUnder13Module (upval), DictationU13PolicyLatchModule (upval), UseResult2 (copy), UseLocalizationResult (copy)
 			if FFlagExpChatDictationU13PolicyToastModule and IsLocalUserUnder13Module() and not DictationU13PolicyLatchModule.hasBeenTold() then
 				DictationU13PolicyLatchModule.markTold()
-				local U13PolicyNotice = UseLocalizationResult.u13PolicyNotice
-				UseResult2(if U13PolicyNotice == nil or U13PolicyNotice == "" or U13PolicyNotice == LocalizationStringsModule.CHAT_DICTATION_U13_POLICY_BODY then "To send messages with your voice, we'll process your audio and delete it right away, per our privacy policy." else U13PolicyNotice, nil)
+				UseResult2(UseLocalizationResult.u13Notice, nil)
 				
 				return
 			end
-		end, { UseResult2, UseLocalizationResult.u13PolicyNotice }),
+		end, { UseResult2, UseLocalizationResult.u13Notice }),
 		telemetry = Telemetry
 	})
 	local TextBoxRef = Frame.textBoxRef

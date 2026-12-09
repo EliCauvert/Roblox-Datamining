@@ -28,7 +28,6 @@ local RequestFriendshipModule = require(Parent1.Thunks.RequestFriendship)
 local SetPlayerIsBlockedModule = require(Parent1.Actions.SetPlayerIsBlocked)
 local PlayerDropDown = RoactModule.PureComponent:extend("PlayerDropDown")
 local FFlagStandardizeSafetyIcon = require(CorePackages.Workspace.Packages.SharedFlags).FFlagStandardizeSafetyIcon
-local FFlagAllowDisplayingFoundationIconsForDropdownModule = require(Parent1.Flags.FFlagAllowDisplayingFoundationIconsForDropdown)
 PlayerDropDown.validateProps = TModule.strictInterface({
 	contentsVisible = TModule.boolean,
 	selectedPlayer = TModule.optional(TModule.instanceIsA("Player")),
@@ -138,7 +137,7 @@ function PlayerDropDown.createBlockButton(p1, PlayerRelationship)
 end
 
 function PlayerDropDown.createReportButton(p1)
-	-- upvalues: FFlagStandardizeSafetyIcon (copy), FFlagAllowDisplayingFoundationIconsForDropdownModule (copy), Images (copy), RoactModule (copy), DropDownButtonModule (copy), RobloxTranslatorModule (copy), IsNewInGameMenuEnabledModule (copy), RobloxGui (copy)
+	-- upvalues: FFlagStandardizeSafetyIcon (copy), Images (copy), RoactModule (copy), DropDownButtonModule (copy), RobloxTranslatorModule (copy), IsNewInGameMenuEnabledModule (copy), RobloxGui (copy)
 	local SelectedPlayer = p1.props.selectedPlayer
 	
 	return RoactModule.createElement(DropDownButtonModule, {
@@ -148,7 +147,7 @@ function PlayerDropDown.createReportButton(p1)
 		contentVisible = p1.state.contentVisible,
 		buttonTransparency = p1.buttonTransparency,
 		text = RobloxTranslatorModule:FormatByKey("InGame.PlayerDropDown.Report"),
-		icon = if FFlagStandardizeSafetyIcon and FFlagAllowDisplayingFoundationIconsForDropdownModule then "Flag" else Images["icons/actions/feedback"],
+		icon = if FFlagStandardizeSafetyIcon then "Flag" else Images["icons/actions/feedback"],
 		onActivated = function()
 			-- upvalues: IsNewInGameMenuEnabledModule (upval), RobloxGui (upval), SelectedPlayer (copy), p1 (copy)
 			if IsNewInGameMenuEnabledModule() then

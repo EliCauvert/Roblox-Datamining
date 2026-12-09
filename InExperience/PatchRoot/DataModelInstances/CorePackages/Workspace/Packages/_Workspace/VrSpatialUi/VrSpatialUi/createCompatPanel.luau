@@ -2,7 +2,6 @@
 local Parent = VrSpatialUi.Parent
 local CoreGui = game:GetService("CoreGui")
 local CurvedSurfaceGuisEnabledEngineFeature = game:GetEngineFeature("CurvedSurfaceGuisEnabled")
-local FFlagSpatialUIHiddenPanelRaycastFixModule = require(VrSpatialUi.Flags.FFlagSpatialUIHiddenPanelRaycastFix)
 local ConstantsModule = require(VrSpatialUi.Constants)
 local SpatialUIType = ConstantsModule.SpatialUIType
 local Object = require(Parent.LuauPolyfill).Object
@@ -46,17 +45,16 @@ local function createPanelPart(AssignResult)
 end
 
 local function createPanel(COMPATPANELPROPS)
-	-- upvalues: Object (copy), config (copy), SpatialUIType (copy), config2 (copy), createPanelPart (copy), FFlagSpatialUIHiddenPanelRaycastFixModule (copy), CoreGui (copy), CurvedSurfaceGuisEnabledEngineFeature (copy), config1 (copy)
+	-- upvalues: Object (copy), config (copy), SpatialUIType (copy), config2 (copy), createPanelPart (copy), CoreGui (copy), CurvedSurfaceGuisEnabledEngineFeature (copy), config1 (copy)
 	local AssignResult = Object.assign({}, config, COMPATPANELPROPS)
 	
 	if AssignResult.type == SpatialUIType.SpatialUIPartOnly then
 		local PanelPart = createPanelPart((Object.assign({}, config2, AssignResult.spatialPanelProps)))
+		PanelPart.CanQuery = false
 		
-		if FFlagSpatialUIHiddenPanelRaycastFixModule then
-			PanelPart.CanQuery = false
-		end
 		return { type = AssignResult.type, panelObject = PanelPart }
-	elseif AssignResult.type == SpatialUIType.SpatialUI then
+	end
+	if AssignResult.type == SpatialUIType.SpatialUI then
 		local AssignResult1 = Object.assign({}, config2, AssignResult.spatialPanelProps)
 		local PanelPart = createPanelPart(AssignResult1)
 		local SurfaceGui = Instance.new("SurfaceGui")

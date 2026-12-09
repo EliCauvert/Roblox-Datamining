@@ -5,6 +5,7 @@ local ReactModule = require(Parent.React)
 local CallParticipantCardModule = require(FriendsCalling.Components.CallParticipant.CallParticipantCard)
 local _ = require(FriendsCalling.Stores.GetFriendsCallingStore)
 local PassInputThroughModule = require(FriendsCalling.Utils.passInputThrough)
+local FFlagFriendsCallingIncludeNameRingingStateModule = require(FriendsCalling.Flags.FFlagFriendsCallingIncludeNameRingingState)
 local FriendsCallingParticipantStatus = Enum.FriendsCallingParticipantStatus
 local HeaderBar = FoundationModule.HeaderBar
 local Icon = FoundationModule.Icon
@@ -51,8 +52,9 @@ local function useElapsedText(ConnectedAt)
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), FriendsCallingParticipantStatus (copy), useElapsedText (copy), ReactModule (copy), View (copy), PassInputThroughModule (copy), HeaderBar (copy), Text (copy), CallParticipantCardModule (copy), IconButton (copy), IconName (copy), InputSize (copy), Icon (copy), IconSize (copy)
+	-- upvalues: FFlagFriendsCallingIncludeNameRingingStateModule (copy), UseTokensFunction (copy), FriendsCallingParticipantStatus (copy), useElapsedText (copy), ReactModule (copy), View (copy), PassInputThroughModule (copy), HeaderBar (copy), Text (copy), CallParticipantCardModule (copy), IconButton (copy), IconName (copy), InputSize (copy), Icon (copy), IconSize (copy)
 	local Participant = p1.participants[1]
+	local NoFFlagFriendsCallingIncludeNameRingingStateModule: boolean = p1.isRinging and not FFlagFriendsCallingIncludeNameRingingStateModule
 	local UseTokensResult = UseTokensFunction()
 	local SelfParticipant = p1.selfParticipant
 	local IsStatusMatch: boolean = SelfParticipant ~= nil and SelfParticipant.status == FriendsCallingParticipantStatus.Muted
@@ -113,7 +115,7 @@ return function(p1)
 								LayoutOrder = 1,
 								tag = "auto-xy text-title-large content-emphasis",
 								testId = "friends-calling-pip-title",
-								Text = if Participant == nil then if p1.isRinging then "Ringing" else "" else Participant.name
+								Text = if Participant == nil then if NoFFlagFriendsCallingIncludeNameRingingStateModule then "Ringing" else "" else Participant.name
 							}),
 							Timer = if UseElapsedTextResult == nil then nil else ReactModule.createElement(Text, {
 								LayoutOrder = 2,

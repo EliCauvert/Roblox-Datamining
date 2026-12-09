@@ -2,6 +2,8 @@
 local ReactModule = require(Parent.React)
 local UseEventConnectionFunction = require(Parent.ReactUtils).useEventConnection
 local FFlagExpChatTextChannelWindowFontOverrideModule = require(script.Parent.Flags.FFlagExpChatTextChannelWindowFontOverride)
+local EngineFeatureTextChannelWindowShowAvatarsModule = require(script.Parent.Flags.EngineFeatureTextChannelWindowShowAvatars)
+local FFlagExpChatMessageListInlineMetrics = require(Parent.ChatUIPrimitives).Flags.FFlagExpChatMessageListInlineMetrics
 
 local function _(Mouse)
 	local Target = Mouse.Target
@@ -14,8 +16,13 @@ local _ = function(Label)
 	return if FFlagExpChatTextChannelWindowFontOverrideModule then if Label.UseDefaultFont then nil else Label.FontFace else nil
 end
 
+local _ = function(p1): boolean
+	-- upvalues: EngineFeatureTextChannelWindowShowAvatarsModule (copy)
+	return if EngineFeatureTextChannelWindowShowAvatarsModule then p1.ShowAvatars == true else false
+end
+
 return function(Label)
-	-- upvalues: ReactModule (copy), UseEventConnectionFunction (copy), FFlagExpChatTextChannelWindowFontOverrideModule (copy)
+	-- upvalues: ReactModule (copy), UseEventConnectionFunction (copy), FFlagExpChatTextChannelWindowFontOverrideModule (copy), FFlagExpChatMessageListInlineMetrics (copy), EngineFeatureTextChannelWindowShowAvatarsModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(function()
 		-- upvalues: Label (copy)
 		local Target = Label.Target
@@ -55,9 +62,23 @@ return function(Label)
 			UseStateResult2_2(if FFlagExpChatTextChannelWindowFontOverrideModule then if Label.UseDefaultFont then nil else Label.FontFace else nil)
 		end, { Label })
 	end
+	local ShowAvatars = false
+	
+	if FFlagExpChatMessageListInlineMetrics and EngineFeatureTextChannelWindowShowAvatarsModule then
+		local UseStateResult2_3 = nil
+		ShowAvatars, UseStateResult2_3 = ReactModule.useState(function(): boolean
+			-- upvalues: Label (copy), EngineFeatureTextChannelWindowShowAvatarsModule (upval)
+			return if EngineFeatureTextChannelWindowShowAvatarsModule then Label.ShowAvatars == true else false
+		end)
+		UseEventConnectionFunction(Label:GetPropertyChangedSignal("ShowAvatars"), function()
+			-- upvalues: UseStateResult2_3 (ref), Label (copy), EngineFeatureTextChannelWindowShowAvatarsModule (upval)
+			UseStateResult2_3(EngineFeatureTextChannelWindowShowAvatarsModule and Label.ShowAvatars == true or false)
+		end, { Label })
+	end
 	return {
 		target = UseStateResult,
 		backgroundColor = UseStateResult1,
-		fontOverride = FontOverride
+		fontOverride = FontOverride,
+		showAvatars = ShowAvatars
 	}
 end

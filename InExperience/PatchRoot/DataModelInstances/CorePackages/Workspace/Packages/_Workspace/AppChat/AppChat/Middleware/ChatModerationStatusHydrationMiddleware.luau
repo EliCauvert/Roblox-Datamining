@@ -5,12 +5,11 @@ local ClearUserSpecificData = require(Parent.UserLib).Actions.ClearUserSpecificD
 local RemovedConversationModule = require(AppChat.Conversations.Actions.RemovedConversation)
 local GetChatModerationStatusDataHydrationModule = require(AppChat.Stores.GetChatModerationStatusDataHydration)
 local FFlagAppChatReactiveFeatureRestrictions = require(Parent.SharedFlags).FFlagAppChatReactiveFeatureRestrictions
-local FFlagAppChatUseDataHydrationForChatTimeoutsModule = require(AppChat.Flags.FFlagAppChatUseDataHydrationForChatTimeouts)
 
 return function(Callback, _)
-	-- upvalues: AppChatNetworkingModule (copy), GetChatModerationStatusDataHydrationModule (copy), FFlagAppChatReactiveFeatureRestrictions (copy), RemovedConversationModule (copy), FFlagAppChatUseDataHydrationForChatTimeoutsModule (copy), ClearUserSpecificData (copy)
+	-- upvalues: AppChatNetworkingModule (copy), GetChatModerationStatusDataHydrationModule (copy), FFlagAppChatReactiveFeatureRestrictions (copy), RemovedConversationModule (copy), ClearUserSpecificData (copy)
 	return function(p1)
-		-- upvalues: Callback (copy), AppChatNetworkingModule (upval), GetChatModerationStatusDataHydrationModule (upval), FFlagAppChatReactiveFeatureRestrictions (upval), RemovedConversationModule (upval), FFlagAppChatUseDataHydrationForChatTimeoutsModule (upval), ClearUserSpecificData (upval)
+		-- upvalues: Callback (copy), AppChatNetworkingModule (upval), GetChatModerationStatusDataHydrationModule (upval), FFlagAppChatReactiveFeatureRestrictions (upval), RemovedConversationModule (upval), ClearUserSpecificData (upval)
 		local CallbackResult = Callback(p1)
 		
 		if p1.type == AppChatNetworkingModule.rodux.GetChatModerationStatuses.Succeeded.name then
@@ -27,7 +26,7 @@ return function(Callback, _)
 			
 			return CallbackResult
 		end
-		if FFlagAppChatUseDataHydrationForChatTimeoutsModule and p1.type == ClearUserSpecificData.name then
+		if p1.type == ClearUserSpecificData.name then
 			GetChatModerationStatusDataHydrationModule(false).clear()
 		end
 		return CallbackResult

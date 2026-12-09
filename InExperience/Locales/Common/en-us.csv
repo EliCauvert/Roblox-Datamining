@@ -588,7 +588,6 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Redeem Codes
 CommonUI.Features.Label.ReportLogs,Report Logs
 CommonUI.Features.Label.ReportLogsSentenceCase,Report logs
-CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,Sent
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,Terms
@@ -596,7 +595,7 @@ CommonUI.Features.Label.TermsOfUse,Terms of Use
 CommonUI.Features.Label.TheHunt,Roblox Events
 CommonUI.Features.Label.Trades,Trades
 CommonUI.Features.Label.Unchecked,Unchecked
-CommonUI.Features.Label.X,
+CommonUI.Features.Label.X,Roblox Plus
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Connect to
 CommonUI.Features.NavBar.Build,Build
@@ -660,9 +659,12 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,You're so close to earning y
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,This is a test ad. Real ads won’t be shown because your experience is not eligible.
 CoreScripts.Ads.Label.SkipAd,Skip ad
 CoreScripts.Ads.Label.SkipIn,Skip in {RBX_NUMBER}
-CoreScripts.Ads.Label.SkipToGameIn,Skip to game in {RBX_NUMBER}s
+CoreScripts.Ads.Label.SkipToGameIn,Loading game {RBX_NUMBER}
 CoreScripts.Ads.Label.SponsoredAds,Sponsored
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"Sponsored Experiences are paid for by Creators. For EU users, they may be shown to you based on general information about your device type, location, and demographics. Outside of the EU, ads may also be shown based on additional information."
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,A video ad would play here
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,Your game loads behind this ad. Make sure join-time moments start after the ad ends
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderToggle,Turn this on or off in Player Emulator.
 CoreScripts.Ads.Label.Teleporting,Teleporting...
 CoreScripts.Ads.Label.WhyThisAd,Why This Ad?
 CoreScripts.AssetPreviewView.Action.ResetView,Reset view
@@ -1383,7 +1385,6 @@ CoreScripts.TopBar.RobloxPermissionErrorHeader,Allow Camera Access
 CoreScripts.TopBar.SelfViewLabel,Self View
 CoreScripts.TopBar.ShowChat,Show Chat
 CoreScripts.TopBar.Title.ExperienceControls,Experience Controls
-CoreScripts.TopBar.ToggleMic,Mute/Unmute Self
 CoreScripts.TopBar.Traversal.BackButtonDefault,Previous experience
 CoreScripts.TopBar.Traversal.History,History
 CoreScripts.VRFTUX.Action.Next,
@@ -2139,11 +2140,14 @@ Feature.AvatarSwitcher.Message.SelectAvatar,Select an avatar
 Feature.AvatarSwitcher.Message.SwitchingDeferred,"You’ll see this avatar after your next respawn, or when you join an experience. You can switch to a different avatar anytime."
 Feature.AvatarSwitcher.Message.UnknownSupport,"You can still switch your avatar, but it may not show up correctly in this experience."
 Feature.AvatarSwitcher.Message.Unsupported,This experience uses a custom avatar and doesn’t support Roblox avatars.
+Feature.AvatarWorkshop.Action.AddAvatar,Add avatar
 Feature.AvatarWorkshop.Action.EditAvatar,Edit avatar
 Feature.AvatarWorkshop.Action.TryAgain,Try again
 Feature.AvatarWorkshop.Description.AddAvatar,Add this avatar to your avatars?
+Feature.AvatarWorkshop.Description.AddAvatarFirst,This look isn't in your avatars yet. Add it as a new avatar. Then you can pin it to {gameName}.
 Feature.AvatarWorkshop.Description.PinAvatarToGame,You'll use this avatar every time you join {gameName}. Your profile avatar won't change.
 Feature.AvatarWorkshop.Heading.AddAvatar,Add avatar?
+Feature.AvatarWorkshop.Heading.AddAvatarFirst,Add this avatar first
 Feature.AvatarWorkshop.Heading.Customize,Customize
 Feature.AvatarWorkshop.Heading.PinAvatarToGame,Pin avatar to {gameName}
 Feature.AvatarWorkshop.Heading.YourAvatars,Your avatars
@@ -2688,6 +2692,7 @@ Feature.Build.Message.LimitBelowSpend,You've already spent {ALREADY_SPENT} Robux
 Feature.Build.Message.LinkCopied,Link copied to clipboard.
 Feature.Build.Message.LoadingVersions,Loading version history...
 Feature.Build.Message.MakeGamesByChatting,Your next favorite game might be one you make.
+Feature.Build.Message.MakeTheGame,Make the game you've always wanted to play.
 Feature.Build.Message.MaxFiles,You can add up to {limit} files. Remove one to add more.
 Feature.Build.Message.MaxImages,You can add up to {limit} images. Remove one to add more.
 Feature.Build.Message.NoAssetsFound,No assets here yet.
@@ -2707,7 +2712,7 @@ Feature.Build.Message.PublishExpandAudience,Publish to expand your audience
 Feature.Build.Message.PublishNotReverted,Your publish wasn't reverted. Try again.
 Feature.Build.Message.PublishPromotionUpsell,Congratulations on publishing your game! You have {promotionCount} free ads to help more people find it.
 Feature.Build.Message.PublishPromotionUpsellSingular,Congratulations on publishing your game! You have 1 free ad to help more people find it.
-Feature.Build.Message.PublishedSuggestedRatingComing,Game published. We'll suggest a rating soon for you to review.
+Feature.Build.Message.PublishedSuggestedRatingComing,Game published. We’ll let you know if your rating should change.
 Feature.Build.Message.QuestionnaireNeeded,This game was edited outside of Build. Complete the content questionnaire to publish.
 Feature.Build.Message.ReadyToPlay,Your game is ready to play on Roblox!
 Feature.Build.Message.ResetHours,Resets in {HOURS} hours
@@ -2732,6 +2737,7 @@ Feature.Build.Message.TryAgain,Try again.
 Feature.Build.Message.TurnToPortrait,Turn your device to portrait mode to continue working on your game.
 Feature.Build.Message.UpdateSettingsToPlaytest,"To play this game, update your game preview setting."
 Feature.Build.Message.VersionHistoryLoad,Version history couldn't load.
+Feature.Build.Message.Welcome,Welcome to Build
 Feature.Build.Message.WhatToCreate,What do you want to create today?
 Feature.Build.Message.WorkedMinutesSeconds,Worked for {MINUTES}m{REM_SECONDS}s
 Feature.Build.Message.WorkedSeconds,Worked for {SECONDS}s
@@ -2892,7 +2898,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,Delete Avatar
 Feature.Catalog.Action.DescribeAvatar,Describe your avatar (Optional)
 Feature.Catalog.Action.Favorite,Favorite
-Feature.Catalog.Action.Favorites.BrowseMarketplace,Browse Marketplace
+Feature.Catalog.Action.Favorites.BrowseMarketplace,Shop Marketplace
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,Item Options
 Feature.Catalog.Action.LoadMore,Load More
@@ -3514,6 +3520,7 @@ Feature.Durables.PartiallyExpiredItems.BodyText,Some items in this saved avatar 
 Feature.Durables.PartiallyExpiredItems.TitleText,Items expired
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} days (Starts after purchase)
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,
+Feature.EditUserBio.Label.Title,Edit Bio
 Feature.EmptyStatePage.Message.NoInternet,No internet connection
 Feature.EnhancedVideo.Label.Ad,Ad
 Feature.ExperienceDetails.Action.ExitFullScreen,Exit Fullscreen
@@ -4217,8 +4224,6 @@ Feature.Moments.Label.HowToUseCaptureTitle,How to use Capture
 Feature.Moments.Label.LinkCopied,Link copied
 Feature.Moments.Label.LinkCopyFailed,Failed to copy link.
 Feature.Moments.Label.ModeratedRodeoBody,"We removed this Moment because it goes against our Community Standards. To keep your Moments visible, make sure you know and follow the rules."
-Feature.Moments.Label.MomentDeletedBody,
-Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,Something went wrong.
 Feature.Moments.Label.MomentFailedToPostTitle,Moment failed to post
 Feature.Moments.Label.MomentNoLongerAvailable,This Moment is no longer available.
@@ -4286,23 +4291,6 @@ Feature.Moments.Label.VoiceTimeoutBody,Voiceover generation timed out.
 Feature.Moments.Label.VoiceTooManyNumbersError,Script contains too many numbers
 Feature.Moments.Label.WriteComment,Write a comment
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Distance.Close,
-Feature.Moments.Reframe.Distance.Far,Far
-Feature.Moments.Reframe.Editor.Reset,
-Feature.Moments.Reframe.Editor.ReverseDirection,Reverse direction
-Feature.Moments.Reframe.Editor.Section.Adjust,Camera adjustments
-Feature.Moments.Reframe.Editor.Section.Camera,Choose a camera
-Feature.Moments.Reframe.Editor.Section.Distance,Distance
-Feature.Moments.Reframe.Editor.Section.Frame,Crop
-Feature.Moments.Reframe.Editor.Title,Reframe
-Feature.Moments.Reframe.Preset.Above,Above
-Feature.Moments.Reframe.Preset.Action,Action shot
-Feature.Moments.Reframe.Preset.Drone,Drone
-Feature.Moments.Reframe.Preset.Follow,
-Feature.Moments.Reframe.Preset.Front,
-Feature.Moments.Reframe.Preset.Orbit,Orbit
-Feature.Moments.Reframe.Preset.YourCamera,Your camera
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Comments
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ comments
 Feature.Moments.Title.CommentsWithCount,{count} comments
@@ -4495,6 +4483,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Name Updated.
+Feature.Profile.Heading.Bio,Bio
 Feature.Profile.Heading.DisplayName,Display Name
 Feature.Profile.Heading.DisplayNameUpdated,Display Name Updated
 Feature.Profile.Heading.EditAgedUpDisplayName,Edit Name
@@ -4506,6 +4495,7 @@ Feature.Profile.Heading.ProfileQRCode,Share QR Code
 Feature.Profile.Heading.Statistics,Statistics
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,Username Updated
+Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,About {name}
 Feature.Profile.Label.AboutPlaceholder,Say something...
 Feature.Profile.Label.AddFriend,
@@ -4525,7 +4515,8 @@ Feature.Profile.Label.DisplayNameFailed,Display name cannot be saved. Try again.
 Feature.Profile.Label.DisplayNameModalCaption,Your display name can only be changed once every 7 days.
 Feature.Profile.Label.DisplayNameTooShort,Display name should have at least 3 characters.
 Feature.Profile.Label.EditBackground,Edit Background
-Feature.Profile.Label.InsigniaRobloxAdmin,Roblox Admin
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,Admin
 Feature.Profile.Label.InsigniaVerified,Verified
 Feature.Profile.Label.IsMakingGameIn,is making a game in
 Feature.Profile.Label.IsMakingGameInBuild,is making a game in Build

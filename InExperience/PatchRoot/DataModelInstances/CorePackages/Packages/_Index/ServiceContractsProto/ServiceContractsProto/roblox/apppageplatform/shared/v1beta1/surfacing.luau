@@ -213,7 +213,9 @@ Module2.__index = Module2
 function Module2.new(p1)
 	-- upvalues: Module2 (copy)
 	return (setmetatable({
-		content_top_padding = if p1 == nil or p1.content_top_padding == nil then nil else p1.content_top_padding
+		content_top_padding = if p1 == nil or p1.content_top_padding == nil then nil else p1.content_top_padding,
+		cover_bottom_navigation = if p1 == nil or p1.cover_bottom_navigation == nil then nil else p1.cover_bottom_navigation,
+		force_dark_mode = if p1 == nil or p1.force_dark_mode == nil then nil else p1.force_dark_mode
 	}, Module2))
 end
 
@@ -225,6 +227,14 @@ function Module2:encode()
 	if self.content_top_padding ~= nil then
 		local WriteTagResult, WriteTagResult2 = ProtoModule.writeTag(Buf, Count, 1, ProtoModule.wireTypes.varint)
 		Buf, Count = ProtoModule.writeVarInt(WriteTagResult, WriteTagResult2, self.content_top_padding)
+	end
+	if self.cover_bottom_navigation ~= nil then
+		local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.varint)
+		Buf, Count = ProtoModule.writeVarInt(WriteTagResult1, WriteTagResult2_1, if self.cover_bottom_navigation then 1 else 0)
+	end
+	if self.force_dark_mode ~= nil then
+		local WriteTagResult3, WriteTagResult2_2 = ProtoModule.writeTag(Buf, Count, 3, ProtoModule.wireTypes.varint)
+		Buf, Count = ProtoModule.writeVarInt(WriteTagResult3, WriteTagResult2_2, if self.force_dark_mode then 1 else 0)
 	end
 	local Buf1 = buffer.create(Count)
 	buffer.copy(Buf1, 0, Buf, 0, Count)
@@ -238,24 +248,32 @@ function Module2.decode(Buf)
 	local v3 = 0
 	while v3 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v47 = ProtoModule.readTag(Buf, v3)
+		Tag, Tag2, v51 = ProtoModule.readTag(Buf, v3)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.content_top_padding, v47 = ProtoModule.readVarIntI32(Buf, v3)
+				NewModule.content_top_padding, v51 = ProtoModule.readVarIntI32(Buf, v3)
+			elseif Tag == 2 then
+				local VarInt
+				VarInt, v51 = ProtoModule.readVarInt(Buf, v3)
+				NewModule.cover_bottom_navigation = VarInt ~= 0
+			elseif Tag == 3 then
+				local VarInt1
+				VarInt1, v51 = ProtoModule.readVarInt(Buf, v3)
+				NewModule.force_dark_mode = VarInt1 ~= 0
 			else
 				local _
-				_, v47 = ProtoModule.readVarInt(Buf, v3)
+				_, v51 = ProtoModule.readVarInt(Buf, v3)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
-			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v3)
-			v3 = VarInt2 + VarInt
+			local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, v3)
+			v3 = VarInt2_1 + VarInt2
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v47 = ProtoModule.readFixed32(Buf, v3)
+			_, v51 = ProtoModule.readFixed32(Buf, v3)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v47 = ProtoModule.readFixed64(Buf, v3)
+			_, v51 = ProtoModule.readFixed64(Buf, v3)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -269,6 +287,12 @@ function Module2:jsonEncode()
 	if self.content_top_padding ~= nil then
 		t.contentTopPadding = self.content_top_padding
 	end
+	if self.cover_bottom_navigation ~= nil then
+		t.coverBottomNavigation = self.cover_bottom_navigation
+	end
+	if self.force_dark_mode ~= nil then
+		t.forceDarkMode = self.force_dark_mode
+	end
 	return t
 end
 
@@ -281,6 +305,18 @@ function Module2:jsonDecode()
 	end
 	if self.contentTopPadding ~= nil then
 		NewModule.content_top_padding = self.contentTopPadding
+	end
+	if self.cover_bottom_navigation ~= nil then
+		NewModule.cover_bottom_navigation = self.cover_bottom_navigation
+	end
+	if self.coverBottomNavigation ~= nil then
+		NewModule.cover_bottom_navigation = self.coverBottomNavigation
+	end
+	if self.force_dark_mode ~= nil then
+		NewModule.force_dark_mode = self.force_dark_mode
+	end
+	if self.forceDarkMode ~= nil then
+		NewModule.force_dark_mode = self.forceDarkMode
 	end
 	return NewModule
 end

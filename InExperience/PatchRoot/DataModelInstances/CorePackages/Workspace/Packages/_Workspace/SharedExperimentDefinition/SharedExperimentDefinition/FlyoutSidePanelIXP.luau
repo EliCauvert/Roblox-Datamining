@@ -68,17 +68,6 @@ return {
 		end
 		return IxpFlyoutControl1 ~= IxpFlyoutControl
 	end,
-	isRobloxLogoEnabled = function(): boolean
-		-- upvalues: v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy), IxpFlyoutControl (copy)
-		local IxpFlyoutControl1 = nil
-		if v2 == nil then
-			v2 = if UniversalAppPolicyModule.getAppFeaturePolicies().getFlyoutSidePanelEnabled() then FlyoutAmpGatedVariant else getIXPVariant()
-			IxpFlyoutControl1 = v2
-		else
-			IxpFlyoutControl1 = v2
-		end
-		return IxpFlyoutControl1 ~= IxpFlyoutControl
-	end,
 	isProfileEntryRemoved = function(): boolean
 		-- upvalues: v2 (ref), UniversalAppPolicyModule (copy), FlyoutAmpGatedVariant (copy), getIXPVariant (copy), IxpFlyoutVariantHamburger (copy), FlyoutFacepileEnableProfileEntry (copy), IxpFlyoutVariantAlternateEntry (copy), IxpFlyoutVariantNoSubTabs (copy), IxpFlyoutControl (copy)
 		local IxpFlyoutControl1 = nil

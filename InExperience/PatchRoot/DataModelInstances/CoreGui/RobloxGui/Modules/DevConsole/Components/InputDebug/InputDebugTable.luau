@@ -23,13 +23,13 @@ local function _(Amounts)
 end
 
 local function verticalLines(p1, YOffset)
-	-- upvalues: RoactModule (copy), LineWidth (copy), LineColor (copy)
+	-- upvalues: LineWidth (copy), RoactModule (copy), LineColor (copy)
 	local Frames = {}
-	
+	local _UDim2: UDim2 = if YOffset == nil then UDim2.new(0, LineWidth, 1, 0) else UDim2.fromOffset(LineWidth, YOffset)
 	for i = 2, #p1 do
 		Frames[string.format("VerticalLine_%d", i)] = RoactModule.createElement("Frame", {
 			BorderSizePixel = 0,
-			Size = UDim2.fromOffset(LineWidth, YOffset),
+			Size = _UDim2,
 			Position = UDim2.fromScale(p1[i], 0),
 			BackgroundColor3 = LineColor
 		})
@@ -101,20 +101,22 @@ return function(p2)
 		})
 	else
 		for i1, row in ipairs(Rows) do
-			local VerticalLinesResult1 = verticalLines(List, EntryFrameHeight)
+			local VerticalLinesResult1 = verticalLines(List)
 			
 			for i2, Text in ipairs(row) do
 				VerticalLinesResult1[string.format("Cell_%d", i2)] = RoactModule.createElement(CellLabelModule, {
 					text = Text,
-					size = UDim2.new(CellWidths[i2], -CellPadding, 1, 0),
-					pos = UDim2.new(List[i2], CellPadding, 0, 0)
+					size = UDim2.new(CellWidths[i2], -CellPadding, 0, EntryFrameHeight),
+					pos = UDim2.new(List[i2], CellPadding, 0, 0),
+					automaticSize = Enum.AutomaticSize.Y
 				})
 			end
 			VerticalLinesResult1.lowerHorizontalLine = horizontalLine(1, -LineWidth)
 			config[string.format("Row_%d", i1)] = RoactModule.createElement("Frame", {
 				BackgroundTransparency = 0,
 				BorderSizePixel = 0,
-				Size = UDim2.new(1, 0, 0, EntryFrameHeight),
+				Size = UDim2.fromScale(1, 0),
+				AutomaticSize = Enum.AutomaticSize.Y,
 				BackgroundColor3 = if i1 % 2 == 0 then InputDebugConstantsModule.AltRowColor else InputDebugConstantsModule.RowColor,
 				LayoutOrder = i1 + 1
 			}, VerticalLinesResult1)

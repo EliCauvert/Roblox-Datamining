@@ -1,18 +1,21 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
+local AppCompositionModule = require(Parent.AppComposition)
 local FoundationModule = require(Parent.Foundation)
 local MotionModule = require(Parent.Motion)
 local ReactModule = require(Parent.React)
 local _ = require(script.Parent.AnimatedChipGroupView)
+local FFlagBuildFTUXChipFullBleedModule = require(BuildExperience.Flags.FFlagBuildFTUXChipFullBleed)
 local FFlagBuildFTUXChipInfiniteScrollModule = require(BuildExperience.Flags.FFlagBuildFTUXChipInfiniteScroll)
 local FFlagBuildExperienceKeepFTUXChipSkeletonUntilLoadedModule = require(BuildExperience.Flags.FFlagBuildExperienceKeepFTUXChipSkeletonUntilLoaded)
 local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
 return function(p1)
-	-- upvalues: UsePreferencesFunction (copy), UseTokensFunction (copy), FFlagBuildFTUXChipInfiniteScrollModule (copy), FFlagBuildExperienceKeepFTUXChipSkeletonUntilLoadedModule (copy), ReactModule (copy), MotionModule (copy)
+	-- upvalues: UsePreferencesFunction (copy), UseTokensFunction (copy), FFlagBuildFTUXChipFullBleedModule (copy), AppCompositionModule (copy), FFlagBuildFTUXChipInfiniteScrollModule (copy), FFlagBuildExperienceKeepFTUXChipSkeletonUntilLoadedModule (copy), ReactModule (copy), MotionModule (copy)
 	local ReducedMotion = UsePreferencesFunction().reducedMotion
 	local UseTokensResult = UseTokensFunction()
+	local Margin = if FFlagBuildFTUXChipFullBleedModule then AppCompositionModule.useCompositionLayout().margin else nil
 	local CountChips = #p1.chips
 	local SkeletonCount = p1.skeletonCount
 	
@@ -84,6 +87,7 @@ return function(p1)
 		chipGroupRef = p1.chipGroupRef,
 		chipAnimationStates = ChipAnimationStates,
 		skeletonCount = SkeletonCount,
-		tokens = UseTokensResult
+		tokens = UseTokensResult,
+		edgeMargin = Margin
 	}
 end

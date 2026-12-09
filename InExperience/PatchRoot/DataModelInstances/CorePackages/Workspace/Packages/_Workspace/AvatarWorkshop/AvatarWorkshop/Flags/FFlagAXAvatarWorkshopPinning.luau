@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("AXAvatarWorkshopPinning", false)
+﻿return game:DefineFastFlag("AXAvatarWorkshopPinning2", false)

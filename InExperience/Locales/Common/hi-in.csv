@@ -570,7 +570,6 @@ CommonUI.Features.Label.RM,मोमेंट्स
 CommonUI.Features.Label.Redeem,कोड्स रिडीम करें
 CommonUI.Features.Label.ReportLogs,लॉग की रिपोर्ट करें
 CommonUI.Features.Label.ReportLogsSentenceCase,
-CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,भेज दिया गया
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,शर्तें
@@ -578,7 +577,7 @@ CommonUI.Features.Label.TermsOfUse,उपयोग की शर्तें
 CommonUI.Features.Label.TheHunt,Roblox इवेंट्स
 CommonUI.Features.Label.Trades,ट्रेड
 CommonUI.Features.Label.Unchecked,अनचेक किया गया
-CommonUI.Features.Label.X,
+CommonUI.Features.Label.X,Roblox Plus
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,इससे कनेक्ट करें
 CommonUI.Features.NavBar.Build,बिल्ड
@@ -645,6 +644,8 @@ CoreScripts.Ads.Label.SkipIn,{RBX_NUMBER} में छोड़ें
 CoreScripts.Ads.Label.SkipToGameIn,{RBX_NUMBER} सेकंड में गेम पर जाएँ
 CoreScripts.Ads.Label.SponsoredAds,स्पॉन्सर्ड
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"स्पॉन्सर किए गए एक्सपीरिएंस का पेमेंट क्रिएटर्स करते हैं. EU के यूज़र के लिए, डिवाइस टाइप, लोकेशन और डेमोग्राफ़िक के बारे में सामान्य जानकारी के आधार पर ऐड दिखाया जा सकता है. EU के बाहर, अतिरिक्त जानकारी के आधार पर भी ऐड दिखाए जा सकते हैं."
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,प्रीरोल ऐड का प्लेसहोल्डर
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,प्लेयर एम्युलेटर में ऐड सिम्युलेशन को टॉगल करें
 CoreScripts.Ads.Label.Teleporting,टेलीपोर्ट किया जा रहा है...
 CoreScripts.Ads.Label.WhyThisAd,यह ऐड क्यों दिखाया जा रहा है?
 CoreScripts.AssetPreviewView.Action.ResetView,व्यू रीसेट करें
@@ -1366,7 +1367,6 @@ CoreScripts.TopBar.RobloxPermissionErrorHeader,कैमरा ऐक्से�
 CoreScripts.TopBar.SelfViewLabel,सेल्फ़ व्यू
 CoreScripts.TopBar.ShowChat,चैट दिखाएँ
 CoreScripts.TopBar.Title.ExperienceControls,एक्सपीरिएंस कंट्रोल
-CoreScripts.TopBar.ToggleMic,खुद को म्यूट/अनम्यूट करें
 CoreScripts.TopBar.Traversal.BackButtonDefault,पिछला एक्सपीरिएंस
 CoreScripts.TopBar.Traversal.History,हिस्ट्री
 CoreScripts.VRFTUX.Action.Next,
@@ -2121,11 +2121,14 @@ Feature.AvatarSwitcher.Message.SelectAvatar,कोई अवतार चुन�
 Feature.AvatarSwitcher.Message.SwitchingDeferred,आपको यह अवतार अगली बार रीस्पॉन करने के बाद या आपके अगले एक्सपीरिएंस जॉइन करने पर दिखेगा. किसी भी समय दूसरे अवतार पर स्विच किया जा सकता है.
 Feature.AvatarSwitcher.Message.UnknownSupport,"आप अभी भी अपना अवतार बदल सकते हैं, लेकिन हो सकता है कि वह इस एक्सपीरिएंस में सही ढंग से न दिखे."
 Feature.AvatarSwitcher.Message.Unsupported,यह एक्सपीरिएंस कस्टम अवतार का इस्तेमाल करता है और Roblox अवतारों को सपोर्ट नहीं करता है.
+Feature.AvatarWorkshop.Action.AddAvatar,अवतार जोड़ें
 Feature.AvatarWorkshop.Action.EditAvatar,अवतार एडिट करें
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,इस अवतार को अपने अवतारों में जोड़ना है?
+Feature.AvatarWorkshop.Description.AddAvatarFirst,"यह लुक अभी आपके अवतारों में मौजूद नहीं है. इसे नए अवतार के रूप में जोड़ें. फिर, इसे {gameName} में पिन किया जा सकता है."
 Feature.AvatarWorkshop.Description.PinAvatarToGame,"हर बार {gameName} को जॉइन करने पर, आपको यह अवतार इस्तेमाल करना है. आपकी प्रोफ़ाइल का अवतार नहीं बदलेगा."
 Feature.AvatarWorkshop.Heading.AddAvatar,अवतार जोड़ना है?
+Feature.AvatarWorkshop.Heading.AddAvatarFirst,पहले इस अवतार को जोड़ें
 Feature.AvatarWorkshop.Heading.Customize,कस्टमाइज़ करें
 Feature.AvatarWorkshop.Heading.PinAvatarToGame,अवतार को {gameName} में पिन करें
 Feature.AvatarWorkshop.Heading.YourAvatars,आपके अवतार
@@ -3496,6 +3499,7 @@ Feature.Durables.PartiallyExpiredItems.BodyText,सेव किए गए इ�
 Feature.Durables.PartiallyExpiredItems.TitleText,आइटम की समय-सीमा खत्म हो गई है
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} दिन (खरीदारी के बाद शुरू)
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,"EU डिजिटल सर्विसेज़ ऐक्ट के तहत गैर-कानूनी कॉन्टेंट की रिपोर्ट करने के लिए, यहाँ जाएँ : https://www.roblox.com/illegal-content-reporting"
+Feature.EditUserBio.Label.Title,बायो एडिट करें
 Feature.EmptyStatePage.Message.NoInternet,इंटरनेट कनेक्शन नहीं है
 Feature.EnhancedVideo.Label.Ad,ऐड
 Feature.ExperienceDetails.Action.ExitFullScreen,फ़ुलस्क्रीन से बाहर निकलें
@@ -4199,8 +4203,6 @@ Feature.Moments.Label.HowToUseCaptureTitle,कैप्चर का इस्�
 Feature.Moments.Label.LinkCopied,लिंक कॉपी किया गया
 Feature.Moments.Label.LinkCopyFailed,लिंक कॉपी नहीं हो सका.
 Feature.Moments.Label.ModeratedRodeoBody,"हमने इस Moment को हटा दिया, क्योंकि यह हमारे कम्यूनिटी स्टैंडर्ड के मुताबिक नहीं है. अपने Moments दिखाने के लिए, पक्का करें कि आपको नियम पता हों और उनका पालन किया जा रहा हो."
-Feature.Moments.Label.MomentDeletedBody,"किसी Moment के डिलीट होने के बाद, उसे रिकवर नहीं किया जा सकता."
-Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,
 Feature.Moments.Label.MomentFailedToPostTitle,Moment पोस्ट नहीं किया जा सका
 Feature.Moments.Label.MomentNoLongerAvailable,यह Moment अब उपलब्ध नहीं है.
@@ -4268,23 +4270,6 @@ Feature.Moments.Label.VoiceTimeoutBody,वॉइसओवर जेनरेश�
 Feature.Moments.Label.VoiceTooManyNumbersError,स्क्रिप्ट में बहुत ज़्यादा नंबर हैं
 Feature.Moments.Label.WriteComment,कमेंट लिखें
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Distance.Close,नज़दीक
-Feature.Moments.Reframe.Distance.Far,दूर
-Feature.Moments.Reframe.Editor.Reset,
-Feature.Moments.Reframe.Editor.ReverseDirection,उलटी दिशा में चलाएँ
-Feature.Moments.Reframe.Editor.Section.Adjust,कैमरे में एडजस्टमेंट
-Feature.Moments.Reframe.Editor.Section.Camera,कोई कैमरा चुनें
-Feature.Moments.Reframe.Editor.Section.Distance,दूरी
-Feature.Moments.Reframe.Editor.Section.Frame,क्रॉप करें
-Feature.Moments.Reframe.Editor.Title,रीफ़्रेम करें
-Feature.Moments.Reframe.Preset.Above,ऊपर से
-Feature.Moments.Reframe.Preset.Action,ऐक्शन शॉट
-Feature.Moments.Reframe.Preset.Drone,ड्रोन से
-Feature.Moments.Reframe.Preset.Follow,
-Feature.Moments.Reframe.Preset.Front,सामने से
-Feature.Moments.Reframe.Preset.Orbit,चक्कर लगाना
-Feature.Moments.Reframe.Preset.YourCamera,आपका कैमरा
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,कमेंट्स
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ कमेंट्स
 Feature.Moments.Title.CommentsWithCount,{count} कमेंट्स
@@ -4477,6 +4462,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,नाम अपडेट किया गया.
+Feature.Profile.Heading.Bio,बायो
 Feature.Profile.Heading.DisplayName,डिसप्ले नाम
 Feature.Profile.Heading.DisplayNameUpdated,डिसप्ले नाम अपडेट किया गया
 Feature.Profile.Heading.EditAgedUpDisplayName,नाम एडिट करें
@@ -4488,6 +4474,7 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,यूज़रनेम अपडेट किया गया
+Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,{name} के बारे में जानकारी
 Feature.Profile.Label.AboutPlaceholder,कुछ कहें...
 Feature.Profile.Label.AddFriend,

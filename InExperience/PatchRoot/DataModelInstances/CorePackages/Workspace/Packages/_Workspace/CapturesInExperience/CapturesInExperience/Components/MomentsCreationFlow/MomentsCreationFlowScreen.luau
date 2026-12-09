@@ -99,7 +99,6 @@ if require(Parent.Flags.FFlagCapturesInExpUseMomentsCreation) then
 				exitCreationFlow = UseResult,
 				isTextFiltered = isTextFiltered,
 				toolKinds = if FFlagCapturesInExpStickersAndVoiceModule then nil else { "trim", "music", "text" },
-				excludeToolKinds = { "reframe" },
 				ttsAudioParent = if FFlagCapturesInExpStickersAndVoiceModule then CoreGui else nil
 			}
 		end, { UseResult1, UseResult })

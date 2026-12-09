@@ -5,9 +5,7 @@ local PromiseModule = require(Parent.Promise)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local Images = require(Parent.UIBlox).App.ImageSet.Images
 local ButtonVariant = require(Parent.Foundation).Enums.ButtonVariant
-local ContextualInfoTypes = require(Parent.SocialCommon).Enums.ContextualInfoTypes
 local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
-local NetworkingFriendsModule = require(ProfilePlatform.Networking.NetworkingFriends)
 local RefreshProfilePlatformActionInfoModule = require(ProfilePlatform.Networking.refreshProfilePlatformActionInfo)
 local RefreshProfilePlatformModule = require(ProfilePlatform.Networking.refreshProfilePlatform)
 local SeededPymkModule = require(ProfilePlatform.Networking.SeededPymk)
@@ -16,7 +14,6 @@ local EnumsModule = require(ProfilePlatform.Common.Enums)
 local _ = require(ProfilePlatform.Components.CTARow.Types)
 local EventNamesModule = require(ProfilePlatform.Analytics.EventNames)
 local ProfileTypes = EnumsModule.ProfileTypes
-local FFlagMigrateFriendshipStatusesRemainingActions = require(Parent.SharedFlags).FFlagMigrateFriendshipStatusesRemainingActions
 local FriendsStoreChallengeNetworkModule = require(ProfilePlatform.Networking.friendsStoreChallengeNetwork)
 local FFlagProfilePlatformSeededPymk = require(Parent.SharedFlags).FFlagProfilePlatformSeededPymk
 local GetResult = require(Parent.DataHydration).Friends.FriendsStore.get()
@@ -83,13 +80,13 @@ end
 
 return {
 	[EnumsModule.ProfileActions.AddFriend] = function(p1)
-		-- upvalues: EnumsModule (copy), ButtonVariant (copy), ProfileTypes (copy), EventNamesModule (copy), SetCurrentToastMessageFunction (copy), Images (copy), FFlagMigrateFriendshipStatusesRemainingActions (copy), GetResult (copy), FriendsStoreChallengeNetworkModule (copy), NetworkingFriendsModule (copy), FFlagProfilePlatformSeededPymk (copy), loadSeededPymkRow (copy), RefreshProfilePlatformActionInfoModule (copy), setErrorToast (copy)
+		-- upvalues: EnumsModule (copy), ButtonVariant (copy), ProfileTypes (copy), EventNamesModule (copy), SetCurrentToastMessageFunction (copy), Images (copy), GetResult (copy), FriendsStoreChallengeNetworkModule (copy), FFlagProfilePlatformSeededPymk (copy), loadSeededPymkRow (copy), RefreshProfilePlatformActionInfoModule (copy), setErrorToast (copy)
 		return {
 			text = p1.localized[EnumsModule.ProfileActions.AddFriend],
 			variant = ButtonVariant.Emphasis,
 			onActivated = {
 				[ProfileTypes.User] = function()
-					-- upvalues: p1 (copy), EventNamesModule (upval), EnumsModule (upval), SetCurrentToastMessageFunction (upval), Images (upval), FFlagMigrateFriendshipStatusesRemainingActions (upval), GetResult (upval), FriendsStoreChallengeNetworkModule (upval), NetworkingFriendsModule (upval), FFlagProfilePlatformSeededPymk (upval), loadSeededPymkRow (upval), RefreshProfilePlatformActionInfoModule (upval), setErrorToast (upval)
+					-- upvalues: p1 (copy), EventNamesModule (upval), EnumsModule (upval), SetCurrentToastMessageFunction (upval), Images (upval), GetResult (upval), FriendsStoreChallengeNetworkModule (upval), FFlagProfilePlatformSeededPymk (upval), loadSeededPymkRow (upval), RefreshProfilePlatformActionInfoModule (upval), setErrorToast (upval)
 					p1.analytics.fireAnalyticsEvent(EventNamesModule.CTAButtonAddFriend, {
 						buttonSurface = p1.buttonSurface,
 						absolutePosition = p1.profileWrapperContext.sourceInfo.homepageCarouselAbsolutePosition,
@@ -107,11 +104,7 @@ return {
 						toastIcon = Images["icons/actions/friends/friendAdd"]
 					}))
 					
-					return (if FFlagMigrateFriendshipStatusesRemainingActions then GetResult.RequestFriendship(p1.profileId, p1.profileWrapperContext.sourceInfo.friendshipOriginSourceType, nil, FriendsStoreChallengeNetworkModule) else p1.dispatch(NetworkingFriendsModule.RequestFriendshipFromUserId.API({
-						targetUserId = p1.profileId,
-						currentUserId = p1.localUserId,
-						friendshipOriginSourceType = p1.profileWrapperContext.sourceInfo.friendshipOriginSourceType
-					}))):andThen(function()
+					return GetResult.RequestFriendship(p1.profileId, p1.profileWrapperContext.sourceInfo.friendshipOriginSourceType, nil, FriendsStoreChallengeNetworkModule):andThen(function()
 						-- upvalues: FFlagProfilePlatformSeededPymk (upval), loadSeededPymkRow (upval), p1 (upval), RefreshProfilePlatformActionInfoModule (upval)
 						if FFlagProfilePlatformSeededPymk then
 							loadSeededPymkRow(p1)
@@ -126,24 +119,20 @@ return {
 		}
 	end,
 	[EnumsModule.ProfileActions.AddFriendFromContacts] = function(p1)
-		-- upvalues: ButtonVariant (copy), EnumsModule (copy), ProfileTypes (copy), SetCurrentToastMessageFunction (copy), Images (copy), FFlagMigrateFriendshipStatusesRemainingActions (copy), GetResult (copy), FriendsStoreChallengeNetworkModule (copy), NetworkingFriendsModule (copy), ContextualInfoTypes (copy), RefreshProfilePlatformModule (copy), setErrorToast (copy)
+		-- upvalues: ButtonVariant (copy), EnumsModule (copy), ProfileTypes (copy), SetCurrentToastMessageFunction (copy), Images (copy), GetResult (copy), FriendsStoreChallengeNetworkModule (copy), RefreshProfilePlatformModule (copy), setErrorToast (copy)
 		return {
 			variant = ButtonVariant.Emphasis,
 			text = p1.localized[EnumsModule.ProfileActions.AddFriendFromContacts],
 			onActivated = {
 				[ProfileTypes.Contact] = function()
-					-- upvalues: p1 (copy), SetCurrentToastMessageFunction (upval), Images (upval), FFlagMigrateFriendshipStatusesRemainingActions (upval), GetResult (upval), FriendsStoreChallengeNetworkModule (upval), NetworkingFriendsModule (upval), ContextualInfoTypes (upval), RefreshProfilePlatformModule (upval), EnumsModule (upval), setErrorToast (upval)
+					-- upvalues: p1 (copy), SetCurrentToastMessageFunction (upval), Images (upval), GetResult (upval), FriendsStoreChallengeNetworkModule (upval), RefreshProfilePlatformModule (upval), EnumsModule (upval), setErrorToast (upval)
 					p1.dispatch(SetCurrentToastMessageFunction({
 						isLocalized = true,
 						toastMessage = p1.localized.friendRequestSentToast,
 						toastIcon = Images["icons/actions/friends/friendAdd"]
 					}))
 					
-					return (if FFlagMigrateFriendshipStatusesRemainingActions then GetResult.RequestFriendship(p1.profileId, nil, { isContact = true }, FriendsStoreChallengeNetworkModule) else p1.dispatch(NetworkingFriendsModule.RequestFriendshipFromContactId.API({
-						currentUserId = p1.localUserId,
-						contactId = p1.profileId,
-						contextType = ContextualInfoTypes.Contacts
-					}))):andThen(function()
+					return GetResult.RequestFriendship(p1.profileId, nil, { isContact = true }, FriendsStoreChallengeNetworkModule):andThen(function()
 						-- upvalues: p1 (upval), RefreshProfilePlatformModule (upval), EnumsModule (upval)
 						return p1.dispatch(RefreshProfilePlatformModule({
 							profileType = p1.profileType,

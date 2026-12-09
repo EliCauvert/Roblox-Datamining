@@ -1,0 +1,74 @@
+﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
+local Parent = ProfilePlatform.Parent
+local CollectionLayoutStoreProvider = require(Parent.CollectionViews).CollectionLayoutStoreProvider
+local FoundationModule = require(Parent.Foundation)
+local ReactModule = require(Parent.React)
+local AppPage = require(Parent.RobloxAppEnums).AppPage
+local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
+local _ = require(ProfilePlatform.Common.Enums)
+local UseProfileAnalyticsContextModule = require(ProfilePlatform.Contexts.useProfileAnalyticsContext)
+local UseDynamicSizeMarginModule = require(ProfilePlatform.Hooks.useDynamicSizeMargin)
+local UseProfileJsonComponentModule = require(ProfilePlatform.Hooks.useProfileJsonComponent)
+local ProfileTemplateSectionsModule = require(script.Parent.profileTemplateSections)
+local UseSectionTemplateModule = require(script.Parent.useSectionTemplate)
+local SduiFeatureEntryPoint = SduiSharedUtilitiesModule.SduiFeatureEntryPoint
+local View = FoundationModule.View
+
+return ReactModule.memo(function(p1)
+	-- upvalues: ProfileTemplateSectionsModule (copy), UseProfileJsonComponentModule (copy), ReactModule (copy), UseSectionTemplateModule (copy), UseProfileAnalyticsContextModule (copy), UseDynamicSizeMarginModule (copy), View (copy), CollectionLayoutStoreProvider (copy), SduiFeatureEntryPoint (copy), AppPage (copy)
+	local ProfileTemplateSectionsModuleEntry = ProfileTemplateSectionsModule[p1.section]
+	local UseProfileJsonComponentModuleResult = UseProfileJsonComponentModule(p1.section)
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: ProfileTemplateSectionsModuleEntry (copy), UseProfileJsonComponentModuleResult (copy)
+		return ProfileTemplateSectionsModuleEntry.getInputData(UseProfileJsonComponentModuleResult)
+	end, {
+		ProfileTemplateSectionsModuleEntry,
+		UseProfileJsonComponentModuleResult
+	})
+	local UseSectionTemplateModuleResult, UseSectionTemplateModuleResult2 = UseSectionTemplateModule({
+		section = p1.section,
+		robloxComponentType = ProfileTemplateSectionsModuleEntry.robloxComponentType,
+		inputData = UseMemoResult
+	})
+	local UseProfileAnalyticsContextModuleResult = UseProfileAnalyticsContextModule()
+	local UseDynamicSizeMarginModuleResult, UseDynamicSizeMarginModuleResult2 = UseDynamicSizeMarginModule()
+	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: p1 (copy)
+		return {
+			collectionPosition = p1.layoutOrder,
+			profileSection = p1.section
+		}
+	end, { p1.layoutOrder, p1.section })
+	local UseMemoResult2 = ReactModule.useMemo(function()
+		-- upvalues: UseProfileAnalyticsContextModuleResult (copy)
+		return {
+			scrollViewPositionChangedSignal = UseProfileAnalyticsContextModuleResult.scrollViewPositionChangedSignal
+		}
+	end, {
+		UseProfileAnalyticsContextModuleResult.scrollViewPositionChangedSignal
+	})
+	
+	return if UseMemoResult and UseSectionTemplateModuleResult then ReactModule.createElement(View, {
+		tag = "size-full-0 auto-y",
+		LayoutOrder = p1.layoutOrder,
+		padding = {
+			left = UDim.new(0, UseDynamicSizeMarginModuleResult),
+			right = UDim.new(0, UseDynamicSizeMarginModuleResult)
+		},
+		onAbsoluteSizeChanged = UseDynamicSizeMarginModuleResult2
+	}, {
+		Content = ReactModule.createElement(View, { tag = "size-full-0 auto-y", ref = UseStateResult2 }, {
+			CollectionLayoutStoreProvider = ReactModule.createElement(CollectionLayoutStoreProvider, { container = UseStateResult }, {
+				SduiFeatureEntryPoint = ReactModule.createElement(SduiFeatureEntryPoint, {
+					shouldDisplayLoading = false,
+					shouldDisplayError = false,
+					appPage = AppPage.ProfilePlatform,
+					configKey = UseSectionTemplateModuleResult2,
+					additionalAnalyticsData = UseMemoResult1,
+					extraLocalProps = UseMemoResult2
+				})
+			})
+		})
+	}) else nil
+end)

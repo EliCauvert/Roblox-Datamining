@@ -51,6 +51,7 @@
 	GenericWebPage = "GenericWebPage",
 	SettingsSubPage = "SettingsSubPage",
 	SduiLandingPage = "SduiLandingPage",
+	SduiFullTakeover = "SduiFullTakeover",
 	YouTubePlayer = "YouTubePlayer",
 	PurchaseRobux = "PurchaseRobux",
 	BuyRobux = "BuyRobux",

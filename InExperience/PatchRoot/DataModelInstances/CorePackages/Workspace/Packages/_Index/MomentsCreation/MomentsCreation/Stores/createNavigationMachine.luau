@@ -1,6 +1,5 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local CreationFlowStateModule = require(MomentsCreation.Enums.CreationFlowState)
-local FFlagMomentsReframeToolModule = require(MomentsCreation.Flags.FFlagMomentsReframeTool)
 local CreateSignalFunction = require(MomentsCreation.Parent.Signals).createSignal
 local Gallery = CreationFlowStateModule.Gallery
 local Preview = CreationFlowStateModule.Preview
@@ -10,7 +9,6 @@ local Trimming = CreationFlowStateModule.Trimming
 local Description = CreationFlowStateModule.Description
 local StickerOverlay = CreationFlowStateModule.StickerOverlay
 local Voice = CreationFlowStateModule.Voice
-local Reframe = CreationFlowStateModule.Reframe
 local config = {
 	[Gallery] = { [Preview] = true },
 	[Preview] = {
@@ -30,10 +28,6 @@ local config = {
 	[StickerOverlay] = { [Preview] = true }
 }
 
-if FFlagMomentsReframeToolModule then
-	config[Preview][Reframe] = true
-	config[Reframe] = { [Preview] = true }
-end
 return function(p1)
 	-- upvalues: CreateSignalFunction (copy), Gallery (copy), config (copy)
 	local Signal, Signal2 = CreateSignalFunction(p1 or Gallery)

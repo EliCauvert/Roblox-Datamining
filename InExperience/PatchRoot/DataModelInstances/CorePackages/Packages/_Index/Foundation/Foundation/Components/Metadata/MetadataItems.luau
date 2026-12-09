@@ -67,6 +67,7 @@ return function(p1)
 		if Index > 1 and p1.hasSeparator then
 			Elements[`Separator{Index - 1}`] = ReactModule.createElement(TextModule, {
 				Text = "·",
+				fontStyle = p1.variantProps.text.fontStyleOverride,
 				tag = p1.variantProps.text.tag,
 				LayoutOrder = Index * 2 - 1,
 				testId = `{p1.testId}--separator-{Index - 1}`

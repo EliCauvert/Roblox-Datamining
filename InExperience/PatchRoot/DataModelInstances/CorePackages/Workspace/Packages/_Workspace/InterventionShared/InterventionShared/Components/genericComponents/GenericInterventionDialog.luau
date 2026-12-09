@@ -42,7 +42,6 @@ local UseWebViewModule = require(InterventionShared.Hooks.useWebView)
 local FFlagInterventionDialogBlockExperienceInputModule = require(InterventionShared.Flags.FFlagInterventionDialogBlockExperienceInput)
 local FFlagNavigateToSafetyDashboardForAppeals = require(Parent.SharedFlags).FFlagNavigateToSafetyDashboardForAppeals
 local FFlagUFRDialogContentCutoffFixModule = require(InterventionShared.Flags.FFlagUFRDialogContentCutoffFix)
-local FFlagUFRImprovementsModule = require(InterventionShared.Flags.FFlagUFRImprovements)
 local IconsActionsAccept = Images["icons/actions/accept"]
 
 local function _(p1)
@@ -50,7 +49,7 @@ local function _(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), UseRefFunction (copy), UseInterventionPlacementModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), FFlagNavigateToSafetyDashboardForAppeals (copy), UrlBuilder (copy), UseWebViewModule (copy), LinkingProtocol (copy), UseInterventionFocusRootModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagInterventionDialogBlockExperienceInputModule (copy), UseSinkCoreShortcutsModule (copy), UseEffectFunction (copy), InterventionAnalyticsModule (copy), UseCallbackFunction (copy), PostDismissInterventionModule (copy), NotificationModalsManagerModule (copy), IconsActionsAccept (copy), VRService (copy), ReactModule (copy), Text (copy), FFlagUFRImprovementsModule (copy), View (copy), Divider (copy), EvidenceFieldModule (copy), FFlagUFRDialogContentCutoffFixModule (copy), Badge (copy), BadgeVariant (copy), IconName (copy), IconPosition (copy), IconVariant (copy), CryoModule (copy), Button (copy), ButtonVariant (copy), ButtonSize (copy), Dialog (copy), DialogSize (copy), InterventionDialogLoadingSkeletonModule (copy), InterventionDialogFooterModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseRefFunction (copy), UseInterventionPlacementModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), FFlagNavigateToSafetyDashboardForAppeals (copy), UrlBuilder (copy), UseWebViewModule (copy), LinkingProtocol (copy), UseInterventionFocusRootModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagInterventionDialogBlockExperienceInputModule (copy), UseSinkCoreShortcutsModule (copy), UseEffectFunction (copy), InterventionAnalyticsModule (copy), UseCallbackFunction (copy), PostDismissInterventionModule (copy), NotificationModalsManagerModule (copy), IconsActionsAccept (copy), VRService (copy), ReactModule (copy), Text (copy), View (copy), Divider (copy), EvidenceFieldModule (copy), FFlagUFRDialogContentCutoffFixModule (copy), Badge (copy), BadgeVariant (copy), IconName (copy), IconPosition (copy), IconVariant (copy), CryoModule (copy), Button (copy), ButtonVariant (copy), ButtonSize (copy), Dialog (copy), DialogSize (copy), InterventionDialogLoadingSkeletonModule (copy), InterventionDialogFooterModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local InterventionId = p1.interventionId
 	local InterventionId1 = if InterventionId == "" then nil else InterventionId
@@ -219,7 +218,7 @@ return ReactModule.memo(function(p1)
 	end
 	if UseDetailedLayout then
 		local t1 = {}
-		local ViolationReason1_1 = FFlagUFRImprovementsModule and ViolationReason1 or (UserNote1 or FormattedEndDate1)
+		local ViolationReason1_1 = ViolationReason1 or (UserNote1 or FormattedEndDate1)
 		
 		if Evidence1 then
 			t1.EvidenceItem = ReactModule.createElement(View, {
@@ -234,14 +233,11 @@ return ReactModule.memo(function(p1)
 				})
 			})
 			
-			if FFlagUFRImprovementsModule and ViolationReason1_1 then
+			if ViolationReason1_1 then
 				t1.DividerBelowEvidence = ReactModule.createElement(Divider, { LayoutOrder = 2 })
 			end
 		end
 		if ViolationReason1 then
-			if not FFlagUFRImprovementsModule and Evidence1 then
-				t1.DividerAfterEvidence = ReactModule.createElement(Divider, { LayoutOrder = 2 })
-			end
 			t1.ReasonItem = ReactModule.createElement(View, {
 				tag = "size-full-0 auto-y padding-x-medium",
 				testId = "dialog-reason-item",

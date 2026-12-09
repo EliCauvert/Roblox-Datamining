@@ -9,14 +9,54 @@ local _ = require(Foundation.Providers.Style.Tokens)
 
 local function variantsFactory(p1)
 	-- upvalues: IconSizeModule (copy), AvatarIconSizeModule (copy), MetadataSizeModule (copy)
+	local FontStyle = {
+		Font = p1.Typography.BodySmall.Font,
+		FontSize = p1.Typography.CaptionSmall.FontSize,
+		LineHeight = p1.Typography.CaptionSmall.LineHeight
+	}
+	local Sizes = {
+		[MetadataSizeModule.Medium] = {
+			text = {
+				tag = "text-body-medium",
+				fontStyle = p1.Typography.BodyMedium
+			},
+			truncatedText = { tag = "text-body-medium" },
+			wrappedText = { tag = "text-body-medium" },
+			item = { tag = "gap-xsmall", gap = p1.Gap.XSmall },
+			truncatedItem = { tag = "gap-xsmall" }
+		},
+		[MetadataSizeModule.Small] = {
+			text = {
+				tag = "text-body-small",
+				fontStyle = p1.Typography.BodySmall
+			},
+			truncatedText = { tag = "text-body-small" },
+			wrappedText = { tag = "text-body-small" },
+			item = { tag = "gap-xsmall", gap = p1.Gap.XSmall },
+			truncatedItem = { tag = "gap-xsmall" }
+		},
+		[MetadataSizeModule.XSmall] = {
+			text = { fontStyle = FontStyle, fontStyleOverride = FontStyle },
+			item = { tag = "gap-xxsmall", gap = p1.Gap.XXSmall },
+			truncatedItem = { tag = "gap-xxsmall" },
+			accessory = {
+				iconSize = IconSizeModule.XSmall,
+				avatarSize = AvatarIconSizeModule.XSmall,
+				width = p1.Size.Size_300,
+				avatarWidth = p1.Size.Size_300 + p1.Padding.XXSmall
+			}
+		}
+	}
+	local config = {
+		[true] = { container = { tag = "gap-small" } },
+		[false] = { container = { tag = "gap-xsmall" } }
+	}
+	
 	return {
 		common = {
 			container = { tag = "row align-y-center auto-xy" },
-			item = {
-				tag = "row align-y-center gap-xsmall auto-xy",
-				gap = p1.Gap.XSmall
-			},
-			truncatedItem = { tag = "row align-y-center shrink gap-xsmall auto-xy" },
+			item = { tag = "row align-y-center auto-xy" },
+			truncatedItem = { tag = "row align-y-center shrink auto-xy" },
 			text = {
 				tag = "auto-xy content-default",
 				openTypeFeatures = "zero, ss03"
@@ -36,27 +76,14 @@ local function variantsFactory(p1)
 				avatarWidth = p1.Size.Size_400 + p1.Padding.XXSmall
 			}
 		},
-		sizes = {
-			[MetadataSizeModule.Medium] = {
-				text = {
-					tag = "text-body-medium",
-					fontStyle = p1.Typography.BodyMedium
-				},
-				truncatedText = { tag = "text-body-medium" },
-				wrappedText = { tag = "text-body-medium" }
-			},
-			[MetadataSizeModule.Small] = {
-				text = {
-					tag = "text-body-small",
-					fontStyle = p1.Typography.BodySmall
-				},
-				truncatedText = { tag = "text-body-small" },
-				wrappedText = { tag = "text-body-small" }
-			}
-		},
+		sizes = Sizes,
 		spacing = {
-			[true] = { container = { tag = "gap-small" } },
-			[false] = { container = { tag = "gap-xsmall" } }
+			[MetadataSizeModule.Medium] = config,
+			[MetadataSizeModule.Small] = config,
+			[MetadataSizeModule.XSmall] = {
+				[true] = { container = { tag = "gap-xsmall" } },
+				[false] = { container = { tag = "gap-xxsmall" } }
+			}
 		}
 	}
 end
@@ -65,5 +92,5 @@ return function(p1, p2, p3)
 	-- upvalues: VariantsContextModule (copy), variantsFactory (copy), ComposeStyleVariantModule (copy)
 	local Metadata = VariantsContextModule.useVariants("Metadata", variantsFactory, p1)
 	
-	return ComposeStyleVariantModule(Metadata.common, Metadata.sizes[p2], Metadata.spacing[p3])
+	return ComposeStyleVariantModule(Metadata.common, Metadata.sizes[p2], Metadata.spacing[p2][p3])
 end

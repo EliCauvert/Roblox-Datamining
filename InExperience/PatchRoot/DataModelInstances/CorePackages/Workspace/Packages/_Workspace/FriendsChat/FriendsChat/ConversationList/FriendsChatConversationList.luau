@@ -143,7 +143,7 @@ return ReactModule.memo(function(Frame)
 	local UseLocalizationResult = UseLocalizationFunction(config1)
 	local UseInterpolatedClientSettingsModuleResult = UseInterpolatedClientSettingsModule(ChatWindowSettings)
 	local BackgroundTransparency = UseInterpolatedClientSettingsModuleResult.BackgroundTransparency
-	local BackgroundColor3 = UseInterpolatedClientSettingsModuleResult.BackgroundColor3 or (UseInterpolatedClientSettingsModuleResult.BackgroundColor or ChatWindowSettings.BackgroundColor3)
+	local BackgroundColor3 = UseInterpolatedClientSettingsModuleResult.BackgroundColor3 or ChatWindowSettings.BackgroundColor3
 	local TransparencyValue = Frame.transparencyValue or UseChatWindowSettingsModuleResult.ChatWindowBackgroundTransparency
 	local MapResult = nil
 	

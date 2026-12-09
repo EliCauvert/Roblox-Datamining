@@ -32,9 +32,10 @@ local FFlagLuaAppEnablePlayButtonThrottle = require(Parent.SharedFlags).FFlagLua
 local FIntLuaAppPlayButtonThrottleTimeSeconds = require(Parent.SharedFlags).FIntLuaAppPlayButtonThrottleTimeSeconds
 local FFlagLuaAppFixLaunchGameSourceParam = require(Parent.SharedFlags).FFlagLuaAppFixLaunchGameSourceParam
 local FFlagLuaAppCloudClientPlayButtonOffer = require(Parent.SharedFlags).FFlagLuaAppCloudClientPlayButtonOffer
+local FFlagLuaAppPlayButtonShowedMaturityRating = require(Parent.SharedFlags).FFlagLuaAppPlayButtonShowedMaturityRating
 
-return function(UniverseId, p1, p2, ReferralSource, Ctx, LaunchSource, ExtraParams)
-	-- upvalues: UseRoactServiceFunction (copy), RoactAnalytics (copy), AppEventIngestService (copy), AppGame (copy), UseSelectorFunction (copy), UseDispatchFunction (copy), FFlagLuaAppEnablePlayButtonThrottle (copy), ReactModule (copy), FIntLuaAppPlayButtonThrottleTimeSeconds (copy), GetFFlagLuaAppEnableVirtualEventPlaceIdFunction (copy), GamePlayIntentFunction (copy), JoinGamePlayButtonFunction (copy), FFlagLuaAppCloudClientPlayButtonOffer (copy), AppPage (copy), FFlagLuaAppStratusPassUniverseId (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateToRouteFunction (copy), FFlagLuaAppEnableStratusStreamingTestOnly (copy), IsVRAppBuildFunction (copy), SplashScreenManager (copy), FFlagDeferInExperienceRbxmDownload (copy), DashModule (copy), FFlagLuaAppFixLaunchGameSourceParam (copy), LaunchGameFunction (copy), ReasonForNotVoteable (copy), ClearUserGameVotesFunction (copy)
+return function(UniverseId, p1, p2, ReferralSource, Ctx, LaunchSource, ExtraParams, Enabled)
+	-- upvalues: UseRoactServiceFunction (copy), RoactAnalytics (copy), AppEventIngestService (copy), AppGame (copy), UseSelectorFunction (copy), UseDispatchFunction (copy), FFlagLuaAppEnablePlayButtonThrottle (copy), ReactModule (copy), FIntLuaAppPlayButtonThrottleTimeSeconds (copy), GetFFlagLuaAppEnableVirtualEventPlaceIdFunction (copy), GamePlayIntentFunction (copy), JoinGamePlayButtonFunction (copy), FFlagLuaAppCloudClientPlayButtonOffer (copy), AppPage (copy), FFlagLuaAppStratusPassUniverseId (copy), FFlagLuaAppPlayButtonShowedMaturityRating (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateToRouteFunction (copy), FFlagLuaAppEnableStratusStreamingTestOnly (copy), IsVRAppBuildFunction (copy), SplashScreenManager (copy), FFlagDeferInExperienceRbxmDownload (copy), DashModule (copy), FFlagLuaAppFixLaunchGameSourceParam (copy), LaunchGameFunction (copy), ReasonForNotVoteable (copy), ClearUserGameVotesFunction (copy)
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactAnalytics)
 	local UseRoactServiceResult1 = UseRoactServiceFunction(AppEventIngestService)
 	local UseRoactServiceResult2 = UseRoactServiceFunction(AppGame)
@@ -46,7 +47,7 @@ return function(UniverseId, p1, p2, ReferralSource, Ctx, LaunchSource, ExtraPara
 	local UseRefResult = if FFlagLuaAppEnablePlayButtonThrottle then ReactModule.useRef(0) else nil
 	
 	return (ReactModule.useCallback(function(Callback: (any) -> (), ActionType, p3)
-		-- upvalues: FFlagLuaAppEnablePlayButtonThrottle (upval), UseRefResult (copy), FIntLuaAppPlayButtonThrottleTimeSeconds (upval), GetFFlagLuaAppEnableVirtualEventPlaceIdFunction (upval), p1 (copy), p2 (copy), GamePlayIntentFunction (upval), UseRoactServiceResult1 (copy), ReferralSource (copy), UniverseId (copy), ExtraParams (ref), JoinGamePlayButtonFunction (upval), UseRoactServiceResult (copy), Ctx (copy), FFlagLuaAppCloudClientPlayButtonOffer (upval), AppPage (upval), FFlagLuaAppStratusPassUniverseId (upval), LaunchSource (copy), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateToRouteFunction (upval), FFlagLuaAppEnableStratusStreamingTestOnly (upval), IsVRAppBuildFunction (upval), SplashScreenManager (upval), FFlagDeferInExperienceRbxmDownload (upval), DashModule (upval), FFlagLuaAppFixLaunchGameSourceParam (upval), LaunchGameFunction (upval), UseRoactServiceResult2 (copy), UseSelectorResult (copy), ReasonForNotVoteable (upval), ClearUserGameVotesFunction (upval)
+		-- upvalues: FFlagLuaAppEnablePlayButtonThrottle (upval), UseRefResult (copy), FIntLuaAppPlayButtonThrottleTimeSeconds (upval), GetFFlagLuaAppEnableVirtualEventPlaceIdFunction (upval), p1 (copy), p2 (copy), GamePlayIntentFunction (upval), UseRoactServiceResult1 (copy), ReferralSource (copy), UniverseId (copy), ExtraParams (ref), JoinGamePlayButtonFunction (upval), UseRoactServiceResult (copy), Ctx (copy), FFlagLuaAppCloudClientPlayButtonOffer (upval), AppPage (upval), FFlagLuaAppStratusPassUniverseId (upval), LaunchSource (copy), FFlagLuaAppPlayButtonShowedMaturityRating (upval), Enabled (copy), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateToRouteFunction (upval), FFlagLuaAppEnableStratusStreamingTestOnly (upval), IsVRAppBuildFunction (upval), SplashScreenManager (upval), FFlagDeferInExperienceRbxmDownload (upval), DashModule (upval), FFlagLuaAppFixLaunchGameSourceParam (upval), LaunchGameFunction (upval), UseRoactServiceResult2 (copy), UseSelectorResult (copy), ReasonForNotVoteable (upval), ClearUserGameVotesFunction (upval)
 		if FFlagLuaAppEnablePlayButtonThrottle then
 			local CurrentTime = tick()
 			
@@ -85,7 +86,8 @@ return function(UniverseId, p1, p2, ReferralSource, Ctx, LaunchSource, ExtraPara
 						placeId = if GetFFlagLuaAppEnableVirtualEventPlaceIdFunction() then p1 else p2,
 						universeId = if FFlagLuaAppStratusPassUniverseId then UniverseId else nil,
 						launchSource = LaunchSource,
-						extraParams = ExtraParams
+						extraParams = ExtraParams,
+						showedMaturityRating = if FFlagLuaAppPlayButtonShowedMaturityRating then Enabled == true else nil
 					}
 				}
 				
@@ -107,9 +109,9 @@ return function(UniverseId, p1, p2, ReferralSource, Ctx, LaunchSource, ExtraPara
 					ExtraParams = DashModule.join(ExtraParams or {}, { universeId = UniverseId })
 				end
 				if FFlagLuaAppFixLaunchGameSourceParam then
-					LaunchGameFunction(if GetFFlagLuaAppEnableVirtualEventPlaceIdFunction() then p1 else p2, ReferralSource, ExtraParams, UseRoactServiceResult2, LaunchSource)
+					LaunchGameFunction(if GetFFlagLuaAppEnableVirtualEventPlaceIdFunction() then p1 else p2, ReferralSource, ExtraParams, UseRoactServiceResult2, LaunchSource, nil, if FFlagLuaAppPlayButtonShowedMaturityRating then Enabled == true else nil)
 				else
-					LaunchGameFunction(if GetFFlagLuaAppEnableVirtualEventPlaceIdFunction() then p1 else p2, LaunchSource, ExtraParams, UseRoactServiceResult2)
+					LaunchGameFunction(if GetFFlagLuaAppEnableVirtualEventPlaceIdFunction() then p1 else p2, LaunchSource, ExtraParams, UseRoactServiceResult2, nil, nil, if FFlagLuaAppPlayButtonShowedMaturityRating then Enabled == true else nil)
 				end
 				if UseSelectorResult and UseSelectorResult.reasonForNotVoteable == ReasonForNotVoteable.PlayGame then
 					UseDispatchResult(ClearUserGameVotesFunction(UniverseId))
@@ -125,7 +127,8 @@ return function(UniverseId, p1, p2, ReferralSource, Ctx, LaunchSource, ExtraPara
 					launchSource = LaunchSource,
 					extraParams = ExtraParams,
 					reservationToken = CloudClientReservation.reservationToken,
-					offerKind = CloudClientReservation.offerKind
+					offerKind = CloudClientReservation.offerKind,
+					showedMaturityRating = if FFlagLuaAppPlayButtonShowedMaturityRating then Enabled == true else nil
 				}
 			}
 			
@@ -141,6 +144,7 @@ return function(UniverseId, p1, p2, ReferralSource, Ctx, LaunchSource, ExtraPara
 		UseRoactServiceResult1, UseRoactServiceResult, UseRoactServiceResult2,
 		UseSelectorResult, UniverseId,
 		if GetFFlagLuaAppEnableVirtualEventPlaceIdFunction() then p1 else nil, p2,
-		ReferralSource, Ctx, ExtraParams, UseDispatchResult, LaunchSource
+		ReferralSource, Ctx, ExtraParams, UseDispatchResult, LaunchSource,
+		if FFlagLuaAppPlayButtonShowedMaturityRating then Enabled else nil
 	}))
 end

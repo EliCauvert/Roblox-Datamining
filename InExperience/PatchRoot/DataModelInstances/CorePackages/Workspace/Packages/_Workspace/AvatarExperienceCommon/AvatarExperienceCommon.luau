@@ -23,10 +23,6 @@ return {
 	Components = {
 		ArrowNavV2 = require(script.Components.ArrowNav.ArrowNavV2),
 		RobuxBalance = require(script.Components.RobuxBalance.RobuxBalance),
-		AnimatedCategoryPill = require(script.Components.CategoryPill.AnimatedCategoryPill),
-		AnimatedSubcategoryPill = require(script.Components.CategoryPill.AnimatedSubcategoryPill),
-		CategoryPill = require(script.Components.CategoryPill.CategoryPill),
-		CategoryPillCloseButton = require(script.Components.CategoryPill.CategoryPillCloseButton),
 		ColorGradientCircle = require(script.Components.ColorGradientCircle.ColorGradientCircle),
 		Overlay = require(script.Components.Overlay.Overlay),
 		FlexLayout = require(script.Components.FlexLayout.FlexLayout),
@@ -86,8 +82,6 @@ return {
 		useComputedSignal = require(script.Hooks.useComputedSignal),
 		usePulseAnimationBinding = require(script.Hooks.usePulseAnimationBinding),
 		useArrowNavScrollBehavior = require(script.Hooks.useArrowNavScrollBehavior),
-		useCategoryPillColorAnimation = require(script.Hooks.useCategoryPillColorAnimation),
-		useSubcategoryPillAnimation = require(script.Hooks.useSubcategoryPillAnimation),
 		useRedirectFocusIntoGuiObject = require(script.Hooks.useRedirectFocusIntoGuiObject),
 		useNetworking = require(script.Hooks.useNetworking),
 		useHydrateEquippedAvatarOutfitId = require(script.Hooks.useHydrateEquippedAvatarOutfitId),
@@ -215,6 +209,5 @@ return {
 		NO_BACKGROUND_ASSET_ID = require(script.Backgrounds.constants).NO_BACKGROUND_ASSET_ID
 	},
 	Constants = require(script.Constants),
-	AnimationConstants = require(script.AnimationConstants),
 	["jest.config"] = script["jest.config"]
 }

@@ -10,6 +10,9 @@ local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelec
 local GetDeepValue2Module = require(AppChat.Utils.getDeepValue2)
 local SocialExperimentsModule = require(Parent.SocialExperiments)
 local FFlagTestDeviceForFAEUpsell = SocialExperimentsModule.FFlagTestDeviceForFAEUpsell
+local FFlagAppChatUseSignalsForModalsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForModals)
+local GetModalsStoreModule = if FFlagAppChatUseSignalsForModalsModule then require(AppChat.Stores.GetModalsStore) else nil
+local UseConversationModalModule = if FFlagAppChatUseSignalsForModalsModule then require(AppChat.Hooks.useConversationModal) else nil
 local DeviceMeetsRequirementsForFAEFunction = SocialExperimentsModule.deviceMeetsRequirementsForFAE
 local ConversationModalModule = require(script.Parent.ConversationModal)
 local AppChatFAEBannerModule = require(AppChat.Components.FaeBanner.AppChatFAEBanner)
@@ -19,9 +22,9 @@ local config = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseSelectorFunction (copy), GetDeepValue2Module (copy), ModalConfigurationModule (copy), ReactModule (copy), ConversationBottomModal (copy), AppChatFAEBannerModule (copy), FFlagTestDeviceForFAEUpsell (copy), DeviceMeetsRequirementsForFAEFunction (copy), ConversationModalModule (copy), FoundationModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), FFlagAppChatUseSignalsForModalsModule (copy), UseConversationModalModule (copy), GetModalsStoreModule (copy), ModalConfigurationModule (copy), UseSelectorFunction (copy), GetDeepValue2Module (copy), ReactModule (copy), ConversationBottomModal (copy), AppChatFAEBannerModule (copy), FFlagTestDeviceForFAEUpsell (copy), DeviceMeetsRequirementsForFAEFunction (copy), ConversationModalModule (copy), FoundationModule (copy)
 	local UnionResult = CryoModule.Dictionary.union(config, p1)
-	local UseSelectorResult = UseSelectorFunction(function(p2)
+	local UseConversationModalModuleResult = if FFlagAppChatUseSignalsForModalsModule then UseConversationModalModule(GetModalsStoreModule(false).getConversationBottomModals, UnionResult.conversationId) or ModalConfigurationModule.defaultConversationBottomModal else UseSelectorFunction(function(p2)
 		-- upvalues: GetDeepValue2Module (upval), UnionResult (copy), ModalConfigurationModule (upval)
 		return GetDeepValue2Module(p2, `ChatAppReducer.Modals.conversationBottomModals.{UnionResult.conversationId}`) or ModalConfigurationModule.default
 	end)
@@ -29,8 +32,8 @@ return ReactModule.memo(function(p1)
 		-- upvalues: UnionResult (copy)
 		UnionResult.onHeightChanged(Frame.AbsoluteSize.Y)
 	end, { UnionResult.onHeightChanged })
-	local Element = if not UnionResult.shouldShowChatInputBar and UseSelectorResult and UseSelectorResult.modal_variant ~= nil and UseSelectorResult.modal_variant ~= ConversationBottomModal.None then ReactModule.createElement(AppChatFAEBannerModule, {
-		modalConfiguration = UseSelectorResult,
+	local Element = if not UnionResult.shouldShowChatInputBar and UseConversationModalModuleResult and UseConversationModalModuleResult.modal_variant ~= nil and UseConversationModalModuleResult.modal_variant ~= ConversationBottomModal.None then ReactModule.createElement(AppChatFAEBannerModule, {
+		modalConfiguration = UseConversationModalModuleResult,
 		conversationId = UnionResult.conversationId
 	}) else nil
 	

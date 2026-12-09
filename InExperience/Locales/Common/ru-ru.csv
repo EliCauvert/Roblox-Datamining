@@ -782,7 +782,6 @@ CoreScripts.TopBar.RobloxPermissionErrorHeader,Разрешить доступ �
 CoreScripts.TopBar.SelfViewLabel,Самопросмотр
 CoreScripts.TopBar.ShowChat,Показать чат
 CoreScripts.TopBar.Title.ExperienceControls,Управление плейсом
-CoreScripts.TopBar.ToggleMic,Отключить/Включить свой звук
 CoreScripts.VRFTUX.Action.Next,
 CoreScripts.VRFTUX.Action.Skip,Пропустить
 CoreScripts.VRFTUX.Description.Movement.Body1,"Чтобы перемещаться по плейсу, используй большой палец на <b>левом</b> контроллере."
@@ -2206,6 +2205,7 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,Статистика
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,Имя пользователя обновлено
+Feature.Profile.Label.About,Информация
 Feature.Profile.Label.AboutPlaceholder,Напиши что-нибудь...
 Feature.Profile.Label.AgedUpDisplayNameCaption,"Это основное публичное имя, которое другие пользователи будут видеть в Roblox. Выбери имя, по которому тебя узнают друзья, например, своё настоящее имя."
 Feature.Profile.Label.AgedUpDisplayNameFailed,"Невозможно сохранить имя. Попробуй другое.

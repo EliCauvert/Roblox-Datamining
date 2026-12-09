@@ -1,6 +1,5 @@
-﻿local Drawer = script:FindFirstAncestor("Drawer")
-local UserInputService = game:GetService("UserInputService")
-local Parent = Drawer.Parent
+﻿local UserInputService = game:GetService("UserInputService")
+local Parent = script:FindFirstAncestor("Drawer").Parent
 local ReactModule = require(Parent.React)
 local ReactIsModule = require(Parent.ReactIs)
 local FoundationModule = require(Parent.Foundation)
@@ -14,27 +13,19 @@ local ScrimModule = require(script.Parent.Scrim)
 local ConstantsModule = require(script.Parent.Parent.Constants)
 local _ = require(script.Parent.Parent.Types)
 local DrawerPanelStatus = require(script.Parent.Parent.Enum).DrawerPanelStatus
-local FocusNavigableSurfaceWrapper = nil
-local FocusNavigableSurfaceIdentifierEnum = nil
-local FocusNavigationEventNameEnum = nil
-local InputHandlersModule = nil
+local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
+local FocusNavigableSurfaceWrapper = FocusNavigationUtilsModule.FocusNavigableSurfaceWrapper
+local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
+local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
+local InputHandlersModule = require(Parent.InputHandlers)
 local SharedFlagsModule = require(Parent.SharedFlags)
-local FFlagEnableDrawerFocusNav = SharedFlagsModule.FFlagEnableDrawerFocusNav
 local FFlagEnableDrawerAnimatingHook = SharedFlagsModule.FFlagEnableDrawerAnimatingHook
 local FFlagKeepSideSheetOpenBesideMenu = SharedFlagsModule.FFlagKeepSideSheetOpenBesideMenu
 local FFlagSideSheetOpenPeoplePage = SharedFlagsModule.FFlagSideSheetOpenPeoplePage or FFlagKeepSideSheetOpenBesideMenu
 local FFlagFixOverlayTopInsetForDeviceSafeInsets = SharedFlagsModule.FFlagFixOverlayTopInsetForDeviceSafeInsets
-local FFlagFixDrawerNavigateBackWhileClosing = require(Drawer.Flags).FFlagFixDrawerNavigateBackWhileClosing
 
-if FFlagEnableDrawerFocusNav then
-	local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
-	FocusNavigableSurfaceWrapper = FocusNavigationUtilsModule.FocusNavigableSurfaceWrapper
-	FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
-	FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
-	InputHandlersModule = require(Parent.InputHandlers)
-end
 return ReactModule.memo(function(p1)
-	-- upvalues: UseSetDrawerVisibleModule (copy), UseSetDrawerShouldMountModule (copy), FFlagEnableDrawerAnimatingHook (copy), UseSetDrawerAnimatingModule (copy), ReactModule (copy), DrawerPanelStatus (copy), FFlagEnableDrawerFocusNav (copy), ReactIsModule (copy), FFlagFixOverlayTopInsetForDeviceSafeInsets (copy), FFlagSideSheetOpenPeoplePage (copy), ReactOtterModule (copy), ConstantsModule (copy), GetDrawerVisibleStoreModule (copy), SignalsModule (copy), UserInputService (copy), FoundationModule (copy), FocusNavigationEventNameEnum (ref), InputHandlersModule (ref), FFlagFixDrawerNavigateBackWhileClosing (copy), ScrimModule (copy), FocusNavigableSurfaceWrapper (ref), FocusNavigableSurfaceIdentifierEnum (ref)
+	-- upvalues: UseSetDrawerVisibleModule (copy), UseSetDrawerShouldMountModule (copy), FFlagEnableDrawerAnimatingHook (copy), UseSetDrawerAnimatingModule (copy), ReactModule (copy), DrawerPanelStatus (copy), ReactIsModule (copy), FFlagFixOverlayTopInsetForDeviceSafeInsets (copy), FFlagSideSheetOpenPeoplePage (copy), ReactOtterModule (copy), ConstantsModule (copy), GetDrawerVisibleStoreModule (copy), SignalsModule (copy), UserInputService (copy), FoundationModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), ScrimModule (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigableSurfaceIdentifierEnum (copy)
 	local UseSetDrawerVisibleModuleResult = UseSetDrawerVisibleModule()
 	local UseSetDrawerShouldMountModuleResult = UseSetDrawerShouldMountModule()
 	local UseSetDrawerAnimatingModuleResult = if FFlagEnableDrawerAnimatingHook then UseSetDrawerAnimatingModule() else function(_) end
@@ -55,22 +46,22 @@ return ReactModule.memo(function(p1)
 			return if Movable == DrawerPanelStatus.Movable then 3 else 1
 		end)
 	end, {})
-	local UseMemoResult2 = if FFlagEnableDrawerFocusNav then ReactModule.useMemo(function()
+	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), ReactIsModule (upval)
 		local BackgroundStyle = p1.backgroundStyle
 		
 		return if BackgroundStyle == nil then nil elseif ReactIsModule.isBinding(BackgroundStyle) then BackgroundStyle:map(function(p2)
 			return p2.Color3
 		end) else BackgroundStyle.Color3
-	end, { p1.backgroundStyle }) else nil
-	local UseMemoResult3 = if FFlagEnableDrawerFocusNav then ReactModule.useMemo(function()
+	end, { p1.backgroundStyle })
+	local UseMemoResult3 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), ReactIsModule (upval)
 		local BackgroundStyle = p1.backgroundStyle
 		
 		return if BackgroundStyle == nil then nil elseif ReactIsModule.isBinding(BackgroundStyle) then BackgroundStyle:map(function(p2)
 			return p2.Transparency
 		end) else BackgroundStyle.Transparency
-	end, { p1.backgroundStyle }) else nil
+	end, { p1.backgroundStyle })
 	local TopOffset = p1.topOffset or 0
 	local BottomOffset = p1.bottomOffset or 0
 	local LeftOffset = p1.leftOffset or 0
@@ -250,57 +241,6 @@ return ReactModule.memo(function(p1)
 			UseResult1("shield")
 		end
 	end, { UseBindingResult, UseResult1 })
-	local config = {
-		DrawerContent = ReactModule.createElement("ScrollingFrame", {
-			BackgroundTransparency = 1,
-			Selectable = false,
-			BorderSizePixel = 0,
-			ScrollBarThickness = 0,
-			ClipsDescendants = true,
-			ZIndex = 2,
-			ref = UseRefResult4,
-			AutomaticCanvasSize = Enum.AutomaticSize.Y,
-			Size = UDim2.new(0, p1.menuWidth, 1, -TopOffset - BottomOffset),
-			Position = UDim2.new(0, LeftOffset, 0, TopOffset),
-			CanvasSize = UDim2.new(0, p1.menuWidth, 0, 0),
-			Active = UseMemoResult,
-			ScrollingDirection = Enum.ScrollingDirection.Y,
-			ScrollingEnabled = UseMemoResult
-		}, p1.children),
-		DeviceSafeInsetsBackground = if DeviceSafeInsets then ReactModule.createElement(FoundationModule.View, {
-			ZIndex = 0,
-			Position = UDim2.fromOffset(-DeviceSafeInsets.left, -DeviceSafeInsets.top),
-			Size = UDim2.new(1, DeviceSafeInsets.left, 1, DeviceSafeInsets.top + DeviceSafeInsets.bottom),
-			backgroundStyle = p1.backgroundStyle
-		}) else nil,
-		SinkInput = ReactModule.createElement("ImageButton", {
-			BackgroundTransparency = 1,
-			BorderSizePixel = 0,
-			Selectable = false,
-			AutoButtonColor = false,
-			Position = if DeviceSafeInsets then UDim2.fromOffset(-DeviceSafeInsets.left, -DeviceSafeInsets.top) else nil,
-			Size = if DeviceSafeInsets then UDim2.new(1, DeviceSafeInsets.left, 1, DeviceSafeInsets.top + DeviceSafeInsets.bottom) else UDim2.fromScale(1, 1),
-			ZIndex = UseMemoResult1
-		})
-	}
-	local UseMemoResult4 = ReactModule.useMemo(function()
-		-- upvalues: FFlagEnableDrawerFocusNav (upval), FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), FFlagFixDrawerNavigateBackWhileClosing (upval), UseBindingResult (copy), DrawerPanelStatus (upval), UseResult1 (copy)
-		return if FFlagEnableDrawerFocusNav then {
-			[FocusNavigationEventNameEnum.NavigateBack] = {
-				handler = InputHandlersModule.onRelease(function(p2)
-					-- upvalues: FFlagFixDrawerNavigateBackWhileClosing (upval), UseBindingResult (upval), DrawerPanelStatus (upval), UseResult1 (upval)
-					if FFlagFixDrawerNavigateBackWhileClosing then
-						if UseBindingResult:getValue() ~= DrawerPanelStatus.Closing then
-							UseResult1("focus-navigation-back")
-						end
-					else
-						UseResult1("focus-navigation-back")
-					end
-					p2:cancel()
-				end)
-			}
-		} else {}
-	end, { UseResult1 })
 	
 	return ReactModule.createElement(FoundationModule.View, {
 		testId = if FFlagSideSheetOpenPeoplePage then "drawer-root" else nil,
@@ -338,7 +278,7 @@ return ReactModule.memo(function(p1)
 			transparencyBinding = UseAnimatedBindingResult1,
 			isModal = p1.scrimIsModal
 		}),
-		DrawerAnimatedFrame = if FFlagEnableDrawerFocusNav then ReactModule.createElement(FocusNavigableSurfaceWrapper, {
+		DrawerAnimatedFrame = ReactModule.createElement(FocusNavigableSurfaceWrapper, {
 			isIsolated = true,
 			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.Drawer,
 			frameProps = {
@@ -353,16 +293,52 @@ return ReactModule.memo(function(p1)
 				BackgroundTransparency = UseMemoResult3,
 				SelectionBehaviorRight = if IsAllowOutsideInteraction then Enum.SelectionBehavior.Escape else nil
 			},
-			customEventHandlers = UseMemoResult4
-		}, config) else ReactModule.createElement(FoundationModule.View, {
-			ZIndex = 2,
-			BorderSizePixel = 0,
-			Selectable = false,
-			Position = UseAnimatedBindingResult:map(function(XOffset): UDim2
-				return UDim2.fromOffset(XOffset, 0)
-			end),
-			Size = UDim2.new(0, NewMenuWidth, 1, 0),
-			backgroundStyle = p1.backgroundStyle
-		}, config)
+			customEventHandlers = ReactModule.useMemo(function()
+				-- upvalues: FocusNavigationEventNameEnum (upval), InputHandlersModule (upval), UseBindingResult (copy), DrawerPanelStatus (upval), UseResult1 (copy)
+				return {
+					[FocusNavigationEventNameEnum.NavigateBack] = {
+						handler = InputHandlersModule.onRelease(function(p2)
+							-- upvalues: UseBindingResult (upval), DrawerPanelStatus (upval), UseResult1 (upval)
+							if UseBindingResult:getValue() ~= DrawerPanelStatus.Closing then
+								UseResult1("focus-navigation-back")
+							end
+							p2:cancel()
+						end)
+					}
+				}
+			end, { UseResult1 })
+		}, {
+			DrawerContent = ReactModule.createElement("ScrollingFrame", {
+				BackgroundTransparency = 1,
+				Selectable = false,
+				BorderSizePixel = 0,
+				ScrollBarThickness = 0,
+				ClipsDescendants = true,
+				ZIndex = 2,
+				ref = UseRefResult4,
+				AutomaticCanvasSize = Enum.AutomaticSize.Y,
+				Size = UDim2.new(0, p1.menuWidth, 1, -TopOffset - BottomOffset),
+				Position = UDim2.new(0, LeftOffset, 0, TopOffset),
+				CanvasSize = UDim2.new(0, p1.menuWidth, 0, 0),
+				Active = UseMemoResult,
+				ScrollingDirection = Enum.ScrollingDirection.Y,
+				ScrollingEnabled = UseMemoResult
+			}, p1.children),
+			DeviceSafeInsetsBackground = if DeviceSafeInsets then ReactModule.createElement(FoundationModule.View, {
+				ZIndex = 0,
+				Position = UDim2.fromOffset(-DeviceSafeInsets.left, -DeviceSafeInsets.top),
+				Size = UDim2.new(1, DeviceSafeInsets.left, 1, DeviceSafeInsets.top + DeviceSafeInsets.bottom),
+				backgroundStyle = p1.backgroundStyle
+			}) else nil,
+			SinkInput = ReactModule.createElement("ImageButton", {
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				Selectable = false,
+				AutoButtonColor = false,
+				Position = if DeviceSafeInsets then UDim2.fromOffset(-DeviceSafeInsets.left, -DeviceSafeInsets.top) else nil,
+				Size = if DeviceSafeInsets then UDim2.new(1, DeviceSafeInsets.left, 1, DeviceSafeInsets.top + DeviceSafeInsets.bottom) else UDim2.fromScale(1, 1),
+				ZIndex = UseMemoResult1
+			})
+		})
 	})
 end)

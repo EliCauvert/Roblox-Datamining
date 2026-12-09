@@ -6,6 +6,7 @@ local GetPhotoAttachmentFlowModule = require(BuildExperience.FilePicker.getPhoto
 local IsMacPlatformModule = require(BuildExperience.FilePicker.isMacPlatform)
 local UsePickFilesModule = require(script.Parent.usePickFiles)
 local FFlagBuildChatPickMacPhotosFromFilesModule = require(BuildExperience.Flags.FFlagBuildChatPickMacPhotosFromFiles)
+local FFlagBuildChatCapturesMaxImagesMessageModule = require(BuildExperience.Flags.FFlagBuildChatCapturesMaxImagesMessage)
 local config = { Source = "Library", MediaTypes = { "Image" } }
 local config1 = {
 	Uncompressed = {
@@ -28,7 +29,7 @@ local function getPickerOptions()
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), GetPhotoAttachmentFlowModule (copy), FFlagBuildChatPickMacPhotosFromFilesModule (copy), getPickerOptions (copy), config (copy), UsePickFilesModule (copy), GetRemainingImageAttachmentsModule (copy)
+	-- upvalues: ReactModule (copy), GetPhotoAttachmentFlowModule (copy), FFlagBuildChatPickMacPhotosFromFilesModule (copy), getPickerOptions (copy), config (copy), UsePickFilesModule (copy), GetRemainingImageAttachmentsModule (copy), FFlagBuildChatCapturesMaxImagesMessageModule (copy)
 	local UseMemoResult = ReactModule.useMemo(function(): boolean
 		-- upvalues: GetPhotoAttachmentFlowModule (upval)
 		return GetPhotoAttachmentFlowModule() ~= nil
@@ -37,6 +38,7 @@ return function(p1)
 	return UsePickFilesModule({
 		pickerOptions = if FFlagBuildChatPickMacPhotosFromFilesModule then ReactModule.useMemo(getPickerOptions, {}) else config,
 		remainingCount = GetRemainingImageAttachmentsModule(p1.images),
-		onAddPickedFiles = if UseMemoResult then p1.onAddPickedImages else nil
+		onAddPickedFiles = if UseMemoResult then p1.onAddPickedImages else nil,
+		onPickAtLimit = if FFlagBuildChatCapturesMaxImagesMessageModule then p1.onPickAtLimit else nil
 	})
 end

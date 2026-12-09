@@ -6,9 +6,10 @@ local GetIconRichTextFunction = FoundationModule.Utility.getIconRichText
 local IconName = FoundationModule.Enums.IconName
 local FFlagAbuseReportTranslateColorWrapperModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportTranslateColorWrapper)
 local FFlagUpdateTranslateInReportRevamp = SharedFlagsModule.FFlagUpdateTranslateInReportRevamp
+local v1: string = if game:DefineFastFlag("AbuseReportLinkIconNonBreakingSpace", false) then " " else " "
 
 local function getWrappedText(p1, Text: string)
-	-- upvalues: GetIconRichTextFunction (copy), IconName (copy)
+	-- upvalues: v1 (copy), GetIconRichTextFunction (copy), IconName (copy)
 	local Text1 = "{" .. p1.type .. "Start}"
 	local Text2 = "{" .. p1.type .. "End}"
 	
@@ -16,7 +17,7 @@ local function getWrappedText(p1, Text: string)
 		if Text:find(Text1) == nil or Text:find(Text2) == nil then
 			return Text, nil
 		else
-			return string.gsub(Text, `{Text1}(.-){Text2}`, "%1 " .. GetIconRichTextFunction(IconName.ArrowUpRightFromSquare)), p1
+			return string.gsub(Text, `{Text1}(.-){Text2}`, "%1" .. v1 .. GetIconRichTextFunction(IconName.ArrowUpRightFromSquare)), p1
 		end
 	elseif p1.type == "strong" then
 		return string.gsub(string.gsub(Text, Text1, "<b>"), Text2, "</b>"), nil
@@ -28,7 +29,7 @@ local function getWrappedText(p1, Text: string)
 end
 
 local function getWrappedTextByKey(Text: string, p1, Text1: string, p2, p3)
-	-- upvalues: GetIconRichTextFunction (copy), IconName (copy)
+	-- upvalues: v1 (copy), GetIconRichTextFunction (copy), IconName (copy)
 	local Replaced = string.gsub(Text, "%p", "%%%0")
 	local Text2 = "{" .. Replaced .. "Start}"
 	local Text3 = "{" .. Replaced .. "End}"
@@ -37,7 +38,7 @@ local function getWrappedTextByKey(Text: string, p1, Text1: string, p2, p3)
 		if Text1:find(Text2) == nil or Text1:find(Text3) == nil then
 			return Text1, nil
 		end
-		local Text4 = (if p3 then "<u>%1</u>" else "%1") .. " " .. GetIconRichTextFunction(IconName.ArrowUpRightFromSquare)
+		local Text4 = (if p3 then "<u>%1</u>" else "%1") .. v1 .. GetIconRichTextFunction(IconName.ArrowUpRightFromSquare)
 		
 		if p1.variant == "link" and p2 then
 			Text4 = `<font color="{p4}">{Text4}</font>`
@@ -140,7 +141,7 @@ return {
 		local Params = p4.params
 		local ResolveParamsResult = if FFlagUpdateTranslateInReportRevamp then resolveParams(p3, Params) else nil
 		local Text2 = p3[Translate] or Translate
-		local v1 = nil
+		local v2 = nil
 		
 		if FFlagUpdateTranslateInReportRevamp and ResolveParamsResult ~= nil then
 			Text2 = Text2:gsub("{(.-)}", ResolveParamsResult)
@@ -153,26 +154,26 @@ return {
 					local WrappedTextByKey2
 					Text2, WrappedTextByKey2 = getWrappedTextByKey(i, wrapper, Text2, p5, p6)
 					
-					if WrappedTextByKey2 ~= nil and v1 == nil then
-						v1 = WrappedTextByKey2
+					if WrappedTextByKey2 ~= nil and v2 == nil then
+						v2 = WrappedTextByKey2
 					end
 				end
 			end
 			Text2 = Text2:gsub(Text .. "(.-)(" .. Text1 .. ")", "%1"):gsub(Text, ""):gsub(Text1, "")
 			
-			return Text2, v1
+			return Text2, v2
 		else
 			if p4.wrappers then
 				for _, wrapper1 in pairs(p4.wrappers) do
 					local WrappedText2
 					Text2, WrappedText2 = getWrappedText(wrapper1, Text2)
 					
-					if WrappedText2 ~= nil and v1 == nil then
-						v1 = WrappedText2
+					if WrappedText2 ~= nil and v2 == nil then
+						v2 = WrappedText2
 					end
 				end
 			end
-			return Text2, v1
+			return Text2, v2
 		end
 	end
 }

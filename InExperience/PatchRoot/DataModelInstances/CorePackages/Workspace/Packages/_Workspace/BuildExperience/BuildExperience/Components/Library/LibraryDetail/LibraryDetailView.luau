@@ -6,11 +6,13 @@ local ChatActionsModule = require(BuildExperience.Components.Chat.ChatActions)
 local FFlagBuildExperienceAnswerFormModule = require(BuildExperience.Flags.FFlagBuildExperienceAnswerForm)
 local AnswerFormContainerModule = if FFlagBuildExperienceAnswerFormModule then require(BuildExperience.Components.AnswerForm.AnswerFormContainer) else nil
 local _ = require(BuildExperience.Components.Chat.ChatComposer)
-local _ = require(BuildExperience.Components.Library.LibraryTypes)
+local ChatTypesModule = require(BuildExperience.Chat.chatTypes)
+local LibraryTypesModule = require(BuildExperience.Components.Library.LibraryTypes)
 local ModelViewportModule = require(BuildExperience.Components.Library.ModelViewport)
 local LibraryAudioPlayerContainerModule = require(BuildExperience.Components.Library.LibraryAudioPlayer.LibraryAudioPlayerContainer)
 local UseHardwareInsetsModule = require(BuildExperience.Components.ChatSheet.useHardwareInsets)
 local FFlagBuildExperienceLibrary = require(Parent.SharedFlags).FFlagBuildExperienceLibrary
+local FFlagBuildLibraryAttachPhotosAndFilesModule = require(BuildExperience.Flags.FFlagBuildLibraryAttachPhotosAndFiles)
 local Image = FoundationModule.Image
 local Skeleton = FoundationModule.Skeleton
 local ScrollView = FoundationModule.ScrollView
@@ -18,8 +20,13 @@ local Text = FoundationModule.Text
 local View = FoundationModule.View
 local Radius = FoundationModule.Enums.Radius
 
+local function isRemovableOnDetail(p1): boolean
+	-- upvalues: LibraryTypesModule (copy), ChatTypesModule (copy)
+	return not LibraryTypesModule.isResourceUri(ChatTypesModule.getResourceAttachmentUri(p1))
+end
+
 return function(p1)
-	-- upvalues: UseHardwareInsetsModule (copy), FFlagBuildExperienceAnswerFormModule (copy), FoundationModule (copy), ReactModule (copy), FFlagBuildExperienceLibrary (copy), View (copy), ModelViewportModule (copy), Text (copy), Image (copy), ScrollView (copy), LibraryAudioPlayerContainerModule (copy), Skeleton (copy), Radius (copy), AnswerFormContainerModule (copy), ChatActionsModule (copy)
+	-- upvalues: UseHardwareInsetsModule (copy), FFlagBuildExperienceAnswerFormModule (copy), FoundationModule (copy), ReactModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), isRemovableOnDetail (copy), View (copy), ModelViewportModule (copy), Text (copy), Image (copy), ScrollView (copy), LibraryAudioPlayerContainerModule (copy), Skeleton (copy), Radius (copy), AnswerFormContainerModule (copy), ChatActionsModule (copy)
 	local Bottom: number = UseHardwareInsetsModule().bottom
 	local UseScaledValueResult = nil
 	local Callback = nil
@@ -46,7 +53,11 @@ return function(p1)
 		Copy.allowsTypingWhileResponding = true
 		
 		if FFlagBuildExperienceLibrary then
-			Copy.onRemoveResourceAttachment = nil
+			if FFlagBuildLibraryAttachPhotosAndFilesModule then
+				Copy.isResourceAttachmentRemovable = isRemovableOnDetail
+			else
+				Copy.onRemoveResourceAttachment = nil
+			end
 		end
 		local OnSendFunction = Copy.onSend
 		

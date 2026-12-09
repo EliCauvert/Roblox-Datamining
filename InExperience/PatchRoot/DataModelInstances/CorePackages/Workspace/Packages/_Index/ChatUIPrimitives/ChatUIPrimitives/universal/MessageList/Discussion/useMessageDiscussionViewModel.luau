@@ -37,6 +37,7 @@ return function(Callback)
 				end)
 			end, { Callback }))))
 		}).showIdentity,
+		getMessageId = UseMessageRowContentsModuleResult.getMessageId,
 		getIdentity = UseMessageRowContentsModuleResult.getIdentity,
 		getSentAtUnixMilliseconds = ReactModule.useMemo(function()
 			-- upvalues: SignalsModule (upval), Callback (copy)

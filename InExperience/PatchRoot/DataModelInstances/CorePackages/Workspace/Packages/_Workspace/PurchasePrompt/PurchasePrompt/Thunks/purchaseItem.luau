@@ -35,6 +35,8 @@ local MergeOfferIdsIntoPurchasePayloadModule = require(PurchasePrompt.Utils.merg
 local PerformLuaPurchaseModule = require(PurchasePrompt.Thunks.performLuaPurchase)
 local HandlePriceChangedErrorModule = require(PurchasePrompt.Utils.handlePriceChangedError)
 local CompletePurchaseModule = require(script.Parent.completePurchase)
+local CompleteRequestModule = require(script.Parent.completeRequest)
+local HideWindowModule = require(script.Parent.hideWindow)
 local GetFFlagEnableCreatorStorePurchasingCutoverModule = require(PurchasePrompt.Flags.GetFFlagEnableCreatorStorePurchasingCutover)
 local LogUnifiedPurchaseTelemetryCounterModule = require(PurchasePrompt.Utils.logUnifiedPurchaseTelemetryCounter)
 local ReportPurchasePromptNonCollectiblePurchaseModule = require(PurchasePrompt.Telemetry.reportPurchasePromptNonCollectiblePurchase)
@@ -43,6 +45,7 @@ local FFlagAXSupportRentalPurchaseInUnifiedProductPurchaseFlow = require(Parent.
 local EngineFeatureEnablePurchasePayload = require(Parent.SharedFlags).EngineFeatureEnablePurchasePayload
 local FFlagEnableUnifiedPurchaseFlowForDevSubs = require(Parent.SharedFlags).FFlagEnableUnifiedPurchaseFlowForDevSubs
 local FFlagMockDevSubPurchaseInStudioModule = require(PurchasePrompt.Flags.FFlagMockDevSubPurchaseInStudio)
+local FFlagPurchasePromptHandleEngineGcsChallengesModule = require(PurchasePrompt.Flags.FFlagPurchasePromptHandleEngineGcsChallenges)
 local FFlagEnableMarketplacePurchaseDeepLinkAttribution = require(Parent.SharedFlags).FFlagEnableMarketplacePurchaseDeepLinkAttribution
 local FFlagEnableNonCollectiblePurchaseCountersLua = require(Parent.SharedFlags).FFlagEnableNonCollectiblePurchaseCountersLua
 local FFlagLuaAppsEnablePromptVIPServerPurchase = require(Parent.SharedFlags).FFlagLuaAppsEnablePromptVIPServerPurchase
@@ -53,10 +56,21 @@ function isLuaPurchase(p1): boolean
 	return p1 ~= nil and (p1.kind == ProductTypeEnum.Product and p1.universeId ~= nil or (p1.kind == ProductTypeEnum.Experience or (p1.kind == ProductTypeEnum.Look or (FFlagEnableUnifiedPurchaseFlowForDevSubs and p1.kind == ProductTypeEnum.DeveloperSubscription or FFlagLuaAppsEnablePromptVIPServerPurchase and p1.kind == ProductTypeEnum.VIPServer))))
 end
 
+local function _(p1, LargeRobuxUpsell)
+	-- upvalues: PurchaseFlowModule (copy), CompleteRequestModule (copy), HideWindowModule (copy)
+	if LargeRobuxUpsell == PurchaseFlowModule.RobuxUpsellV2 or LargeRobuxUpsell == PurchaseFlowModule.LargeRobuxUpsell then
+		p1:dispatch(CompleteRequestModule())
+		
+		return
+	else
+		p1:dispatch(HideWindowModule())
+	end
+end
+
 return function()
-	-- upvalues: ThunkModule (copy), list (copy), NetworkModule (copy), ExternalSettingsModule (copy), AnalyticsModule (copy), LogUnifiedPurchaseTelemetryCounterModule (copy), UnifiedPurchaseTelemetryModule (copy), StartPurchaseModule (copy), Workspace (copy), RequestTypeModule (copy), ExperienceAuthService (copy), CompletePurchaseModule (copy), PurchaseFlowModule (copy), SetPromptStateModule (copy), PromptStateModule (copy), HttpService (copy), SelectProductPriceModule (copy), DerivePurchaseOptionsFromCartPricingResponseModule (copy), FFlagEnableMarketplacePurchaseDeepLinkAttribution (copy), FFlagMockDevSubPurchaseInStudioModule (copy), FFlagEnableUnifiedPurchaseFlowForDevSubs (copy), ProductTypeEnum (copy), PerformLuaPurchaseModule (copy), GetFFlagEnableCreatorStorePurchasingCutoverModule (copy), IsCreatorStoreAssetTypeModule (copy), PerformCreatorStorePurchaseModule (copy), PromiseModule (copy), ErrorOccurredModule (copy), PerformPurchaseV2Module (copy), IsEconomicRestrictionResponseFunction (copy), ParseEconomicRestrictionsFailureReasonFunction (copy), ParseEconomicRestrictionsExpirationTimeInMinutesFunction (copy), SetEconomicRestrictionErrorModule (copy), PurchaseErrorModule (copy), HandlePriceChangedErrorModule (copy), FFlagEnableNonCollectiblePurchaseCountersLua (copy), ReportPurchasePromptNonCollectiblePurchaseModule (copy), FFlagAXSupportRentalPurchaseInUnifiedProductPurchaseFlow (copy), EngineFeatureEnablePurchasePayload (copy), MergeOfferIdsIntoPurchasePayloadModule (copy), PerformPurchaseModule (copy), ItemTypeModule (copy), GetToolAssetModule (copy), Players (copy)
+	-- upvalues: ThunkModule (copy), list (copy), NetworkModule (copy), ExternalSettingsModule (copy), AnalyticsModule (copy), LogUnifiedPurchaseTelemetryCounterModule (copy), UnifiedPurchaseTelemetryModule (copy), StartPurchaseModule (copy), Workspace (copy), RequestTypeModule (copy), ExperienceAuthService (copy), CompletePurchaseModule (copy), PurchaseFlowModule (copy), SetPromptStateModule (copy), PromptStateModule (copy), HttpService (copy), SelectProductPriceModule (copy), DerivePurchaseOptionsFromCartPricingResponseModule (copy), FFlagEnableMarketplacePurchaseDeepLinkAttribution (copy), FFlagMockDevSubPurchaseInStudioModule (copy), FFlagEnableUnifiedPurchaseFlowForDevSubs (copy), ProductTypeEnum (copy), PerformLuaPurchaseModule (copy), GetFFlagEnableCreatorStorePurchasingCutoverModule (copy), IsCreatorStoreAssetTypeModule (copy), PerformCreatorStorePurchaseModule (copy), PromiseModule (copy), ErrorOccurredModule (copy), PerformPurchaseV2Module (copy), FFlagPurchasePromptHandleEngineGcsChallengesModule (copy), PurchaseErrorModule (copy), CompleteRequestModule (copy), HideWindowModule (copy), IsEconomicRestrictionResponseFunction (copy), ParseEconomicRestrictionsFailureReasonFunction (copy), ParseEconomicRestrictionsExpirationTimeInMinutesFunction (copy), SetEconomicRestrictionErrorModule (copy), HandlePriceChangedErrorModule (copy), FFlagEnableNonCollectiblePurchaseCountersLua (copy), ReportPurchasePromptNonCollectiblePurchaseModule (copy), FFlagAXSupportRentalPurchaseInUnifiedProductPurchaseFlow (copy), EngineFeatureEnablePurchasePayload (copy), MergeOfferIdsIntoPurchasePayloadModule (copy), PerformPurchaseModule (copy), ItemTypeModule (copy), GetToolAssetModule (copy), Players (copy)
 	return ThunkModule.new(script.Name, list, function(p1, p2)
-		-- upvalues: NetworkModule (upval), ExternalSettingsModule (upval), AnalyticsModule (upval), LogUnifiedPurchaseTelemetryCounterModule (upval), UnifiedPurchaseTelemetryModule (upval), StartPurchaseModule (upval), Workspace (upval), RequestTypeModule (upval), ExperienceAuthService (upval), CompletePurchaseModule (upval), PurchaseFlowModule (upval), SetPromptStateModule (upval), PromptStateModule (upval), HttpService (upval), SelectProductPriceModule (upval), DerivePurchaseOptionsFromCartPricingResponseModule (upval), FFlagEnableMarketplacePurchaseDeepLinkAttribution (upval), FFlagMockDevSubPurchaseInStudioModule (upval), FFlagEnableUnifiedPurchaseFlowForDevSubs (upval), ProductTypeEnum (upval), PerformLuaPurchaseModule (upval), GetFFlagEnableCreatorStorePurchasingCutoverModule (upval), IsCreatorStoreAssetTypeModule (upval), PerformCreatorStorePurchaseModule (upval), PromiseModule (upval), ErrorOccurredModule (upval), PerformPurchaseV2Module (upval), IsEconomicRestrictionResponseFunction (upval), ParseEconomicRestrictionsFailureReasonFunction (upval), ParseEconomicRestrictionsExpirationTimeInMinutesFunction (upval), SetEconomicRestrictionErrorModule (upval), PurchaseErrorModule (upval), HandlePriceChangedErrorModule (upval), FFlagEnableNonCollectiblePurchaseCountersLua (upval), ReportPurchasePromptNonCollectiblePurchaseModule (upval), FFlagAXSupportRentalPurchaseInUnifiedProductPurchaseFlow (upval), EngineFeatureEnablePurchasePayload (upval), MergeOfferIdsIntoPurchasePayloadModule (upval), PerformPurchaseModule (upval), ItemTypeModule (upval), GetToolAssetModule (upval), Players (upval)
+		-- upvalues: NetworkModule (upval), ExternalSettingsModule (upval), AnalyticsModule (upval), LogUnifiedPurchaseTelemetryCounterModule (upval), UnifiedPurchaseTelemetryModule (upval), StartPurchaseModule (upval), Workspace (upval), RequestTypeModule (upval), ExperienceAuthService (upval), CompletePurchaseModule (upval), PurchaseFlowModule (upval), SetPromptStateModule (upval), PromptStateModule (upval), HttpService (upval), SelectProductPriceModule (upval), DerivePurchaseOptionsFromCartPricingResponseModule (upval), FFlagEnableMarketplacePurchaseDeepLinkAttribution (upval), FFlagMockDevSubPurchaseInStudioModule (upval), FFlagEnableUnifiedPurchaseFlowForDevSubs (upval), ProductTypeEnum (upval), PerformLuaPurchaseModule (upval), GetFFlagEnableCreatorStorePurchasingCutoverModule (upval), IsCreatorStoreAssetTypeModule (upval), PerformCreatorStorePurchaseModule (upval), PromiseModule (upval), ErrorOccurredModule (upval), PerformPurchaseV2Module (upval), FFlagPurchasePromptHandleEngineGcsChallengesModule (upval), PurchaseErrorModule (upval), CompleteRequestModule (upval), HideWindowModule (upval), IsEconomicRestrictionResponseFunction (upval), ParseEconomicRestrictionsFailureReasonFunction (upval), ParseEconomicRestrictionsExpirationTimeInMinutesFunction (upval), SetEconomicRestrictionErrorModule (upval), HandlePriceChangedErrorModule (upval), FFlagEnableNonCollectiblePurchaseCountersLua (upval), ReportPurchasePromptNonCollectiblePurchaseModule (upval), FFlagAXSupportRentalPurchaseInUnifiedProductPurchaseFlow (upval), EngineFeatureEnablePurchasePayload (upval), MergeOfferIdsIntoPurchasePayloadModule (upval), PerformPurchaseModule (upval), ItemTypeModule (upval), GetToolAssetModule (upval), Players (upval)
 		local v1 = p2[NetworkModule]
 		local v2 = p2[ExternalSettingsModule]
 		local v3 = p2[AnalyticsModule]
@@ -146,22 +160,32 @@ return function()
 					
 					return PromiseModule.resolve()
 				end):catch(function(Err)
-					-- upvalues: IsEconomicRestrictionResponseFunction (upval), ParseEconomicRestrictionsFailureReasonFunction (upval), ParseEconomicRestrictionsExpirationTimeInMinutesFunction (upval), p1 (copy), SetEconomicRestrictionErrorModule (upval), ErrorOccurredModule (upval), PurchaseErrorModule (upval), HandlePriceChangedErrorModule (upval), State1 (copy), v3 (copy), ProductId (copy), InfoType (copy), Platform (copy)
-					if IsEconomicRestrictionResponseFunction(Err) then
-						p1:dispatch(SetEconomicRestrictionErrorModule(ParseEconomicRestrictionsFailureReasonFunction(Err), (ParseEconomicRestrictionsExpirationTimeInMinutesFunction(Err))))
-						p1:dispatch(ErrorOccurredModule(PurchaseErrorModule.EconomicRestriction))
+					-- upvalues: FFlagPurchasePromptHandleEngineGcsChallengesModule (upval), PurchaseErrorModule (upval), p1 (copy), PurchaseFlow (copy), PurchaseFlowModule (upval), CompleteRequestModule (upval), HideWindowModule (upval), IsEconomicRestrictionResponseFunction (upval), ParseEconomicRestrictionsFailureReasonFunction (upval), ParseEconomicRestrictionsExpirationTimeInMinutesFunction (upval), SetEconomicRestrictionErrorModule (upval), ErrorOccurredModule (upval), HandlePriceChangedErrorModule (upval), State1 (copy), v3 (copy), ProductId (copy), InfoType (copy), Platform (copy)
+					if not FFlagPurchasePromptHandleEngineGcsChallengesModule or Err ~= PurchaseErrorModule.ChallengeCancelled then
+						if IsEconomicRestrictionResponseFunction(Err) then
+							p1:dispatch(SetEconomicRestrictionErrorModule(ParseEconomicRestrictionsFailureReasonFunction(Err), (ParseEconomicRestrictionsExpirationTimeInMinutesFunction(Err))))
+							p1:dispatch(ErrorOccurredModule(PurchaseErrorModule.EconomicRestriction))
+							
+							return
+						end
+						if HandlePriceChangedErrorModule(p1, Err, State1.productPayload and State1.productPayload.kind) then return end
+						if Err == PurchaseErrorModule.TwoFactorNeeded then
+							v3.signalTwoSVSettingsErrorShown(ProductId, InfoType)
+							
+							if Platform == Enum.Platform.Windows or Platform == Enum.Platform.OSX then
+								Err = PurchaseErrorModule.TwoFactorNeededSettings
+							end
+						end
+						p1:dispatch(ErrorOccurredModule(Err))
 						
 						return
-					end
-					if HandlePriceChangedErrorModule(p1, Err, State1.productPayload and State1.productPayload.kind) then return end
-					if Err == PurchaseErrorModule.TwoFactorNeeded then
-						v3.signalTwoSVSettingsErrorShown(ProductId, InfoType)
+					elseif PurchaseFlow == PurchaseFlowModule.RobuxUpsellV2 or PurchaseFlow == PurchaseFlowModule.LargeRobuxUpsell then
+						p1:dispatch(CompleteRequestModule())
 						
-						if Platform == Enum.Platform.Windows or Platform == Enum.Platform.OSX then
-							Err = PurchaseErrorModule.TwoFactorNeededSettings
-						end
+						return
+					else
+						p1:dispatch(HideWindowModule())
 					end
-					p1:dispatch(ErrorOccurredModule(Err))
 				end)
 			end
 			if FFlagEnableNonCollectiblePurchaseCountersLua and (CollectibleItemId1 == nil or CollectibleItemId1 == "") then
@@ -184,22 +208,32 @@ return function()
 					end
 				end) else PromiseModule.resolve()
 			end):catch(function(Err)
-				-- upvalues: IsEconomicRestrictionResponseFunction (upval), ParseEconomicRestrictionsFailureReasonFunction (upval), ParseEconomicRestrictionsExpirationTimeInMinutesFunction (upval), p1 (copy), SetEconomicRestrictionErrorModule (upval), ErrorOccurredModule (upval), PurchaseErrorModule (upval), HandlePriceChangedErrorModule (upval), State1 (copy), v3 (copy), ProductId (copy), InfoType (copy), Platform (copy)
-				if IsEconomicRestrictionResponseFunction(Err) then
-					p1:dispatch(SetEconomicRestrictionErrorModule(ParseEconomicRestrictionsFailureReasonFunction(Err), (ParseEconomicRestrictionsExpirationTimeInMinutesFunction(Err))))
-					p1:dispatch(ErrorOccurredModule(PurchaseErrorModule.EconomicRestriction))
+				-- upvalues: FFlagPurchasePromptHandleEngineGcsChallengesModule (upval), PurchaseErrorModule (upval), p1 (copy), PurchaseFlow (copy), PurchaseFlowModule (upval), CompleteRequestModule (upval), HideWindowModule (upval), IsEconomicRestrictionResponseFunction (upval), ParseEconomicRestrictionsFailureReasonFunction (upval), ParseEconomicRestrictionsExpirationTimeInMinutesFunction (upval), SetEconomicRestrictionErrorModule (upval), ErrorOccurredModule (upval), HandlePriceChangedErrorModule (upval), State1 (copy), v3 (copy), ProductId (copy), InfoType (copy), Platform (copy)
+				if not FFlagPurchasePromptHandleEngineGcsChallengesModule or Err ~= PurchaseErrorModule.ChallengeCancelled then
+					if IsEconomicRestrictionResponseFunction(Err) then
+						p1:dispatch(SetEconomicRestrictionErrorModule(ParseEconomicRestrictionsFailureReasonFunction(Err), (ParseEconomicRestrictionsExpirationTimeInMinutesFunction(Err))))
+						p1:dispatch(ErrorOccurredModule(PurchaseErrorModule.EconomicRestriction))
+						
+						return
+					end
+					if HandlePriceChangedErrorModule(p1, Err, State1.productPayload and State1.productPayload.kind) then return end
+					if Err == PurchaseErrorModule.TwoFactorNeeded then
+						v3.signalTwoSVSettingsErrorShown(ProductId, InfoType)
+						
+						if Platform == Enum.Platform.Windows or Platform == Enum.Platform.OSX then
+							Err = PurchaseErrorModule.TwoFactorNeededSettings
+						end
+					end
+					p1:dispatch(ErrorOccurredModule(Err))
 					
 					return
-				end
-				if HandlePriceChangedErrorModule(p1, Err, State1.productPayload and State1.productPayload.kind) then return end
-				if Err == PurchaseErrorModule.TwoFactorNeeded then
-					v3.signalTwoSVSettingsErrorShown(ProductId, InfoType)
+				elseif PurchaseFlow == PurchaseFlowModule.RobuxUpsellV2 or PurchaseFlow == PurchaseFlowModule.LargeRobuxUpsell then
+					p1:dispatch(CompleteRequestModule())
 					
-					if Platform == Enum.Platform.Windows or Platform == Enum.Platform.OSX then
-						Err = PurchaseErrorModule.TwoFactorNeededSettings
-					end
+					return
+				else
+					p1:dispatch(HideWindowModule())
 				end
-				p1:dispatch(ErrorOccurredModule(Err))
 			end)
 		elseif FFlagMockDevSubPurchaseInStudioModule and FFlagEnableUnifiedPurchaseFlowForDevSubs and State1.productPayload.kind == ProductTypeEnum.DeveloperSubscription and v2.isStudio() then
 			p1:dispatch(CompletePurchaseModule())

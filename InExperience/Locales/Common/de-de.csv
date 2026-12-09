@@ -586,7 +586,6 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Codes einlösen
 CommonUI.Features.Label.ReportLogs,Fehlerprotokolle
 CommonUI.Features.Label.ReportLogsSentenceCase,Fehler melden
-CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,Gesendet
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,Bedingungen
@@ -594,7 +593,7 @@ CommonUI.Features.Label.TermsOfUse,Nutzungsbedingungen
 CommonUI.Features.Label.TheHunt,Roblox-Events
 CommonUI.Features.Label.Trades,Tauschaktionen
 CommonUI.Features.Label.Unchecked,Nicht verifiziert
-CommonUI.Features.Label.X,
+CommonUI.Features.Label.X,Roblox Plus
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Verbinden mit
 CommonUI.Features.NavBar.Build,Build
@@ -661,6 +660,8 @@ CoreScripts.Ads.Label.SkipIn,In {RBX_NUMBER} überspringen
 CoreScripts.Ads.Label.SkipToGameIn,In {RBX_NUMBER} Sek. zum Spiel springen
 CoreScripts.Ads.Label.SponsoredAds,Gesponsert
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"Gesponserte Experiences werden von den Creators bezahlt. Für Nutzer in der EU können sie dir basierend auf allgemeinen Informationen über deinen Gerätetyp, Standort und demografische Daten angezeigt werden. Außerhalb der EU kann Werbung auch auf zusätzlichen Informationen basieren."
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,Platzhalter für Preroll-Werbung
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,Werbesimulation im Spieler-Emulator umschalten
 CoreScripts.Ads.Label.Teleporting,Teleportiere ...
 CoreScripts.Ads.Label.WhyThisAd,Warum diese Werbung?
 CoreScripts.AssetPreviewView.Action.ResetView,Ansicht zurücksetzen
@@ -1309,7 +1310,6 @@ CoreScripts.TopBar.RobloxPermissionErrorHeader,Kamera-Zugriff erlauben
 CoreScripts.TopBar.SelfViewLabel,Selbstansicht
 CoreScripts.TopBar.ShowChat,Chat anzeigen
 CoreScripts.TopBar.Title.ExperienceControls,Erfahrungssteuerung
-CoreScripts.TopBar.ToggleMic,Selbst stumm-/lautschalten
 CoreScripts.TopBar.Traversal.BackButtonDefault,Vorherige Experience
 CoreScripts.TopBar.Traversal.History,Verlauf
 CoreScripts.VRFTUX.Action.Next,
@@ -2064,11 +2064,14 @@ Feature.AvatarSwitcher.Message.SelectAvatar,Wähle einen Avatar
 Feature.AvatarSwitcher.Message.SwitchingDeferred,"Du siehst diesen Avatar nach deinem nächsten Respawn oder, wenn du einer Experience beitrittst. Du kannst jederzeit zu einem anderen Avatar wechseln."
 Feature.AvatarSwitcher.Message.UnknownSupport,"Du kannst deinen Avatar zwar wechseln, aber er wird in dieser Experience möglicherweise nicht korrekt angezeigt."
 Feature.AvatarSwitcher.Message.Unsupported,Diese Experience verwendet einen benutzerdefinierten Avatar und unterstützt keine Roblox-Avatare.
+Feature.AvatarWorkshop.Action.AddAvatar,Avatar hinzufügen
 Feature.AvatarWorkshop.Action.EditAvatar,Avatar bearbeiten
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,Diesen Avatar zu deinen Avataren hinzufügen?
+Feature.AvatarWorkshop.Description.AddAvatarFirst,Dieser Look ist noch nicht in deinen Avataren enthalten. Füge ihn als neuen Avatar hinzu. Dann kannst du ihn an {gameName} anheften.
 Feature.AvatarWorkshop.Description.PinAvatarToGame,"Du verwendest diesen Avatar jedes Mal, wenn du {gameName} beitrittst. Dein Profilavatar bleibt unverändert."
 Feature.AvatarWorkshop.Heading.AddAvatar,Avatar hinzufügen?
+Feature.AvatarWorkshop.Heading.AddAvatarFirst,Füge zuerst diesen Avatar hinzu
 Feature.AvatarWorkshop.Heading.Customize,Anpassen
 Feature.AvatarWorkshop.Heading.PinAvatarToGame,Avatar an {gameName} anheften
 Feature.AvatarWorkshop.Heading.YourAvatars,Deine Avatare
@@ -3439,6 +3442,7 @@ Feature.Durables.PartiallyExpiredItems.BodyText,Einige Artikel in diesem gespeic
 Feature.Durables.PartiallyExpiredItems.TitleText,Artikel abgelaufen
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} Tage (beginnt nach dem Kauf)
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,
+Feature.EditUserBio.Label.Title,Biografie bearbeiten
 Feature.EmptyStatePage.Message.NoInternet,Keine Internetverbindung
 Feature.EnhancedVideo.Label.Ad,Anzeige
 Feature.ExperienceDetails.Action.ExitFullScreen,Vollbildmodus beenden
@@ -4142,8 +4146,6 @@ Feature.Moments.Label.HowToUseCaptureTitle,So verwendest du Aufnahmen
 Feature.Moments.Label.LinkCopied,Link kopiert
 Feature.Moments.Label.LinkCopyFailed,Link wurde nicht kopiert.
 Feature.Moments.Label.ModeratedRodeoBody,"Wir haben diesen Moment entfernt, da er gegen unsere Community-Regeln verstößt. Damit deine Moments sichtbar bleiben, solltest du die Regeln kennen und einhalten."
-Feature.Moments.Label.MomentDeletedBody,
-Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,Ein Problem ist aufgetreten.
 Feature.Moments.Label.MomentFailedToPostTitle,Moment konnte nicht gepostet werden
 Feature.Moments.Label.MomentNoLongerAvailable,Dieser Moment ist nicht mehr verfügbar.
@@ -4211,23 +4213,6 @@ Feature.Moments.Label.VoiceTimeoutBody,Zeitüberschreitung bei der Erstellung de
 Feature.Moments.Label.VoiceTooManyNumbersError,Das Skript enthält zu viele Ziffern
 Feature.Moments.Label.WriteComment,Verfasse einen Kommentar
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Distance.Close,Nah
-Feature.Moments.Reframe.Distance.Far,Fern
-Feature.Moments.Reframe.Editor.Reset,
-Feature.Moments.Reframe.Editor.ReverseDirection,Richtung umkehren
-Feature.Moments.Reframe.Editor.Section.Adjust,Kameraeinstellungen
-Feature.Moments.Reframe.Editor.Section.Camera,Wähle eine Kamera aus
-Feature.Moments.Reframe.Editor.Section.Distance,Entfernung
-Feature.Moments.Reframe.Editor.Section.Frame,Zuschneiden
-Feature.Moments.Reframe.Editor.Title,Neu ausrichten
-Feature.Moments.Reframe.Preset.Above,Oben
-Feature.Moments.Reframe.Preset.Action,Action-Aufnahme
-Feature.Moments.Reframe.Preset.Drone,Drohne
-Feature.Moments.Reframe.Preset.Follow,
-Feature.Moments.Reframe.Preset.Front,Vorne
-Feature.Moments.Reframe.Preset.Orbit,Orbit
-Feature.Moments.Reframe.Preset.YourCamera,Deine Kamera
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Kommentare
 Feature.Moments.Title.CommentsWithCappedCount,Über {count} Kommentare
 Feature.Moments.Title.CommentsWithCount,{count} Kommentare
@@ -4420,6 +4405,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,Store
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Name aktualisiert.
+Feature.Profile.Heading.Bio,Biografie
 Feature.Profile.Heading.DisplayName,Anzeigename
 Feature.Profile.Heading.DisplayNameUpdated,Anzeigename aktualisiert
 Feature.Profile.Heading.EditAgedUpDisplayName,Namen bearbeiten
@@ -4431,6 +4417,7 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,Benutzername aktualisiert
+Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,Über {name}
 Feature.Profile.Label.AboutPlaceholder,Schreib etwas...
 Feature.Profile.Label.AddFriend,

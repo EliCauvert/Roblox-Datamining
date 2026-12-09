@@ -1,6 +1,7 @@
 ﻿local _ = require(script.Parent.types)
 local MonetizationClientToolModule = require(script.Parent.monetizationClientTool)
 local FFlagCreatorAgentChatMonetizationOneConsentModule = require(script.Parent.FFlagCreatorAgentChatMonetizationOneConsent)
+local FFlagBuildExperienceGamePassRemoveFromInventory = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags).FFlagBuildExperienceGamePassRemoveFromInventory
 local list = {
 	"create",
 	"list",
@@ -8,6 +9,9 @@ local list = {
 	"activate",
 	"deactivate"
 }
+local List = if FFlagBuildExperienceGamePassRemoveFromInventory then {
+	"create", "list", "update", "activate", "deactivate", "removeFromInventory"
+} else list
 local MAXIMUMSAFEINTEGER = MonetizationClientToolModule.MAXIMUM_SAFE_INTEGER
 
 return {
@@ -37,8 +41,8 @@ return {
 	},
 	findRequestInTurnState = MonetizationClientToolModule.createRequestFinder("manage_game_pass"),
 	parseInput = function(p1, p2)
-		-- upvalues: MonetizationClientToolModule (copy), list (copy), MAXIMUMSAFEINTEGER (copy), FFlagCreatorAgentChatMonetizationOneConsentModule (copy)
-		local ParseActionResult, ParseActionResult2 = MonetizationClientToolModule.parseAction(p1, list)
+		-- upvalues: MonetizationClientToolModule (copy), List (copy), list (copy), MAXIMUMSAFEINTEGER (copy), FFlagCreatorAgentChatMonetizationOneConsentModule (copy), FFlagBuildExperienceGamePassRemoveFromInventory (copy)
+		local ParseActionResult, ParseActionResult2 = MonetizationClientToolModule.parseAction(p1, if p2 then List else list)
 		
 		if ParseActionResult == nil then
 			return nil, ParseActionResult2
@@ -82,14 +86,20 @@ return {
 		config.createAndGoLive = ParseCreateAndGoLiveResult
 		
 		if (ParseActionResult == "create" or ParseActionResult == "list") and p1.gamePassId ~= nil then
-			return nil, "gamePassId is only used to update, activate or deactivate a game pass."
-		elseif ParseActionResult ~= "create" and ParseActionResult ~= "update" and (p1.name ~= nil or p1.description ~= nil or p1.priceInRobux ~= nil or config.imageAssetId ~= nil) then
 			local v1 = nil
 			
-			if p2 then
-				return v1, "Only create and update can set a game pass name, description, priceInRobux or imageAssetId."
+			if FFlagBuildExperienceGamePassRemoveFromInventory and p2 then
+				return v1, "gamePassId is only used to update, activate, deactivate or removeFromInventory a game pass."
 			else
-				return v1, "Only create and update can set a game pass name, description or priceInRobux."
+				return v1, "gamePassId is only used to update, activate or deactivate a game pass."
+			end
+		elseif ParseActionResult ~= "create" and ParseActionResult ~= "update" and (p1.name ~= nil or p1.description ~= nil or p1.priceInRobux ~= nil or config.imageAssetId ~= nil) then
+			local v2 = nil
+			
+			if p2 then
+				return v2, "Only create and update can set a game pass name, description, priceInRobux or imageAssetId."
+			else
+				return v2, "Only create and update can set a game pass name, description or priceInRobux."
 			end
 		elseif ParseActionResult == "create" then
 			if config.name == nil or config.name == "" or config.priceInRobux == nil then
@@ -98,12 +108,12 @@ return {
 		elseif ParseActionResult ~= "list" and config.gamePassId == nil then
 			return nil, "A gamePassId is required for this action."
 		elseif ParseActionResult == "update" and config.name == nil and config.description == nil and config.priceInRobux == nil and config.imageAssetId == nil then
-			local v2 = nil
+			local v3 = nil
 			
 			if p2 then
-				return v2, "An update needs a name, description, priceInRobux or imageAssetId."
+				return v3, "An update needs a name, description, priceInRobux or imageAssetId."
 			else
-				return v2, "An update needs a name, description or priceInRobux."
+				return v3, "An update needs a name, description or priceInRobux."
 			end
 		elseif ParseActionResult == "update" and config.name == "" then
 			return nil, "A game pass name cannot be empty."

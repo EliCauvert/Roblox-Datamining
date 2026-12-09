@@ -1,7 +1,5 @@
 ﻿local ServerDrivenUi = script:FindFirstAncestor("ServerDrivenUi")
 local Parent = ServerDrivenUi.Parent
-local FFlagLuaAppSduiUpdateUserSettingsAction = require(Parent.SharedFlags).FFlagLuaAppSduiUpdateUserSettingsAction
-local FFlagMoveSduiUpdateUserSettingsToAccountManagement = require(Parent.SharedFlags).FFlagMoveSduiUpdateUserSettingsToAccountManagement
 local FFlagSduiOpenSearchResultsTabAction = require(Parent.SharedFlags).FFlagSduiOpenSearchResultsTabAction
 local FFlagLuaAppSduiOpenExternalLinkAction = require(Parent.SharedFlags).FFlagLuaAppSduiOpenExternalLinkAction
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
@@ -14,11 +12,12 @@ local FFlagSduiAiOverviewEnabled = require(Parent.SharedFlags).FFlagSduiAiOvervi
 local FFlagSduiPinShortcutAction = require(Parent.SharedFlags).FFlagSduiPinShortcutAction
 local FFlagLuaAppSduiHomePageSupport = require(Parent.SharedFlags).FFlagLuaAppSduiHomePageSupport
 local FFlagLuaAppSduiGameTileFeedback = require(Parent.SharedFlags).FFlagLuaAppSduiGameTileFeedback
+local FFlagLuaAppSupportInterestTagCatcher = require(Parent.SharedFlags).FFlagLuaAppSupportInterestTagCatcher
 local FFlagLuaAppNotInterestedTileFeedbackButton = require(Parent.SharedFlags).FFlagLuaAppNotInterestedTileFeedbackButton
 local FFlagAXOwnMarketplaceTryOnAction = require(Parent.SharedFlags).FFlagAXOwnMarketplaceTryOnAction
 
 return function()
-	-- upvalues: SduiActionType (copy), ServerDrivenUi (copy), FFlagSduiActionsUpdateFiresOwnTelemetry (copy), FFlagSduiOpenSearchResultsTabAction (copy), FFlagLuaAppSduiOpenExternalLinkAction (copy), FFlagSduiAiOverviewEnabled (copy), FFlagLuaAppSduiGameTileFeedback (copy), FFlagLuaAppNotInterestedTileFeedbackButton (copy), FFlagAXOwnMarketplaceTryOnAction (copy), Parent (copy), FFlagLuaAppSduiUpdateUserSettingsAction (copy), FFlagMoveSduiUpdateUserSettingsToAccountManagement (copy), FFlagLuaAppSduiHomePageSupport (copy), FFlagSduiChartsSortDetailGenreFilter (copy), FFlagSduiSearchGuidedPills (copy), FFlagSduiPinShortcutAction (copy), GetSduiActionHandlerRegistryFunction (copy)
+	-- upvalues: SduiActionType (copy), ServerDrivenUi (copy), FFlagSduiActionsUpdateFiresOwnTelemetry (copy), FFlagSduiOpenSearchResultsTabAction (copy), FFlagLuaAppSduiOpenExternalLinkAction (copy), FFlagSduiAiOverviewEnabled (copy), FFlagLuaAppSduiGameTileFeedback (copy), FFlagLuaAppSupportInterestTagCatcher (copy), FFlagLuaAppNotInterestedTileFeedbackButton (copy), FFlagAXOwnMarketplaceTryOnAction (copy), Parent (copy), FFlagLuaAppSduiHomePageSupport (copy), FFlagSduiChartsSortDetailGenreFilter (copy), FFlagSduiSearchGuidedPills (copy), FFlagSduiPinShortcutAction (copy), GetSduiActionHandlerRegistryFunction (copy)
 	GetSduiActionHandlerRegistryFunction().registerActionHandlerConfigs({
 		[SduiActionType.DismissDialog] = {
 			skipUnifiedLogging = false,
@@ -211,6 +210,13 @@ return function()
 				return require(ServerDrivenUi.Actions.SduiUndoGameTileNotInterestedAction)
 			end
 		} else nil,
+		[SduiActionType.SubmitInterestTags] = if FFlagLuaAppSupportInterestTagCatcher then {
+			skipUnifiedLogging = false,
+			lazyHandler = function()
+				-- upvalues: ServerDrivenUi (upval)
+				return require(ServerDrivenUi.Actions.SduiSubmitInterestTagsAction)
+			end
+		} else nil,
 		[SduiActionType.OpenGameNotInterestedFeedback] = if FFlagLuaAppSduiGameTileFeedback and FFlagLuaAppNotInterestedTileFeedbackButton then {
 			skipUnifiedLogging = true,
 			lazyHandler = function()
@@ -225,13 +231,6 @@ return function()
 				return require(Parent.AvatarExperienceAnalytics).getSduiOpenMarketplaceTryOnAction()
 			end
 		},
-		[SduiActionType.UpdateUserSettings] = if FFlagLuaAppSduiUpdateUserSettingsAction and not FFlagMoveSduiUpdateUserSettingsToAccountManagement then {
-			skipUnifiedLogging = false,
-			lazyHandler = function()
-				-- upvalues: Parent (upval)
-				return require(Parent.SettingsSdui).getSduiUpdateUserSettingsAction()
-			end
-		} else nil,
 		[SduiActionType.PlayButtonClick] = {
 			lazyHandler = function()
 				return nil

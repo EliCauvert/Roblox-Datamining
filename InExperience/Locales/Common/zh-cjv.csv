@@ -579,7 +579,6 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,兑换兑换码
 CommonUI.Features.Label.ReportLogs,举报日志
 CommonUI.Features.Label.ReportLogsSentenceCase,报告日志
-CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,已发送
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,条款
@@ -587,7 +586,7 @@ CommonUI.Features.Label.TermsOfUse,使用条款
 CommonUI.Features.Label.TheHunt,Roblox 活动
 CommonUI.Features.Label.Trades,交易
 CommonUI.Features.Label.Unchecked,未验证
-CommonUI.Features.Label.X,
+CommonUI.Features.Label.X,Roblox Plus
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,连接至
 CommonUI.Features.NavBar.Build,构建
@@ -654,6 +653,9 @@ CoreScripts.Ads.Label.SkipIn,{RBX_NUMBER} 后可跳过
 CoreScripts.Ads.Label.SkipToGameIn,将在 {RBX_NUMBER} 秒后跳转到游戏
 CoreScripts.Ads.Label.SponsoredAds,赞助
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,推广体验由创作者付费。对于欧盟用户，系统可能会根据设备类型、位置和受众特征等一般信息来向你显示广告。对于欧盟外的用户，系统可能还会根据其他信息来显示广告。
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,前贴片广告占位符
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,在玩家模拟器中切换广告模拟
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderToggle,
 CoreScripts.Ads.Label.Teleporting,传送中...
 CoreScripts.Ads.Label.WhyThisAd,为什么会显示这则广告？
 CoreScripts.AssetPreviewView.Action.ResetView,重置视图
@@ -1374,7 +1376,6 @@ CoreScripts.TopBar.RobloxPermissionErrorHeader,允许镜头访问
 CoreScripts.TopBar.SelfViewLabel,自身视角
 CoreScripts.TopBar.ShowChat,显示聊天窗口
 CoreScripts.TopBar.Title.ExperienceControls,体验控制
-CoreScripts.TopBar.ToggleMic,静音/取消静音自己
 CoreScripts.TopBar.Traversal.BackButtonDefault,上一个体验
 CoreScripts.TopBar.Traversal.History,历史记录
 CoreScripts.VRFTUX.Action.Next,下一页
@@ -2131,11 +2132,14 @@ Feature.AvatarSwitcher.Message.SelectAvatar,选择虚拟形象
 Feature.AvatarSwitcher.Message.SwitchingDeferred,你将在下次重生后或加入体验后看到这个虚拟形象。你可以随时切换至不同的虚拟形象。
 Feature.AvatarSwitcher.Message.UnknownSupport,你仍然可以切换虚拟形象，但该形象可能无法在此体验中正确显示。
 Feature.AvatarSwitcher.Message.Unsupported,本体验使用自定义虚拟形象，不支持 Roblox 虚拟形象。
+Feature.AvatarWorkshop.Action.AddAvatar,添加虚拟形象
 Feature.AvatarWorkshop.Action.EditAvatar,编辑虚拟形象
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,是否将此虚拟形象添加到你的虚拟形象？
+Feature.AvatarWorkshop.Description.AddAvatarFirst,此造型尚未出现在你的虚拟形象中。将其添加为新的虚拟形象。然后，你就可以将其置顶到“{gameName}”。
 Feature.AvatarWorkshop.Description.PinAvatarToGame,每次加入“{gameName}”时，你都将使用此虚拟形象。你的个人资料头像不会改变。
 Feature.AvatarWorkshop.Heading.AddAvatar,添加虚拟形象？
+Feature.AvatarWorkshop.Heading.AddAvatarFirst,请先添加此虚拟形象
 Feature.AvatarWorkshop.Heading.Customize,
 Feature.AvatarWorkshop.Heading.PinAvatarToGame,将虚拟形象置顶至“{gameName}”
 Feature.AvatarWorkshop.Heading.YourAvatars,你的虚拟形象
@@ -2680,6 +2684,7 @@ Feature.Build.Message.LimitBelowSpend,你今天已经花费了 {ALREADY_SPENT} R
 Feature.Build.Message.LinkCopied,链接已复制到剪贴板。
 Feature.Build.Message.LoadingVersions,正在加载版本历史记录…
 Feature.Build.Message.MakeGamesByChatting,你的下一款心仪游戏可能就是你制作的游戏。
+Feature.Build.Message.MakeTheGame,
 Feature.Build.Message.MaxFiles,你最多可以添加 {limit} 个文件。请移除一个文件，以便添加更多。
 Feature.Build.Message.MaxImages,你最多可以添加 {limit} 个图片。请移除一个图片，以便添加更多。
 Feature.Build.Message.NoAssetsFound,这里尚无素材。
@@ -2724,6 +2729,7 @@ Feature.Build.Message.TryAgain,请重试。
 Feature.Build.Message.TurnToPortrait,将你的设备切换为竖向模式，以继续在游戏上操作。
 Feature.Build.Message.UpdateSettingsToPlaytest,要游玩此游戏，请更新你的游戏预览设置。
 Feature.Build.Message.VersionHistoryLoad,无法加载版本历史记录。
+Feature.Build.Message.Welcome,
 Feature.Build.Message.WhatToCreate,你今天想创作什么？
 Feature.Build.Message.WorkedMinutesSeconds,已完成（{MINUTES} 分 {REM_SECONDS} 秒）
 Feature.Build.Message.WorkedSeconds,已完成（{SECONDS} 秒）
@@ -3504,6 +3510,7 @@ Feature.Durables.PartiallyExpiredItems.BodyText,此已保存虚拟形象中的�
 Feature.Durables.PartiallyExpiredItems.TitleText,道具已过期
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} 天（购买后开始计时）
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,若要举报《欧盟数字服务法》定义的非法内容，请访问 https://www.roblox.com/illegal-content-reporting
+Feature.EditUserBio.Label.Title,编辑个人简介
 Feature.EmptyStatePage.Message.NoInternet,无网络连接
 Feature.EnhancedVideo.Label.Ad,
 Feature.ExperienceDetails.Action.ExitFullScreen,退出全屏
@@ -4206,8 +4213,6 @@ Feature.Moments.Label.HowToUseCaptureTitle,如何使用截图
 Feature.Moments.Label.LinkCopied,链接已复制
 Feature.Moments.Label.LinkCopyFailed,无法复制链接。
 Feature.Moments.Label.ModeratedRodeoBody,该精彩瞬间因违反社区准则已被移除。为了让精彩瞬间正常展示，请务必了解并遵守相关规则。
-Feature.Moments.Label.MomentDeletedBody,
-Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,出错了。
 Feature.Moments.Label.MomentFailedToPostTitle,无法发布精彩瞬间
 Feature.Moments.Label.MomentNoLongerAvailable,此精彩瞬间已不再可用。
@@ -4275,23 +4280,6 @@ Feature.Moments.Label.VoiceTimeoutBody,旁白生成超时。
 Feature.Moments.Label.VoiceTooManyNumbersError,脚本包含的数字过多
 Feature.Moments.Label.WriteComment,留下评论
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Distance.Close,
-Feature.Moments.Reframe.Distance.Far,远
-Feature.Moments.Reframe.Editor.Reset,
-Feature.Moments.Reframe.Editor.ReverseDirection,反向
-Feature.Moments.Reframe.Editor.Section.Adjust,镜头调整
-Feature.Moments.Reframe.Editor.Section.Camera,选择镜头
-Feature.Moments.Reframe.Editor.Section.Distance,距离
-Feature.Moments.Reframe.Editor.Section.Frame,裁剪
-Feature.Moments.Reframe.Editor.Title,重新构图
-Feature.Moments.Reframe.Preset.Above,上方
-Feature.Moments.Reframe.Preset.Action,动作镜头
-Feature.Moments.Reframe.Preset.Drone,无人机
-Feature.Moments.Reframe.Preset.Follow,
-Feature.Moments.Reframe.Preset.Front,前方
-Feature.Moments.Reframe.Preset.Orbit,轨道
-Feature.Moments.Reframe.Preset.YourCamera,你的镜头
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,评论
 Feature.Moments.Title.CommentsWithCappedCount,超过 {count} 条评论
 Feature.Moments.Title.CommentsWithCount,{count} 条评论
@@ -4484,6 +4472,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,名称已更新。
+Feature.Profile.Heading.Bio,个人简介
 Feature.Profile.Heading.DisplayName,昵称
 Feature.Profile.Heading.DisplayNameUpdated,昵称已更新
 Feature.Profile.Heading.EditAgedUpDisplayName,编辑名称
@@ -4495,6 +4484,7 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,统计资料
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,用户名已更新
+Feature.Profile.Label.About,关于
 Feature.Profile.Label.AboutDetailsHeading,关于{name}
 Feature.Profile.Label.AboutPlaceholder,说点什么...
 Feature.Profile.Label.AddFriend,
@@ -4514,6 +4504,7 @@ Feature.Profile.Label.DisplayNameFailed,无法保存昵称，请重试。
 Feature.Profile.Label.DisplayNameModalCaption,你的昵称每 7 天只能更改一次。
 Feature.Profile.Label.DisplayNameTooShort,昵称应至少包含 3 个字符。
 Feature.Profile.Label.EditBackground,
+Feature.Profile.Label.InsigniaPlus,
 Feature.Profile.Label.InsigniaRobloxAdmin,Roblox 管理员
 Feature.Profile.Label.InsigniaVerified,已验证
 Feature.Profile.Label.IsMakingGameIn,正在使用以下工具制作游戏：

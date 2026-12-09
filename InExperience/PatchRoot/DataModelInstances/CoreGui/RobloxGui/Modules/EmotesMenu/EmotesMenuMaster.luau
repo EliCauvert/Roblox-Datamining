@@ -25,10 +25,8 @@ local Thunks = Parent.Thunks
 local FFlagEnableNewBackpack = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableNewBackpack
 local Features = if FFlagEnableNewBackpack then require(CorePackages.Workspace.Packages.System).Features else nil
 local BackpackScriptModule = if FFlagEnableNewBackpack then nil else require(Parent1.BackpackScript)
-local ChatSelectorModule = require(Parent1.ChatSelector)
 local TenFootInterfaceModule = require(Parent1.TenFootInterface)
 local ConstantsModule = require(Parent1.TopBar.Constants)
-local InExperienceAppChatModalModule = require(CorePackages.Workspace.Packages.AppChat.InExperienceAppChatModal)
 local FFlagTopBarSignalizeSetCores = InExperienceTopBarModule.Flags.FFlagTopBarSignalizeSetCores
 local Constants = require(CorePackages.Packages.UIBlox).App.Style.Constants
 local UiModeStyleProvider = require(CorePackages.Workspace.Packages.Style).UiModeStyleProvider
@@ -44,7 +42,6 @@ local NumberEmotesLoadedChangedModule = require(Actions.NumberEmotesLoadedChange
 local SetGuiInsetModule = require(Actions.SetGuiInset)
 local SetLayoutModule = require(Actions.SetLayout)
 local SetLocaleModule = require(Actions.SetLocale)
-local EmotesStayOpenWithChat = game:DefineFastFlag("EmotesStayOpenWithChat", false)
 local Module = {}
 Module.__index = Module
 
@@ -86,7 +83,7 @@ function Module:setTopBarEnabled(TopBarEnabled)
 end
 
 function Module._connectCoreGuiListeners(p1)
-	-- upvalues: FFlagEnableNewBackpack (copy), Features (copy), BackpackScriptModule (copy), EmotesStayOpenWithChat (copy), ChatSelectorModule (copy), InExperienceAppChatModalModule (copy)
+	-- upvalues: FFlagEnableNewBackpack (copy), Features (copy), BackpackScriptModule (copy)
 	if FFlagEnableNewBackpack then
 		Features.onVisibilityChanged(Features.FeatureName.Backpack, function(p2)
 			-- upvalues: p1 (copy)
@@ -95,28 +92,13 @@ function Module._connectCoreGuiListeners(p1)
 				p1:close()
 			end
 		end)
+		
+		return
 	else
 		BackpackScriptModule.StateChanged.Event:Connect(function(p2)
 			-- upvalues: p1 (copy)
 			if not p2 then return end
 			if p1:isOpen() then
-				p1:close()
-			end
-		end)
-	end
-	if not EmotesStayOpenWithChat then
-		ChatSelectorModule.VisibilityStateChanged:connect(function(p2)
-			-- upvalues: p1 (copy)
-			if not p2 then return end
-			if p1:isOpen() then
-				p1:close()
-			end
-		end)
-	end
-	if not EmotesStayOpenWithChat then
-		InExperienceAppChatModalModule.default.visibilitySignal.Event:Connect(function(p2)
-			-- upvalues: p1 (copy)
-			if p2 and p1:isOpen() then
 				p1:close()
 			end
 		end)

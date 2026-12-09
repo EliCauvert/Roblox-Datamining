@@ -13,6 +13,7 @@ local GetIsSubjectToChinaPoliciesModule = require(ExperienceLoadingScript.Thunks
 local GetUniverseIdModule = require(ExperienceLoadingScript.Thunks.GetUniverseId)
 local GetFFlagReportFirstExperienceCancelledModule = require(ExperienceLoadingScript.Flags.GetFFlagReportFirstExperienceCancelled)
 local FFlagLoadingScreenControlMilestones = require(Parent.SharedFlags).FFlagLoadingScreenControlMilestones
+local FFlagLoadingScreenRatingBadge = require(Parent.SharedFlags).FFlagLoadingScreenRatingBadge
 local LoadingScreenMilestonesModule = require(Parent.ProgressLoading.LoadingScreenMilestones)
 local QueueExperimentation = require(Parent.SocialExperiments).QueueExperimentation
 local ProgressLoadingModule = require(Parent.ProgressLoading)
@@ -21,7 +22,7 @@ local PlaceLauncherState = ProgressLoadingModule.PlaceLauncherState
 local CreateNetworking = ProgressLoadingModule.createNetworking
 
 return function(p1)
-	-- upvalues: UseSelectorFunction (copy), UseDispatchFunction (copy), ReactModule (copy), ResponsiveModule (copy), GetUniverseIdModule (copy), CreateNetworking (copy), GetGameProductInfoModule (copy), GetIsSubjectToChinaPoliciesModule (copy), QueueExperimentation (copy), ExperienceService (copy), PlaceLauncherState (copy), LoadingScreenView (copy), FFlagLoadingScreenControlMilestones (copy), LoadingScreenMilestonesModule (copy), GetFFlagReportFirstExperienceCancelledModule (copy), LoggingProtocolModule (copy), Game1 (copy)
+	-- upvalues: UseSelectorFunction (copy), UseDispatchFunction (copy), ReactModule (copy), ResponsiveModule (copy), GetUniverseIdModule (copy), CreateNetworking (copy), GetGameProductInfoModule (copy), GetIsSubjectToChinaPoliciesModule (copy), FFlagLoadingScreenRatingBadge (copy), Game1 (copy), QueueExperimentation (copy), ExperienceService (copy), PlaceLauncherState (copy), LoadingScreenView (copy), FFlagLoadingScreenControlMilestones (copy), LoadingScreenMilestonesModule (copy), GetFFlagReportFirstExperienceCancelledModule (copy), LoggingProtocolModule (copy)
 	local UseSelectorResult = UseSelectorFunction(function(p2)
 		-- upvalues: p1 (copy)
 		return p2.gameIds and p2.gameIds.placeId or p1.placeId
@@ -45,18 +46,30 @@ return function(p1)
 		UseDispatchResult(GetGameProductInfoModule(UseSelectorResult))
 		UseDispatchResult(GetIsSubjectToChinaPoliciesModule())
 	end, { UseSelectorResult, UseDispatchResult })
+	local RatingDisplay = if FFlagLoadingScreenRatingBadge then p1.ratingDisplay else nil
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult2 (copy)
-		local LoadedConnection = game.Loaded:Connect(function()
+		-- upvalues: UseStateResult2 (copy), Game1 (upval), RatingDisplay (copy)
+		local function startFadeOut()
 			-- upvalues: UseStateResult2 (upval)
 			UseStateResult2(true)
+		end
+		
+		local LoadedConnection = Game1.Loaded:Connect(function()
+			-- upvalues: RatingDisplay (upval), startFadeOut (copy), UseStateResult2 (upval)
+			if RatingDisplay then
+				RatingDisplay.requestDismiss(startFadeOut)
+				
+				return
+			else
+				UseStateResult2(true)
+			end
 		end)
 		
 		return function()
 			-- upvalues: LoadedConnection (copy)
 			LoadedConnection:Disconnect()
 		end
-	end, {})
+	end, { RatingDisplay })
 	ReactModule.useEffect(function()
 		-- upvalues: QueueExperimentation (upval), ExperienceService (upval), UseSelectorResult (copy), PlaceLauncherState (upval)
 		if not QueueExperimentation.isInExperiment() or ExperienceService:GetFollowUserId() <= 0 or UseSelectorResult <= 0 then return end
@@ -87,10 +100,14 @@ return function(p1)
 		preferredInputRef = UseRefResult,
 		shouldStartFadeOut = UseStateResult,
 		milestones = if FFlagLoadingScreenControlMilestones then p1.milestones else nil,
+		ratingDisplay = RatingDisplay,
 		onCloseButtonActivated = function()
-			-- upvalues: FFlagLoadingScreenControlMilestones (upval), p1 (copy), LoadingScreenMilestonesModule (upval), GetFFlagReportFirstExperienceCancelledModule (upval), LoggingProtocolModule (upval), Game1 (upval)
+			-- upvalues: FFlagLoadingScreenControlMilestones (upval), p1 (copy), LoadingScreenMilestonesModule (upval), RatingDisplay (copy), GetFFlagReportFirstExperienceCancelledModule (upval), LoggingProtocolModule (upval), Game1 (upval)
 			if FFlagLoadingScreenControlMilestones and p1.milestones then
 				p1.milestones.abort(LoadingScreenMilestonesModule.AbortReason.Cancelled)
+			end
+			if RatingDisplay then
+				RatingDisplay.controller.abort()
 			end
 			if GetFFlagReportFirstExperienceCancelledModule then
 				LoggingProtocolModule.default:logEventOnce("first_experience_cancelled")
@@ -98,10 +115,13 @@ return function(p1)
 			Game1:Shutdown()
 		end,
 		onGamepadCancel = function()
-			-- upvalues: Game1 (upval), FFlagLoadingScreenControlMilestones (upval), p1 (copy), LoadingScreenMilestonesModule (upval)
-			if not Game1:IsLoaded() then
+			-- upvalues: Game1 (upval), RatingDisplay (copy), UseStateResult (copy), FFlagLoadingScreenControlMilestones (upval), p1 (copy), LoadingScreenMilestonesModule (upval)
+			if not Game1:IsLoaded() or RatingDisplay and not UseStateResult then
 				if FFlagLoadingScreenControlMilestones and p1.milestones then
 					p1.milestones.abort(LoadingScreenMilestonesModule.AbortReason.Cancelled)
+				end
+				if RatingDisplay then
+					RatingDisplay.controller.abort()
 				end
 				Game1:Shutdown()
 			end

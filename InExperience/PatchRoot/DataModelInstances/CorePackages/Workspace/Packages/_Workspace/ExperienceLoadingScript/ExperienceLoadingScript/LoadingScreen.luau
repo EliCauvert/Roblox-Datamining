@@ -23,6 +23,7 @@ else
 	local VerifiedBadgesModule = require(Parent.VerifiedBadges)
 	local LoggingProtocolModule = require(Parent.LoggingProtocol)
 	local FFlagLoadingScreenControlMilestones = require(Parent.SharedFlags).FFlagLoadingScreenControlMilestones
+	local FFlagLoadingScreenRatingBadge = require(Parent.SharedFlags).FFlagLoadingScreenRatingBadge
 	local LoadingScreenMilestonesModule = require(Parent.ProgressLoading.LoadingScreenMilestones)
 	local WithStyleFunction = require(Parent.UIBlox).Style.withStyle
 	local ResponsiveModule = require(Parent.Responsive)
@@ -37,9 +38,12 @@ else
 	local PolicyContainer = ProgressLoadingModule.PolicyContainer
 	local ServerStatus = ProgressLoadingModule.ServerStatus
 	local ServerStatusWithCountdown = ProgressLoadingModule.ServerStatusWithCountdown
+	local RatingBadgeSlotModule = require(Parent.ProgressLoading.RatingBadgeSlot)
+	local SignalsModule = require(Parent.Signals)
 	local NewResult = require(Parent.InExperienceLocales).Localization.new(game:GetService("LocalizationService").RobloxLocaleId)
 	local QueueExperimentation = require(Parent.SocialExperiments).QueueExperimentation
 	local GetFFlagReportFirstExperienceCancelledModule = require(ExperienceLoadingScript.Flags.GetFFlagReportFirstExperienceCancelled)
+	local Game1 = require(Parent.MockableProxyServices).game
 	local CreateNetworking = ProgressLoadingModule.createNetworking
 	local DisplayOrder: number = if require(Parent.SharedFlags).FFlagIncreaseLoadingScreenOrder then 8 else 7
 	local _Vector2 = Vector2.new(768, 432)
@@ -562,7 +566,7 @@ else
 	end
 	
 	function LoadingScreen.renderMain(p1, p2)
-		-- upvalues: IsPlatformMatch (copy), config (copy), IsTenFootInterface (copy), RoactModule (copy), DisplayOrder (ref), Loading (copy), IconSize (copy)
+		-- upvalues: IsPlatformMatch (copy), config (copy), IsTenFootInterface (copy), RoactModule (copy), DisplayOrder (ref), Loading (copy), IconSize (copy), FFlagLoadingScreenRatingBadge (copy)
 		local IsPortrait = p1.isPortrait
 		local MOBILEPORTRAIT = if IsPlatformMatch then IsPortrait and config.MOBILE_PORTRAIT or config.MOBILE_LANDSCAPE elseif IsTenFootInterface then config.CONSOLE else config.DESKTOP
 		
@@ -607,8 +611,9 @@ else
 				infoFrame = p1:renderInfoFrame(p2),
 				AutoTranslate = p1:renderAutoTranslate(),
 				serverFrame = if p1.isQueueTreatmentEnabled then nil else p1:renderServerFrame(p2),
-				policyContainer = if p1.isQueueTreatmentEnabled then p1:renderPolicyContainer() else nil,
-				serverStatusContainer = if p1.isQueueTreatmentEnabled then p1:renderServerStatus() else nil,
+				policyContainer = if p1.isQueueTreatmentEnabled or p1:isPolicyTextAtTop() then p1:renderPolicyContainer() else nil,
+				serverStatusContainer = if p1.isQueueTreatmentEnabled and not FFlagLoadingScreenRatingBadge then p1:renderServerStatus() else nil,
+				queueStack = if FFlagLoadingScreenRatingBadge and p1.isQueueTreatmentEnabled then p1:renderQueueStack() else nil,
 				closeBtn = p1:renderCloseBtn(p2),
 				gamepadCancelBtn = p1:renderGamepadCancelBtn(p2),
 				Padding = RoactModule.createElement("UIPadding", {
@@ -622,7 +627,7 @@ else
 	end
 	
 	function LoadingScreen.renderCloseBtn(p1, _)
-		-- upvalues: ResponsiveModule (copy), RoactModule (copy), FFlagLoadingScreenControlMilestones (copy), LoadingScreenMilestonesModule (copy), GetFFlagReportFirstExperienceCancelledModule (copy), LoggingProtocolModule (copy)
+		-- upvalues: ResponsiveModule (copy), RoactModule (copy), FFlagLoadingScreenControlMilestones (copy), LoadingScreenMilestonesModule (copy), FFlagLoadingScreenRatingBadge (copy), GetFFlagReportFirstExperienceCancelledModule (copy), LoggingProtocolModule (copy)
 		if p1.props.preferredInputRef.current ~= ResponsiveModule.Input.Directional and not p1.state.showCloseBtn and tick() - p1.startTime > 5 then
 			p1:setState({ showCloseBtn = true })
 		end
@@ -636,9 +641,12 @@ else
 			Active = false,
 			ZIndex = 10,
 			[RoactModule.Event.MouseButton1Click] = function()
-				-- upvalues: FFlagLoadingScreenControlMilestones (upval), p1 (copy), LoadingScreenMilestonesModule (upval), GetFFlagReportFirstExperienceCancelledModule (upval), LoggingProtocolModule (upval)
+				-- upvalues: FFlagLoadingScreenControlMilestones (upval), p1 (copy), LoadingScreenMilestonesModule (upval), FFlagLoadingScreenRatingBadge (upval), GetFFlagReportFirstExperienceCancelledModule (upval), LoggingProtocolModule (upval)
 				if FFlagLoadingScreenControlMilestones and p1.props.milestones then
 					p1.props.milestones.abort(LoadingScreenMilestonesModule.AbortReason.Cancelled)
+				end
+				if FFlagLoadingScreenRatingBadge and p1.props.ratingDisplay then
+					p1.props.ratingDisplay.controller.abort()
 				end
 				if GetFFlagReportFirstExperienceCancelledModule then
 					LoggingProtocolModule.default:logEventOnce("first_experience_cancelled")
@@ -649,7 +657,7 @@ else
 	end
 	
 	function LoadingScreen.renderServerFrame(p1, p2)
-		-- upvalues: IsTenFootInterface (copy), RoactModule (copy), NormalizeFontFaceFunction (copy), NewResult (copy), CoreGui (copy)
+		-- upvalues: IsTenFootInterface (copy), RoactModule (copy), FFlagLoadingScreenRatingBadge (copy), NormalizeFontFaceFunction (copy), NewResult (copy), CoreGui (copy)
 		local TextSize: number = if IsTenFootInterface then 16 else 12
 		local TextSize1: number = if IsTenFootInterface then 16 else 12
 		
@@ -662,14 +670,23 @@ else
 			Position = UDim2.fromScale(0.5, 1),
 			Size = UDim2.new(1, -48, 0.2, 0)
 		}, {
-			PolicyLabel = p1.props.isSubjectToChinaPolicies and RoactModule.createElement("TextLabel", {
+			Layout = if FFlagLoadingScreenRatingBadge then RoactModule.createElement("UIListLayout", {
+				HorizontalAlignment = Enum.HorizontalAlignment.Center,
+				VerticalAlignment = Enum.VerticalAlignment.Bottom,
+				SortOrder = Enum.SortOrder.LayoutOrder,
+				Padding = UDim.new(0, 8)
+			}) else nil,
+			ratingBadge = if FFlagLoadingScreenRatingBadge then p1:renderRatingBadge() else nil,
+			PolicyLabel = p1.props.isSubjectToChinaPolicies and (not p1:isPolicyTextAtTop() and RoactModule.createElement("TextLabel", {
 				Name = "PolicyLabel",
 				BackgroundTransparency = 1,
 				TextWrapped = true,
 				TextScaled = false,
 				TextStrokeTransparency = 1,
 				ZIndex = 2,
-				Size = UDim2.new(1, 0, 0, 2 * TextSize1),
+				Size = if FFlagLoadingScreenRatingBadge then UDim2.fromScale(1, 0) else UDim2.new(1, 0, 0, 2 * TextSize1),
+				AutomaticSize = if FFlagLoadingScreenRatingBadge then Enum.AutomaticSize.Y else nil,
+				LayoutOrder = if FFlagLoadingScreenRatingBadge then 1 else nil,
 				Position = UDim2.new(0, 0, 1, -4 * TextSize - 2 * TextSize1),
 				FontFace = NormalizeFontFaceFunction(p2.Tokens.Typography.CaptionSmall.Font),
 				TextSize = TextSize1,
@@ -677,11 +694,13 @@ else
 				Text = NewResult:Format("Authentication.Login.WeChat.AntiAddictionText"),
 				TextXAlignment = Enum.TextXAlignment.Center,
 				TextYAlignment = Enum.TextYAlignment.Center
-			}),
+			})),
 			JoinServerLabel = RoactModule.createElement("TextLabel", {
 				Name = "JoinText",
 				BackgroundTransparency = 1,
-				Size = UDim2.new(1, 0, 0, 4 * TextSize),
+				Size = if FFlagLoadingScreenRatingBadge then UDim2.fromScale(1, 0) else UDim2.new(1, 0, 0, 4 * TextSize),
+				AutomaticSize = if FFlagLoadingScreenRatingBadge then Enum.AutomaticSize.Y else nil,
+				LayoutOrder = if FFlagLoadingScreenRatingBadge then 3 else nil,
 				Position = UDim2.new(0, 0, 1, -2 * TextSize),
 				FontFace = NormalizeFontFaceFunction(p2.Tokens.Typography.CaptionSmall.Font),
 				TextSize = TextSize,
@@ -745,7 +764,7 @@ else
 	end
 	
 	function LoadingScreen.init(p1)
-		-- upvalues: _Vector2 (copy), IsTenFootInterface (copy), QueueExperimentation (copy), ContextActionService (copy), config1 (copy), FFlagLoadingScreenControlMilestones (copy), LoadingScreenMilestonesModule (copy), RoactModule (copy), list (copy), IsPlatformMatch (copy), GuiService (copy)
+		-- upvalues: _Vector2 (copy), IsTenFootInterface (copy), QueueExperimentation (copy), config1 (copy), FFlagLoadingScreenControlMilestones (copy), LoadingScreenMilestonesModule (copy), Game1 (copy), FFlagLoadingScreenRatingBadge (copy), ContextActionService (copy), RoactModule (copy), list (copy), IsPlatformMatch (copy), GuiService (copy)
 		p1.thumbnailMoveSpd = 0.05
 		p1.fadeinComplete = false
 		p1.isPortrait = false
@@ -773,14 +792,8 @@ else
 			p1.updateBindings.iconSize(1)
 		end
 		
-		game.Loaded:Connect(function()
-			-- upvalues: IsTenFootInterface (upval), ContextActionService (upval), p1 (copy), config1 (upval), FFlagLoadingScreenControlMilestones (upval), LoadingScreenMilestonesModule (upval)
-			if IsTenFootInterface then
-				ContextActionService:UnbindCoreAction("CancelGameLoad")
-			end
-			while not p1.fadeinComplete do
-				wait()
-			end
+		local function startFadeOut()
+			-- upvalues: p1 (copy), config1 (upval), FFlagLoadingScreenControlMilestones (upval), LoadingScreenMilestonesModule (upval)
 			p1:stopAnimation()
 			p1:playAnimation(config1.FadeOut, {}, function()
 				-- upvalues: FFlagLoadingScreenControlMilestones (upval), p1 (upval), LoadingScreenMilestonesModule (upval)
@@ -789,6 +802,29 @@ else
 				end
 				p1:setState({ visible = false })
 			end)
+		end
+		
+		Game1.Loaded:Connect(function()
+			-- upvalues: FFlagLoadingScreenRatingBadge (upval), p1 (copy), IsTenFootInterface (upval), ContextActionService (upval), startFadeOut (copy)
+			local RatingDisplay = if FFlagLoadingScreenRatingBadge then p1.props.ratingDisplay else nil
+			
+			if IsTenFootInterface and not RatingDisplay then
+				ContextActionService:UnbindCoreAction("CancelGameLoad")
+			end
+			while not p1.fadeinComplete do
+				wait()
+			end
+			if RatingDisplay then
+				RatingDisplay.requestDismiss(function()
+					-- upvalues: ContextActionService (upval), startFadeOut (upval)
+					ContextActionService:UnbindCoreAction("CancelGameLoad")
+					startFadeOut()
+				end)
+				
+				return
+			else
+				startFadeOut()
+			end
 		end)
 		local Binding, Binding2 = RoactModule.createBinding(1)
 		local Binding1, Binding2_1 = RoactModule.createBinding(1)
@@ -879,7 +915,7 @@ else
 		end)
 		local Flag = false
 		ContextActionService:BindCoreAction("CancelGameLoad", function(_, UserInputState, _)
-			-- upvalues: Flag (ref), p1 (copy), ContextActionService (upval), FFlagLoadingScreenControlMilestones (upval), LoadingScreenMilestonesModule (upval)
+			-- upvalues: Flag (ref), p1 (copy), ContextActionService (upval), FFlagLoadingScreenRatingBadge (upval), FFlagLoadingScreenControlMilestones (upval), LoadingScreenMilestonesModule (upval)
 			if UserInputState == Enum.UserInputState.Begin then
 				Flag = true
 				
@@ -890,9 +926,12 @@ else
 				p1:setState({ gamepadCancelPressed = true })
 				ContextActionService:UnbindCoreAction("CancelGameLoad")
 				
-				if not game:IsLoaded() then
+				if not game:IsLoaded() or FFlagLoadingScreenRatingBadge and p1.props.ratingDisplay then
 					if FFlagLoadingScreenControlMilestones and p1.props.milestones then
 						p1.props.milestones.abort(LoadingScreenMilestonesModule.AbortReason.Cancelled)
+					end
+					if FFlagLoadingScreenRatingBadge and p1.props.ratingDisplay then
+						p1.props.ratingDisplay.controller.abort()
 					end
 					game:Shutdown()
 				end
@@ -913,6 +952,34 @@ else
 				transparencyBinding = p2.bindings.infoFrameTransparency
 			})
 		end
+	end
+	
+	function LoadingScreen.renderRatingBadge(p2)
+		-- upvalues: ReactModule (copy), RatingBadgeSlotModule (copy)
+		return if p2.props.ratingDisplay then ReactModule.createElement(RatingBadgeSlotModule, {
+			variant = "Card",
+			LayoutOrder = 2,
+			ratingDisplay = p2.props.ratingDisplay
+		}) else nil
+	end
+	
+	function LoadingScreen.renderQueueStack(p2)
+		-- upvalues: RoactModule (copy)
+		return RoactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, {
+			Layout = RoactModule.createElement("UIListLayout", {
+				HorizontalAlignment = Enum.HorizontalAlignment.Center,
+				VerticalAlignment = Enum.VerticalAlignment.Bottom,
+				SortOrder = Enum.SortOrder.LayoutOrder,
+				Padding = UDim.new(0, 8)
+			}),
+			serverStatusContainer = p2:renderServerStatus(),
+			ratingBadge = p2:renderRatingBadge()
+		})
+	end
+	
+	function LoadingScreen.isPolicyTextAtTop(p2): boolean
+		-- upvalues: FFlagLoadingScreenRatingBadge (copy)
+		return FFlagLoadingScreenRatingBadge and p2.state.ratingCompact == true
 	end
 	
 	function LoadingScreen.renderPolicyContainer(p2)
@@ -960,7 +1027,7 @@ else
 	function LoadingScreen:willUpdate(_, _) end
 	
 	function LoadingScreen.didMount(p2)
-		-- upvalues: FFlagLoadingScreenControlMilestones (copy), LoadingScreenMilestonesModule (copy), RunService (copy), config1 (copy), QueueExperimentation (copy), ExperienceService (copy), PlaceLauncherState (copy)
+		-- upvalues: FFlagLoadingScreenControlMilestones (copy), LoadingScreenMilestonesModule (copy), RunService (copy), FFlagLoadingScreenRatingBadge (copy), SignalsModule (copy), config1 (copy), QueueExperimentation (copy), ExperienceService (copy), PlaceLauncherState (copy)
 		if FFlagLoadingScreenControlMilestones and p2.props.milestones then
 			p2.props.milestones.record(LoadingScreenMilestonesModule.Milestone.ScreenVisible)
 		end
@@ -968,6 +1035,18 @@ else
 		p2.props.fetchUniverseId(p2.props.placeId)
 		p2.props.fetchGameProductInfo(p2.props.placeId)
 		p2.props.fetchSubjectToChinaPolicies()
+		
+		if FFlagLoadingScreenRatingBadge and p2.props.ratingDisplay then
+			local GetCompactFunction = p2.props.ratingDisplay.getCompact
+			p2.disposeCompactEffect = SignalsModule.createEffect(function(p3)
+				-- upvalues: GetCompactFunction (copy), p2 (copy)
+				local Compact = GetCompactFunction(p3)
+				
+				if Compact ~= p2.state.ratingCompact then
+					p2:setState({ ratingCompact = Compact })
+				end
+			end)
+		end
 		p2:playAnimation(config1.FadeIn, {}, function()
 			-- upvalues: p2 (copy)
 			p2.fadeinComplete = true
@@ -996,6 +1075,10 @@ else
 		ContextActionService:UnbindCoreAction("CancelGameLoad")
 		RunService:SetRobloxGuiFocused(false)
 		
+		if p2.disposeCompactEffect then
+			p2.disposeCompactEffect()
+			p2.disposeCompactEffect = nil
+		end
 		if not InputBeganConnection then
 			InputBeganConnection = UserInputService.InputBegan:Connect(function()
 				-- upvalues: InputBeganConnection (upval), GuiService (upval)

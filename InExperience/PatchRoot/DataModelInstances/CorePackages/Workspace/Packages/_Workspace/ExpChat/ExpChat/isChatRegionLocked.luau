@@ -1,8 +1,6 @@
-﻿local Parent = script:FindFirstAncestor("ExpChat").Parent
-local GetFFlagExpChatGuacChatDisabledReasonFunction = require(Parent.SharedFlags).GetFFlagExpChatGuacChatDisabledReason
-local UniversalAppPolicyModule = if GetFFlagExpChatGuacChatDisabledReasonFunction() then require(Parent.UniversalAppPolicy) else nil
+﻿local UniversalAppPolicyModule = require(script:FindFirstAncestor("ExpChat").Parent.UniversalAppPolicy)
 
 return function(): boolean
-	-- upvalues: GetFFlagExpChatGuacChatDisabledReasonFunction (copy), UniversalAppPolicyModule (ref)
-	return if GetFFlagExpChatGuacChatDisabledReasonFunction() then UniversalAppPolicyModule.getAppFeaturePolicies().getExperienceChatAvailability() == "regionLocked" else false
+	-- upvalues: UniversalAppPolicyModule (copy)
+	return UniversalAppPolicyModule.getAppFeaturePolicies().getExperienceChatAvailability() == "regionLocked"
 end

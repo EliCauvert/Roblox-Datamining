@@ -117,6 +117,17 @@ local _ = function(p1): boolean
 	return ClickThroughUrl ~= nil and (string.match(ClickThroughUrl, "^https://") ~= nil and (string.find(ClickThroughUrl, "[<>]") == nil and #ClickThroughUrl <= 4096))
 end
 
+local _ = function(p1): boolean
+	-- upvalues: FFlagLuaAppInterstitialAdEndCardModule (copy)
+	local FFlagLuaAppInterstitialAdEndCardModule1: boolean = FFlagLuaAppInterstitialAdEndCardModule
+	
+	if FFlagLuaAppInterstitialAdEndCardModule1 then
+		local ClickThroughUrl: string = p1.config.clickThroughUrl
+		FFlagLuaAppInterstitialAdEndCardModule1 = ClickThroughUrl ~= nil and (string.match(ClickThroughUrl, "^https://") ~= nil and (string.find(ClickThroughUrl, "[<>]") == nil and #ClickThroughUrl <= 4096))
+	end
+	return FFlagLuaAppInterstitialAdEndCardModule1
+end
+
 local _ = function(p1): number
 	return if p1.length <= 0 then 0 else math.clamp(p1.position / p1.length * 100, 0, 100)
 end
@@ -483,7 +494,13 @@ function AdSessionModule:videoEnded()
 		self.completeSent = true
 		table.insert(List, (completion(self)))
 	end
-	if FFlagLuaAppInterstitialAdEndCardModule then
+	local FFlagLuaAppInterstitialAdEndCardModule1: boolean = FFlagLuaAppInterstitialAdEndCardModule
+	
+	if FFlagLuaAppInterstitialAdEndCardModule1 then
+		local ClickThroughUrl: string = self.config.clickThroughUrl
+		FFlagLuaAppInterstitialAdEndCardModule1 = ClickThroughUrl ~= nil and (string.match(ClickThroughUrl, "^https://") ~= nil and (string.find(ClickThroughUrl, "[<>]") == nil and #ClickThroughUrl <= 4096))
+	end
+	if FFlagLuaAppInterstitialAdEndCardModule1 then
 		self.phase = "EndCard"
 		self.showedEndCard = true
 		self.overlay = nil
@@ -748,10 +765,9 @@ local _ = function(p6): boolean
 end
 
 function AdSessionModule:view()
-	-- upvalues: Frozen (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), AdSessionModule (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), FFlagLuaAppInterstitialAdEndCardModule (copy)
+	-- upvalues: FFlagLuaAppInterstitialAdPlayerR1Module (copy), Frozen (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), AdSessionModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy)
 	local ClickThroughUrl: string = self.config.clickThroughUrl
-	
-	return {
+	local config = {
 		isActive = self:isActive(),
 		isHeld = self:isHeld(),
 		userPaused = self.userPaused,
@@ -761,14 +777,30 @@ function AdSessionModule:view()
 		isSkippable = self.config.skipAfterSeconds ~= nil,
 		canSkip = self:canSkip(),
 		secondsUntilSkip = math.max(0, (math.ceil((self.config.skipAfterSeconds or 0) - self.watchedSeconds))),
-		showsJoiningServer = if self.phase == "Finished" or self.phase == "Entering" then self.result ~= Frozen.Cancelled else self.phase == "Playing" and (not self:isHeld() and (not self:canSkip() and self.watchedSeconds < self.joiningServerUntil)),
+		showsJoiningServer = if FFlagLuaAppInterstitialAdPlayerR1Module then nil elseif self.phase == "Finished" or self.phase == "Entering" then self.result ~= Frozen.Cancelled else self.phase == "Playing" and (not self:isHeld() and (not self:canSkip() and self.watchedSeconds < self.joiningServerUntil)),
 		toggleCount = self.toggleCount,
 		showsPlusUpsellChip = if FFlagLuaAppInterstitialAdPlusUpsellModule then self.offersPlusUpsell == true and self.phase == "Playing" and self.watchedSeconds < AdSessionModule.PlusUpsellChipSeconds else nil,
 		offersPlusUpsell = if FFlagLuaAppInterstitialAdPlusUpsellModule then if FFlagLuaAppInterstitialAdPlayerR1Module then self.offersPlusUpsell == true and (self:isActive() or self.phase == "EndCard") else self.offersPlusUpsell == true and self:isActive() else nil,
 		showsEndCard = if FFlagLuaAppInterstitialAdEndCardModule then self.phase == "EndCard" or self.phase == "Entering" and self.showedEndCard == true else nil,
 		endCardSecondsLeft = if FFlagLuaAppInterstitialAdEndCardModule and self.phase == "EndCard" and AdSessionModule.EndCardSeconds > 0 then math.max(0, (math.ceil(AdSessionModule.EndCardSeconds - self.endCardSeconds))) else nil,
-		showsBackButton = if FFlagLuaAppInterstitialAdPlayerR1Module then self:isActive() and (self.userPaused or self.watchedSeconds < AdSessionModule.BackButtonSeconds) else nil
+		showsBackButton = if FFlagLuaAppInterstitialAdPlayerR1Module then self:isActive() and (self.userPaused or self.watchedSeconds < AdSessionModule.BackButtonSeconds) else nil,
+		videoShown = if FFlagLuaAppInterstitialAdPlayerR1Module then self.shown else nil
 	}
+	local ShowsEndCardAfterVideo = nil
+	
+	if FFlagLuaAppInterstitialAdPlayerR1Module then
+		ShowsEndCardAfterVideo = FFlagLuaAppInterstitialAdEndCardModule
+		
+		if ShowsEndCardAfterVideo then
+			local ClickThroughUrl1: string = self.config.clickThroughUrl
+			ShowsEndCardAfterVideo = ClickThroughUrl1 ~= nil and (string.match(ClickThroughUrl1, "^https://") ~= nil and (string.find(ClickThroughUrl1, "[<>]") == nil and #ClickThroughUrl1 <= 4096))
+		end
+	else
+		ShowsEndCardAfterVideo = nil
+	end
+	config.showsEndCardAfterVideo = ShowsEndCardAfterVideo
+	
+	return config
 end
 
 function AdSessionModule.progress(p6): number

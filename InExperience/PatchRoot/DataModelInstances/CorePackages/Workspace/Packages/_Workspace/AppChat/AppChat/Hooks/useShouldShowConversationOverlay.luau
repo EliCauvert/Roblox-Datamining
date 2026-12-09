@@ -4,6 +4,9 @@ local ConversationOverlay = require(Parent.AppChatNetworking).Constants.Conversa
 local LoggerModule = require(AppChat.Logger)
 local GetDeepValue2Module = require(AppChat.Utils.getDeepValue2)
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
+local FFlagAppChatUseSignalsForModalsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForModals)
+local GetModalsStoreModule = if FFlagAppChatUseSignalsForModalsModule then require(AppChat.Stores.GetModalsStore) else nil
+local UseConversationModalModule = if FFlagAppChatUseSignalsForModalsModule then require(AppChat.Hooks.useConversationModal) else nil
 local config = {
 	[ConversationOverlay.TrustedConnectionCreated] = true,
 	[ConversationOverlay.AddTrustedConnectionU18] = true,
@@ -11,15 +14,21 @@ local config = {
 }
 
 return function(p1): boolean
-	-- upvalues: UseSelectorFunction (copy), GetDeepValue2Module (copy), config (copy), ConversationOverlay (copy), LoggerModule (copy)
-	local UseSelectorResult = UseSelectorFunction(function(p2)
-		-- upvalues: GetDeepValue2Module (upval), p1 (copy)
-		return GetDeepValue2Module(p2, `ChatAppReducer.Modals.conversationOverlays.{p1}.modal_variant`) or ""
-	end)
-	local Entry = config[UseSelectorResult]
+	-- upvalues: FFlagAppChatUseSignalsForModalsModule (copy), UseConversationModalModule (copy), GetModalsStoreModule (copy), ConversationOverlay (copy), UseSelectorFunction (copy), GetDeepValue2Module (copy), config (copy), LoggerModule (copy)
+	local ModalVariant = nil
+	if FFlagAppChatUseSignalsForModalsModule then
+		local UseConversationModalModuleResult = UseConversationModalModule(GetModalsStoreModule(false).getConversationOverlays, p1)
+		ModalVariant = UseConversationModalModuleResult and UseConversationModalModuleResult.modal_variant or ConversationOverlay.None
+	else
+		ModalVariant = UseSelectorFunction(function(p2)
+			-- upvalues: GetDeepValue2Module (upval), p1 (copy)
+			return GetDeepValue2Module(p2, `ChatAppReducer.Modals.conversationOverlays.{p1}.modal_variant`) or ""
+		end)
+	end
+	local Entry = ModalVariant ~= "" and config[ModalVariant]
 	
-	if not Entry and UseSelectorResult ~= ConversationOverlay.None and UseSelectorResult ~= "" then
-		LoggerModule:warning(`Unsupported ConversationOverlay modal variant: {UseSelectorResult} for conversationId: {p1}`)
+	if not Entry and ModalVariant ~= ConversationOverlay.None and ModalVariant ~= "" then
+		LoggerModule:warning(`Unsupported ConversationOverlay modal variant: {ModalVariant} for conversationId: {p1}`)
 	end
 	return not not Entry
 end

@@ -38,6 +38,7 @@ return ReactModule.memo(function(Frame)
 		Text = ReactModule.createElement(TextModule, {
 			LayoutOrder = 3,
 			Text = Frame.text,
+			fontStyle = Frame.variantProps.text.fontStyleOverride,
 			OpenTypeFeatures = Frame.variantProps.text.openTypeFeatures,
 			tag = if Frame.isWrapped then Frame.variantProps.wrappedText.tag elseif Frame.shrinkRatio then Frame.variantProps.truncatedText.tag else Frame.variantProps.text.tag,
 			sizeConstraint = if Frame.isWrapped then { MaxSize = Vector2.new(1e999, Frame.textHeight) } else nil,

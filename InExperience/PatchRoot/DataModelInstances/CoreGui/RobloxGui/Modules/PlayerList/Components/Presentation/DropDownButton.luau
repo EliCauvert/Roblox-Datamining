@@ -17,7 +17,6 @@ local Colors = require(CorePackages.Workspace.Packages.Style).Colors
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local Images = UIBloxModule.App.ImageSet.Images
 local EnabledFunction = require(CorePackages.Workspace.Packages.Chrome).Enabled
-local FFlagAllowDisplayingFoundationIconsForDropdownModule = require(Parent.Parent.Flags.FFlagAllowDisplayingFoundationIconsForDropdown)
 
 local function _(p1): boolean
 	-- upvalues: IconName (copy)
@@ -72,9 +71,9 @@ function DropDownButton.getColorBackgroundAnimation(p1, p2)
 end
 
 function DropDownButton.render(p1)
-	-- upvalues: WithLayoutValuesFunction (copy), WithFoundationOrUIBloxStyleFunction (copy), EnabledFunction (copy), Colors (copy), FFlagAllowDisplayingFoundationIconsForDropdownModule (copy), IconName (copy), FFlagCoreUiMigrateUIBloxToFoundation (copy), IconSize (copy), RoactModule (copy), FoundationModule (copy), IconVariant (copy), ImageSetLabel (copy), NormalizeFontFaceFunction (copy), IconButtonModule (copy), Images (copy)
+	-- upvalues: WithLayoutValuesFunction (copy), WithFoundationOrUIBloxStyleFunction (copy), EnabledFunction (copy), Colors (copy), IconName (copy), FFlagCoreUiMigrateUIBloxToFoundation (copy), IconSize (copy), RoactModule (copy), FoundationModule (copy), IconVariant (copy), ImageSetLabel (copy), NormalizeFontFaceFunction (copy), IconButtonModule (copy), Images (copy)
 	return WithLayoutValuesFunction(function(p2)
-		-- upvalues: WithFoundationOrUIBloxStyleFunction (upval), EnabledFunction (upval), p1 (copy), Colors (upval), FFlagAllowDisplayingFoundationIconsForDropdownModule (upval), IconName (upval), FFlagCoreUiMigrateUIBloxToFoundation (upval), IconSize (upval), RoactModule (upval), FoundationModule (upval), IconVariant (upval), ImageSetLabel (upval), NormalizeFontFaceFunction (upval), IconButtonModule (upval), Images (upval)
+		-- upvalues: WithFoundationOrUIBloxStyleFunction (upval), EnabledFunction (upval), p1 (copy), Colors (upval), IconName (upval), FFlagCoreUiMigrateUIBloxToFoundation (upval), IconSize (upval), RoactModule (upval), FoundationModule (upval), IconVariant (upval), ImageSetLabel (upval), NormalizeFontFaceFunction (upval), IconButtonModule (upval), Images (upval)
 		return WithFoundationOrUIBloxStyleFunction(function(Tokens, p3)
 			return {
 				Tokens = Tokens,
@@ -118,7 +117,7 @@ function DropDownButton.render(p1)
 				Settings = { PreferredTransparency = p3.preferredTransparency }
 			}
 		end, function(p3)
-			-- upvalues: EnabledFunction (upval), p2 (copy), p1 (upval), Colors (upval), FFlagAllowDisplayingFoundationIconsForDropdownModule (upval), IconName (upval), FFlagCoreUiMigrateUIBloxToFoundation (upval), IconSize (upval), RoactModule (upval), FoundationModule (upval), IconVariant (upval), ImageSetLabel (upval), NormalizeFontFaceFunction (upval), IconButtonModule (upval), Images (upval)
+			-- upvalues: EnabledFunction (upval), p2 (copy), p1 (upval), Colors (upval), IconName (upval), FFlagCoreUiMigrateUIBloxToFoundation (upval), IconSize (upval), RoactModule (upval), FoundationModule (upval), IconVariant (upval), ImageSetLabel (upval), NormalizeFontFaceFunction (upval), IconButtonModule (upval), Images (upval)
 			local config = {
 				Color = if EnabledFunction() then p3.Theme.BackgroundUIContrast.Color else p3.Theme.BackgroundContrast.Color,
 				Transparency = p2.OverrideBackgroundTransparency * p3.Settings.PreferredTransparency
@@ -151,7 +150,7 @@ function DropDownButton.render(p1)
 			local Icon = p1.props.icon
 			local Element = nil
 			
-			if FFlagAllowDisplayingFoundationIconsForDropdownModule and IconName[Icon] ~= nil or FFlagCoreUiMigrateUIBloxToFoundation then
+			if IconName[Icon] ~= nil or FFlagCoreUiMigrateUIBloxToFoundation then
 				local Name = nil
 				local Large = nil
 				

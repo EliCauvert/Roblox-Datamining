@@ -252,7 +252,7 @@ local function ReportAdFocusRoot(p1)
 end
 
 return function(p1)
-	-- upvalues: UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), UseMostRecentOrDefaultFocusBehaviorFunction (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), ResponsiveModule (copy), UseLocalizationFunction (copy), ReactModule (copy), View (copy), SelectionGroup (copy), StateLayerAffordance (copy), PlaybackToggleIndicatorModule (copy), OverMediaControlsModule (copy), Ease (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), Ease1 (copy), InfoPanel (copy), AdMenuModule (copy), _Vector2 (copy), BackgroundStyle (copy), InterstitialAd (copy), EndCardModule (copy), WhyThisAdDialogModule (copy), ReportAdErrorBoundaryModule (copy), ReportAdFocusRoot (copy), ReportAdDialogModule (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy)
+	-- upvalues: UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), UseMostRecentOrDefaultFocusBehaviorFunction (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), ResponsiveModule (copy), UseLocalizationFunction (copy), ReactModule (copy), View (copy), SelectionGroup (copy), StateLayerAffordance (copy), PlaybackToggleIndicatorModule (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), OverMediaControlsModule (copy), Ease (copy), Ease1 (copy), InfoPanel (copy), AdMenuModule (copy), _Vector2 (copy), BackgroundStyle (copy), InterstitialAd (copy), EndCardModule (copy), WhyThisAdDialogModule (copy), ReportAdErrorBoundaryModule (copy), ReportAdFocusRoot (copy), ReportAdDialogModule (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy)
 	local View1 = p1.view
 	local Video = p1.video
 	local UseMostRecentOrDefaultFocusBehaviorResult, UseMostRecentOrDefaultFocusBehaviorResult2 = UseMostRecentOrDefaultFocusBehaviorFunction((UseFocusRootFunction({
@@ -295,24 +295,19 @@ return function(p1)
 			isPlaying = not View1.userPaused,
 			toggleCount = View1.toggleCount
 		}),
-		JoiningServer = ReactModule.createElement(OverMediaControlsModule.Fade, {
+		JoiningServer = if FFlagLuaAppInterstitialAdPlayerR1Module then nil else ReactModule.createElement(OverMediaControlsModule.Fade, {
 			tag = "position-top-center anchor-top-center size-full-0 auto-y",
 			visible = View1.showsJoiningServer,
 			ease = Ease
 		}, {
 			JoiningServer = ReactModule.createElement(OverMediaControlsModule.JoiningServer)
 		}),
-		TopLeft = if FFlagLuaAppInterstitialAdPlayerR1Module then ReactModule.createElement(View, {
-			tag = "position-top-left anchor-top-left auto-xy",
-			ZIndex = 3
+		TopLeft = if FFlagLuaAppInterstitialAdPlayerR1Module then ReactModule.createElement(OverMediaControlsModule.Fade, {
+			tag = "position-top-left anchor-top-left auto-xy padding-xlarge",
+			visible = View1.showsBackButton == true,
+			ease = Ease1
 		}, {
-			Fade = ReactModule.createElement(OverMediaControlsModule.Fade, {
-				tag = "auto-xy padding-xlarge",
-				visible = View1.showsBackButton == true,
-				ease = Ease1
-			}, {
-				Back = ReactModule.createElement(OverMediaControlsModule.BackButton, { onActivated = p1.onBack })
-			})
+			Back = ReactModule.createElement(OverMediaControlsModule.BackButton, { onActivated = p1.onBack })
 		}) else ReactModule.createElement(OverMediaControlsModule.Fade, {
 			tag = "position-top-left anchor-top-left auto-xy padding-xlarge",
 			visible = View1.userPaused and View1.isActive,
@@ -407,7 +402,7 @@ return function(p1)
 				onToggleMenu = if FFlagLuaAppInterstitialAdPlayerR1Module then p1.onToggleMenu else nil,
 				onOpenOverlay = if FFlagLuaAppInterstitialAdPlayerR1Module then p1.onOpenOverlay else nil,
 				onCloseOverlay = if FFlagLuaAppInterstitialAdPlayerR1Module then p1.onCloseOverlay else nil,
-				onGoAdFree = if FFlagLuaAppInterstitialAdPlayerR1Module and FFlagLuaAppInterstitialAdPlusUpsellModule and View1.offersPlusUpsell and IsNotUsePreferredInputResultMatch and p1.onOpenPlusUpsell then function()
+				onGoAdFree = if FFlagLuaAppInterstitialAdPlayerR1Module and (FFlagLuaAppInterstitialAdPlusUpsellModule and View1.offersPlusUpsell and IsNotUsePreferredInputResultMatch and p1.onOpenPlusUpsell) then function()
 					-- upvalues: p1 (copy)
 					p1.onOpenPlusUpsell("end_card")
 				end else nil

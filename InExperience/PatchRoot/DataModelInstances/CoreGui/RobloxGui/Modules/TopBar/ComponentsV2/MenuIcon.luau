@@ -25,7 +25,6 @@ local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local IsSpatialFunction = require(CorePackages.Workspace.Packages.AppCommonLib).isSpatial
 local FFlagShowUnibarOnVirtualCursor = SharedFlagsModule.FFlagShowUnibarOnVirtualCursor
 local IsSideSheetEnabledModule = require(CorePackages.Workspace.Packages.InExperienceSideSheetUtils.isSideSheetEnabled)
-local FFlagSideSheetFocusNav = SharedFlagsModule.FFlagSideSheetFocusNav
 local FFlagEnablePlaytestModeUnibar = SharedFlagsModule.FFlagEnablePlaytestModeUnibar
 local View = FoundationModule.View
 local Icon = FoundationModule.Icon
@@ -60,7 +59,7 @@ local Tokens = if FFlagEnablePlaytestModeUnibar then FoundationModule.Utility.ge
 local HotkeyCodes = { Enum.KeyCode.Escape }
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagEnablePlaytestModeUnibar (copy), UseIsPlaytestModeModule (copy), Tokens (copy), IsSideSheetEnabledModule (copy), SignalsReactModule (copy), DisplayModule (copy), ConstantsModule (copy), ReactModule (copy), MotionModule (copy), GuiService (copy), ServiceModule (copy), ConstantsModule1 (copy), UseCursorFunction (copy), FoundationModule (copy), HotkeyCodes (copy), CoreGui (copy), TooltipOrientation (copy), RobloxTranslatorModule (copy), SettingsShowSignal (copy), SignalsModule (copy), GetSideSheetVisibilityFunction (copy), FocusUtils (copy), ControlState (copy), IsSpatialFunction (copy), UIManager (copy), MenuIconHoveredSignalModule (copy), FFlagShowUnibarOnVirtualCursor (copy), GamepadService (copy), Parent1 (copy), InGameMenuConstantsModule (copy), TooltipCallout (copy), SPATIALTOOLTIPSPACING (copy), Panel3DInSpatialUI (copy), PanelType (copy), WithTooltipFunction (copy), View (copy), FFlagSideSheetFocusNav (copy), BadgeOver12Module (copy), Icon (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagEnablePlaytestModeUnibar (copy), UseIsPlaytestModeModule (copy), Tokens (copy), IsSideSheetEnabledModule (copy), SignalsReactModule (copy), DisplayModule (copy), ConstantsModule (copy), ReactModule (copy), MotionModule (copy), GuiService (copy), ServiceModule (copy), ConstantsModule1 (copy), UseCursorFunction (copy), FoundationModule (copy), HotkeyCodes (copy), CoreGui (copy), TooltipOrientation (copy), RobloxTranslatorModule (copy), SettingsShowSignal (copy), SignalsModule (copy), GetSideSheetVisibilityFunction (copy), FocusUtils (copy), ControlState (copy), IsSpatialFunction (copy), UIManager (copy), MenuIconHoveredSignalModule (copy), FFlagShowUnibarOnVirtualCursor (copy), GamepadService (copy), Parent1 (copy), InGameMenuConstantsModule (copy), TooltipCallout (copy), SPATIALTOOLTIPSPACING (copy), Panel3DInSpatialUI (copy), PanelType (copy), WithTooltipFunction (copy), View (copy), BadgeOver12Module (copy), Icon (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseIsPlaytestModeModuleResult = if FFlagEnablePlaytestModeUnibar then UseIsPlaytestModeModule() else nil
 	local Emphasis = if FFlagEnablePlaytestModeUnibar and UseIsPlaytestModeModuleResult then Tokens.Color.Content.Emphasis elseif IsSideSheetEnabledModule then UseTokensResult.Color.ActionEmphasis.Foreground else nil
@@ -237,7 +236,7 @@ return function(p1)
 			return WithTooltipFunction(p2, p3, Callback)
 		end
 	end)(config, config1, (ReactModule.useCallback(function(OnAbsolutePositionChanged)
-		-- upvalues: ReactModule (upval), View (upval), IsSideSheetEnabledModule (upval), UseBindingResult (copy), OverMedia0 (copy), p1 (copy), Child (ref), FFlagSideSheetFocusNav (upval), UseCursorResult (copy), UseResult1 (copy), UseResult (copy), BadgeOver12Module (upval), Icon (upval), FoundationModule (upval), UseMotionResult (copy), Emphasis (copy)
+		-- upvalues: ReactModule (upval), View (upval), IsSideSheetEnabledModule (upval), UseBindingResult (copy), OverMedia0 (copy), p1 (copy), Child (ref), UseCursorResult (copy), UseResult1 (copy), UseResult (copy), BadgeOver12Module (upval), Icon (upval), FoundationModule (upval), UseMotionResult (copy), Emphasis (copy)
 		return ReactModule.createElement(View, {
 			tag = "radius-circle aspect-1-1",
 			backgroundStyle = if IsSideSheetEnabledModule then nil else UseBindingResult:map(function(p2)
@@ -248,7 +247,7 @@ return function(p1)
 			end),
 			Size = if p1.buttonSize then UDim2.fromOffset(p1.buttonSize, p1.buttonSize) else UDim2.fromScale(1, 1),
 			NextSelectionRight = Child,
-			selection = if IsSideSheetEnabledModule and FFlagSideSheetFocusNav then { Selectable = false } else {
+			selection = if IsSideSheetEnabledModule then { Selectable = false } else {
 				Selectable = true,
 				SelectionImageObject = UseCursorResult
 			},

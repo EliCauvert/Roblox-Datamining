@@ -7,6 +7,9 @@ local UseChatPlaytestFooterModule = require(BuildExperience.Chat.useChatPlaytest
 local UseChatSessionCoreModule = require(BuildExperience.Chat.useChatSessionCore)
 local UseDictationTelemetryGranularityModule = require(BuildExperience.Components.Chat.useDictationTelemetryGranularity)
 local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
+local FFlagBuildChatAttachPhotosModule = require(BuildExperience.Flags.FFlagBuildChatAttachPhotos)
+local FFlagBuildChatAttachTextFilesModule = require(BuildExperience.Flags.FFlagBuildChatAttachTextFiles)
+local FFlagBuildLibraryAttachPhotosAndFilesModule = require(BuildExperience.Flags.FFlagBuildLibraryAttachPhotosAndFiles)
 local _ = require(BuildExperience.Components.ChatSheet.ChatSheetView)
 local _ = require(BuildExperience.Components.ChatSheet.useChatSheetViewModel)
 local GetAssistantBuildStoreModule = require(BuildExperience.Stores.GetAssistantBuildStore)
@@ -26,7 +29,7 @@ local UseChatSheetFundingRecoveryModule = require(BuildExperience.Components.Cha
 local function noop() end
 
 return function(p1)
-	-- upvalues: noop (copy), SignalsReactModule (copy), GetAssistantBuildStoreModule (copy), GetCreatorAgentResumeStoreModule (copy), GetCurrentExperienceProjectModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), UseChatSessionCoreModule (copy), GetLibraryStoreModule (copy), UseChatPlaytestFooterModule (copy), FFlagBuildExperienceModelPickerModule (copy), UseBuildModelSelectionModule (copy), UseLibraryChatComposerModule (copy), ReactModule (copy), ChatTypesModule (copy), UseChatSheetFundingRecoveryModule (copy), FFlagBuildExperienceComposerDictationModule (copy), UseDictationTelemetryGranularityModule (copy), FoundationModule (copy), FFlagBuildExperienceAnswerFormModule (copy)
+	-- upvalues: noop (copy), SignalsReactModule (copy), GetAssistantBuildStoreModule (copy), GetCreatorAgentResumeStoreModule (copy), GetCurrentExperienceProjectModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), UseChatSessionCoreModule (copy), GetLibraryStoreModule (copy), UseChatPlaytestFooterModule (copy), FFlagBuildExperienceModelPickerModule (copy), UseBuildModelSelectionModule (copy), UseLibraryChatComposerModule (copy), ReactModule (copy), ChatTypesModule (copy), UseChatSheetFundingRecoveryModule (copy), FFlagBuildExperienceComposerDictationModule (copy), UseDictationTelemetryGranularityModule (copy), FoundationModule (copy), FFlagBuildExperienceAnswerFormModule (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy)
 	local OnClose = p1.onClose or noop
 	local NoIsOpen = p1.isOpen == nil or p1.isOpen
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetAssistantBuildStoreModule().getIsDisabled)
@@ -112,6 +115,8 @@ return function(p1)
 		onComposerImagesChanged = UseChatSessionCoreModuleResult.setComposerImages,
 		onRetryComposerImage = UseChatSessionCoreModuleResult.retryComposerImage,
 		composerResourceAttachments = UseChatSessionCoreModuleResult.composerResourceAttachments,
+		onAddComposerPickedTextFiles = if FFlagBuildLibraryAttachPhotosAndFilesModule and FFlagBuildChatAttachTextFilesModule then UseChatSessionCoreModuleResult.addComposerPickedTextFiles else nil,
+		onAddComposerPickedImages = if FFlagBuildLibraryAttachPhotosAndFilesModule and FFlagBuildChatAttachPhotosModule then UseChatSessionCoreModuleResult.addComposerPickedImages else nil,
 		onRemoveComposerResourceAttachment = ReactModule.useCallback(function(p2)
 			-- upvalues: ComposerResourceAttachments (copy), RemoveComposerResourceAttachmentAtIndexFunction (copy), GetLibraryStoreModule (upval), ChatTypesModule (upval)
 			local ComposerResourceAttachment = ComposerResourceAttachments[p2]

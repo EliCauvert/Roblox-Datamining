@@ -61,6 +61,7 @@ return function(p1)
 		if Entry then
 			Elements["content" .. LayoutOrder] = ReactModule.createElement(Entry, {
 				getContent = content.getContent,
+				getMessageId = UseMessageBubbleViewModelModuleResult.getMessageId,
 				LayoutOrder = LayoutOrder
 			})
 		end

@@ -11,6 +11,7 @@ local UseIconFontLoadedModule = require(InterstitialAdPlayer.Components.useIconF
 local FFlagLuaAppInterstitialAdEndCardModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdEndCard)
 local FFlagLuaAppInterstitialAdPlayerR1Module = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlayerR1)
 local FFlagLuaAppInterstitialAdPlusUpsellModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlusUpsell)
+local FFlagLuaAppInterstitialAdPlusUpsellForAllModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlusUpsellForAll)
 local FFlagLuaAppStudioPrerollAdSimulationModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppStudioPrerollAdSimulation)
 
 local function _(p1)
@@ -60,7 +61,7 @@ local function useGameName(Callback, PlaceId)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), AdSessionModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), sameView (copy), UseIconFontLoadedModule (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), useGameName (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy), VideoPlayerModule (copy)
+	-- upvalues: ReactModule (copy), AdSessionModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), sameView (copy), FFlagLuaAppInterstitialAdPlusUpsellForAllModule (copy), UseIconFontLoadedModule (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), useGameName (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy), VideoPlayerModule (copy)
 	local Host = p1.host
 	local Environment = p1.environment
 	local Config = Host.config
@@ -192,10 +193,11 @@ return function(p1)
 	
 	if FFlagLuaAppInterstitialAdPlusUpsellModule then
 		ReactModule.useEffect(function()
-			-- upvalues: Environment (copy), Config (copy), Host (copy), UseResult (copy), Current (copy)
+			-- upvalues: Environment (copy), FFlagLuaAppInterstitialAdPlusUpsellForAllModule (upval), Config (copy), Host (copy), UseResult (copy), Current (copy)
 			local OffersPlusUpsellFunction = Environment.offersPlusUpsell
+			local IsShouldShowSubscriptionUpsell: boolean = if FFlagLuaAppInterstitialAdPlusUpsellForAllModule then Config.shouldShowSubscriptionUpsell ~= false else Config.shouldShowSubscriptionUpsell == true
 			
-			if OffersPlusUpsellFunction == nil or Config.shouldShowSubscriptionUpsell ~= true then
+			if OffersPlusUpsellFunction == nil or not IsShouldShowSubscriptionUpsell then
 				return nil
 			else
 				local Flag = true
@@ -233,6 +235,18 @@ return function(p1)
 			end
 		end, {})
 	end
+	local UseIconFontLoadedModuleResult = UseIconFontLoadedModule(Environment.preloadFonts)
+	
+	if FFlagLuaAppInterstitialAdPlayerR1Module and FFlagLuaAppInterstitialAdEndCardModule then
+		local AdvertiserLogo = Config.advertiserLogo
+		local IsVideoShown: boolean = type(AdvertiserLogo) == "string" and (AdvertiserLogo ~= "" and (UseStateResult.showsEndCardAfterVideo == true and UseStateResult.videoShown == true))
+		ReactModule.useEffect(function()
+			-- upvalues: IsVideoShown (copy), Environment (copy), AdvertiserLogo (copy)
+			if IsVideoShown and Environment.preloadImage then
+				Environment.preloadImage(AdvertiserLogo)
+			end
+		end, { IsVideoShown, AdvertiserLogo, Environment.preloadImage })
+	end
 	local UseGameNameResult = if FFlagLuaAppInterstitialAdEndCardModule and not FFlagLuaAppInterstitialAdPlayerR1Module then useGameName(Environment.gameName, Host.experience.placeId) else nil
 	
 	return {
@@ -241,7 +255,7 @@ return function(p1)
 		enterFade = UseBindingResult1,
 		videoAspect = UseStateResult1,
 		videoSize = UseStateResult3,
-		controlsVisible = UseIconFontLoadedModule(Environment.preloadFonts),
+		controlsVisible = UseIconFontLoadedModuleResult,
 		advertiserLogo = Config.advertiserLogo,
 		ctaButtonType = Config.ctaButtonType,
 		advertiserName = Config.advertiserName or "",

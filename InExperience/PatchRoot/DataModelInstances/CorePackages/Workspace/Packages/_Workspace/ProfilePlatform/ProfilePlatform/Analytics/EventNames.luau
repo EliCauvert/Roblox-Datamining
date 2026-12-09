@@ -1,6 +1,7 @@
 ﻿return {
 	ProfileLoadingStageTime = "ProfileLoadingStageTime",
 	ProfileLoadingStage = "ProfileLoadingStage",
+	ProfileAvatarLoaded = "ProfileAvatarLoaded",
 	ProfileInExperienceUserLoadingStage = "ProfileInExperienceUserLoadingStage",
 	ProfilePlatformPageReloaded = "ProfilePlatformPageReloaded",
 	ProfilePageLazyLoaded = "ProfilePageLazyLoaded",

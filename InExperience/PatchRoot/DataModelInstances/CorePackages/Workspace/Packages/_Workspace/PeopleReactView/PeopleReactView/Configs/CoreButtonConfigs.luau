@@ -11,14 +11,15 @@ local SignalsModule = require(Parent.Signals)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local SharedFlagsModule = require(Parent.SharedFlags)
 local SwitchServerModule = require(Parent.SwitchServer)
-local FFlagEnablePeoplePageButtonOnMount = PeopleServiceModule.getService("Flags").FFlagEnablePeoplePageButtonOnMount
 local FFlagShowSwitchServerButton = SharedFlagsModule.FFlagShowSwitchServerButton
 local FFlagHidePeoplePageInviteFriends = SharedFlagsModule.FFlagHidePeoplePageInviteFriends
 local FFlagAddInviteFriendsIntegration = SharedFlagsModule.FFlagAddInviteFriendsIntegration
 local FFlagPeopleTabUseSwitchServerModule = require(PeopleReactView.Flags.FFlagPeopleTabUseSwitchServerModule)
+local FFlagPeopleTabSkipSwitchServerInSideSheetModule = require(PeopleReactView.Flags.FFlagPeopleTabSkipSwitchServerInSideSheet)
 local FFlagGameInviteInExpJoinOrInviteLabelModule = require(Parent.GameInvite.FFlagGameInviteInExpJoinOrInviteLabel)
 local IsSideSheetEnabledModule = require(Parent.InExperienceSideSheetUtils.isSideSheetEnabled)
 local IsPlatformInviteUIEnabledModule = require(Parent.GameInvite.isPlatformInviteUIEnabled)
+local IsSideSheetEnabledModule1 = FFlagPeopleTabSkipSwitchServerInSideSheetModule and IsSideSheetEnabledModule
 local ConstantsModule = require(PeopleReactView.Constants)
 local STANDARDSERVER = CoreScriptsCommonModule.Constants.STANDARD_SERVER
 local Constants = SwitchServerModule.Constants
@@ -26,6 +27,7 @@ local UseSignalBindingFunction = SignalsReactModule.useSignalBinding
 local UseSignalStateFunction = SignalsReactModule.useSignalState
 local GetSwitchServerStoreFunction = SwitchServerModule.GetSwitchServerStore
 local SwitchServerTelemetry = SwitchServerModule.SwitchServerTelemetry
+local Signal = if FFlagPeopleTabSkipSwitchServerInSideSheetModule then SignalsModule.createSignal(false) else nil
 local Flag = false
 
 local function _()
@@ -37,11 +39,14 @@ local function _()
 end
 
 return function(p1, p2)
-	-- upvalues: FFlagShowSwitchServerButton (copy), FFlagPeopleTabUseSwitchServerModule (copy), ReactModule (copy), SignalsModule (copy), RunService (copy), RobloxReplicatedStorage (copy), UseSignalStateFunction (copy), GetSwitchServerStoreFunction (copy), UseLocalizationFunction (copy), ConstantsModule (copy), FFlagGameInviteInExpJoinOrInviteLabelModule (copy), Constants (copy), PeopleServiceModule (copy), UseSignalBindingFunction (copy), FFlagHidePeoplePageInviteFriends (copy), FFlagAddInviteFriendsIntegration (copy), IsSideSheetEnabledModule (copy), IsPlatformInviteUIEnabledModule (copy), Players (copy), STANDARDSERVER (copy), FFlagEnablePeoplePageButtonOnMount (copy), Flag (ref), SwitchServerTelemetry (copy)
+	-- upvalues: FFlagShowSwitchServerButton (copy), FFlagPeopleTabUseSwitchServerModule (copy), ReactModule (copy), SignalsModule (copy), IsSideSheetEnabledModule1 (copy), RunService (copy), RobloxReplicatedStorage (copy), UseSignalStateFunction (copy), Signal (ref), GetSwitchServerStoreFunction (copy), UseLocalizationFunction (copy), ConstantsModule (copy), FFlagGameInviteInExpJoinOrInviteLabelModule (copy), Constants (copy), PeopleServiceModule (copy), UseSignalBindingFunction (copy), FFlagHidePeoplePageInviteFriends (copy), FFlagAddInviteFriendsIntegration (copy), IsSideSheetEnabledModule (copy), IsPlatformInviteUIEnabledModule (copy), Players (copy), STANDARDSERVER (copy), Flag (ref), SwitchServerTelemetry (copy)
 	local UseMemoResult = if FFlagShowSwitchServerButton and not FFlagPeopleTabUseSwitchServerModule then ReactModule.useMemo(function()
-		-- upvalues: SignalsModule (upval), RunService (upval), RobloxReplicatedStorage (upval)
+		-- upvalues: SignalsModule (upval), IsSideSheetEnabledModule1 (upval), RunService (upval), RobloxReplicatedStorage (upval)
 		local Signal, Signal2 = SignalsModule.createSignal(nil)
 		
+		if IsSideSheetEnabledModule1 then
+			return Signal
+		end
 		if not RunService:IsStudio() then
 			local GetServerType = RobloxReplicatedStorage:WaitForChild("GetServerType", 2)
 			
@@ -59,7 +64,7 @@ return function(p1, p2)
 		return Signal
 	end, {}) else nil
 	local UseSignalStateResult = if FFlagShowSwitchServerButton and not FFlagPeopleTabUseSwitchServerModule then UseSignalStateFunction(UseMemoResult) else nil
-	local UseSignalStateResult1 = if FFlagShowSwitchServerButton and FFlagPeopleTabUseSwitchServerModule then UseSignalStateFunction(GetSwitchServerStoreFunction(false).shouldEnableSwitchServer) else false
+	local UseSignalStateResult1 = if FFlagShowSwitchServerButton and FFlagPeopleTabUseSwitchServerModule then UseSignalStateFunction(if IsSideSheetEnabledModule1 and Signal then Signal else GetSwitchServerStoreFunction(false).shouldEnableSwitchServer) else false
 	local UseLocalizationResult = UseLocalizationFunction({
 		inviteFriends = ConstantsModule.PEOPLEPAGE.CORE_BUTTONS.LOCALIZED_STRINGS.INVITE_FRIENDS,
 		joinOrInvite = if FFlagGameInviteInExpJoinOrInviteLabelModule then ConstantsModule.PEOPLEPAGE.CORE_BUTTONS.LOCALIZED_STRINGS.JOIN_OR_INVITE else nil,
@@ -100,7 +105,7 @@ return function(p1, p2)
 	end)
 	
 	return (ReactModule.useMemo(function()
-		-- upvalues: FFlagHidePeoplePageInviteFriends (upval), FFlagAddInviteFriendsIntegration (upval), IsSideSheetEnabledModule (upval), FFlagGameInviteInExpJoinOrInviteLabelModule (upval), IsPlatformInviteUIEnabledModule (upval), UseLocalizationResult (copy), ConstantsModule (upval), RunService (upval), Players (upval), SettingsHubService (copy), PeopleAnalyticsManagerService (copy), MapResult (copy), AllPlayersMuted (copy), UseSignalStateResult2 (copy), UseSignalBindingResult (copy), PeopleVoiceChatStoreService (copy), FFlagShowSwitchServerButton (upval), Constants (upval), FFlagPeopleTabUseSwitchServerModule (upval), UseSignalStateResult1 (copy), UseSignalStateResult (copy), STANDARDSERVER (upval), p2 (copy), FFlagEnablePeoplePageButtonOnMount (upval), Flag (upval), SwitchServerTelemetry (upval), MapResult1 (copy), LocalMuted (copy), p1 (copy), UseSignalBindingResult1 (copy)
+		-- upvalues: FFlagHidePeoplePageInviteFriends (upval), FFlagAddInviteFriendsIntegration (upval), IsSideSheetEnabledModule (upval), FFlagGameInviteInExpJoinOrInviteLabelModule (upval), IsPlatformInviteUIEnabledModule (upval), UseLocalizationResult (copy), ConstantsModule (upval), RunService (upval), Players (upval), SettingsHubService (copy), PeopleAnalyticsManagerService (copy), MapResult (copy), AllPlayersMuted (copy), UseSignalStateResult2 (copy), UseSignalBindingResult (copy), PeopleVoiceChatStoreService (copy), FFlagShowSwitchServerButton (upval), Constants (upval), FFlagPeopleTabUseSwitchServerModule (upval), UseSignalStateResult1 (copy), UseSignalStateResult (copy), STANDARDSERVER (upval), p2 (copy), Flag (upval), SwitchServerTelemetry (upval), MapResult1 (copy), LocalMuted (copy), p1 (copy), UseSignalBindingResult1 (copy)
 		local List = {}
 		
 		if not FFlagHidePeoplePageInviteFriends or not FFlagAddInviteFriendsIntegration or not IsSideSheetEnabledModule then
@@ -156,13 +161,13 @@ return function(p1, p2)
 					return if FFlagPeopleTabUseSwitchServerModule then UseSignalStateResult1 else game:GetEngineFeature("GameIdToExcludeAvailable") and (UseSignalStateResult == STANDARDSERVER and Players.MaxPlayers > 1)
 				end,
 				onActivated = p2[ConstantsModule.PEOPLEPAGE.BUTTON_ACTIVATED_TABLE_KEYS.SWITCH_SERVER],
-				onMount = if FFlagEnablePeoplePageButtonOnMount then function()
+				onMount = function()
 					-- upvalues: Flag (upval), SwitchServerTelemetry (upval)
 					if not Flag then
 						Flag = true
 						SwitchServerTelemetry.sendSwitchServerButtonActions({ event_type = "impression" })
 					end
-				end else nil
+				end
 			})
 		end
 		table.insert(List, {

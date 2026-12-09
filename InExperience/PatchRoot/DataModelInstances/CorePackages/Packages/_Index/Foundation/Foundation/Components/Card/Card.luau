@@ -59,11 +59,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local HasOnOverflow: boolean = WithDefaultsModuleResult.onOverflow ~= nil or WithDefaultsModuleResult.onClose ~= nil
 	local NoIsPlacementMatch: boolean = HasTitle and not IsPlacementMatch
 	local IsHeightMatch = WithDefaultsModuleResult.height == CardHeightModule.Fill
-	local UseCardVariantsModuleResult = UseCardVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.variant, WithDefaultsModuleResult.density, HeaderSize, WithDefaultsModuleResult.height, IsPlacementMatch, IsPlacementMatch1, NoIsPlacementMatch)
+	local UseCardVariantsModuleResult = UseCardVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.variant, WithDefaultsModuleResult.density, HeaderSize, WithDefaultsModuleResult.height, ResolveResult, NoIsPlacementMatch)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(ControlStateModule.Initialize)
 	local HasOnActivated: boolean = IsPlacementMatch1 and WithDefaultsModuleResult.onActivated ~= nil
-	local UseCardBodyModuleResult = UseCardBodyModule(IsPlacementMatch1)
+	local UseCardBodyModuleResult = UseCardBodyModule(IsPlacementMatch1, CardMediaLayoutModule.needsMeasuredHeight(ResolveResult))
 	local Element = if HasOnOverflow then ReactModule.createElement(CardActionsModule, {
 		testId = WithDefaultsModuleResult.testId,
 		variantProps = UseCardVariantsModuleResult,
@@ -77,7 +77,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local Y = UseStateResult + BottomHeight
 	local Element1 = if ResolveResult then ReactModule.createElement(CardMediaModule, {
 		image = ResolveResult.image,
-		width = ResolveResult.width,
+		width = CardMediaLayoutModule.getSideMediaWidth(ResolveResult, UseCardBodyModuleResult.width / UseCardBodyModuleResult.scale, UseCardBodyModuleResult.height / UseCardBodyModuleResult.scale),
 		placement = ResolveResult.placement,
 		bodyAbsoluteSize = UseCardBodyModuleResult.bodyAbsoluteSize,
 		scrimType = ResolveResult.scrimType,

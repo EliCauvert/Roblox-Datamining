@@ -9,31 +9,23 @@ local FFlagFontFacePlayerList = require(Parent1.SharedFlags).FFlagFontFacePlayer
 local FormatStatStringModule = require(Parent.Common.FormatStatString)
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local UseLayoutValuesModule = require(Parent.Common.useLayoutValues)
-local FFlagEnableMobilePlayerListOnConsoleModule = require(Parent.Flags.FFlagEnableMobilePlayerListOnConsole)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseStyleFunction (copy), UseLayoutValuesModule (copy), FFlagFontFacePlayerList (copy), UseTokensFunction (copy), NormalizeFontFaceFunction (copy), FFlagEnableMobilePlayerListOnConsoleModule (copy), ReactModule (copy), FormatStatStringModule (copy)
+	-- upvalues: UseStyleFunction (copy), UseLayoutValuesModule (copy), FFlagFontFacePlayerList (copy), UseTokensFunction (copy), NormalizeFontFaceFunction (copy), ReactModule (copy), FormatStatStringModule (copy)
 	local UseStyleResult = UseStyleFunction()
 	local UseLayoutValuesModuleResult = UseLayoutValuesModule()
 	local UseTokensResult = if FFlagFontFacePlayerList then UseTokensFunction() else nil
 	local NormalizeFontFaceResult = nil
-	local StatTextSize = nil
+	local StatTextSize = UseLayoutValuesModuleResult.StatTextSize
 	local TextDefault = UseStyleResult.Theme.TextDefault
 	local TextStyle = p1.textStyle
 	local Color = if TextStyle then TextStyle.Color else TextDefault.Color
 	local Transparency = if TextStyle then TextStyle.Transparency else TextDefault.Transparency
 	local StrokeColor = if TextStyle then TextStyle.StrokeColor else nil
 	local StrokeTransparency = if TextStyle and TextStyle.StrokeTransparency then TextStyle.StrokeTransparency else nil
-	
-	if UseLayoutValuesModuleResult.IsTenFoot then
-		StatTextSize = UseLayoutValuesModuleResult.StatTextSize
-		NormalizeFontFaceResult = if p1.isTeamEntry then if FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseLayoutValuesModuleResult.TeamStatFont) else UseLayoutValuesModuleResult.TeamStatFont elseif FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseLayoutValuesModuleResult.StatFont) else UseLayoutValuesModuleResult.StatFont
-	else
-		NormalizeFontFaceResult = if FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseTokensResult.Typography.CaptionLarge.Font) else UseStyleResult.Font.CaptionHeader.Font
-		StatTextSize = if FFlagEnableMobilePlayerListOnConsoleModule then UseLayoutValuesModuleResult.StatTextSize else UseStyleResult.Font.CaptionHeader.RelativeSize * UseStyleResult.Font.BaseSize
-	end
+	NormalizeFontFaceResult = if UseLayoutValuesModuleResult.IsTenFoot then if p1.isTeamEntry then if FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseLayoutValuesModuleResult.TeamStatFont) else UseLayoutValuesModuleResult.TeamStatFont elseif FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseLayoutValuesModuleResult.StatFont) else UseLayoutValuesModuleResult.StatFont elseif FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseTokensResult.Typography.CaptionLarge.Font) else UseStyleResult.Font.CaptionHeader.Font
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), FormatStatStringModule (upval), FFlagFontFacePlayerList (upval), NormalizeFontFaceResult (ref), StatTextSize (ref), Color (copy), Transparency (copy), StrokeColor (copy), StrokeTransparency (copy)
+		-- upvalues: p1 (copy), FormatStatStringModule (upval), FFlagFontFacePlayerList (upval), NormalizeFontFaceResult (ref), StatTextSize (copy), Color (copy), Transparency (copy), StrokeColor (copy), StrokeTransparency (copy)
 		return {
 			BackgroundTransparency = 1,
 			Text = p1.statValue:map(function(p2)

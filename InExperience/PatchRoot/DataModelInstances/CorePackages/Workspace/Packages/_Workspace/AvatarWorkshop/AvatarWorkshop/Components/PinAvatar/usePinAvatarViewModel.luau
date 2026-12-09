@@ -13,6 +13,7 @@ local UseShowToastModule = require(AvatarWorkshop.Hooks.useShowToast)
 local UseStartSaveAvatarFlowModule = require(AvatarWorkshop.Hooks.useStartSaveAvatarFlow)
 local UseWornOutfitModule = require(AvatarWorkshop.Hooks.useWornOutfit)
 local PinnedOutfitGetPinnedOutfitStoreModule = require(Parent.DataHydration.PinnedOutfitGetPinnedOutfitStore)
+local GetWornOutfitStoreModule = require(AvatarWorkshop.Stores.Getters.getWornOutfitStore)
 local EscapeRichTextModule = require(AvatarWorkshop.Utils.escapeRichText)
 local GetUniverseIdModule = require(AvatarWorkshop.Utils.getUniverseId)
 local _ = require(script.Parent.PinAvatarView)
@@ -20,6 +21,7 @@ local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseSignalStateFunction = SignalsReactModule.useSignalState
 local DataStatus = DataHydrationModule.DataStatus
 local Signal, Signal2 = SignalsModule.createSignal(0)
+local Count = 0
 local Computed = SignalsModule.createComputed(function()
 	return nil
 end)
@@ -33,12 +35,14 @@ local function useGameName(p1)
 end
 
 return function()
-	-- upvalues: GetUniverseIdModule (copy), UseSignalStateFunction (copy), PinnedOutfitGetPinnedOutfitStoreModule (copy), UsePinnedOutfitIdModule (copy), UseWornOutfitModule (copy), FFlagAXAvatarWorkshopPinningModule (copy), UseStartSaveAvatarFlowModule (copy), useGameName (copy), UseCanUseCustomOutfitNamesModule (copy), UseLocalizationFunction (copy), DataStatus (copy), EscapeRichTextModule (copy), ReactModule (copy), Signal (copy), UseShowToastModule (copy), Signal2 (copy)
+	-- upvalues: GetUniverseIdModule (copy), UseSignalStateFunction (copy), PinnedOutfitGetPinnedOutfitStoreModule (copy), UsePinnedOutfitIdModule (copy), UseWornOutfitModule (copy), FFlagAXAvatarWorkshopPinningModule (copy), GetWornOutfitStoreModule (copy), UseStartSaveAvatarFlowModule (copy), useGameName (copy), UseCanUseCustomOutfitNamesModule (copy), UseLocalizationFunction (copy), DataStatus (copy), EscapeRichTextModule (copy), ReactModule (copy), Signal (copy), UseShowToastModule (copy), Signal2 (copy), Count (ref)
 	local UniverseIdModule = GetUniverseIdModule()
 	local UseSignalStateResult = UseSignalStateFunction(PinnedOutfitGetPinnedOutfitStoreModule)
 	local UsePinnedOutfitIdModuleResult, UsePinnedOutfitIdModuleResult2 = UsePinnedOutfitIdModule(UniverseIdModule)
 	local UseWornOutfitModuleResult = UseWornOutfitModule(if FFlagAXAvatarWorkshopPinningModule then UsePinnedOutfitIdModuleResult else nil)
 	local Text = if UseWornOutfitModuleResult then tostring(UseWornOutfitModuleResult.itemId) else nil
+	local UseSignalStateResult1 = UseSignalStateFunction(GetWornOutfitStoreModule)
+	local UseSignalStateResult2 = UseSignalStateFunction(UseSignalStateResult1.getIsSearchComplete)
 	local UseStartSaveAvatarFlowModuleResult = UseStartSaveAvatarFlowModule()
 	local UseGameNameResult, UseGameNameResult2 = useGameName(UniverseIdModule)
 	local UseCanUseCustomOutfitNamesModuleResult = UseCanUseCustomOutfitNamesModule()
@@ -71,8 +75,8 @@ return function()
 		}
 	})
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
-	local IsUseSignalStateResultAbove = UseSignalStateFunction(Signal) > 0
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
+	local IsUseSignalStateResultAbove = UseSignalStateFunction(Signal) > 0
 	local UseShowToastModuleResult = UseShowToastModule()
 	local UseRefResult = ReactModule.useRef(true)
 	ReactModule.useEffect(function()
@@ -84,6 +88,15 @@ return function()
 			UseRefResult.current = false
 		end
 	end, {})
+	ReactModule.useEffect(function()
+		-- upvalues: UniverseIdModule (copy), Text (copy), UseSignalStateResult1 (copy)
+		return if UniverseIdModule == nil or Text ~= nil then function() end else UseSignalStateResult1.fetchRemainingPages()
+	end, {
+		UniverseIdModule,
+		UseSignalStateResult1,
+		Text == nil,
+		UseSignalStateResult2
+	})
 	local UseResult = ReactModule.useCallback(function(Title)
 		-- upvalues: UseShowToastModuleResult (copy)
 		if Title ~= "" then
@@ -96,8 +109,12 @@ return function()
 		end
 	end, { UseShowToastModuleResult })
 	local UseResult1 = ReactModule.useCallback(function(Callback, p1, p2)
-		-- upvalues: Signal2 (upval), Signal (upval), UseRefResult (copy), UseResult (copy)
+		-- upvalues: Signal2 (upval), Signal (upval), FFlagAXAvatarWorkshopPinningModule (upval), Count (upval), UseRefResult (copy), UseResult (copy)
 		Signal2(Signal() + 1)
+		
+		if FFlagAXAvatarWorkshopPinningModule then
+			Count += 1
+		end
 		Callback():andThen(function()
 			-- upvalues: UseRefResult (upval), UseResult (upval), p1 (copy)
 			if UseRefResult.current then
@@ -114,114 +131,100 @@ return function()
 		end)
 	end, { UseResult })
 	local IsTextMatch: boolean = Text ~= nil and Text == UsePinnedOutfitIdModuleResult
-	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: UniverseIdModule (copy), Text (copy), UseStartSaveAvatarFlowModuleResult (copy), UseRefResult (copy), UseStateResult2_1 (copy), IsTextMatch (copy), UseResult1 (copy), UseSignalStateResult (copy), UseGameNameResult (copy), UseLocalizationResult (copy), UseResult (copy), UseStateResult2 (copy)
-		if not UniverseIdModule then return end
-		if not Text then
-			UseStartSaveAvatarFlowModuleResult({
-				onSaved = function()
-					-- upvalues: UseRefResult (upval), UseStateResult2_1 (upval)
-					if UseRefResult.current then
-						UseStateResult2_1(true)
-					end
-				end
-			})
-			
-			return
-		end
-		if IsTextMatch then
-			UseResult1(function()
-				-- upvalues: UseSignalStateResult (upval), UniverseIdModule (upval), Text (upval)
-				return UseSignalStateResult.unpinOutfit(UniverseIdModule, Text)
-			end, if UseGameNameResult == nil then "" else UseLocalizationResult.unpinnedText, UseLocalizationResult.unpinErrorText)
-			
-			return
-		end
-		if UseGameNameResult == nil then
-			UseResult(UseLocalizationResult.pinErrorText)
-			
-			return
-		else
-			UseStateResult2(true)
-		end
-	end, {
-		UniverseIdModule, Text, UseStartSaveAvatarFlowModuleResult, IsTextMatch,
-		UseGameNameResult, UseSignalStateResult, UseResult1, UseResult,
-		UseLocalizationResult.unpinnedText, UseLocalizationResult.pinErrorText,
-		UseLocalizationResult.unpinErrorText
-	})
-	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2 (copy), UniverseIdModule (copy), Text (copy), UseResult1 (copy), UseSignalStateResult (copy), UseLocalizationResult (copy)
-		UseStateResult2(false)
-		
-		if UniverseIdModule and Text then
-			UseResult1(function()
-				-- upvalues: UseSignalStateResult (upval), UniverseIdModule (upval), Text (upval)
-				return UseSignalStateResult.pinOutfit(UniverseIdModule, Text)
-			end, UseLocalizationResult.pinnedText, UseLocalizationResult.pinErrorText)
-			
-			return
-		end
-	end, {
-		UniverseIdModule, Text, UseSignalStateResult, UseResult1,
-		UseLocalizationResult.pinnedText, UseLocalizationResult.pinErrorText
-	})
-	local UseResult4 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(false)
-	end, {})
-	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult1 (copy), Text (copy), UseGameNameResult (copy), UseGameNameResult2 (copy), IsUsePinnedOutfitIdModuleResultMatch (copy), IsUseSignalStateResultAbove (copy), UseStateResult2_1 (copy), UseResult (copy), UseLocalizationResult (copy), UseStateResult2 (copy)
-		if not UseStateResult1 or Text == nil then return end
-		if UseGameNameResult == nil and UseGameNameResult2 then return end
-		if IsUsePinnedOutfitIdModuleResultMatch or IsUseSignalStateResultAbove then return end
-		UseStateResult2_1(false)
-		
-		if UseGameNameResult == nil then
-			UseResult(UseLocalizationResult.pinErrorText)
-			
-			return
-		else
-			UseStateResult2(true)
-		end
-	end, {
-		UseStateResult1, Text, UseGameNameResult, UseGameNameResult2,
-		IsUsePinnedOutfitIdModuleResultMatch, IsUseSignalStateResultAbove, UseResult,
-		UseLocalizationResult.pinErrorText
-	})
-	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult1 (copy), UseStateResult2_1 (copy), UseResult (copy), UseLocalizationResult (copy)
-		if UseStateResult1 then
-			local DelayedThread = task.delay(10, function()
-				-- upvalues: UseStateResult2_1 (upval), UseResult (upval), UseLocalizationResult (upval)
-				UseStateResult2_1(false)
-				UseResult(UseLocalizationResult.pinErrorText)
-			end)
-			
-			return function()
-				-- upvalues: DelayedThread (copy)
-				task.cancel(DelayedThread)
-			end
-		else
-			return nil
-		end
-	end, {
-		UseStateResult1,
-		UseResult,
-		UseLocalizationResult.pinErrorText
-	})
 	
 	return {
 		isPinVisible = UniverseIdModule ~= nil,
 		isPinned = IsTextMatch,
-		isPinDisabled = IsUseSignalStateResultAbove or (UseStateResult1 or (if Text == nil then Text ~= nil and (UseGameNameResult == nil and UseGameNameResult2) else IsUsePinnedOutfitIdModuleResultMatch or Text ~= nil and (UseGameNameResult == nil and UseGameNameResult2))),
-		onPinActivated = UseResult2,
+		isPinDisabled = IsUseSignalStateResultAbove or ((if Text == nil then Text == nil and not UseSignalStateResult2 else IsUsePinnedOutfitIdModuleResultMatch or Text == nil and not UseSignalStateResult2) or UseGameNameResult == nil and UseGameNameResult2),
+		onPinActivated = ReactModule.useCallback(function()
+			-- upvalues: UniverseIdModule (copy), Text (copy), UseGameNameResult (copy), UseResult (copy), UseLocalizationResult (copy), UseStateResult2_1 (copy), IsTextMatch (copy), UseResult1 (copy), UseSignalStateResult (copy), UseStateResult2 (copy)
+			if not UniverseIdModule then return end
+			if Text then
+				if IsTextMatch then
+					UseResult1(function()
+						-- upvalues: UseSignalStateResult (upval), UniverseIdModule (upval), Text (upval)
+						return UseSignalStateResult.unpinOutfit(UniverseIdModule, Text)
+					end, if UseGameNameResult == nil then "" else UseLocalizationResult.unpinnedText, UseLocalizationResult.unpinErrorText)
+					
+					return
+				end
+				if UseGameNameResult == nil then
+					UseResult(UseLocalizationResult.pinErrorText)
+					
+					return
+				else
+					UseStateResult2(true)
+					
+					return
+				end
+			elseif UseGameNameResult == nil then
+				UseResult(UseLocalizationResult.pinErrorText)
+				
+				return
+			else
+				UseStateResult2_1(true)
+			end
+		end, {
+			UniverseIdModule, Text, IsTextMatch, UseGameNameResult, UseSignalStateResult,
+			UseResult1, UseResult, UseLocalizationResult.unpinnedText,
+			UseLocalizationResult.pinErrorText, UseLocalizationResult.unpinErrorText
+		}),
 		isConfirmOpen = UseStateResult,
 		confirmTitle = UseLocalizationResult.confirmTitle,
 		confirmBody = UseLocalizationResult.confirmBody,
 		confirmText = UseLocalizationResult.confirmText,
 		cancelText = UseLocalizationResult.cancelText,
-		onConfirm = UseResult3,
-		onCancel = UseResult4
+		onConfirm = ReactModule.useCallback(function()
+			-- upvalues: UseStateResult2 (copy), UniverseIdModule (copy), Text (copy), UseResult1 (copy), UseSignalStateResult (copy), UseLocalizationResult (copy)
+			UseStateResult2(false)
+			
+			if UniverseIdModule and Text then
+				UseResult1(function()
+					-- upvalues: UseSignalStateResult (upval), UniverseIdModule (upval), Text (upval)
+					return UseSignalStateResult.pinOutfit(UniverseIdModule, Text)
+				end, UseLocalizationResult.pinnedText, UseLocalizationResult.pinErrorText)
+				
+				return
+			end
+		end, {
+			UniverseIdModule, Text, UseSignalStateResult, UseResult1,
+			UseLocalizationResult.pinnedText, UseLocalizationResult.pinErrorText
+		}),
+		onCancel = ReactModule.useCallback(function()
+			-- upvalues: UseStateResult2 (copy)
+			UseStateResult2(false)
+		end, {}),
+		isAddFirstOpen = UseStateResult1,
+		addFirstGameName = UseGameNameResult1,
+		onAddFirstConfirm = ReactModule.useCallback(function()
+			-- upvalues: UseStateResult2_1 (copy), Count (upval), UseStartSaveAvatarFlowModuleResult (copy), FFlagAXAvatarWorkshopPinningModule (upval), UniverseIdModule (copy), UseRefResult (copy), UseResult (copy), UseLocalizationResult (copy), UseResult1 (copy), UseSignalStateResult (copy)
+			UseStateResult2_1(false)
+			local Count1 = Count
+			UseStartSaveAvatarFlowModuleResult({
+				onSaved = function(p1)
+					-- upvalues: FFlagAXAvatarWorkshopPinningModule (upval), Count (upval), Count1 (copy), UniverseIdModule (upval), UseRefResult (upval), UseResult (upval), UseLocalizationResult (upval), UseResult1 (upval), UseSignalStateResult (upval)
+					if FFlagAXAvatarWorkshopPinningModule and Count ~= Count1 then return end
+					if p1 ~= nil and UniverseIdModule ~= nil then
+						UseResult1(function()
+							-- upvalues: UseSignalStateResult (upval), UniverseIdModule (upval), p1 (copy)
+							return UseSignalStateResult.pinOutfit(UniverseIdModule, (tostring(p1)))
+						end, UseLocalizationResult.pinnedText, UseLocalizationResult.pinErrorText)
+						
+						return
+					end
+					if UseRefResult.current then
+						UseResult(UseLocalizationResult.pinErrorText)
+					end
+				end
+			})
+		end, {
+			UniverseIdModule, UseStartSaveAvatarFlowModuleResult, UseSignalStateResult,
+			UseResult1, UseResult, UseLocalizationResult.pinnedText,
+			UseLocalizationResult.pinErrorText
+		}),
+		onAddFirstCancel = ReactModule.useCallback(function()
+			-- upvalues: UseStateResult2_1 (copy)
+			UseStateResult2_1(false)
+		end, {})
 	}
 end

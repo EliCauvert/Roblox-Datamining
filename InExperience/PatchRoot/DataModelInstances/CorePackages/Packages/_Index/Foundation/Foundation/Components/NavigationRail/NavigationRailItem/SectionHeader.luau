@@ -1,7 +1,7 @@
 ﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local DividerModule = require(Foundation.Components.Divider)
-local SectionHeaderFadeModule = require(script.Parent.SectionHeaderFade)
+local StableFadeHostModule = require(script.Parent.Parent.StableFadeHost)
 local TextModule = require(Foundation.Components.Text)
 local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
@@ -38,13 +38,13 @@ local function SectionTitle(p1)
 end
 
 local function PaddedDivider(p1)
-	-- upvalues: ReactModule (copy), SectionHeaderFadeModule (copy), ViewModule (copy)
+	-- upvalues: ReactModule (copy), StableFadeHostModule (copy), ViewModule (copy)
 	local PaddingTag = p1.paddingTag or "size-full-0 auto-y padding-y-small"
 	local Element = if p1.transparency == nil then ReactModule.createElement(ViewModule, {
 		LayoutOrder = if p1.dividerRevealSize == nil then 1 else nil,
 		tag = PaddingTag,
 		testId = `{p1.testId}--divider-padding`
-	}, { Line = p1.divider }) else ReactModule.createElement(SectionHeaderFadeModule, {
+	}, { Line = p1.divider }) else ReactModule.createElement(StableFadeHostModule, {
 		contentSize = Enum.AutomaticSize.Y,
 		isFading = p1.isFading,
 		LayoutOrder = if p1.dividerRevealSize == nil then 1 else nil,

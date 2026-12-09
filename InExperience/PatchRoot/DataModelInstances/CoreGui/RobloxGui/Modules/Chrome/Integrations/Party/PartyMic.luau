@@ -29,11 +29,10 @@ local NewMappedSignal = MappedSignal.new(NewSignal, function(): boolean
 	-- upvalues: v1 (ref), Enabled (ref)
 	return v1 and Enabled == false
 end)
-local FFlagChangeToggleMicTextModule = require(Chrome.Flags.FFlagChangeToggleMicText)
 
 return if GetFFlagEnableCrossExpVoiceFunction() then ServiceModule:register({
+	label = "CoreScripts.TopBar.Mic",
 	id = ConstantsModule.TOGGLE_MIC_INTEGRATION_ID,
-	label = if FFlagChangeToggleMicTextModule then "CoreScripts.TopBar.Mic" else "CoreScripts.TopBar.ToggleMic",
 	sideSheetPlacement = SideSheetPlacement.Unibar,
 	sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.CloseSheet else nil,
 	isActivated = NewMappedSignal,

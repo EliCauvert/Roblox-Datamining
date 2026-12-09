@@ -26,17 +26,5 @@ return {
 		else
 			return false
 		end
-	end,
-	getIsRobloxLogoHeaderEnabled = function()
-		-- upvalues: LuaAppVerticalEfficiencyExpLayer (copy), ExperimentCacheManager (copy)
-		local LayerVariables = ExperimentCacheManager.default:getLayerVariables(LuaAppVerticalEfficiencyExpLayer, true)
-		
-		if LayerVariables and LayerVariables.IsRobloxLogoHeaderEnabled ~= nil then
-			ExperimentCacheManager.default:sendCustomExposureLog(LuaAppVerticalEfficiencyExpLayer)
-			
-			return LayerVariables.IsRobloxLogoHeaderEnabled
-		else
-			return false
-		end
 	end
 }

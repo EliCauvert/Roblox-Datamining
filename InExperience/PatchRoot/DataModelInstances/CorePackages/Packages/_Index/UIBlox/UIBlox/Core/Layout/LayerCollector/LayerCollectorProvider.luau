@@ -72,6 +72,17 @@ function LayerCollectorProvider.didMount(p1)
 	end
 end
 
+function LayerCollectorProvider.willUnmount(p1)
+	if p1.ancestryConnection then
+		p1.ancestryConnection:Disconnect()
+		p1.ancestryConnection = nil
+	end
+	if p1.absoluteSizeConnection then
+		p1.absoluteSizeConnection:Disconnect()
+		p1.absoluteSizeConnection = nil
+	end
+end
+
 function LayerCollectorProvider.render(p1)
 	-- upvalues: RoactModule (copy), LayerCollectorContextModule (copy)
 	return RoactModule.createElement(LayerCollectorContextModule.Provider, {

@@ -1,12 +1,15 @@
-﻿local Parent = script:FindFirstAncestor("ChatUIPrimitives").Parent
+﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
+local Parent = ChatUIPrimitives.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.Signals)
+local FFlagExpChatMessageListInlineMetricsModule = require(ChatUIPrimitives.Flags.FFlagExpChatMessageListInlineMetrics)
+local FFlagExpChatMessageListTranslationAndRephraseModule = require(ChatUIPrimitives.Flags.FFlagExpChatMessageListTranslationAndRephrase)
 local _ = require(script.Parent.Parent.Types)
 
 return function(p1, Callback)
-	-- upvalues: ReactModule (copy)
+	-- upvalues: ReactModule (copy), FFlagExpChatMessageListTranslationAndRephraseModule (copy), FFlagExpChatMessageListInlineMetricsModule (copy)
 	return function(Frame)
-		-- upvalues: ReactModule (upval), Callback (copy), p1 (copy)
+		-- upvalues: ReactModule (upval), Callback (copy), p1 (copy), FFlagExpChatMessageListTranslationAndRephraseModule (upval), FFlagExpChatMessageListInlineMetricsModule (upval)
 		return ReactModule.createElement(p1, {
 			getContent = ReactModule.useMemo(function()
 				-- upvalues: Callback (upval), Frame (copy)
@@ -18,7 +21,9 @@ return function(p1, Callback)
 					return CallbackResult
 				end
 			end, { Frame.getContent }),
-			LayoutOrder = Frame.LayoutOrder
+			getMessageId = if FFlagExpChatMessageListTranslationAndRephraseModule then Frame.getMessageId else nil,
+			LayoutOrder = Frame.LayoutOrder,
+			getLeadingText = if FFlagExpChatMessageListInlineMetricsModule then Frame.getLeadingText else nil
 		})
 	end
 end

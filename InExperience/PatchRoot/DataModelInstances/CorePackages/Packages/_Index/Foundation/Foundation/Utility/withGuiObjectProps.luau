@@ -6,10 +6,9 @@ local _ = require(Foundation.Components.Types)
 local GetTestIdTagModule = require(Foundation.Utility.getTestIdTag)
 local IndexBindableModule = require(Foundation.Utility.indexBindable)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
-local Success = require(Foundation.Utility.Flags).FoundationGuiObjectInputSinkProperty and pcall(game.GetEngineFeature, game, "GuiObjectInputSink")
 
 return function(Frame: Frame, p1)
-	-- upvalues: IndexBindableModule (copy), Success (copy), ReactIsModule (copy), WithCommonPropsModule (copy), ReactModule (copy), GetTestIdTagModule (copy)
+	-- upvalues: IndexBindableModule (copy), ReactIsModule (copy), WithCommonPropsModule (copy), ReactModule (copy), GetTestIdTagModule (copy)
 	if type(p1) == "table" then
 		p1.AutoLocalize = Frame.AutoLocalize
 		p1.AutomaticSize = Frame.AutomaticSize
@@ -19,10 +18,6 @@ return function(Frame: Frame, p1)
 		p1.BorderColor3 = Frame.BorderColor3
 		p1.BorderMode = Frame.BorderMode
 		p1.ClipsDescendants = Frame.ClipsDescendants
-		
-		if Success then
-			p1.InputSink = Frame.InputSink
-		end
 		p1.Rotation = Frame.Rotation
 		p1.SizeConstraint = Frame.SizeConstraint
 		

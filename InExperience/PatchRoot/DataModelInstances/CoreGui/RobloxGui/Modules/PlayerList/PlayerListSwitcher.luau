@@ -8,10 +8,8 @@ local PlayerListAppModule = require(Parent.Components.Presentation.PlayerListApp
 local PlayerListAppModule1 = require(Parent.Components.PresentationMobile.PlayerListApp)
 local Provider = require(Parent.Components.Connection.LayoutValues).Provider
 local CreateLayoutValuesModule = require(Parent.CreateLayoutValues)
-local TenFootInterfaceModule = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.TenFootInterface)
 local SetPlayerListVisibilityModule = require(Parent.Actions.SetPlayerListVisibility)
 local PlayerListInitialVisibleStateModule = require(Parent.PlayerListInitialVisibleState)
-local FFlagEnableMobilePlayerListOnConsole = PlayerListModule.Flags.FFlagEnableMobilePlayerListOnConsole
 local FFlagPlayerListTwoTabsOnLegacy = PlayerListModule.Flags.FFlagPlayerListTwoTabsOnLegacy
 local FFlagPlayerListKeepModalHiddenOnRemountModule = require(Parent.Flags.FFlagPlayerListKeepModalHiddenOnRemount)
 local PlatformLeaderboardContainer = PlayerListModule.Container.PlatformLeaderboardContainer
@@ -41,10 +39,8 @@ function PlayerListSwitcher.wrapWithUiModeStyleProvider(p1, p2)
 end
 
 function PlayerListSwitcher.render(p1)
-	-- upvalues: RoactModule (copy), Provider (copy), CreateLayoutValuesModule (copy), FFlagEnableMobilePlayerListOnConsole (copy), TenFootInterfaceModule (copy), PlayerListAppModule1 (copy), PlayerListAppModule (copy), FFlagPlayerListTwoTabsOnLegacy (copy), PlatformLeaderboardContainer (copy)
-	local Element = RoactModule.createElement(Provider, {
-		layoutValues = CreateLayoutValuesModule(not FFlagEnableMobilePlayerListOnConsole and TenFootInterfaceModule:IsEnabled())
-	}, p1:wrapWithUiModeStyleProvider({
+	-- upvalues: RoactModule (copy), Provider (copy), CreateLayoutValuesModule (copy), PlayerListAppModule1 (copy), PlayerListAppModule (copy), FFlagPlayerListTwoTabsOnLegacy (copy), PlatformLeaderboardContainer (copy)
+	local Element = RoactModule.createElement(Provider, { layoutValues = CreateLayoutValuesModule(false) }, p1:wrapWithUiModeStyleProvider({
 		PlayerListApp = p1.props.isSmallTouchDevice and RoactModule.createElement(PlayerListAppModule1, {
 			setLayerCollectorEnabled = p1.props.setLayerCollectorEnabled
 		}) or RoactModule.createElement(PlayerListAppModule, {

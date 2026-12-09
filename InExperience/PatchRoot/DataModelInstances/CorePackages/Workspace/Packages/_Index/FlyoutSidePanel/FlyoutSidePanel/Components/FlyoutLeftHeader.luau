@@ -11,20 +11,18 @@ local Placement = AppNavBarModule.Placement
 local FlyoutHamburgerButtonModule = require(script.Parent.FlyoutHamburgerButton)
 local ConstantsModule = require(script.Parent.Parent.Constants)
 local EnableHomeBetaBadge = game:DefineFastFlag("EnableHomeBetaBadge", false)
-local SharedFlagsModule = require(Parent.SharedFlags)
-local FFlagAppIaHomeSubTab = SharedFlagsModule.FFlagAppIaHomeSubTab
-local FFlagEnableCoreContentBadge = SharedFlagsModule.FFlagEnableCoreContentBadge
+local FFlagAppIaHomeSubTab = require(Parent.SharedFlags).FFlagAppIaHomeSubTab
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ConstantsModule (copy), UseNavBarPlacementFunction (copy), Placement (copy), FFlagEnableCoreContentBadge (copy), UseAppPolicyFunction (copy), AppPage (copy), FFlagAppIaHomeSubTab (copy), NavigationRoduxModule (copy), ReactModule (copy), FoundationModule (copy), EnableHomeBetaBadge (copy), FlyoutHamburgerButtonModule (copy)
+	-- upvalues: UseTokensFunction (copy), ConstantsModule (copy), UseNavBarPlacementFunction (copy), Placement (copy), UseAppPolicyFunction (copy), AppPage (copy), FFlagAppIaHomeSubTab (copy), NavigationRoduxModule (copy), ReactModule (copy), FoundationModule (copy), EnableHomeBetaBadge (copy), FlyoutHamburgerButtonModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Size500 = UseTokensResult.Size.Size_500
 	local _Vector2 = Vector2.new(Size500 * ConstantsModule.ROBLOX_LOGO_ASPECT_RATIO, Size500)
 	local IsUseNavBarPlacementResultMatch = UseNavBarPlacementFunction() == Placement.Bottom
-	local UseAppPolicyResult = if FFlagEnableCoreContentBadge then UseAppPolicyFunction(function(p2)
+	local UseAppPolicyResult = UseAppPolicyFunction(function(p2)
 		return p2.getCoreContentBadgeText()
-	end) else nil
-	local IsNotUseAppPolicyResultMatch: boolean = if FFlagEnableCoreContentBadge then UseAppPolicyResult and UseAppPolicyResult ~= "" else false
+	end)
+	local IsNotUseAppPolicyResultMatch: boolean = UseAppPolicyResult and UseAppPolicyResult ~= ""
 	local AlwaysShowLogo = p1.alwaysShowLogo or (p1.routeName == AppPage.Home or FFlagAppIaHomeSubTab and p1.routeName == NavigationRoduxModule.Constants.HomeContainerName)
 	local IsUseNavBarPlacementResultMatch1: boolean = p1.isFlyoutEntrypointEnabled and IsUseNavBarPlacementResultMatch
 	
@@ -49,7 +47,7 @@ return function(p1)
 			tag = "row align-y-center gap-xsmall auto-xy padding-left-xsmall",
 			LayoutOrder = 3
 		}, {
-			CoreContentBadge = if FFlagEnableCoreContentBadge and AlwaysShowLogo and IsNotUseAppPolicyResultMatch then ReactModule.createElement(FoundationModule.View, {
+			CoreContentBadge = if AlwaysShowLogo and IsNotUseAppPolicyResultMatch then ReactModule.createElement(FoundationModule.View, {
 				tag = "auto-xy padding-x-xsmall padding-y-xxsmall radius-small bg-system-contrast",
 				LayoutOrder = 3
 			}, {

@@ -26,7 +26,6 @@
 	FFlagPeoplePageDismissCardMenuOnScrollOutOfView = require(script.UI.FFlagPeoplePageDismissCardMenuOnScrollOutOfView),
 	FFlagVoiceVolumeControlsPerUserPlayerListButton = require(script.UI.FFlagVoiceVolumeControlsPerUserPlayerListButton),
 	FFlagVoiceVolumeControlsPerUserPlayerGridMenu = require(script.UI.FFlagVoiceVolumeControlsPerUserPlayerGridMenu),
-	FFlagEnablePeoplePageButtonOnMount = require(script.UI.FFlagEnablePeoplePageButtonOnMount),
 	FFlagVoiceChatVolumePerUserMuteVolumeSync = require(script.UI.FFlagVoiceChatVolumePerUserMuteVolumeSync),
 	FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted = require(script.UI.FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted)
 }

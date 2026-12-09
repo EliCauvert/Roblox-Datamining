@@ -63,6 +63,7 @@ return function(Callback)
 		showUsername = UseMemoResult.showUsername,
 		showAvatar = UseMemoResult.showAvatar,
 		cornerRadii = UseMemoResult.cornerRadii,
+		getMessageId = UseMessageRowContentsModuleResult.getMessageId,
 		getIdentity = UseMessageRowContentsModuleResult.getIdentity,
 		contents = UseMessageRowContentsModuleResult.contents,
 		deliveryState = UseMemoResult.deliveryState,

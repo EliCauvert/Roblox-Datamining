@@ -570,7 +570,6 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,تحصيل الأكواد
 CommonUI.Features.Label.ReportLogs,سجلات التقرير
 CommonUI.Features.Label.ReportLogsSentenceCase,الإبلاغ عن السجلات
-CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,تم الإرسال
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,الشروط
@@ -578,7 +577,7 @@ CommonUI.Features.Label.TermsOfUse,شروط الاستخدام
 CommonUI.Features.Label.TheHunt,أحداث Roblox
 CommonUI.Features.Label.Trades,مهن
 CommonUI.Features.Label.Unchecked,لم يتم التحقُّق
-CommonUI.Features.Label.X,
+CommonUI.Features.Label.X,Roblox Plus
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,الاتصال بـ
 CommonUI.Features.NavBar.Build,بناء
@@ -645,6 +644,8 @@ CoreScripts.Ads.Label.SkipIn,التخطي خلال {RBX_NUMBER}
 CoreScripts.Ads.Label.SkipToGameIn,الانتقال إلى اللعبة خلال {RBX_NUMBER} ث
 CoreScripts.Ads.Label.SponsoredAds,ممولة
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,التجارب التي تم رعايتها مدفوعة من قبل المصممين. بالنسبة للمستخدمي في الاتحاد الأوروبي، قد يتم عرضهم لك على أساس معلومات عامة مثل نوع جهازك وموقعك الجغرافي. أما خارج الاتحاد الأوروبي، فقد يتم عرض الإعلانات استنادًا إلى معلومات إضافية.
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,عنصر مؤقت لإعلان قبل التشغيل
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,بدّل محاكاة الإعلانات من لوحة Player Emulator
 CoreScripts.Ads.Label.Teleporting,انتقال فوري...
 CoreScripts.Ads.Label.WhyThisAd,لماذا هذا الإعلان؟
 CoreScripts.AssetPreviewView.Action.ResetView,إعادة تعيين العرض
@@ -1365,7 +1366,6 @@ CoreScripts.TopBar.RobloxPermissionErrorHeader,السماح باستخدام ل�
 CoreScripts.TopBar.SelfViewLabel,عرض ذاتي
 CoreScripts.TopBar.ShowChat,عرض الدردشة
 CoreScripts.TopBar.Title.ExperienceControls,ضوابط التجربة
-CoreScripts.TopBar.ToggleMic,كتم/إلغاء كتم صوتي
 CoreScripts.TopBar.Traversal.BackButtonDefault,التجربة السابقة
 CoreScripts.TopBar.Traversal.History,السجل
 CoreScripts.VRFTUX.Action.Next,
@@ -1744,6 +1744,7 @@ Feature.Avatar.Label.HeadSize,حجم الرأس
 Feature.Avatar.Label.Heads,رؤوس
 Feature.Avatar.Label.Idle,سكون
 Feature.Avatar.Label.IdleAnimations,هيئة سكون
+Feature.Avatar.Label.InspiredByRecentPurchases,مستوحاة من مشترياتك الأخيرة
 Feature.Avatar.Label.Jacket,جاكيت
 Feature.Avatar.Label.Jackets,
 Feature.Avatar.Label.Jump,
@@ -2074,11 +2075,14 @@ Feature.AvatarSwitcher.Message.SelectAvatar,حدّد أفاتارًا
 Feature.AvatarSwitcher.Message.SwitchingDeferred,سترى هذه الصورة الرمزية بعد إعادة الظهور التالية، أو عند الانضمام إلى تجربة. يمكنك التبديل إلى صورة رمزية مختلفة في أي وقت.
 Feature.AvatarSwitcher.Message.UnknownSupport,لا يزال بإمكانك تبديل الأفاتار، لكن قد لا يظهر بشكل صحيح في هذه التجربة.
 Feature.AvatarSwitcher.Message.Unsupported,تستخدم هذه التجربة أفاتارًا مخصصًا ولا تدعم أفاتارات منصة Roblox.
+Feature.AvatarWorkshop.Action.AddAvatar,إضافة أفاتار
 Feature.AvatarWorkshop.Action.EditAvatar,تحرير الأفاتار
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,هل تريد إضافة هذا الأفاتار إلى أفاتاراتك؟
+Feature.AvatarWorkshop.Description.AddAvatarFirst,هذا المظهر غير موجود في أفاتاراتك بعد. أضفه كأفاتار جديد. بعد ذلك يمكنك تثبيته في {gameName}.
 Feature.AvatarWorkshop.Description.PinAvatarToGame,ستستخدم هذا الأفاتار في كل مرة تنضم فيها إلى {gameName}، ولن يتغير أفاتار ملفك الشخصي.
 Feature.AvatarWorkshop.Heading.AddAvatar,إضافة الأفاتار؟
+Feature.AvatarWorkshop.Heading.AddAvatarFirst,أضف هذا الأفاتار أولًا
 Feature.AvatarWorkshop.Heading.Customize,
 Feature.AvatarWorkshop.Heading.PinAvatarToGame,تثبيت الأفاتار في {gameName}
 Feature.AvatarWorkshop.Heading.YourAvatars,أفاتاراتك
@@ -3449,6 +3453,7 @@ Feature.Durables.PartiallyExpiredItems.BodyText,انتهت صلاحية بعض �
 Feature.Durables.PartiallyExpiredItems.TitleText,انتهت صلاحية العناصر
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} من الأيام (تبدأ بعد الشراء)
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,للإبلاغ عن محتوى غير قانوني كما حدده قانون الخدمات الرقمية الأوروبي، يرجى زيارة الموقع التالي: https://www.roblox.com/illegal-content-reporting
+Feature.EditUserBio.Label.Title,تحرير السيرة الذاتية
 Feature.EmptyStatePage.Message.NoInternet,لا يوجد اتصال بالإنترنت
 Feature.EnhancedVideo.Label.Ad,إعلان
 Feature.ExperienceDetails.Action.ExitFullScreen,الخروج من وضع ملء الشاشة
@@ -4152,8 +4157,6 @@ Feature.Moments.Label.HowToUseCaptureTitle,كيفية استخدام اللقط�
 Feature.Moments.Label.LinkCopied,تم نسخ الرابط
 Feature.Moments.Label.LinkCopyFailed,تعذّر نسخ الرابط.
 Feature.Moments.Label.ModeratedRodeoBody,أزلنا هذه اللحظة لأنها تنتهك معايير مجتمعنا. ولضمان استمرار ظهور لحظاتك، احرص على معرفة القواعد واتباعها.
-Feature.Moments.Label.MomentDeletedBody,
-Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,حدث خطأ ما.
 Feature.Moments.Label.MomentFailedToPostTitle,تعذَّر نشر اللحظة
 Feature.Moments.Label.MomentNoLongerAvailable,لم تعد هذه اللحظة متاحة.
@@ -4221,23 +4224,6 @@ Feature.Moments.Label.VoiceTimeoutBody,انتهت المدة لإنشاء الت
 Feature.Moments.Label.VoiceTooManyNumbersError,يحتوي النص البرمجي على عدد كبير جدًا من الأرقام
 Feature.Moments.Label.WriteComment,اكتب تعليقًا
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Distance.Close,قريب
-Feature.Moments.Reframe.Distance.Far,بعيد
-Feature.Moments.Reframe.Editor.Reset,
-Feature.Moments.Reframe.Editor.ReverseDirection,عكس الاتجاه
-Feature.Moments.Reframe.Editor.Section.Adjust,ضبط الكاميرا
-Feature.Moments.Reframe.Editor.Section.Camera,اختر كاميرا
-Feature.Moments.Reframe.Editor.Section.Distance,المسافة
-Feature.Moments.Reframe.Editor.Section.Frame,اقتصاص
-Feature.Moments.Reframe.Editor.Title,إعادة التأطير
-Feature.Moments.Reframe.Preset.Above,من الأعلى
-Feature.Moments.Reframe.Preset.Action,لقطة أكشن
-Feature.Moments.Reframe.Preset.Drone,درون
-Feature.Moments.Reframe.Preset.Follow,تتبُّع
-Feature.Moments.Reframe.Preset.Front,من الأمام
-Feature.Moments.Reframe.Preset.Orbit,دوران
-Feature.Moments.Reframe.Preset.YourCamera,كاميرتك
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,التعليقات
 Feature.Moments.Title.CommentsWithCappedCount,{count} فأكثر من التعليقات
 Feature.Moments.Title.CommentsWithCount,{count} من التعليقات
@@ -4430,6 +4416,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,تم تحديث الاسم.
+Feature.Profile.Heading.Bio,السيرة الذاتية
 Feature.Profile.Heading.DisplayName,اسم العرض
 Feature.Profile.Heading.DisplayNameUpdated,تم تحديث اسم العرض
 Feature.Profile.Heading.EditAgedUpDisplayName,تحرير الاسم
@@ -4441,6 +4428,7 @@ Feature.Profile.Heading.ProfileQRCode,مشاركة رمز QR
 Feature.Profile.Heading.Statistics,
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,تم تحديث اسم المستخدم
+Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,نبذة عن {name}
 Feature.Profile.Label.AboutPlaceholder,
 Feature.Profile.Label.AddFriend,

@@ -16,30 +16,25 @@ local OdpAnalyticsModule = require(AmpV2Wizard.OdpAnalytics)
 local OdpAnalyticsConstantsModule = require(AmpV2Wizard.OdpAnalyticsConstants)
 local VpcEntryAnalyticsModule = require(AmpV2Wizard.VpcEntryAnalytics)
 local FFlagLuaAppOdpPrologueAnalytics = require(Parent.SharedFlags).FFlagLuaAppOdpPrologueAnalytics
-local FFlagLuaAppAmpWizardSendAnalyticsSessionId = require(Parent.SharedFlags).FFlagLuaAppAmpWizardSendAnalyticsSessionId
 
 return function(p1)
-	-- upvalues: OdpAnalyticsConstantsModule (copy), FFlagLuaAppOdpPrologueAnalytics (copy), FFlagLuaAppAmpWizardSendAnalyticsSessionId (copy), OdpAnalyticsModule (copy), VpcEntryAnalyticsModule (copy), ReactModule (copy), ButtonVariant (copy), UseTokensFunction (copy), LinkBehavior (copy), PrepareRichTextCopyFunction (copy), Dialog (copy), DialogSize (copy), Orientation (copy), Renderer (copy)
+	-- upvalues: OdpAnalyticsConstantsModule (copy), FFlagLuaAppOdpPrologueAnalytics (copy), OdpAnalyticsModule (copy), VpcEntryAnalyticsModule (copy), ReactModule (copy), ButtonVariant (copy), UseTokensFunction (copy), LinkBehavior (copy), PrepareRichTextCopyFunction (copy), Dialog (copy), DialogSize (copy), Orientation (copy), Renderer (copy)
 	local Props = p1.props
 	local ReportFunction = p1.report
 	local Node = p1.ctx.analytics.node
 	local IsNodeMatch = Node == OdpAnalyticsConstantsModule.NEED_TO_REVERIFY_NODE
 	local IsNodeMatch1: boolean = FFlagLuaAppOdpPrologueAnalytics and Node == OdpAnalyticsConstantsModule.PROLOGUE_NODE
-	local IsNodeMatch2: boolean = FFlagLuaAppAmpWizardSendAnalyticsSessionId and Node == OdpAnalyticsConstantsModule.PROLOGUE_NODE
+	local IsNodeMatch2 = Node == OdpAnalyticsConstantsModule.PROLOGUE_NODE
 	local OdpEventContext = p1.ctx.odpEventContext
 	local AnalyticsSessionId = p1.ctx.analyticsSessionId
 	local LaunchProps = p1.ctx.launchProps
 	local UseOdpAnalyticsResult = OdpAnalyticsModule.useOdpAnalytics(p1.ctx)
-	local UseVpcEntryAnalyticsResult = if FFlagLuaAppAmpWizardSendAnalyticsSessionId then VpcEntryAnalyticsModule.useVpcEntryAnalytics(p1.ctx) else nil
-	local PrologueType = nil
-	
-	if FFlagLuaAppAmpWizardSendAnalyticsSessionId then
-		local Buttons = Props.buttons or {}
-		PrologueType = VpcEntryAnalyticsModule.getPrologueType(#Buttons, if #Buttons > 0 then Buttons[1].outcome else nil)
-	end
+	local UseVpcEntryAnalyticsResult = VpcEntryAnalyticsModule.useVpcEntryAnalytics(p1.ctx)
+	local Buttons = Props.buttons or {}
+	local PrologueType = VpcEntryAnalyticsModule.getPrologueType(#Buttons, if #Buttons > 0 then Buttons[1].outcome else nil)
 	local UseRefResult = ReactModule.useRef(nil)
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult (copy), Node (copy), IsNodeMatch (copy), UseOdpAnalyticsResult (copy), IsNodeMatch1 (copy), OdpEventContext (copy), AnalyticsSessionId (copy), LaunchProps (copy), IsNodeMatch2 (copy), UseVpcEntryAnalyticsResult (copy), PrologueType (ref)
+		-- upvalues: UseRefResult (copy), Node (copy), IsNodeMatch (copy), UseOdpAnalyticsResult (copy), IsNodeMatch1 (copy), OdpEventContext (copy), AnalyticsSessionId (copy), LaunchProps (copy), IsNodeMatch2 (copy), UseVpcEntryAnalyticsResult (copy), PrologueType (copy)
 		if UseRefResult.current == Node then return end
 		UseRefResult.current = Node
 		
@@ -48,7 +43,7 @@ return function(p1)
 		elseif IsNodeMatch1 and OdpEventContext ~= nil then
 			UseOdpAnalyticsResult.prologueShown(OdpEventContext, AnalyticsSessionId, LaunchProps)
 		end
-		if IsNodeMatch2 and UseVpcEntryAnalyticsResult and PrologueType then
+		if IsNodeMatch2 then
 			UseVpcEntryAnalyticsResult.prologueShown(PrologueType)
 		end
 	end, {
@@ -57,7 +52,7 @@ return function(p1)
 		PrologueType
 	})
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: Props (copy), ButtonVariant (upval), IsNodeMatch (copy), UseOdpAnalyticsResult (copy), IsNodeMatch1 (copy), OdpEventContext (copy), AnalyticsSessionId (copy), LaunchProps (copy), IsNodeMatch2 (copy), UseVpcEntryAnalyticsResult (copy), PrologueType (ref), ReportFunction (copy)
+		-- upvalues: Props (copy), ButtonVariant (upval), IsNodeMatch (copy), UseOdpAnalyticsResult (copy), IsNodeMatch1 (copy), OdpEventContext (copy), AnalyticsSessionId (copy), LaunchProps (copy), IsNodeMatch2 (copy), UseVpcEntryAnalyticsResult (copy), PrologueType (copy), ReportFunction (copy)
 		local List = {}
 		local Buttons = Props.buttons or {}
 		for i, button in Buttons do
@@ -71,7 +66,7 @@ return function(p1)
 					elseif IsNodeMatch1 and OdpEventContext ~= nil then
 						UseOdpAnalyticsResult.prologueButtonClick(OdpEventContext, AnalyticsSessionId, LaunchProps, button.outcome)
 					end
-					if IsNodeMatch2 and UseVpcEntryAnalyticsResult and PrologueType then
+					if IsNodeMatch2 then
 						UseVpcEntryAnalyticsResult.prologueButtonClick(button.outcome, PrologueType)
 					end
 					ReportFunction(button.outcome)
@@ -85,13 +80,13 @@ return function(p1)
 		UseVpcEntryAnalyticsResult, PrologueType
 	})
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: IsNodeMatch (copy), UseOdpAnalyticsResult (copy), IsNodeMatch1 (copy), OdpEventContext (copy), AnalyticsSessionId (copy), LaunchProps (copy), IsNodeMatch2 (copy), UseVpcEntryAnalyticsResult (copy), PrologueType (ref), ReportFunction (copy)
+		-- upvalues: IsNodeMatch (copy), UseOdpAnalyticsResult (copy), IsNodeMatch1 (copy), OdpEventContext (copy), AnalyticsSessionId (copy), LaunchProps (copy), IsNodeMatch2 (copy), UseVpcEntryAnalyticsResult (copy), PrologueType (copy), ReportFunction (copy)
 		if IsNodeMatch then
 			UseOdpAnalyticsResult.reverifyClose()
 		elseif IsNodeMatch1 and OdpEventContext ~= nil then
 			UseOdpAnalyticsResult.prologueButtonClick(OdpEventContext, AnalyticsSessionId, LaunchProps, "Cancel")
 		end
-		if IsNodeMatch2 and UseVpcEntryAnalyticsResult and PrologueType then
+		if IsNodeMatch2 then
 			UseVpcEntryAnalyticsResult.prologueButtonClick("Cancel", PrologueType)
 		end
 		ReportFunction("Cancel")

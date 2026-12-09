@@ -1,1 +1,1 @@
-﻿return require(script.Parent.Parent.Parent.Parent._Index.Moments.Moments.Flags.FFlagMomentsCreatorAnalytics)
+﻿return require(script.Parent.Parent.Parent.Parent._Workspace.Moments.Moments.Flags.FFlagMomentsCreatorAnalytics)

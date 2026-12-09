@@ -8,11 +8,12 @@ local UseTranslationToggleAvailableModule = require(script.Parent.useTranslation
 local UseInExperienceLocalizationFunction = require(Parent.ChatUIPrimitives).Hooks.useInExperienceLocalization
 local FFlagTCWTranslationSupport = ChatUIPrimitivesModule.Flags.FFlagTCWTranslationSupport
 local FFlagExpChatMessageListFinishIntervals = ChatUIPrimitivesModule.Flags.FFlagExpChatMessageListFinishIntervals
+local FFlagExpChatMessageListInlineMetrics = ChatUIPrimitivesModule.Flags.FFlagExpChatMessageListInlineMetrics
 local MessageLayoutContainer = ChatUIPrimitivesModule.MessageLayoutContainer
 local MessageListContainerModule = if require(script.Parent.Flags.FFlagExpChatTCWMessageList) and FFlagExpChatMessageListFinishIntervals then require(script.Parent.MessageListContainer) else nil
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FoundationModule (copy), UseInExperienceLocalizationFunction (copy), FFlagTCWTranslationSupport (copy), UseTranslationToggleAvailableModule (copy), ReactModule (copy), TextChannelWindowAnalyticsModule (copy), MessageListContainerModule (copy), MessageLayoutContainer (copy)
+	-- upvalues: FoundationModule (copy), UseInExperienceLocalizationFunction (copy), FFlagTCWTranslationSupport (copy), UseTranslationToggleAvailableModule (copy), ReactModule (copy), TextChannelWindowAnalyticsModule (copy), MessageListContainerModule (copy), FFlagExpChatMessageListInlineMetrics (copy), MessageLayoutContainer (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseInExperienceLocalizationResult = UseInExperienceLocalizationFunction()
 	local UseTranslationToggleAvailableModuleResult = if FFlagTCWTranslationSupport then UseTranslationToggleAvailableModule() else nil
@@ -43,7 +44,8 @@ return ReactModule.memo(function(p1)
 	}) elseif p1.channelState == "member" then if MessageListContainerModule then ReactModule.createElement(MessageListContainerModule, {
 		messagesSignal = p1.messagesSignal,
 		onScroll = UseMemoResult,
-		contentPadding = UseMemoResult1
+		contentPadding = UseMemoResult1,
+		showAvatars = if FFlagExpChatMessageListInlineMetrics then p1.showAvatars else nil
 	}) else ReactModule.createElement(MessageLayoutContainer, {
 		layoutStyle = "textLine",
 		messagesSignal = p1.messagesSignal,

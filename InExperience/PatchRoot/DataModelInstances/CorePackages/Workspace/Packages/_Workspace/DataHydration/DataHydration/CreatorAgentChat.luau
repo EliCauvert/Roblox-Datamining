@@ -7,6 +7,7 @@ local FFlagBuildExperienceManageMonetizationTool = SharedFlagsModule.FFlagBuildE
 return {
 	FFlagBuildAgentAdCampaignCard = require(script.FFlagBuildAgentAdCampaignCard),
 	FFlagBuildExperienceThoughtStatus = require(script.FFlagBuildExperienceThoughtStatus),
+	FFlagBuildExperienceGameListLiveHeader = require(script.FFlagBuildExperienceGameListLiveHeader),
 	getCreatorAgentChatStore = require(script.getCreatorAgentChatStore),
 	getUnreadStore = require(script.getUnreadStore),
 	unreadGameDots = require(script.unreadGameDots),

@@ -4,6 +4,8 @@ local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local AddNewCardModule = require(AvatarWorkshop.Components.AddNewCard.AddNewCard)
+local CornerModule = require(AvatarWorkshop.Enums.Corner)
+local FFlagAXAvatarWorkshopPinningModule = require(AvatarWorkshop.Flags.FFlagAXAvatarWorkshopPinning)
 local ItemCardModule = require(AvatarWorkshop.Components.ItemCard.ItemCard)
 local ItemSlotsLayoutContextModule = require(AvatarWorkshop.Components.Layouts.ItemSlotsLayoutContext)
 local _ = require(AvatarWorkshop.Constants.TileShape)
@@ -12,15 +14,24 @@ local InventoryGridConstantsModule = require(script.Parent.InventoryGridConstant
 local _ = require(script.Parent.InventoryGridTypes)
 local InputSize = FoundationModule.Enums.InputSize
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local list = {
+	{
+		testId = "--avatar-workshop-itemcard-pinned-badge",
+		corner = CornerModule.TopRight,
+		name = FoundationModule.Enums.IconName.Pin,
+		variant = FoundationModule.Enums.IconVariant.Filled
+	}
+}
 
 local function renderItem(p1, TileShape)
-	-- upvalues: InventoryGridConstantsModule (copy), ReactModule (copy), AddNewCardModule (copy), ItemCardModule (copy)
+	-- upvalues: InventoryGridConstantsModule (copy), ReactModule (copy), AddNewCardModule (copy), ItemCardModule (copy), FFlagAXAvatarWorkshopPinningModule (copy), list (copy)
 	return if p1.id == InventoryGridConstantsModule.ADD_NEW_ITEM_ID then ReactModule.createElement(AddNewCardModule, { onActivated = p1.onActivated, tileShape = TileShape }) else ReactModule.createElement(ItemCardModule, {
 		showDetails = false,
 		image = p1.image,
 		title = p1.title,
 		tileShape = TileShape,
 		isSelected = p1.isSelected,
+		cornerIcons = if FFlagAXAvatarWorkshopPinningModule and p1.isPinned then list else nil,
 		onActivated = p1.onActivated
 	})
 end

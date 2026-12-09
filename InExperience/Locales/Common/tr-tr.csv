@@ -587,7 +587,6 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Kodları kullan
 CommonUI.Features.Label.ReportLogs,Kayıtları Bildir
 CommonUI.Features.Label.ReportLogsSentenceCase,Kayıtları bildir
-CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,Gönderildi
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,Koşullar
@@ -595,7 +594,7 @@ CommonUI.Features.Label.TermsOfUse,Kullanım Koşulları
 CommonUI.Features.Label.TheHunt,Roblox Etkinlikleri
 CommonUI.Features.Label.Trades,Takaslar
 CommonUI.Features.Label.Unchecked,Kontrol edilmedi
-CommonUI.Features.Label.X,
+CommonUI.Features.Label.X,Roblox Plus
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Şuna bağlan:
 CommonUI.Features.NavBar.Build,
@@ -662,6 +661,8 @@ CoreScripts.Ads.Label.SkipIn,{RBX_NUMBER} sn. sonra atla
 CoreScripts.Ads.Label.SkipToGameIn,{RBX_NUMBER} saniye içinde oyuna geç
 CoreScripts.Ads.Label.SponsoredAds,Sponsorlu
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"Sponsorlu Deneyimlerin ücreti, Yaratıcılar tarafından ödenir. Reklamlar, AB bölgelerindeki kullanıcılar için cihazının türü, konumu ve demografik hakkındaki genel bilgilere dayalı olarak sana gösterilebilir. Reklamlar, AB dışındaki bölgeler için ilave başka bilgilere dayalı olarak gösterilebilir."
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,Ön gösterim reklamı yer tutucusu
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,Oynatıcı Öykünücüsü'nde reklam simülasyonunu aç/kapat
 CoreScripts.Ads.Label.Teleporting,Işınlanıyor...
 CoreScripts.Ads.Label.WhyThisAd,Neden Bu Reklam?
 CoreScripts.AssetPreviewView.Action.ResetView,Görünümü sıfırla
@@ -1384,7 +1385,6 @@ CoreScripts.TopBar.RobloxPermissionErrorHeader,Kamera Erişimine İzin Ver
 CoreScripts.TopBar.SelfViewLabel,Kendi Görüntün
 CoreScripts.TopBar.ShowChat,Sohbeti göster
 CoreScripts.TopBar.Title.ExperienceControls,Deneyim Kontrolleri
-CoreScripts.TopBar.ToggleMic,Kendini Sessize Al/Sesini Aç
 CoreScripts.TopBar.Traversal.BackButtonDefault,Önceki deneyim
 CoreScripts.TopBar.Traversal.History,Geçmiş
 CoreScripts.VRFTUX.Action.Next,
@@ -2095,11 +2095,14 @@ Feature.AvatarSwitcher.Message.SelectAvatar,Bir avatar seç
 Feature.AvatarSwitcher.Message.SwitchingDeferred,Bu avatarı bir dahaki sıfırlamadan sonra veya bir deneyime katıldığında göreceksin. İstediğin zaman başka bir avatara geçebilirsin.
 Feature.AvatarSwitcher.Message.UnknownSupport,Avatarını yine de değiştirebilirsin ancak bu deneyimde doğru şekilde görünmeyebilir.
 Feature.AvatarSwitcher.Message.Unsupported,Bu deneyim özel bir avatar kullanıyor ve Roblox avatarlarını desteklemiyor.
+Feature.AvatarWorkshop.Action.AddAvatar,Avatar ekle
 Feature.AvatarWorkshop.Action.EditAvatar,Avatarı düzenle
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,Bu avatarı avatarlarına eklemek istiyor musun?
+Feature.AvatarWorkshop.Description.AddAvatarFirst,Bu görünüm henüz avatarlarında yok. Bunu yeni bir avatar olarak ekle. Sonrasında bunu {gameName} oyununa sabitleyebilirsin.
 Feature.AvatarWorkshop.Description.PinAvatarToGame,Her {gameName} isimli oyuna katıldığında bu avatarı kullanacaksın. Profil avatarın değişmeyecek.
 Feature.AvatarWorkshop.Heading.AddAvatar,Avatar eklensin mi?
+Feature.AvatarWorkshop.Heading.AddAvatarFirst,Önce bu avatarı ekle
 Feature.AvatarWorkshop.Heading.Customize,Özelleştir
 Feature.AvatarWorkshop.Heading.PinAvatarToGame,Avatarı şuraya sabitle: {gameName}
 Feature.AvatarWorkshop.Heading.YourAvatars,Avatarların
@@ -3470,6 +3473,7 @@ Feature.Durables.PartiallyExpiredItems.BodyText,Bu kayıtlı avatardaki bazı ö
 Feature.Durables.PartiallyExpiredItems.TitleText,Öğelerin süresi doldu
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} gün (satın alımdan sonra başlar)
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,
+Feature.EditUserBio.Label.Title,Biyografiyi Düzenle
 Feature.EmptyStatePage.Message.NoInternet,İnternet bağlantısı yok
 Feature.EnhancedVideo.Label.Ad,Reklam
 Feature.ExperienceDetails.Action.ExitFullScreen,Tam Ekrandan Çık
@@ -4173,8 +4177,6 @@ Feature.Moments.Label.HowToUseCaptureTitle,Yakalama nasıl kullanılır?
 Feature.Moments.Label.LinkCopied,Bağlantı kopyalandı
 Feature.Moments.Label.LinkCopyFailed,Bağlantı kopyalanamadı.
 Feature.Moments.Label.ModeratedRodeoBody,Topluluk Standartlarımıza aykırı olduğu için bu Anı kaldırdık. Anlarının görünür kalması için kuralları öğrenip uygulamaya özen göstermelisin.
-Feature.Moments.Label.MomentDeletedBody,
-Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,Bir şeyler ters gitti.
 Feature.Moments.Label.MomentFailedToPostTitle,An paylaşılamadı
 Feature.Moments.Label.MomentNoLongerAvailable,Bu An artık mevcut değil.
@@ -4242,23 +4244,6 @@ Feature.Moments.Label.VoiceTimeoutBody,Seslendirme oluşturma işlemi zaman aş�
 Feature.Moments.Label.VoiceTooManyNumbersError,Komut dosyası çok fazla sayıda rakam içeriyor
 Feature.Moments.Label.WriteComment,Yorum yaz
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Distance.Close,
-Feature.Moments.Reframe.Distance.Far,Uzak
-Feature.Moments.Reframe.Editor.Reset,
-Feature.Moments.Reframe.Editor.ReverseDirection,Yönü tersine çevir
-Feature.Moments.Reframe.Editor.Section.Adjust,Kamera ayarlaması
-Feature.Moments.Reframe.Editor.Section.Camera,Bir kamera seç
-Feature.Moments.Reframe.Editor.Section.Distance,Mesafe
-Feature.Moments.Reframe.Editor.Section.Frame,Kırp
-Feature.Moments.Reframe.Editor.Title,Yeniden çerçevele
-Feature.Moments.Reframe.Preset.Above,Üstten
-Feature.Moments.Reframe.Preset.Action,Aksiyon çekimi
-Feature.Moments.Reframe.Preset.Drone,Drone
-Feature.Moments.Reframe.Preset.Follow,
-Feature.Moments.Reframe.Preset.Front,Önden
-Feature.Moments.Reframe.Preset.Orbit,Yörünge
-Feature.Moments.Reframe.Preset.YourCamera,Kameran
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Yorumlar
 Feature.Moments.Title.CommentsWithCappedCount,En az {count} yorum
 Feature.Moments.Title.CommentsWithCount,{count} yorum
@@ -4451,6 +4436,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Ad Güncellendi.
+Feature.Profile.Heading.Bio,Biyografi
 Feature.Profile.Heading.DisplayName,Görünen Ad
 Feature.Profile.Heading.DisplayNameUpdated,Görünen Ad Güncellendi
 Feature.Profile.Heading.EditAgedUpDisplayName,Adı Düzenle
@@ -4462,6 +4448,7 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,Kullanıcı Adı Güncellendi
+Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,{name} hakkında
 Feature.Profile.Label.AboutPlaceholder,Bir şeyler söyle...
 Feature.Profile.Label.AddFriend,

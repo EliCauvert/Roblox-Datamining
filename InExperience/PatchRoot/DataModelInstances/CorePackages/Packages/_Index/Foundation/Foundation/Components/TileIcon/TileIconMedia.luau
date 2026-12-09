@@ -3,6 +3,7 @@ local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.BuilderIcons)
 local _ = require(Foundation.Enums.ControlState)
+local FlagsModule = require(Foundation.Utility.Flags)
 local IconModule = require(Foundation.Components.Icon)
 local TileIconIndicatorModule = require(script.Parent.TileIconIndicator)
 local ViewModule = require(Foundation.Components.View)
@@ -11,14 +12,20 @@ local GetStateLayerStyleModule = require(Foundation.Components.Interactable.getS
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensModule (copy), ReactModule (copy), ViewModule (copy), BlendColorsModule (copy), GetStateLayerStyleModule (copy), IconModule (copy), TileIconIndicatorModule (copy)
+	-- upvalues: UseTokensModule (copy), FlagsModule (copy), ReactModule (copy), ViewModule (copy), BlendColorsModule (copy), GetStateLayerStyleModule (copy), IconModule (copy), TileIconIndicatorModule (copy)
 	local UseTokensModuleResult = UseTokensModule()
 	local Size600 = UseTokensModuleResult.Size.Size_600
 	local Size1000 = UseTokensModuleResult.Size.Size_1000
-	local Size1200 = UseTokensModuleResult.Size.Size_1200
+	local Size1600 = if FlagsModule.FoundationTileIconMatchHandoff then UseTokensModuleResult.Size.Size_1600 else UseTokensModuleResult.Size.Size_1200
+	local Size800 = UseTokensModuleResult.Size.Size_800
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
+	local Enabled = nil
+	local Callback = nil
 	
+	if FlagsModule.FoundationTileIconMatchHandoff then
+		Enabled, Callback = ReactModule.useState(false)
+	end
 	return ReactModule.createElement(ViewModule, {
 		tag = "size-full-full radius-circle",
 		backgroundStyle = if p1.controlState then p1.controlState:map(function(p2)
@@ -26,18 +33,24 @@ return ReactModule.memo(function(p1)
 			return BlendColorsModule(UseTokensModuleResult.Color.Shift.Shift_200, GetStateLayerStyleModule(UseTokensModuleResult, nil, p2))
 		end) else UseTokensModuleResult.Color.Shift.Shift_200,
 		onAbsoluteSizeChanged = ReactModule.useCallback(function(Frame: Frame)
-			-- upvalues: UseBindingResult2 (copy), UseStateResult2 (copy), Size1200 (copy)
+			-- upvalues: UseBindingResult2 (copy), UseStateResult2 (copy), Size1600 (copy), FlagsModule (upval), Callback (ref), Size800 (copy)
 			UseBindingResult2(Frame.AbsoluteSize.X)
-			UseStateResult2(Frame.AbsoluteSize.X <= Size1200)
-		end, { Size1200 }),
+			UseStateResult2(Frame.AbsoluteSize.X <= Size1600)
+			
+			if FlagsModule.FoundationTileIconMatchHandoff then
+				Callback(Frame.AbsoluteSize.X <= Size800)
+			end
+		end, { Size1600, Size800 }),
 		testId = `{p1.testId}--circle`
 	}, {
 		Icon = ReactModule.createElement(IconModule, {
 			name = p1.icon,
 			variant = p1.iconVariant,
 			size = UseBindingResult:map(function(p2: number): number
-				-- upvalues: Size600 (copy), Size1000 (copy)
-				return (math.clamp(math.round(p2 * 0.4), Size600, Size1000))
+				-- upvalues: FlagsModule (upval), Size600 (copy), Size1000 (copy)
+				local Rounded = math.round(p2 * 0.4)
+				
+				return if FlagsModule.FoundationTileIconMatchHandoff then Rounded else math.clamp(Rounded, Size600, Size1000)
 			end),
 			style = UseTokensModuleResult.Color.Content.Emphasis,
 			AnchorPoint = Vector2.new(0.5, 0.5),
@@ -47,6 +60,7 @@ return ReactModule.memo(function(p1)
 		Indicator = if p1.indicator then ReactModule.createElement(TileIconIndicatorModule, {
 			indicator = p1.indicator,
 			isCompact = UseStateResult,
+			isDotOnly = Enabled == true,
 			testId = p1.testId
 		}) else nil
 	})

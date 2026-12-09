@@ -7,11 +7,12 @@ local FFlagBuildExperienceUnreadService = require(Parent.SharedFlags).FFlagBuild
 local SignalsUtilsModule = require(Parent.SignalsUtils)
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local DataHydrationTypesModule = require(DataHydration.DataHydrationTypes)
+local DataHydrationUtilsModule = require(DataHydration.DataHydrationUtils)
 local GetUnreadStoreModule = require(DataHydration.CreatorAgentChat.getUnreadStore)
 local RequestBuildContentRatingModule = require(DataHydration.CreatorAgentChat.BuildContentRating.requestBuildContentRating)
 
 return function(p1)
-	-- upvalues: CreateDataCacheModule (copy), SignalsUtilsModule (copy), SignalsModule (copy), RequestBuildContentRatingModule (copy), LocalizationService (copy), FFlagBuildExperienceUnreadService (copy), GetUnreadStoreModule (copy), DataHydrationTypesModule (copy)
+	-- upvalues: CreateDataCacheModule (copy), SignalsUtilsModule (copy), DataHydrationUtilsModule (copy), SignalsModule (copy), RequestBuildContentRatingModule (copy), LocalizationService (copy), FFlagBuildExperienceUnreadService (copy), GetUnreadStoreModule (copy), DataHydrationTypesModule (copy)
 	local Network = if p1 == nil then nil else p1.network
 	local UnreadStore = if p1 == nil then nil else p1.unreadStore
 	local DataCacheModule = CreateDataCacheModule()
@@ -19,6 +20,11 @@ return function(p1)
 	local SessionScopedSignal1, SessionScopedSignal2_1 = SignalsUtilsModule.createSessionScopedSignal(nil)
 	local SessionScopedSignal3, SessionScopedSignal2_2 = SignalsUtilsModule.createSessionScopedSignal({})
 	local t = {}
+	local Count = 0;
+	(p1 and p1.observeLocalPlayerUserId or DataHydrationUtilsModule.observeLocalPlayerUserId)(function()
+		-- upvalues: Count (ref)
+		Count += 1
+	end)
 	local t1 = {}
 	
 	local function isRatingListedAsUnread(p2, UniverseId): boolean
@@ -43,10 +49,10 @@ return function(p1)
 		local Callback1 = nil
 		local _ = nil
 		
-		local function v38()
-			-- upvalues: Flag (ref), t1 (upval), v38 (ref), Callback1 (ref), RequestApplyResult (copy)
+		local function v40()
+			-- upvalues: Flag (ref), t1 (upval), v40 (ref), Callback1 (ref), RequestApplyResult (copy)
 			Flag = true
-			t1[v38] = nil
+			t1[v40] = nil
 			
 			if Callback1 ~= nil then
 				Callback1()
@@ -55,9 +61,9 @@ return function(p1)
 		end
 		
 		local function _(p3)
-			-- upvalues: Flag (ref), v38 (ref), Callback (copy)
+			-- upvalues: Flag (ref), v40 (ref), Callback (copy)
 			if not Flag and p3.status ~= "pending" then
-				v38()
+				v40()
 				Callback(p3)
 				
 				return
@@ -67,25 +73,25 @@ return function(p1)
 		local StateResult = RequestApplyResult.state(false)
 		
 		if StateResult.status == "pending" then
-			t1[v38] = true
+			t1[v40] = true
 			Callback1 = SignalsModule.createEffect(function(p3)
-				-- upvalues: RequestApplyResult (copy), Flag (ref), v38 (ref), Callback (copy)
+				-- upvalues: RequestApplyResult (copy), Flag (ref), v40 (ref), Callback (copy)
 				local StateResult = RequestApplyResult.state(p3)
 				
 				if not Flag then
 					if StateResult.status == "pending" then return end
-					v38()
+					v40()
 					Callback(StateResult)
 				end
 			end)
 			
-			return v38
+			return v40
 		end
 		if not Flag and StateResult.status ~= "pending" then
-			v38()
+			v40()
 			Callback(StateResult)
 		end
-		return v38
+		return v40
 	end
 	
 	local function getTrack(UniverseId)
@@ -133,10 +139,11 @@ return function(p1)
 	end
 	
 	local function requestRating(UniverseId, IsWatchersAbove, Callback)
-		-- upvalues: getTrack (copy), RequestBuildContentRatingModule (upval), LocalizationService (upval), Network (copy), FFlagBuildExperienceUnreadService (upval), observe (copy), UnreadStore (copy), GetUnreadStoreModule (upval), isRatingListedAsUnread (copy), requestRating (copy), DataCacheModule (copy)
+		-- upvalues: getTrack (copy), Count (ref), RequestBuildContentRatingModule (upval), LocalizationService (upval), Network (copy), FFlagBuildExperienceUnreadService (upval), observe (copy), UnreadStore (copy), GetUnreadStoreModule (upval), isRatingListedAsUnread (copy), requestRating (copy), DataCacheModule (copy)
 		local Track = getTrack(UniverseId)
 		Track.issuedSeq += 1
 		local IssuedSeq = Track.issuedSeq
+		local Count1 = Count
 		local Text = tostring(UniverseId)
 		local IsWatchersAbove1 = FFlagBuildExperienceUnreadService and IsWatchersAbove
 		local Flag = false
@@ -146,7 +153,7 @@ return function(p1)
 			markViewed = IsWatchersAbove,
 			network = Network
 		}), function(p3)
-			-- upvalues: IsWatchersAbove1 (copy), UnreadStore (upval), GetUnreadStoreModule (upval), Track (copy), isRatingListedAsUnread (upval), UniverseId (copy), Flag (ref), getTrack (upval), requestRating (upval), IssuedSeq (copy), DataCacheModule (upval), Text (copy), Callback (copy)
+			-- upvalues: IsWatchersAbove1 (copy), UnreadStore (upval), GetUnreadStoreModule (upval), Track (copy), isRatingListedAsUnread (upval), UniverseId (copy), Flag (ref), getTrack (upval), requestRating (upval), Count1 (copy), Count (upval), IssuedSeq (copy), DataCacheModule (upval), Text (copy), Callback (copy)
 			local IsRating: boolean = p3.status == "succeeded" and (p3.result ~= nil and p3.result.state == "rating")
 			
 			if IsWatchersAbove1 and not IsRating then
@@ -162,7 +169,7 @@ return function(p1)
 				end
 			end
 			if not Flag then
-				if Track.appliedSeq <= IssuedSeq then
+				if Count1 == Count and Track.appliedSeq <= IssuedSeq then
 					if p3.status == "succeeded" and p3.result ~= nil then
 						Track.appliedSeq = IssuedSeq
 						
@@ -445,7 +452,7 @@ return function(p1)
 			end
 		end,
 		accept = function(UniverseId, Callback)
-			-- upvalues: DataCacheModule (copy), SessionScopedSignal (copy), SessionScopedSignal2 (copy), getTrack (copy), SessionScopedSignal2_1 (copy), startPolling (copy), RequestBuildContentRatingModule (upval), Network (copy), observe (copy), requestRating (copy), DataHydrationTypesModule (upval), SessionScopedSignal3 (copy), SessionScopedSignal2_2 (copy)
+			-- upvalues: DataCacheModule (copy), SessionScopedSignal (copy), SessionScopedSignal2 (copy), getTrack (copy), SessionScopedSignal2_1 (copy), startPolling (copy), Count (ref), RequestBuildContentRatingModule (upval), Network (copy), observe (copy), requestRating (copy), DataHydrationTypesModule (upval), SessionScopedSignal3 (copy), SessionScopedSignal2_2 (copy)
 			local DataResult = DataCacheModule.getItem((tostring(UniverseId))).data(false)
 			
 			if not SessionScopedSignal(false)[UniverseId] and DataResult ~= nil and DataResult.state == "ready" then
@@ -471,12 +478,14 @@ return function(p1)
 					end
 				end
 				
+				local Count1 = Count
 				observe(RequestBuildContentRatingModule.requestApply({
 					universeId = UniverseId,
 					runId = DataResult.runId,
 					network = Network
 				}), function(p5)
-					-- upvalues: DataResult (copy), getTrack (upval), UniverseId (copy), DataCacheModule (upval), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (copy), startPolling (upval), requestRating (upval), DataHydrationTypesModule (upval), SessionScopedSignal2_1 (upval), SessionScopedSignal3 (upval), SessionScopedSignal2_2 (upval)
+					-- upvalues: Count1 (copy), Count (upval), DataResult (copy), getTrack (upval), UniverseId (copy), DataCacheModule (upval), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (copy), startPolling (upval), requestRating (upval), DataHydrationTypesModule (upval), SessionScopedSignal2_1 (upval), SessionScopedSignal3 (upval), SessionScopedSignal2_2 (upval)
+					if Count1 ~= Count then return end
 					if p5.status == "succeeded" then
 						local config = {
 							state = "applying",
@@ -505,9 +514,10 @@ return function(p1)
 						
 						if StatusCode == 504 or StatusCode == nil then
 							local function reconcile(p6)
-								-- upvalues: requestRating (upval), UniverseId (upval), getTrack (upval), DataCacheModule (upval), DataHydrationTypesModule (upval), StatusCode (copy), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), startPolling (upval), reconcile (copy), SessionScopedSignal2_1 (upval)
+								-- upvalues: requestRating (upval), UniverseId (upval), getTrack (upval), Count1 (upval), Count (upval), DataCacheModule (upval), DataHydrationTypesModule (upval), StatusCode (copy), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), startPolling (upval), reconcile (copy), SessionScopedSignal2_1 (upval)
 								requestRating(UniverseId, getTrack(UniverseId).watchers > 0, function(p7)
-									-- upvalues: DataCacheModule (upval), UniverseId (upval), DataHydrationTypesModule (upval), StatusCode (upval), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), startPolling (upval), p6 (copy), reconcile (upval), getTrack (upval), SessionScopedSignal2_1 (upval)
+									-- upvalues: Count1 (upval), Count (upval), DataCacheModule (upval), UniverseId (upval), DataHydrationTypesModule (upval), StatusCode (upval), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), startPolling (upval), p6 (copy), reconcile (upval), getTrack (upval), SessionScopedSignal2_1 (upval)
+									if Count1 ~= Count then return end
 									local IsStatusResultMatch = DataCacheModule.getItem((tostring(UniverseId))).status(false) == DataHydrationTypesModule.DataStatus.Ready
 									
 									if IsStatusResultMatch and p7 ~= nil and (p7.state == "applying" or p7.state == "applied") then
@@ -526,8 +536,12 @@ return function(p1)
 									else
 										if not IsStatusResultMatch and p6 < 3 then
 											task.delay(5, function()
-												-- upvalues: reconcile (upval), p6 (upval)
-												reconcile(p6 + 1)
+												-- upvalues: Count1 (upval), Count (upval), reconcile (upval), p6 (upval)
+												if Count1 == Count then
+													reconcile(p6 + 1)
+													
+													return
+												end
 											end)
 											
 											return
@@ -552,7 +566,8 @@ return function(p1)
 							getTrack(UniverseId).isApplyPending = true
 							local v1 = 1
 							requestRating(UniverseId, getTrack(UniverseId).watchers > 0, function(p6)
-								-- upvalues: DataCacheModule (upval), UniverseId (upval), DataHydrationTypesModule (upval), StatusCode (copy), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), startPolling (upval), v1 (copy), reconcile (copy), getTrack (upval), SessionScopedSignal2_1 (upval)
+								-- upvalues: Count1 (upval), Count (upval), DataCacheModule (upval), UniverseId (upval), DataHydrationTypesModule (upval), StatusCode (copy), SessionScopedSignal (upval), SessionScopedSignal2 (upval), Callback (upval), startPolling (upval), v1 (copy), reconcile (copy), getTrack (upval), SessionScopedSignal2_1 (upval)
+								if Count1 ~= Count then return end
 								local IsStatusResultMatch = DataCacheModule.getItem((tostring(UniverseId))).status(false) == DataHydrationTypesModule.DataStatus.Ready
 								
 								if IsStatusResultMatch and p6 ~= nil and (p6.state == "applying" or p6.state == "applied") then
@@ -571,8 +586,12 @@ return function(p1)
 								else
 									if not IsStatusResultMatch and v1 < 3 then
 										task.delay(5, function()
-											-- upvalues: reconcile (upval), v1 (upval)
-											reconcile(v1 + 1)
+											-- upvalues: Count1 (upval), Count (upval), reconcile (upval), v1 (upval)
+											if Count1 == Count then
+												reconcile(v1 + 1)
+												
+												return
+											end
 										end)
 										
 										return

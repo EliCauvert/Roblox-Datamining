@@ -29,6 +29,7 @@ local FFlagMomentsCaptureEndIxpEnabledModule = require(Parent.Flags.FFlagMoments
 local FFlagCapturesInExpMomentsEligibilityRetryModule = require(Parent.Flags.FFlagCapturesInExpMomentsEligibilityRetry)
 local FFlagCapturesInExpLazyMomentsEligibilityModule = require(Parent.Flags.FFlagCapturesInExpLazyMomentsEligibility)
 local FIntMomentsInExperienceMinCaptureSecondsModule = require(Parent.Flags.FIntMomentsInExperienceMinCaptureSeconds)
+local FFlagCapturesLogCaptureCreatedModule = require(Parent.Flags.FFlagCapturesLogCaptureCreated)
 local CaptureTypeModule = require(Parent.Enums.CaptureType)
 local FFlagEnableCapturesGalleryRetrievalCoreScriptModule = require(Parent.Flags.FFlagEnableCapturesGalleryRetrievalCoreScript)
 local CaptureServiceEnableXExperiencePostingApisEngineFeature = game:GetEngineFeature("CaptureServiceEnableXExperiencePostingApis")
@@ -47,7 +48,7 @@ local function triggerDefaultToast(p1, EnableShareCaptureCTAResult, CaptureInfo,
 end
 
 return function(p1, _, Callback)
-	-- upvalues: CaptureGenerationsModule (copy), ConstantsModule (copy), WaitForMomentsEligibilityModule (copy), CapturesToastTypeModule (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureTypeModule (copy), FFlagCapturesInExpLazyMomentsEligibilityModule (copy), TriggerSourceTypeModule (copy), SocialStopwatchModule (copy), EventNamesModule (copy), RetrieveCapturesModule (copy), WaitForFlashOverlayModule (copy), FFlagCapturesControlsGalleryButtonModule (copy), GetLatestCaptureStoreModule (copy), GetCaptureObjectModule (copy), FIntCapturesControlsGalleryThumbnailSecondsModule (copy), FFlagBuildExperienceInGameCaptureToChat (copy), PendingCaptureToastActionModule (copy), FFlagBuildExperienceInGameShellComposer (copy), ToastTriggeredModule (copy), CapturesPolicyModule (copy), FFlagCreateMomentsToastModule (copy), GetMomentsCapabilitiesFunction (copy), CaptureServiceEnableXExperiencePostingApisEngineFeature (copy), FIntMomentsInExperienceMinCaptureSecondsModule (copy), FFlagMomentsCaptureEndIxpEnabledModule (copy), FFlagCapturesInExpMomentsEligibilityRetryModule (copy), CheckMomentsEligibilityModule (copy), triggerDefaultToast (copy), FetchCapturesFromGalleryModule (copy), FindMatchingCaptureModule (copy)
+	-- upvalues: CaptureGenerationsModule (copy), ConstantsModule (copy), WaitForMomentsEligibilityModule (copy), CapturesToastTypeModule (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureTypeModule (copy), FFlagCapturesInExpLazyMomentsEligibilityModule (copy), TriggerSourceTypeModule (copy), FFlagCapturesLogCaptureCreatedModule (copy), EventNamesModule (copy), SocialStopwatchModule (copy), RetrieveCapturesModule (copy), WaitForFlashOverlayModule (copy), FFlagCapturesControlsGalleryButtonModule (copy), GetLatestCaptureStoreModule (copy), GetCaptureObjectModule (copy), FIntCapturesControlsGalleryThumbnailSecondsModule (copy), FFlagBuildExperienceInGameCaptureToChat (copy), PendingCaptureToastActionModule (copy), FFlagBuildExperienceInGameShellComposer (copy), ToastTriggeredModule (copy), CapturesPolicyModule (copy), FFlagCreateMomentsToastModule (copy), GetMomentsCapabilitiesFunction (copy), CaptureServiceEnableXExperiencePostingApisEngineFeature (copy), FIntMomentsInExperienceMinCaptureSecondsModule (copy), FFlagMomentsCaptureEndIxpEnabledModule (copy), FFlagCapturesInExpMomentsEligibilityRetryModule (copy), CheckMomentsEligibilityModule (copy), triggerDefaultToast (copy), FetchCapturesFromGalleryModule (copy), FindMatchingCaptureModule (copy)
 	local function waitForSavedCaptureEligibility(GameId, TakeExpectedSaveResult)
 		-- upvalues: CaptureGenerationsModule (upval), p1 (copy), ConstantsModule (upval), WaitForMomentsEligibilityModule (upval), CapturesToastTypeModule (upval)
 		local LatestScreenshot = CaptureGenerationsModule.getLatestScreenshot()
@@ -74,10 +75,16 @@ return function(p1, _, Callback)
 	end
 	
 	return function(CaptureInfo, UserSave)
-		-- upvalues: FFlagEnableCapturesGalleryRetrievalCoreScriptModule (upval), CaptureTypeModule (upval), FFlagCapturesInExpLazyMomentsEligibilityModule (upval), TriggerSourceTypeModule (upval), CaptureGenerationsModule (upval), SocialStopwatchModule (upval), Callback (copy), EventNamesModule (upval), p1 (copy), RetrieveCapturesModule (upval), WaitForFlashOverlayModule (upval), FFlagCapturesControlsGalleryButtonModule (upval), ConstantsModule (upval), GetLatestCaptureStoreModule (upval), GetCaptureObjectModule (upval), FIntCapturesControlsGalleryThumbnailSecondsModule (upval), FFlagBuildExperienceInGameCaptureToChat (upval), PendingCaptureToastActionModule (upval), FFlagBuildExperienceInGameShellComposer (upval), ToastTriggeredModule (upval), CapturesToastTypeModule (upval), CapturesPolicyModule (upval), FFlagCreateMomentsToastModule (upval), GetMomentsCapabilitiesFunction (upval), CaptureServiceEnableXExperiencePostingApisEngineFeature (upval), FIntMomentsInExperienceMinCaptureSecondsModule (upval), FFlagMomentsCaptureEndIxpEnabledModule (upval), FFlagCapturesInExpMomentsEligibilityRetryModule (upval), CheckMomentsEligibilityModule (upval), triggerDefaultToast (upval), waitForSavedCaptureEligibility (copy), FetchCapturesFromGalleryModule (upval), FindMatchingCaptureModule (upval)
+		-- upvalues: FFlagEnableCapturesGalleryRetrievalCoreScriptModule (upval), CaptureTypeModule (upval), FFlagCapturesInExpLazyMomentsEligibilityModule (upval), TriggerSourceTypeModule (upval), CaptureGenerationsModule (upval), FFlagCapturesLogCaptureCreatedModule (upval), Callback (copy), EventNamesModule (upval), SocialStopwatchModule (upval), p1 (copy), RetrieveCapturesModule (upval), WaitForFlashOverlayModule (upval), FFlagCapturesControlsGalleryButtonModule (upval), ConstantsModule (upval), GetLatestCaptureStoreModule (upval), GetCaptureObjectModule (upval), FIntCapturesControlsGalleryThumbnailSecondsModule (upval), FFlagBuildExperienceInGameCaptureToChat (upval), PendingCaptureToastActionModule (upval), FFlagBuildExperienceInGameShellComposer (upval), ToastTriggeredModule (upval), CapturesToastTypeModule (upval), CapturesPolicyModule (upval), FFlagCreateMomentsToastModule (upval), GetMomentsCapabilitiesFunction (upval), CaptureServiceEnableXExperiencePostingApisEngineFeature (upval), FIntMomentsInExperienceMinCaptureSecondsModule (upval), FFlagMomentsCaptureEndIxpEnabledModule (upval), FFlagCapturesInExpMomentsEligibilityRetryModule (upval), CheckMomentsEligibilityModule (upval), triggerDefaultToast (upval), waitForSavedCaptureEligibility (copy), FetchCapturesFromGalleryModule (upval), FindMatchingCaptureModule (upval)
 		local IsCaptureTypeMatch: boolean = if FFlagEnableCapturesGalleryRetrievalCoreScriptModule then CaptureInfo.CaptureType == Enum.CaptureType.Video else CaptureInfo.type == CaptureTypeModule.Video
 		local TakeExpectedSaveResult = if FFlagCapturesInExpLazyMomentsEligibilityModule and UserSave == TriggerSourceTypeModule.UserSave then CaptureGenerationsModule.takeExpectedSave(IsCaptureTypeMatch) else nil
 		
+		if FFlagCapturesLogCaptureCreatedModule then
+			Callback(EventNamesModule.CapturesCaptureCreated, {
+				captureType = if IsCaptureTypeMatch then CaptureTypeModule.Video else CaptureTypeModule.Screenshot,
+				triggerSource = UserSave
+			})
+		end
 		if UserSave == TriggerSourceTypeModule.UserSave and not IsCaptureTypeMatch then
 			local StopResult = SocialStopwatchModule.Stopwatch.stop(SocialStopwatchModule.Events.CaptureTaken)
 			Callback(EventNamesModule.CapturesEntrypointLatency, {
@@ -129,7 +136,7 @@ return function(p1, _, Callback)
 			local TimeLength = if IsCaptureTypeMatch1 then CaptureObjectModule2.TimeLength else nil
 			v1 = CaptureObjectModule2 ~= nil and (not IsCaptureTypeMatch1 or type(TimeLength) == "number" and FIntMomentsInExperienceMinCaptureSecondsModule <= TimeLength)
 		end
-		if FFlagMomentsCaptureEndIxpEnabledModule and FFlagCapturesInExpMomentsEligibilityRetryModule and not FFlagCreateMomentsToastModule and not FFlagCapturesInExpLazyMomentsEligibilityModule then
+		if FFlagMomentsCaptureEndIxpEnabledModule and (FFlagCapturesInExpMomentsEligibilityRetryModule and not FFlagCreateMomentsToastModule and not FFlagCapturesInExpLazyMomentsEligibilityModule) then
 			p1:dispatch((CheckMomentsEligibilityModule(game.GameId)))
 		end
 		if not v1 or GameId == nil then

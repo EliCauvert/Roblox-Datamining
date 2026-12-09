@@ -7,13 +7,14 @@ local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
 local GetStatusIndicatorSizeModule = require(Foundation.Components.StatusIndicator.getStatusIndicatorSize)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
-local _Vector2 = Vector2.new(0.8885729807284855, 0.1853398044750813)
+local _Vector2: Vector2 = if require(Foundation.Utility.Flags).FoundationTileIconMatchHandoff then Vector2.new(0.8958333333333334, 0.16666666666666666) else Vector2.new(0.8885729807284855, 0.1853398044750813)
 
 return ReactModule.memo(function(p1)
 	-- upvalues: UseTokensModule (copy), StatusIndicatorSizeModule (copy), GetStatusIndicatorSizeModule (copy), ReactModule (copy), ViewModule (copy), _Vector2 (copy), StatusIndicatorModule (copy), StatusIndicatorVariantModule (copy)
 	local UseTokensModuleResult = UseTokensModule()
 	local Indicator = p1.indicator
-	local HasValue = Indicator.value ~= nil
+	local Value = if p1.isDotOnly then nil else Indicator.value
+	local HasValue = Value ~= nil
 	local Medium = if HasValue then if p1.isCompact then StatusIndicatorSizeModule.Medium else StatusIndicatorSizeModule.Large else StatusIndicatorSizeModule.Small
 	local StatusIndicatorSizeModule1: number = GetStatusIndicatorSizeModule(UseTokensModuleResult, Medium, HasValue)
 	local Mask = Indicator.mask or UseTokensModuleResult.Color.Surface.Surface_0
@@ -26,13 +27,13 @@ return ReactModule.memo(function(p1)
 		AnchorPoint = Vector2.new(1, 0.5),
 		Position = UDim2.new(_Vector2.X, StatusIndicatorSizeModule1 / 2, _Vector2.Y, 0)
 	}, {
-		Indicator = if Indicator.value == nil then ReactModule.createElement(StatusIndicatorModule, {
+		Indicator = if Value == nil then ReactModule.createElement(StatusIndicatorModule, {
 			variant = Indicator.variant or StatusIndicatorVariantModule.Emphasis,
 			size = Medium,
 			mask = Mask,
 			testId = IndicatorName
 		}) else ReactModule.createElement(StatusIndicatorModule, {
-			value = Indicator.value,
+			value = Value,
 			max = Indicator.max,
 			variant = Indicator.variant or StatusIndicatorVariantModule.Emphasis,
 			size = Medium,

@@ -13,7 +13,9 @@ function Module.new(p1)
 		request_id = if p1 == nil or p1.request_id == nil then "" else p1.request_id,
 		context = if p1 == nil or p1.context == nil then "" else p1.context,
 		screen_size = if p1 == nil or p1.screen_size == nil then "" else p1.screen_size,
-		pagination = if p1 == nil or p1.pagination == nil then nil else p1.pagination
+		pagination = if p1 == nil or p1.pagination == nil then nil else p1.pagination,
+		config_key = if p1 == nil or p1.config_key == nil then "" else p1.config_key,
+		surface_key = if p1 == nil or p1.surface_key == nil then "" else p1.surface_key
 	}, Module))
 end
 
@@ -39,6 +41,14 @@ function Module:encode()
 		local WriteTagResult4, WriteTagResult2_3 = ProtoModule.writeTag(Buf, Count, 4, ProtoModule.wireTypes.lengthDelimited)
 		Buf, Count = ProtoModule.writeBuffer(WriteTagResult4, WriteTagResult2_3, EncodeResult, buffer.len(EncodeResult))
 	end
+	if self.config_key ~= nil and self.config_key ~= "" then
+		local WriteTagResult5, WriteTagResult2_4 = ProtoModule.writeTag(Buf, Count, 5, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult5, WriteTagResult2_4, self.config_key)
+	end
+	if self.surface_key ~= nil and self.surface_key ~= "" then
+		local WriteTagResult6, WriteTagResult2_5 = ProtoModule.writeTag(Buf, Count, 6, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult6, WriteTagResult2_5, self.surface_key)
+	end
 	local Buf1 = buffer.create(Count)
 	buffer.copy(Buf1, 0, Buf, 0, Count)
 	
@@ -51,38 +61,46 @@ function Module.decode(Buf)
 	local v1 = 0
 	while v1 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v24 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, v28 = ProtoModule.readTag(Buf, v1)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v24 = ProtoModule.readVarInt(Buf, v1)
+			_, v28 = ProtoModule.readVarInt(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v24 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, v28 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.request_id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v24 = ProtoModule.readBuffer(Buf, v1)
+				Buffer2, v28 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.context = buffer.tostring(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, v24 = ProtoModule.readBuffer(Buf, v1)
+				Buffer3, v28 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.screen_size = buffer.tostring(Buffer3)
 			elseif Tag == 4 then
 				local Buffer4
-				Buffer4, v24 = ProtoModule.readBuffer(Buf, v1)
+				Buffer4, v28 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.pagination = t.RequestPagination.decode(Buffer4)
+			elseif Tag == 5 then
+				local Buffer5
+				Buffer5, v28 = ProtoModule.readBuffer(Buf, v1)
+				NewModule.config_key = buffer.tostring(Buffer5)
+			elseif Tag == 6 then
+				local Buffer6
+				Buffer6, v28 = ProtoModule.readBuffer(Buf, v1)
+				NewModule.surface_key = buffer.tostring(Buffer6)
 			else
 				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
 				v1 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v24 = ProtoModule.readFixed32(Buf, v1)
+			_, v28 = ProtoModule.readFixed32(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v24 = ProtoModule.readFixed64(Buf, v1)
+			_, v28 = ProtoModule.readFixed64(Buf, v1)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -104,6 +122,12 @@ function Module:jsonEncode()
 	end
 	if self.pagination ~= nil then
 		t.pagination = self.pagination:jsonEncode()
+	end
+	if self.config_key ~= nil and self.config_key ~= "" then
+		t.configKey = self.config_key
+	end
+	if self.surface_key ~= nil and self.surface_key ~= "" then
+		t.surfaceKey = self.surface_key
 	end
 	return t
 end
@@ -129,6 +153,18 @@ function Module:jsonDecode()
 	end
 	if self.pagination ~= nil then
 		NewModule.pagination = t.RequestPagination.jsonDecode(self.pagination)
+	end
+	if self.config_key ~= nil then
+		NewModule.config_key = self.config_key
+	end
+	if self.configKey ~= nil then
+		NewModule.config_key = self.configKey
+	end
+	if self.surface_key ~= nil then
+		NewModule.surface_key = self.surface_key
+	end
+	if self.surfaceKey ~= nil then
+		NewModule.surface_key = self.surfaceKey
 	end
 	return NewModule
 end
@@ -180,23 +216,23 @@ function Module1.decode(Buf)
 	local v2 = 0
 	while v2 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v47 = ProtoModule.readTag(Buf, v2)
+		Tag, Tag2, v53 = ProtoModule.readTag(Buf, v2)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 2 then
-				NewModule.page_size, v47 = ProtoModule.readVarIntI32(Buf, v2)
+				NewModule.page_size, v53 = ProtoModule.readVarIntI32(Buf, v2)
 			elseif Tag == 3 then
 				local VarIntI32
-				VarIntI32, v47 = ProtoModule.readVarIntI32(Buf, v2)
+				VarIntI32, v53 = ProtoModule.readVarIntI32(Buf, v2)
 				NewModule.direction = t.PaginationDirection.fromNumber(VarIntI32) or VarIntI32
 			else
 				local _
-				_, v47 = ProtoModule.readVarInt(Buf, v2)
+				_, v53 = ProtoModule.readVarInt(Buf, v2)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v47 = ProtoModule.readBuffer(Buf, v2)
+				Buffer1, v53 = ProtoModule.readBuffer(Buf, v2)
 				NewModule.cursor = buffer.tostring(Buffer1)
 			else
 				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v2)
@@ -204,10 +240,10 @@ function Module1.decode(Buf)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v47 = ProtoModule.readFixed32(Buf, v2)
+			_, v53 = ProtoModule.readFixed32(Buf, v2)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v47 = ProtoModule.readFixed64(Buf, v2)
+			_, v53 = ProtoModule.readFixed64(Buf, v2)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -325,34 +361,34 @@ function Module2.decode(Buf)
 	local v3 = 0
 	while v3 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v92 = ProtoModule.readTag(Buf, v3)
+		Tag, Tag2, v98 = ProtoModule.readTag(Buf, v3)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v92 = ProtoModule.readVarInt(Buf, v3)
+			_, v98 = ProtoModule.readVarInt(Buf, v3)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v92 = ProtoModule.readBuffer(Buf, v3)
+				Buffer1, v98 = ProtoModule.readBuffer(Buf, v3)
 				table.insert(NewModule.page_entries, PageEntryContentModule.UniversalPageEntry.decode(Buffer1))
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v92 = ProtoModule.readBuffer(Buf, v3)
+				Buffer2, v98 = ProtoModule.readBuffer(Buf, v3)
 				NewModule.hydration_data = HydrationContentModule.HydrationContent.decode(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, v92 = ProtoModule.readBuffer(Buf, v3)
+				Buffer3, v98 = ProtoModule.readBuffer(Buf, v3)
 				local DecodeResult = t.MarketplaceCatalogPageResponse_TemplatesEntry.decode(Buffer3)
 				local NewResult = TemplateEntryModule.TemplateEntry.new()
 				NewModule.templates[DecodeResult.key or ""] = DecodeResult.value or NewResult
 			elseif Tag == 4 then
 				local Buffer4
-				Buffer4, v92 = ProtoModule.readBuffer(Buf, v3)
+				Buffer4, v98 = ProtoModule.readBuffer(Buf, v3)
 				local DecodeResult = t.MarketplaceCatalogPageResponse_LocalizedLiteralsEntry.decode(Buffer4)
 				NewModule.localized_literals[DecodeResult.key or ""] = DecodeResult.value or ""
 			elseif Tag == 5 then
 				local Buffer5
-				Buffer5, v92 = ProtoModule.readBuffer(Buf, v3)
+				Buffer5, v98 = ProtoModule.readBuffer(Buf, v3)
 				NewModule.pagination = t.Pagination.decode(Buffer5)
 			else
 				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v3)
@@ -360,10 +396,10 @@ function Module2.decode(Buf)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v92 = ProtoModule.readFixed32(Buf, v3)
+			_, v98 = ProtoModule.readFixed32(Buf, v3)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v92 = ProtoModule.readFixed64(Buf, v3)
+			_, v98 = ProtoModule.readFixed64(Buf, v3)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -506,19 +542,19 @@ function Module3.decode(Buf)
 	local v4 = 0
 	while v4 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v126 = ProtoModule.readTag(Buf, v4)
+		Tag, Tag2, v132 = ProtoModule.readTag(Buf, v4)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v126 = ProtoModule.readVarInt(Buf, v4)
+			_, v132 = ProtoModule.readVarInt(Buf, v4)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v126 = ProtoModule.readBuffer(Buf, v4)
+				Buffer1, v132 = ProtoModule.readBuffer(Buf, v4)
 				NewModule.key = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v126 = ProtoModule.readBuffer(Buf, v4)
+				Buffer2, v132 = ProtoModule.readBuffer(Buf, v4)
 				NewModule.value = TemplateEntryModule.TemplateEntry.decode(Buffer2)
 			else
 				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v4)
@@ -526,10 +562,10 @@ function Module3.decode(Buf)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v126 = ProtoModule.readFixed32(Buf, v4)
+			_, v132 = ProtoModule.readFixed32(Buf, v4)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v126 = ProtoModule.readFixed64(Buf, v4)
+			_, v132 = ProtoModule.readFixed64(Buf, v4)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -604,19 +640,19 @@ function Module4.decode(Buf)
 	local v5 = 0
 	while v5 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v145 = ProtoModule.readTag(Buf, v5)
+		Tag, Tag2, v151 = ProtoModule.readTag(Buf, v5)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v145 = ProtoModule.readVarInt(Buf, v5)
+			_, v151 = ProtoModule.readVarInt(Buf, v5)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v145 = ProtoModule.readBuffer(Buf, v5)
+				Buffer1, v151 = ProtoModule.readBuffer(Buf, v5)
 				NewModule.key = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v145 = ProtoModule.readBuffer(Buf, v5)
+				Buffer2, v151 = ProtoModule.readBuffer(Buf, v5)
 				NewModule.value = buffer.tostring(Buffer2)
 			else
 				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v5)
@@ -624,10 +660,10 @@ function Module4.decode(Buf)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v145 = ProtoModule.readFixed32(Buf, v5)
+			_, v151 = ProtoModule.readFixed32(Buf, v5)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v145 = ProtoModule.readFixed64(Buf, v5)
+			_, v151 = ProtoModule.readFixed64(Buf, v5)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -697,15 +733,15 @@ function Module5.decode(Buf)
 	local v6 = 0
 	while v6 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v162 = ProtoModule.readTag(Buf, v6)
+		Tag, Tag2, v168 = ProtoModule.readTag(Buf, v6)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v162 = ProtoModule.readVarInt(Buf, v6)
+			_, v168 = ProtoModule.readVarInt(Buf, v6)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v162 = ProtoModule.readBuffer(Buf, v6)
+				Buffer1, v168 = ProtoModule.readBuffer(Buf, v6)
 				NewModule.next_cursor = buffer.tostring(Buffer1)
 			else
 				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v6)
@@ -713,10 +749,10 @@ function Module5.decode(Buf)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v162 = ProtoModule.readFixed32(Buf, v6)
+			_, v168 = ProtoModule.readFixed32(Buf, v6)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v162 = ProtoModule.readFixed64(Buf, v6)
+			_, v168 = ProtoModule.readFixed64(Buf, v6)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end

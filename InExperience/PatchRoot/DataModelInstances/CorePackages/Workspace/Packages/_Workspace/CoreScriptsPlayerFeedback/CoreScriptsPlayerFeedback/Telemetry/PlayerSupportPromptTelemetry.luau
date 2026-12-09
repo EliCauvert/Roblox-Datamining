@@ -45,25 +45,30 @@ local PlayerSupportPromptTelemetryModule = {
 	log = function(p1)
 		-- upvalues: TelemetryService (ref), config (copy), StandardizedFields (copy)
 		pcall(function()
-			-- upvalues: TelemetryService (upval), config (upval), StandardizedFields (upval), p1 (copy)
+			-- upvalues: p1 (copy), TelemetryService (upval), config (upval), StandardizedFields (upval)
 			local ShareUserId = p1.shareUserId
 			local Text: string = if ShareUserId == nil then "" else tostring(ShareUserId)
 			local ShareUserIdRequired = p1.shareUserIdRequired
 			local Text1: string = if ShareUserIdRequired == nil then "" else tostring(ShareUserIdRequired)
 			local DescriptionLength = p1.descriptionLength
+			local CustomFields = {
+				action = p1.action,
+				category = p1.category or "",
+				share_user_id = Text,
+				share_user_id_required = Text1,
+				description_length = if DescriptionLength == nil then "" else tostring(DescriptionLength),
+				dismiss_method = p1.dismissMethod or "",
+				reason = p1.reason or "",
+				result = p1.result or ""
+			}
+			
+			if p1.repliesDisabled ~= nil then
+				CustomFields.replies_disabled = tostring(p1.repliesDisabled)
+			end
 			TelemetryService:LogEvent(config, {
 				eventContext = "PlayerSupportPrompt",
 				standardizedFields = StandardizedFields,
-				customFields = {
-					action = p1.action,
-					category = p1.category or "",
-					share_user_id = Text,
-					share_user_id_required = Text1,
-					description_length = if DescriptionLength == nil then "" else tostring(DescriptionLength),
-					dismiss_method = p1.dismissMethod or "",
-					reason = p1.reason or "",
-					result = p1.result or ""
-				}
+				customFields = CustomFields
 			})
 		end)
 	end

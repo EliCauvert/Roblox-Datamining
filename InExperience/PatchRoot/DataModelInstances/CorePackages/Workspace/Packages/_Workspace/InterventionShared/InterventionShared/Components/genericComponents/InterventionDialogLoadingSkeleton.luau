@@ -1,15 +1,13 @@
-﻿local InterventionShared = script:FindFirstAncestor("InterventionShared")
-local Parent = InterventionShared.Parent
+﻿local Parent = script:FindFirstAncestor("InterventionShared").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local Radius = FoundationModule.Enums.Radius
 local Skeleton = FoundationModule.Skeleton
 local View = FoundationModule.View
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local FFlagUFRImprovementsModule = require(InterventionShared.Flags.FFlagUFRImprovements)
 
 return ReactModule.memo(function()
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), Skeleton (copy), Radius (copy), FFlagUFRImprovementsModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), Skeleton (copy), Radius (copy)
 	local UseTokensResult = UseTokensFunction()
 	
 	return ReactModule.createElement(View, {
@@ -23,7 +21,7 @@ return ReactModule.memo(function()
 		}),
 		Body = ReactModule.createElement(Skeleton, {
 			LayoutOrder = 2,
-			Size = UDim2.new(1, 0, 0, if FFlagUFRImprovementsModule then UseTokensResult.Size.Size_3000 else UseTokensResult.Size.Size_2000),
+			Size = UDim2.new(1, 0, 0, UseTokensResult.Size.Size_3000),
 			radius = Radius.Medium
 		}),
 		Actions = ReactModule.createElement(Skeleton, {

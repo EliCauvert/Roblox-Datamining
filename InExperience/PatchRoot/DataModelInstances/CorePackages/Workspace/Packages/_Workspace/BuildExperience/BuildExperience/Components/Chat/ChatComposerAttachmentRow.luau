@@ -3,6 +3,7 @@ local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local _ = require(BuildExperience.Chat.chatTypes)
+local FFlagBuildChatComposerImagesFirstModule = require(BuildExperience.Flags.FFlagBuildChatComposerImagesFirst)
 local FFlagBuildChatPreviewImagesModule = require(BuildExperience.Flags.FFlagBuildChatPreviewImages)
 local CaptureTileModule = require(script.Parent.ChatAttachmentTile.CaptureTile)
 local UseAttachmentPreviewModule = require(script.Parent.useAttachmentPreview)
@@ -11,7 +12,7 @@ local View = FoundationModule.View
 local Visibility = FoundationModule.Enums.Visibility
 
 return function(p1)
-	-- upvalues: FFlagBuildChatPreviewImagesModule (copy), UseAttachmentPreviewModule (copy), ReactModule (copy), CaptureTileModule (copy), ScrollView (copy), Visibility (copy), View (copy)
+	-- upvalues: FFlagBuildChatPreviewImagesModule (copy), UseAttachmentPreviewModule (copy), ReactModule (copy), CaptureTileModule (copy), ScrollView (copy), Visibility (copy), View (copy), FFlagBuildChatComposerImagesFirstModule (copy)
 	local TestId = p1.testId or "ChatComposerAttachmentRow"
 	local OnRetryImageFunction = p1.onRetryImage
 	local UseAttachmentPreviewModuleResult = if FFlagBuildChatPreviewImagesModule then UseAttachmentPreviewModule(TestId) else nil
@@ -48,8 +49,14 @@ return function(p1)
 		Content = ReactModule.createElement(View, {
 			tag = "row align-y-center gap-small auto-xy padding-large"
 		}, {
-			ResourceList = if p1.resourceList == nil then nil else ReactModule.createElement(View, { LayoutOrder = 1, tag = "auto-xy" }, p1.resourceList),
-			Images = if #p1.images > 0 then ReactModule.createElement(View, { LayoutOrder = 2, tag = "row gap-small auto-xy" }, Elements) else nil
+			ResourceList = if p1.resourceList == nil then nil else ReactModule.createElement(View, {
+				tag = "auto-xy",
+				LayoutOrder = if FFlagBuildChatComposerImagesFirstModule then 2 else 1
+			}, p1.resourceList),
+			Images = if #p1.images > 0 then ReactModule.createElement(View, {
+				tag = "row gap-small auto-xy",
+				LayoutOrder = if FFlagBuildChatComposerImagesFirstModule then 1 else 2
+			}, Elements) else nil
 		}),
 		ImagePreview = if FFlagBuildChatPreviewImagesModule then UseAttachmentPreviewModuleResult.sheet else nil
 	})

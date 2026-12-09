@@ -26,7 +26,6 @@ local PlayerIconModule = require(Parent.PlayerIcon)
 local PlayerNameTagModule = require(Parent1.Presentation.PlayerNameTag)
 local Constants = PlayerListModule.Common.Constants
 local GetFFlagGateLeaderboardPlayerDropdownViaGUACFunction = require(SharedFlags).GetFFlagGateLeaderboardPlayerDropdownViaGUAC
-local FFlagEnableMobilePlayerListOnConsole = PlayerListModule.Flags.FFlagEnableMobilePlayerListOnConsole
 local config = { Transparency = 1, Color = Color3.new(1, 1, 1) }
 local MemoResult = ReactModule.memo(function(p1)
 	-- upvalues: ReactModule (copy), PlayerIconModule (copy), PlayerNameTagModule (copy)
@@ -154,7 +153,7 @@ local MemoResult1 = ReactModule.memo(function(p1)
 end)
 
 return ReactModule.memo(function(p2)
-	-- upvalues: SignalsReactModule (copy), SignalsModule (copy), ReactModule (copy), EnabledFunction (copy), UseLayoutValuesFunction (copy), UseStyleFunction (copy), UseTokensFunction (copy), Players (copy), Constants (copy), GetFFlagGateLeaderboardPlayerDropdownViaGUACFunction (copy), InExperienceCapabilities (copy), ControlState (copy), config (copy), NormalizeFontFaceFunction (copy), FFlagEnableMobilePlayerListOnConsole (copy), View (copy), MemoResult1 (ref), EntryFrameView (copy), CryoModule (copy)
+	-- upvalues: SignalsReactModule (copy), SignalsModule (copy), ReactModule (copy), EnabledFunction (copy), UseLayoutValuesFunction (copy), UseStyleFunction (copy), UseTokensFunction (copy), Players (copy), Constants (copy), GetFFlagGateLeaderboardPlayerDropdownViaGUACFunction (copy), InExperienceCapabilities (copy), ControlState (copy), config (copy), NormalizeFontFaceFunction (copy), View (copy), MemoResult1 (ref), EntryFrameView (copy), CryoModule (copy)
 	local UseSignalBindingResult = SignalsReactModule.useSignalBinding(SignalsModule.createComputed(function(p3): number
 		-- upvalues: p2 (copy)
 		return p2.playerData.order(p3) * 2 - 1
@@ -256,17 +255,17 @@ return ReactModule.memo(function(p2)
 		}
 	end, { UseLayoutValuesResult })
 	local UseMemoResult4 = ReactModule.useMemo(function()
-		-- upvalues: IsSmallTouchDevice (copy), IsPlayerMatch (copy), UseStyleResult (copy), NormalizeFontFaceFunction (upval), UseTokensResult (copy), FFlagEnableMobilePlayerListOnConsole (upval), UseLayoutValuesResult (copy), IsTenFoot (copy), p2 (copy)
+		-- upvalues: IsSmallTouchDevice (copy), IsPlayerMatch (copy), UseStyleResult (copy), NormalizeFontFaceFunction (upval), UseTokensResult (copy), UseLayoutValuesResult (copy), IsTenFoot (copy), p2 (copy)
 		return if IsSmallTouchDevice then if IsPlayerMatch then {
 			Font = UseStyleResult.Font.CaptionHeader.Font,
 			FontFace = NormalizeFontFaceFunction(UseTokensResult.Typography.CaptionMedium.Font),
-			Size = if FFlagEnableMobilePlayerListOnConsole then UseLayoutValuesResult.PlayerNameTextSize else UseStyleResult.Font.CaptionHeader.RelativeSize * UseStyleResult.Font.BaseSize,
-			MinSize = if FFlagEnableMobilePlayerListOnConsole then UseLayoutValuesResult.PlayerNameTextSize else UseStyleResult.Font.Footer.RelativeMinSize * UseStyleResult.Font.BaseSize
+			Size = UseLayoutValuesResult.PlayerNameTextSize,
+			MinSize = UseLayoutValuesResult.PlayerNameTextSize
 		} else {
 			Font = UseStyleResult.Font.CaptionBody.Font,
 			FontFace = NormalizeFontFaceFunction(UseTokensResult.Typography.BodySmall.Font),
-			Size = if FFlagEnableMobilePlayerListOnConsole then UseLayoutValuesResult.PlayerNameTextSize else UseStyleResult.Font.CaptionBody.RelativeSize * UseStyleResult.Font.BaseSize,
-			MinSize = if FFlagEnableMobilePlayerListOnConsole then UseLayoutValuesResult.PlayerNameTextSize else UseStyleResult.Font.Footer.RelativeMinSize * UseStyleResult.Font.BaseSize
+			Size = UseLayoutValuesResult.PlayerNameTextSize,
+			MinSize = UseLayoutValuesResult.PlayerNameTextSize
 		} elseif IsTenFoot then if p2.titlePlayerEntry then {
 			Font = UseLayoutValuesResult.TitlePlayerEntryFont,
 			FontFace = NormalizeFontFaceFunction(UseLayoutValuesResult.TitlePlayerEntryFont),

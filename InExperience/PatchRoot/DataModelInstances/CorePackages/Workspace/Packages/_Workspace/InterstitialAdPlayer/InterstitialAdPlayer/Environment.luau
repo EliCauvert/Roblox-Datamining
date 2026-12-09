@@ -10,6 +10,7 @@ local MeasurementTelemetryModule = require(InterstitialAdPlayer.MeasurementTelem
 local PlusUpsellModule = require(InterstitialAdPlayer.PlusUpsell)
 local _ = require(InterstitialAdPlayer.types)
 local LuaAppInterstitialAdLearnMoreUrl = game:DefineFastString("LuaAppInterstitialAdLearnMoreUrl", "")
+local FFlagLuaAppInterstitialAdPlayerR1Module = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlayerR1)
 local FFlagLuaAppInterstitialAdPlusUpsellModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlusUpsell)
 local Text = HttpModule.Url.APIS_URL .. "abuse-reporting/v1/abuse-report"
 local config = {
@@ -109,7 +110,7 @@ end
 
 return {
 	default = function()
-		-- upvalues: HttpModule (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), plusUpsellDeps (copy), LuaAppInterstitialAdLearnMoreUrl (copy), config (copy), config1 (copy), AbuseReportModule (copy), Text (copy), readAppPolicy (copy), UniversalAppPolicyModule (copy), nowMs (copy), PlusUpsellModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), MeasurementTelemetryModule (copy), VideoPlayerModule (copy)
+		-- upvalues: HttpModule (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), plusUpsellDeps (copy), LuaAppInterstitialAdLearnMoreUrl (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), config (copy), config1 (copy), AbuseReportModule (copy), Text (copy), readAppPolicy (copy), UniversalAppPolicyModule (copy), nowMs (copy), PlusUpsellModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), MeasurementTelemetryModule (copy), VideoPlayerModule (copy)
 		local BrowserService = game:GetService("BrowserService")
 		local ContentProvider = game:GetService("ContentProvider")
 		local HttpService = game:GetService("HttpService")
@@ -187,6 +188,16 @@ return {
 				-- upvalues: ContentProvider (copy)
 				ContentProvider:PreloadAsync(ContentIdList)
 			end,
+			preloadImage = if FFlagLuaAppInterstitialAdPlayerR1Module then function(p1)
+				-- upvalues: ContentProvider (copy)
+				task.spawn(function()
+					-- upvalues: ContentProvider (upval), p1 (copy)
+					pcall(function()
+						-- upvalues: ContentProvider (upval), p1 (upval)
+						ContentProvider:PreloadAsync({ p1 })
+					end)
+				end)
+			end else nil,
 			reportAd = function(p1, p2: number, p3, p4): boolean
 				-- upvalues: TelemetryService (copy), config (upval), config1 (upval), HttpService (copy), AbuseReportModule (upval), RequestInternalWrapperResult (copy), Text (upval)
 				TelemetryService:LogCounter(config, {}, 1)

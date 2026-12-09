@@ -17,6 +17,7 @@ local FFlagUseSignalsForAuthenticationStatus = SharedFlagsModule.FFlagUseSignals
 local FFlagLuaSupportMicroGamepadPreferredInput = SharedFlagsModule.FFlagLuaSupportMicroGamepadPreferredInput
 local FFlagStickyShortcutBarTvRemoteWithGamepad = require(AppShortcutBar.Flags).FFlagStickyShortcutBarTvRemoteWithGamepad
 local FFlagUnifyShortcutBarQA = SharedFlagsModule.FFlagUnifyShortcutBarQA
+local FFlagLuaAppSduiFullTakeoverEnabled = SharedFlagsModule.FFlagLuaAppSduiFullTakeoverEnabled
 local GetAuthenticationStatusStore = if FFlagUseSignalsForAuthenticationStatus then require(Parent.AuthenticationStatus).GetAuthenticationStatusStore else nil
 
 local function selectUserLoggedIn(p1): boolean
@@ -25,7 +26,7 @@ local function selectUserLoggedIn(p1): boolean
 end
 
 return function(AdjustScreen)
-	-- upvalues: ReactFocusNavigationModule (copy), ResponsiveModule (copy), FFlagUnifyShortcutBarQA (copy), UsePropertyFunction (copy), UserInputService (copy), FFlagStickyShortcutBarTvRemoteWithGamepad (copy), UseIsTvRemoteDeviceFunction (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), UseIsRealGamepadConnectedFunction (copy), FFlagUseSignalsForAuthenticationStatus (copy), UseSignalStateFunction (copy), GetAuthenticationStatusStore (copy), LoginStatus (copy), UseSelectorFunction (copy), selectUserLoggedIn (copy), AppPage (copy)
+	-- upvalues: ReactFocusNavigationModule (copy), ResponsiveModule (copy), FFlagUnifyShortcutBarQA (copy), UsePropertyFunction (copy), UserInputService (copy), FFlagStickyShortcutBarTvRemoteWithGamepad (copy), UseIsTvRemoteDeviceFunction (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), UseIsRealGamepadConnectedFunction (copy), FFlagUseSignalsForAuthenticationStatus (copy), UseSignalStateFunction (copy), GetAuthenticationStatusStore (copy), LoginStatus (copy), UseSelectorFunction (copy), selectUserLoggedIn (copy), AppPage (copy), FFlagLuaAppSduiFullTakeoverEnabled (copy)
 	local HasUseFocusedGuiObjectResult = ReactFocusNavigationModule.useFocusedGuiObject() ~= nil
 	local IsUsePreferredInputResultMatch = ResponsiveModule.usePreferredInput() == ResponsiveModule.Input.Directional
 	local IsUseOrientationResultMatch = ResponsiveModule.useOrientation() == ResponsiveModule.Keys.Portrait
@@ -38,5 +39,5 @@ return function(AdjustScreen)
 	local UseIsRealGamepadConnectedResult = if FFlagStickyShortcutBarTvRemoteWithGamepad then UseIsRealGamepadConnectedFunction() else false
 	local IsUseSignalStateResultMatch = if FFlagUseSignalsForAuthenticationStatus then UseSignalStateFunction(GetAuthenticationStatusStore(false).getStatus) == LoginStatus.LOGGED_IN else UseSelectorFunction(selectUserLoggedIn)
 	
-	return if HasUseFocusedGuiObjectResult then IsUseSignalStateResultMatch and (AdjustScreen ~= AppPage.AdjustScreen and (not IsUseOrientationResultMatch and (not UseIsTvRemoteDeviceResult or UseIsRealGamepadConnectedResult))) else IsUsePreferredInputResultMatch and (IsUseSignalStateResultMatch and (AdjustScreen ~= AppPage.AdjustScreen and (not IsUseOrientationResultMatch and (not UseIsTvRemoteDeviceResult or UseIsRealGamepadConnectedResult))))
+	return if HasUseFocusedGuiObjectResult then IsUseSignalStateResultMatch and (AdjustScreen ~= AppPage.AdjustScreen and (not (FFlagLuaAppSduiFullTakeoverEnabled and AdjustScreen == AppPage.SduiFullTakeover) and (not IsUseOrientationResultMatch and (not UseIsTvRemoteDeviceResult or UseIsRealGamepadConnectedResult)))) else IsUsePreferredInputResultMatch and (IsUseSignalStateResultMatch and (AdjustScreen ~= AppPage.AdjustScreen and (not (FFlagLuaAppSduiFullTakeoverEnabled and AdjustScreen == AppPage.SduiFullTakeover) and (not IsUseOrientationResultMatch and (not UseIsTvRemoteDeviceResult or UseIsRealGamepadConnectedResult)))))
 end

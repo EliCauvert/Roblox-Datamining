@@ -6,13 +6,14 @@ local _ = require(Parent.Signals)
 local JoinPhraseModule = require(Parent.DictationCore.joinPhrase)
 local UseDictationModule = require(Parent.DictationCore.useDictation)
 local FFlagBuildExperienceComposerDictationSentenceJoinModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictationSentenceJoin)
+local FFlagBuildExperienceComposerDictationLongRecordingModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictationLongRecording)
 local EnsureDictationAudioModule = require(BuildExperience.utils.ensureDictationAudio)
 local JoinDictatedPhraseModule = require(BuildExperience.utils.joinDictatedPhrase)
 local _ = require(script.Parent.createComposerDictationTelemetry)
 local DictationState = ConstantsModule.DictationState
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FFlagBuildExperienceComposerDictationSentenceJoinModule (copy), JoinDictatedPhraseModule (copy), JoinPhraseModule (copy), UseDictationModule (copy), DictationState (copy), EnsureDictationAudioModule (copy)
+	-- upvalues: ReactModule (copy), FFlagBuildExperienceComposerDictationSentenceJoinModule (copy), JoinDictatedPhraseModule (copy), JoinPhraseModule (copy), UseDictationModule (copy), FFlagBuildExperienceComposerDictationLongRecordingModule (copy), DictationState (copy), EnsureDictationAudioModule (copy)
 	local GetTextFunction = p1.getText
 	local OnTextChangedFunction = p1.onTextChanged
 	local OnTranscriptFunction = p1.onTranscript
@@ -104,9 +105,22 @@ return function(p1)
 	local UseRefResult6 = ReactModule.useRef(false)
 	local UseRefResult7 = ReactModule.useRef(nil)
 	local OnNoSpeechFunction = p1.onNoSpeech
+	
+	local function reportNoSpeech()
+		-- upvalues: Telemetry (copy), OnNoSpeechFunction (copy)
+		if Telemetry ~= nil then
+			Telemetry.logTranscription("no_speech", 0)
+		end
+		if OnNoSpeechFunction ~= nil then
+			OnNoSpeechFunction()
+		end
+	end
+	
 	local UseDictationModuleResult = UseDictationModule({
 		usageType = "build_input_stt",
 		containerName = "BuildComposerDictation",
+		maxRecordingSeconds = if FFlagBuildExperienceComposerDictationLongRecordingModule then 30 else nil,
+		disableVoiceDetection = if FFlagBuildExperienceComposerDictationLongRecordingModule then true else nil,
 		onTranscription = UseResult,
 		onActivityChanged = function()
 			-- upvalues: UseRefResult2 (copy), UseRefResult (copy), UseStateResult2 (copy)
@@ -175,7 +189,8 @@ return function(p1)
 					OnNoSpeechFunction()
 				end
 			end
-		end
+		end,
+		onNoSpeech = if FFlagBuildExperienceComposerDictationLongRecordingModule then reportNoSpeech else nil
 	})
 	UseRefResult7.current = UseDictationModuleResult.getDictationState
 	local StartDictationFunction = UseDictationModuleResult.startDictation

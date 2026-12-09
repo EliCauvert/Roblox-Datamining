@@ -47,7 +47,7 @@ return function(p1)
 	local UseLocalizationResult = UseLocalizationFunction({
 		trusted = TextKeysModule.InsigniaTrusted,
 		verified = TextKeysModule.InsigniaVerified,
-		robloxPlus = TextKeysModule.InsigniaRobloxPlus,
+		robloxPlus = TextKeysModule.InsigniaPlus,
 		robloxAdmin = TextKeysModule.InsigniaRobloxAdmin
 	})
 	local config = {

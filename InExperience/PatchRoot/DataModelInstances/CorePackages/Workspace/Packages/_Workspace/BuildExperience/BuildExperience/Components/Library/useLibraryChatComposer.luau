@@ -9,10 +9,13 @@ local LibraryTypesModule = require(script.Parent.LibraryTypes)
 local _ = require(BuildExperience.Chat.chatTypes)
 local FFlagBuildExperienceAnswerFormModule = require(BuildExperience.Flags.FFlagBuildExperienceAnswerForm)
 local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
+local FFlagBuildChatAttachPhotosModule = require(BuildExperience.Flags.FFlagBuildChatAttachPhotos)
+local FFlagBuildChatAttachTextFilesModule = require(BuildExperience.Flags.FFlagBuildChatAttachTextFiles)
+local FFlagBuildLibraryAttachPhotosAndFilesModule = require(BuildExperience.Flags.FFlagBuildLibraryAttachPhotosAndFiles)
 local _ = require(BuildExperience.Components.ModelPicker.ModelPickerTypes)
 
 return function(Current, p1, IsReadOnly, ModelPicker)
-	-- upvalues: GetLibraryStoreModule (copy), SignalsReactModule (copy), ReactModule (copy), LibraryTypesModule (copy), FFlagBuildExperienceAnswerFormModule (copy), FFlagBuildExperienceComposerDictationModule (copy)
+	-- upvalues: GetLibraryStoreModule (copy), SignalsReactModule (copy), ReactModule (copy), LibraryTypesModule (copy), FFlagBuildExperienceAnswerFormModule (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy), FFlagBuildExperienceComposerDictationModule (copy)
 	local LibraryStoreModule = GetLibraryStoreModule()
 	local UseSignalStateResult = SignalsReactModule.useSignalState(LibraryStoreModule.getChatResourceRequest)
 	local UseRefResult = ReactModule.useRef(0)
@@ -84,7 +87,7 @@ return function(Current, p1, IsReadOnly, ModelPicker)
 		UseResult1, Current.textBoxRef
 	})
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: ModelPicker (copy), AnswerForm (copy), LocalToolActions (copy), SubmitAnswerText (copy), Current (copy), UseResult (copy), UseResult1 (copy), IsComposerSendBlocked (copy), IsReadOnly (copy), FFlagBuildExperienceComposerDictationModule (upval), UseRefResult1 (copy), LibraryStoreModule (copy)
+		-- upvalues: ModelPicker (copy), AnswerForm (copy), LocalToolActions (copy), SubmitAnswerText (copy), Current (copy), UseResult (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (upval), FFlagBuildChatAttachTextFilesModule (upval), FFlagBuildChatAttachPhotosModule (upval), UseResult1 (copy), IsComposerSendBlocked (copy), IsReadOnly (copy), FFlagBuildExperienceComposerDictationModule (upval), UseRefResult1 (copy), LibraryStoreModule (copy)
 		local Current1 = {
 			tracksExternalText = true,
 			modelPicker = ModelPicker,
@@ -99,6 +102,8 @@ return function(Current, p1, IsReadOnly, ModelPicker)
 			onRetryImage = Current.retryComposerImage,
 			resourceAttachments = Current.composerResourceAttachments,
 			onAddResource = UseResult,
+			onAddPickedTextFiles = if FFlagBuildLibraryAttachPhotosAndFilesModule and FFlagBuildChatAttachTextFilesModule then Current.addComposerPickedTextFiles else nil,
+			onAddPickedImages = if FFlagBuildLibraryAttachPhotosAndFilesModule and FFlagBuildChatAttachPhotosModule then Current.addComposerPickedImages else nil,
 			onRemoveResourceAttachment = Current.removeComposerResourceAttachmentAtIndex,
 			onRemoveResourceByPath = UseResult1,
 			isSendBlocked = IsComposerSendBlocked,
@@ -118,6 +123,8 @@ return function(Current, p1, IsReadOnly, ModelPicker)
 		LocalToolActions, SubmitAnswerText, Current.composerErrorText,
 		Current.setComposerText, Current.composerImages, Current.setComposerImages,
 		Current.retryComposerImage, Current.composerResourceAttachments, UseResult,
+		if FFlagBuildLibraryAttachPhotosAndFilesModule and FFlagBuildChatAttachTextFilesModule then Current.addComposerPickedTextFiles else nil,
+		if FFlagBuildLibraryAttachPhotosAndFilesModule and FFlagBuildChatAttachPhotosModule then Current.addComposerPickedImages else nil,
 		Current.removeComposerResourceAttachmentAtIndex, UseResult1,
 		IsComposerSendBlocked, IsReadOnly, Current.textBoxRef,
 		Current.isAssistantResponding, Current.canStopAssistantResponse,

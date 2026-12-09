@@ -3,6 +3,7 @@ local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local GamePassConfigModule = require(Parent.DataHydration.GamePassConfig)
 local PromiseModule = require(Parent.Promise)
 local FFlagBuildExperienceManageMonetizationTool = require(Parent.SharedFlags).FFlagBuildExperienceManageMonetizationTool
+local FFlagBuildExperienceGamePassRemoveFromInventory = require(Parent.SharedFlags).FFlagBuildExperienceGamePassRemoveFromInventory
 local _ = require(script.Parent.chatTypes)
 local _ = require(script.Parent.localToolOverlay)
 local CreateManageGamePassStoreModule = require(script.Parent.createManageGamePassStore)
@@ -46,7 +47,7 @@ local config = {
 		end)
 	end,
 	mutate = function(p1, p2)
-		-- upvalues: ToolControllerUtilsModule (copy), v1 (ref), CreateManageGamePassStoreModule (copy), PromiseModule (copy)
+		-- upvalues: ToolControllerUtilsModule (copy), v1 (ref), CreateManageGamePassStoreModule (copy), FFlagBuildExperienceGamePassRemoveFromInventory (copy), PromiseModule (copy)
 		if p2.action == "create" then
 			return ToolControllerUtilsModule.withGeneratedImage(p2.imageAssetId, "The pass image could not be loaded. No game pass was created.", function(ImageFile)
 				-- upvalues: v1 (upval), CreateManageGamePassStoreModule (upval), p1 (copy), p2 (copy)
@@ -81,8 +82,13 @@ local config = {
 				v1 = CreateManageGamePassStoreModule()
 			end
 			return v1.activate(p1, p2.gamePassId)
+		elseif p2.action == "deactivate" then
+			if v1 == nil then
+				v1 = CreateManageGamePassStoreModule()
+			end
+			return v1.deactivate(p1, p2.gamePassId)
 		else
-			if p2.action ~= "deactivate" then
+			if not FFlagBuildExperienceGamePassRemoveFromInventory or p2.action ~= "removeFromInventory" then
 				return PromiseModule.reject({
 					errorMessage = ("Unsupported action '%s'."):format((tostring(p2.action)))
 				})
@@ -90,7 +96,7 @@ local config = {
 			if v1 == nil then
 				v1 = CreateManageGamePassStoreModule()
 			end
-			return v1.deactivate(p1, p2.gamePassId)
+			return v1.removeFromInventory(p1, p2.gamePassId)
 		end
 	end,
 	itemIdOf = function(p1)

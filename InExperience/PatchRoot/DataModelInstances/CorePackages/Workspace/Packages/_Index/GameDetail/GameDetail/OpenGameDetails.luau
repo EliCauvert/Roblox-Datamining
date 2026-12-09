@@ -15,7 +15,6 @@ local FFlagSignalsNavP3fGameDetails = SharedFlagsModule.FFlagSignalsNavP3fGameDe
 local FFlagSignalsNavP3Dispatch = SharedFlagsModule.FFlagSignalsNavP3Dispatch
 local FFlagSignalsNavPendingLock = SharedFlagsModule.FFlagSignalsNavPendingLock
 local FFlagUseNavigationSelectors = SharedFlagsModule.FFlagUseNavigationSelectors
-local FFlagLuaAppSduiEdpEnabled = SharedFlagsModule.FFlagLuaAppSduiEdpEnabled
 local FFlagFixSduiEdpTtiPeekCategory = SharedFlagsModule.FFlagFixSduiEdpTtiPeekCategory
 local FFlagFixSduiEdpTtiColdStart = SharedFlagsModule.FFlagFixSduiEdpTtiColdStart
 local FFlagEDPTTIParityDefinitions = SharedFlagsModule.FFlagEDPTTIParityDefinitions
@@ -36,9 +35,9 @@ local FFlagEDPTTITrackingEnabled = GameDetailTelemetryModule.FFlagEDPTTITracking
 local EDPTTIConstants = GameDetailTelemetryModule.EDPTTIConstants
 
 return function(p1, p2, ExtraProps, p3)
-	-- upvalues: FFlagSignalsNavP3fGameDetails (copy), FFlagSignalsNavPendingLock (copy), AppNavigationRegistry (copy), FFlagUseNavigationSelectors (copy), Selectors (copy), FFlagEDPTTITrackingEnabled (copy), FFlagFixSduiEdpTtiColdStart (copy), FFlagLuaAppSduiEdpEnabled (copy), FFlagEDPTTIParityDefinitions (copy), EDPTTIManager (copy), EDPTTIConstants (copy), FFlagFixSduiEdpTtiPeekCategory (copy), DisplayModule (copy), ResponsiveModule (copy), DeviceType (copy), CreateExperienceDetailsPageTimerModule (copy), GetExperienceDetailsPageKeyModule (copy), SduiSurfaceLoadTimeTracker (copy), CryoModule (copy), FetchGamePlayButtonData (copy), FetchExperienceDetailsPageModule (copy), FormFactor (copy), UseGameDetailsPeekViewModule (copy), AppPage (copy), PeekViewState (copy), SetGameDetailsPeekViewStateModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), FFlagSignalsNavP2NavigationPrimitives (copy), NavigateDownFunction (copy)
+	-- upvalues: FFlagSignalsNavP3fGameDetails (copy), FFlagSignalsNavPendingLock (copy), AppNavigationRegistry (copy), FFlagUseNavigationSelectors (copy), Selectors (copy), FFlagEDPTTITrackingEnabled (copy), FFlagFixSduiEdpTtiColdStart (copy), FFlagEDPTTIParityDefinitions (copy), EDPTTIManager (copy), EDPTTIConstants (copy), FFlagFixSduiEdpTtiPeekCategory (copy), DisplayModule (copy), ResponsiveModule (copy), DeviceType (copy), CreateExperienceDetailsPageTimerModule (copy), GetExperienceDetailsPageKeyModule (copy), SduiSurfaceLoadTimeTracker (copy), CryoModule (copy), FetchGamePlayButtonData (copy), FetchExperienceDetailsPageModule (copy), FormFactor (copy), UseGameDetailsPeekViewModule (copy), AppPage (copy), PeekViewState (copy), SetGameDetailsPeekViewStateModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), FFlagSignalsNavP2NavigationPrimitives (copy), NavigateDownFunction (copy)
 	return function(p4)
-		-- upvalues: FFlagSignalsNavP3fGameDetails (upval), FFlagSignalsNavPendingLock (upval), AppNavigationRegistry (upval), FFlagUseNavigationSelectors (upval), Selectors (upval), FFlagEDPTTITrackingEnabled (upval), FFlagFixSduiEdpTtiColdStart (upval), FFlagLuaAppSduiEdpEnabled (upval), FFlagEDPTTIParityDefinitions (upval), EDPTTIManager (upval), EDPTTIConstants (upval), FFlagFixSduiEdpTtiPeekCategory (upval), DisplayModule (upval), ResponsiveModule (upval), DeviceType (upval), CreateExperienceDetailsPageTimerModule (upval), GetExperienceDetailsPageKeyModule (upval), p1 (copy), SduiSurfaceLoadTimeTracker (upval), ExtraProps (ref), CryoModule (upval), p3 (copy), FetchGamePlayButtonData (upval), FetchExperienceDetailsPageModule (upval), FormFactor (upval), UseGameDetailsPeekViewModule (upval), AppPage (upval), PeekViewState (upval), SetGameDetailsPeekViewStateModule (upval), p2 (copy), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), FFlagSignalsNavP2NavigationPrimitives (upval), NavigateDownFunction (upval)
+		-- upvalues: FFlagSignalsNavP3fGameDetails (upval), FFlagSignalsNavPendingLock (upval), AppNavigationRegistry (upval), FFlagUseNavigationSelectors (upval), Selectors (upval), FFlagEDPTTITrackingEnabled (upval), FFlagFixSduiEdpTtiColdStart (upval), FFlagEDPTTIParityDefinitions (upval), EDPTTIManager (upval), EDPTTIConstants (upval), FFlagFixSduiEdpTtiPeekCategory (upval), DisplayModule (upval), ResponsiveModule (upval), DeviceType (upval), CreateExperienceDetailsPageTimerModule (upval), GetExperienceDetailsPageKeyModule (upval), p1 (copy), SduiSurfaceLoadTimeTracker (upval), ExtraProps (ref), CryoModule (upval), p3 (copy), FetchGamePlayButtonData (upval), FetchExperienceDetailsPageModule (upval), FormFactor (upval), UseGameDetailsPeekViewModule (upval), AppPage (upval), PeekViewState (upval), SetGameDetailsPeekViewStateModule (upval), p2 (copy), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), FFlagSignalsNavP2NavigationPrimitives (upval), NavigateDownFunction (upval)
 		local State = p4:getState()
 		local FormFactor1 = State.FormFactor
 		local ViewState = State.GameDetailsPeekView.viewState
@@ -50,34 +49,33 @@ return function(p1, p2, ExtraProps, p3)
 		elseif FFlagUseNavigationSelectors then
 			if Selectors.selectNavigationLocked(State) then return end
 		elseif State.Navigation.lockNavigationActions then return end
-		if FFlagEDPTTITrackingEnabled and (not FFlagFixSduiEdpTtiColdStart or not FFlagLuaAppSduiEdpEnabled) then
+		if FFlagEDPTTITrackingEnabled and not FFlagFixSduiEdpTtiColdStart then
 			if FFlagEDPTTIParityDefinitions then
 				EDPTTIManager.restartTracking(EDPTTIConstants.EDP_ENTRY_PATH.GAME_DETAIL_OPEN_GAME_DETAILS)
 			else
 				EDPTTIManager.startTracking(EDPTTIConstants.EDP_ENTRY_PATH.GAME_DETAIL_OPEN_GAME_DETAILS)
 			end
 		end
-		if FFlagLuaAppSduiEdpEnabled then
-			local SDUIPEEKVIEW = if FFlagFixSduiEdpTtiPeekCategory then if ResponsiveModule.getIsCompactTouch(DisplayModule.GetDisplayStore(false).getViewportSize(false), (ResponsiveModule.GetInputModeStore(false).getPreferredInputType(false))) then EDPTTIConstants.EDP_IMPLEMENTATION.SDUI_PEEK_VIEW else EDPTTIConstants.EDP_IMPLEMENTATION.SDUI_FULL_PAGE elseif State.DeviceType == DeviceType.Phone then EDPTTIConstants.EDP_IMPLEMENTATION.SDUI_PEEK_VIEW else EDPTTIConstants.EDP_IMPLEMENTATION.SDUI_FULL_PAGE
-			local ExperienceDetailsPageTimerModule = if FFlagEDPTTIParityDefinitions then CreateExperienceDetailsPageTimerModule(GetExperienceDetailsPageKeyModule((tostring(p1))), {
+		local SDUIPEEKVIEW = if FFlagFixSduiEdpTtiPeekCategory then if ResponsiveModule.getIsCompactTouch(DisplayModule.GetDisplayStore(false).getViewportSize(false), (ResponsiveModule.GetInputModeStore(false).getPreferredInputType(false))) then EDPTTIConstants.EDP_IMPLEMENTATION.SDUI_PEEK_VIEW else EDPTTIConstants.EDP_IMPLEMENTATION.SDUI_FULL_PAGE elseif State.DeviceType == DeviceType.Phone then EDPTTIConstants.EDP_IMPLEMENTATION.SDUI_PEEK_VIEW else EDPTTIConstants.EDP_IMPLEMENTATION.SDUI_FULL_PAGE
+		local ExperienceDetailsPageTimerModule = if FFlagEDPTTIParityDefinitions then CreateExperienceDetailsPageTimerModule(GetExperienceDetailsPageKeyModule((tostring(p1))), {
+			page = EDPTTIConstants.EDP_ENTRY_PATH.GAME_DETAIL_OPEN_GAME_DETAILS,
+			category = SDUIPEEKVIEW
+		}) else SduiSurfaceLoadTimeTracker.createLoadTimerWithSurfaceLoadTime(GetExperienceDetailsPageKeyModule((tostring(p1))), {
+			manualSurfaceReady = true,
+			eventName = EDPTTIConstants.EDP_TTI_EVENT_NAME,
+			metadata = {
 				page = EDPTTIConstants.EDP_ENTRY_PATH.GAME_DETAIL_OPEN_GAME_DETAILS,
 				category = SDUIPEEKVIEW
-			}) else SduiSurfaceLoadTimeTracker.createLoadTimerWithSurfaceLoadTime(GetExperienceDetailsPageKeyModule((tostring(p1))), {
-				manualSurfaceReady = true,
-				eventName = EDPTTIConstants.EDP_TTI_EVENT_NAME,
-				metadata = {
-					page = EDPTTIConstants.EDP_ENTRY_PATH.GAME_DETAIL_OPEN_GAME_DETAILS,
-					category = SDUIPEEKVIEW
-				}
-			})
-			ExtraProps = CryoModule.Dictionary.join(ExtraProps or {}, { pageTimer = ExperienceDetailsPageTimerModule })
-			
-			if p3 ~= nil then
-				p4:dispatch(FetchGamePlayButtonData.Fetch(p3, (tostring(p1))))
-			end
-			FetchExperienceDetailsPageModule(tostring(p1), ExperienceDetailsPageTimerModule)
+			}
+		})
+		ExtraProps = CryoModule.Dictionary.join(ExtraProps or {}, { pageTimer = ExperienceDetailsPageTimerModule })
+		
+		if p3 ~= nil then
+			p4:dispatch(FetchGamePlayButtonData.Fetch(p3, (tostring(p1))))
 		end
+		FetchExperienceDetailsPageModule(tostring(p1), ExperienceDetailsPageTimerModule)
 		local JoinResult = nil
+		
 		if FormFactor1 == FormFactor.COMPACT and UseGameDetailsPeekViewModule() then
 			JoinResult = {
 				name = AppPage.GameDetail,

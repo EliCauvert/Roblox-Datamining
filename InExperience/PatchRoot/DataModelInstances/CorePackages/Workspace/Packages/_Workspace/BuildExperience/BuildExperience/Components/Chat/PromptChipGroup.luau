@@ -8,6 +8,7 @@ local FFlagBuildExperienceFTUXChipExhaustedTelemetryModule = require(BuildExperi
 local FIntBuildExperienceFTUXChipExhaustedThresholdPxModule = require(BuildExperience.Flags.FIntBuildExperienceFTUXChipExhaustedThresholdPx)
 local FFlagBuildExperienceFTUXChipLoadInAnimationModule = require(BuildExperience.Flags.FFlagBuildExperienceFTUXChipLoadInAnimation)
 local FFlagBuildFTUXChipInfiniteScrollModule = require(BuildExperience.Flags.FFlagBuildFTUXChipInfiniteScroll)
+local FFlagBuildFTUXChipFullBleedModule = require(BuildExperience.Flags.FFlagBuildFTUXChipFullBleed)
 local ChipGroup = FoundationModule.ChipGroup
 local ChipGroupVariant = FoundationModule.Enums.ChipGroupVariant
 local ChipSize = FoundationModule.Enums.ChipSize
@@ -101,7 +102,7 @@ local function useChipExhaustionListener(Frame)
 end
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), FFlagBuildExperienceFTUXChipExhaustedTelemetryModule (copy), FFlagBuildFTUXChipInfiniteScrollModule (copy), useChipExhaustionListener (copy), IconName (copy), ReactModule (copy), Skeleton (copy), Radius (copy), View (copy), FFlagBuildExperienceFTUXChipLoadInAnimationModule (copy), AnimatedChipGroupContainerModule (copy), ChipGroup (copy), ChipSize (copy), ChipGroupVariant (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagBuildExperienceFTUXChipExhaustedTelemetryModule (copy), FFlagBuildFTUXChipInfiniteScrollModule (copy), useChipExhaustionListener (copy), IconName (copy), ReactModule (copy), Skeleton (copy), Radius (copy), View (copy), FFlagBuildFTUXChipFullBleedModule (copy), FFlagBuildExperienceFTUXChipLoadInAnimationModule (copy), AnimatedChipGroupContainerModule (copy), ChipGroup (copy), ChipSize (copy), ChipGroupVariant (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseChipExhaustionListenerResult = if FFlagBuildExperienceFTUXChipExhaustedTelemetryModule or FFlagBuildFTUXChipInfiniteScrollModule then useChipExhaustionListener(Frame) else nil
 	local Chips = {}
@@ -130,9 +131,9 @@ return function(Frame)
 		end
 	end
 	return ReactModule.createElement(View, {
-		tag = "col size-full-0 auto-y padding-bottom-large padding-top-small clip",
 		testId = "PromptChipGroup",
-		LayoutOrder = Frame.LayoutOrder
+		LayoutOrder = Frame.LayoutOrder,
+		tag = if FFlagBuildFTUXChipFullBleedModule then "col size-full-0 auto-y padding-bottom-large padding-top-small" else "col size-full-0 auto-y padding-bottom-large padding-top-small clip"
 	}, {
 		Content = if Frame.isLoading and not FFlagBuildFTUXChipInfiniteScrollModule then ReactModule.createElement(View, {
 			tag = "row gap-small size-full-0 auto-y",

@@ -5,18 +5,16 @@ local PeopleServiceModule = require(Parent.PeopleService)
 local View = require(Parent.Foundation).View
 local CoreButtonModule = require(PeopleReactView.Components.Buttons.CoreButton)
 local CoreButtonConfigsModule = require(PeopleReactView.Configs.CoreButtonConfigs)
-local FlagsService = PeopleServiceModule.getService("Flags")
-local GetFFlagAddPeoplePageCardLayoutFunction = FlagsService.GetFFlagAddPeoplePageCardLayout
-local FFlagEnablePeoplePageButtonOnMount = FlagsService.FFlagEnablePeoplePageButtonOnMount
+local GetFFlagAddPeoplePageCardLayoutFunction = PeopleServiceModule.getService("Flags").GetFFlagAddPeoplePageCardLayout
 
 local function MemoizedButton(p1)
-	-- upvalues: ReactModule (copy), FFlagEnablePeoplePageButtonOnMount (copy), CoreButtonModule (copy)
+	-- upvalues: ReactModule (copy), CoreButtonModule (copy)
 	local Config = p1.config
 	local UseResult = ReactModule.useCallback(function(p2)
-		-- upvalues: p1 (copy), Config (copy), FFlagEnablePeoplePageButtonOnMount (upval)
+		-- upvalues: p1 (copy), Config (copy)
 		p1.onButtonMount(p2, Config.id)
 		
-		if FFlagEnablePeoplePageButtonOnMount and p2 and Config.onMount then
+		if p2 and Config.onMount then
 			Config.onMount()
 		end
 	end, { Config.onMount, p1.onButtonMount, Config.id })

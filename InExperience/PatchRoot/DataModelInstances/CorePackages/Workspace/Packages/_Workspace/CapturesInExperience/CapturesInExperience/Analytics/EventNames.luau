@@ -4,6 +4,7 @@
 	CapturePermissionsPromptViewed = "CapturePermissionsPromptViewed",
 	CapturesActivatedChrome = "CapturesActivatedChrome",
 	CapturesActivatedInGameMenu = "CapturesActivatedInGameMenu",
+	CapturesCaptureCreated = "CapturesCaptureCreated",
 	CapturesCarouselClosed = "CapturesCarouselClosed",
 	CapturesCarouselClosedByKeyboard = "CapturesCarouselClosedByKeyboard",
 	CapturesCarouselCreateMomentActivated = "CapturesCarouselCreateMomentActivated",

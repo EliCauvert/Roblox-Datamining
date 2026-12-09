@@ -1,5 +1,6 @@
 ﻿return {
 	["jest.config"] = script["jest.config"],
 	Actions = require(script.Actions),
-	Enums = require(script.Enums)
+	Enums = require(script.Enums),
+	Thunks = require(script.Thunks)
 }

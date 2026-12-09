@@ -4,11 +4,11 @@ local FoundationModule = require(Parent.Foundation)
 local FFlagFriendsCallingDebugTraceLuaModule = require(Parent.FriendsCalling.FFlagFriendsCallingDebugTraceLua)
 local GetFriendsCallingStoreModule = require(Parent.FriendsCalling.GetFriendsCallingStore)
 local LogFriendsCallingTelemetryModule = require(Parent.FriendsCalling.logFriendsCallingTelemetry)
+local StartCallModule = require(Parent.FriendsCalling.startCall)
 local FriendsCallingTelemetryEventModule = require(Parent.FriendsCalling.FriendsCallingTelemetryEvent)
 local FriendsCallingTelemetryEventTypeModule = require(Parent.FriendsCalling.FriendsCallingTelemetryEventType)
 local FriendsCallingTelemetrySurfaceModule = require(Parent.FriendsCalling.FriendsCallingTelemetrySurface)
 local ReactModule = require(Parent.React)
-local NewResult = require(Parent.Loggers).Logger:new(script.Name)
 local Icon = FoundationModule.Icon
 local IconSize = FoundationModule.Enums.IconSize
 local Text = FoundationModule.Text
@@ -24,7 +24,7 @@ local FriendsCallingService = game:GetService("FriendsCallingService")
 local _UDim = UDim.new(0, 20)
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), ParseCallCardModule (copy), UseCallCardModule (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), LogFriendsCallingTelemetryModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FriendsCallingTelemetryEventModule (copy), FriendsCallingTelemetryEventTypeModule (copy), GetFriendsCallingStoreModule (copy), FriendsCallingService (copy), NewResult (copy), MapCallCardModule (copy), CallCardStatusModule (copy), View (copy), _UDim (copy), Icon (copy), IconSize (copy), Text (copy), RingingIndicatorModule (copy), CallDetailsDialogModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), ParseCallCardModule (copy), UseCallCardModule (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), LogFriendsCallingTelemetryModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FriendsCallingTelemetryEventModule (copy), FriendsCallingTelemetryEventTypeModule (copy), GetFriendsCallingStoreModule (copy), FriendsCallingService (copy), StartCallModule (copy), MapCallCardModule (copy), CallCardStatusModule (copy), View (copy), _UDim (copy), Icon (copy), IconSize (copy), Text (copy), RingingIndicatorModule (copy), CallDetailsDialogModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseCallCardModuleResult, UseCallCardModuleResult2, UseCallCardModuleResult3, UseCallCardModuleResult4, UseCallCardModuleResult5 = UseCallCardModule((ReactModule.useMemo(function()
 		-- upvalues: ParseCallCardModule (upval), p1 (copy)
@@ -77,26 +77,9 @@ return function(p1)
 		end)
 	end, { CallId })
 	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2 (copy), FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), ConversationId (copy), FriendsCallingService (upval), NewResult (upval)
+		-- upvalues: UseStateResult2 (copy), ConversationId (copy), StartCallModule (upval), FriendsCallingTelemetrySurfaceModule (upval)
 		UseStateResult2(false)
-		
-		if FFlagFriendsCallingDebugTraceLuaModule then
-			LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.CallCard, FriendsCallingTelemetryEventModule.UserStartCall, FriendsCallingTelemetryEventTypeModule.UserAction, nil, { conversationId = ConversationId })
-		end
-		local Success, Result = pcall(function()
-			-- upvalues: FriendsCallingService (upval), ConversationId (upval)
-			FriendsCallingService:StartCall({ conversationId = ConversationId })
-		end)
-		
-		if not Success then
-			if FFlagFriendsCallingDebugTraceLuaModule then
-				LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.CallCard, FriendsCallingTelemetryEventModule.UserStartCallFailed, FriendsCallingTelemetryEventTypeModule.Error, nil, {
-					conversationId = ConversationId,
-					error = tostring(Result)
-				})
-			end
-			NewResult:debug("FriendsCallingService:StartCall failed: {}", Result)
-		end
+		StartCallModule({ conversationId = ConversationId }, FriendsCallingTelemetrySurfaceModule.CallCard, { conversationId = ConversationId })
 	end, { ConversationId })
 	local UseResult4 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2 (copy)

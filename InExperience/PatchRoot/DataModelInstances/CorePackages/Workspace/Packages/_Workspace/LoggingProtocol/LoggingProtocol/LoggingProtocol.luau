@@ -8,12 +8,6 @@ local AppCommonLibModule = require(Parent1.AppCommonLib)
 local CallOnceFunction = AppCommonLibModule.callOnce
 local CallOncePerDMModule = require(Parent.callOncePerDM)
 local Signal = AppCommonLibModule.Signal
-game:DefineFastFlag("EnableTelemetryProtocol", false)
-
-function getDomainName(): string
-	return if game:GetFastFlag("EnableTelemetryProtocol") then "Telemetry" else "Logging"
-end
-
 local TelemetryBackends = {
 	UNSPECIFIED = "UNSPECIFIED",
 	EventIngest = "EventIngest",
@@ -60,7 +54,7 @@ local LoggingProtocolModule = {
 		addSessionInfo = Enum.TelemetryStandardizedField.AddSessionInfo
 	},
 	LOG_EVENT_WITH_TIMESTAMP_DESCRIPTOR = {
-		fid = MessageBus.getMessageId(getDomainName(), "logEventWithTimestamp"),
+		fid = MessageBus.getMessageId("Telemetry", "logEventWithTimestamp"),
 		validateParams = TModule.strictInterface({
 			eventName = TModule.string,
 			timestamp = TModule.optional(TModule.number),
@@ -68,11 +62,11 @@ local LoggingProtocolModule = {
 		})
 	},
 	GET_TIMESTAMP_DESCRIPTOR = {
-		fid = MessageBus.getMessageId(getDomainName(), "getTimestamp"),
+		fid = MessageBus.getMessageId("Telemetry", "getTimestamp"),
 		validateParams = TModule.table
 	},
 	LOG_EVENT_FROM_LUA_DESCRIPTOR = {
-		fid = MessageBus.getMessageId(getDomainName(), "logEventFromLua"),
+		fid = MessageBus.getMessageId("Telemetry", "logEventFromLua"),
 		validateParams = TModule.interface({
 			eventType = TModule.string,
 			config = TModule.optional(TModule.strictInterface({

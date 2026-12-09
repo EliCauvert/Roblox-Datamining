@@ -119,7 +119,7 @@ return function(p1)
 			Name = "FriendsChatHeaderWindow",
 			BorderSizePixel = 0,
 			LayoutOrder = ParentLayoutOrder,
-			BackgroundColor3 = UseInterpolatedClientSettingsModuleResult.BackgroundColor3 or (UseInterpolatedClientSettingsModuleResult.BackgroundColor or UseChatWindowSettingsModuleResult.ChatWindowBackgroundColor3),
+			BackgroundColor3 = UseInterpolatedClientSettingsModuleResult.BackgroundColor3 or UseChatWindowSettingsModuleResult.ChatWindowBackgroundColor3,
 			BackgroundTransparency = ResolveFadeModule(UseInterpolatedClientSettingsModuleResult.BackgroundTransparency, p1.transparencyValue),
 			Size = UDim2.new(1, 0, 1, LayoutConstantsModule.PanelTopSpacerHeight),
 			ref = UseRefResult3

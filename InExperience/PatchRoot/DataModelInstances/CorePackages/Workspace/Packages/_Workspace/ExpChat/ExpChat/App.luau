@@ -11,8 +11,7 @@ local ConstantsModule = require(ExpChat.PresetChat.Constants)
 local FFlagExpChatPresetChatEnabled = require(Parent.ExpChatShared).Flags.FFlagExpChatPresetChatEnabled
 local FFlagExpChatUniverseChatPresetEnabledModule = require(ExpChat.Flags.FFlagExpChatUniverseChatPresetEnabled)
 local ExpChatPresetChatLoadAnalyticsTimeoutMs = game:DefineFastInt("ExpChatPresetChatLoadAnalyticsTimeoutMs", 20000)
-local ExpChatReconcileOnAgeVerifiedChange = game:DefineFastFlag("ExpChatReconcileOnAgeVerifiedChange", false)
-local ExpChatEventReceiverModule = if ExpChatReconcileOnAgeVerifiedChange then require(script.Parent.ExpChatEventReceiver) else nil
+local ExpChatEventReceiverModule = require(script.Parent.ExpChatEventReceiver)
 local FriendsChatEventReceiverConnectorModule = require(script.Parent.FriendsChatEventReceiverConnector)
 local ShortcutNavReceiverModule = require(script.Parent.ShortcutNav.ShortcutNavReceiver)
 local ExpChatPresetChatEmojiTabExperimentation = require(Parent.SocialExperiments).ExpChatPresetChatEmojiTabExperimentation
@@ -67,11 +66,11 @@ App.defaultProps = {
 }
 
 function App.render(p1)
-	-- upvalues: RoactModule (copy), RoactRoduxModule (copy), LocalizationModule (copy), GameLocalizationModule (copy), ExpChatReconcileOnAgeVerifiedChange (copy), ExpChatEventReceiverModule (copy), FriendsChatEventReceiverConnectorModule (copy), ShortcutNavReceiverModule (copy), ExpChatPresetChatEmojiTabExperimentation (copy), PresetChatEmojiTabExposureLoggerModule (copy), FFlagExpChatOpenChatWindowHasChatAccessExposureModule (copy), FFlagExpChatFriendsTabFewFriendsUserExposure (copy), OpenChatWindowHasChatAccessExposureLoggerModule (copy), AppContainerModule (copy)
+	-- upvalues: RoactModule (copy), RoactRoduxModule (copy), LocalizationModule (copy), GameLocalizationModule (copy), ExpChatEventReceiverModule (copy), FriendsChatEventReceiverConnectorModule (copy), ShortcutNavReceiverModule (copy), ExpChatPresetChatEmojiTabExperimentation (copy), PresetChatEmojiTabExposureLoggerModule (copy), FFlagExpChatOpenChatWindowHasChatAccessExposureModule (copy), FFlagExpChatFriendsTabFewFriendsUserExposure (copy), OpenChatWindowHasChatAccessExposureLoggerModule (copy), AppContainerModule (copy)
 	return p1.props.isDefaultChatEnabled and RoactModule.createElement(RoactRoduxModule.StoreProvider, { store = p1.props.store }, {
 		localization = RoactModule.createElement(LocalizationModule.Provider, { value = p1.props.translator }, {
 			gameLocalization = RoactModule.createElement(GameLocalizationModule.Provider, { value = p1.props.gameTranslator }, {
-				eventReceiver = if ExpChatReconcileOnAgeVerifiedChange then RoactModule.createElement(ExpChatEventReceiverModule) else nil,
+				eventReceiver = RoactModule.createElement(ExpChatEventReceiverModule),
 				friendsChatEventReceiver = RoactModule.createElement(FriendsChatEventReceiverConnectorModule),
 				shortcutNavReceiver = RoactModule.createElement(ShortcutNavReceiverModule),
 				presetChatEmojiTabExposureLogger = if ExpChatPresetChatEmojiTabExperimentation.isExperimentEnabled then RoactModule.createElement(PresetChatEmojiTabExposureLoggerModule) else nil,

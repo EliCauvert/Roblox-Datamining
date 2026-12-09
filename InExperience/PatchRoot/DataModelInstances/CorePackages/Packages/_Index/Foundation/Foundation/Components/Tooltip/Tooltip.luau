@@ -1,7 +1,6 @@
 ﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local UserInputService = require(Foundation.Utility.Wrappers).Services.UserInputService
-local FlagsModule = require(Foundation.Utility.Flags)
 local ConstantsModule = require(Foundation.Constants)
 local LoggerModule = require(Foundation.Utility.Logger)
 local PopoverContextModule = require(Foundation.Components.Popover.PopoverContext)
@@ -50,7 +49,7 @@ local function AnchorWrapper(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), UseTokensModule (copy), UseScaledValueModule (copy), ConstantsModule (copy), UserInputService (copy), PopoverModule (copy), AnchorWrapper (copy), WithCommonPropsModule (copy), RadiusModule (copy), FlagsModule (copy), ViewModule (copy), TextModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), UseTokensModule (copy), UseScaledValueModule (copy), ConstantsModule (copy), UserInputService (copy), PopoverModule (copy), AnchorWrapper (copy), WithCommonPropsModule (copy), RadiusModule (copy), ViewModule (copy), TextModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseTokensModuleResult = UseTokensModule()
@@ -91,10 +90,10 @@ return ReactModule.memo(function(p1)
 			},
 			radius = RadiusModule.Small,
 			backgroundStyle = UseTokensModuleResult.Inverse.Surface.Surface_0,
-			onPressedOutside = if FlagsModule.FoundationTooltipPressedOutside then function()
+			onPressedOutside = function()
 				-- upvalues: UseStateResult2 (copy)
 				UseStateResult2(false)
-			end else nil
+			end
 		}, ReactModule.createElement(ViewModule, {
 			tag = { ["col gap-xsmall auto-xy"] = true },
 			padding = if IsNotTextMatch then {

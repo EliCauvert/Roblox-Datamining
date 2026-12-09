@@ -4,6 +4,9 @@ return {
 	hasReasons = function(p1): boolean
 		return p1 ~= nil and (p1.reasonsVersion ~= nil and p1.reasonsVersion >= 1)
 	end,
+	hasRating = function(p1): boolean
+		return p1.reasons ~= nil and table.find(p1.reasons, "content_rating") ~= nil
+	end,
 	showsDot = function(p1, p2, p3): boolean
 		local Reasons = p1.reasons
 		

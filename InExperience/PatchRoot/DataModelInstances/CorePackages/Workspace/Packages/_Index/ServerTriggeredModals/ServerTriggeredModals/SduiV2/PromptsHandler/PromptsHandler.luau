@@ -24,7 +24,6 @@ local PromptStyleModule = require(ServerTriggeredModals.SduiV2.PromptStyle)
 local UsePromptEntriesModule = require(ServerTriggeredModals.SduiV2.usePromptEntries)
 local UseModalSignalStoreModule = require(ServerTriggeredModals.SignalStores.useModalSignalStore)
 local FFlagPromptsActionEventLoggingModule = require(ServerTriggeredModals.Flags.FFlagPromptsActionEventLogging)
-local FFlagPromptsModalSkipTelemetryModule = require(ServerTriggeredModals.Flags.FFlagPromptsModalSkipTelemetry)
 local FFlagPlusUpsellSheetHomePromptModule = require(ServerTriggeredModals.Flags.FFlagPlusUpsellSheetHomePrompt)
 local PlusUpsellSheetPromptModule = if FFlagPlusUpsellSheetHomePromptModule then require(script.Parent.Parent.PlusUpsellSheetPrompt) else nil
 local GetEntryPointSurfaceConfigModule = require(script.Parent.getEntryPointSurfaceConfig)
@@ -86,7 +85,7 @@ local _ = function(HomepageLaunch)
 end
 
 local MemoResult = ReactModule.memo(function(p1)
-	-- upvalues: FFlagNotificationStreamPromptsHandlerEnabled (copy), PromptsEntryPointModule (copy), SharedFlagsModule (copy), UseDispatchFunction (copy), FFlagSduiDismissPromptAction (copy), UseStoreFunction (copy), UseModalSignalStoreModule (copy), FFlagEdpGameLeavePromptsHandlerEnabled (copy), FFlagEdpOpenPromptsHandlerEnabled (copy), FFlagPromptsEdpOpenReplaceOnFetch (copy), FFlagPushNotificationsUpsellPassClientAttributesToPrompts (copy), GetHomepagePromptsClientAttributesModule (copy), ReactModule (copy), GetEntryPointSurfaceConfigModule (copy), SignalsReactModule (copy), FFlagChatPushUpsellPromptsEnabled (copy), FFlagSduiAllowNoConfigsBuilt (copy), SduiLoadTimer (copy), parsePromptStyles (copy), FIntPromptsHandlerSessionTimeoutMs (copy), FFlagPromptsHandlerFetchOncePerSession (copy), Tbl (copy), FetchPromptsModule (copy), LocalUserIdStore (copy), CurrentUserIds (copy), UsePromptEntriesModule (copy), PromptStyleModule (copy), FFlagPromptsModalSkipTelemetryModule (copy), LogPromptModalSkippedModule (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), FFlagPromptsImpressionUsesTitle (copy), FFlagPlusUpsellSheetHomePromptModule (copy), PlusUpsellSheetPromptModule (copy), ReportPromptImpressionModule (copy), LoggerModule (copy), SendModalImpressionEventFunction (copy), FFlagPromptsHandlerCoachmarkEnabled (copy), FFlagSduiSurfaceBannerScrollAwaySticky (copy), FFlagAppIaScrollAway (copy), AppNavBarModule (copy), FFlagSduiSurfaceBannerAlwaysMounted (copy), FFlagSduiSystemBannerComponent (copy), SurfaceBannerModule (copy), SduiFeatureEntryPoint (copy), FFlagPromptsActionEventLoggingModule (copy), FFlagHomepagePromptsPaddingFix (copy), View (copy), CoachmarkRendererModule (copy)
+	-- upvalues: FFlagNotificationStreamPromptsHandlerEnabled (copy), PromptsEntryPointModule (copy), SharedFlagsModule (copy), UseDispatchFunction (copy), FFlagSduiDismissPromptAction (copy), UseStoreFunction (copy), UseModalSignalStoreModule (copy), FFlagEdpGameLeavePromptsHandlerEnabled (copy), FFlagEdpOpenPromptsHandlerEnabled (copy), FFlagPromptsEdpOpenReplaceOnFetch (copy), FFlagPushNotificationsUpsellPassClientAttributesToPrompts (copy), GetHomepagePromptsClientAttributesModule (copy), ReactModule (copy), GetEntryPointSurfaceConfigModule (copy), SignalsReactModule (copy), FFlagChatPushUpsellPromptsEnabled (copy), FFlagSduiAllowNoConfigsBuilt (copy), SduiLoadTimer (copy), parsePromptStyles (copy), FIntPromptsHandlerSessionTimeoutMs (copy), FFlagPromptsHandlerFetchOncePerSession (copy), Tbl (copy), FetchPromptsModule (copy), LocalUserIdStore (copy), CurrentUserIds (copy), UsePromptEntriesModule (copy), PromptStyleModule (copy), LogPromptModalSkippedModule (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), FFlagPromptsImpressionUsesTitle (copy), FFlagPlusUpsellSheetHomePromptModule (copy), PlusUpsellSheetPromptModule (copy), ReportPromptImpressionModule (copy), LoggerModule (copy), SendModalImpressionEventFunction (copy), FFlagPromptsHandlerCoachmarkEnabled (copy), FFlagSduiSurfaceBannerScrollAwaySticky (copy), FFlagAppIaScrollAway (copy), AppNavBarModule (copy), FFlagSduiSurfaceBannerAlwaysMounted (copy), FFlagSduiSystemBannerComponent (copy), SurfaceBannerModule (copy), SduiFeatureEntryPoint (copy), FFlagPromptsActionEventLoggingModule (copy), FFlagHomepagePromptsPaddingFix (copy), View (copy), CoachmarkRendererModule (copy)
 	local EntryPoint = p1.entryPoint
 	local IsEntryPointMatch: boolean = FFlagNotificationStreamPromptsHandlerEnabled and EntryPoint == PromptsEntryPointModule.NotificationStreamOpen
 	local PromptStyle = p1.promptStyle
@@ -253,43 +252,39 @@ local MemoResult = ReactModule.memo(function(p1)
 	local UseRefResult1 = if FFlagSduiDismissPromptAction then ReactModule.useRef(nil) else nil
 	local UseRefResult2 = if FFlagSduiDismissPromptAction then ReactModule.useRef(nil) else nil
 	ReactModule.useEffect(function()
-		-- upvalues: UseSignalStateResult (copy), FFlagPromptsModalSkipTelemetryModule (upval), LogPromptModalSkippedModule (upval), EntryPoint (copy), UsePromptEntriesModuleResult (copy), UseSignalStateResult1 (copy), UsePromptEntriesModuleResultEntry (copy), UseModalSignalStoreModuleResult (copy), UseDispatchResult (copy), SetCentralOverlayFunction (upval), CentralOverlayType (upval), UseMemoResult (copy), FFlagPromptsImpressionUsesTitle (upval), FFlagSduiDismissPromptAction (upval), UseRefResult1 (copy), UseRefResult2 (copy)
-		if not UseSignalStateResult then
-			if not UseSignalStateResult1 then
-				if UsePromptEntriesModuleResultEntry ~= nil and UsePromptEntriesModuleResultEntry.config ~= nil and UsePromptEntriesModuleResultEntry.identifier ~= nil and UsePromptEntriesModuleResultEntry.robloxComponentType ~= nil and UsePromptEntriesModuleResultEntry.title ~= nil then
-					UseModalSignalStoreModuleResult.setHasShown(EntryPoint, true)
-					
-					if FFlagPromptsModalSkipTelemetryModule then
-						LogPromptModalSkippedModule.markShown(EntryPoint, UsePromptEntriesModuleResultEntry)
-					end
-					UseDispatchResult(SetCentralOverlayFunction(CentralOverlayType.SduiPromptModal, {
-						configKey = UseMemoResult.configKey,
-						appPage = UseMemoResult.appPage,
-						modalId = UsePromptEntriesModuleResultEntry.identifier,
-						modalType = if FFlagPromptsImpressionUsesTitle then UsePromptEntriesModuleResultEntry.title else UsePromptEntriesModuleResultEntry.robloxComponentType
-					}))
-					
-					if FFlagSduiDismissPromptAction then
-						UseRefResult1.current = UsePromptEntriesModuleResultEntry.title
-						UseRefResult2.current = UsePromptEntriesModuleResultEntry.identifier
-					end
-					return
-				elseif FFlagPromptsModalSkipTelemetryModule and UsePromptEntriesModuleResultEntry ~= nil then
-					LogPromptModalSkippedModule.log(LogPromptModalSkippedModule.Reason.IncompleteEntry, EntryPoint, UsePromptEntriesModuleResultEntry)
-				end
-				return
-			elseif FFlagPromptsModalSkipTelemetryModule then
-				LogPromptModalSkippedModule.logAll(LogPromptModalSkippedModule.Reason.LegacyMetadata, EntryPoint, UsePromptEntriesModuleResult)
+		-- upvalues: UseSignalStateResult (copy), LogPromptModalSkippedModule (upval), EntryPoint (copy), UsePromptEntriesModuleResult (copy), UseSignalStateResult1 (copy), UsePromptEntriesModuleResultEntry (copy), UseModalSignalStoreModuleResult (copy), UseDispatchResult (copy), SetCentralOverlayFunction (upval), CentralOverlayType (upval), UseMemoResult (copy), FFlagPromptsImpressionUsesTitle (upval), FFlagSduiDismissPromptAction (upval), UseRefResult1 (copy), UseRefResult2 (copy)
+		if UseSignalStateResult then
+			LogPromptModalSkippedModule.logAll(LogPromptModalSkippedModule.Reason.AlreadyShown, EntryPoint, UsePromptEntriesModuleResult)
+			
+			return
+		end
+		if UseSignalStateResult1 then
+			LogPromptModalSkippedModule.logAll(LogPromptModalSkippedModule.Reason.LegacyMetadata, EntryPoint, UsePromptEntriesModuleResult)
+			
+			return
+		end
+		if UsePromptEntriesModuleResultEntry ~= nil and UsePromptEntriesModuleResultEntry.config ~= nil and UsePromptEntriesModuleResultEntry.identifier ~= nil and UsePromptEntriesModuleResultEntry.robloxComponentType ~= nil and UsePromptEntriesModuleResultEntry.title ~= nil then
+			UseModalSignalStoreModuleResult.setHasShown(EntryPoint, true)
+			LogPromptModalSkippedModule.markShown(EntryPoint, UsePromptEntriesModuleResultEntry)
+			UseDispatchResult(SetCentralOverlayFunction(CentralOverlayType.SduiPromptModal, {
+				configKey = UseMemoResult.configKey,
+				appPage = UseMemoResult.appPage,
+				modalId = UsePromptEntriesModuleResultEntry.identifier,
+				modalType = if FFlagPromptsImpressionUsesTitle then UsePromptEntriesModuleResultEntry.title else UsePromptEntriesModuleResultEntry.robloxComponentType
+			}))
+			
+			if FFlagSduiDismissPromptAction then
+				UseRefResult1.current = UsePromptEntriesModuleResultEntry.title
+				UseRefResult2.current = UsePromptEntriesModuleResultEntry.identifier
 			end
 			return
-		elseif FFlagPromptsModalSkipTelemetryModule then
-			LogPromptModalSkippedModule.logAll(LogPromptModalSkippedModule.Reason.AlreadyShown, EntryPoint, UsePromptEntriesModuleResult)
+		elseif UsePromptEntriesModuleResultEntry ~= nil then
+			LogPromptModalSkippedModule.log(LogPromptModalSkippedModule.Reason.IncompleteEntry, EntryPoint, UsePromptEntriesModuleResultEntry)
 		end
 	end, {
 		UseSignalStateResult, UseSignalStateResult1, UseDispatchResult,
 		UseModalSignalStoreModuleResult, UsePromptEntriesModuleResultEntry,
-		UseMemoResult, EntryPoint,
-		if FFlagPromptsModalSkipTelemetryModule then UsePromptEntriesModuleResult else nil
+		UseMemoResult, EntryPoint, UsePromptEntriesModuleResult
 	})
 	
 	if FFlagSduiDismissPromptAction then
@@ -364,10 +359,10 @@ local MemoResult = ReactModule.memo(function(p1)
 	end
 	local ScrollAwayEnabled = FFlagSduiSurfaceBannerScrollAwaySticky and (FFlagAppIaScrollAway and AppNavBarModule.getScrollAwayEnabled())
 	local HasUsePromptEntriesModuleResultEntry = UsePromptEntriesModuleResultEntry1 ~= nil or FFlagSduiSurfaceBannerAlwaysMounted
-	local Frame = nil
+	local Element = nil
 	
 	if IsPromptStyleMatch then
-		Frame = if FFlagSduiSystemBannerComponent and HasUsePromptEntriesModuleResultEntry and ScrollAwayEnabled then ReactModule.createElement(SurfaceBannerModule, {
+		Element = if FFlagSduiSystemBannerComponent and HasUsePromptEntriesModuleResultEntry and ScrollAwayEnabled then ReactModule.createElement(SurfaceBannerModule, {
 			identifier = if UsePromptEntriesModuleResultEntry1 then UsePromptEntriesModuleResultEntry1.identifier else nil,
 			configKey = UseMemoResult.configKey,
 			appPage = UseMemoResult.appPage,
@@ -398,7 +393,7 @@ local MemoResult = ReactModule.memo(function(p1)
 			})
 		}) else p1.surfaceBannerContent
 	elseif IsPromptStyleMatch1 then
-		Frame = if UsePromptEntriesModuleResultEntry2 then ReactModule.createElement(SduiFeatureEntryPoint, {
+		Element = if UsePromptEntriesModuleResultEntry2 then ReactModule.createElement(SduiFeatureEntryPoint, {
 			shouldDisplayLoading = false,
 			shouldDisplayError = false,
 			configKey = UseMemoResult.configKey,
@@ -412,28 +407,28 @@ local MemoResult = ReactModule.memo(function(p1)
 	if (FFlagHomepagePromptsPaddingFix or IsEntryPointMatch) and IsPromptStyleMatch1 then
 		local HasUsePromptEntriesModuleResultEntry1 = UsePromptEntriesModuleResult1[1] ~= nil
 		
-		if Frame ~= nil then
+		if Element ~= nil then
 			local HasTopPadding: boolean = HasUsePromptEntriesModuleResultEntry1 and p1.topPadding ~= nil
 			local HasBottomPadding = p1.bottomPadding ~= nil
-			Frame = ReactModule.createElement(View, {
+			Element = ReactModule.createElement(View, {
 				Size = UDim2.new(1, 0, 0, 0),
 				AutomaticSize = Enum.AutomaticSize.Y,
 				padding = {
 					top = if HasTopPadding then UDim.new(0, p1.topPadding) else nil,
 					bottom = if HasBottomPadding then UDim.new(0, p1.bottomPadding) else nil
 				}
-			}, { InlineBanner = Frame })
+			}, { InlineBanner = Element })
 		elseif HasUsePromptEntriesModuleResultEntry1 and p1.topPadding then
-			Frame = ReactModule.createElement("Frame", {
+			Element = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				Size = UDim2.new(1, 0, 0, p1.topPadding)
 			})
 		end
 	end
 	return if FFlagPromptsHandlerCoachmarkEnabled and Flag then ReactModule.createElement(ReactModule.Fragment, nil, {
-		Slot = Frame,
+		Slot = Element,
 		Coachmarks = ReactModule.createElement(CoachmarkRendererModule, { surfaceConfig = UseMemoResult, hasShownKey = EntryPoint })
-	}) else Frame
+	}) else Element
 end)
 
 function MemoResult.resetFetchedSessionsForTests()

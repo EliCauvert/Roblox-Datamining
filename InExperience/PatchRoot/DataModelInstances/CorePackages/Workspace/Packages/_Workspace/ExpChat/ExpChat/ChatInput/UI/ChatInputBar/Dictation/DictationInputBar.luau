@@ -5,6 +5,7 @@ local FoundationModule = require(Parent.Foundation)
 local FFlagExpChatDictationFTUXModule = require(ExpChat.Flags.FFlagExpChatDictationFTUX)
 local FFlagExpChatContinuousDictationIdleFadeModule = require(ExpChat.Flags.FFlagExpChatContinuousDictationIdleFade)
 local FFlagExpChatContinuousDictationIdleFadeModule1 = require(ExpChat.Flags.FFlagExpChatDictationFadeOverride) and FFlagExpChatContinuousDictationIdleFadeModule
+local FFlagExpChatChannelChipMaxWidthModule = require(ExpChat.Flags.FFlagExpChatChannelChipMaxWidth)
 local ConfigModule = require(ExpChat.Config)
 local ChannelChipModule = require(script.Parent.Parent.ChannelChip)
 local DictationFTUXModule = require(script.Parent.DictationFTUX)
@@ -26,7 +27,7 @@ local _ = function(p1, p2)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FoundationModule (copy), UseDictationInputBarModule (copy), DictationAffordancesModule (copy), ReactModule (copy), FFlagExpChatContinuousDictationIdleFadeModule1 (copy), UseDictationTextAreaModule (copy), ConfigModule (copy), StopCountdownModule (copy), ChannelChipModule (copy), DictationWaveformModule (copy), FFlagExpChatDictationFTUXModule (copy), DictationFTUXModule (copy)
+	-- upvalues: FoundationModule (copy), UseDictationInputBarModule (copy), DictationAffordancesModule (copy), ReactModule (copy), FFlagExpChatContinuousDictationIdleFadeModule1 (copy), UseDictationTextAreaModule (copy), ConfigModule (copy), StopCountdownModule (copy), ChannelChipModule (copy), FFlagExpChatChannelChipMaxWidthModule (copy), DictationWaveformModule (copy), FFlagExpChatDictationFTUXModule (copy), DictationFTUXModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseDictationInputBarModuleResult = UseDictationInputBarModule({
 		inputText = p1.inputText,
@@ -188,7 +189,8 @@ return ReactModule.memo(function(p1)
 			TextTransparency = UseDictationTextAreaModuleResult.textTransparency,
 			TextStrokeTransparency = UseDictationTextAreaModuleResult.textStrokeTransparency,
 			TextStrokeColor3 = p1.chatInputBarSettings.TextStrokeColor3,
-			TextWrapped = true,
+			TextTruncate = if FFlagExpChatChannelChipMaxWidthModule and p1.showPlaceholderText then Enum.TextTruncate.AtEnd else nil,
+			TextWrapped = not FFlagExpChatChannelChipMaxWidthModule or not p1.showPlaceholderText,
 			TextXAlignment = Enum.TextXAlignment.Left,
 			TextYAlignment = Enum.TextYAlignment.Top,
 			ZIndex = 2,
@@ -246,7 +248,7 @@ return ReactModule.memo(function(p1)
 			[ReactModule.Event.InputEnded] = MicGestureHandlers[ReactModule.Event.InputEnded]
 		}) else nil
 	})
-	config1.FTUX = if FFlagExpChatDictationFTUXModule and (UseDictationInputBarModuleResult.ftux and UseDictationInputBarModuleResult.ftux.shouldShow) then ReactModule.createElement(DictationFTUXModule, {
+	config1.FTUX = if FFlagExpChatDictationFTUXModule and UseDictationInputBarModuleResult.ftux and UseDictationInputBarModuleResult.ftux.shouldShow then ReactModule.createElement(DictationFTUXModule, {
 		anchorRef = UseDictationInputBarModuleResult.micButtonSlotRef,
 		onDismiss = if FFlagExpChatDictationFTUXModule then UseDictationInputBarModuleResult.ftux.dismiss else nil
 	}) else nil

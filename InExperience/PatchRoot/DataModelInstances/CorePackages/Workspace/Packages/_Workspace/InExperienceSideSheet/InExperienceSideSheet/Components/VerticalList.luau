@@ -12,13 +12,12 @@ local ShouldShowInviteFriendsInSideSheetModule = require(InExperienceSideSheet.U
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagAddInviteFriendsIntegration = SharedFlagsModule.FFlagAddInviteFriendsIntegration
 local FFlagHidePeoplePageInviteFriends = SharedFlagsModule.FFlagHidePeoplePageInviteFriends
-local FFlagSideSheetFocusNav = SharedFlagsModule.FFlagSideSheetFocusNav
 local FlagsModule = require(InExperienceSideSheet.Flags)
 local FFlagKeepSideSheetOpenBesideMenu = FlagsModule.FFlagKeepSideSheetOpenBesideMenu
 local FFlagSideSheetOpenPeoplePage = FlagsModule.FFlagSideSheetOpenPeoplePage
 
 return ReactModule.memo(function(p1)
-	-- upvalues: SignalsReactModule (copy), FFlagSideSheetOpenPeoplePage (copy), GetDidSideSheetOpenWithPeoplePageModule (copy), FFlagHidePeoplePageInviteFriends (copy), FFlagAddInviteFriendsIntegration (copy), FFlagKeepSideSheetOpenBesideMenu (copy), ConstantsModule (copy), ShouldShowInviteFriendsInSideSheetModule (copy), ReactModule (copy), VerticalItemModule (copy), FFlagSideSheetFocusNav (copy), View (copy)
+	-- upvalues: SignalsReactModule (copy), FFlagSideSheetOpenPeoplePage (copy), GetDidSideSheetOpenWithPeoplePageModule (copy), FFlagHidePeoplePageInviteFriends (copy), FFlagAddInviteFriendsIntegration (copy), FFlagKeepSideSheetOpenBesideMenu (copy), ConstantsModule (copy), ShouldShowInviteFriendsInSideSheetModule (copy), ReactModule (copy), VerticalItemModule (copy), View (copy)
 	local UseSignalStateResult = if FFlagSideSheetOpenPeoplePage then SignalsReactModule.useSignalState(GetDidSideSheetOpenWithPeoplePageModule) else false
 	local Inverted = not (FFlagHidePeoplePageInviteFriends and FFlagAddInviteFriendsIntegration)
 	local Elements = {}
@@ -34,8 +33,8 @@ return ReactModule.memo(function(p1)
 				layoutOrder = LayoutOrder,
 				onActivated = value.activated,
 				icon = value.component,
-				disableGamepadDirections = if FFlagSideSheetFocusNav then { left = true, right = not p1.allowRightFocusEscape } else nil,
-				firstIntegrationToFocusCallback = if FFlagSideSheetFocusNav and LayoutOrder == 1 then p1.firstIntegrationToFocusCallback else nil
+				disableGamepadDirections = { left = true, right = not p1.allowRightFocusEscape },
+				firstIntegrationToFocusCallback = if LayoutOrder == 1 then p1.firstIntegrationToFocusCallback else nil
 			})
 		end
 	end

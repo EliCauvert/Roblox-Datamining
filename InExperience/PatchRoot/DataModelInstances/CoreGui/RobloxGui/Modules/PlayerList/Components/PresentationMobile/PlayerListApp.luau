@@ -27,7 +27,6 @@ local EventConnectionsModule = require(Connection.EventConnections)
 local ContextActionsBinderModule = require(Connection.ContextActionsBinder)
 local WithLayoutValuesFunction = require(Connection.LayoutValues).WithLayoutValues
 local FFlagPlayerListFixMobileScrollingModule = require(Parent1.Flags.FFlagPlayerListFixMobileScrolling)
-local FFlagEnableMobilePlayerListOnConsole = PlayerListModule.Flags.FFlagEnableMobilePlayerListOnConsole
 local config = { dampingRatio = 1, frequency = 4 }
 
 local function _(p1, p2, p3, p4, p5)
@@ -36,21 +35,17 @@ end
 
 local PlayerListApp = RoactModule.PureComponent:extend("PlayerListApp")
 
-local function playerListSizeFromViewportSize(p1, Vector, UiScale, PlayerListSizeMin, PlayerListSizeMax): UDim2
-	-- upvalues: FFlagEnableMobilePlayerListOnConsole (copy), EnabledResult (copy), ConstantsModule (copy)
+local function playerListSizeFromViewportSize(p1, Vector, PlayerListSizeMin, PlayerListSizeMax): UDim2
+	-- upvalues: EnabledResult (copy), ConstantsModule (copy)
 	local Smallest = math.min(Vector.x, Vector.y)
 	local Largest = math.max(Vector.x, Vector.y)
 	local Value = (Smallest - 320) * 60 / 55 + 270
 	local Value1 = (Largest - 480) * 46 / 190 + 434
-	local PlayerListSizeMin1 = if FFlagEnableMobilePlayerListOnConsole and Value > 500 then PlayerListSizeMin else math.clamp(Value, math.min(270, Smallest - 24), 500)
-	local PlayerListSizeMax1 = if FFlagEnableMobilePlayerListOnConsole and Value1 > 600 then PlayerListSizeMax else math.clamp(Value1, math.min(434, Largest - 24), 600)
+	local PlayerListSizeMin1 = if Value > 500 then PlayerListSizeMin else math.clamp(Value, math.min(270, Smallest - 24), 500)
+	local PlayerListSizeMax1 = if Value1 > 600 then PlayerListSizeMax else math.clamp(Value1, math.min(434, Largest - 24), 600)
 	local XOffset = Vector.y < Vector.x and PlayerListSizeMax1 or PlayerListSizeMin1
 	local YOffset = Vector.y > Vector.x and PlayerListSizeMax1 or PlayerListSizeMin1
 	
-	if not FFlagEnableMobilePlayerListOnConsole then
-		XOffset *= UiScale
-		YOffset *= UiScale
-	end
 	if EnabledResult and Vector.y < Vector.x then
 		YOffset -= ConstantsModule.TopBarHeight * p1.state.UiScale - 24
 	end
@@ -177,18 +172,17 @@ function PlayerListApp.renderBodyChildren(p1, _, p2)
 end
 
 function PlayerListApp.render(p1)
-	-- upvalues: RoactModule (copy), ContextActionsBinderModule (copy), WithLayoutValuesFunction (copy), FFlagEnableMobilePlayerListOnConsole (copy), Players (copy), getTeamCount (copy), ConstantsModule (copy), PlayerListDisplayContainerModule (copy), EventConnectionsModule (copy), FFlagPlayerListFixMobileScrollingModule (copy), PlayerDropDownModule (copy), EnabledResult (copy), playerListSizeFromViewportSize (copy)
-	return if p1.state.visible then WithLayoutValuesFunction(function(p2)
-		-- upvalues: FFlagEnableMobilePlayerListOnConsole (upval), p1 (copy), Players (upval), getTeamCount (upval), ConstantsModule (upval), RoactModule (upval), PlayerListDisplayContainerModule (upval), EventConnectionsModule (upval), ContextActionsBinderModule (upval), FFlagPlayerListFixMobileScrollingModule (upval), PlayerDropDownModule (upval), EnabledResult (upval), playerListSizeFromViewportSize (upval)
-		if FFlagEnableMobilePlayerListOnConsole then
-			p2 = p1.props.layoutValues
-		end
+	-- upvalues: RoactModule (copy), ContextActionsBinderModule (copy), WithLayoutValuesFunction (copy), Players (copy), getTeamCount (copy), ConstantsModule (copy), PlayerListDisplayContainerModule (copy), EventConnectionsModule (copy), FFlagPlayerListFixMobileScrollingModule (copy), PlayerDropDownModule (copy), EnabledResult (copy), playerListSizeFromViewportSize (copy)
+	return if p1.state.visible then WithLayoutValuesFunction(function()
+		-- upvalues: p1 (copy), Players (upval), getTeamCount (upval), ConstantsModule (upval), RoactModule (upval), PlayerListDisplayContainerModule (upval), EventConnectionsModule (upval), ContextActionsBinderModule (upval), FFlagPlayerListFixMobileScrollingModule (upval), PlayerDropDownModule (upval), EnabledResult (upval), playerListSizeFromViewportSize (upval)
+		local LayoutValues = p1.props.layoutValues
 		local EntrySizeX = nil
-		if p2.IsTenFoot then
-			EntrySizeX = p2.EntrySizeX
+		
+		if LayoutValues.IsTenFoot then
+			EntrySizeX = LayoutValues.EntrySizeX
 		else
-			EntrySizeX = p2.EntryBaseSizeX + 4 * p2.EntrySizeIncreasePerStat
-			local NewContainerPadding = p2.ContainerPadding * 2 + (p2.PlayerDropDownSizeXMobile + p2.PlayerDropDownOffset)
+			EntrySizeX = LayoutValues.EntryBaseSizeX + 4 * LayoutValues.EntrySizeIncreasePerStat
+			local NewContainerPadding = LayoutValues.ContainerPadding * 2 + (LayoutValues.PlayerDropDownSizeXMobile + LayoutValues.PlayerDropDownOffset)
 			
 			if p1.props.screenSizeX - NewContainerPadding < EntrySizeX then
 				EntrySizeX = p1.props.screenSizeX - NewContainerPadding
@@ -232,7 +226,7 @@ function PlayerListApp.render(p1)
 			BodyPadding = if EnabledResult and p1.props.screenSizeY < p1.props.screenSizeX then RoactModule.createElement("UIPadding", { PaddingTop = UDim.new(0, ScaledTopBarHeight) }) else nil,
 			BodyBackground = RoactModule.createElement("Frame", {
 				BorderSizePixel = 0,
-				Size = playerListSizeFromViewportSize(p1, Vector2.new(p1.props.screenSizeX, p1.props.screenSizeY), p1.state.UiScale, p2.PlayerListSizeMin, p2.PlayerListSizeMax),
+				Size = playerListSizeFromViewportSize(p1, Vector2.new(p1.props.screenSizeX, p1.props.screenSizeY), LayoutValues.PlayerListSizeMin, LayoutValues.PlayerListSizeMax),
 				AnchorPoint = Vector2.new(0.5, 0.5),
 				Position = UDim2.new(0.5, 0, 0.5, 0),
 				BackgroundColor3 = Color3.fromRGB(17, 18, 20),
@@ -303,11 +297,9 @@ end, function(Callback)
 		end
 	}
 end)(function(p1)
-	-- upvalues: FFlagEnableMobilePlayerListOnConsole (copy), UseLayoutValuesFunction (copy), UseTokensFunction (copy), RoactModule (copy), PlayerListApp (copy), CryoModule (copy)
-	local UseLayoutValuesResult = if FFlagEnableMobilePlayerListOnConsole then UseLayoutValuesFunction() else nil
-	
+	-- upvalues: UseLayoutValuesFunction (copy), UseTokensFunction (copy), RoactModule (copy), PlayerListApp (copy), CryoModule (copy)
 	return RoactModule.createElement(PlayerListApp, CryoModule.Dictionary.join(p1, {
-		layoutValues = if FFlagEnableMobilePlayerListOnConsole then UseLayoutValuesResult else nil,
+		layoutValues = UseLayoutValuesFunction(),
 		tokens = UseTokensFunction()
 	}))
 end)

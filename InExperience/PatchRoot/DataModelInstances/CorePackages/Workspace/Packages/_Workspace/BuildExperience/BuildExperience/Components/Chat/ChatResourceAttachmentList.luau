@@ -11,6 +11,7 @@ local FFlagBuildChatAttachmentsInComposerModule = require(BuildExperience.Flags.
 local FFlagBuildChatAttachTextFilesModule = require(BuildExperience.Flags.FFlagBuildChatAttachTextFiles)
 local FFlagBuildChatCompactMessageAttachmentsModule = require(BuildExperience.Flags.FFlagBuildChatCompactMessageAttachments)
 local FFlagBuildChatResourceAttachmentTilesModule = require(BuildExperience.Flags.FFlagBuildChatResourceAttachmentTiles)
+local FFlagBuildLibraryAttachPhotosAndFilesModule = require(BuildExperience.Flags.FFlagBuildLibraryAttachPhotosAndFiles)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local PastedTextAttachmentModule = require(BuildExperience.Chat.pastedTextAttachment)
 local PickedTextFileAttachmentModule = require(BuildExperience.Chat.pickedTextFileAttachment)
@@ -26,7 +27,7 @@ local ChipSize = FoundationModule.Enums.ChipSize
 local ChipVariant = FoundationModule.Enums.ChipVariant
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: FFlagBuildChatAttachmentsInComposerModule (copy), FFlagBuildChatCompactMessageAttachmentsModule (copy), UseAttachmentPreviewModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), ReactModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildExperienceInertResourceAttachmentChipModule (copy), FFlagBuildExperienceLibrary (copy), PastedTextAttachmentModule (copy), PickedTextFileAttachmentModule (copy), PastedTextTileModule (copy), ReleaseFocusedTextBoxModule (copy), TextFileTileModule (copy), FFlagBuildChatResourceAttachmentTilesModule (copy), ResourceTileModule (copy), Chip (copy), ChipSize (copy), FoundationModule (copy), ChipVariant (copy), ChatTextAttachmentPreviewSheetModule (copy), View (copy)
+	-- upvalues: FFlagBuildChatAttachmentsInComposerModule (copy), FFlagBuildChatCompactMessageAttachmentsModule (copy), UseAttachmentPreviewModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), ReactModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildExperienceInertResourceAttachmentChipModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), PastedTextAttachmentModule (copy), PickedTextFileAttachmentModule (copy), PastedTextTileModule (copy), ReleaseFocusedTextBoxModule (copy), TextFileTileModule (copy), FFlagBuildChatResourceAttachmentTilesModule (copy), ResourceTileModule (copy), Chip (copy), ChipSize (copy), FoundationModule (copy), ChipVariant (copy), ChatTextAttachmentPreviewSheetModule (copy), View (copy)
 	local Elements = {}
 	local TestId = Frame.testId or "ChatResourceAttachmentList"
 	local IsIsSingleRow: boolean = FFlagBuildChatAttachmentsInComposerModule and Frame.isSingleRow == true
@@ -48,76 +49,90 @@ return ReactModule.memo(function(Frame)
 	end
 	local NoOnActivateAttachment: boolean = if FFlagBuildExperienceInertResourceAttachmentChipModule then Frame.onActivateAttachment == nil else FFlagBuildExperienceLibrary and (Frame.onRemove == nil and Frame.onActivateAttachment == nil)
 	for LayoutOrder, attachment in Frame.attachments do
-		local OnRemoveFunction = Frame.onRemove
+		local OnRemove = if FFlagBuildLibraryAttachPhotosAndFilesModule and Frame.isRemovable ~= nil and not Frame.isRemovable(attachment) then nil else Frame.onRemove
 		local OnActivateAttachmentFunction = Frame.onActivateAttachment
+		local NoOnActivateAttachmentFunction = if FFlagBuildLibraryAttachPhotosAndFilesModule then if FFlagBuildExperienceInertResourceAttachmentChipModule then OnActivateAttachmentFunction == nil else FFlagBuildExperienceLibrary and (OnRemove == nil and OnActivateAttachmentFunction == nil) else nil
 		local PastedText = if FFlagBuildChatPasteAsAttachmentModule then PastedTextAttachmentModule.getPastedText(attachment) else nil
 		local FileName = if FFlagBuildChatAttachTextFilesModule then PickedTextFileAttachmentModule.getFileName(attachment) else nil
-		Elements[`Attachment-{LayoutOrder}`] = if FFlagBuildChatPasteAsAttachmentModule and PastedText ~= nil then ReactModule.createElement(PastedTextTileModule, {
-			LayoutOrder = LayoutOrder,
-			text = PastedText,
-			onActivated = if FFlagBuildChatCompactMessageAttachmentsModule then UseAttachmentPreviewModuleResult.getOpenPreview(attachment) else function()
-				-- upvalues: ReleaseFocusedTextBoxModule (upval), Callback (ref), PastedText (copy)
-				ReleaseFocusedTextBoxModule()
-				Callback(PastedText)
-			end,
-			onRemove = if OnRemoveFunction == nil then nil else function()
-				-- upvalues: OnRemoveFunction (copy), LayoutOrder (copy)
-				OnRemoveFunction(LayoutOrder)
-			end,
-			testId = `{TestId}.Attachment.{LayoutOrder}`
-		}) elseif FFlagBuildChatAttachTextFilesModule and FileName ~= nil then ReactModule.createElement(TextFileTileModule, {
-			LayoutOrder = LayoutOrder,
-			fileName = FileName,
-			status = if attachment.type == "resource" then attachment.loadStatus else nil,
-			onActivated = if FFlagBuildChatCompactMessageAttachmentsModule then UseAttachmentPreviewModuleResult.getOpenPreview(attachment) else function()
-				-- upvalues: Callback1 (ref), attachment (copy)
-				Callback1(attachment)
-			end,
-			onRemove = if OnRemoveFunction == nil then nil else function()
-				-- upvalues: OnRemoveFunction (copy), LayoutOrder (copy)
-				OnRemoveFunction(LayoutOrder)
-			end,
-			testId = `{TestId}.Attachment.{LayoutOrder}`
-		}) elseif FFlagBuildChatResourceAttachmentTilesModule then ReactModule.createElement(ResourceTileModule, {
-			LayoutOrder = LayoutOrder,
-			attachment = attachment,
-			onActivated = if OnActivateAttachmentFunction == nil then nil else function()
-				-- upvalues: OnActivateAttachmentFunction (copy), LayoutOrder (copy)
-				OnActivateAttachmentFunction(LayoutOrder)
-			end,
-			onRemove = if OnRemoveFunction == nil then nil else function()
-				-- upvalues: OnRemoveFunction (copy), LayoutOrder (copy)
-				OnRemoveFunction(LayoutOrder)
-			end,
-			testId = `{TestId}.Attachment.{LayoutOrder}`
-		}) else ReactModule.createElement(Chip, {
-			LayoutOrder = LayoutOrder,
-			onActivated = if NoOnActivateAttachment then nil else function()
-				-- upvalues: OnActivateAttachmentFunction (copy), LayoutOrder (copy), OnRemoveFunction (copy)
-				if OnActivateAttachmentFunction ~= nil then
+		local AttachmentName: string = `Attachment-{LayoutOrder}`
+		local Element = nil
+		
+		if FFlagBuildChatPasteAsAttachmentModule and PastedText ~= nil then
+			Element = ReactModule.createElement(PastedTextTileModule, {
+				LayoutOrder = LayoutOrder,
+				text = PastedText,
+				onActivated = if FFlagBuildChatCompactMessageAttachmentsModule then UseAttachmentPreviewModuleResult.getOpenPreview(attachment) else function()
+					-- upvalues: ReleaseFocusedTextBoxModule (upval), Callback (ref), PastedText (copy)
+					ReleaseFocusedTextBoxModule()
+					Callback(PastedText)
+				end,
+				onRemove = if OnRemove == nil then nil else function()
+					-- upvalues: OnRemove (copy), LayoutOrder (copy)
+					OnRemove(LayoutOrder)
+				end,
+				testId = `{TestId}.Attachment.{LayoutOrder}`
+			})
+		elseif FFlagBuildChatAttachTextFilesModule and FileName ~= nil then
+			Element = ReactModule.createElement(TextFileTileModule, {
+				LayoutOrder = LayoutOrder,
+				fileName = FileName,
+				status = if attachment.type == "resource" then attachment.loadStatus else nil,
+				onActivated = if FFlagBuildChatCompactMessageAttachmentsModule then UseAttachmentPreviewModuleResult.getOpenPreview(attachment) else function()
+					-- upvalues: Callback1 (ref), attachment (copy)
+					Callback1(attachment)
+				end,
+				onRemove = if OnRemove == nil then nil else function()
+					-- upvalues: OnRemove (copy), LayoutOrder (copy)
+					OnRemove(LayoutOrder)
+				end,
+				testId = `{TestId}.Attachment.{LayoutOrder}`
+			})
+		elseif FFlagBuildChatResourceAttachmentTilesModule then
+			Element = ReactModule.createElement(ResourceTileModule, {
+				LayoutOrder = LayoutOrder,
+				attachment = attachment,
+				onActivated = if OnActivateAttachmentFunction == nil then nil else function()
+					-- upvalues: OnActivateAttachmentFunction (copy), LayoutOrder (copy)
 					OnActivateAttachmentFunction(LayoutOrder)
-					
-					return
-				end
-				if OnRemoveFunction ~= nil then
-					OnRemoveFunction(LayoutOrder)
-				end
-			end,
-			Selectable = not NoOnActivateAttachment and nil,
-			size = ChipSize.Small,
-			text = if attachment.type == "resource_link" then attachment.name else attachment.resource.uri,
-			trailing = if OnRemoveFunction == nil then nil elseif NoOnActivateAttachment or OnActivateAttachmentFunction ~= nil then {
-				iconName = FoundationModule.Enums.IconName.X,
-				onActivated = function()
-					-- upvalues: OnRemoveFunction (copy), LayoutOrder (copy)
-					OnRemoveFunction(LayoutOrder)
-				end
-			} else FoundationModule.Enums.IconName.X,
-			variant = ChipVariant.Standard,
-			testId = `{TestId}.Attachment.{LayoutOrder}`
-		})
+				end,
+				onRemove = if OnRemove == nil then nil else function()
+					-- upvalues: OnRemove (copy), LayoutOrder (copy)
+					OnRemove(LayoutOrder)
+				end,
+				testId = `{TestId}.Attachment.{LayoutOrder}`
+			})
+		else
+			local NoOnActivateAttachmentFunction1 = if FFlagBuildLibraryAttachPhotosAndFilesModule then NoOnActivateAttachmentFunction else NoOnActivateAttachment
+			Element = ReactModule.createElement(Chip, {
+				LayoutOrder = LayoutOrder,
+				onActivated = if NoOnActivateAttachmentFunction1 then nil else function()
+					-- upvalues: OnActivateAttachmentFunction (copy), LayoutOrder (copy), OnRemove (copy)
+					if OnActivateAttachmentFunction ~= nil then
+						OnActivateAttachmentFunction(LayoutOrder)
+						
+						return
+					end
+					if OnRemove ~= nil then
+						OnRemove(LayoutOrder)
+					end
+				end,
+				Selectable = not (if FFlagBuildLibraryAttachPhotosAndFilesModule then NoOnActivateAttachmentFunction else NoOnActivateAttachment) and nil,
+				size = ChipSize.Small,
+				text = if attachment.type == "resource_link" then attachment.name else attachment.resource.uri,
+				trailing = if OnRemove == nil then nil elseif (if FFlagBuildLibraryAttachPhotosAndFilesModule then NoOnActivateAttachmentFunction else NoOnActivateAttachment) or OnActivateAttachmentFunction ~= nil then {
+					iconName = FoundationModule.Enums.IconName.X,
+					onActivated = function()
+						-- upvalues: OnRemove (copy), LayoutOrder (copy)
+						OnRemove(LayoutOrder)
+					end
+				} else FoundationModule.Enums.IconName.X,
+				variant = ChipVariant.Standard,
+				testId = `{TestId}.Attachment.{LayoutOrder}`
+			})
+		end
+		Elements[AttachmentName] = Element
 	end
-	Elements.PastedTextPreview = if FFlagBuildChatCompactMessageAttachmentsModule or not FFlagBuildChatPasteAsAttachmentModule or Text == nil then nil else ReactModule.createElement(ChatTextAttachmentPreviewSheetModule, {
+	Elements.PastedTextPreview = if FFlagBuildChatCompactMessageAttachmentsModule or (not FFlagBuildChatPasteAsAttachmentModule or Text == nil) then nil else ReactModule.createElement(ChatTextAttachmentPreviewSheetModule, {
 		text = Text,
 		title = UseLocalizationResult.pastedTextTitle,
 		onClose = function()

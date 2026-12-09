@@ -14,6 +14,7 @@ local UseHardwareInsetsModule = require(script.Parent.useHardwareInsets)
 local FFlagBuildCheckGamePermissionsModule = require(BuildExperience.Flags.FFlagBuildCheckGamePermissions)
 local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
 local FFlagBuildPublishSheetReturnOnBackModule = require(BuildExperience.Flags.FFlagBuildPublishSheetReturnOnBack)
+local FFlagBuildExperienceLibraryAppTheme = require(Parent.SharedFlags).FFlagBuildExperienceLibraryAppTheme
 local FFlagBuildExperienceInExperienceEntryTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceInExperienceEntryTelemetry)
 local GetInExperienceEventIdsModule = require(BuildExperience.Telemetry.getInExperienceEventIds)
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
@@ -107,7 +108,7 @@ local function createToolbarButtons(p1, UseResult, p2, p3)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), GetCurrentExperienceProjectModule (copy), FFlagBuildExperienceInExperienceEntryTelemetryModule (copy), SendBuildExperienceEventModule (copy), GetInExperienceEventIdsModule (copy), UseTokensFunction (copy), UsePreferencesFunction (copy), UseOverlayFunction (copy), UseHardwareInsetsModule (copy), DisplayModule (copy), CoreGuiCommonModule (copy), SignalsReactModule (copy), MotionModule (copy), FFlagBuildExperienceInGameShellComposer (copy), View (copy), noop (copy), StateLayerAffordance (copy), createToolbarButtons (copy), Image (copy), InGameBuildShellComposerModule (copy), FFlagBuildExperienceComposerDictationModule (copy), FoundationModule (copy), PublishSheetControllerModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), BuildPillMenuPageHostModule (copy)
+	-- upvalues: ReactModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), GetCurrentExperienceProjectModule (copy), FFlagBuildExperienceInExperienceEntryTelemetryModule (copy), SendBuildExperienceEventModule (copy), GetInExperienceEventIdsModule (copy), UseTokensFunction (copy), UsePreferencesFunction (copy), UseOverlayFunction (copy), UseHardwareInsetsModule (copy), DisplayModule (copy), CoreGuiCommonModule (copy), SignalsReactModule (copy), MotionModule (copy), FFlagBuildExperienceLibraryAppTheme (copy), FoundationModule (copy), FFlagBuildExperienceInGameShellComposer (copy), View (copy), noop (copy), StateLayerAffordance (copy), createToolbarButtons (copy), Image (copy), InGameBuildShellComposerModule (copy), FFlagBuildExperienceComposerDictationModule (copy), PublishSheetControllerModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), BuildPillMenuPageHostModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(nil)
@@ -153,7 +154,8 @@ return function(p1)
 	end, {})
 	local UseTokensResult = UseTokensFunction()
 	local ReducedMotion = UsePreferencesFunction().reducedMotion
-	local UseHardwareInsetsModuleResult = UseHardwareInsetsModule((UseOverlayFunction()))
+	local UseOverlayResult = UseOverlayFunction()
+	local UseHardwareInsetsModuleResult = UseHardwareInsetsModule(UseOverlayResult)
 	local DisplayStore = DisplayModule.GetDisplayStore(false)
 	local KeepOutAreasStore = CoreGuiCommonModule.Stores.GetKeepOutAreasStore(false)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(DisplayStore.getGuiInset)
@@ -288,7 +290,12 @@ return function(p1)
 		-- upvalues: IsNotUseSignalStateResultMatch (copy), IsYBelow (copy), UseStateResult8 (copy), UseStateResult7 (copy)
 		return if IsNotUseSignalStateResultMatch then UDim2.fromOffset(0, 0) else UDim2.fromOffset((if IsYBelow then UseStateResult8 else 0) * p2, (if IsYBelow then 0 else UseStateResult7) * p2)
 	end)
-	local Surface100 = UseTokensResult.Color.Surface.Surface_100
+	local IsKeepToolbarDark: boolean = FFlagBuildExperienceLibraryAppTheme and p1.keepToolbarDark == true
+	local UseMemoResult1 = if FFlagBuildExperienceLibraryAppTheme then ReactModule.useMemo(function()
+		-- upvalues: IsKeepToolbarDark (copy), FoundationModule (upval)
+		return if IsKeepToolbarDark then FoundationModule.Utility.getTokens(FoundationModule.Enums.ColorMode.Dark) else nil
+	end, { IsKeepToolbarDark }) else nil
+	local Surface100 = if UseMemoResult1 == nil then UseTokensResult.Color.Surface.Surface_100 else UseMemoResult1.Color.Surface.Surface_100
 	local MapResult6 = Progress:map(function(p2)
 		-- upvalues: Surface100 (copy)
 		return {
@@ -436,6 +443,23 @@ return function(p1)
 	})
 	local NewTop = UseHardwareInsetsModuleResult.top + UseSignalStateResult.top
 	
+	if IsKeepToolbarDark then
+		local ScreenGui = if UseOverlayResult == nil then nil else UseOverlayResult:FindFirstAncestorWhichIsA("ScreenGui")
+		local CreateElementFunction = ReactModule.createElement
+		local config = {
+			testId = "in-game-build-shell-dark-toolbar-scope",
+			Size = UDim2.fromScale(1, 1)
+		}
+		local t = {}
+		t.DarkToolbar = ReactModule.createElement(FoundationModule.FoundationProvider, {
+			colorMode = FoundationModule.Enums.ColorMode.Dark,
+			overlayGui = {
+				DisplayOrder = if ScreenGui == nil then nil else ScreenGui.DisplayOrder
+			},
+			preferences = { reducedMotion = ReducedMotion }
+		}, Element)
+		Element = CreateElementFunction(View, config, t)
+	end
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Shell = Element,
 		PublishOverlay = if UseStateResult3 == nil or p1.isLibraryMode then nil else ReactModule.createElement(View, {

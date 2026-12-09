@@ -19,6 +19,7 @@ local UseTypedQueryBindingModule = require(script.Parent.useTypedQueryBinding)
 local UseHardwareInsetsModule = require(BuildExperience.Components.ChatSheet.useHardwareInsets)
 local FFlagBuildExperienceLibrary = require(Parent.SharedFlags).FFlagBuildExperienceLibrary
 local FFlagBuildExperienceLibraryHeaderTopPaddingModule = require(BuildExperience.Flags.FFlagBuildExperienceLibraryHeaderTopPadding)
+local FFlagBuildExperienceLibraryPolish1204Module = require(BuildExperience.Flags.FFlagBuildExperienceLibraryPolish1204)
 local config = {
 	Top = {
 		UDim2.fromOffset(-10000, -10000),
@@ -33,7 +34,7 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: FoundationModule (copy), UseHardwareInsetsModule (copy), ReactModule (copy), MotionModule (copy), ReleaseFocusWithinModule (copy), UseTypedQueryBindingModule (copy), config (copy), View (copy), FFlagBuildExperienceLibraryHeaderTopPaddingModule (copy), IconButton (copy), FFlagBuildExperienceLibrary (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), Text (copy), SearchBarContainerModule (copy), Button (copy), SegmentedControl (copy), LibraryWorldBackdropViewModule (copy)
+	-- upvalues: FoundationModule (copy), UseHardwareInsetsModule (copy), ReactModule (copy), MotionModule (copy), ReleaseFocusWithinModule (copy), UseTypedQueryBindingModule (copy), config (copy), View (copy), FFlagBuildExperienceLibraryHeaderTopPaddingModule (copy), IconButton (copy), FFlagBuildExperienceLibrary (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), Text (copy), SearchBarContainerModule (copy), FFlagBuildExperienceLibraryPolish1204Module (copy), Button (copy), SegmentedControl (copy), LibraryWorldBackdropViewModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local ReducedMotion = FoundationModule.Hooks.usePreferences().reducedMotion
 	local Bottom = UseHardwareInsetsModule().bottom
@@ -128,7 +129,7 @@ return function(p1)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseRefResult2 = ReactModule.useRef(nil)
 	
-	local function v44(p2): boolean
+	local function v45(p2): boolean
 		-- upvalues: UseRefResult2 (copy)
 		local Current = UseRefResult2.current
 		
@@ -265,8 +266,8 @@ return function(p1)
 						UseStateResult2_1(nil)
 					end,
 					onFocusLost = function(p2)
-						-- upvalues: UseTypedQueryBindingModuleResult (copy), v44 (copy), UseStateResult2_1 (copy)
-						if UseTypedQueryBindingModuleResult:getValue() == "" and not v44(p2) then
+						-- upvalues: UseTypedQueryBindingModuleResult (copy), v45 (copy), UseStateResult2_1 (copy)
+						if UseTypedQueryBindingModuleResult:getValue() == "" and not v45(p2) then
 							UseStateResult2_1(nil)
 						end
 					end,
@@ -279,8 +280,8 @@ return function(p1)
 				Text = Title
 			}),
 			Search = if HasQuery and not IsUseStateResultMatch1 then ReactModule.createElement(IconButton, {
-				LayoutOrder = 3,
 				testId = "Library.Experience.Search.Action",
+				LayoutOrder = if FFlagBuildExperienceLibraryPolish1204Module then 4 else 3,
 				icon = IconName.MagnifyingGlass,
 				onActivated = function()
 					-- upvalues: UseStateResult2_1 (copy), Title (copy)
@@ -290,15 +291,15 @@ return function(p1)
 				variant = ButtonVariant.Utility
 			}) else nil,
 			SelectAll = if p1.isOpen and p1.onSelectAll ~= nil and p1.selectAllLabel ~= nil then ReactModule.createElement(Button, {
-				LayoutOrder = 4,
 				testId = "Library.Experience.SelectAll",
+				LayoutOrder = if FFlagBuildExperienceLibraryPolish1204Module then 3 else 4,
 				text = p1.selectAllLabel,
 				onActivated = function()
 					-- upvalues: ReleaseFocusWithinModule (upval), UseRefResult1 (copy), p1 (copy)
 					ReleaseFocusWithinModule(UseRefResult1.current)
 					p1.onSelectAll()
 				end,
-				size = InputSize.Medium,
+				size = if FFlagBuildExperienceLibraryPolish1204Module then InputSize.Large else InputSize.Medium,
 				variant = ButtonVariant.Utility
 			}) else nil
 		}),
@@ -327,7 +328,7 @@ return function(p1)
 						p1.onShowWorld()
 					end
 				end,
-				size = InputSize.Medium
+				size = if FFlagBuildExperienceLibraryPolish1204Module then InputSize.Large else InputSize.Medium
 			})
 		}) else nil,
 		Content = ReactModule.createElement(View, {
@@ -360,7 +361,7 @@ return function(p1)
 					["bg-surface-0"] = WorldCutout == nil
 				}
 			}, p1.children),
-			WorldViewport = if p1.isOpen or IsTransitioning or p1.onWorldViewportChanged == nil then nil else ReactModule.createElement(View, {
+			WorldViewport = if p1.isOpen or (IsTransitioning or p1.onWorldViewportChanged == nil) then nil else ReactModule.createElement(View, {
 				ZIndex = 3,
 				tag = "size-full",
 				testId = "Library.Experience.WorldViewport",

@@ -38,7 +38,6 @@ local UseRestoredVoiceoverCheckModule = require(MomentsCreation.Hooks.useRestore
 local UseDescriptionKeyboardInsetModule = require(MomentsCreation.Hooks.useDescriptionKeyboardInset)
 local GetFFlagMomentsStickerButtonFunction = MomentsCommonModule.Flags.GetFFlagMomentsStickerButton
 local GetFFlagMomentsTTSAudioOverlayModule = require(MomentsCreation.Flags.GetFFlagMomentsTTSAudioOverlay)
-local FFlagMomentsReframeToolModule = require(MomentsCreation.Flags.FFlagMomentsReframeTool)
 local GetFFlagMomentsTTSCoachmarkModule = require(MomentsCreation.Flags.GetFFlagMomentsTTSCoachmark)
 local FFlagMomentsTTSDraftRestoreModule = require(MomentsCreation.Flags.FFlagMomentsTTSDraftRestore)
 local GetFFlagMomentsCreationCloseButtonZIndexFixModule = require(MomentsCreation.Flags.GetFFlagMomentsCreationCloseButtonZIndexFix)
@@ -82,7 +81,6 @@ local IsTextFilteredModule = require(MomentsCreation.Moderation.isTextFiltered)
 local MusicChipModule = require(MomentsCreation.Components.MusicChip)
 local v1 = require(Parent.MomentsCommon.isStudio)()
 local SampleCapturesModule1 = if v1 then SampleCapturesModule else {}
-local _Vector2 = Vector2.new(1120, 920)
 
 local function noopActivated() end
 
@@ -106,7 +104,7 @@ local function GallerySourceView(p1)
 end
 
 local function CreationFlowContent(p1)
-	-- upvalues: UseCreationControllerFunction (copy), GetFFlagMomentsCreationSaveDraftFunction (copy), UseDraftRestoreEffectModule (copy), UseDraftSaveEffectModule (copy), FFlagMomentsTTSDraftRestoreModule (copy), UseRestoredVoiceoverCheckModule (copy), UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseFormFactorFunction (copy), UseToggleStateFunction (copy), UseAutoDismissStateModule (copy), UseSignalStateFunction (copy), FFlagMomentsCreateAvatarPosts (copy), IsAvatarMomentModule (copy), FFlagMomentsRenderCreatePostStatus (copy), UseDescriptionKeyboardInsetModule (copy), CreationFlowStateModule (copy), GetFFlagMomentsTTSAudioOverlayModule (copy), FFlagMomentsReframeToolModule (copy), ReactModule (copy), UseCallbackFunction (copy), FFlagMomentsCreationMusicEditorRedesignModule (copy), UseMemoFunction (copy), SessionManager (copy), FunnelEventNames (copy), CryoModule (copy), MakeCreationEventFieldsModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), DialogTypeModule (copy), UseRefFunction (copy), UseEffectFunction (copy), FFlagMomentsCreationGalleryExitAnalytics (copy), SampleCapturesModule1 (copy), GetFFlagMomentsStickerButtonFunction (copy), FFlagMomentsCreationToolsIxpEnabledModule (copy), LogMomentsLayerExposureFunction (copy), FStringMomentsCreationToolsIxpLayerModule (copy), FFlagMomentsCreationToolsIxpEnabled2Module (copy), FStringMomentsCreationToolsIxpLayer2Module (copy), FFlagMomentsCreationToolsIxpEnabled3Module (copy), FStringMomentsCreationToolsIxpLayer3Module (copy), ExitConfirmationDialogModule (copy), TextFilteredDialogModule (copy), GenerateTextOptionsDialogModule (copy), VoiceoverErrorDialogModule (copy), VoiceoverDeleteConfirmDialogModule (copy), VoiceSelectorDialogModule (copy), StepStubModule (copy), SignalsModule (copy), FFlagMomentsTextOverlayDragToDeleteRefinementModule (copy), MomentsCreation (copy), View (copy), StateLayer (copy), FFlagMomentsCreationCompactPanelSquareCornersModule (copy), FormFactor (copy), _Vector2 (copy), noopActivated (copy), VoiceBackControlsModule (copy), FFlagMomentsTextOverlayTopNavModule (copy), GetFFlagMomentsCreationCloseButtonZIndexFixModule (copy), Icon (copy), FoundationModule (copy), CaptureViewModule (copy), GradientBackdrop (copy), MusicChipModule (copy), PlaybackControlsModule (copy), EditCTABarModule (copy), GetFFlagEnableMomentTextGenerationFunction (copy), GetFFlagMomentsTTSCoachmarkModule (copy), GallerySourceView (copy), GalleryViewModule (copy), PreviewViewModule (copy), DescriptionViewModule (copy), DockedEditorContextModule (copy), CreationMediaProviderModule (copy)
+	-- upvalues: UseCreationControllerFunction (copy), GetFFlagMomentsCreationSaveDraftFunction (copy), UseDraftRestoreEffectModule (copy), UseDraftSaveEffectModule (copy), FFlagMomentsTTSDraftRestoreModule (copy), UseRestoredVoiceoverCheckModule (copy), UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseFormFactorFunction (copy), UseToggleStateFunction (copy), UseAutoDismissStateModule (copy), UseSignalStateFunction (copy), FFlagMomentsCreateAvatarPosts (copy), IsAvatarMomentModule (copy), FFlagMomentsRenderCreatePostStatus (copy), UseDescriptionKeyboardInsetModule (copy), CreationFlowStateModule (copy), GetFFlagMomentsTTSAudioOverlayModule (copy), FFlagMomentsCreationMusicEditorRedesignModule (copy), ReactModule (copy), UseMemoFunction (copy), UseCallbackFunction (copy), SessionManager (copy), FunnelEventNames (copy), CryoModule (copy), MakeCreationEventFieldsModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), DialogTypeModule (copy), UseRefFunction (copy), UseEffectFunction (copy), FFlagMomentsCreationGalleryExitAnalytics (copy), SampleCapturesModule1 (copy), GetFFlagMomentsStickerButtonFunction (copy), FFlagMomentsCreationToolsIxpEnabledModule (copy), LogMomentsLayerExposureFunction (copy), FStringMomentsCreationToolsIxpLayerModule (copy), FFlagMomentsCreationToolsIxpEnabled2Module (copy), FStringMomentsCreationToolsIxpLayer2Module (copy), FFlagMomentsCreationToolsIxpEnabled3Module (copy), FStringMomentsCreationToolsIxpLayer3Module (copy), ExitConfirmationDialogModule (copy), TextFilteredDialogModule (copy), GenerateTextOptionsDialogModule (copy), VoiceoverErrorDialogModule (copy), VoiceoverDeleteConfirmDialogModule (copy), VoiceSelectorDialogModule (copy), StepStubModule (copy), SignalsModule (copy), FFlagMomentsTextOverlayDragToDeleteRefinementModule (copy), MomentsCreation (copy), View (copy), StateLayer (copy), FFlagMomentsCreationCompactPanelSquareCornersModule (copy), FormFactor (copy), noopActivated (copy), VoiceBackControlsModule (copy), FFlagMomentsTextOverlayTopNavModule (copy), GetFFlagMomentsCreationCloseButtonZIndexFixModule (copy), Icon (copy), FoundationModule (copy), CaptureViewModule (copy), GradientBackdrop (copy), MusicChipModule (copy), PlaybackControlsModule (copy), EditCTABarModule (copy), GetFFlagEnableMomentTextGenerationFunction (copy), GetFFlagMomentsTTSCoachmarkModule (copy), GallerySourceView (copy), GalleryViewModule (copy), PreviewViewModule (copy), DescriptionViewModule (copy), DockedEditorContextModule (copy), CreationMediaProviderModule (copy)
 	local UseCreationControllerResult = UseCreationControllerFunction()
 	
 	if GetFFlagMomentsCreationSaveDraftFunction() then
@@ -133,30 +131,16 @@ local function CreationFlowContent(p1)
 	local UseSignalStateResult8 = if FFlagMomentsRenderCreatePostStatus then UseSignalStateFunction(UseCreationControllerResult.getIsPublishing) else nil
 	local Music = UseSignalStateResult3.music
 	local UseDescriptionKeyboardInsetModuleResult, UseDescriptionKeyboardInsetModuleResult2 = UseDescriptionKeyboardInsetModule(UseSignalStateResult == CreationFlowStateModule.Description or GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice)
-	local IsStepMatch = false
-	local Beside = nil
-	local OnAbsoluteSizeChanged = UseDescriptionKeyboardInsetModuleResult2
-	
-	if FFlagMomentsReframeToolModule then
-		local UseStateResult, UseStateResult2 = ReactModule.useState(false)
-		IsStepMatch = UseSignalStateResult5 ~= nil and (UseSignalStateResult5.layout == "SidePanel" and UseSignalStateResult == UseSignalStateResult5.step)
-		Beside = if IsStepMatch then if UseStateResult then "Beside" else "Below" else nil
-		OnAbsoluteSizeChanged = UseCallbackFunction(function(Frame)
-			-- upvalues: UseDescriptionKeyboardInsetModuleResult2 (copy), UseStateResult2 (copy)
-			UseDescriptionKeyboardInsetModuleResult2(Frame)
-			UseStateResult2(Frame.AbsoluteSize.X >= 760)
-		end, { UseDescriptionKeyboardInsetModuleResult2 })
-	end
 	local v2 = 0
 	local Value = nil
 	
 	if FFlagMomentsCreationMusicEditorRedesignModule then
-		local UseStateResult2_1
-		v2, UseStateResult2_1 = ReactModule.useState(0)
+		local UseStateResult2
+		v2, UseStateResult2 = ReactModule.useState(0)
 		Value = UseMemoFunction(function()
-			-- upvalues: UseStateResult2_1 (copy)
-			return { setDockedEditorHeight = UseStateResult2_1 }
-		end, { UseStateResult2_1 })
+			-- upvalues: UseStateResult2 (copy)
+			return { setDockedEditorHeight = UseStateResult2 }
+		end, { UseStateResult2 })
 	end
 	local CaptureSource = p1.captureSource
 	local UseCallbackResult = UseCallbackFunction(function(p2)
@@ -256,7 +240,7 @@ local function CreationFlowContent(p1)
 	end, { UseCreationControllerResult, UseSignalStateResult1 })
 	local UseRefResult = UseRefFunction(nil)
 	UseEffectFunction(function()
-		-- upvalues: UseRefResult (copy), UseSignalStateResult (copy), CreationFlowStateModule (upval), MakeCreationEventFieldsModule (upval), EventNames (upval), FFlagMomentsCreationGalleryExitAnalytics (upval), CaptureSource (copy), SampleCapturesModule1 (upval), FireAnalyticsEventModule (upval), withCreationSession (copy), GetFFlagMomentsStickerButtonFunction (upval), GetFFlagMomentsTTSAudioOverlayModule (upval), FFlagMomentsReframeToolModule (upval), FFlagMomentsCreationToolsIxpEnabledModule (upval), p1 (copy), LogMomentsLayerExposureFunction (upval), FStringMomentsCreationToolsIxpLayerModule (upval), FFlagMomentsCreationToolsIxpEnabled2Module (upval), FStringMomentsCreationToolsIxpLayer2Module (upval), FFlagMomentsCreationToolsIxpEnabled3Module (upval), FStringMomentsCreationToolsIxpLayer3Module (upval)
+		-- upvalues: UseRefResult (copy), UseSignalStateResult (copy), CreationFlowStateModule (upval), MakeCreationEventFieldsModule (upval), EventNames (upval), FFlagMomentsCreationGalleryExitAnalytics (upval), CaptureSource (copy), SampleCapturesModule1 (upval), FireAnalyticsEventModule (upval), withCreationSession (copy), GetFFlagMomentsStickerButtonFunction (upval), GetFFlagMomentsTTSAudioOverlayModule (upval), FFlagMomentsCreationToolsIxpEnabledModule (upval), p1 (copy), LogMomentsLayerExposureFunction (upval), FStringMomentsCreationToolsIxpLayerModule (upval), FFlagMomentsCreationToolsIxpEnabled2Module (upval), FStringMomentsCreationToolsIxpLayer2Module (upval), FFlagMomentsCreationToolsIxpEnabled3Module (upval), FStringMomentsCreationToolsIxpLayer3Module (upval)
 		local Current = UseRefResult.current
 		UseRefResult.current = UseSignalStateResult
 		
@@ -274,7 +258,7 @@ local function CreationFlowContent(p1)
 			return
 		else
 			if UseSignalStateResult == CreationFlowStateModule.Preview then
-				if Current ~= CreationFlowStateModule.Trimming and (Current ~= CreationFlowStateModule.Music and (Current ~= CreationFlowStateModule.TextOverlay and ((not GetFFlagMomentsStickerButtonFunction() or Current ~= CreationFlowStateModule.StickerOverlay) and ((not GetFFlagMomentsTTSAudioOverlayModule or Current ~= CreationFlowStateModule.Voice) and (not FFlagMomentsReframeToolModule or Current ~= CreationFlowStateModule.Reframe))))) then
+				if Current ~= CreationFlowStateModule.Trimming and (Current ~= CreationFlowStateModule.Music and (Current ~= CreationFlowStateModule.TextOverlay and ((not GetFFlagMomentsStickerButtonFunction() or Current ~= CreationFlowStateModule.StickerOverlay) and (not GetFFlagMomentsTTSAudioOverlayModule or Current ~= CreationFlowStateModule.Voice)))) then
 					FireAnalyticsEventModule(EventNames.EditingFlowEditPageAppear, withCreationSession(MakeCreationEventFieldsModule.makeStepField(EventNames.EditingFlowEditPageAppear)))
 					
 					if FFlagMomentsCreationToolsIxpEnabledModule and not p1.disableExperimentExposure then
@@ -310,12 +294,12 @@ local function CreationFlowContent(p1)
 		if FFlagMomentsCreateAvatarPosts then UseSignalStateResult2 else nil
 	})
 	local UseCallbackResult11 = UseCallbackFunction(function(Presentation)
-		-- upvalues: UseSignalStateResult5 (copy), UseSignalStateResult (copy), UseCreationControllerResult (copy), Beside (ref), ReactModule (upval), StepStubModule (upval)
+		-- upvalues: UseSignalStateResult5 (copy), UseSignalStateResult (copy), UseCreationControllerResult (copy), ReactModule (upval), StepStubModule (upval)
 		if UseSignalStateResult5 == nil or UseSignalStateResult5.presentation ~= Presentation or UseSignalStateResult ~= UseSignalStateResult5.step then
 			return nil
 		end
 		if UseSignalStateResult5.renderEditor ~= nil then
-			local RenderEditorResult = UseSignalStateResult5.renderEditor(UseCreationControllerResult, Beside)
+			local RenderEditorResult = UseSignalStateResult5.renderEditor(UseCreationControllerResult)
 			
 			if RenderEditorResult ~= nil then
 				return RenderEditorResult
@@ -325,8 +309,7 @@ local function CreationFlowContent(p1)
 	end, {
 		UseSignalStateResult5,
 		UseSignalStateResult,
-		UseCreationControllerResult,
-		Beside
+		UseCreationControllerResult
 	})
 	local UseMemoResult = UseMemoFunction(function()
 		-- upvalues: SignalsModule (upval)
@@ -405,13 +388,13 @@ local function CreationFlowContent(p1)
 				["radius-large"] = not FFlagMomentsCreationCompactPanelSquareCornersModule or UseFormFactorResult == FormFactor.Wide
 			},
 			sizeConstraint = {
-				MaxSize = if UseFormFactorResult == FormFactor.Wide then if IsStepMatch then _Vector2 else Vector2.new(600, 700) else nil
+				MaxSize = if UseFormFactorResult == FormFactor.Wide then Vector2.new(600, 700) else nil
 			},
 			onActivated = noopActivated,
 			stateLayer = StateLayer
 		}, {
 			VoiceBackControls = if GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then ReactModule.createElement(VoiceBackControlsModule) else nil,
-			CloseButtonContainer = if GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then nil elseif v2 > 0 then nil elseif IsStepMatch then nil elseif FFlagMomentsTextOverlayDragToDeleteRefinementModule and UseSignalStateResult9 then nil elseif FFlagMomentsTextOverlayTopNavModule and UseSignalStateResult == CreationFlowStateModule.TextOverlay then nil else ReactModule.createElement(View, {
+			CloseButtonContainer = if GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then nil elseif v2 > 0 then nil elseif FFlagMomentsTextOverlayDragToDeleteRefinementModule and UseSignalStateResult9 then nil elseif FFlagMomentsTextOverlayTopNavModule and UseSignalStateResult == CreationFlowStateModule.TextOverlay then nil else ReactModule.createElement(View, {
 				tag = "position-top-right anchor-top-right auto-xy",
 				padding = {
 					top = UDim.new(0, UseDeviceInsetsResult.top + UseTokensResult.Padding.Medium),
@@ -437,13 +420,10 @@ local function CreationFlowContent(p1)
 			MainViewContainer = ReactModule.createElement(View, {
 				tag = "size-full",
 				ZIndex = if GetFFlagMomentsCreationCloseButtonZIndexFixModule then 1 else nil,
-				onAbsoluteSizeChanged = OnAbsoluteSizeChanged
+				onAbsoluteSizeChanged = UseDescriptionKeyboardInsetModuleResult2
 			}, {
 				MainView = ReactModule.createElement(View, {
-					tag = {
-						["row align-y-top"] = FFlagMomentsReframeToolModule and Beside == "Beside",
-						["col align-x-center"] = not FFlagMomentsReframeToolModule or Beside ~= "Beside"
-					},
+					tag = "col align-x-center",
 					Size = UseDescriptionKeyboardInsetModuleResult:map(function(p2): UDim2
 						-- upvalues: v2 (ref)
 						return UDim2.new(1, 0, 1, -(p2 + v2))
@@ -508,7 +488,7 @@ local function CreationFlowContent(p1)
 									})
 								}) else nil
 							}),
-							PlaybackControls = if UseSignalStateResult1 and UseSignalStateResult1.CaptureType == Enum.CaptureType.Video then if UseSignalStateResult == CreationFlowStateModule.Gallery or UseSignalStateResult == CreationFlowStateModule.Preview or GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then if UseAutoDismissStateModuleResult or GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then if UseSignalStateResult9 then nil else ReactModule.createElement(PlaybackControlsModule, {
+							PlaybackControls = if UseSignalStateResult1 and UseSignalStateResult1.CaptureType == Enum.CaptureType.Video and (UseSignalStateResult == CreationFlowStateModule.Gallery or UseSignalStateResult == CreationFlowStateModule.Preview or GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice) and (UseAutoDismissStateModuleResult or GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice) then if UseSignalStateResult9 then nil else ReactModule.createElement(PlaybackControlsModule, {
 								layoutOrder = 2,
 								preview = UseCreationControllerResult.preview,
 								toggleFitMode = UseToggleStateResult.toggle,
@@ -524,55 +504,7 @@ local function CreationFlowContent(p1)
 										TtsAudio.seek(p2)
 									end
 								end else nil
-							}) elseif IsStepMatch then if UseSignalStateResult9 then nil else ReactModule.createElement(PlaybackControlsModule, {
-								layoutOrder = 2,
-								preview = UseCreationControllerResult.preview,
-								toggleFitMode = UseToggleStateResult.toggle,
-								isFitMode = UseToggleStateResult.enabled,
-								onSeek = if GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then function(p2: number)
-									-- upvalues: UseCreationControllerResult (copy)
-									local TtsAudio = UseCreationControllerResult.ttsAudio
-									
-									if TtsAudio == nil then return end
-									local TimeLength: number = TtsAudio.getTimeLength(false)
-									
-									if TimeLength > 0 and p2 >= 0 and p2 < TimeLength then
-										TtsAudio.seek(p2)
-									end
-								end else nil
-							}) else nil elseif IsStepMatch then if UseAutoDismissStateModuleResult or GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then if UseSignalStateResult9 then nil else ReactModule.createElement(PlaybackControlsModule, {
-								layoutOrder = 2,
-								preview = UseCreationControllerResult.preview,
-								toggleFitMode = UseToggleStateResult.toggle,
-								isFitMode = UseToggleStateResult.enabled,
-								onSeek = if GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then function(p2: number)
-									-- upvalues: UseCreationControllerResult (copy)
-									local TtsAudio = UseCreationControllerResult.ttsAudio
-									
-									if TtsAudio == nil then return end
-									local TimeLength: number = TtsAudio.getTimeLength(false)
-									
-									if TimeLength > 0 and p2 >= 0 and p2 < TimeLength then
-										TtsAudio.seek(p2)
-									end
-								end else nil
-							}) elseif IsStepMatch then if UseSignalStateResult9 then nil else ReactModule.createElement(PlaybackControlsModule, {
-								layoutOrder = 2,
-								preview = UseCreationControllerResult.preview,
-								toggleFitMode = UseToggleStateResult.toggle,
-								isFitMode = UseToggleStateResult.enabled,
-								onSeek = if GetFFlagMomentsTTSAudioOverlayModule and UseSignalStateResult == CreationFlowStateModule.Voice then function(p2: number)
-									-- upvalues: UseCreationControllerResult (copy)
-									local TtsAudio = UseCreationControllerResult.ttsAudio
-									
-									if TtsAudio == nil then return end
-									local TimeLength: number = TtsAudio.getTimeLength(false)
-									
-									if TimeLength > 0 and p2 >= 0 and p2 < TimeLength then
-										TtsAudio.seek(p2)
-									end
-								end else nil
-							}) else nil else nil else nil
+							}) else nil
 						}),
 						EditCTABar = if UseSignalStateResult == CreationFlowStateModule.Preview then ReactModule.createElement(EditCTABarModule, {
 							zIndex = 4,
@@ -654,7 +586,7 @@ return function(p2)
 			captureSource = CaptureSource,
 			isTextFiltered = IsTextFilteredModule,
 			createMoment = if v1 then function(_, _, p3)
-				print(`[moments-creation] dev publish (not uploaded): "{p16}"`)
+				print(`[moments-creation] dev publish (not uploaded): "{p15}"`)
 			end else PublishMomentModule
 		} else Host
 	end, {

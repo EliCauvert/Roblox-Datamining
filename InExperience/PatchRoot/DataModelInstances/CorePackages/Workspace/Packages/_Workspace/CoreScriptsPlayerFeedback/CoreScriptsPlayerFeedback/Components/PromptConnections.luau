@@ -18,7 +18,7 @@ return (ReactModule.memo(function(p1)
 		-- upvalues: p1 (copy)
 		p1.openFeedbackPrompt()
 	end, { p1.openFeedbackPrompt })
-	local UseResult1 = ReactModule.useCallback(function(FeedbackType)
+	local UseResult1 = ReactModule.useCallback(function(FeedbackType, p2)
 		-- upvalues: p1 (copy)
 		local IsPlayerSupportMatch = false
 		pcall(function()
@@ -29,7 +29,7 @@ return (ReactModule.memo(function(p1)
 		if not IsPlayerSupportMatch then
 			p1.openFeedbackPrompt()
 		elseif p1.openPlayerSupportPrompt then
-			p1.openPlayerSupportPrompt()
+			p1.openPlayerSupportPrompt(p2)
 		else
 			p1.openFeedbackPrompt()
 		end

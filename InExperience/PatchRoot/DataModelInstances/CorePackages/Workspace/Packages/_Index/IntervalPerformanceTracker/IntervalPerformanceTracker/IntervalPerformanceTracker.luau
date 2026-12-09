@@ -8,10 +8,12 @@ local IntervalPerformanceTrackerTelemetryConfigModule = require(script.Parent.In
 game:DefineFastFlag("DebugPrintIntervalPerformanceTrackerResults", false)
 local SendFPSStatModule = require(script.Parent.sendFPSStat)
 local SendScrollFrameCountersModule = require(script.Parent.sendScrollFrameCounters)
+local _ = require(Parent.ScrollIntervalTracker)
 local AXFixAverageFPSCasing = game:DefineFastFlag("AXFixAverageFPSCasing", false)
 local AXIntervalPerformanceTrackerScrollFrameCounters = game:DefineFastFlag("AXIntervalPerformanceTrackerScrollFrameCounters", false)
 local IntervalPerformanceTrackerScrollPositionSamples = game:DefineFastFlag("IntervalPerformanceTrackerScrollPositionSamples", false)
 local IntervalPerformanceTrackerCancelOnAppHide = game:DefineFastFlag("IntervalPerformanceTrackerCancelOnAppHide", false)
+local FFlagAXIntervalPerformanceTrackerScrollLengthVelocityLabels = require(Parent.SharedFlags).FFlagAXIntervalPerformanceTrackerScrollLengthVelocityLabels
 local GetFIntIntervalPerformanceTrackerEventStreamFunction = require(Parent.SharedFlags).GetFIntIntervalPerformanceTrackerEventStream
 local RandomValue = math.random(0, 1000)
 local FIntIntervalPerformanceTrackerEventStream = GetFIntIntervalPerformanceTrackerEventStreamFunction()
@@ -454,8 +456,8 @@ function Module1:startTracking(p3, Timeout, MetricsToTrack, CountersEnabled, Eve
 	end
 end
 
-function Module1:_fireStatsTracking(Tbl)
-	-- upvalues: NewResult (copy), list (copy), IntervalPerformanceTrackerScrollPositionSamples (copy), AXFixAverageFPSCasing (copy), SendFPSStatModule (copy), AXIntervalPerformanceTrackerScrollFrameCounters (copy), SendScrollFrameCountersModule (copy)
+function Module1:_fireStatsTracking(Tbl, p3)
+	-- upvalues: NewResult (copy), list (copy), IntervalPerformanceTrackerScrollPositionSamples (copy), AXFixAverageFPSCasing (copy), SendFPSStatModule (copy), AXIntervalPerformanceTrackerScrollFrameCounters (copy), SendScrollFrameCountersModule (copy), FFlagAXIntervalPerformanceTrackerScrollLengthVelocityLabels (copy)
 	local AverageFPS = Tbl.averageFPS
 	local FramesCount = Tbl.framesCount
 	local LongestFrameTime = Tbl.longestFrameTime
@@ -552,13 +554,15 @@ function Module1:_fireStatsTracking(Tbl)
 			SendScrollFrameCountersModule({
 				intervalName = IntervalName,
 				scrollType = Tbl.scroll_type,
-				frameBucketsJson = FrameBuckets
+				frameBucketsJson = FrameBuckets,
+				scrollSeconds = if FFlagAXIntervalPerformanceTrackerScrollLengthVelocityLabels and p3 then p3.movingSeconds else nil,
+				distanceScreens = if FFlagAXIntervalPerformanceTrackerScrollLengthVelocityLabels and p3 then p3.distanceScreens else nil
 			})
 		end
 	end
 end
 
-function Module1:stopAndLogTracking(IntervalName)
+function Module1:stopAndLogTracking(IntervalName, p4)
 	-- upvalues: IsRandomValueBelow (copy), Default (copy), IntervalPerformanceTrackerTelemetryConfigModule (copy)
 	if not IsRandomValueBelow and not self._intervals[IntervalName] then return end
 	local Interval = self._intervals[IntervalName]
@@ -591,16 +595,16 @@ function Module1:stopAndLogTracking(IntervalName)
 				end
 			end
 		end
-		self:_fireStatsTracking(config)
+		self:_fireStatsTracking(config, p4)
 		self._intervals[IntervalName] = nil
 	end
 	self:disconnectUnusedRenderStepped()
 end
 
-function Module1:cancelTracking(p3)
+function Module1:cancelTracking(p5)
 	-- upvalues: IsRandomValueBelow (copy)
-	if IsRandomValueBelow or self._intervals[p3] then
-		self._intervals[p3] = nil
+	if IsRandomValueBelow or self._intervals[p5] then
+		self._intervals[p5] = nil
 		self:disconnectUnusedRenderStepped()
 		
 		return

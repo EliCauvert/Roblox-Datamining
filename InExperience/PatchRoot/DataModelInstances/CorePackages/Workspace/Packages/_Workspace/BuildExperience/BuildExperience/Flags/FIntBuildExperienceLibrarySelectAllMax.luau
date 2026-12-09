@@ -1,1 +1,1 @@
-﻿return game:DefineFastInt("BuildExperienceLibrarySelectAllMax", 31)
+﻿return game:DefineFastInt("BuildExperienceLibrarySelectAllMax", 8)

@@ -1,13 +1,10 @@
 ﻿local Players = game:GetService("Players")
 local CorePackages = game:GetService("CorePackages")
-local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
-local PlayerPermissionsModule = require(RobloxGui.Modules.PlayerPermissionsModule)
-local TenFootInterfaceModule = require(RobloxGui.Modules.TenFootInterface)
+local PlayerPermissionsModule = require(game:GetService("CoreGui"):WaitForChild("RobloxGui").Modules.PlayerPermissionsModule)
 local BlockingUtilityModule = require(CorePackages.Workspace.Packages.BlockingUtility)
 local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
 local FFlagBadgeVisibilitySettingEnabled = SharedFlagsModule.FFlagBadgeVisibilitySettingEnabled
 local FFlagReplacePlayerIconRoduxWithSignal = SharedFlagsModule.FFlagReplacePlayerIconRoduxWithSignal
-local FFlagEnableMobilePlayerListOnConsole = require(CorePackages.Workspace.Packages.PlayerList).Flags.FFlagEnableMobilePlayerListOnConsole
 local EnableBadgeCheckForUserCreator = game:DefineFastFlag("EnableBadgeCheckForUserCreator", false)
 local PlayerIconInfoStore = require(CorePackages.Workspace.Packages.PlayerIconInfoStore).PlayerIconInfoStore
 local Images = require(CorePackages.Packages.UIBlox).App.ImageSet.Images
@@ -19,7 +16,6 @@ local config = {
 }
 local SetPlayerSpecialGroupIconModule = require(Parent.Actions.SetPlayerSpecialGroupIcon)
 local SetPlayerIsCreatorModule = require(Parent.Actions.SetPlayerIsCreator)
-local SetPlayerAvatarIconModule = require(Parent.Actions.SetPlayerAvatarIcon)
 local SetPlayerIsBlockedModule = require(Parent.Actions.SetPlayerIsBlocked)
 local SetPlayerFriendStatusModule = require(Parent.Actions.SetPlayerFriendStatus)
 
@@ -139,25 +135,6 @@ local function getGameCreator(p3, Player: Player)
 	end
 end
 
-local function getPlayerAvatarIcon(p3, Player: Player)
-	-- upvalues: FFlagEnableMobilePlayerListOnConsole (copy), TenFootInterfaceModule (copy), FFlagReplacePlayerIconRoduxWithSignal (copy), PlayerIconInfoStore (copy), dispatchIfPlayerExists (copy), SetPlayerAvatarIconModule (copy)
-	if FFlagEnableMobilePlayerListOnConsole or not TenFootInterfaceModule:IsEnabled() then return end
-	local Text = "rbxthumb://type=Avatar&id=" .. Player.UserId .. "&w=100&h=100"
-	
-	if FFlagReplacePlayerIconRoduxWithSignal then
-		local v1 = PlayerIconInfoStore.getPlayerIconInfoReactive(Player.UserId)(false)
-		PlayerIconInfoStore.setPlayerIconInfo(Player.UserId, {
-			isPlaceOwner = v1.isPlaceOwner,
-			avatarIcon = Text,
-			specialGroupIcon = v1.specialGroupIcon
-		})
-		
-		return
-	else
-		dispatchIfPlayerExists(p3, Player, SetPlayerAvatarIconModule(Player, Text))
-	end
-end
-
 local function getPlayerIsBlocked(p3, Player)
 	-- upvalues: BlockingUtilityModule (copy), dispatchIfPlayerExists (copy), SetPlayerIsBlockedModule (copy)
 	if BlockingUtilityModule:IsPlayerBlockedByUserId(Player.UserId) then
@@ -173,12 +150,12 @@ local function getPlayerFriendStatus(p3, LocalPlayer)
 end
 
 return function(Player)
-	-- upvalues: FFlagReplacePlayerIconRoduxWithSignal (copy), PlayerPermissionsModule (copy), PlayerIconInfoStore (copy), getGroupsPermissionsInfo (copy), getGameCreator (copy), getPlayerAvatarIcon (copy), getPlayerIsBlocked (copy), getPlayerFriendStatus (copy)
+	-- upvalues: FFlagReplacePlayerIconRoduxWithSignal (copy), PlayerPermissionsModule (copy), PlayerIconInfoStore (copy), getGroupsPermissionsInfo (copy), getGameCreator (copy), getPlayerIsBlocked (copy), getPlayerFriendStatus (copy)
 	return function(p3)
-		-- upvalues: FFlagReplacePlayerIconRoduxWithSignal (upval), Player (copy), PlayerPermissionsModule (upval), PlayerIconInfoStore (upval), getGroupsPermissionsInfo (upval), getGameCreator (upval), getPlayerAvatarIcon (upval), getPlayerIsBlocked (upval), getPlayerFriendStatus (upval)
+		-- upvalues: FFlagReplacePlayerIconRoduxWithSignal (upval), Player (copy), PlayerPermissionsModule (upval), PlayerIconInfoStore (upval), getGroupsPermissionsInfo (upval), getGameCreator (upval), getPlayerIsBlocked (upval), getPlayerFriendStatus (upval)
 		if FFlagReplacePlayerIconRoduxWithSignal then
 			coroutine.wrap(function()
-				-- upvalues: Player (upval), PlayerPermissionsModule (upval), PlayerIconInfoStore (upval), getGroupsPermissionsInfo (upval), p3 (copy), getGameCreator (upval), getPlayerAvatarIcon (upval)
+				-- upvalues: Player (upval), PlayerPermissionsModule (upval), PlayerIconInfoStore (upval), getGroupsPermissionsInfo (upval), p3 (copy), getGameCreator (upval)
 				if if PlayerPermissionsModule.IsPlayerInExperienceNameEnabledAsync(Player) then true else false then
 					PlayerIconInfoStore.setPlayerIconInfo(Player.UserId, {
 						isPlaceOwner = false,
@@ -190,13 +167,11 @@ return function(Player)
 				else
 					coroutine.wrap(getGroupsPermissionsInfo)(p3, Player)
 					coroutine.wrap(getGameCreator)(p3, Player)
-					coroutine.wrap(getPlayerAvatarIcon)(p3, Player)
 				end
 			end)()
 		else
 			coroutine.wrap(getGroupsPermissionsInfo)(p3, Player)
 			coroutine.wrap(getGameCreator)(p3, Player)
-			coroutine.wrap(getPlayerAvatarIcon)(p3, Player)
 		end
 		coroutine.wrap(getPlayerIsBlocked)(p3, Player)
 		coroutine.wrap(getPlayerFriendStatus)(p3, Player)

@@ -7,8 +7,6 @@ local FriendsStoreChallengeNetworkModule = require(SocialTabsPage.Networking.fri
 local GetResult = DataHydrationModule.Friends.FriendsStore.get()
 local FriendingErrorCodesModule = require(SocialTabsPage.Enums.FriendingErrorCodes)
 local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
-local NetworkingFriendsModule = require(SocialTabsPage.Networking.NetworkingFriends)
-local FFlagMigrateFriendshipStatusesRemainingActions = require(Parent.SharedFlags).FFlagMigrateFriendshipStatusesRemainingActions
 local IconsActionsFriendsFriendAdd = require(Parent.UIBlox).App.ImageSet.Images["icons/actions/friends/friendAdd"]
 
 local function _(p1)
@@ -51,12 +49,8 @@ end
 
 return {
 	executeAddFriend = function(p1)
-		-- upvalues: FFlagMigrateFriendshipStatusesRemainingActions (copy), GetResult (copy), FriendsStoreChallengeNetworkModule (copy), NetworkingFriendsModule (copy), ProfileCTAStore (copy), SetCurrentToastMessageFunction (copy), IconsActionsFriendsFriendAdd (copy), showErrorToast (copy)
-		return (if FFlagMigrateFriendshipStatusesRemainingActions then GetResult.RequestFriendship(p1.targetUserId, p1.friendshipOriginSourceType, nil, FriendsStoreChallengeNetworkModule) else p1.dispatch(NetworkingFriendsModule.RequestFriendshipFromUserId.API({
-			currentUserId = p1.currentUserId,
-			targetUserId = p1.targetUserId,
-			friendshipOriginSourceType = p1.friendshipOriginSourceType
-		}))):andThen(function()
+		-- upvalues: GetResult (copy), FriendsStoreChallengeNetworkModule (copy), ProfileCTAStore (copy), SetCurrentToastMessageFunction (copy), IconsActionsFriendsFriendAdd (copy), showErrorToast (copy)
+		return GetResult.RequestFriendship(p1.targetUserId, p1.friendshipOriginSourceType, nil, FriendsStoreChallengeNetworkModule):andThen(function()
 			-- upvalues: p1 (copy), ProfileCTAStore (upval), SetCurrentToastMessageFunction (upval), IconsActionsFriendsFriendAdd (upval)
 			ProfileCTAStore.get().getCTA(p1.targetUserId, true)
 			p1.dispatch(SetCurrentToastMessageFunction({
@@ -70,11 +64,8 @@ return {
 		end)
 	end,
 	executeAcceptFriendRequest = function(p1)
-		-- upvalues: FFlagMigrateFriendshipStatusesRemainingActions (copy), GetResult (copy), NetworkingFriendsModule (copy), ProfileCTAStore (copy), SetCurrentToastMessageFunction (copy), IconsActionsFriendsFriendAdd (copy), showErrorToast (copy)
-		return (if FFlagMigrateFriendshipStatusesRemainingActions then GetResult.AcceptFriendRequest(p1.targetUserId) else p1.dispatch(NetworkingFriendsModule.AcceptFriendRequestFromUserId.API({
-			currentUserId = p1.currentUserId,
-			targetUserId = p1.targetUserId
-		}))):andThen(function()
+		-- upvalues: GetResult (copy), ProfileCTAStore (copy), SetCurrentToastMessageFunction (copy), IconsActionsFriendsFriendAdd (copy), showErrorToast (copy)
+		return GetResult.AcceptFriendRequest(p1.targetUserId):andThen(function()
 			-- upvalues: p1 (copy), ProfileCTAStore (upval), SetCurrentToastMessageFunction (upval), IconsActionsFriendsFriendAdd (upval)
 			ProfileCTAStore.get().getCTA(p1.targetUserId, true)
 			p1.dispatch(SetCurrentToastMessageFunction({

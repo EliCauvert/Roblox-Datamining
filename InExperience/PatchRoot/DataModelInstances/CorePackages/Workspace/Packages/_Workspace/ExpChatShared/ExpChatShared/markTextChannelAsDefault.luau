@@ -1,8 +1,8 @@
-﻿local GetFFlagExpChatUseIsDefaultTextChannelModule = require(script.Parent.Flags.GetFFlagExpChatUseIsDefaultTextChannel)
+﻿local EngineFeatureEnableTextChannelDisplayModeModule = require(script.Parent.Flags.EngineFeatureEnableTextChannelDisplayMode)
 
 return function(p1)
-	-- upvalues: GetFFlagExpChatUseIsDefaultTextChannelModule (copy)
-	if GetFFlagExpChatUseIsDefaultTextChannelModule() then
+	-- upvalues: EngineFeatureEnableTextChannelDisplayModeModule (copy)
+	if EngineFeatureEnableTextChannelDisplayModeModule then
 		p1.IsDefaultTextChannel = true
 		
 		return

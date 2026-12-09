@@ -17,6 +17,9 @@ local UseRecordModalSequenceResponseForConversationModule = require(AppChat.Hook
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local DismissedChatModalModule = require(AppChat.Conversations.Actions.DismissedChatModal)
 local FIntAppChatModalSeenImpressionDelayMsModule = require(AppChat.Flags.FIntAppChatModalSeenImpressionDelayMs)
+local FFlagAppChatUseSignalsForModalsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForModals)
+local GetModalsStoreModule = if FFlagAppChatUseSignalsForModalsModule then require(AppChat.Stores.GetModalsStore) else nil
+local UseConversationModalModule = if FFlagAppChatUseSignalsForModalsModule then require(AppChat.Hooks.useConversationModal) else nil
 local config = {
 	[ConversationOverlay.TrustedConnectionCreated] = true,
 	[ConversationOverlay.AddTrustedConnectionU18] = true,
@@ -24,24 +27,25 @@ local config = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseSelectorFunction (copy), GetDeepValue2Module (copy), ModalConfigurationModule (copy), ReactModule (copy), UseShouldShowConversationOverlayModule (copy), config (copy), UseRecordModalSequenceResponseForConversationModule (copy), UseDispatchFunction (copy), UseGetOneToOneFriendIdFromConversationIdModule (copy), UseRecordModalSeenWithDelayModule (copy), ModalSequence (copy), FIntAppChatModalSeenImpressionDelayMsModule (copy), AppChatNetworkingModule (copy), NewResult (copy), DismissedChatModalModule (copy), TrustedFriendsUpsellContainerModule (copy)
-	local UseSelectorResult = UseSelectorFunction(function(p2)
+	-- upvalues: FFlagAppChatUseSignalsForModalsModule (copy), UseConversationModalModule (copy), GetModalsStoreModule (copy), ModalConfigurationModule (copy), UseSelectorFunction (copy), GetDeepValue2Module (copy), ReactModule (copy), UseShouldShowConversationOverlayModule (copy), config (copy), UseRecordModalSequenceResponseForConversationModule (copy), UseDispatchFunction (copy), UseGetOneToOneFriendIdFromConversationIdModule (copy), UseRecordModalSeenWithDelayModule (copy), ModalSequence (copy), FIntAppChatModalSeenImpressionDelayMsModule (copy), AppChatNetworkingModule (copy), NewResult (copy), DismissedChatModalModule (copy), TrustedFriendsUpsellContainerModule (copy)
+	local UseConversationModalModuleResult = nil
+	UseConversationModalModuleResult = if FFlagAppChatUseSignalsForModalsModule then UseConversationModalModule(GetModalsStoreModule(false).getConversationOverlays, p1.conversationId) or ModalConfigurationModule.defaultConversationOverlay else UseSelectorFunction(function(p2)
 		-- upvalues: GetDeepValue2Module (upval), p1 (copy), ModalConfigurationModule (upval)
 		return GetDeepValue2Module(p2, `ChatAppReducer.Modals.conversationOverlays.{p1.conversationId}`) or ModalConfigurationModule.default
 	end)
-	UseSelectorResult = ReactModule.useMemo(function()
-		-- upvalues: UseSelectorResult (ref)
-		return UseSelectorResult
+	UseConversationModalModuleResult = ReactModule.useMemo(function()
+		-- upvalues: UseConversationModalModuleResult (ref)
+		return UseConversationModalModuleResult
 	end, { p1.conversationId })
-	local ModalLayout = UseSelectorResult.modal_layout
-	local IsEntry: boolean = UseShouldShowConversationOverlayModule(p1.conversationId) and config[UseSelectorResult.modal_variant] == true
+	local ModalLayout = UseConversationModalModuleResult.modal_layout
+	local IsEntry: boolean = UseShouldShowConversationOverlayModule(p1.conversationId) and config[UseConversationModalModuleResult.modal_variant] == true
 	local UseRecordModalSequenceResponseForConversationModuleResult = UseRecordModalSequenceResponseForConversationModule(p1.conversationId)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseGetOneToOneFriendIdFromConversationIdModuleResult = UseGetOneToOneFriendIdFromConversationIdModule(p1.conversationId)
 	UseRecordModalSeenWithDelayModule({
 		modalSequence = ModalSequence.ConversationOverlay,
 		modalId = ModalLayout.id,
-		modalVariant = UseSelectorResult.modal_variant,
+		modalVariant = UseConversationModalModuleResult.modal_variant,
 		actionToRecord = ModalLayout.seen_record_action,
 		delayMs = FIntAppChatModalSeenImpressionDelayMsModule,
 		canRecordAction = IsEntry,
@@ -54,16 +58,18 @@ return ReactModule.memo(function(p1)
 		end
 	end, { IsEntry })
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseRecordModalSequenceResponseForConversationModuleResult (copy), UseSelectorResult (ref), AppChatNetworkingModule (upval), NewResult (upval), p1 (copy), UseDispatchResult (copy), DismissedChatModalModule (upval)
-		UseRecordModalSequenceResponseForConversationModuleResult(UseSelectorResult.modal_layout.dismissed_record_action, AppChatNetworkingModule.Constants.ModalSequence.ConversationOverlay, UseSelectorResult.modal_layout.id, UseSelectorResult.modal_variant):catch(function(Err)
-			-- upvalues: NewResult (upval), UseSelectorResult (upval)
-			NewResult:warning(`Error in ConversationOverlayContainer {UseSelectorResult.modal_layout.id} -> RecordModalSequenceResponse: {tostring(Err)}`)
+		-- upvalues: UseRecordModalSequenceResponseForConversationModuleResult (copy), UseConversationModalModuleResult (ref), AppChatNetworkingModule (upval), NewResult (upval), p1 (copy), UseDispatchResult (copy), DismissedChatModalModule (upval)
+		UseRecordModalSequenceResponseForConversationModuleResult(UseConversationModalModuleResult.modal_layout.dismissed_record_action, AppChatNetworkingModule.Constants.ModalSequence.ConversationOverlay, UseConversationModalModuleResult.modal_layout.id, UseConversationModalModuleResult.modal_variant):catch(function(Err)
+			-- upvalues: NewResult (upval), UseConversationModalModuleResult (upval)
+			NewResult:warning(`Error in ConversationOverlayContainer {UseConversationModalModuleResult.modal_layout.id} -> RecordModalSequenceResponse: {tostring(Err)}`)
 		end)
 		p1.dismissModal()
 		UseDispatchResult(DismissedChatModalModule(AppChatNetworkingModule.Constants.ModalSequence.ConversationOverlay, p1.conversationId))
 	end, {
-		p1.conversationId, UseSelectorResult.modal_layout.dismissed_record_action,
-		UseSelectorResult.modal_layout.id, UseSelectorResult.modal_variant,
+		p1.conversationId,
+		UseConversationModalModuleResult.modal_layout.dismissed_record_action,
+		UseConversationModalModuleResult.modal_layout.id,
+		UseConversationModalModuleResult.modal_variant,
 		UseRecordModalSequenceResponseForConversationModuleResult, UseDispatchResult,
 		p1.dismissModal
 	})
@@ -71,7 +77,7 @@ return ReactModule.memo(function(p1)
 	return if IsEntry and UseGetOneToOneFriendIdFromConversationIdModuleResult then ReactModule.createElement(TrustedFriendsUpsellContainerModule, {
 		userId = UseGetOneToOneFriendIdFromConversationIdModuleResult,
 		conversationId = p1.conversationId,
-		analyticsModalVariant = UseSelectorResult.modal_variant,
+		analyticsModalVariant = UseConversationModalModuleResult.modal_variant,
 		dismissModal = UseResult
 	}) else nil
 end)

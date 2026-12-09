@@ -59,7 +59,6 @@ local GetViewTypeFunction = AvatarExperienceInspectAndBuyModule.Utils.getViewTyp
 local InspectAndBuyVersion = AvatarExperienceInspectAndBuyModule.Enums.InspectAndBuyVersion
 local AvatarExperienceFlagsModule = require(CorePackages.Workspace.Packages.AvatarExperienceFlags)
 local FFlagEnableInspectAndBuyV2RootFlag = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableInspectAndBuyV2RootFlag
-local FFlagAXEnableInspectAndBuyVersionAnalyticsModule = require(Parent.Flags.FFlagAXEnableInspectAndBuyVersionAnalytics)
 local FFlagAXEnableInspectAndBuyFocusNavigation = AvatarExperienceFlagsModule.FFlagAXEnableInspectAndBuyFocusNavigation
 local FFlagAXInspectAndBuyAvatarBackground = AvatarExperienceFlagsModule.FFlagAXInspectAndBuyAvatarBackground
 local CachedPolicyServiceModule = require(CorePackages.Workspace.Packages.CachedPolicyService)
@@ -108,13 +107,13 @@ function InspectAndBuy.updateView(p1)
 end
 
 function InspectAndBuy.init(p1)
-	-- upvalues: NetworkModule (copy), FFlagAXEnableInspectAndBuyVersionAnalyticsModule (copy), AnalyticsModule (copy), FFlagEnableInspectAndBuyV2RootFlag (copy), InspectAndBuyVersion (copy), RoduxModule (copy), InspectAndBuyReducerModule (copy), ThunkModule (copy), ConstantsModule (copy), CompactViewModule (copy), WideViewModule (copy), WideLandscapeViewModule (copy), UpdateStoreIdModule (copy), SetPlayerNameModule (copy), SetLocaleModule (copy), LocalizationService (copy), SetPlayerIdModule (copy), GetAssetsFromHumanoidDescriptionV2Module (copy), FFlagAXIaBSinglePurchaseUnifiedEventsModule (copy), ReportPurchaseSuccessUnifiedEventModule (copy), UpdateOwnedStatusModule (copy), SetItemBeingPurchasedModule (copy)
+	-- upvalues: NetworkModule (copy), AnalyticsModule (copy), FFlagEnableInspectAndBuyV2RootFlag (copy), InspectAndBuyVersion (copy), RoduxModule (copy), InspectAndBuyReducerModule (copy), ThunkModule (copy), ConstantsModule (copy), CompactViewModule (copy), WideViewModule (copy), WideLandscapeViewModule (copy), UpdateStoreIdModule (copy), SetPlayerNameModule (copy), SetLocaleModule (copy), LocalizationService (copy), SetPlayerIdModule (copy), GetAssetsFromHumanoidDescriptionV2Module (copy), FFlagAXIaBSinglePurchaseUnifiedEventsModule (copy), ReportPurchaseSuccessUnifiedEventModule (copy), UpdateOwnedStatusModule (copy), SetItemBeingPurchasedModule (copy)
 	local PlayerId = p1.props.playerId
 	local PlayerName = p1.props.playerName
 	local Ctx = p1.props.ctx
 	p1.connections = {}
 	p1.network = p1.props.network or NetworkModule.new()
-	p1.analytics = if FFlagAXEnableInspectAndBuyVersionAnalyticsModule then AnalyticsModule.new(PlayerId, Ctx, if FFlagEnableInspectAndBuyV2RootFlag then InspectAndBuyVersion.Version2 else InspectAndBuyVersion.Version1) else AnalyticsModule.new(PlayerId, Ctx)
+	p1.analytics = AnalyticsModule.new(PlayerId, Ctx, if FFlagEnableInspectAndBuyV2RootFlag then InspectAndBuyVersion.Version2 else InspectAndBuyVersion.Version1)
 	p1.humanoidDescription = p1.props.humanoidDescription
 	p1.analytics.reportOpenInspectMenu()
 	p1.state = {

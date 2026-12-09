@@ -1,15 +1,14 @@
 ﻿local CorePackages = game:GetService("CorePackages")
 local SignalsModule = require(CorePackages.Packages.Signals)
 local SharedFlagsModule = require(CorePackages.Workspace.Packages.SharedFlags)
-local GetFFlagExpChatGuacChatDisabledReasonFunction = SharedFlagsModule.GetFFlagExpChatGuacChatDisabledReason
 local FFlagExpChatWindowSyncUnibar = SharedFlagsModule.FFlagExpChatWindowSyncUnibar
 local FFlagEnableAEGIS2CommsFAEUpsell = SharedFlagsModule.FFlagEnableAEGIS2CommsFAEUpsell
 local ExpChatOnShowIconChatAvailabilityStatus = game:DefineFastFlag("ExpChatOnShowIconChatAvailabilityStatus", false)
 local GetChatStatusStore = if ExpChatOnShowIconChatAvailabilityStatus then require(CorePackages.Workspace.Packages.ExpChat).Stores.GetChatStatusStore else nil
-local UniversalAppPolicyModule = if GetFFlagExpChatGuacChatDisabledReasonFunction() then require(CorePackages.Workspace.Packages.UniversalAppPolicy) else nil
+local UniversalAppPolicyModule = require(CorePackages.Workspace.Packages.UniversalAppPolicy)
 
 local function new(p1)
-	-- upvalues: SignalsModule (copy), FFlagExpChatWindowSyncUnibar (copy), GetFFlagExpChatGuacChatDisabledReasonFunction (copy), UniversalAppPolicyModule (ref), FFlagEnableAEGIS2CommsFAEUpsell (copy), ExpChatOnShowIconChatAvailabilityStatus (copy)
+	-- upvalues: SignalsModule (copy), FFlagExpChatWindowSyncUnibar (copy), UniversalAppPolicyModule (copy), FFlagEnableAEGIS2CommsFAEUpsell (copy), ExpChatOnShowIconChatAvailabilityStatus (copy)
 	local Signal, Signal2 = SignalsModule.createSignal(true)
 	local Signal1, Signal2_1 = SignalsModule.createSignal(false)
 	local Signal3, Signal2_2 = SignalsModule.createSignal(false)
@@ -20,11 +19,11 @@ local function new(p1)
 	if FFlagExpChatWindowSyncUnibar then
 		Callback, SetGameSettingsChatVisible = SignalsModule.createSignal(false)
 	end
-	local IsRegionLocked: boolean = if GetFFlagExpChatGuacChatDisabledReasonFunction() and UniversalAppPolicyModule then UniversalAppPolicyModule.getAppFeaturePolicies().getExperienceChatAvailability() == "regionLocked" else false
+	local IsRegionLocked = UniversalAppPolicyModule.getAppFeaturePolicies().getExperienceChatAvailability() == "regionLocked"
 	local ExpChatOnShowIconChatAvailabilityStatus1 = FFlagEnableAEGIS2CommsFAEUpsell and ExpChatOnShowIconChatAvailabilityStatus
 	local Computed = SignalsModule.createComputed(function(p2)
-		-- upvalues: Signal (copy), ExpChatOnShowIconChatAvailabilityStatus1 (copy), Signal1 (copy), FFlagExpChatWindowSyncUnibar (upval), Signal4 (copy), Signal3 (copy), Callback (ref), p1 (copy), GetFFlagExpChatGuacChatDisabledReasonFunction (upval), IsRegionLocked (ref)
-		return if Signal(p2) then not ExpChatOnShowIconChatAvailabilityStatus1 and Signal1(p2) or (not FFlagExpChatWindowSyncUnibar and Signal4(p2) or not FFlagExpChatWindowSyncUnibar and Signal3(p2)) or (if FFlagExpChatWindowSyncUnibar and Callback(p2) then true else ExpChatOnShowIconChatAvailabilityStatus1 and p1.getChatStatus(p2) ~= "NoOne" or (if GetFFlagExpChatGuacChatDisabledReasonFunction() and IsRegionLocked then true else false)) else false
+		-- upvalues: Signal (copy), ExpChatOnShowIconChatAvailabilityStatus1 (copy), Signal1 (copy), FFlagExpChatWindowSyncUnibar (upval), Signal4 (copy), Signal3 (copy), Callback (ref), p1 (copy), IsRegionLocked (copy)
+		return if Signal(p2) then not ExpChatOnShowIconChatAvailabilityStatus1 and Signal1(p2) or (not FFlagExpChatWindowSyncUnibar and Signal4(p2) or not FFlagExpChatWindowSyncUnibar and Signal3(p2)) or (if FFlagExpChatWindowSyncUnibar and Callback(p2) then true else ExpChatOnShowIconChatAvailabilityStatus1 and p1.getChatStatus(p2) ~= "NoOne" or IsRegionLocked) else false
 	end)
 	
 	return {

@@ -6,8 +6,7 @@ local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
 local UserLibModule = require(CorePackages.Workspace.Packages.UserLib)
-local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
-local UseLayoutValuesFunction = PlayerListModule.Common.useLayoutValues
+local UseLayoutValuesFunction = require(CorePackages.Workspace.Packages.PlayerList).Common.useLayoutValues
 local WithStyleFunction = UIBloxModule.Style.withStyle
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local View = FoundationModule.View
@@ -18,7 +17,6 @@ local UserProfilesModule = require(CorePackages.Workspace.Packages.UserProfiles)
 local UseVerifiedBadgeFunction = UserProfilesModule.Hooks.useVerifiedBadge
 local EmojiTextLabel = UIBloxModule.Core.Text.EmojiTextLabel
 local Emoji = UIBloxModule.App.Emoji.Enum.Emoji
-local FFlagEnableMobilePlayerListOnConsole = PlayerListModule.Flags.FFlagEnableMobilePlayerListOnConsole
 local FFlagEnableVerifiedBadgeStore = require(CorePackages.Workspace.Packages.SharedFlags).FFlagEnableVerifiedBadgeStore
 local _, Result = pcall(function()
 	return game:GetService("PlatformFriendsService")
@@ -37,17 +35,17 @@ DropDownPlayerHeader.validateProps = TModule.strictInterface({
 })
 
 function DropDownPlayerHeader.render(p1)
-	-- upvalues: WithLayoutValuesFunction (copy), WithStyleFunction (copy), FFlagEnableVerifiedBadgeStore (copy), UserLibModule (copy), FFlagEnableMobilePlayerListOnConsole (copy), RoactModule (copy), EmojiTextLabel (copy), CryoModule (copy), Emoji (copy), NormalizeFontFaceFunction (copy), View (copy), Result (copy), Image (copy), Text (copy)
+	-- upvalues: WithLayoutValuesFunction (copy), WithStyleFunction (copy), FFlagEnableVerifiedBadgeStore (copy), UserLibModule (copy), RoactModule (copy), EmojiTextLabel (copy), CryoModule (copy), Emoji (copy), NormalizeFontFaceFunction (copy), View (copy), Result (copy), Image (copy), Text (copy)
 	return WithLayoutValuesFunction(function(p2)
-		-- upvalues: WithStyleFunction (upval), p1 (copy), FFlagEnableVerifiedBadgeStore (upval), UserLibModule (upval), FFlagEnableMobilePlayerListOnConsole (upval), RoactModule (upval), EmojiTextLabel (upval), CryoModule (upval), Emoji (upval), NormalizeFontFaceFunction (upval), View (upval), Result (upval), Image (upval), Text (upval)
+		-- upvalues: WithStyleFunction (upval), p1 (copy), FFlagEnableVerifiedBadgeStore (upval), UserLibModule (upval), RoactModule (upval), EmojiTextLabel (upval), CryoModule (upval), Emoji (upval), NormalizeFontFaceFunction (upval), View (upval), Result (upval), Image (upval), Text (upval)
 		return WithStyleFunction(function(p3)
-			-- upvalues: p2 (ref), p1 (upval), FFlagEnableVerifiedBadgeStore (upval), UserLibModule (upval), FFlagEnableMobilePlayerListOnConsole (upval), RoactModule (upval), EmojiTextLabel (upval), CryoModule (upval), Emoji (upval), NormalizeFontFaceFunction (upval), View (upval), Result (upval), Image (upval), Text (upval)
+			-- upvalues: p2 (ref), p1 (upval), FFlagEnableVerifiedBadgeStore (upval), UserLibModule (upval), RoactModule (upval), EmojiTextLabel (upval), CryoModule (upval), Emoji (upval), NormalizeFontFaceFunction (upval), View (upval), Result (upval), Image (upval), Text (upval)
 			p2 = p1.props.layoutValues
 			local Tokens = p1.props.tokens
 			local Size3000 = Tokens.Size.Size_3000
 			local Size500 = Tokens.Size.Size_500
 			local Player = p1.props.player
-			local CanShowPlatformProfile = if FFlagEnableMobilePlayerListOnConsole then p1.props.canShowPlatformProfile else nil
+			local CanShowPlatformProfile = p1.props.canShowPlatformProfile
 			
 			return RoactModule.createElement("TextButton", {
 				BackgroundTransparency = 1,
@@ -84,29 +82,22 @@ function DropDownPlayerHeader.render(p1)
 							colorStyle = p3.Theme.TextEmphasis,
 							emoji = Emoji.Verified,
 							maxSize = Vector2.new(p2.PlayerDropDownSizeXMobile - Size3000, Size500),
-							TextSize = if FFlagEnableMobilePlayerListOnConsole then p2.DropDownHeaderDisplayNameTextSize else p3.Font.BaseSize * p3.Font.Header2.RelativeSize,
-							AutomaticSize = if FFlagEnableMobilePlayerListOnConsole then Enum.AutomaticSize.X else nil,
+							TextSize = p2.DropDownHeaderDisplayNameTextSize,
+							AutomaticSize = Enum.AutomaticSize.X,
 							Text = Player.DisplayName,
 							TextXAlignment = Enum.TextXAlignment.Left,
-							TextTruncate = Enum.TextTruncate.AtEnd,
-							TextScaled = not FFlagEnableMobilePlayerListOnConsole or nil
+							TextTruncate = Enum.TextTruncate.AtEnd
 						}) or RoactModule.createElement("TextLabel", {
 							LayoutOrder = 1,
 							BackgroundTransparency = 1,
 							Size = UDim2.new(1, 0, 0, Size500),
 							Text = Player.DisplayName,
 							FontFace = NormalizeFontFaceFunction(p3.Tokens.Typography.TitleLarge.Font),
-							TextSize = if FFlagEnableMobilePlayerListOnConsole then p2.DropDownHeaderDisplayNameTextSize else p3.Font.BaseSize * p3.Font.Header2.RelativeSize,
+							TextSize = p2.DropDownHeaderDisplayNameTextSize,
 							TextColor3 = p3.Theme.TextEmphasis.Color,
 							TextTransparency = p3.Theme.TextEmphasis.Transparency,
 							TextXAlignment = Enum.TextXAlignment.Left,
-							TextTruncate = Enum.TextTruncate.AtEnd,
-							TextScaled = not FFlagEnableMobilePlayerListOnConsole or nil
-						}, {
-							SizeConstraint = if FFlagEnableMobilePlayerListOnConsole then nil else RoactModule.createElement("UITextSizeConstraint", {
-								MaxTextSize = p3.Font.BaseSize * p3.Font.Header2.RelativeSize,
-								MinTextSize = p3.Font.BaseSize * p3.Font.Footer.RelativeSize
-							})
+							TextTruncate = Enum.TextTruncate.AtEnd
 						}),
 						PlayerName = RoactModule.createElement("TextLabel", {
 							LayoutOrder = 2,
@@ -114,19 +105,13 @@ function DropDownPlayerHeader.render(p1)
 							Size = UDim2.new(1, 0, 0, Size500),
 							Text = "@" .. Player.Name,
 							FontFace = NormalizeFontFaceFunction(p3.Tokens.Typography.CaptionLarge.Font),
-							TextSize = if FFlagEnableMobilePlayerListOnConsole then p2.DropDownHeaderPlayerNameTextSize else p3.Font.BaseSize * p3.Font.CaptionHeader.RelativeSize,
+							TextSize = p2.DropDownHeaderPlayerNameTextSize,
 							TextColor3 = p3.Theme.TextMuted.Color,
 							TextTransparency = p3.Theme.TextMuted.Transparency,
 							TextXAlignment = Enum.TextXAlignment.Left,
-							TextTruncate = Enum.TextTruncate.AtEnd,
-							TextScaled = not FFlagEnableMobilePlayerListOnConsole or nil
-						}, {
-							SizeConstraint = if FFlagEnableMobilePlayerListOnConsole then nil else RoactModule.createElement("UITextSizeConstraint", {
-								MaxTextSize = p3.Font.BaseSize * p3.Font.CaptionHeader.RelativeSize,
-								MinTextSize = p3.Font.BaseSize * p3.Font.Footer.RelativeSize
-							})
+							TextTruncate = Enum.TextTruncate.AtEnd
 						}),
-						PlatformName = (if FFlagEnableMobilePlayerListOnConsole then p1.props.platformName and p1.props.platformName ~= "" else nil) and RoactModule.createElement(View, {
+						PlatformName = p1.props.platformName and p1.props.platformName ~= "" and RoactModule.createElement(View, {
 							LayoutOrder = 3,
 							tag = "row align-y-center gap-xsmall radius-small",
 							Size = UDim2.new(1, 0, 0, Size500),
@@ -189,33 +174,28 @@ function DropDownPlayerHeader.render(p1)
 end
 
 return function(p1)
-	-- upvalues: UseLayoutValuesFunction (copy), UseTokensFunction (copy), FFlagEnableVerifiedBadgeStore (copy), UseVerifiedBadgeFunction (copy), FFlagEnableMobilePlayerListOnConsole (copy), UserProfilesModule (copy), Result (copy), RoactModule (copy), DropDownPlayerHeader (copy), CryoModule (copy)
+	-- upvalues: UseLayoutValuesFunction (copy), UseTokensFunction (copy), FFlagEnableVerifiedBadgeStore (copy), UseVerifiedBadgeFunction (copy), UserProfilesModule (copy), Result (copy), RoactModule (copy), DropDownPlayerHeader (copy), CryoModule (copy)
 	local UseLayoutValuesResult = UseLayoutValuesFunction()
 	local UseTokensResult = UseTokensFunction()
 	local UseVerifiedBadgeResult = if FFlagEnableVerifiedBadgeStore then UseVerifiedBadgeFunction(p1.player) else nil
 	local PlatformNameFromId = nil
 	local PlatformProfileIdFromId = nil
-	local v1: boolean? = nil
+	local Text = tostring(p1.player.UserId)
+	local UseUserProfilesFetchResult = UserProfilesModule.Hooks.useUserProfilesFetch({
+		userIds = { Text },
+		query = UserProfilesModule.Queries.userProfilesDisplayUserPlatformNamesByUserIds
+	})
 	
-	if FFlagEnableMobilePlayerListOnConsole then
-		local Text = tostring(p1.player.UserId)
-		local UseUserProfilesFetchResult = UserProfilesModule.Hooks.useUserProfilesFetch({
-			userIds = { Text },
-			query = UserProfilesModule.Queries.userProfilesDisplayUserPlatformNamesByUserIds
-		})
-		
-		if UseUserProfilesFetchResult.data then
-			PlatformNameFromId = UserProfilesModule.Selectors.getPlatformNameFromId(UseUserProfilesFetchResult.data, Text)
-			PlatformProfileIdFromId = UserProfilesModule.Selectors.getPlatformProfileIdFromId(UseUserProfilesFetchResult.data, Text)
-		end
-		v1 = game:GetEngineFeature("PlatformFriendsService") and (game:GetEngineFeature("PlatformFriendsProfile") and (Result and (Result:IsProfileEnabled() and (PlatformProfileIdFromId and PlatformProfileIdFromId ~= ""))))
+	if UseUserProfilesFetchResult.data then
+		PlatformNameFromId = UserProfilesModule.Selectors.getPlatformNameFromId(UseUserProfilesFetchResult.data, Text)
+		PlatformProfileIdFromId = UserProfilesModule.Selectors.getPlatformProfileIdFromId(UseUserProfilesFetchResult.data, Text)
 	end
 	return RoactModule.createElement(DropDownPlayerHeader, CryoModule.Dictionary.join(p1, {
 		layoutValues = UseLayoutValuesResult,
 		tokens = UseTokensResult,
 		showVerifiedBadge = if FFlagEnableVerifiedBadgeStore then UseVerifiedBadgeResult else nil,
-		platformName = if FFlagEnableMobilePlayerListOnConsole then PlatformNameFromId else nil,
-		platformProfileId = if FFlagEnableMobilePlayerListOnConsole then PlatformProfileIdFromId else nil,
-		canShowPlatformProfile = if FFlagEnableMobilePlayerListOnConsole then v1 else nil
+		platformName = PlatformNameFromId,
+		platformProfileId = PlatformProfileIdFromId,
+		canShowPlatformProfile = game:GetEngineFeature("PlatformFriendsService") and (game:GetEngineFeature("PlatformFriendsProfile") and (Result and (Result:IsProfileEnabled() and (PlatformProfileIdFromId and PlatformProfileIdFromId ~= ""))))
 	}))
 end

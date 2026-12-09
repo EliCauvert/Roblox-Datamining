@@ -1,4 +1,5 @@
-﻿local JestConfigsModule = require(script.Parent.Parent.Dev.JestConfigs)
+﻿local Parent = script.Parent
+local JestConfigsModule = require(Parent.Parent.Dev.JestConfigs)
 
 return {
 	displayName = "ChatUIPrimitives",
@@ -6,6 +7,7 @@ return {
 	setupFilesAfterEnv = {
 		JestConfigsModule.setupFiles.UIBloxInitializer,
 		JestConfigsModule.setupFiles.createPromiseRejectionHandler(),
-		JestConfigsModule.setupFiles.RetryTimes
+		JestConfigsModule.setupFiles.RetryTimes,
+		Parent.TestHelpers.collisionMatchersSetup
 	}
 }

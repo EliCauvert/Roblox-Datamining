@@ -5,21 +5,48 @@ local FoundationModule = require(Parent.Foundation)
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local FillBehavior = FoundationModule.Enums.FillBehavior
 local IconSize = FoundationModule.Enums.IconSize
+local IconVariant = FoundationModule.Enums.IconVariant
 local InputSize = FoundationModule.Enums.InputSize
 local Image = FoundationModule.Image
 local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
+local CornerModule = require(AvatarWorkshop.Enums.Corner)
+local FFlagAXAvatarWorkshopPinningModule = require(AvatarWorkshop.Flags.FFlagAXAvatarWorkshopPinning)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local TileShapeModule = require(AvatarWorkshop.Constants.TileShape)
 local Character = utf8.char(57344)
 local SQUAREASPECT = TileShapeModule.SQUARE_ASPECT
 local TALLASPECT = TileShapeModule.TALL_ASPECT
+local config = {
+	[CornerModule.TopLeft] = "position-top-left anchor-top-left",
+	[CornerModule.TopRight] = "position-top-right anchor-top-right",
+	[CornerModule.BottomLeft] = "position-bottom-left anchor-bottom-left",
+	[CornerModule.BottomRight] = "position-bottom-right anchor-bottom-right"
+}
 
 return function(Frame)
-	-- upvalues: UseLocalizationFunction (copy), Character (copy), TALLASPECT (copy), SQUAREASPECT (copy), ReactModule (copy), FoundationModule (copy), StateLayerAffordance (copy), Image (copy), TileShapeModule (copy), FillBehavior (copy), InputSize (copy), ButtonVariant (copy), IconSize (copy)
+	-- upvalues: UseLocalizationFunction (copy), Character (copy), TALLASPECT (copy), SQUAREASPECT (copy), FFlagAXAvatarWorkshopPinningModule (copy), ReactModule (copy), FoundationModule (copy), config (copy), IconVariant (copy), IconSize (copy), StateLayerAffordance (copy), Image (copy), TileShapeModule (copy), FillBehavior (copy), InputSize (copy), ButtonVariant (copy)
 	local UseLocalizationResult = UseLocalizationFunction({ detailsText = "Feature.Avatar.Label.DetailsButton" })
 	local Text = if Frame.username and Frame.hasVerifiedBadge then `{Frame.username}{Character}` else Frame.username
+	local TALLASPECT1 = if Frame.tileShape == "Tall" then TALLASPECT elseif Frame.vertical then 0.8 else SQUAREASPECT
 	local HasTitle: boolean = Frame.title ~= nil or Text ~= nil or Frame.price ~= nil
+	local Elements = nil
 	
+	if FFlagAXAvatarWorkshopPinningModule and Frame.cornerIcons then
+		Elements = {}
+		
+		for _, cornerIcon in Frame.cornerIcons do
+			Elements[cornerIcon.corner] = ReactModule.createElement(FoundationModule.View, {
+				tag = `auto-xy padding-xsmall radius-circle bg-over-media-200 {config[cornerIcon.corner]}`,
+				testId = cornerIcon.testId
+			}, {
+				Icon = ReactModule.createElement(FoundationModule.Icon, {
+					name = cornerIcon.name,
+					variant = cornerIcon.variant or IconVariant.Regular,
+					size = IconSize.XSmall
+				})
+			})
+		end
+	end
 	return ReactModule.createElement(FoundationModule.View, { tag = "size-full", LayoutOrder = Frame.LayoutOrder }, {
 		Card = ReactModule.createElement(FoundationModule.View, {
 			tag = "col gap-small size-full-0 auto-y",
@@ -33,7 +60,7 @@ return function(Frame)
 					["stroke-system-contrast"] = Frame.isSelected
 				},
 				aspectRatio = {
-					AspectRatio = if Frame.tileShape == "Tall" then TALLASPECT elseif Frame.vertical then 0.8 else SQUAREASPECT,
+					AspectRatio = TALLASPECT1,
 					AspectType = Enum.AspectType.FitWithinMaxSize,
 					DominantAxis = Enum.DominantAxis.Width
 				},
@@ -84,6 +111,7 @@ return function(Frame)
 					})
 				})
 			}) else nil
-		})
+		}),
+		CornerIcons = if FFlagAXAvatarWorkshopPinningModule and (Frame.cornerIcons and #Frame.cornerIcons > 0) then ReactModule.createElement(FoundationModule.View, { tag = "size-full padding-xsmall", ZIndex = 2 }, Elements) else nil
 	})
 end

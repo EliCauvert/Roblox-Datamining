@@ -8,9 +8,11 @@ local FFlagDictationAudioDeviceInputEnabled = SharedFlagsModule.FFlagDictationAu
 local FFlagDictationTranscriptionFinished = SharedFlagsModule.FFlagDictationTranscriptionFinished
 local EngineFeatureAudioSpeechToTextTranscriptionFinishedModule = FFlagDictationTranscriptionFinished and require(DictationCore.Flags.EngineFeatureAudioSpeechToTextTranscriptionFinished)
 local FFlagDictationSendUsageTypeModule = require(DictationCore.Flags.FFlagDictationSendUsageType)
+local DisableDictationVoiceDetectionModule = require(script.Parent.disableDictationVoiceDetection)
 local FinishDictationInputModule = require(script.Parent.finishDictationInput)
 local PrepareDictationInputModule = require(script.Parent.prepareDictationInput)
 local FFlagDictationExplicitFinishModule = require(DictationCore.Flags.FFlagDictationExplicitFinish)
+local FFlagDictationMaxRecordingSecondsModule = require(DictationCore.Flags.FFlagDictationMaxRecordingSeconds)
 local SetDictationUsageTypeModule = require(script.Parent.setDictationUsageType)
 
 local function _(AudioSpeechToText, p1)
@@ -102,7 +104,7 @@ local function teardownPending(Current)
 end
 
 return function()
-	-- upvalues: ReactModule (copy), FFlagDictationTranscriptionFinished (copy), teardownInstances (copy), teardownPending (copy), EngineFeatureAudioSpeechToTextTranscriptionFinishedModule (copy), Players (copy), CoreGui (copy), FFlagDictationAudioDeviceInputEnabled (copy), FFlagDictationSendUsageTypeModule (copy), SetDictationUsageTypeModule (copy), FFlagDictationExplicitFinishModule (copy), PrepareDictationInputModule (copy), FinishDictationInputModule (copy)
+	-- upvalues: ReactModule (copy), FFlagDictationTranscriptionFinished (copy), teardownInstances (copy), teardownPending (copy), EngineFeatureAudioSpeechToTextTranscriptionFinishedModule (copy), Players (copy), CoreGui (copy), FFlagDictationAudioDeviceInputEnabled (copy), FFlagDictationSendUsageTypeModule (copy), SetDictationUsageTypeModule (copy), FFlagDictationExplicitFinishModule (copy), PrepareDictationInputModule (copy), FFlagDictationMaxRecordingSecondsModule (copy), DisableDictationVoiceDetectionModule (copy), FinishDictationInputModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseRefResult = ReactModule.useRef({})
 	local UseRefResult1 = ReactModule.useRef(nil)
@@ -178,7 +180,7 @@ return function()
 			if Current then
 				local StatusConnection1 = config.statusConnection
 				
-				local function v47(_, p1)
+				local function v49(_, p1)
 					-- upvalues: UseRefResult (upval), config (copy), teardownInstances (upval)
 					local CurrentEntry = UseRefResult.current[config]
 					
@@ -192,10 +194,10 @@ return function()
 				
 				if EngineFeatureAudioSpeechToTextTranscriptionFinishedModule then
 					local Success, Result = pcall(function()
-						-- upvalues: Current (copy), v47 (copy)
+						-- upvalues: Current (copy), v49 (copy)
 						return Current.TranscriptionFinished:Connect(function(p1, _, p2)
-							-- upvalues: v47 (upval)
-							v47(p1, p2)
+							-- upvalues: v49 (upval)
+							v49(p1, p2)
 						end)
 					end)
 					Current1 = if Success then Result else nil
@@ -208,7 +210,7 @@ return function()
 		UseStateResult2(nil)
 	end, { UseMemoResult })
 	local UseResult2 = ReactModule.useCallback(function(p1, p2)
-		-- upvalues: Players (upval), teardownInstances (upval), UseMemoResult (copy), CoreGui (upval), FFlagDictationAudioDeviceInputEnabled (upval), FFlagDictationSendUsageTypeModule (upval), SetDictationUsageTypeModule (upval), FFlagDictationExplicitFinishModule (upval), PrepareDictationInputModule (upval), FFlagDictationTranscriptionFinished (upval), EngineFeatureAudioSpeechToTextTranscriptionFinishedModule (upval), UseStateResult2 (copy)
+		-- upvalues: Players (upval), teardownInstances (upval), UseMemoResult (copy), CoreGui (upval), FFlagDictationAudioDeviceInputEnabled (upval), FFlagDictationSendUsageTypeModule (upval), SetDictationUsageTypeModule (upval), FFlagDictationExplicitFinishModule (upval), PrepareDictationInputModule (upval), FFlagDictationMaxRecordingSecondsModule (upval), DisableDictationVoiceDetectionModule (upval), FFlagDictationTranscriptionFinished (upval), EngineFeatureAudioSpeechToTextTranscriptionFinishedModule (upval), UseStateResult2 (copy)
 		local LocalPlayer = Players.LocalPlayer
 		
 		if not LocalPlayer then
@@ -239,8 +241,8 @@ return function()
 		if FFlagDictationSendUsageTypeModule then
 			SetDictationUsageTypeModule(AudioSpeechToText, IsContinuous, if p2 == nil then nil else p2.usageType)
 		end
-		if FFlagDictationExplicitFinishModule then
-			PrepareDictationInputModule(AudioSpeechToText)
+		if FFlagDictationExplicitFinishModule and PrepareDictationInputModule(AudioSpeechToText) and FFlagDictationMaxRecordingSecondsModule and p2 ~= nil and p2.disableVoiceDetection == true then
+			DisableDictationVoiceDetectionModule(AudioSpeechToText)
 		end
 		AudioSpeechToText.Enabled = true
 		AudioSpeechToText.Parent = Folder

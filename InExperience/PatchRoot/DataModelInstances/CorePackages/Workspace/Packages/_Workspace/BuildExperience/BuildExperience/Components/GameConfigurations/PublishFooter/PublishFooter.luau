@@ -287,7 +287,7 @@ return function(p1)
 		UseMemoResult1
 	})
 	local UseResult5 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult (copy), p1 (copy), GetVersionInformationStoreModule (upval), SendBuildExperienceEventModule (upval), FFlagBuildExperienceClickEventIdsModule (upval), Context (upval), UseStateResult2 (copy), UseResult (copy), Stage (upval), GetAdUpsellEventStoreModule (upval), UseSignalStateResult2 (copy), FFlagBuildAdUpsellModule (upval), GameConfigurationActionsModule (upval), buildPublicAudiences (upval), UseSignalStateResult4 (ref), ContentMaturityUtilsModule (upval), ExperienceGuidelinesModule (upval), t (upval), Debug (upval), UseSignalStateResult1 (copy), UseSignalStateResult (copy), FFlagBuildExperienceActionOutcomeTelemetryModule (upval), ConfigurationActionTelemetryModule (upval), Action (upval), UseMemoResult1 (copy), FailureReason (upval), FFlagBuildExperiencePlaytestCardPublishCtaModule (upval), FFlagBuildExperienceSuggestedContentRatingModule (upval), NoIsUseSignalStateResultEntry (copy), BuildContentRatingModule (upval), UseStateResult2_1 (copy), SuggestedRatingComing (copy), PublishSuccess (copy), PublishAudienceError (copy), PublishError (copy), AccountTooNewError (copy), getPublishFailure (upval)
+		-- upvalues: UseStateResult (copy), p1 (copy), GetVersionInformationStoreModule (upval), SendBuildExperienceEventModule (upval), FFlagBuildExperienceClickEventIdsModule (upval), Context (upval), UseStateResult2 (copy), UseResult (copy), Stage (upval), GetAdUpsellEventStoreModule (upval), UseSignalStateResult2 (copy), FFlagBuildAdUpsellModule (upval), GameConfigurationActionsModule (upval), buildPublicAudiences (upval), UseSignalStateResult4 (ref), ContentMaturityUtilsModule (upval), ExperienceGuidelinesModule (upval), t (upval), Debug (upval), UseSignalStateResult1 (copy), UseSignalStateResult (copy), FFlagBuildExperienceActionOutcomeTelemetryModule (upval), ConfigurationActionTelemetryModule (upval), Action (upval), UseMemoResult1 (copy), FailureReason (upval), FFlagBuildExperienceSuggestedContentRatingModule (upval), NoIsUseSignalStateResultEntry (copy), FFlagBuildExperiencePlaytestCardPublishCtaModule (upval), BuildContentRatingModule (upval), UseStateResult2_1 (copy), SuggestedRatingComing (copy), PublishSuccess (copy), PublishAudienceError (copy), PublishError (copy), AccountTooNewError (copy), getPublishFailure (upval)
 		if UseStateResult then return end
 		local PlaceId = p1.target.placeId
 		
@@ -436,15 +436,21 @@ return function(p1)
 			end
 		end
 		Promise:andThen(function(Result)
-			-- upvalues: t (upval), FFlagBuildExperienceActionOutcomeTelemetryModule (upval), ConfigurationActionTelemetryModule (upval), Action (upval), UseMemoResult1 (upval), FailureReason (upval), SaveAndPublish (ref), FFlagBuildAdUpsellModule (upval), GetAdUpsellEventStoreModule (upval), p1 (upval), Flag (ref), GetVersionInformationStoreModule (upval), PlaceId (copy), UseSignalStateResult (upval), FFlagBuildExperiencePlaytestCardPublishCtaModule (upval), FFlagBuildExperienceSuggestedContentRatingModule (upval), NoIsUseSignalStateResultEntry (upval), BuildContentRatingModule (upval), UseStateResult2_1 (upval), SuggestedRatingComing (upval), PublishSuccess (upval)
+			-- upvalues: t (upval), FFlagBuildExperienceActionOutcomeTelemetryModule (upval), ConfigurationActionTelemetryModule (upval), Action (upval), UseMemoResult1 (upval), FailureReason (upval), SaveAndPublish (ref), FFlagBuildExperienceSuggestedContentRatingModule (upval), NoIsUseSignalStateResultEntry (upval), FFlagBuildAdUpsellModule (upval), GetAdUpsellEventStoreModule (upval), p1 (upval), Flag (ref), GetVersionInformationStoreModule (upval), PlaceId (copy), UseSignalStateResult (upval), FFlagBuildExperiencePlaytestCardPublishCtaModule (upval), BuildContentRatingModule (upval), UseStateResult2_1 (upval), SuggestedRatingComing (upval), PublishSuccess (upval)
 			if Result ~= t then
 				if typeof(Result) ~= "table" or Result.status ~= "success" or typeof(Result.version) ~= "string" or Result.version == "" then
 					error({
 						errorMessage = "save_and_publish expected status=success and a non-empty version; " .. `got status={tostring(Result.status)}, version={tostring(Result.version)}`
 					})
 				end
+				local IsContentRatingRequested: boolean = FFlagBuildExperienceSuggestedContentRatingModule and (NoIsUseSignalStateResultEntry and Result.contentRatingRequested == true)
+				
 				if FFlagBuildExperienceActionOutcomeTelemetryModule then
-					ConfigurationActionTelemetryModule.sendSuccess(Action.Publish, UseMemoResult1, nil, { version = tostring(Result.version) })
+					ConfigurationActionTelemetryModule.sendSuccess(Action.Publish, UseMemoResult1, nil, {
+						version = tostring(Result.version),
+						ratingComing = tostring(IsContentRatingRequested),
+						ratingRequested = tostring(Result.contentRatingRequested == true)
+					})
 				end
 				if FFlagBuildAdUpsellModule and (typeof(Result) == "table" and Result.status == "success" and typeof(Result.version) == "string" and Result.version ~= "") then
 					GetAdUpsellEventStoreModule(false).reportMenuPublish(p1.target.universeId, p1.target.sessionId, Result.version, Flag)
@@ -455,8 +461,6 @@ return function(p1)
 				if FFlagBuildExperiencePlaytestCardPublishCtaModule then
 					UseSignalStateResult.fetchLiveVersion(PlaceId)
 				end
-				local IsContentRatingRequested: boolean = FFlagBuildExperienceSuggestedContentRatingModule and (NoIsUseSignalStateResultEntry and Result.contentRatingRequested == true)
-				
 				if IsContentRatingRequested then
 					BuildContentRatingModule.getBuildContentRatingStore(false).expectRating(p1.target.universeId)
 				end
@@ -471,7 +475,7 @@ return function(p1)
 				})
 			end
 		end):catch(function(Err)
-			-- upvalues: GameConfigurationActionsModule (upval), PublishAudienceError (upval), PublishError (upval), AccountTooNewError (upval), GetVersionInformationStoreModule (upval), PlaceId (copy), UseSignalStateResult (upval), FFlagBuildExperiencePlaytestCardPublishCtaModule (upval), FFlagBuildExperienceSuggestedContentRatingModule (upval), NoIsUseSignalStateResultEntry (upval), BuildContentRatingModule (upval), p1 (upval), getPublishFailure (upval), SaveAndPublish (ref), Debug (upval), FFlagBuildExperienceActionOutcomeTelemetryModule (upval), ConfigurationActionTelemetryModule (upval), Action (upval), UseMemoResult1 (upval), UseStateResult2_1 (upval)
+			-- upvalues: GameConfigurationActionsModule (upval), PublishAudienceError (upval), PublishError (upval), AccountTooNewError (upval), FFlagBuildExperienceSuggestedContentRatingModule (upval), NoIsUseSignalStateResultEntry (upval), GetVersionInformationStoreModule (upval), PlaceId (copy), UseSignalStateResult (upval), FFlagBuildExperiencePlaytestCardPublishCtaModule (upval), BuildContentRatingModule (upval), p1 (upval), getPublishFailure (upval), SaveAndPublish (ref), Debug (upval), FFlagBuildExperienceActionOutcomeTelemetryModule (upval), ConfigurationActionTelemetryModule (upval), Action (upval), UseMemoResult1 (upval), UseStateResult2_1 (upval)
 			local IsTable = typeof(Err) == "table"
 			local IsStageMatch: boolean = IsTable and Err.stage == GameConfigurationActionsModule.PublishFailureStage.SetAudience
 			
@@ -481,6 +485,7 @@ return function(p1)
 			end
 			local IsResponseCodeMatch: boolean = IsTable and Err.responseCode == 16
 			local AccountTooNewError1 = if IsResponseCodeMatch then AccountTooNewError elseif IsStageMatch then PublishAudienceError else PublishError
+			local IsContentRatingRequested: boolean = IsStageMatch and (FFlagBuildExperienceSuggestedContentRatingModule and (NoIsUseSignalStateResultEntry and Err.publishResult.contentRatingRequested == true))
 			
 			if IsStageMatch then
 				GetVersionInformationStoreModule().clearDraft(PlaceId)
@@ -489,7 +494,7 @@ return function(p1)
 				if FFlagBuildExperiencePlaytestCardPublishCtaModule then
 					UseSignalStateResult.fetchLiveVersion(PlaceId)
 				end
-				if FFlagBuildExperienceSuggestedContentRatingModule and NoIsUseSignalStateResultEntry and Err.publishResult.contentRatingRequested == true then
+				if IsContentRatingRequested then
 					BuildContentRatingModule.getBuildContentRatingStore(false).expectRating(p1.target.universeId)
 				end
 			end
@@ -503,7 +508,10 @@ return function(p1)
 			})
 			
 			if FFlagBuildExperienceActionOutcomeTelemetryModule then
-				ConfigurationActionTelemetryModule.sendFailure(Action.Publish, UseMemoResult1, PublishFailure)
+				ConfigurationActionTelemetryModule.sendFailure(Action.Publish, UseMemoResult1, PublishFailure, nil, if IsStageMatch then {
+					ratingComing = tostring(IsContentRatingRequested),
+					ratingRequested = tostring(Err.publishResult.contentRatingRequested == true)
+				} else nil)
 			end
 			UseStateResult2_1(AccountTooNewError1)
 		end):finally(function()

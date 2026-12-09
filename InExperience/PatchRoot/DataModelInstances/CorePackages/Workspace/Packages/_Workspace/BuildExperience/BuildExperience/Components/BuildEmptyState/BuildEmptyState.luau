@@ -16,6 +16,8 @@ return function(Frame)
 	local LocalPlayer = Players.LocalPlayer
 	local DisplayName = if LocalPlayer then LocalPlayer.DisplayName else ""
 	local UseLocalizationResult = UseLocalizationFunction({
+		newUserSubline = LocalizationStringsModule.BUILD_NEW_USER_SUBLINE,
+		newUserTitle = LocalizationStringsModule.BUILD_NEW_USER_TITLE,
 		subline = LocalizationStringsModule.BUILD_SUBLINE,
 		title = if DisplayName == "" then LocalizationStringsModule.BUILD_GREETING else {
 			LocalizationStringsModule.BUILD_GREETING_WITH_NAME,
@@ -23,8 +25,17 @@ return function(Frame)
 		}
 	})
 	local UseTokensResult = UseTokensFunction()
-	local Subline = UseLocalizationResult.subline
+	local Size1400 = UseTokensResult.Size.Size_1400
+	local NewUserSubline = nil
+	local Message = nil
 	
+	if Frame.isNewBuildUser == true then
+		NewUserSubline = UseLocalizationResult.newUserSubline
+		Message = Frame.message or UseLocalizationResult.newUserTitle
+	else
+		NewUserSubline = UseLocalizationResult.subline
+		Message = Frame.message or UseLocalizationResult.title
+	end
 	return ReactModule.createElement(View, {
 		tag = "col align-x-center gap-small auto-xy",
 		LayoutOrder = Frame.LayoutOrder,
@@ -33,7 +44,7 @@ return function(Frame)
 		Nebula = ReactModule.createElement(Icon, {
 			LayoutOrder = 1,
 			name = IconName.Nebula,
-			size = UseTokensResult.Size.Size_1400,
+			size = Size1400,
 			style = UseTokensResult.Color.Content.Emphasis
 		}),
 		Headings = ReactModule.createElement(View, {
@@ -43,12 +54,12 @@ return function(Frame)
 			Title = ReactModule.createElement(Text, {
 				LayoutOrder = 1,
 				tag = "auto-xy text-heading-small content-emphasis",
-				Text = Frame.message or UseLocalizationResult.title
+				Text = Message
 			}),
 			Subline = if Frame.message == nil then ReactModule.createElement(Text, {
 				LayoutOrder = 2,
 				tag = "auto-xy text-body-medium content-default",
-				Text = Subline
+				Text = NewUserSubline
 			}) else nil
 		})
 	})

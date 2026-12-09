@@ -34,6 +34,7 @@ local ScrollDetector = require(Parent.ScrollTelemetry).ScrollDetector
 local CreateScrollIntervalPerformanceTrackerFunction = require(Parent.IntervalPerformanceTracker).createScrollIntervalPerformanceTracker
 local ViewportVideoAutoplaySync = require(Parent.VideoUtils).ViewportVideoAutoplaySync
 local SharedFlagsModule = require(Parent.SharedFlags)
+local FFlagAppIaScrollAway = SharedFlagsModule.FFlagAppIaScrollAway
 local FFlagSduiOptionSelectorFeed = SharedFlagsModule.FFlagSduiOptionSelectorFeed
 local FFlagLuaAppSduiHomeFriendCarousel = SharedFlagsModule.FFlagLuaAppSduiHomeFriendCarousel
 local SduiVerticalFeedScrollInitialNumRows = game:DefineFastInt("SduiVerticalFeedScrollInitialNumRows", 4)
@@ -48,6 +49,7 @@ local FFlagAppPageShellScrollToTopFocus = SharedFlagsModule.FFlagAppPageShellScr
 local FFlagSduiVerticalFeedScrollTelemetry = SharedFlagsModule.FFlagSduiVerticalFeedScrollTelemetry
 local FFlagSduiIndividualFeedItemSpacing = SharedFlagsModule.FFlagSduiIndividualFeedItemSpacing
 local FFlagSduiSamePoolFeedItemSpacing = SharedFlagsModule.FFlagSduiSamePoolFeedItemSpacing
+local FFlagSduiVerticalFeedShowNavOnScrollTopModule = require(SduiSharedContent.Flags.FFlagSduiVerticalFeedShowNavOnScrollTop)
 local Signal = SignalsModule.createSignal(nil)
 local Frozen = table.freeze({})
 
@@ -125,7 +127,7 @@ local function useProgressiveRowCapWithScroll(Configs, InitialNumToRender, Progr
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FFlagSduiOptionSelectorFeed (copy), UseTokensFunction (copy), UseNavBarPlacementFunction (copy), AppNavBarModule (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), ReactModule (copy), AppCommonLibModule (copy), FFlagLuaAppSduiHomeFriendCarousel (copy), ScrollMovementDirection (copy), FFlagSduiSamePoolFeedItemSpacing (copy), SduiEnableBackToTop (copy), FFlagSduiVerticalFeedScrollTelemetry (copy), CreateScrollIntervalPerformanceTrackerFunction (copy), UseAnimateScrollViewToSelectionFunction (copy), FFlagLuaAppMediaGalleryGamepadSupport (copy), UseLastInputModeFunction (copy), FFlagLuaAppSduiSuppressVideoDetectorDuringScroll (copy), useProgressiveRowCapWithScroll (copy), SduiVerticalFeedScrollUnderfillDebounceMs (copy), UseVerticalScrolledToEndThresholdModule (copy), BackToTopButtonModule (copy), FFlagSduiIndividualFeedItemSpacing (copy), PoolStoreLayoutStoreWiring (copy), SduiFeedImpressionsDetectorModule (copy), BuildSduiFeedChildrenModule (copy), FFlagAppPageShellScrollToTopFocus (copy), DiscoveryTypesModule (copy), SduiFeedContextModule (copy), FFlagSduiPageCanvasCollectionLayout (copy), CollectionLayoutStoreProvider (copy), View (copy), ViewportVideoAutoplaySync (copy), ScrollDetector (copy), SduiStickyHeaderModule (copy), PullToRefreshSpinner (copy)
+	-- upvalues: FFlagSduiOptionSelectorFeed (copy), UseTokensFunction (copy), UseNavBarPlacementFunction (copy), AppNavBarModule (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), ReactModule (copy), AppCommonLibModule (copy), FFlagLuaAppSduiHomeFriendCarousel (copy), ScrollMovementDirection (copy), FFlagSduiVerticalFeedShowNavOnScrollTopModule (copy), FFlagAppIaScrollAway (copy), FFlagSduiSamePoolFeedItemSpacing (copy), SduiEnableBackToTop (copy), FFlagSduiVerticalFeedScrollTelemetry (copy), CreateScrollIntervalPerformanceTrackerFunction (copy), UseAnimateScrollViewToSelectionFunction (copy), FFlagLuaAppMediaGalleryGamepadSupport (copy), UseLastInputModeFunction (copy), FFlagLuaAppSduiSuppressVideoDetectorDuringScroll (copy), useProgressiveRowCapWithScroll (copy), SduiVerticalFeedScrollUnderfillDebounceMs (copy), UseVerticalScrolledToEndThresholdModule (copy), BackToTopButtonModule (copy), FFlagSduiIndividualFeedItemSpacing (copy), PoolStoreLayoutStoreWiring (copy), SduiFeedImpressionsDetectorModule (copy), BuildSduiFeedChildrenModule (copy), FFlagAppPageShellScrollToTopFocus (copy), DiscoveryTypesModule (copy), SduiFeedContextModule (copy), FFlagSduiPageCanvasCollectionLayout (copy), CollectionLayoutStoreProvider (copy), View (copy), ViewportVideoAutoplaySync (copy), ScrollDetector (copy), SduiStickyHeaderModule (copy), PullToRefreshSpinner (copy)
 	local AnalyticsContext = p1.analyticsContext
 	local SduiContext = p1.sduiContext
 	local VideoPlaybackContext = SduiContext.videoPlaybackContext
@@ -197,10 +199,22 @@ return ReactModule.memo(function(p1)
 	local UseRefResult4 = ReactModule.useRef(0)
 	local UseRefResult5 = ReactModule.useRef(ScrollMovementDirection.Backward)
 	local UseResult2 = ReactModule.useCallback(function(ScrollFrame)
-		-- upvalues: UseResult (copy), p1 (copy), UseRefResult4 (copy), ScrollMovementDirection (upval), UseRefResult5 (copy)
+		-- upvalues: UseResult (copy), p1 (copy), FFlagSduiVerticalFeedShowNavOnScrollTopModule (upval), FFlagAppIaScrollAway (upval), UseRefResult4 (copy), AppNavBarModule (upval), ScrollMovementDirection (upval), UseRefResult5 (copy)
 		UseResult()
 		local OnScrollDirectionChangedFunction: (any) -> () = p1.onScrollDirectionChanged
 		
+		if FFlagSduiVerticalFeedShowNavOnScrollTopModule and FFlagAppIaScrollAway then
+			local Y: number = ScrollFrame.CanvasPosition.Y
+			
+			if Y <= 0 and UseRefResult4.current > 0 and AppNavBarModule.getScrollAwayEnabled() and AppNavBarModule.VisibilityControl.isEnabled() then
+				AppNavBarModule.VisibilityControl.show()
+			end
+			if not OnScrollDirectionChangedFunction then
+				UseRefResult4.current = math.max(Y, 0)
+				
+				return
+			end
+		end
 		if not OnScrollDirectionChangedFunction then return end
 		local Y: number = ScrollFrame.CanvasPosition.Y
 		

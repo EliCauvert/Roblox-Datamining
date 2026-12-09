@@ -13,7 +13,7 @@ local function variantsFactory(p1)
 			body = { tag = "fill size-full-0" },
 			column = { tag = "col flex-y-between auto-y" },
 			container = { tag = "clip" },
-			content = { tag = "col size-full-full" },
+			content = { tag = "col clip" },
 			edge = {
 				AnchorPoint = Vector2.new(1, 0),
 				Position = UDim2.fromScale(1, 0)

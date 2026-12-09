@@ -6,14 +6,16 @@ local _ = require(Parent.MomentsTypes)
 local _ = require(DataHydration.Moments.MomentsStoreTypes)
 local ConstructApiUrlModule = require(DataHydration.Moments.Util.constructApiUrl)
 local ConvertApiCommentToCommentModule = require(DataHydration.Moments.Util.convertApiCommentToComment)
-local FFlagEnableMomentsCommentReporting = require(Parent.SharedFlags).FFlagEnableMomentsCommentReporting
+local SharedFlagsModule = require(Parent.SharedFlags)
+local FFlagEnableMomentsCommentReporting = SharedFlagsModule.FFlagEnableMomentsCommentReporting
+local FFlagMomentsCommentsListCountRefresh = SharedFlagsModule.FFlagMomentsCommentsListCountRefresh
 
 local function _(p1): string
 	return `moment-comments-api/v1/moments/{p1}/comments`
 end
 
 local function decodeCommentsPage(p1)
-	-- upvalues: ConvertApiCommentToCommentModule (copy), FFlagEnableMomentsCommentReporting (copy)
+	-- upvalues: ConvertApiCommentToCommentModule (copy), FFlagMomentsCommentsListCountRefresh (copy), FFlagEnableMomentsCommentReporting (copy)
 	local Comments = {}
 	
 	if type(p1) == "table" and type(p1.comments) == "table" then
@@ -25,11 +27,15 @@ local function decodeCommentsPage(p1)
 			end
 		end
 	end
+	local IsBoolean: boolean = FFlagMomentsCommentsListCountRefresh and (type(p1) == "table" and (type(p1.commentCount) == "number" and p1.commentCount >= 0) and type(p1.commentCountIsCapped) == "boolean")
+	
 	return {
 		comments = Comments,
 		channelId = if FFlagEnableMomentsCommentReporting and type(p1) == "table" and type(p1.channelId) == "string" and p1.channelId ~= "" then p1.channelId else nil,
 		nextCursor = if type(p1) == "table" and type(p1.nextCursor) == "string" then p1.nextCursor else nil,
-		hasMore = type(p1) == "table" and p1.hasMore == true
+		hasMore = type(p1) == "table" and p1.hasMore == true,
+		commentCount = if IsBoolean then p1.commentCount else nil,
+		commentCountIsCapped = if IsBoolean then p1.commentCountIsCapped else nil
 	}
 end
 
