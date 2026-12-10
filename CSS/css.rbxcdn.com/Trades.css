@@ -9,10 +9,6 @@
     top: 0
 }
 
-.gap-\[var\(--size-150\)\] {
-    gap: var(--size-150)
-}
-
 .scroll {
     overflow: auto
 }
@@ -56,10 +52,8 @@
     max-width: calc(var(--size-100)*50)
 }
 
-.width-\[fit-content\] {
-    width: -webkit-fit-content;
-    width: -moz-fit-content;
-    width: fit-content
+.min-width-\[min\(200px\,100\%\)\] {
+    min-width: min(200px, 100%)
 }
 
 .padding-left-\[var\(--size-150\)\] {
@@ -74,24 +68,8 @@
     padding-right: var(--size-250)
 }
 
-.content-\[var\(--dark-mode-content-emphasis\)\] {
-    color: var(--dark-mode-content-emphasis)
-}
-
 .content-\[var\(--inverse-surface-0\)\] {
     color: var(--inverse-surface-0)
-}
-
-.bg-\[rgb\(from_var\(--color-system-alert\)_r_g_b_\/_0\.2\)\] {
-    background-color: rgb(from var(--color-system-alert)r g b/.2)
-}
-
-.bg-\[rgb\(from_var\(--color-system-success\)_r_g_b_\/_0\.2\)\] {
-    background-color: rgb(from var(--color-system-success)r g b/.2)
-}
-
-.bg-\[rgb\(from_var\(--color-system-warning\)_r_g_b_\/_0\.2\)\] {
-    background-color: rgb(from var(--color-system-warning)r g b/.2)
 }
 
 .opacity-\[0\.5\] {
@@ -132,10 +110,6 @@
 
 .icon-regular-circle-i {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M17 21H19.5V23H12.5V21H15V14H13V12H17V21Z' fill='black'/%3E %3Cpath d='M17 10H15V8H17V10Z' fill='black'/%3E %3Cpath d='M16 2C23.732 2 30 8.26801 30 16C30 23.732 23.732 30 16 30C8.26801 30 2 23.732 2 16C2 8.26801 8.26801 2 16 2ZM16 4C9.37258 4 4 9.37258 4 16C4 22.6274 9.37258 28 16 28C22.6274 28 28 22.6274 28 16C28 9.37258 22.6274 4 16 4Z' fill='black'/%3E%3C/svg%3E")
-}
-
-.icon-regular-clock {
-    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M17 9C17 8.44772 16.5523 8 16 8C15.4477 8 15 8.44772 15 9V16C15 16.2652 15.1054 16.5196 15.2929 16.7071L18.2929 19.7071C18.6834 20.0976 19.3166 20.0976 19.7071 19.7071C20.0976 19.3166 20.0976 18.6834 19.7071 18.2929L17 15.5858V9Z' fill='black'/%3E %3Cpath d='M16 2C8.26801 2 2 8.26801 2 16C2 23.732 8.26801 30 16 30C23.732 30 30 23.732 30 16C30 8.26801 23.732 2 16 2ZM4 16C4 9.37258 9.37258 4 16 4C22.6274 4 28 9.37258 28 16C28 22.6274 22.6274 28 16 28C9.37258 28 4 22.6274 4 16Z' fill='black'/%3E%3C/svg%3E")
 }
 
 .icon-regular-controller {
@@ -183,11 +157,11 @@
 }
 
 .icon-regular-shopping-cart {
-    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6.6951 4C7.63498 4 8.44805 4.65444 8.6489 5.57261L8.96115 7H26.1844C27.507 7 28.4654 8.2609 28.1114 9.53529L26.167 16.5353C25.9265 17.4009 25.1383 18 24.2399 18H11.3674L11.6329 19.2137C11.7333 19.6728 12.1399 20 12.6098 20H24C24.5523 20 25 20.4477 25 21C25 21.5523 24.5523 22 24 22H12.6098C11.2 22 9.98037 21.0183 9.67909 19.6411L6.6951 6L5 6C4.44772 6 4 5.55228 4 5C4 4.44772 4.44772 4 5 4H6.6951ZM10.9304 16.0024C10.9534 16.0008 10.9766 16 11 16L24.2399 16L26.1844 9H9.39865L10.9304 16.0024Z' fill='black'/%3E %3Cpath d='M22 28C20.8954 28 20 27.1046 20 26C20 24.8954 20.8954 24 22 24C23.1046 24 24 24.8954 24 26C24 27.1046 23.1046 28 22 28Z' fill='black'/%3E %3Cpath d='M10 26C10 27.1046 10.8954 28 12 28C13.1046 28 14 27.1046 14 26C14 24.8954 13.1046 24 12 24C10.8954 24 10 24.8954 10 26Z' fill='black'/%3E%3C/svg%3E")
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M6.6951 4C7.63498 4 8.44805 4.65444 8.6489 5.57261L8.96115 7H26.1844C27.507 7 28.4654 8.2609 28.1114 9.53529L26.167 16.5353C25.9265 17.4009 25.1383 18 24.2399 18H11.3674L11.6329 19.2137C11.7333 19.6728 12.1399 20 12.6098 20H24C24.5523 20 25 20.4477 25 21C25 21.5523 24.5523 22 24 22H12.6098C11.2 22 9.98037 21.0183 9.67909 19.6411L6.6951 6L5 6C4.44772 6 4 5.55228 4 5C4 4.44772 4.44772 4 5 4H6.6951ZM10.9304 16.0024C10.9534 16.0008 10.9766 16 11 16L24.2399 16L26.1844 9H9.39865L10.9304 16.0024Z' fill-rule='evenodd' clip-rule='evenodd' fill='black'/%3E %3Cpath d='M22 28C20.8954 28 20 27.1046 20 26C20 24.8954 20.8954 24 22 24C23.1046 24 24 24.8954 24 26C24 27.1046 23.1046 28 22 28Z' fill='black'/%3E %3Cpath d='M10 26C10 27.1046 10.8954 28 12 28C13.1046 28 14 27.1046 14 26C14 24.8954 13.1046 24 12 24C10.8954 24 10 24.8954 10 26Z' fill='black'/%3E%3C/svg%3E")
 }
 
 .icon-regular-tag {
-    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M23.4998 7C24.328 7.00022 24.9998 7.67172 24.9998 8.5C24.9998 9.32829 24.328 9.99978 23.4998 10C22.6713 10 21.9998 9.32843 21.9998 8.5C21.9998 7.67158 22.6714 7 23.4998 7Z' fill='black'/%3E %3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M26.9998 3C28.1042 3.00017 28.9998 3.89553 28.9998 5V15.5859C28.9997 16.1162 28.7888 16.625 28.4138 17L15.9138 29.5C15.1328 30.2809 13.8668 30.2808 13.0857 29.5L2.49978 18.9141C1.71882 18.133 1.71882 16.867 2.49978 16.0859L14.9998 3.58594C15.3748 3.21101 15.8835 3.00004 16.4138 3H26.9998ZM3.91384 17.5L14.4998 28.0859L26.9998 15.5859V5H16.4138L3.91384 17.5Z' fill='black'/%3E%3C/svg%3E")
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M23.4998 7C24.328 7.00022 24.9998 7.67172 24.9998 8.5C24.9998 9.32829 24.328 9.99978 23.4998 10C22.6713 10 21.9998 9.32843 21.9998 8.5C21.9998 7.67158 22.6714 7 23.4998 7Z' fill='black'/%3E %3Cpath d='M26.9998 3C28.1042 3.00017 28.9998 3.89553 28.9998 5V15.5859C28.9997 16.1162 28.7888 16.625 28.4138 17L15.9138 29.5C15.1328 30.2809 13.8668 30.2808 13.0857 29.5L2.49978 18.9141C1.71882 18.133 1.71882 16.867 2.49978 16.0859L14.9998 3.58594C15.3748 3.21101 15.8835 3.00004 16.4138 3H26.9998ZM3.91384 17.5L14.4998 28.0859L26.9998 15.5859V5H16.4138L3.91384 17.5Z' fill-rule='evenodd' clip-rule='evenodd' fill='black'/%3E%3C/svg%3E")
 }
 
 .icon-regular-tag-arrow-up {
@@ -223,6 +197,10 @@
 
 .\[box-sizing\:border-box\] {
     box-sizing: border-box
+}
+
+.\[overflow-wrap\:anywhere\] {
+    overflow-wrap: anywhere
 }
 
 .\[text-align\:inherit\] {
@@ -508,13 +486,13 @@
 .light-theme #trades-container .trade-request-window .trade-request-item.draggable-border,
 .light-theme .trades-container .trade-request-window .trade-request-item.draggable-border {
     background: var(--color-surface-200);
-    outline-color: #bcbec8
+    outline-color: var(--color-extended-gray-500)
 }
 
 .dark-theme #trades-container .trade-request-window .trade-request-item.draggable-border,
 .dark-theme .trades-container .trade-request-window .trade-request-item.draggable-border {
     background: var(--color-surface-200);
-    outline-color: #494d5a
+    outline-color: var(--color-extended-gray-700)
 }
 
 #trades-container .trade-request-window .trade-request-item .trade-request-item-remove,
@@ -542,12 +520,12 @@
 
 .light-theme #trades-container .trade-request-window .trade-request-item thumbnail-2d span,
 .light-theme .trades-container .trade-request-window .trade-request-item thumbnail-2d span {
-    background: #bcbec8
+    background: var(--color-extended-gray-500)
 }
 
 .dark-theme #trades-container .trade-request-window .trade-request-item thumbnail-2d span,
 .dark-theme .trades-container .trade-request-window .trade-request-item thumbnail-2d span {
-    background: #494d5a
+    background: var(--color-extended-gray-700)
 }
 
 #trades-container .trade-request-window .trade-request-item thumbnail-2d span,
@@ -564,14 +542,14 @@
 }
 
 .trade-row:hover {
-    background-color: #f7f7f8
+    background-color: var(--color-extended-gray-100)
 }
 
 .trade-row:hover,
 .trade-row:focus,
 .trade-row:active,
 .trade-row.active {
-    box-shadow: inset 4px 0 #70a0ff
+    box-shadow: 4px 0 0 0 var(--color-extended-blue-500)inset
 }
 
 .light-theme .trade-row {
@@ -580,8 +558,8 @@
 
 .light-theme .trade-row:hover {
     color: var(--color-content-emphasis);
-    background-color: transparent;
-    box-shadow: inset 4px 0 #bcbec8
+    box-shadow: 4px 0 0 0 var(--color-extended-gray-500)inset;
+    background-color: transparent
 }
 
 .light-theme .trade-row.active {
@@ -596,8 +574,8 @@
 
 .dark-theme .trade-row:hover {
     color: var(--color-content-emphasis);
-    background-color: transparent;
-    box-shadow: inset 4px 0 #494d5a
+    box-shadow: 4px 0 0 0 var(--color-extended-gray-700)inset;
+    background-color: transparent
 }
 
 .dark-theme .trade-row.active {
@@ -916,7 +894,7 @@
 }
 
 .light-theme .trades-list-detail .trade-request-window-offers {
-    background-color: #e6e7ea
+    background-color: var(--color-extended-gray-300)
 }
 
 .dark-theme .trades-list-detail .trade-item-card-placeholder .item-card-container {
@@ -924,7 +902,7 @@
 }
 
 .dark-theme .trades-list-detail .trade-request-window-offers {
-    background-color: #e6e7ea
+    background-color: var(--color-extended-gray-300)
 }
 
 .trade-buttons {

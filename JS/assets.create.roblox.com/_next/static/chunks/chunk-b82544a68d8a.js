@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "707754d4-0cbc-ccc0-a77f-bd795eaa87aa")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "0f661e5e-4cca-e49b-98d5-c627a21894e1")
     } catch (e) {}
 }();
 (() => {
@@ -1907,33 +1907,32 @@
                 }
             };
         a.s(["f", 0, M], 434925)
-    }, 177608, 966501, a => {
+    }, 966501, a => {
         var b = a.i(785517),
             c = a.i(643766),
-            d = a.i(37819),
-            e = a.i(602635),
-            f = a.i(79187),
-            g = a.i(649499),
-            h = a.i(637181),
-            i = a.i(260241),
-            j = a.i(887545),
-            k = a.i(47277),
-            l = a.i(870999),
-            m = a.i(581577),
-            n = a.i(894854),
-            o = a.i(881670),
-            p = a.i(174528),
-            q = a.i(220100),
-            r = a.i(128252),
-            s = a.i(678863),
-            t = a.i(446475),
-            u = a.i(350898),
-            v = a.i(114209),
-            w = a.i(434925),
-            x = a.i(128106),
-            y = a.i(509049),
-            z = a.i(634877);
-        let A = (0, a.i(67243).f)()(a => ({
+            d = a.i(637181),
+            e = a.i(260241),
+            f = a.i(602635),
+            g = a.i(79187),
+            h = a.i(887545),
+            i = a.i(47277),
+            j = a.i(870999),
+            k = a.i(581577),
+            l = a.i(894854),
+            m = a.i(881670),
+            n = a.i(174528),
+            o = a.i(220100),
+            p = a.i(128252),
+            q = a.i(37819),
+            r = a.i(678863),
+            s = a.i(446475),
+            t = a.i(350898),
+            u = a.i(114209),
+            v = a.i(434925),
+            w = a.i(128106),
+            x = a.i(509049),
+            y = a.i(634877);
+        let z = (0, a.i(67243).f)()(a => ({
                 linkStyle: {
                     fontWeight: a.typography.fontWeightRegular,
                     color: a.palette.content.muted
@@ -1956,74 +1955,74 @@
                     paddingTop: 12
                 }
             })),
-            B = (a, b) => b && a.replaceAll(/\[[^\]]*?\]/g, "") === (null == b ? void 0 : b.replaceAll(/\d+/g, "")) ? void 0 : b,
-            C = (0, f.K)(a => {
+            A = (a, b) => b && a.replaceAll(/\[[^\]]*?\]/g, "") === (null == b ? void 0 : b.replaceAll(/\d+/g, "")) ? void 0 : b,
+            B = (0, g.K)(a => {
                 let {
-                    inLayoutHeader: f = !1
+                    inLayoutHeader: d = !1
                 } = a, {
-                    pathname: g,
-                    query: h
-                } = (0, r.useRouter)(), {
+                    pathname: e,
+                    query: g
+                } = (0, p.useRouter)(), {
                     classes: {
-                        linkStyle: i,
-                        compactBreadCrumbLinkStyle: j,
-                        breadcrumb: m,
-                        breadcrumbBottomSpace: n,
-                        compactBreadCrumb: o
+                        linkStyle: h,
+                        compactBreadCrumbLinkStyle: k,
+                        breadcrumb: l,
+                        breadcrumbBottomSpace: m,
+                        compactBreadCrumb: n
                     }
-                } = A(), {
-                    insideTopNavigationDrawer: p
-                } = (0, z.f)(), C = (0, u.f)(a => a.breakpoints.down("Medium")), {
+                } = z(), {
+                    insideTopNavigationDrawer: B
+                } = (0, y.f)(), C = (0, t.f)(a => a.breakpoints.down("Medium")), {
                     gameDetails: D
-                } = (0, v.i)(), E = (0, c.useMemo)(() => {
-                    let a = g.includes("/analytics/dashboards/");
-                    return g.split("/").filter(a => !!a).filter(b => "analytics" !== b || !a)
-                }, [g]), {
+                } = (0, u.i)(), E = (0, c.useMemo)(() => {
+                    let a = e.includes("/analytics/dashboards/");
+                    return e.split("/").filter(a => !!a).filter(b => "analytics" !== b || !a)
+                }, [e]), {
                     itemNameMapping: F,
                     pathLinkParams: G,
                     displayNameParam: H
-                } = (0, y.f)(), I = "string" == typeof h.dashboardId ? h.dashboardId : void 0, J = "string" == typeof h.id ? h.id : void 0, K = g.endsWith("/analytics/dashboards/[dashboardId]/edit") && J && I ? "/dashboard/creations/experiences/".concat(J, "/analytics/dashboards/").concat(I) : void 0, L = (0, c.useCallback)((a, c) => p ? c ? (0, b.jsx)(q.default, {
+                } = (0, x.f)(), I = "string" == typeof g.dashboardId ? g.dashboardId : void 0, J = "string" == typeof g.id ? g.id : void 0, K = e.endsWith("/analytics/dashboards/[dashboardId]/edit") && J && I ? "/dashboard/creations/experiences/".concat(J, "/analytics/dashboards/").concat(I) : void 0, L = (0, c.useCallback)((a, c) => B ? c ? (0, b.jsx)(o.default, {
                     href: c,
                     passHref: !0,
                     legacyBehavior: !0,
-                    children: (0, b.jsx)(t.f, {
+                    children: (0, b.jsx)(s.f, {
                         underline: "always",
                         color: "inherit",
-                        children: (0, b.jsx)(k.f, {
+                        children: (0, b.jsx)(i.f, {
                             color: "primary",
                             variant: "largeLabel1",
                             children: a
                         })
                     })
-                }, a) : (0, b.jsx)(k.f, {
+                }, a) : (0, b.jsx)(i.f, {
                     color: "primary",
                     variant: "largeLabel1",
                     children: a
-                }, a) : c ? (0, b.jsx)(q.default, {
+                }, a) : c ? (0, b.jsx)(o.default, {
                     href: c,
                     passHref: !0,
                     legacyBehavior: !0,
-                    children: (0, b.jsx)(t.f, {
+                    children: (0, b.jsx)(s.f, {
                         classes: {
-                            root: i
+                            root: h
                         },
                         children: a
                     })
-                }, a) : (0, b.jsx)(k.f, {
+                }, a) : (0, b.jsx)(i.f, {
                     color: "secondary",
                     children: a
-                }, a), [p, i]), M = (0, c.useCallback)(a => {
+                }, a), [B, h]), M = (0, c.useCallback)(a => {
                     var b, c;
-                    let d = a.parentItemTypeName ? w.f[a.parentItemTypeName] : null,
-                        e = F[a.breadcrumbType],
-                        f = a.breadcrumbType === x.f.AnalyticsCustomDashboards && K ? K : void 0,
-                        h = null != f ? f : null == (b = a.getLinkPath) ? void 0 : b.call(a, G),
-                        i = void 0 !== f || null === d || a.breadcrumbType !== d.breadcrumbType;
-                    return [d ? L(d.displayName(H), B(g, null == (c = d.getLinkPath) ? void 0 : c.call(d, G))) : null, e ? L(e, i ? B(g, h) : void 0) : null]
-                }, [F, G, L, H, g, K]), N = (0, c.useMemo)(() => {
+                    let d = a.parentItemTypeName ? v.f[a.parentItemTypeName] : null,
+                        f = F[a.breadcrumbType],
+                        g = a.breadcrumbType === w.f.AnalyticsCustomDashboards && K ? K : void 0,
+                        h = null != g ? g : null == (b = a.getLinkPath) ? void 0 : b.call(a, G),
+                        i = void 0 !== g || null === d || a.breadcrumbType !== d.breadcrumbType;
+                    return [d ? L(d.displayName(H), A(e, null == (c = d.getLinkPath) ? void 0 : c.call(d, G))) : null, f ? L(f, i ? A(e, h) : void 0) : null]
+                }, [F, G, L, H, e, K]), N = (0, c.useMemo)(() => {
                     var a;
                     let b;
-                    return a = w.f, b = [], E.filter(b => a[b]).forEach(c => {
+                    return a = v.f, b = [], E.filter(b => a[b]).forEach(c => {
                         let d = a[c],
                             e = d.displayName(H) || !d.withId && F[d.breadcrumbType];
                         if (e && b.push(e), d.withId) {
@@ -2038,14 +2037,14 @@
                     if (b && c) return "".concat(c, " / ").concat(b)
                 })(N), [N]), P = (0, c.useMemo)(() => {
                     var a, b;
-                    return g.includes("/experiences/") ? {
+                    return e.includes("/experiences/") ? {
                         description: null == D ? void 0 : D.name,
                         author: null == D || null == (a = D.creator) ? void 0 : a.name,
                         entityName: null == D ? void 0 : D.name,
                         entityId: null == D || null == (b = D.id) ? void 0 : b.toString(),
                         type: "experience"
                     } : {}
-                }, [g, D]), {
+                }, [e, D]), {
                     breadcrumbsContents: Q,
                     breadcrumbNames: R
                 } = (0, c.useMemo)(() => {
@@ -2056,10 +2055,10 @@
                         },
                         c = E.map(a => ({
                             key: a,
-                            breadcrumbDetails: w.f[a]
+                            breadcrumbDetails: v.f[a]
                         })).filter(a => a.breadcrumbDetails);
-                    if (f && C) {
-                        var d;
+                    if (d && C) {
+                        var f;
                         if (0 === c.length) return {
                             breadcrumbsContents: [],
                             breadcrumbNames: []
@@ -2072,16 +2071,16 @@
                                 breadcrumbDetails: c
                             } = b;
                             return a(c)
-                        }), i = null == (d = g.getLinkPath) ? void 0 : d.call(g, G), l = (0, b.jsx)(k.f, {
+                        }), j = null == (f = g.getLinkPath) ? void 0 : f.call(g, G), l = (0, b.jsx)(i.f, {
                             color: "primary",
                             "aria-current": "page",
-                            variant: C && f ? "h3" : void 0,
+                            variant: C && d ? "h3" : void 0,
                             children: a(g)
                         }, e);
-                        return i ? {
-                            breadcrumbsContents: [(0, b.jsx)(q.default, {
-                                href: i,
-                                className: j,
+                        return j ? {
+                            breadcrumbsContents: [(0, b.jsx)(o.default, {
+                                href: j,
+                                className: k,
                                 children: l
                             }, e)],
                             breadcrumbNames: h
@@ -2091,115 +2090,115 @@
                         }
                     }
                     let {
-                        contents: e,
+                        contents: g,
                         names: h
-                    } = c.reduce((d, e, h) => {
-                        var i, j;
+                    } = c.reduce((f, g, h) => {
+                        var j, k;
                         let {
                             key: l,
                             breadcrumbDetails: m
-                        } = e;
-                        if (!m) return d;
+                        } = g;
+                        if (!m) return f;
                         if (h === c.length - 1) {
                             let c = a(m);
-                            if (!c) return d;
-                            let e = m.parentItemTypeName ? w.f[m.parentItemTypeName] : null,
+                            if (!c) return f;
+                            let g = m.parentItemTypeName ? v.f[m.parentItemTypeName] : null,
                                 h = F[m.breadcrumbType];
-                            if (m.withId && m.breadcrumbType === x.f.AnalyticsCustomDashboards && null !== e && void 0 !== h) {
-                                let a = e.displayName(H);
+                            if (m.withId && m.breadcrumbType === w.f.AnalyticsCustomDashboards && null !== g && void 0 !== h) {
+                                let a = g.displayName(H);
                                 return {
-                                    contents: [...d.contents, L(a, B(g, null == (j = e.getLinkPath) ? void 0 : j.call(e, G))), L(h, K)],
-                                    names: [...d.names, a, h]
+                                    contents: [...f.contents, L(a, A(e, null == (k = g.getLinkPath) ? void 0 : k.call(g, G))), L(h, K)],
+                                    names: [...f.names, a, h]
                                 }
                             }
                             return {
-                                contents: [...d.contents, (0, b.jsx)(k.f, {
+                                contents: [...f.contents, (0, b.jsx)(i.f, {
                                     color: "primary",
                                     "aria-current": "page",
-                                    variant: C && f ? "h3" : void 0,
+                                    variant: C && d ? "h3" : void 0,
                                     children: c
                                 }, l)],
-                                names: [...d.names, c]
+                                names: [...f.names, c]
                             }
                         }
                         if (m.withId) {
-                            let a = m.parentItemTypeName ? w.f[m.parentItemTypeName] : null,
+                            let a = m.parentItemTypeName ? v.f[m.parentItemTypeName] : null,
                                 b = F[m.breadcrumbType];
                             return {
-                                contents: d.contents.concat(M(m)),
-                                names: [...d.names, ...a ? [a.displayName(H)] : [], ...b ? [b] : []]
+                                contents: f.contents.concat(M(m)),
+                                names: [...f.names, ...a ? [a.displayName(H)] : [], ...b ? [b] : []]
                             }
                         }
                         let n = m.displayName(H);
                         return n ? {
-                            contents: [...d.contents, L(n, null == (i = m.getLinkPath) ? void 0 : i.call(m, G))],
-                            names: [...d.names, n]
-                        } : d
+                            contents: [...f.contents, L(n, null == (j = m.getLinkPath) ? void 0 : j.call(m, G))],
+                            names: [...f.names, n]
+                        } : f
                     }, {
                         contents: [],
                         names: []
                     });
                     return {
-                        breadcrumbsContents: e,
+                        breadcrumbsContents: g,
                         breadcrumbNames: h
                     }
-                }, [E, f, C, H, F, G, j, L, K, M, g]), S = (0, c.useMemo)(() => R[R.length - 1], [R]), T = (0, c.useMemo)(() => (0, d.A)(...R), [R]), U = O && (0, b.jsx)(d.i, {
+                }, [E, d, C, H, F, G, k, L, K, M, e]), S = (0, c.useMemo)(() => R[R.length - 1], [R]), T = (0, c.useMemo)(() => (0, q.A)(...R), [R]), U = O && (0, b.jsx)(q.i, {
                     title: S,
                     breadcrumb: T,
                     seoTitle: O,
                     ...P
                 });
-                return C ? (0, b.jsxs)(l.f, {
-                    className: f ? void 0 : o,
-                    children: [U, (0, b.jsx)(s.f, {
+                return C ? (0, b.jsxs)(j.f, {
+                    className: d ? void 0 : n,
+                    children: [U, (0, b.jsx)(r.f, {
                         id: "navigation-breadcrumbs",
                         maxItems: 3,
                         "aria-label": "breadcrumb",
-                        children: (f || Q.length > 1) && Q
+                        children: (d || Q.length > 1) && Q
                     })]
-                }) : p ? (0, b.jsxs)(l.f, {
-                    children: [U, (0, b.jsxs)(s.f, {
+                }) : B ? (0, b.jsxs)(j.f, {
+                    children: [U, (0, b.jsxs)(r.f, {
                         maxItems: 3,
                         "aria-label": "breadcrumb",
-                        children: [(0, b.jsx)(k.f, {
+                        children: [(0, b.jsx)(i.f, {
                             color: "primary",
                             variant: "largeLabel1",
-                            children: (0, b.jsx)(e.$, {})
+                            children: (0, b.jsx)(f.$, {})
                         }, "product-name"), Q.slice(0, -1)]
                     })]
-                }) : (0, b.jsxs)(l.f, {
-                    className: "".concat(m, " ").concat(Q.length > 1 && !f ? n : ""),
-                    children: [U, (0, b.jsx)(s.f, {
+                }) : (0, b.jsxs)(j.f, {
+                    className: "".concat(l, " ").concat(Q.length > 1 && !d ? m : ""),
+                    children: [U, (0, b.jsx)(r.f, {
                         id: "navigation-breadcrumbs",
                         maxItems: 8,
                         "aria-label": "breadcrumb",
                         children: Q.length > 1 && Q
                     }), " "]
                 })
-            }, [o.f.Creations, o.f.AudienceReach, o.f.Features, o.f.AssetTypes, o.f.SendrNotificationPreferences, o.f.Advanced, o.f.OpenCloud, o.f.Error, o.f.DataCollectionSettings, o.f.UnifiedNavigation, o.f.Payouts, o.f.Matchmaking, o.f.Environments, o.f.Navigation, o.f.MarketplaceOnboarding, o.f.PublicPublish, o.f.ExperienceAlerts, o.f.PlayerFeedback, o.f.DevEx, o.f.Publishing]),
-            D = () => {
+            }, [m.f.Creations, m.f.AudienceReach, m.f.Features, m.f.AssetTypes, m.f.SendrNotificationPreferences, m.f.Advanced, m.f.OpenCloud, m.f.Error, m.f.DataCollectionSettings, m.f.UnifiedNavigation, m.f.Payouts, m.f.Matchmaking, m.f.Environments, m.f.Navigation, m.f.MarketplaceOnboarding, m.f.PublicPublish, m.f.ExperienceAlerts, m.f.PlayerFeedback, m.f.DevEx, m.f.Publishing]),
+            C = () => {
                 let {
                     currentItemType: a,
                     isCurrentItemLoading: b,
                     currentItemGroupId: d,
-                    hasCurrentItemLoadError: f
-                } = (0, y.f)(), {
+                    hasCurrentItemLoadError: e
+                } = (0, x.f)(), {
                     isLoading: g,
                     setWorkspaceByGroupId: h
-                } = (0, e.y)();
+                } = (0, f.y)();
                 return (0, c.useEffect)(() => {
-                    !a || b || f || g || h(null != d ? d : null)
-                }, [d, a, f, b, g, h]), null
+                    !a || b || e || g || h(null != d ? d : null)
+                }, [d, a, e, b, g, h]), null
             },
-            E = "applayout-scroll-container",
-            F = (0, h.default)(() => Promise.resolve(p.default), {
+            D = "applayout-scroll-container",
+            E = (0, d.default)(() => Promise.resolve(n.default), {
                 ssr: !1
             }),
-            G = (0, f.K)(a => {
+            F = (0, g.K)(a => {
                 var d;
                 let {
-                    title: g,
-                    beta: h = !1,
+                    title: m,
+                    beta: n = !1,
                     secondaryRail: o,
                     pageBanner: p,
                     useBreadcrumbs: q = !1,
@@ -2210,101 +2209,60 @@
                 } = a, {
                     open: v,
                     dialog: w
-                } = (0, n.f)(), {
+                } = (0, l.f)(), {
                     translate: x
-                } = (0, f.A)(), y = (0, c.useCallback)(() => {
+                } = (0, g.A)(), y = (0, c.useCallback)(() => {
                     v({
-                        task: m.e.Default
+                        task: k.e.Default
                     })
-                }, [v]), z = c.default.isValidElement(g) && g.type === f.c, A = "string" == typeof g ? (0, b.jsx)("h1", {
+                }, [v]), z = c.default.isValidElement(m) && m.type === g.c, A = "string" == typeof m ? (0, b.jsx)("h1", {
                     className: "text-heading-large margin-none",
-                    children: x(g)
+                    children: x(m)
                 }) : z ? (0, b.jsx)("h1", {
                     className: "text-heading-large margin-none",
-                    children: g
-                }) : null != g ? g : null;
-                return (0, b.jsxs)(e.p, {
-                    children: [(0, b.jsx)(D, {}), w, (0, b.jsx)(e.p.Header, {
-                        children: q ? (0, b.jsx)(C, {
+                    children: m
+                }) : null != m ? m : null;
+                return (0, b.jsxs)(f.p, {
+                    children: [(0, b.jsx)(C, {}), w, (0, b.jsx)(f.p.Header, {
+                        children: q ? (0, b.jsx)(B, {
                             inLayoutHeader: !0
-                        }) : (0, b.jsxs)(l.f, {
+                        }) : (0, b.jsxs)(j.f, {
                             container: !0,
                             alignItems: "center",
                             gap: "8px",
-                            children: [A, h && (0, b.jsx)(k.f, {
-                                children: (0, b.jsx)(j.f, {
+                            children: [A, n && (0, b.jsx)(i.f, {
+                                children: (0, b.jsx)(h.f, {
                                     labelText: x("Label.Beta")
                                 })
                             })]
                         })
                     }), (0, b.jsxs)(t, {
-                        children: [(0, b.jsx)(e.p.Rail, {
+                        children: [(0, b.jsx)(f.p.Rail, {
                             openStudio: y,
                             secondarySize: r,
                             children: o
-                        }), (0, b.jsx)(e.p.PageContent, {
-                            id: E,
+                        }), (0, b.jsx)(f.p.PageContent, {
+                            id: D,
                             banner: p,
-                            additionalLinks: (0, b.jsx)(F, {
+                            additionalLinks: (0, b.jsx)(E, {
                                 inline: !0
                             }),
                             children: (0, b.jsxs)("div", {
                                 className: "width-full height-full",
-                                children: [q && (null != (d = !s && A) ? d : h) && (0, b.jsxs)("div", {
+                                children: [q && (null != (d = !s && A) ? d : n) && (0, b.jsxs)("div", {
                                     className: "flex items-center gap-small padding-bottom-large",
-                                    children: [!s && A, h && (0, b.jsx)(k.f, {
-                                        children: (0, b.jsx)(j.f, {
+                                    children: [!s && A, n && (0, b.jsx)(i.f, {
+                                        children: (0, b.jsx)(h.f, {
                                             labelText: x("Label.Beta")
                                         })
                                     })]
                                 }), u]
                             })
                         })]
-                    }), (0, b.jsx)(i.n, {})]
+                    }), (0, b.jsx)(e.n, {})]
                 })
-            }, [...e.d, o.f.RightsPortal, o.f.DeveloperProducts, o.f.Passes, o.f.Creations, o.f.PageTitles, o.f.Features, o.f.Privacy, o.f.Error, o.f.Analytics, o.f.TalentHubV2, o.f.Licenses, o.f.PlayerFeedback, o.f.RevenueShareAgreements, o.f.TaxDocumentation]);
-        a.s(["U", 0, G, "X", 0, E], 966501), a.s(["f", 0, a => {
-            let {
-                product: h,
-                children: i,
-                beta: j,
-                title: k,
-                secondarySize: l = "large",
-                secondaryRail: m,
-                pageBanner: n,
-                omitPageTitle: o,
-                PageProvider: p,
-                analyticsAssistantChatHref: q,
-                analyticsAssistantChatUniverseId: r,
-                ...s
-            } = a, {
-                noBreadCrumbs: t,
-                leftNavigationContents: u
-            } = s, {
-                translate: v
-            } = (0, f.A)(), w = "string" == typeof k ? v(k) : c.default.isValidElement(k) && k.type === f.c ? v(k.props.translationKey, k.props.args) : void 0;
-            return (0, b.jsxs)(g.f, {
-                children: [t && w && (0, b.jsx)(d.i, {
-                    title: w
-                }), (0, b.jsx)(e.G, {
-                    currentProduct: null != h ? h : "CreatorDashboard",
-                    drawerVariant: "belowAppBar",
-                    analyticsAssistantChatHref: q,
-                    analyticsAssistantChatUniverseId: r,
-                    children: (0, b.jsx)(G, {
-                        beta: j,
-                        title: k,
-                        secondaryRail: null != m ? m : u,
-                        pageBanner: n,
-                        useBreadcrumbs: !t,
-                        secondarySize: l,
-                        omitPageTitle: o,
-                        PageProvider: p,
-                        children: i
-                    })
-                })]
-            })
-        }], 177608)
+            }, [...f.d, m.f.RightsPortal, m.f.DeveloperProducts, m.f.Passes, m.f.Creations, m.f.PageTitles, m.f.Features, m.f.Privacy, m.f.Error, m.f.Analytics, m.f.TalentHubV2, m.f.Licenses, m.f.PlayerFeedback, m.f.RevenueShareAgreements, m.f.TaxDocumentation]);
+        a.s(["U", 0, F, "X", 0, D], 966501)
     }, 634877, a => {
         var b = a.i(643766);
         let c = (0, b.createContext)({
@@ -2316,5 +2274,5 @@
     }]);
 })()
 
-//# debugId=707754d4-0cbc-ccc0-a77f-bd795eaa87aa
-//# sourceMappingURL=3f0g5j64p5rl3.js.map
+//# debugId=0f661e5e-4cca-e49b-98d5-c627a21894e1
+//# sourceMappingURL=1_kltkfce0y8g.js.map

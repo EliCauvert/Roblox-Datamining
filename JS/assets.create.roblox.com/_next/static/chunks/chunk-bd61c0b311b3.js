@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "2aaaeb37-ac87-d57b-bb03-acd33b0d43b4")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "93c0f233-30c7-85c8-6376-b09e34f53ed0")
     } catch (e) {}
 }();
 (() => {
@@ -1603,7 +1603,7 @@
                 "Action.DownloadStudio": o("Action.DownloadStudio"),
                 "Message.CheckingStudio": o("Message.CheckingStudio"),
                 "Message.OpenStudioError": o("Message.OpenStudioError"),
-                "Message.StartYourCreation": o("Message.StartYourCreation")
+                "Message.StartYourCreation": o("Message.DownloadStudioModalBody") || o("Message.StartYourCreation")
             }, {
                 isCompatible: t,
                 open: u,
@@ -1664,5 +1664,5 @@
     }]);
 })()
 
-//# debugId=2aaaeb37-ac87-d57b-bb03-acd33b0d43b4
-//# sourceMappingURL=2_bzqtrkf6-nl.js.map
+//# debugId=93c0f233-30c7-85c8-6376-b09e34f53ed0
+//# sourceMappingURL=2_vh1xrpzgx8u.js.map

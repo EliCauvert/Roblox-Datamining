@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "f1ea0e62-9d0e-b702-614d-4dc92ee4a8b0")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "7376e6df-714a-112d-8942-78c2f4743864")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 603134, e => {
@@ -28,7 +28,7 @@
             ssr: !1,
             loading: () => null
         }),
-        c = new r.QueryClient({
+        u = new r.QueryClient({
             defaultOptions: {
                 queries: {
                     retry: !1,
@@ -49,7 +49,7 @@
                 })
             },
             children: (0, t.jsx)(i.QueryClientProvider, {
-                client: c,
+                client: u,
                 children: (0, t.jsx)(o, {
                     showPlayButton: a
                 })
@@ -119,9 +119,9 @@
         l = e.i(336716),
         s = e.i(686790),
         o = e.i(865581),
-        c = e.i(69134),
+        u = e.i(965707),
         d = e.i(801827),
-        u = e.i(536982),
+        c = e.i(536982),
         m = e.i(690255);
     let g = (0, o.default)(() => e.A(31611), {
             loadableGenerated: {
@@ -130,15 +130,15 @@
         }),
         p = "{privacyPolicyLink}";
 
-    function f(e) {
+    function h(e) {
         let {
             cookiePolicy: n,
             onClose: r
         } = e, [i, l] = (0, a.useState)(!1), {
             wwwRoblox: o
-        } = (0, u.usePageBaseUrls)(), f = (0, d.useTranslations)("Feature.Tracking"), h = (0, d.useTranslations)("CommonUI.Controls"), I = f("Description.CookieBannerContent", {
+        } = (0, c.usePageBaseUrls)(), h = (0, d.useTranslations)("Feature.Tracking"), f = (0, d.useTranslations)("CommonUI.Controls"), b = h("Description.CookieBannerContent", {
             privacyPolicyLink: p
-        }), v = I.indexOf(p), A = e => {
+        }), A = b.indexOf(p), y = e => {
             (0, s.setUserConsent)(e, n.NonEssentialCookieList), r()
         };
         return (0, t.jsxs)("div", {
@@ -147,35 +147,35 @@
                 className: "flex flex-col gap-small padding-large",
                 children: [(0, t.jsxs)("p", {
                     className: "text-body-medium content-default",
-                    children: [I.substring(0, v), (0, t.jsx)(m.Link, {
+                    children: [b.substring(0, A), (0, t.jsx)(m.Link, {
                         href: o.withPath("/info/privacy"),
                         target: "_blank",
                         rel: "noreferrer",
                         className: "content-link",
-                        children: f("Description.PrivacyPolicy")
-                    }), I.substring(v + p.length)]
+                        children: h("Description.PrivacyPolicy")
+                    }), b.substring(A + p.length)]
                 }), (0, t.jsxs)("div", {
                     className: "flex justify-between",
-                    children: [(0, t.jsx)(c.Button, {
+                    children: [(0, t.jsx)(u.Button, {
                         variant: "Link",
                         onClick: () => {
                             l(!0)
                         },
-                        children: f("Action.SetCookieOptions")
+                        children: h("Action.SetCookieOptions")
                     }), (0, t.jsxs)("div", {
                         className: "flex gap-large",
-                        children: [(0, t.jsx)(c.Button, {
+                        children: [(0, t.jsx)(u.Button, {
                             variant: "Standard",
                             onClick: () => {
-                                A([])
+                                y([])
                             },
-                            children: h("Action.DeclineAll")
-                        }), (0, t.jsx)(c.Button, {
+                            children: f("Action.DeclineAll")
+                        }), (0, t.jsx)(u.Button, {
                             variant: "Emphasis",
                             onClick: () => {
-                                A(n.NonEssentialCookieList)
+                                y(n.NonEssentialCookieList)
                             },
-                            children: h("Action.AcceptAll")
+                            children: f("Action.AcceptAll")
                         })]
                     })]
                 })]
@@ -194,7 +194,7 @@
         let e = (0, a.useRef)(() => i.isClient ? r.get("RBXcb") : null),
             o = !!e.current()?.value,
             {
-                data: c,
+                data: u,
                 isLoading: d
             } = (0, n.useQuery)({
                 queryKey: ["cookie-policy"],
@@ -202,13 +202,13 @@
                 enabled: !o,
                 staleTime: 1 / 0
             }),
-            [u, m] = (0, a.useState)(!1),
-            g = c?.ShouldDisplayCookieBannerV3 && c.EssentialCookieList.length > 0,
+            [c, m] = (0, a.useState)(!1),
+            g = u?.ShouldDisplayCookieBannerV3 && u.EssentialCookieList.length > 0,
             p = !o && !d && !g;
         return (0, a.useEffect)(() => {
-            p && null != c && (0, s.setUserConsent)(c.NonEssentialCookieList, c.NonEssentialCookieList)
-        }, [p, c]), o || !g || u ? null : (0, t.jsx)(f, {
-            cookiePolicy: c,
+            p && null != u && (0, s.setUserConsent)(u.NonEssentialCookieList, u.NonEssentialCookieList)
+        }, [p, u]), o || !g || c ? null : (0, t.jsx)(h, {
+            cookiePolicy: u,
             onClose: () => {
                 m(!0)
             }
@@ -218,15 +218,15 @@
     "use strict";
     var t = e.i(809804),
         a = e.i(371847),
-        n = e.i(69134),
-        r = e.i(341950),
-        i = e.i(219617),
-        l = e.i(7312),
-        s = e.i(959491),
-        o = e.i(424333),
-        c = e.i(655010),
-        d = e.i(468396),
-        u = e.i(7284);
+        n = e.i(965707),
+        r = e.i(635134),
+        i = e.i(929214),
+        l = e.i(652032),
+        s = e.i(254664),
+        o = e.i(190230),
+        u = e.i(213316),
+        d = e.i(23493),
+        c = e.i(7284);
     let m = {
             XSmall: "padding-x-small",
             Small: "padding-x-medium",
@@ -245,124 +245,124 @@
             Medium: "height-1000",
             Large: "height-1200"
         },
-        f = {
+        h = {
             XSmall: "radius-small",
             Small: "radius-medium",
             Medium: "radius-medium",
             Large: "radius-medium"
         },
-        h = {
+        f = {
             XSmall: "text-title-small",
             Small: "text-title-small",
             Medium: "text-title-medium",
             Large: "text-title-large"
         },
-        I = {
+        b = {
             XSmall: ["text-body-small", "placeholder:text-body-small"],
             Small: ["text-body-small", "placeholder:text-body-small"],
             Medium: ["text-body-medium", "placeholder:text-body-medium"],
             Large: ["text-body-large", "placeholder:text-body-large"]
         },
-        v = (0, a.forwardRef)((e, t) => {
+        A = (0, a.forwardRef)((e, t) => {
             let {
                 label: n,
                 labelTooltip: r,
                 leadingIconName: i,
-                trailingIconName: v,
-                leadingIconNode: A,
-                trailingIconNode: E,
-                hasError: y,
-                error: b,
-                helperText: C,
-                size: w,
-                variant: x = "Standard",
-                isRequired: P,
-                isDisabled: S,
+                trailingIconName: A,
+                leadingIconNode: y,
+                trailingIconNode: v,
+                hasError: w,
+                error: C,
+                helperText: x,
+                size: I,
+                variant: S = "Standard",
+                isRequired: E,
+                isDisabled: P,
                 className: T,
-                style: _,
+                style: B,
                 inputContainerClassName: N,
-                inputContainerClassStyle: R,
-                id: D,
-                ...L
-            } = e, k = (0, o.default)(), F = D || k, B = `${F}-description`, U = w ?? "Large", j = y || !!b, V = b || C, O = (0, a.useMemo)(() => i ? a.default.createElement(s.Icon, {
+                inputContainerClassStyle: k,
+                id: L,
+                ...R
+            } = e, j = (0, o.default)(), F = L || j, D = `${F}-description`, _ = I ?? "Large", U = w || !!C, G = C || x, O = (0, a.useMemo)(() => i ? a.default.createElement(s.Icon, {
                 name: i,
-                size: U,
+                size: _,
                 className: "content-emphasis",
                 "data-testid": "text-input-leading-icon"
-            }) : A, [i, A, U]), G = (0, a.useMemo)(() => v ? a.default.createElement(s.Icon, {
-                name: v,
-                size: U,
+            }) : y, [i, y, _]), M = (0, a.useMemo)(() => A ? a.default.createElement(s.Icon, {
+                name: A,
+                size: _,
                 className: "content-emphasis",
                 "data-testid": "text-input-trailing-icon"
-            }) : E, [U, v, E]), $ = n ? a.default.createElement("label", {
+            }) : v, [_, A, v]), V = n ? a.default.createElement("label", {
                 htmlFor: F,
-                className: (0, u.default)(h[U], "content-emphasis")
-            }, n, P && a.default.createElement(a.default.Fragment, null, " ", a.default.createElement("span", {
+                className: (0, c.default)(f[_], "content-emphasis")
+            }, n, E && a.default.createElement(a.default.Fragment, null, " ", a.default.createElement("span", {
                 className: "content-default"
             }, "*"))) : null;
             return a.default.createElement("div", {
                 "data-testid": "text-input-wrapper",
-                className: (0, u.default)(`flex width-full flex-col gap-small ${T}`, {
-                    [l.disabledOpacity]: S
+                className: (0, c.default)(`flex width-full flex-col gap-small ${T}`, {
+                    [l.disabledOpacity]: P
                 }),
-                style: _
-            }, $ && (r ? a.default.createElement("div", {
+                style: B
+            }, V && (r ? a.default.createElement("div", {
                 className: "flex items-center gap-xsmall"
-            }, $, a.default.createElement(c.LabelTooltip, r)) : $), a.default.createElement("div", {
+            }, V, a.default.createElement(u.LabelTooltip, r)) : V), a.default.createElement("div", {
                 "data-testid": "text-input-container",
-                className: (0, u.default)("foundation-web-input flex items-center width-full", d.INPUT_STROKE_BY_VARIANT[x], d.INPUT_BACKGROUND_BY_VARIANT[x], N, p[U], f[U], m[U], g[U], j ? "stroke-system-alert focus-within:stroke-system-alert" : "stroke-contrast-alpha focus-within:stroke-system-emphasis"),
-                style: R
+                className: (0, c.default)("foundation-web-input flex items-center width-full", d.INPUT_STROKE_BY_VARIANT[S], d.INPUT_BACKGROUND_BY_VARIANT[S], N, p[_], h[_], m[_], g[_], U ? "stroke-system-alert focus-within:stroke-system-alert" : "stroke-contrast-alpha focus-within:stroke-system-emphasis"),
+                style: k
             }, O, a.default.createElement("input", {
                 type: "text",
                 id: F,
                 ref: t,
-                className: (0, u.default)("width-full padding-none bg-none stroke-none outline-none content-emphasis placeholder:content-muted", I[U]),
+                className: (0, c.default)("width-full padding-none bg-none stroke-none outline-none content-emphasis placeholder:content-muted", b[_]),
                 style: {
                     appearance: "none"
                 },
-                "aria-invalid": j,
-                "aria-describedby": V ? B : void 0,
-                required: P,
-                ...L,
-                disabled: S
-            }), G), V && a.default.createElement("span", {
-                id: B,
-                className: (0, u.default)("text-caption-small", {
-                    "content-system-alert": j,
-                    "content-default": !j
+                "aria-invalid": U,
+                "aria-describedby": G ? D : void 0,
+                required: E,
+                ...R,
+                disabled: P
+            }), M), G && a.default.createElement("span", {
+                id: D,
+                className: (0, c.default)("text-caption-small", {
+                    "content-system-alert": U,
+                    "content-default": !U
                 })
-            }, V))
+            }, G))
         });
-    v.displayName = "TextInput";
-    let A = "configurewebapps:overrideschanged",
-        E = e => {
+    A.displayName = "TextInput";
+    let y = "configurewebapps:overrideschanged",
+        v = e => {
             let {
                 fields: l
-            } = e, s = (0, a.useCallback)(() => l.map(e => e.read()), [l]), [o, c] = (0, a.useState)(s), [d, u] = (0, a.useState)(o), [m, g] = (0, a.useState)(!1), p = o.some(e => "" !== e), f = (0, a.useRef)(o);
-            f.current = o;
-            let h = (0, a.useCallback)(() => {
+            } = e, s = (0, a.useCallback)(() => l.map(e => e.read()), [l]), [o, u] = (0, a.useState)(s), [d, c] = (0, a.useState)(o), [m, g] = (0, a.useState)(!1), p = o.some(e => "" !== e), h = (0, a.useRef)(o);
+            h.current = o;
+            let f = (0, a.useCallback)(() => {
                 let e = s(),
-                    t = f.current;
-                e.every((e, a) => e === t[a]) || (u(a => a.map((a, n) => a === t[n] ? e[n] ?? "" : a)), c(e), g(!0))
+                    t = h.current;
+                e.every((e, a) => e === t[a]) || (c(a => a.map((a, n) => a === t[n] ? e[n] ?? "" : a)), u(e), g(!0))
             }, [s]);
-            (0, a.useEffect)(() => (window.addEventListener(A, h), () => {
-                window.removeEventListener(A, h)
-            }), [h]);
-            let I = (e, t) => {
+            (0, a.useEffect)(() => (window.addEventListener(y, f), () => {
+                window.removeEventListener(y, f)
+            }), [f]);
+            let b = (e, t) => {
                     let a = l[e];
                     if (null == a) return;
                     a.write(t), g(!0);
                     let n = a.read(),
                         r = t => t.map((t, a) => a === e ? n : t);
-                    c(r), u(r)
+                    u(r), c(r)
                 },
-                E = l.map((e, t) => m || !o[t] ? null : e.warning?.(o[t]) ?? null),
-                y = l.map((e, t) => o[t] ? `${e.summaryLabel}: ${o[t]}${E[t]?" (not served)":""}` : "").filter(Boolean).join(" · ");
+                v = l.map((e, t) => m || !o[t] ? null : e.warning?.(o[t]) ?? null),
+                w = l.map((e, t) => o[t] ? `${e.summaryLabel}: ${o[t]}${v[t]?" (not served)":""}` : "").filter(Boolean).join(" · ");
             return (0, t.jsx)("div", {
                 className: "env-overrides-overlay flex bg-surface-100 radius-medium",
                 children: (0, t.jsxs)(i.Popover, {
                     onOpenChange: e => {
-                        e && h()
+                        e && f()
                     },
                     children: [(0, t.jsx)(i.PopoverTrigger, {
                         asChild: !0,
@@ -370,7 +370,7 @@
                             size: "Small",
                             variant: p ? "Alert" : "Standard",
                             icon: p ? "icon-filled-triangle-exclamation" : "icon-regular-gear",
-                            children: p ? y : "env"
+                            children: p ? w : "env"
                         })
                     }), (0, t.jsxs)(i.PopoverContent, {
                         side: "top",
@@ -393,7 +393,7 @@
                             })]
                         }), l.map((e, a) => (0, t.jsxs)("div", {
                             className: "flex flex-col gap-xsmall",
-                            children: [(0, t.jsx)(v, {
+                            children: [(0, t.jsx)(A, {
                                 label: e.label,
                                 helperText: `current: ${""===o[a]?e.emptyText:o[a]??""}`,
                                 size: "Small",
@@ -403,26 +403,26 @@
                                     let {
                                         value: t
                                     } = e.target;
-                                    u(e => e.map((e, n) => n === a ? t : e))
+                                    c(e => e.map((e, n) => n === a ? t : e))
                                 }
-                            }), E[a] && (0, t.jsx)("span", {
+                            }), v[a] && (0, t.jsx)("span", {
                                 role: "alert",
                                 className: "text-caption-medium content-system-alert",
-                                children: E[a]
+                                children: v[a]
                             }), (0, t.jsxs)("div", {
                                 className: "flex gap-small",
                                 children: [(0, t.jsx)(n.Button, {
                                     size: "Small",
                                     variant: "Emphasis",
                                     onClick: () => {
-                                        I(a, d[a] ?? "")
+                                        b(a, d[a] ?? "")
                                     },
                                     children: "Set"
                                 }), (0, t.jsx)(n.Button, {
                                     size: "Small",
                                     variant: "Standard",
                                     onClick: () => {
-                                        I(a, "")
+                                        b(a, "")
                                     },
                                     children: "Clear"
                                 })]
@@ -440,40 +440,40 @@
                 })
             })
         };
-    var y = e.i(357355),
-        b = e.i(586588),
-        C = e.i(940311);
-    let w = "mrrouter-env",
-        x = /^(\d+)-/,
-        P = /@(\d+)-/,
-        S = {
+    var w = e.i(357355),
+        C = e.i(586588),
+        x = e.i(940311);
+    let I = "mrrouter-env",
+        S = /^(\d+)-/,
+        E = /@(\d+)-/,
+        P = {
             label: "MrRouter env",
             summaryLabel: "env",
             placeholder: "e.g. 19563-website-ne",
             emptyText: "default routing",
-            read: C.getMrRouterEnvName,
+            read: x.getMrRouterEnvName,
             write: e => {
-                (0, C.setMrRouterEnvName)(e), window.dispatchEvent(new Event(A))
+                (0, x.setMrRouterEnvName)(e), window.dispatchEvent(new Event(y))
             },
             warning: e => {
-                let t = x.exec(e)?.[1],
-                    a = y.document?.getElementById("rbx-sentry-config")?.dataset.release;
-                return null == t || null == a || "" === a || P.exec(a)?.[1] === t ? null : `This page came from ${a}, not ${e}. The env may be missing, expired, or still deploying.`
+                let t = S.exec(e)?.[1],
+                    a = w.document?.getElementById("rbx-sentry-config")?.dataset.release;
+                return null == t || null == a || "" === a || E.exec(a)?.[1] === t ? null : `This page came from ${a}, not ${e}. The env may be missing, expired, or still deploying.`
             }
         },
-        T = [S];
+        T = [P];
     e.s(["default", 0, function() {
         let [e, n] = (0, a.useState)(!1);
         return (0, a.useEffect)(() => {
             var e;
             let t, a, r;
-            (null == (r = null == y.window ? null : (e = y.window.location.href, t = b.AnyUrl.parse(e).getOrNull(), a = t?.searchParams.get(w), null == t || null == a ? null : ((0, C.setMrRouterEnvName)(a.trim()), t.withSearchParams(t.searchParams.copyAndDelete(w)).toString()))) || (y.window?.location.replace(r), 0)) && (window.MrRouter = {
-                getEnvName: C.getMrRouterEnvName,
+            (null == (r = null == w.window ? null : (e = w.window.location.href, t = C.AnyUrl.parse(e).getOrNull(), a = t?.searchParams.get(I), null == t || null == a ? null : ((0, x.setMrRouterEnvName)(a.trim()), t.withSearchParams(t.searchParams.copyAndDelete(I)).toString()))) || (w.window?.location.replace(r), 0)) && (window.MrRouter = {
+                getEnvName: x.getMrRouterEnvName,
                 setEnvName: e => {
-                    S.write(e ?? "")
+                    P.write(e ?? "")
                 }
             }, n(!("Cypress" in window)))
-        }, []), e ? (0, t.jsx)(E, {
+        }, []), e ? (0, t.jsx)(v, {
             fields: T
         }) : null
     }], 963157)
@@ -512,7 +512,7 @@
     var l = e.i(536982),
         s = e.i(690255),
         o = e.i(931243),
-        c = e.i(801827);
+        u = e.i(801827);
     let d = {
         src: e.i(407175).default,
         width: 60,
@@ -522,8 +522,8 @@
         blurDataURL: "data:image/webp;base64,UklGRg4BAABXRUJQVlA4TAEBAAAvB8AAEM1VICICHgiwCQAAAIANAFQAAAIACgcAAAAAAAAAAABAAAAAAAAAAQEQkIBAhEgAqAMAAPBAgE0AAAAAzv8VckQCFAoAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAqAACsUcoPJAAEgAAAAAzr89A0OYwYC3AWADAAAAGAAAAAAAAAAAAAAAAGAAhgwAZrYB8HsgBCcAAAAA538PAKABAAAAAAAAAAAAAAAqAABiAAAAAAAAAAAAAAAADQBAplquJLrWnfUvV1rWZwQN//F8EmmH0srZFcM7alhirvGhF8Uc0s866EDBFzY00sN3gSB5hZ6wAyW17l1BdSRju1E/GgA="
     };
 
-    function u() {
-        let e = (0, c.useTranslations)("CommonUI.Features");
+    function c() {
+        let e = (0, u.useTranslations)("CommonUI.Features");
         return (0, t.jsxs)(t.Fragment, {
             children: [e("Label.YourPrivacyChoices"), (0, t.jsx)(o.default, {
                 src: d,
@@ -542,7 +542,7 @@
             target: "_blank",
             rel: "noreferrer",
             className: "flex items-center gap-xsmall hover:content-emphasis",
-            children: (0, t.jsx)(u, {})
+            children: (0, t.jsx)(c, {})
         })
     }
     var g = e.i(233971);
@@ -559,7 +559,7 @@
         });
         return r ? (0, t.jsx)(i, {
             userId: n,
-            children: (0, t.jsx)(u, {})
+            children: (0, t.jsx)(c, {})
         }) : (0, t.jsx)(m, {})
     }], 310119)
 }, 268957, e => {
@@ -584,15 +584,15 @@
                 queryFn: () => (0, l.getCookiePolicy)().getOrThrow(),
                 staleTime: 1 / 0
             }),
-            [o, c] = (0, a.useState)(!1),
+            [o, u] = (0, a.useState)(!1),
             d = () => {
-                c(!1)
+                u(!1)
             };
         return null != n && n.EssentialCookieList.length > 0 ? (0, t.jsxs)(t.Fragment, {
             children: [(0, t.jsx)("button", {
                 type: "button",
                 onClick: () => {
-                    c(!0)
+                    u(!0)
                 },
                 className: "hover:content-emphasis",
                 children: e("Heading.CookieSettings")
@@ -620,10 +620,10 @@
         let {
             userId: a,
             variant: o
-        } = e, c = (0, n.usePath)();
-        return null != a || l.has(r(c)) ? (0, t.jsx)(s, {
+        } = e, u = (0, n.usePath)();
+        return null != a || l.has(r(u)) ? (0, t.jsx)(s, {
             userId: a,
-            isSignUpOrLandingPage: i.has(r(c)),
+            isSignUpOrLandingPage: i.has(r(u)),
             variant: o
         }) : null
     }], 547434)
@@ -644,30 +644,30 @@
         {
             ModalEvent: o
         } = i.default,
-        c = e => {
+        u = e => {
             e()
         },
         d = !1,
-        u = {
+        c = {
             mount: () => {
-                d = !0, c(() => i.default.mountSearchLanding())
+                d = !0, u(() => i.default.mountSearchLanding())
             },
             show: e => {
-                c(() => i.default.showSearchLanding(e))
+                u(() => i.default.showSearchLanding(e))
             },
             updateSessionInfo: e => {
-                c(() => i.default.updateSessionInfo(e))
+                u(() => i.default.updateSessionInfo(e))
             }
         };
     e.s(["default", 0, function() {
-        let [e, a] = (0, n.useState)(null), i = (0, n.useRef)(!1), c = (0, n.useRef)(null);
+        let [e, a] = (0, n.useState)(null), i = (0, n.useRef)(!1), u = (0, n.useRef)(null);
         (0, n.useEffect)(() => {
             let e = () => {
                     let e = document.getElementById("search-landing-root");
                     null === e ? (0, l.fireEvent)("SearchLandingPageMountError") : a(e)
                 },
                 t = e => {
-                    i.current || (c.current = (e => {
+                    i.current || (u.current = (e => {
                         if (!(e instanceof CustomEvent)) return null;
                         let t = e.detail;
                         return "object" == typeof t && null !== t && "sessionInfo" in t ? String(t.sessionInfo) : null
@@ -678,9 +678,9 @@
             }
         }, []);
         let m = (0, n.useCallback)(() => {
-            if (i.current = !0, null !== c.current) {
-                let e = c.current;
-                c.current = null, u.show(e)
+            if (i.current = !0, null !== u.current) {
+                let e = u.current;
+                u.current = null, c.show(e)
             }
         }, []);
         return e ? (0, r.createPortal)((0, t.jsx)(s, {
@@ -688,44 +688,44 @@
         }), e) : null
     }, "resetMountRequestForTests", 0, () => {
         d = !1
-    }, "searchLandingCapability", 0, u])
+    }, "searchLandingCapability", 0, c])
 }, 776771, e => {
     "use strict";
-    let t, a;
-    var n, r, i, l, s, o, c, d, u, m, g, p, f, h, I, v, A, E, y, b = e.i(809804),
-        C = e.i(865581),
-        w = e.i(371847),
-        x = e.i(285586),
-        P = e.i(708923);
+    let t;
+    var a, n = e.i(809804),
+        r = e.i(865581),
+        i = e.i(371847),
+        l = e.i(285586),
+        s = e.i(708923);
     e.i(350223);
-    var S = e.i(874296),
-        T = e.i(646424),
-        _ = e.i(552566),
-        N = e.i(587541),
-        R = e.i(116163),
-        D = e.i(519003),
-        L = e.i(380952),
-        k = e.i(217827),
-        F = e.i(360702),
-        B = e.i(645020),
-        U = e.i(932598),
-        j = e.i(982249),
-        V = e.i(332210),
-        O = e.i(491965),
-        G = e.i(887524),
-        $ = e.i(431545);
-    let M = (e, t) => ["trustedFriendAction", e, t?.join(",") ?? void 0],
-        X = "RemoveTrustedConnection",
-        K = "AddTrustedConnectionViaLink",
-        W = "AddTrustedFriendDoubleOptin",
-        Z = "AddTrustedFriendWithVpc",
-        Q = "AcceptTrustedFriendViaLinkWithVpcRecipient",
-        z = "AcceptTrustedFriendWithVpcRecipient",
-        Y = "AcceptTrustedFriendViaLink",
-        H = "AcceptTrustedFriend",
-        q = "PendingTrustedConnection",
-        J = "PendingIncomingTrustedConnection",
-        ee = {
+    var o = e.i(874296),
+        u = e.i(646424),
+        d = e.i(552566),
+        c = e.i(587541),
+        m = e.i(116163),
+        g = e.i(519003),
+        p = e.i(380952),
+        h = e.i(217827),
+        f = e.i(360702),
+        b = e.i(645020),
+        A = e.i(932598),
+        y = e.i(396672),
+        v = e.i(806815),
+        w = e.i(242102),
+        C = e.i(663373),
+        x = e.i(431545);
+    let I = (e, t) => ["trustedFriendAction", e, t?.join(",") ?? void 0],
+        S = "RemoveTrustedConnection",
+        E = "AddTrustedConnectionViaLink",
+        P = "AddTrustedFriendDoubleOptin",
+        T = "AddTrustedFriendWithVpc",
+        B = "AcceptTrustedFriendViaLinkWithVpcRecipient",
+        N = "AcceptTrustedFriendWithVpcRecipient",
+        k = "AcceptTrustedFriendViaLink",
+        L = "AcceptTrustedFriend",
+        R = "PendingTrustedConnection",
+        j = "PendingIncomingTrustedConnection",
+        F = {
             connectedOneYear: "Label.ConnectedOneYear",
             connectedNumYears: "Label.ConnectedNumYears",
             connectedOneMonth: "Label.ConnectedOneMonth",
@@ -747,56 +747,56 @@
             trustedFriendRequestSent: "TrustedFriend.Toast.TrustedFriendRequestSent",
             trustedFriendLinkCopied: "TrustedFriend.Toast.LinkCopied"
         },
-        et = "Friends",
-        ea = "RequestReceived",
-        en = "TrustedFriends",
-        er = "NotFriends",
-        ei = {
-            [X]: en,
-            [K]: er,
-            [W]: et,
-            [Z]: et,
-            [q]: et,
-            [Q]: ea,
-            [z]: ea,
-            [Y]: ea,
-            [H]: ea,
-            [J]: ea
+        D = "Friends",
+        _ = "RequestReceived",
+        U = "TrustedFriends",
+        G = "NotFriends",
+        O = {
+            [S]: U,
+            [E]: G,
+            [P]: D,
+            [T]: D,
+            [R]: D,
+            [B]: _,
+            [N]: _,
+            [k]: _,
+            [L]: _,
+            [j]: _
         },
-        el = "trustedFriendsOk",
-        es = "sendTrustedFriendRequest",
-        eo = "acceptTrustedFriend",
-        ec = "acceptTrustedFriendViaLink",
-        ed = "vpcUpsell",
-        eu = "vpcLinkRecipientUpsell",
-        em = "noop",
-        eg = "addViaLinkEmpty",
-        ep = {
-            [X]: {
+        M = "trustedFriendsOk",
+        V = "sendTrustedFriendRequest",
+        X = "acceptTrustedFriend",
+        K = "acceptTrustedFriendViaLink",
+        W = "vpcUpsell",
+        Z = "vpcLinkRecipientUpsell",
+        Q = "noop",
+        Y = "addViaLinkEmpty",
+        J = {
+            [S]: {
                 primary: {
                     textKey: "Action.OK"
                 },
-                handler: el
+                handler: M
             },
-            [K]: {
+            [E]: {
                 primary: {
                     textKey: "Button.AddViaLink"
                 },
                 secondary: {
                     textKey: "Button.DontAdd"
                 },
-                handler: eg
+                handler: Y
             },
-            [W]: {
+            [P]: {
                 primary: {
                     textKey: "Action.Add"
                 },
                 secondary: {
                     textKey: "Button.DontAdd"
                 },
-                handler: es
+                handler: V
             },
-            [Z]: {
+            [T]: {
                 primary: {
                     textKey: "Action.Add",
                     showVpcIcon: !0
@@ -804,9 +804,9 @@
                 secondary: {
                     textKey: "Button.DontAdd"
                 },
-                handler: ed
+                handler: W
             },
-            [z]: {
+            [N]: {
                 primary: {
                     textKey: "Action.Accept",
                     showVpcIcon: !0
@@ -814,27 +814,27 @@
                 secondary: {
                     textKey: "Action.DontAccept"
                 },
-                handler: ed
+                handler: W
             },
-            [Y]: {
+            [k]: {
                 primary: {
                     textKey: "Action.Accept"
                 },
                 secondary: {
                     textKey: "Action.DontAccept"
                 },
-                handler: ec
+                handler: K
             },
-            [H]: {
+            [L]: {
                 primary: {
                     textKey: "Action.Accept"
                 },
                 secondary: {
                     textKey: "Action.DontAccept"
                 },
-                handler: eo
+                handler: X
             },
-            [Q]: {
+            [B]: {
                 primary: {
                     textKey: "Action.Accept",
                     showVpcIcon: !0
@@ -842,9 +842,9 @@
                 secondary: {
                     textKey: "Action.DontAccept"
                 },
-                handler: eu
+                handler: Z
             },
-            [q]: {
+            [R]: {
                 primary: {
                     textKey: "Action.Add",
                     isDisabled: !0
@@ -852,9 +852,9 @@
                 secondary: {
                     textKey: "Button.DontAdd"
                 },
-                handler: em
+                handler: Q
             },
-            [J]: {
+            [j]: {
                 primary: {
                     textKey: "Action.Accept",
                     isDisabled: !0
@@ -862,19 +862,19 @@
                 secondary: {
                     textKey: "Action.DontAccept"
                 },
-                handler: em
+                handler: Q
             }
         },
-        ef = {
-            [et]: {
+        q = {
+            [D]: {
                 title: "TrustedFriend.Label.AddTrustedFriend",
                 description: "Description.DoMoreWithTrustedFriends"
             },
-            [er]: {
+            [G]: {
                 title: "TrustedFriend.Label.AddTrustedFriend",
                 description: "Description.DoMoreWithTrustedFriends"
             },
-            [ea]: {
+            [_]: {
                 title: "TrustedFriend.AddBack.Header",
                 description: "TrustedFriends.InfoLabel.FriendsRename"
             },
@@ -882,89 +882,89 @@
                 title: "TrustedFriend.AddBack.Header",
                 description: "TrustedFriends.InfoLabel.FriendsRename"
             },
-            [en]: {
+            [U]: {
                 title: "TrustedFriend.Info.Modal.Header",
                 description: "Description.YouCanDoMoreWithTrustedFriends"
             }
         };
-    var eh = e.i(391855);
-    let eI = (0, w.createContext)(null),
-        ev = () => {
-            let e = (0, w.useContext)(eI);
+    var H = e.i(391855);
+    let z = (0, i.createContext)(null),
+        $ = () => {
+            let e = (0, i.useContext)(z);
             if (null == e) throw Error("TrustedFriendsModal needs a TrustedFriendsModalHostContext provider");
             return e
         };
-    var eA = e.i(245837),
-        eE = e.i(10224);
-    let ey = () => `${eA.default.friendsApi}/v1`,
-        eb = () => ({
+    var ee = e.i(245837),
+        et = e.i(10224);
+    let ea = () => `${ee.default.friendsApi}/v1`,
+        en = () => ({
             retryable: !0,
             withCredentials: !0
         });
-    async function eC(e) {
+    async function er(e) {
         let t = {
-                url: `${ey()}/users/${e}/accept-trusted-friend-request`,
-                ...eb()
+                url: `${ea()}/users/${e}/accept-trusted-friend-request`,
+                ...en()
             },
             {
                 data: a
-            } = await eE.post(t, {});
+            } = await et.post(t, {});
         return a
     }
-    async function ew(e, t) {
+    async function ei(e, t) {
         let a = t ? `?source=${encodeURIComponent(t)}` : "",
             n = {
-                url: `${ey()}/users/${e}/send-trusted-friend-request${a}`,
-                ...eb()
+                url: `${ea()}/users/${e}/send-trusted-friend-request${a}`,
+                ...en()
             },
             {
                 data: r
-            } = await eE.post(n, {});
+            } = await et.post(n, {});
         return r
     }
-    async function ex(e, t) {
+    async function el(e, t) {
         let a = {
-                url: `${ey()}/users/${e}/validate-trusted-friend-link`,
-                ...eb()
+                url: `${ea()}/users/${e}/validate-trusted-friend-link`,
+                ...en()
             },
             {
                 data: n
-            } = await eE.post(a, {
+            } = await et.post(a, {
                 Tokens: t
             });
         return n
     }
-    async function eP(e, t) {
+    async function es(e, t) {
         let a = {
-                url: `${ey()}/users/${e}/add-trusted-friend-from-link`,
-                ...eb()
+                url: `${ea()}/users/${e}/add-trusted-friend-from-link`,
+                ...en()
             },
             {
                 data: n
-            } = await eE.post(a, {
+            } = await et.post(a, {
                 Tokens: t
             });
         return n
     }
-    async function eS(e) {
+    async function eo(e) {
         let t = {
-                url: `${ey()}/users/${e}/create-trusted-friend-link`,
-                ...eb()
+                url: `${ea()}/users/${e}/create-trusted-friend-link`,
+                ...en()
             },
             {
                 data: a
-            } = await eE.post(t, {});
+            } = await et.post(t, {});
         return a
     }
-    async function eT(e, t) {
+    async function eu(e, t) {
         let a = t?.friendRequestToken && Array.isArray(t.friendRequestToken) ? t.friendRequestToken.join(",") : void 0,
             n = {
-                url: `${eA.default.apiGatewayUrl}/profile-platform-api/v1/profiles/get`,
-                ...eb()
+                url: `${ee.default.apiGatewayUrl}/profile-platform-api/v1/profiles/get`,
+                ...en()
             },
             {
                 data: r
-            } = await eE.post(n, {
+            } = await et.post(n, {
                 profileType: "User",
                 profileId: e,
                 components: [{
@@ -974,7 +974,7 @@
             });
         return r.components?.TrustedFriendActions?.action
     }
-    async function e_(e) {
+    async function ed(e) {
         if ("u" > typeof ClipboardItem && "function" == typeof navigator.clipboard.write) {
             let t = e.then(e => new Blob([e], {
                     type: "text/plain"
@@ -987,7 +987,7 @@
         }
         await navigator.clipboard.writeText(await e)
     }
-    async function eN(e, t) {
+    async function ec(e, t) {
         try {
             await e({
                 featureName: "TriggerTrustedFriendVPCRecourse",
@@ -1007,27 +1007,27 @@
             throw Error("Failed to start trusted friend VPC upsell")
         }
     }
-    var eR = ((n = {})[n.Invalid = 0] = "Invalid", n[n.PlayerSearch = 1] = "PlayerSearch", n[n.InGame = 2] = "InGame", n[n.UserProfile = 3] = "UserProfile", n[n.QqContactImporter = 4] = "QqContactImporter", n[n.WeChatContactImporter = 5] = "WeChatContactImporter", n[n.QrCode = 6] = "QrCode", n[n.ProfileShare = 7] = "ProfileShare", n[n.PhoneContactImporter = 8] = "PhoneContactImporter", n[n.OffNetworkFriendLink = 9] = "OffNetworkFriendLink", n[n.FriendRecommendations = 10] = "FriendRecommendations", n),
-        eD = e.i(735697);
-    let eL = {
-            [eR.QrCode]: {
+    var em = ((a = {})[a.Invalid = 0] = "Invalid", a[a.PlayerSearch = 1] = "PlayerSearch", a[a.InGame = 2] = "InGame", a[a.UserProfile = 3] = "UserProfile", a[a.QqContactImporter = 4] = "QqContactImporter", a[a.WeChatContactImporter = 5] = "WeChatContactImporter", a[a.QrCode = 6] = "QrCode", a[a.ProfileShare = 7] = "ProfileShare", a[a.PhoneContactImporter = 8] = "PhoneContactImporter", a[a.OffNetworkFriendLink = 9] = "OffNetworkFriendLink", a[a.FriendRecommendations = 10] = "FriendRecommendations", a),
+        eg = e.i(735697);
+    let ep = {
+            [em.QrCode]: {
                 iconName: "icon-filled-squares-grid-qr",
-                translationKey: ee.friendRequestOriginQrCode
+                translationKey: F.friendRequestOriginQrCode
             },
-            [eR.PhoneContactImporter]: {
+            [em.PhoneContactImporter]: {
                 iconName: "icon-filled-smartphone-portrait",
-                translationKey: ee.friendRequestOriginPhoneContactImporter
+                translationKey: F.friendRequestOriginPhoneContactImporter
             },
-            [eR.PlayerSearch]: {
+            [em.PlayerSearch]: {
                 iconName: "icon-filled-magnifying-glass",
-                translationKey: ee.friendRequestOriginPlayerSearch
+                translationKey: F.friendRequestOriginPlayerSearch
             }
         },
-        ek = {
+        eh = {
             mutualFriendCount: 0
         };
 
-    function eF(e) {
+    function ef(e) {
         if ("string" == typeof e) {
             let t = Date.parse(e);
             return Number.isFinite(t) ? Math.floor(t / 1e3) : void 0
@@ -1037,30 +1037,30 @@
             return "number" == typeof t && t > 0 ? t : void 0
         }
     }
-    let eB = e => {
+    let eb = e => {
             let {
                 userId: t
             } = e, {
                 translate: a
-            } = (0, $.useTranslation)(), {
-                AvatarHeadshot: n,
-                useUserNames: r
-            } = ev(), {
-                data: i,
-                isSuccess: l,
-                isFetching: s
-            } = (0, P.useQuery)({
+            } = (0, x.useTranslation)(), {
+                AvatarHeadshot: r,
+                useUserNames: l
+            } = $(), {
+                data: o,
+                isSuccess: u,
+                isFetching: d
+            } = (0, s.useQuery)({
                 queryKey: ["multiProfileInsights", t],
-                queryFn: () => (0, eD.fetchMultiProfileInsights)(t),
+                queryFn: () => (0, eg.fetchMultiProfileInsights)(t),
                 refetchOnMount: !1,
                 refetchOnWindowFocus: !1,
                 refetchOnReconnect: !1
-            }), [o, c] = (0, w.useState)(ek);
-            (0, w.useEffect)(() => {
-                if (!l) return void c(ek);
-                let e = i.userInsights?.find(e => e.targetUser === t || String(e.targetUser) === String(t)),
+            }), [c, m] = (0, i.useState)(eh);
+            (0, i.useEffect)(() => {
+                if (!u) return void m(eh);
+                let e = o.userInsights?.find(e => e.targetUser === t || String(e.targetUser) === String(t)),
                     a = e?.profileInsights;
-                c(function(e) {
+                m(function(e) {
                     let t, a, n, r;
                     if (0 === e.length) return {
                         mutualFriendCount: 0
@@ -1071,13 +1071,13 @@
                         let e = l.mutualFriendInsight?.mutualFriends;
                         e && (i = Object.keys(e).length);
                         let s = l.friendshipAgeInsight,
-                            o = eF(s?.friendsSinceDateTime);
+                            o = ef(s?.friendsSinceDateTime);
                         o && (t = o);
-                        let c = l.accountCreationDateInsight,
-                            d = eF(c?.accountCreatedDateTime);
+                        let u = l.accountCreationDateInsight,
+                            d = ef(u?.accountCreatedDateTime);
                         d && (a = new Date(1e3 * d).getFullYear());
-                        let u = l.friendRequestOriginInsight;
-                        u?.friendRequestOriginSource && (r = eL[u.friendRequestOriginSource])
+                        let c = l.friendRequestOriginInsight;
+                        c?.friendRequestOriginSource && (r = ep[c.friendRequestOriginSource])
                     }
                     return {
                         mutualFriendCount: i,
@@ -1087,14 +1087,14 @@
                         friendRequestOriginDisplay: r
                     }
                 }(Array.isArray(a) ? a : []))
-            }, [i, l, t]);
+            }, [o, u, t]);
             let {
-                mutualFriendCount: d,
-                friendshipStartUnixSeconds: u,
-                accountCreationYear: m,
-                userAgeVerifiedBracketCatalogKey: g,
-                friendRequestOriginDisplay: p
-            } = o, f = r(t), h = (0, w.useMemo)(() => (function(e, t, a) {
+                mutualFriendCount: g,
+                friendshipStartUnixSeconds: p,
+                accountCreationYear: h,
+                userAgeVerifiedBracketCatalogKey: f,
+                friendRequestOriginDisplay: b
+            } = c, A = l(t), y = (0, i.useMemo)(() => (function(e, t, a) {
                 if (null == e || e <= 0) return "";
                 let n = Math.floor(Math.max(0, ((void 0) ?? Math.floor(Date.now() / 1e3)) - e) / 60 / 60 / 24);
                 if (n >= 365) {
@@ -1112,286 +1112,286 @@
                 return 1 === n ? t(a.connectedOneDay) : n > 1 ? t(a.connectedNumDays, {
                     num: n
                 }) : t(a.newFriend)
-            })(u, a, ee), [u, a]), I = g ?? "", v = I ? a(I) : "", A = v ? `${a(ee.ageGroupLabel)} ${v}` : "", E = (0, w.useMemo)(() => [{
+            })(p, a, F), [p, a]), v = f ?? "", C = v ? a(v) : "", I = C ? `${a(F.ageGroupLabel)} ${C}` : "", S = (0, i.useMemo)(() => [{
                 id: "age-group",
                 iconName: "icon-filled-shield-check",
-                label: A
-            }, h ? {
+                label: I
+            }, y ? {
                 id: "friendship-duration",
                 iconName: "icon-filled-calendar",
-                label: h
+                label: y
             } : {
                 id: "not-a-friend",
                 iconName: "icon-filled-triangle-exclamation",
-                label: a(ee.notAFriend)
-            }, d > 0 ? {
+                label: a(F.notAFriend)
+            }, g > 0 ? {
                 id: "mutual-friends",
                 iconName: "icon-filled-two-people",
-                label: a(ee.mutualFriends, {
-                    numConnections: d
+                label: a(F.mutualFriends, {
+                    numConnections: g
                 })
             } : {
                 id: "no-mutual-friends",
                 iconName: "icon-filled-triangle-exclamation",
-                label: a(ee.noMutualFriends)
-            }, ...p ? [{
+                label: a(F.noMutualFriends)
+            }, ...b ? [{
                 id: "friend-request-origin",
-                iconName: p.iconName,
-                label: a(p.translationKey)
+                iconName: b.iconName,
+                label: a(b.translationKey)
             }] : [], {
                 id: "joined-year",
                 iconName: "icon-filled-circle-i",
-                label: a(ee.joinedInYear, {
-                    year: m ?? ""
+                label: a(F.joinedInYear, {
+                    year: h ?? ""
                 })
             }].filter(e => {
                 var t;
                 return !!(t = e.label) && ("string" != typeof t || t.length > 0)
-            }), [m, A, h, p, d, a]);
-            return (0, b.jsxs)("div", {
+            }), [h, I, y, b, g, a]);
+            return (0, n.jsxs)("div", {
                 className: "radius-large bg-shift-100 padding-large flex flex-col gap-large",
-                children: [(0, b.jsxs)("div", {
+                children: [(0, n.jsxs)("div", {
                     className: "flex flex-row items-center gap-medium",
-                    children: [(0, b.jsxs)("div", {
+                    children: [(0, n.jsxs)("div", {
                         className: "trusted-friend-social-avatar-circle bg-shift-200",
-                        children: [(0, b.jsx)(n, {
+                        children: [(0, n.jsx)(r, {
                             userId: t,
                             className: "trusted-friend-social-avatar-thumb radius-circle"
-                        }), (0, b.jsx)("div", {
+                        }), (0, n.jsx)("div", {
                             className: "trusted-friend-social-avatar-loading-overlay",
                             "aria-hidden": !0
                         })]
-                    }), (0, b.jsxs)("div", {
+                    }), (0, n.jsxs)("div", {
                         className: "flex flex-col gap-xxsmall min-width-0",
-                        children: [(0, b.jsx)("p", {
+                        children: [(0, n.jsx)("p", {
                             className: "text-heading-small text-overflow-ellipsis margin-none",
-                            children: f?.combinedName ?? ""
-                        }), (0, b.jsx)("p", {
+                            children: A?.combinedName ?? ""
+                        }), (0, n.jsx)("p", {
                             className: "text-body-medium content-default text-overflow-ellipsis margin-none",
-                            children: f?.username ?? ""
+                            children: A?.username ?? ""
                         })]
                     })]
-                }), E.length && !s ? (0, b.jsx)("ul", {
+                }), S.length && !d ? (0, n.jsx)("ul", {
                     className: "flex flex-row flex-wrap gap-medium justify-start items-center list-none margin-none padding-none",
-                    children: E.map(e => {
+                    children: S.map(e => {
                         let {
                             id: t,
                             iconName: a,
-                            label: n
+                            label: r
                         } = e;
-                        return (0, b.jsxs)("li", {
+                        return (0, n.jsxs)("li", {
                             className: "inline-flex max-width-full flex-row items-center gap-xsmall",
-                            children: [(0, b.jsx)(O.Icon, {
+                            children: [(0, n.jsx)(w.Icon, {
                                 name: a,
                                 size: "XSmall",
                                 className: "content-default shrink-0"
-                            }), (0, b.jsx)("span", {
+                            }), (0, n.jsx)("span", {
                                 className: "text-body-medium content-default min-width-0",
-                                children: n
+                                children: r
                             })]
                         }, t)
                     })
                 }) : null]
             })
         },
-        eU = e => {
+        eA = e => {
             let {
                 open: t,
                 onClose: a,
-                userId: n,
-                linkTokens: r,
-                onComplete: i,
-                modalVariant: l,
-                trustedFriendAction: s,
-                setToastMessage: o
+                userId: r,
+                linkTokens: l,
+                onComplete: s,
+                modalVariant: o,
+                trustedFriendAction: u,
+                setToastMessage: d
             } = e, {
                 translate: c
-            } = (0, $.useTranslation)(), {
-                buttonConfig: d,
-                performPrimaryAction: u
+            } = (0, x.useTranslation)(), {
+                buttonConfig: m,
+                performPrimaryAction: g
             } = function(e) {
                 let {
                     userId: t,
                     linkTokens: a,
                     trustedFriendAction: n,
                     onClose: r,
-                    setToastMessage: i,
-                    onComplete: l
+                    setToastMessage: l,
+                    onComplete: s
                 } = e, {
-                    translate: s
-                } = (0, $.useTranslation)(), o = (0, eh.useQueryClient)(), {
-                    startAccessManagementUpsell: c,
-                    useUserNames: d
-                } = ev(), u = d(t), m = (0, w.useMemo)(() => (function(e) {
-                    if (!e || !(e in ei)) return;
-                    let t = ep[e];
+                    translate: o
+                } = (0, x.useTranslation)(), u = (0, H.useQueryClient)(), {
+                    startAccessManagementUpsell: d,
+                    useUserNames: c
+                } = $(), m = c(t), g = (0, i.useMemo)(() => (function(e) {
+                    if (!e || !(e in O)) return;
+                    let t = J[e];
                     return {
                         primary: t.primary,
                         secondary: t.secondary,
                         handler: t.handler
                     }
-                })(n), [n]), g = (0, w.useCallback)(async () => {
-                    if (!m) return;
+                })(n), [n]), p = (0, i.useCallback)(async () => {
+                    if (!g) return;
                     let {
                         handler: e
-                    } = m, n = u?.username ?? "", d = async () => {
-                        await o.invalidateQueries({
+                    } = g, n = m?.username ?? "", i = async () => {
+                        await u.invalidateQueries({
                             queryKey: ["trustedFriendStatus", t]
-                        }), await o.invalidateQueries({
-                            queryKey: M(t, a)
+                        }), await u.invalidateQueries({
+                            queryKey: I(t, a)
                         })
-                    }, g = async () => {
+                    }, c = async () => {
                         if (!a?.length) throw Error("useGetTrustedFriendsModalButtons: linkTokens required for link accept flow");
-                        await ex(t, a), await eP(t, a)
+                        await el(t, a), await es(t, a)
                     }, p = async () => {
-                        await e_(eS(t).then(e => {
+                        await ed(eo(t).then(e => {
                             let {
                                 link: t
                             } = e;
                             return t
-                        })), i(s(ee.trustedFriendLinkCopied)), await d(), await l?.(), r(!0)
-                    }, f = async () => {
-                        i(s(ee.trustedFriendRequestSent)), await d(), await l?.(), r(!0)
+                        })), l(o(F.trustedFriendLinkCopied)), await i(), await s?.(), r(!0)
                     }, h = async () => {
-                        i(s(ee.acceptedTrustedFriend, {
+                        l(o(F.trustedFriendRequestSent)), await i(), await s?.(), r(!0)
+                    }, f = async () => {
+                        l(o(F.acceptedTrustedFriend, {
                             username: n
-                        })), await d(), await l?.(), r(!0)
-                    }, I = async e => {
+                        })), await i(), await s?.(), r(!0)
+                    }, b = async e => {
                         switch (e) {
-                            case el:
-                                await l?.(), r(!0);
+                            case M:
+                                await s?.(), r(!0);
                                 break;
-                            case es:
-                                await ew(t), await f();
+                            case V:
+                                await ei(t), await h();
                                 break;
-                            case eo:
-                                await eC(t), await h();
+                            case X:
+                                await er(t), await f();
                                 break;
-                            case ec:
-                                await g(), await h();
+                            case K:
+                                await c(), await f();
                                 break;
-                            case ed:
-                                r(!1), await eN(c, t), await l?.();
+                            case W:
+                                r(!1), await ec(d, t), await s?.();
                                 break;
-                            case eu:
-                                r(!1), await g(), await eN(c, t), await l?.();
+                            case Z:
+                                r(!1), await c(), await ec(d, t), await s?.();
                                 break;
-                            case eg:
+                            case Y:
                                 await p()
                         }
                     };
                     try {
-                        i(null), await I(e)
+                        l(null), await b(e)
                     } catch {
-                        i(s(ee.genericError))
+                        l(o(F.genericError))
                     }
-                }, [t, a, s, r, u, i, o, l, m, c]);
+                }, [t, a, o, r, m, l, u, s, g, d]);
                 return {
-                    buttonConfig: m,
-                    performPrimaryAction: g
+                    buttonConfig: g,
+                    performPrimaryAction: p
                 }
             }({
-                userId: n,
-                linkTokens: r,
-                trustedFriendAction: s,
+                userId: r,
+                linkTokens: l,
+                trustedFriendAction: u,
                 onClose: a,
-                setToastMessage: o,
-                onComplete: i
-            }), m = (0, w.useCallback)(e => {
+                setToastMessage: d,
+                onComplete: s
+            }), p = (0, i.useCallback)(e => {
                 e || a(!1)
-            }, [a]), g = (0, w.useMemo)(() => ef[l], [l]), p = (0, w.useCallback)(() => {
-                d?.primary.isDisabled || u().catch(() => void 0)
-            }, [d, u]);
-            return (0, b.jsx)(V.Dialog, {
+            }, [a]), h = (0, i.useMemo)(() => q[o], [o]), f = (0, i.useCallback)(() => {
+                m?.primary.isDisabled || g().catch(() => void 0)
+            }, [m, g]);
+            return (0, n.jsx)(v.Dialog, {
                 open: t,
-                onOpenChange: m,
+                onOpenChange: p,
                 size: "Medium",
                 isModal: !0,
                 hasCloseAffordance: !0,
                 closeLabel: "Close",
-                children: (0, b.jsxs)(V.DialogContent, {
-                    children: [(0, b.jsxs)(V.DialogBody, {
+                children: (0, n.jsxs)(v.DialogContent, {
+                    children: [(0, n.jsxs)(v.DialogBody, {
                         className: "flex flex-col gap-medium",
-                        children: [(0, b.jsx)(V.DialogTitle, {
+                        children: [(0, n.jsx)(v.DialogTitle, {
                             className: "text-heading-small margin-none",
-                            children: c(g.title)
-                        }), (0, b.jsxs)("div", {
+                            children: c(h.title)
+                        }), (0, n.jsxs)("div", {
                             className: "text-body-medium content-default flex flex-col gap-xsmall",
-                            children: [c(g.description), (0, b.jsx)("a", {
+                            children: [c(h.description), (0, n.jsx)("a", {
                                 href: "https://help.roblox.com/hc/articles/37725513985812",
                                 target: "_blank",
                                 rel: "noreferrer",
                                 className: "trusted-friends-modal-learn-more-link text-body-medium content-default",
-                                children: c(ee.learnMore)
+                                children: c(F.learnMore)
                             })]
-                        }), (0, b.jsx)(eB, {
-                            userId: n
+                        }), (0, n.jsx)(eb, {
+                            userId: r
                         })]
-                    }), (0, b.jsx)(V.DialogFooter, {
+                    }), (0, n.jsx)(v.DialogFooter, {
                         className: "flex flex-col gap-small",
-                        children: (0, b.jsxs)("div", {
+                        children: (0, n.jsxs)("div", {
                             className: "flex width-full min-width-0 flex-row gap-small items-center",
-                            children: [(0, b.jsx)(j.Button, {
+                            children: [(0, n.jsx)(y.Button, {
                                 variant: "Emphasis",
                                 size: "Medium",
                                 className: "fill min-width-0 flex-1 basis-0",
-                                isDisabled: d?.primary.isDisabled === !0,
-                                onClick: p,
-                                children: (0, b.jsxs)("span", {
+                                isDisabled: m?.primary.isDisabled === !0,
+                                onClick: f,
+                                children: (0, n.jsxs)("span", {
                                     className: "flex width-full min-width-0 flex-row items-center justify-center gap-small",
-                                    children: [d?.primary.showVpcIcon ? (0, b.jsx)(O.Icon, {
+                                    children: [m?.primary.showVpcIcon ? (0, n.jsx)(w.Icon, {
                                         name: "icon-regular-lock-closed",
                                         size: "Medium",
                                         className: "flex shrink-0 items-center justify-center",
                                         "aria-hidden": !0
-                                    }) : null, (0, b.jsx)("span", {
+                                    }) : null, (0, n.jsx)("span", {
                                         className: "min-width-0",
-                                        children: c(d?.primary.textKey ?? "")
+                                        children: c(m?.primary.textKey ?? "")
                                     })]
                                 })
-                            }), d?.secondary ? (0, b.jsx)(j.Button, {
+                            }), m?.secondary ? (0, n.jsx)(y.Button, {
                                 variant: "Standard",
                                 size: "Medium",
                                 className: "fill min-width-0 flex-1 basis-0",
                                 onClick: () => {
                                     a(!1)
                                 },
-                                children: c(d.secondary.textKey)
+                                children: c(m.secondary.textKey)
                             }) : null]
                         })
                     })]
                 })
             })
         },
-        ej = e => {
+        ey = e => {
             let {
                 open: t,
                 onClose: a,
-                userId: n,
-                linkTokens: r,
-                onComplete: i
+                userId: r,
+                linkTokens: l,
+                onComplete: o
             } = e, {
-                translate: l
-            } = (0, $.useTranslation)(), {
-                startAccessManagementUpsell: s
-            } = ev(), {
-                data: o,
-                isFetched: c,
-                refetch: d
-            } = (0, P.useQuery)({
-                queryKey: M(n, r),
-                queryFn: () => eT(n, {
-                    friendRequestToken: r
+                translate: u
+            } = (0, x.useTranslation)(), {
+                startAccessManagementUpsell: d
+            } = $(), {
+                data: c,
+                isFetched: m,
+                refetch: g
+            } = (0, s.useQuery)({
+                queryKey: I(r, l),
+                queryFn: () => eu(r, {
+                    friendRequestToken: l
                 }),
                 enabled: t,
                 refetchOnMount: !1,
                 refetchOnWindowFocus: !1,
                 refetchOnReconnect: !1
-            }), [u, m] = (0, w.useState)(null), g = (0, w.useCallback)(() => {
-                m(null)
-            }, []), p = (0, w.useMemo)(() => t && c ? o && o in ei ? ei[o] : "invalid" : "pending", [t, c, o]), f = (0, w.useCallback)(async () => {
+            }), [p, h] = (0, i.useState)(null), f = (0, i.useCallback)(() => {
+                h(null)
+            }, []), b = (0, i.useMemo)(() => t && m ? c && c in O ? O[c] : "invalid" : "pending", [t, m, c]), A = (0, i.useCallback)(async () => {
                 try {
-                    await s({
+                    await d({
                         featureName: "TriggerAgeCheckUpsellIncludingVPC",
                         namespace: "core_content/CoreContent",
                         isAsyncCall: !1,
@@ -1399,182 +1399,51 @@
                         featureSpecificData: {
                             context: "trusted-friends-modal"
                         }
-                    }) ? d().catch(() => void 0) : a(!1)
+                    }) ? g().catch(() => void 0) : a(!1)
                 } catch {
                     a(!1)
                 }
-            }, [a, d, s]);
-            (0, w.useEffect)(() => {
-                if ("pending" !== p) {
-                    if ("UnlockTrustedFriendByFAE" === o) return void f().catch(() => void 0);
-                    "invalid" === p && (m(l(ee.genericError)), a(!1))
+            }, [a, g, d]);
+            (0, i.useEffect)(() => {
+                if ("pending" !== b) {
+                    if ("UnlockTrustedFriendByFAE" === c) return void A().catch(() => void 0);
+                    "invalid" === b && (h(u(F.genericError)), a(!1))
                 }
-            }, [p, o, l, a, f]);
-            let h = !(!t || "pending" === p || "invalid" === p);
-            return (0, b.jsxs)(w.default.Fragment, {
-                children: [u ? (0, b.jsx)(G.Snackbar, {
-                    title: u,
-                    onClose: g,
+            }, [b, c, u, a, A]);
+            let y = !(!t || "pending" === b || "invalid" === b);
+            return (0, n.jsxs)(i.default.Fragment, {
+                children: [p ? (0, n.jsx)(C.Snackbar, {
+                    title: p,
+                    onClose: f,
                     shouldAutoDismiss: !0
-                }) : null, h && (0, b.jsx)(eU, {
+                }) : null, y && (0, n.jsx)(eA, {
                     open: t,
                     onClose: a,
-                    userId: n,
-                    linkTokens: r,
-                    onComplete: i,
-                    modalVariant: p,
-                    trustedFriendAction: o,
-                    setToastMessage: m
+                    userId: r,
+                    linkTokens: l,
+                    onComplete: o,
+                    modalVariant: b,
+                    trustedFriendAction: c,
+                    setToastMessage: h
                 })]
             })
         };
-    var eV = e.i(266712),
-        eO = e.i(44170),
-        eG = e.i(145420),
-        e$ = e.i(175067),
-        eM = e.i(460987),
-        eX = e.i(100266),
-        eK = e.i(723941),
-        eW = e.i(476752),
-        eZ = e.i(851460),
-        eQ = ((r = {}).GameDetails = "game_details", r.Profile = "profile", r.Home = "home", r.Games = "games", r.Avatar = "avatar", r.Catalog = "catalog", r.Friends = "friends", r.ItemDetails = "item_details", r.Navigation = "navigation", r.PlaceId = "placeId", r.UserId = "userId", r.ShareLinks = "share_links", r.Chat = "chat", r.GiftCards = "gift_cards", r.NotificationSettings = "notification_settings", r.AccountInfo = "account_info", r.PrivacySettings = "privacy_settings", r.AppPermissionsSettings = "app_permissions_settings", r.ScreentimeSubsettings = "screentime_subsettings", r.BlockedExperiencesSubsettings = "blocked_experiences_subsettings", r.BlockedUsersSubsettings = "blocked_users_subsettings", r.ExperienceChatSubsettings = "experience_chat_subsettings", r.PartySubsettings = "party_subsettings", r.VoiceSubsettings = "voice_subsettings", r.CommunicationSettings = "communication_settings", r.CommunicationSubsettings = "communication_subsettings", r.TradingInventorySubsettings = "trading_inventory_subsettings", r.PrivateServerSubsettings = "private_server_subsettings", r.FriendsContactsSubsettings = "friends_contacts_subsettings", r.VisibilitySubsettings = "visibility_subsettings", r.ParentalControls = "parental_controls", r.SpendingSettings = "spending_settings", r.RobuxSettings = "robux_settings", r.Group = "group", r.ExternalWebUrl = "external_web_link", r.SecurityAlert = "security_alert", r.Fae = "fae", r.Messages = "messages", r.BuyRobux = "buy_robux", r.CurrencyTransfer = "currency_transfer", r.ProfileCard = "profile_card", r.AmpWizard = "amp_wizard", r.SupportCenter = "support_center", r.PlusUpsell = "plus_upsell", r.PlusReferralDashboard = "plus_referral_dashboard", r.PlusOnboarding = "plus_onboarding", r.PlusSubscribe = "plus_subscribe", r.PlusWebview = "plus_webview", r.AcceptGift = "accept_gift", r.Moments = "moments", r.Campaign = "campaign", r);
-    (i = {}).Asset = "Asset", i.Bundle = "Bundle", i.Look = "Look";
-    let ez = {
-            Asset: "/catalog",
-            Bundle: "/bundles",
-            Look: "/looks"
-        },
-        eY = {
-            home: "/home",
-            games: "/games",
-            catalog: "/catalog",
-            friends: "/users/friends",
-            gift_cards: "/giftcards",
-            notification_settings: "/my/account#!/notifications",
-            account_info: "/my/account#!/info",
-            privacy_settings: "/my/account#!/privacy",
-            parental_controls: "/my/account#!/parental-controls",
-            spending_settings: "/my/account#!/billing",
-            robux_settings: "/my/account#!/robux",
-            app_permissions_settings: "/my/account#!/app-permissions",
-            screentime_subsettings: "/my/account#!/privacy/Screentime",
-            blocked_experiences_subsettings: "/my/account#!/privacy/ContentRestrictions/BlockedExperiences",
-            blocked_users_subsettings: "/my/account#!/privacy/BlockedUsers",
-            experience_chat_subsettings: "/my/account#!/privacy/Communication/ExperienceChat",
-            party_subsettings: "/my/account#!/privacy/Communication/Party",
-            voice_subsettings: "/my/account#!/privacy/Communication/Voice",
-            communication_settings: "/my/account#!/privacy/Communication",
-            communication_subsettings: "/my/account#!/privacy/Communication",
-            trading_inventory_subsettings: "/my/account#!/privacy/TradingAndInventory",
-            friends_contacts_subsettings: "/my/account#!/privacy/FriendsAndContacts",
-            private_server_subsettings: "/my/account#!/privacy/VisibilityAndPrivateServers/PrivateServerPrivacy",
-            visibility_subsettings: "/my/account#!/privacy/VisibilityAndPrivateServers/Visibility",
-            messages: "/my/messages/#!/inbox",
-            buy_robux: "/upgrades/robux",
-            plus_webview: "/plus"
-        },
-        eH = {
-            Home: "/home",
-            Games: "/games",
-            Users: "/users",
-            Groups: "/groups",
-            Profile: "/profile",
-            GameStart: "/games/start",
-            GiftCards: "/giftcards",
-            ExperienceLauncher: "roblox://experiences/start?",
-            Asset: "/catalog",
-            Bundle: "/bundles",
-            Look: "/looks",
-            AppLauncher: "roblox://navigation",
-            ContentPost: "/content_posts",
-            Avatar: "/my/avatar",
-            SecurityAlert: "/security-feedback",
-            SupportCenter: "/support-center",
-            Plus: "/plus",
-            Spotlight: "/spotlight"
-        },
-        eq = (e, t, a) => ({
-            type: "linkResolved",
-            context: "deepLink",
-            params: {
-                linkType: a,
-                linkStatus: e,
-                linkId: t
-            }
-        }),
-        eJ = "DeeplinkParserExperienceDetailsResolutionFailed",
-        e0 = (e, t, a) => ({
-            eventName: "joinGameFromInviteLink",
-            ctx: "shareLinks",
-            gamePlayIntentEventCtx: "shareLinks",
-            properties: {
-                linkStatus: a,
-                linkType: "ExperienceInvite",
-                placeId: e,
-                linkId: t
-            }
-        });
-    var e1 = ((l = e1 || {}).PROFILE_SHARE = "ProfileShare", l.QR_CODE = "QrCode", l),
-        e8 = ((s = e8 || {}).AVATAR_ITEM_DETAILS = "AvatarItemDetails", s.AVATAR_ITEM_AFFILIATE = "AvatarItemAffiliate", s.CONTENT_POST = "ContentPost", s.EXPERIENCE_INVITE = "ExperienceInvite", s.EXPERIENCE_AFFILIATE = "ExperienceAffiliate", s.FRIEND_INVITE = "FriendInvite", s.NOTIFICATION_EXPERIENCE_INVITE = "NotificationExperienceInvite", s.PROFILE = "Profile", s.SCREENSHOT_INVITE = "ScreenshotInvite", s.SERVER = "Server", s.EXPERIENCE_DETAILS = "ExperienceDetails", s.EXPERIENCE_EVENT = "ExperienceEvent", s),
-        e3 = ((o = e3 || {}).EXPERIENCE_V2 = "ExperienceV2", o.USER_TRUSTED_CONNECTION = "UserTrustedConnection", o.STUDIO_TRUSTED_CONNECTION = "StudioTrustedConnection", o.MOMENTS = "Moments", o.SCHOOL_INVITE = "SchoolInvite", o.REFERRAL = "Referral", o.LANDING_PAGE = "LandingPage", o),
-        e2 = ((c = e2 || {}).VALID = "Valid", c.EXPIRED = "Expired", c.INVITER_NOT_IN_EXPERIENCE = "InviterNotInExperience", c),
-        e5 = ((d = e5 || {}).VALID = "Valid", d.EXPIRED = "Expired", d.CONSUMED = "Consumed", d.SENDER_BLOCKED_RECIPIENT = "SenderBlockedRecipient", d.INVALID = "Invalid", d),
-        e9 = ((u = e9 || {}).VALID = "Valid", u.SENDER_BLOCKED_RECIPIENT = "SenderBlockedRecipient", u.INVALID = "Invalid", u),
-        e4 = ((m = e4 || {}).VALID = "Valid", m.EXPIRED = "Expired", m.INVITER_NOT_IN_EXPERIENCE = "InviterNotInExperience", m),
-        e7 = ((g = e7 || {}).INVALID = "Invalid", g.VALID = "Valid", g.EXPIRED = "Expired", g),
-        e6 = ((p = e6 || {}).INVALID = "Invalid", p.EXPIRED = "Expired", p.VALID = "Valid", p),
-        te = ((f = te || {}).Zendesk = "zendesk", f),
-        tt = ((h = tt || {}).INVALID = "Invalid", h.EXPIRED = "Expired", h.VALID = "Valid", h),
-        ta = ((I = ta || {}).INVALID = "Invalid", I.VALID = "Valid", I),
-        tn = ((v = tn || {}).INVALID = "Invalid", v.EXPIRED = "Expired", v.VALID = "Valid", v),
-        tr = ((A = tr || {}).INVALID = "Invalid", A.VALID = "Valid", A),
-        ti = ((E = ti || {})[E.INVALID = 0] = "INVALID", E[E.PROFILE = 1] = "PROFILE", E[E.HOME = 2] = "HOME", E);
-    let tl = (e, t, a, n, r, i, l) => ({
-            rootPlaceId: e,
-            placeId: t,
-            gameInstanceId: a,
-            playerId: n,
-            privateServerLinkCode: r,
-            referredByPlayerId: i,
-            joinData: l
-        }),
-        ts = (e, t) => {
-            let [a, n] = e.split("?"), r = new URLSearchParams(n);
-            return t && (t.launchData && "" !== t.launchData && r.append("launchData", t.launchData), t.experienceEventId && "" !== t.experienceEventId && r.append("eventId", t.experienceEventId)), `${a}?${r.toString()}`
-        },
-        to = async e => {
-            let t;
-            try {
-                await Promise.race([e(), new Promise(e => {
-                    t = setTimeout(e, 5e3)
-                })])
-            } catch {} finally {
-                clearTimeout(t)
-            }
-        }, tc = /\/(\w+)/g, td = /(\w+)=([^&=]+)/g, tu = e => {
-            let t = [],
-                a = {},
-                n = tc.exec(e);
-            for (; null != n;) t.push(n[1]), n = tc.exec(e);
-            let r = td.exec(e);
-            for (; null != r;) {
-                let [, t, n] = r;
-                a[t] = n, r = td.exec(e)
-            }
-            return {
-                path: t,
-                params: a,
-                url: e
-            }
-        };
-    var tm = e.i(341332),
-        tg = e.i(778579),
-        tp = e.i(82927),
-        tf = e.i(126392);
-    let th = {
+    var ev = e.i(266712),
+        ew = e.i(44170),
+        eC = e.i(145420),
+        ex = e.i(175067),
+        eI = e.i(460987),
+        eS = e.i(100266),
+        eE = e.i(355448),
+        eP = e.i(341332),
+        eT = e.i(778579),
+        eB = e.i(817396),
+        eN = e.i(82927),
+        ek = e.i(126392);
+    let eL = {
             subscribe: (e, t, a) => {
                 let n, r = !0;
-                return (0, k.getRealtimeClient)().then(i => {
+                return (0, h.getRealtimeClient)().then(i => {
                     if (r) {
                         if (null == i) return void a?.(Error("The realtime client did not load"));
                         i.Subscribe(e, t), n = () => {
@@ -1585,12 +1454,12 @@
                     r = !1, n?.()
                 }
             },
-            subscribeToConnectionEvents: (e, t, a, n) => (0, k.getRealtimeClient)().then(r => {
+            subscribeToConnectionEvents: (e, t, a, n) => (0, h.getRealtimeClient)().then(r => {
                 if (null == r) return Promise.reject(Error("The realtime client did not load"));
                 r.SubscribeToConnectionEvents(e, t, a, n)
             })
         },
-        tI = {
+        eR = {
             avatarHeadshot: "AvatarHeadShot",
             gameIcon: "GameIcon",
             groupIcon: "GroupIcon",
@@ -1598,15 +1467,15 @@
             bundleThumbnail: "BundleThumbnail",
             gamePassIcon: "GamePass"
         },
-        tv = ["names.combinedName", "names.username"],
-        tA = {
-            startAccessManagementUpsell: e => (0, eV.startAccessManagementUpsell)(e),
+        ej = ["names.combinedName", "names.username"],
+        eF = {
+            startAccessManagementUpsell: e => (0, ev.startAccessManagementUpsell)(e),
             AvatarHeadshot: e => {
                 let {
                     userId: t,
                     className: a
                 } = e;
-                return (0, b.jsx)(R.Thumbnail2d, {
+                return (0, n.jsx)(m.Thumbnail2d, {
                     type: "AvatarHeadShot",
                     size: "48x48",
                     format: "webp",
@@ -1615,27 +1484,27 @@
                     includeProfileFrame: !0
                 })
             },
-            useUserNames: e => (0, eX.useUserProfiles)([e], tv).data[e]?.names ?? void 0
+            useUserNames: e => (0, eS.useUserProfiles)([e], ej).data[e]?.names ?? void 0
         },
-        tE = (e, t) => T.postUntyped(N.Url.parse(e).getOrThrow(), t, {
+        eD = (e, t) => u.postUntyped(c.Url.parse(e).getOrThrow(), t, {
             credentials: "include"
         }).getOrThrow().then(e => ({
             data: e
         })),
-        ty = (e, t) => T.get(N.Url.parse(`${eA.default.gamesApi}${e}`).getOrThrow(), t, {
+        e_ = (e, t) => u.get(c.Url.parse(`${ee.default.gamesApi}${e}`).getOrThrow(), t, {
             credentials: "include"
         }),
-        tb = e => {
-            let t = (0, e$.getGameLauncher)();
-            return null != t && (t.joinMultiplayerGame((0, eM.withJoinAttemptId)({
+        eU = e => {
+            let t = (0, ex.getGameLauncher)();
+            return null != t && (t.joinMultiplayerGame((0, eI.withJoinAttemptId)({
                 placeId: e,
                 isPlayTogetherGame: !1
             })), !0)
         },
         {
-            navigateToDeepLink: tC
-        } = (y = {
-            getDeviceMeta: () => (0, tm.getDeviceMeta)(),
+            navigateToDeepLink: eG
+        } = (0, eE.createDeepLinkNavigator)({
+            getDeviceMeta: () => (0, eP.getDeviceMeta)(),
             get navigateToHybridFeature() {
                 let e = window.Roblox?.Hybrid?.Navigation;
                 return e ? t => {
@@ -1643,91 +1512,91 @@
                 } : void 0
             },
             sendEvent: (e, t, a) => {
-                (0, tg.sendEventWithTarget)(e, t, a)
+                (0, eT.sendEventWithTarget)(e, t, a)
             },
             fireCounter: e => {
-                (0, eG.fireEvent)(e)
+                (0, eC.fireEvent)(e)
             },
-            resolveShareLinks: (e, t) => tE(`${eA.default.shareLinksApi}/v1/resolve-link`, {
+            resolveShareLinks: (e, t) => eD(`${ee.default.shareLinksApi}/v1/resolve-link`, {
                 linkId: e,
                 linkType: t
             }),
-            resolveShareLinksV2: e => tE(`${eA.default.shareLinksApiV2}/v2/resolve`, {
+            resolveShareLinksV2: e => eD(`${ee.default.shareLinksApiV2}/v2/resolve`, {
                 linkId: e
             }),
-            getPlaceIdFromUniverseId: e => ty(`/v1/games?universeIds[]=${e}`, S.object({
-                data: S.array(S.object({
-                    rootPlaceId: S.optional(S.number())
+            getPlaceIdFromUniverseId: e => e_(`/v1/games?universeIds[]=${e}`, o.object({
+                data: o.array(o.object({
+                    rootPlaceId: o.optional(o.number())
                 }))
             })).andThen(t => {
                 let {
                     data: a
                 } = t, n = a[0]?.rootPlaceId;
-                return n ? (0, F.ok)(n) : (0, F.err)(Error(`Root place ID not found for universe ID: ${e}`))
+                return n ? (0, f.ok)(n) : (0, f.err)(Error(`Root place ID not found for universe ID: ${e}`))
             }).getOrThrow(),
-            getUniverseIdFromPlaceId: e => ty(`/v1/games/multiget-place-details?placeIds=${String((0,B.parseInt)(e))}`, S.array(S.object({
-                universeId: S.optional(S.number())
+            getUniverseIdFromPlaceId: e => e_(`/v1/games/multiget-place-details?placeIds=${String((0,b.parseInt)(e))}`, o.array(o.object({
+                universeId: o.optional(o.number())
             }))).andThen(t => {
                 let a = t[0]?.universeId;
-                return a ? (0, F.ok)(a) : (0, F.err)(Error(`Universe ID not found for place ID: ${e}`))
+                return a ? (0, f.ok)(a) : (0, f.err)(Error(`Universe ID not found for place ID: ${e}`))
             }).getOrThrow(),
             launchGame: function() {
                 let e;
                 for (var t = arguments.length, a = Array(t), n = 0; n < t; n++) a[n] = arguments[n];
-                let [r, i] = a, l = (0, e$.getGameLauncher)();
+                let [r, i] = a, l = (0, ex.getGameLauncher)();
                 if (null == l) return;
-                let s = (0, U.generateRandomUuid)(),
+                let s = (0, A.generateRandomUuid)(),
                     o = i.gamePlayIntentEventCtx,
-                    c = {
+                    u = {
                         ...i.properties,
                         joinAttemptId: s
                     },
                     {
                         rootPlaceId: d,
-                        placeId: u,
+                        placeId: c,
                         gameInstanceId: m,
                         playerId: g,
                         joinData: p,
-                        privateServerLinkCode: f,
-                        referredByPlayerId: h
+                        privateServerLinkCode: h,
+                        referredByPlayerId: f
                     } = r;
-                if (null == u) return;
-                let I = (e, t) => {
-                    (0, tg.sendEventWithTarget)(i.eventName, i.ctx, {
-                        ...c,
+                if (null == c) return;
+                let b = (e, t) => {
+                    (0, eT.sendEventWithTarget)(i.eventName, i.ctx, {
+                        ...u,
                         ...e
-                    }), (0, tg.sendGamePlayEvent)(o, t, void 0, s)
+                    }), (0, eT.sendGamePlayEvent)(o, t, void 0, s)
                 };
-                return u === d && m ? (I({
+                return c === d && m ? (b({
                     gameInstanceId: m
-                }, d), e = l.joinGameInstance((0, eM.withJoinAttemptId)({
-                    placeId: u,
+                }, d), e = l.joinGameInstance((0, eI.withJoinAttemptId)({
+                    placeId: c,
                     gameId: m,
                     isPlayTogetherGame: !0,
-                    referredByPlayerId: h
-                }, s, o))) : d && g ? (I({
+                    referredByPlayerId: f
+                }, s, o))) : d && g ? (b({
                     playerId: g
-                }, d), e = l.followPlayerIntoGame((0, eM.withJoinAttemptId)({
+                }, d), e = l.followPlayerIntoGame((0, eI.withJoinAttemptId)({
                     userId: g
-                }, s, o))) : f ? (I({}, u), e = l.joinPrivateGame((0, eM.withJoinAttemptId)({
-                    placeId: u,
+                }, s, o))) : h ? (b({}, c), e = l.joinPrivateGame((0, eI.withJoinAttemptId)({
+                    placeId: c,
                     accessCode: null,
-                    linkCode: f
-                }, s, o))) : (I({}, u), e = l.joinMultiplayerGame((0, eM.withJoinAttemptId)({
-                    placeId: u,
+                    linkCode: h
+                }, s, o))) : (b({}, c), e = l.joinMultiplayerGame((0, eI.withJoinAttemptId)({
+                    placeId: c,
                     launchData: p?.launchData,
                     eventId: p?.eventId,
                     isPlayTogetherGame: !1,
-                    referredByPlayerId: h
+                    referredByPlayerId: f
                 }, s, o))), e
             },
-            joinMultiplayerGame: tb,
+            joinMultiplayerGame: eU,
             startGameWithDeepLinkUrl: (e, t) => {
-                let a = (0, e$.getGameLauncher)();
+                let a = (0, ex.getGameLauncher)();
                 return null != a && (a.startGameWithDeepLinkUrl(e, t), !0)
             },
             startDeepLinkFlow: e => {
-                let t = (0, e$.getGameLauncher)();
+                let t = (0, ex.getGameLauncher)();
                 return null != t && (t.startDeepLinkFlow(e), !0)
             },
             openStudio: e => {
@@ -1737,7 +1606,7 @@
                     startTeamTest: n,
                     instanceId: r,
                     annotationId: i
-                } = e, l = (0, e$.getGameLauncher)();
+                } = e, l = (0, ex.getGameLauncher)();
                 return !!t && !!a && null != l && (l.editGameInStudio({
                     placeId: t,
                     universeId: a,
@@ -1746,410 +1615,42 @@
                     annotationId: i
                 }), !0)
             },
-            startAccessManagementUpsell: e => (0, eV.startAccessManagementUpsell)(e),
+            startAccessManagementUpsell: e => (0, ev.startAccessManagementUpsell)(e),
             startChat: e => {
-                (0, tm.getDeviceMeta)().isInApp ? window.location.href = `roblox://navigation/chat?userId=${e}&entryPoint=AppShellWebView` : document.dispatchEvent(new CustomEvent("Roblox.Chat.StartChat", {
+                (0, eP.getDeviceMeta)().isInApp ? window.location.href = `roblox://navigation/chat?userId=${e}&entryPoint=AppShellWebView` : document.dispatchEvent(new CustomEvent("Roblox.Chat.StartChat", {
                     detail: {
-                        userId: (0, B.parseInt)(e)
+                        userId: (0, b.parseInt)(e)
                     }
-                })), (0, tg.sendEventWithTarget)("startChatByUser", "click", {
+                })), (0, eT.sendEventWithTarget)("startChatByUser", "click", {
                     userId: e
                 })
             },
-            getQueryParam: e => (0, tp.getQueryParam)(e),
-            getHelpDeskUrl: (e, t) => ((e, t, a) => {
-                let n = a ?? "https://en.help.roblox.com/hc/";
-                return null != e && e && /^[a-zA-Z0-9-_]+$/.test(e) ? n += (e => {
-                    let t = {
-                        "zh-cn": "zh-cn",
-                        zh_cn: "zh-cn",
-                        "zh-cjv": "zh-cn",
-                        zh_cjv: "zh-cn",
-                        "zh-hans": "zh-cn",
-                        zh_hans: "zh-cn",
-                        "zh-tw": "zh-tw",
-                        zh_tw: "zh-tw",
-                        "zh-hant": "zh-tw",
-                        zh_hant: "zh-tw",
-                        "en-us": "en-us",
-                        en_us: "en-us",
-                        en: "en-us",
-                        "en-gb": "en-gb",
-                        en_gb: "en-gb",
-                        "fr-ca": "fr-ca",
-                        fr_ca: "fr-ca",
-                        nb: "no",
-                        "nb-no": "no",
-                        nb_no: "no"
-                    };
-                    if (t[e]) return t[e];
-                    let a = e.split(/[^a-zA-Z0-9]/).filter(Boolean);
-                    return a[0] ? a[0] : "en"
-                })(e) : n += "en-us", t && /^[a-zA-Z0-9]+$/.test(t) && (n += `/articles/${t}`), n
-            })(e, t)
-        }, a = {
-            [eQ.Navigation]: e => ((e, t) => {
-                let a, {
-                        path: n,
-                        params: r
-                    } = t,
-                    i = n[1];
-                if (eY[i])
-                    for (let [e, t] of(a = eY[i], Object.entries(r))) a = a.replace(`{${e}}`, t);
-                else if (i === eQ.ItemDetails.valueOf() && r.itemType && r.itemId) a = `${ez[r.itemType]}/${r.itemId}`;
-                else if (i === eQ.GameDetails && r.gameId) return e.getPlaceIdFromUniverseId(r.gameId).then(e => !!e && (window.location.href = `${eH.Games}/${e}`, !0)).catch(() => !1);
-                else if (i === eQ.Profile || i === eQ.ProfileCard) r.userId ? a = `${eH.Users}/${r.userId}${eH.Profile}` : r.groupId && (a = `${eH.Groups}/${r.groupId}`);
-                else if (i === eQ.GiftCards) a = eH.GiftCards;
-                else if (i === eQ.ShareLinks) {
-                    if ("v2" === r.v && void 0 !== r.code) {
-                        let a = r.code || "";
-                        return e.resolveShareLinksV2(r.code).then(async n => {
-                            if ("Referral" === n.data.linkType) {
-                                let t = n.data.status,
-                                    r = eq(t, a, e3.REFERRAL);
-                                e.sendEvent(r.type, r.context, r.params), "Valid" !== t && e.fireCounter("DeeplinkParserRobloxPlusReferralResolutionFailed");
-                                let i = n.data.targetId ? `&referrerId=${n.data.targetId}` : "",
-                                    l = "Valid" === t ? `referralCode=${a}${i}` : `referralStatus=${t}`;
-                                return window.location.href = `${eH.Plus}?ctx=plus_referral&${l}`, !0
-                            }
-                            if ("LandingPage" === n.data.linkType) {
-                                let t = eq(n.data.status, a, e3.LANDING_PAGE);
-                                e.sendEvent(t.type, t.context, t.params);
-                                let r = "string" == typeof n.data.targetId ? n.data.targetId.toLowerCase() : "",
-                                    i = "" !== r && "." !== r && ".." !== r && !/[/\\]/.test(r);
-                                if ("Valid" === n.data.status && i || e.fireCounter("DeeplinkParserLandingPageResolutionFailed"), !i) return !1;
-                                let l = "Valid" === n.data.status ? `?referrerCode=${a}` : "";
-                                return window.location.href = `${eH.Spotlight}/${encodeURIComponent(r)}${l}`, !0
-                            }
-                            if ("Invalid" === n.data.status) return !1;
-                            let i = eq(n.data.status, a, e3.EXPERIENCE_V2);
-                            if (e.sendEvent(i.type, i.context, i.params), "Experience" === n.data.linkType && n.data.targetId) {
-                                let t = n.data.customData || "{}";
-                                await to(() => e.launchGame(tl(n.data.targetId, n.data.targetId, void 0, void 0, void 0, void 0, {
-                                    launchData: t
-                                }), e0(n.data.targetId, a, n.data.status))), window.location.href = `${eH.Games}/${n.data.targetId}`
-                            } else if (("StudioEdit" === n.data.linkType || "StudioTeamTest" === n.data.linkType) && n.data.targetId) return e.getUniverseIdFromPlaceId(n.data.targetId).then(t => {
-                                let a = t.toString();
-                                if (!a) return !1;
-                                let i = "StudioTeamTest" === n.data.linkType,
-                                    l = {};
-                                return "StudioEdit" === n.data.linkType && (r.instanceId && (l.instanceId = r.instanceId), r.annotationId && (l.annotationId = r.annotationId)), !1 !== e.openStudio({
-                                    placeId: n.data.targetId,
-                                    universeId: a,
-                                    startTeamTest: i,
-                                    instanceId: l.instanceId,
-                                    annotationId: l.annotationId
-                                })
-                            }).catch(() => !1);
-                            else if (("UserTrustedConnection" === n.data.linkType || "StudioTrustedConnection" === n.data.linkType) && n.data.targetId) {
-                                if (!(0, B.parseInt)(n.data.targetId)) return !1;
-                                let r = "UserTrustedConnection" === n.data.linkType ? e3.USER_TRUSTED_CONNECTION : e3.STUDIO_TRUSTED_CONNECTION,
-                                    i = eq(n.data.status, a, r);
-                                e.sendEvent(i.type, i.context, i.params), r === e3.USER_TRUSTED_CONNECTION && (window.location.href = t.url), window.location.href = `${eH.Users}/${n.data.targetId}${eH.Profile}?trustedFriendLinkCode=${a}`
-                            } else if ("Moments" === n.data.linkType && n.data.targetId) {
-                                let r = eq(n.data.status, a, e3.MOMENTS);
-                                e.sendEvent(r.type, r.context, r.params), window.location.href = t.url
-                            } else if ("SchoolInvite" === n.data.linkType) {
-                                let r = eq(n.data.status, a, e3.SCHOOL_INVITE);
-                                if (e.sendEvent(r.type, r.context, r.params), "Valid" !== n.data.status) return e.fireCounter("DeeplinkParserSchoolInviteResolutionFailed"), !1;
-                                e.startDeepLinkFlow(t.url) || (window.location.href = t.url)
-                            }
-                            return !0
-                        }).catch(() => !1)
-                    }
-                    switch (r.type) {
-                        case e8.EXPERIENCE_INVITE:
-                            if (null != r.code) {
-                                let {
-                                    code: t
-                                } = r;
-                                return e.resolveShareLinks(r.code, e8.EXPERIENCE_INVITE).then(async a => {
-                                    let n = a?.data?.experienceInviteData;
-                                    if (n?.placeId == null) return !1;
-                                    let i = eq(n.status, t, e8.EXPERIENCE_INVITE);
-                                    return (e.sendEvent(i.type, i.context, i.params), n.status === e2.VALID && n.instanceId) ? (await to(() => e.launchGame(tl(n.placeId, n.placeId, n.instanceId, void 0, void 0, n.inviterId), e0(n.placeId.toString(), t, n.status))), window.location.href = `${eH.Games}/${n.placeId}`, !0) : (n.status === e2.EXPIRED || n.status === e2.INVITER_NOT_IN_EXPERIENCE) && (window.localStorage.setItem("ref_info", (0, eW.stringToBase64)(eK.serialize({
-                                        [n.placeId.toString()]: n.inviterId.toString()
-                                    }).value)), window.location.href = `${eH.Games}/${n.placeId}?experienceInviteLinkId=${r.code}&experienceInviteStatus=${n.status}`, !0)
-                                }).catch(() => (e.fireCounter("DeeplinkParserInviteResolutionFailed"), !1))
-                            }
-                            break;
-                        case e8.NOTIFICATION_EXPERIENCE_INVITE:
-                            if (r.code) return e.resolveShareLinks(r.code, e8.NOTIFICATION_EXPERIENCE_INVITE).then(t => {
-                                let a = t?.data?.notificationExperienceInviteData;
-                                if (a?.placeId) {
-                                    let t = a.instanceId && a.status === e2.VALID,
-                                        n = `${eH.ExperienceLauncher}placeId=${a.placeId}${a.launchData?`&launchData=${encodeURIComponent(encodeURIComponent(a.launchData))}`:""}${t?`&gameInstanceId=${a.instanceId}`:""}${a.inviterId?`&referredByPlayerId=${a.inviterId}`:""}`;
-                                    return !1 !== e.startGameWithDeepLinkUrl(n, a.placeId)
-                                }
-                                return !1
-                            }).catch(() => (e.fireCounter("DeeplinkParserNotificationInviteResolutionFailed"), !1));
-                            break;
-                        case e8.FRIEND_INVITE:
-                            if (r.code) {
-                                let {
-                                    code: t
-                                } = r;
-                                return e.resolveShareLinks(r.code, e8.FRIEND_INVITE).then(a => {
-                                    let n = a?.data?.friendInviteData;
-                                    if (n?.senderUserId == null) return !1;
-                                    let r = eq(n.status, t, e8.FRIEND_INVITE);
-                                    return e.sendEvent(r.type, r.context, r.params), (n.status === e5.VALID || n.status === e5.CONSUMED || n.status === e5.EXPIRED) && (window.location.href = `${eH.Users}/${n.senderUserId}${eH.Profile}`, !0)
-                                }).catch(() => (e.fireCounter("DeeplinkParserFriendRequestResolutionFailed"), !1))
-                            }
-                            break;
-                        case e8.PROFILE:
-                            if (r.code) {
-                                let {
-                                    code: t
-                                } = r;
-                                return e.resolveShareLinks(r.code, e8.PROFILE).then(a => {
-                                    let n = a?.data?.profileLinkResolutionResponseData;
-                                    if (n?.userId == null) return !1;
-                                    let r = eq(n.status, t, e8.PROFILE);
-                                    if (e.sendEvent(r.type, r.context, r.params), n.status === e9.VALID) {
-                                        let t = (e => {
-                                            switch (e?.toLowerCase()) {
-                                                case e1.PROFILE_SHARE.toLowerCase():
-                                                    return e1.PROFILE_SHARE;
-                                                case e1.QR_CODE.toLowerCase():
-                                                default:
-                                                    return e1.QR_CODE
-                                            }
-                                        })(e.getQueryParam("source"));
-                                        return window.location.href = `${eH.Users}/${n.userId}${eH.Profile}?friendshipSourceType=${t}`, !0
-                                    }
-                                    return !1
-                                }).catch(() => (e.fireCounter("DeeplinkParserProfileShareResolutionFailed"), !1))
-                            }
-                            break;
-                        case e8.SCREENSHOT_INVITE:
-                            if (r.code) {
-                                let {
-                                    code: t
-                                } = r;
-                                return e.resolveShareLinks(r.code, e8.SCREENSHOT_INVITE).then(a => {
-                                    let n = a?.data?.screenshotInviteData;
-                                    if (n?.placeId == null || ![e4.EXPIRED, e4.INVITER_NOT_IN_EXPERIENCE, e4.VALID].includes(n.status)) return !1;
-                                    let i = eq(n.status, t, e8.SCREENSHOT_INVITE);
-                                    if (e.sendEvent(i.type, i.context, i.params), n.status === e4.EXPIRED || n.status === e4.INVITER_NOT_IN_EXPERIENCE) return window.location.href = `${eH.Games}/${n.placeId}?experienceInviteLinkId=${r.code}&experienceInviteStatus=${n.status}`, !0;
-                                    let l = `${eH.ExperienceLauncher}placeId=${n.placeId}`;
-                                    return n.launchData && (l += `&launchData=${encodeURIComponent(encodeURIComponent(n.launchData))}`), n.instanceId && (l += `&gameInstanceId=${n.instanceId}`), !1 !== e.startGameWithDeepLinkUrl(l, n.placeId)
-                                }).catch(() => (e.fireCounter("DeeplinkParserScreenshotInviteShareResolutionFailed"), !1))
-                            }
-                            break;
-                        case e8.SERVER:
-                            if (r.code) {
-                                let {
-                                    code: t
-                                } = r;
-                                return e.resolveShareLinks(r.code, e8.SERVER).then(a => {
-                                    let n = a?.data?.privateServerInviteData;
-                                    return n?.universeId != null && !![e7.VALID, e7.EXPIRED].includes(n.status) && (e.getPlaceIdFromUniverseId(n.universeId.toString()).then(a => {
-                                        if (!a) return !1;
-                                        let r = eq(n.status, t, e8.SERVER);
-                                        return e.sendEvent(r.type, r.context, r.params), window.location.href = `${eH.Games}/${a}?privateServerLinkCode=${n.linkCode}`, !0
-                                    }).catch(() => !1), !0)
-                                }).catch(() => (e.fireCounter("DeeplinkParserPrivateServerLinkResolutionFailed"), !1))
-                            }
-                            break;
-                        case e8.EXPERIENCE_AFFILIATE: {
-                            if (!r.code) break;
-                            let {
-                                code: t
-                            } = r;
-                            return e.resolveShareLinks(r.code, e8.EXPERIENCE_AFFILIATE).then(a => {
-                                let n = a?.data?.experienceAffiliateData;
-                                if (n?.status !== ta.VALID) return !1;
-                                if (n?.universeId == null) {
-                                    let a = eq(n.status, t, e8.EXPERIENCE_AFFILIATE);
-                                    if (e.sendEvent(a.type, a.context, a.params), n.fallbackType === ti.PROFILE && n.fallbackId) window.location.href = `${eH.Users}/${n.fallbackId}${eH.Profile}`;
-                                    else {
-                                        let e = `${window.location.protocol}/${window.location.hostname}${window.location.pathname}?type=${e8.EXPERIENCE_AFFILIATE}&code=${r.code}`;
-                                        window.location.href = `/?referralUrl=${encodeURIComponent(e)}`
-                                    }
-                                    return !0
-                                }
-                                return e.getPlaceIdFromUniverseId(n.universeId.toString()).then(a => {
-                                    if (!a) return !1;
-                                    let i = eq(n.status, t, e8.EXPERIENCE_AFFILIATE);
-                                    e.sendEvent(i.type, i.context, i.params);
-                                    let l = `${window.location.protocol}//${window.location.hostname}${window.location.pathname}?type=${e8.EXPERIENCE_AFFILIATE}&code=${r.code}`,
-                                        s = `${eH.Games}/${a}?shareLinkSourceType=${e8.EXPERIENCE_AFFILIATE}&referralUrl=${encodeURIComponent(l)}`;
-                                    return s = ts(s, n.joinData), window.location.href = s, !0
-                                }).catch(() => !1)
-                            }).catch(() => (e.fireCounter(eJ), !1))
-                        }
-                        case e8.EXPERIENCE_DETAILS: {
-                            if (!r.code) break;
-                            let {
-                                code: t
-                            } = r;
-                            return e.resolveShareLinks(r.code, e8.EXPERIENCE_DETAILS).then(a => {
-                                let n = a?.data?.experienceDetailsInviteData;
-                                return n?.universeId != null && n.status === e6.VALID && e.getPlaceIdFromUniverseId(n.universeId.toString()).then(a => {
-                                    if (!a) return !1;
-                                    let r = eq(n.status, t, e8.EXPERIENCE_DETAILS);
-                                    return e.sendEvent(r.type, r.context, r.params), window.location.href = `${eH.Games}/${a}?shareLinkSourceType=${e8.EXPERIENCE_DETAILS}`, !0
-                                }).catch(() => !1)
-                            }).catch(() => (e.fireCounter(eJ), !1))
-                        }
-                        case e8.AVATAR_ITEM_DETAILS:
-                        case e8.AVATAR_ITEM_AFFILIATE: {
-                            if (!r.code) break;
-                            let {
-                                code: t
-                            } = r, a = r.type === e8.AVATAR_ITEM_AFFILIATE ? e8.AVATAR_ITEM_AFFILIATE : e8.AVATAR_ITEM_DETAILS;
-                            return e.resolveShareLinks(r.code, a).then(n => {
-                                let i = n?.data?.avatarItemDetailsData;
-                                if (i?.itemId == null || "" === i.itemId || "0" === i.itemId || !(i.itemType in eH) || i.status !== tt.VALID) return !1;
-                                let l = i.itemType,
-                                    s = eq(i.status, t, a);
-                                return e.sendEvent(s.type, s.context, s.params), window.location.href = `${eH[l]}/${i.itemId}?pid=share&is_retargeting=false&deep_link_value=${r.code}`, !0
-                            }).catch(() => (e.fireCounter(a === e8.AVATAR_ITEM_AFFILIATE ? "DeeplinkParserAvatarItemAffiliateResolutionFailed" : "DeeplinkParserAvatarItemDetailsResolutionFailed"), !1))
-                        }
-                        case e8.CONTENT_POST: {
-                            if (!r.code) break;
-                            let {
-                                code: t
-                            } = r;
-                            return e.resolveShareLinks(r.code, e8.CONTENT_POST).then(a => {
-                                let n = a?.data?.contentPostData;
-                                if (!n || n.status !== tn.VALID) return !1;
-                                let r = eq(n.status, t, e8.CONTENT_POST);
-                                return e.sendEvent(r.type, r.context, r.params), window.location.href = `${eH.AppLauncher}${eH.ContentPost}?userId=${n.postCreatorId}&postId=${n.postId}`, window.location.href = `${eH.Users}/${n.postCreatorId}${eH.Profile}`, !0
-                            }).catch(() => (e.fireCounter("DeeplinkParserContentPostResolutionFailed"), !1))
-                        }
-                        case e8.EXPERIENCE_EVENT: {
-                            if (!r.code) break;
-                            let {
-                                code: t
-                            } = r;
-                            return e.resolveShareLinks(r.code, e8.EXPERIENCE_EVENT).then(a => {
-                                let n = a?.data?.experienceEventData;
-                                if (n?.universeId == null || !n.placeId || n.status !== tr.VALID) return !1;
-                                let r = eq(n.status, t, e8.EXPERIENCE_EVENT);
-                                e.sendEvent(r.type, r.context, r.params);
-                                let i = `${eH.ExperienceLauncher}placeId=${n.placeId}`;
-                                return i = ts(i, n.joinData), !1 !== e.startGameWithDeepLinkUrl(i, n.placeId)
-                            }).catch(() => (e.fireCounter("DeeplinkParserExperienceEventResolutionFailed"), !1))
-                        }
-                    }
-                } else if (i === eQ.Chat && r.userId) return e.startChat(r.userId), Promise.resolve(!0);
-                else if (i === eQ.ExternalWebUrl) {
-                    let t;
-                    if (r.domain === te.Zendesk) {
-                        let {
-                            articleId: a,
-                            locale: n
-                        } = r;
-                        (t = e.getHelpDeskUrl(n, a)) && window.open(t, "_blank")
-                    }
-                    return Promise.resolve(!!t)
-                } else if (i === eQ.Avatar) a = Object.keys(r).length ? t.url : eH.Avatar;
-                else if (i === eQ.Group) r.groupId && (a = r.forumCategoryId && r.forumPostId && r.forumCommentId ? `${eH.Groups}/${r.groupId}#!/forums/category-${r.forumCategoryId}/post/post-${r.forumPostId}/comment/${r.forumCommentId}` : `${eH.Groups}/${r.groupId}`);
-                else if (i === eQ.SupportCenter) a = r.universeId && r.ticketId ? `${eH.SupportCenter}#!/tickets/${r.universeId}/${r.ticketId}` : eH.SupportCenter;
-                else if (i === eQ.SecurityAlert) a = r.payload && r.username ? `${eH.SecurityAlert}?payload=${r.payload}&username=${r.username}` : `${eH.SecurityAlert}?payload=null&username=`;
-                else if (i === eQ.Fae) {
-                    let t = e.startAccessManagementUpsell({
-                        featureName: "TriggerAgeVerifyRecourse",
-                        namespace: "social/Upsells"
-                    });
-                    return t ? t.then(() => !0).catch(() => !1) : Promise.resolve(!1)
-                } else if (i === eQ.CurrencyTransfer) {
-                    let n = r.transferrequestid ?? r.transferRequestId ?? r.transferrequestId,
-                        i = (r.direction ?? r.Direction)?.toLowerCase(),
-                        l = r.userid ?? r.userId,
-                        s = r.transferorigination ?? r.transferOrigination;
-                    if (n || "send" === i && l && s) {
-                        let n = e.getDeviceMeta();
-                        if (n?.isDesktop && e.startDeepLinkFlow(t.url)) return Promise.resolve(!0);
-                        a = t.url
-                    }
-                } else if (i === eQ.AcceptGift) {
-                    if (r.giftId) {
-                        let n = e.getDeviceMeta();
-                        if (n?.isDesktop && e.startDeepLinkFlow(t.url)) return Promise.resolve(!0);
-                        a = t.url
-                    }
-                } else if (i === eQ.Moments || i === eQ.Campaign) {
-                    let n = e.getDeviceMeta();
-                    if (n?.isDesktop && e.startDeepLinkFlow(t.url)) return Promise.resolve(!0);
-                    a = t.url
-                } else if (i === eQ.AmpWizard) a = t.url;
-                else if (i === eQ.PlusUpsell) a = t.url;
-                else if (i === eQ.PlusReferralDashboard) a = t.url;
-                else if (i === eQ.PlusOnboarding) a = t.url;
-                else if (i === eQ.PlusSubscribe) {
-                    let e = eZ.UrlSearchParams.new([..."PlusReferralLandingSheet" === r.surface ? [
-                        ["ctx", "plus_referral"]
-                    ] : [], ...r.referrer_id ? [
-                        ["referrerId", r.referrer_id]
-                    ] : []]).toString();
-                    a = e ? `${eH.Plus}?${e}` : eH.Plus
-                }
-                return a ? window.location.href = a : e.fireCounter("DeeplinkParserNavigationFailed"), Promise.resolve(!!a)
-            })(y, e),
-            [eQ.PlaceId]: e => ((e, t) => {
-                let {
-                    params: a
-                } = t;
-                if (!a.placeId) return Promise.resolve(!1);
-                if (a.linkCode) return window.location.href = `${eH.Games}/${a.placeId}?privateServerLinkCode=${a.linkCode}`, Promise.resolve(!0);
-                if (a.accessCode) return window.location.href = `${eH.GameStart}?placeId=${a.placeId}&accessCode=${a.accessCode}`, Promise.resolve(!0);
-                if (a.launchData) {
-                    let t = `${eH.ExperienceLauncher}placeId=${a.placeId}${a.launchData?`&launchData=${a.launchData}`:""}`,
-                        n = Number(a.placeId);
-                    return Promise.resolve(!1 !== e.startGameWithDeepLinkUrl(t, n))
-                }
-                return Promise.resolve(!1 !== e.joinMultiplayerGame((0, B.parseFloat)(a.placeId) ?? NaN))
-            })(y, e),
-            [eQ.UserId]: e => {
-                let {
-                    userId: t
-                } = e.params;
-                return t && (window.location.href = `/games/start?userId=${t}`), Promise.resolve(!!t)
-            },
-            [eQ.Group]: e => {
-                let {
-                    groupId: t
-                } = e.params;
-                return t && (window.location.href = `/groups/${t}`), Promise.resolve(!!t)
-            }
-        }, {
-            navigateToDeepLink: e => {
-                if (y.getDeviceMeta()?.isIosApp && y.navigateToHybridFeature) return y.navigateToHybridFeature({
-                    feature: "DeepLink",
-                    deepLinkUrlPath: e
-                }), Promise.resolve(!0);
-                if (y.getDeviceMeta()?.isInApp) return window.location.href = e, Promise.resolve(!0);
-                let t = tu(e),
-                    n = a[t.path[0]];
-                return n ? n(t) : Promise.resolve(!1)
-            }
+            getQueryParam: e => (0, eN.getQueryParam)(e),
+            getHelpDeskUrl: (e, t) => (0, eB.getHelpDeskUrl)(e, t)
         }),
-        tw = e => T.getUntyped((0, D.getPageBaseUrls)().apiGateway.withPath(`/guac-v2/v1/bundles/${e}`), {
+        eO = e => u.getUntyped((0, g.getPageBaseUrls)().apiGateway.withPath(`/guac-v2/v1/bundles/${e}`), {
             credentials: "include"
         }).getOrThrow(),
-        tx = {
+        eM = {
             Thumbnail: e => {
                 let {
                     type: t,
                     targetId: a,
-                    containerClass: n,
-                    includeProfileFrame: r
+                    containerClass: r,
+                    includeProfileFrame: i
                 } = e;
-                return (0, b.jsx)(R.Thumbnail2d, {
-                    type: tI[t],
+                return (0, n.jsx)(m.Thumbnail2d, {
+                    type: eR[t],
                     size: "150x150",
                     format: "webp",
                     targetId: a,
-                    containerClassName: n,
-                    includeProfileFrame: r
+                    containerClassName: r,
+                    includeProfileFrame: i
                 })
             },
-            getLocale: () => (0, L.getLocale)(),
+            getLocale: () => (0, p.getLocale)(),
             formatFullDate: e => {
-                let t = (0, L.getLocale)(),
+                let t = (0, p.getLocale)(),
                     a = new Intl.DateTimeFormat(t, {
                         year: "numeric",
                         month: "short",
@@ -2162,28 +1663,28 @@
                 return `${a.format(e)} | ${n.format(e)}`
             },
             get joinMultiplayerGame() {
-                return null == (0, e$.getGameLauncher)() ? null : tb
+                return null == (0, ex.getGameLauncher)() ? null : eU
             },
-            parseDeepLink: e => tu(e),
-            navigateToDeepLink: e => tC(e),
-            getReportAbuseConfig: () => tw("report-abuse-ui"),
-            callGuacBehaviour: tw,
-            getDeviceMeta: () => (0, tm.getDeviceMeta)(),
-            getCurrentUserId: () => String((0, tf.getCurrentUser)()?.id ?? null ?? ""),
-            hashStringWithSha256: e => (0, eO.hashStringWithSha256)(e),
+            parseDeepLink: e => (0, eE.parseDeepLink)(e),
+            navigateToDeepLink: e => eG(e),
+            getReportAbuseConfig: () => eO("report-abuse-ui"),
+            callGuacBehaviour: eO,
+            getDeviceMeta: () => (0, eP.getDeviceMeta)(),
+            getCurrentUserId: () => String((0, ek.getCurrentUser)()?.id ?? null ?? ""),
+            hashStringWithSha256: e => (0, ew.hashStringWithSha256)(e),
             TrustedFriendsModal: e => {
                 let {
                     userId: t,
                     linkTokens: a,
-                    onClose: n
+                    onClose: r
                 } = e;
-                return (0, b.jsx)(eI.Provider, {
-                    value: tA,
-                    children: (0, b.jsx)(ej, {
+                return (0, n.jsx)(z.Provider, {
+                    value: eF,
+                    children: (0, n.jsx)(ey, {
                         open: !0,
                         userId: t,
                         linkTokens: a,
-                        onClose: n
+                        onClose: r
                     })
                 })
             },
@@ -2195,84 +1696,84 @@
             },
             LegacyNotificationTemplate: null
         };
-    var tP = e.i(981498),
-        tS = e.i(423517),
-        tT = e.i(257771),
-        t_ = e.i(270784),
-        tN = e.i(889375);
-    let tR = "Website.Navigation",
-        tD = S.looseObject({
-            layers: S.record(S.string(), S.looseObject({
-                experimentName: S.optional(S.string())
+    var eV = e.i(981498),
+        eX = e.i(423517),
+        eK = e.i(257771),
+        eW = e.i(270784),
+        eZ = e.i(889375);
+    let eQ = "Website.Navigation",
+        eY = o.looseObject({
+            layers: o.record(o.string(), o.looseObject({
+                experimentName: o.optional(o.string())
             }))
         }),
-        tL = !1,
-        tk = async () => {
-            if (!tL) {
-                tL = !0;
+        eJ = !1,
+        eq = async () => {
+            if (!eJ) {
+                eJ = !0;
                 try {
-                    let e = await T.post((0, D.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
+                    let e = await u.post((0, g.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
                         layers: {
-                            [tR]: {}
+                            [eQ]: {}
                         }
-                    }, tD, {
+                    }, eY, {
                         credentials: "include"
                     }).getOrThrow();
-                    if (!e.layers[tR]?.experimentName) return;
-                    let t = (0, tf.getCurrentUser)()?.id;
-                    (0, tN.sendEvent)(tS.EXPOSED_EVENT_NAME, tS.EXPERIMENTATION_TARGET_NAME, (0, tT.buildLayerExposureEvent)(e, tR, null == t ? 0 : (0, tf.userIdToNumber)(t), (0, t_.getBrowserTrackerId)() || "0"))
+                    if (!e.layers[eQ]?.experimentName) return;
+                    let t = (0, ek.getCurrentUser)()?.id;
+                    (0, eZ.sendEvent)(eX.EXPOSED_EVENT_NAME, eX.EXPERIMENTATION_TARGET_NAME, (0, eK.buildLayerExposureEvent)(e, eQ, null == t ? 0 : (0, ek.userIdToNumber)(t), (0, eW.getBrowserTrackerId)() || "0"))
                 } catch {
-                    tL = !1
+                    eJ = !1
                 }
             }
-        }, tF = "Website.DownloadFunnel", tB = S.looseObject({
-            layers: S.record(S.string(), S.looseObject({
-                experimentName: S.optional(S.string())
+        }, eH = "Website.DownloadFunnel", ez = o.looseObject({
+            layers: o.record(o.string(), o.looseObject({
+                experimentName: o.optional(o.string())
             }))
-        }), tU = !1, tj = async () => {
-            if (tU) return;
-            tU = !0;
-            let e = await T.post((0, D.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
+        }), e$ = !1, e0 = async () => {
+            if (e$) return;
+            e$ = !0;
+            let e = await u.post((0, g.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
                 layers: {
-                    [tF]: {}
+                    [eH]: {}
                 }
-            }, tB, {
+            }, ez, {
                 credentials: "include"
             });
             if (e.isErr()) {
-                tU = !1;
+                e$ = !1;
                 return
             }
-            if (!e.value.layers[tF]?.experimentName) return;
-            let t = (0, tf.getCurrentUser)()?.id;
-            (0, tN.sendEvent)(tS.EXPOSED_EVENT_NAME, tS.EXPERIMENTATION_TARGET_NAME, (0, tT.buildLayerExposureEvent)(e.value, tF, null == t ? 0 : (0, tf.userIdToNumber)(t), (0, t_.getBrowserTrackerId)() || "0"))
-        }, tV = "Website.TopSearchResultsPage.Exposure", tO = S.looseObject({
-            layers: S.record(S.string(), S.looseObject({
-                parameters: S.nullish(S.record(S.string(), S.unknown()))
+            if (!e.value.layers[eH]?.experimentName) return;
+            let t = (0, ek.getCurrentUser)()?.id;
+            (0, eZ.sendEvent)(eX.EXPOSED_EVENT_NAME, eX.EXPERIMENTATION_TARGET_NAME, (0, eK.buildLayerExposureEvent)(e.value, eH, null == t ? 0 : (0, ek.userIdToNumber)(t), (0, eW.getBrowserTrackerId)() || "0"))
+        }, e1 = "Website.TopSearchResultsPage.Exposure", e8 = o.looseObject({
+            layers: o.record(o.string(), o.looseObject({
+                parameters: o.nullish(o.record(o.string(), o.unknown()))
             }))
-        }), tG = !1, t$ = async () => {
-            if (tG) return;
-            tG = !0;
-            let e = await T.post((0, D.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
+        }), e3 = !1, e2 = async () => {
+            if (e3) return;
+            e3 = !0;
+            let e = await u.post((0, g.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
                 layers: {
-                    [tV]: {}
+                    [e1]: {}
                 }
-            }, tO, {
+            }, e8, {
                 credentials: "include"
             });
             if (e.isErr()) {
-                tG = !1;
+                e3 = !1;
                 return
             }
-            let t = e.value.layers[tV]?.parameters;
+            let t = e.value.layers[e1]?.parameters;
             if (null == t || !("shouldShowTopResults" in t)) return;
-            let a = (0, tf.getCurrentUser)()?.id;
-            (0, tN.sendEvent)(tS.EXPOSED_EVENT_NAME, tS.EXPERIMENTATION_TARGET_NAME, (0, tT.buildLayerExposureEvent)(e.value, tV, null == a ? 0 : (0, tf.userIdToNumber)(a), (0, t_.getBrowserTrackerId)() || "0"))
-        }, tM = S.object({
-            plusIdentityBadgeEnabled: S.optional(S.boolean())
-        }), tX = {
+            let a = (0, ek.getCurrentUser)()?.id;
+            (0, eZ.sendEvent)(eX.EXPOSED_EVENT_NAME, eX.EXPERIMENTATION_TARGET_NAME, (0, eK.buildLayerExposureEvent)(e.value, e1, null == a ? 0 : (0, ek.userIdToNumber)(a), (0, eW.getBrowserTrackerId)() || "0"))
+        }, e5 = o.object({
+            plusIdentityBadgeEnabled: o.optional(o.boolean())
+        }), e9 = {
             queryKey: ["guac/web-plus-identity-badge"],
-            queryFn: () => T.get((0, D.getPageBaseUrls)().apiGateway.withPath("/guac-v2/v1/bundles/web-plus-identity-badge"), tM, {
+            queryFn: () => u.get((0, g.getPageBaseUrls)().apiGateway.withPath("/guac-v2/v1/bundles/web-plus-identity-badge"), e5, {
                 credentials: "include"
             }).getOrThrow(),
             select: e => {
@@ -2283,32 +1784,32 @@
             },
             staleTime: 1 / 0
         };
-    var tK = e.i(115718);
-    let tW = (0, C.default)(() => e.A(957562).then(e => ((0, tP.trackAppShellCounter)("NavLoad", {
+    var e4 = e.i(115718);
+    let e7 = (0, r.default)(() => e.A(957562).then(e => ((0, eV.trackAppShellCounter)("NavLoad", {
             outcome: "loaded"
         }), e), e => {
-            throw (0, tP.trackAppShellCounter)("NavLoad", {
+            throw (0, eV.trackAppShellCounter)("NavLoad", {
                 outcome: "failed"
             }), e
         }), {
             loadableGenerated: {
                 modules: [379068]
             },
-            loading: () => (0, b.jsx)("div", {
+            loading: () => (0, n.jsx)("div", {
                 className: "nav-header-offset",
                 "aria-hidden": "true"
             })
         }),
-        tZ = S.object({
-            isVNGComplianceEnabled: S.optional(S.boolean())
+        e6 = o.object({
+            isVNGComplianceEnabled: o.optional(o.boolean())
         }),
-        tQ = () => T.get((0, D.getPageBaseUrls)().apiGateway.withPath("/guac-v2/v1/bundles/intl-auth-compliance"), tZ, {
+        te = () => u.get((0, g.getPageBaseUrls)().apiGateway.withPath("/guac-v2/v1/bundles/intl-auth-compliance"), e6, {
             credentials: "include"
         }).getOrThrow(),
-        tz = S.object({
-            notificationsCanAccessStream: S.optional(S.boolean())
+        tt = o.object({
+            notificationsCanAccessStream: o.optional(o.boolean())
         }),
-        tY = () => T.get((0, D.getPageBaseUrls)().apiGateway.withPath("/guac-v2/v1/bundles/navigation-header-ui"), tz, {
+        ta = () => u.get((0, g.getPageBaseUrls)().apiGateway.withPath("/guac-v2/v1/bundles/navigation-header-ui"), tt, {
             credentials: "include"
         }).map(e => {
             let {
@@ -2319,10 +1820,10 @@
                 notificationsCanAccessStream: t ?? !1
             }
         }).getOrThrow(),
-        tH = S.object({
-            count: S.number()
+        tn = o.object({
+            count: o.number()
         }),
-        tq = (e, t) => T.get(N.Url.parse(`https://${e}.${(0,D.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(t), tH, {
+        tr = (e, t) => u.get(c.Url.parse(`https://${e}.${(0,g.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(t), tn, {
             credentials: "include"
         }).map(e => {
             let {
@@ -2330,21 +1831,21 @@
             } = e;
             return t
         }).getOrThrow(),
-        tJ = () => tq("friends", "/v1/user/friend-requests/count"),
-        t0 = () => tq("privatemessages", "/v1/messages/unread/count"),
-        t1 = () => tq("trades", "/v1/trades/inbound/count"),
-        t8 = e => T.get(N.Url.parse(`https://economy.${(0,D.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(`/v1/users/${String(e)}/currency`), S.object({
-            robux: S.number()
+        ti = () => tr("friends", "/v1/user/friend-requests/count"),
+        tl = () => tr("privatemessages", "/v1/messages/unread/count"),
+        ts = () => tr("trades", "/v1/trades/inbound/count"),
+        to = e => u.get(c.Url.parse(`https://economy.${(0,g.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(`/v1/users/${String(e)}/currency`), o.object({
+            robux: o.number()
         }), {
             credentials: "include"
         }).getOrThrow(),
-        t3 = ["control", "hideCreditAndRobux", "showCreditAndRobux"],
-        t2 = S.object({
-            creditDisplayConfig: S.nullable(S.string()),
-            creditBalance: S.nullable(S.number()),
-            currencyCode: S.nullable(S.string())
+        tu = ["control", "hideCreditAndRobux", "showCreditAndRobux"],
+        td = o.object({
+            creditDisplayConfig: o.nullable(o.string()),
+            creditBalance: o.nullable(o.number()),
+            currencyCode: o.nullable(o.string())
         }),
-        t5 = () => T.get((0, D.getPageBaseUrls)().apiGateway.withPath("/credit-balance/v1/get-credit-balance-for-navigation"), t2, {
+        tc = () => u.get((0, g.getPageBaseUrls)().apiGateway.withPath("/credit-balance/v1/get-credit-balance-for-navigation"), td, {
             credentials: "include"
         }).map(e => {
             let {
@@ -2353,79 +1854,79 @@
             } = e;
             return {
                 ...a,
-                creditDisplayConfig: t3.find(e => e === t) ?? null
+                creditDisplayConfig: tu.find(e => e === t) ?? null
             }
         }).getOrThrow(),
-        t9 = () => T.get((0, D.getPageBaseUrls)().apiGateway.withPath("/robuxbadge/v1/robuxbadge"), S.object({
-            is_virtual_item_available: S.boolean(),
-            active_virtual_item_start_time_seconds_utc: S.number()
+        tm = () => u.get((0, g.getPageBaseUrls)().apiGateway.withPath("/robuxbadge/v1/robuxbadge"), o.object({
+            is_virtual_item_available: o.boolean(),
+            active_virtual_item_start_time_seconds_utc: o.number()
         }), {
             credentials: "include"
         }).getOrThrow(),
-        t4 = () => T.postUntyped((0, D.getPageBaseUrls)().authApi.withPath("/v2/logout"), {}, {
+        tg = () => u.postUntyped((0, g.getPageBaseUrls)().authApi.withPath("/v2/logout"), {}, {
             credentials: "include"
         }).map(() => void 0).getOrThrow(),
-        t7 = "Accounts.AccountSwitcher",
-        t6 = "Website.LogoutUpsell",
-        ae = S.object({
-            layers: S.object({
-                [t7]: S.object({
-                    parameters: S.object({
-                        isAccountSwitcherEnabled: S.optional(S.unknown())
+        tp = "Accounts.AccountSwitcher",
+        th = "Website.LogoutUpsell",
+        tf = o.object({
+            layers: o.object({
+                [tp]: o.object({
+                    parameters: o.object({
+                        isAccountSwitcherEnabled: o.optional(o.unknown())
                     })
                 })
             })
         }),
-        at = S.object({
-            layers: S.object({
-                [t6]: S.object({
-                    parameters: S.object({
-                        IsPromptsServiceEnabled: S.optional(S.unknown())
+        tb = o.object({
+            layers: o.object({
+                [th]: o.object({
+                    parameters: o.object({
+                        IsPromptsServiceEnabled: o.optional(o.unknown())
                     })
                 })
             })
         }),
-        aa = () => t ??= T.post((0, D.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
+        tA = () => t ??= u.post((0, g.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
             layers: {
-                [t7]: {}
+                [tp]: {}
             }
-        }, ae, {
+        }, tf, {
             credentials: "include"
         }).map(e => {
             let {
                 layers: t
             } = e;
-            return !0 === t[t7].parameters.isAccountSwitcherEnabled
+            return !0 === t[tp].parameters.isAccountSwitcherEnabled
         }).getOrDefault(!1),
-        an = () => T.post((0, D.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
+        ty = () => u.post((0, g.getPageBaseUrls)().apiGateway.withPath("/product-experimentation-platform/v1/projects/1/values"), {
             layers: {
-                [t6]: {}
+                [th]: {}
             }
-        }, at, {
+        }, tb, {
             credentials: "include"
         }).map(e => {
             let {
                 layers: t
             } = e;
-            return !0 === t[t6].parameters.IsPromptsServiceEnabled
+            return !0 === t[th].parameters.IsPromptsServiceEnabled
         }).getOrDefault(!1),
-        ar = S.object({
-            IsEmailUpsellAtLogoutEnabled: S.optional(S.boolean())
+        tv = o.object({
+            IsEmailUpsellAtLogoutEnabled: o.optional(o.boolean())
         }),
-        ai = S.object({
-            emailAddress: S.optional(S.nullable(S.string()))
+        tw = o.object({
+            emailAddress: o.optional(o.nullable(o.string()))
         }),
-        al = async () => {
-            let e = await T.get((0, D.getPageBaseUrls)().authApi.withPath("/v2/metadata"), ar, {
+        tC = async () => {
+            let e = await u.get((0, g.getPageBaseUrls)().authApi.withPath("/v2/metadata"), tv, {
                 credentials: "include"
             }).getOrNull();
             if (e?.IsEmailUpsellAtLogoutEnabled !== !0) return !1;
-            let t = await T.get(N.Url.parse(`https://accountsettings.${(0,D.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath("/v1/email"), ai, {
+            let t = await u.get(c.Url.parse(`https://accountsettings.${(0,g.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath("/v1/email"), tw, {
                 credentials: "include"
             }).getOrNull();
             return null != t && !t.emailAddress
-        }, as = e => N.Url.parse(`https://notifications.${(0,D.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(e), ao = () => T.get(as("/v2/stream-notifications/unread-count"), S.object({
-            unreadNotifications: S.number()
+        }, tx = e => c.Url.parse(`https://notifications.${(0,g.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(e), tI = () => u.get(tx("/v2/stream-notifications/unread-count"), o.object({
+            unreadNotifications: o.number()
         }), {
             credentials: "include"
         }).map(e => {
@@ -2433,81 +1934,81 @@
                 unreadNotifications: t
             } = e;
             return t
-        }).getOrThrow(), ac = () => T.postUntyped(as("/v2/stream-notifications/clear-unread"), {}, {
+        }).getOrThrow(), tS = () => u.postUntyped(tx("/v2/stream-notifications/clear-unread"), {}, {
             credentials: "include"
-        }).map(() => void 0).getOrThrow(), ad = (e, t) => {
+        }).map(() => void 0).getOrThrow(), tE = (e, t) => {
             let a, n = !0,
                 r = () => {
                     t()
                 };
-            return (0, k.getRealtimeClient)().then(t => {
+            return (0, h.getRealtimeClient)().then(t => {
                 n && null != t && (t.Subscribe(e, r), a = () => {
                     t.Unsubscribe(e, r)
                 })
             }), () => {
                 n = !1, a?.()
             }
-        }, au = S.object({
-            displayName: S.string(),
-            hasVerifiedBadge: S.boolean()
-        }), am = e => (0, P.useQuery)({
+        }, tP = o.object({
+            displayName: o.string(),
+            hasVerifiedBadge: o.boolean()
+        }), tT = e => (0, s.useQuery)({
             queryKey: ["navigation-user", e],
-            queryFn: () => T.get(N.Url.parse(`https://users.${(0,D.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(`/v1/users/${String(e)}`), au, {
+            queryFn: () => u.get(c.Url.parse(`https://users.${(0,g.getPageBaseUrls)().rootDomain}`).getOrThrow().withPath(`/v1/users/${String(e)}`), tP, {
                 credentials: "include"
             }).getOrThrow(),
             enabled: null != e,
             staleTime: 1 / 0
-        }).data, ag = e => am(e.id)?.displayName ?? e.displayName ?? "", ap = e => am(e.id)?.hasVerifiedBadge ?? e.hasVerifiedBadge, af = S.object({
-            access: S.string()
-        }), ah = S.object({
-            eligibility: S.union([S.string(), S.number()])
-        }), aI = new Map([
+        }).data, tB = e => tT(e.id)?.displayName ?? e.displayName ?? "", tN = e => tT(e.id)?.hasVerifiedBadge ?? e.hasVerifiedBadge, tk = o.object({
+            access: o.string()
+        }), tL = o.object({
+            eligibility: o.union([o.string(), o.number()])
+        }), tR = new Map([
             ["Invalid", "Invalid"],
             ["Eligible", "Eligible"],
             ["Ineligible", "Ineligible"],
             [0, "Invalid"],
             [1, "Eligible"],
             [2, "Ineligible"]
-        ]), av = S.object({
-            referrals: S.array(S.object({
-                senderUserId: S.union([S.number(), S.string()])
+        ]), tj = o.object({
+            referrals: o.array(o.object({
+                senderUserId: o.union([o.number(), o.string()])
             }))
-        }), aA = S.object({
-            prefix: S.string(),
-            algorithmName: S.string(),
-            entries: S.array(S.object({
-                type: S.union([S.literal(0), S.literal(1), S.literal(2)]),
-                score: S.number(),
-                universeId: S.number(),
-                canonicalTitle: S.nullable(S.string()),
-                thumbnailUrl: S.nullable(S.string()),
-                searchQuery: S.string(),
-                trendingSearchStartDateTime: S.nullable(S.string())
+        }), tF = o.object({
+            prefix: o.string(),
+            algorithmName: o.string(),
+            entries: o.array(o.object({
+                type: o.union([o.literal(0), o.literal(1), o.literal(2)]),
+                score: o.number(),
+                universeId: o.number(),
+                canonicalTitle: o.nullable(o.string()),
+                thumbnailUrl: o.nullable(o.string()),
+                searchQuery: o.string(),
+                trendingSearchStartDateTime: o.nullable(o.string())
             }))
-        }), aE = S.object({
-            Args: S.object({
-                Prefix: S.string(),
-                Limit: S.number(),
-                Algo: S.nullable(S.string())
+        }), tD = o.object({
+            Args: o.object({
+                Prefix: o.string(),
+                Limit: o.number(),
+                Algo: o.nullable(o.string())
             }),
-            Data: S.array(S.object({
-                Query: S.string(),
-                Score: S.number()
+            Data: o.array(o.object({
+                Query: o.string(),
+                Score: o.number()
             }))
-        }), ay = new AbortController, ab = () => (ay.abort(), (ay = new AbortController).signal), aC = e => T.get((0, D.getPageBaseUrls)().apiGateway.withPath(`/games-autocomplete/v1/get-suggestion/${encodeURIComponent(e.toLowerCase())}`), aA, {
+        }), t_ = new AbortController, tU = () => (t_.abort(), (t_ = new AbortController).signal), tG = e => u.get((0, g.getPageBaseUrls)().apiGateway.withPath(`/games-autocomplete/v1/get-suggestion/${encodeURIComponent(e.toLowerCase())}`), tF, {
             credentials: "include",
-            signal: ab()
-        }).getOrThrow(), aw = (e, t, a, n, r) => {
+            signal: tU()
+        }).getOrThrow(), tO = (e, t, a, n, r) => {
             var i;
             let l, s;
-            return T.get((r ? (0, D.getPageBaseUrls)().apiGateway : (0, D.getPageBaseUrls)().apiGatewayCdn).withPath("/autocomplete-avatar/v2/suggest").withSearchParams({
+            return u.get((r ? (0, g.getPageBaseUrls)().apiGateway : (0, g.getPageBaseUrls)().apiGatewayCdn).withPath("/autocomplete-avatar/v2/suggest").withSearchParams({
                 prefix: e.toLowerCase(),
                 limit: String(a),
                 lang: t,
                 q: n
-            }), aE, {
+            }), tD, {
                 credentials: "include",
-                signal: (i = ab(), l = new AbortController, s = setTimeout(() => {
+                signal: (i = tU(), l = new AbortController, s = setTimeout(() => {
                     l.abort(new DOMException("The request timed out.", "TimeoutError"))
                 }, 5e3), i.addEventListener("abort", () => {
                     clearTimeout(s), l.abort(i.reason)
@@ -2515,12 +2016,12 @@
                     once: !0
                 }), l.signal)
             }).getOrThrow()
-        }, ax = e => e instanceof _.AbortError && "Abort" === e.cause.code, aP = e => {
+        }, tM = e => e instanceof d.AbortError && "Abort" === e.cause.code, tV = e => {
             let {
                 universeId: t,
                 onLoad: a
             } = e;
-            return (0, b.jsx)(R.Thumbnail2d, {
+            return (0, n.jsx)(m.Thumbnail2d, {
                 targetId: t,
                 type: "GameIcon",
                 size: "150x150",
@@ -2528,82 +2029,82 @@
                 containerClassName: "thumbnail-icon",
                 onLoad: a
             })
-        }, aS = e => {
+        }, tX = e => {
             let {
                 userId: t,
                 altName: a,
-                containerClass: n
+                containerClass: r
             } = e;
-            return (0, b.jsx)(R.Thumbnail2d, {
+            return (0, n.jsx)(m.Thumbnail2d, {
                 targetId: t,
                 type: "AvatarHeadShot",
                 altName: a,
-                containerClassName: n,
+                containerClassName: r,
                 includeProfileFrame: !0
             })
-        }, aT = () => {
+        }, tK = () => {
             let {
                 data: e = !1
-            } = (0, P.useQuery)(tX);
+            } = (0, s.useQuery)(e9);
             return e
         };
     e.s(["default", 0, function(e) {
         let {
             user: t,
             location: a,
-            isPlusMember: n,
-            ageBadgeControl: r,
-            showUncheckedBadge: i,
-            pageName: l,
-            isReferralRolloutEnabled: s,
-            isTopNavDownloadEnabled: o,
-            isTopSearchResultsEnabled: c,
-            serverHints: d
+            isPlusMember: r,
+            ageBadgeControl: o,
+            showUncheckedBadge: d,
+            pageName: c,
+            isReferralRolloutEnabled: m,
+            isTopNavDownloadEnabled: h,
+            isTopSearchResultsEnabled: f,
+            serverHints: b
         } = e;
-        return (0, b.jsx)(tW, {
+        return (0, n.jsx)(e7, {
             user: t,
             location: a,
-            serverHints: d,
-            ageBadgeControl: r,
-            showUncheckedBadge: i,
-            getIntAuthCompliancePolicy: tQ,
-            getNavigationHeaderBehavior: tY,
-            getFriendRequestCount: tJ,
-            getMessageUnreadCount: t0,
-            logLeftNavExposure: tk,
-            logTopNavDownloadExposure: tj,
-            getTradeInboundCount: t1,
-            getUserCurrency: t8,
-            getCreditBalanceForNavigation: t5,
-            getRobuxBadge: t9,
-            isTopNavDownloadEnabled: () => o,
-            getIsTopSearchResultsEnabled: () => c,
-            logTopSearchResultsExposure: t$,
-            logout: t4,
-            getAccountSwitcherEnabled: aa,
-            getLogoutPromptsServiceEnabled: an,
-            shouldShowLegacyEmailUpsell: al,
-            getNotificationUnreadCount: ao,
-            clearNotificationUnread: ac,
-            subscribeRealTime: ad,
-            AvatarHeadshot: aS,
-            useLiveUserNameForDisplay: ag,
-            useHasVerifiedBadge: ap,
-            useStreamedValue: w.use,
-            useIsPlusBadgeEnabled: aT,
-            isReferralRolloutEnabled: s,
+            serverHints: b,
+            ageBadgeControl: o,
+            showUncheckedBadge: d,
+            getIntAuthCompliancePolicy: te,
+            getNavigationHeaderBehavior: ta,
+            getFriendRequestCount: ti,
+            getMessageUnreadCount: tl,
+            logLeftNavExposure: eq,
+            logTopNavDownloadExposure: e0,
+            getTradeInboundCount: ts,
+            getUserCurrency: to,
+            getCreditBalanceForNavigation: tc,
+            getRobuxBadge: tm,
+            isTopNavDownloadEnabled: () => h,
+            getIsTopSearchResultsEnabled: () => f,
+            logTopSearchResultsExposure: e2,
+            logout: tg,
+            getAccountSwitcherEnabled: tA,
+            getLogoutPromptsServiceEnabled: ty,
+            shouldShowLegacyEmailUpsell: tC,
+            getNotificationUnreadCount: tI,
+            clearNotificationUnread: tS,
+            subscribeRealTime: tE,
+            AvatarHeadshot: tX,
+            useLiveUserNameForDisplay: tB,
+            useHasVerifiedBadge: tN,
+            useStreamedValue: i.use,
+            useIsPlusBadgeEnabled: tK,
+            isReferralRolloutEnabled: m,
             usePlusStatus: e => ((e, t, a, n) => {
                 let r = e && !t,
                     {
                         data: i,
                         isPending: l
-                    } = (0, P.useQuery)({
+                    } = (0, s.useQuery)({
                         queryKey: ["plus-referrals", "viewer-subscription"],
                         enabled: r,
-                        queryFn: () => T.get((0, D.getPageBaseUrls)().apiGateway.withPath("/access-management/v1/upsell-feature-access").withSearchParams({
+                        queryFn: () => u.get((0, g.getPageBaseUrls)().apiGateway.withPath("/access-management/v1/upsell-feature-access").withSearchParams({
                             featureName: "IsRobloxPlusSubscribed",
                             namespace: "subscriptions/PlusSubscription"
-                        }), af, {
+                        }), tk, {
                             credentials: "include"
                         }).map(e => {
                             let {
@@ -2613,35 +2114,35 @@
                         }).getOrThrow(),
                         staleTime: 1 / 0
                     }),
-                    s = t || !0 === i,
-                    o = r && l,
+                    o = t || !0 === i,
+                    d = r && l,
                     {
                         data: c
-                    } = (0, P.useQuery)({
+                    } = (0, s.useQuery)({
                         queryKey: ["plus-referrals", "sender-eligibility"],
-                        enabled: a && s,
+                        enabled: a && o,
                         queryFn: async () => {
                             let e = await n;
-                            return null != e ? aI.get(e) : T.get((0, D.getPageBaseUrls)().apiGateway.withPath("/subscriptions/v2/referral-eligibility"), ah, {
+                            return null != e ? tR.get(e) : u.get((0, g.getPageBaseUrls)().apiGateway.withPath("/subscriptions/v2/referral-eligibility"), tL, {
                                 credentials: "include"
                             }).map(e => {
                                 let {
                                     eligibility: t
                                 } = e;
-                                return aI.get(t)
+                                return tR.get(t)
                             }).getOrThrow()
                         },
                         staleTime: 1 / 0
                     }),
                     {
-                        data: d
-                    } = (0, P.useQuery)({
+                        data: m
+                    } = (0, s.useQuery)({
                         queryKey: ["plus-referrals", "pending-referrer"],
-                        enabled: a && e && !o && !s,
-                        queryFn: () => T.get((0, D.getPageBaseUrls)().apiGateway.withPath("/subscriptions/v2/referrals").withSearchParams({
+                        enabled: a && e && !d && !o,
+                        queryFn: () => u.get((0, g.getPageBaseUrls)().apiGateway.withPath("/subscriptions/v2/referrals").withSearchParams({
                             Status: "1",
                             PageSize: "5"
-                        }), av, {
+                        }), tj, {
                             credentials: "include"
                         }).map(e => {
                             let {
@@ -2652,24 +2153,24 @@
                         staleTime: 1 / 0
                     });
                 return {
-                    isPlusSubscriber: s,
-                    isPlusStatusLoading: o,
+                    isPlusSubscriber: o,
+                    isPlusStatusLoading: d,
                     senderEligibility: c,
-                    pendingReferrerId: d ?? void 0
+                    pendingReferrerId: m ?? void 0
                 }
-            })(null != t, n, e, d.plusReferralEligibilityStream),
-            getGamesAutocompleteSuggestions: aC,
-            getAvatarAutocompleteSuggestions: aw,
-            isSearchRequestCancelled: ax,
-            getInternalPageName: () => l,
-            getLocale: L.getLocale,
-            GameIconThumbnail: aP,
-            notificationStreamTransport: th,
-            notificationStreamHost: tx,
+            })(null != t, r, e, b.plusReferralEligibilityStream),
+            getGamesAutocompleteSuggestions: tG,
+            getAvatarAutocompleteSuggestions: tO,
+            isSearchRequestCancelled: tM,
+            getInternalPageName: () => c,
+            getLocale: p.getLocale,
+            GameIconThumbnail: tV,
+            notificationStreamTransport: eL,
+            notificationStreamHost: eM,
             captureNotificationStreamError: (e, t) => {
-                (0, x.captureException)(e, t)
+                (0, l.captureException)(e, t)
             },
-            searchLanding: tK.searchLandingCapability
+            searchLanding: e4.searchLandingCapability
         })
     }], 776771)
 }, 767970, e => {
@@ -2701,14 +2202,14 @@
             let r = Date.now(),
                 o = s?.data.nextSync ?? {};
             o[e] = r + i + Math.floor(Math.random() * l);
-            let c = Object.entries(o).filter(e => {
+            let u = Object.entries(o).filter(e => {
                 let [, t] = e;
                 return r < t
             });
-            c.length > 100 && (c = c.sort((e, t) => e[1] - t[1]).slice(-100));
+            u.length > 100 && (u = u.sort((e, t) => e[1] - t[1]).slice(-100));
             let d = {
                 gpcVersion: t,
-                nextSync: Object.fromEntries(c)
+                nextSync: Object.fromEntries(u)
             };
             return n.setItem("globalPrivacyControl", {
                 version: 0,
@@ -2788,11 +2289,78 @@
         l = e.i(270784),
         s = e.i(460987),
         o = e.i(200643),
-        c = e.i(175067),
-        d = e.i(519003),
-        u = e.i(981498),
-        m = e.i(57099);
-    let g = e => {
+        u = e.i(175067),
+        d = e.i(245837),
+        c = e.i(621899),
+        m = e.i(333982),
+        g = e.i(655241),
+        p = e.i(928884);
+    e.i(545819), e.i(682259), e.i(645020);
+    let h = new Set,
+        f = {
+            onOutcome: () => void 0,
+            onClick: () => void 0
+        },
+        b = f,
+        A = e => {
+            b = e ?? f
+        },
+        y = e => t => {
+            try {
+                e(b, t)
+            } catch {}
+        };
+    y((e, t) => {
+        e.onOutcome(t)
+    }), y((e, t) => {
+        e.onClick(t)
+    });
+    let v = null,
+        w = (e, t) => {
+            try {
+                let a;
+                if (null == i.window) return;
+                let n = (0, l.getGuestId)(),
+                    r = (0, l.getSessionId)();
+                (v ??= new c.Tracker(new c.Configuration({
+                    baseUrl: `https://ecsv2.${d.default.domain}/www`
+                }))).sendEventViaFetch({
+                    target: "www",
+                    localTime: new Date,
+                    eventType: e,
+                    context: "installStatus",
+                    ...!1 === n ? {} : {
+                        guestId: n
+                    },
+                    ...!1 === r ? {} : {
+                        sessionId: r
+                    },
+                    additionalProperties: (a = (0, l.getBrowserTrackerId)(), !1 === a ? t : {
+                        ...t,
+                        btid: a
+                    })
+                }).catch(() => void 0)
+            } catch {}
+        },
+        C = e => {
+            let {
+                generation: t,
+                joinAttemptId: a
+            } = e;
+            return {
+                ...null == t ? {} : {
+                    generation: t
+                },
+                ...null == a ? {} : {
+                    joinAttemptId: a
+                }
+            }
+        },
+        x = null;
+    var I = e.i(519003),
+        S = e.i(981498),
+        E = e.i(57099);
+    let P = e => {
         let t, a = (t = i.window, t?.Roblox?.Hybrid?.Game),
             n = a?.launchGame;
         return null == n ? null : new Promise(t => {
@@ -2802,56 +2370,112 @@
         })
     };
     e.i(350223);
-    var p = e.i(874296);
-    e.i(723941), p.object({
-        RobloxLocale: p.nullable(p.string()),
-        GameLocale: p.nullable(p.string()),
-        IsDuarAutoOptInEnabled: p.boolean(),
-        IsDuarOptOutDisabled: p.boolean()
+    var T = e.i(874296);
+    e.i(723941), T.object({
+        RobloxLocale: T.nullable(T.string()),
+        GameLocale: T.nullable(T.string()),
+        IsDuarAutoOptInEnabled: T.boolean(),
+        IsDuarOptOutDisabled: T.boolean()
     });
-    let f = (0, n.default)(() => e.A(593401), {
+    let B = (0, n.default)(() => e.A(593401), {
             loadableGenerated: {
                 modules: [518661]
             },
             ssr: !1
         }),
-        h = (0, n.default)(() => e.A(715216), {
+        N = (0, n.default)(() => e.A(715216), {
             loadableGenerated: {
                 modules: [142742]
             },
             ssr: !1
         }),
-        I = (0, n.default)(() => e.A(932954), {
+        k = (0, n.default)(() => e.A(932954), {
             loadableGenerated: {
                 modules: [233080]
             },
             ssr: !1
         }),
-        v = e => (0, d.getPageBaseUrls)().wwwRoblox.withPath(e).toString();
+        L = e => (0, I.getPageBaseUrls)().wwwRoblox.withPath(e).toString();
     e.s(["default", 0, function(e) {
         let {
             settings: n,
             userId: d,
-            osName: p,
-            isInApp: A
-        } = e, [E, y] = (0, a.useState)(null), [b, C] = (0, a.useState)(!1), [w, x] = (0, a.useState)(!1), P = (0, a.useRef)(null), S = (0, a.useRef)(null);
+            osName: c,
+            isInApp: f
+        } = e, [b, y] = (0, a.useState)(null), [v, I] = (0, a.useState)(!1), [T, R] = (0, a.useState)(!1), j = (0, a.useRef)(null), F = (0, a.useRef)(null);
         (0, a.useEffect)(() => {
-            let e = {
-                    placeLauncherUrl: v("/Game/PlaceLauncher.ashx"),
+            var e;
+            let t, a, r, i, o = (x?.(), t = (0, g.createAppShellTracker)(p.observabilityRegistry, (0, m.createFireTelemetryCounter)(p.observabilityRegistry.featureName), "nextjs"), A(a = {
+                    onClick: e => {
+                        let a;
+                        w("installPredictionAtClick", {
+                            ...{
+                                state: (a = e.prediction).state,
+                                ...null == a.updatedAt ? {} : {
+                                    ageSeconds: Math.max(0, Math.floor(Date.now() / 1e3) - a.updatedAt)
+                                }
+                            },
+                            routed: e.routed,
+                            surface: e.surface,
+                            launchType: e.launchType,
+                            ...C(e)
+                        }), "startGame" === e.launchType && t("InstallPrediction", {
+                            state: e.prediction.state
+                        })
+                    },
+                    onOutcome: e => {
+                        w("appLaunchOutcome", {
+                            outcome: e.outcome,
+                            ...null == e.noLabelReason ? {} : {
+                                reason: e.noLabelReason
+                            },
+                            ...null == e.firstStatus ? {} : {
+                                firstStatus: e.firstStatus
+                            },
+                            ...null == e.msToStatus ? {} : {
+                                msToStatus: e.msToStatus
+                            },
+                            ...null == e.predictionAtClick ? {} : {
+                                predictionAtClick: e.predictionAtClick
+                            },
+                            ...C(e)
+                        }), t("InstallObservation", {
+                            outcome: e.outcome,
+                            reason: e.noLabelReason ?? "none"
+                        })
+                    },
+                    onWritten: e => {
+                        t("InstallWrite", {
+                            to: e.to
+                        }), e.from !== e.to && w("installPredictionChanged", {
+                            from: e.from,
+                            to: e.to,
+                            cause: e.cause,
+                            persisted: e.persisted,
+                            ...C(e)
+                        })
+                    }
+                }), e = a.onWritten, h.add(e), r = () => {
+                    h.delete(e)
+                }, x = i = () => {
+                    x === i && (x = null, r(), A(null))
+                }, i),
+                b = {
+                    placeLauncherUrl: L("/Game/PlaceLauncher.ashx"),
                     robloxLocale: n.RobloxLocale ?? "",
                     gameLocale: n.GameLocale ?? "",
                     isDuarAutoOptInEnabled: n.IsDuarAutoOptInEnabled,
                     isDuarOptOutDisabled: n.IsDuarOptOutDisabled
                 },
-                t = (0, s.createGameLauncher)({
-                    getConfig: () => e,
+                v = (0, s.createGameLauncher)({
+                    getConfig: () => b,
                     getBrowserTrackerId: l.getBrowserTrackerId,
                     isAuthenticated: () => null != d,
                     getUserId: () => d,
                     onEvent: (e, t) => {
-                        "startClientAttempted" === e && (0, u.trackAppShellCounter)("GameLaunch", {
+                        "startClientAttempted" === e && (0, S.trackAppShellCounter)("GameLaunch", {
                             outcome: "attempted"
-                        }), (0, m.logGameLaunchEvent)(p, e, t)
+                        }), (0, E.logGameLaunchEvent)(c, e, t)
                     },
                     onLaunchStarted: (e, t) => {
                         y({
@@ -2860,56 +2484,56 @@
                         })
                     },
                     onLaunchSucceeded: () => {
-                        (0, u.trackAppShellCounter)("GameLaunch", {
+                        (0, S.trackAppShellCounter)("GameLaunch", {
                             outcome: "succeeded"
                         })
                     },
                     onLaunchFailed: e => {
-                        (0, u.trackAppShellCounter)("GameLaunch", {
+                        (0, S.trackAppShellCounter)("GameLaunch", {
                             outcome: "failed"
-                        }), console.error(e), C(!0)
+                        }), console.error(e), I(!0)
                     },
                     onGuestLaunch: () => {
-                        x(!0)
+                        R(!0)
                     },
-                    ...A ? {
-                        launchInApp: g
+                    ...f ? {
+                        launchInApp: P
                     } : {}
                 });
-            return P.current = t, (0, c.setGameLauncher)(t), () => {
-                P.current = null, (0, c.setGameLauncher)(null)
+            return j.current = v, (0, u.setGameLauncher)(v), () => {
+                j.current = null, (0, u.setGameLauncher)(null), o()
             }
-        }, [n, d, p, A]);
-        let T = async e => {
-            null != e.placeId && i.window?.localStorage.removeItem("ref_info"), P.current?.beginInstall(e);
-            let t = S.current;
+        }, [n, d, c, f]);
+        let D = async e => {
+            null != e.placeId && i.window?.localStorage.removeItem("ref_info"), j.current?.beginInstall(e);
+            let t = F.current;
             if (null == t || null == i.window) return;
             if ("launchMode" in e && (0, o.isStudioLaunchMode)(e.launchMode)) {
-                t.src = v("/download/studio"), y(null);
+                t.src = L("/download/studio"), y(null);
                 return
             }
             t.referrerPolicy = "no-referrer";
             let a = i.window.location.href;
-            t.src = `${v("/download/client")}${await (0,r.getInstallerDeeplinkQueryParams)(a)}`
+            t.src = `${L("/download/client")}${await (0,r.getInstallerDeeplinkQueryParams)(a)}`
         };
         return (0, t.jsxs)(t.Fragment, {
             children: [(0, t.jsx)("iframe", {
-                ref: S,
+                ref: F,
                 hidden: !0,
                 title: "Roblox installer"
-            }), null == E ? null : (0, t.jsx)(f, {
-                download: () => T(E.params),
-                launchGame: E.launch,
+            }), null == b ? null : (0, t.jsx)(B, {
+                download: () => D(b.params),
+                launchGame: b.launch,
                 unmount: () => {
                     y(null)
                 }
-            }), b ? (0, t.jsx)(h, {
+            }), v ? (0, t.jsx)(N, {
                 unmount: () => {
-                    C(!1)
+                    I(!1)
                 }
-            }) : null, w ? (0, t.jsx)(I, {
+            }) : null, T ? (0, t.jsx)(k, {
                 unmount: () => {
-                    x(!1)
+                    R(!1)
                 }
             }) : null]
         })
@@ -3040,17 +2664,17 @@
         l = e.i(126392),
         s = e.i(683740),
         o = e.i(860430),
-        c = e.i(84523),
+        u = e.i(84523),
         d = e.i(288014);
-    let u = (0, o.fileDesc)("ChtldmVudC91c2VyX2V2ZW50X2Jhc2UucHJvdG8SBWV2ZW50It4HCg1Vc2VyRXZlbnRCYXNlEiUKB3VzZXJfaWQYASABKANCD5K+kgED4D4Bmr6SAQIIAUgAiAEBEiYKCHVzZXJfa2V5GAIgASgJQg+SvpIBA6g/AZq+kgECGAFIAYgBARIgCgljbGllbnRfaXAYAyABKAlCCJK+kgED6D4BSAKIAQESIQoKdXNlcl9hZ2VudBgEIAEoCUIIkr6SAQOgPwFIA4gBARInChBwbGF0Zm9ybV90eXBlX2lkGAUgASgDQgiSvpIBA+A/AUgEiAEBEikKEmJyb3dzZXJfdHJhY2tlcl9pZBgGIAEoA0IIkr6SAQPQPgFIBYgBARIoChFpc190cnVzdGVkX3NvdXJjZRgHIAEoCEIIkr6SAQOwPwFIBogBARIiCgt1c2VyX29yaWdpbhgIIAEoCUIIkr6SAQPYPwFIB4gBARIdCgZ0YXJnZXQYCSABKAlCCJK+kgEDiH0BSAiIAQESIQoKZXZlbnRfdHlwZRgKIAEoCUIIkr6SAQOQfQFICYgBARIfCghhcHBfbmFtZRgLIAEoCUIIkr6SAQO4PwFICogBARIxChtpbmdlc3Rpb25fdGltZV9taWxsaXNlY29uZHMYDCABKANCB4q+kgECCAFIC4gBARJEChFldmVudF9zdHJlYW1fdGFncxgNIAMoCzIpLmV2ZW50LlVzZXJFdmVudEJhc2UuRXZlbnRTdHJlYW1UYWdzRW50cnkSJgoPYXV0aF9zZXNzaW9uX2lkGA4gASgJQgiSvpIBA8A/AUgMiAEBEicKEGh0dHBfZmluZ2VycHJpbnQYDyABKAlCCJK+kgEDyD8BSA2IAQESJgoPdGxzX2ZpbmdlcnByaW50GBAgASgJQgiSvpIBA9A/AUgOiAEBGjYKFEV2ZW50U3RyZWFtVGFnc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCCgoIX3VzZXJfaWRCCwoJX3VzZXJfa2V5QgwKCl9jbGllbnRfaXBCDQoLX3VzZXJfYWdlbnRCEwoRX3BsYXRmb3JtX3R5cGVfaWRCFQoTX2Jyb3dzZXJfdHJhY2tlcl9pZEIUChJfaXNfdHJ1c3RlZF9zb3VyY2VCDgoMX3VzZXJfb3JpZ2luQgkKB190YXJnZXRCDQoLX2V2ZW50X3R5cGVCCwoJX2FwcF9uYW1lQh4KHF9pbmdlc3Rpb25fdGltZV9taWxsaXNlY29uZHNCEgoQX2F1dGhfc2Vzc2lvbl9pZEITChFfaHR0cF9maW5nZXJwcmludEISChBfdGxzX2ZpbmdlcnByaW50QjBaLmdpdGh1Yi5yYnguY29tL3JvYmxveC9zY2hlbWEtcHJvdG9nZW4vZ28vZXZlbnRiBnByb3RvMw", [d.file_event_event_field_options]);
+    let c = (0, o.fileDesc)("ChtldmVudC91c2VyX2V2ZW50X2Jhc2UucHJvdG8SBWV2ZW50It4HCg1Vc2VyRXZlbnRCYXNlEiUKB3VzZXJfaWQYASABKANCD5K+kgED4D4Bmr6SAQIIAUgAiAEBEiYKCHVzZXJfa2V5GAIgASgJQg+SvpIBA6g/AZq+kgECGAFIAYgBARIgCgljbGllbnRfaXAYAyABKAlCCJK+kgED6D4BSAKIAQESIQoKdXNlcl9hZ2VudBgEIAEoCUIIkr6SAQOgPwFIA4gBARInChBwbGF0Zm9ybV90eXBlX2lkGAUgASgDQgiSvpIBA+A/AUgEiAEBEikKEmJyb3dzZXJfdHJhY2tlcl9pZBgGIAEoA0IIkr6SAQPQPgFIBYgBARIoChFpc190cnVzdGVkX3NvdXJjZRgHIAEoCEIIkr6SAQOwPwFIBogBARIiCgt1c2VyX29yaWdpbhgIIAEoCUIIkr6SAQPYPwFIB4gBARIdCgZ0YXJnZXQYCSABKAlCCJK+kgEDiH0BSAiIAQESIQoKZXZlbnRfdHlwZRgKIAEoCUIIkr6SAQOQfQFICYgBARIfCghhcHBfbmFtZRgLIAEoCUIIkr6SAQO4PwFICogBARIxChtpbmdlc3Rpb25fdGltZV9taWxsaXNlY29uZHMYDCABKANCB4q+kgECCAFIC4gBARJEChFldmVudF9zdHJlYW1fdGFncxgNIAMoCzIpLmV2ZW50LlVzZXJFdmVudEJhc2UuRXZlbnRTdHJlYW1UYWdzRW50cnkSJgoPYXV0aF9zZXNzaW9uX2lkGA4gASgJQgiSvpIBA8A/AUgMiAEBEicKEGh0dHBfZmluZ2VycHJpbnQYDyABKAlCCJK+kgEDyD8BSA2IAQESJgoPdGxzX2ZpbmdlcnByaW50GBAgASgJQgiSvpIBA9A/AUgOiAEBGjYKFEV2ZW50U3RyZWFtVGFnc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCCgoIX3VzZXJfaWRCCwoJX3VzZXJfa2V5QgwKCl9jbGllbnRfaXBCDQoLX3VzZXJfYWdlbnRCEwoRX3BsYXRmb3JtX3R5cGVfaWRCFQoTX2Jyb3dzZXJfdHJhY2tlcl9pZEIUChJfaXNfdHJ1c3RlZF9zb3VyY2VCDgoMX3VzZXJfb3JpZ2luQgkKB190YXJnZXRCDQoLX2V2ZW50X3R5cGVCCwoJX2FwcF9uYW1lQh4KHF9pbmdlc3Rpb25fdGltZV9taWxsaXNlY29uZHNCEgoQX2F1dGhfc2Vzc2lvbl9pZEITChFfaHR0cF9maW5nZXJwcmludEISChBfdGxzX2ZpbmdlcnByaW50QjBaLmdpdGh1Yi5yYnguY29tL3JvYmxveC9zY2hlbWEtcHJvdG9nZW4vZ28vZXZlbnRiBnByb3RvMw", [d.file_event_event_field_options]);
     var m = e.i(861856);
-    let g = (0, o.fileDesc)("CiBldmVudHN0cmVhbS93ZWIvd2ViX3ZpdGFscy5wcm90bxIXZXZlbnRzdHJlYW0uZXZlbnRpbmdlc3QitQUKCVdlYlZpdGFscxInCg9sb2NhbF90aW1lc3RhbXAYASABKAlCCaK+kgEECgJsdEgAiAEBEi0KD3VzZXJfZXZlbnRfYmFzZRgCIAEoCzIULmV2ZW50LlVzZXJFdmVudEJhc2USHgoEcGFnZRgDIAEoCUILor6SAQYKBHBhZ2VIAYgBARIcCgN1cmwYBCABKAlCCqK+kgEFCgN1cmxIAogBARIfCgZsY3BfbXMYBSABKAFCCqK+kgEFCgNsY3BIA4gBARIfCgZmY3BfbXMYBiABKAFCCqK+kgEFCgNmY3BIBIgBARIhCgd0dGZiX21zGAcgASgBQguivpIBBgoEdHRmYkgFiAEBEhwKA2NscxgIIAEoAUIKor6SAQUKA2Nsc0gGiAEBEh8KBmlucF9tcxgJIAEoAUIKor6SAQUKA2lucEgHiAEBEjMKD3JlbmRlcl9wbGF0Zm9ybRgKIAEoCUIVor6SARAKDnJlbmRlclBsYXRmb3JtSAiIAQE6ygHK/JIBIwoMaW5nZXN0X3Byb3RvEgp3ZWJfdml0YWxzIgdkcyxob3Vy2vySAQYIiCcQgATi/JIBUCIDd3d3OjMKBFVzZXISDUNvbnN1bWVyIEFwcHMaGVBsYXRmb3JtcyAtIFdlYiAmIEJhY2tlbmQguRNCCyNjcC1iYWNrZW5kSgdQSDNQS01Y6vySATYKIGV2ZW50c3RyZWFtL3dlYi93ZWJfdml0YWxzLnByb3RvEhAKA3d3dxIJd2ViVml0YWxzGAf6/JIBAggBQhIKEF9sb2NhbF90aW1lc3RhbXBCBwoFX3BhZ2VCBgoEX3VybEIJCgdfbGNwX21zQgkKB19mY3BfbXNCCgoIX3R0ZmJfbXNCBgoEX2Nsc0IJCgdfaW5wX21zQhIKEF9yZW5kZXJfcGxhdGZvcm1COlo4Z2l0aHViLnJieC5jb20vcm9ibG94L3NjaGVtYS1wcm90b2dlbi9nby9ldmVudHN0cmVhbS93ZWJiBnByb3RvMw", [d.file_event_event_field_options, u, m.file_eventstream_core_hive_table_message_options]),
-        p = (0, c.messageDesc)(g, 0);
-    var f = e.i(704908),
-        h = e.i(559659),
-        I = e.i(358239);
-    let v = (0, h.createFireTelemetryHistogram)("WWW_PageTelemetry", {}),
-        A = {
+    let g = (0, o.fileDesc)("CiBldmVudHN0cmVhbS93ZWIvd2ViX3ZpdGFscy5wcm90bxIXZXZlbnRzdHJlYW0uZXZlbnRpbmdlc3QitQUKCVdlYlZpdGFscxInCg9sb2NhbF90aW1lc3RhbXAYASABKAlCCaK+kgEECgJsdEgAiAEBEi0KD3VzZXJfZXZlbnRfYmFzZRgCIAEoCzIULmV2ZW50LlVzZXJFdmVudEJhc2USHgoEcGFnZRgDIAEoCUILor6SAQYKBHBhZ2VIAYgBARIcCgN1cmwYBCABKAlCCqK+kgEFCgN1cmxIAogBARIfCgZsY3BfbXMYBSABKAFCCqK+kgEFCgNsY3BIA4gBARIfCgZmY3BfbXMYBiABKAFCCqK+kgEFCgNmY3BIBIgBARIhCgd0dGZiX21zGAcgASgBQguivpIBBgoEdHRmYkgFiAEBEhwKA2NscxgIIAEoAUIKor6SAQUKA2Nsc0gGiAEBEh8KBmlucF9tcxgJIAEoAUIKor6SAQUKA2lucEgHiAEBEjMKD3JlbmRlcl9wbGF0Zm9ybRgKIAEoCUIVor6SARAKDnJlbmRlclBsYXRmb3JtSAiIAQE6ygHK/JIBIwoMaW5nZXN0X3Byb3RvEgp3ZWJfdml0YWxzIgdkcyxob3Vy2vySAQYIiCcQgATi/JIBUCIDd3d3OjMKBFVzZXISDUNvbnN1bWVyIEFwcHMaGVBsYXRmb3JtcyAtIFdlYiAmIEJhY2tlbmQguRNCCyNjcC1iYWNrZW5kSgdQSDNQS01Y6vySATYKIGV2ZW50c3RyZWFtL3dlYi93ZWJfdml0YWxzLnByb3RvEhAKA3d3dxIJd2ViVml0YWxzGAf6/JIBAggBQhIKEF9sb2NhbF90aW1lc3RhbXBCBwoFX3BhZ2VCBgoEX3VybEIJCgdfbGNwX21zQgkKB19mY3BfbXNCCgoIX3R0ZmJfbXNCBgoEX2Nsc0IJCgdfaW5wX21zQhIKEF9yZW5kZXJfcGxhdGZvcm1COlo4Z2l0aHViLnJieC5jb20vcm9ibG94L3NjaGVtYS1wcm90b2dlbi9nby9ldmVudHN0cmVhbS93ZWJiBnByb3RvMw", [d.file_event_event_field_options, c, m.file_eventstream_core_hive_table_message_options]),
+        p = (0, u.messageDesc)(g, 0);
+    var h = e.i(704908),
+        f = e.i(559659),
+        b = e.i(358239);
+    let A = (0, f.createFireTelemetryHistogram)("WWW_PageTelemetry", {}),
+        y = {
             ServerList: .001,
             Home: .003,
             Profile: .003,
@@ -3118,8 +2742,8 @@
             SduiLandingPage_survival: 1,
             SduiLandingPage_the_hunt_roblox_20: 1
         },
-        E = /[^A-Za-z0-9_]/g,
-        y = {
+        v = /[^A-Za-z0-9_]/g,
+        w = {
             ttfb: "TTFB",
             fcp: "FCP",
             lcp: "LCP",
@@ -3128,17 +2752,17 @@
             interactive: "Interactive",
             paintToInteractive: "PaintToInteractive"
         };
-    var b = e.i(245837);
-    let C = () => ({
+    var C = e.i(245837);
+    let x = () => ({
             started: !1,
             pageName: void 0,
             measurements: {},
             hydratedAt: void 0,
             sent: !1
         }),
-        w = C(),
-        x = e => t => {
-            w.measurements[e] = {
+        I = x(),
+        S = e => t => {
+            I.measurements[e] = {
                 value: t.value
             }
         };
@@ -3147,16 +2771,16 @@
             pageName: o
         } = e;
         return (0, n.useEffect)(() => {
-            w.started || (w.started = !0, w.pageName = o, w.hydratedAt = i.document?.visibilityState !== "hidden" || "prerendering" in i.document && !0 === i.document.prerendering ? performance.now() : void 0, (0, r.onLCP)(x("lcp")), (0, r.onFCP)(x("fcp")), (0, r.onTTFB)(x("ttfb")), (0, r.onCLS)(x("cls")), (0, r.onINP)(x("inp")))
+            I.started || (I.started = !0, I.pageName = o, I.hydratedAt = i.document?.visibilityState !== "hidden" || "prerendering" in i.document && !0 === i.document.prerendering ? performance.now() : void 0, (0, r.onLCP)(S("lcp")), (0, r.onFCP)(S("fcp")), (0, r.onTTFB)(S("ttfb")), (0, r.onCLS)(S("cls")), (0, r.onINP)(S("inp")))
         }, []), (0, n.useEffect)(() => {
             let e = () => {
                 "hidden" === document.visibilityState && (() => {
-                    if (w.sent) return;
-                    w.sent = !0;
+                    if (I.sent) return;
+                    I.sent = !0;
                     let {
                         measurements: e,
                         hydratedAt: n
-                    } = w, r = function(e) {
+                    } = I, r = function(e) {
                         if (null != e.ttfb || 0 === Object.keys(e).length || "u" < typeof performance) return;
                         let [t] = performance.getEntriesByType("navigation");
                         if (t && t.responseStart > 0) {
@@ -3180,13 +2804,13 @@
                         })
                     }! function(e, n, r, i, l, o) {
                         if (!n) return;
-                        let c = n.lcp?.value,
+                        let u = n.lcp?.value,
                             d = n.fcp?.value,
-                            u = n.ttfb?.value,
+                            c = n.ttfb?.value,
                             m = n.cls?.value,
                             g = n.inp?.value;
-                        if ([c, d, u, m, g].some(e => "number" == typeof e)) try {
-                            ((null == t || a !== e) && (t = new f.EventStreamClient({
+                        if ([u, d, c, m, g].some(e => "number" == typeof e)) try {
+                            ((null == t || a !== e) && (t = new h.EventStreamClient({
                                 baseUrl: e
                             }), a = e), t).sendEvent(p, {
                                     localTimestamp: new Date().toISOString(),
@@ -3197,39 +2821,39 @@
                                     },
                                     page: i,
                                     url: window.location.href,
-                                    lcpMs: c,
+                                    lcpMs: u,
                                     fcpMs: d,
-                                    ttfbMs: u,
+                                    ttfbMs: c,
                                     cls: m,
                                     inpMs: g,
                                     renderPlatform: o
                                 }).catch(() => {}),
                                 function(e, t, a) {
                                     if (!e) return;
-                                    let n = (void 0 === t || "" === t ? "Unknown" : t).replace(E, "_");
-                                    if (Math.random() >= (A[n] ?? .05)) return;
+                                    let n = (void 0 === t || "" === t ? "Unknown" : t).replace(v, "_");
+                                    if (Math.random() >= (y[n] ?? .05)) return;
                                     let {
                                         appType: r,
                                         browser: i,
                                         deviceType: l,
                                         operatingSystem: s
-                                    } = (0, I.getDeviceClient)(), o = {
+                                    } = (0, b.getDeviceClient)(), o = {
                                         appType: r,
                                         browser: i,
                                         host: a,
                                         deviceType: l,
                                         os: s
-                                    }, c = !1;
-                                    for (let [t, a] of Object.entries(y)) {
+                                    }, u = !1;
+                                    for (let [t, a] of Object.entries(w)) {
                                         let r = e[t]?.value;
-                                        "number" == typeof r && (v(`PagePerf_${a}_${n}`, o, r), c = !0)
+                                        "number" == typeof r && (A(`PagePerf_${a}_${n}`, o, r), u = !0)
                                     }
-                                    c && (0, h.flushTelemetryHistograms)()
+                                    u && (0, f.flushTelemetryHistograms)()
                                 }(n, l, o)
                         } catch (e) {
                             console.error("[PERF] Failed to send web vitals:", e)
                         }
-                    }(b.default.apiGatewayUrl, e, (0, l.getCurrentUser)()?.id, o, w.pageName, "nextjs")
+                    }(C.default.apiGatewayUrl, e, (0, l.getCurrentUser)()?.id, o, I.pageName, "nextjs")
                 })()
             };
             return document.addEventListener("visibilitychange", e), () => {
@@ -3237,28 +2861,28 @@
             }
         }, [o]), null
     }, "resetDocumentLoadForTests", 0, () => {
-        w = C()
+        I = x()
     }], 8888)
 }, 967069, e => {
     "use strict";
     var t = e.i(809804),
         a = e.i(526005),
         n = e.i(708923),
-        r = e.i(69134),
-        i = e.i(386650),
+        r = e.i(965707),
+        i = e.i(906041),
         l = e.i(587541),
         s = e.i(690255),
         o = e.i(801827),
-        c = e.i(360702),
+        u = e.i(360702),
         d = e.i(883355),
-        u = e.i(646424),
+        c = e.i(646424),
         m = e.i(519003);
     e.i(350223);
     var g = e.i(874296);
     let p = g.object({
             cooldownPeriodInMs: g.number()
         }),
-        f = g.object({
+        h = g.object({
             id: g.string(),
             agreementType: g.string(),
             clientType: g.literal(["Web"]),
@@ -3267,23 +2891,23 @@
             agreementBodyText: g.nullish(g.string()),
             action: g.optional(g.string())
         }),
-        h = g.array(f),
-        I = c.AsyncResult.fn(async e => {
+        f = g.array(h),
+        b = u.AsyncResult.fn(async e => {
             let t = d.getItem("userAgreements");
             if (t?.version === 0) {
                 let a = t.data[e];
                 if (null != a) {
                     let {
                         cooldownPeriodInMs: e
-                    } = await u.get((0, m.getPageBaseUrls)().apiGateway.withPath("/guac-v2/v1/bundles/user-agreements-policy"), p, {
+                    } = await c.get((0, m.getPageBaseUrls)().apiGateway.withPath("/guac-v2/v1/bundles/user-agreements-policy"), p, {
                         credentials: "include"
                     }).getOrDefault({
                         cooldownPeriodInMs: 864e5
                     });
-                    if (Date.now() < a + e) return (0, c.ok)([])
+                    if (Date.now() < a + e) return (0, u.ok)([])
                 }
             }
-            return u.get((0, m.getPageBaseUrls)().apiGateway.withPath("/user-agreements/v1/agreements-resolution/web"), h, {
+            return c.get((0, m.getPageBaseUrls)().apiGateway.withPath("/user-agreements/v1/agreements-resolution/web"), f, {
                 credentials: "include"
             }).inspect(a => {
                 if (0 === a.length && (null == t || 0 === t.version)) {
@@ -3297,7 +2921,7 @@
                 }
             })
         }),
-        v = {
+        A = {
             TermsOfService: "Modal.Agreement.TermsOfService",
             PrivacyPolicy: "Modal.Agreement.PrivacyPolicy",
             RiderTerms: "Modal.Agreement.RiderTerms",
@@ -3305,12 +2929,12 @@
         };
     e.s(["default", 0, function(e) {
         let {
-            userId: c
+            userId: u
         } = e, d = (0, o.useTranslations)("CommonUI.UserAgreements"), {
             data: g
         } = (0, n.useQuery)({
-            queryKey: ["outstanding-user-agreements", c],
-            queryFn: () => I(c).getOrThrow(),
+            queryKey: ["outstanding-user-agreements", u],
+            queryFn: () => b(u).getOrThrow(),
             staleTime: 1 / 0
         }), p = (0, a.useMutation)({
             mutationFn: e => {
@@ -3324,11 +2948,11 @@
                     }).map(e => ({
                         agreementId: e
                     }))
-                }, u.postUntyped((0, m.getPageBaseUrls)().apiGateway.withPath("/user-agreements/v1/acceptances"), t, {
+                }, c.postUntyped((0, m.getPageBaseUrls)().apiGateway.withPath("/user-agreements/v1/acceptances"), t, {
                     credentials: "include"
                 })).getOrThrow()
             }
-        }), f = g?.find(e => null != e.agreementBodyText)?.agreementBodyText;
+        }), h = g?.find(e => null != e.agreementBodyText)?.agreementBodyText;
         return null == g || 0 === g.length || p.isSuccess ? null : (0, t.jsx)(i.Dialog, {
             open: !0,
             size: "Medium",
@@ -3342,7 +2966,7 @@
                         children: d("Modal.Title")
                     }), (0, t.jsx)("p", {
                         className: "text-body-large content-default",
-                        children: f ?? d("Modal.Body")
+                        children: h ?? d("Modal.Body")
                     }), (0, t.jsx)("ul", {
                         className: "flex flex-col gap-medium",
                         children: g.map(e => {
@@ -3357,7 +2981,7 @@
                                     target: "_blank",
                                     rel: "noreferrer",
                                     className: "text-body-large content-link",
-                                    children: Object.hasOwn(v, n) ? d(v[n]) : r
+                                    children: Object.hasOwn(A, n) ? d(A[n]) : r
                                 })
                             }, a)).getOrNull()
                         })
@@ -3417,5 +3041,5 @@
     }], 180158)
 }]);
 
-//# debugId=f1ea0e62-9d0e-b702-614d-4dc92ee4a8b0
-//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0wy51pm-9g4c5.js.map
+//# debugId=7376e6df-714a-112d-8942-78c2f4743864
+//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0zg2ohtqekr-x.js.map

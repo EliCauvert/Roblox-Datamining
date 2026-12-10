@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "8c7b96f0-1824-b345-696a-cdf8c536d2ee")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "a4d5f2c8-f3d6-ba2b-da8c-f2b3f2dd856e")
     } catch (e) {}
 }();
 (() => {
@@ -1759,6 +1759,30 @@
                 [g.G.Video]: i.f.Video
             },
             z = {
+                [g.G.Animation]: "Label.Animations",
+                [g.G.Audio]: "Label.Audios",
+                [g.G.Decal]: "Label.Decals",
+                [g.G.Image]: "Label.Images",
+                [g.G.Mesh]: "Label.Meshes",
+                [g.G.MeshPart]: "Label.MeshParts",
+                [g.G.Model]: "Label.ModelsAndPackages",
+                [g.G.Plugin]: "Label.Plugins",
+                [g.G.TextDocument]: "Label.Text",
+                [g.G.Video]: "Label.Videos"
+            },
+            A = {
+                [g.G.Animation]: "Label.Animation",
+                [g.G.Audio]: "Label.Audio",
+                [g.G.Decal]: "Label.Decal",
+                [g.G.Image]: "Label.Image",
+                [g.G.Mesh]: "Label.Mesh",
+                [g.G.MeshPart]: "Label.MeshPart",
+                [g.G.Model]: "Label.Model",
+                [g.G.Plugin]: "Label.Plugin",
+                [g.G.TextDocument]: "Label.Text",
+                [g.G.Video]: "Label.Video"
+            },
+            B = {
                 [g.G.Animation]: f.s.Animation,
                 [g.G.Audio]: f.s.Audio,
                 [g.G.Decal]: f.s.Decal,
@@ -1770,7 +1794,7 @@
                 [g.G.TextDocument]: f.s.TextDocument,
                 [g.G.Video]: f.s.Video
             },
-            A = {
+            C = {
                 3: g.G.Audio,
                 10: g.G.Model,
                 13: g.G.Decal,
@@ -1790,19 +1814,19 @@
                 TEXTDOCUMENT: g.G.TextDocument,
                 VIDEO: g.G.Video
             },
-            B = {
+            D = {
                 createdDetails: h.f.Created,
                 purchasedDetails: h.f.Purchased,
                 sharedDetails: h.f.Shared
             },
-            C = a => !0 === a ? r : q,
-            D = a => null != a && t.has(a),
-            E = a => {
+            E = a => !0 === a ? r : q,
+            F = a => null != a && t.has(a),
+            G = a => {
                 if (null == a) return;
                 let b = a instanceof Date ? a : new Date(a);
                 return Number.isNaN(b.getTime()) ? void 0 : b
             };
-        a.s(["$", 0, a => "All" === a, "A", 0, a => null != a && w.has(a), "D", 0, a => a !== g.G.TextDocument, "G", 0, k, "L", 0, a => {
+        a.s(["$", 0, a => "All" === a, "A", 0, a => null != a && w.has(a), "B", 0, A, "C", 0, z, "D", 0, a => a !== g.G.TextDocument, "G", 0, k, "L", 0, a => {
             let {
                 defaultSource: b,
                 query: c,
@@ -1812,7 +1836,7 @@
             return c.trim().length > 0 || d || e !== b
         }, "N", 0, (a, b, c) => ({
             ...0 === b.length ? {} : {
-                assetTypes: b.map(a => z[a])
+                assetTypes: b.map(a => B[a])
             },
             ...a.type === g.c.Group ? {
                 groupIds: [a.id]
@@ -1822,7 +1846,7 @@
             ..."All" === c ? {} : {
                 sources: [c]
             }
-        }), "O", 0, C, "P", 0, D, "Q", 0, a => a.sources.includes(h.f.Created), "X", 0, (a, b) => a.filter(a => b ? "Archived" === a.state : "Archived" !== a.state), "Z", 0, "created_desc", "_", 0, a => a !== g.G.TextDocument, "a", 0, a => a ? "All" : h.f.Created, "b", 0, (a, b, c) => {
+        }), "O", 0, E, "P", 0, F, "Q", 0, a => a.sources.includes(h.f.Created), "X", 0, (a, b) => a.filter(a => b ? "Archived" === a.state : "Archived" !== a.state), "Z", 0, "created_desc", "_", 0, a => a !== g.G.TextDocument, "a", 0, a => a ? "All" : h.f.Created, "b", 0, (a, b, c) => {
             let d = new Set(a.map(a => a.assetId));
             return [...a, ...[...b.values()].filter(a => null != a.assetType && (0 === c.length || c.includes(a.assetType)) && !d.has(a.assetId))]
         }, "c", 0, (a, b) => a === i.f.TextDocument ? !0 === b : x.has(a), "d", 0, j, "e", 0, a => null != a && s.has(a), "g", 0, m, "h", 0, (a, b) => null != a && !!u.has(a) && (!v.has(a) || !0 === b), "i", 0, a => {
@@ -1839,9 +1863,9 @@
                 id: null != (d = a.path) ? d : q.toString(),
                 assetId: q,
                 assetType: (a => {
-                    if (null != a) return A[a.toString().toUpperCase()]
+                    if (null != a) return C[a.toString().toUpperCase()]
                 })(p.assetType),
-                created: E(p.createTime),
+                created: G(p.createTime),
                 creatorName: null == s || 0 === s.length ? void 0 : s,
                 isPackage: (null == (l = a.assetItem) ? void 0 : l.isPackage) === !0,
                 moderationState: u === f.N.Approved || u === f.N.Rejected || u === f.N.Reviewing ? u : void 0,
@@ -1850,22 +1874,22 @@
                     Object.entries(a).forEach(a => {
                         let [b, c] = a;
                         if (null == c) return;
-                        let d = B[b];
+                        let d = D[b];
                         null != d && o.add(d)
                     })
                 }), [...o]),
                 state: p.state === f.A.Active || p.state === f.A.Archived ? p.state : void 0,
-                updated: E(p.updateTime),
+                updated: G(p.updateTime),
                 version: Number.isNaN(t) || t <= 0 ? void 0 : t,
                 versionStatus: p.versionStatus === f.e.Draft || p.versionStatus === f.e.Published ? p.versionStatus : void 0
             }
-        }, "j", 0, (a, b) => a === p[b].ascending ? "ascending" : a === p[b].descending ? "descending" : "none", "k", 0, a => "grid" === a || "list" === a, "n", 0, a => n.some(b => b === a), "o", 0, (a, b) => b || D(1 === a.length ? a[0] : void 0), "p", 0, l, "v", 0, (a, b) => b.trim().length > 0 ? void 0 : o[a], "w", 0, (a, b) => null != b ? {
+        }, "j", 0, (a, b) => a === p[b].ascending ? "ascending" : a === p[b].descending ? "descending" : "none", "k", 0, a => "grid" === a || "list" === a, "n", 0, a => n.some(b => b === a), "o", 0, (a, b) => b || F(1 === a.length ? a[0] : void 0), "p", 0, l, "v", 0, (a, b) => b.trim().length > 0 ? void 0 : o[a], "w", 0, (a, b) => null != b ? {
             type: g.c.Group,
             id: b
         } : null != a ? {
             type: g.c.User,
             id: a
-        } : void 0, "x", 0, (a, b) => [a, ...C(b).filter(b => b !== a)], "y", 0, a => y[a], "z", 0, (a, b) => a === p[b].descending ? p[b].ascending : p[b].descending])
+        } : void 0, "x", 0, (a, b) => [a, ...E(b).filter(b => b !== a)], "y", 0, a => y[a], "z", 0, (a, b) => a === p[b].descending ? p[b].ascending : p[b].descending])
     }, 725509, a => {
         var b = a.i(643766),
             c = a.i(79187),
@@ -2757,5 +2781,5 @@
     }]);
 })()
 
-//# debugId=8c7b96f0-1824-b345-696a-cdf8c536d2ee
-//# sourceMappingURL=0pic-de80gueq.js.map
+//# debugId=a4d5f2c8-f3d6-ba2b-da8c-f2b3f2dd856e
+//# sourceMappingURL=0uj0npp_-95b0.js.map

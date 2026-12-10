@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "4b2ce44d-00b2-2bc0-68e5-b0921bbcdbf9")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "a0aab957-2dc7-aa22-aa0c-0062912d58db")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, (() => {
@@ -456,7 +456,7 @@
             }
         };
         a.s(["f", 0, au], 938429);
-        let av = "".concat("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/assets", "/spot_illustrations"),
+        let av = "".concat("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/assets", "/spot_illustrations"),
             aw = {
                 small: {
                     analytics: "".concat(av, "/small/analytics.svg"),
@@ -836,146 +836,146 @@
         a.s(["getAccountVerificationUrl", 0, () => (0, b.h)("accountVerificationUrl", "production", "global"), "getAssetDistributionUrl", 0, () => (0, b.h)("robloxCommunityStandardsUrl", "production", "global"), "getAudioDistributionOnboardingLegalAgreementUrl", 0, () => (0, b.h)("audioUploadLicenseAgreementUrl", "production", "global"), "getAudioThumbnailModerationUrl", 0, () => (0, b.h)("audioThumbnailModerationUrl", "production", "global"), "getDataCollectionUrl", 0, () => (0, b.h)("dataCollectionOptInUrl", "production", "global"), "getGameDetailsPageDocsUrl", 0, () => (0, b.h)("gameDetailsPageDocsUrl", "production", "global"), "getSellerOnboardingLegalAgreementUrl", 0, () => (0, b.h)("creatorStoreTermsOfUseUrl", "production", "global"), "getSongEligibilityDocsUrl", 0, () => (0, b.h)("songEligibilityDocsUrl", "production", "global")])
     }]
 })(), 593913, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/alert_dark.1spa8ixzmujxs.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/alert_dark.1spa8ixzmujxs.svg")
 }, 343352, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/alert_light.3o6_fob3g_8zu.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/alert_light.3o6_fob3g_8zu.svg")
 }, 727577, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/api_key_dark.1k1v6y4zm3j28.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/api_key_dark.1k1v6y4zm3j28.svg")
 }, 156713, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/api_key_light.06t4q4202-77s.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/api_key_light.06t4q4202-77s.svg")
 }, 926125, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/audio_dark.16razgllw2ska.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/audio_dark.16razgllw2ska.svg")
 }, 632586, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/audio_light.3ra073_18pbj-.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/audio_light.3ra073_18pbj-.svg")
 }, 313456, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/avatar_setup_dark.0orjsl7i089hc.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/avatar_setup_dark.0orjsl7i089hc.svg")
 }, 897219, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/avatar_setup_light.32r86q54d7kuh.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/avatar_setup_light.32r86q54d7kuh.svg")
 }, 440957, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/badge_dark.3m45r-3favo3f.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/badge_dark.3m45r-3favo3f.svg")
 }, 229254, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/badge_light.3fxfvj8ub7utb.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/badge_light.3fxfvj8ub7utb.svg")
 }, 816684, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/bar_graph_dark.01vf9sty52re2.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/bar_graph_dark.01vf9sty52re2.svg")
 }, 602680, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/bar_graph_light.1iiixo_d8ur81.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/bar_graph_light.1iiixo_d8ur81.svg")
 }, 412194, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/collaborators_dark.30gxkwssilacj.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/collaborators_dark.30gxkwssilacj.svg")
 }, 920555, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/collaborators_light.3x7fovqhay1x5.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/collaborators_light.3x7fovqhay1x5.svg")
 }, 260216, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/cube_dark.3n42l4nmf1m_1.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/cube_dark.3n42l4nmf1m_1.svg")
 }, 873948, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/cube_light.1z7euijbyybxn.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/cube_light.1z7euijbyybxn.svg")
 }, 723362, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/decals_dark.2jpntsljojhzc.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/decals_dark.2jpntsljojhzc.svg")
 }, 178127, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/decals_light.16_gp3tnuc5p_.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/decals_light.16_gp3tnuc5p_.svg")
 }, 993088, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/envelope_dark.2-ouf9shuihi4.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/envelope_dark.2-ouf9shuihi4.svg")
 }, 539127, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/envelope_light.1me9hqye66z7w.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/envelope_light.1me9hqye66z7w.svg")
 }, 506964, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/event_calendar_dark.3lx4_kse68by8.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/event_calendar_dark.3lx4_kse68by8.svg")
 }, 539709, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/event_calendar_light.1pq-t84d90ty1.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/event_calendar_light.1pq-t84d90ty1.svg")
 }, 964315, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/find_people_dark.220q6_cs04hcq.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/find_people_dark.220q6_cs04hcq.svg")
 }, 768182, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/find_people_light.1gkb3pmwc8s2n.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/find_people_light.1gkb3pmwc8s2n.svg")
 }, 410931, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/gamepass_dark.3wz9ipnv-0qoh.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/gamepass_dark.3wz9ipnv-0qoh.svg")
 }, 619092, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/gamepass_light.12qrgbr8_o5ol.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/gamepass_light.12qrgbr8_o5ol.svg")
 }, 663715, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/image_dark.2giew28wx4z86.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/image_dark.2giew28wx4z86.svg")
 }, 707376, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/image_light.0ouq8tcgpznz7.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/image_light.0ouq8tcgpznz7.svg")
 }, 50970, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/leaderboard_dark.301ypg94lbxpv.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/leaderboard_dark.301ypg94lbxpv.svg")
 }, 197157, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/leaderboard_light.43sjz_ibwkiq_.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/leaderboard_light.43sjz_ibwkiq_.svg")
 }, 72687, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/line_chart_dark.0k7qf3mhepo6s.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/line_chart_dark.0k7qf3mhepo6s.svg")
 }, 20533, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/line_chart_light.049gcvvmai0ax.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/line_chart_light.049gcvvmai0ax.svg")
 }, 544707, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/localization_dark.1ia7wat2mwyfi.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/localization_dark.1ia7wat2mwyfi.svg")
 }, 481911, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/localization_light.2jss_xvx2fuq0.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/localization_light.2jss_xvx2fuq0.svg")
 }, 841518, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/lockSecrets_dark.0na6naigcbnkj.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/lockSecrets_dark.0na6naigcbnkj.svg")
 }, 12132, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/lockSecrets_light.0rzix2i1i13lt.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/lockSecrets_light.0rzix2i1i13lt.svg")
 }, 376330, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/makeup_look_dark.26-5-yn8598c9.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/makeup_look_dark.26-5-yn8598c9.svg")
 }, 984501, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/makeup_look_light.0rc05t5n5al4m.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/makeup_look_light.0rc05t5n5al4m.svg")
 }, 981945, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/managed_pricing_dark.2zdkf2-ctboa2.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/managed_pricing_dark.2zdkf2-ctboa2.svg")
 }, 932755, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/managed_pricing_light.0sioq_hruq1qp.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/managed_pricing_light.0sioq_hruq1qp.svg")
 }, 406337, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/meshes_dark.2tlm50ns1pq5o.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/meshes_dark.2tlm50ns1pq5o.svg")
 }, 947501, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/meshes_light.36wh96flp2o3r.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/meshes_light.36wh96flp2o3r.svg")
 }, 362161, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/models_dark.30suu5lj5-ua5.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/models_dark.30suu5lj5-ua5.svg")
 }, 859276, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/models_light.0kiw6k3ejw-rn.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/models_light.0kiw6k3ejw-rn.svg")
 }, 918901, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/models_plugins_parts_dark.3jp6jislnsqf8.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/models_plugins_parts_dark.3jp6jislnsqf8.svg")
 }, 118481, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/models_plugins_parts_light.2nj1xhv0bfg_u.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/models_plugins_parts_light.2nj1xhv0bfg_u.svg")
 }, 965676, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/notifications_dark.2l_rf34_xo6o8.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/notifications_dark.2l_rf34_xo6o8.svg")
 }, 638232, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/notifications_light.3p-b4rzvwwfmj.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/notifications_light.3p-b4rzvwwfmj.svg")
 }, 93967, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/oauth_dark.42jv8--11_1i0.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/oauth_dark.42jv8--11_1i0.svg")
 }, 648675, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/oauth_light.17vwiebwrn8ox.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/oauth_light.17vwiebwrn8ox.svg")
 }, 49295, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/rights_manager_dark.0m7ca17sdbgim.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/rights_manager_dark.0m7ca17sdbgim.svg")
 }, 101616, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/rights_manager_light.1moaenz1cbft0.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/rights_manager_light.1moaenz1cbft0.svg")
 }, 215286, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/robux_dark.0adh_znay53ig.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/robux_dark.0adh_znay53ig.svg")
 }, 247261, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/robux_light.0r27xddcy2n6m.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/robux_light.0r27xddcy2n6m.svg")
 }, 542199, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/run_dark.1sun4tvxh_arh.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/run_dark.1sun4tvxh_arh.svg")
 }, 252344, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/run_light.29f-3jyw910_v.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/run_light.29f-3jyw910_v.svg")
 }, 35670, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/shareLinks_dark.1l5fwuv6cgzmy.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/shareLinks_dark.1l5fwuv6cgzmy.svg")
 }, 431655, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/shareLinks_light.116igf-ldibmu.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/shareLinks_light.116igf-ldibmu.svg")
 }, 803224, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/signin_dark.1k_gzn1-5q0ca.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/signin_dark.1k_gzn1-5q0ca.svg")
 }, 526574, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/signin_light.1o1-jng_ct0y2.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/signin_light.1o1-jng_ct0y2.svg")
 }, 624755, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/token_dark.2qy4jy9ffjhax.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/token_dark.2qy4jy9ffjhax.svg")
 }, 513933, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/token_light.2xc00j5zp1q8_.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/token_light.2xc00j5zp1q8_.svg")
 }, 910494, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/trial_dark.2llr5mlhjq5fa.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/trial_dark.2llr5mlhjq5fa.svg")
 }, 890303, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/trial_gamepass_dark.35rtv5i112_gt.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/trial_gamepass_dark.35rtv5i112_gt.svg")
 }, 112927, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/trial_gamepass_light.2wpn1oa2gkp7h.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/trial_gamepass_light.2wpn1oa2gkp7h.svg")
 }, 519524, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/trial_light.13hip-hiizhla.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/trial_light.13hip-hiizhla.svg")
 }, 723680, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/video_dark.2-gdpodjtsjj3.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/video_dark.2-gdpodjtsjj3.svg")
 }, 722283, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/video_game_dark.0tuxtkttj8gcu.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/video_game_dark.0tuxtkttj8gcu.svg")
 }, 519938, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/video_game_light.3l155817mjupj.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/video_game_light.3l155817mjupj.svg")
 }, 526174, a => {
-    a.q("https://assets.create.roblox.com/5f90cf8d251d2f5c9193b31d76fbd9884a55da9a/_next/static/media/video_light.1fum3vlxctp7w.svg")
+    a.q("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/_next/static/media/video_light.1fum3vlxctp7w.svg")
 }]);
 
-//# debugId=4b2ce44d-00b2-2bc0-68e5-b0921bbcdbf9
-//# sourceMappingURL=36hsvfsjf9mje.js.map
+//# debugId=a0aab957-2dc7-aa22-aa0c-0062912d58db
+//# sourceMappingURL=1132q9mq8qbyx.js.map

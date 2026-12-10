@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "94a4d168-15e6-01b0-f8fe-3240a3148ccc")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "d9259bee-0933-3b0f-4273-e49d938eee34")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 869551, a => {
@@ -2952,80 +2952,86 @@
                 (0, cg._)(this, "violationsApi", void 0), this.violationsApi = new co((0, bO.f)("moderation-appeal-service", "bedev2"))
             }
         },
-        cq = a => "object" == typeof a && null !== a && !Array.isArray(a),
-        cr = function(a) {
+        cq = new Set(["VIOLATION_STATE_UNSPECIFIED", "VIOLATION_STATE_INITIATED", "VIOLATION_STATE_APPEAL_ACTIVE", "VIOLATION_STATE_APPEAL_ACCEPTED", "VIOLATION_STATE_APPEAL_DENIED", "VIOLATION_STATE_EDUCATIONAL_PASS", "VIOLATION_STATE_INACTIVE"]),
+        cr = a => "object" == typeof a && null !== a && !Array.isArray(a),
+        cs = function(a) {
             for (var b = arguments.length, c = Array(b > 1 ? b - 1 : 0), d = 1; d < b; d++) c[d - 1] = arguments[d];
             for (let b of c) {
                 let c = a[b];
                 if ("string" == typeof c && "" !== c) return c
             }
         },
-        cs = function(a) {
+        ct = function(a) {
             for (var b = arguments.length, c = Array(b > 1 ? b - 1 : 0), d = 1; d < b; d++) c[d - 1] = arguments[d];
             for (let b of c) {
                 let c = a[b];
-                if (cq(c)) return c
+                if (cr(c)) return c
             }
         },
-        ct = a => {
-            var b;
-            if (!cq(a)) return !1;
-            let c = null != (b = cs(a, "evidence")) ? b : {},
-                d = cs(c, "display_meta", "displayMeta");
-            return null != d && ("Label.Type.Post" === cr(d, "capitalized_key", "capitalizedKey") || "Label.TypeLower.Post" === cr(d, "lowercase_key", "lowercaseKey"))
-        },
         cu = a => {
+            var b;
+            if (!cr(a)) return !1;
+            let c = null != (b = ct(a, "evidence")) ? b : {},
+                d = ct(c, "display_meta", "displayMeta");
+            return null != d && ("Label.Type.Post" === cs(d, "capitalized_key", "capitalizedKey") || "Label.TypeLower.Post" === cs(d, "lowercase_key", "lowercaseKey"))
+        },
+        cv = a => {
             var b, c;
-            if (!cq(a)) return null;
-            let d = cr(a, "uid");
+            if (!cr(a)) return null;
+            let d = cs(a, "uid");
             if (null == d) return null;
             let e = null != (b = (a => {
-                    let b = cr(a, "create_time", "createTime");
+                    let b = cs(a, "create_time", "createTime");
                     if (null == b) return;
                     let c = new Date(b).getTime();
                     return Number.isNaN(c) ? void 0 : new Date(c).toISOString()
                 })(a)) ? b : (a => {
                     var b;
-                    let c = null == (b = cs(a, "evidence")) ? void 0 : b.elements;
+                    let c = null == (b = ct(a, "evidence")) ? void 0 : b.elements;
                     if (Array.isArray(c)) {
                         for (let a of c)
-                            if (cq(a) && "Label.UploadTime" === a.labelKey && "number" == typeof a.unix && Number.isFinite(a.unix) && a.unix > 0) return new Date(1e3 * a.unix).toISOString()
+                            if (cr(a) && "Label.UploadTime" === a.labelKey && "number" == typeof a.unix && Number.isFinite(a.unix) && a.unix > 0) return new Date(1e3 * a.unix).toISOString()
                     }
                 })(a),
                 f = (a => {
                     var b, c, d;
-                    let e = null == (b = cs(a, "evidence")) ? void 0 : b.elements;
+                    let e = null == (b = ct(a, "evidence")) ? void 0 : b.elements;
                     if (Array.isArray(e)) {
                         for (let a of e)
-                            if (cq(a) && "Label.MomentDescription" === a.labelKey) {
-                                let b = null != (c = null == (d = cr(a, "text")) ? void 0 : d.trim()) ? c : "";
+                            if (cr(a) && "Label.MomentDescription" === a.labelKey) {
+                                let b = null != (c = null == (d = cs(a, "text")) ? void 0 : d.trim()) ? c : "";
                                 return b.length > 0 ? b : void 0
                             }
                     }
-                })(a);
+                })(a),
+                g = cs(a, "state"),
+                h = null != g && cq.has(g) ? g : void 0;
             return {
                 uid: d,
-                abuseTypeLabelKeys: Object.values(null != (c = cs(a, "abuse_type_keys", "abuseTypeKeys")) ? c : {}).filter(a => "string" == typeof a && "" !== a),
+                abuseTypeLabelKeys: Object.values(null != (c = ct(a, "abuse_type_keys", "abuseTypeKeys")) ? c : {}).filter(a => "string" == typeof a && "" !== a),
                 ...null != e ? {
                     uploadedAt: e
                 } : {},
                 ...null != f ? {
                     description: f
+                } : {},
+                ...null != h ? {
+                    state: h
                 } : {}
             }
         };
-    var cv = a.i(11682);
-    let cw = "influencerVideo";
-    var cx = a7;
-    let cy = "/v2/get-or-create-static";
-    class cz extends cx._ {
+    var cw = a.i(11682);
+    let cx = "influencerVideo";
+    var cy = a7;
+    let cz = "/v2/get-or-create-static";
+    class cA extends cy._ {
         async createStaticLink(a) {
             let b;
             if ("" === a.feedItemId) throw Error("Moment feed item id is required before creating a share link");
             let c = await this.request({
                     method: "POST",
-                    path: cy,
-                    schemaPath: cy,
+                    path: cz,
+                    schemaPath: cz,
                     headers: {
                         "Content-Type": "application/json"
                     },
@@ -3040,7 +3046,7 @@
                         })
                     }
                 }),
-                d = await new cx.H(c).value();
+                d = await new cy.H(c).value();
             if ("string" != typeof d.link || 0 === d.link.length) throw Error("Moments share-link response did not contain a link");
             try {
                 b = new URL(d.link)
@@ -3051,38 +3057,38 @@
             return d.link
         }
     }
-    let cA = new cz((0, bO.f)("deeplinks", "bedev2")),
-        cB = () => {
+    let cB = new cA((0, bO.f)("deeplinks", "bedev2")),
+        cC = () => {
             let {
                 ready: a,
                 value: b
             } = (0, n.f)(w.h);
             return a && null != b && b
         },
-        cC = () => {
+        cD = () => {
             let {
                 ready: a,
                 value: b
             } = (0, n.f)(w.M);
             return a && null != b && b
         },
-        cD = a => {
+        cE = a => {
             var b, c;
             return a.status === aG ? a.draftId : null != (b = null != (c = a.feedItemId) ? c : a.momentId) ? b : ""
         },
-        cE = a => ["momentsCreations", a],
-        cF = function(a) {
+        cF = a => ["momentsCreations", a],
+        cG = function(a) {
             let b = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
-            return [...cE(a), b]
+            return [...cF(a), b]
         },
-        cG = () => {
+        cH = () => {
             let {
                 ready: a,
                 value: b
             } = (0, n.f)(w.q);
             return a && null != b && b
         },
-        cH = () => {
+        cI = () => {
             let a, b, c, [{
                     momentStatus: d
                 }, e] = (0, ac.f)(["momentStatus"]),
@@ -3090,7 +3096,7 @@
                 {
                     user: g
                 } = (0, R.f)(),
-                i = cG() ? aJ : aI;
+                i = cH() ? aJ : aI;
             return {
                 statusTab: (b = "moderated" === (a = null == d ? void 0 : Array.isArray(d) ? d[0] : d) ? aH : a, (c = i.find(a => a === b)) || aG),
                 statusTabs: i,
@@ -3098,12 +3104,12 @@
                     e({
                         momentStatus: a
                     }), a === aE && f.invalidateQueries({
-                        queryKey: cE(null == g ? void 0 : g.id)
+                        queryKey: cF(null == g ? void 0 : g.id)
                     })
                 }, [f, e, null == g ? void 0 : g.id])
             }
         },
-        cI = async (a, b, c, d) => {
+        cJ = async (a, b, c, d) => {
             let e = {
                 draftId: b,
                 fileSize: c.size,
@@ -3191,8 +3197,8 @@
                 }
             }
         };
-    var cJ = a.i(137785);
-    let cK = (0, o.K)(a => {
+    var cK = a.i(137785);
+    let cL = (0, o.K)(a => {
         let {
             experience: b,
             hideTitle: c = !1,
@@ -3215,7 +3221,7 @@
                 })]
             }), (0, g.jsx)("div", {
                 className: "padding-medium radius-medium bg-surface-200 width-full",
-                children: (0, g.jsx)(cJ.f, {
+                children: (0, g.jsx)(cK.f, {
                     disableLink: !0,
                     target: b,
                     targetType: "Experience",
@@ -3224,28 +3230,28 @@
             })]
         })
     }, [ad.f.Creations]);
-    var cL = a.i(151841),
-        cM = a.i(392782);
-    let cN = "UniverseId",
-        cO = "PlaceId",
-        cP = "UniverseOrPlaceId",
-        cQ = /(?:https?:\/\/)?create\.roblox\.com\/dashboard\/creations\/experiences\/(\d+)/,
-        cR = /(?:https?:\/\/)?(?:www\.)?roblox\.com(?:\/[A-Za-z]{2}(?:-[A-Za-z0-9]{2,3})?)?\/games\/(\d+)/,
-        cS = /^(\d+)$/,
-        cT = [{
+    var cM = a.i(151841),
+        cN = a.i(392782);
+    let cO = "UniverseId",
+        cP = "PlaceId",
+        cQ = "UniverseOrPlaceId",
+        cR = /(?:https?:\/\/)?create\.roblox\.com\/dashboard\/creations\/experiences\/(\d+)/,
+        cS = /(?:https?:\/\/)?(?:www\.)?roblox\.com(?:\/[A-Za-z]{2}(?:-[A-Za-z0-9]{2,3})?)?\/games\/(\d+)/,
+        cT = /^(\d+)$/,
+        cU = [{
             regex: /(?:https?:\/\/)?create\.sitetest\d\.robloxlabs\.com\/dashboard\/creations\/experiences\/(\d+)/,
-            idType: cN
+            idType: cO
         }, {
             regex: /(?:https?:\/\/)?(?:www\.)?sitetest\d\.robloxlabs\.com(?:\/[A-Za-z]{2}(?:-[A-Za-z0-9]{2,3})?)?\/games\/(\d+)/,
-            idType: cO
+            idType: cP
         }],
-        cU = async a => {
+        cV = async a => {
             var b;
-            return null == (b = (await cM.f.multigetPlaceDetails([a]))[0]) ? void 0 : b.universeId
-        }, cV = async a => {
+            return null == (b = (await cN.f.multigetPlaceDetails([a]))[0]) ? void 0 : b.universeId
+        }, cW = async a => {
             var b;
-            return null == (b = (await cM.f.getDetails([a])).data) ? void 0 : b.find(b => b.id === a)
-        }, cW = (0, o.K)(a => {
+            return null == (b = (await cN.f.getDetails([a])).data) ? void 0 : b.find(b => b.id === a)
+        }, cX = (0, o.K)(a => {
             let {
                 onExperienceResolved: b,
                 isDisabled: c = !1
@@ -3255,14 +3261,14 @@
                 ready: e,
                 value: f
             } = (0, n.f)(w.G), [i, j] = (0, h.useState)(""), [k, l] = (0, h.useState)(!1), [m, p] = (0, h.useState)(), q = (0, h.useMemo)(() => [{
-                regex: cQ,
-                idType: cN
-            }, {
                 regex: cR,
                 idType: cO
-            }, ...e && null != f && f ? cT : [], {
+            }, {
                 regex: cS,
                 idType: cP
+            }, ...e && null != f && f ? cU : [], {
+                regex: cT,
+                idType: cQ
             }], [f, e]), r = (0, h.useMemo)(() => i.trim().length > 0 && q.some(a => {
                 let {
                     regex: b
@@ -3288,8 +3294,8 @@
                 l(!0), p(void 0), b3(bY.ResolveExperience, n);
                 try {
                     let a, h;
-                    if (k.idType === cO) {
-                        if (!(g = await cU(m))) {
+                    if (k.idType === cP) {
+                        if (!(g = await cV(m))) {
                             b0(bY.ResolveExperience, "Experience not found", {
                                 ...n,
                                 placeId: m,
@@ -3297,16 +3303,16 @@
                             }), p(d("Error.ExperienceNotFound")), l(!1);
                             return
                         }
-                        a = await cV(g)
-                    } else if (k.idType === cP) {
-                        let [b, c] = await Promise.allSettled([cV(m), cU(m)]);
+                        a = await cW(g)
+                    } else if (k.idType === cQ) {
+                        let [b, c] = await Promise.allSettled([cW(m), cV(m)]);
                         if ("rejected" === b.status) throw b.reason;
                         if (b.value) a = b.value, "fulfilled" === c.status && (h = null != c.value && c.value !== m);
                         else {
                             if ("rejected" === c.status) throw c.reason;
-                            (g = c.value) && g !== m && (a = await cV(g))
+                            (g = c.value) && g !== m && (a = await cW(g))
                         }
-                    } else a = await cV(m);
+                    } else a = await cW(m);
                     if (!(null == a ? void 0 : a.id)) {
                         b0(bY.ResolveExperience, "Experience not found", {
                             ...n,
@@ -3330,8 +3336,8 @@
                 } catch (a) {
                     b0(bY.ResolveExperience, a, {
                         ...n,
-                        experienceId: null != g ? g : k.idType !== cO ? m : void 0,
-                        placeId: null != g || k.idType === cO ? m : void 0
+                        experienceId: null != g ? g : k.idType !== cP ? m : void 0,
+                        placeId: null != g || k.idType === cP ? m : void 0
                     }), p(d("Error.ExperienceNotFound"))
                 } finally {
                     l(!1)
@@ -3343,7 +3349,7 @@
                 className: "flex flex-row gap-x-medium items-end width-full",
                 children: [(0, g.jsx)("div", {
                     className: "grow-1 min-width-0",
-                    children: (0, g.jsx)(cL.f, {
+                    children: (0, g.jsx)(cM.f, {
                         label: d("CreateMomentModal.ExperienceInput.Label"),
                         placeholder: d("CreateMomentModal.ExperienceInput.Placeholder"),
                         value: i,
@@ -3369,9 +3375,9 @@
                 })]
             })
         }, [ad.f.Creations, ad.f.Controls]);
-    var cX = a.i(92578),
-        cY = a.i(296699);
-    let cZ = (0, o.K)(a => {
+    var cY = a.i(92578),
+        cZ = a.i(296699);
+    let c$ = (0, o.K)(a => {
         let {
             value: b,
             onChange: c,
@@ -3384,7 +3390,7 @@
         return (0, g.jsx)("div", {
             className: "width-full",
             "data-testid": "moments-language-select",
-            children: (0, g.jsx)(cX.x, {
+            children: (0, g.jsx)(cY.x, {
                 className: "width-full [&_.content-system-alert]:text-caption-medium",
                 size: "Medium",
                 label: f,
@@ -3393,9 +3399,9 @@
                 value: b,
                 isDisabled: d,
                 onValueChange: j,
-                children: (0, g.jsx)(cY.k, {
-                    children: (0, g.jsx)(cY.T, {
-                        children: b6.map(a => (0, g.jsx)(cY.d, {
+                children: (0, g.jsx)(cZ.k, {
+                    children: (0, g.jsx)(cZ.T, {
+                        children: b6.map(a => (0, g.jsx)(cZ.d, {
                             value: a,
                             title: (0, o.t)(a)
                         }, a))
@@ -3404,16 +3410,16 @@
             })
         })
     }, [ad.f.Creations]);
-    var c$ = a.i(321211);
-    let c_ = ["mp4", "mov"],
-        c0 = ["video/mp4", "video/quicktime"];
-    var c1 = ((c = {}).FileTooBig = "FileTooBig", c.FileWrongType = "FileWrongType", c.DurationExceeded = "DurationExceeded", c.ResolutionExceeded = "ResolutionExceeded", c.MetadataUnavailable = "MetadataUnavailable", c);
-    let c2 = a => {
+    var c_ = a.i(321211);
+    let c0 = ["mp4", "mov"],
+        c1 = ["video/mp4", "video/quicktime"];
+    var c2 = ((c = {}).FileTooBig = "FileTooBig", c.FileWrongType = "FileWrongType", c.DurationExceeded = "DurationExceeded", c.ResolutionExceeded = "ResolutionExceeded", c.MetadataUnavailable = "MetadataUnavailable", c);
+    let c3 = a => {
             var b, c;
             let d;
-            return a.size > 0xc800000 ? "FileTooBig" : null != (d = null == (c = (b = a).name.split(".").pop()) ? void 0 : c.toLowerCase()) && c_.some(a => a === d) && ("" === b.type || c0.includes(b.type)) ? null : "FileWrongType"
+            return a.size > 0xc800000 ? "FileTooBig" : null != (d = null == (c = (b = a).name.split(".").pop()) ? void 0 : c.toLowerCase()) && c0.some(a => a === d) && ("" === b.type || c1.includes(b.type)) ? null : "FileWrongType"
         },
-        c3 = async a => {
+        c4 = async a => {
             try {
                 let b = await new Promise((b, c) => {
                     let d = document.createElement("video");
@@ -3446,7 +3452,7 @@
             } catch (a) {
                 return "MetadataUnavailable"
             }
-        }, c4 = c_.map(a => a.toUpperCase()).join("/"), c5 = (0, o.K)(a => {
+        }, c5 = c0.map(a => a.toUpperCase()).join("/"), c6 = (0, o.K)(a => {
             let {
                 hasSelectedExperience: b,
                 hasSelectedLanguage: c,
@@ -3472,7 +3478,7 @@
                                 let b = [],
                                     c = [];
                                 for (let d of a) {
-                                    let a = c2(d);
+                                    let a = c3(d);
                                     if (null != a) {
                                         c.push({
                                             file: d,
@@ -3480,7 +3486,7 @@
                                         });
                                         continue
                                     }
-                                    let e = await c3(d);
+                                    let e = await c4(d);
                                     if (null != e) {
                                         c.push({
                                             file: d,
@@ -3512,24 +3518,24 @@
                                     return b
                                 }), [...new Set(f)].map(a => ((a, b) => {
                                     switch (b) {
-                                        case c1.FileTooBig:
+                                        case c2.FileTooBig:
                                             return a("CreateMomentModal.Error.FileTooBigMegabytes", {
                                                 maxFileSizeMB: new Intl.NumberFormat().format(200)
                                             });
-                                        case c1.FileWrongType:
+                                        case c2.FileWrongType:
                                             return a("CreateMomentModal.Error.FileWrongType", {
-                                                formats: c4
+                                                formats: c5
                                             });
-                                        case c1.DurationExceeded:
+                                        case c2.DurationExceeded:
                                             return a("CreateMomentModal.Error.DurationExceeded", {
                                                 maxDurationMinutes: String(3)
                                             });
-                                        case c1.ResolutionExceeded:
+                                        case c2.ResolutionExceeded:
                                             return a("CreateMomentModal.Error.ResolutionExceeded", {
                                                 maxWidth: String(4096),
                                                 maxHeight: String(2160)
                                             });
-                                        case c1.MetadataUnavailable:
+                                        case c2.MetadataUnavailable:
                                             return a("CreateMomentModal.Error.MetadataUnavailable");
                                         default:
                                             throw Error("Unhandled Moments video reject reason: ".concat(String(b)))
@@ -3551,7 +3557,7 @@
                 A = !s || e || k;
             return (0, g.jsx)("div", {
                 className: "flex flex-col gap-y-small width-full",
-                children: (0, g.jsx)(c$.f, {
+                children: (0, g.jsx)(c_.f, {
                     accept: "video/mp4,video/quicktime,.mp4,.mov",
                     multiple: !0,
                     size: 0xc800000,
@@ -3591,7 +3597,7 @@
                     })
                 })
             })
-        }, [ad.f.Creations]), c6 = (0, o.K)(a => {
+        }, [ad.f.Creations]), c7 = (0, o.K)(a => {
             let {
                 open: b,
                 onOpenChange: c,
@@ -3600,7 +3606,7 @@
                 addMoments: e
             } = a1(), {
                 setStatusTab: f
-            } = cH(), i = cC(), {
+            } = cI(), i = cD(), {
                 translate: j
             } = (0, o.A)(), {
                 locale: k
@@ -3634,7 +3640,7 @@
                                 }),
                                 {
                                     hasLocalVideo: b
-                                } = await cI(h, a.draftId, g, []);
+                                } = await cJ(h, a.draftId, g, []);
                             return {
                                 ...a,
                                 hasLocalVideo: b
@@ -3673,7 +3679,7 @@
                                     {
                                         hasLocalVideo: j,
                                         storageEvictedMediaDraftIds: k
-                                    } = await cI(h, g.draftId, c, a);
+                                    } = await cJ(h, g.draftId, c, a);
                                 b.push(...k), a.push({
                                     ...g,
                                     hasLocalVideo: j
@@ -3793,17 +3799,17 @@
                                     }) : null]
                                 })
                             })
-                        }) : null, m ? (0, g.jsx)(cK, {
+                        }) : null, m ? (0, g.jsx)(cL, {
                             experience: m,
                             onChangeExperience: D
-                        }) : (0, g.jsx)(cW, {
+                        }) : (0, g.jsx)(cX, {
                             onExperienceResolved: B,
                             isDisabled: y
-                        }), i ? (0, g.jsx)(cZ, {
+                        }), i ? (0, g.jsx)(c$, {
                             value: r,
                             onChange: C,
                             isDisabled: y
-                        }) : null, (0, g.jsx)(c5, {
+                        }) : null, (0, g.jsx)(c6, {
                             hasSelectedExperience: (null == m ? void 0 : m.id) != null,
                             hasSelectedLanguage: !i || null != r,
                             selectedFiles: s,
@@ -3816,18 +3822,18 @@
             })
         }, [ad.f.Creations, ad.f.Controls]);
 
-    function c7() {
+    function c8() {
         let a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
         (0, aA.G)({
-            component: c6,
+            component: c7,
             props: a,
             options: {
                 mode: "standalone"
             }
         })
     }
-    let c8 = () => c7(),
-        c9 = () => {
+    let c9 = () => c8(),
+        da = () => {
             let {
                 translate: a
             } = (0, o.A)();
@@ -3837,13 +3843,13 @@
                     variant: "Emphasis",
                     size: "Large",
                     type: "button",
-                    onClick: c8,
+                    onClick: c9,
                     children: a("Action.CreateMoments")
                 })
             })
         };
-    var da = a.i(345187);
-    let db = a => {
+    var db = a.i(345187);
+    let dc = a => {
             let {
                 tabs: b = aI,
                 selected: c,
@@ -3856,7 +3862,7 @@
                 "data-testid": "moments-status-filter-pills",
                 role: "radiogroup",
                 "aria-label": f,
-                children: b.map(a => (0, g.jsx)(da.f, {
+                children: b.map(a => (0, g.jsx)(db.f, {
                     "data-testid": "moments-status-pill-".concat(a),
                     isChecked: c === a,
                     size: "Medium",
@@ -3867,21 +3873,21 @@
                 }, a))
             })
         },
-        dc = () => {
+        dd = () => {
             let {
                 translate: a
             } = (0, o.A)(), {
                 statusTab: b,
                 statusTabs: c,
                 setStatusTab: d
-            } = cH(), e = (0, h.useMemo)(() => ({
+            } = cI(), e = (0, h.useMemo)(() => ({
                 [aE]: a("MomentsTable.Pills.Active"),
                 [aG]: a("MomentsTable.Pills.Draft"),
                 [aH]: a("MomentsTable.Pills.Removed")
             }), [a]);
             return (0, g.jsx)("div", {
                 className: "flex max-width-full relative max-large:padding-top-[24px]",
-                children: (0, g.jsx)(db, {
+                children: (0, g.jsx)(dc, {
                     groupLabel: a("MomentsTable.Header.Status"),
                     tabs: c,
                     labels: e,
@@ -3890,9 +3896,9 @@
                 })
             })
         };
-    var dd = a.i(28918),
-        de = a.i(253536);
-    let df = a => {
+    var de = a.i(28918),
+        df = a.i(253536);
+    let dg = a => {
             var b;
             let {
                 data: c
@@ -3908,12 +3914,12 @@
                 }),
                 alertDescription: d(h ? "Description.PermanentlyCreationBanned" : "Description.TemporaryCreationBanned"),
                 severity: "warning",
-                externalLink: de.P,
+                externalLink: df.P,
                 linkLabel: d("Label.MarketplacePolicy"),
                 allowCloseDialog: !1
             })
         },
-        dg = () => {
+        dh = () => {
             let {
                 data: a,
                 isPending: b,
@@ -3925,17 +3931,17 @@
                 } = (0, R.f)(), c = "success" === a ? null == b ? void 0 : b.id : void 0;
                 return (0, a6.f)({
                     queryKey: ["creations", "creationAccess", c],
-                    queryFn: () => dd.f.checkCreationAccess(),
+                    queryFn: () => de.f.checkCreationAccess(),
                     enabled: null != c,
                     staleTime: 3e5
                 })
             })();
-            return b || c && void 0 === a ? null : (0, g.jsx)(df, {
+            return b || c && void 0 === a ? null : (0, g.jsx)(dg, {
                 data: a
             })
         };
-    var dh = a.i(131385);
-    let di = a => {
+    var di = a.i(131385);
+    let dj = a => {
         var b;
         let {
             showcases: c
@@ -3947,7 +3953,7 @@
             l1Options: i,
             activeL1Key: j,
             isLoading: k
-        } = (0, dh.f)(!0), l = (0, ao.Y)(e), m = (0, ao.Z)(e), n = (0, h.useCallback)(a => {
+        } = (0, di.f)(!0), l = (0, ao.Y)(e), m = (0, ao.Z)(e), n = (0, h.useCallback)(a => {
             a && f({
                 activeTab: (0, ao.c)(a),
                 filterIndex: 0
@@ -3968,13 +3974,13 @@
         return !k || l || r ? (0, g.jsxs)("fieldset", {
             className: "flex wrap items-center gap-small stroke-none margin-none padding-none [min-inline-size:auto]",
             "aria-label": u,
-            children: [(0, g.jsx)(da.f, {
+            children: [(0, g.jsx)(db.f, {
                 text: d("Label.AllAssetTypes"),
                 size: "Medium",
                 variant: "Standard",
                 isChecked: l,
                 onCheckedChange: p
-            }), (0, g.jsx)(da.f, {
+            }), (0, g.jsx)(db.f, {
                 text: d("Label.Avatars"),
                 size: "Medium",
                 variant: "Standard",
@@ -3982,14 +3988,14 @@
                 onCheckedChange: q
             }), i.map(a => {
                 var b;
-                return (0, g.jsx)(da.f, {
+                return (0, g.jsx)(db.f, {
                     text: (0, an.s)(a, d),
                     size: "Medium",
                     variant: "Standard",
                     isChecked: a.taxonomyKey === j,
                     onCheckedChange: () => n(a.taxonomyKey)
                 }, null != (b = a.taxonomyKey) ? b : a.nameKey)
-            }), c && (0, g.jsx)(da.f, {
+            }), c && (0, g.jsx)(db.f, {
                 text: c.text,
                 size: "Medium",
                 variant: "Standard",
@@ -3998,9 +4004,9 @@
             })]
         }) : null
     };
-    var dj = a.i(348558),
-        dk = a.i(100226);
-    let dl = a => {
+    var dk = a.i(348558),
+        dl = a.i(100226);
+    let dm = a => {
             let {
                 submenuItem: b,
                 isSelected: c,
@@ -4010,7 +4016,7 @@
             } = (0, o.A)(), f = (0, h.useCallback)(() => {
                 c || d(b)
             }, [c, d, b]);
-            return (0, g.jsx)(da.f, {
+            return (0, g.jsx)(db.f, {
                 text: e(b.nameKey),
                 size: "Medium",
                 variant: "Standard",
@@ -4018,7 +4024,7 @@
                 onCheckedChange: f
             })
         },
-        dm = a => {
+        dn = a => {
             let {
                 menuState: b,
                 onMenuStateChange: c,
@@ -4035,8 +4041,8 @@
                 })
             }, [f, c]), k = ((a, b) => {
                 let c = x(),
-                    d = (0, dk.f)(),
-                    e = (0, dj.f)(),
+                    d = (0, dl.f)(),
+                    e = (0, dk.f)(),
                     {
                         data: f
                     } = (0, a6.f)({
@@ -4055,12 +4061,12 @@
             }, [m, i, j, e]);
             return (0, g.jsx)("div", {
                 className: "max-width-full max-large:padding-top-[24px]",
-                children: l ? (0, g.jsx)(di, {
+                children: l ? (0, g.jsx)(dj, {
                     showcases: n
                 }) : (0, g.jsx)("fieldset", {
                     className: "flex wrap items-center gap-small stroke-none margin-none padding-none [min-inline-size:auto]",
                     "aria-label": e(f.nameKey),
-                    children: k.map(a => (0, g.jsx)(dl, {
+                    children: k.map(a => (0, g.jsx)(dm, {
                         submenuItem: a,
                         isSelected: i === a,
                         onSelect: j
@@ -4068,40 +4074,40 @@
                 })
             })
         };
-    var dn = a.i(482979),
-        dp = a.i(437987),
-        dq = a.i(962310),
-        dr = a.i(943222),
-        ds = a.i(823062),
-        dt = a.i(198528),
-        du = a.i(638016),
-        dv = a.i(704443),
-        dw = a.i(433285),
-        dx = a.i(148792),
-        dy = a.i(8994),
-        dz = a.i(402976),
-        dA = a.i(563947),
-        dB = a.i(397407),
-        dC = a.i(215680),
-        dD = a.i(828200),
-        dE = a.i(144512),
-        dF = a.i(391864),
-        dG = a.i(328678),
-        dH = a.i(455158),
-        dI = a.i(626890),
-        dJ = a.i(779767),
-        dK = a.i(47277),
-        dL = a.i(12246),
-        dM = a.i(913893),
-        dN = a.i(185915);
+    var dp = a.i(482979),
+        dq = a.i(437987),
+        dr = a.i(962310),
+        ds = a.i(943222),
+        dt = a.i(823062),
+        du = a.i(198528),
+        dv = a.i(638016),
+        dw = a.i(704443),
+        dx = a.i(433285),
+        dy = a.i(148792),
+        dz = a.i(8994),
+        dA = a.i(402976),
+        dB = a.i(563947),
+        dC = a.i(397407),
+        dD = a.i(215680),
+        dE = a.i(828200),
+        dF = a.i(144512),
+        dG = a.i(391864),
+        dH = a.i(328678),
+        dI = a.i(455158),
+        dJ = a.i(626890),
+        dK = a.i(779767),
+        dL = a.i(47277),
+        dM = a.i(12246),
+        dN = a.i(913893),
+        dO = a.i(185915);
 
-    function dO(a) {
+    function dP(a) {
         if (void 0 === a.id || void 0 === a.autoPublishEnabled) throw Error("Publishing preferences response was malformed");
         return a
     }
-    var dP = a.i(812141),
-        dQ = a.i(696564);
-    let dR = a => {
+    var dQ = a.i(812141),
+        dR = a.i(696564);
+    let dS = a => {
         let {
             label: b,
             children: c,
@@ -4118,18 +4124,18 @@
                     className: "[display:contents]",
                     children: c
                 })]
-            }), (0, g.jsx)(dA.f, {})]
+            }), (0, g.jsx)(dB.f, {})]
         })
     };
 
-    function dS(a) {
+    function dT(a) {
         return 4 === a || 2 === a
     }
 
-    function dT(a, b, c) {
+    function dU(a, b, c) {
         return a && b && "all" === c ? 1 : a && b && "specific" === c ? 4 : a && !b ? 3 : !a && b ? 2 : 0
     }
-    let dU = a => {
+    let dV = a => {
             var b;
             let {
                 open: c,
@@ -4138,14 +4144,14 @@
                 translate: e
             } = (0, o.A)(), {
                 enqueue: f
-            } = (0, dL.J)(), {
+            } = (0, dM.J)(), {
                 user: i
             } = (0, R.f)(), j = (0, t.W)(), k = null == j ? void 0 : j.id, {
                 data: l
-            } = (0, dP.U)(dM.f), m = null != (b = null == l ? void 0 : l.maxCollectiblePrice) ? b : dQ.N, [n, p] = (0, h.useState)(!0), [q, r] = (0, h.useState)(!1), [s, u] = (0, h.useState)(""), [v, w] = (0, h.useState)(""), [x, y] = (0, h.useState)(!0), [z, A] = (0, h.useState)(!0), [B, C] = (0, h.useState)(!0), [D, E] = (0, h.useState)("all"), [F, G] = (0, h.useState)(""), [H, I] = (0, h.useState)(!1);
+            } = (0, dQ.U)(dN.f), m = null != (b = null == l ? void 0 : l.maxCollectiblePrice) ? b : dR.N, [n, p] = (0, h.useState)(!0), [q, r] = (0, h.useState)(!1), [s, u] = (0, h.useState)(""), [v, w] = (0, h.useState)(""), [x, y] = (0, h.useState)(!0), [z, A] = (0, h.useState)(!0), [B, C] = (0, h.useState)(!0), [D, E] = (0, h.useState)("all"), [F, G] = (0, h.useState)(""), [H, I] = (0, h.useState)(!1);
             (0, h.useEffect)(() => {
                 c && (async function(a) {
-                    return dO(await dM.f.getPublishingPreferences(a))
+                    return dP(await dN.f.getPublishingPreferences(a))
                 })(k).then(a => {
                     u(String(a.priceOffset)), w(a.priceInRobux > 0 ? String(a.priceInRobux) : ""), y(a.enableRegionalPricing);
                     let b = function(a) {
@@ -4171,7 +4177,7 @@
                     A(b.sellInMarketplace), C(b.sellInExperiences), E(b.experienceLocationMode), a.places.length > 0 && G(a.places.join(","))
                 }).catch(a => {
                     var b;
-                    (null == (b = (0, dN.f)(a)) ? void 0 : b.status) !== 404 && (I(!0), f({
+                    (null == (b = (0, dO.f)(a)) ? void 0 : b.status) !== 404 && (I(!0), f({
                         message: e("Message.ErrorProcessingRequest"),
                         autoHide: !0,
                         autoHideDuration: 3e3,
@@ -4186,10 +4192,10 @@
                     if (null == i ? void 0 : i.id) {
                         r(!0);
                         try {
-                            let a = dT(z, B, D),
-                                b = dS(a) ? F.split(",").filter(Boolean).map(a => Number(a)) : [];
+                            let a = dU(z, B, D),
+                                b = dT(a) ? F.split(",").filter(Boolean).map(a => Number(a)) : [];
                             await async function(a) {
-                                return dO(await dM.f.createPublishingPreferences(a))
+                                return dP(await dN.f.createPublishingPreferences(a))
                             }({
                                 creatorUserId: i.id,
                                 creatorGroupId: k,
@@ -4246,8 +4252,8 @@
                         G(b)
                     }
                 }, []),
-                O = n || q || H || !z && !B || "" === s || "" === v || 0 >= Number(v) || dS(dT(z, B, D)) && 0 === F.split(",").filter(Boolean).length;
-            return (0, g.jsxs)(dx.f, {
+                O = n || q || H || !z && !B || "" === s || "" === v || 0 >= Number(v) || dT(dU(z, B, D)) && 0 === F.split(",").filter(Boolean).length;
+            return (0, g.jsxs)(dy.f, {
                 open: c,
                 onClose: d,
                 maxWidth: "Medium",
@@ -4255,34 +4261,34 @@
                 PaperProps: {
                     className: "[width:580px]"
                 },
-                children: [(0, g.jsx)(dz.f, {
+                children: [(0, g.jsx)(dA.f, {
                     className: "padding-bottom-none",
                     children: (0, g.jsxs)("div", {
                         className: "flex justify-between items-start",
                         children: [(0, g.jsx)("span", {
                             className: "text-heading-small",
                             children: e("Heading.StudioPublishSettings")
-                        }), (0, g.jsx)(dC.f, {
+                        }), (0, g.jsx)(dD.f, {
                             "aria-label": "Close",
                             onClick: d,
                             size: "small",
                             color: "inherit",
-                            children: (0, g.jsx)(dD.f, {})
+                            children: (0, g.jsx)(dE.f, {})
                         })]
                     })
-                }), (0, g.jsxs)(dy.f, {
+                }), (0, g.jsxs)(dz.f, {
                     className: "padding-top-small",
-                    children: [(0, g.jsx)(dK.f, {
+                    children: [(0, g.jsx)(dL.f, {
                         variant: "body2",
                         className: "[opacity:0.7] padding-bottom-medium",
                         children: e("Description.StudioPublishSettingsSubtitle")
-                    }), (0, g.jsx)(dR, {
+                    }), (0, g.jsx)(dS, {
                         label: e("Label.Availability"),
                         children: (0, g.jsx)("span", {
                             className: "text-label-large [margin-left:12px]",
                             children: e("Label.NonLimited")
                         })
-                    }), (0, g.jsx)(dR, {
+                    }), (0, g.jsx)(dS, {
                         label: e("Label.PriceConfigurations"),
                         className: "grid [grid-template-columns:175px_1fr] padding-y-large gap-xsmall",
                         labelClassName: "padding-top-small",
@@ -4290,7 +4296,7 @@
                             className: "flex flex-col [flex:1] gap-xsmall",
                             children: [(0, g.jsxs)("div", {
                                 className: "flex items-center gap-xsmall",
-                                children: [(0, g.jsx)(dI.f, {
+                                children: [(0, g.jsx)(dJ.f, {
                                     id: "price-offset",
                                     label: "",
                                     placeholder: e("Placeholder.AmountAbovePriceFloor"),
@@ -4299,17 +4305,17 @@
                                     value: s,
                                     onChange: L,
                                     fullWidth: !0
-                                }), (0, g.jsx)(dJ.f, {
+                                }), (0, g.jsx)(dK.f, {
                                     title: e("Tooltip.AmountAbovePriceFloor"),
-                                    children: (0, g.jsx)(dC.f, {
+                                    children: (0, g.jsx)(dD.f, {
                                         "aria-label": "price offset info",
                                         size: "small",
-                                        children: (0, g.jsx)(dE.f, {})
+                                        children: (0, g.jsx)(dF.f, {})
                                     })
                                 })]
                             }), (0, g.jsxs)("div", {
                                 className: "flex items-center gap-xsmall",
-                                children: [(0, g.jsx)(dI.f, {
+                                children: [(0, g.jsx)(dJ.f, {
                                     id: "price-floor-minimum",
                                     label: "",
                                     placeholder: e("Placeholder.DoNotPriceBelow"),
@@ -4318,26 +4324,26 @@
                                     value: v,
                                     onChange: M,
                                     fullWidth: !0
-                                }), (0, g.jsx)(dJ.f, {
+                                }), (0, g.jsx)(dK.f, {
                                     title: e("Tooltip.MinimumPriceFloor"),
-                                    children: (0, g.jsx)(dC.f, {
+                                    children: (0, g.jsx)(dD.f, {
                                         "aria-label": "minimum price info",
                                         size: "small",
-                                        children: (0, g.jsx)(dE.f, {})
+                                        children: (0, g.jsx)(dF.f, {})
                                     })
                                 })]
                             })]
                         })
-                    }), (0, g.jsx)(dR, {
+                    }), (0, g.jsx)(dS, {
                         label: e("Label.RegionalPricing"),
-                        children: (0, g.jsx)(dH.f, {
+                        children: (0, g.jsx)(dI.f, {
                             checked: x,
                             onChange: () => y(a => !a),
                             "aria-label": "Regional Pricing"
                         })
-                    }), (0, g.jsx)(dR, {
+                    }), (0, g.jsx)(dS, {
                         label: e("Label.SellInMarketplace"),
-                        children: (0, g.jsx)(dH.f, {
+                        children: (0, g.jsx)(dI.f, {
                             checked: z,
                             onChange: () => {
                                 let a = !z;
@@ -4345,22 +4351,22 @@
                             },
                             "aria-label": "Sell in Marketplace"
                         })
-                    }), (0, g.jsx)(dR, {
+                    }), (0, g.jsx)(dS, {
                         label: e("Label.SellInExperiences"),
-                        children: (0, g.jsx)(dH.f, {
+                        children: (0, g.jsx)(dI.f, {
                             checked: B,
                             onChange: () => C(a => !a),
                             "aria-label": "Sell in experiences"
                         })
                     }), B && (0, g.jsxs)(g.Fragment, {
-                        children: [(0, g.jsx)(dA.f, {}), (0, g.jsxs)("div", {
+                        children: [(0, g.jsx)(dB.f, {}), (0, g.jsxs)("div", {
                             className: "padding-y-large",
                             children: [(0, g.jsxs)("div", {
                                 className: "grid [grid-template-columns:175px_1fr] items-center",
                                 children: [(0, g.jsx)("span", {
                                     className: "text-label-large",
                                     children: e("Label.ExperienceLocations")
-                                }), (0, g.jsxs)(dG.f, {
+                                }), (0, g.jsxs)(dH.f, {
                                     row: !0,
                                     value: D,
                                     onChange: a => {
@@ -4368,18 +4374,18 @@
                                         ("all" === b || "specific" === b) && E(b)
                                     },
                                     className: "flex flex-row no-wrap gap-xsmall [margin-left:12px]",
-                                    children: [(0, g.jsx)(dB.f, {
+                                    children: [(0, g.jsx)(dC.f, {
                                         value: "all",
                                         disabled: !z,
-                                        control: (0, g.jsx)(dF.f, {
+                                        control: (0, g.jsx)(dG.f, {
                                             "aria-label": e("Label.AllGames"),
                                             size: "small"
                                         }),
                                         label: e("Label.AllGames"),
                                         className: "margin-right-medium"
-                                    }), (0, g.jsx)(dB.f, {
+                                    }), (0, g.jsx)(dC.f, {
                                         value: "specific",
-                                        control: (0, g.jsx)(dF.f, {
+                                        control: (0, g.jsx)(dG.f, {
                                             "aria-label": e("Label.SpecificExperiences"),
                                             size: "small"
                                         }),
@@ -4388,7 +4394,7 @@
                                 })]
                             }), "specific" === D && (0, g.jsxs)("div", {
                                 className: "[margin-left:187px] [margin-top:10px]",
-                                children: [(0, g.jsx)(dI.f, {
+                                children: [(0, g.jsx)(dJ.f, {
                                     id: "place-ids",
                                     label: "",
                                     placeholder: e("Placeholder.EnterExperienceIDs"),
@@ -4397,7 +4403,7 @@
                                     value: F,
                                     onChange: N,
                                     fullWidth: !0
-                                }), (0, g.jsx)(dK.f, {
+                                }), (0, g.jsx)(dL.f, {
                                     variant: "caption",
                                     className: "[opacity:0.6] block [margin-top:4px]",
                                     children: (0, g.jsx)("span", {
@@ -4409,7 +4415,7 @@
                     })]
                 }), (0, g.jsxs)("div", {
                     className: "flex padding-x-large padding-y-medium gap-small",
-                    children: [(0, g.jsx)(dw.f, {
+                    children: [(0, g.jsx)(dx.f, {
                         variant: "contained",
                         color: "primaryBrand",
                         onClick: K,
@@ -4417,7 +4423,7 @@
                         size: "large",
                         className: "[flex:1] radius-medium",
                         children: e("Action.Save")
-                    }), (0, g.jsx)(dw.f, {
+                    }), (0, g.jsx)(dx.f, {
                         variant: "contained",
                         color: "secondary",
                         onClick: d,
@@ -4428,17 +4434,17 @@
                 })]
             })
         },
-        dV = Object.values(Y.V),
-        dW = Object.values(dn.W),
-        dX = ["publishSettings"],
-        dY = a => {
+        dW = Object.values(Y.V),
+        dX = Object.values(dp.W),
+        dY = ["publishSettings"],
+        dZ = a => {
             let {
                 menuState: b
             } = a, {
                 translate: c
             } = (0, o.A)(), {
                 unifiedLogger: d
-            } = (0, ds.X)(), {
+            } = (0, dt.X)(), {
                 ready: e,
                 value: f
             } = (0, n.f)(au.D), {
@@ -4459,10 +4465,10 @@
             } = (0, as.f)(), [{
                 filterIndex: K,
                 publishSettings: L
-            }] = (0, ac.f)(["filterIndex", "publishSettings"]), M = (0, h.useContext)(Q).isResolving, [, N] = (0, ac.f)(dX), O = (0, h.useMemo)(() => {
+            }] = (0, ac.f)(["filterIndex", "publishSettings"]), M = (0, h.useContext)(Q).isResolving, [, N] = (0, ac.f)(dY), O = (0, h.useMemo)(() => {
                 let a = v.f.getAssetType(b);
                 return a !== q.f.AllCatalogAsset || Number(K) > 0 ? a : ao.K
-            }, [b, K]), P = aj(v.f.getAssetType(b)), R = P && f, T = (0, dt.j)(L), U = !!R && i && !M && !p && ("true" === T || "1" === T);
+            }, [b, K]), P = aj(v.f.getAssetType(b)), R = P && f, T = (0, du.j)(L), U = !!R && i && !M && !p && ("true" === T || "1" === T);
             (0, h.useEffect)(() => {
                 e && i && !M && void 0 !== T && (U || N({
                     publishSettings: null
@@ -4480,10 +4486,10 @@
                 {
                     isTaxonomyView: W,
                     isAvatarLooksView: X
-                } = (0, du.f)(),
+                } = (0, dv.f)(),
                 {
                     selection: Z
-                } = (0, dh.f)(W),
+                } = (0, di.f)(W),
                 $ = X || (null == Z ? void 0 : Z.lookType) !== void 0,
                 {
                     isSortable: _,
@@ -4498,11 +4504,11 @@
             }, [P, aa, B, C]);
             let ad = !_ && !ab && O !== q.f.MyExperiences && O !== q.f.SharedExperiences,
                 ae = (0, h.useCallback)(a => {
-                    if (O === q.f.MyExperiences || O === q.f.SharedExperiences) dV.includes(a) && y(b => ({
+                    if (O === q.f.MyExperiences || O === q.f.SharedExperiences) dW.includes(a) && y(b => ({
                         ...b,
                         [q.f.Place]: a
                     }));
-                    else dW.includes(a) && y(b => ({
+                    else dX.includes(a) && y(b => ({
                         ...b,
                         [O]: a
                     }))
@@ -4525,11 +4531,11 @@
                 ai = (0, h.useMemo)(() => ah ? Object.values(Y.V).map(a => ({
                     value: a,
                     labelKey: u.s[a]
-                })) : Object.values(dn.W).map(a => ({
+                })) : Object.values(dp.W).map(a => ({
                     value: a,
                     labelKey: u.R[a]
                 })), [ah]),
-                ak = (0, h.useMemo)(() => ah ? x[q.f.Place] : (0, dv.f)(O, x), [ah, x, O]);
+                ak = (0, h.useMemo)(() => ah ? x[q.f.Place] : (0, dw.f)(O, x), [ah, x, O]);
             if (ad) return null;
             let al = O === q.f.MyExperiences || O === q.f.SharedExperiences || ab || O === q.f.MeshPart,
                 am = O === q.f.MyExperiences || O === q.f.SharedExperiences,
@@ -4543,19 +4549,19 @@
                     children: [aq && (0, g.jsx)("span", {
                         className: "text-body-large margin-right-[16px]",
                         children: c("Label.ShowPrefix")
-                    }), O === q.f.MyExperiences && (0, g.jsx)(dr.f, {
+                    }), O === q.f.MyExperiences && (0, g.jsx)(ds.f, {
                         size: "Large",
                         placement: "Start",
                         label: c("Label.Public"),
                         isChecked: G,
                         onCheckedChange: () => H(a => !a)
-                    }), am && (0, g.jsx)(dr.f, {
+                    }), am && (0, g.jsx)(ds.f, {
                         size: "Large",
                         placement: "Start",
                         label: c("Label.Impacted"),
                         isChecked: D,
                         onCheckedChange: ag
-                    }), ab && O && (0, g.jsx)(dr.f, {
+                    }), ab && O && (0, g.jsx)(ds.f, {
                         size: "Large",
                         placement: "Start",
                         label: R ? c("Action.ShowArchived") : c("Label.Archived"),
@@ -4565,13 +4571,13 @@
                     }), ap && (0, g.jsxs)(g.Fragment, {
                         children: [(0, g.jsx)("span", {
                             className: "flex [height:20px] margin-x-[12px]",
-                            children: (0, g.jsx)(dp.f, {
+                            children: (0, g.jsx)(dq.f, {
                                 orientation: "vertical"
                             })
-                        }), (0, g.jsxs)(dq.V, {
+                        }), (0, g.jsxs)(dr.V, {
                             open: s,
                             onOpenChange: w,
-                            children: [(0, g.jsx)(dq.J, {
+                            children: [(0, g.jsx)(dr.J, {
                                 asChild: !0,
                                 children: (0, g.jsx)(F.f, {
                                     as: "button",
@@ -4581,14 +4587,14 @@
                                     isCircular: !0,
                                     ariaLabel: c("Label.Settings")
                                 })
-                            }), (0, g.jsx)(dq.T, {
+                            }), (0, g.jsx)(dr.T, {
                                 side: "bottom",
                                 align: "end",
                                 ariaLabel: c("Label.Settings"),
-                                children: (0, g.jsx)(cY.k, {
+                                children: (0, g.jsx)(cZ.k, {
                                     size: "Medium",
-                                    children: (0, g.jsx)(cY.T, {
-                                        children: R && (0, g.jsx)(cY.d, {
+                                    children: (0, g.jsx)(cZ.T, {
+                                        children: R && (0, g.jsx)(cZ.d, {
                                             value: "publish-settings",
                                             title: c("Action.StudioPublishSettings"),
                                             onSelect: () => {
@@ -4599,7 +4605,7 @@
                                 })
                             })]
                         })]
-                    }), an && (0, g.jsx)(dr.f, {
+                    }), an && (0, g.jsx)(ds.f, {
                         size: "Large",
                         placement: "Start",
                         label: c("Label.OnCreatorStore"),
@@ -4608,14 +4614,14 @@
                     })]
                 }), _ && (0, g.jsxs)("div", {
                     className: "flex flex-row items-center gap-xsmall [flex-wrap:nowrap]",
-                    children: [(0, g.jsx)(cX.x, {
+                    children: [(0, g.jsx)(cY.x, {
                         size: "Medium",
                         ariaLabel: c("Label.SortBy"),
                         placeholder: c("Label.SortBy"),
                         value: ak,
                         onValueChange: ae,
-                        children: (0, g.jsx)(cY.k, {
-                            children: ai.map(a => (0, g.jsx)(cY.d, {
+                        children: (0, g.jsx)(cZ.k, {
+                            children: ai.map(a => (0, g.jsx)(cZ.d, {
                                 value: a.value,
                                 title: c("Label.SortByOption", {
                                     sortOption: c(a.labelKey)
@@ -4630,13 +4636,13 @@
                         ariaLabel: c("Heading.SortOrder"),
                         onClick: af
                     })]
-                }), (0, g.jsx)(dU, {
+                }), (0, g.jsx)(dV, {
                     open: j || U,
                     onClose: V
                 }, l)]
             })
         },
-        dZ = a => {
+        d$ = a => {
             let {
                 menuState: b,
                 onMenuStateChange: c,
@@ -4645,16 +4651,16 @@
             return (0, g.jsxs)(g.Fragment, {
                 children: [b.menuItem.type === q.f.TShirt && (0, g.jsx)(aw, {}), (0, g.jsxs)("div", {
                     className: "flex justify-between padding-top-small",
-                    children: [b.menuItem.type === q.f.TShirt && (0, g.jsx)(dg, {}), !f && (0, g.jsx)("div", {
+                    children: [b.menuItem.type === q.f.TShirt && (0, g.jsx)(dh, {}), !f && (0, g.jsx)("div", {
                         className: "flex width-full padding-bottom-large [align-content:flex-start] [row-gap:12px] justify-between flex-row items-center wrap",
                         children: b.menuItem.type === q.f.Moments ? (0, g.jsxs)(g.Fragment, {
-                            children: [(0, g.jsx)(dc, {}), (0, g.jsx)(c9, {})]
+                            children: [(0, g.jsx)(dd, {}), (0, g.jsx)(da, {})]
                         }) : (0, g.jsxs)(g.Fragment, {
-                            children: [b.submenuItem && (0, g.jsx)(dm, {
+                            children: [b.submenuItem && (0, g.jsx)(dn, {
                                 menuState: b,
                                 onMenuStateChange: c,
                                 group: d
-                            }), (0, g.jsx)(dY, {
+                            }), (0, g.jsx)(dZ, {
                                 menuState: b
                             })]
                         })
@@ -4662,37 +4668,49 @@
                 })]
             })
         };
-    var d$ = a.i(396875),
-        d_ = a.i(83560),
-        d0 = a.i(576069),
-        d1 = a.i(134817);
-    let d2 = [],
-        d3 = new Date(0).toISOString(),
-        d4 = a => a.startsWith("Label.AbuseType."),
-        d5 = a => {
+    var d_ = a.i(396875),
+        d0 = a.i(83560),
+        d1 = a.i(576069),
+        d2 = a.i(134817);
+    let d3 = [],
+        d4 = new Date(0).toISOString(),
+        d5 = a => a.startsWith("Label.AbuseType."),
+        d6 = a => {
             var b, c;
             return {
                 momentId: a.uid,
                 description: null != (b = a.description) ? b : "",
                 experienceName: "",
-                modifiedAt: null != (c = a.uploadedAt) ? c : d3,
+                modifiedAt: null != (c = a.uploadedAt) ? c : d4,
                 status: aH,
                 moderation: {
                     violationUid: a.uid,
                     abuseTypeLabelKeys: a.abuseTypeLabelKeys,
                     ...null != a.uploadedAt ? {
                         uploadedAt: a.uploadedAt
+                    } : {},
+                    ...null != a.state ? {
+                        state: a.state
                     } : {}
                 }
             }
+        },
+        d7 = {
+            VIOLATION_STATE_INITIATED: "VIOLATION_STATE_INITIATED",
+            VIOLATION_STATE_APPEAL_ACTIVE: "VIOLATION_STATE_APPEAL_ACTIVE",
+            VIOLATION_STATE_APPEAL_ACCEPTED: "VIOLATION_STATE_APPEAL_ACCEPTED",
+            VIOLATION_STATE_APPEAL_DENIED: "VIOLATION_STATE_APPEAL_DENIED",
+            VIOLATION_STATE_UNSPECIFIED: "VIOLATION_STATE_INITIATED",
+            VIOLATION_STATE_EDUCATIONAL_PASS: "VIOLATION_STATE_INITIATED",
+            VIOLATION_STATE_INACTIVE: "VIOLATION_STATE_INITIATED"
         };
 
-    function d6(a) {
+    function d8(a) {
         return null != a.universeId ? a.universeId : "experienceId" in a && "number" == typeof a.experienceId ? a.experienceId : void 0
     }
-    var d7 = a.i(423357),
-        d8 = a.i(613632);
-    let d9 = (a, b) => {
+    var d9 = a.i(423357),
+        ea = a.i(613632);
+    let eb = (a, b) => {
             let {
                 user: c
             } = (0, R.f)(), {
@@ -4736,8 +4754,8 @@
                 }
             }, [a, d, i, g]), i) ? i : d ? j : null
         },
-        ea = "block width-full height-full max-w-full max-h-full object-contain",
-        eb = a => {
+        ec = "block width-full height-full max-w-full max-h-full object-contain",
+        ed = a => {
             let {
                 children: b
             } = a;
@@ -4747,15 +4765,15 @@
                 children: b
             })
         },
-        ec = a => {
+        ee = a => {
             let {
                 thumbnailUrl: b,
                 videoUrl: c
             } = a;
-            return c ? (0, g.jsx)(eb, {
+            return c ? (0, g.jsx)(ed, {
                 children: (0, g.jsx)("video", {
                     "aria-label": "Moment video preview",
-                    className: "radius-medium ".concat(ea),
+                    className: "radius-medium ".concat(ec),
                     controls: !0,
                     playsInline: !0,
                     poster: b,
@@ -4764,15 +4782,15 @@
                         kind: "captions"
                     })
                 })
-            }) : b ? (0, g.jsx)(eb, {
+            }) : b ? (0, g.jsx)(ed, {
                 children: (0, g.jsx)("img", {
                     alt: "Moment thumbnail preview",
-                    className: "radius-medium ".concat(ea),
+                    className: "radius-medium ".concat(ec),
                     src: b
                 })
-            }) : (0, g.jsx)(eb, {})
+            }) : (0, g.jsx)(ed, {})
         },
-        ed = (0, o.K)(a => {
+        ef = (0, o.K)(a => {
             var b, c, d;
             let {
                 moment: e,
@@ -4788,24 +4806,24 @@
                 translate: q
             } = (0, o.A)(), {
                 locale: r
-            } = (0, o.z)(), s = cC(), t = b8(r), [u, v] = (0, h.useState)(() => {
+            } = (0, o.z)(), s = cD(), t = b8(r), [u, v] = (0, h.useState)(() => {
                 var a, b, c, d;
                 let f;
                 return e && ((f = {
-                    id: null != (d = d6(c = e)) ? d : 0,
+                    id: null != (d = d8(c = e)) ? d : 0,
                     name: c.experienceName
                 }).id > 0 || (null != (a = null == (b = f.name) ? void 0 : b.length) ? a : 0) > 0) ? f : void 0
             }), [w, x] = (0, h.useState)(() => {
                 var a;
                 return null != (a = null == e ? void 0 : e.description) ? a : ""
-            }), [y, z] = (0, h.useState)(), A = null != (b = null != y ? y : null == e ? void 0 : e.locale) ? b : t, B = (null == e ? void 0 : e.status) === aG && !0 === e.hasLocalVideo, C = d9((null == e ? void 0 : e.status) === aG ? e.draftId : null, {
+            }), [y, z] = (0, h.useState)(), A = null != (b = null != y ? y : null == e ? void 0 : e.locale) ? b : t, B = (null == e ? void 0 : e.status) === aG && !0 === e.hasLocalVideo, C = eb((null == e ? void 0 : e.status) === aG ? e.draftId : null, {
                 enabled: f && B,
                 thumbnailUrl: null == e ? void 0 : e.thumbnailUrl,
                 videoUrl: null == e ? void 0 : e.videoUrl
             }), D = (0, h.useCallback)(() => {
                 e && !p && null == m && (null == k || k(e))
             }, [p, e, k, m]), E = (0, h.useCallback)(() => {
-                e && n !== cD(e) && (null == l || l(e))
+                e && n !== cE(e) && (null == l || l(e))
             }, [n, e, l]), F = (0, h.useCallback)(a => {
                 e && a.id && a.name && (v(a), null == j || j(e, {
                     experienceId: a.id,
@@ -4828,7 +4846,7 @@
                 a || I(), i(a)
             }, [I, i]);
             if (!e) return null;
-            let L = cD(e),
+            let L = cE(e),
                 M = null != m && m === L,
                 N = null != m,
                 O = null != n && n === L,
@@ -4838,24 +4856,24 @@
                 S = !P && null != k && (Q && B || M),
                 T = null != l,
                 U = w.length >= 140;
-            return (0, g.jsx)(d7.q, {
+            return (0, g.jsx)(d9.q, {
                 open: f,
                 onOpenChange: K,
-                children: (0, g.jsxs)(d7.U, {
+                children: (0, g.jsxs)(d9.U, {
                     closeLabel: q("Action.Close"),
                     largeScreenVariant: "side",
-                    children: [(0, g.jsx)(d7.L, {
+                    children: [(0, g.jsx)(d9.L, {
                         children: q("Heading.EditMoment")
-                    }), (0, g.jsxs)(d7.O, {
+                    }), (0, g.jsxs)(d9.O, {
                         className: "flex flex-col gap-y-medium padding-top-small padding-bottom-large",
-                        children: [(0, g.jsx)(ec, {
+                        children: [(0, g.jsx)(ee, {
                             thumbnailUrl: null != (c = null == C ? void 0 : C.thumbnailUrl) ? c : e.thumbnailUrl,
                             videoUrl: null != (d = null == C ? void 0 : C.videoUrl) ? d : e.videoUrl
                         }), R ? (0, g.jsx)(g.Fragment, {
-                            children: u ? (0, g.jsx)(cK, {
+                            children: u ? (0, g.jsx)(cL, {
                                 experience: u,
                                 onChangeExperience: () => v(void 0)
-                            }) : (0, g.jsx)(cW, {
+                            }) : (0, g.jsx)(cX, {
                                 onExperienceResolved: F
                             })
                         }) : u ? (0, g.jsxs)("div", {
@@ -4863,13 +4881,13 @@
                             children: [(0, g.jsx)("span", {
                                 className: "text-body-small content-muted",
                                 children: q("CreateMomentModal.ExperienceInput.Label")
-                            }), (0, g.jsx)(cK, {
+                            }), (0, g.jsx)(cL, {
                                 experience: u,
                                 hideTitle: !0
                             })]
                         }) : null, s ? (0, g.jsx)("div", {
                             className: "flex flex-col gap-y-xsmall width-full padding-top-small",
-                            children: R ? (0, g.jsx)(cZ, {
+                            children: R ? (0, g.jsx)(c$, {
                                 value: A,
                                 onChange: H,
                                 isDisabled: M
@@ -4885,7 +4903,7 @@
                         }) : null, (0, g.jsx)("div", {
                             className: "flex flex-col gap-y-xsmall width-full padding-top-small",
                             children: R ? (0, g.jsxs)(g.Fragment, {
-                                children: [(0, g.jsx)(d8.f, {
+                                children: [(0, g.jsx)(ea.f, {
                                     id: "edit-moment-description-".concat(L),
                                     label: q("MomentsTable.Header.Description"),
                                     rows: 3,
@@ -4911,7 +4929,7 @@
                                 })]
                             })
                         })]
-                    }), (0, g.jsx)(d7.$, {
+                    }), (0, g.jsx)(d9.$, {
                         className: "width-full",
                         children: (0, g.jsxs)("div", {
                             className: "flex gap-small width-full",
@@ -4942,22 +4960,22 @@
                 })
             })
         }, [ad.f.Creations, ad.f.Controls]);
-    var ee = a.i(953271),
-        ef = a.i(493924);
-    let eg = a => {
+    var eg = a.i(953271),
+        eh = a.i(493924);
+    let ei = a => {
         let {
             onCreateClick: b
         } = a, {
             translate: c
         } = (0, o.A)();
-        return (0, g.jsx)(ef.U, {
+        return (0, g.jsx)(eh.U, {
             title: c("Heading.ReachPlayersDirectlyInMoments"),
             size: "large",
             illustration: "videos",
             description: (0, g.jsxs)(g.Fragment, {
-                children: [c("Description.UploadExternalVideosToMoments"), " ", (0, g.jsx)(ee.f, {
+                children: [c("Description.UploadExternalVideosToMoments"), " ", (0, g.jsx)(eg.f, {
                     "aria-label": c("Label.LearnMore"),
-                    href: de.T,
+                    href: df.T,
                     target: "_blank",
                     rel: "noopener noreferrer",
                     variant: "Inline",
@@ -4975,14 +4993,25 @@
             })
         })
     };
-    var eh = a.i(260022),
-        ei = a.i(829238),
-        ej = a.i(590404),
-        ek = a.i(125677),
-        el = a.i(20227),
-        em = a.i(494601);
-    let en = "text/plain",
-        eo = a => {
+    var ej = a.i(260022),
+        ek = a.i(829238),
+        el = a.i(590404),
+        em = a.i(125677),
+        en = a.i(20227),
+        eo = a.i(494601);
+    let ep = {
+            [aE]: "bg-system-success",
+            [aF]: "bg-system-warning",
+            [aG]: "bg-surface-300"
+        },
+        eq = {
+            VIOLATION_STATE_INITIATED: "bg-system-alert",
+            VIOLATION_STATE_APPEAL_ACTIVE: "bg-system-warning",
+            VIOLATION_STATE_APPEAL_ACCEPTED: "bg-system-success",
+            VIOLATION_STATE_APPEAL_DENIED: "bg-system-alert"
+        },
+        er = "text/plain",
+        es = a => {
             let {
                 moment: b
             } = a, c = (() => {
@@ -5001,7 +5030,7 @@
                     mutateAsync: a,
                     isPending: b
                 } = (0, a5.f)({
-                    mutationFn: a => cA.createStaticLink(a)
+                    mutationFn: a => cB.createStaticLink(a)
                 });
                 return {
                     createMomentShareLink: (0, h.useCallback)(b => a(b), [a]),
@@ -5024,26 +5053,26 @@
                     await Promise.all([c, (async a => {
                         if ("u" < typeof ClipboardItem || "function" != typeof navigator.clipboard.write) return a.then(a => navigator.clipboard.writeText(a));
                         let b = a.then(a => new Blob([a], {
-                            type: en
+                            type: er
                         }));
                         return b.catch(() => {}), navigator.clipboard.write([new ClipboardItem({
-                            [en]: b
+                            [er]: b
                         })])
-                    })(c)]), b4(bY.CopyShareLink, a), (0, d_.c)({
+                    })(c)]), b4(bY.CopyShareLink, a), (0, d0.c)({
                         title: k
                     })
                 } catch (b) {
-                    b0(bY.CopyShareLink, b, a), (0, d_.c)({
+                    b0(bY.CopyShareLink, b, a), (0, d0.c)({
                         title: l
                     })
                 } finally {
                     i.current = !1
                 }
             }, [e, k, l, b]);
-            return c && b.status === aE && b.feedItemId ? (0, g.jsx)(ej.W, {
+            return c && b.status === aE && b.feedItemId ? (0, g.jsx)(el.W, {
                 position: "top-center",
                 title: j,
-                children: (0, g.jsx)(ej.y, {
+                children: (0, g.jsx)(el.y, {
                     asChild: !0,
                     children: (0, g.jsx)(F.f, {
                         ariaLabel: j,
@@ -5057,32 +5086,26 @@
                 })
             }) : null
         },
-        ep = {
-            [aE]: "bg-system-success",
-            [aF]: "bg-system-warning",
-            [aG]: "bg-surface-300",
-            [aH]: "bg-system-alert"
-        },
-        eq = a => {
+        et = a => {
             let {
-                status: b,
-                label: c
+                label: b,
+                dotClassName: c
             } = a;
             return (0, g.jsxs)("span", {
                 className: "inline-flex items-center gap-xsmall",
                 children: [(0, g.jsx)("span", {
                     "aria-hidden": !0,
-                    className: "size-[8px] radius-circle shrink-0 ".concat(ep[b]),
-                    "data-testid": "moment-status-dot-".concat(b)
+                    className: "size-[8px] radius-circle shrink-0 ".concat(c),
+                    "data-testid": "moment-status-dot"
                 }), (0, g.jsx)("span", {
-                    children: c
+                    children: b
                 })]
             })
         };
-    var er = a.i(458451),
-        es = a.i(218701),
-        et = a.i(363717);
-    let eu = (0, o.K)(a => {
+    var eu = a.i(458451),
+        ev = a.i(218701),
+        ew = a.i(363717);
+    let ex = (0, o.K)(a => {
             let b, {
                     moment: c
                 } = a,
@@ -5091,10 +5114,10 @@
                 } = (0, o.A)(),
                 {
                     user: e
-                } = (0, er.s)(),
+                } = (0, eu.s)(),
                 f = c.status === aG,
                 i = f && !0 === c.hasLocalVideo,
-                j = d9(f ? c.draftId : null, {
+                j = eb(f ? c.draftId : null, {
                     enabled: i,
                     thumbnailUrl: c.thumbnailUrl,
                     videoUrl: c.videoUrl
@@ -5121,13 +5144,13 @@
             }) : null != k ? (0, g.jsx)("div", {
                 className: "radius-small clip size-[48px]",
                 "data-testid": "moment-video-thumbnail-image",
-                children: (0, g.jsx)(es.x, {
+                children: (0, g.jsx)(ev.x, {
                     alt: "",
                     containerClass: "block",
                     imgClassName: "[object-fit:cover]",
-                    returnPolicy: es.X.PlaceHolder,
+                    returnPolicy: ev.X.PlaceHolder,
                     targetId: k,
-                    type: es.V.assetThumbnail
+                    type: ev.V.assetThumbnail
                 })
             }) : (0, g.jsx)("div", {
                 "aria-hidden": !0,
@@ -5145,8 +5168,8 @@
             }) : null != k && (s = (0, g.jsx)("div", {
                 "aria-label": n,
                 className: "radius-medium clip max-width-[500px] max-height-[500px] bg-surface-200",
-                children: (0, g.jsx)(et.g, {
-                    cmcdInstanceType: et.Q.CreatorDashboard,
+                children: (0, g.jsx)(ew.g, {
+                    cmcdInstanceType: ew.Q.CreatorDashboard,
                     cmcdUserId: null == e ? void 0 : e.id,
                     videoAssetId: String(k),
                     environment: "production",
@@ -5156,10 +5179,10 @@
                     loop: !0,
                     muted: !0
                 })
-            })), p) ? (0, g.jsxs)(dq.V, {
+            })), p) ? (0, g.jsxs)(dr.V, {
                 open: l,
                 onOpenChange: m,
-                children: [(0, g.jsx)(dq.r, {
+                children: [(0, g.jsx)(dr.r, {
                     asChild: !0,
                     children: (0, g.jsx)("button", {
                         "aria-label": n,
@@ -5171,7 +5194,7 @@
                         onBlur: r,
                         children: b
                     })
-                }), (0, g.jsx)(dq.T, {
+                }), (0, g.jsx)(dr.T, {
                     align: "start",
                     ariaLabel: n,
                     className: "outline-none",
@@ -5180,27 +5203,38 @@
                 })]
             }) : b
         }, [ad.f.Creations]),
-        ev = [10, 25, 50],
-        ew = {
+        ey = [10, 25, 50],
+        ez = {
+            [aE]: "MomentsTable.Pills.Active",
+            [aF]: "MomentsTable.Pills.Pending",
+            [aG]: "MomentsTable.Pills.Draft"
+        },
+        eA = {
+            VIOLATION_STATE_INITIATED: "MomentsTable.Status.Removed",
+            VIOLATION_STATE_APPEAL_ACTIVE: "MomentsTable.Status.AppealReceived",
+            VIOLATION_STATE_APPEAL_ACCEPTED: "MomentsTable.Status.AppealAccepted",
+            VIOLATION_STATE_APPEAL_DENIED: "MomentsTable.Status.AppealDenied"
+        },
+        eB = {
             [aE]: "MomentsTable.NoActiveMoments",
             [aG]: "MomentsTable.NoDraftMoments",
             [aH]: "MomentsTable.NoRemovedMoments"
         },
-        ex = a => {
+        eC = a => {
             let {
                 moment: b,
                 disabled: c,
                 onBlur: d
             } = a, {
                 translate: e
-            } = (0, o.A)(), f = cD(b), [i, j] = (0, h.useState)(b.description), k = i.length >= 140, l = (0, h.useCallback)(a => {
+            } = (0, o.A)(), f = cE(b), [i, j] = (0, h.useState)(b.description), k = i.length >= 140, l = (0, h.useCallback)(a => {
                 j(a.target.value)
             }, []), m = (0, h.useCallback)(a => {
                 d(b, a)
             }, [b, d]);
             return (0, g.jsxs)("div", {
                 className: "flex width-full flex-col gap-y-xsmall",
-                children: [(0, g.jsx)(cL.f, {
+                children: [(0, g.jsx)(cM.f, {
                     id: "moment-description-".concat(f),
                     "aria-label": e("MomentsTable.Header.Description"),
                     value: i,
@@ -5218,18 +5252,17 @@
                 })]
             })
         },
-        ey = a => {
-            let b, {
-                    moment: c,
-                    editLabel: d,
-                    publishingDraftId: e,
-                    isPublishDisabled: f,
-                    showMomentDetailColumns: i,
-                    showContentLanguageColumn: j,
-                    showModerationColumns: k,
-                    moreDetailsLabel: l,
-                    reportAppealsUrl: m,
-                    statusLabel: n,
+        eD = a => {
+            let b, c, {
+                    moment: d,
+                    editLabel: e,
+                    publishingDraftId: f,
+                    isPublishDisabled: i,
+                    showMomentDetailColumns: j,
+                    showContentLanguageColumn: k,
+                    showModerationColumns: l,
+                    moreDetailsLabel: m,
+                    reportAppealsUrl: n,
                     onEditMoment: p,
                     onDescriptionBlur: q,
                     onPublishMoment: r
@@ -5241,60 +5274,63 @@
                 {
                     locale: u
                 } = (0, o.z)(),
-                v = cD(c),
-                w = c.status === aG,
-                x = c.status === aH ? c.moderation : void 0,
+                v = cE(d),
+                w = d.status === aG,
+                x = d.status === aH ? d.moderation : void 0,
                 y = (0, h.useCallback)(() => {
-                    p(c)
-                }, [c, p]),
+                    p(d)
+                }, [d, p]),
                 z = (0, h.useCallback)(() => {
-                    c.status === aG && (null == r || r(c.draftId))
-                }, [c, r]),
+                    d.status === aG && (null == r || r(d.draftId))
+                }, [d, r]),
                 A = (0, h.useMemo)(() => {
                     var a;
-                    if (!k) return null;
-                    let b = (null != (a = null == x ? void 0 : x.abuseTypeLabelKeys) ? a : []).filter(d4);
+                    if (!l) return null;
+                    let b = (null != (a = null == x ? void 0 : x.abuseTypeLabelKeys) ? a : []).filter(d5);
                     return (b.length > 0 ? b : ["Label.AbuseType.Other"]).map(a => t(ad.f.NotApproved, a)).join(", ")
-                }, [x, k, t]),
-                B = null != x ? (b = x.violationUid, m ? "".concat(m, "#/v/").concat(encodeURIComponent(b)) : null) : null,
-                C = (0, g.jsx)(ei.d, {
-                    children: (0, g.jsx)(eq, {
-                        label: n,
-                        status: c.status
+                }, [x, l, t]),
+                B = null != x ? (b = x.violationUid, n ? "".concat(n, "#/v/").concat(encodeURIComponent(b)) : null) : null,
+                C = null != (c = null == x ? void 0 : x.state) ? d7[c] : "VIOLATION_STATE_INITIATED",
+                D = d.status === aH ? eA[C] : ez[d.status],
+                E = d.status === aH ? eq[C] : ep[d.status],
+                G = (0, g.jsx)(ek.d, {
+                    children: (0, g.jsx)(et, {
+                        label: s(D),
+                        dotClassName: E
                     })
                 });
-            return (0, g.jsxs)(ei.N, {
+            return (0, g.jsxs)(ek.N, {
                 isHoverable: !0,
                 "data-testid": "moment-row-".concat(v),
-                children: [(0, g.jsx)(ei.d, {
-                    children: (0, g.jsx)(eu, {
-                        moment: c
+                children: [(0, g.jsx)(ek.d, {
+                    children: (0, g.jsx)(ex, {
+                        moment: d
                     })
-                }), i ? (0, g.jsxs)(g.Fragment, {
-                    children: [(0, g.jsx)(ei.d, {
-                        children: c.experienceName
-                    }), (0, g.jsx)(ei.d, {
-                        children: c.status === aE ? (0, g.jsx)("span", {
+                }), j ? (0, g.jsxs)(g.Fragment, {
+                    children: [(0, g.jsx)(ek.d, {
+                        children: d.experienceName
+                    }), (0, g.jsx)(ek.d, {
+                        children: d.status === aE ? (0, g.jsx)("span", {
                             "data-testid": "moment-description-".concat(v),
-                            children: c.description || "-"
-                        }) : (0, g.jsx)(ex, {
-                            moment: c,
-                            disabled: null != e && e === v,
+                            children: d.description || "-"
+                        }) : (0, g.jsx)(eC, {
+                            moment: d,
+                            disabled: null != f && f === v,
                             onBlur: q
-                        }, "moment-description-".concat(v, "-").concat(c.modifiedAt))
+                        }, "moment-description-".concat(v, "-").concat(d.modifiedAt))
                     })]
-                }) : null, j ? (0, g.jsx)(ei.d, {
+                }) : null, k ? (0, g.jsx)(ek.d, {
                     children: (0, g.jsx)("span", {
                         "data-testid": "moment-content-language-".concat(v),
-                        children: b9(c.locale)
+                        children: b9(d.locale)
                     })
-                }) : null, k ? (0, g.jsxs)(g.Fragment, {
-                    children: [(0, g.jsx)(ei.d, {
+                }) : null, l ? (0, g.jsxs)(g.Fragment, {
+                    children: [(0, g.jsx)(ek.d, {
                         children: (0, g.jsx)("span", {
                             "data-testid": "moment-description-".concat(v),
-                            children: c.description || "-"
+                            children: d.description || "-"
                         })
-                    }), (0, g.jsx)(ei.d, {
+                    }), (0, g.jsx)(ek.d, {
                         children: (0, g.jsx)("span", {
                             "data-testid": "moment-upload-time-".concat(v),
                             children: (null == x ? void 0 : x.uploadedAt) != null && ((a, b) => {
@@ -5319,24 +5355,24 @@
                                 return "".concat(g("weekday"), ", ").concat(g("month"), " ").concat(g("day"), ", ").concat(g("hour"), ":").concat(g("minute")).concat(h)
                             })(x.uploadedAt, null != u ? u : o.v.English) || "-"
                         })
-                    }), (0, g.jsx)(ei.d, {
+                    }), (0, g.jsx)(ek.d, {
                         children: (0, g.jsx)("span", {
                             "data-testid": "moment-moderation-reason-".concat(v),
                             children: A
                         })
-                    }), C, (0, g.jsx)(ei.d, {
+                    }), G, (0, g.jsx)(ek.d, {
                         align: "end",
-                        children: null != B ? (0, g.jsx)(ej.W, {
+                        children: null != B ? (0, g.jsx)(el.W, {
                             position: "top-center",
-                            title: l,
-                            children: (0, g.jsx)(ej.y, {
+                            title: m,
+                            children: (0, g.jsx)(el.y, {
                                 asChild: !0,
                                 children: (0, g.jsx)(F.f, {
                                     as: "a",
                                     href: B,
                                     target: "_blank",
                                     rel: "noopener noreferrer",
-                                    ariaLabel: l,
+                                    ariaLabel: m,
                                     icon: "icon-regular-arrow-up-right-from-square",
                                     size: "Small",
                                     variant: "Utility",
@@ -5346,19 +5382,19 @@
                         }) : null
                     })]
                 }) : (0, g.jsxs)(g.Fragment, {
-                    children: [C, (0, g.jsx)(ei.d, {
+                    children: [G, (0, g.jsx)(ek.d, {
                         align: "end",
                         children: (0, g.jsxs)("div", {
                             className: "inline-flex items-center gap-xsmall",
-                            children: [(0, g.jsx)(eo, {
-                                moment: c
-                            }), (0, g.jsx)(ej.W, {
+                            children: [(0, g.jsx)(es, {
+                                moment: d
+                            }), (0, g.jsx)(el.W, {
                                 position: "top-center",
-                                title: d,
-                                children: (0, g.jsx)(ej.y, {
+                                title: e,
+                                children: (0, g.jsx)(el.y, {
                                     asChild: !0,
                                     children: (0, g.jsx)(F.f, {
-                                        ariaLabel: d,
+                                        ariaLabel: e,
                                         icon: "icon-regular-pencil",
                                         size: "Small",
                                         type: "button",
@@ -5366,11 +5402,11 @@
                                         onClick: y
                                     })
                                 })
-                            }), w && !0 === c.hasLocalVideo && r ? (0, g.jsx)(ax.f, {
+                            }), w && !0 === d.hasLocalVideo && r ? (0, g.jsx)(ax.f, {
                                 size: "Small",
                                 type: "button",
                                 variant: "Standard",
-                                isDisabled: f || null != e,
+                                isDisabled: i || null != f,
                                 onClick: z,
                                 children: s("Action.Publish")
                             }) : null]
@@ -5379,7 +5415,7 @@
                 })]
             })
         },
-        ez = (0, o.K)(a => {
+        eE = (0, o.K)(a => {
             let {
                 moments: b,
                 onEditMoment: c,
@@ -5399,91 +5435,78 @@
                     gridContainer: q,
                     createButtonContainer: r
                 }
-            } = (0, em.f)(), {
+            } = (0, eo.f)(), {
                 statusTab: s
-            } = cH(), t = cC(), u = (0, h.useCallback)(a => {
-                switch (a) {
-                    case aE:
-                        return n("MomentsTable.Pills.Active");
-                    case aF:
-                        return n("MomentsTable.Pills.Pending");
-                    case aG:
-                        return n("MomentsTable.Pills.Draft");
-                    case aH:
-                        return n("MomentsTable.Pills.Removed");
-                    default:
-                        return a
-                }
-            }, [n]), v = s === aE, w = s === aH, x = !w, y = t && !w, z = (0, h.useMemo)(() => s === aG ? b.filter(a => a.status === aG || a.status === aF) : b.filter(a => a.status === s), [b, s]), {
-                page: A,
-                rowsPerPage: B,
-                onPageChange: C,
-                onRowsPerPageChange: D
-            } = (0, el.f)({
-                count: z.length,
+            } = cI(), t = cD(), u = s === aE, v = s === aH, w = !v, x = t && !v, y = (0, h.useMemo)(() => s === aG ? b.filter(a => a.status === aG || a.status === aF) : b.filter(a => a.status === s), [b, s]), {
+                page: z,
+                rowsPerPage: A,
+                onPageChange: B,
+                onRowsPerPageChange: C
+            } = (0, en.f)({
+                count: y.length,
                 initialRowsPerPage: 10,
                 resetKey: s
             }), {
-                currentPage: E
-            } = (0, ek.f)(z, {
-                page: A,
-                rowsPerPage: B,
-                hasNextPage: !!v && k,
-                fetchNextPage: v ? l : void 0,
+                currentPage: D
+            } = (0, em.f)(y, {
+                page: z,
+                rowsPerPage: A,
+                hasNextPage: !!u && k,
+                fetchNextPage: u ? l : void 0,
                 fetchLimit: m
-            }), F = (0, h.useCallback)((a, b) => {
+            }), E = (0, h.useCallback)((a, b) => {
                 let c = b.target.value;
                 c !== a.description && d(a, {
                     description: c
                 })
-            }, [d]), G = (0, h.useCallback)(a => {
-                C(void 0, a)
-            }, [C]), I = n("Action.Edit"), J = p(ad.f.OAuth, "Label.OAuthMoreDetails"), K = (0, eh.h)("reportAppealsUrl", "production", "global"), L = (0, g.jsx)(ei.U, {
+            }, [d]), F = (0, h.useCallback)(a => {
+                B(void 0, a)
+            }, [B]), G = n("Action.Edit"), I = p(ad.f.OAuth, "Label.OAuthMoreDetails"), J = (0, ej.h)("reportAppealsUrl", "production", "global"), K = (0, g.jsx)(ek.U, {
                 children: n("MomentsTable.Header.Status")
-            }), M = 3 + 2 * !!x + +!!y + 3 * !!w;
+            }), L = 3 + 2 * !!w + +!!x + 3 * !!v;
             return (0, g.jsx)("div", {
                 className: q,
                 children: (0, g.jsx)("div", {
                     className: (0, H.q)(r, "flex flex-col gap-xlarge width-full self-stretch"),
                     children: (0, g.jsxs)("div", {
                         className: "flex flex-col gap-y-medium width-full",
-                        children: [(0, g.jsxs)(ei.s, {
+                        children: [(0, g.jsxs)(ek.s, {
                             className: "width-full",
                             variant: "Framed",
-                            children: [(0, g.jsx)(ei.E, {
-                                children: (0, g.jsxs)(ei.N, {
-                                    children: [(0, g.jsx)(ei.U, {
+                            children: [(0, g.jsx)(ek.E, {
+                                children: (0, g.jsxs)(ek.N, {
+                                    children: [(0, g.jsx)(ek.U, {
                                         children: n("MomentsTable.Header.Moments")
-                                    }), x ? (0, g.jsxs)(g.Fragment, {
-                                        children: [(0, g.jsx)(ei.U, {
+                                    }), w ? (0, g.jsxs)(g.Fragment, {
+                                        children: [(0, g.jsx)(ek.U, {
                                             children: n("MomentsTable.Header.ExperienceName")
-                                        }), (0, g.jsx)(ei.U, {
+                                        }), (0, g.jsx)(ek.U, {
                                             children: n("MomentsTable.Header.Description")
                                         })]
-                                    }) : null, y ? (0, g.jsx)(ei.U, {
+                                    }) : null, x ? (0, g.jsx)(ek.U, {
                                         children: n("CreateMomentModal.LanguageInput.Label")
-                                    }) : null, w ? (0, g.jsxs)(g.Fragment, {
-                                        children: [(0, g.jsx)(ei.U, {
+                                    }) : null, v ? (0, g.jsxs)(g.Fragment, {
+                                        children: [(0, g.jsx)(ek.U, {
                                             children: n("MomentsTable.Header.Description")
-                                        }), (0, g.jsx)(ei.U, {
+                                        }), (0, g.jsx)(ek.U, {
                                             children: p(ad.f.AppealsPortal, "Label.UploadTime")
-                                        }), (0, g.jsx)(ei.U, {
+                                        }), (0, g.jsx)(ek.U, {
                                             children: n("TableHeader.Reason")
-                                        }), L, (0, g.jsx)(ei.U, {
+                                        }), K, (0, g.jsx)(ek.U, {
                                             align: "end",
                                             children: " "
                                         })]
                                     }) : (0, g.jsxs)(g.Fragment, {
-                                        children: [L, (0, g.jsx)(ei.U, {
+                                        children: [K, (0, g.jsx)(ek.U, {
                                             align: "end",
                                             children: " "
                                         })]
                                     })]
                                 })
-                            }), (0, g.jsx)(ei.z, {
-                                children: 0 === z.length ? (0, g.jsx)(ei.N, {
-                                    children: (0, g.jsx)(ei.d, {
-                                        colSpan: M,
+                            }), (0, g.jsx)(ek.z, {
+                                children: 0 === y.length ? (0, g.jsx)(ek.N, {
+                                    children: (0, g.jsx)(ek.d, {
+                                        colSpan: L,
                                         align: "center",
                                         className: "padding-y-xxlarge",
                                         children: j && s !== aH ? (0, g.jsx)($.f, {
@@ -5493,39 +5516,38 @@
                                         }) : (0, g.jsx)("span", {
                                             className: "text-body-medium content-muted block padding-y-xxlarge",
                                             "data-testid": "moments-table-empty-filter-message",
-                                            children: n(ew[s])
+                                            children: n(eB[s])
                                         })
                                     })
-                                }) : E.map(a => (0, g.jsx)(ey, {
+                                }) : D.map(a => (0, g.jsx)(eD, {
                                     moment: a,
-                                    editLabel: I,
+                                    editLabel: G,
                                     publishingDraftId: f,
                                     isPublishDisabled: i,
-                                    showMomentDetailColumns: x,
-                                    showContentLanguageColumn: y,
-                                    showModerationColumns: w,
-                                    moreDetailsLabel: J,
-                                    reportAppealsUrl: K,
-                                    statusLabel: u(a.status),
+                                    showMomentDetailColumns: w,
+                                    showContentLanguageColumn: x,
+                                    showModerationColumns: v,
+                                    moreDetailsLabel: I,
+                                    reportAppealsUrl: J,
                                     onEditMoment: c,
-                                    onDescriptionBlur: F,
+                                    onDescriptionBlur: E,
                                     onPublishMoment: e
-                                }, cD(a)))
+                                }, cE(a)))
                             })]
-                        }), z.length > 0 ? (0, g.jsx)(ei.c, {
+                        }), y.length > 0 ? (0, g.jsx)(ek.c, {
                             paginationAriaLabel: "Pagination",
-                            page: A,
-                            rowsPerPage: B,
-                            totalRows: z.length,
-                            rowsPerPageOptions: ev,
-                            onPageChange: G,
-                            onRowsPerPageChange: D
+                            page: z,
+                            rowsPerPage: A,
+                            totalRows: y.length,
+                            rowsPerPageOptions: ey,
+                            onPageChange: F,
+                            onRowsPerPageChange: C
                         }) : null]
                     })
                 })
             })
         }, [ad.f.Creations, ad.f.Controls, ad.f.NotApproved, ad.f.AppealsPortal, ad.f.OAuth]),
-        eA = (0, o.K)(a => {
+        eF = (0, o.K)(a => {
             let {
                 onRetry: b
             } = a, {
@@ -5551,11 +5573,11 @@
                 })
             })
         }, [ad.f.Error]);
-    var eB = a.i(917852);
-    let eC = () => {
-            window.open(eB.Y, "_blank", "noopener,noreferrer")
+    var eG = a.i(917852);
+    let eH = () => {
+            window.open(eG.Y, "_blank", "noopener,noreferrer")
         },
-        eD = (0, o.K)(() => {
+        eI = (0, o.K)(() => {
             let {
                 translate: a
             } = (0, o.A)();
@@ -5565,7 +5587,7 @@
                 severity: "Warning",
                 hasCloseAffordance: !1,
                 primaryActionLabel: a("Label.VerifyId"),
-                onPrimaryAction: eC,
+                onPrimaryAction: eH,
                 "data-testid": "moments-id-verification-banner",
                 children: (0, g.jsxs)("div", {
                     className: "flex flex-col gap-xsmall",
@@ -5579,7 +5601,7 @@
                 })
             })
         }, [ad.f.Creations]),
-        eE = () => {
+        eJ = () => {
             var a;
             (() => {
                 let {
@@ -5603,7 +5625,7 @@
                 isLoading: f,
                 isError: i,
                 refetch: j
-            } = (0, d0.C)(), k = null != (a = null == e ? void 0 : e.creatorEligibility.includes(d$._.IdVerified)) && a, l = f || i || !k, m = !f && !i && !k, n = (0, h.useCallback)(() => {
+            } = (0, d1.C)(), k = null != (a = null == e ? void 0 : e.creatorEligibility.includes(d_._.IdVerified)) && a, l = f || i || !k, m = !f && !i && !k, n = (0, h.useCallback)(() => {
                 j()
             }, [j]), [p, q] = (0, h.useState)(!1), [r, s] = (0, h.useState)(null), [t, u] = (0, h.useState)({}), {
                 moments: v,
@@ -5619,7 +5641,7 @@
                     translate: b
                 } = (0, o.A)(), {
                     locale: c
-                } = (0, o.z)(), d = cC(), {
+                } = (0, o.z)(), d = cD(), {
                     user: e
                 } = (0, R.f)(), f = null == e ? void 0 : e.id, {
                     mutateAsync: g,
@@ -5674,7 +5696,7 @@
                                         URL.revokeObjectURL(b), c.removeAttribute("src"), c.load()
                                     }
                                 }(i), n = await async function(a) {
-                                    let b = cv.md5.create();
+                                    let b = cw.md5.create();
                                     for (let c = 0; c < a.size; c += 5242880) {
                                         let d = Math.min(c + 5242880, a.size);
                                         b.update(await a.slice(c, d).arrayBuffer())
@@ -5715,7 +5737,7 @@
                                     }
                                 }), q = null == (d = p.post) ? void 0 : d.operationId;
                                 if (null == q || "" === q) throw Error("Publish operation id is missing from the response");
-                                let r = null != (b = null == (e = p.uploads) ? void 0 : e.find(a => a.role === cw)) ? b : null == (f = p.uploads) ? void 0 : f[0];
+                                let r = null != (b = null == (e = p.uploads) ? void 0 : e.find(a => a.role === cx)) ? b : null == (f = p.uploads) ? void 0 : f[0];
                                 if (!(null == r ? void 0 : r.operationId)) throw Error("Create post response is missing the video upload target");
                                 let s = null != (c = r.uploadUrls) ? c : [];
                                 if (0 === s.length) throw Error("Create post response did not return any upload URLs");
@@ -5746,7 +5768,7 @@
                                 return await bT.postsCompletePost({
                                     postsCompletePostRequest: {
                                         uploads: [{
-                                            role: cw,
+                                            role: cx,
                                             operationId: r.operationId,
                                             parts: t
                                         }]
@@ -5778,7 +5800,7 @@
             } = function() {
                 let {
                     user: a
-                } = (0, R.f)(), b = (0, a2.d)(), c = null == a ? void 0 : a.id, d = cB(), {
+                } = (0, R.f)(), b = (0, a2.d)(), c = null == a ? void 0 : a.id, d = cC(), {
                     mutateAsync: e,
                     isPending: f,
                     variables: g
@@ -5816,26 +5838,26 @@
                         } = e;
                         null != c && function(a, b, c) {
                             let d = arguments.length > 3 && void 0 !== arguments[3] && arguments[3];
-                            a.setQueryData(cF(b, d), a => (null == a ? void 0 : a.pages.length) ? {
+                            a.setQueryData(cG(b, d), a => (null == a ? void 0 : a.pages.length) ? {
                                 ...a,
                                 pages: a.pages.map(a => ({
                                     ...a,
-                                    moments: a.moments.filter(a => cD(a) !== c)
+                                    moments: a.moments.filter(a => cE(a) !== c)
                                 }))
                             } : a)
-                        }(b, c, cD(f), d)
+                        }(b, c, cE(f), d)
                     }
                 });
                 return {
                     deleteMoment: (0, h.useCallback)(a => e({
                         moment: a
                     }), [e]),
-                    deletingMomentKey: f && null != g ? cD(g.moment) : null,
+                    deletingMomentKey: f && null != g ? cE(g.moment) : null,
                     isDeleting: f
                 }
             }(), {
                 statusTab: E
-            } = cH(), F = cG(), {
+            } = cI(), F = cH(), {
                 serverMoments: G,
                 isAllServerMomentsLoaded: H,
                 hasNextPage: I,
@@ -5864,9 +5886,9 @@
                     } = function() {
                         let {
                             user: a
-                        } = (0, R.f)(), b = null == a ? void 0 : a.id, c = cB();
+                        } = (0, R.f)(), b = null == a ? void 0 : a.id, c = cC();
                         return (0, a4.f)({
-                            queryKey: cF(b, c),
+                            queryKey: cG(b, c),
                             queryFn: null != b ? a => {
                                 let {
                                     pageParam: d
@@ -5886,9 +5908,9 @@
                     m = (0, h.useMemo)(() => c ? function(a) {
                         let b = new Map;
                         for (let c of a)
-                            for (let a of c.moments) b.set(cD(a), a);
+                            for (let a of c.moments) b.set(cE(a), a);
                         return [...b.values()]
-                    }(c.pages) : d2, [c]),
+                    }(c.pages) : d3, [c]),
                     n = null != (a = null == c ? void 0 : c.pages.length) ? a : 0,
                     o = (0, h.useCallback)(() => {
                         g({
@@ -5897,7 +5919,7 @@
                         })
                     }, [g]),
                     p = i && !k;
-                (0, d1.f)({
+                (0, d2.f)({
                     hasNextPage: p,
                     fetchNextPage: o,
                     disabled: e
@@ -5939,13 +5961,13 @@
                                     pageToken: b
                                 }),
                                 e = await d.raw.json();
-                            if (!cq(e)) break;
+                            if (!cr(e)) break;
                             for (let a of Array.isArray(e.violations) ? e.violations : []) {
-                                if (!ct(a)) continue;
-                                let b = cu(a);
+                                if (!cu(a)) continue;
+                                let b = cv(a);
                                 null != b && c.push(b)
                             }
-                            if (null == (b = cr(e, "next_page_token", "nextPageToken"))) break
+                            if (null == (b = cs(e, "next_page_token", "nextPageToken"))) break
                         }
                         return c
                     })(d) : a3.V,
@@ -5954,7 +5976,7 @@
                 })
             }({
                 enabled: T
-            }), Y = (0, h.useMemo)(() => (null != U ? U : []).map(d5), [U]), Z = (0, h.useCallback)(() => {
+            }), Y = (0, h.useMemo)(() => (null != U ? U : []).map(d6), [U]), Z = (0, h.useCallback)(() => {
                 X()
             }, [X]);
             (0, h.useEffect)(() => {
@@ -5965,7 +5987,7 @@
             let _ = (0, h.useMemo)(() => {
                     var a;
                     return a = [...G, ...v], a.map(a => {
-                        let b = t[cD(a)];
+                        let b = t[cE(a)];
                         return b ? {
                             ...a,
                             ...b
@@ -5998,8 +6020,8 @@
             let af = (0, h.useMemo)(() => {
                     var a;
                     if (!r) return null;
-                    let b = cD(r);
-                    return null != (a = _.find(a => cD(a) === b)) ? a : r
+                    let b = cE(r);
+                    return null != (a = _.find(a => cE(a) === b)) ? a : r
                 }, [r, _]),
                 ag = (0, h.useCallback)(a => {
                     s(a), q(!0)
@@ -6011,28 +6033,28 @@
                     Q()
                 }, [Q]),
                 aj = (0, h.useCallback)(() => {
-                    (0, d_.c)({
+                    (0, d0.c)({
                         title: b("Message.MomentPublishedError")
                     })
                 }, [b]),
                 ak = (0, h.useCallback)(() => {
-                    (0, d_.c)({
+                    (0, d0.c)({
                         title: b("Message.MomentUploading")
                     })
                 }, [b]),
                 al = (0, h.useCallback)(() => {
-                    (0, d_.c)({
+                    (0, d0.c)({
                         title: b("Message.MomentProcessing")
                     })
                 }, [b]),
                 am = (0, h.useCallback)(() => {
-                    (0, d_.c)({
+                    (0, d0.c)({
                         title: b("Message.MomentDeletedError")
                     })
                 }, [b]),
                 an = (0, h.useCallback)(async a => {
                     let b = a.status === aG,
-                        c = cD(a),
+                        c = cE(a),
                         e = {
                             ...b ? {
                                 draftId: a.draftId
@@ -6040,7 +6062,7 @@
                                 momentId: a.momentId,
                                 feedItemId: a.feedItemId
                             },
-                            experienceId: d6(a),
+                            experienceId: d8(a),
                             isLocalMoment: b,
                             userId: d
                         };
@@ -6059,7 +6081,7 @@
                 }, [C, x, am, d]),
                 ao = (0, h.useCallback)((a, b) => {
                     if (a.status === aG) return void w(a.draftId, b);
-                    let c = cD(a),
+                    let c = cE(a),
                         d = new Date().toISOString();
                     u(a => ({
                         ...a,
@@ -6085,7 +6107,7 @@
                     B.current = !0;
                     let c = {
                         draftId: a,
-                        experienceId: d6(b),
+                        experienceId: d8(b),
                         isLocalMoment: !0,
                         userId: d
                     };
@@ -6112,9 +6134,9 @@
                 })
             }) : !K || E === aG || T || ac ? !L || T || ac ? (0, g.jsxs)("div", {
                 className: "flex grow-1 flex-col gap-medium self-stretch width-full",
-                children: [i ? (0, g.jsx)(eA, {
+                children: [i ? (0, g.jsx)(eF, {
                     onRetry: n
-                }) : null, m ? (0, g.jsx)(eD, {}) : null, ac || T || !H ? (0, g.jsx)(ez, {
+                }) : null, m ? (0, g.jsx)(eI, {}) : null, ac || T || !H ? (0, g.jsx)(eE, {
                     moments: aa,
                     isLoadingMoreMoments: !H,
                     hasNextPage: I,
@@ -6127,10 +6149,10 @@
                     isPublishDisabled: l
                 }) : (0, g.jsx)("div", {
                     className: "flex grow-1 flex-col items-center justify-center self-stretch width-full",
-                    children: (0, g.jsx)(eg, {
-                        onCreateClick: c7
+                    children: (0, g.jsx)(ei, {
+                        onCreateClick: c8
                     })
-                }), (0, g.jsx)(ed, {
+                }), (0, g.jsx)(ef, {
                     moment: af,
                     open: p,
                     onOpenChange: ah,
@@ -6140,7 +6162,7 @@
                     publishingDraftId: z,
                     deletingMomentKey: D,
                     isPublishDisabled: l
-                }, af ? cD(af) : void 0)]
+                }, af ? cE(af) : void 0)]
             }) : (0, g.jsx)("div", {
                 className: "flex grow-1 flex-col items-center justify-center self-stretch width-full",
                 children: (0, g.jsx)($.f, {
@@ -6152,17 +6174,17 @@
                 onReload: ai
             })
         };
-    var eF = a.i(67243);
-    let eG = {
+    var eK = a.i(67243);
+    let eL = {
             width: "100%",
             height: "100%"
         },
-        eH = (0, eF.f)()(a => ({
+        eM = (0, eK.f)()(a => ({
             section: {
-                ...eG
+                ...eL
             },
             container: {
-                ...eG
+                ...eL
             },
             title: {
                 marginBottom: a.spacing(1),
@@ -6176,90 +6198,90 @@
                 padding: 0
             }
         })),
-        eI = (0, X.default)(() => a.A(202045), {
+        eN = (0, X.default)(() => a.A(202045), {
             loadableGenerated: {
                 modules: [623728]
             },
             ssr: !1
         }),
-        eJ = (0, X.default)(() => a.A(378869), {
+        eO = (0, X.default)(() => a.A(378869), {
             loadableGenerated: {
                 modules: [518808]
             },
             ssr: !1
         }),
-        eK = (0, X.default)(() => a.A(580854), {
+        eP = (0, X.default)(() => a.A(580854), {
             loadableGenerated: {
                 modules: [427685]
             },
             ssr: !1
         }),
-        eL = (0, X.default)(() => a.A(378864), {
+        eQ = (0, X.default)(() => a.A(378864), {
             loadableGenerated: {
                 modules: [48220]
             },
             ssr: !1
         }),
-        eM = (0, X.default)(() => a.A(114198), {
+        eR = (0, X.default)(() => a.A(114198), {
             loadableGenerated: {
                 modules: [595604]
             },
             ssr: !1
         }),
-        eN = (0, X.default)(() => a.A(558217), {
+        eS = (0, X.default)(() => a.A(558217), {
             loadableGenerated: {
                 modules: [333771]
             },
             ssr: !1
         }),
-        eO = (0, X.default)(() => a.A(546234), {
+        eT = (0, X.default)(() => a.A(546234), {
             loadableGenerated: {
                 modules: [82873]
             },
             ssr: !1
         }),
-        eP = (0, X.default)(() => a.A(85397), {
+        eU = (0, X.default)(() => a.A(85397), {
             loadableGenerated: {
                 modules: [973472]
             },
             ssr: !1
         }),
-        eQ = (0, X.default)(() => a.A(890748), {
+        eV = (0, X.default)(() => a.A(890748), {
             loadableGenerated: {
                 modules: [835459]
             },
             ssr: !1
         }),
-        eR = (0, X.default)(() => a.A(68996), {
+        eW = (0, X.default)(() => a.A(68996), {
             loadableGenerated: {
                 modules: [565869]
             },
             ssr: !1
         }),
-        eS = (0, X.default)(() => a.A(441969), {
+        eX = (0, X.default)(() => a.A(441969), {
             loadableGenerated: {
                 modules: [415945]
             },
             ssr: !1
         }),
-        eT = (0, X.default)(() => a.A(481709), {
+        eY = (0, X.default)(() => a.A(481709), {
             loadableGenerated: {
                 modules: [947274]
             },
             ssr: !1
         }),
-        eU = (0, X.default)(() => a.A(272047), {
+        eZ = (0, X.default)(() => a.A(272047), {
             loadableGenerated: {
                 modules: [616027]
             },
             ssr: !1
         });
 
-    function eV(a) {
+    function e$(a) {
         let b = (0, r.d)(a);
         return void 0 === b ? q.f.MyExperiences : (0, ae.s)(q.f, b) ? b : q.f.MyExperiences
     }
-    let eW = (0, o.K)(a => {
+    let e_ = (0, o.K)(a => {
             let {
                 creationsSection: b = y.R.Experiences,
                 currentGroup: c,
@@ -6306,8 +6328,8 @@
                     isResolving: z
                 } = (0, h.useContext)(Q),
                 A = x(),
-                B = (0, dj.f)(),
-                C = (0, dk.f)(),
+                B = (0, dk.f)(),
+                C = (0, dl.f)(),
                 {
                     translate: D,
                     ready: E
@@ -6320,7 +6342,7 @@
                     if (void 0 !== b && (0, ae.s)(q.f, b)) return b !== q.f.Showcase && aj(b) ? b : void 0
                 }(j.activeTab),
                 J = H || (0, ao.q)(j.activeTab) || void 0 !== I,
-                K = (0, h.useMemo)(() => v.f.getMenuState(J ? (0, ao.e)(j.activeTab) : eV(j.activeTab), G), [j.activeTab, G, J]);
+                K = (0, h.useMemo)(() => v.f.getMenuState(J ? (0, ao.e)(j.activeTab) : e$(j.activeTab), G), [j.activeTab, G, J]);
             (0, h.useEffect)(() => {
                 !n && (0, ao.q)(j.activeTab) && i({
                     activeTab: (0, ao.c)(ao.X),
@@ -6380,7 +6402,7 @@
                         section: R,
                         container: S
                     }
-                } = eH(),
+                } = eM(),
                 T = (0, h.useCallback)(a => {
                     if (K.menuItem === a.menuItem && K.submenuItem === a.submenuItem) return;
                     let b = v.f.getAssetType(a);
@@ -6393,9 +6415,9 @@
                     })
                 }, [K.menuItem, K.submenuItem, p]),
                 U = (0, h.useMemo)(() => {
-                    let a = eV(j.activeTab);
+                    let a = e$(j.activeTab);
                     if (void 0 === A && a === q.f.Moments || void 0 === C && a === q.f.Showcase || n) return K;
-                    let b = eV(j.activeTab) === q.f.TextDocument;
+                    let b = e$(j.activeTab) === q.f.TextDocument;
                     if (void 0 === B && b) return K;
                     let d = v.f.getValidMenuState(P, K, c, void 0, void 0, A, C, B);
                     if (d !== K) {
@@ -6425,22 +6447,22 @@
             let W = (0, at.c)(V, B),
                 X = (0, h.useMemo)(() => {
                     var a, b;
-                    return W ? (0, g.jsx)(eT, {
+                    return W ? (0, g.jsx)(eY, {
                         groupId: null == c ? void 0 : c.id,
                         useTabNavigationSpacing: !1,
                         userId: null == d ? void 0 : d.id
-                    }) : V === q.f.Decal ? (0, g.jsx)(eK, {
+                    }) : V === q.f.Decal ? (0, g.jsx)(eP, {
                         groupId: null == c ? void 0 : c.id
-                    }) : V === q.f.Animation ? (0, g.jsx)(eJ, {
+                    }) : V === q.f.Animation ? (0, g.jsx)(eO, {
                         groupId: null == c ? void 0 : c.id
-                    }) : V === q.f.Audio || V === q.f.Video ? (0, g.jsx)(eL, {
+                    }) : V === q.f.Audio || V === q.f.Video ? (0, g.jsx)(eQ, {
                         mediaAssetType: V,
                         groupId: null == c ? void 0 : c.id
-                    }) : V === q.f.Plugin ? (0, g.jsx)(eO, {
+                    }) : V === q.f.Plugin ? (0, g.jsx)(eT, {
                         groupId: null == c ? void 0 : c.id
-                    }) : V === q.f.Model ? (0, g.jsx)(eN, {
+                    }) : V === q.f.Model ? (0, g.jsx)(eS, {
                         groupId: null == c ? void 0 : c.id
-                    }) : V === q.f.MeshPart ? (0, g.jsx)(eM, {
+                    }) : V === q.f.MeshPart ? (0, g.jsx)(eR, {
                         groupId: null == c ? void 0 : c.id
                     }) : V === q.f.TextDocument ? (0, g.jsx)("div", {
                         className: "flex justify-center items-center padding-y-xxlarge",
@@ -6449,19 +6471,19 @@
                             size: "Large",
                             variant: "Indeterminate"
                         })
-                    }) : V === q.f.ShareLink ? (0, g.jsx)(eR, {}) : V === q.f.Moments ? (0, g.jsx)(eE, {}) : V === q.f.AssetPermissionRequests ? (0, g.jsx)(eU, {}) : V === q.f.Showcase ? (0, g.jsx)(eP, {
+                    }) : V === q.f.ShareLink ? (0, g.jsx)(eW, {}) : V === q.f.Moments ? (0, g.jsx)(eJ, {}) : V === q.f.AssetPermissionRequests ? (0, g.jsx)(eZ, {}) : V === q.f.Showcase ? (0, g.jsx)(eU, {
                         groupId: null == c ? void 0 : c.id
-                    }) : aj(V) ? (0, g.jsx)(eI, {
+                    }) : aj(V) ? (0, g.jsx)(eN, {
                         assetType: V,
                         groupId: null == c ? void 0 : c.id
-                    }) : V === q.f.Image || V === q.f.Mesh ? (0, g.jsx)(eQ, {
+                    }) : V === q.f.Image || V === q.f.Mesh ? (0, g.jsx)(eV, {
                         primitiveAssetType: V,
                         groupId: null == c ? void 0 : c.id
-                    }) : (0, g.jsx)(eS, {
+                    }) : (0, g.jsx)(eX, {
                         assetType: V,
                         creatorType: (null == c ? void 0 : c.id) ? Y.W.Group : Y.W.User,
                         creatorTargetId: null != (a = null != (b = null == c ? void 0 : c.id) ? b : null == d ? void 0 : d.id) ? a : 0,
-                        isTelemetryReady: w && E && !z && (null == d ? void 0 : d.id) !== void 0 && eV(j.activeTab) === V
+                        isTelemetryReady: w && E && !z && (null == d ? void 0 : d.id) !== void 0 && e$(j.activeTab) === V
                     })
                 }, [V, null == c ? void 0 : c.id, null == d ? void 0 : d.id, W, D, w, E, z, j.activeTab]);
             return (0, g.jsxs)(ag.U, {
@@ -6486,7 +6508,7 @@
                                 variant: "Indeterminate"
                             })
                         }) : (0, g.jsxs)(g.Fragment, {
-                            children: [!W && (0, g.jsx)(dZ, {
+                            children: [!W && (0, g.jsx)(d$, {
                                 menuState: U,
                                 onMenuStateChange: T,
                                 group: c
@@ -6495,22 +6517,22 @@
                     })
                 })]
             })
-        }, [ad.f.AssetTypes, ad.f.Controls, ad.f.Creations, ad.f.Error, ad.f.Navigation, ad.f.ShareLinksManagement, ad.f.ExperienceReleases, ad.f.Taxonomy]),
-        eX = a => {
+        }, [ad.f.AssetTypes, ad.f.Controls, ad.f.Creations, ad.f.Error, ad.f.Home, ad.f.Navigation, ad.f.ShareLinksManagement, ad.f.ExperienceReleases, ad.f.Taxonomy]),
+        e0 = a => {
             let {
                 creationsSection: b
             } = a, c = (0, t.W)(), {
                 user: d
             } = (0, R.f)();
             return (0, g.jsx)(W, {
-                children: (0, g.jsx)(eW, {
+                children: (0, g.jsx)(e_, {
                     creationsSection: b,
                     currentGroup: c,
                     currentUser: d
                 })
             })
         },
-        eY = a => {
+        e1 = a => {
             let {
                 children: b
             } = a;
@@ -6534,16 +6556,16 @@
             children: (0, g.jsx)(i.U, {
                 children: (0, g.jsx)(Q.Provider, {
                     value: d,
-                    children: (0, g.jsx)(eX, {
+                    children: (0, g.jsx)(e0, {
                         creationsSection: b
                     })
                 })
             })
         })
-    }, "g", 0, a => (0, g.jsx)(eY, {
+    }, "g", 0, a => (0, g.jsx)(e1, {
         children: a
     })], 869551)
 }]);
 
-//# debugId=94a4d168-15e6-01b0-f8fe-3240a3148ccc
-//# sourceMappingURL=09fdzm8u5zr7o.js.map
+//# debugId=d9259bee-0933-3b0f-4273-e49d938eee34
+//# sourceMappingURL=2jx8msj7itu3x.js.map
