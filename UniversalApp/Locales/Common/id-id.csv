@@ -3116,7 +3116,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,Hapus Avatar
 Feature.Catalog.Action.DescribeAvatar,Deskripsikan avatarmu (Opsional)
 Feature.Catalog.Action.Favorite,
-Feature.Catalog.Action.Favorites.BrowseMarketplace,Jelajahi Marketplace
+Feature.Catalog.Action.Favorites.BrowseMarketplace,Belanja di Marketplace
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,Opsi Item
 Feature.Catalog.Action.LoadMore,Tampilkan Lebih Banyak
@@ -5362,7 +5362,8 @@ Feature.Profile.Label.DisplayNameFailed,Nama display tidak dapat disimpan. Coba 
 Feature.Profile.Label.DisplayNameModalCaption,Nama display kamu hanya dapat diubah satu kali dalam 7 hari.
 Feature.Profile.Label.DisplayNameTooShort,Nama display harus terdiri dari minimum 3 karakter.
 Feature.Profile.Label.EditBackground,Edit Latar Belakang
-Feature.Profile.Label.InsigniaRobloxAdmin,Admin Roblox
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,Admin
 Feature.Profile.Label.InsigniaVerified,Terverifikasi
 Feature.Profile.Label.IsMakingGameIn,sedang membuat game di
 Feature.Profile.Label.IsMakingGameInBuild,sedang membuat game di Build
@@ -5552,6 +5553,7 @@ Feature.RobloxSubscription.Title.SubscribeToPlus,Subscribe ke Plus
 Feature.RobloxSubscription.Title.UnsupportedPlatform,Roblox Plus tidak tersedia di sini
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Body,Kamu dapat menjadi yang pertama bergabung ke acara ini.
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Title,Akses awal dengan Plus
+Feature.RobloxSubscription.Tooltip.PickSpawnEffect,Pilih efek spawn untuk memperindah tampilanmu dalam game.
 Feature.RobloxSubscription.label.week,minggu
 Feature.RobloxSubscription.label.weeks,
 Feature.SafetyDashboard.Heading.AccountStatus.V2,"Status akun, pelanggaran, dan banding"
@@ -5573,6 +5575,7 @@ Feature.Schools.Body.EnterCode,UNiDAYS sudah mengirim email berisi kode sekali p
 Feature.Schools.Body.UnidaysShare,Alamat emailmu tidak akan terlihat oleh orang lain.
 Feature.Schools.Body.UnidaysTerms,"Kami bermitra dengan UNiDAYS untuk memverifikasi alamat email sekolahmu. Dengan mengeklik ""Lanjutkan"", kamu menyetujui Ketentuan Layanan dan Kebijakan Privasi UNiDAYS."
 Feature.Schools.Body.UnidaysTermsCollege,"Dengan memilih Lanjutkan, kamu menyetujui Ketentuan Layanan UNiDAYS dan memahami bahwa UNiDAYS dapat menggunakan alamat email kampusmu sesuai dengan Kebijakan Privasi mereka."
+Feature.Schools.Body.UnidaysTermsUniversity,"Dengan memilih Lanjutkan, kamu menyetujui Ketentuan Layanan UNiDAYS dan memahami bahwa UNiDAYS dapat menggunakan alamat email kampusmu sesuai dengan Kebijakan Privasinya."
 Feature.Schools.Caption.AlumniGroupOnGraduate,"Setelah kamu lulus, kamu akan masuk di grup alumni {school}."
 Feature.Schools.Caption.RemovedOnGraduate,"Setelah kamu lulus, kamu akan dihapus dari {school}."
 Feature.Schools.Description.CantFindSchoolNotify,Kami akan beri tahu saat sekolahmu ada di Roblox.
@@ -5580,6 +5583,7 @@ Feature.Schools.Description.CantVerifySchool,"Berdasarkan informasi yang kamu be
 Feature.Schools.Description.ConnectWithFellowAlumni,Terhubung dengan sesama alumni
 Feature.Schools.Description.FeatureAvailableBody,Temukan teman dari sekolahmu.
 Feature.Schools.Description.FeatureAvailableBodyCollege,Temukan teman dari kampusmu.
+Feature.Schools.Description.FeatureAvailableBodyUniversity,Temukan teman dari universitasmu.
 Feature.Schools.Description.InviteFriendsExclusiveItem,Undang pengguna lain untuk melakukan verifikasi. Dapatkan item gratis saat sekolahmu diluncurkan.
 Feature.Schools.Description.InviteFriendsUnlockSooner,Bantu luncurkan grup alumni sekolahmu lebih cepat.
 Feature.Schools.Description.InviteOthersToVerify,Undang pengguna lain untuk melakukan verifikasi
@@ -5591,8 +5595,10 @@ Feature.Schools.Description.SchoolIsLiveBody,
 Feature.Schools.Description.SchoolUnavailableBody,Sekolah ini saat ini tidak tersedia di Roblox.
 Feature.Schools.Description.UpsellDisclaimer,Sekolahmu hanya akan terlihat oleh orang-orang dari sekolah yang sama. Kamu bisa memperbarui atau menghapus sekolahmu kapan saja.
 Feature.Schools.Description.UpsellDisclaimerCollege,Kampusmu hanya akan terlihat oleh orang-orang dari kampus yang sama. Kamu bisa memperbarui atau menghapus kampusmu kapan saja.
+Feature.Schools.Description.UpsellDisclaimerUniversity,Universitasmu hanya akan terlihat oleh pengguna dari universitas yang sama. Kamu bisa memperbarui atau menghapus universitasmu kapan saja.
 Feature.Schools.Description.UpsellTagline,"Jelajahi, berinteraksi, dan bermain bersama siswa terverifikasi dari sekolahmu."
 Feature.Schools.Description.UpsellTaglineCollege,"Jelajahi, berinteraksi, dan bermain bersama mahasiswa terverifikasi dari kampusmu."
+Feature.Schools.Description.UpsellTaglineUniversity,"Jelajahi, terhubung, dan bermain bersama mahasiswa terverifikasi dari universitasmu."
 Feature.Schools.Description.WaitlistAlumniBody,Semuanya sudah siap. Kami akan segera memberitahumu setelah grup alumni sekolahmu diluncurkan.
 Feature.Schools.Description.WaitlistBody,Kamu adalah anggota pendiri. Undang teman sekelasmu untuk meluncurkan sekolahmu bersama-sama.
 Feature.Schools.Error.AlreadyLinked,Alamat email ini sudah terhubung ke akun lain.
@@ -5612,11 +5618,13 @@ Feature.Schools.GiftForYou,Hadiah untukmu
 Feature.Schools.Heading.AddCollege,Tambahkan kampus
 Feature.Schools.Heading.AddSchool,Tambahkan sekolah
 Feature.Schools.Heading.AddSchoolNow,Gabung dengan teman sekelasmu
+Feature.Schools.Heading.AddUniversity,Tambahkan universitas
 Feature.Schools.Heading.CantFindSchool,Kami tidak dapat menemukan sekolahmu
 Feature.Schools.Heading.CantVerifySchool,Kami tidak dapat memverifikasi sekolahmu
 Feature.Schools.Heading.CheckYourEmail,Periksa emailmu
 Feature.Schools.Heading.EnterCollegeEmail,Masukkan email kampusmu
 Feature.Schools.Heading.EnterSchoolEmail,Masukkan email sekolahmu
+Feature.Schools.Heading.EnterUniversityEmail,Masukkan email universitasmu
 Feature.Schools.Heading.InviteYourClassmates,Undang teman sekelasmu
 Feature.Schools.Heading.InviteYourFriends,Undang teman-temanmu
 Feature.Schools.Heading.JoinClassmates,
@@ -5643,9 +5651,11 @@ Feature.Schools.Label.SuggestedEmail,Apakah maksudmu {email}?
 Feature.Schools.Label.UnlockAlumniGroup,Grup alumni pending
 Feature.Schools.Label.UpsellPerkFindFriends,Temukan teman dari sekolahmu
 Feature.Schools.Label.UpsellPerkFindFriendsCollege,Temukan teman dari kampusmu
+Feature.Schools.Label.UpsellPerkFindFriendsUniversity,Temukan teman dari universitasmu
 Feature.Schools.Label.UpsellPerkPlayAndChat,Lihat siapa yang sedang online dan bermain bersama dengan mudah
 Feature.Schools.Label.UpsellPerkTrends,Jelajahi yang sedang tren di sekolahmu
 Feature.Schools.Label.UpsellPerkTrendsCollege,Jelajahi yang sedang tren di kampusmu
+Feature.Schools.Label.UpsellPerkTrendsUniversity,Jelajahi yang sedang tren di universitasmu
 Feature.Schools.Placeholder.Email,Email siswa
 Feature.Schools.Placeholder.SchoolName,Nama sekolah
 Feature.Schools.Placeholder.SixDigitCode,

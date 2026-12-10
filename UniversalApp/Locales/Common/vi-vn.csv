@@ -3116,7 +3116,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,Mô tả avatar của bạn (Không bắt buộc)
 Feature.Catalog.Action.Favorite,
-Feature.Catalog.Action.Favorites.BrowseMarketplace,Ghé Chợ
+Feature.Catalog.Action.Favorites.BrowseMarketplace,Mua sắm trên Chợ
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,Tùy Chọn Vật Phẩm
 Feature.Catalog.Action.LoadMore,Tải Thêm
@@ -5364,7 +5364,8 @@ Feature.Profile.Label.DisplayNameFailed,Không thể lưu tên hiển thị. Vui
 Feature.Profile.Label.DisplayNameModalCaption,Bạn chỉ có thể đổi tên hiển thị một lần trong mỗi 7 ngày.
 Feature.Profile.Label.DisplayNameTooShort,Tên hiển thị phải có ít nhất 3 ký tự.
 Feature.Profile.Label.EditBackground,Chỉnh sửa nền
-Feature.Profile.Label.InsigniaRobloxAdmin,Quản trị viên Roblox
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,Quản trị viên
 Feature.Profile.Label.InsigniaVerified,Đã xác minh
 Feature.Profile.Label.IsMakingGameIn,đang tạo trò chơi trong mục
 Feature.Profile.Label.IsMakingGameInBuild,đang sáng tạo trò chơi bằng Tạo dựng
@@ -5554,6 +5555,7 @@ Feature.RobloxSubscription.Title.SubscribeToPlus,Đăng ký Plus
 Feature.RobloxSubscription.Title.UnsupportedPlatform,Gói Roblox Plus không hỗ trợ nền tảng này
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Body,Bạn có thể tham gia sự kiện sớm hơn những người khác.
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Title,Mua gói Plus để có quyền truy cập sớm
+Feature.RobloxSubscription.Tooltip.PickSpawnEffect,Chọn một hiệu ứng hồi sinh để bạn xuất hiện ấn tượng hơn trong trò chơi.
 Feature.RobloxSubscription.label.week,tuần
 Feature.RobloxSubscription.label.weeks,
 Feature.SafetyDashboard.Heading.AccountStatus.V2,"Trạng thái tài khoản, vi phạm và khiếu nại"
@@ -5575,6 +5577,7 @@ Feature.Schools.Body.EnterCode,UNiDAYS đã gửi email chứa mã dùng một l
 Feature.Schools.Body.UnidaysShare,Người khác sẽ không nhìn thấy địa chỉ email của bạn.
 Feature.Schools.Body.UnidaysTerms,"Chúng tôi hợp tác với UNiDAYS để xác minh địa chỉ email do trường bạn học cấp. Khi nhấp chuột vào ""Tiếp tục"", bạn đồng ý với Điều khoản dịch vụ và Chính sách quyền riêng tư của UNiDAYS."
 Feature.Schools.Body.UnidaysTermsCollege,"Khi chọn ""Tiếp tục"", bạn đồng ý với Điều khoản dịch vụ của UNiDAYS và xác nhận rằng UNiDAYS có thể sử dụng địa chỉ email do trường đại học của bạn cấp theo Chính sách quyền riêng tư của họ."
+Feature.Schools.Body.UnidaysTermsUniversity,
 Feature.Schools.Caption.AlumniGroupOnGraduate,"Sau khi tốt nghiệp, bạn sẽ ở trong nhóm cựu học sinh {school}."
 Feature.Schools.Caption.RemovedOnGraduate,"Sau khi tốt nghiệp, bạn sẽ bị xóa khỏi {school}."
 Feature.Schools.Description.CantFindSchoolNotify,Chúng tôi sẽ thông báo cho bạn khi trường học của bạn có trên Roblox.
@@ -5582,6 +5585,7 @@ Feature.Schools.Description.CantVerifySchool,"Dựa trên thông tin bạn đã 
 Feature.Schools.Description.ConnectWithFellowAlumni,Kết nối với những cựu học sinh khác
 Feature.Schools.Description.FeatureAvailableBody,Tìm bạn bè học cùng trường với bạn.
 Feature.Schools.Description.FeatureAvailableBodyCollege,Tìm bạn bè học cùng trường đại học với bạn.
+Feature.Schools.Description.FeatureAvailableBodyUniversity,Tìm bạn bè cùng trường đại học với bạn.
 Feature.Schools.Description.InviteFriendsExclusiveItem,Mời người khác xác minh. Nhận vật phẩm miễn phí khi trường học của bạn ra mắt.
 Feature.Schools.Description.InviteFriendsUnlockSooner,Giúp ra mắt nhóm cựu học sinh của trường bạn sớm hơn.
 Feature.Schools.Description.InviteOthersToVerify,Mời người khác xác minh
@@ -5593,8 +5597,10 @@ Feature.Schools.Description.SchoolIsLiveBody,
 Feature.Schools.Description.SchoolUnavailableBody,Trường học này hiện chưa hoạt động trên Roblox.
 Feature.Schools.Description.UpsellDisclaimer,Chỉ những người học cùng trường với bạn mới thấy trường bạn học. Bạn có thể cập nhật hoặc xóa thông tin trường học của mình bất cứ lúc nào.
 Feature.Schools.Description.UpsellDisclaimerCollege,Chỉ những người học cùng trường đại học với bạn mới thấy trường đại học của bạn. Bạn có thể cập nhật hoặc xóa thông tin trường đại học của mình bất cứ lúc nào.
+Feature.Schools.Description.UpsellDisclaimerUniversity,Chỉ những người học cùng trường mới thấy được thông tin trường đại học của bạn. Bạn có thể cập nhật hoặc xóa thông tin này bất cứ lúc nào.
 Feature.Schools.Description.UpsellTagline,"Khám phá, kết nối và vui chơi cùng những học sinh đã được xác minh là học cùng trường với bạn."
 Feature.Schools.Description.UpsellTaglineCollege,"Khám phá, kết nối và vui chơi với những sinh viên đã được xác minh là học cùng trường đại học với bạn."
+Feature.Schools.Description.UpsellTaglineUniversity,"Khám phá, kết nối và vui chơi với những sinh viên học cùng trường đã được xác minh."
 Feature.Schools.Description.WaitlistAlumniBody,Mọi thứ đã sẵn sàng. Chúng tôi sẽ thông báo cho bạn ngay khi nhóm cựu học sinh của trường bạn được ra mắt.
 Feature.Schools.Description.WaitlistBody,Bạn là thành viên sáng lập. Hãy mời bạn cùng lớp tham gia để cùng nhau ra mắt trường học của bạn.
 Feature.Schools.Error.AlreadyLinked,Địa chỉ email này đã được liên kết với một tài khoản khác.
@@ -5614,11 +5620,13 @@ Feature.Schools.GiftForYou,Quà tặng dành cho bạn
 Feature.Schools.Heading.AddCollege,Thêm trường đại học
 Feature.Schools.Heading.AddSchool,Thêm trường học
 Feature.Schools.Heading.AddSchoolNow,Tham gia với bạn cùng lớp
+Feature.Schools.Heading.AddUniversity,
 Feature.Schools.Heading.CantFindSchool,Chúng tôi không tìm thấy trường học của bạn
 Feature.Schools.Heading.CantVerifySchool,Chúng tôi không xác minh được trường học của bạn
 Feature.Schools.Heading.CheckYourEmail,Kiểm tra email của bạn
 Feature.Schools.Heading.EnterCollegeEmail,Nhập email do trường đại học của bạn cấp
 Feature.Schools.Heading.EnterSchoolEmail,Nhập email do trường bạn học cấp
+Feature.Schools.Heading.EnterUniversityEmail,Nhập email do trường cấp
 Feature.Schools.Heading.InviteYourClassmates,Mời bạn cùng lớp
 Feature.Schools.Heading.InviteYourFriends,
 Feature.Schools.Heading.JoinClassmates,
@@ -5645,9 +5653,11 @@ Feature.Schools.Label.SuggestedEmail,Ý bạn là {email}?
 Feature.Schools.Label.UnlockAlumniGroup,Nhóm cựu học sinh đang chờ xử lý
 Feature.Schools.Label.UpsellPerkFindFriends,Tìm bạn bè học cùng trường với bạn
 Feature.Schools.Label.UpsellPerkFindFriendsCollege,Tìm bạn bè học cùng trường đại học với bạn
+Feature.Schools.Label.UpsellPerkFindFriendsUniversity,Tìm bạn bè cùng trường đại học với bạn
 Feature.Schools.Label.UpsellPerkPlayAndChat,Dễ dàng biết ai đang trực tuyến để chơi cùng nhau
 Feature.Schools.Label.UpsellPerkTrends,Khám phá xu hướng tại trường bạn học
 Feature.Schools.Label.UpsellPerkTrendsCollege,Khám phá xu hướng tại trường đại học của bạn
+Feature.Schools.Label.UpsellPerkTrendsUniversity,Khám phá xu hướng ở trường đại học của bạn
 Feature.Schools.Placeholder.Email,Email học sinh/sinh viên
 Feature.Schools.Placeholder.SchoolName,Tên trường
 Feature.Schools.Placeholder.SixDigitCode,

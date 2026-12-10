@@ -3115,7 +3115,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,Descreva seu avatar (opcional)
 Feature.Catalog.Action.Favorite,Adicionar aos favoritos
-Feature.Catalog.Action.Favorites.BrowseMarketplace,Explorar o Mercado
+Feature.Catalog.Action.Favorites.BrowseMarketplace,Comprar no Mercado
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,Opções de item
 Feature.Catalog.Action.LoadMore,Carregar mais
@@ -5363,7 +5363,8 @@ Feature.Profile.Label.DisplayNameFailed,O nome de exibição não pode ser salvo
 Feature.Profile.Label.DisplayNameModalCaption,Seu nome de exibição só pode ser alterado uma vez a cada 7 dias.
 Feature.Profile.Label.DisplayNameTooShort,
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,Administrador da Roblox
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,Administrador
 Feature.Profile.Label.InsigniaVerified,Verificado
 Feature.Profile.Label.IsMakingGameIn,está criando um jogo com a função
 Feature.Profile.Label.IsMakingGameInBuild,está criando um jogo com a função Criar
@@ -5552,6 +5553,7 @@ Feature.RobloxSubscription.Title.SubscribeToPlus,Assine o Plus
 Feature.RobloxSubscription.Title.UnsupportedPlatform,O Roblox Plus não está disponível aqui
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Body,Você pode participar do evento antes de todos os outros.
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Title,Acesso antecipado com o Plus
+Feature.RobloxSubscription.Tooltip.PickSpawnEffect,Escolha um efeito de surgimento para melhorar sua aparência em um jogo.
 Feature.RobloxSubscription.label.week,semana
 Feature.RobloxSubscription.label.weeks,semanas
 Feature.SafetyDashboard.Heading.AccountStatus.V2,"Status da conta, violações e recursos"
@@ -5573,6 +5575,7 @@ Feature.Schools.Body.EnterCode,A UNiDAYS enviou um e-mail com seu código de uso
 Feature.Schools.Body.UnidaysShare,Seu endereço de e-mail não ficará visível para outras pessoas.
 Feature.Schools.Body.UnidaysTerms,"Fizemos uma parceria com a UNiDAYS para fazer a verificação do seu endereço de e-mail da escola. Ao clicar em “Continuar”, você concorda com os Termos de Serviço e a Política de Privacidade da UNiDAYS."
 Feature.Schools.Body.UnidaysTermsCollege,"Ao selecionar Continuar, você concorda com os Termos de Serviço da UNiDAYS e reconhece que a UNiDAYS pode usar seu endereço de e-mail da faculdade de acordo com sua Política de Privacidade."
+Feature.Schools.Body.UnidaysTermsUniversity,"Ao selecionar Continuar, você concorda com os Termos de Serviço da UNiDAYS e reconhece que a UNiDAYS pode usar seu endereço de e-mail da universidade de acordo com sua Política de Privacidade."
 Feature.Schools.Caption.AlumniGroupOnGraduate,"Depois que você se formar, fará parte do grupo de ex-alunos da {school}."
 Feature.Schools.Caption.RemovedOnGraduate,"Depois que você se formar, não fará mais parte da escola {school}."
 Feature.Schools.Description.CantFindSchoolNotify,Notificaremos você quando sua escola estiver na Roblox.
@@ -5580,6 +5583,7 @@ Feature.Schools.Description.CantVerifySchool,"Com base nas informações que voc
 Feature.Schools.Description.ConnectWithFellowAlumni,Interaja com outros ex-alunos
 Feature.Schools.Description.FeatureAvailableBody,Encontre amigos da sua escola.
 Feature.Schools.Description.FeatureAvailableBodyCollege,Encontre amigos da sua faculdade.
+Feature.Schools.Description.FeatureAvailableBodyUniversity,Encontre amigos da sua universidade.
 Feature.Schools.Description.InviteFriendsExclusiveItem,Convide outras pessoas para fazerem a verificação. Receba um item grátis quando sua escola for lançada.
 Feature.Schools.Description.InviteFriendsUnlockSooner,Ajude a lançar o grupo de ex-alunos da sua escola mais rápido.
 Feature.Schools.Description.InviteOthersToVerify,Convide outros para fazerem a verificação
@@ -5591,8 +5595,10 @@ Feature.Schools.Description.SchoolIsLiveBody,
 Feature.Schools.Description.SchoolUnavailableBody,Esta escola não está disponível na Roblox no momento.
 Feature.Schools.Description.UpsellDisclaimer,Sua escola só ficará visível para pessoas da mesma escola. Você pode atualizar ou remover sua escola a qualquer momento.
 Feature.Schools.Description.UpsellDisclaimerCollege,Sua faculdade só ficará visível para pessoas da mesma faculdade. Você pode atualizar ou remover sua faculdade a qualquer momento.
+Feature.Schools.Description.UpsellDisclaimerUniversity,Sua universidade só ficará visível para pessoas da mesma universidade. Você pode atualizar ou remover sua universidade a qualquer momento.
 Feature.Schools.Description.UpsellTagline,"Conheça, interaja e jogue com alunos da sua escola que foram confirmados."
 Feature.Schools.Description.UpsellTaglineCollege,"Conheça, interaja e jogue com alunos da sua faculdade que foram confirmados."
+Feature.Schools.Description.UpsellTaglineUniversity,"Conheça, interaja e jogue com alunos da sua universidade que foram confirmados."
 Feature.Schools.Description.WaitlistAlumniBody,Tudo pronto. Vamos informar você assim que o grupo de ex-alunos da sua escola for lançado.
 Feature.Schools.Description.WaitlistBody,Você é um membro fundador. Convide seus colegas para lançar sua escola juntos.
 Feature.Schools.Error.AlreadyLinked,Este endereço de e-mail já está vinculado a outra conta.
@@ -5612,11 +5618,13 @@ Feature.Schools.GiftForYou,Um presente para você
 Feature.Schools.Heading.AddCollege,Adicionar faculdade
 Feature.Schools.Heading.AddSchool,Adicionar escola
 Feature.Schools.Heading.AddSchoolNow,Junte-se aos seus colegas
+Feature.Schools.Heading.AddUniversity,Adicionar universidade
 Feature.Schools.Heading.CantFindSchool,Não conseguimos encontrar sua escola
 Feature.Schools.Heading.CantVerifySchool,Não conseguimos verificar sua escola
 Feature.Schools.Heading.CheckYourEmail,Faça a verificação do seu e-mail
 Feature.Schools.Heading.EnterCollegeEmail,Digite o e-mail da sua faculdade
 Feature.Schools.Heading.EnterSchoolEmail,Digite o e-mail da sua escola
+Feature.Schools.Heading.EnterUniversityEmail,
 Feature.Schools.Heading.InviteYourClassmates,Convide seus colegas
 Feature.Schools.Heading.InviteYourFriends,Convide seus amigos
 Feature.Schools.Heading.JoinClassmates,
@@ -5643,9 +5651,11 @@ Feature.Schools.Label.SuggestedEmail,Você quis dizer {email}?
 Feature.Schools.Label.UnlockAlumniGroup,Grupo de ex-alunos pendente
 Feature.Schools.Label.UpsellPerkFindFriends,Encontre amigos da sua escola
 Feature.Schools.Label.UpsellPerkFindFriendsCollege,Encontre amigos da sua faculdade
+Feature.Schools.Label.UpsellPerkFindFriendsUniversity,Encontre amigos da sua universidade
 Feature.Schools.Label.UpsellPerkPlayAndChat,É muito simples ver quem está online para jogar
 Feature.Schools.Label.UpsellPerkTrends,Descubra o que está em alta na sua escola
 Feature.Schools.Label.UpsellPerkTrendsCollege,Descubra o que está em alta na sua faculdade
+Feature.Schools.Label.UpsellPerkTrendsUniversity,Descubra o que está em alta na sua universidade
 Feature.Schools.Placeholder.Email,E-mail do aluno
 Feature.Schools.Placeholder.SchoolName,Nome da escola
 Feature.Schools.Placeholder.SixDigitCode,

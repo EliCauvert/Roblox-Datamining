@@ -5553,6 +5553,7 @@ Feature.RobloxSubscription.Title.SubscribeToPlus,Plusを定期購入する
 Feature.RobloxSubscription.Title.UnsupportedPlatform,Roblox Plusはこちらではご利用いただけません
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Body,誰よりも先にイベントに参加できます。
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Title,Plusで早期アクセス
+Feature.RobloxSubscription.Tooltip.PickSpawnEffect,スポーンエフェクトを選んで、ゲーム内での見た目を強化しましょう。
 Feature.RobloxSubscription.label.week,週
 Feature.RobloxSubscription.label.weeks,
 Feature.SafetyDashboard.Heading.AccountStatus.V2,アカウント状況、違反、異議申し立て

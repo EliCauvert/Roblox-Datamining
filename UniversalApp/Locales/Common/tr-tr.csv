@@ -3072,7 +3072,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,Avatarı Sil
 Feature.Catalog.Action.DescribeAvatar,Avatarını tarif et (İsteğe Bağlı)
 Feature.Catalog.Action.Favorite,Favori
-Feature.Catalog.Action.Favorites.BrowseMarketplace,Pazar Yerine Göz At
+Feature.Catalog.Action.Favorites.BrowseMarketplace,Pazar Yeri'nde Alışveriş Yap
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,Öğe Seçenekleri
 Feature.Catalog.Action.LoadMore,Daha Fazlasını Yükle
@@ -5320,7 +5320,8 @@ Feature.Profile.Label.DisplayNameFailed,Görünen ad kaydedilemiyor. Tekrar dene
 Feature.Profile.Label.DisplayNameModalCaption,Görünen adın yalnızca 7 günde bir kez değiştirilebilir.
 Feature.Profile.Label.DisplayNameTooShort,Görünen ad en az 3 karakterden oluşmalı.
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,Roblox Yöneticisi
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,Yönetici
 Feature.Profile.Label.InsigniaVerified,Doğrulandı
 Feature.Profile.Label.IsMakingGameIn,şurada bir oyun oluşturuyor:
 Feature.Profile.Label.IsMakingGameInBuild,İnşa Et'te bir oyun oluşturuyor
@@ -5510,6 +5511,7 @@ Feature.RobloxSubscription.Title.SubscribeToPlus,Plus'a abone ol
 Feature.RobloxSubscription.Title.UnsupportedPlatform,Roblox Plus burada kullanılamıyor
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Body,Etkinliğe herkesten önce katılabilirsin.
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Title,Plus ile erken erişim
+Feature.RobloxSubscription.Tooltip.PickSpawnEffect,Bir oyunda nasıl göründüğünü iyileştirmek için bir yeniden doğma alanı efekti seç.
 Feature.RobloxSubscription.label.week,hafta
 Feature.RobloxSubscription.label.weeks,
 Feature.SafetyDashboard.Heading.AccountStatus.V2,"Hesap durumu, ihlaller ve itirazlar"
@@ -5531,6 +5533,7 @@ Feature.Schools.Body.EnterCode,"UNiDAYS, tek kullanımlık kodunu içeren bir e-
 Feature.Schools.Body.UnidaysShare,E-posta adresin başkaları tarafından görülmeyecek.
 Feature.Schools.Body.UnidaysTerms,"Okul e-posta adresini doğrulamak için UNiDAYS ile iş birliği yapıyoruz. ""Devam Et"" düğmesine tıklayarak UNiDAYS'in Hizmet Koşullarını ve Gizlilik Politikasını kabul etmiş olursun."
 Feature.Schools.Body.UnidaysTermsCollege,"""Devam et""i seçerek UNiDAYS Hizmet Koşulları'nı kabul etmiş ve UNiDAYS'in üniversite e-posta adresini Gizlilik Politikası uyarınca kullanabileceğini onaylamış olursun."
+Feature.Schools.Body.UnidaysTermsUniversity,
 Feature.Schools.Caption.AlumniGroupOnGraduate,Mezun olduğunda {school} mezunlar grubuna katılacaksın.
 Feature.Schools.Caption.RemovedOnGraduate,Mezun olduğunda {school} okulundan çıkarılacaksın.
 Feature.Schools.Description.CantFindSchoolNotify,Okulun Roblox'ta olduğunda seni bilgilendireceğiz.
@@ -5538,6 +5541,7 @@ Feature.Schools.Description.CantVerifySchool,Sağladığın bilgilere dayanarak 
 Feature.Schools.Description.ConnectWithFellowAlumni,Diğer mezunlarla bağlantı kur
 Feature.Schools.Description.FeatureAvailableBody,Okulundan arkadaşlarını bul.
 Feature.Schools.Description.FeatureAvailableBodyCollege,Üniversitenden arkadaşlarını bul.
+Feature.Schools.Description.FeatureAvailableBodyUniversity,
 Feature.Schools.Description.InviteFriendsExclusiveItem,Doğrulama için başkalarını davet et. Okulun kullanıma sunulduğunda ücretsiz bir öğe kazan.
 Feature.Schools.Description.InviteFriendsUnlockSooner,Okulunun mezunlar grubunun daha kısa sürede kullanıma sunulmasına yardımcı ol.
 Feature.Schools.Description.InviteOthersToVerify,Başkalarını doğrulamaya davet et
@@ -5549,8 +5553,10 @@ Feature.Schools.Description.SchoolIsLiveBody,
 Feature.Schools.Description.SchoolUnavailableBody,Bu okul şu anda Roblox'ta mevcut değil.
 Feature.Schools.Description.UpsellDisclaimer,Okulun yalnızca aynı okuldan insanlar tarafından görülebilir. Okulunu istediğin zaman güncelleyebilir veya kaldırabilirsin.
 Feature.Schools.Description.UpsellDisclaimerCollege,Üniversiten yalnızca aynı üniversiteden insanlar tarafından görülebilir. Üniversiteni istediğin zaman güncelleyebilir veya kaldırabilirsin.
+Feature.Schools.Description.UpsellDisclaimerUniversity,
 Feature.Schools.Description.UpsellTagline,"Okulundaki doğrulanmış öğrencileri keşfet, onlarla bağlantı kur ve oyna."
 Feature.Schools.Description.UpsellTaglineCollege,"Üniversitendeki doğrulanmış öğrencileri keşfet, onlarla bağlantı kur ve oyna."
+Feature.Schools.Description.UpsellTaglineUniversity,
 Feature.Schools.Description.WaitlistAlumniBody,Artık tamamen hazırsın. Okulunun mezunlar grubu kullanıma sunulur sunulmaz seni bilgilendireceğiz.
 Feature.Schools.Description.WaitlistBody,Kurucu üyesin. Okulunuzu birlikte kullanıma sunmak için sınıf arkadaşlarını davet et.
 Feature.Schools.Error.AlreadyLinked,Bu e-posta adresi zaten başka bir hesaba bağlı.
@@ -5570,11 +5576,13 @@ Feature.Schools.GiftForYou,Senin için bir hediye
 Feature.Schools.Heading.AddCollege,Üniversite ekle
 Feature.Schools.Heading.AddSchool,Okul ekle
 Feature.Schools.Heading.AddSchoolNow,Sınıf arkadaşlarına katıl
+Feature.Schools.Heading.AddUniversity,
 Feature.Schools.Heading.CantFindSchool,Okulunu bulamıyoruz
 Feature.Schools.Heading.CantVerifySchool,Okulunu doğrulayamıyoruz
 Feature.Schools.Heading.CheckYourEmail,E-postanı kontrol et
 Feature.Schools.Heading.EnterCollegeEmail,Üniversite e-posta adresini gir
 Feature.Schools.Heading.EnterSchoolEmail,Okul e-posta adresini gir
+Feature.Schools.Heading.EnterUniversityEmail,
 Feature.Schools.Heading.InviteYourClassmates,Sınıf arkadaşlarını davet et
 Feature.Schools.Heading.InviteYourFriends,Arkadaşlarını davet et
 Feature.Schools.Heading.JoinClassmates,
@@ -5601,9 +5609,11 @@ Feature.Schools.Label.SuggestedEmail,Bunu mu demek istedin: {email}?
 Feature.Schools.Label.UnlockAlumniGroup,Mezun grubu beklemede
 Feature.Schools.Label.UpsellPerkFindFriends,Okulundan arkadaşlarını bul
 Feature.Schools.Label.UpsellPerkFindFriendsCollege,Üniversitenden arkadaşlarını bul
+Feature.Schools.Label.UpsellPerkFindFriendsUniversity,
 Feature.Schools.Label.UpsellPerkPlayAndChat,Kimin çevrimiçi olduğunu gör ve kolayca birlikte oyna
 Feature.Schools.Label.UpsellPerkTrends,Okulundaki trendleri keşfet
 Feature.Schools.Label.UpsellPerkTrendsCollege,Üniversitenizdeki trendleri keşfedin
+Feature.Schools.Label.UpsellPerkTrendsUniversity,Üniversitendeki trendleri keşfet
 Feature.Schools.Placeholder.Email,Öğrenci e-postası
 Feature.Schools.Placeholder.SchoolName,Okul adı
 Feature.Schools.Placeholder.SixDigitCode,6 basamaklı kod

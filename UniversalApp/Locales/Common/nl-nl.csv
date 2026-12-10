@@ -3098,7 +3098,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,Avatar verwijderen
 Feature.Catalog.Action.DescribeAvatar,Beschrijf je avatar (optioneel)
 Feature.Catalog.Action.Favorite,Favoriet
-Feature.Catalog.Action.Favorites.BrowseMarketplace,Marktplaats browsen
+Feature.Catalog.Action.Favorites.BrowseMarketplace,Op Marktplaats shoppen
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,Itemopties
 Feature.Catalog.Action.LoadMore,Meer laden
@@ -5346,7 +5346,8 @@ Feature.Profile.Label.DisplayNameFailed,De schermnaam kan niet worden opgeslagen
 Feature.Profile.Label.DisplayNameModalCaption,Je schermnaam kan slechts één keer per zeven dagen worden gewijzigd.
 Feature.Profile.Label.DisplayNameTooShort,Schermnaam moet ten minste 3 tekens bevatten.
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,Roblox-beheerder
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,Beheerder
 Feature.Profile.Label.InsigniaVerified,Geverifieerd
 Feature.Profile.Label.IsMakingGameIn,is een game aan het maken in
 Feature.Profile.Label.IsMakingGameInBuild,is een game aan het maken in Bouwen
@@ -5536,6 +5537,7 @@ Feature.RobloxSubscription.Title.SubscribeToPlus,Abonneren op Plus
 Feature.RobloxSubscription.Title.UnsupportedPlatform,Roblox Plus is hier niet beschikbaar
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Body,Je kunt vóór iedereen anders deelnemen aan het evenement.
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Title,Vroege toegang met Plus
+Feature.RobloxSubscription.Tooltip.PickSpawnEffect,Kies een spawneffect om te verbeteren hoe je in een game verschijnt.
 Feature.RobloxSubscription.label.week,week
 Feature.RobloxSubscription.label.weeks,weken
 Feature.SafetyDashboard.Heading.AccountStatus.V2,"Accountstatus, schendingen en bezwaren"
@@ -5557,6 +5559,7 @@ Feature.Schools.Body.EnterCode,UNiDAYS heeft een e-mail met je unieke code gestu
 Feature.Schools.Body.UnidaysShare,Je e-mailadres is niet zichtbaar voor anderen.
 Feature.Schools.Body.UnidaysTerms,"We werken samen met UNiDAYS om je school-e-mailadres te verifiëren. Door op 'Doorgaan' te klikken, ga je akkoord met de Servicevoorwaarden en het Privacybeleid van UNiDAYS."
 Feature.Schools.Body.UnidaysTermsCollege,"Door Doorgaan te selecteren, ga je akkoord met de Servicevoorwaarden van UNiDAYS en erken je dat UNiDAYS je studentenmailadres mag gebruiken in overeenstemming met hun Privacybeleid."
+Feature.Schools.Body.UnidaysTermsUniversity,"Door Doorgaan te selecteren, ga je akkoord met de Servicevoorwaarden van UNiDAYS en erken je dat UNiDAYS je universiteitsmailadres mag gebruiken in overeenstemming met hun Privacybeleid."
 Feature.Schools.Caption.AlumniGroupOnGraduate,"Zodra je bent afgestudeerd, kom je in de alumnigroep van {school}."
 Feature.Schools.Caption.RemovedOnGraduate,"Zodra je bent afgestudeerd, word je verwijderd uit {school}."
 Feature.Schools.Description.CantFindSchoolNotify,We laten het je weten wanneer je school op Roblox zit.
@@ -5564,6 +5567,7 @@ Feature.Schools.Description.CantVerifySchool,"Op basis van de informatie die je 
 Feature.Schools.Description.ConnectWithFellowAlumni,Kom in contact met andere alumni
 Feature.Schools.Description.FeatureAvailableBody,Vind vrienden van je school.
 Feature.Schools.Description.FeatureAvailableBodyCollege,Vind vrienden van je universiteit.
+Feature.Schools.Description.FeatureAvailableBodyUniversity,
 Feature.Schools.Description.InviteFriendsExclusiveItem,Nodig anderen uit om te verifiëren. Krijg een gratis item wanneer je school wordt gelanceerd.
 Feature.Schools.Description.InviteFriendsUnlockSooner,Help de alumnigroep van je school sneller te lanceren.
 Feature.Schools.Description.InviteOthersToVerify,Anderen uitnodigen om te verifiëren
@@ -5575,8 +5579,10 @@ Feature.Schools.Description.SchoolIsLiveBody,
 Feature.Schools.Description.SchoolUnavailableBody,Deze school is momenteel niet beschikbaar op Roblox.
 Feature.Schools.Description.UpsellDisclaimer,Je school is alleen zichtbaar voor mensen van dezelfde school. Je kunt je school op elk gewenst moment bijwerken of verwijderen.
 Feature.Schools.Description.UpsellDisclaimerCollege,Je universiteit is alleen zichtbaar voor personen van dezelfde universiteit. Je kunt je universiteit op elk gewenst moment bijwerken of verwijderen.
+Feature.Schools.Description.UpsellDisclaimerUniversity,
 Feature.Schools.Description.UpsellTagline,"Ontdek geverifieerde leerlingen van je school, kom met ze in contact en speel met ze."
 Feature.Schools.Description.UpsellTaglineCollege,"Zoek geverifieerde studenten van je universiteit, kom met ze in contact en speel samen."
+Feature.Schools.Description.UpsellTaglineUniversity,
 Feature.Schools.Description.WaitlistAlumniBody,Je bent helemaal klaar. We laten het je weten zodra de alumnigroep van je school is gelanceerd.
 Feature.Schools.Description.WaitlistBody,Je bent een van de oprichters. Nodig je klasgenoten uit om samen jullie school te lanceren.
 Feature.Schools.Error.AlreadyLinked,Dit e-mailadres is al gekoppeld aan een ander account.
@@ -5596,11 +5602,13 @@ Feature.Schools.GiftForYou,Een cadeau voor jou
 Feature.Schools.Heading.AddCollege,Universiteit toevoegen
 Feature.Schools.Heading.AddSchool,School toevoegen
 Feature.Schools.Heading.AddSchoolNow,Sluit je aan bij je klasgenoten
+Feature.Schools.Heading.AddUniversity,
 Feature.Schools.Heading.CantFindSchool,We kunnen je school niet vinden
 Feature.Schools.Heading.CantVerifySchool,We kunnen je school niet verifiëren
 Feature.Schools.Heading.CheckYourEmail,Controleer je e-mail
 Feature.Schools.Heading.EnterCollegeEmail,Voer je universiteits-e-mailadres in
 Feature.Schools.Heading.EnterSchoolEmail,Voer je school-e-mailadres in
+Feature.Schools.Heading.EnterUniversityEmail,Voer het e-mailadres van je universiteit in
 Feature.Schools.Heading.InviteYourClassmates,Je klasgenoten uitnodigen
 Feature.Schools.Heading.InviteYourFriends,Je vrienden uitnodigen
 Feature.Schools.Heading.JoinClassmates,
@@ -5627,9 +5635,11 @@ Feature.Schools.Label.SuggestedEmail,Bedoelde je {email}?
 Feature.Schools.Label.UnlockAlumniGroup,Alumnigroep in behandeling
 Feature.Schools.Label.UpsellPerkFindFriends,Vind vrienden van je school
 Feature.Schools.Label.UpsellPerkFindFriendsCollege,Vind vrienden van je universiteit
+Feature.Schools.Label.UpsellPerkFindFriendsUniversity,
 Feature.Schools.Label.UpsellPerkPlayAndChat,Bekijk wie er online is en speel eenvoudig samen
 Feature.Schools.Label.UpsellPerkTrends,Ontdek wat er populair is op je school
 Feature.Schools.Label.UpsellPerkTrendsCollege,Ontdek wat er populair is op je universiteit
+Feature.Schools.Label.UpsellPerkTrendsUniversity,
 Feature.Schools.Placeholder.Email,E-mailadres van student
 Feature.Schools.Placeholder.SchoolName,Naam van de school
 Feature.Schools.Placeholder.SixDigitCode,

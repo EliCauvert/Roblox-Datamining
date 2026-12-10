@@ -3097,7 +3097,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,अपने अवतार के बारे में बताएँ (ज़रूरी नहीं)
 Feature.Catalog.Action.Favorite,
-Feature.Catalog.Action.Favorites.BrowseMarketplace,मार्केटप्लेस ब्राउज़ करें
+Feature.Catalog.Action.Favorites.BrowseMarketplace,मार्केटप्लेस से खरीदें
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,आइटम ऑप्शंस
 Feature.Catalog.Action.LoadMore,और लोड करें
@@ -5345,7 +5345,8 @@ Feature.Profile.Label.DisplayNameFailed,डिसप्ले नाम से�
 Feature.Profile.Label.DisplayNameModalCaption,आपका डिसप्ले नाम हर 7 दिन में सिर्फ़ एक बार बदला जा सकता है
 Feature.Profile.Label.DisplayNameTooShort,डिसप्ले नाम में कम से कम 3 कैरेक्टर होने चाहिए.
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,Roblox ऐडमिन
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,ऐडमिन
 Feature.Profile.Label.InsigniaVerified,वेरिफ़ाई किया गया
 Feature.Profile.Label.IsMakingGameIn,द्वारा इसमें गेम बनाया जा रहा है
 Feature.Profile.Label.IsMakingGameInBuild,द्वारा 'बिल्ड' में एक गेम बनाया जा रहा है
@@ -5535,6 +5536,7 @@ Feature.RobloxSubscription.Title.SubscribeToPlus,Plus को सब्सक्�
 Feature.RobloxSubscription.Title.UnsupportedPlatform,Roblox Plus यहाँ उपलब्ध नहीं है
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Body,आपके पास इवेंट में सबसे पहले शामिल होने का विकल्प है.
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Title,Plus के साथ अर्ली ऐक्सेस
+Feature.RobloxSubscription.Tooltip.PickSpawnEffect,"गेम में अपने लुक को बेहतर बनाने के लिए, स्पॉन इफ़ेक्ट चुनें."
 Feature.RobloxSubscription.label.week,हफ़्ता
 Feature.RobloxSubscription.label.weeks,हफ़्ते
 Feature.SafetyDashboard.Heading.AccountStatus.V2,"अकाउंट का स्टेटस, उल्लंघन और अपील"
@@ -5556,6 +5558,7 @@ Feature.Schools.Body.EnterCode,UNiDAYS ने {user_email} पर आपको �
 Feature.Schools.Body.UnidaysShare,आपका ईमेल एड्रेस दूसरों को नहीं दिखेगा.
 Feature.Schools.Body.UnidaysTerms,"हम आपके स्कूल के ईमेल एड्रेस को वेरिफ़ाई करने के लिए UNiDAYS के साथ पार्टनरशिप करते हैं. ""जारी रखें"" पर क्लिक करने का मतलब है कि आप UNiDAYS की सेवा की शर्तों और प्राइवेसी पॉलिसी से सहमत हैं."
 Feature.Schools.Body.UnidaysTermsCollege,'जारी रखें' चुनने का मतलब है कि आप UNiDAYS की सेवा की शर्तों से सहमत हैं और आपको यह स्वीकार है कि UNiDAYS अपने प्राइवेसी पॉलिसी के मुताबिक आपके कॉलेज के ईमेल पते का इस्तेमाल कर सकता है.
+Feature.Schools.Body.UnidaysTermsUniversity,'जारी रखें' चुनने का मतलब है कि आप UNiDAYS की सेवा की शर्तों से सहमत हैं और आपको यह स्वीकार है कि UNiDAYS अपनी प्राइवेसी पॉलिसी के मुताबिक आपकी यूनिवर्सिटी के ईमेल पते का इस्तेमाल कर सकता है.
 Feature.Schools.Caption.AlumniGroupOnGraduate,"पढ़ाई पूरी कर लेने के बाद, आपको {school} के पूर्व छात्रों के ग्रुप में शामिल कर लिया जाएगा."
 Feature.Schools.Caption.RemovedOnGraduate,"पढ़ाई पूरी होने के बाद, आपको {school} से हटा दिया जाएगा."
 Feature.Schools.Description.CantFindSchoolNotify,आपका स्कूल Roblox पर आने पर हम आपको सूचित करेंगे.
@@ -5563,6 +5566,7 @@ Feature.Schools.Description.CantVerifySchool,आपकी दी गई जा�
 Feature.Schools.Description.ConnectWithFellowAlumni,साथी एल्युमनाई से कनेक्ट करें
 Feature.Schools.Description.FeatureAvailableBody,अपने स्कूल के फ़्रेंड्स को ढूँढें.
 Feature.Schools.Description.FeatureAvailableBodyCollege,अपने कॉलेज के फ़्रेंड्स को ढूँढें.
+Feature.Schools.Description.FeatureAvailableBodyUniversity,अपनी यूनिवर्सिटी के फ़्रेंड्स को ढूँढें.
 Feature.Schools.Description.InviteFriendsExclusiveItem,वेरिफ़िकेशन के लिए दूसरों को इनवाइट करें. अपने स्कूल के लॉन्च होने पर एक फ़्री आइटम पाएँ.
 Feature.Schools.Description.InviteFriendsUnlockSooner,अपने स्कूल के एल्युमनाई ग्रुप को जल्दी लॉन्च करने में मदद करें.
 Feature.Schools.Description.InviteOthersToVerify,वेरिफ़ाई करने के लिए दूसरों को इनवाइट करें
@@ -5574,8 +5578,10 @@ Feature.Schools.Description.SchoolIsLiveBody,
 Feature.Schools.Description.SchoolUnavailableBody,यह स्कूल फ़िलहाल Roblox पर उपलब्ध नहीं है.
 Feature.Schools.Description.UpsellDisclaimer,आपका स्कूल सिर्फ़ उसी स्कूल के लोगों को दिखेगा. किसी भी समय अपने स्कूल की जानकारी को अपडेट किया जा सकता है या हटाया जा सकता है.
 Feature.Schools.Description.UpsellDisclaimerCollege,आपका कॉलेज सिर्फ़ उसी कॉलेज के लोगों को दिखेगा. आपके पास कभी भी अपने कॉलेज की जानकारी को अपडेट करने या हटाने का विकल्प होता है.
+Feature.Schools.Description.UpsellDisclaimerUniversity,आपकी यूनिवर्सिटी सिर्फ़ उसी यूनिवर्सिटी के लोगों को दिखेगी. आपके पास कभी भी अपनी यूनिवर्सिटी की जानकारी को अपडेट करने या उसे हटाने का विकल्प है.
 Feature.Schools.Description.UpsellTagline,"अपने स्कूल के वेरिफ़ाइड स्टूडेंट्स को खोजें, उनसे कनेक्ट करें और उनके साथ खेलें."
 Feature.Schools.Description.UpsellTaglineCollege,"अपने कॉलेज के वेरिफ़ाइड स्टूडेंट्स को खोजें, उनसे कनेक्ट करें और उनके साथ खेलें."
+Feature.Schools.Description.UpsellTaglineUniversity,"अपनी यूनिवर्सिटी के वेरिफ़ाइड स्टूडेंट्स को खोजें, उनसे कनेक्ट करें और उनके साथ खेलें."
 Feature.Schools.Description.WaitlistAlumniBody,"आपका वेरिफ़िकेशन पूरा हो गया है. आपके स्कूल के एल्युमनाई ग्रुप के लॉन्च होते ही, हम आपको बता देंगे."
 Feature.Schools.Description.WaitlistBody,आप एक फ़ाउंडिंग मेंबर हैं. अपने क्लासमेट्स को इनवाइट करें और उनके साथ मिलकर अपना स्कूल लॉन्च करें.
 Feature.Schools.Error.AlreadyLinked,यह ईमेल एड्रेस पहले से ही किसी दूसरे अकाउंट से लिंक किया जा चुका है.
@@ -5595,11 +5601,13 @@ Feature.Schools.GiftForYou,आपके लिए एक गिफ़्ट
 Feature.Schools.Heading.AddCollege,कॉलेज जोड़ें
 Feature.Schools.Heading.AddSchool,स्कूल जोड़ें
 Feature.Schools.Heading.AddSchoolNow,अपने क्लासमेट के साथ शामिल हों
+Feature.Schools.Heading.AddUniversity,यूनिवर्सिटी जोड़ें
 Feature.Schools.Heading.CantFindSchool,हमें आपका स्कूल नहीं मिल रहा है
 Feature.Schools.Heading.CantVerifySchool,हम आपका स्कूल वेरिफ़ाई नहीं कर सकते
 Feature.Schools.Heading.CheckYourEmail,अपना ईमेल चेक करें
 Feature.Schools.Heading.EnterCollegeEmail,अपने कॉलेज का ईमेल पता डालें
 Feature.Schools.Heading.EnterSchoolEmail,अपने स्कूल का ईमेल पता डालें
+Feature.Schools.Heading.EnterUniversityEmail,अपनी यूनिवर्सिटी का ईमेल पता डालें
 Feature.Schools.Heading.InviteYourClassmates,अपने क्लासमेट्स को इनवाइट करें
 Feature.Schools.Heading.InviteYourFriends,अपने फ़्रेंड्स को इनवाइट करें
 Feature.Schools.Heading.JoinClassmates,अपने क्लासमेट्स के साथ शामिल हों
@@ -5626,9 +5634,11 @@ Feature.Schools.Label.SuggestedEmail,क्या आपका मतलब {ema
 Feature.Schools.Label.UnlockAlumniGroup,एल्युमनाई ग्रुप पेंडिंग है
 Feature.Schools.Label.UpsellPerkFindFriends,अपने स्कूल के फ़्रेंड्स को ढूँढें
 Feature.Schools.Label.UpsellPerkFindFriendsCollege,अपने कॉलेज के फ़्रेंड्स को ढूँढें
+Feature.Schools.Label.UpsellPerkFindFriendsUniversity,अपनी यूनिवर्सिटी के फ़्रेंड्स को ढूँढें
 Feature.Schools.Label.UpsellPerkPlayAndChat,देखें कि कौन ऑनलाइन है और आसानी से एक साथ खेलें
 Feature.Schools.Label.UpsellPerkTrends,जानें कि आपके स्कूल में क्या ट्रेंड चल रहा है
 Feature.Schools.Label.UpsellPerkTrendsCollege,जानें कि आपके कॉलेज में क्या ट्रेंडिंग है
+Feature.Schools.Label.UpsellPerkTrendsUniversity,जानें कि आपकी यूनिवर्सिटी में क्या ट्रेंडिंग है
 Feature.Schools.Placeholder.Email,स्टूडेंट का ईमेल
 Feature.Schools.Placeholder.SchoolName,स्कूल का नाम
 Feature.Schools.Placeholder.SixDigitCode,

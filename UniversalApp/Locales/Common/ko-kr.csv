@@ -3117,7 +3117,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,아바타 설명(선택)
 Feature.Catalog.Action.Favorite,
-Feature.Catalog.Action.Favorites.BrowseMarketplace,마켓플레이스 둘러보기
+Feature.Catalog.Action.Favorites.BrowseMarketplace,마켓플레이스에서 쇼핑하기
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,아이템 옵션
 Feature.Catalog.Action.LoadMore,더 불러오기
@@ -5367,7 +5367,8 @@ Feature.Profile.Label.DisplayNameFailed,표시 이름을 저장할 수 없습니
 Feature.Profile.Label.DisplayNameModalCaption,표시 이름은 7일에 한 번만 변경할 수 있습니다.
 Feature.Profile.Label.DisplayNameTooShort,표시 이름의 길이는 최소 3자 이상이어야 합니다.
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,Roblox 관리자
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,관리자
 Feature.Profile.Label.InsigniaVerified,인증 완료
 Feature.Profile.Label.IsMakingGameIn,님이 다음에서 게임을 만들고 있습니다:
 Feature.Profile.Label.IsMakingGameInBuild,위 사용자가 빌드에서 게임을 만드는 중입니다.
@@ -5557,6 +5558,7 @@ Feature.RobloxSubscription.Title.SubscribeToPlus,Plus 구독
 Feature.RobloxSubscription.Title.UnsupportedPlatform,여기에서는 Roblox Plus를 이용할 수 없습니다
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Body,다른 사람보다 먼저 이벤트에 참가할 수 있습니다.
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Title,Plus 구독으로 얼리 액세스
+Feature.RobloxSubscription.Tooltip.PickSpawnEffect,게임 내 아바타의 모습을 더욱 멋지게 꾸밀 수 있는 스폰 효과를 선택하세요.
 Feature.RobloxSubscription.label.week,주
 Feature.RobloxSubscription.label.weeks,
 Feature.SafetyDashboard.Heading.AccountStatus.V2,"계정 상태, 규정 위반 및 이의 신청"
@@ -5578,6 +5580,7 @@ Feature.Schools.Body.EnterCode,UNiDAYS에서 일회용 코드가 포함된 이�
 Feature.Schools.Body.UnidaysShare,이메일 주소는 다른 사람에게 표시되지 않습니다.
 Feature.Schools.Body.UnidaysTerms,학교 이메일 주소를 확인하기 위해 UNiDAYS와 파트너십을 맺고 있습니다. '계속'을 클릭하면 UNiDAYS의 서비스 약관 및 개인정보 처리방침에 동의하는 것으로 간주됩니다.
 Feature.Schools.Body.UnidaysTermsCollege,'계속하기'를 선택하면 UNiDAYS 서비스 약관에 동의하고 UNiDAYS가 개인정보 처리방침에 따라 사용자의 대학 이메일 주소를 사용할 수 있음을 인정하는 것으로 간주됩니다.
+Feature.Schools.Body.UnidaysTermsUniversity,'계속하기'를 선택하면 UNiDAYS 서비스 약관에 동의하고 UNiDAYS가 개인정보 처리방침에 따라 사용자의 대학교 이메일 주소를 사용할 수 있음을 인정하는 것으로 간주됩니다.
 Feature.Schools.Caption.AlumniGroupOnGraduate,졸업하면 {school} 동문 그룹에 속하게 됩니다.
 Feature.Schools.Caption.RemovedOnGraduate,졸업하면 {school}에서 제거됩니다.
 Feature.Schools.Description.CantFindSchoolNotify,내 학교가 Roblox에 등록되면 알려드리겠습니다.
@@ -5585,6 +5588,7 @@ Feature.Schools.Description.CantVerifySchool,제공해주신 정보로는 학교
 Feature.Schools.Description.ConnectWithFellowAlumni,동문과 연결
 Feature.Schools.Description.FeatureAvailableBody,내 학교에서 친구를 찾아 보세요.
 Feature.Schools.Description.FeatureAvailableBodyCollege,같은 대학 친구를 찾아보세요.
+Feature.Schools.Description.FeatureAvailableBodyUniversity,같은 대학교 친구를 찾아보세요.
 Feature.Schools.Description.InviteFriendsExclusiveItem,다른 사람을 초대해서 인증하세요. 학교가 개설되면 무료 아이템을 받습니다.
 Feature.Schools.Description.InviteFriendsUnlockSooner,학교 동문 그룹을 더 빨리 시작할 수 있게 도움을 주세요.
 Feature.Schools.Description.InviteOthersToVerify,다른 사람을 초대해서 인증하세요
@@ -5596,8 +5600,10 @@ Feature.Schools.Description.SchoolIsLiveBody,
 Feature.Schools.Description.SchoolUnavailableBody,이 학교는 현재 Roblox에서 이용할 수 없습니다.
 Feature.Schools.Description.UpsellDisclaimer,학교는 같은 학교 출신인 사람들에게만 표시됩니다. 언제든지 학교를 변경하거나 삭제할 수 있습니다.
 Feature.Schools.Description.UpsellDisclaimerCollege,대학은 같은 대학 출신인 사람들에게만 표시됩니다. 언제든지 대학을 변경하거나 삭제할 수 있습니다.
+Feature.Schools.Description.UpsellDisclaimerUniversity,대학교는 같은 대학교 출신인 사람들에게만 표시됩니다. 언제든지 대학교를 변경하거나 삭제할 수 있습니다.
 Feature.Schools.Description.UpsellTagline,같은 학교의 인증된 학생들을 찾아 소통하고 함께 플레이하세요.
 Feature.Schools.Description.UpsellTaglineCollege,같은 대학의 인증된 학생들을 찾아 소통하고 함께 플레이하세요.
+Feature.Schools.Description.UpsellTaglineUniversity,같은 대학교의 인증된 학생들을 찾아 소통하고 함께 플레이하세요.
 Feature.Schools.Description.WaitlistAlumniBody,모든 준비가 끝났습니다. 학교 동문 그룹이 개설되는 대로 알려드리겠습니다.
 Feature.Schools.Description.WaitlistBody,창립 멤버입니다. 학교를 함께 시작할 수 있도록 반 친구들을 초대하세요.
 Feature.Schools.Error.AlreadyLinked,이 이메일 주소는 이미 다른 계정에 연결되어 있습니다.
@@ -5617,11 +5623,13 @@ Feature.Schools.GiftForYou,나를 위한 선물
 Feature.Schools.Heading.AddCollege,대학 추가
 Feature.Schools.Heading.AddSchool,학교 추가
 Feature.Schools.Heading.AddSchoolNow,학급 친구들과 함께 참가하세요
+Feature.Schools.Heading.AddUniversity,대학교 추가
 Feature.Schools.Heading.CantFindSchool,학교를 찾을 수 없습니다
 Feature.Schools.Heading.CantVerifySchool,학교를 확인할 수 없음
 Feature.Schools.Heading.CheckYourEmail,내 이메일 확인
 Feature.Schools.Heading.EnterCollegeEmail,대학 이메일 입력
 Feature.Schools.Heading.EnterSchoolEmail,학교 이메일 입력
+Feature.Schools.Heading.EnterUniversityEmail,대학교 이메일 입력
 Feature.Schools.Heading.InviteYourClassmates,학급 친구 초대
 Feature.Schools.Heading.InviteYourFriends,
 Feature.Schools.Heading.JoinClassmates,
@@ -5648,9 +5656,11 @@ Feature.Schools.Label.SuggestedEmail,{email}을(를) 입력하려 하셨습니�
 Feature.Schools.Label.UnlockAlumniGroup,동문 그룹 보류 중
 Feature.Schools.Label.UpsellPerkFindFriends,내 학교에서 친구 찾기
 Feature.Schools.Label.UpsellPerkFindFriendsCollege,같은 대학 친구를 찾아보세요
+Feature.Schools.Label.UpsellPerkFindFriendsUniversity,같은 대학교 친구를 찾아보세요
 Feature.Schools.Label.UpsellPerkPlayAndChat,누가 온라인 상태인지 확인하고 쉽게 같이 플레이하기
 Feature.Schools.Label.UpsellPerkTrends,내 학교에서 인기 있는 게임 둘러보기
 Feature.Schools.Label.UpsellPerkTrendsCollege,같은 대학 친구들 사이에서 인기 있는 게임 둘러보기
+Feature.Schools.Label.UpsellPerkTrendsUniversity,같은 대학교 친구들 사이에서 인기 있는 게임 둘러보기
 Feature.Schools.Placeholder.Email,학생 이메일
 Feature.Schools.Placeholder.SchoolName,학교 이름
 Feature.Schools.Placeholder.SixDigitCode,

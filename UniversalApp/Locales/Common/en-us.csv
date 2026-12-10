@@ -1374,18 +1374,18 @@ CoreScripts.TopBar.MusicLoading,No audio is playing
 CoreScripts.TopBar.MusicNotVerified,The audio playing is unverified
 CoreScripts.TopBar.Traversal.History,History
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Charts,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,Continue Play
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,Continue play
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.CrossGame,Teleport
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Curation,Featured by Roblox
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Friends,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,Home Other
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,Home Recommendation
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,Home other
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,Home recommendation
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Moments,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Others,Other
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,Portal Ads
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,Portal ads
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Search,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SearchAds,Search Ads
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SponsoredAds,Sponsored Ads
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SearchAds,Search ads
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SponsoredAds,Sponsored ads
 CreatorDashboard.Analytics.Overview.Description.D1Retention,How many new players come back the next day.
 CreatorDashboard.Analytics.Overview.Description.D7Retention,How many new players come back a week later.
 CreatorDashboard.Analytics.Overview.Description.DailyActiveUsers,How many people play your game each day.
@@ -2648,14 +2648,14 @@ Feature.Build.Description.MakeAudienceAvail,Publish your experience to make it a
 Feature.Build.Description.ManageAppearance,Manage how your game appears to others.
 Feature.Build.Description.ManageDeveloperProduct,Manage developer product.
 Feature.Build.Description.ManagedPricingAcknowledgement,Managed Pricing automatically sets a different price for each region.
-Feature.Build.Description.ManagedPricingCurrentProducts,Use Managed Pricing for all current products
+Feature.Build.Description.ManagedPricingCurrentProducts,Use Managed Pricing for all current products.
 Feature.Build.Description.ManagedPricingUnavailable,Managed Pricing isn't available for this game.
 Feature.Build.Description.NoEligibleManagedPricingProducts,No products can use this yet
 Feature.Build.Description.NoMonetizationDeveloperProducts,Developer Products are items players can buy again and again in your game
-Feature.Build.Description.NoMonetizationPasses,Passes let you offer players a one-time unlock in your game
+Feature.Build.Description.NoMonetizationPasses,Passes give people special perks in your game.
 Feature.Build.Description.NoMonetizationProducts,Describe an item you want to sell to start earning Robux.
-Feature.Build.Description.NoMonetizationSubscriptions,Subscriptions within games let you offer users recurring benefits for a monthly fee
-Feature.Build.Description.PlayAfterPublish,Choose who can play after you publish this experience.
+Feature.Build.Description.NoMonetizationSubscriptions,Subscriptions give people perks in your game each month.
+Feature.Build.Description.PlayAfterPublish,Choose who can play your game after you publish it.
 Feature.Build.Description.PlaytestLatest,You're playtesting your latest version. Publish it when you're ready for people to play.
 Feature.Build.Description.PlaytestLocked,You can start playtesting after you create your first game.
 Feature.Build.Description.PlaytesterAccess,Invite friends as early testers or change your game's Audience setting to let more people play.
@@ -2670,7 +2670,7 @@ Feature.Build.Description.RequiredRobuxForDefault,"You need at least {ROBUX} Rob
 Feature.Build.Description.RestoreLatest,This version will become your latest published version.
 Feature.Build.Description.RevertToVersion,"If you undo this change, your game will go back to {VERSION}."
 Feature.Build.Description.ShareLatest,Share what’s changed in your latest version.
-Feature.Build.Description.ShopButton,Show a shop button in your game
+Feature.Build.Description.ShopButton,Show a shop button in your game.
 Feature.Build.Description.ShortAdCampaign,A quick way to see what people think of your game.
 Feature.Build.Description.StopBuild,"Build is still working. If you stop now, you'll need to send your request again."
 Feature.Build.Description.SuggestedRatingContent,"When you publish, we'll suggest a rating if your game needs one. You can also answer the rating questions yourself."
@@ -2706,7 +2706,7 @@ Feature.Build.Header.AllVersions,All versions
 Feature.Build.Header.Answers,Answers
 Feature.Build.Header.ContentMaturity,Content maturity
 Feature.Build.Header.CustomAnswer,Custom answer
-Feature.Build.Header.GameConfiguration,Sales and ads
+Feature.Build.Header.GameConfiguration,Sales
 Feature.Build.Header.GameDetails,Game details
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Past ads
@@ -2775,6 +2775,7 @@ Feature.Build.Label.InternalSpec,Internal spec
 Feature.Build.Label.InternalTesting,Internal testing
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,Limited
+Feature.Build.Label.Listening,Listening...
 Feature.Build.Label.Live,Published
 Feature.Build.Label.Loading,
 Feature.Build.Label.ManagedPricing,Managed Pricing
@@ -2816,7 +2817,7 @@ Feature.Build.Label.Search,
 Feature.Build.Label.SearchGames,Search games
 Feature.Build.Label.SearchTasks,Search tasks
 Feature.Build.Label.SelectOption,Select an option
-Feature.Build.Label.SharedWithMe,Shared with me
+Feature.Build.Label.SharedWithMe,Shared with you
 Feature.Build.Label.ShopButton,Shop button
 Feature.Build.Label.ShopUi,
 Feature.Build.Label.Sounds,Sounds
@@ -3074,9 +3075,9 @@ Feature.Build.Title.InsufficientRobuxForModel,You don't have enough Robux
 Feature.Build.Title.ManagedPricingAcknowledgement,Turn on Managed Pricing?
 Feature.Build.Title.Monetization,
 Feature.Build.Title.NoMonetizationDeveloperProducts,You haven't created any Developer Products
-Feature.Build.Title.NoMonetizationPasses,You haven't created any Passes
+Feature.Build.Title.NoMonetizationPasses,You haven't created any passes
 Feature.Build.Title.NoMonetizationProducts,Start earning in your game
-Feature.Build.Title.NoMonetizationSubscriptions,You haven't created any Subscriptions
+Feature.Build.Title.NoMonetizationSubscriptions,You haven't created any subscriptions
 Feature.Build.Title.NoRobuxForUsage,No Robux left for Build usage
 Feature.Build.Title.PastedText,Pasted text
 Feature.Build.Title.PickCampaign,Pick a length
@@ -5570,6 +5571,7 @@ Feature.RobloxSubscription.Title.SubscribeToPlus,Subscribe to Plus
 Feature.RobloxSubscription.Title.UnsupportedPlatform,Roblox Plus unavailable here
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Body,You can join the event before everybody else.
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Title,Early access with Plus
+Feature.RobloxSubscription.Tooltip.PickSpawnEffect,Pick a spawn effect to enhance how you appear in a game.
 Feature.RobloxSubscription.label.week,week
 Feature.RobloxSubscription.label.weeks,weeks
 Feature.SafetyDashboard.Heading.AccountStatus.V2,"Account status, violations, and appeals"

@@ -3115,7 +3115,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,描述您的虛擬人偶（可略）
 Feature.Catalog.Action.Favorite,設為最愛
-Feature.Catalog.Action.Favorites.BrowseMarketplace,瀏覽市集
+Feature.Catalog.Action.Favorites.BrowseMarketplace,逛逛市集
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,道具選項
 Feature.Catalog.Action.LoadMore,載入更多
@@ -5363,7 +5363,8 @@ Feature.Profile.Label.DisplayNameFailed,無法儲存顯示名稱。請再試一�
 Feature.Profile.Label.DisplayNameModalCaption,您的顯示名稱每 7 天只能變更一次。
 Feature.Profile.Label.DisplayNameTooShort,顯示名稱至少要有 3 個字元。
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,Roblox 管理員
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,管理員
 Feature.Profile.Label.InsigniaVerified,已驗證
 Feature.Profile.Label.IsMakingGameIn,正在以下地方製作一款遊戲：
 Feature.Profile.Label.IsMakingGameInBuild,正在組建中製作遊戲
@@ -5553,6 +5554,7 @@ Feature.RobloxSubscription.Title.SubscribeToPlus,訂閱 Plus
 Feature.RobloxSubscription.Title.UnsupportedPlatform,此處無法使用 Roblox Plus
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Body,你可以比其他人更早加入活動。
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Title,透過 Plus 搶先體驗
+Feature.RobloxSubscription.Tooltip.PickSpawnEffect,選擇一項生成效果，讓你在遊戲中亮眼登場。
 Feature.RobloxSubscription.label.week,週
 Feature.RobloxSubscription.label.weeks,
 Feature.SafetyDashboard.Heading.AccountStatus.V2,帳號狀態、違規和上訴
@@ -5574,6 +5576,7 @@ Feature.Schools.Body.EnterCode,UNiDAYS 已傳送一封包含一次性代碼的�
 Feature.Schools.Body.UnidaysShare,其他人不會看到你的電子郵件地址。
 Feature.Schools.Body.UnidaysTerms,我們與 UNiDAYS 合作驗證你的學校電子郵件地址。按一下「繼續」，即表示你同意 UNiDAYS 的服務條款與隱私權政策。
 Feature.Schools.Body.UnidaysTermsCollege,選擇「繼續」即表示你同意 UNiDAYS 的服務條款，並確認 UNiDAYS 可能會根據隱私權政策，使用你的大學電子郵件地址。
+Feature.Schools.Body.UnidaysTermsUniversity,選擇「繼續」即表示你同意 UNiDAYS 的服務條款，並瞭解 UNiDAYS 可能會根據隱私權政策，使用你的大學電子郵件地址。
 Feature.Schools.Caption.AlumniGroupOnGraduate,畢業後，你將加入{school}的校友群組。
 Feature.Schools.Caption.RemovedOnGraduate,畢業後，你將從{school}中移除。
 Feature.Schools.Description.CantFindSchoolNotify,我們會在你的學校加入 Roblox 時通知你。
@@ -5581,6 +5584,7 @@ Feature.Schools.Description.CantVerifySchool,根據你提供的資訊，我們�
 Feature.Schools.Description.ConnectWithFellowAlumni,與其他校友交流互動
 Feature.Schools.Description.FeatureAvailableBody,尋找校內好友。
 Feature.Schools.Description.FeatureAvailableBodyCollege,尋找來自同所大學的好友。
+Feature.Schools.Description.FeatureAvailableBodyUniversity,
 Feature.Schools.Description.InviteFriendsExclusiveItem,邀請其他人驗證。學校群組設立成功時，你可以獲得免費道具。
 Feature.Schools.Description.InviteFriendsUnlockSooner,加快校友群組設立的進度。
 Feature.Schools.Description.InviteOthersToVerify,邀請其他人驗證
@@ -5592,8 +5596,10 @@ Feature.Schools.Description.SchoolIsLiveBody,
 Feature.Schools.Description.SchoolUnavailableBody,此學校目前無法用於 Roblox。
 Feature.Schools.Description.UpsellDisclaimer,只有同所學校的使用者會看到你的校名。你可以隨時更新或移除學校。
 Feature.Schools.Description.UpsellDisclaimerCollege,只有同所大學的使用者會看到你的學校。你可以隨時更新或移除大學。
+Feature.Schools.Description.UpsellDisclaimerUniversity,只有同一間大學的人員會看到你的大學。你可以隨時更新或移除大學資訊。
 Feature.Schools.Description.UpsellTagline,探索、交流並與校內經驗證的學生一起遊玩。
 Feature.Schools.Description.UpsellTaglineCollege,探索、交流並與同所大學的已驗證學生一起遊玩。
+Feature.Schools.Description.UpsellTaglineUniversity,
 Feature.Schools.Description.WaitlistAlumniBody,你已準備就緒。學校的校友群組設立後，我們會立即通知你。
 Feature.Schools.Description.WaitlistBody,你是創始成員，快邀請同學一起設立學校群組。
 Feature.Schools.Error.AlreadyLinked,此電子郵件地址已連結到其他帳號。
@@ -5613,11 +5619,13 @@ Feature.Schools.GiftForYou,專屬於你的禮物
 Feature.Schools.Heading.AddCollege,新增大學
 Feature.Schools.Heading.AddSchool,新增學校
 Feature.Schools.Heading.AddSchoolNow,加入同學的行列
+Feature.Schools.Heading.AddUniversity,
 Feature.Schools.Heading.CantFindSchool,我們找不到你的學校
 Feature.Schools.Heading.CantVerifySchool,我們無法驗證你的學校
 Feature.Schools.Heading.CheckYourEmail,
 Feature.Schools.Heading.EnterCollegeEmail,輸入你的大學電子郵件
 Feature.Schools.Heading.EnterSchoolEmail,輸入你的學校電子郵件
+Feature.Schools.Heading.EnterUniversityEmail,輸入你的大學電子郵件地址
 Feature.Schools.Heading.InviteYourClassmates,邀請同學
 Feature.Schools.Heading.InviteYourFriends,
 Feature.Schools.Heading.JoinClassmates,
@@ -5644,9 +5652,11 @@ Feature.Schools.Label.SuggestedEmail,是否想輸入「{email}」？
 Feature.Schools.Label.UnlockAlumniGroup,校友群組擱置
 Feature.Schools.Label.UpsellPerkFindFriends,尋找校內的好友
 Feature.Schools.Label.UpsellPerkFindFriendsCollege,尋找來自同所大學的好友
+Feature.Schools.Label.UpsellPerkFindFriendsUniversity,
 Feature.Schools.Label.UpsellPerkPlayAndChat,查看誰在線上，輕輕鬆鬆就能一起遊玩
 Feature.Schools.Label.UpsellPerkTrends,探索貴校的趨勢
 Feature.Schools.Label.UpsellPerkTrendsCollege,探索貴校趨勢
+Feature.Schools.Label.UpsellPerkTrendsUniversity,
 Feature.Schools.Placeholder.Email,學生電子郵件
 Feature.Schools.Placeholder.SchoolName,學校名稱
 Feature.Schools.Placeholder.SixDigitCode,6 位數代碼

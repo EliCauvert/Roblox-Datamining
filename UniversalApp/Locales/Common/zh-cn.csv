@@ -1353,7 +1353,7 @@ CoreScripts.TopBar.MusicLoading,没有正在播放的音频
 CoreScripts.TopBar.MusicNotVerified,正在播放的音频未验证
 CoreScripts.TopBar.Traversal.History,历史记录
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Charts,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,持续游玩
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,继续游玩
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.CrossGame,传送
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Curation,Roblox 精选
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Friends,
@@ -1361,7 +1361,7 @@ CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendati
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,首页推荐
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Moments,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Others,其他
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,传送门广告
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,门户广告
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Search,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SearchAds,搜索广告
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SponsoredAds,赞助广告
@@ -2622,13 +2622,13 @@ Feature.Build.Description.MakeAudienceAvail,面向此受众群体发布你的体
 Feature.Build.Description.ManageAppearance,管理你的游戏向他人显示的方式。
 Feature.Build.Description.ManageDeveloperProduct,管理开发者产品。
 Feature.Build.Description.ManagedPricingAcknowledgement,托管定价会自动为每个地区设置不同的价格。
-Feature.Build.Description.ManagedPricingCurrentProducts,对当前所有商品使用托管定价
+Feature.Build.Description.ManagedPricingCurrentProducts,对当前所有产品使用托管定价。
 Feature.Build.Description.ManagedPricingUnavailable,此游戏无法使用托管定价。
 Feature.Build.Description.NoEligibleManagedPricingProducts,尚无产品可以使用此功能
 Feature.Build.Description.NoMonetizationDeveloperProducts,开发者产品是玩家可以在你的游戏中反复购买的道具
-Feature.Build.Description.NoMonetizationPasses,利用游戏通行证，你可以为玩家提供一次性解锁游戏的机会
+Feature.Build.Description.NoMonetizationPasses,游戏通行证为用户提供你游戏中的特殊福利。
 Feature.Build.Description.NoMonetizationProducts,描述你想出售的道具，以便开始赚取 Robux。
-Feature.Build.Description.NoMonetizationSubscriptions,通过游戏内订阅，你可以为用户提供按月付费的持续权益
+Feature.Build.Description.NoMonetizationSubscriptions,订阅可让用户每月在你的游戏中享受特别福利。
 Feature.Build.Description.PlayAfterPublish,选择谁可以在此体验发布后游玩。
 Feature.Build.Description.PlaytestLatest,你正在对最新版本进行游戏测试。准备好让大家游玩后即可发布。
 Feature.Build.Description.PlaytestLocked,创建你的第一款游戏后，你就可以开始游戏测试。
@@ -2644,7 +2644,7 @@ Feature.Build.Description.RequiredRobuxForDefault,你需要至少 {ROBUX} Robux 
 Feature.Build.Description.RestoreLatest,此版本将成为你的最新发布版本。
 Feature.Build.Description.RevertToVersion,如果你撤消此更改，你的游戏将返回到 {VERSION}。
 Feature.Build.Description.ShareLatest,分享最新版本的变化。
-Feature.Build.Description.ShopButton,在你的游戏中显示购买按钮
+Feature.Build.Description.ShopButton,在你的游戏中显示购买按钮。
 Feature.Build.Description.ShortAdCampaign,快速了解人们对你游戏的看法。
 Feature.Build.Description.StopBuild,Build 仍在运行。如果你现在停止，你需要再次发送请求。
 Feature.Build.Description.SuggestedRatingContent,当你发布时，如果你的游戏需要评级，我们会建议一个评级。你也可以自行回答评级问题。
@@ -2790,7 +2790,7 @@ Feature.Build.Label.Search,
 Feature.Build.Label.SearchGames,搜索游戏
 Feature.Build.Label.SearchTasks,搜索任务
 Feature.Build.Label.SelectOption,选择一个选项
-Feature.Build.Label.SharedWithMe,已与我分享
+Feature.Build.Label.SharedWithMe,已与你分享
 Feature.Build.Label.ShopButton,商店按钮
 Feature.Build.Label.ShopUi,
 Feature.Build.Label.Sounds,声音
@@ -2952,6 +2952,7 @@ Feature.Build.Message.LimitBelowSpend,你今天已经花费了 {ALREADY_SPENT} R
 Feature.Build.Message.LinkCopied,链接已复制到剪贴板。
 Feature.Build.Message.LoadingVersions,正在加载版本历史记录…
 Feature.Build.Message.MakeGamesByChatting,你的下一款心仪游戏可能就是你制作的游戏。
+Feature.Build.Message.MakeTheGame,制作你一直想玩的游戏。
 Feature.Build.Message.MaxFiles,你最多可以添加 {limit} 个文件。请移除一个文件，以便添加更多。
 Feature.Build.Message.MaxImages,你最多可以添加 {limit} 个图片。请移除一个图片，以便添加更多。
 Feature.Build.Message.NoAssetsFound,这里尚无素材。
@@ -2996,6 +2997,7 @@ Feature.Build.Message.TryAgain,请重试。
 Feature.Build.Message.TurnToPortrait,将你的设备切换为竖向模式，以继续在游戏上操作。
 Feature.Build.Message.UpdateSettingsToPlaytest,要游玩此游戏，请更新你的游戏预览设置。
 Feature.Build.Message.VersionHistoryLoad,无法加载版本历史记录。
+Feature.Build.Message.Welcome,欢迎来到构建
 Feature.Build.Message.WhatToCreate,你今天想创作什么？
 Feature.Build.Message.WorkedMinutesSeconds,已完成（{MINUTES} 分 {REM_SECONDS} 秒）
 Feature.Build.Message.WorkedSeconds,已完成（{SECONDS} 秒）
@@ -3097,7 +3099,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,描述你的虚拟形象（可选）
 Feature.Catalog.Action.Favorite,
-Feature.Catalog.Action.Favorites.BrowseMarketplace,浏览商城
+Feature.Catalog.Action.Favorites.BrowseMarketplace,逛商城
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,物品选项
 Feature.Catalog.Action.LoadMore,加载更多
@@ -3865,7 +3867,7 @@ Feature.FaceChat.Subtitle.FeatureDisabled,暂时无法使用面部动画功能�
 Feature.FaceChat.Subtitle.UnableToAccessCamera,若要使用摄像头制作动态虚拟形象，请前往你的操作系统，允许 Roblox 使用摄像头
 Feature.Favorites.Label.Favorite,设为最爱
 Feature.Favorites.Label.Favorited,从最爱移除
-Feature.FlyoutSidePanel.Action.ContinuePlaying,继续游玩
+Feature.FlyoutSidePanel.Action.ContinuePlaying,
 Feature.FlyoutSidePanel.Description.SwitchAccountsHere,你现在可以在这里切换帐户。
 Feature.FlyoutSidePanel.Label.TooltipBody,你的个人资料、内容和设置已移至新位置。
 Feature.FlyoutSidePanel.Label.TooltipTitle,“<b>{itemName}</b>”已移动
@@ -5342,7 +5344,8 @@ Feature.Profile.Label.DisplayNameFailed,无法保存昵称，请重试。
 Feature.Profile.Label.DisplayNameModalCaption,你的昵称每 7 天只能更改一次。
 Feature.Profile.Label.DisplayNameTooShort,昵称应至少包含 3 个字符。
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,Roblox 管理员
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,管理员
 Feature.Profile.Label.InsigniaVerified,已验证
 Feature.Profile.Label.IsMakingGameIn,正在使用以下工具制作游戏：
 Feature.Profile.Label.IsMakingGameInBuild,正在 Build 中制作游戏
@@ -5532,6 +5535,7 @@ Feature.RobloxSubscription.Title.SubscribeToPlus,订阅 Plus
 Feature.RobloxSubscription.Title.UnsupportedPlatform,Roblox Plus 在这里不可用
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Body,你可以比其他人更早加入活动。
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Title,Plus 订阅用户抢先体验
+Feature.RobloxSubscription.Tooltip.PickSpawnEffect,选择一个重生点效果，让你在游戏中的登场更加炫酷。
 Feature.RobloxSubscription.label.week,周
 Feature.RobloxSubscription.label.weeks,
 Feature.SafetyDashboard.Heading.AccountStatus.V2,帐户状态、违规和申诉
@@ -5553,6 +5557,7 @@ Feature.Schools.Body.EnterCode,UNiDAYS 已将一封包含一次性验证码的�
 Feature.Schools.Body.UnidaysShare,其他人不会看到你的电子邮件地址。
 Feature.Schools.Body.UnidaysTerms,我们与 UNiDAYS 合作，以验证你的学校电子邮件地址。点按“继续”即表示你同意 UNiDAYS 的服务条款和隐私政策。
 Feature.Schools.Body.UnidaysTermsCollege,选择“继续”，即表示你已同意 UNiDAYS 的服务条款，并确认 UNiDAYS 可以根据其隐私政策使用你的学院电子邮件地址。
+Feature.Schools.Body.UnidaysTermsUniversity,选择“继续”，即表示你同意 UNiDAYS 的服务条款，并确认 UNiDAYS 可以根据其隐私政策使用你的大学电子邮件地址。
 Feature.Schools.Caption.AlumniGroupOnGraduate,毕业后，你将加入{school}的校友群组。
 Feature.Schools.Caption.RemovedOnGraduate,毕业后，系统会将你从{school}移除。
 Feature.Schools.Description.CantFindSchoolNotify,你的学校加入 Roblox 时，我们会通知你。
@@ -5560,6 +5565,7 @@ Feature.Schools.Description.CantVerifySchool,根据你提供的信息，我们�
 Feature.Schools.Description.ConnectWithFellowAlumni,与其他校友建立联系
 Feature.Schools.Description.FeatureAvailableBody,寻找同校的好友。
 Feature.Schools.Description.FeatureAvailableBodyCollege,
+Feature.Schools.Description.FeatureAvailableBodyUniversity,寻找大学校友。
 Feature.Schools.Description.InviteFriendsExclusiveItem,邀请其他人进行验证。在你的学校上线时获得免费道具。
 Feature.Schools.Description.InviteFriendsUnlockSooner,让你们学校的校友群组尽快上线。
 Feature.Schools.Description.InviteOthersToVerify,邀请其他人进行验证
@@ -5571,8 +5577,10 @@ Feature.Schools.Description.SchoolIsLiveBody,
 Feature.Schools.Description.SchoolUnavailableBody,此学校目前在 Roblox 上不可用。
 Feature.Schools.Description.UpsellDisclaimer,你的学校信息只对同校的人可见。你可以随时更新或移除你的学校。
 Feature.Schools.Description.UpsellDisclaimerCollege,你的学院信息只对同校的人可见。你可以随时更新或移除你的学院。
+Feature.Schools.Description.UpsellDisclaimerUniversity,你的大学信息只对同校的人可见。你可以随时更新或移除你的大学。
 Feature.Schools.Description.UpsellTagline,找到已通过验证的同校学生，与他们交流并一起游玩。
 Feature.Schools.Description.UpsellTaglineCollege,
+Feature.Schools.Description.UpsellTaglineUniversity,找到已通过验证的大学校友，与他们交流并一起游玩。
 Feature.Schools.Description.WaitlistAlumniBody,你已完成验证。你的学校校友群组上线后，我们会立即通知你。
 Feature.Schools.Description.WaitlistBody,你是创始成员。不妨邀请同学一起让你们的学校上线。
 Feature.Schools.Error.AlreadyLinked,此电子邮件地址已经与另一个帐户关联。
@@ -5592,11 +5600,13 @@ Feature.Schools.GiftForYou,为你准备的礼物
 Feature.Schools.Heading.AddCollege,添加学院
 Feature.Schools.Heading.AddSchool,添加学校
 Feature.Schools.Heading.AddSchoolNow,加入同学们的行列
+Feature.Schools.Heading.AddUniversity,添加大学
 Feature.Schools.Heading.CantFindSchool,我们找不到你的学校
 Feature.Schools.Heading.CantVerifySchool,我们无法验证你的学校
 Feature.Schools.Heading.CheckYourEmail,检查你的电子邮箱
 Feature.Schools.Heading.EnterCollegeEmail,输入你的学院电子邮箱
 Feature.Schools.Heading.EnterSchoolEmail,输入你学校的电子邮件地址
+Feature.Schools.Heading.EnterUniversityEmail,输入你的大学电子邮箱
 Feature.Schools.Heading.InviteYourClassmates,邀请你的同学
 Feature.Schools.Heading.InviteYourFriends,邀请你的好友
 Feature.Schools.Heading.JoinClassmates,
@@ -5623,9 +5633,11 @@ Feature.Schools.Label.SuggestedEmail,你是否想输入“{email}”？
 Feature.Schools.Label.UnlockAlumniGroup,校友群组待上线
 Feature.Schools.Label.UpsellPerkFindFriends,寻找同校的好友
 Feature.Schools.Label.UpsellPerkFindFriendsCollege,寻找同一学院的好友
+Feature.Schools.Label.UpsellPerkFindFriendsUniversity,寻找大学校友
 Feature.Schools.Label.UpsellPerkPlayAndChat,查看在线好友，轻松一起游玩
 Feature.Schools.Label.UpsellPerkTrends,探索你学校的热门内容
 Feature.Schools.Label.UpsellPerkTrendsCollege,探索你所在学院的热门内容
+Feature.Schools.Label.UpsellPerkTrendsUniversity,探索你的大学的热门内容
 Feature.Schools.Placeholder.Email,学生电子邮件
 Feature.Schools.Placeholder.SchoolName,学校名称
 Feature.Schools.Placeholder.SixDigitCode,

@@ -2623,13 +2623,13 @@ Feature.Build.Description.MakeAudienceAvail,Pubblica la tua esperienza per rende
 Feature.Build.Description.ManageAppearance,Gestisci il modo in cui il tuo gioco appare agli altri.
 Feature.Build.Description.ManageDeveloperProduct,Gestisci il Developer Product.
 Feature.Build.Description.ManagedPricingAcknowledgement,I prezzi gestiti impostano automaticamente un prezzo diverso per ogni area geografica.
-Feature.Build.Description.ManagedPricingCurrentProducts,Utilizza i prezzi gestiti per tutti i prodotti attuali
+Feature.Build.Description.ManagedPricingCurrentProducts,Utilizza i prezzi gestiti per tutti i prodotti attuali.
 Feature.Build.Description.ManagedPricingUnavailable,I prezzi gestiti non sono disponibili per questo gioco.
 Feature.Build.Description.NoEligibleManagedPricingProducts,Nessun prodotto può ancora utilizzarlo
 Feature.Build.Description.NoMonetizationDeveloperProducts,I Developer Product sono articoli che i giocatori possono acquistare più volte nel tuo gioco
-Feature.Build.Description.NoMonetizationPasses,I pass consentono ai giocatori di sbloccare una funzionalità o un contenuto una tantum nel tuo gioco
+Feature.Build.Description.NoMonetizationPasses,I pass offrono agli utenti vantaggi speciali nel tuo gioco.
 Feature.Build.Description.NoMonetizationProducts,Descrivi un oggetto che vuoi vendere per iniziare a guadagnare Robux.
-Feature.Build.Description.NoMonetizationSubscriptions,Gli abbonamenti all'interno dei giochi ti consentono di offrire agli utenti dei vantaggi ricorrenti a fronte di una quota mensile
+Feature.Build.Description.NoMonetizationSubscriptions,Gli abbonamenti offrono alle persone dei vantaggi nel tuo gioco ogni mese.
 Feature.Build.Description.PlayAfterPublish,Scegli chi può giocare a questa esperienza dopo la pubblicazione.
 Feature.Build.Description.PlaytestLatest,Stai testando la tua ultima versione. Pubblicala quando è pronta per essere giocata.
 Feature.Build.Description.PlaytestLocked,Puoi iniziare il playtest dopo aver creato il tuo primo gioco.
@@ -2645,7 +2645,7 @@ Feature.Build.Description.RequiredRobuxForDefault,Hai bisogno di almeno {ROBUX} 
 Feature.Build.Description.RestoreLatest,Questa versione diventerà la tua ultima versione pubblicata.
 Feature.Build.Description.RevertToVersion,"Se annulli questa modifica, il tuo gioco tornerà a {VERSION}."
 Feature.Build.Description.ShareLatest,Condividi le modifiche apportate alla tua ultima versione.
-Feature.Build.Description.ShopButton,Mostra il pulsante Negozio nel tuo gioco
+Feature.Build.Description.ShopButton,Mostra il pulsante Negozio nel tuo gioco.
 Feature.Build.Description.ShortAdCampaign,Un modo rapido per scoprire cosa pensano le persone del tuo gioco.
 Feature.Build.Description.StopBuild,"Build è ancora in funzione. Se ti fermi ora, dovrai inviare di nuovo la tua richiesta."
 Feature.Build.Description.SuggestedRatingContent,"Quando pubblichi, ti suggeriremo una valutazione, se il tuo gioco ne ha bisogno. Puoi anche rispondere tu alle domande sulla classificazione."
@@ -2791,7 +2791,7 @@ Feature.Build.Label.Search,
 Feature.Build.Label.SearchGames,Cerca giochi
 Feature.Build.Label.SearchTasks,Cerca attività
 Feature.Build.Label.SelectOption,
-Feature.Build.Label.SharedWithMe,Condivisi con me
+Feature.Build.Label.SharedWithMe,Condiviso con te
 Feature.Build.Label.ShopButton,Pulsante Negozio
 Feature.Build.Label.ShopUi,
 Feature.Build.Label.Sounds,Suoni
@@ -2953,6 +2953,7 @@ Feature.Build.Message.LimitBelowSpend,Oggi hai già speso {ALREADY_SPENT} Robux.
 Feature.Build.Message.LinkCopied,Link copiato negli appunti.
 Feature.Build.Message.LoadingVersions,Caricamento della cronologia delle versioni in corso...
 Feature.Build.Message.MakeGamesByChatting,Il tuo prossimo gioco preferito potrebbe essere uno che crei tu.
+Feature.Build.Message.MakeTheGame,Crea il gioco a cui avresti sempre voluto giocare.
 Feature.Build.Message.MaxFiles,Puoi aggiungere fino a {limit} file. Rimuovine uno per aggiungerne altri.
 Feature.Build.Message.MaxImages,Puoi aggiungere fino a {limit} immagini. Rimuovine una per aggiungerne altre.
 Feature.Build.Message.NoAssetsFound,Ancora nessuna risorsa qui.
@@ -2997,6 +2998,7 @@ Feature.Build.Message.TryAgain,
 Feature.Build.Message.TurnToPortrait,Passa il dispositivo in modalità verticale per continuare a lavorare al tuo gioco.
 Feature.Build.Message.UpdateSettingsToPlaytest,"Per giocare, aggiorna le impostazioni di anteprima del gioco."
 Feature.Build.Message.VersionHistoryLoad,Impossibile caricare la cronologia versioni.
+Feature.Build.Message.Welcome,Ti diamo il benvenuto su Build
 Feature.Build.Message.WhatToCreate,Cosa vuoi creare oggi?
 Feature.Build.Message.WorkedMinutesSeconds,Ha lavorato per {MINUTES} m {REM_SECONDS} s
 Feature.Build.Message.WorkedSeconds,Ha lavorato per {SECONDS} sec
@@ -3098,7 +3100,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,Descrivi il tuo avatar (facoltativo)
 Feature.Catalog.Action.Favorite,Preferito
-Feature.Catalog.Action.Favorites.BrowseMarketplace,Sfoglia Marketplace
+Feature.Catalog.Action.Favorites.BrowseMarketplace,Acquista sul Marketplace
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,Opzioni oggetto
 Feature.Catalog.Action.LoadMore,Carica di più
@@ -5344,7 +5346,8 @@ Feature.Profile.Label.DisplayNameFailed,Il nome visualizzato non può essere sal
 Feature.Profile.Label.DisplayNameModalCaption,Il tuo nome visualizzato può essere cambiato solo una volta ogni 7 giorni.
 Feature.Profile.Label.DisplayNameTooShort,
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,Amministratore di Roblox
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,Admin
 Feature.Profile.Label.InsigniaVerified,Verificato
 Feature.Profile.Label.IsMakingGameIn,sta creando un gioco in
 Feature.Profile.Label.IsMakingGameInBuild,sta creando un gioco in Build
@@ -5534,6 +5537,7 @@ Feature.RobloxSubscription.Title.SubscribeToPlus,Sottoscrivi un piano Plus
 Feature.RobloxSubscription.Title.UnsupportedPlatform,Roblox Plus non è disponibile qui
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Body,Puoi partecipare all'evento prima di tutti gli altri.
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Title,Accesso anticipato con il piano Plus
+Feature.RobloxSubscription.Tooltip.PickSpawnEffect,Scegli un effetto Rigenerazione per migliorare il tuo ingresso in un gioco.
 Feature.RobloxSubscription.label.week,settimana
 Feature.RobloxSubscription.label.weeks,settimane
 Feature.SafetyDashboard.Heading.AccountStatus.V2,"Stato dell'account, violazioni e ricorsi"
@@ -5555,6 +5559,7 @@ Feature.Schools.Body.EnterCode,UNiDAYS ha inviato un'email con il tuo codice una
 Feature.Schools.Body.UnidaysShare,Il tuo indirizzo email non sarà visibile agli altri.
 Feature.Schools.Body.UnidaysTerms,"Collaboriamo con UNiDAYS per verificare il tuo indirizzo email scolastico. Cliccando su ""Continua"", ne accetti i termini di servizio e l'informativa sulla privacy."
 Feature.Schools.Body.UnidaysTermsCollege,"Selezionando Continua, accetti i Termini di servizio di UNiDAYS e riconosci che UNiDAYS può utilizzare il tuo indirizzo email universitario in conformità alla propria Politica sulla riservatezza."
+Feature.Schools.Body.UnidaysTermsUniversity,
 Feature.Schools.Caption.AlumniGroupOnGraduate,"Una volta ottenuto il diploma, farai parte del gruppo degli ex alunni di {school}."
 Feature.Schools.Caption.RemovedOnGraduate,"Una volta diplomat*, sarai rimoss* da {school}."
 Feature.Schools.Description.CantFindSchoolNotify,Ti avviseremo quando verrà inserita su Roblox.
@@ -5562,6 +5567,7 @@ Feature.Schools.Description.CantVerifySchool,"In base alle informazioni che hai 
 Feature.Schools.Description.ConnectWithFellowAlumni,Connettiti con gli altri ex alunni
 Feature.Schools.Description.FeatureAvailableBody,Trova amici della tua scuola.
 Feature.Schools.Description.FeatureAvailableBodyCollege,Trova amici della tua università.
+Feature.Schools.Description.FeatureAvailableBodyUniversity,Trova amici della tua università
 Feature.Schools.Description.InviteFriendsExclusiveItem,Invita altri a completare la verifica. Ottieni un oggetto gratuito quando la tua scuola verrà lanciata.
 Feature.Schools.Description.InviteFriendsUnlockSooner,Aiuta ad attivare prima il gruppo degli ex alunni della tua scuola.
 Feature.Schools.Description.InviteOthersToVerify,Invita altri a verificare
@@ -5573,8 +5579,10 @@ Feature.Schools.Description.SchoolIsLiveBody,
 Feature.Schools.Description.SchoolUnavailableBody,Questa scuola non è attualmente disponibile su Roblox.
 Feature.Schools.Description.UpsellDisclaimer,La tua scuola sarà visibile solo alle persone della stessa scuola. Puoi aggiornare o rimuovere la tua scuola in qualsiasi momento.
 Feature.Schools.Description.UpsellDisclaimerCollege,La tua università sarà visibile solo alle persone che la frequentano. Puoi aggiornarla o rimuoverla in qualsiasi momento.
+Feature.Schools.Description.UpsellDisclaimerUniversity,
 Feature.Schools.Description.UpsellTagline,"Scopri, connettiti e gioca con studenti verificati della tua scuola."
 Feature.Schools.Description.UpsellTaglineCollege,"Scopri, connettiti e gioca con studenti verificati della tua università."
+Feature.Schools.Description.UpsellTaglineUniversity,
 Feature.Schools.Description.WaitlistAlumniBody,È tutto pronto. Ti avviseremo non appena il gruppo degli ex alunni della tua scuola sarà attivo.
 Feature.Schools.Description.WaitlistBody,Sei un membro fondatore. Invita i tuoi compagni di classe a lanciare la vostra scuola insieme.
 Feature.Schools.Error.AlreadyLinked,Questo indirizzo email è già collegato a un altro account.
@@ -5594,11 +5602,13 @@ Feature.Schools.GiftForYou,Un regalo per te
 Feature.Schools.Heading.AddCollege,Aggiungi università
 Feature.Schools.Heading.AddSchool,Aggiungi scuola
 Feature.Schools.Heading.AddSchoolNow,Unisciti ai tuoi compagni di classe
+Feature.Schools.Heading.AddUniversity,
 Feature.Schools.Heading.CantFindSchool,Non riusciamo a trovare la tua scuola
 Feature.Schools.Heading.CantVerifySchool,Non possiamo verificare la tua scuola
 Feature.Schools.Heading.CheckYourEmail,Controlla la tua email
 Feature.Schools.Heading.EnterCollegeEmail,Inserisci la tua email accademica
 Feature.Schools.Heading.EnterSchoolEmail,Inserisci la tua email scolastica
+Feature.Schools.Heading.EnterUniversityEmail,Inserisci la tua email universitaria
 Feature.Schools.Heading.InviteYourClassmates,Invita i tuoi compagni di classe
 Feature.Schools.Heading.InviteYourFriends,Invita i tuoi amici
 Feature.Schools.Heading.JoinClassmates,
@@ -5624,10 +5634,12 @@ Feature.Schools.Label.Search,
 Feature.Schools.Label.SuggestedEmail,Intendevi {email}?
 Feature.Schools.Label.UnlockAlumniGroup,Gruppo Ex alunni in sospeso
 Feature.Schools.Label.UpsellPerkFindFriends,Trova amici della tua scuola
-Feature.Schools.Label.UpsellPerkFindFriendsCollege,Trova amici della tua università
+Feature.Schools.Label.UpsellPerkFindFriendsCollege,
+Feature.Schools.Label.UpsellPerkFindFriendsUniversity,
 Feature.Schools.Label.UpsellPerkPlayAndChat,Scopri chi è online e gioca insieme con facilità
 Feature.Schools.Label.UpsellPerkTrends,Scopri i trend del momento nella tua scuola
 Feature.Schools.Label.UpsellPerkTrendsCollege,Scopri i trend del momento nella tua università
+Feature.Schools.Label.UpsellPerkTrendsUniversity,
 Feature.Schools.Placeholder.Email,Email dello studente
 Feature.Schools.Placeholder.SchoolName,Nome della scuola
 Feature.Schools.Placeholder.SixDigitCode,

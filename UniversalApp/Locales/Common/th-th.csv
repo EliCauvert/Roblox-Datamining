@@ -3099,7 +3099,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,อธิบายเกี่ยวกับอวาตาร์ของคุณ (ไม่บังคับ)
 Feature.Catalog.Action.Favorite,
-Feature.Catalog.Action.Favorites.BrowseMarketplace,เลือกดูในมาร์เก็ตเพลส
+Feature.Catalog.Action.Favorites.BrowseMarketplace,เลือกซื้อในมาร์เก็ตเพลส
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,ตัวเลือกสำหรับไอเท็ม
 Feature.Catalog.Action.LoadMore,โหลดเพิ่มเติม
@@ -5347,7 +5347,8 @@ Feature.Profile.Label.DisplayNameFailed,ไม่สามารถบันท�
 Feature.Profile.Label.DisplayNameModalCaption,คุณสามารถเปลี่ยนชื่อที่แสดงของคุณได้เพียงหนึ่งครั้งในทุกๆ 7 วัน
 Feature.Profile.Label.DisplayNameTooShort,
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,แอดมิน Roblox
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,แอดมิน
 Feature.Profile.Label.InsigniaVerified,ตรวจสอบยืนยันแล้ว
 Feature.Profile.Label.IsMakingGameIn,กำลังสร้างเกมใน
 Feature.Profile.Label.IsMakingGameInBuild,กำลังสร้างเกมใน Build
@@ -5537,6 +5538,7 @@ Feature.RobloxSubscription.Title.SubscribeToPlus,สมัครสมาชิ�
 Feature.RobloxSubscription.Title.UnsupportedPlatform,Roblox Plus ใช้งานไม่ได้ที่นี่
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Body,คุณสามารถเข้าร่วมกิจกรรมได้ก่อนใคร
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Title,รับสิทธิ์เข้าถึงได้ก่อนเผยแพร่เมื่อสมัคร Plus
+Feature.RobloxSubscription.Tooltip.PickSpawnEffect,เลือกเอฟเฟกต์การเกิดใหม่เพื่อให้คุณปรากฏตัวในเกมอย่างโดดเด่น
 Feature.RobloxSubscription.label.week,สัปดาห์
 Feature.RobloxSubscription.label.weeks,
 Feature.SafetyDashboard.Heading.AccountStatus.V2,สถานะบัญชี การละเมิด และการอุทธรณ์
@@ -5558,6 +5560,7 @@ Feature.Schools.Body.EnterCode,UNiDAYS ส่งรหัสแบบใช้�
 Feature.Schools.Body.UnidaysShare,ผู้อื่นจะไม่เห็นอีเมลของคุณ
 Feature.Schools.Body.UnidaysTerms,"เราร่วมมือกับ UNiDAYS เพื่อตรวจสอบยืนยันอีเมลของโรงเรียนคุณ การคลิก ""ดำเนินการต่อ"" จะถือว่าคุณยอมรับข้อกำหนดการใช้บริการและนโยบายความเป็นส่วนตัวของ UNiDAYS"
 Feature.Schools.Body.UnidaysTermsCollege,"การเลือก ""ดำเนินการต่อ"" จะถือว่าคุณยอมรับข้อกำหนดการใช้บริการของ UNiDAYS และรับทราบว่า UNiDAYS อาจใช้อีเมลนักศึกษาของคุณตามนโยบายความเป็นส่วนตัวของ UNiDAYS"
+Feature.Schools.Body.UnidaysTermsUniversity,
 Feature.Schools.Caption.AlumniGroupOnGraduate,เมื่อคุณสำเร็จการศึกษา คุณจะอยู่ในกลุ่มศิษย์เก่าของ {school}
 Feature.Schools.Caption.RemovedOnGraduate,เมื่อคุณสำเร็จการศึกษา คุณจะถูกลบออกจาก {school}
 Feature.Schools.Description.CantFindSchoolNotify,เราจะแจ้งให้คุณทราบเมื่อโรงเรียนของคุณอยู่บน Roblox
@@ -5565,6 +5568,7 @@ Feature.Schools.Description.CantVerifySchool,เราไม่สามาร�
 Feature.Schools.Description.ConnectWithFellowAlumni,เชื่อมต่อกับชาวศิษย์เก่า
 Feature.Schools.Description.FeatureAvailableBody,ค้นหาเพื่อนจากโรงเรียนเดียวกัน
 Feature.Schools.Description.FeatureAvailableBodyCollege,ค้นหาเพื่อนจากมหาวิทยาลัยเดียวกัน
+Feature.Schools.Description.FeatureAvailableBodyUniversity,
 Feature.Schools.Description.InviteFriendsExclusiveItem,ชวนคนอื่นมายืนยันตัวตน แล้วรับไอเท็มฟรีเมื่อโรงเรียนของคุณเปิดตัว
 Feature.Schools.Description.InviteFriendsUnlockSooner,ช่วยให้กลุ่มศิษย์เก่าของโรงเรียนคุณเปิดได้เร็วยิ่งขึ้น
 Feature.Schools.Description.InviteOthersToVerify,เชิญคนอื่นมายืนยันตัวตนกัน
@@ -5576,8 +5580,10 @@ Feature.Schools.Description.SchoolIsLiveBody,
 Feature.Schools.Description.SchoolUnavailableBody,โรงเรียนนี้ยังไม่พร้อมให้บริการบน Roblox
 Feature.Schools.Description.UpsellDisclaimer,โรงเรียนของคุณจะปรากฏให้เห็นเฉพาะผู้ใช้ที่มาจากโรงเรียนเดียวกันเท่านั้น คุณสามารถอัปเดตหรือลบโรงเรียนของคุณได้ตลอดเวลา
 Feature.Schools.Description.UpsellDisclaimerCollege,มหาวิทยาลัยของคุณจะปรากฏให้เห็นเฉพาะผู้ใช้ที่มาจากมหาวิทยาลัยเดียวกันเท่านั้น คุณสามารถอัปเดตหรือลบมหาวิทยาลัยของคุณได้ตลอดเวลา
+Feature.Schools.Description.UpsellDisclaimerUniversity,
 Feature.Schools.Description.UpsellTagline,ค้นพบ เชื่อมต่อ และเล่นกับเพื่อนจากโรงเรียนเดียวกันที่ตรวจสอบยืนยันแล้ว
 Feature.Schools.Description.UpsellTaglineCollege,ค้นพบ เชื่อมต่อ และเล่นกับเพื่อนจากมหาวิทยาลัยเดียวกันที่ตรวจสอบยืนยันแล้ว
+Feature.Schools.Description.UpsellTaglineUniversity,
 Feature.Schools.Description.WaitlistAlumniBody,เรียบร้อยแล้ว เราจะแจ้งให้คุณทราบทันทีที่มีการเปิดกลุ่มศิษย์เก่าของโรงเรียนคุณ
 Feature.Schools.Description.WaitlistBody,คุณเป็นสมาชิกผู้ก่อตั้ง เชิญเพื่อนร่วมชั้นมาร่วมเปิดตัวโรงเรียนของคุณกัน
 Feature.Schools.Error.AlreadyLinked,ที่อยู่อีเมลนี้เชื่อมโยงกับบัญชีอื่นอยู่แล้ว
@@ -5597,11 +5603,13 @@ Feature.Schools.GiftForYou,ของขวัญสำหรับคุณ
 Feature.Schools.Heading.AddCollege,เพิ่มมหาวิทยาลัย
 Feature.Schools.Heading.AddSchool,เพิ่มโรงเรียน
 Feature.Schools.Heading.AddSchoolNow,เข้าร่วมกับเพื่อนร่วมชั้น
+Feature.Schools.Heading.AddUniversity,
 Feature.Schools.Heading.CantFindSchool,เราไม่พบโรงเรียนของคุณ
 Feature.Schools.Heading.CantVerifySchool,เราไม่สามารถตรวจสอบยืนยันโรงเรียนของคุณได้
 Feature.Schools.Heading.CheckYourEmail,ตรวจสอบอีเมลของคุณ
 Feature.Schools.Heading.EnterCollegeEmail,กรอกอีเมลนักศึกษาของคุณ
 Feature.Schools.Heading.EnterSchoolEmail,กรอกอีเมลของโรงเรียน
+Feature.Schools.Heading.EnterUniversityEmail,
 Feature.Schools.Heading.InviteYourClassmates,เชิญเพื่อนร่วมชั้น
 Feature.Schools.Heading.InviteYourFriends,เชิญเพื่อนของคุณ
 Feature.Schools.Heading.JoinClassmates,
@@ -5628,9 +5636,11 @@ Feature.Schools.Label.SuggestedEmail,คุณหมายถึง {email} ใ�
 Feature.Schools.Label.UnlockAlumniGroup,รอกลุ่มศิษย์เก่าดำเนินการ
 Feature.Schools.Label.UpsellPerkFindFriends,
 Feature.Schools.Label.UpsellPerkFindFriendsCollege,
+Feature.Schools.Label.UpsellPerkFindFriendsUniversity,
 Feature.Schools.Label.UpsellPerkPlayAndChat,ดูว่าใครออนไลน์อยู่แล้วเล่นด้วยกัน ง่ายๆ เลย
 Feature.Schools.Label.UpsellPerkTrends,ค้นพบว่ามีอะไรที่กำลังเป็นที่นิยมในโรงเรียนของคุณบ้าง
 Feature.Schools.Label.UpsellPerkTrendsCollege,ค้นพบว่ามีอะไรที่กำลังเป็นที่นิยมในมหาวิทยาลัยของคุณบ้าง
+Feature.Schools.Label.UpsellPerkTrendsUniversity,
 Feature.Schools.Placeholder.Email,อีเมลนักเรียน
 Feature.Schools.Placeholder.SchoolName,ชื่อโรงเรียน
 Feature.Schools.Placeholder.SixDigitCode,
