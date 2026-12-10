@@ -20,10 +20,11 @@ local FFlagTiltLoadingScreenConsoleHints = require(Parent.SharedFlags).FFlagTilt
 local FFlagTiltLoadingScreenNoRootCanvasGroup = require(Parent.SharedFlags).FFlagTiltLoadingScreenNoRootCanvasGroup
 local FFlagTiltLoadingScreenCompactLandscapeKeyartModule = require(ProgressLoading.Flags.FFlagTiltLoadingScreenCompactLandscapeKeyart)
 local FFlagTiltLoadingScreenDelayCancelButtonModule = require(ProgressLoading.Flags.FFlagTiltLoadingScreenDelayCancelButton)
+local FFlagLoadingScreenRatingBadge = require(Parent.SharedFlags).FFlagLoadingScreenRatingBadge
 local _ = require(script.Parent.Types)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), FFlagTiltLoadingScreenConsoleHints (copy), FFlagTiltLoadingScreenNoRootCanvasGroup (copy), ReactModule (copy), View (copy), IsPioneerLaunchFunction (copy), FFlagTiltLoadingScreenDelayCancelButtonModule (copy), IconButton (copy), Enums (copy), Icon (copy), IconSize (copy), Text (copy), TiltLockupModule (copy), FFlagTiltLoadingScreenCompactLandscapeKeyartModule (copy), Badge (copy), TiltLoadingScreenStatusPanelModule (copy), Progress (copy), ProgressShape (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), FFlagTiltLoadingScreenConsoleHints (copy), FFlagTiltLoadingScreenNoRootCanvasGroup (copy), ReactModule (copy), View (copy), IsPioneerLaunchFunction (copy), FFlagTiltLoadingScreenDelayCancelButtonModule (copy), IconButton (copy), Enums (copy), Icon (copy), IconSize (copy), Text (copy), TiltLockupModule (copy), FFlagTiltLoadingScreenCompactLandscapeKeyartModule (copy), Badge (copy), TiltLoadingScreenStatusPanelModule (copy), FFlagLoadingScreenRatingBadge (copy), Progress (copy), ProgressShape (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
 		autoTranslate = "CoreScripts.TopBar.LoadingScreen.AutoTranslate",
@@ -144,7 +145,8 @@ return ReactModule.memo(function(p1)
 					onAutoJoinNewServer = p1.statusPanel.onAutoJoinNewServer,
 					onJoinNewServer = p1.statusPanel.onJoinNewServer,
 					onJoinTheLine = p1.statusPanel.onJoinTheLine,
-					onShowConnectionHealth = p1.statusPanel.onShowConnectionHealth
+					onShowConnectionHealth = p1.statusPanel.onShowConnectionHealth,
+					ratingDisplay = if FFlagLoadingScreenRatingBadge then p1.ratingDisplay else nil
 				}),
 				ProgressBar = if p1.statusPanel.queueTreatment == nil then ReactModule.createElement(View, {
 					LayoutOrder = 4,

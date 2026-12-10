@@ -77,6 +77,7 @@ Amp.Upsell.Title.RequestSent,Talep gönderildi
 Authentication.AccountSwitch.Action.SwitchAccount,Hesap Değiştir
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,Hesap değiştir
 Authentication.CrossDevice.Heading.QuickLogin,Hızlı giriş
+Authentication.CrossDevice.Label.InvalidLocationError,"Konumunu, giriş yapmaya çalışan cihazla eşleştiremedik. Lütfen aynı ağ üzerinde tekrar dene."
 Authentication.Login.Action.DownloadNow,Şimdi İndir
 Authentication.Login.Action.Leave,Ayrıl
 Authentication.Login.Action.QuickSignIn,
@@ -2850,7 +2851,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,Avatarı Sil
 Feature.Catalog.Action.DescribeAvatar,Avatarını tarif et (İsteğe Bağlı)
 Feature.Catalog.Action.Favorite,Favori
-Feature.Catalog.Action.Favorites.BrowseMarketplace,Pazar Yerine Göz At
+Feature.Catalog.Action.Favorites.BrowseMarketplace,Pazar Yeri'nde Alışveriş Yap
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,Öğe Seçenekleri
 Feature.Catalog.Action.LoadMore,Daha Fazlasını Yükle
@@ -4486,7 +4487,8 @@ Feature.Profile.Label.DisplayNameFailed,Görünen ad kaydedilemiyor. Tekrar dene
 Feature.Profile.Label.DisplayNameModalCaption,Görünen adın yalnızca 7 günde bir kez değiştirilebilir.
 Feature.Profile.Label.DisplayNameTooShort,Görünen ad en az 3 karakterden oluşmalı.
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,Roblox Yöneticisi
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,Yönetici
 Feature.Profile.Label.InsigniaVerified,Doğrulandı
 Feature.Profile.Label.IsMakingGameIn,şurada bir oyun oluşturuyor:
 Feature.Profile.Label.IsMakingGameInBuild,İnşa Et'te bir oyun oluşturuyor

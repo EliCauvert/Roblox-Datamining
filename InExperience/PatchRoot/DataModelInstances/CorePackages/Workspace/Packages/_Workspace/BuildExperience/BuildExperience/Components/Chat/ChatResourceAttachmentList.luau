@@ -9,29 +9,32 @@ local FFlagBuildExperienceInertResourceAttachmentChipModule = require(BuildExper
 local FFlagBuildChatPasteAsAttachmentModule = require(BuildExperience.Flags.FFlagBuildChatPasteAsAttachment)
 local FFlagBuildChatAttachmentsInComposerModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentsInComposer)
 local FFlagBuildChatAttachTextFilesModule = require(BuildExperience.Flags.FFlagBuildChatAttachTextFiles)
+local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
 local FFlagBuildChatCompactMessageAttachmentsModule = require(BuildExperience.Flags.FFlagBuildChatCompactMessageAttachments)
 local FFlagBuildChatResourceAttachmentTilesModule = require(BuildExperience.Flags.FFlagBuildChatResourceAttachmentTiles)
 local FFlagBuildLibraryAttachPhotosAndFilesModule = require(BuildExperience.Flags.FFlagBuildLibraryAttachPhotosAndFiles)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local PastedTextAttachmentModule = require(BuildExperience.Chat.pastedTextAttachment)
 local PickedTextFileAttachmentModule = require(BuildExperience.Chat.pickedTextFileAttachment)
+local GetResourceAttachmentStatusModule = require(BuildExperience.Chat.getResourceAttachmentStatus)
 local PastedTextTileModule = require(script.Parent.ChatAttachmentTile.PastedTextTile)
 local ResourceTileModule = require(script.Parent.ChatAttachmentTile.ResourceTile)
 local TextFileTileModule = require(script.Parent.ChatAttachmentTile.TextFileTile)
 local ChatTextAttachmentPreviewSheetModule = require(script.Parent.ChatTextAttachmentPreviewSheet)
 local ReleaseFocusedTextBoxModule = require(BuildExperience.utils.releaseFocusedTextBox)
 local UseAttachmentPreviewModule = require(script.Parent.useAttachmentPreview)
+local _ = require(BuildExperience.Telemetry.attachmentTelemetry)
 local Chip = FoundationModule.Chip
 local View = FoundationModule.View
 local ChipSize = FoundationModule.Enums.ChipSize
 local ChipVariant = FoundationModule.Enums.ChipVariant
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: FFlagBuildChatAttachmentsInComposerModule (copy), FFlagBuildChatCompactMessageAttachmentsModule (copy), UseAttachmentPreviewModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), ReactModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildExperienceInertResourceAttachmentChipModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), PastedTextAttachmentModule (copy), PickedTextFileAttachmentModule (copy), PastedTextTileModule (copy), ReleaseFocusedTextBoxModule (copy), TextFileTileModule (copy), FFlagBuildChatResourceAttachmentTilesModule (copy), ResourceTileModule (copy), Chip (copy), ChipSize (copy), FoundationModule (copy), ChipVariant (copy), ChatTextAttachmentPreviewSheetModule (copy), View (copy)
+	-- upvalues: FFlagBuildChatAttachmentsInComposerModule (copy), FFlagBuildChatCompactMessageAttachmentsModule (copy), UseAttachmentPreviewModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), ReactModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildExperienceInertResourceAttachmentChipModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), PastedTextAttachmentModule (copy), PickedTextFileAttachmentModule (copy), PastedTextTileModule (copy), ReleaseFocusedTextBoxModule (copy), TextFileTileModule (copy), GetResourceAttachmentStatusModule (copy), FFlagBuildChatResourceAttachmentTilesModule (copy), ResourceTileModule (copy), Chip (copy), ChipSize (copy), FoundationModule (copy), ChipVariant (copy), ChatTextAttachmentPreviewSheetModule (copy), View (copy)
 	local Elements = {}
 	local TestId = Frame.testId or "ChatResourceAttachmentList"
 	local IsIsSingleRow: boolean = FFlagBuildChatAttachmentsInComposerModule and Frame.isSingleRow == true
-	local UseAttachmentPreviewModuleResult = if FFlagBuildChatCompactMessageAttachmentsModule then UseAttachmentPreviewModule(TestId) else nil
+	local UseAttachmentPreviewModuleResult = if FFlagBuildChatCompactMessageAttachmentsModule then UseAttachmentPreviewModule(TestId, if FFlagBuildChatAttachmentTelemetryModule then Frame.previewFrom else nil) else nil
 	local Text = nil
 	local Callback = nil
 	
@@ -76,7 +79,7 @@ return ReactModule.memo(function(Frame)
 			Element = ReactModule.createElement(TextFileTileModule, {
 				LayoutOrder = LayoutOrder,
 				fileName = FileName,
-				status = if attachment.type == "resource" then attachment.loadStatus else nil,
+				status = if FFlagBuildChatAttachmentTelemetryModule then GetResourceAttachmentStatusModule(attachment) elseif attachment.type == "resource" then attachment.loadStatus else nil,
 				onActivated = if FFlagBuildChatCompactMessageAttachmentsModule then UseAttachmentPreviewModuleResult.getOpenPreview(attachment) else function()
 					-- upvalues: Callback1 (ref), attachment (copy)
 					Callback1(attachment)
@@ -132,7 +135,7 @@ return ReactModule.memo(function(Frame)
 		end
 		Elements[AttachmentName] = Element
 	end
-	Elements.PastedTextPreview = if FFlagBuildChatCompactMessageAttachmentsModule or (not FFlagBuildChatPasteAsAttachmentModule or Text == nil) then nil else ReactModule.createElement(ChatTextAttachmentPreviewSheetModule, {
+	Elements.PastedTextPreview = if FFlagBuildChatCompactMessageAttachmentsModule or not FFlagBuildChatPasteAsAttachmentModule or Text == nil then nil else ReactModule.createElement(ChatTextAttachmentPreviewSheetModule, {
 		text = Text,
 		title = UseLocalizationResult.pastedTextTitle,
 		onClose = function()

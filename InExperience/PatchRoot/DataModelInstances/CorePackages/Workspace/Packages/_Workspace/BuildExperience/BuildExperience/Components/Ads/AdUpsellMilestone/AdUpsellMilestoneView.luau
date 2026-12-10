@@ -4,13 +4,12 @@ local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local AdUpsellCardModule = require(BuildExperience.Components.Ads.AdUpsellCard)
 local FFlagBuildAgentAdCampaignCardModule = require(BuildExperience.Flags.FFlagBuildAgentAdCampaignCard)
-local FFlagBuildExperienceChatCardEmphasisModule = require(BuildExperience.Flags.FFlagBuildExperienceChatCardEmphasis)
 local FFlagBuildAdUpsellPinnedModule = require(BuildExperience.Flags.FFlagBuildAdUpsellPinned)
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 
 return function(p1)
-	-- upvalues: ReactModule (copy), View (copy), FFlagBuildAdUpsellPinnedModule (copy), Text (copy), AdUpsellCardModule (copy), FFlagBuildAgentAdCampaignCardModule (copy), FFlagBuildExperienceChatCardEmphasisModule (copy)
+	-- upvalues: ReactModule (copy), View (copy), FFlagBuildAdUpsellPinnedModule (copy), Text (copy), AdUpsellCardModule (copy), FFlagBuildAgentAdCampaignCardModule (copy)
 	return ReactModule.createElement(View, {
 		LayoutOrder = p1.order,
 		tag = {
@@ -33,7 +32,7 @@ return function(p1)
 			isCreateDisabled = p1.isCreateDisabled == true,
 			onCreate = p1.onCreate,
 			onDismiss = p1.onDismiss,
-			emphasisOrder = if FFlagBuildExperienceChatCardEmphasisModule then p1.order else nil
+			emphasisOrder = p1.order
 		})
 	})
 end

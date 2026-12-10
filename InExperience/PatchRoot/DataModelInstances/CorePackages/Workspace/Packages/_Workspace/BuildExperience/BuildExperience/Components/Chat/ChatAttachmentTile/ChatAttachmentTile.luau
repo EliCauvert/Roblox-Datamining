@@ -3,6 +3,7 @@ local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ChatAttachmentTileStatusModule = require(script.Parent.ChatAttachmentTileStatus)
+local _ = require(BuildExperience.Chat.chatTypes)
 local FFlagBuildChatAttachmentTileShiftBackgroundModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTileShiftBackground)
 local FoundationProvider = FoundationModule.FoundationProvider
 local Icon = FoundationModule.Icon

@@ -1,17 +1,20 @@
 ﻿local AvatarExperienceCommon = script:FindFirstAncestor("AvatarExperienceCommon")
 local Parent = AvatarExperienceCommon.Parent
 local ReactModule = require(Parent.React)
+local FoundationModule = require(Parent.Foundation)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseIsSpatialFunction = require(Parent.Responsive).useIsSpatial
 local UseEarlyIsFocusedFunction = require(Parent.Navigation).useEarlyIsFocused
 local SignalsReactModule = require(Parent.SignalsReact)
 local AXTooltipStoreModule = require(AvatarExperienceCommon.Stores.AXTooltipStore)
 local AXTooltipTimeToDismiss = game:DefineFastInt("AXTooltipTimeToDismiss", 5)
+local FFlagAXTooltipAlignAndMaxWidth = require(Parent.AvatarExperienceFlags).FFlagAXTooltipAlignAndMaxWidth
 local _ = require(Parent.AvatarExperienceUIKit)
 
 return function(p1)
-	-- upvalues: AXTooltipStoreModule (copy), UseLocalizationFunction (copy), UseIsSpatialFunction (copy), UseEarlyIsFocusedFunction (copy), SignalsReactModule (copy), ReactModule (copy), AXTooltipTimeToDismiss (copy)
+	-- upvalues: AXTooltipStoreModule (copy), FFlagAXTooltipAlignAndMaxWidth (copy), FoundationModule (copy), UseLocalizationFunction (copy), UseIsSpatialFunction (copy), UseEarlyIsFocusedFunction (copy), SignalsReactModule (copy), ReactModule (copy), AXTooltipTimeToDismiss (copy)
 	local AXTooltipStoreModuleResult = AXTooltipStoreModule(false)
+	local UseTokensResult = if FFlagAXTooltipAlignAndMaxWidth then FoundationModule.Hooks.useTokens() else nil
 	local UseLocalizationResult = UseLocalizationFunction({ tooltipText = p1.tooltipLocalizationKey })
 	local LocalizedText = p1.localizedText or UseLocalizationResult.tooltipText
 	local UseIsSpatialResult = UseIsSpatialFunction()
@@ -36,11 +39,14 @@ return function(p1)
 			end)
 		end
 	end, { NoUseIsSpatialResult })
+	local ScaledMaxWidth = if FFlagAXTooltipAlignAndMaxWidth and UseTokensResult and p1.maxWidth then p1.maxWidth * UseTokensResult.Config.UI.Scale else nil
 	
 	return {
 		isOpen = NoUseIsSpatialResult,
 		popoverSide = p1.popoverSide,
 		tooltipText = LocalizedText,
+		maxWidth = if FFlagAXTooltipAlignAndMaxWidth then ScaledMaxWidth else nil,
+		align = if FFlagAXTooltipAlignAndMaxWidth then p1.align else nil,
 		onTooltipActivated = UseResult
 	}
 end

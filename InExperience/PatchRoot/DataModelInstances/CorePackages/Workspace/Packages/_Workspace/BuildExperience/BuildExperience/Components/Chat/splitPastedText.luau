@@ -1,10 +1,13 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
-local FIntBuildChatPasteAttachmentMinCharactersModule = require(BuildExperience.Flags.FIntBuildChatPasteAttachmentMinCharacters)
+local FIntBuildChatPasteAttachmentMinCharactersModule: number = require(BuildExperience.Flags.FIntBuildChatPasteAttachmentMinCharacters)
 local FIntBuildChatPasteAttachmentMaxUtf16CodeUnitsModule = require(BuildExperience.Flags.FIntBuildChatPasteAttachmentMaxUtf16CodeUnits)
+local FFlagBuildChatPasteDetectedTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatPasteDetectedTelemetry)
+local FIntBuildChatPasteDetectedMinCharactersModule: number = require(BuildExperience.Flags.FIntBuildChatPasteDetectedMinCharacters)
 local GetPlatformModule = require(BuildExperience.utils.getPlatform)
 local GetUtf16LengthModule = require(BuildExperience.utils.getUtf16Length)
 local BuildChatPasteCursorUtf16Android = game:DefineFastFlag("BuildChatPasteCursorUtf16Android", false)
 local BuildChatPasteCursorUtf16IOS = game:DefineFastFlag("BuildChatPasteCursorUtf16IOS", false)
+local Smallest = if FFlagBuildChatPasteDetectedTelemetryModule then math.min(FIntBuildChatPasteDetectedMinCharactersModule, FIntBuildChatPasteAttachmentMinCharactersModule) else nil
 
 local function getByteOffsetFromUtf16(p1, Total)
 	local Total1 = 1
@@ -26,24 +29,27 @@ local function _()
 end
 
 local function getPasteAt(p2, Text: string, StartIndex: number)
-	-- upvalues: FIntBuildChatPasteAttachmentMinCharactersModule (copy), GetUtf16LengthModule (copy), FIntBuildChatPasteAttachmentMaxUtf16CodeUnitsModule (copy)
+	-- upvalues: FFlagBuildChatPasteDetectedTelemetryModule (copy), Smallest (copy), FIntBuildChatPasteAttachmentMinCharactersModule (copy), GetUtf16LengthModule (copy), FIntBuildChatPasteAttachmentMaxUtf16CodeUnitsModule (copy)
 	local v1 = #Text - #p2
 	
 	if StartIndex < 1 or string.sub(Text, 1, StartIndex - 1) .. string.sub(Text, StartIndex + v1) ~= p2 then
 		return nil
+	end
+	local Segment = string.sub(Text, StartIndex, StartIndex + v1 - 1)
+	local Length = utf8.len(Segment)
+	
+	if Length == nil or not (if FFlagBuildChatPasteDetectedTelemetryModule then Smallest <= Length else FIntBuildChatPasteAttachmentMinCharactersModule <= Length and GetUtf16LengthModule(Segment) <= FIntBuildChatPasteAttachmentMaxUtf16CodeUnitsModule) then
+		return nil
 	else
-		local Segment = string.sub(Text, StartIndex, StartIndex + v1 - 1)
-		local Length = utf8.len(Segment)
-		
-		return if Length == nil or FIntBuildChatPasteAttachmentMinCharactersModule > Length or GetUtf16LengthModule(Segment) > FIntBuildChatPasteAttachmentMaxUtf16CodeUnitsModule then nil else { pastedText = Segment, cursorPosition = StartIndex }
+		return { pastedText = Segment, cursorPosition = StartIndex }
 	end
 end
 
 return function(p2, p3, Total: number)
-	-- upvalues: FIntBuildChatPasteAttachmentMinCharactersModule (copy), GetPlatformModule (copy), BuildChatPasteCursorUtf16Android (copy), BuildChatPasteCursorUtf16IOS (copy), getByteOffsetFromUtf16 (copy), getPasteAt (copy)
+	-- upvalues: FFlagBuildChatPasteDetectedTelemetryModule (copy), Smallest (copy), FIntBuildChatPasteAttachmentMinCharactersModule (copy), GetPlatformModule (copy), BuildChatPasteCursorUtf16Android (copy), BuildChatPasteCursorUtf16IOS (copy), getByteOffsetFromUtf16 (copy), getPasteAt (copy)
 	local v1 = #p3 - #p2
 	
-	if v1 < FIntBuildChatPasteAttachmentMinCharactersModule or Total < 1 then
+	if (if FFlagBuildChatPasteDetectedTelemetryModule then v1 < Smallest else v1 < FIntBuildChatPasteAttachmentMinCharactersModule) or Total < 1 then
 		return nil
 	end
 	local PlatformModule = GetPlatformModule()

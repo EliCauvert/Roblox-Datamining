@@ -1,15 +1,17 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
 local _ = require(script.Parent.BuildChatCarouselTypes)
 local BuildChatCarouselSnapModule = require(script.Parent.buildChatCarouselSnap)
 local UseBuildChatCarouselDragModule = require(script.Parent.useBuildChatCarouselDrag)
+local FFlagBuildChatCardCarouselTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatCardCarouselTelemetry)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local config = { frequency = 3, dampingRatio = 1 }
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), ReactOtterModule (copy), BuildChatCarouselSnapModule (copy), config (copy), UseBuildChatCarouselDragModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), ReactOtterModule (copy), BuildChatCarouselSnapModule (copy), config (copy), FFlagBuildChatCardCarouselTelemetryModule (copy), UseBuildChatCarouselDragModule (copy)
 	local Medium = UseTokensFunction().Gap.Medium
 	local CountCards = #Frame.cards
 	local UseStateResult, UseStateResult2 = ReactModule.useState(1)
@@ -49,17 +51,22 @@ return function(Frame)
 		end
 	end, { UseResult, UseAnimatedBindingResult2 })
 	local UseResult2 = ReactModule.useCallback(function(p1, p2)
-		-- upvalues: UseRefResult3 (copy), BuildChatCarouselSnapModule (upval), UseResult1 (copy), UseStateResult2 (copy)
+		-- upvalues: UseRefResult3 (copy), BuildChatCarouselSnapModule (upval), UseResult1 (copy), FFlagBuildChatCardCarouselTelemetryModule (upval), UseStateResult2 (copy)
 		local Current = UseRefResult3.current
 		local ClampIndexResult = BuildChatCarouselSnapModule.clampIndex(p1, #Current.cards)
 		UseResult1(ClampIndexResult, false)
 		
 		if ClampIndexResult ~= Current.selectedIndex then
+			local SelectedIndex = if FFlagBuildChatCardCarouselTelemetryModule then Current.selectedIndex else nil
 			Current.selectedIndex = ClampIndexResult
 			UseStateResult2(ClampIndexResult)
 			
 			if Current.onSelectedIndexChanged ~= nil then
-				Current.onSelectedIndexChanged(ClampIndexResult, #Current.cards)
+				if SelectedIndex == nil then
+					Current.onSelectedIndexChanged(ClampIndexResult, #Current.cards)
+				else
+					Current.onSelectedIndexChanged(ClampIndexResult, #Current.cards, SelectedIndex)
+				end
 			end
 			local Card = Current.cards[ClampIndexResult]
 			Current.selectedKey = if Card == nil then nil else Card.key

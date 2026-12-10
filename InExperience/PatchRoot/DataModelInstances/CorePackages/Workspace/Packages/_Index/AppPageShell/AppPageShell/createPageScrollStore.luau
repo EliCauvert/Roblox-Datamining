@@ -4,11 +4,10 @@ local SignalsModule = require(Parent.Signals)
 local SignalsExperimentalModule = require(Parent.SignalsExperimental)
 local IntervalPerformanceTrackerModule = require(Parent.IntervalPerformanceTracker)
 local IsEndReachedModule = require(AppPageShell.isEndReached)
-local FFlagSduiFeedScrollBarFixes = require(Parent.SharedFlags).FFlagSduiFeedScrollBarFixes
 local FFlagAppPageShellScrollTelemetry = require(Parent.SharedFlags).FFlagAppPageShellScrollTelemetry
 
 return function(DebugName)
-	-- upvalues: SignalsModule (copy), IsEndReachedModule (copy), IntervalPerformanceTrackerModule (copy), FFlagAppPageShellScrollTelemetry (copy), SignalsExperimentalModule (copy), FFlagSduiFeedScrollBarFixes (copy)
+	-- upvalues: SignalsModule (copy), IsEndReachedModule (copy), IntervalPerformanceTrackerModule (copy), FFlagAppPageShellScrollTelemetry (copy), SignalsExperimentalModule (copy)
 	local Signal, Signal2 = SignalsModule.createSignal(nil)
 	local Signal1, Signal2_1 = SignalsModule.createSignal(0)
 	local Signal3, Signal2_2 = SignalsModule.createSignal(0)
@@ -36,13 +35,13 @@ return function(DebugName)
 	return {
 		getScrollingFrame = Signal,
 		setScrollingFrame = function(ScrollFrame)
-			-- upvalues: FFlagAppPageShellScrollTelemetry (upval), Signal (copy), rebindTracker (copy), Signal2 (copy), FFlagSduiFeedScrollBarFixes (upval), SignalsExperimentalModule (upval), Signal2_1 (copy), ScrollIntervalPerformanceTracker (ref), Signal2_2 (copy), Signal2_3 (copy)
+			-- upvalues: FFlagAppPageShellScrollTelemetry (upval), Signal (copy), rebindTracker (copy), Signal2 (copy), SignalsExperimentalModule (upval), Signal2_1 (copy), ScrollIntervalPerformanceTracker (ref), Signal2_2 (copy), Signal2_3 (copy)
 			if FFlagAppPageShellScrollTelemetry and ScrollFrame ~= Signal(false) then
 				rebindTracker(ScrollFrame)
 			end
 			Signal2(ScrollFrame)
 			
-			if FFlagSduiFeedScrollBarFixes and ScrollFrame ~= nil then
+			if ScrollFrame ~= nil then
 				SignalsExperimentalModule.batch(function()
 					-- upvalues: ScrollFrame (copy), Signal2_1 (upval), FFlagAppPageShellScrollTelemetry (upval), ScrollIntervalPerformanceTracker (upval), Signal2_2 (upval), Signal2_3 (upval)
 					Signal2_1(ScrollFrame.CanvasPosition.Y)

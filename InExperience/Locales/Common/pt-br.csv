@@ -77,6 +77,7 @@ Amp.Upsell.Title.RequestSent,Pedido enviado
 Authentication.AccountSwitch.Action.SwitchAccount,Trocar de conta
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,Acesso rápido
+Authentication.CrossDevice.Label.InvalidLocationError,Não foi possível sincronizar seu local com o dispositivo no qual você está tentando iniciar a sessão. Tente novamente na mesma rede.
 Authentication.Login.Action.DownloadNow,Baixar agora
 Authentication.Login.Action.Leave,Sair
 Authentication.Login.Action.QuickSignIn,
@@ -2892,7 +2893,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,Descreva seu avatar (opcional)
 Feature.Catalog.Action.Favorite,Adicionar aos favoritos
-Feature.Catalog.Action.Favorites.BrowseMarketplace,Explorar o Mercado
+Feature.Catalog.Action.Favorites.BrowseMarketplace,Comprar no Mercado
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,Opções de item
 Feature.Catalog.Action.LoadMore,Carregar mais
@@ -4528,7 +4529,8 @@ Feature.Profile.Label.DisplayNameFailed,O nome de exibição não pode ser salvo
 Feature.Profile.Label.DisplayNameModalCaption,Seu nome de exibição só pode ser alterado uma vez a cada 7 dias.
 Feature.Profile.Label.DisplayNameTooShort,
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,Administrador da Roblox
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,Administrador
 Feature.Profile.Label.InsigniaVerified,Verificado
 Feature.Profile.Label.IsMakingGameIn,está criando um jogo com a função
 Feature.Profile.Label.IsMakingGameInBuild,está criando um jogo com a função Criar

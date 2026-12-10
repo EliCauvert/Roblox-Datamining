@@ -5,6 +5,7 @@ local ReactModule = require(Parent.React)
 local _ = require(BuildExperience.Chat.chatTypes)
 local FFlagBuildChatComposerImagesFirstModule = require(BuildExperience.Flags.FFlagBuildChatComposerImagesFirst)
 local FFlagBuildChatPreviewImagesModule = require(BuildExperience.Flags.FFlagBuildChatPreviewImages)
+local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
 local CaptureTileModule = require(script.Parent.ChatAttachmentTile.CaptureTile)
 local UseAttachmentPreviewModule = require(script.Parent.useAttachmentPreview)
 local ScrollView = FoundationModule.ScrollView
@@ -12,10 +13,10 @@ local View = FoundationModule.View
 local Visibility = FoundationModule.Enums.Visibility
 
 return function(p1)
-	-- upvalues: FFlagBuildChatPreviewImagesModule (copy), UseAttachmentPreviewModule (copy), ReactModule (copy), CaptureTileModule (copy), ScrollView (copy), Visibility (copy), View (copy), FFlagBuildChatComposerImagesFirstModule (copy)
+	-- upvalues: FFlagBuildChatPreviewImagesModule (copy), UseAttachmentPreviewModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), ReactModule (copy), CaptureTileModule (copy), ScrollView (copy), Visibility (copy), View (copy), FFlagBuildChatComposerImagesFirstModule (copy)
 	local TestId = p1.testId or "ChatComposerAttachmentRow"
 	local OnRetryImageFunction = p1.onRetryImage
-	local UseAttachmentPreviewModuleResult = if FFlagBuildChatPreviewImagesModule then UseAttachmentPreviewModule(TestId) else nil
+	local UseAttachmentPreviewModuleResult = if FFlagBuildChatPreviewImagesModule then UseAttachmentPreviewModule(TestId, if FFlagBuildChatAttachmentTelemetryModule then "Composer" else nil) else nil
 	local Elements = {}
 	
 	for LayoutOrder, image in p1.images do

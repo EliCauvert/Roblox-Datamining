@@ -10,6 +10,7 @@ local MeasurementTelemetryModule = require(InterstitialAdPlayer.MeasurementTelem
 local PlusUpsellModule = require(InterstitialAdPlayer.PlusUpsell)
 local _ = require(InterstitialAdPlayer.types)
 local LuaAppInterstitialAdLearnMoreUrl = game:DefineFastString("LuaAppInterstitialAdLearnMoreUrl", "")
+local FFlagLuaAppInterstitialAdEndCardImageModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdEndCardImage)
 local FFlagLuaAppInterstitialAdPlayerR1Module = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlayerR1)
 local FFlagLuaAppInterstitialAdPlusUpsellModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlusUpsell)
 local Text = HttpModule.Url.APIS_URL .. "abuse-reporting/v1/abuse-report"
@@ -25,6 +26,12 @@ local config1 = {
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 26, 11, 19 }
 }
+local Config = if FFlagLuaAppInterstitialAdEndCardImageModule then {
+	eventName = "InterstitialAdEndCardImageCounter",
+	description = "\t\t\tCounts the interstitial ad's end card images, the advertiser's own: shown, then how they loaded.\n\t\t\tCustom field \"outcome\": shown (the end card shows one), loaded, or failed (it failed or timed out, and the\n\t\t\tend card dims the last frame). shown less loaded and failed is the users who left before it settled.\n\t\t",
+	backends = { "RobloxTelemetryCounter" },
+	lastUpdated = { 26, 12, 7 }
+} else nil
 local config2 = {
 	eventName = "InterstitialAdPlusUpsellCounter",
 	description = "\t\tCounts what the interstitial ad's Plus upsell did, so each place it is offered gets its own rates.\n\t\tCustom field \"action\": shown (the chip, once per ad), tapped or subscribed.\n\t\tCustom field \"source\": where it was offered: chip, menu (the player's) or end_card (the end card's menu).\n\t",
@@ -110,7 +117,7 @@ end
 
 return {
 	default = function()
-		-- upvalues: HttpModule (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), plusUpsellDeps (copy), LuaAppInterstitialAdLearnMoreUrl (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), config (copy), config1 (copy), AbuseReportModule (copy), Text (copy), readAppPolicy (copy), UniversalAppPolicyModule (copy), nowMs (copy), PlusUpsellModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), MeasurementTelemetryModule (copy), VideoPlayerModule (copy)
+		-- upvalues: HttpModule (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), plusUpsellDeps (copy), LuaAppInterstitialAdLearnMoreUrl (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), FFlagLuaAppInterstitialAdEndCardImageModule (copy), Config (copy), config (copy), config1 (copy), AbuseReportModule (copy), Text (copy), readAppPolicy (copy), UniversalAppPolicyModule (copy), nowMs (copy), PlusUpsellModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), MeasurementTelemetryModule (copy), VideoPlayerModule (copy)
 		local BrowserService = game:GetService("BrowserService")
 		local ContentProvider = game:GetService("ContentProvider")
 		local HttpService = game:GetService("HttpService")
@@ -188,7 +195,7 @@ return {
 				-- upvalues: ContentProvider (copy)
 				ContentProvider:PreloadAsync(ContentIdList)
 			end,
-			preloadImage = if FFlagLuaAppInterstitialAdPlayerR1Module then function(p1)
+			preloadImage = if FFlagLuaAppInterstitialAdPlayerR1Module or FFlagLuaAppInterstitialAdEndCardImageModule then function(p1)
 				-- upvalues: ContentProvider (copy)
 				task.spawn(function()
 					-- upvalues: ContentProvider (upval), p1 (copy)
@@ -196,6 +203,13 @@ return {
 						-- upvalues: ContentProvider (upval), p1 (upval)
 						ContentProvider:PreloadAsync({ p1 })
 					end)
+				end)
+			end else nil,
+			countEndCardImage = if FFlagLuaAppInterstitialAdEndCardImageModule then function(Outcome)
+				-- upvalues: TelemetryService (copy), Config (upval)
+				pcall(function()
+					-- upvalues: TelemetryService (upval), Config (upval), Outcome (copy)
+					TelemetryService:LogCounter(Config, { customFields = { outcome = Outcome } }, 1)
 				end)
 			end else nil,
 			reportAd = function(p1, p2: number, p3, p4): boolean

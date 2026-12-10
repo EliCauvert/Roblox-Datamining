@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("AXFavoritesManagerNavEntry", false)
+﻿return game:DefineFastFlag("AXFavoritesManagerNavEntry2", false)

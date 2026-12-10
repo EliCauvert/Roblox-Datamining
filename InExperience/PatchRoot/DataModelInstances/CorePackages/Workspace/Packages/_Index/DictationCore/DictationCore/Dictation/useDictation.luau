@@ -248,13 +248,13 @@ return {
 			end
 		end, { GetFunction, MicStoreModule, UseMemoResult1 })
 		
-		local _ = function(p4, p5)
+		local _ = function(p4, p5, p6)
 			-- upvalues: UseRefResult9 (copy), UseRefResult (copy)
 			local Current = UseRefResult9.current
 			local Current1 = UseRefResult.current
 			
 			if Current1 ~= nil and Current1.onRecordingStop ~= nil and Current ~= nil and Current.startedAt ~= nil then
-				Current1.onRecordingStop(Current.mode, p4, os.clock() - Current.startedAt, p5)
+				Current1.onRecordingStop(Current.mode, p4, os.clock() - Current.startedAt, p5, p6)
 				
 				return
 			end
@@ -262,11 +262,11 @@ return {
 		
 		local UseRefResult10 = ReactModule.useRef(nil)
 		local UseResult1 = ReactModule.useCallback(function(p4)
-			-- upvalues: DictationTriggerTypesModule (upval), GetFunction (copy), FFlagDictationExplicitFinishModule (upval), UseRefResult8 (copy), UseDictationAudioPipelineModuleResult (copy), DictationStateModule (upval), UseRefResult7 (copy), UseRefResult6 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), transitionTo (copy), UseRefResult9 (copy), UseRefResult (copy), config (upval), UseRefResult2 (copy), Delay (upval), FFlagDictationMaxRecordingSecondsModule (upval), UseRefResult4 (copy), FFlagDictationTranscriptionFinished (upval), UseRefResult3 (copy), handleError (copy), DictationErrorReasonModule (upval)
-			local P23 = p4 or DictationTriggerTypesModule.UserManual
+			-- upvalues: DictationTriggerTypesModule (upval), GetFunction (copy), FFlagDictationExplicitFinishModule (upval), UseRefResult8 (copy), UseDictationAudioPipelineModuleResult (copy), DictationStateModule (upval), UseRefResult7 (copy), UseRefResult6 (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), transitionTo (copy), UseRefResult9 (copy), UseRefResult (copy), config (upval), UseRefResult2 (copy), FFlagDictationMaxRecordingSecondsModule (upval), UseRefResult4 (copy), Delay (upval), FFlagDictationTranscriptionFinished (upval), UseRefResult3 (copy), handleError (copy), DictationErrorReasonModule (upval)
+			local P24 = p4 or DictationTriggerTypesModule.UserManual
 			local GetResult = GetFunction(false)
 			
-			if FFlagDictationExplicitFinishModule and P23 == DictationTriggerTypesModule.SafetyIntervention then
+			if FFlagDictationExplicitFinishModule and P24 == DictationTriggerTypesModule.SafetyIntervention then
 				UseRefResult8.current += 1
 				UseDictationAudioPipelineModuleResult.discardPending()
 				
@@ -287,13 +287,13 @@ return {
 				local Current1 = UseRefResult.current
 				
 				if Current1 ~= nil and Current1.onRecordingStop ~= nil and Current ~= nil and Current.startedAt ~= nil then
-					Current1.onRecordingStop(Current.mode, P23, os.clock() - Current.startedAt, nil)
+					Current1.onRecordingStop(Current.mode, P24, os.clock() - Current.startedAt, nil, nil)
 				end
 				UseRefResult9.current = nil
 				
 				return
 			else
-				local IsPMatch: boolean = FFlagDictationExplicitFinishModule and (GetResult == DictationStateModule.Listening and P23 == DictationTriggerTypesModule.UserManual)
+				local IsPMatch: boolean = FFlagDictationExplicitFinishModule and (GetResult == DictationStateModule.Listening and P24 == DictationTriggerTypesModule.UserManual)
 				
 				if GetResult == DictationStateModule.Listening and not IsPMatch then
 					local Current = UseRefResult.current;
@@ -314,7 +314,7 @@ return {
 					local Current21 = UseRefResult.current
 					
 					if Current21 ~= nil and Current21.onRecordingStop ~= nil and Current2 ~= nil and Current2.startedAt ~= nil then
-						Current21.onRecordingStop(Current2.mode, P23, os.clock() - Current2.startedAt, nil)
+						Current21.onRecordingStop(Current2.mode, P24, os.clock() - Current2.startedAt, nil, nil)
 					end
 					UseRefResult9.current = nil
 					
@@ -330,6 +330,36 @@ return {
 						UseRefResult6.current = nil
 					end
 					if UseRefResult2.current then
+						if FFlagDictationMaxRecordingSecondsModule and UseRefResult4.current and not IsPMatch then
+							local Current = UseRefResult9.current
+							local MinRecordingSeconds = if UseRefResult.current == nil then nil else UseRefResult.current.minRecordingSeconds
+							
+							if MinRecordingSeconds ~= nil and Current ~= nil and Current.startedAt ~= nil and os.clock() - Current.startedAt < MinRecordingSeconds then
+								local Current3 = UseRefResult.current;
+								(if Current3 == nil then config else Current3.logger or config):debug("Dictation: recording too short, returning to idle")
+								UseDictationAudioPipelineModuleResult.stop(true)
+								
+								if UseRefResult7.current then
+									pcall(task.cancel, UseRefResult7.current)
+									UseRefResult7.current = nil
+								end
+								if UseRefResult6.current then
+									pcall(task.cancel, UseRefResult6.current)
+									UseRefResult6.current = nil
+								end
+								UseAnimatedBindingResult2(ReactOtterModule.instant(0))
+								transitionTo(DictationStateModule.Idle)
+								local Current4 = UseRefResult9.current
+								local Current41 = UseRefResult.current
+								
+								if Current41 ~= nil and Current41.onRecordingStop ~= nil and Current4 ~= nil and Current4.startedAt ~= nil then
+									Current41.onRecordingStop(Current4.mode, P24, os.clock() - Current4.startedAt, nil, true)
+								end
+								UseRefResult9.current = nil
+								
+								return
+							end
+						end
 						if UseDictationAudioPipelineModuleResult.audioDeviceInputRef.current then
 							UseDictationAudioPipelineModuleResult.audioDeviceInputRef.current.Muted = true
 						end
@@ -341,27 +371,27 @@ return {
 							UseDictationAudioPipelineModuleResult.drain(Delay)
 							transitionTo(DictationStateModule.Idle)
 							local Current = UseRefResult9.current
-							local Current4 = UseRefResult.current
+							local Current5 = UseRefResult.current
 							
-							if Current4 ~= nil and Current4.onRecordingStop ~= nil and Current ~= nil and Current.startedAt ~= nil then
-								Current4.onRecordingStop(Current.mode, P23, os.clock() - Current.startedAt, nil)
+							if Current5 ~= nil and (Current5.onRecordingStop ~= nil and Current ~= nil and Current.startedAt ~= nil) then
+								Current5.onRecordingStop(Current.mode, P24, os.clock() - Current.startedAt, nil, nil)
 							end
 							UseRefResult9.current = nil
 							
 							return
 						else
-							local Current5 = FFlagDictationMaxRecordingSecondsModule and UseRefResult4.current
-							local Current6 = if FFlagDictationTranscriptionFinished and not Current5 then UseRefResult3.current else nil
+							local Current = FFlagDictationMaxRecordingSecondsModule and UseRefResult4.current
+							local Current6 = if FFlagDictationTranscriptionFinished and not Current then UseRefResult3.current else nil
 							
 							if Current6 == nil then
 								transitionTo(DictationStateModule.Transcribing)
-								local Current = UseRefResult.current;
-								(if Current == nil then config else Current.logger or config):debug("Dictation: stopped recording, waiting for transcription")
-								local Current3 = UseRefResult9.current
-								local Current8 = UseRefResult.current
+								local Current8 = UseRefResult.current;
+								(if Current8 == nil then config else Current8.logger or config):debug("Dictation: stopped recording, waiting for transcription")
+								local Current9 = UseRefResult9.current
+								local Current10 = UseRefResult.current
 								
-								if Current8 ~= nil and Current8.onRecordingStop ~= nil and Current3 ~= nil and Current3.startedAt ~= nil then
-									Current8.onRecordingStop(Current3.mode, P23, os.clock() - Current3.startedAt, nil)
+								if Current10 ~= nil and Current10.onRecordingStop ~= nil and Current9 ~= nil and Current9.startedAt ~= nil then
+									Current10.onRecordingStop(Current9.mode, P24, os.clock() - Current9.startedAt, nil, nil)
 								end
 								UseRefResult7.current = task.delay(Delay, function()
 									-- upvalues: handleError (upval), DictationErrorReasonModule (upval)
@@ -370,11 +400,11 @@ return {
 								
 								return
 							else
-								local Current = UseRefResult9.current
-								local Current7 = UseRefResult.current
+								local Current7 = UseRefResult9.current
+								local Current71 = UseRefResult.current
 								
-								if Current7 ~= nil and Current7.onRecordingStop ~= nil and Current ~= nil and Current.startedAt ~= nil then
-									Current7.onRecordingStop(Current.mode, P23, os.clock() - Current.startedAt, nil)
+								if Current71 ~= nil and Current71.onRecordingStop ~= nil and Current7 ~= nil and Current7.startedAt ~= nil then
+									Current71.onRecordingStop(Current7.mode, P24, os.clock() - Current7.startedAt, nil, nil)
 								end
 								handleError(DictationErrorReasonModule.TranscriptionFailed, "transcription finished without text: " .. Current6, Current6)
 								
@@ -396,11 +426,11 @@ return {
 						end
 						UseAnimatedBindingResult2(ReactOtterModule.instant(0))
 						transitionTo(DictationStateModule.Idle)
-						local Current9 = UseRefResult9.current
+						local Current11 = UseRefResult9.current
 						local Current3 = UseRefResult.current
 						
-						if Current3 ~= nil and Current3.onRecordingStop ~= nil and Current9 ~= nil and Current9.startedAt ~= nil then
-							Current3.onRecordingStop(Current9.mode, P23, os.clock() - Current9.startedAt, nil)
+						if Current3 ~= nil and Current3.onRecordingStop ~= nil and Current11 ~= nil and Current11.startedAt ~= nil then
+							Current3.onRecordingStop(Current11.mode, P24, os.clock() - Current11.startedAt, nil, nil)
 						end
 						UseRefResult9.current = nil
 					end
@@ -461,12 +491,12 @@ return {
 									
 									if GetFunction(false) == DictationStateModule.Recording then
 										local AutoPause = DictationTriggerTypesModule.AutoPause
-										local CountP25 = #p4
+										local CountP26 = #p4
 										local Current1 = UseRefResult9.current
 										local Current11 = UseRefResult.current
 										
 										if Current11 ~= nil and Current11.onRecordingStop ~= nil and Current1 ~= nil and Current1.startedAt ~= nil then
-											Current11.onRecordingStop(Current1.mode, AutoPause, os.clock() - Current1.startedAt, CountP25)
+											Current11.onRecordingStop(Current1.mode, AutoPause, os.clock() - Current1.startedAt, CountP26, nil)
 										end
 									end
 									UseDictationAudioPipelineModuleResult.stop(nil)
@@ -750,13 +780,13 @@ return {
 				local Current11 = UseRefResult.current
 				
 				if Current11 ~= nil and Current11.onRecordingStop ~= nil and Current1 ~= nil and Current1.startedAt ~= nil then
-					Current11.onRecordingStop(Current1.mode, UserManual, os.clock() - Current1.startedAt, nil)
+					Current11.onRecordingStop(Current1.mode, UserManual, os.clock() - Current1.startedAt, nil, nil)
 				end
 				UseRefResult9.current = nil
 			end, {}),
 			audioDeviceInput = UseDictationAudioPipelineModuleResult.audioDeviceInput,
 			bindings = ReactModule.useMemo(function()
-				-- upvalues: UseSignalBindingResult (copy), UseSignalBindingResult4 (copy), UseSignalBindingResult1 (copy), UseSignalBindingResult2 (copy), UseSignalBindingResult3 (copy), UseSignalBindingResult5 (copy), UseSignalBindingResult6 (copy), MapResult (copy), UseAnimatedBindingResult (copy)
+				-- upvalues: UseSignalBindingResult (copy), UseSignalBindingResult4 (copy), UseSignalBindingResult1 (copy), UseSignalBindingResult2 (copy), UseSignalBindingResult3 (copy), UseSignalBindingResult5 (copy), UseSignalBindingResult6 (copy), MapResult (copy), UseBindingResult (copy), UseAnimatedBindingResult (copy)
 				return {
 					isRecording = UseSignalBindingResult,
 					isNotRecording = UseSignalBindingResult4,
@@ -766,10 +796,11 @@ return {
 					isListening = UseSignalBindingResult5,
 					isAudioActive = UseSignalBindingResult6,
 					countdownText = MapResult,
+					countdownSeconds = UseBindingResult,
 					countdownProgress = UseAnimatedBindingResult
 				}
 			end, {
-				MapResult, UseAnimatedBindingResult, UseSignalBindingResult6,
+				MapResult, UseBindingResult, UseAnimatedBindingResult, UseSignalBindingResult6,
 				UseSignalBindingResult2, UseSignalBindingResult3, UseSignalBindingResult5,
 				UseSignalBindingResult4, UseSignalBindingResult, UseSignalBindingResult1
 			})

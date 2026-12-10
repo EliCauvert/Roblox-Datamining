@@ -35,6 +35,7 @@ return {
 	Unblock = "Feature.Friends.Action.Unblock",
 	Unfriend = "Feature.Friends.Action.Unfriend",
 	ViewFullProfile = "Feature.Profile.Action.ViewFullProfile",
+	ViewMore = "Feature.Friends.Action.ViewMore",
 	ViewRecentActivity = "Feature.FriendsActivityFeed.Label.ViewRecentActivity",
 	RemoveTrustedConnection = "Feature.Friends.TrustedFriend.Action.RemoveTrustedFriend",
 	ViewPlatformProfile = "Feature.Friends.Action.ViewPlatformProfile",

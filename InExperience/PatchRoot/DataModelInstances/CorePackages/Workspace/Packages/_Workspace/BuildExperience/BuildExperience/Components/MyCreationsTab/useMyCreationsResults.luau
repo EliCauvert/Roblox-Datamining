@@ -7,6 +7,7 @@ local FFlagBuildExperienceMyCreationsFindSessionsByUniverseModule = require(Buil
 local FFlagBuildWithGroupsModule = require(BuildExperience.Flags.FFlagBuildWithGroups)
 local FFlagBuildExperienceCursorSearchPagesModule = require(BuildExperience.Flags.FFlagBuildExperienceCursorSearchPages)
 local FFlagBuildExperienceSuggestedContentRatingModule = require(BuildExperience.Flags.FFlagBuildExperienceSuggestedContentRating)
+local FFlagBuildExperienceUnreadDotPolishModule = require(BuildExperience.Flags.FFlagBuildExperienceUnreadDotPolish)
 local FFlagBuildExperienceUnreadServiceModule = require(BuildExperience.Flags.FFlagBuildExperienceUnreadService)
 local FFlagBuildExperienceUnreadMetricsModule = require(BuildExperience.Flags.FFlagBuildExperienceUnreadMetrics)
 local FFlagBuildUpdatedSearchUXForGAModule = require(BuildExperience.Flags.FFlagBuildUpdatedSearchUXForGA)
@@ -801,7 +802,7 @@ local function useBuildCreators(CreatorGroupsStore, CreatorTargetId, Filter)
 end
 
 return function(p10)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), LocalizationRoactContext (copy), LocalizationModule (copy), CreatorAgentChatModule (copy), FFlagBuildExperienceUnreadServiceModule (copy), UniverseSearchModule (copy), GetSearchQueryStoreModule (copy), GetBuildExperienceRefreshStoreModule (copy), AppLifecycleObserverService (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), UseActiveTabQueryModule (copy), UseSignalStateFunction (copy), FFlagBuildExperienceMyCreationsFindSessionsByUniverseModule (copy), Players (copy), FFlagBuildWithGroupsModule (copy), CreatorGroupsModule (copy), useBuildCreators (copy), config (copy), FFlagBuildExperienceCursorSearchPagesModule (copy), useCreatorSearchList (copy), useUniverseSearchList (copy), PromiseModule (copy), ignorePromiseRejection (copy), SignalsModule (copy), FIntMyCreationsSessionListPollingIntervalSecondsModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), GetCreatorAgentResumeStoreModule (copy), markUnreadRows (copy), FFlagBuildExperienceUnreadMetricsModule (copy), UnreadDotTelemetryModule (copy), FFlagBuildExperienceStepListModule1 (copy), UseLiveHeaderLabelsModule (copy), EscapeRichTextModule (copy), FFlagBuildExperienceGameListSaveTitle (copy), requestHandleToPromise (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), LocalizationRoactContext (copy), LocalizationModule (copy), CreatorAgentChatModule (copy), FFlagBuildExperienceUnreadServiceModule (copy), UniverseSearchModule (copy), GetSearchQueryStoreModule (copy), GetBuildExperienceRefreshStoreModule (copy), AppLifecycleObserverService (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), UseActiveTabQueryModule (copy), UseSignalStateFunction (copy), FFlagBuildExperienceMyCreationsFindSessionsByUniverseModule (copy), Players (copy), FFlagBuildWithGroupsModule (copy), CreatorGroupsModule (copy), useBuildCreators (copy), config (copy), FFlagBuildExperienceCursorSearchPagesModule (copy), useCreatorSearchList (copy), useUniverseSearchList (copy), PromiseModule (copy), ignorePromiseRejection (copy), SignalsModule (copy), FIntMyCreationsSessionListPollingIntervalSecondsModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), GetCreatorAgentResumeStoreModule (copy), markUnreadRows (copy), FFlagBuildExperienceUnreadMetricsModule (copy), UnreadDotTelemetryModule (copy), FFlagBuildExperienceUnreadDotPolishModule (copy), FFlagBuildExperienceStepListModule1 (copy), UseLiveHeaderLabelsModule (copy), EscapeRichTextModule (copy), FFlagBuildExperienceGameListSaveTitle (copy), requestHandleToPromise (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		building = LocalizationStringsModule.MY_CREATIONS_BUILDING,
 		inputNeeded = LocalizationStringsModule.MY_CREATIONS_INPUT_NEEDED,
@@ -1068,7 +1069,7 @@ return function(p10)
 		if FFlagBuildExperienceUnreadMetricsModule then
 			local IsIsActiveTab: boolean = IsIsFocused and p10.isActiveTab ~= false
 			ReactModule.useEffect(function()
-				-- upvalues: IsIsActiveTab (copy), UnreadDotTelemetryModule (upval), UseSignalStateResult5 (copy), UseMemoResult2 (copy)
+				-- upvalues: IsIsActiveTab (copy), UnreadDotTelemetryModule (upval), UseSignalStateResult5 (copy), UseMemoResult2 (copy), FFlagBuildExperienceUnreadDotPolishModule (upval)
 				if not IsIsActiveTab then return end
 				local ReasonsByUniverseIdResult = UnreadDotTelemetryModule.reasonsByUniverseId(if UseSignalStateResult5 == nil then nil else UseSignalStateResult5.entries)
 				
@@ -1076,7 +1077,10 @@ return function(p10)
 					local Text = tostring(value.universeId)
 					
 					if value.hasUnseenAttention == true then
-						UnreadDotTelemetryModule.reportUnreadDotShown("GameRow", "Game", Text, ReasonsByUniverseIdResult[Text])
+						UnreadDotTelemetryModule.reportUnreadDotShown("GameRow", "Game", Text, ReasonsByUniverseIdResult[Text], if FFlagBuildExperienceUnreadDotPolishModule then {
+							placeId = value.placeId,
+							conversationId = value.sessionId
+						} else nil)
 					else
 						UnreadDotTelemetryModule.forgetDot("GameRow", Text)
 					end

@@ -11,28 +11,32 @@ local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flag
 local FFlagBuildChatAttachPhotosModule = require(BuildExperience.Flags.FFlagBuildChatAttachPhotos)
 local FFlagBuildChatAttachTextFilesModule = require(BuildExperience.Flags.FFlagBuildChatAttachTextFiles)
 local FFlagBuildLibraryAttachPhotosAndFilesModule = require(BuildExperience.Flags.FFlagBuildLibraryAttachPhotosAndFiles)
+local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
+local _ = require(BuildExperience.Telemetry.attachmentTelemetry)
 local _ = require(BuildExperience.Components.ModelPicker.ModelPickerTypes)
 
 return function(Current, p1, IsReadOnly, ModelPicker)
-	-- upvalues: GetLibraryStoreModule (copy), SignalsReactModule (copy), ReactModule (copy), LibraryTypesModule (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy), FFlagBuildExperienceComposerDictationModule (copy)
+	-- upvalues: GetLibraryStoreModule (copy), SignalsReactModule (copy), ReactModule (copy), LibraryTypesModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy), FFlagBuildExperienceComposerDictationModule (copy)
 	local LibraryStoreModule = GetLibraryStoreModule()
 	local UseSignalStateResult = SignalsReactModule.useSignalState(LibraryStoreModule.getChatResourceRequest)
 	local UseRefResult = ReactModule.useRef(0)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseRefResult2 = ReactModule.useRef(Current)
 	UseRefResult2.current = Current
-	local UseResult = ReactModule.useCallback(function(p2): boolean
-		-- upvalues: UseRefResult2 (copy), LibraryTypesModule (upval)
+	local UseResult = ReactModule.useCallback(function(p2, p3, p4): boolean
+		-- upvalues: UseRefResult2 (copy), LibraryTypesModule (upval), FFlagBuildChatAttachmentTelemetryModule (upval)
 		local Current = UseRefResult2.current
 		local ResourceAttachment = LibraryTypesModule.toResourceAttachment(p2)
 		
-		if Current.findComposerResourceAttachmentIndexByUri(ResourceAttachment.uri) == nil then
-			Current.addComposerResourceAttachment(ResourceAttachment)
-			
-			return true
-		else
+		if Current.findComposerResourceAttachmentIndexByUri(ResourceAttachment.uri) ~= nil then
 			return false
 		end
+		if FFlagBuildChatAttachmentTelemetryModule then
+			Current.addComposerResourceAttachment(ResourceAttachment, p3, p4)
+		else
+			Current.addComposerResourceAttachment(ResourceAttachment)
+		end
+		return true
 	end, {})
 	local UseResult1 = ReactModule.useCallback(function(p2): boolean
 		-- upvalues: UseRefResult2 (copy), LibraryTypesModule (upval)
@@ -52,7 +56,7 @@ return function(Current, p1, IsReadOnly, ModelPicker)
 	local LocalToolActions = Current.localToolActions
 	local SubmitAnswerText = Current.submitAnswerText
 	ReactModule.useEffect(function()
-		-- upvalues: UseSignalStateResult (copy), UseRefResult (copy), UseResult1 (copy), UseResult (copy), LibraryStoreModule (copy), p1 (copy), AnswerForm (copy), Current (copy)
+		-- upvalues: UseSignalStateResult (copy), UseRefResult (copy), UseResult1 (copy), FFlagBuildChatAttachmentTelemetryModule (upval), UseResult (copy), LibraryStoreModule (copy), p1 (copy), AnswerForm (copy), Current (copy)
 		if UseSignalStateResult == nil or UseSignalStateResult.token <= UseRefResult.current then return end
 		UseRefResult.current = UseSignalStateResult.token
 		local Resources = UseSignalStateResult.resources
@@ -73,7 +77,11 @@ return function(Current, p1, IsReadOnly, ModelPicker)
 				end
 			end
 			for _, resource2 in Resources do
-				UseResult(resource2)
+				if FFlagBuildChatAttachmentTelemetryModule then
+					UseResult(resource2, "library_sheet")
+				else
+					UseResult(resource2)
+				end
 			end
 		end
 		LibraryStoreModule.consumeChatResourceRequest(UseSignalStateResult.token)
@@ -86,7 +94,7 @@ return function(Current, p1, IsReadOnly, ModelPicker)
 		UseResult1, Current.textBoxRef
 	})
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: ModelPicker (copy), AnswerForm (copy), LocalToolActions (copy), SubmitAnswerText (copy), Current (copy), UseResult (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (upval), FFlagBuildChatAttachTextFilesModule (upval), FFlagBuildChatAttachPhotosModule (upval), UseResult1 (copy), IsComposerSendBlocked (copy), IsReadOnly (copy), FFlagBuildExperienceComposerDictationModule (upval), UseRefResult1 (copy), LibraryStoreModule (copy)
+		-- upvalues: ModelPicker (copy), AnswerForm (copy), LocalToolActions (copy), SubmitAnswerText (copy), Current (copy), UseResult (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (upval), FFlagBuildChatAttachTextFilesModule (upval), FFlagBuildChatAttachPhotosModule (upval), UseResult1 (copy), IsComposerSendBlocked (copy), IsReadOnly (copy), FFlagBuildExperienceComposerDictationModule (upval), FFlagBuildChatAttachmentTelemetryModule (upval), UseRefResult1 (copy), LibraryStoreModule (copy)
 		local Current1 = {
 			tracksExternalText = true,
 			modelPicker = ModelPicker,
@@ -113,7 +121,7 @@ return function(Current, p1, IsReadOnly, ModelPicker)
 			canSendWhileResponding = Current.canSendWhileResponding,
 			onSend = Current.sendMessage,
 			onStop = Current.stopAssistantResponse,
-			currentSessionId = if FFlagBuildExperienceComposerDictationModule then Current.currentSessionId else nil
+			currentSessionId = if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then Current.currentSessionId else nil
 		}
 		UseRefResult1.current = Current1
 		LibraryStoreModule.setChatComposerState(Current1)
@@ -129,7 +137,7 @@ return function(Current, p1, IsReadOnly, ModelPicker)
 		Current.isAssistantResponding, Current.canStopAssistantResponse,
 		Current.canSendWhileResponding, Current.sendMessage,
 		Current.stopAssistantResponse,
-		if FFlagBuildExperienceComposerDictationModule then Current.currentSessionId else nil
+		if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then Current.currentSessionId else nil
 	})
 	ReactModule.useEffect(function()
 		-- upvalues: LibraryStoreModule (copy), UseRefResult1 (copy)

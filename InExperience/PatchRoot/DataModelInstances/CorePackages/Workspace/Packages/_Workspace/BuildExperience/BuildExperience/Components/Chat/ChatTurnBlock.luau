@@ -12,7 +12,6 @@ local ChatPermissionsContextModule = require(BuildExperience.Chat.ChatPermission
 local ChatScrollAnchorContextModule = require(BuildExperience.Chat.ChatScrollAnchorContext)
 local FFlagBuildCheckGamePermissionsModule = require(BuildExperience.Flags.FFlagBuildCheckGamePermissions)
 local ChatCardEmphasisPositionProviderModule = require(script.Parent.ChatCardEmphasis.ChatCardEmphasisPositionProvider)
-local FFlagBuildExperienceChatCardEmphasisModule = require(BuildExperience.Flags.FFlagBuildExperienceChatCardEmphasis)
 local _ = require(BuildExperience.Chat.chatTypes)
 local AnswersCardContainerModule = require(script.Parent.AnswersCardContainer)
 local FFlagBuildExperienceStepListModule = require(BuildExperience.Flags.FFlagBuildExperienceStepList)
@@ -417,14 +416,14 @@ local function useStepListState(List, WasDone)
 		end
 	end
 	local UseReactiveValueResult = useReactiveValue(if HeaderSegment == nil then t1 else HeaderSegment.activityItems)
-	local V116 = v1 or StepSentencesModule.hasSteps(UseReactiveValueResult)
+	local V115 = v1 or StepSentencesModule.hasSteps(UseReactiveValueResult)
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: V116 (copy), UseStateResult2_1 (copy)
-		if V116 then
+		-- upvalues: V115 (copy), UseStateResult2_1 (copy)
+		if V115 then
 			UseStateResult2_1(true)
 		end
 		return nil
-	end, { V116 })
+	end, { V115 })
 	local UseReactiveValueResult1 = useReactiveValue(HeaderSegment ~= nil and (HeaderSegment.isLoading or false))
 	local LoadingRowId: string? = nil
 	
@@ -458,7 +457,7 @@ local function useStepListState(List, WasDone)
 end
 
 local function buildWorkChildren(List, IsDone, p1, Frame)
-	-- upvalues: renderWorkSegment (copy), FFlagBuildExperienceChatCardEmphasisModule (copy), ReactModule (copy), ChatCardEmphasisPositionProviderModule (copy)
+	-- upvalues: renderWorkSegment (copy), ReactModule (copy), ChatCardEmphasisPositionProviderModule (copy)
 	local Elements = {}
 	local ChildOrder = 1
 	
@@ -480,10 +479,7 @@ local function buildWorkChildren(List, IsDone, p1, Frame)
 			IsNotClientTool = RenderWorkSegmentResult == nil
 		end
 		if not IsNotClientTool then
-			if FFlagBuildExperienceChatCardEmphasisModule then
-				RenderWorkSegmentResult = ReactModule.createElement(ChatCardEmphasisPositionProviderModule, { childOrder = ChildOrder }, RenderWorkSegmentResult)
-			end
-			Elements[value.key] = RenderWorkSegmentResult
+			Elements[value.key] = ReactModule.createElement(ChatCardEmphasisPositionProviderModule, { childOrder = ChildOrder }, RenderWorkSegmentResult)
 			ChildOrder += 1
 		end
 	end
@@ -659,7 +655,7 @@ local function TurnWorkSegment(Frame)
 end
 
 return ReactModule.memo(function(Frame: Frame)
-	-- upvalues: ReactModule (copy), TurnProjectionModule (copy), ReportTurnActivityGapModule (copy), useReactiveValue (copy), t (copy), FFlagBuildAgentAdCampaignCardModule (copy), UseAgentAdCampaignTurnCardsModule (copy), config (copy), FoundationModule (copy), FFlagBuildCheckGamePermissionsModule (copy), ChatPermissionsContextModule (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule1 (copy), UseTurnWorkTelemetryModule (copy), renderWorkSegment (copy), TurnWorkSegment (copy), FFlagBuildExperiencePlaytestCardPublishCtaModule (copy), PlaytestCardSection (copy), PlaytestCompletedCardModule (copy), FFlagBuildAgentAdCampaignRefreshEligibilityModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), AdCampaignIsActiveCardModule (copy), AdUpsellCardModule (copy), FFlagBuildExperienceChatCardEmphasisModule (copy), ChatCardEmphasisPositionProviderModule (copy), View (copy), AgentTurnFeedbackModule (copy), TurnWorkTelemetryContextModule (copy)
+	-- upvalues: ReactModule (copy), TurnProjectionModule (copy), ReportTurnActivityGapModule (copy), useReactiveValue (copy), t (copy), FFlagBuildAgentAdCampaignCardModule (copy), UseAgentAdCampaignTurnCardsModule (copy), config (copy), FoundationModule (copy), FFlagBuildCheckGamePermissionsModule (copy), ChatPermissionsContextModule (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule1 (copy), UseTurnWorkTelemetryModule (copy), renderWorkSegment (copy), TurnWorkSegment (copy), FFlagBuildExperiencePlaytestCardPublishCtaModule (copy), PlaytestCardSection (copy), PlaytestCompletedCardModule (copy), FFlagBuildAgentAdCampaignRefreshEligibilityModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), AdCampaignIsActiveCardModule (copy), AdUpsellCardModule (copy), ChatCardEmphasisPositionProviderModule (copy), View (copy), AgentTurnFeedbackModule (copy), TurnWorkTelemetryContextModule (copy)
 	local Turn = Frame.turn
 	local TurnState = Turn.turnState
 	local TurnKey = Turn.turnKey
@@ -871,13 +867,10 @@ return ReactModule.memo(function(Frame: Frame)
 			end
 		end
 		if Element ~= nil then
-			if FFlagBuildExperienceChatCardEmphasisModule then
-				Element = ReactModule.createElement(ChatCardEmphasisPositionProviderModule, {
-					messageOrder = Frame.LayoutOrder or 0,
-					segmentOrder = LayoutOrder
-				}, Element)
-			end
-			Elements[Segment.key] = Element
+			Elements[Segment.key] = ReactModule.createElement(ChatCardEmphasisPositionProviderModule, {
+				messageOrder = Frame.LayoutOrder or 0,
+				segmentOrder = LayoutOrder
+			}, Element)
 			LayoutOrder += 1
 		end
 	end

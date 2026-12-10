@@ -5,7 +5,6 @@ local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
 local FFlagMomentsAvatarRecommendationActions = SharedFlagsModule.FFlagMomentsAvatarRecommendationActions
 local _ = require(script.Parent.RecommendationContentType)
 local _ = require(Moments.Enums.MomentsFeedType)
-local FFlagMomentsRecommendationContentTypeModule = require(Moments.Flags.FFlagMomentsRecommendationContentType)
 local FFlagMomentsRecommendationFeedTypeModule = require(Moments.Flags.FFlagMomentsRecommendationFeedType)
 local config = {
 	eventName = "RecommendationActionEvent",
@@ -16,7 +15,7 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: ConstantsModule (copy), FFlagMomentsRecommendationContentTypeModule (copy), FFlagMomentsRecommendationFeedTypeModule (copy), config (copy), FFlagMomentsComments (copy), FFlagMomentsAvatarRecommendationActions (copy)
+	-- upvalues: ConstantsModule (copy), FFlagMomentsRecommendationFeedTypeModule (copy), config (copy), FFlagMomentsComments (copy), FFlagMomentsAvatarRecommendationActions (copy)
 	local HttpService = game:GetService("HttpService")
 	local Guid = if p1.actionType == ConstantsModule.RecommendationActionType.Play then HttpService:GenerateGUID(false) else nil
 	game:GetService("TelemetryService"):LogEvent(config, {
@@ -43,7 +42,7 @@ return function(p1)
 			robux_spent = if FFlagMomentsAvatarRecommendationActions and p1.robuxSpent ~= nil then tostring(p1.robuxSpent) else nil,
 			action_weight = if p1.actionWeight then tostring(p1.actionWeight) else nil,
 			moments_play_intent_id = Guid,
-			content_type = if FFlagMomentsRecommendationContentTypeModule then p1.contentType else nil,
+			content_type = p1.contentType,
 			feed_type = if FFlagMomentsRecommendationFeedTypeModule then p1.feedType else nil
 		}
 	})

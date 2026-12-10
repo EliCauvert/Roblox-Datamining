@@ -19,14 +19,17 @@ local FFlagEnableProfileCompletion = require(Parent.SharedFlags).FFlagEnableProf
 local FFlagProfilePlatformRefreshActionsRespectPoliciesModule = require(ProfilePlatform.Flags.FFlagProfilePlatformRefreshActionsRespectPolicies)
 local FFlagProfilePlatformGracefulVisibilityModule = require(ProfilePlatform.Flags.FFlagProfilePlatformGracefulVisibility)
 local FFlagProfilePlatformSeededPymk = require(Parent.SharedFlags).FFlagProfilePlatformSeededPymk
+local FFlagLuaProfileWebParity = require(Parent.SharedFlags).FFlagLuaProfileWebParity
 local config = {
 	[SocialCommonModule.Enums.ContextualInfoTypes.MutualFriends] = EnumsModule.ContextualTypes.MutualFriends,
 	[SocialCommonModule.Enums.ContextualInfoTypes.Frequents] = EnumsModule.ContextualTypes.PlayedTogether
 }
 
 return function(OffNetworkFriendRequest, p1)
-	-- upvalues: FFlagProfilePlatformEnableVRModule (copy), FFlagProfilePlatformRefreshActionsRespectPoliciesModule (copy), BuildUserActionsComponentModule (copy), GetSupportedActionsForProfileTypeModule (copy), EnumsModule (copy), CryoModule (copy), FFlagProfilePlatformEnableCurrencyTransfer (copy), FFlagProfilePlatformEnableTradeItemsModule (copy), SocialCommonModule (copy), config (copy), FFlagProfilePlatformEnableFavoriteExperiencesModule (copy), FFlagProfilePlatformEnableInventory (copy), FFlagProfilePlatformEnableStore (copy), FFlagExperiencesOnProfile (copy), FFlagEnableProfileCompletion (copy), FFlagProfilePlatformAddCurrentlyPlayingModule (copy), FFlagProfilePlatformGracefulVisibilityModule (copy), FFlagProfilePlatformEnableMomentsModule (copy), FFlagProfilePlatformSeededPymk (copy)
+	-- upvalues: FFlagLuaProfileWebParity (copy), FFlagProfilePlatformEnableVRModule (copy), FFlagProfilePlatformRefreshActionsRespectPoliciesModule (copy), BuildUserActionsComponentModule (copy), GetSupportedActionsForProfileTypeModule (copy), EnumsModule (copy), CryoModule (copy), FFlagProfilePlatformEnableCurrencyTransfer (copy), FFlagProfilePlatformEnableTradeItemsModule (copy), SocialCommonModule (copy), config (copy), FFlagProfilePlatformEnableFavoriteExperiencesModule (copy), FFlagProfilePlatformEnableInventory (copy), FFlagProfilePlatformEnableStore (copy), FFlagExperiencesOnProfile (copy), FFlagEnableProfileCompletion (copy), FFlagProfilePlatformAddCurrentlyPlayingModule (copy), FFlagProfilePlatformGracefulVisibilityModule (copy), FFlagProfilePlatformEnableMomentsModule (copy), FFlagProfilePlatformSeededPymk (copy)
+	local Inverted: boolean = FFlagLuaProfileWebParity and not (p1 and p1.isInExperienceProfile)
 	local List = nil
+	
 	if FFlagProfilePlatformEnableVRModule then
 		List = {
 			{
@@ -49,7 +52,9 @@ return function(OffNetworkFriendRequest, p1)
 		}
 		table.insert(List, { component = EnumsModule.Components.ProfileBackground })
 		
-		if p1 and p1.areWebViewsSupported then
+		if Inverted then
+			table.insert(List, { component = EnumsModule.Components.ViewMore })
+		elseif p1 and p1.areWebViewsSupported then
 			table.insert(List, { component = EnumsModule.Components.ViewFullProfile })
 		end
 	else
@@ -61,7 +66,9 @@ return function(OffNetworkFriendRequest, p1)
 			{ component = EnumsModule.Components.SocialLinks },
 			{ component = EnumsModule.Components.About },
 			{ component = EnumsModule.Components.CurrentlyWearing },
-			{ component = EnumsModule.Components.ViewFullProfile },
+			{
+				component = if Inverted then EnumsModule.Components.ViewMore else EnumsModule.Components.ViewFullProfile
+			},
 			if FFlagProfilePlatformRefreshActionsRespectPoliciesModule then BuildUserActionsComponentModule(OffNetworkFriendRequest, p1) else {
 				isActionsV2Supported = true,
 				component = EnumsModule.Components.Actions,
@@ -72,7 +79,7 @@ return function(OffNetworkFriendRequest, p1)
 		}
 		table.insert(List, { component = EnumsModule.Components.ProfileBackground })
 	end
-	if FFlagProfilePlatformEnableFavoriteExperiencesModule and (not FFlagProfilePlatformEnableVRModule or p1 and p1.areWebViewsSupported) then
+	if Inverted or FFlagProfilePlatformEnableFavoriteExperiencesModule and (not FFlagProfilePlatformEnableVRModule or p1 and p1.areWebViewsSupported) then
 		table.insert(List, { component = EnumsModule.Components.FavoriteExperiences })
 	end
 	if FFlagProfilePlatformEnableInventory and (not FFlagProfilePlatformEnableVRModule or p1 and p1.areWebViewsSupported) then

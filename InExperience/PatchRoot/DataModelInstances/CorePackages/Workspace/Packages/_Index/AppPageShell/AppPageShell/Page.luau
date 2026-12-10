@@ -4,7 +4,6 @@ local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local View = require(Parent.Foundation).View
 local UseDeviceInsetsFunction = require(Parent.Responsive).useDeviceInsets
-local PageConstantsModule = require(AppPageShell.PageConstants)
 local PageContextModule = require(AppPageShell.PageContext)
 local PageStickyHeaderModule = require(AppPageShell.PageStickyHeader)
 local _ = require(AppPageShell.PageTypes)
@@ -14,11 +13,9 @@ local CreateFeedContextAdapterModule = require(AppPageShell.createFeedContextAda
 local CreatePageScrollStoreModule = require(AppPageShell.createPageScrollStore)
 local ResolveCompositionTagsModule = require(AppPageShell.resolveCompositionTags)
 local ComputeStickyOffsetModule = require(AppPageShell.computeStickyOffset)
-local SharedFlagsModule = require(Parent.SharedFlags)
-local FFlagSduiFeedScrollBarFixes = SharedFlagsModule.FFlagSduiFeedScrollBarFixes
-local FFlagAppPageShellScrollTelemetry = SharedFlagsModule.FFlagAppPageShellScrollTelemetry
+local FFlagAppPageShellScrollTelemetry = require(Parent.SharedFlags).FFlagAppPageShellScrollTelemetry
 local Frozen = table.freeze({
-	contentMode = PageConstantsModule.PageContentMode.Scroll,
+	contentMode = require(AppPageShell.PageConstants).PageContentMode.Scroll,
 	content = table.freeze({})
 })
 
@@ -27,7 +24,7 @@ local function _(p1, p2)
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: Frozen (copy), FFlagSduiFeedScrollBarFixes (copy), UseDeviceInsetsFunction (copy), ReactModule (copy), ComputeStickyOffsetModule (copy), CreatePageScrollStoreModule (copy), FFlagAppPageShellScrollTelemetry (copy), CreateFeedContextAdapterModule (copy), SignalsModule (copy), ResolveCompositionTagsModule (copy), PageWholeContentModule (copy), PullToRefreshSpinnerModule (copy), PageContextModule (copy), View (copy), PageStickyHeaderModule (copy)
+	-- upvalues: Frozen (copy), UseDeviceInsetsFunction (copy), ReactModule (copy), ComputeStickyOffsetModule (copy), CreatePageScrollStoreModule (copy), FFlagAppPageShellScrollTelemetry (copy), CreateFeedContextAdapterModule (copy), SignalsModule (copy), ResolveCompositionTagsModule (copy), PageWholeContentModule (copy), PullToRefreshSpinnerModule (copy), PageContextModule (copy), View (copy), PageStickyHeaderModule (copy)
 	local ContentConfig = p1.contentConfig or Frozen
 	local ContentMode = ContentConfig.contentMode
 	local OnScrollToEnd = p1.onScrollToEnd
@@ -39,17 +36,14 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local ScrollAwayHeight = if Chrome then Chrome.scrollAwayHeight or Chrome.height else 0
 	local LiveHeightBinding = if Chrome then Chrome.liveHeightBinding else nil
 	local UseMemoResult = nil
-	
-	if FFlagSduiFeedScrollBarFixes then
-		local Top = UseDeviceInsetsFunction().top
-		UseMemoResult = ReactModule.useMemo(function()
-			-- upvalues: LiveHeightBinding (copy), Height (copy), ComputeStickyOffsetModule (upval), ScrollAwayHeight (copy), Top (copy)
-			return if LiveHeightBinding == nil or Height <= 0 then nil else LiveHeightBinding:map(function(p2): number
-				-- upvalues: ComputeStickyOffsetModule (upval), ScrollAwayHeight (upval), Top (upval), Height (upval)
-				return (math.clamp(-ComputeStickyOffsetModule(p2, ScrollAwayHeight, Top), 0, Height))
-			end)
-		end, { LiveHeightBinding, Height, ScrollAwayHeight, Top })
-	end
+	local Top = UseDeviceInsetsFunction().top
+	UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: LiveHeightBinding (copy), Height (copy), ComputeStickyOffsetModule (upval), ScrollAwayHeight (copy), Top (copy)
+		return if LiveHeightBinding == nil or Height <= 0 then nil else LiveHeightBinding:map(function(p2): number
+			-- upvalues: ComputeStickyOffsetModule (upval), ScrollAwayHeight (upval), Top (upval), Height (upval)
+			return (math.clamp(-ComputeStickyOffsetModule(p2, ScrollAwayHeight, Top), 0, Height))
+		end)
+	end, { LiveHeightBinding, Height, ScrollAwayHeight, Top })
 	local UseRefResult = ReactModule.useRef(OnScrollToEnd)
 	UseRefResult.current = OnScrollToEnd
 	local ScrollPerformanceIntervalName = p1.scrollPerformanceIntervalName
@@ -94,11 +88,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		slots = ContentConfig.content.contentSlot,
 		contentTopPadding = p1.contentTopPadding,
 		contentBottomPadding = p1.contentBottomPadding,
-		chromeDisplacement = if FFlagSduiFeedScrollBarFixes then UseMemoResult else nil,
+		chromeDisplacement = UseMemoResult,
 		tag = UseMemoResult3.body,
-		containerTag = if FFlagSduiFeedScrollBarFixes then nil else "fill size-full-0",
-		size = if FFlagSduiFeedScrollBarFixes then UDim2.new(1, 0, 0, 0) else nil,
-		flexMode = if FFlagSduiFeedScrollBarFixes then Enum.UIFlexMode.Fill else nil
+		size = UDim2.new(1, 0, 0, 0),
+		flexMode = Enum.UIFlexMode.Fill
 	})
 	local OnRefresh = p1.onRefresh
 	local Element1 = if OnRefresh == nil then nil else ReactModule.createElement(PullToRefreshSpinnerModule, {
@@ -125,13 +118,13 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local config1 = {
 		tag = "col size-full",
 		padding = ReactModule.useMemo(function()
-			-- upvalues: Height (copy), FFlagSduiFeedScrollBarFixes (upval), UseMemoResult (ref)
-			return if Height <= 0 then nil elseif FFlagSduiFeedScrollBarFixes and UseMemoResult ~= nil then table.freeze({
+			-- upvalues: Height (copy), UseMemoResult (ref)
+			return if Height <= 0 then nil elseif UseMemoResult == nil then table.freeze({ top = UDim.new(0, Height) }) else table.freeze({
 				top = UseMemoResult:map(function(p2): UDim
 					-- upvalues: Height (upval)
 					return UDim.new(0, Height - p2)
 				end)
-			}) else table.freeze({ top = UDim.new(0, Height) })
+			})
 		end, { Height, UseMemoResult })
 	}
 	local t1 = {}
@@ -149,7 +142,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		Element2 = ReactModule.createElement(PageStickyHeaderModule, {
 			slots = StickyHeaderSlot,
 			chromeHeight = ScrollAwayHeight,
-			liveChromeHeightBinding = if FFlagSduiFeedScrollBarFixes then nil else LiveHeightBinding,
 			backgroundStyle = p1.stickyBackgroundStyle,
 			tag = if Header then `col size-full-0 auto-y {Header}` else "col size-full-0 auto-y",
 			topPadding = p1.stickyTopPadding

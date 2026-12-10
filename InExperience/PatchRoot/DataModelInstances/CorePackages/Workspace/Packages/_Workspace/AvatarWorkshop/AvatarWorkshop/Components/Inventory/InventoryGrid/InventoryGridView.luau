@@ -6,6 +6,7 @@ local LocalizationModule = require(Parent.Localization)
 local AddNewCardModule = require(AvatarWorkshop.Components.AddNewCard.AddNewCard)
 local CornerModule = require(AvatarWorkshop.Enums.Corner)
 local FFlagAXAvatarWorkshopPinningModule = require(AvatarWorkshop.Flags.FFlagAXAvatarWorkshopPinning)
+local FFlagAXAvatarWorkshopOutfitBackgroundsModule = require(AvatarWorkshop.Flags.FFlagAXAvatarWorkshopOutfitBackgrounds)
 local ItemCardModule = require(AvatarWorkshop.Components.ItemCard.ItemCard)
 local ItemSlotsLayoutContextModule = require(AvatarWorkshop.Components.Layouts.ItemSlotsLayoutContext)
 local _ = require(AvatarWorkshop.Constants.TileShape)
@@ -24,10 +25,11 @@ local list = {
 }
 
 local function renderItem(p1, TileShape)
-	-- upvalues: InventoryGridConstantsModule (copy), ReactModule (copy), AddNewCardModule (copy), ItemCardModule (copy), FFlagAXAvatarWorkshopPinningModule (copy), list (copy)
+	-- upvalues: InventoryGridConstantsModule (copy), ReactModule (copy), AddNewCardModule (copy), ItemCardModule (copy), FFlagAXAvatarWorkshopOutfitBackgroundsModule (copy), FFlagAXAvatarWorkshopPinningModule (copy), list (copy)
 	return if p1.id == InventoryGridConstantsModule.ADD_NEW_ITEM_ID then ReactModule.createElement(AddNewCardModule, { onActivated = p1.onActivated, tileShape = TileShape }) else ReactModule.createElement(ItemCardModule, {
 		showDetails = false,
 		image = p1.image,
+		backgroundImage = if FFlagAXAvatarWorkshopOutfitBackgroundsModule then p1.backgroundImage else nil,
 		title = p1.title,
 		tileShape = TileShape,
 		isSelected = p1.isSelected,

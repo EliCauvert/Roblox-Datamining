@@ -7,6 +7,7 @@ local AttachmentIconModule = require(script.Parent.ChatAttachmentTile.Attachment
 local ChatAttachmentOverflowMenuModule = require(script.Parent.ChatAttachmentOverflowMenu)
 local _ = require(BuildExperience.Chat.chatTypes)
 local FFlagBuildChatAttachmentOverflowMenuModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentOverflowMenu)
+local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
 local FFlagBuildChatAttachmentOverflowPreviewModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentOverflowPreview)
 local FFlagBuildChatPreviewImagesModule = require(BuildExperience.Flags.FFlagBuildChatPreviewImages)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
@@ -65,10 +66,10 @@ local function Tile(Frame)
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), UseAttachmentPreviewModule (copy), FFlagBuildChatAttachmentOverflowMenuModule (copy), UseLocalizationFunction (copy), getHiddenImageNameStrings (copy), ReactModule (copy), Tile (copy), FFlagBuildChatPreviewImagesModule (copy), Image (copy), GetChatImageContentModule (copy), View (copy), Icon (copy), AttachmentIconModule (copy), IconSize (copy), IconName (copy), ignoreItemPress (copy), PastedTextAttachmentModule (copy), CollapseWhitespaceModule (copy), PickedTextFileAttachmentModule (copy), FFlagBuildChatAttachmentOverflowPreviewModule (copy), ChatAttachmentOverflowMenuModule (copy), Chip (copy), ChipSize (copy), ChipVariant (copy)
+	-- upvalues: UseTokensFunction (copy), UseAttachmentPreviewModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), FFlagBuildChatAttachmentOverflowMenuModule (copy), UseLocalizationFunction (copy), getHiddenImageNameStrings (copy), ReactModule (copy), Tile (copy), FFlagBuildChatPreviewImagesModule (copy), Image (copy), GetChatImageContentModule (copy), View (copy), Icon (copy), AttachmentIconModule (copy), IconSize (copy), IconName (copy), ignoreItemPress (copy), PastedTextAttachmentModule (copy), CollapseWhitespaceModule (copy), PickedTextFileAttachmentModule (copy), FFlagBuildChatAttachmentOverflowPreviewModule (copy), ChatAttachmentOverflowMenuModule (copy), Chip (copy), ChipSize (copy), ChipVariant (copy)
 	local TestId = Frame.testId or "ChatMessageAttachmentList"
 	local UseTokensResult = UseTokensFunction()
-	local UseAttachmentPreviewModuleResult = UseAttachmentPreviewModule(TestId)
+	local UseAttachmentPreviewModuleResult = UseAttachmentPreviewModule(TestId, if FFlagBuildChatAttachmentTelemetryModule then "History" else nil)
 	local UseLocalizationResult = if FFlagBuildChatAttachmentOverflowMenuModule then UseLocalizationFunction((getHiddenImageNameStrings(#Frame.images))) else nil
 	local Elements = {}
 	

@@ -60,6 +60,7 @@ Amp.Upsell.Title.RequestSent,रिक्वेस्ट भेजी गई
 Authentication.AccountSwitch.Action.SwitchAccount,अकाउंट बदलें
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,क्विक साइन-इन
+Authentication.CrossDevice.Label.InvalidLocationError,आपकी लोकेशन का डिवाइस से मैच नहीं किया जा सका. उसी नेटवर्क पर फिर से कोशिश करें.
 Authentication.Login.Action.DownloadNow,अभी डाउनलोड करें
 Authentication.Login.Action.Leave,छोड़ें
 Authentication.Login.Action.QuickSignIn,क्विक साइन-इन करें
@@ -2876,7 +2877,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,अपने अवतार के बारे में बताएँ (ज़रूरी नहीं)
 Feature.Catalog.Action.Favorite,
-Feature.Catalog.Action.Favorites.BrowseMarketplace,मार्केटप्लेस ब्राउज़ करें
+Feature.Catalog.Action.Favorites.BrowseMarketplace,मार्केटप्लेस से खरीदें
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,आइटम ऑप्शंस
 Feature.Catalog.Action.LoadMore,और लोड करें
@@ -4512,7 +4513,8 @@ Feature.Profile.Label.DisplayNameFailed,डिसप्ले नाम से�
 Feature.Profile.Label.DisplayNameModalCaption,आपका डिसप्ले नाम हर 7 दिन में सिर्फ़ एक बार बदला जा सकता है
 Feature.Profile.Label.DisplayNameTooShort,डिसप्ले नाम में कम से कम 3 कैरेक्टर होने चाहिए.
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,Roblox ऐडमिन
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,ऐडमिन
 Feature.Profile.Label.InsigniaVerified,वेरिफ़ाई किया गया
 Feature.Profile.Label.IsMakingGameIn,द्वारा इसमें गेम बनाया जा रहा है
 Feature.Profile.Label.IsMakingGameInBuild,द्वारा 'बिल्ड' में एक गेम बनाया जा रहा है

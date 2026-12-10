@@ -3,6 +3,8 @@ local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local LocalizationModule = require(Parent.Localization)
 local InExperienceLocalesModule = require(Parent.InExperienceLocales)
+local SignalsModule = require(Parent.Signals)
+local ExperienceGuidelinesRatingDisplayMocksModule = require(Parent.DataHydration.ExperienceGuidelinesRatingDisplayMocks)
 local LocalizationService = game:GetService("LocalizationService")
 
 return {
@@ -42,6 +44,30 @@ return {
 			onJoinNewServer = function() end,
 			onJoinTheLine = function() end,
 			onShowConnectionHealth = function() end
+		}
+		
+		if List then
+			for i, value in List do
+				config[i] = value
+			end
+		end
+		return config
+	end,
+	makeRatingDisplay = function(List)
+		-- upvalues: SignalsModule (copy), ExperienceGuidelinesRatingDisplayMocksModule (copy)
+		local config = {
+			controller = {
+				getPhase = SignalsModule.createSignal("Displaying"),
+				getDisplayRating = SignalsModule.createSignal(ExperienceGuidelinesRatingDisplayMocksModule.PEGI_7),
+				reportPresented = function() end
+			},
+			requestDismiss = function(Callback: () -> ())
+				Callback()
+			end,
+			registerSlot = function() end,
+			getSlotHidden = SignalsModule.createSignal(false),
+			getCompact = SignalsModule.createSignal(false),
+			destroy = function() end
 		}
 		
 		if List then

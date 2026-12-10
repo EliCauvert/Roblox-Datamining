@@ -1,8 +1,10 @@
-﻿local Parent = script:FindFirstAncestor("ProgressLoading").Parent
+﻿local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
+local Parent = ProgressLoading.Parent
 local TelemetryService = game:GetService("TelemetryService")
 local QueueExperimentation = require(Parent.SocialExperiments).QueueExperimentation
 local IsJoinNewServerButtonEnabled = QueueExperimentation.getIsJoinNewServerButtonEnabled() or QueueExperimentation.getIsAutoJoinNewServerEnabled()
 local FIntLoadingScreenQueuedStateButtonClickThrottleHundredthsPercent = require(Parent.SharedFlags).FIntLoadingScreenQueuedStateButtonClickThrottleHundredthsPercent
+local _ = require(ProgressLoading.RatingDisplay.RatingDisplayControllerTypes)
 local StandardizedFields = {
 	Enum.TelemetryStandardizedField.AddPlaceId,
 	Enum.TelemetryStandardizedField.AddUniverseId,
@@ -16,6 +18,10 @@ local config = {
 	throttlingPercentage = FIntLoadingScreenQueuedStateButtonClickThrottleHundredthsPercent,
 	lastUpdated = { 2026, 4, 8 }
 }
+
+local function _(p1: number): string
+	return if p1 == nil then "None" elseif p1 <= 1 then tostring((math.max(p1, 0))) elseif p1 <= 7 then "2-7" elseif p1 <= 30 then "8-30" elseif p1 <= 90 then "31-90" else "91+"
+end
 
 return {
 	countPlayerLocalizationChoiceNotReady = function()
@@ -82,6 +88,34 @@ return {
 			links = "https://grafana.rbx.com/goto/cfe9j31p1wge8a?orgId=1",
 			backends = { "RobloxTelemetryCounter" },
 			lastUpdated = { 2026, 11, 19 }
+		}, { standardizedFields = StandardizedFields }, 1)
+	end,
+	countRatingRejoinEvaluated = function(p1)
+		-- upvalues: TelemetryService (copy), StandardizedFields (copy)
+		local DaysSinceRecorded: number = p1.daysSinceRecorded
+		TelemetryService:LogCounter({
+			eventName = "RatingRejoinEvaluated",
+			description = "Counter to track the re-join history check for a mature rating: why the hold was kept or skipped, days since the last recorded join, and whether the rating changed since.",
+			links = "https://grafana.rbx.com/goto/cfe9j31p1wge8a?orgId=1",
+			backends = { "RobloxTelemetryCounter" },
+			lastUpdated = { 2026, 12, 6 }
+		}, {
+			standardizedFields = StandardizedFields,
+			customFields = {
+				reason = p1.reason,
+				daysBucket = if DaysSinceRecorded == nil then "None" elseif DaysSinceRecorded <= 1 then tostring((math.max(DaysSinceRecorded, 0))) elseif DaysSinceRecorded <= 7 then "2-7" elseif DaysSinceRecorded <= 30 then "8-30" elseif DaysSinceRecorded <= 90 then "31-90" else "91+",
+				ratingChanged = if p1.ratingChanged == nil then "None" else tostring(p1.ratingChanged)
+			}
+		}, 1)
+	end,
+	countRatingRejoinRecordFailed = function()
+		-- upvalues: TelemetryService (copy), StandardizedFields (copy)
+		TelemetryService:LogCounter({
+			eventName = "RatingRejoinRecordFailed",
+			description = "Counter to track when a completed mature rating display could not be written to the re-join history.",
+			links = "https://grafana.rbx.com/goto/cfe9j31p1wge8a?orgId=1",
+			backends = { "RobloxTelemetryCounter" },
+			lastUpdated = { 2026, 12, 6 }
 		}, { standardizedFields = StandardizedFields }, 1)
 	end,
 	logQueuedStateButtonClick = function(p1)

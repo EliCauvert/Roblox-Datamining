@@ -77,6 +77,7 @@ Amp.Upsell.Title.RequestSent,リクエストを送信しました
 Authentication.AccountSwitch.Action.SwitchAccount,アカウントを切り替える
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,クイックログイン
+Authentication.CrossDevice.Label.InvalidLocationError,ログインしようとしているデバイスとあなたの場所が一致しませんでした。同じネットワーク上でもう一度お試しください。
 Authentication.Login.Action.DownloadNow,今すぐダウンロード
 Authentication.Login.Action.Leave,
 Authentication.Login.Action.QuickSignIn,クイックサインイン

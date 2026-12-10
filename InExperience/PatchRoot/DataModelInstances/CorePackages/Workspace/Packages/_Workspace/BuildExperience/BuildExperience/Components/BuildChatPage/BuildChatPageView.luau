@@ -2,7 +2,9 @@
 local Parent = BuildExperience.Parent
 local _ = require(BuildExperience.Components.ModelPicker.ModelPickerTypes)
 local FFlagBuildExperienceModelPickerModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPicker)
+local FFlagBuildExperienceCompactEmptyStateModule = require(BuildExperience.Flags.FFlagBuildExperienceCompactEmptyState)
 local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
+local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
 local FFlagBuildExperienceFTUXChipSendGuidanceModule = require(BuildExperience.Flags.FFlagBuildExperienceFTUXChipSendGuidance)
 local FFlagBuildExperienceFTUXChipComposerPlaceholderModule = require(BuildExperience.Flags.FFlagBuildExperienceFTUXChipComposerPlaceholder)
 local FFlagBuildEnableFTUXChipsModule = require(BuildExperience.Flags.FFlagBuildEnableFTUXChips)
@@ -18,12 +20,12 @@ local FFlagBuildChatAttachPhotosModule = require(BuildExperience.Flags.FFlagBuil
 local FFlagBuildChatAttachTextFilesModule = require(BuildExperience.Flags.FFlagBuildChatAttachTextFiles)
 local FFlagBuildAdsManagerUniverseUrlModule = require(BuildExperience.Flags.FFlagBuildAdsManagerUniverseUrl)
 local FFlagBuildAgentAdCampaignCardModule = require(BuildExperience.Flags.FFlagBuildAgentAdCampaignCard)
+local FFlagBuildChatHideNewGameHeaderModule = require(BuildExperience.Flags.FFlagBuildChatHideNewGameHeader)
 local ChatConstantsModule = require(BuildExperience.Chat.chatConstants)
 local ChatPermissionsContextModule = require(BuildExperience.Chat.ChatPermissionsContext)
 local ChatScrollAnchorContextModule = require(BuildExperience.Chat.ChatScrollAnchorContext)
 local _ = require(BuildExperience.Chat.chatTypes)
 local ChatCardEmphasisPositionProviderModule = require(BuildExperience.Components.Chat.ChatCardEmphasis.ChatCardEmphasisPositionProvider)
-local FFlagBuildExperienceChatCardEmphasisModule = require(BuildExperience.Flags.FFlagBuildExperienceChatCardEmphasis)
 local BuildEmptyStateModule = require(BuildExperience.Components.BuildEmptyState.BuildEmptyState)
 local BuildChatCarouselModule = require(BuildExperience.Components.BuildChatCarousel.BuildChatCarousel)
 local _ = require(BuildExperience.Components.BuildChatCarousel.BuildChatCarouselTypes)
@@ -40,6 +42,7 @@ local PushNotificationsUpsellCardModule = require(BuildExperience.Components.Cha
 local AdUpsellMilestoneContainerModule = if FFlagBuildAdUpsellModule then require(BuildExperience.Components.Ads.AdUpsellMilestone.AdUpsellMilestoneContainer) else nil
 local CreateAdCampaignSheetContainerModule = if FFlagBuildAdUpsellModule then require(BuildExperience.Components.Ads.CreateAdCampaignSheet.CreateAdCampaignSheetContainer) else nil
 local AdCampaignCreatedToastModule = if FFlagBuildAdUpsellModule then require(BuildExperience.Components.Ads.AdCampaignCreatedToast) else nil
+local ChatSessionTelemetryGranularityContextModule = if FFlagBuildChatAttachmentTelemetryModule then require(BuildExperience.Chat.ChatSessionTelemetryGranularityContext) else nil
 local _ = require(BuildExperience.Stores.GetBuildOverflowMenuStore)
 local _ = require(BuildExperience.Stores.GetBuildOverflowMenuStore.createBuildOverflowMenuStore)
 local FFlagBuildExperienceLibrary = require(Parent.SharedFlags).FFlagBuildExperienceLibrary
@@ -78,7 +81,7 @@ local function groupAdUpsellCardsByAnchorIndex(AdUpsellCards)
 end
 
 local function renderAdUpsells(p1, Tbl, ScrollingFrameRef, CongratsText)
-	-- upvalues: FFlagBuildAdUpsellModule (copy), FFlagBuildAdUpsellPinnedModule (copy), ReactModule (copy), Text (copy), ChatConstantsModule (copy), groupAdUpsellCardsByAnchorIndex (copy), AdUpsellMilestoneContainerModule (copy), FFlagBuildAgentAdCampaignCardModule (copy), FFlagBuildExperienceChatCardEmphasisModule (copy), ChatCardEmphasisPositionProviderModule (copy), View (copy)
+	-- upvalues: FFlagBuildAdUpsellModule (copy), FFlagBuildAdUpsellPinnedModule (copy), ReactModule (copy), Text (copy), ChatConstantsModule (copy), groupAdUpsellCardsByAnchorIndex (copy), AdUpsellMilestoneContainerModule (copy), FFlagBuildAgentAdCampaignCardModule (copy), ChatCardEmphasisPositionProviderModule (copy), View (copy)
 	local Copy = table.clone(Tbl)
 	
 	if FFlagBuildAdUpsellModule and FFlagBuildAdUpsellPinnedModule and p1.adUpsellCongratsAnchorIndex ~= nil then
@@ -110,13 +113,10 @@ local function renderAdUpsells(p1, Tbl, ScrollingFrameRef, CongratsText)
 					onImpression = p1.onAdUpsellImpression,
 					scrollingFrameRef = ScrollingFrameRef
 				})
-				
-				if FFlagBuildExperienceChatCardEmphasisModule then
-					Elements1[value1.id] = ReactModule.createElement(ChatCardEmphasisPositionProviderModule, {
-						messageOrder = i * ChatConstantsModule.MESSAGE_LAYOUT_ORDER_STRIDE + 1,
-						segmentOrder = value1.order
-					}, Elements1[value1.id])
-				end
+				Elements1[value1.id] = ReactModule.createElement(ChatCardEmphasisPositionProviderModule, {
+					messageOrder = i * ChatConstantsModule.MESSAGE_LAYOUT_ORDER_STRIDE + 1,
+					segmentOrder = value1.order
+				}, Elements1[value1.id])
 			end
 			Copy[`AdUpsellGroup:{table.concat(List, "|")}`] = ReactModule.createElement(View, {
 				tag = "col gap-medium size-full-0 auto-y",
@@ -147,7 +147,7 @@ local function renderAdUpsells(p1, Tbl, ScrollingFrameRef, CongratsText)
 end
 
 return function(p2)
-	-- upvalues: IsEnabled (copy), ReactModule (copy), UseLocalizationFunction (copy), FFlagBuildExperienceFTUXChipComposerPlaceholderModule (copy), FFlagBuildEnableFTUXChipsModule (copy), LocalizationStringsModule (copy), FFlagBuildAdUpsellModule (copy), UseTokensFunction (copy), UseScrollPerformanceTrackerModule (copy), FFlagBuildChatCardCarouselModule (copy), BuildChatCarouselModule (copy), ChatMessageListModule (copy), BuildEmptyStateModule (copy), FFlagBuildExperienceFTUXLandingCardModule (copy), FFlagBuildAgentAdCampaignCardModule (copy), ChatConstantsModule (copy), PushNotificationsUpsellCardModule (copy), renderAdUpsells (copy), AnswerFormContainerModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FFlagBuildCheckGamePermissionsModule (copy), ChatPermissionsContextModule (copy), View (copy), FFlagBuildAdUpsellPinnedModule (copy), BuyMoreRobuxCardModule (copy), ChatActionsModule (copy), FFlagBuildExperienceModelPickerModule (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy), FFlagBuildExperienceLibrary (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), Text (copy), PlayButtonModule (copy), IconVariant (copy), BuildOverflowMenuButtonModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), FFlagEnableBuildAdPromotionModule (copy), Divider (copy), ScrollView (copy), AgentSpecDebugSheetModule (copy), CreateAdCampaignSheetContainerModule (copy), FFlagBuildAdsManagerUniverseUrlModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), FFlagBuildAdsFundedNotCreatedError (copy), AdCampaignCreatedToastModule (copy)
+	-- upvalues: IsEnabled (copy), ReactModule (copy), UseLocalizationFunction (copy), FFlagBuildExperienceFTUXChipComposerPlaceholderModule (copy), FFlagBuildEnableFTUXChipsModule (copy), LocalizationStringsModule (copy), FFlagBuildAdUpsellModule (copy), UseTokensFunction (copy), UseScrollPerformanceTrackerModule (copy), FFlagBuildChatCardCarouselModule (copy), BuildChatCarouselModule (copy), ChatMessageListModule (copy), BuildEmptyStateModule (copy), FFlagBuildExperienceCompactEmptyStateModule (copy), FFlagBuildExperienceFTUXLandingCardModule (copy), FFlagBuildAgentAdCampaignCardModule (copy), FFlagBuildChatHideNewGameHeaderModule (copy), ChatConstantsModule (copy), PushNotificationsUpsellCardModule (copy), renderAdUpsells (copy), AnswerFormContainerModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FFlagBuildCheckGamePermissionsModule (copy), ChatPermissionsContextModule (copy), View (copy), FFlagBuildAdUpsellPinnedModule (copy), BuyMoreRobuxCardModule (copy), ChatActionsModule (copy), FFlagBuildExperienceModelPickerModule (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy), FFlagBuildExperienceLibrary (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), Text (copy), PlayButtonModule (copy), IconVariant (copy), BuildOverflowMenuButtonModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), FFlagEnableBuildAdPromotionModule (copy), Divider (copy), ScrollView (copy), AgentSpecDebugSheetModule (copy), CreateAdCampaignSheetContainerModule (copy), FFlagBuildAdsManagerUniverseUrlModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), FFlagBuildAdsFundedNotCreatedError (copy), AdCampaignCreatedToastModule (copy), ChatSessionTelemetryGranularityContextModule (copy)
 	local HasAnswerForm = p2.answerForm ~= nil
 	local v1 = false
 	local Callback = nil
@@ -184,8 +184,12 @@ return function(p2)
 		messages = p2.messages,
 		clockBinding = p2.clockBinding,
 		localToolActions = p2.localToolActions,
-		emptyState = if HasAnswerForm then nil elseif Element == nil then ReactModule.createElement(BuildEmptyStateModule, if FFlagBuildExperienceFTUXLandingCardModule then { isNewBuildUser = p2.isNewBuildUser } else nil) else Element,
+		emptyState = if HasAnswerForm then nil elseif Element == nil then ReactModule.createElement(BuildEmptyStateModule, if FFlagBuildExperienceCompactEmptyStateModule then {
+			isNewBuildUser = if FFlagBuildExperienceFTUXLandingCardModule then p2.isNewBuildUser else nil,
+			isCompact = p2.isEmptyStateBottomAligned
+		} elseif FFlagBuildExperienceFTUXLandingCardModule then { isNewBuildUser = p2.isNewBuildUser } else nil) else Element,
 		isEmptyStateUnpadded = if FFlagBuildChatCardCarouselModule then Element ~= nil else nil,
+		isEmptyStateBottomAligned = p2.isEmptyStateBottomAligned,
 		isHistoryLoading = p2.isHistoryLoading,
 		onPlaytest = p2.onPlaytest,
 		onPublish = p2.onPublish,
@@ -202,6 +206,7 @@ return function(p2)
 			break
 		end
 	end
+	local NoFlag: boolean = FFlagBuildChatHideNewGameHeaderModule and (p2.isNewGameTarget and not Flag)
 	local MESSAGELAYOUTORDERSTRIDE = ChatConstantsModule.MESSAGE_LAYOUT_ORDER_STRIDE
 	
 	if p2.showPushNotificationsUpsell and Flag and p2.isAssistantResponding then
@@ -237,7 +242,7 @@ return function(p2)
 			Permissions = ReactModule.createElement(ChatPermissionsContextModule.Provider, { value = p2.chatPermissions }, RenderAdUpsellsResult)
 		}
 	end
-	return ReactModule.createElement(View, {
+	local Element1 = ReactModule.createElement(View, {
 		tag = "col align-x-center size-full bg-surface-0",
 		onAbsolutePositionChanged = p2.onPageMetricsChanged,
 		onAbsoluteSizeChanged = p2.onPageMetricsChanged,
@@ -252,7 +257,7 @@ return function(p2)
 				tag = "composition-content-header row align-y-center gap-small size-full-0 auto-y padding-y-medium",
 				testId = "BuildChatPage.HeaderBar"
 			}, {
-				Library = if FFlagBuildExperienceLibrary then ReactModule.createElement(IconButton, {
+				Library = if FFlagBuildExperienceLibrary and not NoFlag then ReactModule.createElement(IconButton, {
 					LayoutOrder = 5,
 					isCircular = true,
 					testId = "BuildChatPage.LibraryButton",
@@ -270,12 +275,12 @@ return function(p2)
 					onActivated = p2.onClose,
 					size = InputSize.Large
 				}),
-				Title = ReactModule.createElement(Text, {
+				Title = if NoFlag then nil else ReactModule.createElement(Text, {
 					LayoutOrder = 2,
 					tag = "fill text-heading-small text-align-x-left text-truncate-split content-emphasis",
 					Text = if p2.isNewGameTarget then ChatConstantsModule.BUILD_CHAT_PAGE_TITLE else p2.target.experienceName
 				}),
-				Play = ReactModule.createElement(PlayButtonModule, {
+				Play = if NoFlag then nil else ReactModule.createElement(PlayButtonModule, {
 					LayoutOrder = 3,
 					isActive = true,
 					activeIcon = IconName.PlaySmall,
@@ -285,7 +290,7 @@ return function(p2)
 					onActivated = p2.onPlayActivated,
 					variant = ButtonVariant.Utility
 				}),
-				AgentSpec = if IsEnabled and (not FFlagBuildExperienceModelPickerModule or p2.modelPicker == nil) then ReactModule.createElement(IconButton, {
+				AgentSpec = if IsEnabled and not NoFlag and (not FFlagBuildExperienceModelPickerModule or p2.modelPicker == nil) then ReactModule.createElement(IconButton, {
 					LayoutOrder = 5,
 					isCircular = true,
 					testId = "BuildChatPage.AgentSpecButton",
@@ -300,7 +305,7 @@ return function(p2)
 					size = InputSize.Large,
 					variant = ButtonVariant.Utility
 				}) else nil,
-				Overflow = ReactModule.createElement(BuildOverflowMenuButtonModule, {
+				Overflow = if NoFlag then nil else ReactModule.createElement(BuildOverflowMenuButtonModule, {
 					layoutOrder = 6,
 					isDisabled = false,
 					icon = IconName.ThreeDotsHorizontal,
@@ -403,7 +408,7 @@ return function(p2)
 					isPromptChipsLoading = p2.isPromptChipsLoading,
 					onPromptChipActivated = p2.onPromptChipActivated,
 					onPromptChipExhausted = p2.onPromptChipExhausted,
-					dictationSurface = if FFlagBuildExperienceComposerDictationModule then "build_chat_page" else nil,
+					dictationSurface = if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then "build_chat_page" else nil,
 					getDictationTelemetryGranularity = p2.getDictationTelemetryGranularity,
 					isDictationSurfaceVisible = p2.isDictationSurfaceVisible,
 					images = p2.composerImages,
@@ -465,4 +470,6 @@ return function(p2)
 			title = UseLocalizationResult.adCampaignCreated
 		}) else nil
 	})
+	
+	return if FFlagBuildChatAttachmentTelemetryModule and p2.getDictationTelemetryGranularity ~= nil then ReactModule.createElement(ChatSessionTelemetryGranularityContextModule.Provider, { value = p2.getDictationTelemetryGranularity }, Element1) else Element1
 end

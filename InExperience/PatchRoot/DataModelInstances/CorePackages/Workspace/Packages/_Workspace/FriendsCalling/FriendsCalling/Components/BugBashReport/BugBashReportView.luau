@@ -1,6 +1,8 @@
-﻿local Parent = script:FindFirstAncestor("FriendsCalling").Parent
+﻿local FriendsCalling = script:FindFirstAncestor("FriendsCalling")
+local Parent = FriendsCalling.Parent
 local GuiService = game:GetService("GuiService")
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
+local FFlagFriendsCallingBugBashReportInChatModule = require(FriendsCalling.Flags.FFlagFriendsCallingBugBashReportInChat)
 local FoundationModule = require(Parent.Foundation)
 local InputHandlersModule = require(Parent.InputHandlers)
 local ReactModule = require(Parent.React)
@@ -243,7 +245,7 @@ local function BugBashReportPanel(p2)
 end
 
 return function(p2)
-	-- upvalues: ReactModule (copy), Button (copy), ButtonVariant (copy), InputSize (copy), BugBashReportPanel (copy)
+	-- upvalues: ReactModule (copy), FFlagFriendsCallingBugBashReportInChatModule (copy), Button (copy), ButtonVariant (copy), InputSize (copy), BugBashReportPanel (copy)
 	return ReactModule.createElement("ScreenGui", {
 		DisplayOrder = p2.displayOrder,
 		IgnoreGuiInset = true,
@@ -251,7 +253,7 @@ return function(p2)
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 		[ReactModule.Tag] = "data-testid=friends-calling-bug-bash-screen"
 	}, {
-		OpenButton = if p2.isOpen then nil else ReactModule.createElement(Button, {
+		OpenButton = if p2.isOpen or FFlagFriendsCallingBugBashReportInChatModule then nil else ReactModule.createElement(Button, {
 			text = "Report bug",
 			icon = "bug",
 			testId = "friends-calling-bug-bash-open",

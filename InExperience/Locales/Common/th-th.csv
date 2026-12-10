@@ -60,6 +60,7 @@ Amp.Upsell.Title.RequestSent,ส่งคำขอแล้ว
 Authentication.AccountSwitch.Action.SwitchAccount,สลับบัญชี
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,ลงชื่อเข้าใช้ด่วน
+Authentication.CrossDevice.Label.InvalidLocationError,ตำแหน่งที่ตั้งของคุณไม่ตรงกับอุปกรณ์ที่กำลังพยายามลงชื่อเข้าใช้อยู่ โปรดลองอีกครั้งโดยใช้เครือข่ายเดียวกัน
 Authentication.Login.Action.DownloadNow,ดาวน์โหลดตอนนี้
 Authentication.Login.Action.Leave,ออก
 Authentication.Login.Action.QuickSignIn,
@@ -2877,7 +2878,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,อธิบายเกี่ยวกับอวาตาร์ของคุณ (ไม่บังคับ)
 Feature.Catalog.Action.Favorite,
-Feature.Catalog.Action.Favorites.BrowseMarketplace,เลือกดูในมาร์เก็ตเพลส
+Feature.Catalog.Action.Favorites.BrowseMarketplace,เลือกซื้อในมาร์เก็ตเพลส
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,ตัวเลือกสำหรับไอเท็ม
 Feature.Catalog.Action.LoadMore,โหลดเพิ่มเติม
@@ -4513,7 +4514,8 @@ Feature.Profile.Label.DisplayNameFailed,ไม่สามารถบันท�
 Feature.Profile.Label.DisplayNameModalCaption,คุณสามารถเปลี่ยนชื่อที่แสดงของคุณได้เพียงหนึ่งครั้งในทุกๆ 7 วัน
 Feature.Profile.Label.DisplayNameTooShort,
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,แอดมิน Roblox
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,แอดมิน
 Feature.Profile.Label.InsigniaVerified,ตรวจสอบยืนยันแล้ว
 Feature.Profile.Label.IsMakingGameIn,กำลังสร้างเกมใน
 Feature.Profile.Label.IsMakingGameInBuild,กำลังสร้างเกมใน Build

@@ -76,6 +76,7 @@ Amp.Upsell.Title.RequestSent,已傳送請求
 Authentication.AccountSwitch.Action.SwitchAccount,切換帳戶
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,切換帳號
 Authentication.CrossDevice.Heading.QuickLogin,快速登入
+Authentication.CrossDevice.Label.InvalidLocationError,您的位置無法對應到用來登入的裝置，請使用相同的網路重新嘗試。
 Authentication.Login.Action.DownloadNow,立即下載
 Authentication.Login.Action.Leave,離開
 Authentication.Login.Action.QuickSignIn,
@@ -2893,7 +2894,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,描述您的虛擬人偶（可略）
 Feature.Catalog.Action.Favorite,設為最愛
-Feature.Catalog.Action.Favorites.BrowseMarketplace,瀏覽市集
+Feature.Catalog.Action.Favorites.BrowseMarketplace,逛逛市集
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,道具選項
 Feature.Catalog.Action.LoadMore,載入更多
@@ -4529,7 +4530,8 @@ Feature.Profile.Label.DisplayNameFailed,無法儲存顯示名稱。請再試一�
 Feature.Profile.Label.DisplayNameModalCaption,您的顯示名稱每 7 天只能變更一次。
 Feature.Profile.Label.DisplayNameTooShort,顯示名稱至少要有 3 個字元。
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,Roblox 管理員
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,管理員
 Feature.Profile.Label.InsigniaVerified,已驗證
 Feature.Profile.Label.IsMakingGameIn,正在以下地方製作一款遊戲：
 Feature.Profile.Label.IsMakingGameInBuild,正在組建中製作遊戲

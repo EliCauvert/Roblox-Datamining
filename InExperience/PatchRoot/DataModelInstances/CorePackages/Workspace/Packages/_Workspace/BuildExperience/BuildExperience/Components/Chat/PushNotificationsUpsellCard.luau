@@ -6,7 +6,6 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local ChatCardPriorityModule = require(script.Parent.ChatCardEmphasis.ChatCardPriority)
 local UseChatCardEmphasisModule = require(script.Parent.ChatCardEmphasis.useChatCardEmphasis)
-local FFlagBuildExperienceChatCardEmphasisModule = require(BuildExperience.Flags.FFlagBuildExperienceChatCardEmphasis)
 local Button = FoundationModule.Button
 local Text = FoundationModule.Text
 local View = FoundationModule.View
@@ -15,7 +14,7 @@ local FillBehavior = FoundationModule.Enums.FillBehavior
 local InputSize = FoundationModule.Enums.InputSize
 
 return function(Frame)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildExperienceChatCardEmphasisModule (copy), UseChatCardEmphasisModule (copy), ChatCardPriorityModule (copy), ReactModule (copy), View (copy), Text (copy), Button (copy), InputSize (copy), ButtonVariant (copy), FillBehavior (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), UseChatCardEmphasisModule (copy), ChatCardPriorityModule (copy), ReactModule (copy), View (copy), Text (copy), Button (copy), InputSize (copy), ButtonVariant (copy), FillBehavior (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		disabledDescription = LocalizationStringsModule.CHAT_NOTIFICATION_DISABLED_DESCRIPTION,
 		dontAskAgain = LocalizationStringsModule.CHAT_DONT_ASK_AGAIN,
@@ -25,7 +24,7 @@ return function(Frame)
 		promptTitle = LocalizationStringsModule.CHAT_NOTIFICATION_PROMPT_TITLE
 	})
 	local IsShouldOpenSettings = Frame.shouldOpenSettings == true
-	local UseChatCardEmphasisModuleResult = if FFlagBuildExperienceChatCardEmphasisModule then UseChatCardEmphasisModule(ChatCardPriorityModule.PushNotificationsUpsell) else nil
+	local UseChatCardEmphasisModuleResult = UseChatCardEmphasisModule(ChatCardPriorityModule.PushNotificationsUpsell)
 	
 	return ReactModule.createElement(View, {
 		tag = "col gap-medium size-full-0 auto-y padding-large stroke-standard stroke-default radius-large",

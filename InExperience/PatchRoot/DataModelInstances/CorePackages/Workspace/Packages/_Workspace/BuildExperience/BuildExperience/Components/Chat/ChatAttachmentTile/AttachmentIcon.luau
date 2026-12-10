@@ -1,8 +1,10 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local _ = require(BuildExperience.Chat.chatTypes)
+local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
 local LibraryTypesModule = require(BuildExperience.Components.Library.LibraryTypes)
 local PastedTextAttachmentModule = require(BuildExperience.Chat.pastedTextAttachment)
 local PickedTextFileAttachmentModule = require(BuildExperience.Chat.pickedTextFileAttachment)
+local GetResourceAttachmentKindModule = require(BuildExperience.Chat.getResourceAttachmentKind)
 local IconName = require(BuildExperience.Parent.Foundation).Enums.IconName
 local ClipboardPencil = IconName.ClipboardPencil
 local TextTSerif = IconName.TextTSerif
@@ -26,7 +28,13 @@ return {
 	PastedText = ClipboardPencil,
 	TextFile = TextTSerif,
 	fromResourceAttachment = function(p1)
-		-- upvalues: LibraryTypesModule (copy), IconName (copy), isProductUri (copy), PastedTextAttachmentModule (copy), ClipboardPencil (copy), PickedTextFileAttachmentModule (copy), TextTSerif (copy)
-		return if p1.type == "resource_link" then if LibraryTypesModule.isResourceUri(p1.uri) then IconName.Cube elseif isProductUri(p1.uri) then IconName.Robux else IconName.ChainLink elseif PastedTextAttachmentModule.getPastedText(p1) == nil then if PickedTextFileAttachmentModule.getFileName(p1) == nil then IconName.ChainLink else TextTSerif else ClipboardPencil
+		-- upvalues: FFlagBuildChatAttachmentTelemetryModule (copy), GetResourceAttachmentKindModule (copy), IconName (copy), ClipboardPencil (copy), TextTSerif (copy), LibraryTypesModule (copy), isProductUri (copy), PastedTextAttachmentModule (copy), PickedTextFileAttachmentModule (copy)
+		if FFlagBuildChatAttachmentTelemetryModule then
+			local ResourceAttachmentKindModule = GetResourceAttachmentKindModule(p1)
+			
+			return if ResourceAttachmentKindModule == "Object" then IconName.Cube elseif ResourceAttachmentKindModule == "MonetizationProduct" then IconName.Robux elseif ResourceAttachmentKindModule == "PastedText" then ClipboardPencil elseif ResourceAttachmentKindModule == "File" then TextTSerif else IconName.ChainLink
+		else
+			return if p1.type == "resource_link" then if LibraryTypesModule.isResourceUri(p1.uri) then IconName.Cube elseif isProductUri(p1.uri) then IconName.Robux else IconName.ChainLink elseif PastedTextAttachmentModule.getPastedText(p1) == nil then if PickedTextFileAttachmentModule.getFileName(p1) == nil then IconName.ChainLink else TextTSerif else ClipboardPencil
+		end
 	end
 }

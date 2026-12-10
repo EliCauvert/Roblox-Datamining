@@ -4,9 +4,12 @@ local FFlagLuaAppInterstitialAdViewableFrameCapModule = require(Parent.Flags.FFl
 local FFlagLuaAppInterstitialAdPlusUpsellModule = require(Parent.Flags.FFlagLuaAppInterstitialAdPlusUpsell)
 local LuaAppInterstitialAdPlusUpsellChipSeconds = game:DefineFastInt("LuaAppInterstitialAdPlusUpsellChipSeconds", 5)
 local FFlagLuaAppInterstitialAdEndCardModule = require(Parent.Flags.FFlagLuaAppInterstitialAdEndCard)
+local FFlagLuaAppInterstitialAdEndCardImageModule = require(Parent.Flags.FFlagLuaAppInterstitialAdEndCardImage)
 local FFlagLuaAppInterstitialAdPlayerR1Module = require(Parent.Flags.FFlagLuaAppInterstitialAdPlayerR1)
+local FFlagLuaAppInterstitialAdPlayerR5Module = require(Parent.Flags.FFlagLuaAppInterstitialAdPlayerR5)
 local LuaAppInterstitialAdEndCardAutoJoinSeconds = game:DefineFastInt("LuaAppInterstitialAdEndCardAutoJoinSeconds", 5)
 local LuaAppInterstitialAdBackButtonSeconds = game:DefineFastInt("LuaAppInterstitialAdBackButtonSeconds", 3)
+local LuaAppInterstitialAdStartControlsSeconds = game:DefineFastInt("LuaAppInterstitialAdStartControlsSeconds", 2)
 local Frozen = table.freeze({
 	Completed = "Completed",
 	Skipped = "Skipped",
@@ -38,7 +41,7 @@ AdSessionModule.JoiningServerAfterResumeSeconds = 3
 AdSessionModule.ViewableSeconds = 2
 AdSessionModule.MaxViewableFrameSeconds = 0.2
 AdSessionModule.EnterFadeSeconds = 0.6
-AdSessionModule.BackButtonSeconds = LuaAppInterstitialAdBackButtonSeconds
+AdSessionModule.BackButtonSeconds = if FFlagLuaAppInterstitialAdPlayerR5Module then LuaAppInterstitialAdStartControlsSeconds else LuaAppInterstitialAdBackButtonSeconds
 AdSessionModule.PlusUpsellChipSeconds = LuaAppInterstitialAdPlusUpsellChipSeconds
 AdSessionModule.EndCardSeconds = LuaAppInterstitialAdEndCardAutoJoinSeconds
 AdSessionModule.EndCardBrowserReopenSeconds = 1
@@ -765,7 +768,7 @@ local _ = function(p6): boolean
 end
 
 function AdSessionModule:view()
-	-- upvalues: FFlagLuaAppInterstitialAdPlayerR1Module (copy), Frozen (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), AdSessionModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy)
+	-- upvalues: FFlagLuaAppInterstitialAdPlayerR1Module (copy), Frozen (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), AdSessionModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), FFlagLuaAppInterstitialAdEndCardImageModule (copy), FFlagLuaAppInterstitialAdPlayerR5Module (copy)
 	local ClickThroughUrl: string = self.config.clickThroughUrl
 	local config = {
 		isActive = self:isActive(),
@@ -784,11 +787,11 @@ function AdSessionModule:view()
 		showsEndCard = if FFlagLuaAppInterstitialAdEndCardModule then self.phase == "EndCard" or self.phase == "Entering" and self.showedEndCard == true else nil,
 		endCardSecondsLeft = if FFlagLuaAppInterstitialAdEndCardModule and self.phase == "EndCard" and AdSessionModule.EndCardSeconds > 0 then math.max(0, (math.ceil(AdSessionModule.EndCardSeconds - self.endCardSeconds))) else nil,
 		showsBackButton = if FFlagLuaAppInterstitialAdPlayerR1Module then self:isActive() and (self.userPaused or self.watchedSeconds < AdSessionModule.BackButtonSeconds) else nil,
-		videoShown = if FFlagLuaAppInterstitialAdPlayerR1Module then self.shown else nil
+		videoShown = if FFlagLuaAppInterstitialAdPlayerR1Module or FFlagLuaAppInterstitialAdEndCardImageModule then self.shown else nil
 	}
 	local ShowsEndCardAfterVideo = nil
 	
-	if FFlagLuaAppInterstitialAdPlayerR1Module then
+	if FFlagLuaAppInterstitialAdPlayerR1Module or FFlagLuaAppInterstitialAdEndCardImageModule then
 		ShowsEndCardAfterVideo = FFlagLuaAppInterstitialAdEndCardModule
 		
 		if ShowsEndCardAfterVideo then
@@ -799,6 +802,7 @@ function AdSessionModule:view()
 		ShowsEndCardAfterVideo = nil
 	end
 	config.showsEndCardAfterVideo = ShowsEndCardAfterVideo
+	config.showsPauseButton = if FFlagLuaAppInterstitialAdPlayerR5Module then self.phase == "Playing" and (not self.userPaused and self.watchedSeconds < AdSessionModule.BackButtonSeconds) else nil
 	
 	return config
 end
@@ -809,6 +813,11 @@ end
 
 function AdSessionModule:endCardTime()
 	return self.endCardShownSeconds or 0
+end
+
+function AdSessionModule.pauseButtonFade(p6): number
+	-- upvalues: AdSessionModule (copy)
+	return if AdSessionModule.BackButtonSeconds <= 0 then 1 else math.clamp(p6.watchedSeconds / AdSessionModule.BackButtonSeconds, 0, 1) ^ 5
 end
 
 function AdSessionModule.enterFadeProgress(p6)

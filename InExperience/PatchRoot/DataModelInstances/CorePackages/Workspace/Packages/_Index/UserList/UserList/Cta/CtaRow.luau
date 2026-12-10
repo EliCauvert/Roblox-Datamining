@@ -1,5 +1,6 @@
 ﻿local UserList = script:FindFirstAncestor("UserList")
 local Parent = UserList.Parent
+local FFlagUserRowCtaAnalytics = require(Parent.SharedFlags).FFlagUserRowCtaAnalytics
 local _ = require(UserList.Common.Types)
 local UseGetPresenceByUserIdFunction = require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId
 local UseJoinUserInExperienceFunction = require(Parent.SocialExperienceJoin).useJoinUserInExperience
@@ -11,13 +12,13 @@ local FFlagUserListSurfaceExtensions = require(Parent.SharedFlags).FFlagUserList
 local FFlagUserListSurfacePresenceWins = require(Parent.SharedFlags).FFlagUserListSurfacePresenceWins
 
 return require(Parent.React).memo(function(p1)
-	-- upvalues: UseProfileCtaModule (copy), UseGetPresenceByUserIdFunction (copy), UseJoinUserInExperienceFunction (copy), UseCtaForRowModule (copy), FFlagUserListCanonicalCtaAnalyticsModule (copy), FFlagUserListSurfaceExtensions (copy), ComposeCtaRowModule (copy), FFlagUserListSurfacePresenceWins (copy)
+	-- upvalues: UseProfileCtaModule (copy), UseGetPresenceByUserIdFunction (copy), UseJoinUserInExperienceFunction (copy), UseCtaForRowModule (copy), FFlagUserListCanonicalCtaAnalyticsModule (copy), FFlagUserListSurfaceExtensions (copy), FFlagUserRowCtaAnalytics (copy), ComposeCtaRowModule (copy), FFlagUserListSurfacePresenceWins (copy)
 	local Id = p1.entity.id
 	local UseProfileCtaModuleResult, UseProfileCtaModuleResult2 = UseProfileCtaModule(Id)
 	local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction(Id)
 	local UseCtaForRowModuleResult = UseCtaForRowModule(UseProfileCtaModuleResult, UseProfileCtaModuleResult2, p1.actionHandlers, Id, p1.ctaConfig, UseJoinUserInExperienceFunction(Id, { presence = UseGetPresenceByUserIdResult }), if FFlagUserListCanonicalCtaAnalyticsModule then p1.index else nil)
 	
-	if FFlagUserListSurfaceExtensions then
+	if FFlagUserListSurfaceExtensions or FFlagUserRowCtaAnalytics then
 		return ComposeCtaRowModule(p1, p1.ctaConfig, UseGetPresenceByUserIdResult, UseCtaForRowModuleResult)
 	end
 	local CtaConfig = p1.ctaConfig

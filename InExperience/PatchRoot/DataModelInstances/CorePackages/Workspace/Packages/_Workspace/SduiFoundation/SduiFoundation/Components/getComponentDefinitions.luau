@@ -25,9 +25,10 @@ local FFlagMigrateSduiChip = require(Parent.SharedFlags).FFlagMigrateSduiChip
 local FFlagMigrateSduiIcon = require(Parent.SharedFlags).FFlagMigrateSduiIcon
 local FFlagMigrateSduiSkeleton = require(Parent.SharedFlags).FFlagMigrateSduiSkeleton
 local FFlagSduiChipAccessoryProps = require(Parent.SharedFlags).FFlagSduiChipAccessoryProps
+local FFlagSduiTabs = require(Parent.SharedFlags).FFlagSduiTabs
 
 return function()
-	-- upvalues: SduiComponentType (copy), FFlagMigrateSduiButton (copy), SduiFoundation (copy), ParseVector2Prop (copy), GetLuaTableEnumParserFunction (copy), FoundationModule (copy), ParseIconProp (copy), ParseNumberProp (copy), ParseBooleanProp (copy), ParseIntegerProp (copy), ParseCallbackProp (copy), ParseUDim2Prop (copy), ParseStringProp (copy), ParseUDimProp (copy), FFlagMigrateSduiChip (copy), FFlagSduiChipAccessoryProps (copy), TModule (copy), FFlagSduiFoundationFloatingBannerModule (copy), FFlagMigrateSduiIcon (copy), ParseColorTokenProp (copy), FFlagSduiFoundationRatingModule (copy), FFlagMigrateSduiSkeleton (copy), FFlagSduiFoundationStatusBadgeModule (copy), FFlagSduiFoundationStatusIndicatorModule (copy)
+	-- upvalues: SduiComponentType (copy), FFlagMigrateSduiButton (copy), SduiFoundation (copy), ParseVector2Prop (copy), GetLuaTableEnumParserFunction (copy), FoundationModule (copy), ParseIconProp (copy), ParseNumberProp (copy), ParseBooleanProp (copy), ParseIntegerProp (copy), ParseCallbackProp (copy), ParseUDim2Prop (copy), ParseStringProp (copy), ParseUDimProp (copy), FFlagMigrateSduiChip (copy), FFlagSduiChipAccessoryProps (copy), TModule (copy), FFlagSduiFoundationFloatingBannerModule (copy), FFlagMigrateSduiIcon (copy), ParseColorTokenProp (copy), FFlagSduiFoundationRatingModule (copy), FFlagMigrateSduiSkeleton (copy), FFlagSduiFoundationStatusBadgeModule (copy), FFlagSduiFoundationStatusIndicatorModule (copy), FFlagSduiTabs (copy)
 	return {
 		[SduiComponentType.Button] = if FFlagMigrateSduiButton then {
 			getLazyComponent = function()
@@ -129,6 +130,12 @@ return function()
 			getLazyComponent = function()
 				-- upvalues: SduiFoundation (upval)
 				return require(SduiFoundation.Components.SduiStatusIndicator)
+			end
+		} else nil,
+		[SduiComponentType.Tabs] = if FFlagSduiTabs then {
+			getLazyComponent = function()
+				-- upvalues: SduiFoundation (upval)
+				return require(SduiFoundation.Components.SduiTabs)
 			end
 		} else nil
 	}

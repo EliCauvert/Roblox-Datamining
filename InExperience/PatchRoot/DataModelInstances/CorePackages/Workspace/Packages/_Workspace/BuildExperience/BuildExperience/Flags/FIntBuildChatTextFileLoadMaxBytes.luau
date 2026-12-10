@@ -1,0 +1,1 @@
+﻿return game:DefineFastInt("BuildChatTextFileLoadMaxBytes", 2097152)

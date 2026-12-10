@@ -1,0 +1,6 @@
+﻿local FriendsCalling = script:FindFirstAncestor("FriendsCalling")
+local FFlagFriendsCallingBugBashReportModule = require(FriendsCalling.Flags.FFlagFriendsCallingBugBashReport)
+local FFlagFriendsCallingCallPipModule = require(FriendsCalling.Flags.FFlagFriendsCallingCallPip)
+local FFlagFriendsCallingClientGateDEV = require(FriendsCalling.Parent.SharedFlags).FFlagFriendsCallingClientGate_DEV
+
+return game:DefineFastFlag("FriendsCallingBugBashReportInChat", false) and (FFlagFriendsCallingBugBashReportModule and (FFlagFriendsCallingCallPipModule and FFlagFriendsCallingClientGateDEV))

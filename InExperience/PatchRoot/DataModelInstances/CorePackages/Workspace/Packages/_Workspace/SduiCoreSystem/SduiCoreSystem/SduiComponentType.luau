@@ -118,6 +118,7 @@
 	StatusIndicator = "StatusIndicator",
 	SubscriptionCell = "SubscriptionCell",
 	SystemBanner = "SystemBanner",
+	Tabs = "Tabs",
 	Text = "Text",
 	TextIconRow = "TextIconRow",
 	TextPill = "TextPill",

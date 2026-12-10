@@ -77,6 +77,7 @@ Amp.Upsell.Title.RequestSent,Permintaan terkirim
 Authentication.AccountSwitch.Action.SwitchAccount,Beralih Akun
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,Beralih akun
 Authentication.CrossDevice.Heading.QuickLogin,Log In Cepat
+Authentication.CrossDevice.Label.InvalidLocationError,Kami tidak dapat mencocokkan lokasi kamu dengan perangkat yang mencoba log in. Coba lagi di jaringan yang sama.
 Authentication.Login.Action.DownloadNow,Download Sekarang
 Authentication.Login.Action.Leave,Keluar
 Authentication.Login.Action.QuickSignIn,Log in cepat
@@ -2894,7 +2895,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,Hapus Avatar
 Feature.Catalog.Action.DescribeAvatar,Deskripsikan avatarmu (Opsional)
 Feature.Catalog.Action.Favorite,
-Feature.Catalog.Action.Favorites.BrowseMarketplace,Jelajahi Marketplace
+Feature.Catalog.Action.Favorites.BrowseMarketplace,Belanja di Marketplace
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,Opsi Item
 Feature.Catalog.Action.LoadMore,Tampilkan Lebih Banyak
@@ -4528,7 +4529,8 @@ Feature.Profile.Label.DisplayNameFailed,Nama display tidak dapat disimpan. Coba 
 Feature.Profile.Label.DisplayNameModalCaption,Nama display kamu hanya dapat diubah satu kali dalam 7 hari.
 Feature.Profile.Label.DisplayNameTooShort,Nama display harus terdiri dari minimum 3 karakter.
 Feature.Profile.Label.EditBackground,Edit Latar Belakang
-Feature.Profile.Label.InsigniaRobloxAdmin,Admin Roblox
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,Admin
 Feature.Profile.Label.InsigniaVerified,Terverifikasi
 Feature.Profile.Label.IsMakingGameIn,sedang membuat game di
 Feature.Profile.Label.IsMakingGameInBuild,sedang membuat game di Build

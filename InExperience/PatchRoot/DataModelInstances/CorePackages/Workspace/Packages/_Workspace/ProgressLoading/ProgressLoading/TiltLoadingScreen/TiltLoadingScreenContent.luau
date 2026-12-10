@@ -9,12 +9,13 @@ local UseViewportSettledModule = require(script.Parent.Hooks.useViewportSettled)
 local FFlagLoadingScreenMilestones = require(Parent.SharedFlags).FFlagLoadingScreenMilestones
 local FFlagTiltLoadingScreenCompactLandscapeKeyartModule = require(ProgressLoading.Flags.FFlagTiltLoadingScreenCompactLandscapeKeyart)
 local FFlagTiltLoadingScreenDelayCancelButtonModule = require(ProgressLoading.Flags.FFlagTiltLoadingScreenDelayCancelButton)
+local FFlagLoadingScreenRatingBadge = require(Parent.SharedFlags).FFlagLoadingScreenRatingBadge
 local _ = require(ProgressLoading.LoadingScreenMilestones.Types)
 local ContentId = require(ProgressLoading.LoadingScreenMilestones.Constants).ContentId
 local _ = require(script.Parent.Types)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseScreenSizeModule (copy), UseTiltLoadingScreenViewModelModule (copy), UseViewportSettledModule (copy), FFlagLoadingScreenMilestones (copy), ReactModule (copy), ContentId (copy), UseLoadingScreenAnimationModule (copy), TiltLoadingScreenViewModule (copy), FFlagTiltLoadingScreenCompactLandscapeKeyartModule (copy), FFlagTiltLoadingScreenDelayCancelButtonModule (copy)
+	-- upvalues: UseScreenSizeModule (copy), UseTiltLoadingScreenViewModelModule (copy), UseViewportSettledModule (copy), FFlagLoadingScreenMilestones (copy), ReactModule (copy), ContentId (copy), UseLoadingScreenAnimationModule (copy), TiltLoadingScreenViewModule (copy), FFlagTiltLoadingScreenCompactLandscapeKeyartModule (copy), FFlagTiltLoadingScreenDelayCancelButtonModule (copy), FFlagLoadingScreenRatingBadge (copy)
 	local UseScreenSizeModuleResult = UseScreenSizeModule()
 	local UseTiltLoadingScreenViewModelModuleResult = UseTiltLoadingScreenViewModelModule(p1.placeId, UseScreenSizeModuleResult, p1.destinationUniverseId, p1.getJoiningUniverseId)
 	local UseViewportSettledModuleResult = UseViewportSettledModule(UseScreenSizeModuleResult)
@@ -22,7 +23,7 @@ return ReactModule.memo(function(p1)
 	local v1 = nil
 	
 	if FFlagLoadingScreenMilestones then
-		ThumbnailUrl, v18 = ReactModule.useState(nil)
+		ThumbnailUrl, v19 = ReactModule.useState(nil)
 	end
 	local NoIsDismissing: boolean = FFlagLoadingScreenMilestones and (UseViewportSettledModuleResult and not p1.isDismissing)
 	local IsNotNameMatch: boolean = UseTiltLoadingScreenViewModelModuleResult.gameData ~= nil and UseTiltLoadingScreenViewModelModuleResult.gameData.name ~= ""
@@ -79,6 +80,7 @@ return ReactModule.memo(function(p1)
 		statusPanel = UseTiltLoadingScreenViewModelModuleResult.statusPanel,
 		onCancel = p1.onCancel,
 		safeAreaInsets = p1.safeAreaInsets,
-		showContent = UseViewportSettledModuleResult
+		showContent = UseViewportSettledModuleResult,
+		ratingDisplay = if FFlagLoadingScreenRatingBadge then p1.ratingDisplay else nil
 	})
 end)

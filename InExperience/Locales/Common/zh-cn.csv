@@ -60,6 +60,7 @@ Amp.Upsell.Title.RequestSent,请求已发送
 Authentication.AccountSwitch.Action.SwitchAccount,切换帐户
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,快速登录
+Authentication.CrossDevice.Label.InvalidLocationError,无法将你的位置与试图登入的设备匹配。请在相同的网络中重试。
 Authentication.Login.Action.DownloadNow,立即下载
 Authentication.Login.Action.Leave,离开
 Authentication.Login.Action.QuickSignIn,
@@ -644,8 +645,9 @@ CoreScripts.Ads.Label.SkipIn,{RBX_NUMBER} 后可跳过
 CoreScripts.Ads.Label.SkipToGameIn,将在 {RBX_NUMBER} 秒后跳转到游戏
 CoreScripts.Ads.Label.SponsoredAds,赞助
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,推广体验由创作者付费。对于欧盟用户，系统可能会根据设备类型、位置和受众特征等一般信息来向你显示广告。对于欧盟外的用户，系统可能还会根据其他信息来显示广告。
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,前贴片广告占位符
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,在玩家模拟器中切换广告模拟
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,视频广告将在此处播放
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,你的游戏将在该广告之后加载。请确保加入游戏时的触发内容在广告播放完毕后启动
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderToggle,可在玩家模拟器中开启或关闭此功能。
 CoreScripts.Ads.Label.Teleporting,传送中...
 CoreScripts.Ads.Label.WhyThisAd,为什么会显示这则广告？
 CoreScripts.AssetPreviewView.Action.ResetView,重置视图
@@ -1395,7 +1397,7 @@ Corescripts.AvatarContextMenu.Friends,
 Corescripts.AvatarContextMenu.PlayerBlocked,已屏蔽用户
 Corescripts.AvatarContextMenu.Wave,招手
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Charts,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,持续游玩
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,继续游玩
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.CrossGame,传送
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Curation,Roblox 精选
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Friends,
@@ -1403,7 +1405,7 @@ CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendati
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,首页推荐
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Moments,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Others,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,传送门广告
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,门户广告
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Search,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SearchAds,搜索广告
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SponsoredAds,赞助广告
@@ -2341,13 +2343,13 @@ Feature.Build.Description.MakeAudienceAvail,面向此受众群体发布你的体
 Feature.Build.Description.ManageAppearance,管理你的游戏向他人显示的方式。
 Feature.Build.Description.ManageDeveloperProduct,管理开发者产品。
 Feature.Build.Description.ManagedPricingAcknowledgement,托管定价会自动为每个地区设置不同的价格。
-Feature.Build.Description.ManagedPricingCurrentProducts,对当前所有商品使用托管定价
+Feature.Build.Description.ManagedPricingCurrentProducts,对当前所有产品使用托管定价。
 Feature.Build.Description.ManagedPricingUnavailable,此游戏无法使用托管定价。
 Feature.Build.Description.NoEligibleManagedPricingProducts,尚无产品可以使用此功能
 Feature.Build.Description.NoMonetizationDeveloperProducts,开发者产品是玩家可以在你的游戏中反复购买的道具
-Feature.Build.Description.NoMonetizationPasses,利用游戏通行证，你可以为玩家提供一次性解锁游戏的机会
+Feature.Build.Description.NoMonetizationPasses,游戏通行证为用户提供你游戏中的特殊福利。
 Feature.Build.Description.NoMonetizationProducts,描述你想出售的道具，以便开始赚取 Robux。
-Feature.Build.Description.NoMonetizationSubscriptions,通过游戏内订阅，你可以为用户提供按月付费的持续权益
+Feature.Build.Description.NoMonetizationSubscriptions,订阅可让用户每月在你的游戏中享受特别福利。
 Feature.Build.Description.PlayAfterPublish,选择谁可以在此体验发布后游玩。
 Feature.Build.Description.PlaytestLatest,你正在对最新版本进行游戏测试。准备好让大家游玩后即可发布。
 Feature.Build.Description.PlaytestLocked,创建你的第一款游戏后，你就可以开始游戏测试。
@@ -2363,7 +2365,7 @@ Feature.Build.Description.RequiredRobuxForDefault,你需要至少 {ROBUX} Robux 
 Feature.Build.Description.RestoreLatest,此版本将成为你的最新发布版本。
 Feature.Build.Description.RevertToVersion,如果你撤消此更改，你的游戏将返回到 {VERSION}。
 Feature.Build.Description.ShareLatest,分享最新版本的变化。
-Feature.Build.Description.ShopButton,在你的游戏中显示购买按钮
+Feature.Build.Description.ShopButton,在你的游戏中显示购买按钮。
 Feature.Build.Description.ShortAdCampaign,快速了解人们对你游戏的看法。
 Feature.Build.Description.StopBuild,Build 仍在运行。如果你现在停止，你需要再次发送请求。
 Feature.Build.Description.SuggestedRatingContent,当你发布时，如果你的游戏需要评级，我们会建议一个评级。你也可以自行回答评级问题。
@@ -2509,7 +2511,7 @@ Feature.Build.Label.Search,
 Feature.Build.Label.SearchGames,搜索游戏
 Feature.Build.Label.SearchTasks,搜索任务
 Feature.Build.Label.SelectOption,选择一个选项
-Feature.Build.Label.SharedWithMe,已与我分享
+Feature.Build.Label.SharedWithMe,已与你分享
 Feature.Build.Label.ShopButton,商店按钮
 Feature.Build.Label.ShopUi,
 Feature.Build.Label.Sounds,声音
@@ -2671,6 +2673,7 @@ Feature.Build.Message.LimitBelowSpend,你今天已经花费了 {ALREADY_SPENT} R
 Feature.Build.Message.LinkCopied,链接已复制到剪贴板。
 Feature.Build.Message.LoadingVersions,正在加载版本历史记录…
 Feature.Build.Message.MakeGamesByChatting,你的下一款心仪游戏可能就是你制作的游戏。
+Feature.Build.Message.MakeTheGame,制作你一直想玩的游戏。
 Feature.Build.Message.MaxFiles,你最多可以添加 {limit} 个文件。请移除一个文件，以便添加更多。
 Feature.Build.Message.MaxImages,你最多可以添加 {limit} 个图片。请移除一个图片，以便添加更多。
 Feature.Build.Message.NoAssetsFound,这里尚无素材。
@@ -2715,6 +2718,7 @@ Feature.Build.Message.TryAgain,请重试。
 Feature.Build.Message.TurnToPortrait,将你的设备切换为竖向模式，以继续在游戏上操作。
 Feature.Build.Message.UpdateSettingsToPlaytest,要游玩此游戏，请更新你的游戏预览设置。
 Feature.Build.Message.VersionHistoryLoad,无法加载版本历史记录。
+Feature.Build.Message.Welcome,欢迎来到构建
 Feature.Build.Message.WhatToCreate,你今天想创作什么？
 Feature.Build.Message.WorkedMinutesSeconds,已完成（{MINUTES} 分 {REM_SECONDS} 秒）
 Feature.Build.Message.WorkedSeconds,已完成（{SECONDS} 秒）
@@ -2875,7 +2879,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,描述你的虚拟形象（可选）
 Feature.Catalog.Action.Favorite,
-Feature.Catalog.Action.Favorites.BrowseMarketplace,浏览商城
+Feature.Catalog.Action.Favorites.BrowseMarketplace,逛商城
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,物品选项
 Feature.Catalog.Action.LoadMore,加载更多
@@ -3582,7 +3586,7 @@ Feature.FaceChat.Subtitle.UnsupportedDevice,你的硬件未达到要求，无法
 Feature.FaceChat.Subtitle.VideoPerformancePromptDisable,关闭摄像头可能会提高体验性能。
 Feature.FaceChat.Subtitle.VideoUnsupported,Roblox 无法使用你的摄像头制作包含动作的虚拟形象动画。
 Feature.Favorites.Label.Favorite,设为最爱
-Feature.FlyoutSidePanel.Action.ContinuePlaying,继续游玩
+Feature.FlyoutSidePanel.Action.ContinuePlaying,
 Feature.FlyoutSidePanel.Description.SwitchAccountsHere,你现在可以在这里切换帐户。
 Feature.FlyoutSidePanel.Label.TooltipBody,你的个人资料、内容和设置已移至新位置。
 Feature.FlyoutSidePanel.Label.TooltipTitle,“<b>{itemName}</b>”已移动
@@ -4507,7 +4511,8 @@ Feature.Profile.Label.DisplayNameFailed,无法保存昵称，请重试。
 Feature.Profile.Label.DisplayNameModalCaption,你的昵称每 7 天只能更改一次。
 Feature.Profile.Label.DisplayNameTooShort,昵称应至少包含 3 个字符。
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,Roblox 管理员
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,管理员
 Feature.Profile.Label.InsigniaVerified,已验证
 Feature.Profile.Label.IsMakingGameIn,正在使用以下工具制作游戏：
 Feature.Profile.Label.IsMakingGameInBuild,正在 Build 中制作游戏

@@ -3,9 +3,10 @@ local ReactModule = require(BuildExperience.Parent.React)
 local GetFilePickerServiceModule = require(BuildExperience.FilePicker.getFilePickerService)
 local FFlagBuildChatFilePickerErrorMessagesModule = require(BuildExperience.Flags.FFlagBuildChatFilePickerErrorMessages)
 local FFlagBuildChatCapturesMaxImagesMessageModule = require(BuildExperience.Flags.FFlagBuildChatCapturesMaxImagesMessage)
+local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
 
 return function(p1)
-	-- upvalues: ReactModule (copy), GetFilePickerServiceModule (copy), FFlagBuildChatCapturesMaxImagesMessageModule (copy), FFlagBuildChatFilePickerErrorMessagesModule (copy)
+	-- upvalues: ReactModule (copy), GetFilePickerServiceModule (copy), FFlagBuildChatCapturesMaxImagesMessageModule (copy), FFlagBuildChatFilePickerErrorMessagesModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy)
 	local PickerOptions = p1.pickerOptions
 	local UseMemoResult = ReactModule.useMemo(GetFilePickerServiceModule, {})
 	local UseMemoResult1 = ReactModule.useMemo(function()
@@ -58,15 +59,23 @@ return function(p1)
 	end
 	return {
 		pick = if UseMemoResult == nil or not UseMemoResult1 or p1.onAddPickedFiles == nil then nil else function()
-			-- upvalues: IsRemainingCountAbove (copy), FFlagBuildChatCapturesMaxImagesMessageModule (upval), p1 (copy), Callback (ref), PickerOptions (copy), RemainingCount (copy), UseMemoResult (copy), UseRefResult (copy), UseRefResult1 (copy), FFlagBuildChatFilePickerErrorMessagesModule (upval), Callback1 (ref)
+			-- upvalues: IsRemainingCountAbove (copy), FFlagBuildChatAttachmentTelemetryModule (upval), p1 (copy), FFlagBuildChatCapturesMaxImagesMessageModule (upval), Callback (ref), PickerOptions (copy), RemainingCount (copy), UseMemoResult (copy), UseRefResult (copy), UseRefResult1 (copy), FFlagBuildChatFilePickerErrorMessagesModule (upval), Callback1 (ref)
 			if IsRemainingCountAbove then
 				local Copy = table.clone(PickerOptions)
 				Copy.MaxCount = RemainingCount
 				task.spawn(function()
-					-- upvalues: UseMemoResult (upval), Copy (copy), UseRefResult (upval), UseRefResult1 (upval), FFlagBuildChatFilePickerErrorMessagesModule (upval), Callback1 (upval)
+					-- upvalues: UseMemoResult (upval), Copy (copy), UseRefResult (upval), FFlagBuildChatAttachmentTelemetryModule (upval), p1 (upval), UseRefResult1 (upval), FFlagBuildChatFilePickerErrorMessagesModule (upval), Callback1 (upval)
 					local PickFilesAsyncResult = UseMemoResult:PickFilesAsync(Copy)
 					local CurrentFunction: (any) -> () = UseRefResult.current
 					
+					if FFlagBuildChatAttachmentTelemetryModule and p1.onPickFinished ~= nil then
+						local Current = UseRefResult1.current or CurrentFunction == nil
+						p1.onPickFinished({
+							status = PickFilesAsyncResult.Status,
+							addedCount = if Current then 0 else #PickFilesAsyncResult.Files,
+							truncated = PickFilesAsyncResult.Truncated
+						})
+					end
 					if UseRefResult1.current or CurrentFunction == nil then
 						for _, file in PickFilesAsyncResult.Files do
 							file:Destroy()
@@ -94,6 +103,9 @@ return function(p1)
 				end)
 				
 				return
+			end
+			if FFlagBuildChatAttachmentTelemetryModule and p1.onPickFinished ~= nil then
+				p1.onPickFinished({ status = "AtLimit", addedCount = 0, truncated = false })
 			end
 			if FFlagBuildChatCapturesMaxImagesMessageModule then
 				p1.onPickAtLimit()

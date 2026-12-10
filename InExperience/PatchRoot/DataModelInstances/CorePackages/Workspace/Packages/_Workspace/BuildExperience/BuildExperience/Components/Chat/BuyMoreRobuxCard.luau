@@ -1,10 +1,8 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
-local Parent = BuildExperience.Parent
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ChatCardPriorityModule = require(script.Parent.ChatCardEmphasis.ChatCardPriority)
 local UseChatCardEmphasisModule = require(script.Parent.ChatCardEmphasis.useChatCardEmphasis)
-local FFlagBuildExperienceChatCardEmphasisModule = require(BuildExperience.Flags.FFlagBuildExperienceChatCardEmphasis)
 local Button = FoundationModule.Button
 local Text = FoundationModule.Text
 local View = FoundationModule.View
@@ -13,9 +11,7 @@ local FillBehavior = FoundationModule.Enums.FillBehavior
 local InputSize = FoundationModule.Enums.InputSize
 
 return function(Frame)
-	-- upvalues: FFlagBuildExperienceChatCardEmphasisModule (copy), UseChatCardEmphasisModule (copy), ChatCardPriorityModule (copy), ReactModule (copy), Text (copy), View (copy), Button (copy), InputSize (copy), ButtonVariant (copy), FillBehavior (copy)
-	local UseChatCardEmphasisModuleResult = if FFlagBuildExperienceChatCardEmphasisModule then UseChatCardEmphasisModule(ChatCardPriorityModule.BuyMoreRobux) else nil
-	
+	-- upvalues: UseChatCardEmphasisModule (copy), ChatCardPriorityModule (copy), ReactModule (copy), Text (copy), View (copy), Button (copy), InputSize (copy), ButtonVariant (copy), FillBehavior (copy)
 	return ReactModule.createElement(View, {
 		tag = "col size-full-0 auto-y padding-large stroke-standard stroke-default radius-large gap-large",
 		testId = "BuyMoreRobuxCard",
@@ -45,7 +41,7 @@ return function(Frame)
 				testId = "BuyMoreRobuxCard.PrimaryAction",
 				text = Frame.primaryActionText,
 				size = InputSize.Small,
-				variant = if UseChatCardEmphasisModuleResult == false then ButtonVariant.SoftEmphasis else ButtonVariant.Emphasis,
+				variant = if UseChatCardEmphasisModule(ChatCardPriorityModule.BuyMoreRobux) == false then ButtonVariant.SoftEmphasis else ButtonVariant.Emphasis,
 				fillBehavior = FillBehavior.Fill,
 				onActivated = Frame.onPrimaryAction
 			}),

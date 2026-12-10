@@ -4,6 +4,7 @@ local HttpClientModule = require(Parent.HttpClient)
 local PromiseModule = require(Parent.Promise)
 local _ = require(Parent.Signals)
 local FFlagBuildExperienceSuggestedContentRating = require(Parent.SharedFlags).FFlagBuildExperienceSuggestedContentRating
+local FFlagBuildExperienceUnreadDotPolish = require(Parent.SharedFlags).FFlagBuildExperienceUnreadDotPolish
 local FFlagBuildExperienceUnreadMetrics = require(Parent.SharedFlags).FFlagBuildExperienceUnreadMetrics
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local CreateDataResolverModule = require(DataHydration.createDataResolver)
@@ -18,7 +19,7 @@ local function _()
 end
 
 return function(p1)
-	-- upvalues: FFlagBuildExperienceUnreadMetrics (copy), ClassifyRequestFailureModule (copy), PromiseModule (copy), CreateDataCacheModule (copy), CreateDataResolverModule (copy), HttpClientModule (copy), FFlagBuildExperienceSuggestedContentRating (copy), UnreadGameDotsModule (copy), OnTerminalModule (copy)
+	-- upvalues: FFlagBuildExperienceUnreadMetrics (copy), ClassifyRequestFailureModule (copy), PromiseModule (copy), CreateDataCacheModule (copy), CreateDataResolverModule (copy), HttpClientModule (copy), FFlagBuildExperienceUnreadDotPolish (copy), FFlagBuildExperienceSuggestedContentRating (copy), UnreadGameDotsModule (copy), OnTerminalModule (copy)
 	local T = if FFlagBuildExperienceUnreadMetrics then {} else nil
 	local T1 = if FFlagBuildExperienceUnreadMetrics then {} else nil
 	local T2 = if FFlagBuildExperienceUnreadMetrics then {} else nil
@@ -90,12 +91,12 @@ return function(p1)
 		end else Callback
 	end
 	
-	local function v21()
+	local function v22()
 		-- upvalues: HttpClientModule (upval), p1 (copy)
 		return HttpClientModule.asPromise(p1.unreadSummary())
 	end
 	
-	local function v22(p2)
+	local function v23(p2)
 		return p2, nil
 	end
 	
@@ -104,7 +105,7 @@ return function(p1)
 		replaceItems = true,
 		cache = CreateDataCacheModule(),
 		fetchFn = if FFlagBuildExperienceUnreadMetrics then function(Key)
-			-- upvalues: GetAccountGenerationFunction (ref), v1 (ref), T1 (copy), T (copy), T2 (copy), v22 (copy), v21 (copy), ClassifyRequestFailureModule (upval), PromiseModule (upval)
+			-- upvalues: GetAccountGenerationFunction (ref), v1 (ref), T1 (copy), T (copy), T2 (copy), v23 (copy), v22 (copy), ClassifyRequestFailureModule (upval), PromiseModule (upval)
 			local AccountGeneration = if GetAccountGenerationFunction == nil then nil else GetAccountGenerationFunction(false)
 			
 			if AccountGeneration ~= v1 then
@@ -118,13 +119,13 @@ return function(p1)
 			local ClockTime = os.clock()
 			
 			local function report(p2, Failure)
-				-- upvalues: T2 (upval), Key (copy), Entry1 (copy), GetAccountGenerationFunction (upval), AccountGeneration (copy), v22 (upval), Entry (copy), ClockTime (copy)
+				-- upvalues: T2 (upval), Key (copy), Entry1 (copy), GetAccountGenerationFunction (upval), AccountGeneration (copy), v23 (upval), Entry (copy), ClockTime (copy)
 				if (T2[Key] or 0) ~= Entry1 or GetAccountGenerationFunction ~= nil and GetAccountGenerationFunction(false) ~= AccountGeneration then return end
 				local Summary = nil
 				local Count = nil
 				
 				if p2 ~= nil then
-					Summary, Count = v22(p2)
+					Summary, Count = v23(p2)
 				end
 				require(script.Parent.unreadStoreTelemetry).reportRefresh({
 					request = Key,
@@ -136,7 +137,7 @@ return function(p1)
 				})
 			end
 			
-			return v21(Key):andThen(function(Result)
+			return v22(Key):andThen(function(Result)
 				-- upvalues: report (copy)
 				report(Result, nil)
 				
@@ -153,13 +154,13 @@ return function(p1)
 				
 				return PromiseModule.reject(p2)
 			end)
-		end else v21
+		end else v22
 	})
 	
 	if FFlagBuildExperienceUnreadMetrics then
 		GetAccountGenerationFunction = DataResolverModule.getAccountGeneration
 	end
-	local function v24(Kind)
+	local function v25(Kind)
 		-- upvalues: HttpClientModule (upval), p1 (copy), PromiseModule (upval)
 		local Entries = {}
 		local t = {}
@@ -188,7 +189,7 @@ return function(p1)
 		return page(nil)
 	end
 	
-	local function v25(p2)
+	local function v26(p2)
 		return nil, #p2.entries
 	end
 	
@@ -197,7 +198,7 @@ return function(p1)
 		replaceItems = true,
 		cache = CreateDataCacheModule(),
 		fetchFn = if FFlagBuildExperienceUnreadMetrics then function(Key)
-			-- upvalues: GetAccountGenerationFunction (ref), v1 (ref), T1 (copy), T (copy), T2 (copy), v25 (copy), v24 (copy), ClassifyRequestFailureModule (upval), PromiseModule (upval)
+			-- upvalues: GetAccountGenerationFunction (ref), v1 (ref), T1 (copy), T (copy), T2 (copy), v26 (copy), v25 (copy), ClassifyRequestFailureModule (upval), PromiseModule (upval)
 			local AccountGeneration = if GetAccountGenerationFunction == nil then nil else GetAccountGenerationFunction(false)
 			
 			if AccountGeneration ~= v1 then
@@ -211,13 +212,13 @@ return function(p1)
 			local ClockTime = os.clock()
 			
 			local function report(p2, Failure)
-				-- upvalues: T2 (upval), Key (copy), Entry1 (copy), GetAccountGenerationFunction (upval), AccountGeneration (copy), v25 (upval), Entry (copy), ClockTime (copy)
+				-- upvalues: T2 (upval), Key (copy), Entry1 (copy), GetAccountGenerationFunction (upval), AccountGeneration (copy), v26 (upval), Entry (copy), ClockTime (copy)
 				if (T2[Key] or 0) ~= Entry1 or GetAccountGenerationFunction ~= nil and GetAccountGenerationFunction(false) ~= AccountGeneration then return end
 				local Summary = nil
 				local Count = nil
 				
 				if p2 ~= nil then
-					Summary, Count = v25(p2)
+					Summary, Count = v26(p2)
 				end
 				require(script.Parent.unreadStoreTelemetry).reportRefresh({
 					request = Key,
@@ -229,7 +230,7 @@ return function(p1)
 				})
 			end
 			
-			return v24(Key):andThen(function(Result)
+			return v25(Key):andThen(function(Result)
 				-- upvalues: report (copy)
 				report(Result, nil)
 				
@@ -246,7 +247,7 @@ return function(p1)
 				
 				return PromiseModule.reject(p2)
 			end)
-		end else v24
+		end else v25
 	})
 	
 	local _ = function(p2, UniverseId): boolean
@@ -303,7 +304,7 @@ return function(p1)
 			return DataResolverModule1.refetchItem(Key)
 		end,
 		acknowledge = function(p3)
-			-- upvalues: DataResolverModule1 (copy), FFlagBuildExperienceUnreadMetrics (upval), DataResolverModule (copy), FFlagBuildExperienceSuggestedContentRating (upval), UnreadGameDotsModule (upval), p1 (copy), OnTerminalModule (upval), T2 (copy), T (copy), ClassifyRequestFailureModule (upval)
+			-- upvalues: DataResolverModule1 (copy), FFlagBuildExperienceUnreadMetrics (upval), FFlagBuildExperienceUnreadDotPolish (upval), DataResolverModule (copy), FFlagBuildExperienceSuggestedContentRating (upval), UnreadGameDotsModule (upval), p1 (copy), OnTerminalModule (upval), T2 (copy), T (copy), ClassifyRequestFailureModule (upval)
 			local UniverseId = p3.universeId
 			local DataResult = DataResolverModule1.getCachedItem(p3.kind).data(false)
 			local Flag = nil
@@ -321,6 +322,7 @@ return function(p1)
 				end
 			end
 			local Event = if FFlagBuildExperienceUnreadMetrics then p3.event else nil
+			local Trigger = if FFlagBuildExperienceUnreadMetrics and FFlagBuildExperienceUnreadDotPolish then p3.trigger else nil
 			
 			if p3.event ~= nil then
 				local DataResult1 = DataResolverModule.getCachedItem("summary").data(false)
@@ -331,7 +333,7 @@ return function(p1)
 			end
 			local UnreadAckResult = p1.unreadAck(p3)
 			OnTerminalModule(UnreadAckResult.state, function(p4)
-				-- upvalues: FFlagBuildExperienceSuggestedContentRating (upval), Flag (copy), FFlagBuildExperienceUnreadMetrics (upval), p3 (ref), T2 (upval), T (upval), DataResolverModule1 (upval), DataResolverModule (upval), Event (copy)
+				-- upvalues: FFlagBuildExperienceSuggestedContentRating (upval), Flag (copy), FFlagBuildExperienceUnreadMetrics (upval), p3 (ref), T2 (upval), T (upval), DataResolverModule1 (upval), DataResolverModule (upval), Event (copy), Trigger (copy)
 				if p4.cleared or FFlagBuildExperienceSuggestedContentRating and p4.stillUnread == true or Flag then
 					if FFlagBuildExperienceUnreadMetrics then
 						local Kind = p3.kind
@@ -356,16 +358,18 @@ return function(p1)
 						kind = p3.kind,
 						universeId = p3.universeId,
 						event = Event,
+						trigger = Trigger,
 						result = if p4.stillUnread == true then "StillUnread" else "Cleared"
 					})
 				end
 			end, if FFlagBuildExperienceUnreadMetrics then function()
-				-- upvalues: p3 (ref), Event (copy), ClassifyRequestFailureModule (upval), UnreadAckResult (copy)
+				-- upvalues: p3 (ref), Event (copy), Trigger (copy), ClassifyRequestFailureModule (upval), UnreadAckResult (copy)
 				require(script.Parent.unreadStoreTelemetry).reportAck({
 					result = "Failed",
 					kind = p3.kind,
 					universeId = p3.universeId,
 					event = Event,
+					trigger = Trigger,
 					failure = ClassifyRequestFailureModule(UnreadAckResult.state(false))
 				})
 			end else nil)

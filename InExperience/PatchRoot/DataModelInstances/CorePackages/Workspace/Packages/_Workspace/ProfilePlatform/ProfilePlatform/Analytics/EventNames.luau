@@ -59,6 +59,7 @@
 	FollowingsButton = "ProfileFollowingsButton",
 	MutualFriendsButton = "ProfileMutualFriendsButton",
 	ViewPlayerProfileButton = "ProfileViewPlayerProfileButton",
+	ViewMoreButton = "ProfileViewMoreButton",
 	ContextualMenuButton = "ProfileContextualMenuButton",
 	GameDetailsButton = "ProfileGameDetailsButton",
 	EditDisplayNameButton = "ProfileEditDisplayNameButton",

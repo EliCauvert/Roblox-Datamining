@@ -12,10 +12,12 @@ local FindAnalyticsFieldFunction = SduiCoreSystemModule.findAnalyticsField
 local GetSduiComponentWrapperFunction = SduiCoreSystemModule.getSduiComponentWrapper
 local SduiBuilder = SduiCoreSystemModule.SduiBuilder
 local SduiErrors = SduiCoreSystemModule.SduiErrors
+local FFlagSnapScrollOnSnapStart = SnapScrollModule.FFlagSnapScrollOnSnapStart
 local UseSnapScrollFunction = SnapScrollModule.useSnapScroll
 local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local SduiFeedContextModule = require(SduiSharedContent.Components.SduiFeedContext)
+local UseSnappingFeedImpressionsModule = require(SduiSharedContent.Components.useSnappingFeedImpressions)
 local FIntSduiSnappingFeedDragDistancePercentModule: number = require(SduiSharedContent.Flags.FIntSduiSnappingFeedDragDistancePercent)
 local FIntSduiSnappingFeedFlickVelocityModule: number = require(SduiSharedContent.Flags.FIntSduiSnappingFeedFlickVelocity)
 local Frozen = table.freeze({})
@@ -58,7 +60,7 @@ local function SnappingFeedPage(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: Frozen (copy), UseTokensFunction (copy), ReactModule (copy), AppCommonLibModule (copy), ResponsiveModule (copy), UsePreferencesFunction (copy), UseSnapScrollFunction (copy), Frozen2 (copy), GuiService (copy), FindAnalyticsFieldFunction (copy), Frozen1 (copy), SduiBuilder (copy), SduiErrors (copy), SnappingFeedPage (copy), SduiFeedContextModule (copy)
+	-- upvalues: Frozen (copy), UseTokensFunction (copy), ReactModule (copy), AppCommonLibModule (copy), ResponsiveModule (copy), UsePreferencesFunction (copy), FFlagSnapScrollOnSnapStart (copy), UseSnappingFeedImpressionsModule (copy), UseSnapScrollFunction (copy), Frozen2 (copy), GuiService (copy), FindAnalyticsFieldFunction (copy), Frozen1 (copy), SduiBuilder (copy), SduiErrors (copy), SnappingFeedPage (copy), SduiFeedContextModule (copy)
 	local SduiContext = p1.sduiContext
 	local FeedItems = p1.feedItems or Frozen
 	local DebugName = p1.debugName or "SnappingFeed"
@@ -106,7 +108,12 @@ return ReactModule.memo(function(p1)
 			if OnActiveItemChangedFunction then
 				OnActiveItemChangedFunction(nil, nil, { activeIndex = ActiveIndex })
 			end
-		end, { OnActiveItemChangedFunction })
+		end, { OnActiveItemChangedFunction }),
+		onSnapStart = if FFlagSnapScrollOnSnapStart then UseSnappingFeedImpressionsModule({
+			sduiContext = SduiContext,
+			feedItems = FeedItems,
+			scrollingFrame = UseStateResult
+		}) else nil
 	}).scrollToIndex
 	local UseRefResult2 = ReactModule.useRef({})
 	local UseResult3 = ReactModule.useCallback(function(p2, p3)

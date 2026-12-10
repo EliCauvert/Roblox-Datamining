@@ -445,6 +445,11 @@ return {
 			buttonSurface = ButtonSurface
 		}
 	},
+	[EventNamesModule.ViewMoreButton] = {
+		context = Contexts.PlayerProfile,
+		eventType = EventTypes.ButtonClick,
+		additionalInfo = { btn = AnalyticsConstantsModule.Btns.ViewMore }
+	},
 	[EventNamesModule.ContextualMenuButton] = {
 		context = Contexts.PlayerProfile,
 		eventType = EventTypes.ButtonClick,

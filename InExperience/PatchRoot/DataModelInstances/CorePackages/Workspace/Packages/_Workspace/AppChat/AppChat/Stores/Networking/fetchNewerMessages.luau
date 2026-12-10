@@ -1,16 +1,24 @@
 ﻿local AppChat = script:FindFirstAncestor("AppChat")
-local AppChatNetworkingModule = require(AppChat.Parent.AppChatNetworking)
+local Parent = AppChat.Parent
+local AppChatNetworkingModule = require(Parent.AppChatNetworking)
+local FFlagAppChatRefreshHistoryOnPush = require(Parent.SharedFlags).FFlagAppChatRefreshHistoryOnPush
 local IngestNewerMessagesModule = require(AppChat.Stores.Ingestion.ingestNewerMessages)
+local GetConversationMessageListStoreModule = require(AppChat.Stores.GetConversationMessageListStore)
 
 return function(p1)
-	-- upvalues: AppChatNetworkingModule (copy), IngestNewerMessagesModule (copy)
+	-- upvalues: AppChatNetworkingModule (copy), IngestNewerMessagesModule (copy), FFlagAppChatRefreshHistoryOnPush (copy), GetConversationMessageListStoreModule (copy)
 	return AppChatNetworkingModule.http.GetConversationMessages(nil, p1, nil):andThen(function(Result)
-		-- upvalues: IngestNewerMessagesModule (upval), p1 (copy)
+		-- upvalues: IngestNewerMessagesModule (upval), p1 (copy), FFlagAppChatRefreshHistoryOnPush (upval), GetConversationMessageListStoreModule (upval)
 		local ResponseBody = Result and Result.responseBody
+		local Messages = if ResponseBody then ResponseBody.messages or {} else {}
+		local IngestNewerMessagesModuleResult = IngestNewerMessagesModule(p1, Messages)
 		
+		if FFlagAppChatRefreshHistoryOnPush then
+			GetConversationMessageListStoreModule(false).confirmHistoryPage(p1, nil, IngestNewerMessagesModuleResult, Messages)
+		end
 		return {
 			response = Result,
-			ingestedIds = IngestNewerMessagesModule(p1, if ResponseBody then ResponseBody.messages or {} else {})
+			ingestedIds = IngestNewerMessagesModuleResult
 		}
 	end)
 end

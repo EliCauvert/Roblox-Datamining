@@ -77,6 +77,7 @@ Amp.Upsell.Title.RequestSent,Đã gửi yêu cầu
 Authentication.AccountSwitch.Action.SwitchAccount,Chuyển đổi tài khoản
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,Đăng Nhập Nhanh
+Authentication.CrossDevice.Label.InvalidLocationError,Chúng tôi không thể liên kết vị trí của bạn với thiết bị đang cố đăng nhập. Vui lòng thử lại trên cùng một mạng.
 Authentication.Login.Action.DownloadNow,Tải Xuống Ngay
 Authentication.Login.Action.Leave,Rời khỏi
 Authentication.Login.Action.QuickSignIn,Đăng nhập nhanh
@@ -2894,7 +2895,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,Mô tả avatar của bạn (Không bắt buộc)
 Feature.Catalog.Action.Favorite,
-Feature.Catalog.Action.Favorites.BrowseMarketplace,Ghé Chợ
+Feature.Catalog.Action.Favorites.BrowseMarketplace,Mua sắm trên Chợ
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,Tùy Chọn Vật Phẩm
 Feature.Catalog.Action.LoadMore,Tải Thêm
@@ -4530,7 +4531,8 @@ Feature.Profile.Label.DisplayNameFailed,Không thể lưu tên hiển thị. Vui
 Feature.Profile.Label.DisplayNameModalCaption,Bạn chỉ có thể đổi tên hiển thị một lần trong mỗi 7 ngày.
 Feature.Profile.Label.DisplayNameTooShort,Tên hiển thị phải có ít nhất 3 ký tự.
 Feature.Profile.Label.EditBackground,Chỉnh sửa nền
-Feature.Profile.Label.InsigniaRobloxAdmin,Quản trị viên Roblox
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,Quản trị viên
 Feature.Profile.Label.InsigniaVerified,Đã xác minh
 Feature.Profile.Label.IsMakingGameIn,đang tạo trò chơi trong mục
 Feature.Profile.Label.IsMakingGameInBuild,đang sáng tạo trò chơi bằng Tạo dựng

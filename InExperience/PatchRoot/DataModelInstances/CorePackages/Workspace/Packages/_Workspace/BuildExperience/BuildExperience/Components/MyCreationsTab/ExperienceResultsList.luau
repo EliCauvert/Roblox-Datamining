@@ -4,13 +4,18 @@ local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local _ = require(BuildExperience.Chat.chatTypes)
 local _ = require(BuildExperience.Stores.GetBuildOverflowMenuStore.createBuildOverflowMenuStore)
+local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local FFlagBuildExperienceMyCreationsLongPressMenuModule = require(BuildExperience.Flags.FFlagBuildExperienceMyCreationsLongPressMenu)
+local FFlagBuildExperienceStepListModule = require(BuildExperience.Flags.FFlagBuildExperienceStepList)
 local FFlagBuildExperienceSuggestedContentRatingModule = require(BuildExperience.Flags.FFlagBuildExperienceSuggestedContentRating)
+local FFlagBuildExperienceUnreadDotPolishModule = require(BuildExperience.Flags.FFlagBuildExperienceUnreadDotPolish)
 local FFlagBuildExperienceUnreadServiceModule = require(BuildExperience.Flags.FFlagBuildExperienceUnreadService)
+local AttentionDotSlotModule = if FFlagBuildExperienceUnreadDotPolishModule then require(BuildExperience.Components.AttentionDotSlot.AttentionDotSlot) else nil
 local DescriptionWithGroupIconModule = require(BuildExperience.utils.descriptionWithGroupIcon)
 local ExperienceResultsLoadingSkeletonModule = require(script.Parent.ExperienceResultsLoadingSkeleton)
 local ExperienceRowActionsMenuModule = require(script.Parent.ExperienceRowActionsMenu)
 local _ = require(script.Parent.useMyCreationsResults)
+local FFlagBuildExperienceStepListModule1 = CreatorAgentChatModule.FFlagBuildExperienceGameListLiveHeader and FFlagBuildExperienceStepListModule
 local Badge = FoundationModule.Badge
 local List = FoundationModule.List
 local StatusIndicator = FoundationModule.StatusIndicator
@@ -20,6 +25,7 @@ local BadgeShape = FoundationModule.Enums.BadgeShape
 local BadgeSize = FoundationModule.Enums.BadgeSize
 local BadgeVariant = FoundationModule.Enums.BadgeVariant
 local InputSize = FoundationModule.Enums.InputSize
+local LineClamp = FoundationModule.Enums.LineClamp
 local ListItemInputType = FoundationModule.Enums.ListItemInputType
 local StatusIndicatorShape = FoundationModule.Enums.StatusIndicatorShape
 local StatusIndicatorVariant = FoundationModule.Enums.StatusIndicatorVariant
@@ -48,7 +54,7 @@ local function useRowActionsMenu()
 end
 
 local MemoResult = ReactModule.memo(function(Frame)
-	-- upvalues: ReactModule (copy), FFlagBuildExperienceUnreadServiceModule (copy), FFlagBuildExperienceMyCreationsLongPressMenuModule (copy), View (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), StatusIndicatorShape (copy), Badge (copy), BadgeShape (copy), BadgeSize (copy), BadgeVariant (copy), List (copy), DescriptionWithGroupIconModule (copy), ListItemInputType (copy)
+	-- upvalues: ReactModule (copy), FFlagBuildExperienceUnreadServiceModule (copy), FFlagBuildExperienceMyCreationsLongPressMenuModule (copy), View (copy), FFlagBuildExperienceUnreadDotPolishModule (copy), AttentionDotSlotModule (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), StatusIndicatorShape (copy), Badge (copy), BadgeShape (copy), BadgeSize (copy), BadgeVariant (copy), List (copy), DescriptionWithGroupIconModule (copy), FFlagBuildExperienceStepListModule1 (copy), LineClamp (copy), ListItemInputType (copy)
 	local OnLongPressFunction = Frame.onLongPress
 	local UseResult = if FFlagBuildExperienceMyCreationsLongPressMenuModule then ReactModule.useCallback(function(Frame1: Frame, Input)
 		-- upvalues: OnLongPressFunction (copy), Frame (copy)
@@ -84,6 +90,7 @@ local MemoResult = ReactModule.memo(function(Frame)
 		end, { Frame.gameIcon }),
 		title = Frame.experienceName,
 		description = DescriptionWithGroupIconModule(Frame.description, Frame.isGroupGame, Frame.creatorName),
+		lineClamp = if FFlagBuildExperienceStepListModule1 then { description = LineClamp.OneLine } else nil,
 		testId = `{Frame.testIdPrefix}.ExperienceRow.{Frame.universeId}`,
 		onActivated = ReactModule.useCallback(function()
 			-- upvalues: Frame (copy), FFlagBuildExperienceUnreadServiceModule (upval)
@@ -107,14 +114,17 @@ local MemoResult = ReactModule.memo(function(Frame)
 		onSecondaryActivated = if HasOnLongPressFunction then UseResult else nil,
 		input = if HasOnLongPressFunction then ListItemInputType.None else nil,
 		trailing = ReactModule.useMemo(function()
-			-- upvalues: Frame (copy), IsHasUnseenAttention (copy), ReactModule (upval), View (upval), FFlagBuildExperienceUnreadServiceModule (upval), StatusIndicator (upval), StatusIndicatorVariant (upval), StatusIndicatorShape (upval), Badge (upval), BadgeShape (upval), BadgeSize (upval), BadgeVariant (upval)
+			-- upvalues: Frame (copy), IsHasUnseenAttention (copy), ReactModule (upval), View (upval), FFlagBuildExperienceUnreadServiceModule (upval), FFlagBuildExperienceUnreadDotPolishModule (upval), AttentionDotSlotModule (upval), StatusIndicator (upval), StatusIndicatorVariant (upval), StatusIndicatorShape (upval), Badge (upval), BadgeShape (upval), BadgeSize (upval), BadgeVariant (upval)
 			return if Frame.visibilityLabel == nil and not IsHasUnseenAttention then nil else ReactModule.createElement(View, {
 				tag = if FFlagBuildExperienceUnreadServiceModule then {
 					["row align-y-center auto-xy"] = true,
 					["gap-large"] = IsHasUnseenAttention
 				} else "row align-y-center auto-xy"
 			}, {
-				AttentionDot = if IsHasUnseenAttention then ReactModule.createElement(StatusIndicator, {
+				AttentionDot = if IsHasUnseenAttention then if FFlagBuildExperienceUnreadDotPolishModule then ReactModule.createElement(AttentionDotSlotModule, {
+					LayoutOrder = 2,
+					testId = `{Frame.testIdPrefix}.AttentionDot.{Frame.universeId}`
+				}) else ReactModule.createElement(StatusIndicator, {
 					LayoutOrder = 2,
 					variant = StatusIndicatorVariant.Emphasis,
 					shape = StatusIndicatorShape.Circle,

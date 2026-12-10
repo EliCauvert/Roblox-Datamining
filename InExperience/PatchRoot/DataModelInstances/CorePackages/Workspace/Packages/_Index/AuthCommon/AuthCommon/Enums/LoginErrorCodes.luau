@@ -24,5 +24,6 @@
 	NoLinkedAccount = 31,
 	AccountLinkingFailed = 32,
 	IllegalChildAccountLinking = 34,
-	PioneerAccountIneligible = 43
+	PioneerAccountIneligible = 43,
+	NetworkChanged = 49
 }

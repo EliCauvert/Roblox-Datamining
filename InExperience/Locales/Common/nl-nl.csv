@@ -60,6 +60,7 @@ Amp.Upsell.Title.RequestSent,Verzoek verzonden
 Authentication.AccountSwitch.Action.SwitchAccount,Van account wisselen
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,Snel aanmelden
+Authentication.CrossDevice.Label.InvalidLocationError,We konden je locatie niet koppelen aan het apparaat waarop je probeert in te loggen. Probeer het opnieuw op hetzelfde netwerk.
 Authentication.Login.Action.DownloadNow,Nu downloaden
 Authentication.Login.Action.Leave,Afsluiten
 Authentication.Login.Action.QuickSignIn,
@@ -2876,7 +2877,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,Avatar verwijderen
 Feature.Catalog.Action.DescribeAvatar,Beschrijf je avatar (optioneel)
 Feature.Catalog.Action.Favorite,Favoriet
-Feature.Catalog.Action.Favorites.BrowseMarketplace,Marktplaats browsen
+Feature.Catalog.Action.Favorites.BrowseMarketplace,Op Marktplaats shoppen
 Feature.Catalog.Action.GoBack,Ga terug
 Feature.Catalog.Action.ItemOptions,Itemopties
 Feature.Catalog.Action.LoadMore,Meer laden
@@ -4512,7 +4513,8 @@ Feature.Profile.Label.DisplayNameFailed,De schermnaam kan niet worden opgeslagen
 Feature.Profile.Label.DisplayNameModalCaption,Je schermnaam kan slechts één keer per zeven dagen worden gewijzigd.
 Feature.Profile.Label.DisplayNameTooShort,Schermnaam moet ten minste 3 tekens bevatten.
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,Roblox-beheerder
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,Beheerder
 Feature.Profile.Label.InsigniaVerified,Geverifieerd
 Feature.Profile.Label.IsMakingGameIn,is een game aan het maken in
 Feature.Profile.Label.IsMakingGameInBuild,is een game aan het maken in Bouwen

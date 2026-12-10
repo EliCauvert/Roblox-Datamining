@@ -13,7 +13,6 @@ local FullscreenPageWithSafeArea = require(Parent.AppBlox).FullscreenPageWithSaf
 local Loading = FoundationModule.Loading
 local OverlayProvider = FoundationModule.OverlayProvider
 local View = FoundationModule.View
-local BuildGameCardsModule = require(Parent.DataHydration.BuildGameCards)
 local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local UseNavigationFocusFunction = require(Parent.Navigation).useNavigationFocus
 local IconName = FoundationModule.Enums.IconName
@@ -261,7 +260,7 @@ local function BuildMonetizationScreen(p2)
 end
 
 local function BuildHomeScreen(p2)
-	-- upvalues: UseBuildPageLayoutModule (copy), UseNavigationFocusFunction (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), useOpenBuildChat (copy), FFlagBuildExperienceEventContextTelemetryModule (copy), FFlagBuildExperienceMyCreationsLongPressMenuModule (copy), useHomeConfigurationPages (copy), UseThemeBackgroundFunction (copy), FFlagBuildExperienceFTUXLandingCardModule (copy), ReactModule (copy), GetBuildUserHistoryStoreModule (copy), FFlagBuildChatCardCarouselModule (copy), BuildGameCardsModule (copy), FFlagBuildAdUpsellModule (copy), GetAdsCampaignDeepLinkStoreModule (copy), SendBuildExperienceEventModule (copy), ResumeBuildChatModule (copy), GetSearchQueryStoreModule (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), FFlagBuildExperienceStepListModule1 (copy), FFlagBuildExperiencePreviewsTabModule (copy), GetBuildHomeTabStoreModule (copy), FFlagBuildExperienceHomeTelemetryModule (copy), config (copy), FFlagBuildInspirationTabModule (copy), BUILDHOMETAB (copy), MyCreationsTabModule (copy), FullscreenPageWithSafeArea (copy), View (copy), BuildPageHeaderModule (copy), BuildHomeTabsContainerModule (copy), FFlagBuildPublishNavigationSheetModule (copy), PublishSheetControllerModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy)
+	-- upvalues: UseBuildPageLayoutModule (copy), UseNavigationFocusFunction (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), useOpenBuildChat (copy), FFlagBuildExperienceEventContextTelemetryModule (copy), FFlagBuildExperienceMyCreationsLongPressMenuModule (copy), useHomeConfigurationPages (copy), UseThemeBackgroundFunction (copy), FFlagBuildExperienceFTUXLandingCardModule (copy), ReactModule (copy), GetBuildUserHistoryStoreModule (copy), FFlagBuildAdUpsellModule (copy), GetAdsCampaignDeepLinkStoreModule (copy), SendBuildExperienceEventModule (copy), ResumeBuildChatModule (copy), GetSearchQueryStoreModule (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), FFlagBuildExperienceStepListModule1 (copy), FFlagBuildExperiencePreviewsTabModule (copy), GetBuildHomeTabStoreModule (copy), FFlagBuildExperienceHomeTelemetryModule (copy), config (copy), FFlagBuildInspirationTabModule (copy), BUILDHOMETAB (copy), MyCreationsTabModule (copy), FullscreenPageWithSafeArea (copy), View (copy), BuildPageHeaderModule (copy), BuildHomeTabsContainerModule (copy), FFlagBuildPublishNavigationSheetModule (copy), PublishSheetControllerModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy)
 	local ScreenProps = p2.screenProps or {}
 	local Navigation = p2.navigation
 	local UseBuildPageLayoutModuleResult = UseBuildPageLayoutModule()
@@ -279,12 +278,6 @@ local function BuildHomeScreen(p2)
 		ReactModule.useEffect(function()
 			-- upvalues: GetBuildUserHistoryStoreModule (upval)
 			GetBuildUserHistoryStoreModule().refresh()
-		end, {})
-	end
-	if FFlagBuildChatCardCarouselModule then
-		ReactModule.useEffect(function()
-			-- upvalues: BuildGameCardsModule (upval)
-			BuildGameCardsModule.getBuildGameCardsStore(false).ensureLoaded()
 		end, {})
 	end
 	ReactModule.useEffect(function()
@@ -396,7 +389,7 @@ local function BuildHomeScreen(p2)
 				}) else Element
 			})
 		}),
-		PublishSheet = if FFlagBuildPublishNavigationSheetModule and (UseHomeConfigurationPagesResult ~= nil and PublishSheetTarget ~= nil and PublishSheetTarget.universeId ~= nil) then ReactModule.createElement(PublishSheetControllerModule, {
+		PublishSheet = if FFlagBuildPublishNavigationSheetModule and UseHomeConfigurationPagesResult ~= nil and PublishSheetTarget ~= nil and PublishSheetTarget.universeId ~= nil then ReactModule.createElement(PublishSheetControllerModule, {
 			isOpen = UseHomeConfigurationPagesResult.isPublishSheetOpen,
 			target = PublishSheetTarget,
 			onClose = UseHomeConfigurationPagesResult.onClosePublishSheet,

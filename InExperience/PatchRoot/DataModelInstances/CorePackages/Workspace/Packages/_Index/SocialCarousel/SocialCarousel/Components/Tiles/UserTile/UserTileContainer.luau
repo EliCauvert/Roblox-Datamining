@@ -10,6 +10,7 @@ local ResponsiveModule = require(Parent.Responsive)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local DataStatus = require(Parent.DataHydration).DataStatus
 local UserProfilesModule = require(Parent.UserProfiles)
+local SocialCommonModule = require(Parent.SocialCommon)
 local UseJoinUserInExperienceFunction = require(Parent.SocialExperienceJoin).useJoinUserInExperience
 local Enums = require(Parent.FriendsNetworking).Enums
 local UseGetPresenceByUserIdFunction = require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId
@@ -21,7 +22,7 @@ local FFlagSocialCarouselBuildPresence = require(Parent.SharedFlags).FFlagSocial
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local GetResult = UserProfilesModule.Stores.UserProfileStore.get()
-local PresenceTypes = require(Parent.SocialCommon).Enums.PresenceTypes
+local PresenceTypes = SocialCommonModule.Enums.PresenceTypes
 local Enums1 = require(Parent.SocialLuaAnalytics).Analytics.Enums
 local UseSocialCarouselAnalyticsModule = require(SocialCarousel.Analytics.useSocialCarouselAnalytics)
 local UsePreferredInputFunction = ResponsiveModule.usePreferredInput
@@ -40,6 +41,9 @@ local ConstantsModule = require(SocialCarousel.Common.Constants)
 local TILECLICKTARGETS = ConstantsModule.ANALYTICS.TILE_CLICK_TARGETS
 local UseSocialCarouselContextModule = require(SocialCarousel.Contexts.useSocialCarouselContext)
 local UseBuildCardModule = require(script.Parent.useBuildCard)
+local UseJoinCardSurfaceFunction = GameJoinCardModule.useJoinCardSurface
+local UsePlayerNameWithPlatformFunction = GameJoinCardModule.usePlayerNameWithPlatform
+local JoinCardSurface = GameJoinCardModule.JoinCardSurface
 local DesktopGameJoinCardContainer = GameJoinCardModule.DesktopGameJoinCardContainer
 local UseAgeCheckCompletionLoggerFunction = GameJoinCardModule.Analytics.useAgeCheckUpsellAnalytics.useAgeCheckCompletionLogger
 local UseGameJoinCardNavigationFunction = GameJoinCardModule.useGameJoinCardNavigation
@@ -47,7 +51,8 @@ local GameJoinCardTTI = GameJoinCardModule.Telemetry.GameJoinCardTTI
 local SocialCarouselVendorImagePath = game:DefineFastString("SocialCarouselVendorImagePath", "rbxasset://textures/ui/Shell/Icons/PlatformLogo.png")
 local FFlagEnableSplitPane = require(Parent.SharedFlags).FFlagEnableSplitPane
 local FFlagSocialCarouselEnableUserSeenEventsModule = require(SocialCarousel.Flags.FFlagSocialCarouselEnableUserSeenEvents)
-local FFlagSocialCarouselUseConsolePolicyForCtaModule = require(SocialCarousel.Flags.FFlagSocialCarouselUseConsolePolicyForCta)
+local FFlagSocialCarouselUseConsolePolicyForCta = require(Parent.SharedFlags).FFlagSocialCarouselUseConsolePolicyForCta
+local FFlagSocialPlayIarcRatingLogoDEV = require(Parent.SharedFlags).FFlagSocialPlayIarcRatingLogo_DEV
 local FFlagSocialCarouselShowPlusBadgeModule = require(SocialCarousel.Flags.FFlagSocialCarouselShowPlusBadge)
 local FFlagSocialCarouselInGamePlayIcon = require(Parent.SharedFlags).FFlagSocialCarouselInGamePlayIcon
 local DiscoveryAnalyticsModule = if FFlagSocialCarouselInGamePlayIcon then require(Parent.DiscoveryAnalytics) else nil
@@ -61,7 +66,7 @@ local FFlagCoplayHistoryGameJoinCard = require(Parent.SharedFlags).FFlagCoplayHi
 local UseFriendCoplayHistoryModule = if FFlagCoplayHistoryGameJoinCard then require(SocialCarousel.Hooks.useFriendCoplayHistory) else nil
 local SocialViewFriendSortInGameFriendsLayer = game:DefineFastString("SocialViewFriendSortInGameFriendsLayer", "Social.ViewFriendSortInGameFriends")
 
-local function v52(Item)
+local function v55(Item)
 	-- upvalues: FFlagShowRequestsInCarouselForAllUsers (copy), Tile (copy)
 	return if FFlagShowRequestsInCarouselForAllUsers and Item.tileType == Tile.FriendRequest then Enum.FriendStatus.FriendRequestReceived elseif Item.tileType == Tile.Recommendation then if Item.isFriendWithUser then Enum.FriendStatus.Friend elseif Item.hasIncomingFriendRequest then Enum.FriendStatus.FriendRequestReceived elseif Item.hasPendingFriendRequest then Enum.FriendStatus.FriendRequestSent else Enum.FriendStatus.NotFriend else Enum.FriendStatus.Friend
 end
@@ -83,19 +88,37 @@ local _ = function(Tbl, p1, Presence)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), UseDispatchFunction (copy), UseNavigationFunction (copy), FFlagMobileGameJoinCardGamepadSupport (copy), FFlagDesktopGameJoinCardGamepadSupport (copy), UseDeviceTypeFunction (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), FFlagSocialCarouselUseConsolePolicyForCtaModule (copy), UseAppPolicyFunction (copy), RobloxAppEnumsModule (copy), FFlagConsoleOpenMobileGameJoinCard (copy), UseSocialCarouselContextModule (copy), UseSocialCarouselAnalyticsModule (copy), UseLocalizationFunction (copy), FFlagShowRequestsInCarouselForAllUsers (copy), FFlagCoplayHistoryGameJoinCard (copy), Tile (copy), UseGetPresenceByUserIdFunction (copy), DataStatus (copy), PresenceTypes (copy), FFlagSocialCarouselUseProfileStore (copy), GetResult (copy), FFlagUserProfilePlatformProfile (copy), SignalsModule (copy), SignalsReactModule (copy), UserProfilesModule (copy), FFlagSocialCarouselShowPlusBadgeModule (copy), FFlagSocialCarouselBuildPresence (copy), UseBuildCardModule (copy), FFlagSocialCarouselInGameTitleMarquee (copy), FFlagEnableSplitPane (copy), AppPage (copy), Enums1 (copy), FFlagSocialCarouselInGamePlayIcon (copy), FFlagConsoleOpenGameJoinCard (copy), UseFriendCoplayHistoryModule (copy), UseJoinUserInExperienceFunction (copy), UseAgeCheckCompletionLoggerFunction (copy), TILECLICKTARGETS (copy), DiscoveryAnalyticsModule (copy), HttpService (copy), PlayerContextualMenuModule (copy), v52 (copy), Enums (copy), IXPService (copy), SocialViewFriendSortInGameFriendsLayer (copy), GameJoinCardTTI (copy), FFlagMobileGameJoinCardVideo (copy), FocusNavigationEventNameEnum (copy), ConstantsModule (copy), FFlagSocialCarouselEnableUserSeenEventsModule (copy), UseGameJoinCardNavigationFunction (copy), UserTileModule (copy), CryoModule (copy), FoundationModule (copy), SocialCarouselVendorImagePath (copy), View (copy), DesktopGameJoinCardContainer (copy), UserTileEventHandlers (copy)
+	-- upvalues: ReactModule (copy), UseDispatchFunction (copy), UseNavigationFunction (copy), FFlagSocialPlayIarcRatingLogoDEV (copy), UseJoinCardSurfaceFunction (copy), JoinCardSurface (copy), FFlagMobileGameJoinCardGamepadSupport (copy), FFlagDesktopGameJoinCardGamepadSupport (copy), UseDeviceTypeFunction (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), FFlagSocialCarouselUseConsolePolicyForCta (copy), UseAppPolicyFunction (copy), RobloxAppEnumsModule (copy), FFlagConsoleOpenMobileGameJoinCard (copy), FFlagConsoleOpenGameJoinCard (copy), UseSocialCarouselContextModule (copy), UseSocialCarouselAnalyticsModule (copy), UseLocalizationFunction (copy), FFlagShowRequestsInCarouselForAllUsers (copy), FFlagCoplayHistoryGameJoinCard (copy), Tile (copy), UseGetPresenceByUserIdFunction (copy), DataStatus (copy), PresenceTypes (copy), SocialCommonModule (copy), UsePlayerNameWithPlatformFunction (copy), FFlagSocialCarouselUseProfileStore (copy), GetResult (copy), FFlagUserProfilePlatformProfile (copy), SignalsModule (copy), SignalsReactModule (copy), UserProfilesModule (copy), FFlagSocialCarouselShowPlusBadgeModule (copy), FFlagSocialCarouselBuildPresence (copy), UseBuildCardModule (copy), FFlagSocialCarouselInGameTitleMarquee (copy), FFlagEnableSplitPane (copy), AppPage (copy), Enums1 (copy), FFlagSocialCarouselInGamePlayIcon (copy), UseFriendCoplayHistoryModule (copy), UseJoinUserInExperienceFunction (copy), UseAgeCheckCompletionLoggerFunction (copy), TILECLICKTARGETS (copy), DiscoveryAnalyticsModule (copy), HttpService (copy), PlayerContextualMenuModule (copy), v55 (copy), Enums (copy), IXPService (copy), SocialViewFriendSortInGameFriendsLayer (copy), GameJoinCardTTI (copy), FFlagMobileGameJoinCardVideo (copy), FocusNavigationEventNameEnum (copy), ConstantsModule (copy), FFlagSocialCarouselEnableUserSeenEventsModule (copy), UseGameJoinCardNavigationFunction (copy), UserTileModule (copy), CryoModule (copy), FoundationModule (copy), SocialCarouselVendorImagePath (copy), View (copy), DesktopGameJoinCardContainer (copy), UserTileEventHandlers (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseNavigationResult = UseNavigationFunction()
-	local UseDeviceTypeResult = if FFlagMobileGameJoinCardGamepadSupport or FFlagDesktopGameJoinCardGamepadSupport then UseDeviceTypeFunction() else nil
-	local UsePreferredInputResult = UsePreferredInputFunction()
-	local IsUsePreferredInputResultMatch = UsePreferredInputResult == ResponsiveModule.Input.Directional
-	local UseAppPolicyResult = if FFlagSocialCarouselUseConsolePolicyForCtaModule or FFlagMobileGameJoinCardGamepadSupport then (not FFlagDesktopGameJoinCardGamepadSupport or UseDeviceTypeResult ~= RobloxAppEnumsModule.DeviceType.Desktop) and UseAppPolicyFunction(function(p2)
-		return p2.getUseConsoleGameJoinCard()
-	end) else (not FFlagDesktopGameJoinCardGamepadSupport or UseDeviceTypeResult ~= RobloxAppEnumsModule.DeviceType.Desktop) and IsUsePreferredInputResultMatch
-	local IsUsePreferredInputResultMatch1 = UsePreferredInputResult == ResponsiveModule.Input.Directional
-	local IsUseDeviceTypeResultMatch: boolean = UseDeviceTypeResult == RobloxAppEnumsModule.DeviceType.Phone or UseDeviceTypeResult == RobloxAppEnumsModule.DeviceType.Tablet
-	local IsUseDeviceTypeResultMatch1 = FFlagMobileGameJoinCardGamepadSupport and IsUseDeviceTypeResultMatch or UsePreferredInputResult == ResponsiveModule.Input.Touch or FFlagConsoleOpenMobileGameJoinCard and UseAppPolicyResult
+	local IsSurfaceMatch = nil
+	local IsSurfaceMatch1 = nil
+	local PreferredInput = nil
+	local IsPhoneOrTablet = nil
+	local IsDirectionalInput = nil
+	local IsConsoleCard = nil
+	
+	if FFlagSocialPlayIarcRatingLogoDEV then
+		local UseJoinCardSurfaceResult = UseJoinCardSurfaceFunction()
+		PreferredInput = UseJoinCardSurfaceResult.preferredInput
+		IsDirectionalInput = UseJoinCardSurfaceResult.isDirectionalInput
+		IsPhoneOrTablet = UseJoinCardSurfaceResult.isPhoneOrTablet
+		IsSurfaceMatch = UseJoinCardSurfaceResult.surface == JoinCardSurface.ConsoleMenu
+		IsSurfaceMatch1 = UseJoinCardSurfaceResult.surface == JoinCardSurface.MobileSheet
+		IsConsoleCard = UseJoinCardSurfaceResult.isConsoleCard
+	else
+		local UseDeviceTypeResult = if FFlagMobileGameJoinCardGamepadSupport or FFlagDesktopGameJoinCardGamepadSupport then UseDeviceTypeFunction() else nil
+		PreferredInput = UsePreferredInputFunction()
+		local IsPreferredInputMatch = PreferredInput == ResponsiveModule.Input.Directional
+		IsSurfaceMatch = if FFlagSocialCarouselUseConsolePolicyForCta or FFlagMobileGameJoinCardGamepadSupport then (not FFlagDesktopGameJoinCardGamepadSupport or UseDeviceTypeResult ~= RobloxAppEnumsModule.DeviceType.Desktop) and UseAppPolicyFunction(function(p2)
+			return p2.getUseConsoleGameJoinCard()
+		end) else (not FFlagDesktopGameJoinCardGamepadSupport or UseDeviceTypeResult ~= RobloxAppEnumsModule.DeviceType.Desktop) and IsPreferredInputMatch
+		IsDirectionalInput = PreferredInput == ResponsiveModule.Input.Directional
+		IsPhoneOrTablet = UseDeviceTypeResult == RobloxAppEnumsModule.DeviceType.Phone or UseDeviceTypeResult == RobloxAppEnumsModule.DeviceType.Tablet
+		IsSurfaceMatch1 = FFlagMobileGameJoinCardGamepadSupport and IsPhoneOrTablet or PreferredInput == ResponsiveModule.Input.Touch or FFlagConsoleOpenMobileGameJoinCard and IsSurfaceMatch
+		IsConsoleCard = if FFlagDesktopGameJoinCardGamepadSupport then if FFlagConsoleOpenGameJoinCard then IsSurfaceMatch else IsPreferredInputMatch and UseDeviceTypeResult ~= RobloxAppEnumsModule.DeviceType.Desktop elseif FFlagConsoleOpenGameJoinCard then IsSurfaceMatch else IsPreferredInputMatch
+	end
 	local UseSocialCarouselContextModuleResult = UseSocialCarouselContextModule()
 	local UseSocialCarouselAnalyticsModuleResult = UseSocialCarouselAnalyticsModule()
 	local UserPressedFunction = UseSocialCarouselAnalyticsModuleResult.userPressed
@@ -147,7 +170,7 @@ return function(p1)
 	if FFlagShowRequestsInCarouselForAllUsers and IsTileTypeMatch or not p1.item.presence then
 		SubjectPresence = nil
 	else
-		SubjectPresence = {
+		SubjectPresence = if FFlagSocialPlayIarcRatingLogoDEV then SocialCommonModule.Utils.toSubjectPresence(p1.item.presence) else {
 			locationString = p1.item.presence.lastLocation,
 			locationPlaceId = p1.item.presence.placeId,
 			locationRootPlaceId = p1.item.presence.rootPlaceId,
@@ -155,15 +178,20 @@ return function(p1)
 			status = p1.item.presence.userPresenceType
 		}
 	end
-	local UseSignalStateResult1 = nil
-	local UseSignalStateResult = nil
-	local UseSignalStateResult2 = nil
-	if FFlagSocialCarouselUseProfileStore then
+	local PlatformName = nil
+	local CombinedName = nil
+	local PlatformProfileId = nil
+	if FFlagSocialPlayIarcRatingLogoDEV then
+		local UsePlayerNameWithPlatformResult = UsePlayerNameWithPlatformFunction(p1.item.id)
+		CombinedName = UsePlayerNameWithPlatformResult.combinedName
+		PlatformName = UsePlayerNameWithPlatformResult.platformName
+		PlatformProfileId = UsePlayerNameWithPlatformResult.platformProfileId
+	elseif FFlagSocialCarouselUseProfileStore then
 		local UseMemoResult2 = ReactModule.useMemo(function()
 			-- upvalues: GetResult (upval), p1 (copy), FFlagUserProfilePlatformProfile (upval)
 			return GetResult.fetchNamesByUserIds({ p1.item.id }, nil, FFlagUserProfilePlatformProfile)
 		end, { p1.item.id })
-		UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+		CombinedName = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 			-- upvalues: SignalsModule (upval), UseMemoResult2 (copy)
 			return SignalsModule.createComputed(function(p2)
 				-- upvalues: UseMemoResult2 (upval)
@@ -173,7 +201,7 @@ return function(p1)
 				return if Entry and Entry.names then Entry.names.getCombinedName(p2) else nil
 			end)
 		end, { UseMemoResult2 })))
-		UseSignalStateResult1 = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+		PlatformName = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 			-- upvalues: SignalsModule (upval), UseMemoResult2 (copy)
 			return SignalsModule.createComputed(function(p2)
 				-- upvalues: UseMemoResult2 (upval)
@@ -183,7 +211,7 @@ return function(p1)
 				return if Entry and Entry.names then Entry.names.getPlatformName(p2) else nil
 			end)
 		end, { UseMemoResult2 })))
-		UseSignalStateResult2 = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+		PlatformProfileId = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 			-- upvalues: SignalsModule (upval), UseMemoResult2 (copy)
 			return SignalsModule.createComputed(function(p2)
 				-- upvalues: UseMemoResult2 (upval)
@@ -198,15 +226,15 @@ return function(p1)
 			userIds = { p1.item.id },
 			query = UserProfilesModule.Queries.userProfilesDisplayUserPlatformNamesByUserIds
 		})
-		UseSignalStateResult = ReactModule.useMemo(function()
+		CombinedName = ReactModule.useMemo(function()
 			-- upvalues: UseUserProfilesFetchResult (copy), UserProfilesModule (upval), p1 (copy)
 			return if UseUserProfilesFetchResult.data then UserProfilesModule.Selectors.getCombinedNameFromId(UseUserProfilesFetchResult.data, p1.item.id) else nil
 		end, { UseUserProfilesFetchResult.data })
-		UseSignalStateResult1 = ReactModule.useMemo(function()
+		PlatformName = ReactModule.useMemo(function()
 			-- upvalues: UseUserProfilesFetchResult (copy), UserProfilesModule (upval), p1 (copy)
 			return if UseUserProfilesFetchResult.data then UserProfilesModule.Selectors.getPlatformNameFromId(UseUserProfilesFetchResult.data, p1.item.id) else nil
 		end, { UseUserProfilesFetchResult.data })
-		UseSignalStateResult2 = ReactModule.useMemo(function()
+		PlatformProfileId = ReactModule.useMemo(function()
 			-- upvalues: UseUserProfilesFetchResult (copy), UserProfilesModule (upval), p1 (copy)
 			return if UseUserProfilesFetchResult.data then UserProfilesModule.Selectors.getPlatformProfileIdFromId(UseUserProfilesFetchResult.data, p1.item.id) else nil
 		end, { UseUserProfilesFetchResult.data, p1.item.id })
@@ -236,14 +264,14 @@ return function(p1)
 	end
 	local UseBuildCardModuleResult = if FFlagSocialCarouselBuildPresence then UseBuildCardModule({
 		userId = p1.item.id,
-		playerName = UseSignalStateResult or "",
+		playerName = CombinedName or "",
 		presence = p1.item.presence,
-		preferredInput = UsePreferredInputResult,
-		isPhoneOrTablet = IsUseDeviceTypeResultMatch,
+		preferredInput = PreferredInput,
+		isPhoneOrTablet = IsPhoneOrTablet,
 		anchorRef = UseRefResult
 	}) else nil
-	local IsUseDeviceTypeResultMatch2 = if FFlagMobileGameJoinCardGamepadSupport then IsUseDeviceTypeResultMatch1 else nil
-	local UseAppPolicyResult1 = if FFlagMobileGameJoinCardGamepadSupport or FFlagDesktopGameJoinCardGamepadSupport then UseAppPolicyResult else nil
+	local IsSurfaceMatch2 = if FFlagMobileGameJoinCardGamepadSupport then IsSurfaceMatch1 else nil
+	local IsSurfaceMatch3 = if FFlagMobileGameJoinCardGamepadSupport or FFlagDesktopGameJoinCardGamepadSupport then IsSurfaceMatch else nil
 	local JoinSheetUserIdRef = if FFlagSocialCarouselInGameTitleMarquee then UseSocialCarouselContextModuleResult.joinSheetUserIdRef else nil
 	local UseResult = if FFlagShowRequestsInCarouselForAllUsers then ReactModule.useCallback(function()
 		-- upvalues: FFlagEnableSplitPane (upval), UseNavigationResult (copy), AppPage (upval), p1 (copy), Enums1 (upval)
@@ -257,7 +285,7 @@ return function(p1)
 	local Enabled: boolean? = nil
 	
 	if FFlagCoplayHistoryGameJoinCard then
-		local Inverted: boolean = (not UseAppPolicyResult or (FFlagConsoleOpenGameJoinCard or FFlagConsoleOpenMobileGameJoinCard and IsUseDeviceTypeResultMatch1)) and (p1.item.onActivated == nil and p1.item.tileType == Tile.Friend and (p1.item.presence ~= nil and (p1.item.presence.userPresenceType == PresenceTypes.Online and not (FFlagSocialCarouselBuildPresence and UseBuildCardModuleResult.isInBuild))))
+		local Inverted: boolean = (not IsSurfaceMatch or (FFlagConsoleOpenGameJoinCard or FFlagConsoleOpenMobileGameJoinCard and IsSurfaceMatch1)) and (p1.item.onActivated == nil and p1.item.tileType == Tile.Friend and (p1.item.presence ~= nil and (p1.item.presence.userPresenceType == PresenceTypes.Online and not (FFlagSocialCarouselBuildPresence and UseBuildCardModuleResult.isInBuild))))
 		local UseFriendCoplayHistoryModuleResult = UseFriendCoplayHistoryModule(p1.item.id, Inverted)
 		MostFrequentUniverseId = if Inverted then UseFriendCoplayHistoryModuleResult.mostFrequentUniverseId else nil
 		Enabled = MostFrequentUniverseId ~= nil
@@ -269,7 +297,7 @@ return function(p1)
 		onAgeCheckCompletion = UseAgeCheckCompletionLoggerFunction(if p1.item.presence then tostring(p1.item.presence.universeId) else "")
 	}) else nil
 	local UseResult1 = ReactModule.useCallback(function(_, TileClickTarget)
-		-- upvalues: FFlagSocialCarouselInGamePlayIcon (upval), IsUserPresenceTypeMatch (copy), UseJoinUserInExperienceResult (copy), TILECLICKTARGETS (upval), p1 (copy), DiscoveryAnalyticsModule (upval), UseSocialCarouselContextModuleResult (copy), HttpService (upval), UserPressedFunction (copy), UseMemoResult1 (copy), PresenceTypes (upval), UseAppPolicyResult (ref), FFlagShowRequestsInCarouselForAllUsers (upval), IsTileTypeMatch (ref), UseResult (ref), FFlagConsoleOpenMobileGameJoinCard (upval), IsUseDeviceTypeResultMatch1 (copy), FFlagConsoleOpenGameJoinCard (upval), UseDispatchResult (copy), PlayerContextualMenuModule (upval), SubjectPresence (copy), v52 (upval), Enums (upval), IXPService (upval), SocialViewFriendSortInGameFriendsLayer (upval), GameJoinCardTTI (upval), JoinSheetUserIdRef (copy), UseNavigationResult (copy), AppPage (upval), FFlagMobileGameJoinCardVideo (upval), UseStateResult2 (ref), UseStateResult (ref), FFlagSocialCarouselBuildPresence (upval), UseBuildCardModuleResult (copy), FFlagCoplayHistoryGameJoinCard (upval), Enabled (ref), MostFrequentUniverseId (ref), FFlagEnableSplitPane (upval), Enums1 (upval)
+		-- upvalues: FFlagSocialCarouselInGamePlayIcon (upval), IsUserPresenceTypeMatch (copy), UseJoinUserInExperienceResult (copy), TILECLICKTARGETS (upval), p1 (copy), DiscoveryAnalyticsModule (upval), UseSocialCarouselContextModuleResult (copy), HttpService (upval), UserPressedFunction (copy), UseMemoResult1 (copy), PresenceTypes (upval), IsSurfaceMatch (ref), FFlagShowRequestsInCarouselForAllUsers (upval), IsTileTypeMatch (ref), UseResult (ref), FFlagConsoleOpenMobileGameJoinCard (upval), IsSurfaceMatch1 (ref), FFlagConsoleOpenGameJoinCard (upval), UseDispatchResult (copy), PlayerContextualMenuModule (upval), SubjectPresence (copy), v55 (upval), Enums (upval), IXPService (upval), SocialViewFriendSortInGameFriendsLayer (upval), GameJoinCardTTI (upval), JoinSheetUserIdRef (copy), UseNavigationResult (copy), AppPage (upval), FFlagMobileGameJoinCardVideo (upval), UseStateResult2 (ref), UseStateResult (ref), FFlagSocialCarouselBuildPresence (upval), UseBuildCardModuleResult (copy), FFlagCoplayHistoryGameJoinCard (upval), Enabled (ref), MostFrequentUniverseId (ref), FFlagEnableSplitPane (upval), Enums1 (upval)
 		if FFlagSocialCarouselInGamePlayIcon and IsUserPresenceTypeMatch and not UseJoinUserInExperienceResult.isLoading and TileClickTarget == TILECLICKTARGETS.PLAY_ICON then
 			local Presence = p1.item.presence
 			local Text: string = if Presence and Presence.placeId ~= nil then tostring(Presence.placeId) else ""
@@ -295,21 +323,21 @@ return function(p1)
 				p1.item.onActivated(p1.item)
 			else
 				local IsUserPresenceTypeMatch1: boolean = p1.item.presence ~= nil and p1.item.presence.userPresenceType == PresenceTypes.InGame
-				local IsUserPresenceTypeMatch1_1: boolean = UseAppPolicyResult and IsUserPresenceTypeMatch1
+				local IsUserPresenceTypeMatch1_1: boolean = IsSurfaceMatch and IsUserPresenceTypeMatch1
 				
 				if FFlagShowRequestsInCarouselForAllUsers and IsTileTypeMatch and UseResult then
 					UseResult()
-				elseif IsUserPresenceTypeMatch1_1 and (not FFlagConsoleOpenMobileGameJoinCard or not IsUseDeviceTypeResultMatch1 or not IsUserPresenceTypeMatch1) and not FFlagConsoleOpenGameJoinCard then
+				elseif IsUserPresenceTypeMatch1_1 and (not FFlagConsoleOpenMobileGameJoinCard or not IsSurfaceMatch1 or not IsUserPresenceTypeMatch1) and not FFlagConsoleOpenGameJoinCard then
 					UseDispatchResult(PlayerContextualMenuModule.openPlayerContextualMenu({
 						subjectUserId = p1.item.id,
 						subjectPresence = SubjectPresence,
-						robloxFriendshipStatus = v52(p1.item),
+						robloxFriendshipStatus = v55(p1.item),
 						friendshipOriginSourceType = Enums.FriendshipOriginSourceType.FriendRecommendations.rawValue()
 					}))
 				elseif p1.item.presence and p1.item.presence.userPresenceType == PresenceTypes.InGame then
 					IXPService:LogFlagLinkedUserLayerExposure(SocialViewFriendSortInGameFriendsLayer)
 					
-					if IsUseDeviceTypeResultMatch1 then
+					if IsSurfaceMatch1 then
 						GameJoinCardTTI.trackMobileCardClickStart()
 						
 						if JoinSheetUserIdRef ~= nil then
@@ -327,7 +355,7 @@ return function(p1)
 				elseif FFlagSocialCarouselBuildPresence and (UseBuildCardModuleResult.isInBuild and UseBuildCardModuleResult.canOpen) then
 					UseBuildCardModuleResult.onActivated()
 				elseif FFlagCoplayHistoryGameJoinCard and Enabled then
-					if IsUseDeviceTypeResultMatch1 then
+					if IsSurfaceMatch1 then
 						GameJoinCardTTI.trackMobileCardClickStart()
 						
 						if JoinSheetUserIdRef ~= nil then
@@ -364,14 +392,14 @@ return function(p1)
 		if FFlagSocialCarouselInGamePlayIcon then UseJoinUserInExperienceResult.joinExperience else nil,
 		if FFlagSocialCarouselInGamePlayIcon then UseJoinUserInExperienceResult.isLoading else nil,
 		if FFlagSocialCarouselInGamePlayIcon then UseSocialCarouselContextModuleResult.eventIngest else nil,
-		IsUseDeviceTypeResultMatch2, UseAppPolicyResult1,
+		IsSurfaceMatch2, IsSurfaceMatch3,
 		if FFlagSocialCarouselInGameTitleMarquee then JoinSheetUserIdRef else nil,
 		FFlagSocialCarouselBuildPresence and UseBuildCardModuleResult,
 		if FFlagShowRequestsInCarouselForAllUsers then IsTileTypeMatch else nil,
 		if FFlagShowRequestsInCarouselForAllUsers then UseResult else nil,
 		if FFlagShowRequestsInCarouselForAllUsers then UseNavigationResult else nil,
-		UseMemoResult1, UseDispatchResult, UserPressedFunction, UseAppPolicyResult,
-		p1.index, IsUseDeviceTypeResultMatch1, SubjectPresence,
+		UseMemoResult1, UseDispatchResult, UserPressedFunction, IsSurfaceMatch,
+		p1.index, IsSurfaceMatch1, SubjectPresence,
 		if FFlagMobileGameJoinCardVideo then UseSocialCarouselContextModuleResult.isJoinCardVideoEnabled else nil,
 		if FFlagMobileGameJoinCardVideo then UseSocialCarouselContextModuleResult.videoPlaybackContext else nil,
 		if FFlagCoplayHistoryGameJoinCard then Enabled else nil,
@@ -389,7 +417,7 @@ return function(p1)
 		-- upvalues: UseResult1 (copy), TILECLICKTARGETS (upval)
 		UseResult1(nil, TILECLICKTARGETS.PLAY_ICON)
 	end, { UseResult1 }) else nil
-	local UseMemoResult3 = ReactModule.useMemo(function()
+	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: FFlagShowRequestsInCarouselForAllUsers (upval), IsTileTypeMatch (ref), UseLocalizationResult (copy), p1 (copy), Tile (upval), PresenceTypes (upval), FFlagCoplayHistoryGameJoinCard (upval), Enabled (ref)
 		return if FFlagShowRequestsInCarouselForAllUsers and IsTileTypeMatch then UseLocalizationResult.friendRequestLabel elseif p1.item.tileType == Tile.Recommendation then UseLocalizationResult.suggestedLabel elseif p1.item.presence and p1.item.presence.userPresenceType == PresenceTypes.InGame then p1.item.presence.lastLocation elseif FFlagCoplayHistoryGameJoinCard and Enabled then UseLocalizationResult.playedWithLabel else nil
 	end, {
@@ -421,7 +449,7 @@ return function(p1)
 		if FFlagShowRequestsInCarouselForAllUsers then nil else UseNavigationResult.push,
 		UserPressedFunction, UseMemoResult1
 	})
-	local UseMemoResult4 = ReactModule.useMemo(function()
+	local UseMemoResult3 = ReactModule.useMemo(function()
 		-- upvalues: UseResult5 (copy), FocusNavigationEventNameEnum (upval)
 		return {
 			{
@@ -499,19 +527,18 @@ return function(p1)
 			UseStateResult2(false)
 		end
 	end, { Id, SetOpenGameJoinCardUserIdFunction })
-	local UseAppPolicyResult2 = if FFlagDesktopGameJoinCardGamepadSupport then if FFlagConsoleOpenGameJoinCard then UseAppPolicyResult else IsUsePreferredInputResultMatch and UseDeviceTypeResult ~= RobloxAppEnumsModule.DeviceType.Desktop elseif FFlagConsoleOpenGameJoinCard then UseAppPolicyResult else IsUsePreferredInputResultMatch
-	local UseGameJoinCardNavigationResult = UseGameJoinCardNavigationFunction(if FFlagConsoleOpenGameJoinCard and UseAppPolicyResult2 then nil elseif FFlagDesktopGameJoinCardGamepadSupport and not UseAppPolicyResult2 then nil else UseStateResult1, UseAppPolicyResult2 and not FFlagConsoleOpenGameJoinCard, UseRefResult)
+	local UseGameJoinCardNavigationResult = UseGameJoinCardNavigationFunction(if FFlagConsoleOpenGameJoinCard and IsConsoleCard then nil elseif FFlagDesktopGameJoinCardGamepadSupport and not IsConsoleCard then nil else UseStateResult1, IsConsoleCard and not FFlagConsoleOpenGameJoinCard, UseRefResult)
 	local Presence = p1.item.presence
 	local IsUserPresenceTypeMatch1: boolean = Presence and Presence.userPresenceType == PresenceTypes.InGame
 	local HasSubjectPresence: boolean = if UseStateResult then if IsUserPresenceTypeMatch1 then SubjectPresence ~= nil else FFlagCoplayHistoryGameJoinCard and (Enabled and SubjectPresence ~= nil) else UseGameJoinCardNavigationResult and (if IsUserPresenceTypeMatch1 then SubjectPresence ~= nil else FFlagCoplayHistoryGameJoinCard and (Enabled and SubjectPresence ~= nil))
-	local HasSubjectPresence1: boolean = IsUserPresenceTypeMatch1 and (UseAppPolicyResult2 and HasSubjectPresence)
-	local IsUserPresenceTypeMatch1_1: boolean = if FFlagCoplayHistoryGameJoinCard then HasSubjectPresence and IsUserPresenceTypeMatch1 else HasSubjectPresence
+	local HasSubjectPresence1: boolean = IsUserPresenceTypeMatch1 and (IsConsoleCard and HasSubjectPresence)
+	local IsUserPresenceTypeMatch11: boolean = if FFlagCoplayHistoryGameJoinCard then HasSubjectPresence and IsUserPresenceTypeMatch1 else HasSubjectPresence
 	ReactModule.useEffect(function()
-		-- upvalues: IsUserPresenceTypeMatch1_1 (copy), IXPService (upval), SocialViewFriendSortInGameFriendsLayer (upval)
-		if IsUserPresenceTypeMatch1_1 then
+		-- upvalues: IsUserPresenceTypeMatch11 (copy), IXPService (upval), SocialViewFriendSortInGameFriendsLayer (upval)
+		if IsUserPresenceTypeMatch11 then
 			IXPService:LogFlagLinkedUserLayerExposure(SocialViewFriendSortInGameFriendsLayer)
 		end
-	end, { IsUserPresenceTypeMatch1_1 })
+	end, { IsUserPresenceTypeMatch11 })
 	
 	return ReactModule.createElement(View, {
 		BackgroundTransparency = 1,
@@ -526,8 +553,8 @@ return function(p1)
 			item = if FFlagShowRequestsInCarouselForAllUsers then UseMemoResult else nil,
 			itemSize = UDim2.fromScale(1, 1),
 			onActivated = UseResult2,
-			name = if p1.item.tileType == Tile.Recommendation then UseSignalStateResult1 else UseSignalStateResult,
-			contextualText = UseMemoResult3,
+			name = if p1.item.tileType == Tile.Recommendation then PlatformName else CombinedName,
+			contextualText = UseMemoResult2,
 			overlayIcon = if FFlagShowRequestsInCarouselForAllUsers and IsTileTypeMatch then FoundationModule.Enums.IconName.PersonPlus else nil,
 			contextualInfo = if FFlagSocialCarouselBuildPresence and ContextualInfo then ContextualInfo.text else nil,
 			contextualInfoIcon = if FFlagSocialCarouselBuildPresence and ContextualInfo then ContextualInfo.icon else nil,
@@ -540,10 +567,10 @@ return function(p1)
 		})),
 		GameJoinCardPopover = if FFlagSocialCarouselBuildPresence and UseBuildCardModuleResult.isInBuild then nil elseif SubjectPresence and Presence then ReactModule.createElement(DesktopGameJoinCardContainer, {
 			layoutOrder = 1,
-			playerName = UseSignalStateResult or "",
-			platformName = UseSignalStateResult1 or "",
-			platformProfileId = UseSignalStateResult2,
-			universeId = if FFlagCoplayHistoryGameJoinCard and HasSubjectPresence and MostFrequentUniverseId ~= nil then MostFrequentUniverseId else tostring(Presence.universeId),
+			playerName = CombinedName or "",
+			platformName = PlatformName or "",
+			platformProfileId = PlatformProfileId,
+			universeId = if FFlagCoplayHistoryGameJoinCard and (HasSubjectPresence and MostFrequentUniverseId ~= nil) then MostFrequentUniverseId else tostring(Presence.universeId),
 			experienceName = Presence.lastLocation,
 			userId = p1.item.id,
 			presence = Presence,
@@ -554,19 +581,19 @@ return function(p1)
 			showGamepadJoinFocus = HasSubjectPresence1 == true,
 			onCardGuiObjectChanged = UseResult6,
 			isFocused = UseGameJoinCardNavigationResult,
-			isConsole = UseAppPolicyResult2,
+			isConsole = IsConsoleCard,
 			experienceUtilities = if FFlagSocialCarouselInGamePlayIcon then UseJoinUserInExperienceResult else nil,
 			isCoplayInviteCard = if FFlagCoplayHistoryGameJoinCard then HasSubjectPresence == true and Enabled == true else nil
 		}) else nil,
 		BuildJoinCardPopover = if FFlagSocialCarouselBuildPresence then UseBuildCardModuleResult.popover else nil,
 		TileEventHandlers = ReactModule.createElement(UserTileEventHandlers, {
 			tileRef = UseRefResult,
-			buttons = if IsUsePreferredInputResultMatch1 then UseMemoResult4 else nil,
+			buttons = if IsDirectionalInput then UseMemoResult3 else nil,
 			onTileActivated = function() end
 		}),
-		CardEventHandlers = if IsUsePreferredInputResultMatch1 and UseStateResult1 then ReactModule.createElement(UserTileEventHandlers, {
+		CardEventHandlers = if IsDirectionalInput and UseStateResult1 then ReactModule.createElement(UserTileEventHandlers, {
 			tileRef = UseRefResult1,
-			buttons = UseMemoResult4,
+			buttons = UseMemoResult3,
 			onTileActivated = function() end
 		}) else nil
 	})

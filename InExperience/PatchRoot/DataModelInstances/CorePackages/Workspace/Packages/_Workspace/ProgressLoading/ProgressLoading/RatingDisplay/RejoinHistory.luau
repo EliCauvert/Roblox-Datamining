@@ -1,38 +1,49 @@
 ﻿local ProgressLoading = script:FindFirstAncestor("ProgressLoading")
-local EncodingService = game:GetService("EncodingService")
-local HttpService = game:GetService("HttpService")
 local _ = require(ProgressLoading.Parent.DataHydration.ExperienceGuidelines)
-local EngineFeatureIarcRejoinHistoryStorageKeyModule = require(ProgressLoading.Flags.EngineFeatureIarcRejoinHistoryStorageKey)
+local _ = require(script.Parent.RatingDisplayControllerTypes)
 local FIntIarcRejoinWindowDaysModule = require(ProgressLoading.Flags.FIntIarcRejoinWindowDays)
 local FIntIarcRejoinMaxGamesPerUserModule = require(ProgressLoading.Flags.FIntIarcRejoinMaxGamesPerUser)
 local FIntIarcRejoinMaxUsersPerDeviceModule = require(ProgressLoading.Flags.FIntIarcRejoinMaxUsersPerDevice)
 
 local function _()
+	-- upvalues: ProgressLoading (copy)
+	return require(ProgressLoading.Flags.EngineFeatureIarcRejoinHistoryStorageKey)
+end
+
+local _ = function()
 	return { v = 1, users = {} }
 end
 
 local function readHistory()
-	-- upvalues: HttpService (copy)
 	local Success, Result = pcall(function()
-		-- upvalues: HttpService (upval)
+		local HttpService = game:GetService("HttpService")
 		local IarcRejoinHistoryItem = game:GetService("AppStorageService"):GetItem("IarcRejoinHistory")
 		
 		return if IarcRejoinHistoryItem == nil or IarcRejoinHistoryItem == "" then { v = 1, users = {} } else HttpService:JSONDecode(IarcRejoinHistoryItem)
 	end)
 	
-	if Success and type(Result) == "table" and Result.v == 1 and type(Result.users) == "table" then
-		return Result, true
-	else
+	if not Success or type(Result) ~= "table" or Result.v ~= 1 or type(Result.users) ~= "table" then
 		return nil, false
 	end
+	for i, user in Result.users do
+		if type(user) ~= "table" then
+			Result.users[i] = nil
+			continue
+		end
+		for i1, value in user do
+			if type(value) ~= "table" then
+				user[i1] = nil
+			end
+		end
+	end
+	return Result, true
 end
 
 local _ = function(p1)
-	-- upvalues: HttpService (copy)
 	return (pcall(function()
-		-- upvalues: HttpService (upval), p1 (copy)
+		-- upvalues: p1 (copy)
 		local AppStorageService = game:GetService("AppStorageService")
-		AppStorageService:SetItem("IarcRejoinHistory", HttpService:JSONEncode(p1))
+		AppStorageService:SetItem("IarcRejoinHistory", game:GetService("HttpService"):JSONEncode(p1))
 		AppStorageService:Flush()
 	end))
 end
@@ -123,15 +134,15 @@ end
 return {
 	STORAGE_KEY = "IarcRejoinHistory",
 	fingerprint = function(p1): string
-		-- upvalues: EncodingService (copy), Callback (ref)
-		return string.format(string.rep("%02x", 8), string.byte(EncodingService:ComputeStringHash(Callback(p1), Enum.HashAlgorithm.Sha256), 1, 8))
+		-- upvalues: Callback (ref)
+		return string.format(string.rep("%02x", 8), string.byte(game:GetService("EncodingService"):ComputeStringHash(Callback(p1), Enum.HashAlgorithm.Sha256), 1, 8))
 	end,
-	evaluate = function(p1: number, p2, R, p3)
-		-- upvalues: EngineFeatureIarcRejoinHistoryStorageKeyModule (copy), readHistory (copy), FIntIarcRejoinWindowDaysModule (copy)
+	evaluate = function(p1: number, p2, R, p3, p4)
+		-- upvalues: ProgressLoading (copy), readHistory (copy), FIntIarcRejoinWindowDaysModule (copy)
 		if p1 <= 0 then
 			return { skip = false, reason = "NoUser" }
 		end
-		if not EngineFeatureIarcRejoinHistoryStorageKeyModule then
+		if not require(ProgressLoading.Flags.EngineFeatureIarcRejoinHistoryStorageKey) then
 			return { skip = false, reason = "NoStorageKey" }
 		end
 		local History, History2 = readHistory()
@@ -147,58 +158,66 @@ return {
 		end
 		local T = UserEntry.t
 		local Floored = if type(T) == "number" then math.floor((p3 - T) / 86400) else nil
+		local IsNotRMatch = UserEntry.r ~= R
 		
 		local function _(Reason)
-			-- upvalues: Floored (copy)
+			-- upvalues: Floored (copy), IsNotRMatch (copy)
 			return {
 				skip = false,
 				reason = Reason,
-				daysSinceRecorded = Floored
+				daysSinceRecorded = Floored,
+				ratingChanged = IsNotRMatch
 			}
 		end
 		
-		if UserEntry.r ~= R then
+		if IsNotRMatch and not p4 then
 			return {
 				skip = false,
 				reason = "FingerprintChanged",
-				daysSinceRecorded = Floored
+				daysSinceRecorded = Floored,
+				ratingChanged = IsNotRMatch
 			}
 		elseif FIntIarcRejoinWindowDaysModule == 0 then
 			return {
 				skip = false,
 				reason = "WindowDisabled",
-				daysSinceRecorded = Floored
+				daysSinceRecorded = Floored,
+				ratingChanged = IsNotRMatch
 			}
 		elseif FIntIarcRejoinWindowDaysModule > 0 then
 			if type(T) ~= "number" then
 				return {
 					skip = false,
 					reason = "Expired",
-					daysSinceRecorded = Floored
+					daysSinceRecorded = Floored,
+					ratingChanged = IsNotRMatch
 				}
 			elseif p3 < T then
 				return {
 					skip = false,
 					reason = "ClockSkew",
-					daysSinceRecorded = Floored
+					daysSinceRecorded = Floored,
+					ratingChanged = IsNotRMatch
 				}
 			elseif FIntIarcRejoinWindowDaysModule * 86400 < p3 - T then
 				return {
 					skip = false,
 					reason = "Expired",
-					daysSinceRecorded = Floored
+					daysSinceRecorded = Floored,
+					ratingChanged = IsNotRMatch
 				}
 			end
 		end
 		return {
 			skip = true,
 			reason = "Skipped",
-			daysSinceRecorded = Floored
+			daysSinceRecorded = Floored,
+			ratingChanged = IsNotRMatch
 		}
 	end,
 	record = function(p1: number, p2, p3, p4)
-		-- upvalues: EngineFeatureIarcRejoinHistoryStorageKeyModule (copy), readHistory (copy), removeOldest (copy), FIntIarcRejoinMaxGamesPerUserModule (copy), entryTime (copy), FIntIarcRejoinMaxUsersPerDeviceModule (copy), latestTime (copy), HttpService (copy)
-		if p1 <= 0 or not EngineFeatureIarcRejoinHistoryStorageKeyModule then
+		-- upvalues: ProgressLoading (copy), readHistory (copy), removeOldest (copy), FIntIarcRejoinMaxGamesPerUserModule (copy), entryTime (copy), FIntIarcRejoinMaxUsersPerDeviceModule (copy), latestTime (copy)
+		if p1 <= 0 or not require(ProgressLoading.Flags.EngineFeatureIarcRejoinHistoryStorageKey) then
 			return false
 		else
 			local History = readHistory() or { v = 1, users = {} }
@@ -210,9 +229,9 @@ return {
 			removeOldest(History.users, math.max(1, FIntIarcRejoinMaxUsersPerDeviceModule), latestTime)
 			
 			return (pcall(function()
-				-- upvalues: HttpService (upval), History (copy)
+				-- upvalues: History (copy)
 				local AppStorageService = game:GetService("AppStorageService")
-				AppStorageService:SetItem("IarcRejoinHistory", HttpService:JSONEncode(History))
+				AppStorageService:SetItem("IarcRejoinHistory", game:GetService("HttpService"):JSONEncode(History))
 				AppStorageService:Flush()
 			end))
 		end

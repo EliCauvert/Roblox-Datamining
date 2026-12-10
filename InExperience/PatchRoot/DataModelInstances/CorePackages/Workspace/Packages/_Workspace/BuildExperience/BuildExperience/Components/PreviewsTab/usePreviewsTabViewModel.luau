@@ -7,6 +7,8 @@ local ReactModule = require(Parent.React)
 local UseStoreFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useStore
 local _ = require(Parent.DataHydration.CreatorAgentChat)
 local DescriptionWithGroupIconModule = require(BuildExperience.utils.descriptionWithGroupIcon)
+local FFlagBuildExperienceSuggestedContentRatingModule = require(BuildExperience.Flags.FFlagBuildExperienceSuggestedContentRating)
+local FFlagBuildExperienceUnreadDotPolishModule = require(BuildExperience.Flags.FFlagBuildExperienceUnreadDotPolish)
 local FFlagBuildExperienceUnreadServiceModule = require(BuildExperience.Flags.FFlagBuildExperienceUnreadService)
 local FFlagBuildUpdatedSearchUXForGAModule = require(BuildExperience.Flags.FFlagBuildUpdatedSearchUXForGA)
 local GetGameDetailsNavigationModule = require(BuildExperience.utils.getGameDetailsNavigation)
@@ -19,8 +21,18 @@ local GetRootNavigationFunction = NavigationModule.getRootNavigation
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseNavigationFunction = NavigationModule.useNavigation
 
+local function _(p1, p2)
+	-- upvalues: FFlagBuildExperienceSuggestedContentRatingModule (copy)
+	p1.acknowledge({
+		kind = "playtest",
+		trigger = "RowTap",
+		event = if FFlagBuildExperienceSuggestedContentRatingModule then "launchPlaytest" else nil,
+		universeId = tostring(p2)
+	})
+end
+
 return function(p1)
-	-- upvalues: UseNavigationFunction (copy), UseStoreFunction (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), ReactModule (copy), SendBuildExperienceEventModule (copy), OpenGameDetailsFunction (copy), GetGameDetailsNavigationModule (copy), GetRootNavigationFunction (copy), FFlagBuildExperienceUnreadServiceModule (copy), DescriptionWithGroupIconModule (copy)
+	-- upvalues: UseNavigationFunction (copy), UseStoreFunction (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), ReactModule (copy), SendBuildExperienceEventModule (copy), OpenGameDetailsFunction (copy), GetGameDetailsNavigationModule (copy), GetRootNavigationFunction (copy), FFlagBuildExperienceUnreadServiceModule (copy), FFlagBuildExperienceUnreadDotPolishModule (copy), DescriptionWithGroupIconModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy)
 	local UseNavigationResult = UseNavigationFunction()
 	local UseStoreResult = UseStoreFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -36,7 +48,7 @@ return function(p1)
 		OpenGameDetailsFunction(tostring(UniverseId), GetGameDetailsNavigationModule(GetRootNavigationFunction(UseNavigationResult)), { source = "BuildPreviews" })(UseStoreResult)
 	end, { UseNavigationResult, UseStoreResult })
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: FFlagBuildExperienceUnreadServiceModule (upval), p1 (copy), Results (copy), DescriptionWithGroupIconModule (upval), UseResult (copy)
+		-- upvalues: FFlagBuildExperienceUnreadServiceModule (upval), p1 (copy), Results (copy), DescriptionWithGroupIconModule (upval), FFlagBuildExperienceUnreadDotPolishModule (upval), FFlagBuildExperienceSuggestedContentRatingModule (upval), UseResult (copy)
 		local v1 = nil
 		
 		if FFlagBuildExperienceUnreadServiceModule and p1.unreadEntries ~= nil then
@@ -50,14 +62,23 @@ return function(p1)
 		local Buffer = table.create(#Results.items)
 		
 		for _, item in Results.items do
+			local HasUnseenAttention = if v1 == nil then nil else v1[tostring(item.universeId)] == true
 			table.insert(Buffer, {
 				universeId = item.universeId,
 				title = item.experienceName,
 				description = if item.isGroupGame then DescriptionWithGroupIconModule(nil, true, item.creatorName) else item.creatorName,
 				gameIcon = item.gameIcon,
-				hasUnseenAttention = if v1 == nil then nil else v1[tostring(item.universeId)] == true,
+				hasUnseenAttention = HasUnseenAttention,
 				onActivated = function()
-					-- upvalues: UseResult (upval), item (copy)
+					-- upvalues: FFlagBuildExperienceUnreadDotPolishModule (upval), HasUnseenAttention (copy), p1 (upval), item (copy), FFlagBuildExperienceSuggestedContentRatingModule (upval), UseResult (upval)
+					if FFlagBuildExperienceUnreadDotPolishModule and HasUnseenAttention == true then
+						p1.unreadStore.acknowledge({
+							kind = "playtest",
+							trigger = "RowTap",
+							event = if FFlagBuildExperienceSuggestedContentRatingModule then "launchPlaytest" else nil,
+							universeId = tostring(item.universeId)
+						})
+					end
 					UseResult(item.universeId)
 				end
 			})
@@ -66,7 +87,8 @@ return function(p1)
 	end, {
 		UseResult,
 		Results.items,
-		if FFlagBuildExperienceUnreadServiceModule then p1.unreadEntries or false else nil
+		if FFlagBuildExperienceUnreadServiceModule then p1.unreadEntries or false else nil,
+		if FFlagBuildExperienceUnreadDotPolishModule then p1.unreadStore else nil
 	})
 	local UseResult1 = ReactModule.useCallback(function(ScrollFrame)
 		-- upvalues: LoadMoreFunction (copy)

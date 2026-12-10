@@ -3,12 +3,27 @@
 return function()
 	-- upvalues: CreateSignalFunction (copy)
 	local Signal, Signal2 = CreateSignalFunction(0)
-	local Signal1, Signal2_1 = CreateSignalFunction(false)
+	local Signal1, Signal2_1 = CreateSignalFunction(nil)
+	local PreviewAnimationRequest = nil
+	local Signal3, Signal2_2 = CreateSignalFunction(false)
 	
 	return {
 		getLastMeasuredGridWidth = Signal,
 		setLastMeasuredGridWidth = Signal2,
-		getIsRespawnDialogOpen = Signal1,
-		setIsRespawnDialogOpen = Signal2_1
+		getPreviewAnimationRequest = Signal1,
+		setPreviewAnimationRequest = function(p1, Value)
+			-- upvalues: PreviewAnimationRequest (ref), Signal2_1 (copy)
+			PreviewAnimationRequest = Value
+			Signal2_1(p1)
+		end,
+		clearPreviewAnimationRequest = function(PreviewAnimationRequest1)
+			-- upvalues: PreviewAnimationRequest (ref), Signal2_1 (copy)
+			if PreviewAnimationRequest == PreviewAnimationRequest1 then
+				PreviewAnimationRequest = nil
+				Signal2_1(nil)
+			end
+		end,
+		getIsRespawnDialogOpen = Signal3,
+		setIsRespawnDialogOpen = Signal2_2
 	}
 end

@@ -6,9 +6,10 @@ local FFlagSduiCapabilityBindings = require(Parent.SharedFlags).FFlagSduiCapabil
 local FFlagSduiEdpClientTemplateCache = require(Parent.SharedFlags).FFlagSduiEdpClientTemplateCache
 local FFlagInfoTableStableItemKeys = require(Parent.SharedFlags).FFlagInfoTableStableItemKeys
 local FFlagLuaAppEdpMomentVideo = require(Parent.SharedFlags).FFlagLuaAppEdpMomentVideo
+local FFlagSduiContentRatingLabelIarcSupport = require(Parent.SharedFlags).FFlagSduiContentRatingLabelIarcSupport
 
 return function(UniverseId)
-	-- upvalues: UrlBuilder (copy), Url (copy), FFlagSduiCapabilityBindings (copy), FFlagSduiEdpClientTemplateCache (copy), Parent (copy), FFlagLuaAppEdpMomentVideo (copy), FFlagInfoTableStableItemKeys (copy), SduiCapabilities (copy)
+	-- upvalues: UrlBuilder (copy), Url (copy), FFlagSduiCapabilityBindings (copy), FFlagSduiEdpClientTemplateCache (copy), Parent (copy), FFlagLuaAppEdpMomentVideo (copy), FFlagInfoTableStableItemKeys (copy), FFlagSduiContentRatingLabelIarcSupport (copy), SduiCapabilities (copy)
 	local AddQueryStringResult = UrlBuilder.new({
 		path = "experience-details-api/v2/universes/{universeId}/experience-details",
 		base = Url.APIS_URL
@@ -29,6 +30,9 @@ return function(UniverseId)
 		
 		if FFlagInfoTableStableItemKeys then
 			table.insert(List, "CAPABILITY_SUPPORTS_EDP_INFO_TABLE_STABLE_ITEM_KEYS")
+		end
+		if FFlagSduiContentRatingLabelIarcSupport then
+			table.insert(List, "CAPABILITY_SUPPORTS_CONTENT_RATING_LABEL_IARC")
 		end
 		local t = {}
 		SduiCapabilities.addToQueryParams(t, List)

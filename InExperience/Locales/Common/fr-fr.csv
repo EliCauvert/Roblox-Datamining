@@ -77,6 +77,7 @@ Amp.Upsell.Title.RequestSent,Demande envoyée
 Authentication.AccountSwitch.Action.SwitchAccount,Changer de compte
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,Connexion rapide
+Authentication.CrossDevice.Label.InvalidLocationError,Nous n'avons pas pu faire correspondre votre position à celle de l'appareil qui a essayé de se connecter. Réessayer sur le même réseau.
 Authentication.Login.Action.DownloadNow,Télécharger
 Authentication.Login.Action.Leave,Quitter
 Authentication.Login.Action.QuickSignIn,
@@ -2894,7 +2895,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,Supprimer avatar
 Feature.Catalog.Action.DescribeAvatar,Décrire ton avatar (facultatif)
 Feature.Catalog.Action.Favorite,
-Feature.Catalog.Action.Favorites.BrowseMarketplace,Parcourir le marketplace
+Feature.Catalog.Action.Favorites.BrowseMarketplace,Acheter sur le marketplace
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,Options d'articles
 Feature.Catalog.Action.LoadMore,Télécharger davantage
@@ -4530,7 +4531,8 @@ Feature.Profile.Label.DisplayNameFailed,Le nom d'affichage ne peut pas être sau
 Feature.Profile.Label.DisplayNameModalCaption,Ton nom d'affichage ne peut être changer qu'une fois tous les 7 jours.
 Feature.Profile.Label.DisplayNameTooShort,Le nom d'affichage doit avoir au moins 3 caractères.
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,Administrateur Roblox
+Feature.Profile.Label.InsigniaPlus,
+Feature.Profile.Label.InsigniaRobloxAdmin,Admin
 Feature.Profile.Label.InsigniaVerified,Vérifié·e
 Feature.Profile.Label.IsMakingGameIn,est en train de créer un jeu dans
 Feature.Profile.Label.IsMakingGameInBuild,crée un jeu dans Construire

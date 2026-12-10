@@ -10,9 +10,10 @@ local LibraryTypesModule = require(BuildExperience.Components.Library.LibraryTyp
 local _ = require(script.Parent.LibraryDetailView)
 local _ = require(BuildExperience.Chat.chatTypes)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
+local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
 
 return function(p1, p2)
-	-- upvalues: UserInputService (copy), GuiService (copy), ReactModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), SignalsReactModule (copy), LibraryTypesModule (copy)
+	-- upvalues: UserInputService (copy), GuiService (copy), ReactModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), SignalsReactModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), LibraryTypesModule (copy)
 	local UserInputService1 = if p2 == nil then UserInputService else p2.userInputService
 	local GuiService1 = if p2 == nil then GuiService else p2.guiService
 	local IsIsActive = p1.isActive ~= false
@@ -65,19 +66,35 @@ return function(p1, p2)
 		return p1.library.getItem(p3, p1.itemId)
 	end, { p1.library, p1.itemId })))
 	local UseSignalStateResult1 = if p1.isReady then UseSignalStateResult else nil
+	local UseRefResult = if FFlagBuildChatAttachmentTelemetryModule then ReactModule.useRef(nil) else nil
 	ReactModule.useEffect(function()
-		-- upvalues: p1 (copy), UseSignalStateResult1 (copy), IsIsActive (copy), LibraryTypesModule (upval)
+		-- upvalues: p1 (copy), UseSignalStateResult1 (copy), IsIsActive (copy), FFlagBuildChatAttachmentTelemetryModule (upval), UseRefResult (copy), LibraryTypesModule (upval)
 		local ResourceActions = p1.resourceActions
 		
-		if UseSignalStateResult1 == nil or not IsIsActive then return end
-		local ChatResource = LibraryTypesModule.toChatResource(UseSignalStateResult1)
-		local IsOnAddResourceResult = ResourceActions.onAddResource(ChatResource) == true
-		
-		return function()
-			-- upvalues: IsOnAddResourceResult (copy), ResourceActions (copy), ChatResource (copy)
-			if IsOnAddResourceResult then
-				ResourceActions.onRemoveResource(ChatResource)
+		if UseSignalStateResult1 ~= nil and IsIsActive then
+			local ChatResource = LibraryTypesModule.toChatResource(UseSignalStateResult1)
+			local IsOnAddResourceResult = nil
+			
+			if FFlagBuildChatAttachmentTelemetryModule then
+				IsOnAddResourceResult = if UseRefResult.current == ChatResource.path then ResourceActions.onAddResource(ChatResource, true) == true else ResourceActions.onAddResource(ChatResource) == true
+				UseRefResult.current = if IsOnAddResourceResult then ChatResource.path else nil
+			else
+				IsOnAddResourceResult = ResourceActions.onAddResource(ChatResource) == true
 			end
+			return function()
+				-- upvalues: IsOnAddResourceResult (ref), FFlagBuildChatAttachmentTelemetryModule (upval), ResourceActions (copy), ChatResource (copy), UseRefResult (upval)
+				if IsOnAddResourceResult then
+					if not FFlagBuildChatAttachmentTelemetryModule then
+						ResourceActions.onRemoveResource(ChatResource)
+					elseif ResourceActions.onRemoveResource(ChatResource) == false then
+						UseRefResult.current = nil
+						
+						return
+					end
+				end
+			end
+		elseif FFlagBuildChatAttachmentTelemetryModule then
+			UseRefResult.current = nil
 		end
 	end, {
 		UseSignalStateResult1 or false,

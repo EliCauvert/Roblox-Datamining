@@ -4,12 +4,14 @@ local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local _ = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local _ = require(BuildExperience.Chat.chatTypes)
+local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
+local _ = require(script.Parent.createComposerAttachmentTelemetry)
 local ReleaseFocusedTextBoxModule = require(BuildExperience.utils.releaseFocusedTextBox)
 local UseClosableFocusRootModule = require(BuildExperience.utils.useClosableFocusRoot)
 local _ = require(script.Parent.ChatAttachmentMenuView)
 
 return function(Frame: Frame)
-	-- upvalues: ReactModule (copy), ReleaseFocusedTextBoxModule (copy), UseClosableFocusRootModule (copy), FocusNavigationUtilsModule (copy)
+	-- upvalues: ReactModule (copy), ReleaseFocusedTextBoxModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), UseClosableFocusRootModule (copy), FocusNavigationUtilsModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	ReactModule.useEffect(function()
 		-- upvalues: Frame (copy), UseStateResult2 (copy)
@@ -28,8 +30,10 @@ return function(Frame: Frame)
 			return not p1
 		end)
 	end, {})
+	local UseRefResult = if FFlagBuildChatAttachmentTelemetryModule then ReactModule.useRef(false) else nil
+	local Telemetry = if FFlagBuildChatAttachmentTelemetryModule then Frame.telemetry else nil
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: Frame (copy), UseStateResult2 (copy)
+		-- upvalues: Frame (copy), FFlagBuildChatAttachmentTelemetryModule (upval), Telemetry (copy), UseRefResult (copy), UseStateResult2 (copy)
 		local List = {}
 		
 		for _, item in Frame.items do
@@ -39,15 +43,40 @@ return function(Frame: Frame)
 				text = item.text,
 				icon = item.icon,
 				onActivated = function()
-					-- upvalues: UseStateResult2 (upval), Callback (copy)
+					-- upvalues: FFlagBuildChatAttachmentTelemetryModule (upval), Telemetry (upval), item (copy), UseRefResult (upval), UseStateResult2 (upval), Callback (copy)
+					if FFlagBuildChatAttachmentTelemetryModule and Telemetry ~= nil then
+						Telemetry.logMenuItemClick(item.id)
+						UseRefResult.current = true
+					end
 					UseStateResult2(false)
 					Callback()
 				end
 			})
 		end
 		return List
-	end, { Frame.items })
+	end, if FFlagBuildChatAttachmentTelemetryModule then { Frame.items, Telemetry } else { Frame.items })
 	local NoIsDisabled: boolean = UseStateResult and not Frame.isDisabled
+	
+	if FFlagBuildChatAttachmentTelemetryModule then
+		local UseRefResult1 = ReactModule.useRef(false)
+		ReactModule.useEffect(function()
+			-- upvalues: NoIsDisabled (copy), UseRefResult1 (copy), UseRefResult (copy), Telemetry (copy), Frame (copy)
+			if NoIsDisabled == UseRefResult1.current then return end
+			UseRefResult1.current = NoIsDisabled
+			local Current = UseRefResult.current
+			UseRefResult.current = false
+			
+			if Telemetry == nil then return end
+			if NoIsDisabled then
+				Telemetry.logMenuOpen()
+				
+				return
+			end
+			if not Current and not Frame.isDisabled then
+				Telemetry.logMenuDismissed()
+			end
+		end, { NoIsDisabled, Telemetry, Frame.isDisabled })
+	end
 	local UseClosableFocusRootModuleResult = UseClosableFocusRootModule({
 		surfaceIdentifier = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum.ContextualMenu,
 		isOpen = NoIsDisabled,

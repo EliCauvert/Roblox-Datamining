@@ -3,6 +3,7 @@ local AssetUserAuthModule = require(BuildExperience.Parent.DataHydration.AssetUs
 local _ = require(BuildExperience.Chat.chatTypes)
 local FIntBuildChatPhotoPollIntervalMillisecondsModule = require(BuildExperience.Flags.FIntBuildChatPhotoPollIntervalMilliseconds)
 local FIntBuildChatPhotoPollTimeoutSecondsModule = require(BuildExperience.Flags.FIntBuildChatPhotoPollTimeoutSeconds)
+local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
 local CreateImageAttachmentAssetAsyncModule = require(script.Parent.createImageAttachmentAssetAsync)
 local _ = require(script.Parent.getPhotoAttachmentFlow)
 local LoadPickedImageAsyncModule = require(script.Parent.loadPickedImageAsync)
@@ -14,7 +15,7 @@ local function _(p1): string
 end
 
 return function(Object, p1, Callback)
-	-- upvalues: AssetUserAuthModule (copy), FIntBuildChatPhotoPollIntervalMillisecondsModule (copy), FIntBuildChatPhotoPollTimeoutSecondsModule (copy), config (copy), ReadImageContentAsyncModule (copy), CreateImageAttachmentAssetAsyncModule (copy), LoadPickedImageAsyncModule (copy)
+	-- upvalues: AssetUserAuthModule (copy), FIntBuildChatPhotoPollIntervalMillisecondsModule (copy), FIntBuildChatPhotoPollTimeoutSecondsModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), config (copy), ReadImageContentAsyncModule (copy), CreateImageAttachmentAssetAsyncModule (copy), LoadPickedImageAsyncModule (copy)
 	local AssetUserAuthStore = AssetUserAuthModule.getAssetUserAuthStore()
 	local config1 = {
 		intervalSeconds = FIntBuildChatPhotoPollIntervalMillisecondsModule / 1000,
@@ -29,74 +30,89 @@ return function(Object, p1, Callback)
 	local Flag1 = false
 	local AssetId = nil
 	local Callback1 = nil
+	local v2 = if FFlagBuildChatAttachmentTelemetryModule then nil else nil
+	local v3 = if FFlagBuildChatAttachmentTelemetryModule then nil else nil
+	local Count = 0
 	local Flag2 = false
 	
-	local function _(p2)
-		-- upvalues: Flag2 (ref), IsUploadFailed (ref), Callback (copy), Tbl (copy)
+	local function fail(Status, Details)
+		-- upvalues: Flag2 (ref), IsUploadFailed (ref), Callback (copy), Tbl (ref), FFlagBuildChatAttachmentTelemetryModule (upval), AssetId (ref), Count (ref)
 		Flag2 = true
-		IsUploadFailed = p2 == "UploadFailed" or p2 == "ModerationTimedOut"
+		IsUploadFailed = Status == "UploadFailed" or Status == "ModerationTimedOut"
 		Callback({
 			status = "Failed",
-			error = p2,
-			durations = table.clone(Tbl)
+			error = Status,
+			durations = table.clone(Tbl),
+			assetId = if FFlagBuildChatAttachmentTelemetryModule then AssetId else nil,
+			attempt = if FFlagBuildChatAttachmentTelemetryModule then Count else nil,
+			details = if FFlagBuildChatAttachmentTelemetryModule then Details else nil
 		})
 	end
 	
 	local function createAssetAsync(p2)
-		-- upvalues: Flag1 (ref), v1 (ref), AssetUserAuthStore (copy), Flag (ref), config (upval), ReadImageContentAsyncModule (upval), CreateImageAttachmentAssetAsyncModule (upval), MimeType (ref), config1 (copy)
-		local v2 = if Flag1 then v1 else nil
+		-- upvalues: Flag1 (ref), v1 (ref), AssetUserAuthStore (copy), Flag (ref), config (upval), FFlagBuildChatAttachmentTelemetryModule (upval), v3 (ref), ReadImageContentAsyncModule (upval), Tbl (ref), CreateImageAttachmentAssetAsyncModule (upval), MimeType (ref), config1 (copy)
+		local v4 = if Flag1 then v1 else nil
 		
-		if v2 ~= nil then
-			local v3, v4 = AssetUserAuthStore.refreshOperation(string.match(v2.path, "operations/(.+)$") or v2.path):await()
+		if v4 ~= nil then
+			local v5, v6 = AssetUserAuthStore.refreshOperation(string.match(v4.path, "operations/(.+)$") or v4.path):await()
 			
 			if Flag then
 				return config
 			end
-			if not v3 or v4 == nil then
+			if not v5 or v6 == nil then
 				return { status = "Failed", error = "UploadFailed" }
 			end
-			if v4.done and v4.error ~= nil then
+			if v6.done and v6.error ~= nil then
 				v1 = nil
 			end
 		end
-		local v5 = v1
-		local v6 = nil
+		local v7 = v1
+		local v8 = nil
 		
-		if v5 == nil then
+		if v7 == nil then
+			local ClockTime = if FFlagBuildChatAttachmentTelemetryModule then os.clock() else nil
+			
+			if FFlagBuildChatAttachmentTelemetryModule then
+				v3 = "Read"
+			end
 			local ImageContentAsyncModule = ReadImageContentAsyncModule(p2)
 			
+			if FFlagBuildChatAttachmentTelemetryModule then
+				Tbl.readSeconds = (Tbl.readSeconds or 0) + os.clock() - ClockTime
+				v3 = "Upload"
+			end
 			if Flag then
 				return config
 			end
 			if ImageContentAsyncModule == nil then
 				return { status = "Failed", error = "LoadFailed" }
 			end
-			local v7, v8 = CreateImageAttachmentAssetAsyncModule(ImageContentAsyncModule, MimeType):await()
+			local v9, v10 = CreateImageAttachmentAssetAsyncModule(ImageContentAsyncModule, MimeType):await()
 			
 			if Flag then
 				return config
 			end
-			if not v7 then
+			if not v9 then
 				return { status = "Failed", error = "UploadFailed" }
 			end
-			v6 = v8
-			v1 = v8
+			v8 = v10
+			v1 = v10
 		else
-			v6 = v5
+			v8 = v7
 		end
 		Flag1 = false
-		local v9, v10 = AssetUserAuthStore.pollUntilDone(v6, config1):await()
+		local v11, v12 = AssetUserAuthStore.pollUntilDone(v8, config1):await()
 		
 		if Flag then
 			return config
-		elseif not v9 then
+		elseif not v11 then
 			Flag1 = true
 			
 			return { status = "Failed", error = "UploadFailed" }
-		elseif v10.status ~= "done" then
+		elseif v12.status ~= "done" then
 			return { status = "Failed", error = "UploadFailed" }
 		else
-			local Response = v10.operation.response
+			local Response = v12.operation.response
 			local AssetId = if Response == nil then nil else Response.assetId
 			
 			if AssetId == nil then
@@ -110,54 +126,73 @@ return function(Object, p1, Callback)
 	end
 	
 	local function loadAsync()
-		-- upvalues: LoadPickedImageAsyncModule (upval), Object (copy), p1 (copy), Tbl (copy), Flag (ref), Flag2 (ref), IsUploadFailed (ref), Callback (copy), Content (ref), MimeType (ref)
+		-- upvalues: FFlagBuildChatAttachmentTelemetryModule (upval), v3 (ref), LoadPickedImageAsyncModule (upval), Object (copy), p1 (copy), Tbl (ref), Flag (ref), fail (copy), Content (ref), MimeType (ref), v2 (ref), Callback (copy)
 		local ClockTime = os.clock()
-		local PickedImageAsyncModule = LoadPickedImageAsyncModule(Object, p1)
+		local Details = if FFlagBuildChatAttachmentTelemetryModule then nil else nil
+		local PickedImageAsyncModule = nil
+		
+		if FFlagBuildChatAttachmentTelemetryModule then
+			v3 = "Load"
+			PickedImageAsyncModule, Details = LoadPickedImageAsyncModule(Object, p1, function()
+				-- upvalues: v3 (upval)
+				v3 = "Compress"
+			end)
+		else
+			PickedImageAsyncModule = LoadPickedImageAsyncModule(Object, p1)
+		end
 		Object:Destroy()
 		Tbl.loadSeconds = os.clock() - ClockTime
 		
 		if Flag then
 			return nil
-		elseif PickedImageAsyncModule.status == "Success" then
+		end
+		if FFlagBuildChatAttachmentTelemetryModule and Details ~= nil then
+			Tbl.compressSeconds = Details.compressSeconds
+		end
+		if PickedImageAsyncModule.status == "Success" then
 			Content = PickedImageAsyncModule.content
 			MimeType = PickedImageAsyncModule.mimeType
-			Callback({
-				status = "Loaded",
-				content = PickedImageAsyncModule.content,
-				aspectRatio = PickedImageAsyncModule.aspectRatio
-			})
 			
+			if FFlagBuildChatAttachmentTelemetryModule then
+				v2 = Details
+				Callback({
+					status = "Loaded",
+					content = PickedImageAsyncModule.content,
+					aspectRatio = PickedImageAsyncModule.aspectRatio,
+					details = Details
+				})
+			else
+				Callback({
+					status = "Loaded",
+					content = PickedImageAsyncModule.content,
+					aspectRatio = PickedImageAsyncModule.aspectRatio
+				})
+			end
 			return PickedImageAsyncModule.content
 		else
-			local Status = PickedImageAsyncModule.status
-			Flag2 = true
-			IsUploadFailed = Status == "UploadFailed" or Status == "ModerationTimedOut"
-			Callback({
-				status = "Failed",
-				error = Status,
-				durations = table.clone(Tbl)
-			})
-			
+			if FFlagBuildChatAttachmentTelemetryModule then
+				fail(PickedImageAsyncModule.status, Details)
+			else
+				fail(PickedImageAsyncModule.status)
+			end
 			return nil
 		end
 	end
 	
 	local function uploadAsync(p2)
-		-- upvalues: createAssetAsync (copy), Tbl (copy), Flag2 (ref), IsUploadFailed (ref), Callback (copy), AssetId (ref)
+		-- upvalues: FFlagBuildChatAttachmentTelemetryModule (upval), v3 (ref), createAssetAsync (copy), Tbl (ref), fail (copy), AssetId (ref)
+		local ClockTime = os.clock()
+		
+		if FFlagBuildChatAttachmentTelemetryModule then
+			v3 = "Upload"
+		end
 		local AssetAsync = createAssetAsync(p2)
-		Tbl.uploadSeconds = (Tbl.uploadSeconds or 0) + os.clock() - os.clock()
+		Tbl.uploadSeconds = (Tbl.uploadSeconds or 0) + os.clock() - ClockTime
 		
 		if AssetAsync.status == "Cancelled" then
 			return nil
 		elseif AssetAsync.status == "Failed" then
-			local Error = AssetAsync.error
-			Flag2 = true
-			IsUploadFailed = Error == "UploadFailed" or Error == "ModerationTimedOut"
-			Callback({
-				status = "Failed",
-				error = Error,
-				durations = table.clone(Tbl)
-			})
+			fail(AssetAsync.error)
 			
 			return nil
 		else
@@ -168,8 +203,12 @@ return function(Object, p1, Callback)
 	end
 	
 	local function pollModerationAsync(AssetId)
-		-- upvalues: AssetUserAuthStore (copy), config1 (copy), Callback1 (ref), Tbl (copy), Flag (ref), Flag2 (ref), IsUploadFailed (ref), Callback (copy)
+		-- upvalues: FFlagBuildChatAttachmentTelemetryModule (upval), v3 (ref), AssetUserAuthStore (copy), config1 (copy), Callback1 (ref), Tbl (ref), Flag (ref), fail (copy), Flag2 (ref), Callback (copy), v2 (ref), Count (ref)
 		local ClockTime = os.clock()
+		
+		if FFlagBuildChatAttachmentTelemetryModule then
+			v3 = "Moderation"
+		end
 		local PollModerationResult = AssetUserAuthStore.pollModeration(AssetId, config1)
 		
 		Callback1 = function()
@@ -177,41 +216,23 @@ return function(Object, p1, Callback)
 			PollModerationResult:cancel()
 		end
 		
-		local v2, v3 = PollModerationResult:await()
+		local v4, v5 = PollModerationResult:await()
 		Callback1 = nil
 		Tbl.moderationSeconds = (Tbl.moderationSeconds or 0) + os.clock() - ClockTime
 		
 		if Flag then return end
-		if not v2 or v3.status == "timed_out" then
-			Flag2 = true
-			IsUploadFailed = true
-			Callback({
-				status = "Failed",
-				error = "ModerationTimedOut",
-				durations = table.clone(Tbl)
-			})
+		if not v4 or v5.status == "timed_out" then
+			fail("ModerationTimedOut")
 			
 			return
 		end
-		if v3.status == "rejected" then
-			Flag2 = true
-			IsUploadFailed = false
-			Callback({
-				status = "Failed",
-				error = "Rejected",
-				durations = table.clone(Tbl)
-			})
+		if v5.status == "rejected" then
+			fail("Rejected")
 			
 			return
 		end
-		if v3.status == "failed" then
-			Flag2 = true
-			IsUploadFailed = true
-			Callback({
-				status = "Failed",
-				error = "UploadFailed",
-				durations = table.clone(Tbl)
-			})
+		if v5.status == "failed" then
+			fail("UploadFailed")
 			
 			return
 		else
@@ -219,12 +240,14 @@ return function(Object, p1, Callback)
 			Callback({
 				status = "Approved",
 				assetId = AssetId,
-				durations = table.clone(Tbl)
+				durations = table.clone(Tbl),
+				details = if FFlagBuildChatAttachmentTelemetryModule then v2 else nil,
+				attempt = if FFlagBuildChatAttachmentTelemetryModule then Count else nil
 			})
 		end
 	end
 	
-	local _ = function()
+	local function _()
 		-- upvalues: Content (ref), loadAsync (copy), AssetId (ref), uploadAsync (copy), pollModerationAsync (copy)
 		local Content1 = Content or loadAsync()
 		
@@ -238,13 +261,15 @@ return function(Object, p1, Callback)
 		end
 	end
 	
-	local Count = 0
-	
 	local function runProtected()
-		-- upvalues: Count (ref), Flag2 (ref), Content (ref), loadAsync (copy), AssetId (ref), uploadAsync (copy), pollModerationAsync (copy), Flag (ref), Object (copy), IsUploadFailed (ref), Callback (copy), Tbl (copy)
+		-- upvalues: Count (ref), Flag2 (ref), FFlagBuildChatAttachmentTelemetryModule (upval), Tbl (ref), Content (ref), loadAsync (copy), AssetId (ref), uploadAsync (copy), pollModerationAsync (copy), Flag (ref), Object (copy), fail (copy)
 		Count += 1
 		local Count1: number = Count
 		Flag2 = false
+		
+		if FFlagBuildChatAttachmentTelemetryModule then
+			Tbl = {}
+		end
 		local Success, Result = pcall(function()
 			-- upvalues: Content (upval), loadAsync (upval), AssetId (upval), uploadAsync (upval), pollModerationAsync (upval)
 			local Content1 = Content or loadAsync()
@@ -268,23 +293,11 @@ return function(Object, p1, Callback)
 				-- upvalues: Object (upval)
 				Object:Destroy()
 			end)
-			Flag2 = true
-			IsUploadFailed = false
-			Callback({
-				status = "Failed",
-				error = "LoadFailed",
-				durations = table.clone(Tbl)
-			})
+			fail("LoadFailed")
 			
 			return
 		else
-			Flag2 = true
-			IsUploadFailed = true
-			Callback({
-				status = "Failed",
-				error = "UploadFailed",
-				durations = table.clone(Tbl)
-			})
+			fail("UploadFailed")
 		end
 	end
 	
@@ -308,6 +321,10 @@ return function(Object, p1, Callback)
 			if Callback1 ~= nil then
 				Callback1()
 			end
-		end
+		end,
+		getStep = if FFlagBuildChatAttachmentTelemetryModule then function()
+			-- upvalues: v3 (ref)
+			return v3
+		end else nil
 	}
 end

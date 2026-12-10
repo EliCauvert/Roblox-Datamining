@@ -3,6 +3,8 @@ local Parent = FriendsCalling.Parent
 local Players = game:GetService("Players")
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
+local FFlagFriendsCallingBugBashReportInChatModule = require(FriendsCalling.Flags.FFlagFriendsCallingBugBashReportInChat)
+local GetBugBashReportStoreModule = if FFlagFriendsCallingBugBashReportInChatModule then require(FriendsCalling.Stores.GetBugBashReportStore) else nil
 local GetRecentCallsStoreModule = require(FriendsCalling.Stores.GetRecentCallsStore)
 local LoggerModule = require(FriendsCalling.Logger)
 local GetBugBashParticipantsModule = require(FriendsCalling.Utils.getBugBashParticipants)
@@ -13,9 +15,12 @@ local UseSignalStateFunction = SignalsReactModule.useSignalState
 local config = { caller = "Caller", callee = "Callee" }
 
 return function(p1)
-	-- upvalues: UseSignalStateFunction (copy), GetRecentCallsStoreModule (copy), ReactModule (copy), GetLocalUserIdModule (copy), GetBugBashParticipantsModule (copy), config (copy), Players (copy), SubmitBugBashReportModule (copy), LoggerModule (copy)
+	-- upvalues: UseSignalStateFunction (copy), GetRecentCallsStoreModule (copy), ReactModule (copy), FFlagFriendsCallingBugBashReportInChatModule (copy), GetBugBashReportStoreModule (copy), GetLocalUserIdModule (copy), GetBugBashParticipantsModule (copy), config (copy), Players (copy), SubmitBugBashReportModule (copy), LoggerModule (copy)
 	local UseSignalStateResult = UseSignalStateFunction(GetRecentCallsStoreModule(false).getRecentCalls)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
+	local BugBashReportStoreModule = if FFlagFriendsCallingBugBashReportInChatModule and GetBugBashReportStoreModule then GetBugBashReportStoreModule(false) else nil
+	local UseSignalStateResult1 = if FFlagFriendsCallingBugBashReportInChatModule and BugBashReportStoreModule then UseSignalStateFunction(BugBashReportStoreModule.getIsOpen) else false
+	local UseSignalStateResult2 = if FFlagFriendsCallingBugBashReportInChatModule then UseSignalStateResult1 else UseStateResult
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState("")
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState({})
 	local UseStateResult4, UseStateResult2_3 = ReactModule.useState(nil)
@@ -65,7 +70,7 @@ return function(p1)
 	return {
 		displayOrder = p1.displayOrder,
 		isAutoFocusRoot = p1.isInExperience,
-		isOpen = UseStateResult,
+		isOpen = UseSignalStateResult2,
 		onOpen = ReactModule.useCallback(function()
 			-- upvalues: UseStateResult2_3 (copy), UseStateResult2_4 (copy), UseStateResult2 (copy)
 			UseStateResult2_3(nil)
@@ -73,9 +78,17 @@ return function(p1)
 			UseStateResult2(true)
 		end, {}),
 		onClose = ReactModule.useCallback(function()
-			-- upvalues: UseStateResult2 (copy)
-			UseStateResult2(false)
-		end, {}),
+			-- upvalues: FFlagFriendsCallingBugBashReportInChatModule (upval), BugBashReportStoreModule (copy), UseStateResult2_3 (copy), UseStateResult2_4 (copy), UseStateResult2 (copy)
+			if FFlagFriendsCallingBugBashReportInChatModule and BugBashReportStoreModule then
+				UseStateResult2_3(nil)
+				UseStateResult2_4(nil)
+				BugBashReportStoreModule.close()
+				
+				return
+			else
+				UseStateResult2(false)
+			end
+		end, { BugBashReportStoreModule }),
 		description = UseStateResult1,
 		onDescriptionChanged = UseStateResult2_1,
 		recentCallCount = #RecentCalls,

@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("BuildChatCardCarouselDev", false)
+﻿return game:DefineFastFlag("BuildChatCardCarousel", false)

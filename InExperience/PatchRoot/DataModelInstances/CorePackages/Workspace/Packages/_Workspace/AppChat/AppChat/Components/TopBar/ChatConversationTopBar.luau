@@ -20,6 +20,8 @@ local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagFriendsCallingClientGateDEV = SharedFlagsModule.FFlagFriendsCallingClientGate_DEV
 local FFlagFriendsCallingAlwaysShowCallButton = SharedFlagsModule.FFlagFriendsCallingAlwaysShowCallButton
 local FFlagFriendsCallingDebugTraceLuaModule = require(Parent.FriendsCalling.FFlagFriendsCallingDebugTraceLua)
+local FFlagFriendsCallingBugBashReportInChatModule = require(Parent.FriendsCalling.FFlagFriendsCallingBugBashReportInChat)
+local BugBashReportButtonModule = if FFlagFriendsCallingBugBashReportInChatModule then require(Parent.FriendsCalling.BugBashReportButton) else nil
 local FriendsCallingTelemetrySurfaceModule = require(Parent.FriendsCalling.FriendsCallingTelemetrySurface)
 local UseIsCallButtonEligibleModule = if FFlagFriendsCallingClientGateDEV then require(AppChat.Hooks.useIsCallButtonEligible) else nil
 local UseIsCallButtonDisabledModule = if FFlagFriendsCallingClientGateDEV then require(Parent.FriendsCalling.useIsCallButtonDisabled) else nil
@@ -32,7 +34,7 @@ local function noOp()
 end
 
 return function(p1)
-	-- upvalues: GetTopBarStoreModule (copy), UseSignalStateFunction (copy), FFlagFriendsCallingClientGateDEV (copy), UseIsCallButtonEligibleModule (copy), UseIsCallButtonDisabledModule (copy), UseChatPlacementContextFunction (copy), UseLocalizationFunction (copy), AppHeaderBarModule (copy), CreateBackFuncModule (copy), StartConversationCallModule (copy), ReactModule (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FFlagFriendsCallingAlwaysShowCallButton (copy), GetFFlagIsSquadEnabledFunction (copy), FoundationModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), SquadComponentAccessWrapperModule (copy), SquadJoinButtonModule (copy), EnumScreensModule (copy), SquadButtonSourceEnum (copy), HeaderBarTitleLeftAlignedModule (copy), ChatTopBarBaseModule (copy), noOp (copy)
+	-- upvalues: GetTopBarStoreModule (copy), UseSignalStateFunction (copy), FFlagFriendsCallingClientGateDEV (copy), UseIsCallButtonEligibleModule (copy), UseIsCallButtonDisabledModule (copy), UseChatPlacementContextFunction (copy), UseLocalizationFunction (copy), AppHeaderBarModule (copy), CreateBackFuncModule (copy), StartConversationCallModule (copy), ReactModule (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FFlagFriendsCallingAlwaysShowCallButton (copy), GetFFlagIsSquadEnabledFunction (copy), FoundationModule (copy), FFlagFriendsCallingBugBashReportInChatModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), BugBashReportButtonModule (copy), SquadComponentAccessWrapperModule (copy), SquadJoinButtonModule (copy), EnumScreensModule (copy), SquadButtonSourceEnum (copy), HeaderBarTitleLeftAlignedModule (copy), ChatTopBarBaseModule (copy), noOp (copy)
 	local ScreenName = p1.screenName
 	local Navigation = p1.navigation
 	local UseSignalStateResult = UseSignalStateFunction((GetTopBarStoreModule(false).getScreenTopBar(ScreenName)))
@@ -66,16 +68,20 @@ return function(p1)
 	local UseIsCallButtonEligibleModuleResult1 = FFlagFriendsCallingClientGateDEV and (ConversationId ~= nil and (UseIsCallButtonEligibleModuleResult or FFlagFriendsCallingAlwaysShowCallButton))
 	local HasConversationId: boolean = not FFlagFriendsCallingClientGateDEV and (GetFFlagIsSquadEnabledFunction() and ConversationId ~= nil)
 	local RenderRight = if UseIsCallButtonEligibleModuleResult1 and UseResult then function()
-		-- upvalues: ReactModule (upval), FoundationModule (upval), UseResult (copy), UseIsCallButtonDisabledModuleResult (copy), FFlagFriendsCallingAlwaysShowCallButton (upval), UseIsCallButtonEligibleModuleResult (copy), FFlagDebugAppChatEnableDomLocatorsModule (upval), DomLocatorsModule (upval)
-		return ReactModule.createElement(FoundationModule.View, { tag = "row align-x-right align-y-center auto-xy" }, {
+		-- upvalues: ReactModule (upval), FoundationModule (upval), FFlagFriendsCallingBugBashReportInChatModule (upval), UseResult (copy), UseIsCallButtonDisabledModuleResult (copy), FFlagFriendsCallingAlwaysShowCallButton (upval), UseIsCallButtonEligibleModuleResult (copy), FFlagDebugAppChatEnableDomLocatorsModule (upval), DomLocatorsModule (upval), BugBashReportButtonModule (upval)
+		return ReactModule.createElement(FoundationModule.View, {
+			tag = if FFlagFriendsCallingBugBashReportInChatModule then "row align-x-right align-y-center gap-xsmall auto-xy" else "row align-x-right align-y-center auto-xy"
+		}, {
 			CallButton = ReactModule.createElement(FoundationModule.IconButton, {
 				isCircular = true,
 				icon = FoundationModule.Enums.IconName.Phone,
 				size = FoundationModule.Enums.InputSize.Medium,
 				onActivated = UseResult,
 				isDisabled = UseIsCallButtonDisabledModuleResult or FFlagFriendsCallingAlwaysShowCallButton and not UseIsCallButtonEligibleModuleResult,
-				testId = if FFlagDebugAppChatEnableDomLocatorsModule then DomLocatorsModule.chatConversationTopBarButton("call") else nil
-			})
+				testId = if FFlagDebugAppChatEnableDomLocatorsModule then DomLocatorsModule.chatConversationTopBarButton("call") else nil,
+				LayoutOrder = if FFlagFriendsCallingBugBashReportInChatModule then 1 else nil
+			}),
+			BugBashReport = if FFlagFriendsCallingBugBashReportInChatModule and BugBashReportButtonModule then ReactModule.createElement(BugBashReportButtonModule, { LayoutOrder = 2 }) else nil
 		})
 	end elseif HasConversationId then function()
 		-- upvalues: ReactModule (upval), FoundationModule (upval), SquadComponentAccessWrapperModule (upval), ConversationId (copy), SquadJoinButtonModule (upval), Navigation (copy), EnumScreensModule (upval), SquadButtonSourceEnum (upval), UseChatPlacementContextResult (copy)

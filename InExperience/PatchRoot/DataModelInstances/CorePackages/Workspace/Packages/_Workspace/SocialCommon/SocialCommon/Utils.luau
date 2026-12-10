@@ -7,6 +7,7 @@
 	convertToFoundationPresenceEnum = require(script.convertToFoundationPresenceEnum),
 	InputUtilities = require(script.InputUtilities),
 	isPresenceInGame = require(script.isPresenceInGame),
+	toSubjectPresence = require(script.toSubjectPresence),
 	simpleUrlDecode = require(script.simpleUrlDecode),
 	buildApiSiteUrl = require(script.buildApiSiteUrl),
 	userIdExists = require(script.userIdExists),

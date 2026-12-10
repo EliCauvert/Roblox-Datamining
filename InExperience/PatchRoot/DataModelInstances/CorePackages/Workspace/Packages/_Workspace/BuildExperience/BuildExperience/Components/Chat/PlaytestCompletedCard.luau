@@ -6,7 +6,6 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local ChatCardPriorityModule = require(script.Parent.ChatCardEmphasis.ChatCardPriority)
 local UseChatCardEmphasisModule = require(script.Parent.ChatCardEmphasis.useChatCardEmphasis)
-local FFlagBuildExperienceChatCardEmphasisModule = require(BuildExperience.Flags.FFlagBuildExperienceChatCardEmphasis)
 local FFlagBuildExperiencePlaytestCardPublishCtaModule = require(BuildExperience.Flags.FFlagBuildExperiencePlaytestCardPublishCta)
 local Button = FoundationModule.Button
 local IconName = FoundationModule.Enums.IconName
@@ -17,7 +16,7 @@ local FillBehavior = FoundationModule.Enums.FillBehavior
 local InputSize = FoundationModule.Enums.InputSize
 
 return function(Frame)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildExperiencePlaytestCardPublishCtaModule (copy), FFlagBuildExperienceChatCardEmphasisModule (copy), UseChatCardEmphasisModule (copy), ChatCardPriorityModule (copy), ReactModule (copy), View (copy), Button (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), FillBehavior (copy), Text (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildExperiencePlaytestCardPublishCtaModule (copy), UseChatCardEmphasisModule (copy), ChatCardPriorityModule (copy), ReactModule (copy), View (copy), Button (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), FillBehavior (copy), Text (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		description = LocalizationStringsModule.CHAT_COMPLETED_GAME_CREATION_DESCRIPTION,
 		playtest = LocalizationStringsModule.CHAT_PLAYTEST,
@@ -26,7 +25,7 @@ return function(Frame)
 	})
 	local IsIsLoading = Frame.isLoading == true
 	local IsIsPlaytestDisabled = Frame.isPlaytestDisabled == true
-	local UseChatCardEmphasisModuleResult = if FFlagBuildExperienceChatCardEmphasisModule then UseChatCardEmphasisModule(if IsIsPlaytestDisabled then nil else ChatCardPriorityModule.PlaytestCompleted) else nil
+	local UseChatCardEmphasisModuleResult = UseChatCardEmphasisModule(if IsIsPlaytestDisabled then nil else ChatCardPriorityModule.PlaytestCompleted)
 	local OnPublish = Frame.onPublish
 	
 	return ReactModule.createElement(View, {

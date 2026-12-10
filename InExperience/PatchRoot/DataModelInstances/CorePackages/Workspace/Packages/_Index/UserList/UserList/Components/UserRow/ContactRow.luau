@@ -1,6 +1,7 @@
 ﻿local UserList = script:FindFirstAncestor("UserList")
 local Parent = UserList.Parent
 local ReactModule = require(Parent.React)
+local FFlagUserRowCtaAnalytics = require(Parent.SharedFlags).FFlagUserRowCtaAnalytics
 local _ = require(UserList.Common.Types)
 local _ = require(UserList.Common.Enums)
 local BaseRowModule = require(script.Parent.BaseRow)
@@ -9,11 +10,16 @@ local FFlagUserListSurfaceExtensions = require(Parent.SharedFlags).FFlagUserList
 local FFlagProfilePlatformSeededPymk = require(Parent.SharedFlags).FFlagProfilePlatformSeededPymk
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseContactsDataModule (copy), ReactModule (copy), BaseRowModule (copy), FFlagUserListSurfaceExtensions (copy), FFlagProfilePlatformSeededPymk (copy)
+	-- upvalues: UseContactsDataModule (copy), ReactModule (copy), BaseRowModule (copy), FFlagUserRowCtaAnalytics (copy), FFlagUserListSurfaceExtensions (copy), FFlagProfilePlatformSeededPymk (copy)
 	local UseContactsDataModuleResult = UseContactsDataModule(p1.entityId)
 	
 	return if UseContactsDataModuleResult == nil then nil else ReactModule.createElement(BaseRowModule, {
 		avatarThumbnailUrl = UseContactsDataModuleResult.avatarThumbnailUrl,
+		analytics = if FFlagUserRowCtaAnalytics then p1.analytics else nil,
+		analyticsIndex = if FFlagUserRowCtaAnalytics then p1.analyticsIndex else nil,
+		analyticsTargetId = if FFlagUserRowCtaAnalytics then p1.entityId else nil,
+		isSelfProfileCta = if FFlagUserRowCtaAnalytics then p1.isSelfProfileCta else nil,
+		onCtaActivated = if FFlagUserRowCtaAnalytics then p1.onCtaActivated else nil,
 		title = UseContactsDataModuleResult.name,
 		layoutMode = p1.layoutMode,
 		onActivated = p1.onActivated,

@@ -55,5 +55,8 @@ return {
 	end,
 	getFileName = function(p1)
 		return if p1.type == "resource" and string.sub(p1.resource.uri, 1, 12) == "picked-file:" then string.match(p1.resource.uri, "^[^/]*/(.+)$") else nil
+	end,
+	getId = function(p1)
+		return if p1.type == "resource" and string.sub(p1.resource.uri, 1, 12) == "picked-file:" then string.match(p1.resource.uri, "^[^/]*", 13) else nil
 	end
 }

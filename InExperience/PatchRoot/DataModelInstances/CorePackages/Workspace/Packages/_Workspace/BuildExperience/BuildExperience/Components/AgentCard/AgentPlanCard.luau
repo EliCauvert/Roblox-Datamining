@@ -11,7 +11,6 @@ local GetMarkdownRendererPropsModule = require(BuildExperience.utils.getMarkdown
 local FFlagBuildExperienceMarkdownCommonMarkProfileModule = require(BuildExperience.Flags.FFlagBuildExperienceMarkdownCommonMarkProfile)
 local ChatCardPriorityModule = require(BuildExperience.Components.Chat.ChatCardEmphasis.ChatCardPriority)
 local UseChatCardEmphasisModule = require(BuildExperience.Components.Chat.ChatCardEmphasis.useChatCardEmphasis)
-local FFlagBuildExperienceChatCardEmphasisModule = require(BuildExperience.Flags.FFlagBuildExperienceChatCardEmphasis)
 local Button = FoundationModule.Button
 local Sheet = FoundationModule.Sheet
 local Text = FoundationModule.Text
@@ -68,14 +67,14 @@ local function AgentPlanSheet(p1)
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), FFlagBuildExperienceChatCardEmphasisModule (copy), UseChatCardEmphasisModule (copy), ChatCardPriorityModule (copy), AgentCardModule (copy), AgentCardActionsModule (copy), Button (copy), InputSize (copy), ButtonVariant (copy), FillBehavior (copy), AgentPlanSheet (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), UseChatCardEmphasisModule (copy), ChatCardPriorityModule (copy), AgentCardModule (copy), AgentCardActionsModule (copy), Button (copy), InputSize (copy), ButtonVariant (copy), FillBehavior (copy), AgentPlanSheet (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		build = LocalizationStringsModule.AGENT_PLAN_BUILD,
 		view = LocalizationStringsModule.AGENT_PLAN_VIEW
 	})
 	local TestId = p1.testId or "agent-plan-card"
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
-	local UseChatCardEmphasisModuleResult = if FFlagBuildExperienceChatCardEmphasisModule then UseChatCardEmphasisModule(if p1.isBuildDisabled == true then nil else ChatCardPriorityModule.AgentProposal) else nil
+	local UseChatCardEmphasisModuleResult = UseChatCardEmphasisModule(if p1.isBuildDisabled == true then nil else ChatCardPriorityModule.AgentProposal)
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Card = ReactModule.createElement(AgentCardModule, {

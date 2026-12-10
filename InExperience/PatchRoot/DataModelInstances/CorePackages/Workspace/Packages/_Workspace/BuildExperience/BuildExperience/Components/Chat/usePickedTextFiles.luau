@@ -6,6 +6,7 @@ local UsePickFilesModule = require(script.Parent.usePickFiles)
 local FFlagBuildChatPickAnyTextFileTypeModule = require(BuildExperience.Flags.FFlagBuildChatPickAnyTextFileType)
 local FFlagBuildChatTextFilePickerExtraExtensionsModule = require(BuildExperience.Flags.FFlagBuildChatTextFilePickerExtraExtensions)
 local FFlagBuildChatCapturesMaxImagesMessageModule = require(BuildExperience.Flags.FFlagBuildChatCapturesMaxImagesMessage)
+local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
 local PickerOptions = {
 	Source = "Files",
 	Extensions = if FFlagBuildChatTextFilePickerExtraExtensionsModule then GetTextFilePickerExtensionsModule(game:GetService("UserInputService"):GetPlatform()) else { "txt", "md" },
@@ -18,11 +19,12 @@ local PickerOptions = {
 }
 
 return function(p1)
-	-- upvalues: UsePickFilesModule (copy), PickerOptions (copy), GetRemainingResourceAttachmentsModule (copy), FFlagBuildChatCapturesMaxImagesMessageModule (copy)
+	-- upvalues: UsePickFilesModule (copy), PickerOptions (copy), GetRemainingResourceAttachmentsModule (copy), FFlagBuildChatCapturesMaxImagesMessageModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy)
 	return UsePickFilesModule({
 		pickerOptions = PickerOptions,
 		remainingCount = GetRemainingResourceAttachmentsModule(p1.resourceAttachments),
 		onAddPickedFiles = p1.onAddPickedTextFiles,
-		onPickAtLimit = if FFlagBuildChatCapturesMaxImagesMessageModule then p1.onPickAtLimit else nil
+		onPickAtLimit = if FFlagBuildChatCapturesMaxImagesMessageModule then p1.onPickAtLimit else nil,
+		onPickFinished = if FFlagBuildChatAttachmentTelemetryModule then p1.onPickFinished else nil
 	})
 end

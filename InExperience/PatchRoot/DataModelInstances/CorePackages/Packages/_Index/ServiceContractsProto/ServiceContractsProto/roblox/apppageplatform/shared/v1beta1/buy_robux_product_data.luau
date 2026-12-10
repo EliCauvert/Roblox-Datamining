@@ -74,45 +74,45 @@ function Module.decode(Buf)
 	local v1 = 0
 	while v1 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v32 = ProtoModule.readTag(Buf, v1)
+		Tag, Tag2, v34 = ProtoModule.readTag(Buf, v1)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 3 then
-				NewModule.robux_amount, v32 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.robux_amount, v34 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 4 then
-				NewModule.non_promotional_platform_robux_amount, v32 = ProtoModule.readVarIntI64(Buf, v1)
+				NewModule.non_promotional_platform_robux_amount, v34 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 8 then
 				local VarInt
-				VarInt, v32 = ProtoModule.readVarInt(Buf, v1)
+				VarInt, v34 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.is_call_to_action = VarInt ~= 0
 			else
 				local _
-				_, v32 = ProtoModule.readVarInt(Buf, v1)
+				_, v34 = ProtoModule.readVarInt(Buf, v1)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v32 = ProtoModule.readBuffer(Buf, v1)
+				Buffer1, v34 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.product_id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v32 = ProtoModule.readBuffer(Buf, v1)
+				Buffer2, v34 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.provider_product_id = buffer.tostring(Buffer2)
 			elseif Tag == 5 then
 				local Buffer3
-				Buffer3, v32 = ProtoModule.readBuffer(Buf, v1)
+				Buffer3, v34 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.display_price = buffer.tostring(Buffer3)
 			elseif Tag == 6 then
 				local Buffer4
-				Buffer4, v32 = ProtoModule.readBuffer(Buf, v1)
+				Buffer4, v34 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.display_name = buffer.tostring(Buffer4)
 			elseif Tag == 7 then
 				local Buffer5
-				Buffer5, v32 = ProtoModule.readBuffer(Buf, v1)
+				Buffer5, v34 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.inline_badge = t.BuyRobuxInlineBadgeData.decode(Buffer5)
 			elseif Tag == 9 then
 				local Buffer6
-				Buffer6, v32 = ProtoModule.readBuffer(Buf, v1)
+				Buffer6, v34 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.bonus_robux = t.BuyRobuxBonusRobuxData.decode(Buffer6)
 			else
 				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v1)
@@ -120,10 +120,10 @@ function Module.decode(Buf)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v32 = ProtoModule.readFixed32(Buf, v1)
+			_, v34 = ProtoModule.readFixed32(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v32 = ProtoModule.readFixed64(Buf, v1)
+			_, v34 = ProtoModule.readFixed64(Buf, v1)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -267,19 +267,19 @@ function Module1.decode(Buf)
 	local v2 = 0
 	while v2 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v56 = ProtoModule.readTag(Buf, v2)
+		Tag, Tag2, v58 = ProtoModule.readTag(Buf, v2)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v56 = ProtoModule.readVarInt(Buf, v2)
+			_, v58 = ProtoModule.readVarInt(Buf, v2)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v56 = ProtoModule.readBuffer(Buf, v2)
+				Buffer1, v58 = ProtoModule.readBuffer(Buf, v2)
 				NewModule.name = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v56 = ProtoModule.readBuffer(Buf, v2)
+				Buffer2, v58 = ProtoModule.readBuffer(Buf, v2)
 				NewModule.variant = buffer.tostring(Buffer2)
 			else
 				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v2)
@@ -287,10 +287,10 @@ function Module1.decode(Buf)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v56 = ProtoModule.readFixed32(Buf, v2)
+			_, v58 = ProtoModule.readFixed32(Buf, v2)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v56 = ProtoModule.readFixed64(Buf, v2)
+			_, v58 = ProtoModule.readFixed64(Buf, v2)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -366,19 +366,19 @@ function Module2.decode(Buf)
 	local v3 = 0
 	while v3 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v76 = ProtoModule.readTag(Buf, v3)
+		Tag, Tag2, v78 = ProtoModule.readTag(Buf, v3)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v76 = ProtoModule.readVarInt(Buf, v3)
+			_, v78 = ProtoModule.readVarInt(Buf, v3)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v76 = ProtoModule.readBuffer(Buf, v3)
+				Buffer1, v78 = ProtoModule.readBuffer(Buf, v3)
 				NewModule.icon = t.BuyRobuxIconData.decode(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v76 = ProtoModule.readBuffer(Buf, v3)
+				Buffer2, v78 = ProtoModule.readBuffer(Buf, v3)
 				NewModule.text = buffer.tostring(Buffer2)
 			else
 				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v3)
@@ -386,10 +386,10 @@ function Module2.decode(Buf)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v76 = ProtoModule.readFixed32(Buf, v3)
+			_, v78 = ProtoModule.readFixed32(Buf, v3)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v76 = ProtoModule.readFixed64(Buf, v3)
+			_, v78 = ProtoModule.readFixed64(Buf, v3)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -470,23 +470,23 @@ function Module3.decode(Buf)
 	local v4 = 0
 	while v4 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v98 = ProtoModule.readTag(Buf, v4)
+		Tag, Tag2, v100 = ProtoModule.readTag(Buf, v4)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.amount, v98 = ProtoModule.readVarIntI64(Buf, v4)
+				NewModule.amount, v100 = ProtoModule.readVarIntI64(Buf, v4)
 			else
 				local _
-				_, v98 = ProtoModule.readVarInt(Buf, v4)
+				_, v100 = ProtoModule.readVarInt(Buf, v4)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 2 then
 				local Buffer1
-				Buffer1, v98 = ProtoModule.readBuffer(Buf, v4)
+				Buffer1, v100 = ProtoModule.readBuffer(Buf, v4)
 				NewModule.icon = t.BuyRobuxIconData.decode(Buffer1)
 			elseif Tag == 3 then
 				local Buffer2
-				Buffer2, v98 = ProtoModule.readBuffer(Buf, v4)
+				Buffer2, v100 = ProtoModule.readBuffer(Buf, v4)
 				NewModule.text = buffer.tostring(Buffer2)
 			else
 				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v4)
@@ -494,10 +494,10 @@ function Module3.decode(Buf)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v98 = ProtoModule.readFixed32(Buf, v4)
+			_, v100 = ProtoModule.readFixed32(Buf, v4)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v98 = ProtoModule.readFixed64(Buf, v4)
+			_, v100 = ProtoModule.readFixed64(Buf, v4)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -556,7 +556,8 @@ function Module4.new(p1)
 		strikethrough_display_price = if p1 == nil or p1.strikethrough_display_price == nil then nil else p1.strikethrough_display_price,
 		is_redirect = p1 ~= nil and p1.is_redirect ~= nil and p1.is_redirect,
 		button_text = if p1 == nil or p1.button_text == nil then "" else p1.button_text,
-		title = if p1 == nil or p1.title == nil then "" else p1.title
+		title = if p1 == nil or p1.title == nil then "" else p1.title,
+		billing_period_selection = if p1 == nil or p1.billing_period_selection == nil then nil else p1.billing_period_selection
 	}, Module4))
 end
 
@@ -604,6 +605,11 @@ function Module4:encode()
 		local WriteTagResult9, WriteTagResult2_8 = ProtoModule.writeTag(Buf, Count, 12, ProtoModule.wireTypes.lengthDelimited)
 		Buf, Count = ProtoModule.writeString(WriteTagResult9, WriteTagResult2_8, self.title)
 	end
+	if self.billing_period_selection ~= nil then
+		local EncodeResult = self.billing_period_selection:encode()
+		local WriteTagResult10, WriteTagResult2_9 = ProtoModule.writeTag(Buf, Count, 13, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeBuffer(WriteTagResult10, WriteTagResult2_9, EncodeResult, buffer.len(EncodeResult))
+	end
 	local Buf1 = buffer.create(Count)
 	buffer.copy(Buf1, 0, Buf, 0, Count)
 	
@@ -616,58 +622,62 @@ function Module4.decode(Buf)
 	local v5 = 0
 	while v5 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v132 = ProtoModule.readTag(Buf, v5)
+		Tag, Tag2, v137 = ProtoModule.readTag(Buf, v5)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 4 then
 				local VarInt
-				VarInt, v132 = ProtoModule.readVarInt(Buf, v5)
+				VarInt, v137 = ProtoModule.readVarInt(Buf, v5)
 				NewModule.is_free_trial = VarInt ~= 0
 			elseif Tag == 7 then
-				NewModule.robux_amount, v132 = ProtoModule.readVarIntI64(Buf, v5)
+				NewModule.robux_amount, v137 = ProtoModule.readVarIntI64(Buf, v5)
 			elseif Tag == 9 then
 				local VarInt1
-				VarInt1, v132 = ProtoModule.readVarInt(Buf, v5)
+				VarInt1, v137 = ProtoModule.readVarInt(Buf, v5)
 				NewModule.is_redirect = VarInt1 ~= 0
 			else
 				local _
-				_, v132 = ProtoModule.readVarInt(Buf, v5)
+				_, v137 = ProtoModule.readVarInt(Buf, v5)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v132 = ProtoModule.readBuffer(Buf, v5)
+				Buffer1, v137 = ProtoModule.readBuffer(Buf, v5)
 				NewModule.product_id = buffer.tostring(Buffer1)
 			elseif Tag == 5 then
 				local Buffer2
-				Buffer2, v132 = ProtoModule.readBuffer(Buf, v5)
+				Buffer2, v137 = ProtoModule.readBuffer(Buf, v5)
 				NewModule.display_price = buffer.tostring(Buffer2)
 			elseif Tag == 6 then
 				local Buffer3
-				Buffer3, v132 = ProtoModule.readBuffer(Buf, v5)
+				Buffer3, v137 = ProtoModule.readBuffer(Buf, v5)
 				table.insert(NewModule.benefits, t.BuyRobuxSubscriptionBenefitData.decode(Buffer3))
 			elseif Tag == 8 then
 				local Buffer4
-				Buffer4, v132 = ProtoModule.readBuffer(Buf, v5)
+				Buffer4, v137 = ProtoModule.readBuffer(Buf, v5)
 				NewModule.strikethrough_display_price = buffer.tostring(Buffer4)
 			elseif Tag == 11 then
 				local Buffer5
-				Buffer5, v132 = ProtoModule.readBuffer(Buf, v5)
+				Buffer5, v137 = ProtoModule.readBuffer(Buf, v5)
 				NewModule.button_text = buffer.tostring(Buffer5)
 			elseif Tag == 12 then
 				local Buffer6
-				Buffer6, v132 = ProtoModule.readBuffer(Buf, v5)
+				Buffer6, v137 = ProtoModule.readBuffer(Buf, v5)
 				NewModule.title = buffer.tostring(Buffer6)
+			elseif Tag == 13 then
+				local Buffer7
+				Buffer7, v137 = ProtoModule.readBuffer(Buf, v5)
+				NewModule.billing_period_selection = t.BuyRobuxSubscriptionBillingPeriodSelectionData.decode(Buffer7)
 			else
 				local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, v5)
 				v5 = VarInt2_1 + VarInt2
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v132 = ProtoModule.readFixed32(Buf, v5)
+			_, v137 = ProtoModule.readFixed32(Buf, v5)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v132 = ProtoModule.readFixed64(Buf, v5)
+			_, v137 = ProtoModule.readFixed64(Buf, v5)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -709,6 +719,9 @@ function Module4:jsonEncode()
 	end
 	if self.title ~= nil and self.title ~= "" then
 		t.title = self.title
+	end
+	if self.billing_period_selection ~= nil then
+		t.billingPeriodSelection = self.billing_period_selection:jsonEncode()
 	end
 	return t
 end
@@ -770,6 +783,12 @@ function Module4:jsonDecode()
 	if self.title ~= nil then
 		NewModule.title = self.title
 	end
+	if self.billing_period_selection ~= nil then
+		NewModule.billing_period_selection = t.BuyRobuxSubscriptionBillingPeriodSelectionData.jsonDecode(self.billing_period_selection)
+	end
+	if self.billingPeriodSelection ~= nil then
+		NewModule.billing_period_selection = t.BuyRobuxSubscriptionBillingPeriodSelectionData.jsonDecode(self.billingPeriodSelection)
+	end
 	return NewModule
 end
 
@@ -785,12 +804,413 @@ Module5.__index = Module5
 function Module5.new(p1)
 	-- upvalues: Module5 (copy)
 	return (setmetatable({
-		icon = if p1 == nil or p1.icon == nil then nil else p1.icon,
-		text = if p1 == nil or p1.text == nil then "" else p1.text
+		title = if p1 == nil or p1.title == nil then "" else p1.title,
+		description = if p1 == nil or p1.description == nil then "" else p1.description,
+		best_value_text = if p1 == nil or p1.best_value_text == nil then "" else p1.best_value_text,
+		options = if p1 == nil or p1.options == nil then {} else p1.options,
+		terms_url_path = if p1 == nil or p1.terms_url_path == nil then "" else p1.terms_url_path
 	}, Module5))
 end
 
 function Module5:encode()
+	-- upvalues: ProtoModule (copy)
+	local Buf = buffer.create(0)
+	local Count = 0
+	
+	if self.title ~= nil and self.title ~= "" then
+		local WriteTagResult, WriteTagResult2 = ProtoModule.writeTag(Buf, Count, 1, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult, WriteTagResult2, self.title)
+	end
+	if self.description ~= nil and self.description ~= "" then
+		local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult1, WriteTagResult2_1, self.description)
+	end
+	if self.best_value_text ~= nil and self.best_value_text ~= "" then
+		local WriteTagResult3, WriteTagResult2_2 = ProtoModule.writeTag(Buf, Count, 3, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult3, WriteTagResult2_2, self.best_value_text)
+	end
+	if self.options ~= nil and #self.options > 0 then
+		for _, option in self.options do
+			local EncodeResult = option:encode()
+			local WriteTagResult4, WriteTagResult2_3 = ProtoModule.writeTag(Buf, Count, 4, ProtoModule.wireTypes.lengthDelimited)
+			Buf, Count = ProtoModule.writeBuffer(WriteTagResult4, WriteTagResult2_3, EncodeResult, buffer.len(EncodeResult))
+		end
+	end
+	if self.terms_url_path ~= nil and self.terms_url_path ~= "" then
+		local WriteTagResult5, WriteTagResult2_4 = ProtoModule.writeTag(Buf, Count, 5, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult5, WriteTagResult2_4, self.terms_url_path)
+	end
+	local Buf1 = buffer.create(Count)
+	buffer.copy(Buf1, 0, Buf, 0, Count)
+	
+	return Buf1
+end
+
+function Module5.decode(Buf)
+	-- upvalues: Module5 (copy), ProtoModule (copy), t (copy)
+	local NewModule = Module5.new()
+	local v6 = 0
+	while v6 < buffer.len(Buf) do
+		local Tag, Tag2
+		Tag, Tag2, v172 = ProtoModule.readTag(Buf, v6)
+		
+		if Tag2 == ProtoModule.wireTypes.varint then
+			local _
+			_, v172 = ProtoModule.readVarInt(Buf, v6)
+		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
+			if Tag == 1 then
+				local Buffer1
+				Buffer1, v172 = ProtoModule.readBuffer(Buf, v6)
+				NewModule.title = buffer.tostring(Buffer1)
+			elseif Tag == 2 then
+				local Buffer2
+				Buffer2, v172 = ProtoModule.readBuffer(Buf, v6)
+				NewModule.description = buffer.tostring(Buffer2)
+			elseif Tag == 3 then
+				local Buffer3
+				Buffer3, v172 = ProtoModule.readBuffer(Buf, v6)
+				NewModule.best_value_text = buffer.tostring(Buffer3)
+			elseif Tag == 4 then
+				local Buffer4
+				Buffer4, v172 = ProtoModule.readBuffer(Buf, v6)
+				table.insert(NewModule.options, t.BuyRobuxSubscriptionBillingPeriodOptionData.decode(Buffer4))
+			elseif Tag == 5 then
+				local Buffer5
+				Buffer5, v172 = ProtoModule.readBuffer(Buf, v6)
+				NewModule.terms_url_path = buffer.tostring(Buffer5)
+			else
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v6)
+				v6 = VarInt2 + VarInt
+			end
+		elseif Tag2 == ProtoModule.wireTypes.i32 then
+			local _
+			_, v172 = ProtoModule.readFixed32(Buf, v6)
+		elseif Tag2 == ProtoModule.wireTypes.i64 then
+			local _
+			_, v172 = ProtoModule.readFixed64(Buf, v6)
+		else
+			error("Unsupported wire type: " .. Tag2)
+		end
+	end
+	return NewModule
+end
+
+function Module5:jsonEncode()
+	local t = {}
+	
+	if self.title ~= nil and self.title ~= "" then
+		t.title = self.title
+	end
+	if self.description ~= nil and self.description ~= "" then
+		t.description = self.description
+	end
+	if self.best_value_text ~= nil and self.best_value_text ~= "" then
+		t.bestValueText = self.best_value_text
+	end
+	if self.options ~= nil and #self.options > 0 then
+		local Options = {}
+		
+		for _, option in self.options do
+			table.insert(Options, option:jsonEncode())
+		end
+		t.options = Options
+	end
+	if self.terms_url_path ~= nil and self.terms_url_path ~= "" then
+		t.termsUrlPath = self.terms_url_path
+	end
+	return t
+end
+
+function Module5:jsonDecode()
+	-- upvalues: Module5 (copy), t (copy)
+	local NewModule = Module5.new()
+	
+	if self.title ~= nil then
+		NewModule.title = self.title
+	end
+	if self.description ~= nil then
+		NewModule.description = self.description
+	end
+	if self.best_value_text ~= nil then
+		NewModule.best_value_text = self.best_value_text
+	end
+	if self.bestValueText ~= nil then
+		NewModule.best_value_text = self.bestValueText
+	end
+	if self.options ~= nil then
+		local Options = {}
+		
+		for _, option in self.options do
+			table.insert(Options, t.BuyRobuxSubscriptionBillingPeriodOptionData.jsonDecode(option))
+		end
+		NewModule.options = Options
+	end
+	if self.terms_url_path ~= nil then
+		NewModule.terms_url_path = self.terms_url_path
+	end
+	if self.termsUrlPath ~= nil then
+		NewModule.terms_url_path = self.termsUrlPath
+	end
+	return NewModule
+end
+
+Module5.descriptor = {
+	name = "BuyRobuxSubscriptionBillingPeriodSelectionData",
+	fullName = "roblox.apppageplatform.shared.v1beta1.BuyRobuxSubscriptionBillingPeriodSelectionData"
+}
+t.BuyRobuxSubscriptionBillingPeriodSelectionData = Module5
+TypeRegistryModule.default:register(t.BuyRobuxSubscriptionBillingPeriodSelectionData)
+local Module6 = {}
+Module6.__index = Module6
+
+function Module6.new(p1)
+	-- upvalues: Module6 (copy)
+	return (setmetatable({
+		product_id = if p1 == nil or p1.product_id == nil then "" else p1.product_id,
+		months = if p1 == nil or p1.months == nil then 0 else p1.months,
+		title = if p1 == nil or p1.title == nil then "" else p1.title,
+		description = if p1 == nil or p1.description == nil then nil else p1.description,
+		display_price = if p1 == nil or p1.display_price == nil then "" else p1.display_price,
+		strikethrough_display_price = if p1 == nil or p1.strikethrough_display_price == nil then nil else p1.strikethrough_display_price,
+		is_best_value = p1 ~= nil and p1.is_best_value ~= nil and p1.is_best_value,
+		is_free_trial = p1 ~= nil and p1.is_free_trial ~= nil and p1.is_free_trial,
+		button_text = if p1 == nil or p1.button_text == nil then "" else p1.button_text,
+		legal_text = if p1 == nil or p1.legal_text == nil then "" else p1.legal_text
+	}, Module6))
+end
+
+function Module6:encode()
+	-- upvalues: ProtoModule (copy)
+	local Buf = buffer.create(0)
+	local Count = 0
+	
+	if self.product_id ~= nil and self.product_id ~= "" then
+		local WriteTagResult, WriteTagResult2 = ProtoModule.writeTag(Buf, Count, 1, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult, WriteTagResult2, self.product_id)
+	end
+	if self.months ~= nil and self.months ~= 0 then
+		local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.varint)
+		Buf, Count = ProtoModule.writeVarInt(WriteTagResult1, WriteTagResult2_1, self.months)
+	end
+	if self.title ~= nil and self.title ~= "" then
+		local WriteTagResult3, WriteTagResult2_2 = ProtoModule.writeTag(Buf, Count, 3, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult3, WriteTagResult2_2, self.title)
+	end
+	if self.description ~= nil then
+		local WriteTagResult4, WriteTagResult2_3 = ProtoModule.writeTag(Buf, Count, 4, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult4, WriteTagResult2_3, self.description)
+	end
+	if self.display_price ~= nil and self.display_price ~= "" then
+		local WriteTagResult5, WriteTagResult2_4 = ProtoModule.writeTag(Buf, Count, 5, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult5, WriteTagResult2_4, self.display_price)
+	end
+	if self.strikethrough_display_price ~= nil then
+		local WriteTagResult7, WriteTagResult2_6 = ProtoModule.writeTag(Buf, Count, 6, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult7, WriteTagResult2_6, self.strikethrough_display_price)
+	end
+	if self.is_best_value then
+		local WriteTagResult9, WriteTagResult2_8 = ProtoModule.writeTag(Buf, Count, 7, ProtoModule.wireTypes.varint)
+		Buf, Count = ProtoModule.writeVarInt(WriteTagResult9, WriteTagResult2_8, if self.is_best_value then 1 else 0)
+	end
+	if self.is_free_trial then
+		local WriteTagResult10, WriteTagResult2_9 = ProtoModule.writeTag(Buf, Count, 8, ProtoModule.wireTypes.varint)
+		Buf, Count = ProtoModule.writeVarInt(WriteTagResult10, WriteTagResult2_9, if self.is_free_trial then 1 else 0)
+	end
+	if self.button_text ~= nil and self.button_text ~= "" then
+		local WriteTagResult6, WriteTagResult2_5 = ProtoModule.writeTag(Buf, Count, 9, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult6, WriteTagResult2_5, self.button_text)
+	end
+	if self.legal_text ~= nil and self.legal_text ~= "" then
+		local WriteTagResult8, WriteTagResult2_7 = ProtoModule.writeTag(Buf, Count, 10, ProtoModule.wireTypes.lengthDelimited)
+		Buf, Count = ProtoModule.writeString(WriteTagResult8, WriteTagResult2_7, self.legal_text)
+	end
+	local Buf1 = buffer.create(Count)
+	buffer.copy(Buf1, 0, Buf, 0, Count)
+	
+	return Buf1
+end
+
+function Module6.decode(Buf)
+	-- upvalues: Module6 (copy), ProtoModule (copy)
+	local NewModule = Module6.new()
+	local v7 = 0
+	while v7 < buffer.len(Buf) do
+		local Tag, Tag2
+		Tag, Tag2, v212 = ProtoModule.readTag(Buf, v7)
+		
+		if Tag2 == ProtoModule.wireTypes.varint then
+			if Tag == 2 then
+				NewModule.months, v212 = ProtoModule.readVarIntI32(Buf, v7)
+			elseif Tag == 7 then
+				local VarInt
+				VarInt, v212 = ProtoModule.readVarInt(Buf, v7)
+				NewModule.is_best_value = VarInt ~= 0
+			elseif Tag == 8 then
+				local VarInt1
+				VarInt1, v212 = ProtoModule.readVarInt(Buf, v7)
+				NewModule.is_free_trial = VarInt1 ~= 0
+			else
+				local _
+				_, v212 = ProtoModule.readVarInt(Buf, v7)
+			end
+		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
+			if Tag == 1 then
+				local Buffer1
+				Buffer1, v212 = ProtoModule.readBuffer(Buf, v7)
+				NewModule.product_id = buffer.tostring(Buffer1)
+			elseif Tag == 3 then
+				local Buffer2
+				Buffer2, v212 = ProtoModule.readBuffer(Buf, v7)
+				NewModule.title = buffer.tostring(Buffer2)
+			elseif Tag == 4 then
+				local Buffer3
+				Buffer3, v212 = ProtoModule.readBuffer(Buf, v7)
+				NewModule.description = buffer.tostring(Buffer3)
+			elseif Tag == 5 then
+				local Buffer4
+				Buffer4, v212 = ProtoModule.readBuffer(Buf, v7)
+				NewModule.display_price = buffer.tostring(Buffer4)
+			elseif Tag == 6 then
+				local Buffer5
+				Buffer5, v212 = ProtoModule.readBuffer(Buf, v7)
+				NewModule.strikethrough_display_price = buffer.tostring(Buffer5)
+			elseif Tag == 9 then
+				local Buffer6
+				Buffer6, v212 = ProtoModule.readBuffer(Buf, v7)
+				NewModule.button_text = buffer.tostring(Buffer6)
+			elseif Tag == 10 then
+				local Buffer7
+				Buffer7, v212 = ProtoModule.readBuffer(Buf, v7)
+				NewModule.legal_text = buffer.tostring(Buffer7)
+			else
+				local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, v7)
+				v7 = VarInt2_1 + VarInt2
+			end
+		elseif Tag2 == ProtoModule.wireTypes.i32 then
+			local _
+			_, v212 = ProtoModule.readFixed32(Buf, v7)
+		elseif Tag2 == ProtoModule.wireTypes.i64 then
+			local _
+			_, v212 = ProtoModule.readFixed64(Buf, v7)
+		else
+			error("Unsupported wire type: " .. Tag2)
+		end
+	end
+	return NewModule
+end
+
+function Module6:jsonEncode()
+	local t = {}
+	
+	if self.product_id ~= nil and self.product_id ~= "" then
+		t.productId = self.product_id
+	end
+	if self.months ~= nil and self.months ~= 0 then
+		t.months = self.months
+	end
+	if self.title ~= nil and self.title ~= "" then
+		t.title = self.title
+	end
+	if self.description ~= nil then
+		t.description = self.description
+	end
+	if self.display_price ~= nil and self.display_price ~= "" then
+		t.displayPrice = self.display_price
+	end
+	if self.strikethrough_display_price ~= nil then
+		t.strikethroughDisplayPrice = self.strikethrough_display_price
+	end
+	if self.is_best_value then
+		t.isBestValue = self.is_best_value
+	end
+	if self.is_free_trial then
+		t.isFreeTrial = self.is_free_trial
+	end
+	if self.button_text ~= nil and self.button_text ~= "" then
+		t.buttonText = self.button_text
+	end
+	if self.legal_text ~= nil and self.legal_text ~= "" then
+		t.legalText = self.legal_text
+	end
+	return t
+end
+
+function Module6:jsonDecode()
+	-- upvalues: Module6 (copy)
+	local NewModule = Module6.new()
+	
+	if self.product_id ~= nil then
+		NewModule.product_id = self.product_id
+	end
+	if self.productId ~= nil then
+		NewModule.product_id = self.productId
+	end
+	if self.months ~= nil then
+		NewModule.months = self.months
+	end
+	if self.title ~= nil then
+		NewModule.title = self.title
+	end
+	if self.description ~= nil then
+		NewModule.description = self.description
+	end
+	if self.display_price ~= nil then
+		NewModule.display_price = self.display_price
+	end
+	if self.displayPrice ~= nil then
+		NewModule.display_price = self.displayPrice
+	end
+	if self.strikethrough_display_price ~= nil then
+		NewModule.strikethrough_display_price = self.strikethrough_display_price
+	end
+	if self.strikethroughDisplayPrice ~= nil then
+		NewModule.strikethrough_display_price = self.strikethroughDisplayPrice
+	end
+	if self.is_best_value ~= nil then
+		NewModule.is_best_value = self.is_best_value
+	end
+	if self.isBestValue ~= nil then
+		NewModule.is_best_value = self.isBestValue
+	end
+	if self.is_free_trial ~= nil then
+		NewModule.is_free_trial = self.is_free_trial
+	end
+	if self.isFreeTrial ~= nil then
+		NewModule.is_free_trial = self.isFreeTrial
+	end
+	if self.button_text ~= nil then
+		NewModule.button_text = self.button_text
+	end
+	if self.buttonText ~= nil then
+		NewModule.button_text = self.buttonText
+	end
+	if self.legal_text ~= nil then
+		NewModule.legal_text = self.legal_text
+	end
+	if self.legalText ~= nil then
+		NewModule.legal_text = self.legalText
+	end
+	return NewModule
+end
+
+Module6.descriptor = {
+	name = "BuyRobuxSubscriptionBillingPeriodOptionData",
+	fullName = "roblox.apppageplatform.shared.v1beta1.BuyRobuxSubscriptionBillingPeriodOptionData"
+}
+t.BuyRobuxSubscriptionBillingPeriodOptionData = Module6
+TypeRegistryModule.default:register(t.BuyRobuxSubscriptionBillingPeriodOptionData)
+local Module7 = {}
+Module7.__index = Module7
+
+function Module7.new(p1)
+	-- upvalues: Module7 (copy)
+	return (setmetatable({
+		icon = if p1 == nil or p1.icon == nil then nil else p1.icon,
+		text = if p1 == nil or p1.text == nil then "" else p1.text
+	}, Module7))
+end
+
+function Module7:encode()
 	-- upvalues: ProtoModule (copy)
 	local Buf = buffer.create(0)
 	local Count = 0
@@ -810,36 +1230,36 @@ function Module5:encode()
 	return Buf1
 end
 
-function Module5.decode(Buf)
-	-- upvalues: Module5 (copy), ProtoModule (copy), t (copy)
-	local NewModule = Module5.new()
-	local v6 = 0
-	while v6 < buffer.len(Buf) do
+function Module7.decode(Buf)
+	-- upvalues: Module7 (copy), ProtoModule (copy), t (copy)
+	local NewModule = Module7.new()
+	local v8 = 0
+	while v8 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, v160 = ProtoModule.readTag(Buf, v6)
+		Tag, Tag2, v239 = ProtoModule.readTag(Buf, v8)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, v160 = ProtoModule.readVarInt(Buf, v6)
+			_, v239 = ProtoModule.readVarInt(Buf, v8)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, v160 = ProtoModule.readBuffer(Buf, v6)
+				Buffer1, v239 = ProtoModule.readBuffer(Buf, v8)
 				NewModule.icon = t.BuyRobuxIconData.decode(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, v160 = ProtoModule.readBuffer(Buf, v6)
+				Buffer2, v239 = ProtoModule.readBuffer(Buf, v8)
 				NewModule.text = buffer.tostring(Buffer2)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v6)
-				v6 = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v8)
+				v8 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, v160 = ProtoModule.readFixed32(Buf, v6)
+			_, v239 = ProtoModule.readFixed32(Buf, v8)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, v160 = ProtoModule.readFixed64(Buf, v6)
+			_, v239 = ProtoModule.readFixed64(Buf, v8)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -847,7 +1267,7 @@ function Module5.decode(Buf)
 	return NewModule
 end
 
-function Module5:jsonEncode()
+function Module7:jsonEncode()
 	local t = {}
 	
 	if self.icon ~= nil then
@@ -859,9 +1279,9 @@ function Module5:jsonEncode()
 	return t
 end
 
-function Module5:jsonDecode()
-	-- upvalues: Module5 (copy), t (copy)
-	local NewModule = Module5.new()
+function Module7:jsonDecode()
+	-- upvalues: Module7 (copy), t (copy)
+	local NewModule = Module7.new()
 	
 	if self.icon ~= nil then
 		NewModule.icon = t.BuyRobuxIconData.jsonDecode(self.icon)
@@ -872,11 +1292,11 @@ function Module5:jsonDecode()
 	return NewModule
 end
 
-Module5.descriptor = {
+Module7.descriptor = {
 	name = "BuyRobuxSubscriptionBenefitData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.BuyRobuxSubscriptionBenefitData"
 }
-t.BuyRobuxSubscriptionBenefitData = Module5
+t.BuyRobuxSubscriptionBenefitData = Module7
 TypeRegistryModule.default:register(t.BuyRobuxSubscriptionBenefitData)
 
 return {
@@ -885,5 +1305,7 @@ return {
 	BuyRobuxInlineBadgeData = t.BuyRobuxInlineBadgeData,
 	BuyRobuxBonusRobuxData = t.BuyRobuxBonusRobuxData,
 	BuyRobuxSubscriptionProductData = t.BuyRobuxSubscriptionProductData,
+	BuyRobuxSubscriptionBillingPeriodSelectionData = t.BuyRobuxSubscriptionBillingPeriodSelectionData,
+	BuyRobuxSubscriptionBillingPeriodOptionData = t.BuyRobuxSubscriptionBillingPeriodOptionData,
 	BuyRobuxSubscriptionBenefitData = t.BuyRobuxSubscriptionBenefitData
 }

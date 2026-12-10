@@ -21,7 +21,6 @@ local UseCommentCapabilitiesModule = require(Moments.Components.Comments.useComm
 local FFlagMomentsActionRailNarrowWidthModule = require(Moments.Flags.FFlagMomentsActionRailNarrowWidth)
 local FFlagMomentsActionRailSpacingModule = require(Moments.Flags.FFlagMomentsActionRailSpacing)
 local FFlagMomentsCreatorAnalyticsModule = require(Moments.Flags.FFlagMomentsCreatorAnalytics)
-local FFlagMomentsRecommendationContentTypeModule = require(Moments.Flags.FFlagMomentsRecommendationContentType)
 local FFlagMomentsOptimisticProfilePending = SharedFlagsModule.FFlagMomentsOptimisticProfilePending
 local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
 local FFlagMomentsCommentsListCountRefresh = SharedFlagsModule.FFlagMomentsCommentsListCountRefresh
@@ -36,7 +35,7 @@ local ArrowThickToRight = BuilderIconsModule.Icon.ArrowThickToRight
 local SpeechBubbleAlignLeft = BuilderIconsModule.Icon.SpeechBubbleAlignLeft
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: ReactUtilsModule (copy), MomentContextModule (copy), UseSignalStateFunction (copy), GetMomentsCapabilitiesFunction (copy), UseShareMomentModule (copy), UseSignalBindingFunction (copy), FFlagMomentsComments (copy), FFlagMomentsCommentsListCountRefresh (copy), FFlagMomentsOptimisticProfilePending (copy), GetFeedMuteVariantModule (copy), UseConfigurationModule (copy), UseMomentsSessionFunction (copy), GetMomentsPreferencesStoreModule (copy), UseCommentCapabilitiesModule (copy), FFlagMomentsServeEDPVideos (copy), FFlagMomentsCommentsIxpEnabled (copy), UseCommentActionImpressionModule (copy), ReactModule (copy), ReactionButtonModule (copy), RailItemModule (copy), SpeechBubbleAlignLeft (copy), ArrowThickToRight (copy), ContextualMenuModule (copy), FFlagMomentsRecommendationContentTypeModule (copy), FFlagMomentsCreatorAnalyticsModule (copy), View (copy), FeedMuteToggleContainerModule (copy), FFlagMomentsActionRailSpacingModule (copy), FFlagMomentsActionRailNarrowWidthModule (copy)
+	-- upvalues: ReactUtilsModule (copy), MomentContextModule (copy), UseSignalStateFunction (copy), GetMomentsCapabilitiesFunction (copy), UseShareMomentModule (copy), UseSignalBindingFunction (copy), FFlagMomentsComments (copy), FFlagMomentsCommentsListCountRefresh (copy), FFlagMomentsOptimisticProfilePending (copy), GetFeedMuteVariantModule (copy), UseConfigurationModule (copy), UseMomentsSessionFunction (copy), GetMomentsPreferencesStoreModule (copy), UseCommentCapabilitiesModule (copy), FFlagMomentsServeEDPVideos (copy), FFlagMomentsCommentsIxpEnabled (copy), UseCommentActionImpressionModule (copy), ReactModule (copy), ReactionButtonModule (copy), RailItemModule (copy), SpeechBubbleAlignLeft (copy), ArrowThickToRight (copy), ContextualMenuModule (copy), FFlagMomentsCreatorAnalyticsModule (copy), View (copy), FeedMuteToggleContainerModule (copy), FFlagMomentsActionRailSpacingModule (copy), FFlagMomentsActionRailNarrowWidthModule (copy)
 	local NextOrder = ReactUtilsModule.createNextOrder()
 	local UseMomentResult = MomentContextModule.useMoment()
 	local Store = UseMomentResult.store
@@ -132,7 +131,7 @@ return ReactModule.memo(function(Frame)
 			isDisabled = UseSignalStateResult2,
 			layoutOrder = NextOrder(),
 			moment = Frame.moment,
-			contentType = if FFlagMomentsRecommendationContentTypeModule then Data.contentType else nil,
+			contentType = Data.contentType,
 			momentStore = if FFlagMomentsCreatorAnalyticsModule then Store else nil,
 			playbackVolume = UseMemoResult
 		})

@@ -8,8 +8,11 @@ local _ = require(InterstitialAdPlayer.Player.InterstitialAdPlayerView)
 local _ = require(InterstitialAdPlayer.PlusUpsell)
 local _ = require(InterstitialAdPlayer.types)
 local UseIconFontLoadedModule = require(InterstitialAdPlayer.Components.useIconFontLoaded)
+local FFlagLuaAppInterstitialAdCreativeFieldsModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdCreativeFields)
 local FFlagLuaAppInterstitialAdEndCardModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdEndCard)
+local FFlagLuaAppInterstitialAdEndCardImageModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdEndCardImage)
 local FFlagLuaAppInterstitialAdPlayerR1Module = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlayerR1)
+local FFlagLuaAppInterstitialAdPlayerR5Module = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlayerR5)
 local FFlagLuaAppInterstitialAdPlusUpsellModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlusUpsell)
 local FFlagLuaAppInterstitialAdPlusUpsellForAllModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlusUpsellForAll)
 local FFlagLuaAppStudioPrerollAdSimulationModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppStudioPrerollAdSimulation)
@@ -61,7 +64,7 @@ local function useGameName(Callback, PlaceId)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), AdSessionModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), sameView (copy), FFlagLuaAppInterstitialAdPlusUpsellForAllModule (copy), UseIconFontLoadedModule (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), useGameName (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy), VideoPlayerModule (copy)
+	-- upvalues: ReactModule (copy), AdSessionModule (copy), FFlagLuaAppInterstitialAdPlayerR5Module (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), sameView (copy), FFlagLuaAppInterstitialAdPlusUpsellForAllModule (copy), UseIconFontLoadedModule (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), FFlagLuaAppInterstitialAdEndCardImageModule (copy), useGameName (copy), FFlagLuaAppInterstitialAdCreativeFieldsModule (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy), VideoPlayerModule (copy)
 	local Host = p1.host
 	local Environment = p1.environment
 	local Config = Host.config
@@ -83,15 +86,21 @@ return function(p1)
 	local v1 = nil
 	local Callback = nil
 	
-	if FFlagLuaAppInterstitialAdEndCardModule then
+	if FFlagLuaAppInterstitialAdPlayerR5Module then
 		v1, Callback = ReactModule.useBinding(0)
+	end
+	local v2 = nil
+	local Callback1 = nil
+	
+	if FFlagLuaAppInterstitialAdEndCardModule then
+		v2, Callback1 = ReactModule.useBinding(0)
 	end
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(1.7777777777777777)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(nil)
 	local UseRefResult3 = if FFlagLuaAppInterstitialAdPlusUpsellModule then ReactModule.useRef(nil) else nil
 	local UseRefResult4 = if FFlagLuaAppInterstitialAdPlusUpsellModule then ReactModule.useRef(false) else nil
 	local UseResult = ReactModule.useCallback(function(List)
-		-- upvalues: Environment (copy), Config (copy), Host (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (upval), UseRefResult3 (copy), UseBindingResult2 (copy), Current (copy), UseBindingResult2_1 (copy), FFlagLuaAppInterstitialAdEndCardModule (upval), Callback (ref), UseStateResult2 (copy), sameView (upval)
+		-- upvalues: Environment (copy), Config (copy), Host (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (upval), UseRefResult3 (copy), UseBindingResult2 (copy), Current (copy), UseBindingResult2_1 (copy), FFlagLuaAppInterstitialAdPlayerR5Module (upval), Callback (ref), FFlagLuaAppInterstitialAdEndCardModule (upval), Callback1 (ref), UseStateResult2 (copy), sameView (upval)
 		for _, value in List do
 			if value.kind == "Measure" then
 				local Success, Result = pcall(function()
@@ -120,8 +129,11 @@ return function(p1)
 		UseBindingResult2(Current:progress())
 		UseBindingResult2_1(Current:enterFadeProgress())
 		
+		if FFlagLuaAppInterstitialAdPlayerR5Module then
+			Callback(Current:pauseButtonFade())
+		end
 		if FFlagLuaAppInterstitialAdEndCardModule then
-			Callback(Current:endCardTime())
+			Callback1(Current:endCardTime())
 		end
 		local ViewResult = Current:view()
 		UseStateResult2(function(p2)
@@ -237,7 +249,7 @@ return function(p1)
 	end
 	local UseIconFontLoadedModuleResult = UseIconFontLoadedModule(Environment.preloadFonts)
 	
-	if FFlagLuaAppInterstitialAdPlayerR1Module and FFlagLuaAppInterstitialAdEndCardModule then
+	if FFlagLuaAppInterstitialAdPlayerR1Module and FFlagLuaAppInterstitialAdEndCardModule and not FFlagLuaAppInterstitialAdPlayerR5Module then
 		local AdvertiserLogo = Config.advertiserLogo
 		local IsVideoShown: boolean = type(AdvertiserLogo) == "string" and (AdvertiserLogo ~= "" and (UseStateResult.showsEndCardAfterVideo == true and UseStateResult.videoShown == true))
 		ReactModule.useEffect(function()
@@ -247,18 +259,33 @@ return function(p1)
 			end
 		end, { IsVideoShown, AdvertiserLogo, Environment.preloadImage })
 	end
+	local EndCardImage = if FFlagLuaAppInterstitialAdEndCardImageModule and type(Config.endCardImage) == "string" and Config.endCardImage ~= "" then Config.endCardImage else nil
+	
+	if FFlagLuaAppInterstitialAdEndCardImageModule then
+		local IsVideoShown1: boolean = EndCardImage ~= nil and (UseStateResult.showsEndCardAfterVideo == true and UseStateResult.videoShown == true)
+		ReactModule.useEffect(function()
+			-- upvalues: IsVideoShown1 (copy), Environment (copy), EndCardImage (copy)
+			if IsVideoShown1 and Environment.preloadImage then
+				Environment.preloadImage(EndCardImage)
+			end
+		end, { IsVideoShown1, EndCardImage, Environment.preloadImage })
+	end
 	local UseGameNameResult = if FFlagLuaAppInterstitialAdEndCardModule and not FFlagLuaAppInterstitialAdPlayerR1Module then useGameName(Environment.gameName, Host.experience.placeId) else nil
 	
 	return {
 		view = UseStateResult,
 		progress = UseBindingResult,
 		enterFade = UseBindingResult1,
+		pauseButtonFade = if FFlagLuaAppInterstitialAdPlayerR5Module then v1 else nil,
 		videoAspect = UseStateResult1,
 		videoSize = UseStateResult3,
 		controlsVisible = UseIconFontLoadedModuleResult,
 		advertiserLogo = Config.advertiserLogo,
+		endCardImage = EndCardImage,
 		ctaButtonType = Config.ctaButtonType,
 		advertiserName = Config.advertiserName or "",
+		endCardTitle = if FFlagLuaAppInterstitialAdCreativeFieldsModule then Config.endCardTitle else nil,
+		displayUrl = if FFlagLuaAppInterstitialAdCreativeFieldsModule then Config.displayUrl else nil,
 		payerName = Config.payerName or "",
 		learnMoreUrl = Environment.learnMoreUrl,
 		reportAbuse = function(p2, p3)
@@ -417,9 +444,15 @@ return function(p1)
 			-- upvalues: UseResult (copy), Current (copy)
 			UseResult(Current:playFromEndCard())
 		end else nil,
+		onEndCardImage = if FFlagLuaAppInterstitialAdEndCardImageModule then function(p2)
+			-- upvalues: Environment (copy)
+			if Environment.countEndCardImage then
+				Environment.countEndCardImage(p2)
+			end
+		end else nil,
 		gameName = if FFlagLuaAppInterstitialAdEndCardModule then UseGameNameResult else nil,
 		universeId = if FFlagLuaAppInterstitialAdEndCardModule then Host.experience.universeId else nil,
-		endCardTime = if FFlagLuaAppInterstitialAdEndCardModule then v1 else nil,
+		endCardTime = if FFlagLuaAppInterstitialAdEndCardModule then v2 else nil,
 		onOpenExternally = Environment.openExternally
 	}
 end

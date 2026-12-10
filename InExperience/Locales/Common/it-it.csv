@@ -60,6 +60,7 @@ Amp.Upsell.Title.RequestSent,Richiesta inviata
 Authentication.AccountSwitch.Action.SwitchAccount,Cambia Account
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,Cambia account
 Authentication.CrossDevice.Heading.QuickLogin,Accesso rapido
+Authentication.CrossDevice.Label.InvalidLocationError,Non è stato possibile associare la tua posizione al dispositivo che tenta di accedere. Riprova sulla stessa rete.
 Authentication.Login.Action.DownloadNow,Scarica ora
 Authentication.Login.Action.Leave,Esci
 Authentication.Login.Action.QuickSignIn,
@@ -644,8 +645,9 @@ CoreScripts.Ads.Label.SkipIn,Salta tra {RBX_NUMBER}
 CoreScripts.Ads.Label.SkipToGameIn,Passa al gioco tra {RBX_NUMBER} secondi
 CoreScripts.Ads.Label.SponsoredAds,Sponsorizzato
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"Le Esperienze Sponsorizzate sono pagate dai Creatori. Per gli utenti dell'UE, possono essere mostrati a voi in base a informazioni generali sul tipo di dispositivo, la posizione e la demografia. Al di fuori dell'UE, gli annunci pubblicitari possono anche essere mostrati sulla base di informazioni supplementari."
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,Segnaposto per annuncio pre-roll
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,Attiva/disattiva la simulazione degli annunci nell'Emulatore giocatore
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,Qui sarebbe riprodotto un annuncio video
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,Il tuo gioco si carica in secondo piano rispetto all'annuncio. Assicurati che gli ingressi nel gioco inizino al termine dell'annuncio
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderToggle,Attiva o disattiva questa opzione nell'Emulatore giocatore.
 CoreScripts.Ads.Label.Teleporting,Teletrasportando...
 CoreScripts.Ads.Label.WhyThisAd,Perché questo annuncio?
 CoreScripts.AssetPreviewView.Action.ResetView,Reimposta vista
@@ -2341,13 +2343,13 @@ Feature.Build.Description.MakeAudienceAvail,Pubblica la tua esperienza per rende
 Feature.Build.Description.ManageAppearance,Gestisci il modo in cui il tuo gioco appare agli altri.
 Feature.Build.Description.ManageDeveloperProduct,Gestisci il Developer Product.
 Feature.Build.Description.ManagedPricingAcknowledgement,I prezzi gestiti impostano automaticamente un prezzo diverso per ogni area geografica.
-Feature.Build.Description.ManagedPricingCurrentProducts,Utilizza i prezzi gestiti per tutti i prodotti attuali
+Feature.Build.Description.ManagedPricingCurrentProducts,Utilizza i prezzi gestiti per tutti i prodotti attuali.
 Feature.Build.Description.ManagedPricingUnavailable,I prezzi gestiti non sono disponibili per questo gioco.
 Feature.Build.Description.NoEligibleManagedPricingProducts,Nessun prodotto può ancora utilizzarlo
 Feature.Build.Description.NoMonetizationDeveloperProducts,I Developer Product sono articoli che i giocatori possono acquistare più volte nel tuo gioco
-Feature.Build.Description.NoMonetizationPasses,I pass consentono ai giocatori di sbloccare una funzionalità o un contenuto una tantum nel tuo gioco
+Feature.Build.Description.NoMonetizationPasses,I pass offrono agli utenti vantaggi speciali nel tuo gioco.
 Feature.Build.Description.NoMonetizationProducts,Descrivi un oggetto che vuoi vendere per iniziare a guadagnare Robux.
-Feature.Build.Description.NoMonetizationSubscriptions,Gli abbonamenti all'interno dei giochi ti consentono di offrire agli utenti dei vantaggi ricorrenti a fronte di una quota mensile
+Feature.Build.Description.NoMonetizationSubscriptions,Gli abbonamenti offrono alle persone dei vantaggi nel tuo gioco ogni mese.
 Feature.Build.Description.PlayAfterPublish,Scegli chi può giocare a questa esperienza dopo la pubblicazione.
 Feature.Build.Description.PlaytestLatest,Stai testando la tua ultima versione. Pubblicala quando è pronta per essere giocata.
 Feature.Build.Description.PlaytestLocked,Puoi iniziare il playtest dopo aver creato il tuo primo gioco.
@@ -2363,7 +2365,7 @@ Feature.Build.Description.RequiredRobuxForDefault,Hai bisogno di almeno {ROBUX} 
 Feature.Build.Description.RestoreLatest,Questa versione diventerà la tua ultima versione pubblicata.
 Feature.Build.Description.RevertToVersion,"Se annulli questa modifica, il tuo gioco tornerà a {VERSION}."
 Feature.Build.Description.ShareLatest,Condividi le modifiche apportate alla tua ultima versione.
-Feature.Build.Description.ShopButton,Mostra il pulsante Negozio nel tuo gioco
+Feature.Build.Description.ShopButton,Mostra il pulsante Negozio nel tuo gioco.
 Feature.Build.Description.ShortAdCampaign,Un modo rapido per scoprire cosa pensano le persone del tuo gioco.
 Feature.Build.Description.StopBuild,"Build è ancora in funzione. Se ti fermi ora, dovrai inviare di nuovo la tua richiesta."
 Feature.Build.Description.SuggestedRatingContent,"Quando pubblichi, ti suggeriremo una valutazione, se il tuo gioco ne ha bisogno. Puoi anche rispondere tu alle domande sulla classificazione."
@@ -2509,7 +2511,7 @@ Feature.Build.Label.Search,
 Feature.Build.Label.SearchGames,Cerca giochi
 Feature.Build.Label.SearchTasks,Cerca attività
 Feature.Build.Label.SelectOption,Seleziona un'opzione
-Feature.Build.Label.SharedWithMe,Condivisi con me
+Feature.Build.Label.SharedWithMe,Condiviso con te
 Feature.Build.Label.ShopButton,Pulsante Negozio
 Feature.Build.Label.ShopUi,
 Feature.Build.Label.Sounds,Suoni
@@ -2671,6 +2673,7 @@ Feature.Build.Message.LimitBelowSpend,Oggi hai già speso {ALREADY_SPENT} Robux.
 Feature.Build.Message.LinkCopied,Link copiato negli appunti.
 Feature.Build.Message.LoadingVersions,Caricamento della cronologia delle versioni in corso...
 Feature.Build.Message.MakeGamesByChatting,Il tuo prossimo gioco preferito potrebbe essere uno che crei tu.
+Feature.Build.Message.MakeTheGame,Crea il gioco a cui avresti sempre voluto giocare.
 Feature.Build.Message.MaxFiles,Puoi aggiungere fino a {limit} file. Rimuovine uno per aggiungerne altri.
 Feature.Build.Message.MaxImages,Puoi aggiungere fino a {limit} immagini. Rimuovine una per aggiungerne altre.
 Feature.Build.Message.NoAssetsFound,Ancora nessuna risorsa qui.
@@ -2715,6 +2718,7 @@ Feature.Build.Message.TryAgain,
 Feature.Build.Message.TurnToPortrait,Passa il dispositivo in modalità verticale per continuare a lavorare al tuo gioco.
 Feature.Build.Message.UpdateSettingsToPlaytest,"Per giocare, aggiorna le impostazioni di anteprima del gioco."
 Feature.Build.Message.VersionHistoryLoad,Impossibile caricare la cronologia versioni.
+Feature.Build.Message.Welcome,Ti diamo il benvenuto su Build
 Feature.Build.Message.WhatToCreate,Cosa vuoi creare oggi?
 Feature.Build.Message.WorkedMinutesSeconds,Ha lavorato per {MINUTES} m {REM_SECONDS} s
 Feature.Build.Message.WorkedSeconds,Ha lavorato per {SECONDS} sec
@@ -2875,7 +2879,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,Descrivi il tuo avatar (facoltativo)
 Feature.Catalog.Action.Favorite,Preferito
-Feature.Catalog.Action.Favorites.BrowseMarketplace,Sfoglia Marketplace
+Feature.Catalog.Action.Favorites.BrowseMarketplace,Acquista sul Marketplace
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,Opzioni oggetto
 Feature.Catalog.Action.LoadMore,Carica di più
@@ -4511,7 +4515,8 @@ Feature.Profile.Label.DisplayNameFailed,Il nome visualizzato non può essere sal
 Feature.Profile.Label.DisplayNameModalCaption,Il tuo nome visualizzato può essere cambiato solo una volta ogni 7 giorni.
 Feature.Profile.Label.DisplayNameTooShort,
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,Amministratore di Roblox
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,Admin
 Feature.Profile.Label.InsigniaVerified,Verificato
 Feature.Profile.Label.IsMakingGameIn,sta creando un gioco in
 Feature.Profile.Label.IsMakingGameInBuild,sta creando un gioco in Build

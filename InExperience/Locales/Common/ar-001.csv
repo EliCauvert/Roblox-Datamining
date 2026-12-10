@@ -60,6 +60,7 @@ Amp.Upsell.Title.RequestSent,تم إرسال الطلب
 Authentication.AccountSwitch.Action.SwitchAccount,تبديل الحسابات
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,تسجيل دخول سريع
+Authentication.CrossDevice.Label.InvalidLocationError,لم نتمكن من مطابقة موقعك مع الجهاز الذي يحاول تسجيل الدخول. الرجاء المحاولة مرة أخرى على الشبكة ذاتها.
 Authentication.Login.Action.DownloadNow,تنزيل الآن
 Authentication.Login.Action.Leave,مغادرة
 Authentication.Login.Action.QuickSignIn,
@@ -641,11 +642,12 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,لقد أوشكت على ا�
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,هذا إعلان تجريبي. لن يتم عرض الإعلانات الحقيقية لأن تجربتك غير مؤهلة.
 CoreScripts.Ads.Label.SkipAd,تخطي الإعلان
 CoreScripts.Ads.Label.SkipIn,التخطي خلال {RBX_NUMBER}
-CoreScripts.Ads.Label.SkipToGameIn,الانتقال إلى اللعبة خلال {RBX_NUMBER} ث
+CoreScripts.Ads.Label.SkipToGameIn,جارٍ تحميل اللعبة {RBX_NUMBER}
 CoreScripts.Ads.Label.SponsoredAds,ممولة
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,التجارب التي تم رعايتها مدفوعة من قبل المصممين. بالنسبة للمستخدمي في الاتحاد الأوروبي، قد يتم عرضهم لك على أساس معلومات عامة مثل نوع جهازك وموقعك الجغرافي. أما خارج الاتحاد الأوروبي، فقد يتم عرض الإعلانات استنادًا إلى معلومات إضافية.
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,عنصر مؤقت لإعلان قبل التشغيل
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,بدّل محاكاة الإعلانات من لوحة Player Emulator
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,سيتم تشغيل إعلان فيديو هنا
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,يتم تحميل لعبتك خلف هذا الإعلان. تأكد من أن ما يحدث عند الانضمام يبدأ بعد انتهاء الإعلان
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderToggle,فعّل هذا الخيار أو أوقفه من لوحة Player Emulator.
 CoreScripts.Ads.Label.Teleporting,انتقال فوري...
 CoreScripts.Ads.Label.WhyThisAd,لماذا هذا الإعلان؟
 CoreScripts.AssetPreviewView.Action.ResetView,إعادة تعيين العرض
@@ -2296,13 +2298,13 @@ Feature.Build.Description.MakeAudienceAvail,انشر تجربتك لتكون م�
 Feature.Build.Description.ManageAppearance,يمكنك إدارة كيفية ظهور لعبتك للآخرين.
 Feature.Build.Description.ManageDeveloperProduct,إدارة منتج المطوّر.
 Feature.Build.Description.ManagedPricingAcknowledgement,يحدّد التسعير المُدار تلقائيًا سعرًا مختلفًا لكل منطقة.
-Feature.Build.Description.ManagedPricingCurrentProducts,استخدام التسعير المُدار لجميع المنتجات الحالية
+Feature.Build.Description.ManagedPricingCurrentProducts,استخدام التسعير المُدار لجميع المنتجات الحالية.
 Feature.Build.Description.ManagedPricingUnavailable,التسعير المُدار غير متاح لهذه اللعبة.
 Feature.Build.Description.NoEligibleManagedPricingProducts,لا توجد منتجات يمكنها استخدام هذه الميزة حتى الآن
 Feature.Build.Description.NoMonetizationDeveloperProducts,منتجات المطوّر هي عناصر يمكن للاعبين شراؤها مرارًا وتكرارًا في لعبتك
-Feature.Build.Description.NoMonetizationPasses,تتيح لك التذاكر تقديم ميزة تُفتح لمرة واحدة للاعبين في لعبتك
+Feature.Build.Description.NoMonetizationPasses,تمنح التذاكر الأشخاص مزايا خاصة في لعبتك.
 Feature.Build.Description.NoMonetizationProducts,صِف عنصرًا تريد بيعه لبدء ربح عملات Robux.
-Feature.Build.Description.NoMonetizationSubscriptions,تتيح لك الاشتراكات داخل الألعاب تقديم مزايا متكررة للمستخدمين مقابل رسوم شهرية
+Feature.Build.Description.NoMonetizationSubscriptions,تمنح الاشتراكات الأشخاص مزايا في لعبتك كل شهر.
 Feature.Build.Description.PlayAfterPublish,اختر من يمكنه اللعب بعد نشر هذه التجربة.
 Feature.Build.Description.PlaytestLatest,أنت تختبر اللعب على أحدث إصدار لديك. انشره عندما تكون جاهزًا ليلعبه الآخرون.
 Feature.Build.Description.PlaytestLocked,يمكنك بدء اختبار اللعب بعد إنشاء لعبتك الأولى.
@@ -2318,7 +2320,7 @@ Feature.Build.Description.RequiredRobuxForDefault,تحتاج إلى {ROBUX} من
 Feature.Build.Description.RestoreLatest,سيصبح هذا الإصدار أحدث إصدار منشور لك.
 Feature.Build.Description.RevertToVersion,إذا تراجعت عن هذا التغيير، فستعود لعبتك إلى {VERSION}.
 Feature.Build.Description.ShareLatest,شارك التغييرات التي أُجريت على أحدث إصدار لديك.
-Feature.Build.Description.ShopButton,إظهار زر المتجر في لعبتك
+Feature.Build.Description.ShopButton,إظهار زر المتجر في لعبتك.
 Feature.Build.Description.ShortAdCampaign,طريقة سريعة لمعرفة رأي الأشخاص في لعبتك.
 Feature.Build.Description.StopBuild,لا تزال ميزة Build تعمل. إذا أوقفتها الآن، فستحتاج إلى إرسال طلبك مرة أخرى.
 Feature.Build.Description.SuggestedRatingContent,عند النشر، سنقترح عليك تصنيفًا إذا كانت لعبتك تحتاج إلى ذلك. يمكنك أيضًا الإجابة عن أسئلة التصنيف بنفسك.
@@ -2464,7 +2466,7 @@ Feature.Build.Label.Search,بحث
 Feature.Build.Label.SearchGames,البحث في الألعاب
 Feature.Build.Label.SearchTasks,البحث في المهام
 Feature.Build.Label.SelectOption,حدّد خيارًا
-Feature.Build.Label.SharedWithMe,تمت مشاركتها معي
+Feature.Build.Label.SharedWithMe,تمت مشاركتها معك
 Feature.Build.Label.ShopButton,زر المتجر
 Feature.Build.Label.ShopUi,
 Feature.Build.Label.Sounds,الأصوات
@@ -2626,6 +2628,7 @@ Feature.Build.Message.LimitBelowSpend,لقد أنفقت بالفعل {ALREADY_SP
 Feature.Build.Message.LinkCopied,تم نسخ الرابط إلى الحافظة.
 Feature.Build.Message.LoadingVersions,جارٍ تحميل سجل الإصدارات...
 Feature.Build.Message.MakeGamesByChatting,قد تكون لعبتك المفضلة التالية لعبةً تصنعها بنفسك.
+Feature.Build.Message.MakeTheGame,اصنع اللعبة التي طالما أردت لعبها.
 Feature.Build.Message.MaxFiles,يمكنك إضافة {limit} من الملفات كحد أقصى. أزِل ملفًا لإضافة المزيد.
 Feature.Build.Message.MaxImages,يمكنك إضافة {limit} من الصور كحد أقصى. أزِل صورة لإضافة المزيد.
 Feature.Build.Message.NoAssetsFound,لا توجد أصول هنا حتى الآن.
@@ -2645,7 +2648,7 @@ Feature.Build.Message.PublishExpandAudience,يمكنك النشر لتوسيع �
 Feature.Build.Message.PublishNotReverted,لم يتم التراجع عن عملية النشر. حاوِل مرة أخرى.
 Feature.Build.Message.PublishPromotionUpsell,تهانينا على نشر لعبتك! لديك {promotionCount} من الإعلانات المجانية لمساعدة المزيد من الأشخاص في العثور عليها.
 Feature.Build.Message.PublishPromotionUpsellSingular,تهانينا على نشر لعبتك! لديك 1 إعلان مجاني لمساعدة المزيد من الأشخاص في العثور عليها.
-Feature.Build.Message.PublishedSuggestedRatingComing,تم نشر اللعبة. سنقترح عليك تصنيفًا قريبًا لتراجعه.
+Feature.Build.Message.PublishedSuggestedRatingComing,تم نشر اللعبة. سنُعلمك إذا تطلّب الأمر تغيير تصنيف لعبتك.
 Feature.Build.Message.QuestionnaireNeeded,تم تحرير هذه اللعبة خارج ميزة Build. أكمل استبيان المحتوى للنشر.
 Feature.Build.Message.ReadyToPlay,لعبتك جاهزة للتشغيل على منصّة Roblox!
 Feature.Build.Message.ResetHours,ستتم إعادة التعيين خلال {HOURS} من الساعات
@@ -2670,6 +2673,7 @@ Feature.Build.Message.TryAgain,حاول مرة أخرى.
 Feature.Build.Message.TurnToPortrait,حوّل جهازك إلى الوضع العمودي لمواصلة العمل على لعبتك.
 Feature.Build.Message.UpdateSettingsToPlaytest,لتشغيل هذه اللعبة، حدِّث إعدادات معاينة اللعبة لديك.
 Feature.Build.Message.VersionHistoryLoad,تعذَّر تحميل سجل الإصدارات.
+Feature.Build.Message.Welcome,مرحبًا بك في ميزة Build
 Feature.Build.Message.WhatToCreate,ما الذي تريد إنشاؤه اليوم؟
 Feature.Build.Message.WorkedMinutesSeconds,استغرق العمل {MINUTES} من الدقائق و{REM_SECONDS} من الثواني
 Feature.Build.Message.WorkedSeconds,استغرق العمل {SECONDS} من الثواني
@@ -2830,7 +2834,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,حذف الأفاتار
 Feature.Catalog.Action.DescribeAvatar,وصف أفاتارك (اختياري)
 Feature.Catalog.Action.Favorite,
-Feature.Catalog.Action.Favorites.BrowseMarketplace,استعراض المتجر
+Feature.Catalog.Action.Favorites.BrowseMarketplace,تسوّق في المتجر
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,خيارات العنصر
 Feature.Catalog.Action.LoadMore,تحميل المزيد
@@ -4466,7 +4470,8 @@ Feature.Profile.Label.DisplayNameFailed,لا يمكن حفظ اسم العرض. 
 Feature.Profile.Label.DisplayNameModalCaption,يمكنك تغيير اسم العرض مرة واحدة فقط كل 7 أيام.
 Feature.Profile.Label.DisplayNameTooShort,
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,مشرف Roblox
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,المشرف
 Feature.Profile.Label.InsigniaVerified,تم التحقُّق
 Feature.Profile.Label.IsMakingGameIn,يُصمّم لعبة في
 Feature.Profile.Label.IsMakingGameInBuild,يُصمّم لعبة في ميزة Build

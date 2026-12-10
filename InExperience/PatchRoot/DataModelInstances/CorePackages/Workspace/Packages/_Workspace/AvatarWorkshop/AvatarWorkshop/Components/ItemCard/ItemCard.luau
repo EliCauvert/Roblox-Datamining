@@ -11,6 +11,7 @@ local Image = FoundationModule.Image
 local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
 local CornerModule = require(AvatarWorkshop.Enums.Corner)
 local FFlagAXAvatarWorkshopPinningModule = require(AvatarWorkshop.Flags.FFlagAXAvatarWorkshopPinning)
+local FFlagAXAvatarWorkshopOutfitBackgroundsModule = require(AvatarWorkshop.Flags.FFlagAXAvatarWorkshopOutfitBackgrounds)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local TileShapeModule = require(AvatarWorkshop.Constants.TileShape)
 local Character = utf8.char(57344)
@@ -24,7 +25,7 @@ local config = {
 }
 
 return function(Frame)
-	-- upvalues: UseLocalizationFunction (copy), Character (copy), TALLASPECT (copy), SQUAREASPECT (copy), FFlagAXAvatarWorkshopPinningModule (copy), ReactModule (copy), FoundationModule (copy), config (copy), IconVariant (copy), IconSize (copy), StateLayerAffordance (copy), Image (copy), TileShapeModule (copy), FillBehavior (copy), InputSize (copy), ButtonVariant (copy)
+	-- upvalues: UseLocalizationFunction (copy), Character (copy), TALLASPECT (copy), SQUAREASPECT (copy), FFlagAXAvatarWorkshopPinningModule (copy), ReactModule (copy), FoundationModule (copy), config (copy), IconVariant (copy), IconSize (copy), StateLayerAffordance (copy), Image (copy), TileShapeModule (copy), FFlagAXAvatarWorkshopOutfitBackgroundsModule (copy), FillBehavior (copy), InputSize (copy), ButtonVariant (copy)
 	local UseLocalizationResult = UseLocalizationFunction({ detailsText = "Feature.Avatar.Label.DetailsButton" })
 	local Text = if Frame.username and Frame.hasVerifiedBadge then `{Frame.username}{Character}` else Frame.username
 	local TALLASPECT1 = if Frame.tileShape == "Tall" then TALLASPECT elseif Frame.vertical then 0.8 else SQUAREASPECT
@@ -66,8 +67,15 @@ return function(Frame)
 				},
 				Size = UDim2.new(1, 0, 0, TileShapeModule.MAX_THUMBNAIL_HEIGHT),
 				ScaleType = Enum.ScaleType.Crop,
-				Image = Frame.image
+				Image = if FFlagAXAvatarWorkshopOutfitBackgroundsModule and Frame.backgroundImage then Frame.backgroundImage else Frame.image,
+				testId = if FFlagAXAvatarWorkshopOutfitBackgroundsModule and Frame.backgroundImage then "--avatar-workshop-itemcard-background" else nil
 			}, {
+				Foreground = if FFlagAXAvatarWorkshopOutfitBackgroundsModule and Frame.backgroundImage then ReactModule.createElement(Image, {
+					tag = "size-full",
+					ZIndex = 0,
+					ScaleType = Enum.ScaleType.Crop,
+					Image = Frame.image
+				}) else nil,
 				DetailsOverlay = if Frame.showDetails then ReactModule.createElement(FoundationModule.View, { tag = "size-full padding-xxsmall" }, {
 					DetailsButton = ReactModule.createElement(FoundationModule.Button, {
 						AnchorPoint = Vector2.new(0.5, 1),
@@ -112,6 +120,6 @@ return function(Frame)
 				})
 			}) else nil
 		}),
-		CornerIcons = if FFlagAXAvatarWorkshopPinningModule and (Frame.cornerIcons and #Frame.cornerIcons > 0) then ReactModule.createElement(FoundationModule.View, { tag = "size-full padding-xsmall", ZIndex = 2 }, Elements) else nil
+		CornerIcons = if FFlagAXAvatarWorkshopPinningModule and Frame.cornerIcons and #Frame.cornerIcons > 0 then ReactModule.createElement(FoundationModule.View, { tag = "size-full padding-xsmall", ZIndex = 2 }, Elements) else nil
 	})
 end

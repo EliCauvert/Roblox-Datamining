@@ -4,6 +4,7 @@ local UserInputService = game:GetService("UserInputService")
 local ReactModule = require(SnapScroll.Parent.React)
 local SnapMathModule = require(SnapScroll.snapMath)
 local FFlagSnapScrollInputImprovementsModule = require(SnapScroll.Flags.FFlagSnapScrollInputImprovements)
+local FFlagSnapScrollOnSnapStartModule = require(SnapScroll.Flags.FFlagSnapScrollOnSnapStart)
 
 local function isShown(ScrollingFrame)
 	local Parent = ScrollingFrame
@@ -33,7 +34,7 @@ local function _(Frame: Frame, Vector): boolean
 end
 
 return function(Current)
-	-- upvalues: ReactModule (copy), FFlagSnapScrollInputImprovementsModule (copy), SnapMathModule (copy), RunService (copy), UserInputService (copy), isShown (copy)
+	-- upvalues: ReactModule (copy), FFlagSnapScrollInputImprovementsModule (copy), SnapMathModule (copy), FFlagSnapScrollOnSnapStartModule (copy), RunService (copy), UserInputService (copy), isShown (copy)
 	local ScrollingFrame = Current.scrollingFrame
 	local Count = Current.count
 	local DistanceBetweenItemStarts = Current.distanceBetweenItemStarts
@@ -84,7 +85,7 @@ return function(Current)
 		end
 	end, {})
 	local UseResult3 = ReactModule.useCallback(function(p1, Current, p2)
-		-- upvalues: ScrollingFrame (copy), UseRefResult (copy), UseResult2 (copy), FFlagSnapScrollInputImprovementsModule (upval), UseRefResult14 (copy), UseRefResult15 (copy), SnapMathModule (upval), UseRefResult1 (copy), UseResult1 (copy), UseResult (copy), UseRefResult8 (copy), UseRefResult9 (copy), UseRefResult7 (copy), RunService (upval), UseRefResult3 (copy), UseRefResult12 (copy)
+		-- upvalues: ScrollingFrame (copy), UseRefResult (copy), UseResult2 (copy), FFlagSnapScrollInputImprovementsModule (upval), UseRefResult14 (copy), UseRefResult15 (copy), SnapMathModule (upval), UseRefResult1 (copy), FFlagSnapScrollOnSnapStartModule (upval), UseResult1 (copy), UseResult (copy), UseRefResult8 (copy), UseRefResult9 (copy), UseRefResult7 (copy), RunService (upval), UseRefResult3 (copy), UseRefResult12 (copy)
 		local Current1 = UseRefResult.current
 		UseResult2()
 		
@@ -97,6 +98,9 @@ return function(Current)
 		local ClampIndexResult = SnapMathModule.clampIndex(p1, Current1.count)
 		UseRefResult1.current = ClampIndexResult
 		
+		if FFlagSnapScrollOnSnapStartModule and Current1.onSnapStart then
+			Current1.onSnapStart(ClampIndexResult)
+		end
 		if not ScrollingFrame or Current1.distanceBetweenItemStarts <= 0 then
 			UseResult1(ClampIndexResult)
 			

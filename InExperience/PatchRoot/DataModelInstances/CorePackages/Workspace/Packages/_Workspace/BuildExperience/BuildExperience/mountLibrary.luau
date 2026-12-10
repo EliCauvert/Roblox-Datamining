@@ -45,6 +45,7 @@ local FFlagBuildExperienceLibrary = require(Parent.SharedFlags).FFlagBuildExperi
 local FFlagBuildExperienceWorldJoystick = require(Parent.SharedFlags).FFlagBuildExperienceWorldJoystick
 local FFlagBuildExperienceEventContextTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceEventContextTelemetry)
 local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
+local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
 local _ = require(BuildExperience.Components.Chat.createComposerDictationTelemetry)
 local UseDictationTelemetryGranularityModule = require(BuildExperience.Components.Chat.useDictationTelemetryGranularity)
 local Tbl = {}
@@ -147,20 +148,20 @@ local _ = function(p2)
 end
 
 local _ = function(p2, p3, p4)
-	-- upvalues: FFlagBuildExperienceComposerDictationModule (copy), UseDictationTelemetryGranularityModule (copy)
-	return if FFlagBuildExperienceComposerDictationModule then UseDictationTelemetryGranularityModule(p2.GameId, p2.PlaceId, (if p3 == nil then nil else p3.currentSessionId) or p4) else nil
+	-- upvalues: FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), UseDictationTelemetryGranularityModule (copy)
+	return if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then UseDictationTelemetryGranularityModule(p2.GameId, p2.PlaceId, (if p3 == nil then nil else p3.currentSessionId) or p4) else nil
 end
 
 local _ = function(p2, GetDictationTelemetryGranularity)
-	-- upvalues: FFlagBuildExperienceComposerDictationModule (copy)
-	if FFlagBuildExperienceComposerDictationModule then
+	-- upvalues: FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy)
+	if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then
 		p2.dictationSurface = "library_detail"
 		p2.getDictationTelemetryGranularity = GetDictationTelemetryGranularity
 	end
 end
 
 local function ConnectedLibrary(p2)
-	-- upvalues: GetLibraryStoreModule (copy), ReactModule (copy), Tbl (copy), UseLibraryStringsModule (copy), SignalsReactModule (copy), FFlagBuildExperienceComposerDictationModule (copy), UseDictationTelemetryGranularityModule (copy), UseLibraryWorldCutoutViewModelModule (copy), SendBuildExperienceEventModule (copy), RoactNavigationModule (copy), SignalsModule (copy), GetPlayButtonStoreModule (copy), FFlagBuildExperienceLibrary (copy), GetDefaultWorldFocusModule (copy), RunService (copy), LibraryTypesModule (copy), outlineModel (copy), requestModelsFocus (copy), CreateViewerWorldPickerModule (copy), HttpService (copy), Default (copy), DeepLinkSource (copy), LeaveExperienceModule (copy), GetAndroidBackSignalModule (copy), BindLibraryBackInputModule (copy), GetLibraryMatchesModule (copy), limitSelectAll (copy), LibraryNavigatorModule (copy), FocusNavigationUtilsModule (copy), LibraryExperienceViewModule (copy), LibraryLeavingOverlayModule (copy), FoundationModule (copy)
+	-- upvalues: GetLibraryStoreModule (copy), ReactModule (copy), Tbl (copy), UseLibraryStringsModule (copy), SignalsReactModule (copy), FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), UseDictationTelemetryGranularityModule (copy), UseLibraryWorldCutoutViewModelModule (copy), SendBuildExperienceEventModule (copy), RoactNavigationModule (copy), SignalsModule (copy), GetPlayButtonStoreModule (copy), FFlagBuildExperienceLibrary (copy), GetDefaultWorldFocusModule (copy), RunService (copy), LibraryTypesModule (copy), outlineModel (copy), requestModelsFocus (copy), CreateViewerWorldPickerModule (copy), HttpService (copy), Default (copy), DeepLinkSource (copy), LeaveExperienceModule (copy), GetAndroidBackSignalModule (copy), BindLibraryBackInputModule (copy), GetLibraryMatchesModule (copy), limitSelectAll (copy), LibraryNavigatorModule (copy), FocusNavigationUtilsModule (copy), LibraryExperienceViewModule (copy), LibraryLeavingOverlayModule (copy), FoundationModule (copy)
 	local LibraryStoreModule = GetLibraryStoreModule()
 	local UseRefResult = ReactModule.useRef(os.clock())
 	local UseRefResult1 = ReactModule.useRef(false)
@@ -209,11 +210,11 @@ local function ConnectedLibrary(p2)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(LibraryStoreModule.getChatComposerState)
 	local DataModel = p2.dataModel
 	local SessionId = p2.sessionId
-	local UseDictationTelemetryGranularityModuleResult = if FFlagBuildExperienceComposerDictationModule then UseDictationTelemetryGranularityModule(DataModel.GameId, DataModel.PlaceId, (if UseSignalStateResult == nil then nil else UseSignalStateResult.currentSessionId) or SessionId) else nil
+	local UseDictationTelemetryGranularityModuleResult = if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then UseDictationTelemetryGranularityModule(DataModel.GameId, DataModel.PlaceId, (if UseSignalStateResult == nil then nil else UseSignalStateResult.currentSessionId) or SessionId) else nil
 	local OnAddResource = if UseSignalStateResult == nil then nil else UseSignalStateResult.onAddResource
 	local OnRemoveResourceByPath = if UseSignalStateResult == nil then nil else UseSignalStateResult.onRemoveResourceByPath
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: OnAddResource (copy), OnRemoveResourceByPath (copy), getSelectionPaths (copy), deselect (copy), LibraryStoreModule (copy)
+		-- upvalues: OnAddResource (copy), OnRemoveResourceByPath (copy), getSelectionPaths (copy), deselect (copy), FFlagBuildChatAttachmentTelemetryModule (upval), LibraryStoreModule (copy)
 		return if OnAddResource == nil or OnRemoveResourceByPath == nil then {
 			onAddResource = function(p3): boolean
 				-- upvalues: LibraryStoreModule (upval)
@@ -223,17 +224,20 @@ local function ConnectedLibrary(p2)
 			end,
 			onRemoveResource = LibraryStoreModule.requestRemoveFromChat
 		} else {
-			onAddResource = function(p3)
-				-- upvalues: getSelectionPaths (upval), deselect (upval), OnRemoveResourceByPath (upval), OnAddResource (upval)
+			onAddResource = function(p3, p4)
+				-- upvalues: getSelectionPaths (upval), deselect (upval), OnRemoveResourceByPath (upval), FFlagBuildChatAttachmentTelemetryModule (upval), OnAddResource (upval)
 				for _, value in getSelectionPaths(p3.path) do
 					deselect(value)
 					OnRemoveResourceByPath(value)
 				end
-				return OnAddResource(p3)
+				return if FFlagBuildChatAttachmentTelemetryModule then OnAddResource(p3, "library_detail", p4) else OnAddResource(p3)
 			end,
-			onRemoveResource = function(ChatResource)
+			onRemoveResource = if FFlagBuildChatAttachmentTelemetryModule then function(p5)
 				-- upvalues: OnRemoveResourceByPath (upval)
-				OnRemoveResourceByPath(ChatResource.path)
+				return OnRemoveResourceByPath(p5.path)
+			end else function(p5)
+				-- upvalues: OnRemoveResourceByPath (upval)
+				OnRemoveResourceByPath(p5.path)
 			end
 		}
 	end, {
@@ -1032,11 +1036,11 @@ local function ConnectedLibrary(p2)
 		UseRefResult10.current = true
 		UseStateResult2_3(true)
 		UseResult9(p5)
-		local P45 = p4 or p2.sessionId
+		local P47 = p4 or p2.sessionId
 		local NavigationName: string = `roblox://navigation/build?universeid={p2.dataModel.GameId}`
 		
-		if P45 ~= nil then
-			NavigationName ..= `&sessionid={HttpService:UrlEncode(P45)}`
+		if P47 ~= nil then
+			NavigationName ..= `&sessionid={HttpService:UrlEncode(P47)}`
 		end
 		if Default:isInternalDlicEnabled() then
 			local InternalDlic = Default:createInternalDlic(NavigationName, DeepLinkSource.LuaInternal)
@@ -1099,7 +1103,7 @@ local function ConnectedLibrary(p2)
 	local Copy = if UseSignalStateResult == nil then nil else table.clone(UseSignalStateResult)
 	
 	if Copy ~= nil and UseSignalStateResult ~= nil then
-		if FFlagBuildExperienceComposerDictationModule then
+		if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then
 			Copy.dictationSurface = "library_detail"
 			Copy.getDictationTelemetryGranularity = UseDictationTelemetryGranularityModuleResult
 		end
@@ -1173,7 +1177,7 @@ local function ConnectedLibrary(p2)
 	})
 	local LimitSelectAllResult, LimitSelectAllResult2 = limitSelectAll(UseMemoResult3, UseLibraryStringsModuleResult)
 	
-	local function v159()
+	local function v160()
 		-- upvalues: SendBuildExperienceEventModule (upval), UseResult (copy), UseStateResult (copy), Params1 (copy), UseStateResult6 (copy), LimitSelectAllResult (copy), UseMemoResult3 (copy), UseResult10 (copy)
 		SendBuildExperienceEventModule("LIBRARY_ASSET_CLICK", UseResult(), {
 			action = "select_all",
@@ -1222,13 +1226,13 @@ local function ConnectedLibrary(p2)
 			showModeControl = IsAvailable and (ItemId ~= nil and Model == "Model"),
 			isWorldAvailable = if UseSignalStateResult2 == nil or UseSignalStateResult2.model == nil then nil else UseSignalStateResult2.model:IsDescendantOf(workspace),
 			title = if ItemId == nil then if UseLibraryWorldCutoutViewModelModuleResult.phase == "Expanding" or UseLibraryWorldCutoutViewModelModuleResult.phase == "World" then UseLibraryStringsModuleResult.world elseif Params == nil then UseLibraryStringsModuleResult.title else Params.title elseif UseSignalStateResult2 == nil then Title else UseSignalStateResult2.displayName,
-			onBack = if FFlagBuildExperienceLibrary and not UseIsOpenResult and ItemId == nil then OnShowLibrary elseif ItemId == nil and Params == nil and UseStateResult.routeName ~= "Search" then if UseIsOpenResult then nil else OnShowLibrary else UseResult6,
+			onBack = if FFlagBuildExperienceLibrary and not UseIsOpenResult and ItemId == nil then OnShowLibrary elseif ItemId == nil and (Params == nil and UseStateResult.routeName ~= "Search") then if UseIsOpenResult then nil else OnShowLibrary else UseResult6,
 			query = if ItemId == nil then UseStateResult1 else nil,
 			searchPlaceholder = UseLibraryStringsModuleResult.searchPlaceholder,
 			onQueryChanged = if ItemId == nil then UseResult3 else nil,
 			onSearchReset = if ItemId == nil then UseResult4 else nil,
 			selectAllLabel = LimitSelectAllResult2,
-			onSelectAll = if #UseMemoResult3 > 0 then v159 else nil,
+			onSelectAll = if #UseMemoResult3 > 0 then v160 else nil,
 			assetLabel = Title,
 			worldLabel = UseLibraryStringsModuleResult.world,
 			onShowLibrary = OnShowLibrary,

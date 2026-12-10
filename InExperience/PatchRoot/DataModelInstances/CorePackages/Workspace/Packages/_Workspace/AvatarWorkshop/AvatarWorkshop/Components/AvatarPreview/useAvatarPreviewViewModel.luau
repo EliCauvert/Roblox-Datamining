@@ -2,7 +2,10 @@
 local Parent = AvatarWorkshop.Parent
 local ModelViewportModule = require(Parent.ModelViewport)
 local ReactModule = require(Parent.React)
+local SignalsReactModule = require(Parent.SignalsReact)
+local FFlagAvatarWorkshopPreviewAnimationsModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewAnimations)
 local FFlagAvatarWorkshopPreviewCategoryFocusModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewCategoryFocus)
+local FFlagAvatarWorkshopPreviewPanZoomModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewPanZoom)
 local AvatarPreviewConstantsModule = require(script.Parent.AvatarPreviewConstants)
 local _ = require(AvatarWorkshop.Stores.AvatarStateTypes)
 local _ = require(AvatarWorkshop.PreBuildFilters.PreBuildFilterTypes)
@@ -11,6 +14,9 @@ local _ = require(script.Parent.AvatarPreviewView)
 local _ = require(AvatarWorkshop.Constants.InventoryPagesData)
 local ApplyPreBuildFiltersModule = require(script.Parent.applyPreBuildFilters)
 local CreateAvatarModelPoolModule = require(script.Parent.createAvatarModelPool)
+local CreatePreviewAnimationPlayerModule = require(script.Parent.createPreviewAnimationPlayer)
+local _ = require(AvatarWorkshop.Stores.Creators.createUiStateStore)
+local GetUiStateStoreModule = require(AvatarWorkshop.Stores.Getters.getUiStateStore)
 local UseAvatarPreviewFocusModule = require(script.Parent.useAvatarPreviewFocus)
 local t = {}
 
@@ -58,10 +64,15 @@ local Transition = {
 	easingStyle = Enum.EasingStyle.Quad,
 	easingDirection = Enum.EasingDirection.InOut
 }
-local Interaction = { rotation = ModelViewportModule.RotationMode.Yaw }
+local config1 = { rotation = ModelViewportModule.RotationMode.Yaw }
+local config2 = {
+	rotation = ModelViewportModule.RotationMode.Yaw,
+	zoom = AvatarPreviewConstantsModule.PanZoom.zoom,
+	pan = AvatarPreviewConstantsModule.PanZoom.pan
+}
 
 return function(Frame)
-	-- upvalues: ReactModule (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy), UseAvatarPreviewFocusModule (copy), AvatarPreviewConstantsModule (copy), Transition (copy), config (copy), ModelViewportModule (copy), Interaction (copy), CreateAvatarModelPoolModule (copy), AvatarPreviewUtilsModule (copy), getFilteredState (copy), t (copy)
+	-- upvalues: ReactModule (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy), UseAvatarPreviewFocusModule (copy), AvatarPreviewConstantsModule (copy), Transition (copy), config (copy), ModelViewportModule (copy), FFlagAvatarWorkshopPreviewPanZoomModule (copy), config2 (copy), config1 (copy), FFlagAvatarWorkshopPreviewAnimationsModule (copy), SignalsReactModule (copy), GetUiStateStoreModule (copy), CreateAvatarModelPoolModule (copy), CreatePreviewAnimationPlayerModule (copy), AvatarPreviewUtilsModule (copy), getFilteredState (copy), t (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local IsFollowsCategory: boolean = FFlagAvatarWorkshopPreviewCategoryFocusModule and Frame.followsCategory == true
 	local v1 = nil
@@ -82,7 +93,7 @@ return function(Frame)
 	local UseModelViewportResult = ModelViewportModule.useModelViewport({
 		model = UseStateResult,
 		framing = if IsFollowsCategory and UseMemoResult then UseMemoResult else config,
-		interaction = Interaction
+		interaction = if FFlagAvatarWorkshopPreviewPanZoomModule and IsFollowsCategory and Frame.allowsPanZoom then config2 else config1
 	})
 	local SceneRefs = UseModelViewportResult.sceneRefs
 	local RefitFunction = UseModelViewportResult.refit
@@ -96,17 +107,31 @@ return function(Frame)
 	local Callback1 = if FFlagAvatarWorkshopPreviewCategoryFocusModule then Callback else nil
 	local UseRefResult2 = ReactModule.useRef(Frame.onBuildFailed)
 	UseRefResult2.current = Frame.onBuildFailed
+	local IsPlaysPreviewAnimations: boolean = FFlagAvatarWorkshopPreviewAnimationsModule and Frame.playsPreviewAnimations == true
+	local UseSignalStateResult = nil
+	local v2 = nil
+	local UseRefResult3 = nil
+	
+	if IsPlaysPreviewAnimations then
+		UseSignalStateResult = SignalsReactModule.useSignalState(SignalsReactModule.useSignalState(GetUiStateStoreModule).getPreviewAnimationRequest)
+		local UseRefResult4 = ReactModule.useRef(UseSignalStateResult)
+		UseRefResult4.current = UseSignalStateResult
+		v2 = UseRefResult4
+		UseRefResult3 = ReactModule.useRef(nil)
+	end
 	ReactModule.useEffect(function()
-		-- upvalues: CreateAvatarModelPoolModule (upval), AvatarPreviewUtilsModule (upval), UseStateResult2_1 (copy), getFilteredState (upval), SceneRefs (copy), RefitFunction (copy), UseStateResult2 (copy), UseRefResult1 (copy), Callback (ref), UseRefResult2 (copy), UseRefResult (copy)
+		-- upvalues: CreateAvatarModelPoolModule (upval), IsPlaysPreviewAnimations (copy), CreatePreviewAnimationPlayerModule (upval), AvatarPreviewUtilsModule (upval), UseStateResult2_1 (copy), getFilteredState (upval), SceneRefs (copy), RefitFunction (copy), UseStateResult2 (copy), v2 (ref), UseRefResult1 (copy), Callback (ref), FFlagAvatarWorkshopPreviewAnimationsModule (upval), UseRefResult2 (copy), UseRefResult3 (ref), UseRefResult (copy)
 		local AvatarModelPoolModule = CreateAvatarModelPoolModule()
-		local v2 = nil
-		local Flag = false
+		local PreviewAnimationPlayerModule = if IsPlaysPreviewAnimations then CreatePreviewAnimationPlayerModule() else nil
 		local v3 = nil
-		local Flag1 = false
+		local Flag = false
 		local v4 = nil
+		local Flag1 = false
 		local v5 = nil
+		local Current = nil
 		local v6 = nil
 		local v7 = nil
+		local v8 = nil
 		
 		local function _(p2, p3)
 			-- upvalues: AvatarPreviewUtilsModule (upval), UseStateResult2_1 (upval)
@@ -121,25 +146,25 @@ return function(Frame)
 		end
 		
 		local function runBuilds()
-			-- upvalues: Flag (ref), v2 (ref), Flag1 (ref), v7 (ref), getFilteredState (upval), v3 (ref), AvatarPreviewUtilsModule (upval), UseStateResult2_1 (upval), SceneRefs (upval), AvatarModelPoolModule (copy), showSpinner (copy), v4 (ref), RefitFunction (upval), UseStateResult2 (upval), UseRefResult1 (upval), Callback (upval), v5 (ref), v6 (ref), UseRefResult2 (upval)
+			-- upvalues: Flag (ref), v3 (ref), Flag1 (ref), v8 (ref), getFilteredState (upval), v4 (ref), AvatarPreviewUtilsModule (upval), UseStateResult2_1 (upval), SceneRefs (upval), AvatarModelPoolModule (copy), showSpinner (copy), v5 (ref), RefitFunction (upval), UseStateResult2 (upval), PreviewAnimationPlayerModule (copy), v2 (upval), Current (ref), UseRefResult1 (upval), Callback (upval), v6 (ref), v7 (ref), FFlagAvatarWorkshopPreviewAnimationsModule (upval), UseRefResult2 (upval)
 			Flag = true
-			while v2 and not Flag1 do
-				local v8 = v2
-				v2 = nil
-				v7 = nil
-				local v9 = nil
+			while v3 and not Flag1 do
+				local v9 = v3
+				v3 = nil
+				v8 = nil
+				local v10 = nil
 				local Success, Result = pcall(function()
-					-- upvalues: getFilteredState (upval), v8 (copy), Flag1 (upval), v9 (ref), v7 (upval), v3 (upval), AvatarPreviewUtilsModule (upval), UseStateResult2_1 (upval), SceneRefs (upval), AvatarModelPoolModule (upval), showSpinner (upval)
-					local FilteredState = getFilteredState(v8)
+					-- upvalues: getFilteredState (upval), v9 (copy), Flag1 (upval), v10 (ref), v8 (upval), v4 (upval), AvatarPreviewUtilsModule (upval), UseStateResult2_1 (upval), SceneRefs (upval), AvatarModelPoolModule (upval), showSpinner (upval)
+					local FilteredState = getFilteredState(v9)
 					
 					if Flag1 then
 						return nil
 					end
-					v9 = FilteredState
-					v7 = FilteredState
-					local v10 = v3
+					v10 = FilteredState
+					v8 = FilteredState
+					local v11 = v4
 					
-					if v10 == nil or (v10.rigType ~= FilteredState.rigType or AvatarPreviewUtilsModule.needsClusterComposition(FilteredState, v10.humanoidDescription)) then
+					if v11 == nil or (v11.rigType ~= FilteredState.rigType or AvatarPreviewUtilsModule.needsClusterComposition(FilteredState, v11.humanoidDescription)) then
 						UseStateResult2_1(true)
 					end
 					local Current = SceneRefs.worldModel.current
@@ -151,26 +176,36 @@ return function(Frame)
 				local Result1 = if Success then Result else nil
 				
 				if Result1 then
-					if Result1 == v4 then
+					if Result1 == v5 then
 						RefitFunction()
 					else
-						v4 = Result1
+						v5 = Result1
 						UseStateResult2(Result1)
 					end
-					local Success1, Result2 = pcall(AvatarPreviewUtilsModule.playIdleAnimation, Result1)
-					
-					if not Success1 then
-						warn("AvatarPreview failed to play the idle animation:", Result2)
+					if PreviewAnimationPlayerModule and v2 then
+						Current = v2.current
+						PreviewAnimationPlayerModule.play(Result1, Current)
+					else
+						local Success1, Result2 = pcall(AvatarPreviewUtilsModule.playIdleAnimation, Result1)
+						
+						if not Success1 then
+							warn("AvatarPreview failed to play the idle animation:", Result2)
+						end
 					end
-					v3 = v9
+					v4 = v10
 					
-					if UseRefResult1 and Callback and UseRefResult1.current and v9 then
-						Callback(v9)
+					if UseRefResult1 and Callback and UseRefResult1.current and v10 then
+						Callback(v10)
 					end
-					v5 = v8
+					v6 = v9
 				else
-					if not v2 then
-						v6 = v5
+					if not v3 then
+						v7 = v6
+						
+						if FFlagAvatarWorkshopPreviewAnimationsModule and PreviewAnimationPlayerModule and v2 and v5 and v2.current ~= Current then
+							Current = v2.current
+							PreviewAnimationPlayerModule.play(v5, Current)
+						end
 					end
 					if not Success then
 						warn("AvatarPreview failed to build the avatar:", Result)
@@ -178,8 +213,8 @@ return function(Frame)
 						
 						if CurrentFunction then
 							local Success2, Result3 = pcall(function()
-								-- upvalues: CurrentFunction (copy), v8 (copy)
-								CurrentFunction(v8.avatarState)
+								-- upvalues: CurrentFunction (copy), v9 (copy)
+								CurrentFunction(v9.avatarState)
 							end)
 							
 							if not Success2 then
@@ -188,32 +223,48 @@ return function(Frame)
 						end
 					end
 				end
-				if not v2 then
+				if not v3 then
 					UseStateResult2_1(false)
 				end
 			end
-			v7 = nil
+			v8 = nil
 			Flag = false
 		end
 		
+		if FFlagAvatarWorkshopPreviewAnimationsModule and PreviewAnimationPlayerModule and UseRefResult3 and v2 then
+			function UseRefResult3.current()
+				-- upvalues: v3 (ref), Flag (ref), v2 (upval), v5 (ref), Current (ref), PreviewAnimationPlayerModule (copy)
+				if v3 or Flag then
+					if v2.current == nil and v5 then
+						Current = nil
+						PreviewAnimationPlayerModule.play(v5, nil)
+						
+						return
+					end
+				elseif v5 then
+					Current = v2.current
+					PreviewAnimationPlayerModule.play(v5, Current)
+				end
+			end
+		end
 		UseRefResult.current = {
 			schedule = function(p2)
-				-- upvalues: v6 (ref), v2 (ref), Flag (ref), getFilteredState (upval), Flag1 (ref), v7 (ref), v3 (ref), AvatarPreviewUtilsModule (upval), UseStateResult2_1 (upval), runBuilds (copy)
-				local v10 = v6
+				-- upvalues: v7 (ref), v3 (ref), Flag (ref), getFilteredState (upval), Flag1 (ref), v8 (ref), v4 (ref), AvatarPreviewUtilsModule (upval), UseStateResult2_1 (upval), runBuilds (copy)
+				local v11 = v7
 				
-				if v10 ~= nil and (v10.avatarState.humanoidDescription == p2.avatarState.humanoidDescription and (v10.avatarState.rigType == p2.avatarState.rigType and v10.preBuildFilters == p2.preBuildFilters)) then return end
-				v6 = p2
-				v2 = p2
+				if v11 ~= nil and (v11.avatarState.humanoidDescription == p2.avatarState.humanoidDescription and (v11.avatarState.rigType == p2.avatarState.rigType and v11.preBuildFilters == p2.preBuildFilters)) then return end
+				v7 = p2
+				v3 = p2
 				
 				if Flag then
 					task.spawn(function()
-						-- upvalues: getFilteredState (upval), p2 (copy), Flag1 (upval), v2 (upval), v7 (upval), v3 (upval), AvatarPreviewUtilsModule (upval), UseStateResult2_1 (upval)
+						-- upvalues: getFilteredState (upval), p2 (copy), Flag1 (upval), v3 (upval), v8 (upval), v4 (upval), AvatarPreviewUtilsModule (upval), UseStateResult2_1 (upval)
 						local Success, Result = pcall(getFilteredState, p2)
 						
-						if not Success or Flag1 or v2 ~= p2 then return end
-						local V47 = v7 or v3
+						if not Success or Flag1 or v3 ~= p2 then return end
+						local V61 = v8 or v4
 						
-						if V47 == nil or (V47.rigType ~= Result.rigType or AvatarPreviewUtilsModule.needsClusterComposition(Result, V47.humanoidDescription)) then
+						if V61 == nil or (V61.rigType ~= Result.rigType or AvatarPreviewUtilsModule.needsClusterComposition(Result, V61.humanoidDescription)) then
 							UseStateResult2_1(true)
 						end
 					end)
@@ -226,9 +277,16 @@ return function(Frame)
 		}
 		
 		return function()
-			-- upvalues: Flag1 (ref), UseRefResult (upval), AvatarModelPoolModule (copy)
+			-- upvalues: Flag1 (ref), UseRefResult (upval), UseRefResult3 (upval), PreviewAnimationPlayerModule (copy), AvatarModelPoolModule (copy)
 			Flag1 = true
 			UseRefResult.current = nil
+			
+			if UseRefResult3 then
+				UseRefResult3.current = nil
+			end
+			if PreviewAnimationPlayerModule then
+				PreviewAnimationPlayerModule.destroy()
+			end
 			AvatarModelPoolModule.destroy()
 		end
 	end, { RefitFunction, SceneRefs.worldModel, Callback1 })
@@ -281,6 +339,16 @@ return function(Frame)
 		end
 	end, { Frame.avatarState, PreBuildFilters })
 	
+	if FFlagAvatarWorkshopPreviewAnimationsModule and IsPlaysPreviewAnimations then
+		ReactModule.useEffect(function()
+			-- upvalues: UseRefResult3 (ref)
+			local Current: () -> () = if UseRefResult3 then UseRefResult3.current else nil
+			
+			if Current then
+				Current()
+			end
+		end, { UseSignalStateResult })
+	end
 	return {
 		sceneRefs = SceneRefs,
 		inputHandlers = UseModelViewportResult.inputHandlers,

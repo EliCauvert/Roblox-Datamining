@@ -20,6 +20,8 @@ local SystemMessageModule = require(script.Parent.SystemMessage)
 local SystemMessageContainerModule = require(script.Parent.SystemMessageContainer)
 local CustomMessageEntryContainerModule = require(script.Parent.CustomMessageEntryContainer)
 local GetFFlagEnableSocialCardsFunction = require(Parent.SharedFlags).GetFFlagEnableSocialCards
+local FFlagAppChatRefreshHistoryOnPush = require(Parent.SharedFlags).FFlagAppChatRefreshHistoryOnPush
+local GetConversationMessageListStoreModule = if FFlagAppChatRefreshHistoryOnPush then require(AppChat.Stores.GetConversationMessageListStore) else nil
 local FFlagChatTranslationReadsUserGameSettings = require(Parent.SharedFlags).FFlagChatTranslationReadsUserGameSettings
 local FIntAppChatMessageInitialFetchMinMessagesModule = require(AppChat.Flags.FIntAppChatMessageInitialFetchMinMessages)
 local FIntAppChatInitialMessageFetchLimitModule = require(AppChat.Flags.FIntAppChatInitialMessageFetchLimit)
@@ -473,7 +475,7 @@ function MessageList.getRenderedItemList(p4)
 end
 
 function MessageList.renderScrollingFrame(p4)
-	-- upvalues: RoactModule (copy), BidirectionalFlatList (copy), AppChatPerfChatConversationPaginationWindowSize (copy), AppChatPerfChatConversationPaginationInitialRender (copy), FFlagAppChatGuardOsaScrollToIndexModule (copy), FFlagAppChatPerfTrackingModule (copy), AppChatPerfTrackerModule (copy), PromiseModule (copy), AppChatPerfChatConversationPaginationOnEndReached (copy), AppChatPerfChatConversationPaginationOnStartReached (copy), compareItemData (copy)
+	-- upvalues: RoactModule (copy), BidirectionalFlatList (copy), AppChatPerfChatConversationPaginationWindowSize (copy), AppChatPerfChatConversationPaginationInitialRender (copy), FFlagAppChatGuardOsaScrollToIndexModule (copy), FFlagAppChatRefreshHistoryOnPush (copy), GetConversationMessageListStoreModule (copy), FFlagAppChatPerfTrackingModule (copy), AppChatPerfTrackerModule (copy), PromiseModule (copy), AppChatPerfChatConversationPaginationOnEndReached (copy), AppChatPerfChatConversationPaginationOnStartReached (copy), compareItemData (copy)
 	local RenderedItemList = p4:getRenderedItemList()
 	
 	return RoactModule.createElement(BidirectionalFlatList, {
@@ -498,7 +500,14 @@ function MessageList.renderScrollingFrame(p4)
 		onScroll = p4.onScroll,
 		onScrollToIndexFailed = if FFlagAppChatGuardOsaScrollToIndexModule then p4.onScrollToIndexFailed else nil,
 		onEndReached = function()
-			-- upvalues: FFlagAppChatPerfTrackingModule (upval), AppChatPerfTrackerModule (upval), p4 (copy), PromiseModule (upval)
+			-- upvalues: FFlagAppChatRefreshHistoryOnPush (upval), GetConversationMessageListStoreModule (upval), p4 (copy), FFlagAppChatPerfTrackingModule (upval), AppChatPerfTrackerModule (upval), PromiseModule (upval)
+			if FFlagAppChatRefreshHistoryOnPush then
+				local ResumePushHistoryResult = GetConversationMessageListStoreModule(false).resumePushHistory(p4.props.conversationId)
+				
+				if ResumePushHistoryResult then
+					return ResumePushHistoryResult
+				end
+			end
 			if FFlagAppChatPerfTrackingModule then
 				AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.PaginationMessageList, { conversationId = p4.props.conversationId })
 			end

@@ -1,5 +1,6 @@
 ﻿local Parent = script.Parent
 local _ = require(script.Components.CatalogRowItemCard.CatalogRowItemCardFooter)
+local _ = require(script.Components.AXTooltip.useAXTooltipViewModel)
 local _ = require(script.Stores.AnimatedVisibilityStore.createAnimatedVisibilityStore)
 local _ = require(script.Stores.AnimatedVisibilityStore.AnimatedVisibilityContext)
 local _ = require(script.Types.CategoryTypes.CategoryTypes)

@@ -5,6 +5,7 @@ local FFlagBuildExperienceModelPickerModule = require(BuildExperience.Flags.FFla
 local FFlagBuildChatPasteAsAttachmentModule = require(BuildExperience.Flags.FFlagBuildChatPasteAsAttachment)
 local FFlagBuildChatAttachTextFilesModule = require(BuildExperience.Flags.FFlagBuildChatAttachTextFiles)
 local FFlagBuildChatAttachPhotosModule = require(BuildExperience.Flags.FFlagBuildChatAttachPhotos)
+local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
 local UseBuildModelSelectionModule = require(BuildExperience.Chat.useBuildModelSelection)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -16,6 +17,7 @@ local FFlagBuildExperienceMonetizationNativeUIModule = require(BuildExperience.F
 local FFlagBuildExperienceDeveloperProductContextModule = require(BuildExperience.Flags.FFlagBuildExperienceDeveloperProductContext)
 local UseChatSessionCoreModule = require(BuildExperience.Chat.useChatSessionCore)
 local UseDictationTelemetryGranularityModule = require(BuildExperience.Components.Chat.useDictationTelemetryGranularity)
+local _ = require(BuildExperience.Components.Chat.createComposerDictationTelemetry)
 local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
 local ResponsiveModule = require(Parent.Responsive)
 local _ = require(BuildExperience.Components.BuildPillMenu.BuildPillMenuPortal)
@@ -39,8 +41,12 @@ local UseChatSheetFundingRecoveryModule = require(BuildExperience.Components.Cha
 
 local function noop() end
 
+local function _(): string
+	return if game.PlaceId == 0 then "app_shell_sheet" else "in_game_sheet"
+end
+
 return function(p1)
-	-- upvalues: noop (copy), GetAssistantBuildStoreModule (copy), SignalsReactModule (copy), FFlagBuildChatSheetComposerOnlyBeforeFirstPromptModule (copy), GetIsBottomSheetModule (copy), ReactModule (copy), GetCreatorAgentResumeStoreModule (copy), GetCurrentExperienceProjectModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), ResponsiveModule (copy), UseChatSessionCoreModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildExperienceModelPickerModule (copy), UseBuildModelSelectionModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), UseBuildPromptDraftModule (copy), FFlagBuildExperienceDeveloperProductContextModule (copy), UseChatPlaytestFooterModule (copy), FFlagBuildExperienceInstanceSelection (copy), GetPlayButtonStoreModule (copy), ChatTypesModule (copy), FFlagBuildExperienceInGameCaptureToChat (copy), GetRemainingImageAttachmentsModule (copy), FFlagBuildExperienceAnalytics (copy), UseChatSheetFundingRecoveryModule (copy), FFlagBuildExperienceFTUXLandingCardModule (copy), UseIsNewBuildUserModule (copy), FFlagBuildExperienceComposerDictationModule (copy), UseDictationTelemetryGranularityModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy)
+	-- upvalues: noop (copy), GetAssistantBuildStoreModule (copy), SignalsReactModule (copy), FFlagBuildChatSheetComposerOnlyBeforeFirstPromptModule (copy), GetIsBottomSheetModule (copy), ReactModule (copy), GetCreatorAgentResumeStoreModule (copy), GetCurrentExperienceProjectModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), ResponsiveModule (copy), UseChatSessionCoreModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildExperienceModelPickerModule (copy), UseBuildModelSelectionModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), UseBuildPromptDraftModule (copy), FFlagBuildExperienceDeveloperProductContextModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), UseChatPlaytestFooterModule (copy), FFlagBuildExperienceInstanceSelection (copy), GetPlayButtonStoreModule (copy), ChatTypesModule (copy), FFlagBuildExperienceInGameCaptureToChat (copy), GetRemainingImageAttachmentsModule (copy), FFlagBuildExperienceAnalytics (copy), UseChatSheetFundingRecoveryModule (copy), FFlagBuildExperienceFTUXLandingCardModule (copy), UseIsNewBuildUserModule (copy), FFlagBuildExperienceComposerDictationModule (copy), UseDictationTelemetryGranularityModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy)
 	local OnClose = p1.onClose or noop
 	local NoIsOpen = p1.isOpen == nil or p1.isOpen
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetAssistantBuildStoreModule().getIsDisabled)
@@ -90,7 +96,7 @@ return function(p1)
 	local UseBuildModelSelectionModuleResult = if FFlagBuildExperienceModelPickerModule then UseBuildModelSelectionModule(UniverseId, p1.modelSelectionDraftId, p1.modelPicker, UseChatSessionCoreModuleResult.modelSessionModels, UseChatSessionCoreModuleResult.hasPreparedModelSession, UseChatSessionCoreModuleResult.internalTesting) else nil
 	
 	if FFlagBuildExperienceMonetizationNativeUIModule then
-		UseBuildPromptDraftModule(UniverseId, p1.sessionId, UseChatSessionCoreModuleResult.setPrefilledComposerText, UseChatSessionCoreModuleResult.sendMessage, NoIsOpen and not UseSignalStateResult, if FFlagBuildExperienceDeveloperProductContextModule then UseChatSessionCoreModuleResult else nil)
+		UseBuildPromptDraftModule(UniverseId, p1.sessionId, UseChatSessionCoreModuleResult.setPrefilledComposerText, UseChatSessionCoreModuleResult.sendMessage, NoIsOpen and not UseSignalStateResult, if FFlagBuildExperienceDeveloperProductContextModule then UseChatSessionCoreModuleResult else nil, if FFlagBuildChatAttachmentTelemetryModule then if game.PlaceId == 0 then "app_shell_sheet" else "in_game_sheet" else nil)
 	end
 	local ChatSheetPlaytestCta = UseChatPlaytestFooterModule(UseChatSessionCoreModuleResult, "ChatSheetPlaytestCta")
 	
@@ -98,10 +104,14 @@ return function(p1)
 		local PlayButtonStoreModule = GetPlayButtonStoreModule()
 		local UseSignalStateResult2 = SignalsReactModule.useSignalState(PlayButtonStoreModule.getPendingResourceAttachment)
 		ReactModule.useEffect(function()
-			-- upvalues: UseSignalStateResult2 (copy), ChatTypesModule (upval), UseChatSessionCoreModuleResult (copy), PlayButtonStoreModule (copy)
+			-- upvalues: UseSignalStateResult2 (copy), ChatTypesModule (upval), UseChatSessionCoreModuleResult (copy), FFlagBuildChatAttachmentTelemetryModule (upval), PlayButtonStoreModule (copy)
 			if UseSignalStateResult2 == nil then return end
 			if UseChatSessionCoreModuleResult.findComposerResourceAttachmentIndexByUri((ChatTypesModule.getResourceAttachmentUri(UseSignalStateResult2))) == nil then
-				UseChatSessionCoreModuleResult.addComposerResourceAttachment(UseSignalStateResult2)
+				if FFlagBuildChatAttachmentTelemetryModule then
+					UseChatSessionCoreModuleResult.addComposerResourceAttachment(UseSignalStateResult2, if game.PlaceId == 0 then "app_shell_sheet" else "in_game_sheet")
+				else
+					UseChatSessionCoreModuleResult.addComposerResourceAttachment(UseSignalStateResult2)
+				end
 			end
 			PlayButtonStoreModule.setPendingResourceAttachment(nil)
 		end, {
@@ -113,7 +123,7 @@ return function(p1)
 	if FFlagBuildExperienceInGameCaptureToChat then
 		local UseRefResult = ReactModule.useRef(nil)
 		ReactModule.useEffect(function()
-			-- upvalues: p1 (copy), UseRefResult (copy), UseChatSessionCoreModuleResult (copy), GetRemainingImageAttachmentsModule (upval)
+			-- upvalues: p1 (copy), UseRefResult (copy), UseChatSessionCoreModuleResult (copy), GetRemainingImageAttachmentsModule (upval), FFlagBuildChatAttachmentTelemetryModule (upval)
 			if p1.captureToAttach == nil or UseRefResult.current == p1.captureToAttach then return end
 			UseRefResult.current = p1.captureToAttach
 			local Copy = table.clone(UseChatSessionCoreModuleResult.composerImages)
@@ -122,8 +132,12 @@ return function(p1)
 				table.remove(Copy, 1)
 			end
 			table.insert(Copy, { capture = p1.captureToAttach })
-			UseChatSessionCoreModuleResult.setComposerImages(Copy)
 			
+			if FFlagBuildChatAttachmentTelemetryModule then
+				UseChatSessionCoreModuleResult.setComposerImages(Copy, if game.PlaceId == 0 then "app_shell_sheet" else "in_game_sheet")
+			else
+				UseChatSessionCoreModuleResult.setComposerImages(Copy)
+			end
 			if p1.onCaptureAttached ~= nil then
 				p1.onCaptureAttached()
 			end
@@ -192,8 +206,8 @@ return function(p1)
 		end
 	end
 	return {
-		dictationSurface = if FFlagBuildExperienceComposerDictationModule then if game.PlaceId == 0 then "app_shell_sheet" else "in_game_sheet" else nil,
-		getDictationTelemetryGranularity = if FFlagBuildExperienceComposerDictationModule then UseDictationTelemetryGranularityModule(UniverseId, PlaceId, UseChatSessionCoreModuleResult.currentSessionId or p1.sessionId) else nil,
+		dictationSurface = if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then if game.PlaceId == 0 then "app_shell_sheet" else "in_game_sheet" else nil,
+		getDictationTelemetryGranularity = if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then UseDictationTelemetryGranularityModule(UniverseId, PlaceId, UseChatSessionCoreModuleResult.currentSessionId or p1.sessionId) else nil,
 		isOpen = NoIsOpen,
 		creatorCreditRecovery = if FFlagBuildExperienceModelPickerModule then UseChatSheetFundingRecoveryModule(UseChatSessionCoreModuleResult, UseBuildModelSelectionModuleResult, UniverseId, PlaceId, p1.sessionId, NoIsOpen) else nil,
 		onClose = OnClose,

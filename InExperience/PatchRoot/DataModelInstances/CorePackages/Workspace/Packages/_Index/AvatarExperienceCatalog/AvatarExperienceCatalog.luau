@@ -137,6 +137,7 @@ return {
 		useApplySduiFocusedSort = require(script.Sdui.useApplySduiFocusedSort),
 		useClearSduiFocusedSort = require(script.Sdui.useClearSduiFocusedSort),
 		useCatalogSduiPageRequestId = require(script.Sdui.Hooks.useCatalogSduiPageRequestId),
+		useComponentBreakpointSize = require(script.Sdui.Hooks.useComponentBreakpointSize),
 		createMapMarketplaceCategoryToCatalogCategory = require(script.Sdui.createMapMarketplaceCategoryToCatalogCategory)
 	},
 	Thunks = {

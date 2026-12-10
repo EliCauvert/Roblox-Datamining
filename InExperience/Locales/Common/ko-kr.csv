@@ -77,6 +77,7 @@ Amp.Upsell.Title.RequestSent,요청 전송 완료
 Authentication.AccountSwitch.Action.SwitchAccount,계정 전환
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,빠른 로그인
+Authentication.CrossDevice.Label.InvalidLocationError,로그인하려는 기기와 위치가 일치하지 않습니다. 동일한 네트워크에서 다시 시도하세요.
 Authentication.Login.Action.DownloadNow,지금 다운로드
 Authentication.Login.Action.Leave,나가기
 Authentication.Login.Action.QuickSignIn,
@@ -2893,7 +2894,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,아바타 설명(선택)
 Feature.Catalog.Action.Favorite,
-Feature.Catalog.Action.Favorites.BrowseMarketplace,마켓플레이스 둘러보기
+Feature.Catalog.Action.Favorites.BrowseMarketplace,마켓플레이스에서 쇼핑하기
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,아이템 옵션
 Feature.Catalog.Action.LoadMore,더 불러오기
@@ -4531,7 +4532,8 @@ Feature.Profile.Label.DisplayNameFailed,표시 이름을 저장할 수 없습니
 Feature.Profile.Label.DisplayNameModalCaption,표시 이름은 7일에 한 번만 변경할 수 있습니다.
 Feature.Profile.Label.DisplayNameTooShort,표시 이름의 길이는 최소 3자 이상이어야 합니다.
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,Roblox 관리자
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,관리자
 Feature.Profile.Label.InsigniaVerified,인증 완료
 Feature.Profile.Label.IsMakingGameIn,님이 다음에서 게임을 만들고 있습니다:
 Feature.Profile.Label.IsMakingGameInBuild,위 사용자가 빌드에서 게임을 만드는 중입니다.

@@ -418,6 +418,7 @@ return {
 	CHAT_COMPOSER_ATTACHMENT_COUNT_SINGULAR = "Feature.Build.Label.AttachmentCountSingular",
 	CHAT_COMPOSER_PLACEHOLDER = "Feature.Build.Label.DescribeIdea",
 	CHAT_COMPOSER_PLACEHOLDER_ALT = "Feature.Build.Label.DescribeIdeaOrPick",
+	CHAT_COMPOSER_DICTATION_LISTENING = "Feature.Build.Label.Listening",
 	CHAT_COPY_TEXT = "Feature.Build.Action.CopyText",
 	CHAT_DICTATION_FAILED = "CoreScripts.TextChat.ChatWindow.TranscriptionFailed",
 	CHAT_DICTATION_LANGUAGE_UNSUPPORTED = "CoreScripts.TextChat.ChatWindow.TranscriptionLanguageUnsupported",

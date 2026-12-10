@@ -77,6 +77,7 @@ Amp.Upsell.Title.RequestSent,Wysłano prośbę
 Authentication.AccountSwitch.Action.SwitchAccount,Przełącz konta
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,Szybkie logowanie
+Authentication.CrossDevice.Label.InvalidLocationError,"Twoja lokalizacja jest niezgodna z lokalizacją urządzenia, na którym próbujesz się zalogować. Spróbuj ponownie w tej samej sieci."
 Authentication.Login.Action.DownloadNow,Pobierz teraz
 Authentication.Login.Action.Leave,Wyjdź
 Authentication.Login.Action.QuickSignIn,
@@ -2892,7 +2893,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,Usuń awatara
 Feature.Catalog.Action.DescribeAvatar,Opisz swojego awatara (opcjonalnie)
 Feature.Catalog.Action.Favorite,Dodaj do ulubionych
-Feature.Catalog.Action.Favorites.BrowseMarketplace,Przeglądaj Rynek
+Feature.Catalog.Action.Favorites.BrowseMarketplace,Kupuj na Rynku
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,Opcje przedmiotów
 Feature.Catalog.Action.LoadMore,Wczytaj więcej
@@ -4528,7 +4529,8 @@ Feature.Profile.Label.DisplayNameFailed,Nie można zapisać nazwy wyświetlanej.
 Feature.Profile.Label.DisplayNameModalCaption,Nazwę wyświetlaną można zmienić tylko raz na 7 dni.
 Feature.Profile.Label.DisplayNameTooShort,Nazwa wyświetlana powinna zawierać co najmniej 3 znaki.
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,Administrator Robloxa
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,Administrator
 Feature.Profile.Label.InsigniaVerified,Zweryfikowano
 Feature.Profile.Label.IsMakingGameIn,tworzy grę na karcie
 Feature.Profile.Label.IsMakingGameInBuild,tworzy grę na karcie Buduj

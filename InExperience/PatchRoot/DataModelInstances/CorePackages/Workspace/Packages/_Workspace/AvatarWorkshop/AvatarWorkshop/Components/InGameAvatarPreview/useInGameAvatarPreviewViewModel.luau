@@ -5,6 +5,8 @@ local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopDisableExperienceAvatarClassification)
 local FFlagAvatarWorkshopPreviewCategoryFocusModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewCategoryFocus)
+local FFlagAvatarWorkshopPreviewAnimationsModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewAnimations)
+local FFlagAvatarWorkshopPreviewPanZoomModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewPanZoom)
 local _ = require(AvatarWorkshop.PreBuildFilters.PreBuildFilterTypes)
 local CreateAvatarSettingsFilterModule = require(AvatarWorkshop.PreBuildFilters.AvatarSettings.createAvatarSettingsFilter)
 local CreateExperienceAvatarSupportFilterModule = require(AvatarWorkshop.PreBuildFilters.ExperienceAvatarSupport.createExperienceAvatarSupportFilter)
@@ -21,7 +23,7 @@ local function readInExperienceAvatarSettings()
 end
 
 return function(Frame: Frame)
-	-- upvalues: ReactModule (copy), readInExperienceAvatarSettings (copy), UseSignalStateFunction (copy), GetExperienceAvatarSupportStoreModule (copy), FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule (copy), CreateExperienceAvatarSupportFilterModule (copy), CreateAvatarSettingsFilterModule (copy), DataStatus (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy)
+	-- upvalues: ReactModule (copy), readInExperienceAvatarSettings (copy), UseSignalStateFunction (copy), GetExperienceAvatarSupportStoreModule (copy), FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule (copy), CreateExperienceAvatarSupportFilterModule (copy), CreateAvatarSettingsFilterModule (copy), DataStatus (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy), FFlagAvatarWorkshopPreviewPanZoomModule (copy), FFlagAvatarWorkshopPreviewAnimationsModule (copy)
 	local UseStateResult = ReactModule.useState(readInExperienceAvatarSettings)
 	local UseSignalStateResult = UseSignalStateFunction(GetExperienceAvatarSupportStoreModule)
 	local Support = UseSignalStateResult.getSupport()
@@ -63,6 +65,8 @@ return function(Frame: Frame)
 			preBuildFilters = UseMemoResult3,
 			followsCategory = if FFlagAvatarWorkshopPreviewCategoryFocusModule then true else nil,
 			pageData = if FFlagAvatarWorkshopPreviewCategoryFocusModule then Frame.pageData else nil,
+			allowsPanZoom = if FFlagAvatarWorkshopPreviewPanZoomModule then true else nil,
+			playsPreviewAnimations = if FFlagAvatarWorkshopPreviewAnimationsModule then true else nil,
 			LayoutOrder = Frame.LayoutOrder
 		} else nil,
 		LayoutOrder = Frame.LayoutOrder,
