@@ -74,7 +74,7 @@ rbxfsindex 1
 25	pirateIdleAnimation.rbxm	1989
 14	models/AccessoryAdjustment/Ring.rbxm	62028
 22	vatarContextMenu/AvatarContextArrow.rbxm	5220
-21	InExperience/InExperience.rbxm	16213491
+21	InExperience/InExperience.rbxm	16213670
 46	_checksum	128
 14	places/AbuseReportingTest.rbxl	54159
 21	Maquettes.rbxl	129262
