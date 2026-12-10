@@ -33,6 +33,5 @@
 	getSduiContentReactionVerticalRegistry = require(script.Actions.getSduiContentReactionVerticalRegistry),
 	registerSharedUiComponents = require(script.Components.registerSharedUiComponents),
 	useCollectionAnalyticsContext = require(script.Components.useCollectionAnalyticsContext),
-	SduiFeedContext = require(script.Components.SduiFeedContext),
 	reportPromptDismiss = require(script.Actions.reportPromptDismiss)
 }

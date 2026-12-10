@@ -558,6 +558,7 @@ CommonUI.Features.Label.GiftCards,Cadeaubonnen kopen
 CommonUI.Features.Label.Groups,Community's
 CommonUI.Features.Label.HelpAndSafety,Help en veiligheid
 CommonUI.Features.Label.Home,Startpagina
+CommonUI.Features.Label.Inbox,Inbox
 CommonUI.Features.Label.Inventory,Inventaris
 CommonUI.Features.Label.InviteConnections,Connecties uitnodigen
 CommonUI.Features.Label.Learn,
@@ -2143,6 +2144,7 @@ Feature.AvatarWorkshop.Message.LoadMoreItemsError,Kan geen items meer laden.
 Feature.AvatarWorkshop.Message.NoItemsOwned,Je hebt hier nog geen items.
 Feature.AvatarWorkshop.Message.PinAvatarError,Er is een onbekende fout opgetreden. Avatar niet vastgepind.
 Feature.AvatarWorkshop.Message.UnpinAvatarError,Er is een onbekende fout opgetreden. Avatar niet ontkoppeld.
+Feature.AvatarWorkshop.Message.UsesPresetAvatars,Deze game gebruikt vooraf ingestelde avatars
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,Open je externe browser en maak snel een selfie om te bevestigen dat je een mens bent.
@@ -2654,6 +2656,7 @@ Feature.Build.Message.FailedWithTitle,Mislukt: {TITLE}
 Feature.Build.Message.FilePickerGenericError,
 Feature.Build.Message.FileTypesNotSupported,Sommige bestanden kunnen niet worden toegevoegd. Probeer een ander bestandstype.
 Feature.Build.Message.FilesExceedSizeLimit,Een of meer bestanden overschrijden de limiet van {size}.
+Feature.Build.Message.FilesTrunatedSingular,We hebben 1 bestand toegevoegd. Voeg de rest toe in je volgende bericht.
 Feature.Build.Message.FilesTruncated,We hebben {count} bestanden toegevoegd. Voeg de rest toe in je volgende bericht.
 Feature.Build.Message.FinishedTitle,{TITLE} voltooid
 Feature.Build.Message.FriendsLoadFailed,Kan je vrienden niet laden. Probeer het nog een keer.
@@ -2666,6 +2669,7 @@ Feature.Build.Message.ImageModRejected,Sommige afbeeldingen zijn in strijd met o
 Feature.Build.Message.ImageUploadFailed,Je afbeeldingen konden niet worden geüpload. Probeer het nog een keer.
 Feature.Build.Message.ImageUploadFailedClickRetry,Sommige afbeeldingen konden niet worden geüpload. Klik om het opnieuw te proberen.
 Feature.Build.Message.ImageUploadFailedTapRetry,Sommige afbeeldingen konden niet worden geüpload. Tik om het opnieuw te proberen.
+Feature.Build.Message.ImagesTrunatedSingular,We hebben 1 afbeelding toegevoegd. Voeg de rest toe in je volgende bericht.
 Feature.Build.Message.ImagesTruncated,We hebben {count} afbeeldingen toegevoegd. Voeg de rest toe in je volgende bericht.
 Feature.Build.Message.InvalidMessage,Er is iets misgegaan met je bericht. Bewerk het en probeer het nog een keer.
 Feature.Build.Message.InvitesLoadFailed,Kan uitnodigingen niet laden
@@ -3975,7 +3979,6 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,Je kunt gedurende 1
 Feature.InExperienceIntervention.Description.CannotSend1Min,Je kunt gedurende 1 minuut geen berichten in de tekstchat versturen.
 Feature.InExperienceIntervention.Description.CannotSendDays,Je kunt gedurende {number} dagen geen berichten in de tekstchat versturen.
 Feature.InExperienceIntervention.Description.CannotSendHours,Je kunt gedurende {number} uur geen berichten in de tekstchat versturen.
-Feature.InExperienceIntervention.Description.CantUsePartyChat,"Je kunt nu geen berichten versturen. Als je de regels opnieuw overtreedt, kun je de toegang tot je account verliezen."
 Feature.InExperienceIntervention.Description.ChatDisabled,"Vanwege herhaalde overtredingen van de Communityrichtlijnen van Roblox, hebben we je mogelijkheid om berichten te versturen in de chat tijdelijk uitgeschakeld."
 Feature.InExperienceIntervention.Description.ChatIncludes,Je tekstchat bevat:
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,"Je schorsing van {number} dagen voor de chat is afgelopen. Als je de regels opnieuw overtreedt, kun je worden verbannen."
@@ -3990,7 +3993,6 @@ Feature.InExperienceIntervention.Description.KeepWordsKindCommunitySafe,Gebruik 
 Feature.InExperienceIntervention.Description.LoseAccess,"Als dit opnieuw gebeurt, kun je de toegang tot je account verliezen."
 Feature.InExperienceIntervention.Description.MayLoseAccess,"Als je opnieuw de regels overtreedt, kun je de toegang tot je account verliezen."
 Feature.InExperienceIntervention.Description.Mistake,Hebben we een fout gemaakt?
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,Het delen van persoonlijke informatie is niet toegestaan op Roblox. Je chat kan worden opgeschort als je de regels opnieuw overtreedt.
 Feature.InExperienceIntervention.Description.StartNewGameToTurnOnVoiceChat,Start een nieuw spel om spraakchat in te schakelen.
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,Je gebruik van de tekstchat kan worden opgeschort als je de regels opnieuw overtreedt.
 Feature.InExperienceIntervention.Heading.CannotChat,Je kunt gedurende {number} minuten geen chats versturen
@@ -4003,8 +4005,6 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,Je kunt de chat 
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,Chat is voor {number} uur opgeschorst
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,Chat is voor {number} dagen opgeschorst
-Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,Deel geen persoonlijke informatie
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,Chat is opgeschorst gedurende {remainingTime}
 Feature.InExperienceIntervention.Heading.TakeALook,We zullen ernaar kijken
 Feature.InExperienceIntervention.Heading.TextChatSuspension,Schorsing van tekstchat
 Feature.InExperienceIntervention.Heading.VoiceTypingMayBeTurnedOff,Spraakgestuurd typen kan worden uitgeschakeld als je de regels overtreedt
@@ -4094,6 +4094,7 @@ Feature.Moments.Action.KeepEditing,Doorgaan met bewerken
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,
 Feature.Moments.Action.Minimize,Minimaliseren
+Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,
 Feature.Moments.Action.Post,
@@ -4270,8 +4271,11 @@ Feature.Moments.Label.VoiceTimeoutBody,De tijdslimiet voor het genereren van de 
 Feature.Moments.Label.VoiceTooManyNumbersError,Script bevat te veel getallen
 Feature.Moments.Label.WriteComment,Schrijf een reactie
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,Dichtbij
 Feature.Moments.Reframe.Distance.Far,Ver
+Feature.Moments.Reframe.Editor.DiscardBody,Je camerawijzigingen gaan verloren.
+Feature.Moments.Reframe.Editor.DiscardTitle,Opnieuw kadreren afsluiten?
 Feature.Moments.Reframe.Editor.Reset,
 Feature.Moments.Reframe.Editor.ReverseDirection,Richting omkeren
 Feature.Moments.Reframe.Editor.Section.Adjust,Camera-aanpassingen
@@ -4416,11 +4420,13 @@ Feature.PlayerSearchResults.Label.YouAreFriends,Jullie zijn vrienden
 Feature.PrivateServers.Action.CreatePrivateServer,Privéserver maken
 Feature.PrivateServers.Action.FreeWithBlackbird,Gratis met Plus
 Feature.PrivateServers.Action.Generate,Genereren
+Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} staat nog niet op de ledenlijst van je server, dus diegene kan niet met je meedoen. Als je deze persoon toevoegt, kan die op elk moment deelnemen totdat je die persoon verwijdert."
 Feature.PrivateServers.Description.AnyFriendCanJoin,Elke vriend kan op elk moment deelnemen zonder uitnodiging. Dit werkt hetzelfde als Vrienden toestaan in je serverinstellingen.
 Feature.PrivateServers.Description.FriendsAllowed,Iedereen op je vriendenlijst kan deelnemen zonder uitnodiging
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Aankopen van privéservers worden niet ondersteund in Studio.
 Feature.PrivateServers.Description.VipServersNotSupported,Deze game ondersteunt geen privéservers.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Privéserver configureren
+Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,{player} toevoegen aan je privéserver?
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,Iedereen met deze link kan deelnemen
 Feature.PrivateServers.Label.FriendsAllowed,Vrienden toestaan
 Feature.PrivateServers.Label.InThisServer,Op deze server
@@ -5284,7 +5290,9 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,"Je hebt nog 1 gratis overdracht over. Je hebt een leeftijdscontrole of ouderlijke toestemming nodig om Robux te sturen. Zodra je ze hebt verzonden, kun je ze niet meer annuleren."
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,"Je hebt een leeftijdscontrole of ouderlijke toestemming nodig om Robux te sturen. Zodra je ze hebt verzonden, kun je ze niet meer annuleren."
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,"Je hebt nog {numFreeTransfersRemaining} gratis overdrachten over. Je hebt een leeftijdscontrole of ouderlijke toestemming nodig om Robux te sturen. Zodra je ze hebt verzonden, kun je ze niet meer annuleren."
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,@{username} kan op dit moment geen Robux ontvangen.
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,Je hebt nog {numFreeTransfersRemaining} gratis overdrachten over. Robux wordt direct en kosteloos verzonden.
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,Je hebt nog 1 gratis overdracht over. Robux wordt direct en kosteloos verzonden.

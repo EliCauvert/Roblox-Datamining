@@ -1,9 +1,11 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
+local FFlagMomentsFeedHeartReactionsModule = require(Moments.Flags.FFlagMomentsFeedHeartReactions)
 local FFlagMomentsUseSharedReactionsModule = require(Moments.Flags.FFlagMomentsUseSharedReactions)
 local Icon = FoundationModule.Icon
 local View = FoundationModule.View
@@ -22,18 +24,19 @@ local RailItemModule = require(script.Parent.Parent.RailItem)
 local ReactionPickerModule = require(script.Parent.ReactionPicker)
 local UsePickerReactionsModule = require(script.Parent.usePickerReactions)
 local MomentContextModule = require(script.Parent.Parent.Parent.Parent.MomentContext)
+local ReactionTruthTableModule = require(script.Parent.Parent.Parent.Parent.Reactions.reactionTruthTable)
 local UseReactionCommitModule = require(script.Parent.Parent.Parent.Parent.Reactions.useReactionCommit)
 local UseMomentGesturesModule = require(script.Parent.Parent.Parent.Parent.Reactions.useMomentGestures)
 local GetColorStyleWithTransparencyModule = require(Moments.Utils.getColorStyleWithTransparency)
 local UsePreferredInputModule = require(Moments.Hooks.usePreferredInput)
 local FFlagLuaSupportMicroGamepadPreferredInput = require(Parent.SharedFlags).FFlagLuaSupportMicroGamepadPreferredInput
-local ThumbUp = require(Parent.BuilderIcons).Icon.ThumbUp
+local Heart = if FFlagMomentsFeedHeartReactionsModule then BuilderIconsModule.Icon.Heart else BuilderIconsModule.Icon.ThumbUp
 local config = { Transparency = 0, Color3 = Color3.new(1, 1, 1) }
 
-local function v29() end
+local function v32() end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), UsePreferredInputModule (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), MomentContextModule (copy), UseReactionCommitModule (copy), UseSignalStateFunction (copy), ReactModule (copy), ReactOtterModule (copy), ReactionType (copy), UseMomentGesturesModule (copy), FFlagMomentsUseSharedReactionsModule (copy), UsePickerReactionsModule (copy), GetColorStyleWithTransparencyModule (copy), config (copy), RailItemModule (copy), v29 (copy), View (copy), Icon (copy), ThumbUp (copy), IconSize (copy), ReactionModule (copy), ReactionPickerPopoverModule (copy), ReactionSize (copy), PopoverSide (copy), PopoverAlign (copy), Popover (copy), Radius (copy), ReactionPickerModule (copy)
+	-- upvalues: UseTokensFunction (copy), UsePreferredInputModule (copy), FFlagLuaSupportMicroGamepadPreferredInput (copy), MomentContextModule (copy), UseReactionCommitModule (copy), UseSignalStateFunction (copy), FFlagMomentsFeedHeartReactionsModule (copy), ReactionTruthTableModule (copy), ReactModule (copy), ReactOtterModule (copy), ReactionType (copy), UseMomentGesturesModule (copy), FFlagMomentsUseSharedReactionsModule (copy), UsePickerReactionsModule (copy), GetColorStyleWithTransparencyModule (copy), config (copy), RailItemModule (copy), v32 (copy), View (copy), Icon (copy), Heart (copy), IconSize (copy), ReactionModule (copy), ReactionPickerPopoverModule (copy), ReactionSize (copy), PopoverSide (copy), PopoverAlign (copy), Popover (copy), Radius (copy), ReactionPickerModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UsePreferredInputModuleResult = UsePreferredInputModule()
 	local IsUsePreferredInputModuleResultMatch: boolean = UsePreferredInputModuleResult == Enum.PreferredInput.Gamepad or FFlagLuaSupportMicroGamepadPreferredInput and UsePreferredInputModuleResult == Enum.PreferredInput.MicroGamepad
@@ -41,22 +44,23 @@ return ReactModule.memo(function(Frame)
 	local UseReactionCommitModuleResult = UseReactionCommitModule()
 	local UseSignalStateResult = UseSignalStateFunction(Store.getIsReactionPickerOpen)
 	local UseSignalStateResult1 = UseSignalStateFunction(Store.getSelectedReaction)
-	local HasUseSignalStateResult = UseSignalStateResult1 ~= nil
+	local NormalizeDisplayReactionResult = if FFlagMomentsFeedHeartReactionsModule then ReactionTruthTableModule.normalizeDisplayReaction(UseSignalStateResult1) else UseSignalStateResult1
+	local HasNormalizeDisplayReactionResult = NormalizeDisplayReactionResult ~= nil
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: Store (copy)
 		Store.setReactionPickerOpen(false)
 	end, { Store })
-	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(if HasUseSignalStateResult then 1 else 0)
+	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(if HasNormalizeDisplayReactionResult then 1 else 0)
 	ReactModule.useEffect(function()
-		-- upvalues: UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), HasUseSignalStateResult (copy)
-		UseAnimatedBindingResult2(ReactOtterModule.spring(if HasUseSignalStateResult then 1 else 0, { frequency = 6, dampingRatio = 1 }))
-	end, { HasUseSignalStateResult })
-	local UseRefResult = ReactModule.useRef(ReactionType.ThumbsUp)
+		-- upvalues: UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), HasNormalizeDisplayReactionResult (copy)
+		UseAnimatedBindingResult2(ReactOtterModule.spring(if HasNormalizeDisplayReactionResult then 1 else 0, { frequency = 6, dampingRatio = 1 }))
+	end, { HasNormalizeDisplayReactionResult })
+	local UseRefResult = ReactModule.useRef(if FFlagMomentsFeedHeartReactionsModule then ReactionTruthTableModule.DEFAULT_REACTION else ReactionType.ThumbsUp)
 	
-	if UseSignalStateResult1 ~= nil then
-		UseRefResult.current = UseSignalStateResult1
+	if NormalizeDisplayReactionResult ~= nil then
+		UseRefResult.current = NormalizeDisplayReactionResult
 	end
-	local UseSignalStateResult1_1 = UseSignalStateResult1 or UseRefResult.current
+	local NormalizeDisplayReactionResult1 = NormalizeDisplayReactionResult or UseRefResult.current
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: Store (copy), UseReactionCommitModuleResult (copy)
 		if Store.getIsReacted(false) then
@@ -85,19 +89,19 @@ return ReactModule.memo(function(Frame)
 			Store.setReactionPickerOpen(false)
 		end, { Store, UseReactionCommitModuleResult })
 		UseMemoResult = ReactModule.useMemo(function()
-			-- upvalues: UseSignalStateResult1 (copy)
-			return if UseSignalStateResult1 == nil then nil else { [UseSignalStateResult1] = true }
-		end, { UseSignalStateResult1 })
+			-- upvalues: NormalizeDisplayReactionResult (copy)
+			return if NormalizeDisplayReactionResult == nil then nil else { [NormalizeDisplayReactionResult] = true }
+		end, { NormalizeDisplayReactionResult })
 	end
 	local Element = ReactModule.createElement(RailItemModule, {
 		animationRatio = Frame.animationRatio,
 		isDisabled = Frame.isDisabled,
-		onActivated = if IsUsePreferredInputModuleResultMatch then UseResult1 else v29,
+		onActivated = if IsUsePreferredInputModuleResultMatch then UseResult1 else v32,
 		LayoutOrder = Frame.LayoutOrder,
 		nativeRef = if FFlagMomentsUseSharedReactionsModule then UseRefResult1 else UseMomentGesturesModuleResult.ref,
 		slot = ReactModule.createElement(View, { tag = "size-800-800" }, {
 			Thumb = ReactModule.createElement(Icon, {
-				name = ThumbUp,
+				name = Heart,
 				size = IconSize.Large,
 				style = ReactModule.joinBindings({
 					transition = UseAnimatedBindingResult,
@@ -110,7 +114,7 @@ return ReactModule.memo(function(Frame)
 				Position = UDim2.fromScale(0.5, 0.5)
 			}),
 			Reacted = ReactModule.createElement(ReactionModule, {
-				reactionType = UseSignalStateResult1_1,
+				reactionType = NormalizeDisplayReactionResult1,
 				size = IconSize.Medium,
 				imageStyle = ReactModule.joinBindings({
 					transition = UseAnimatedBindingResult,

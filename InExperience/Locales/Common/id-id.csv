@@ -574,6 +574,7 @@ CommonUI.Features.Label.GiftCards,Beli Gift Card
 CommonUI.Features.Label.Groups,Komunitas
 CommonUI.Features.Label.HelpAndSafety,Bantuan & Keamanan
 CommonUI.Features.Label.Home,Beranda
+CommonUI.Features.Label.Inbox,Inbox
 CommonUI.Features.Label.Inventory,Inventaris
 CommonUI.Features.Label.InviteConnections,Undang Koneksi
 CommonUI.Features.Label.Learn,Pelajari
@@ -2161,6 +2162,7 @@ Feature.AvatarWorkshop.Message.LoadMoreItemsError,Tidak dapat me-load item lainn
 Feature.AvatarWorkshop.Message.NoItemsOwned,Kamu belum memiliki item apa pun di sini.
 Feature.AvatarWorkshop.Message.PinAvatarError,Terjadi kesalahan yang tidak diketahui. Avatar tidak disematkan.
 Feature.AvatarWorkshop.Message.UnpinAvatarError,Terjadi kesalahan yang tidak diketahui. Avatar tidak dilepas.
+Feature.AvatarWorkshop.Message.UsesPresetAvatars,Game ini menggunakan avatar preset
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,Buka browser eksternal dan ambil swafoto cepat untuk mengonfirmasi bahwa kamu adalah manusia.
@@ -2672,6 +2674,7 @@ Feature.Build.Message.FailedWithTitle,Gagal: {TITLE}
 Feature.Build.Message.FilePickerGenericError,
 Feature.Build.Message.FileTypesNotSupported,Beberapa file tidak dapat ditambahkan. Coba tipe file lain.
 Feature.Build.Message.FilesExceedSizeLimit,Satu atau beberapa file melebihi batas {size}.
+Feature.Build.Message.FilesTrunatedSingular,Kami menambahkan 1 file. Tambahkan sisanya di pesanmu berikutnya.
 Feature.Build.Message.FilesTruncated,Kami menambahkan {count} file. Tambahkan sisanya di pesanmu berikutnya.
 Feature.Build.Message.FinishedTitle,{TITLE} Selesai
 Feature.Build.Message.FriendsLoadFailed,Tidak dapat me-load teman. Coba lagi.
@@ -2684,6 +2687,7 @@ Feature.Build.Message.ImageModRejected,Beberapa gambar bertentangan dengan atura
 Feature.Build.Message.ImageUploadFailed,Gambar-mu tidak dapat di-upload. Coba lagi.
 Feature.Build.Message.ImageUploadFailedClickRetry,Beberapa gambar tidak dapat di-upload. Klik untuk mencoba lagi.
 Feature.Build.Message.ImageUploadFailedTapRetry,Beberapa gambar tidak dapat di-upload. Ketuk untuk mencoba lagi.
+Feature.Build.Message.ImagesTrunatedSingular,Kami menambahkan 1 gambar. Tambahkan sisanya di pesanmu berikutnya.
 Feature.Build.Message.ImagesTruncated,Kami menambahkan {count} gambar. Tambahkan sisanya di pesanmu berikutnya.
 Feature.Build.Message.InvalidMessage,"Terjadi kesalahan pada pesanmu. Edit pesan, lalu coba lagi."
 Feature.Build.Message.InvitesLoadFailed,Tidak dapat me-load undangan
@@ -3991,7 +3995,6 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,Kamu tidak dapat me
 Feature.InExperienceIntervention.Description.CannotSend1Min,Kamu tidak dapat mengirim pesan di chat teks selama 1 menit.
 Feature.InExperienceIntervention.Description.CannotSendDays,Kamu tidak dapat mengirim pesan di chat teks selama {number} hari.
 Feature.InExperienceIntervention.Description.CannotSendHours,Kamu tidak dapat mengirim pesan di chat teks selama {number} jam.
-Feature.InExperienceIntervention.Description.CantUsePartyChat,"Kamu tidak dapat mengirim pesan sekarang. Jika melanggar aturan lagi, kamu mungkin akan kehilangan akses ke akun."
 Feature.InExperienceIntervention.Description.ChatDisabled,"Karena pelanggaran berulang terhadap Standar Komunitas Roblox, untuk sementara, kami telah menonaktifkan kemampuanmu untuk mengirim pesan di chat."
 Feature.InExperienceIntervention.Description.ChatIncludes,Chat teksmu berisi:
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,"Penangguhan chat-mu selama {number} hari telah berakhir. Jika melanggar peraturan lagi, kamu mungkin akan diblokir."
@@ -4006,7 +4009,6 @@ Feature.InExperienceIntervention.Description.KeepWordsKindCommunitySafe,Gunakan 
 Feature.InExperienceIntervention.Description.LoseAccess,"Jika pelanggaran terjadi lagi, kamu dapat kehilangan akses ke akunmu."
 Feature.InExperienceIntervention.Description.MayLoseAccess,"Jika melanggar aturan lagi, kamu mungkin akan kehilangan akses ke akunmu."
 Feature.InExperienceIntervention.Description.Mistake,Apakah kami melakukan kesalahan?
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,Berbagi informasi pribadi tidak diperbolehkan di Roblox. Chat-mu mungkin akan ditangguhkan jika melanggar aturan lagi.
 Feature.InExperienceIntervention.Description.StartNewGameToTurnOnVoiceChat,Mulai game baru untuk mengaktifkan chat suara.
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,Pemakaian chat teksmu mungkin akan ditangguhkan jika kamu melanggar aturan lagi.
 Feature.InExperienceIntervention.Heading.CannotChat,Kamu tidak dapat mengirim pesan selama {number} menit
@@ -4019,8 +4021,6 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,Kamu dapat mengg
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,Chat ditangguhkan selama {number} jam
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,Chat ditangguhkan selama {number} menit
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,Chat ditangguhkan selama {number} hari
-Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,Jangan bagikan informasi pribadi
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,Chat ditangguhkan selama {remainingTime}
 Feature.InExperienceIntervention.Heading.TakeALook,Kami akan memeriksanya
 Feature.InExperienceIntervention.Heading.TextChatSuspension,Penangguhan chat teks
 Feature.InExperienceIntervention.Heading.VoiceTypingMayBeTurnedOff,Pengetikan suara mungkin dinonaktifkan jika kamu melanggar aturan
@@ -4110,6 +4110,7 @@ Feature.Moments.Action.KeepEditing,Lanjutkan mengedit
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,Load lebih banyak
 Feature.Moments.Action.Minimize,Ciutkan
+Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,
 Feature.Moments.Action.Post,
@@ -4286,8 +4287,11 @@ Feature.Moments.Label.VoiceTimeoutBody,Waktu pembuatan voiceover habis.
 Feature.Moments.Label.VoiceTooManyNumbersError,Skrip berisi terlalu banyak angka
 Feature.Moments.Label.WriteComment,Tulis komentar
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,Dekat
 Feature.Moments.Reframe.Distance.Far,Jauh
+Feature.Moments.Reframe.Editor.DiscardBody,Perubahan kameramu akan hilang.
+Feature.Moments.Reframe.Editor.DiscardTitle,Keluar dari Ubah Bingkai?
 Feature.Moments.Reframe.Editor.Reset,
 Feature.Moments.Reframe.Editor.ReverseDirection,Arah terbalik
 Feature.Moments.Reframe.Editor.Section.Adjust,Penyesuaian kamera
@@ -4432,11 +4436,13 @@ Feature.PlayerSearchResults.Label.YouAreFriends,Kalian berteman
 Feature.PrivateServers.Action.CreatePrivateServer,Buat Server Pribadi
 Feature.PrivateServers.Action.FreeWithBlackbird,Gratis dengan Plus
 Feature.PrivateServers.Action.Generate,
+Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} belum ada di daftar anggota servermu, jadi dia tidak bisa bergabung denganmu. Jika kamu menambahkannya, dia bisa bergabung kapan saja sampai kamu menghapusnya."
 Feature.PrivateServers.Description.AnyFriendCanJoin,Teman mana pun bisa bergabung kapan saja tanpa undangan. Pengaturan ini berfungsi sama seperti opsi Teman diizinkan di pengaturan servermu.
 Feature.PrivateServers.Description.FriendsAllowed,Siapa pun di daftar temanmu dapat bergabung tanpa undangan
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Pembelian server privat tidak didukung di Studio.
 Feature.PrivateServers.Description.VipServersNotSupported,Game ini tidak mendukung server privat.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Konfigurasi Server Privat
+Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,Tambahkan {player} ke server privatmu?
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,Siapa pun yang memiliki link ini dapat bergabung
 Feature.PrivateServers.Label.FriendsAllowed,Teman diizinkan
 Feature.PrivateServers.Label.InThisServer,Di server ini
@@ -5300,7 +5306,9 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,"Kamu masih punya 1 transfer gratis. Kamu harus melakukan pemeriksaan usia atau mendapatkan persetujuan orang tua untuk mengirim Robux. Setelah terkirim, transfer tidak bisa dibatalkan."
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,"Kamu harus melakukan pemeriksaan usia atau mendapatkan persetujuan orang tua untuk mengirim Robux. Setelah terkirim, kamu tidak bisa membatalkan."
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,"Kamu masih punya {numFreeTransfersRemaining} transfer gratis. Kamu harus melakukan pemeriksaan usia atau mendapatkan persetujuan orang tua untuk mengirim Robux. Setelah terkirim, transfer tidak bisa dibatalkan."
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,@{username} tidak dapat menerima Robux saat ini.
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,Kamu masih punya {numFreeTransfersRemaining} transfer gratis. Robux dikirim secara instan tanpa biaya.
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,Kamu masih punya 1 transfer gratis. Robux dikirim secara instan tanpa biaya.

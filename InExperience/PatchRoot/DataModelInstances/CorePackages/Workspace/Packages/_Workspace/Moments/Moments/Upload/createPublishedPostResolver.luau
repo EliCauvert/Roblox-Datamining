@@ -325,7 +325,7 @@ return function(p9, p10)
 				Callback(if LocalUserId1 == nil then nil else takeSnapshot(LocalUserId1))
 			end)
 		end,
-		resolve = function(MomentId)
+		resolve = function(MomentId, p11)
 			-- upvalues: NewResult (ref), MomentsUpload (upval), Parent (upval), LocalUserId (ref), Count1 (ref), SharedFlagsModule (upval), PostLifecycleSubscriptionModule (upval), waitForLifecycleChange (upval), Wait (copy), Count (upval), MomentsGetMomentsUserStoreModuleResult (copy), findPublishedPost (upval), p9 (copy), logCandidate (upval)
 			if NewResult == nil then
 				if MomentsUpload == nil then
@@ -351,9 +351,15 @@ return function(p9, p10)
 					local NewClockTime = os.clock() + MomentsPublishedPostPollIntervalSecondsFastInt
 					local Count2 = 0
 					local Count3 = 0
-					local Flag = nil
+					local v10 = false
+					local Callback: () -> () = p11
 					local PublishedPost = nil
-					while Count2 < MomentsPublishedPostMaxPollAttemptsFastInt do
+					local Flag = nil
+					while Count2 < MomentsPublishedPostMaxPollAttemptsFastInt or SharedFlagsModule.FFlagMomentsPostFeedbackListener and v10 do
+						if SharedFlagsModule.FFlagMomentsPostFeedbackListener and MomentsPublishedPostMaxPollAttemptsFastInt <= Count2 and Callback ~= nil then
+							Callback()
+							Callback = nil
+						end
 						if HasMomentId then
 							if Count3 > 0 and not waitForLifecycleChange(WakeVersion, LocalUserId1, math.max(0, NewClockTime - os.clock()), Wait) then
 								Count2 += 1
@@ -382,7 +388,7 @@ return function(p9, p10)
 									if value.publishedMoment ~= nil then
 										return value.publishedMoment
 									end
-									if SharedFlagsModule.FFlagMomentsPostFeedbackM2 and value.status == "Moderated" then
+									if SharedFlagsModule.FFlagMomentsPostFeedbackListener and value.status == "Moderated" then
 										if MomentsUpload == nil then
 											MomentsUpload = require(Parent.Loggers).Logger:new("Moments.Upload")
 										end
@@ -391,6 +397,7 @@ return function(p9, p10)
 										return nil
 									end
 									Flag = true
+									v10 = SharedFlagsModule.FFlagMomentsPostFeedbackListener and (value.correlationId ~= nil and not PostLifecycleSubscriptionModule.hasPostOutcome(MomentId))
 									break
 								end
 							end
@@ -398,24 +405,26 @@ return function(p9, p10)
 								return nil
 							end
 						end
-						local v10, v11 = MomentsGetMomentsUserStoreModuleResult.getFreshUserMoments(LocalUserId1, nil):await()
-						local Tbl = if v10 then v11 else nil
+						local v11, v12 = MomentsGetMomentsUserStoreModuleResult.getFreshUserMoments(LocalUserId1, nil):await()
+						local Tbl = if v11 then v12 else nil
 						
 						if SharedFlagsModule.FFlagMomentsOptimisticProfilePending and MomentId ~= nil and Tbl ~= nil then
 							local t = {}
 							local PendingUserMoment = MomentsGetMomentsUserStoreModuleResult.getPendingUserMoments(false)[LocalUserId1] or {}
+							local PublishedMoment = nil
 							for _, value1 in PendingUserMoment do
-								local PublishedMoment = value1.publishedMoment
-								local NoPublishedMoment = PublishedMoment == nil
-								local FeedItemId = nil
+								PublishedMoment = value1.publishedMoment
 								
-								if not NoPublishedMoment then
+								if PublishedMoment ~= nil then
+									if SharedFlagsModule.FFlagMomentsPostFeedbackListener and value1.moment.momentId == MomentId then
+										return PublishedMoment
+									end
 									t[PublishedMoment.momentId] = true
-									FeedItemId = PublishedMoment.recommendationMetadata.feedItemId
-									NoPublishedMoment = FeedItemId == nil or FeedItemId == ""
-								end
-								if not NoPublishedMoment then
-									t[FeedItemId] = true
+									local FeedItemId = PublishedMoment.recommendationMetadata.feedItemId
+									
+									if FeedItemId ~= nil and FeedItemId ~= "" then
+										t[FeedItemId] = true
+									end
 								end
 							end
 							local Moments = {}

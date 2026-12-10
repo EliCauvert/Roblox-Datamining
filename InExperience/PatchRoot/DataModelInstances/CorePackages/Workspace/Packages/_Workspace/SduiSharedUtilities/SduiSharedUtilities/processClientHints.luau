@@ -1,6 +1,7 @@
 ﻿local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
 local SduiGameIconPrewarmModule = require(SduiSharedUtilities.SduiGameIconPrewarm)
 local _ = require(SduiSharedUtilities.SduiIntegrationTypes)
+local FFlagSduiPreloadImageClientHint = require(SduiSharedUtilities.Parent.SharedFlags).FFlagSduiPreloadImageClientHint
 local config = {
 	prewarm_icon = SduiGameIconPrewarmModule.prewarmSmallIcons,
 	prewarm_large_icon = SduiGameIconPrewarmModule.prewarmLargeIcons
@@ -85,17 +86,44 @@ local _ = function(p5, p6): boolean
 	return false
 end
 
-local _ = function(p7, Key, p8)
-	local List = p7[Key]
+local config1 = {
+	preload_image = function(p7)
+		-- upvalues: SduiSharedUtilities (copy)
+		local BuiltConfigs = p7.builtConfigs
+		
+		if BuiltConfigs ~= nil then
+			require(SduiSharedUtilities.SduiImagePreload).preloadImages(BuiltConfigs, p7.configKey, p7.surfaceKey)
+		end
+	end
+}
+
+local function runResponseHandlers(p7, GetTemplateForRobloxComponent)
+	-- upvalues: getHintsDeclaredBy (copy), config1 (copy)
+	local t = {}
+	
+	for _, value in p7.getKnownTemplates() do
+		for i in getHintsDeclaredBy(value, GetTemplateForRobloxComponent) do
+			local Entry: (any) -> () = config1[i]
+			
+			if Entry and not t[i] then
+				t[i] = true
+				Entry(p7)
+			end
+		end
+	end
+end
+
+local _ = function(p8, Key, p9)
+	local List = p8[Key]
 	
 	if List == nil then
 		List = {}
-		p7[Key] = List
+		p8[Key] = List
 	end
-	table.insert(List, p8)
+	table.insert(List, p9)
 end
 
-local function attributeHintsInInputData(ComponentInputData, Callback, Tbl, p7)
+local function attributeHintsInInputData(ComponentInputData, Callback, Tbl, p8)
 	-- upvalues: getHintsDeclaredBy (copy), config (copy), attributeHintsInInputData (copy)
 	if type(ComponentInputData) ~= "table" then return end
 	local Tbl1 = Tbl
@@ -109,11 +137,11 @@ local function attributeHintsInInputData(ComponentInputData, Callback, Tbl, p7)
 					Tbl1 = table.clone(Tbl)
 				end
 				Tbl1[i] = true
-				local List = p7[i]
+				local List = p8[i]
 				
 				if List == nil then
 					List = {}
-					p7[i] = List
+					p8[i] = List
 				end
 				table.insert(List, ComponentInputData)
 			end
@@ -121,23 +149,57 @@ local function attributeHintsInInputData(ComponentInputData, Callback, Tbl, p7)
 	end
 	for _, value in ComponentInputData do
 		if type(value) == "table" then
-			attributeHintsInInputData(value, Callback, Tbl1, p7)
+			attributeHintsInInputData(value, Callback, Tbl1, p8)
 		end
 	end
 end
 
-return function(p8)
+local function runSubtreeHandlers(p9, Callback)
 	-- upvalues: getHintsDeclaredBy (copy), config (copy), attributeHintsInInputData (copy)
-	local GetTemplateForRobloxComponentFunction = p8.getTemplateForRobloxComponent
+	local t = {}
 	
-	if GetTemplateForRobloxComponentFunction == nil then return end
+	for _, pageEntry in p9.pageEntries do
+		local RobloxComponentType = pageEntry.robloxComponentType
+		local ComponentInputData = pageEntry.componentInputData
+		
+		if RobloxComponentType and ComponentInputData then
+			local t1 = {}
+			local CallbackResult = Callback(RobloxComponentType)
+			
+			if CallbackResult ~= nil then
+				for i in getHintsDeclaredBy(CallbackResult, Callback) do
+					if config[i] then
+						t1[i] = true
+						local List = t[i]
+						
+						if List == nil then
+							List = {}
+							t[i] = List
+						end
+						table.insert(List, ComponentInputData)
+					end
+				end
+			end
+			attributeHintsInInputData(ComponentInputData, Callback, t1, t)
+		end
+	end
+	for i1, value in t do
+		config[i1](value)
+	end
+end
+
+return function(p10)
+	-- upvalues: getHintsDeclaredBy (copy), config (copy), runSubtreeHandlers (copy), FFlagSduiPreloadImageClientHint (copy), runResponseHandlers (copy)
+	local GetTemplateForRobloxComponent = p10.getTemplateForRobloxComponent
+	
+	if GetTemplateForRobloxComponent == nil then return end
 	local Flag = false
 	local Flag1 = nil
 	
-	for _, value in p8.getKnownTemplates() do
+	for _, value in p10.getKnownTemplates() do
 		Flag1 = false
 		
-		for i in getHintsDeclaredBy(value, GetTemplateForRobloxComponentFunction) do
+		for i in getHintsDeclaredBy(value, GetTemplateForRobloxComponent) do
 			if config[i] then
 				Flag1 = true
 				break
@@ -148,35 +210,10 @@ return function(p8)
 			break
 		end
 	end
-	if not Flag then return end
-	local t = {}
-	
-	for _, pageEntry in p8.pageEntries do
-		local RobloxComponentType = pageEntry.robloxComponentType
-		local ComponentInputData = pageEntry.componentInputData
-		
-		if RobloxComponentType and ComponentInputData then
-			local t1 = {}
-			local TemplateForRobloxComponent = GetTemplateForRobloxComponentFunction(RobloxComponentType)
-			
-			if TemplateForRobloxComponent ~= nil then
-				for i1 in getHintsDeclaredBy(TemplateForRobloxComponent, GetTemplateForRobloxComponentFunction) do
-					if config[i1] then
-						t1[i1] = true
-						local List = t[i1]
-						
-						if List == nil then
-							List = {}
-							t[i1] = List
-						end
-						table.insert(List, ComponentInputData)
-					end
-				end
-			end
-			attributeHintsInInputData(ComponentInputData, GetTemplateForRobloxComponentFunction, t1, t)
-		end
+	if Flag then
+		runSubtreeHandlers(p10, GetTemplateForRobloxComponent)
 	end
-	for i2, value1 in t do
-		config[i2](value1)
+	if FFlagSduiPreloadImageClientHint then
+		runResponseHandlers(p10, GetTemplateForRobloxComponent)
 	end
 end

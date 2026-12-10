@@ -3,6 +3,7 @@ local CreateLazyComponentFunction = require(Parent.RoactUtils).Components.create
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagSendLogOutClickTelemetry = SharedFlagsModule.FFlagSendLogOutClickTelemetry
 local FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled = SharedFlagsModule.FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled
+local FFlagRenameMessagesToInboxIxpEnabled = SharedFlagsModule.FFlagRenameMessagesToInboxIxpEnabled
 local FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore = SharedFlagsModule.FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore
 
 return {
@@ -19,7 +20,8 @@ return {
 	Utils = {
 		shouldShowLeftHeader = require(script.Utils.shouldShowLeftHeader),
 		sendMoreLegacyAndFlyoutItemClickEvent = if FFlagSendLogOutClickTelemetry then require(script.Analytics.FlyoutAnalytics).sendMoreLegacyAndFlyoutItemClickEvent else nil,
-		logCTAChangeMorePageFlyoutButtonTextExposure = if FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled then require(script.Utils.logCTAChangeMorePageFlyoutButtonTextExposure) else nil
+		logCTAChangeMorePageFlyoutButtonTextExposure = if FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled then require(script.Utils.logCTAChangeMorePageFlyoutButtonTextExposure) else nil,
+		logRenameMessagesToInboxExposure = if FFlagRenameMessagesToInboxIxpEnabled then require(script.Utils.logRenameMessagesToInboxExposure) else nil
 	},
 	Hooks = {
 		useOpenFlyoutSidePanel = require(script.Hooks.useOpenFlyoutSidePanel),

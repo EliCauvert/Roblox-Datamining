@@ -17,7 +17,7 @@ local UseSignalStateFunction = SignalsReactModule.useSignalState
 local UseStatusBarHeightFunction = MomentsCommonModule.Hooks.useStatusBarHeight
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local FFlagEnableArgus = SharedFlagsModule.FFlagEnableArgus
-local FFlagMomentsPostFeedbackM2 = SharedFlagsModule.FFlagMomentsPostFeedbackM2
+local FFlagMomentsPostFeedbackListener = SharedFlagsModule.FFlagMomentsPostFeedbackListener
 local _ = require(script.Parent.PostStatusCardView)
 local GetPostStatusCardStoreModule = require(Moments.Stores.GetPostStatusCardStore)
 local MakePostFeedbackEventFieldsModule = require(Moments.Analytics.makePostFeedbackEventFields)
@@ -45,16 +45,16 @@ local config = {
 }
 
 local function _(p1): boolean
-	-- upvalues: FFlagMomentsPostFeedbackM2 (copy)
-	return p1.cardType == "Live" or (p1.cardType == "UploadFailed" or FFlagMomentsPostFeedbackM2 and p1.cardType == "Moderated")
+	-- upvalues: FFlagMomentsPostFeedbackListener (copy)
+	return p1.cardType == "Live" or (p1.cardType == "UploadFailed" or FFlagMomentsPostFeedbackListener and p1.cardType == "Moderated")
 end
 
 local _ = function(p1)
-	-- upvalues: FFlagMomentsPostFeedbackM2 (copy)
+	-- upvalues: FFlagMomentsPostFeedbackListener (copy)
 	for i = #p1, 1, -1 do
 		local v1 = p1[i]
 		
-		if v1.cardType == "Live" or (v1.cardType == "UploadFailed" or FFlagMomentsPostFeedbackM2 and v1.cardType == "Moderated") then
+		if v1.cardType == "Live" or (v1.cardType == "UploadFailed" or FFlagMomentsPostFeedbackListener and v1.cardType == "Moderated") then
 			return p1[i]
 		end
 	end
@@ -74,8 +74,8 @@ local _ = function(p2)
 end
 
 local function makeMedia(Current)
-	-- upvalues: FFlagMomentsPostFeedbackM2 (copy)
-	if FFlagMomentsPostFeedbackM2 and Current.cardType == "Moderated" then
+	-- upvalues: FFlagMomentsPostFeedbackListener (copy)
+	if FFlagMomentsPostFeedbackListener and Current.cardType == "Moderated" then
 		return { kind = "moderated" }
 	elseif Current.cardType ~= "Live" then
 		return { kind = "unavailable" }
@@ -101,7 +101,7 @@ local function makeMedia(Current)
 end
 
 return function()
-	-- upvalues: GetPostStatusCardStoreModule (copy), UseSignalStateFunction (copy), UseMomentsTabIsVisibleModule (copy), ReportModalCovering (copy), FeedPlaybackSuspension (copy), FFlagMomentsComments (copy), GetCommentsSheetStoreModule (copy), FFlagMomentsCreatorAnalyticsModule (copy), GetPostInsightsPageStoreModule (copy), UsePostFeedbackStringsModule (copy), UseLocalizationFunction (copy), config (copy), UseTokensFunction (copy), UseStatusBarHeightFunction (copy), UseDeviceInsetsFunction (copy), UseMomentsSessionFunction (copy), ReactModule (copy), FFlagEnableArgus (copy), CreateRecommendationTelemetryModule (copy), FFlagMomentsPostFeedbackM2 (copy), UsePostStatusCardMotionModule (copy), MakePostFeedbackEventFieldsModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), makeMedia (copy), ButtonVariant (copy), MakeRecommendationAttributionModule (copy), ShareMomentModule (copy), SignalActionTypeModule (copy), FFlagMomentsFollowingFeedModule (copy)
+	-- upvalues: GetPostStatusCardStoreModule (copy), UseSignalStateFunction (copy), UseMomentsTabIsVisibleModule (copy), ReportModalCovering (copy), FeedPlaybackSuspension (copy), FFlagMomentsComments (copy), GetCommentsSheetStoreModule (copy), FFlagMomentsCreatorAnalyticsModule (copy), GetPostInsightsPageStoreModule (copy), UsePostFeedbackStringsModule (copy), UseLocalizationFunction (copy), config (copy), UseTokensFunction (copy), UseStatusBarHeightFunction (copy), UseDeviceInsetsFunction (copy), UseMomentsSessionFunction (copy), ReactModule (copy), FFlagEnableArgus (copy), CreateRecommendationTelemetryModule (copy), FFlagMomentsPostFeedbackListener (copy), UsePostStatusCardMotionModule (copy), MakePostFeedbackEventFieldsModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), makeMedia (copy), ButtonVariant (copy), MakeRecommendationAttributionModule (copy), ShareMomentModule (copy), SignalActionTypeModule (copy), FFlagMomentsFollowingFeedModule (copy)
 	local PostStatusCardStoreModule = GetPostStatusCardStoreModule(false)
 	local UseSignalStateResult = UseSignalStateFunction(PostStatusCardStoreModule.getCards)
 	local UseMomentsTabIsVisibleModuleResult = UseMomentsTabIsVisibleModule()
@@ -130,7 +130,7 @@ return function()
 		for i = #UseSignalStateResult, 1, -1 do
 			local UseSignalStateResultEntry = UseSignalStateResult[i]
 			
-			if UseSignalStateResultEntry.cardType ~= "Live" and (UseSignalStateResultEntry.cardType ~= "UploadFailed" and (not FFlagMomentsPostFeedbackM2 or UseSignalStateResultEntry.cardType ~= "Moderated")) then
+			if UseSignalStateResultEntry.cardType ~= "Live" and (UseSignalStateResultEntry.cardType ~= "UploadFailed" and (not FFlagMomentsPostFeedbackListener or UseSignalStateResultEntry.cardType ~= "Moderated")) then
 				continue
 			end
 			Current = UseSignalStateResult[i]
@@ -278,7 +278,7 @@ return function()
 		end
 	})
 	local IsLive = Current.cardType == "Live"
-	local IsModerated: boolean = FFlagMomentsPostFeedbackM2 and Current.cardType == "Moderated"
+	local IsModerated: boolean = FFlagMomentsPostFeedbackListener and Current.cardType == "Moderated"
 	
 	return {
 		title = if IsLive then UsePostFeedbackStringsModuleResult.liveTitle elseif IsModerated then UsePostFeedbackStringsModuleResult.moderatedTitle else UsePostFeedbackStringsModuleResult.failedTitle,

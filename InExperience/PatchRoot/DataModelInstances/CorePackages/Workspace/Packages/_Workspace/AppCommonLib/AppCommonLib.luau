@@ -8,6 +8,7 @@ return {
 	isSpatial = require(script.isSpatial),
 	isTenFootInterface = require(script.isTenFootInterface),
 	connectToIsSpatialChanged = require(script.connectToIsSpatialChanged),
+	createIdleWaiter = require(script.createIdleWaiter),
 	GetDefaultQualityLevel = require(script.GetDefaultQualityLevel),
 	Color = require(script.Color),
 	Functional = require(script.Functional),

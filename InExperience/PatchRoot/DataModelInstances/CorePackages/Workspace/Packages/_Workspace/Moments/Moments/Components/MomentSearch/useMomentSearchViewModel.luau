@@ -9,6 +9,8 @@ local MomentsCommonModule = require(Parent.MomentsCommon)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local InputHandlersModule = require(Parent.InputHandlers)
 local SignalsReactModule = require(Parent.SignalsReact)
+local UseEventCallbackFunction = require(Parent.ReactUtils).useEventCallback
+local MomentSearchBackHandlerModule = require(script.Parent.MomentSearchBackHandler)
 local _ = require(script.Parent.MomentSearchProvider)
 local _ = require(script.Parent.MomentSearchView)
 local _ = require(script.Parent.MomentSearchTileView)
@@ -17,6 +19,7 @@ local CreateSnapshotFeedSourceModule = require(Moments.Components.Feed.Sources.c
 local ToMediaItemModule = require(Moments.Components.Feed.Media.toMediaItem)
 local FFlagMomentsContextualMenuFocusNavigationModule = require(Moments.Flags.FFlagMomentsContextualMenuFocusNavigation)
 local FFlagMomentsSearchInterfaceModule = require(Moments.Flags.FFlagMomentsSearchInterface)
+local GetCommentsSheetStoreModule = if FFlagMomentsSearchInterfaceModule then require(Moments.Components.Comments.Sheet.getCommentsSheetStore) else nil
 local UseSignalStateFunction = SignalsReactModule.useSignalState
 local GetMomentsCapabilitiesFunction = MomentsCommonModule.Stores.GetMomentsCapabilities
 local FireAnalyticsEventFunction = MomentsCommonModule.Analytics.fireAnalyticsEvent
@@ -42,7 +45,7 @@ local function initialState()
 end
 
 return function(p1)
-	-- upvalues: FoundationModule (copy), LocalizationModule (copy), config (copy), ReactModule (copy), MomentsCommonModule (copy), UseFormFactorFunction (copy), FFlagMomentsSearchInterfaceModule (copy), UseCompositionLayoutFunction (copy), GetMomentsCapabilitiesFunction (copy), UseSignalStateFunction (copy), initialState (copy), FormFactor (copy), FireAnalyticsEventFunction (copy), EventNames (copy), ReportMomentsSearchActionFunction (copy), ReportMomentsSearchResultsFunction (copy), ReportMomentsSearchLatencyFunction (copy), ToMediaItemModule (copy), LocalizationService (copy), CreateSnapshotFeedSourceModule (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), FocusNavigationUtilsModule (copy), InputHandlersModule (copy)
+	-- upvalues: FoundationModule (copy), LocalizationModule (copy), config (copy), ReactModule (copy), MomentsCommonModule (copy), UseFormFactorFunction (copy), FFlagMomentsSearchInterfaceModule (copy), UseCompositionLayoutFunction (copy), GetMomentsCapabilitiesFunction (copy), UseSignalStateFunction (copy), initialState (copy), FormFactor (copy), FireAnalyticsEventFunction (copy), EventNames (copy), ReportMomentsSearchActionFunction (copy), ReportMomentsSearchResultsFunction (copy), ReportMomentsSearchLatencyFunction (copy), ToMediaItemModule (copy), LocalizationService (copy), CreateSnapshotFeedSourceModule (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), FocusNavigationUtilsModule (copy), GetCommentsSheetStoreModule (copy), UseEventCallbackFunction (copy), MomentSearchBackHandlerModule (copy), InputHandlersModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseLocalizationResult = LocalizationModule.Hooks.useLocalization(config)
 	local UseContextResult = ReactModule.useContext(LocalizationModule.LocalizationRoactContext)
@@ -156,7 +159,7 @@ return function(p1)
 	end, { p1.provider })
 	
 	local function request(Query, Cursor)
-		-- upvalues: UseRefResult (copy), UseRefResult1 (copy), UseStateResult2 (copy), p1 (copy), UseRefResult2 (copy), FFlagMomentsSearchInterfaceModule (upval), EventNames (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchResultsFunction (upval), ReportMomentsSearchLatencyFunction (upval)
+		-- upvalues: UseRefResult (copy), UseRefResult1 (copy), UseStateResult2 (copy), FFlagMomentsSearchInterfaceModule (upval), p1 (copy), UseRefResult2 (copy), EventNames (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchResultsFunction (upval), ReportMomentsSearchLatencyFunction (upval)
 		if UseRefResult.current.status ~= "loading" then
 			local Current = UseRefResult.current
 			local Current1 = UseRefResult1.current
@@ -169,8 +172,8 @@ return function(p1)
 			UseRefResult.current = Current2
 			UseStateResult2(Current2)
 			task.spawn(function()
-				-- upvalues: p1 (upval), Query (copy), Cursor (copy), UseRefResult2 (upval), UseRefResult1 (upval), Current1 (copy), FFlagMomentsSearchInterfaceModule (upval), EventNames (upval), Current (copy), UseRefResult6 (upval), FireAnalyticsEventFunction (upval), ReportMomentsSearchResultsFunction (upval), ReportMomentsSearchLatencyFunction (upval), UseRefResult (upval), UseStateResult2 (upval)
-				local ClockTime = os.clock()
+				-- upvalues: FFlagMomentsSearchInterfaceModule (upval), Cursor (copy), p1 (upval), Query (copy), UseRefResult2 (upval), UseRefResult1 (upval), Current1 (copy), EventNames (upval), Current (copy), UseRefResult6 (upval), FireAnalyticsEventFunction (upval), ReportMomentsSearchResultsFunction (upval), ReportMomentsSearchLatencyFunction (upval), UseRefResult (upval), UseStateResult2 (upval)
+				local ClockTime: number = if FFlagMomentsSearchInterfaceModule and Cursor ~= nil then 0 else os.clock()
 				local Success, Result = pcall(p1.provider.searchAsync, Query, Cursor)
 				
 				if not UseRefResult2.current or UseRefResult1.current ~= Current1 then return end
@@ -543,12 +546,40 @@ return function(p1)
 	local Largest = math.max(0, (UseStateResult4 - (ClampedValue - 1) * 2) / ClampedValue)
 	local IsFocusable: boolean? = nil
 	
-	if FFlagMomentsContextualMenuFocusNavigationModule then
+	if FFlagMomentsContextualMenuFocusNavigationModule or FFlagMomentsSearchInterfaceModule then
 		local UseRegistryEntryFunction = FocusNavigationUtilsModule.FocusNavigableSurfaceRegistry.useRegistryEntry
 		local UseRegistryEntryResult = UseRegistryEntryFunction(FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum.ContextualMenu)
 		local UseRegistryEntryResult1 = UseRegistryEntryFunction(FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum.PopUp)
 		local UseRegistryEntryResult2 = UseRegistryEntryFunction(FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum.PeekView)
 		IsFocusable = UseRegistryEntryResult == nil and UseRegistryEntryResult1 == nil and UseRegistryEntryResult2 == nil
+	end
+	local IsPlaybackActive = p1.playbackActive ~= false
+	
+	if GetCommentsSheetStoreModule ~= nil then
+		local CommentsSheetStoreModule = GetCommentsSheetStoreModule(false)
+		local UseEventCallbackResult = UseEventCallbackFunction(function()
+			-- upvalues: IsFocusable (ref), CommentsSheetStoreModule (copy), onNavigateBack (copy)
+			if IsFocusable and not CommentsSheetStoreModule.getIsOpen(false) then
+				onNavigateBack()
+			end
+		end)
+		ReactModule.useEffect(function()
+			-- upvalues: IsPlaybackActive (copy), MomentSearchBackHandlerModule (upval), UseEventCallbackResult (copy)
+			if not IsPlaybackActive then return end
+			local RegisterResult = MomentSearchBackHandlerModule.register(UseEventCallbackResult)
+			local InputBeganConnection = game:GetService("UserInputService").InputBegan:Connect(function(Input, GameProcessed)
+				-- upvalues: UseEventCallbackResult (upval)
+				if not GameProcessed and Input.KeyCode == Enum.KeyCode.Escape then
+					UseEventCallbackResult()
+				end
+			end)
+			
+			return function()
+				-- upvalues: InputBeganConnection (copy), RegisterResult (copy)
+				InputBeganConnection:Disconnect()
+				RegisterResult()
+			end
+		end, { IsPlaybackActive, UseEventCallbackResult })
 	end
 	return {
 		text = UseStateResult3,
@@ -646,7 +677,7 @@ return function(p1)
 			-- upvalues: UseStateResult2_4 (copy)
 			UseStateResult2_4(nil)
 		end,
-		playbackActive = p1.playbackActive ~= false,
+		playbackActive = IsPlaybackActive,
 		bottomInset = p1.bottomInset or 0,
 		isFocusable = IsFocusable
 	}

@@ -1,7 +1,5 @@
 ﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
-local Parent = GenericAbuseReporting.Parent
-local ReactModule = require(Parent.React)
-local SharedFlagsModule = require(Parent.SharedFlags)
+local ReactModule = require(GenericAbuseReporting.Parent.React)
 local AbuseReportAnalyticsProvider = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext).AbuseReportAnalyticsProvider
 local AbuseReportInlineModule = require(GenericAbuseReporting.BeduiV2.Components.AbuseReportInline)
 local _ = require(GenericAbuseReporting.BeduiV2.Hooks.AbuseSheetFlow.AbuseSheetFlowTypes)
@@ -15,11 +13,9 @@ local InlineSlots = LayoutSlotsModule.inlineSlots
 local LayoutSlotsProvider = LayoutSlotsModule.LayoutSlotsProvider
 local OverlaidControlsProvider = LayoutSlotsModule.OverlaidControlsProvider
 local LoaderProvider = LoaderContextModule.LoaderProvider
-local FFlagAbuseReportInExpPlayerListV3 = SharedFlagsModule.FFlagAbuseReportInExpPlayerListV3
-local FFlagAbuseReportVoiceMute = SharedFlagsModule.FFlagAbuseReportVoiceMute
 
 return function(p1)
-	-- upvalues: UseAbuseSheetFlowModule (copy), ReactModule (copy), ArTranslationProvider (copy), AbuseReportAnalyticsProvider (copy), LayoutSlotsProvider (copy), InlineSlots (copy), OverlaidControlsProvider (copy), LoaderProvider (copy), AbuseReportInlineModule (copy), FFlagAbuseReportInExpPlayerListV3 (copy), FFlagAbuseReportVoiceMute (copy), VoiceSpeakingSignalsModule (copy)
+	-- upvalues: UseAbuseSheetFlowModule (copy), ReactModule (copy), ArTranslationProvider (copy), AbuseReportAnalyticsProvider (copy), LayoutSlotsProvider (copy), InlineSlots (copy), OverlaidControlsProvider (copy), LoaderProvider (copy), AbuseReportInlineModule (copy), VoiceSpeakingSignalsModule (copy)
 	local UseAbuseSheetFlowModuleResult = UseAbuseSheetFlowModule(p1.rawConfig, {
 		open = true,
 		abuseVector = p1.abuseVector,
@@ -38,16 +34,10 @@ return function(p1)
 		end
 	end, { UseAbuseSheetFlowModuleResult, p1.onResolveError })
 	
-	if UseAbuseSheetFlowModuleResult then
-		local Element = ReactModule.createElement(ArTranslationProvider, {
-			translations = UseAbuseSheetFlowModuleResult.config.translations
-		}, ReactModule.createElement(AbuseReportAnalyticsProvider, { analytics = UseAbuseSheetFlowModuleResult.analytics }, ReactModule.createElement(LayoutSlotsProvider, { slots = InlineSlots }, ReactModule.createElement(OverlaidControlsProvider, { value = p1.shouldUseOverlaidControls }, ReactModule.createElement(LoaderProvider, { open = true, loaders = p1.loaders }, ReactModule.createElement(AbuseReportInlineModule, {
-			abuseReportFlow = UseAbuseSheetFlowModuleResult,
-			shouldUseOverlaidControls = p1.shouldUseOverlaidControls
-		}))))))
-		
-		return if FFlagAbuseReportInExpPlayerListV3 or FFlagAbuseReportVoiceMute then ReactModule.createElement(VoiceSpeakingSignalsModule.VoiceChatServiceManagerContext.Provider, { value = p1.voiceChatServiceManager }, Element) else Element
-	else
-		return nil
-	end
+	return if UseAbuseSheetFlowModuleResult then ReactModule.createElement(VoiceSpeakingSignalsModule.VoiceChatServiceManagerContext.Provider, { value = p1.voiceChatServiceManager }, (ReactModule.createElement(ArTranslationProvider, {
+		translations = UseAbuseSheetFlowModuleResult.config.translations
+	}, ReactModule.createElement(AbuseReportAnalyticsProvider, { analytics = UseAbuseSheetFlowModuleResult.analytics }, ReactModule.createElement(LayoutSlotsProvider, { slots = InlineSlots }, ReactModule.createElement(OverlaidControlsProvider, { value = p1.shouldUseOverlaidControls }, ReactModule.createElement(LoaderProvider, { open = true, loaders = p1.loaders }, ReactModule.createElement(AbuseReportInlineModule, {
+		abuseReportFlow = UseAbuseSheetFlowModuleResult,
+		shouldUseOverlaidControls = p1.shouldUseOverlaidControls
+	})))))))) else nil
 end

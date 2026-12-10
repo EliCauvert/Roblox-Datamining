@@ -95,6 +95,7 @@ local GetFFlagCoreMicManagerRefactorModule = require(Flags.GetFFlagCoreMicManage
 local GetFFlagMicConsumerRegistryModule = require(Flags.GetFFlagMicConsumerRegistry)
 local FFlagMicSyncVoiceDeviceAcrossRejoinModule = require(Flags.FFlagMicSyncVoiceDeviceAcrossRejoin)
 local FFlagVoiceDeferJoinWhileAdPlayingModule = require(Flags.FFlagVoiceDeferJoinWhileAdPlaying)
+local FFlagVoiceReportAsyncInitDurationModule = require(Flags.FFlagVoiceReportAsyncInitDuration)
 local MicInputManagerModule = if GetFFlagCoreMicManagerRefactorModule() then require(script.Parent.MicInputManager) else nil
 local WATCHEDNAMESPACES = ConstantsModule.WATCHED_NAMESPACES
 local WATCHEDMESSAGETYPES = ConstantsModule.WATCHED_MESSAGE_TYPES
@@ -188,7 +189,11 @@ local config1 = {
 	_gameSettingsOpenedTimestampMs = nil,
 	_userAudioEnabledConnection = nil,
 	_voiceConsumerAwaitingDevice = false,
-	_voiceConsumerDevice = nil
+	_voiceConsumerDevice = nil,
+	_asyncInitDeferReason = "none",
+	_asyncInitInFtux = false,
+	_asyncInitMicPermission = "notRequested",
+	_asyncInitHeldForAd = false
 }
 local config2 = {
 	localMuted = true,
@@ -962,7 +967,7 @@ function config1:EligibleForAgeCheckToast(): boolean
 end
 
 function config1:userAndPlaceCanUseVoice()
-	-- upvalues: GetFFlagAvatarChatServiceEnabledFunction (copy), GetFFlagVoiceChatServiceManagerUseAvatarChatModule (copy), GetShowAgeVerificationOverlayModule (copy), UtilsModule (copy), AnalyticsModule (copy), NewResult (copy), GetFFlagEnableVoiceSignalFunction (copy), GetFFlagEnableInExpPhoneVoiceUpsellEntrypointsFunction (copy), ConstantsModule (copy), VOICEJOINPROGRESS (copy), FFlagReactiveVoiceRestrictionsUFR (copy)
+	-- upvalues: GetFFlagAvatarChatServiceEnabledFunction (copy), GetFFlagVoiceChatServiceManagerUseAvatarChatModule (copy), GetShowAgeVerificationOverlayModule (copy), UtilsModule (copy), AnalyticsModule (copy), NewResult (copy), GetFFlagEnableVoiceSignalFunction (copy), GetFFlagEnableInExpPhoneVoiceUpsellEntrypointsFunction (copy), ConstantsModule (copy), VOICEJOINPROGRESS (copy), FFlagVoiceReportAsyncInitDurationModule (copy), FFlagReactiveVoiceRestrictionsUFR (copy)
 	if self.ThirdPartyUserService ~= nil and self.ThirdPartyUserService:IsChatRestrictionSupported() and self.ThirdPartyUserService:GetVoiceChatRestrictionStatus() ~= Enum.ChatRestrictionStatus.NotRestricted then
 		return false
 	end
@@ -991,16 +996,32 @@ function config1:userAndPlaceCanUseVoice()
 		
 		if self:UserEligibleForInExperienceUpsell() or IsPhoneVerificationUpsellMatch then
 			self:ChangeVoiceJoinProgress(VOICEJOINPROGRESS.Suspended)
+			
+			if FFlagVoiceReportAsyncInitDurationModule then
+				self._asyncInitDeferReason = "upsell"
+			end
 		end
 		local VoiceConnectCookie = self:GetVoiceConnectCookie()
+		local IsVoiceConnectCookieMatch: boolean = self:HasSeamlessVoiceFeature(ConstantsModule.SeamlessVoiceFeatures.DeferConnection) and VoiceConnectCookie == ""
 		local IsFalse: boolean = self:IsSeamlessVoice() and VoiceConnectCookie == "false"
 		
-		if self:HasSeamlessVoiceFeature(ConstantsModule.SeamlessVoiceFeatures.DeferConnection) and VoiceConnectCookie == "" or IsFalse then
+		if IsVoiceConnectCookieMatch or IsFalse then
 			self:ChangeVoiceJoinProgress(VOICEJOINPROGRESS.Suspended)
+			
+			if FFlagVoiceReportAsyncInitDurationModule then
+				self._asyncInitDeferReason = if IsVoiceConnectCookieMatch then "deferConnection" else "disconnectedCookie"
+			end
 		elseif self:EligibleForFaeUpsell() then
 			NewResult:debug("Suspending voice join for FAE Eligible user")
 			self:ChangeVoiceJoinProgress(VOICEJOINPROGRESS.Suspended)
 			self:SetupFAECompleteListener()
+			
+			if FFlagVoiceReportAsyncInitDurationModule then
+				self._asyncInitDeferReason = "ageCheck"
+			end
+		end
+		if FFlagVoiceReportAsyncInitDurationModule then
+			self._asyncInitInFtux = self:_isInSeamlessVoiceFtux()
 		end
 		task.spawn(function()
 			-- upvalues: self (copy), FFlagReactiveVoiceRestrictionsUFR (upval)
@@ -1258,7 +1279,7 @@ function config1:UserEligibleForInExperienceUpsell()
 end
 
 function config1:canUseServiceAsync()
-	-- upvalues: FFlagSkipVoiceInTeamCreateViewerModule (copy), RunService (copy), PromiseModule (copy), NewResult (copy), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (copy), GetFFlagEnableVoiceSignalFunction (copy), VOICEJOINPROGRESS (copy), VOICECHATAVAILABILITY (copy), VoiceChatService (copy), ConsoleVoiceIXPEnabled (copy), IXPServiceWrapper (copy), ConsoleVoiceIXPLayerName (copy), ConsoleVoiceEnabledIXPLayerValue (copy)
+	-- upvalues: FFlagSkipVoiceInTeamCreateViewerModule (copy), RunService (copy), PromiseModule (copy), NewResult (copy), GetFFlagFixSeamlessVoiceIntegrationWithPrivateVoiceFunction (copy), GetFFlagEnableVoiceSignalFunction (copy), VOICEJOINPROGRESS (copy), VOICECHATAVAILABILITY (copy), VoiceChatService (copy), ConsoleVoiceIXPEnabled (copy), IXPServiceWrapper (copy), ConsoleVoiceIXPLayerName (copy), ConsoleVoiceEnabledIXPLayerValue (copy), FFlagVoiceReportAsyncInitDurationModule (copy)
 	if FFlagSkipVoiceInTeamCreateViewerModule and RunService:IsTeamCreateViewer() then
 		return if self.options.passInitErrorInPromiseReject then PromiseModule.reject({ code = "INIT_ERROR_CONTEXT_NOT_ENABLED" }) else PromiseModule.reject()
 	end
@@ -1355,8 +1376,8 @@ function config1:canUseServiceAsync()
 				end
 			end
 		end):andThen(function()
-			-- upvalues: self (copy)
-			return self:requestMicPermission()
+			-- upvalues: FFlagVoiceReportAsyncInitDurationModule (upval), self (copy)
+			return if FFlagVoiceReportAsyncInitDurationModule then self:_requestMicPermissionRecordingPrompt() else self:requestMicPermission()
 		end)
 	end
 	return self.canUseServicePromise
@@ -2742,16 +2763,77 @@ function config1:_waitForAdToStopPlaying(Players)
 	end
 end
 
+function config1:_isInSeamlessVoiceFtux(): boolean
+	-- upvalues: GetFFlagSeamlessVoiceFTUXFunction (copy), ConstantsModule (copy)
+	if not GetFFlagSeamlessVoiceFTUXFunction() or not self.options.allowSeamlessVoice then
+		return false
+	end
+	local GetShowAgeVerificationOverlayResult = self._getShowAgeVerificationOverlayResult
+	
+	if self:_isValidAgeVerificationOverlayData(GetShowAgeVerificationOverlayResult) and GetShowAgeVerificationOverlayResult.voiceSettings.seamlessVoiceStatus == ConstantsModule.SeamlessVoiceStatus.EnabledNewUser then
+		local Success, Result = pcall(function()
+			-- upvalues: self (copy), ConstantsModule (upval)
+			return self.AppStorageService:GetItem(ConstantsModule.SEAMLESS_VOICE_FTUX_KEY)
+		end)
+		
+		return Success and Result ~= "true"
+	else
+		return false
+	end
+end
+
+function config1:_requestMicPermissionRecordingPrompt()
+	-- upvalues: PermissionsProtocol (copy), PromiseModule (copy)
+	local IsStatusMatch = nil
+	self.PermissionsService:hasPermissions({ PermissionsProtocol.Permissions.MICROPHONE_ACCESS }):andThen(function(Result)
+		-- upvalues: IsStatusMatch (ref), PermissionsProtocol (upval)
+		IsStatusMatch = Result ~= nil and Result.status == PermissionsProtocol.Status.AUTHORIZED
+	end):catch(function() end)
+	
+	local function _(p4)
+		-- upvalues: self (copy), IsStatusMatch (ref)
+		self._asyncInitMicPermission = if IsStatusMatch == nil then "unknown" elseif IsStatusMatch then "alreadyGranted" elseif p4 then "promptGranted" else "promptDenied"
+	end
+	
+	return self:requestMicPermission():andThen(function(...)
+		-- upvalues: self (copy), IsStatusMatch (ref)
+		self._asyncInitMicPermission = if IsStatusMatch == nil then "unknown" elseif IsStatusMatch then "alreadyGranted" else "promptGranted"
+		
+		return ...
+	end, function(p4)
+		-- upvalues: self (copy), IsStatusMatch (ref), PromiseModule (upval)
+		self._asyncInitMicPermission = if IsStatusMatch == nil then "unknown" elseif IsStatusMatch then "alreadyGranted" else "promptDenied"
+		
+		return PromiseModule.reject(p4)
+	end)
+end
+
+function config1:_reportAsyncInitDuration(ClockTime, Success)
+	self.Analytics:reportVoiceAsyncInitDuration({
+		durationMs = math.round((os.clock() - ClockTime) * 1000),
+		success = Success,
+		deferReason = self._asyncInitDeferReason,
+		ftux = self._asyncInitInFtux,
+		micPermission = self._asyncInitMicPermission,
+		heldForAd = self._asyncInitHeldForAd
+	})
+end
+
 function config1:_asyncInit()
-	-- upvalues: FFlagVoiceDeferJoinWhileAdPlayingModule (copy), Players (copy), NewResult (copy), MINVOICECHATAPIVERSIONISCONTEXTENABLED (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (copy), VoiceChatService (copy), AnalyticsModule (copy), PromiseModule (copy)
+	-- upvalues: FFlagVoiceDeferJoinWhileAdPlayingModule (copy), Players (copy), FFlagVoiceReportAsyncInitDurationModule (copy), PromiseModule (copy), NewResult (copy), MINVOICECHATAPIVERSIONISCONTEXTENABLED (copy), GetFFlagVoiceChatClientRewriteMasterLuaFunction (copy), VoiceChatService (copy), AnalyticsModule (copy)
 	self:CheckCallState()
 	self:_setupEarlyAudioDeviceGuard()
 	local CanUseServiceAsync = self:canUseServiceAsync()
 	
 	if FFlagVoiceDeferJoinWhileAdPlayingModule then
 		CanUseServiceAsync = CanUseServiceAsync:andThen(function(Result)
-			-- upvalues: self (copy), Players (upval)
-			return self:_waitForAdToStopPlaying(Players):andThen(function()
+			-- upvalues: self (copy), Players (upval), FFlagVoiceReportAsyncInitDurationModule (upval), PromiseModule (upval)
+			local WaitForAdToStopPlayingResult = self:_waitForAdToStopPlaying(Players)
+			
+			if FFlagVoiceReportAsyncInitDurationModule then
+				self._asyncInitHeldForAd = WaitForAdToStopPlayingResult:getStatus() ~= PromiseModule.Status.Resolved
+			end
+			return WaitForAdToStopPlayingResult:andThen(function()
 				-- upvalues: Result (copy)
 				return Result
 			end)
@@ -2819,15 +2901,25 @@ function config1:UpdateLocalMetering()
 end
 
 function config1:asyncInit()
-	-- upvalues: NewResult (copy), PromiseModule (copy), ConstantsModule (copy), GetFFlagCoreMicManagerRefactorModule (copy), FFlagEnablePartyVoiceChangersInLua (copy), StringKeyFixForParticipantsTable (copy)
+	-- upvalues: NewResult (copy), PromiseModule (copy), FFlagVoiceReportAsyncInitDurationModule (copy), ConstantsModule (copy), GetFFlagCoreMicManagerRefactorModule (copy), FFlagEnablePartyVoiceChangersInLua (copy), StringKeyFixForParticipantsTable (copy)
 	if self.service then
 		NewResult:trace("Manager already initialized")
 		
 		return PromiseModule.resolve()
 	end
 	if not self.initPromise then
+		local ClockTime = if FFlagVoiceReportAsyncInitDurationModule then os.clock() else nil
 		self.initPromise = self:_asyncInit()
 		
+		if FFlagVoiceReportAsyncInitDurationModule then
+			self.initPromise:andThen(function()
+				-- upvalues: self (copy), ClockTime (copy)
+				self:_reportAsyncInitDuration(ClockTime, true)
+			end, function()
+				-- upvalues: self (copy), ClockTime (copy)
+				self:_reportAsyncInitDuration(ClockTime, false)
+			end)
+		end
 		if self.AdService then
 			(function(p4)
 				-- upvalues: ConstantsModule (upval), GetFFlagCoreMicManagerRefactorModule (upval)

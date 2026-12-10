@@ -14,6 +14,8 @@ local SduiParseHelpersModule = require(SduiCoreSystem.SduiParseHelpers)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagSduiExperimentalComponent = SharedFlagsModule.FFlagSduiExperimentalComponent
 local FFlagSduiErrorPaths = SharedFlagsModule.FFlagSduiErrorPaths
+local FFlagSduiPreloadImageClientHint = SharedFlagsModule.FFlagSduiPreloadImageClientHint
+local SduiConfigTraitsModule = if FFlagSduiPreloadImageClientHint then require(SduiCoreSystem.ClientBinding.SduiConfigTraits) else nil
 
 local function buildProp(IsComponentFiltered, Computed, p1, p2, AnalyticsContext, p3)
 	-- upvalues: FFlagSduiExperimentalComponent (copy), buildProp (copy)
@@ -197,7 +199,7 @@ return {
 	buildPropTable = buildPropTable,
 	buildProp = buildProp,
 	buildConfigForComponent = function(p6, Callback, Tbl, p7, _, p8, p9, p10, p11)
-		-- upvalues: resolveComponentType (copy), FFlagSduiErrorPaths (copy), SignalsModule (copy), BuildDataBindingSourcesForTemplateModule (copy), SduiParseHelpersModule (copy), AddSduiErrorContextFieldsModule (copy), SduiLoggerModule (copy), SduiErrorsModule (copy), config (copy), buildPropTable (copy), BuildAnalyticsContextForClientBindingModule (copy), buildProp (copy), PropResultCategory (copy)
+		-- upvalues: resolveComponentType (copy), FFlagSduiErrorPaths (copy), SignalsModule (copy), BuildDataBindingSourcesForTemplateModule (copy), SduiParseHelpersModule (copy), AddSduiErrorContextFieldsModule (copy), SduiLoggerModule (copy), SduiErrorsModule (copy), FFlagSduiPreloadImageClientHint (copy), SduiConfigTraitsModule (copy), config (copy), buildPropTable (copy), BuildAnalyticsContextForClientBindingModule (copy), buildProp (copy), PropResultCategory (copy)
 		if not p6 or not next(p6) then
 			error("Attempt to buildConfigForComponent with nil template")
 		end
@@ -256,12 +258,16 @@ return {
 		v3.__processed = true
 		v3.__isClientBinding = true
 		v3.componentType = ResolveComponentTypeResult
+		
+		if FFlagSduiPreloadImageClientHint then
+			SduiConfigTraitsModule.stampTraits(v3, p6)
+		end
 		setmetatable(v3, config)
 		local v4 = nil
 		local v5 = nil
 		
 		if Value.shared and Value.shared.analytics_data then
-			v4, v59 = buildPropTable(Value.shared.analytics_data, Computed, Callback, Tbl, nil)
+			v4, v66 = buildPropTable(Value.shared.analytics_data, Computed, Callback, Tbl, nil)
 		end
 		v3.analyticsContext = BuildAnalyticsContextForClientBindingModule(v4, v5, p7, Tbl)
 		

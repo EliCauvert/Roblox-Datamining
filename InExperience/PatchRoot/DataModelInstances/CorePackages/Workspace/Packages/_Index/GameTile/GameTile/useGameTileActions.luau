@@ -24,14 +24,13 @@ local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local CentralOverlayType = RobloxAppEnumsModule.CentralOverlayType
 local UseRoactServiceFunction = RobloxAppHooksModule.useRoactService
 local FFlagLuaAppEnableReportExperience = SharedFlagsModule.FFlagLuaAppEnableReportExperience
-local FFlagEnableNewReportFlowGameTile = SharedFlagsModule.FFlagEnableNewReportFlowGameTile
 local FFlagAddThumbnailSelectorReport = SharedFlagsModule.FFlagAddThumbnailSelectorReport
 local FFlagLuaAppEnableNxMRoduxApportioning = SharedFlagsModule.FFlagLuaAppEnableNxMRoduxApportioning
 local FFlagLuaAppContinueSortInstantPlay = SharedFlagsModule.FFlagLuaAppContinueSortInstantPlay
 local FFlagLuaAppNotInterestedMobileSnackbar = SharedFlagsModule.FFlagLuaAppNotInterestedMobileSnackbar
 
 return function(p1, Callback)
-	-- upvalues: UseDispatchFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), UseLocalizationFunction (copy), FFlagLuaAppEnableReportExperience (copy), FFlagLuaAppContinueSortInstantPlay (copy), FFlagLuaAppNotInterestedMobileSnackbar (copy), ReactModule (copy), TileOverflowMenuItems (copy), ActivateGameNotInterestedModule (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), FFlagLuaAppEnableNxMRoduxApportioning (copy), FlaggedMutedErrorFunction (copy), OpenDynamicAbuseReportModule (copy), AbuseVectorModule (copy), CloseCentralOverlayFunction (copy), FFlagEnableNewReportFlowGameTile (copy), FFlagAddThumbnailSelectorReport (copy), IconName (copy)
+	-- upvalues: UseDispatchFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), UseLocalizationFunction (copy), FFlagLuaAppEnableReportExperience (copy), FFlagLuaAppContinueSortInstantPlay (copy), FFlagLuaAppNotInterestedMobileSnackbar (copy), ReactModule (copy), TileOverflowMenuItems (copy), ActivateGameNotInterestedModule (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), FFlagLuaAppEnableNxMRoduxApportioning (copy), FlaggedMutedErrorFunction (copy), OpenDynamicAbuseReportModule (copy), AbuseVectorModule (copy), CloseCentralOverlayFunction (copy), FFlagAddThumbnailSelectorReport (copy), IconName (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactNetworking)
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -117,14 +116,14 @@ return function(p1, Callback)
 		end
 	end, { UseDispatchResult, p1.adId, Callback })
 	local UseResult4 = if FFlagLuaAppEnableReportExperience then ReactModule.useCallback(function()
-		-- upvalues: p1 (copy), FlaggedMutedErrorFunction (upval), UseDispatchResult (copy), OpenDynamicAbuseReportModule (upval), FFlagEnableNewReportFlowGameTile (upval), AbuseVectorModule (upval), FFlagAddThumbnailSelectorReport (upval), CloseCentralOverlayFunction (upval), Callback (copy), TileOverflowMenuItems (upval)
+		-- upvalues: p1 (copy), FlaggedMutedErrorFunction (upval), UseDispatchResult (copy), OpenDynamicAbuseReportModule (upval), AbuseVectorModule (upval), FFlagAddThumbnailSelectorReport (upval), CloseCentralOverlayFunction (upval), Callback (copy), TileOverflowMenuItems (upval)
 		if not p1.placeId then
 			FlaggedMutedErrorFunction("ReportExperienceError", "Report experience clicked without valid target place id")
 			
 			return
 		end
 		UseDispatchResult(OpenDynamicAbuseReportModule({
-			abuseVector = if FFlagEnableNewReportFlowGameTile then AbuseVectorModule.GameTile else AbuseVectorModule.Place,
+			abuseVector = AbuseVectorModule.GameTile,
 			targetId = p1.placeId,
 			custom = if FFlagAddThumbnailSelectorReport then { universeId = p1.universeId } else nil,
 			onClose = function()

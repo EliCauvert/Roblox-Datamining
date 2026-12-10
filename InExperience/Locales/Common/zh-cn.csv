@@ -557,6 +557,7 @@ CommonUI.Features.Label.GiftCards,购买礼品卡
 CommonUI.Features.Label.Groups,社区
 CommonUI.Features.Label.HelpAndSafety,帮助和安全
 CommonUI.Features.Label.Home,首页
+CommonUI.Features.Label.Inbox,收件箱
 CommonUI.Features.Label.Inventory,道具库
 CommonUI.Features.Label.InviteConnections,邀请好友
 CommonUI.Features.Label.Learn,学习
@@ -2143,6 +2144,7 @@ Feature.AvatarWorkshop.Message.LoadMoreItemsError,无法加载更多道具。
 Feature.AvatarWorkshop.Message.NoItemsOwned,你在这里还没有任何道具。
 Feature.AvatarWorkshop.Message.PinAvatarError,发生未知错误。虚拟形象未置顶。
 Feature.AvatarWorkshop.Message.UnpinAvatarError,发生未知错误。虚拟形象未取消置顶。
+Feature.AvatarWorkshop.Message.UsesPresetAvatars,此游戏使用预设虚拟形象
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,请打开外部浏览器，快速自拍一张照片，以确认您是人类。
@@ -2654,6 +2656,7 @@ Feature.Build.Message.FailedWithTitle,失败：{TITLE}
 Feature.Build.Message.FilePickerGenericError,
 Feature.Build.Message.FileTypesNotSupported,部分文件无法添加。请改用其他文件类型。
 Feature.Build.Message.FilesExceedSizeLimit,一个或多个文件超出了 {size} 的上限。
+Feature.Build.Message.FilesTrunatedSingular,我们添加了 1 个文件。请在下一条信息中添加其余文件。
 Feature.Build.Message.FilesTruncated,我们添加了 {count} 个文件。请在下一条信息中添加其余文件。
 Feature.Build.Message.FinishedTitle,{TITLE}已完成
 Feature.Build.Message.FriendsLoadFailed,无法加载好友。请重试。
@@ -2666,6 +2669,7 @@ Feature.Build.Message.ImageModRejected,部分图片违反了我们的规则，�
 Feature.Build.Message.ImageUploadFailed,无法上传你的图片。请重试。
 Feature.Build.Message.ImageUploadFailedClickRetry,部分图片无法上传。请点按以重试。
 Feature.Build.Message.ImageUploadFailedTapRetry,部分图片无法上传。请轻点以重试。
+Feature.Build.Message.ImagesTrunatedSingular,我们添加了 1 张图片。请在下一条信息中添加其余图片。
 Feature.Build.Message.ImagesTruncated,我们添加了 {count} 张图片。请在下一条信息中添加其余图片。
 Feature.Build.Message.InvalidMessage,信息出错了。请编辑并重试。
 Feature.Build.Message.InvitesLoadFailed,无法加载邀请
@@ -3974,7 +3978,6 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,你在 1 小时内�
 Feature.InExperienceIntervention.Description.CannotSend1Min,你在 1 分钟内将无法传送文字聊天信息。
 Feature.InExperienceIntervention.Description.CannotSendDays,你在 {number} 天内将无法发送文字聊天信息。
 Feature.InExperienceIntervention.Description.CannotSendHours,你在 {number} 小时内将无法发送文字聊天信息。
-Feature.InExperienceIntervention.Description.CantUsePartyChat,你现在不能发送消息。如果再次违反规则，你可能会失去帐户的访问权限。
 Feature.InExperienceIntervention.Description.ChatDisabled,由于你屡次违反 Roblox 的社区准则，我们已暂时停用你在聊天中发送信息的权限。
 Feature.InExperienceIntervention.Description.ChatIncludes,你的文字聊天包括：
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,你为期 {number} 天的聊天禁令已结束。如果你再次违反规则，可能会被封禁。
@@ -3989,7 +3992,6 @@ Feature.InExperienceIntervention.Description.KeepWordsKindCommunitySafe,请使�
 Feature.InExperienceIntervention.Description.LoseAccess,如果这种情况再次发生，那么你可能会失去对帐户的访问权限。
 Feature.InExperienceIntervention.Description.MayLoseAccess,如果你再次违反规则，你可能会失去对帐户的访问权限。
 Feature.InExperienceIntervention.Description.Mistake,我们有什么误会吗？
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,Roblox 不允许分享私人信息。如果你再次违反规则，你将会被暂停使用聊天功能。
 Feature.InExperienceIntervention.Description.StartNewGameToTurnOnVoiceChat,开始新游戏，以开启语音聊天。
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,如果你再次违规，系统可能会暂停你的文字聊天功能使用权限。
 Feature.InExperienceIntervention.Heading.CannotChat,你在 {number} 分钟内无法发送聊天信息
@@ -4002,8 +4004,6 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,聊天功能已�
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,聊天功能暂停 {number} 小时
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,聊天功能暂停 {number} 分钟
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,聊天功能暂停 {number} 天
-Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,不要分享个人信息
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,暂停聊天功能权限 {remainingTime}
 Feature.InExperienceIntervention.Heading.TakeALook,我们会深入调查
 Feature.InExperienceIntervention.Heading.TextChatSuspension,文字聊天停用
 Feature.InExperienceIntervention.Heading.VoiceTypingMayBeTurnedOff,如果你违规，系统可能会关闭语音输入功能
@@ -4093,6 +4093,7 @@ Feature.Moments.Action.KeepEditing,继续编辑
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,
 Feature.Moments.Action.Minimize,最小化
+Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,播放
 Feature.Moments.Action.Post,
@@ -4269,8 +4270,11 @@ Feature.Moments.Label.VoiceTimeoutBody,旁白生成超时。
 Feature.Moments.Label.VoiceTooManyNumbersError,脚本包含的数字过多
 Feature.Moments.Label.WriteComment,留下评论
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,
 Feature.Moments.Reframe.Distance.Far,远
+Feature.Moments.Reframe.Editor.DiscardBody,你的镜头更改将丢失。
+Feature.Moments.Reframe.Editor.DiscardTitle,是否离开“重新构图”？
 Feature.Moments.Reframe.Editor.Reset,
 Feature.Moments.Reframe.Editor.ReverseDirection,反向
 Feature.Moments.Reframe.Editor.Section.Adjust,镜头调整
@@ -4414,11 +4418,13 @@ Feature.PlayerSearchResults.Label.YouAreFriends,你们是好友
 Feature.PrivateServers.Action.CreatePrivateServer,创建私人服务器
 Feature.PrivateServers.Action.FreeWithBlackbird,Plus 订阅用户免费
 Feature.PrivateServers.Action.Generate,生成
+Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,{username} 尚未出现在你的服务器成员列表中，因此他们无法加入。如果你添加他们，他们可以随时加入，直到你将他们移除。
 Feature.PrivateServers.Description.AnyFriendCanJoin,任何好友都可以随时加入，无需邀请。此功能与服务器设置中“允许好友加入”的运作方式相同。
 Feature.PrivateServers.Description.FriendsAllowed,你的好友列表中的任何人都无需邀请即可加入
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studio 中不支持购买私人服务器。
 Feature.PrivateServers.Description.VipServersNotSupported,此游戏不支持私人服务器。
 Feature.PrivateServers.Heading.ConfigurePrivateServer,配置私人服务器
+Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,要将 {player} 添加到你的私人服务器吗？
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,任何有此链接的人都可以加入
 Feature.PrivateServers.Label.FriendsAllowed,允许好友加入
 Feature.PrivateServers.Label.InThisServer,在此服务器中
@@ -5282,7 +5288,9 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,你还有 1 次免费转账机会。你需要先完成年龄验证或获得家长同意才能发送 Robux。一旦发送，将无法取消。
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,你需要先完成年龄验证才能发送 Robux。发送后，你将无法取消。
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,你还有 {numFreeTransfersRemaining} 次免费转账机会。你需要先完成年龄验证或获得家长同意才能发送 Robux。一旦发送，将无法取消。
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,@{username}目前无法接收 Robux。
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,你还有 {numFreeTransfersRemaining} 次免费转账机会。Robux 将即时发送，不收取任何费用。
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,你还有 1 次免费转账机会。Robux 将即时发送，不收取任何费用。

@@ -181,6 +181,9 @@ return ReactModule.memo(function(p1)
 		if require(Moments.Flags.FFlagMomentsFeedIxpEnabled) then
 			LogMomentsLayerExposureFunction(require(Moments.Flags.FStringMomentsFeedIxpLayer))
 		end
+		if require(Moments.Flags.FFlagMomentsReactionsIxpEnabled) then
+			LogMomentsLayerExposureFunction(require(Moments.Flags.FStringMomentsReactionsIxpLayer))
+		end
 		FireAnalyticsEventFunction(EventNames.TapMomentsTab, {
 			moments_session_id = Current.getMomentsSessionId(false),
 			source = SessionSource

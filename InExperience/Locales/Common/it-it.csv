@@ -557,6 +557,7 @@ CommonUI.Features.Label.GiftCards,Compra Carte regalo
 CommonUI.Features.Label.Groups,Community
 CommonUI.Features.Label.HelpAndSafety,Aiuto & Assistenza
 CommonUI.Features.Label.Home,Inizio
+CommonUI.Features.Label.Inbox,Posta in arrivo
 CommonUI.Features.Label.Inventory,Inventario
 CommonUI.Features.Label.InviteConnections,Invita i contatti
 CommonUI.Features.Label.Learn,Impara
@@ -2143,6 +2144,7 @@ Feature.AvatarWorkshop.Message.LoadMoreItemsError,Impossibile caricare altri art
 Feature.AvatarWorkshop.Message.NoItemsOwned,Non possiedi ancora nessun articolo qui.
 Feature.AvatarWorkshop.Message.PinAvatarError,Si è verificato un errore sconosciuto. Avatar non fissato.
 Feature.AvatarWorkshop.Message.UnpinAvatarError,Si è verificato un errore sconosciuto. Avatar non rimosso dai fissati.
+Feature.AvatarWorkshop.Message.UsesPresetAvatars,Questo gioco utilizza avatar preimpostati
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,Apri il browser esterno e scatta un rapido selfie per confermare che sei umano.
@@ -2654,6 +2656,7 @@ Feature.Build.Message.FailedWithTitle,Operazione non riuscita: {TITLE}
 Feature.Build.Message.FilePickerGenericError,Qualcosa è andato storto. Riprova.
 Feature.Build.Message.FileTypesNotSupported,Alcuni file non possono essere aggiunti. Prova con un tipo di file diverso.
 Feature.Build.Message.FilesExceedSizeLimit,Uno o più file superano il limite di {size}.
+Feature.Build.Message.FilesTrunatedSingular,Abbiamo aggiunto 1 file. Includi gli altri nel tuo prossimo messaggio.
 Feature.Build.Message.FilesTruncated,Abbiamo aggiunto {count} file. Aggiungi gli altri nel tuo prossimo messaggio.
 Feature.Build.Message.FinishedTitle,{TITLE} terminato
 Feature.Build.Message.FriendsLoadFailed,Impossibile caricare gli amici. Riprova.
@@ -2666,6 +2669,7 @@ Feature.Build.Message.ImageModRejected,Alcune immagini violano le nostre regole 
 Feature.Build.Message.ImageUploadFailed,Non è stato possibile caricare le tue immagini. Riprova.
 Feature.Build.Message.ImageUploadFailedClickRetry,Non è stato possibile caricare alcune immagini. Clicca per riprovare.
 Feature.Build.Message.ImageUploadFailedTapRetry,Non è stato possibile caricare alcune immagini. Tocca per riprovare.
+Feature.Build.Message.ImagesTrunatedSingular,Abbiamo aggiunto 1 immagine. Includi le altre nel tuo prossimo messaggio.
 Feature.Build.Message.ImagesTruncated,Abbiamo aggiunto {count} immagini. Aggiungi le altre nel tuo prossimo messaggio.
 Feature.Build.Message.InvalidMessage,Qualcosa è andato storto con il tuo messaggio. Modificalo e riprova.
 Feature.Build.Message.InvitesLoadFailed,Impossibile caricare gli inviti
@@ -3977,7 +3981,6 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,Non puoi inviare me
 Feature.InExperienceIntervention.Description.CannotSend1Min,Non puoi inviare messaggi nella chat di testo per 1 minuto.
 Feature.InExperienceIntervention.Description.CannotSendDays,Non puoi inviare messaggi nella chat di testo per {number} giorni.
 Feature.InExperienceIntervention.Description.CannotSendHours,Non puoi inviare messaggi nella chat di testo per {number} ore.
-Feature.InExperienceIntervention.Description.CantUsePartyChat,"Non puoi inviare messaggi in questo momento. Se dovessi infrangere di nuovo le regole, potresti perdere l'accesso all'account."
 Feature.InExperienceIntervention.Description.ChatDisabled,"A causa delle ripetute violazioni delle Norme comunitarie di Roblox, abbiamo disattivato temporaneamente la tua capacità di inviare messaggi in chat."
 Feature.InExperienceIntervention.Description.ChatIncludes,La tua chat di testo include:
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,"La tua sospensione dalla chat di {number} giorni è terminata. Se dovessi infrangere di nuovo le regole, potresti incorrere in un ban."
@@ -3992,7 +3995,6 @@ Feature.InExperienceIntervention.Description.KeepWordsKindCommunitySafe,Usa paro
 Feature.InExperienceIntervention.Description.LoseAccess,"Se ciò dovesse accadere di nuovo, potresti perdere l'accesso al tuo account."
 Feature.InExperienceIntervention.Description.MayLoseAccess,"Se dovessi infrangere di nuovo le regole, potresti perdere l'accesso al tuo account."
 Feature.InExperienceIntervention.Description.Mistake,Abbiamo commesso un errore?
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,"Su Roblox non è consentito condividere informazioni personali. Se dovessi infrangere di nuovo le regole, potrebbe esserti revocato l'uso della chat."
 Feature.InExperienceIntervention.Description.StartNewGameToTurnOnVoiceChat,Inizia un nuovo gioco per attivare la chat vocale.
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,"Se dovessi infrangere di nuovo le regole, potresti perdere temporaneamente la capacità di usare la chat di testo."
 Feature.InExperienceIntervention.Heading.CannotChat,Non puoi inviare messaggi in chat per {number} minuti
@@ -4005,8 +4007,6 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,Puoi utilizzare 
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,La chat è stata sospesa per {number} ore
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,La chat è stata sospesa per {number} minuti
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,La chat è stata sospesa per {number} giorni
-Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,Non condividere informazioni personali
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,La chat è stata sospesa per {remainingTime}
 Feature.InExperienceIntervention.Heading.TakeALook,Daremo un'occhiata
 Feature.InExperienceIntervention.Heading.TextChatSuspension,Sospensione della chat di testo
 Feature.InExperienceIntervention.Heading.VoiceTypingMayBeTurnedOff,"Se dovessi infrangere le regole, potremmo disattivare la digitazione vocale"
@@ -4096,6 +4096,7 @@ Feature.Moments.Action.KeepEditing,Continua a modificare
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,Carica altro
 Feature.Moments.Action.Minimize,Riduci a icona
+Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,
 Feature.Moments.Action.Post,
@@ -4272,8 +4273,11 @@ Feature.Moments.Label.VoiceTimeoutBody,Tempo di generazione della voce fuori cam
 Feature.Moments.Label.VoiceTooManyNumbersError,Lo script contiene troppi numeri
 Feature.Moments.Label.WriteComment,Scrivi un commento
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,
 Feature.Moments.Reframe.Distance.Far,Lontano
+Feature.Moments.Reframe.Editor.DiscardBody,Le modifiche alla telecamera andranno perse.
+Feature.Moments.Reframe.Editor.DiscardTitle,Vuoi uscire da Riquadra?
 Feature.Moments.Reframe.Editor.Reset,
 Feature.Moments.Reframe.Editor.ReverseDirection,Inverti direzione
 Feature.Moments.Reframe.Editor.Section.Adjust,Regolazioni della telecamera
@@ -4418,11 +4422,13 @@ Feature.PlayerSearchResults.Label.YouAreFriends,Sei amico
 Feature.PrivateServers.Action.CreatePrivateServer,Crea server privato
 Feature.PrivateServers.Action.FreeWithBlackbird,Gratis con il piano Plus
 Feature.PrivateServers.Action.Generate,Genera
+Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} non è ancora nell'elenco dei membri del tuo server, quindi non può unirsi a te. Se lo aggiungi, potrà unirsi in qualsiasi momento finché non lo rimuovi."
 Feature.PrivateServers.Description.AnyFriendCanJoin,Qualsiasi amico può unirsi in qualsiasi momento senza un invito. Funziona allo stesso modo dell'opzione Amici consentiti nelle impostazioni del server.
 Feature.PrivateServers.Description.FriendsAllowed,Chiunque nella tua lista di amici può unirsi senza un invito
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Gli acquisti di server privati non sono supportati in Studio.
 Feature.PrivateServers.Description.VipServersNotSupported,Questo gioco non supporta i server privati.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Configura server privato
+Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,Vuoi aggiungere {player} al tuo server privato?
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,Chiunque con questo link può unirsi
 Feature.PrivateServers.Label.FriendsAllowed,Amici consentiti
 Feature.PrivateServers.Label.InThisServer,In questo server
@@ -5286,7 +5292,9 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,"Hai ancora 1 trasferimento gratuito. Per poter inviare Robux devi completare la verifica dell'età oppure ottenere il consenso dei genitori. Una volta inviati, non potrai recuperarli."
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,"Per poter inviare Robux devi completare la verifica dell'età oppure ottenere il consenso dei genitori. Una volta inviati, non potrai recuperarli."
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,"Hai ancora {numFreeTransfersRemaining} trasferimenti gratuiti. Per poter inviare Robux devi completare la verifica dell'età oppure ottenere il consenso dei genitori. Una volta inviati, non potrai recuperarli."
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,@{username} non può ricevere Robux al momento.
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,Hai ancora {numFreeTransfersRemaining} trasferimenti gratuiti. I Robux vengono inviati immediatamente e gratuitamente.
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,Hai ancora 1 trasferimento gratuito. I Robux vengono inviati immediatamente e gratuitamente.

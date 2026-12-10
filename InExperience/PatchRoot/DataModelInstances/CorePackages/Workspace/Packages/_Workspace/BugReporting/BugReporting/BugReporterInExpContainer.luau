@@ -10,6 +10,7 @@ local BugReporterModalContainerModule = require(script.Parent.BugReporterModalCo
 local BugReporterCounterName = require(script.Parent.BugReporterTypes).BugReporterCounterName
 local PostBugReportApiModule = require(script.Parent.api.postBugReportApi)
 local SharedConstantsModule = require(script.Parent.SharedConstants)
+local FFlagBugReporterInExpShowBeforeScreenshotModule = require(script.Parent.Flags.FFlagBugReporterInExpShowBeforeScreenshot)
 local DependenciesModule = require(script.Parent.dependencies)
 local BugReportOmitDeviceLogUserId = game:DefineFastFlag("BugReportOmitDeviceLogUserId", false)
 local GuiService = DependenciesModule.guiService
@@ -39,17 +40,16 @@ local _ = function(p1, UserId, p2, p3)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), DependenciesModule (copy), AppCommonLibModule (copy), BugReporterCounterName (copy), ScreenshotManager (copy), SharedConstantsModule (copy), BugReportOmitDeviceLogUserId (copy), ReportDeviceLogsFunction (copy), MutedErrorFunction (copy), PostBugReportApiModule (copy), DashModule (copy), BugReporterInExpBackdropModule (copy), BugReporterModalContainerModule (copy), GuiService (copy), RunService (copy), UserInputService (copy)
+	-- upvalues: ReactModule (copy), DependenciesModule (copy), AppCommonLibModule (copy), BugReporterCounterName (copy), ScreenshotManager (copy), SharedConstantsModule (copy), FFlagBugReporterInExpShowBeforeScreenshotModule (copy), RunService (copy), BugReportOmitDeviceLogUserId (copy), ReportDeviceLogsFunction (copy), MutedErrorFunction (copy), PostBugReportApiModule (copy), DashModule (copy), BugReporterInExpBackdropModule (copy), BugReporterModalContainerModule (copy), GuiService (copy), UserInputService (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local OnCloseFunction = p1.onClose
 	ReactModule.useEffect(function()
-		-- upvalues: DependenciesModule (upval), AppCommonLibModule (upval), BugReporterCounterName (upval), ScreenshotManager (upval), UseStateResult2 (copy), SharedConstantsModule (upval), OnCloseFunction (copy)
+		-- upvalues: DependenciesModule (upval), AppCommonLibModule (upval), BugReporterCounterName (upval), ScreenshotManager (upval), UseStateResult2 (copy), SharedConstantsModule (upval), OnCloseFunction (copy), FFlagBugReporterInExpShowBeforeScreenshotModule (upval), RunService (upval)
 		local ReportMenu = DependenciesModule.makeLogger(DependenciesModule.loggingProtocol, "reportMenu")
 		local NewResult = AppCommonLibModule.Signal.new()
 		local Flag = true
 		ReportMenu.reportCounter(BugReporterCounterName.ReportInitiated)
-		
-		if not ScreenshotManager:TakeScreenshotWithCallback(function(ScreenshotRemoteId)
+		local TakeScreenshotWithResult = ScreenshotManager:TakeScreenshotWithCallback(function(ScreenshotRemoteId)
 			-- upvalues: ReportMenu (copy), BugReporterCounterName (upval), NewResult (copy)
 			ReportMenu.reportCounter(BugReporterCounterName.ScreenshotUploaded, { screenshotRemoteId = ScreenshotRemoteId })
 			NewResult:fire(ScreenshotRemoteId)
@@ -64,12 +64,43 @@ return function(p1)
 					onScreenshotUploaded = NewResult
 				})
 			end
-		end, SharedConstantsModule.SCREENSHOT_BUCKET) then
+		end, SharedConstantsModule.SCREENSHOT_BUCKET)
+		
+		if not TakeScreenshotWithResult then
 			OnCloseFunction()
 		end
+		local Connection = nil
+		
+		if FFlagBugReporterInExpShowBeforeScreenshotModule and TakeScreenshotWithResult then
+			local Count = 2
+			Connection = RunService.Heartbeat:Connect(function()
+				-- upvalues: Count (ref), Connection (ref), Flag (ref), UseStateResult2 (upval), ReportMenu (copy), NewResult (copy)
+				Count -= 1
+				
+				if Count > 0 then return end
+				if Connection then
+					Connection:Disconnect()
+					Connection = nil
+				end
+				if Flag then
+					UseStateResult2(function(p2)
+						-- upvalues: ReportMenu (upval), NewResult (upval)
+						return p2 or {
+							screenshotLocalId = "",
+							logger = ReportMenu,
+							onScreenshotUploaded = NewResult
+						}
+					end)
+				end
+			end)
+		end
 		return function()
-			-- upvalues: Flag (ref)
+			-- upvalues: Flag (ref), Connection (ref)
 			Flag = false
+			
+			if Connection then
+				Connection:Disconnect()
+			end
 		end
 	end, {})
 	local OnReportCompleteFunction = p1.onReportComplete

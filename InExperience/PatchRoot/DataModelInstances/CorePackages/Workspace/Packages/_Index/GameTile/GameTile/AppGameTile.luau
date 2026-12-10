@@ -7,6 +7,8 @@ local GameStatsModule = require(GameTile.Footer.GameStats)
 local GridTileSponsoredFooterModule = require(GameTile.Footer.GridTileSponsoredFooter)
 local RatingWithGenreFooterModule = require(GameTile.Footer.RatingWithGenreFooter)
 local GameTileThumbnailBadgesModule = require(GameTile.Overlays.GameTileThumbnailBadges)
+local GameTileIarcRatingIconModule = require(GameTile.Overlays.GameTileIarcRatingIcon)
+local ResolveIarcRatingIconModule = require(GameTile.Overlays.resolveIarcRatingIcon)
 local SortFriendsByPresenceAndRecencyFactoryModule = require(GameTile.sortFriendsByPresenceAndRecencyFactory)
 local OpenCentralOverlayForPlacesListModule = require(GameTile.OpenCentralOverlayForPlacesList)
 local GameTileViewModule = require(GameTile.GameTileView)
@@ -100,6 +102,12 @@ local FFlagLuaAppGameTileSelectionVideoPlayback = require(Parent.SharedFlags).FF
 local FFlagLuaAppSuppressVideoDetectorDuringScroll = require(Parent.SharedFlags).FFlagLuaAppSuppressVideoDetectorDuringScroll
 local FFlagLuaAppHomeThumbnailPrefetch = require(Parent.SharedFlags).FFlagLuaAppHomeThumbnailPrefetch
 local FFlagLuaAppHomeMomentVideoFallback = require(Parent.SharedFlags).FFlagLuaAppHomeMomentVideoFallback
+local FFlagLuaAppNonSduiStandardTileIarcRatingIcon = require(Parent.SharedFlags).FFlagLuaAppNonSduiStandardTileIarcRatingIcon
+local FFlagLuaAppNonSduiStandardTileSuppressAgeRatingTextModule = require(GameTile.Flags.FFlagLuaAppNonSduiStandardTileSuppressAgeRatingText)
+local StandardTileIarcFullIconHeight = game:DefineFastInt("StandardTileIarcFullIconHeight", 68)
+local StandardTileIarcMinimizedIconHeight = game:DefineFastInt("StandardTileIarcMinimizedIconHeight", 40)
+local StandardTileIarcMobileFullIconHeight = game:DefineFastInt("StandardTileIarcMobileFullIconHeight", 52)
+local StandardTileIarcMobileMinimizedIconHeight = game:DefineFastInt("StandardTileIarcMobileMinimizedIconHeight", 34)
 local ResolveGameTileThumbnailUriModule = if FFlagLuaAppHomeThumbnailPrefetch then require(GameTile.resolveGameTileThumbnailUri) else nil
 local VideoPlaybackCoordinator = require(Parent.VideoUtils).VideoPlaybackCoordinator
 local GameTileContextualActionsModule = require(GameTile.GameTileContextualActions)
@@ -235,7 +243,9 @@ AppGameTile.validateProps = TModule.strictInterface({
 	videoPlaybackDetector = TModule.optional(TModule.table),
 	enableInstantPlay = if FFlagLuaAppContinueSortInstantPlay then TModule.optional(TModule.boolean) else nil,
 	instantPlayTreatment = if FFlagLuaAppContinueSortInstantPlay then TModule.optional(TModule.string) else nil,
-	isTouchPreferredInput = if FFlagLuaAppContinueSortInstantPlay then TModule.optional(TModule.boolean) else nil
+	isTouchPreferredInput = if FFlagLuaAppContinueSortInstantPlay then TModule.optional(TModule.boolean) else nil,
+	isHoldToPlayEnabled = if FFlagLuaAppNonSduiStandardTileIarcRatingIcon then TModule.optional(TModule.boolean) else nil,
+	isCompact = if FFlagLuaAppNonSduiStandardTileIarcRatingIcon then TModule.optional(TModule.boolean) else nil
 })
 local Narrow = GameTileTypesModule.GameTileLayoutType.Narrow
 AppGameTile.defaultProps = {
@@ -560,8 +570,8 @@ local Callback1 = if FFlagLuaAppGenreRatingFooter then function(p2)
 	end
 end else nil
 
-function AppGameTile.renderGridTilesFooter(p2)
-	-- upvalues: FFlagLuaAppContinueSortInstantPlay (copy), Callback (copy), ReactModule (copy), InstantPlayButtonModule (copy), FFlagLuaAppMigrateGameTileActiveFriendsHydrationFix (copy), FFlagLuaAppGenreRatingFooter (copy), Callback1 (ref), FFlagLuaAppGameTileSelectionVideoPlayback (copy), FFlagLuaAppMigrateGameTileFixConsoleMetadataText (copy), GameTileTypesModule (copy), RoactModule (copy), GameStatsModule (copy), GameTileConstantsModule (copy), FFlagLuaAppNarrowTileHideRating (copy), FFlagLuaAppNarrowTileHidePlayerCount (copy), GridTileSponsoredFooterModule (copy), GridTileTextFooterModule (copy), RatingWithGenreFooterModule (copy), GridTileFriendFooter (copy), GridTileIconTextFooterModule (copy), Images (copy)
+function AppGameTile.renderGridTilesFooter(p2, p3)
+	-- upvalues: FFlagLuaAppContinueSortInstantPlay (copy), Callback (copy), ReactModule (copy), InstantPlayButtonModule (copy), FFlagLuaAppMigrateGameTileActiveFriendsHydrationFix (copy), FFlagLuaAppGenreRatingFooter (copy), Callback1 (ref), FFlagLuaAppNonSduiStandardTileSuppressAgeRatingTextModule (copy), FFlagLuaAppGameTileSelectionVideoPlayback (copy), FFlagLuaAppMigrateGameTileFixConsoleMetadataText (copy), GameTileTypesModule (copy), RoactModule (copy), GameStatsModule (copy), GameTileConstantsModule (copy), FFlagLuaAppNarrowTileHideRating (copy), FFlagLuaAppNarrowTileHidePlayerCount (copy), GridTileSponsoredFooterModule (copy), GridTileTextFooterModule (copy), RatingWithGenreFooterModule (copy), GridTileFriendFooter (copy), GridTileIconTextFooterModule (copy), Images (copy)
 	local CallbackResult = if FFlagLuaAppContinueSortInstantPlay then Callback(p2.props.enableInstantPlay, p2.props.instantPlayTreatment) else nil
 	
 	if FFlagLuaAppContinueSortInstantPlay and (CallbackResult.isTreatment2 or CallbackResult.isTreatment3) then
@@ -594,7 +604,7 @@ function AppGameTile.renderGridTilesFooter(p2)
 	local Flag = false
 	local v2 = nil
 	
-	if not p2.props.hidePlayButton and not p2.props.forceHideAgeRatings then
+	if not p2.props.hidePlayButton and not p2.props.forceHideAgeRatings and (not FFlagLuaAppNonSduiStandardTileSuppressAgeRatingTextModule or not p3) then
 		local GameInfo = p2.state.gameInfo
 		local GameMinimumAge = GameInfo and GameInfo.gameMinimumAge or 0
 		local GameAgeDisplayName = GameInfo and GameInfo.gameAgeDisplayName or ""
@@ -698,16 +708,17 @@ function AppGameTile.renderGridTilesFooter(p2)
 end
 
 function AppGameTile.renderContent(p2, ReducedMotion, p3, FoundationTokens)
-	-- upvalues: FFlagLuaAppContinueSortInstantPlay (copy), Callback (copy), GameTileConstantsModule (copy), GameTileViewConfigModule (copy), ReactModule (copy), GameStatsModule (copy), HiddenTileContentModule (copy), GameTileVideoThumbnailModule (copy), FFlagLuaAppHomeMomentVideoFallback (copy), FFlagLuaAppVideoTileDisableActivation (copy), FFlagLuaAppEdpMediaGalleryFullScreen (copy), FFlagLuaAppGameTileExtractGameDetailsCallback (copy), FFlagLuaAppGameDetailsAttributionFix (copy), RoactModule (copy), GameTileThumbnailBadgesModule (copy), FoundationModule (copy), FFlagLuaAppGameTileSelectionVideoPlayback (copy), FFlagLuaAppGameTileNotInterestedDirectAction (copy), GameTileContextualActionsModule (copy), GameTileOverflowMenuModule (copy), GameTileViewModule (copy), FFlagLuaAppMigrateGameTileHoverFixes (copy), AppExperienceActionRowModule (copy), FFlagLuaAppUnifyPlayButtonTile (copy), InstantPlayLauncherModule (copy), DiscoveryAnalyticsModule (copy)
+	-- upvalues: FFlagLuaAppContinueSortInstantPlay (copy), Callback (copy), FFlagLuaAppNonSduiStandardTileIarcRatingIcon (copy), FFlagLuaAppGameTileSelectionVideoPlayback (copy), ResolveIarcRatingIconModule (copy), GameTileConstantsModule (copy), GameTileViewConfigModule (copy), FFlagLuaAppNonSduiStandardTileSuppressAgeRatingTextModule (copy), ReactModule (copy), GameStatsModule (copy), HiddenTileContentModule (copy), GameTileVideoThumbnailModule (copy), FFlagLuaAppHomeMomentVideoFallback (copy), FFlagLuaAppVideoTileDisableActivation (copy), FFlagLuaAppEdpMediaGalleryFullScreen (copy), FFlagLuaAppGameTileExtractGameDetailsCallback (copy), FFlagLuaAppGameDetailsAttributionFix (copy), RoactModule (copy), GameTileThumbnailBadgesModule (copy), StandardTileIarcMobileFullIconHeight (copy), StandardTileIarcFullIconHeight (copy), StandardTileIarcMobileMinimizedIconHeight (copy), StandardTileIarcMinimizedIconHeight (copy), CryoModule (copy), GameTileIarcRatingIconModule (copy), FoundationModule (copy), FFlagLuaAppGameTileNotInterestedDirectAction (copy), GameTileContextualActionsModule (copy), GameTileOverflowMenuModule (copy), GameTileViewModule (copy), FFlagLuaAppMigrateGameTileHoverFixes (copy), AppExperienceActionRowModule (copy), FFlagLuaAppUnifyPlayButtonTile (copy), InstantPlayLauncherModule (copy), DiscoveryAnalyticsModule (copy)
 	local Size = p2.props.Size or UDim2.fromScale(1, 1)
 	local ImageThumbnail = p2.props.imageThumbnail
 	local OnGameTileActivatedFunction = p2.props.onGameTileActivated
 	local CallbackResult = if FFlagLuaAppContinueSortInstantPlay then Callback(p2.props.enableInstantPlay, p2.props.instantPlayTreatment) else nil
-	local IsPlayerCountStyleMatch: boolean = p2.props.playerCountStyle == GameTileConstantsModule.PlayerCountStyleValues.Always or p2.props.isHovered and p2.props.playerCountStyle == GameTileConstantsModule.PlayerCountStyleValues.Hover
+	local HasResolveIarcRatingIconModuleResult = if FFlagLuaAppNonSduiStandardTileIarcRatingIcon then not p2.props.isHidden and (if p2.props.isHovered and not p2.props.hidePlayButton then ResolveIarcRatingIconModule(p2.state.gameInfo) ~= nil else (if FFlagLuaAppGameTileSelectionVideoPlayback then p2.props.isSelected else p2.state.isSelected) and (p2.props.isHoldToPlayEnabled == true and ResolveIarcRatingIconModule(p2.state.gameInfo) ~= nil)) else nil
+	local NoHasResolveIarcRatingIconModuleResult: boolean = if p2.props.playerCountStyle == GameTileConstantsModule.PlayerCountStyleValues.Always then not HasResolveIarcRatingIconModuleResult else p2.props.isHovered and (p2.props.playerCountStyle == GameTileConstantsModule.PlayerCountStyleValues.Hover and not HasResolveIarcRatingIconModuleResult)
 	local ImageAspectRatio: number = GameTileViewConfigModule.getImageAspectRatio(p2.props.gameTileLayoutType)
-	local RenderGridTilesFooterResult = p2:renderGridTilesFooter()
+	local RenderGridTilesFooterResult = p2:renderGridTilesFooter(if FFlagLuaAppNonSduiStandardTileSuppressAgeRatingTextModule then HasResolveIarcRatingIconModuleResult else nil)
 	local Name = if p2.props.hideTitle then nil else p2.props.name or (p2.state.gameInfo and p2.state.gameInfo.name or "")
-	local Element = if IsPlayerCountStyleMatch then ReactModule.createElement(GameStatsModule, {
+	local Element = if NoHasResolveIarcRatingIconModuleResult then ReactModule.createElement(GameStatsModule, {
 		stats = {
 			displayConcurrentUsersPill = true,
 			playerCount = p2.props.entry.playerCount
@@ -745,6 +756,23 @@ function AppGameTile.renderContent(p2, ReducedMotion, p3, FoundationTokens)
 		Badge = ReactModule.createElement(GameTileThumbnailBadgesModule, { tileBadgesByPosition = p2.props.tileBadges })
 	}) else Element
 	
+	if HasResolveIarcRatingIconModuleResult then
+		local Scale = FoundationTokens.Config.UI.Scale
+		local ScaledScale = (if p2.props.isCompact then StandardTileIarcMobileFullIconHeight else StandardTileIarcFullIconHeight) * Scale
+		local ScaledScale1 = (if p2.props.isCompact then StandardTileIarcMobileMinimizedIconHeight else StandardTileIarcMinimizedIconHeight) * Scale
+		local JoinResult = if p2.props.tileBadges then CryoModule.Dictionary.join(p2.props.tileBadges, {
+			[GameTileConstantsModule.TileBadgePositionValues.ImageBottomRight] = CryoModule.None
+		}) else nil
+		Fragment = RoactModule.createFragment({
+			SocialFeaturePill = Element,
+			Badge = if JoinResult and next(JoinResult) ~= nil then ReactModule.createElement(GameTileThumbnailBadgesModule, { tileBadgesByPosition = JoinResult }) else nil,
+			IarcRatingIcon = ReactModule.createElement(GameTileIarcRatingIconModule, {
+				gameInfo = p2.state.gameInfo,
+				fullIconHeight = ScaledScale,
+				minimizedIconHeight = ScaledScale1
+			})
+		})
+	end
 	if FFlagLuaAppContinueSortInstantPlay and CallbackResult.isTreatment1 and not p2.props.isHidden then
 		local Element2 = ReactModule.createElement(FoundationModule.View, {
 			tag = "align-x-center align-y-center anchor-bottom-left size-600-600 radius-medium",
@@ -1017,10 +1045,11 @@ end)(AppGameTile)
 if not FFlagLuaAppGameDetailsAttributionFix then
 	v1 = RoactServices.connect({ networking = RoactNetworking })(v1)
 end
-local function v101(p2)
-	-- upvalues: ReactModule (copy), UseTokensFunction (copy), GameHydrationReactModule (copy), UseIsHoveredTileModule (copy), UseUiModeInfoFunction (copy), UiMode (copy), UseValidTileBadgesModule (copy), UseSelectorFunction (copy), FFlagLuaAppMigrateGameTileActiveFriendsHydrationFix (copy), UseHasInGameFriendsModule (copy), FFlagGameTileMigrateOffLegacyPresence (copy), UseGetOnlineFriendsByUniverseId (copy), CryoModule (copy), UseInGameUserIdsModule (copy), FFlagLuaAppGameTileSelectionVideoPlayback (copy), FFlagLuaAppSuppressVideoDetectorDuringScroll (copy), FFlagLuaAppFixHiddenTileVideoCleanup (copy), FFlagLuaAppGameDetailsAttributionFix (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), SponsoredGamesRecordClickFunction (copy), HoverTileCoordinatorModule (copy), VideoEndReasonModule (copy), VideoPlaybackCoordinator (copy), GameCollectionItemTypes (copy), GetFFlagEnableNavigationPerformanceIntervalsFunction (copy), IntervalPerformanceTracker (copy), UseOverflowMenuOpenFunction (copy), UseTriggerFeedbackFunction (copy), FFlagLuaAppContinueSortInstantPlay (copy), Callback (copy), GetAvailableGameTileOverflowMenuItemsModule (copy), FFlagLuaAppEnableReportExperience (copy), UseHasVideoThumbnailSelectorModule (copy), UseTagAsViewportAutoplayCandidateFunction (copy), FFlagLuaAppTileVideoCandidateOnly (copy), FFlagLuaAppOneByTwoHoverIdleAutoplay (copy), FFlagLuaAppEdpMediaGalleryVideoPreview (copy), UsePreferredInputFunction (copy), GameVideoPlaybackDetectorModule (copy), ResponsiveModule (copy), FIntLuaAppGameTileVideoDwellTimeInSec (copy), FIntLuaAppGameTileVideoVisiblePercent (copy), FFlagLuaAppUsePrevalidatedVideoGamePlayability (copy), v1 (ref)
+local function v109(p2)
+	-- upvalues: ReactModule (copy), UseTokensFunction (copy), FFlagLuaAppNonSduiStandardTileIarcRatingIcon (copy), ResponsiveModule (copy), GameHydrationReactModule (copy), UseIsHoveredTileModule (copy), UseUiModeInfoFunction (copy), UiMode (copy), UseValidTileBadgesModule (copy), UseSelectorFunction (copy), FFlagLuaAppMigrateGameTileActiveFriendsHydrationFix (copy), UseHasInGameFriendsModule (copy), FFlagGameTileMigrateOffLegacyPresence (copy), UseGetOnlineFriendsByUniverseId (copy), CryoModule (copy), UseInGameUserIdsModule (copy), FFlagLuaAppGameTileSelectionVideoPlayback (copy), FFlagLuaAppSuppressVideoDetectorDuringScroll (copy), FFlagLuaAppFixHiddenTileVideoCleanup (copy), FFlagLuaAppGameDetailsAttributionFix (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), SponsoredGamesRecordClickFunction (copy), HoverTileCoordinatorModule (copy), VideoEndReasonModule (copy), VideoPlaybackCoordinator (copy), GameCollectionItemTypes (copy), GetFFlagEnableNavigationPerformanceIntervalsFunction (copy), IntervalPerformanceTracker (copy), UseOverflowMenuOpenFunction (copy), UseTriggerFeedbackFunction (copy), FFlagLuaAppContinueSortInstantPlay (copy), Callback (copy), GetAvailableGameTileOverflowMenuItemsModule (copy), FFlagLuaAppEnableReportExperience (copy), UseHasVideoThumbnailSelectorModule (copy), UseTagAsViewportAutoplayCandidateFunction (copy), FFlagLuaAppTileVideoCandidateOnly (copy), FFlagLuaAppOneByTwoHoverIdleAutoplay (copy), FFlagLuaAppEdpMediaGalleryVideoPreview (copy), UsePreferredInputFunction (copy), GameVideoPlaybackDetectorModule (copy), FIntLuaAppGameTileVideoDwellTimeInSec (copy), FIntLuaAppGameTileVideoVisiblePercent (copy), FFlagLuaAppUsePrevalidatedVideoGamePlayability (copy), v1 (ref)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseTokensResult = UseTokensFunction()
+	local UseBreakpointXOrSmallerResult = if FFlagLuaAppNonSduiStandardTileIarcRatingIcon then ResponsiveModule.useBreakpointXOrSmaller(ResponsiveModule.Keys.Small) else nil
 	local UseHoverTile = p2.useHoverTile
 	local UseGameIconResult = GameHydrationReactModule.useGameIcon(p2.entry.universeId)
 	local Text: string = `{p2.impressionsTag or ""}_{p2.index or "0"}_{p2.gameTileLayoutType or "Narrow"}`
@@ -1211,8 +1240,9 @@ local function v101(p2)
 			hasPrevalidatedVideoGamePlayability = if FFlagLuaAppUsePrevalidatedVideoGamePlayability then p2.hasPrevalidatedVideoGamePlayability else nil,
 			pageContext = p2.appPage,
 			videoPlaybackContext = p2.videoPlaybackContext
-		}) else nil
+		}) else nil,
+		isCompact = if FFlagLuaAppNonSduiStandardTileIarcRatingIcon then UseBreakpointXOrSmallerResult else nil
 	})))
 end
 
-return if FFlagSignalsNavP3fGameDetails then ReactModule.memo(v101) else v101
+return if FFlagSignalsNavP3fGameDetails then ReactModule.memo(v109) else v109

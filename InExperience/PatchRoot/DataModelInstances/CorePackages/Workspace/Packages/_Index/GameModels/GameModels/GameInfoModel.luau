@@ -4,6 +4,7 @@ local TrimFunction = require(Parent.LuauPolyfill).String.trim
 local _ = require(Parent.DiscoveryTypes)
 local FFlagEnableTopSongsSort = require(Parent.SharedFlags).FFlagEnableTopSongsSort
 local FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon = require(Parent.SharedFlags).FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon
+local FFlagLuaAppNonSduiStandardTileIarcRatingIcon = require(Parent.SharedFlags).FFlagLuaAppNonSduiStandardTileIarcRatingIcon
 local GameInfoModelModule = {
 	new = function(UniverseId, PlaceId, Name)
 		-- upvalues: TrimFunction (copy)
@@ -14,7 +15,7 @@ local GameInfoModelModule = {
 		}
 	end,
 	_fromSharedJson = function(NewResult, p1)
-		-- upvalues: FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon (copy)
+		-- upvalues: FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon (copy), FFlagLuaAppNonSduiStandardTileIarcRatingIcon (copy)
 		NewResult.ageRecommendationDisplayName = p1.ageRecommendationDisplayName
 		NewResult.minimumAge = p1.minimumAge
 		NewResult.contentMaturity = p1.contentMaturity
@@ -26,7 +27,7 @@ local GameInfoModelModule = {
 		NewResult.defaultLayoutData = p1.defaultLayoutData
 		NewResult.layoutDataBySort = p1.layoutDataBySort
 		
-		if FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon then
+		if FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon or FFlagLuaAppNonSduiStandardTileIarcRatingIcon then
 			NewResult.ratingAuthority = p1.ratingAuthority
 			NewResult.ageRatingDisplayText = p1.ageRatingDisplayText
 			NewResult.ratingMinimizedIconContentId = p1.ratingMinimizedIconContentId

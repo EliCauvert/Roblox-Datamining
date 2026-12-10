@@ -566,6 +566,7 @@ CommonUI.Features.Label.GiftCards,购买礼品卡
 CommonUI.Features.Label.Groups,社区
 CommonUI.Features.Label.HelpAndSafety,帮助和安全
 CommonUI.Features.Label.Home,首页
+CommonUI.Features.Label.Inbox,收件箱
 CommonUI.Features.Label.Inventory,道具库
 CommonUI.Features.Label.InviteConnections,邀请好友
 CommonUI.Features.Label.Learn,学习
@@ -2154,6 +2155,7 @@ Feature.AvatarWorkshop.Message.LoadMoreItemsError,无法加载更多道具。
 Feature.AvatarWorkshop.Message.NoItemsOwned,你在这里还没有任何道具。
 Feature.AvatarWorkshop.Message.PinAvatarError,发生未知错误。虚拟形象未置顶。
 Feature.AvatarWorkshop.Message.UnpinAvatarError,发生未知错误。虚拟形象未取消置顶。
+Feature.AvatarWorkshop.Message.UsesPresetAvatars,此游戏使用预设虚拟形象
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,请打开外部浏览器，快速自拍一张照片，以确认您是人类。
@@ -2182,6 +2184,7 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,购买
 Feature.Build.Action.BuyRobux,
 Feature.Build.Action.Cancel,
+Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,复制文本
 Feature.Build.Action.Create,创建广告
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2374,6 +2377,7 @@ Feature.Build.Description.RatingAgreement,发布即表示你同意此内容评�
 Feature.Build.Description.RequiredRobuxForAdvanced,你需要至少 {ROBUX} Robux 才能继续使用高级模型进行创作。你也可以切换回“默认”模式，或等待你的免费使用额度重置。
 Feature.Build.Description.RequiredRobuxForDefault,你需要至少 {ROBUX} Robux 才能继续创作，或等待你的免费使用额度重置。
 Feature.Build.Description.RestoreLatest,此版本将成为你的最新发布版本。
+Feature.Build.Description.RestoreVersionConfirmation,
 Feature.Build.Description.RevertToVersion,如果你撤消此更改，你的游戏将返回到 {VERSION}。
 Feature.Build.Description.ShareLatest,分享最新版本的变化。
 Feature.Build.Description.ShopButton,在你的游戏中显示购买按钮。
@@ -2414,6 +2418,7 @@ Feature.Build.Header.ContentMaturity,内容成熟度
 Feature.Build.Header.CustomAnswer,自定义回答
 Feature.Build.Header.GameConfiguration,销售和广告
 Feature.Build.Header.GameDetails,游戏详情
+Feature.Build.Header.MoreSettings,
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,过去的广告
 Feature.Build.Header.UpdateDetails,更新详情
@@ -2666,6 +2671,7 @@ Feature.Build.Message.FailedWithTitle,失败：{TITLE}
 Feature.Build.Message.FilePickerGenericError,
 Feature.Build.Message.FileTypesNotSupported,部分文件无法添加。请改用其他文件类型。
 Feature.Build.Message.FilesExceedSizeLimit,一个或多个文件超出了 {size} 的上限。
+Feature.Build.Message.FilesTrunatedSingular,我们添加了 1 个文件。请在下一条信息中添加其余文件。
 Feature.Build.Message.FilesTruncated,我们添加了 {count} 个文件。请在下一条信息中添加其余文件。
 Feature.Build.Message.FinishedTitle,{TITLE}已完成
 Feature.Build.Message.FriendsLoadFailed,无法加载好友。请重试。
@@ -2678,6 +2684,7 @@ Feature.Build.Message.ImageModRejected,部分图片违反了我们的规则，�
 Feature.Build.Message.ImageUploadFailed,无法上传你的图片。请重试。
 Feature.Build.Message.ImageUploadFailedClickRetry,部分图片无法上传。请点按以重试。
 Feature.Build.Message.ImageUploadFailedTapRetry,部分图片无法上传。请轻点以重试。
+Feature.Build.Message.ImagesTrunatedSingular,我们添加了 1 张图片。请在下一条信息中添加其余图片。
 Feature.Build.Message.ImagesTruncated,我们添加了 {count} 张图片。请在下一条信息中添加其余图片。
 Feature.Build.Message.InvalidMessage,信息出错了。请编辑并重试。
 Feature.Build.Message.InvitesLoadFailed,无法加载邀请
@@ -2796,6 +2803,7 @@ Feature.Build.Title.PromoteGameFreePlural,你获得了 {promotionCount} 条免�
 Feature.Build.Title.PromoteGameFreeSingular,你获得了一条免费广告
 Feature.Build.Title.PromoteGamePaid,更多玩家正在等待
 Feature.Build.Title.PushNotifications,推送通知
+Feature.Build.Title.RestoreVersionConfirmation,
 Feature.Build.Title.RevertLastChange,是否撤消上次更改？
 Feature.Build.Title.StopBuild,要停止此请求吗？
 Feature.Build.Title.Subscription,
@@ -3986,7 +3994,6 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,你在 1 小时内�
 Feature.InExperienceIntervention.Description.CannotSend1Min,你在 1 分钟内将无法传送文字聊天信息。
 Feature.InExperienceIntervention.Description.CannotSendDays,你在 {number} 天内将无法发送文字聊天信息。
 Feature.InExperienceIntervention.Description.CannotSendHours,你在 {number} 小时内将无法发送文字聊天信息。
-Feature.InExperienceIntervention.Description.CantUsePartyChat,你现在不能发送消息。如果再次违反规则，你可能会失去帐户的访问权限。
 Feature.InExperienceIntervention.Description.ChatDisabled,由于你屡次违反 Roblox 的社区准则，我们已暂时停用你在聊天中发送信息的权限。
 Feature.InExperienceIntervention.Description.ChatIncludes,你的文字聊天包括：
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,你为期 {number} 天的聊天禁令已结束。如果你再次违反规则，可能会被封禁。
@@ -4001,7 +4008,6 @@ Feature.InExperienceIntervention.Description.KeepWordsKindCommunitySafe,请使�
 Feature.InExperienceIntervention.Description.LoseAccess,如果这种情况再次发生，那么你可能会失去对帐户的访问权限。
 Feature.InExperienceIntervention.Description.MayLoseAccess,如果你再次违反规则，你可能会失去对帐户的访问权限。
 Feature.InExperienceIntervention.Description.Mistake,我们有什么误会吗？
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,Roblox 不允许分享私人信息。如果你再次违反规则，你将会被暂停使用聊天功能。
 Feature.InExperienceIntervention.Description.StartNewGameToTurnOnVoiceChat,开始新游戏，以开启语音聊天。
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,如果你再次违规，系统可能会暂停你的文字聊天功能使用权限。
 Feature.InExperienceIntervention.Heading.CannotChat,你在 {number} 分钟内无法发送聊天信息
@@ -4014,8 +4020,6 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,聊天功能已�
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,聊天功能暂停 {number} 小时
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,聊天功能暂停 {number} 分钟
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,聊天功能暂停 {number} 天
-Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,不要分享个人信息
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,暂停聊天功能权限 {remainingTime}
 Feature.InExperienceIntervention.Heading.TakeALook,我们会深入调查
 Feature.InExperienceIntervention.Heading.TextChatSuspension,文字聊天停用
 Feature.InExperienceIntervention.Heading.VoiceTypingMayBeTurnedOff,如果你违规，系统可能会关闭语音输入功能
@@ -4105,6 +4109,7 @@ Feature.Moments.Action.KeepEditing,继续编辑
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,
 Feature.Moments.Action.Minimize,最小化
+Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,播放
 Feature.Moments.Action.Post,
@@ -4117,6 +4122,7 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,显示详情
 Feature.Moments.Action.ShowMore,
+Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,裁剪视频
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4228,6 +4234,11 @@ Feature.Moments.Label.MomentsOffTitle,“精彩瞬间”已关闭
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,暂无评论
 Feature.Moments.Label.NonInfiniteScrollEndTitle,还有更多精彩瞬间可供观看
+Feature.Moments.Label.NotInterested.Boring,
+Feature.Moments.Label.NotInterested.Irrelevant,
+Feature.Moments.Label.NotInterested.Misleading,
+Feature.Moments.Label.NotInterested.Offensive,
+Feature.Moments.Label.NotInterested.Other,
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,精彩瞬间已删除
@@ -4280,9 +4291,13 @@ Feature.Moments.Label.VoicePlaceholder,请输入你希望旁白说的话。
 Feature.Moments.Label.VoiceTimeoutBody,旁白生成超时。
 Feature.Moments.Label.VoiceTooManyNumbersError,脚本包含的数字过多
 Feature.Moments.Label.WriteComment,留下评论
+Feature.Moments.Placeholder.NotInterested.TellUsMore,
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,
 Feature.Moments.Reframe.Distance.Far,远
+Feature.Moments.Reframe.Editor.DiscardBody,你的镜头更改将丢失。
+Feature.Moments.Reframe.Editor.DiscardTitle,是否离开“重新构图”？
 Feature.Moments.Reframe.Editor.Reset,
 Feature.Moments.Reframe.Editor.ReverseDirection,反向
 Feature.Moments.Reframe.Editor.Section.Adjust,镜头调整
@@ -4314,6 +4329,8 @@ Feature.Moments.Title.GenerateTextFeedbackReason,内容有什么问题？
 Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,要离开“精彩瞬间”创建页面吗？
 Feature.Moments.Title.MomentRemoved,精彩瞬间已移除
+Feature.Moments.Title.NotInterested,
+Feature.Moments.Title.NotInterested.TellUsMore,
 Feature.Moments.Title.ReportPost,举报帖子
 Feature.Moments.Title.UnfollowConfirmationDialog,要取消关注 @{username} 吗？
 Feature.Moments.Tooltip.Creation,体验中的每个人都可以查看你的“精彩瞬间”。
@@ -4424,14 +4441,17 @@ Feature.PlayerSearchResults.Label.ThisIsYou,这是你
 Feature.PlayerSearchResults.Label.You,你自己
 Feature.PlayerSearchResults.Label.YouAreFollowing,你正关注
 Feature.PlayerSearchResults.Label.YouAreFriends,你们是好友
+Feature.PrivateServers.Action.AddAndInvite,
 Feature.PrivateServers.Action.CreatePrivateServer,创建私人服务器
 Feature.PrivateServers.Action.FreeWithBlackbird,Plus 订阅用户免费
 Feature.PrivateServers.Action.Generate,生成
+Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,{username} 尚未出现在你的服务器成员列表中，因此他们无法加入。如果你添加他们，他们可以随时加入，直到你将他们移除。
 Feature.PrivateServers.Description.AnyFriendCanJoin,任何好友都可以随时加入，无需邀请。此功能与服务器设置中“允许好友加入”的运作方式相同。
 Feature.PrivateServers.Description.FriendsAllowed,你的好友列表中的任何人都无需邀请即可加入
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studio 中不支持购买私人服务器。
 Feature.PrivateServers.Description.VipServersNotSupported,此游戏不支持私人服务器。
 Feature.PrivateServers.Heading.ConfigurePrivateServer,配置私人服务器
+Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,要将 {player} 添加到你的私人服务器吗？
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,任何有此链接的人都可以加入
 Feature.PrivateServers.Label.FriendsAllowed,允许好友加入
 Feature.PrivateServers.Label.InThisServer,在此服务器中
@@ -5148,6 +5168,13 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox 已暂停你游玩此游戏 {number} 小时
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox 已暂停你游玩此游戏 1 分钟
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox 已暂停你游玩此游戏 {number} 分钟
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,由于你的行为违反了我们的社区规则，你无法使用此功能。
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,如果你继续违反我们的社区规则，你使用此功能的权限可能会被暂停。
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,由于你的行为违反了我们的社区规则，你无法使用此功能。如果你再次违反规则，可能会被封禁。
@@ -5155,6 +5182,8 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,我们已禁止�
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,你可能会失去使用{abuseVector}的权限
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,{abuseVector}暂停 1 分钟
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,{abuseVector}暂停 {number} 分钟
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,分享信息
 Feature.UniversalShareSheet.Response.NotSharedMessage,信息无法发送
@@ -5300,7 +5329,9 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,你还有 1 次免费转账机会。你需要先完成年龄验证或获得家长同意才能发送 Robux。一旦发送，将无法取消。
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,你需要先完成年龄验证才能发送 Robux。发送后，你将无法取消。
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,你还有 {numFreeTransfersRemaining} 次免费转账机会。你需要先完成年龄验证或获得家长同意才能发送 Robux。一旦发送，将无法取消。
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,@{username}目前无法接收 Robux。
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,你还有 {numFreeTransfersRemaining} 次免费转账机会。Robux 将即时发送，不收取任何费用。
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,你还有 1 次免费转账机会。Robux 将即时发送，不收取任何费用。

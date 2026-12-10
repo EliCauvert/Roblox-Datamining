@@ -23,8 +23,7 @@ local FFlagLuaAppSduiGameTileFeedback = require(Parent.SharedFlags).FFlagLuaAppS
 local FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay = require(Parent.SharedFlags).FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay
 local SduiTileInsetImageModule = require(script.Parent.SduiTileInsetImage)
 local t = {}
-
-local function _(Text: string): boolean
+local IsRobloxContentUrl = if require(Parent.SharedFlags).FFlagSduiPreloadImageClientHint then require(Parent.SduiSharedUtilities).isRobloxContentUrl else function(Text: string): boolean
 	return string.match(Text, "^rbxthumb://") ~= nil or string.match(Text, "^rbxasset") ~= nil
 end
 
@@ -79,7 +78,7 @@ local function DirectionalFocusThumbnailOverlay(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), ContentProvider (copy), TextSizeModule (copy), UseTokensFunction (copy), FFlagSduiGameTileEnableHoverInVR (copy), GetInputModeStoreFunction (copy), ResponsiveModule (copy), FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay (copy), UseTileHoldActionModule (copy), FFlagLuaAppSduiGameTileFeedback (copy), FFlagSduiTileDisableLegacyHover (copy), SduiTileInsetImageModule (copy), FFlagSduiTileThumbnailPadding (copy), FFlagLuaAppHomePageFirstImageLoadObserver (copy), ImageSetLabel (copy), SduiDefaultTileImageModule (copy), GetSduiComponentWrapperFunction (copy), DirectionalFocusThumbnailOverlay (copy), maybeLayoutForButton (copy), NormalizeFontFaceFunction (copy), CryoModule (copy), t (copy), HoldDetector (copy)
+	-- upvalues: ReactModule (copy), IsRobloxContentUrl (copy), ContentProvider (copy), TextSizeModule (copy), UseTokensFunction (copy), FFlagSduiGameTileEnableHoverInVR (copy), GetInputModeStoreFunction (copy), ResponsiveModule (copy), FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay (copy), UseTileHoldActionModule (copy), FFlagLuaAppSduiGameTileFeedback (copy), FFlagSduiTileDisableLegacyHover (copy), SduiTileInsetImageModule (copy), FFlagSduiTileThumbnailPadding (copy), FFlagLuaAppHomePageFirstImageLoadObserver (copy), ImageSetLabel (copy), SduiDefaultTileImageModule (copy), GetSduiComponentWrapperFunction (copy), DirectionalFocusThumbnailOverlay (copy), maybeLayoutForButton (copy), NormalizeFontFaceFunction (copy), CryoModule (copy), t (copy), HoldDetector (copy)
 	local LayoutOrder = p1.layoutOrder
 	local AnchorPoint = p1.anchorPoint
 	local AutomaticSize = p1.automaticSize
@@ -89,10 +88,10 @@ return ReactModule.memo(function(p1)
 	local BackgroundColor3 = p1.backgroundColor3
 	local SelectionOrder = p1.selectionOrder
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: p1 (copy), ContentProvider (upval)
-		local Image: string = p1.image
+		-- upvalues: p1 (copy), IsRobloxContentUrl (upval), ContentProvider (upval)
+		local Image = p1.image
 		
-		if Image and (string.match(Image, "^rbxthumb://") ~= nil or string.match(Image, "^rbxasset") ~= nil) then
+		if Image and IsRobloxContentUrl(Image) then
 			task.spawn(function()
 				-- upvalues: ContentProvider (upval), Image (copy)
 				ContentProvider:PreloadAsync({ Image })
@@ -338,7 +337,7 @@ return ReactModule.memo(function(p1)
 			}, {
 				UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, CornerRadius) })
 			}) else nil,
-			HoverThumbnailOverlay = if FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay and (UseStateResult3 and not p1.isDisabled and p1.hoverThumbnailOverlayComponent) then ReactModule.createElement("Frame", {
+			HoverThumbnailOverlay = if FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay and UseStateResult3 and not p1.isDisabled and p1.hoverThumbnailOverlayComponent then ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				ZIndex = 2,
 				Size = UDim2.fromScale(1, 1)
@@ -349,7 +348,7 @@ return ReactModule.memo(function(p1)
 					sduiContext = p1.sduiContext
 				})
 			}) else nil,
-			FocusThumbnailOverlay = if FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay and IsSelected and not UseStateResult3 and not p1.isDisabled and p1.focusThumbnailOverlayComponent then ReactModule.createElement(DirectionalFocusThumbnailOverlay, {
+			FocusThumbnailOverlay = if FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay and IsSelected and (not UseStateResult3 and not p1.isDisabled and p1.focusThumbnailOverlayComponent) then ReactModule.createElement(DirectionalFocusThumbnailOverlay, {
 				componentConfig = p1.focusThumbnailOverlayComponent,
 				sduiContext = p1.sduiContext
 			}) else nil

@@ -51,10 +51,11 @@ local FFlagEnableSplitPane = SharedFlagsModule.FFlagEnableSplitPane
 local FFlagEnableOnScreenAPIIntegration = SharedFlagsModule.FFlagEnableOnScreenAPIIntegration
 local FFlagSocialCarouselInGamePlayIcon = SharedFlagsModule.FFlagSocialCarouselInGamePlayIcon
 local FFlagJoinabilityCTARefactor = SharedFlagsModule.FFlagJoinabilityCTARefactor
-local FFlagSocialPlayIarcRatingLogoDEV = SharedFlagsModule.FFlagSocialPlayIarcRatingLogo_DEV
+local FFlagSocialPlayIarcRatingLogo = SharedFlagsModule.FFlagSocialPlayIarcRatingLogo
 local FFlagJoinUserCTAsIxpEnabled = SharedFlagsModule.FFlagJoinUserCTAsIxpEnabled
 local FStringJoinUserCTAsIxpLayer = SharedFlagsModule.FStringJoinUserCTAsIxpLayer
 local FFlagCoplayHistoryGameJoinCard = SharedFlagsModule.FFlagCoplayHistoryGameJoinCard
+local FFlagGameJoinCardSourceAttribution = SharedFlagsModule.FFlagGameJoinCardSourceAttribution
 local IXPServiceWrapper = if FFlagJoinUserCTAsIxpEnabled then require(Parent.IXPServiceWrapper).IXPServiceWrapper else nil
 local FFlagGameJoinCardChatEntryPointModule = require(GameJoinCard.Flags.FFlagGameJoinCardChatEntryPoint)
 local UseIsRouteOnScreen = if FFlagEnableOnScreenAPIIntegration then require(Parent.RobloxAppNavigation).useIsRouteOnScreen else nil
@@ -78,7 +79,7 @@ local UseLogActionsResolveTimeModule = require(GameJoinCard.Telemetry.useLogActi
 local DataStatus = DataHydrationModule.DataStatus
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), UseNavigationFunction (copy), FFlagEnableOnScreenAPIIntegration (copy), UseIsRouteOnScreen (copy), UseNavigationFocusFunction (copy), ReactModule (copy), FFlagCoplayHistoryGameJoinCard (copy), ResolveGameJoinCardUniverseModule (copy), UseExperienceDetailsModule (copy), UniverseSourceModule (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), ContentProvider (copy), FFlagSocialCarouselInGamePlayIcon (copy), UseJoinUserInExperienceFunction (copy), UseAgeCheckCompletionLoggerFunction (copy), UseAgeCheckPressLoggerFunction (copy), FFlagJoinabilityCTARefactor (copy), UseJoinUserActionsModule (copy), UseLocalizationFunction (copy), ActionsModule (copy), UseLogActionsResolveTimeModule (copy), GameJoinCardSurface (copy), DataStatus (copy), ContainsActionModule (copy), UserCtaAction (copy), HttpService (copy), FFlagJoinUserCTAsIxpEnabled (copy), IXPServiceWrapper (copy), FStringJoinUserCTAsIxpLayer (copy), UseGameJoinCardAnalyticsModule (copy), DependencyArrayFunction (copy), UsePreferredInputFunction (copy), FFlagDesktopGameJoinCardGamepadSupport (copy), UseDeviceTypeFunction (copy), ResponsiveModule (copy), RobloxAppEnumsModule (copy), GetPlatformFriendsServiceModule (copy), UseAppFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagConsoleOpenGameJoinCard (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), AppSessionService (copy), AppGuiService (copy), UseAppPolicyFunction (copy), GamePlayIntentFunction (copy), PeopleListInHomePage (copy), SetGamePlaySessionFunction (copy), SessionType (copy), GameDetailReferralFunction (copy), OpenGameDetailsFunction (copy), ViewEDPsourceValues (copy), GameJoinCardButtonAction (copy), ViewProfileSourceValues (copy), FFlagEnableSplitPane (copy), AppPage (copy), FFlagGameJoinCardChatEntryPointModule (copy), EnteredChatFromEntryPointFunction (copy), ChatEntryPointNames (copy), NotificationType (copy), DesktopGameJoinCardModule (copy), FFlagSocialPlayIarcRatingLogoDEV (copy), GamepadJoinFocusBehaviorModule (copy)
+	-- upvalues: UseDispatchFunction (copy), UseNavigationFunction (copy), FFlagEnableOnScreenAPIIntegration (copy), UseIsRouteOnScreen (copy), UseNavigationFocusFunction (copy), ReactModule (copy), FFlagCoplayHistoryGameJoinCard (copy), ResolveGameJoinCardUniverseModule (copy), UseExperienceDetailsModule (copy), UniverseSourceModule (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), ContentProvider (copy), FFlagSocialPlayIarcRatingLogo (copy), FFlagSocialCarouselInGamePlayIcon (copy), UseJoinUserInExperienceFunction (copy), FFlagGameJoinCardSourceAttribution (copy), UseAgeCheckCompletionLoggerFunction (copy), UseAgeCheckPressLoggerFunction (copy), FFlagJoinabilityCTARefactor (copy), UseJoinUserActionsModule (copy), UseLocalizationFunction (copy), ActionsModule (copy), UseLogActionsResolveTimeModule (copy), GameJoinCardSurface (copy), DataStatus (copy), ContainsActionModule (copy), UserCtaAction (copy), HttpService (copy), FFlagJoinUserCTAsIxpEnabled (copy), IXPServiceWrapper (copy), FStringJoinUserCTAsIxpLayer (copy), UseGameJoinCardAnalyticsModule (copy), DependencyArrayFunction (copy), UsePreferredInputFunction (copy), FFlagDesktopGameJoinCardGamepadSupport (copy), UseDeviceTypeFunction (copy), ResponsiveModule (copy), RobloxAppEnumsModule (copy), GetPlatformFriendsServiceModule (copy), UseAppFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagConsoleOpenGameJoinCard (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), AppSessionService (copy), AppGuiService (copy), UseAppPolicyFunction (copy), GamePlayIntentFunction (copy), PeopleListInHomePage (copy), SetGamePlaySessionFunction (copy), SessionType (copy), GameDetailReferralFunction (copy), OpenGameDetailsFunction (copy), ViewEDPsourceValues (copy), GameJoinCardButtonAction (copy), ViewProfileSourceValues (copy), FFlagEnableSplitPane (copy), AppPage (copy), FFlagGameJoinCardChatEntryPointModule (copy), EnteredChatFromEntryPointFunction (copy), ChatEntryPointNames (copy), NotificationType (copy), DesktopGameJoinCardModule (copy), GamepadJoinFocusBehaviorModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseNavigationResult = UseNavigationFunction()
 	local UseIsRouteOnScreenResult = if FFlagEnableOnScreenAPIIntegration then UseIsRouteOnScreen() else UseNavigationFocusFunction() ~= false
@@ -128,8 +129,18 @@ return function(p1)
 			Connection:Disconnect()
 		end
 	end, { UseMemoResult })
+	local JoinSource = if FFlagSocialPlayIarcRatingLogo then p1.joinSource else nil
+	local UseMemoResult1 = if FFlagSocialPlayIarcRatingLogo then ReactModule.useMemo(function()
+		-- upvalues: JoinSource (copy)
+		return if JoinSource == nil then nil else {
+			context = JoinSource.surface,
+			subpage = JoinSource.subpage
+		}
+	end, { JoinSource }) else nil
 	local ExperienceUtilities = if FFlagSocialCarouselInGamePlayIcon and p1.experienceUtilities then p1.experienceUtilities else UseJoinUserInExperienceFunction(p1.userId, {
-		isHomePageCarousel = true,
+		isHomePageCarousel = not FFlagSocialPlayIarcRatingLogo or JoinSource == nil,
+		analyticProps = UseMemoResult1,
+		joinAttemptOrigin = if FFlagGameJoinCardSourceAttribution and JoinSource ~= nil then JoinSource.surface else nil,
 		homepageCarouselAbsolutePosition = p1.homepageCarouselAbsolutePosition,
 		presence = p1.presence,
 		onAgeCheckCompletion = UseAgeCheckCompletionLoggerFunction(Text)
@@ -381,7 +392,7 @@ return function(p1)
 		layoutOrder = LayoutOrder,
 		playerName = PlayerName,
 		experienceName = LastLocation,
-		universeId = if FFlagSocialPlayIarcRatingLogoDEV then Text else nil,
+		universeId = if FFlagSocialPlayIarcRatingLogo then Text else nil,
 		gameIconUrl = UseMemoResult,
 		isLoading = IsTextMatch,
 		onJoin = UseResult5,

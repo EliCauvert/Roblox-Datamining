@@ -45,6 +45,7 @@ local FFlagBuildExperienceLibrary = require(Parent.SharedFlags).FFlagBuildExperi
 local FFlagBuildExperienceWorldJoystick = require(Parent.SharedFlags).FFlagBuildExperienceWorldJoystick
 local FFlagBuildExperienceEventContextTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceEventContextTelemetry)
 local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
+local FFlagBuildExperiencePromptQueueModule = require(BuildExperience.Flags.FFlagBuildExperiencePromptQueue)
 local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
 local _ = require(BuildExperience.Components.Chat.createComposerDictationTelemetry)
 local UseDictationTelemetryGranularityModule = require(BuildExperience.Components.Chat.useDictationTelemetryGranularity)
@@ -161,7 +162,7 @@ local _ = function(p2, GetDictationTelemetryGranularity)
 end
 
 local function ConnectedLibrary(p2)
-	-- upvalues: GetLibraryStoreModule (copy), ReactModule (copy), Tbl (copy), UseLibraryStringsModule (copy), SignalsReactModule (copy), FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), UseDictationTelemetryGranularityModule (copy), UseLibraryWorldCutoutViewModelModule (copy), SendBuildExperienceEventModule (copy), RoactNavigationModule (copy), SignalsModule (copy), GetPlayButtonStoreModule (copy), FFlagBuildExperienceLibrary (copy), GetDefaultWorldFocusModule (copy), RunService (copy), LibraryTypesModule (copy), outlineModel (copy), requestModelsFocus (copy), CreateViewerWorldPickerModule (copy), HttpService (copy), Default (copy), DeepLinkSource (copy), LeaveExperienceModule (copy), GetAndroidBackSignalModule (copy), BindLibraryBackInputModule (copy), GetLibraryMatchesModule (copy), limitSelectAll (copy), LibraryNavigatorModule (copy), FocusNavigationUtilsModule (copy), LibraryExperienceViewModule (copy), LibraryLeavingOverlayModule (copy), FoundationModule (copy)
+	-- upvalues: GetLibraryStoreModule (copy), ReactModule (copy), Tbl (copy), UseLibraryStringsModule (copy), SignalsReactModule (copy), FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), UseDictationTelemetryGranularityModule (copy), UseLibraryWorldCutoutViewModelModule (copy), SendBuildExperienceEventModule (copy), RoactNavigationModule (copy), SignalsModule (copy), GetPlayButtonStoreModule (copy), FFlagBuildExperienceLibrary (copy), GetDefaultWorldFocusModule (copy), RunService (copy), LibraryTypesModule (copy), outlineModel (copy), requestModelsFocus (copy), CreateViewerWorldPickerModule (copy), HttpService (copy), Default (copy), DeepLinkSource (copy), LeaveExperienceModule (copy), GetAndroidBackSignalModule (copy), BindLibraryBackInputModule (copy), FFlagBuildExperiencePromptQueueModule (copy), GetLibraryMatchesModule (copy), limitSelectAll (copy), LibraryNavigatorModule (copy), FocusNavigationUtilsModule (copy), LibraryExperienceViewModule (copy), LibraryLeavingOverlayModule (copy), FoundationModule (copy)
 	local LibraryStoreModule = GetLibraryStoreModule()
 	local UseRefResult = ReactModule.useRef(os.clock())
 	local UseRefResult1 = ReactModule.useRef(false)
@@ -1110,7 +1111,7 @@ local function ConnectedLibrary(p2)
 		local OnSendFunction = UseSignalStateResult.onSend
 		
 		function Copy.onSend()
-			-- upvalues: Model (copy), UseSignalStateResult2 (copy), SendBuildExperienceEventModule (upval), UseResult (copy), OnSendFunction (copy), returnToAppChat (copy), UseRefResult13 (copy), OnShowWorld (copy)
+			-- upvalues: Model (copy), UseSignalStateResult2 (copy), SendBuildExperienceEventModule (upval), UseResult (copy), OnSendFunction (copy), returnToAppChat (copy), UseSignalStateResult (copy), FFlagBuildExperiencePromptQueueModule (upval), UseMemoResult (copy), LibraryTypesModule (upval), UseRefResult13 (copy), OnShowWorld (copy)
 			local Tbl = {
 				action = "prompt",
 				surface = "Detail",
@@ -1132,16 +1133,21 @@ local function ConnectedLibrary(p2)
 				SendBuildExperienceEventModule("LIBRARY_ASSET_CLICK", UseResult(), Copy)
 				returnToAppChat(p4, "prompt_return")
 			end) else OnSendFunction(onPromptAccepted)
+			local PromptQueue = UseSignalStateResult.promptQueue
+			local WasLastSendQueuedResult = FFlagBuildExperiencePromptQueueModule and (OnSendResult and (PromptQueue ~= nil and (PromptQueue.wasLastSendQueued ~= nil and PromptQueue.wasLastSendQueued())))
 			
-			if OnSendResult then
+			if WasLastSendQueuedResult and UseSignalStateResult2 ~= nil then
+				UseMemoResult.onAddResource(LibraryTypesModule.toChatResource(UseSignalStateResult2))
+			end
+			if OnSendResult and not WasLastSendQueuedResult then
 				UseRefResult13.current = Tbl
 			end
-			if OnSendResult and Model == "Model" then
+			if OnSendResult and not WasLastSendQueuedResult and Model == "Model" then
 				OnShowWorld("prompt")
 			end
 			local Copy = table.clone(Tbl)
 			Copy.phase = "submit"
-			Copy.outcome = if OnSendResult then "accepted" else "rejected"
+			Copy.outcome = if WasLastSendQueuedResult then "queued" elseif OnSendResult then "accepted" else "rejected"
 			SendBuildExperienceEventModule("LIBRARY_ASSET_CLICK", UseResult(), Copy)
 			
 			return OnSendResult
@@ -1177,7 +1183,7 @@ local function ConnectedLibrary(p2)
 	})
 	local LimitSelectAllResult, LimitSelectAllResult2 = limitSelectAll(UseMemoResult3, UseLibraryStringsModuleResult)
 	
-	local function v160()
+	local function v161()
 		-- upvalues: SendBuildExperienceEventModule (upval), UseResult (copy), UseStateResult (copy), Params1 (copy), UseStateResult6 (copy), LimitSelectAllResult (copy), UseMemoResult3 (copy), UseResult10 (copy)
 		SendBuildExperienceEventModule("LIBRARY_ASSET_CLICK", UseResult(), {
 			action = "select_all",
@@ -1226,13 +1232,13 @@ local function ConnectedLibrary(p2)
 			showModeControl = IsAvailable and (ItemId ~= nil and Model == "Model"),
 			isWorldAvailable = if UseSignalStateResult2 == nil or UseSignalStateResult2.model == nil then nil else UseSignalStateResult2.model:IsDescendantOf(workspace),
 			title = if ItemId == nil then if UseLibraryWorldCutoutViewModelModuleResult.phase == "Expanding" or UseLibraryWorldCutoutViewModelModuleResult.phase == "World" then UseLibraryStringsModuleResult.world elseif Params == nil then UseLibraryStringsModuleResult.title else Params.title elseif UseSignalStateResult2 == nil then Title else UseSignalStateResult2.displayName,
-			onBack = if FFlagBuildExperienceLibrary and not UseIsOpenResult and ItemId == nil then OnShowLibrary elseif ItemId == nil and (Params == nil and UseStateResult.routeName ~= "Search") then if UseIsOpenResult then nil else OnShowLibrary else UseResult6,
+			onBack = if FFlagBuildExperienceLibrary and not UseIsOpenResult and ItemId == nil then OnShowLibrary elseif ItemId == nil and Params == nil and UseStateResult.routeName ~= "Search" then if UseIsOpenResult then nil else OnShowLibrary else UseResult6,
 			query = if ItemId == nil then UseStateResult1 else nil,
 			searchPlaceholder = UseLibraryStringsModuleResult.searchPlaceholder,
 			onQueryChanged = if ItemId == nil then UseResult3 else nil,
 			onSearchReset = if ItemId == nil then UseResult4 else nil,
 			selectAllLabel = LimitSelectAllResult2,
-			onSelectAll = if #UseMemoResult3 > 0 then v160 else nil,
+			onSelectAll = if #UseMemoResult3 > 0 then v161 else nil,
 			assetLabel = Title,
 			worldLabel = UseLibraryStringsModuleResult.world,
 			onShowLibrary = OnShowLibrary,

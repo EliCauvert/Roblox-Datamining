@@ -1,9 +1,11 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
+local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
-local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local _ = require(Parent.RobloxAppLocales)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
+local FFlagBuildExperienceUpdateVerbiageModule = require(BuildExperience.Flags.FFlagBuildExperienceUpdateVerbiage)
 local FIntBuildExperienceVersionHistoryLoadMoreViewportPercentModule = require(BuildExperience.Flags.FIntBuildExperienceVersionHistoryLoadMoreViewportPercent)
 local LatestVersionCardViewModule = require(script.Parent.LatestVersionCard.LatestVersionCardView)
 local LiveVersionCardViewModule = require(script.Parent.LiveVersionCard.LiveVersionCardView)
@@ -11,11 +13,13 @@ local RestoreVersionDialogModule = require(script.Parent.RestoreVersionDialog)
 local VersionHistoryCardModule = require(script.Parent.VersionHistoryCard)
 local VersionHistorySectionModule = require(script.Parent.VersionHistorySection)
 local UseScrollEndReachedModule = require(script.Parent.useScrollEndReached)
+local VersionHistoryUtilsModule = require(script.Parent.VersionHistoryUtils)
 local UseScrollPerformanceTrackerModule = require(BuildExperience.Telemetry.useScrollPerformanceTracker)
 local Checkbox = FoundationModule.Checkbox
 local Sheet = FoundationModule.Sheet
 local Text = FoundationModule.Text
 local View = FoundationModule.View
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseScaledValueFunction = FoundationModule.Hooks.useScaledValue
 local VERSIONHISTORYVERSIONSTITLE = LocalizationStringsModule.VERSION_HISTORY_VERSIONS_TITLE
 
@@ -28,7 +32,7 @@ local function VersionHistoryContent(p1)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), VERSIONHISTORYVERSIONSTITLE (copy), LatestVersionCardViewModule (copy), VersionHistoryCardModule (copy), View (copy), Checkbox (copy), Text (copy), UseScaledValueFunction (copy), VersionHistorySectionModule (copy), LiveVersionCardViewModule (copy), Sheet (copy), VersionHistoryContent (copy), RestoreVersionDialogModule (copy)
+	-- upvalues: ReactModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), VERSIONHISTORYVERSIONSTITLE (copy), FFlagBuildExperienceUpdateVerbiageModule (copy), LocalizationModule (copy), LatestVersionCardViewModule (copy), VersionHistoryCardModule (copy), View (copy), Checkbox (copy), Text (copy), UseScaledValueFunction (copy), VersionHistorySectionModule (copy), LiveVersionCardViewModule (copy), Sheet (copy), VersionHistoryContent (copy), RestoreVersionDialogModule (copy), VersionHistoryUtilsModule (copy)
 	local TestId = p1.testId or "version-history-bottom-sheet"
 	local UseRefResult = ReactModule.useRef(nil)
 	local ScrollingFrameRef = p1.scrollingFrameRef or UseRefResult
@@ -41,6 +45,7 @@ return function(p1)
 		published = LocalizationStringsModule.VERSION_HISTORY_PUBLISHED,
 		title = VERSIONHISTORYVERSIONSTITLE
 	})
+	local UseContextResult = if FFlagBuildExperienceUpdateVerbiageModule then ReactModule.useContext(LocalizationModule.LocalizationRoactContext) else nil
 	local UseResult = ReactModule.useCallback(function(p2)
 		-- upvalues: UseStateResult2 (copy)
 		UseStateResult2(p2)
@@ -186,8 +191,13 @@ return function(p1)
 		}),
 		RestoreDialog = if UseStateResult then ReactModule.createElement(RestoreVersionDialogModule, {
 			isOpen = true,
-			title = UseStateResult.versionLabel,
-			description = UseStateResult.description,
+			title = if FFlagBuildExperienceUpdateVerbiageModule and UseContextResult then UseContextResult:Format(LocalizationStringsModule.VERSION_HISTORY_RESTORE_DIALOG_TITLE, {
+				VERSION = VersionHistoryUtilsModule.formatVersionNumber(UseStateResult.versionNumber, UseContextResult)
+			}) else UseStateResult.versionLabel,
+			description = if FFlagBuildExperienceUpdateVerbiageModule and UseContextResult then UseContextResult:Format(LocalizationStringsModule.VERSION_HISTORY_RESTORE_DIALOG_DESCRIPTION, {
+				VERSION = VersionHistoryUtilsModule.formatVersionNumber(UseStateResult.versionNumber, UseContextResult),
+				CREATED_DATE = VersionHistoryUtilsModule.formatDate(UseStateResult.createdTime, UseLocalizationResult[LocalizationModule.RobloxLocaleIdKey])
+			}) else UseStateResult.description,
 			isLoading = UseStateResult1,
 			onRestore = UseResult2,
 			onCancel = UseResult1

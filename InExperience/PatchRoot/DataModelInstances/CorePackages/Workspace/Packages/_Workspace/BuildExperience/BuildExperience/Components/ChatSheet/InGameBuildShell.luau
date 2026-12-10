@@ -8,6 +8,7 @@ local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local BuildPillMenuPageHostModule = require(BuildExperience.Components.BuildPillMenu.BuildPillMenuPageHost)
 local InGameBuildShellComposerModule = require(script.Parent.InGameBuildShellComposer)
+local _ = require(BuildExperience.PromptQueue.PromptQueueUiTypes)
 local PublishSheetControllerModule = require(BuildExperience.Components.PublishSheet.PublishSheetController)
 local GetCurrentExperienceProjectModule = require(BuildExperience.utils.getCurrentExperienceProject)
 local UseHardwareInsetsModule = require(script.Parent.useHardwareInsets)
@@ -432,6 +433,7 @@ return function(p1)
 				placeholder = Composer.placeholder,
 				attachmentCount = Composer.attachmentCount,
 				attachmentCountText = Composer.attachmentCountText,
+				promptQueue = Composer.promptQueue,
 				isAttachingDisabled = FFlagBuildCheckGamePermissionsModule and not UseGamePermissionsModuleResult.canEditOnBuild,
 				showAttachTools = not p1.isLibraryMode,
 				onActivated = p1.onComposerActivated or p1.onActivated,

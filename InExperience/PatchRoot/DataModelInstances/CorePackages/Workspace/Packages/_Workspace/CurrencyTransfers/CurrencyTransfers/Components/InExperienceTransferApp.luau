@@ -2,12 +2,13 @@
 local Parent = CurrencyTransfers.Parent
 local ReactModule = require(Parent.React)
 local SharedFlagsModule = require(Parent.SharedFlags)
+local FFlagEnableRobuxTransferSubscriptionUpsellV2ListenerModule = require(CurrencyTransfers.Flags.FFlagEnableRobuxTransferSubscriptionUpsellV2Listener)
 local InExperienceTransferFlowModule = require(CurrencyTransfers.Flows.InExperienceTransferFlow)
 local InExperienceTransferUpsellAppModule = require(CurrencyTransfers.Components.InExperienceTransferUpsellApp)
 local UseInExperienceTransferListenerEffectModule = require(CurrencyTransfers.Hooks.useInExperienceTransferListenerEffect)
 
 return function()
-	-- upvalues: ReactModule (copy), UseInExperienceTransferListenerEffectModule (copy), InExperienceTransferFlowModule (copy), SharedFlagsModule (copy), InExperienceTransferUpsellAppModule (copy)
+	-- upvalues: ReactModule (copy), UseInExperienceTransferListenerEffectModule (copy), InExperienceTransferFlowModule (copy), SharedFlagsModule (copy), FFlagEnableRobuxTransferSubscriptionUpsellV2ListenerModule (copy), InExperienceTransferUpsellAppModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2 (copy)
@@ -24,7 +25,7 @@ return function()
 		-- upvalues: UseStateResult (copy), InExperienceTransferFlowModule (upval), UseResult (copy)
 		return if UseStateResult == nil then nil else InExperienceTransferFlowModule({ initiateResponse = UseStateResult, onClose = UseResult })
 	end, { UseStateResult, UseResult })
-	local Element = if SharedFlagsModule.GetEngineFeatureEnablePromptRobuxTransferDedicatedUpsellEvent() then ReactModule.createElement(InExperienceTransferUpsellAppModule) else nil
+	local Element = if SharedFlagsModule.GetEngineFeatureEnablePromptRobuxTransferDedicatedUpsellEvent() or FFlagEnableRobuxTransferSubscriptionUpsellV2ListenerModule then ReactModule.createElement(InExperienceTransferUpsellAppModule) else nil
 	local ScreenGui = if UseMemoResult then ReactModule.createElement("ScreenGui", {
 		DisplayOrder = 8,
 		ScreenInsets = Enum.ScreenInsets.None,

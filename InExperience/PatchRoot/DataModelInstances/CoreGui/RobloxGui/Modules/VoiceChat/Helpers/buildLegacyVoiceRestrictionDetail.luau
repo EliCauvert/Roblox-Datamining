@@ -1,38 +1,62 @@
 ﻿local CorePackages = game:GetService("CorePackages")
 local _ = require(CorePackages.Workspace.Packages.ModerationCommon.Types)
+local _ = require(CorePackages.Workspace.Packages.UniversalFeatureRestrictions)
 local _ = require(CorePackages.Workspace.Packages.VoiceChat.createVoiceRestrictionController)
+local ConstantsModule = require(script.Parent.Parent.Constants)
+local FStringProactiveVoiceNudgeCopyVariantModule = require(script.Parent.Parent.Flags.FStringProactiveVoiceNudgeCopyVariant)
+local FStringProactiveVoiceTimeoutCopyVariantModule = require(script.Parent.Parent.Flags.FStringProactiveVoiceTimeoutCopyVariant)
 
 return function(p1)
+	-- upvalues: FStringProactiveVoiceNudgeCopyVariantModule (copy), ConstantsModule (copy), FStringProactiveVoiceTimeoutCopyVariantModule (copy)
 	local Settings = p1.settings
 	local FormatFunction = p1.format
 	local IsoDate = ""
-	local FeatureUniversalFeatureRestrictionsGenericDialogTitleV2Nudge = nil
-	local FeatureUniversalFeatureRestrictionsGenericDialogBodyNudge = nil
+	local v1: string? = nil
 	local PunishmentTypeDescription = nil
+	local FeatureUniversalFeatureRestrictionsAbuseVectorVoiceDialogBodyNudgeWarning = nil
+	local FeatureUniversalFeatureRestrictionsAbuseVectorVoiceDialogTitleNudgeWarning = nil
 	
 	if Settings then
 		if Settings.bannedUntil then
 			local Largest = math.max(1, (math.ceil((Settings.bannedUntil.Seconds - p1.now) / 60)))
 			PunishmentTypeDescription = "timeout"
-			FeatureUniversalFeatureRestrictionsGenericDialogBodyNudge = FormatFunction("Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended")
-			FeatureUniversalFeatureRestrictionsGenericDialogTitleV2Nudge = FormatFunction(if Largest == 1 then "Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute" else "Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes", {
-				abuseVector = FormatFunction("Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice"),
-				number = Largest
-			})
+			
+			if Settings.banReason == ConstantsModule.BAN_REASON.NUDGE_V3 and FStringProactiveVoiceTimeoutCopyVariantModule == "VariantA" then
+				FeatureUniversalFeatureRestrictionsAbuseVectorVoiceDialogBodyNudgeWarning = FormatFunction("Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended")
+				FeatureUniversalFeatureRestrictionsAbuseVectorVoiceDialogTitleNudgeWarning = if Largest == 1 then FormatFunction("Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute") else FormatFunction("Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes", { number = Largest })
+				v1 = "SendFeedback"
+			else
+				FeatureUniversalFeatureRestrictionsAbuseVectorVoiceDialogBodyNudgeWarning = FormatFunction("Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended")
+				FeatureUniversalFeatureRestrictionsAbuseVectorVoiceDialogTitleNudgeWarning = FormatFunction(if Largest == 1 then "Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute" else "Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes", {
+					abuseVector = FormatFunction("Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice"),
+					number = Largest
+				})
+			end
 			IsoDate = DateTime.fromUnixTimestamp(Settings.bannedUntil.Seconds):ToIsoDate()
 		else
 			PunishmentTypeDescription = "ban"
-			FeatureUniversalFeatureRestrictionsGenericDialogBodyNudge = FormatFunction("Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned")
-			FeatureUniversalFeatureRestrictionsGenericDialogTitleV2Nudge = FormatFunction("Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned", {
+			FeatureUniversalFeatureRestrictionsAbuseVectorVoiceDialogBodyNudgeWarning = FormatFunction("Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned")
+			FeatureUniversalFeatureRestrictionsAbuseVectorVoiceDialogTitleNudgeWarning = FormatFunction("Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned", {
 				abuseVector = FormatFunction("Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice")
 			})
 		end
 	else
 		PunishmentTypeDescription = "nudge"
-		FeatureUniversalFeatureRestrictionsGenericDialogBodyNudge = FormatFunction("Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge")
-		FeatureUniversalFeatureRestrictionsGenericDialogTitleV2Nudge = FormatFunction("Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge", {
-			abuseVector = FormatFunction("Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice")
-		})
+		
+		if FStringProactiveVoiceNudgeCopyVariantModule == "VariantA" then
+			FeatureUniversalFeatureRestrictionsAbuseVectorVoiceDialogBodyNudgeWarning = FormatFunction("Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning")
+			FeatureUniversalFeatureRestrictionsAbuseVectorVoiceDialogTitleNudgeWarning = FormatFunction("Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning")
+			v1 = "SendFeedback"
+		elseif FStringProactiveVoiceNudgeCopyVariantModule == "VariantB" then
+			FeatureUniversalFeatureRestrictionsAbuseVectorVoiceDialogBodyNudgeWarning = FormatFunction("Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules")
+			FeatureUniversalFeatureRestrictionsAbuseVectorVoiceDialogTitleNudgeWarning = FormatFunction("Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules")
+			v1 = "SendFeedback"
+		else
+			FeatureUniversalFeatureRestrictionsAbuseVectorVoiceDialogBodyNudgeWarning = FormatFunction("Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge")
+			FeatureUniversalFeatureRestrictionsAbuseVectorVoiceDialogTitleNudgeWarning = FormatFunction("Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge", {
+				abuseVector = FormatFunction("Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice")
+			})
+		end
 	end
 	return {
 		punishmentId = 0,
@@ -47,11 +71,11 @@ return function(p1)
 		showUGCAvatarGuidelinesLink = false,
 		labelTranslationKey = "",
 		punishedUserId = p1.userId,
-		title = FeatureUniversalFeatureRestrictionsGenericDialogTitleV2Nudge,
-		body = FeatureUniversalFeatureRestrictionsGenericDialogBodyNudge,
+		title = FeatureUniversalFeatureRestrictionsAbuseVectorVoiceDialogTitleNudgeWarning,
+		body = FeatureUniversalFeatureRestrictionsAbuseVectorVoiceDialogBodyNudgeWarning,
 		punishmentTypeDescription = PunishmentTypeDescription,
 		endDate = IsoDate,
 		badUtterances = {},
 		context = {}
-	}
+	}, v1
 end

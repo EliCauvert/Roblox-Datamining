@@ -79,6 +79,8 @@ return {
 		return require(script.ClientBinding.getSduiPolicyStore)()
 	end,
 	getSduiComponentRegistry = require(script.getSduiComponentRegistry),
+	getComponentConfigProp = require(script.ClientBinding.getComponentConfigProp),
+	PropResultCategory = require(script.ClientBinding.PropResultCategory),
 	getSduiClientPageScope = require(script.ClientBinding.getSduiClientPageScope),
 	usePageScopeRef = require(script.ClientBinding.usePageScopeRef),
 	SduiCapabilities = require(script.ClientBinding.SduiCapabilities)

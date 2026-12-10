@@ -573,6 +573,7 @@ CommonUI.Features.Label.GiftCards,Geschenkgutscheine kaufen
 CommonUI.Features.Label.Groups,Communitys
 CommonUI.Features.Label.HelpAndSafety,Hilfe & Sicherheit
 CommonUI.Features.Label.Home,Hauptmenü
+CommonUI.Features.Label.Inbox,Posteingang
 CommonUI.Features.Label.Inventory,Inventar
 CommonUI.Features.Label.InviteConnections,Connections einladen
 CommonUI.Features.Label.Learn,Lernen
@@ -2087,6 +2088,7 @@ Feature.AvatarWorkshop.Message.LoadMoreItemsError,Es konnten keine weiteren Arti
 Feature.AvatarWorkshop.Message.NoItemsOwned,Du besitzt hier noch keine Artikel.
 Feature.AvatarWorkshop.Message.PinAvatarError,Ein unbekannter Fehler ist aufgetreten. Der Avatar wurde nicht angeheftet.
 Feature.AvatarWorkshop.Message.UnpinAvatarError,Ein unbekannter Fehler ist aufgetreten. Der Avatar wurde nicht losgelöst.
+Feature.AvatarWorkshop.Message.UsesPresetAvatars,Dieses Spiel verwendet voreingestellte Avatare
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,"Öffne deinen externen Browser und mach ein schnelles Selfie, um zu bestätigen, dass du ein Mensch bist."
@@ -2598,6 +2600,7 @@ Feature.Build.Message.FailedWithTitle,Fehlgeschlagen: {TITLE}
 Feature.Build.Message.FilePickerGenericError,Etwas ist schiefgelaufen. Versuche es erneut.
 Feature.Build.Message.FileTypesNotSupported,Einige Dateien können nicht hinzugefügt werden. Versuche es mit einem anderen Dateityp.
 Feature.Build.Message.FilesExceedSizeLimit,Eine oder mehrere Dateien überschreiten das Limit von {size}.
+Feature.Build.Message.FilesTrunatedSingular,Wir haben 1 Datei hinzugefügt. Füge die restlichen Dateien in deiner nächsten Nachricht hinzu.
 Feature.Build.Message.FilesTruncated,Wir haben {count} Dateien hinzugefügt. Füge die restlichen in deiner nächsten Nachricht hinzu.
 Feature.Build.Message.FinishedTitle,{TITLE} abgeschlossen
 Feature.Build.Message.FriendsLoadFailed,Freunde konnten nicht geladen werden. Bitte versuche es erneut.
@@ -2610,6 +2613,7 @@ Feature.Build.Message.ImageModRejected,Einige Bilder verstoßen gegen unsere Reg
 Feature.Build.Message.ImageUploadFailed,Deine Bilder konnten nicht hochgeladen werden. Bitte versuche es erneut.
 Feature.Build.Message.ImageUploadFailedClickRetry,"Einige Bilder konnten nicht hochgeladen werden. Klicke, um es erneut zu versuchen."
 Feature.Build.Message.ImageUploadFailedTapRetry,"Einige Bilder konnten nicht hochgeladen werden. Tippe, um es erneut zu versuchen."
+Feature.Build.Message.ImagesTrunatedSingular,Wir haben 1 Bild hinzugefügt. Füge die restlichen Bilder in deiner nächsten Nachricht hinzu.
 Feature.Build.Message.ImagesTruncated,Wir haben {count} Bilder hinzugefügt. Füge die restlichen in deiner nächsten Nachricht hinzu.
 Feature.Build.Message.InvalidMessage,Bei deiner Nachricht ist etwas schiefgelaufen. Bearbeite sie und versuche es erneut.
 Feature.Build.Message.InvitesLoadFailed,Einladungen konnten nicht geladen werden
@@ -3921,7 +3925,6 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,Du kannst 1 Stunde
 Feature.InExperienceIntervention.Description.CannotSend1Min,Du kannst 1 Minute lang keine Nachrichten im Textchat senden.
 Feature.InExperienceIntervention.Description.CannotSendDays,Du kannst {number} Tage lang keine Nachrichten im Textchat senden.
 Feature.InExperienceIntervention.Description.CannotSendHours,Du kannst {number} Stunden lang keine Nachrichten im Textchat senden.
-Feature.InExperienceIntervention.Description.CantUsePartyChat,"Du kannst im Moment keine Nachrichten senden. Wenn du erneut gegen die Regeln verstößt, verlierst du möglicherweise den Zugriff auf dein Konto."
 Feature.InExperienceIntervention.Description.ChatDisabled,"Aufgrund wiederholter Verstöße gegen die Community-Regeln von Roblox haben wir deine Möglichkeit, Nachrichten im Chat zu senden, vorübergehend deaktiviert."
 Feature.InExperienceIntervention.Description.ChatIncludes,Dein Textchat beinhaltet:
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,"Deine {number}-tägige Chat-Sperre ist beendet. Wenn du erneut gegen die Regeln verstößt, kannst du gesperrt werden."
@@ -3936,7 +3939,6 @@ Feature.InExperienceIntervention.Description.KeepWordsKindCommunitySafe,Drücke 
 Feature.InExperienceIntervention.Description.LoseAccess,"Wenn dies erneut geschieht, verlierst du möglicherweise den Zugriff auf dein Konto."
 Feature.InExperienceIntervention.Description.MayLoseAccess,"Wenn du erneut gegen die Regeln verstößt, verlierst du möglicherweise den Zugriff auf dein Konto."
 Feature.InExperienceIntervention.Description.Mistake,Haben wir einen Fehler gemacht?
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,"Die Weitergabe personenbezogener Daten ist auf Roblox nicht gestattet. Deine Nutzung des Chats kann gesperrt werden, wenn du erneut gegen die Regeln verstößt."
 Feature.InExperienceIntervention.Description.StartNewGameToTurnOnVoiceChat,"Starte ein neues Spiel, um den Sprachchat zu aktivieren."
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,"Deine Nutzung des Textchats kann gesperrt werden, wenn du erneut gegen die Regeln verstößt."
 Feature.InExperienceIntervention.Heading.CannotChat,Du kannst {number} Minuten lang keine Chats senden
@@ -3949,8 +3951,6 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,Du kannst den Ch
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,Chat für {number} Stunden gesperrt
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,Chat für {number} Minuten gesperrt
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,Chat für {number} Tage gesperrt
-Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,Teile keine persönlichen Informationen mit anderen
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,Chat für {remainingTime} gesperrt
 Feature.InExperienceIntervention.Heading.TakeALook,Wir sehen uns das genauer an
 Feature.InExperienceIntervention.Heading.TextChatSuspension,Textchat-Sperrung
 Feature.InExperienceIntervention.Heading.VoiceTypingMayBeTurnedOff,"Die Spracheingabe kann deaktiviert werden, wenn du gegen die Regeln verstößt"
@@ -4040,6 +4040,7 @@ Feature.Moments.Action.KeepEditing,Weiter bearbeiten
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,
 Feature.Moments.Action.Minimize,Minimieren
+Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,
 Feature.Moments.Action.Post,
@@ -4216,8 +4217,11 @@ Feature.Moments.Label.VoiceTimeoutBody,Zeitüberschreitung bei der Erstellung de
 Feature.Moments.Label.VoiceTooManyNumbersError,Das Skript enthält zu viele Ziffern
 Feature.Moments.Label.WriteComment,Verfasse einen Kommentar
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,Nah
 Feature.Moments.Reframe.Distance.Far,Fern
+Feature.Moments.Reframe.Editor.DiscardBody,Deine Kameraeinstellungen gehen dabei verloren.
+Feature.Moments.Reframe.Editor.DiscardTitle,Neuausrichtung beenden?
 Feature.Moments.Reframe.Editor.Reset,
 Feature.Moments.Reframe.Editor.ReverseDirection,Richtung umkehren
 Feature.Moments.Reframe.Editor.Section.Adjust,Kameraeinstellungen
@@ -4362,11 +4366,13 @@ Feature.PlayerSearchResults.Label.YouAreFriends,Ihr seid befreundet
 Feature.PrivateServers.Action.CreatePrivateServer,Privaten Server erstellen
 Feature.PrivateServers.Action.FreeWithBlackbird,Mit Plus-Abo gratis
 Feature.PrivateServers.Action.Generate,Generieren
+Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} steht noch nicht auf der Mitgliederliste deines Servers, sodass die Person nicht beitreten kann. Wenn du die Person hinzufügst, kann sie jederzeit beitreten, bis du sie entfernst."
 Feature.PrivateServers.Description.AnyFriendCanJoin,Alle Freunde können jederzeit ohne Einladung mitmachen. Dies funktioniert genauso wie die Option “Freunde erlaubt” in deinen Servereinstellungen.
 Feature.PrivateServers.Description.FriendsAllowed,Jede Person auf deiner Freundschaftsliste kann ohne Einladung mitmachen
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Käufe von privaten Servern werden in Studio nicht unterstützt.
 Feature.PrivateServers.Description.VipServersNotSupported,Dieses Spiel unterstützt keine privaten Server.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Privaten Server konfigurieren
+Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,Möchtest du {player} zu deinem privaten Server hinzufügen?
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,Alle mit diesem Link können mitmachen
 Feature.PrivateServers.Label.FriendsAllowed,Freunde erlaubt
 Feature.PrivateServers.Label.InThisServer,Auf diesem Server
@@ -5227,7 +5233,9 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,"Du hast noch 1 kostenlose Übertragung. Um Robux senden zu können, ist eine Altersprüfung oder die Zustimmung der Eltern erforderlich. Sobald du Robux gesendet hast, kannst du den Vorgang nicht mehr abbrechen."
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,"Um Robux senden zu können, ist eine Altersprüfung oder die Zustimmung der Eltern erforderlich. Sobald du Robux gesendet hast, kannst du den Vorgang nicht mehr abbrechen."
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,"Du hast noch {numFreeTransfersRemaining} kostenlose Übertragungen. Um Robux senden zu können, ist eine Altersprüfung oder die Zustimmung der Eltern erforderlich. Sobald du Robux gesendet hast, kannst du den Vorgang nicht mehr abbrechen."
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,@{username} kann derzeit keine Robux empfangen.
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,Du hast noch {numFreeTransfersRemaining} kostenlose Übertragungen. Robux werden sofort und ohne Gebühren gesendet.
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,Du hast noch 1 kostenlose Übertragung. Robux werden sofort und ohne Gebühren gesendet.

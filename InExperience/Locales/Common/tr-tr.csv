@@ -574,6 +574,7 @@ CommonUI.Features.Label.GiftCards,Hediye Kartları Satın Al
 CommonUI.Features.Label.Groups,Topluluklar
 CommonUI.Features.Label.HelpAndSafety,Yardım ve Güvenlik
 CommonUI.Features.Label.Home,Ana Sayfa
+CommonUI.Features.Label.Inbox,Gelen Kutusu
 CommonUI.Features.Label.Inventory,Envanter
 CommonUI.Features.Label.InviteConnections,Bağlantı Davet Et
 CommonUI.Features.Label.Learn,Öğren
@@ -2117,6 +2118,7 @@ Feature.AvatarWorkshop.Message.LoadMoreItemsError,Daha fazla öğe yüklenemedi.
 Feature.AvatarWorkshop.Message.NoItemsOwned,Burada henüz hiçbir öğen yok.
 Feature.AvatarWorkshop.Message.PinAvatarError,Bilinmeyen bir hata oluştu. Avatar sabitlenmedi.
 Feature.AvatarWorkshop.Message.UnpinAvatarError,Bilinmeyen bir hata oluştu. Avatarın sabitlenmesi kaldırılmadı.
+Feature.AvatarWorkshop.Message.UsesPresetAvatars,Bu oyun ön ayarlı avatarları kullanır
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,İnsan olduğunu onaylamak için haricî tarayıcını aç ve hızlı bir selfie çek.
@@ -2628,6 +2630,7 @@ Feature.Build.Message.FailedWithTitle,
 Feature.Build.Message.FilePickerGenericError,Bir şeyler ters gitti. Tekrar dene.
 Feature.Build.Message.FileTypesNotSupported,Bazı dosyalar eklenemiyor. Farklı bir dosya türü dene.
 Feature.Build.Message.FilesExceedSizeLimit,Bir veya daha fazla dosya {size} sınırını aşıyor.
+Feature.Build.Message.FilesTrunatedSingular,1 dosya ekledik. Geri kalanını bir sonraki mesajında ekle.
 Feature.Build.Message.FilesTruncated,{count} dosya ekledik. Geri kalanını bir sonraki mesajında ekle.
 Feature.Build.Message.FinishedTitle,{TITLE} tamamlandı
 Feature.Build.Message.FriendsLoadFailed,Arkadaşlar yüklenemedi. Tekrar dene.
@@ -2640,6 +2643,7 @@ Feature.Build.Message.ImageModRejected,Bazı görseller kurallarımıza aykırı
 Feature.Build.Message.ImageUploadFailed,Görsellerin yüklenemedi. Tekrar dene.
 Feature.Build.Message.ImageUploadFailedClickRetry,Bazı görseller yüklenemedi. Tekrar denemek için tıkla.
 Feature.Build.Message.ImageUploadFailedTapRetry,Bazı görseller yüklenemedi. Tekrar denemek için dokun.
+Feature.Build.Message.ImagesTrunatedSingular,1 görsel ekledik. Geri kalanını bir sonraki mesajında ekle.
 Feature.Build.Message.ImagesTruncated,{count} görsel ekledik. Geri kalanını bir sonraki mesajında ekle.
 Feature.Build.Message.InvalidMessage,Mesajınla ilgili bir şeyler yanlış gitti. Düzenle ve tekrar dene.
 Feature.Build.Message.InvitesLoadFailed,Davetler yüklenemedi
@@ -3949,7 +3953,6 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,1 saat boyunca yaz�
 Feature.InExperienceIntervention.Description.CannotSend1Min,1 dakikalığına metin sohbeti mesajı gönderemezsin.
 Feature.InExperienceIntervention.Description.CannotSendDays,{number} gün boyunca yazılı sohbet mesajı gönderemezsin.
 Feature.InExperienceIntervention.Description.CannotSendHours,{number} saat boyunca yazılı sohbet mesajı gönderemezsin.
-Feature.InExperienceIntervention.Description.CantUsePartyChat,Şu anda mesaj yollayamazsın. Kuralları tekrar çiğnemen hâlinde hesabına erişimi kaybedebilirsin.
 Feature.InExperienceIntervention.Description.ChatDisabled,Roblox Topluluk Standartlarının tekrarlanan ihlali nedeniyle sohbete mesaj gönderebilme özelliğini geçici olarak devre dışı bıraktık.
 Feature.InExperienceIntervention.Description.ChatIncludes,Sohbet mesajın şunları içeriyor:
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,{number} günlük sohbetin askıya alınma süresi sona erdi. Kuralları tekrar çiğnemen hâlinde engellenebilirsin.
@@ -3964,7 +3967,6 @@ Feature.InExperienceIntervention.Description.KeepWordsKindCommunitySafe,Nazik ke
 Feature.InExperienceIntervention.Description.LoseAccess,Bu durumun tekrarlanması hâlinde hesabına erişimi kaybedebilirsin.
 Feature.InExperienceIntervention.Description.MayLoseAccess,Kuralları tekrar çiğnemen hâlinde hesabına erişimi kaybedebilirsin.
 Feature.InExperienceIntervention.Description.Mistake,Bir hata mı yaptık?
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,Roblox'ta kişisel bilgilerin paylaşılmasına izin verilmez. Kuralları tekrar çiğnersen sohbeti kullanma erişimin askıya alınabilir.
 Feature.InExperienceIntervention.Description.StartNewGameToTurnOnVoiceChat,Sesli sohbeti açmak için yeni bir oyun başlat.
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,Kuralları tekrar çiğnersen metin sohbeti kullanma erişimin askıya alınabilir.
 Feature.InExperienceIntervention.Heading.CannotChat,{number} dakikalığına sohbete mesaj gönderemezsin
@@ -3977,8 +3979,6 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,Sohbeti tekrar k
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,Sohbet {number} saat süreyle askıya alındı
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,Sohbet {number} dakikalığına askıya alındı
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,Sohbet {number} gün süreyle askıya alındı
-Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,Kişisel bilgiler paylaşma
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,Sohbetin {remainingTime} süreliğine askıya alındı
 Feature.InExperienceIntervention.Heading.TakeALook,Sohbeti inceleyeceğiz
 Feature.InExperienceIntervention.Heading.TextChatSuspension,Metin sohbeti uzaklaştırması
 Feature.InExperienceIntervention.Heading.VoiceTypingMayBeTurnedOff,Kuralları çiğnersen sesli yazma kapatılabilir
@@ -4068,6 +4068,7 @@ Feature.Moments.Action.KeepEditing,Düzenlemeye devam et
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,Daha fazla yükle
 Feature.Moments.Action.Minimize,Küçült
+Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,
 Feature.Moments.Action.Post,
@@ -4244,8 +4245,11 @@ Feature.Moments.Label.VoiceTimeoutBody,Seslendirme oluşturma işlemi zaman aş�
 Feature.Moments.Label.VoiceTooManyNumbersError,Komut dosyası çok fazla sayıda rakam içeriyor
 Feature.Moments.Label.WriteComment,Yorum yaz
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Badge.Label,3 boyutlu
 Feature.Moments.Reframe.Distance.Close,
 Feature.Moments.Reframe.Distance.Far,Uzak
+Feature.Moments.Reframe.Editor.DiscardBody,Kamerada yaptığın değişiklikler kaybolacak.
+Feature.Moments.Reframe.Editor.DiscardTitle,Yeniden çerçevelemeden ayrılmak mı istiyorsun?
 Feature.Moments.Reframe.Editor.Reset,
 Feature.Moments.Reframe.Editor.ReverseDirection,Yönü tersine çevir
 Feature.Moments.Reframe.Editor.Section.Adjust,Kamera ayarlaması
@@ -4390,11 +4394,13 @@ Feature.PlayerSearchResults.Label.YouAreFriends,Arkadaşsınız
 Feature.PrivateServers.Action.CreatePrivateServer,Özel Sunucu Oluştur
 Feature.PrivateServers.Action.FreeWithBlackbird,Plus ile ücretsiz
 Feature.PrivateServers.Action.Generate,
+Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} henüz sunucunun üye listesinde değil, bu nedenle sana katılamaz. Ama onu eklersen sen kaldırana kadar istediği zaman katılabilir."
 Feature.PrivateServers.Description.AnyFriendCanJoin,"Arkadaşların davet edilmeden de istedikleri zaman katılabilir. Bunun işleyişi, sunucu ayarlarındaki ""İzin verilen arkadaşlar"" ile aynıdır."
 Feature.PrivateServers.Description.FriendsAllowed,Arkadaş listendeki herkes davet edilmeden katılabilir
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Özel sunucu satın alma işlemleri Studio'da desteklenmiyor.
 Feature.PrivateServers.Description.VipServersNotSupported,"Bu oyun, özel sunucuları desteklemiyor."
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Özel Sunucuyu Yapılandır
+Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,{player} özel sunucuna eklensin mi?
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,Bu bağlantıya sahip olan herkes katılabilir
 Feature.PrivateServers.Label.FriendsAllowed,İzin verilen arkadaşlar
 Feature.PrivateServers.Label.InThisServer,Bu sunucuda
@@ -5258,7 +5264,9 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,1 ücretsiz transfer hakkın kaldı. Robux göndermek için yaş kontrolünden geçmen veya ebeveyninden izin alman gerekiyor. Gönderdikten sonra işlemi iptal edemezsin.
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,Robux göndermek için yaş kontrolünden geçmen veya ebeveyninden izin alman gerekiyor. Gönderdikten sonra işlemi iptal edemezsin.
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,{numFreeTransfersRemaining} ücretsiz transfer hakkın kaldı. Robux göndermek için yaş kontrolünden geçmen veya ebeveyninden izin alman gerekiyor. Gönderdikten sonra işlemi iptal edemezsin.
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,@{username} şu anda Robux alamıyor.
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,{numFreeTransfersRemaining} ücretsiz transfer hakkın kaldı. Robux ücretsiz olarak anında gönderilir.
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,1 ücretsiz transferin kaldı. Robux ücretsiz olarak anında gönderilir.

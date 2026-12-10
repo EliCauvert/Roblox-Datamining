@@ -5,6 +5,8 @@ local FoundationModule = require(Parent.Foundation)
 local SignalsReactModule = require(Parent.SignalsReact)
 local _ = require(Parent.DataHydration.AvatarInventory)
 local AvatarAssetTypeMappingsModule = require(AvatarWorkshop.Constants.AvatarAssetTypeMappings)
+local AvatarCompatibilityStateModule = require(AvatarWorkshop.Enums.AvatarCompatibilityState)
+local UseAvatarCompatibilityModule = require(AvatarWorkshop.Hooks.useAvatarCompatibility)
 local InventoryPagesDataModule = require(AvatarWorkshop.Constants.InventoryPagesData)
 local _ = require(AvatarWorkshop.Stores.AvatarStateTypes)
 local GetAvatarStateStoreModule = require(AvatarWorkshop.Stores.Getters.getAvatarStateStore)
@@ -24,6 +26,7 @@ local GetPreviewAnimationRequestModule = require(AvatarWorkshop.Utils.getPreview
 local GetOutfitAvatarStateModule = require(AvatarWorkshop.Utils.getOutfitAvatarState)
 local IsWearingOutfitModule = require(AvatarWorkshop.Utils.isWearingOutfit)
 local PinEquippedItemsModule = require(AvatarWorkshop.Utils.pinEquippedItems)
+local FFlagAvatarWorkshopCompatibilityWarningsModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopCompatibilityWarnings)
 local InventoryGridConstantsModule = require(script.Parent.InventoryGridConstants)
 local _ = require(script.Parent.InventoryGridTypes)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
@@ -49,7 +52,7 @@ local function getPinnedAssets(p1, AssetTypes)
 end
 
 return function(p2)
-	-- upvalues: UseTokensFunction (copy), GetInventoryPageStoreModule (copy), UseSignalStateFunction (copy), GetUiStateStoreModule (copy), GetAvatarStateStoreModule (copy), UseStartSaveAvatarFlowModule (copy), InventoryPagesDataModule (copy), ScreensModule (copy), ReactModule (copy), getPinnedAssets (copy), FFlagAvatarWorkshopPreviewAnimationsModule (copy), GetPreviewAnimationRequestModule (copy), FFlagAXAvatarWorkshopPinningModule (copy), UsePinnedOutfitIdModule (copy), GetUniverseIdModule (copy), PinEquippedItemsModule (copy), InventoryGridConstantsModule (copy), doNothing (copy), GetOutfitKindModule (copy), IsWearingOutfitModule (copy), GetOutfitAvatarStateModule (copy), FFlagAXAvatarWorkshopOutfitBackgroundsModule (copy), AvatarBackgroundModule (copy), AssetTypeFromId (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy)
+	-- upvalues: UseTokensFunction (copy), GetInventoryPageStoreModule (copy), UseSignalStateFunction (copy), GetUiStateStoreModule (copy), GetAvatarStateStoreModule (copy), FFlagAvatarWorkshopCompatibilityWarningsModule (copy), UseAvatarCompatibilityModule (copy), UseStartSaveAvatarFlowModule (copy), InventoryPagesDataModule (copy), ScreensModule (copy), ReactModule (copy), getPinnedAssets (copy), FFlagAvatarWorkshopPreviewAnimationsModule (copy), GetPreviewAnimationRequestModule (copy), FFlagAXAvatarWorkshopPinningModule (copy), UsePinnedOutfitIdModule (copy), GetUniverseIdModule (copy), PinEquippedItemsModule (copy), InventoryGridConstantsModule (copy), doNothing (copy), GetOutfitKindModule (copy), IsWearingOutfitModule (copy), GetOutfitAvatarStateModule (copy), FFlagAXAvatarWorkshopOutfitBackgroundsModule (copy), AvatarBackgroundModule (copy), AssetTypeFromId (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), AvatarCompatibilityStateModule (copy)
 	local PageData = p2.pageData
 	local GetAssetCardStateFunction = p2.getAssetCardState
 	local AssetTypes = PageData.assetTypes
@@ -67,6 +70,7 @@ return function(p2)
 	local UseSignalStateResult8 = UseSignalStateFunction(UseSignalStateResult.getLastMeasuredGridWidth)
 	local UseSignalStateResult9 = UseSignalStateFunction(UseSignalStateResult1.getEquippedAssetIds)
 	local UseSignalStateResult10 = UseSignalStateFunction(UseSignalStateResult1.getAvatarState)
+	local UseAvatarCompatibilityModuleResult = if FFlagAvatarWorkshopCompatibilityWarningsModule then UseAvatarCompatibilityModule() else nil
 	local FetchNextPageFunction = InventoryPageStoreModule.fetchNextPage
 	local UseStartSaveAvatarFlowModuleResult = UseStartSaveAvatarFlowModule()
 	local IsPageDataMatch = PageData == InventoryPagesDataModule[ScreensModule.Inventory.Avatars]
@@ -139,7 +143,7 @@ return function(p2)
 		IsPageDataMatch
 	}) else UseMemoResult
 	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: UseMemoResult1 (ref), IsPageDataMatch (copy), InventoryGridConstantsModule (upval), UseStartSaveAvatarFlowModuleResult (copy), InventoryPageStoreModule (copy), doNothing (upval), GetOutfitKindModule (upval), UseSignalStateResult10 (copy), IsWearingOutfitModule (upval), GetOutfitAvatarStateModule (upval), UseSignalStateResult1 (copy), FFlagAXAvatarWorkshopOutfitBackgroundsModule (upval), AvatarBackgroundModule (upval), AssetTypeFromId (upval), UseStateResult (copy), GetAssetCardStateFunction (copy), UseSignalStateResult9 (copy), AssetTypes (copy), Callback (ref), GetRbxThumbFunction (upval), ThumbnailType (upval), ThumbnailSize (upval), IsShowTitles (copy), FFlagAXAvatarWorkshopPinningModule (upval), UsePinnedOutfitIdModuleResult (copy)
+		-- upvalues: UseMemoResult1 (ref), IsPageDataMatch (copy), InventoryGridConstantsModule (upval), UseStartSaveAvatarFlowModuleResult (copy), InventoryPageStoreModule (copy), doNothing (upval), FFlagAvatarWorkshopCompatibilityWarningsModule (upval), GetOutfitKindModule (upval), UseSignalStateResult10 (copy), IsWearingOutfitModule (upval), GetOutfitAvatarStateModule (upval), UseAvatarCompatibilityModuleResult (copy), UseSignalStateResult1 (copy), FFlagAXAvatarWorkshopOutfitBackgroundsModule (upval), AvatarBackgroundModule (upval), AssetTypeFromId (upval), UseStateResult (copy), GetAssetCardStateFunction (copy), UseSignalStateResult9 (copy), AssetTypes (copy), Callback (ref), GetRbxThumbFunction (upval), ThumbnailType (upval), ThumbnailSize (upval), IsShowTitles (copy), FFlagAXAvatarWorkshopPinningModule (upval), UsePinnedOutfitIdModuleResult (copy)
 		local Buffer = table.create(#UseMemoResult1 + (if IsPageDataMatch then 1 else 0))
 		
 		if IsPageDataMatch then
@@ -158,6 +162,7 @@ return function(p2)
 			local Item = InventoryPageStoreModule.getItem(value)
 			local IsSelected = false
 			local OnActivatedFunction: () -> () = doNothing
+			local IsAvatarAffected = not FFlagAvatarWorkshopCompatibilityWarningsModule and nil
 			local AvatarBackgroundImageUrl = nil
 			
 			if value.itemType == "Outfit" then
@@ -167,6 +172,9 @@ return function(p2)
 					local OutfitKindModule = GetOutfitKindModule(Item.itemCategory.itemSubType, OutfitDetail)
 					IsSelected = UseSignalStateResult10 ~= nil and IsWearingOutfitModule(GetOutfitAvatarStateModule(ItemId, OutfitDetail), OutfitKindModule, UseSignalStateResult10)
 					
+					if FFlagAvatarWorkshopCompatibilityWarningsModule then
+						IsAvatarAffected = UseAvatarCompatibilityModuleResult ~= nil and (UseAvatarCompatibilityModuleResult.isAvatarAffected ~= nil and (OutfitKindModule == "EditableAvatar" and UseAvatarCompatibilityModuleResult.isAvatarAffected(GetOutfitAvatarStateModule(ItemId, OutfitDetail))))
+					end
 					OnActivatedFunction = function()
 						-- upvalues: UseSignalStateResult1 (upval), OutfitDetail (copy), OutfitKindModule (copy)
 						UseSignalStateResult1.toggleOutfit(OutfitDetail, OutfitKindModule)
@@ -213,6 +221,7 @@ return function(p2)
 				backgroundImage = AvatarBackgroundImageUrl,
 				title = if IsShowTitles and Item then Item.itemName else nil,
 				isSelected = IsSelected,
+				showCompatibilityFlag = IsAvatarAffected,
 				isPinned = if FFlagAXAvatarWorkshopPinningModule then value.itemType == "Outfit" and UsePinnedOutfitIdModuleResult == ItemId else nil,
 				onActivated = OnActivatedFunction
 			})
@@ -223,26 +232,28 @@ return function(p2)
 		UseSignalStateResult1, UseSignalStateResult9, UseSignalStateResult10,
 		IsPageDataMatch, UseStartSaveAvatarFlowModuleResult, IsShowTitles, AssetTypes,
 		GetAssetCardStateFunction, Callback,
-		if FFlagAXAvatarWorkshopPinningModule then UsePinnedOutfitIdModuleResult else nil
+		if FFlagAXAvatarWorkshopPinningModule then UsePinnedOutfitIdModuleResult else nil,
+		if FFlagAvatarWorkshopCompatibilityWarningsModule then UseAvatarCompatibilityModuleResult else nil
 	})
-	local V52 = v1 or IsPageDataMatch and UseSignalStateResult5
+	local V56 = v1 or IsPageDataMatch and UseSignalStateResult5
 	
 	return {
 		fallbackNumColumns = 5,
 		minColumns = 3,
 		items = UseMemoResult2,
 		tileShape = PageData.tileShape or "Square",
-		isLoadingInitialPage = if UseSignalStateResult3 then not V52 else IsPageDataMatch and (not UseSignalStateResult4 and (not UseSignalStateResult6 and not V52)),
-		isLoadingNextPage = UseSignalStateResult3 and V52,
+		isLoadingInitialPage = if UseSignalStateResult3 then not V56 else IsPageDataMatch and (not UseSignalStateResult4 and (not UseSignalStateResult6 and not V56)),
+		isLoadingNextPage = UseSignalStateResult3 and V56,
 		isEmpty = UseSignalStateResult4 and (UseSignalStateResult7 and (not UseSignalStateResult3 and (not UseSignalStateResult6 and not (#UseMemoResult2 > 0)))),
-		hasFetchError = UseSignalStateResult6 and not V52,
-		hasNextPageError = UseSignalStateResult6 and V52,
+		hasFetchError = UseSignalStateResult6 and not V56,
+		hasNextPageError = UseSignalStateResult6 and V56,
 		minItemWidth = UseTokensResult.Size.Size_2000,
 		lastMeasuredGridWidth = UseSignalStateResult8,
 		onGridWidthChanged = UseSignalStateResult.setLastMeasuredGridWidth,
 		rowGap = UseTokensResult.Gap.Medium,
 		columnGap = UseTokensResult.Gap.Medium,
 		contentPaddingY = UseTokensResult.Padding.Large,
+		showPresetBanner = if FFlagAvatarWorkshopCompatibilityWarningsModule then IsPageDataMatch and (UseAvatarCompatibilityModuleResult ~= nil and UseAvatarCompatibilityModuleResult.state == AvatarCompatibilityStateModule.PresetAvatars) else nil,
 		onEndReached = if UseSignalStateResult6 then nil else FetchNextPageFunction,
 		onRetry = FetchNextPageFunction
 	}

@@ -14,6 +14,7 @@ local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCur
 local PresenceHelpersModule = require(UserSearch.Utils.PresenceHelpers)
 local FocusNavigationEventNameEnum = require(Parent.FocusNavigationUtils).FocusNavigationEventNameEnum
 local FFlagUserSearchAddFocusActionsSupport = require(Parent.SharedFlags).FFlagUserSearchAddFocusActionsSupport
+local FFlagSocialPlayIarcRatingLogo = require(Parent.SharedFlags).FFlagSocialPlayIarcRatingLogo
 local FFlagUserSearchJoinPassStorePresenceModule = require(UserSearch.Flags.FFlagUserSearchJoinPassStorePresence)
 local UseIsUserBlockedModule = require(script.Parent.useIsUserBlocked)
 local FriendsStoreChallengeNetworkModule = require(UserSearch.Networking.friendsStoreChallengeNetwork)
@@ -21,7 +22,7 @@ local GetResult = require(Parent.DataHydration).Friends.FriendsStore.get()
 local Enums = require(Parent.DataHydration).Friends.Enums
 
 return function(p1, Callback)
-	-- upvalues: UseDispatchFunction (copy), UseRelationshipSelectorModule (copy), UseStyleFunction (copy), UseIsUserBlockedModule (copy), UseJoinUserInExperienceFunction (copy), Contexts (copy), FFlagUserSearchJoinPassStorePresenceModule (copy), Images (copy), PresenceHelpersModule (copy), FFlagUserSearchAddFocusActionsSupport (copy), FocusNavigationEventNameEnum (copy), GetResult (copy), SetCurrentToastMessageFunction (copy), EventNamesModule (copy), DashModule (copy), Enums (copy), FriendsStoreChallengeNetworkModule (copy)
+	-- upvalues: UseDispatchFunction (copy), UseRelationshipSelectorModule (copy), UseStyleFunction (copy), UseIsUserBlockedModule (copy), UseJoinUserInExperienceFunction (copy), Contexts (copy), FFlagUserSearchJoinPassStorePresenceModule (copy), Images (copy), PresenceHelpersModule (copy), FFlagSocialPlayIarcRatingLogo (copy), FFlagUserSearchAddFocusActionsSupport (copy), FocusNavigationEventNameEnum (copy), GetResult (copy), SetCurrentToastMessageFunction (copy), EventNamesModule (copy), DashModule (copy), Enums (copy), FriendsStoreChallengeNetworkModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseRelationshipSelectorModuleResult = UseRelationshipSelectorModule(p1.userId)
 	local UseStyleResult = UseStyleFunction()
@@ -38,10 +39,16 @@ return function(p1, Callback)
 		{
 			isSecondary = false,
 			icon = IconsCommonPlay,
-			isDisabled = UseJoinUserInExperienceResult.isLoading,
+			isDisabled = (not FFlagSocialPlayIarcRatingLogo or not p1.onPlayActivated) and UseJoinUserInExperienceResult.isLoading,
 			onActivated = function()
-				-- upvalues: UseJoinUserInExperienceResult (copy)
-				UseJoinUserInExperienceResult.joinExperience()
+				-- upvalues: FFlagSocialPlayIarcRatingLogo (upval), p1 (copy), UseJoinUserInExperienceResult (copy)
+				if FFlagSocialPlayIarcRatingLogo and p1.onPlayActivated then
+					p1.onPlayActivated()
+					
+					return
+				else
+					UseJoinUserInExperienceResult.joinExperience()
+				end
 			end,
 			imageColor = UseStyleResult.Theme.ContextualPrimaryContent.Color,
 			backgroundColor = UseStyleResult.Theme.OnlineStatus.Color,

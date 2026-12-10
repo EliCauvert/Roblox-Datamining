@@ -15,6 +15,7 @@ local LinkingProtocol = require(Parent.LinkingProtocol).LinkingProtocol
 local PostDismissInterventionModule = require(InterventionShared.Http.PostDismissIntervention)
 local ResponsiveModule = require(Parent.Responsive)
 local NotificationModalsManagerModule = require(Parent.NotificationModalsManager)
+local _ = require(InterventionShared.Utils.Types)
 local UrlBuilder = require(Parent.UrlBuilder).UrlBuilder
 local FocusNavigableSurfaceIdentifierEnum = require(Parent.FocusNavigationUtils).FocusNavigableSurfaceIdentifierEnum
 local FoundationModule = require(Parent.Foundation)
@@ -40,6 +41,7 @@ local UseSinkCoreShortcutsModule = require(InterventionShared.Hooks.useSinkCoreS
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseWebViewModule = require(InterventionShared.Hooks.useWebView)
 local FFlagInterventionDialogBlockExperienceInputModule = require(InterventionShared.Flags.FFlagInterventionDialogBlockExperienceInput)
+local FFlagUFRSupportDisclaimerVariantModule = require(InterventionShared.Flags.FFlagUFRSupportDisclaimerVariant)
 local IconsActionsAccept = Images["icons/actions/accept"]
 
 local function _(p1)
@@ -47,7 +49,7 @@ local function _(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), UseRefFunction (copy), UseInterventionPlacementModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), UrlBuilder (copy), UseWebViewModule (copy), LinkingProtocol (copy), UseInterventionFocusRootModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagInterventionDialogBlockExperienceInputModule (copy), UseSinkCoreShortcutsModule (copy), UseEffectFunction (copy), InterventionAnalyticsModule (copy), UseCallbackFunction (copy), PostDismissInterventionModule (copy), NotificationModalsManagerModule (copy), IconsActionsAccept (copy), VRService (copy), ReactModule (copy), Text (copy), View (copy), Divider (copy), EvidenceFieldModule (copy), Badge (copy), BadgeVariant (copy), IconName (copy), IconPosition (copy), IconVariant (copy), CryoModule (copy), Button (copy), ButtonVariant (copy), ButtonSize (copy), Dialog (copy), DialogSize (copy), InterventionDialogLoadingSkeletonModule (copy), InterventionDialogFooterModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseRefFunction (copy), UseInterventionPlacementModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), UrlBuilder (copy), UseWebViewModule (copy), LinkingProtocol (copy), UseInterventionFocusRootModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagInterventionDialogBlockExperienceInputModule (copy), UseSinkCoreShortcutsModule (copy), UseEffectFunction (copy), InterventionAnalyticsModule (copy), UseCallbackFunction (copy), PostDismissInterventionModule (copy), NotificationModalsManagerModule (copy), IconsActionsAccept (copy), VRService (copy), ReactModule (copy), Text (copy), View (copy), Divider (copy), EvidenceFieldModule (copy), Badge (copy), BadgeVariant (copy), IconName (copy), IconPosition (copy), IconVariant (copy), CryoModule (copy), Button (copy), ButtonVariant (copy), ButtonSize (copy), Dialog (copy), DialogSize (copy), InterventionDialogLoadingSkeletonModule (copy), InterventionDialogFooterModule (copy), FFlagUFRSupportDisclaimerVariantModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local InterventionId = p1.interventionId
 	local InterventionId1 = if InterventionId == "" then nil else InterventionId
@@ -351,6 +353,7 @@ return ReactModule.memo(function(p1)
 		DialogContent = ReactModule.createElement(Dialog.Content, if UseDetailedLayout then { LayoutOrder = 2 } else nil, if p1.isLoading then ReactModule.createElement(InterventionDialogLoadingSkeletonModule) else ReactModule.createElement(View, { tag = "size-full-0 auto-y col gap-medium" }, t)),
 		DialogFooter = not p1.isLoading and (UseDetailedLayout and ReactModule.createElement(InterventionDialogFooterModule, {
 			ctaText = UseLocalizationResult.OkText,
+			disclaimerVariant = if FFlagUFRSupportDisclaimerVariantModule then p1.disclaimerVariant else nil,
 			dsaMessage = p1.dsaMessage,
 			isAppealable = p1.isAppealable,
 			onAppealActivated = UseCallbackResult2,

@@ -28,13 +28,11 @@ local UseIsVoiceChatReportableFunction = require(script.Parent.useIsVoiceChatRep
 local _ = require(GenericAbuseReporting.BeduiV2.Utils.appendReportAnythingTags)
 local FFlagAbuseReportInExpShowConfigLoadingSkeletonModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportInExpShowConfigLoadingSkeleton)
 local FFlagInlineSurveyOnInExpReportModule = require(GenericAbuseReporting.Flags.FFlagInlineSurveyOnInExpReport)
-local FFlagAbuseReportInExpPlayerListV3 = require(Parent.SharedFlags).FFlagAbuseReportInExpPlayerListV3
 local FFlagAbuseReportSubmissionTargetV4 = require(Parent.SharedFlags).FFlagAbuseReportSubmissionTargetV4
-local FFlagAbuseReportVoiceMute = require(Parent.SharedFlags).FFlagAbuseReportVoiceMute
 local FFlagAbuseReportListTabsV6Module = require(GenericAbuseReporting.Flags.FFlagAbuseReportListTabsV6)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), UseIsVoiceChatReportableFunction (copy), GetIsInExpSceneSelectionAvailableModule (copy), FFlagAbuseReportListTabsV6Module (copy), UseDynamicInExpConfigFunction (copy), UseDeviceOrientationFunction (copy), GuiService (copy), FFlagAbuseReportInExpShowConfigLoadingSkeletonModule (copy), UseInExpConfigLoadingSkeletonFunction (copy), GetUsersModule (copy), FFlagAbuseReportInExpPlayerListV3 (copy), RecentlyLeftSignalsModule (copy), FFlagAbuseReportSubmissionTargetV4 (copy), UseInExpClientActionHandlersFunction (copy), UseInExpCustomSubmitFunction (copy), FFlagInlineSurveyOnInExpReportModule (copy), SendBoundaryErrorTelemetryModule (copy), DynamicReportV2InExpLoadingModule (copy), DynamicReportV2InExpErrorModule (copy), InlineSurveyModule (copy), InlineEventTypeModule (copy), InlineSurveyPresetModule (copy), AbuseReportErrorBoundaryModule (copy), AbuseReportContentInExpModule (copy), FFlagAbuseReportVoiceMute (copy)
+	-- upvalues: ReactModule (copy), UseIsVoiceChatReportableFunction (copy), GetIsInExpSceneSelectionAvailableModule (copy), FFlagAbuseReportListTabsV6Module (copy), UseDynamicInExpConfigFunction (copy), UseDeviceOrientationFunction (copy), GuiService (copy), FFlagAbuseReportInExpShowConfigLoadingSkeletonModule (copy), UseInExpConfigLoadingSkeletonFunction (copy), GetUsersModule (copy), RecentlyLeftSignalsModule (copy), FFlagAbuseReportSubmissionTargetV4 (copy), UseInExpClientActionHandlersFunction (copy), UseInExpCustomSubmitFunction (copy), FFlagInlineSurveyOnInExpReportModule (copy), SendBoundaryErrorTelemetryModule (copy), DynamicReportV2InExpLoadingModule (copy), DynamicReportV2InExpErrorModule (copy), InlineSurveyModule (copy), InlineEventTypeModule (copy), InlineSurveyPresetModule (copy), AbuseReportErrorBoundaryModule (copy), AbuseReportContentInExpModule (copy)
 	local PreselectedPlayer = p1.preselectedPlayer
 	local UseMemoResult = ReactModule.useMemo(function(): string
 		return (tostring(game.GameId))
@@ -97,13 +95,10 @@ return ReactModule.memo(function(p1)
 			UseRefResult.current = DateTime.now().UnixTimestampMillis
 		end
 	end, { p1.isReportTabVisible })
-	
-	if FFlagAbuseReportInExpPlayerListV3 then
-		ReactModule.useEffect(function()
-			-- upvalues: RecentlyLeftSignalsModule (upval)
-			RecentlyLeftSignalsModule.init()
-		end, {})
-	end
+	ReactModule.useEffect(function()
+		-- upvalues: RecentlyLeftSignalsModule (upval)
+		RecentlyLeftSignalsModule.init()
+	end, {})
 	local UseRefResult1 = if FFlagAbuseReportListTabsV6Module then ReactModule.useRef(false) else nil
 	local OpenInAppBugReport = if FFlagAbuseReportListTabsV6Module then p1.openInAppBugReport else nil
 	local UseMemoResult3 = if FFlagAbuseReportListTabsV6Module then ReactModule.useMemo(function()
@@ -198,7 +193,7 @@ return ReactModule.memo(function(p1)
 			preset = InlineSurveyPresetModule.ModalInviteToModalSurvey,
 			onClose = UseResult1
 		}) else nil
-		local Element1 = if p1.isReportTabVisible and Config and not HasError then ReactModule.createElement(AbuseReportErrorBoundaryModule, { onError = UseResult3 }, {
+		local Element1 = if p1.isReportTabVisible and (Config and not HasError) then ReactModule.createElement(AbuseReportErrorBoundaryModule, { onError = UseResult3 }, {
 			AbuseReportContentInExp = ReactModule.createElement(AbuseReportContentInExpModule, {
 				rawConfig = Config,
 				abuseVector = AbuseVector,
@@ -212,7 +207,7 @@ return ReactModule.memo(function(p1)
 				loaders = UseMemoResult2,
 				attemptTrigger = if PreselectedPlayer then "onOpen" else "onFirstAction",
 				inlineAlertController = UseMemoResult4,
-				voiceChatServiceManager = if FFlagAbuseReportInExpPlayerListV3 or FFlagAbuseReportVoiceMute then p1.voiceChatServiceManager else nil
+				voiceChatServiceManager = p1.voiceChatServiceManager
 			})
 		}) else nil
 		

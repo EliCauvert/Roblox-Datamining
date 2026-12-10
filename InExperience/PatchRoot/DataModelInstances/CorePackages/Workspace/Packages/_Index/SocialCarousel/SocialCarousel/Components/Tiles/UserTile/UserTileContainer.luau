@@ -52,7 +52,7 @@ local SocialCarouselVendorImagePath = game:DefineFastString("SocialCarouselVendo
 local FFlagEnableSplitPane = require(Parent.SharedFlags).FFlagEnableSplitPane
 local FFlagSocialCarouselEnableUserSeenEventsModule = require(SocialCarousel.Flags.FFlagSocialCarouselEnableUserSeenEvents)
 local FFlagSocialCarouselUseConsolePolicyForCta = require(Parent.SharedFlags).FFlagSocialCarouselUseConsolePolicyForCta
-local FFlagSocialPlayIarcRatingLogoDEV = require(Parent.SharedFlags).FFlagSocialPlayIarcRatingLogo_DEV
+local FFlagSocialPlayIarcRatingLogo = require(Parent.SharedFlags).FFlagSocialPlayIarcRatingLogo
 local FFlagSocialCarouselShowPlusBadgeModule = require(SocialCarousel.Flags.FFlagSocialCarouselShowPlusBadge)
 local FFlagSocialCarouselInGamePlayIcon = require(Parent.SharedFlags).FFlagSocialCarouselInGamePlayIcon
 local DiscoveryAnalyticsModule = if FFlagSocialCarouselInGamePlayIcon then require(Parent.DiscoveryAnalytics) else nil
@@ -88,7 +88,7 @@ local _ = function(Tbl, p1, Presence)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), UseDispatchFunction (copy), UseNavigationFunction (copy), FFlagSocialPlayIarcRatingLogoDEV (copy), UseJoinCardSurfaceFunction (copy), JoinCardSurface (copy), FFlagMobileGameJoinCardGamepadSupport (copy), FFlagDesktopGameJoinCardGamepadSupport (copy), UseDeviceTypeFunction (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), FFlagSocialCarouselUseConsolePolicyForCta (copy), UseAppPolicyFunction (copy), RobloxAppEnumsModule (copy), FFlagConsoleOpenMobileGameJoinCard (copy), FFlagConsoleOpenGameJoinCard (copy), UseSocialCarouselContextModule (copy), UseSocialCarouselAnalyticsModule (copy), UseLocalizationFunction (copy), FFlagShowRequestsInCarouselForAllUsers (copy), FFlagCoplayHistoryGameJoinCard (copy), Tile (copy), UseGetPresenceByUserIdFunction (copy), DataStatus (copy), PresenceTypes (copy), SocialCommonModule (copy), UsePlayerNameWithPlatformFunction (copy), FFlagSocialCarouselUseProfileStore (copy), GetResult (copy), FFlagUserProfilePlatformProfile (copy), SignalsModule (copy), SignalsReactModule (copy), UserProfilesModule (copy), FFlagSocialCarouselShowPlusBadgeModule (copy), FFlagSocialCarouselBuildPresence (copy), UseBuildCardModule (copy), FFlagSocialCarouselInGameTitleMarquee (copy), FFlagEnableSplitPane (copy), AppPage (copy), Enums1 (copy), FFlagSocialCarouselInGamePlayIcon (copy), UseFriendCoplayHistoryModule (copy), UseJoinUserInExperienceFunction (copy), UseAgeCheckCompletionLoggerFunction (copy), TILECLICKTARGETS (copy), DiscoveryAnalyticsModule (copy), HttpService (copy), PlayerContextualMenuModule (copy), v55 (copy), Enums (copy), IXPService (copy), SocialViewFriendSortInGameFriendsLayer (copy), GameJoinCardTTI (copy), FFlagMobileGameJoinCardVideo (copy), FocusNavigationEventNameEnum (copy), ConstantsModule (copy), FFlagSocialCarouselEnableUserSeenEventsModule (copy), UseGameJoinCardNavigationFunction (copy), UserTileModule (copy), CryoModule (copy), FoundationModule (copy), SocialCarouselVendorImagePath (copy), View (copy), DesktopGameJoinCardContainer (copy), UserTileEventHandlers (copy)
+	-- upvalues: ReactModule (copy), UseDispatchFunction (copy), UseNavigationFunction (copy), FFlagSocialPlayIarcRatingLogo (copy), UseJoinCardSurfaceFunction (copy), JoinCardSurface (copy), FFlagMobileGameJoinCardGamepadSupport (copy), FFlagDesktopGameJoinCardGamepadSupport (copy), UseDeviceTypeFunction (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), FFlagSocialCarouselUseConsolePolicyForCta (copy), UseAppPolicyFunction (copy), RobloxAppEnumsModule (copy), FFlagConsoleOpenMobileGameJoinCard (copy), FFlagConsoleOpenGameJoinCard (copy), UseSocialCarouselContextModule (copy), UseSocialCarouselAnalyticsModule (copy), UseLocalizationFunction (copy), FFlagShowRequestsInCarouselForAllUsers (copy), FFlagCoplayHistoryGameJoinCard (copy), Tile (copy), UseGetPresenceByUserIdFunction (copy), DataStatus (copy), PresenceTypes (copy), SocialCommonModule (copy), UsePlayerNameWithPlatformFunction (copy), FFlagSocialCarouselUseProfileStore (copy), GetResult (copy), FFlagUserProfilePlatformProfile (copy), SignalsModule (copy), SignalsReactModule (copy), UserProfilesModule (copy), FFlagSocialCarouselShowPlusBadgeModule (copy), FFlagSocialCarouselBuildPresence (copy), UseBuildCardModule (copy), FFlagSocialCarouselInGameTitleMarquee (copy), FFlagEnableSplitPane (copy), AppPage (copy), Enums1 (copy), FFlagSocialCarouselInGamePlayIcon (copy), UseFriendCoplayHistoryModule (copy), UseJoinUserInExperienceFunction (copy), UseAgeCheckCompletionLoggerFunction (copy), TILECLICKTARGETS (copy), DiscoveryAnalyticsModule (copy), HttpService (copy), PlayerContextualMenuModule (copy), v55 (copy), Enums (copy), IXPService (copy), SocialViewFriendSortInGameFriendsLayer (copy), GameJoinCardTTI (copy), FFlagMobileGameJoinCardVideo (copy), FocusNavigationEventNameEnum (copy), ConstantsModule (copy), FFlagSocialCarouselEnableUserSeenEventsModule (copy), UseGameJoinCardNavigationFunction (copy), UserTileModule (copy), CryoModule (copy), FoundationModule (copy), SocialCarouselVendorImagePath (copy), View (copy), DesktopGameJoinCardContainer (copy), UserTileEventHandlers (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseNavigationResult = UseNavigationFunction()
@@ -99,7 +99,7 @@ return function(p1)
 	local IsDirectionalInput = nil
 	local IsConsoleCard = nil
 	
-	if FFlagSocialPlayIarcRatingLogoDEV then
+	if FFlagSocialPlayIarcRatingLogo then
 		local UseJoinCardSurfaceResult = UseJoinCardSurfaceFunction()
 		PreferredInput = UseJoinCardSurfaceResult.preferredInput
 		IsDirectionalInput = UseJoinCardSurfaceResult.isDirectionalInput
@@ -170,7 +170,7 @@ return function(p1)
 	if FFlagShowRequestsInCarouselForAllUsers and IsTileTypeMatch or not p1.item.presence then
 		SubjectPresence = nil
 	else
-		SubjectPresence = if FFlagSocialPlayIarcRatingLogoDEV then SocialCommonModule.Utils.toSubjectPresence(p1.item.presence) else {
+		SubjectPresence = if FFlagSocialPlayIarcRatingLogo then SocialCommonModule.Utils.toSubjectPresence(p1.item.presence) else {
 			locationString = p1.item.presence.lastLocation,
 			locationPlaceId = p1.item.presence.placeId,
 			locationRootPlaceId = p1.item.presence.rootPlaceId,
@@ -181,7 +181,7 @@ return function(p1)
 	local PlatformName = nil
 	local CombinedName = nil
 	local PlatformProfileId = nil
-	if FFlagSocialPlayIarcRatingLogoDEV then
+	if FFlagSocialPlayIarcRatingLogo then
 		local UsePlayerNameWithPlatformResult = UsePlayerNameWithPlatformFunction(p1.item.id)
 		CombinedName = UsePlayerNameWithPlatformResult.combinedName
 		PlatformName = UsePlayerNameWithPlatformResult.platformName

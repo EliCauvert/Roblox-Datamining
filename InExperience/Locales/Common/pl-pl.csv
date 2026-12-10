@@ -574,6 +574,7 @@ CommonUI.Features.Label.GiftCards,Kup karty podarunkowe
 CommonUI.Features.Label.Groups,Społeczności
 CommonUI.Features.Label.HelpAndSafety,Pomoc i bezpieczeństwo
 CommonUI.Features.Label.Home,Strona główna
+CommonUI.Features.Label.Inbox,Skrzynka odbiorcza
 CommonUI.Features.Label.Inventory,Wyposażenie
 CommonUI.Features.Label.InviteConnections,Zaproś znajomych
 CommonUI.Features.Label.Learn,Projekty edukacyjne
@@ -2160,6 +2161,7 @@ Feature.AvatarWorkshop.Message.LoadMoreItemsError,Nie udało się wczytać więk
 Feature.AvatarWorkshop.Message.NoItemsOwned,Nie masz jeszcze żadnych przedmiotów z tej kategorii.
 Feature.AvatarWorkshop.Message.PinAvatarError,Wystąpił nieznany błąd. Awatar nie został przypięty.
 Feature.AvatarWorkshop.Message.UnpinAvatarError,Wystąpił nieznany błąd. Awatar nie został odpięty.
+Feature.AvatarWorkshop.Message.UsesPresetAvatars,W tej grze używane są wstępnie ustawione awatary
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,"Otwórz przeglądarkę zewnętrzną i zrób selfie, aby potwierdzić, że jesteś człowiekiem."
@@ -2671,6 +2673,7 @@ Feature.Build.Message.FailedWithTitle,Niepowodzenie: {TITLE}
 Feature.Build.Message.FilePickerGenericError,
 Feature.Build.Message.FileTypesNotSupported,Niektórych plików nie można dodać. Spróbuj użyć innego typu pliku.
 Feature.Build.Message.FilesExceedSizeLimit,"Co najmniej jeden plik przekracza limit, który wynosi {size}."
+Feature.Build.Message.FilesTrunatedSingular,Dodaliśmy 1 plik. Pozostałe pliki dodaj w kolejnej wiadomości.
 Feature.Build.Message.FilesTruncated,Dodaliśmy pliki ({count}). Pozostałe dodaj w kolejnej wiadomości.
 Feature.Build.Message.FinishedTitle,{TITLE} – ukończono
 Feature.Build.Message.FriendsLoadFailed,Nie udało się wczytać znajomych. Spróbuj ponownie.
@@ -2683,6 +2686,7 @@ Feature.Build.Message.ImageModRejected,Niektóre obrazy są niezgodne z naszymi 
 Feature.Build.Message.ImageUploadFailed,Nie udało się przesłać Twoich obrazów. Spróbuj ponownie.
 Feature.Build.Message.ImageUploadFailedClickRetry,"Nie udało się przesłać niektórych obrazów. Kliknij, aby spróbować ponownie."
 Feature.Build.Message.ImageUploadFailedTapRetry,"Nie udało się przesłać niektórych obrazów. Dotknij, aby spróbować ponownie."
+Feature.Build.Message.ImagesTrunatedSingular,Dodaliśmy 1 obraz. Pozostałe obrazy dodaj w kolejnej wiadomości.
 Feature.Build.Message.ImagesTruncated,Dodaliśmy zdjęcia ({count}). Pozostałe dodaj w kolejnej wiadomości.
 Feature.Build.Message.InvalidMessage,Coś poszło nie tak z Twoją wiadomością. Edytuj ją i spróbuj ponownie.
 Feature.Build.Message.InvitesLoadFailed,Nie udało się wczytać zaproszeń
@@ -3991,7 +3995,6 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,Nie możesz wysyła
 Feature.InExperienceIntervention.Description.CannotSend1Min,Nie możesz wysyłać wiadomości na czacie tekstowym przez 1 minutę.
 Feature.InExperienceIntervention.Description.CannotSendDays,Nie możesz wysyłać wiadomości na czacie tekstowym przez {number} dni.
 Feature.InExperienceIntervention.Description.CannotSendHours,Nie możesz wysyłać wiadomości na czacie tekstowym przez {number} godz.
-Feature.InExperienceIntervention.Description.CantUsePartyChat,"Nie możesz teraz wysyłać wiadomości. Jeśli ponownie naruszysz zasady, możliwe, że utracisz dostęp do konta."
 Feature.InExperienceIntervention.Description.ChatDisabled,Ze względu na powtarzające się naruszenia Standardów Społeczności Roblox tymczasowo wyłączyliśmy ci możliwość wysyłania wiadomości na czacie.
 Feature.InExperienceIntervention.Description.ChatIncludes,Treść twojego czatu tekstowego:
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,"Twoje {number}-dniowe zawieszenie czatu dobiegło końca. Jeśli ponownie naruszysz zasady, możemy zablokować Twoje konto."
@@ -4006,7 +4009,6 @@ Feature.InExperienceIntervention.Description.KeepWordsKindCommunitySafe,Używaj 
 Feature.InExperienceIntervention.Description.LoseAccess,"Jeśli to się powtórzy, możesz utracić dostęp do swojego konta."
 Feature.InExperienceIntervention.Description.MayLoseAccess,"Jeśli ponownie złamiesz zasady, możesz utracić dostęp do swojego konta."
 Feature.InExperienceIntervention.Description.Mistake,Pomyliliśmy się?
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,"Udostępnianie danych osobowych w serwisie Roblox jest niedozwolone. Jeśli ponownie złamiesz zasady, Twój czat może zostać zawieszony."
 Feature.InExperienceIntervention.Description.StartNewGameToTurnOnVoiceChat,"Rozpocznij nową grę, aby włączyć czat głosowy."
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,"Jeśli ponownie złamiesz zasady, możliwość korzystania z czatu tekstowego może zostać zawieszona."
 Feature.InExperienceIntervention.Heading.CannotChat,Nie możesz wysyłać wiadomości na czacie przez {number} min
@@ -4019,8 +4021,6 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,Możesz ponownie
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,Zawieszono możliwość korzystania z czatu na {number} godz.
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,Zawieszono możliwość korzystania z czatu na {number} min
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,Zawieszono możliwość korzystania z czatu na {number} dni
-Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,Nie udostępniaj danych osobowych
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,Zawieszono możliwość korzystania z czatu na {remainingTime}
 Feature.InExperienceIntervention.Heading.TakeALook,Zbadamy tę sprawę
 Feature.InExperienceIntervention.Heading.TextChatSuspension,Zawieszenie czatu tekstowego
 Feature.InExperienceIntervention.Heading.VoiceTypingMayBeTurnedOff,"Jeśli złamiesz zasady, możliwość korzystania z pisania głosowego może zostać wyłączona"
@@ -4110,6 +4110,7 @@ Feature.Moments.Action.KeepEditing,Kontynuuj edycję
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,
 Feature.Moments.Action.Minimize,Minimalizuj
+Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,Odtwórz
 Feature.Moments.Action.Post,Zamieść
@@ -4286,8 +4287,11 @@ Feature.Moments.Label.VoiceTimeoutBody,Przekroczono limit czasu generowania lekt
 Feature.Moments.Label.VoiceTooManyNumbersError,Skrypt zawiera zbyt wiele liczb
 Feature.Moments.Label.WriteComment,Napisz komentarz
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,Blisko
 Feature.Moments.Reframe.Distance.Far,Daleko
+Feature.Moments.Reframe.Editor.DiscardBody,Zmiany dotyczące kamery zostaną utracone.
+Feature.Moments.Reframe.Editor.DiscardTitle,Opuścić narzędzie Zmień kadr?
 Feature.Moments.Reframe.Editor.Reset,
 Feature.Moments.Reframe.Editor.ReverseDirection,Odwróć kierunek
 Feature.Moments.Reframe.Editor.Section.Adjust,Ustawienia kamery
@@ -4432,11 +4436,13 @@ Feature.PlayerSearchResults.Label.YouAreFriends,Jesteście znajomymi
 Feature.PrivateServers.Action.CreatePrivateServer,Utwórz serwer prywatny
 Feature.PrivateServers.Action.FreeWithBlackbird,Darmowe w ramach subskrypcji Plus
 Feature.PrivateServers.Action.Generate,Wygeneruj
+Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} nie jest jeszcze na liście członków Twojego serwera, więc nie może do Ciebie dołączyć. Jeśli dodasz tego użytkownika, będzie mógł dołączyć w dowolnym momencie, dopóki go nie usuniesz."
 Feature.PrivateServers.Description.AnyFriendCanJoin,Każdy z Twoich znajomych może dołączyć w dowolnym momencie bez zaproszenia. Działa to tak samo jak opcja „Znajomi są dozwoleni” w ustawieniach serwera.
 Feature.PrivateServers.Description.FriendsAllowed,Każda osoba znajdująca się na Twojej liście znajomych może dołączyć bez zaproszenia
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Zakupy na serwerach prywatnych nie są obsługiwane w Studio.
 Feature.PrivateServers.Description.VipServersNotSupported,Ta gra nie obsługuje serwerów prywatnych.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Skonfiguruj serwer prywatny
+Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,Dodać użytkownika {player} do Twojego serwera prywatnego?
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,"Dołączyć może każda osoba, która ma ten link"
 Feature.PrivateServers.Label.FriendsAllowed,Znajomi są dozwoleni
 Feature.PrivateServers.Label.InThisServer,Na tym serwerze
@@ -5300,7 +5306,9 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,"Masz jeszcze 1 bezpłatny przelew. Aby móc wysyłać Robuxy, musisz przejść weryfikację wieku lub uzyskać zgodę rodzica. Po wysłaniu Robuxów nie można anulować tego działania."
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,"Aby móc wysyłać Robuxy, musisz przejść weryfikację wieku lub uzyskać zgodę rodzica. Po wysłaniu Robuxów nie można anulować tego działania."
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,"Masz jeszcze następującą liczbę bezpłatnych przelewów: {numFreeTransfersRemaining}. Aby móc wysyłać Robuxy, musisz przejść weryfikację wieku lub uzyskać zgodę rodzica. Po wysłaniu Robuxów nie można anulować tego działania."
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,@{username} nie może w tej chwili otrzymywać Robuxów.
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,Masz jeszcze następującą liczbę bezpłatnych przelewów: {numFreeTransfersRemaining}. Robuxy są wysyłane natychmiast bez żadnych opłat.
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,Masz jeszcze 1 bezpłatny przelew. Robuxy są wysyłane natychmiast bez żadnych opłat.

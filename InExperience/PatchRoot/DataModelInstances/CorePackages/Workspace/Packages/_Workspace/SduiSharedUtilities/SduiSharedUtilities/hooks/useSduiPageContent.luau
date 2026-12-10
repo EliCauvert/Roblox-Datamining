@@ -12,6 +12,7 @@ local UseComponentConfigModule = require(SduiSharedUtilities.hooks.useComponentC
 local UseComponentLifecycleTimingModule = require(SduiSharedUtilities.hooks.useComponentLifecycleTiming)
 local UseMissingRootWarningModule = require(SduiSharedUtilities.hooks.useMissingRootWarning)
 local FFlagDataHydrationAccountReset = require(Parent.SharedFlags).FFlagDataHydrationAccountReset
+local FFlagSduiPageListContent = require(Parent.SharedFlags).FFlagSduiPageListContent
 local _ = require(SduiSharedUtilities.SduiLoadTimer)
 
 local function SduiPageWholeContent(p1)
@@ -59,7 +60,7 @@ local function buildWholePageContent(Config, p1)
 end
 
 return function(p1)
-	-- upvalues: UseComponentConfigModule (copy), FFlagDataHydrationAccountReset (copy), UseMissingRootWarningModule (copy), UseComponentLifecycleTimingModule (copy), PageContentMode (copy), ReactModule (copy), buildWholePageContent (copy)
+	-- upvalues: UseComponentConfigModule (copy), FFlagDataHydrationAccountReset (copy), UseMissingRootWarningModule (copy), UseComponentLifecycleTimingModule (copy), PageContentMode (copy), ReactModule (copy), buildWholePageContent (copy), FFlagSduiPageListContent (copy)
 	local UseComponentConfigModuleResult = UseComponentConfigModule(p1.configKey, p1.contentIdentifier)
 	
 	if FFlagDataHydrationAccountReset then
@@ -69,7 +70,7 @@ return function(p1)
 	local ContentMode = p1.contentMode or PageContentMode.Scroll
 	
 	return {
-		contentMode = ContentMode,
+		contentMode = if FFlagSduiPageListContent then PageContentMode.Scroll else ContentMode,
 		content = {
 			contentSlot = ReactModule.useMemo(function()
 				-- upvalues: UseComponentConfigModuleResult (copy), ContentMode (copy), PageContentMode (upval), buildWholePageContent (upval), p1 (copy)

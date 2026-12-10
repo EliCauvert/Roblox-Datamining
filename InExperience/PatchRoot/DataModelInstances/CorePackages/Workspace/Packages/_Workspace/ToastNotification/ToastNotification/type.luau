@@ -73,6 +73,7 @@ return {
 		SquadAcceptJoinRequest = "SquadAcceptJoinRequest",
 		SquadStartPartyPrompt = "SquadStartPartyPrompt",
 		SquadNudgeInvite = "SquadNudgeInvite",
+		SquadPartyInvitePrompt = "SquadPartyInvitePrompt",
 		NudgeForInviterSquad = "NudgeForInviterSquad",
 		PromptUserToRequest = "PromptUserToRequest",
 		RequestToJoinParty = "RequestToJoinParty",

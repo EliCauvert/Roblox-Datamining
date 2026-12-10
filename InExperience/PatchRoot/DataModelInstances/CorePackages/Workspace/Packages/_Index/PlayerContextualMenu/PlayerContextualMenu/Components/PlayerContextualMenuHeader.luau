@@ -4,7 +4,7 @@ local FoundationModule = require(Parent.Foundation)
 local StyleModule = require(Parent.Style)
 local SocialCommonModule = require(Parent.SocialCommon)
 local UIBloxModule = require(Parent.UIBlox)
-local FFlagSocialPlayIarcRatingLogoDEV = require(Parent.SharedFlags).FFlagSocialPlayIarcRatingLogo_DEV
+local FFlagSocialPlayIarcRatingLogo = require(Parent.SharedFlags).FFlagSocialPlayIarcRatingLogo
 local UseDesignTokensFunction = StyleModule.useDesignTokens
 local PlayerName = UIBloxModule.App.Indicator.PlayerName
 local PlayerContext = UIBloxModule.App.Indicator.PlayerContext
@@ -14,18 +14,18 @@ local View = FoundationModule.View
 local AppendIarcRatingIconFunction = SocialCommonModule.Components.appendIarcRatingIcon
 
 return function(p1)
-	-- upvalues: UseDesignTokensFunction (copy), FFlagSocialPlayIarcRatingLogoDEV (copy), ReactModule (copy), Button (copy), ButtonType (copy), PlayerName (copy), PlayerContext (copy), View (copy), AppendIarcRatingIconFunction (copy)
+	-- upvalues: UseDesignTokensFunction (copy), FFlagSocialPlayIarcRatingLogo (copy), ReactModule (copy), Button (copy), ButtonType (copy), PlayerName (copy), PlayerContext (copy), View (copy), AppendIarcRatingIconFunction (copy)
 	local UseDesignTokensResult = UseDesignTokensFunction(function(p2)
-		-- upvalues: FFlagSocialPlayIarcRatingLogoDEV (upval)
+		-- upvalues: FFlagSocialPlayIarcRatingLogo (upval)
 		return {
 			contextTextSpacing = p2.Size.Size_150,
 			joinEventSpacing = p2.Size.Size_300,
 			padding = p2.Size.Size_400,
 			joinEventButtonHeight = p2.Size.Size_1200,
-			iarcRatingIconHeight = if FFlagSocialPlayIarcRatingLogoDEV then p2.Size.Size_1300 else nil
+			iarcRatingIconHeight = if FFlagSocialPlayIarcRatingLogo then p2.Size.Size_1300 else nil
 		}
 	end)
-	local HasIarcRatingIconAspectRatio: boolean = FFlagSocialPlayIarcRatingLogoDEV and (p1.iarcRatingIcon ~= nil and p1.iarcRatingIconAspectRatio ~= nil)
+	local HasIarcRatingIconAspectRatio: boolean = FFlagSocialPlayIarcRatingLogo and (p1.iarcRatingIcon ~= nil and p1.iarcRatingIconAspectRatio ~= nil)
 	local Element = ReactModule.createElement(PlayerName, {
 		layoutOrder = 1,
 		automaticSize = Enum.AutomaticSize.XY,
@@ -67,7 +67,7 @@ return function(p1)
 			PaddingLeft = UDim.new(0, UseDesignTokensResult.padding),
 			PaddingRight = UDim.new(0, UseDesignTokensResult.padding)
 		}),
-		HeaderInfoRow = if FFlagSocialPlayIarcRatingLogoDEV and p1.contextText and HasIarcRatingIconAspectRatio then ReactModule.createElement(View, {
+		HeaderInfoRow = if FFlagSocialPlayIarcRatingLogo and p1.contextText and HasIarcRatingIconAspectRatio then ReactModule.createElement(View, {
 			tag = "row align-y-center gap-small size-full-0 auto-y",
 			LayoutOrder = 1
 		}, AppendIarcRatingIconFunction({
@@ -77,9 +77,9 @@ return function(p1)
 				PlayerContext = Element1
 			})
 		}, p1.iarcRatingIcon, p1.iarcRatingIconAspectRatio, UseDesignTokensResult.iarcRatingIconHeight)) else nil,
-		PlayerName = if FFlagSocialPlayIarcRatingLogoDEV and p1.contextText and HasIarcRatingIconAspectRatio then nil else Element,
-		ContextTextSpacing = if FFlagSocialPlayIarcRatingLogoDEV and p1.contextText and HasIarcRatingIconAspectRatio then nil else Frame,
-		PlayerContext = if FFlagSocialPlayIarcRatingLogoDEV and (p1.contextText and HasIarcRatingIconAspectRatio) then nil else Element1,
+		PlayerName = if FFlagSocialPlayIarcRatingLogo and p1.contextText and HasIarcRatingIconAspectRatio then nil else Element,
+		ContextTextSpacing = if FFlagSocialPlayIarcRatingLogo and p1.contextText and HasIarcRatingIconAspectRatio then nil else Frame,
+		PlayerContext = if FFlagSocialPlayIarcRatingLogo and (p1.contextText and HasIarcRatingIconAspectRatio) then nil else Element1,
 		JoinButton = (function()
 			-- upvalues: p1 (copy), ReactModule (upval), UseDesignTokensResult (copy), Button (upval), ButtonType (upval)
 			return if p1.renderJoinEventButton or p1.joinEventText then ReactModule.createElement("Frame", {

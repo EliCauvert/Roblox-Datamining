@@ -12,5 +12,6 @@
 	CommentSectionOpen = "CommentSectionOpen",
 	AvatarOutfitTryOn = "AvatarOutfitTryOn",
 	AvatarOutfitBuyScreenOpen = "AvatarOutfitBuyScreenOpen",
-	Purchase = "Purchase"
+	Purchase = "Purchase",
+	NotInterested = "NotInterested"
 }

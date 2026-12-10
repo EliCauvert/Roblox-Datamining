@@ -51,6 +51,7 @@ local FFlagMomentsImpressionPrimaryEntityModule = require(Moments.Flags.FFlagMom
 local UseMomentsHostFunction = require(Moments.MomentsHostContext).useMomentsHost
 local FFlagMomentsNavigationEventModule = require(Moments.Flags.FFlagMomentsNavigationEvent)
 local FFlagMomentsEndDwellWhenAppHiddenModule = require(Moments.Flags.FFlagMomentsEndDwellWhenAppHidden)
+local FFlagMomentsNotInterestedModule = require(Moments.Flags.FFlagMomentsNotInterested)
 local LogFeedEndStateReachedModule = require(Moments.Analytics.logFeedEndStateReached)
 local MakeFeedActionFieldsModule = require(Moments.Analytics.makeFeedActionFields)
 local MomentMediaCoordinatorProviderModule = require(script.Parent.Media.MomentMediaCoordinatorProvider)
@@ -141,8 +142,15 @@ local _ = function()
 	return MomentsFeed
 end
 
+local _ = function(p1)
+	-- upvalues: ReactModule (copy)
+	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
+	
+	return p1 and not UseStateResult, UseStateResult2
+end
+
 return function(Frame: Frame)
-	-- upvalues: NoopTelemetry (copy), FFlagMomentsComments (copy), GetCommentsSheetStoreModule (copy), SignalsReactModule (copy), FFlagMomentsCreatorAnalyticsModule (copy), GetPostInsightsPageStoreModule (copy), GetImmersiveChromeStoreModule (copy), UseLocalizationFunction (copy), config (copy), UseMomentsSessionFunction (copy), GetToastStoreModule (copy), ReactModule (copy), GetFeedScrollLimitModule (copy), GetMomentsCapabilitiesFunction (copy), CreateFeedStoreModule (copy), feedItemDedupeKey (copy), FFlagMomentsParentTimeLimit (copy), Moments (copy), GetExperienceDetailsSheetStoreModule (copy), FFlagMomentsCommentsCloseOnFeedJumpModule (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), SignalsModule (copy), FFlagMomentsNavigationEventModule (copy), UseMomentsHostFunction (copy), FFlagMomentsPostInsightsIxpEnabledModule (copy), FFlagMomentsDeferAvatarPostsHydration (copy), LogMomentViewBeganModule (copy), FFlagMomentsImpressionPrimaryEntityModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), LogFeedEndStateReachedModule (copy), UseFeedTelemetryModule (copy), feedItemAttribution (copy), FFlagMomentsEndDwellWhenAppHiddenModule (copy), Parent (copy), FFlagMomentsOptimisticProfilePending (copy), FFlagMomentsFixTappedMomentIndexModule (copy), MomentsSurfaceLoadManager (copy), DeleteMomentModule (copy), MomentsFeed (ref), FFlagMomentsRemoveDeletedFromProfile (copy), GetDeletedMomentsStoreModule (copy), MakeFeedActionFieldsModule (copy), makeMediaLoadEventFields (copy), Analytics (copy), FFlagMomentsFeedMediaLoadAttemptedEvent (copy), FFlagMomentsCommentDeepLinks (copy), FFlagMomentsCreatorFollowPreferenceModule (copy), FFlagMomentsCommentLevelEventsModule (copy), FFlagMomentsHideNavBarOnScrollModule (copy), ImmersiveChromeControllerModule (copy), FeedContext (copy), withLimitReachedHidden (copy), VerticalPager (copy), renderFeedItem (copy), feedItemKey (copy), FeedStateViewModule (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), FeedNavigationBarModule (copy), SwipeLatencyTrackerModule (copy), FFlagMomentsSearchInterfaceModule (copy), DeletionConfirmationDialogModule (copy), MomentMediaCoordinatorProviderModule (copy), SurfaceReadyTrackerModule (copy)
+	-- upvalues: NoopTelemetry (copy), FFlagMomentsComments (copy), GetCommentsSheetStoreModule (copy), SignalsReactModule (copy), FFlagMomentsNotInterestedModule (copy), ReactModule (copy), FFlagMomentsCreatorAnalyticsModule (copy), GetPostInsightsPageStoreModule (copy), GetImmersiveChromeStoreModule (copy), UseLocalizationFunction (copy), config (copy), UseMomentsSessionFunction (copy), GetToastStoreModule (copy), GetFeedScrollLimitModule (copy), GetMomentsCapabilitiesFunction (copy), CreateFeedStoreModule (copy), feedItemDedupeKey (copy), FFlagMomentsParentTimeLimit (copy), Moments (copy), GetExperienceDetailsSheetStoreModule (copy), FFlagMomentsCommentsCloseOnFeedJumpModule (copy), FFlagMomentsRenderAvatarPostsInFeed (copy), SignalsModule (copy), FFlagMomentsNavigationEventModule (copy), UseMomentsHostFunction (copy), FFlagMomentsPostInsightsIxpEnabledModule (copy), FFlagMomentsDeferAvatarPostsHydration (copy), LogMomentViewBeganModule (copy), FFlagMomentsImpressionPrimaryEntityModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), LogFeedEndStateReachedModule (copy), UseFeedTelemetryModule (copy), feedItemAttribution (copy), FFlagMomentsEndDwellWhenAppHiddenModule (copy), Parent (copy), FFlagMomentsOptimisticProfilePending (copy), FFlagMomentsFixTappedMomentIndexModule (copy), MomentsSurfaceLoadManager (copy), DeleteMomentModule (copy), MomentsFeed (ref), FFlagMomentsRemoveDeletedFromProfile (copy), GetDeletedMomentsStoreModule (copy), MakeFeedActionFieldsModule (copy), makeMediaLoadEventFields (copy), Analytics (copy), FFlagMomentsFeedMediaLoadAttemptedEvent (copy), FFlagMomentsCommentDeepLinks (copy), FFlagMomentsCreatorFollowPreferenceModule (copy), FFlagMomentsCommentLevelEventsModule (copy), FFlagMomentsHideNavBarOnScrollModule (copy), ImmersiveChromeControllerModule (copy), FeedContext (copy), withLimitReachedHidden (copy), VerticalPager (copy), renderFeedItem (copy), feedItemKey (copy), FeedStateViewModule (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), FeedNavigationBarModule (copy), SwipeLatencyTrackerModule (copy), FFlagMomentsSearchInterfaceModule (copy), DeletionConfirmationDialogModule (copy), MomentMediaCoordinatorProviderModule (copy), SurfaceReadyTrackerModule (copy)
 	local Source = Frame.source
 	local NoActive = Frame.active == nil or Frame.active
 	local NoActive1 = if Frame.playbackActive == nil then NoActive else Frame.playbackActive
@@ -157,6 +165,13 @@ return function(Frame: Frame)
 		UseSignalStateResult1 = SignalsReactModule.useSignalState(GetCommentsSheetStoreModule(false).getIsExpanded)
 	end
 	local NoUseSignalStateResult: boolean = NoActive and not UseSignalStateResult
+	local v1 = false
+	
+	if FFlagMomentsNotInterestedModule then
+		local UseStateResult, UseStateResult2 = ReactModule.useState(false)
+		NoUseSignalStateResult = NoUseSignalStateResult and not UseStateResult
+		v1 = UseStateResult2
+	end
 	local UseSignalStateResult2 = false
 	
 	if FFlagMomentsCreatorAnalyticsModule and GetPostInsightsPageStoreModule ~= nil then
@@ -166,7 +181,7 @@ return function(Frame: Frame)
 			NoUseSignalStateResult = false
 		end
 	end
-	local NoUseSignalStateResult1 = if NoActive1 then (not FFlagMomentsCreatorAnalyticsModule or not UseSignalStateResult2) and not UseSignalStateResult1 else (not FFlagMomentsCreatorAnalyticsModule or not UseSignalStateResult2) and NoActive1
+	local NoUseSignalStateResult1 = if NoActive1 then not UseSignalStateResult2 and not UseSignalStateResult1 else not UseSignalStateResult2 and NoActive1
 	local ImmersiveChromeStoreModule = GetImmersiveChromeStoreModule(false)
 	local UseLocalizationResult = UseLocalizationFunction(config)
 	local UseMomentsSessionResult = UseMomentsSessionFunction()
@@ -533,13 +548,13 @@ return function(Frame: Frame)
 			end
 			task.spawn(function()
 				-- upvalues: DeleteMomentModule (upval), FeedItemId (copy), MomentsFeed (upval), Parent (upval), MomentId (copy)
-				local v1, v2 = DeleteMomentModule(FeedItemId):await()
+				local v2, v3 = DeleteMomentModule(FeedItemId):await()
 				
-				if not v1 then
+				if not v2 then
 					if MomentsFeed == nil then
 						MomentsFeed = require(Parent.Loggers).Logger:new("Moments.Feed")
 					end
-					MomentsFeed:warning("Failed to delete moment {}: {}", MomentId, (tostring(v2)))
+					MomentsFeed:warning("Failed to delete moment {}: {}", MomentId, (tostring(v3)))
 				end
 			end)
 			UseResult6()
@@ -691,7 +706,7 @@ return function(Frame: Frame)
 	})
 	local Element1 = ReactModule.createElement(FeedContext.Provider, {
 		value = ReactModule.useMemo(function()
-			-- upvalues: UseMemoResult (copy), NoActive (copy), NoActive1 (ref), FFlagMomentsRenderAvatarPostsInFeed (upval), FFlagMomentsCommentDeepLinks (upval), Source (copy), Telemetry (copy), FFlagMomentsCreatorFollowPreferenceModule (upval), FFlagMomentsCommentLevelEventsModule (upval), UseFeedTelemetryModuleResult (copy), ImmersiveChromeStoreModule (copy), UseResult6 (copy), UseResult4 (copy), Frame (copy)
+			-- upvalues: UseMemoResult (copy), NoActive (copy), NoActive1 (ref), FFlagMomentsRenderAvatarPostsInFeed (upval), FFlagMomentsCommentDeepLinks (upval), Source (copy), Telemetry (copy), FFlagMomentsCreatorFollowPreferenceModule (upval), FFlagMomentsCommentLevelEventsModule (upval), UseFeedTelemetryModuleResult (copy), ImmersiveChromeStoreModule (copy), UseResult6 (copy), FFlagMomentsNotInterestedModule (upval), v1 (ref), NoopTelemetry (upval), UseResult4 (copy), Frame (copy)
 			return {
 				getStatus = UseMemoResult.getStatus,
 				isActiveFeed = NoActive,
@@ -715,6 +730,7 @@ return function(Frame: Frame)
 				getChromeVisible = ImmersiveChromeStoreModule.getChromeVisible,
 				revealChrome = ImmersiveChromeStoreModule.revealChrome,
 				removeCurrentItem = UseResult6,
+				setNotInterestedSheetOpen = if FFlagMomentsNotInterestedModule and v1 and Telemetry ~= NoopTelemetry then v1 else nil,
 				scrollToNext = UseResult4,
 				loadMoreBeyondLimit = UseMemoResult.loadBeyondLimit,
 				getCanLoadMoreBeyondLimit = UseMemoResult.getCanLoadMoreBeyondLimit,
@@ -723,7 +739,7 @@ return function(Frame: Frame)
 		end, {
 			UseMemoResult, NoActive, NoActive1, Source, Telemetry,
 			UseFeedTelemetryModuleResult.flushView, ImmersiveChromeStoreModule, UseResult6,
-			UseResult4, Frame.caughtUpState
+			UseResult4, v1, Frame.caughtUpState
 		})
 	}, {
 		Root = ReactModule.createElement("Frame", {

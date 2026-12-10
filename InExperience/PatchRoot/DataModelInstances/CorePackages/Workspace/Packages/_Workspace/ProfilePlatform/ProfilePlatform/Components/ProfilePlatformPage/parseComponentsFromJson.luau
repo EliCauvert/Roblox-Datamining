@@ -209,7 +209,9 @@ return function(p1, p2, User, MomentsFeed, p3)
 				t[OrderWithAboutBeforeActionsResultEntry] = Elements[OrderWithAboutBeforeActionsResultEntry]
 				Elements[OrderWithAboutBeforeActionsResultEntry] = nil
 			end
-			Elements[EnumsModule.Components.ViewMore] = ReactModule.createElement(ViewMoreModule, { layoutOrder = FoundIndex }, t)
+			if next(t) then
+				Elements[EnumsModule.Components.ViewMore] = ReactModule.createElement(ViewMoreModule, { layoutOrder = FoundIndex }, t)
+			end
 		end
 	end
 	return Elements

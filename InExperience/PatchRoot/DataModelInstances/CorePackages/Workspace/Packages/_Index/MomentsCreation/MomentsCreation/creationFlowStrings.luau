@@ -46,11 +46,14 @@ if FFlagMomentsTextOverlayDragToDeleteRefinementModule then
 	CreationFlowStringsModule.TextOverlayDragHereToDelete = "Feature.Moments.Label.DragHereToDelete"
 end
 if FFlagMomentsReframeToolModule then
+	CreationFlowStringsModule.ReframeBadgeLabel = "Feature.Moments.Reframe.Badge.Label"
 	CreationFlowStringsModule.ReframeTitle = "Feature.Moments.Reframe.Editor.Title"
 	CreationFlowStringsModule.ReframeCropHeading = "Feature.Moments.Reframe.Editor.Section.Frame"
 	CreationFlowStringsModule.ReframeCameraHeading = "Feature.Moments.Reframe.Editor.Section.Camera"
 	CreationFlowStringsModule.ReframeAdjustHeading = "Feature.Moments.Reframe.Editor.Section.Adjust"
 	CreationFlowStringsModule.ReframeReset = "Feature.Moments.Reframe.Editor.Reset"
+	CreationFlowStringsModule.ReframeDiscardTitle = "Feature.Moments.Reframe.Editor.DiscardTitle"
+	CreationFlowStringsModule.ReframeDiscardBody = "Feature.Moments.Reframe.Editor.DiscardBody"
 	CreationFlowStringsModule.ReframeDistance = "Feature.Moments.Reframe.Editor.Section.Distance"
 	CreationFlowStringsModule.ReframeDistanceClose = "Feature.Moments.Reframe.Distance.Close"
 	CreationFlowStringsModule.ReframeDistanceFar = "Feature.Moments.Reframe.Distance.Far"

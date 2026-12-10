@@ -34,7 +34,7 @@ local FFlagProfileCurrentlyPlayingEDPFromCardModule = require(ProfilePlatform.Fl
 local FFlagProfilePlatformImproveGameDetailsAnalytics = require(Parent.SharedFlags).FFlagProfilePlatformImproveGameDetailsAnalytics
 local FFlagJoinabilityCTAContextCopy = require(Parent.SharedFlags).FFlagJoinabilityCTAContextCopy
 local FFlagExperienceGuidelinesRatingDisplayStoreModule = require(Parent.DataHydration.FFlagExperienceGuidelinesRatingDisplayStore)
-local UseGetFullRatingIcon = if require(Parent.SharedFlags).FFlagSocialPlayIarcRatingLogo_DEV and FFlagExperienceGuidelinesRatingDisplayStoreModule then require(Parent.SocialCommon).Hooks.useGetFullRatingIcon else nil
+local UseGetFullRatingIcon = if require(Parent.SharedFlags).FFlagSocialPlayIarcRatingLogo and FFlagExperienceGuidelinesRatingDisplayStoreModule then require(Parent.SocialCommon).Hooks.useGetFullRatingIcon else nil
 local AppendIarcRatingIconFunction = require(Parent.SocialCommon).Components.appendIarcRatingIcon
 
 return function(p1)

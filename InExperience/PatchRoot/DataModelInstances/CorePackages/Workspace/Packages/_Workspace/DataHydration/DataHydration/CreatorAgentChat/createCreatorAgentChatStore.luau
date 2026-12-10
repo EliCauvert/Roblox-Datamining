@@ -5,6 +5,7 @@ local SignalsModule = require(Parent.Signals)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local SignalsUtilsModule = require(Parent.SignalsUtils)
 local FFlagBuildAgentAdCampaignCardModule = require(script.Parent.FFlagBuildAgentAdCampaignCard)
+local FFlagBuildExperiencePromptQueueModule = require(script.Parent.FFlagBuildExperiencePromptQueue)
 local FFlagBuildExperienceGameListLiveHeaderModule = require(script.Parent.FFlagBuildExperienceGameListLiveHeader)
 local FFlagBuildAgentAdCampaignToolCallStatusFallback = require(Parent.SharedFlags).FFlagBuildAgentAdCampaignToolCallStatusFallback
 local DecodeAdCampaignToolCallStatusResultModule = if FFlagBuildAgentAdCampaignToolCallStatusFallback then require(script.Parent.decodeAdCampaignToolCallStatusResult) else nil
@@ -29,6 +30,12 @@ local FFlagBuildExperienceLibrary = SharedFlagsModule.FFlagBuildExperienceLibrar
 local function _(p1)
 	assert(p1 == nil or (p1 == "default" or p1 == "advanced"), "invalid model tier")
 end
+
+local function getNoRtnConnectionState(_)
+	return nil
+end
+
+local function noopSetRtnConnectionState(_) end
 
 local _ = function(p1)
 	return if typeof(p1) == "string" and p1 ~= "" then p1 else nil
@@ -69,23 +76,23 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: WithCsrfRetryModule (copy), HttpClientModule (copy), AcpProtocolModule (copy), config (copy), FFlagDataHydrationAccountReset (copy), SignalsUtilsModule (copy), RpcDecoderModule (copy), FFlagBuildExperienceChatOpenId (copy), SignalsModule (copy), OnTerminalModule (copy), appendSessionListEntries (copy), FFlagBuildAgentAdCampaignCardModule (copy), DecodeAdCampaignToolCallStatusResultModule (copy), CreateTurnHandleModule (copy), ExperimentOverrideModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), ClassifyRequestFailureModule (copy), GetFundingErrorModule (copy), HistoryIngestModule (copy), FFlagBuildExperienceGameListLiveHeaderModule (copy), SessionRegistryModule (copy), ConstantsModule (copy), IngestFrameHandlerModule (copy), FFlagBuildAgentAdCampaignToolCallStatusFallback (copy)
-	local P5 = p1 or {}
-	local Network = P5.network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork())
-	local BaseUrl = P5.baseUrl or AcpProtocolModule.acpUrl()
-	local Logger = P5.logger or config
+	-- upvalues: WithCsrfRetryModule (copy), HttpClientModule (copy), AcpProtocolModule (copy), config (copy), FFlagDataHydrationAccountReset (copy), SignalsUtilsModule (copy), RpcDecoderModule (copy), FFlagBuildExperienceChatOpenId (copy), SignalsModule (copy), OnTerminalModule (copy), appendSessionListEntries (copy), FFlagBuildExperiencePromptQueueModule (copy), getNoRtnConnectionState (copy), noopSetRtnConnectionState (copy), FFlagBuildAgentAdCampaignCardModule (copy), DecodeAdCampaignToolCallStatusResultModule (copy), CreateTurnHandleModule (copy), ExperimentOverrideModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), ClassifyRequestFailureModule (copy), GetFundingErrorModule (copy), HistoryIngestModule (copy), FFlagBuildExperienceGameListLiveHeaderModule (copy), SessionRegistryModule (copy), ConstantsModule (copy), IngestFrameHandlerModule (copy), FFlagBuildAgentAdCampaignToolCallStatusFallback (copy)
+	local P7 = p1 or {}
+	local Network = P7.network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork())
+	local BaseUrl = P7.baseUrl or AcpProtocolModule.acpUrl()
+	local Logger = P7.logger or config
 	
 	local function _()
-		-- upvalues: P5 (copy)
-		return if P5.getAuthHeaders then P5.getAuthHeaders() else {}
+		-- upvalues: P7 (copy)
+		return if P7.getAuthHeaders then P7.getAuthHeaders() else {}
 	end
 	
 	local Count = 0
 	
 	local _ = function()
-		-- upvalues: P5 (copy), Count (ref)
-		if P5.generateRequestId then
-			return P5.generateRequestId()
+		-- upvalues: P7 (copy), Count (ref)
+		if P7.generateRequestId then
+			return P7.generateRequestId()
 		else
 			Count += 1
 			
@@ -130,14 +137,14 @@ return function(p1)
 	end
 	
 	local function rpcCall(RequestId, SessionList: string, SessionPromptWireParams, p2)
-		-- upvalues: Logger (copy), HttpClientModule (upval), Network (copy), BaseUrl (copy), P5 (copy), RpcDecoderModule (upval)
+		-- upvalues: Logger (copy), HttpClientModule (upval), Network (copy), BaseUrl (copy), P7 (copy), RpcDecoderModule (upval)
 		Logger:debug(`[CAS] -> {SessionList} id={tostring(RequestId)}`)
 		
 		return HttpClientModule.createRequest({
 			method = "POST",
 			networkImpl = Network,
 			url = BaseUrl,
-			headers = if P5.getAuthHeaders then P5.getAuthHeaders() else {},
+			headers = if P7.getAuthHeaders then P7.getAuthHeaders() else {},
 			body = {
 				jsonrpc = "2.0",
 				id = RequestId,
@@ -150,10 +157,10 @@ return function(p1)
 	end
 	
 	local function rpcCallSync(AdCampaignCreate, SessionNewWireParams, DecodeAdCampaignCheckFundsResultModule)
-		-- upvalues: rpcCall (copy), P5 (copy), Count (ref)
+		-- upvalues: rpcCall (copy), P7 (copy), Count (ref)
 		local RequestId = nil
-		if P5.generateRequestId then
-			RequestId = P5.generateRequestId()
+		if P7.generateRequestId then
+			RequestId = P7.generateRequestId()
 		else
 			Count += 1
 			RequestId = Count
@@ -162,7 +169,7 @@ return function(p1)
 	end
 	
 	local function submitToolResult(p2)
-		-- upvalues: P5 (copy), Count (ref), AcpProtocolModule (upval), HttpClientModule (upval), Network (copy), BaseUrl (copy), RpcDecoderModule (upval)
+		-- upvalues: P7 (copy), Count (ref), AcpProtocolModule (upval), HttpClientModule (upval), Network (copy), BaseUrl (copy), RpcDecoderModule (upval)
 		assert(typeof(p2.sessionId) == "string" and p2.sessionId ~= "", "sessionId is required")
 		assert(typeof(p2.content) == "table" and typeof(p2.content.text) == "string", "content.text is required")
 		
@@ -173,8 +180,8 @@ return function(p1)
 			assert(typeof(p2.referenceId) == "string" and p2.referenceId ~= "", "referenceId must be a string")
 		end
 		local RequestId = nil
-		if P5.generateRequestId then
-			RequestId = P5.generateRequestId()
+		if P7.generateRequestId then
+			RequestId = P7.generateRequestId()
 		else
 			Count += 1
 			RequestId = Count
@@ -197,7 +204,7 @@ return function(p1)
 			analyticsKey = "cas.ask-tool-result",
 			networkImpl = Network,
 			url = BaseUrl,
-			headers = if P5.getAuthHeaders then P5.getAuthHeaders() else {},
+			headers = if P7.getAuthHeaders then P7.getAuthHeaders() else {},
 			body = { jsonrpc = "2.0", id = RequestId, result = Result },
 			decode = RpcDecoderModule()
 		}))
@@ -272,7 +279,7 @@ return function(p1)
 		getStatus = Pending,
 		getLoadMoreStatus = Signal3,
 		refresh = function()
-			-- upvalues: v1 (ref), Count1 (ref), v2 (ref), Pending2 (copy), Signal2_2 (copy), AcpProtocolModule (upval), rpcCall (copy), P5 (copy), Count (ref), OnTerminalModule (upval), Signal2 (copy), Signal2_1 (copy)
+			-- upvalues: v1 (ref), Count1 (ref), v2 (ref), Pending2 (copy), Signal2_2 (copy), AcpProtocolModule (upval), rpcCall (copy), P7 (copy), Count (ref), OnTerminalModule (upval), Signal2 (copy), Signal2_1 (copy)
 			if v1 ~= nil then
 				if v1.state(false).status == "pending" then
 					return v1
@@ -288,8 +295,8 @@ return function(p1)
 			local t = {}
 			local RequestId = nil
 			
-			if P5.generateRequestId then
-				RequestId = P5.generateRequestId()
+			if P7.generateRequestId then
+				RequestId = P7.generateRequestId()
 			else
 				Count += 1
 				RequestId = Count
@@ -321,7 +328,7 @@ return function(p1)
 			return RpcCallResult
 		end,
 		loadMore = function()
-			-- upvalues: Signal1 (copy), v1 (ref), v2 (ref), Pending (copy), Count1 (ref), Signal2_2 (copy), AcpProtocolModule (upval), rpcCall (copy), P5 (copy), Count (ref), OnTerminalModule (upval), appendSessionListEntries (upval), Signal (copy), Signal2 (copy), Signal2_1 (copy)
+			-- upvalues: Signal1 (copy), v1 (ref), v2 (ref), Pending (copy), Count1 (ref), Signal2_2 (copy), AcpProtocolModule (upval), rpcCall (copy), P7 (copy), Count (ref), OnTerminalModule (upval), appendSessionListEntries (upval), Signal (copy), Signal2 (copy), Signal2_1 (copy)
 			local SignalResult = Signal1(false)
 			
 			if SignalResult == nil then
@@ -342,8 +349,8 @@ return function(p1)
 			local Config = { pageToken = SignalResult } or {}
 			local RequestId = nil
 			
-			if P5.generateRequestId then
-				RequestId = P5.generateRequestId()
+			if P7.generateRequestId then
+				RequestId = P7.generateRequestId()
 			else
 				Count += 1
 				RequestId = Count
@@ -403,13 +410,36 @@ return function(p1)
 		return rpcCallSync(AcpProtocolModule.Methods.SessionReadTasks, { sessionId = SessionId })
 	end
 	
+	local function queueGet(p2)
+		-- upvalues: FFlagBuildExperiencePromptQueueModule (upval), rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(FFlagBuildExperiencePromptQueueModule, "the prompt queue is off")
+		assert(typeof(p2) == "table" and typeof(p2.sessionId) == "string", "sessionId is required")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.QueueGet, p2)
+	end
+	
+	local function queueApply(p2)
+		-- upvalues: FFlagBuildExperiencePromptQueueModule (upval), rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(FFlagBuildExperiencePromptQueueModule, "the prompt queue is off")
+		assert(typeof(p2) == "table" and typeof(p2.sessionId) == "string", "sessionId is required")
+		assert(typeof(p2.ops) == "table" and #p2.ops > 0, "ops is required")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.QueueApply, p2)
+	end
+	
+	local GetRtnConnectionState = getNoRtnConnectionState
+	local NoteRtnConnectionState = noopSetRtnConnectionState
+	
+	if FFlagBuildExperiencePromptQueueModule then
+		GetRtnConnectionState, NoteRtnConnectionState = SignalsModule.createSignal(nil)
+	end
 	local _ = function(SessionId)
 		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
 		return rpcCallSync(AcpProtocolModule.Methods.SessionCancel, { sessionId = SessionId })
 	end
 	
 	local function sessionCancel(SessionId)
-		-- upvalues: SessionScopedSignal (copy), FFlagDataHydrationAccountReset (upval), AcpProtocolModule (upval), rpcCall (copy), P5 (copy), Count (ref), OnTerminalModule (upval), unregisterHandle (copy)
+		-- upvalues: SessionScopedSignal (copy), FFlagDataHydrationAccountReset (upval), AcpProtocolModule (upval), rpcCall (copy), P7 (copy), Count (ref), OnTerminalModule (upval), unregisterHandle (copy)
 		assert(typeof(SessionId) == "string" and SessionId ~= "", "sessionId is required")
 		local SessionScopedSignalResult = SessionScopedSignal(false)
 		local ActiveBySessionEntry = SessionScopedSignalResult.activeBySession[SessionId]
@@ -422,8 +452,8 @@ return function(p1)
 		local config = { sessionId = SessionId }
 		local RequestId = nil
 		
-		if P5.generateRequestId then
-			RequestId = P5.generateRequestId()
+		if P7.generateRequestId then
+			RequestId = P7.generateRequestId()
 		else
 			Count += 1
 			RequestId = Count
@@ -456,14 +486,14 @@ return function(p1)
 	end
 	
 	local function sessionDelete(SessionId)
-		-- upvalues: AcpProtocolModule (upval), rpcCall (copy), P5 (copy), Count (ref), OnTerminalModule (upval), SessionScopedSignal (copy), unregisterHandle (copy)
+		-- upvalues: AcpProtocolModule (upval), rpcCall (copy), P7 (copy), Count (ref), OnTerminalModule (upval), SessionScopedSignal (copy), unregisterHandle (copy)
 		assert(typeof(SessionId) == "string" and SessionId ~= "", "sessionId is required")
 		local SessionDelete = AcpProtocolModule.Methods.SessionDelete
 		local config = { sessionId = SessionId }
 		local RequestId = nil
 		
-		if P5.generateRequestId then
-			RequestId = P5.generateRequestId()
+		if P7.generateRequestId then
+			RequestId = P7.generateRequestId()
 		else
 			Count += 1
 			RequestId = Count
@@ -573,7 +603,7 @@ return function(p1)
 	end
 	
 	local function sessionPrompt(p2)
-		-- upvalues: FFlagDataHydrationAccountReset (upval), P5 (copy), Count (ref), registerTurnHandle (copy), SessionScopedSignal (copy), AcpProtocolModule (upval), ExperimentOverrideModule (upval), rpcCall (copy), FFlagBuildExperienceLibrary (upval), OnTerminalModule (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), ClassifyRequestFailureModule (upval), GetFundingErrorModule (upval), unregisterHandle (copy)
+		-- upvalues: FFlagDataHydrationAccountReset (upval), P7 (copy), Count (ref), registerTurnHandle (copy), SessionScopedSignal (copy), AcpProtocolModule (upval), ExperimentOverrideModule (upval), rpcCall (copy), FFlagBuildExperienceLibrary (upval), OnTerminalModule (upval), FFlagBuildExperiencePromptFailureTelemetry (upval), ClassifyRequestFailureModule (upval), GetFundingErrorModule (upval), unregisterHandle (copy)
 		assert(p2 and (typeof(p2.sessionId) == "string" and p2.sessionId ~= ""), "sessionId is required")
 		assert(p2.prompt, "prompt is required")
 		
@@ -586,8 +616,8 @@ return function(p1)
 		local SessionId = p2.sessionId
 		local RequestId = nil
 		
-		if P5.generateRequestId then
-			RequestId = P5.generateRequestId()
+		if P7.generateRequestId then
+			RequestId = P7.generateRequestId()
 		else
 			Count += 1
 			RequestId = Count
@@ -612,7 +642,7 @@ return function(p1)
 				local v4 = nil
 				
 				if FFlagDataHydrationAccountReset then
-					v3, v138 = GetFundingErrorModule(RpcCallResult.state(false))
+					v3, v145 = GetFundingErrorModule(RpcCallResult.state(false))
 				end
 				ActiveBySessionEntry.fail(p3, p4, ClassifyRequestFailureModuleResult, v3, v4)
 				
@@ -693,6 +723,10 @@ return function(p1)
 		sessionFindByUniverse = sessionFindByUniverse,
 		sessionLoad = sessionLoad,
 		sessionReadTasks = sessionReadTasks,
+		queueGet = queueGet,
+		queueApply = queueApply,
+		getRtnConnectionState = GetRtnConnectionState,
+		noteRtnConnectionState = NoteRtnConnectionState,
 		sessionPrompt = sessionPrompt,
 		submitToolResult = submitToolResult,
 		sessionCancel = sessionCancel,

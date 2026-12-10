@@ -9,7 +9,7 @@ local GetExperienceDetailsSheetStoreModule = require(Moments.ExperienceDetailsSh
 local CreateNextToastCoordinatorModule = require(script.createNextToastCoordinator)
 local FFlagMomentsCreatorAnalyticsModule = require(Moments.Flags.FFlagMomentsCreatorAnalytics)
 local FFlagMomentsLinkCopiedOnceModule = require(Moments.Flags.FFlagMomentsLinkCopiedOnce)
-local GetPostStatusCardStoreModule = if require(Parent.SharedFlags).FFlagMomentsPostFeedback then require(Moments.Stores.GetPostStatusCardStore) else nil
+local GetPostStatusCardStoreModule = if require(Parent.SharedFlags).FFlagMomentsPostFeedbackResultCards then require(Moments.Stores.GetPostStatusCardStore) else nil
 local GetPostInsightsPageStoreModule = if FFlagMomentsCreatorAnalyticsModule then require(Moments.Components.PostInsights.getPostInsightsPageStore) else nil
 
 local function createSessionCoordinator()

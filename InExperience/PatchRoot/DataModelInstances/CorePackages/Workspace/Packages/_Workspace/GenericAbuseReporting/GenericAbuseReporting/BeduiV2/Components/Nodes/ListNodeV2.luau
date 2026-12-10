@@ -29,7 +29,6 @@ local FormatErrorDetailForAnalyticsFunction = AnalyticsServiceModule.formatError
 local TelemetryEventType = AnalyticsServiceModule.TelemetryEventType
 local UseAbuseReportAnalyticsFunction = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext).useAbuseReportAnalytics
 local UseLayoutSlotsFunction = require(GenericAbuseReporting.BeduiV2.Components.LayoutSlots).useLayoutSlots
-local FFlagAbuseReportInExpPlayerListV3 = require(Parent.SharedFlags).FFlagAbuseReportInExpPlayerListV3
 local FFlagAbuseReportListNodeFullBleedModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportListNodeFullBleed)
 local FFlagAbuseReportImproveErrorEventsModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportImproveErrorEvents)
 local config = {
@@ -102,7 +101,7 @@ local function ListNodeError(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), UseArTranslationFunction (copy), UseAbuseReportAnalyticsFunction (copy), UseListLoaderFunction (copy), UseLayoutSlotsFunction (copy), FFlagAbuseReportListNodeFullBleedModule (copy), ReactFocusNavigationModule (copy), FocusBehaviorsModule (copy), ScrollToItemModule (copy), TelemetryEventType (copy), FFlagAbuseReportImproveErrorEventsModule (copy), FormatErrorDetailForAnalyticsFunction (copy), DashModule (copy), ListNodeLoading (copy), ListNodeError (copy), Empty (copy), EyebrowModule (copy), View (copy), List (copy), FFlagAbuseReportInExpPlayerListV3 (copy), IconName (copy), config (copy), FooterModule (copy), Button (copy), ButtonVariant (copy), FillBehavior (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), UseArTranslationFunction (copy), UseAbuseReportAnalyticsFunction (copy), UseListLoaderFunction (copy), UseLayoutSlotsFunction (copy), FFlagAbuseReportListNodeFullBleedModule (copy), ReactFocusNavigationModule (copy), FocusBehaviorsModule (copy), ScrollToItemModule (copy), TelemetryEventType (copy), FFlagAbuseReportImproveErrorEventsModule (copy), FormatErrorDetailForAnalyticsFunction (copy), DashModule (copy), ListNodeLoading (copy), ListNodeError (copy), Empty (copy), EyebrowModule (copy), View (copy), List (copy), IconName (copy), config (copy), FooterModule (copy), Button (copy), ButtonVariant (copy), FillBehavior (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(p1.initialValue or nil)
 	ReactModule.useEffect(function()
@@ -309,12 +308,12 @@ return ReactModule.memo(function(p1)
 					isContained = { isContained = false, hasMargin = true }
 				}, {
 					DashModule.map(Data, function(p2, LayoutOrder)
-						-- upvalues: FFlagAbuseReportInExpPlayerListV3 (upval), p1 (copy), ReactModule (upval), List (upval), IconName (upval), TranslateIntoStringFunction (copy), IsChevron (copy), UseResult (copy), UseResult1 (copy), config (upval), Variant (copy), UseStateResult (copy), UseRefResult4 (copy), UseRefResult3 (copy)
+						-- upvalues: p1 (copy), ReactModule (upval), List (upval), IconName (upval), TranslateIntoStringFunction (copy), IsChevron (copy), UseResult (copy), UseResult1 (copy), config (upval), Variant (copy), UseStateResult (copy), UseRefResult4 (copy), UseRefResult3 (copy)
 						return ReactModule.createElement(List.Item, {
 							leading = if type(p2.leading) == "string" then IconName[p2.leading] else p2.leading,
 							title = TranslateIntoStringFunction(p2.label),
 							description = if p2.description then TranslateIntoStringFunction(p2.description) else nil,
-							trailing = if FFlagAbuseReportInExpPlayerListV3 and p1.renderTrailingAccessory then p1.renderTrailingAccessory(p2) else nil,
+							trailing = if p1.renderTrailingAccessory then p1.renderTrailingAccessory(p2) else nil,
 							onActivated = {
 								onActivated = if IsChevron then function()
 									-- upvalues: UseResult (upval), LayoutOrder (copy), p2 (copy), p1 (upval)

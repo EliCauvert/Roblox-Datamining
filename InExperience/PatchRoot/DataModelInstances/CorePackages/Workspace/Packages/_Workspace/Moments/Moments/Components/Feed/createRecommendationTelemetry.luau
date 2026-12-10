@@ -14,6 +14,7 @@ local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
 local FFlagMomentsCreatorFollowPreferenceModule = require(Moments.Flags.FFlagMomentsCreatorFollowPreference)
 local FFlagMomentsAvatarRecommendationActions = SharedFlagsModule.FFlagMomentsAvatarRecommendationActions
 local FFlagMomentsCommentLevelEventsModule = require(Moments.Flags.FFlagMomentsCommentLevelEvents)
+local FFlagMomentsNotInterestedModule = require(Moments.Flags.FFlagMomentsNotInterested)
 local EmitFeedCommentImpressionModule = if FFlagMomentsCommentLevelEventsModule then require(Moments.Analytics.emitFeedCommentImpression) else nil
 local EmitFeedCommentActionModule = if FFlagMomentsCommentLevelEventsModule then require(Moments.Analytics.emitFeedCommentAction) else nil
 local config = {
@@ -27,7 +28,8 @@ local config = {
 	CommentSectionOpen = if FFlagMomentsComments then ConstantsModule.RecommendationActionType.CommentSectionOpen else nil,
 	AvatarOutfitTryOn = if FFlagMomentsAvatarRecommendationActions then ConstantsModule.RecommendationActionType.AvatarOutfitTryOn else nil,
 	AvatarOutfitBuyScreenOpen = if FFlagMomentsAvatarRecommendationActions then ConstantsModule.RecommendationActionType.AvatarOutfitBuyScreenOpen else nil,
-	Purchase = if FFlagMomentsAvatarRecommendationActions then ConstantsModule.RecommendationActionType.Purchase else nil
+	Purchase = if FFlagMomentsAvatarRecommendationActions then ConstantsModule.RecommendationActionType.Purchase else nil,
+	NotInterested = if FFlagMomentsNotInterestedModule then ConstantsModule.RecommendationActionType.NotInterested else nil
 }
 local config1 = { AddFollow = true, RemoveFollow = true }
 local config2 = {
@@ -47,7 +49,7 @@ local function _(p1, p2)
 end
 
 return function(p1)
-	-- upvalues: EmitRecommendationImpressionModule (copy), config (copy), config1 (copy), config3 (copy), Analytics (copy), EmitRecommendationActionModule (copy), FFlagMomentsComments (copy), FFlagMomentsAvatarRecommendationActions (copy), FFlagMomentsCreatorFollowPreferenceModule (copy), EmitRecommendationPreferenceModule (copy), ConstantsModule (copy), config2 (copy), FFlagMomentsCommentLevelEventsModule (copy), EmitFeedCommentImpressionModule (copy), EmitFeedCommentActionModule (copy)
+	-- upvalues: EmitRecommendationImpressionModule (copy), config (copy), config1 (copy), config3 (copy), Analytics (copy), EmitRecommendationActionModule (copy), FFlagMomentsComments (copy), FFlagMomentsAvatarRecommendationActions (copy), FFlagMomentsNotInterestedModule (copy), FFlagMomentsCreatorFollowPreferenceModule (copy), EmitRecommendationPreferenceModule (copy), ConstantsModule (copy), config2 (copy), FFlagMomentsCommentLevelEventsModule (copy), EmitFeedCommentImpressionModule (copy), EmitFeedCommentActionModule (copy)
 	local GetMomentsSessionIdFunction = p1.getMomentsSessionId
 	local SignalTracker = p1.signalTracker
 	local FeedType = p1.feedType
@@ -70,7 +72,7 @@ return function(p1)
 			end
 		end,
 		logAction = function(p2, p3, p4)
-			-- upvalues: config (upval), SignalTracker (copy), config1 (upval), config3 (upval), Analytics (upval), EmitRecommendationActionModule (upval), FFlagMomentsComments (upval), GetMomentsSessionIdFunction (copy), FFlagMomentsAvatarRecommendationActions (upval), FeedType (copy)
+			-- upvalues: config (upval), SignalTracker (copy), config1 (upval), config3 (upval), Analytics (upval), EmitRecommendationActionModule (upval), FFlagMomentsComments (upval), GetMomentsSessionIdFunction (copy), FFlagMomentsAvatarRecommendationActions (upval), FFlagMomentsNotInterestedModule (upval), FeedType (copy)
 			local Entry = config[p2]
 			
 			if Entry == nil then
@@ -98,6 +100,8 @@ return function(p1)
 					avatarOutfitTryOnDurationSeconds = if FFlagMomentsAvatarRecommendationActions then p4.avatarOutfitTryOnDurationSeconds else nil,
 					avatarOutfitBuyScreenOpenDurationSeconds = if FFlagMomentsAvatarRecommendationActions then p4.avatarOutfitBuyScreenOpenDurationSeconds else nil,
 					robuxSpent = if FFlagMomentsAvatarRecommendationActions then p4.robuxSpent else nil,
+					notInterestedCategory = if FFlagMomentsNotInterestedModule then p4.notInterestedCategory else nil,
+					notInterestedComment = if FFlagMomentsNotInterestedModule then p4.notInterestedComment else nil,
 					feedType = FeedType
 				})
 				

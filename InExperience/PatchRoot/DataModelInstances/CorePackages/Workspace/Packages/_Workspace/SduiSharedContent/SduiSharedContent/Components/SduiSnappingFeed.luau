@@ -16,7 +16,7 @@ local FFlagSnapScrollOnSnapStart = SnapScrollModule.FFlagSnapScrollOnSnapStart
 local UseSnapScrollFunction = SnapScrollModule.useSnapScroll
 local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local SduiFeedContextModule = require(SduiSharedContent.Components.SduiFeedContext)
+local SduiFeedContext = require(Parent.SduiSharedUtilities).SduiFeedContext
 local UseSnappingFeedImpressionsModule = require(SduiSharedContent.Components.useSnappingFeedImpressions)
 local FIntSduiSnappingFeedDragDistancePercentModule: number = require(SduiSharedContent.Flags.FIntSduiSnappingFeedDragDistancePercent)
 local FIntSduiSnappingFeedFlickVelocityModule: number = require(SduiSharedContent.Flags.FIntSduiSnappingFeedFlickVelocity)
@@ -60,7 +60,7 @@ local function SnappingFeedPage(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: Frozen (copy), UseTokensFunction (copy), ReactModule (copy), AppCommonLibModule (copy), ResponsiveModule (copy), UsePreferencesFunction (copy), FFlagSnapScrollOnSnapStart (copy), UseSnappingFeedImpressionsModule (copy), UseSnapScrollFunction (copy), Frozen2 (copy), GuiService (copy), FindAnalyticsFieldFunction (copy), Frozen1 (copy), SduiBuilder (copy), SduiErrors (copy), SnappingFeedPage (copy), SduiFeedContextModule (copy)
+	-- upvalues: Frozen (copy), UseTokensFunction (copy), ReactModule (copy), AppCommonLibModule (copy), ResponsiveModule (copy), UsePreferencesFunction (copy), FFlagSnapScrollOnSnapStart (copy), UseSnappingFeedImpressionsModule (copy), UseSnapScrollFunction (copy), Frozen2 (copy), GuiService (copy), FindAnalyticsFieldFunction (copy), Frozen1 (copy), SduiBuilder (copy), SduiErrors (copy), SnappingFeedPage (copy), SduiFeedContext (copy)
 	local SduiContext = p1.sduiContext
 	local FeedItems = p1.feedItems or Frozen
 	local DebugName = p1.debugName or "SnappingFeed"
@@ -182,7 +182,7 @@ return ReactModule.memo(function(p1)
 	end
 	local BackgroundStyle = p1.backgroundStyle or UseTokensResult.Color.Surface.Surface_0
 	
-	return ReactModule.createElement(SduiFeedContextModule.Provider, {
+	return ReactModule.createElement(SduiFeedContext.Provider, {
 		value = ReactModule.useMemo(function()
 			-- upvalues: Current (copy), UseRefResult (copy)
 			return {

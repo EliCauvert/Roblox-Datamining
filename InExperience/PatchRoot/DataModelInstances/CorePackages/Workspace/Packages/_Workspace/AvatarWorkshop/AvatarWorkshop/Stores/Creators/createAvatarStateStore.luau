@@ -13,10 +13,14 @@ local EquipOutfitModule = require(AvatarWorkshop.Utils.equipOutfit)
 local _ = require(AvatarWorkshop.Utils.getOutfitKind)
 local IsWearingOutfitModule = require(AvatarWorkshop.Utils.isWearingOutfit)
 local SaveAvatarModule = require(AvatarWorkshop.Utils.saveAvatar)
+local FFlagAvatarWorkshopTelemetryModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopTelemetry)
+local TelemetryModule = require(AvatarWorkshop.Constants.Telemetry)
+local SendCounterModule = if FFlagAvatarWorkshopTelemetryModule then require(AvatarWorkshop.Telemetry.sendCounter) else nil
+local SendStatModule = if FFlagAvatarWorkshopTelemetryModule then require(AvatarWorkshop.Telemetry.sendStat) else nil
 local AssetTypeFromId = require(AvatarWorkshop.Constants.AvatarAssetTypeMappings).assetTypeFromId
 
 return function()
-	-- upvalues: CreateSignalFunction (copy), CreateComputedFunction (copy), AvatarInventoryModule (copy), CreateAvatarStateFromOutfitDetailModule (copy), HumanoidDescriptionAssetsModule (copy), BodyPartColorsModule (copy), AssetTypeFromId (copy), IsWearingOutfitModule (copy), EquipOutfitModule (copy), Players (copy), SaveAvatarModule (copy)
+	-- upvalues: CreateSignalFunction (copy), CreateComputedFunction (copy), AvatarInventoryModule (copy), CreateAvatarStateFromOutfitDetailModule (copy), HumanoidDescriptionAssetsModule (copy), BodyPartColorsModule (copy), AssetTypeFromId (copy), IsWearingOutfitModule (copy), EquipOutfitModule (copy), Players (copy), FFlagAvatarWorkshopTelemetryModule (copy), SendCounterModule (copy), TelemetryModule (copy), SaveAvatarModule (copy), SendStatModule (copy)
 	local Signal, Signal2 = CreateSignalFunction(nil)
 	local Computed = CreateComputedFunction(function(p1)
 		-- upvalues: Signal (copy)
@@ -320,46 +324,70 @@ return function()
 		equipEmote = equipEmote,
 		unequipEmote = unequipEmote,
 		save = function(): boolean
-			-- upvalues: Signal (copy), Signal1 (copy), SaveAvatarModule (upval), getDroppedAssetIds (copy), HumanoidDescriptionAssetsModule (upval), Signal2 (copy), editDescription (copy), Signal2_1 (copy), Signal2_3 (copy)
+			-- upvalues: Signal (copy), Signal1 (copy), FFlagAvatarWorkshopTelemetryModule (upval), SendCounterModule (upval), TelemetryModule (upval), SaveAvatarModule (upval), SendStatModule (upval), getDroppedAssetIds (copy), HumanoidDescriptionAssetsModule (upval), Signal2 (copy), editDescription (copy), Signal2_1 (copy), Signal2_3 (copy)
 			local SignalResult = Signal(false)
 			
 			if SignalResult == nil then
 				return false
 			end
 			if SignalResult == Signal1(false) then
+				if FFlagAvatarWorkshopTelemetryModule then
+					SendCounterModule(TelemetryModule.Counters.SaveAvatar, { status = TelemetryModule.Status.Unchanged })
+				end
 				return true
-			end
-			local SaveAvatarModuleResult, SaveAvatarModuleResult2 = SaveAvatarModule(SignalResult)
-			
-			if not SaveAvatarModuleResult then
-				return false
-			end
-			local Frozen = SignalResult
-			local DroppedAssetIds = if SaveAvatarModuleResult2 then getDroppedAssetIds(SignalResult.humanoidDescription, SaveAvatarModuleResult2) else nil
-			
-			if DroppedAssetIds then
-				local HumanoidDescription = SignalResult.humanoidDescription:Clone()
+			else
+				if FFlagAvatarWorkshopTelemetryModule then
+					SendCounterModule(TelemetryModule.Counters.SaveAvatar, { status = TelemetryModule.Status.Request })
+				end
+				local ClockTime = if FFlagAvatarWorkshopTelemetryModule then os.clock() else nil
+				local SaveAvatarModuleResult, SaveAvatarModuleResult2, SaveAvatarModuleResult3 = SaveAvatarModule(SignalResult)
 				
-				if HumanoidDescriptionAssetsModule.unequipAssetIds(HumanoidDescription, DroppedAssetIds) then
-					Frozen = table.freeze({
-						humanoidDescription = HumanoidDescription,
-						rigType = SignalResult.rigType,
-						gearId = SignalResult.gearId
-					})
+				if FFlagAvatarWorkshopTelemetryModule and ClockTime then
+					SendStatModule(TelemetryModule.Stats.SaveAvatarLatency, (os.clock() - ClockTime) * 1000)
 				end
-				if Signal(false) == SignalResult then
-					Signal2(Frozen)
+				if SaveAvatarModuleResult then
+					local Frozen = SignalResult
+					local DroppedAssetIds = if SaveAvatarModuleResult2 then getDroppedAssetIds(SignalResult.humanoidDescription, SaveAvatarModuleResult2) else nil
+					
+					if DroppedAssetIds then
+						local HumanoidDescription = SignalResult.humanoidDescription:Clone()
+						
+						if HumanoidDescriptionAssetsModule.unequipAssetIds(HumanoidDescription, DroppedAssetIds) then
+							Frozen = table.freeze({
+								humanoidDescription = HumanoidDescription,
+								rigType = SignalResult.rigType,
+								gearId = SignalResult.gearId
+							})
+						end
+						if Signal(false) == SignalResult then
+							Signal2(Frozen)
+						else
+							editDescription(function(p8)
+								-- upvalues: HumanoidDescriptionAssetsModule (upval), DroppedAssetIds (copy)
+								return HumanoidDescriptionAssetsModule.unequipAssetIds(p8, DroppedAssetIds)
+							end)
+						end
+					end
+					if FFlagAvatarWorkshopTelemetryModule then
+						SendCounterModule(TelemetryModule.Counters.SaveAvatar, {
+							status = TelemetryModule.Status.Success,
+							droppedAssets = if DroppedAssetIds then "true" else "false"
+						})
+					end
+					Signal2_1(Frozen)
+					Signal2_3(true)
+					
+					return true
 				else
-					editDescription(function(p8)
-						-- upvalues: HumanoidDescriptionAssetsModule (upval), DroppedAssetIds (copy)
-						return HumanoidDescriptionAssetsModule.unequipAssetIds(p8, DroppedAssetIds)
-					end)
+					if FFlagAvatarWorkshopTelemetryModule then
+						SendCounterModule(TelemetryModule.Counters.SaveAvatar, {
+							status = TelemetryModule.Status.Error,
+							message = SaveAvatarModuleResult3 or "Error"
+						})
+					end
+					return false
 				end
 			end
-			Signal2_1(Frozen)
-			Signal2_3(true)
-			
-			return true
 		end
 	}
 end

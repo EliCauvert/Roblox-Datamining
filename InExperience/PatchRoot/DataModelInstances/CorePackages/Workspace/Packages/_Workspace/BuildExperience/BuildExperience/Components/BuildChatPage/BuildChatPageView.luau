@@ -25,6 +25,7 @@ local ChatConstantsModule = require(BuildExperience.Chat.chatConstants)
 local ChatPermissionsContextModule = require(BuildExperience.Chat.ChatPermissionsContext)
 local ChatScrollAnchorContextModule = require(BuildExperience.Chat.ChatScrollAnchorContext)
 local _ = require(BuildExperience.Chat.chatTypes)
+local _ = require(BuildExperience.PromptQueue.PromptQueueUiTypes)
 local ChatCardEmphasisPositionProviderModule = require(BuildExperience.Components.Chat.ChatCardEmphasis.ChatCardEmphasisPositionProvider)
 local BuildEmptyStateModule = require(BuildExperience.Components.BuildEmptyState.BuildEmptyState)
 local BuildChatCarouselModule = require(BuildExperience.Components.BuildChatCarousel.BuildChatCarousel)
@@ -427,7 +428,8 @@ return function(p2)
 					canSendWhileResponding = p2.canSendWhileResponding,
 					isReadOnly = p2.isChatReadOnly,
 					onSend = p2.onSend,
-					onStop = p2.onStop
+					onStop = p2.onStop,
+					promptQueue = p2.promptQueue
 				})
 			})
 		}),

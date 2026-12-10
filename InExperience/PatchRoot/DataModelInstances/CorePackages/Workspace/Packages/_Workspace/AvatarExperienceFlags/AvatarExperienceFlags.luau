@@ -47,6 +47,7 @@
 	FFlagAXItemDetailsSduiFavorite = require(script.FFlagAXItemDetailsSduiFavorite),
 	FFlagAXItemDetailsSduiFillView = require(script.FFlagAXItemDetailsSduiFillView),
 	FFlagAXItemDetailsSduiBodyActions = require(script.FFlagAXItemDetailsSduiBodyActions),
+	FFlagAXItemDetailsSduiBodyCollectionLayout = require(script.FFlagAXItemDetailsSduiBodyCollectionLayout),
 	FFlagAXItemDetailsSduiDockedTitleCoversFade = require(script.FFlagAXItemDetailsSduiDockedTitleCoversFade),
 	FFlagAXItemDetailsSduiImpressionsAndExposure = require(script.FFlagAXItemDetailsSduiImpressionsAndExposure),
 	FFlagAXItemDetailsSduiTryOnSimpleView = require(script.FFlagAXItemDetailsSduiTryOnSimpleView),
@@ -193,6 +194,8 @@
 	FFlagAXInventorySearchRestoreSelection = require(script.FFlagAXInventorySearchRestoreSelection),
 	FFlagAXInventorySearchSendAllTabCategories = require(script.FFlagAXInventorySearchSendAllTabCategories),
 	FFlagAXInventorySearchUnifiedLogging = require(script.FFlagAXInventorySearchUnifiedLogging),
+	FFlagAXInventorySearchTTI = require(script.FFlagAXInventorySearchTTI),
+	FFlagAXFavoritesSavedLogging = require(script.FFlagAXFavoritesSavedLogging),
 	FFlagAXDurablesFooter = require(script.FFlagAXDurablesFooter),
 	FFlagAXTimedOptionsPopoverSkipFocusOnCursor = require(script.FFlagAXTimedOptionsPopoverSkipFocusOnCursor),
 	FFlagAXDurables2Option = require(script.FFlagAXDurables2Option),
@@ -491,5 +494,7 @@
 	FFlagAXDeepLinkItemDetailsFullPage = require(script.FFlagAXDeepLinkItemDetailsFullPage),
 	FFlagAXSduiSeeAllResponsiveColumns = require(script.FFlagAXSduiSeeAllResponsiveColumns),
 	FFlagAXDeferSeeAllBreakpointRefetch = require(script.FFlagAXDeferSeeAllBreakpointRefetch),
-	FFlagAXRestoreSduiSeeAllOnRemount = require(script.FFlagAXRestoreSduiSeeAllOnRemount)
+	FFlagAXRestoreSduiSeeAllOnRemount = require(script.FFlagAXRestoreSduiSeeAllOnRemount),
+	FFlagAXSduiCatalogFeedTopSpacer = require(script.FFlagAXSduiCatalogFeedTopSpacer),
+	FFlagAXSduiCatalogFeedDisableTopSpacer = require(script.FFlagAXSduiCatalogFeedDisableTopSpacer)
 }

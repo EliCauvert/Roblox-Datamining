@@ -5,6 +5,7 @@ local SignalsReactModule = require(Parent.SignalsReact)
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
+local FFlagMomentsFeedHeartReactionsModule = require(Moments.Flags.FFlagMomentsFeedHeartReactions)
 local FFlagMomentsCreatorAnalyticsModule = require(Moments.Flags.FFlagMomentsCreatorAnalytics)
 local FFlagMomentsReactionCountOpensPostInsightsModule = require(Moments.Flags.FFlagMomentsReactionCountOpensPostInsights)
 local FFlagMomentsReactionCountAnalyticsModule = require(Moments.Flags.FFlagMomentsReactionCountAnalytics)
@@ -21,6 +22,7 @@ local EventNames = MomentsCommonModule.Analytics.EventNames
 local FireAnalyticsEventFunction = MomentsCommonModule.Analytics.fireAnalyticsEvent
 local RecommendationSource = MomentsCommonModule.Analytics.RecommendationSource
 local MomentContextModule = require(script.Parent.Parent.Parent.MomentContext)
+local ReactionTruthTableModule = require(script.Parent.Parent.Parent.Reactions.reactionTruthTable)
 local ReactionsSheetModule = require(Moments.Components.ReactionsSheet)
 local GetColorStyleWithTransparencyModule = require(Moments.Utils.getColorStyleWithTransparency)
 local GetLocalUserIdModule = require(Moments.Utils.getLocalUserId)
@@ -34,12 +36,16 @@ local function _(p1: number): string
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), MomentContextModule (copy), ReactModule (copy), UseSignalBindingFunction (copy), UseSignalStateFunction (copy), GetColorStyleWithTransparencyModule (copy), FFlagMomentsReactionCountOpensPostInsightsModule (copy), UseFeedOptionalFunction (copy), FFlagMomentsCreatorAnalyticsModule (copy), GetLocalUserIdModule (copy), RecommendationSource (copy), GetFFlagMomentsCoachmarkPersistenceFunction (copy), DismissPostInsightsCoachmarkModule (copy), GetPostInsightsPageStoreModule (copy), FFlagMomentsReactionCountAnalyticsModule (copy), MakeFeedActionFieldsModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), ReactionModule (copy), ReactionSize (copy), View (copy), StateLayerAffordance (copy), Text (copy), ReactionsSheetModule (copy)
+	-- upvalues: UseTokensFunction (copy), MomentContextModule (copy), ReactModule (copy), UseSignalBindingFunction (copy), UseSignalStateFunction (copy), FFlagMomentsFeedHeartReactionsModule (copy), ReactionTruthTableModule (copy), GetColorStyleWithTransparencyModule (copy), FFlagMomentsReactionCountOpensPostInsightsModule (copy), UseFeedOptionalFunction (copy), FFlagMomentsCreatorAnalyticsModule (copy), GetLocalUserIdModule (copy), RecommendationSource (copy), GetFFlagMomentsCoachmarkPersistenceFunction (copy), DismissPostInsightsCoachmarkModule (copy), GetPostInsightsPageStoreModule (copy), FFlagMomentsReactionCountAnalyticsModule (copy), MakeFeedActionFieldsModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), ReactionModule (copy), ReactionSize (copy), View (copy), StateLayerAffordance (copy), Text (copy), ReactionsSheetModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseMomentResult = MomentContextModule.useMoment()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseSignalBindingResult = UseSignalBindingFunction(UseMomentResult.store.getReactionCount)
 	local UseSignalStateResult = UseSignalStateFunction(UseMomentResult.store.getIndividualReactionCounts)
+	local UseMemoResult = if FFlagMomentsFeedHeartReactionsModule then ReactModule.useMemo(function()
+		-- upvalues: ReactionTruthTableModule (upval), UseSignalStateResult (copy)
+		return ReactionTruthTableModule.foldDisplayReactionCounts(UseSignalStateResult)
+	end, { UseSignalStateResult }) else UseSignalStateResult
 	local AnimationRatio = UseMomentResult.animationRatio
 	local MapResult = AnimationRatio:map(function(p1)
 		-- upvalues: GetColorStyleWithTransparencyModule (upval), UseTokensResult (copy)
@@ -95,10 +101,10 @@ return ReactModule.memo(function(Frame)
 	end, { UseResult3 or false, Callback or false, UseResult }) else nil
 	local Elements = {}
 	
-	for i = 1, math.min(3, #UseSignalStateResult) do
+	for i = 1, math.min(3, #UseMemoResult) do
 		Elements["Reaction" .. i] = ReactModule.createElement(ReactionModule, {
 			LayoutOrder = i,
-			reactionType = UseSignalStateResult[i].reaction,
+			reactionType = UseMemoResult[i].reaction,
 			size = ReactionSize.Small,
 			imageStyle = MapResult
 		})
@@ -129,9 +135,6 @@ return ReactModule.memo(function(Frame)
 				end)
 			})
 		}),
-		Modal = if UseStateResult then ReactModule.createElement(ReactionsSheetModule, {
-			reactionCounts = UseSignalStateResult,
-			onClose = UseResult1
-		}) else nil
+		Modal = if UseStateResult then ReactModule.createElement(ReactionsSheetModule, { reactionCounts = UseMemoResult, onClose = UseResult1 }) else nil
 	})
 end)

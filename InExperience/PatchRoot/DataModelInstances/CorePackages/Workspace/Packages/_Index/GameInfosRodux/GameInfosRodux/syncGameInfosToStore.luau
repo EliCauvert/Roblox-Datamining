@@ -3,11 +3,12 @@ local CryoModule = require(Parent.Cryo)
 local DataHydrationModule = require(Parent.DataHydration)
 local _ = require(Parent.DiscoveryTypes)
 local TutilsModule = require(Parent.tutils)
-local FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon = require(Parent.SharedFlags).FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon
+local FFlagLuaAppNonSduiStandardTileIarcRatingIcon = require(Parent.SharedFlags).FFlagLuaAppNonSduiStandardTileIarcRatingIcon
+local v1 = if require(Parent.SharedFlags).FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon or FFlagLuaAppNonSduiStandardTileIarcRatingIcon then true else nil
 local config = { creator = true }
 
 local function toStoreItem(StoreItem)
-	-- upvalues: FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon (copy)
+	-- upvalues: v1 (copy)
 	return {
 		universeId = StoreItem.universeId,
 		rootPlaceId = StoreItem.placeId,
@@ -17,12 +18,12 @@ local function toStoreItem(StoreItem)
 		gameMinimumAge = StoreItem.minimumAge,
 		gameAgeDisplayName = StoreItem.ageRecommendationDisplayName,
 		creator = if StoreItem.creatorId or StoreItem.creatorName then { id = StoreItem.creatorId, name = StoreItem.creatorName } else nil,
-		ratingAuthority = if FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon then StoreItem.ratingAuthority else nil,
-		ageRatingDisplayText = if FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon then StoreItem.ageRatingDisplayText else nil,
-		ratingMinimizedIconContentId = if FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon then StoreItem.ratingMinimizedIconContentId else nil,
-		ratingMinimizedIconAspectRatio = if FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon then StoreItem.ratingMinimizedIconAspectRatio else nil,
-		ratingFullIconContentId = if FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon then StoreItem.ratingFullIconContentId else nil,
-		ratingFullIconAspectRatio = if FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon then StoreItem.ratingFullIconAspectRatio else nil
+		ratingAuthority = if v1 then StoreItem.ratingAuthority else nil,
+		ageRatingDisplayText = if v1 then StoreItem.ageRatingDisplayText else nil,
+		ratingMinimizedIconContentId = if v1 then StoreItem.ratingMinimizedIconContentId else nil,
+		ratingMinimizedIconAspectRatio = if v1 then StoreItem.ratingMinimizedIconAspectRatio else nil,
+		ratingFullIconContentId = if v1 then StoreItem.ratingFullIconContentId else nil,
+		ratingFullIconAspectRatio = if v1 then StoreItem.ratingFullIconAspectRatio else nil
 	}
 end
 

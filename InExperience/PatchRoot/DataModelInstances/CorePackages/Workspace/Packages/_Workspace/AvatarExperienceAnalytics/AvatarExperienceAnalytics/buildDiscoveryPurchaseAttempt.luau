@@ -5,13 +5,14 @@ local MutedErrorFunction = require(Parent.Loggers).mutedError
 local SendAXCounterV2Module = require(script.Parent.sendAXCounterV2)
 local _ = require(script.Parent.Generated.UnifiedEventTypes)
 local FFlagAXUnifiedEventStrictPayloads = require(Parent.AvatarExperienceFlags).FFlagAXUnifiedEventStrictPayloads
+local FFlagUserLibrary = require(Parent.SharedFlags).FFlagUserLibrary
 local _ = require(Parent.UnifiedEventEnums)
 
 return function(p1)
-	-- upvalues: UnifiedLoggingSurface (copy), MutedErrorFunction (copy), SendAXCounterV2Module (copy), UnifiedEventLogEnumsModule (copy), FFlagAXUnifiedEventStrictPayloads (copy)
+	-- upvalues: UnifiedLoggingSurface (copy), FFlagUserLibrary (copy), MutedErrorFunction (copy), SendAXCounterV2Module (copy), UnifiedEventLogEnumsModule (copy), FFlagAXUnifiedEventStrictPayloads (copy)
 	local Surface = p1.surface
 	
-	if Surface ~= UnifiedLoggingSurface.DISCOVERY_HOMEPAGE and Surface ~= UnifiedLoggingSurface.DISCOVERY_SEARCH_RESULTS or p1.hasWidgetAttribution then
+	if Surface ~= UnifiedLoggingSurface.DISCOVERY_HOMEPAGE and (Surface ~= UnifiedLoggingSurface.DISCOVERY_SEARCH_RESULTS and (not FFlagUserLibrary or Surface ~= UnifiedLoggingSurface.USER_LIBRARY)) or p1.hasWidgetAttribution then
 		return nil
 	elseif p1.itemId == nil then
 		local config = {

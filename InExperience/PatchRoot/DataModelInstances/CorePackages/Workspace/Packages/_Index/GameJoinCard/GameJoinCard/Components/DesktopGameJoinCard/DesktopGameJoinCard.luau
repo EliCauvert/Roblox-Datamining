@@ -31,9 +31,9 @@ local FFlagDesktopGameJoinCardGamepadSupport = SharedFlagsModule.FFlagDesktopGam
 local FFlagConsoleOpenGameJoinCard = SharedFlagsModule.FFlagConsoleOpenGameJoinCard
 local FFlagGameJoinCardContent = SharedFlagsModule.FFlagGameJoinCardContent
 local FFlagLuaAppAddTestIdsForArrow = SharedFlagsModule.FFlagLuaAppAddTestIdsForArrow
-local FFlagSocialPlayIarcRatingLogoDEV = SharedFlagsModule.FFlagSocialPlayIarcRatingLogo_DEV
+local FFlagSocialPlayIarcRatingLogo = SharedFlagsModule.FFlagSocialPlayIarcRatingLogo
 local FFlagExperienceGuidelinesRatingDisplayStoreModule = require(Parent.DataHydration.FFlagExperienceGuidelinesRatingDisplayStore)
-local UseGetFullRatingIcon = if FFlagSocialPlayIarcRatingLogoDEV and FFlagExperienceGuidelinesRatingDisplayStoreModule then require(Parent.SocialCommon).Hooks.useGetFullRatingIcon else nil
+local UseGetFullRatingIcon = if FFlagSocialPlayIarcRatingLogo and FFlagExperienceGuidelinesRatingDisplayStoreModule then require(Parent.SocialCommon).Hooks.useGetFullRatingIcon else nil
 local AppendIarcRatingIconFunction = require(Parent.SocialCommon).Components.appendIarcRatingIcon
 local UseGameJoinCardGamepadNavigationFunction = nil
 local AssignPrimaryFocusRefFunction = nil
@@ -47,10 +47,10 @@ local AgeCheckUpsellCTAModule = require(script.Parent.Parent.AgeCheckUpsellCTA)
 local _ = require(GameJoinCard.Components.Actions.Types)
 local BuildJoinCardActionsComponentModule = require(GameJoinCard.Components.Actions.buildJoinCardActionsComponent)
 local ContextCopyTextKeysModule = require(GameJoinCard.Components.Actions.ContextCopyTextKeys)
-local v1: number = if FFlagSocialPlayIarcRatingLogoDEV and FFlagExperienceGuidelinesRatingDisplayStoreModule then 300 else 260
+local v1: number = if FFlagSocialPlayIarcRatingLogo and FFlagExperienceGuidelinesRatingDisplayStoreModule then 300 else 260
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseScaledValueFunction (copy), v1 (copy), UseLocalizationFunction (copy), FFlagCoplayHistoryGameJoinCard (copy), ContextCopyTextKeysModule (copy), FFlagSocialPlayIarcRatingLogoDEV (copy), UseGetFullRatingIcon (copy), ReactModule (copy), GetBuilderIconForCurrentPlatformFunction (copy), ViewEDPsourceValues (copy), ViewProfileSourceValues (copy), ControlState (copy), FFlagConsoleOpenGameJoinCard (copy), FFlagDesktopGameJoinCardGamepadSupport (copy), UseGameJoinCardGamepadNavigationFunction (ref), UseComposedRefFunction (copy), FFlagJoinabilityCTARefactor (copy), FFlagGameJoinCardContent (copy), Skeleton (copy), Radius (copy), AssignPrimaryFocusRefFunction (ref), BuildJoinCardActionsComponentModule (copy), Button (copy), FFlagLuaAppAddTestIdsForArrow (copy), FFlagJoinabilityCTAContextCopy (copy), View (copy), AppendIarcRatingIconFunction (copy), Image (copy), FFlagBlockEDPClickthrough (copy), StateLayerAffordance (copy), Text (copy), Icon (copy), IconSize (copy), AgeCheckUpsellCTAModule (copy), ButtonVariant (copy), InputSize (copy), FoundationModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseScaledValueFunction (copy), v1 (copy), UseLocalizationFunction (copy), FFlagCoplayHistoryGameJoinCard (copy), ContextCopyTextKeysModule (copy), FFlagSocialPlayIarcRatingLogo (copy), UseGetFullRatingIcon (copy), ReactModule (copy), GetBuilderIconForCurrentPlatformFunction (copy), ViewEDPsourceValues (copy), ViewProfileSourceValues (copy), ControlState (copy), FFlagConsoleOpenGameJoinCard (copy), FFlagDesktopGameJoinCardGamepadSupport (copy), UseGameJoinCardGamepadNavigationFunction (ref), UseComposedRefFunction (copy), FFlagJoinabilityCTARefactor (copy), FFlagGameJoinCardContent (copy), Skeleton (copy), Radius (copy), AssignPrimaryFocusRefFunction (ref), BuildJoinCardActionsComponentModule (copy), Button (copy), FFlagLuaAppAddTestIdsForArrow (copy), FFlagJoinabilityCTAContextCopy (copy), View (copy), AppendIarcRatingIconFunction (copy), Image (copy), FFlagBlockEDPClickthrough (copy), StateLayerAffordance (copy), Text (copy), Icon (copy), IconSize (copy), AgeCheckUpsellCTAModule (copy), ButtonVariant (copy), InputSize (copy), FoundationModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseScaledValueResult = UseScaledValueFunction(v1)
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -71,7 +71,7 @@ return function(p1)
 	local v3 = nil
 	local Size1500 = 0
 	
-	if FFlagSocialPlayIarcRatingLogoDEV then
+	if FFlagSocialPlayIarcRatingLogo then
 		if UseGetFullRatingIcon ~= nil then
 			v2, v45 = UseGetFullRatingIcon(if p1.isOpen then p1.universeId else nil)
 		end
@@ -166,7 +166,7 @@ return function(p1)
 				Size = UDim2.fromOffset(UseScaledValueResult, 0),
 				AutomaticSize = Enum.AutomaticSize.Y,
 				LayoutOrder = LayoutOrder,
-				backgroundStyle = if FFlagSocialPlayIarcRatingLogoDEV then UseTokensResult.Color.OverMedia.OverMedia_100 else UseTokensResult.Color.OverMedia.OverMedia_300,
+				backgroundStyle = if FFlagSocialPlayIarcRatingLogo then UseTokensResult.Color.OverMedia.OverMedia_100 else UseTokensResult.Color.OverMedia.OverMedia_300,
 				ref = if RootRef == nil then p1.focusRootRef else UseComposedRefResult,
 				selectionGroup = if IsConsole then {
 					SelectionBehaviorUp = Enum.SelectionBehavior.Stop,
@@ -201,7 +201,7 @@ return function(p1)
 					TextContainer = ReactModule.createElement(View, {
 						tag = "col size-full-0 auto-y gap-xxsmall shrink align-x-left items-start",
 						LayoutOrder = 2,
-						ZIndex = if FFlagSocialPlayIarcRatingLogoDEV then 2 else nil,
+						ZIndex = if FFlagSocialPlayIarcRatingLogo then 2 else nil,
 						AutomaticSize = Enum.AutomaticSize.Y
 					}, {
 						GameInfo = ReactModule.createElement(View, {
@@ -241,7 +241,7 @@ return function(p1)
 								Label = ReactModule.createElement(Text, {
 									tag = "size-full-0 auto-y text-title-medium text-no-wrap text-align-x-left text-truncate-split content-emphasis",
 									Text = ExperienceName,
-									LayoutOrder = if FFlagSocialPlayIarcRatingLogoDEV then 1 else nil
+									LayoutOrder = if FFlagSocialPlayIarcRatingLogo then 1 else nil
 								})
 							})
 						}),

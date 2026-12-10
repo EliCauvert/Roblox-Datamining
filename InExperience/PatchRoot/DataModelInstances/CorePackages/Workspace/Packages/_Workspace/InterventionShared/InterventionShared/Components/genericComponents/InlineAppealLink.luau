@@ -2,6 +2,7 @@
 local Parent = InterventionShared.Parent
 local ReactModule = require(Parent.React)
 local ConstantsModule = require(InterventionShared.Utils.Constants)
+local _ = require(InterventionShared.Utils.Types)
 local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
 local UseTokensFunction = FoundationModule.Hooks.useTokens
@@ -10,16 +11,21 @@ local InlineLayout = InlineLayoutModule.Components.InlineLayout
 local LinkElement = InlineLayoutModule.Components.InlineLayoutElements.LinkElement
 local TextElement = InlineLayoutModule.Components.InlineLayoutElements.TextElement
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local FFlagUFRSupportDisclaimerVariantModule = require(InterventionShared.Flags.FFlagUFRSupportDisclaimerVariant)
 local config = { name = "u", attributes = {} }
+local config1 = {
+	SendFeedback = "Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback",
+	SendAppeal = "Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal"
+}
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), ConstantsModule (copy), TextElement (copy), LinkElement (copy), config (copy), ReactModule (copy), View (copy), InlineLayout (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagUFRSupportDisclaimerVariantModule (copy), config1 (copy), ConstantsModule (copy), UseLocalizationFunction (copy), TextElement (copy), LinkElement (copy), config (copy), ReactModule (copy), View (copy), InlineLayout (copy)
 	local UseTokensResult = UseTokensFunction()
 	local BodyMedium = UseTokensResult.Typography.BodyMedium
 	local Default = UseTokensResult.Color.Content.Default
 	local A, A2, A3 = UseLocalizationFunction({
 		disclaimer = {
-			ConstantsModule.localizationKeys.DisclaimerText,
+			(if FFlagUFRSupportDisclaimerVariantModule and Frame.disclaimerVariant then config1[Frame.disclaimerVariant] else nil) or ConstantsModule.localizationKeys.DisclaimerText,
 			startLink = "<a>",
 			endLink = "</a>"
 		}

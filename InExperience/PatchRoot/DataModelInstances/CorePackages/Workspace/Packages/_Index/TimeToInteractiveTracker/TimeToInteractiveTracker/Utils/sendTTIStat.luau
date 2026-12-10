@@ -11,6 +11,7 @@ local TtiDebugLogModule = require(script.Parent.ttiDebugLog)
 local UtilModule = require(script.Parent.Util)
 local FFlagTTITrackerMemoryTrackingModule = require(script.Parent.FFlagTTITrackerMemoryTracking)
 local FFlagTTIEventStreamPlaySessionContext = require(Parent.SharedFlags).FFlagTTIEventStreamPlaySessionContext
+local FFlagLuaAppEdpPrefetch = require(Parent.SharedFlags).FFlagLuaAppEdpPrefetch
 local _ = require(script.Parent.Parent.Stores.types)
 local TTIMetricsTableName = game:DefineFastString("TTIMetricsTableName", "marketplacePerformanceMetric")
 local AXTTIAddNumElementsRendered = game:DefineFastFlag("AXTTIAddNumElementsRendered", false)
@@ -36,7 +37,7 @@ local function getDefaultMetadata(MetaData)
 end
 
 return function(p1)
-	-- upvalues: RunService (copy), getDefaultMetadata (copy), Default (copy), UtilModule (copy), FFlagTTITrackerMemoryTrackingModule (copy), AXTTIAddNumElementsRendered (copy), HttpService (copy), FFlagTTIEventStreamPlaySessionContext (copy), NewResult (copy), TTIMetricsTableName (copy), TTIEmitPointsEvent (copy), config (copy), TtiDebugLogModule (copy)
+	-- upvalues: RunService (copy), getDefaultMetadata (copy), Default (copy), UtilModule (copy), FFlagTTITrackerMemoryTrackingModule (copy), FFlagLuaAppEdpPrefetch (copy), AXTTIAddNumElementsRendered (copy), HttpService (copy), FFlagTTIEventStreamPlaySessionContext (copy), NewResult (copy), TTIMetricsTableName (copy), TTIEmitPointsEvent (copy), config (copy), TtiDebugLogModule (copy)
 	if math.clamp(if p1.samplingRateOverride == nil then game:GetFastInt("TimeToInteractiveTrackerSampleRate") else p1.samplingRateOverride, 0, 1000) < math.random(1, 1000) and not RunService:IsStudio() then return end
 	local Tbl = {
 		description = "Stat to track Time-To-Interactive (TTI) latency metrics.",
@@ -86,6 +87,9 @@ return function(p1)
 		Tbl1.page = p1.metaData.page
 		Tbl1.opaquePage = p1.metaData.opaquePage
 		
+		if FFlagLuaAppEdpPrefetch then
+			Tbl1.prefetch = p1.metaData.prefetch
+		end
 		if AXTTIAddNumElementsRendered then
 			Tbl1.num_elements_rendered = p1.metaData.numElementsRendered
 		end

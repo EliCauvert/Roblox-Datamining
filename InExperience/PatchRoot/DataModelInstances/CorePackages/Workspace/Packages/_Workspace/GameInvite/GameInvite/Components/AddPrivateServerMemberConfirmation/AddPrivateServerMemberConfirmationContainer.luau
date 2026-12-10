@@ -1,0 +1,10 @@
+﻿local ReactModule = require(script:FindFirstAncestor("GameInvite").Parent.React)
+local AddPrivateServerMemberConfirmationViewModule = require(script.Parent.AddPrivateServerMemberConfirmationView)
+local UseAddPrivateServerMemberConfirmationViewModelModule = require(script.Parent.useAddPrivateServerMemberConfirmationViewModel)
+
+return function(p1)
+	-- upvalues: UseAddPrivateServerMemberConfirmationViewModelModule (copy), ReactModule (copy), AddPrivateServerMemberConfirmationViewModule (copy)
+	local UseAddPrivateServerMemberConfirmationViewModelModuleResult = UseAddPrivateServerMemberConfirmationViewModelModule(p1)
+	
+	return if UseAddPrivateServerMemberConfirmationViewModelModuleResult == nil then nil else ReactModule.createElement(AddPrivateServerMemberConfirmationViewModule, UseAddPrivateServerMemberConfirmationViewModelModuleResult)
+end

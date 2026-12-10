@@ -7,6 +7,7 @@ local ChatOpenTelemetryModule = require(script.Parent.chatOpenTelemetry)
 local ExperimentOverrideModule = require(script.Parent.experimentOverride)
 local GetFundingErrorModule = require(script.Parent.getFundingError)
 local SendConfigurationModule = require(script.Parent.sendConfiguration)
+local FFlagBuildExperiencePromptQueueModule = require(script.Parent.FFlagBuildExperiencePromptQueue)
 local FFlagDataHydrationAccountReset = SharedFlagsModule.FFlagDataHydrationAccountReset
 local FFlagBuildExperienceChatOpenId = SharedFlagsModule.FFlagBuildExperienceChatOpenId
 local FFlagBuildExperienceAdvancedPreviewSpecs = SharedFlagsModule.FFlagBuildExperienceAdvancedPreviewSpecs
@@ -23,15 +24,16 @@ local _ = require(script.Parent.ChatSession.sessionDeps)
 local FFlagBuildExperiencePromptFailureTelemetry = SharedFlagsModule.FFlagBuildExperiencePromptFailureTelemetry
 
 return function(Deps, UniverseId, PlaceId, p1)
-	-- upvalues: SessionScalarStateModule (copy), ConstantsModule (copy), SessionHistoryCacheModule (copy), ExperimentOverrideModule (copy), ChatOpenTelemetryModule (copy), SessionHistoryMergeModule (copy), SignalsModule (copy), HistoryPageUtilsModule (copy), FFlagDataHydrationAccountReset (copy), HistoryLoaderModule (copy), HistoryPollingModule (copy), AcpProtocolModule (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), ClassifyRequestFailureModule (copy), FFlagBuildExperienceChatOpenId (copy), GetFundingErrorModule (copy), FFlagBuildExperienceAdvancedPreviewSpecs (copy), SendConfigurationModule (copy), SendPromptModule (copy)
+	-- upvalues: SessionScalarStateModule (copy), ConstantsModule (copy), SessionHistoryCacheModule (copy), ExperimentOverrideModule (copy), ChatOpenTelemetryModule (copy), SessionHistoryMergeModule (copy), SignalsModule (copy), HistoryPageUtilsModule (copy), FFlagDataHydrationAccountReset (copy), FFlagBuildExperiencePromptQueueModule (copy), HistoryLoaderModule (copy), HistoryPollingModule (copy), AcpProtocolModule (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), ClassifyRequestFailureModule (copy), FFlagBuildExperienceChatOpenId (copy), GetFundingErrorModule (copy), FFlagBuildExperienceAdvancedPreviewSpecs (copy), SendConfigurationModule (copy), SendPromptModule (copy)
 	local LoadedBySequenceId = {}
 	local OverlayBySequenceId = {}
 	local SessionScalarState = SessionScalarStateModule.createSessionScalarState(p1)
+	local Count = 0
 	local Callback = nil
 	local RpcTimeoutSeconds = Deps.rpcTimeoutSeconds or ConstantsModule.getRpcTimeoutSeconds()
 	local SessionHistoryCache = SessionHistoryCacheModule.createSessionHistoryCache()
 	local Generation = 0
-	local Count = 0
+	local Count1 = 0
 	local v1 = 0
 	local PendingExperimentKey = nil
 	local Experiment = nil
@@ -113,7 +115,7 @@ return function(Deps, UniverseId, PlaceId, p1)
 	end
 	
 	local function setCasSessionIdInternal(SessionId)
-		-- upvalues: SessionScalarState (copy), Generation (ref), FFlagDataHydrationAccountReset (upval), snapshotActiveSession (copy), SessionHistoryCache (copy), ExperimentOverrideModule (upval), PendingExperimentKey (ref), LoadedBySequenceId (ref), OverlayBySequenceId (ref), Signal2 (copy), buildMergedHistory (copy), Deps (copy), clearActiveSessionState (copy)
+		-- upvalues: SessionScalarState (copy), Generation (ref), FFlagDataHydrationAccountReset (upval), FFlagBuildExperiencePromptQueueModule (upval), Count (ref), snapshotActiveSession (copy), SessionHistoryCache (copy), ExperimentOverrideModule (upval), PendingExperimentKey (ref), LoadedBySequenceId (ref), OverlayBySequenceId (ref), Signal2 (copy), buildMergedHistory (copy), Deps (copy), clearActiveSessionState (copy)
 		if SessionId == "" then return end
 		if SessionScalarState.getCasSessionId(false) == SessionId then return end
 		Generation += 1
@@ -121,6 +123,10 @@ return function(Deps, UniverseId, PlaceId, p1)
 		if FFlagDataHydrationAccountReset then
 			SessionScalarState.setModels(nil)
 			SessionScalarState.setHasObservedModels(false)
+		end
+		if FFlagBuildExperiencePromptQueueModule then
+			SessionScalarState.setQueueCapability(nil)
+			Count = 0
 		end
 		local CasSessionId = SessionScalarState.getCasSessionId(false)
 		
@@ -186,6 +192,24 @@ return function(Deps, UniverseId, PlaceId, p1)
 		SessionScalarState.setHasObservedModels(true)
 	end
 	
+	local function publishQueueCapability(p2, Enabled)
+		-- upvalues: Count (ref), SessionScalarState (copy)
+		local Roblox = if p2 and p2._meta then p2._meta._roblox else nil
+		local Queue = if Roblox then Roblox.queue else nil
+		
+		if typeof(Queue) == "table" and typeof(Queue.v) == "number" then
+			Count = 0
+			SessionScalarState.setQueueCapability(Queue)
+			
+			return
+		end
+		Count += 1
+		
+		if Enabled == true or Count >= 2 then
+			SessionScalarState.setQueueCapability(nil)
+		end
+	end
+	
 	local function publishExperiment(CasSessionId, p2)
 		-- upvalues: ExperimentOverrideModule (upval), FFlagDataHydrationAccountReset (upval)
 		if not ExperimentOverrideModule.isEnabled() then return end
@@ -204,10 +228,10 @@ return function(Deps, UniverseId, PlaceId, p1)
 	end
 	
 	local function loadSession(CasSessionId, HistoryPageToken, Callback, p2)
-		-- upvalues: Generation (ref), Count (ref), SessionScalarState (copy), Deps (copy), HistoryPageUtilsModule (upval), RpcTimeoutSeconds (copy), v1 (ref), publishExperiment (copy)
+		-- upvalues: Generation (ref), Count1 (ref), SessionScalarState (copy), Deps (copy), HistoryPageUtilsModule (upval), RpcTimeoutSeconds (copy), FFlagBuildExperiencePromptQueueModule (upval), publishQueueCapability (copy), v1 (ref), publishExperiment (copy)
 		local Generation1 = Generation
-		Count += 1
-		local Count1: number = Count
+		Count1 += 1
+		local Count: number = Count1
 		
 		local function isStale()
 			-- upvalues: Callback (copy), Generation1 (copy), Generation (upval), SessionScalarState (upval), CasSessionId (copy)
@@ -226,8 +250,11 @@ return function(Deps, UniverseId, PlaceId, p1)
 		if Callback() or (Generation1 ~= Generation or SessionScalarState.getCasSessionId(false) ~= CasSessionId) then
 			return { status = "pending" }
 		end
-		if AwaitRequestStateResult.status == "succeeded" and v1 < Count1 then
-			v1 = Count1
+		if FFlagBuildExperiencePromptQueueModule and HistoryPageToken == nil and AwaitRequestStateResult.status == "succeeded" then
+			publishQueueCapability(AwaitRequestStateResult.result)
+		end
+		if AwaitRequestStateResult.status == "succeeded" and v1 < Count then
+			v1 = Count
 			local Result = AwaitRequestStateResult.result
 			local Roblox = if Result and Result._meta then Result._meta._roblox else nil
 			SessionScalarState.setModels(if Roblox then Roblox.models else nil)
@@ -285,7 +312,14 @@ return function(Deps, UniverseId, PlaceId, p1)
 			-- upvalues: Generation (ref)
 			return Generation
 		end,
-		onInitialSessionLoad = publishExperiment
+		onInitialSessionLoad = function(CasSessionId, p2)
+			-- upvalues: publishExperiment (copy), FFlagBuildExperiencePromptQueueModule (upval), SessionScalarState (copy), publishQueueCapability (copy)
+			publishExperiment(CasSessionId, p2)
+			
+			if FFlagBuildExperiencePromptQueueModule and SessionScalarState.getCasSessionId(false) == CasSessionId then
+				publishQueueCapability(p2)
+			end
+		end
 	}, if FFlagDataHydrationAccountReset then loadSession else nil)
 	local HistoryPolling = HistoryPollingModule.createHistoryPolling({
 		deps = Deps,
@@ -331,7 +365,7 @@ return function(Deps, UniverseId, PlaceId, p1)
 	end
 	
 	local function createCasSession(Model, Callback, p2, Callback1, p3)
-		-- upvalues: Generation (ref), FFlagDataHydrationAccountReset (upval), Experiment (ref), SessionScalarState (copy), UniverseId (copy), PlaceId (copy), ensureInitialized (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), Deps (copy), FFlagBuildExperienceChatOpenId (upval), HistoryPageUtilsModule (upval), RpcTimeoutSeconds (copy), GetFundingErrorModule (upval), ClassifyRequestFailureModule (upval), ExperimentOverrideModule (upval), PendingExperimentKey (ref), FFlagBuildExperienceAdvancedPreviewSpecs (upval), SendConfigurationModule (upval), setCasSessionIdInternal (copy)
+		-- upvalues: Generation (ref), FFlagDataHydrationAccountReset (upval), Experiment (ref), SessionScalarState (copy), UniverseId (copy), PlaceId (copy), ensureInitialized (copy), FFlagBuildExperiencePromptFailureTelemetry (upval), Deps (copy), FFlagBuildExperienceChatOpenId (upval), HistoryPageUtilsModule (upval), RpcTimeoutSeconds (copy), GetFundingErrorModule (upval), ClassifyRequestFailureModule (upval), ExperimentOverrideModule (upval), PendingExperimentKey (ref), FFlagBuildExperienceAdvancedPreviewSpecs (upval), SendConfigurationModule (upval), setCasSessionIdInternal (copy), FFlagBuildExperiencePromptQueueModule (upval), Count (ref)
 		local Generation1 = Generation
 		
 		local function isStale()
@@ -411,6 +445,18 @@ return function(Deps, UniverseId, PlaceId, p1)
 				local Roblox = if Result and Result._meta then Result._meta._roblox else nil
 				SessionScalarState.setModels(if Roblox then Roblox.models else nil)
 				SessionScalarState.setHasObservedModels(true)
+			end
+			if FFlagBuildExperiencePromptQueueModule then
+				local Roblox = if Result and Result._meta then Result._meta._roblox else nil
+				local Queue = if Roblox then Roblox.queue else nil
+				
+				if typeof(Queue) == "table" and typeof(Queue.v) == "number" then
+					Count = 0
+					SessionScalarState.setQueueCapability(Queue)
+				else
+					Count += 1
+					SessionScalarState.setQueueCapability(nil)
+				end
 			end
 			return SessionId, nil
 		else
@@ -747,6 +793,7 @@ return function(Deps, UniverseId, PlaceId, p1)
 	return {
 		getModels = SessionScalarState.getModels,
 		hasObservedModels = SessionScalarState.hasObservedModels,
+		getQueueCapability = SessionScalarState.getQueueCapability,
 		prepareSession = if FFlagDataHydrationAccountReset then prepareSession else nil,
 		universeId = UniverseId,
 		placeId = PlaceId,

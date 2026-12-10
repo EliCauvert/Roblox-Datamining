@@ -14,34 +14,37 @@ local FFlagBuildLibraryAttachPhotosAndFilesModule = require(BuildExperience.Flag
 local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
 local _ = require(BuildExperience.Telemetry.attachmentTelemetry)
 local _ = require(BuildExperience.Components.ModelPicker.ModelPickerTypes)
+local _ = require(BuildExperience.PromptQueue.PromptQueueUiTypes)
+local GetPromptQueueViewKeyModule = require(BuildExperience.PromptQueue.getPromptQueueViewKey)
+local FFlagBuildExperiencePromptQueueModule = require(BuildExperience.Flags.FFlagBuildExperiencePromptQueue)
 
-return function(Current, p1, IsReadOnly, ModelPicker)
-	-- upvalues: GetLibraryStoreModule (copy), SignalsReactModule (copy), ReactModule (copy), LibraryTypesModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy), FFlagBuildExperienceComposerDictationModule (copy)
+return function(Current, p1, IsReadOnly, ModelPicker, p2)
+	-- upvalues: GetLibraryStoreModule (copy), SignalsReactModule (copy), ReactModule (copy), LibraryTypesModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), FFlagBuildExperiencePromptQueueModule (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy), FFlagBuildExperienceComposerDictationModule (copy), GetPromptQueueViewKeyModule (copy)
 	local LibraryStoreModule = GetLibraryStoreModule()
 	local UseSignalStateResult = SignalsReactModule.useSignalState(LibraryStoreModule.getChatResourceRequest)
 	local UseRefResult = ReactModule.useRef(0)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseRefResult2 = ReactModule.useRef(Current)
 	UseRefResult2.current = Current
-	local UseResult = ReactModule.useCallback(function(p2, p3, p4): boolean
+	local UseResult = ReactModule.useCallback(function(p3, p4, p5): boolean
 		-- upvalues: UseRefResult2 (copy), LibraryTypesModule (upval), FFlagBuildChatAttachmentTelemetryModule (upval)
 		local Current = UseRefResult2.current
-		local ResourceAttachment = LibraryTypesModule.toResourceAttachment(p2)
+		local ResourceAttachment = LibraryTypesModule.toResourceAttachment(p3)
 		
 		if Current.findComposerResourceAttachmentIndexByUri(ResourceAttachment.uri) ~= nil then
 			return false
 		end
 		if FFlagBuildChatAttachmentTelemetryModule then
-			Current.addComposerResourceAttachment(ResourceAttachment, p3, p4)
+			Current.addComposerResourceAttachment(ResourceAttachment, p4, p5)
 		else
 			Current.addComposerResourceAttachment(ResourceAttachment)
 		end
 		return true
 	end, {})
-	local UseResult1 = ReactModule.useCallback(function(p2): boolean
+	local UseResult1 = ReactModule.useCallback(function(p3): boolean
 		-- upvalues: UseRefResult2 (copy), LibraryTypesModule (upval)
 		local Current = UseRefResult2.current
-		local ComposerResourceAttachmentIndexByUri = Current.findComposerResourceAttachmentIndexByUri(LibraryTypesModule.toResourceUri(p2))
+		local ComposerResourceAttachmentIndexByUri = Current.findComposerResourceAttachmentIndexByUri(LibraryTypesModule.toResourceUri(p3))
 		
 		if ComposerResourceAttachmentIndexByUri == nil then
 			return false
@@ -51,7 +54,9 @@ return function(Current, p1, IsReadOnly, ModelPicker)
 			return true
 		end
 	end, {})
-	local IsComposerSendBlocked = Current.isComposerSendBlocked or Current.isAssistantResponding and #Current.composerResourceAttachments > 0
+	local PromptQueue = if FFlagBuildExperiencePromptQueueModule then p2 else nil
+	local QueuesWhileResponding = PromptQueue ~= nil and PromptQueue.queuesWhileResponding
+	local IsComposerSendBlocked = Current.isComposerSendBlocked or Current.isAssistantResponding and (#Current.composerResourceAttachments > 0 and not QueuesWhileResponding)
 	local AnswerForm = Current.answerForm
 	local LocalToolActions = Current.localToolActions
 	local SubmitAnswerText = Current.submitAnswerText
@@ -94,7 +99,7 @@ return function(Current, p1, IsReadOnly, ModelPicker)
 		UseResult1, Current.textBoxRef
 	})
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: ModelPicker (copy), AnswerForm (copy), LocalToolActions (copy), SubmitAnswerText (copy), Current (copy), UseResult (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (upval), FFlagBuildChatAttachTextFilesModule (upval), FFlagBuildChatAttachPhotosModule (upval), UseResult1 (copy), IsComposerSendBlocked (copy), IsReadOnly (copy), FFlagBuildExperienceComposerDictationModule (upval), FFlagBuildChatAttachmentTelemetryModule (upval), UseRefResult1 (copy), LibraryStoreModule (copy)
+		-- upvalues: ModelPicker (copy), AnswerForm (copy), LocalToolActions (copy), SubmitAnswerText (copy), Current (copy), UseResult (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (upval), FFlagBuildChatAttachTextFilesModule (upval), FFlagBuildChatAttachPhotosModule (upval), UseResult1 (copy), IsComposerSendBlocked (copy), IsReadOnly (copy), PromptQueue (copy), FFlagBuildExperienceComposerDictationModule (upval), FFlagBuildChatAttachmentTelemetryModule (upval), UseRefResult1 (copy), LibraryStoreModule (copy)
 		local Current1 = {
 			tracksExternalText = true,
 			modelPicker = ModelPicker,
@@ -119,8 +124,9 @@ return function(Current, p1, IsReadOnly, ModelPicker)
 			isAssistantResponding = Current.isAssistantResponding,
 			canStopAssistantResponse = Current.canStopAssistantResponse,
 			canSendWhileResponding = Current.canSendWhileResponding,
-			onSend = Current.sendMessage,
+			onSend = if PromptQueue == nil then Current.sendMessage else PromptQueue.onSend,
 			onStop = Current.stopAssistantResponse,
+			promptQueue = PromptQueue,
 			currentSessionId = if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then Current.currentSessionId else nil
 		}
 		UseRefResult1.current = Current1
@@ -137,6 +143,14 @@ return function(Current, p1, IsReadOnly, ModelPicker)
 		Current.isAssistantResponding, Current.canStopAssistantResponse,
 		Current.canSendWhileResponding, Current.sendMessage,
 		Current.stopAssistantResponse,
+		if FFlagBuildExperiencePromptQueueModule then GetPromptQueueViewKeyModule(PromptQueue) else false,
+		PromptQueue ~= nil and PromptQueue.onSend,
+		PromptQueue ~= nil and PromptQueue.onQueue,
+		PromptQueue ~= nil and PromptQueue.onRemove,
+		PromptQueue ~= nil and PromptQueue.onEdit,
+		PromptQueue ~= nil and PromptQueue.onSteer,
+		PromptQueue ~= nil and PromptQueue.onMove,
+		PromptQueue ~= nil and PromptQueue.isEditDisabled, QueuesWhileResponding,
 		if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then Current.currentSessionId else nil
 	})
 	ReactModule.useEffect(function()

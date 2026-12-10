@@ -6,8 +6,6 @@ local InterventionAnalytics = require(Parent.InterventionShared).InterventionAna
 local InterventionTreatmentShownSignal = require(Parent.InterventionShared).Signals.interventionTreatmentShownSignal
 local PartyChatTimeoutReceivedSignal = require(Parent.InterventionShared).Signals.partyChatTimeoutReceivedSignal
 local ShowFeatureRestrictionFromRealtimeModule = require(Parent.UniversalFeatureRestrictions.showFeatureRestrictionFromRealtime)
-local FFlagAppChatReactiveFeatureRestrictions = require(Parent.SharedFlags).FFlagAppChatReactiveFeatureRestrictions
-local FFlagAppChatUniversalFeatureRestriction = require(Parent.SharedFlags).FFlagAppChatUniversalFeatureRestriction
 local _ = require(InExperienceIntervention.Utils.Types)
 
 local function onPartyChatTimeoutUFRShown()
@@ -36,25 +34,13 @@ return {
 		-- upvalues: Constants (copy)
 		return p1.type == Constants.NotificationDialogType.Timeout and p1.abuseVector == Constants.AbuseVectorType.PartyChat
 	end,
-	onTriggerVisualTreatment = function(Callback: (any) -> (), Detail)
-		-- upvalues: FFlagAppChatUniversalFeatureRestriction (copy), ShowFeatureRestrictionFromRealtimeModule (copy), AbuseVectorModule (copy), onPartyChatTimeoutUFRAppeal (copy), onPartyChatTimeoutUFRShown (copy), FFlagAppChatReactiveFeatureRestrictions (copy), onPartyChatTimeoutAcknowledgementSuccess (copy), Constants (copy)
-		if FFlagAppChatUniversalFeatureRestriction then
-			ShowFeatureRestrictionFromRealtimeModule(AbuseVectorModule.PartyChat, Detail, {
-				onAppeal = onPartyChatTimeoutUFRAppeal,
-				onShown = onPartyChatTimeoutUFRShown,
-				onAcknowledgementSuccess = if FFlagAppChatReactiveFeatureRestrictions then onPartyChatTimeoutAcknowledgementSuccess else nil
-			})
-			
-			return
-		else
-			Callback({
-				isShown = true,
-				type = Constants.UIStateActions.ToggleNotificationDialog,
-				treatmentType = Constants.TreatmentType.PartyChatTimeoutDialog,
-				endTime = DateTime.now().UnixTimestamp + Detail.timeoutDurationSeconds,
-				detail = Detail
-			})
-		end
+	onTriggerVisualTreatment = function(_, p1)
+		-- upvalues: ShowFeatureRestrictionFromRealtimeModule (copy), AbuseVectorModule (copy), onPartyChatTimeoutUFRAppeal (copy), onPartyChatTimeoutUFRShown (copy), onPartyChatTimeoutAcknowledgementSuccess (copy)
+		ShowFeatureRestrictionFromRealtimeModule(AbuseVectorModule.PartyChat, p1, {
+			onAppeal = onPartyChatTimeoutUFRAppeal,
+			onShown = onPartyChatTimeoutUFRShown,
+			onAcknowledgementSuccess = onPartyChatTimeoutAcknowledgementSuccess
+		})
 	end,
 	onTriggerBehavioralTreatment = function(p1)
 		-- upvalues: PartyChatTimeoutReceivedSignal (copy)

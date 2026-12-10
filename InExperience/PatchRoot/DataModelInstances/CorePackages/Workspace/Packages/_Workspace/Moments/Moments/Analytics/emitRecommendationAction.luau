@@ -6,6 +6,7 @@ local FFlagMomentsAvatarRecommendationActions = SharedFlagsModule.FFlagMomentsAv
 local _ = require(script.Parent.RecommendationContentType)
 local _ = require(Moments.Enums.MomentsFeedType)
 local FFlagMomentsRecommendationFeedTypeModule = require(Moments.Flags.FFlagMomentsRecommendationFeedType)
+local FFlagMomentsNotInterestedModule = require(Moments.Flags.FFlagMomentsNotInterested)
 local config = {
 	eventName = "RecommendationActionEvent",
 	throttlingPercentage = 10000,
@@ -15,7 +16,7 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: ConstantsModule (copy), FFlagMomentsRecommendationFeedTypeModule (copy), config (copy), FFlagMomentsComments (copy), FFlagMomentsAvatarRecommendationActions (copy)
+	-- upvalues: ConstantsModule (copy), FFlagMomentsRecommendationFeedTypeModule (copy), config (copy), FFlagMomentsComments (copy), FFlagMomentsAvatarRecommendationActions (copy), FFlagMomentsNotInterestedModule (copy)
 	local HttpService = game:GetService("HttpService")
 	local Guid = if p1.actionType == ConstantsModule.RecommendationActionType.Play then HttpService:GenerateGUID(false) else nil
 	game:GetService("TelemetryService"):LogEvent(config, {
@@ -40,6 +41,8 @@ return function(p1)
 			avatar_outfit_try_on_duration_seconds = if FFlagMomentsAvatarRecommendationActions and p1.avatarOutfitTryOnDurationSeconds ~= nil then tostring(p1.avatarOutfitTryOnDurationSeconds) else nil,
 			avatar_outfit_buy_screen_open_duration_seconds = if FFlagMomentsAvatarRecommendationActions and p1.avatarOutfitBuyScreenOpenDurationSeconds ~= nil then tostring(p1.avatarOutfitBuyScreenOpenDurationSeconds) else nil,
 			robux_spent = if FFlagMomentsAvatarRecommendationActions and p1.robuxSpent ~= nil then tostring(p1.robuxSpent) else nil,
+			not_interested_category = if FFlagMomentsNotInterestedModule then p1.notInterestedCategory else nil,
+			not_interested_comment = if FFlagMomentsNotInterestedModule then p1.notInterestedComment else nil,
 			action_weight = if p1.actionWeight then tostring(p1.actionWeight) else nil,
 			moments_play_intent_id = Guid,
 			content_type = p1.contentType,

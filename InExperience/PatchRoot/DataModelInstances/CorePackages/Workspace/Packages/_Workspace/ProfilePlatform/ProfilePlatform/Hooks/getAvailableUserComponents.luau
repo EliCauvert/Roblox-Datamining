@@ -79,7 +79,10 @@ return function(OffNetworkFriendRequest, p1)
 		}
 		table.insert(List, { component = EnumsModule.Components.ProfileBackground })
 	end
-	if Inverted or FFlagProfilePlatformEnableFavoriteExperiencesModule and (not FFlagProfilePlatformEnableVRModule or p1 and p1.areWebViewsSupported) then
+	if FFlagLuaProfileWebParity and Inverted then
+		table.insert(List, { component = EnumsModule.Components.FavoriteExperiences })
+		table.insert(List, { component = EnumsModule.Components.PlayerBadges })
+	elseif FFlagProfilePlatformEnableFavoriteExperiencesModule and (not FFlagProfilePlatformEnableVRModule or p1 and p1.areWebViewsSupported) then
 		table.insert(List, { component = EnumsModule.Components.FavoriteExperiences })
 	end
 	if FFlagProfilePlatformEnableInventory and (not FFlagProfilePlatformEnableVRModule or p1 and p1.areWebViewsSupported) then

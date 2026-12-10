@@ -574,6 +574,7 @@ CommonUI.Features.Label.GiftCards,ギフトカードを購入
 CommonUI.Features.Label.Groups,コミュニティ
 CommonUI.Features.Label.HelpAndSafety,ヘルプと安全
 CommonUI.Features.Label.Home,ホーム
+CommonUI.Features.Label.Inbox,受信トレイ
 CommonUI.Features.Label.Inventory,持ち物
 CommonUI.Features.Label.InviteConnections,つながっている人を招待
 CommonUI.Features.Label.Learn,学ぶ
@@ -2161,6 +2162,7 @@ Feature.AvatarWorkshop.Message.LoadMoreItemsError,これ以上のアイテムを
 Feature.AvatarWorkshop.Message.NoItemsOwned,ここにはまだ所有するアイテムがありません。
 Feature.AvatarWorkshop.Message.PinAvatarError,不明なエラーが発生しました。アバターはピン留めされていません。
 Feature.AvatarWorkshop.Message.UnpinAvatarError,不明なエラーが発生しました。アバターのピン留めは外されていません。
+Feature.AvatarWorkshop.Message.UsesPresetAvatars,このゲームではプリセットアバターが使用されています
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,外部ブラウザを開いて、簡単な自撮り写真を撮り、人間であることを確認してください。
@@ -2672,6 +2674,7 @@ Feature.Build.Message.FailedWithTitle,{TITLE}を実行できませんでした
 Feature.Build.Message.FilePickerGenericError,
 Feature.Build.Message.FileTypesNotSupported,一部のファイルは追加されません。別のファイル形式をお試しください。
 Feature.Build.Message.FilesExceedSizeLimit,1つ以上のファイルが上限（{size}）を超えています。
+Feature.Build.Message.FilesTrunatedSingular,1つのファイルを追加しました。残りのファイルは次のメッセージで追加してください。
 Feature.Build.Message.FilesTruncated,{count}個のファイルを追加しました。残りのファイルは次のメッセージで追加してください。
 Feature.Build.Message.FinishedTitle,{TITLE}が完了しました
 Feature.Build.Message.FriendsLoadFailed,友達を読み込めませんでした。もう一度お試しください。
@@ -2684,6 +2687,7 @@ Feature.Build.Message.ImageModRejected,一部の画像は当社のルールに�
 Feature.Build.Message.ImageUploadFailed,画像をアップロードできませんでした。もう一度お試しください。
 Feature.Build.Message.ImageUploadFailedClickRetry,一部の画像をアップロードできませんでした。クリックしてもう一度お試しください。
 Feature.Build.Message.ImageUploadFailedTapRetry,一部の画像をアップロードできませんでした。タップしてもう一度お試しください。
+Feature.Build.Message.ImagesTrunatedSingular,1つの画像を追加しました。残りのファイルは次のメッセージで追加してください。
 Feature.Build.Message.ImagesTruncated,{count}枚の画像を追加しました。残りの画像は次のメッセージで追加してください。
 Feature.Build.Message.InvalidMessage,メッセージに問題が発生しました。編集してから、もう一度お試しください。
 Feature.Build.Message.InvitesLoadFailed,招待を読み込めませんでした
@@ -3993,7 +3997,6 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,テキストチャ�
 Feature.InExperienceIntervention.Description.CannotSend1Min,1分間、テキストチャットでメッセージを送信できなくなります。
 Feature.InExperienceIntervention.Description.CannotSendDays,テキストチャットで{number}日間メッセージを送信できません。
 Feature.InExperienceIntervention.Description.CannotSendHours,テキストチャットで{number}時間メッセージを送信できません。
-Feature.InExperienceIntervention.Description.CantUsePartyChat,現在、メッセージを送信できません。ルール違反をした場合、アカウントへにアクセスできなくなる場合があります。
 Feature.InExperienceIntervention.Description.ChatDisabled,Robloxのコミュニティ基準への違反が繰り返しあったため、チャットのメッセージ送信機能を一時的に無効にしました。
 Feature.InExperienceIntervention.Description.ChatIncludes,あなたのテキストチャットに含まれているもの:
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,{number}日間のチャット使用停止が解除されました。再び規則に違反した場合、アカウント停止になる可能性があります。
@@ -4008,7 +4011,6 @@ Feature.InExperienceIntervention.Description.KeepWordsKindCommunitySafe,思い�
 Feature.InExperienceIntervention.Description.LoseAccess,次に同じことが起きた場合、お持ちのアカウントにアクセスできなくなる可能性があります。
 Feature.InExperienceIntervention.Description.MayLoseAccess,次にルール違反があった場合、お持ちのアカウントにアクセスできなくなる可能性があります。
 Feature.InExperienceIntervention.Description.Mistake,審査ミスがありましたか？
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,Roblox上では、個人情報の共有は許可されていません。再度、ルールを破るとチャットの使用が停止されることがあります。
 Feature.InExperienceIntervention.Description.StartNewGameToTurnOnVoiceChat,ボイスチャットをオンにするには、新しいゲームを開始してください。
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,再度ルールを破るとテキストチャットが使用停止になる場合があります。
 Feature.InExperienceIntervention.Heading.CannotChat,{number} 分間チャットを送信できません
@@ -4021,8 +4023,6 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,再びチャッ�
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,チャットが{number}時間使用停止されました
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,チャットが{number}分間使用停止されました
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,チャットが{number}日間使用停止されました
-Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,個人情報を共有しないでください
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,チャットが {remainingTime} 、使用停止されました
 Feature.InExperienceIntervention.Heading.TakeALook,確認します
 Feature.InExperienceIntervention.Heading.TextChatSuspension,チャットの利用停止
 Feature.InExperienceIntervention.Heading.VoiceTypingMayBeTurnedOff,ルールに違反すると、音声入力がオフになる場合があります
@@ -4112,6 +4112,7 @@ Feature.Moments.Action.KeepEditing,編集を続ける
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,
 Feature.Moments.Action.Minimize,最小化
+Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,
 Feature.Moments.Action.Post,
@@ -4288,8 +4289,11 @@ Feature.Moments.Label.VoiceTimeoutBody,ボイスオーバーの生成がタイ�
 Feature.Moments.Label.VoiceTooManyNumbersError,スクリプトに含まれる桁数が多すぎます
 Feature.Moments.Label.WriteComment,コメントを書く
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,近接
 Feature.Moments.Reframe.Distance.Far,遠隔
+Feature.Moments.Reframe.Editor.DiscardBody,カメラの変更内容が失われます。
+Feature.Moments.Reframe.Editor.DiscardTitle,再フレームを終了しますか？
 Feature.Moments.Reframe.Editor.Reset,
 Feature.Moments.Reframe.Editor.ReverseDirection,方向を逆転
 Feature.Moments.Reframe.Editor.Section.Adjust,
@@ -4433,11 +4437,13 @@ Feature.PlayerSearchResults.Label.YouAreFriends,友達になりました
 Feature.PrivateServers.Action.CreatePrivateServer,プライベートサーバーを作成
 Feature.PrivateServers.Action.FreeWithBlackbird,Plusで無料
 Feature.PrivateServers.Action.Generate,生成
+Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,{username}さんはまだサーバーのメンバー一覧に登録されていないため、一緒にプレイできません。メンバーに追加すると、一覧から削除するまでいつでも参加できるようになります。
 Feature.PrivateServers.Description.AnyFriendCanJoin,友達なら誰でも、招待なしでいつでも参加できます。サーバー設定の「友達の参加を許可」と同じ設定です。
 Feature.PrivateServers.Description.FriendsAllowed,友達リストにいる人は誰でも招待なしで参加できます
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studioは、プライベートサーバーの購入には対応していません。
 Feature.PrivateServers.Description.VipServersNotSupported,このゲームはプライベートサーバーに対応していません。
 Feature.PrivateServers.Heading.ConfigurePrivateServer,プライベートサーバーの設定
+Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,{player}さんをプライベートサーバーに追加しますか？
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,このリンクを持っている人は誰でも参加できます
 Feature.PrivateServers.Label.FriendsAllowed,許可された友達
 Feature.PrivateServers.Label.InThisServer,このサーバー上
@@ -5301,7 +5307,9 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,あと1回無料で送信できます。Robuxを送信するには、年齢チェックまたは保護者の同意が必要です。一度送信すると、キャンセルできません。
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,Robuxを送信するには年齢チェックが必要です。一度送信すると、キャンセルすることはできません。
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,あと{numFreeTransfersRemaining}回無料で送信できます。Robuxを送信するには、年齢チェックまたは保護者の同意が必要です。一度送信すると、キャンセルできません。
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,現在、@{username}さんはRobuxを受け取れません。
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,あと{numFreeTransfersRemaining}回、無料で送金できます。Robuxは手数料なしで即座に送信されます。
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,あと1回、無料で送金できます。Robuxは手数料なしで即座に送信されます。

@@ -26,7 +26,7 @@ local FFlagMomentsEngagementToastsModule = require(Moments.Flags.FFlagMomentsEng
 local FFlagMomentsEngagementToastSwipeModule = require(Moments.Flags.FFlagMomentsEngagementToastSwipe)
 local FFlagMomentsToastOverlayAboveSheetsModule = require(Moments.Flags.FFlagMomentsToastOverlayAboveSheets)
 local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
-local FFlagMomentsPostFeedback = SharedFlagsModule.FFlagMomentsPostFeedback
+local FFlagMomentsPostFeedbackPostingSnackbar = SharedFlagsModule.FFlagMomentsPostFeedbackPostingSnackbar
 local GetExperienceDetailsSheetStoreModule = if FFlagMomentsToastOverlayAboveSheetsModule then require(Moments.ExperienceDetailsSheet.Sheet.getExperienceDetailsSheetStore) else nil
 local GetCommentsSheetStoreModule = if FFlagMomentsToastOverlayAboveSheetsModule and FFlagMomentsComments then require(Moments.Components.Comments.Sheet.getCommentsSheetStore) else nil
 
@@ -345,7 +345,7 @@ local function SwipeToastOverlay(p5)
 end
 
 return function(p6)
-	-- upvalues: GetToastStoreModule (copy), SignalsReactModule (copy), UseDeviceInsetsFunction (copy), UseScreenSizeFunction (copy), UseTokensFunction (copy), ReactModule (copy), FFlagMomentsEngagementToastsModule (copy), FFlagMomentsEngagementToastSwipeModule (copy), SwipeToastOverlay (copy), FFlagMomentsToastOverlayAboveSheetsModule (copy), FFlagMomentsPostFeedback (copy), PlacedToastStacks (copy), ToastItem (copy), TopToastStack (copy), View (copy), ConstantsModule (copy)
+	-- upvalues: GetToastStoreModule (copy), SignalsReactModule (copy), UseDeviceInsetsFunction (copy), UseScreenSizeFunction (copy), UseTokensFunction (copy), ReactModule (copy), FFlagMomentsEngagementToastsModule (copy), FFlagMomentsEngagementToastSwipeModule (copy), SwipeToastOverlay (copy), FFlagMomentsToastOverlayAboveSheetsModule (copy), FFlagMomentsPostFeedbackPostingSnackbar (copy), PlacedToastStacks (copy), ToastItem (copy), TopToastStack (copy), View (copy), ConstantsModule (copy)
 	local ToastStoreModule = GetToastStoreModule(false)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(ToastStoreModule.getToasts)
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
@@ -369,7 +369,7 @@ return function(p6)
 	end
 	local _UDim = UDim.new(0, (math.min(400, UseScreenSizeResult.X - 40)))
 	
-	if FFlagMomentsPostFeedback or FFlagMomentsEngagementToastsModule then
+	if FFlagMomentsPostFeedbackPostingSnackbar or FFlagMomentsEngagementToastsModule then
 		return ReactModule.createElement(PlacedToastStacks, {
 			toasts = UseSignalStateResult,
 			onDismiss = UseResult,

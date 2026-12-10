@@ -1,31 +1,29 @@
 ﻿local Parent = script:FindFirstAncestor("InterventionShared").Parent
 local LocalizationService = game:GetService("LocalizationService")
 local RunService = game:GetService("RunService")
-local Localization = require(Parent.RobloxAppLocales).Localization
 local ReactModule = require(Parent.React)
-local FFlagAppChatReactiveFeatureRestrictions = require(Parent.SharedFlags).FFlagAppChatReactiveFeatureRestrictions
-local NewLocalization = if FFlagAppChatReactiveFeatureRestrictions then Localization.new(LocalizationService.RobloxLocaleId) else nil
+local NewResult = require(Parent.RobloxAppLocales).Localization.new(LocalizationService.RobloxLocaleId)
 
 return function(p1, p2)
-	-- upvalues: ReactModule (copy), FFlagAppChatReactiveFeatureRestrictions (copy), NewLocalization (copy), LocalizationService (copy), RunService (copy)
+	-- upvalues: ReactModule (copy), NewResult (copy), LocalizationService (copy), RunService (copy)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(p2 or "")
 	local UseResult = ReactModule.useCallback(function(): number
-		-- upvalues: p1 (copy), FFlagAppChatReactiveFeatureRestrictions (upval), NewLocalization (upval), LocalizationService (upval), UseBindingResult2 (copy), p2 (copy)
+		-- upvalues: p1 (copy), NewResult (upval), LocalizationService (upval), UseBindingResult2 (copy), p2 (copy)
 		if p1 == nil then
 			UseBindingResult2(p2 or "")
 			
 			return 0
 		end
 		local Largest = math.max(p1 - DateTime.now().UnixTimestamp, 0)
-		local FormatUniversalTimeResult = nil
+		local FeatureInExperienceInterventionLabelTimeLeftDaySingular = nil
 		
-		if FFlagAppChatReactiveFeatureRestrictions and NewLocalization ~= nil and Largest >= 86400 then
+		if Largest >= 86400 then
 			local Ceiled = math.ceil(Largest / 86400)
-			FormatUniversalTimeResult = if Ceiled == 1 then NewLocalization:Format("Feature.InExperienceIntervention.Label.TimeLeft.Day.Singular") else NewLocalization:Format("Feature.InExperienceIntervention.Label.TimeLeft.Day.Plural", { number = Ceiled })
+			FeatureInExperienceInterventionLabelTimeLeftDaySingular = if Ceiled == 1 then NewResult:Format("Feature.InExperienceIntervention.Label.TimeLeft.Day.Singular") else NewResult:Format("Feature.InExperienceIntervention.Label.TimeLeft.Day.Plural", { number = Ceiled })
 		else
-			FormatUniversalTimeResult = if Largest >= 3600 then DateTime.fromUnixTimestamp(Largest):FormatUniversalTime(if FFlagAppChatReactiveFeatureRestrictions then "HH:mm:ss" else "h:mm:ss", LocalizationService.RobloxLocaleId) else DateTime.fromUnixTimestamp(Largest):FormatUniversalTime("m:ss", LocalizationService.RobloxLocaleId)
+			FeatureInExperienceInterventionLabelTimeLeftDaySingular = if Largest >= 3600 then DateTime.fromUnixTimestamp(Largest):FormatUniversalTime("HH:mm:ss", LocalizationService.RobloxLocaleId) else DateTime.fromUnixTimestamp(Largest):FormatUniversalTime("m:ss", LocalizationService.RobloxLocaleId)
 		end
-		UseBindingResult2(FormatUniversalTimeResult)
+		UseBindingResult2(FeatureInExperienceInterventionLabelTimeLeftDaySingular)
 		
 		return Largest
 	end, { p2, p1 })

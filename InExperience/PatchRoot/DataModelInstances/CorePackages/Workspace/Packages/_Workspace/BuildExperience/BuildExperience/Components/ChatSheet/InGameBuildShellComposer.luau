@@ -4,6 +4,8 @@ local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flag
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local FFlagBuildExperienceInGameShellComposerRoundButtonsModule = require(BuildExperience.Flags.FFlagBuildExperienceInGameShellComposerRoundButtons)
+local PromptQueuePanelModule = require(BuildExperience.Components.Chat.PromptQueuePanel)
+local _ = require(BuildExperience.PromptQueue.PromptQueueUiTypes)
 local Chip = FoundationModule.Chip
 local IconButton = FoundationModule.IconButton
 local Text = FoundationModule.Text
@@ -18,16 +20,22 @@ local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
 local function noop() end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), View (copy), Chip (copy), IconName (copy), ChipSize (copy), ChipVariant (copy), StateLayerAffordance (copy), FFlagBuildExperienceInGameShellComposerRoundButtonsModule (copy), IconButton (copy), InputSize (copy), ButtonVariant (copy), Text (copy), noop (copy), FFlagBuildExperienceComposerDictationModule (copy)
+	-- upvalues: ReactModule (copy), View (copy), PromptQueuePanelModule (copy), Chip (copy), IconName (copy), ChipSize (copy), ChipVariant (copy), StateLayerAffordance (copy), FFlagBuildExperienceInGameShellComposerRoundButtonsModule (copy), IconButton (copy), InputSize (copy), ButtonVariant (copy), Text (copy), noop (copy), FFlagBuildExperienceComposerDictationModule (copy)
 	local Replaced: string = if p1.draftText == nil then "" else string.gsub(p1.draftText, "%s+", " ")
 	local HasMatch = string.match(Replaced, "%S") ~= nil
+	local AttachmentCount = p1.attachmentCount or 0
 	local TestIdPrefix = p1.testIdPrefix
 	
 	return ReactModule.createElement(View, {
 		tag = "col align-x-center gap-small size-full-0 auto-y",
 		testId = `{TestIdPrefix}-composer-container`
 	}, {
-		AttachmentCount = if (p1.attachmentCount or 0) > 0 then ReactModule.createElement(Chip, {
+		PromptQueue = if p1.promptQueue == nil or #p1.promptQueue.items <= 0 and p1.promptQueue.isDispatching ~= true then nil else ReactModule.createElement(PromptQueuePanelModule, {
+			LayoutOrder = 0,
+			opensUpward = true,
+			promptQueue = p1.promptQueue
+		}),
+		AttachmentCount = if AttachmentCount > 0 then ReactModule.createElement(Chip, {
 			LayoutOrder = 1,
 			leading = IconName.Image,
 			onActivated = p1.onActivated,

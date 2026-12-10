@@ -557,6 +557,7 @@ CommonUI.Features.Label.GiftCards,ซื้อบัตรของขวัญ
 CommonUI.Features.Label.Groups,ชุมชน
 CommonUI.Features.Label.HelpAndSafety,ความช่วยเหลือและความปลอดภัย
 CommonUI.Features.Label.Home,หน้าหลัก
+CommonUI.Features.Label.Inbox,กล่องเข้า
 CommonUI.Features.Label.Inventory,คลังไอเท็ม
 CommonUI.Features.Label.InviteConnections,เชิญคนรู้จัก
 CommonUI.Features.Label.Learn,เรียนรู้
@@ -2144,6 +2145,7 @@ Feature.AvatarWorkshop.Message.LoadMoreItemsError,ไม่สามารถโ
 Feature.AvatarWorkshop.Message.NoItemsOwned,คุณยังไม่ได้เป็นเจ้าของไอเท็มไหนในหมวดนี้เลย
 Feature.AvatarWorkshop.Message.PinAvatarError,เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ ยังปักหมุดอวาตาร์ไม่ได้
 Feature.AvatarWorkshop.Message.UnpinAvatarError,เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ ยังเลิกปักหมุดอวาตาร์ไม่ได้
+Feature.AvatarWorkshop.Message.UsesPresetAvatars,เกมนี้ใช้อวาตาร์ที่ตั้งค่าไว้ล่วงหน้า
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,เปิดเบราว์เซอร์ภายนอกและถ่ายเซลฟี่แบบง่ายๆ เพื่อยืนยันว่าคุณเป็นมนุษย์
@@ -2655,6 +2657,7 @@ Feature.Build.Message.FailedWithTitle,ไม่สำเร็จ: {TITLE}
 Feature.Build.Message.FilePickerGenericError,เกิดข้อผิดพลาดบางอย่าง โปรดลองอีกครั้ง
 Feature.Build.Message.FileTypesNotSupported,ไม่สามารถเพิ่มบางไฟล์ได้ โปรดลองใช้ไฟล์ประเภทอื่น
 Feature.Build.Message.FilesExceedSizeLimit,มีอย่างน้อยหนึ่งไฟล์ที่มีขนาดเกินขีดจำกัด {size}
+Feature.Build.Message.FilesTrunatedSingular,เราเพิ่มไว้แล้ว 1 ไฟล์ โปรดเพิ่มไฟล์ที่เหลือในข้อความถัดไป
 Feature.Build.Message.FilesTruncated,เราเพิ่มไว้แล้ว {count} ไฟล์ โปรดเพิ่มไฟล์ที่เหลือในข้อความถัดไป
 Feature.Build.Message.FinishedTitle,{TITLE}เสร็จแล้ว
 Feature.Build.Message.FriendsLoadFailed,ไม่สามารถโหลดเพื่อนได้ โปรดลองอีกครั้ง
@@ -2667,6 +2670,7 @@ Feature.Build.Message.ImageModRejected,มีบางภาพขัดต่�
 Feature.Build.Message.ImageUploadFailed,ไม่สามารถอัปโหลดภาพของคุณได้ โปรดลองอีกครั้ง
 Feature.Build.Message.ImageUploadFailedClickRetry,ไม่สามารถอัปโหลดบางภาพได้ คลิกเพื่อลองอีกครั้ง
 Feature.Build.Message.ImageUploadFailedTapRetry,ไม่สามารถอัปโหลดบางภาพได้ แตะเพื่อลองอีกครั้ง
+Feature.Build.Message.ImagesTrunatedSingular,เราเพิ่มไว้แล้ว 1 ภาพ โปรดเพิ่มภาพที่เหลือในข้อความถัดไป
 Feature.Build.Message.ImagesTruncated,เราเพิ่มไว้แล้ว {count} ภาพ โปรดเพิ่มรูปที่เหลือในข้อความถัดไป
 Feature.Build.Message.InvalidMessage,มีปัญหาบางอย่างเกิดขึ้นกับข้อความของคุณ โปรดแก้ไขแล้วลองอีกครั้ง
 Feature.Build.Message.InvitesLoadFailed,ไม่สามารถโหลดคำเชิญได้
@@ -3976,7 +3980,6 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,ไม่สาม�
 Feature.InExperienceIntervention.Description.CannotSend1Min,ไม่สามารถส่งข้อความในแชทได้เป็นเวลา 1 นาที
 Feature.InExperienceIntervention.Description.CannotSendDays,ไม่สามารถส่งข้อความในแชทได้เป็นเวลา {number} วัน
 Feature.InExperienceIntervention.Description.CannotSendHours,ไม่สามารถส่งข้อความในแชทได้เป็นเวลา {number} ชั่วโมง
-Feature.InExperienceIntervention.Description.CantUsePartyChat,คุณไม่สามารถส่งข้อความได้ในขณะนี้ หากฝ่าฝืนกฎอีกครั้ง คุณอาจเสียสิทธิ์ในการเข้าถึงบัญชีของคุณ
 Feature.InExperienceIntervention.Description.ChatDisabled,เนื่องจากมีการละเมิดมาตรฐานชุมชนของ Roblox หลายครั้งแล้ว เราจึงปิดใช้งานการส่งข้อความในแชทของคุณชั่วคราว
 Feature.InExperienceIntervention.Description.ChatIncludes,ข้อความในแชทของคุณมี:
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,สิ้นสุดระยะเวลาระงับการแชท {number} วันของคุณแล้ว หากฝ่าฝืนกฎอีกครั้ง คุณอาจถูกแบน
@@ -3991,7 +3994,6 @@ Feature.InExperienceIntervention.Description.KeepWordsKindCommunitySafe,ใช�
 Feature.InExperienceIntervention.Description.LoseAccess,หากเกิดเหตุการณ์นี้ขึ้นอีก คุณอาจเสียสิทธิ์ในการเข้าถึงบัญชีของคุณ
 Feature.InExperienceIntervention.Description.MayLoseAccess,หากฝ่าฝืนกฎอีกครั้ง คุณอาจเสียสิทธิ์ในการเข้าถึงบัญชีของคุณ
 Feature.InExperienceIntervention.Description.Mistake,หากมีอะไรผิดพลาด
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,Roblox ไม่อนุญาตให้แชร์ข้อมูลส่วนบุคคล แชทของคุณอาจถูกระงับหากฝ่าฝืนกฎอีก
 Feature.InExperienceIntervention.Description.StartNewGameToTurnOnVoiceChat,เริ่มเกมใหม่เพื่อเปิดแชทด้วยเสียง
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,เราอาจระงับไม่ให้คุณแชททางข้อความหากฝ่าฝืนกฎอีก
 Feature.InExperienceIntervention.Heading.CannotChat,ไม่สามารถส่งแชทได้เป็นเวลา {number} นาที
@@ -4004,8 +4006,6 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,คุณสา�
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,แชทถูกระงับเป็นเวลา {number} ชั่วโมง
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,แชทถูกระงับเป็นเวลา {number} นาที
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,แชทถูกระงับเป็นเวลา {number} วัน
-Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,อย่าแชร์ข้อมูลส่วนตัว
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,แชทถูกระงับเป็นเวลา {remainingTime}
 Feature.InExperienceIntervention.Heading.TakeALook,เราจะดำเนินการตรวจสอบให้
 Feature.InExperienceIntervention.Heading.TextChatSuspension,การระงับการแชทข้อความ
 Feature.InExperienceIntervention.Heading.VoiceTypingMayBeTurnedOff,เราอาจปิดการพิมพ์ด้วยเสียงหากคุณฝ่าฝืนกฎ
@@ -4095,6 +4095,7 @@ Feature.Moments.Action.KeepEditing,แก้ไขต่อ
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,
 Feature.Moments.Action.Minimize,ย่อ
+Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,
 Feature.Moments.Action.Post,
@@ -4271,8 +4272,11 @@ Feature.Moments.Label.VoiceTimeoutBody,การสร้างเสียง�
 Feature.Moments.Label.VoiceTooManyNumbersError,สคริปต์มีตัวเลขมากเกินไป
 Feature.Moments.Label.WriteComment,เขียนความคิดเห็น
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,ใกล้
 Feature.Moments.Reframe.Distance.Far,ไกล
+Feature.Moments.Reframe.Editor.DiscardBody,การเปลี่ยนแปลงกล้องของคุณจะหายไป
+Feature.Moments.Reframe.Editor.DiscardTitle,ออกจากเครื่องมือปรับเฟรมใช่ไหม?
 Feature.Moments.Reframe.Editor.Reset,
 Feature.Moments.Reframe.Editor.ReverseDirection,กลับทิศทาง
 Feature.Moments.Reframe.Editor.Section.Adjust,การปรับแต่งมุมกล้อง
@@ -4417,11 +4421,13 @@ Feature.PlayerSearchResults.Label.YouAreFriends,คุณเป็นเพื�
 Feature.PrivateServers.Action.CreatePrivateServer,สร้างเซิร์ฟเวอร์ส่วนตัว
 Feature.PrivateServers.Action.FreeWithBlackbird,ฟรีเมื่อสมัคร Plus
 Feature.PrivateServers.Action.Generate,
+Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,{username} ยังไม่อยู่ในรายชื่อสมาชิกเซิร์ฟเวอร์ของคุณ จึงเข้าร่วมกับคุณไม่ได้ หากเพิ่มผู้ใช้รายนี้ ผู้ใช้จะเข้าร่วมได้ทุกเมื่อจนกว่าคุณจะลบออกจากรายชื่อ
 Feature.PrivateServers.Description.AnyFriendCanJoin,"เพื่อนทุกคนเข้าร่วมได้ทุกเมื่อโดยไม่ต้องมีคำเชิญ เช่นเดียวกับการเปิด ""อนุญาตให้เพื่อนเข้าร่วม"" ในการตั้งค่าเซิร์ฟเวอร์"
 Feature.PrivateServers.Description.FriendsAllowed,ทุกคนในรายชื่อเพื่อนของคุณสามารถเข้าร่วมได้โดยไม่ต้องมีคำเชิญ
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studio ไม่รองรับการซื้อเซิร์ฟเวอร์ส่วนตัว
 Feature.PrivateServers.Description.VipServersNotSupported,เกมนี้ไม่รองรับเซิร์ฟเวอร์ส่วนตัว
 Feature.PrivateServers.Heading.ConfigurePrivateServer,กำหนดค่าเซิร์ฟเวอร์ส่วนตัว
+Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,เพิ่ม {player} ในเซิร์ฟเวอร์ส่วนตัวของคุณไหม?
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,ทุกคนที่มีลิงก์นี้สามารถเข้าร่วมได้
 Feature.PrivateServers.Label.FriendsAllowed,อนุญาตเพื่อน
 Feature.PrivateServers.Label.InThisServer,ในเซิร์ฟเวอร์นี้
@@ -5285,7 +5291,9 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,คุณเหลือสิทธิ์โอนฟรีอีก 1 ครั้ง คุณต้องตรวจสอบอายุหรือได้รับความยินยอมจากผู้ปกครองเพื่อส่ง Robux เมื่อส่งแล้ว คุณจะยกเลิกไม่ได้
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,คุณต้องตรวจสอบอายุหรือได้รับความยินยอมจากผู้ปกครองเพื่อส่ง Robux เมื่อส่งแล้ว คุณจะยกเลิกไม่ได้
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,คุณเหลือสิทธิ์โอนฟรีอีก {numFreeTransfersRemaining} ครั้ง คุณต้องตรวจสอบอายุหรือได้รับความยินยอมจากผู้ปกครองเพื่อส่ง Robux เมื่อส่งแล้ว คุณจะยกเลิกไม่ได้
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,@{username} ไม่สามารถรับ Robux ได้ในขณะนี้
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,คุณเหลือสิทธิ์โอนฟรีอีก {numFreeTransfersRemaining} ครั้ง ส่ง Robux ได้ทันทีโดยไม่มีค่าธรรมเนียม
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,คุณเหลือสิทธิ์โอนฟรีอีก 1 ครั้ง ส่ง Robux ได้ทันทีโดยไม่มีค่าธรรมเนียม

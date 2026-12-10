@@ -5,6 +5,7 @@ local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
+local FFlagMomentsCommentHeartReactionsModule = require(Moments.Flags.FFlagMomentsCommentHeartReactions)
 local FFlagMomentsCommentRowRedesignModule = require(Moments.Flags.FFlagMomentsCommentRowRedesign)
 local GetColorStyleWithTransparencyModule = require(Moments.Utils.getColorStyleWithTransparency)
 local FFlagMomentsUseSharedReactionsModule = require(Moments.Flags.FFlagMomentsUseSharedReactions)
@@ -22,7 +23,7 @@ local config1 = { frequency = 5, dampingRatio = 0.5 }
 local config2 = { frequency = 6, dampingRatio = 1 }
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), ReactOtterModule (copy), ReactModule (copy), config1 (copy), config2 (copy), FFlagMomentsCommentRowRedesignModule (copy), GetColorStyleWithTransparencyModule (copy), config (copy), ReactionAssets (copy), ReactionSize (copy), FFlagMomentsUseSharedReactionsModule (copy), View (copy), Icon (copy), BuilderIconsModule (copy), IconSize (copy), ReactionModule (copy), ReactionType (copy), Text (copy)
+	-- upvalues: UseTokensFunction (copy), ReactOtterModule (copy), ReactModule (copy), config1 (copy), config2 (copy), FFlagMomentsCommentRowRedesignModule (copy), GetColorStyleWithTransparencyModule (copy), config (copy), ReactionAssets (copy), ReactionSize (copy), FFlagMomentsUseSharedReactionsModule (copy), View (copy), Icon (copy), FFlagMomentsCommentHeartReactionsModule (copy), BuilderIconsModule (copy), IconSize (copy), ReactionModule (copy), ReactionType (copy), Text (copy)
 	local UseTokensResult = UseTokensFunction()
 	local ReactionName: string = `moments-comment-reaction-button-{Frame.commentId}`
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(if Frame.isReactionSelected then 1 else 0)
@@ -103,7 +104,7 @@ return ReactModule.memo(function(Frame)
 						scale = MapResult1
 					}, {
 						Icon = ReactModule.createElement(Icon, {
-							name = BuilderIconsModule.Icon.ThumbUp,
+							name = if FFlagMomentsCommentHeartReactionsModule then BuilderIconsModule.Icon.Heart else BuilderIconsModule.Icon.ThumbUp,
 							size = if FFlagMomentsCommentRowRedesignModule then IconSize.Small else IconSize.Medium,
 							style = MapResult,
 							AnchorPoint = Vector2.new(0.5, 0.5),
@@ -112,7 +113,7 @@ return ReactModule.memo(function(Frame)
 						})
 					}),
 					Reacted = ReactModule.createElement(ReactionModule, {
-						reactionType = ReactionType.ThumbsUp,
+						reactionType = if FFlagMomentsCommentHeartReactionsModule then ReactionType.Heart else ReactionType.ThumbsUp,
 						size = ReactionSize.XSmall,
 						imageStyle = MapResult2,
 						scale = MapResult3,

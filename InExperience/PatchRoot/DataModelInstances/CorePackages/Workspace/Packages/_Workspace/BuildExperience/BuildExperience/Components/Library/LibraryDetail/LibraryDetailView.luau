@@ -3,6 +3,7 @@ local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ChatActionsModule = require(BuildExperience.Components.Chat.ChatActions)
+local FFlagBuildExperiencePromptQueueModule = require(BuildExperience.Flags.FFlagBuildExperiencePromptQueue)
 local AnswerFormContainerModule = require(BuildExperience.Components.AnswerForm.AnswerFormContainer)
 local _ = require(BuildExperience.Components.Chat.ChatComposer)
 local ChatTypesModule = require(BuildExperience.Chat.chatTypes)
@@ -25,7 +26,7 @@ local function isRemovableOnDetail(p1): boolean
 end
 
 return function(p1)
-	-- upvalues: UseHardwareInsetsModule (copy), FoundationModule (copy), ReactModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), isRemovableOnDetail (copy), View (copy), ModelViewportModule (copy), Text (copy), Image (copy), ScrollView (copy), LibraryAudioPlayerContainerModule (copy), Skeleton (copy), Radius (copy), AnswerFormContainerModule (copy), ChatActionsModule (copy)
+	-- upvalues: UseHardwareInsetsModule (copy), FoundationModule (copy), ReactModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), isRemovableOnDetail (copy), FFlagBuildExperiencePromptQueueModule (copy), View (copy), ModelViewportModule (copy), Text (copy), Image (copy), ScrollView (copy), LibraryAudioPlayerContainerModule (copy), Skeleton (copy), Radius (copy), AnswerFormContainerModule (copy), ChatActionsModule (copy)
 	local Bottom: number = UseHardwareInsetsModule().bottom
 	local UseScaledValueResult = FoundationModule.Hooks.useScaledValue(400)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
@@ -51,10 +52,12 @@ return function(p1)
 		local OnSendFunction = Copy.onSend
 		
 		function Copy.onSend()
-			-- upvalues: OnSendFunction (copy), UseRefResult (copy)
+			-- upvalues: OnSendFunction (copy), Copy (copy), FFlagBuildExperiencePromptQueueModule (upval), UseRefResult (copy)
 			local OnSendResult = OnSendFunction()
+			local PromptQueue = Copy.promptQueue
+			local WasLastSendQueuedResult = FFlagBuildExperiencePromptQueueModule and (PromptQueue ~= nil and (PromptQueue.wasLastSendQueued ~= nil and PromptQueue.wasLastSendQueued()))
 			
-			if OnSendResult and UseRefResult.current ~= nil then
+			if OnSendResult and not WasLastSendQueuedResult and UseRefResult.current ~= nil then
 				UseRefResult.current.releaseFocus()
 			end
 			return OnSendResult

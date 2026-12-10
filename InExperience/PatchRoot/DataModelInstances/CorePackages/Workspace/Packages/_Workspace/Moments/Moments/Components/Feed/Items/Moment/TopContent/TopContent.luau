@@ -4,7 +4,7 @@ local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local _ = require(Parent.MomentsTypes)
 local FFlagMomentsServeEDPVideos = require(Parent.SharedFlags).FFlagMomentsServeEDPVideos
-local FFlagMomentsPostFeedback = require(Parent.SharedFlags).FFlagMomentsPostFeedback
+local FFlagMomentsPostFeedbackFeedStatus = require(Parent.SharedFlags).FFlagMomentsPostFeedbackFeedStatus
 local FFlagMomentsReactionCountOpensPostInsightsModule = require(Moments.Flags.FFlagMomentsReactionCountOpensPostInsights)
 local FFlagMomentsReactionCountAnalyticsModule = require(Moments.Flags.FFlagMomentsReactionCountAnalytics)
 local View = FoundationModule.View
@@ -13,8 +13,8 @@ local MomentContextModule = require(script.Parent.Parent.MomentContext)
 local VideoInfoModule = require(script.Parent.VideoInfo)
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: FFlagMomentsPostFeedback (copy), MomentContextModule (copy), ReactModule (copy), View (copy), VideoInfoModule (copy), FFlagMomentsServeEDPVideos (copy), FFlagMomentsReactionCountOpensPostInsightsModule (copy), FFlagMomentsReactionCountAnalyticsModule (copy), ActionRailModule (copy)
-	local Data = if FFlagMomentsPostFeedback then MomentContextModule.useMoment().store.getData(false) else nil
+	-- upvalues: FFlagMomentsPostFeedbackFeedStatus (copy), MomentContextModule (copy), ReactModule (copy), View (copy), VideoInfoModule (copy), FFlagMomentsServeEDPVideos (copy), FFlagMomentsReactionCountOpensPostInsightsModule (copy), FFlagMomentsReactionCountAnalyticsModule (copy), ActionRailModule (copy)
+	local Data = if FFlagMomentsPostFeedbackFeedStatus then MomentContextModule.useMoment().store.getData(false) else nil
 	local IsIsPending: boolean = Data ~= nil and (Data.kind == "experience" and Data.isPending == true)
 	
 	return ReactModule.createElement(View, {

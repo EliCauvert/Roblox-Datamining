@@ -10,7 +10,7 @@ local InputSize = FoundationModule.Enums.InputSize
 local Image = FoundationModule.Image
 local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
 local CornerModule = require(AvatarWorkshop.Enums.Corner)
-local FFlagAXAvatarWorkshopPinningModule = require(AvatarWorkshop.Flags.FFlagAXAvatarWorkshopPinning)
+local FFlagAvatarWorkshopCompatibilityWarningsModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopCompatibilityWarnings)
 local FFlagAXAvatarWorkshopOutfitBackgroundsModule = require(AvatarWorkshop.Flags.FFlagAXAvatarWorkshopOutfitBackgrounds)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local TileShapeModule = require(AvatarWorkshop.Constants.TileShape)
@@ -25,22 +25,24 @@ local config = {
 }
 
 return function(Frame)
-	-- upvalues: UseLocalizationFunction (copy), Character (copy), TALLASPECT (copy), SQUAREASPECT (copy), FFlagAXAvatarWorkshopPinningModule (copy), ReactModule (copy), FoundationModule (copy), config (copy), IconVariant (copy), IconSize (copy), StateLayerAffordance (copy), Image (copy), TileShapeModule (copy), FFlagAXAvatarWorkshopOutfitBackgroundsModule (copy), FillBehavior (copy), InputSize (copy), ButtonVariant (copy)
+	-- upvalues: UseLocalizationFunction (copy), Character (copy), TALLASPECT (copy), SQUAREASPECT (copy), ReactModule (copy), FoundationModule (copy), FFlagAvatarWorkshopCompatibilityWarningsModule (copy), config (copy), IconVariant (copy), IconSize (copy), StateLayerAffordance (copy), Image (copy), TileShapeModule (copy), FFlagAXAvatarWorkshopOutfitBackgroundsModule (copy), FillBehavior (copy), InputSize (copy), ButtonVariant (copy)
 	local UseLocalizationResult = UseLocalizationFunction({ detailsText = "Feature.Avatar.Label.DetailsButton" })
 	local Text = if Frame.username and Frame.hasVerifiedBadge then `{Frame.username}{Character}` else Frame.username
 	local TALLASPECT1 = if Frame.tileShape == "Tall" then TALLASPECT elseif Frame.vertical then 0.8 else SQUAREASPECT
 	local HasTitle: boolean = Frame.title ~= nil or Text ~= nil or Frame.price ~= nil
+	local CornerIcons = Frame.cornerIcons
 	local Elements = nil
 	
-	if FFlagAXAvatarWorkshopPinningModule and Frame.cornerIcons then
+	if CornerIcons then
 		Elements = {}
 		
-		for _, cornerIcon in Frame.cornerIcons do
+		for _, cornerIcon in CornerIcons do
 			Elements[cornerIcon.corner] = ReactModule.createElement(FoundationModule.View, {
-				tag = `auto-xy padding-xsmall radius-circle bg-over-media-200 {config[cornerIcon.corner]}`,
+				tag = if FFlagAvatarWorkshopCompatibilityWarningsModule then `auto-xy padding-xsmall {config[cornerIcon.corner]}` else `auto-xy padding-xsmall radius-circle bg-over-media-200 {config[cornerIcon.corner]}`,
 				testId = cornerIcon.testId
 			}, {
 				Icon = ReactModule.createElement(FoundationModule.Icon, {
+					tag = if FFlagAvatarWorkshopCompatibilityWarningsModule then "content-emphasis" else nil,
 					name = cornerIcon.name,
 					variant = cornerIcon.variant or IconVariant.Regular,
 					size = IconSize.XSmall
@@ -120,6 +122,6 @@ return function(Frame)
 				})
 			}) else nil
 		}),
-		CornerIcons = if FFlagAXAvatarWorkshopPinningModule and Frame.cornerIcons and #Frame.cornerIcons > 0 then ReactModule.createElement(FoundationModule.View, { tag = "size-full padding-xsmall", ZIndex = 2 }, Elements) else nil
+		CornerIcons = if CornerIcons and #CornerIcons > 0 then ReactModule.createElement(FoundationModule.View, { tag = "size-full padding-xsmall", ZIndex = 2 }, Elements) else nil
 	})
 end

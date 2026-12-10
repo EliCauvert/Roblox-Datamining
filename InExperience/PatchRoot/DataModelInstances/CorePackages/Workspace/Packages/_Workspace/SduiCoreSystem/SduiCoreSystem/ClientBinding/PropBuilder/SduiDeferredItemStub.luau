@@ -9,12 +9,14 @@ local SduiErrorsModule = require(SduiCoreSystem.SduiErrors)
 local AddSduiErrorContextFieldsModule = require(SduiCoreSystem.addSduiErrorContextFields)
 local SduiParseHelpersModule = require(SduiCoreSystem.SduiParseHelpers)
 local _ = require(SduiCoreSystem.SduiComponentType)
+local FFlagSduiPreloadImageClientHint = require(Parent.SharedFlags).FFlagSduiPreloadImageClientHint
+local SduiConfigTraitsModule = if FFlagSduiPreloadImageClientHint then require(SduiCoreSystem.ClientBinding.SduiConfigTraits) else nil
 local BuildConfigForComponent = require(SduiCoreSystem.ClientBinding.SduiClientBindingBuilder).buildConfigForComponent
 
 return {
 	makeStub = function(p1, p2, p3, p4, p5, p6, p7, p8)
-		-- upvalues: BuildConfigForComponent (copy), FFlagSduiErrorPaths (copy), SduiParseHelpersModule (copy), AddSduiErrorContextFieldsModule (copy), SduiLoggerModule (copy), SduiErrorsModule (copy)
-		return (setmetatable({ isBlank = false }, {
+		-- upvalues: BuildConfigForComponent (copy), FFlagSduiErrorPaths (copy), SduiParseHelpersModule (copy), AddSduiErrorContextFieldsModule (copy), SduiLoggerModule (copy), SduiErrorsModule (copy), FFlagSduiPreloadImageClientHint (copy), SduiConfigTraitsModule (copy)
+		local self = setmetatable({ isBlank = false }, {
 			__index = function(p9, p10)
 				-- upvalues: BuildConfigForComponent (upval), p1 (copy), p2 (copy), p3 (copy), p4 (copy), p5 (copy), FFlagSduiErrorPaths (upval), p7 (copy), p8 (copy), SduiParseHelpersModule (upval), p6 (copy), AddSduiErrorContextFieldsModule (upval), SduiLoggerModule (upval), SduiErrorsModule (upval)
 				setmetatable(p9, nil)
@@ -37,6 +39,11 @@ return {
 				
 				return nil
 			end
-		}))
+		})
+		
+		if FFlagSduiPreloadImageClientHint then
+			SduiConfigTraitsModule.stampTraits(self, p1)
+		end
+		return self
 	end
 }

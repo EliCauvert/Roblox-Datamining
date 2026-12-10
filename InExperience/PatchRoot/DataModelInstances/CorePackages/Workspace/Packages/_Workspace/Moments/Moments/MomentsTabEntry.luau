@@ -359,6 +359,12 @@ local function MomentsTabEntry(Current)
 		if require(Moments.Flags.FFlagMomentsFeedIxpEnabled) then
 			LogMomentsLayerExposureFunction(require(Moments.Flags.FStringMomentsFeedIxpLayer))
 		end
+		if require(Moments.Flags.FFlagMomentsReactionsIxpEnabled) then
+			LogMomentsLayerExposureFunction(require(Moments.Flags.FStringMomentsReactionsIxpLayer))
+		end
+		if require(Moments.Flags.FFlagMomentsSearchIxpEnabled) then
+			LogMomentsLayerExposureFunction(require(Moments.Flags.FStringMomentsSearchIxpLayer))
+		end
 		if FFlagMomentsEmojiSetsApiModule then
 			local GetAndFetchEmojiSetsFunction: () -> () = MomentsGetMomentsReactionsStoreModule(false).getAndFetchEmojiSets
 			assert(GetAndFetchEmojiSetsFunction ~= nil, "expected getAndFetchEmojiSets when FFlagMomentsEmojiSetsApi is on")

@@ -52,7 +52,8 @@ return {
 		CommentDelete = 8,
 		CommentSectionOpen = 9,
 		AvatarOutfitTryOn = 10,
-		AvatarOutfitBuyScreenOpen = 11
+		AvatarOutfitBuyScreenOpen = 11,
+		NotInterested = 12
 	},
 	RecommendationPreferenceTargetType = { User = 1, Universe = 2, CustomTag = 3 },
 	RecommendationPreferenceType = {

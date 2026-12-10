@@ -27,7 +27,7 @@ local JoinButtonModule = require(Moments.ExperienceDetailsSheet.Join.JoinButton)
 local PostStatusRowContainerModule = require(Moments.Components.PostFeedback.PostStatusRow.PostStatusRowContainer)
 local UsePendingMomentRecordModule = require(Moments.Components.PostFeedback.usePendingMomentRecord)
 local FFlagMomentsServeEDPVideos = require(Parent.SharedFlags).FFlagMomentsServeEDPVideos
-local FFlagMomentsPostFeedback = require(Parent.SharedFlags).FFlagMomentsPostFeedback
+local FFlagMomentsPostFeedbackFeedStatus = require(Parent.SharedFlags).FFlagMomentsPostFeedbackFeedStatus
 local MomentsFixExperienceHandleVerifiedSpacing = game:DefineFastFlag("MomentsFixExperienceHandleVerifiedSpacing", false)
 local FFlagMomentsFixRecommendationImpressionLifecycleModule = require(Moments.Flags.FFlagMomentsFixRecommendationImpressionLifecycle)
 local FFlagMomentsJoinImpressionModule = require(Moments.Flags.FFlagMomentsJoinImpression)
@@ -65,7 +65,7 @@ local function _(p1, IarcRatingIcon)
 end
 
 return ReactModule.memo(function(Frame: Frame)
-	-- upvalues: UseLocalizationFunction (copy), config (copy), UseTokensFunction (copy), MomentContextModule (copy), UseSignalStateFunction (copy), GetMomentsPreferencesStoreModule (copy), GetFFlagMomentsAndroidTvEnabledModule (copy), UseIsTvRemoteDeviceFunction (copy), UseExperienceDetailsModule (copy), FFlagMomentsServeEDPVideos (copy), UseScaledValueFunction (copy), FFlagMomentsFixRecommendationImpressionLifecycleModule (copy), FFlagMomentsFollowingFeedModule (copy), FFlagMomentsRecommendationFeedTypeModule (copy), FeedContextModule (copy), FFlagMomentsPostFeedback (copy), UsePendingMomentRecordModule (copy), FFlagMomentsShowIarcRatingModule (copy), FFlagExperienceGuidelinesRatingDisplayStoreModule (copy), useIarcRatingIconElement (copy), GetRbxThumbFunction (copy), FoundationModule (copy), ReactModule (copy), PostStatusRowContainerModule (copy), MomentsFixExperienceHandleVerifiedSpacing (copy), Character (copy), ImageWithSkeletonModule (copy), Radius (copy), View (copy), Text (copy), Skeleton (copy), VerifiedBadgeModule (copy), IconSize (copy), GetExperienceDetailsSheetStoreModule (copy), Button (copy), JoinButtonModule (copy), FFlagMomentsJoinImpressionModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), config (copy), UseTokensFunction (copy), MomentContextModule (copy), UseSignalStateFunction (copy), GetMomentsPreferencesStoreModule (copy), GetFFlagMomentsAndroidTvEnabledModule (copy), UseIsTvRemoteDeviceFunction (copy), UseExperienceDetailsModule (copy), FFlagMomentsServeEDPVideos (copy), UseScaledValueFunction (copy), FFlagMomentsFixRecommendationImpressionLifecycleModule (copy), FFlagMomentsFollowingFeedModule (copy), FFlagMomentsRecommendationFeedTypeModule (copy), FeedContextModule (copy), FFlagMomentsPostFeedbackFeedStatus (copy), UsePendingMomentRecordModule (copy), FFlagMomentsShowIarcRatingModule (copy), FFlagExperienceGuidelinesRatingDisplayStoreModule (copy), useIarcRatingIconElement (copy), GetRbxThumbFunction (copy), FoundationModule (copy), ReactModule (copy), PostStatusRowContainerModule (copy), MomentsFixExperienceHandleVerifiedSpacing (copy), Character (copy), ImageWithSkeletonModule (copy), Radius (copy), View (copy), Text (copy), Skeleton (copy), VerifiedBadgeModule (copy), IconSize (copy), GetExperienceDetailsSheetStoreModule (copy), Button (copy), JoinButtonModule (copy), FFlagMomentsJoinImpressionModule (copy)
 	local UseLocalizationResult = UseLocalizationFunction(config)
 	local UseTokensResult = UseTokensFunction()
 	local Store = MomentContextModule.useMoment().store
@@ -84,7 +84,7 @@ return ReactModule.memo(function(Frame: Frame)
 	local UseScaledValueResult = UseScaledValueFunction(160)
 	local UseFeedOptionalResult = if FFlagMomentsFixRecommendationImpressionLifecycleModule or FFlagMomentsFollowingFeedModule or FFlagMomentsRecommendationFeedTypeModule then FeedContextModule.useFeedOptional() else nil
 	local RecommendationSource = if FFlagMomentsFollowingFeedModule or FFlagMomentsRecommendationFeedTypeModule then if UseFeedOptionalResult == nil then nil else UseFeedOptionalResult.recommendationSource else nil
-	local IsIsPending: boolean = (if FFlagMomentsPostFeedback then UsePendingMomentRecordModule(Data.momentId) else nil) ~= nil and (Data.kind == "experience" and Data.isPending == true)
+	local IsIsPending: boolean = (if FFlagMomentsPostFeedbackFeedStatus then UsePendingMomentRecordModule(Data.momentId) else nil) ~= nil and (Data.kind == "experience" and Data.isPending == true)
 	local UseIarcRatingIconElementResult = if FFlagMomentsShowIarcRatingModule and FFlagExperienceGuidelinesRatingDisplayStoreModule then useIarcRatingIconElement(UniverseId, IsIsPending, IsRootPlaceIdMatch, UseTokensResult.Size.Size_1300) else nil
 	local IconImage = if IsAd then if Advertiser then Advertiser.iconImage else nil elseif UniverseId == 0 then GetRbxThumbFunction(FoundationModule.Enums.ThumbnailType.Asset, RootPlaceId) else GetRbxThumbFunction(FoundationModule.Enums.ThumbnailType.GameIcon, UniverseId)
 	

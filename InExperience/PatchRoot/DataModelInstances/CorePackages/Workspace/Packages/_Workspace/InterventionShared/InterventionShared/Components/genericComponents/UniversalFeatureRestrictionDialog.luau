@@ -15,9 +15,10 @@ local UseParsedBadUtterancesModule = require(InterventionShared.Hooks.useParsedB
 local UseRestrictionEndDateInfoModule = require(InterventionShared.Hooks.useRestrictionEndDateInfo)
 local FFlagUFRFriendsChatIXPExposureModule = require(InterventionShared.Flags.FFlagUFRFriendsChatIXPExposure)
 local FFlagUFRRunUnlessFeatureRestrictedModule = require(Parent.UniversalFeatureRestrictions.FFlagUFRRunUnlessFeatureRestricted)
+local FFlagUFRSupportDisclaimerVariantModule = require(InterventionShared.Flags.FFlagUFRSupportDisclaimerVariant)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ConstantsModule (copy), DetermineUFRInterventionTypeModule (copy), UseParsedBadUtterancesModule (copy), UseRestrictionEndDateInfoModule (copy), DetermineAppealsStateModule (copy), UseEffectFunction (copy), FFlagUFRFriendsChatIXPExposureModule (copy), IXPService (copy), AppUserLayers (copy), FFlagUFRRunUnlessFeatureRestrictedModule (copy), UseRefFunction (copy), UseCallbackFunction (copy), ReactModule (copy), GenericInterventionDialogModule (copy)
+	-- upvalues: ConstantsModule (copy), DetermineUFRInterventionTypeModule (copy), UseParsedBadUtterancesModule (copy), UseRestrictionEndDateInfoModule (copy), DetermineAppealsStateModule (copy), UseEffectFunction (copy), FFlagUFRFriendsChatIXPExposureModule (copy), IXPService (copy), AppUserLayers (copy), FFlagUFRRunUnlessFeatureRestrictedModule (copy), UseRefFunction (copy), UseCallbackFunction (copy), ReactModule (copy), GenericInterventionDialogModule (copy), FFlagUFRSupportDisclaimerVariantModule (copy)
 	local ModerationDetail = p1.moderationDetail
 	local ConsequenceTransparencyMessage = ModerationDetail.consequenceTransparencyMessage
 	local InterventionId = ModerationDetail.interventionId
@@ -99,6 +100,7 @@ return ReactModule.memo(function(p1)
 		onAcknowledgementSuccess = p1.onAcknowledgementSuccess,
 		onAcknowledgementFailure = p1.onAcknowledgementFailure,
 		shouldOpenAppealsPortal = DetermineAppealsStateModuleResult.shouldOpenAppealsPortal,
+		disclaimerVariant = if FFlagUFRSupportDisclaimerVariantModule then p1.disclaimerVariant else nil,
 		violationUid = if Violation then Violation.uid else nil
 	})
 end)

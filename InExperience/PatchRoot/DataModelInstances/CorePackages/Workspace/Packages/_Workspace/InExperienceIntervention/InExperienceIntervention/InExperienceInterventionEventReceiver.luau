@@ -5,7 +5,6 @@ local FeatureRestrictionManager = game:GetService("FeatureRestrictionManager")
 local HttpService = game:GetService("HttpService")
 local NotificationService = game:GetService("NotificationService")
 local ReactModule = require(Parent.React)
-local ChatInputBoxDisabledPressedSignal = require(Parent.InterventionShared).Signals.chatInputBoxDisabledPressedSignal
 local DictationSafetyReminderSignal = require(Parent.InterventionShared).Signals.dictationSafetyReminderSignal
 local ExperienceChatInterventionShownSignal = require(Parent.InterventionShared).Signals.experienceChatInterventionShownSignal
 local Constants = require(Parent.InterventionShared).Utils.Constants
@@ -18,15 +17,14 @@ local InterventionAnalytics = require(Parent.InterventionShared).InterventionAna
 local InterventionTreatmentConfigListModule = require(InExperienceIntervention.InterventionTreatmentConfigs.InterventionTreatmentConfigList)
 local InterventionTypes = InterventionAnalytics.Constants.InterventionTypes
 local GetFFlagGameJoinTimeoutChatAttemptEnabledFunction = require(Parent.SharedFlags).GetFFlagGameJoinTimeoutChatAttemptEnabled
-local FFlagAppChatUniversalFeatureRestriction = require(Parent.SharedFlags).FFlagAppChatUniversalFeatureRestriction
 local FFlagUFRRunUnlessFeatureRestrictedModule = require(Parent.UniversalFeatureRestrictions.FFlagUFRRunUnlessFeatureRestricted)
 local FFlagExpChatDictationContinuousSafetyReminder = require(Parent.SharedFlags).FFlagExpChatDictationContinuousSafetyReminder
 local FFlagExpChatDictationStopOnSafetyIntervention = require(Parent.SharedFlags).FFlagExpChatDictationStopOnSafetyIntervention
 
 function InExperienceInterventionEventReceiver(p1)
-	-- upvalues: ReactModule (copy), NotificationService (copy), Constants (copy), HttpService (copy), InterventionTreatmentConfigListModule (copy), Chat (copy), FFlagExpChatDictationStopOnSafetyIntervention (copy), ExperienceChatInterventionShownSignal (copy), GetFFlagGameJoinTimeoutChatAttemptEnabledFunction (copy), FeatureRestrictionManager (copy), GetModerationDetailFunction (copy), InExperienceInterventionAnalyticsModule (copy), DetermineUFRInterventionTypeFunction (copy), InterventionTypes (copy), FFlagAppChatUniversalFeatureRestriction (copy), ChatInputBoxDisabledPressedSignal (copy), FFlagExpChatDictationContinuousSafetyReminder (copy), DictationSafetyReminderSignal (copy), FeatureRestrictionDisplaySignalModule (copy), InterventionAnalytics (copy), FeatureRestrictionDisplayDirectSignalModule (copy), FFlagUFRRunUnlessFeatureRestrictedModule (copy)
+	-- upvalues: ReactModule (copy), NotificationService (copy), Constants (copy), HttpService (copy), InterventionTreatmentConfigListModule (copy), Chat (copy), FFlagExpChatDictationStopOnSafetyIntervention (copy), ExperienceChatInterventionShownSignal (copy), GetFFlagGameJoinTimeoutChatAttemptEnabledFunction (copy), FeatureRestrictionManager (copy), GetModerationDetailFunction (copy), InExperienceInterventionAnalyticsModule (copy), DetermineUFRInterventionTypeFunction (copy), InterventionTypes (copy), FFlagExpChatDictationContinuousSafetyReminder (copy), DictationSafetyReminderSignal (copy), FeatureRestrictionDisplaySignalModule (copy), InterventionAnalytics (copy), FeatureRestrictionDisplayDirectSignalModule (copy), FFlagUFRRunUnlessFeatureRestrictedModule (copy)
 	ReactModule.useEffect(function()
-		-- upvalues: NotificationService (upval), Constants (upval), HttpService (upval), InterventionTreatmentConfigListModule (upval), p1 (copy), Chat (upval), FFlagExpChatDictationStopOnSafetyIntervention (upval), ExperienceChatInterventionShownSignal (upval), GetFFlagGameJoinTimeoutChatAttemptEnabledFunction (upval), FeatureRestrictionManager (upval), GetModerationDetailFunction (upval), InExperienceInterventionAnalyticsModule (upval), DetermineUFRInterventionTypeFunction (upval), InterventionTypes (upval), FFlagAppChatUniversalFeatureRestriction (upval), ChatInputBoxDisabledPressedSignal (upval), FFlagExpChatDictationContinuousSafetyReminder (upval), DictationSafetyReminderSignal (upval), FeatureRestrictionDisplaySignalModule (upval), InterventionAnalytics (upval), FeatureRestrictionDisplayDirectSignalModule (upval), FFlagUFRRunUnlessFeatureRestrictedModule (upval)
+		-- upvalues: NotificationService (upval), Constants (upval), HttpService (upval), InterventionTreatmentConfigListModule (upval), p1 (copy), Chat (upval), FFlagExpChatDictationStopOnSafetyIntervention (upval), ExperienceChatInterventionShownSignal (upval), GetFFlagGameJoinTimeoutChatAttemptEnabledFunction (upval), FeatureRestrictionManager (upval), GetModerationDetailFunction (upval), InExperienceInterventionAnalyticsModule (upval), DetermineUFRInterventionTypeFunction (upval), InterventionTypes (upval), FFlagExpChatDictationContinuousSafetyReminder (upval), DictationSafetyReminderSignal (upval), FeatureRestrictionDisplaySignalModule (upval), InterventionAnalytics (upval), FeatureRestrictionDisplayDirectSignalModule (upval), FFlagUFRRunUnlessFeatureRestrictedModule (upval)
 		local RobloxEventReceivedConnection = NotificationService.RobloxEventReceived:Connect(function(EventData)
 			-- upvalues: Constants (upval), HttpService (upval), InterventionTreatmentConfigListModule (upval), p1 (upval)
 			if EventData.namespace == Constants.FEATURE_INTERV_SIGNAL_NAMESPACE then
@@ -129,20 +127,7 @@ function InExperienceInterventionEventReceiver(p1)
 		local FeatureTimeoutRestoredConnection = FeatureRestrictionManager.FeatureTimeoutRestored:Connect(function(FeatureRestrictionAbuseVector)
 			print("FeatureTimeoutRestored - Abuse Vector: ", FeatureRestrictionAbuseVector)
 		end)
-		local Connection = if FFlagAppChatUniversalFeatureRestriction then nil else ChatInputBoxDisabledPressedSignal:connect(function(p2)
-			-- upvalues: p1 (upval), Constants (upval)
-			p1.uiStateDispatch({
-				isShown = true,
-				detail = {
-					decisionEventId = p2.decisionEventId,
-					timeoutDurationSeconds = p2.duration
-				},
-				type = Constants.UIStateActions.ToggleNotificationDialog,
-				treatmentType = Constants.TreatmentType.PartyChatTimeoutDialog,
-				endTime = p2.endTimestamp
-			})
-		end)
-		local Connection1 = if FFlagExpChatDictationContinuousSafetyReminder then DictationSafetyReminderSignal:connect(function()
+		local Connection = if FFlagExpChatDictationContinuousSafetyReminder then DictationSafetyReminderSignal:connect(function()
 			-- upvalues: p1 (upval), Constants (upval)
 			p1.uiStateDispatch({
 				isShown = true,
@@ -150,7 +135,7 @@ function InExperienceInterventionEventReceiver(p1)
 				treatmentType = Constants.TreatmentType.DictationSafetyReminderToast
 			})
 		end) else nil
-		local Connection2 = FeatureRestrictionDisplaySignalModule:connect(function(p2)
+		local Connection1 = FeatureRestrictionDisplaySignalModule:connect(function(p2)
 			-- upvalues: GetModerationDetailFunction (upval), InterventionAnalytics (upval), Constants (upval), p1 (upval)
 			local AbuseVector = p2.abuseVector
 			local Options = p2.options
@@ -184,7 +169,7 @@ function InExperienceInterventionEventReceiver(p1)
 				return
 			end
 		end)
-		local Connection3 = FeatureRestrictionDisplayDirectSignalModule:connect(function(p2)
+		local Connection2 = FeatureRestrictionDisplayDirectSignalModule:connect(function(p2)
 			-- upvalues: p1 (upval), Constants (upval), FFlagUFRRunUnlessFeatureRestrictedModule (upval)
 			local AbuseVector = p2.abuseVector
 			local ModerationDetail = p2.moderationDetail
@@ -209,7 +194,7 @@ function InExperienceInterventionEventReceiver(p1)
 		end)
 		
 		return function()
-			-- upvalues: RobloxEventReceivedConnection (copy), TimeoutChatAttemptConnection (copy), GetFFlagGameJoinTimeoutChatAttemptEnabledFunction (upval), TimeoutChatAttemptConnection1 (ref), FeatureTimeoutAttemptConnection (copy), ShowFeatureInterventionDetailsConnection (copy), FeatureTimeoutRestoredConnection (copy), Connection (ref), Connection1 (ref), Connection2 (copy), Connection3 (copy)
+			-- upvalues: RobloxEventReceivedConnection (copy), TimeoutChatAttemptConnection (copy), GetFFlagGameJoinTimeoutChatAttemptEnabledFunction (upval), TimeoutChatAttemptConnection1 (ref), FeatureTimeoutAttemptConnection (copy), ShowFeatureInterventionDetailsConnection (copy), FeatureTimeoutRestoredConnection (copy), Connection (ref), Connection1 (copy), Connection2 (copy)
 			RobloxEventReceivedConnection:Disconnect()
 			TimeoutChatAttemptConnection:Disconnect()
 			
@@ -223,11 +208,8 @@ function InExperienceInterventionEventReceiver(p1)
 			if Connection then
 				Connection:disconnect()
 			end
-			if Connection1 then
-				Connection1:disconnect()
-			end
+			Connection1:disconnect()
 			Connection2:disconnect()
-			Connection3:disconnect()
 		end
 	end, {})
 	

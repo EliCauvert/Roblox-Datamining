@@ -75,4 +75,12 @@ function ReframeModesModule.isAdjusted(p1): boolean
 	return p1.distance ~= ReframeModesModule.DEFAULT_DISTANCE
 end
 
+function ReframeModesModule.framesTheSame(p1, p2): boolean
+	-- upvalues: ReframeModesModule (copy)
+	local P8 = p1 or ReframeModesModule.DEFAULT_DRAFT
+	local P9 = p2 or ReframeModesModule.DEFAULT_DRAFT
+	
+	return P8.crop == P9.crop and (P8.mode == P9.mode and P8.distance == P9.distance) and P8.reverse == P9.reverse
+end
+
 return ReframeModesModule

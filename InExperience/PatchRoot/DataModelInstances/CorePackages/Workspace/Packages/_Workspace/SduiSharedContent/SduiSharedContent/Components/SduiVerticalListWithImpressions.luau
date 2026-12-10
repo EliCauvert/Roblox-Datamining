@@ -14,7 +14,7 @@ local SduiBuilder = SduiCoreSystemModule.SduiBuilder
 local SduiCollectionAnalyticsBuilder = SduiCoreSystemModule.SduiCollectionAnalyticsBuilder
 local SduiErrors = SduiCoreSystemModule.SduiErrors
 local AddSduiErrorContextFieldsFunction = SduiCoreSystemModule.addSduiErrorContextFields
-local SduiFeedContextModule = require(script.Parent.SduiFeedContext)
+local SduiFeedContext = require(Parent.SduiSharedUtilities).SduiFeedContext
 local SduiViewModule = require(script.Parent.SduiView)
 local UseCollectionAnalyticsContextModule = require(script.Parent.useCollectionAnalyticsContext)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -94,11 +94,11 @@ local function resolveImpressionsTag(p1, ComponentType, RouteName, Name, Index, 
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: Frozen (copy), ReactModule (copy), SduiFeedContextModule (copy), FFlagSduiCarouselUseNestedImpressionsFeedContext (copy), FindAnalyticsFieldFunction (copy), SduiBuilder (copy), UseCollectionAnalyticsContextModule (copy), resolveImpressionsTag (copy), SduiParseHelpers (copy), SduiErrors (copy), ReportUnifiedLoggingImpressionsFunction (copy), FFlagSduiErrorPaths (copy), AddSduiErrorContextFieldsFunction (copy), SduiCollectionAnalyticsBuilder (copy), ImpressionTaggedSduiItem (copy), GetSduiComponentWrapperFunction (copy), SduiViewModule (copy), FrameBoundsImpressionsTracker (copy), FFlagLuaAppRespectClipAncestorImpressions (copy)
+	-- upvalues: Frozen (copy), ReactModule (copy), SduiFeedContext (copy), FFlagSduiCarouselUseNestedImpressionsFeedContext (copy), FindAnalyticsFieldFunction (copy), SduiBuilder (copy), UseCollectionAnalyticsContextModule (copy), resolveImpressionsTag (copy), SduiParseHelpers (copy), SduiErrors (copy), ReportUnifiedLoggingImpressionsFunction (copy), FFlagSduiErrorPaths (copy), AddSduiErrorContextFieldsFunction (copy), SduiCollectionAnalyticsBuilder (copy), ImpressionTaggedSduiItem (copy), GetSduiComponentWrapperFunction (copy), SduiViewModule (copy), FrameBoundsImpressionsTracker (copy), FFlagLuaAppRespectClipAncestorImpressions (copy)
 	local SduiContext = p1.sduiContext
 	local Items = p1.items or Frozen
 	local CountItems = #Items
-	local UseContextResult = ReactModule.useContext(SduiFeedContextModule)
+	local UseContextResult = ReactModule.useContext(SduiFeedContext)
 	local ScrollViewPositionChangedSignal = UseContextResult.scrollViewPositionChangedSignal or p1.scrollViewPositionChangedSignal
 	local VerticalScrollingFrameRef = UseContextResult.verticalScrollingFrameRef or p1.verticalScrollingFrameRef
 	local UseRefResult = ReactModule.useRef(nil)

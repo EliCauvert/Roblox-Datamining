@@ -26,6 +26,7 @@ local ChatMessageListModule = require(BuildExperience.Components.Chat.ChatMessag
 local ChatPermissionsContextModule = require(BuildExperience.Chat.ChatPermissionsContext)
 local ChatScrollAnchorContextModule = require(BuildExperience.Chat.ChatScrollAnchorContext)
 local _ = require(BuildExperience.Chat.chatTypes)
+local _ = require(BuildExperience.PromptQueue.PromptQueueUiTypes)
 local ChatConstantsModule = require(BuildExperience.Chat.chatConstants)
 local FFlagBuildExperienceFTUXLandingCardModule = require(BuildExperience.Flags.FFlagBuildExperienceFTUXLandingCard)
 local AnswerFormContainerModule = require(BuildExperience.Components.AnswerForm.AnswerFormContainer)
@@ -212,7 +213,8 @@ return function(p1)
 		onSelectionActivated = if FFlagBuildExperienceInGameShellComposer then p1.onComposerSelectionActivated else nil,
 		onCaptureActivated = if FFlagBuildExperienceInGameShellComposer then p1.onComposerCaptureActivated else nil,
 		onSend = p1.onSend,
-		onStop = p1.onStop
+		onStop = p1.onStop,
+		promptQueue = p1.promptQueue
 	})
 	local Element3 = ReactModule.createElement(SheetComponent.Root, {
 		ref = UseComposedRefResult,

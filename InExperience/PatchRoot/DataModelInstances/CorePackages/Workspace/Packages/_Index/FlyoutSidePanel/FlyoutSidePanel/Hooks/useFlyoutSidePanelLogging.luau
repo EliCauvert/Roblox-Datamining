@@ -13,9 +13,11 @@ local UseFlyoutSessionTrackingModule = if FFlagEnableFlyoutSessionTrackingModule
 local SharedFlagsModule = require(FlyoutSidePanel.Parent.SharedFlags)
 local FFlagEnableMeTabProfile = SharedFlagsModule.FFlagEnableMeTabProfile
 local FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled = SharedFlagsModule.FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled
+local FFlagRenameMessagesToInboxIxpEnabled = SharedFlagsModule.FFlagRenameMessagesToInboxIxpEnabled
+local UseRenameMessagesToInboxExposureLoggingModule = if FFlagRenameMessagesToInboxIxpEnabled then require(FlyoutSidePanel.Hooks.useRenameMessagesToInboxExposureLogging) else nil
 
 return function(p1)
-	-- upvalues: FFlagEnableFlyoutSessionTrackingModule (copy), UseFlyoutSessionTrackingModule (copy), FFlagFlyoutTradesEntryExposureLoggingModule (copy), UseFlyoutTradesEntryExposureLoggingModule (copy), FFlagFlyoutProfileEntryExposureLoggingModule (copy), FFlagEnableMeTabProfile (copy), UseFlyoutProfileEntryExposureLoggingModule (copy), FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled (copy), UseCTAChangeMorePageFlyoutButtonTextExposureLoggingModule (copy), FFlagFlyoutTradesEntryImpressionLoggingModule (copy), UseFlyoutTradesEntryImpressionLoggingModule (copy), FFlagFlyoutSidePanelIxpEnabledModule (copy), UseFlyoutSidePanelExposureLoggingModule (copy)
+	-- upvalues: FFlagEnableFlyoutSessionTrackingModule (copy), UseFlyoutSessionTrackingModule (copy), FFlagFlyoutTradesEntryExposureLoggingModule (copy), UseFlyoutTradesEntryExposureLoggingModule (copy), FFlagFlyoutProfileEntryExposureLoggingModule (copy), FFlagEnableMeTabProfile (copy), UseFlyoutProfileEntryExposureLoggingModule (copy), FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled (copy), UseCTAChangeMorePageFlyoutButtonTextExposureLoggingModule (copy), FFlagRenameMessagesToInboxIxpEnabled (copy), UseRenameMessagesToInboxExposureLoggingModule (copy), FFlagFlyoutTradesEntryImpressionLoggingModule (copy), UseFlyoutTradesEntryImpressionLoggingModule (copy), FFlagFlyoutSidePanelIxpEnabledModule (copy), UseFlyoutSidePanelExposureLoggingModule (copy)
 	if FFlagEnableFlyoutSessionTrackingModule then
 		UseFlyoutSessionTrackingModule()
 	end
@@ -27,6 +29,9 @@ return function(p1)
 	end
 	if FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled then
 		UseCTAChangeMorePageFlyoutButtonTextExposureLoggingModule()
+	end
+	if FFlagRenameMessagesToInboxIxpEnabled then
+		UseRenameMessagesToInboxExposureLoggingModule(p1)
 	end
 	if FFlagFlyoutTradesEntryImpressionLoggingModule then
 		UseFlyoutTradesEntryImpressionLoggingModule(p1)

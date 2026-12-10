@@ -1,7 +1,9 @@
-﻿local SignalsModule = require(script:FindFirstAncestor("AvatarExperienceSlotBasedEditor").Parent.Signals)
+﻿local Parent = script:FindFirstAncestor("AvatarExperienceSlotBasedEditor").Parent
+local SignalsModule = require(Parent.Signals)
+local FFlagAXInventorySearchTTI = require(Parent.AvatarExperienceFlags).FFlagAXInventorySearchTTI
 
 return function(Callback)
-	-- upvalues: SignalsModule (copy)
+	-- upvalues: SignalsModule (copy), FFlagAXInventorySearchTTI (copy)
 	local Signal, Signal2 = SignalsModule.createSignal("")
 	
 	return {
@@ -11,16 +13,16 @@ return function(Callback)
 			return Signal(p1) ~= ""
 		end),
 		setQuery = function(p1)
-			-- upvalues: Callback (copy), Signal (copy), Signal2 (copy)
+			-- upvalues: Callback (copy), Signal (copy), FFlagAXInventorySearchTTI (upval), Signal2 (copy)
 			if Callback and p1 ~= Signal(false) then
-				Callback()
+				Callback(if FFlagAXInventorySearchTTI then p1 else nil)
 			end
 			Signal2(p1)
 		end,
 		clearQuery = function()
-			-- upvalues: Callback (copy), Signal (copy), Signal2 (copy)
+			-- upvalues: Callback (copy), Signal (copy), FFlagAXInventorySearchTTI (upval), Signal2 (copy)
 			if Callback and Signal(false) ~= "" then
-				Callback()
+				Callback(if FFlagAXInventorySearchTTI then "" else nil)
 			end
 			Signal2("")
 		end

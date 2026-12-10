@@ -116,6 +116,7 @@
 	MomentPostStatusCardShown = "MomentPostStatusCardShown",
 	MomentPostStatusCardShareTapped = "MomentPostStatusCardShareTapped",
 	MomentPostStatusCardDismissed = "MomentPostStatusCardDismissed",
+	MomentPostOutcomeShareResult = "MomentPostOutcomeShareResult",
 	MomentEngagementToastShown = "MomentEngagementToastShown",
 	MomentEngagementToastTapped = "MomentEngagementToastTapped",
 	MomentEngagementToastDismissed = "MomentEngagementToastDismissed",

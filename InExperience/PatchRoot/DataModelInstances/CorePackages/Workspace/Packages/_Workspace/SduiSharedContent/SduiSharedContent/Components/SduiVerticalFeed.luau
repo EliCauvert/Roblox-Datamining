@@ -13,12 +13,10 @@ local UsePreferredInputFunction = ResponsiveModule.usePreferredInput
 local AppCommonLibModule = require(Parent.AppCommonLib)
 local ScrollMovementDirection = require(Parent.RobloxAppEnums).ScrollMovementDirection
 local _ = require(Parent.SduiCompat)
+local _ = require(Parent.SduiCoreSystem)
 local DiscoveryTypesModule = require(Parent.DiscoveryTypes)
-local CollectionViewsModule = require(Parent.CollectionViews)
-local CollectionLayoutStoreProvider = CollectionViewsModule.CollectionLayoutStoreProvider
-local CollectionLayoutStoreContext = CollectionViewsModule.CollectionLayoutStoreContext
-local SduiPoolStore = require(Parent.SduiCoreSystem).SduiPoolStore
-local SduiFeedContextModule = require(SduiSharedContent.Components.SduiFeedContext)
+local CollectionLayoutStoreProvider = require(Parent.CollectionViews).CollectionLayoutStoreProvider
+local SduiFeedContext = require(Parent.SduiSharedUtilities).SduiFeedContext
 local SduiStickyHeaderModule = require(SduiSharedContent.Components.SduiStickyHeader)
 local PullToRefreshSpinner = require(Parent.AppPageShell).PullToRefreshSpinner
 local SignalsModule = require(Parent.Signals)
@@ -28,7 +26,10 @@ local UseVerticalScrolledToEndThresholdModule = require(SduiSharedContent.Compon
 local UseProgressiveRowCapModule = require(SduiSharedContent.Components.useProgressiveRowCap)
 local UseProgressiveItemCapOnScrollModule = require(SduiSharedContent.Components.useProgressiveItemCapOnScroll)
 local BuildSduiFeedChildrenModule = require(SduiSharedContent.Components.buildSduiFeedChildren)
-local SduiFeedImpressionsDetectorModule = require(SduiSharedContent.Components.SduiFeedImpressionsDetector)
+local SduiFeedImpressionsDetector = require(Parent.SduiSharedUtilities).SduiFeedImpressionsDetector
+local SduiPoolLayoutStoreWiring = require(Parent.SduiSharedUtilities).SduiPoolLayoutStoreWiring
+local SduiVerticalFeedRules = require(Parent.SduiSharedUtilities).SduiVerticalFeedRules
+local UseFeedVideoScrollCallbacksFunction = require(Parent.SduiSharedUtilities).useFeedVideoScrollCallbacks
 local BackToTopButtonModule = require(SduiSharedContent.Components.BackToTopButton)
 local ScrollDetector = require(Parent.ScrollTelemetry).ScrollDetector
 local CreateScrollIntervalPerformanceTrackerFunction = require(Parent.IntervalPerformanceTracker).createScrollIntervalPerformanceTracker
@@ -44,7 +45,6 @@ local SduiVerticalFeedScrollUnderfillDebounceMs = game:DefineFastInt("SduiVertic
 local SduiEnableBackToTop = game:DefineFastFlag("SduiEnableBackToTop", false)
 local FFlagSduiPageCanvasCollectionLayout = SharedFlagsModule.FFlagSduiPageCanvasCollectionLayout
 local FFlagLuaAppMediaGalleryGamepadSupport = SharedFlagsModule.FFlagLuaAppMediaGalleryGamepadSupport
-local FFlagLuaAppSduiSuppressVideoDetectorDuringScroll = SharedFlagsModule.FFlagLuaAppSduiSuppressVideoDetectorDuringScroll
 local FFlagAppPageShellScrollToTopFocus = SharedFlagsModule.FFlagAppPageShellScrollToTopFocus
 local FFlagSduiVerticalFeedScrollTelemetry = SharedFlagsModule.FFlagSduiVerticalFeedScrollTelemetry
 local FFlagSduiIndividualFeedItemSpacing = SharedFlagsModule.FFlagSduiIndividualFeedItemSpacing
@@ -52,24 +52,6 @@ local FFlagSduiSamePoolFeedItemSpacing = SharedFlagsModule.FFlagSduiSamePoolFeed
 local FFlagSduiVerticalFeedShowNavOnScrollTopModule = require(SduiSharedContent.Flags.FFlagSduiVerticalFeedShowNavOnScrollTop)
 local Signal = SignalsModule.createSignal(nil)
 local Frozen = table.freeze({})
-
-local function PoolStoreLayoutStoreWiring(p1)
-	-- upvalues: ReactModule (copy), CollectionLayoutStoreContext (copy), SduiPoolStore (copy)
-	local UseContextResult = ReactModule.useContext(CollectionLayoutStoreContext)
-	ReactModule.useEffect(function()
-		-- upvalues: UseContextResult (copy), SduiPoolStore (upval), p1 (copy)
-		if UseContextResult == nil then return end
-		local SduiPoolStore1 = SduiPoolStore.getSduiPoolStore(p1.configKey)
-		SduiPoolStore1.setLayoutStore(UseContextResult)
-		
-		return function()
-			-- upvalues: SduiPoolStore1 (copy)
-			SduiPoolStore1.setLayoutStore(nil)
-		end
-	end, { p1.configKey, UseContextResult })
-	
-	return nil
-end
 
 local function _(p1, p2): number
 	local NumberOfRowsGetterFunction = p1.numberOfRowsGetter
@@ -127,7 +109,7 @@ local function useProgressiveRowCapWithScroll(Configs, InitialNumToRender, Progr
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FFlagSduiOptionSelectorFeed (copy), UseTokensFunction (copy), UseNavBarPlacementFunction (copy), AppNavBarModule (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), ReactModule (copy), AppCommonLibModule (copy), FFlagLuaAppSduiHomeFriendCarousel (copy), ScrollMovementDirection (copy), FFlagSduiVerticalFeedShowNavOnScrollTopModule (copy), FFlagAppIaScrollAway (copy), FFlagSduiSamePoolFeedItemSpacing (copy), SduiEnableBackToTop (copy), FFlagSduiVerticalFeedScrollTelemetry (copy), CreateScrollIntervalPerformanceTrackerFunction (copy), UseAnimateScrollViewToSelectionFunction (copy), FFlagLuaAppMediaGalleryGamepadSupport (copy), UseLastInputModeFunction (copy), FFlagLuaAppSduiSuppressVideoDetectorDuringScroll (copy), useProgressiveRowCapWithScroll (copy), SduiVerticalFeedScrollUnderfillDebounceMs (copy), UseVerticalScrolledToEndThresholdModule (copy), BackToTopButtonModule (copy), FFlagSduiIndividualFeedItemSpacing (copy), PoolStoreLayoutStoreWiring (copy), SduiFeedImpressionsDetectorModule (copy), BuildSduiFeedChildrenModule (copy), FFlagAppPageShellScrollToTopFocus (copy), DiscoveryTypesModule (copy), SduiFeedContextModule (copy), FFlagSduiPageCanvasCollectionLayout (copy), CollectionLayoutStoreProvider (copy), View (copy), ViewportVideoAutoplaySync (copy), ScrollDetector (copy), SduiStickyHeaderModule (copy), PullToRefreshSpinner (copy)
+	-- upvalues: FFlagSduiOptionSelectorFeed (copy), UseTokensFunction (copy), UseNavBarPlacementFunction (copy), SduiVerticalFeedRules (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), ReactModule (copy), AppCommonLibModule (copy), FFlagLuaAppSduiHomeFriendCarousel (copy), ScrollMovementDirection (copy), FFlagSduiVerticalFeedShowNavOnScrollTopModule (copy), FFlagAppIaScrollAway (copy), AppNavBarModule (copy), FFlagSduiSamePoolFeedItemSpacing (copy), SduiEnableBackToTop (copy), FFlagSduiVerticalFeedScrollTelemetry (copy), CreateScrollIntervalPerformanceTrackerFunction (copy), UseAnimateScrollViewToSelectionFunction (copy), FFlagLuaAppMediaGalleryGamepadSupport (copy), UseLastInputModeFunction (copy), UseFeedVideoScrollCallbacksFunction (copy), useProgressiveRowCapWithScroll (copy), SduiVerticalFeedScrollUnderfillDebounceMs (copy), UseVerticalScrolledToEndThresholdModule (copy), BackToTopButtonModule (copy), FFlagSduiIndividualFeedItemSpacing (copy), SduiPoolLayoutStoreWiring (copy), SduiFeedImpressionsDetector (copy), BuildSduiFeedChildrenModule (copy), FFlagAppPageShellScrollToTopFocus (copy), DiscoveryTypesModule (copy), SduiFeedContext (copy), FFlagSduiPageCanvasCollectionLayout (copy), CollectionLayoutStoreProvider (copy), View (copy), ViewportVideoAutoplaySync (copy), ScrollDetector (copy), SduiStickyHeaderModule (copy), PullToRefreshSpinner (copy)
 	local AnalyticsContext = p1.analyticsContext
 	local SduiContext = p1.sduiContext
 	local VideoPlaybackContext = SduiContext.videoPlaybackContext
@@ -146,11 +128,9 @@ return ReactModule.memo(function(p1)
 	local StickyPaddingBottom = p1.stickyPaddingBottom or UseTokensResult.Gap.Medium
 	local GapBetweenStickyItems = p1.gapBetweenStickyItems or UseTokensResult.Gap.Medium
 	local GapAfterStickyItems = p1.gapAfterStickyItems or UseTokensResult.Gap.Medium
-	local UseNavBarPlacementResult = UseNavBarPlacementFunction()
 	local ImpressionsTag = p1.impressionsTag or (SduiContext.routeName or SduiContext.appPage)
 	local ImpressionsTag1 = if FFlagSduiOptionSelectorFeed and not LoadingFeedItems then ImpressionsTag else nil
-	local SelectionBehaviorLeft = p1.selectionBehaviorLeft or (if UseNavBarPlacementResult == AppNavBarModule.Placement.Left then Enum.SelectionBehavior.Escape else Enum.SelectionBehavior.Stop)
-	local SelectionBehaviorRight = p1.selectionBehaviorRight or Enum.SelectionBehavior.Stop
+	local SelectionBehaviors, SelectionBehaviors2 = SduiVerticalFeedRules.getSelectionBehaviors(UseNavBarPlacementFunction(), p1.selectionBehaviorLeft, p1.selectionBehaviorRight)
 	local UsePreferredInputResult = UsePreferredInputFunction()
 	local ScrollBarThickness = p1.scrollBarThickness or (if UsePreferredInputResult == ResponsiveModule.Input.Pointer then 4 else 0)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
@@ -335,34 +315,16 @@ return ReactModule.memo(function(p1)
 	local IsNotCursor = UseLastInputModeFunction() ~= "Cursor"
 	local ThresholdFromEnd = p1.thresholdFromEnd or 600
 	local ViewportVideoAutoplayController = if VideoPlaybackContext then VideoPlaybackContext.viewportVideoAutoplayController else nil
-	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: ViewportVideoAutoplayController (copy), FFlagLuaAppSduiSuppressVideoDetectorDuringScroll (upval)
-		if ViewportVideoAutoplayController then
-			ViewportVideoAutoplayController:onScrollStart()
-			
-			if FFlagLuaAppSduiSuppressVideoDetectorDuringScroll and ViewportVideoAutoplayController.suppressDetectorsDuringScroll then
-				ViewportVideoAutoplayController.setDetectorsUnmounted(true)
-			end
-		end
-	end, { ViewportVideoAutoplayController })
-	local UseResult4 = ReactModule.useCallback(function(p2)
-		-- upvalues: ViewportVideoAutoplayController (copy), FFlagLuaAppSduiSuppressVideoDetectorDuringScroll (upval)
-		if ViewportVideoAutoplayController then
-			if FFlagLuaAppSduiSuppressVideoDetectorDuringScroll and ViewportVideoAutoplayController.suppressDetectorsDuringScroll then
-				ViewportVideoAutoplayController.setDetectorsUnmounted(false)
-			end
-			ViewportVideoAutoplayController:onScrollSettled("Y", p2)
-		end
-	end, { ViewportVideoAutoplayController })
+	local UseFeedVideoScrollCallbacksResult, UseFeedVideoScrollCallbacksResult2 = UseFeedVideoScrollCallbacksFunction(ViewportVideoAutoplayController)
 	local UseProgressiveRowCapWithScrollResult, UseProgressiveRowCapWithScrollResult2 = useProgressiveRowCapWithScroll(LoadingFeedItems1, p1.initialNumToRender, p1.progressiveFillRate, p1.progressiveFillIntervalMs, p1.progressiveFillOnScroll, ScrollingFrameRef, UseRefResult1, SduiVerticalFeedScrollUnderfillDebounceMs)
 	UseVerticalScrolledToEndThresholdModule(ScrollingFrameRef, ThresholdFromEnd, if UseProgressiveRowCapWithScrollResult2 then nil else p1.onScrollToEnd)
 	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: LoadingFeedItems1 (copy), FFlagSduiOptionSelectorFeed (upval), FeedItems (copy), p1 (copy), SduiEnableBackToTop (upval), v2 (ref), ReactModule (upval), BackToTopButtonModule (upval), ScrollingFrameRef (copy), SduiContext (copy), FFlagSduiIndividualFeedItemSpacing (upval), GapBetweenFeedItems (copy), UseRefResult1 (copy), v1 (copy), GapAfterStickyItems (copy), PoolStoreLayoutStoreWiring (upval), ImpressionsTag (copy), SduiFeedImpressionsDetectorModule (upval), UseRefResult11 (copy), BuildSduiFeedChildrenModule (upval), DebugName (copy), ImpressionsTag1 (copy), SelectionBehaviorLeft (copy), SelectionBehaviorRight (copy), UseMemoResult1 (copy), FFlagAppPageShellScrollToTopFocus (upval), DiscoveryTypesModule (upval), UseProgressiveRowCapWithScrollResult (copy), FFlagSduiSamePoolFeedItemSpacing (upval), SamePoolFeedItemGap (copy)
+		-- upvalues: LoadingFeedItems1 (copy), FFlagSduiOptionSelectorFeed (upval), FeedItems (copy), p1 (copy), SduiVerticalFeedRules (upval), SduiEnableBackToTop (upval), v2 (ref), ReactModule (upval), BackToTopButtonModule (upval), ScrollingFrameRef (copy), SduiContext (copy), FFlagSduiIndividualFeedItemSpacing (upval), GapBetweenFeedItems (copy), UseRefResult1 (copy), v1 (copy), GapAfterStickyItems (copy), SduiPoolLayoutStoreWiring (upval), ImpressionsTag (copy), SduiFeedImpressionsDetector (upval), UseRefResult11 (copy), BuildSduiFeedChildrenModule (upval), DebugName (copy), ImpressionsTag1 (copy), SelectionBehaviors (copy), SelectionBehaviors2 (copy), UseMemoResult1 (copy), FFlagAppPageShellScrollToTopFocus (upval), DiscoveryTypesModule (upval), UseProgressiveRowCapWithScrollResult (copy), FFlagSduiSamePoolFeedItemSpacing (upval), SamePoolFeedItemGap (copy)
 		if LoadingFeedItems1 == nil then
 			return nil
 		end
 		local FeedItems1 = if FFlagSduiOptionSelectorFeed then FeedItems else LoadingFeedItems1
-		local PageBottomPadding = p1.pageBottomPadding or 80
+		local PageBottomPadding = p1.pageBottomPadding or SduiVerticalFeedRules.DEFAULT_BOTTOM_PADDING
 		local config = {
 			BottomSpacer = if SduiEnableBackToTop and p1.enableBackToTop and v2 then ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
@@ -406,8 +368,8 @@ return ReactModule.memo(function(p1)
 				LayoutOrder = 0,
 				Size = UDim2.new(1, 0, 0, if FFlagSduiIndividualFeedItemSpacing then math.max(p1.feedTopMargin, GapBetweenFeedItems) else math.max(0, p1.feedTopMargin - GapBetweenFeedItems))
 			}),
-			PoolStoreLayoutStoreWiring = if SduiContext.configKey == nil then nil else ReactModule.createElement(PoolStoreLayoutStoreWiring, { configKey = SduiContext.configKey }),
-			FeedImpressionsDetector = if ImpressionsTag and FeedItems1 then ReactModule.createElement(SduiFeedImpressionsDetectorModule, {
+			PoolStoreLayoutStoreWiring = if SduiContext.configKey == nil then nil else ReactModule.createElement(SduiPoolLayoutStoreWiring, { configKey = SduiContext.configKey }),
+			FeedImpressionsDetector = if ImpressionsTag and FeedItems1 then ReactModule.createElement(SduiFeedImpressionsDetector, {
 				sduiContext = SduiContext,
 				feedItems = FeedItems1,
 				parentRef = ScrollingFrameRef,
@@ -422,8 +384,8 @@ return ReactModule.memo(function(p1)
 			sduiContext = SduiContext,
 			debugName = DebugName,
 			impressionsTag = if FFlagSduiOptionSelectorFeed then ImpressionsTag1 else ImpressionsTag,
-			selectionBehaviorLeft = SelectionBehaviorLeft,
-			selectionBehaviorRight = SelectionBehaviorRight,
+			selectionBehaviorLeft = SelectionBehaviors,
+			selectionBehaviorRight = SelectionBehaviors2,
 			extraLocalProps = UseMemoResult1,
 			selectionOrderBase = if FFlagAppPageShellScrollToTopFocus then DiscoveryTypesModule.Constants.SORT_SELECTION_ORDER_BASE else nil,
 			defaultFocusRef = if FFlagAppPageShellScrollToTopFocus then p1.defaultFocusRef else nil,
@@ -442,7 +404,7 @@ return ReactModule.memo(function(p1)
 		if FFlagSduiIndividualFeedItemSpacing then p1.gapAfterFirstFeedItem else nil,
 		if FFlagSduiSamePoolFeedItemSpacing then SamePoolFeedItemGap else nil,
 		ImpressionsTag, if FFlagSduiOptionSelectorFeed then ImpressionsTag1 else nil,
-		SelectionBehaviorLeft, SelectionBehaviorRight, v1, GapAfterStickyItems,
+		SelectionBehaviors, SelectionBehaviors2, v1, GapAfterStickyItems,
 		p1.feedTopMargin, UseMemoResult1, IsNotContentTagMatch, p1.pageBottomPadding,
 		if SduiEnableBackToTop then p1.enableBackToTop else nil,
 		if SduiEnableBackToTop then v2 else nil, ScrollingFrameRef,
@@ -451,7 +413,7 @@ return ReactModule.memo(function(p1)
 	})
 	
 	if UseMemoResult then
-		UseMemoResult2 = ReactModule.createElement(SduiFeedContextModule.Provider, { value = UseMemoResult }, UseMemoResult2)
+		UseMemoResult2 = ReactModule.createElement(SduiFeedContext.Provider, { value = UseMemoResult }, UseMemoResult2)
 	end
 	if not FFlagSduiPageCanvasCollectionLayout or not p1.disableCollectionLayoutStoreProvider then
 		UseMemoResult2 = ReactModule.createElement(CollectionLayoutStoreProvider, { container = UseStateResult }, UseMemoResult2)
@@ -473,8 +435,8 @@ return ReactModule.memo(function(p1)
 		}) else nil,
 		ScrollDetector = if ViewportVideoAutoplayController then ReactModule.createElement(ScrollDetector, {
 			scrollingFrameRef = ScrollingFrameRef,
-			onScrollStart = UseResult3,
-			onScrollSettled = UseResult4
+			onScrollStart = UseFeedVideoScrollCallbacksResult,
+			onScrollSettled = UseFeedVideoScrollCallbacksResult2
 		}) else nil
 	})
 	
@@ -498,8 +460,8 @@ return ReactModule.memo(function(p1)
 			gapBetweenItems = GapBetweenStickyItems,
 			extraLocalProps = UseMemoResult1,
 			impressionsTag = ImpressionsTag,
-			selectionBehaviorLeft = SelectionBehaviorLeft,
-			selectionBehaviorRight = SelectionBehaviorRight
+			selectionBehaviorLeft = SelectionBehaviors,
+			selectionBehaviorRight = SelectionBehaviors2
 		}) else nil,
 		RefreshSpinner = if HasOnRefresh then ReactModule.createElement(PullToRefreshSpinner, {
 			LayoutOrder = 2,

@@ -3,6 +3,7 @@ local Parent = AvatarWorkshop.Parent
 local DataHydrationModule = require(Parent.DataHydration)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
+local FFlagAvatarWorkshopCompatibilityWarningsModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopCompatibilityWarnings)
 local FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopDisableExperienceAvatarClassification)
 local FFlagAvatarWorkshopPreviewCategoryFocusModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewCategoryFocus)
 local FFlagAvatarWorkshopPreviewAnimationsModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewAnimations)
@@ -12,6 +13,7 @@ local CreateAvatarSettingsFilterModule = require(AvatarWorkshop.PreBuildFilters.
 local CreateExperienceAvatarSupportFilterModule = require(AvatarWorkshop.PreBuildFilters.ExperienceAvatarSupport.createExperienceAvatarSupportFilter)
 local _ = require(AvatarWorkshop.Stores.Creators.createExperienceAvatarSupportStore)
 local GetExperienceAvatarSupportStoreModule = require(AvatarWorkshop.Stores.Getters.getExperienceAvatarSupportStore)
+local GetAppliedExperienceAvatarSupportModule = require(AvatarWorkshop.Utils.AvatarCompatibility.getAppliedExperienceAvatarSupport)
 local GetInExperienceAvatarSettingsModule = require(AvatarWorkshop.Utils.ExperienceAvatarSettings.getInExperienceAvatarSettings)
 local _ = require(AvatarWorkshop.Components.AvatarPreview.useAvatarPreviewViewModel)
 local DataStatus = DataHydrationModule.DataStatus
@@ -23,15 +25,15 @@ local function readInExperienceAvatarSettings()
 end
 
 return function(Frame: Frame)
-	-- upvalues: ReactModule (copy), readInExperienceAvatarSettings (copy), UseSignalStateFunction (copy), GetExperienceAvatarSupportStoreModule (copy), FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule (copy), CreateExperienceAvatarSupportFilterModule (copy), CreateAvatarSettingsFilterModule (copy), DataStatus (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy), FFlagAvatarWorkshopPreviewPanZoomModule (copy), FFlagAvatarWorkshopPreviewAnimationsModule (copy)
+	-- upvalues: ReactModule (copy), readInExperienceAvatarSettings (copy), UseSignalStateFunction (copy), GetExperienceAvatarSupportStoreModule (copy), FFlagAvatarWorkshopCompatibilityWarningsModule (copy), GetAppliedExperienceAvatarSupportModule (copy), FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule (copy), CreateExperienceAvatarSupportFilterModule (copy), CreateAvatarSettingsFilterModule (copy), DataStatus (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy), FFlagAvatarWorkshopPreviewPanZoomModule (copy), FFlagAvatarWorkshopPreviewAnimationsModule (copy)
 	local UseStateResult = ReactModule.useState(readInExperienceAvatarSettings)
 	local UseSignalStateResult = UseSignalStateFunction(GetExperienceAvatarSupportStoreModule)
 	local Support = UseSignalStateResult.getSupport()
 	local UseSignalStateResult1 = UseSignalStateFunction(Support.status)
 	local UseSignalStateResult2 = UseSignalStateFunction(Support.data)
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: UseSignalStateResult2 (copy), FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule (upval)
-		return if UseSignalStateResult2 and FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule then {
+		-- upvalues: FFlagAvatarWorkshopCompatibilityWarningsModule (upval), GetAppliedExperienceAvatarSupportModule (upval), UseSignalStateResult2 (copy), FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule (upval)
+		return if FFlagAvatarWorkshopCompatibilityWarningsModule then GetAppliedExperienceAvatarSupportModule(UseSignalStateResult2) elseif UseSignalStateResult2 and FFlagAvatarWorkshopDisableExperienceAvatarClassificationModule then {
 			supportType = UseSignalStateResult2.supportType,
 			forcedRigType = UseSignalStateResult2.forcedRigType
 		} else UseSignalStateResult2

@@ -6,6 +6,7 @@ local MyStatsExperienceStatsPath = game:DefineFastString("MyStatsExperienceStats
 
 return {
 	ProtocolVersion = 2,
+	QueueClientMarker = "v1",
 	CapRtnNamespace = "AssistantPlugin",
 	acpUrl = function(): string
 		-- upvalues: UrlBase (copy), MyStatsExperienceStatsPath (copy)
@@ -27,6 +28,8 @@ return {
 		UnreadSummary = "_roblox/unread/summary",
 		UnreadList = "_roblox/unread/list",
 		UnreadAck = "_roblox/unread/ack",
+		QueueGet = "_roblox/queue/get",
+		QueueApply = "_roblox/queue/apply",
 		AdCampaignEligibility = "_roblox/ad_campaign/eligibility",
 		AdCampaignCheckFunds = "_roblox/ad_campaign/check_funds",
 		AdCampaignCreate = "_roblox/ad_campaign/create",

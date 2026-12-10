@@ -3,7 +3,9 @@ local Parent = MomentsCreation.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
+local DialogTypeModule = require(MomentsCreation.Enums.DialogType)
 local _ = require(MomentsCreation.Components.Reframe.ReframePanelView)
+local _ = require(MomentsCreation.Reframe.createReframeSession)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local ReframeModesModule = require(MomentsCreation.Reframe.reframeModes)
 local UseCreationFlowStringsModule = require(MomentsCreation.Hooks.useCreationFlowStrings)
@@ -21,7 +23,7 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: UseCreationFlowStringsModule (copy), UseMemoFunction (copy), SignalsModule (copy), UseSignalStateFunction (copy), ReframeModesModule (copy), UseCallbackFunction (copy), config (copy)
+	-- upvalues: UseCreationFlowStringsModule (copy), UseMemoFunction (copy), SignalsModule (copy), UseSignalStateFunction (copy), ReframeModesModule (copy), UseCallbackFunction (copy), DialogTypeModule (copy), config (copy)
 	local UseCreationFlowStringsModuleResult = UseCreationFlowStringsModule()
 	local Playback = p1.preview.playback
 	local UseSignalStateResult = UseSignalStateFunction((UseMemoFunction(function()
@@ -97,8 +99,26 @@ return function(p1)
 		UseCallbackResult(ReframeModesModule.withReset)
 	end, { UseCallbackResult })
 	local UseCallbackResult6 = UseCallbackFunction(function()
-		-- upvalues: p1 (copy)
-		p1.discardActiveTool()
+		-- upvalues: p1 (copy), ReframeModesModule (upval), DialogTypeModule (upval)
+		local ActiveSession = p1.getActiveSession(false)
+		
+		if ActiveSession == nil or ReframeModesModule.framesTheSame(ActiveSession.getDraft(false), ActiveSession.getBaseline()) then
+			p1.discardActiveTool()
+			
+			return
+		else
+			p1.showModal({
+				modalType = DialogTypeModule.ReframeDiscard,
+				modalProps = {
+					onConfirm = function()
+						-- upvalues: p1 (upval)
+						p1.dismissModal()
+						p1.discardActiveTool()
+					end,
+					onCancel = p1.dismissModal
+				}
+			})
+		end
 	end, { p1 })
 	local UseCallbackResult7 = UseCallbackFunction(function()
 		-- upvalues: p1 (copy), ReframeModesModule (upval)

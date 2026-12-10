@@ -14,7 +14,6 @@ local _ = require(Moments.Components.Feed.FeedTypes)
 local MomentsFeedSurfaceModule = require(Moments.Components.MomentsFeedSurface)
 local MomentsBackHeaderModule = require(Moments.Components.MomentsBackHeader)
 local MomentOverlayInsetContextModule = require(Moments.Components.Feed.Items.Moment.MomentOverlayInsetContext)
-local FFlagMomentsContextualMenuFocusNavigationModule = require(Moments.Flags.FFlagMomentsContextualMenuFocusNavigation)
 local FFlagMomentsSearchInterfaceModule = require(Moments.Flags.FFlagMomentsSearchInterface)
 local View = FoundationModule.View
 local Text = FoundationModule.Text
@@ -23,14 +22,16 @@ local Enums = FoundationModule.Enums
 local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
 local config = { dampingRatio = 1, frequency = 4 }
 local EventMap = {
-	[Enum.KeyCode.ButtonB] = FocusNavigationUtilsModule.FocusNavigationEventNameEnum.NavigateBack,
-	[Enum.KeyCode.Escape] = FocusNavigationUtilsModule.FocusNavigationEventNameEnum.NavigateBack
+	[Enum.KeyCode.ButtonB] = FocusNavigationUtilsModule.FocusNavigationEventNameEnum.NavigateBack
 }
 
+if not FFlagMomentsSearchInterfaceModule then
+	EventMap[Enum.KeyCode.Escape] = FocusNavigationUtilsModule.FocusNavigationEventNameEnum.NavigateBack
+end
 local function noop() end
 
 return function(p1)
-	-- upvalues: UsePreferencesFunction (copy), FoundationModule (copy), ReactModule (copy), ReactOtterModule (copy), config (copy), View (copy), MomentSearchTileViewModule (copy), MomentSearchExperienceCaptionModule (copy), FFlagMomentsSearchInterfaceModule (copy), MomentsBackHeaderModule (copy), Text (copy), BuilderIconsModule (copy), Enums (copy), MomentSearchRecommendationsSwimlaneModule (copy), ScrollView (copy), MomentSearchDesktopPopoverModule (copy), FocusNavigationUtilsModule (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), EventMap (copy), noop (copy), MomentOverlayInsetContextModule (copy), MomentsFeedSurfaceModule (copy)
+	-- upvalues: UsePreferencesFunction (copy), FoundationModule (copy), ReactModule (copy), ReactOtterModule (copy), config (copy), View (copy), MomentSearchTileViewModule (copy), MomentSearchExperienceCaptionModule (copy), FFlagMomentsSearchInterfaceModule (copy), MomentsBackHeaderModule (copy), Text (copy), BuilderIconsModule (copy), Enums (copy), MomentSearchRecommendationsSwimlaneModule (copy), ScrollView (copy), MomentSearchDesktopPopoverModule (copy), FocusNavigationUtilsModule (copy), EventMap (copy), noop (copy), MomentOverlayInsetContextModule (copy), MomentsFeedSurfaceModule (copy)
 	local IsPopover = p1.presentation == "popover"
 	local OnCancel = p1.onCancel or p1.onBack
 	local ReducedMotion = UsePreferencesFunction().reducedMotion
@@ -263,7 +264,7 @@ return function(p1)
 	return ReactModule.createElement(FocusNavigationUtilsModule.FocusRoot, {
 		isAutoFocusRoot = true,
 		surfaceIdentifier = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum.CentralOverlay,
-		isFocusable = if FFlagMomentsContextualMenuFocusNavigationModule then p1.isFocusable else nil,
+		isFocusable = p1.isFocusable,
 		eventMap = EventMap,
 		eventHandlers = p1.backEventHandlers
 	}, {

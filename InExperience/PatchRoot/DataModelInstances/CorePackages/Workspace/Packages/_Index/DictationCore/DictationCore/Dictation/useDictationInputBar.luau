@@ -2,16 +2,18 @@
 local Parent = DictationCore.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
+local FFlagMessageComposerDictationNotices = require(Parent.SharedFlags).FFlagMessageComposerDictationNotices
 local UseDictationModule = require(script.Parent.useDictation)
 local DictationModeModule = require(script.Parent.DictationMode)
 local DictationInputModeModule = require(script.Parent.DictationInputMode)
+local _ = require(script.Parent.requestMicPermission)
 local JoinPhraseModule = require(DictationCore.Utils.joinPhrase)
 local UseTranscribedSamplesModule = require(DictationCore.UI.useTranscribedSamples)
 local UseDictationFunction = UseDictationModule.useDictation
 local DictationState = UseDictationModule.DictationState
 
 return function(p1)
-	-- upvalues: UseTranscribedSamplesModule (copy), ReactModule (copy), DictationModeModule (copy), JoinPhraseModule (copy), UseDictationFunction (copy), SignalsReactModule (copy), DictationState (copy), DictationInputModeModule (copy)
+	-- upvalues: UseTranscribedSamplesModule (copy), ReactModule (copy), DictationModeModule (copy), JoinPhraseModule (copy), UseDictationFunction (copy), FFlagMessageComposerDictationNotices (copy), SignalsReactModule (copy), DictationState (copy), DictationInputModeModule (copy)
 	local GetTextFunction = p1.getText
 	local SetTextFunction = p1.setText
 	local OnSubmitFunction = p1.onSubmit
@@ -57,6 +59,7 @@ return function(p1)
 			end
 		end, { UseTranscribedSamplesModuleResult }),
 		onError = p1.onError,
+		onPermissionResolved = if FFlagMessageComposerDictationNotices then p1.onPermissionResolved else nil,
 		logger = p1.logger,
 		containerName = p1.containerName
 	})

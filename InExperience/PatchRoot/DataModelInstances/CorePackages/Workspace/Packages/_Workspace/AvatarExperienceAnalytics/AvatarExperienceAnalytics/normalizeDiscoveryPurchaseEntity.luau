@@ -2,6 +2,7 @@
 local MarketplaceUnifiedAction = require(script.Parent.UnifiedEventLogEnums).MarketplaceUnifiedAction
 local UnifiedLoggingSurface = require(Parent.AvatarExperienceNavigation).Enums.UnifiedLoggingSurface
 local _ = require(Parent.UnifiedEventEnums)
+local FFlagUserLibrary = require(Parent.SharedFlags).FFlagUserLibrary
 local list = {
 	"widgetId", "widgetType", "assetIds", "bundleIds", "widgetItemIds",
 	"organicResultIds", "widgetItemPrice", "uiTreatmentType", "themeId",
@@ -13,8 +14,8 @@ local list1 = {
 }
 
 local function _(DISCOVERYHOMEPAGE): boolean
-	-- upvalues: UnifiedLoggingSurface (copy)
-	return DISCOVERYHOMEPAGE == UnifiedLoggingSurface.DISCOVERY_HOMEPAGE or DISCOVERYHOMEPAGE == UnifiedLoggingSurface.DISCOVERY_SEARCH_RESULTS
+	-- upvalues: UnifiedLoggingSurface (copy), FFlagUserLibrary (copy)
+	return DISCOVERYHOMEPAGE == UnifiedLoggingSurface.DISCOVERY_HOMEPAGE or (DISCOVERYHOMEPAGE == UnifiedLoggingSurface.DISCOVERY_SEARCH_RESULTS or FFlagUserLibrary and DISCOVERYHOMEPAGE == UnifiedLoggingSurface.USER_LIBRARY)
 end
 
 local _ = function(p1): boolean
@@ -22,13 +23,13 @@ local _ = function(p1): boolean
 end
 
 return function(Tbl)
-	-- upvalues: MarketplaceUnifiedAction (copy), UnifiedLoggingSurface (copy), list1 (copy), list (copy)
+	-- upvalues: MarketplaceUnifiedAction (copy), UnifiedLoggingSurface (copy), FFlagUserLibrary (copy), list1 (copy), list (copy)
 	local Action = Tbl.action
 	
 	if Action == MarketplaceUnifiedAction.PURCHASE_SUCCESS or Action == MarketplaceUnifiedAction.PURCHASE_ATTEMPT then
 		local Surface = Tbl.surface
 		
-		if Surface == UnifiedLoggingSurface.DISCOVERY_HOMEPAGE or Surface == UnifiedLoggingSurface.DISCOVERY_SEARCH_RESULTS then
+		if Surface == UnifiedLoggingSurface.DISCOVERY_HOMEPAGE or (Surface == UnifiedLoggingSurface.DISCOVERY_SEARCH_RESULTS or FFlagUserLibrary and Surface == UnifiedLoggingSurface.USER_LIBRARY) then
 			local WidgetId = Tbl.widgetId
 			local IsNotWidgetIdMatch: boolean = WidgetId ~= nil and WidgetId ~= ""
 			

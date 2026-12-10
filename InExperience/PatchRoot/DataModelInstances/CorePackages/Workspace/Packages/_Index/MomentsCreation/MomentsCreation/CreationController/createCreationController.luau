@@ -209,13 +209,14 @@ return function(p1)
 	local Signal1, Signal2_1 = CreateSignalFunction(false)
 	local Signal3, Signal2_2 = CreateSignalFunction(nil)
 	local Computed1 = CreateComputedFunction(function(p3)
-		-- upvalues: Store (copy), FFlagMomentsCreateAvatarPosts (upval), IsAvatarMomentModule (upval), MomentTypeModule (upval), Host (copy), Computed (copy), Registry (copy)
+		-- upvalues: Store (copy), FFlagMomentsCreateAvatarPosts (upval), IsAvatarMomentModule (upval), MomentTypeModule (upval), Host (copy), FFlagMomentsReframeToolModule (upval), Computed (copy), Registry (copy)
 		local SelectedCapture = Store.getSelectedCapture(p3)
 		local CaptureType = if SelectedCapture == nil then nil else SelectedCapture.CaptureType
 		local Avatar = if FFlagMomentsCreateAvatarPosts and IsAvatarMomentModule(SelectedCapture) then MomentTypeModule.Avatar else nil
 		local config = {
 			canGenerateText = Host.generateMomentText ~= nil,
 			captureType = CaptureType,
+			capture = if FFlagMomentsReframeToolModule then SelectedCapture else nil,
 			momentType = Avatar,
 			getComposedEdits = Computed
 		}

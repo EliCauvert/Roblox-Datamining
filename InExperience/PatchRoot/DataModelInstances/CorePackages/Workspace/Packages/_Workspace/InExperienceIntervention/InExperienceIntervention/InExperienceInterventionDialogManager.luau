@@ -8,8 +8,6 @@ local ChatNudgeToastModule = require(InExperienceIntervention.Components.ChatNud
 local ChatTimeoutToastModule = require(InExperienceIntervention.Components.ChatTimeoutToast)
 local ChatTimeoutCustomDialogV2Module = require(InExperienceIntervention.Components.ChatTimeoutCustomDialogV2)
 local DictationSafetyReminderToastModule = require(InExperienceIntervention.Components.DictationSafetyReminderToast)
-local PartyChatNudgeCustomDialog = require(Parent.InterventionShared).Components.PartyChatNudgeCustomDialog
-local PartyChatTimeoutCustomDialog = require(Parent.InterventionShared).Components.PartyChatTimeoutCustomDialog
 local UniversalFeatureRestrictionDialog = require(Parent.InterventionShared).Components.UniversalFeatureRestrictionDialog
 local CursorProvider = require(Parent.UIBlox).App.SelectionCursor.CursorProvider
 local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
@@ -20,6 +18,7 @@ local _ = require(InExperienceIntervention.Utils.Types)
 local ReportChatSuspensionDialogVisibilityModule = require(InExperienceIntervention.Utils.reportChatSuspensionDialogVisibility)
 local GetFFlagGameJoinTimeoutChatAttemptEnabledFunction = require(Parent.SharedFlags).GetFFlagGameJoinTimeoutChatAttemptEnabled
 local FFlagExpChatDictationContinuousSafetyReminder = require(Parent.SharedFlags).FFlagExpChatDictationContinuousSafetyReminder
+local FFlagUFRSupportDisclaimerVariant = require(Parent.InterventionShared).Flags.FFlagUFRSupportDisclaimerVariant
 local MemoResult = ReactModule.memo(function(p1)
 	-- upvalues: ReactModule (copy), ReactFocusNavigationModule (copy), NewResult (copy), Provider (copy), CursorProvider (copy)
 	return ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, { value = NewResult }, {
@@ -30,7 +29,7 @@ local MemoResult = ReactModule.memo(function(p1)
 end)
 
 function InExperienceInterventionDialogManager(p1)
-	-- upvalues: ReactModule (copy), Constants (copy), FFlagExpChatDictationContinuousSafetyReminder (copy), ReportChatSuspensionDialogVisibilityModule (copy), ChatNudgeCustomDialogModule (copy), ChatTimeoutCustomDialogModule (copy), ChatNudgeToastModule (copy), ChatTimeoutToastModule (copy), GetFFlagGameJoinTimeoutChatAttemptEnabledFunction (copy), MemoResult (copy), PartyChatNudgeCustomDialog (copy), PartyChatTimeoutCustomDialog (copy), ChatTimeoutCustomDialogV2Module (copy), ChatNudgeCustomDialogV2Module (copy), UniversalFeatureRestrictionDialog (copy), DictationSafetyReminderToastModule (copy)
+	-- upvalues: ReactModule (copy), Constants (copy), FFlagExpChatDictationContinuousSafetyReminder (copy), ReportChatSuspensionDialogVisibilityModule (copy), ChatNudgeCustomDialogModule (copy), ChatTimeoutCustomDialogModule (copy), ChatNudgeToastModule (copy), ChatTimeoutToastModule (copy), GetFFlagGameJoinTimeoutChatAttemptEnabledFunction (copy), MemoResult (copy), ChatTimeoutCustomDialogV2Module (copy), ChatNudgeCustomDialogV2Module (copy), UniversalFeatureRestrictionDialog (copy), FFlagUFRSupportDisclaimerVariant (copy), DictationSafetyReminderToastModule (copy)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), Constants (upval)
 		p1.uiStateDispatch({
@@ -80,24 +79,6 @@ function InExperienceInterventionDialogManager(p1)
 				treatmentType = Constants.TreatmentType.ChatTimeoutGameJoin,
 				dispatchTimestamp = UiState.dispatchTimestamp
 			})
-		elseif TreatmentType == Constants.TreatmentType.PartyChatNudgeDialog then
-			return ReactModule.createElement(MemoResult, {}, {
-				dialog = ReactModule.createElement(PartyChatNudgeCustomDialog, {
-					evidence = Detail.evidence,
-					eventId = Detail.decisionEventId,
-					onDismiss = UseResult
-				})
-			})
-		elseif TreatmentType == Constants.TreatmentType.PartyChatTimeoutDialog then
-			return ReactModule.createElement(MemoResult, {}, {
-				ReactModule.createElement(PartyChatTimeoutCustomDialog, {
-					endTimestamp = UiState.endTime,
-					evidence = Detail.evidence,
-					eventId = Detail.decisionEventId,
-					durationForAnalytics = Detail.timeoutDurationSeconds,
-					onDismiss = UseResult
-				})
-			})
 		elseif TreatmentType == Constants.TreatmentType.ChatTimeoutDialogV2 and Detail.moderationDetail then
 			return ReactModule.createElement(MemoResult, {}, {
 				ReactModule.createElement(ChatTimeoutCustomDialogV2Module, {
@@ -121,6 +102,7 @@ function InExperienceInterventionDialogManager(p1)
 					onDismissCallback = Options and Options.onDismiss,
 					titleOverride = Options and Options.titleOverride,
 					bodyOverride = Options and Options.bodyOverride,
+					disclaimerVariant = if FFlagUFRSupportDisclaimerVariant then Options and Options.disclaimerVariant else nil,
 					onAppeal = Options and Options.onAppeal,
 					onShownCallback = Options and Options.onShown,
 					onAcknowledgementSuccess = Options and Options.onAcknowledgementSuccess,

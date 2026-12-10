@@ -1,5 +1,7 @@
-﻿local _ = require(script.Parent.Types)
+﻿local EnumsModule = require(script:FindFirstAncestor("ProfilePlatform").Common.Enums)
+local _ = require(script.Parent.Types)
 
 return {
-	[require(script:FindFirstAncestor("ProfilePlatform").Common.Enums).Components.FavoriteExperiences] = require(script.Parent.Sections.Favorites)
+	[EnumsModule.Components.FavoriteExperiences] = require(script.Parent.Sections.Favorites),
+	[EnumsModule.Components.PlayerBadges] = require(script.Parent.Sections.Badges)
 }

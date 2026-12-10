@@ -25,6 +25,7 @@
 		Invited = "Invited"
 	},
 	CtaSurfaces = {
+		FriendsChat = "FriendsChat",
 		SocialTabsPage = "SocialTabsPage",
 		FriendsLandingPage = "FriendsLandingPage",
 		GroupMembers = "GroupMembers"

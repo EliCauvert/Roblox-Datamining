@@ -33,7 +33,7 @@ local function renderMedia(Media, CornerRadius)
 		})
 	else
 		local IsMomentsIcon = Media.kind == "momentsIcon"
-		local IsModerated: boolean = SharedFlagsModule.FFlagMomentsPostFeedbackM2 and Media.kind == "moderated"
+		local IsModerated: boolean = SharedFlagsModule.FFlagMomentsPostFeedbackListener and Media.kind == "moderated"
 		
 		return ReactModule.createElement(View, {
 			LayoutOrder = 1,

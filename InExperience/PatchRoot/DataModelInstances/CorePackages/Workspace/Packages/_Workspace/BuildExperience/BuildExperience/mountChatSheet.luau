@@ -35,6 +35,7 @@ local IsDictationSupportedModule = require(BuildExperience.utils.isDictationSupp
 local FFlagBuildExperiencePlaytestAppThemeModule = require(BuildExperience.Flags.FFlagBuildExperiencePlaytestAppTheme)
 local ClientLogsCollectorModule = require(BuildExperience.Chat.clientLogsCollector)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
+local _ = require(BuildExperience.PromptQueue.PromptQueueUiTypes)
 local LocalizationProvider = LocalizationModule.LocalizationProvider
 local AppInteractionFeedbackProvider = require(Parent.RobloxAppInteractionFeedbackConfig).AppInteractionFeedbackProvider
 
@@ -77,10 +78,29 @@ local function beginInstanceSelection(p1, p2)
 end
 
 local function ComposerPreviewShell(p1)
-	-- upvalues: GetPlayButtonStoreModule (copy), SignalsReactModule (copy), LocalizationModule (copy), LocalizationStringsModule (copy)
+	-- upvalues: GetPlayButtonStoreModule (copy), SignalsReactModule (copy), ReactModule (copy), LocalizationModule (copy), LocalizationStringsModule (copy)
 	local PlayButtonStoreModule = GetPlayButtonStoreModule()
 	local UseSignalStateResult = SignalsReactModule.useSignalState(PlayButtonStoreModule.getComposerDraftText)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(PlayButtonStoreModule.getComposerAttachmentCount)
+	local UseSignalStateResult2 = SignalsReactModule.useSignalState(PlayButtonStoreModule.getPromptQueue)
+	local OnEditQueuedFunction = p1.onEditQueued
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: UseSignalStateResult2 (copy), OnEditQueuedFunction (copy)
+		if UseSignalStateResult2 == nil then
+			return nil
+		end
+		local Copy = table.clone(UseSignalStateResult2)
+		local OnEditFunction = UseSignalStateResult2.onEdit
+		
+		if OnEditFunction ~= nil and OnEditQueuedFunction ~= nil then
+			function Copy.onEdit(p2)
+				-- upvalues: OnEditFunction (copy), OnEditQueuedFunction (upval)
+				OnEditFunction(p2)
+				OnEditQueuedFunction()
+			end
+		end
+		return Copy
+	end, { UseSignalStateResult2, OnEditQueuedFunction })
 	local UseLocalizationResult = LocalizationModule.Hooks.useLocalization({
 		attachmentCount = if UseSignalStateResult1 == 1 then LocalizationStringsModule.CHAT_COMPOSER_ATTACHMENT_COUNT_SINGULAR else {
 			LocalizationStringsModule.CHAT_COMPOSER_ATTACHMENT_COUNT,
@@ -93,7 +113,8 @@ local function ComposerPreviewShell(p1)
 		draftText = UseSignalStateResult,
 		attachmentCount = UseSignalStateResult1,
 		attachmentCountText = UseLocalizationResult.attachmentCount,
-		placeholder = UseLocalizationResult.placeholder
+		placeholder = UseLocalizationResult.placeholder,
+		promptQueue = UseMemoResult
 	})
 end
 
@@ -232,6 +253,7 @@ local function ConnectedChatSheet(p1)
 		onCaptureAttached = if UseCaptureToChatModuleResult == nil then nil else UseCaptureToChatModuleResult.onCaptureAttached,
 		onComposerTextChanged = if FFlagBuildExperienceInGameShellComposer then PlayButtonStoreModule.setComposerDraftText else nil,
 		onComposerAttachmentCountChanged = if FFlagBuildExperienceInGameShellComposer then PlayButtonStoreModule.setComposerAttachmentCount else nil,
+		onPromptQueueChanged = if FFlagBuildExperienceInGameShellComposer then PlayButtonStoreModule.setPromptQueue else nil,
 		autoFocusComposer = if FFlagBuildExperienceInGameShellComposer then v1 else nil,
 		onComposerSelectionActivated = OnComposerSelectionActivated,
 		onComposerCaptureActivated = if FFlagBuildExperienceInGameShellComposer and UseCaptureToChatModuleResult ~= nil and not IsViewer then UseCaptureToChatModuleResult.onAutoAttachCaptureActivated else nil
@@ -276,7 +298,11 @@ local function ConnectedChatSheet(p1)
 		
 		return ReactModule.createElement(ReactModule.Fragment, nil, {
 			ChatSheet = Element,
-			Shell = if FFlagBuildExperienceInGameShellComposer then ReactModule.createElement(ComposerPreviewShell, { isLibraryMode = IsViewer, renderShell = renderShell }) else renderShell(nil)
+			Shell = if FFlagBuildExperienceInGameShellComposer then ReactModule.createElement(ComposerPreviewShell, {
+				isLibraryMode = IsViewer,
+				onEditQueued = OnComposerActivated,
+				renderShell = renderShell
+			}) else renderShell(nil)
 		})
 	else
 		return Element

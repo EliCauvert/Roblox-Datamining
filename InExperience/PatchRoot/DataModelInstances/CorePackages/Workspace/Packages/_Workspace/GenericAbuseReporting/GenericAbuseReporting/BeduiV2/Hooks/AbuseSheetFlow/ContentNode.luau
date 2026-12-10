@@ -12,12 +12,11 @@ local TabListNodeModule = require(GenericAbuseReporting.BeduiV2.Components.Nodes
 local TelemetryEventType = require(GenericAbuseReporting.BeduiV2.Analytics.analyticsService).TelemetryEventType
 local UseAbuseReportAnalyticsFunction = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext).useAbuseReportAnalytics
 local FFlagSupportSubmissionOnAllReportNodes = require(Parent.SharedFlags).FFlagSupportSubmissionOnAllReportNodes
-local FFlagAbuseReportInExpPlayerListV3 = require(Parent.SharedFlags).FFlagAbuseReportInExpPlayerListV3
 local FFlagAbuseReportImproveErrorEventsModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportImproveErrorEvents)
 local FFlagAbuseReportListTabsV6Module = require(GenericAbuseReporting.Flags.FFlagAbuseReportListTabsV6)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseAbuseReportAnalyticsFunction (copy), ReactModule (copy), ListNodeV2Module (copy), DashModule (copy), FFlagAbuseReportListTabsV6Module (copy), TabListNodeModule (copy), CommentNodeModule (copy), ConfirmationNodeModule (copy), FFlagSupportSubmissionOnAllReportNodes (copy), ParagraphNodeModule (copy), ReviewNodeModule (copy), GenericAbuseReporting (copy), FFlagAbuseReportInExpPlayerListV3 (copy), TelemetryEventType (copy), FFlagAbuseReportImproveErrorEventsModule (copy)
+	-- upvalues: UseAbuseReportAnalyticsFunction (copy), ReactModule (copy), ListNodeV2Module (copy), DashModule (copy), FFlagAbuseReportListTabsV6Module (copy), TabListNodeModule (copy), CommentNodeModule (copy), ConfirmationNodeModule (copy), FFlagSupportSubmissionOnAllReportNodes (copy), ParagraphNodeModule (copy), ReviewNodeModule (copy), GenericAbuseReporting (copy), TelemetryEventType (copy), FFlagAbuseReportImproveErrorEventsModule (copy)
 	local SendEventFunction: (any) -> () = UseAbuseReportAnalyticsFunction().sendEvent
 	
 	if p1.node.type == "list" then
@@ -126,7 +125,7 @@ return ReactModule.memo(function(p1)
 			goBack = p1.goBack,
 			onExternalSubmit = p1.onExternalSubmit
 		}))
-	elseif FFlagAbuseReportInExpPlayerListV3 and p1.node.type == "inExpUserSelection" then
+	elseif p1.node.type == "inExpUserSelection" then
 		local StoreEntry = if p1.store then p1.store[p1.node.storeAs] else nil
 		
 		return ReactModule.createElement(require(GenericAbuseReporting.BeduiV2.Components.Nodes.InExpUserSelectionNode), DashModule.join(p1.node, {

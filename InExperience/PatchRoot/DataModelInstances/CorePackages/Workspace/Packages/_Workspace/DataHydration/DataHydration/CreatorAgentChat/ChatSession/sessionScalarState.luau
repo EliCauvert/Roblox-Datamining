@@ -1,11 +1,19 @@
 ﻿local Parent = script:FindFirstAncestor("DataHydration").Parent
 local SignalsModule = require(Parent.Signals)
 local _ = require(script.Parent.Parent.Types.model)
+local _ = require(script.Parent.Parent.Types.acpSession)
 local FFlagDataHydrationAccountReset = require(Parent.SharedFlags).FFlagDataHydrationAccountReset
+local FFlagBuildExperiencePromptQueueModule = require(script.Parent.Parent.FFlagBuildExperiencePromptQueue)
+
+local function getNoQueueCapability(_)
+	return nil
+end
+
+local function noopSetQueueCapability(_) end
 
 return {
 	createSessionScalarState = function(p1)
-		-- upvalues: FFlagDataHydrationAccountReset (copy), SignalsModule (copy)
+		-- upvalues: FFlagDataHydrationAccountReset (copy), SignalsModule (copy), getNoQueueCapability (copy), noopSetQueueCapability (copy), FFlagBuildExperiencePromptQueueModule (copy)
 		local GetModels = nil
 		local SetModels = nil
 		local HasObservedModels = nil
@@ -14,6 +22,12 @@ return {
 		if FFlagDataHydrationAccountReset then
 			GetModels, SetModels = SignalsModule.createSignal(nil)
 			HasObservedModels, SetHasObservedModels = SignalsModule.createSignal(false)
+		end
+		local GetQueueCapability = getNoQueueCapability
+		local SetQueueCapability = noopSetQueueCapability
+		
+		if FFlagBuildExperiencePromptQueueModule then
+			GetQueueCapability, SetQueueCapability = SignalsModule.createSignal(nil)
 		end
 		local Signal, Signal2 = SignalsModule.createSignal(p1)
 		local Signal1, Signal2_1 = SignalsModule.createSignal(false)
@@ -28,6 +42,8 @@ return {
 			hasObservedModels = HasObservedModels,
 			setHasObservedModels = SetHasObservedModels,
 			setModels = SetModels,
+			getQueueCapability = GetQueueCapability,
+			setQueueCapability = SetQueueCapability,
 			getCasSessionId = Signal,
 			setCasSessionId = Signal2,
 			getHasLoadedHistory = Signal1,

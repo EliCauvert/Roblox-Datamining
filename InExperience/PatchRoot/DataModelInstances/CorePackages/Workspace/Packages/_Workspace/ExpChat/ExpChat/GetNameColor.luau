@@ -1,5 +1,7 @@
 ﻿local Players = game:GetService("Players")
-local Parent = script:FindFirstAncestor("ExpChat").Parent
+local ExpChat = script:FindFirstAncestor("ExpChat")
+local Parent = ExpChat.Parent
+local FFlagExpChatDepartedSenderNameColorModule = require(ExpChat.Flags.FFlagExpChatDepartedSenderNameColor)
 local ComputeNameColorFunction = nil
 
 if require(Parent.ExpChatShared).Flags.GetFFlagTextChatEnableUniverseChatTabs() then
@@ -38,9 +40,9 @@ else
 		return list[(GetNameValue(Name) + 0) % #list + 1]
 	end
 end
-return function(UserId)
-	-- upvalues: Players (copy), ComputeNameColorFunction (ref)
+return function(UserId, p1)
+	-- upvalues: Players (copy), ComputeNameColorFunction (ref), FFlagExpChatDepartedSenderNameColorModule (copy)
 	local Player = Players:GetPlayerByUserId(UserId)
 	
-	return if Player then if Player.Team == nil then ComputeNameColorFunction(Player.Name) else Player.TeamColor.Color else Color3.fromRGB(255, 255, 255)
+	return if Player then if Player.Team == nil then ComputeNameColorFunction(Player.Name) else Player.TeamColor.Color elseif FFlagExpChatDepartedSenderNameColorModule and p1 and #p1 > 0 then ComputeNameColorFunction(p1) else Color3.fromRGB(255, 255, 255)
 end

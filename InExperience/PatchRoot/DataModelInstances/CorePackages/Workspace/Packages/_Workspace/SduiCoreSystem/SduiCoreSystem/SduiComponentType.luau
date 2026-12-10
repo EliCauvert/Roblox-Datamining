@@ -19,6 +19,7 @@
 	CatalogItemGrid = "CatalogItemGrid",
 	CatalogItemGroup = "CatalogItemGroup",
 	CatalogVirtualizedFeed = "CatalogVirtualizedFeed",
+	Checkbox = "Checkbox",
 	Chip = "Chip",
 	CircleIcon = "CircleIcon",
 	Coachmark = "Coachmark",

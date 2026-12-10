@@ -3,6 +3,7 @@ local Parent = BuildExperience.Parent
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local _ = require(BuildExperience.Chat.chatTypes)
+local _ = require(BuildExperience.PromptQueue.PromptQueueUiTypes)
 local FFlagBuildExperienceInGameShellComposer = require(Parent.SharedFlags).FFlagBuildExperienceInGameShellComposer
 local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
 
@@ -15,10 +16,13 @@ return function()
 	local SetComposerDraftText = nil
 	local GetComposerAttachmentCount = nil
 	local SetComposerAttachmentCount = nil
+	local GetPromptQueue = nil
+	local SetPromptQueue = nil
 	
 	if FFlagBuildExperienceInGameShellComposer then
 		GetComposerDraftText, SetComposerDraftText = SignalsModule.createSignal("")
 		GetComposerAttachmentCount, SetComposerAttachmentCount = SignalsModule.createSignal(0)
+		GetPromptQueue, SetPromptQueue = SignalsModule.createSignal(nil)
 	end
 	local GetIsDictationRequested = nil
 	local SetIsDictationRequested: ((any) -> ())? = nil
@@ -63,6 +67,8 @@ return function()
 		setComposerDraftText = SetComposerDraftText,
 		getComposerAttachmentCount = GetComposerAttachmentCount,
 		setComposerAttachmentCount = SetComposerAttachmentCount,
+		getPromptQueue = GetPromptQueue,
+		setPromptQueue = SetPromptQueue,
 		getIsDictationRequested = GetIsDictationRequested,
 		setIsDictationRequested = SetIsDictationRequested
 	}

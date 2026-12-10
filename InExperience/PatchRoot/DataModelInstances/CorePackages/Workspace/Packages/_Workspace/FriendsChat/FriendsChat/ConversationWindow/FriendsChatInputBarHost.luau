@@ -14,15 +14,12 @@ local ChatConversationTelemetryLayerModule = require(Parent.AppChat.ChatConversa
 local UseChatTimeoutDetailsFromHydrationModule = require(Parent.AppChat.useChatTimeoutDetailsFromHydration)
 local UseTelemetryModule = require(Parent.AppChat.useTelemetry)
 local InterventionSharedModule = require(Parent.InterventionShared)
-local ChatInputBoxDisabledPressedSignal = InterventionSharedModule.Signals.chatInputBoxDisabledPressedSignal
 local InterventionTreatmentShownSignal = InterventionSharedModule.Signals.interventionTreatmentShownSignal
 local Constants = InterventionSharedModule.Utils.Constants
 local FFlagFriendsChatEnforceInputCharacterLimitModule = require(FriendsChat.Flags.FFlagFriendsChatEnforceInputCharacterLimit)
 local FFlagFriendsChatMessageComposerModule = require(FriendsChat.Flags.FFlagFriendsChatMessageComposer)
 local FFlagFriendsChatDictationFadeHoldModule = require(FriendsChat.Flags.FFlagFriendsChatDictationFadeHold)
-local FFlagAppChatReactiveFeatureRestrictions = require(Parent.SharedFlags).FFlagAppChatReactiveFeatureRestrictions
 local FFlagExpChatComposerFigmaParity = require(Parent.SharedFlags).FFlagExpChatComposerFigmaParity
-local FFlagAppChatUniversalFeatureRestriction = require(Parent.SharedFlags).FFlagAppChatUniversalFeatureRestriction
 local FFlagExpChatTabShortcutNav = require(Parent.SharedFlags).FFlagExpChatTabShortcutNav
 local ExpChatConversationListAdapterModule = require(script.Parent.Parent.ConversationList.ExpChatConversationListAdapter)
 local GetFriendsChatNavigationStoreModule = require(FriendsChat.Stores.GetFriendsChatNavigationStore)
@@ -46,7 +43,7 @@ local UseInterpolatedClientSettingsModule = require(Parent.ExpChatIntegration.us
 local Autocomplete = { commands = nil, emojis = true }
 
 return function(Frame)
-	-- upvalues: FoundationModule (copy), ExpChatConversationListAdapterModule (copy), UseChatTimeoutDetailsFromHydrationModule (copy), SignalsReactModule (copy), UseChatWindowSettingsModule (copy), ReactModule (copy), UseChatInputBarSettingsModule (copy), UseInExperienceLocalizationFunction (copy), ChatUIPrimitivesModule (copy), InputTypeConstants (copy), GetConversationInputPlaceholderModule (copy), UserInputService (copy), UseLocalizationFunction (copy), UseTelemetryModule (copy), ChatConversationTelemetryLayerModule (copy), UseInterpolatedClientSettingsModule (copy), UseChatInputBarOnFocusModule (copy), GetFriendsChatNavigationStoreModule (copy), FFlagFriendsChatConversationListFocusNav (copy), FFlagFriendsChatMessageComposerModule (copy), UseFocusConversationInputModule (copy), UseConsumeFocusInputBarRequestModule (copy), FFlagExpChatTabShortcutNav (copy), UseFocusBackButtonOnUpModule (copy), InterventionTreatmentShownSignal (copy), Constants (copy), SendFriendsChatMessageModule (copy), FFlagAppChatUniversalFeatureRestriction (copy), Parent (copy), FFlagAppChatReactiveFeatureRestrictions (copy), InterventionSharedModule (copy), ChatInputBoxDisabledPressedSignal (copy), ChatInputBoxDisabledModule (copy), FFlagFriendsChatDictationFadeHoldModule (copy), UseChatInputBarOnDictationActiveChangedModule (copy), UseFriendsChatComposerViewModelModule (copy), FFlagFriendsChatEnforceInputCharacterLimitModule (copy), MessageCharacterLimitModule (copy), MessageComposerModule (copy), ResolveFadeModule (copy), LayoutConstantsModule (copy), ChatInputBarView (copy), FFlagExpChatComposerFigmaParity (copy), Autocomplete (copy)
+	-- upvalues: FoundationModule (copy), ExpChatConversationListAdapterModule (copy), UseChatTimeoutDetailsFromHydrationModule (copy), SignalsReactModule (copy), UseChatWindowSettingsModule (copy), ReactModule (copy), UseChatInputBarSettingsModule (copy), UseInExperienceLocalizationFunction (copy), ChatUIPrimitivesModule (copy), InputTypeConstants (copy), GetConversationInputPlaceholderModule (copy), UserInputService (copy), UseLocalizationFunction (copy), UseTelemetryModule (copy), ChatConversationTelemetryLayerModule (copy), UseInterpolatedClientSettingsModule (copy), UseChatInputBarOnFocusModule (copy), GetFriendsChatNavigationStoreModule (copy), FFlagFriendsChatConversationListFocusNav (copy), FFlagFriendsChatMessageComposerModule (copy), UseFocusConversationInputModule (copy), UseConsumeFocusInputBarRequestModule (copy), FFlagExpChatTabShortcutNav (copy), UseFocusBackButtonOnUpModule (copy), InterventionTreatmentShownSignal (copy), Constants (copy), SendFriendsChatMessageModule (copy), Parent (copy), InterventionSharedModule (copy), ChatInputBoxDisabledModule (copy), FFlagFriendsChatDictationFadeHoldModule (copy), UseChatInputBarOnDictationActiveChangedModule (copy), UseFriendsChatComposerViewModelModule (copy), FFlagFriendsChatEnforceInputCharacterLimitModule (copy), MessageCharacterLimitModule (copy), MessageComposerModule (copy), ResolveFadeModule (copy), LayoutConstantsModule (copy), ChatInputBarView (copy), FFlagExpChatComposerFigmaParity (copy), Autocomplete (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local ConversationId = Frame.conversationId
 	local IsFriendPlaceholder = ExpChatConversationListAdapterModule.isFriendPlaceholder(ConversationId)
@@ -191,38 +188,17 @@ return function(Frame)
 		Frame.onFriendPlaceholderConversationCreated
 	})
 	local UseResult4 = ReactModule.useCallback(function()
-		-- upvalues: FFlagAppChatUniversalFeatureRestriction (upval), Parent (upval), UseResult2 (copy), FFlagAppChatReactiveFeatureRestrictions (upval), InterventionSharedModule (upval), ChatInputBoxDisabledPressedSignal (upval), UseSignalStateResult (copy)
-		if not FFlagAppChatUniversalFeatureRestriction then
-			ChatInputBoxDisabledPressedSignal:fire({
-				endTimestamp = UseSignalStateResult.timeoutEndTimestamp,
-				decisionEventId = UseSignalStateResult.decisionEventId,
-				duration = UseSignalStateResult.duration
-			})
-			
-			return
-		end
-		local AbuseVectorModule = require(Parent.UniversalFeatureRestrictions.AbuseVector)
-		local ShowFeatureRestrictionModule: (any, any) -> () = require(Parent.UniversalFeatureRestrictions.showFeatureRestriction)
-		local config = {
+		-- upvalues: Parent (upval), InterventionSharedModule (upval), UseResult2 (copy)
+		local PartyChatTimeoutReceivedSignal = InterventionSharedModule.Signals.partyChatTimeoutReceivedSignal
+		require(Parent.UniversalFeatureRestrictions.showFeatureRestriction)(require(Parent.UniversalFeatureRestrictions.AbuseVector).PartyChat, {
 			onShown = UseResult2,
-			onAppeal = function() end
-		}
-		
-		if FFlagAppChatReactiveFeatureRestrictions then
-			local PartyChatTimeoutReceivedSignal = InterventionSharedModule.Signals.partyChatTimeoutReceivedSignal
-			
-			function config.onAcknowledgementSuccess()
+			onAppeal = function() end,
+			onAcknowledgementSuccess = function()
 				-- upvalues: PartyChatTimeoutReceivedSignal (copy)
 				PartyChatTimeoutReceivedSignal:fire(nil)
 			end
-		end
-		ShowFeatureRestrictionModule(AbuseVectorModule.PartyChat, config)
-	end, {
-		UseResult2,
-		UseSignalStateResult.timeoutEndTimestamp,
-		UseSignalStateResult.decisionEventId,
-		UseSignalStateResult.duration
-	})
+		})
+	end, { UseResult2 })
 	local FontSize = if FFlagFriendsChatMessageComposerModule then UseTokensResult.Typography.BodyMedium.FontSize else UseMemoResult1 or UseTokensResult.Typography.CaptionMedium.FontSize
 	local Largest = math.max(UseTokensResult.Typography.CaptionMedium.LineHeight, FontSize)
 	local Element = if IsTimedOut then ReactModule.createElement(FoundationModule.View, {

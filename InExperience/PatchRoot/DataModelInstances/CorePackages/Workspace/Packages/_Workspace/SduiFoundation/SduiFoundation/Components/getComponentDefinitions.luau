@@ -16,6 +16,7 @@ local ParseUDimProp = SduiParsers.parseUDimProp_
 local ParseUDim2Prop = SduiParsers.parseUDim2Prop_
 local ParseVector2Prop = SduiParsers.parseVector2Prop_
 local GetLuaTableEnumParserFunction = SduiParsers.getLuaTableEnumParser
+local FFlagSduiCheckboxComponentModule = require(SduiFoundation.Flags.FFlagSduiCheckboxComponent)
 local FFlagSduiFoundationFloatingBannerModule = require(SduiFoundation.Flags.FFlagSduiFoundationFloatingBanner)
 local FFlagSduiFoundationRatingModule = require(SduiFoundation.Flags.FFlagSduiFoundationRating)
 local FFlagSduiFoundationStatusBadgeModule = require(SduiFoundation.Flags.FFlagSduiFoundationStatusBadge)
@@ -28,7 +29,7 @@ local FFlagSduiChipAccessoryProps = require(Parent.SharedFlags).FFlagSduiChipAcc
 local FFlagSduiTabs = require(Parent.SharedFlags).FFlagSduiTabs
 
 return function()
-	-- upvalues: SduiComponentType (copy), FFlagMigrateSduiButton (copy), SduiFoundation (copy), ParseVector2Prop (copy), GetLuaTableEnumParserFunction (copy), FoundationModule (copy), ParseIconProp (copy), ParseNumberProp (copy), ParseBooleanProp (copy), ParseIntegerProp (copy), ParseCallbackProp (copy), ParseUDim2Prop (copy), ParseStringProp (copy), ParseUDimProp (copy), FFlagMigrateSduiChip (copy), FFlagSduiChipAccessoryProps (copy), TModule (copy), FFlagSduiFoundationFloatingBannerModule (copy), FFlagMigrateSduiIcon (copy), ParseColorTokenProp (copy), FFlagSduiFoundationRatingModule (copy), FFlagMigrateSduiSkeleton (copy), FFlagSduiFoundationStatusBadgeModule (copy), FFlagSduiFoundationStatusIndicatorModule (copy), FFlagSduiTabs (copy)
+	-- upvalues: SduiComponentType (copy), FFlagMigrateSduiButton (copy), SduiFoundation (copy), ParseVector2Prop (copy), GetLuaTableEnumParserFunction (copy), FoundationModule (copy), ParseIconProp (copy), ParseNumberProp (copy), ParseBooleanProp (copy), ParseIntegerProp (copy), ParseCallbackProp (copy), ParseUDim2Prop (copy), ParseStringProp (copy), ParseUDimProp (copy), FFlagSduiCheckboxComponentModule (copy), FFlagMigrateSduiChip (copy), FFlagSduiChipAccessoryProps (copy), TModule (copy), FFlagSduiFoundationFloatingBannerModule (copy), FFlagMigrateSduiIcon (copy), ParseColorTokenProp (copy), FFlagSduiFoundationRatingModule (copy), FFlagMigrateSduiSkeleton (copy), FFlagSduiFoundationStatusBadgeModule (copy), FFlagSduiFoundationStatusIndicatorModule (copy), FFlagSduiTabs (copy)
 	return {
 		[SduiComponentType.Button] = if FFlagMigrateSduiButton then {
 			getLazyComponent = function()
@@ -56,6 +57,12 @@ return function()
 				width = ParseUDimProp,
 				zIndex = ParseNumberProp
 			}
+		} else nil,
+		[SduiComponentType.Checkbox] = if FFlagSduiCheckboxComponentModule then {
+			getLazyComponent = function()
+				-- upvalues: SduiFoundation (upval)
+				return require(SduiFoundation.Components.SduiCheckbox)
+			end
 		} else nil,
 		[SduiComponentType.Chip] = if FFlagMigrateSduiChip then {
 			getLazyComponent = function()

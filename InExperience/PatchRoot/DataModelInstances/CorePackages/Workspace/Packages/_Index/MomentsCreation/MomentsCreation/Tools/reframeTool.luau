@@ -3,7 +3,8 @@ local Parent = MomentsCreation.Parent
 local ReactModule = require(Parent.React)
 local ReframePanelModule = require(MomentsCreation.Components.Reframe.ReframePanel)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
-local CreateEditSessionModule = require(MomentsCreation.Stores.createEditSession)
+local CreateReframeSessionModule = require(MomentsCreation.Reframe.createReframeSession)
+local IsDmrReadyModule = require(MomentsCreation.Capture.isDmrReady)
 
 return {
 	kind = "reframe",
@@ -17,9 +18,13 @@ return {
 		icon = require(Parent.BuilderIcons).Icon.FrameCamera
 	},
 	supportedCaptureTypes = { Enum.CaptureType.Video },
+	isAvailable = function(p1)
+		-- upvalues: IsDmrReadyModule (copy)
+		return IsDmrReadyModule(p1.capture)
+	end,
 	createSession = function()
-		-- upvalues: CreateEditSessionModule (copy)
-		return CreateEditSessionModule()
+		-- upvalues: CreateReframeSessionModule (copy)
+		return CreateReframeSessionModule()
 	end,
 	renderEditor = function(Controller, p1)
 		-- upvalues: ReactModule (copy), ReframePanelModule (copy)

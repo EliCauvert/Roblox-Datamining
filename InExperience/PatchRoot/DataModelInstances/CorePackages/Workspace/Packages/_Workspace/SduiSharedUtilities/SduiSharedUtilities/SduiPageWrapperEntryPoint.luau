@@ -27,14 +27,17 @@ local UseComponentConfigModule = require(SduiSharedUtilities.hooks.useComponentC
 local UseUiStatusModule = require(SduiSharedUtilities.hooks.useUiStatus)
 local UseDataUpdatedTimestampModule = require(SduiSharedUtilities.hooks.useDataUpdatedTimestamp)
 local UseSduiPageContentModule = require(SduiSharedUtilities.hooks.useSduiPageContent)
+local SduiListPageModule = require(SduiSharedUtilities.SduiListPage)
+local UseEntrySurfacingModule = require(SduiSharedUtilities.hooks.useEntrySurfacing)
 local UsePageEntrySnackbarModule = require(SduiSharedUtilities.usePageEntrySnackbar)
 local FFlagAppPageShellScrollToTopFocus = require(Parent.SharedFlags).FFlagAppPageShellScrollToTopFocus
 local FFlagAppPageShellScrollTelemetry = require(Parent.SharedFlags).FFlagAppPageShellScrollTelemetry
+local FFlagSduiPageListContent = require(Parent.SharedFlags).FFlagSduiPageListContent
 local FFlagSduiImageShare = require(Parent.SharedFlags).FFlagSduiImageShare
 local PageEntryImageShareModule = require(SduiSharedUtilities.ImageShare.PageEntryImageShare)
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: UseTokensFunction (copy), UseDispatchFunction (copy), UseComponentConfigModule (copy), UseUiStatusModule (copy), UiStatus (copy), UseLocalAnalyticsDataModule (copy), ReactModule (copy), Signal (copy), UseStatefulRefModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), ReactFocusNavigationModule (copy), UseCloseWithBackButtonFunction (copy), FFlagAppPageShellScrollToTopFocus (copy), UsePageEntrySnackbarModule (copy), UseDataUpdatedTimestampModule (copy), UseCreateClientBindingSduiContextModule (copy), UseSduiPageContentModule (copy), GetSduiComponentWrapperFunction (copy), FoundationModule (copy), Loading (copy), SduiPageErrorStateModule (copy), VisibilityControl (copy), Page (copy), FFlagAppPageShellScrollTelemetry (copy), FFlagSduiImageShare (copy), PageEntryImageShareModule (copy), ReactRobloxModule (copy), SnackbarDEPRECATED (copy), CoreGui (copy)
+	-- upvalues: UseTokensFunction (copy), UseDispatchFunction (copy), UseComponentConfigModule (copy), UseUiStatusModule (copy), UiStatus (copy), UseLocalAnalyticsDataModule (copy), ReactModule (copy), Signal (copy), UseStatefulRefModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), ReactFocusNavigationModule (copy), UseCloseWithBackButtonFunction (copy), FFlagAppPageShellScrollToTopFocus (copy), UsePageEntrySnackbarModule (copy), UseDataUpdatedTimestampModule (copy), UseCreateClientBindingSduiContextModule (copy), FFlagSduiPageListContent (copy), UseEntrySurfacingModule (copy), UseSduiPageContentModule (copy), GetSduiComponentWrapperFunction (copy), FoundationModule (copy), Loading (copy), SduiPageErrorStateModule (copy), VisibilityControl (copy), FFlagAppPageShellScrollTelemetry (copy), SduiListPageModule (copy), Page (copy), FFlagSduiImageShare (copy), PageEntryImageShareModule (copy), ReactRobloxModule (copy), SnackbarDEPRECATED (copy), CoreGui (copy)
 	local AppPage = p1.appPage
 	local ConfigKey = p1.configKey or AppPage
 	local SduiPageWrapperEntryPointName: string = `SduiPageWrapperEntryPoint-{ConfigKey}`
@@ -77,6 +80,12 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	local UsePageEntrySnackbarModuleResult = UsePageEntrySnackbarModule(ConfigKey)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseCreateClientBindingSduiContextModuleResult = UseCreateClientBindingSduiContextModule(AppPage, UseStateResult, nil, UseDataUpdatedTimestampModule(ConfigKey, p1.contentIdentifier), ConfigKey, nil, p1.routeName, p1.scrollAway, p1.videoPlaybackContext)
+	local ListContent = nil
+	
+	if FFlagSduiPageListContent then
+		local FullPage = UseEntrySurfacingModule(ConfigKey, p1.contentIdentifier, "fullPage")
+		ListContent = FullPage and FullPage.listContent
+	end
 	local LocalStickyHeaderSlot = p1.localStickyHeaderSlot
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), UseComponentConfigModuleResult (copy), GetSduiComponentWrapperFunction (upval), ReactModule (upval), SduiPageWrapperEntryPointName (copy), UseCreateClientBindingSduiContextModuleResult (copy), UseLocalAnalyticsDataModuleResult (copy), LocalStickyHeaderSlot (copy)
@@ -117,6 +126,51 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	local StickyBottomPadding = if HasNextEntry then p1.stickyBottomPadding else FeedTopMargin
 	local ScrollAway = p1.scrollAway
 	local PageTopPadding = p1.pageTopPadding
+	local PageProps = {
+		contentConfig = UseSduiPageContentModule({
+			configKey = ConfigKey,
+			contentIdentifier = p1.contentIdentifier,
+			contentMode = p1.contentMode,
+			sduiContext = UseCreateClientBindingSduiContextModuleResult,
+			localAnalyticsData = UseLocalAnalyticsDataModuleResult,
+			debugName = SduiPageWrapperEntryPointName,
+			pageTimer = p1.pageTimer,
+			refreshSignal = UseMemoResult,
+			defaultFocusRef = if FFlagAppPageShellScrollToTopFocus then p1.defaultFocusRef else nil
+		}),
+		stickyHeaderSlot = UseMemoResult1,
+		composition = p1.composition,
+		chrome = ReactModule.useMemo(function()
+			-- upvalues: PageTopPadding (copy), ScrollAway (copy), VisibilityControl (upval)
+			local PageTopPadding1 = PageTopPadding or 0
+			
+			if PageTopPadding1 <= 0 then
+				return nil
+			end
+			local HeaderHeightBinding = if ScrollAway then ScrollAway.headerHeightBinding else nil
+			
+			if HeaderHeightBinding == nil and ScrollAway and ScrollAway.scrollAwayHeight then
+				local ScrollAwayHeight = ScrollAway.scrollAwayHeight
+				HeaderHeightBinding = VisibilityControl.getHeaderBinding():map(function(p3)
+					-- upvalues: ScrollAwayHeight (copy)
+					return p3 * ScrollAwayHeight
+				end)
+			end
+			return {
+				height = PageTopPadding1,
+				scrollAwayHeight = if ScrollAway then ScrollAway.scrollAwayHeight else nil,
+				liveHeightBinding = HeaderHeightBinding
+			}
+		end, { PageTopPadding, ScrollAway }),
+		stickyBackgroundStyle = p1.stickyBackgroundStyle or p1.backgroundStyle,
+		onScrollToEnd = p1.onScrollToEnd,
+		onScrollToEndThreshold = p1.onScrollToEndThreshold,
+		onRefresh = if RefreshFunction then UseResult else nil,
+		appEventName = AppPage,
+		contentTopPadding = StickyBottomPadding,
+		stickyTopPadding = StickyTopPadding,
+		scrollPerformanceIntervalName = if FFlagAppPageShellScrollTelemetry then p1.scrollPerformanceIntervalName else nil
+	}
 	
 	return ReactModule.createElement("Frame", {
 		BorderSizePixel = 0,
@@ -138,51 +192,16 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 			ref = UseStateResult2
 		}, {
 			UIFlexItem = ReactModule.createElement("UIFlexItem", { FlexMode = Enum.UIFlexMode.Fill }),
-			Content = ReactModule.createElement(Page, {
-				contentConfig = UseSduiPageContentModule({
-					configKey = ConfigKey,
-					contentIdentifier = p1.contentIdentifier,
-					contentMode = p1.contentMode,
-					sduiContext = UseCreateClientBindingSduiContextModuleResult,
-					localAnalyticsData = UseLocalAnalyticsDataModuleResult,
-					debugName = SduiPageWrapperEntryPointName,
-					pageTimer = p1.pageTimer,
-					refreshSignal = UseMemoResult,
-					defaultFocusRef = if FFlagAppPageShellScrollToTopFocus then p1.defaultFocusRef else nil
-				}),
-				stickyHeaderSlot = UseMemoResult1,
-				composition = p1.composition,
-				chrome = ReactModule.useMemo(function()
-					-- upvalues: PageTopPadding (copy), ScrollAway (copy), VisibilityControl (upval)
-					local PageTopPadding1 = PageTopPadding or 0
-					
-					if PageTopPadding1 <= 0 then
-						return nil
-					end
-					local HeaderHeightBinding = if ScrollAway then ScrollAway.headerHeightBinding else nil
-					
-					if HeaderHeightBinding == nil and ScrollAway and ScrollAway.scrollAwayHeight then
-						local ScrollAwayHeight = ScrollAway.scrollAwayHeight
-						HeaderHeightBinding = VisibilityControl.getHeaderBinding():map(function(p3)
-							-- upvalues: ScrollAwayHeight (copy)
-							return p3 * ScrollAwayHeight
-						end)
-					end
-					return {
-						height = PageTopPadding1,
-						scrollAwayHeight = if ScrollAway then ScrollAway.scrollAwayHeight else nil,
-						liveHeightBinding = HeaderHeightBinding
-					}
-				end, { PageTopPadding, ScrollAway }),
-				stickyBackgroundStyle = p1.stickyBackgroundStyle or p1.backgroundStyle,
-				onScrollToEnd = p1.onScrollToEnd,
-				onScrollToEndThreshold = p1.onScrollToEndThreshold,
-				onRefresh = if RefreshFunction then UseResult else nil,
-				appEventName = AppPage,
-				contentTopPadding = StickyBottomPadding,
-				stickyTopPadding = StickyTopPadding,
-				scrollPerformanceIntervalName = if FFlagAppPageShellScrollTelemetry then p1.scrollPerformanceIntervalName else nil
-			}),
+			Content = if FFlagSduiPageListContent then ReactModule.createElement(SduiListPageModule, {
+				pageProps = PageProps,
+				listContent = ListContent,
+				configKey = ConfigKey,
+				contentIdentifier = p1.contentIdentifier,
+				sduiContext = UseCreateClientBindingSduiContextModuleResult,
+				localAnalyticsData = UseLocalAnalyticsDataModuleResult,
+				refreshSignal = UseMemoResult,
+				defaultFocusRef = if FFlagAppPageShellScrollToTopFocus then p1.defaultFocusRef else nil
+			}) else ReactModule.createElement(Page, PageProps),
 			StateOverlay = LoadingSlot
 		}),
 		PageEntryImageShare = if FFlagSduiImageShare then ReactModule.createElement(PageEntryImageShareModule, { configKey = ConfigKey, appPage = AppPage }) else nil,

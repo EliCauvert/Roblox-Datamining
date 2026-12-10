@@ -12,6 +12,9 @@ local CurrentAvatarPreviewModule = require(AvatarWorkshop.Components.AvatarPrevi
 local SaveAvatarFlowModule = require(AvatarWorkshop.Components.SaveAvatarFlow.SaveAvatarFlow)
 local WorkshopToastHostModule = require(AvatarWorkshop.Components.WorkshopToastHost.WorkshopToastHost)
 local ScreenTitlesModule = require(AvatarWorkshop.Constants.ScreenTitles)
+local AvatarCompatibilityStateModule = require(AvatarWorkshop.Enums.AvatarCompatibilityState)
+local UseAvatarCompatibilityModule = require(AvatarWorkshop.Hooks.useAvatarCompatibility)
+local FFlagAvatarWorkshopCompatibilityWarningsModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopCompatibilityWarnings)
 local GetActiveLeafRouteModule = require(AvatarWorkshop.Navigation.getActiveLeafRoute)
 local GetActiveRouteModule = require(AvatarWorkshop.Navigation.getActiveRoute)
 local FFlagAvatarWorkshopPreviewCategoryFocusModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewCategoryFocus)
@@ -22,8 +25,9 @@ local FFlagAvatarWorkshopAlignCloseRightModule = require(AvatarWorkshop.Flags.FF
 local FFlagAlignSideSheetWindowCloseRight1 = FFlagAlignSideSheetWindowCloseRight or FFlagAvatarWorkshopAlignCloseRightModule
 
 local function WorkshopLayout(p1)
-	-- upvalues: ReactModule (copy), WorkshopWindowContextModule (copy), GetActiveRouteModule (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy), GetActiveLeafRouteModule (copy), FFlagAlignSideSheetWindowCloseRight1 (copy), TopBarModule (copy), ScreenTitlesModule (copy), RoactNavigationModule (copy), VerticalLayoutModule (copy), CurrentAvatarPreviewModule (copy), FoundationModule (copy), HorizontalLayoutModule (copy)
+	-- upvalues: ReactModule (copy), WorkshopWindowContextModule (copy), FFlagAvatarWorkshopCompatibilityWarningsModule (copy), UseAvatarCompatibilityModule (copy), GetActiveRouteModule (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy), GetActiveLeafRouteModule (copy), FFlagAlignSideSheetWindowCloseRight1 (copy), TopBarModule (copy), ScreenTitlesModule (copy), RoactNavigationModule (copy), AvatarCompatibilityStateModule (copy), VerticalLayoutModule (copy), CurrentAvatarPreviewModule (copy), FoundationModule (copy), HorizontalLayoutModule (copy)
 	local UseContextResult = ReactModule.useContext(WorkshopWindowContextModule)
+	local UseAvatarCompatibilityModuleResult = if FFlagAvatarWorkshopCompatibilityWarningsModule then UseAvatarCompatibilityModule() else nil
 	local Navigation = p1.navigation
 	local ActiveRouteModule = GetActiveRouteModule(Navigation)
 	local RouteName = ActiveRouteModule.routeName
@@ -48,7 +52,8 @@ local function WorkshopLayout(p1)
 	local Descriptor = p1.descriptors[ActiveRouteModule.key]
 	local Options = if Descriptor then Descriptor.options else nil
 	local ActionBar = if Options then Options.actionBar else nil
-	local Element2 = if ActionBar then ReactModule.createElement(ActionBar) else nil
+	local IsStateMatch: boolean = FFlagAvatarWorkshopCompatibilityWarningsModule and (UseAvatarCompatibilityModuleResult ~= nil and UseAvatarCompatibilityModuleResult.state == AvatarCompatibilityStateModule.PresetAvatars)
+	local Element2 = if ActionBar and not IsStateMatch then ReactModule.createElement(ActionBar) else nil
 	
 	return if UseContextResult.verticalLayout then ReactModule.createElement(VerticalLayoutModule, {
 		headerSlot = Element,

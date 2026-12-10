@@ -7,6 +7,7 @@ local AppPage = require(Parent.RobloxAppEnums).AppPage
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
 local _ = require(ProfilePlatform.Common.Enums)
 local UseProfileAnalyticsContextModule = require(ProfilePlatform.Contexts.useProfileAnalyticsContext)
+local UseProfileWrapperContextModule = require(ProfilePlatform.Contexts.useProfileWrapperContext)
 local UseDynamicSizeMarginModule = require(ProfilePlatform.Hooks.useDynamicSizeMargin)
 local UseProfileJsonComponentModule = require(ProfilePlatform.Hooks.useProfileJsonComponent)
 local ProfileTemplateSectionsModule = require(script.Parent.profileTemplateSections)
@@ -15,7 +16,7 @@ local SduiFeatureEntryPoint = SduiSharedUtilitiesModule.SduiFeatureEntryPoint
 local View = FoundationModule.View
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ProfileTemplateSectionsModule (copy), UseProfileJsonComponentModule (copy), ReactModule (copy), UseSectionTemplateModule (copy), UseProfileAnalyticsContextModule (copy), UseDynamicSizeMarginModule (copy), View (copy), CollectionLayoutStoreProvider (copy), SduiFeatureEntryPoint (copy), AppPage (copy)
+	-- upvalues: ProfileTemplateSectionsModule (copy), UseProfileJsonComponentModule (copy), ReactModule (copy), UseProfileWrapperContextModule (copy), UseSectionTemplateModule (copy), UseProfileAnalyticsContextModule (copy), UseDynamicSizeMarginModule (copy), View (copy), CollectionLayoutStoreProvider (copy), SduiFeatureEntryPoint (copy), AppPage (copy)
 	local ProfileTemplateSectionsModuleEntry = ProfileTemplateSectionsModule[p1.section]
 	local UseProfileJsonComponentModuleResult = UseProfileJsonComponentModule(p1.section)
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -24,6 +25,17 @@ return ReactModule.memo(function(p1)
 	end, {
 		ProfileTemplateSectionsModuleEntry,
 		UseProfileJsonComponentModuleResult
+	})
+	local ProfileId = UseProfileWrapperContextModule().profileId
+	ReactModule.useEffect(function()
+		-- upvalues: UseMemoResult (copy), ProfileTemplateSectionsModuleEntry (copy), ProfileId (copy)
+		if UseMemoResult and ProfileTemplateSectionsModuleEntry.loadData then
+			ProfileTemplateSectionsModuleEntry.loadData(UseMemoResult, ProfileId)
+		end
+	end, {
+		ProfileTemplateSectionsModuleEntry,
+		UseMemoResult,
+		ProfileId
 	})
 	local UseSectionTemplateModuleResult, UseSectionTemplateModuleResult2 = UseSectionTemplateModule({
 		section = p1.section,
