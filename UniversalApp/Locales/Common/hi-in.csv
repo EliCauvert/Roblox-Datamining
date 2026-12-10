@@ -1079,6 +1079,7 @@ CommonUI.Features.Label.Groups,कम्यूनिटी
 CommonUI.Features.Label.Help,मदद
 CommonUI.Features.Label.HelpAndSafety,हेल्प और सेफ़्टी
 CommonUI.Features.Label.Home,होम
+CommonUI.Features.Label.Inbox,इनबॉक्स
 CommonUI.Features.Label.Inventory,इनवेंट्री
 CommonUI.Features.Label.Learn,जानें
 CommonUI.Features.Label.Licensing,लाइसेंसिंग
@@ -2933,6 +2934,7 @@ Feature.Build.Message.FailedWithTitle,फ़ेल हो गया : {TITLE}
 Feature.Build.Message.FilePickerGenericError,कुछ गड़बड़ी हुई है. दोबारा कोशिश करें.
 Feature.Build.Message.FileTypesNotSupported,कुछ फ़ाइलें नहीं जोड़ी जा सकतीं. किसी दूसरी टाइप की फ़ाइल आज़माएँ.
 Feature.Build.Message.FilesExceedSizeLimit,"एक या एक से ज़्यादा फ़ाइलें, {size} के तय साइज़ से बड़ी हैं."
+Feature.Build.Message.FilesTrunatedSingular,हमने 1 फ़ाइल जोड़ी है. बाकी की फ़ाइलें अपने अगले मैसेज में जोड़ें.
 Feature.Build.Message.FilesTruncated,हमने {count} फ़ाइलें जोड़ दी हैं. बाकी फ़ाइलें अपने अगले मैसेज में जोड़ें.
 Feature.Build.Message.FinishedTitle,{TITLE} पूरा हो गया
 Feature.Build.Message.FriendsLoadFailed,फ़्रेंड्स लोड नहीं हो सके. फिर से कोशिश करें.
@@ -2945,6 +2947,7 @@ Feature.Build.Message.ImageModRejected,कुछ इमेज हमारे �
 Feature.Build.Message.ImageUploadFailed,आपकी इमेज अपलोड नहीं की जा सकीं. फिर से कोशिश करें.
 Feature.Build.Message.ImageUploadFailedClickRetry,कुछ इमेज अपलोड नहीं हो सकीं. दोबारा कोशिश करने के लिए क्लिक करें.
 Feature.Build.Message.ImageUploadFailedTapRetry,कुछ इमेज अपलोड नहीं हो सकीं. दोबारा कोशिश करने के लिए टैप करें.
+Feature.Build.Message.ImagesTrunatedSingular,हमने 1 इमेज जोड़ी है. बाकी की इमेज अपने अगले मैसेज में जोड़ें.
 Feature.Build.Message.ImagesTruncated,हमने {count} इमेज जोड़ दी हैं. बाकी इमेज अपने अगले मैसेज में जोड़ें.
 Feature.Build.Message.InvalidMessage,आपके मैसेज में कुछ गड़बड़ी हुई. इसे एडिट करके फिर से कोशिश करें.
 Feature.Build.Message.InvitesLoadFailed,इनवाइट्स लोड नहीं हो सके
@@ -4393,7 +4396,6 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,आप 1 घंट�
 Feature.InExperienceIntervention.Description.CannotSend1Min,आप 1 मिनट के लिए टेक्स्ट चैट में मैसेज नहीं भेज सकते.
 Feature.InExperienceIntervention.Description.CannotSendDays,आप {number} दिन तक टेक्स्ट चैट में मैसेज नहीं भेज सकते.
 Feature.InExperienceIntervention.Description.CannotSendHours,आप {number} घंटे के लिए टेक्स्ट चैट में मैसेज नहीं भेज सकते.
-Feature.InExperienceIntervention.Description.CantUsePartyChat,"फ़िलहाल मैसेज नहीं भेजे जा सकंगे. नियमों का फिर से उल्लंघन करने पर, आपके अकाउंट का ऐक्सेस खत्म हो सकता है."
 Feature.InExperienceIntervention.Description.ChatDisabled,"Roblox के कम्यूनिटी स्टैंडर्ड का बार-बार उल्लंघन होने की वजह से, हमने चैट में मैसेज भेजने की आपकी क्षमता को कुछ समय के लिए बंद कर दिया है."
 Feature.InExperienceIntervention.Description.ChatIncludes,आपकी टेक्स्ट चैट में ये चीज़ें शामिल हैं :
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,"आपकी चैट का {number}-दिन का सस्पेंशन खत्म हो गया है. अगर आपने फिर से नियमों का उल्लंघन किया, तो आपको बैन किया जा सकता है."
@@ -4407,7 +4409,6 @@ Feature.InExperienceIntervention.Description.FeedbackHelps,आपके फ़�
 Feature.InExperienceIntervention.Description.LoseAccess,"अगर ऐसा फिर से होता है, तो आपके अकाउंट का ऐक्सेस बंद किया जा सकता है."
 Feature.InExperienceIntervention.Description.MayLoseAccess,नियमों का फिर से उल्लंघन करने पर आपके अकाउंट का ऐक्सेस बंद किया जा सकता है.
 Feature.InExperienceIntervention.Description.Mistake,क्या हमसे कोई गलती हुई?
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,Roblox पर निजी जानकारी शेयर करने की परमिशन नहीं है. नियमों को फिर से उल्लंघन करने पर आपकी चैट को सस्पेंड किया जा सकता है.
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,"नियमों का फिर से उल्लंघन करने पर, आपके टेक्स्ट चैट का इस्तेमाल सस्पेंड किया जा सकता है."
 Feature.InExperienceIntervention.Heading.CannotChat,आप {number} मिनट के लिए चैट नहीं भेज सकते
 Feature.InExperienceIntervention.Heading.ChatBreaksRules,आपकी टेक्स्ट चैट ने नियमों का उल्लंघन किया है
@@ -4419,8 +4420,6 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,आपकी च
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,"चैट, {number} घंटों के लिए सस्पेंड कर दी गई है"
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,चैट {number} मिनट के लिए सस्पेंड कर दी गई है
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,"चैट, {number} दिनों के लिए सस्पेंड कर दी गई है"
-Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,निजी जानकारी शेयर न करें
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,{remainingTime} के लिए चैट सस्पेंड कर दी गई है
 Feature.InExperienceIntervention.Heading.TakeALook,हम आपके फ़ीडबैक पर गौर करेंगे
 Feature.InExperienceIntervention.Heading.TextChatSuspension,टेक्स्ट चैट सस्पेंशन
 Feature.InExperienceIntervention.Label.Complete,पूरा हुआ
@@ -4496,6 +4495,7 @@ Feature.Moments.Action.KeepEditing,एडिटिंग जारी रखे�
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,
 Feature.Moments.Action.Minimize,छोटा करें
+Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,
 Feature.Moments.Action.Post,
@@ -4672,8 +4672,11 @@ Feature.Moments.Label.VoiceTimeoutBody,वॉइसओवर जेनरेश�
 Feature.Moments.Label.VoiceTooManyNumbersError,स्क्रिप्ट में बहुत ज़्यादा नंबर हैं
 Feature.Moments.Label.WriteComment,कमेंट लिखें
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,नज़दीक
 Feature.Moments.Reframe.Distance.Far,दूर
+Feature.Moments.Reframe.Editor.DiscardBody,आपके कैमरे में किए गए बदलाव सेव नहीं होंगे.
+Feature.Moments.Reframe.Editor.DiscardTitle,'रीफ़्रेम' छोड़ना है?
 Feature.Moments.Reframe.Editor.Reset,
 Feature.Moments.Reframe.Editor.ReverseDirection,उलटी दिशा में चलाएँ
 Feature.Moments.Reframe.Editor.Section.Adjust,कैमरे में एडजस्टमेंट
@@ -5247,11 +5250,13 @@ Feature.Premium.Message.SomethingWentWrong,
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,Plus सब्सक्रिप्शन के साथ फ़्री
 Feature.PrivateServers.Action.Generate,जेनरेट करें
+Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} अभी आपके सर्वर की मेंबर लिस्ट में शामिल नहीं हैं, इसलिए वे आपको जॉइन नहीं कर सकते. उन्हें जोड़ने पर, वे तब तक कभी भी जॉइन कर सकते हैं, जब तक कि उन्हें हटा नहीं दिया जाता."
 Feature.PrivateServers.Description.AnyFriendCanJoin,"कोई भी फ़्रेंड बिना इनवाइट के कभी भी जॉइन कर सकता है. यह वैसे ही काम करता है, जैसे आपके सर्वर की सेटिंग्स में फ़्रेंड्स को परमिशन दी जाती है."
 Feature.PrivateServers.Description.FriendsAllowed,आपके फ़्रेंड्स की लिस्ट में शामिल कोई भी व्यक्ति बिना इनवाइट के जॉइन कर सकता है
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studio में प्राइवेट सर्वर नहीं खरीदे जा सकते.
 Feature.PrivateServers.Description.VipServersNotSupported,इस गेम के लिए प्राइवेट सर्वर इस्तेमाल नहीं किए जा सकते.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,प्राइवेट सर्वर कॉन्फ़िगर करें
+Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,{player} को अपने प्राइवेट सर्वर में जोड़ना है?
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,इस लिंक वाला कोई भी व्यक्ति जॉइन कर सकता है
 Feature.PrivateServers.Label.FriendsAllowed,फ़्रेंड्स की परमिशन है
 Feature.PrivateServers.Label.InThisServer,इस सर्वर में
@@ -6100,7 +6105,9 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,दोबारा कोशिश करें
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,"आपके पास 1 फ़्री ट्रांसफ़र बचा है. Robux भेजने के लिए आपको उम्र का वेरिफ़िकेशन करना होगा या पेरेंट की परमिशन लेनी होगी. एक बार भेजने के बाद, इसे कैंसिल नहीं किया जा सकता."
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,"Robux भेजने के लिए आपको उम्र का वेरिफ़िकेशन करना होगा या पेरेंट्स की अनुमति लेनी होगी. भेजने के बाद, कैंसिल नहीं किया जा सकता."
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,"आपके पास {numFreeTransfersRemaining} फ़्री ट्रांसफ़र बचे हैं. Robux भेजने के लिए आपको उम्र का वेरिफ़िकेशन करना होगा या पेरेंट की परमिशन लेनी होगी. एक बार भेजने के बाद, इसे कैंसिल नहीं किया जा सकता."
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,@{username} फ़िलहाल Robux नहीं पा सकता.
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,आपके पास {numFreeTransfersRemaining} फ़्री ट्रांसफ़र बचे हैं. इसकी मदद से Robux बिना किसी शुल्क के तुरंत भेजे सकते हैं.
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,आपके पास 1 फ़्री ट्रांसफ़र बचा है. इसकी मदद से Robux बिना किसी शुल्क के तुरंत भेजे सकते हैं.

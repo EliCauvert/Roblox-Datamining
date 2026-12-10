@@ -1097,6 +1097,7 @@ CommonUI.Features.Label.Groups,Comunidades
 CommonUI.Features.Label.Help,Ayuda
 CommonUI.Features.Label.HelpAndSafety,Ayuda y seguridad
 CommonUI.Features.Label.Home,Inicio
+CommonUI.Features.Label.Inbox,Buzón de entrada
 CommonUI.Features.Label.Inventory,Inventario
 CommonUI.Features.Label.Learn,Aprende
 CommonUI.Features.Label.Licensing,Licencias
@@ -2953,6 +2954,7 @@ Feature.Build.Message.FailedWithTitle,Falló: {TITLE}
 Feature.Build.Message.FilePickerGenericError,
 Feature.Build.Message.FileTypesNotSupported,Algunos archivos no se pueden agregar. Prueba con otro tipo de archivo.
 Feature.Build.Message.FilesExceedSizeLimit,Uno o más archivos superan el límite de {size}.
+Feature.Build.Message.FilesTrunatedSingular,Añadimos 1 archivo. Agrega los demás en tu próximo mensaje.
 Feature.Build.Message.FilesTruncated,Agregamos {count} archivos. Agrega los demás en tu próximo mensaje.
 Feature.Build.Message.FinishedTitle,Finalizado {TITLE}
 Feature.Build.Message.FriendsLoadFailed,No se pudieron cargar las amistades. Inténtalo de nuevo.
@@ -2965,6 +2967,7 @@ Feature.Build.Message.ImageModRejected,Algunas imágenes van en contra de nuestr
 Feature.Build.Message.ImageUploadFailed,No pudimos cargar tus imágenes. Inténtalo de nuevo.
 Feature.Build.Message.ImageUploadFailedClickRetry,No se pudieron cargar algunas imágenes. Haz clic para volver a intentarlo.
 Feature.Build.Message.ImageUploadFailedTapRetry,No se pudieron cargar algunas imágenes. Toca para volver a intentarlo.
+Feature.Build.Message.ImagesTrunatedSingular,Añadimos 1 imagen. Agrega los demás en tu próximo mensaje.
 Feature.Build.Message.ImagesTruncated,Agregamos {count} imágenes. Agrega las demás en tu próximo mensaje.
 Feature.Build.Message.InvalidMessage,Algo salió mal con tu mensaje. Edítalo e inténtalo de nuevo.
 Feature.Build.Message.InvitesLoadFailed,No se pudieron cargar las invitaciones
@@ -4412,7 +4415,6 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,No puedes enviar me
 Feature.InExperienceIntervention.Description.CannotSend1Min,No puedes enviar mensajes de chat de texto por 1 minuto.
 Feature.InExperienceIntervention.Description.CannotSendDays,No puedes enviar mensajes en el chat de texto por {number} días.
 Feature.InExperienceIntervention.Description.CannotSendHours,No puedes enviar mensajes de chat de texto por {number} horas.
-Feature.InExperienceIntervention.Description.CantUsePartyChat,"No puedes enviar mensajes en este momento. Si vuelves a infringir las reglas, puedes perder el acceso a la cuenta."
 Feature.InExperienceIntervention.Description.ChatDisabled,"Debido a las repetidas infracciones a las Normas de la comunidad de Roblox, desactivamos temporalmente el envío de mensajes en el chat."
 Feature.InExperienceIntervention.Description.ChatIncludes,Tu chat de texto incluye:
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,"Terminó tu suspensión de {number} días del chat. Si vuelves a infringir las normas, puedes perder el acceso a la cuenta."
@@ -4426,7 +4428,6 @@ Feature.InExperienceIntervention.Description.FeedbackHelps,Tus comentarios ayuda
 Feature.InExperienceIntervention.Description.LoseAccess,"Si esto vuelve a ocurrir, puedes perder el acceso a tu cuenta."
 Feature.InExperienceIntervention.Description.MayLoseAccess,"Si vuelves a incumplir las reglas, puedes perder el acceso a tu cuenta."
 Feature.InExperienceIntervention.Description.Mistake,¿Cometimos un error?
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,No se permite compartir información personal en Roblox. Tu chat se puede suspender si vuelves a infringir las reglas.
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,El uso del chat de texto puede suspenderse si rompes las reglas nuevamente.
 Feature.InExperienceIntervention.Heading.CannotChat,No puedes enviar chats por {number} minutos
 Feature.InExperienceIntervention.Heading.ChatBreaksRules,Tu chat de texto incumple las reglas
@@ -4438,8 +4439,6 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,Ya puedes usar e
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,Suspensión en el chat por {number} horas
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,Suspensión en el chat por {number} minutos
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,Suspensión en el chat por {number} días
-Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,No compartas información personal
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,Chat suspendido por {remainingTime}
 Feature.InExperienceIntervention.Heading.TakeALook,Echaremos un vistazo
 Feature.InExperienceIntervention.Heading.TextChatSuspension,Suspensión de chat de texto
 Feature.InExperienceIntervention.Label.Complete,Completar
@@ -4515,6 +4514,7 @@ Feature.Moments.Action.KeepEditing,Continuar editando
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,
 Feature.Moments.Action.Minimize,Minimizar
+Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,
 Feature.Moments.Action.Post,
@@ -4691,8 +4691,11 @@ Feature.Moments.Label.VoiceTimeoutBody,Se agotó el tiempo de espera para la gen
 Feature.Moments.Label.VoiceTooManyNumbersError,El script contiene demasiados números
 Feature.Moments.Label.WriteComment,Escribe un comentario
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,
 Feature.Moments.Reframe.Distance.Far,Lejos
+Feature.Moments.Reframe.Editor.DiscardBody,Se perderán los cambios de tu cámara.
+Feature.Moments.Reframe.Editor.DiscardTitle,¿Quieres salir de Reencuadrar?
 Feature.Moments.Reframe.Editor.Reset,
 Feature.Moments.Reframe.Editor.ReverseDirection,Dirección inversa
 Feature.Moments.Reframe.Editor.Section.Adjust,Ajustes de la cámara
@@ -5266,11 +5269,13 @@ Feature.Premium.Message.SomethingWentWrong,
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,Gratis con Plus
 Feature.PrivateServers.Action.Generate,Generar
+Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} aún no está en la lista de miembros de tu servidor, por lo que no puede unirse a ti. Si lo agregas, podrá unirse en cualquier momento hasta que lo elimines."
 Feature.PrivateServers.Description.AnyFriendCanJoin,Cualquier amistad puede unirse en cualquier momento sin una invitación. Esto funciona igual que la opción Amistades permitidas en la configuración de tu servidor.
 Feature.PrivateServers.Description.FriendsAllowed,Cualquier persona de tu lista de amistades puede unirse sin una invitación
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Las compras de servidores privados no son compatibles en Studio.
 Feature.PrivateServers.Description.VipServersNotSupported,Este juego no es compatible con servidores privados.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Configurar servidor privado
+Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,¿Quieres agregar a {player} a tu servidor privado?
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,Cualquier persona con este enlace puede unirse
 Feature.PrivateServers.Label.FriendsAllowed,Amistades permitidas
 Feature.PrivateServers.Label.InThisServer,En este servidor
@@ -6120,7 +6125,9 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,"Te queda 1 transferencia gratuita. Necesitas una verificación de edad o el consentimiento de tus padres para enviar Robux. Una vez que envíes Robux, no podrás cancelar la acción."
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,"Necesitas una comprobación de edad o el consentimiento de tus padres para enviar Robux. Una vez que envíes Robux, no podrás cancelar la acción."
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,"Te quedan {numFreeTransfersRemaining} transferencias gratuitas. Necesitas una verificación de edad o el consentimiento de tus padres para enviar Robux. Una vez que envíes Robux, no podrás cancelar la acción."
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,@{username} no puede recibir Robux en este momento.
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,Te quedan {numFreeTransfersRemaining} transferencias gratuitas. Los Robux se envían al instante sin comisiones.
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,Te queda 1 transferencia gratuita. Los Robux se envían al instante sin comisiones.

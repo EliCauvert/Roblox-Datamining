@@ -1097,6 +1097,7 @@ CommonUI.Features.Label.Groups,커뮤니티
 CommonUI.Features.Label.Help,도움말
 CommonUI.Features.Label.HelpAndSafety,도움말 및 안전
 CommonUI.Features.Label.Home,홈
+CommonUI.Features.Label.Inbox,수신함
 CommonUI.Features.Label.Inventory,인벤토리
 CommonUI.Features.Label.Learn,학습
 CommonUI.Features.Label.Licensing,라이선싱
@@ -2953,6 +2954,7 @@ Feature.Build.Message.FailedWithTitle,실패함: {TITLE}
 Feature.Build.Message.FilePickerGenericError,
 Feature.Build.Message.FileTypesNotSupported,일부 파일을 추가할 수 없습니다. 다른 파일 유형을 사용해 보세요.
 Feature.Build.Message.FilesExceedSizeLimit,하나 이상의 파일이 한도({size})를 초과합니다.
+Feature.Build.Message.FilesTrunatedSingular,파일 1개가 추가되었습니다. 다음 메시지에 나머지 파일을 추가하세요.
 Feature.Build.Message.FilesTruncated,파일 {count}개를 추가했습니다. 다음 메시지에 나머지 파일을 추가하세요.
 Feature.Build.Message.FinishedTitle,{TITLE} 완료
 Feature.Build.Message.FriendsLoadFailed,친구를 불러오지 못했습니다. 다시 시도해 보세요.
@@ -2965,6 +2967,7 @@ Feature.Build.Message.ImageModRejected,일부 이미지가 Roblox 규정을 위�
 Feature.Build.Message.ImageUploadFailed,이미지를 업로드하지 못했습니다. 다시 시도해 보세요.
 Feature.Build.Message.ImageUploadFailedClickRetry,일부 이미지를 업로드하지 못했습니다. 다시 시도하려면 클릭하세요.
 Feature.Build.Message.ImageUploadFailedTapRetry,일부 이미지를 업로드하지 못했습니다. 다시 시도하려면 누르세요.
+Feature.Build.Message.ImagesTrunatedSingular,이미지 1개가 추가되었습니다. 다음 메시지에 나머지 파일을 추가하세요.
 Feature.Build.Message.ImagesTruncated,이미지 {count}개를 추가했습니다. 다음 메시지에 나머지 이미지를 추가하세요.
 Feature.Build.Message.InvalidMessage,메시지에 문제가 발생했어요. 메시지를 수정하고 다시 시도하세요.
 Feature.Build.Message.InvitesLoadFailed,초대를 불러오지 못함
@@ -4415,7 +4418,6 @@ Feature.InExperienceIntervention.Description.CannotSend1Min,1분 동안 텍스�
 Feature.InExperienceIntervention.Description.CannotSendDays,{number}일 동안 텍스트 채팅에서 메시지를 보낼 수 없습니다.
 Feature.InExperienceIntervention.Description.CannotSendHours,"{number}시간 동안 텍스트 채팅에서 메시지를 보
 낼 수 없습니다."
-Feature.InExperienceIntervention.Description.CantUsePartyChat,지금은 메시지를 보낼 수 없습니다. 또 규칙을 위반하면 계정 액세스가 차단될 수 있습니다.
 Feature.InExperienceIntervention.Description.ChatDisabled,Roblox의 커뮤니티 규정을 반복적으로 위반해 채팅에서 메시지를 보내는 기능을 일시적으로 비활성화했습니다.
 Feature.InExperienceIntervention.Description.ChatIncludes,텍스트 채팅에 포함된 내용:
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,채팅 {number}일 정지 기간이 끝났습니다. 규정을 또 위반하면 일시 정지당할 수 있습니다.
@@ -4429,7 +4431,6 @@ Feature.InExperienceIntervention.Description.FeedbackHelps,피드백은 시스�
 Feature.InExperienceIntervention.Description.LoseAccess,이러한 일이 다시 발생하면 계정에 액세스하지 못하게 될 수도 있습니다.
 Feature.InExperienceIntervention.Description.MayLoseAccess,규칙을 다시 위반하면 계정에 액세스하지 못하게 될 수도 있습니다.
 Feature.InExperienceIntervention.Description.Mistake,오류가 있나요?
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,Roblox에서는 개인정보 공유가 허용되지 않습니다. 규칙을 다시 위반할 경우 채팅 사용이 정지될 수 있습니다.
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,규칙을 다시 위반하면 텍스트 채팅 사용이 일시 정지될 수 있습니다.
 Feature.InExperienceIntervention.Heading.CannotChat,{number}분 동안 채팅을 보낼 수 없습니다
 Feature.InExperienceIntervention.Heading.ChatBreaksRules,규칙을 위반하는 텍스트 채팅을 했습니다
@@ -4441,8 +4442,6 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,채팅을 다시
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,{number}시간 동안 채팅 사용이 정지되었습니다
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,{number}일간 채팅 사용이 정지되었습니다
-Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,개인정보 공유 금지
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,채팅 정지 해제까지 {remainingTime}
 Feature.InExperienceIntervention.Heading.TakeALook,확인해 보겠습니다
 Feature.InExperienceIntervention.Heading.TextChatSuspension,텍스트 채팅 일시 정지
 Feature.InExperienceIntervention.Label.Complete,
@@ -4518,6 +4517,7 @@ Feature.Moments.Action.KeepEditing,계속 편집
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,
 Feature.Moments.Action.Minimize,최소화
+Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,
 Feature.Moments.Action.Post,
@@ -4694,8 +4694,11 @@ Feature.Moments.Label.VoiceTimeoutBody,보이스오버 생성 시간이 초과�
 Feature.Moments.Label.VoiceTooManyNumbersError,스크립트에 숫자가 너무 많습니다
 Feature.Moments.Label.WriteComment,코멘트를 남기세요
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,근거리
 Feature.Moments.Reframe.Distance.Far,원거리
+Feature.Moments.Reframe.Editor.DiscardBody,카메라 변경 사항이 삭제됩니다.
+Feature.Moments.Reframe.Editor.DiscardTitle,구도 다시 잡기에서 나갈까요?
 Feature.Moments.Reframe.Editor.Reset,초기화
 Feature.Moments.Reframe.Editor.ReverseDirection,방향 반전
 Feature.Moments.Reframe.Editor.Section.Adjust,카메라 조정
@@ -5269,11 +5272,13 @@ Feature.Premium.Message.SomethingWentWrong,문제가 생겼어요
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,Plus로 무료 이용
 Feature.PrivateServers.Action.Generate,생성
+Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} 님이 아직 서버의 멤버 목록에 없으므로 참가할 수 없습니다. 이 사용자를 추가하면, 귀하가 삭제하기 전까지 언제든지 참가할 수 있습니다."
 Feature.PrivateServers.Description.AnyFriendCanJoin,모든 친구가 초대 없이 언제든지 참가할 수 있습니다. 이 기능은 서버 설정에서 '허용된 친구'와 동일하게 작동합니다.
 Feature.PrivateServers.Description.FriendsAllowed,친구 목록에 있는 사람은 누구나 초대 없이 참가할 수 있습니다.
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studio에서는 비공개 서버 구매가 지원되지 않습니다.
 Feature.PrivateServers.Description.VipServersNotSupported,이 게임은 비공개 서버를 지원하지 않습니다.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,비공개 서버 구성
+Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,{player} 님을 비공개 서버에 추가할까요?
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,링크가 있는 모든 사용자가 참가할 수 있습니다.
 Feature.PrivateServers.Label.FriendsAllowed,허용된 친구
 Feature.PrivateServers.Label.InThisServer,이 서버 내
@@ -6123,7 +6128,9 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,남은 무료 전송 횟수는 1회입니다. Robux를 보내려면 나이 확인 또는 보호자 동의가 필요합니다. 한 번 보내면 취소할 수 없습니다.
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,Robux를 보내려면 나이 확인 또는 보호자 동의가 필요합니다. Robux는 한 번 보내면 취소할 수 없습니다.
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,남은 무료 전송 횟수는 {numFreeTransfersRemaining}회입니다. Robux를 보내려면 나이 확인 또는 보호자 동의가 필요합니다. 한 번 보내면 취소할 수 없습니다.
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,현재 @{username} 님은 Robux를 받을 수 없습니다.
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,남은 무료 전송 횟수는 {numFreeTransfersRemaining}회입니다. Robux는 수수료 없이 즉시 전송됩니다.
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,남은 무료 전송 횟수는 1회입니다. Robux는 수수료 없이 즉시 전송됩니다.

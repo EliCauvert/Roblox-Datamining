@@ -1095,6 +1095,7 @@ CommonUI.Features.Label.Groups,社群
 CommonUI.Features.Label.Help,協助
 CommonUI.Features.Label.HelpAndSafety,協助和安全
 CommonUI.Features.Label.Home,首頁
+CommonUI.Features.Label.Inbox,收件箱
 CommonUI.Features.Label.Inventory,道具欄
 CommonUI.Features.Label.Learn,學習
 CommonUI.Features.Label.Licensing,授權
@@ -2951,6 +2952,7 @@ Feature.Build.Message.FailedWithTitle,失敗：{TITLE}
 Feature.Build.Message.FilePickerGenericError,
 Feature.Build.Message.FileTypesNotSupported,部分檔案無法新增。請嘗試其他檔案類型。
 Feature.Build.Message.FilesExceedSizeLimit,一或多個檔案超過 {size} 的上限。
+Feature.Build.Message.FilesTrunatedSingular,我們已新增 1 個檔案。請在下一則訊息中新增其餘檔案。
 Feature.Build.Message.FilesTruncated,我們已新增 {count} 個檔案。請在下一則訊息中新增其餘檔案。
 Feature.Build.Message.FinishedTitle,{TITLE}完成
 Feature.Build.Message.FriendsLoadFailed,無法載入好友，請再試一次。
@@ -2963,6 +2965,7 @@ Feature.Build.Message.ImageModRejected,部分圖片違反我們的規定，因�
 Feature.Build.Message.ImageUploadFailed,無法上傳圖片，請再試一次。
 Feature.Build.Message.ImageUploadFailedClickRetry,部分圖片無法上傳。請按一下即可重試。
 Feature.Build.Message.ImageUploadFailedTapRetry,部分圖片無法上傳。請輕觸即可重試。
+Feature.Build.Message.ImagesTrunatedSingular,我們已新增 1 張圖片。請在下一則訊息中新增其餘圖片。
 Feature.Build.Message.ImagesTruncated,我們已新增 {count} 張圖片。請在下一則訊息中新增其餘圖片。
 Feature.Build.Message.InvalidMessage,你的訊息發生錯誤。請編輯後再試一次。
 Feature.Build.Message.InvitesLoadFailed,無法載入邀請
@@ -4411,7 +4414,6 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,你在 1 小時內�
 Feature.InExperienceIntervention.Description.CannotSend1Min,您在 1 分鐘內將無法傳送文字聊天訊息。
 Feature.InExperienceIntervention.Description.CannotSendDays,你在 {number} 天內將無法傳送文字聊天訊息。
 Feature.InExperienceIntervention.Description.CannotSendHours,你在 {number} 小時內將無法傳送文字聊天訊息。
-Feature.InExperienceIntervention.Description.CantUsePartyChat,您目前無法傳送訊息。如果您再次違規，可能會失去帳號存取權。
 Feature.InExperienceIntervention.Description.ChatDisabled,由於您屢次違反 Roblox 的社群標準，我們已暫時停用您在聊天室傳送訊息的權限。
 Feature.InExperienceIntervention.Description.ChatIncludes,您的文字聊天包含：
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,{number} 天的聊天功能停權期已結束。若再次違規，可能會遭到停權。
@@ -4425,7 +4427,6 @@ Feature.InExperienceIntervention.Description.FeedbackHelps,您的回饋有助我
 Feature.InExperienceIntervention.Description.LoseAccess,如果此情形再次發生，您可能會失去存取帳號的權限。
 Feature.InExperienceIntervention.Description.MayLoseAccess,如果您再次違規，可能會失去存取帳號的權限。
 Feature.InExperienceIntervention.Description.Mistake,我們誤會了嗎？
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,Roblox 上不允許分享個人資訊。若再次違規，您的聊天功能可能會遭到停用。
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,若您再次違規，系統可能會暫停您的文字聊天功能使用權限。
 Feature.InExperienceIntervention.Heading.CannotChat,您在 {number} 分鐘內無法傳送聊天訊息
 Feature.InExperienceIntervention.Heading.ChatBreaksRules,您的文字訊息違反規定
@@ -4437,8 +4438,6 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,你可以再次�
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,暫停聊天功能 {number} 小時
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,聊天功能遭停權 {number} 分鐘
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,暫停聊天功能權限 {number} 天
-Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,請勿分享個人資訊
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,暫停聊天功能權限 {remainingTime}
 Feature.InExperienceIntervention.Heading.TakeALook,我們會著手調查
 Feature.InExperienceIntervention.Heading.TextChatSuspension,文字聊天停權
 Feature.InExperienceIntervention.Label.Complete,
@@ -4514,6 +4513,7 @@ Feature.Moments.Action.KeepEditing,繼續編輯
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,
 Feature.Moments.Action.Minimize,最小化
+Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,
 Feature.Moments.Action.Post,
@@ -4690,8 +4690,11 @@ Feature.Moments.Label.VoiceTimeoutBody,旁白生成逾時。
 Feature.Moments.Label.VoiceTooManyNumbersError,指令碼包含過多數字
 Feature.Moments.Label.WriteComment,撰寫留言
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,
 Feature.Moments.Reframe.Distance.Far,遠
+Feature.Moments.Reframe.Editor.DiscardBody,你的攝影機變更將會遺失。
+Feature.Moments.Reframe.Editor.DiscardTitle,要離開「重新取景」工具嗎？
 Feature.Moments.Reframe.Editor.Reset,
 Feature.Moments.Reframe.Editor.ReverseDirection,反向
 Feature.Moments.Reframe.Editor.Section.Adjust,攝影機調整
@@ -5265,11 +5268,13 @@ Feature.Premium.Message.SomethingWentWrong,
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,透過 Plus 免費使用
 Feature.PrivateServers.Action.Generate,
+Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,{username} 尚未列入伺服器的成員名單，因此對方無法加入。如果你新增對方，對方就能隨時加入，直到你將對方移除為止。
 Feature.PrivateServers.Description.AnyFriendCanJoin,任何好友都可以隨時加入，無需邀請。這與伺服器設定中「允許好友加入」的作用相同。
 Feature.PrivateServers.Description.FriendsAllowed,好友名單中的任何人無需邀請就能加入
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studio 不支援購買私人伺服器。
 Feature.PrivateServers.Description.VipServersNotSupported,此遊戲不支援私人伺服器。
 Feature.PrivateServers.Heading.ConfigurePrivateServer,設定私人伺服器
+Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,要將 {player} 新增至私人伺服器嗎？
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,有此連結的人都可以加入
 Feature.PrivateServers.Label.FriendsAllowed,允許好友加入
 Feature.PrivateServers.Label.InThisServer,在此伺服器的玩家
@@ -6119,7 +6124,9 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,你還有 1 次免費轉帳機會。須完成年齡驗證或取得家長同意，才能傳送 Robux。傳送後無法取消。
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,你需要先完成年齡驗證或取得家長同意才能傳送 Robux。傳送後將無法取消。
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,你還有 {numFreeTransfersRemaining} 次免費轉帳機會。須完成年齡驗證或取得家長同意，才能傳送 Robux。傳送後無法取消。
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,@{username} 目前無法接收 Robux。
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,你還有 {numFreeTransfersRemaining} 次免費轉帳機會。Robux 將立即傳送，無須支付任何費用。
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,你還有 1 次免費轉帳機會。Robux 將立即傳送，無須支付任何費用。

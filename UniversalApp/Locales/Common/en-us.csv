@@ -1100,6 +1100,7 @@ CommonUI.Features.Label.Groups,Communities
 CommonUI.Features.Label.Help,Help
 CommonUI.Features.Label.HelpAndSafety,Help & Safety
 CommonUI.Features.Label.Home,Home
+CommonUI.Features.Label.Inbox,Inbox
 CommonUI.Features.Label.Inventory,Inventory
 CommonUI.Features.Label.Learn,Learn
 CommonUI.Features.Label.Licensing,Licensing
@@ -2476,6 +2477,7 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,Buy
 Feature.Build.Action.BuyRobux,Buy Robux
 Feature.Build.Action.Cancel,
+Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,Copy text
 Feature.Build.Action.Create,Create ad
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2668,6 +2670,7 @@ Feature.Build.Description.RatingAgreement,"By publishing, you agree that this co
 Feature.Build.Description.RequiredRobuxForAdvanced,You need at least {ROBUX} Robux to keep creating with the Advanced model. You can also switch back to Default or wait for your free usage to reset.
 Feature.Build.Description.RequiredRobuxForDefault,"You need at least {ROBUX} Robux to keep creating, or wait for your free usage to reset."
 Feature.Build.Description.RestoreLatest,This version will become your latest published version.
+Feature.Build.Description.RestoreVersionConfirmation,Your game will go back to {VERSION} from {CREATED_DATE}. You can switch back to any other version anytime.
 Feature.Build.Description.RevertToVersion,"If you undo this change, your game will go back to {VERSION}."
 Feature.Build.Description.ShareLatest,Share what’s changed in your latest version.
 Feature.Build.Description.ShopButton,Show a shop button in your game.
@@ -2708,6 +2711,7 @@ Feature.Build.Header.ContentMaturity,Content maturity
 Feature.Build.Header.CustomAnswer,Custom answer
 Feature.Build.Header.GameConfiguration,Sales
 Feature.Build.Header.GameDetails,Game details
+Feature.Build.Header.MoreSettings,More Settings
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Past ads
 Feature.Build.Header.UpdateDetails,Update details
@@ -2960,6 +2964,7 @@ Feature.Build.Message.FailedWithTitle,Failed: {TITLE}
 Feature.Build.Message.FilePickerGenericError,Something went wrong. Try again.
 Feature.Build.Message.FileTypesNotSupported,Some files can't be added. Try a different file type.
 Feature.Build.Message.FilesExceedSizeLimit,One or more files exceed the {size} limit.
+Feature.Build.Message.FilesTrunatedSingular,We added 1 file. Add the rest in your next message.
 Feature.Build.Message.FilesTruncated,We added {count} files. Add the rest in your next message.
 Feature.Build.Message.FinishedTitle,Finished {TITLE}
 Feature.Build.Message.FriendsLoadFailed,Couldn't load friends. Try again.
@@ -2972,6 +2977,7 @@ Feature.Build.Message.ImageModRejected,Some images go against our rules and can'
 Feature.Build.Message.ImageUploadFailed,Your images couldn't be uploaded. Try again.
 Feature.Build.Message.ImageUploadFailedClickRetry,Some images couldn’t be uploaded. Click to try again.
 Feature.Build.Message.ImageUploadFailedTapRetry,Some images couldn’t be uploaded. Tap to try again.
+Feature.Build.Message.ImagesTrunatedSingular,We added 1 image. Add the rest in your next message.
 Feature.Build.Message.ImagesTruncated,We added {count} images. Add the rest in your next message.
 Feature.Build.Message.InvalidMessage,Something went wrong with your message. Edit it and try again.
 Feature.Build.Message.InvitesLoadFailed,Couldn't load invites
@@ -3090,6 +3096,7 @@ Feature.Build.Title.PromoteGameFreePlural,You've got {promotionCount} free ads
 Feature.Build.Title.PromoteGameFreeSingular,You've got a free ad
 Feature.Build.Title.PromoteGamePaid,More players are waiting
 Feature.Build.Title.PushNotifications,Push notifications
+Feature.Build.Title.RestoreVersionConfirmation,Restore {VERSION}?
 Feature.Build.Title.RevertLastChange,Undo last change?
 Feature.Build.Title.StopBuild,Stop this request?
 Feature.Build.Title.Subscription,Subscription
@@ -4422,7 +4429,6 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,You can't send mess
 Feature.InExperienceIntervention.Description.CannotSend1Min,You can't send messages in text chat for 1 minute.
 Feature.InExperienceIntervention.Description.CannotSendDays,You can't send messages in text chat for {number} days.
 Feature.InExperienceIntervention.Description.CannotSendHours,You can't send messages in text chat for {number} hours.
-Feature.InExperienceIntervention.Description.CantUsePartyChat,"You can’t send messages right now. If you break the rules again, you could lose account access."
 Feature.InExperienceIntervention.Description.ChatDisabled,"Due to repeated violations of Roblox’s Community Standards, we’ve temporarily disabled your ability to send messages in chat."
 Feature.InExperienceIntervention.Description.ChatIncludes,Your text chat includes:
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,"Your {number}-day suspension from chat has ended. If you break the rules again, you could be banned."
@@ -4436,7 +4442,6 @@ Feature.InExperienceIntervention.Description.FeedbackHelps,Your feedback helps o
 Feature.InExperienceIntervention.Description.LoseAccess,"If this happens again, you may lose access to your account."
 Feature.InExperienceIntervention.Description.MayLoseAccess,"If you break the rules again, you may lose access to your account."
 Feature.InExperienceIntervention.Description.Mistake,Did we make a mistake?
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,Sharing personal information is not allowed on Roblox. Your chat may be suspended if you break the rules again.
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,Your text chat use may be suspended if you break the rules again.
 Feature.InExperienceIntervention.Heading.CannotChat,You cannot send chats for {number} minutes
 Feature.InExperienceIntervention.Heading.ChatBreaksRules,Your text chat breaks the rules
@@ -4448,8 +4453,6 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,You can use chat
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,Chat suspended for {number} hours
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,Chat suspended for {number} minutes
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,Chat suspended for {number} days
-Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,Don't share personal information
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,Chat suspended for {remainingTime}
 Feature.InExperienceIntervention.Heading.TakeALook,We'll take a look
 Feature.InExperienceIntervention.Heading.TextChatSuspension,Text chat suspension
 Feature.InExperienceIntervention.Label.Complete,Complete
@@ -4525,6 +4528,7 @@ Feature.Moments.Action.KeepEditing,Continue editing
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,Load more
 Feature.Moments.Action.Minimize,Minimize
+Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,
 Feature.Moments.Action.Post,
@@ -4537,6 +4541,7 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,Show details
 Feature.Moments.Action.ShowMore,
+Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,Trim Video
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4648,6 +4653,11 @@ Feature.Moments.Label.MomentsOffTitle,Moments is turned off
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,No comments yet
 Feature.Moments.Label.NonInfiniteScrollEndTitle,There are more Moments to watch
+Feature.Moments.Label.NotInterested.Boring,Boring
+Feature.Moments.Label.NotInterested.Irrelevant,Irrelevant
+Feature.Moments.Label.NotInterested.Misleading,Misleading
+Feature.Moments.Label.NotInterested.Offensive,Offensive
+Feature.Moments.Label.NotInterested.Other,
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment deleted
@@ -4700,9 +4710,13 @@ Feature.Moments.Label.VoicePlaceholder,Type what you want your voiceover to say.
 Feature.Moments.Label.VoiceTimeoutBody,Voiceover generation timed out.
 Feature.Moments.Label.VoiceTooManyNumbersError,Script contains too many numbers
 Feature.Moments.Label.WriteComment,Write a comment
+Feature.Moments.Placeholder.NotInterested.TellUsMore,Type your message here
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,
 Feature.Moments.Reframe.Distance.Far,Far
+Feature.Moments.Reframe.Editor.DiscardBody,Your camera changes will be lost.
+Feature.Moments.Reframe.Editor.DiscardTitle,Leave Reframe?
 Feature.Moments.Reframe.Editor.Reset,
 Feature.Moments.Reframe.Editor.ReverseDirection,Reverse direction
 Feature.Moments.Reframe.Editor.Section.Adjust,Camera adjustments
@@ -4735,6 +4749,8 @@ Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,Leave Moment creation?
 Feature.Moments.Title.MomentPosting,Posting your Moment
 Feature.Moments.Title.MomentRemoved,Moment removed
+Feature.Moments.Title.NotInterested,Why aren't you interested?
+Feature.Moments.Title.NotInterested.TellUsMore,Tell us more details why
 Feature.Moments.Title.ReportPost,Report post
 Feature.Moments.Title.UnfollowConfirmationDialog,Unfollow @{username}?
 Feature.Moments.Tooltip.PostInsightsBody,"Check views, watch time, and how the Moment landed with your audience."
@@ -4983,7 +4999,7 @@ Feature.NotApproved.Label.AbuseType.IrlDangerousActivities,IRL Dangerous Activit
 Feature.NotApproved.Label.AbuseType.LoudEarbleeders,Loud Earbleeders
 Feature.NotApproved.Label.AbuseType.Malicious,Malicious
 Feature.NotApproved.Label.AbuseType.MinorSwearing,Minor Swearing
-Feature.NotApproved.Label.AbuseType.Misleading,Misleading
+Feature.NotApproved.Label.AbuseType.Misleading,
 Feature.NotApproved.Label.AbuseType.MisusingRobloxSystems,
 Feature.NotApproved.Label.AbuseType.Nazis,Nazis
 Feature.NotApproved.Label.AbuseType.None,
@@ -5279,14 +5295,17 @@ Feature.Premium.Heading.GeneralError,
 Feature.Premium.Heading.ScaryModalTitle,
 Feature.Premium.Message.PleaseTryAgain,Please try again.
 Feature.Premium.Message.SomethingWentWrong,
+Feature.PrivateServers.Action.AddAndInvite,Add and invite
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,Free with Plus
 Feature.PrivateServers.Action.Generate,Generate
+Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} isn't on your server's member list yet, so they can't join you. If you add them, they can join at any time until you remove them."
 Feature.PrivateServers.Description.AnyFriendCanJoin,Any friend can join at any time without an invite. This works the same as Friends allowed in your server settings.
 Feature.PrivateServers.Description.FriendsAllowed,Anyone on your friends list can join without an invite
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Private server purchases are not supported in Studio.
 Feature.PrivateServers.Description.VipServersNotSupported,This game doesn't support private servers.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Configure Private Server
+Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,Add {player} to your private server?
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,Anyone with this link can join
 Feature.PrivateServers.Label.FriendsAllowed,Friends allowed
 Feature.PrivateServers.Label.InThisServer,In this server
@@ -5970,6 +5989,8 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox suspended you from this game for {number} hours
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox suspended you from this game for 1 minute
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox suspended you from this game for {number} minutes
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,Did we make a mistake? {startLink}Send an appeal{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,Did we make a mistake? {startLink}Send feedback{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,Share a message
 Feature.UniversalShareSheet.Response.NotSharedMessage,Message can't be sent
@@ -6137,7 +6158,9 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,"You have 1 free transfer remaining. You need an age check or parental consent to send Robux. Once you send, you cannot cancel."
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,"You need an age check or parental consent to send Robux. Once you send, you cannot cancel."
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,"You have {numFreeTransfersRemaining} free transfers remaining. You need an age check or parental consent to send Robux. Once you send, you cannot cancel."
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,@{username} cannot receive Robux at the moment.
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,You have {numFreeTransfersRemaining} free transfers left. Robux are sent instantly with no fees.
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,You have 1 free transfer left. Robux are sent instantly with no fees.

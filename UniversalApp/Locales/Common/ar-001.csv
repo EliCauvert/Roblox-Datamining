@@ -1078,6 +1078,7 @@ CommonUI.Features.Label.Groups,المجتمعات
 CommonUI.Features.Label.Help,مساعدة
 CommonUI.Features.Label.HelpAndSafety,المساعدة والأمان
 CommonUI.Features.Label.Home,الصفحة الرئيسية
+CommonUI.Features.Label.Inbox,صندوق الوارد
 CommonUI.Features.Label.Inventory,مقتنيات
 CommonUI.Features.Label.Learn,التعلُّم
 CommonUI.Features.Label.Licensing,الترخيص
@@ -2888,6 +2889,7 @@ Feature.Build.Message.FailedWithTitle,تعذّر: {TITLE}
 Feature.Build.Message.FilePickerGenericError,حدث خطأ ما. حاول مرة أخرى.
 Feature.Build.Message.FileTypesNotSupported,لا يمكن إضافة بعض الملفات. جرّب نوع ملف مختلفًا.
 Feature.Build.Message.FilesExceedSizeLimit,حجم ملف أو أكثر يتجاوز الحد المسموح به ({size}).
+Feature.Build.Message.FilesTrunatedSingular,أضفنا ملفًا واحدًا. أضف الباقي في رسالتك التالية.
 Feature.Build.Message.FilesTruncated,أضفنا {count} من الملفات. أضف الباقي في رسالتك التالية.
 Feature.Build.Message.FinishedTitle,انتهت عملية {TITLE}
 Feature.Build.Message.FriendsLoadFailed,تعذَّر تحميل الأصدقاء. حاول مرة أخرى.
@@ -2900,6 +2902,7 @@ Feature.Build.Message.ImageModRejected,بعض الصور تخالف قواعدن
 Feature.Build.Message.ImageUploadFailed,تعذَّر رفع صورك. حاول مرة أخرى.
 Feature.Build.Message.ImageUploadFailedClickRetry,تعذَّر رفع بعض الصور. اضغط لإعادة المحاولة.
 Feature.Build.Message.ImageUploadFailedTapRetry,
+Feature.Build.Message.ImagesTrunatedSingular,أضفنا صورة واحدة. أضف الباقي في رسالتك التالية.
 Feature.Build.Message.ImagesTruncated,أضفنا {count} من الصور. أضف الباقي في رسالتك التالية.
 Feature.Build.Message.InvalidMessage,حدث خطأ ما في رسالتك. يُرجى تعديلها والمحاولة مرة أخرى.
 Feature.Build.Message.InvitesLoadFailed,تعذَّر تحميل الدعوات
@@ -4350,7 +4353,6 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,لن تتمكن م�
 Feature.InExperienceIntervention.Description.CannotSend1Min,لن تتمكن من إرسال رسائل في دردشة نصية لمدة دقيقة واحدة.
 Feature.InExperienceIntervention.Description.CannotSendDays,لا يمكنك إرسال رسائل في دردشة نصية لمدة {number} من الأيام.
 Feature.InExperienceIntervention.Description.CannotSendHours,لن تتمكن من إرسال رسائل في دردشة نصية لمدة {number} من الساعات.
-Feature.InExperienceIntervention.Description.CantUsePartyChat,لا يمكنك إرسال رسائل في الوقت الحالي. وإذا خالفت القواعد مرة أخرى، فقد تفقد إمكانية الوصول إلى حسابك.
 Feature.InExperienceIntervention.Description.ChatDisabled,بسبب الانتهاكات المتكررة لمعايير مجتمع Roblox، عطلنا مؤقتًا قدرتك على إرسال الرسائل في الدردشة.
 Feature.InExperienceIntervention.Description.ChatIncludes,تتضمن الدردشة النصية ما يلي:
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,انتهى تعليق استخدامك لخاصية الدردشة لمدة {number} من الأيام. وإذا خالفت القواعد مرة أخرى، فقد يتم حظرك.
@@ -4364,7 +4366,6 @@ Feature.InExperienceIntervention.Description.FeedbackHelps,تساعد ملاحظ
 Feature.InExperienceIntervention.Description.LoseAccess,إذا تكرر هذا الخطأ مرة أخرى، فقد يتم إيقاف حسابك.
 Feature.InExperienceIntervention.Description.MayLoseAccess,إذا خالفت القواعد مرة أخرى، فقد يتم إيقاف حسابك.
 Feature.InExperienceIntervention.Description.Mistake,هل ارتكبنا أي خطأ؟
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,لا يُسمح بمشاركة المعلومات الشخصية على Roblox. قد يتم إيقاف استخدامك لخاصية الدردشة مؤقتًا إذا خالفت القواعد مرة أخرى.
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,قد يتم إيقاف استخدامك لخاصية الدردشة النصية إذا خالفت القواعد مرة أخرى.
 Feature.InExperienceIntervention.Heading.CannotChat,لا يمكنك إرسال رسائل الدردشة لمدة {number} من الدقائق
 Feature.InExperienceIntervention.Heading.ChatBreaksRules,دردشتك النصية تخالف القواعد
@@ -4376,8 +4377,6 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,يمكنك اس�
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,تم تعليق استخدامك لخاصية الدردشة لمدة {number} من الساعات
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,تم تعليق استخدامك لخاصية الدردشة لمدة {number} من الأيام
-Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,لا تشارك معلوماتك الشخصية
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,تم إيقاف خاصية الدردشة لمدة {remainingTime}
 Feature.InExperienceIntervention.Heading.TakeALook,سننظر في الأمر
 Feature.InExperienceIntervention.Heading.TextChatSuspension,تعليق الدردشة النصية
 Feature.InExperienceIntervention.Label.Complete,مكتمل
@@ -4453,6 +4452,7 @@ Feature.Moments.Action.KeepEditing,متابعة التحرير
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,
 Feature.Moments.Action.Minimize,تصغير
+Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,
 Feature.Moments.Action.Post,
@@ -4629,8 +4629,11 @@ Feature.Moments.Label.VoiceTimeoutBody,انتهت المدة لإنشاء الت
 Feature.Moments.Label.VoiceTooManyNumbersError,يحتوي النص البرمجي على عدد كبير جدًا من الأرقام
 Feature.Moments.Label.WriteComment,اكتب تعليقًا
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Badge.Label,ثلاثي الأبعاد
 Feature.Moments.Reframe.Distance.Close,قريب
 Feature.Moments.Reframe.Distance.Far,بعيد
+Feature.Moments.Reframe.Editor.DiscardBody,ستفقد التغييرات التي أجريتها على الكاميرا.
+Feature.Moments.Reframe.Editor.DiscardTitle,هل تريد الخروج من إعادة التأطير؟
 Feature.Moments.Reframe.Editor.Reset,
 Feature.Moments.Reframe.Editor.ReverseDirection,عكس الاتجاه
 Feature.Moments.Reframe.Editor.Section.Adjust,ضبط الكاميرا
@@ -5204,11 +5207,13 @@ Feature.Premium.Message.SomethingWentWrong,
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,مجانًا مع Plus
 Feature.PrivateServers.Action.Generate,
+Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,{username} ليس ضمن قائمة أعضاء خادمك بعد، لذا لا يمكنه الانضمام إليك. إذا أضفته، فسيتمكن من الانضمام في أي وقت حتى تزيله.
 Feature.PrivateServers.Description.AnyFriendCanJoin,"يمكن لأي صديق الانضمام في أي وقت دون الحاجة إلى دعوة. يعمل هذا الخيار بنفس طريقة خيار ""السماح للأصدقاء"" في إعدادات الخادم."
 Feature.PrivateServers.Description.FriendsAllowed,يمكن لأي شخص في قائمة أصدقائك الانضمام دون دعوة
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,عمليات شراء الخوادم الخاصة غير مدعومة في Studio.
 Feature.PrivateServers.Description.VipServersNotSupported,لا تدعم هذه اللعبة الخوادم الخاصة.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,تهيئة الخادم الخاص
+Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,هل تريد إضافة {player} إلى خادمك الخاص؟
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,يمكن لأي شخص أن ينضم بهذا الرابط
 Feature.PrivateServers.Label.FriendsAllowed,السماح للأصدقاء
 Feature.PrivateServers.Label.InThisServer,في هذا الخادم
@@ -6057,7 +6062,9 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,يتبقى لديك تحويل مجاني واحد. تحتاج إلى التحقق من عمرك أو الحصول على موافقة الوالدين لإرسال عملات Robux. وبمجرد الإرسال، لا يمكنك التراجع.
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,تحتاج إلى التحقق من عمرك أو الحصول على موافقة الوالدين لإرسال عملات Robux. وبمجرد الإرسال، لا يمكنك التراجع.
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,تتبقى لديك {numFreeTransfersRemaining} من التحويلات المجانية. تحتاج إلى التحقق من عمرك أو الحصول على موافقة الوالدين لإرسال عملات Robux. وبمجرد الإرسال، لا يمكنك التراجع.
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,لا يمكن للمستخدم @{username} تلقي عملات Robux في الوقت الحالي.
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,لديك {numFreeTransfersRemaining} من عمليات التحويل المجانية المتبقية. يتم إرسال عملات Robux فورًا دون أي رسوم.
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,لديك عملية تحويل مجانية واحدة متبقية. يتم إرسال عملات Robux فورًا دون أي رسوم.

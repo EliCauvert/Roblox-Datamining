@@ -1096,6 +1096,7 @@ CommonUI.Features.Label.Groups,Cộng Đồng
 CommonUI.Features.Label.Help,Trợ giúp
 CommonUI.Features.Label.HelpAndSafety,Trợ Giúp & An Toàn
 CommonUI.Features.Label.Home,Trang chủ
+CommonUI.Features.Label.Inbox,Hộp thư đến
 CommonUI.Features.Label.Inventory,Kho
 CommonUI.Features.Label.Learn,Học tập
 CommonUI.Features.Label.Licensing,Giấy phép
@@ -2952,6 +2953,7 @@ Feature.Build.Message.FailedWithTitle,Không thành công: {TITLE}
 Feature.Build.Message.FilePickerGenericError,
 Feature.Build.Message.FileTypesNotSupported,Không thể thêm một số tệp. Hãy thử dùng loại tệp khác.
 Feature.Build.Message.FilesExceedSizeLimit,Một hoặc nhiều tệp vượt quá giới hạn kích thước {size}.
+Feature.Build.Message.FilesTrunatedSingular,Đã thêm 1 tệp. Hãy thêm những tệp còn lại vào tin nhắn tiếp theo.
 Feature.Build.Message.FilesTruncated,Chúng tôi đã thêm {count} tệp. Hãy thêm những tệp còn lại trong tin nhắn tiếp theo của bạn.
 Feature.Build.Message.FinishedTitle,Đã hoàn tất {TITLE}
 Feature.Build.Message.FriendsLoadFailed,Không tải được danh sách bạn bè. Vui lòng thử lại.
@@ -2964,6 +2966,7 @@ Feature.Build.Message.ImageModRejected,Một số hình ảnh vi phạm quy tắ
 Feature.Build.Message.ImageUploadFailed,Không tải được hình ảnh của bạn lên. Vui lòng thử lại.
 Feature.Build.Message.ImageUploadFailedClickRetry,Không thể tải lên một số hình ảnh. Hãy nhấp chuột để thử lại.
 Feature.Build.Message.ImageUploadFailedTapRetry,Không thể tải lên một số hình ảnh. Hãy nhấn để thử lại.
+Feature.Build.Message.ImagesTrunatedSingular,Đã thêm 1 hình ảnh. Hãy thêm những hình ảnh còn lại vào tin nhắn tiếp theo.
 Feature.Build.Message.ImagesTruncated,Chúng tôi đã thêm {count} hình ảnh. Hãy thêm những hình ảnh còn lại trong tin nhắn tiếp theo của bạn.
 Feature.Build.Message.InvalidMessage,Đã có lỗi xảy ra với tin nhắn của bạn. Hãy chỉnh sửa và thử lại.
 Feature.Build.Message.InvitesLoadFailed,Không tải được lời mời
@@ -4412,7 +4415,6 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,Bạn không thể 
 Feature.InExperienceIntervention.Description.CannotSend1Min,Bạn không thể gửi tin nhắn trong cuộc trò chuyện văn bản trong 1 phút.
 Feature.InExperienceIntervention.Description.CannotSendDays,Bạn không thể nhắn tin trò chuyện trong {number} ngày.
 Feature.InExperienceIntervention.Description.CannotSendHours,Bạn không thể nhắn tin trò chuyện trong {number} giờ.
-Feature.InExperienceIntervention.Description.CantUsePartyChat,"Bạn không thể gửi tin nhắn lúc này. Nếu bạn tái phạm quy tắc, bạn có thể sẽ mất quyền truy cập vào tài khoản."
 Feature.InExperienceIntervention.Description.ChatDisabled,"Do bạn đã vi phạm Tiêu chuẩn cộng đồng của Roblox nhiều lần, chúng tôi đã tạm thời vô hiệu khả năng gửi tin nhắn trong trò chuyện của bạn."
 Feature.InExperienceIntervention.Description.ChatIncludes,Nội dung tin nhắn văn bản của bạn bao gồm:
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,"Thời gian tạm ngưng trò chuyện {number} ngày của bạn đã kết thúc. Nếu tiếp tục vi phạm, bạn có thể bị cấm."
@@ -4426,7 +4428,6 @@ Feature.InExperienceIntervention.Description.FeedbackHelps,Phản hồi của b�
 Feature.InExperienceIntervention.Description.LoseAccess,"Nếu tái phạm, bạn có thể mất quyền truy cập vào tài khoản của mình."
 Feature.InExperienceIntervention.Description.MayLoseAccess,"Nếu lại tái phạm, bạn có thể mất quyền truy cập tài khoản của mình."
 Feature.InExperienceIntervention.Description.Mistake,Chúng tôi đã mắc lỗi?
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,Không được phép chia sẻ thông tin cá nhân trên Roblox. Tính năng trò chuyện của bạn có thể bị đình chỉ nếu bạn lại tiếp tục vi phạm quy tắc.
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,Quyền sử dụng tin nhắn văn bản của bạn có thể bị đình chỉ nếu bạn tiếp tục vi phạm quy tắc.
 Feature.InExperienceIntervention.Heading.CannotChat,Bạn không thể gửi tin nhắn trong {number} phút
 Feature.InExperienceIntervention.Heading.ChatBreaksRules,Tin nhắn văn bản của bạn đã vi phạm các quy tắc
@@ -4438,8 +4439,6 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,Bạn đã có t
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,Cuộc trò chuyện bị tạm ngưng trong {number} giờ
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,Cuộc trò chuyện bị tạm ngưng trong {number} phút
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,Cuộc trò chuyện bị tạm ngưng trong {number} ngày
-Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,Không chia sẻ thông tin cá nhân
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,Cuộc trò chuyện bị tạm ngưng trong {remainingTime}
 Feature.InExperienceIntervention.Heading.TakeALook,Chúng tôi sẽ xem xét
 Feature.InExperienceIntervention.Heading.TextChatSuspension,Đình chỉ trò chuyện văn bản
 Feature.InExperienceIntervention.Label.Complete,Hoàn thành
@@ -4515,6 +4514,7 @@ Feature.Moments.Action.KeepEditing,Tiếp tục chỉnh sửa
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,Tải thêm
 Feature.Moments.Action.Minimize,Thu nhỏ
+Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,Phát
 Feature.Moments.Action.Post,
@@ -4691,8 +4691,11 @@ Feature.Moments.Label.VoiceTimeoutBody,Đã hết thời gian chờ tạo phần
 Feature.Moments.Label.VoiceTooManyNumbersError,Tập lệnh chứa quá nhiều chữ số
 Feature.Moments.Label.WriteComment,Viết bình luận
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,Gần
 Feature.Moments.Reframe.Distance.Far,Xa
+Feature.Moments.Reframe.Editor.DiscardBody,Bạn sẽ mất các thay đổi về góc máy.
+Feature.Moments.Reframe.Editor.DiscardTitle,Thoát chế độ Chỉnh góc máy?
 Feature.Moments.Reframe.Editor.Reset,
 Feature.Moments.Reframe.Editor.ReverseDirection,Đảo ngược hướng
 Feature.Moments.Reframe.Editor.Section.Adjust,Điều chỉnh camera
@@ -5266,11 +5269,13 @@ Feature.Premium.Message.SomethingWentWrong,
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,Miễn phí khi có gói Plus
 Feature.PrivateServers.Action.Generate,
+Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} chưa có trong danh sách thành viên máy chủ của bạn nên không thể tham gia cùng bạn. Nếu bạn thêm họ, họ có thể tham gia bất cứ lúc nào cho đến khi bạn xóa họ khỏi danh sách."
 Feature.PrivateServers.Description.AnyFriendCanJoin,Bất kỳ người bạn nào cũng có thể tham gia vào bất cứ lúc nào mà không cần lời mời. Tính năng này hoạt động tương tự như tùy chọn Cho phép bạn bè tham gia trong cài đặt máy chủ của bạn.
 Feature.PrivateServers.Description.FriendsAllowed,Bất cứ ai trong danh sách bạn bè của bạn đều có thể tham gia mà không cần lời mời
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Không hỗ trợ giao dịch mua máy chủ riêng tư trong Studio.
 Feature.PrivateServers.Description.VipServersNotSupported,Trò chơi này không hỗ trợ máy chủ riêng.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Điều Chỉnh Máy Chủ Riêng Tư
+Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,Thêm {player} vào máy chủ riêng của bạn?
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,Bất cứ ai có đường liên kết này đều có thể tham gia
 Feature.PrivateServers.Label.FriendsAllowed,Cho phép bạn bè tham gia
 Feature.PrivateServers.Label.InThisServer,Trong máy chủ này
@@ -6120,7 +6125,9 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,"Bạn còn 1 lượt chuyển miễn phí. Để gửi Robux, bạn cần thực hiện quy trình kiểm tra độ tuổi hoặc phải có sự đồng thuận của cha mẹ. Không thể hủy giao dịch sau khi gửi."
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,Bạn cần thực hiện quy trình kiểm tra tuổi hoặc phải có sự chấp thuận của cha mẹ để gửi Robux. Không thể hủy giao dịch sau khi gửi.
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,"Bạn còn {numFreeTransfersRemaining} lượt chuyển miễn phí. Để gửi Robux, bạn cần thực hiện quy trình kiểm tra độ tuổi hoặc phải có sự đồng thuận của cha mẹ. Không thể hủy giao dịch sau khi gửi."
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,@{username} hiện không thể nhận Robux.
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,Bạn còn {numFreeTransfersRemaining} lượt chuyển miễn phí. Robux sẽ được gửi ngay lập tức mà không mất phí.
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,Bạn còn 1 lượt chuyển miễn phí. Robux sẽ được gửi ngay lập tức mà không mất phí.
