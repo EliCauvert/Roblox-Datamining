@@ -1994,9 +1994,9 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
     "Label.WhoCanSeeMyFriendsList": "Friend list",
     "Label.WhoCanSeeMyPastUsernames": "Previous usernames",
     "Label.WhoCanSeeMyAboutSection": "Bio",
-    "Description.ProfileVisibilityFriendList": "Who can see your friend list",
-    "Description.ProfileVisibilityPreviousUsernames": "Who can see your previous usernames",
-    "Description.ProfileVisibilityAbout": "Who can see your bio",
+    "Description.ProfileVisibilityFriendList": "Choose who can see your friend list on your Profile",
+    "Description.ProfileVisibilityPreviousUsernames": "Choose who can see your previous usernames on your Profile",
+    "Description.ProfileVisibilityAbout": "Choose who can see your bio on your Profile",
     "Heading.ProfileVisibility": "Profile visibility",
     "Heading.PrivacyRequestAndAccountDeletion": "Account data & deletion",
     "Feature.AccountSettings.Heading.ContentPersonalization": "Content Personalization",
@@ -2053,6 +2053,7 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
     "Description.UpdateChildSettingParentFacingNoValue": "Update {settingName} on your child’s account",
     "ScopeType.ExtendedServices": "your Extended Services billing",
     "ScopeType.UniverseLocalization": "your experience localization",
-    "ScopeType.Badge": "your badges"
+    "ScopeType.Badge": "your badges",
+    "Label.AutomaticTranslationsExperienceContentOnly": "Experience content only"
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.AccountSettings");

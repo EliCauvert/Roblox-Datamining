@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "74ae0c7a-dfee-6402-9833-945945d717b1")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "6f7a6b04-a1b3-5c35-9811-740c6a7d97f2")
     } catch (e) {}
 }();
 (() => {
@@ -1188,7 +1188,7 @@
                     }
                 }
             }),
-            z = "".concat("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/assets", "/thumbnails"),
+            z = "".concat("https://assets.create.roblox.com/0a43e6526c1e1048d98d6b3f2d515c7819b417bf/assets", "/thumbnails"),
             A = "".concat(z, "/broken.svg"),
             B = "".concat(z, "/not_approved.svg"),
             C = "".concat(z, "/review_pending.svg"),
@@ -1898,5 +1898,5 @@
     }]);
 })()
 
-//# debugId=74ae0c7a-dfee-6402-9833-945945d717b1
-//# sourceMappingURL=2ypd8_0-okboa.js.map
+//# debugId=6f7a6b04-a1b3-5c35-9811-740c6a7d97f2
+//# sourceMappingURL=0p9ckchrrdow7.js.map

@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "0b421515-c0e9-6e84-a5e3-bbf3f90cb6a1")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "69779e31-b7f1-395c-34e7-1d68b8a9dea0")
     } catch (e) {}
 }();
 (() => {
@@ -152,7 +152,7 @@
         }, "b", 0, q, "f", 0, y, "h", 0, function(a) {
             let b = a && a.length > 1 && a.endsWith("/") ? a.slice(0, -1) : a;
             return s.find(a => q[a] === b)
-        }, "i", 0, r, "n", 0, w, "p", 0, A], 119172);
+        }, "i", 0, r, "n", 0, w, "p", 0, p, "q", 0, A], 119172);
         var B = a.i(251622);
         let C = "".concat("https://create.roblox.com", "/store"),
             D = "".concat("https://create.roblox.com", "/docs"),
@@ -481,5 +481,5 @@
     }]);
 })()
 
-//# debugId=0b421515-c0e9-6e84-a5e3-bbf3f90cb6a1
-//# sourceMappingURL=1wuf8n95j-tzs.js.map
+//# debugId=69779e31-b7f1-395c-34e7-1d68b8a9dea0
+//# sourceMappingURL=0y1b3rq0u2x00.js.map

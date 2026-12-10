@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "3aeab4e2-2d03-3ded-b3e2-0611b3b81b75")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "c439a372-968c-e3e6-d6e7-1aae4fc16e43")
     } catch (e) {}
 }();
 (() => {
@@ -304,7 +304,7 @@
                             roadmap: "".concat(k, "updates/roadmap"),
                             groupProfile: "".concat(k, "dashboard/group/profile"),
                             licenses: "".concat(k, "explore/licenses"),
-                            build: "".concat(k, "build"),
+                            build: "".concat(k, "creator-programs"),
                             groupModeration: "".concat(k, "dashboard/group/moderation")
                         },
                         Store: {
@@ -11212,35 +11212,36 @@
         }
         var bP = ((bh = {}).DialogClosed = "DocsSearch_DialogClosed", bh.DialogOpened = "DocsSearch_DialogOpened", bh.Performed = "DocsSearch_Performed", bh.ResultClicked = "DocsSearch_ResultClicked", bh.AskAssistantClicked = "DocsSearch_AskAssistant_Clicked", bh.AskAssistantImpression = "DocsSearch_AskAssistant_Impression", bh.CategoryClicked = "DocsSearch_Category_Clicked", bh.CategoryCleared = "DocsSearch_Category_Cleared", bh.QueryCleared = "DocsSearch_Query_Cleared", bh.RecentlyVisitedClicked = "DocsSearch_RecentlyVisited_Clicked", bh.RecentlyVisitedDeleted = "DocsSearch_RecentlyVisited_Deleted", bh.RecentlyVisitedImpression = "DocsSearch_RecentlyVisited_Impression", bh.RecommendationClicked = "DocsSearch_RecommendedSearch_Clicked", bh.RecommendationImpression = "DocsSearch_RecommendedSearch_Impression", bh.ResultItemImpression = "DocsSearch_ResultItem_Impression", bh.SearchInStoreClicked = "DocsSearch_SearchInStore_Clicked", bh.StoreCategoryTileClicked = "DocsSearch_StoreCategoryTile_Clicked", bh),
             bQ = ((bi = {}).Search = "search", bi.SearchResults = "searchResults", bi),
-            bR = ((bj = {}).ClearQueryButton = "clearQueryButton", bj.Click = "click", bj.ClickCategoryPill = "click:categoryPill", bj.ClickCategoryTitle = "click:categoryTitle", bj.ClickWithCtrl = "click:ctrl", bj.ClickWithCmd = "click:cmd", bj.Input = "input", bj.KeyboardBackspace = "kbBackspace", bj.KeyboardEnter = "kbEnter", bj.KeyboardEnterWithCtrl = "kbEnter:ctrl", bj.KeyboardEnterWithCmd = "kbEnter:cmd", bj.KeyboardEnterCategoryPill = "kbEnter:categoryPill", bj.KeyboardEnterCategoryTitle = "kbEnter:categoryTitle", bj.KeyboardEscape = "kbEscape", bj.ModalClickOut = "modalClickOut", bj.LandingSearchButton = "landingSearchButton", bj.SearchCompleted = "searchCompleted", bj.NavSearchIcon = "navSearchIcon", bj.Shortcut = "shortcut", bj);
+            bR = ((bj = {}).ClearQueryButton = "clearQueryButton", bj.Click = "click", bj.ClickCategoryPill = "click:categoryPill", bj.ClickCategoryTitle = "click:categoryTitle", bj.ClickWithCtrl = "click:ctrl", bj.ClickWithCmd = "click:cmd", bj.ClickWithShift = "click:shift", bj.ClickMiddle = "click:middle", bj.Input = "input", bj.KeyboardBackspace = "kbBackspace", bj.KeyboardEnter = "kbEnter", bj.KeyboardEnterWithCtrl = "kbEnter:ctrl", bj.KeyboardEnterWithCmd = "kbEnter:cmd", bj.KeyboardEnterCategoryPill = "kbEnter:categoryPill", bj.KeyboardEnterCategoryTitle = "kbEnter:categoryTitle", bj.KeyboardEscape = "kbEscape", bj.ModalClickOut = "modalClickOut", bj.LandingSearchButton = "landingSearchButton", bj.SearchCompleted = "searchCompleted", bj.NavSearchIcon = "navSearchIcon", bj.Shortcut = "shortcut", bj);
         let bS = "rbx.creatorHubSearch.task",
-            bT = "rbx.creatorHubSearch.pick",
-            bU = ["success", "assistantHandoff", "nullStateSelection", "dismissed", "pageHidden", "empty"],
-            bV = {
+            bT = "rbx.creatorHubSearch.picks",
+            bU = "rbxSearchPick",
+            bV = ["success", "assistantHandoff", "nullStateSelection", "dismissed", "pageHidden", "empty"],
+            bW = {
                 maxes: [3, 10, 25],
                 labels: ["1to3", "4to10", "11to25", "26plus"]
             },
-            bW = {
+            bX = {
                 maxes: [1, 2, 3, 5, 10],
                 labels: ["1", "2", "3", "4to5", "6to10", "11plus"]
             },
-            bX = {
+            bY = {
                 maxes: [0, 1, 2, 3],
                 labels: ["0", "1", "2", "3", "4plus"]
             },
-            bY = {
+            bZ = {
                 maxes: [1e4, 3e4, 6e4],
                 labels: ["under10s", "10to30s", "30to60s", "60to120s"]
             },
-            bZ = {
+            b$ = {
                 maxes: [1e4, 3e4],
                 labels: ["under10s", "10to30s", "30to60s"]
             },
-            b$ = ["landingSearchButton", "shortcut", "navSearchIcon"],
-            b_ = ["kbEscape", "modalClickOut", "searchCompleted", "shortcut"],
-            b0 = (a, b) => a.find(a => a === b),
-            b1 = a => a.trim().toLowerCase().replaceAll(/\s+/g, " "),
-            b2 = (a, b) => {
+            b_ = ["landingSearchButton", "shortcut", "navSearchIcon"],
+            b0 = ["kbEscape", "modalClickOut", "searchCompleted", "shortcut"],
+            b1 = (a, b) => a.find(a => a === b),
+            b2 = a => a.trim().toLowerCase().replaceAll(/\s+/g, " "),
+            b3 = (a, b) => {
                 if (a.text === b.text) return "filterChanged";
                 if (b.text.startsWith(a.text)) return "extended";
                 let c = new Set(a.text.split(" ").filter(a => a.length >= 2)),
@@ -11248,13 +11249,13 @@
                     e = a.text.length >= 3 && b.text.startsWith(a.text.slice(0, 3));
                 return d || e ? "edited" : "rewritten"
             },
-            b3 = (a, b) => a ? a.text === b.text && a.filter === b.filter ? "sameQuery" : b2(a, b) : "first",
-            b4 = a => {
+            b4 = (a, b) => a ? a.text === b.text && a.filter === b.filter ? "sameQuery" : b3(a, b) : "first",
+            b5 = a => {
                 if (a.storeSearchCategory) return "store";
                 let b = bF(a.documentationContentType);
                 return "Hub" === b ? "hub" : b === bE ? "store" : "learn"
             },
-            b5 = a => {
+            b6 = a => {
                 if (a) try {
                     let b = new URL(a, window.location.origin);
                     return b.origin === window.location.origin ? b.pathname : void 0
@@ -11262,11 +11263,50 @@
                     return
                 }
             },
-            b6 = /^\/docs(?=\/|$)/,
-            b7 = /^\/[a-z]{2}-[a-z0-9]{2}(?=\/|$)/,
-            b8 = a => a.replace(b6, "").replace(b7, "").replace(/\/$/, "") || "/",
-            b9 = !1,
-            ca = (a, b) => {
+            b7 = /^\/docs(?=\/|$)/,
+            b8 = /^\/[a-z]{2}-[a-z0-9]{2}(?=\/|$)/,
+            b9 = a => a.replace(b7, "").replace(b8, "").replace(/\/$/, "") || "/",
+            ca = a => {
+                let b;
+                try {
+                    var c;
+                    b = JSON.parse(null != (c = window.sessionStorage.getItem(bT)) ? c : "{}")
+                } catch (a) {
+                    return {}
+                }
+                let d = {};
+                return "object" == typeof b && null !== b && Object.entries(b).forEach(b => {
+                    let [c, e] = b;
+                    "object" == typeof e && null !== e && "from" in e && "string" == typeof e.from && "at" in e && "number" == typeof e.at && "ids" in e && "object" == typeof e.ids && a - e.at <= 6e4 && (d[c] = e)
+                }), d
+            },
+            cb = a => {
+                try {
+                    Object.keys(a).length > 0 ? window.sessionStorage.setItem(bT, JSON.stringify(a)) : window.sessionStorage.removeItem(bT)
+                } catch (a) {}
+            },
+            cc = a => {
+                if ("object" == typeof a && null !== a && bU in a) {
+                    let b = a[bU];
+                    return "string" == typeof b ? b : void 0
+                }
+            },
+            cd = cc(window.history.state),
+            ce = a => {
+                let b = window.history.state,
+                    c = Object.fromEntries(Object.entries("object" == typeof b && null !== b ? b : {}).filter(a => {
+                        let [b] = a;
+                        return b !== bU
+                    }));
+                try {
+                    window.history.replaceState(a ? {
+                        ...c,
+                        [bU]: a
+                    } : c, "")
+                } catch (a) {}
+            },
+            cf = !1,
+            cg = (a, b) => {
                 var c;
                 let {
                     maxes: d,
@@ -11274,15 +11314,15 @@
                 } = b, f = d.findIndex(b => a <= b);
                 return null != (c = e[-1 === f ? d.length : f]) ? c : e[0]
             },
-            cb = a => void 0 === a ? void 0 : Number(a) + 1,
-            cc = a => {
+            ch = a => void 0 === a ? void 0 : Number(a) + 1,
+            ci = a => {
                 try {
                     a()
                 } catch (a) {
                     (0, N.y)(a)
                 }
             };
-        class cd {
+        class cj {
             attach() {
                 let a = a => {
                         var b;
@@ -11290,38 +11330,38 @@
                             eventName: c,
                             parameters: d
                         } = a, e = c ? this.handlers[c] : void 0, f = null == d ? void 0 : d.searchSessionId;
-                        e && (c === bP.DialogOpened || f === (null == (b = this.session) ? void 0 : b.id)) && cc(() => e(null != d ? d : {}))
+                        e && (c === bP.DialogOpened || f === (null == (b = this.session) ? void 0 : b.id)) && ci(() => e(null != d ? d : {}))
                     },
-                    b = () => cc(() => this.endSession("pageHidden")),
-                    c = a => cc(() => {
+                    b = () => ci(() => this.endSession("pageHidden")),
+                    c = a => ci(() => {
                         a.persisted && this.restorable && !this.session && this.openSession(this.restorable), a.persisted && this.checkReturn()
                     }),
-                    d = () => cc(() => this.checkReturn());
-                b9 || (b9 = !0, cc(() => this.checkReturn(!(() => {
+                    d = () => ci(() => this.checkReturn());
+                !cf && (cf = !0, (() => {
                     var a, b, c;
                     let [d] = null != (a = null == (b = (c = performance).getEntriesByType) ? void 0 : b.call(c, "navigation")) ? a : [];
                     return void 0 !== d && "type" in d && "back_forward" === d.type
-                })())));
-                let e = () => cc(() => this.onVisibilityChange());
+                })() && ci(() => this.checkReturn(cd)));
+                let e = () => ci(() => this.onVisibilityChange());
                 return this.logger.events.on("click", a), window.addEventListener("pagehide", b), window.addEventListener("pageshow", c), window.addEventListener("popstate", d), document.addEventListener("visibilitychange", e), () => {
                     this.logger.events.off("click", a), window.removeEventListener("pagehide", b), window.removeEventListener("pageshow", c), window.removeEventListener("popstate", d), document.removeEventListener("visibilitychange", e)
                 }
             }
             showResults(a) {
-                cc(() => this.show(a))
+                ci(() => this.show(a))
             }
             setSearchVersion(a) {
                 this.searchVersion = a
             }
             clearQuery() {
-                cc(() => this.endQuery("cleared"))
+                ci(() => this.endQuery("cleared"))
             }
             show(a) {
                 var b, c, d;
                 let {
                     isError: e,
                     ...f
-                } = a, g = this.session, h = b1(f.query), i = "".concat(h, "|").concat(f.typeFilter);
+                } = a, g = this.session, h = b2(f.query), i = "".concat(h, "|").concat(f.typeFilter);
                 if (!g || !h) return;
                 let j = !0 === e && 0 === f.results.length;
                 if ((null == (b = g.active) ? void 0 : b.key) === i) {
@@ -11337,10 +11377,10 @@
                         filter: f.typeFilter
                     };
                 if (l && !j && !f.isRecommended && this.continues(l, h, m.filter, k)) {
-                    l.key = i, l.text = h, l.query = f.query.trim(), l.results = f.results, l.isSemantic = f.isSemantic, l.isRecommended = f.isRecommended, l.shownAt = k, l.hiddenAt = document.hidden ? k : void 0, l.hiddenMs = 0, l.relation = b3(this.lastSettled, m);
+                    l.key = i, l.text = h, l.query = f.query.trim(), l.results = f.results, l.isSemantic = f.isSemantic, l.isRecommended = f.isRecommended, l.shownAt = k, l.hiddenAt = document.hidden ? k : void 0, l.hiddenMs = 0, l.relation = b4(this.lastSettled, m);
                     return
                 }
-                l && this.endQuery(b2({
+                l && this.endQuery(b3({
                     text: l.text,
                     filter: l.typeFilter
                 }, m)), j || (g.active = {
@@ -11352,7 +11392,7 @@
                     shownAt: k,
                     hiddenAt: document.hidden ? k : void 0,
                     hiddenMs: 0,
-                    relation: b3(this.lastSettled, m),
+                    relation: b4(this.lastSettled, m),
                     previousQueryId: null == (c = this.lastSettled) ? void 0 : c.id,
                     selections: 0,
                     resultPicked: !1
@@ -11388,11 +11428,11 @@
                         locale: a.locale,
                         refPageUrl: a.refPageUrl
                     },
-                    openInteraction: b0(b$, a.interaction),
+                    openInteraction: b1(b_, a.interaction),
                     previous: e && {
                         id: e.sessionId,
                         endedAt: e.endedAt,
-                        outcome: b0(bU, e.outcome)
+                        outcome: b1(bV, e.outcome)
                     },
                     settledCount: 0,
                     selections: 0,
@@ -11408,7 +11448,7 @@
                 let f = Date.now();
                 e.selections += 1, "recentlyVisited" === a && (e.nullState = !0), "askAssistant" === a && (e.assistant = !0);
                 let g = e.active,
-                    h = "recentlyVisited" === a || void 0 !== d.query && b1(d.query) !== (null == g ? void 0 : g.text) ? void 0 : g,
+                    h = "recentlyVisited" === a || void 0 !== d.query && b2(d.query) !== (null == g ? void 0 : g.text) ? void 0 : g,
                     i = d.url && h ? h.results.findIndex(a => a.url === d.url) : -1,
                     j = -1 === i || null == h ? void 0 : h.results[i],
                     k = -1 === i ? d.position : i + 1,
@@ -11421,7 +11461,7 @@
                     position: k,
                     at: f
                 }));
-                let m = /:(ctrl|cmd)$/.test(null != (b = d.interaction) ? b : "") || "result" === a && !!(null == (c = d.url) ? void 0 : c.startsWith("http")),
+                let m = /:(ctrl|cmd|shift|middle)$/.test(null != (b = d.interaction) ? b : "") || "result" === a && !!(null == (c = d.url) ? void 0 : c.startsWith("http")),
                     n = bw();
                 this.telemetry.searchResultSelected({
                     ...this.ids(e),
@@ -11433,9 +11473,9 @@
                     resultUrl: d.url,
                     opensNewTab: m
                 });
-                let o = b5(d.url),
+                let o = b6(d.url),
                     p = window.location.pathname;
-                if (!m && void 0 !== o && b8(o) !== b8(p)) {
+                if (!m && void 0 !== o && b9(o) !== b9(p)) {
                     let {
                         searchSessionId: b,
                         searchTaskId: c,
@@ -11457,42 +11497,41 @@
                         },
                         searchVersion: this.searchVersion
                     };
-                    try {
-                        window.sessionStorage.setItem(bT, JSON.stringify(j))
-                    } catch (a) {}
+                    cb({
+                        ...ca(f),
+                        [n]: j
+                    }), ce(n)
                 }
             }
             sectionOfPick(a, b, c) {
                 if ("recentlyVisited" === a || "askAssistant" === a) return a;
                 if ("result" !== a) return "store";
-                if (b) return b4(b);
-                let d = b5(c);
-                return void 0 === d || b6.test(d) || b7.test(d) ? "learn" : "hub"
+                if (b) return b5(b);
+                let d = b6(c);
+                return void 0 === d || b7.test(d) || b8.test(d) ? "learn" : "hub"
             }
             checkReturn() {
-                let a, b, c = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
-                try {
-                    var d;
-                    a = JSON.parse(null != (d = window.sessionStorage.getItem(bT)) ? d : "null")
-                } catch (a) {
-                    return
+                let a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : cc(window.history.state),
+                    b = Date.now(),
+                    c = ca(b),
+                    d = void 0 === a ? void 0 : c[a],
+                    e = (null == d ? void 0 : d.from) === window.location.pathname ? d : void 0;
+                if (e) {
+                    let a = b - e.at;
+                    this.telemetry.searchResultReturned({
+                        ...e.ids,
+                        refPageUrl: e.from,
+                        searchVersion: e.searchVersion,
+                        selectionId: e.selectionId,
+                        queryId: e.queryId,
+                        section: e.section,
+                        target: e.target,
+                        resultUrl: e.resultUrl,
+                        msToReturn: a,
+                        returnBucket: cg(a, b$)
+                    }), delete c[e.selectionId], ce()
                 }
-                if (!("object" == typeof(b = a) && null !== b && "from" in b && "string" == typeof b.from && "at" in b && "number" == typeof b.at && "ids" in b && "object" == typeof b.ids)) return;
-                let e = Date.now() - a.at,
-                    f = e > 6e4,
-                    g = !c && !f && window.location.pathname === a.from;
-                g && this.telemetry.searchResultReturned({
-                    ...a.ids,
-                    refPageUrl: a.from,
-                    searchVersion: a.searchVersion,
-                    selectionId: a.selectionId,
-                    queryId: a.queryId,
-                    section: a.section,
-                    target: a.target,
-                    resultUrl: a.resultUrl,
-                    msToReturn: e,
-                    returnBucket: ca(e, bZ)
-                }), (g || f) && window.sessionStorage.removeItem(bT)
+                cb(c)
             }
             endQuery(a) {
                 var b;
@@ -11522,7 +11561,7 @@
                     queryNormalized: e.text,
                     queryLength: e.query.length,
                     queryWordCount: e.text.split(" ").length,
-                    queryLengthBucket: ca(e.query.length, bV),
+                    queryLengthBucket: cg(e.query.length, bW),
                     querySource: e.isRecommended ? "recommendation" : "typed",
                     typeFilter: e.typeFilter,
                     isSemantic: null != (b = e.isSemantic) ? b : e.results.some(a => a.isSemantic),
@@ -11536,14 +11575,14 @@
                     hasSelection: e.selections > 0,
                     hasResultSelection: e.resultPicked,
                     sectionsShown: (a => {
-                        let b = new Set(a.map(b4)),
+                        let b = new Set(a.map(b5)),
                             [c, d, e] = [b.has("hub"), b.has("learn"), b.has("store")];
                         return c && d && e ? "all" : c ? d ? "hubLearn" : e ? "hubStore" : "hub" : d ? e ? "learnStore" : "learn" : e ? "store" : "none"
                     })(e.results),
                     lastSelectionSection: e.lastSection,
                     firstSelectionTarget: null == i ? void 0 : i.target,
                     firstSelectionPosition: null == i ? void 0 : i.position,
-                    firstSelectionPositionBucket: (null == i ? void 0 : i.position) ? ca(i.position, bW) : void 0,
+                    firstSelectionPositionBucket: (null == i ? void 0 : i.position) ? cg(i.position, bX) : void 0,
                     msToFirstSelection: i && i.at - e.shownAt,
                     endReason: a
                 })
@@ -11573,7 +11612,7 @@
                     outcome: e,
                     successAt: i,
                     numQueries: c.settledCount,
-                    numQueriesBucket: ca(c.settledCount, bX),
+                    numQueriesBucket: cg(c.settledCount, bY),
                     numSelections: c.selections,
                     successQueryIndex: null == f ? void 0 : f.queryIndex,
                     durationMs: d - c.openedAt,
@@ -11583,7 +11622,7 @@
                     previousSessionId: null == g ? void 0 : g.id,
                     msSincePreviousSession: h,
                     previousSessionOutcome: null == g ? void 0 : g.outcome,
-                    searchedAgainAfter: (null == g ? void 0 : g.outcome) === "success" && void 0 !== h ? ca(h, bY) : "notAfterSuccess"
+                    searchedAgainAfter: (null == g ? void 0 : g.outcome) === "success" && void 0 !== h ? cg(h, bZ) : "notAfterSuccess"
                 });
                 let j = {
                     taskId: c.taskId,
@@ -11619,10 +11658,10 @@
             constructor(a) {
                 (0, c._)(this, "logger", void 0), (0, c._)(this, "searchVersion", 1), (0, c._)(this, "session", void 0), (0, c._)(this, "lastSettled", void 0), (0, c._)(this, "restorable", void 0), (0, c._)(this, "telemetry", void 0), (0, c._)(this, "handlers", {
                     [bP.DialogOpened]: a => this.openSession(a),
-                    [bP.DialogClosed]: a => this.endSession("closed", b0(b_, a.interaction)),
+                    [bP.DialogClosed]: a => this.endSession("closed", b1(b0, a.interaction)),
                     [bP.ResultClicked]: a => this.select(a.storeSearchCategory ? "storeResult" : "result", {
                         url: a.resultUrl,
-                        position: cb(a.rank),
+                        position: ch(a.rank),
                         interaction: a.interaction
                     }),
                     [bP.SearchInStoreClicked]: a => this.select("searchInStore", {
@@ -11631,7 +11670,7 @@
                         interaction: a.interaction
                     }),
                     [bP.StoreCategoryTileClicked]: a => this.select("storeCategoryTile", {
-                        position: cb(a.positionIndex),
+                        position: ch(a.positionIndex),
                         query: a.query,
                         url: a.resultUrl,
                         interaction: a.interaction
@@ -11640,7 +11679,7 @@
                         interaction: a.interaction
                     }),
                     [bP.RecentlyVisitedClicked]: a => this.select("recentlyVisited", {
-                        position: cb(a.rank),
+                        position: ch(a.rank),
                         url: a.visitedUrl,
                         interaction: a.interaction
                     })
@@ -11692,34 +11731,34 @@
                 }(a)
             }
         }
-        let ce = "sitetest3.robloxlabs.com";
+        let ck = "sitetest3.robloxlabs.com";
 
-        function cf(a) {
+        function cl(a) {
             return "https://create.".concat(a)
         }
 
-        function cg(a, b) {
+        function cm(a, b) {
             return "".concat("roblox.qq.com" === b ? "https://apis.api.robloxdev.cn" : "https://apis.".concat(b), "/").concat(a)
         }
-        let ch = (0, e.createContext)({
-            robloxSiteDomain: ce,
-            eventLogger: bt(ce),
+        let cn = (0, e.createContext)({
+            robloxSiteDomain: ck,
+            eventLogger: bt(ck),
             currentProduct: "CreatorDashboard",
             creatorHubSearchIxpParams: 1
         });
 
-        function ci() {
-            return (0, e.useContext)(ch)
+        function co() {
+            return (0, e.useContext)(cn)
         }
-        ch.displayName = "SearchConfigContext";
-        var cj = ((bk = {}).Search = "Search", bk);
-        let ck = {
+        cn.displayName = "SearchConfigContext";
+        var cp = ((bk = {}).Search = "Search", bk);
+        let cq = {
                 Search: {
                     code: ["KeyK"],
                     modifier: ["ctrlKey", "metaKey"]
                 }
             },
-            cl = (0, e.createContext)({
+            cr = (0, e.createContext)({
                 searchSessionId: "uninitialized",
                 searchDialogOpen: !1,
                 setSearchDialogOpenWithEvent: () => {
@@ -11730,18 +11769,18 @@
                 }
             });
 
-        function cm() {
-            return (0, e.useContext)(cl)
+        function cs() {
+            return (0, e.useContext)(cr)
         }
-        cl.displayName = "NavigationSearch";
-        let cn = a => {
+        cr.displayName = "NavigationSearch";
+        let ct = a => {
             var c, d, e;
             let f = Error(a);
             if ((null == (e = b.default) || null == (d = e.env) || null == (c = d.environment) ? void 0 : c.toLowerCase()) === "development") throw f;
             console.error(f), (0, N.y)(f)
         };
 
-        function co(a) {
+        function cu(a) {
             let {
                 documentationContentType: b,
                 documentationSubType: c,
@@ -11769,11 +11808,11 @@
             return []
         }
 
-        function cp(a) {
-            return Array.isArray ? Array.isArray(a) : "[object Array]" === cw(a)
+        function cv(a) {
+            return Array.isArray ? Array.isArray(a) : "[object Array]" === cC(a)
         }
 
-        function cq(a) {
+        function cw(a) {
             return null == a ? "" : function(a) {
                 if ("string" == typeof a) return a;
                 if ("bigint" == typeof a) return a.toString();
@@ -11782,32 +11821,32 @@
             }(a)
         }
 
-        function cr(a) {
+        function cx(a) {
             return "string" == typeof a
         }
 
-        function cs(a) {
+        function cy(a) {
             return "number" == typeof a
         }
 
-        function ct(a) {
+        function cz(a) {
             return "object" == typeof a
         }
 
-        function cu(a) {
+        function cA(a) {
             return null != a
         }
 
-        function cv(a) {
+        function cB(a) {
             return !a.trim().length
         }
 
-        function cw(a) {
+        function cC(a) {
             return null == a ? void 0 === a ? "[object Undefined]" : "[object Null]" : Object.prototype.toString.call(a)
         }
-        let cx = "Invalid doc index: must be a non-negative integer within the bounds of the docs array",
-            cy = Object.prototype.hasOwnProperty;
-        class cz {
+        let cD = "Invalid doc index: must be a non-negative integer within the bounds of the docs array",
+            cE = Object.prototype.hasOwnProperty;
+        class cF {
             get(a) {
                 return this._keyMap[a]
             }
@@ -11821,7 +11860,7 @@
                 this._keys = [], this._keyMap = {};
                 let b = 0;
                 a.forEach(a => {
-                    let c = cA(a);
+                    let c = cG(a);
                     this._keys.push(c), this._keyMap[c.id] = c, b += c.weight
                 }), this._keys.forEach(a => {
                     a.weight /= b
@@ -11829,22 +11868,22 @@
             }
         }
 
-        function cA(a) {
+        function cG(a) {
             let b = null,
                 c = null,
                 d = null,
                 e = 1,
                 f = null;
-            if (cr(a) || cp(a)) d = a, b = cB(a), c = cC(a);
+            if (cx(a) || cv(a)) d = a, b = cH(a), c = cI(a);
             else {
                 var g;
-                if (!cy.call(a, "name")) throw Error("Missing name property in key");
+                if (!cE.call(a, "name")) throw Error("Missing name property in key");
                 let h = a.name;
-                if (d = h, cy.call(a, "weight") && void 0 !== a.weight && (e = a.weight) <= 0) {
+                if (d = h, cE.call(a, "weight") && void 0 !== a.weight && (e = a.weight) <= 0) {
                     let a;
-                    throw Error((a = cC(h), "Property 'weight' in key '".concat(a, "' must be a positive integer")))
+                    throw Error((a = cI(h), "Property 'weight' in key '".concat(a, "' must be a positive integer")))
                 }
-                b = cB(h), c = cC(h), f = null != (g = a.getFn) ? g : null
+                b = cH(h), c = cI(h), f = null != (g = a.getFn) ? g : null
             }
             return {
                 path: b,
@@ -11855,14 +11894,14 @@
             }
         }
 
-        function cB(a) {
-            return cp(a) ? a : a.split(".")
+        function cH(a) {
+            return cv(a) ? a : a.split(".")
         }
 
-        function cC(a) {
-            return cp(a) ? a.join(".") : a
+        function cI(a) {
+            return cv(a) ? a.join(".") : a
         }
-        let cD = Object.freeze({
+        let cJ = Object.freeze({
             isCaseSensitive: !1,
             ignoreDiacritics: !1,
             includeScore: !1,
@@ -11883,16 +11922,16 @@
                 let c = [],
                     d = !1,
                     e = (a, b, f, g) => {
-                        if (cu(a))
+                        if (cA(a))
                             if (b[f]) {
                                 var h, i;
                                 let j = a[b[f]];
-                                if (!cu(j)) return;
-                                if (f === b.length - 1 && (cr(j) || cs(j) || !0 === (h = j) || !1 === h || ct(i = h) && null !== i && "[object Boolean]" == cw(h) || "bigint" == typeof j)) c.push(void 0 !== g ? {
-                                    v: cq(j),
+                                if (!cA(j)) return;
+                                if (f === b.length - 1 && (cx(j) || cy(j) || !0 === (h = j) || !1 === h || cz(i = h) && null !== i && "[object Boolean]" == cC(h) || "bigint" == typeof j)) c.push(void 0 !== g ? {
+                                    v: cw(j),
                                     i: g
-                                } : cq(j));
-                                else if (cp(j)) {
+                                } : cw(j));
+                                else if (cv(j)) {
                                     d = !0;
                                     for (let a = 0, c = j.length; a < c; a += 1) e(j[a], b, f + 1, a)
                                 } else b.length && e(j, b, f + 1, g)
@@ -11901,13 +11940,13 @@
                                 i: g
                             } : a)
                     };
-                return e(a, cr(b) ? b.split(".") : b, 0), d ? c : c[0]
+                return e(a, cx(b) ? b.split(".") : b, 0), d ? c : c[0]
             },
             ignoreLocation: !1,
             ignoreFieldNorm: !1,
             fieldNormWeight: 1
         });
-        class cE {
+        class cK {
             setSources() {
                 let a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : [];
                 this.docs = a
@@ -11928,7 +11967,7 @@
                 let a = this.docs.length;
                 this.records = Array(a);
                 let b = 0;
-                if (cr(this.docs[0]))
+                if (cx(this.docs[0]))
                     for (let c = 0; c < a; c++) {
                         let a = this._createStringRecord(this.docs[c], c);
                         a && (this.records[b++] = a)
@@ -11937,8 +11976,8 @@
                 this.records.length = b, this.norm.clear()
             }
             add(a, b) {
-                if (!Number.isInteger(b) || b < 0) throw Error(cx);
-                if (cr(a)) {
+                if (!Number.isInteger(b) || b < 0) throw Error(cD);
+                if (cx(a)) {
                     let c = this._createStringRecord(a, b);
                     return c && this.records.push(c), c
                 }
@@ -11946,7 +11985,7 @@
                 return this.records.push(c), c
             }
             removeAt(a) {
-                if (!Number.isInteger(a) || a < 0) throw Error(cx);
+                if (!Number.isInteger(a) || a < 0) throw Error(cD);
                 for (let b = 0, c = this.records.length; b < c; b += 1)
                     if (this.records[b].i === a) {
                         this.records.splice(b, 1);
@@ -11976,7 +12015,7 @@
                 return this.records.length
             }
             _createStringRecord(a, b) {
-                return !cu(a) || cv(a) ? null : {
+                return !cA(a) || cB(a) ? null : {
                     v: a,
                     i: b,
                     n: this.norm.get(a)
@@ -11990,14 +12029,14 @@
                 for (let b = 0, d = this.keys.length; b < d; b++) {
                     let d = this.keys[b],
                         e = d.getFn ? d.getFn(a) : this.getFn(a, d.path);
-                    if (cu(e)) {
-                        if (cp(e)) {
+                    if (cA(e)) {
+                        if (cv(e)) {
                             let a = [];
                             for (let b = 0, c = e.length; b < c; b += 1) {
                                 let c = e[b];
-                                if (cu(c)) {
-                                    if (cr(c)) {
-                                        if (!cv(c)) {
+                                if (cA(c)) {
+                                    if (cx(c)) {
+                                        if (!cB(c)) {
                                             let d = {
                                                 v: c,
                                                 i: b,
@@ -12005,9 +12044,9 @@
                                             };
                                             a.push(d)
                                         }
-                                    } else if (cu(c.v)) {
-                                        let b = cr(c.v) ? c.v : cq(c.v);
-                                        if (!cv(b)) {
+                                    } else if (cA(c.v)) {
+                                        let b = cx(c.v) ? c.v : cw(c.v);
+                                        if (!cB(b)) {
                                             let d = {
                                                 v: b,
                                                 i: c.i,
@@ -12019,7 +12058,7 @@
                                 }
                             }
                             c.$[b] = a
-                        } else if (cr(e) && !cv(e)) {
+                        } else if (cx(e) && !cB(e)) {
                             let a = {
                                 v: e,
                                 n: this.norm.get(e)
@@ -12043,8 +12082,8 @@
                 }
             }
             constructor({
-                getFn: a = cD.getFn,
-                fieldNormWeight: b = cD.fieldNormWeight
+                getFn: a = cJ.getFn,
+                fieldNormWeight: b = cJ.fieldNormWeight
             } = {}) {
                 this.norm = function() {
                     let a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 1,
@@ -12068,18 +12107,18 @@
             }
         }
 
-        function cF(a, b) {
+        function cL(a, b) {
             let {
-                getFn: c = cD.getFn,
-                fieldNormWeight: d = cD.fieldNormWeight
-            } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {}, e = new cE({
+                getFn: c = cJ.getFn,
+                fieldNormWeight: d = cJ.fieldNormWeight
+            } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {}, e = new cK({
                 getFn: c,
                 fieldNormWeight: d
             });
-            return e.setKeys(a.map(cA)), e.setSources(b), e.create(), e
+            return e.setKeys(a.map(cG)), e.setSources(b), e.create(), e
         }
 
-        function cG(a) {
+        function cM(a) {
             if (a.length <= 1) return a;
             a.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
             let b = [a[0]];
@@ -12090,7 +12129,7 @@
             }
             return b
         }
-        let cH = {
+        let cN = {
                 ł: "l",
                 Ł: "L",
                 đ: "d",
@@ -12104,16 +12143,16 @@
                 ı: "i",
                 ß: "ss"
             },
-            cI = RegExp("[" + Object.keys(cH).join("") + "]", "g"),
-            cJ = "function" == typeof String.prototype.normalize ? a => a.normalize("NFD").replace(/[\u0300-\u036F\u0483-\u0489\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E4\u06E7\u06E8\u06EA-\u06ED\u0711\u0730-\u074A\u07A6-\u07B0\u07EB-\u07F3\u07FD\u0816-\u0819\u081B-\u0823\u0825-\u0827\u0829-\u082D\u0859-\u085B\u08D3-\u08E1\u08E3-\u0903\u093A-\u093C\u093E-\u094F\u0951-\u0957\u0962\u0963\u0981-\u0983\u09BC\u09BE-\u09C4\u09C7\u09C8\u09CB-\u09CD\u09D7\u09E2\u09E3\u09FE\u0A01-\u0A03\u0A3C\u0A3E-\u0A42\u0A47\u0A48\u0A4B-\u0A4D\u0A51\u0A70\u0A71\u0A75\u0A81-\u0A83\u0ABC\u0ABE-\u0AC5\u0AC7-\u0AC9\u0ACB-\u0ACD\u0AE2\u0AE3\u0AFA-\u0AFF\u0B01-\u0B03\u0B3C\u0B3E-\u0B44\u0B47\u0B48\u0B4B-\u0B4D\u0B56\u0B57\u0B62\u0B63\u0B82\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD\u0BD7\u0C00-\u0C04\u0C3E-\u0C44\u0C46-\u0C48\u0C4A-\u0C4D\u0C55\u0C56\u0C62\u0C63\u0C81-\u0C83\u0CBC\u0CBE-\u0CC4\u0CC6-\u0CC8\u0CCA-\u0CCD\u0CD5\u0CD6\u0CE2\u0CE3\u0D00-\u0D03\u0D3B\u0D3C\u0D3E-\u0D44\u0D46-\u0D48\u0D4A-\u0D4D\u0D57\u0D62\u0D63\u0D82\u0D83\u0DCA\u0DCF-\u0DD4\u0DD6\u0DD8-\u0DDF\u0DF2\u0DF3\u0E31\u0E34-\u0E3A\u0E47-\u0E4E\u0EB1\u0EB4-\u0EB9\u0EBB\u0EBC\u0EC8-\u0ECD\u0F18\u0F19\u0F35\u0F37\u0F39\u0F3E\u0F3F\u0F71-\u0F84\u0F86\u0F87\u0F8D-\u0F97\u0F99-\u0FBC\u0FC6\u102B-\u103E\u1056-\u1059\u105E-\u1060\u1062-\u1064\u1067-\u106D\u1071-\u1074\u1082-\u108D\u108F\u109A-\u109D\u135D-\u135F\u1712-\u1714\u1732-\u1734\u1752\u1753\u1772\u1773\u17B4-\u17D3\u17DD\u180B-\u180D\u1885\u1886\u18A9\u1920-\u192B\u1930-\u193B\u1A17-\u1A1B\u1A55-\u1A5E\u1A60-\u1A7C\u1A7F\u1AB0-\u1ABE\u1B00-\u1B04\u1B34-\u1B44\u1B6B-\u1B73\u1B80-\u1B82\u1BA1-\u1BAD\u1BE6-\u1BF3\u1C24-\u1C37\u1CD0-\u1CD2\u1CD4-\u1CE8\u1CED\u1CF2-\u1CF4\u1CF7-\u1CF9\u1DC0-\u1DF9\u1DFB-\u1DFF\u20D0-\u20F0\u2CEF-\u2CF1\u2D7F\u2DE0-\u2DFF\u302A-\u302F\u3099\u309A\uA66F-\uA672\uA674-\uA67D\uA69E\uA69F\uA6F0\uA6F1\uA802\uA806\uA80B\uA823-\uA827\uA880\uA881\uA8B4-\uA8C5\uA8E0-\uA8F1\uA8FF\uA926-\uA92D\uA947-\uA953\uA980-\uA983\uA9B3-\uA9C0\uA9E5\uAA29-\uAA36\uAA43\uAA4C\uAA4D\uAA7B-\uAA7D\uAAB0\uAAB2-\uAAB4\uAAB7\uAAB8\uAABE\uAABF\uAAC1\uAAEB-\uAAEF\uAAF5\uAAF6\uABE3-\uABEA\uABEC\uABED\uFB1E\uFE00-\uFE0F\uFE20-\uFE2F]/g, "").replace(cI, a => cH[a]) : a => a;
-        class cK {
+            cO = RegExp("[" + Object.keys(cN).join("") + "]", "g"),
+            cP = "function" == typeof String.prototype.normalize ? a => a.normalize("NFD").replace(/[\u0300-\u036F\u0483-\u0489\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E4\u06E7\u06E8\u06EA-\u06ED\u0711\u0730-\u074A\u07A6-\u07B0\u07EB-\u07F3\u07FD\u0816-\u0819\u081B-\u0823\u0825-\u0827\u0829-\u082D\u0859-\u085B\u08D3-\u08E1\u08E3-\u0903\u093A-\u093C\u093E-\u094F\u0951-\u0957\u0962\u0963\u0981-\u0983\u09BC\u09BE-\u09C4\u09C7\u09C8\u09CB-\u09CD\u09D7\u09E2\u09E3\u09FE\u0A01-\u0A03\u0A3C\u0A3E-\u0A42\u0A47\u0A48\u0A4B-\u0A4D\u0A51\u0A70\u0A71\u0A75\u0A81-\u0A83\u0ABC\u0ABE-\u0AC5\u0AC7-\u0AC9\u0ACB-\u0ACD\u0AE2\u0AE3\u0AFA-\u0AFF\u0B01-\u0B03\u0B3C\u0B3E-\u0B44\u0B47\u0B48\u0B4B-\u0B4D\u0B56\u0B57\u0B62\u0B63\u0B82\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD\u0BD7\u0C00-\u0C04\u0C3E-\u0C44\u0C46-\u0C48\u0C4A-\u0C4D\u0C55\u0C56\u0C62\u0C63\u0C81-\u0C83\u0CBC\u0CBE-\u0CC4\u0CC6-\u0CC8\u0CCA-\u0CCD\u0CD5\u0CD6\u0CE2\u0CE3\u0D00-\u0D03\u0D3B\u0D3C\u0D3E-\u0D44\u0D46-\u0D48\u0D4A-\u0D4D\u0D57\u0D62\u0D63\u0D82\u0D83\u0DCA\u0DCF-\u0DD4\u0DD6\u0DD8-\u0DDF\u0DF2\u0DF3\u0E31\u0E34-\u0E3A\u0E47-\u0E4E\u0EB1\u0EB4-\u0EB9\u0EBB\u0EBC\u0EC8-\u0ECD\u0F18\u0F19\u0F35\u0F37\u0F39\u0F3E\u0F3F\u0F71-\u0F84\u0F86\u0F87\u0F8D-\u0F97\u0F99-\u0FBC\u0FC6\u102B-\u103E\u1056-\u1059\u105E-\u1060\u1062-\u1064\u1067-\u106D\u1071-\u1074\u1082-\u108D\u108F\u109A-\u109D\u135D-\u135F\u1712-\u1714\u1732-\u1734\u1752\u1753\u1772\u1773\u17B4-\u17D3\u17DD\u180B-\u180D\u1885\u1886\u18A9\u1920-\u192B\u1930-\u193B\u1A17-\u1A1B\u1A55-\u1A5E\u1A60-\u1A7C\u1A7F\u1AB0-\u1ABE\u1B00-\u1B04\u1B34-\u1B44\u1B6B-\u1B73\u1B80-\u1B82\u1BA1-\u1BAD\u1BE6-\u1BF3\u1C24-\u1C37\u1CD0-\u1CD2\u1CD4-\u1CE8\u1CED\u1CF2-\u1CF4\u1CF7-\u1CF9\u1DC0-\u1DF9\u1DFB-\u1DFF\u20D0-\u20F0\u2CEF-\u2CF1\u2D7F\u2DE0-\u2DFF\u302A-\u302F\u3099\u309A\uA66F-\uA672\uA674-\uA67D\uA69E\uA69F\uA6F0\uA6F1\uA802\uA806\uA80B\uA823-\uA827\uA880\uA881\uA8B4-\uA8C5\uA8E0-\uA8F1\uA8FF\uA926-\uA92D\uA947-\uA953\uA980-\uA983\uA9B3-\uA9C0\uA9E5\uAA29-\uAA36\uAA43\uAA4C\uAA4D\uAA7B-\uAA7D\uAAB0\uAAB2-\uAAB4\uAAB7\uAAB8\uAABE\uAABF\uAAC1\uAAEB-\uAAEF\uAAF5\uAAF6\uABE3-\uABEA\uABEC\uABED\uFB1E\uFE00-\uFE0F\uFE20-\uFE2F]/g, "").replace(cO, a => cN[a]) : a => a;
+        class cQ {
             searchIn(a) {
                 let {
                     isCaseSensitive: b,
                     ignoreDiacritics: c,
                     includeMatches: d
                 } = this.options;
-                if (a = b ? a : a.toLowerCase(), a = c ? cJ(a) : a, this.pattern === a) {
+                if (a = b ? a : a.toLowerCase(), a = c ? cP(a) : a, this.pattern === a) {
                     let b = {
                         isMatch: !0,
                         score: 0
@@ -12141,13 +12180,13 @@
                         indices: r
                     } = function(a, b, c) {
                         let d, {
-                            location: e = cD.location,
-                            distance: f = cD.distance,
-                            threshold: g = cD.threshold,
-                            findAllMatches: h = cD.findAllMatches,
-                            minMatchCharLength: i = cD.minMatchCharLength,
-                            includeMatches: j = cD.includeMatches,
-                            ignoreLocation: k = cD.ignoreLocation
+                            location: e = cJ.location,
+                            distance: f = cJ.distance,
+                            threshold: g = cJ.threshold,
+                            findAllMatches: h = cJ.findAllMatches,
+                            minMatchCharLength: i = cJ.minMatchCharLength,
+                            includeMatches: j = cJ.includeMatches,
+                            ignoreLocation: k = cJ.ignoreLocation
                         } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
                         if (b.length > 32) throw Error("Pattern length exceeds max of 32.");
                         let l = b.length,
@@ -12205,7 +12244,7 @@
                         if (r) {
                             let a = function() {
                                 let a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : [],
-                                    b = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : cD.minMatchCharLength,
+                                    b = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : cJ.minMatchCharLength,
                                     c = [],
                                     d = -1,
                                     e = -1,
@@ -12234,18 +12273,18 @@
                     isMatch: m,
                     score: m ? l / this.chunks.length : 1
                 };
-                return m && d && (n.indices = cG(k)), n
+                return m && d && (n.indices = cM(k)), n
             }
             constructor(a, {
-                location: b = cD.location,
-                threshold: c = cD.threshold,
-                distance: d = cD.distance,
-                includeMatches: e = cD.includeMatches,
-                findAllMatches: f = cD.findAllMatches,
-                minMatchCharLength: g = cD.minMatchCharLength,
-                isCaseSensitive: h = cD.isCaseSensitive,
-                ignoreDiacritics: i = cD.ignoreDiacritics,
-                ignoreLocation: j = cD.ignoreLocation
+                location: b = cJ.location,
+                threshold: c = cJ.threshold,
+                distance: d = cJ.distance,
+                includeMatches: e = cJ.includeMatches,
+                findAllMatches: f = cJ.findAllMatches,
+                minMatchCharLength: g = cJ.minMatchCharLength,
+                isCaseSensitive: h = cJ.isCaseSensitive,
+                ignoreDiacritics: i = cJ.ignoreDiacritics,
+                ignoreLocation: j = cJ.ignoreLocation
             } = {}) {
                 if (this.options = {
                         location: b,
@@ -12257,7 +12296,7 @@
                         isCaseSensitive: h,
                         ignoreDiacritics: i,
                         ignoreLocation: j
-                    }, a = h ? a : a.toLowerCase(), a = i ? cJ(a) : a, this.pattern = a, this.chunks = [], !this.pattern.length) return;
+                    }, a = h ? a : a.toLowerCase(), a = i ? cP(a) : a, this.pattern = a, this.chunks = [], !this.pattern.length) return;
                 let k = (a, b) => {
                         this.chunks.push({
                             pattern: a,
@@ -12285,8 +12324,8 @@
                 } else k(this.pattern, 0)
             }
         }
-        let cL = new Set(["fuzzy", "include"]),
-            cM = [{
+        let cR = new Set(["fuzzy", "include"]),
+            cS = [{
                 type: "exact",
                 multiRegex: /^="(.*)"$/,
                 singleRegex: /^=(.*)$/,
@@ -12403,16 +12442,16 @@
                 create: function(a) {
                     var b, c, d, e, f, g, h, i, j;
                     let k = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-                        l = new cK(a, {
-                            location: null != (b = k.location) ? b : cD.location,
-                            threshold: null != (c = k.threshold) ? c : cD.threshold,
-                            distance: null != (d = k.distance) ? d : cD.distance,
-                            includeMatches: null != (e = k.includeMatches) ? e : cD.includeMatches,
-                            findAllMatches: null != (f = k.findAllMatches) ? f : cD.findAllMatches,
-                            minMatchCharLength: null != (g = k.minMatchCharLength) ? g : cD.minMatchCharLength,
-                            isCaseSensitive: null != (h = k.isCaseSensitive) ? h : cD.isCaseSensitive,
-                            ignoreDiacritics: null != (i = k.ignoreDiacritics) ? i : cD.ignoreDiacritics,
-                            ignoreLocation: null != (j = k.ignoreLocation) ? j : cD.ignoreLocation
+                        l = new cQ(a, {
+                            location: null != (b = k.location) ? b : cJ.location,
+                            threshold: null != (c = k.threshold) ? c : cJ.threshold,
+                            distance: null != (d = k.distance) ? d : cJ.distance,
+                            includeMatches: null != (e = k.includeMatches) ? e : cJ.includeMatches,
+                            findAllMatches: null != (f = k.findAllMatches) ? f : cJ.findAllMatches,
+                            minMatchCharLength: null != (g = k.minMatchCharLength) ? g : cJ.minMatchCharLength,
+                            isCaseSensitive: null != (h = k.isCaseSensitive) ? h : cJ.isCaseSensitive,
+                            ignoreDiacritics: null != (i = k.ignoreDiacritics) ? i : cJ.ignoreDiacritics,
+                            ignoreLocation: null != (j = k.ignoreLocation) ? j : cJ.ignoreLocation
                         });
                     return {
                         type: "fuzzy",
@@ -12420,58 +12459,58 @@
                     }
                 }
             }],
-            cN = cM.length;
+            cT = cS.length;
 
-        function cO(a, b) {
+        function cU(a, b) {
             let c = a.match(b);
             return c ? c[1] : null
         }
-        let cP = [];
+        let cV = [];
 
-        function cQ() {
+        function cW() {
             for (var a = arguments.length, b = Array(a), c = 0; c < a; c++) b[c] = arguments[c];
-            cP.push(...b)
+            cV.push(...b)
         }
 
-        function cR(a, b) {
-            for (let c = 0, d = cP.length; c < d; c += 1) {
-                let d = cP[c];
+        function cX(a, b) {
+            for (let c = 0, d = cV.length; c < d; c += 1) {
+                let d = cV[c];
                 if (d.condition(a, b)) return new d(a, b)
             }
-            return new cK(a, b)
+            return new cQ(a, b)
         }
-        let cS = "$and",
-            cT = "$path",
-            cU = a => !!(a[cS] || a.$or),
-            cV = a => ({
-                [cS]: Object.keys(a).map(b => ({
+        let cY = "$and",
+            cZ = "$path",
+            c$ = a => !!(a[cY] || a.$or),
+            c_ = a => ({
+                [cY]: Object.keys(a).map(b => ({
                     [b]: a[b]
                 }))
             });
 
-        function cW(a, b) {
+        function c0(a, b) {
             let {
                 auto: c = !0
             } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {}, d = a => {
-                if (cr(a)) {
+                if (cx(a)) {
                     let d = {
                         keyId: null,
                         pattern: a
                     };
-                    return c && (d.searcher = cR(a, b)), d
+                    return c && (d.searcher = cX(a, b)), d
                 }
                 let e = Object.keys(a),
-                    f = !!a[cT];
-                if (!f && e.length > 1 && !cU(a)) return d(cV(a));
-                if (!cp(a) && ct(a) && !cU(a)) {
-                    let d = f ? a[cT] : e[0],
+                    f = !!a[cZ];
+                if (!f && e.length > 1 && !c$(a)) return d(c_(a));
+                if (!cv(a) && cz(a) && !c$(a)) {
+                    let d = f ? a[cZ] : e[0],
                         g = f ? a.$val : a[d];
-                    if (!cr(g)) throw Error("Invalid value for key ".concat(d));
+                    if (!cx(g)) throw Error("Invalid value for key ".concat(d));
                     let h = {
-                        keyId: cC(d),
+                        keyId: cI(d),
                         pattern: g
                     };
-                    return c && (h.searcher = cR(g, b)), h
+                    return c && (h.searcher = cX(g, b)), h
                 }
                 let g = {
                     children: [],
@@ -12479,17 +12518,17 @@
                 };
                 return e.forEach(b => {
                     let c = a[b];
-                    cp(c) && c.forEach(a => {
+                    cv(c) && c.forEach(a => {
                         g.children.push(d(a))
                     })
                 }), g
             };
-            return cU(a) || (a = cV(a)), d(a)
+            return c$(a) || (a = c_(a)), d(a)
         }
 
-        function cX(a, b) {
+        function c1(a, b) {
             let {
-                ignoreFieldNorm: c = cD.ignoreFieldNorm
+                ignoreFieldNorm: c = cJ.ignoreFieldNorm
             } = b, d = 1;
             return a.forEach(a => {
                 let {
@@ -12500,7 +12539,7 @@
                 d *= Math.pow(0 === f && g ? Number.EPSILON : f, (g || 1) * (c ? 1 : e))
             }), d
         }
-        class cY {
+        class c2 {
             get size() {
                 return this.heap.length
             }
@@ -12539,10 +12578,10 @@
                 this.limit = a, this.heap = []
             }
         }
-        let cZ = RegExp("[\\u0041-\\u005A\\u0061-\\u007A\\u00AA\\u00B5\\u00BA\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02C1\\u02C6-\\u02D1\\u02E0-\\u02E4\\u02EC\\u02EE\\u0370-\\u0374\\u0376-\\u0377\\u037A-\\u037D\\u037F\\u0386\\u0388-\\u038A\\u038C\\u038E-\\u03A1\\u03A3-\\u03F5\\u03F7-\\u0481\\u048A-\\u052F\\u0531-\\u0556\\u0559\\u0560-\\u0588\\u05D0-\\u05EA\\u05EF-\\u05F2\\u0620-\\u064A\\u066E-\\u066F\\u0671-\\u06D3\\u06D5\\u06E5-\\u06E6\\u06EE-\\u06EF\\u06FA-\\u06FC\\u06FF\\u0710\\u0712-\\u072F\\u074D-\\u07A5\\u07B1\\u07CA-\\u07EA\\u07F4-\\u07F5\\u07FA\\u0800-\\u0815\\u081A\\u0824\\u0828\\u0840-\\u0858\\u0860-\\u086A\\u0870-\\u0887\\u0889-\\u088F\\u08A0-\\u08C9\\u0904-\\u0939\\u093D\\u0950\\u0958-\\u0961\\u0971-\\u0980\\u0985-\\u098C\\u098F-\\u0990\\u0993-\\u09A8\\u09AA-\\u09B0\\u09B2\\u09B6-\\u09B9\\u09BD\\u09CE\\u09DC-\\u09DD\\u09DF-\\u09E1\\u09F0-\\u09F1\\u09FC\\u0A05-\\u0A0A\\u0A0F-\\u0A10\\u0A13-\\u0A28\\u0A2A-\\u0A30\\u0A32-\\u0A33\\u0A35-\\u0A36\\u0A38-\\u0A39\\u0A59-\\u0A5C\\u0A5E\\u0A72-\\u0A74\\u0A85-\\u0A8D\\u0A8F-\\u0A91\\u0A93-\\u0AA8\\u0AAA-\\u0AB0\\u0AB2-\\u0AB3\\u0AB5-\\u0AB9\\u0ABD\\u0AD0\\u0AE0-\\u0AE1\\u0AF9\\u0B05-\\u0B0C\\u0B0F-\\u0B10\\u0B13-\\u0B28\\u0B2A-\\u0B30\\u0B32-\\u0B33\\u0B35-\\u0B39\\u0B3D\\u0B5C-\\u0B5D\\u0B5F-\\u0B61\\u0B71\\u0B83\\u0B85-\\u0B8A\\u0B8E-\\u0B90\\u0B92-\\u0B95\\u0B99-\\u0B9A\\u0B9C\\u0B9E-\\u0B9F\\u0BA3-\\u0BA4\\u0BA8-\\u0BAA\\u0BAE-\\u0BB9\\u0BD0\\u0C05-\\u0C0C\\u0C0E-\\u0C10\\u0C12-\\u0C28\\u0C2A-\\u0C39\\u0C3D\\u0C58-\\u0C5A\\u0C5C-\\u0C5D\\u0C60-\\u0C61\\u0C80\\u0C85-\\u0C8C\\u0C8E-\\u0C90\\u0C92-\\u0CA8\\u0CAA-\\u0CB3\\u0CB5-\\u0CB9\\u0CBD\\u0CDC-\\u0CDE\\u0CE0-\\u0CE1\\u0CF1-\\u0CF2\\u0D04-\\u0D0C\\u0D0E-\\u0D10\\u0D12-\\u0D3A\\u0D3D\\u0D4E\\u0D54-\\u0D56\\u0D5F-\\u0D61\\u0D7A-\\u0D7F\\u0D85-\\u0D96\\u0D9A-\\u0DB1\\u0DB3-\\u0DBB\\u0DBD\\u0DC0-\\u0DC6\\u0E01-\\u0E30\\u0E32-\\u0E33\\u0E40-\\u0E46\\u0E81-\\u0E82\\u0E84\\u0E86-\\u0E8A\\u0E8C-\\u0EA3\\u0EA5\\u0EA7-\\u0EB0\\u0EB2-\\u0EB3\\u0EBD\\u0EC0-\\u0EC4\\u0EC6\\u0EDC-\\u0EDF\\u0F00\\u0F40-\\u0F47\\u0F49-\\u0F6C\\u0F88-\\u0F8C\\u1000-\\u102A\\u103F\\u1050-\\u1055\\u105A-\\u105D\\u1061\\u1065-\\u1066\\u106E-\\u1070\\u1075-\\u1081\\u108E\\u10A0-\\u10C5\\u10C7\\u10CD\\u10D0-\\u10FA\\u10FC-\\u1248\\u124A-\\u124D\\u1250-\\u1256\\u1258\\u125A-\\u125D\\u1260-\\u1288\\u128A-\\u128D\\u1290-\\u12B0\\u12B2-\\u12B5\\u12B8-\\u12BE\\u12C0\\u12C2-\\u12C5\\u12C8-\\u12D6\\u12D8-\\u1310\\u1312-\\u1315\\u1318-\\u135A\\u1380-\\u138F\\u13A0-\\u13F5\\u13F8-\\u13FD\\u1401-\\u166C\\u166F-\\u167F\\u1681-\\u169A\\u16A0-\\u16EA\\u16F1-\\u16F8\\u1700-\\u1711\\u171F-\\u1731\\u1740-\\u1751\\u1760-\\u176C\\u176E-\\u1770\\u1780-\\u17B3\\u17D7\\u17DC\\u1820-\\u1878\\u1880-\\u1884\\u1887-\\u18A8\\u18AA\\u18B0-\\u18F5\\u1900-\\u191E\\u1950-\\u196D\\u1970-\\u1974\\u1980-\\u19AB\\u19B0-\\u19C9\\u1A00-\\u1A16\\u1A20-\\u1A54\\u1AA7\\u1B05-\\u1B33\\u1B45-\\u1B4C\\u1B83-\\u1BA0\\u1BAE-\\u1BAF\\u1BBA-\\u1BE5\\u1C00-\\u1C23\\u1C4D-\\u1C4F\\u1C5A-\\u1C7D\\u1C80-\\u1C8A\\u1C90-\\u1CBA\\u1CBD-\\u1CBF\\u1CE9-\\u1CEC\\u1CEE-\\u1CF3\\u1CF5-\\u1CF6\\u1CFA\\u1D00-\\u1DBF\\u1E00-\\u1F15\\u1F18-\\u1F1D\\u1F20-\\u1F45\\u1F48-\\u1F4D\\u1F50-\\u1F57\\u1F59\\u1F5B\\u1F5D\\u1F5F-\\u1F7D\\u1F80-\\u1FB4\\u1FB6-\\u1FBC\\u1FBE\\u1FC2-\\u1FC4\\u1FC6-\\u1FCC\\u1FD0-\\u1FD3\\u1FD6-\\u1FDB\\u1FE0-\\u1FEC\\u1FF2-\\u1FF4\\u1FF6-\\u1FFC\\u2071\\u207F\\u2090-\\u209C\\u2102\\u2107\\u210A-\\u2113\\u2115\\u2119-\\u211D\\u2124\\u2126\\u2128\\u212A-\\u212D\\u212F-\\u2139\\u213C-\\u213F\\u2145-\\u2149\\u214E\\u2183-\\u2184\\u2C00-\\u2CE4\\u2CEB-\\u2CEE\\u2CF2-\\u2CF3\\u2D00-\\u2D25\\u2D27\\u2D2D\\u2D30-\\u2D67\\u2D6F\\u2D80-\\u2D96\\u2DA0-\\u2DA6\\u2DA8-\\u2DAE\\u2DB0-\\u2DB6\\u2DB8-\\u2DBE\\u2DC0-\\u2DC6\\u2DC8-\\u2DCE\\u2DD0-\\u2DD6\\u2DD8-\\u2DDE\\u2E2F\\u3005-\\u3006\\u3031-\\u3035\\u303B-\\u303C\\u3041-\\u3096\\u309D-\\u309F\\u30A1-\\u30FA\\u30FC-\\u30FF\\u3105-\\u312F\\u3131-\\u318E\\u31A0-\\u31BF\\u31F0-\\u31FF\\u3400-\\u4DBF\\u4E00-\\uA48C\\uA4D0-\\uA4FD\\uA500-\\uA60C\\uA610-\\uA61F\\uA62A-\\uA62B\\uA640-\\uA66E\\uA67F-\\uA69D\\uA6A0-\\uA6E5\\uA717-\\uA71F\\uA722-\\uA788\\uA78B-\\uA7DC\\uA7F1-\\uA801\\uA803-\\uA805\\uA807-\\uA80A\\uA80C-\\uA822\\uA840-\\uA873\\uA882-\\uA8B3\\uA8F2-\\uA8F7\\uA8FB\\uA8FD-\\uA8FE\\uA90A-\\uA925\\uA930-\\uA946\\uA960-\\uA97C\\uA984-\\uA9B2\\uA9CF\\uA9E0-\\uA9E4\\uA9E6-\\uA9EF\\uA9FA-\\uA9FE\\uAA00-\\uAA28\\uAA40-\\uAA42\\uAA44-\\uAA4B\\uAA60-\\uAA76\\uAA7A\\uAA7E-\\uAAAF\\uAAB1\\uAAB5-\\uAAB6\\uAAB9-\\uAABD\\uAAC0\\uAAC2\\uAADB-\\uAADD\\uAAE0-\\uAAEA\\uAAF2-\\uAAF4\\uAB01-\\uAB06\\uAB09-\\uAB0E\\uAB11-\\uAB16\\uAB20-\\uAB26\\uAB28-\\uAB2E\\uAB30-\\uAB5A\\uAB5C-\\uAB69\\uAB70-\\uABE2\\uAC00-\\uD7A3\\uD7B0-\\uD7C6\\uD7CB-\\uD7FB\\uF900-\\uFA6D\\uFA70-\\uFAD9\\uFB00-\\uFB06\\uFB13-\\uFB17\\uFB1D\\uFB1F-\\uFB28\\uFB2A-\\uFB36\\uFB38-\\uFB3C\\uFB3E\\uFB40-\\uFB41\\uFB43-\\uFB44\\uFB46-\\uFBB1\\uFBD3-\\uFD3D\\uFD50-\\uFD8F\\uFD92-\\uFDC7\\uFDF0-\\uFDFB\\uFE70-\\uFE74\\uFE76-\\uFEFC\\uFF21-\\uFF3A\\uFF41-\\uFF5A\\uFF66-\\uFFBE\\uFFC2-\\uFFC7\\uFFCA-\\uFFCF\\uFFD2-\\uFFD7\\uFFDA-\\uFFDC\\u{10000}-\\u{1000B}\\u{1000D}-\\u{10026}\\u{10028}-\\u{1003A}\\u{1003C}-\\u{1003D}\\u{1003F}-\\u{1004D}\\u{10050}-\\u{1005D}\\u{10080}-\\u{100FA}\\u{10280}-\\u{1029C}\\u{102A0}-\\u{102D0}\\u{10300}-\\u{1031F}\\u{1032D}-\\u{10340}\\u{10342}-\\u{10349}\\u{10350}-\\u{10375}\\u{10380}-\\u{1039D}\\u{103A0}-\\u{103C3}\\u{103C8}-\\u{103CF}\\u{10400}-\\u{1049D}\\u{104B0}-\\u{104D3}\\u{104D8}-\\u{104FB}\\u{10500}-\\u{10527}\\u{10530}-\\u{10563}\\u{10570}-\\u{1057A}\\u{1057C}-\\u{1058A}\\u{1058C}-\\u{10592}\\u{10594}-\\u{10595}\\u{10597}-\\u{105A1}\\u{105A3}-\\u{105B1}\\u{105B3}-\\u{105B9}\\u{105BB}-\\u{105BC}\\u{105C0}-\\u{105F3}\\u{10600}-\\u{10736}\\u{10740}-\\u{10755}\\u{10760}-\\u{10767}\\u{10780}-\\u{10785}\\u{10787}-\\u{107B0}\\u{107B2}-\\u{107BA}\\u{10800}-\\u{10805}\\u{10808}\\u{1080A}-\\u{10835}\\u{10837}-\\u{10838}\\u{1083C}\\u{1083F}-\\u{10855}\\u{10860}-\\u{10876}\\u{10880}-\\u{1089E}\\u{108E0}-\\u{108F2}\\u{108F4}-\\u{108F5}\\u{10900}-\\u{10915}\\u{10920}-\\u{10939}\\u{10940}-\\u{10959}\\u{10980}-\\u{109B7}\\u{109BE}-\\u{109BF}\\u{10A00}\\u{10A10}-\\u{10A13}\\u{10A15}-\\u{10A17}\\u{10A19}-\\u{10A35}\\u{10A60}-\\u{10A7C}\\u{10A80}-\\u{10A9C}\\u{10AC0}-\\u{10AC7}\\u{10AC9}-\\u{10AE4}\\u{10B00}-\\u{10B35}\\u{10B40}-\\u{10B55}\\u{10B60}-\\u{10B72}\\u{10B80}-\\u{10B91}\\u{10C00}-\\u{10C48}\\u{10C80}-\\u{10CB2}\\u{10CC0}-\\u{10CF2}\\u{10D00}-\\u{10D23}\\u{10D4A}-\\u{10D65}\\u{10D6F}-\\u{10D85}\\u{10E80}-\\u{10EA9}\\u{10EB0}-\\u{10EB1}\\u{10EC2}-\\u{10EC7}\\u{10F00}-\\u{10F1C}\\u{10F27}\\u{10F30}-\\u{10F45}\\u{10F70}-\\u{10F81}\\u{10FB0}-\\u{10FC4}\\u{10FE0}-\\u{10FF6}\\u{11003}-\\u{11037}\\u{11071}-\\u{11072}\\u{11075}\\u{11083}-\\u{110AF}\\u{110D0}-\\u{110E8}\\u{11103}-\\u{11126}\\u{11144}\\u{11147}\\u{11150}-\\u{11172}\\u{11176}\\u{11183}-\\u{111B2}\\u{111C1}-\\u{111C4}\\u{111DA}\\u{111DC}\\u{11200}-\\u{11211}\\u{11213}-\\u{1122B}\\u{1123F}-\\u{11240}\\u{11280}-\\u{11286}\\u{11288}\\u{1128A}-\\u{1128D}\\u{1128F}-\\u{1129D}\\u{1129F}-\\u{112A8}\\u{112B0}-\\u{112DE}\\u{11305}-\\u{1130C}\\u{1130F}-\\u{11310}\\u{11313}-\\u{11328}\\u{1132A}-\\u{11330}\\u{11332}-\\u{11333}\\u{11335}-\\u{11339}\\u{1133D}\\u{11350}\\u{1135D}-\\u{11361}\\u{11380}-\\u{11389}\\u{1138B}\\u{1138E}\\u{11390}-\\u{113B5}\\u{113B7}\\u{113D1}\\u{113D3}\\u{11400}-\\u{11434}\\u{11447}-\\u{1144A}\\u{1145F}-\\u{11461}\\u{11480}-\\u{114AF}\\u{114C4}-\\u{114C5}\\u{114C7}\\u{11580}-\\u{115AE}\\u{115D8}-\\u{115DB}\\u{11600}-\\u{1162F}\\u{11644}\\u{11680}-\\u{116AA}\\u{116B8}\\u{11700}-\\u{1171A}\\u{11740}-\\u{11746}\\u{11800}-\\u{1182B}\\u{118A0}-\\u{118DF}\\u{118FF}-\\u{11906}\\u{11909}\\u{1190C}-\\u{11913}\\u{11915}-\\u{11916}\\u{11918}-\\u{1192F}\\u{1193F}\\u{11941}\\u{119A0}-\\u{119A7}\\u{119AA}-\\u{119D0}\\u{119E1}\\u{119E3}\\u{11A00}\\u{11A0B}-\\u{11A32}\\u{11A3A}\\u{11A50}\\u{11A5C}-\\u{11A89}\\u{11A9D}\\u{11AB0}-\\u{11AF8}\\u{11BC0}-\\u{11BE0}\\u{11C00}-\\u{11C08}\\u{11C0A}-\\u{11C2E}\\u{11C40}\\u{11C72}-\\u{11C8F}\\u{11D00}-\\u{11D06}\\u{11D08}-\\u{11D09}\\u{11D0B}-\\u{11D30}\\u{11D46}\\u{11D60}-\\u{11D65}\\u{11D67}-\\u{11D68}\\u{11D6A}-\\u{11D89}\\u{11D98}\\u{11DB0}-\\u{11DDB}\\u{11EE0}-\\u{11EF2}\\u{11F02}\\u{11F04}-\\u{11F10}\\u{11F12}-\\u{11F33}\\u{11FB0}\\u{12000}-\\u{12399}\\u{12480}-\\u{12543}\\u{12F90}-\\u{12FF0}\\u{13000}-\\u{1342F}\\u{13441}-\\u{13446}\\u{13460}-\\u{143FA}\\u{14400}-\\u{14646}\\u{16100}-\\u{1611D}\\u{16800}-\\u{16A38}\\u{16A40}-\\u{16A5E}\\u{16A70}-\\u{16ABE}\\u{16AD0}-\\u{16AED}\\u{16B00}-\\u{16B2F}\\u{16B40}-\\u{16B43}\\u{16B63}-\\u{16B77}\\u{16B7D}-\\u{16B8F}\\u{16D40}-\\u{16D6C}\\u{16E40}-\\u{16E7F}\\u{16EA0}-\\u{16EB8}\\u{16EBB}-\\u{16ED3}\\u{16F00}-\\u{16F4A}\\u{16F50}\\u{16F93}-\\u{16F9F}\\u{16FE0}-\\u{16FE1}\\u{16FE3}\\u{16FF2}-\\u{16FF3}\\u{17000}-\\u{18CD5}\\u{18CFF}-\\u{18D1E}\\u{18D80}-\\u{18DF2}\\u{1AFF0}-\\u{1AFF3}\\u{1AFF5}-\\u{1AFFB}\\u{1AFFD}-\\u{1AFFE}\\u{1B000}-\\u{1B122}\\u{1B132}\\u{1B150}-\\u{1B152}\\u{1B155}\\u{1B164}-\\u{1B167}\\u{1B170}-\\u{1B2FB}\\u{1BC00}-\\u{1BC6A}\\u{1BC70}-\\u{1BC7C}\\u{1BC80}-\\u{1BC88}\\u{1BC90}-\\u{1BC99}\\u{1D400}-\\u{1D454}\\u{1D456}-\\u{1D49C}\\u{1D49E}-\\u{1D49F}\\u{1D4A2}\\u{1D4A5}-\\u{1D4A6}\\u{1D4A9}-\\u{1D4AC}\\u{1D4AE}-\\u{1D4B9}\\u{1D4BB}\\u{1D4BD}-\\u{1D4C3}\\u{1D4C5}-\\u{1D505}\\u{1D507}-\\u{1D50A}\\u{1D50D}-\\u{1D514}\\u{1D516}-\\u{1D51C}\\u{1D51E}-\\u{1D539}\\u{1D53B}-\\u{1D53E}\\u{1D540}-\\u{1D544}\\u{1D546}\\u{1D54A}-\\u{1D550}\\u{1D552}-\\u{1D6A5}\\u{1D6A8}-\\u{1D6C0}\\u{1D6C2}-\\u{1D6DA}\\u{1D6DC}-\\u{1D6FA}\\u{1D6FC}-\\u{1D714}\\u{1D716}-\\u{1D734}\\u{1D736}-\\u{1D74E}\\u{1D750}-\\u{1D76E}\\u{1D770}-\\u{1D788}\\u{1D78A}-\\u{1D7A8}\\u{1D7AA}-\\u{1D7C2}\\u{1D7C4}-\\u{1D7CB}\\u{1DF00}-\\u{1DF1E}\\u{1DF25}-\\u{1DF2A}\\u{1E030}-\\u{1E06D}\\u{1E100}-\\u{1E12C}\\u{1E137}-\\u{1E13D}\\u{1E14E}\\u{1E290}-\\u{1E2AD}\\u{1E2C0}-\\u{1E2EB}\\u{1E4D0}-\\u{1E4EB}\\u{1E5D0}-\\u{1E5ED}\\u{1E5F0}\\u{1E6C0}-\\u{1E6DE}\\u{1E6E0}-\\u{1E6E2}\\u{1E6E4}-\\u{1E6E5}\\u{1E6E7}-\\u{1E6ED}\\u{1E6F0}-\\u{1E6F4}\\u{1E6FE}-\\u{1E6FF}\\u{1E7E0}-\\u{1E7E6}\\u{1E7E8}-\\u{1E7EB}\\u{1E7ED}-\\u{1E7EE}\\u{1E7F0}-\\u{1E7FE}\\u{1E800}-\\u{1E8C4}\\u{1E900}-\\u{1E943}\\u{1E94B}\\u{1EE00}-\\u{1EE03}\\u{1EE05}-\\u{1EE1F}\\u{1EE21}-\\u{1EE22}\\u{1EE24}\\u{1EE27}\\u{1EE29}-\\u{1EE32}\\u{1EE34}-\\u{1EE37}\\u{1EE39}\\u{1EE3B}\\u{1EE42}\\u{1EE47}\\u{1EE49}\\u{1EE4B}\\u{1EE4D}-\\u{1EE4F}\\u{1EE51}-\\u{1EE52}\\u{1EE54}\\u{1EE57}\\u{1EE59}\\u{1EE5B}\\u{1EE5D}\\u{1EE5F}\\u{1EE61}-\\u{1EE62}\\u{1EE64}\\u{1EE67}-\\u{1EE6A}\\u{1EE6C}-\\u{1EE72}\\u{1EE74}-\\u{1EE77}\\u{1EE79}-\\u{1EE7C}\\u{1EE7E}\\u{1EE80}-\\u{1EE89}\\u{1EE8B}-\\u{1EE9B}\\u{1EEA1}-\\u{1EEA3}\\u{1EEA5}-\\u{1EEA9}\\u{1EEAB}-\\u{1EEBB}\\u{20000}-\\u{2A6DF}\\u{2A700}-\\u{2B81D}\\u{2B820}-\\u{2CEAD}\\u{2CEB0}-\\u{2EBE0}\\u{2EBF0}-\\u{2EE5D}\\u{2F800}-\\u{2FA1D}\\u{30000}-\\u{3134A}\\u{31350}-\\u{33479}\\u0300-\\u036F\\u0483-\\u0489\\u0591-\\u05BD\\u05BF\\u05C1-\\u05C2\\u05C4-\\u05C5\\u05C7\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06DC\\u06DF-\\u06E4\\u06E7-\\u06E8\\u06EA-\\u06ED\\u0711\\u0730-\\u074A\\u07A6-\\u07B0\\u07EB-\\u07F3\\u07FD\\u0816-\\u0819\\u081B-\\u0823\\u0825-\\u0827\\u0829-\\u082D\\u0859-\\u085B\\u0897-\\u089F\\u08CA-\\u08E1\\u08E3-\\u0903\\u093A-\\u093C\\u093E-\\u094F\\u0951-\\u0957\\u0962-\\u0963\\u0981-\\u0983\\u09BC\\u09BE-\\u09C4\\u09C7-\\u09C8\\u09CB-\\u09CD\\u09D7\\u09E2-\\u09E3\\u09FE\\u0A01-\\u0A03\\u0A3C\\u0A3E-\\u0A42\\u0A47-\\u0A48\\u0A4B-\\u0A4D\\u0A51\\u0A70-\\u0A71\\u0A75\\u0A81-\\u0A83\\u0ABC\\u0ABE-\\u0AC5\\u0AC7-\\u0AC9\\u0ACB-\\u0ACD\\u0AE2-\\u0AE3\\u0AFA-\\u0AFF\\u0B01-\\u0B03\\u0B3C\\u0B3E-\\u0B44\\u0B47-\\u0B48\\u0B4B-\\u0B4D\\u0B55-\\u0B57\\u0B62-\\u0B63\\u0B82\\u0BBE-\\u0BC2\\u0BC6-\\u0BC8\\u0BCA-\\u0BCD\\u0BD7\\u0C00-\\u0C04\\u0C3C\\u0C3E-\\u0C44\\u0C46-\\u0C48\\u0C4A-\\u0C4D\\u0C55-\\u0C56\\u0C62-\\u0C63\\u0C81-\\u0C83\\u0CBC\\u0CBE-\\u0CC4\\u0CC6-\\u0CC8\\u0CCA-\\u0CCD\\u0CD5-\\u0CD6\\u0CE2-\\u0CE3\\u0CF3\\u0D00-\\u0D03\\u0D3B-\\u0D3C\\u0D3E-\\u0D44\\u0D46-\\u0D48\\u0D4A-\\u0D4D\\u0D57\\u0D62-\\u0D63\\u0D81-\\u0D83\\u0DCA\\u0DCF-\\u0DD4\\u0DD6\\u0DD8-\\u0DDF\\u0DF2-\\u0DF3\\u0E31\\u0E34-\\u0E3A\\u0E47-\\u0E4E\\u0EB1\\u0EB4-\\u0EBC\\u0EC8-\\u0ECE\\u0F18-\\u0F19\\u0F35\\u0F37\\u0F39\\u0F3E-\\u0F3F\\u0F71-\\u0F84\\u0F86-\\u0F87\\u0F8D-\\u0F97\\u0F99-\\u0FBC\\u0FC6\\u102B-\\u103E\\u1056-\\u1059\\u105E-\\u1060\\u1062-\\u1064\\u1067-\\u106D\\u1071-\\u1074\\u1082-\\u108D\\u108F\\u109A-\\u109D\\u135D-\\u135F\\u1712-\\u1715\\u1732-\\u1734\\u1752-\\u1753\\u1772-\\u1773\\u17B4-\\u17D3\\u17DD\\u180B-\\u180D\\u180F\\u1885-\\u1886\\u18A9\\u1920-\\u192B\\u1930-\\u193B\\u1A17-\\u1A1B\\u1A55-\\u1A5E\\u1A60-\\u1A7C\\u1A7F\\u1AB0-\\u1ADD\\u1AE0-\\u1AEB\\u1B00-\\u1B04\\u1B34-\\u1B44\\u1B6B-\\u1B73\\u1B80-\\u1B82\\u1BA1-\\u1BAD\\u1BE6-\\u1BF3\\u1C24-\\u1C37\\u1CD0-\\u1CD2\\u1CD4-\\u1CE8\\u1CED\\u1CF4\\u1CF7-\\u1CF9\\u1DC0-\\u1DFF\\u20D0-\\u20F0\\u2CEF-\\u2CF1\\u2D7F\\u2DE0-\\u2DFF\\u302A-\\u302F\\u3099-\\u309A\\uA66F-\\uA672\\uA674-\\uA67D\\uA69E-\\uA69F\\uA6F0-\\uA6F1\\uA802\\uA806\\uA80B\\uA823-\\uA827\\uA82C\\uA880-\\uA881\\uA8B4-\\uA8C5\\uA8E0-\\uA8F1\\uA8FF\\uA926-\\uA92D\\uA947-\\uA953\\uA980-\\uA983\\uA9B3-\\uA9C0\\uA9E5\\uAA29-\\uAA36\\uAA43\\uAA4C-\\uAA4D\\uAA7B-\\uAA7D\\uAAB0\\uAAB2-\\uAAB4\\uAAB7-\\uAAB8\\uAABE-\\uAABF\\uAAC1\\uAAEB-\\uAAEF\\uAAF5-\\uAAF6\\uABE3-\\uABEA\\uABEC-\\uABED\\uFB1E\\uFE00-\\uFE0F\\uFE20-\\uFE2F\\u{101FD}\\u{102E0}\\u{10376}-\\u{1037A}\\u{10A01}-\\u{10A03}\\u{10A05}-\\u{10A06}\\u{10A0C}-\\u{10A0F}\\u{10A38}-\\u{10A3A}\\u{10A3F}\\u{10AE5}-\\u{10AE6}\\u{10D24}-\\u{10D27}\\u{10D69}-\\u{10D6D}\\u{10EAB}-\\u{10EAC}\\u{10EFA}-\\u{10EFF}\\u{10F46}-\\u{10F50}\\u{10F82}-\\u{10F85}\\u{11000}-\\u{11002}\\u{11038}-\\u{11046}\\u{11070}\\u{11073}-\\u{11074}\\u{1107F}-\\u{11082}\\u{110B0}-\\u{110BA}\\u{110C2}\\u{11100}-\\u{11102}\\u{11127}-\\u{11134}\\u{11145}-\\u{11146}\\u{11173}\\u{11180}-\\u{11182}\\u{111B3}-\\u{111C0}\\u{111C9}-\\u{111CC}\\u{111CE}-\\u{111CF}\\u{1122C}-\\u{11237}\\u{1123E}\\u{11241}\\u{112DF}-\\u{112EA}\\u{11300}-\\u{11303}\\u{1133B}-\\u{1133C}\\u{1133E}-\\u{11344}\\u{11347}-\\u{11348}\\u{1134B}-\\u{1134D}\\u{11357}\\u{11362}-\\u{11363}\\u{11366}-\\u{1136C}\\u{11370}-\\u{11374}\\u{113B8}-\\u{113C0}\\u{113C2}\\u{113C5}\\u{113C7}-\\u{113CA}\\u{113CC}-\\u{113D0}\\u{113D2}\\u{113E1}-\\u{113E2}\\u{11435}-\\u{11446}\\u{1145E}\\u{114B0}-\\u{114C3}\\u{115AF}-\\u{115B5}\\u{115B8}-\\u{115C0}\\u{115DC}-\\u{115DD}\\u{11630}-\\u{11640}\\u{116AB}-\\u{116B7}\\u{1171D}-\\u{1172B}\\u{1182C}-\\u{1183A}\\u{11930}-\\u{11935}\\u{11937}-\\u{11938}\\u{1193B}-\\u{1193E}\\u{11940}\\u{11942}-\\u{11943}\\u{119D1}-\\u{119D7}\\u{119DA}-\\u{119E0}\\u{119E4}\\u{11A01}-\\u{11A0A}\\u{11A33}-\\u{11A39}\\u{11A3B}-\\u{11A3E}\\u{11A47}\\u{11A51}-\\u{11A5B}\\u{11A8A}-\\u{11A99}\\u{11B60}-\\u{11B67}\\u{11C2F}-\\u{11C36}\\u{11C38}-\\u{11C3F}\\u{11C92}-\\u{11CA7}\\u{11CA9}-\\u{11CB6}\\u{11D31}-\\u{11D36}\\u{11D3A}\\u{11D3C}-\\u{11D3D}\\u{11D3F}-\\u{11D45}\\u{11D47}\\u{11D8A}-\\u{11D8E}\\u{11D90}-\\u{11D91}\\u{11D93}-\\u{11D97}\\u{11EF3}-\\u{11EF6}\\u{11F00}-\\u{11F01}\\u{11F03}\\u{11F34}-\\u{11F3A}\\u{11F3E}-\\u{11F42}\\u{11F5A}\\u{13440}\\u{13447}-\\u{13455}\\u{1611E}-\\u{1612F}\\u{16AF0}-\\u{16AF4}\\u{16B30}-\\u{16B36}\\u{16F4F}\\u{16F51}-\\u{16F87}\\u{16F8F}-\\u{16F92}\\u{16FE4}\\u{16FF0}-\\u{16FF1}\\u{1BC9D}-\\u{1BC9E}\\u{1CF00}-\\u{1CF2D}\\u{1CF30}-\\u{1CF46}\\u{1D165}-\\u{1D169}\\u{1D16D}-\\u{1D172}\\u{1D17B}-\\u{1D182}\\u{1D185}-\\u{1D18B}\\u{1D1AA}-\\u{1D1AD}\\u{1D242}-\\u{1D244}\\u{1DA00}-\\u{1DA36}\\u{1DA3B}-\\u{1DA6C}\\u{1DA75}\\u{1DA84}\\u{1DA9B}-\\u{1DA9F}\\u{1DAA1}-\\u{1DAAF}\\u{1E000}-\\u{1E006}\\u{1E008}-\\u{1E018}\\u{1E01B}-\\u{1E021}\\u{1E023}-\\u{1E024}\\u{1E026}-\\u{1E02A}\\u{1E08F}\\u{1E130}-\\u{1E136}\\u{1E2AE}\\u{1E2EC}-\\u{1E2EF}\\u{1E4EC}-\\u{1E4EF}\\u{1E5EE}-\\u{1E5EF}\\u{1E6E3}\\u{1E6E6}\\u{1E6EE}-\\u{1E6EF}\\u{1E6F5}\\u{1E8D0}-\\u{1E8D6}\\u{1E944}-\\u{1E94A}\\u{E0100}-\\u{E01EF}\\u0030-\\u0039\\u00B2-\\u00B3\\u00B9\\u00BC-\\u00BE\\u0660-\\u0669\\u06F0-\\u06F9\\u07C0-\\u07C9\\u0966-\\u096F\\u09E6-\\u09EF\\u09F4-\\u09F9\\u0A66-\\u0A6F\\u0AE6-\\u0AEF\\u0B66-\\u0B6F\\u0B72-\\u0B77\\u0BE6-\\u0BF2\\u0C66-\\u0C6F\\u0C78-\\u0C7E\\u0CE6-\\u0CEF\\u0D58-\\u0D5E\\u0D66-\\u0D78\\u0DE6-\\u0DEF\\u0E50-\\u0E59\\u0ED0-\\u0ED9\\u0F20-\\u0F33\\u1040-\\u1049\\u1090-\\u1099\\u1369-\\u137C\\u16EE-\\u16F0\\u17E0-\\u17E9\\u17F0-\\u17F9\\u1810-\\u1819\\u1946-\\u194F\\u19D0-\\u19DA\\u1A80-\\u1A89\\u1A90-\\u1A99\\u1B50-\\u1B59\\u1BB0-\\u1BB9\\u1C40-\\u1C49\\u1C50-\\u1C59\\u2070\\u2074-\\u2079\\u2080-\\u2089\\u2150-\\u2182\\u2185-\\u2189\\u2460-\\u249B\\u24EA-\\u24FF\\u2776-\\u2793\\u2CFD\\u3007\\u3021-\\u3029\\u3038-\\u303A\\u3192-\\u3195\\u3220-\\u3229\\u3248-\\u324F\\u3251-\\u325F\\u3280-\\u3289\\u32B1-\\u32BF\\uA620-\\uA629\\uA6E6-\\uA6EF\\uA830-\\uA835\\uA8D0-\\uA8D9\\uA900-\\uA909\\uA9D0-\\uA9D9\\uA9F0-\\uA9F9\\uAA50-\\uAA59\\uABF0-\\uABF9\\uFF10-\\uFF19\\u{10107}-\\u{10133}\\u{10140}-\\u{10178}\\u{1018A}-\\u{1018B}\\u{102E1}-\\u{102FB}\\u{10320}-\\u{10323}\\u{10341}\\u{1034A}\\u{103D1}-\\u{103D5}\\u{104A0}-\\u{104A9}\\u{10858}-\\u{1085F}\\u{10879}-\\u{1087F}\\u{108A7}-\\u{108AF}\\u{108FB}-\\u{108FF}\\u{10916}-\\u{1091B}\\u{109BC}-\\u{109BD}\\u{109C0}-\\u{109CF}\\u{109D2}-\\u{109FF}\\u{10A40}-\\u{10A48}\\u{10A7D}-\\u{10A7E}\\u{10A9D}-\\u{10A9F}\\u{10AEB}-\\u{10AEF}\\u{10B58}-\\u{10B5F}\\u{10B78}-\\u{10B7F}\\u{10BA9}-\\u{10BAF}\\u{10CFA}-\\u{10CFF}\\u{10D30}-\\u{10D39}\\u{10D40}-\\u{10D49}\\u{10E60}-\\u{10E7E}\\u{10F1D}-\\u{10F26}\\u{10F51}-\\u{10F54}\\u{10FC5}-\\u{10FCB}\\u{11052}-\\u{1106F}\\u{110F0}-\\u{110F9}\\u{11136}-\\u{1113F}\\u{111D0}-\\u{111D9}\\u{111E1}-\\u{111F4}\\u{112F0}-\\u{112F9}\\u{11450}-\\u{11459}\\u{114D0}-\\u{114D9}\\u{11650}-\\u{11659}\\u{116C0}-\\u{116C9}\\u{116D0}-\\u{116E3}\\u{11730}-\\u{1173B}\\u{118E0}-\\u{118F2}\\u{11950}-\\u{11959}\\u{11BF0}-\\u{11BF9}\\u{11C50}-\\u{11C6C}\\u{11D50}-\\u{11D59}\\u{11DA0}-\\u{11DA9}\\u{11DE0}-\\u{11DE9}\\u{11F50}-\\u{11F59}\\u{11FC0}-\\u{11FD4}\\u{12400}-\\u{1246E}\\u{16130}-\\u{16139}\\u{16A60}-\\u{16A69}\\u{16AC0}-\\u{16AC9}\\u{16B50}-\\u{16B59}\\u{16B5B}-\\u{16B61}\\u{16D70}-\\u{16D79}\\u{16E80}-\\u{16E96}\\u{16FF4}-\\u{16FF6}\\u{1CCF0}-\\u{1CCF9}\\u{1D2C0}-\\u{1D2D3}\\u{1D2E0}-\\u{1D2F3}\\u{1D360}-\\u{1D378}\\u{1D7CE}-\\u{1D7FF}\\u{1E140}-\\u{1E149}\\u{1E2F0}-\\u{1E2F9}\\u{1E4F0}-\\u{1E4F9}\\u{1E5F1}-\\u{1E5FA}\\u{1E8C7}-\\u{1E8CF}\\u{1E950}-\\u{1E959}\\u{1EC71}-\\u{1ECAB}\\u{1ECAD}-\\u{1ECAF}\\u{1ECB1}-\\u{1ECB4}\\u{1ED01}-\\u{1ED2D}\\u{1ED2F}-\\u{1ED3D}\\u{1F100}-\\u{1F10C}\\u{1FBF0}-\\u{1FBF9}_]+", "gu"),
-            c$ = new WeakSet;
+        let c3 = RegExp("[\\u0041-\\u005A\\u0061-\\u007A\\u00AA\\u00B5\\u00BA\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02C1\\u02C6-\\u02D1\\u02E0-\\u02E4\\u02EC\\u02EE\\u0370-\\u0374\\u0376-\\u0377\\u037A-\\u037D\\u037F\\u0386\\u0388-\\u038A\\u038C\\u038E-\\u03A1\\u03A3-\\u03F5\\u03F7-\\u0481\\u048A-\\u052F\\u0531-\\u0556\\u0559\\u0560-\\u0588\\u05D0-\\u05EA\\u05EF-\\u05F2\\u0620-\\u064A\\u066E-\\u066F\\u0671-\\u06D3\\u06D5\\u06E5-\\u06E6\\u06EE-\\u06EF\\u06FA-\\u06FC\\u06FF\\u0710\\u0712-\\u072F\\u074D-\\u07A5\\u07B1\\u07CA-\\u07EA\\u07F4-\\u07F5\\u07FA\\u0800-\\u0815\\u081A\\u0824\\u0828\\u0840-\\u0858\\u0860-\\u086A\\u0870-\\u0887\\u0889-\\u088F\\u08A0-\\u08C9\\u0904-\\u0939\\u093D\\u0950\\u0958-\\u0961\\u0971-\\u0980\\u0985-\\u098C\\u098F-\\u0990\\u0993-\\u09A8\\u09AA-\\u09B0\\u09B2\\u09B6-\\u09B9\\u09BD\\u09CE\\u09DC-\\u09DD\\u09DF-\\u09E1\\u09F0-\\u09F1\\u09FC\\u0A05-\\u0A0A\\u0A0F-\\u0A10\\u0A13-\\u0A28\\u0A2A-\\u0A30\\u0A32-\\u0A33\\u0A35-\\u0A36\\u0A38-\\u0A39\\u0A59-\\u0A5C\\u0A5E\\u0A72-\\u0A74\\u0A85-\\u0A8D\\u0A8F-\\u0A91\\u0A93-\\u0AA8\\u0AAA-\\u0AB0\\u0AB2-\\u0AB3\\u0AB5-\\u0AB9\\u0ABD\\u0AD0\\u0AE0-\\u0AE1\\u0AF9\\u0B05-\\u0B0C\\u0B0F-\\u0B10\\u0B13-\\u0B28\\u0B2A-\\u0B30\\u0B32-\\u0B33\\u0B35-\\u0B39\\u0B3D\\u0B5C-\\u0B5D\\u0B5F-\\u0B61\\u0B71\\u0B83\\u0B85-\\u0B8A\\u0B8E-\\u0B90\\u0B92-\\u0B95\\u0B99-\\u0B9A\\u0B9C\\u0B9E-\\u0B9F\\u0BA3-\\u0BA4\\u0BA8-\\u0BAA\\u0BAE-\\u0BB9\\u0BD0\\u0C05-\\u0C0C\\u0C0E-\\u0C10\\u0C12-\\u0C28\\u0C2A-\\u0C39\\u0C3D\\u0C58-\\u0C5A\\u0C5C-\\u0C5D\\u0C60-\\u0C61\\u0C80\\u0C85-\\u0C8C\\u0C8E-\\u0C90\\u0C92-\\u0CA8\\u0CAA-\\u0CB3\\u0CB5-\\u0CB9\\u0CBD\\u0CDC-\\u0CDE\\u0CE0-\\u0CE1\\u0CF1-\\u0CF2\\u0D04-\\u0D0C\\u0D0E-\\u0D10\\u0D12-\\u0D3A\\u0D3D\\u0D4E\\u0D54-\\u0D56\\u0D5F-\\u0D61\\u0D7A-\\u0D7F\\u0D85-\\u0D96\\u0D9A-\\u0DB1\\u0DB3-\\u0DBB\\u0DBD\\u0DC0-\\u0DC6\\u0E01-\\u0E30\\u0E32-\\u0E33\\u0E40-\\u0E46\\u0E81-\\u0E82\\u0E84\\u0E86-\\u0E8A\\u0E8C-\\u0EA3\\u0EA5\\u0EA7-\\u0EB0\\u0EB2-\\u0EB3\\u0EBD\\u0EC0-\\u0EC4\\u0EC6\\u0EDC-\\u0EDF\\u0F00\\u0F40-\\u0F47\\u0F49-\\u0F6C\\u0F88-\\u0F8C\\u1000-\\u102A\\u103F\\u1050-\\u1055\\u105A-\\u105D\\u1061\\u1065-\\u1066\\u106E-\\u1070\\u1075-\\u1081\\u108E\\u10A0-\\u10C5\\u10C7\\u10CD\\u10D0-\\u10FA\\u10FC-\\u1248\\u124A-\\u124D\\u1250-\\u1256\\u1258\\u125A-\\u125D\\u1260-\\u1288\\u128A-\\u128D\\u1290-\\u12B0\\u12B2-\\u12B5\\u12B8-\\u12BE\\u12C0\\u12C2-\\u12C5\\u12C8-\\u12D6\\u12D8-\\u1310\\u1312-\\u1315\\u1318-\\u135A\\u1380-\\u138F\\u13A0-\\u13F5\\u13F8-\\u13FD\\u1401-\\u166C\\u166F-\\u167F\\u1681-\\u169A\\u16A0-\\u16EA\\u16F1-\\u16F8\\u1700-\\u1711\\u171F-\\u1731\\u1740-\\u1751\\u1760-\\u176C\\u176E-\\u1770\\u1780-\\u17B3\\u17D7\\u17DC\\u1820-\\u1878\\u1880-\\u1884\\u1887-\\u18A8\\u18AA\\u18B0-\\u18F5\\u1900-\\u191E\\u1950-\\u196D\\u1970-\\u1974\\u1980-\\u19AB\\u19B0-\\u19C9\\u1A00-\\u1A16\\u1A20-\\u1A54\\u1AA7\\u1B05-\\u1B33\\u1B45-\\u1B4C\\u1B83-\\u1BA0\\u1BAE-\\u1BAF\\u1BBA-\\u1BE5\\u1C00-\\u1C23\\u1C4D-\\u1C4F\\u1C5A-\\u1C7D\\u1C80-\\u1C8A\\u1C90-\\u1CBA\\u1CBD-\\u1CBF\\u1CE9-\\u1CEC\\u1CEE-\\u1CF3\\u1CF5-\\u1CF6\\u1CFA\\u1D00-\\u1DBF\\u1E00-\\u1F15\\u1F18-\\u1F1D\\u1F20-\\u1F45\\u1F48-\\u1F4D\\u1F50-\\u1F57\\u1F59\\u1F5B\\u1F5D\\u1F5F-\\u1F7D\\u1F80-\\u1FB4\\u1FB6-\\u1FBC\\u1FBE\\u1FC2-\\u1FC4\\u1FC6-\\u1FCC\\u1FD0-\\u1FD3\\u1FD6-\\u1FDB\\u1FE0-\\u1FEC\\u1FF2-\\u1FF4\\u1FF6-\\u1FFC\\u2071\\u207F\\u2090-\\u209C\\u2102\\u2107\\u210A-\\u2113\\u2115\\u2119-\\u211D\\u2124\\u2126\\u2128\\u212A-\\u212D\\u212F-\\u2139\\u213C-\\u213F\\u2145-\\u2149\\u214E\\u2183-\\u2184\\u2C00-\\u2CE4\\u2CEB-\\u2CEE\\u2CF2-\\u2CF3\\u2D00-\\u2D25\\u2D27\\u2D2D\\u2D30-\\u2D67\\u2D6F\\u2D80-\\u2D96\\u2DA0-\\u2DA6\\u2DA8-\\u2DAE\\u2DB0-\\u2DB6\\u2DB8-\\u2DBE\\u2DC0-\\u2DC6\\u2DC8-\\u2DCE\\u2DD0-\\u2DD6\\u2DD8-\\u2DDE\\u2E2F\\u3005-\\u3006\\u3031-\\u3035\\u303B-\\u303C\\u3041-\\u3096\\u309D-\\u309F\\u30A1-\\u30FA\\u30FC-\\u30FF\\u3105-\\u312F\\u3131-\\u318E\\u31A0-\\u31BF\\u31F0-\\u31FF\\u3400-\\u4DBF\\u4E00-\\uA48C\\uA4D0-\\uA4FD\\uA500-\\uA60C\\uA610-\\uA61F\\uA62A-\\uA62B\\uA640-\\uA66E\\uA67F-\\uA69D\\uA6A0-\\uA6E5\\uA717-\\uA71F\\uA722-\\uA788\\uA78B-\\uA7DC\\uA7F1-\\uA801\\uA803-\\uA805\\uA807-\\uA80A\\uA80C-\\uA822\\uA840-\\uA873\\uA882-\\uA8B3\\uA8F2-\\uA8F7\\uA8FB\\uA8FD-\\uA8FE\\uA90A-\\uA925\\uA930-\\uA946\\uA960-\\uA97C\\uA984-\\uA9B2\\uA9CF\\uA9E0-\\uA9E4\\uA9E6-\\uA9EF\\uA9FA-\\uA9FE\\uAA00-\\uAA28\\uAA40-\\uAA42\\uAA44-\\uAA4B\\uAA60-\\uAA76\\uAA7A\\uAA7E-\\uAAAF\\uAAB1\\uAAB5-\\uAAB6\\uAAB9-\\uAABD\\uAAC0\\uAAC2\\uAADB-\\uAADD\\uAAE0-\\uAAEA\\uAAF2-\\uAAF4\\uAB01-\\uAB06\\uAB09-\\uAB0E\\uAB11-\\uAB16\\uAB20-\\uAB26\\uAB28-\\uAB2E\\uAB30-\\uAB5A\\uAB5C-\\uAB69\\uAB70-\\uABE2\\uAC00-\\uD7A3\\uD7B0-\\uD7C6\\uD7CB-\\uD7FB\\uF900-\\uFA6D\\uFA70-\\uFAD9\\uFB00-\\uFB06\\uFB13-\\uFB17\\uFB1D\\uFB1F-\\uFB28\\uFB2A-\\uFB36\\uFB38-\\uFB3C\\uFB3E\\uFB40-\\uFB41\\uFB43-\\uFB44\\uFB46-\\uFBB1\\uFBD3-\\uFD3D\\uFD50-\\uFD8F\\uFD92-\\uFDC7\\uFDF0-\\uFDFB\\uFE70-\\uFE74\\uFE76-\\uFEFC\\uFF21-\\uFF3A\\uFF41-\\uFF5A\\uFF66-\\uFFBE\\uFFC2-\\uFFC7\\uFFCA-\\uFFCF\\uFFD2-\\uFFD7\\uFFDA-\\uFFDC\\u{10000}-\\u{1000B}\\u{1000D}-\\u{10026}\\u{10028}-\\u{1003A}\\u{1003C}-\\u{1003D}\\u{1003F}-\\u{1004D}\\u{10050}-\\u{1005D}\\u{10080}-\\u{100FA}\\u{10280}-\\u{1029C}\\u{102A0}-\\u{102D0}\\u{10300}-\\u{1031F}\\u{1032D}-\\u{10340}\\u{10342}-\\u{10349}\\u{10350}-\\u{10375}\\u{10380}-\\u{1039D}\\u{103A0}-\\u{103C3}\\u{103C8}-\\u{103CF}\\u{10400}-\\u{1049D}\\u{104B0}-\\u{104D3}\\u{104D8}-\\u{104FB}\\u{10500}-\\u{10527}\\u{10530}-\\u{10563}\\u{10570}-\\u{1057A}\\u{1057C}-\\u{1058A}\\u{1058C}-\\u{10592}\\u{10594}-\\u{10595}\\u{10597}-\\u{105A1}\\u{105A3}-\\u{105B1}\\u{105B3}-\\u{105B9}\\u{105BB}-\\u{105BC}\\u{105C0}-\\u{105F3}\\u{10600}-\\u{10736}\\u{10740}-\\u{10755}\\u{10760}-\\u{10767}\\u{10780}-\\u{10785}\\u{10787}-\\u{107B0}\\u{107B2}-\\u{107BA}\\u{10800}-\\u{10805}\\u{10808}\\u{1080A}-\\u{10835}\\u{10837}-\\u{10838}\\u{1083C}\\u{1083F}-\\u{10855}\\u{10860}-\\u{10876}\\u{10880}-\\u{1089E}\\u{108E0}-\\u{108F2}\\u{108F4}-\\u{108F5}\\u{10900}-\\u{10915}\\u{10920}-\\u{10939}\\u{10940}-\\u{10959}\\u{10980}-\\u{109B7}\\u{109BE}-\\u{109BF}\\u{10A00}\\u{10A10}-\\u{10A13}\\u{10A15}-\\u{10A17}\\u{10A19}-\\u{10A35}\\u{10A60}-\\u{10A7C}\\u{10A80}-\\u{10A9C}\\u{10AC0}-\\u{10AC7}\\u{10AC9}-\\u{10AE4}\\u{10B00}-\\u{10B35}\\u{10B40}-\\u{10B55}\\u{10B60}-\\u{10B72}\\u{10B80}-\\u{10B91}\\u{10C00}-\\u{10C48}\\u{10C80}-\\u{10CB2}\\u{10CC0}-\\u{10CF2}\\u{10D00}-\\u{10D23}\\u{10D4A}-\\u{10D65}\\u{10D6F}-\\u{10D85}\\u{10E80}-\\u{10EA9}\\u{10EB0}-\\u{10EB1}\\u{10EC2}-\\u{10EC7}\\u{10F00}-\\u{10F1C}\\u{10F27}\\u{10F30}-\\u{10F45}\\u{10F70}-\\u{10F81}\\u{10FB0}-\\u{10FC4}\\u{10FE0}-\\u{10FF6}\\u{11003}-\\u{11037}\\u{11071}-\\u{11072}\\u{11075}\\u{11083}-\\u{110AF}\\u{110D0}-\\u{110E8}\\u{11103}-\\u{11126}\\u{11144}\\u{11147}\\u{11150}-\\u{11172}\\u{11176}\\u{11183}-\\u{111B2}\\u{111C1}-\\u{111C4}\\u{111DA}\\u{111DC}\\u{11200}-\\u{11211}\\u{11213}-\\u{1122B}\\u{1123F}-\\u{11240}\\u{11280}-\\u{11286}\\u{11288}\\u{1128A}-\\u{1128D}\\u{1128F}-\\u{1129D}\\u{1129F}-\\u{112A8}\\u{112B0}-\\u{112DE}\\u{11305}-\\u{1130C}\\u{1130F}-\\u{11310}\\u{11313}-\\u{11328}\\u{1132A}-\\u{11330}\\u{11332}-\\u{11333}\\u{11335}-\\u{11339}\\u{1133D}\\u{11350}\\u{1135D}-\\u{11361}\\u{11380}-\\u{11389}\\u{1138B}\\u{1138E}\\u{11390}-\\u{113B5}\\u{113B7}\\u{113D1}\\u{113D3}\\u{11400}-\\u{11434}\\u{11447}-\\u{1144A}\\u{1145F}-\\u{11461}\\u{11480}-\\u{114AF}\\u{114C4}-\\u{114C5}\\u{114C7}\\u{11580}-\\u{115AE}\\u{115D8}-\\u{115DB}\\u{11600}-\\u{1162F}\\u{11644}\\u{11680}-\\u{116AA}\\u{116B8}\\u{11700}-\\u{1171A}\\u{11740}-\\u{11746}\\u{11800}-\\u{1182B}\\u{118A0}-\\u{118DF}\\u{118FF}-\\u{11906}\\u{11909}\\u{1190C}-\\u{11913}\\u{11915}-\\u{11916}\\u{11918}-\\u{1192F}\\u{1193F}\\u{11941}\\u{119A0}-\\u{119A7}\\u{119AA}-\\u{119D0}\\u{119E1}\\u{119E3}\\u{11A00}\\u{11A0B}-\\u{11A32}\\u{11A3A}\\u{11A50}\\u{11A5C}-\\u{11A89}\\u{11A9D}\\u{11AB0}-\\u{11AF8}\\u{11BC0}-\\u{11BE0}\\u{11C00}-\\u{11C08}\\u{11C0A}-\\u{11C2E}\\u{11C40}\\u{11C72}-\\u{11C8F}\\u{11D00}-\\u{11D06}\\u{11D08}-\\u{11D09}\\u{11D0B}-\\u{11D30}\\u{11D46}\\u{11D60}-\\u{11D65}\\u{11D67}-\\u{11D68}\\u{11D6A}-\\u{11D89}\\u{11D98}\\u{11DB0}-\\u{11DDB}\\u{11EE0}-\\u{11EF2}\\u{11F02}\\u{11F04}-\\u{11F10}\\u{11F12}-\\u{11F33}\\u{11FB0}\\u{12000}-\\u{12399}\\u{12480}-\\u{12543}\\u{12F90}-\\u{12FF0}\\u{13000}-\\u{1342F}\\u{13441}-\\u{13446}\\u{13460}-\\u{143FA}\\u{14400}-\\u{14646}\\u{16100}-\\u{1611D}\\u{16800}-\\u{16A38}\\u{16A40}-\\u{16A5E}\\u{16A70}-\\u{16ABE}\\u{16AD0}-\\u{16AED}\\u{16B00}-\\u{16B2F}\\u{16B40}-\\u{16B43}\\u{16B63}-\\u{16B77}\\u{16B7D}-\\u{16B8F}\\u{16D40}-\\u{16D6C}\\u{16E40}-\\u{16E7F}\\u{16EA0}-\\u{16EB8}\\u{16EBB}-\\u{16ED3}\\u{16F00}-\\u{16F4A}\\u{16F50}\\u{16F93}-\\u{16F9F}\\u{16FE0}-\\u{16FE1}\\u{16FE3}\\u{16FF2}-\\u{16FF3}\\u{17000}-\\u{18CD5}\\u{18CFF}-\\u{18D1E}\\u{18D80}-\\u{18DF2}\\u{1AFF0}-\\u{1AFF3}\\u{1AFF5}-\\u{1AFFB}\\u{1AFFD}-\\u{1AFFE}\\u{1B000}-\\u{1B122}\\u{1B132}\\u{1B150}-\\u{1B152}\\u{1B155}\\u{1B164}-\\u{1B167}\\u{1B170}-\\u{1B2FB}\\u{1BC00}-\\u{1BC6A}\\u{1BC70}-\\u{1BC7C}\\u{1BC80}-\\u{1BC88}\\u{1BC90}-\\u{1BC99}\\u{1D400}-\\u{1D454}\\u{1D456}-\\u{1D49C}\\u{1D49E}-\\u{1D49F}\\u{1D4A2}\\u{1D4A5}-\\u{1D4A6}\\u{1D4A9}-\\u{1D4AC}\\u{1D4AE}-\\u{1D4B9}\\u{1D4BB}\\u{1D4BD}-\\u{1D4C3}\\u{1D4C5}-\\u{1D505}\\u{1D507}-\\u{1D50A}\\u{1D50D}-\\u{1D514}\\u{1D516}-\\u{1D51C}\\u{1D51E}-\\u{1D539}\\u{1D53B}-\\u{1D53E}\\u{1D540}-\\u{1D544}\\u{1D546}\\u{1D54A}-\\u{1D550}\\u{1D552}-\\u{1D6A5}\\u{1D6A8}-\\u{1D6C0}\\u{1D6C2}-\\u{1D6DA}\\u{1D6DC}-\\u{1D6FA}\\u{1D6FC}-\\u{1D714}\\u{1D716}-\\u{1D734}\\u{1D736}-\\u{1D74E}\\u{1D750}-\\u{1D76E}\\u{1D770}-\\u{1D788}\\u{1D78A}-\\u{1D7A8}\\u{1D7AA}-\\u{1D7C2}\\u{1D7C4}-\\u{1D7CB}\\u{1DF00}-\\u{1DF1E}\\u{1DF25}-\\u{1DF2A}\\u{1E030}-\\u{1E06D}\\u{1E100}-\\u{1E12C}\\u{1E137}-\\u{1E13D}\\u{1E14E}\\u{1E290}-\\u{1E2AD}\\u{1E2C0}-\\u{1E2EB}\\u{1E4D0}-\\u{1E4EB}\\u{1E5D0}-\\u{1E5ED}\\u{1E5F0}\\u{1E6C0}-\\u{1E6DE}\\u{1E6E0}-\\u{1E6E2}\\u{1E6E4}-\\u{1E6E5}\\u{1E6E7}-\\u{1E6ED}\\u{1E6F0}-\\u{1E6F4}\\u{1E6FE}-\\u{1E6FF}\\u{1E7E0}-\\u{1E7E6}\\u{1E7E8}-\\u{1E7EB}\\u{1E7ED}-\\u{1E7EE}\\u{1E7F0}-\\u{1E7FE}\\u{1E800}-\\u{1E8C4}\\u{1E900}-\\u{1E943}\\u{1E94B}\\u{1EE00}-\\u{1EE03}\\u{1EE05}-\\u{1EE1F}\\u{1EE21}-\\u{1EE22}\\u{1EE24}\\u{1EE27}\\u{1EE29}-\\u{1EE32}\\u{1EE34}-\\u{1EE37}\\u{1EE39}\\u{1EE3B}\\u{1EE42}\\u{1EE47}\\u{1EE49}\\u{1EE4B}\\u{1EE4D}-\\u{1EE4F}\\u{1EE51}-\\u{1EE52}\\u{1EE54}\\u{1EE57}\\u{1EE59}\\u{1EE5B}\\u{1EE5D}\\u{1EE5F}\\u{1EE61}-\\u{1EE62}\\u{1EE64}\\u{1EE67}-\\u{1EE6A}\\u{1EE6C}-\\u{1EE72}\\u{1EE74}-\\u{1EE77}\\u{1EE79}-\\u{1EE7C}\\u{1EE7E}\\u{1EE80}-\\u{1EE89}\\u{1EE8B}-\\u{1EE9B}\\u{1EEA1}-\\u{1EEA3}\\u{1EEA5}-\\u{1EEA9}\\u{1EEAB}-\\u{1EEBB}\\u{20000}-\\u{2A6DF}\\u{2A700}-\\u{2B81D}\\u{2B820}-\\u{2CEAD}\\u{2CEB0}-\\u{2EBE0}\\u{2EBF0}-\\u{2EE5D}\\u{2F800}-\\u{2FA1D}\\u{30000}-\\u{3134A}\\u{31350}-\\u{33479}\\u0300-\\u036F\\u0483-\\u0489\\u0591-\\u05BD\\u05BF\\u05C1-\\u05C2\\u05C4-\\u05C5\\u05C7\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06DC\\u06DF-\\u06E4\\u06E7-\\u06E8\\u06EA-\\u06ED\\u0711\\u0730-\\u074A\\u07A6-\\u07B0\\u07EB-\\u07F3\\u07FD\\u0816-\\u0819\\u081B-\\u0823\\u0825-\\u0827\\u0829-\\u082D\\u0859-\\u085B\\u0897-\\u089F\\u08CA-\\u08E1\\u08E3-\\u0903\\u093A-\\u093C\\u093E-\\u094F\\u0951-\\u0957\\u0962-\\u0963\\u0981-\\u0983\\u09BC\\u09BE-\\u09C4\\u09C7-\\u09C8\\u09CB-\\u09CD\\u09D7\\u09E2-\\u09E3\\u09FE\\u0A01-\\u0A03\\u0A3C\\u0A3E-\\u0A42\\u0A47-\\u0A48\\u0A4B-\\u0A4D\\u0A51\\u0A70-\\u0A71\\u0A75\\u0A81-\\u0A83\\u0ABC\\u0ABE-\\u0AC5\\u0AC7-\\u0AC9\\u0ACB-\\u0ACD\\u0AE2-\\u0AE3\\u0AFA-\\u0AFF\\u0B01-\\u0B03\\u0B3C\\u0B3E-\\u0B44\\u0B47-\\u0B48\\u0B4B-\\u0B4D\\u0B55-\\u0B57\\u0B62-\\u0B63\\u0B82\\u0BBE-\\u0BC2\\u0BC6-\\u0BC8\\u0BCA-\\u0BCD\\u0BD7\\u0C00-\\u0C04\\u0C3C\\u0C3E-\\u0C44\\u0C46-\\u0C48\\u0C4A-\\u0C4D\\u0C55-\\u0C56\\u0C62-\\u0C63\\u0C81-\\u0C83\\u0CBC\\u0CBE-\\u0CC4\\u0CC6-\\u0CC8\\u0CCA-\\u0CCD\\u0CD5-\\u0CD6\\u0CE2-\\u0CE3\\u0CF3\\u0D00-\\u0D03\\u0D3B-\\u0D3C\\u0D3E-\\u0D44\\u0D46-\\u0D48\\u0D4A-\\u0D4D\\u0D57\\u0D62-\\u0D63\\u0D81-\\u0D83\\u0DCA\\u0DCF-\\u0DD4\\u0DD6\\u0DD8-\\u0DDF\\u0DF2-\\u0DF3\\u0E31\\u0E34-\\u0E3A\\u0E47-\\u0E4E\\u0EB1\\u0EB4-\\u0EBC\\u0EC8-\\u0ECE\\u0F18-\\u0F19\\u0F35\\u0F37\\u0F39\\u0F3E-\\u0F3F\\u0F71-\\u0F84\\u0F86-\\u0F87\\u0F8D-\\u0F97\\u0F99-\\u0FBC\\u0FC6\\u102B-\\u103E\\u1056-\\u1059\\u105E-\\u1060\\u1062-\\u1064\\u1067-\\u106D\\u1071-\\u1074\\u1082-\\u108D\\u108F\\u109A-\\u109D\\u135D-\\u135F\\u1712-\\u1715\\u1732-\\u1734\\u1752-\\u1753\\u1772-\\u1773\\u17B4-\\u17D3\\u17DD\\u180B-\\u180D\\u180F\\u1885-\\u1886\\u18A9\\u1920-\\u192B\\u1930-\\u193B\\u1A17-\\u1A1B\\u1A55-\\u1A5E\\u1A60-\\u1A7C\\u1A7F\\u1AB0-\\u1ADD\\u1AE0-\\u1AEB\\u1B00-\\u1B04\\u1B34-\\u1B44\\u1B6B-\\u1B73\\u1B80-\\u1B82\\u1BA1-\\u1BAD\\u1BE6-\\u1BF3\\u1C24-\\u1C37\\u1CD0-\\u1CD2\\u1CD4-\\u1CE8\\u1CED\\u1CF4\\u1CF7-\\u1CF9\\u1DC0-\\u1DFF\\u20D0-\\u20F0\\u2CEF-\\u2CF1\\u2D7F\\u2DE0-\\u2DFF\\u302A-\\u302F\\u3099-\\u309A\\uA66F-\\uA672\\uA674-\\uA67D\\uA69E-\\uA69F\\uA6F0-\\uA6F1\\uA802\\uA806\\uA80B\\uA823-\\uA827\\uA82C\\uA880-\\uA881\\uA8B4-\\uA8C5\\uA8E0-\\uA8F1\\uA8FF\\uA926-\\uA92D\\uA947-\\uA953\\uA980-\\uA983\\uA9B3-\\uA9C0\\uA9E5\\uAA29-\\uAA36\\uAA43\\uAA4C-\\uAA4D\\uAA7B-\\uAA7D\\uAAB0\\uAAB2-\\uAAB4\\uAAB7-\\uAAB8\\uAABE-\\uAABF\\uAAC1\\uAAEB-\\uAAEF\\uAAF5-\\uAAF6\\uABE3-\\uABEA\\uABEC-\\uABED\\uFB1E\\uFE00-\\uFE0F\\uFE20-\\uFE2F\\u{101FD}\\u{102E0}\\u{10376}-\\u{1037A}\\u{10A01}-\\u{10A03}\\u{10A05}-\\u{10A06}\\u{10A0C}-\\u{10A0F}\\u{10A38}-\\u{10A3A}\\u{10A3F}\\u{10AE5}-\\u{10AE6}\\u{10D24}-\\u{10D27}\\u{10D69}-\\u{10D6D}\\u{10EAB}-\\u{10EAC}\\u{10EFA}-\\u{10EFF}\\u{10F46}-\\u{10F50}\\u{10F82}-\\u{10F85}\\u{11000}-\\u{11002}\\u{11038}-\\u{11046}\\u{11070}\\u{11073}-\\u{11074}\\u{1107F}-\\u{11082}\\u{110B0}-\\u{110BA}\\u{110C2}\\u{11100}-\\u{11102}\\u{11127}-\\u{11134}\\u{11145}-\\u{11146}\\u{11173}\\u{11180}-\\u{11182}\\u{111B3}-\\u{111C0}\\u{111C9}-\\u{111CC}\\u{111CE}-\\u{111CF}\\u{1122C}-\\u{11237}\\u{1123E}\\u{11241}\\u{112DF}-\\u{112EA}\\u{11300}-\\u{11303}\\u{1133B}-\\u{1133C}\\u{1133E}-\\u{11344}\\u{11347}-\\u{11348}\\u{1134B}-\\u{1134D}\\u{11357}\\u{11362}-\\u{11363}\\u{11366}-\\u{1136C}\\u{11370}-\\u{11374}\\u{113B8}-\\u{113C0}\\u{113C2}\\u{113C5}\\u{113C7}-\\u{113CA}\\u{113CC}-\\u{113D0}\\u{113D2}\\u{113E1}-\\u{113E2}\\u{11435}-\\u{11446}\\u{1145E}\\u{114B0}-\\u{114C3}\\u{115AF}-\\u{115B5}\\u{115B8}-\\u{115C0}\\u{115DC}-\\u{115DD}\\u{11630}-\\u{11640}\\u{116AB}-\\u{116B7}\\u{1171D}-\\u{1172B}\\u{1182C}-\\u{1183A}\\u{11930}-\\u{11935}\\u{11937}-\\u{11938}\\u{1193B}-\\u{1193E}\\u{11940}\\u{11942}-\\u{11943}\\u{119D1}-\\u{119D7}\\u{119DA}-\\u{119E0}\\u{119E4}\\u{11A01}-\\u{11A0A}\\u{11A33}-\\u{11A39}\\u{11A3B}-\\u{11A3E}\\u{11A47}\\u{11A51}-\\u{11A5B}\\u{11A8A}-\\u{11A99}\\u{11B60}-\\u{11B67}\\u{11C2F}-\\u{11C36}\\u{11C38}-\\u{11C3F}\\u{11C92}-\\u{11CA7}\\u{11CA9}-\\u{11CB6}\\u{11D31}-\\u{11D36}\\u{11D3A}\\u{11D3C}-\\u{11D3D}\\u{11D3F}-\\u{11D45}\\u{11D47}\\u{11D8A}-\\u{11D8E}\\u{11D90}-\\u{11D91}\\u{11D93}-\\u{11D97}\\u{11EF3}-\\u{11EF6}\\u{11F00}-\\u{11F01}\\u{11F03}\\u{11F34}-\\u{11F3A}\\u{11F3E}-\\u{11F42}\\u{11F5A}\\u{13440}\\u{13447}-\\u{13455}\\u{1611E}-\\u{1612F}\\u{16AF0}-\\u{16AF4}\\u{16B30}-\\u{16B36}\\u{16F4F}\\u{16F51}-\\u{16F87}\\u{16F8F}-\\u{16F92}\\u{16FE4}\\u{16FF0}-\\u{16FF1}\\u{1BC9D}-\\u{1BC9E}\\u{1CF00}-\\u{1CF2D}\\u{1CF30}-\\u{1CF46}\\u{1D165}-\\u{1D169}\\u{1D16D}-\\u{1D172}\\u{1D17B}-\\u{1D182}\\u{1D185}-\\u{1D18B}\\u{1D1AA}-\\u{1D1AD}\\u{1D242}-\\u{1D244}\\u{1DA00}-\\u{1DA36}\\u{1DA3B}-\\u{1DA6C}\\u{1DA75}\\u{1DA84}\\u{1DA9B}-\\u{1DA9F}\\u{1DAA1}-\\u{1DAAF}\\u{1E000}-\\u{1E006}\\u{1E008}-\\u{1E018}\\u{1E01B}-\\u{1E021}\\u{1E023}-\\u{1E024}\\u{1E026}-\\u{1E02A}\\u{1E08F}\\u{1E130}-\\u{1E136}\\u{1E2AE}\\u{1E2EC}-\\u{1E2EF}\\u{1E4EC}-\\u{1E4EF}\\u{1E5EE}-\\u{1E5EF}\\u{1E6E3}\\u{1E6E6}\\u{1E6EE}-\\u{1E6EF}\\u{1E6F5}\\u{1E8D0}-\\u{1E8D6}\\u{1E944}-\\u{1E94A}\\u{E0100}-\\u{E01EF}\\u0030-\\u0039\\u00B2-\\u00B3\\u00B9\\u00BC-\\u00BE\\u0660-\\u0669\\u06F0-\\u06F9\\u07C0-\\u07C9\\u0966-\\u096F\\u09E6-\\u09EF\\u09F4-\\u09F9\\u0A66-\\u0A6F\\u0AE6-\\u0AEF\\u0B66-\\u0B6F\\u0B72-\\u0B77\\u0BE6-\\u0BF2\\u0C66-\\u0C6F\\u0C78-\\u0C7E\\u0CE6-\\u0CEF\\u0D58-\\u0D5E\\u0D66-\\u0D78\\u0DE6-\\u0DEF\\u0E50-\\u0E59\\u0ED0-\\u0ED9\\u0F20-\\u0F33\\u1040-\\u1049\\u1090-\\u1099\\u1369-\\u137C\\u16EE-\\u16F0\\u17E0-\\u17E9\\u17F0-\\u17F9\\u1810-\\u1819\\u1946-\\u194F\\u19D0-\\u19DA\\u1A80-\\u1A89\\u1A90-\\u1A99\\u1B50-\\u1B59\\u1BB0-\\u1BB9\\u1C40-\\u1C49\\u1C50-\\u1C59\\u2070\\u2074-\\u2079\\u2080-\\u2089\\u2150-\\u2182\\u2185-\\u2189\\u2460-\\u249B\\u24EA-\\u24FF\\u2776-\\u2793\\u2CFD\\u3007\\u3021-\\u3029\\u3038-\\u303A\\u3192-\\u3195\\u3220-\\u3229\\u3248-\\u324F\\u3251-\\u325F\\u3280-\\u3289\\u32B1-\\u32BF\\uA620-\\uA629\\uA6E6-\\uA6EF\\uA830-\\uA835\\uA8D0-\\uA8D9\\uA900-\\uA909\\uA9D0-\\uA9D9\\uA9F0-\\uA9F9\\uAA50-\\uAA59\\uABF0-\\uABF9\\uFF10-\\uFF19\\u{10107}-\\u{10133}\\u{10140}-\\u{10178}\\u{1018A}-\\u{1018B}\\u{102E1}-\\u{102FB}\\u{10320}-\\u{10323}\\u{10341}\\u{1034A}\\u{103D1}-\\u{103D5}\\u{104A0}-\\u{104A9}\\u{10858}-\\u{1085F}\\u{10879}-\\u{1087F}\\u{108A7}-\\u{108AF}\\u{108FB}-\\u{108FF}\\u{10916}-\\u{1091B}\\u{109BC}-\\u{109BD}\\u{109C0}-\\u{109CF}\\u{109D2}-\\u{109FF}\\u{10A40}-\\u{10A48}\\u{10A7D}-\\u{10A7E}\\u{10A9D}-\\u{10A9F}\\u{10AEB}-\\u{10AEF}\\u{10B58}-\\u{10B5F}\\u{10B78}-\\u{10B7F}\\u{10BA9}-\\u{10BAF}\\u{10CFA}-\\u{10CFF}\\u{10D30}-\\u{10D39}\\u{10D40}-\\u{10D49}\\u{10E60}-\\u{10E7E}\\u{10F1D}-\\u{10F26}\\u{10F51}-\\u{10F54}\\u{10FC5}-\\u{10FCB}\\u{11052}-\\u{1106F}\\u{110F0}-\\u{110F9}\\u{11136}-\\u{1113F}\\u{111D0}-\\u{111D9}\\u{111E1}-\\u{111F4}\\u{112F0}-\\u{112F9}\\u{11450}-\\u{11459}\\u{114D0}-\\u{114D9}\\u{11650}-\\u{11659}\\u{116C0}-\\u{116C9}\\u{116D0}-\\u{116E3}\\u{11730}-\\u{1173B}\\u{118E0}-\\u{118F2}\\u{11950}-\\u{11959}\\u{11BF0}-\\u{11BF9}\\u{11C50}-\\u{11C6C}\\u{11D50}-\\u{11D59}\\u{11DA0}-\\u{11DA9}\\u{11DE0}-\\u{11DE9}\\u{11F50}-\\u{11F59}\\u{11FC0}-\\u{11FD4}\\u{12400}-\\u{1246E}\\u{16130}-\\u{16139}\\u{16A60}-\\u{16A69}\\u{16AC0}-\\u{16AC9}\\u{16B50}-\\u{16B59}\\u{16B5B}-\\u{16B61}\\u{16D70}-\\u{16D79}\\u{16E80}-\\u{16E96}\\u{16FF4}-\\u{16FF6}\\u{1CCF0}-\\u{1CCF9}\\u{1D2C0}-\\u{1D2D3}\\u{1D2E0}-\\u{1D2F3}\\u{1D360}-\\u{1D378}\\u{1D7CE}-\\u{1D7FF}\\u{1E140}-\\u{1E149}\\u{1E2F0}-\\u{1E2F9}\\u{1E4F0}-\\u{1E4F9}\\u{1E5F1}-\\u{1E5FA}\\u{1E8C7}-\\u{1E8CF}\\u{1E950}-\\u{1E959}\\u{1EC71}-\\u{1ECAB}\\u{1ECAD}-\\u{1ECAF}\\u{1ECB1}-\\u{1ECB4}\\u{1ED01}-\\u{1ED2D}\\u{1ED2F}-\\u{1ED3D}\\u{1F100}-\\u{1F10C}\\u{1FBF0}-\\u{1FBF9}_]+", "gu"),
+            c4 = new WeakSet;
 
-        function c_() {
+        function c5() {
             let {
                 isCaseSensitive: a = !1,
                 ignoreDiacritics: b = !1,
@@ -12556,14 +12595,14 @@
                         return d
                     }
                 }
-                return a instanceof RegExp ? (!a.global && (c$.has(a) || (c$.add(a), console.warn("[Fuse] tokenize regex ".concat(a, " lacks the global flag; only the first match per text will be returned. Add the 'g' flag.")))), b => b.match(a) || []) : a => a.match(cZ) || []
+                return a instanceof RegExp ? (!a.global && (c4.has(a) || (c4.add(a), console.warn("[Fuse] tokenize regex ".concat(a, " lacks the global flag; only the first match per text will be returned. Add the 'g' flag.")))), b => b.match(a) || []) : a => a.match(c3) || []
             }(c);
             return {
-                tokenize: c => (a || (c = c.toLowerCase()), b && (c = cJ(c)), d(c))
+                tokenize: c => (a || (c = c.toLowerCase()), b && (c = cP(c)), d(c))
             }
         }
 
-        function c0(a, b, c, d) {
+        function c6(a, b, c, d) {
             let e = d.tokenize(b);
             if (!e.length) return;
             a.fieldCount++, a.docFieldCount.set(c, (a.docFieldCount.get(c) || 0) + 1);
@@ -12572,24 +12611,24 @@
             for (let b of (g || (g = new Map, a.docTermFieldHits.set(c, g)), f)) g.set(b, (g.get(b) || 0) + 1), a.df.set(b, (a.df.get(b) || 0) + 1)
         }
 
-        function c1(a, b, c, d) {
+        function c7(a, b, c, d) {
             let {
                 i: e,
                 v: f,
                 $: g
             } = b;
-            if (void 0 !== f) return void c0(a, f, e, d);
+            if (void 0 !== f) return void c6(a, f, e, d);
             if (g)
                 for (let b = 0; b < c; b++) {
                     let c = g[b];
                     if (c)
                         if (Array.isArray(c))
-                            for (let b of c) c0(a, b.v, e, d);
-                        else c0(a, c.v, e, d)
+                            for (let b of c) c6(a, b.v, e, d);
+                        else c6(a, c.v, e, d)
                 }
         }
 
-        function c2(a, b) {
+        function c8(a, b) {
             if (0 === b.length) return;
             let c = Array.from(new Set(b)).sort((a, b) => a - b);
             for (let b of c) ! function(a, b) {
@@ -12622,22 +12661,22 @@
             for (let [b, c] of a.docTermFieldHits) g.set(b > e ? d(b) : b, c);
             a.docTermFieldHits = g
         }
-        class c3 {
+        class c9 {
             _getSearcher(a) {
                 if (this._lastQuery === a) return this._lastSearcher;
-                let b = cR(a, this._invertedIndex ? {
+                let b = cX(a, this._invertedIndex ? {
                     ...this.options,
                     _invertedIndex: this._invertedIndex
                 } : this.options);
                 return this._lastQuery = a, this._lastSearcher = b, b
             }
             setCollection(a, b) {
-                if (this._docs = a, b && !(b instanceof cE)) throw Error("Incorrect 'index' type");
-                if (this._myIndex = b || cF(this.options.keys, this._docs, {
+                if (this._docs = a, b && !(b instanceof cK)) throw Error("Incorrect 'index' type");
+                if (this._myIndex = b || cL(this.options.keys, this._docs, {
                         getFn: this.options.getFn,
                         fieldNormWeight: this.options.fieldNormWeight
                     }), this.options.useTokenSearch) {
-                    let a = c_({
+                    let a = c5({
                         isCaseSensitive: this.options.isCaseSensitive,
                         ignoreDiacritics: this.options.ignoreDiacritics,
                         tokenize: this.options.tokenize
@@ -12649,23 +12688,23 @@
                             docFieldCount: new Map,
                             docTermFieldHits: new Map
                         };
-                        for (let e of a) c1(d, e, b, c);
+                        for (let e of a) c7(d, e, b, c);
                         return d
                     }(this._myIndex.records, this._myIndex.keys.length, a)
                 }
                 this._invalidateSearcherCache()
             }
             add(a) {
-                if (!cu(a)) return;
+                if (!cA(a)) return;
                 this._docs.push(a);
                 let b = this._myIndex.add(a, this._docs.length - 1);
                 if (this._invertedIndex && b) {
-                    let a = c_({
+                    let a = c5({
                         isCaseSensitive: this.options.isCaseSensitive,
                         ignoreDiacritics: this.options.ignoreDiacritics,
                         tokenize: this.options.tokenize
                     });
-                    c1(this._invertedIndex, b, this._myIndex.keys.length, a)
+                    c7(this._invertedIndex, b, this._myIndex.keys.length, a)
                 }
                 this._invalidateSearcherCache()
             }
@@ -12675,15 +12714,15 @@
                     c = [];
                 for (let d = 0, e = this._docs.length; d < e; d += 1) a(this._docs[d], d) && (b.push(this._docs[d]), c.push(d));
                 if (c.length) {
-                    this._invertedIndex && c2(this._invertedIndex, c);
+                    this._invertedIndex && c8(this._invertedIndex, c);
                     let a = new Set(c);
                     this._docs = this._docs.filter((b, c) => !a.has(c)), this._myIndex.removeAll(c), this._invalidateSearcherCache()
                 }
                 return b
             }
             removeAt(a) {
-                if (!Number.isInteger(a) || a < 0 || a >= this._docs.length) throw Error(cx);
-                this._invertedIndex && c2(this._invertedIndex, [a]);
+                if (!Number.isInteger(a) || a < 0 || a >= this._docs.length) throw Error(cD);
+                this._invertedIndex && c8(this._invertedIndex, [a]);
                 let b = this._docs.splice(a, 1)[0];
                 return this._myIndex.removeAt(a), this._invalidateSearcherCache(), b
             }
@@ -12704,16 +12743,16 @@
                         sortFn: h,
                         ignoreFieldNorm: i
                     } = this.options;
-                if (cr(a) && !a.trim()) {
+                if (cx(a) && !a.trim()) {
                     let a = this._docs.map((a, b) => ({
                         item: a,
                         refIndex: b
                     }));
-                    return cs(d) && d > -1 && (a = a.slice(0, d)), a
+                    return cy(d) && d > -1 && (a = a.slice(0, d)), a
                 }
-                if (cs(d) && d > 0 && cr(a)) {
-                    let b = new cY(d);
-                    cr(this._docs[0]) ? this._searchStringList(a, {
+                if (cy(d) && d > 0 && cx(a)) {
+                    let b = new c2(d);
+                    cx(this._docs[0]) ? this._searchStringList(a, {
                         heap: b,
                         ignoreFieldNorm: i
                     }) : this._searchObjectList(a, {
@@ -12722,20 +12761,20 @@
                     }), c = b.extractSorted(h)
                 } else ! function(a, b) {
                     let {
-                        ignoreFieldNorm: c = cD.ignoreFieldNorm
+                        ignoreFieldNorm: c = cJ.ignoreFieldNorm
                     } = b;
                     a.forEach(a => {
-                        a.score = cX(a.matches, {
+                        a.score = c1(a.matches, {
                             ignoreFieldNorm: c
                         })
                     })
-                }(c = cr(a) ? cr(this._docs[0]) ? this._searchStringList(a) : this._searchObjectList(a) : this._searchLogical(a), {
+                }(c = cx(a) ? cx(this._docs[0]) ? this._searchStringList(a) : this._searchObjectList(a) : this._searchLogical(a), {
                     ignoreFieldNorm: i
-                }), g && c.sort(h), cs(d) && d > -1 && (c = c.slice(0, d));
+                }), g && c.sort(h), cy(d) && d > -1 && (c = c.slice(0, d));
                 return function(a, b) {
                     let {
-                        includeMatches: c = cD.includeMatches,
-                        includeScore: d = cD.includeScore
+                        includeMatches: c = cJ.includeMatches,
+                        includeScore: d = cJ.includeScore
                     } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
                     return a.map(a => {
                         let e, {
@@ -12746,7 +12785,7 @@
                                 refIndex: f
                             };
                         return c && (e = [], a.matches.forEach(a => {
-                            if (!cu(a.indices) || !a.indices.length) return;
+                            if (!cA(a.indices) || !a.indices.length) return;
                             let b = {
                                 indices: a.indices,
                                 value: a.value
@@ -12772,7 +12811,7 @@
                         i: h,
                         n: i
                     } = a;
-                    if (!cu(f)) return;
+                    if (!cA(f)) return;
                     let j = d.searchIn(f);
                     if (j.isMatch) {
                         let a = {
@@ -12789,7 +12828,7 @@
                                 idx: h,
                                 matches: d
                             };
-                            b ? (a.score = cX(a.matches, {
+                            b ? (a.score = c1(a.matches, {
                                 ignoreFieldNorm: c
                             }), b.shouldInsert(a.score) && b.insert(a)) : g.push(a)
                         }
@@ -12797,7 +12836,7 @@
                 }), g
             }
             _searchLogical(a) {
-                let b = cW(a, this.options),
+                let b = c0(a, this.options),
                     c = (a, b, d) => {
                         if (!("children" in a)) {
                             let c, {
@@ -12827,7 +12866,7 @@
                         for (let a = 0, h = e.length; a < h; a += 1) {
                             let h = c(e[a], b, d);
                             if (h.length) g.push(...h);
-                            else if (f === cS) return []
+                            else if (f === cY) return []
                         }
                         return g
                     },
@@ -12839,7 +12878,7 @@
                         $: d,
                         i: g
                     } = a;
-                    if (cu(d)) {
+                    if (cA(d)) {
                         let a = c(b, d, g);
                         a.length && (e.has(g) || (e.set(g, {
                             idx: g,
@@ -12867,7 +12906,7 @@
                         $: g,
                         i: i
                     } = a;
-                    if (!cu(g)) return;
+                    if (!cA(g)) return;
                     let j = [],
                         k = !1,
                         l = !1;
@@ -12884,7 +12923,7 @@
                             item: g,
                             matches: j
                         };
-                        b ? (a.score = cX(a.matches, {
+                        b ? (a.score = c1(a.matches, {
                             ignoreFieldNorm: c
                         }), b.shouldInsert(a.score) && b.insert(a)) : h.push(a)
                     }
@@ -12896,15 +12935,15 @@
                     value: c,
                     searcher: d
                 } = a;
-                if (!cu(c)) return [];
+                if (!cA(c)) return [];
                 let e = [];
-                if (cp(c)) c.forEach(a => {
+                if (cv(c)) c.forEach(a => {
                     let {
                         v: c,
                         i: f,
                         n: g
                     } = a;
-                    if (!cu(c)) return;
+                    if (!cA(c)) return;
                     let h = d.searchIn(c);
                     if (h.isMatch) {
                         let a = {
@@ -12956,30 +12995,30 @@
             }
             constructor(a, b, c) {
                 this.options = {
-                    ...cD,
+                    ...cJ,
                     ...b
-                }, this.options.useExtendedSearch, this.options.useTokenSearch, this._keyStore = new cz(this.options.keys), this._docs = a, this._myIndex = null, this._invertedIndex = null, this.setCollection(a, c), this._lastQuery = null, this._lastSearcher = null
+                }, this.options.useExtendedSearch, this.options.useTokenSearch, this._keyStore = new cF(this.options.keys), this._docs = a, this._myIndex = null, this._invertedIndex = null, this.setCollection(a, c), this._lastQuery = null, this._lastSearcher = null
             }
         }
-        c3.version = "7.4.0", c3.createIndex = cF, c3.parseIndex = function(a) {
+        c9.version = "7.4.0", c9.createIndex = cL, c9.parseIndex = function(a) {
             let {
-                getFn: b = cD.getFn,
-                fieldNormWeight: c = cD.fieldNormWeight
+                getFn: b = cJ.getFn,
+                fieldNormWeight: c = cJ.fieldNormWeight
             } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {}, {
                 keys: d,
                 records: e
-            } = a, f = new cE({
+            } = a, f = new cK({
                 getFn: b,
                 fieldNormWeight: c
             });
             return f.setKeys(d), f.setIndexRecords(e), f
-        }, c3.config = cD, c3.match = function(a, b, c) {
+        }, c9.config = cJ, c9.match = function(a, b, c) {
             if (c && c.useTokenSearch) throw Error("Fuse.match does not support useTokenSearch: token search requires corpus-level statistics (df, fieldCount) that a one-off string comparison does not have. Use new Fuse(...).search(...) instead.");
-            return cR(a, {
-                ...cD,
+            return cX(a, {
+                ...cJ,
                 ...c
             }).searchIn(b)
-        }, c3.parseQuery = cW, cQ(class {
+        }, c9.parseQuery = c0, cW(class {
             static condition(a, b) {
                 return b.useExtendedSearch
             }
@@ -12994,7 +13033,7 @@
                     isCaseSensitive: d,
                     ignoreDiacritics: e
                 } = this.options;
-                a = d ? a : a.toLowerCase(), a = e ? cJ(a) : a;
+                a = d ? a : a.toLowerCase(), a = e ? cP(a) : a;
                 let f = 0,
                     g = [],
                     h = 0,
@@ -13009,7 +13048,7 @@
                                 indices: k,
                                 score: l
                             } = d.search(a);
-                        if (j) f += 1, h += l, d.type.startsWith("inverse") && (i = !0), c && (cL.has(d.type) ? g.push(...k) : g.push(k));
+                        if (j) f += 1, h += l, d.type.startsWith("inverse") && (i = !0), c && (cR.has(d.type) ? g.push(...k) : g.push(k));
                         else {
                             h = 0, f = 0, g.length = 0, i = !1;
                             break
@@ -13020,7 +13059,7 @@
                             isMatch: !0,
                             score: h / f
                         };
-                        return i && (a.hasInverse = !0), c && (a.indices = cG(g)), a
+                        return i && (a.hasInverse = !0), c && (a.indices = cM(g)), a
                     }
                 }
                 return {
@@ -13029,15 +13068,15 @@
                 }
             }
             constructor(a, {
-                isCaseSensitive: b = cD.isCaseSensitive,
-                ignoreDiacritics: c = cD.ignoreDiacritics,
-                includeMatches: d = cD.includeMatches,
-                minMatchCharLength: e = cD.minMatchCharLength,
-                ignoreLocation: f = cD.ignoreLocation,
-                findAllMatches: g = cD.findAllMatches,
-                location: h = cD.location,
-                threshold: i = cD.threshold,
-                distance: j = cD.distance
+                isCaseSensitive: b = cJ.isCaseSensitive,
+                ignoreDiacritics: c = cJ.ignoreDiacritics,
+                includeMatches: d = cJ.includeMatches,
+                minMatchCharLength: e = cJ.minMatchCharLength,
+                ignoreLocation: f = cJ.ignoreLocation,
+                findAllMatches: g = cJ.findAllMatches,
+                location: h = cJ.location,
+                threshold: i = cJ.threshold,
+                distance: j = cJ.distance
             } = {}) {
                 this.query = null, this.options = {
                     isCaseSensitive: b,
@@ -13049,7 +13088,7 @@
                     location: h,
                     threshold: i,
                     distance: j
-                }, a = b ? a : a.toLowerCase(), a = c ? cJ(a) : a, this.pattern = a, this.query = function(a) {
+                }, a = b ? a : a.toLowerCase(), a = c ? cP(a) : a, this.pattern = a, this.query = function(a) {
                     let b = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
                     return a.replace(/\\\|/g, "\0").split("|").map(a => {
                         let c = (function(a) {
@@ -13089,15 +13128,15 @@
                             let e = c[a],
                                 f = !1,
                                 g = -1;
-                            for (; !f && ++g < cN;) {
-                                let a = cM[g],
-                                    c = cO(e, a.multiRegex);
+                            for (; !f && ++g < cT;) {
+                                let a = cS[g],
+                                    c = cU(e, a.multiRegex);
                                 c && (d.push(a.create(c, b)), f = !0)
                             }
                             if (!f)
-                                for (g = -1; ++g < cN;) {
-                                    let a = cM[g],
-                                        c = cO(e, a.singleRegex);
+                                for (g = -1; ++g < cT;) {
+                                    let a = cS[g],
+                                        c = cU(e, a.singleRegex);
                                     if (c) {
                                         d.push(a.create(c, b));
                                         break
@@ -13108,7 +13147,7 @@
                     })
                 }(this.pattern, this.options)
             }
-        }), cQ(class {
+        }), cW(class {
             static condition(a, b) {
                 return b.useTokenSearch
             }
@@ -13136,10 +13175,10 @@
                     isMatch: !0,
                     score: Math.max(.001, d > 0 ? 1 - c / d : 0)
                 };
-                return this.options.includeMatches && b.length && (h.indices = cG(b)), this.combineAll && (this.useMask ? h.matchedMask = f : h.matchedTerms = g, h.termCount = this.numTerms), h
+                return this.options.includeMatches && b.length && (h.indices = cM(b)), this.combineAll && (this.useMask ? h.matchedMask = f : h.matchedTerms = g, h.termCount = this.numTerms), h
             }
             constructor(a, b) {
-                this.options = b, this.analyzer = c_({
+                this.options = b, this.analyzer = c5({
                     isCaseSensitive: b.isCaseSensitive,
                     ignoreDiacritics: b.ignoreDiacritics,
                     tokenize: b.tokenize
@@ -13150,7 +13189,7 @@
                         fieldCount: e
                     } = b._invertedIndex;
                 for (let a of (this.termSearchers = [], this.idfWeights = [], c)) {
-                    this.termSearchers.push(new cK(a, {
+                    this.termSearchers.push(new cQ(a, {
                         location: b.location,
                         threshold: b.threshold,
                         distance: b.distance,
@@ -13167,38 +13206,38 @@
                 }
                 this.combineAll = "all" === b.tokenMatch, this.numTerms = this.termSearchers.length, this.useMask = this.numTerms <= 31
             }
-        }), c3.use = function() {
+        }), c9.use = function() {
             for (var a = arguments.length, b = Array(a), c = 0; c < a; c++) b[c] = arguments[c];
-            b.forEach(a => cQ(a))
+            b.forEach(a => cW(a))
         };
-        let c4 = function() {
+        let da = function() {
                 for (var a = arguments.length, b = Array(a), c = 0; c < a; c++) b[c] = arguments[c];
                 return b.filter(a => a.length > 0).map((a, b) => 0 === b ? a.replace(/\/+$/, "") : a.replaceAll(/^\/+|\/+$/g, "")).join("/")
             },
-            c5 = () => "titles" === b.default.env.recommendedSearchType || "scoredTitles" === b.default.env.recommendedSearchType || "m1ReleaseVariant1" === b.default.env.recommendedSearchType || "m1ReleaseVariant2" === b.default.env.recommendedSearchType,
-            c6 = () => "scoredTitles" === b.default.env.recommendedSearchType || "m1ReleaseVariant1" === b.default.env.recommendedSearchType || "m1ReleaseVariant2" === b.default.env.recommendedSearchType,
-            c7 = a => 1 / (12.5 + a),
-            c8 = a => a.replaceAll(RegExp("[^\\u0041-\\u005A\\u0061-\\u007A\\u00AA\\u00B5\\u00BA\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02C1\\u02C6-\\u02D1\\u02E0-\\u02E4\\u02EC\\u02EE\\u0370-\\u0374\\u0376-\\u0377\\u037A-\\u037D\\u037F\\u0386\\u0388-\\u038A\\u038C\\u038E-\\u03A1\\u03A3-\\u03F5\\u03F7-\\u0481\\u048A-\\u052F\\u0531-\\u0556\\u0559\\u0560-\\u0588\\u05D0-\\u05EA\\u05EF-\\u05F2\\u0620-\\u064A\\u066E-\\u066F\\u0671-\\u06D3\\u06D5\\u06E5-\\u06E6\\u06EE-\\u06EF\\u06FA-\\u06FC\\u06FF\\u0710\\u0712-\\u072F\\u074D-\\u07A5\\u07B1\\u07CA-\\u07EA\\u07F4-\\u07F5\\u07FA\\u0800-\\u0815\\u081A\\u0824\\u0828\\u0840-\\u0858\\u0860-\\u086A\\u0870-\\u0887\\u0889-\\u088F\\u08A0-\\u08C9\\u0904-\\u0939\\u093D\\u0950\\u0958-\\u0961\\u0971-\\u0980\\u0985-\\u098C\\u098F-\\u0990\\u0993-\\u09A8\\u09AA-\\u09B0\\u09B2\\u09B6-\\u09B9\\u09BD\\u09CE\\u09DC-\\u09DD\\u09DF-\\u09E1\\u09F0-\\u09F1\\u09FC\\u0A05-\\u0A0A\\u0A0F-\\u0A10\\u0A13-\\u0A28\\u0A2A-\\u0A30\\u0A32-\\u0A33\\u0A35-\\u0A36\\u0A38-\\u0A39\\u0A59-\\u0A5C\\u0A5E\\u0A72-\\u0A74\\u0A85-\\u0A8D\\u0A8F-\\u0A91\\u0A93-\\u0AA8\\u0AAA-\\u0AB0\\u0AB2-\\u0AB3\\u0AB5-\\u0AB9\\u0ABD\\u0AD0\\u0AE0-\\u0AE1\\u0AF9\\u0B05-\\u0B0C\\u0B0F-\\u0B10\\u0B13-\\u0B28\\u0B2A-\\u0B30\\u0B32-\\u0B33\\u0B35-\\u0B39\\u0B3D\\u0B5C-\\u0B5D\\u0B5F-\\u0B61\\u0B71\\u0B83\\u0B85-\\u0B8A\\u0B8E-\\u0B90\\u0B92-\\u0B95\\u0B99-\\u0B9A\\u0B9C\\u0B9E-\\u0B9F\\u0BA3-\\u0BA4\\u0BA8-\\u0BAA\\u0BAE-\\u0BB9\\u0BD0\\u0C05-\\u0C0C\\u0C0E-\\u0C10\\u0C12-\\u0C28\\u0C2A-\\u0C39\\u0C3D\\u0C58-\\u0C5A\\u0C5C-\\u0C5D\\u0C60-\\u0C61\\u0C80\\u0C85-\\u0C8C\\u0C8E-\\u0C90\\u0C92-\\u0CA8\\u0CAA-\\u0CB3\\u0CB5-\\u0CB9\\u0CBD\\u0CDC-\\u0CDE\\u0CE0-\\u0CE1\\u0CF1-\\u0CF2\\u0D04-\\u0D0C\\u0D0E-\\u0D10\\u0D12-\\u0D3A\\u0D3D\\u0D4E\\u0D54-\\u0D56\\u0D5F-\\u0D61\\u0D7A-\\u0D7F\\u0D85-\\u0D96\\u0D9A-\\u0DB1\\u0DB3-\\u0DBB\\u0DBD\\u0DC0-\\u0DC6\\u0E01-\\u0E30\\u0E32-\\u0E33\\u0E40-\\u0E46\\u0E81-\\u0E82\\u0E84\\u0E86-\\u0E8A\\u0E8C-\\u0EA3\\u0EA5\\u0EA7-\\u0EB0\\u0EB2-\\u0EB3\\u0EBD\\u0EC0-\\u0EC4\\u0EC6\\u0EDC-\\u0EDF\\u0F00\\u0F40-\\u0F47\\u0F49-\\u0F6C\\u0F88-\\u0F8C\\u1000-\\u102A\\u103F\\u1050-\\u1055\\u105A-\\u105D\\u1061\\u1065-\\u1066\\u106E-\\u1070\\u1075-\\u1081\\u108E\\u10A0-\\u10C5\\u10C7\\u10CD\\u10D0-\\u10FA\\u10FC-\\u1248\\u124A-\\u124D\\u1250-\\u1256\\u1258\\u125A-\\u125D\\u1260-\\u1288\\u128A-\\u128D\\u1290-\\u12B0\\u12B2-\\u12B5\\u12B8-\\u12BE\\u12C0\\u12C2-\\u12C5\\u12C8-\\u12D6\\u12D8-\\u1310\\u1312-\\u1315\\u1318-\\u135A\\u1380-\\u138F\\u13A0-\\u13F5\\u13F8-\\u13FD\\u1401-\\u166C\\u166F-\\u167F\\u1681-\\u169A\\u16A0-\\u16EA\\u16F1-\\u16F8\\u1700-\\u1711\\u171F-\\u1731\\u1740-\\u1751\\u1760-\\u176C\\u176E-\\u1770\\u1780-\\u17B3\\u17D7\\u17DC\\u1820-\\u1878\\u1880-\\u1884\\u1887-\\u18A8\\u18AA\\u18B0-\\u18F5\\u1900-\\u191E\\u1950-\\u196D\\u1970-\\u1974\\u1980-\\u19AB\\u19B0-\\u19C9\\u1A00-\\u1A16\\u1A20-\\u1A54\\u1AA7\\u1B05-\\u1B33\\u1B45-\\u1B4C\\u1B83-\\u1BA0\\u1BAE-\\u1BAF\\u1BBA-\\u1BE5\\u1C00-\\u1C23\\u1C4D-\\u1C4F\\u1C5A-\\u1C7D\\u1C80-\\u1C8A\\u1C90-\\u1CBA\\u1CBD-\\u1CBF\\u1CE9-\\u1CEC\\u1CEE-\\u1CF3\\u1CF5-\\u1CF6\\u1CFA\\u1D00-\\u1DBF\\u1E00-\\u1F15\\u1F18-\\u1F1D\\u1F20-\\u1F45\\u1F48-\\u1F4D\\u1F50-\\u1F57\\u1F59\\u1F5B\\u1F5D\\u1F5F-\\u1F7D\\u1F80-\\u1FB4\\u1FB6-\\u1FBC\\u1FBE\\u1FC2-\\u1FC4\\u1FC6-\\u1FCC\\u1FD0-\\u1FD3\\u1FD6-\\u1FDB\\u1FE0-\\u1FEC\\u1FF2-\\u1FF4\\u1FF6-\\u1FFC\\u2071\\u207F\\u2090-\\u209C\\u2102\\u2107\\u210A-\\u2113\\u2115\\u2119-\\u211D\\u2124\\u2126\\u2128\\u212A-\\u212D\\u212F-\\u2139\\u213C-\\u213F\\u2145-\\u2149\\u214E\\u2183-\\u2184\\u2C00-\\u2CE4\\u2CEB-\\u2CEE\\u2CF2-\\u2CF3\\u2D00-\\u2D25\\u2D27\\u2D2D\\u2D30-\\u2D67\\u2D6F\\u2D80-\\u2D96\\u2DA0-\\u2DA6\\u2DA8-\\u2DAE\\u2DB0-\\u2DB6\\u2DB8-\\u2DBE\\u2DC0-\\u2DC6\\u2DC8-\\u2DCE\\u2DD0-\\u2DD6\\u2DD8-\\u2DDE\\u2E2F\\u3005-\\u3006\\u3031-\\u3035\\u303B-\\u303C\\u3041-\\u3096\\u309D-\\u309F\\u30A1-\\u30FA\\u30FC-\\u30FF\\u3105-\\u312F\\u3131-\\u318E\\u31A0-\\u31BF\\u31F0-\\u31FF\\u3400-\\u4DBF\\u4E00-\\uA48C\\uA4D0-\\uA4FD\\uA500-\\uA60C\\uA610-\\uA61F\\uA62A-\\uA62B\\uA640-\\uA66E\\uA67F-\\uA69D\\uA6A0-\\uA6E5\\uA717-\\uA71F\\uA722-\\uA788\\uA78B-\\uA7DC\\uA7F1-\\uA801\\uA803-\\uA805\\uA807-\\uA80A\\uA80C-\\uA822\\uA840-\\uA873\\uA882-\\uA8B3\\uA8F2-\\uA8F7\\uA8FB\\uA8FD-\\uA8FE\\uA90A-\\uA925\\uA930-\\uA946\\uA960-\\uA97C\\uA984-\\uA9B2\\uA9CF\\uA9E0-\\uA9E4\\uA9E6-\\uA9EF\\uA9FA-\\uA9FE\\uAA00-\\uAA28\\uAA40-\\uAA42\\uAA44-\\uAA4B\\uAA60-\\uAA76\\uAA7A\\uAA7E-\\uAAAF\\uAAB1\\uAAB5-\\uAAB6\\uAAB9-\\uAABD\\uAAC0\\uAAC2\\uAADB-\\uAADD\\uAAE0-\\uAAEA\\uAAF2-\\uAAF4\\uAB01-\\uAB06\\uAB09-\\uAB0E\\uAB11-\\uAB16\\uAB20-\\uAB26\\uAB28-\\uAB2E\\uAB30-\\uAB5A\\uAB5C-\\uAB69\\uAB70-\\uABE2\\uAC00-\\uD7A3\\uD7B0-\\uD7C6\\uD7CB-\\uD7FB\\uF900-\\uFA6D\\uFA70-\\uFAD9\\uFB00-\\uFB06\\uFB13-\\uFB17\\uFB1D\\uFB1F-\\uFB28\\uFB2A-\\uFB36\\uFB38-\\uFB3C\\uFB3E\\uFB40-\\uFB41\\uFB43-\\uFB44\\uFB46-\\uFBB1\\uFBD3-\\uFD3D\\uFD50-\\uFD8F\\uFD92-\\uFDC7\\uFDF0-\\uFDFB\\uFE70-\\uFE74\\uFE76-\\uFEFC\\uFF21-\\uFF3A\\uFF41-\\uFF5A\\uFF66-\\uFFBE\\uFFC2-\\uFFC7\\uFFCA-\\uFFCF\\uFFD2-\\uFFD7\\uFFDA-\\uFFDC\\u{10000}-\\u{1000B}\\u{1000D}-\\u{10026}\\u{10028}-\\u{1003A}\\u{1003C}-\\u{1003D}\\u{1003F}-\\u{1004D}\\u{10050}-\\u{1005D}\\u{10080}-\\u{100FA}\\u{10280}-\\u{1029C}\\u{102A0}-\\u{102D0}\\u{10300}-\\u{1031F}\\u{1032D}-\\u{10340}\\u{10342}-\\u{10349}\\u{10350}-\\u{10375}\\u{10380}-\\u{1039D}\\u{103A0}-\\u{103C3}\\u{103C8}-\\u{103CF}\\u{10400}-\\u{1049D}\\u{104B0}-\\u{104D3}\\u{104D8}-\\u{104FB}\\u{10500}-\\u{10527}\\u{10530}-\\u{10563}\\u{10570}-\\u{1057A}\\u{1057C}-\\u{1058A}\\u{1058C}-\\u{10592}\\u{10594}-\\u{10595}\\u{10597}-\\u{105A1}\\u{105A3}-\\u{105B1}\\u{105B3}-\\u{105B9}\\u{105BB}-\\u{105BC}\\u{105C0}-\\u{105F3}\\u{10600}-\\u{10736}\\u{10740}-\\u{10755}\\u{10760}-\\u{10767}\\u{10780}-\\u{10785}\\u{10787}-\\u{107B0}\\u{107B2}-\\u{107BA}\\u{10800}-\\u{10805}\\u{10808}\\u{1080A}-\\u{10835}\\u{10837}-\\u{10838}\\u{1083C}\\u{1083F}-\\u{10855}\\u{10860}-\\u{10876}\\u{10880}-\\u{1089E}\\u{108E0}-\\u{108F2}\\u{108F4}-\\u{108F5}\\u{10900}-\\u{10915}\\u{10920}-\\u{10939}\\u{10940}-\\u{10959}\\u{10980}-\\u{109B7}\\u{109BE}-\\u{109BF}\\u{10A00}\\u{10A10}-\\u{10A13}\\u{10A15}-\\u{10A17}\\u{10A19}-\\u{10A35}\\u{10A60}-\\u{10A7C}\\u{10A80}-\\u{10A9C}\\u{10AC0}-\\u{10AC7}\\u{10AC9}-\\u{10AE4}\\u{10B00}-\\u{10B35}\\u{10B40}-\\u{10B55}\\u{10B60}-\\u{10B72}\\u{10B80}-\\u{10B91}\\u{10C00}-\\u{10C48}\\u{10C80}-\\u{10CB2}\\u{10CC0}-\\u{10CF2}\\u{10D00}-\\u{10D23}\\u{10D4A}-\\u{10D65}\\u{10D6F}-\\u{10D85}\\u{10E80}-\\u{10EA9}\\u{10EB0}-\\u{10EB1}\\u{10EC2}-\\u{10EC7}\\u{10F00}-\\u{10F1C}\\u{10F27}\\u{10F30}-\\u{10F45}\\u{10F70}-\\u{10F81}\\u{10FB0}-\\u{10FC4}\\u{10FE0}-\\u{10FF6}\\u{11003}-\\u{11037}\\u{11071}-\\u{11072}\\u{11075}\\u{11083}-\\u{110AF}\\u{110D0}-\\u{110E8}\\u{11103}-\\u{11126}\\u{11144}\\u{11147}\\u{11150}-\\u{11172}\\u{11176}\\u{11183}-\\u{111B2}\\u{111C1}-\\u{111C4}\\u{111DA}\\u{111DC}\\u{11200}-\\u{11211}\\u{11213}-\\u{1122B}\\u{1123F}-\\u{11240}\\u{11280}-\\u{11286}\\u{11288}\\u{1128A}-\\u{1128D}\\u{1128F}-\\u{1129D}\\u{1129F}-\\u{112A8}\\u{112B0}-\\u{112DE}\\u{11305}-\\u{1130C}\\u{1130F}-\\u{11310}\\u{11313}-\\u{11328}\\u{1132A}-\\u{11330}\\u{11332}-\\u{11333}\\u{11335}-\\u{11339}\\u{1133D}\\u{11350}\\u{1135D}-\\u{11361}\\u{11380}-\\u{11389}\\u{1138B}\\u{1138E}\\u{11390}-\\u{113B5}\\u{113B7}\\u{113D1}\\u{113D3}\\u{11400}-\\u{11434}\\u{11447}-\\u{1144A}\\u{1145F}-\\u{11461}\\u{11480}-\\u{114AF}\\u{114C4}-\\u{114C5}\\u{114C7}\\u{11580}-\\u{115AE}\\u{115D8}-\\u{115DB}\\u{11600}-\\u{1162F}\\u{11644}\\u{11680}-\\u{116AA}\\u{116B8}\\u{11700}-\\u{1171A}\\u{11740}-\\u{11746}\\u{11800}-\\u{1182B}\\u{118A0}-\\u{118DF}\\u{118FF}-\\u{11906}\\u{11909}\\u{1190C}-\\u{11913}\\u{11915}-\\u{11916}\\u{11918}-\\u{1192F}\\u{1193F}\\u{11941}\\u{119A0}-\\u{119A7}\\u{119AA}-\\u{119D0}\\u{119E1}\\u{119E3}\\u{11A00}\\u{11A0B}-\\u{11A32}\\u{11A3A}\\u{11A50}\\u{11A5C}-\\u{11A89}\\u{11A9D}\\u{11AB0}-\\u{11AF8}\\u{11BC0}-\\u{11BE0}\\u{11C00}-\\u{11C08}\\u{11C0A}-\\u{11C2E}\\u{11C40}\\u{11C72}-\\u{11C8F}\\u{11D00}-\\u{11D06}\\u{11D08}-\\u{11D09}\\u{11D0B}-\\u{11D30}\\u{11D46}\\u{11D60}-\\u{11D65}\\u{11D67}-\\u{11D68}\\u{11D6A}-\\u{11D89}\\u{11D98}\\u{11DB0}-\\u{11DDB}\\u{11EE0}-\\u{11EF2}\\u{11F02}\\u{11F04}-\\u{11F10}\\u{11F12}-\\u{11F33}\\u{11FB0}\\u{12000}-\\u{12399}\\u{12480}-\\u{12543}\\u{12F90}-\\u{12FF0}\\u{13000}-\\u{1342F}\\u{13441}-\\u{13446}\\u{13460}-\\u{143FA}\\u{14400}-\\u{14646}\\u{16100}-\\u{1611D}\\u{16800}-\\u{16A38}\\u{16A40}-\\u{16A5E}\\u{16A70}-\\u{16ABE}\\u{16AD0}-\\u{16AED}\\u{16B00}-\\u{16B2F}\\u{16B40}-\\u{16B43}\\u{16B63}-\\u{16B77}\\u{16B7D}-\\u{16B8F}\\u{16D40}-\\u{16D6C}\\u{16E40}-\\u{16E7F}\\u{16EA0}-\\u{16EB8}\\u{16EBB}-\\u{16ED3}\\u{16F00}-\\u{16F4A}\\u{16F50}\\u{16F93}-\\u{16F9F}\\u{16FE0}-\\u{16FE1}\\u{16FE3}\\u{16FF2}-\\u{16FF3}\\u{17000}-\\u{18CD5}\\u{18CFF}-\\u{18D1E}\\u{18D80}-\\u{18DF2}\\u{1AFF0}-\\u{1AFF3}\\u{1AFF5}-\\u{1AFFB}\\u{1AFFD}-\\u{1AFFE}\\u{1B000}-\\u{1B122}\\u{1B132}\\u{1B150}-\\u{1B152}\\u{1B155}\\u{1B164}-\\u{1B167}\\u{1B170}-\\u{1B2FB}\\u{1BC00}-\\u{1BC6A}\\u{1BC70}-\\u{1BC7C}\\u{1BC80}-\\u{1BC88}\\u{1BC90}-\\u{1BC99}\\u{1D400}-\\u{1D454}\\u{1D456}-\\u{1D49C}\\u{1D49E}-\\u{1D49F}\\u{1D4A2}\\u{1D4A5}-\\u{1D4A6}\\u{1D4A9}-\\u{1D4AC}\\u{1D4AE}-\\u{1D4B9}\\u{1D4BB}\\u{1D4BD}-\\u{1D4C3}\\u{1D4C5}-\\u{1D505}\\u{1D507}-\\u{1D50A}\\u{1D50D}-\\u{1D514}\\u{1D516}-\\u{1D51C}\\u{1D51E}-\\u{1D539}\\u{1D53B}-\\u{1D53E}\\u{1D540}-\\u{1D544}\\u{1D546}\\u{1D54A}-\\u{1D550}\\u{1D552}-\\u{1D6A5}\\u{1D6A8}-\\u{1D6C0}\\u{1D6C2}-\\u{1D6DA}\\u{1D6DC}-\\u{1D6FA}\\u{1D6FC}-\\u{1D714}\\u{1D716}-\\u{1D734}\\u{1D736}-\\u{1D74E}\\u{1D750}-\\u{1D76E}\\u{1D770}-\\u{1D788}\\u{1D78A}-\\u{1D7A8}\\u{1D7AA}-\\u{1D7C2}\\u{1D7C4}-\\u{1D7CB}\\u{1DF00}-\\u{1DF1E}\\u{1DF25}-\\u{1DF2A}\\u{1E030}-\\u{1E06D}\\u{1E100}-\\u{1E12C}\\u{1E137}-\\u{1E13D}\\u{1E14E}\\u{1E290}-\\u{1E2AD}\\u{1E2C0}-\\u{1E2EB}\\u{1E4D0}-\\u{1E4EB}\\u{1E5D0}-\\u{1E5ED}\\u{1E5F0}\\u{1E6C0}-\\u{1E6DE}\\u{1E6E0}-\\u{1E6E2}\\u{1E6E4}-\\u{1E6E5}\\u{1E6E7}-\\u{1E6ED}\\u{1E6F0}-\\u{1E6F4}\\u{1E6FE}-\\u{1E6FF}\\u{1E7E0}-\\u{1E7E6}\\u{1E7E8}-\\u{1E7EB}\\u{1E7ED}-\\u{1E7EE}\\u{1E7F0}-\\u{1E7FE}\\u{1E800}-\\u{1E8C4}\\u{1E900}-\\u{1E943}\\u{1E94B}\\u{1EE00}-\\u{1EE03}\\u{1EE05}-\\u{1EE1F}\\u{1EE21}-\\u{1EE22}\\u{1EE24}\\u{1EE27}\\u{1EE29}-\\u{1EE32}\\u{1EE34}-\\u{1EE37}\\u{1EE39}\\u{1EE3B}\\u{1EE42}\\u{1EE47}\\u{1EE49}\\u{1EE4B}\\u{1EE4D}-\\u{1EE4F}\\u{1EE51}-\\u{1EE52}\\u{1EE54}\\u{1EE57}\\u{1EE59}\\u{1EE5B}\\u{1EE5D}\\u{1EE5F}\\u{1EE61}-\\u{1EE62}\\u{1EE64}\\u{1EE67}-\\u{1EE6A}\\u{1EE6C}-\\u{1EE72}\\u{1EE74}-\\u{1EE77}\\u{1EE79}-\\u{1EE7C}\\u{1EE7E}\\u{1EE80}-\\u{1EE89}\\u{1EE8B}-\\u{1EE9B}\\u{1EEA1}-\\u{1EEA3}\\u{1EEA5}-\\u{1EEA9}\\u{1EEAB}-\\u{1EEBB}\\u{20000}-\\u{2A6DF}\\u{2A700}-\\u{2B81D}\\u{2B820}-\\u{2CEAD}\\u{2CEB0}-\\u{2EBE0}\\u{2EBF0}-\\u{2EE5D}\\u{2F800}-\\u{2FA1D}\\u{30000}-\\u{3134A}\\u{31350}-\\u{33479}\\u0030-\\u0039\\u00B2-\\u00B3\\u00B9\\u00BC-\\u00BE\\u0660-\\u0669\\u06F0-\\u06F9\\u07C0-\\u07C9\\u0966-\\u096F\\u09E6-\\u09EF\\u09F4-\\u09F9\\u0A66-\\u0A6F\\u0AE6-\\u0AEF\\u0B66-\\u0B6F\\u0B72-\\u0B77\\u0BE6-\\u0BF2\\u0C66-\\u0C6F\\u0C78-\\u0C7E\\u0CE6-\\u0CEF\\u0D58-\\u0D5E\\u0D66-\\u0D78\\u0DE6-\\u0DEF\\u0E50-\\u0E59\\u0ED0-\\u0ED9\\u0F20-\\u0F33\\u1040-\\u1049\\u1090-\\u1099\\u1369-\\u137C\\u16EE-\\u16F0\\u17E0-\\u17E9\\u17F0-\\u17F9\\u1810-\\u1819\\u1946-\\u194F\\u19D0-\\u19DA\\u1A80-\\u1A89\\u1A90-\\u1A99\\u1B50-\\u1B59\\u1BB0-\\u1BB9\\u1C40-\\u1C49\\u1C50-\\u1C59\\u2070\\u2074-\\u2079\\u2080-\\u2089\\u2150-\\u2182\\u2185-\\u2189\\u2460-\\u249B\\u24EA-\\u24FF\\u2776-\\u2793\\u2CFD\\u3007\\u3021-\\u3029\\u3038-\\u303A\\u3192-\\u3195\\u3220-\\u3229\\u3248-\\u324F\\u3251-\\u325F\\u3280-\\u3289\\u32B1-\\u32BF\\uA620-\\uA629\\uA6E6-\\uA6EF\\uA830-\\uA835\\uA8D0-\\uA8D9\\uA900-\\uA909\\uA9D0-\\uA9D9\\uA9F0-\\uA9F9\\uAA50-\\uAA59\\uABF0-\\uABF9\\uFF10-\\uFF19\\u{10107}-\\u{10133}\\u{10140}-\\u{10178}\\u{1018A}-\\u{1018B}\\u{102E1}-\\u{102FB}\\u{10320}-\\u{10323}\\u{10341}\\u{1034A}\\u{103D1}-\\u{103D5}\\u{104A0}-\\u{104A9}\\u{10858}-\\u{1085F}\\u{10879}-\\u{1087F}\\u{108A7}-\\u{108AF}\\u{108FB}-\\u{108FF}\\u{10916}-\\u{1091B}\\u{109BC}-\\u{109BD}\\u{109C0}-\\u{109CF}\\u{109D2}-\\u{109FF}\\u{10A40}-\\u{10A48}\\u{10A7D}-\\u{10A7E}\\u{10A9D}-\\u{10A9F}\\u{10AEB}-\\u{10AEF}\\u{10B58}-\\u{10B5F}\\u{10B78}-\\u{10B7F}\\u{10BA9}-\\u{10BAF}\\u{10CFA}-\\u{10CFF}\\u{10D30}-\\u{10D39}\\u{10D40}-\\u{10D49}\\u{10E60}-\\u{10E7E}\\u{10F1D}-\\u{10F26}\\u{10F51}-\\u{10F54}\\u{10FC5}-\\u{10FCB}\\u{11052}-\\u{1106F}\\u{110F0}-\\u{110F9}\\u{11136}-\\u{1113F}\\u{111D0}-\\u{111D9}\\u{111E1}-\\u{111F4}\\u{112F0}-\\u{112F9}\\u{11450}-\\u{11459}\\u{114D0}-\\u{114D9}\\u{11650}-\\u{11659}\\u{116C0}-\\u{116C9}\\u{116D0}-\\u{116E3}\\u{11730}-\\u{1173B}\\u{118E0}-\\u{118F2}\\u{11950}-\\u{11959}\\u{11BF0}-\\u{11BF9}\\u{11C50}-\\u{11C6C}\\u{11D50}-\\u{11D59}\\u{11DA0}-\\u{11DA9}\\u{11DE0}-\\u{11DE9}\\u{11F50}-\\u{11F59}\\u{11FC0}-\\u{11FD4}\\u{12400}-\\u{1246E}\\u{16130}-\\u{16139}\\u{16A60}-\\u{16A69}\\u{16AC0}-\\u{16AC9}\\u{16B50}-\\u{16B59}\\u{16B5B}-\\u{16B61}\\u{16D70}-\\u{16D79}\\u{16E80}-\\u{16E96}\\u{16FF4}-\\u{16FF6}\\u{1CCF0}-\\u{1CCF9}\\u{1D2C0}-\\u{1D2D3}\\u{1D2E0}-\\u{1D2F3}\\u{1D360}-\\u{1D378}\\u{1D7CE}-\\u{1D7FF}\\u{1E140}-\\u{1E149}\\u{1E2F0}-\\u{1E2F9}\\u{1E4F0}-\\u{1E4F9}\\u{1E5F1}-\\u{1E5FA}\\u{1E8C7}-\\u{1E8CF}\\u{1E950}-\\u{1E959}\\u{1EC71}-\\u{1ECAB}\\u{1ECAD}-\\u{1ECAF}\\u{1ECB1}-\\u{1ECB4}\\u{1ED01}-\\u{1ED2D}\\u{1ED2F}-\\u{1ED3D}\\u{1F100}-\\u{1F10C}\\u{1FBF0}-\\u{1FBF9}]", "gu"), " ").replaceAll(/\s+/g, " ").toLowerCase(),
-            c9 = a => "rrf" in a ? a.rrf : 0,
-            da = a => "object" == typeof a && null != a && "value" in a && "string" == typeof a.value && (void 0 === a.rrf || "number" == typeof a.rrf),
-            db = a => "rrf" in a,
-            dc = a => new c3(a, {
+            db = () => "titles" === b.default.env.recommendedSearchType || "scoredTitles" === b.default.env.recommendedSearchType || "m1ReleaseVariant1" === b.default.env.recommendedSearchType || "m1ReleaseVariant2" === b.default.env.recommendedSearchType,
+            dc = () => "scoredTitles" === b.default.env.recommendedSearchType || "m1ReleaseVariant1" === b.default.env.recommendedSearchType || "m1ReleaseVariant2" === b.default.env.recommendedSearchType,
+            dd = a => 1 / (12.5 + a),
+            de = a => a.replaceAll(RegExp("[^\\u0041-\\u005A\\u0061-\\u007A\\u00AA\\u00B5\\u00BA\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02C1\\u02C6-\\u02D1\\u02E0-\\u02E4\\u02EC\\u02EE\\u0370-\\u0374\\u0376-\\u0377\\u037A-\\u037D\\u037F\\u0386\\u0388-\\u038A\\u038C\\u038E-\\u03A1\\u03A3-\\u03F5\\u03F7-\\u0481\\u048A-\\u052F\\u0531-\\u0556\\u0559\\u0560-\\u0588\\u05D0-\\u05EA\\u05EF-\\u05F2\\u0620-\\u064A\\u066E-\\u066F\\u0671-\\u06D3\\u06D5\\u06E5-\\u06E6\\u06EE-\\u06EF\\u06FA-\\u06FC\\u06FF\\u0710\\u0712-\\u072F\\u074D-\\u07A5\\u07B1\\u07CA-\\u07EA\\u07F4-\\u07F5\\u07FA\\u0800-\\u0815\\u081A\\u0824\\u0828\\u0840-\\u0858\\u0860-\\u086A\\u0870-\\u0887\\u0889-\\u088F\\u08A0-\\u08C9\\u0904-\\u0939\\u093D\\u0950\\u0958-\\u0961\\u0971-\\u0980\\u0985-\\u098C\\u098F-\\u0990\\u0993-\\u09A8\\u09AA-\\u09B0\\u09B2\\u09B6-\\u09B9\\u09BD\\u09CE\\u09DC-\\u09DD\\u09DF-\\u09E1\\u09F0-\\u09F1\\u09FC\\u0A05-\\u0A0A\\u0A0F-\\u0A10\\u0A13-\\u0A28\\u0A2A-\\u0A30\\u0A32-\\u0A33\\u0A35-\\u0A36\\u0A38-\\u0A39\\u0A59-\\u0A5C\\u0A5E\\u0A72-\\u0A74\\u0A85-\\u0A8D\\u0A8F-\\u0A91\\u0A93-\\u0AA8\\u0AAA-\\u0AB0\\u0AB2-\\u0AB3\\u0AB5-\\u0AB9\\u0ABD\\u0AD0\\u0AE0-\\u0AE1\\u0AF9\\u0B05-\\u0B0C\\u0B0F-\\u0B10\\u0B13-\\u0B28\\u0B2A-\\u0B30\\u0B32-\\u0B33\\u0B35-\\u0B39\\u0B3D\\u0B5C-\\u0B5D\\u0B5F-\\u0B61\\u0B71\\u0B83\\u0B85-\\u0B8A\\u0B8E-\\u0B90\\u0B92-\\u0B95\\u0B99-\\u0B9A\\u0B9C\\u0B9E-\\u0B9F\\u0BA3-\\u0BA4\\u0BA8-\\u0BAA\\u0BAE-\\u0BB9\\u0BD0\\u0C05-\\u0C0C\\u0C0E-\\u0C10\\u0C12-\\u0C28\\u0C2A-\\u0C39\\u0C3D\\u0C58-\\u0C5A\\u0C5C-\\u0C5D\\u0C60-\\u0C61\\u0C80\\u0C85-\\u0C8C\\u0C8E-\\u0C90\\u0C92-\\u0CA8\\u0CAA-\\u0CB3\\u0CB5-\\u0CB9\\u0CBD\\u0CDC-\\u0CDE\\u0CE0-\\u0CE1\\u0CF1-\\u0CF2\\u0D04-\\u0D0C\\u0D0E-\\u0D10\\u0D12-\\u0D3A\\u0D3D\\u0D4E\\u0D54-\\u0D56\\u0D5F-\\u0D61\\u0D7A-\\u0D7F\\u0D85-\\u0D96\\u0D9A-\\u0DB1\\u0DB3-\\u0DBB\\u0DBD\\u0DC0-\\u0DC6\\u0E01-\\u0E30\\u0E32-\\u0E33\\u0E40-\\u0E46\\u0E81-\\u0E82\\u0E84\\u0E86-\\u0E8A\\u0E8C-\\u0EA3\\u0EA5\\u0EA7-\\u0EB0\\u0EB2-\\u0EB3\\u0EBD\\u0EC0-\\u0EC4\\u0EC6\\u0EDC-\\u0EDF\\u0F00\\u0F40-\\u0F47\\u0F49-\\u0F6C\\u0F88-\\u0F8C\\u1000-\\u102A\\u103F\\u1050-\\u1055\\u105A-\\u105D\\u1061\\u1065-\\u1066\\u106E-\\u1070\\u1075-\\u1081\\u108E\\u10A0-\\u10C5\\u10C7\\u10CD\\u10D0-\\u10FA\\u10FC-\\u1248\\u124A-\\u124D\\u1250-\\u1256\\u1258\\u125A-\\u125D\\u1260-\\u1288\\u128A-\\u128D\\u1290-\\u12B0\\u12B2-\\u12B5\\u12B8-\\u12BE\\u12C0\\u12C2-\\u12C5\\u12C8-\\u12D6\\u12D8-\\u1310\\u1312-\\u1315\\u1318-\\u135A\\u1380-\\u138F\\u13A0-\\u13F5\\u13F8-\\u13FD\\u1401-\\u166C\\u166F-\\u167F\\u1681-\\u169A\\u16A0-\\u16EA\\u16F1-\\u16F8\\u1700-\\u1711\\u171F-\\u1731\\u1740-\\u1751\\u1760-\\u176C\\u176E-\\u1770\\u1780-\\u17B3\\u17D7\\u17DC\\u1820-\\u1878\\u1880-\\u1884\\u1887-\\u18A8\\u18AA\\u18B0-\\u18F5\\u1900-\\u191E\\u1950-\\u196D\\u1970-\\u1974\\u1980-\\u19AB\\u19B0-\\u19C9\\u1A00-\\u1A16\\u1A20-\\u1A54\\u1AA7\\u1B05-\\u1B33\\u1B45-\\u1B4C\\u1B83-\\u1BA0\\u1BAE-\\u1BAF\\u1BBA-\\u1BE5\\u1C00-\\u1C23\\u1C4D-\\u1C4F\\u1C5A-\\u1C7D\\u1C80-\\u1C8A\\u1C90-\\u1CBA\\u1CBD-\\u1CBF\\u1CE9-\\u1CEC\\u1CEE-\\u1CF3\\u1CF5-\\u1CF6\\u1CFA\\u1D00-\\u1DBF\\u1E00-\\u1F15\\u1F18-\\u1F1D\\u1F20-\\u1F45\\u1F48-\\u1F4D\\u1F50-\\u1F57\\u1F59\\u1F5B\\u1F5D\\u1F5F-\\u1F7D\\u1F80-\\u1FB4\\u1FB6-\\u1FBC\\u1FBE\\u1FC2-\\u1FC4\\u1FC6-\\u1FCC\\u1FD0-\\u1FD3\\u1FD6-\\u1FDB\\u1FE0-\\u1FEC\\u1FF2-\\u1FF4\\u1FF6-\\u1FFC\\u2071\\u207F\\u2090-\\u209C\\u2102\\u2107\\u210A-\\u2113\\u2115\\u2119-\\u211D\\u2124\\u2126\\u2128\\u212A-\\u212D\\u212F-\\u2139\\u213C-\\u213F\\u2145-\\u2149\\u214E\\u2183-\\u2184\\u2C00-\\u2CE4\\u2CEB-\\u2CEE\\u2CF2-\\u2CF3\\u2D00-\\u2D25\\u2D27\\u2D2D\\u2D30-\\u2D67\\u2D6F\\u2D80-\\u2D96\\u2DA0-\\u2DA6\\u2DA8-\\u2DAE\\u2DB0-\\u2DB6\\u2DB8-\\u2DBE\\u2DC0-\\u2DC6\\u2DC8-\\u2DCE\\u2DD0-\\u2DD6\\u2DD8-\\u2DDE\\u2E2F\\u3005-\\u3006\\u3031-\\u3035\\u303B-\\u303C\\u3041-\\u3096\\u309D-\\u309F\\u30A1-\\u30FA\\u30FC-\\u30FF\\u3105-\\u312F\\u3131-\\u318E\\u31A0-\\u31BF\\u31F0-\\u31FF\\u3400-\\u4DBF\\u4E00-\\uA48C\\uA4D0-\\uA4FD\\uA500-\\uA60C\\uA610-\\uA61F\\uA62A-\\uA62B\\uA640-\\uA66E\\uA67F-\\uA69D\\uA6A0-\\uA6E5\\uA717-\\uA71F\\uA722-\\uA788\\uA78B-\\uA7DC\\uA7F1-\\uA801\\uA803-\\uA805\\uA807-\\uA80A\\uA80C-\\uA822\\uA840-\\uA873\\uA882-\\uA8B3\\uA8F2-\\uA8F7\\uA8FB\\uA8FD-\\uA8FE\\uA90A-\\uA925\\uA930-\\uA946\\uA960-\\uA97C\\uA984-\\uA9B2\\uA9CF\\uA9E0-\\uA9E4\\uA9E6-\\uA9EF\\uA9FA-\\uA9FE\\uAA00-\\uAA28\\uAA40-\\uAA42\\uAA44-\\uAA4B\\uAA60-\\uAA76\\uAA7A\\uAA7E-\\uAAAF\\uAAB1\\uAAB5-\\uAAB6\\uAAB9-\\uAABD\\uAAC0\\uAAC2\\uAADB-\\uAADD\\uAAE0-\\uAAEA\\uAAF2-\\uAAF4\\uAB01-\\uAB06\\uAB09-\\uAB0E\\uAB11-\\uAB16\\uAB20-\\uAB26\\uAB28-\\uAB2E\\uAB30-\\uAB5A\\uAB5C-\\uAB69\\uAB70-\\uABE2\\uAC00-\\uD7A3\\uD7B0-\\uD7C6\\uD7CB-\\uD7FB\\uF900-\\uFA6D\\uFA70-\\uFAD9\\uFB00-\\uFB06\\uFB13-\\uFB17\\uFB1D\\uFB1F-\\uFB28\\uFB2A-\\uFB36\\uFB38-\\uFB3C\\uFB3E\\uFB40-\\uFB41\\uFB43-\\uFB44\\uFB46-\\uFBB1\\uFBD3-\\uFD3D\\uFD50-\\uFD8F\\uFD92-\\uFDC7\\uFDF0-\\uFDFB\\uFE70-\\uFE74\\uFE76-\\uFEFC\\uFF21-\\uFF3A\\uFF41-\\uFF5A\\uFF66-\\uFFBE\\uFFC2-\\uFFC7\\uFFCA-\\uFFCF\\uFFD2-\\uFFD7\\uFFDA-\\uFFDC\\u{10000}-\\u{1000B}\\u{1000D}-\\u{10026}\\u{10028}-\\u{1003A}\\u{1003C}-\\u{1003D}\\u{1003F}-\\u{1004D}\\u{10050}-\\u{1005D}\\u{10080}-\\u{100FA}\\u{10280}-\\u{1029C}\\u{102A0}-\\u{102D0}\\u{10300}-\\u{1031F}\\u{1032D}-\\u{10340}\\u{10342}-\\u{10349}\\u{10350}-\\u{10375}\\u{10380}-\\u{1039D}\\u{103A0}-\\u{103C3}\\u{103C8}-\\u{103CF}\\u{10400}-\\u{1049D}\\u{104B0}-\\u{104D3}\\u{104D8}-\\u{104FB}\\u{10500}-\\u{10527}\\u{10530}-\\u{10563}\\u{10570}-\\u{1057A}\\u{1057C}-\\u{1058A}\\u{1058C}-\\u{10592}\\u{10594}-\\u{10595}\\u{10597}-\\u{105A1}\\u{105A3}-\\u{105B1}\\u{105B3}-\\u{105B9}\\u{105BB}-\\u{105BC}\\u{105C0}-\\u{105F3}\\u{10600}-\\u{10736}\\u{10740}-\\u{10755}\\u{10760}-\\u{10767}\\u{10780}-\\u{10785}\\u{10787}-\\u{107B0}\\u{107B2}-\\u{107BA}\\u{10800}-\\u{10805}\\u{10808}\\u{1080A}-\\u{10835}\\u{10837}-\\u{10838}\\u{1083C}\\u{1083F}-\\u{10855}\\u{10860}-\\u{10876}\\u{10880}-\\u{1089E}\\u{108E0}-\\u{108F2}\\u{108F4}-\\u{108F5}\\u{10900}-\\u{10915}\\u{10920}-\\u{10939}\\u{10940}-\\u{10959}\\u{10980}-\\u{109B7}\\u{109BE}-\\u{109BF}\\u{10A00}\\u{10A10}-\\u{10A13}\\u{10A15}-\\u{10A17}\\u{10A19}-\\u{10A35}\\u{10A60}-\\u{10A7C}\\u{10A80}-\\u{10A9C}\\u{10AC0}-\\u{10AC7}\\u{10AC9}-\\u{10AE4}\\u{10B00}-\\u{10B35}\\u{10B40}-\\u{10B55}\\u{10B60}-\\u{10B72}\\u{10B80}-\\u{10B91}\\u{10C00}-\\u{10C48}\\u{10C80}-\\u{10CB2}\\u{10CC0}-\\u{10CF2}\\u{10D00}-\\u{10D23}\\u{10D4A}-\\u{10D65}\\u{10D6F}-\\u{10D85}\\u{10E80}-\\u{10EA9}\\u{10EB0}-\\u{10EB1}\\u{10EC2}-\\u{10EC7}\\u{10F00}-\\u{10F1C}\\u{10F27}\\u{10F30}-\\u{10F45}\\u{10F70}-\\u{10F81}\\u{10FB0}-\\u{10FC4}\\u{10FE0}-\\u{10FF6}\\u{11003}-\\u{11037}\\u{11071}-\\u{11072}\\u{11075}\\u{11083}-\\u{110AF}\\u{110D0}-\\u{110E8}\\u{11103}-\\u{11126}\\u{11144}\\u{11147}\\u{11150}-\\u{11172}\\u{11176}\\u{11183}-\\u{111B2}\\u{111C1}-\\u{111C4}\\u{111DA}\\u{111DC}\\u{11200}-\\u{11211}\\u{11213}-\\u{1122B}\\u{1123F}-\\u{11240}\\u{11280}-\\u{11286}\\u{11288}\\u{1128A}-\\u{1128D}\\u{1128F}-\\u{1129D}\\u{1129F}-\\u{112A8}\\u{112B0}-\\u{112DE}\\u{11305}-\\u{1130C}\\u{1130F}-\\u{11310}\\u{11313}-\\u{11328}\\u{1132A}-\\u{11330}\\u{11332}-\\u{11333}\\u{11335}-\\u{11339}\\u{1133D}\\u{11350}\\u{1135D}-\\u{11361}\\u{11380}-\\u{11389}\\u{1138B}\\u{1138E}\\u{11390}-\\u{113B5}\\u{113B7}\\u{113D1}\\u{113D3}\\u{11400}-\\u{11434}\\u{11447}-\\u{1144A}\\u{1145F}-\\u{11461}\\u{11480}-\\u{114AF}\\u{114C4}-\\u{114C5}\\u{114C7}\\u{11580}-\\u{115AE}\\u{115D8}-\\u{115DB}\\u{11600}-\\u{1162F}\\u{11644}\\u{11680}-\\u{116AA}\\u{116B8}\\u{11700}-\\u{1171A}\\u{11740}-\\u{11746}\\u{11800}-\\u{1182B}\\u{118A0}-\\u{118DF}\\u{118FF}-\\u{11906}\\u{11909}\\u{1190C}-\\u{11913}\\u{11915}-\\u{11916}\\u{11918}-\\u{1192F}\\u{1193F}\\u{11941}\\u{119A0}-\\u{119A7}\\u{119AA}-\\u{119D0}\\u{119E1}\\u{119E3}\\u{11A00}\\u{11A0B}-\\u{11A32}\\u{11A3A}\\u{11A50}\\u{11A5C}-\\u{11A89}\\u{11A9D}\\u{11AB0}-\\u{11AF8}\\u{11BC0}-\\u{11BE0}\\u{11C00}-\\u{11C08}\\u{11C0A}-\\u{11C2E}\\u{11C40}\\u{11C72}-\\u{11C8F}\\u{11D00}-\\u{11D06}\\u{11D08}-\\u{11D09}\\u{11D0B}-\\u{11D30}\\u{11D46}\\u{11D60}-\\u{11D65}\\u{11D67}-\\u{11D68}\\u{11D6A}-\\u{11D89}\\u{11D98}\\u{11DB0}-\\u{11DDB}\\u{11EE0}-\\u{11EF2}\\u{11F02}\\u{11F04}-\\u{11F10}\\u{11F12}-\\u{11F33}\\u{11FB0}\\u{12000}-\\u{12399}\\u{12480}-\\u{12543}\\u{12F90}-\\u{12FF0}\\u{13000}-\\u{1342F}\\u{13441}-\\u{13446}\\u{13460}-\\u{143FA}\\u{14400}-\\u{14646}\\u{16100}-\\u{1611D}\\u{16800}-\\u{16A38}\\u{16A40}-\\u{16A5E}\\u{16A70}-\\u{16ABE}\\u{16AD0}-\\u{16AED}\\u{16B00}-\\u{16B2F}\\u{16B40}-\\u{16B43}\\u{16B63}-\\u{16B77}\\u{16B7D}-\\u{16B8F}\\u{16D40}-\\u{16D6C}\\u{16E40}-\\u{16E7F}\\u{16EA0}-\\u{16EB8}\\u{16EBB}-\\u{16ED3}\\u{16F00}-\\u{16F4A}\\u{16F50}\\u{16F93}-\\u{16F9F}\\u{16FE0}-\\u{16FE1}\\u{16FE3}\\u{16FF2}-\\u{16FF3}\\u{17000}-\\u{18CD5}\\u{18CFF}-\\u{18D1E}\\u{18D80}-\\u{18DF2}\\u{1AFF0}-\\u{1AFF3}\\u{1AFF5}-\\u{1AFFB}\\u{1AFFD}-\\u{1AFFE}\\u{1B000}-\\u{1B122}\\u{1B132}\\u{1B150}-\\u{1B152}\\u{1B155}\\u{1B164}-\\u{1B167}\\u{1B170}-\\u{1B2FB}\\u{1BC00}-\\u{1BC6A}\\u{1BC70}-\\u{1BC7C}\\u{1BC80}-\\u{1BC88}\\u{1BC90}-\\u{1BC99}\\u{1D400}-\\u{1D454}\\u{1D456}-\\u{1D49C}\\u{1D49E}-\\u{1D49F}\\u{1D4A2}\\u{1D4A5}-\\u{1D4A6}\\u{1D4A9}-\\u{1D4AC}\\u{1D4AE}-\\u{1D4B9}\\u{1D4BB}\\u{1D4BD}-\\u{1D4C3}\\u{1D4C5}-\\u{1D505}\\u{1D507}-\\u{1D50A}\\u{1D50D}-\\u{1D514}\\u{1D516}-\\u{1D51C}\\u{1D51E}-\\u{1D539}\\u{1D53B}-\\u{1D53E}\\u{1D540}-\\u{1D544}\\u{1D546}\\u{1D54A}-\\u{1D550}\\u{1D552}-\\u{1D6A5}\\u{1D6A8}-\\u{1D6C0}\\u{1D6C2}-\\u{1D6DA}\\u{1D6DC}-\\u{1D6FA}\\u{1D6FC}-\\u{1D714}\\u{1D716}-\\u{1D734}\\u{1D736}-\\u{1D74E}\\u{1D750}-\\u{1D76E}\\u{1D770}-\\u{1D788}\\u{1D78A}-\\u{1D7A8}\\u{1D7AA}-\\u{1D7C2}\\u{1D7C4}-\\u{1D7CB}\\u{1DF00}-\\u{1DF1E}\\u{1DF25}-\\u{1DF2A}\\u{1E030}-\\u{1E06D}\\u{1E100}-\\u{1E12C}\\u{1E137}-\\u{1E13D}\\u{1E14E}\\u{1E290}-\\u{1E2AD}\\u{1E2C0}-\\u{1E2EB}\\u{1E4D0}-\\u{1E4EB}\\u{1E5D0}-\\u{1E5ED}\\u{1E5F0}\\u{1E6C0}-\\u{1E6DE}\\u{1E6E0}-\\u{1E6E2}\\u{1E6E4}-\\u{1E6E5}\\u{1E6E7}-\\u{1E6ED}\\u{1E6F0}-\\u{1E6F4}\\u{1E6FE}-\\u{1E6FF}\\u{1E7E0}-\\u{1E7E6}\\u{1E7E8}-\\u{1E7EB}\\u{1E7ED}-\\u{1E7EE}\\u{1E7F0}-\\u{1E7FE}\\u{1E800}-\\u{1E8C4}\\u{1E900}-\\u{1E943}\\u{1E94B}\\u{1EE00}-\\u{1EE03}\\u{1EE05}-\\u{1EE1F}\\u{1EE21}-\\u{1EE22}\\u{1EE24}\\u{1EE27}\\u{1EE29}-\\u{1EE32}\\u{1EE34}-\\u{1EE37}\\u{1EE39}\\u{1EE3B}\\u{1EE42}\\u{1EE47}\\u{1EE49}\\u{1EE4B}\\u{1EE4D}-\\u{1EE4F}\\u{1EE51}-\\u{1EE52}\\u{1EE54}\\u{1EE57}\\u{1EE59}\\u{1EE5B}\\u{1EE5D}\\u{1EE5F}\\u{1EE61}-\\u{1EE62}\\u{1EE64}\\u{1EE67}-\\u{1EE6A}\\u{1EE6C}-\\u{1EE72}\\u{1EE74}-\\u{1EE77}\\u{1EE79}-\\u{1EE7C}\\u{1EE7E}\\u{1EE80}-\\u{1EE89}\\u{1EE8B}-\\u{1EE9B}\\u{1EEA1}-\\u{1EEA3}\\u{1EEA5}-\\u{1EEA9}\\u{1EEAB}-\\u{1EEBB}\\u{20000}-\\u{2A6DF}\\u{2A700}-\\u{2B81D}\\u{2B820}-\\u{2CEAD}\\u{2CEB0}-\\u{2EBE0}\\u{2EBF0}-\\u{2EE5D}\\u{2F800}-\\u{2FA1D}\\u{30000}-\\u{3134A}\\u{31350}-\\u{33479}\\u0030-\\u0039\\u00B2-\\u00B3\\u00B9\\u00BC-\\u00BE\\u0660-\\u0669\\u06F0-\\u06F9\\u07C0-\\u07C9\\u0966-\\u096F\\u09E6-\\u09EF\\u09F4-\\u09F9\\u0A66-\\u0A6F\\u0AE6-\\u0AEF\\u0B66-\\u0B6F\\u0B72-\\u0B77\\u0BE6-\\u0BF2\\u0C66-\\u0C6F\\u0C78-\\u0C7E\\u0CE6-\\u0CEF\\u0D58-\\u0D5E\\u0D66-\\u0D78\\u0DE6-\\u0DEF\\u0E50-\\u0E59\\u0ED0-\\u0ED9\\u0F20-\\u0F33\\u1040-\\u1049\\u1090-\\u1099\\u1369-\\u137C\\u16EE-\\u16F0\\u17E0-\\u17E9\\u17F0-\\u17F9\\u1810-\\u1819\\u1946-\\u194F\\u19D0-\\u19DA\\u1A80-\\u1A89\\u1A90-\\u1A99\\u1B50-\\u1B59\\u1BB0-\\u1BB9\\u1C40-\\u1C49\\u1C50-\\u1C59\\u2070\\u2074-\\u2079\\u2080-\\u2089\\u2150-\\u2182\\u2185-\\u2189\\u2460-\\u249B\\u24EA-\\u24FF\\u2776-\\u2793\\u2CFD\\u3007\\u3021-\\u3029\\u3038-\\u303A\\u3192-\\u3195\\u3220-\\u3229\\u3248-\\u324F\\u3251-\\u325F\\u3280-\\u3289\\u32B1-\\u32BF\\uA620-\\uA629\\uA6E6-\\uA6EF\\uA830-\\uA835\\uA8D0-\\uA8D9\\uA900-\\uA909\\uA9D0-\\uA9D9\\uA9F0-\\uA9F9\\uAA50-\\uAA59\\uABF0-\\uABF9\\uFF10-\\uFF19\\u{10107}-\\u{10133}\\u{10140}-\\u{10178}\\u{1018A}-\\u{1018B}\\u{102E1}-\\u{102FB}\\u{10320}-\\u{10323}\\u{10341}\\u{1034A}\\u{103D1}-\\u{103D5}\\u{104A0}-\\u{104A9}\\u{10858}-\\u{1085F}\\u{10879}-\\u{1087F}\\u{108A7}-\\u{108AF}\\u{108FB}-\\u{108FF}\\u{10916}-\\u{1091B}\\u{109BC}-\\u{109BD}\\u{109C0}-\\u{109CF}\\u{109D2}-\\u{109FF}\\u{10A40}-\\u{10A48}\\u{10A7D}-\\u{10A7E}\\u{10A9D}-\\u{10A9F}\\u{10AEB}-\\u{10AEF}\\u{10B58}-\\u{10B5F}\\u{10B78}-\\u{10B7F}\\u{10BA9}-\\u{10BAF}\\u{10CFA}-\\u{10CFF}\\u{10D30}-\\u{10D39}\\u{10D40}-\\u{10D49}\\u{10E60}-\\u{10E7E}\\u{10F1D}-\\u{10F26}\\u{10F51}-\\u{10F54}\\u{10FC5}-\\u{10FCB}\\u{11052}-\\u{1106F}\\u{110F0}-\\u{110F9}\\u{11136}-\\u{1113F}\\u{111D0}-\\u{111D9}\\u{111E1}-\\u{111F4}\\u{112F0}-\\u{112F9}\\u{11450}-\\u{11459}\\u{114D0}-\\u{114D9}\\u{11650}-\\u{11659}\\u{116C0}-\\u{116C9}\\u{116D0}-\\u{116E3}\\u{11730}-\\u{1173B}\\u{118E0}-\\u{118F2}\\u{11950}-\\u{11959}\\u{11BF0}-\\u{11BF9}\\u{11C50}-\\u{11C6C}\\u{11D50}-\\u{11D59}\\u{11DA0}-\\u{11DA9}\\u{11DE0}-\\u{11DE9}\\u{11F50}-\\u{11F59}\\u{11FC0}-\\u{11FD4}\\u{12400}-\\u{1246E}\\u{16130}-\\u{16139}\\u{16A60}-\\u{16A69}\\u{16AC0}-\\u{16AC9}\\u{16B50}-\\u{16B59}\\u{16B5B}-\\u{16B61}\\u{16D70}-\\u{16D79}\\u{16E80}-\\u{16E96}\\u{16FF4}-\\u{16FF6}\\u{1CCF0}-\\u{1CCF9}\\u{1D2C0}-\\u{1D2D3}\\u{1D2E0}-\\u{1D2F3}\\u{1D360}-\\u{1D378}\\u{1D7CE}-\\u{1D7FF}\\u{1E140}-\\u{1E149}\\u{1E2F0}-\\u{1E2F9}\\u{1E4F0}-\\u{1E4F9}\\u{1E5F1}-\\u{1E5FA}\\u{1E8C7}-\\u{1E8CF}\\u{1E950}-\\u{1E959}\\u{1EC71}-\\u{1ECAB}\\u{1ECAD}-\\u{1ECAF}\\u{1ECB1}-\\u{1ECB4}\\u{1ED01}-\\u{1ED2D}\\u{1ED2F}-\\u{1ED3D}\\u{1F100}-\\u{1F10C}\\u{1FBF0}-\\u{1FBF9}]", "gu"), " ").replaceAll(/\s+/g, " ").toLowerCase(),
+            df = a => "rrf" in a ? a.rrf : 0,
+            dg = a => "object" == typeof a && null != a && "value" in a && "string" == typeof a.value && (void 0 === a.rrf || "number" == typeof a.rrf),
+            dh = a => "rrf" in a,
+            di = a => new c9(a, {
                 includeScore: !0,
                 includeMatches: !0,
                 threshold: .2,
                 distance: 50,
                 keys: ["searchValue"]
             });
-        class dd {
+        class dj {
             async prefixSearchRecommendations(a) {
                 let {
                     query: b,
                     exclusions: c = [],
                     limit: d = 10
                 } = a;
-                if (!c5()) return [];
-                let e = new Set([c8(b).trim(), ...c.map(a => c8(a).trim())]),
-                    f = c8(b).trim();
+                if (!db()) return [];
+                let e = new Set([de(b).trim(), ...c.map(a => de(a).trim())]),
+                    f = de(b).trim();
                 if (!f) return [];
                 let g = await this.datasetCommonSearches,
                     h = [];
@@ -13217,15 +13256,15 @@
                     query: c,
                     exclusions: d = []
                 } = a;
-                if (!c5()) return [];
+                if (!db()) return [];
                 let e = [];
                 switch (b.default.env.recommendedSearchType) {
                     case "scoredTitles":
                     case "titles":
-                        e = [...d.map(a => c8(a).trim()), c8(c).trim()];
+                        e = [...d.map(a => de(a).trim()), de(c).trim()];
                         break;
                     case "m1ReleaseVariant2":
-                        e = [c8(c).trim()];
+                        e = [de(c).trim()];
                         break;
                     case void 0:
                         return [];
@@ -13233,18 +13272,18 @@
                         return console.error("recommendedSearchClient: Unknown recommendedSearchType", b.default.env.recommendedSearchType), []
                 }
                 let f = new Set(e),
-                    g = c8(c).replace(/^\s+/, "").replace(/\s\s+$/, " ");
-                if (!g) return c6() ? (await this.dataset).filter(a => !f.has(a.searchValue)).map(a => a.value) : [];
+                    g = de(c).replace(/^\s+/, "").replace(/\s\s+$/, " ");
+                if (!g) return dc() ? (await this.dataset).filter(a => !f.has(a.searchValue)).map(a => a.value) : [];
                 let h = (await this.fuse).search(g).filter(a => !f.has(a.item.searchValue));
                 if (!h.length) return [];
-                if (!c6()) return h.map(a => a.item.value);
+                if (!dc()) return h.map(a => a.item.value);
                 let i = h[0];
-                if (!db(i.item)) return [];
+                if (!dh(i.item)) return [];
                 let j = [{
                     ...i.item,
                     score: i.score,
                     rank: 1,
-                    rrf: i.item.rrf + c7(1)
+                    rrf: i.item.rrf + dd(1)
                 }];
                 for (let a = 1; a < h.length; a += 1) {
                     let {
@@ -13254,35 +13293,35 @@
                         score: d,
                         rank: e
                     } = j[a - 1], f = b === d ? e : e + 1;
-                    db(c) && j.push({
+                    dh(c) && j.push({
                         ...c,
                         score: b,
                         rank: f,
-                        rrf: c.rrf + c7(f)
+                        rrf: c.rrf + dd(f)
                     })
                 }
                 return j.sort((a, b) => b.rrf - a.rrf), [...new Set(j.map(a => a.value))]
             }
             static async getDataset(a) {
                 let c;
-                if ("titles" === b.default.env.recommendedSearchType) c = c4("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb", "data", "searchRecommendations", "titles", "".concat(a.toLocaleLowerCase(), ".json"));
+                if ("titles" === b.default.env.recommendedSearchType) c = da("https://assets.create.roblox.com/0a43e6526c1e1048d98d6b3f2d515c7819b417bf", "data", "searchRecommendations", "titles", "".concat(a.toLocaleLowerCase(), ".json"));
                 else {
-                    if (!c6()) return [];
-                    c = c4("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb", "data", "searchRecommendations", "scoredTitles", "".concat(a.toLocaleLowerCase(), ".json"))
+                    if (!dc()) return [];
+                    c = da("https://assets.create.roblox.com/0a43e6526c1e1048d98d6b3f2d515c7819b417bf", "data", "searchRecommendations", "scoredTitles", "".concat(a.toLocaleLowerCase(), ".json"))
                 }
                 let d = await fetch(c),
                     e = await d.json();
-                return Array.isArray(e) ? e.filter(da) : []
+                return Array.isArray(e) ? e.filter(dg) : []
             }
             async getSearchRecommendations(a) {
                 return "m1ReleaseVariant1" === b.default.env.recommendedSearchType ? this.prefixSearchRecommendations(a) : this.fuzzySearchRecommendations(a)
             }
             constructor(a) {
                 (0, c._)(this, "dataset", void 0), (0, c._)(this, "datasetCommonSearches", void 0), (0, c._)(this, "fuse", void 0);
-                let b = [dd.getDataset(d.v.English)];
-                a !== d.v.English && b.push(dd.getDataset(a)), this.dataset = Promise.all(b).then(a => a.flat().sort((a, b) => c9(b) - c9(a)).map(a => ({
+                let b = [dj.getDataset(d.v.English)];
+                a !== d.v.English && b.push(dj.getDataset(a)), this.dataset = Promise.all(b).then(a => a.flat().sort((a, b) => df(b) - df(a)).map(a => ({
                     ...a,
-                    searchValue: c8(a.value).trim()
+                    searchValue: de(a.value).trim()
                 }))), this.datasetCommonSearches = this.dataset.then(a => [{
                     searchValue: "pls donate",
                     value: "Game Passes",
@@ -13303,15 +13342,15 @@
                     searchValue: "shirt",
                     value: "Classic Clothing",
                     isPromoted: !0
-                }, ...a]), this.fuse = this.dataset.then(dc)
+                }, ...a]), this.fuse = this.dataset.then(di)
             }
         }
-        let de = RegExp("^[a-z]{2}-[a-z]{2}$");
+        let dk = RegExp("^[a-z]{2}-[a-z]{2}$");
 
-        function df(a) {
+        function dl(a) {
             return a.startsWith("//") || /https?:\/\//.test(a) || a.includes("roblox://")
         }
-        let dg = (0, e.createContext)({
+        let dm = (0, e.createContext)({
             displayFilter: "",
             subFilter: bC.All,
             isDocSiteContext: !1,
@@ -13324,8 +13363,8 @@
             isFilterDefault: !0,
             maxResultsPerCategory: 4
         });
-        dg.displayName = "SearchFilterContext";
-        let dh = a => {
+        dm.displayName = "SearchFilterContext";
+        let dn = a => {
                 let {
                     children: b
                 } = a, c = window.location.pathname.startsWith("/docs"), d = c ? bD : "", [f, g] = (0, e.useState)(d), [h, i] = (0, e.useState)(bC.All), [j, k] = (0, e.useState)(c), l = (0, e.useCallback)(a => {
@@ -13349,55 +13388,55 @@
                     isFilterDefault: p,
                     maxResultsPerCategory: s
                 }), [f, h, c, l, m, n, o, q, r, p, s]);
-                return e.default.createElement(dg.Provider, {
+                return e.default.createElement(dm.Provider, {
                     value: t
                 }, b)
             },
-            di = a => {
+            dp = a => {
                 let {
                     key: b
                 } = a;
                 return "Enter" === b || " " === b || "Spacebar" === b
             };
-        var dj = ((bl = {}).List = "data-list-container", bl.Chips = "data-filter-chips-container", bl),
-            dk = ((bm = {}).ListItem = "list-item", bm.Chip = "chip", bm);
-        let dl = "search-input",
-            dm = {
-                searchInput: "#".concat(dl),
+        var dq = ((bl = {}).List = "data-list-container", bl.Chips = "data-filter-chips-container", bl),
+            dr = ((bm = {}).ListItem = "list-item", bm.Chip = "chip", bm);
+        let ds = "search-input",
+            dt = {
+                searchInput: "#".concat(ds),
                 listItems: '[data-list-container] [data-search-navigation-element="list-item"]',
                 chips: '[data-filter-chips-container] [data-search-navigation-element="chip"]',
                 allFocusable: '[data-list-container] [data-search-navigation-element="list-item"], [data-filter-chips-container] [data-search-navigation-element="chip"]'
             },
-            dn = () => Array.from(document.querySelectorAll(dm.listItems)),
-            dp = a => {
+            du = () => Array.from(document.querySelectorAll(dt.listItems)),
+            dv = a => {
                 let b = (0, e.useCallback)(b => {
                     let c, d = a.current;
                     if (!d) return;
-                    let e = Array.from(document.querySelectorAll(dm.allFocusable)),
+                    let e = Array.from(document.querySelectorAll(dt.allFocusable)),
                         f = e.findIndex(a => a === d || d.contains(a));
                     if (-1 !== f) {
                         var g;
                         if ("up" === b) {
-                            if (d.closest("[data-list-container]") && 0 === dn().findIndex(a => a === d || d.contains(a))) {
-                                let a = document.querySelector(dm.searchInput);
+                            if (d.closest("[data-list-container]") && 0 === du().findIndex(a => a === d || d.contains(a))) {
+                                let a = document.querySelector(dt.searchInput);
                                 if (a) return void a.focus()
                             }
                             c = f > 0 ? f - 1 : e.length - 1
                         } else {
                             if (d.closest("[data-list-container]")) {
-                                let a = dn();
+                                let a = du();
                                 if (a.findIndex(a => a === d || d.contains(a)) === a.length - 1) {
                                     let a = e.findIndex(a => a === d || d.contains(a)),
                                         b = e.slice(a + 1).find(a => a.closest("[data-filter-chips-container]"));
                                     if (b) return void b.focus();
-                                    let c = document.querySelector(dm.searchInput);
+                                    let c = document.querySelector(dt.searchInput);
                                     if (c) return void c.focus()
                                 }
                             }
                             if (d.closest("[data-filter-chips-container]")) {
-                                let a = Array.from(document.querySelectorAll(dm.chips));
+                                let a = Array.from(document.querySelectorAll(dt.chips));
                                 if (a.findIndex(a => a === d || d.contains(a)) === a.length - 1) {
-                                    let a = document.querySelector(dm.searchInput);
+                                    let a = document.querySelector(dt.searchInput);
                                     if (a) return void a.focus()
                                 }
                             }
@@ -13412,7 +13451,7 @@
                     }, [b])
                 }
             },
-            dq = [{
+            dw = [{
                 categoryType: ab.O.Model,
                 categoryPath: null
             }, {
@@ -13434,8 +13473,8 @@
                 categoryType: ab.O.Model,
                 categoryPath: "visual-effect"
             }],
-            dr = bC.All,
-            ds = [{
+            dx = bC.All,
+            dy = [{
                 value: "Hub",
                 translationKey: "Label.Hub",
                 fallbackLabel: "Hub"
@@ -13448,7 +13487,7 @@
                 translationKey: "Label.Store",
                 fallbackLabel: "Store"
             }],
-            dt = [{
+            dz = [{
                 value: bC.LuaAPI,
                 translationKey: "Label.EngineAPI",
                 fallbackLabel: "Engine API"
@@ -13469,14 +13508,14 @@
                 translationKey: "Label.DevForum",
                 fallbackLabel: "Forum"
             }],
-            du = [{
+            dA = [{
                 value: bC.CreatorHub,
                 translationKey: "Label.Pages",
                 fallbackLabel: "Pages"
-            }, ...dt],
-            dv = (a, b) => ds.some(a => a.value === b) ? a.filter(a => bF(a.documentationContentType) === b) : a.filter(a => a.documentationContentType === b),
-            dw = a => a.isTrusted && a.detail > 0,
-            dx = a => {
+            }, ...dz],
+            dB = (a, b) => dy.some(a => a.value === b) ? a.filter(a => bF(a.documentationContentType) === b) : a.filter(a => a.documentationContentType === b),
+            dC = a => a.isTrusted && a.detail > 0,
+            dD = a => {
                 let {
                     eventLogger: b,
                     category: c,
@@ -13518,12 +13557,15 @@
                     }
                 })
             },
-            dy = function(a) {
+            dE = function(a) {
                 let b = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
-                return a.metaKey ? b ? bR.KeyboardEnterWithCmd : bR.ClickWithCmd : a.ctrlKey ? b ? bR.KeyboardEnterWithCtrl : bR.ClickWithCtrl : b ? bR.KeyboardEnter : bR.Click
+                return a.metaKey ? b ? bR.KeyboardEnterWithCmd : bR.ClickWithCmd : a.ctrlKey ? b ? bR.KeyboardEnterWithCtrl : bR.ClickWithCtrl : b ? bR.KeyboardEnter : a.shiftKey ? bR.ClickWithShift : bR.Click
             },
-            dz = a => a === bR.ClickWithCtrl || a === bR.ClickWithCmd || a === bR.KeyboardEnterWithCtrl || a === bR.KeyboardEnterWithCmd,
-            dA = a => {
+            dF = a => b => {
+                1 === b.button && a(bR.ClickMiddle)
+            },
+            dG = a => a === bR.ClickWithCtrl || a === bR.ClickWithCmd || a === bR.ClickWithShift || a === bR.ClickMiddle || a === bR.KeyboardEnterWithCtrl || a === bR.KeyboardEnterWithCmd,
+            dH = a => {
                 let {
                     eventLogger: b,
                     category: c,
@@ -13534,7 +13576,7 @@
                     currentProduct: h,
                     searchResults: i,
                     searchSessionId: j
-                } = a, k = dv(i, c), l = Array.from(new Set(k.map(a => a.documentationContentType))), m = ds.findIndex(a => a.value === c), n = dt.findIndex(a => a.value === c);
+                } = a, k = dB(i, c), l = Array.from(new Set(k.map(a => a.documentationContentType))), m = dy.findIndex(a => a.value === c), n = dz.findIndex(a => a.value === c);
                 b.logClickEvent({
                     eventName: bP.CategoryClicked,
                     parameters: {
@@ -13553,7 +13595,7 @@
                     }
                 })
             },
-            dB = a => {
+            dI = a => {
                 let {
                     eventLogger: b,
                     category: c,
@@ -13564,7 +13606,7 @@
                     currentProduct: h,
                     searchResults: i,
                     searchSessionId: j
-                } = a, k = dv(i, c).length;
+                } = a, k = dB(i, c).length;
                 b.logClickEvent({
                     eventName: bP.CategoryCleared,
                     parameters: {
@@ -13580,8 +13622,8 @@
                     }
                 })
             };
-        var dC = ((bn = {}).Markdown = "markdown", bn.CloudAPI = "cloudapi", bn.CloudAPI2 = "cloudapi2", bn.CloudLegacy = "cloudlegacy", bn.CloudFeature = "cloudfeature", bn.CloudDomain = "clouddomain", bn.EngineAPI = "engineapi", bn.ReleaseNote = "releasenote", bn.EngineAPIMember = "engineapimember", bn.Custom = "custom", bn.Assistant = "assistant", bn.Videos = "videos", bn.Forum = "forum", bn);
-        let dD = {
+        var dJ = ((bn = {}).Markdown = "markdown", bn.CloudAPI = "cloudapi", bn.CloudAPI2 = "cloudapi2", bn.CloudLegacy = "cloudlegacy", bn.CloudFeature = "cloudfeature", bn.CloudDomain = "clouddomain", bn.EngineAPI = "engineapi", bn.ReleaseNote = "releasenote", bn.EngineAPIMember = "engineapimember", bn.Custom = "custom", bn.Assistant = "assistant", bn.Videos = "videos", bn.Forum = "forum", bn);
+        let dK = {
                 markdown: "Label.Article",
                 cloudapi: "Label.CloudAPI",
                 cloudapi2: "Label.CloudAPI",
@@ -13596,25 +13638,25 @@
                 videos: "Label.Videos",
                 forum: "Label.DevForum"
             },
-            dE = /\/dashboard\/creations\/experiences\/(\d+)/,
-            dF = " ▪ ",
-            dG = {
+            dL = /\/dashboard\/creations\/experiences\/(\d+)/,
+            dM = " ▪ ",
+            dN = {
                 Icon: () => null
             },
-            dH = (a, b) => a.label ? "string" == typeof a.label ? a.label : "object" == typeof a.label && "translationKey" in a.label ? b(a.label.translationKey, a.label.translationKeyParams) : "" : "",
-            dI = (a, b) => {
+            dO = (a, b) => a.label ? "string" == typeof a.label ? a.label : "object" == typeof a.label && "translationKey" in a.label ? b(a.label.translationKey, a.label.translationKeyParams) : "" : "",
+            dP = (a, b) => {
                 var c;
-                return b(a.type && null != (c = dD[a.type]) ? c : "Label.Article")
+                return b(a.type && null != (c = dK[a.type]) ? c : "Label.Article")
             },
-            dJ = (a, b, c) => b ? c("Label.GoToPage", {
-                type: dI(a, c),
+            dQ = (a, b, c) => b ? c("Label.GoToPage", {
+                type: dP(a, c),
                 label: b,
                 title: a.title
             }) : c("Label.GoToPageNoLabel", {
-                type: dI(a, c),
+                type: dP(a, c),
                 title: a.title
             }),
-            dK = {
+            dR = {
                 "3d": {
                     key: "3DAssets",
                     fallback: "3D Assets"
@@ -13632,7 +13674,7 @@
                     fallback: "Visual Effects"
                 }
             },
-            dL = (0, h.f)()(() => ({
+            dS = (0, h.f)()(() => ({
                 container: {
                     display: "inline-flex",
                     alignItems: "center",
@@ -13647,12 +13689,12 @@
                     }
                 }
             })),
-            dM = a => {
+            dT = a => {
                 let {
                     keys: b
                 } = a, {
                     classes: c
-                } = dL();
+                } = dS();
                 return 0 === b.length ? null : e.default.createElement("span", {
                     className: c.container
                 }, b.map(a => e.default.createElement(ac.f, {
@@ -13664,15 +13706,15 @@
                     "aria-hidden": !0
                 }, a)))
             },
-            dN = (0, e.createContext)({
+            dU = (0, e.createContext)({
                 urlLocale: d.v.English,
                 targetLocale: d.v.English,
                 creatorHubLocale: d.v.English,
                 subPath: "",
                 isLocalePrefixed: !0
             });
-        dN.displayName = "CurrentLocale";
-        let dO = async () => [], dP = (0, e.createContext)({
+        dU.displayName = "CurrentLocale";
+        let dV = async () => [], dW = (0, e.createContext)({
             isEnabled: !1,
             setRecommendationQuery: () => {
                 throw Error("setRecommendationQuery not implemented")
@@ -13682,15 +13724,15 @@
             },
             recommendations: []
         });
-        dP.displayName = "RecommendedSearch";
-        let dQ = a => {
+        dW.displayName = "RecommendedSearch";
+        let dX = a => {
                 let {
                     children: b
                 } = a, {
                     targetLocale: c
-                } = (0, e.useContext)(dN), d = c5(), [f, g] = (0, e.useState)(""), [h, i] = (0, e.useState)([]), [j, k] = (0, e.useState)([]), l = (0, e.useMemo)(() => {
-                    if (!d) return dO;
-                    let a = new dd(c);
+                } = (0, e.useContext)(dU), d = db(), [f, g] = (0, e.useState)(""), [h, i] = (0, e.useState)([]), [j, k] = (0, e.useState)([]), l = (0, e.useMemo)(() => {
+                    if (!d) return dV;
+                    let a = new dj(c);
                     return a.getSearchRecommendations.bind(a)
                 }, [d, c]);
                 return (0, e.useEffect)(() => {
@@ -13698,7 +13740,7 @@
                         query: f,
                         exclusions: f.trim().length ? h : []
                     }).then(k) : k([])
-                }, [f, h, l, d]), e.default.createElement(dP.Provider, {
+                }, [f, h, l, d]), e.default.createElement(dW.Provider, {
                     value: {
                         isEnabled: d,
                         setRecommendationQuery: g,
@@ -13707,7 +13749,7 @@
                     }
                 }, b)
             },
-            dR = a => {
+            dY = a => {
                 let {
                     impressionRef: b,
                     locale: c,
@@ -13718,11 +13760,11 @@
                 } = a, {
                     currentProduct: i,
                     eventLogger: j
-                } = ci(), {
+                } = co(), {
                     recommendations: k,
                     isEnabled: l,
                     setRecommendationQuery: m
-                } = (0, e.useContext)(dP);
+                } = (0, e.useContext)(dW);
                 return (0, e.useEffect)(() => {
                     l && h && b.current !== h && (b.current = h, (a => {
                         let {
@@ -13758,12 +13800,12 @@
                     recommendations: k.slice(0, d)
                 }) : null
             },
-            dS = new Set(["/assistant", "/release-notes"]),
-            dT = ["/"].concat([d.v.English, d.v.Spanish, d.v.French, d.v.German, d.v.Italian, d.v.BrazilPortuguese, d.v.Korean, d.v.SimplifiedChinese, d.v.TraditionalChinese, d.v.Japanese].map(a => {
+            dZ = new Set(["/assistant", "/release-notes"]),
+            d$ = ["/"].concat([d.v.English, d.v.Spanish, d.v.French, d.v.German, d.v.Italian, d.v.BrazilPortuguese, d.v.Korean, d.v.SimplifiedChinese, d.v.TraditionalChinese, d.v.Japanese].map(a => {
                 var b;
                 return "/".concat(null != (b = null == a ? void 0 : a.toLowerCase()) ? b : "")
             })),
-            dU = function(a) {
+            d_ = function(a) {
                 let {
                     ref: c,
                     isDocSiteUrl: d,
@@ -13773,24 +13815,24 @@
                 } = a, {
                     isLocalePrefixed: j,
                     urlLocale: k
-                } = (0, e.useContext)(dN);
+                } = (0, e.useContext)(dU);
                 if (!d) return e.default.createElement(i.f, {
                     ref: c,
                     href: g,
                     ...h
                 });
-                if (!g) return b.default.env.isExport ? null : (cn("href is required for DynamicallyRouted components. Got '".concat(g, "'")), e.default.createElement(i.f, {
+                if (!g) return b.default.env.isExport ? null : (ct("href is required for DynamicallyRouted components. Got '".concat(g, "'")), e.default.createElement(i.f, {
                     ref: c,
                     ...h
                 }));
-                if (g.startsWith("#") || df(g)) return e.default.createElement(i.f, {
+                if (g.startsWith("#") || dl(g)) return e.default.createElement(i.f, {
                     ref: c,
                     ...a
                 });
                 let l = ((a, b, c) => {
                     var d, e;
-                    if (a.startsWith("#") || df(a)) throw Error("getNextUrlObject should only handle paths between in-app pages. Got path ".concat(a));
-                    if (d = a.startsWith("/") ? a : "/".concat(a), dT.includes(d.endsWith("/") && d.length > 1 ? d.slice(0, d.length - 1) : d)) return b ? {
+                    if (a.startsWith("#") || dl(a)) throw Error("getNextUrlObject should only handle paths between in-app pages. Got path ".concat(a));
+                    if (d = a.startsWith("/") ? a : "/".concat(a), d$.includes(d.endsWith("/") && d.length > 1 ? d.slice(0, d.length - 1) : d)) return b ? {
                         pathname: "/[locale]",
                         query: {
                             locale: c.toLowerCase()
@@ -13799,9 +13841,9 @@
                         pathname: "/"
                     };
                     let [f, g = ""] = a.split("#"), h = f.split("/").filter(Boolean);
-                    return dS.has(f) ? {
+                    return dZ.has(f) ? {
                         pathname: f
-                    } : (b && (e = h[0], !de.test(e)) && h.unshift(c.toLowerCase()), {
+                    } : (b && (e = h[0], !dk.test(e)) && h.unshift(c.toLowerCase()), {
                         pathname: "/[[...slugs]]",
                         query: {
                             slugs: h
@@ -13818,7 +13860,7 @@
                     legacyBehavior: !0
                 }, e.default.createElement(i.f, h))
             },
-            dV = (0, h.f)()(() => ({
+            d0 = (0, h.f)()(() => ({
                 date: {
                     textTransform: "uppercase",
                     height: 17,
@@ -13829,7 +13871,7 @@
                     WebkitLineClamp: 2
                 }
             })),
-            dW = a => {
+            d1 = a => {
                 var b;
                 let {
                     utcTime: c,
@@ -13839,7 +13881,7 @@
                     classes: {
                         date: i
                     }
-                } = dV();
+                } = d0();
                 return c ? e.default.createElement(j.f, {
                     classes: {
                         root: i
@@ -13852,7 +13894,7 @@
                     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
                 }))) : null != g ? g : null
             },
-            dX = () => e.default.createElement("svg", {
+            d2 = () => e.default.createElement("svg", {
                 width: "20",
                 height: "20",
                 viewBox: "0 0 20 20",
@@ -13869,7 +13911,7 @@
                 d: "M15.3709 1.33827C15.3894 1.28566 15.439 1.25045 15.4948 1.25045H15.7551C15.8108 1.25045 15.8605 1.28566 15.8789 1.33827L16.4762 3.04155C16.5553 3.26736 16.7329 3.44492 16.9587 3.5241L18.662 4.12135C18.7146 4.1398 18.7498 4.18946 18.7498 4.24521V4.5055C18.7498 4.56125 18.7146 4.61091 18.662 4.62936L16.9587 5.22661C16.7329 5.30579 16.5553 5.48335 16.4762 5.70916L15.8789 7.41244C15.8605 7.46505 15.8108 7.50026 15.7551 7.50026H15.4948C15.439 7.50026 15.3894 7.46505 15.3709 7.41244L14.7736 5.70916C14.6945 5.48335 14.5169 5.30579 14.2911 5.22661L12.5878 4.62936C12.5352 4.61091 12.5 4.56125 12.5 4.5055V4.24521C12.5 4.18946 12.5352 4.1398 12.5878 4.12135L14.2911 3.5241C14.5169 3.44492 14.6945 3.26736 14.7736 3.04155L15.3709 1.33827Z",
                 fill: "currentColor"
             })),
-            dY = () => e.default.createElement("svg", {
+            d3 = () => e.default.createElement("svg", {
                 width: "20",
                 height: "20",
                 viewBox: "0 0 20 20",
@@ -13906,7 +13948,7 @@
                 height: "20",
                 fill: "currentColor"
             }))),
-            dZ = () => e.default.createElement("svg", {
+            d4 = () => e.default.createElement("svg", {
                 width: "20",
                 height: "20",
                 viewBox: "0 0 20 20",
@@ -13916,7 +13958,7 @@
                 d: "M16.2502 5.83382V9.16715H5.27516L8.2585 6.17549L7.0835 5.00049L2.0835 10.0005L7.0835 15.0005L8.2585 13.8255L5.27516 10.8338H17.9168V5.83382H16.2502Z",
                 fill: "currentColor"
             })),
-            d$ = () => e.default.createElement("svg", {
+            d5 = () => e.default.createElement("svg", {
                 width: "20",
                 height: "20",
                 viewBox: "0 0 20 20",
@@ -13928,7 +13970,7 @@
                 d: "M3.97625 5.32135C3.768 5.44159 3.76789 5.74213 3.97605 5.86251L9.68843 9.16608C9.88215 9.27812 10.121 9.27803 10.3146 9.16584L16.0195 5.86076C16.2274 5.74027 16.2272 5.4399 16.0191 5.31972L10.3116 2.0245C10.1182 1.91285 9.87994 1.91285 9.68657 2.0245L3.97625 5.32135ZM17.1158 7.21242C17.1158 6.97165 16.855 6.82133 16.6467 6.94202L10.9358 10.2506C10.7429 10.3624 10.6241 10.5684 10.6241 10.7914V17.3774C10.6241 17.6179 10.8845 17.7683 11.0929 17.648L16.8033 14.3511C16.9967 14.2394 17.1158 14.0331 17.1158 13.8098V7.21242ZM8.90535 17.648C9.11369 17.7683 9.3741 17.618 9.3741 17.3774V10.7888C9.3741 10.5657 9.25515 10.3595 9.062 10.2478L3.35127 6.94517C3.14294 6.82468 2.88232 6.97502 2.88232 7.21569V13.8098C2.88232 14.0331 3.00145 14.2394 3.19482 14.3511L8.90535 17.648ZM10.9366 0.941968C10.3564 0.607031 9.64169 0.607031 9.06157 0.941968L2.56982 4.68998C1.9897 5.02491 1.63232 5.6439 1.63232 6.31378V13.8098C1.63232 14.4797 1.9897 15.0987 2.56982 15.4336L9.06157 19.1816C9.64169 19.5165 10.3564 19.5165 10.9366 19.1816L17.4283 15.4336C18.0084 15.0987 18.3658 14.4797 18.3658 13.8098V6.31378C18.3658 5.6439 18.0084 5.02491 17.4283 4.68998L10.9366 0.941968Z",
                 fill: "currentColor"
             })),
-            d_ = () => e.default.createElement("svg", {
+            d6 = () => e.default.createElement("svg", {
                 width: "20",
                 height: "20",
                 viewBox: "0 0 20 20",
@@ -13975,7 +14017,7 @@
                 height: "20",
                 fill: "currentColor"
             }))),
-            d0 = () => e.default.createElement("svg", {
+            d7 = () => e.default.createElement("svg", {
                 width: "20",
                 height: "21",
                 viewBox: "0 0 20 21",
@@ -13985,7 +14027,7 @@
                 d: "M8.33342 14.25L13.3334 10.5L8.33342 6.75V14.25ZM10.0001 2.16666C5.40008 2.16666 1.66675 5.9 1.66675 10.5C1.66675 15.1 5.40008 18.8333 10.0001 18.8333C14.6001 18.8333 18.3334 15.1 18.3334 10.5C18.3334 5.9 14.6001 2.16666 10.0001 2.16666ZM10.0001 17.1667C6.32508 17.1667 3.33341 14.175 3.33341 10.5C3.33341 6.825 6.32508 3.83333 10.0001 3.83333C13.6751 3.83333 16.6667 6.825 16.6667 10.5C16.6667 14.175 13.6751 17.1667 10.0001 17.1667Z",
                 fill: "currentColor"
             })),
-            d1 = () => e.default.createElement("svg", {
+            d8 = () => e.default.createElement("svg", {
                 width: "20",
                 height: "20",
                 viewBox: "0 0 20 20",
@@ -14014,7 +14056,7 @@
                 height: "19.9994",
                 fill: "currentColor"
             }))),
-            d2 = (0, h.f)()(a => ({
+            d9 = (0, h.f)()(a => ({
                 container: {
                     width: 28,
                     height: 28,
@@ -14028,13 +14070,13 @@
                     height: 28
                 }
             })),
-            d3 = a => {
+            ea = a => {
                 let {
                     universeId: b,
                     name: c = ""
                 } = a, {
                     classes: d
-                } = d2();
+                } = d9();
                 return e.default.createElement("div", {
                     className: d.container
                 }, e.default.createElement(ai.x, {
@@ -14045,13 +14087,13 @@
                     returnPolicy: ai.X.PlaceHolder
                 }))
             },
-            d4 = a => {
+            eb = a => {
                 let {
                     assetId: b,
                     name: c = ""
                 } = a, {
                     classes: d
-                } = d2();
+                } = d9();
                 return e.default.createElement("div", {
                     className: d.container
                 }, e.default.createElement(ai.x, {
@@ -14062,20 +14104,20 @@
                     returnPolicy: ai.X.PlaceHolder
                 }))
             },
-            d5 = {
+            ec = {
                 "/dashboard/creations/experiences": a => {
-                    let b = "experience" === a.hubType || a.path && dE.test(a.path) ? function(a) {
+                    let b = "experience" === a.hubType || a.path && dL.test(a.path) ? function(a) {
                         if (a.entityId) {
                             let b = parseInt(a.entityId, 10);
                             if (!Number.isNaN(b)) return b
                         }
                         if (a.path) {
-                            let b = a.path.match(dE);
+                            let b = a.path.match(dL);
                             if (b) return parseInt(b[1], 10)
                         }
                         return null
                     }(a) : null;
-                    return b ? e.default.createElement(d3, {
+                    return b ? e.default.createElement(ea, {
                         universeId: b,
                         name: a.title
                     }) : e.default.createElement(r.f, null)
@@ -14093,7 +14135,7 @@
                     size: "Medium"
                 }),
                 "/advertise": e.default.createElement(o.f, null),
-                "/store/asset": a => a.documentationContentType === bC.Store && a.storeThumbnailAssetId ? e.default.createElement(d4, {
+                "/store/asset": a => a.documentationContentType === bC.Store && a.storeThumbnailAssetId ? e.default.createElement(eb, {
                     assetId: a.storeThumbnailAssetId,
                     name: a.title
                 }) : e.default.createElement(n.f, null),
@@ -14101,8 +14143,8 @@
                 "/docs": e.default.createElement(m.f, null),
                 "/devforum": e.default.createElement(l.f, null)
             },
-            d6 = e.default.createElement(k.f, null),
-            d7 = e.default.createElement(() => e.default.createElement("svg", {
+            ed = e.default.createElement(k.f, null),
+            ee = e.default.createElement(() => e.default.createElement("svg", {
                 width: "20",
                 height: "21",
                 viewBox: "0 0 20 21",
@@ -14131,31 +14173,31 @@
                 height: "20",
                 fill: "currentColor"
             }))), null),
-            d8 = a => {
+            ef = a => {
                 let {
                     item: b
                 } = a;
                 switch (b.type) {
-                    case dC.Assistant:
-                        return e.default.createElement(dX, null);
-                    case dC.CloudAPI:
-                    case dC.CloudAPI2:
-                    case dC.CloudLegacy:
-                    case dC.CloudFeature:
-                        return e.default.createElement(dY, null);
-                    case dC.EngineAPI:
-                        if (b.documentationSubType === bH.Enum) return e.default.createElement(d_, null);
-                        return e.default.createElement(d$, null);
-                    case dC.EngineAPIMember:
-                        return e.default.createElement(d$, null);
-                    case dC.Forum:
+                    case dJ.Assistant:
+                        return e.default.createElement(d2, null);
+                    case dJ.CloudAPI:
+                    case dJ.CloudAPI2:
+                    case dJ.CloudLegacy:
+                    case dJ.CloudFeature:
+                        return e.default.createElement(d3, null);
+                    case dJ.EngineAPI:
+                        if (b.documentationSubType === bH.Enum) return e.default.createElement(d6, null);
+                        return e.default.createElement(d5, null);
+                    case dJ.EngineAPIMember:
+                        return e.default.createElement(d5, null);
+                    case dJ.Forum:
                         return e.default.createElement(l.f, null);
-                    case dC.Videos:
-                        return e.default.createElement(d0, null);
-                    case dC.Markdown:
-                    case dC.ReleaseNote:
+                    case dJ.Videos:
+                        return e.default.createElement(d7, null);
+                    case dJ.Markdown:
+                    case dJ.ReleaseNote:
                     default:
-                        if (!b.path) return d7;
+                        if (!b.path) return ee;
                         var c = (function(a) {
                             try {
                                 return new URL(a).pathname
@@ -14163,17 +14205,17 @@
                                 return a.split("?")[0]
                             }
                         })(b.path).replace(/\/$/, "") || "/";
-                        if ("/" === c) return d6;
+                        if ("/" === c) return ed;
                         let d = c.split("/");
                         for (; d.length > 1;) {
-                            let a = d5[d.join("/")];
+                            let a = ec[d.join("/")];
                             if (a) return "function" == typeof a ? a(b) : a;
                             d.pop()
                         }
-                        return d7
+                        return ee
                 }
             },
-            d9 = function() {
+            eg = function() {
                 let a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 1;
                 return 1 === a ? {
                     overflow: "hidden",
@@ -14189,7 +14231,7 @@
                     boxOrient: "vertical"
                 }
             },
-            ea = (0, h.f)()((a, b) => ({
+            eh = (0, h.f)()((a, b) => ({
                 listItem: {
                     fontSize: 14,
                     padding: "8px 16px",
@@ -14229,13 +14271,13 @@
                     margin: 0,
                     lineHeight: 1.4,
                     maxWidth: "calc(100% - 32px)",
-                    ...d9(1)
+                    ...eg(1)
                 },
                 listItemTitle: {
                     maxWidth: "calc(100% - 32px)",
                     display: "inline-block",
                     verticalAlign: "middle",
-                    ...d9(1)
+                    ...eg(1)
                 },
                 listItemTitleInline: {
                     display: "inline"
@@ -14245,7 +14287,7 @@
                     maxWidth: "calc(100% - 32px)",
                     display: "inline-block",
                     verticalAlign: "middle",
-                    ...d9(1)
+                    ...eg(1)
                 },
                 listItemLabel: {
                     fontSize: 12,
@@ -14254,7 +14296,7 @@
                     verticalAlign: "middle",
                     lineHeight: "20px",
                     maxWidth: "calc(100% - 32px)",
-                    ...d9(1)
+                    ...eg(1)
                 },
                 listItemLabelInline: {
                     fontSize: 12,
@@ -14283,7 +14325,7 @@
                     left: 0
                 }
             })),
-            eb = (0, h.f)()(() => ({
+            ei = (0, h.f)()(() => ({
                 container: {
                     display: "inline-flex",
                     maxWidth: "100%",
@@ -14308,19 +14350,19 @@
                     fontWeight: 1e3
                 }
             })),
-            ec = ["strong"],
-            ed = ["class"],
-            ee = a => a ? be.sanitize(a, {
-                ALLOWED_TAGS: ec,
-                ALLOWED_ATTR: ed
+            ej = ["strong"],
+            ek = ["class"],
+            el = a => a ? be.sanitize(a, {
+                ALLOWED_TAGS: ej,
+                ALLOWED_ATTR: ek
             }) : "",
-            ef = a => {
+            em = a => {
                 var b;
                 let {
                     item: c
                 } = a, d, f, {
                     classes: h
-                } = eb(), {
+                } = ei(), {
                     breadcrumb: i,
                     detailText: j,
                     detailHtml: k
@@ -14336,7 +14378,7 @@
                     breadcrumb: d,
                     detailText: "",
                     detailHtml: ""
-                }), l = (0, e.useMemo)(() => ee(k), [k]), m = !!j || !!l, n = a => j ? e.default.createElement("span", {
+                }), l = (0, e.useMemo)(() => el(k), [k]), m = !!j || !!l, n = a => j ? e.default.createElement("span", {
                     className: a
                 }, j) : e.default.createElement("span", {
                     className: a,
@@ -14359,7 +14401,7 @@
                         className: h.fixed
                     }, "".concat(g.$).concat(b)), e.default.createElement("span", {
                         className: h.boldSeparator
-                    }, dF), n(h.fixed))
+                    }, dM), n(h.fixed))
                 }
                 return e.default.createElement("span", {
                     className: h.container
@@ -14367,9 +14409,9 @@
                     className: h.shrinkable
                 }, i), e.default.createElement("span", {
                     className: h.boldSeparator
-                }, dF), n(h.fixed))
+                }, dM), n(h.fixed))
             },
-            eg = e.default.memo(a => {
+            en = e.default.memo(a => {
                 var b, c, f;
                 let {
                     item: g,
@@ -14379,23 +14421,23 @@
                     onKeyboardModifierDetected: l
                 } = a, m = (0, e.useRef)(null), {
                     onKeyDownSearch: n
-                } = dp(m), [o, p] = (0, e.useState)(i), {
+                } = dv(m), [o, p] = (0, e.useState)(i), {
                     classes: q,
                     cx: r
-                } = ea({
+                } = eh({
                     isSecondaryActionNonInteractive: !(null == o ? void 0 : o.onClick)
                 }), {
                     translate: y
                 } = (0, d.A)(), {
                     robloxSiteDomain: z
-                } = ci(), A = "".concat(cf(z), "/docs"), B = (0, e.useMemo)(() => dH(g, y), [g, y]), C = (0, e.useMemo)(() => {
+                } = co(), A = "".concat(cl(z), "/docs"), B = (0, e.useMemo)(() => dO(g, y), [g, y]), C = (0, e.useMemo)(() => {
                     var a;
                     return !!(null != (a = g.hubBreadcrumb) ? a : g.authorName)
-                }, [g]), D = (0, e.useMemo)(() => ee(g.title), [g.title]), E = (0, e.useMemo)(() => ee(g.description), [g.description]), F = C ? e.default.createElement(j.f, {
+                }, [g]), D = (0, e.useMemo)(() => el(g.title), [g.title]), E = (0, e.useMemo)(() => el(g.description), [g.description]), F = C ? e.default.createElement(j.f, {
                     variant: "body2",
                     color: "inherit",
                     className: q.listItemDescription
-                }, e.default.createElement(ef, {
+                }, e.default.createElement(em, {
                     item: g
                 })) : g.documentationSubType === bJ.RobloxStaff || g.documentationSubType === bJ.CommunityResources || g.documentationSubType === bJ.CommunityTutorials ? e.default.createElement(j.f, {
                     variant: "body2",
@@ -14403,7 +14445,7 @@
                     className: q.listItemDescription
                 }, (null == (c = g.author) ? void 0 : c.name) ? y("Label.PostedBy", {
                     authorName: null == (f = g.author) ? void 0 : f.name
-                }) : "") : g.documentationSubType === bJ.Announcements ? e.default.createElement(dW, {
+                }) : "") : g.documentationSubType === bJ.Announcements ? e.default.createElement(d1, {
                     utcTime: g.updatedAtUtc,
                     locale: null != k ? k : d.v.English,
                     fallbackText: g.translatedCategoryDisplayText
@@ -14427,20 +14469,20 @@
                     key: g.id,
                     ref: m,
                     tabIndex: 0,
-                    "data-search-navigation-element": dk.ListItem,
+                    "data-search-navigation-element": dr.ListItem,
                     onFocus: () => {
                         p({
-                            Icon: dZ
+                            Icon: d4
                         })
                     },
                     onBlur: () => {
                         p(i)
                     },
                     onKeyDown: a => {
-                        let b = dy(a, !0);
-                        if (di(a)) {
+                        let b = dE(a, !0);
+                        if (dp(a)) {
                             var c, d;
-                            if (a.preventDefault(), a.stopPropagation(), dz(b) && l && g.path) {
+                            if (a.preventDefault(), a.stopPropagation(), dG(b) && l && g.path) {
                                 l(b);
                                 let a = (null == (d = g.path) ? void 0 : d.startsWith("http")) ? g.path : "".concat(A).concat(g.path);
                                 window.open(a, "_blank", "noopener,noreferrer");
@@ -14459,7 +14501,7 @@
                     "aria-hidden": "true"
                 }, e.default.createElement("div", {
                     className: q.iconContainer
-                }, e.default.createElement(d8, {
+                }, e.default.createElement(ef, {
                     item: g
                 }))), e.default.createElement(u.f, {
                     className: q.listItemText,
@@ -14505,8 +14547,8 @@
                     "aria-hidden": "true"
                 })))
             });
-        eg.displayName = "SearchListItem";
-        let eh = e.default.memo(a => {
+        en.displayName = "SearchListItem";
+        let eo = e.default.memo(a => {
             var b, c, f, g, h, i, j;
             let {
                 item: k,
@@ -14519,10 +14561,10 @@
                 translate: C
             } = (0, d.A)(), {
                 targetLocale: D
-            } = (0, e.useContext)(dN), {
+            } = (0, e.useContext)(dU), {
                 currentProduct: E,
                 eventLogger: F
-            } = ci(), G = (0, e.useRef)(null);
+            } = co(), G = (0, e.useRef)(null);
             j = p ? {
                 currentProduct: E,
                 locale: D,
@@ -14575,27 +14617,29 @@
                     b.unobserve(a), b.disconnect(), B.cancel()
                 }
             }, [G, s, t, B]);
-            let H = (0, e.useMemo)(() => dH(k, C), [k, C]),
-                I = k.documentationContentType !== bC.Store && (null == (h = k.path) ? void 0 : h.startsWith("http"));
+            let H = (0, e.useMemo)(() => dO(k, C), [k, C]),
+                I = k.documentationContentType !== bC.Store && (null == (h = k.path) ? void 0 : h.startsWith("http")),
+                J = (0, e.useMemo)(() => dF(a => l(k, a)), [k, l]);
             return e.default.createElement("div", {
                 ref: G,
                 "data-search-result-url": null != (f = null == (i = k.resultRef) ? void 0 : i.url) ? f : k.path
-            }, e.default.createElement(dU, {
+            }, e.default.createElement(d_, {
                 tabIndex: -1,
                 href: null != (g = k.path) ? g : "",
                 onClick: a => {
-                    dw(a) ? l(k, dy(a, !1)) : l(k, bR.KeyboardEnter)
+                    dC(a) ? l(k, dE(a, !1)) : l(k, bR.KeyboardEnter)
                 },
+                onAuxClick: J,
                 isDocSiteUrl: k.documentationContentType !== bC.CreatorHub,
                 skipLocalePrefix: !0,
                 target: I ? "_blank" : void 0,
                 rel: I ? "noopener noreferrer" : void 0,
-                "aria-label": null != n ? n : dJ(k, H, C),
+                "aria-label": null != n ? n : dQ(k, H, C),
                 style: {
                     textDecoration: "none",
                     color: "inherit"
                 }
-            }, e.default.createElement(eg, {
+            }, e.default.createElement(en, {
                 item: k,
                 className: m,
                 endAdornment: I ? {
@@ -14607,8 +14651,8 @@
                 }
             })))
         });
-        eh.displayName = "SearchListItemLink";
-        let ei = e.default.memo(a => {
+        eo.displayName = "SearchListItemLink";
+        let ep = e.default.memo(a => {
             let {
                 item: b,
                 className: c,
@@ -14626,28 +14670,29 @@
                     a.stopPropagation(), a.preventDefault(), g(b.id)
                 },
                 onKeyDown: a => {
-                    di(a) && g(b.id)
+                    dp(a) && g(b.id)
                 }
-            }), [b.id, b.title, g, i]), k = (0, e.useMemo)(() => dH(b, i), [b, i]), l = null != h ? h : dJ(b, k, i);
+            }), [b.id, b.title, g, i]), k = (0, e.useMemo)(() => dF(a => f(b, a)), [b, f]), l = (0, e.useMemo)(() => dO(b, i), [b, i]), m = null != h ? h : dQ(b, l, i);
             return e.default.createElement("a", {
                 tabIndex: -1,
                 href: b.path,
                 onClick: a => {
-                    dw(a) ? f(b, dy(a, !1)) : f(b, bR.KeyboardEnter)
+                    dC(a) ? f(b, dE(a, !1)) : f(b, bR.KeyboardEnter)
                 },
-                "aria-label": l,
+                onAuxClick: k,
+                "aria-label": m,
                 style: {
                     textDecoration: "none",
                     color: "inherit"
                 }
-            }, e.default.createElement(eg, {
+            }, e.default.createElement(en, {
                 item: b,
                 className: c,
                 endAdornment: j
             }))
         });
-        ei.displayName = "RecentlyVisitedItem";
-        let ej = (0, h.f)()(() => ({
+        ep.displayName = "RecentlyVisitedItem";
+        let eq = (0, h.f)()(() => ({
                 sectionTitleContainer: {
                     alignItems: "center",
                     display: "flex",
@@ -14681,7 +14726,7 @@
                     padding: "4px"
                 }
             })),
-            ek = a => {
+            er = a => {
                 let {
                     showAllResultsButton: b = !1,
                     isTitleClickable: c,
@@ -14696,7 +14741,7 @@
                 } = a, {
                     classes: o,
                     cx: p
-                } = ej(), {
+                } = eq(), {
                     translate: q
                 } = (0, d.A)(), {
                     visibleCount: r,
@@ -14739,12 +14784,12 @@
                 }(g.length), u = (0, e.useMemo)(() => g.slice(0, r), [g, r]), v = (0, e.useCallback)((a, b) => {
                     k(a, b)
                 }, [k]);
-                !c || b || h || cn("SearchList: onClickTitle is required when isTitleClickable is true");
+                !c || b || h || ct("SearchList: onClickTitle is required when isTitleClickable is true");
                 let w = a => {
-                        dw(a) ? null == h || h(bR.ClickCategoryTitle) : null == h || h(bR.KeyboardEnterCategoryTitle)
+                        dC(a) ? null == h || h(bR.ClickCategoryTitle) : null == h || h(bR.KeyboardEnterCategoryTitle)
                     },
                     y = a => {
-                        dw(a) ? null == i || i(bR.ClickCategoryTitle) : null == i || i(bR.KeyboardEnterCategoryTitle)
+                        dC(a) ? null == i || i(bR.ClickCategoryTitle) : null == i || i(bR.KeyboardEnterCategoryTitle)
                     };
                 return e.default.createElement(e.default.Fragment, null, !b && f && e.default.createElement("div", {
                     className: p(o.sectionTitleContainer, {
@@ -14780,22 +14825,22 @@
                     onClick: c ? y : void 0
                 }, null != n ? n : q("Label.AllResults") || "All Results")), e.default.createElement(C.f, {
                     className: o.listContainer,
-                    "data-list-container": dj.List,
+                    "data-list-container": dq.List,
                     tabIndex: -1
-                }, u.map((a, b) => l ? e.default.createElement(ei, {
+                }, u.map((a, b) => l ? e.default.createElement(ep, {
                     key: a.id,
                     item: a,
                     onClickItem: v,
                     onRemove: l,
                     className: a.className,
                     ariaLabel: a.ariaLabel
-                }) : e.default.createElement(eh, {
+                }) : e.default.createElement(eo, {
                     key: a.id,
                     item: a,
                     onClickItem: v,
                     className: a.className,
                     ariaLabel: a.ariaLabel,
-                    endAdornment: dG,
+                    endAdornment: dN,
                     impressionContext: m ? {
                         ...m,
                         rank: b
@@ -14808,7 +14853,7 @@
                     }
                 })))
             },
-            el = a => {
+            es = a => {
                 let {
                     isContentTypeFilterDefault: b,
                     searchListItems: c,
@@ -14822,14 +14867,14 @@
                     query: m
                 } = a, {
                     setExclusions: n
-                } = (0, e.useContext)(dP), {
+                } = (0, e.useContext)(dW), {
                     translate: o
                 } = (0, d.A)(), {
                     displayFilter: p,
                     isFilterDefault: q,
                     isDocSiteContext: r,
                     maxResultsPerCategory: s
-                } = (0, e.useContext)(dg);
+                } = (0, e.useContext)(dm);
                 (0, e.useEffect)(() => {
                     n(Object.values(c).flat().map(a => a.title))
                 }, [c, n]);
@@ -14840,7 +14885,7 @@
                     }, {}), [c]),
                     u = (0, e.useMemo)(() => Object.keys(c), [c]),
                     v = (0, e.useMemo)(() => u.reduce((a, b) => {
-                        let c = dt.find(a => a.value === b);
+                        let c = dz.find(a => a.value === b);
                         return c && (a[b] = c), a
                     }, {}), [u]),
                     w = l && m ? {
@@ -14848,7 +14893,7 @@
                         query: m
                     } : void 0,
                     x = p === bD && r ? o("Label.AllLearnResults") || "All Learn Results" : void 0,
-                    y = ds.find(a => a.value === bE),
+                    y = dy.find(a => a.value === bE),
                     z = !!f && f.length > 0,
                     A = (0, e.useMemo)(() => f ? function(a) {
                         let b = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 2,
@@ -14868,10 +14913,10 @@
                     if (q) {
                         let a = Object.keys(t).filter(a => "Hub" === a || a === bD).map(a => {
                             let b = t[a],
-                                c = ds.find(b => b.value === a);
+                                c = dy.find(b => b.value === a);
                             if (!c || !b || 0 === b.length) return null;
                             let d = s ? b.slice(0, s) : b;
-                            return e.default.createElement(ek, {
+                            return e.default.createElement(er, {
                                 key: a,
                                 isTitleClickable: !0,
                                 items: d,
@@ -14885,7 +14930,7 @@
                         return e.default.createElement(e.default.Fragment, null, a, (a => {
                             if (!z || !y || !f) return null;
                             let b = s ? f.slice(0, s) : f;
-                            return e.default.createElement(ek, {
+                            return e.default.createElement(er, {
                                 key: a,
                                 isTitleClickable: !0,
                                 items: b,
@@ -14897,7 +14942,7 @@
                             })
                         })("store-default"))
                     }
-                    if (p === bE) return z && y && f ? e.default.createElement(ek, {
+                    if (p === bE) return z && y && f ? e.default.createElement(er, {
                         key: "store",
                         isTitleClickable: !0,
                         items: A,
@@ -14909,8 +14954,8 @@
                     }) : null;
                     if ("Hub" === p) {
                         let b = null != (a = t.Hub) ? a : [],
-                            c = ds.find(a => "Hub" === a.value);
-                        return 0 === b.length ? null : e.default.createElement(ek, {
+                            c = dy.find(a => "Hub" === a.value);
+                        return 0 === b.length ? null : e.default.createElement(er, {
                             key: "hub",
                             isTitleClickable: !0,
                             items: b,
@@ -14925,7 +14970,7 @@
                         if (r) return u.map(a => {
                             let d = c[a],
                                 f = v[a];
-                            return f && d ? e.default.createElement(ek, {
+                            return f && d ? e.default.createElement(er, {
                                 key: a,
                                 isTitleClickable: !0,
                                 items: d,
@@ -14939,8 +14984,8 @@
                             }) : null
                         });
                         let a = null != (l = t[bD]) ? l : [],
-                            d = ds.find(a => a.value === bD);
-                        return 0 === a.length ? null : e.default.createElement(ek, {
+                            d = dy.find(a => a.value === bD);
+                        return 0 === a.length ? null : e.default.createElement(er, {
                             key: "learn",
                             isTitleClickable: !0,
                             items: a,
@@ -14954,7 +14999,7 @@
                     return u.map(a => {
                         let d = c[a],
                             f = v[a];
-                        return f && d ? e.default.createElement(ek, {
+                        return f && d ? e.default.createElement(er, {
                             key: a,
                             isTitleClickable: !0,
                             items: d,
@@ -14968,7 +15013,7 @@
                     })
                 })())
             },
-            em = (0, h.f)()((a, b) => {
+            et = (0, h.f)()((a, b) => {
                 let {
                     isSearchContentNothing: c = !1
                 } = b;
@@ -15037,7 +15082,7 @@
                     }
                 }
             }),
-            en = (0, h.f)()(() => ({
+            eu = (0, h.f)()(() => ({
                 filterChipsSection: {
                     display: "flex",
                     flexDirection: "column"
@@ -15052,58 +15097,58 @@
                     padding: "8px 16px"
                 }
             })),
-            eo = a => {
+            ev = a => {
                 let {
                     filter: b,
                     onClickFilter: c,
                     translate: d
                 } = a, f = (0, e.useRef)(null), {
                     onKeyDownSearch: g
-                } = dp(f);
+                } = dv(f);
                 return e.default.createElement(v.f, {
                     ref: f,
                     label: d("".concat(b.translationKey)) || b.fallbackLabel,
                     size: "small",
                     color: "secondary",
                     tabIndex: 0,
-                    "data-search-navigation-element": dk.Chip,
+                    "data-search-navigation-element": dr.Chip,
                     onClick: a => {
-                        dw(a) && c(b, bR.ClickCategoryPill)
+                        dC(a) && c(b, bR.ClickCategoryPill)
                     },
                     onKeyDown: a => {
-                        di(a) ? (a.preventDefault(), a.stopPropagation(), c(b, bR.KeyboardEnterCategoryPill)) : g(a)
+                        dp(a) ? (a.preventDefault(), a.stopPropagation(), c(b, bR.KeyboardEnterCategoryPill)) : g(a)
                     }
                 })
             },
-            ep = a => {
+            ew = a => {
                 let {
                     filter: b,
                     onClickFilter: c,
                     translate: d
                 } = a, f = (0, e.useRef)(null), {
                     onKeyDownSearch: g
-                } = dp(f);
+                } = dv(f);
                 return e.default.createElement(v.f, {
                     ref: f,
                     label: d("".concat(b.translationKey)) || b.fallbackLabel,
                     size: "small",
                     color: "secondary",
                     tabIndex: 0,
-                    "data-search-navigation-element": dk.Chip,
+                    "data-search-navigation-element": dr.Chip,
                     onClick: a => {
-                        dw(a) && c(b, bR.ClickCategoryPill)
+                        dC(a) && c(b, bR.ClickCategoryPill)
                     },
                     onKeyDown: a => {
-                        di(a) ? (a.preventDefault(), a.stopPropagation(), c(b, bR.KeyboardEnterCategoryPill)) : g(a)
+                        dp(a) ? (a.preventDefault(), a.stopPropagation(), c(b, bR.KeyboardEnterCategoryPill)) : g(a)
                     }
                 })
             },
-            eq = a => {
+            ex = a => {
                 let {
                     onClickFilter: b
                 } = a, {
                     classes: c
-                } = en(), {
+                } = eu(), {
                     translate: f
                 } = (0, d.A)();
                 return e.default.createElement("div", {
@@ -15115,20 +15160,20 @@
                     className: c.filterChipsSectionTitle
                 }, f("Label.FilterByCategory") || "Filter by category"), e.default.createElement("div", {
                     className: c.filterChips,
-                    "data-filter-chips-container": dj.Chips
-                }, dt.map(a => e.default.createElement(eo, {
+                    "data-filter-chips-container": dq.Chips
+                }, dz.map(a => e.default.createElement(ev, {
                     key: a.value,
                     filter: a,
                     onClickFilter: b,
                     translate: f
                 }))))
             },
-            er = a => {
+            ey = a => {
                 let {
                     onClickFilter: b
                 } = a, {
                     classes: c
-                } = en(), {
+                } = eu(), {
                     translate: f
                 } = (0, d.A)();
                 return e.default.createElement("div", {
@@ -15140,15 +15185,15 @@
                     className: c.filterChipsSectionTitle
                 }, f("Label.FilterByCategory") || "Filter by category"), e.default.createElement("div", {
                     className: c.filterChips,
-                    "data-filter-chips-container": dj.Chips
-                }, ds.map(a => e.default.createElement(ep, {
+                    "data-filter-chips-container": dq.Chips
+                }, dy.map(a => e.default.createElement(ew, {
                     key: a.value,
                     filter: a,
                     onClickFilter: b,
                     translate: f
                 }))))
             },
-            es = [{
+            ez = [{
                 id: "3d",
                 translationKey: "Label.Store3DAssets",
                 fallbackLabel: "3D Assets",
@@ -15283,11 +15328,11 @@
                 }))
             }];
 
-        function et(a, b, c) {
+        function eA(a, b, c) {
             let d = c.trim();
             return d ? "".concat(a).concat(b, "?keyword=").concat(encodeURIComponent(d)) : "".concat(a).concat(b)
         }
-        let eu = (0, h.f)()(a => ({
+        let eB = (0, h.f)()(a => ({
                 row: {
                     display: "flex",
                     alignItems: "center",
@@ -15340,43 +15385,44 @@
                     lineHeight: 0
                 }
             })),
-            ev = a => {
+            eC = a => {
                 let {
                     query: b,
                     onClickItem: c
                 } = a, {
                     robloxSiteDomain: f
-                } = ci(), {
+                } = co(), {
                     translate: g
                 } = (0, d.A)(), {
                     classes: h
-                } = eu(), i = (0, e.useRef)(null), {
+                } = eB(), i = (0, e.useRef)(null), {
                     onKeyDownSearch: k
-                } = dp(i), [l, m] = (0, e.useState)(!1), n = b.trim(), o = et(cf(f), "/store/models", b);
+                } = dv(i), [l, m] = (0, e.useState)(!1), n = b.trim(), o = eA(cl(f), "/store/models", b), p = (0, e.useMemo)(() => dF(a => c(o, a)), [o, c]);
                 if (!n) return null;
-                let p = g("Label.InStoreSuffix") || "in Store",
-                    q = g("Label.SearchInStoreAriaLabel", {
+                let q = g("Label.InStoreSuffix") || "in Store",
+                    r = g("Label.SearchInStoreAriaLabel", {
                         query: n
                     }) || "Search for ".concat(n, " in the Creator Store");
                 return e.default.createElement("a", {
                     ref: i,
                     href: o,
                     tabIndex: 0,
-                    "data-search-navigation-element": dk.ListItem,
+                    "data-search-navigation-element": dr.ListItem,
                     onClick: a => {
-                        c(o, dw(a) ? dy(a, !1) : bR.KeyboardEnter)
+                        c(o, dC(a) ? dE(a, !1) : bR.KeyboardEnter)
                     },
+                    onAuxClick: p,
                     onKeyDown: k,
                     onFocus: () => m(!0),
                     onBlur: () => m(!1),
-                    "aria-label": q,
+                    "aria-label": r,
                     className: h.row
                 }, e.default.createElement("span", {
                     className: h.iconContainer,
                     "aria-hidden": "true"
                 }, e.default.createElement("span", {
                     className: h.iconInner
-                }, e.default.createElement(d1, null))), e.default.createElement(j.f, {
+                }, e.default.createElement(d8, null))), e.default.createElement(j.f, {
                     variant: "body2",
                     component: "span",
                     className: h.label
@@ -15384,13 +15430,13 @@
                     className: h.query
                 }, n), " ", e.default.createElement("span", {
                     className: h.suffix
-                }, p)), l && e.default.createElement("span", {
+                }, q)), l && e.default.createElement("span", {
                     className: h.endAdornment,
                     "aria-hidden": "true"
-                }, e.default.createElement(dZ, null)))
+                }, e.default.createElement(d4, null)))
             };
 
-        function ew(a) {
+        function eD(a) {
             var b, c, d, e;
             let f, h, i, j = a.metadata,
                 {
@@ -15428,8 +15474,8 @@
                 hubBreadcrumb: l
             }
         }
-        let ex = {
-                getRecentlyVisited: async a => (await g.C.getRecentlyVisited(a)).map(ew),
+        let eE = {
+                getRecentlyVisited: async a => (await g.C.getRecentlyVisited(a)).map(eD),
                 async addToRecentlyVisited(a) {
                     if (!a.path) return;
                     let b = function(a) {
@@ -15486,13 +15532,13 @@
                     return await g.C.removeFromRecentlyVisited(a), this.getRecentlyVisited()
                 }
             },
-            ey = (0, h.f)()(() => ({
+            eF = (0, h.f)()(() => ({
                 emptyDiv: {
                     marginTop: "-8px",
                     height: "0px"
                 }
             }));
-        var ez = e.default.memo(a => {
+        var eG = e.default.memo(a => {
             let {
                 impressionRef: b,
                 locale: c,
@@ -15503,12 +15549,12 @@
             } = (0, d.A)(), {
                 currentProduct: i,
                 eventLogger: j
-            } = ci(), [k, l] = (0, e.useState)([]), {
+            } = co(), [k, l] = (0, e.useState)([]), {
                 classes: m
-            } = ey();
+            } = eF();
             return (0, e.useEffect)(() => {
                 (async () => {
-                    l(await ex.getRecentlyVisited())
+                    l(await eE.getRecentlyVisited())
                 })()
             }, []), (0, e.useEffect)(() => {
                 g && 0 !== k.length && b.current !== g && (b.current = g, (a => {
@@ -15538,7 +15584,7 @@
                     currentProduct: i,
                     searchSessionId: g
                 }))
-            }, [g, k, b, c, i, j]), k.length > 0 ? e.default.createElement(ek, {
+            }, [g, k, b, c, i, j]), k.length > 0 ? e.default.createElement(er, {
                 title: h("Label.RecentlyVisited"),
                 isTitleClickable: !1,
                 items: k,
@@ -15578,7 +15624,7 @@
                         currentProduct: i,
                         searchSessionId: g
                     }), (async a => {
-                        l(await ex.removeFromRecentlyVisited(a))
+                        l(await eE.removeFromRecentlyVisited(a))
                     })(a)
                 },
                 onClickItem: (a, b) => {
@@ -15621,7 +15667,7 @@
                 className: m.emptyDiv
             })
         });
-        let eA = (0, h.f)()(a => ({
+        let eH = (0, h.f)()(a => ({
                 container: {
                     paddingBottom: "6px"
                 },
@@ -15630,10 +15676,10 @@
                     margin: "6px 12px"
                 }
             })),
-            eB = () => {
+            eI = () => {
                 let {
                     classes: a
-                } = eA();
+                } = eH();
                 return e.default.createElement(D.f, {
                     container: !0,
                     direction: "column",
@@ -15649,7 +15695,7 @@
                     className: a.skeleton
                 }))))
             },
-            eC = (0, h.f)()(a => ({
+            eJ = (0, h.f)()(a => ({
                 section: {
                     display: "flex",
                     flexDirection: "column"
@@ -15696,7 +15742,7 @@
                     color: a.palette.content.standard
                 }
             })),
-            eD = a => {
+            eK = a => {
                 let {
                     id: b,
                     href: c,
@@ -15708,20 +15754,26 @@
                     onClickItem: k
                 } = a, l = (0, e.useRef)(null), {
                     onKeyDownSearch: m
-                } = dp(l);
+                } = dv(l), n = (0, e.useMemo)(() => dF(a => k({
+                    id: b,
+                    label: d,
+                    href: c,
+                    index: g
+                }, a)), [b, d, c, g, k]);
                 return e.default.createElement("a", {
                     ref: l,
                     href: c,
                     tabIndex: 0,
-                    "data-search-navigation-element": dk.ListItem,
+                    "data-search-navigation-element": dr.ListItem,
                     onClick: a => {
                         k({
                             id: b,
                             label: d,
                             href: c,
                             index: g
-                        }, dw(a) ? dy(a, !1) : bR.KeyboardEnter)
+                        }, dC(a) ? dE(a, !1) : bR.KeyboardEnter)
                     },
+                    onAuxClick: n,
                     onKeyDown: m,
                     "aria-label": f,
                     className: i.tile
@@ -15734,17 +15786,17 @@
                     className: i.tileLabel
                 }, d))
             },
-            eE = a => {
+            eL = a => {
                 let {
                     query: b,
                     onClickItem: c
                 } = a, {
                     robloxSiteDomain: f
-                } = ci(), {
+                } = co(), {
                     translate: g
                 } = (0, d.A)(), {
                     classes: h
-                } = eC(), i = cf(f);
+                } = eJ(), i = cl(f);
                 return e.default.createElement("div", {
                     className: h.section
                 }, e.default.createElement(j.f, {
@@ -15754,13 +15806,13 @@
                     className: h.sectionTitle
                 }, g("Label.FilterByCategory") || "Filter by category"), e.default.createElement("div", {
                     className: h.tileGrid
-                }, es.map((a, d) => {
+                }, ez.map((a, d) => {
                     let f = g(a.translationKey) || a.fallbackLabel,
-                        j = et(i, a.storePath, b),
+                        j = eA(i, a.storePath, b),
                         k = g("Label.StoreCategoryTileAriaLabel", {
                             category: f
                         }) || "".concat(f, " in the Creator Store");
-                    return e.default.createElement(eD, {
+                    return e.default.createElement(eK, {
                         key: a.id,
                         id: a.id,
                         href: j,
@@ -15773,16 +15825,16 @@
                     })
                 })))
             };
-        var eF = ((bo = {}).Hidden = "Hidden", bo.NotReplicated = "NotReplicated", bo.ReadOnly = "ReadOnly", bo.NotScriptable = "NotScriptable", bo.NotBrowsable = "NotBrowsable", bo.NotCreatable = "NotCreatable", bo.CanYield = "CanYield", bo.Yields = "Yields", bo.NoYield = "NoYield", bo.Service = "Service", bo.PlayerReplicated = "PlayerReplicated", bo.OpenCloudSecurity = "OpenCloudSecurity", bo.PluginSecurity = "PluginSecurity", bo.CustomLuaState = "CustomLuaState", bo.Deprecated = "Deprecated", bo.Settings = "Settings", bo.UserSettings = "UserSettings", bo),
-            eG = ((bp = {}).OutputOnly = "OutputOnly", bp.InputOnly = "InputOnly", bp.Required = "Required", bp.Immutable = "Immutable", bp.Deprecated = "Deprecated", bp.Beta = "Beta", bp.Experimental = "Experimental", bp.Stable = "Stable", bp.RecommendedAlternatives = "RecommendedAlternatives", bp);
-        let eH = a => {
+        var eM = ((bo = {}).Hidden = "Hidden", bo.NotReplicated = "NotReplicated", bo.ReadOnly = "ReadOnly", bo.NotScriptable = "NotScriptable", bo.NotBrowsable = "NotBrowsable", bo.NotCreatable = "NotCreatable", bo.CanYield = "CanYield", bo.Yields = "Yields", bo.NoYield = "NoYield", bo.Service = "Service", bo.PlayerReplicated = "PlayerReplicated", bo.OpenCloudSecurity = "OpenCloudSecurity", bo.PluginSecurity = "PluginSecurity", bo.CustomLuaState = "CustomLuaState", bo.Deprecated = "Deprecated", bo.Settings = "Settings", bo.UserSettings = "UserSettings", bo),
+            eN = ((bp = {}).OutputOnly = "OutputOnly", bp.InputOnly = "InputOnly", bp.Required = "Required", bp.Immutable = "Immutable", bp.Deprecated = "Deprecated", bp.Beta = "Beta", bp.Experimental = "Experimental", bp.Stable = "Stable", bp.RecommendedAlternatives = "RecommendedAlternatives", bp);
+        let eO = a => {
                 let b = String(a).toLowerCase();
-                return b === eF.Deprecated.toLowerCase() || b === eG.Deprecated.toLowerCase()
+                return b === eM.Deprecated.toLowerCase() || b === eN.Deprecated.toLowerCase()
             },
-            eI = a => a.map(a => {
+            eP = a => a.map(a => {
                 var b;
                 let c, d, e, f, h = a.documentationContentType;
-                h === bC.LuaAPI ? c = dC.EngineAPI : h === bC.CloudAPI ? c = dC.CloudAPI : h === bC.DevForum ? c = dC.Forum : h === bC.Video ? c = dC.Videos : (bC.Article, c = dC.Markdown);
+                h === bC.LuaAPI ? c = dJ.EngineAPI : h === bC.CloudAPI ? c = dJ.CloudAPI : h === bC.DevForum ? c = dJ.Forum : h === bC.Video ? c = dJ.Videos : (bC.Article, c = dJ.Markdown);
                 let i = h === bC.CreatorHub,
                     {
                         displayTitle: j,
@@ -15812,7 +15864,7 @@
                     authorName: n
                 }
             }),
-            eJ = (a, b) => {
+            eQ = (a, b) => {
                 var c, d;
                 let e = {},
                     f = [];
@@ -15828,7 +15880,7 @@
                     k = 0;
                 for (let a of f) {
                     let b = (null != (d = e[a]) ? d : []).slice(0, h);
-                    i[a] = b, j[a] = eI(b), k += b.length
+                    i[a] = b, j[a] = eP(b), k += b.length
                 }
                 return {
                     resultsByContentType: i,
@@ -15837,11 +15889,11 @@
                     numberOfItems: k
                 }
             },
-            eK = e.useLayoutEffect,
-            eL = {},
-            eM = {},
-            eN = (a, b) => "".concat(a, "-").concat(b),
-            eO = e.default.memo(a => {
+            eR = e.useLayoutEffect,
+            eS = {},
+            eT = {},
+            eU = (a, b) => "".concat(a, "-").concat(b),
+            eV = e.default.memo(a => {
                 let {
                     recommendation: b,
                     onClickRecommendation: c,
@@ -15849,23 +15901,23 @@
                     translate: f
                 } = a, g = (0, e.useRef)(null), {
                     onKeyDownSearch: h
-                } = dp(g), [i, k] = (0, e.useState)(dG);
+                } = dv(g), [i, k] = (0, e.useState)(dN);
                 return e.default.createElement(s.f, {
                     key: b,
                     ref: g,
                     className: d.listItem,
                     tabIndex: 0,
-                    "data-search-navigation-element": dk.ListItem,
+                    "data-search-navigation-element": dr.ListItem,
                     onKeyDown: a => {
-                        di(a) ? c(b) : h(a)
+                        dp(a) ? c(b) : h(a)
                     },
                     onFocus: () => {
                         k({
-                            Icon: dZ
+                            Icon: d4
                         })
                     },
                     onBlur: () => {
-                        k(dG)
+                        k(dN)
                     },
                     onClick: () => {
                         c(b)
@@ -15873,7 +15925,7 @@
                 }, e.default.createElement(t.f, {
                     className: d.listItemIcon,
                     "aria-hidden": "true"
-                }, e.default.createElement(d1, null)), e.default.createElement(u.f, {
+                }, e.default.createElement(d8, null)), e.default.createElement(u.f, {
                     className: d.listItemText,
                     primaryTypographyProps: {
                         color: "inherit"
@@ -15892,8 +15944,8 @@
                     "aria-hidden": "true"
                 })))
             });
-        eO.displayName = "RecommendationListItem";
-        let eP = a => {
+        eV.displayName = "RecommendationListItem";
+        let eW = a => {
                 let {
                     open: b,
                     searchSessionId: c
@@ -15903,22 +15955,22 @@
                     locale: i
                 } = (0, d.z)(), j = null != i ? i : d.v.English, {
                     classes: k
-                } = ea({}), {
+                } = eh({}), {
                     setSearchDialogOpenWithEvent: l
-                } = cm(), {
+                } = cs(), {
                     currentProduct: m,
                     eventLogger: n,
                     searchQuality: o
-                } = ci(), p = function() {
+                } = co(), p = function() {
                     let {
                         robloxSiteDomain: a
-                    } = ci();
+                    } = co();
                     return (0, e.useMemo)(() => {
                         var b;
                         let c;
                         return b = new aa(new Q.x({
                             robloxSiteDomain: a,
-                            basePath: cg("creator-resources-search-api", a),
+                            basePath: cm("creator-resources-search-api", a),
                             credentials: "include",
                             enableMrRouter: !0
                         })), c = async a => {
@@ -16046,7 +16098,7 @@
                                                 setTimeout(a, c)
                                             })), m(a, b + 1, d)
                                         }
-                                        return cn("searchClient: failed to fetch search results ".concat(c instanceof Error ? c.message : String(c))), {
+                                        return ct("searchClient: failed to fetch search results ".concat(c instanceof Error ? c.message : String(c))), {
                                             isError: !0,
                                             results: []
                                         }
@@ -16076,12 +16128,12 @@
                     shouldShowSubcategoryChips: w,
                     isFilterDefault: y,
                     maxResultsPerCategory: A
-                } = (0, e.useContext)(dg), B = (0, e.useRef)(null), E = (0, e.useRef)(null), K = (0, e.useMemo)(() => ({
+                } = (0, e.useContext)(dm), B = (0, e.useRef)(null), E = (0, e.useRef)(null), K = (0, e.useMemo)(() => ({
                     onEntered: () => {
                         var a;
                         return null == (a = B.current) ? void 0 : a.focus()
                     }
-                }), []), [L, M] = (0, e.useState)(dr), N = L !== dr ? L : q, [R, S] = (0, e.useState)(""), T = (0, P.k)(R, 450), [U, V] = (0, e.useState)(null), [W, X] = (0, e.useState)(""), [Y, Z] = (0, e.useState)({
+                }), []), [L, M] = (0, e.useState)(dx), N = L !== dx ? L : q, [R, S] = (0, e.useState)(""), T = (0, P.k)(R, 450), [U, V] = (0, e.useState)(null), [W, X] = (0, e.useState)(""), [Y, Z] = (0, e.useState)({
                     key: "",
                     isSemantic: !1
                 }), [$, _] = (0, e.useState)(!1), [ac, ad] = (0, e.useState)(!1), [ae, af] = (0, e.useState)(!1), [ag, ai] = (0, e.useState)([]), {
@@ -16100,11 +16152,11 @@
                     } = a, j = function() {
                         let {
                             robloxSiteDomain: a
-                        } = ci();
+                        } = co();
                         return (0, e.useMemo)(() => (function(a, b) {
                             let {
                                 robloxSiteDomain: c
-                            } = b, d = cf(c);
+                            } = b, d = cl(c);
                             return {
                                 async search(b) {
                                     var c, e;
@@ -16116,8 +16168,8 @@
                                         isError: !1,
                                         results: []
                                     };
-                                    let j = Math.max(1, Math.ceil(g / dq.length)),
-                                        k = await Promise.allSettled(dq.map((b, c) => {
+                                    let j = Math.max(1, Math.ceil(g / dw.length)),
+                                        k = await Promise.allSettled(dw.map((b, c) => {
                                             let {
                                                 categoryType: e,
                                                 categoryPath: f
@@ -16211,14 +16263,14 @@
                                                 }
                                             }
                                             return c
-                                        }((c = k.map(a => "fulfilled" === a.status ? a.value : (l.push(a.reason instanceof Error ? a.reason.message : String(a.reason)), [])), e = dq.map(a => null != a.categoryPath), h = new Map, c.forEach((a, b) => {
+                                        }((c = k.map(a => "fulfilled" === a.status ? a.value : (l.push(a.reason instanceof Error ? a.reason.message : String(a.reason)), [])), e = dw.map(a => null != a.categoryPath), h = new Map, c.forEach((a, b) => {
                                             a.forEach(a => {
                                                 let c = h.get(a.id);
                                                 void 0 === c ? h.set(a.id, b) : e[b] && !e[c] && h.set(a.id, b)
                                             })
                                         }), c.map((a, b) => a.filter(a => h.get(a.id) === b))), g),
                                         n = l.length > 0 && 0 === m.length;
-                                    return n && cn("toolboxSearchClient: failed to fetch creator store assets: ".concat(l.join("; "))), {
+                                    return n && ct("toolboxSearchClient: failed to fetch creator store assets: ".concat(l.join("; "))), {
                                         isError: n,
                                         results: m
                                     }
@@ -16226,7 +16278,7 @@
                             }
                         })(new ab.e(new Q.x({
                             robloxSiteDomain: a,
-                            basePath: cg("toolbox-service", a),
+                            basePath: cm("toolbox-service", a),
                             credentials: "include",
                             enableMrRouter: !0
                         })), {
@@ -16235,7 +16287,7 @@
                     }(), {
                         eventLogger: k,
                         currentProduct: l
-                    } = ci(), [m, n] = (0, e.useState)([]), [o, p] = (0, e.useState)(!1), [q, r] = (0, e.useState)(""), s = (0, e.useRef)(new Map);
+                    } = co(), [m, n] = (0, e.useState)([]), [o, p] = (0, e.useState)(!1), [q, r] = (0, e.useState)(""), s = (0, e.useRef)(new Map);
                     return (0, e.useEffect)(() => {
                         if (0 === b.length) {
                             n([]), r(""), p(!1);
@@ -16261,7 +16313,7 @@
                                 let c = a.results.map(a => {
                                     var b;
                                     let c = i("Label.".concat(a.categoryType)) || a.categoryType,
-                                        d = a.categoryPath ? dK[a.categoryPath] : null,
+                                        d = a.categoryPath ? dR[a.categoryPath] : null,
                                         e = d ? i("Label.StoreCategoryPath.".concat(d.key)) || d.fallback : null,
                                         f = [function(a, b, c) {
                                             if (a.isFree) return c("Label.Free") || "FREE";
@@ -16281,7 +16333,7 @@
                                             } catch (a) {
                                                 return "".concat(e, " ").concat(d)
                                             }
-                                        }(a, h, i), c, e, a.creatorName].filter(a => !!a).join(dF),
+                                        }(a, h, i), c, e, a.creatorName].filter(a => !!a).join(dM),
                                         j = {
                                             title: a.name,
                                             description: a.description,
@@ -16300,7 +16352,7 @@
                                         ...j,
                                         id: a.url,
                                         path: a.url,
-                                        type: dC.Markdown,
+                                        type: dJ.Markdown,
                                         documentationContentType: "Store",
                                         translatedCategoryDisplayText: f,
                                         resultRef: j,
@@ -16308,7 +16360,7 @@
                                         storeCategoryIndex: a.categoryIndex
                                     }
                                 });
-                                n(c), r(b), p(!1), !a.isError && (s.current.set(b, c), c.length > 0 && dx({
+                                n(c), r(b), p(!1), !a.isError && (s.current.set(b, c), c.length > 0 && dD({
                                     eventLogger: k,
                                     category: "Store",
                                     interaction: bR.Input,
@@ -16322,7 +16374,7 @@
                                 }))
                             } catch (a) {
                                 if (e) return;
-                                cn("useStoreSearch: failed to fetch Store search results ".concat(a instanceof Error ? a.message : String(a))), n([]), r(b), p(!1)
+                                ct("useStoreSearch: failed to fetch Store search results ".concat(a instanceof Error ? a.message : String(a))), n([]), r(b), p(!1)
                             }
                         })(), () => {
                             e = !0
@@ -16334,23 +16386,23 @@
                     }
                 }({
                     query: (null != U ? U : T).trim(),
-                    isContentTypeFilterDefault: L === dr,
+                    isContentTypeFilterDefault: L === dx,
                     isDisplayFilterDefault: y,
                     displayFilter: q,
                     searchSessionId: c,
                     locale: j,
                     translate: h
-                }), am = (0, e.useRef)(null), an = (0, e.useRef)(null), ao = (null != U ? U : T).trim(), ap = L === dr, aq = ap && y, ar = (0, e.useMemo)(() => L !== dr ? L : y ? dr : "Hub" === q ? bC.CreatorHub : q === bD ? bD : dr, [L, q, y]), as = ap ? A : void 0, {
+                }), am = (0, e.useRef)(null), an = (0, e.useRef)(null), ao = (null != U ? U : T).trim(), ap = L === dx, aq = ap && y, ar = (0, e.useMemo)(() => L !== dx ? L : y ? dx : "Hub" === q ? bC.CreatorHub : q === bD ? bD : dx, [L, q, y]), as = ap ? A : void 0, {
                     searchListItems: at,
                     resultsByContentType: au,
                     numberOfItems: av
-                } = (0, e.useMemo)(() => eJ(ag, as), [ag, as]), aw = 0 === R.length, ax = av + aj.length;
+                } = (0, e.useMemo)(() => eQ(ag, as), [ag, as]), aw = 0 === R.length, ax = av + aj.length;
                 f = aw || 0 === ao.length ? ap ? "null" : "nothing" : ax > 0 ? "items" : $ || ak || "" === W ? "loading" : "empty";
-                let ay = aq && "loading" !== f && c5(),
+                let ay = aq && "loading" !== f && db(),
                     az = u && ap && ["null", "items"].includes(f),
                     {
                         classes: aA
-                    } = em({
+                    } = et({
                         isSearchContentNothing: "nothing" === f
                     }),
                     aB = (0, e.useMemo)(() => {
@@ -16358,7 +16410,7 @@
                             b = aj.map(a => a.resultRef).filter(a => !!a);
                         return q === bE ? b : [...a, ...b]
                     }, [au, aj, q]),
-                    aC = (q === bE ? al === ao : Y.key === eN(ao, ar)) && ("items" === f || "empty" === f),
+                    aC = (q === bE ? al === ao : Y.key === eU(ao, ar)) && ("items" === f || "empty" === f),
                     aD = aq ? "" : N;
                 (0, e.useEffect)(() => {
                     if (b) {
@@ -16383,7 +16435,7 @@
                     }
                 }, [o, b, R, ao, aC, aD, ac, ae, q, Y.isSemantic, aB]), (0, e.useEffect)(() => {
                     b && t()
-                }, [b, t]), eK(() => {
+                }, [b, t]), eR(() => {
                     E.current && (E.current.scrollTop = 0)
                 }, [q]), (0, e.useEffect)(() => {
                     0 === R.length && e.default.startTransition(() => {
@@ -16399,14 +16451,14 @@
                         if (0 === ao.length) return e.default.startTransition(() => {
                             ai([]), X(""), _(!1)
                         });
-                        let k = eN(ao, ar);
-                        if (k in eL) {
-                            let a = null != (d = eL[k]) ? d : [];
+                        let k = eU(ao, ar);
+                        if (k in eS) {
+                            let a = null != (d = eS[k]) ? d : [];
                             e.default.startTransition(() => {
                                 var b;
                                 ai(a), X(ao), Z({
                                     key: k,
-                                    isSemantic: null != (b = eM[k]) && b
+                                    isSemantic: null != (b = eT[k]) && b
                                 }), _(!1)
                             });
                             return
@@ -16438,7 +16490,7 @@
                                         if (null === c) return null;
                                         if (c === bC.LuaAPI) return null === d ? b("Label.Engine") : null === e ? b("Label.".concat(d)) : "".concat(b("Label.".concat(d)), " ").concat(b("Label.".concat(e)));
                                         if (c === bC.Article) return b("Label.".concat(d));
-                                        if (c === bC.CloudAPI) return co(a).map(a => b(a)).join(" ");
+                                        if (c === bC.CloudAPI) return cu(a).map(a => b(a)).join(" ");
                                         if (c === bC.Video) return b("Label.Video");
                                         if (c === bC.DevForum) {
                                             let a = b("Label.DevForum");
@@ -16449,8 +16501,8 @@
                                     documentationContentType: a.documentationContentType,
                                     documentationSubType: a.documentationSubType,
                                     documentationThirdType: a.documentationThirdType,
-                                    categoryTranslationLabels: co(a),
-                                    deprecated: null != (e = (a.documentationContentType === bC.LuaAPI || a.documentationContentType === bC.CloudAPI) && (null == (l = a.tags) ? void 0 : l.some(eH))) && e,
+                                    categoryTranslationLabels: cu(a),
+                                    deprecated: null != (e = (a.documentationContentType === bC.LuaAPI || a.documentationContentType === bC.CloudAPI) && (null == (l = a.tags) ? void 0 : l.some(eO))) && e,
                                     isSemantic: null != (g = f.isSemantic) && g,
                                     isQueryUnderstandApplied: f.isQueryUnderstandApplied,
                                     createdAtUtc: null != (i = a.createdAtUtc) ? i : "",
@@ -16464,8 +16516,8 @@
                                     creatorName: a.creatorName
                                 }
                             }) : [];
-                            let a = eJ(i, as);
-                            dx({
+                            let a = eQ(i, as);
+                            dD({
                                 eventLogger: n,
                                 category: N,
                                 interaction: bR.Input,
@@ -16479,7 +16531,7 @@
                                 searchSessionId: c
                             })
                         } catch (b) {
-                            cn("SearchDialogV2: failed to fetch search results ".concat(b instanceof Error ? b.message : String(b))), af(!0), clearTimeout(a), e.default.startTransition(() => {
+                            ct("SearchDialogV2: failed to fetch search results ".concat(b instanceof Error ? b.message : String(b))), af(!0), clearTimeout(a), e.default.startTransition(() => {
                                 ai([]), X(ao), Z({
                                     key: k,
                                     isSemantic: !1
@@ -16492,18 +16544,18 @@
                                 key: k,
                                 isSemantic: !!g.isSemantic
                             }), _(!1)
-                        }), g.isError || (eL[k] = i, eM[k] = !!g.isSemantic)
+                        }), g.isError || (eS[k] = i, eT[k] = !!g.isSemantic)
                     })(), () => {
                         b = !0, a && clearTimeout(a)
                     }
                 }, [ao, ar]), (0, e.useEffect)(() => {
                     U && V(null)
                 }, [U]);
-                let aE = du.find(a => a.value === L),
-                    aF = ds.find(a => a.value === q),
+                let aE = dA.find(a => a.value === L),
+                    aF = dy.find(a => a.value === q),
                     aG = (0, e.useCallback)((a, b) => {
                         var d;
-                        null == (d = B.current) || d.focus(), (a.value !== q || y) && (r(a.value), M(dr), dA({
+                        null == (d = B.current) || d.focus(), (a.value !== q || y) && (r(a.value), M(dx), dH({
                             eventLogger: n,
                             category: a.value,
                             interaction: b,
@@ -16517,7 +16569,7 @@
                     }, [n, q, y, r, ac, j, R, m, aB, c]),
                     aH = (0, e.useCallback)((a, b) => {
                         var d;
-                        null == (d = B.current) || d.focus(), "" !== a.value && (s(), M(dr), dB({
+                        null == (d = B.current) || d.focus(), "" !== a.value && (s(), M(dx), dI({
                             eventLogger: n,
                             category: a.value,
                             interaction: b,
@@ -16531,7 +16583,7 @@
                     }, [n, s, ac, j, R, m, aB, c]),
                     aI = (0, e.useCallback)(() => {
                         var a;
-                        S(""), M(dr), s(), null == (a = B.current) || a.focus()
+                        S(""), M(dx), s(), null == (a = B.current) || a.focus()
                     }, [S, s]),
                     aJ = (0, e.useCallback)(a => {
                         aI(), ad(!1), l({
@@ -16540,7 +16592,7 @@
                         })
                     }, [aI, l]),
                     aK = (0, e.useCallback)(a => {
-                        if (aw && "Backspace" === a.key) aI(), dB({
+                        if (aw && "Backspace" === a.key) aI(), dI({
                             eventLogger: n,
                             category: N,
                             interaction: bR.KeyboardBackspace,
@@ -16553,13 +16605,13 @@
                         });
                         else if ("ArrowDown" === a.key) {
                             a.preventDefault();
-                            let b = dn()[0];
+                            let b = du()[0];
                             b && b.focus()
                         }
                     }, [n, N, R, aw, ac, j, aI, m, ag, c]),
                     aL = (0, e.useCallback)((a, b) => {
                         var d;
-                        null == (d = B.current) || d.focus(), a.value !== L && (M(a.value), dA({
+                        null == (d = B.current) || d.focus(), a.value !== L && (M(a.value), dH({
                             eventLogger: n,
                             category: a.value,
                             interaction: b,
@@ -16573,7 +16625,7 @@
                     }, [n, L, ac, j, R, m, ag, c]),
                     aM = (0, e.useCallback)((a, b) => {
                         var d;
-                        null == (d = B.current) || d.focus(), a.value !== dr && (M(dr), dB({
+                        null == (d = B.current) || d.focus(), a.value !== dx && (M(dx), dI({
                             eventLogger: n,
                             category: a.value,
                             interaction: b,
@@ -16589,7 +16641,7 @@
                         S(a.target.value), ad(!1)
                     }, []),
                     aO = (0, e.useCallback)((a, b) => {
-                        dz(b) || aJ(bR.SearchCompleted)
+                        dG(b) || aJ(bR.SearchCompleted)
                     }, [aJ]),
                     aP = a => {
                         ad(!0), V(a), S(a), (a => {
@@ -16625,10 +16677,10 @@
                         })
                     },
                     aQ = a => {
-                        dw(a) && aE && aM(aE, bR.ClickCategoryPill)
+                        dC(a) && aE && aM(aE, bR.ClickCategoryPill)
                     },
                     aR = a => {
-                        dw(a) && aF && aH(aF, bR.ClickCategoryPill)
+                        dC(a) && aF && aH(aF, bR.ClickCategoryPill)
                     },
                     aS = e.default.createElement(v.f, {
                         label: h("".concat(null == aE ? void 0 : aE.translationKey)) || (null == aE ? void 0 : aE.fallbackLabel),
@@ -16638,7 +16690,7 @@
                         tabIndex: 0,
                         onClick: aQ,
                         onKeyDown: a => {
-                            di(a) && aE && aM(aE, bR.KeyboardEnterCategoryPill)
+                            dp(a) && aE && aM(aE, bR.KeyboardEnterCategoryPill)
                         },
                         deleteIcon: e.default.createElement(z.f, {
                             color: "secondary",
@@ -16654,7 +16706,7 @@
                         tabIndex: 0,
                         onClick: aR,
                         onKeyDown: a => {
-                            di(a) && aF && aH(aF, bR.KeyboardEnterCategoryPill)
+                            dp(a) && aF && aH(aF, bR.KeyboardEnterCategoryPill)
                         },
                         deleteIcon: e.default.createElement(z.f, {
                             color: "secondary",
@@ -16663,7 +16715,7 @@
                         onDelete: aR
                     }),
                     aU = !y,
-                    aV = L !== dr;
+                    aV = L !== dx;
                 return e.default.createElement(F.f, {
                     "aria-label": h("Label.Search"),
                     open: b,
@@ -16675,7 +16727,7 @@
                     classes: {
                         paper: aA.dialogPaper
                     }
-                }, e.default.createElement(dQ, null, e.default.createElement(G.f, {
+                }, e.default.createElement(dX, null, e.default.createElement(G.f, {
                     className: aA.dialogContent
                 }, e.default.createElement("div", {
                     className: aA.searchContainer
@@ -16683,7 +16735,7 @@
                     label: null,
                     fullWidth: !0,
                     autoComplete: "off",
-                    id: dl,
+                    id: ds,
                     placeholder: h("Label.Search") || "Search",
                     value: R,
                     onChange: aN,
@@ -16693,7 +16745,7 @@
                         startAdornment: e.default.createElement(I.f, {
                             position: "start",
                             className: aA.searchStartAdornment
-                        }, e.default.createElement(d1, null), aU && aT, aV && aS),
+                        }, e.default.createElement(d8, null), aU && aT, aV && aS),
                         endAdornment: aU || aV || !aw ? e.default.createElement(I.f, {
                             position: "end"
                         }, e.default.createElement(x.f, {
@@ -16743,7 +16795,7 @@
                             fontSize: "small"
                         }))) : e.default.createElement(I.f, {
                             position: "end"
-                        }, e.default.createElement(dM, {
+                        }, e.default.createElement(dT, {
                             keys: (g = (0, ah.W)()) === ah.o.Windows || g === ah.o.Linux || g === ah.o.Unix ? ["Ctrl", "K"] : g === ah.o.macOS ? ["⌘", "K"] : []
                         })),
                         inputProps: {
@@ -16757,12 +16809,12 @@
                     }
                 }), "nothing" !== f && e.default.createElement(J.f, {
                     className: aA.searchDivider
-                })), "null" === f && e.default.createElement(ez, {
+                })), "null" === f && e.default.createElement(eG, {
                     impressionRef: am,
                     onClickItem: aO,
                     locale: j,
                     searchSessionId: c
-                }), "loading" === f && e.default.createElement(eB, null), "empty" === f && e.default.createElement(D.f, {
+                }), "loading" === f && e.default.createElement(eI, null), "empty" === f && e.default.createElement(D.f, {
                     item: !0
                 }, e.default.createElement("div", {
                     className: aA.emptyResults
@@ -16772,9 +16824,9 @@
                     container: !0,
                     direction: "column",
                     wrap: "nowrap",
-                    "data-list-container": dj.List,
+                    "data-list-container": dq.List,
                     className: aA.resultsContainer
-                }, "items" === f && e.default.createElement(el, {
+                }, "items" === f && e.default.createElement(es, {
                     searchListItems: at,
                     storeItems: aj,
                     isContentTypeFilterDefault: ap,
@@ -16828,7 +16880,7 @@
                             searchResult: a.resultRef,
                             searchResults: aB,
                             searchSessionId: c
-                        }), dz(b) || aJ(bR.SearchCompleted)
+                        }), dG(b) || aJ(bR.SearchCompleted)
                     },
                     onClickFilter: aL,
                     onClearFilter: aM,
@@ -16840,9 +16892,9 @@
                     className: aA.searchDivider
                 }), e.default.createElement(C.f, {
                     className: aA.bottomSearchList,
-                    "data-list-container": dj.List,
+                    "data-list-container": dq.List,
                     tabIndex: -1
-                }, e.default.createElement(dR, {
+                }, e.default.createElement(dY, {
                     locale: j,
                     maxRecommendations: 1,
                     impressionRef: an,
@@ -16852,7 +16904,7 @@
                         let {
                             recommendations: b
                         } = a;
-                        return e.default.createElement(e.default.Fragment, null, b.map(a => e.default.createElement(eO, {
+                        return e.default.createElement(e.default.Fragment, null, b.map(a => e.default.createElement(eV, {
                             key: a,
                             recommendation: a,
                             onClickRecommendation: aP,
@@ -16862,11 +16914,11 @@
                     }
                 }))), az && e.default.createElement(e.default.Fragment, null, !ay && e.default.createElement(J.f, {
                     className: aA.searchDivider
-                }), y ? e.default.createElement(er, {
+                }), y ? e.default.createElement(ey, {
                     onClickFilter: aG
-                }) : w ? e.default.createElement(eq, {
+                }) : w ? e.default.createElement(ex, {
                     onClickFilter: aL
-                }) : null), q === bE && "items" === f && e.default.createElement(e.default.Fragment, null, R.trim().length > 0 && e.default.createElement(ev, {
+                }) : null), q === bE && "items" === f && e.default.createElement(e.default.Fragment, null, R.trim().length > 0 && e.default.createElement(eC, {
                     query: R,
                     onClickItem: (a, b) => {
                         (a => {
@@ -16904,7 +16956,7 @@
                     }
                 }), !ay && e.default.createElement(J.f, {
                     className: aA.searchDivider
-                }), e.default.createElement(eE, {
+                }), e.default.createElement(eL, {
                     query: R,
                     onClickItem: (a, b) => {
                         (a => {
@@ -16951,49 +17003,49 @@
                     }
                 }))))))
             },
-            eQ = a => e.default.createElement(dh, null, e.default.createElement(eP, a)),
-            eR = ["/talent", "/store", "/advertise"];
+            eX = a => e.default.createElement(dn, null, e.default.createElement(eW, a)),
+            eY = ["/talent", "/store", "/advertise"];
 
-        function eS() {
+        function eZ() {
             let {
                 pathname: a
             } = window.location;
-            return eR.some(b => a === b || a.startsWith("".concat(b, "/")))
+            return eY.some(b => a === b || a.startsWith("".concat(b, "/")))
         }
-        let eT = () => {
+        let e$ = () => {
             var a, b, c;
             let d = (0, K.f)(a => a.breakpoints.down("Medium")),
                 {
                     searchSessionId: h,
                     searchDialogOpen: i,
                     toggleSearchDialogOpenWithEvent: j
-                } = cm(),
+                } = cs(),
                 {
                     user: k
                 } = (0, f.s)(),
                 {
                     eventLogger: l
-                } = ci(),
+                } = co(),
                 m = (0, e.useCallback)(() => j({
                     interaction: bR.Shortcut
                 }), [j]);
             return ((0, e.useEffect)(() => {
                 let a;
-                if ("string" == typeof b && b in ck) {
+                if ("string" == typeof b && b in cq) {
                     let d;
                     if (!c) throw Error("shortcutCallback is required when shortcutName is provided");
                     d = c, a = a => {
                         let {
                             code: c,
                             modifier: e
-                        } = ck[b];
+                        } = cq[b];
                         c.some(b => a.code === b) && (null == e ? void 0 : e.some(b => a[b])) && (a.preventDefault(), d())
                     }
                 } else a = b;
                 return window.addEventListener("keydown", a), () => {
                     window.removeEventListener("keydown", a)
                 }
-            }, [b = cj.Search, c = m]), (0, e.useEffect)(() => {
+            }, [b = cp.Search, c = m]), (0, e.useEffect)(() => {
                 if (!d || "u" < typeof document) return;
                 let {
                     body: a
@@ -17001,24 +17053,24 @@
                 return i ? a.style.overflow = "hidden" : a.style.overflow = b || "", () => {
                     a.style.overflow = b || ""
                 }
-            }, [d, i]), eS()) ? null : e.default.createElement(e.default.Fragment, null, e.default.createElement(g.w, {
+            }, [d, i]), eZ()) ? null : e.default.createElement(e.default.Fragment, null, e.default.createElement(g.w, {
                 userId: null == k || null == (a = k.id) ? void 0 : a.toString(),
                 eventLogger: l
-            }), e.default.createElement(eQ, {
+            }), e.default.createElement(eX, {
                 open: i,
                 searchSessionId: h
             }))
         };
-        var eU = (0, d.K)(eT, ["CreatorDocumentation.Common", "CreatorDocumentation.APIReference", "CreatorDocumentation.Navigation", "CreatorDocumentation.Search"]);
-        let eV = "CreatorHubSearch.TooltipDismissed";
+        var e_ = (0, d.K)(e$, ["CreatorDocumentation.Common", "CreatorDocumentation.APIReference", "CreatorDocumentation.Navigation", "CreatorDocumentation.Search"]);
+        let e0 = "CreatorHubSearch.TooltipDismissed";
 
-        function eW(a) {
-            return null != a ? "".concat(eV, ".").concat(a) : eV
+        function e1(a) {
+            return null != a ? "".concat(e0, ".").concat(a) : e0
         }
-        let eX = "GENERIC_CREATOR_SETTING_TYPE_SEARCH_TOOLTIP_DISMISSED",
-            eY = new Date("2026-03-24");
+        let e2 = "GENERIC_CREATOR_SETTING_TYPE_SEARCH_TOOLTIP_DISMISSED",
+            e3 = new Date("2026-03-24");
 
-        function eZ(a) {
+        function e4(a) {
             let b, c, {
                     open: f,
                     onDismiss: g,
@@ -17082,7 +17134,7 @@
             } = (0, d.A)(), {
                 searchDialogOpen: g,
                 setSearchDialogOpenWithEvent: h
-            } = cm(), {
+            } = cs(), {
                 visible: i,
                 dismiss: j
             } = function() {
@@ -17091,11 +17143,11 @@
                     isFetched: i
                 } = (0, f.s)(), j = null == h ? void 0 : h.id, {
                     robloxSiteDomain: k
-                } = ci(), l = (0, e.useMemo)(() => {
+                } = co(), l = (0, e.useMemo)(() => {
                     let a;
                     return a = new br.P(new Q.x({
                         robloxSiteDomain: k,
-                        basePath: cg("creator-settings", k),
+                        basePath: cm("creator-settings", k),
                         credentials: "include",
                         enableMrRouter: !0
                     })), {
@@ -17113,9 +17165,9 @@
                     }
                 }, [k]);
                 return (0, e.useEffect)(() => {
-                    if (!i || g.current || Date.now() > eY.getTime() + 29376e5) return;
+                    if (!i || g.current || Date.now() > e3.getTime() + 29376e5) return;
                     let a = !1,
-                        c = eW(j);
+                        c = e1(j);
                     return async function() {
                         try {
                             let e = localStorage.getItem(c);
@@ -17126,7 +17178,7 @@
                             if (null != j) {
                                 let {
                                     settingValue: d
-                                } = await l.getGenericCreatorSetting(j, eX);
+                                } = await l.getGenericCreatorSetting(j, e2);
                                 if (a) return;
                                 "true" === d ? (g.current = !0, localStorage.setItem(c, "true"), b(!1)) : b(!0)
                             } else a || b(!0)
@@ -17141,8 +17193,8 @@
                 }, [i, j, l]), {
                     visible: a && c,
                     dismiss: (0, e.useCallback)(async () => {
-                        if (!g.current && (g.current = !0, b(!1), localStorage.setItem(eW(j), "true"), null != j)) try {
-                            await l.updateGenericCreatorSetting(j, eX, "true")
+                        if (!g.current && (g.current = !0, b(!1), localStorage.setItem(e1(j), "true"), null != j)) try {
+                            await l.updateGenericCreatorSetting(j, e2, "true")
                         } catch (a) {}
                     }, [j, l])
                 }
@@ -17160,7 +17212,7 @@
                     interaction: bR.NavSearchIcon
                 })
             }, [h, j]);
-            return eS() ? null : e.default.createElement(eZ, {
+            return eZ() ? null : e.default.createElement(e4, {
                 open: i,
                 onDismiss: j
             }, b ? e.default.createElement(af.f, {
@@ -17181,7 +17233,7 @@
             } = a, {
                 currentProduct: f,
                 eventLogger: g
-            } = ci(), [h, i] = (0, e.useState)(!1), [j, k] = (0, e.useState)(() => bw()), l = (0, e.useCallback)(a => {
+            } = co(), [h, i] = (0, e.useState)(!1), [j, k] = (0, e.useState)(() => bw()), l = (0, e.useCallback)(a => {
                 let {
                     searchDialogOpen: b,
                     interaction: d
@@ -17257,16 +17309,16 @@
                 setSearchDialogOpenWithEvent: l,
                 toggleSearchDialogOpenWithEvent: m
             }), [j, h, l, m]);
-            return e.default.createElement(cl.Provider, {
+            return e.default.createElement(cr.Provider, {
                 value: n
             }, b)
-        }, "d", 0, eU, "i", 0, 1, "j", 0, function(a) {
+        }, "d", 0, e_, "i", 0, 1, "j", 0, function(a) {
             let {
                 robloxSiteDomain: b = "roblox.com",
                 currentProduct: c = "CreatorDashboard",
                 creatorHubSearchIxpParams: d = 1,
                 children: f
-            } = a, g = (0, e.useMemo)(() => bt(b), [b]), h = (0, e.useMemo)(() => new cd(g), [g]);
+            } = a, g = (0, e.useMemo)(() => bt(b), [b]), h = (0, e.useMemo)(() => new cj(g), [g]);
             (0, e.useEffect)(() => h.attach(), [h]), (0, e.useEffect)(() => {
                 h.setSearchVersion(null != d ? d : 1)
             }, [h, d]);
@@ -17277,12 +17329,12 @@
                 creatorHubSearchIxpParams: d,
                 searchQuality: h
             }), [b, g, c, d, h]);
-            return e.default.createElement(ch.Provider, {
+            return e.default.createElement(cn.Provider, {
                 value: i
             }, f)
-        }, "l", 0, eT], 798731)
+        }, "l", 0, e$], 798731)
     }]);
 })()
 
-//# debugId=3aeab4e2-2d03-3ded-b3e2-0611b3b81b75
-//# sourceMappingURL=3gyww9ner1dx9.js.map
+//# debugId=c439a372-968c-e3e6-d6e7-1aae4fc16e43
+//# sourceMappingURL=0bxukedtvbaot.js.map

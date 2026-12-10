@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "81684a8e-c7d6-9ff5-96ca-797630fc9512")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "cdfb6714-e4d2-e43b-068a-caeacca957ab")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, (() => {
@@ -3915,7 +3915,7 @@
             gW = a.i(602635),
             gX = a.i(822092),
             gX = gX,
-            gY = a.i(762916),
+            gY = a.i(865077),
             gY = gY,
             gZ = a.i(500758);
         a.i(725924);
@@ -10561,7 +10561,7 @@
         };
         var kF = a.i(37819),
             kG = a.i(673386);
-        let kH = "".concat("".concat("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/assets", "/opengraph"), "/global_og_image.png"),
+        let kH = "".concat("".concat("https://assets.create.roblox.com/0a43e6526c1e1048d98d6b3f2d515c7819b417bf/assets", "/opengraph"), "/global_og_image.png"),
             kI = (0, g$.K)(a => {
                 let {
                     openGraphMetadata: {
@@ -16435,5 +16435,5 @@
     })
 }]);
 
-//# debugId=81684a8e-c7d6-9ff5-96ca-797630fc9512
-//# sourceMappingURL=21i4sjvahgwel.js.map
+//# debugId=cdfb6714-e4d2-e43b-068a-caeacca957ab
+//# sourceMappingURL=1e9yu03n72ol5.js.map

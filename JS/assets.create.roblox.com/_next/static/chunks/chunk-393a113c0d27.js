@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "16e1bc4c-d724-79c1-64ae-b91bad17e8b2")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "09888c58-cedd-b739-4cdc-e23824eb4783")
     } catch (e) {}
 }();
 (() => {
@@ -298,10 +298,15 @@
             }),
             Q = (0, b.f)({
                 namespace: "creator-analytics",
+                name: "observabilityInsightMockSessionList",
+                defaultValue: ""
+            }),
+            R = (0, b.f)({
+                namespace: "creator-analytics",
                 name: "isRaqiv2RequestQueryEnabled",
                 defaultValue: !1
             });
-        a.s(["$", 0, P, "C", 0, L, "D", 0, t, "E", 0, H, "G", 0, c, "H", 0, f, "J", 0, s, "L", 0, v, "P", 0, O, "R", 0, K, "S", 0, l, "T", 0, u, "U", 0, k, "V", 0, w, "W", 0, y, "X", 0, o, "Y", 0, Q, "Z", 0, I, "a", 0, r, "b", 0, A, "c", 0, x, "d", 0, J, "e", 0, n, "f", 0, j, "i", 0, E, "j", 0, i, "k", 0, F, "l", 0, G, "m", 0, g, "n", 0, e, "o", 0, q, "p", 0, m, "q", 0, h, "r", 0, D, "s", 0, d, "u", 0, M, "v", 0, p, "w", 0, z, "x", 0, C, "y", 0, B, "z", 0, N])
+        a.s(["$", 0, P, "C", 0, L, "D", 0, t, "E", 0, H, "G", 0, c, "H", 0, f, "J", 0, s, "L", 0, v, "P", 0, O, "R", 0, K, "S", 0, l, "T", 0, u, "U", 0, k, "V", 0, w, "W", 0, y, "X", 0, o, "Y", 0, R, "Z", 0, I, "a", 0, r, "b", 0, A, "c", 0, x, "d", 0, J, "e", 0, n, "f", 0, j, "i", 0, E, "j", 0, i, "k", 0, F, "l", 0, G, "m", 0, g, "n", 0, e, "o", 0, q, "p", 0, m, "q", 0, h, "r", 0, D, "s", 0, d, "t", 0, Q, "u", 0, M, "v", 0, p, "w", 0, z, "x", 0, C, "y", 0, B, "z", 0, N])
     }, 97782, a => {
         var b = a.i(730530),
             c = a.i(881670);
@@ -1414,7 +1419,7 @@
                         color: "secondary",
                         component: "span",
                         children: [P, (0, b.jsx)("img", {
-                            src: "".concat("https://assets.create.roblox.com/cbe669f52dd0ea063df030e2aa0b62e0f1edb7cb/assets", "/navigation/privacy_icon.png"),
+                            src: "".concat("https://assets.create.roblox.com/0a43e6526c1e1048d98d6b3f2d515c7819b417bf/assets", "/navigation/privacy_icon.png"),
                             alt: "",
                             style: {
                                 marginLeft: "8px",
@@ -1484,5 +1489,5 @@
     }]);
 })()
 
-//# debugId=16e1bc4c-d724-79c1-64ae-b91bad17e8b2
-//# sourceMappingURL=3mswsq40xt03y.js.map
+//# debugId=09888c58-cedd-b739-4cdc-e23824eb4783
+//# sourceMappingURL=36z5jkczeiepk.js.map
