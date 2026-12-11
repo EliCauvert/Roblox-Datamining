@@ -2508,9 +2508,13 @@ Feature.Build.Action.Playtest,Playtest
 Feature.Build.Action.Preview,
 Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Publish latest
+Feature.Build.Action.QueueEdit,
+Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,Resume
+Feature.Build.Action.QueueSendNow,Send now
 Feature.Build.Action.Reject,Reject
 Feature.Build.Action.Restore,Restore
-Feature.Build.Action.Resume,Resume
+Feature.Build.Action.Resume,
 Feature.Build.Action.Retry,
 Feature.Build.Action.Revert,Undo
 Feature.Build.Action.Save,
@@ -2809,6 +2813,8 @@ Feature.Build.Label.Private,Private
 Feature.Build.Label.Public,Public
 Feature.Build.Label.PubliclyUnavailable,Publicly unavailable
 Feature.Build.Label.Published,
+Feature.Build.Label.QueueCount,{count} queued
+Feature.Build.Label.QueuePaused,Paused
 Feature.Build.Label.Ready,Ready
 Feature.Build.Label.RegionalPricing,Regional pricing
 Feature.Build.Label.ResetsDaily,Resets daily
@@ -3096,12 +3102,14 @@ Feature.Build.Title.PromoteGameFreePlural,You've got {promotionCount} free ads
 Feature.Build.Title.PromoteGameFreeSingular,You've got a free ad
 Feature.Build.Title.PromoteGamePaid,More players are waiting
 Feature.Build.Title.PushNotifications,Push notifications
+Feature.Build.Title.QueueTasks,Tasks
+Feature.Build.Title.QueueTasksPaused,Tasks (Paused)
 Feature.Build.Title.RestoreVersionConfirmation,Restore {VERSION}?
 Feature.Build.Title.RevertLastChange,Undo last change?
 Feature.Build.Title.StopBuild,Stop this request?
 Feature.Build.Title.Subscription,Subscription
 Feature.Build.Title.SuggestedRating,Suggested rating: {displayName}
-Feature.Build.Title.Tasks,Tasks
+Feature.Build.Title.Tasks,
 Feature.Build.Title.TurnActivity,Activity
 Feature.Build.Title.UseYourAdCredits,Use your ad credits
 Feature.Build.Title.VersionHistory,Version history
