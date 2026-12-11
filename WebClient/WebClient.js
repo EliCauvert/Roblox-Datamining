@@ -364,7 +364,7 @@ var createWebClient = (() => {
             var r = p[e + 48 >>> 2 >>> 0],
                 t = p[e + 52 >>> 2 >>> 0],
                 n = r - t;
-            vo(r, n), Qe(r)
+            To(r, n), Qe(r)
         }
         var Ar = [],
             $ = e => {
@@ -2268,61 +2268,61 @@ var createWebClient = (() => {
                     if (e) return e >>>= 0, f.Internals.jsObjects[e]
                 },
                 importJsAdapter: (e, r = 0) => {
-                    var t = Co(r);
+                    var t = yo(r);
                     return f.Internals.jsObjects[t] = e, t
                 },
                 importJsBindGroup: (e, r = 0) => {
-                    var t = it(r);
+                    var t = Jr(r);
                     return f.Internals.jsObjects[t] = e, t
                 },
                 importJsBindGroupLayout: (e, r = 0) => {
-                    var t = zr(r);
+                    var t = Hr(r);
                     return f.Internals.jsObjects[t] = e, t
                 },
                 importJsBuffer: (e, r = 0) => {
                     Uo(e.mapState === "unmapped");
-                    var t = ko(r);
+                    var t = xo(r);
                     return f.Internals.jsObjectInsert(t, e), t
                 },
                 importJsCommandBuffer: (e, r = 0) => {
-                    var t = rt(r);
+                    var t = zr(r);
                     return f.Internals.jsObjects[t] = e, t
                 },
                 importJsCommandEncoder: (e, r = 0) => {
-                    var t = et(r);
+                    var t = $r(r);
                     return f.Internals.jsObjects[t] = e, t
                 },
                 importJsComputePassEncoder: (e, r = 0) => {
-                    var t = Kr(r);
+                    var t = qr(r);
                     return f.Internals.jsObjects[t] = e, t
                 },
                 importJsComputePipeline: (e, r = 0) => {
-                    var t = Zr(r);
+                    var t = Xr(r);
                     return f.Internals.jsObjects[t] = e, t
                 },
                 importJsDevice: (e, r = 0) => {
-                    var t = nt(r),
-                        n = xo(r, t);
+                    var t = at(r),
+                        n = wo(r, t);
                     return f.Internals.jsObjectInsert(t, e.queue), f.Internals.jsObjectInsert(n, e), n
                 },
                 importJsExternalTexture: (e, r = 0) => {
-                    var t = wo(r);
+                    var t = vo(r);
                     return f.Internals.jsObjects[t] = e, t
                 },
                 importJsPipelineLayout: (e, r = 0) => {
-                    var t = Jr(r);
+                    var t = Kr(r);
                     return f.Internals.jsObjects[t] = e, t
                 },
                 importJsQuerySet: (e, r = 0) => {
-                    var t = tt(r);
+                    var t = Yr(r);
                     return f.Internals.jsObjects[t] = e, t
                 },
                 importJsQueue: (e, r = 0) => {
-                    var t = nt(r);
+                    var t = at(r);
                     return f.Internals.jsObjects[t] = e, t
                 },
                 importJsRenderBundle: (e, r = 0) => {
-                    var t = To(r);
+                    var t = bo(r);
                     return f.Internals.jsObjects[t] = e, t
                 },
                 importJsRenderBundleEncoder: (e, r = 0) => {
@@ -2330,31 +2330,31 @@ var createWebClient = (() => {
                     return f.Internals.jsObjects[t] = e, t
                 },
                 importJsRenderPassEncoder: (e, r = 0) => {
-                    var t = qr(r);
-                    return f.Internals.jsObjects[t] = e, t
-                },
-                importJsRenderPipeline: (e, r = 0) => {
-                    var t = at(r);
-                    return f.Internals.jsObjects[t] = e, t
-                },
-                importJsSampler: (e, r = 0) => {
-                    var t = $r(r);
-                    return f.Internals.jsObjects[t] = e, t
-                },
-                importJsShaderModule: (e, r = 0) => {
-                    var t = So(r);
-                    return f.Internals.jsObjects[t] = e, t
-                },
-                importJsSurface: (e, r = 0) => {
-                    var t = Xr(r);
-                    return f.Internals.jsObjects[t] = e, t
-                },
-                importJsTexture: (e, r = 0) => {
                     var t = Qr(r);
                     return f.Internals.jsObjects[t] = e, t
                 },
+                importJsRenderPipeline: (e, r = 0) => {
+                    var t = Zr(r);
+                    return f.Internals.jsObjects[t] = e, t
+                },
+                importJsSampler: (e, r = 0) => {
+                    var t = et(r);
+                    return f.Internals.jsObjects[t] = e, t
+                },
+                importJsShaderModule: (e, r = 0) => {
+                    var t = Co(r);
+                    return f.Internals.jsObjects[t] = e, t
+                },
+                importJsSurface: (e, r = 0) => {
+                    var t = rt(r);
+                    return f.Internals.jsObjects[t] = e, t
+                },
+                importJsTexture: (e, r = 0) => {
+                    var t = tt(r);
+                    return f.Internals.jsObjects[t] = e, t
+                },
                 importJsTextureView: (e, r = 0) => {
-                    var t = Hr(r);
+                    var t = nt(r);
                     return f.Internals.jsObjects[t] = e, t
                 },
                 errorCallback: (e, r, t, n) => {
@@ -2834,14 +2834,14 @@ var createWebClient = (() => {
             var i = f.getJsObject(e);
             f.Internals.bufferOnUnmaps[e] = [], a == 4294967295 && (a = void 0), ve(), f.Internals.futureInsert(r, i.mapAsync(t, n, a).then(() => {
                 _e(), ge(() => {
-                    Yr(r, 1, 0)
+                    it(r, 1, 0)
                 })
             }, o => {
                 _e(), ge(() => {
                     var s = Ye(),
                         c = ur(o.message),
                         u = o.name === "AbortError" ? 4 : o.name === "OperationError" ? 3 : 0;
-                    Yr(r, u, c), delete f.Internals.bufferOnUnmaps[e]
+                    it(r, u, c), delete f.Internals.bufferOnUnmaps[e]
                 })
             }))
         };
@@ -2934,7 +2934,7 @@ var createWebClient = (() => {
                                 f.setStringView(S + 4, d, s[c]), p[S >>> 2 >>> 0] = E, m[S + 12 >>> 2 >>> 0] = ml[w.type], Z[S + 16 >>> 3 >>> 0] = BigInt(w.lineNum), Z[S + 24 >>> 3 >>> 0] = BigInt(w.linePos), Z[S + 32 >>> 3 >>> 0] = BigInt(w.offset), Z[S + 40 >>> 3 >>> 0] = BigInt(w.length), p[E >>> 2 >>> 0] = 0, m[E + 4 >>> 2 >>> 0] = 327743, Z[E + 8 >>> 3 >>> 0] = BigInt(w.linePos), Z[E + 16 >>> 3 >>> 0] = BigInt(w.offset), Z[E + 24 >>> 3 >>> 0] = BigInt(w.length), U(w.message, d, s[c] + 1), d += s[c]
                             }
                         }
-                        yo(r, 1, t)
+                        So(r, 1, t)
                     })
                 }, () => {
                     Ie("Unexpected failure in GPUShaderModule.getCompilationInfo().")
@@ -4136,7 +4136,7 @@ var createWebClient = (() => {
                 if (!F && !(r instanceof WebAssembly.RuntimeError) && t.indexOf("wasm-function[") === -1) return;
                 let n = !0;
                 try {
-                    n = bo() !== 0
+                    n = ko() !== 0
                 } catch {}
                 if (!n) {
                     Gr.reported = !0;
@@ -4179,7 +4179,7 @@ var createWebClient = (() => {
                 timestampWrites: f.makePassTimestampWrites(p[r + 12 >>> 2 >>> 0])
             });
             var n = f.getJsObject(e),
-                a = Kr(0);
+                a = qr(0);
             return f.Internals.jsObjectInsert(a, n.beginComputePass(t)), a
         }
 
@@ -4240,7 +4240,7 @@ var createWebClient = (() => {
             }
             var o = i(r),
                 s = f.getJsObject(e),
-                c = qr(0);
+                c = Qr(0);
             return f.Internals.jsObjectInsert(c, s.beginRenderPass(o)), c
         }
 
@@ -4269,7 +4269,7 @@ var createWebClient = (() => {
         function D_(e, r) {
             e >>>= 0, r >>>= 0;
             var t = f.getJsObject(e),
-                n = rt(0);
+                n = zr(0);
             return f.Internals.jsObjectInsert(n, t.finish()), n
         }
 
@@ -4364,7 +4364,7 @@ var createWebClient = (() => {
                     entries: n(p[r + 16 >>> 2 >>> 0], p[r + 20 >>> 2 >>> 0])
                 },
                 i = f.getJsObject(e),
-                o = it(0);
+                o = Jr(0);
             return f.Internals.jsObjectInsert(o, i.createBindGroup(a)), o
         };
 
@@ -4430,7 +4430,7 @@ var createWebClient = (() => {
                     entries: s(p[r + 12 >>> 2 >>> 0], p[r + 16 >>> 2 >>> 0])
                 },
                 u = f.getJsObject(e),
-                d = zr(0);
+                d = Hr(0);
             return f.Internals.jsObjectInsert(d, u.createBindGroupLayout(c)), d
         }
 
@@ -4441,7 +4441,7 @@ var createWebClient = (() => {
                 label: f.makeStringFromOptionalStringView(r + 4)
             });
             var n = f.getJsObject(e),
-                a = et(0);
+                a = $r(0);
             return f.Internals.jsObjectInsert(a, n.createCommandEncoder(t)), a
         }
 
@@ -4449,7 +4449,7 @@ var createWebClient = (() => {
             e >>>= 0, r >>>= 0;
             var t = f.makeComputePipelineDesc(r),
                 n = f.getJsObject(e),
-                a = Zr(0);
+                a = Xr(0);
             return f.Internals.jsObjectInsert(a, n.createComputePipeline(t)), a
         }
 
@@ -4462,7 +4462,7 @@ var createWebClient = (() => {
                     immediateSize: p[r + 20 >>> 2 >>> 0]
                 },
                 s = f.getJsObject(e),
-                c = Jr(0);
+                c = Kr(0);
             return f.Internals.jsObjectInsert(c, s.createPipelineLayout(o)), c
         }
 
@@ -4473,7 +4473,7 @@ var createWebClient = (() => {
                     count: p[r + 16 >>> 2 >>> 0]
                 },
                 n = f.getJsObject(e),
-                a = tt(0);
+                a = Yr(0);
             return f.Internals.jsObjectInsert(a, n.createQuerySet(t)), a
         }
 
@@ -4481,7 +4481,7 @@ var createWebClient = (() => {
             e >>>= 0, r >>>= 0;
             var t = f.makeRenderPipelineDesc(r),
                 n = f.getJsObject(e),
-                a = at(0);
+                a = Zr(0);
             return f.Internals.jsObjectInsert(a, n.createRenderPipeline(t)), a
         }
 
@@ -4502,7 +4502,7 @@ var createWebClient = (() => {
                 maxAnisotropy: Te[r + 48 >>> 1 >>> 0]
             });
             var n = f.getJsObject(e),
-                a = $r(0);
+                a = et(0);
             return f.Internals.jsObjectInsert(a, n.createSampler(t)), a
         }
 
@@ -4531,7 +4531,7 @@ var createWebClient = (() => {
                 o.viewFormats = Array.from(m.subarray(c >>> 2 >>> 0, c + s * 4 >>> 2 >>> 0), _ => f.TextureFormat[_])
             }
             var u = f.getJsObject(e),
-                d = Qr(0);
+                d = tt(0);
             return f.Internals.jsObjectInsert(d, u.createTexture(o)), d
         }
 
@@ -4562,7 +4562,7 @@ var createWebClient = (() => {
                 o = i.getContext("webgpu");
             if (!o) return 0;
             o.surfaceLabelWebGPU = f.makeStringFromOptionalStringView(r + 4);
-            var s = Xr(0);
+            var s = rt(0);
             return f.Internals.jsObjectInsert(s, o), s
         }
         var rm = function(e, r, t) {
@@ -4723,7 +4723,7 @@ var createWebClient = (() => {
                 }
             }
             var S = f.getJsObject(e),
-                E = Hr(0);
+                E = nt(0);
             return f.Internals.jsObjectInsert(E, S.createView(t)), E
         }
 
@@ -4759,7 +4759,7 @@ var createWebClient = (() => {
                     for (let [t, n] of Object.entries(e)) typeof n == "function" && (n.isAsync || r.test(t)) && (e[t] = n = new WebAssembly.Suspending(n))
                 },
                 instrumentWasmExports(e) {
-                    var r = /^(fiber_entry|dispatch_current|_emscripten_check_mailbox|_emscripten_thread_free_data|dispatch_current_timeout_target|__wasm_call_ctors|main_loop_iteration|main|__main_argc_argv)$/;
+                    var r = /^(fiber_entry|dispatch_current|_emscripten_check_mailbox|_emscripten_thread_free_data|dispatch_current_timeout_target|main_loop_iteration|__wasm_call_ctors|main|__main_argc_argv)$/;
                     H.asyncExports = new Set;
                     var t = {};
                     for (let [n, a] of Object.entries(e)) typeof a == "function" && r.test(n) && (H.asyncExports.add(a), a = H.makeAsyncFunction(a)), t[n] = a;
@@ -4837,70 +4837,70 @@ var createWebClient = (() => {
         l.cwrap = Cm, l.UTF8ToString = C;
         var Sm = [kr, Ct, Bt, Ft, It, Dt, Ot, Jt, Xt, Yt, Qt, Zt, rn, tn, an, sn, sr, ln, fn, dn, mn, pn, vn, bn, yn, xn, wn, Cn, Sn, kn, Tn, An, Bn, En, Fn, In, Wn, Ln, jn, Pn, Gn, Un, Vn, Nn, Jn, Hn, zn, $n],
             Ur = {
-                9343382: () => {
+                9391480: e => {
                     window.__resolveGameExit({
-                        reason: "native_exit"
+                        reason: "teleport_failed",
+                        statusCode: e
                     })
                 },
-                9343439: () => performance.now(),
-                9343469: () => {
-                    window.__resolveGameExit({
-                        reason: "native_exit"
-                    })
-                },
-                9343526: e => {
-                    window.__onDefaultLoadingScreenRemoved && window.__onDefaultLoadingScreenRemoved(e)
-                },
-                9343618: e => {
-                    window.__onExperienceJoined && window.__onExperienceJoined(e)
-                },
-                9343688: () => navigator.webdriver ? 1 : 0,
-                9343728: () => {
-                    window.__resolveGameExit({
-                        reason: "leave"
-                    })
-                },
-                9343779: e => {
+                9391557: e => {
                     window.__clearSessionExitMarker && window.__clearSessionExitMarker(C(e))
                 },
-                9343871: e => {
-                    window.__onExperienceLeft && window.__onExperienceLeft(e)
-                },
-                9343937: () => window.__wasmPreInitTime || 0,
-                9343979: e => {
+                9391649: () => {
                     window.__resolveGameExit({
-                        reason: C(e)
+                        reason: "native_exit"
                     })
                 },
-                9344039: (e, r) => {
+                9391706: e => {
+                    window.__onExperienceJoined && window.__onExperienceJoined(e)
+                },
+                9391776: () => {
+                    var e = performance.now(),
+                        r = window.__wasmPreInitTime || 0;
+                    console.log("[WASM-TIMING] main() entered: +" + (e - r).toFixed(1) + "ms from preInit")
+                },
+                9391941: () => {
+                    window.__resolveGameExit({
+                        reason: "native_exit"
+                    })
+                },
+                9391998: () => window.__wasmPreInitTime || 0,
+                9392040: e => {
+                    window.__onDefaultLoadingScreenRemoved && window.__onDefaultLoadingScreenRemoved(e)
+                },
+                9392132: e => {
+                    window.__onExperienceLeft && window.__onExperienceLeft(e)
+                },
+                9392198: (e, r) => {
                     setTimeout(function() {
                         window.__resolveGameExit({
                             reason: C(e)
                         })
                     }, r)
                 },
-                9344131: e => {
+                9392290: () => {
+                    window.__resolveGameExit({
+                        reason: "leave"
+                    })
+                },
+                9392341: e => {
                     window.__resolveGameExit({
                         reason: "join_failed",
                         statusCode: e
                     })
                 },
-                9344204: (e, r, t, n, a) => {
+                9392414: () => navigator.webdriver ? 1 : 0,
+                9392454: (e, r, t, n, a) => {
                     var i = {};
                     i.kind = e ? "failure" : "status", i.source = r == 1 ? "join" : r == 2 ? "teleport" : "gui-service", i.message = C(t), i.errorCode = n >= 0 ? n : null, i.statusCode = a >= 0 ? a : null, window.__onEngineLoadingStatus(i)
                 },
-                9344490: e => {
+                9392740: () => performance.now(),
+                9392770: e => {
                     window.__resolveGameExit({
-                        reason: "teleport_failed",
-                        statusCode: e
+                        reason: C(e)
                     })
                 },
-                9344567: () => {
-                    var e = performance.now(),
-                        r = window.__wasmPreInitTime || 0;
-                    console.log("[WASM-TIMING] main() entered: +" + (e - r).toFixed(1) + "ms from preInit")
-                },
-                9344732: () => {
+                9392830: () => {
                     if (window.__rbxTabPrompt) return;
                     const e = "padding:10px 16px;border:0;border-radius:8px;color:#fff;font:600 14px Arial,sans-serif;cursor:pointer;";
                     window.__rbxTabPrompt = {
@@ -4952,32 +4952,7 @@ var createWebClient = (() => {
                         }
                     }
                 },
-                9347711: (e, r, t, n, a, i) => {
-                    const o = e ? C(e) : null,
-                        s = r ? C(r) : null,
-                        c = t,
-                        u = n,
-                        d = a,
-                        _ = i;
-                    console.log("[WebView JS] js_mutate_webview called:", {
-                        url: o,
-                        title: s,
-                        hasVisibility: c,
-                        isVisible: u,
-                        hasBackButton: d,
-                        showBackButton: _
-                    });
-                    const h = document.getElementById("rbx-webview-container");
-                    if (!h) {
-                        console.warn("[WebView JS] mutate called but container doesn't exist!");
-                        return
-                    }
-                    const w = document.getElementById("rbx-webview-title"),
-                        S = document.getElementById("rbx-webview-iframe"),
-                        E = document.getElementById("rbx-webview-close");
-                    w && s && s.length > 0 && (console.log("[WebView JS] Setting title to:", s), w.textContent = s), S && o && o.length > 0 && (console.log("[WebView JS] Mutating iframe src to:", o), S.src = o), E && d && (E.style.display = _ ? "block" : "none"), c && (console.log("[WebView JS] Mutating visibility to:", u ? "flex" : "none"), h.style.display = u ? "flex" : "none")
-                },
-                9348902: (e, r, t, n) => {
+                9395809: (e, r, t, n) => {
                     const a = C(e),
                         i = C(r),
                         o = !!t,
@@ -5036,21 +5011,16 @@ var createWebClient = (() => {
                         onOpen: () => u.openTab()
                     }), window.__rbxWebViewTabState = u, o || u.hidePrompt(), u.resetToOpenStep()
                 },
-                9350697: (e, r, t, n) => {
-                    const a = window.__rbxWebViewTabState;
-                    if (!a || a.completed) return;
-                    const i = (e ? C(e) : "") || null,
-                        o = r ? C(r) : null,
-                        s = i !== null && i !== a.url;
-                    if (i !== null && (a.url = i), o !== null && (a.title = o, a.tab || a.resetToOpenStep()), s && a.tab && (a.closeTab(), a.resetToOpenStep()), !!t) {
-                        if (n) {
-                            a.showPrompt();
-                            return
-                        }
-                        a.hidePrompt(), a.tab && !a.tab.closed && (a.closeTab(), a.resetToOpenStep())
-                    }
+                9397604: () => {
+                    console.log("[WebView JS] js_close_webview called");
+                    const e = document.getElementById("rbx-webview-container");
+                    if (e) {
+                        console.log("[WebView JS] Hiding container and clearing iframe"), e.style.display = "none";
+                        const r = document.getElementById("rbx-webview-iframe");
+                        r && (r.src = "about:blank")
+                    } else console.warn("[WebView JS] close called but container doesn't exist")
                 },
-                9351288: (e, r, t, n, a, i, o) => {
+                9398034: (e, r, t, n, a, i, o) => {
                     const s = C(e),
                         c = C(r),
                         u = t,
@@ -5122,167 +5092,64 @@ var createWebClient = (() => {
                         D = document.getElementById("rbx-webview-close");
                     E && (E.textContent = c || ""), b ? s && s.length > 0 ? (console.log("[WebView JS] Setting iframe src to:", s), b.src = s) : console.log("[WebView JS] Not setting iframe src, url is empty or null") : console.error("[WebView JS] iframe element not found!"), D && (D.style.display = d ? "block" : "none"), console.log("[WebView JS] Setting container visibility:", u ? "flex" : "none"), S.style.display = u ? "flex" : "none"
                 },
-                9355772: () => {
-                    console.log("[WebView JS] js_close_webview called");
-                    const e = document.getElementById("rbx-webview-container");
-                    if (e) {
-                        console.log("[WebView JS] Hiding container and clearing iframe"), e.style.display = "none";
-                        const r = document.getElementById("rbx-webview-iframe");
-                        r && (r.src = "about:blank")
-                    } else console.warn("[WebView JS] close called but container doesn't exist")
+                9402518: (e, r, t, n, a, i) => {
+                    const o = e ? C(e) : null,
+                        s = r ? C(r) : null,
+                        c = t,
+                        u = n,
+                        d = a,
+                        _ = i;
+                    console.log("[WebView JS] js_mutate_webview called:", {
+                        url: o,
+                        title: s,
+                        hasVisibility: c,
+                        isVisible: u,
+                        hasBackButton: d,
+                        showBackButton: _
+                    });
+                    const h = document.getElementById("rbx-webview-container");
+                    if (!h) {
+                        console.warn("[WebView JS] mutate called but container doesn't exist!");
+                        return
+                    }
+                    const w = document.getElementById("rbx-webview-title"),
+                        S = document.getElementById("rbx-webview-iframe"),
+                        E = document.getElementById("rbx-webview-close");
+                    w && s && s.length > 0 && (console.log("[WebView JS] Setting title to:", s), w.textContent = s), S && o && o.length > 0 && (console.log("[WebView JS] Mutating iframe src to:", o), S.src = o), E && d && (E.style.display = _ ? "block" : "none"), c && (console.log("[WebView JS] Mutating visibility to:", u ? "flex" : "none"), h.style.display = u ? "flex" : "none")
                 },
-                9356202: () => {
+                9403709: () => {
                     const e = window.__rbxWebViewTabState;
                     e && typeof e.dispose == "function" && e.dispose()
                 },
-                9356316: () => {
+                9403823: (e, r, t, n) => {
+                    const a = window.__rbxWebViewTabState;
+                    if (!a || a.completed) return;
+                    const i = (e ? C(e) : "") || null,
+                        o = r ? C(r) : null,
+                        s = i !== null && i !== a.url;
+                    if (i !== null && (a.url = i), o !== null && (a.title = o, a.tab || a.resetToOpenStep()), s && a.tab && (a.closeTab(), a.resetToOpenStep()), !!t) {
+                        if (n) {
+                            a.showPrompt();
+                            return
+                        }
+                        a.hidePrompt(), a.tab && !a.tab.closed && (a.closeTab(), a.resetToOpenStep())
+                    }
+                },
+                9404414: () => {
                     const e = document.getElementById("canvas");
                     e ? document.fullscreenElement ? (console.log("Exiting fullscreen"), document.exitFullscreen()) : (console.log("Requesting fullscreen"), e.requestFullscreen()) : console.log("#canvas element not found. Aborting fullscreen request.")
                 },
-                9356642: (e, r) => {
-                    globalThis.__resolveGameExit({
-                        reason: "crash",
-                        errorType: C(e),
-                        errorMessage: C(r)
-                    })
-                },
-                9356758: (e, r) => {
-                    globalThis.__resolveGameExit({
-                        reason: "crash",
-                        errorType: C(e),
-                        errorMessage: C(r)
-                    })
-                },
-                9356874: (e, r) => {
-                    const t = e,
-                        n = r,
-                        a = navigator.userAgentData ? navigator.userAgentData.platform === "Android" : /Android/i.test(navigator.userAgent);
-                    return console.log("[FMOD] DSP buffer size override " + (a && n ? "ON" : "OFF") + " (android=" + (a ? "yes" : "no") + ", bufferSize=" + t + (t !== 0 && !n ? " invalid" : "") + ")"), a ? 1 : 0
-                },
-                9357336: () => (contextForCheck = new(window.AudioContext || window.webkitAudioContext), contextForCheck ? (retValue = 0, self.AudioWorkletNode && contextForCheck.audioWorklet.addModule && (retValue = 1), contextForCheck.close(), delete contextForCheck, retValue) : 0),
-                9357625: () => {
-                    mContext && mContext.suspend()
-                },
-                9357667: () => (infocontext = new(window.AudioContext || window.webkitAudioContext), infocontext ? (inforate = infocontext.sampleRate, infocontext.close(), delete infocontext, inforate) : 0),
-                9357868: (e, r, t) => {
-                    const n = e,
-                        a = r,
-                        i = t;
-                    for (var o = ee.subarray(n / 4 >>> 0, n / 4 + a * i >>> 0), s = 0; s < i; s++) {
-                        const u = s * a;
-                        for (var c = 0; c < a; c++) mOutputData[c + u] = o[c * i + s]
-                    }
-                },
-                9358288: () => {
-                    mStartInterval && (clearInterval(mStartInterval), mStartInterval = null), mStopInterval && (clearInterval(mStopInterval), mStopInterval = null), mModulePolling = !1, mWorkletNode && mWorkletNodeConnected && (mWorkletNode.disconnect(), mWorkletNodeConnected = !1)
-                },
-                9358574: (e, r, t, n) => {
-                    mFastpathPayload = {}, mFastpathPayload.heapBuffer = ee.buffer, mFastpathPayload.dataOffset = e, mFastpathPayload.syncOffset = r, mFastpathPayload.channelCount = t, mFastpathPayload.bufferSize = n
-                },
-                9358785: () => {
-                    mStartInterval && clearInterval(mStartInterval), mStopInterval && clearInterval(mStopInterval), mSuspendInterval && clearInterval(mSuspendInterval), mResumeInterval && clearInterval(mResumeInterval), mWorkletNode && (mWorkletNodeConnected && mWorkletNode.disconnect(), mWorkletNode.port.onmessage = null, delete mWorkletNode), mContext && (mContext.close(), delete mContext)
-                },
-                9359203: e => (e || (mAddModuleRef = 0), self.AudioWorkletNode ? mContext.audioWorklet.addModule ? (FMOD_JS_MixerSlowpathFunction = l.cwrap("FMOD_JS_MixerSlowpathFunction", "void", []), FMOD_JS_MixerFastpathFunction = l.cwrap("FMOD_JS_MixerFastpathFunction", "void", ["number"]), mContext.sampleRate) : -2 : -1),
-                9359596: () => (mWorkletNode = null, mModulePolling = !1, mModuleLoading = !1, mStartInterval = null, mStopInterval = null, mSuspendInterval = null, mResumeInterval = null, mWorkletNodeConnected = !1, mContext = new(window.AudioContext || window.webkitAudioContext), mContext ? (mContext.destination.channelCount = mContext.destination.maxChannelCount, mContext.destination.maxChannelCount) : 0),
-                9360011: (e, r) => {
-                    mSpeakerChannelCount = e;
-                    const t = r;
-                    return mUrl = null, mOutputData = null, mSharedArrayBuffers = !1, self.SharedArrayBuffer && self.crossOriginIsolated && (mSharedArrayBuffers = !0), !mSharedArrayBuffers || (mUrl = l.audioProcessorUrl, !mUrl) ? -1 : (mOutputData = null, mModulePolling = !0, mSharedArrayBuffers)
-                },
-                9360394: () => {
-                    mStartInterval = waitForAudioWorklet(function() {
-                        return mWorkletNode === null && mModulePolling
-                    }, function() {
-                        mWorkletNode && (mWorkletNode.connect(mContext.destination), mWorkletNodeConnected = !0)
-                    })
-                },
-                9360612: (e, r, t, n) => {
-                    const a = e,
-                        i = r,
-                        o = t,
-                        s = n;
-                    var c = ee.subarray(a / 4 >>> 0, a / 4 + i * o >>> 0);
-                    const u = o * s * i;
-                    for (var d = 0; d < o; d++) {
-                        const h = d * i + u;
-                        for (var _ = 0; _ < i; _++) mOutputData[_ + h] = c[_ * o + d]
-                    }
-                },
-                9361136: () => {
-                    window.waitForAudioWorklet = function(e, r) {
-                        var t = null;
-                        if (e()) t = setInterval(function() {
-                            e() || (r(), clearInterval(t))
-                        }, 50);
-                        else return r(), null;
-                        return t
-                    }
-                },
-                9361408: () => (mContext && mContext.resume(), mWorkletNode),
-                9361470: () => {
-                    mModuleLoading || (mModuleLoading = !0, mAddModuleRef++, mContext.resume().then(function() {
-                        mContext.audioWorklet.addModule(mUrl).then(function() {
-                            mAddModuleRef === 1 && (mWorkletNode = new AudioWorkletNode(mContext, "audio-processor", {
-                                outputChannelCount: [mSpeakerChannelCount]
-                            }), mModulePolling = !1, URL.revokeObjectURL(mUrl), mWorkletNode ? mSharedArrayBuffers ? mWorkletNode.port.postMessage(mFastpathPayload) : (mWorkletNode.port.postMessage(mOutputData), mWorkletNode.port.onmessage = function(e) {
-                                FMOD_JS_MixerSlowpathFunction(), mWorkletNode.port.postMessage(mOutputData)
-                            }) : console.log("Error when creating AudioWorkletNode: Null object")), mAddModuleRef--
-                        }).catch(function(e) {
-                            mModulePolling = !1, mAddModuleRef--, console.log("Error when opening audio processor "), console.log(e)
-                        })
-                    }).catch(function(e) {
-                        mModulePolling = !1, mAddModuleRef--, console.log("Error with mContext.resume()"), console.log(e)
-                    }))
-                },
-                9362474: (e, r) => {
-                    _as_script_node = context.createScriptProcessor(r, 0, e)
-                },
-                9362538: () => {
-                    _as_script_node.disconnect(context.destination)
-                },
-                9362591: () => {
-                    context.suspend()
-                },
-                9362614: () => {
-                    context.resume()
-                },
-                9362636: (e, r, t, n) => {
-                    for (var a = ee.subarray(e / 4 >>> 0, e / 4 + t * n >>> 0), i = 0; i < n; i++)
-                        for (var o = _as_output_buffer.getChannelData(i), s = 0; s < t; s++) o[s + r] = a[s * n + i]
-                },
-                9362911: () => (infocontext = new(window.AudioContext || window.webkitAudioContext), infocontext ? (inforate = infocontext.sampleRate, infocontext.close(), delete infocontext, inforate) : 0),
-                9363112: () => {
-                    _as_script_node.connect(context.destination), _as_script_node.onaudioprocess = function(e) {
-                        _as_output_buffer = e.outputBuffer, FMOD_JS_MixFunction(_as_output_buffer.getChannelData(0).length)
-                    }
-                },
-                9363350: () => (context = new(window.AudioContext || window.webkitAudioContext), context ? (FMOD_JS_MixFunction = l.cwrap("FMOD_JS_MixFunction", "void", ["number"]), context.sampleRate) : 0),
-                9363556: () => l.preinitializedWebGPUDevice ? 1 : 0,
-                9363613: () => l.preinitializedWebGPUDevice.adapterInfo ? 1 : 0,
-                9363685: () => {
+                9404740: () => l.preinitializedWebGPUDevice.adapterInfo ? 1 : 0,
+                9404812: () => {
                     const e = l.preinitializedWebGPUDevice;
                     e.rbxDeviceLost = !1, e.lost.then(function(r) {
                         e.rbxDeviceLost = !0, console.error("[WebGPU] Device LOST:", r.reason, r.message)
                     })
                 },
-                9363912: () => l.preinitializedWebGPUDevice.rbxDeviceLost ? 1 : 0,
-                9363986: (e, r) => {
-                    l.saveIxpSettings && l.saveIxpSettings(C(e, r))
-                },
-                9364064: e => {
-                    console.warn("[wasm-cors] engine sent non-allowlisted request header: " + C(e))
-                },
-                9364161: () => typeof wasmOffsetConverter < "u",
-                9364218: (e, r, t, n) => {
-                    const i = C(e).split(/[\/]/).pop() || "MicroProfilerDump.html";
-                    if (globalThis.__downloadMicroProfile) {
-                        const o = W.slice(r, r + t),
-                            s = n ? "application/octet-stream" : "text/html;charset=utf-8";
-                        globalThis.__downloadMicroProfile(o, i, s)
-                    } else console.error("[MicroProfile] browser download helper is unavailable")
-                },
-                9364627: () => l.getRandomValue(),
-                9364663: () => {
+                9405039: () => l.preinitializedWebGPUDevice ? 1 : 0,
+                9405096: () => l.preinitializedWebGPUDevice.rbxDeviceLost ? 1 : 0,
+                9405170: () => l.getRandomValue(),
+                9405206: () => {
                     if (l.getRandomValue === void 0) try {
                         var e = typeof window == "object" ? window : self,
                             r = typeof e.crypto < "u" ? e.crypto : e.msCrypto;
@@ -5304,535 +5171,143 @@ var createWebClient = (() => {
                             throw "No secure random number generator found"
                         }
                     }
-                }
-            };
-
-        function ia(e, r, t) {
-            return H.handleAsync(async () => {
-                const n = t === 1 / 0 ? void 0 : t,
-                    a = Atomics.waitAsync(m, e >> 2, r, n);
-                if (a.async) {
-                    const i = await a.value;
-                    return i === "ok" ? 0 : i === "not-equal" ? 1 : 2
-                }
-                return a.value === "ok" ? 0 : a.value === "not-equal" ? 1 : 2
-            })
-        }
-        ia.sig = "iiid";
-
-        function vp(e, r, t, n, a, i) {
-            return H.handleAsync(async () => {
-                try {
-                    const o = t ? "image/png" : "image/jpeg";
-                    let s = 0,
-                        c = 0,
-                        u = 0;
-                    if (typeof ImageDecoder == "function" && await ImageDecoder.isTypeSupported(o)) {
-                        const _ = new ImageDecoder({
-                                data: W.subarray(e >>> 0, e + r >>> 0),
-                                type: o,
-                                premultiplyAlpha: "none",
-                                colorSpaceConversion: "none"
-                            }),
-                            h = await _.decode();
-                        s = h.image.codedWidth, c = h.image.codedHeight;
-                        const w = s * c * 4;
-                        if (u = J(w), !u) return h.image.close(), _.close(), -1;
-                        await h.image.copyTo(W.subarray(u >>> 0, u + w >>> 0), {
-                            format: "RGBA",
-                            colorSpace: "srgb"
-                        }), h.image.close(), _.close()
-                    }
-                    if (!u) {
-                        const d = new Blob([W.subarray(e >>> 0, e + r >>> 0)], {
-                                type: o
-                            }),
-                            _ = await createImageBitmap(d, {
-                                premultiplyAlpha: "none",
-                                colorSpaceConversion: "none"
-                            });
-                        s = _.width, c = _.height;
-                        const w = new OffscreenCanvas(s, c).getContext("2d", {
-                            willReadFrequently: !0
-                        });
-                        w.drawImage(_, 0, 0);
-                        const S = w.getImageData(0, 0, s, c),
-                            E = s * c * 4;
-                        if (u = J(E), !u) return _.close(), -1;
-                        W.set(S.data, u >>> 0), _.close()
-                    }
-                    return m[n >>> 2] = s, m[a >>> 2] = c, m[i >>> 2] = u, 0
-                } catch (o) {
-                    return console.warn("[image_decode] browser decode failed:", o), -1
-                }
-            })
-        }
-
-        function oa() {
-            return l.rbxFramePacing.rafInterval
-        }
-        oa.sig = "d";
-
-        function sa() {
-            return l && typeof l.getEffectiveDevicePixelRatio == "function" ? l.getEffectiveDevicePixelRatio() : window.devicePixelRatio || 1
-        }
-        sa.sig = "d";
-
-        function ca() {
-            return matchMedia("(hover: none), (pointer: coarse)").matches
-        }
-        ca.sig = "i";
-
-        function la() {
-            return l.rbxFramePacing.swapCount
-        }
-        la.sig = "i";
-
-        function ua() {
-            var e = !1;
-            return "maxTouchPoints" in navigator && (e = navigator.maxTouchPoints > 0), e
-        }
-        ua.sig = "i";
-
-        function fa() {
-            l.lastPointerType = "mouse", l.penFiresTouchEvents = null, l.penContactActive = !1;
-            const e = r => {
-                l.lastPointerType = r.pointerType, r.pointerType === "pen" && (r.type === "pointerdown" ? l.penContactActive = !0 : (r.type === "pointerup" || r.type === "pointercancel") && (l.penContactActive = !1))
-            };
-            for (const r of ["pointerover", "pointerenter", "pointerdown", "pointermove", "pointerup", "pointercancel", "pointerout", "pointerleave"]) window.addEventListener(r, e, {
-                capture: !0,
-                passive: !0
-            });
-            window.addEventListener("touchstart", () => {
-                l.lastPointerType === "pen" && (l.penFiresTouchEvents = !0)
-            }, {
-                capture: !0,
-                passive: !0
-            })
-        }
-        fa.sig = "v";
-
-        function da(e) {
-            l.rbxFramePacing.rafsPerSwap = e
-        }
-        da.sig = "vi";
-
-        function _a() {
-            return l && typeof l.isMobileDevice == "function" ? l.isMobileDevice() : /Mobi|Android/i.test(navigator.userAgent)
-        }
-        _a.sig = "i";
-
-        function ma() {
-            return !matchMedia("(hover: none), (pointer: coarse)").matches
-        }
-        ma.sig = "i";
-
-        function pa() {
-            return matchMedia("(pointer: fine)").matches
-        }
-        pa.sig = "i";
-
-        function ga() {
-            const e = l.lastPointerType;
-            return e === "touch" ? !1 : e !== "pen" ? !0 : (l.penFiresTouchEvents === null && l.penContactActive && (l.penFiresTouchEvents = !1), l.penFiresTouchEvents === !1)
-        }
-        ga.sig = "i";
-
-        function va() {
-            l.rbxFramePacing.swap(performance.now())
-        }
-        va.sig = "v";
-
-        function ba() {
-            l.rbxFramePacing.frameReady = !0
-        }
-        ba.sig = "v";
-
-        function ha(e) {
-            const i = {
-                pendingPresent: null,
-                frameReady: !1,
-                lastSwapTime: -1 / 0,
-                swapCount: 0,
-                rafInterval: 16.666666666666668,
-                rafsPerSwap: 1
-            };
-            i.swap = function(u) {
-                const d = i.pendingPresent;
-                if (i.pendingPresent = null, i.frameReady = !1, i.lastSwapTime = u, i.swapCount = i.swapCount + 1 | 0, !!d) try {
-                    d()
-                } catch (_) {
-                    console.error("[FramePacing] present failed", _)
-                }
-            }, l.rbxFramePacing = i;
-            const o = [];
-            var s = -1;
-
-            function c(u) {
-                requestAnimationFrame(c), s >= 0 && u - s > 1 && (o.push(u - s), o.length == 32 && (o.sort(function(_, h) {
-                    return _ - h
-                }), i.rafInterval = o[8], o.length = 0)), s = u;
-                const d = e ? (i.rafsPerSwap - .5) * i.rafInterval : 15;
-                !i.frameReady || u - i.lastSwapTime < d || i.swap(u)
-            }
-            requestAnimationFrame(c)
-        }
-        ha.sig = "vi";
-
-        function ya(e) {
-            k.keyEvent || (k.keyEvent = e)
-        }
-        ya.sig = "vi";
-
-        function xa() {
-            if (!l._mainLoopChan) {
-                var e = new MessageChannel;
-                l._mainLoopChan = e;
-                var r = 1,
-                    t = 0;
-                e.port1.onmessage = async function() {
-                    var n = performance.now() - t;
-                    n < r && await new Promise(function(a) {
-                        setTimeout(a, r - n)
-                    }), t = performance.now();
-                    try {
-                        await l._main_loop_iteration()
-                    } catch (a) {
-                        console.error("main_loop_iteration threw", a), l.reportEngineError?.(a), a instanceof WebAssembly.RuntimeError && l.markEngineFaulted?.()
-                    }
-                    e.port2.postMessage(0)
-                }, e.port2.postMessage(0)
-            }
-        }
-        xa.sig = "v";
-
-        function wa(e, r) {
-            const i = window.__rbxLinkingPrompt;
-            i && (i.remove(), window.__rbxLinkingPrompt = null);
-            let o = null;
-            try {
-                o = new URL(C(e))
-            } catch {}
-            if (!o || o.protocol !== "https:" && o.protocol !== "http:") return console.warn("[Linking] openURL rejected a URL that is not http(s)"), 0;
-            const s = () => {
-                const d = window.open(o.href, "_blank");
-                if (!d) return !1;
-                try {
-                    d.opener = null
-                } catch {}
-                return !0
-            };
-            if (navigator.userActivation && navigator.userActivation.isActive && s()) return 1;
-            const c = d => {
-                    u.remove(), window.__rbxLinkingPrompt === u && (window.__rbxLinkingPrompt = null), l._linking_on_prompt_result(r, d ? 1 : 0)
                 },
-                u = window.__rbxTabPrompt.create({
-                    heading: "Open link in a new tab",
-                    description: `This opens ${o.hostname} in a new browser tab.`,
-                    cancelLabel: "Cancel",
-                    openLabel: "Open",
-                    onCancel: () => c(!1),
-                    onOpen: () => {
-                        s() ? c(!0) : u.showError(window.__rbxTabPrompt.blockedMessage)
+                9405982: () => typeof wasmOffsetConverter < "u",
+                9406039: () => (infocontext = new(window.AudioContext || window.webkitAudioContext), infocontext ? (inforate = infocontext.sampleRate, infocontext.close(), delete infocontext, inforate) : 0),
+                9406240: () => (context = new(window.AudioContext || window.webkitAudioContext), context ? (FMOD_JS_MixFunction = l.cwrap("FMOD_JS_MixFunction", "void", ["number"]), context.sampleRate) : 0),
+                9406446: (e, r) => {
+                    _as_script_node = context.createScriptProcessor(r, 0, e)
+                },
+                9406510: () => {
+                    _as_script_node.connect(context.destination), _as_script_node.onaudioprocess = function(e) {
+                        _as_output_buffer = e.outputBuffer, FMOD_JS_MixFunction(_as_output_buffer.getChannelData(0).length)
                     }
-                });
-            return window.__rbxLinkingPrompt = u, u.focus(), 2
-        }
-        wa.sig = "iii";
-
-        function Ca() {
-            return window.__webClientWasmCacheState || 0
-        }
-        Ca.sig = "i";
-
-        function Sa(e, r) {
-            const t = l.webTransportProbeResult;
-            return t ? (U(t, e, r), delete l.webTransportProbeResult, !0) : !1
-        }
-        Sa.sig = "iii";
-
-        function ka(e, r) {
-            const t = C(e);
-            async function n() {
-                if (typeof WebTransport != "function") return "unsupported";
-                let a;
-                try {
-                    a = new WebTransport(t, {
-                        allowPooling: !1,
-                        requireUnreliable: !0
+                },
+                9406748: () => {
+                    _as_script_node.disconnect(context.destination)
+                },
+                9406801: (e, r, t, n) => {
+                    for (var a = ee.subarray(e / 4 >>> 0, e / 4 + t * n >>> 0), i = 0; i < n; i++)
+                        for (var o = _as_output_buffer.getChannelData(i), s = 0; s < t; s++) o[s + r] = a[s * n + i]
+                },
+                9407076: () => {
+                    context.suspend()
+                },
+                9407099: () => {
+                    context.resume()
+                },
+                9407121: () => (infocontext = new(window.AudioContext || window.webkitAudioContext), infocontext ? (inforate = infocontext.sampleRate, infocontext.close(), delete infocontext, inforate) : 0),
+                9407322: () => (mWorkletNode = null, mModulePolling = !1, mModuleLoading = !1, mStartInterval = null, mStopInterval = null, mSuspendInterval = null, mResumeInterval = null, mWorkletNodeConnected = !1, mContext = new(window.AudioContext || window.webkitAudioContext), mContext ? (mContext.destination.channelCount = mContext.destination.maxChannelCount, mContext.destination.maxChannelCount) : 0),
+                9407737: e => (e || (mAddModuleRef = 0), self.AudioWorkletNode ? mContext.audioWorklet.addModule ? (FMOD_JS_MixerSlowpathFunction = l.cwrap("FMOD_JS_MixerSlowpathFunction", "void", []), FMOD_JS_MixerFastpathFunction = l.cwrap("FMOD_JS_MixerFastpathFunction", "void", ["number"]), mContext.sampleRate) : -2 : -1),
+                9408130: (e, r) => {
+                    mSpeakerChannelCount = e;
+                    const t = r;
+                    return mUrl = null, mOutputData = null, mSharedArrayBuffers = !1, self.SharedArrayBuffer && self.crossOriginIsolated && (mSharedArrayBuffers = !0), !mSharedArrayBuffers || (mUrl = l.audioProcessorUrl, !mUrl) ? -1 : (mOutputData = null, mModulePolling = !0, mSharedArrayBuffers)
+                },
+                9408513: () => {
+                    window.waitForAudioWorklet = function(e, r) {
+                        var t = null;
+                        if (e()) t = setInterval(function() {
+                            e() || (r(), clearInterval(t))
+                        }, 50);
+                        else return r(), null;
+                        return t
+                    }
+                },
+                9408785: (e, r, t, n) => {
+                    mFastpathPayload = {}, mFastpathPayload.heapBuffer = ee.buffer, mFastpathPayload.dataOffset = e, mFastpathPayload.syncOffset = r, mFastpathPayload.channelCount = t, mFastpathPayload.bufferSize = n
+                },
+                9408996: () => {
+                    mModuleLoading || (mModuleLoading = !0, mAddModuleRef++, mContext.resume().then(function() {
+                        mContext.audioWorklet.addModule(mUrl).then(function() {
+                            mAddModuleRef === 1 && (mWorkletNode = new AudioWorkletNode(mContext, "audio-processor", {
+                                outputChannelCount: [mSpeakerChannelCount]
+                            }), mModulePolling = !1, URL.revokeObjectURL(mUrl), mWorkletNode ? mSharedArrayBuffers ? mWorkletNode.port.postMessage(mFastpathPayload) : (mWorkletNode.port.postMessage(mOutputData), mWorkletNode.port.onmessage = function(e) {
+                                FMOD_JS_MixerSlowpathFunction(), mWorkletNode.port.postMessage(mOutputData)
+                            }) : console.log("Error when creating AudioWorkletNode: Null object")), mAddModuleRef--
+                        }).catch(function(e) {
+                            mModulePolling = !1, mAddModuleRef--, console.log("Error when opening audio processor "), console.log(e)
+                        })
+                    }).catch(function(e) {
+                        mModulePolling = !1, mAddModuleRef--, console.log("Error with mContext.resume()"), console.log(e)
+                    }))
+                },
+                941e4: () => {
+                    mStartInterval && clearInterval(mStartInterval), mStopInterval && clearInterval(mStopInterval), mSuspendInterval && clearInterval(mSuspendInterval), mResumeInterval && clearInterval(mResumeInterval), mWorkletNode && (mWorkletNodeConnected && mWorkletNode.disconnect(), mWorkletNode.port.onmessage = null, delete mWorkletNode), mContext && (mContext.close(), delete mContext)
+                },
+                9410418: () => {
+                    mStartInterval = waitForAudioWorklet(function() {
+                        return mWorkletNode === null && mModulePolling
+                    }, function() {
+                        mWorkletNode && (mWorkletNode.connect(mContext.destination), mWorkletNodeConnected = !0)
                     })
-                } catch (o) {
-                    return o.name === "SyntaxError" ? "invalid_url" : "failed"
-                }
-                a.closed.catch(() => {});
-                let i;
-                try {
-                    return await Promise.race([a.ready.then(() => "succeeded"), new Promise(o => {
-                        i = setTimeout(() => o("timed_out"), r)
-                    })])
-                } catch {
-                    return "failed"
-                } finally {
-                    clearTimeout(i), a.close()
-                }
-            }
-            n().then(a => {
-                l.webTransportProbeResult = a, console.info("[WebTransport probe]", a)
-            })
-        }
-        ka.sig = "vii";
-
-        function Ta() {
-            return performance.now()
-        }
-        Ta.sig = "d";
-
-        function Aa() {
-            return document.visibilityState === "visible" ? 1 : 0
-        }
-        Aa.sig = "i";
-
-        function Ba(e, r, t, n) {
-            const a = l.currentInput;
-            if (a) {
-                const i = Math.floor(e * 255),
-                    o = Math.floor(r * 255),
-                    s = Math.floor(t * 255);
-                a.style.color = `rgb(${i} ${o} ${s} / ${n})`
-            }
-        }
-        Ba.sig = "vffff";
-
-        function Ea(e) {
-            l.pendingBytes && W.set(l.pendingBytes, e >>> 0)
-        }
-        Ea.sig = "vi";
-
-        function Fa(e, r, t) {
-            const n = l.currentInput;
-            if (n) {
-                const a = C(e),
-                    i = l.encoder.encode(a),
-                    o = l.decoder.decode(i.subarray(0, r)).length,
-                    s = t == r ? o : l.decoder.decode(i.subarray(0, t)).length;
-                n.value = a, n.selectionStart = o, n.selectionEnd = s
-            } else console.error("Could not find current text input to update.")
-        }
-        Fa.sig = "viii";
-
-        function Ia(e, r, t, n, a, i) {
-            const o = C(e),
-                s = window.__wasmLoaderContext.engineBase + C(r),
-                c = l.currentInput;
-            if (!c) {
-                console.warn(`[WebKeyboard] setup_font: no current text input for ${o}`);
-                return
-            }
-            const u = `rbx-${o}`,
-                d = t > 0 ? t : 400;
-            if (c.style.fontFamily = `"${u}", sans-serif`, c.style.fontWeight = `${d}`, c.style.fontSize = `${n}px`, c.style.fontStyle = a ? "italic" : "normal", u in l.fontMap) return;
-            const _ = performance.now(),
-                h = {
-                    weight: `${d}`,
-                    style: a ? "italic" : "normal"
                 },
-                w = i ? fetch(s).then(S => {
-                    if (!S.ok) throw new Error(`HTTP ${S.status}`);
-                    return S.arrayBuffer()
-                }).then(S => new FontFace(u, S, h).load()) : new FontFace(u, `url(${JSON.stringify(s)})`, h).load();
-            l.fontMap[u] = w.then(S => (document.fonts.add(S), S), S => {
-                delete l.fontMap[u];
-                const E = Array.from(document.fonts).map(b => `${b.family}:${b.status}`);
-                console.error(`[WebKeyboard] font load failed name=${u} url=${s} after ${Math.round(performance.now()-_)}ms`, S, `page font faces: ${E.join(", ")}`)
-            })
-        }
-        Ia.sig = "viiifii";
-
-        function Da(e) {
-            const r = l.inputContainer;
-            r && (r.style.alignItems = C(e))
-        }
-        Da.sig = "vi";
-
-        function Oa(e, r, t, n) {
-            const a = l.inputContainer,
-                i = l.currentInput;
-            a && i ? (a.style.left = `${e}px`, a.style.top = `${r}px`, a.style.width = `${t}px`, a.style.height = `${n}px`, i.style.width = `${t}px`, i.style.maxHeight = `${n}px`) : console.error("Could not find current text input to update.")
-        }
-        Oa.sig = "vffff";
-
-        function Ma() {
-            const e = l.inputContainer,
-                r = l.currentInput;
-            e && r && (e.style.zIndex = -100, r.blur())
-        }
-        Ma.sig = "v";
-
-        function Ra(e, r, t) {
-            var n = C(e),
-                a = null;
-            n == "text" || n == "no-suggestions" ? (!r && !t ? (a = l.inputElement, a.type = "text") : a = l.textAreaElement, n == "no-suggestions" ? (a.setAttribute("autocomplete", "off"), a.setAttribute("autocorrect", "off"), a.setAttribute("spellcheck", "false")) : (a.removeAttribute("autocomplete"), a.removeAttribute("autocorrect"), a.removeAttribute("spellcheck"))) : (a = l.inputElement, a.type = n), a.tagName === "TEXTAREA" && (a.rows = r ? 2 : 1), a.style.display = "block", l.currentInput = a, l.currentInputMultiline = r
-        }
-        Ra.sig = "viii";
-
-        function Wa() {
-            const e = l.currentInput;
-            e && e.focus()
-        }
-        Wa.sig = "v";
-
-        function La() {
-            l.currentInput && (l.currentInput.style.display = "none", l.currentInput = null)
-        }
-        La.sig = "v";
-
-        function ja(e) {
-            const r = l.currentInput;
-            r && (r.style.textAlign = C(e))
-        }
-        ja.sig = "vi";
-
-        function Pa(e) {
-            const r = l.inputContainer,
-                t = l.currentInput;
-            r && t && (e ? (t.style.background = "none", r.style.zIndex = 100) : (t.style.background = "white", r.style.zIndex = -100))
-        }
-        Pa.sig = "vi";
-
-        function Ga(e) {
-            const r = document.getElementById("canvas"),
-                t = l.inputContainer;
-            r && t && (r.style.transform = `translateY(${e}px)`, t.style.transform = `translateY(${e}px)`)
-        }
-        Ga.sig = "vf";
-
-        function Ua() {
-            l.inputContainer && (l.inputContainer.style.clipPath = ""), l.currentInput && (l.currentInput.style.display = "none", l.currentInput = null)
-        }
-        Ua.sig = "v";
-
-        function Va(e) {
-            const r = document.getElementById("canvas"),
-                t = l.inputContainer;
-            r && t && (r.style.transform = `translateY(${e}px)`, t.style.transform = `translateY(${e}px)`)
-        }
-        Va.sig = "vf";
-
-        function Na(e, r, t, n, a) {
-            for (const s of [l.inputElement, l.textAreaElement]) s && (s.style.display = "none");
-            const i = t ? l.textAreaElement : l.inputElement;
-            t ? i.rows = n ? 2 : 1 : i.type = C(e);
-            const o = C(r);
-            o ? i.setAttribute("inputmode", o) : i.removeAttribute("inputmode"), a ? (i.removeAttribute("autocomplete"), i.removeAttribute("autocorrect"), i.removeAttribute("spellcheck")) : (i.setAttribute("autocomplete", "off"), i.setAttribute("autocorrect", "off"), i.setAttribute("spellcheck", "false")), i.readOnly = !1, i.style.display = "block", l.currentInput = i, l.currentInputMultiline = n
-        }
-        Na.sig = "viiiii";
-
-        function Ja() {
-            const e = l.inputContainer,
-                r = l.currentInput;
-            e && r && (e.style.zIndex = -100, r.blur())
-        }
-        Ja.sig = "v";
-
-        function Ha(e, r) {
-            l.pendingBytes && W.set(l.pendingBytes.subarray(0, r), e >>> 0)
-        }
-        Ha.sig = "vii";
-
-        function za() {
-            l.currentInput && l.currentInput.focus()
-        }
-        za.sig = "v";
-
-        function $a(e, r, t, n) {
-            const a = l.inputContainer;
-            if (a) {
-                const i = e > 0 || r > 0 || t > 0 || n > 0;
-                a.style.clipPath = i ? `inset(${e}px ${r}px ${t}px ${n}px)` : ""
-            }
-        }
-        $a.sig = "vffff";
-
-        function qa(e, r, t, n, a, i) {
-            const o = l.currentInput;
-            if (!o) return;
-            const s = `rbx-${C(e)}`,
-                c = window.__wasmLoaderContext.engineBase + C(r),
-                u = t > 0 ? t : 400;
-            if (o.style.fontFamily = `"${s}", sans-serif`, o.style.fontWeight = `${u}`, o.style.fontSize = `${n}px`, o.style.fontStyle = a ? "italic" : "normal", s in l.fontMap) return;
-            const d = performance.now(),
-                _ = {
-                    weight: `${u}`,
-                    style: a ? "italic" : "normal"
+                9410636: () => {
+                    mStartInterval && (clearInterval(mStartInterval), mStartInterval = null), mStopInterval && (clearInterval(mStopInterval), mStopInterval = null), mModulePolling = !1, mWorkletNode && mWorkletNodeConnected && (mWorkletNode.disconnect(), mWorkletNodeConnected = !1)
                 },
-                h = i ? fetch(c).then(w => {
-                    if (!w.ok) throw new Error(`HTTP ${w.status}`);
-                    return w.arrayBuffer()
-                }).then(w => new FontFace(s, w, _).load()) : new FontFace(s, `url(${JSON.stringify(c)})`, _).load();
-            l.fontMap[s] = h.then(w => (document.fonts.add(w), w), w => {
-                delete l.fontMap[s];
-                const S = Array.from(document.fonts).map(E => `${E.family}:${E.status}`);
-                console.error(`[HtmlTextInput] font load failed name=${s} url=${c} after ${Math.round(performance.now()-d)}ms`, w, `page font faces: ${S.join(", ")}`)
-            })
-        }
-        qa.sig = "viiifii";
+                9410922: (e, r, t) => {
+                    const n = e,
+                        a = r,
+                        i = t;
+                    for (var o = ee.subarray(n / 4 >>> 0, n / 4 + a * i >>> 0), s = 0; s < i; s++) {
+                        const u = s * a;
+                        for (var c = 0; c < a; c++) mOutputData[c + u] = o[c * i + s]
+                    }
+                },
+                9411342: (e, r, t, n) => {
+                    const a = e,
+                        i = r,
+                        o = t,
+                        s = n;
+                    var c = ee.subarray(a / 4 >>> 0, a / 4 + i * o >>> 0);
+                    const u = o * s * i;
+                    for (var d = 0; d < o; d++) {
+                        const h = d * i + u;
+                        for (var _ = 0; _ < i; _++) mOutputData[_ + h] = c[_ * o + d]
+                    }
+                },
+                9411866: () => {
+                    mContext && mContext.suspend()
+                },
+                9411908: () => (mContext && mContext.resume(), mWorkletNode),
+                9411970: () => (contextForCheck = new(window.AudioContext || window.webkitAudioContext), contextForCheck ? (retValue = 0, self.AudioWorkletNode && contextForCheck.audioWorklet.addModule && (retValue = 1), contextForCheck.close(), delete contextForCheck, retValue) : 0),
+                9412259: (e, r) => {
+                    const t = e,
+                        n = r,
+                        a = navigator.userAgentData ? navigator.userAgentData.platform === "Android" : /Android/i.test(navigator.userAgent);
+                    return console.log("[FMOD] DSP buffer size override " + (a && n ? "ON" : "OFF") + " (android=" + (a ? "yes" : "no") + ", bufferSize=" + t + (t !== 0 && !n ? " invalid" : "") + ")"), a ? 1 : 0
+                },
+                9412721: (e, r, t, n) => {
+                    const i = C(e).split(/[\/]/).pop() || "MicroProfilerDump.html";
+                    if (globalThis.__downloadMicroProfile) {
+                        const o = W.slice(r, r + t),
+                            s = n ? "application/octet-stream" : "text/html;charset=utf-8";
+                        globalThis.__downloadMicroProfile(o, i, s)
+                    } else console.error("[MicroProfile] browser download helper is unavailable")
+                },
+                9413130: (e, r) => {
+                    globalThis.__resolveGameExit({
+                        reason: "crash",
+                        errorType: C(e),
+                        errorMessage: C(r)
+                    })
+                },
+                9413246: (e, r) => {
+                    globalThis.__resolveGameExit({
+                        reason: "crash",
+                        errorType: C(e),
+                        errorMessage: C(r)
+                    })
+                },
+                9413362: e => {
+                    console.warn("[wasm-cors] engine sent non-allowlisted request header: " + C(e))
+                },
+                9413459: (e, r) => {
+                    l.saveIxpSettings && l.saveIxpSettings(C(e, r))
+                }
+            };
 
-        function Xa(e) {
-            l.currentInput && (l.currentInput.style.lineHeight = e > 0 ? `${e}px` : "")
-        }
-        Xa.sig = "vf";
-
-        function Ka(e) {
-            const r = l.inputContainer,
-                t = l.currentInput;
-            r && t && (t.style.background = e ? "none" : "white", r.style.zIndex = e ? 100 : -100)
-        }
-        Ka.sig = "vi";
-
-        function Ya(e) {
-            l.currentInput && (l.currentInput.readOnly = e)
-        }
-        Ya.sig = "vi";
-
-        function Qa(e, r, t, n) {
-            const a = l.inputContainer,
-                i = l.currentInput;
-            a && i && (a.style.left = `${e}px`, a.style.top = `${r}px`, a.style.width = `${t}px`, a.style.height = `${n}px`, i.style.width = `${t}px`, i.style.maxHeight = `${n}px`)
-        }
-        Qa.sig = "vffff";
-
-        function Za(e, r) {
-            const t = l.currentInput;
-            if (!t) return;
-            const n = l.encoder.encode(t.value),
-                a = s => l.decoder.decode(n.subarray(0, Math.max(0, Math.min(s, n.length)))).length,
-                i = a(e),
-                o = a(r);
-            t.setSelectionRange(Math.min(i, o), Math.max(i, o), i < o ? "backward" : "forward")
-        }
-        Za.sig = "vii";
-
-        function ei(e, r) {
-            l.currentInput && (l.currentInput.value = C(e, r))
-        }
-        ei.sig = "vii";
-
-        function ri(e, r, t, n) {
-            l.currentInput && (l.currentInput.style.color = `rgb(${Math.floor(e*255)} ${Math.floor(r*255)} ${Math.floor(t*255)} / ${n})`)
-        }
-        ri.sig = "vffff";
-
-        function ti(e) {
-            l.currentInput && (l.currentInput.style.textAlign = C(e))
-        }
-        ti.sig = "vi";
-
-        function ni(e) {
-            l.inputContainer && (l.inputContainer.style.alignItems = C(e))
-        }
-        ni.sig = "vi";
-
-        function ai(e, r) {
+        function ia(e, r) {
             const t = C(e),
                 n = (window.__rbxShareRequest || 0) + 1;
             window.__rbxShareRequest = n;
@@ -5888,793 +5363,565 @@ var createWebClient = (() => {
             }
             o().catch(() => d(!1))
         }
-        ai.sig = "vii";
+        ia.sig = "vii";
+
+        function oa(e, r, t) {
+            return H.handleAsync(async () => {
+                const n = t === 1 / 0 ? void 0 : t,
+                    a = Atomics.waitAsync(m, e >> 2, r, n);
+                if (a.async) {
+                    const i = await a.value;
+                    return i === "ok" ? 0 : i === "not-equal" ? 1 : 2
+                }
+                return a.value === "ok" ? 0 : a.value === "not-equal" ? 1 : 2
+            })
+        }
+        oa.sig = "iiid";
+
+        function sa(e) {
+            const r = l.inputContainer,
+                t = l.currentInput;
+            r && t && (t.style.background = e ? "none" : "white", r.style.zIndex = e ? 100 : -100)
+        }
+        sa.sig = "vi";
+
+        function ca(e, r) {
+            const t = l.currentInput;
+            if (!t) return;
+            const n = l.encoder.encode(t.value),
+                a = s => l.decoder.decode(n.subarray(0, Math.max(0, Math.min(s, n.length)))).length,
+                i = a(e),
+                o = a(r);
+            t.setSelectionRange(Math.min(i, o), Math.max(i, o), i < o ? "backward" : "forward")
+        }
+        ca.sig = "vii";
+
+        function la(e) {
+            l.currentInput && (l.currentInput.readOnly = e)
+        }
+        la.sig = "vi";
+
+        function ua(e, r) {
+            l.currentInput && (l.currentInput.value = C(e, r))
+        }
+        ua.sig = "vii";
+
+        function fa(e) {
+            l.currentInput && (l.currentInput.style.textAlign = C(e))
+        }
+        fa.sig = "vi";
+
+        function da(e) {
+            const r = document.getElementById("canvas"),
+                t = l.inputContainer;
+            r && t && (r.style.transform = `translateY(${e}px)`, t.style.transform = `translateY(${e}px)`)
+        }
+        da.sig = "vf";
+
+        function _a(e, r, t, n, a, i) {
+            const o = l.currentInput;
+            if (!o) return;
+            const s = `rbx-${C(e)}`,
+                c = window.__wasmLoaderContext.engineBase + C(r),
+                u = t > 0 ? t : 400;
+            if (o.style.fontFamily = `"${s}", sans-serif`, o.style.fontWeight = `${u}`, o.style.fontSize = `${n}px`, o.style.fontStyle = a ? "italic" : "normal", s in l.fontMap) return;
+            const d = performance.now(),
+                _ = {
+                    weight: `${u}`,
+                    style: a ? "italic" : "normal"
+                },
+                h = i ? fetch(c).then(w => {
+                    if (!w.ok) throw new Error(`HTTP ${w.status}`);
+                    return w.arrayBuffer()
+                }).then(w => new FontFace(s, w, _).load()) : new FontFace(s, `url(${JSON.stringify(c)})`, _).load();
+            l.fontMap[s] = h.then(w => (document.fonts.add(w), w), w => {
+                delete l.fontMap[s];
+                const S = Array.from(document.fonts).map(E => `${E.family}:${E.status}`);
+                console.error(`[HtmlTextInput] font load failed name=${s} url=${c} after ${Math.round(performance.now()-d)}ms`, w, `page font faces: ${S.join(", ")}`)
+            })
+        }
+        _a.sig = "viiifii";
+
+        function ma(e, r, t, n) {
+            const a = l.inputContainer,
+                i = l.currentInput;
+            a && i && (a.style.left = `${e}px`, a.style.top = `${r}px`, a.style.width = `${t}px`, a.style.height = `${n}px`, i.style.width = `${t}px`, i.style.maxHeight = `${n}px`)
+        }
+        ma.sig = "vffff";
+
+        function pa() {
+            const e = l.inputContainer,
+                r = l.currentInput;
+            e && r && (e.style.zIndex = -100, r.blur())
+        }
+        pa.sig = "v";
+
+        function ga(e, r) {
+            l.pendingBytes && W.set(l.pendingBytes.subarray(0, r), e >>> 0)
+        }
+        ga.sig = "vii";
+
+        function va() {
+            l.currentInput && l.currentInput.focus()
+        }
+        va.sig = "v";
+
+        function ba() {
+            l.inputContainer && (l.inputContainer.style.clipPath = ""), l.currentInput && (l.currentInput.style.display = "none", l.currentInput = null)
+        }
+        ba.sig = "v";
+
+        function ha(e, r, t, n) {
+            const a = l.inputContainer;
+            if (a) {
+                const i = e > 0 || r > 0 || t > 0 || n > 0;
+                a.style.clipPath = i ? `inset(${e}px ${r}px ${t}px ${n}px)` : ""
+            }
+        }
+        ha.sig = "vffff";
+
+        function ya(e) {
+            l.currentInput && (l.currentInput.style.lineHeight = e > 0 ? `${e}px` : "")
+        }
+        ya.sig = "vf";
+
+        function xa(e, r, t, n) {
+            l.currentInput && (l.currentInput.style.color = `rgb(${Math.floor(e*255)} ${Math.floor(r*255)} ${Math.floor(t*255)} / ${n})`)
+        }
+        xa.sig = "vffff";
+
+        function wa(e) {
+            l.inputContainer && (l.inputContainer.style.alignItems = C(e))
+        }
+        wa.sig = "vi";
+
+        function Ca(e, r, t, n, a) {
+            for (const s of [l.inputElement, l.textAreaElement]) s && (s.style.display = "none");
+            const i = t ? l.textAreaElement : l.inputElement;
+            t ? i.rows = n ? 2 : 1 : i.type = C(e);
+            const o = C(r);
+            o ? i.setAttribute("inputmode", o) : i.removeAttribute("inputmode"), a ? (i.removeAttribute("autocomplete"), i.removeAttribute("autocorrect"), i.removeAttribute("spellcheck")) : (i.setAttribute("autocomplete", "off"), i.setAttribute("autocorrect", "off"), i.setAttribute("spellcheck", "false")), i.readOnly = !1, i.style.display = "block", l.currentInput = i, l.currentInputMultiline = n
+        }
+        Ca.sig = "viiiii";
+
+        function vp(e, r, t, n, a, i) {
+            return H.handleAsync(async () => {
+                try {
+                    const o = t ? "image/png" : "image/jpeg";
+                    let s = 0,
+                        c = 0,
+                        u = 0;
+                    if (typeof ImageDecoder == "function" && await ImageDecoder.isTypeSupported(o)) {
+                        const _ = new ImageDecoder({
+                                data: W.subarray(e >>> 0, e + r >>> 0),
+                                type: o,
+                                premultiplyAlpha: "none",
+                                colorSpaceConversion: "none"
+                            }),
+                            h = await _.decode();
+                        s = h.image.codedWidth, c = h.image.codedHeight;
+                        const w = s * c * 4;
+                        if (u = J(w), !u) return h.image.close(), _.close(), -1;
+                        await h.image.copyTo(W.subarray(u >>> 0, u + w >>> 0), {
+                            format: "RGBA",
+                            colorSpace: "srgb"
+                        }), h.image.close(), _.close()
+                    }
+                    if (!u) {
+                        const d = new Blob([W.subarray(e >>> 0, e + r >>> 0)], {
+                                type: o
+                            }),
+                            _ = await createImageBitmap(d, {
+                                premultiplyAlpha: "none",
+                                colorSpaceConversion: "none"
+                            });
+                        s = _.width, c = _.height;
+                        const w = new OffscreenCanvas(s, c).getContext("2d", {
+                            willReadFrequently: !0
+                        });
+                        w.drawImage(_, 0, 0);
+                        const S = w.getImageData(0, 0, s, c),
+                            E = s * c * 4;
+                        if (u = J(E), !u) return _.close(), -1;
+                        W.set(S.data, u >>> 0), _.close()
+                    }
+                    return m[n >>> 2] = s, m[a >>> 2] = c, m[i >>> 2] = u, 0
+                } catch (o) {
+                    return console.warn("[image_decode] browser decode failed:", o), -1
+                }
+            })
+        }
+
+        function Sa(e, r) {
+            const i = window.__rbxLinkingPrompt;
+            i && (i.remove(), window.__rbxLinkingPrompt = null);
+            let o = null;
+            try {
+                o = new URL(C(e))
+            } catch {}
+            if (!o || o.protocol !== "https:" && o.protocol !== "http:") return console.warn("[Linking] openURL rejected a URL that is not http(s)"), 0;
+            const s = () => {
+                const d = window.open(o.href, "_blank");
+                if (!d) return !1;
+                try {
+                    d.opener = null
+                } catch {}
+                return !0
+            };
+            if (navigator.userActivation && navigator.userActivation.isActive && s()) return 1;
+            const c = d => {
+                    u.remove(), window.__rbxLinkingPrompt === u && (window.__rbxLinkingPrompt = null), l._linking_on_prompt_result(r, d ? 1 : 0)
+                },
+                u = window.__rbxTabPrompt.create({
+                    heading: "Open link in a new tab",
+                    description: `This opens ${o.hostname} in a new browser tab.`,
+                    cancelLabel: "Cancel",
+                    openLabel: "Open",
+                    onCancel: () => c(!1),
+                    onOpen: () => {
+                        s() ? c(!0) : u.showError(window.__rbxTabPrompt.blockedMessage)
+                    }
+                });
+            return window.__rbxLinkingPrompt = u, u.focus(), 2
+        }
+        Sa.sig = "iii";
+
+        function ka() {
+            return !matchMedia("(hover: none), (pointer: coarse)").matches
+        }
+        ka.sig = "i";
+
+        function Ta() {
+            l.rbxFramePacing.swap(performance.now())
+        }
+        Ta.sig = "v";
+
+        function Aa() {
+            const e = l.lastPointerType;
+            return e === "touch" ? !1 : e !== "pen" ? !0 : (l.penFiresTouchEvents === null && l.penContactActive && (l.penFiresTouchEvents = !1), l.penFiresTouchEvents === !1)
+        }
+        Aa.sig = "i";
+
+        function Ba(e) {
+            k.keyEvent || (k.keyEvent = e)
+        }
+        Ba.sig = "vi";
+
+        function Ea() {
+            return l && typeof l.getEffectiveDevicePixelRatio == "function" ? l.getEffectiveDevicePixelRatio() : window.devicePixelRatio || 1
+        }
+        Ea.sig = "d";
+
+        function Fa() {
+            return matchMedia("(pointer: fine)").matches
+        }
+        Fa.sig = "i";
+
+        function Ia() {
+            l.lastPointerType = "mouse", l.penFiresTouchEvents = null, l.penContactActive = !1;
+            const e = r => {
+                l.lastPointerType = r.pointerType, r.pointerType === "pen" && (r.type === "pointerdown" ? l.penContactActive = !0 : (r.type === "pointerup" || r.type === "pointercancel") && (l.penContactActive = !1))
+            };
+            for (const r of ["pointerover", "pointerenter", "pointerdown", "pointermove", "pointerup", "pointercancel", "pointerout", "pointerleave"]) window.addEventListener(r, e, {
+                capture: !0,
+                passive: !0
+            });
+            window.addEventListener("touchstart", () => {
+                l.lastPointerType === "pen" && (l.penFiresTouchEvents = !0)
+            }, {
+                capture: !0,
+                passive: !0
+            })
+        }
+        Ia.sig = "v";
+
+        function Da(e) {
+            const i = {
+                pendingPresent: null,
+                frameReady: !1,
+                lastSwapTime: -1 / 0,
+                swapCount: 0,
+                rafInterval: 16.666666666666668,
+                rafsPerSwap: 1
+            };
+            i.swap = function(u) {
+                const d = i.pendingPresent;
+                if (i.pendingPresent = null, i.frameReady = !1, i.lastSwapTime = u, i.swapCount = i.swapCount + 1 | 0, !!d) try {
+                    d()
+                } catch (_) {
+                    console.error("[FramePacing] present failed", _)
+                }
+            }, l.rbxFramePacing = i;
+            const o = [];
+            var s = -1;
+
+            function c(u) {
+                requestAnimationFrame(c), s >= 0 && u - s > 1 && (o.push(u - s), o.length == 32 && (o.sort(function(_, h) {
+                    return _ - h
+                }), i.rafInterval = o[8], o.length = 0)), s = u;
+                const d = e ? (i.rafsPerSwap - .5) * i.rafInterval : 15;
+                !i.frameReady || u - i.lastSwapTime < d || i.swap(u)
+            }
+            requestAnimationFrame(c)
+        }
+        Da.sig = "vi";
+
+        function Oa() {
+            return l && typeof l.isMobileDevice == "function" ? l.isMobileDevice() : /Mobi|Android/i.test(navigator.userAgent)
+        }
+        Oa.sig = "i";
+
+        function Ma() {
+            return matchMedia("(hover: none), (pointer: coarse)").matches
+        }
+        Ma.sig = "i";
+
+        function Ra() {
+            var e = !1;
+            return "maxTouchPoints" in navigator && (e = navigator.maxTouchPoints > 0), e
+        }
+        Ra.sig = "i";
+
+        function Wa() {
+            l.rbxFramePacing.frameReady = !0
+        }
+        Wa.sig = "v";
+
+        function La() {
+            return l.rbxFramePacing.rafInterval
+        }
+        La.sig = "d";
+
+        function ja() {
+            return l.rbxFramePacing.swapCount
+        }
+        ja.sig = "i";
+
+        function Pa() {
+            if (!l._mainLoopChan) {
+                var e = new MessageChannel;
+                l._mainLoopChan = e;
+                var r = 1,
+                    t = 0;
+                e.port1.onmessage = async function() {
+                    var n = performance.now() - t;
+                    n < r && await new Promise(function(a) {
+                        setTimeout(a, r - n)
+                    }), t = performance.now();
+                    try {
+                        await l._main_loop_iteration()
+                    } catch (a) {
+                        console.error("main_loop_iteration threw", a), l.reportEngineError?.(a), a instanceof WebAssembly.RuntimeError && l.markEngineFaulted?.()
+                    }
+                    e.port2.postMessage(0)
+                }, e.port2.postMessage(0)
+            }
+        }
+        Pa.sig = "v";
+
+        function Ga(e) {
+            l.rbxFramePacing.rafsPerSwap = e
+        }
+        Ga.sig = "vi";
+
+        function Ua() {
+            return performance.now()
+        }
+        Ua.sig = "d";
+
+        function Va() {
+            return document.visibilityState === "visible" ? 1 : 0
+        }
+        Va.sig = "i";
+
+        function Na(e, r) {
+            const t = C(e);
+            async function n() {
+                if (typeof WebTransport != "function") return "unsupported";
+                let a;
+                try {
+                    a = new WebTransport(t, {
+                        allowPooling: !1,
+                        requireUnreliable: !0
+                    })
+                } catch (o) {
+                    return o.name === "SyntaxError" ? "invalid_url" : "failed"
+                }
+                a.closed.catch(() => {});
+                let i;
+                try {
+                    return await Promise.race([a.ready.then(() => "succeeded"), new Promise(o => {
+                        i = setTimeout(() => o("timed_out"), r)
+                    })])
+                } catch {
+                    return "failed"
+                } finally {
+                    clearTimeout(i), a.close()
+                }
+            }
+            n().then(a => {
+                l.webTransportProbeResult = a, console.info("[WebTransport probe]", a)
+            })
+        }
+        Na.sig = "vii";
+
+        function Ja(e, r) {
+            const t = l.webTransportProbeResult;
+            return t ? (U(t, e, r), delete l.webTransportProbeResult, !0) : !1
+        }
+        Ja.sig = "iii";
+
+        function Ha() {
+            return window.__webClientWasmCacheState || 0
+        }
+        Ha.sig = "i";
+
+        function za(e) {
+            const r = document.getElementById("canvas"),
+                t = l.inputContainer;
+            r && t && (r.style.transform = `translateY(${e}px)`, t.style.transform = `translateY(${e}px)`)
+        }
+        za.sig = "vf";
+
+        function $a(e, r, t, n) {
+            const a = l.currentInput;
+            if (a) {
+                const i = Math.floor(e * 255),
+                    o = Math.floor(r * 255),
+                    s = Math.floor(t * 255);
+                a.style.color = `rgb(${i} ${o} ${s} / ${n})`
+            }
+        }
+        $a.sig = "vffff";
+
+        function qa() {
+            const e = l.currentInput;
+            e && e.focus()
+        }
+        qa.sig = "v";
+
+        function Xa(e) {
+            const r = l.inputContainer,
+                t = l.currentInput;
+            r && t && (e ? (t.style.background = "none", r.style.zIndex = 100) : (t.style.background = "white", r.style.zIndex = -100))
+        }
+        Xa.sig = "vi";
+
+        function Ka(e) {
+            l.pendingBytes && W.set(l.pendingBytes, e >>> 0)
+        }
+        Ka.sig = "vi";
+
+        function Ya() {
+            const e = l.inputContainer,
+                r = l.currentInput;
+            e && r && (e.style.zIndex = -100, r.blur())
+        }
+        Ya.sig = "v";
+
+        function Qa(e, r, t) {
+            const n = l.currentInput;
+            if (n) {
+                const a = C(e),
+                    i = l.encoder.encode(a),
+                    o = l.decoder.decode(i.subarray(0, r)).length,
+                    s = t == r ? o : l.decoder.decode(i.subarray(0, t)).length;
+                n.value = a, n.selectionStart = o, n.selectionEnd = s
+            } else console.error("Could not find current text input to update.")
+        }
+        Qa.sig = "viii";
+
+        function Za(e, r, t) {
+            var n = C(e),
+                a = null;
+            n == "text" || n == "no-suggestions" ? (!r && !t ? (a = l.inputElement, a.type = "text") : a = l.textAreaElement, n == "no-suggestions" ? (a.setAttribute("autocomplete", "off"), a.setAttribute("autocorrect", "off"), a.setAttribute("spellcheck", "false")) : (a.removeAttribute("autocomplete"), a.removeAttribute("autocorrect"), a.removeAttribute("spellcheck"))) : (a = l.inputElement, a.type = n), a.tagName === "TEXTAREA" && (a.rows = r ? 2 : 1), a.style.display = "block", l.currentInput = a, l.currentInputMultiline = r
+        }
+        Za.sig = "viii";
+
+        function ei(e, r, t, n, a, i) {
+            const o = C(e),
+                s = window.__wasmLoaderContext.engineBase + C(r),
+                c = l.currentInput;
+            if (!c) {
+                console.warn(`[WebKeyboard] setup_font: no current text input for ${o}`);
+                return
+            }
+            const u = `rbx-${o}`,
+                d = t > 0 ? t : 400;
+            if (c.style.fontFamily = `"${u}", sans-serif`, c.style.fontWeight = `${d}`, c.style.fontSize = `${n}px`, c.style.fontStyle = a ? "italic" : "normal", u in l.fontMap) return;
+            const _ = performance.now(),
+                h = {
+                    weight: `${d}`,
+                    style: a ? "italic" : "normal"
+                },
+                w = i ? fetch(s).then(S => {
+                    if (!S.ok) throw new Error(`HTTP ${S.status}`);
+                    return S.arrayBuffer()
+                }).then(S => new FontFace(u, S, h).load()) : new FontFace(u, `url(${JSON.stringify(s)})`, h).load();
+            l.fontMap[u] = w.then(S => (document.fonts.add(S), S), S => {
+                delete l.fontMap[u];
+                const E = Array.from(document.fonts).map(b => `${b.family}:${b.status}`);
+                console.error(`[WebKeyboard] font load failed name=${u} url=${s} after ${Math.round(performance.now()-_)}ms`, S, `page font faces: ${E.join(", ")}`)
+            })
+        }
+        ei.sig = "viiifii";
+
+        function ri(e, r, t, n) {
+            const a = l.inputContainer,
+                i = l.currentInput;
+            a && i ? (a.style.left = `${e}px`, a.style.top = `${r}px`, a.style.width = `${t}px`, a.style.height = `${n}px`, i.style.width = `${t}px`, i.style.maxHeight = `${n}px`) : console.error("Could not find current text input to update.")
+        }
+        ri.sig = "vffff";
+
+        function ti() {
+            l.currentInput && (l.currentInput.style.display = "none", l.currentInput = null)
+        }
+        ti.sig = "v";
+
+        function ni(e) {
+            const r = l.inputContainer;
+            r && (r.style.alignItems = C(e))
+        }
+        ni.sig = "vi";
+
+        function ai(e) {
+            const r = l.currentInput;
+            r && (r.style.textAlign = C(e))
+        }
+        ai.sig = "vi";
 
         function ii(e, r, t, n, a) {
-            return H.handleAsync(async () => (l.resumptions == null && (l.resumptions = {}), l.updateStackLimits || (l.updateStackLimits = function(i, o) {
-                l._set_stack_limits(i, o), l.___set_stack_limits && l.___set_stack_limits(i, o)
-            }), new Promise(i => {
-                l.resumptions[e] = [i, l._get_stack_ptr(), l._get_stack_base(), l._get_stack_end()], l.updateStackLimits(r, t), l._set_stack_ptr(r), l._fiber_entry(e, n, a).catch(o => {
-                    if (l._pendingFiberDestroys > 0) {
-                        l._pendingFiberDestroys--;
-                        return
-                    }
-                    throw o
+            const i = l.__rbxWasmRna,
+                o = Number(e) >>> 0,
+                s = i && i.findConn(e);
+
+            function c(d) {
+                i && i.queueDeferredCallback && (!s || !s.fixConnOwnership || s.isActive()) && i.queueDeferredCallback({
+                    kind: d,
+                    id: o,
+                    datagramHi: n,
+                    datagramLo: a
                 })
-            })))
-        }
-        ii.sig = "iiiiii";
-
-        function oi(e, r) {
-            if (e != r) return new Promise(t => {
-                e != 0 && (l.resumptions[e] = [t, l._get_stack_ptr(), l._get_stack_base(), l._get_stack_end()]);
-                const n = l.resumptions[r];
-                delete l.resumptions[r], l.updateStackLimits(n[2], n[3]), l._set_stack_ptr(n[1]), n[0](e)
-            })
-        }
-        oi.sig = "iii";
-
-        function si(e) {
-            const r = l.resumptions[e];
-            delete l.resumptions[e], l._pendingFiberDestroys = (l._pendingFiberDestroys || 0) + 1, r[0](0)
-        }
-        si.sig = "vi";
-
-        function ci(e, r) {
-            return H.handleAsync(async () => {
-                globalThis.syncFileHandleCache || (globalThis.syncFileHandleCache = new Map);
-                const t = globalThis.syncFileHandleCache,
-                    n = C(e),
-                    a = t.get(n);
-                if (a) {
-                    a.ref++;
-                    return
-                }
-                const i = {
-                    acc: null,
-                    ref: 1
-                };
-                t.set(n, i);
-                try {
-                    const [o, s] = globalThis.rbxOpfsSplit(n), u = await (await globalThis.rbxOpfsDir(!1, o)).getFileHandle(s, {
-                        create: !1
-                    });
-                    if (!r) try {
-                        i.acc = await u.createSyncAccessHandle({
-                            mode: "read-only"
-                        })
-                    } catch {}
-                } catch {
-                    --i.ref <= 0 && t.delete(n)
-                }
-            })
-        }
-        ci.sig = "vii";
-
-        function li(e, r, t, n) {
-            return H.handleAsync(async () => {
-                m[r >>> 2] = 0;
-                try {
-                    const a = C(e);
-                    if (globalThis.rbxOpfsSyncRead) {
-                        const c = await globalThis.rbxOpfsSyncRead(a, 0, u => {
-                            const d = u.getSize();
-                            if (t >= d) return 0;
-                            const _ = Math.min(t + n, d) - t;
-                            if (_ <= 0) return 0;
-                            const h = J(_);
-                            if (h === 0) return 0;
-                            let w = -1;
-                            try {
-                                w = u.read(W.subarray(h >>> 0, h + _ >>> 0), {
-                                    at: t
-                                })
-                            } finally {
-                                w !== _ && q(h)
-                            }
-                            return w !== _ ? null : (m[r >>> 2] = _, h)
-                        });
-                        if (c !== null) return c
-                    }
-                    const i = await globalThis.rbxOpfsWithHandle(a, !1, !0, (c, u) => {
-                        if (t >= u.size) return null;
-                        const d = Math.min(t + n, u.size);
-                        return u.slice(t, d).arrayBuffer()
-                    });
-                    if (i === null) return 0;
-                    const o = i.byteLength;
-                    if (o === 0) return 0;
-                    const s = J(o);
-                    if (s === 0) return 0;
-                    try {
-                        W.set(new Uint8Array(i), s >>> 0)
-                    } catch {
-                        return q(s), 0
-                    }
-                    return m[r >>> 2] = o, s
-                } catch {
-                    return 0
-                }
-            })
-        }
-        li.sig = "iiiii";
-
-        function ui() {
-            return H.handleAsync(async () => {
-                try {
-                    return await (await navigator.storage.getDirectory()).removeEntry("rbx-storage", {
-                        recursive: !0
-                    }), 1
-                } catch (e) {
-                    return e.name === "NotFoundError" ? 1 : (console.error("rbx_opfs_delete_old_cache failed:", e), 0)
-                }
-            })
-        }
-        ui.sig = "i";
-
-        function fi(e, r, t, n) {
-            return H.handleAsync(async () => {
-                N[t >>> 3] = 0, m[n >>> 2] = 0;
-                try {
-                    const a = C(e);
-                    let i;
-                    try {
-                        i = await globalThis.rbxOpfsDir(!1, a)
-                    } catch {
-                        return 0
-                    }
-                    const o = [];
-                    let s = 0,
-                        c = 0;
-                    for await (const [h, w] of i.entries()) if (w.kind === "file") {
-                        const S = await w.getFile();
-                        if (S.size === 0) continue;
-                        s += S.size, c++, r && o.push(a + "/" + h)
-                    }
-                    if (N[t >>> 3] = s, m[n >>> 2] = c, o.length === 0) return 0;
-                    const u = o.join(`
-`),
-                        d = re(u) + 1,
-                        _ = J(d);
-                    if (_ === 0) return m[n >>> 2] = -1, 0;
-                    try {
-                        U(u, _, d)
-                    } catch {
-                        return q(_), m[n >>> 2] = -1, 0
-                    }
-                    return _
-                } catch (a) {
-                    return console.error("rbx_opfs_category_list failed:", a), N[t >>> 3] = 0, m[n >>> 2] = -1, 0
-                }
-            })
-        }
-        fi.sig = "iiiii";
-
-        function di(e, r, t) {
-            return H.handleAsync(async () => {
-                try {
-                    if (t <= 0) return 0;
-                    const n = C(e);
-                    if (globalThis.rbxOpfsSyncRead) {
-                        const o = await globalThis.rbxOpfsSyncRead(n, -1, s => {
-                            const c = Math.min(s.getSize(), t);
-                            return c == 0 ? 0 : s.read(W.subarray(r >>> 0, r + c >>> 0), {
-                                at: 0
-                            })
-                        });
-                        if (o !== null) return o
-                    }
-                    const a = await globalThis.rbxOpfsWithHandle(n, !1, !0, (o, s) => {
-                        const c = Math.min(s.size, t);
-                        return c == 0 ? null : s.slice(0, c).arrayBuffer()
-                    });
-                    if (a === null) return 0;
-                    const i = new Uint8Array(a, 0, Math.min(a.byteLength, t));
-                    return W.set(i, r >>> 0), i.length
-                } catch {
-                    return -1
-                }
-            })
-        }
-        di.sig = "iiii";
-
-        function _i() {
-            return H.handleAsync(async () => {
-                try {
-                    const e = await navigator.storage.getDirectory();
-                    try {
-                        for (const [r, t] of await globalThis.rbxOpfsCategoryDirs(e)) await e.removeEntry(globalThis.rbxOpfsDirPrefix + r, {
-                            recursive: !0
-                        })
-                    } catch {}
-                    return globalThis.asyncFileHandleCache && globalThis.asyncFileHandleCache.clear(), 1
-                } catch (e) {
-                    return console.error("rbx_opfs_clear failed:", e), 0
-                }
-            })
-        }
-        _i.sig = "i";
-
-        function mi(e, r, t, n, a) {
-            return H.handleAsync(async () => {
-                try {
-                    const i = Math.min(a, t);
-                    if (i <= 0) return 0;
-                    const o = C(e);
-                    if (globalThis.rbxOpfsSyncRead) {
-                        const u = await globalThis.rbxOpfsSyncRead(o, -1, d => {
-                            const _ = d.getSize();
-                            if (n >= _) return 0;
-                            const h = Math.min(n + i, _) - n;
-                            return d.read(W.subarray(r >>> 0, r + h >>> 0), {
-                                at: n
-                            })
-                        });
-                        if (u !== null) return u
-                    }
-                    const s = await globalThis.rbxOpfsWithHandle(o, !1, !0, (u, d) => {
-                        if (n >= d.size) return null;
-                        const _ = Math.min(n + i, d.size);
-                        return d.slice(n, _).arrayBuffer()
-                    });
-                    if (s === null) return 0;
-                    const c = new Uint8Array(s, 0, Math.min(s.byteLength, i));
-                    return W.set(c, r >>> 0), c.length
-                } catch {
-                    return -1
-                }
-            })
-        }
-        mi.sig = "iiiiii";
-
-        function pi(e, r) {
-            return H.handleAsync(async () => {
-                N[e >>> 3] = 0, m[r >>> 2] = 0;
-                try {
-                    const t = await navigator.storage.getDirectory(),
-                        n = [];
-                    let a = 0;
-                    for (const [c, u] of await globalThis.rbxOpfsCategoryDirs(t))
-                        for await (const [d, _] of u.entries()) if (_.kind === "file") {
-                            const h = await _.getFile();
-                            if (h.size === 0) continue;
-                            a += h.size, n.push(h.size + "	" + c + "/" + d)
-                        } if (n.length === 0) return 0;
-                    const i = n.join(`
-`),
-                        o = re(i) + 1,
-                        s = J(o);
-                    if (s === 0) return 0;
-                    try {
-                        U(i, s, o)
-                    } catch {
-                        return q(s), 0
-                    }
-                    return N[e >>> 3] = a, m[r >>> 2] = n.length, s
-                } catch (t) {
-                    return console.error("rbx_opfs_list_sized failed:", t), 0
-                }
-            })
-        }
-        pi.sig = "iii";
-
-        function gi(e) {
-            return H.handleAsync(async () => {
-                try {
-                    const r = C(e);
-                    return await globalThis.rbxOpfsWithHandle(r, !1, !0, (n, a) => a.size) | 0
-                } catch {
-                    return 0
-                }
-            })
-        }
-        gi.sig = "ii";
-
-        function vi(e) {
-            return H.handleAsync(async () => {
-                try {
-                    const r = C(e);
-                    if (r.length === 0) return 0;
-                    const t = await navigator.storage.getDirectory(),
-                        n = new Map;
-                    let a = 0;
-                    for (const i of r.split(`
-`))
-                        if (i.length !== 0) try {
-                            const [o, s] = globalThis.rbxOpfsSplit(i);
-                            let c = n.get(o);
-                            c || (c = await globalThis.rbxOpfsDir(!1, o), n.set(o, c)), await c.removeEntry(s), globalThis.asyncFileHandleCache && globalThis.asyncFileHandleCache.delete(i), a++
-                        } catch {}
-                    return a
-                } catch (r) {
-                    return console.error("rbx_opfs_remove_batch failed:", r), 0
-                }
-            })
-        }
-        vi.sig = "ii";
-
-        function bi(e) {
-            const r = globalThis.syncFileHandleCache;
-            if (!r) return;
-            const t = C(e),
-                n = r.get(t);
-            if (n && --n.ref <= 0) {
-                if (n.acc) try {
-                    n.acc.close()
-                } catch {}
-                r.delete(t)
             }
-        }
-        bi.sig = "vi";
-
-        function hi(e, r) {
-            return H.handleAsync(async () => {
-                m[r >>> 2] = 0;
-                try {
-                    const t = C(e);
-                    if (globalThis.rbxOpfsSyncRead) {
-                        const o = await globalThis.rbxOpfsSyncRead(t, 0, s => {
-                            const c = s.getSize();
-                            if (c === 0) return 0;
-                            const u = J(c);
-                            if (u === 0) return 0;
-                            let d = -1;
-                            try {
-                                d = s.read(W.subarray(u >>> 0, u + c >>> 0), {
-                                    at: 0
-                                })
-                            } finally {
-                                d !== c && q(u)
-                            }
-                            return d !== c ? null : (m[r >>> 2] = c, u)
-                        });
-                        if (o !== null) return o
-                    }
-                    const n = await globalThis.rbxOpfsWithHandle(t, !1, !0, (o, s) => s.arrayBuffer()),
-                        a = n.byteLength;
-                    if (a === 0) return 0;
-                    const i = J(a);
-                    if (i === 0) return 0;
-                    try {
-                        W.set(new Uint8Array(n), i >>> 0)
-                    } catch {
-                        return q(i), 0
-                    }
-                    return m[r >>> 2] = a, i
-                } catch {
-                    return 0
-                }
-            })
-        }
-        hi.sig = "iii";
-
-        function yi(e, r, t, n) {
-            const a = globalThis.syncFileHandleCache;
-            if (!a) return -1;
-            const i = C(e),
-                o = a.get(i);
-            if (!o || !o.acc) return -1;
-            try {
-                const s = o.acc.getSize();
-                return t >= s ? 0 : o.acc.read(W.subarray(r >>> 0, r + n >>> 0), {
-                    at: t
-                })
-            } catch {
-                try {
-                    o.acc.close()
-                } catch {}
-                return o.acc = null, -1
-            }
-        }
-        yi.sig = "iiiii";
-
-        function xi(e, r) {
-            return H.handleAsync(async () => {
-                N[e >>> 3] = 0, m[r >>> 2] = 0;
-                try {
-                    const t = await navigator.storage.getDirectory(),
-                        n = [];
-                    let a = 0;
-                    for (const [c, u] of await globalThis.rbxOpfsCategoryDirs(t))
-                        for await (const [d, _] of u.entries()) if (_.kind === "file") {
-                            const h = await _.getFile();
-                            if (h.size === 0) continue;
-                            a += h.size, n.push(c + "/" + d)
-                        } if (n.length === 0) return 0;
-                    const i = n.join(`
-`),
-                        o = re(i) + 1,
-                        s = J(o);
-                    if (s === 0) return 0;
-                    try {
-                        U(i, s, o)
-                    } catch {
-                        return q(s), 0
-                    }
-                    return N[e >>> 3] = a, m[r >>> 2] = n.length, s
-                } catch (t) {
-                    return console.error("rbx_opfs_list failed:", t), 0
-                }
-            })
-        }
-        xi.sig = "iii";
-
-        function wi(e, r, t) {
-            globalThis.rbxOpfsWithHandle || (e >= 0 && !globalThis.asyncFileHandleCache && (globalThis.asyncFileHandleCache = new Map), globalThis.rbxOpfsDirPrefix = "rbx-storage-", globalThis.rbxOpfsDir = async function(n, a) {
-                return await (await navigator.storage.getDirectory()).getDirectoryHandle(globalThis.rbxOpfsDirPrefix + a, {
-                    create: n
-                })
-            }, globalThis.rbxOpfsCategoryDirs = async function(n) {
-                const a = globalThis.rbxOpfsDirPrefix,
-                    i = [];
-                for await (const [o, s] of n.entries()) s.kind === "directory" && o.startsWith(a) && i.push([o.slice(a.length), s]);
-                return i
-            }, globalThis.rbxOpfsSplit = function(n) {
-                const a = n.indexOf("/");
-                return [n.slice(0, a), n.slice(a + 1)]
-            }, globalThis.rbxOpfsWithHandle = async function(n, a, i, o) {
-                let s = globalThis.asyncFileHandleCache ? globalThis.asyncFileHandleCache.get(n) : void 0,
-                    c;
-                if (s) try {
-                    c = await s.getFile()
-                } catch {
-                    globalThis.asyncFileHandleCache.delete(n), s = void 0
-                }
-                if (!s) {
-                    const [u, d] = globalThis.rbxOpfsSplit(n), _ = await globalThis.rbxOpfsDir(a, u);
-                    let h = !1;
-                    if (a) try {
-                        await _.getFileHandle(d, {
-                            create: !1
-                        })
-                    } catch {
-                        h = !0
-                    }
-                    s = await _.getFileHandle(d, {
-                        create: a
-                    }), c = i ? await s.getFile() : void 0;
-                    let w;
-                    try {
-                        w = await o(s, c)
-                    } catch (S) {
-                        if (h) try {
-                            await _.removeEntry(d)
-                        } catch {}
-                        throw S
-                    }
-                    if (globalThis.asyncFileHandleCache) {
-                        if (e > 0 && globalThis.asyncFileHandleCache.size >= e) {
-                            const S = globalThis.asyncFileHandleCache.keys();
-                            for (; globalThis.asyncFileHandleCache.size > e * r / 100;) globalThis.asyncFileHandleCache.delete(S.next().value)
-                        }
-                        globalThis.asyncFileHandleCache.set(n, s)
-                    }
-                    return w
-                }
-                return await o(s, c)
-            }, t && typeof FileSystemSyncAccessHandle < "u" && (globalThis.rbxOpfsSyncRead = async function(n, a, i) {
-                let o;
-                try {
-                    const [s, c] = globalThis.rbxOpfsSplit(n);
-                    o = await (await (await globalThis.rbxOpfsDir(!1, s)).getFileHandle(c, {
-                        create: !1
-                    })).createSyncAccessHandle({
-                        mode: "read-only"
-                    })
-                } catch (s) {
-                    return s && s.name === "NotFoundError" ? a : null
-                }
-                try {
-                    return i(o)
-                } catch {
-                    return null
-                } finally {
-                    try {
-                        o.close()
-                    } catch {}
-                }
-            }))
-        }
-        wi.sig = "viii";
-
-        function Ci(e) {
-            return H.handleAsync(async () => {
-                try {
-                    const r = C(e),
-                        [t, n] = globalThis.rbxOpfsSplit(r);
-                    return (await (await (await globalThis.rbxOpfsDir(!1, t)).getFileHandle(n, {
-                        create: !1
-                    })).getFile()).size > 0 ? 1 : 0
-                } catch {
-                    return 0
-                }
-            })
-        }
-        Ci.sig = "ii";
-
-        function Si(e) {
-            return H.handleAsync(async () => {
-                try {
-                    const r = C(e),
-                        [t, n] = globalThis.rbxOpfsSplit(r);
-                    return await (await globalThis.rbxOpfsDir(!1, t)).removeEntry(n), globalThis.asyncFileHandleCache && globalThis.asyncFileHandleCache.delete(r), 1
-                } catch {
-                    return 0
-                }
-            })
-        }
-        Si.sig = "ii";
-
-        function ki(e, r, t) {
-            return H.handleAsync(async () => {
-                try {
-                    if (t <= 0 || r === 0) return 0;
-                    const n = C(e),
-                        a = W.slice(r, r + t);
-                    return await globalThis.rbxOpfsWithHandle(n, !0, !1, async i => {
-                        const o = await i.createWritable();
-                        let s = !1;
-                        try {
-                            await o.write(a), await o.close(), s = !0
-                        } finally {
-                            if (!s) try {
-                                await o.abort()
-                            } catch {}
-                        }
-                    }), 1
-                } catch (n) {
-                    return console.error("rbx_opfs_set failed:", n), n && n.name === "NoModificationAllowedError" ? -1 : 0
-                }
-            })
-        }
-        ki.sig = "iiii";
-
-        function Ti(e) {
-            q(e)
-        }
-        Ti.sig = "vi";
-
-        function Ai(e, r, t) {
-            const n = l.rbxKeyboardLayout.get(C(e)) || "",
-                a = n.toLocaleUpperCase();
-            U(a.length === n.length ? a : n, r, t)
-        }
-        Ai.sig = "viii";
-
-        function Bi() {
-            const e = l.rbxKeyboardLayout;
-            return e === void 0 ? 0 : e === null ? -1 : 1
-        }
-        Bi.sig = "i";
-
-        function Ei() {
-            const e = typeof navigator < "u" ? navigator.keyboard : void 0;
-            if (!e || typeof e.getLayoutMap != "function") {
-                l.rbxKeyboardLayout = null;
+            if (!s || !s.transport || !s.transport.datagrams || s.closed) {
+                c("datagramLost");
                 return
             }
-            l.rbxKeyboardLayout = void 0;
-            try {
-                e.getLayoutMap().then(function(r) {
-                    l.rbxKeyboardLayout = r
-                }, function() {
-                    l.rbxKeyboardLayout = null
-                })
-            } catch {
-                l.rbxKeyboardLayout = null
-            }
-        }
-        Ei.sig = "v";
-
-        function Fi(e) {
-            const r = l.rbxWebCodecs.frames,
-                t = r.get(e);
-            t && (r.delete(e), t.close())
-        }
-        Fi.sig = "vi";
-
-        function Ii(e) {
-            const r = l.rbxWebCodecs.codecs,
-                t = r.get(e);
-            r.delete(e);
-            for (const n of t.outputs) n && n.close();
-            t.codec.state !== "closed" && t.codec.close()
-        }
-        Ii.sig = "vi";
-
-        function Di(e, r) {
-            const t = l.rbxWebCodecs.codecs,
-                n = t.get(e);
-            t.delete(e);
-            const a = i => Atomics.store(m, r >>> 2, i);
-            if (!n.codecClass) {
-                a(-1);
-                return
-            }
-            try {
-                n.codecClass.isConfigSupported(n.config).then(i => a(i.supported ? 1 : -1), () => a(-1))
-            } catch {
-                a(-1)
-            }
-        }
-        Di.sig = "vii";
-
-        function Oi() {
-            const e = l.rbxWebCodecs || (l.rbxWebCodecs = {
-                lastId: 0,
-                codecs: new Map,
-                frames: new Map,
-                allocId(t) {
-                    do this.lastId = this.lastId >= 4294967295 ? 1 : this.lastId + 1; while (t.has(this.lastId));
-                    return this.lastId
-                }
-            });
-            l.rbxWebCodecsGetFrame || (l.rbxWebCodecsGetFrame = t => e.frames.get(t) || null);
-            const r = e.allocId(e.codecs);
-            return e.codecs.set(r, {
-                codecClass: null,
-                config: null,
-                codec: null,
-                outputs: [],
-                discard: new Set,
-                epoch: 0,
-                error: !1
-            }), r
-        }
-        Oi.sig = "i";
-
-        function Mi(e) {
-            const r = l.rbxWebCodecs.codecs,
-                t = r.get(e);
-            if (!t.codecClass) return r.delete(e), 0;
-            try {
-                t.codec = new t.codecClass({
-                    output: n => {
-                        if (t.discard.delete(n.timestamp)) {
-                            n.close();
-                            return
-                        }
-                        t.outputs.push(n)
-                    },
-                    error: n => {
-                        t.error = !0, console.error("[WebCodecs] codec error:", n)
-                    }
-                }), t.codec.configure(t.config)
-            } catch (n) {
-                return console.error("[WebCodecs] configure failed:", n), t.codec && t.codec.state !== "closed" && t.codec.close(), r.delete(e), 0
-            }
-            return e
-        }
-        Mi.sig = "ii";
-
-        function Ri(e) {
-            const r = l.rbxWebCodecs.codecs.get(e);
-            if (r.error) return;
-            const t = r.epoch;
-            r.codec.flush().then(() => {
-                r.epoch === t && r.outputs.push(null)
-            }, () => {})
-        }
-        Ri.sig = "vi";
-
-        function Wi(e) {
-            const r = l.rbxWebCodecs.codecs.get(e);
-            r.epoch++, r.discard.clear();
-            for (const t of r.outputs) t && t.close();
-            if (r.outputs.length = 0, !r.error) try {
-                r.codec.reset(), r.codec.configure(r.config)
-            } catch (t) {
-                r.error = !0, console.error("[WebCodecs] reset failed:", t)
-            }
-        }
-        Wi.sig = "vi";
-
-        function Li(e, r) {
-            const t = l.rbxWebCodecs.codecs.get(e);
-            return p[r >>> 2 >>> 0] = t.codec.decodeQueueSize + t.outputs.length, t.error
-        }
-        Li.sig = "iii";
-
-        function ji(e, r, t, n, a, i) {
-            const o = {
-                codec: C(r, t),
-                optimizeForLatency: !0,
-                hardwareAcceleration: C(i)
-            };
-            n > 0 && a > 0 && (o.codedWidth = n, o.codedHeight = a);
-            const s = l.rbxWebCodecs.codecs.get(e);
-            s.codecClass = typeof VideoDecoder == "function" ? VideoDecoder : null, s.config = o
-        }
-        ji.sig = "viiiiii";
-
-        function Pi(e, r, t, n, a, i, o, s) {
-            const c = l.rbxWebCodecs.codecs.get(e);
-            if (c.error) return;
-            const u = new Uint8Array(t + a);
-            u.set(W.subarray(r >>> 0 >>> 0, (r >>> 0) + t >>> 0)), u.set(W.subarray(n >>> 0 >>> 0, (n >>> 0) + a >>> 0), t), s && c.discard.add(i);
-            try {
-                c.codec.decode(new EncodedVideoChunk({
-                    type: o ? "key" : "delta",
-                    timestamp: i,
-                    data: u,
-                    transfer: [u.buffer]
-                }))
-            } catch (d) {
-                c.error = !0, console.error("[WebCodecs] decode failed:", d)
-            }
-        }
-        Pi.sig = "viiiiidii";
-
-        function Gi(e, r, t, n, a) {
-            const i = l.rbxWebCodecs,
-                o = i.codecs.get(e);
-            if (o.outputs.length === 0) return 0;
-            const s = o.outputs.shift();
-            if (s === null) return 2;
-            const c = i.allocId(i.frames);
-            return i.frames.set(c, s), p[r >>> 2 >>> 0] = c, N[t >>> 3 >>> 0] = s.timestamp, m[n >>> 2 >>> 0] = s.displayWidth, m[a >>> 2 >>> 0] = s.displayHeight, 1
-        }
-        Gi.sig = "iiiiii";
-
-        function Ui(e, r) {
-            const t = l.__rbxWasmRna,
-                n = Number(e) >>> 0,
-                a = t && t.findConn(e),
-                i = a && a.streams.get(r);
-            i && (i.writeClosed = !0, i.writeChain = (i.writeChain || Promise.resolve()).catch(() => {}).then(async () => {
-                try {
-                    const o = await i.ready;
-                    (!a.fixConnOwnership || o && a.isActive()) && await o.close()
-                } catch (o) {
-                    console.error("[WASM-RNA] JS stream writer close failed id=" + n + " streamId=" + r + " error=" + (o && o.name) + ":" + (o && o.message))
-                }
-            }))
-        }
-        Ui.sig = "vii";
-
-        function Vi(e, r) {
-            const t = l.__rbxWasmRna,
-                n = t && t.findConn(e),
-                a = n && n.streams.get(r);
-            if (a && (a.cancelled = !0, a.paused = !0, a.pendingChunk = null, a.pendingChunkOffset = 0), a && a.reader && a.reader.cancel) try {
-                a.reader.cancel()
-            } catch {} else if (a && a.readable && a.readable.cancel) try {
-                a.readable.cancel()
+            if (s.datagramWritableCompatEnabled && !s.datagramWriter) try {
+                const d = s.transport.datagrams;
+                typeof d.createWritable == "function" && (s.datagramWriter = d.createWritable().getWriter())
             } catch {}
+            s.datagramWriter || (s.datagramWriter = s.transport.datagrams.writable.getWriter());
+            const u = new Uint8Array(t);
+            u.set(l.HEAPU8.subarray(r, r + t)), s.datagramWriter.write(u).then(() => {
+                c("datagramAcked")
+            }).catch(() => {
+                c("datagramLost")
+            })
         }
-        Vi.sig = "vii";
+        ii.sig = "viiiii";
 
-        function Ni() {
-            return typeof WebTransport < "u"
-        }
-        Ni.sig = "i";
-
-        function Ji(e, r) {
-            const t = l.__rbxWasmRna,
-                n = Number(e) >>> 0,
-                a = t && t.findConn(e);
-            if (!a || !a.transport || !a.isActive()) return;
-            const i = {
-                writer: null,
-                ready: null,
-                writeChain: Promise.resolve(),
-                writeClosed: !1
-            };
-
-            function o(s) {
-                return s ? (i.writer = s.getWriter(), a.fixConnOwnership && !a.isActive() ? (i.writer.abort().catch(() => {}), null) : i.writer) : null
-            }
-            a.fixConnOwnership ? (i.failWrite = function(s) {
-                !a.isActive() || i.writeClosed || (i.writeClosed = !0, console.error("[WASM-RNA] JS send stream failed id=" + n + " streamId=" + r + " error=" + String(s)), t.queueDeferredCallback({
-                    kind: "streamWriteError",
-                    id: n,
-                    streamId: r
-                }))
-            }, i.ready = Promise.resolve().then(() => !a.isActive() || i.writeClosed ? null : a.transport.createUnidirectionalStream()).then(o).catch(s => (i.failWrite(s), null))) : (i.ready = a.transport.createUnidirectionalStream().then(o), i.ready.catch(() => {})), a.streams.set(r, i)
-        }
-        Ji.sig = "vii";
-
-        function Hi(e) {
+        function oi(e) {
             const r = l.__rbxWasmRna,
                 t = Number(e) >>> 0,
                 n = r && r.findConn(e);
@@ -6695,9 +5942,9 @@ var createWebClient = (() => {
                 })
             })
         }
-        Hi.sig = "vi";
+        oi.sig = "vi";
 
-        function zi(e, r, t, n, a, i, o, s, c, u, d, _, h, w) {
+        function si(e, r, t, n, a, i, o, s, c, u, d, _, h, w) {
             const S = C(r),
                 E = [];
             for (let T = 0; T < n; ++T) E.push(C(p[(t >> 2) + T >>> 0]));
@@ -7096,31 +6343,61 @@ var createWebClient = (() => {
                 })
             }
         }
-        zi.sig = "viiiiiiiiiiiiii";
+        si.sig = "viiiiiiiiiiiiii";
 
-        function $i(e, r) {
+        function ci() {
+            return typeof WebTransport < "u"
+        }
+        ci.sig = "i";
+
+        function li(e, r) {
+            const t = l.__rbxWasmRna,
+                n = Number(e) >>> 0,
+                a = t && t.findConn(e);
+            if (!a || !a.transport || !a.isActive()) return;
+            const i = {
+                writer: null,
+                ready: null,
+                writeChain: Promise.resolve(),
+                writeClosed: !1
+            };
+
+            function o(s) {
+                return s ? (i.writer = s.getWriter(), a.fixConnOwnership && !a.isActive() ? (i.writer.abort().catch(() => {}), null) : i.writer) : null
+            }
+            a.fixConnOwnership ? (i.failWrite = function(s) {
+                !a.isActive() || i.writeClosed || (i.writeClosed = !0, console.error("[WASM-RNA] JS send stream failed id=" + n + " streamId=" + r + " error=" + String(s)), t.queueDeferredCallback({
+                    kind: "streamWriteError",
+                    id: n,
+                    streamId: r
+                }))
+            }, i.ready = Promise.resolve().then(() => !a.isActive() || i.writeClosed ? null : a.transport.createUnidirectionalStream()).then(o).catch(s => (i.failWrite(s), null))) : (i.ready = a.transport.createUnidirectionalStream().then(o), i.ready.catch(() => {})), a.streams.set(r, i)
+        }
+        li.sig = "vii";
+
+        function ui(e, r) {
             const t = l.__rbxWasmRna,
                 n = t && t.findConn(e),
                 a = n && n.streams.get(r);
             a && (a.paused = !0)
         }
-        $i.sig = "vii";
+        ui.sig = "vii";
 
-        function qi(e, r, t) {
+        function fi(e, r, t) {
             const n = l.__rbxWasmRna,
                 a = n && n.findConn(e);
             a && a.onReceiveRingConsumed && !a.closed && a.onReceiveRingConsumed(r, t)
         }
-        qi.sig = "viii";
+        fi.sig = "viii";
 
-        function Xi(e, r) {
+        function di(e, r) {
             const t = l.__rbxWasmRna,
                 n = t && t.findConn(e);
             n && n.resumeStreamRead && n.resumeStreamRead(r)
         }
-        Xi.sig = "vii";
+        di.sig = "vii";
 
-        function Ki(e) {
+        function _i(e) {
             const r = l.__rbxWasmRna,
                 t = r && r.findConn(e);
             if (t) {
@@ -7133,40 +6410,37 @@ var createWebClient = (() => {
                 } catch {}
             }
         }
-        Ki.sig = "vi";
+        _i.sig = "vi";
 
-        function Yi(e, r, t, n, a) {
-            const i = l.__rbxWasmRna,
-                o = Number(e) >>> 0,
-                s = i && i.findConn(e);
-
-            function c(d) {
-                i && i.queueDeferredCallback && (!s || !s.fixConnOwnership || s.isActive()) && i.queueDeferredCallback({
-                    kind: d,
-                    id: o,
-                    datagramHi: n,
-                    datagramLo: a
-                })
-            }
-            if (!s || !s.transport || !s.transport.datagrams || s.closed) {
-                c("datagramLost");
-                return
-            }
-            if (s.datagramWritableCompatEnabled && !s.datagramWriter) try {
-                const d = s.transport.datagrams;
-                typeof d.createWritable == "function" && (s.datagramWriter = d.createWritable().getWriter())
+        function mi(e, r) {
+            const t = l.__rbxWasmRna,
+                n = t && t.findConn(e),
+                a = n && n.streams.get(r);
+            if (a && (a.cancelled = !0, a.paused = !0, a.pendingChunk = null, a.pendingChunkOffset = 0), a && a.reader && a.reader.cancel) try {
+                a.reader.cancel()
+            } catch {} else if (a && a.readable && a.readable.cancel) try {
+                a.readable.cancel()
             } catch {}
-            s.datagramWriter || (s.datagramWriter = s.transport.datagrams.writable.getWriter());
-            const u = new Uint8Array(t);
-            u.set(l.HEAPU8.subarray(r, r + t)), s.datagramWriter.write(u).then(() => {
-                c("datagramAcked")
-            }).catch(() => {
-                c("datagramLost")
-            })
         }
-        Yi.sig = "viiiii";
+        mi.sig = "vii";
 
-        function Qi(e, r, t, n) {
+        function pi(e, r) {
+            const t = l.__rbxWasmRna,
+                n = Number(e) >>> 0,
+                a = t && t.findConn(e),
+                i = a && a.streams.get(r);
+            i && (i.writeClosed = !0, i.writeChain = (i.writeChain || Promise.resolve()).catch(() => {}).then(async () => {
+                try {
+                    const o = await i.ready;
+                    (!a.fixConnOwnership || o && a.isActive()) && await o.close()
+                } catch (o) {
+                    console.error("[WASM-RNA] JS stream writer close failed id=" + n + " streamId=" + r + " error=" + (o && o.name) + ":" + (o && o.message))
+                }
+            }))
+        }
+        pi.sig = "vii";
+
+        function gi(e, r, t, n) {
             const a = l.__rbxWasmRna,
                 i = Number(e) >>> 0,
                 o = a && a.findConn(e),
@@ -7201,9 +6475,164 @@ var createWebClient = (() => {
                 }))
             })
         }
-        Qi.sig = "viiii";
+        gi.sig = "viiii";
 
-        function Zi(e, r, t, n) {
+        function vi() {
+            return typeof wasmOffsetConverter < "u"
+        }
+        vi.sig = "i";
+
+        function bi(e) {
+            const r = l.rbxWebCodecs.frames,
+                t = r.get(e);
+            t && (r.delete(e), t.close())
+        }
+        bi.sig = "vi";
+
+        function hi(e) {
+            const r = l.rbxWebCodecs.codecs,
+                t = r.get(e);
+            r.delete(e);
+            for (const n of t.outputs) n && n.close();
+            t.codec.state !== "closed" && t.codec.close()
+        }
+        hi.sig = "vi";
+
+        function yi(e, r) {
+            const t = l.rbxWebCodecs.codecs,
+                n = t.get(e);
+            t.delete(e);
+            const a = i => Atomics.store(m, r >>> 2, i);
+            if (!n.codecClass) {
+                a(-1);
+                return
+            }
+            try {
+                n.codecClass.isConfigSupported(n.config).then(i => a(i.supported ? 1 : -1), () => a(-1))
+            } catch {
+                a(-1)
+            }
+        }
+        yi.sig = "vii";
+
+        function xi() {
+            const e = l.rbxWebCodecs || (l.rbxWebCodecs = {
+                lastId: 0,
+                codecs: new Map,
+                frames: new Map,
+                allocId(t) {
+                    do this.lastId = this.lastId >= 4294967295 ? 1 : this.lastId + 1; while (t.has(this.lastId));
+                    return this.lastId
+                }
+            });
+            l.rbxWebCodecsGetFrame || (l.rbxWebCodecsGetFrame = t => e.frames.get(t) || null);
+            const r = e.allocId(e.codecs);
+            return e.codecs.set(r, {
+                codecClass: null,
+                config: null,
+                codec: null,
+                outputs: [],
+                discard: new Set,
+                epoch: 0,
+                error: !1
+            }), r
+        }
+        xi.sig = "i";
+
+        function wi(e) {
+            const r = l.rbxWebCodecs.codecs,
+                t = r.get(e);
+            if (!t.codecClass) return r.delete(e), 0;
+            try {
+                t.codec = new t.codecClass({
+                    output: n => {
+                        if (t.discard.delete(n.timestamp)) {
+                            n.close();
+                            return
+                        }
+                        t.outputs.push(n)
+                    },
+                    error: n => {
+                        t.error = !0, console.error("[WebCodecs] codec error:", n)
+                    }
+                }), t.codec.configure(t.config)
+            } catch (n) {
+                return console.error("[WebCodecs] configure failed:", n), t.codec && t.codec.state !== "closed" && t.codec.close(), r.delete(e), 0
+            }
+            return e
+        }
+        wi.sig = "ii";
+
+        function Ci(e, r) {
+            const t = l.rbxWebCodecs.codecs.get(e);
+            return p[r >>> 2 >>> 0] = t.codec.decodeQueueSize + t.outputs.length, t.error
+        }
+        Ci.sig = "iii";
+
+        function Si(e) {
+            const r = l.rbxWebCodecs.codecs.get(e);
+            r.epoch++, r.discard.clear();
+            for (const t of r.outputs) t && t.close();
+            if (r.outputs.length = 0, !r.error) try {
+                r.codec.reset(), r.codec.configure(r.config)
+            } catch (t) {
+                r.error = !0, console.error("[WebCodecs] reset failed:", t)
+            }
+        }
+        Si.sig = "vi";
+
+        function ki(e) {
+            const r = l.rbxWebCodecs.codecs.get(e);
+            if (r.error) return;
+            const t = r.epoch;
+            r.codec.flush().then(() => {
+                r.epoch === t && r.outputs.push(null)
+            }, () => {})
+        }
+        ki.sig = "vi";
+
+        function Ti(e, r, t, n, a, i, o, s) {
+            const c = l.rbxWebCodecs.codecs.get(e);
+            if (c.error) return;
+            const u = new Uint8Array(t + a);
+            u.set(W.subarray(r >>> 0 >>> 0, (r >>> 0) + t >>> 0)), u.set(W.subarray(n >>> 0 >>> 0, (n >>> 0) + a >>> 0), t), s && c.discard.add(i);
+            try {
+                c.codec.decode(new EncodedVideoChunk({
+                    type: o ? "key" : "delta",
+                    timestamp: i,
+                    data: u,
+                    transfer: [u.buffer]
+                }))
+            } catch (d) {
+                c.error = !0, console.error("[WebCodecs] decode failed:", d)
+            }
+        }
+        Ti.sig = "viiiiidii";
+
+        function Ai(e, r, t, n, a) {
+            const i = l.rbxWebCodecs,
+                o = i.codecs.get(e);
+            if (o.outputs.length === 0) return 0;
+            const s = o.outputs.shift();
+            if (s === null) return 2;
+            const c = i.allocId(i.frames);
+            return i.frames.set(c, s), p[r >>> 2 >>> 0] = c, N[t >>> 3 >>> 0] = s.timestamp, m[n >>> 2 >>> 0] = s.displayWidth, m[a >>> 2 >>> 0] = s.displayHeight, 1
+        }
+        Ai.sig = "iiiiii";
+
+        function Bi(e, r, t, n, a, i) {
+            const o = {
+                codec: C(r, t),
+                optimizeForLatency: !0,
+                hardwareAcceleration: C(i)
+            };
+            n > 0 && a > 0 && (o.codedWidth = n, o.codedHeight = a);
+            const s = l.rbxWebCodecs.codecs.get(e);
+            s.codecClass = typeof VideoDecoder == "function" ? VideoDecoder : null, s.config = o
+        }
+        Bi.sig = "viiiiii";
+
+        function Ei(e, r, t, n) {
             const a = l.rbxWebCodecsGetFrame,
                 i = a && a(n);
             if (!i) return !1;
@@ -7214,25 +6643,25 @@ var createWebClient = (() => {
             }
             return !0
         }
-        Zi.sig = "iiiii";
+        Ei.sig = "iiiii";
 
-        function eo(e, r, t) {
+        function Fi(e, r, t) {
             const n = l.rbxWebCodecsGetFrame,
                 a = n && n(e);
             return a ? (p[r >>> 2 >>> 0] = a.displayWidth, p[t >>> 2 >>> 0] = a.displayHeight, !0) : !1
         }
-        eo.sig = "iiii";
+        Fi.sig = "iiii";
 
-        function ro(e, r) {
+        function Ii(e, r) {
             if (l.applyPendingResize && l.applyPendingResize()) {
                 var t = l.canvas;
                 return m[e >>> 2] = t.width, m[r >>> 2] = t.height, 1
             }
             return 0
         }
-        ro.sig = "iii";
+        Ii.sig = "iii";
 
-        function to(e, r, t, n, a, i, o) {
+        function Di(e, r, t, n, a, i, o) {
             const s = l.rbxWebCodecsGetFrame,
                 c = s && s(t);
             if (!c) return !1;
@@ -7248,16 +6677,21 @@ var createWebClient = (() => {
             }
             return !0
         }
-        to.sig = "iiiiiiii";
+        Di.sig = "iiiiiiii";
 
-        function no(e, r, t) {
+        function Oi() {
+            l.applyPendingResize && l.applyPendingResize()
+        }
+        Oi.sig = "v";
+
+        function Mi(e, r, t) {
             const n = l.rbxWebCodecsGetFrame,
                 a = n && n(e);
             return a ? (p[r >>> 2 >>> 0] = a.displayWidth, p[t >>> 2 >>> 0] = a.displayHeight, !0) : !1
         }
-        no.sig = "iiii";
+        Mi.sig = "iiii";
 
-        function ao(e, r, t) {
+        function Ri(e, r, t) {
             const n = f.getJsObject(e),
                 a = f.getJsObject(r),
                 i = f.getJsObject(t),
@@ -7286,55 +6720,621 @@ var createWebClient = (() => {
             const d = c.finish();
             n.queue.submit([i]), n.queue.submit([d])
         }
-        ao.sig = "viii";
+        Ri.sig = "viii";
 
-        function io() {
-            l.applyPendingResize && l.applyPendingResize()
-        }
-        io.sig = "v";
-
-        function oo() {
+        function Wi() {
             const e = Number(new URLSearchParams(globalThis.location.search).get("webgpuTimestampInterval") || 4);
             return Number.isInteger(e) && e >= 1 && e <= 120 ? e : 4
         }
-        oo.sig = "i";
+        Wi.sig = "i";
 
-        function so() {
-            return typeof wasmOffsetConverter < "u"
+        function Li(e, r, t) {
+            const n = l.rbxKeyboardLayout.get(C(e)) || "",
+                a = n.toLocaleUpperCase();
+            U(a.length === n.length ? a : n, r, t)
         }
-        so.sig = "i";
+        Li.sig = "viii";
 
-        function co(e) {
+        function ji() {
+            const e = l.rbxKeyboardLayout;
+            return e === void 0 ? 0 : e === null ? -1 : 1
+        }
+        ji.sig = "i";
+
+        function Pi() {
+            const e = typeof navigator < "u" ? navigator.keyboard : void 0;
+            if (!e || typeof e.getLayoutMap != "function") {
+                l.rbxKeyboardLayout = null;
+                return
+            }
+            l.rbxKeyboardLayout = void 0;
+            try {
+                e.getLayoutMap().then(function(r) {
+                    l.rbxKeyboardLayout = r
+                }, function() {
+                    l.rbxKeyboardLayout = null
+                })
+            } catch {
+                l.rbxKeyboardLayout = null
+            }
+        }
+        Pi.sig = "v";
+
+        function Gi(e) {
             e < 0 ? delete Error.stackTraceLimit : Error.stackTraceLimit = e
         }
-        co.sig = "vd";
+        Gi.sig = "vd";
 
-        function lo() {
+        function Ui() {
             const e = Error.stackTraceLimit;
             return Error.stackTraceLimit = 1 / 0, typeof e == "number" ? e : -1
         }
-        lo.sig = "d";
+        Ui.sig = "d";
 
-        function uo(e) {
+        function Vi(e) {
             const r = l.hostInfo || {};
             return Number(r[C(e)]) | 0
         }
-        uo.sig = "ii";
+        Vi.sig = "ii";
 
-        function fo(e, r, t) {
+        function Ni(e, r, t) {
             const n = l.hostInfo || {};
             U(String(n[C(e)] || ""), r, t)
         }
-        fo.sig = "viii";
+        Ni.sig = "viii";
 
-        function _o() {
+        function Ji() {
             return navigator.hardwareConcurrency || 0
         }
-        _o.sig = "i";
-        var mo, po, J, q, km, Tm, Am, Bm, Vr, Em, _r, dr, Fm, go, Im, he, Dm, Om, Mm, Rm, Wm, Lm, jm, Pm, Gm, Um, Vm, Nm, vo, Jm, Hm, bo, zm, $m, qm, Xm, Nr, Jr, ho, yo, Hr, Km, xo, wo, Ym, zr, $r, qr, Qm, Xr, Kr, Zm, ep, Yr, Co, So, rp, Qr, Zr, et, rt, tt, tp, ko, To, nt, at, np, it, ap, ye, ot, Ao, Bo, Eo, Fo, Io, st, Do, Oo, Mo, Ro, Wo, Lo, ip, jo, dr, _r;
+        Ji.sig = "i";
+
+        function Hi(e) {
+            return H.handleAsync(async () => {
+                try {
+                    const r = C(e);
+                    return await globalThis.rbxOpfsWithHandle(r, !1, !0, (n, a) => a.size) | 0
+                } catch {
+                    return 0
+                }
+            })
+        }
+        Hi.sig = "ii";
+
+        function zi(e, r, t, n) {
+            const a = globalThis.syncFileHandleCache;
+            if (!a) return -1;
+            const i = C(e),
+                o = a.get(i);
+            if (!o || !o.acc) return -1;
+            try {
+                const s = o.acc.getSize();
+                return t >= s ? 0 : o.acc.read(W.subarray(r >>> 0, r + n >>> 0), {
+                    at: t
+                })
+            } catch {
+                try {
+                    o.acc.close()
+                } catch {}
+                return o.acc = null, -1
+            }
+        }
+        zi.sig = "iiiii";
+
+        function $i(e, r, t, n) {
+            return H.handleAsync(async () => {
+                N[t >>> 3] = 0, m[n >>> 2] = 0;
+                try {
+                    const a = C(e);
+                    let i;
+                    try {
+                        i = await globalThis.rbxOpfsDir(!1, a)
+                    } catch {
+                        return 0
+                    }
+                    const o = [];
+                    let s = 0,
+                        c = 0;
+                    for await (const [h, w] of i.entries()) if (w.kind === "file") {
+                        const S = await w.getFile();
+                        if (S.size === 0) continue;
+                        s += S.size, c++, r && o.push(a + "/" + h)
+                    }
+                    if (N[t >>> 3] = s, m[n >>> 2] = c, o.length === 0) return 0;
+                    const u = o.join(`
+`),
+                        d = re(u) + 1,
+                        _ = J(d);
+                    if (_ === 0) return m[n >>> 2] = -1, 0;
+                    try {
+                        U(u, _, d)
+                    } catch {
+                        return q(_), m[n >>> 2] = -1, 0
+                    }
+                    return _
+                } catch (a) {
+                    return console.error("rbx_opfs_category_list failed:", a), N[t >>> 3] = 0, m[n >>> 2] = -1, 0
+                }
+            })
+        }
+        $i.sig = "iiiii";
+
+        function qi(e, r, t) {
+            globalThis.rbxOpfsWithHandle || (e >= 0 && !globalThis.asyncFileHandleCache && (globalThis.asyncFileHandleCache = new Map), globalThis.rbxOpfsDirPrefix = "rbx-storage-", globalThis.rbxOpfsDir = async function(n, a) {
+                return await (await navigator.storage.getDirectory()).getDirectoryHandle(globalThis.rbxOpfsDirPrefix + a, {
+                    create: n
+                })
+            }, globalThis.rbxOpfsCategoryDirs = async function(n) {
+                const a = globalThis.rbxOpfsDirPrefix,
+                    i = [];
+                for await (const [o, s] of n.entries()) s.kind === "directory" && o.startsWith(a) && i.push([o.slice(a.length), s]);
+                return i
+            }, globalThis.rbxOpfsSplit = function(n) {
+                const a = n.indexOf("/");
+                return [n.slice(0, a), n.slice(a + 1)]
+            }, globalThis.rbxOpfsWithHandle = async function(n, a, i, o) {
+                let s = globalThis.asyncFileHandleCache ? globalThis.asyncFileHandleCache.get(n) : void 0,
+                    c;
+                if (s) try {
+                    c = await s.getFile()
+                } catch {
+                    globalThis.asyncFileHandleCache.delete(n), s = void 0
+                }
+                if (!s) {
+                    const [u, d] = globalThis.rbxOpfsSplit(n), _ = await globalThis.rbxOpfsDir(a, u);
+                    let h = !1;
+                    if (a) try {
+                        await _.getFileHandle(d, {
+                            create: !1
+                        })
+                    } catch {
+                        h = !0
+                    }
+                    s = await _.getFileHandle(d, {
+                        create: a
+                    }), c = i ? await s.getFile() : void 0;
+                    let w;
+                    try {
+                        w = await o(s, c)
+                    } catch (S) {
+                        if (h) try {
+                            await _.removeEntry(d)
+                        } catch {}
+                        throw S
+                    }
+                    if (globalThis.asyncFileHandleCache) {
+                        if (e > 0 && globalThis.asyncFileHandleCache.size >= e) {
+                            const S = globalThis.asyncFileHandleCache.keys();
+                            for (; globalThis.asyncFileHandleCache.size > e * r / 100;) globalThis.asyncFileHandleCache.delete(S.next().value)
+                        }
+                        globalThis.asyncFileHandleCache.set(n, s)
+                    }
+                    return w
+                }
+                return await o(s, c)
+            }, t && typeof FileSystemSyncAccessHandle < "u" && (globalThis.rbxOpfsSyncRead = async function(n, a, i) {
+                let o;
+                try {
+                    const [s, c] = globalThis.rbxOpfsSplit(n);
+                    o = await (await (await globalThis.rbxOpfsDir(!1, s)).getFileHandle(c, {
+                        create: !1
+                    })).createSyncAccessHandle({
+                        mode: "read-only"
+                    })
+                } catch (s) {
+                    return s && s.name === "NotFoundError" ? a : null
+                }
+                try {
+                    return i(o)
+                } catch {
+                    return null
+                } finally {
+                    try {
+                        o.close()
+                    } catch {}
+                }
+            }))
+        }
+        qi.sig = "viii";
+
+        function Xi(e, r) {
+            return H.handleAsync(async () => {
+                globalThis.syncFileHandleCache || (globalThis.syncFileHandleCache = new Map);
+                const t = globalThis.syncFileHandleCache,
+                    n = C(e),
+                    a = t.get(n);
+                if (a) {
+                    a.ref++;
+                    return
+                }
+                const i = {
+                    acc: null,
+                    ref: 1
+                };
+                t.set(n, i);
+                try {
+                    const [o, s] = globalThis.rbxOpfsSplit(n), u = await (await globalThis.rbxOpfsDir(!1, o)).getFileHandle(s, {
+                        create: !1
+                    });
+                    if (!r) try {
+                        i.acc = await u.createSyncAccessHandle({
+                            mode: "read-only"
+                        })
+                    } catch {}
+                } catch {
+                    --i.ref <= 0 && t.delete(n)
+                }
+            })
+        }
+        Xi.sig = "vii";
+
+        function Ki(e, r, t) {
+            return H.handleAsync(async () => {
+                try {
+                    if (t <= 0 || r === 0) return 0;
+                    const n = C(e),
+                        a = W.slice(r, r + t);
+                    return await globalThis.rbxOpfsWithHandle(n, !0, !1, async i => {
+                        const o = await i.createWritable();
+                        let s = !1;
+                        try {
+                            await o.write(a), await o.close(), s = !0
+                        } finally {
+                            if (!s) try {
+                                await o.abort()
+                            } catch {}
+                        }
+                    }), 1
+                } catch (n) {
+                    return console.error("rbx_opfs_set failed:", n), n && n.name === "NoModificationAllowedError" ? -1 : 0
+                }
+            })
+        }
+        Ki.sig = "iiii";
+
+        function Yi(e) {
+            return H.handleAsync(async () => {
+                try {
+                    const r = C(e);
+                    if (r.length === 0) return 0;
+                    const t = await navigator.storage.getDirectory(),
+                        n = new Map;
+                    let a = 0;
+                    for (const i of r.split(`
+`))
+                        if (i.length !== 0) try {
+                            const [o, s] = globalThis.rbxOpfsSplit(i);
+                            let c = n.get(o);
+                            c || (c = await globalThis.rbxOpfsDir(!1, o), n.set(o, c)), await c.removeEntry(s), globalThis.asyncFileHandleCache && globalThis.asyncFileHandleCache.delete(i), a++
+                        } catch {}
+                    return a
+                } catch (r) {
+                    return console.error("rbx_opfs_remove_batch failed:", r), 0
+                }
+            })
+        }
+        Yi.sig = "ii";
+
+        function Qi() {
+            return H.handleAsync(async () => {
+                try {
+                    return await (await navigator.storage.getDirectory()).removeEntry("rbx-storage", {
+                        recursive: !0
+                    }), 1
+                } catch (e) {
+                    return e.name === "NotFoundError" ? 1 : (console.error("rbx_opfs_delete_old_cache failed:", e), 0)
+                }
+            })
+        }
+        Qi.sig = "i";
+
+        function Zi(e, r) {
+            return H.handleAsync(async () => {
+                N[e >>> 3] = 0, m[r >>> 2] = 0;
+                try {
+                    const t = await navigator.storage.getDirectory(),
+                        n = [];
+                    let a = 0;
+                    for (const [c, u] of await globalThis.rbxOpfsCategoryDirs(t))
+                        for await (const [d, _] of u.entries()) if (_.kind === "file") {
+                            const h = await _.getFile();
+                            if (h.size === 0) continue;
+                            a += h.size, n.push(c + "/" + d)
+                        } if (n.length === 0) return 0;
+                    const i = n.join(`
+`),
+                        o = re(i) + 1,
+                        s = J(o);
+                    if (s === 0) return 0;
+                    try {
+                        U(i, s, o)
+                    } catch {
+                        return q(s), 0
+                    }
+                    return N[e >>> 3] = a, m[r >>> 2] = n.length, s
+                } catch (t) {
+                    return console.error("rbx_opfs_list failed:", t), 0
+                }
+            })
+        }
+        Zi.sig = "iii";
+
+        function eo(e) {
+            q(e)
+        }
+        eo.sig = "vi";
+
+        function ro() {
+            return H.handleAsync(async () => {
+                try {
+                    const e = await navigator.storage.getDirectory();
+                    try {
+                        for (const [r, t] of await globalThis.rbxOpfsCategoryDirs(e)) await e.removeEntry(globalThis.rbxOpfsDirPrefix + r, {
+                            recursive: !0
+                        })
+                    } catch {}
+                    return globalThis.asyncFileHandleCache && globalThis.asyncFileHandleCache.clear(), 1
+                } catch (e) {
+                    return console.error("rbx_opfs_clear failed:", e), 0
+                }
+            })
+        }
+        ro.sig = "i";
+
+        function to(e, r, t, n) {
+            return H.handleAsync(async () => {
+                m[r >>> 2] = 0;
+                try {
+                    const a = C(e);
+                    if (globalThis.rbxOpfsSyncRead) {
+                        const c = await globalThis.rbxOpfsSyncRead(a, 0, u => {
+                            const d = u.getSize();
+                            if (t >= d) return 0;
+                            const _ = Math.min(t + n, d) - t;
+                            if (_ <= 0) return 0;
+                            const h = J(_);
+                            if (h === 0) return 0;
+                            let w = -1;
+                            try {
+                                w = u.read(W.subarray(h >>> 0, h + _ >>> 0), {
+                                    at: t
+                                })
+                            } finally {
+                                w !== _ && q(h)
+                            }
+                            return w !== _ ? null : (m[r >>> 2] = _, h)
+                        });
+                        if (c !== null) return c
+                    }
+                    const i = await globalThis.rbxOpfsWithHandle(a, !1, !0, (c, u) => {
+                        if (t >= u.size) return null;
+                        const d = Math.min(t + n, u.size);
+                        return u.slice(t, d).arrayBuffer()
+                    });
+                    if (i === null) return 0;
+                    const o = i.byteLength;
+                    if (o === 0) return 0;
+                    const s = J(o);
+                    if (s === 0) return 0;
+                    try {
+                        W.set(new Uint8Array(i), s >>> 0)
+                    } catch {
+                        return q(s), 0
+                    }
+                    return m[r >>> 2] = o, s
+                } catch {
+                    return 0
+                }
+            })
+        }
+        to.sig = "iiiii";
+
+        function no(e) {
+            const r = globalThis.syncFileHandleCache;
+            if (!r) return;
+            const t = C(e),
+                n = r.get(t);
+            if (n && --n.ref <= 0) {
+                if (n.acc) try {
+                    n.acc.close()
+                } catch {}
+                r.delete(t)
+            }
+        }
+        no.sig = "vi";
+
+        function ao(e) {
+            return H.handleAsync(async () => {
+                try {
+                    const r = C(e),
+                        [t, n] = globalThis.rbxOpfsSplit(r);
+                    return (await (await (await globalThis.rbxOpfsDir(!1, t)).getFileHandle(n, {
+                        create: !1
+                    })).getFile()).size > 0 ? 1 : 0
+                } catch {
+                    return 0
+                }
+            })
+        }
+        ao.sig = "ii";
+
+        function io(e, r) {
+            return H.handleAsync(async () => {
+                m[r >>> 2] = 0;
+                try {
+                    const t = C(e);
+                    if (globalThis.rbxOpfsSyncRead) {
+                        const o = await globalThis.rbxOpfsSyncRead(t, 0, s => {
+                            const c = s.getSize();
+                            if (c === 0) return 0;
+                            const u = J(c);
+                            if (u === 0) return 0;
+                            let d = -1;
+                            try {
+                                d = s.read(W.subarray(u >>> 0, u + c >>> 0), {
+                                    at: 0
+                                })
+                            } finally {
+                                d !== c && q(u)
+                            }
+                            return d !== c ? null : (m[r >>> 2] = c, u)
+                        });
+                        if (o !== null) return o
+                    }
+                    const n = await globalThis.rbxOpfsWithHandle(t, !1, !0, (o, s) => s.arrayBuffer()),
+                        a = n.byteLength;
+                    if (a === 0) return 0;
+                    const i = J(a);
+                    if (i === 0) return 0;
+                    try {
+                        W.set(new Uint8Array(n), i >>> 0)
+                    } catch {
+                        return q(i), 0
+                    }
+                    return m[r >>> 2] = a, i
+                } catch {
+                    return 0
+                }
+            })
+        }
+        io.sig = "iii";
+
+        function oo(e, r, t) {
+            return H.handleAsync(async () => {
+                try {
+                    if (t <= 0) return 0;
+                    const n = C(e);
+                    if (globalThis.rbxOpfsSyncRead) {
+                        const o = await globalThis.rbxOpfsSyncRead(n, -1, s => {
+                            const c = Math.min(s.getSize(), t);
+                            return c == 0 ? 0 : s.read(W.subarray(r >>> 0, r + c >>> 0), {
+                                at: 0
+                            })
+                        });
+                        if (o !== null) return o
+                    }
+                    const a = await globalThis.rbxOpfsWithHandle(n, !1, !0, (o, s) => {
+                        const c = Math.min(s.size, t);
+                        return c == 0 ? null : s.slice(0, c).arrayBuffer()
+                    });
+                    if (a === null) return 0;
+                    const i = new Uint8Array(a, 0, Math.min(a.byteLength, t));
+                    return W.set(i, r >>> 0), i.length
+                } catch {
+                    return -1
+                }
+            })
+        }
+        oo.sig = "iiii";
+
+        function so(e, r, t, n, a) {
+            return H.handleAsync(async () => {
+                try {
+                    const i = Math.min(a, t);
+                    if (i <= 0) return 0;
+                    const o = C(e);
+                    if (globalThis.rbxOpfsSyncRead) {
+                        const u = await globalThis.rbxOpfsSyncRead(o, -1, d => {
+                            const _ = d.getSize();
+                            if (n >= _) return 0;
+                            const h = Math.min(n + i, _) - n;
+                            return d.read(W.subarray(r >>> 0, r + h >>> 0), {
+                                at: n
+                            })
+                        });
+                        if (u !== null) return u
+                    }
+                    const s = await globalThis.rbxOpfsWithHandle(o, !1, !0, (u, d) => {
+                        if (n >= d.size) return null;
+                        const _ = Math.min(n + i, d.size);
+                        return d.slice(n, _).arrayBuffer()
+                    });
+                    if (s === null) return 0;
+                    const c = new Uint8Array(s, 0, Math.min(s.byteLength, i));
+                    return W.set(c, r >>> 0), c.length
+                } catch {
+                    return -1
+                }
+            })
+        }
+        so.sig = "iiiiii";
+
+        function co(e, r) {
+            return H.handleAsync(async () => {
+                N[e >>> 3] = 0, m[r >>> 2] = 0;
+                try {
+                    const t = await navigator.storage.getDirectory(),
+                        n = [];
+                    let a = 0;
+                    for (const [c, u] of await globalThis.rbxOpfsCategoryDirs(t))
+                        for await (const [d, _] of u.entries()) if (_.kind === "file") {
+                            const h = await _.getFile();
+                            if (h.size === 0) continue;
+                            a += h.size, n.push(h.size + "	" + c + "/" + d)
+                        } if (n.length === 0) return 0;
+                    const i = n.join(`
+`),
+                        o = re(i) + 1,
+                        s = J(o);
+                    if (s === 0) return 0;
+                    try {
+                        U(i, s, o)
+                    } catch {
+                        return q(s), 0
+                    }
+                    return N[e >>> 3] = a, m[r >>> 2] = n.length, s
+                } catch (t) {
+                    return console.error("rbx_opfs_list_sized failed:", t), 0
+                }
+            })
+        }
+        co.sig = "iii";
+
+        function lo(e) {
+            return H.handleAsync(async () => {
+                try {
+                    const r = C(e),
+                        [t, n] = globalThis.rbxOpfsSplit(r);
+                    return await (await globalThis.rbxOpfsDir(!1, t)).removeEntry(n), globalThis.asyncFileHandleCache && globalThis.asyncFileHandleCache.delete(r), 1
+                } catch {
+                    return 0
+                }
+            })
+        }
+        lo.sig = "ii";
+
+        function uo(e, r, t, n, a) {
+            return H.handleAsync(async () => (l.resumptions == null && (l.resumptions = {}), l.updateStackLimits || (l.updateStackLimits = function(i, o) {
+                l._set_stack_limits(i, o), l.___set_stack_limits && l.___set_stack_limits(i, o)
+            }), new Promise(i => {
+                l.resumptions[e] = [i, l._get_stack_ptr(), l._get_stack_base(), l._get_stack_end()], l.updateStackLimits(r, t), l._set_stack_ptr(r), l._fiber_entry(e, n, a).catch(o => {
+                    if (l._pendingFiberDestroys > 0) {
+                        l._pendingFiberDestroys--;
+                        return
+                    }
+                    throw o
+                })
+            })))
+        }
+        uo.sig = "iiiiii";
+
+        function fo(e, r) {
+            if (e != r) return new Promise(t => {
+                e != 0 && (l.resumptions[e] = [t, l._get_stack_ptr(), l._get_stack_base(), l._get_stack_end()]);
+                const n = l.resumptions[r];
+                delete l.resumptions[r], l.updateStackLimits(n[2], n[3]), l._set_stack_ptr(n[1]), n[0](e)
+            })
+        }
+        fo.sig = "iii";
+
+        function _o(e) {
+            const r = l.resumptions[e];
+            delete l.resumptions[e], l._pendingFiberDestroys = (l._pendingFiberDestroys || 0) + 1, r[0](0)
+        }
+        _o.sig = "vi";
+        var mo, po, he, J, q, km, Tm, Vr, Am, Bm, Em, dr, _r, Fm, Im, go, Dm, Om, Mm, Rm, Wm, Lm, jm, Pm, Gm, Um, Vm, Nr, Jr, Hr, zr, $r, qr, Xr, vo, Kr, Yr, bo, ho, Qr, Zr, et, rt, tt, nt, yo, xo, wo, at, Co, So, Nm, Jm, Hm, it, zm, $m, qm, Xm, Km, Ym, ko, Qm, Zm, ep, rp, tp, To, np, ap, ye, ot, Ao, Bo, Eo, Fo, Io, st, Do, Oo, Mo, Ro, Wo, Lo, ip, jo, dr, _r;
 
         function op(e) {
-            mo = e.__getTypeName, po = e._embind_initialize_bindings, dr = l._rbxJspiJsAllocatorEnter = e.rbxJspiJsAllocatorEnter, _r = l._rbxJspiJsAllocatorLeave = e.rbxJspiJsAllocatorLeave;
+            mo = e.__getTypeName, po = e._embind_initialize_bindings, he = e.pthread_self, dr = l._rbxJspiJsAllocatorEnter = e.rbxJspiJsAllocatorEnter, _r = l._rbxJspiJsAllocatorLeave = e.rbxJspiJsAllocatorLeave;
             var r = t => fe ? t : (...n) => {
                 dr();
                 try {
@@ -7343,34 +7343,34 @@ var createWebClient = (() => {
                     _r()
                 }
             };
-            J = l._malloc = r(e.malloc), q = l._free = r(e.free), km = l._rbx_fs_preload_asset = e.rbx_fs_preload_asset, Tm = l._rbx_fs_load_index = e.rbx_fs_load_index, Am = l._rbx_fs_set_base_url = e.rbx_fs_set_base_url, Bm = l._rbx_fs_add_file = e.rbx_fs_add_file, Vr = r(e.realloc), Em = l._rbx_fs_register_asset = e.rbx_fs_register_asset, _r = l._rbxJspiJsAllocatorLeave = e.rbxJspiJsAllocatorLeave, dr = l._rbxJspiJsAllocatorEnter = e.rbxJspiJsAllocatorEnter, Fm = l._web_client_revoke_telemetry_storage = e.web_client_revoke_telemetry_storage, go = l._main = e.__main_argc_argv, Im = l._main_loop_iteration = e.main_loop_iteration, he = e.pthread_self, Dm = l._linking_on_prompt_result = e.linking_on_prompt_result, Om = l._web_client_record_browser_event = e.web_client_record_browser_event, Mm = l._webview_on_close = e.webview_on_close, Rm = l._webview_on_message = e.webview_on_message, Wm = l._update_virtual_keyboard_bounds = e.update_virtual_keyboard_bounds, Lm = l._on_return_pressed = e.on_return_pressed, jm = l._on_virtual_text_changed = e.on_virtual_text_changed, Pm = l._get_stack_ptr = e.get_stack_ptr, Gm = l._set_stack_ptr = e.set_stack_ptr, Um = l._get_stack_base = e.get_stack_base, Vm = l._get_stack_end = e.get_stack_end, Nm = l._set_stack_limits = e.set_stack_limits, vo = e.emscripten_stack_set_limits, Jm = l._fiber_entry = e.fiber_entry, Hm = l._wasmCrashCallback = e.wasmCrashCallback, bo = e.crash_reporter_prepare_js_report, zm = e.htons, $m = l._FMOD_JS_MixerFastpathFunction = e.FMOD_JS_MixerFastpathFunction, qm = l._FMOD_JS_MixerSlowpathFunction = e.FMOD_JS_MixerSlowpathFunction, Xm = l._FMOD_JS_MixFunction = e.FMOD_JS_MixFunction, Nr = e.wgpuDeviceAddRef, Jr = r(e.emwgpuCreatePipelineLayout), ho = r(e.emwgpuCreateRenderBundleEncoder), yo = r(e.emwgpuOnCompilationInfoCompleted), Hr = r(e.emwgpuCreateTextureView), Km = r(e.emwgpuOnDeviceLostCompleted), xo = r(e.emwgpuCreateDevice), wo = r(e.emwgpuCreateExternalTexture), Ym = r(e.emwgpuOnRequestAdapterCompleted), zr = r(e.emwgpuCreateBindGroupLayout), $r = r(e.emwgpuCreateSampler), qr = r(e.emwgpuCreateRenderPassEncoder), Qm = r(e.emwgpuOnUncapturedError), Xr = r(e.emwgpuCreateSurface), Kr = r(e.emwgpuCreateComputePassEncoder), Zm = r(e.emwgpuOnPopErrorScopeCompleted), ep = r(e.emwgpuOnCreateRenderPipelineCompleted), Yr = r(e.emwgpuOnMapAsyncCompleted), Co = r(e.emwgpuCreateAdapter), So = r(e.emwgpuCreateShaderModule), rp = r(e.emwgpuOnRequestDeviceCompleted), Qr = r(e.emwgpuCreateTexture), Zr = r(e.emwgpuCreateComputePipeline), et = r(e.emwgpuCreateCommandEncoder), rt = r(e.emwgpuCreateCommandBuffer), tt = r(e.emwgpuCreateQuerySet), tp = r(e.emwgpuOnWorkDoneCompleted), ko = r(e.emwgpuImportBuffer), To = r(e.emwgpuCreateRenderBundle), nt = r(e.emwgpuCreateQueue), at = r(e.emwgpuCreateRenderPipeline), np = r(e.emwgpuOnCreateComputePipelineCompleted), it = r(e.emwgpuCreateBindGroup), ap = e._emscripten_tls_init, ye = e._emscripten_run_callback_on_thread, ot = e._emscripten_thread_init, Ao = e.__set_thread_state, Bo = e._emscripten_thread_crashed, Eo = e._emscripten_run_js_on_main_thread_done, Fo = e._emscripten_run_js_on_main_thread, Io = e._emscripten_thread_free_data, st = e._emscripten_thread_exit, Do = e._emscripten_check_mailbox, Oo = r(e.memalign), Mo = e.__trap, Ro = e._emscripten_stack_restore, Wo = e._emscripten_stack_alloc, Lo = e.emscripten_stack_get_current, ip = jo = e.__indirect_function_table
+            J = l._malloc = r(e.malloc), q = l._free = r(e.free), km = l._rbx_fs_add_file = e.rbx_fs_add_file, Tm = l._rbx_fs_preload_asset = e.rbx_fs_preload_asset, Vr = r(e.realloc), Am = l._rbx_fs_set_base_url = e.rbx_fs_set_base_url, Bm = l._rbx_fs_load_index = e.rbx_fs_load_index, Em = l._rbx_fs_register_asset = e.rbx_fs_register_asset, dr = l._rbxJspiJsAllocatorEnter = e.rbxJspiJsAllocatorEnter, _r = l._rbxJspiJsAllocatorLeave = e.rbxJspiJsAllocatorLeave, Fm = l._linking_on_prompt_result = e.linking_on_prompt_result, Im = l._web_client_revoke_telemetry_storage = e.web_client_revoke_telemetry_storage, go = l._main = e.__main_argc_argv, Dm = l._main_loop_iteration = e.main_loop_iteration, Om = l._web_client_record_browser_event = e.web_client_record_browser_event, Mm = l._on_virtual_text_changed = e.on_virtual_text_changed, Rm = l._update_virtual_keyboard_bounds = e.update_virtual_keyboard_bounds, Wm = l._on_return_pressed = e.on_return_pressed, Lm = l._webview_on_message = e.webview_on_message, jm = l._webview_on_close = e.webview_on_close, Pm = e.htons, Gm = l._FMOD_JS_MixerSlowpathFunction = e.FMOD_JS_MixerSlowpathFunction, Um = l._FMOD_JS_MixerFastpathFunction = e.FMOD_JS_MixerFastpathFunction, Vm = l._FMOD_JS_MixFunction = e.FMOD_JS_MixFunction, Nr = e.wgpuDeviceAddRef, Jr = r(e.emwgpuCreateBindGroup), Hr = r(e.emwgpuCreateBindGroupLayout), zr = r(e.emwgpuCreateCommandBuffer), $r = r(e.emwgpuCreateCommandEncoder), qr = r(e.emwgpuCreateComputePassEncoder), Xr = r(e.emwgpuCreateComputePipeline), vo = r(e.emwgpuCreateExternalTexture), Kr = r(e.emwgpuCreatePipelineLayout), Yr = r(e.emwgpuCreateQuerySet), bo = r(e.emwgpuCreateRenderBundle), ho = r(e.emwgpuCreateRenderBundleEncoder), Qr = r(e.emwgpuCreateRenderPassEncoder), Zr = r(e.emwgpuCreateRenderPipeline), et = r(e.emwgpuCreateSampler), rt = r(e.emwgpuCreateSurface), tt = r(e.emwgpuCreateTexture), nt = r(e.emwgpuCreateTextureView), yo = r(e.emwgpuCreateAdapter), xo = r(e.emwgpuImportBuffer), wo = r(e.emwgpuCreateDevice), at = r(e.emwgpuCreateQueue), Co = r(e.emwgpuCreateShaderModule), So = r(e.emwgpuOnCompilationInfoCompleted), Nm = r(e.emwgpuOnCreateComputePipelineCompleted), Jm = r(e.emwgpuOnCreateRenderPipelineCompleted), Hm = r(e.emwgpuOnDeviceLostCompleted), it = r(e.emwgpuOnMapAsyncCompleted), zm = r(e.emwgpuOnPopErrorScopeCompleted), $m = r(e.emwgpuOnRequestAdapterCompleted), qm = r(e.emwgpuOnRequestDeviceCompleted), Xm = r(e.emwgpuOnWorkDoneCompleted), Km = r(e.emwgpuOnUncapturedError), Ym = l._wasmCrashCallback = e.wasmCrashCallback, ko = e.crash_reporter_prepare_js_report, Qm = l._get_stack_ptr = e.get_stack_ptr, Zm = l._set_stack_ptr = e.set_stack_ptr, ep = l._get_stack_base = e.get_stack_base, rp = l._get_stack_end = e.get_stack_end, tp = l._set_stack_limits = e.set_stack_limits, To = e.emscripten_stack_set_limits, np = l._fiber_entry = e.fiber_entry, ap = e._emscripten_tls_init, ye = e._emscripten_run_callback_on_thread, ot = e._emscripten_thread_init, Ao = e.__set_thread_state, Bo = e._emscripten_thread_crashed, Eo = e._emscripten_run_js_on_main_thread_done, Fo = e._emscripten_run_js_on_main_thread, Io = e._emscripten_thread_free_data, st = e._emscripten_thread_exit, Do = e._emscripten_check_mailbox, Oo = r(e.memalign), Mo = e.__trap, Ro = e._emscripten_stack_restore, Wo = e._emscripten_stack_alloc, Lo = e.emscripten_stack_get_current, ip = jo = e.__indirect_function_table
         }
         var Le;
 
         function sp() {
             Le = {
-                HaveOffsetConverter: so,
-                RBX_restoreWasmStackTraceLimit: co,
-                RBX_setFullWasmStackTrace: lo,
+                HaveOffsetConverter: vi,
+                RBX_restoreWasmStackTraceLimit: Gi,
+                RBX_setFullWasmStackTrace: Ui,
                 __assert_fail: ns,
-                __asyncjs__create_suspended_fiber_js: ii,
-                __asyncjs__fiber_transfer_js: oi,
-                __asyncjs__rbxFutexWaitMainJspi: ia,
-                __asyncjs__rbx_opfs_category_list: fi,
-                __asyncjs__rbx_opfs_clear: _i,
-                __asyncjs__rbx_opfs_contains: Ci,
-                __asyncjs__rbx_opfs_delete_old_cache: ui,
-                __asyncjs__rbx_opfs_file_size: gi,
-                __asyncjs__rbx_opfs_get: hi,
-                __asyncjs__rbx_opfs_get_buffer: di,
-                __asyncjs__rbx_opfs_get_buffer_offset: mi,
-                __asyncjs__rbx_opfs_get_offset: li,
-                __asyncjs__rbx_opfs_list: xi,
-                __asyncjs__rbx_opfs_list_sized: pi,
-                __asyncjs__rbx_opfs_open: ci,
-                __asyncjs__rbx_opfs_remove: Si,
-                __asyncjs__rbx_opfs_remove_batch: vi,
-                __asyncjs__rbx_opfs_set: ki,
+                __asyncjs__create_suspended_fiber_js: uo,
+                __asyncjs__fiber_transfer_js: fo,
+                __asyncjs__rbxFutexWaitMainJspi: oa,
+                __asyncjs__rbx_opfs_category_list: $i,
+                __asyncjs__rbx_opfs_clear: ro,
+                __asyncjs__rbx_opfs_contains: ao,
+                __asyncjs__rbx_opfs_delete_old_cache: Qi,
+                __asyncjs__rbx_opfs_file_size: Hi,
+                __asyncjs__rbx_opfs_get: io,
+                __asyncjs__rbx_opfs_get_buffer: oo,
+                __asyncjs__rbx_opfs_get_buffer_offset: so,
+                __asyncjs__rbx_opfs_get_offset: to,
+                __asyncjs__rbx_opfs_list: Zi,
+                __asyncjs__rbx_opfs_list_sized: co,
+                __asyncjs__rbx_opfs_open: Xi,
+                __asyncjs__rbx_opfs_remove: lo,
+                __asyncjs__rbx_opfs_remove_batch: Yi,
+                __asyncjs__rbx_opfs_set: Ki,
                 __call_sighandler: as,
                 __pthread_create_js: Et,
                 __syscall_getegid32: Ft,
@@ -7403,13 +7403,13 @@ var createWebClient = (() => {
                 _mktime_js: sc,
                 _msync_js: Jt,
                 _tzset_js: cc,
-                applyPendingBrowserCanvasResize: io,
-                applyPendingCanvasResize: ro,
-                blur_text_input: Ma,
-                choose_current_text_input: Ra,
+                applyPendingBrowserCanvasResize: Oi,
+                applyPendingCanvasResize: Ii,
+                blur_text_input: Ya,
+                choose_current_text_input: Za,
                 clear_crash_attribute: lc,
                 clock_time_get: dc,
-                copy_pending_text: Ea,
+                copy_pending_text: Ka,
                 emscripten_asm_const_async_on_main_thread: _c,
                 emscripten_asm_const_double: mc,
                 emscripten_asm_const_int: pc,
@@ -7490,11 +7490,11 @@ var createWebClient = (() => {
                 environ_sizes_get: zn,
                 exit: Tr,
                 fd_pread: $n,
-                fiber_destroy_js: si,
-                focus_text_input: Wa,
-                getWebGpuTimestampInterval: oo,
-                get_effective_device_pixel_ratio: sa,
-                get_hardware_concurrency: _o,
+                fiber_destroy_js: _o,
+                focus_text_input: qa,
+                getWebGpuTimestampInterval: Wi,
+                get_effective_device_pixel_ratio: Ea,
+                get_hardware_concurrency: Ji,
                 glActiveTexture: bl,
                 glAttachShader: yl,
                 glBindAttribLocation: wl,
@@ -7598,97 +7598,97 @@ var createWebClient = (() => {
                 glUseProgram: f_,
                 glVertexAttribPointer: __,
                 glViewport: p_,
-                has_keyboard: ma,
-                has_mouse: pa,
-                html_text_input_blur: Ja,
-                html_text_input_copy_pending_text: Ha,
-                html_text_input_focus: za,
-                html_text_input_hide: Ua,
-                html_text_input_set_clip_insets: $a,
-                html_text_input_set_font: qa,
-                html_text_input_set_line_height: Xa,
-                html_text_input_set_overlay: Ka,
-                html_text_input_set_read_only: Ya,
-                html_text_input_set_rect: Qa,
-                html_text_input_set_selection: Za,
-                html_text_input_set_text: ei,
-                html_text_input_set_text_color: ri,
-                html_text_input_set_x_alignment: ti,
-                html_text_input_set_y_alignment: ni,
-                html_text_input_shift_canvas: Va,
-                html_text_input_show: Na,
-                install_pointer_source_tracking: fa,
-                install_raf_frame_pacing: ha,
-                is_mobile_browser: _a,
-                is_mouse_sourced_event: ga,
-                is_touch_mobile: ca,
-                is_touch_screen_device: ua,
-                js_copy_keyboard_layout_key: Ai,
-                js_external_content_sharing_deliver: ai,
+                has_keyboard: ka,
+                has_mouse: Fa,
+                html_text_input_blur: pa,
+                html_text_input_copy_pending_text: ga,
+                html_text_input_focus: va,
+                html_text_input_hide: ba,
+                html_text_input_set_clip_insets: ha,
+                html_text_input_set_font: _a,
+                html_text_input_set_line_height: ya,
+                html_text_input_set_overlay: sa,
+                html_text_input_set_read_only: la,
+                html_text_input_set_rect: ma,
+                html_text_input_set_selection: ca,
+                html_text_input_set_text: ua,
+                html_text_input_set_text_color: xa,
+                html_text_input_set_x_alignment: fa,
+                html_text_input_set_y_alignment: wa,
+                html_text_input_shift_canvas: da,
+                html_text_input_show: Ca,
+                install_pointer_source_tracking: Ia,
+                install_raf_frame_pacing: Da,
+                is_mobile_browser: Oa,
+                is_mouse_sourced_event: Aa,
+                is_touch_mobile: Ma,
+                is_touch_screen_device: Ra,
+                js_copy_keyboard_layout_key: Li,
+                js_external_content_sharing_deliver: ia,
                 js_fetch_file: Zn,
-                js_keyboard_layout_status: Bi,
-                js_linking_open_url: wa,
-                js_request_keyboard_layout: Ei,
-                js_web_client_ms_since_navigation: Ta,
-                js_web_client_page_visible: Aa,
-                js_web_client_start_webtransport_probe: ka,
-                js_web_client_take_webtransport_probe_result: Sa,
-                js_web_client_wasm_cache_state: Ca,
-                mark_raf_frame_ready: ba,
+                js_keyboard_layout_status: ji,
+                js_linking_open_url: Sa,
+                js_request_keyboard_layout: Pi,
+                js_web_client_ms_since_navigation: Ua,
+                js_web_client_page_visible: Va,
+                js_web_client_start_webtransport_probe: Na,
+                js_web_client_take_webtransport_probe_result: Ja,
+                js_web_client_wasm_cache_state: Ha,
+                mark_raf_frame_ready: Wa,
                 memory: De,
-                preallocate_emscripten_key_event_buffer: ya,
-                presentBrowserFrame: ao,
+                preallocate_emscripten_key_event_buffer: Ba,
+                presentBrowserFrame: Ri,
                 proc_exit: kr,
-                raf_interval_ms: oa,
-                raf_swap_count: la,
+                raf_interval_ms: La,
+                raf_swap_count: ja,
                 random_get: b_,
-                rbxCopyWebCodecsFrameToTexture: to,
-                rbxGetWebCodecsFrameSizeGL: eo,
-                rbxGetWebCodecsFrameSizeWgpu: no,
-                rbxTexSubImage2DWebCodecsFrame: Zi,
-                rbxWebCodecsBeginConfig: Oi,
-                rbxWebCodecsCheckConfigSupport: Di,
-                rbxWebCodecsCloseFrame: Fi,
-                rbxWebCodecsCreate: Mi,
-                rbxWebCodecsDecode: Pi,
-                rbxWebCodecsDestroy: Ii,
-                rbxWebCodecsFlush: Ri,
-                rbxWebCodecsReset: Wi,
-                rbxWebCodecsSetVideoDecoderConfig: ji,
-                rbxWebCodecsStatus: Li,
-                rbxWebCodecsTakeVideoFrame: Gi,
-                rbx_opfs_close: bi,
-                rbx_opfs_free: Ti,
-                rbx_opfs_install_helpers: wi,
-                rbx_opfs_read_sync_if_cached: yi,
-                rbx_wasm_rna_close_js: Hi,
-                rbx_wasm_rna_connect_js: zi,
-                rbx_wasm_rna_is_supported_js: Ni,
-                rbx_wasm_rna_open_stream_js: Ji,
-                rbx_wasm_rna_pause_stream_read_js: $i,
-                rbx_wasm_rna_receive_ring_consumed_js: qi,
-                rbx_wasm_rna_resume_stream_read_js: Xi,
-                rbx_wasm_rna_send_connection_close_js: Ki,
-                rbx_wasm_rna_send_datagram_js: Yi,
-                rbx_wasm_rna_shutdown_stream_read_js: Vi,
-                rbx_wasm_rna_shutdown_stream_write_js: Ui,
-                rbx_wasm_rna_write_stream_js: Qi,
-                read_host_info_int: uo,
-                read_host_info_string: fo,
+                rbxCopyWebCodecsFrameToTexture: Di,
+                rbxGetWebCodecsFrameSizeGL: Fi,
+                rbxGetWebCodecsFrameSizeWgpu: Mi,
+                rbxTexSubImage2DWebCodecsFrame: Ei,
+                rbxWebCodecsBeginConfig: xi,
+                rbxWebCodecsCheckConfigSupport: yi,
+                rbxWebCodecsCloseFrame: bi,
+                rbxWebCodecsCreate: wi,
+                rbxWebCodecsDecode: Ti,
+                rbxWebCodecsDestroy: hi,
+                rbxWebCodecsFlush: ki,
+                rbxWebCodecsReset: Si,
+                rbxWebCodecsSetVideoDecoderConfig: Bi,
+                rbxWebCodecsStatus: Ci,
+                rbxWebCodecsTakeVideoFrame: Ai,
+                rbx_opfs_close: no,
+                rbx_opfs_free: eo,
+                rbx_opfs_install_helpers: qi,
+                rbx_opfs_read_sync_if_cached: zi,
+                rbx_wasm_rna_close_js: oi,
+                rbx_wasm_rna_connect_js: si,
+                rbx_wasm_rna_is_supported_js: ci,
+                rbx_wasm_rna_open_stream_js: li,
+                rbx_wasm_rna_pause_stream_read_js: ui,
+                rbx_wasm_rna_receive_ring_consumed_js: fi,
+                rbx_wasm_rna_resume_stream_read_js: di,
+                rbx_wasm_rna_send_connection_close_js: _i,
+                rbx_wasm_rna_send_datagram_js: ii,
+                rbx_wasm_rna_shutdown_stream_read_js: mi,
+                rbx_wasm_rna_shutdown_stream_write_js: pi,
+                rbx_wasm_rna_write_stream_js: gi,
+                read_host_info_int: Vi,
+                read_host_info_string: Ni,
                 report_crash: S_,
-                reset_current_text_input: La,
-                schedule_main_loop: xa,
+                reset_current_text_input: ti,
+                schedule_main_loop: Pa,
                 set_crash_attribute: k_,
-                set_rafs_per_swap: da,
-                set_text_box_horiz_alignment: ja,
-                set_text_box_overlay: Pa,
-                set_text_box_vert_alignment: Da,
-                set_text_color: Ba,
-                setup_font: Ia,
-                shift_canvas: Ga,
-                swap_raf_frame_now: va,
-                sync_text_and_pos: Fa,
-                update_text_box_rect: Oa,
+                set_rafs_per_swap: Ga,
+                set_text_box_horiz_alignment: ai,
+                set_text_box_overlay: Xa,
+                set_text_box_vert_alignment: ni,
+                set_text_color: $a,
+                setup_font: ei,
+                shift_canvas: za,
+                swap_raf_frame_now: Ta,
+                sync_text_and_pos: Qa,
+                update_text_box_rect: ri,
                 wgpuBufferGetSize: T_,
                 wgpuCommandEncoderBeginComputePass: A_,
                 wgpuCommandEncoderBeginRenderPass: B_,
@@ -7744,9 +7744,9 @@ var createWebClient = (() => {
         function cp(e) {
             e = Object.assign({}, e);
             var r = a => i => a(i) >>> 0,
-                t = a => (i, o) => a(i, o) >>> 0,
-                n = a => () => a() >>> 0;
-            return e.__getTypeName = r(e.__getTypeName), e.malloc = r(e.malloc), e.realloc = t(e.realloc), e.pthread_self = n(e.pthread_self), e._emscripten_tls_init = n(e._emscripten_tls_init), e.memalign = t(e.memalign), e._emscripten_stack_alloc = r(e._emscripten_stack_alloc), e.emscripten_stack_get_current = n(e.emscripten_stack_get_current), e
+                t = a => () => a() >>> 0,
+                n = a => (i, o) => a(i, o) >>> 0;
+            return e.__getTypeName = r(e.__getTypeName), e.pthread_self = t(e.pthread_self), e.malloc = r(e.malloc), e.realloc = n(e.realloc), e._emscripten_tls_init = t(e._emscripten_tls_init), e.memalign = n(e.memalign), e._emscripten_stack_alloc = r(e._emscripten_stack_alloc), e.emscripten_stack_get_current = t(e.emscripten_stack_get_current), e
         }
         async function lp(e = []) {
             var r = go;
@@ -7822,7 +7822,7 @@ if (isPthread && createWebClient(), typeof WorkerGlobalScope < "u" && globalThis
     try {
         var g = globalThis,
             s = new g.Error().stack;
-        s && ((g._sentryDebugIds = g._sentryDebugIds || {})[s] = "ef41229c-4dd0-5dec-8306-50730318b199")
+        s && ((g._sentryDebugIds = g._sentryDebugIds || {})[s] = "bb972a07-b0b6-5d78-87b1-d0c967d4bacd")
     } catch (e) {}
 }();
-//# debugId=ef41229c-4dd0-5dec-8306-50730318b199
+//# debugId=bb972a07-b0b6-5d78-87b1-d0c967d4bacd
