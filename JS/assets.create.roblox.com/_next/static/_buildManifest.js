@@ -1,920 +1,920 @@
 self.__BUILD_MANIFEST = {
     "/": [
-        "static/chunks/0a8n2xai0c3dg.js"
+        "static/chunks/2w6z7kmpatgkc.js"
     ],
     "/404": [
-        "static/chunks/1rujj-g9fm2ep.js"
+        "static/chunks/1ebkxz24gz8vk.js"
     ],
     "/500": [
-        "static/chunks/3x4yljjupu-rh.js"
+        "static/chunks/37srt6110fzjt.js"
     ],
     "/_error": [
-        "static/chunks/1bxplhx1nwc6v.js"
+        "static/chunks/2dn-hzdlfnsse.js"
     ],
     "/creator": [
-        "static/chunks/3l1olter1391v.js"
+        "static/chunks/3_-i778tt21uc.js"
     ],
     "/creator-programs": [
-        "static/chunks/2_zfrjh85rawi.js"
+        "static/chunks/0p85j11sq90hj.js"
     ],
     "/dashboard/account-information": [
-        "static/chunks/0hrh1-eb8o_4_.js"
+        "static/chunks/3apu9spsnx1je.js"
     ],
     "/dashboard/analytics": [
-        "static/chunks/0fjfu4hnjcjnn.js"
+        "static/chunks/20_1g-h0p3qdv.js"
     ],
     "/dashboard/analytics/ip-earnings": [
-        "static/chunks/3j-z724yhbsl6.js"
+        "static/chunks/3f9c6sv7_1ly4.js"
     ],
     "/dashboard/analytics/studio-configs": [
-        "static/chunks/1itlfe5y0b5_d.js"
+        "static/chunks/1wpz4f4x8p1kz.js"
     ],
     "/dashboard/billing": [
-        "static/chunks/35dowo6-49-o5.js"
+        "static/chunks/0oew0xwwbujza.js"
     ],
     "/dashboard/creations": [
-        "static/chunks/1n_9bbryl2cnu.js"
+        "static/chunks/1gqm2nqqysvdi.js"
     ],
     "/dashboard/creations/avatar-items": [
-        "static/chunks/3rqlcwc3y17ii.js"
+        "static/chunks/09xsxydytc20y.js"
     ],
     "/dashboard/creations/bundle/[id]/analytics": [
-        "static/chunks/3tc-4o-4ob0ry.js"
+        "static/chunks/0ald346rwyezi.js"
     ],
     "/dashboard/creations/bundle/[id]/configure": [
-        "static/chunks/1-43o4fjr5v5g.js"
+        "static/chunks/0m3g6-ss4g6pz.js"
     ],
     "/dashboard/creations/bundle/[id]/publish": [
-        "static/chunks/0a44emeqzznl6.js"
+        "static/chunks/0y8wajbowqmnw.js"
     ],
     "/dashboard/creations/bundle/[id]/variants": [
-        "static/chunks/406_z2-uk496p.js"
+        "static/chunks/2-uaxlnfjtpg8.js"
     ],
     "/dashboard/creations/catalog/[id]/analytics": [
-        "static/chunks/23c7pp-yltd-1.js"
+        "static/chunks/3a3s9ll6v42yd.js"
     ],
     "/dashboard/creations/catalog/[id]/configure": [
-        "static/chunks/1l027wqgh82l8.js"
+        "static/chunks/1qahww1jmba68.js"
     ],
     "/dashboard/creations/catalog/[id]/publish": [
-        "static/chunks/3s53rd3ge6b3o.js"
+        "static/chunks/273orpct88-23.js"
     ],
     "/dashboard/creations/catalog/[id]/variants": [
-        "static/chunks/1airxsxus_4de.js"
+        "static/chunks/3mk9n0eehr0bh.js"
     ],
     "/dashboard/creations/development-items": [
-        "static/chunks/3ls_x092l3fa1.js"
+        "static/chunks/35-9zv289xh12.js"
     ],
     "/dashboard/creations/experiences/[id]/access": [
-        "static/chunks/3dmvs2f1jydbi.js"
+        "static/chunks/0phkal9qwt95w.js"
     ],
     "/dashboard/creations/experiences/[id]/activity-history": [
-        "static/chunks/0nimyvhroy8ne.js"
+        "static/chunks/01owf1c72_ycs.js"
     ],
     "/dashboard/creations/experiences/[id]/advanced-settings": [
-        "static/chunks/3dafvk095s1mg.js"
+        "static/chunks/2qrz2_zaoiqxc.js"
     ],
     "/dashboard/creations/experiences/[id]/alerts": [
-        "static/chunks/2wxihow9b471i.js"
+        "static/chunks/0cjli2_xhwhgr.js"
     ],
     "/dashboard/creations/experiences/[id]/alerts/[alertId]/configure": [
-        "static/chunks/19_89ye4s0-4a.js"
+        "static/chunks/0t54t_kf2p2it.js"
     ],
     "/dashboard/creations/experiences/[id]/alerts/create": [
-        "static/chunks/0ek5albpe7do1.js"
+        "static/chunks/3h998f5_uqtow.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics": [
-        "static/chunks/160qdwuhh0ntq.js"
+        "static/chunks/36_fi20uw6dck.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/acquisition": [
-        "static/chunks/15m4qgh_p9g0n.js"
+        "static/chunks/1eibvpfsf7hd_.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/agent": [
-        "static/chunks/3eemjpvoy_-vn.js"
+        "static/chunks/2tgtyrfi6kv2r.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/ai-chat": [
-        "static/chunks/19abvr1lushnm.js"
+        "static/chunks/11lb3iudgst94.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/assistant": [
-        "static/chunks/0vqflmoxcvo5a.js"
+        "static/chunks/0l6y57t9l7ol2.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/audience": [
-        "static/chunks/1oztf3cq4q5e2.js"
+        "static/chunks/39mg5cop_qenu.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/badge-service": [
-        "static/chunks/2k7j67ouc3h5u.js"
+        "static/chunks/2h7ezkqmty9_w.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/crashes": [
-        "static/chunks/2u0p-3alutpje.js"
+        "static/chunks/1fe3he8083w36.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/dashboards": [
-        "static/chunks/3pt138zwbi59b.js"
+        "static/chunks/1jxvsi1sbu4vw.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/dashboards/[dashboardId]": [
-        "static/chunks/26tj-7v6h1lzb.js"
+        "static/chunks/3-mr1b37w0fut.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/dashboards/[dashboardId]/edit": [
-        "static/chunks/1cd5ovah2rlak.js"
+        "static/chunks/3p57n110ep-pm.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/dashboards/[dashboardId]/preview": [
-        "static/chunks/0k3esytntl9yi.js"
+        "static/chunks/1plc5j0a12rm_.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/dashboards/[dashboardId]/tile/[tileId]/edit": [
-        "static/chunks/3c4f0c10p4_-6.js"
+        "static/chunks/3wcmkj6yu3cu6.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/data-stores": [
-        "static/chunks/0wlo_0yao2y1-.js"
+        "static/chunks/1li2_bs8d8amq.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/economy": [
-        "static/chunks/0_w6i_f06nky0.js"
+        "static/chunks/0by8rrz2uczug.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/engagement": [
-        "static/chunks/0-xtes63oneew.js"
+        "static/chunks/3h6iufmrh5t9b.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/errors": [
-        "static/chunks/1zercwbaoayx4.js"
+        "static/chunks/3y7f93ygwp8-w.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/experience-subscriptions": [
-        "static/chunks/1m6_io5_8hz3_.js"
+        "static/chunks/3yexuydks5wsw.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/explore": [
-        "static/chunks/3i82p221ea87h.js"
+        "static/chunks/43x40vzapdxfu.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/funnels": [
-        "static/chunks/1t2jis9475gxk.js"
+        "static/chunks/07y26wxfq6y_8.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/generative-ai": [
-        "static/chunks/1nm_1hr51qe27.js"
+        "static/chunks/0j4g5_vjuoakt.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/http-service": [
-        "static/chunks/3xbk9cn5i1h51.js"
+        "static/chunks/33_myl49z8_-4.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/immersive-ads": [
-        "static/chunks/1l9j1ijxtciq0.js"
+        "static/chunks/02jl8l-g3ll10.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/journeys": [
-        "static/chunks/3udi57_8snkyz.js"
+        "static/chunks/3rt5t2fxgmd9k.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/journeys/create": [
-        "static/chunks/3gevif31woxdl.js"
+        "static/chunks/3oqgegky5ytn8.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/journeys/edit": [
-        "static/chunks/1u6um2jglmcxp.js"
+        "static/chunks/0penddzd3v7fr.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/journeys/view": [
-        "static/chunks/0w8vmhrzz155i.js"
+        "static/chunks/23b51-xeszsld.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/memory-stores": [
-        "static/chunks/10danr4pek828.js"
+        "static/chunks/2mlkv_0e1hsbt.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/messaging-service": [
-        "static/chunks/1c9-luuafm9qm.js"
+        "static/chunks/2y7m3zbv69njh.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/monetization": [
-        "static/chunks/259oaab6343hf.js"
+        "static/chunks/11gr1dtb76vp6.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/performance": [
-        "static/chunks/0hv85_mhzjfl-.js"
+        "static/chunks/2tk09q2rljbzo.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/queue-service": [
-        "static/chunks/06ofpz3jf6wpn.js"
+        "static/chunks/369n0mf-uac4a.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/retention": [
-        "static/chunks/1kypw91z5zfb6.js"
+        "static/chunks/0hjzjmqz0l272.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/select-eligibility": [
-        "static/chunks/1ungdwsv8ijte.js"
+        "static/chunks/266dqs-e-uugs.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/speech-to-text": [
-        "static/chunks/03yagyw9g8ntg.js"
+        "static/chunks/13sfp_01zfnfn.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/text-to-speech": [
-        "static/chunks/26v56gzbef_7x.js"
+        "static/chunks/2j0infu8eqer_.js"
     ],
     "/dashboard/creations/experiences/[id]/analytics/video-service": [
-        "static/chunks/01sggnn35la8i.js"
+        "static/chunks/0jj7w2b8vob4r.js"
     ],
     "/dashboard/creations/experiences/[id]/associated-items": [
-        "static/chunks/0v1yt5d-b96t2.js"
+        "static/chunks/15plw7op9_fvj.js"
     ],
     "/dashboard/creations/experiences/[id]/audience-reach": [
-        "static/chunks/2861ces1e32_x.js"
+        "static/chunks/0vy442s-9ybmu.js"
     ],
     "/dashboard/creations/experiences/[id]/avatar-creation-tokens/[tokenId]/configure": [
-        "static/chunks/0iqp3ijlwqepr.js"
+        "static/chunks/3uvtou8rimx7z.js"
     ],
     "/dashboard/creations/experiences/[id]/avatar-creation-tokens/create": [
-        "static/chunks/25gr-_8mv1bm9.js"
+        "static/chunks/1r-zt1u5giktv.js"
     ],
     "/dashboard/creations/experiences/[id]/badges/[badgeId]/configure": [
-        "static/chunks/2wtqvm62w5yd6.js"
+        "static/chunks/1f7iupu5hyjp3.js"
     ],
     "/dashboard/creations/experiences/[id]/badges/[badgeId]/overview": [
-        "static/chunks/1e4tj-uthctbw.js"
+        "static/chunks/10s3w_h-yy1-h.js"
     ],
     "/dashboard/creations/experiences/[id]/badges/create": [
-        "static/chunks/1evk1n1flhj2-.js"
+        "static/chunks/3ja06sixdfw_e.js"
     ],
     "/dashboard/creations/experiences/[id]/badges/reorder": [
-        "static/chunks/1saq5w7grc75w.js"
+        "static/chunks/2-dvrsjl34djb.js"
     ],
     "/dashboard/creations/experiences/[id]/chat": [
-        "static/chunks/404wsq5n_whee.js"
+        "static/chunks/2kq8pp3quox2y.js"
     ],
     "/dashboard/creations/experiences/[id]/collaborators": [
-        "static/chunks/3y_4s6-14_mno.js"
+        "static/chunks/29eoswe2_0xcl.js"
     ],
     "/dashboard/creations/experiences/[id]/communication-settings": [
-        "static/chunks/2st--gm0i9ofw.js"
+        "static/chunks/33rilngqemlug.js"
     ],
     "/dashboard/creations/experiences/[id]/compute-functions": [
-        "static/chunks/3fl_0ckdbhf06.js"
+        "static/chunks/3r22-i6hgimir.js"
     ],
     "/dashboard/creations/experiences/[id]/compute-functions/[assetId]/invocations": [
-        "static/chunks/16z11n9tdff8p.js"
+        "static/chunks/30rh7xvo8zpw6.js"
     ],
     "/dashboard/creations/experiences/[id]/compute-functions/[assetId]/invocations/[jobId]": [
-        "static/chunks/1vlm237bxkw99.js"
+        "static/chunks/2xf_3-axj9452.js"
     ],
     "/dashboard/creations/experiences/[id]/compute-functions/create-compute-function": [
-        "static/chunks/2xl_vezuqfpn2.js"
+        "static/chunks/02higoyxzfqz4.js"
     ],
     "/dashboard/creations/experiences/[id]/configs": [
-        "static/chunks/0lw6w6szh0kpe.js"
+        "static/chunks/2gjehss9h5at2.js"
     ],
     "/dashboard/creations/experiences/[id]/configs/config-create": [
-        "static/chunks/3q8dq-7i1c90a.js"
+        "static/chunks/006xf98hmlhbt.js"
     ],
     "/dashboard/creations/experiences/[id]/configs/history": [
-        "static/chunks/453xv0jvyg6dq.js"
+        "static/chunks/0_n625lrztw_x.js"
     ],
     "/dashboard/creations/experiences/[id]/configs/studio": [
-        "static/chunks/21nquq22vsduf.js"
+        "static/chunks/3rymg2d8vz2mx.js"
     ],
     "/dashboard/creations/experiences/[id]/configure": [
-        "static/chunks/1ud8bw_jfk5k_.js"
+        "static/chunks/31nc2cozd9rtq.js"
     ],
     "/dashboard/creations/experiences/[id]/content-rating": [
-        "static/chunks/00cx_gnl8kipo.js"
+        "static/chunks/3zu0_t6uwbpfh.js"
     ],
     "/dashboard/creations/experiences/[id]/created-places": [
-        "static/chunks/05c1jcwqpq7vm.js"
+        "static/chunks/032c8bsej1q1p.js"
     ],
     "/dashboard/creations/experiences/[id]/developer-products/[productId]/configure": [
-        "static/chunks/2um0i44r_ts9q.js"
+        "static/chunks/3vy4j2tc7njio.js"
     ],
     "/dashboard/creations/experiences/[id]/developer-products/create": [
-        "static/chunks/16czfpu92fe4n.js"
+        "static/chunks/30-dr69m22pkn.js"
     ],
     "/dashboard/creations/experiences/[id]/environments": [
-        "static/chunks/0-gme88_8qvwx.js"
+        "static/chunks/37mo7-p_iznf6.js"
     ],
     "/dashboard/creations/experiences/[id]/environments/[environmentId]/configure": [
-        "static/chunks/3dx50zt-y6vc6.js"
+        "static/chunks/0jglus7b9fblw.js"
     ],
     "/dashboard/creations/experiences/[id]/environments/new_environment": [
-        "static/chunks/09zs91bha5td8.js"
+        "static/chunks/39hakzrjk7qtr.js"
     ],
     "/dashboard/creations/experiences/[id]/events": [
-        "static/chunks/32s8cj34l70x2.js"
+        "static/chunks/0wmwfd9num_id.js"
     ],
     "/dashboard/creations/experiences/[id]/events/[eventId]/configure": [
-        "static/chunks/3oq581tuvsjw6.js"
+        "static/chunks/13kt5jdw_2wju.js"
     ],
     "/dashboard/creations/experiences/[id]/events/create": [
-        "static/chunks/3voc5lojx2oyh.js"
+        "static/chunks/3q06yquvolodh.js"
     ],
     "/dashboard/creations/experiences/[id]/experience-questionnaire": [
-        "static/chunks/1xo0lpf8s-dc0.js"
+        "static/chunks/38qos0ftvtk83.js"
     ],
     "/dashboard/creations/experiences/[id]/experience-subscriptions/[subscriptionId]/configure": [
-        "static/chunks/3lti76yu_5e9_.js"
+        "static/chunks/40ste8-6ct5gi.js"
     ],
     "/dashboard/creations/experiences/[id]/experience-subscriptions/create": [
-        "static/chunks/450tevhi-__bu.js"
+        "static/chunks/2-pmdqokar0jh.js"
     ],
     "/dashboard/creations/experiences/[id]/experiments": [
-        "static/chunks/2c2ipzmyhbceo.js"
+        "static/chunks/1sd_9a1qtpm6w.js"
     ],
     "/dashboard/creations/experiences/[id]/experiments/[experimentId]/experiment-details": [
-        "static/chunks/06_u62n2dl5su.js"
+        "static/chunks/0f54svr3edzhk.js"
     ],
     "/dashboard/creations/experiences/[id]/experiments/experiment-create": [
-        "static/chunks/35-3v47krmhvp.js"
+        "static/chunks/1_uu47pk7tjtn.js"
     ],
     "/dashboard/creations/experiences/[id]/extended-services": [
-        "static/chunks/1fop0fmxymw53.js"
+        "static/chunks/2zj9r6ix5vque.js"
     ],
     "/dashboard/creations/experiences/[id]/feedback": [
-        "static/chunks/22hqneuv3o3u9.js"
+        "static/chunks/0ipw8f4symqet.js"
     ],
     "/dashboard/creations/experiences/[id]/game-details": [
-        "static/chunks/1fb2jgw41g7bl.js"
+        "static/chunks/40s7ag57o3l9r.js"
     ],
     "/dashboard/creations/experiences/[id]/game-join": [
-        "static/chunks/0_ewcr5c2zm2a.js"
+        "static/chunks/2w1wtnea7c4gh.js"
     ],
     "/dashboard/creations/experiences/[id]/leaderboard": [
-        "static/chunks/323y3n_l76v87.js"
+        "static/chunks/3rigoch17u7s-.js"
     ],
     "/dashboard/creations/experiences/[id]/localization": [
-        "static/chunks/1jy48kmt86bre.js"
+        "static/chunks/1f0h24g5imijh.js"
     ],
     "/dashboard/creations/experiences/[id]/localization/contribution-report": [
-        "static/chunks/258pb-nbl25i4.js"
+        "static/chunks/13bxffdomlzu1.js"
     ],
     "/dashboard/creations/experiences/[id]/localization/translation": [
-        "static/chunks/2b5hzm97p8283.js"
+        "static/chunks/1yb1h8a1ihrm4.js"
     ],
     "/dashboard/creations/experiences/[id]/manage-audience": [
-        "static/chunks/0pm-5mgq9zvol.js"
+        "static/chunks/3mpchgn_x2369.js"
     ],
     "/dashboard/creations/experiences/[id]/matchmaking": [
-        "static/chunks/42qmwlhaowc-0.js"
+        "static/chunks/13bst0f4-k302.js"
     ],
     "/dashboard/creations/experiences/[id]/matchmaking/create-attribute": [
-        "static/chunks/2v7i7muhqsavn.js"
+        "static/chunks/2f27upabgw5rg.js"
     ],
     "/dashboard/creations/experiences/[id]/matchmaking/create-configuration/[configurationId]": [
-        "static/chunks/0grwkd1acb3xn.js"
+        "static/chunks/2q7ctw4m1x4f6.js"
     ],
     "/dashboard/creations/experiences/[id]/matchmaking/edit-configuration/[configurationId]": [
-        "static/chunks/13crq_3jkf4l1.js"
+        "static/chunks/3br9ly7lh4dei.js"
     ],
     "/dashboard/creations/experiences/[id]/matchmaking/edit-player-attribute/[attributeId]": [
-        "static/chunks/129ki3ewqdy2e.js"
+        "static/chunks/25ip9fe035pv1.js"
     ],
     "/dashboard/creations/experiences/[id]/matchmaking/edit-server-attribute/[attributeId]": [
-        "static/chunks/0f3a2z7dl8i7_.js"
+        "static/chunks/40jkzfv832x7u.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/avatar-creation-tokens": [
-        "static/chunks/2aytah9br48uv.js"
+        "static/chunks/0vw-60thkq_vu.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/avatar-items": [
-        "static/chunks/3iiy-ux5s4fb9.js"
+        "static/chunks/20sa204csdbmu.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/commerce": [
-        "static/chunks/2sxcxoanusvry.js"
+        "static/chunks/070u9esz4meg6.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/commerce/create-products": [
-        "static/chunks/3zped6_sj29wn.js"
+        "static/chunks/0xyv_i3769fi2.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/commerce/draft-products": [
-        "static/chunks/3zpyxdjuxy9-u.js"
+        "static/chunks/0g3f3p5f0dvq7.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/creator-rewards": [
-        "static/chunks/0rxvtqgf4s6s9.js"
+        "static/chunks/1h-dz3senlfdy.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/developer-products": [
-        "static/chunks/3mw5axdkvsu_c.js"
+        "static/chunks/29hepipyif3gt.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/developer-products/external-purchase-settings": [
-        "static/chunks/2yyjpdbppxwgu.js"
+        "static/chunks/2mzs_32kqgh8c.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/hard-coded-prices": [
-        "static/chunks/28_0qxdrpxkon.js"
+        "static/chunks/1p4lggqoim383.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/immersive-ads": [
-        "static/chunks/1dh0_t76gev9d.js"
+        "static/chunks/3kxnlv0pcfssj.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/immersive-ads/create-placement": [
-        "static/chunks/2t6mx-0eohpuu.js"
+        "static/chunks/3tqhh826egjw5.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/immersive-ads/placements/[placementId]/edit": [
-        "static/chunks/40ks9i4op1anq.js"
+        "static/chunks/1bgbe4w60_3kg.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/managed-pricing": [
-        "static/chunks/1l7ye-hrhleay.js"
+        "static/chunks/3gqvv4o9o93e1.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/managed-pricing/events/[eventId]/details": [
-        "static/chunks/052c3kjlix0ha.js"
+        "static/chunks/0urar8n52xfiu.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/overview": [
-        "static/chunks/0b_oeankzscp1.js"
+        "static/chunks/0rmcyj_5o87ez.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/passes": [
-        "static/chunks/41wnatxfntwut.js"
+        "static/chunks/2k19owmj2bit3.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/price-check": [
-        "static/chunks/04sh0o2e6yrxx.js"
+        "static/chunks/1iw-070mlstsr.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/price-optimization": [
-        "static/chunks/0hlc8e6l6kqa7.js"
+        "static/chunks/2bu4kp6n-epf-.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/price-optimization/price-check": [
-        "static/chunks/1kgzr9lh7bug4.js"
+        "static/chunks/2p_l4egz6and0.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/roblox-plus": [
-        "static/chunks/3rpp1oa9m_lzt.js"
+        "static/chunks/27gfwciu9u4yx.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/shop": [
-        "static/chunks/0a60vyh52xezr.js"
+        "static/chunks/23_6khdfaso5s.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/shop/developer-product-purchases-blocked": [
-        "static/chunks/21_xht8rf70ta.js"
+        "static/chunks/12n7nkw24u6bu.js"
     ],
     "/dashboard/creations/experiences/[id]/monetization/subscriptions": [
-        "static/chunks/1wc1ga14i16sx.js"
+        "static/chunks/2cvfkpo0yy3o9.js"
     ],
     "/dashboard/creations/experiences/[id]/notifications": [
-        "static/chunks/0vaj57b_-k-sb.js"
+        "static/chunks/3z7fg-a8fs70w.js"
     ],
     "/dashboard/creations/experiences/[id]/notifications/content/[contentId]/update": [
-        "static/chunks/2g72ynb85zej-.js"
+        "static/chunks/2qdj373m_-uz1.js"
     ],
     "/dashboard/creations/experiences/[id]/notifications/content/create": [
-        "static/chunks/265gj-im2jtsv.js"
+        "static/chunks/2si0a7u07_wxb.js"
     ],
     "/dashboard/creations/experiences/[id]/observability/client-sessions": [
-        "static/chunks/0bivj3g7xjaob.js"
+        "static/chunks/2r1qmsxih7v57.js"
     ],
     "/dashboard/creations/experiences/[id]/observability/client-sessions/[sessionId]": [
-        "static/chunks/0bdik4-uznrff.js"
+        "static/chunks/08ebk22uo6qcu.js"
     ],
     "/dashboard/creations/experiences/[id]/observability/data-captures": [
-        "static/chunks/38is3czwo209v.js"
+        "static/chunks/36n_t4ta8tnz-.js"
     ],
     "/dashboard/creations/experiences/[id]/observability/data-captures/[dataCaptureKey]/edit": [
-        "static/chunks/0ks_2_tfyofqu.js"
+        "static/chunks/3rc-jbzv1rj4e.js"
     ],
     "/dashboard/creations/experiences/[id]/observability/data-captures/create": [
-        "static/chunks/3-n_qyua46hmk.js"
+        "static/chunks/3x8lc15i3xtcq.js"
     ],
     "/dashboard/creations/experiences/[id]/observability/server-jobs/[jobId]": [
-        "static/chunks/1hsnyt2cmx4pz.js"
+        "static/chunks/2_zozo9dr04ys.js"
     ],
     "/dashboard/creations/experiences/[id]/observability/server-management": [
-        "static/chunks/15sncr99r512y.js"
+        "static/chunks/3kpmiaoj9gsii.js"
     ],
     "/dashboard/creations/experiences/[id]/observability/server-management/[placeId]/servers": [
-        "static/chunks/1ktb13v50pkn5.js"
+        "static/chunks/1ohom2n3p0s0b.js"
     ],
     "/dashboard/creations/experiences/[id]/observability/server-management/[placeId]/servers/[jobId]/details": [
-        "static/chunks/0h09l_spjog_f.js"
+        "static/chunks/27-2fwzxxuqu4.js"
     ],
     "/dashboard/creations/experiences/[id]/overview": [
-        "static/chunks/1v6ke1ht2qr49.js"
+        "static/chunks/02xp__twvcxuf.js"
     ],
     "/dashboard/creations/experiences/[id]/passes/[passId]/configure": [
-        "static/chunks/0tsc0d5agc635.js"
+        "static/chunks/2dwr7j2iyywrl.js"
     ],
     "/dashboard/creations/experiences/[id]/passes/[passId]/promotions": [
-        "static/chunks/3-2y9ehyoz4ff.js"
+        "static/chunks/2t5m85npei8kd.js"
     ],
     "/dashboard/creations/experiences/[id]/passes/[passId]/sales": [
-        "static/chunks/0drd3um6tja5l.js"
+        "static/chunks/25u9y32f9_h-4.js"
     ],
     "/dashboard/creations/experiences/[id]/passes/create": [
-        "static/chunks/3qvhalvxiv48t.js"
+        "static/chunks/3bqxuzirz8yg6.js"
     ],
     "/dashboard/creations/experiences/[id]/permissions": [
-        "static/chunks/1t0sgyf83x7jf.js"
+        "static/chunks/12vkpjthc8gpl.js"
     ],
     "/dashboard/creations/experiences/[id]/places": [
-        "static/chunks/1gxakr3udjk5s.js"
+        "static/chunks/31nad7advzmqo.js"
     ],
     "/dashboard/creations/experiences/[id]/places/[placeId]/access": [
-        "static/chunks/30xwkv6r01xcq.js"
+        "static/chunks/1e-mjgnr3a8m3.js"
     ],
     "/dashboard/creations/experiences/[id]/places/[placeId]/configure": [
-        "static/chunks/0hbuceprauxr7.js"
+        "static/chunks/2v21t_8yzzcq0.js"
     ],
     "/dashboard/creations/experiences/[id]/places/[placeId]/icon": [
-        "static/chunks/1u35vqt21nr8w.js"
+        "static/chunks/2d_3xw_yeve1t.js"
     ],
     "/dashboard/creations/experiences/[id]/places/[placeId]/permissions": [
-        "static/chunks/3cfn2b8r_1i9v.js"
+        "static/chunks/0-tjz1qv8_vgy.js"
     ],
     "/dashboard/creations/experiences/[id]/places/[placeId]/thumbnails": [
-        "static/chunks/1r8wcn48k_ofk.js"
+        "static/chunks/3rrmt-p9_ctc4.js"
     ],
     "/dashboard/creations/experiences/[id]/places/[placeId]/version-history": [
-        "static/chunks/1-6yozw3yxwyi.js"
+        "static/chunks/2ix9ykry-d7dr.js"
     ],
     "/dashboard/creations/experiences/[id]/places/[placeId]/videos": [
-        "static/chunks/3p7a2l87g5ycw.js"
+        "static/chunks/1w3h7n5tjvpbi.js"
     ],
     "/dashboard/creations/experiences/[id]/places/manage": [
-        "static/chunks/3w4ja2e6suzcs.js"
+        "static/chunks/0aszhrbnx-igi.js"
     ],
     "/dashboard/creations/experiences/[id]/player-support": [
-        "static/chunks/2al-ckfr3k65x.js"
+        "static/chunks/40pb5xga5o8-6.js"
     ],
     "/dashboard/creations/experiences/[id]/player-support/[ticketId]": [
-        "static/chunks/0du9pnvtm0gyj.js"
+        "static/chunks/0go1iczu_xtyc.js"
     ],
     "/dashboard/creations/experiences/[id]/publishing": [
-        "static/chunks/1pgc_pp4n1v__.js"
+        "static/chunks/1ithbk_7vypny.js"
     ],
     "/dashboard/creations/experiences/[id]/recommendation-service": [
-        "static/chunks/0rdk-t43yqi5q.js"
+        "static/chunks/0sfjw4ikeduvd.js"
     ],
     "/dashboard/creations/experiences/[id]/recommendation-service/configs": [
-        "static/chunks/1o02h-4x_hx8_.js"
+        "static/chunks/3trnskjh0bxff.js"
     ],
     "/dashboard/creations/experiences/[id]/recommendation-service/create": [
-        "static/chunks/1nw3lhylrgqm8.js"
+        "static/chunks/0x1ww1bumux8_.js"
     ],
     "/dashboard/creations/experiences/[id]/recommendation-service/edit": [
-        "static/chunks/1rzchmquc6-xe.js"
+        "static/chunks/2yjjis8gqegdx.js"
     ],
     "/dashboard/creations/experiences/[id]/referral-reward-details": [
-        "static/chunks/24hlzkfpx87a4.js"
+        "static/chunks/3o9m1pqexuh9e.js"
     ],
     "/dashboard/creations/experiences/[id]/referral-reward-details/create": [
-        "static/chunks/3ahdxxribc9ie.js"
+        "static/chunks/2f5lr-c7ux3lo.js"
     ],
     "/dashboard/creations/experiences/[id]/safety/anti-cheat": [
-        "static/chunks/3erl41wtybbkn.js"
+        "static/chunks/0rhfbezu6ap1z.js"
     ],
     "/dashboard/creations/experiences/[id]/safety/bans": [
-        "static/chunks/1utekuxhmh00v.js"
+        "static/chunks/1fqli6e1nzekt.js"
     ],
     "/dashboard/creations/experiences/[id]/safety/bans/add": [
-        "static/chunks/1ggc_vmxt7-ki.js"
+        "static/chunks/3ekatxh24cdrc.js"
     ],
     "/dashboard/creations/experiences/[id]/safety/collaborators": [
-        "static/chunks/3xj6hc029pvko.js"
+        "static/chunks/035oni3ghjbzz.js"
     ],
     "/dashboard/creations/experiences/[id]/safety/issues-and-appeals": [
-        "static/chunks/419l8rxab0vq8.js"
+        "static/chunks/07nzoa4558bvz.js"
     ],
     "/dashboard/creations/experiences/[id]/safety/issues-and-appeals/[violationId]": [
-        "static/chunks/2ghu93odd4myy.js"
+        "static/chunks/2-t5h8vt-d607.js"
     ],
     "/dashboard/creations/experiences/[id]/safety/overview": [
-        "static/chunks/09yyp-uod0w13.js"
+        "static/chunks/0e772j7i0-v8b.js"
     ],
     "/dashboard/creations/experiences/[id]/secrets": [
-        "static/chunks/300m3dewd27e-.js"
+        "static/chunks/34-u1_e52ltqb.js"
     ],
     "/dashboard/creations/experiences/[id]/server-management": [
-        "static/chunks/06qvw8zoxwi4r.js"
+        "static/chunks/1sv2r-nxcwgdj.js"
     ],
     "/dashboard/creations/experiences/[id]/server-management/[placeId]/servers": [
-        "static/chunks/1ek5z5w9gqwvh.js"
+        "static/chunks/05rlvfx67c8ii.js"
     ],
     "/dashboard/creations/experiences/[id]/server-management/[placeId]/servers/[jobId]/details": [
-        "static/chunks/0js8bmmxb1v55.js"
+        "static/chunks/07hnsanr_473x.js"
     ],
     "/dashboard/creations/experiences/[id]/social-links": [
-        "static/chunks/1kkznya2pabqp.js"
+        "static/chunks/0cc1sgdy8uxvp.js"
     ],
     "/dashboard/creations/experiences/[id]/stats": [
-        "static/chunks/2-6sxq07ooe3h.js"
+        "static/chunks/22wabjx2x-jmr.js"
     ],
     "/dashboard/creations/experiences/[id]/updates": [
-        "static/chunks/170gz4-bg8kpc.js"
+        "static/chunks/1g5hdcy82lv3s.js"
     ],
     "/dashboard/creations/experiences/[id]/webhooks": [
-        "static/chunks/1oksf2unjuzpg.js"
+        "static/chunks/39z7jvgzlq0u6.js"
     ],
     "/dashboard/creations/look/[id]/configure": [
-        "static/chunks/0ycf94ea3t9mr.js"
+        "static/chunks/0dic37ktdr3du.js"
     ],
     "/dashboard/creations/moments": [
-        "static/chunks/0oh0a2phw6bph.js"
+        "static/chunks/1otr3qv03go3l.js"
     ],
     "/dashboard/creations/pricing": [
-        "static/chunks/0hqc7xeg3b532.js"
+        "static/chunks/0evx0h67z9z1i.js"
     ],
     "/dashboard/creations/requests": [
-        "static/chunks/0o13mo91bjwbv.js"
+        "static/chunks/2cekcied_1se8.js"
     ],
     "/dashboard/creations/share-links": [
-        "static/chunks/3pxfqb8sbiqzz.js"
+        "static/chunks/12yeuldiv8z7v.js"
     ],
     "/dashboard/creations/showcases/[id]/manage": [
-        "static/chunks/41x9rdssylx-l.js"
+        "static/chunks/2krxnn8qc4g4m.js"
     ],
     "/dashboard/creations/showcases/create": [
-        "static/chunks/1ljmkuyakmixb.js"
+        "static/chunks/3tao1vzscwn-8.js"
     ],
     "/dashboard/creations/store/[id]/configure": [
-        "static/chunks/1fun8rg0ebiie.js"
+        "static/chunks/1-iqkiu6cod28.js"
     ],
     "/dashboard/creations/store/[id]/dependencies": [
-        "static/chunks/0zcb-_qztwqmt.js"
+        "static/chunks/2wc_j66hkp0bs.js"
     ],
     "/dashboard/creations/store/[id]/permissions": [
-        "static/chunks/1jk63d2qenuw7.js"
+        "static/chunks/2hqkzpiug0w48.js"
     ],
     "/dashboard/creations/store/[id]/version-history": [
-        "static/chunks/35da8xclnb5mz.js"
+        "static/chunks/3aedm84t9z-st.js"
     ],
     "/dashboard/creations/upload": [
-        "static/chunks/1y56muqyjtvk8.js"
+        "static/chunks/18u6bf2rg10df.js"
     ],
     "/dashboard/credentials": [
-        "static/chunks/2t0zwf92e0vby.js"
+        "static/chunks/1hf_ka5zk_5pe.js"
     ],
     "/dashboard/devex": [
-        "static/chunks/0802nraat_y3o.js"
+        "static/chunks/1rs3ku736r2nv.js"
     ],
     "/dashboard/devex/cashout": [
-        "static/chunks/1rp3le8ezkz6r.js"
+        "static/chunks/15yjrijf6bbeu.js"
     ],
     "/dashboard/devex/taxes": [
-        "static/chunks/2j2pvta839orm.js"
+        "static/chunks/1mbpiztkxevsf.js"
     ],
     "/dashboard/devex/taxes/taxsubmission": [
-        "static/chunks/3v3k_umu1nc_6.js"
+        "static/chunks/3_tk89b4vhr29.js"
     ],
     "/dashboard/finance/analytics": [
-        "static/chunks/3px1dm4xq0-gx.js"
+        "static/chunks/3-8t0xyywliw-.js"
     ],
     "/dashboard/finance/overview": [
-        "static/chunks/1-3i2djmxyh9k.js"
+        "static/chunks/0b1banio0fm5e.js"
     ],
     "/dashboard/group/activity-history": [
-        "static/chunks/1ye0mdsj3_axd.js"
+        "static/chunks/0qubfagr2sqy8.js"
     ],
     "/dashboard/group/create": [
-        "static/chunks/08v8wb0ujcg8j.js"
+        "static/chunks/3_c2aupp797t1.js"
     ],
     "/dashboard/group/members": [
-        "static/chunks/1cmmi3ss1hzb8.js"
+        "static/chunks/2juethlaliopv.js"
     ],
     "/dashboard/group/moderation": [
-        "static/chunks/3qu5_d0fvn3ht.js"
+        "static/chunks/3tqo-06cltz5j.js"
     ],
     "/dashboard/group/payouts": [
-        "static/chunks/0jji9cf13is74.js"
+        "static/chunks/31-ljwac8xrw4.js"
     ],
     "/dashboard/group/profile": [
-        "static/chunks/3grk5ybm0r0oc.js"
+        "static/chunks/2mfj3pb7e3_a3.js"
     ],
     "/dashboard/group/revenue-share-agreements": [
-        "static/chunks/19t2h1q0j_szo.js"
+        "static/chunks/43yc7-my4buey.js"
     ],
     "/dashboard/group/roles/[[...roleParams]]": [
-        "static/chunks/1kff94eqvpgqx.js"
+        "static/chunks/3zurlltrnvff6.js"
     ],
     "/dashboard/ip": [
-        "static/chunks/44-gjroh7y5je.js"
+        "static/chunks/1-ga346cwsjow.js"
     ],
     "/dashboard/ip/ip-library": [
-        "static/chunks/3tepwyame4sw_.js"
+        "static/chunks/2vfrn_z0m1kpg.js"
     ],
     "/dashboard/ip/ip-library/[id]": [
-        "static/chunks/25z9pxnhx2y-l.js"
+        "static/chunks/0_3fvbl6c_8yo.js"
     ],
     "/dashboard/ip/ip-library/[id]/add-ip": [
-        "static/chunks/09p6do35v_gvu.js"
+        "static/chunks/1qz_8-3cy9liv.js"
     ],
     "/dashboard/ip/ip-library/[id]/edit": [
-        "static/chunks/2zb0ofgi0ytt_.js"
+        "static/chunks/0xzkleh88bzn0.js"
     ],
     "/dashboard/ip/ip-library/create": [
-        "static/chunks/27bm45gaph92w.js"
+        "static/chunks/2fce-mstb_2xg.js"
     ],
     "/dashboard/ip/license-requests": [
-        "static/chunks/13y81co8mu1rx.js"
+        "static/chunks/1ljcwuazj6koo.js"
     ],
     "/dashboard/ip/matches": [
-        "static/chunks/1v2x1dtxkk0tn.js"
+        "static/chunks/4580q3270scv0.js"
     ],
     "/dashboard/license-manager": [
-        "static/chunks/3vd_ya0u_i19e.js"
+        "static/chunks/0-x7q7-h9-an3.js"
     ],
     "/dashboard/license-manager/agreements/[agreementId]": [
-        "static/chunks/3p0q1zvo76257.js"
+        "static/chunks/2df1gqanzn8xt.js"
     ],
     "/dashboard/license-manager/approvals": [
-        "static/chunks/2-1jlkcbo5ujv.js"
+        "static/chunks/121oaezqcov9e.js"
     ],
     "/dashboard/license-manager/creator-agreements": [
-        "static/chunks/3qboax_jz85u9.js"
+        "static/chunks/42-vjoymf-uk5.js"
     ],
     "/dashboard/license-manager/creator-agreements/[id]": [
-        "static/chunks/02ver0agbywfb.js"
+        "static/chunks/31bad604d--ls.js"
     ],
     "/dashboard/license-manager/license-listings/[id]": [
-        "static/chunks/1tnkqc8vf2bdg.js"
+        "static/chunks/2rt8x-_r50g2o.js"
     ],
     "/dashboard/license-manager/license-listings/[id]/edit": [
-        "static/chunks/3q9bx5mb7g05o.js"
+        "static/chunks/3j7mblw69r1_x.js"
     ],
     "/dashboard/license-manager/license-listings/[id]/license/create": [
-        "static/chunks/1wd2j-w514pu1.js"
+        "static/chunks/2gepkaryhbttl.js"
     ],
     "/dashboard/license-manager/license-listings/create": [
-        "static/chunks/1_-_dwdmujq_6.js"
+        "static/chunks/2r_kdd9p11fzb.js"
     ],
     "/dashboard/license-manager/license/[id]/edit": [
-        "static/chunks/2pc8lirglcn0k.js"
+        "static/chunks/10687z1owec7z.js"
     ],
     "/dashboard/license-manager/licenses": [
-        "static/chunks/1mbzg6ivde7lh.js"
+        "static/chunks/08yfn_sn_k06w.js"
     ],
     "/dashboard/license-manager/matches": [
-        "static/chunks/3unclo9u0l7p9.js"
+        "static/chunks/38n3ibrqq-tpw.js"
     ],
     "/dashboard/license-manager/matches/[agreementCandidateId]": [
-        "static/chunks/3ur5_ei10ra8r.js"
+        "static/chunks/28ogwos179kuq.js"
     ],
     "/dashboard/payments": [
-        "static/chunks/1a0xf3wrpo66r.js"
+        "static/chunks/32t_ev758-fms.js"
     ],
     "/dashboard/revenue-share-agreements": [
-        "static/chunks/3z2ot8n1v19ls.js"
+        "static/chunks/14cn99xbd44a0.js"
     ],
     "/dashboard/rights-manager": [
-        "static/chunks/2fd34yrtpptgr.js"
+        "static/chunks/0zr2w4--xsee0.js"
     ],
     "/dashboard/rights-manager/account": [
-        "static/chunks/0pjzwymfryiyq.js"
+        "static/chunks/0x57zsipyn7uh.js"
     ],
     "/dashboard/rights-manager/accounts": [
-        "static/chunks/3gvyha-i_xqj7.js"
+        "static/chunks/1vbidm_pgqqse.js"
     ],
     "/dashboard/rights-manager/apply": [
-        "static/chunks/01glf_q-hj7gm.js"
+        "static/chunks/0vxahx1s4texv.js"
     ],
     "/dashboard/rights-manager/claims": [
-        "static/chunks/0g3mmgq_uqyn2.js"
+        "static/chunks/2eid9gqfcgwp2.js"
     ],
     "/dashboard/rights-manager/claims/[caseId]/items": [
-        "static/chunks/118m6vy9yuz_j.js"
+        "static/chunks/0pe_-e5-5_dl6.js"
     ],
     "/dashboard/rights-manager/claims/[caseId]/items/[claimItemId]": [
-        "static/chunks/39ta5s3-w2v3-.js"
+        "static/chunks/39hnkvxee263o.js"
     ],
     "/dashboard/rights-manager/claims/create": [
-        "static/chunks/0lt2jhx8n2ro9.js"
+        "static/chunks/3acwlc5qziluw.js"
     ],
     "/dashboard/rights-manager/claims/report-code": [
-        "static/chunks/44xtynklabgan.js"
+        "static/chunks/26ph2sifc8_2v.js"
     ],
     "/dashboard/rights-manager/contents/[contentType]/[contentId]": [
-        "static/chunks/0baa6ri-2t16x.js"
+        "static/chunks/3iubtk0l7m1aq.js"
     ],
     "/dashboard/rights-manager/matches": [
-        "static/chunks/1yesi4banc3nn.js"
+        "static/chunks/1jfmtcmwetlpi.js"
     ],
     "/dashboard/rights-manager/register": [
-        "static/chunks/0yclzagqshh1z.js"
+        "static/chunks/23pigiyhyr69d.js"
     ],
     "/dashboard/rights-manager/removal-requests": [
-        "static/chunks/3m-qrp-6u3bwv.js"
+        "static/chunks/1o93d3jb16rqr.js"
     ],
     "/dashboard/rights-manager/removal-requests/create": [
-        "static/chunks/05rea4mwj5gii.js"
+        "static/chunks/0fvuggcdtavv1.js"
     ],
     "/dashboard/rights-manager/removal-requests/report-code": [
-        "static/chunks/11oxyoy_256b1.js"
+        "static/chunks/23d7nqsedo35b.js"
     ],
     "/dashboard/roblox-wallet": [
-        "static/chunks/1ofpljn1ob0co.js"
+        "static/chunks/33gm_pfee3dd7.js"
     ],
     "/dashboard/roblox-wallet/rfi": [
-        "static/chunks/0k59-fye_it7w.js"
+        "static/chunks/268vb12l409hs.js"
     ],
     "/dashboard/summary/[date]": [
-        "static/chunks/038u3fp1sjwqo.js"
+        "static/chunks/3p2l0-5-prig_.js"
     ],
     "/dashboard/transactions": [
-        "static/chunks/3jo5qtmqfr8uo.js"
+        "static/chunks/3pz6_nz4as1ix.js"
     ],
     "/dashboard/translator-portal": [
-        "static/chunks/3u64bsra3xd7n.js"
+        "static/chunks/0ipuf3wqs3_3e.js"
     ],
     "/data-collection": [
-        "static/chunks/0hl41lu1q7-3g.js"
+        "static/chunks/378wi-0ss4c31.js"
     ],
     "/error": [
-        "static/chunks/26r_socufaxlo.js"
+        "static/chunks/058uu96hpa6l9.js"
     ],
     "/explore/licenses": [
-        "static/chunks/1vp49-212ttc1.js"
+        "static/chunks/3z0b0zumrmz3o.js"
     ],
     "/explore/licenses/[listingId]": [
-        "static/chunks/357b6lvy6as63.js"
+        "static/chunks/1493376gfy6gc.js"
     ],
     "/explore/licenses/[listingId]/[licenseId]/request": [
-        "static/chunks/1xo4ddvp2z6kr.js"
+        "static/chunks/13mxuv174r-0t.js"
     ],
     "/hire": [
-        "static/chunks/28c8n6-2pg4i7.js"
+        "static/chunks/1gl2w4hz74w75.js"
     ],
     "/hire/inbox": [
-        "static/chunks/3v2-ni0ya7mx-.js"
+        "static/chunks/1z57j5ezzx2zu.js"
     ],
     "/hire/jobs/[jobId]": [
-        "static/chunks/38qmb9luhnu5e.js"
+        "static/chunks/1s9i45y_yatxm.js"
     ],
     "/hire/my-profile": [
-        "static/chunks/1emf4qzfgdwuw.js"
+        "static/chunks/3tzcwje5vmdz2.js"
     ],
     "/hire/my-profile/applied": [
-        "static/chunks/1zw8ii5gju_48.js"
+        "static/chunks/1w68y-0xbf8pk.js"
     ],
     "/hire/my-studio": [
-        "static/chunks/3kewxay7dhxk8.js"
+        "static/chunks/3wtm649uebxhu.js"
     ],
     "/hire/my-studio/jobs": [
-        "static/chunks/23hdbq6uju_ad.js"
+        "static/chunks/0gty0_ncmecax.js"
     ],
     "/hire/my-studio/jobs/[jobId]": [
-        "static/chunks/0pom1cnw0llbi.js"
+        "static/chunks/05w6xi6wzvq5m.js"
     ],
     "/hire/my-studio/jobs/[jobId]/edit": [
-        "static/chunks/0o_4fp7p3fsir.js"
+        "static/chunks/1lmua5b_981k0.js"
     ],
     "/hire/my-studio/onboard": [
-        "static/chunks/09tjlq2_s0wd3.js"
+        "static/chunks/27-zc-umxlzpw.js"
     ],
     "/hire/my-studio/onboard/form": [
-        "static/chunks/0ib6n_b3ixfer.js"
+        "static/chunks/1mczmabr4u2z4.js"
     ],
     "/hire/my-studio/post-job": [
-        "static/chunks/0_goauy0k6on_.js"
+        "static/chunks/3ifsllnzgki1t.js"
     ],
     "/hire/studios": [
-        "static/chunks/0fok93c-2_rfl.js"
+        "static/chunks/1yb-n0qnhc-bw.js"
     ],
     "/hire/studios/[studioId]": [
-        "static/chunks/2nkicsm9c0ygj.js"
+        "static/chunks/3go7uvpk-65vr.js"
     ],
     "/inspire": [
-        "static/chunks/0v9xwijab_uy6.js"
+        "static/chunks/2tj8kazwvfkfq.js"
     ],
     "/landing": [
-        "static/chunks/44ubryj1ik5uu.js"
+        "static/chunks/0re1o3qtikk5r.js"
     ],
     "/maintenance": [
-        "static/chunks/0rfxzf575lcyd.js"
+        "static/chunks/3rknrrpvpd3y8.js"
     ],
     "/rewards": [
-        "static/chunks/1zmpoa42b_fkk.js"
+        "static/chunks/2o338ncsbg_-1.js"
     ],
     "/roadmap": [
-        "static/chunks/2alr7j1wx5xdp.js"
+        "static/chunks/0_l5h02m8bk-z.js"
     ],
     "/settings/advanced": [
-        "static/chunks/3ixkwd1s847v0.js"
+        "static/chunks/1lv8q79-_77ej.js"
     ],
     "/settings/data-collection": [
-        "static/chunks/3s3go2skaalgr.js"
+        "static/chunks/1bk5jv0ntl4yc.js"
     ],
     "/settings/eligibility": [
-        "static/chunks/1kxcdhw7560ab.js"
+        "static/chunks/2xiok1b1q71sd.js"
     ],
     "/settings/eligibility/agentic-access": [
-        "static/chunks/40x_45xjw8q86.js"
+        "static/chunks/1jo5fajchcmp8.js"
     ],
     "/settings/eligibility/audio-distribution": [
-        "static/chunks/33lov-mydcwfe.js"
+        "static/chunks/23wxuc6-3zuo1.js"
     ],
     "/settings/eligibility/creator-rewards": [
-        "static/chunks/0v6sdi7obk6nx.js"
+        "static/chunks/1igfx607r651l.js"
     ],
     "/settings/eligibility/extended-services": [
-        "static/chunks/0yntxy6pgod8_.js"
+        "static/chunks/2pizkegglqsjw.js"
     ],
     "/settings/eligibility/paid-access": [
-        "static/chunks/0f0ypuahl0atc.js"
+        "static/chunks/3_w_ys3rki3_b.js"
     ],
     "/settings/eligibility/priced-assets": [
-        "static/chunks/1vs_b1u8v9snl.js"
+        "static/chunks/29_mel6lvtgt5.js"
     ],
     "/settings/eligibility/public-publish": [
-        "static/chunks/22ot16npmw2t7.js"
+        "static/chunks/1nj6rzexxhcyh.js"
     ],
     "/settings/eligibility/publishing-permissions": [
-        "static/chunks/02pqctymw06a9.js"
+        "static/chunks/33d6am71_bpua.js"
     ],
     "/settings/eligibility/us-o18-devex-rate": [
-        "static/chunks/07nae04ld-x7y.js"
+        "static/chunks/26uk4h8c5pi-7.js"
     ],
     "/settings/notifications": [
-        "static/chunks/2ksbpj863rhad.js"
+        "static/chunks/0cyue_mf_d-v0.js"
     ],
     "/settings/notifications/[notificationCategory]": [
-        "static/chunks/40577e3g9hv1e.js"
+        "static/chunks/2yndqt5f8kw4v.js"
     ],
     "/settings/preferences": [
-        "static/chunks/3pnr48_1fvzbc.js"
+        "static/chunks/286vpn337gqc4.js"
     ],
     "/settings/webhooks": [
-        "static/chunks/0b6hf5rs919kv.js"
+        "static/chunks/3znaxs8g23_xz.js"
     ],
     "/unsubscribe": [
-        "static/chunks/2kluue2v2_r0b.js"
+        "static/chunks/0hj1o4vh_d04r.js"
     ],
     "/unsupported-browser": [
-        "static/chunks/1b_krcl2uk42x.js"
+        "static/chunks/2jxp2qz-dyjte.js"
     ],
     "/updates": [
-        "static/chunks/0qzu4m-4d3wsg.js"
+        "static/chunks/3s77ekqhf3nu6.js"
     ],
     "/updates/roadmap": [
-        "static/chunks/3vjsqi90lsybp.js"
+        "static/chunks/3d7l7b2kxep51.js"
     ],
     "__rewrites": {
         "afterFiles": [],
         "beforeFiles": [{
-            "source": "/0a43e6526c1e1048d98d6b3f2d515c7819b417bf/_next/:path+",
+            "source": "/559906e929bf6d67e72ba9f71efa4ea8b0938b31/_next/:path+",
             "destination": "/_next/:path+"
         }],
         "fallback": []

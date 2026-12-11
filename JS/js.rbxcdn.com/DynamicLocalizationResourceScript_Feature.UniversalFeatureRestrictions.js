@@ -42,6 +42,7 @@ Roblox.LangDynamic["Feature.UniversalFeatureRestrictions"] = {
     "AbuseVector.Lowercase.LabelName.Voice": "voice chat",
     "AbuseVector.Avatar.DialogBody.Suspended": "Your avatar changes broke the rules. If this happens again, you could get a longer suspension.",
     "AbuseVector.Avatar.DialogBody.Nudge": "Your avatar changes broke the rules. If this happens again, your account could be suspended.",
-    "AbuseVector.Voice.DialogBody.Nudge": "Your voice chat broke the rules. Remember to follow them to keep using voice chat."
+    "AbuseVector.Voice.DialogBody.Nudge": "Your voice chat broke the rules. Remember to follow them to keep using voice chat.",
+    "Generic.DialogTitleV3.Nudge": "{abuseVector} could be suspended"
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.UniversalFeatureRestrictions");

@@ -283,6 +283,7 @@ Roblox.LangDynamic["Authentication.SignUp"] = {
     "Label.EnterDate": "Enter date",
     "Heading.CreateAccountToPlay": "Create account to play",
     "Heading.SelectBirthday": "Select birthday",
-    "Description.ChooseHowToSecureAccount": "Choose how to secure your account."
+    "Description.ChooseHowToSecureAccount": "Choose how to secure your account.",
+    "Action.CreateNewAccount": "Create new account"
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Authentication.SignUp");

@@ -2053,7 +2053,23 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
     "Description.UpdateChildSettingParentFacingNoValue": "Update {settingName} on your child’s account",
     "ScopeType.ExtendedServices": "your Extended Services billing",
     "ScopeType.UniverseLocalization": "your experience localization",
+    "Label.AddMoreData": "Add more data (optional)",
+    "Label.DataGroup.StandardPacket": "Standard Packet",
+    "Heading.CreateDataRequest": "Create a new request",
+    "Description.ChooseDataToInclude": "Choose what to include.",
+    "Description.RequestAccountDataDelivery": "We'll send the data to {recipientEmail} and your message inbox.",
+    "Label.DataAlwaysIncluded": "Always included",
+    "Action.SelectAll": "Select all",
+    "Description.DataNotIncludedUnlessSelected": "Not included unless you select them.",
+    "Description.DataGroup.StandardPacket": "Including your account details, login and device history, purchases and earnings, moderation history, and age and ID verification history.",
+    "Description.DataRequestHelpCenter": "Don't see what you need? Visit our {linkStart}Help Center{linkEnd}.",
     "ScopeType.Badge": "your badges",
+    "Description.DataGroup.ChatsMessages": "Your chat messages and community wall posts.",
+    "Label.DataGroup.AccountActivity": "Account Activity",
+    "Label.DataGroup.ChatsMessages": "Chats & Messages",
+    "Description.DataGroup.AccountActivity": "Experiences you played.",
+    "Label.DataGroup.UserGeneratedContent": "User Generated Content",
+    "Description.DataGroup.UserGeneratedContent": "Images, audio, video and screenshots you uploaded.",
     "Label.AutomaticTranslationsExperienceContentOnly": "Experience content only"
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.AccountSettings");

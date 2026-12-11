@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "2512180e-6474-379b-7a55-ccc84960f0a5")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "bf399263-d9f9-2cb3-3f9e-3733f0486715")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 913893, 195520, a => {
@@ -382,8 +382,7 @@
     var z = {
             NUMBER_0: 0,
             NUMBER_1: 1,
-            NUMBER_2: 2,
-            NUMBER_3: 3
+            NUMBER_2: 2
         },
         A = {
             NUMBER_0: 0,
@@ -393,26 +392,11 @@
         B = {
             NUMBER_0: 0,
             NUMBER_1: 1,
-            NUMBER_2: 2
-        },
-        C = {
-            NUMBER_0: 0,
-            NUMBER_1: 1,
-            NUMBER_2: 2
-        },
-        D = {
-            NUMBER_0: 0,
-            NUMBER_1: 1,
-            NUMBER_2: 2
-        },
-        E = {
-            NUMBER_0: 0,
-            NUMBER_1: 1,
             NUMBER_2: 2,
             NUMBER_3: 3
         };
 
-    function F(a) {
+    function C(a) {
         var b;
         return null == (b = a) ? b : {
             webStableId: (0, c.u)(b, "webStableId") ? b.webStableId : void 0,
@@ -421,22 +405,22 @@
             isPublishable: (0, c.u)(b, "isPublishable") ? b.isPublishable : void 0,
             assetTypeIds: (0, c.u)(b, "assetTypeIds") ? b.assetTypeIds : void 0,
             bundleTypeIds: (0, c.u)(b, "bundleTypeIds") ? b.bundleTypeIds : void 0,
-            children: (0, c.u)(b, "children") ? b.children.map(F) : void 0
+            children: (0, c.u)(b, "children") ? b.children.map(C) : void 0
         }
     }
 
-    function G(a) {
+    function D(a) {
         var b, d;
         return null == (b = a) ? b : {
             target: (0, c.u)(b, "target") ? null == (d = b.target) ? d : {
                 targetType: (0, c.u)(d, "targetType") ? d.targetType : void 0,
                 targetId: (0, c.u)(d, "targetId") ? d.targetId : void 0
             } : void 0,
-            category: (0, c.u)(b, "category") ? F(b.category) : void 0
+            category: (0, c.u)(b, "category") ? C(b.category) : void 0
         }
     }
 
-    function H(a) {
+    function E(a) {
         var b;
         return null == (b = a) ? b : {
             minimumQuantity: (0, c.u)(b, "minimumQuantity") ? b.minimumQuantity : void 0,
@@ -446,10 +430,10 @@
         }
     }
 
-    function I(a) {
+    function F(a) {
         var b, d;
         return null == (b = a) ? b : {
-            allowedAssetTypeSettings: (0, c.u)(b, "allowedAssetTypeSettings") ? (0, c.A)(b.allowedAssetTypeSettings, H) : void 0,
+            allowedAssetTypeSettings: (0, c.u)(b, "allowedAssetTypeSettings") ? (0, c.A)(b.allowedAssetTypeSettings, E) : void 0,
             marketplaceFeePercentage: (0, c.u)(b, "marketplaceFeePercentage") ? b.marketplaceFeePercentage : void 0,
             allowedPriceRange: (0, c.u)(b, "allowedPriceRange") ? null == (d = b.allowedPriceRange) ? d : {
                 minimumPrice: (0, c.u)(d, "minimumPrice") ? d.minimumPrice : void 0,
@@ -458,7 +442,7 @@
         }
     }
 
-    function J(a, b) {
+    function G(a, b) {
         return null == a ? a : {
             publishingFeeInRobux: (0, c.u)(a, "publishingFeeInRobux") ? a.publishingFeeInRobux : void 0,
             publishingFeeType: (0, c.u)(a, "publishingFeeType") ? a.publishingFeeType : void 0,
@@ -466,7 +450,7 @@
         }
     }
 
-    function K(a, b) {
+    function H(a, b) {
         return null == a ? a : {
             id: (0, c.u)(a, "id") ? a.id : void 0,
             creatorUserId: (0, c.u)(a, "creatorUserId") ? a.creatorUserId : void 0,
@@ -484,12 +468,12 @@
             updated: (0, c.u)(a, "updated") ? new Date(a.updated) : void 0
         }
     }
-    var L = c._;
+    var I = c._;
 
-    function M() {
-        return null !== L && L.apply(this, arguments) || this
+    function J() {
+        return null !== I && I.apply(this, arguments) || this
     }
-    e(M, L), M.prototype.v1BundlesCreateContextPostRaw = function(a, b) {
+    e(J, I), J.prototype.v1BundlesCreateContextPostRaw = function(a, b) {
         return f(this, void 0, void 0, function() {
             var d, e, f;
             return g(this, function(g) {
@@ -540,7 +524,7 @@
                 }
             })
         })
-    }, M.prototype.v1BundlesCreateContextPost = function(a, b) {
+    }, J.prototype.v1BundlesCreateContextPost = function(a, b) {
         return f(this, void 0, void 0, function() {
             return g(this, function(c) {
                 switch (c.label) {
@@ -553,7 +537,7 @@
                 }
             })
         })
-    }, M.prototype.v1BundlesMetadataGetRaw = function(a) {
+    }, J.prototype.v1BundlesMetadataGetRaw = function(a) {
         return f(this, void 0, void 0, function() {
             var b, d, e;
             return g(this, function(f) {
@@ -572,14 +556,14 @@
                                 isBundlesControllerEnabled: (0, c.u)(a, "isBundlesControllerEnabled") ? a.isBundlesControllerEnabled : void 0,
                                 isBundlesCreationEnabled: (0, c.u)(a, "isBundlesCreationEnabled") ? a.isBundlesCreationEnabled : void 0,
                                 isBundlesPublishingEnabled: (0, c.u)(a, "isBundlesPublishingEnabled") ? a.isBundlesPublishingEnabled : void 0,
-                                allowedBundleTypeSettings: (0, c.u)(a, "allowedBundleTypeSettings") ? (0, c.A)(a.allowedBundleTypeSettings, I) : void 0,
+                                allowedBundleTypeSettings: (0, c.u)(a, "allowedBundleTypeSettings") ? (0, c.A)(a.allowedBundleTypeSettings, F) : void 0,
                                 isGroupBundlesUploadEnabled: (0, c.u)(a, "isGroupBundlesUploadEnabled") ? a.isGroupBundlesUploadEnabled : void 0
                             }
                         })]
                 }
             })
         })
-    }, M.prototype.v1BundlesMetadataGet = function(a) {
+    }, J.prototype.v1BundlesMetadataGet = function(a) {
         return f(this, void 0, void 0, function() {
             return g(this, function(b) {
                 switch (b.label) {
@@ -592,7 +576,7 @@
                 }
             })
         })
-    }, M.prototype.v1BundlesPostRaw = function(a, b) {
+    }, J.prototype.v1BundlesPostRaw = function(a, b) {
         return f(this, void 0, void 0, function() {
             var d, e, f;
             return g(this, function(g) {
@@ -625,7 +609,7 @@
                 }
             })
         })
-    }, M.prototype.v1BundlesPost = function(a, b) {
+    }, J.prototype.v1BundlesPost = function(a, b) {
         return f(this, void 0, void 0, function() {
             return g(this, function(c) {
                 switch (c.label) {
@@ -638,7 +622,7 @@
                 }
             })
         })
-    }, M.prototype.v1BundlesStatusCreationStatusIdGetRaw = function(a, b) {
+    }, J.prototype.v1BundlesStatusCreationStatusIdGetRaw = function(a, b) {
         return f(this, void 0, void 0, function() {
             var d, e, f;
             return g(this, function(g) {
@@ -662,7 +646,7 @@
                 }
             })
         })
-    }, M.prototype.v1BundlesStatusCreationStatusIdGet = function(a, b) {
+    }, J.prototype.v1BundlesStatusCreationStatusIdGet = function(a, b) {
         return f(this, void 0, void 0, function() {
             return g(this, function(c) {
                 switch (c.label) {
@@ -676,7 +660,7 @@
             })
         })
     };
-    var N = function(a) {
+    var K = function(a) {
             function b() {
                 return null !== a && a.apply(this, arguments) || this
             }
@@ -1534,6 +1518,23 @@
                 })
             }, b
         }(c._),
+        L = {
+            NUMBER_0: 0,
+            NUMBER_1: 1,
+            NUMBER_2: 2,
+            NUMBER_3: 3
+        },
+        M = {
+            NUMBER_0: 0,
+            NUMBER_1: 1,
+            NUMBER_2: 2,
+            NUMBER_3: 3
+        },
+        N = {
+            NUMBER_0: 0,
+            NUMBER_1: 1,
+            NUMBER_2: 2
+        },
         O = {
             NUMBER_0: 0,
             NUMBER_1: 1,
@@ -1543,42 +1544,25 @@
         P = {
             NUMBER_0: 0,
             NUMBER_1: 1,
-            NUMBER_2: 2,
-            NUMBER_3: 3
+            NUMBER_2: 2
         },
         Q = {
             NUMBER_0: 0,
             NUMBER_1: 1,
-            NUMBER_2: 2
+            NUMBER_2: 2,
+            NUMBER_3: 3
         },
         R = {
             NUMBER_0: 0,
             NUMBER_1: 1,
-            NUMBER_2: 2,
-            NUMBER_3: 3
+            NUMBER_2: 2
         },
         S = {
             NUMBER_0: 0,
             NUMBER_1: 1,
             NUMBER_2: 2
         },
-        T = {
-            NUMBER_0: 0,
-            NUMBER_1: 1,
-            NUMBER_2: 2,
-            NUMBER_3: 3
-        },
-        U = {
-            NUMBER_0: 0,
-            NUMBER_1: 1,
-            NUMBER_2: 2
-        },
-        V = {
-            NUMBER_0: 0,
-            NUMBER_1: 1,
-            NUMBER_2: 2
-        },
-        W = (function(a) {
+        T = (function(a) {
             function b() {
                 return null !== a && a.apply(this, arguments) || this
             }
@@ -1703,13 +1687,13 @@
                 })
             }, b
         }(c._)),
-        X = {
+        U = {
             NUMBER_0: 0,
             NUMBER_1: 1,
             NUMBER_2: 2,
             NUMBER_3: 3
         },
-        Y = function(a) {
+        V = function(a) {
             function b() {
                 return null !== a && a.apply(this, arguments) || this
             }
@@ -2003,7 +1987,7 @@
                 })
             }, b
         }(c._),
-        Z = function(a) {
+        W = function(a) {
             function b() {
                 return null !== a && a.apply(this, arguments) || this
             }
@@ -2119,7 +2103,7 @@
                 })
             }, b
         }(c._),
-        $ = function(a) {
+        X = function(a) {
             function b() {
                 return null !== a && a.apply(this, arguments) || this
             }
@@ -2221,7 +2205,7 @@
                             case 1:
                                 return f = g.sent(), [2, new c.H(f, function(a) {
                                     return null == a ? a : {
-                                        itemCategories: (0, c.u)(a, "itemCategories") ? a.itemCategories.map(G) : void 0
+                                        itemCategories: (0, c.u)(a, "itemCategories") ? a.itemCategories.map(D) : void 0
                                     }
                                 })]
                         }
@@ -2257,7 +2241,7 @@
                                 return f = g.sent(), [2, new c.H(f, function(a) {
                                     return null == a ? a : {
                                         categoriesVersionId: (0, c.u)(a, "categoriesVersionId") ? a.categoriesVersionId : void 0,
-                                        categories: (0, c.u)(a, "categories") ? a.categories.map(F) : void 0
+                                        categories: (0, c.u)(a, "categories") ? a.categories.map(C) : void 0
                                     }
                                 })]
                         }
@@ -2334,8 +2318,8 @@
                                 return f = g.sent(), [2, new c.H(f, function(a) {
                                     return null == a ? a : {
                                         priceFloor: (0, c.u)(a, "priceFloor") ? a.priceFloor : void 0,
-                                        paidItemPublishingFee: (0, c.u)(a, "paidItemPublishingFee") ? J(a.paidItemPublishingFee) : void 0,
-                                        freeItemPublishingFee: (0, c.u)(a, "freeItemPublishingFee") ? J(a.freeItemPublishingFee) : void 0
+                                        paidItemPublishingFee: (0, c.u)(a, "paidItemPublishingFee") ? G(a.paidItemPublishingFee) : void 0,
+                                        freeItemPublishingFee: (0, c.u)(a, "freeItemPublishingFee") ? G(a.freeItemPublishingFee) : void 0
                                     }
                                 })]
                         }
@@ -2441,12 +2425,12 @@
                 })
             }, b
         }(c._),
-        _ = {
+        Y = {
             NUMBER_0: 0,
             NUMBER_1: 1,
             NUMBER_2: 2
         },
-        aa = function(a) {
+        Z = function(a) {
             function b() {
                 return null !== a && a.apply(this, arguments) || this
             }
@@ -2601,7 +2585,7 @@
                 })
             }, b
         }(c._),
-        ab = function(a) {
+        $ = function(a) {
             function b() {
                 return null !== a && a.apply(this, arguments) || this
             }
@@ -2649,7 +2633,7 @@
                                 }, b)];
                             case 1:
                                 return f = g.sent(), [2, new c.H(f, function(a) {
-                                    return K(a)
+                                    return H(a)
                                 })]
                         }
                     })
@@ -2698,7 +2682,7 @@
                                 }, b)];
                             case 1:
                                 return f = g.sent(), [2, new c.H(f, function(a) {
-                                    return K(a)
+                                    return H(a)
                                 })]
                         }
                     })
@@ -2747,7 +2731,7 @@
                                 }, b)];
                             case 1:
                                 return f = g.sent(), [2, new c.H(f, function(a) {
-                                    return K(a)
+                                    return H(a)
                                 })]
                         }
                     })
@@ -2876,23 +2860,27 @@
         NUMBER_2: 2,
         NUMBER_3: 3,
         NUMBER_4: 4
-    }, "E", 0, Z, "G", 0, U, "H", 0, V, "J", 0, {
+    }, "E", 0, W, "G", 0, R, "H", 0, S, "J", 0, {
         NUMBER_0: 0,
         NUMBER_1: 1,
         NUMBER_2: 2,
         NUMBER_3: 3,
         NUMBER_4: 4
-    }, "K", 0, B, "L", 0, Y, "M", 0, ab, "N", 0, {
+    }, "K", 0, {
         NUMBER_0: 0,
         NUMBER_1: 1,
         NUMBER_2: 2
-    }, "O", 0, C, "R", 0, W, "S", 0, N, "T", 0, aa, "U", 0, {
+    }, "L", 0, V, "M", 0, $, "N", 0, {
+        NUMBER_0: 0,
+        NUMBER_1: 1,
+        NUMBER_2: 2
+    }, "O", 0, z, "R", 0, T, "S", 0, K, "T", 0, Z, "U", 0, {
         NUMBER_0: 0,
         NUMBER_1: 1,
         NUMBER_2: 2,
         NUMBER_3: 3,
         NUMBER_4: 4
-    }, "V", 0, D, "W", 0, {
+    }, "V", 0, A, "W", 0, {
         Unknown: "Unknown",
         ReviewPending: "ReviewPending",
         Moderated: "Moderated",
@@ -2907,7 +2895,7 @@
         Bundle: "Bundle",
         IecToken: "IECToken",
         Folder: "Folder"
-    }, "Y", 0, w, "Z", 0, O, "_", 0, {
+    }, "Y", 0, w, "Z", 0, L, "_", 0, {
         NUMBER_0: 0,
         NUMBER_1: 1,
         NUMBER_2: 2,
@@ -2915,7 +2903,7 @@
         NUMBER_4: 4,
         NUMBER_5: 5,
         NUMBER_6: 6
-    }, "a", 0, S, "b", 0, {
+    }, "a", 0, P, "b", 0, {
         NUMBER_0: 0,
         NUMBER_1: 1,
         NUMBER_2: 2,
@@ -3017,7 +3005,7 @@
         DynamicHead: "DynamicHead",
         Shoes: "Shoes",
         AvatarAnimations: "AvatarAnimations"
-    }, "f", 0, Q, "g", 0, P, "h", 0, T, "j", 0, {
+    }, "f", 0, N, "g", 0, M, "h", 0, Q, "j", 0, {
         NUMBER_0: 0,
         NUMBER_1: 1,
         NUMBER_2: 2,
@@ -3029,13 +3017,22 @@
         NUMBER_0: 0,
         NUMBER_1: 1,
         NUMBER_2: 2
-    }, "l", 0, $, "m", 0, R, "o", 0, z, "p", 0, {
+    }, "l", 0, X, "m", 0, O, "o", 0, {
+        NUMBER_0: 0,
+        NUMBER_1: 1,
+        NUMBER_2: 2,
+        NUMBER_3: 3
+    }, "p", 0, {
         NUMBER_0: 0,
         NUMBER_1: 1,
         NUMBER_2: 2,
         NUMBER_3: 3,
         NUMBER_4: 4
-    }, "q", 0, A, "r", 0, _, "s", 0, {
+    }, "q", 0, {
+        NUMBER_0: 0,
+        NUMBER_1: 1,
+        NUMBER_2: 2
+    }, "r", 0, Y, "s", 0, {
         NUMBER_0: 0,
         NUMBER_1: 1,
         NUMBER_2: 2
@@ -3126,7 +3123,7 @@
         NUMBER_90: 90,
         NUMBER_91: 91,
         NUMBER_92: 92
-    }, "u", 0, X, "v", 0, {
+    }, "u", 0, U, "v", 0, {
         NUMBER_0: 0,
         NUMBER_1: 1,
         NUMBER_2: 2,
@@ -3226,33 +3223,33 @@
         NUMBER_3: 3,
         NUMBER_4: 4,
         NUMBER_5: 5
-    }, "y", 0, E, "z", 0, {
+    }, "y", 0, B, "z", 0, {
         NUMBER_0: 0,
         NUMBER_1: 1,
         NUMBER_2: 2,
         NUMBER_3: 3,
         NUMBER_4: 4
     }], 195520);
-    var ac = a.i(272593);
-    let ad = new class {
+    var _ = a.i(272593);
+    let aa = new class {
         checkItemConfigurationAccess(a, b) {
             let c = {
-                targetType: a ? O.NUMBER_1 : O.NUMBER_0,
+                targetType: a ? L.NUMBER_1 : L.NUMBER_0,
                 targetId: b
             };
             return this.collectiblesApi.v1CollectiblesCheckItemConfigurationAccessGet(c)
         }
         checkItemPublishAccess(a, b, c) {
             let d = {
-                targetType: a ? P.NUMBER_1 : P.NUMBER_0,
+                targetType: a ? M.NUMBER_1 : M.NUMBER_0,
                 targetId: b,
-                publishingType: c ? Q.NUMBER_1 : Q.NUMBER_2
+                publishingType: c ? N.NUMBER_1 : N.NUMBER_2
             };
             return this.collectiblesApi.v1CollectiblesCheckItemPublishAccessGet(d)
         }
         delistItem(a, b) {
             let c = {
-                targetType: a ? X.NUMBER_1 : X.NUMBER_0,
+                targetType: a ? U.NUMBER_1 : U.NUMBER_0,
                 targetId: b
             };
             return this.delistingApi.v1DelistItemPost(c)
@@ -3265,27 +3262,27 @@
         }
         getCollectiblePublishingFees(a, b, c, d, e, f, g) {
             let h = {
-                targetType: a ? T.NUMBER_1 : T.NUMBER_0,
+                targetType: a ? Q.NUMBER_1 : Q.NUMBER_0,
                 targetID: b,
                 quantity: c,
-                publishingType: 1 === d ? V.NUMBER_1 : V.NUMBER_2,
+                publishingType: 1 === d ? S.NUMBER_1 : S.NUMBER_2,
                 saleLocation: e,
-                resaleRestriction: f ? U.NUMBER_1 : U.NUMBER_2,
+                resaleRestriction: f ? R.NUMBER_1 : R.NUMBER_2,
                 isFree: g
             };
             return this.collectiblesApi.v1CollectiblesPublishingFeesGet(h)
         }
         getPriceFloor(a, b, c) {
             let d = {
-                targetType: b ? R.NUMBER_1 : R.NUMBER_0,
+                targetType: b ? O.NUMBER_1 : O.NUMBER_0,
                 targetId: a,
-                publishingType: c ? S.NUMBER_1 : S.NUMBER_2
+                publishingType: c ? P.NUMBER_1 : P.NUMBER_2
             };
             return this.collectiblesApi.v1CollectiblesPriceFloorGet(d)
         }
         updateCollectibleItemDisplayInfo(a, b, c, d) {
             let e = {
-                targetType: a ? E.NUMBER_1 : E.NUMBER_0,
+                targetType: a ? B.NUMBER_1 : B.NUMBER_0,
                 targetId: b.toString(),
                 name: c,
                 description: d
@@ -3308,40 +3305,17 @@
                 }
             })
         }
-        publishCollectible(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u) {
-            let v = {
-                idempotencyToken: a,
-                targetId: b,
-                targetType: c ? z.NUMBER_1 : z.NUMBER_0,
-                publishingType: d ? A.NUMBER_1 : A.NUMBER_2,
-                agreedPublishingFee: e,
-                creatorUserId: f,
-                creatorGroupId: g,
-                publisherUserId: h,
-                quantity: i,
-                quantityLimitPerUser: j,
-                resaleRestriction: k ? B.NUMBER_1 : B.NUMBER_2,
-                priceInRobux: l,
-                priceOffset: m,
-                isFree: n,
-                saleLocationConfiguration: o,
-                name: p,
-                description: q,
-                onSaleTime: null != r ? r : void 0,
-                offSaleTime: null != s ? s : void 0,
-                optOutFromRegionalPricing: null != t && t,
-                agreementId: u
-            };
+        publishCollectible(a) {
             return this.collectiblesApi.v1CollectiblesPost({
-                request: v
+                request: a
             })
         }
         updateCollectibleInformation(a, b, c, d, e, f, g, h, i, j, k) {
             let l = {
                 saleLocationConfiguration: b,
-                saleStatus: c ? C.NUMBER_0 : C.NUMBER_1,
+                saleStatus: c ? z.NUMBER_0 : z.NUMBER_1,
                 quantityLimitPerUser: d,
-                resaleRestriction: e ? D.NUMBER_1 : D.NUMBER_2,
+                resaleRestriction: e ? A.NUMBER_1 : A.NUMBER_2,
                 priceInRobux: f,
                 priceOffset: g,
                 isFree: h,
@@ -3403,7 +3377,7 @@
         }
         getItem(a, b) {
             let c = {
-                itemType: a ? _.NUMBER_1 : _.NUMBER_0,
+                itemType: a ? Y.NUMBER_1 : Y.NUMBER_0,
                 itemId: b
             };
             return this.marketplaceItemApi.v1ItemsGet(c)
@@ -3452,9 +3426,9 @@
         }
         getRegionalPricingPreview(a, b, c, d, e) {
             let f = {
-                targetType: a ? O.NUMBER_1 : O.NUMBER_0,
+                targetType: a ? L.NUMBER_1 : L.NUMBER_0,
                 targetId: b,
-                publishingType: c ? V.NUMBER_1 : V.NUMBER_2,
+                publishingType: c ? S.NUMBER_1 : S.NUMBER_2,
                 minimumPrice: d,
                 priceOffset: e
             };
@@ -3462,9 +3436,9 @@
         }
         getRentalPricingPreview(a, b, c, d, e, f) {
             let g = {
-                targetType: a ? O.NUMBER_1 : O.NUMBER_0,
+                targetType: a ? L.NUMBER_1 : L.NUMBER_0,
                 targetId: b,
-                publishingType: c ? V.NUMBER_1 : V.NUMBER_2,
+                publishingType: c ? S.NUMBER_1 : S.NUMBER_2,
                 minimumPrice: d,
                 priceOffset: e,
                 includeRegionalPricing: f
@@ -3473,9 +3447,9 @@
         }
         getRevenueSplit(a, b, c, d, e, f, g) {
             let h = {
-                targetType: a ? O.NUMBER_1 : O.NUMBER_0,
+                targetType: a ? L.NUMBER_1 : L.NUMBER_0,
                 targetID: b,
-                collectibleItemType: c ? V.NUMBER_1 : V.NUMBER_2,
+                collectibleItemType: c ? S.NUMBER_1 : S.NUMBER_2,
                 minimumPrice: d,
                 priceOffset: e,
                 purchasePlatform: f,
@@ -3590,12 +3564,12 @@
         }
         constructor() {
             (0, b._)(this, "collectiblesApi", void 0), (0, b._)(this, "delistingApi", void 0), (0, b._)(this, "itemConfigurationApi", void 0), (0, b._)(this, "marketplaceItemApi", void 0), (0, b._)(this, "permissionsApi", void 0), (0, b._)(this, "foldersApi", void 0), (0, b._)(this, "publishingPreferencesApi", void 0);
-            let a = (0, ac.f)("itemconfiguration", "bedev1");
-            this.collectiblesApi = new N(a), this.delistingApi = new W(a), this.itemConfigurationApi = new Z(a), this.marketplaceItemApi = new $(a), this.permissionsApi = new aa(a), this.foldersApi = new Y(a), this.publishingPreferencesApi = new ab(a)
+            let a = (0, _.f)("itemconfiguration", "bedev1");
+            this.collectiblesApi = new K(a), this.delistingApi = new T(a), this.itemConfigurationApi = new W(a), this.marketplaceItemApi = new X(a), this.permissionsApi = new Z(a), this.foldersApi = new V(a), this.publishingPreferencesApi = new $(a)
         }
     };
-    a.s(["f", 0, ad], 913893)
+    a.s(["f", 0, aa], 913893)
 }]);
 
-//# debugId=2512180e-6474-379b-7a55-ccc84960f0a5
-//# sourceMappingURL=1byy_1ozqq9uu.js.map
+//# debugId=bf399263-d9f9-2cb3-3f9e-3733f0486715
+//# sourceMappingURL=40qh-u3siysrt.js.map

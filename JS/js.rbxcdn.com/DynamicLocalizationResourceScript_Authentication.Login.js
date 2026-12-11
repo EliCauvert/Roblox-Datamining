@@ -111,7 +111,7 @@ Roblox.LangDynamic["Authentication.Login"] = {
     "Action.UseAnotherDevice": "Quick Sign-in",
     "Description.EnterOneTimeCodeHelpV2": "Enter the code we just sent to: {email}",
     "Heading.LoginRobloxAccountSwitching": "Login To Existing Account",
-    "Action.CreateANewAccount": "Create A New Account",
+    "Action.CreateANewAccount": "Create new account",
     "Heading.ConfirmSignUp": "Confirm Sign Up",
     "Heading.ConfirmLogIn": "Confirm Log In",
     "Heading.ContinueToEnjoyRoblox": "Continue to Enjoy Roblox",

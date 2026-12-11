@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "c439a372-968c-e3e6-d6e7-1aae4fc16e43")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "8544e143-3730-2d81-24d0-bb5bc3e53517")
     } catch (e) {}
 }();
 (() => {
@@ -8144,9 +8144,13 @@
                     classes: {
                         paper: k ? h : g
                     },
-                    BackdropProps: {
-                        classes: {
-                            root: i
+                    ModalProps: {
+                        slotProps: {
+                            backdrop: {
+                                classes: {
+                                    root: i
+                                }
+                            }
                         }
                     }
                 }, f)
@@ -9158,7 +9162,7 @@
                 TabIndicatorProps: {
                     hidden: !0
                 }
-            }, "g", c.default.createElement(aI.f, {
+            }, c.default.createElement(aI.f, {
                 value: d8.key,
                 className: g,
                 label: c.default.createElement("div", null, c.default.createElement(a6.f, {
@@ -13304,10 +13308,10 @@
             }
             static async getDataset(a) {
                 let c;
-                if ("titles" === b.default.env.recommendedSearchType) c = da("https://assets.create.roblox.com/0a43e6526c1e1048d98d6b3f2d515c7819b417bf", "data", "searchRecommendations", "titles", "".concat(a.toLocaleLowerCase(), ".json"));
+                if ("titles" === b.default.env.recommendedSearchType) c = da("https://assets.create.roblox.com/559906e929bf6d67e72ba9f71efa4ea8b0938b31", "data", "searchRecommendations", "titles", "".concat(a.toLocaleLowerCase(), ".json"));
                 else {
                     if (!dc()) return [];
-                    c = da("https://assets.create.roblox.com/0a43e6526c1e1048d98d6b3f2d515c7819b417bf", "data", "searchRecommendations", "scoredTitles", "".concat(a.toLocaleLowerCase(), ".json"))
+                    c = da("https://assets.create.roblox.com/559906e929bf6d67e72ba9f71efa4ea8b0938b31", "data", "searchRecommendations", "scoredTitles", "".concat(a.toLocaleLowerCase(), ".json"))
                 }
                 let d = await fetch(c),
                     e = await d.json();
@@ -17336,5 +17340,5 @@
     }]);
 })()
 
-//# debugId=c439a372-968c-e3e6-d6e7-1aae4fc16e43
-//# sourceMappingURL=0bxukedtvbaot.js.map
+//# debugId=8544e143-3730-2d81-24d0-bb5bc3e53517
+//# sourceMappingURL=38zixgmw0gtlb.js.map

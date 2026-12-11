@@ -5,6 +5,14 @@
     right: 0
 }
 
+.right-\[var\(--size-100\)\] {
+    right: var(--size-100)
+}
+
+.top-\[var\(--size-100\)\] {
+    top: var(--size-100)
+}
+
 .scroll {
     overflow: auto
 }
@@ -44,22 +52,24 @@
     height: var(--icon-size-xxlarge)
 }
 
-.width-\[fit-content\] {
-    width: -webkit-fit-content;
-    width: -moz-fit-content;
-    width: fit-content
+.content-\[var\(--color-action-standard-background\)\] {
+    color: var(--color-action-standard-background)
+}
+
+.content-\[var\(--color-extended-orange-600\)\] {
+    color: var(--color-extended-orange-600)
 }
 
 .content-\[var\(--dark-mode-content-emphasis\)\] {
     color: var(--dark-mode-content-emphasis)
 }
 
-.content-\[var\(--light-mode-content-emphasis\)\] {
-    color: var(--light-mode-content-emphasis)
+.content-\[white\] {
+    color: #fff
 }
 
-.bg-\[var\(--light-mode-surface-100\)\] {
-    background-color: var(--light-mode-surface-100)
+.bg-\[var\(--color-extended-orange-600\)\] {
+    background-color: var(--color-extended-orange-600)
 }
 
 .opacity-\[0\.5\] {
@@ -98,8 +108,16 @@
     --icon-size-small: 1em
 }
 
+.\[outline\:solid_3px\] {
+    outline: 3px solid
+}
+
 .\[text-align\:inherit\] {
     text-align: inherit
+}
+
+.\[z-index\:1\] {
+    z-index: 1
 }
 
 .verified-badge-icon,
@@ -208,13 +226,6 @@
     position: relative
 }
 
-.content .friend-request-badge {
-    z-index: 1;
-    position: absolute;
-    top: 0;
-    right: 0
-}
-
 @media (max-width:991px) {
     .content .react-friends-carousel-container {
         height: 177px
@@ -228,73 +239,9 @@
     margin-right: 3px
 }
 
-.content .friends-carousel-tile:hover {
-    text-decoration: underline
-}
-
-.content .friends-carousel-tile-label {
-    -ms-flex-pack: center;
-    justify-content: center;
-    width: 100%;
-    margin-top: 5px;
-    display: -ms-flexbox;
-    display: flex
-}
-
-.content .friends-carousel-tile-name {
-    -ms-flex-direction: row;
-    flex-direction: row;
-    -ms-flex-align: center;
-    align-items: center;
-    gap: 2px;
-    max-width: 96px;
-    font-size: .8em;
-    display: -ms-flexbox;
-    display: flex
-}
-
-.content .friends-carousel-display-name {
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    min-width: 0;
-    overflow: hidden
-}
-
-.content .friends-carousel-tile-sublabel {
-    -ms-flex-pack: center;
-    justify-content: center;
-    width: 100%;
-    margin-top: 2px;
-    display: -ms-flexbox;
-    display: flex
-}
-
-.content .friends-carousel-tile-experience {
-    font-size: .6em
-}
-
-.dark-theme .friends-carousel-tile-experience {
-    color: #b8b8b8
-}
-
-.light-theme .friends-carousel-tile-experience {
-    color: #737373
-}
-
 #friend-tile-button {
     background: 0 0;
     border: none
-}
-
-.in-game-friend-card {
-    cursor: default;
-    -ms-flex-direction: row;
-    flex-direction: row;
-    -ms-flex-pack: start;
-    justify-content: flex-start;
-    padding: 10px;
-    display: -ms-flexbox;
-    display: flex
 }
 
 .in-game-friend-card--iarc {
@@ -324,55 +271,36 @@
 
 .light-theme .friend-tile-dropdown-button {
     text-align: left;
+    border: 0;
+    border-top: .5px solid var(--color-extended-black-10);
     white-space: nowrap;
     text-overflow: ellipsis;
     width: 100%;
     color: var(--color-content-muted);
     background-color: transparent;
-    border: 0;
-    border-top: .5px solid rgba(0, 0, 0, .1);
     padding: 10px;
     overflow: hidden
 }
 
 .dark-theme .friend-tile-dropdown-button {
     text-align: left;
+    border: 0;
+    border-top: .5px solid var(--color-extended-white-10);
     white-space: nowrap;
     text-overflow: ellipsis;
     width: 100%;
     color: var(--color-content-muted);
     background-color: transparent;
-    border: 0;
-    border-top: .5px solid rgba(255, 255, 255, .1);
     padding: 10px;
     overflow: hidden
 }
 
 .light-theme .friend-tile-dropdown-button:hover {
-    background-color: rgba(0, 0, 0, .1)
+    background-color: var(--color-extended-black-10)
 }
 
 .dark-theme .friend-tile-dropdown-button:hover {
-    background-color: rgba(255, 255, 255, .1)
-}
-
-.friend-tile-non-styled-button {
-    text-align: left;
-    background-color: transparent;
-    border: 0;
-    padding: 0
-}
-
-.friend-tile-content:hover {
-    text-decoration: underline
-}
-
-.friend-tile-game-card,
-.thumbnail-2d-container.shimmer.friend-tile-game-card {
-    border-radius: 5px;
-    width: 100px;
-    height: 100px;
-    margin-right: 10px
+    background-color: var(--color-extended-white-10)
 }
 
 .friend-tile-verified-badge {
