@@ -13,7 +13,6 @@ local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagMomentsOptimisticProfilePending = SharedFlagsModule.FFlagMomentsOptimisticProfilePending
 local FFlagEnableMomentsCommentReporting = SharedFlagsModule.FFlagEnableMomentsCommentReporting
 local FFlagEnableMomentsCommentBlocking = SharedFlagsModule.FFlagEnableMomentsCommentBlocking
-local FFlagAbuseReportSubmissionTargetV4 = SharedFlagsModule.FFlagAbuseReportSubmissionTargetV4
 local FFlagMomentsServeEDPVideos = SharedFlagsModule.FFlagMomentsServeEDPVideos
 local FFlagAbuseReportAttributes = SharedFlagsModule.FFlagAbuseReportAttributes
 local FFlagProfileRenderAvatarMoments = SharedFlagsModule.FFlagProfileRenderAvatarMoments
@@ -35,7 +34,7 @@ local ImmersiveFeedKind = MomentsModule.Constants.ImmersiveFeedKind
 local ReportMomentFunction = MomentsModule.reportMoment
 
 return function()
-	-- upvalues: UseNavigationFunction (copy), FFlagMomentsOptimisticProfilePending (copy), ReactModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), UseDispatchFunction (copy), FFlagMomentsServeEDPVideos (copy), CloseCentralOverlayFunction (copy), OpenGameDetailsFunction (copy), OpenDynamicAbuseReportFunction (copy), AbuseVector (copy), FFlagAbuseReportAttributes (copy), ReportEdpVideo (copy), ReportMomentFunction (copy), FFlagAbuseReportSubmissionTargetV4 (copy), FFlagEnableMomentsCommentReporting (copy), FFlagEnableMomentsCommentBlocking (copy), UseOpenBlockingModalModule (copy), UseScreenSizeFunction (copy), FFlagProfileMomentsFeedAboveSplitPane (copy), UseSignalStateFunction (copy), SplitPaneStore (copy), View (copy), FFlagProfileRenderAvatarMoments (copy), MomentsImmersivePresentation (copy), ImmersiveFeedKind (copy)
+	-- upvalues: UseNavigationFunction (copy), FFlagMomentsOptimisticProfilePending (copy), ReactModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), UseDispatchFunction (copy), FFlagMomentsServeEDPVideos (copy), CloseCentralOverlayFunction (copy), OpenGameDetailsFunction (copy), OpenDynamicAbuseReportFunction (copy), AbuseVector (copy), FFlagAbuseReportAttributes (copy), ReportEdpVideo (copy), ReportMomentFunction (copy), FFlagEnableMomentsCommentReporting (copy), FFlagEnableMomentsCommentBlocking (copy), UseOpenBlockingModalModule (copy), UseScreenSizeFunction (copy), FFlagProfileMomentsFeedAboveSplitPane (copy), UseSignalStateFunction (copy), SplitPaneStore (copy), View (copy), FFlagProfileRenderAvatarMoments (copy), MomentsImmersivePresentation (copy), ImmersiveFeedKind (copy)
 	local UseNavigationResult = UseNavigationFunction()
 	local ExtraPropsParam = UseNavigationResult.getParam("extraProps")
 	local TargetUserId = if ExtraPropsParam and ExtraPropsParam.targetUserId then ExtraPropsParam.targetUserId else 0
@@ -48,7 +47,7 @@ return function()
 	end, { UseNavigationResult.goBack, TargetUserId })
 	local UseDispatchResult = UseDispatchFunction()
 	local UseResult1 = ReactModule.useCallback(function(p1)
-		-- upvalues: FFlagMomentsServeEDPVideos (upval), UseDispatchResult (copy), CloseCentralOverlayFunction (upval), OpenGameDetailsFunction (upval), UseNavigationResult (copy), OpenDynamicAbuseReportFunction (upval), AbuseVector (upval), FFlagAbuseReportAttributes (upval), ReportEdpVideo (upval), ReportMomentFunction (upval), FFlagAbuseReportSubmissionTargetV4 (upval)
+		-- upvalues: FFlagMomentsServeEDPVideos (upval), UseDispatchResult (copy), CloseCentralOverlayFunction (upval), OpenGameDetailsFunction (upval), UseNavigationResult (copy), OpenDynamicAbuseReportFunction (upval), AbuseVector (upval), FFlagAbuseReportAttributes (upval), ReportEdpVideo (upval), ReportMomentFunction (upval)
 		if FFlagMomentsServeEDPVideos and p1.isEdpVideo then
 			local Flag = false
 			UseDispatchResult(OpenDynamicAbuseReportFunction({
@@ -91,42 +90,6 @@ return function()
 			return
 		else
 			local Flag = false
-			
-			local function submitMomentsIp(_)
-				-- upvalues: Flag (ref), p1 (copy), UseDispatchResult (upval), CloseCentralOverlayFunction (upval), ReportMomentFunction (upval)
-				Flag = true
-				
-				local function _(p2)
-					-- upvalues: p1 (upval), UseDispatchResult (upval), CloseCentralOverlayFunction (upval)
-					p1.onClose()
-					UseDispatchResult(CloseCentralOverlayFunction())
-					
-					if p1.onIpReportCode then
-						p1.onIpReportCode(p2)
-					end
-				end
-				
-				return ReportMomentFunction(p1.feedItemId, "IntellectualProperty"):andThen(function(Result)
-					-- upvalues: p1 (upval), UseDispatchResult (upval), CloseCentralOverlayFunction (upval)
-					local ReportCode = Result.reportCode
-					p1.onClose()
-					UseDispatchResult(CloseCentralOverlayFunction())
-					
-					if p1.onIpReportCode then
-						p1.onIpReportCode(ReportCode)
-					end
-					return Result
-				end, function()
-					-- upvalues: p1 (upval), UseDispatchResult (upval), CloseCentralOverlayFunction (upval)
-					p1.onClose()
-					UseDispatchResult(CloseCentralOverlayFunction())
-					
-					if p1.onIpReportCode then
-						p1.onIpReportCode(nil)
-					end
-				end)
-			end
-			
 			UseDispatchResult(OpenDynamicAbuseReportFunction({
 				abuseVector = AbuseVector.MomentsFeed,
 				targetId = p1.feedItemId,
@@ -143,11 +106,42 @@ return function()
 					p1.onClose()
 					UseDispatchResult(CloseCentralOverlayFunction())
 				end,
-				onCustomSubmit = if FFlagAbuseReportSubmissionTargetV4 then nil else function(p2)
-					-- upvalues: submitMomentsIp (copy)
-					return if p2.endpoint == "moments-ip" then submitMomentsIp(p2) else nil
-				end,
-				clientActionHandlers = if FFlagAbuseReportSubmissionTargetV4 then { ["moments-ip"] = submitMomentsIp } else nil
+				clientActionHandlers = {
+					["moments-ip"] = function(_)
+						-- upvalues: Flag (ref), p1 (copy), UseDispatchResult (upval), CloseCentralOverlayFunction (upval), ReportMomentFunction (upval)
+						Flag = true
+						
+						local function _(p2)
+							-- upvalues: p1 (upval), UseDispatchResult (upval), CloseCentralOverlayFunction (upval)
+							p1.onClose()
+							UseDispatchResult(CloseCentralOverlayFunction())
+							
+							if p1.onIpReportCode then
+								p1.onIpReportCode(p2)
+							end
+						end
+						
+						return ReportMomentFunction(p1.feedItemId, "IntellectualProperty"):andThen(function(Result)
+							-- upvalues: p1 (upval), UseDispatchResult (upval), CloseCentralOverlayFunction (upval)
+							local ReportCode = Result.reportCode
+							p1.onClose()
+							UseDispatchResult(CloseCentralOverlayFunction())
+							
+							if p1.onIpReportCode then
+								p1.onIpReportCode(ReportCode)
+							end
+							return Result
+						end, function()
+							-- upvalues: p1 (upval), UseDispatchResult (upval), CloseCentralOverlayFunction (upval)
+							p1.onClose()
+							UseDispatchResult(CloseCentralOverlayFunction())
+							
+							if p1.onIpReportCode then
+								p1.onIpReportCode(nil)
+							end
+						end)
+					end
+				}
 			}))
 		end
 	end, {

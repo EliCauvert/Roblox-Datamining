@@ -21,7 +21,6 @@ return (ReactModule.forwardRef(function(p1, p2)
 		analyticsTargetId = p1.analyticsTargetId,
 		onClose = p1.onClose,
 		open = p1.open,
-		onCustomSubmit = p1.onCustomSubmit,
 		clientActionHandlers = p1.clientActionHandlers,
 		onFinish = if FFlagEnableInlineSurveyOnUserReport then p1.onFinish else nil
 	})

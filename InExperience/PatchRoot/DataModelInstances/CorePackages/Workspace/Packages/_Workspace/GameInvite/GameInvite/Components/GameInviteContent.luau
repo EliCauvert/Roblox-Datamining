@@ -191,6 +191,7 @@ local function v40(p1)
 		FriendsAllowedToggle = if InGamePrivateServersInvitesExperimentation.isInTreatment() and UseStateResult1 ~= nil then ReactModule.createElement(FriendsAllowedToggleContainerModule, {
 			layoutOrder = 1,
 			vipServerId = UseStateResult1,
+			trigger = UseContextResult1.trigger,
 			onHeightChanged = UseStateResult2_2
 		}) else nil,
 		SearchBox = NoIsConsole and ReactModule.createElement("Frame", {

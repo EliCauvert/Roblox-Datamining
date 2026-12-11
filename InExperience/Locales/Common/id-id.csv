@@ -4160,7 +4160,6 @@ Feature.Moments.Description.NoMusicResults,Musik tidak ditemukan
 Feature.Moments.Description.NonInfiniteScrollEndBody,Kami sudah menjeda feed-mu. Kamu bisa memutuskan apakah ingin terus menonton.
 Feature.Moments.Description.NothingHereYet,Belum ada apa pun di sini...
 Feature.Moments.Description.PublishMoment,Deskripsikan Moment-mu
-Feature.Moments.Description.StayFriendly,Mari kita tetap bersikap ramah
 Feature.Moments.Description.TimeLimitReachedBody,Batas didasarkan pada usia. Tonton Moment besok.
 Feature.Moments.Description.TooManyUploads,Kamu telah meng-upload terlalu banyak video hari ini. Coba lagi besok.
 Feature.Moments.Disclaimer.EveryoneMoments,Semua orang di Moment dapat melihat apa yang dipublikasikan
@@ -4325,7 +4324,6 @@ Feature.Moments.Title.LeaveMomentCreation,Keluar dari kreasi Moment?
 Feature.Moments.Title.MomentRemoved,
 Feature.Moments.Title.ReportPost,Laporkan postingan
 Feature.Moments.Title.UnfollowConfirmationDialog,Berhenti mengikuti @{username}?
-Feature.Moments.Tooltip.Creation,Semua orang di pengalaman virtual dapat melihat Moment-mu.
 Feature.Moments.Tooltip.PostInsightsBody,"Periksa jumlah tayangan, waktu tonton, dan respons audiens terhadap Momen tersebut."
 Feature.Moments.Tooltip.PostInsightsTitle,Insight Moment-mu ada di sini
 Feature.Moments.Tooltip.ShareFirstMomentBody,Buat Moment dari mediamu

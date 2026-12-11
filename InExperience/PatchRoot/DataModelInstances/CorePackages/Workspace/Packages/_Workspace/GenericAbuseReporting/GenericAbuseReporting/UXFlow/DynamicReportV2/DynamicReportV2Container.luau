@@ -245,7 +245,6 @@ return ReactModule.memo(function(p1)
 				open = UseStateResult3,
 				takeoverFocus = UseResult7,
 				onResolveError = UseResult5,
-				onCustomSubmit = p1.onCustomSubmit,
 				clientActionHandlers = p1.clientActionHandlers,
 				onFinish = UseResult
 			})

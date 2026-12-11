@@ -4161,7 +4161,6 @@ Feature.Moments.Description.NoMusicResults,找不到音樂
 Feature.Moments.Description.NonInfiniteScrollEndBody,我們已暫停你的饋送。你可以決定是否要繼續觀看。
 Feature.Moments.Description.NothingHereYet,這裡還沒有任何內容...
 Feature.Moments.Description.PublishMoment,描述你的「美好時光」
-Feature.Moments.Description.StayFriendly,讓我們保持友善的互動
 Feature.Moments.Description.TimeLimitReachedBody,上限是根據年齡而定。請明天再觀看「美好時光」。
 Feature.Moments.Description.TooManyUploads,你今天上傳了太多的影片，請明天再試。
 Feature.Moments.Disclaimer.EveryoneMoments,參與「美好時光」的所有人皆可檢視已發佈的內容
@@ -4326,7 +4325,6 @@ Feature.Moments.Title.LeaveMomentCreation,要離開「美好時光」建立程�
 Feature.Moments.Title.MomentRemoved,「美好時光」已移除
 Feature.Moments.Title.ReportPost,檢舉貼文
 Feature.Moments.Title.UnfollowConfirmationDialog,要取消追蹤 @{username} 嗎？
-Feature.Moments.Tooltip.Creation,參與體驗的所有人皆可檢視你的「美好時光」。
 Feature.Moments.Tooltip.PostInsightsBody,查看瀏覽次數、觀看時間，以及受眾對於「美好時光」的反響。
 Feature.Moments.Tooltip.PostInsightsTitle,在此查看「美好時光」深入分析
 Feature.Moments.Tooltip.ShareFirstMomentBody,從截圖建立美好時光

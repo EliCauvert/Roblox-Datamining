@@ -4146,7 +4146,6 @@ Feature.Moments.Description.NoMusicResults,Nessuna musica trovata
 Feature.Moments.Description.NonInfiniteScrollEndBody,Abbiamo messo in pausa il tuo feed. Puoi decidere se desideri continuare a guardare.
 Feature.Moments.Description.NothingHereYet,Qui non c'è ancora niente...
 Feature.Moments.Description.PublishMoment,Descrivi il tuo Momento
-Feature.Moments.Description.StayFriendly,Manteniamo un tono amichevole
 Feature.Moments.Description.TimeLimitReachedBody,I limiti si basano sull'età. Guarda i Momenti domani.
 Feature.Moments.Description.TooManyUploads,Hai caricato troppi video oggi. Riprova domani.
 Feature.Moments.Disclaimer.EveryoneMoments,Tutti i partecipanti ai Momenti possono visualizzare ciò che viene pubblicato
@@ -4241,7 +4240,7 @@ Feature.Moments.Label.RobloxPartnerContent,Contenuti dei partner Roblox
 Feature.Moments.Label.RodeoPublishingTitle,Pubblicazione del tuo Momento
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,Momenti su Roblox
-Feature.Moments.Label.StayFriendlyModeration,
+Feature.Moments.Label.StayFriendlyModeration,Manteniamo un tono amichevole
 Feature.Moments.Label.TextGenerateInProgressBody,Attendi il testo generato dall'IA prima di modificare manualmente la sovrapposizione.
 Feature.Moments.Label.TextGenerateInProgressTitle,Generazione in corso
 Feature.Moments.Label.TextGenerateOverrideBody,La generazione sostituirà la sovrapposizione di testo e la descrizione correnti.
@@ -4311,7 +4310,6 @@ Feature.Moments.Title.LeaveMomentCreation,Vuoi interrompere la creazione del Mom
 Feature.Moments.Title.MomentRemoved,Momento rimosso
 Feature.Moments.Title.ReportPost,Segnala post
 Feature.Moments.Title.UnfollowConfirmationDialog,Non vuoi più seguire @{username}?
-Feature.Moments.Tooltip.Creation,Tutti i partecipanti all'esperienza possono visualizzare i tuoi Momenti.
 Feature.Moments.Tooltip.PostInsightsBody,"Controlla le visualizzazioni, il tempo di visione e l'accoglienza del Momento da parte del tuo pubblico."
 Feature.Moments.Tooltip.PostInsightsTitle,Ecco gli approfondimenti sul tuo Momento
 Feature.Moments.Tooltip.ShareFirstMomentBody,Crea un Momento dai tuoi screenshot

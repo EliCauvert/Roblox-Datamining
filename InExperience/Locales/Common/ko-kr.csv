@@ -4163,7 +4163,6 @@ Feature.Moments.Description.NoMusicResults,음악을 찾을 수 없음
 Feature.Moments.Description.NonInfiniteScrollEndBody,피드가 일시 중지되었습니다. 계속 시청할지 여부를 결정하실 수 있습니다.
 Feature.Moments.Description.NothingHereYet,아직 아무것도 없네요...
 Feature.Moments.Description.PublishMoment,모멘트에 대한 설명을 작성해 주세요
-Feature.Moments.Description.StayFriendly,친근한 분위기를 유지해 보세요
 Feature.Moments.Description.TimeLimitReachedBody,한도는 연령에 따라 다릅니다. 내일 모멘트를 시청하세요.
 Feature.Moments.Description.TooManyUploads,오늘 업로드한 동영상이 너무 많습니다. 내일 다시 시도하세요.
 Feature.Moments.Disclaimer.EveryoneMoments,모멘트에 참여하는 모든 사람이 게시된 내용을 볼 수 있습니다
@@ -4258,7 +4257,7 @@ Feature.Moments.Label.RobloxPartnerContent,Roblox 파트너 콘텐츠
 Feature.Moments.Label.RodeoPublishingTitle,
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,Roblox의 모멘트
-Feature.Moments.Label.StayFriendlyModeration,
+Feature.Moments.Label.StayFriendlyModeration,친근한 분위기를 유지해 보세요
 Feature.Moments.Label.TextGenerateInProgressBody,오버레이를 수동으로 편집하기 전에 AI가 생성한 텍스트가 표시될 때까지 기다려 주세요.
 Feature.Moments.Label.TextGenerateInProgressTitle,생성 진행 중
 Feature.Moments.Label.TextGenerateOverrideBody,생성 시 현재 텍스트 오버레이 및 설명이 대체됩니다.
@@ -4328,7 +4327,6 @@ Feature.Moments.Title.LeaveMomentCreation,모멘트 만들기를 종료할까요
 Feature.Moments.Title.MomentRemoved,
 Feature.Moments.Title.ReportPost,게시물 신고
 Feature.Moments.Title.UnfollowConfirmationDialog,@{username} 님을 언팔로우하시겠어요?
-Feature.Moments.Tooltip.Creation,체험에 참여하는 모든 사람이 내 모멘트를 볼 수 있습니다.
 Feature.Moments.Tooltip.PostInsightsBody,"조회수, 시청 시간, 그리고 모멘트에 대한 오디언스의 반응을 확인해 보세요."
 Feature.Moments.Tooltip.PostInsightsTitle,모멘트 인사이트를 확인하세요
 Feature.Moments.Tooltip.ShareFirstMomentBody,캡처에서 모멘트를 만드세요

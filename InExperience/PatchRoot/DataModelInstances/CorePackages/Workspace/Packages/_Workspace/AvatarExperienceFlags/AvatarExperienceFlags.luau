@@ -495,6 +495,10 @@
 	FFlagAXSduiSeeAllResponsiveColumns = require(script.FFlagAXSduiSeeAllResponsiveColumns),
 	FFlagAXDeferSeeAllBreakpointRefetch = require(script.FFlagAXDeferSeeAllBreakpointRefetch),
 	FFlagAXRestoreSduiSeeAllOnRemount = require(script.FFlagAXRestoreSduiSeeAllOnRemount),
+	FFlagAXGetAvatarV4 = require(script.FFlagAXGetAvatarV4),
+	FFlagAXGetOutfitNameV4 = require(script.FFlagAXGetOutfitNameV4),
+	FFlagAXCreateMakeupLookOutfitsV4 = require(script.FFlagAXCreateMakeupLookOutfitsV4),
+	FFlagAXPPEFetchConfigV4 = require(script.FFlagAXPPEFetchConfigV4),
 	FFlagAXSduiCatalogFeedTopSpacer = require(script.FFlagAXSduiCatalogFeedTopSpacer),
 	FFlagAXSduiCatalogFeedDisableTopSpacer = require(script.FFlagAXSduiCatalogFeedDisableTopSpacer)
 }

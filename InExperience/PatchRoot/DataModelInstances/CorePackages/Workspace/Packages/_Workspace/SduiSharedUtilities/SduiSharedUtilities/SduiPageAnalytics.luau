@@ -1,5 +1,7 @@
 ﻿local TelemetryService = game:GetService("TelemetryService")
-local _ = require(script:FindFirstAncestor("SduiSharedUtilities").SduiIntegrationTypes)
+local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
+local _ = require(SduiSharedUtilities.ImageShare.ImageShareError)
+local _ = require(SduiSharedUtilities.SduiIntegrationTypes)
 local config = {
 	eventName = "Sdui_PageLoadTimer",
 	description = "Duration for sdui page loading, network requests",
@@ -64,6 +66,13 @@ local config8 = {
 	description = "SDUI response work discarded after the authenticated account changed",
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 26, 10, 6 }
+}
+local config9 = {
+	eventName = "Sdui_ImageShareFunnel",
+	description = "One row per step of an SDUI image share, joined on shareFlowId",
+	throttlingPercentage = 10000,
+	backends = { "EventIngest" },
+	lastUpdated = { 26, 12, 9 }
 }
 
 return {
@@ -141,6 +150,16 @@ return {
 		TelemetryService:LogCounter(config8, {
 			customFields = { surface = Surface, mode = Mode, stage = Stage },
 			standardizedFields = { Enum.TelemetryStandardizedField.AddOsInfo }
+		})
+	end,
+	sendImageShareFunnelEvent = function(CustomFields)
+		-- upvalues: TelemetryService (copy), config9 (copy)
+		TelemetryService:LogEvent(config9, {
+			customFields = CustomFields,
+			standardizedFields = {
+				Enum.TelemetryStandardizedField.AddOsInfo,
+				Enum.TelemetryStandardizedField.AddSessionInfo
+			}
 		})
 	end
 }

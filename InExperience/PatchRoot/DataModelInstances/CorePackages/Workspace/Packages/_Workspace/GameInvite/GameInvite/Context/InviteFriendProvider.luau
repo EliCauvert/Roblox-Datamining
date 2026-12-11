@@ -129,6 +129,8 @@ return function(p1)
 	local Element = if UseStateResult1 == nil then nil else ReactModule.createElement(AddPrivateServerMemberConfirmationContainerModule, {
 		vipServerId = UseStateResult1.vipServerId,
 		userId = UseStateResult1.userId,
+		rowNum = UseStateResult1.rowNum,
+		trigger = p1.trigger,
 		onAdded = function()
 			-- upvalues: UseStateResult2_1 (copy), ThrottleResult (copy), UseStateResult1 (copy)
 			UseStateResult2_1(nil)

@@ -20,8 +20,6 @@ local Radius = Enums.Radius
 local IconSize = Enums.IconSize
 local IdentityIndicatorSize = Enums.IdentityIndicatorSize
 local FFlagProfilePlatformNewProfileHeader = require(Parent.SharedFlags).FFlagProfilePlatformNewProfileHeader
-local FFlagUserTileShowShimmerWhenLoadingModule = require(UserTile.Flags.FFlagUserTileShowShimmerWhenLoading)
-local FFlagUserTileShowBadges = require(Parent.SharedFlags).FFlagUserTileShowBadges
 local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local FFlagHidePremiumIconography = require(Parent.SharedFlags).FFlagHidePremiumIconography
 local FFlagUserTileTitleStackAddExtraInfo = require(Parent.SharedFlags).FFlagUserTileTitleStackAddExtraInfo
@@ -31,7 +29,7 @@ local FFlagTrustedFriendStarEnabled = require(Parent.SharedFlags).FFlagTrustedFr
 local config = { layoutOrder = 2 }
 
 return function(p1)
-	-- upvalues: Llama (copy), config (copy), UseTokensFunction (copy), LayoutModeModule (copy), ReactModule (copy), Image (copy), FFlagSocialCarouselInGameTitleMarquee (copy), FFlagUserTileTitleStackAddExtraInfo (copy), FFlagUserTileShowShimmerWhenLoadingModule (copy), ConstantsModule (copy), FFlagEnableBlackbirdCheck (copy), FFlagHidePremiumIconography (copy), UseLocalizationFunction (copy), TextKeysModule (copy), FFlagTrustedFriendStarEnabled (copy), IconSize (copy), IdentityIndicatorSize (copy), View (copy), Skeleton (copy), Radius (copy), FFlagProfilePlatformNewProfileHeader (copy), Text (copy), FFlagUserTileShowBadges (copy), VerifiedBadgeModule (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FoundationModule (copy), StateLayerAffordance (copy), Icon (copy)
+	-- upvalues: Llama (copy), config (copy), UseTokensFunction (copy), LayoutModeModule (copy), ReactModule (copy), Image (copy), FFlagSocialCarouselInGameTitleMarquee (copy), FFlagUserTileTitleStackAddExtraInfo (copy), ConstantsModule (copy), FFlagEnableBlackbirdCheck (copy), FFlagHidePremiumIconography (copy), UseLocalizationFunction (copy), TextKeysModule (copy), FFlagTrustedFriendStarEnabled (copy), IconSize (copy), IdentityIndicatorSize (copy), View (copy), Skeleton (copy), Radius (copy), FFlagProfilePlatformNewProfileHeader (copy), Text (copy), VerifiedBadgeModule (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FoundationModule (copy), StateLayerAffordance (copy), Icon (copy)
 	local JoinResult = Llama.Dictionary.join(config, p1 or {})
 	local UseTokensResult = UseTokensFunction()
 	local AlignXCenter: string = if JoinResult.layoutMode == LayoutModeModule.compact then "align-x-center" else "align-x-left"
@@ -47,26 +45,23 @@ return function(p1)
 	local FontSizeDelta1 = (JoinResult.subtitleStyle or UseTokensResult.Typography.BodyMedium).FontSize - UseTokensResult.Padding.XSmall * 2
 	local FontSizeDelta2 = (JoinResult.contextualInfoStyle or UseTokensResult.Typography.BodySmall).FontSize - UseTokensResult.Padding.XSmall * 2
 	local FontSizeDelta3 = if FFlagUserTileTitleStackAddExtraInfo then (JoinResult.extraInfoStyle or UseTokensResult.Typography.BodySmall).FontSize - UseTokensResult.Padding.XSmall * 2 else 0
-	local IsLayoutModeMatch1 = if FFlagUserTileShowShimmerWhenLoadingModule then JoinResult.layoutMode == LayoutModeModule.compact else nil
-	local XScale = nil
-	local XScale2 = nil
-	local XScale1 = nil
-	local XScale3 = nil
+	local EXTRAINFOSHIMMERWIDTHSCALECOMPACT = nil
+	local TITLESHIMMERWIDTHSCALECOMPACT = nil
+	local SUBTITLESHIMMERWIDTHSCALECOMPACT = nil
+	local CONTEXTUALINFOSHIMMERWIDTHSCALECOMPACT = nil
 	
-	if FFlagUserTileShowShimmerWhenLoadingModule then
-		if IsLayoutModeMatch1 then
-			XScale = ConstantsModule.TITLE_SHIMMER_WIDTH_SCALE_COMPACT
-			XScale2 = ConstantsModule.SUBTITLE_SHIMMER_WIDTH_SCALE_COMPACT
-			XScale1 = ConstantsModule.CONTEXTUAL_INFO_SHIMMER_WIDTH_SCALE_COMPACT
-			XScale3 = ConstantsModule.EXTRA_INFO_SHIMMER_WIDTH_SCALE_COMPACT
-		else
-			XScale = ConstantsModule.TITLE_SHIMMER_WIDTH_SCALE_WIDE
-			XScale2 = ConstantsModule.SUBTITLE_SHIMMER_WIDTH_SCALE_WIDE
-			XScale1 = ConstantsModule.CONTEXTUAL_INFO_SHIMMER_WIDTH_SCALE_WIDE
-			XScale3 = ConstantsModule.EXTRA_INFO_SHIMMER_WIDTH_SCALE_WIDE
-		end
+	if JoinResult.layoutMode == LayoutModeModule.compact then
+		TITLESHIMMERWIDTHSCALECOMPACT = ConstantsModule.TITLE_SHIMMER_WIDTH_SCALE_COMPACT
+		SUBTITLESHIMMERWIDTHSCALECOMPACT = ConstantsModule.SUBTITLE_SHIMMER_WIDTH_SCALE_COMPACT
+		CONTEXTUALINFOSHIMMERWIDTHSCALECOMPACT = ConstantsModule.CONTEXTUAL_INFO_SHIMMER_WIDTH_SCALE_COMPACT
+		EXTRAINFOSHIMMERWIDTHSCALECOMPACT = ConstantsModule.EXTRA_INFO_SHIMMER_WIDTH_SCALE_COMPACT
+	else
+		TITLESHIMMERWIDTHSCALECOMPACT = ConstantsModule.TITLE_SHIMMER_WIDTH_SCALE_WIDE
+		SUBTITLESHIMMERWIDTHSCALECOMPACT = ConstantsModule.SUBTITLE_SHIMMER_WIDTH_SCALE_WIDE
+		CONTEXTUALINFOSHIMMERWIDTHSCALECOMPACT = ConstantsModule.CONTEXTUAL_INFO_SHIMMER_WIDTH_SCALE_WIDE
+		EXTRAINFOSHIMMERWIDTHSCALECOMPACT = ConstantsModule.EXTRA_INFO_SHIMMER_WIDTH_SCALE_WIDE
 	end
-	local AlignXCenter1: string = if FFlagUserTileShowShimmerWhenLoadingModule and JoinResult.layoutMode == LayoutModeModule.compact then "align-x-center" else "align-x-left"
+	local AlignXCenter1: string = if JoinResult.layoutMode == LayoutModeModule.compact then "align-x-center" else "align-x-left"
 	local SizeFull: string = if JoinResult.layoutMode == LayoutModeModule.compact then "size-full-0" else "grow"
 	local CustomTextTruncation = JoinResult.customTextTruncation or Enum.TextTruncate.AtEnd
 	local IsIsRobloxSubscriber = if FFlagEnableBlackbirdCheck then JoinResult.isRobloxSubscriber == true else nil
@@ -85,12 +80,12 @@ return function(p1)
 	local OnTitleStackActivated = if FFlagTrustedFriendStarEnabled then JoinResult.onTitleStackActivated else nil
 	local OnSubtitleClicked = if FFlagTrustedFriendStarEnabled and OnTitleStackActivated then nil else JoinResult.onSubtitleClicked
 	local config1 = {
-		Title = if FFlagUserTileShowShimmerWhenLoadingModule and JoinResult.isTitleLoading then ReactModule.createElement(View, {
+		Title = if JoinResult.isTitleLoading then ReactModule.createElement(View, {
 			LayoutOrder = 1,
 			tag = `size-full-0 auto-y padding-xsmall {AlignXCenter1}`
 		}, {
 			TitleSkeleton = ReactModule.createElement(Skeleton, {
-				Size = UDim2.new(XScale, 0, 0, FontSizeDelta),
+				Size = UDim2.new(TITLESHIMMERWIDTHSCALECOMPACT, 0, 0, FontSizeDelta),
 				radius = Radius.Small
 			})
 		}) else ReactModule.createElement(View, {
@@ -120,7 +115,7 @@ return function(p1)
 					Text = JoinResult.title,
 					TextTruncate = CustomTextTruncation
 				}),
-				BadgesRow = if FFlagUserTileShowBadges and not IsShowInsignia then ReactModule.createElement(View, {
+				BadgesRow = if IsShowInsignia then nil else ReactModule.createElement(View, {
 					tag = "row align-y-center auto-xy content-default gap-xxsmall",
 					["text-align-x-left"] = JoinResult.layoutMode == LayoutModeModule.wide,
 					["text-align-x-center"] = JoinResult.layoutMode == LayoutModeModule.compact,
@@ -146,7 +141,7 @@ return function(p1)
 						name = FoundationModule.Enums.IconName.Tilt,
 						size = FFlagProfilePlatformUniformIdentityBadgeSize and JoinResult.badgeSize or FoundationModule.Enums.IconSize.Large
 					})
-				}) else nil,
+				}),
 				InsigniaGroup = if IsShowInsignia then ReactModule.createElement(FoundationModule.IdentityIndicator, {
 					LayoutOrder = 2,
 					size = Small,
@@ -169,12 +164,12 @@ return function(p1)
 				TextTruncate = CustomTextTruncation
 			}) or nil
 		}),
-		Subtitle = if Subtitle1 then Subtitle1 elseif FFlagUserTileShowShimmerWhenLoadingModule and JoinResult.isSubtitleLoading then ReactModule.createElement(View, {
+		Subtitle = if Subtitle1 then Subtitle1 elseif JoinResult.isSubtitleLoading then ReactModule.createElement(View, {
 			LayoutOrder = 2,
 			tag = `size-full-0 auto-y padding-xsmall {AlignXCenter1}`
 		}, {
 			SubtitleSkeleton = ReactModule.createElement(Skeleton, {
-				Size = UDim2.new(XScale2, 0, 0, FontSizeDelta1),
+				Size = UDim2.new(SUBTITLESHIMMERWIDTHSCALECOMPACT, 0, 0, FontSizeDelta1),
 				radius = Radius.Small
 			})
 		}) elseif IsLayoutModeMatch or IsShouldShowUnfilteredChatIndicator then ReactModule.createElement(View, {
@@ -228,12 +223,12 @@ return function(p1)
 				TextTruncate = CustomTextTruncation
 			}) else nil
 		}) else nil,
-		ContextualInfo = if FFlagUserTileShowShimmerWhenLoadingModule and JoinResult.isContextualInfoLoading then ReactModule.createElement(View, {
+		ContextualInfo = if JoinResult.isContextualInfoLoading then ReactModule.createElement(View, {
 			LayoutOrder = 3,
 			tag = `size-full-0 auto-y padding-xsmall {AlignXCenter1}`
 		}, {
 			ContextualInfoSkeleton = ReactModule.createElement(Skeleton, {
-				Size = UDim2.new(XScale1, 0, 0, FontSizeDelta2),
+				Size = UDim2.new(CONTEXTUALINFOSHIMMERWIDTHSCALECOMPACT, 0, 0, FontSizeDelta2),
 				radius = Radius.Small
 			})
 		}) else JoinResult.contextualInfo and (if JoinResult.contextualInfoIcon then ReactModule.createElement(View, {
@@ -274,7 +269,7 @@ return function(p1)
 			tag = `size-full-0 auto-y padding-xsmall {AlignXCenter1}`
 		}, {
 			ExtraInfoSkeleton = ReactModule.createElement(Skeleton, {
-				Size = UDim2.new(XScale3, 0, 0, FontSizeDelta3),
+				Size = UDim2.new(EXTRAINFOSHIMMERWIDTHSCALECOMPACT, 0, 0, FontSizeDelta3),
 				radius = Radius.Small
 			})
 		}) elseif FFlagUserTileTitleStackAddExtraInfo and JoinResult.extraInfo then ReactModule.createElement(Text, {

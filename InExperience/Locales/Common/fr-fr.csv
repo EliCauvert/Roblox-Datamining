@@ -4162,7 +4162,6 @@ Feature.Moments.Description.NoMusicResults,Aucune musique trouvée
 Feature.Moments.Description.NonInfiniteScrollEndBody,Nous avons mis ton fil d'actualité en pause. À toi de décider si tu veux continuer à regarder des Moments.
 Feature.Moments.Description.NothingHereYet,Rien ici pour l'instant…
 Feature.Moments.Description.PublishMoment,Décris ton Moment
-Feature.Moments.Description.StayFriendly,Maintenons un esprit convivial
 Feature.Moments.Description.TimeLimitReachedBody,Les limites dépendent de l'âge. Reviens demain pour regarder d'autres Moments.
 Feature.Moments.Description.TooManyUploads,Tu as téléchargé trop de vidéos aujourd'hui. Réessaie demain.
 Feature.Moments.Disclaimer.EveryoneMoments,Tous les participants aux Moments peuvent voir ce qui est publié
@@ -4327,7 +4326,6 @@ Feature.Moments.Title.LeaveMomentCreation,Quitter la création de Moment ?
 Feature.Moments.Title.MomentRemoved,
 Feature.Moments.Title.ReportPost,Signaler un post
 Feature.Moments.Title.UnfollowConfirmationDialog,Ne plus suivre @{username} ?
-Feature.Moments.Tooltip.Creation,Tous les participants à l'expérience peuvent voir tes Moments.
 Feature.Moments.Tooltip.PostInsightsBody,"Consulte le nombre de vues, la durée de visionnage et l'accueil réservé au Moment par ton audience."
 Feature.Moments.Tooltip.PostInsightsTitle,Retrouve ici les statistiques de ton Moment
 Feature.Moments.Tooltip.ShareFirstMomentBody,Créer un Moment à partir de tes captures

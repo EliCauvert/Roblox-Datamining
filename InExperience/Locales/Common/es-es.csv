@@ -4161,7 +4161,6 @@ Feature.Moments.Description.NoMusicResults,No se encontró música
 Feature.Moments.Description.NonInfiniteScrollEndBody,Pausamos las noticias. Puedes decidir si quieres seguir viéndolas.
 Feature.Moments.Description.NothingHereYet,Aún no hay nada aquí…
 Feature.Moments.Description.PublishMoment,Describe tu Momento
-Feature.Moments.Description.StayFriendly,Mantengamos un ambiente amigable
 Feature.Moments.Description.TimeLimitReachedBody,Los límites se basan en la edad. Mira Momentos mañana.
 Feature.Moments.Description.TooManyUploads,Hoy subiste demasiados videos. Inténtalo de nuevo mañana.
 Feature.Moments.Disclaimer.EveryoneMoments,Todas las personas que participan en Momentos pueden ver lo que se publica
@@ -4256,7 +4255,7 @@ Feature.Moments.Label.RobloxPartnerContent,Contenido de socios de Roblox
 Feature.Moments.Label.RodeoPublishingTitle,Publicación de tu Momento
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,Momentos en Roblox
-Feature.Moments.Label.StayFriendlyModeration,
+Feature.Moments.Label.StayFriendlyModeration,Mantengamos un ambiente amigable
 Feature.Moments.Label.TextGenerateInProgressBody,Espera a que aparezca el texto generado por IA antes de editar la superposición manualmente.
 Feature.Moments.Label.TextGenerateInProgressTitle,Generación en curso
 Feature.Moments.Label.TextGenerateOverrideBody,La generación reemplazará tu superposición de texto y descripción actuales.
@@ -4326,7 +4325,6 @@ Feature.Moments.Title.LeaveMomentCreation,¿Salir de la creación de Momento?
 Feature.Moments.Title.MomentRemoved,
 Feature.Moments.Title.ReportPost,Reportar publicación
 Feature.Moments.Title.UnfollowConfirmationDialog,¿Dejar de seguir a @{username}?
-Feature.Moments.Tooltip.Creation,Todas las personas que participan en la experiencia pueden ver tus Momentos.
 Feature.Moments.Tooltip.PostInsightsBody,"Consulta las visualizaciones, el tiempo de visualización y cómo le fue al Momento con tu audiencia."
 Feature.Moments.Tooltip.PostInsightsTitle,Aquí está la información de tu Momento
 Feature.Moments.Tooltip.ShareFirstMomentBody,Crea un Momento a partir de tus capturas

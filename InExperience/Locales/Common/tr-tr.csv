@@ -4118,7 +4118,6 @@ Feature.Moments.Description.NoMusicResults,Müzik bulunamadı
 Feature.Moments.Description.NonInfiniteScrollEndBody,Sayfanı duraklattık. İzlemeye devam etmek isteyip istemediğine karar verebilirsin.
 Feature.Moments.Description.NothingHereYet,Burada henüz bir şey yok...
 Feature.Moments.Description.PublishMoment,Anını anlat
-Feature.Moments.Description.StayFriendly,Dostça davranalım
 Feature.Moments.Description.TimeLimitReachedBody,Sınırlar yaşa göre belirlenir. Anları yarın izle.
 Feature.Moments.Description.TooManyUploads,Bugün çok fazla video yükledin. Yarın tekrar dene.
 Feature.Moments.Disclaimer.EveryoneMoments,Anlardaki herkes yayınlananları görüntüleyebilir
@@ -4213,7 +4212,7 @@ Feature.Moments.Label.RobloxPartnerContent,Roblox iş ortağı içeriği
 Feature.Moments.Label.RodeoPublishingTitle,Anın yayınlanıyor
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,Roblox'taki Anlar
-Feature.Moments.Label.StayFriendlyModeration,
+Feature.Moments.Label.StayFriendlyModeration,Dostça davranalım
 Feature.Moments.Label.TextGenerateInProgressBody,Bindirmeyi manuel olarak düzenlemeden önce lütfen yapay zekâ tarafından oluşturulan metni bekle.
 Feature.Moments.Label.TextGenerateInProgressTitle,Oluşturma Devam Ediyor
 Feature.Moments.Label.TextGenerateOverrideBody,"Oluşturma, mevcut metin bindirmenizin ve açıklamanızın yerini alacaktır."
@@ -4283,7 +4282,6 @@ Feature.Moments.Title.LeaveMomentCreation,An yaratmadan çıkılsın mı?
 Feature.Moments.Title.MomentRemoved,An kaldırıldı
 Feature.Moments.Title.ReportPost,Paylaşımı raporla
 Feature.Moments.Title.UnfollowConfirmationDialog,@{username} takipten çıkılsın mı?
-Feature.Moments.Tooltip.Creation,"Deneyimdeki herkes, Anlarını görüntüleyebilir."
 Feature.Moments.Tooltip.PostInsightsBody,"Görüntüleme sayılarını, izleme süresini ve An'ın kitlen tarafından nasıl karşılandığını kontrol et."
 Feature.Moments.Tooltip.PostInsightsTitle,An analizlerin burada
 Feature.Moments.Tooltip.ShareFirstMomentBody,Yakaladığın görüntülerden bir An oluştur

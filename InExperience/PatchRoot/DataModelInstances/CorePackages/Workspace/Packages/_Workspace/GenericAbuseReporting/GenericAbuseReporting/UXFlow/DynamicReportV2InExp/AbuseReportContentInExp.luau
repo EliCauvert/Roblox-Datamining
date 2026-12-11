@@ -21,7 +21,6 @@ return function(p1)
 		abuseVector = p1.abuseVector,
 		analyticsTargetId = p1.targetId,
 		onClose = p1.onClose,
-		onCustomSubmit = p1.onCustomSubmit,
 		clientActionHandlers = p1.clientActionHandlers,
 		onFinish = p1.onFinish,
 		attemptTrigger = p1.attemptTrigger,

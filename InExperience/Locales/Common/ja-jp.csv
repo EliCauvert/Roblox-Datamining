@@ -4162,7 +4162,6 @@ Feature.Moments.Description.NoMusicResults,音楽が見つかりません
 Feature.Moments.Description.NonInfiniteScrollEndBody,フィードを一時停止しました。引き続き視聴するかどうかを決定できます。
 Feature.Moments.Description.NothingHereYet,まだ何もありません...
 Feature.Moments.Description.PublishMoment,モーメントの説明をしてください
-Feature.Moments.Description.StayFriendly,フレンドリーな雰囲気を保ちましょう
 Feature.Moments.Description.TimeLimitReachedBody,視聴時間の上限は年齢に応じて決まります。モーメントは明日また見られます。
 Feature.Moments.Description.TooManyUploads,本日アップロードしたビデオの数が多すぎます。明日もう一度お試しください。
 Feature.Moments.Disclaimer.EveryoneMoments,モーメント内の全員が、公開されているものを閲覧できます
@@ -4257,7 +4256,7 @@ Feature.Moments.Label.RobloxPartnerContent,Roblox提携コンテンツ
 Feature.Moments.Label.RodeoPublishingTitle,モーメントを公開中
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,Roblox上のモーメント
-Feature.Moments.Label.StayFriendlyModeration,
+Feature.Moments.Label.StayFriendlyModeration,フレンドリーな雰囲気を保ちましょう
 Feature.Moments.Label.TextGenerateInProgressBody,オーバーレイを手動で編集する前に、AIがテキストを生成するのをお待ちください。
 Feature.Moments.Label.TextGenerateInProgressTitle,生成中
 Feature.Moments.Label.TextGenerateOverrideBody,生成により、現在のテキストオーバーレイおよび詳細が置き換えられます。
@@ -4327,7 +4326,6 @@ Feature.Moments.Title.LeaveMomentCreation,モーメント作成を退出しま�
 Feature.Moments.Title.MomentRemoved,
 Feature.Moments.Title.ReportPost,投稿の規約違反を報告
 Feature.Moments.Title.UnfollowConfirmationDialog,@{username}さんのフォローを解除しますか？
-Feature.Moments.Tooltip.Creation,バーチャル空間内の全員があなたのモーメントを見ることができます。
 Feature.Moments.Tooltip.PostInsightsBody,視聴回数、視聴時間、モーメントに対するオーディエンスの反応を確認できます。
 Feature.Moments.Tooltip.PostInsightsTitle,モーメントのインサイトはこちら
 Feature.Moments.Tooltip.ShareFirstMomentBody,切り抜きからモーメントを作成します

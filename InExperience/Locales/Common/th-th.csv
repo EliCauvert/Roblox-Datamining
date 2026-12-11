@@ -4145,7 +4145,6 @@ Feature.Moments.Description.NoMusicResults,ไม่พบดนตรี
 Feature.Moments.Description.NonInfiniteScrollEndBody,เราหยุดฟีดของคุณชั่วคราว คุณเลือกได้ว่าจะดูต่อหรือไม่
 Feature.Moments.Description.NothingHereYet,ยังไม่มีอะไรในนี้...
 Feature.Moments.Description.PublishMoment,อธิบายเกี่ยวกับโมเมนต์ของคุณ
-Feature.Moments.Description.StayFriendly,มาสร้างบรรยากาศที่เป็นมิตรกัน
 Feature.Moments.Description.TimeLimitReachedBody,เวลาที่ดูได้ขึ้นอยู่กับอายุ กลับมาดูโมเมนต์ได้พรุ่งนี้
 Feature.Moments.Description.TooManyUploads,คุณอัปโหลดวิดีโอมากเกินไปในวันนี้ โปรดลองอีกครั้งในวันพรุ่งนี้
 Feature.Moments.Disclaimer.EveryoneMoments,ทุกคนในโมเมนต์สามารถดูสิ่งที่เผยแพร่ได้
@@ -4240,7 +4239,7 @@ Feature.Moments.Label.RobloxPartnerContent,เนื้อหาของพา�
 Feature.Moments.Label.RodeoPublishingTitle,การเผยแพร่โมเมนต์ของคุณ
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,โมเมนต์บน Roblox
-Feature.Moments.Label.StayFriendlyModeration,
+Feature.Moments.Label.StayFriendlyModeration,มาสร้างบรรยากาศที่เป็นมิตรกัน
 Feature.Moments.Label.TextGenerateInProgressBody,โปรดรอให้ AI สร้างข้อความเสร็จก่อน แล้วค่อยแก้ไขข้อความซ้อนทับด้วยตนเอง
 Feature.Moments.Label.TextGenerateInProgressTitle,อยู่ระหว่างการสร้าง
 Feature.Moments.Label.TextGenerateOverrideBody,การสร้างเนื้อหาจะแทนที่ข้อความที่ซ้อนบนภาพและคำอธิบายที่มีอยู่
@@ -4310,7 +4309,6 @@ Feature.Moments.Title.LeaveMomentCreation,ต้องการออกจา�
 Feature.Moments.Title.MomentRemoved,
 Feature.Moments.Title.ReportPost,รายงานโพสต์
 Feature.Moments.Title.UnfollowConfirmationDialog,เลิกติดตาม @{username} ใช่ไหม?
-Feature.Moments.Tooltip.Creation,ทุกคนในประสบการณ์สามารถดูโมเมนต์ของคุณได้
 Feature.Moments.Tooltip.PostInsightsBody,ตรวจสอบยอดวิว ระยะเวลารับชม และผลตอบรับจากผู้ชมที่มีต่อโมเมนต์ของคุณ
 Feature.Moments.Tooltip.PostInsightsTitle,ข้อมูลเชิงลึกเกี่ยวกับโมเมนต์ของคุณพร้อมแล้ว
 Feature.Moments.Tooltip.ShareFirstMomentBody,สร้างโมเมนต์จากภาพที่คุณจับ

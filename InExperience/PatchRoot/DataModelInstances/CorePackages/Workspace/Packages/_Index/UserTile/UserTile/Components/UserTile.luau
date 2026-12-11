@@ -9,9 +9,7 @@ local View = FoundationModule.View
 local ControlState = FoundationModule.Enums.ControlState
 local Enums = FoundationModule.Enums
 local LayoutModeModule = require(script.Parent.Parent.Enums.LayoutMode)
-local FFlagUserTileShowShimmerWhenLoadingModule = require(UserTile.Flags.FFlagUserTileShowShimmerWhenLoading)
 local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
-local FFlagUserTileShowBadges = require(Parent.SharedFlags).FFlagUserTileShowBadges
 local FFlagSocialCarouselInGamePlayIcon = require(Parent.SharedFlags).FFlagSocialCarouselInGamePlayIcon
 local FFlagUserTileTitleStackAddExtraInfo = require(Parent.SharedFlags).FFlagUserTileTitleStackAddExtraInfo
 local FFlagTrustedFriendStarEnabled = require(Parent.SharedFlags).FFlagTrustedFriendStarEnabled
@@ -19,7 +17,7 @@ local FFlagUserListXSmallRow = require(Parent.SharedFlags).FFlagUserListXSmallRo
 local FFlagProfilePlatformUniformIdentityBadgeSize = require(Parent.SharedFlags).FFlagProfilePlatformUniformIdentityBadgeSize
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FFlagTrustedFriendStarEnabled (copy), ControlState (copy), View (copy), LayoutModeModule (copy), Enums (copy), FFlagSocialCarouselInGamePlayIcon (copy), FFlagUserListXSmallRow (copy), AvatarPileModule (copy), AvatarModule (copy), FFlagUserTileShowShimmerWhenLoadingModule (copy), TitleStackModule (copy), FFlagUserTileShowBadges (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FFlagEnableBlackbirdCheck (copy), FFlagUserTileTitleStackAddExtraInfo (copy)
+	-- upvalues: ReactModule (copy), FFlagTrustedFriendStarEnabled (copy), ControlState (copy), View (copy), LayoutModeModule (copy), Enums (copy), FFlagSocialCarouselInGamePlayIcon (copy), FFlagUserListXSmallRow (copy), AvatarPileModule (copy), AvatarModule (copy), TitleStackModule (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FFlagEnableBlackbirdCheck (copy), FFlagUserTileTitleStackAddExtraInfo (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local HasOnActivated = p1.onActivated ~= nil
 	local IsShowInsignia: boolean = FFlagTrustedFriendStarEnabled and p1.showInsignia == true
@@ -59,7 +57,7 @@ return function(p1)
 			}) else ReactModule.createElement(AvatarModule, {
 				layoutOrder = 1,
 				ZIndex = 2,
-				avatarThumbnailUrl = if FFlagUserTileShowShimmerWhenLoadingModule then p1.avatarThumbnailUrl else nil,
+				avatarThumbnailUrl = p1.avatarThumbnailUrl,
 				userId = p1.userId,
 				userPresenceType = p1.userPresenceType,
 				hover = UseStateResult,
@@ -72,9 +70,9 @@ return function(p1)
 			layoutOrder = 2,
 			ZIndex = 1,
 			title = p1.title,
-			isVerified = if FFlagUserTileShowBadges or IsShowInsignia then p1.isVerified else nil,
-			isPremium = if FFlagUserTileShowBadges then p1.isPremium else nil,
-			isRobloxAdmin = if FFlagUserTileShowBadges or IsShowInsignia then p1.isRobloxAdmin else nil,
+			isVerified = p1.isVerified,
+			isPremium = p1.isPremium,
+			isRobloxAdmin = p1.isRobloxAdmin,
 			badgeSize = if FFlagProfilePlatformUniformIdentityBadgeSize or IsShowInsignia then p1.badgeSize else nil,
 			subtitle = p1.subtitle,
 			contextualInfo = p1.contextualInfo,
@@ -85,9 +83,9 @@ return function(p1)
 			contextualInfoStyle = p1.contextualInfoStyle,
 			titleIcon = p1.titleIcon,
 			onSubtitleClicked = p1.onSubtitleClicked,
-			isTitleLoading = if FFlagUserTileShowShimmerWhenLoadingModule then p1.isTitleLoading else nil,
-			isSubtitleLoading = if FFlagUserTileShowShimmerWhenLoadingModule then p1.isSubtitleLoading else nil,
-			isContextualInfoLoading = if FFlagUserTileShowShimmerWhenLoadingModule then p1.isContextualInfoLoading else nil,
+			isTitleLoading = p1.isTitleLoading,
+			isSubtitleLoading = p1.isSubtitleLoading,
+			isContextualInfoLoading = p1.isContextualInfoLoading,
 			customTextTruncation = p1.customTextTruncation,
 			isTrustedConnection = p1.isTrustedConnection,
 			trustedConnectionIndicatorEnabled = p1.trustedConnectionIndicatorEnabled,

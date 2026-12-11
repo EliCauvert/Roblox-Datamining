@@ -4101,7 +4101,6 @@ Feature.Moments.Description.NoMusicResults,لم يتم العثور على أي 
 Feature.Moments.Description.NonInfiniteScrollEndBody,لقد أوقفنا موجزك مؤقتًا. يمكنك تحديد ما إذا كنت ترغب في مواصلة المشاهدة.
 Feature.Moments.Description.NothingHereYet,لا يوجد شيء هنا حتى الآن...
 Feature.Moments.Description.PublishMoment,صِف لحظتك
-Feature.Moments.Description.StayFriendly,لنحافظ على أجواء ودّية
 Feature.Moments.Description.TimeLimitReachedBody,"تستند الحدود إلى العمر. شاهد ميزة ""اللحظات"" غدًا."
 Feature.Moments.Description.TooManyUploads,لقد رفعت عددًا كبيرًا من مقاطع الفيديو اليوم. حاول مرة أخرى غدًا.
 Feature.Moments.Disclaimer.EveryoneMoments,يمكن للجميع في اللحظات عرض ما يتم نشره
@@ -4196,7 +4195,7 @@ Feature.Moments.Label.RobloxPartnerContent,محتوى شريك Roblox
 Feature.Moments.Label.RodeoPublishingTitle,نشر لحظتك
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,لحظات على منصّة Roblox
-Feature.Moments.Label.StayFriendlyModeration,
+Feature.Moments.Label.StayFriendlyModeration,لنحافظ على أجواء ودّية
 Feature.Moments.Label.TextGenerateInProgressBody,يُرجى الانتظار حتى يتم إنشاء النص بواسطة الذكاء الاصطناعي قبل تحرير التراكب يدويًا.
 Feature.Moments.Label.TextGenerateInProgressTitle,جارٍ الإنشاء
 Feature.Moments.Label.TextGenerateOverrideBody,سيحل الإنشاء محل تراكب النص والوصف الحاليين.
@@ -4266,7 +4265,6 @@ Feature.Moments.Title.LeaveMomentCreation,هل تريد الخروج من إنش
 Feature.Moments.Title.MomentRemoved,تمت إزالة اللحظة
 Feature.Moments.Title.ReportPost,الإبلاغ عن المنشور
 Feature.Moments.Title.UnfollowConfirmationDialog,هل تريد إلغاء متابعة @{username}؟
-Feature.Moments.Tooltip.Creation,يمكن للجميع في التجربة عرض لحظاتك.
 Feature.Moments.Tooltip.PostInsightsBody,تحقق من المشاهدات وزمن المشاهدة ومدى تفاعل جمهورك مع اللحظة.
 Feature.Moments.Tooltip.PostInsightsTitle,المعلومات التفصيلية عن لحظتك أصبحت متاحة هنا
 Feature.Moments.Tooltip.ShareFirstMomentBody,أنشِئ لحظة من لقطاتك

@@ -4144,7 +4144,6 @@ Feature.Moments.Description.NoMusicResults,Geen muziek gevonden
 Feature.Moments.Description.NonInfiniteScrollEndBody,We hebben je feed gepauzeerd. Je kunt beslissen of je wilt blijven kijken.
 Feature.Moments.Description.NothingHereYet,Hier is nog niets te zien...
 Feature.Moments.Description.PublishMoment,Beschrijf je moment
-Feature.Moments.Description.StayFriendly,Laten we het vriendelijk houden
 Feature.Moments.Description.TimeLimitReachedBody,Limieten zijn gebaseerd op leeftijd. Bekijk Momenten morgen.
 Feature.Moments.Description.TooManyUploads,Je hebt vandaag al te veel video's geüpload. Probeer het morgen nog een keer.
 Feature.Moments.Disclaimer.EveryoneMoments,Iedereen in Momenten kan zien wat er is gepubliceerd
@@ -4239,7 +4238,7 @@ Feature.Moments.Label.RobloxPartnerContent,Roblox-partnercontent
 Feature.Moments.Label.RodeoPublishingTitle,Je moment wordt gepubliceerd
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,Momenten op Roblox
-Feature.Moments.Label.StayFriendlyModeration,
+Feature.Moments.Label.StayFriendlyModeration,Laten we het vriendelijk houden
 Feature.Moments.Label.TextGenerateInProgressBody,Wacht op de door AI gegenereerde tekst voordat je de overlay handmatig bewerkt.
 Feature.Moments.Label.TextGenerateInProgressTitle,Bezig met genereren…
 Feature.Moments.Label.TextGenerateOverrideBody,Genereerde tekst vervangt je huidige tekstoverlay en beschrijving.
@@ -4309,7 +4308,6 @@ Feature.Moments.Title.LeaveMomentCreation,Moment maken afsluiten?
 Feature.Moments.Title.MomentRemoved,
 Feature.Moments.Title.ReportPost,Post melden
 Feature.Moments.Title.UnfollowConfirmationDialog,@{username} ontvolgen?
-Feature.Moments.Tooltip.Creation,Iedereen in de ervaring kan je momenten zien.
 Feature.Moments.Tooltip.PostInsightsBody,"Bekijk het aantal weergaven, de kijktijd en hoe het Moment bij je doelgroep is overgekomen."
 Feature.Moments.Tooltip.PostInsightsTitle,Je momentinzichten zijn hier
 Feature.Moments.Tooltip.ShareFirstMomentBody,Maak een moment van je opnames

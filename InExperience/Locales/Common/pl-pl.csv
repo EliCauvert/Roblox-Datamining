@@ -4160,7 +4160,6 @@ Feature.Moments.Description.NoMusicResults,Nie znaleziono muzyki
 Feature.Moments.Description.NonInfiniteScrollEndBody,"Wstrzymaliśmy Twój kanał aktualności. Możesz zdecydować, czy chcesz oglądać dalej."
 Feature.Moments.Description.NothingHereYet,Niczego tu jeszcze nie ma...
 Feature.Moments.Description.PublishMoment,Opisz swój moment
-Feature.Moments.Description.StayFriendly,Zachowajmy przyjazny ton
 Feature.Moments.Description.TimeLimitReachedBody,Limity zależą od wieku. Obejrzyj Momenty jutro.
 Feature.Moments.Description.TooManyUploads,Przesłano dziś zbyt wiele filmów. Spróbuj ponownie jutro.
 Feature.Moments.Disclaimer.EveryoneMoments,Wszystkie osoby w tym momencie mogą wyświetlić opublikowane treści
@@ -4255,7 +4254,7 @@ Feature.Moments.Label.RobloxPartnerContent,Treści partnerów Robloxa
 Feature.Moments.Label.RodeoPublishingTitle,Publikowanie Twojego momentu
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,Momenty na Robloxie
-Feature.Moments.Label.StayFriendlyModeration,
+Feature.Moments.Label.StayFriendlyModeration,Zachowajmy przyjazny ton
 Feature.Moments.Label.TextGenerateInProgressBody,"Poczekaj na tekst wygenerowany przez sztuczną inteligencję, zanim będziesz ręcznie edytować nakładkę."
 Feature.Moments.Label.TextGenerateInProgressTitle,Generowanie w toku
 Feature.Moments.Label.TextGenerateOverrideBody,Generacja zastąpi Twoją obecną tekstową nakładkę i opis.
@@ -4325,7 +4324,6 @@ Feature.Moments.Title.LeaveMomentCreation,Wyjść z tworzenia momentu?
 Feature.Moments.Title.MomentRemoved,
 Feature.Moments.Title.ReportPost,Zgłoś posta
 Feature.Moments.Title.UnfollowConfirmationDialog,Przestać obserwować @{username}?
-Feature.Moments.Tooltip.Creation,Wszystkie osoby w tym projekcie mogą wyświetlić Twoje momenty.
 Feature.Moments.Tooltip.PostInsightsBody,"Sprawdź liczbę wyświetleń, czas oglądania i to, jak moment został odebrany przez Twoich odbiorców."
 Feature.Moments.Tooltip.PostInsightsTitle,Tutaj znajdziesz statystyki dotyczące Twojego momentu
 Feature.Moments.Tooltip.ShareFirstMomentBody,Utwórz moment z przechwyconych elementów

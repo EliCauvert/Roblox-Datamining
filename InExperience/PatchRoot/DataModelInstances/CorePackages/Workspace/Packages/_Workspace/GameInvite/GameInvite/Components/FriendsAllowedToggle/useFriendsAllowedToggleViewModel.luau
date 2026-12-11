@@ -4,14 +4,25 @@ local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local DataHydrationModule = require(Parent.DataHydration)
 local NewResult = require(Parent.Loggers).Logger:new(script.Name)
+local GameInviteAnalyticsManagerModule = require(GameInvite.analytics.GameInviteAnalyticsManager)
 local _ = require(GameInvite.Stores.createVipServerFriendsAllowedStore)
 local GetVipServerFriendsAllowedStoreModule = require(GameInvite.Stores.getVipServerFriendsAllowedStore)
 local DataStatus = DataHydrationModule.DataStatus
 
+local function _(p1, Action_type, Private_server_id, Is_friends_allowed)
+	-- upvalues: GameInviteAnalyticsManagerModule (copy)
+	GameInviteAnalyticsManagerModule:sendGameInviteModalEvent(p1, {
+		action_type = Action_type,
+		private_server_id = Private_server_id,
+		is_friends_allowed = Is_friends_allowed
+	})
+end
+
 return function(p1)
-	-- upvalues: GetVipServerFriendsAllowedStoreModule (copy), ReactModule (copy), SignalsReactModule (copy), NewResult (copy), DataStatus (copy)
+	-- upvalues: GetVipServerFriendsAllowedStoreModule (copy), ReactModule (copy), SignalsReactModule (copy), DataStatus (copy), GameInviteAnalyticsManagerModule (copy), NewResult (copy)
 	local VipServerFriendsAllowedStoreModule = GetVipServerFriendsAllowedStoreModule(false)
 	local VipServerId = p1.vipServerId
+	local Trigger = p1.trigger
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: VipServerFriendsAllowedStoreModule (copy), VipServerId (copy)
 		return VipServerFriendsAllowedStoreModule.getAndFetchFriendsAllowed(VipServerId)
@@ -28,11 +39,35 @@ return function(p1)
 			UseRefResult.current = false
 		end
 	end, {})
-	local UseResult = ReactModule.useCallback(function(p2)
-		-- upvalues: UseStateResult2 (copy), UseStateResult2_1 (copy), VipServerFriendsAllowedStoreModule (copy), VipServerId (copy), NewResult (upval), UseRefResult (copy)
+	local UseRefResult1 = ReactModule.useRef(false)
+	ReactModule.useEffect(function()
+		-- upvalues: UseSignalStateResult1 (copy), DataStatus (upval), UseRefResult1 (copy), Trigger (copy), GameInviteAnalyticsManagerModule (upval), VipServerId (copy), UseSignalStateResult (copy)
+		if UseSignalStateResult1 == DataStatus.Ready and not UseRefResult1.current then
+			UseRefResult1.current = true
+			GameInviteAnalyticsManagerModule:sendGameInviteModalEvent(Trigger, {
+				action_type = GameInviteAnalyticsManagerModule.ActionType.FriendsAllowedToggleShown,
+				private_server_id = VipServerId,
+				is_friends_allowed = UseSignalStateResult ~= nil and UseSignalStateResult.friendsAllowed
+			})
+			
+			return
+		end
+	end, {
+		UseSignalStateResult1,
+		UseSignalStateResult,
+		Trigger,
+		VipServerId
+	})
+	local UseResult = ReactModule.useCallback(function(Is_friends_allowed)
+		-- upvalues: Trigger (copy), GameInviteAnalyticsManagerModule (upval), VipServerId (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), VipServerFriendsAllowedStoreModule (copy), NewResult (upval), UseRefResult (copy)
+		GameInviteAnalyticsManagerModule:sendGameInviteModalEvent(Trigger, {
+			action_type = GameInviteAnalyticsManagerModule.ActionType.FriendsAllowedToggleClicked,
+			private_server_id = VipServerId,
+			is_friends_allowed = Is_friends_allowed
+		})
 		UseStateResult2(true)
 		UseStateResult2_1(false)
-		VipServerFriendsAllowedStoreModule.setFriendsAllowed(VipServerId, p2):catch(function(Err)
+		VipServerFriendsAllowedStoreModule.setFriendsAllowed(VipServerId, Is_friends_allowed):catch(function(Err)
 			-- upvalues: NewResult (upval), UseRefResult (upval), UseStateResult2_1 (upval)
 			NewResult:warning(`Failed to update friendsAllowed: {Err.errorMessage or Err}`)
 			
@@ -45,7 +80,7 @@ return function(p1)
 				UseStateResult2(false)
 			end
 		end)
-	end, { VipServerFriendsAllowedStoreModule, VipServerId })
+	end, { VipServerFriendsAllowedStoreModule, VipServerId, Trigger })
 	local IsUseSignalStateResultMatch = UseSignalStateResult1 == DataStatus.Failed
 	local OnHeightChangedFunction = p1.onHeightChanged
 	ReactModule.useEffect(function()

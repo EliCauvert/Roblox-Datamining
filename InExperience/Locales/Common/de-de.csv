@@ -4090,7 +4090,6 @@ Feature.Moments.Description.NoMusicResults,Keine Musik gefunden
 Feature.Moments.Description.NonInfiniteScrollEndBody,"Wir haben deinen Feed pausiert. Du kannst entscheiden, ob du weiter zuschauen möchtest."
 Feature.Moments.Description.NothingHereYet,Hier ist noch nichts …
 Feature.Moments.Description.PublishMoment,Beschreibe deinen Moment
-Feature.Moments.Description.StayFriendly,Lass uns höflich bleiben
 Feature.Moments.Description.TimeLimitReachedBody,Die Zeitlimits hängen vom Alter ab. Morgen kannst du Moments wieder anschauen.
 Feature.Moments.Description.TooManyUploads,Du hast heute zu viele Videos hochgeladen. Versuche es morgen erneut.
 Feature.Moments.Disclaimer.EveryoneMoments,"Jeder in Moments kann sehen, was veröffentlicht wird"
@@ -4185,7 +4184,7 @@ Feature.Moments.Label.RobloxPartnerContent,Roblox-Partnerinhalte
 Feature.Moments.Label.RodeoPublishingTitle,Dein Moment wird veröffentlicht
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,Moments auf Roblox
-Feature.Moments.Label.StayFriendlyModeration,
+Feature.Moments.Label.StayFriendlyModeration,Lass uns höflich bleiben
 Feature.Moments.Label.TextGenerateInProgressBody,"Bitte warte auf den KI-generierten Text, bevor du das Overlay manuell bearbeitest."
 Feature.Moments.Label.TextGenerateInProgressTitle,Generierung läuft
 Feature.Moments.Label.TextGenerateOverrideBody,Die Generierung ersetzt deine aktuelle Texteinblendung und Beschreibung.
@@ -4255,7 +4254,6 @@ Feature.Moments.Title.LeaveMomentCreation,Moment-Kreation verlassen?
 Feature.Moments.Title.MomentRemoved,Moment entfernt
 Feature.Moments.Title.ReportPost,Post melden
 Feature.Moments.Title.UnfollowConfirmationDialog,@{username} entfolgen?
-Feature.Moments.Tooltip.Creation,Jeder in der Experience kann deine Moments sehen.
 Feature.Moments.Tooltip.PostInsightsBody,"Überprüfe die Aufrufe, die Wiedergabezeit und wie der Moment bei deiner Zielgruppe angekommen ist."
 Feature.Moments.Tooltip.PostInsightsTitle,Die Einblicke für deinen Moment sind da
 Feature.Moments.Tooltip.ShareFirstMomentBody,Erstelle einen Moment aus deinen Aufnahmen

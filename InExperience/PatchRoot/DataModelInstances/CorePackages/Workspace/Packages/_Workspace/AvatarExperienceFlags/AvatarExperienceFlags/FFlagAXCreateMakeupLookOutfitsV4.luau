@@ -1,0 +1,1 @@
+﻿return game:DefineFastFlag("AXCreateMakeupLookOutfitsV4", false)

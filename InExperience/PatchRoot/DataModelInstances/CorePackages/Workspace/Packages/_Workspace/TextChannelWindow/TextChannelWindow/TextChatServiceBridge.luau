@@ -10,7 +10,6 @@ local ConnectHistoryReplayModule = require(script.Parent.connectHistoryReplay)
 local FFlagExpChatTextChannelWindowHistoryReplayModule = require(script.Parent.Flags.FFlagExpChatTextChannelWindowHistoryReplay)
 local FFlagExpChatTextChannelWindowChannelSystemMessagesModule = require(script.Parent.Flags.FFlagExpChatTextChannelWindowChannelSystemMessages)
 local GetFFlagExpChatProtectedChatInternalAPIsFunction = SharedFlagsModule.getFFlagExpChatProtectedChatInternalAPIs
-local GetFFlagExpChatUseChatMuteStoreModule = require(script.Parent.getFFlagExpChatUseChatMuteStore)
 
 local function getMessageStatus(p1): string
 	local Status = p1.Status
@@ -19,18 +18,18 @@ local function getMessageStatus(p1): string
 end
 
 return function(Service, p1, p2, p3)
-	-- upvalues: FFlagExpChatTextChannelWindowChannelSystemMessagesModule (copy), GetFFlagExpChatUseChatMuteStoreModule (copy), IsTextSourceMutedModule (copy), TextChatServiceIntegrationModule (copy), TextChannelWindowPerfTracker (copy), TextChannelWindowAnalyticsModule (copy), getMessageStatus (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (copy), FFlagExpChatTextChannelWindowHistoryReplayModule (copy), ConnectHistoryReplayModule (copy), MessageModule (copy)
+	-- upvalues: FFlagExpChatTextChannelWindowChannelSystemMessagesModule (copy), IsTextSourceMutedModule (copy), TextChatServiceIntegrationModule (copy), TextChannelWindowPerfTracker (copy), TextChannelWindowAnalyticsModule (copy), getMessageStatus (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (copy), FFlagExpChatTextChannelWindowHistoryReplayModule (copy), ConnectHistoryReplayModule (copy), MessageModule (copy)
 	local t = {}
 	
 	local function connectChannel(TextChannel)
-		-- upvalues: t (copy), FFlagExpChatTextChannelWindowChannelSystemMessagesModule (upval), GetFFlagExpChatUseChatMuteStoreModule (upval), IsTextSourceMutedModule (upval), TextChatServiceIntegrationModule (upval), p1 (copy), p2 (copy), TextChannelWindowPerfTracker (upval), TextChannelWindowAnalyticsModule (upval), getMessageStatus (upval)
+		-- upvalues: t (copy), FFlagExpChatTextChannelWindowChannelSystemMessagesModule (upval), IsTextSourceMutedModule (upval), TextChatServiceIntegrationModule (upval), p1 (copy), p2 (copy), TextChannelWindowPerfTracker (upval), TextChannelWindowAnalyticsModule (upval), getMessageStatus (upval)
 		if not t[TextChannel] then
 			local IsRBXSystem = TextChannel.Name == "RBXSystem"
 			local DestroyingConnections = {
 				(TextChannel.MessageReceived:Connect(function(p4)
-					-- upvalues: FFlagExpChatTextChannelWindowChannelSystemMessagesModule (upval), IsRBXSystem (copy), GetFFlagExpChatUseChatMuteStoreModule (upval), IsTextSourceMutedModule (upval), TextChatServiceIntegrationModule (upval), p1 (upval), p2 (upval), TextChannel (copy), TextChannelWindowPerfTracker (upval), TextChannelWindowAnalyticsModule (upval), getMessageStatus (upval)
+					-- upvalues: FFlagExpChatTextChannelWindowChannelSystemMessagesModule (upval), IsRBXSystem (copy), IsTextSourceMutedModule (upval), TextChatServiceIntegrationModule (upval), p1 (upval), p2 (upval), TextChannel (copy), TextChannelWindowPerfTracker (upval), TextChannelWindowAnalyticsModule (upval), getMessageStatus (upval)
 					if not FFlagExpChatTextChannelWindowChannelSystemMessagesModule and not p4.TextSource and not IsRBXSystem then return end
-					if GetFFlagExpChatUseChatMuteStoreModule() and p4.TextSource and IsTextSourceMutedModule(p4.TextSource) then return end
+					if p4.TextSource and IsTextSourceMutedModule(p4.TextSource) then return end
 					local MapTextChatMessageResult = TextChatServiceIntegrationModule.mapTextChatMessage(p4, p1)
 					
 					if MapTextChatMessageResult.content == "" then
@@ -100,16 +99,16 @@ return function(Service, p1, p2, p3)
 	
 	if FFlagExpChatTextChannelWindowHistoryReplayModule then
 		local function startHistoryReplay()
-			-- upvalues: ConnectHistoryReplayModule (upval), GetFFlagExpChatUseChatMuteStoreModule (upval), IsTextSourceMutedModule (upval), TextChatServiceIntegrationModule (upval), p1 (copy), MessageModule (upval), p2 (copy), Service (copy), p3 (copy)
+			-- upvalues: ConnectHistoryReplayModule (upval), IsTextSourceMutedModule (upval), TextChatServiceIntegrationModule (upval), p1 (copy), MessageModule (upval), p2 (copy), Service (copy), p3 (copy)
 			ConnectHistoryReplayModule(function(List1)
-				-- upvalues: GetFFlagExpChatUseChatMuteStoreModule (upval), IsTextSourceMutedModule (upval), TextChatServiceIntegrationModule (upval), p1 (upval), MessageModule (upval), p2 (upval)
+				-- upvalues: IsTextSourceMutedModule (upval), TextChatServiceIntegrationModule (upval), p1 (upval), MessageModule (upval), p2 (upval)
 				local t = {}
 				
 				for _, value in List1 do
 					local TextChannel = value.TextChannel
 					local TextSource = value.TextSource
 					
-					if TextChannel and TextSource and (not GetFFlagExpChatUseChatMuteStoreModule() or not IsTextSourceMutedModule(TextSource)) then
+					if TextChannel and TextSource and not IsTextSourceMutedModule(TextSource) then
 						local MapTextChatMessageResult = TextChatServiceIntegrationModule.mapTextChatMessage(value, p1)
 						
 						if MapTextChatMessageResult.content ~= "" then

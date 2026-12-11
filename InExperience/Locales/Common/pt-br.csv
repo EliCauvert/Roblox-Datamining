@@ -4160,7 +4160,6 @@ Feature.Moments.Description.NoMusicResults,Nenhuma música encontrada
 Feature.Moments.Description.NonInfiniteScrollEndBody,Pausamos seu feed. Você pode decidir se quer continuar assistindo.
 Feature.Moments.Description.NothingHereYet,Nada aqui ainda…
 Feature.Moments.Description.PublishMoment,Descreva seu Momento
-Feature.Moments.Description.StayFriendly,Vamos manter o clima amigável
 Feature.Moments.Description.TimeLimitReachedBody,Os limites são baseados na idade. Assista mais Momentos amanhã.
 Feature.Moments.Description.TooManyUploads,Você enviou muitos vídeos hoje. Tente novamente amanhã.
 Feature.Moments.Disclaimer.EveryoneMoments,Todos nos Momentos podem ver o que é publicado
@@ -4255,7 +4254,7 @@ Feature.Moments.Label.RobloxPartnerContent,Conteúdo de parceiros da Roblox
 Feature.Moments.Label.RodeoPublishingTitle,Como publicar seu Momento
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,Momentos na Roblox
-Feature.Moments.Label.StayFriendlyModeration,
+Feature.Moments.Label.StayFriendlyModeration,Vamos manter o clima amigável
 Feature.Moments.Label.TextGenerateInProgressBody,Aguarde até que o texto gerado por IA seja exibido antes de editar a sobreposição manualmente.
 Feature.Moments.Label.TextGenerateInProgressTitle,Geração em andamento
 Feature.Moments.Label.TextGenerateOverrideBody,A geração substituirá sua sobreposição de texto e descrição atuais.
@@ -4325,7 +4324,6 @@ Feature.Moments.Title.LeaveMomentCreation,Sair da criação de Momento?
 Feature.Moments.Title.MomentRemoved,Momento removido
 Feature.Moments.Title.ReportPost,Denunciar publicação
 Feature.Moments.Title.UnfollowConfirmationDialog,Parar de seguir @{username}?
-Feature.Moments.Tooltip.Creation,Todos na experiência podem ver seus Momentos.
 Feature.Moments.Tooltip.PostInsightsBody,"Confira as visualizações, o tempo de visualização e como o Momento foi recebido pelo seu público."
 Feature.Moments.Tooltip.PostInsightsTitle,Seus insights do Momento estão aqui
 Feature.Moments.Tooltip.ShareFirstMomentBody,Crie um Momento a partir das suas capturas
