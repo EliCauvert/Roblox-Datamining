@@ -3509,7 +3509,6 @@ Feature.Chat.Action.Reply,답장
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,사용자 신고
 Feature.Chat.Action.Save,
-Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,
 Feature.Chat.Action.Stay,머물기
 Feature.Chat.Action.Translate,번역
@@ -3550,14 +3549,12 @@ Feature.Chat.Heading.PartyWithConnections,친구와 파티하기
 Feature.Chat.Heading.PartyWithFriends,
 Feature.Chat.Heading.SafeChattingWithThisUser,이 사람과 안전하게 채팅하세요
 Feature.Chat.Heading.SafeChattingWithUsername,{displayName} 님과 안전하게 채팅하기
-Feature.Chat.Heading.ShareGameToChat,채팅에서 체험 공유
 Feature.Chat.Heading.UserInvitedYouToJoin,{combinedName} 님이 나를 초대했습니다
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,{combinedName} 님이 나를 그룹에 초대했습니다
 Feature.Chat.Heading.YouWereInvitedToGroup,그룹에 참가하도록 초대되었습니다
 Feature.Chat.Label.AddFriends,
 Feature.Chat.Label.Available,
 Feature.Chat.Label.Blocked,차단됨
-Feature.Chat.Label.ByBuilder,개발자: {USERNAME}
 Feature.Chat.Label.ChatDetails,채팅 정보
 Feature.Chat.Label.ChatDisabled,채팅이 비활성화됨
 Feature.Chat.Label.ChatGroupName,채팅그룹 이름
@@ -3593,11 +3590,9 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,{DISPLAY_NAME} 님에게 답장 보
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,자신에게 답장
 Feature.Chat.Label.ReplyingToOthers,{DISPLAY_NAME} 님의 말...
 Feature.Chat.Label.ReplyingToYourself,회원님의 말...
-Feature.Chat.Label.SearchForFriendsAndChat,대화 검색
 Feature.Chat.Label.SearchFriends,친구 검색
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,선택하여 제거
-Feature.Chat.Label.Sent,전송됨
 Feature.Chat.Label.SnoozePartyNotifications,체험 내 파티 알림 음소거 대상:
 Feature.Chat.Label.StartChatting,채팅 시작
 Feature.Chat.Label.SwipeToReplyTooltip,밀어서 답장하기
@@ -3651,9 +3646,7 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1} 님 및 {DISPLAY_NAME_2} �
 Feature.Chat.PresetChat.Disclaimer,'간단한 메시지'를 통해 모든 연령대의 플레이어가 게임 플레이를 조율할 수 있습니다.
 Feature.Chat.Response.ChatNameFullyModerated,채팅 그룹 이름이 규정에 맞지 않습니다.
 Feature.Chat.Response.ChatNameFullyModerated.V2,그룹 이름이 규정에 맞지 않습니다.
-Feature.Chat.Response.Failed,실패
 Feature.Chat.Response.NetworkError,네트워크 오류
-Feature.Chat.Response.Sending,전송 중
 Feature.Chat.RobloxConnectUnavailableWithUser,현재 이 사용자와는 Roblox Connect를 이용할 수 없습니다.
 Feature.Chat.Text.NoFriends,아직 추가한 친구가 없습니다. 시작하려면 먼저 Roblox에서 친구를 찾아 추가하세요.
 Feature.Chat.Title.NewChat,새 채팅
@@ -5732,7 +5725,7 @@ Feature.SettingsHub.Label.NoFriendsPageMessage,친구를 추가해 함께 탐험
 Feature.SettingsHub.Label.NoFriendsScreen,친구를 사귄 후 초대해 함께 방문하세요!
 Feature.SettingsHub.Label.ReportComment,위반 사항에 대해 직접 설명해 주세요.
 Feature.SettingsHub.Label.SearchForFriendsPlaceholder.FriendsRename,
-Feature.SettingsHub.Label.Sending,
+Feature.SettingsHub.Label.Sending,전송 중
 Feature.SettingsHub.Prompt.AllowAccessToCamera,카메라 액세스를 허용하시겠습니까?
 Feature.SettingsHub.Prompt.AllowAccessToContacts,연락처 액세스를 허용하시겠습니까?
 Feature.SettingsHub.Prompt.NeedCameraAccess,카메라 접근 권한 필요
@@ -5961,6 +5954,8 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox에서 {number}시간 동안 회원님의 이 게임 이용을 정지했습니다
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox에서 1분 동안 회원님의 이 게임 이용을 정지했습니다
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox에서 {number}분 동안 회원님의 이 게임 이용을 정지했습니다
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,Roblox의 판단이 잘못되었나요? {startLink}이의 제기하기{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,Roblox의 판단이 잘못되었나요? {startLink}피드백 보내기{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,메시지 공유
 Feature.UniversalShareSheet.Response.NotSharedMessage,메시지를 전송할 수 없습니다.

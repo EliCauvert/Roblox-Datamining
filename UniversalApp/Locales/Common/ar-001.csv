@@ -3445,7 +3445,6 @@ Feature.Chat.Action.Reply,رد
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,الإبلاغ عن المستخدم
 Feature.Chat.Action.Save,
-Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,
 Feature.Chat.Action.Stay,
 Feature.Chat.Action.Translate,ترجم
@@ -3486,14 +3485,12 @@ Feature.Chat.Heading.PartyWithConnections,كوِّن فرقة مع الأصدق�
 Feature.Chat.Heading.PartyWithFriends,فرقة مع الأصدقاء
 Feature.Chat.Heading.SafeChattingWithThisUser,حافِظ على سلامتك أثناء الدردشة مع هذا الشخص
 Feature.Chat.Heading.SafeChattingWithUsername,حافِظ على سلامتك أثناء الدردشة مع {displayName}
-Feature.Chat.Heading.ShareGameToChat,شارك التجربة في الدردشة
 Feature.Chat.Heading.UserInvitedYouToJoin,تمت دعوتك من {combinedName} للانضمام إلى الدردشة
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,تمت دعوتك من {combinedName} للانضمام إلى مجموعة
 Feature.Chat.Heading.YouWereInvitedToGroup,لقد تلقيتَ دعوة للانضمام إلى المجموعة
 Feature.Chat.Label.AddFriends,
 Feature.Chat.Label.Available,متاحة
 Feature.Chat.Label.Blocked,محظور
-Feature.Chat.Label.ByBuilder,بواسطة {USERNAME}
 Feature.Chat.Label.ChatDetails,تفاصيل المحادثة
 Feature.Chat.Label.ChatDisabled,الدردشة معطّلة
 Feature.Chat.Label.ChatGroupName,اسم مجموعة الدردشة
@@ -3529,11 +3526,9 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,الرد على {DISPLAY_NAME}
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,رد على رسالتك
 Feature.Chat.Label.ReplyingToOthers,رسالة {DISPLAY_NAME} مفادها...
 Feature.Chat.Label.ReplyingToYourself,رسالتك مفادها…
-Feature.Chat.Label.SearchForFriendsAndChat,البحث عن محادثات
 Feature.Chat.Label.SearchFriends,البحث عن أصدقاء
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,اضغط للإزالة
-Feature.Chat.Label.Sent,مرسلة
 Feature.Chat.Label.SnoozePartyNotifications,كتم إشعارات الفرقة داخل التجربة لمدة:
 Feature.Chat.Label.StartChatting,ابدأ الدردشة
 Feature.Chat.Label.SwipeToReplyTooltip,اسحب للرد
@@ -3587,9 +3582,7 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1} و {DISPLAY_NAME_2} يكت�
 Feature.Chat.PresetChat.Disclaimer,تتيح العبارات السريعة للاعبين من جميع الأعمار تنسيق اللعب.
 Feature.Chat.Response.ChatNameFullyModerated,تم الإشراف على اسم مجموعة الدردشة.
 Feature.Chat.Response.ChatNameFullyModerated.V2,تم الإشراف على اسم المجموعة.
-Feature.Chat.Response.Failed,فشل
 Feature.Chat.Response.NetworkError,خطأ في الشبكة
-Feature.Chat.Response.Sending,جاري الإرسال
 Feature.Chat.RobloxConnectUnavailableWithUser,لا تتوفر ميزة Roblox Connect مع هذا المستخدم في الوقت الحالي.
 Feature.Chat.Text.NoFriends,لم تضف أي أصدقاء بعد. للبدء، ابحث عن أصدقائك على منصّة Roblox ثم أضفهم.
 Feature.Chat.Title.NewChat,دردشة جديدة
@@ -5666,7 +5659,7 @@ Feature.SettingsHub.Label.NoFriendsPageMessage,أضف أصدقاءك حتى تت
 Feature.SettingsHub.Label.NoFriendsScreen,أنشئ صداقات لكي تتمكن من دعوتهم للانضمام إليك.
 Feature.SettingsHub.Label.ReportComment,الرجاء شرح المشكلة بدقة لنتمكن من مساعدتك.
 Feature.SettingsHub.Label.SearchForFriendsPlaceholder.FriendsRename,
-Feature.SettingsHub.Label.Sending,
+Feature.SettingsHub.Label.Sending,جاري الإرسال
 Feature.SettingsHub.Prompt.AllowAccessToCamera,هل تريد السماح بالوصول إلى الكاميرا؟
 Feature.SettingsHub.Prompt.AllowAccessToContacts,هل تريد السماح بالوصول إلى جهات الاتصال؟
 Feature.SettingsHub.Prompt.NeedCameraAccess,بحاجة إلى الوصول إلى الكاميرا
@@ -5895,6 +5888,8 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,تم تعليق وصولك إلى هذه اللعبة من قِبل منصة Roblox لمدة {number} من الساعات
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,تم تعليق وصولك إلى هذه اللعبة من قِبل منصة Roblox لمدة دقيقة واحدة
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,تم تعليق وصولك إلى هذه اللعبة من قِبل منصة Roblox لمدة {number} من الدقائق
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,هل ارتكبنا أي خطأ؟ {startLink}أرسِل استئنافًا{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,هل ارتكبنا أي خطأ؟ {startLink}أرسِل ملاحظاتك{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,تم النسخ
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,مشاركة رسالة
 Feature.UniversalShareSheet.Response.NotSharedMessage,تعذّر إرسال الرسالة

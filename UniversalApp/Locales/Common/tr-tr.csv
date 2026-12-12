@@ -3463,7 +3463,6 @@ Feature.Chat.Action.Reply,Yanıtla
 Feature.Chat.Action.Report,Bildir
 Feature.Chat.Action.ReportUser,Kullanıcıyı Bildir
 Feature.Chat.Action.Save,
-Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,
 Feature.Chat.Action.Stay,
 Feature.Chat.Action.Translate,Çevir
@@ -3504,14 +3503,12 @@ Feature.Chat.Heading.PartyWithConnections,Arkadaşlarla Parti Oluştur
 Feature.Chat.Heading.PartyWithFriends,Arkadaşlarla Parti
 Feature.Chat.Heading.SafeChattingWithThisUser,Bu kişiyle sohbet ederken dikkatli ol
 Feature.Chat.Heading.SafeChattingWithUsername,{displayName} ile sohbet ederken dikkatli ol
-Feature.Chat.Heading.ShareGameToChat,Sohbet etmek için deneyimi paylaş
 Feature.Chat.Heading.UserInvitedYouToJoin,{combinedName} seni katılmaya davet etti
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,{combinedName} seni bir gruba katılmaya davet etti
 Feature.Chat.Heading.YouWereInvitedToGroup,Gruba katılmaya davet edildin
 Feature.Chat.Label.AddFriends,
 Feature.Chat.Label.Available,
 Feature.Chat.Label.Blocked,Engellendi
-Feature.Chat.Label.ByBuilder,{USERNAME} tarafından
 Feature.Chat.Label.ChatDetails,Sohbet Ayrıntıları
 Feature.Chat.Label.ChatDisabled,Sohbet Devre Dışı
 Feature.Chat.Label.ChatGroupName,Sohbet Grubu Adı
@@ -3547,11 +3544,9 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,{DISPLAY_NAME} adlı kişiye yanıt
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,Kendine yanıt ver
 Feature.Chat.Label.ReplyingToOthers,{DISPLAY_NAME} şöyle dedi:
 Feature.Chat.Label.ReplyingToYourself,Şöyle demiştin:
-Feature.Chat.Label.SearchForFriendsAndChat,Konuşma ara
 Feature.Chat.Label.SearchFriends,Arkadaş ara
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,Kaldırmak için seç
-Feature.Chat.Label.Sent,Gönderildi
 Feature.Chat.Label.SnoozePartyNotifications,Deneyim içi parti bildirimlerini sustur:
 Feature.Chat.Label.StartChatting,Sohbete başla
 Feature.Chat.Label.SwipeToReplyTooltip,Yanıtlamak için kaydır
@@ -3605,9 +3600,7 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1} ve {DISPLAY_NAME_2} yazıyo
 Feature.Chat.PresetChat.Disclaimer,"Hızlı Sözler, her yaştan oyuncunun oyunu koordine etmesini sağlar."
 Feature.Chat.Response.ChatNameFullyModerated,Sohbet grubunun adı denetlendi.
 Feature.Chat.Response.ChatNameFullyModerated.V2,Grup adı denetlendi.
-Feature.Chat.Response.Failed,Başarısız
 Feature.Chat.Response.NetworkError,Ağ Hatası
-Feature.Chat.Response.Sending,Gönderiliyor
 Feature.Chat.RobloxConnectUnavailableWithUser,Bu kullanıcı şu anda Roblox Connect kullanamıyor.
 Feature.Chat.Text.NoFriends,Henüz arkadaş eklemedin. Başlamak için Roblox'ta arkadaşlarını bul ve ekle.
 Feature.Chat.Title.NewChat,Yeni sohbet
@@ -5685,7 +5678,7 @@ Feature.SettingsHub.Label.NoFriendsPageMessage,Beraber keşfedebilmek için arka
 Feature.SettingsHub.Label.NoFriendsScreen,Sana katılmaları için davet edebilmek adına arkadaşlar edin!
 Feature.SettingsHub.Label.ReportComment,"Kendi sözlerinle, neyin yanlış gittiğini anlamamıza yardım et."
 Feature.SettingsHub.Label.SearchForFriendsPlaceholder.FriendsRename,
-Feature.SettingsHub.Label.Sending,
+Feature.SettingsHub.Label.Sending,Gönderiliyor
 Feature.SettingsHub.Prompt.AllowAccessToCamera,Kameraya erişim izni verilsin mi?
 Feature.SettingsHub.Prompt.AllowAccessToContacts,Kişilere erişim izni verilsin mi?
 Feature.SettingsHub.Prompt.NeedCameraAccess,Kamera Erişimi Gerekli
@@ -5914,6 +5907,8 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox bu oyuna erişimini {number} saatliğine askıya aldı
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox bu oyuna erişimini 1 dakikalığına askıya aldı
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox bu oyuna erişimini {number} dakikalığına askıya aldı
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,Bir hata mı yaptık? {startLink}İtiraz et{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,Bir hata mı yaptık? {startLink}Geri bildirim gönder{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,Bir mesaj paylaş
 Feature.UniversalShareSheet.Response.NotSharedMessage,Mesaj gönderilemiyor

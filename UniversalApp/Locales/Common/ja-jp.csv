@@ -3507,7 +3507,6 @@ Feature.Chat.Action.Reply,返信
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,ユーザーを報告
 Feature.Chat.Action.Save,
-Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,
 Feature.Chat.Action.Stay,そのまま
 Feature.Chat.Action.Translate,翻訳する
@@ -3548,14 +3547,12 @@ Feature.Chat.Heading.PartyWithConnections,つながりとパーティ結成
 Feature.Chat.Heading.PartyWithFriends,友達とパーティ機能を使おう
 Feature.Chat.Heading.SafeChattingWithThisUser,この相手とのチャットにご注意ください
 Feature.Chat.Heading.SafeChattingWithUsername,{displayName}さんとのチャットにご注意ください
-Feature.Chat.Heading.ShareGameToChat,チャットしてバーチャル空間を共有
 Feature.Chat.Heading.UserInvitedYouToJoin,{combinedName}さんがあなたを次のグループに招待しました：
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,{combinedName}さんからグループに招待されました
 Feature.Chat.Heading.YouWereInvitedToGroup,グループに招待されました
 Feature.Chat.Label.AddFriends,
 Feature.Chat.Label.Available,
 Feature.Chat.Label.Blocked,ブロック済み
-Feature.Chat.Label.ByBuilder,制作: {USERNAME}
 Feature.Chat.Label.ChatDetails,チャット詳細
 Feature.Chat.Label.ChatDisabled,チャットはオフです
 Feature.Chat.Label.ChatGroupName,チャットグループ名
@@ -3591,11 +3588,9 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,{DISPLAY_NAME}さんに返信
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,自分自身に返信
 Feature.Chat.Label.ReplyingToOthers,{DISPLAY_NAME}さんの発言…
 Feature.Chat.Label.ReplyingToYourself,あなたの発言…
-Feature.Chat.Label.SearchForFriendsAndChat,会話をサーチ
 Feature.Chat.Label.SearchFriends,友達をサーチ
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,選択して削除
-Feature.Chat.Label.Sent,送信済み
 Feature.Chat.Label.SnoozePartyNotifications,以下のバーチャル空間内パーティ通知をミュート:
 Feature.Chat.Label.StartChatting,チャットを始める
 Feature.Chat.Label.SwipeToReplyTooltip,スワイプして返信
@@ -3649,9 +3644,7 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1} と {DISPLAY_NAME_2} が入
 Feature.Chat.PresetChat.Disclaimer,短いメッセージを使うと、すべての年齢層のプレイヤーがゲームプレイを調整できます。
 Feature.Chat.Response.ChatNameFullyModerated,チャットグループ名が規制対象です。
 Feature.Chat.Response.ChatNameFullyModerated.V2,ゲーム名が内容規制されました。
-Feature.Chat.Response.Failed,失敗
 Feature.Chat.Response.NetworkError,ネットワークエラー
-Feature.Chat.Response.Sending,送信中
 Feature.Chat.RobloxConnectUnavailableWithUser,現在、このユーザーはRoblox Connectに応答できません。
 Feature.Chat.Text.NoFriends,まだ友達を追加していません。始めるには、友達を見つけてRobloxに追加してください。
 Feature.Chat.Title.NewChat,新規チャット
@@ -5956,6 +5949,8 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Robloxにより、このゲームの利用が{number}時間停止されました
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Robloxにより、このゲームの利用が1分間停止されました
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Robloxにより、このゲームの利用が{number}分間停止されました
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,誤りがありましたか？{startLink}異議申し立てを送信{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,誤りがありましたか？{startLink}フィードバックを送信{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,コピーしました
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,メッセージを共有
 Feature.UniversalShareSheet.Response.NotSharedMessage,メッセージを送信できません

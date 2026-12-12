@@ -3529,7 +3529,6 @@ Feature.Chat.Action.Reply,Reply
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,Report User
 Feature.Chat.Action.Save,
-Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,
 Feature.Chat.Action.Stay,
 Feature.Chat.Action.Translate,Translate
@@ -3570,14 +3569,12 @@ Feature.Chat.Heading.PartyWithConnections,Party with Friends
 Feature.Chat.Heading.PartyWithFriends,
 Feature.Chat.Heading.SafeChattingWithThisUser,Be safe chatting with this person
 Feature.Chat.Heading.SafeChattingWithUsername,Be safe chatting with {displayName}
-Feature.Chat.Heading.ShareGameToChat,Share experience to chat
 Feature.Chat.Heading.UserInvitedYouToJoin,{combinedName} invited you to join
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,{combinedName} invited you to join a group
 Feature.Chat.Heading.YouWereInvitedToGroup,You were invited to join the group
 Feature.Chat.Label.AddFriends,Add Friends
 Feature.Chat.Label.Available,Available
 Feature.Chat.Label.Blocked,Blocked
-Feature.Chat.Label.ByBuilder,By {USERNAME}
 Feature.Chat.Label.ChatDetails,Chat Details
 Feature.Chat.Label.ChatDisabled,Chat Disabled
 Feature.Chat.Label.ChatGroupName,Chat Group Name
@@ -3613,11 +3610,9 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,Reply to {DISPLAY_NAME}
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,Reply to yourself
 Feature.Chat.Label.ReplyingToOthers,{DISPLAY_NAME} said...
 Feature.Chat.Label.ReplyingToYourself,You said...
-Feature.Chat.Label.SearchForFriendsAndChat,Search for conversations
 Feature.Chat.Label.SearchFriends,Search for friends
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,Select to remove
-Feature.Chat.Label.Sent,Sent
 Feature.Chat.Label.SnoozePartyNotifications,Mute in-experience party notifications for:
 Feature.Chat.Label.StartChatting,Start chatting
 Feature.Chat.Label.SwipeToReplyTooltip,Swipe to reply
@@ -3671,9 +3666,7 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1} and {DISPLAY_NAME_2} are ty
 Feature.Chat.PresetChat.Disclaimer,Quick Words allow players of all ages to coordinate gameplay.
 Feature.Chat.Response.ChatNameFullyModerated,Chat group name was moderated.
 Feature.Chat.Response.ChatNameFullyModerated.V2,Group name was moderated.
-Feature.Chat.Response.Failed,Failed
 Feature.Chat.Response.NetworkError,Network Error
-Feature.Chat.Response.Sending,Sending
 Feature.Chat.RobloxConnectUnavailableWithUser,"At this time, Roblox Connect is not available with this user."
 Feature.Chat.Text.NoFriends,"You haven't added any friends yet. To get started, find and add your friends on Roblox."
 Feature.Chat.Title.NewChat,New chat
@@ -5767,7 +5760,7 @@ Feature.SettingsHub.Label.NoFriendsPageMessage,Add friends so you can explore to
 Feature.SettingsHub.Label.NoFriendsScreen,Make friends so you can invite them to join you!
 Feature.SettingsHub.Label.ReportComment,"In your own words, help us understand what went wrong."
 Feature.SettingsHub.Label.SearchForFriendsPlaceholder.FriendsRename,
-Feature.SettingsHub.Label.Sending,
+Feature.SettingsHub.Label.Sending,Sending
 Feature.SettingsHub.Prompt.AllowAccessToCamera,Allow access to camera?
 Feature.SettingsHub.Prompt.AllowAccessToContacts,Allow access to contacts?
 Feature.SettingsHub.Prompt.NeedCameraAccess,Need Camera Access

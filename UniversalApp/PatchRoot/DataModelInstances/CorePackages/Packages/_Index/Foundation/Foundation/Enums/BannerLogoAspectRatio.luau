@@ -1,0 +1,1 @@
+﻿return { Ratio1x1 = "1:1", Ratio2x1 = "2:1", Ratio3x1 = "3:1" }

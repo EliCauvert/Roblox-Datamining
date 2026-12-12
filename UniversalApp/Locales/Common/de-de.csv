@@ -3499,7 +3499,6 @@ Feature.Chat.Action.Reply,
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,Benutzer melden
 Feature.Chat.Action.Save,
-Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,Chatten
 Feature.Chat.Action.Stay,
 Feature.Chat.Action.Translate,Übersetzen
@@ -3540,14 +3539,12 @@ Feature.Chat.Heading.PartyWithConnections,Party mit Freunden
 Feature.Chat.Heading.PartyWithFriends,
 Feature.Chat.Heading.SafeChattingWithThisUser,"Sei vorsichtig, wenn du mit dieser Person chattest"
 Feature.Chat.Heading.SafeChattingWithUsername,"Sei vorsichtig, wenn du mit {displayName} chattest"
-Feature.Chat.Heading.ShareGameToChat,Teile Experience zum Chatten
 Feature.Chat.Heading.UserInvitedYouToJoin,"{combinedName} hat dich eingeladen, beizutreten"
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,"{combinedName} hat dich eingeladen, einer Gruppe beizutreten"
 Feature.Chat.Heading.YouWereInvitedToGroup,"Du wurdest eingeladen, der Gruppe beizutreten"
 Feature.Chat.Label.AddFriends,
 Feature.Chat.Label.Available,
 Feature.Chat.Label.Blocked,Blockiert
-Feature.Chat.Label.ByBuilder,Von {USERNAME}
 Feature.Chat.Label.ChatDetails,Chatinfos
 Feature.Chat.Label.ChatDisabled,Chat deaktiviert
 Feature.Chat.Label.ChatGroupName,Name der Chatgruppe
@@ -3583,11 +3580,9 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,{DISPLAY_NAME} antworten
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,Antworte dir selbst
 Feature.Chat.Label.ReplyingToOthers,{DISPLAY_NAME} hat gesagt …
 Feature.Chat.Label.ReplyingToYourself,Du hast gesagt …
-Feature.Chat.Label.SearchForFriendsAndChat,Nach Gesprächen suchen
 Feature.Chat.Label.SearchFriends,Suche nach Freunden
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,Zum Entfernen auswählen
-Feature.Chat.Label.Sent,Gesendet
 Feature.Chat.Label.SnoozePartyNotifications,In-Experience Party-Benachrichtigungen stummschalten für:
 Feature.Chat.Label.StartChatting,Mit dem Chatten beginnen
 Feature.Chat.Label.SwipeToReplyTooltip,Zum Antworten wischen
@@ -3641,9 +3636,7 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1} und {DISPLAY_NAME_2} schrei
 Feature.Chat.PresetChat.Disclaimer,"Schnelle Nachrichten ermöglichen es Spielern aller Altersgruppen, das Gameplay zu koordinieren."
 Feature.Chat.Response.ChatNameFullyModerated,Name der Chatgruppe wurde moderiert.
 Feature.Chat.Response.ChatNameFullyModerated.V2,Name der Gruppe wurde moderiert.
-Feature.Chat.Response.Failed,Fehlgeschlagen
 Feature.Chat.Response.NetworkError,Netzwerkfehler
-Feature.Chat.Response.Sending,Wird gesendet
 Feature.Chat.RobloxConnectUnavailableWithUser,Derzeit ist Roblox Connect für diesen Benutzer nicht verfügbar.
 Feature.Chat.Text.NoFriends,"Du hast noch keine Freunde hinzugefügt. Um loszulegen, finde deine Freunde auf Roblox und füge sie hinzu."
 Feature.Chat.Title.NewChat,Neuer Chat
@@ -5716,7 +5709,7 @@ Feature.SettingsHub.Label.NoFriendsPageMessage,"Füge Freunde hinzu, damit ihr g
 Feature.SettingsHub.Label.NoFriendsScreen,Finde Freunde und lade sie zu gemeinsamen Experiences ein!
 Feature.SettingsHub.Label.ReportComment,"Beschreibe in deinen eigenen Worten, was passiert ist."
 Feature.SettingsHub.Label.SearchForFriendsPlaceholder.FriendsRename,
-Feature.SettingsHub.Label.Sending,
+Feature.SettingsHub.Label.Sending,Wird gesendet
 Feature.SettingsHub.Prompt.AllowAccessToCamera,Zugriff auf die Kamera erlauben?
 Feature.SettingsHub.Prompt.AllowAccessToContacts,Zugriff auf Kontakte erlauben?
 Feature.SettingsHub.Prompt.NeedCameraAccess,Kamerazugriff erforderlich
@@ -5945,6 +5938,8 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox hat dich für {number} Stunden von diesem Spiel gesperrt
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox hat dich für eine Minute von diesem Spiel gesperrt
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox hat dich für {number} Minuten von diesem Spiel gesperrt
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,Haben wir einen Fehler gemacht? {startLink}Widerspruch einlegen{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,Haben wir einen Fehler gemacht? {startLink}Feedback senden{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,Eine Nachricht teilen
 Feature.UniversalShareSheet.Response.NotSharedMessage,Nachricht kann nicht gesendet werden

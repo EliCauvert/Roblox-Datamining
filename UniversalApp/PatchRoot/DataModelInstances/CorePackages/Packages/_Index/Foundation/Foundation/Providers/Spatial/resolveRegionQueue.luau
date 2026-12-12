@@ -1,12 +1,11 @@
 ﻿local Foundation = script:FindFirstAncestor("Foundation")
-local DisplacedBehaviorModule = require(Foundation.Providers.ScreenRegion.DisplacedBehavior)
-local RegionOrderModule = require(Foundation.Providers.ScreenRegion.RegionOrder)
-local _ = require(Foundation.Providers.ScreenRegion.ScreenRegionKind)
-local _ = require(Foundation.Providers.ScreenRegion.regionPolicies)
+local DisplacedBehaviorModule = require(Foundation.Enums.DisplacedBehavior)
+local QueueOrderModule = require(Foundation.Enums.QueueOrder)
+local _ = require(script.Parent.regionQueuePolicies)
 
 local function _(p1, p2, p3): boolean
-	-- upvalues: RegionOrderModule (copy)
-	if p3.order == RegionOrderModule.Priority then
+	-- upvalues: QueueOrderModule (copy)
+	if p3.order == QueueOrderModule.Priority then
 		local Priority = p1.priority or 0
 		local Priority1 = p2.priority or 0
 		
@@ -21,7 +20,7 @@ local function _(p1, p2, p3): boolean
 end
 
 return function(List, p1)
-	-- upvalues: RegionOrderModule (copy), DisplacedBehaviorModule (copy)
+	-- upvalues: QueueOrderModule (copy), DisplacedBehaviorModule (copy)
 	local List1 = {}
 	
 	for _, value in List do
@@ -30,8 +29,8 @@ return function(List, p1)
 		end
 	end
 	table.sort(List1, function(A, B): boolean
-		-- upvalues: p1 (copy), RegionOrderModule (upval)
-		if p1.order == RegionOrderModule.Priority then
+		-- upvalues: p1 (copy), QueueOrderModule (upval)
+		if p1.order == QueueOrderModule.Priority then
 			local Priority = A.priority or 0
 			local Priority1 = B.priority or 0
 			
@@ -50,14 +49,14 @@ return function(List, p1)
 	local t1 = {}
 	
 	for _, value1 in List1 do
-		local CapacityPerKindEntry = if p1.capacityPerKind then p1.capacityPerKind[value1.kind] else nil
-		local Entry = t1[value1.kind] or 0
+		local CapacityPerTierEntry = if p1.capacityPerTier then p1.capacityPerTier[value1.tier] else nil
+		local Entry = t1[value1.tier] or 0
 		
-		if Count < p1.capacity and (CapacityPerKindEntry == nil or Entry < CapacityPerKindEntry) then
+		if Count < p1.capacity and (CapacityPerTierEntry == nil or Entry < CapacityPerTierEntry) then
 			t[value1.id] = value1
 			Count += 1
-			t1[value1.kind] = Entry + 1
-		elseif p1.displaced[value1.kind] == DisplacedBehaviorModule.Dismiss then
+			t1[value1.tier] = Entry + 1
+		elseif p1.displaced[value1.tier] == DisplacedBehaviorModule.Dismiss then
 			Dismissed[value1.id] = true
 		end
 	end

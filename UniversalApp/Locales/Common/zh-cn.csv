@@ -3490,7 +3490,6 @@ Feature.Chat.Action.Reply,回复
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,举报用户
 Feature.Chat.Action.Save,
-Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,
 Feature.Chat.Action.Stay,留下
 Feature.Chat.Action.Translate,翻译
@@ -3529,14 +3528,12 @@ Feature.Chat.Heading.PartyWithConnections,与联系人组队游玩
 Feature.Chat.Heading.PartyWithFriends,与好友组队
 Feature.Chat.Heading.SafeChattingWithThisUser,与此用户聊天时请注意安全
 Feature.Chat.Heading.SafeChattingWithUsername,与 {displayName} 聊天时请注意安全
-Feature.Chat.Heading.ShareGameToChat,分享作品到聊天界面
 Feature.Chat.Heading.UserInvitedYouToJoin,{combinedName}邀请你加入
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,“{combinedName}”邀请你加入群组
 Feature.Chat.Heading.YouWereInvitedToGroup,你已受邀加入群组
 Feature.Chat.Label.AddFriends,
 Feature.Chat.Label.Available,
 Feature.Chat.Label.Blocked,已屏蔽
-Feature.Chat.Label.ByBuilder,创作者：{USERNAME}
 Feature.Chat.Label.ChatDetails,聊天详情
 Feature.Chat.Label.ChatDisabled,聊天已停用
 Feature.Chat.Label.ChatGroupName,群聊名称
@@ -3572,11 +3569,9 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,回复{DISPLAY_NAME}
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,回复自己
 Feature.Chat.Label.ReplyingToOthers,{DISPLAY_NAME} 表示...
 Feature.Chat.Label.ReplyingToYourself,你表示...
-Feature.Chat.Label.SearchForFriendsAndChat,搜索对话
 Feature.Chat.Label.SearchFriends,搜索好友
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,选择以移除
-Feature.Chat.Label.Sent,已发送
 Feature.Chat.Label.SnoozePartyNotifications,将体验中的队伍通知静音：
 Feature.Chat.Label.StartChatting,开始聊天
 Feature.Chat.Label.SwipeToReplyTooltip,滑动以回复
@@ -3630,9 +3625,7 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1}和{DISPLAY_NAME_2}正在输
 Feature.Chat.PresetChat.Disclaimer,快捷短语让所有年龄段的玩家都能协同游戏。
 Feature.Chat.Response.ChatNameFullyModerated,群聊名称已被过滤。
 Feature.Chat.Response.ChatNameFullyModerated.V2,群组名称已被过滤。
-Feature.Chat.Response.Failed,失败
 Feature.Chat.Response.NetworkError,网络错误
-Feature.Chat.Response.Sending,正在发送
 Feature.Chat.RobloxConnectUnavailableWithUser,此用户当前无法使用 Roblox Connect 功能。
 Feature.Chat.Text.NoFriends,你尚未添加任何好友。若要开始，请在 Roblox 上寻找并添加你的好友。
 Feature.Chat.Title.NewChat,新聊天
@@ -5709,7 +5702,7 @@ Feature.SettingsHub.Label.NoFriendsPageMessage,添加好友，一起探索。
 Feature.SettingsHub.Label.NoFriendsScreen,认识更多朋友，邀请他们和你一起体验！
 Feature.SettingsHub.Label.ReportComment,请自行描述不当的事项。
 Feature.SettingsHub.Label.SearchForFriendsPlaceholder.FriendsRename,
-Feature.SettingsHub.Label.Sending,
+Feature.SettingsHub.Label.Sending,正在发送
 Feature.SettingsHub.Prompt.AllowAccessToCamera,要允许访问相机吗？
 Feature.SettingsHub.Prompt.AllowAccessToContacts,要允许访问联系人吗？
 Feature.SettingsHub.Prompt.NeedCameraAccess,需要摄像头访问权限
@@ -5938,6 +5931,8 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox 已暂停你游玩此游戏 {number} 小时
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox 已暂停你游玩此游戏 1 分钟
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox 已暂停你游玩此游戏 {number} 分钟
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,我们是不是搞错了？{startLink}发送申诉{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,我们是不是搞错了？{startLink}发送反馈{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,分享信息
 Feature.UniversalShareSheet.Response.NotSharedMessage,信息无法发送
