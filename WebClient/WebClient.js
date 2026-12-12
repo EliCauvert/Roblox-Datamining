@@ -4837,70 +4837,70 @@ var createWebClient = (() => {
         l.cwrap = Cm, l.UTF8ToString = C;
         var Sm = [kr, Ct, Bt, Ft, It, Dt, Ot, Jt, Xt, Yt, Qt, Zt, rn, tn, an, sn, sr, ln, fn, dn, mn, pn, vn, bn, yn, xn, wn, Cn, Sn, kn, Tn, An, Bn, En, Fn, In, Wn, Ln, jn, Pn, Gn, Un, Vn, Nn, Jn, Hn, zn, $n],
             Ur = {
-                9391480: e => {
-                    window.__resolveGameExit({
-                        reason: "teleport_failed",
-                        statusCode: e
-                    })
-                },
-                9391557: e => {
-                    window.__clearSessionExitMarker && window.__clearSessionExitMarker(C(e))
-                },
-                9391649: () => {
-                    window.__resolveGameExit({
-                        reason: "native_exit"
-                    })
-                },
-                9391706: e => {
-                    window.__onExperienceJoined && window.__onExperienceJoined(e)
-                },
-                9391776: () => {
-                    var e = performance.now(),
-                        r = window.__wasmPreInitTime || 0;
-                    console.log("[WASM-TIMING] main() entered: +" + (e - r).toFixed(1) + "ms from preInit")
-                },
-                9391941: () => {
-                    window.__resolveGameExit({
-                        reason: "native_exit"
-                    })
-                },
-                9391998: () => window.__wasmPreInitTime || 0,
-                9392040: e => {
+                9394308: e => {
                     window.__onDefaultLoadingScreenRemoved && window.__onDefaultLoadingScreenRemoved(e)
                 },
-                9392132: e => {
-                    window.__onExperienceLeft && window.__onExperienceLeft(e)
+                9394400: e => {
+                    window.__resolveGameExit({
+                        reason: C(e)
+                    })
                 },
-                9392198: (e, r) => {
+                9394460: (e, r) => {
                     setTimeout(function() {
                         window.__resolveGameExit({
                             reason: C(e)
                         })
                     }, r)
                 },
-                9392290: () => {
+                9394552: () => navigator.webdriver ? 1 : 0,
+                9394592: () => {
                     window.__resolveGameExit({
                         reason: "leave"
                     })
                 },
-                9392341: e => {
+                9394643: e => {
+                    window.__clearSessionExitMarker && window.__clearSessionExitMarker(C(e))
+                },
+                9394735: e => {
+                    window.__resolveGameExit({
+                        reason: "teleport_failed",
+                        statusCode: e
+                    })
+                },
+                9394812: (e, r, t, n, a) => {
+                    var i = {};
+                    i.kind = e ? "failure" : "status", i.source = r == 1 ? "join" : r == 2 ? "teleport" : "gui-service", i.message = C(t), i.errorCode = n >= 0 ? n : null, i.statusCode = a >= 0 ? a : null, window.__onEngineLoadingStatus(i)
+                },
+                9395098: () => {
+                    var e = performance.now(),
+                        r = window.__wasmPreInitTime || 0;
+                    console.log("[WASM-TIMING] main() entered: +" + (e - r).toFixed(1) + "ms from preInit")
+                },
+                9395263: () => performance.now(),
+                9395293: () => window.__wasmPreInitTime || 0,
+                9395335: () => {
+                    window.__resolveGameExit({
+                        reason: "native_exit"
+                    })
+                },
+                9395392: e => {
+                    window.__onExperienceJoined && window.__onExperienceJoined(e)
+                },
+                9395462: e => {
                     window.__resolveGameExit({
                         reason: "join_failed",
                         statusCode: e
                     })
                 },
-                9392414: () => navigator.webdriver ? 1 : 0,
-                9392454: (e, r, t, n, a) => {
-                    var i = {};
-                    i.kind = e ? "failure" : "status", i.source = r == 1 ? "join" : r == 2 ? "teleport" : "gui-service", i.message = C(t), i.errorCode = n >= 0 ? n : null, i.statusCode = a >= 0 ? a : null, window.__onEngineLoadingStatus(i)
+                9395535: e => {
+                    window.__onExperienceLeft && window.__onExperienceLeft(e)
                 },
-                9392740: () => performance.now(),
-                9392770: e => {
+                9395601: () => {
                     window.__resolveGameExit({
-                        reason: C(e)
+                        reason: "native_exit"
                     })
                 },
-                9392830: () => {
+                9395658: () => {
                     if (window.__rbxTabPrompt) return;
                     const e = "padding:10px 16px;border:0;border-radius:8px;color:#fff;font:600 14px Arial,sans-serif;cursor:pointer;";
                     window.__rbxTabPrompt = {
@@ -4952,7 +4952,7 @@ var createWebClient = (() => {
                         }
                     }
                 },
-                9395809: (e, r, t, n) => {
+                9398637: (e, r, t, n) => {
                     const a = C(e),
                         i = C(r),
                         o = !!t,
@@ -5011,7 +5011,7 @@ var createWebClient = (() => {
                         onOpen: () => u.openTab()
                     }), window.__rbxWebViewTabState = u, o || u.hidePrompt(), u.resetToOpenStep()
                 },
-                9397604: () => {
+                9400432: () => {
                     console.log("[WebView JS] js_close_webview called");
                     const e = document.getElementById("rbx-webview-container");
                     if (e) {
@@ -5020,7 +5020,7 @@ var createWebClient = (() => {
                         r && (r.src = "about:blank")
                     } else console.warn("[WebView JS] close called but container doesn't exist")
                 },
-                9398034: (e, r, t, n, a, i, o) => {
+                9400862: (e, r, t, n, a, i, o) => {
                     const s = C(e),
                         c = C(r),
                         u = t,
@@ -5092,7 +5092,7 @@ var createWebClient = (() => {
                         D = document.getElementById("rbx-webview-close");
                     E && (E.textContent = c || ""), b ? s && s.length > 0 ? (console.log("[WebView JS] Setting iframe src to:", s), b.src = s) : console.log("[WebView JS] Not setting iframe src, url is empty or null") : console.error("[WebView JS] iframe element not found!"), D && (D.style.display = d ? "block" : "none"), console.log("[WebView JS] Setting container visibility:", u ? "flex" : "none"), S.style.display = u ? "flex" : "none"
                 },
-                9402518: (e, r, t, n, a, i) => {
+                9405346: (e, r, t, n, a, i) => {
                     const o = e ? C(e) : null,
                         s = r ? C(r) : null,
                         c = t,
@@ -5117,11 +5117,11 @@ var createWebClient = (() => {
                         E = document.getElementById("rbx-webview-close");
                     w && s && s.length > 0 && (console.log("[WebView JS] Setting title to:", s), w.textContent = s), S && o && o.length > 0 && (console.log("[WebView JS] Mutating iframe src to:", o), S.src = o), E && d && (E.style.display = _ ? "block" : "none"), c && (console.log("[WebView JS] Mutating visibility to:", u ? "flex" : "none"), h.style.display = u ? "flex" : "none")
                 },
-                9403709: () => {
+                9406537: () => {
                     const e = window.__rbxWebViewTabState;
                     e && typeof e.dispose == "function" && e.dispose()
                 },
-                9403823: (e, r, t, n) => {
+                9406651: (e, r, t, n) => {
                     const a = window.__rbxWebViewTabState;
                     if (!a || a.completed) return;
                     const i = (e ? C(e) : "") || null,
@@ -5135,21 +5135,21 @@ var createWebClient = (() => {
                         a.hidePrompt(), a.tab && !a.tab.closed && (a.closeTab(), a.resetToOpenStep())
                     }
                 },
-                9404414: () => {
+                9407242: () => {
                     const e = document.getElementById("canvas");
                     e ? document.fullscreenElement ? (console.log("Exiting fullscreen"), document.exitFullscreen()) : (console.log("Requesting fullscreen"), e.requestFullscreen()) : console.log("#canvas element not found. Aborting fullscreen request.")
                 },
-                9404740: () => l.preinitializedWebGPUDevice.adapterInfo ? 1 : 0,
-                9404812: () => {
+                9407568: () => l.preinitializedWebGPUDevice.adapterInfo ? 1 : 0,
+                9407640: () => {
                     const e = l.preinitializedWebGPUDevice;
                     e.rbxDeviceLost = !1, e.lost.then(function(r) {
                         e.rbxDeviceLost = !0, console.error("[WebGPU] Device LOST:", r.reason, r.message)
                     })
                 },
-                9405039: () => l.preinitializedWebGPUDevice ? 1 : 0,
-                9405096: () => l.preinitializedWebGPUDevice.rbxDeviceLost ? 1 : 0,
-                9405170: () => l.getRandomValue(),
-                9405206: () => {
+                9407867: () => l.preinitializedWebGPUDevice ? 1 : 0,
+                9407924: () => l.preinitializedWebGPUDevice.rbxDeviceLost ? 1 : 0,
+                9407998: () => l.getRandomValue(),
+                9408034: () => {
                     if (l.getRandomValue === void 0) try {
                         var e = typeof window == "object" ? window : self,
                             r = typeof e.crypto < "u" ? e.crypto : e.msCrypto;
@@ -5172,39 +5172,39 @@ var createWebClient = (() => {
                         }
                     }
                 },
-                9405982: () => typeof wasmOffsetConverter < "u",
-                9406039: () => (infocontext = new(window.AudioContext || window.webkitAudioContext), infocontext ? (inforate = infocontext.sampleRate, infocontext.close(), delete infocontext, inforate) : 0),
-                9406240: () => (context = new(window.AudioContext || window.webkitAudioContext), context ? (FMOD_JS_MixFunction = l.cwrap("FMOD_JS_MixFunction", "void", ["number"]), context.sampleRate) : 0),
-                9406446: (e, r) => {
+                9408810: () => typeof wasmOffsetConverter < "u",
+                9408867: () => (infocontext = new(window.AudioContext || window.webkitAudioContext), infocontext ? (inforate = infocontext.sampleRate, infocontext.close(), delete infocontext, inforate) : 0),
+                9409068: () => (context = new(window.AudioContext || window.webkitAudioContext), context ? (FMOD_JS_MixFunction = l.cwrap("FMOD_JS_MixFunction", "void", ["number"]), context.sampleRate) : 0),
+                9409274: (e, r) => {
                     _as_script_node = context.createScriptProcessor(r, 0, e)
                 },
-                9406510: () => {
+                9409338: () => {
                     _as_script_node.connect(context.destination), _as_script_node.onaudioprocess = function(e) {
                         _as_output_buffer = e.outputBuffer, FMOD_JS_MixFunction(_as_output_buffer.getChannelData(0).length)
                     }
                 },
-                9406748: () => {
+                9409576: () => {
                     _as_script_node.disconnect(context.destination)
                 },
-                9406801: (e, r, t, n) => {
+                9409629: (e, r, t, n) => {
                     for (var a = ee.subarray(e / 4 >>> 0, e / 4 + t * n >>> 0), i = 0; i < n; i++)
                         for (var o = _as_output_buffer.getChannelData(i), s = 0; s < t; s++) o[s + r] = a[s * n + i]
                 },
-                9407076: () => {
+                9409904: () => {
                     context.suspend()
                 },
-                9407099: () => {
+                9409927: () => {
                     context.resume()
                 },
-                9407121: () => (infocontext = new(window.AudioContext || window.webkitAudioContext), infocontext ? (inforate = infocontext.sampleRate, infocontext.close(), delete infocontext, inforate) : 0),
-                9407322: () => (mWorkletNode = null, mModulePolling = !1, mModuleLoading = !1, mStartInterval = null, mStopInterval = null, mSuspendInterval = null, mResumeInterval = null, mWorkletNodeConnected = !1, mContext = new(window.AudioContext || window.webkitAudioContext), mContext ? (mContext.destination.channelCount = mContext.destination.maxChannelCount, mContext.destination.maxChannelCount) : 0),
-                9407737: e => (e || (mAddModuleRef = 0), self.AudioWorkletNode ? mContext.audioWorklet.addModule ? (FMOD_JS_MixerSlowpathFunction = l.cwrap("FMOD_JS_MixerSlowpathFunction", "void", []), FMOD_JS_MixerFastpathFunction = l.cwrap("FMOD_JS_MixerFastpathFunction", "void", ["number"]), mContext.sampleRate) : -2 : -1),
-                9408130: (e, r) => {
+                9409949: () => (infocontext = new(window.AudioContext || window.webkitAudioContext), infocontext ? (inforate = infocontext.sampleRate, infocontext.close(), delete infocontext, inforate) : 0),
+                9410150: () => (mWorkletNode = null, mModulePolling = !1, mModuleLoading = !1, mStartInterval = null, mStopInterval = null, mSuspendInterval = null, mResumeInterval = null, mWorkletNodeConnected = !1, mContext = new(window.AudioContext || window.webkitAudioContext), mContext ? (mContext.destination.channelCount = mContext.destination.maxChannelCount, mContext.destination.maxChannelCount) : 0),
+                9410565: e => (e || (mAddModuleRef = 0), self.AudioWorkletNode ? mContext.audioWorklet.addModule ? (FMOD_JS_MixerSlowpathFunction = l.cwrap("FMOD_JS_MixerSlowpathFunction", "void", []), FMOD_JS_MixerFastpathFunction = l.cwrap("FMOD_JS_MixerFastpathFunction", "void", ["number"]), mContext.sampleRate) : -2 : -1),
+                9410958: (e, r) => {
                     mSpeakerChannelCount = e;
                     const t = r;
                     return mUrl = null, mOutputData = null, mSharedArrayBuffers = !1, self.SharedArrayBuffer && self.crossOriginIsolated && (mSharedArrayBuffers = !0), !mSharedArrayBuffers || (mUrl = l.audioProcessorUrl, !mUrl) ? -1 : (mOutputData = null, mModulePolling = !0, mSharedArrayBuffers)
                 },
-                9408513: () => {
+                9411341: () => {
                     window.waitForAudioWorklet = function(e, r) {
                         var t = null;
                         if (e()) t = setInterval(function() {
@@ -5214,10 +5214,10 @@ var createWebClient = (() => {
                         return t
                     }
                 },
-                9408785: (e, r, t, n) => {
+                9411613: (e, r, t, n) => {
                     mFastpathPayload = {}, mFastpathPayload.heapBuffer = ee.buffer, mFastpathPayload.dataOffset = e, mFastpathPayload.syncOffset = r, mFastpathPayload.channelCount = t, mFastpathPayload.bufferSize = n
                 },
-                9408996: () => {
+                9411824: () => {
                     mModuleLoading || (mModuleLoading = !0, mAddModuleRef++, mContext.resume().then(function() {
                         mContext.audioWorklet.addModule(mUrl).then(function() {
                             mAddModuleRef === 1 && (mWorkletNode = new AudioWorkletNode(mContext, "audio-processor", {
@@ -5232,20 +5232,20 @@ var createWebClient = (() => {
                         mModulePolling = !1, mAddModuleRef--, console.log("Error with mContext.resume()"), console.log(e)
                     }))
                 },
-                941e4: () => {
+                9412828: () => {
                     mStartInterval && clearInterval(mStartInterval), mStopInterval && clearInterval(mStopInterval), mSuspendInterval && clearInterval(mSuspendInterval), mResumeInterval && clearInterval(mResumeInterval), mWorkletNode && (mWorkletNodeConnected && mWorkletNode.disconnect(), mWorkletNode.port.onmessage = null, delete mWorkletNode), mContext && (mContext.close(), delete mContext)
                 },
-                9410418: () => {
+                9413246: () => {
                     mStartInterval = waitForAudioWorklet(function() {
                         return mWorkletNode === null && mModulePolling
                     }, function() {
                         mWorkletNode && (mWorkletNode.connect(mContext.destination), mWorkletNodeConnected = !0)
                     })
                 },
-                9410636: () => {
+                9413464: () => {
                     mStartInterval && (clearInterval(mStartInterval), mStartInterval = null), mStopInterval && (clearInterval(mStopInterval), mStopInterval = null), mModulePolling = !1, mWorkletNode && mWorkletNodeConnected && (mWorkletNode.disconnect(), mWorkletNodeConnected = !1)
                 },
-                9410922: (e, r, t) => {
+                9413750: (e, r, t) => {
                     const n = e,
                         a = r,
                         i = t;
@@ -5254,7 +5254,7 @@ var createWebClient = (() => {
                         for (var c = 0; c < a; c++) mOutputData[c + u] = o[c * i + s]
                     }
                 },
-                9411342: (e, r, t, n) => {
+                9414170: (e, r, t, n) => {
                     const a = e,
                         i = r,
                         o = t,
@@ -5266,18 +5266,18 @@ var createWebClient = (() => {
                         for (var _ = 0; _ < i; _++) mOutputData[_ + h] = c[_ * o + d]
                     }
                 },
-                9411866: () => {
+                9414694: () => {
                     mContext && mContext.suspend()
                 },
-                9411908: () => (mContext && mContext.resume(), mWorkletNode),
-                9411970: () => (contextForCheck = new(window.AudioContext || window.webkitAudioContext), contextForCheck ? (retValue = 0, self.AudioWorkletNode && contextForCheck.audioWorklet.addModule && (retValue = 1), contextForCheck.close(), delete contextForCheck, retValue) : 0),
-                9412259: (e, r) => {
+                9414736: () => (mContext && mContext.resume(), mWorkletNode),
+                9414798: () => (contextForCheck = new(window.AudioContext || window.webkitAudioContext), contextForCheck ? (retValue = 0, self.AudioWorkletNode && contextForCheck.audioWorklet.addModule && (retValue = 1), contextForCheck.close(), delete contextForCheck, retValue) : 0),
+                9415087: (e, r) => {
                     const t = e,
                         n = r,
                         a = navigator.userAgentData ? navigator.userAgentData.platform === "Android" : /Android/i.test(navigator.userAgent);
                     return console.log("[FMOD] DSP buffer size override " + (a && n ? "ON" : "OFF") + " (android=" + (a ? "yes" : "no") + ", bufferSize=" + t + (t !== 0 && !n ? " invalid" : "") + ")"), a ? 1 : 0
                 },
-                9412721: (e, r, t, n) => {
+                9415549: (e, r, t, n) => {
                     const i = C(e).split(/[\/]/).pop() || "MicroProfilerDump.html";
                     if (globalThis.__downloadMicroProfile) {
                         const o = W.slice(r, r + t),
@@ -5285,24 +5285,24 @@ var createWebClient = (() => {
                         globalThis.__downloadMicroProfile(o, i, s)
                     } else console.error("[MicroProfile] browser download helper is unavailable")
                 },
-                9413130: (e, r) => {
+                9415958: (e, r) => {
                     globalThis.__resolveGameExit({
                         reason: "crash",
                         errorType: C(e),
                         errorMessage: C(r)
                     })
                 },
-                9413246: (e, r) => {
+                9416074: (e, r) => {
                     globalThis.__resolveGameExit({
                         reason: "crash",
                         errorType: C(e),
                         errorMessage: C(r)
                     })
                 },
-                9413362: e => {
+                9416190: e => {
                     console.warn("[wasm-cors] engine sent non-allowlisted request header: " + C(e))
                 },
-                9413459: (e, r) => {
+                9416287: (e, r) => {
                     l.saveIxpSettings && l.saveIxpSettings(C(e, r))
                 }
             };
@@ -5586,56 +5586,7 @@ var createWebClient = (() => {
         }
         Sa.sig = "iii";
 
-        function ka() {
-            return !matchMedia("(hover: none), (pointer: coarse)").matches
-        }
-        ka.sig = "i";
-
-        function Ta() {
-            l.rbxFramePacing.swap(performance.now())
-        }
-        Ta.sig = "v";
-
-        function Aa() {
-            const e = l.lastPointerType;
-            return e === "touch" ? !1 : e !== "pen" ? !0 : (l.penFiresTouchEvents === null && l.penContactActive && (l.penFiresTouchEvents = !1), l.penFiresTouchEvents === !1)
-        }
-        Aa.sig = "i";
-
-        function Ba(e) {
-            k.keyEvent || (k.keyEvent = e)
-        }
-        Ba.sig = "vi";
-
-        function Ea() {
-            return l && typeof l.getEffectiveDevicePixelRatio == "function" ? l.getEffectiveDevicePixelRatio() : window.devicePixelRatio || 1
-        }
-        Ea.sig = "d";
-
-        function Fa() {
-            return matchMedia("(pointer: fine)").matches
-        }
-        Fa.sig = "i";
-
-        function Ia() {
-            l.lastPointerType = "mouse", l.penFiresTouchEvents = null, l.penContactActive = !1;
-            const e = r => {
-                l.lastPointerType = r.pointerType, r.pointerType === "pen" && (r.type === "pointerdown" ? l.penContactActive = !0 : (r.type === "pointerup" || r.type === "pointercancel") && (l.penContactActive = !1))
-            };
-            for (const r of ["pointerover", "pointerenter", "pointerdown", "pointermove", "pointerup", "pointercancel", "pointerout", "pointerleave"]) window.addEventListener(r, e, {
-                capture: !0,
-                passive: !0
-            });
-            window.addEventListener("touchstart", () => {
-                l.lastPointerType === "pen" && (l.penFiresTouchEvents = !0)
-            }, {
-                capture: !0,
-                passive: !0
-            })
-        }
-        Ia.sig = "v";
-
-        function Da(e) {
+        function ka(e) {
             const i = {
                 pendingPresent: null,
                 frameReady: !1,
@@ -5664,28 +5615,77 @@ var createWebClient = (() => {
             }
             requestAnimationFrame(c)
         }
-        Da.sig = "vi";
+        ka.sig = "vi";
 
-        function Oa() {
+        function Ta() {
+            return matchMedia("(hover: none), (pointer: coarse)").matches
+        }
+        Ta.sig = "i";
+
+        function Aa() {
+            return l.rbxFramePacing.swapCount
+        }
+        Aa.sig = "i";
+
+        function Ba() {
+            return l && typeof l.getEffectiveDevicePixelRatio == "function" ? l.getEffectiveDevicePixelRatio() : window.devicePixelRatio || 1
+        }
+        Ba.sig = "d";
+
+        function Ea() {
+            var e = !1;
+            return "maxTouchPoints" in navigator && (e = navigator.maxTouchPoints > 0), e
+        }
+        Ea.sig = "i";
+
+        function Fa() {
             return l && typeof l.isMobileDevice == "function" ? l.isMobileDevice() : /Mobi|Android/i.test(navigator.userAgent)
         }
-        Oa.sig = "i";
+        Fa.sig = "i";
+
+        function Ia() {
+            return !matchMedia("(hover: none), (pointer: coarse)").matches
+        }
+        Ia.sig = "i";
+
+        function Da() {
+            return matchMedia("(pointer: fine)").matches
+        }
+        Da.sig = "i";
+
+        function Oa() {
+            l.lastPointerType = "mouse", l.penFiresTouchEvents = null, l.penContactActive = !1;
+            const e = r => {
+                l.lastPointerType = r.pointerType, r.pointerType === "pen" && (r.type === "pointerdown" ? l.penContactActive = !0 : (r.type === "pointerup" || r.type === "pointercancel") && (l.penContactActive = !1))
+            };
+            for (const r of ["pointerover", "pointerenter", "pointerdown", "pointermove", "pointerup", "pointercancel", "pointerout", "pointerleave"]) window.addEventListener(r, e, {
+                capture: !0,
+                passive: !0
+            });
+            window.addEventListener("touchstart", () => {
+                l.lastPointerType === "pen" && (l.penFiresTouchEvents = !0)
+            }, {
+                capture: !0,
+                passive: !0
+            })
+        }
+        Oa.sig = "v";
 
         function Ma() {
-            return matchMedia("(hover: none), (pointer: coarse)").matches
+            const e = l.lastPointerType;
+            return e === "touch" ? !1 : e !== "pen" ? !0 : (l.penFiresTouchEvents === null && l.penContactActive && (l.penFiresTouchEvents = !1), l.penFiresTouchEvents === !1)
         }
         Ma.sig = "i";
 
         function Ra() {
-            var e = !1;
-            return "maxTouchPoints" in navigator && (e = navigator.maxTouchPoints > 0), e
-        }
-        Ra.sig = "i";
-
-        function Wa() {
             l.rbxFramePacing.frameReady = !0
         }
-        Wa.sig = "v";
+        Ra.sig = "v";
+
+        function Wa(e) {
+            k.keyEvent || (k.keyEvent = e)
+        }
+        Wa.sig = "vi";
 
         function La() {
             return l.rbxFramePacing.rafInterval
@@ -5693,11 +5693,6 @@ var createWebClient = (() => {
         La.sig = "d";
 
         function ja() {
-            return l.rbxFramePacing.swapCount
-        }
-        ja.sig = "i";
-
-        function Pa() {
             if (!l._mainLoopChan) {
                 var e = new MessageChannel;
                 l._mainLoopChan = e;
@@ -5717,12 +5712,17 @@ var createWebClient = (() => {
                 }, e.port2.postMessage(0)
             }
         }
-        Pa.sig = "v";
+        ja.sig = "v";
 
-        function Ga(e) {
+        function Pa(e) {
             l.rbxFramePacing.rafsPerSwap = e
         }
-        Ga.sig = "vi";
+        Pa.sig = "vi";
+
+        function Ga() {
+            l.rbxFramePacing.swap(performance.now())
+        }
+        Ga.sig = "v";
 
         function Ua() {
             return performance.now()
@@ -7331,7 +7331,7 @@ var createWebClient = (() => {
             delete l.resumptions[e], l._pendingFiberDestroys = (l._pendingFiberDestroys || 0) + 1, r[0](0)
         }
         _o.sig = "vi";
-        var mo, po, he, J, q, km, Tm, Vr, Am, Bm, Em, dr, _r, Fm, Im, go, Dm, Om, Mm, Rm, Wm, Lm, jm, Pm, Gm, Um, Vm, Nr, Jr, Hr, zr, $r, qr, Xr, vo, Kr, Yr, bo, ho, Qr, Zr, et, rt, tt, nt, yo, xo, wo, at, Co, So, Nm, Jm, Hm, it, zm, $m, qm, Xm, Km, Ym, ko, Qm, Zm, ep, rp, tp, To, np, ap, ye, ot, Ao, Bo, Eo, Fo, Io, st, Do, Oo, Mo, Ro, Wo, Lo, ip, jo, dr, _r;
+        var mo, po, he, J, q, km, Tm, Vr, Am, Bm, Em, dr, _r, Fm, go, Im, Dm, Om, Mm, Rm, Wm, Lm, jm, Pm, Gm, Um, Vm, Nr, Jr, Hr, zr, $r, qr, Xr, vo, Kr, Yr, bo, ho, Qr, Zr, et, rt, tt, nt, yo, xo, wo, at, Co, So, Nm, Jm, Hm, it, zm, $m, qm, Xm, Km, Ym, ko, Qm, Zm, ep, rp, tp, To, np, ap, ye, ot, Ao, Bo, Eo, Fo, Io, st, Do, Oo, Mo, Ro, Wo, Lo, ip, jo, dr, _r;
 
         function op(e) {
             mo = e.__getTypeName, po = e._embind_initialize_bindings, he = e.pthread_self, dr = l._rbxJspiJsAllocatorEnter = e.rbxJspiJsAllocatorEnter, _r = l._rbxJspiJsAllocatorLeave = e.rbxJspiJsAllocatorLeave;
@@ -7343,7 +7343,7 @@ var createWebClient = (() => {
                     _r()
                 }
             };
-            J = l._malloc = r(e.malloc), q = l._free = r(e.free), km = l._rbx_fs_add_file = e.rbx_fs_add_file, Tm = l._rbx_fs_preload_asset = e.rbx_fs_preload_asset, Vr = r(e.realloc), Am = l._rbx_fs_set_base_url = e.rbx_fs_set_base_url, Bm = l._rbx_fs_load_index = e.rbx_fs_load_index, Em = l._rbx_fs_register_asset = e.rbx_fs_register_asset, dr = l._rbxJspiJsAllocatorEnter = e.rbxJspiJsAllocatorEnter, _r = l._rbxJspiJsAllocatorLeave = e.rbxJspiJsAllocatorLeave, Fm = l._linking_on_prompt_result = e.linking_on_prompt_result, Im = l._web_client_revoke_telemetry_storage = e.web_client_revoke_telemetry_storage, go = l._main = e.__main_argc_argv, Dm = l._main_loop_iteration = e.main_loop_iteration, Om = l._web_client_record_browser_event = e.web_client_record_browser_event, Mm = l._on_virtual_text_changed = e.on_virtual_text_changed, Rm = l._update_virtual_keyboard_bounds = e.update_virtual_keyboard_bounds, Wm = l._on_return_pressed = e.on_return_pressed, Lm = l._webview_on_message = e.webview_on_message, jm = l._webview_on_close = e.webview_on_close, Pm = e.htons, Gm = l._FMOD_JS_MixerSlowpathFunction = e.FMOD_JS_MixerSlowpathFunction, Um = l._FMOD_JS_MixerFastpathFunction = e.FMOD_JS_MixerFastpathFunction, Vm = l._FMOD_JS_MixFunction = e.FMOD_JS_MixFunction, Nr = e.wgpuDeviceAddRef, Jr = r(e.emwgpuCreateBindGroup), Hr = r(e.emwgpuCreateBindGroupLayout), zr = r(e.emwgpuCreateCommandBuffer), $r = r(e.emwgpuCreateCommandEncoder), qr = r(e.emwgpuCreateComputePassEncoder), Xr = r(e.emwgpuCreateComputePipeline), vo = r(e.emwgpuCreateExternalTexture), Kr = r(e.emwgpuCreatePipelineLayout), Yr = r(e.emwgpuCreateQuerySet), bo = r(e.emwgpuCreateRenderBundle), ho = r(e.emwgpuCreateRenderBundleEncoder), Qr = r(e.emwgpuCreateRenderPassEncoder), Zr = r(e.emwgpuCreateRenderPipeline), et = r(e.emwgpuCreateSampler), rt = r(e.emwgpuCreateSurface), tt = r(e.emwgpuCreateTexture), nt = r(e.emwgpuCreateTextureView), yo = r(e.emwgpuCreateAdapter), xo = r(e.emwgpuImportBuffer), wo = r(e.emwgpuCreateDevice), at = r(e.emwgpuCreateQueue), Co = r(e.emwgpuCreateShaderModule), So = r(e.emwgpuOnCompilationInfoCompleted), Nm = r(e.emwgpuOnCreateComputePipelineCompleted), Jm = r(e.emwgpuOnCreateRenderPipelineCompleted), Hm = r(e.emwgpuOnDeviceLostCompleted), it = r(e.emwgpuOnMapAsyncCompleted), zm = r(e.emwgpuOnPopErrorScopeCompleted), $m = r(e.emwgpuOnRequestAdapterCompleted), qm = r(e.emwgpuOnRequestDeviceCompleted), Xm = r(e.emwgpuOnWorkDoneCompleted), Km = r(e.emwgpuOnUncapturedError), Ym = l._wasmCrashCallback = e.wasmCrashCallback, ko = e.crash_reporter_prepare_js_report, Qm = l._get_stack_ptr = e.get_stack_ptr, Zm = l._set_stack_ptr = e.set_stack_ptr, ep = l._get_stack_base = e.get_stack_base, rp = l._get_stack_end = e.get_stack_end, tp = l._set_stack_limits = e.set_stack_limits, To = e.emscripten_stack_set_limits, np = l._fiber_entry = e.fiber_entry, ap = e._emscripten_tls_init, ye = e._emscripten_run_callback_on_thread, ot = e._emscripten_thread_init, Ao = e.__set_thread_state, Bo = e._emscripten_thread_crashed, Eo = e._emscripten_run_js_on_main_thread_done, Fo = e._emscripten_run_js_on_main_thread, Io = e._emscripten_thread_free_data, st = e._emscripten_thread_exit, Do = e._emscripten_check_mailbox, Oo = r(e.memalign), Mo = e.__trap, Ro = e._emscripten_stack_restore, Wo = e._emscripten_stack_alloc, Lo = e.emscripten_stack_get_current, ip = jo = e.__indirect_function_table
+            J = l._malloc = r(e.malloc), q = l._free = r(e.free), km = l._rbx_fs_add_file = e.rbx_fs_add_file, Tm = l._rbx_fs_preload_asset = e.rbx_fs_preload_asset, Vr = r(e.realloc), Am = l._rbx_fs_set_base_url = e.rbx_fs_set_base_url, Bm = l._rbx_fs_load_index = e.rbx_fs_load_index, Em = l._rbx_fs_register_asset = e.rbx_fs_register_asset, dr = l._rbxJspiJsAllocatorEnter = e.rbxJspiJsAllocatorEnter, _r = l._rbxJspiJsAllocatorLeave = e.rbxJspiJsAllocatorLeave, Fm = l._linking_on_prompt_result = e.linking_on_prompt_result, go = l._main = e.__main_argc_argv, Im = l._main_loop_iteration = e.main_loop_iteration, Dm = l._web_client_revoke_telemetry_storage = e.web_client_revoke_telemetry_storage, Om = l._web_client_record_browser_event = e.web_client_record_browser_event, Mm = l._on_virtual_text_changed = e.on_virtual_text_changed, Rm = l._update_virtual_keyboard_bounds = e.update_virtual_keyboard_bounds, Wm = l._on_return_pressed = e.on_return_pressed, Lm = l._webview_on_message = e.webview_on_message, jm = l._webview_on_close = e.webview_on_close, Pm = e.htons, Gm = l._FMOD_JS_MixerSlowpathFunction = e.FMOD_JS_MixerSlowpathFunction, Um = l._FMOD_JS_MixerFastpathFunction = e.FMOD_JS_MixerFastpathFunction, Vm = l._FMOD_JS_MixFunction = e.FMOD_JS_MixFunction, Nr = e.wgpuDeviceAddRef, Jr = r(e.emwgpuCreateBindGroup), Hr = r(e.emwgpuCreateBindGroupLayout), zr = r(e.emwgpuCreateCommandBuffer), $r = r(e.emwgpuCreateCommandEncoder), qr = r(e.emwgpuCreateComputePassEncoder), Xr = r(e.emwgpuCreateComputePipeline), vo = r(e.emwgpuCreateExternalTexture), Kr = r(e.emwgpuCreatePipelineLayout), Yr = r(e.emwgpuCreateQuerySet), bo = r(e.emwgpuCreateRenderBundle), ho = r(e.emwgpuCreateRenderBundleEncoder), Qr = r(e.emwgpuCreateRenderPassEncoder), Zr = r(e.emwgpuCreateRenderPipeline), et = r(e.emwgpuCreateSampler), rt = r(e.emwgpuCreateSurface), tt = r(e.emwgpuCreateTexture), nt = r(e.emwgpuCreateTextureView), yo = r(e.emwgpuCreateAdapter), xo = r(e.emwgpuImportBuffer), wo = r(e.emwgpuCreateDevice), at = r(e.emwgpuCreateQueue), Co = r(e.emwgpuCreateShaderModule), So = r(e.emwgpuOnCompilationInfoCompleted), Nm = r(e.emwgpuOnCreateComputePipelineCompleted), Jm = r(e.emwgpuOnCreateRenderPipelineCompleted), Hm = r(e.emwgpuOnDeviceLostCompleted), it = r(e.emwgpuOnMapAsyncCompleted), zm = r(e.emwgpuOnPopErrorScopeCompleted), $m = r(e.emwgpuOnRequestAdapterCompleted), qm = r(e.emwgpuOnRequestDeviceCompleted), Xm = r(e.emwgpuOnWorkDoneCompleted), Km = r(e.emwgpuOnUncapturedError), Ym = l._wasmCrashCallback = e.wasmCrashCallback, ko = e.crash_reporter_prepare_js_report, Qm = l._get_stack_ptr = e.get_stack_ptr, Zm = l._set_stack_ptr = e.set_stack_ptr, ep = l._get_stack_base = e.get_stack_base, rp = l._get_stack_end = e.get_stack_end, tp = l._set_stack_limits = e.set_stack_limits, To = e.emscripten_stack_set_limits, np = l._fiber_entry = e.fiber_entry, ap = e._emscripten_tls_init, ye = e._emscripten_run_callback_on_thread, ot = e._emscripten_thread_init, Ao = e.__set_thread_state, Bo = e._emscripten_thread_crashed, Eo = e._emscripten_run_js_on_main_thread_done, Fo = e._emscripten_run_js_on_main_thread, Io = e._emscripten_thread_free_data, st = e._emscripten_thread_exit, Do = e._emscripten_check_mailbox, Oo = r(e.memalign), Mo = e.__trap, Ro = e._emscripten_stack_restore, Wo = e._emscripten_stack_alloc, Lo = e.emscripten_stack_get_current, ip = jo = e.__indirect_function_table
         }
         var Le;
 
@@ -7493,7 +7493,7 @@ var createWebClient = (() => {
                 fiber_destroy_js: _o,
                 focus_text_input: qa,
                 getWebGpuTimestampInterval: Wi,
-                get_effective_device_pixel_ratio: Ea,
+                get_effective_device_pixel_ratio: Ba,
                 get_hardware_concurrency: Ji,
                 glActiveTexture: bl,
                 glAttachShader: yl,
@@ -7598,8 +7598,8 @@ var createWebClient = (() => {
                 glUseProgram: f_,
                 glVertexAttribPointer: __,
                 glViewport: p_,
-                has_keyboard: ka,
-                has_mouse: Fa,
+                has_keyboard: Ia,
+                has_mouse: Da,
                 html_text_input_blur: pa,
                 html_text_input_copy_pending_text: ga,
                 html_text_input_focus: va,
@@ -7617,12 +7617,12 @@ var createWebClient = (() => {
                 html_text_input_set_y_alignment: wa,
                 html_text_input_shift_canvas: da,
                 html_text_input_show: Ca,
-                install_pointer_source_tracking: Ia,
-                install_raf_frame_pacing: Da,
-                is_mobile_browser: Oa,
-                is_mouse_sourced_event: Aa,
-                is_touch_mobile: Ma,
-                is_touch_screen_device: Ra,
+                install_pointer_source_tracking: Oa,
+                install_raf_frame_pacing: ka,
+                is_mobile_browser: Fa,
+                is_mouse_sourced_event: Ma,
+                is_touch_mobile: Ta,
+                is_touch_screen_device: Ea,
                 js_copy_keyboard_layout_key: Li,
                 js_external_content_sharing_deliver: ia,
                 js_fetch_file: Zn,
@@ -7634,13 +7634,13 @@ var createWebClient = (() => {
                 js_web_client_start_webtransport_probe: Na,
                 js_web_client_take_webtransport_probe_result: Ja,
                 js_web_client_wasm_cache_state: Ha,
-                mark_raf_frame_ready: Wa,
+                mark_raf_frame_ready: Ra,
                 memory: De,
-                preallocate_emscripten_key_event_buffer: Ba,
+                preallocate_emscripten_key_event_buffer: Wa,
                 presentBrowserFrame: Ri,
                 proc_exit: kr,
                 raf_interval_ms: La,
-                raf_swap_count: ja,
+                raf_swap_count: Aa,
                 random_get: b_,
                 rbxCopyWebCodecsFrameToTexture: Di,
                 rbxGetWebCodecsFrameSizeGL: Fi,
@@ -7677,16 +7677,16 @@ var createWebClient = (() => {
                 read_host_info_string: Ni,
                 report_crash: S_,
                 reset_current_text_input: ti,
-                schedule_main_loop: Pa,
+                schedule_main_loop: ja,
                 set_crash_attribute: k_,
-                set_rafs_per_swap: Ga,
+                set_rafs_per_swap: Pa,
                 set_text_box_horiz_alignment: ai,
                 set_text_box_overlay: Xa,
                 set_text_box_vert_alignment: ni,
                 set_text_color: $a,
                 setup_font: ei,
                 shift_canvas: za,
-                swap_raf_frame_now: Ta,
+                swap_raf_frame_now: Ga,
                 sync_text_and_pos: Qa,
                 update_text_box_rect: ri,
                 wgpuBufferGetSize: T_,
@@ -7822,7 +7822,7 @@ if (isPthread && createWebClient(), typeof WorkerGlobalScope < "u" && globalThis
     try {
         var g = globalThis,
             s = new g.Error().stack;
-        s && ((g._sentryDebugIds = g._sentryDebugIds || {})[s] = "bb972a07-b0b6-5d78-87b1-d0c967d4bacd")
+        s && ((g._sentryDebugIds = g._sentryDebugIds || {})[s] = "ba75eea9-3c40-5e57-bd01-2ca03cc22226")
     } catch (e) {}
 }();
-//# debugId=bb972a07-b0b6-5d78-87b1-d0c967d4bacd
+//# debugId=ba75eea9-3c40-5e57-bd01-2ca03cc22226

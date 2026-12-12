@@ -1,10 +1,10 @@
 {
-    "clientVersionUpload":  "version-a18da18acb61485c",
+    "clientVersionUpload":  "version-1731910c86384bae",
     "shellBuildId":  "49UbS1MIBi6hynTigk28K",
     "shellAssetPrefix":  "/58233e5042d5f9285b4970b4c11b217a60cf7cd7",
     "wasm":  {
-                 "size":  103902972,
-                 "sha256":  "9afa079fbbcef8f08321dcb2de11e04f7a81583026beeaf694fe2199a09b5d2b",
+                 "size":  103909393,
+                 "sha256":  "ae8b91053c7cf1e1a9a2754cf8a4424cf4b9463fa47ae8b0b5f791e64da411bd",
                  "stored":  false
              },
     "shaderPacks":  [
@@ -18,6 +18,6 @@
                         }
                     ],
     "flagsApplication":  "WindowsWebClientApp",
-    "flagsCount":  25652,
-    "fetchedAt":  "2026-12-11T09:22:29.2372135Z"
+    "flagsCount":  25696,
+    "fetchedAt":  "2026-12-12T21:27:50.2234462Z"
 }
