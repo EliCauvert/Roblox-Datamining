@@ -13,6 +13,7 @@ local IconButton = FoundationModule.IconButton
 local IconName = FoundationModule.Enums.IconName
 local IconSize = FoundationModule.Enums.IconSize
 local InputSize = FoundationModule.Enums.InputSize
+local SpatialLayer = FoundationModule.Enums.SpatialLayer
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local UseTokensFunction = FoundationModule.Hooks.useTokens
@@ -52,7 +53,7 @@ local function useElapsedText(ConnectedAt)
 end
 
 return function(p1)
-	-- upvalues: FFlagFriendsCallingIncludeNameRingingStateModule (copy), UseTokensFunction (copy), FriendsCallingParticipantStatus (copy), useElapsedText (copy), ReactModule (copy), View (copy), PassInputThroughModule (copy), HeaderBar (copy), Text (copy), CallParticipantCardModule (copy), IconButton (copy), IconName (copy), InputSize (copy), Icon (copy), IconSize (copy)
+	-- upvalues: FFlagFriendsCallingIncludeNameRingingStateModule (copy), UseTokensFunction (copy), FriendsCallingParticipantStatus (copy), useElapsedText (copy), ReactModule (copy), View (copy), PassInputThroughModule (copy), HeaderBar (copy), SpatialLayer (copy), Text (copy), CallParticipantCardModule (copy), IconButton (copy), IconName (copy), InputSize (copy), Icon (copy), IconSize (copy)
 	local Participant = p1.participants[1]
 	local NoFFlagFriendsCallingIncludeNameRingingStateModule: boolean = p1.isRinging and not FFlagFriendsCallingIncludeNameRingingStateModule
 	local UseTokensResult = UseTokensFunction()
@@ -104,7 +105,8 @@ return function(p1)
 			}, {
 				Bar = ReactModule.createElement(HeaderBar.Root, {
 					hasBackground = false,
-					testId = "friends-calling-pip-header"
+					testId = "friends-calling-pip-header",
+					spatialLayer = SpatialLayer.Base
 				}, {
 					Leading = ReactModule.createElement(HeaderBar.Leading, nil, {
 						Spacer = ReactModule.createElement(View, { tag = "size-1000-1000", ref = UseStateResult2_1 })

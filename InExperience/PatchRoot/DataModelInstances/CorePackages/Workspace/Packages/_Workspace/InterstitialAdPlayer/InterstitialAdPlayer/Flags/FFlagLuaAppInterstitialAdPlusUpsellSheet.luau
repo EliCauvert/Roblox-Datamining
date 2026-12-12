@@ -1,0 +1,3 @@
+﻿local FFlagLuaAppInterstitialAdPlusUpsellModule = require(script.Parent.FFlagLuaAppInterstitialAdPlusUpsell)
+
+return game:DefineFastFlag("LuaAppInterstitialAdPlusUpsellSheet", false) and FFlagLuaAppInterstitialAdPlusUpsellModule

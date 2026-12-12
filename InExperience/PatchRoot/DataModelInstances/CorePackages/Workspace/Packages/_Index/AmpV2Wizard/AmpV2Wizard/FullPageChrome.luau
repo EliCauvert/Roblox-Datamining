@@ -7,15 +7,16 @@ local Text = FoundationModule.Text
 local Divider = FoundationModule.Divider
 local HeaderBar = FoundationModule.HeaderBar
 local IconName = FoundationModule.Enums.IconName
+local SpatialLayer = FoundationModule.Enums.SpatialLayer
 local FFlagAmpV2WizardFullPageHeaderAlignModule = require(AmpV2Wizard.FFlagAmpV2WizardFullPageHeaderAlign)
 local FFlagLuaAppAddTestIdsForArrow = require(Parent.SharedFlags).FFlagLuaAppAddTestIdsForArrow
 
 return function(p1)
-	-- upvalues: ReactModule (copy), HeaderBar (copy), IconName (copy), Text (copy), FFlagLuaAppAddTestIdsForArrow (copy), FFlagAmpV2WizardFullPageHeaderAlignModule (copy), View (copy), Divider (copy)
+	-- upvalues: ReactModule (copy), HeaderBar (copy), SpatialLayer (copy), IconName (copy), Text (copy), FFlagLuaAppAddTestIdsForArrow (copy), FFlagAmpV2WizardFullPageHeaderAlignModule (copy), View (copy), Divider (copy)
 	local OnBack = p1.onBack
 	local OnClose = p1.onClose
 	local Title = p1.title
-	local Element = ReactModule.createElement(HeaderBar.Root, { LayoutOrder = 1 }, {
+	local Element = ReactModule.createElement(HeaderBar.Root, { LayoutOrder = 1, spatialLayer = SpatialLayer.Base }, {
 		Leading = if OnBack == nil and (Title == nil or Title == "") then nil else ReactModule.createElement(HeaderBar.Leading, nil, {
 			Actions = if OnBack == nil then nil else ReactModule.createElement(HeaderBar.Actions, {
 				actions = {

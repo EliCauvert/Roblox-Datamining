@@ -30,7 +30,6 @@ local TelemetryEventType = AnalyticsServiceModule.TelemetryEventType
 local UseAbuseReportAnalyticsFunction = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext).useAbuseReportAnalytics
 local UseLayoutSlotsFunction = require(GenericAbuseReporting.BeduiV2.Components.LayoutSlots).useLayoutSlots
 local FFlagAbuseReportListNodeFullBleedModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportListNodeFullBleed)
-local FFlagAbuseReportImproveErrorEventsModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportImproveErrorEvents)
 local config = {
 	chevron = nil,
 	radio = ListItemInputType.Radio,
@@ -101,7 +100,7 @@ local function ListNodeError(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), UseArTranslationFunction (copy), UseAbuseReportAnalyticsFunction (copy), UseListLoaderFunction (copy), UseLayoutSlotsFunction (copy), FFlagAbuseReportListNodeFullBleedModule (copy), ReactFocusNavigationModule (copy), FocusBehaviorsModule (copy), ScrollToItemModule (copy), TelemetryEventType (copy), FFlagAbuseReportImproveErrorEventsModule (copy), FormatErrorDetailForAnalyticsFunction (copy), DashModule (copy), ListNodeLoading (copy), ListNodeError (copy), Empty (copy), EyebrowModule (copy), View (copy), List (copy), IconName (copy), config (copy), FooterModule (copy), Button (copy), ButtonVariant (copy), FillBehavior (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), UseArTranslationFunction (copy), UseAbuseReportAnalyticsFunction (copy), UseListLoaderFunction (copy), UseLayoutSlotsFunction (copy), FFlagAbuseReportListNodeFullBleedModule (copy), ReactFocusNavigationModule (copy), FocusBehaviorsModule (copy), ScrollToItemModule (copy), TelemetryEventType (copy), FormatErrorDetailForAnalyticsFunction (copy), DashModule (copy), ListNodeLoading (copy), ListNodeError (copy), Empty (copy), EyebrowModule (copy), View (copy), List (copy), IconName (copy), config (copy), FooterModule (copy), Button (copy), ButtonVariant (copy), FillBehavior (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(p1.initialValue or nil)
 	ReactModule.useEffect(function()
@@ -188,12 +187,12 @@ return ReactModule.memo(function(p1)
 		end
 	end, { UseStateResult })
 	ReactModule.useEffect(function()
-		-- upvalues: Error (copy), UseRefResult1 (copy), SendEventFunction (copy), TelemetryEventType (upval), FFlagAbuseReportImproveErrorEventsModule (upval), FormatErrorDetailForAnalyticsFunction (upval)
+		-- upvalues: Error (copy), UseRefResult1 (copy), SendEventFunction (copy), TelemetryEventType (upval), FormatErrorDetailForAnalyticsFunction (upval)
 		if Error and not UseRefResult1.current then
 			UseRefResult1.current = true
 			SendEventFunction({
 				sub_event_type = TelemetryEventType.Error,
-				error_detail = if FFlagAbuseReportImproveErrorEventsModule then FormatErrorDetailForAnalyticsFunction("list: async load failed", Error) else { error_message = "list: async load failed: " .. Error }
+				error_detail = FormatErrorDetailForAnalyticsFunction("list: async load failed", Error)
 			})
 		end
 	end, { Error, SendEventFunction })

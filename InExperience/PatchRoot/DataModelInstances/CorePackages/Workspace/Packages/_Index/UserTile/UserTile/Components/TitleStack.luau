@@ -20,7 +20,6 @@ local Radius = Enums.Radius
 local IconSize = Enums.IconSize
 local IdentityIndicatorSize = Enums.IdentityIndicatorSize
 local FFlagProfilePlatformNewProfileHeader = require(Parent.SharedFlags).FFlagProfilePlatformNewProfileHeader
-local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local FFlagHidePremiumIconography = require(Parent.SharedFlags).FFlagHidePremiumIconography
 local FFlagUserTileTitleStackAddExtraInfo = require(Parent.SharedFlags).FFlagUserTileTitleStackAddExtraInfo
 local FFlagSocialCarouselInGameTitleMarquee = require(Parent.SharedFlags).FFlagSocialCarouselInGameTitleMarquee
@@ -29,7 +28,7 @@ local FFlagTrustedFriendStarEnabled = require(Parent.SharedFlags).FFlagTrustedFr
 local config = { layoutOrder = 2 }
 
 return function(p1)
-	-- upvalues: Llama (copy), config (copy), UseTokensFunction (copy), LayoutModeModule (copy), ReactModule (copy), Image (copy), FFlagSocialCarouselInGameTitleMarquee (copy), FFlagUserTileTitleStackAddExtraInfo (copy), ConstantsModule (copy), FFlagEnableBlackbirdCheck (copy), FFlagHidePremiumIconography (copy), UseLocalizationFunction (copy), TextKeysModule (copy), FFlagTrustedFriendStarEnabled (copy), IconSize (copy), IdentityIndicatorSize (copy), View (copy), Skeleton (copy), Radius (copy), FFlagProfilePlatformNewProfileHeader (copy), Text (copy), VerifiedBadgeModule (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FoundationModule (copy), StateLayerAffordance (copy), Icon (copy)
+	-- upvalues: Llama (copy), config (copy), UseTokensFunction (copy), LayoutModeModule (copy), ReactModule (copy), Image (copy), FFlagSocialCarouselInGameTitleMarquee (copy), FFlagUserTileTitleStackAddExtraInfo (copy), ConstantsModule (copy), FFlagHidePremiumIconography (copy), UseLocalizationFunction (copy), TextKeysModule (copy), FFlagTrustedFriendStarEnabled (copy), IconSize (copy), IdentityIndicatorSize (copy), View (copy), Skeleton (copy), Radius (copy), FFlagProfilePlatformNewProfileHeader (copy), Text (copy), VerifiedBadgeModule (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FoundationModule (copy), StateLayerAffordance (copy), Icon (copy)
 	local JoinResult = Llama.Dictionary.join(config, p1 or {})
 	local UseTokensResult = UseTokensFunction()
 	local AlignXCenter: string = if JoinResult.layoutMode == LayoutModeModule.compact then "align-x-center" else "align-x-left"
@@ -45,10 +44,10 @@ return function(p1)
 	local FontSizeDelta1 = (JoinResult.subtitleStyle or UseTokensResult.Typography.BodyMedium).FontSize - UseTokensResult.Padding.XSmall * 2
 	local FontSizeDelta2 = (JoinResult.contextualInfoStyle or UseTokensResult.Typography.BodySmall).FontSize - UseTokensResult.Padding.XSmall * 2
 	local FontSizeDelta3 = if FFlagUserTileTitleStackAddExtraInfo then (JoinResult.extraInfoStyle or UseTokensResult.Typography.BodySmall).FontSize - UseTokensResult.Padding.XSmall * 2 else 0
-	local EXTRAINFOSHIMMERWIDTHSCALECOMPACT = nil
 	local TITLESHIMMERWIDTHSCALECOMPACT = nil
 	local SUBTITLESHIMMERWIDTHSCALECOMPACT = nil
 	local CONTEXTUALINFOSHIMMERWIDTHSCALECOMPACT = nil
+	local EXTRAINFOSHIMMERWIDTHSCALECOMPACT = nil
 	
 	if JoinResult.layoutMode == LayoutModeModule.compact then
 		TITLESHIMMERWIDTHSCALECOMPACT = ConstantsModule.TITLE_SHIMMER_WIDTH_SCALE_COMPACT
@@ -64,7 +63,7 @@ return function(p1)
 	local AlignXCenter1: string = if JoinResult.layoutMode == LayoutModeModule.compact then "align-x-center" else "align-x-left"
 	local SizeFull: string = if JoinResult.layoutMode == LayoutModeModule.compact then "size-full-0" else "grow"
 	local CustomTextTruncation = JoinResult.customTextTruncation or Enum.TextTruncate.AtEnd
-	local IsIsRobloxSubscriber = if FFlagEnableBlackbirdCheck then JoinResult.isRobloxSubscriber == true else nil
+	local IsIsRobloxSubscriber = JoinResult.isRobloxSubscriber == true
 	local NoIsIsRobloxSubscriber: boolean = not FFlagHidePremiumIconography and (JoinResult.isPremium and not IsIsRobloxSubscriber)
 	local UseLocalizationResult = UseLocalizationFunction({
 		trustedLabel = TextKeysModule.trustedLabel,

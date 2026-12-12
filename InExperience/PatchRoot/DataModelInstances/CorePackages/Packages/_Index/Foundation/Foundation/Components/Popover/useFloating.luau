@@ -59,7 +59,7 @@ return function(p1, Frame: Frame, Frame1: Frame, Frame2: Frame, p2, Position, p3
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(Vector2.new())
 	local UseBindingResult1, UseBindingResult2_1 = ReactModule.useBinding(true)
 	local UseBindingResult3, UseBindingResult2_2 = ReactModule.useBinding(UDim2.new())
-	local UseBindingResult4, UseBindingResult2_3 = ReactModule.useBinding(Vector2.new())
+	local UseBindingResult4, UseBindingResult2_3 = ReactModule.useBinding(if FlagsModule.FoundationPopoverContentSizingWrapper then Vector2.new(1e999, 1e999) else Vector2.new())
 	local UseBindingResult5, UseBindingResult2_4 = ReactModule.useBinding(Vector2.new())
 	local UseBindingResult6, UseBindingResult2_5 = ReactModule.useBinding(Vector2.new(0, 0))
 	local UseRefResult = ReactModule.useRef(function() end)

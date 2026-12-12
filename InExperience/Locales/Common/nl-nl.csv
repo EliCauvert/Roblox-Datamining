@@ -5136,6 +5136,13 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox heeft je deelname aan deze game {number} uur opgeschort
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox heeft je deelname aan deze game 1 minuut opgeschort
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox heeft je deelname aan deze game {number} minuten opgeschort
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,Je spraakchat heeft de regels overtreden. Na meerdere overtredingen kun je de toegang tot spraakchat verliezen.
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,"Je spraakchat heeft de regels overtreden. Als je je niet aan de regels houdt, kan je spraakchat worden opgeschort."
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,"Je spraakchat heeft de regels overtreden. Als dit opnieuw gebeurt, kun je een langere opschorting krijgen."
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,Houd je aan onze regels
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,Waarschuwing voor spraakchat
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,Spraakchat is voor 1 minuut opgeschort
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,Spraakchat is voor {number} minuten opgeschort
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,Je kunt deze functie niet gebruiken omdat je gedrag de regels van onze community heeft overtreden.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,Je kunt worden geschorst voor het gebruik van deze functie als je de regels van onze community blijft overtreden.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,"Je kunt deze functie niet gebruiken omdat je gedrag de regels van onze community heeft overtreden. Als je de regels opnieuw overtreedt, kun je worden verbannen."
@@ -5143,6 +5150,8 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,We hebben je ver
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,Je kunt de toegang verliezen tot {abuseVector}
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,{abuseVector} voor 1 minuut opgeschort
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,{abuseVector} voor {number} minuten opgeschort
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,Hebben we een fout gemaakt? {startLink}Dien een bezwaar in{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,Hebben we een fout gemaakt? {startLink}Stuur feedback{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,Een bericht delen
 Feature.UniversalShareSheet.Response.NotSharedMessage,Bericht kan niet worden verzonden

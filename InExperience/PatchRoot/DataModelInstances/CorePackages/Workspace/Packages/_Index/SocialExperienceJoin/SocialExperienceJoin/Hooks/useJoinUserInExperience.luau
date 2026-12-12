@@ -37,11 +37,10 @@ local CentralOverlayModule = require(Parent.CentralOverlay)
 local SetCentralOverlayFunction = CentralOverlayModule.Actions.SetCentralOverlay
 local CloseCentralOverlayFunction = CentralOverlayModule.Thunks.CloseCentralOverlay
 local CentralOverlayType = RobloxAppEnumsModule.CentralOverlayType
-local SocialJoinPassPlaceIdToLaunch = game:DefineFastFlag("SocialJoinPassPlaceIdToLaunch", false)
 local config = { skipFetch = true }
 
 return function(UserId, p1)
-	-- upvalues: UseDispatchFunction (copy), UseRoactServiceFunction (copy), AppSessionService (copy), AppGame (copy), ReactModule (copy), InitializeSocialExperienceJoinAnalyticsModule (copy), UseLocalUserIdFunction (copy), UseGetPresenceByUserIdFunction (copy), config (copy), UseSelectorFunction (copy), NetworkingGamesModule (copy), NetworkStatus (copy), UseAgeCheckUpsellStateModule (copy), SetGamePlaySessionFunction (copy), SessionType (copy), EventNamesModule (copy), FFlagJoinabilityCTARefactor (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (copy), JoinExperienceStatusModule (copy), PromiseModule (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), CloseCentralOverlayFunction (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), PlayabilityStatus (copy), LaunchGameFunction (copy), SocialJoinPassPlaceIdToLaunch (copy), ConstantsModule (copy)
+	-- upvalues: UseDispatchFunction (copy), UseRoactServiceFunction (copy), AppSessionService (copy), AppGame (copy), ReactModule (copy), InitializeSocialExperienceJoinAnalyticsModule (copy), UseLocalUserIdFunction (copy), UseGetPresenceByUserIdFunction (copy), config (copy), UseSelectorFunction (copy), NetworkingGamesModule (copy), NetworkStatus (copy), UseAgeCheckUpsellStateModule (copy), SetGamePlaySessionFunction (copy), SessionType (copy), EventNamesModule (copy), FFlagJoinabilityCTARefactor (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (copy), JoinExperienceStatusModule (copy), PromiseModule (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), CloseCentralOverlayFunction (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), PlayabilityStatus (copy), LaunchGameFunction (copy), ConstantsModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseRoactServiceResult = UseRoactServiceFunction(AppSessionService)
 	local UseRoactServiceResult1 = UseRoactServiceFunction(AppGame)
@@ -68,13 +67,13 @@ return function(UserId, p1)
 	end)
 	local UseAgeCheckUpsellStateModuleResult = UseAgeCheckUpsellStateModule(UseSelectorResult.universeId, p1.onAgeCheckCompletion)
 	local UseResult = ReactModule.useCallback(function(p2)
-		-- upvalues: UseDispatchResult (copy), NetworkingGamesModule (upval), SetGamePlaySessionFunction (upval), UseRoactServiceResult (copy), SessionType (upval), UseMemoResult (copy), EventNamesModule (upval), UseSelectorResult (copy), UserId (copy), UseLocalUserIdResult (copy), FFlagJoinabilityCTARefactor (upval), p1 (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (upval), JoinExperienceStatusModule (upval), PromiseModule (upval), SetCentralOverlayFunction (upval), CentralOverlayType (upval), CloseCentralOverlayFunction (upval), UseAgeCheckUpsellStateModuleResult (copy), AppPage (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), NavigateDownFunction (upval), PlayabilityStatus (upval), LaunchGameFunction (upval), SocialJoinPassPlaceIdToLaunch (upval), UseRoactServiceResult1 (copy), ConstantsModule (upval)
+		-- upvalues: UseDispatchResult (copy), NetworkingGamesModule (upval), SetGamePlaySessionFunction (upval), UseRoactServiceResult (copy), SessionType (upval), UseMemoResult (copy), EventNamesModule (upval), UseSelectorResult (copy), UserId (copy), UseLocalUserIdResult (copy), FFlagJoinabilityCTARefactor (upval), p1 (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (upval), JoinExperienceStatusModule (upval), PromiseModule (upval), SetCentralOverlayFunction (upval), CentralOverlayType (upval), CloseCentralOverlayFunction (upval), UseAgeCheckUpsellStateModuleResult (copy), AppPage (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), NavigateDownFunction (upval), PlayabilityStatus (upval), LaunchGameFunction (upval), UseRoactServiceResult1 (copy), ConstantsModule (upval)
 		local function _(p3)
 			-- upvalues: UseDispatchResult (upval), NetworkingGamesModule (upval)
 			return UseDispatchResult(NetworkingGamesModule.GetExperiencesDetails.API({ p3 }))
 		end
 		
-		local function v47(UniverseId)
+		local function v46(UniverseId)
 			-- upvalues: UseDispatchResult (upval), NetworkingGamesModule (upval)
 			return UseDispatchResult(NetworkingGamesModule.GetExperiencesProductInfo.API({ UniverseId }))
 		end
@@ -100,8 +99,8 @@ return function(UserId, p1)
 			end
 		end
 		
-		local function v49()
-			-- upvalues: JoinExperienceStatusModule (upval), SetGamePlaySessionFunction (upval), UseRoactServiceResult (upval), SessionType (upval), UseMemoResult (upval), EventNamesModule (upval), UseSelectorResult (upval), UserId (upval), UseLocalUserIdResult (upval), FFlagJoinabilityCTARefactor (upval), p2 (copy), p1 (upval), FFlagProfilePlatformImproveGameDetailsAnalytics (upval), PromiseModule (upval), UseDispatchResult (upval), NetworkingGamesModule (upval), v47 (copy), SetCentralOverlayFunction (upval), CentralOverlayType (upval), CloseCentralOverlayFunction (upval), UseAgeCheckUpsellStateModuleResult (upval)
+		local function v48()
+			-- upvalues: JoinExperienceStatusModule (upval), SetGamePlaySessionFunction (upval), UseRoactServiceResult (upval), SessionType (upval), UseMemoResult (upval), EventNamesModule (upval), UseSelectorResult (upval), UserId (upval), UseLocalUserIdResult (upval), FFlagJoinabilityCTARefactor (upval), p2 (copy), p1 (upval), FFlagProfilePlatformImproveGameDetailsAnalytics (upval), PromiseModule (upval), UseDispatchResult (upval), NetworkingGamesModule (upval), v46 (copy), SetCentralOverlayFunction (upval), CentralOverlayType (upval), CloseCentralOverlayFunction (upval), UseAgeCheckUpsellStateModuleResult (upval)
 			local PurchaseRequired = JoinExperienceStatusModule.PurchaseRequired;
 			(function(JoinAttemptId)
 				-- upvalues: SetGamePlaySessionFunction (upval), UseRoactServiceResult (upval), SessionType (upval), UseMemoResult (upval), EventNamesModule (upval), UseSelectorResult (upval), UserId (upval), UseLocalUserIdResult (upval), PurchaseRequired (copy), FFlagJoinabilityCTARefactor (upval), p2 (upval), p1 (upval), FFlagProfilePlatformImproveGameDetailsAnalytics (upval)
@@ -120,7 +119,7 @@ return function(UserId, p1)
 					friendId = if FFlagProfilePlatformImproveGameDetailsAnalytics then UserId else nil
 				})
 			end)()
-			PromiseModule.all(UseDispatchResult(NetworkingGamesModule.GetExperiencesDetails.API({ UseSelectorResult.universeId })), v47(UseSelectorResult.universeId)):andThen(function()
+			PromiseModule.all(UseDispatchResult(NetworkingGamesModule.GetExperiencesDetails.API({ UseSelectorResult.universeId })), v46(UseSelectorResult.universeId)):andThen(function()
 				-- upvalues: UseSelectorResult (upval), UseDispatchResult (upval), SetCentralOverlayFunction (upval), CentralOverlayType (upval), CloseCentralOverlayFunction (upval), UseAgeCheckUpsellStateModuleResult (upval)
 				UseDispatchResult(SetCentralOverlayFunction(CentralOverlayType.UnifiedProductPurchaseModal, {
 					productPayload = {
@@ -146,7 +145,7 @@ return function(UserId, p1)
 			end)
 		end
 		
-		local function v50()
+		local function v49()
 			-- upvalues: JoinExperienceStatusModule (upval), SetGamePlaySessionFunction (upval), UseRoactServiceResult (upval), SessionType (upval), UseMemoResult (upval), EventNamesModule (upval), UseSelectorResult (upval), UserId (upval), UseLocalUserIdResult (upval), FFlagJoinabilityCTARefactor (upval), p2 (copy), p1 (upval), FFlagProfilePlatformImproveGameDetailsAnalytics (upval), AppPage (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (upval), NavigateDownFunction (upval)
 			local Unable = JoinExperienceStatusModule.Unable;
 			(function(JoinAttemptId)
@@ -191,9 +190,9 @@ return function(UserId, p1)
 				return Result.responseBody[1].playabilityStatus
 			end)
 		end)(UseSelectorResult.universeId):andThen(function(Result)
-			-- upvalues: PlayabilityStatus (upval), v49 (copy), p1 (upval), JoinExperienceStatusModule (upval), SetGamePlaySessionFunction (upval), UseRoactServiceResult (upval), SessionType (upval), UseMemoResult (upval), EventNamesModule (upval), UseSelectorResult (upval), UserId (upval), UseLocalUserIdResult (upval), FFlagJoinabilityCTARefactor (upval), p2 (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (upval), LaunchGameFunction (upval), SocialJoinPassPlaceIdToLaunch (upval), UseRoactServiceResult1 (upval), ConstantsModule (upval), UseAgeCheckUpsellStateModuleResult (upval), v50 (copy)
+			-- upvalues: PlayabilityStatus (upval), v48 (copy), p1 (upval), JoinExperienceStatusModule (upval), SetGamePlaySessionFunction (upval), UseRoactServiceResult (upval), SessionType (upval), UseMemoResult (upval), EventNamesModule (upval), UseSelectorResult (upval), UserId (upval), UseLocalUserIdResult (upval), FFlagJoinabilityCTARefactor (upval), p2 (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (upval), LaunchGameFunction (upval), UseRoactServiceResult1 (upval), ConstantsModule (upval), UseAgeCheckUpsellStateModuleResult (upval), v49 (copy)
 			if Result == PlayabilityStatus.PurchaseRequired.rawValue() then
-				v49()
+				v48()
 				
 				return
 			end
@@ -202,7 +201,7 @@ return function(UserId, p1)
 					p1.onBeforeJoin()
 				end
 				local Success = JoinExperienceStatusModule.Success
-				LaunchGameFunction(if FFlagJoinabilityCTARefactor and not p2 then UseSelectorResult.rootPlaceId elseif SocialJoinPassPlaceIdToLaunch and UseSelectorResult.placeId ~= "" then UseSelectorResult.placeId else nil, nil, if p2 then { userId = UserId } else nil, UseRoactServiceResult1, p1.joinAttemptOrigin or ConstantsModule.AnalyticsContext.PeopleListInHomePage, function(JoinAttemptId)
+				LaunchGameFunction(if FFlagJoinabilityCTARefactor and not p2 then UseSelectorResult.rootPlaceId elseif UseSelectorResult.placeId == "" then nil else UseSelectorResult.placeId, nil, if p2 then { userId = UserId } else nil, UseRoactServiceResult1, p1.joinAttemptOrigin or ConstantsModule.AnalyticsContext.PeopleListInHomePage, function(JoinAttemptId)
 					-- upvalues: SetGamePlaySessionFunction (upval), UseRoactServiceResult (upval), SessionType (upval), UseMemoResult (upval), EventNamesModule (upval), UseSelectorResult (upval), UserId (upval), UseLocalUserIdResult (upval), Success (copy), FFlagJoinabilityCTARefactor (upval), p2 (upval), p1 (upval), FFlagProfilePlatformImproveGameDetailsAnalytics (upval)
 					SetGamePlaySessionFunction(UseRoactServiceResult, SessionType.StructuralIdentifier.GamePlayFromFriendsList, true)
 					UseMemoResult.fireAnalyticsEvent(EventNamesModule.JoinExperience, {
@@ -226,7 +225,7 @@ return function(UserId, p1)
 				
 				return
 			else
-				v50()
+				v49()
 			end
 		end):catch(function()
 			-- upvalues: JoinExperienceStatusModule (upval), SetGamePlaySessionFunction (upval), UseRoactServiceResult (upval), SessionType (upval), UseMemoResult (upval), EventNamesModule (upval), UseSelectorResult (upval), UserId (upval), UseLocalUserIdResult (upval), FFlagJoinabilityCTARefactor (upval), p2 (copy), p1 (upval), FFlagProfilePlatformImproveGameDetailsAnalytics (upval)

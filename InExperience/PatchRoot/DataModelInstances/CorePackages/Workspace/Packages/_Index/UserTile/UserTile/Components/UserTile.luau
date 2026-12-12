@@ -9,7 +9,6 @@ local View = FoundationModule.View
 local ControlState = FoundationModule.Enums.ControlState
 local Enums = FoundationModule.Enums
 local LayoutModeModule = require(script.Parent.Parent.Enums.LayoutMode)
-local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local FFlagSocialCarouselInGamePlayIcon = require(Parent.SharedFlags).FFlagSocialCarouselInGamePlayIcon
 local FFlagUserTileTitleStackAddExtraInfo = require(Parent.SharedFlags).FFlagUserTileTitleStackAddExtraInfo
 local FFlagTrustedFriendStarEnabled = require(Parent.SharedFlags).FFlagTrustedFriendStarEnabled
@@ -17,7 +16,7 @@ local FFlagUserListXSmallRow = require(Parent.SharedFlags).FFlagUserListXSmallRo
 local FFlagProfilePlatformUniformIdentityBadgeSize = require(Parent.SharedFlags).FFlagProfilePlatformUniformIdentityBadgeSize
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FFlagTrustedFriendStarEnabled (copy), ControlState (copy), View (copy), LayoutModeModule (copy), Enums (copy), FFlagSocialCarouselInGamePlayIcon (copy), FFlagUserListXSmallRow (copy), AvatarPileModule (copy), AvatarModule (copy), TitleStackModule (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FFlagEnableBlackbirdCheck (copy), FFlagUserTileTitleStackAddExtraInfo (copy)
+	-- upvalues: ReactModule (copy), FFlagTrustedFriendStarEnabled (copy), ControlState (copy), View (copy), LayoutModeModule (copy), Enums (copy), FFlagSocialCarouselInGamePlayIcon (copy), FFlagUserListXSmallRow (copy), AvatarPileModule (copy), AvatarModule (copy), TitleStackModule (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FFlagUserTileTitleStackAddExtraInfo (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local HasOnActivated = p1.onActivated ~= nil
 	local IsShowInsignia: boolean = FFlagTrustedFriendStarEnabled and p1.showInsignia == true
@@ -90,7 +89,7 @@ return function(p1)
 			isTrustedConnection = p1.isTrustedConnection,
 			trustedConnectionIndicatorEnabled = p1.trustedConnectionIndicatorEnabled,
 			shouldShowUnfilteredChatIndicator = p1.shouldShowUnfilteredChatIndicator,
-			isRobloxSubscriber = if FFlagEnableBlackbirdCheck then p1.isRobloxSubscriber else nil,
+			isRobloxSubscriber = p1.isRobloxSubscriber,
 			extraInfo = p1.extraInfo,
 			isExtraInfoLoading = if FFlagUserTileTitleStackAddExtraInfo then p1.isExtraInfoLoading else nil,
 			extraInfoStyle = p1.extraInfoStyle,

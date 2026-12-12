@@ -18,6 +18,7 @@
 	FFlagMeProfileEntryTooltipVerticalCenter = require(script.FFlagMeProfileEntryTooltipVerticalCenter),
 	FFlagAXAddManageOutfitClickTracking = require(script.FFlagAXAddManageOutfitClickTracking),
 	FFlagAXFavoritesManagerNavEntry = require(script.FFlagAXFavoritesManagerNavEntry),
+	FFlagAXFavoritesSavedAnalytics = require(script.FFlagAXFavoritesSavedAnalytics),
 	FFlagAXItemCardComponentsMemo = require(script.FFlagAXItemCardComponentsMemo),
 	FFlagAXItemCardTitleMaxLines = require(script.FFlagAXItemCardTitleMaxLines),
 	FFlagAXMemoizeEquippedLayeredMakeupAssets = require(script.FFlagAXMemoizeEquippedLayeredMakeupAssets),

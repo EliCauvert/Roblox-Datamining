@@ -7,6 +7,7 @@ local FFlagLuaAppInterstitialAdEndCardModule = require(Parent.Flags.FFlagLuaAppI
 local FFlagLuaAppInterstitialAdEndCardImageModule = require(Parent.Flags.FFlagLuaAppInterstitialAdEndCardImage)
 local FFlagLuaAppInterstitialAdPlayerR1Module = require(Parent.Flags.FFlagLuaAppInterstitialAdPlayerR1)
 local FFlagLuaAppInterstitialAdPlayerR5Module = require(Parent.Flags.FFlagLuaAppInterstitialAdPlayerR5)
+local FFlagLuaAppInterstitialAdPlayerEventsModule = require(Parent.Flags.FFlagLuaAppInterstitialAdPlayerEvents)
 local LuaAppInterstitialAdEndCardAutoJoinSeconds = game:DefineFastInt("LuaAppInterstitialAdEndCardAutoJoinSeconds", 5)
 local LuaAppInterstitialAdBackButtonSeconds = game:DefineFastInt("LuaAppInterstitialAdBackButtonSeconds", 3)
 local LuaAppInterstitialAdStartControlsSeconds = game:DefineFastInt("LuaAppInterstitialAdStartControlsSeconds", 2)
@@ -92,7 +93,8 @@ function AdSessionModule.new(Config)
 		showedEndCard = not FFlagLuaAppInterstitialAdEndCardModule and nil,
 		browserOpenedAt = nil,
 		endCardShownSeconds = if FFlagLuaAppInterstitialAdEndCardModule then 0 else nil,
-		plusGrantAwaitedSince = nil
+		plusGrantAwaitedSince = nil,
+		closeReason = nil
 	}, AdSessionModule))
 end
 
@@ -181,11 +183,15 @@ local function unload(p3, Unload_reason)
 end
 
 local function finish(p3, Failed, Unload_reason, List)
-	-- upvalues: Frozen (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), unload (copy), measure (copy)
+	-- upvalues: FFlagLuaAppInterstitialAdPlayerEventsModule (copy), Frozen (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), unload (copy), measure (copy)
 	if p3.result ~= nil then
 		return {}
 	end
 	p3.result = Failed
+	
+	if FFlagLuaAppInterstitialAdPlayerEventsModule and p3.closeReason == nil then
+		p3.closeReason = Unload_reason
+	end
 	p3.phase = if Failed == Frozen.Cancelled then "Finished" else "Entering"
 	local List1 = {}
 	
@@ -228,12 +234,15 @@ local function finish(p3, Failed, Unload_reason, List)
 	return List1
 end
 
-local function closeEndCard(p4, Completed, End_card_close_reason)
-	-- upvalues: finish (copy), measure (copy)
+local function closeEndCard(p4, Completed, CloseReason)
+	-- upvalues: FFlagLuaAppInterstitialAdPlayerEventsModule (copy), finish (copy), measure (copy)
+	if FFlagLuaAppInterstitialAdPlayerEventsModule and p4.result == nil then
+		p4.closeReason = CloseReason
+	end
 	return (finish(p4, Completed, nil, {
 		(measure(p4, {
 			name = "ImmersiveAdEndCardClose",
-			fields = { end_card_close_reason = End_card_close_reason }
+			fields = { end_card_close_reason = CloseReason }
 		}))
 	}))
 end

@@ -5110,6 +5110,13 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox bu oyuna erişimini {number} saatliğine askıya aldı
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox bu oyuna erişimini 1 dakikalığına askıya aldı
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox bu oyuna erişimini {number} dakikalığına askıya aldı
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,Sesli sohbetin kuralları ihlal etti. Birden fazla ihlalden sonra sesli sohbete erişimini kaybedebilirsin.
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,Sesli sohbetin kuralları ihlal etti. Kurallara uymadığın takdirde sesli sohbetin askıya alınabilir.
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,Sesli sohbetin kuralları ihlal etti. Bu durumun tekrarlanması hâlinde daha uzun süreliğine askıya alınabilirsin.
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,Kurallarımıza uymayı unutma
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,Sesli sohbet uyarısı
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,Sesli sohbet 1 dakikalığına askıya alındı
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,Sesli sohbet {number} dakikalığına askıya alındı
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,Davranışın topluluğumuzun kurallarını ihlal ettiği için bu özelliği kullanamazsın.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,Topluluğumuzun kurallarını ihlal etmeye devam edersen bu özelliği kullanma erişimin askıya alınabilir.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,Davranışın topluluğumuzun kurallarını ihlal ettiği için bu özelliği kullanamazsın. Kuralları tekrar çiğnemen hâlinde engellenebilirsin.
@@ -5117,6 +5124,8 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,{abuseVector} i�
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,{abuseVector} erişimini kaybedebilirsin
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,{abuseVector} 1 dakikalığına askıya alındı
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,{abuseVector} {number} dakikalığına askıya alındı
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,Bir hata mı yaptık? {startLink}İtiraz et{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,Bir hata mı yaptık? {startLink}Geri bildirim gönder{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,Bir mesaj paylaş
 Feature.UniversalShareSheet.Response.NotSharedMessage,Mesaj gönderilemiyor

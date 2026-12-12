@@ -8,6 +8,7 @@ local FFlagBuildAgentAdCampaignCardModule = require(BuildExperience.Flags.FFlagB
 local FFlagBuildExperienceToolDisplaySummaryModule = require(BuildExperience.Flags.FFlagBuildExperienceToolDisplaySummary)
 local GetToolDisplaySummaryFunction = require(script.Parent.toolDisplaySummary).getToolDisplaySummary
 local FFlagBuildExperienceStepListModule = require(BuildExperience.Flags.FFlagBuildExperienceStepList)
+local FFlagBuildExperienceStepTimerServerTimeModule = require(BuildExperience.Flags.FFlagBuildExperienceStepTimerServerTime)
 local StepSentencesModule = if FFlagBuildExperienceStepListModule then require(script.Parent.stepSentences) else nil
 local LocalToolStepsModule = if FFlagBuildExperienceStepListModule then require(script.Parent.localToolSteps) else nil
 local DevProductCallModule = if FFlagBuildExperienceStepListModule then require(script.Parent.devProductCall) else nil
@@ -30,10 +31,10 @@ local config = {
 	devProductByToolCallId = {}
 }
 
-local function contentBlocksToText(AssistantMessage): string
+local function contentBlocksToText(PendingAgentMessageContent): string
 	local List = {}
 	
-	for _, value in AssistantMessage do
+	for _, value in PendingAgentMessageContent do
 		if value.type == "text" and typeof(value.text) == "string" then
 			table.insert(List, value.text)
 		end
@@ -90,6 +91,37 @@ local _ = function(p2)
 	table.sort(List)
 	
 	return List
+end
+
+local _ = function(p3, p4)
+	local EventMetaBySequenceId = p3.eventMetaBySequenceId
+	local EventMetaBySequenceIdEntry = if EventMetaBySequenceId == nil or p4 == nil then nil else EventMetaBySequenceId[p4]
+	
+	return if EventMetaBySequenceIdEntry == nil then nil else EventMetaBySequenceIdEntry.emittedTime
+end
+
+local _ = function(p3, p4: number)
+	local v1 = if p4 == nil then nil else p4 - 1
+	local EventMetaBySequenceId = p3.eventMetaBySequenceId
+	local EventMetaBySequenceIdEntry = if EventMetaBySequenceId == nil or v1 == nil then nil else EventMetaBySequenceId[v1]
+	
+	return if EventMetaBySequenceIdEntry == nil then nil else EventMetaBySequenceIdEntry.emittedTime
+end
+
+local _ = function(p3, p4, p5: number)
+	local v1 = if p5 == nil then nil else p5 - 1
+	local EventMetaBySequenceId = p4.eventMetaBySequenceId
+	local EventMetaBySequenceIdEntry = if EventMetaBySequenceId == nil or v1 == nil then nil else EventMetaBySequenceId[v1]
+	local EmittedTime = if EventMetaBySequenceIdEntry == nil then nil else EventMetaBySequenceIdEntry.emittedTime
+	
+	if p3.kind == "thought" then
+		p3.emittedTime = EmittedTime
+		
+		return
+	end
+	if p3.kind == "tool_call" then
+		p3.emittedTime = EmittedTime
+	end
 end
 
 local function makeTurnActivityItem(p3, ActivitySlot)
@@ -158,11 +190,48 @@ local function getLatestThoughtHeading(p3)
 	return nil
 end
 
-local function getRunningThoughtHeading(p4, LocalToolSteps)
+local function getThinkingStartEmittedTime(p4, p5)
+	-- upvalues: contentBlocksToText (copy)
+	local v1: number? = nil
+	
+	for i, activitySlot in p4.activitySlots do
+		if activitySlot.kind == "agent_message" and activitySlot.text ~= "" and (v1 == nil or v1 < i) then
+			v1 = i
+		end
+	end
+	local PendingAgentMessageSequenceIndex = p4.pendingAgentMessageSequenceIndex
+	
+	if PendingAgentMessageSequenceIndex ~= nil and contentBlocksToText(p4.pendingAgentMessageContent) ~= "" and (v1 == nil or v1 < PendingAgentMessageSequenceIndex) then
+		v1 = PendingAgentMessageSequenceIndex
+	end
+	if v1 == nil then
+		local EventMetaBySequenceId = p4.eventMetaBySequenceId
+		local EventMetaBySequenceIdEntry = if EventMetaBySequenceId == nil or p5 == nil then nil else EventMetaBySequenceId[p5]
+		
+		return if EventMetaBySequenceIdEntry == nil then nil else EventMetaBySequenceIdEntry.emittedTime
+	else
+		local v2 = if v1 == nil then nil else v1 - 1
+		local EventMetaBySequenceId = p4.eventMetaBySequenceId
+		local EventMetaBySequenceIdEntry = if EventMetaBySequenceId == nil or v2 == nil then nil else EventMetaBySequenceId[v2]
+		
+		return if EventMetaBySequenceIdEntry == nil then nil else EventMetaBySequenceIdEntry.emittedTime
+	end
+end
+
+local _ = function(p6, p7, p8, Enabled, StartEmittedTime)
+	-- upvalues: StepSentencesModule (copy)
+	if p6 ~= nil and p8 == nil and Enabled ~= true and not StepSentencesModule.hasSteps(p7) then
+		p6.startEmittedTime = StartEmittedTime
+		
+		return
+	end
+end
+
+local function getRunningThoughtHeading(p6, LocalToolSteps)
 	-- upvalues: StepSentencesModule (copy), SplitThoughtFunction (copy)
 	local Title = nil
-	for i = #p4, 1, -1 do
-		local TurnActivityItem = p4[i]
+	for i = #p6, 1, -1 do
+		local TurnActivityItem = p6[i]
 		
 		if TurnActivityItem.kind ~= "tool_call" then
 			if TurnActivityItem.kind == "thought" then
@@ -199,22 +268,22 @@ local function getItemsNamingTheHeader(ActivityItems, LocalToolSteps)
 	return List
 end
 
-local function makeActiveActivitySummary(ActivityItems, IsLoading, Key, CHATASSISTANTLOADING, Enabled, p5, LocalToolSteps, Enabled1)
+local function makeActiveActivitySummary(ActivityItems, IsLoading, Key, CHATASSISTANTLOADING, Enabled, p7, LocalToolSteps, Enabled1)
 	-- upvalues: FFlagBuildExperienceStepListModule (copy), getItemsNamingTheHeader (copy), GetSummaryToolActivityFunction (copy), FFlagBuildExperienceToolDisplaySummaryModule (copy), FFlagBuildExperienceThoughtStatus (copy), LocalizationStringsModule (copy)
 	if #ActivityItems == 0 and not IsLoading then
 		return nil
 	end
-	local v1: boolean = FFlagBuildExperienceStepListModule and #getItemsNamingTheHeader(ActivityItems, LocalToolSteps) > 0
+	local v3: boolean = FFlagBuildExperienceStepListModule and #getItemsNamingTheHeader(ActivityItems, LocalToolSteps) > 0
 	
-	if v1 and Enabled ~= true then
+	if v3 and Enabled ~= true then
 		CHATASSISTANTLOADING = nil
 	end
 	local Active = if CHATASSISTANTLOADING == nil then GetSummaryToolActivityFunction(if FFlagBuildExperienceStepListModule then getItemsNamingTheHeader(ActivityItems, LocalToolSteps) else ActivityItems, "active") else nil
 	local CHATASSISTANTLOADING1 = CHATASSISTANTLOADING
 	local HasDisplaySummary: boolean = FFlagBuildExperienceToolDisplaySummaryModule and (Active ~= nil and (Active.kind == "tool_call" and Active.displaySummary ~= nil))
 	
-	if FFlagBuildExperienceThoughtStatus and CHATASSISTANTLOADING1 == nil and p5 ~= nil and not HasDisplaySummary then
-		CHATASSISTANTLOADING1 = p5
+	if FFlagBuildExperienceThoughtStatus and CHATASSISTANTLOADING1 == nil and p7 ~= nil and not HasDisplaySummary then
+		CHATASSISTANTLOADING1 = p7
 		Active = nil
 	end
 	if CHATASSISTANTLOADING1 == nil and Active == nil then
@@ -230,7 +299,7 @@ local function makeActiveActivitySummary(ActivityItems, IsLoading, Key, CHATASSI
 		isLoading = IsLoading,
 		isWaitingForLocalTool = Enabled,
 		localToolSteps = LocalToolSteps,
-		hasLabelOverride = if FFlagBuildExperienceStepListModule then CHATASSISTANTLOADING ~= nil or Enabled1 == true and not v1 else nil,
+		hasLabelOverride = if FFlagBuildExperienceStepListModule then CHATASSISTANTLOADING ~= nil or Enabled1 == true and not v3 else nil,
 		ignoresEarlierSteps = if FFlagBuildExperienceStepListModule then Enabled1 else nil
 	}
 end
@@ -247,11 +316,11 @@ local function countActionsInSegments(Segments): number
 	return Total
 end
 
-local function getAnsweredPromptsByToolCallId(p5)
+local function getAnsweredPromptsByToolCallId(p7)
 	-- upvalues: StudioAskUserTool (copy)
 	local t = {}
 	
-	for _, value in StudioAskUserTool.getAnsweredPromptsFromTurnState(p5) do
+	for _, value in StudioAskUserTool.getAnsweredPromptsFromTurnState(p7) do
 		if value.toolCallId ~= nil then
 			local ToolCallId = value.toolCallId
 			
@@ -264,11 +333,11 @@ local function getAnsweredPromptsByToolCallId(p5)
 	return t
 end
 
-local function getCompletedPlansByToolCallId(p6)
+local function getCompletedPlansByToolCallId(p8)
 	-- upvalues: StudioProposePlanTool (copy)
 	local t = {}
 	
-	for _, value in StudioProposePlanTool.getCompletedPlansFromTurnState(p6) do
+	for _, value in StudioProposePlanTool.getCompletedPlansFromTurnState(p8) do
 		if value.toolCallId ~= nil then
 			t[value.toolCallId] = value
 		end
@@ -276,11 +345,11 @@ local function getCompletedPlansByToolCallId(p6)
 	return t
 end
 
-local _ = function(p7, ToolCallId, CallOrder, p8, IsActive, AnswerStackPrompt, PlanProposal, DevProductProposal)
+local _ = function(p9, ToolCallId, CallOrder, p10, IsActive, AnswerStackPrompt, PlanProposal, DevProductProposal)
 	-- upvalues: makeSegmentKey (copy)
 	return {
 		kind = "client_tool",
-		key = makeSegmentKey(p7, "client-tool", ToolCallId, p8),
+		key = makeSegmentKey(p9, "client-tool", ToolCallId, p10),
 		toolCallId = ToolCallId,
 		callOrder = CallOrder,
 		isActive = IsActive,
@@ -290,7 +359,7 @@ local _ = function(p7, ToolCallId, CallOrder, p8, IsActive, AnswerStackPrompt, P
 	}
 end
 
-local _ = function(p7, ToolCallId, Entry)
+local _ = function(p9, ToolCallId, Entry)
 	-- upvalues: makeSegmentKey (copy)
 	return {
 		kind = "client_tool",
@@ -298,22 +367,22 @@ local _ = function(p7, ToolCallId, Entry)
 		answerStackPrompt = nil,
 		planProposal = nil,
 		devProductProposal = nil,
-		key = makeSegmentKey(p7, "client-tool", ToolCallId, 1),
+		key = makeSegmentKey(p9, "client-tool", ToolCallId, 1),
 		toolCallId = ToolCallId,
 		callOrder = Entry[1].callOrder or 0,
 		answeredPrompts = Entry
 	}
 end
 
-local function projectAskUserSegments(p7, p8, ToolCallId, p9, p10)
+local function projectAskUserSegments(p9, p10, ToolCallId, p11, p12)
 	-- upvalues: makeSegmentKey (copy), StudioAskUserTool (copy)
-	local ToolCall = p7.toolCalls[ToolCallId]
+	local ToolCall = p9.toolCalls[ToolCallId]
 	
 	if ToolCall == nil then
 		return {}
 	end
 	local List = {}
-	local AnsweredPrompts = p9[ToolCallId]
+	local AnsweredPrompts = p11[ToolCallId]
 	
 	if AnsweredPrompts ~= nil and #AnsweredPrompts > 0 then
 		return {
@@ -323,7 +392,7 @@ local function projectAskUserSegments(p7, p8, ToolCallId, p9, p10)
 				answerStackPrompt = nil,
 				planProposal = nil,
 				devProductProposal = nil,
-				key = makeSegmentKey(p8, "client-tool", ToolCallId, 1),
+				key = makeSegmentKey(p10, "client-tool", ToolCallId, 1),
 				toolCallId = ToolCallId,
 				callOrder = AnsweredPrompts[1].callOrder or 0,
 				answeredPrompts = AnsweredPrompts
@@ -331,7 +400,7 @@ local function projectAskUserSegments(p7, p8, ToolCallId, p9, p10)
 		}
 	end
 	local ExtractQuestionsFromToolCallResult = StudioAskUserTool.extractQuestionsFromToolCall(ToolCall)
-	local AskUserByToolCallIdEntry = p10.askUserByToolCallId[ToolCallId]
+	local AskUserByToolCallIdEntry = p12.askUserByToolCallId[ToolCallId]
 	
 	if ExtractQuestionsFromToolCallResult == nil or AskUserByToolCallIdEntry == nil then
 		return List
@@ -340,13 +409,13 @@ local function projectAskUserSegments(p7, p8, ToolCallId, p9, p10)
 	for i, Question in ExtractQuestionsFromToolCallResult do
 		Selection = AskUserByToolCallIdEntry.selections[i]
 		
-		if i == AskUserByToolCallIdEntry.currentIndex and not p10.submittedToolCallIds[ToolCallId] then
+		if i == AskUserByToolCallIdEntry.currentIndex and not p12.submittedToolCallIds[ToolCallId] then
 			table.insert(List, {
 				kind = "client_tool",
 				isActive = true,
 				planProposal = nil,
 				devProductProposal = nil,
-				key = makeSegmentKey(p8, "client-tool", ToolCallId, i),
+				key = makeSegmentKey(p10, "client-tool", ToolCallId, i),
 				toolCallId = ToolCallId,
 				callOrder = AskUserByToolCallIdEntry.callOrder,
 				answerStackPrompt = {
@@ -366,7 +435,7 @@ local function projectAskUserSegments(p7, p8, ToolCallId, p9, p10)
 			isActive = false,
 			planProposal = nil,
 			devProductProposal = nil,
-			key = makeSegmentKey(p8, "client-tool", ToolCallId, i),
+			key = makeSegmentKey(p10, "client-tool", ToolCallId, i),
 			toolCallId = ToolCallId,
 			callOrder = AskUserByToolCallIdEntry.callOrder,
 			answerStackPrompt = {
@@ -379,7 +448,7 @@ local function projectAskUserSegments(p7, p8, ToolCallId, p9, p10)
 			}
 		})
 	end
-	if not p10.submittedToolCallIds[ToolCallId] or AskUserByToolCallIdEntry.isSubmitting or #List <= 0 then
+	if not p12.submittedToolCallIds[ToolCallId] or AskUserByToolCallIdEntry.isSubmitting or #List <= 0 then
 		return List
 	end
 	local AnsweredPrompts1 = {}
@@ -394,7 +463,7 @@ local function projectAskUserSegments(p7, p8, ToolCallId, p9, p10)
 			answerStackPrompt = nil,
 			planProposal = nil,
 			devProductProposal = nil,
-			key = makeSegmentKey(p8, "client-tool", ToolCallId, 1),
+			key = makeSegmentKey(p10, "client-tool", ToolCallId, 1),
 			toolCallId = ToolCallId,
 			callOrder = AnsweredPrompts1[1].callOrder or 0,
 			answeredPrompts = AnsweredPrompts1
@@ -402,17 +471,17 @@ local function projectAskUserSegments(p7, p8, ToolCallId, p9, p10)
 	}
 end
 
-local function projectPlanSegments(p11, p12, ToolCallId, p13, p14)
+local function projectPlanSegments(p13, p14, ToolCallId, p15, p16)
 	-- upvalues: makeSegmentKey (copy), StudioProposePlanTool (copy)
-	local ToolCall = p11.toolCalls[ToolCallId]
+	local ToolCall = p13.toolCalls[ToolCallId]
 	
 	if ToolCall == nil then
 		return {}
 	end
-	local PlanProposal = p13[ToolCallId]
+	local PlanProposal = p15[ToolCallId]
 	
 	if PlanProposal == nil then
-		local PlanByToolCallIdEntry = p14.planByToolCallId[ToolCallId]
+		local PlanByToolCallIdEntry = p16.planByToolCallId[ToolCallId]
 		local ExtractPlanFromToolCallResult = StudioProposePlanTool.extractPlanFromToolCall(ToolCall)
 		
 		return if ExtractPlanFromToolCallResult == nil or PlanByToolCallIdEntry == nil then {} else {
@@ -420,10 +489,10 @@ local function projectPlanSegments(p11, p12, ToolCallId, p13, p14)
 				kind = "client_tool",
 				answerStackPrompt = nil,
 				devProductProposal = nil,
-				key = makeSegmentKey(p12, "client-tool", ToolCallId, 1),
+				key = makeSegmentKey(p14, "client-tool", ToolCallId, 1),
 				toolCallId = ToolCallId,
 				callOrder = PlanByToolCallIdEntry.callOrder,
-				isActive = PlanByToolCallIdEntry.isAccepted ~= true and (PlanByToolCallIdEntry.feedbackText == nil and not p14.submittedToolCallIds[ToolCallId]),
+				isActive = PlanByToolCallIdEntry.isAccepted ~= true and (PlanByToolCallIdEntry.feedbackText == nil and not p16.submittedToolCallIds[ToolCallId]),
 				planProposal = {
 					title = ExtractPlanFromToolCallResult.title,
 					isDefaultTitle = ExtractPlanFromToolCallResult.isDefaultTitle,
@@ -443,7 +512,7 @@ local function projectPlanSegments(p11, p12, ToolCallId, p13, p14)
 				isActive = false,
 				answerStackPrompt = nil,
 				devProductProposal = nil,
-				key = makeSegmentKey(p12, "client-tool", ToolCallId, 1),
+				key = makeSegmentKey(p14, "client-tool", ToolCallId, 1),
 				toolCallId = ToolCallId,
 				callOrder = PlanProposal.callOrder or 0,
 				planProposal = PlanProposal
@@ -452,49 +521,49 @@ local function projectPlanSegments(p11, p12, ToolCallId, p13, p14)
 	end
 end
 
-local function projectDevProductSegments(p11, p12, ToolCallId, p13)
+local function projectDevProductSegments(p13, p14, ToolCallId, p15)
 	-- upvalues: makeSegmentKey (copy)
-	if p11.toolCalls[ToolCallId] == nil then
+	if p13.toolCalls[ToolCallId] == nil then
 		return {}
 	else
-		local DevProductByToolCallIdEntry = p13.devProductByToolCallId[ToolCallId]
+		local DevProductByToolCallIdEntry = p15.devProductByToolCallId[ToolCallId]
 		
 		return if DevProductByToolCallIdEntry == nil then {} else {
 			{
 				kind = "client_tool",
 				answerStackPrompt = nil,
 				planProposal = nil,
-				key = makeSegmentKey(p12, "client-tool", ToolCallId, 1),
+				key = makeSegmentKey(p14, "client-tool", ToolCallId, 1),
 				toolCallId = ToolCallId,
 				callOrder = DevProductByToolCallIdEntry.callOrder,
-				isActive = DevProductByToolCallIdEntry.isApproved ~= true and (DevProductByToolCallIdEntry.isRejected ~= true and not p13.submittedToolCallIds[ToolCallId]),
+				isActive = DevProductByToolCallIdEntry.isApproved ~= true and (DevProductByToolCallIdEntry.isRejected ~= true and not p15.submittedToolCallIds[ToolCallId]),
 				devProductProposal = DevProductByToolCallIdEntry
 			}
 		}
 	end
 end
 
-local function projectLocalToolSegments(p11, p12, ToolCallId, p13, p14, p15)
+local function projectLocalToolSegments(p13, p14, ToolCallId, p15, p16, p17)
 	-- upvalues: projectAskUserSegments (copy), projectPlanSegments (copy), FFlagBuildExperienceManageDevProductModule (copy), projectDevProductSegments (copy)
-	local ProjectAskUserSegmentsResult = projectAskUserSegments(p11, p12, ToolCallId, p13, p15)
+	local ProjectAskUserSegmentsResult = projectAskUserSegments(p13, p14, ToolCallId, p15, p17)
 	
 	if #ProjectAskUserSegmentsResult > 0 then
 		return ProjectAskUserSegmentsResult
 	else
-		local ProjectPlanSegmentsResult = projectPlanSegments(p11, p12, ToolCallId, p14, p15)
+		local ProjectPlanSegmentsResult = projectPlanSegments(p13, p14, ToolCallId, p16, p17)
 		
-		return if #ProjectPlanSegmentsResult > 0 then ProjectPlanSegmentsResult elseif FFlagBuildExperienceManageDevProductModule then projectDevProductSegments(p11, p12, ToolCallId, p15) else {}
+		return if #ProjectPlanSegmentsResult > 0 then ProjectPlanSegmentsResult elseif FFlagBuildExperienceManageDevProductModule then projectDevProductSegments(p13, p14, ToolCallId, p17) else {}
 	end
 end
 
-local function getActiveAskUserActivityLabel(p11, ToolCallId, p12)
+local function getActiveAskUserActivityLabel(p13, ToolCallId, p14)
 	-- upvalues: LocalizationStringsModule (copy), StudioAskUserTool (copy), GetAskUserActivityLabelFunction (copy)
-	local AskUserByToolCallIdEntry = p12.askUserByToolCallId[ToolCallId]
-	local ToolCall = p11.toolCalls[ToolCallId]
+	local AskUserByToolCallIdEntry = p14.askUserByToolCallId[ToolCallId]
+	local ToolCall = p13.toolCalls[ToolCallId]
 	
 	if AskUserByToolCallIdEntry == nil or ToolCall == nil then
 		return nil
-	elseif p12.submittedToolCallIds[ToolCallId] then
+	elseif p14.submittedToolCallIds[ToolCallId] then
 		return LocalizationStringsModule.CHAT_ASSISTANT_LOADING
 	else
 		local ExtractQuestionsFromToolCallResult = StudioAskUserTool.extractQuestionsFromToolCall(ToolCall)
@@ -509,40 +578,55 @@ local function getActiveAskUserActivityLabel(p11, ToolCallId, p12)
 	end
 end
 
-local _ = function(p11): boolean
+local _ = function(p13): boolean
 	-- upvalues: FFlagBuildExperienceStepListModule (copy), FFlagBuildExperienceManageDevProductModule (copy), LocalToolStepsModule (copy)
-	return FFlagBuildExperienceStepListModule and (FFlagBuildExperienceManageDevProductModule and LocalToolStepsModule.getDevProductToolName(p11) ~= nil)
+	return FFlagBuildExperienceStepListModule and (FFlagBuildExperienceManageDevProductModule and LocalToolStepsModule.getDevProductToolName(p13) ~= nil)
 end
 
-local function getDevProductStep(ToolCall, p11, IsActiveCall, IsSubmittedToolCallId)
+local function getDevProductStep(ToolCall, p13, IsActiveCall, IsSubmittedToolCallId)
 	-- upvalues: DevProductCallModule (copy), LocalToolStepsModule (copy)
 	local Fields = DevProductCallModule.getFields(ToolCall)
 	
-	return if Fields == nil and p11 == nil and ToolCall.status == "completed" then { isWaiting = false, isFailed = true } else LocalToolStepsModule.fromDevProduct(Fields, p11, IsActiveCall, IsSubmittedToolCallId)
+	return if Fields == nil and p13 == nil and ToolCall.status == "completed" then { isWaiting = false, isFailed = true } else LocalToolStepsModule.fromDevProduct(Fields, p13, IsActiveCall, IsSubmittedToolCallId)
 end
 
-local function projectWorkSegments(p11, TurnKey, p12, NoIsDone)
-	-- upvalues: FFlagBuildExperienceStepListModule (copy), getAnsweredPromptsByToolCallId (copy), getCompletedPlansByToolCallId (copy), makeSegmentKey (copy), makeActiveActivitySummary (copy), getRunningThoughtHeading (copy), FFlagBuildExperienceThoughtStatus (copy), getLatestThoughtHeading (copy), makeCompletedActivitySummary (copy), getItemsNamingTheHeader (copy), contentBlocksToText (copy), makeTurnActivityItem (copy), projectLocalToolSegments (copy), FFlagBuildExperienceManageDevProductModule (copy), LocalToolStepsModule (copy), getDevProductStep (copy), StepSentencesModule (copy), getActiveAskUserActivityLabel (copy)
+local function projectWorkSegments(p13, TurnKey, p14, NoIsDone, StartSequenceId)
+	-- upvalues: FFlagBuildExperienceStepListModule (copy), getAnsweredPromptsByToolCallId (copy), getCompletedPlansByToolCallId (copy), makeSegmentKey (copy), makeActiveActivitySummary (copy), getRunningThoughtHeading (copy), FFlagBuildExperienceThoughtStatus (copy), getLatestThoughtHeading (copy), FFlagBuildExperienceStepTimerServerTimeModule (copy), getThinkingStartEmittedTime (copy), StepSentencesModule (copy), makeCompletedActivitySummary (copy), getItemsNamingTheHeader (copy), contentBlocksToText (copy), makeTurnActivityItem (copy), projectLocalToolSegments (copy), FFlagBuildExperienceManageDevProductModule (copy), LocalToolStepsModule (copy), getDevProductStep (copy), getActiveAskUserActivityLabel (copy)
 	local List = {}
 	local List1 = {}
-	local v1 = nil
+	local v3 = nil
 	local Flag = false
 	local T = if FFlagBuildExperienceStepListModule then {} else nil
 	local T1 = if FFlagBuildExperienceStepListModule then {} else nil
 	local Flag1 = nil
-	local AnsweredPromptsByToolCallId = getAnsweredPromptsByToolCallId(p11)
-	local CompletedPlansByToolCallId = getCompletedPlansByToolCallId(p11)
-	local v2 = nil
+	local AnsweredPromptsByToolCallId = getAnsweredPromptsByToolCallId(p13)
+	local CompletedPlansByToolCallId = getCompletedPlansByToolCallId(p13)
+	local v4 = nil
 	
-	local function flushActivity(p13, PendingAgentMessageSequenceIndex)
-		-- upvalues: FFlagBuildExperienceStepListModule (upval), v2 (ref), makeSegmentKey (upval), TurnKey (copy), List (copy), T (ref), NoIsDone (copy), makeActiveActivitySummary (upval), List1 (ref), v1 (ref), Flag (ref), getRunningThoughtHeading (upval), FFlagBuildExperienceThoughtStatus (upval), getLatestThoughtHeading (upval), Flag1 (ref), makeCompletedActivitySummary (upval), T1 (ref), getItemsNamingTheHeader (upval)
-		local v3 = if FFlagBuildExperienceStepListModule then v2 else nil
-		local SegmentKey = makeSegmentKey(TurnKey, if v3 == nil and p13 then "activity-trailing" else "activity", v3 or (PendingAgentMessageSequenceIndex or #List + 1))
+	local function flushActivity(p15, PendingAgentMessageSequenceIndex)
+		-- upvalues: FFlagBuildExperienceStepListModule (upval), v4 (ref), makeSegmentKey (upval), TurnKey (copy), List (copy), T (ref), NoIsDone (copy), makeActiveActivitySummary (upval), List1 (ref), v3 (ref), Flag (ref), getRunningThoughtHeading (upval), FFlagBuildExperienceThoughtStatus (upval), getLatestThoughtHeading (upval), Flag1 (ref), FFlagBuildExperienceStepTimerServerTimeModule (upval), getThinkingStartEmittedTime (upval), p13 (copy), StartSequenceId (copy), StepSentencesModule (upval), makeCompletedActivitySummary (upval), T1 (ref), getItemsNamingTheHeader (upval)
+		local v5 = if FFlagBuildExperienceStepListModule then v4 else nil
+		local SegmentKey = makeSegmentKey(TurnKey, if v5 == nil and p15 then "activity-trailing" else "activity", v5 or (PendingAgentMessageSequenceIndex or #List + 1))
 		local T2 = if FFlagBuildExperienceStepListModule and T ~= nil and next(T) ~= nil then T else nil
-		local ActiveActivitySummary = if NoIsDone and p13 then makeActiveActivitySummary(List1, true, SegmentKey, v1, Flag, if FFlagBuildExperienceStepListModule then getRunningThoughtHeading(List1, T2) elseif FFlagBuildExperienceThoughtStatus then getLatestThoughtHeading(List1) else nil, T2, Flag1) else makeCompletedActivitySummary(List1, SegmentKey, FFlagBuildExperienceStepListModule and NoIsDone, T2)
+		local CompletedActivitySummary = nil
 		
-		if ActiveActivitySummary ~= nil then
-			table.insert(List, ActiveActivitySummary)
+		if NoIsDone and p15 then
+			CompletedActivitySummary = makeActiveActivitySummary(List1, true, SegmentKey, v3, Flag, if FFlagBuildExperienceStepListModule then getRunningThoughtHeading(List1, T2) elseif FFlagBuildExperienceThoughtStatus then getLatestThoughtHeading(List1) else nil, T2, Flag1)
+			
+			if FFlagBuildExperienceStepTimerServerTimeModule then
+				local List2 = List1
+				local Flag2 = Flag1
+				local ThinkingStartEmittedTime = getThinkingStartEmittedTime(p13, StartSequenceId)
+				
+				if CompletedActivitySummary ~= nil and T2 == nil and Flag2 ~= true and not StepSentencesModule.hasSteps(List2) then
+					CompletedActivitySummary.startEmittedTime = ThinkingStartEmittedTime
+				end
+			end
+		else
+			CompletedActivitySummary = makeCompletedActivitySummary(List1, SegmentKey, FFlagBuildExperienceStepListModule and NoIsDone, T2)
+		end
+		if CompletedActivitySummary ~= nil then
+			table.insert(List, CompletedActivitySummary)
 		end
 		if FFlagBuildExperienceStepListModule and T1 ~= nil then
 			for _, value in T1 do
@@ -551,25 +635,25 @@ local function projectWorkSegments(p11, TurnKey, p12, NoIsDone)
 			T1 = {}
 			T = {}
 		end
-		if FFlagBuildExperienceStepListModule and ActiveActivitySummary ~= nil and #getItemsNamingTheHeader(List1, T2) > 0 then
+		if FFlagBuildExperienceStepListModule and CompletedActivitySummary ~= nil and #getItemsNamingTheHeader(List1, T2) > 0 then
 			Flag1 = nil
 		end
 		List1 = {}
-		v2 = nil
-		v1 = nil
+		v4 = nil
+		v3 = nil
 		Flag = false
 	end
 	
-	local ContentBlocksToTextResult = contentBlocksToText(p11.pendingAgentMessageContent)
+	local ContentBlocksToTextResult = contentBlocksToText(p13.pendingAgentMessageContent)
 	local Flag2 = false
 	
 	local function emitPendingAgentMessage()
-		-- upvalues: Flag2 (ref), ContentBlocksToTextResult (copy), flushActivity (copy), p11 (copy), makeSegmentKey (upval), TurnKey (copy), List (copy)
+		-- upvalues: Flag2 (ref), ContentBlocksToTextResult (copy), flushActivity (copy), p13 (copy), makeSegmentKey (upval), TurnKey (copy), List (copy)
 		Flag2 = true
 		
 		if ContentBlocksToTextResult == "" then return end
-		flushActivity(false, p11.pendingAgentMessageSequenceIndex)
-		local PendingAgentMessage = if p11.pendingAgentMessageSequenceIndex == nil then makeSegmentKey(TurnKey, "pending-agent-message") else makeSegmentKey(TurnKey, "agent-message", p11.pendingAgentMessageSequenceIndex)
+		flushActivity(false, p13.pendingAgentMessageSequenceIndex)
+		local PendingAgentMessage = if p13.pendingAgentMessageSequenceIndex == nil then makeSegmentKey(TurnKey, "pending-agent-message") else makeSegmentKey(TurnKey, "agent-message", p13.pendingAgentMessageSequenceIndex)
 		local Config = if ContentBlocksToTextResult == "" then nil else {
 			kind = "agent_message",
 			isError = nil,
@@ -585,18 +669,18 @@ local function projectWorkSegments(p11, TurnKey, p12, NoIsDone)
 	
 	local List2 = {}
 	
-	for activitySlot in p11.activitySlots do
+	for activitySlot in p13.activitySlots do
 		table.insert(List2, activitySlot)
 	end
 	table.sort(List2)
 	
 	for _, value in List2 do
-		local PendingAgentMessageSequenceIndex = p11.pendingAgentMessageSequenceIndex
+		local PendingAgentMessageSequenceIndex = p13.pendingAgentMessageSequenceIndex
 		
 		if FFlagBuildExperienceThoughtStatus and not Flag2 and PendingAgentMessageSequenceIndex ~= nil and PendingAgentMessageSequenceIndex < value then
 			emitPendingAgentMessage()
 		end
-		local ActivitySlot = p11.activitySlots[value]
+		local ActivitySlot = p13.activitySlots[value]
 		
 		if ActivitySlot.kind == "agent_message" then
 			flushActivity(false, value)
@@ -614,18 +698,30 @@ local function projectWorkSegments(p11, TurnKey, p12, NoIsDone)
 				table.insert(List, Config)
 			end
 		elseif FFlagBuildExperienceThoughtStatus and ActivitySlot.kind == "thought" then
-			local TurnActivityItem = makeTurnActivityItem(p11, ActivitySlot)
+			local TurnActivityItem = makeTurnActivityItem(p13, ActivitySlot)
 			
 			if TurnActivityItem ~= nil then
+				if FFlagBuildExperienceStepTimerServerTimeModule then
+					local ValueDelta = if value == nil then nil else value - 1
+					local EventMetaBySequenceId = p13.eventMetaBySequenceId
+					local EventMetaBySequenceIdEntry = if EventMetaBySequenceId == nil or ValueDelta == nil then nil else EventMetaBySequenceId[ValueDelta]
+					local EmittedTime = if EventMetaBySequenceIdEntry == nil then nil else EventMetaBySequenceIdEntry.emittedTime
+					
+					if TurnActivityItem.kind == "thought" then
+						TurnActivityItem.emittedTime = EmittedTime
+					elseif TurnActivityItem.kind == "tool_call" then
+						TurnActivityItem.emittedTime = EmittedTime
+					end
+				end
 				table.insert(List1, TurnActivityItem)
-				v2 = v2 or value
+				v4 = v4 or value
 			end
 		elseif ActivitySlot.kind == "tool_call" then
-			local ProjectLocalToolSegmentsResult = projectLocalToolSegments(p11, TurnKey, ActivitySlot.toolCallId, AnsweredPromptsByToolCallId, CompletedPlansByToolCallId, p12)
-			local ToolCall = if FFlagBuildExperienceStepListModule then p11.toolCalls[ActivitySlot.toolCallId] else nil
+			local ProjectLocalToolSegmentsResult = projectLocalToolSegments(p13, TurnKey, ActivitySlot.toolCallId, AnsweredPromptsByToolCallId, CompletedPlansByToolCallId, p14)
+			local ToolCall = if FFlagBuildExperienceStepListModule then p13.toolCalls[ActivitySlot.toolCallId] else nil
 			local HasDevProductToolName: boolean = FFlagBuildExperienceStepListModule and (FFlagBuildExperienceManageDevProductModule and LocalToolStepsModule.getDevProductToolName(ToolCall) ~= nil)
 			local HasDevProductToolName1: boolean = FFlagBuildExperienceStepListModule and (#ProjectLocalToolSegmentsResult == 0 and (HasDevProductToolName or LocalToolStepsModule.getPromptToolName(ToolCall) ~= nil))
-			local TurnActivityItem = if FFlagBuildExperienceStepListModule and (HasDevProductToolName1 or #ProjectLocalToolSegmentsResult > 0) then makeTurnActivityItem(p11, ActivitySlot) else nil
+			local TurnActivityItem = if FFlagBuildExperienceStepListModule and (HasDevProductToolName1 or #ProjectLocalToolSegmentsResult > 0) then makeTurnActivityItem(p13, ActivitySlot) else nil
 			
 			if TurnActivityItem == nil then
 				if #ProjectLocalToolSegmentsResult > 0 then
@@ -639,23 +735,35 @@ local function projectWorkSegments(p11, TurnKey, p12, NoIsDone)
 						end
 					end
 					if NoIsDone then
-						local TurnActivityItem1 = makeTurnActivityItem(p11, ActivitySlot)
+						local TurnActivityItem1 = makeTurnActivityItem(p13, ActivitySlot)
 						
 						if TurnActivityItem1 ~= nil then
 							table.insert(List1, TurnActivityItem1)
 						end
-						v1 = getActiveAskUserActivityLabel(p11, ActivitySlot.toolCallId, p12)
+						v3 = getActiveAskUserActivityLabel(p13, ActivitySlot.toolCallId, p14)
 						
 						if FFlagBuildExperienceStepListModule then
 							Flag1 = true
 						end
 					end
 				else
-					local TurnActivityItem2 = makeTurnActivityItem(p11, ActivitySlot)
+					local TurnActivityItem2 = makeTurnActivityItem(p13, ActivitySlot)
 					
 					if TurnActivityItem2 ~= nil then
+						if FFlagBuildExperienceStepTimerServerTimeModule then
+							local ValueDelta = if value == nil then nil else value - 1
+							local EventMetaBySequenceId = p13.eventMetaBySequenceId
+							local EventMetaBySequenceIdEntry = if EventMetaBySequenceId == nil or ValueDelta == nil then nil else EventMetaBySequenceId[ValueDelta]
+							local EmittedTime = if EventMetaBySequenceIdEntry == nil then nil else EventMetaBySequenceIdEntry.emittedTime
+							
+							if TurnActivityItem2.kind == "thought" then
+								TurnActivityItem2.emittedTime = EmittedTime
+							elseif TurnActivityItem2.kind == "tool_call" then
+								TurnActivityItem2.emittedTime = EmittedTime
+							end
+						end
 						table.insert(List1, TurnActivityItem2)
-						v2 = v2 or value
+						v4 = v4 or value
 					end
 				end
 			else
@@ -665,8 +773,8 @@ local function projectWorkSegments(p11, TurnKey, p12, NoIsDone)
 					TurnActivityItem.title = DevProductToolName
 				end
 				table.insert(List1, TurnActivityItem)
-				v2 = v2 or value
-				local DevProductStep = if HasDevProductToolName then getDevProductStep(ToolCall, ProjectLocalToolSegmentsResult[1], NoIsDone and StepSentencesModule.isActiveCall(TurnActivityItem), p12.submittedToolCallIds[ActivitySlot.toolCallId] == true) elseif #ProjectLocalToolSegmentsResult > 0 then LocalToolStepsModule.fromSegments(ProjectLocalToolSegmentsResult) else {
+				v4 = v4 or value
+				local DevProductStep = if HasDevProductToolName then getDevProductStep(ToolCall, ProjectLocalToolSegmentsResult[1], NoIsDone and StepSentencesModule.isActiveCall(TurnActivityItem), p14.submittedToolCallIds[ActivitySlot.toolCallId] == true) elseif #ProjectLocalToolSegmentsResult > 0 then LocalToolStepsModule.fromSegments(ProjectLocalToolSegmentsResult) else {
 					isWaiting = StepSentencesModule.isActiveCall(TurnActivityItem)
 				}
 				T[ActivitySlot.toolCallId] = DevProductStep
@@ -685,7 +793,7 @@ local function projectWorkSegments(p11, TurnKey, p12, NoIsDone)
 					end
 				end
 				if NoIsDone then
-					v1 = getActiveAskUserActivityLabel(p11, ActivitySlot.toolCallId, p12)
+					v3 = getActiveAskUserActivityLabel(p13, ActivitySlot.toolCallId, p14)
 					Flag1 = true
 				end
 				if #t > 0 then
@@ -706,7 +814,7 @@ local function projectWorkSegments(p11, TurnKey, p12, NoIsDone)
 	return List
 end
 
-local function makeTurnWorkSegment(TurnKey, Segments, EventMetaBySequenceId, StartSequenceId, EndSequenceId, p14)
+local function makeTurnWorkSegment(TurnKey, Segments, EventMetaBySequenceId, StartSequenceId, EndSequenceId, p16)
 	-- upvalues: countActionsInSegments (copy), LocalizationStringsModule (copy), makeSegmentKey (copy)
 	if #Segments == 0 then
 		return nil
@@ -725,7 +833,7 @@ local function makeTurnWorkSegment(TurnKey, Segments, EventMetaBySequenceId, Sta
 		
 		if _DateTime ~= nil and _DateTime1 ~= nil then
 			local UnixTimestampMillisRatio = (_DateTime1.UnixTimestampMillis - _DateTime.UnixTimestampMillis) / 1000
-			Largest = if p14 == nil then UnixTimestampMillisRatio else math.max(0, UnixTimestampMillisRatio - p14)
+			Largest = if p16 == nil then UnixTimestampMillisRatio else math.max(0, UnixTimestampMillisRatio - p16)
 		end
 	end
 	if Largest == nil and CountActionsInSegmentsResult == 0 then
@@ -741,9 +849,9 @@ local function makeTurnWorkSegment(TurnKey, Segments, EventMetaBySequenceId, Sta
 	}
 end
 
-local function addTerminalAssistantMessageSegments(List, p14, TurnKey)
+local function addTerminalAssistantMessageSegments(List, p16, TurnKey)
 	-- upvalues: getAssistantMessageTexts (copy), makeSegmentKey (copy)
-	for i, Text in getAssistantMessageTexts(p14) do
+	for i, Text in getAssistantMessageTexts(p16) do
 		local TerminalAgentMessage = makeSegmentKey(TurnKey, "terminal-agent-message", i)
 		local Config = if Text == "" then nil else {
 			kind = "agent_message",
@@ -759,21 +867,21 @@ local function addTerminalAssistantMessageSegments(List, p14, TurnKey)
 	end
 end
 
-local function addAgentAdCampaignCardSegments(List, p15, TurnKey)
+local function addAgentAdCampaignCardSegments(List, p17, TurnKey)
 	-- upvalues: AdCampaignEligibilityToolModule (copy), makeSegmentKey (copy)
 	local t = {}
 	local List1 = {}
 	
-	for activitySlot in p15.activitySlots do
+	for activitySlot in p17.activitySlots do
 		table.insert(List1, activitySlot)
 	end
 	table.sort(List1)
 	
 	for _, value in List1 do
-		local ActivitySlot = p15.activitySlots[value]
+		local ActivitySlot = p17.activitySlots[value]
 		
 		if ActivitySlot.kind == "tool_call" then
-			local ToolCall = p15.toolCalls[ActivitySlot.toolCallId]
+			local ToolCall = p17.toolCalls[ActivitySlot.toolCallId]
 			
 			if AdCampaignEligibilityToolModule.isCompletedEligibilityToolCall(ToolCall) and not t[ToolCall.toolCallId] then
 				t[ToolCall.toolCallId] = true
@@ -792,30 +900,30 @@ local function addAgentAdCampaignCardSegments(List, p15, TurnKey)
 	end
 end
 
-local function projectTurnSegments(p16, p17, OptimisticLocalTools)
-	-- upvalues: projectWorkSegments (copy), GetLocalToolWaitSecondsFunction (copy), makeTurnWorkSegment (copy), addTerminalAssistantMessageSegments (copy), FFlagBuildAgentAdCampaignCardModule (copy), addAgentAdCampaignCardSegments (copy), LocalizationStringsModule (copy), makeSegmentKey (copy), ASSISTANTSTOPPEDTEXT (copy), PublishToolUtils (copy)
+local function projectTurnSegments(p18, p19, OptimisticLocalTools)
+	-- upvalues: projectWorkSegments (copy), FFlagBuildExperienceStepTimerServerTimeModule (copy), GetLocalToolWaitSecondsFunction (copy), makeTurnWorkSegment (copy), addTerminalAssistantMessageSegments (copy), FFlagBuildAgentAdCampaignCardModule (copy), addAgentAdCampaignCardSegments (copy), LocalizationStringsModule (copy), makeSegmentKey (copy), ASSISTANTSTOPPEDTEXT (copy), PublishToolUtils (copy)
 	local TurnKey = nil
-	if p17.turnKey == nil then
-		local SessionId = p17.sessionId or (if p16 == nil then "pending-session" else p16.sessionId)
-		local SequenceId = if p17.turnFeedbackIds == nil or typeof(p17.turnFeedbackIds) == "function" then nil else p17.turnFeedbackIds.sequenceId
+	if p19.turnKey == nil then
+		local SessionId = p19.sessionId or (if p18 == nil then "pending-session" else p18.sessionId)
+		local SequenceId = if p19.turnFeedbackIds == nil or typeof(p19.turnFeedbackIds) == "function" then nil else p19.turnFeedbackIds.sequenceId
 		TurnKey = if SequenceId == nil then SessionId else `{SessionId}:{SequenceId}`
 	else
-		TurnKey = p17.turnKey
+		TurnKey = p19.turnKey
 	end
 	local List = {}
-	local TurnWorkSegment = makeTurnWorkSegment(TurnKey, projectWorkSegments(p16, TurnKey, OptimisticLocalTools, not p16.isDone), p16.eventMetaBySequenceId, p17.startSequenceId, p17.endSequenceId, (GetLocalToolWaitSecondsFunction(p16)))
+	local TurnWorkSegment = makeTurnWorkSegment(TurnKey, projectWorkSegments(p18, TurnKey, OptimisticLocalTools, not p18.isDone, if FFlagBuildExperienceStepTimerServerTimeModule then p19.startSequenceId else nil), p18.eventMetaBySequenceId, p19.startSequenceId, p19.endSequenceId, (GetLocalToolWaitSecondsFunction(p18)))
 	
 	if TurnWorkSegment ~= nil then
 		table.insert(List, TurnWorkSegment)
 	end
-	addTerminalAssistantMessageSegments(List, p16, TurnKey)
+	addTerminalAssistantMessageSegments(List, p18, TurnKey)
 	
 	if FFlagBuildAgentAdCampaignCardModule then
-		addAgentAdCampaignCardSegments(List, p16, TurnKey)
+		addAgentAdCampaignCardSegments(List, p18, TurnKey)
 	end
-	if p16.status == "failed" or p16.stopReason == "error" then
+	if p18.status == "failed" or p18.stopReason == "error" then
 		local CHATASSISTANTRESPONSEFAILED = LocalizationStringsModule.CHAT_ASSISTANT_RESPONSE_FAILED
-		local ErrorCode = p16.errorCode
+		local ErrorCode = p18.errorCode
 		local Failure = makeSegmentKey(TurnKey, "failure")
 		local Config = if CHATASSISTANTRESPONSEFAILED == "" then nil else {
 			kind = "agent_message",
@@ -828,7 +936,7 @@ local function projectTurnSegments(p16, p17, OptimisticLocalTools)
 		if Config ~= nil then
 			table.insert(List, Config)
 		end
-	elseif p16.status == "cancelled" or p16.stopReason == "cancelled" then
+	elseif p18.status == "cancelled" or p18.stopReason == "cancelled" then
 		local Cancelled = makeSegmentKey(TurnKey, "cancelled")
 		local Config = if ASSISTANTSTOPPEDTEXT == "" then nil else {
 			kind = "agent_message",
@@ -842,7 +950,7 @@ local function projectTurnSegments(p16, p17, OptimisticLocalTools)
 			table.insert(List, Config)
 		end
 	end
-	if p16.isDone and PublishToolUtils.includesPublishPlaceTool(p16) and p17.showPlaytestCta == true then
+	if p18.isDone and PublishToolUtils.includesPublishPlaceTool(p18) and p19.showPlaytestCta == true then
 		table.insert(List, {
 			kind = "playtest_cta",
 			key = makeSegmentKey(TurnKey, "playtest-cta")
@@ -852,27 +960,27 @@ local function projectTurnSegments(p16, p17, OptimisticLocalTools)
 end
 
 return {
-	getFinalAssistantMessageText = function(p16)
+	getFinalAssistantMessageText = function(p18)
 		-- upvalues: getAssistantMessageTexts (copy)
-		local AssistantMessageTexts = getAssistantMessageTexts(p16)
+		local AssistantMessageTexts = getAssistantMessageTexts(p18)
 		
 		return AssistantMessageTexts[#AssistantMessageTexts]
 	end,
-	projectActiveTurnSegments = function(p16, p17)
+	projectActiveTurnSegments = function(p18, p19)
 		-- upvalues: projectTurnSegments (copy), config (copy)
-		return (projectTurnSegments(p16, p17 or {}, if p17 and p17.optimisticLocalTools then p17.optimisticLocalTools else config))
+		return (projectTurnSegments(p18, p19 or {}, if p19 and p19.optimisticLocalTools then p19.optimisticLocalTools else config))
 	end,
-	projectLoadingTurnSegments = function(p16)
+	projectLoadingTurnSegments = function(p18)
 		-- upvalues: makeActiveActivitySummary (copy), makeSegmentKey (copy), countActionsInSegments (copy), LocalizationStringsModule (copy)
 		local TurnKey = nil
-		if p16 == nil then
+		if p18 == nil then
 			TurnKey = "loading"
-		elseif p16.turnKey == nil then
-			local SessionId = p16.sessionId or "pending-session"
-			local SequenceId = if p16.turnFeedbackIds == nil or typeof(p16.turnFeedbackIds) == "function" then nil else p16.turnFeedbackIds.sequenceId
+		elseif p18.turnKey == nil then
+			local SessionId = p18.sessionId or "pending-session"
+			local SequenceId = if p18.turnFeedbackIds == nil or typeof(p18.turnFeedbackIds) == "function" then nil else p18.turnFeedbackIds.sequenceId
 			TurnKey = if SequenceId == nil then SessionId else `{SessionId}:{SequenceId}`
 		else
-			TurnKey = p16.turnKey
+			TurnKey = p18.turnKey
 		end
 		local ActiveActivitySummary = makeActiveActivitySummary({}, true, makeSegmentKey(TurnKey, "activity-trailing"), nil)
 		local Segments = {}
@@ -880,9 +988,9 @@ return {
 		if ActiveActivitySummary ~= nil then
 			table.insert(Segments, ActiveActivitySummary)
 		end
-		local v4 = nil
+		local v6 = nil
 		if #Segments == 0 then
-			v4 = nil
+			v6 = nil
 		else
 			local CountActionsInSegmentsResult = countActionsInSegments(Segments)
 			local CHATTURNACTIVITY = nil
@@ -891,7 +999,7 @@ return {
 			if WorkedDurationSeconds == nil and CountActionsInSegmentsResult == 0 then
 				CHATTURNACTIVITY = LocalizationStringsModule.CHAT_TURN_ACTIVITY
 			end
-			v4 = {
+			v6 = {
 				kind = "turn_work",
 				key = makeSegmentKey(TurnKey, "work"),
 				label = CHATTURNACTIVITY,
@@ -900,19 +1008,19 @@ return {
 				workedDurationSeconds = WorkedDurationSeconds
 			}
 		end
-		return if v4 == nil then {} else { v4 }
+		return if v6 == nil then {} else { v6 }
 	end,
-	projectSetupErrorSegments = function(Text, p16)
+	projectSetupErrorSegments = function(Text, p18)
 		-- upvalues: makeSegmentKey (copy)
 		local TurnKey = nil
-		if p16 == nil then
+		if p18 == nil then
 			TurnKey = "setup-error"
-		elseif p16.turnKey == nil then
-			local SessionId = p16.sessionId or "pending-session"
-			local SequenceId = if p16.turnFeedbackIds == nil or typeof(p16.turnFeedbackIds) == "function" then nil else p16.turnFeedbackIds.sequenceId
+		elseif p18.turnKey == nil then
+			local SessionId = p18.sessionId or "pending-session"
+			local SequenceId = if p18.turnFeedbackIds == nil or typeof(p18.turnFeedbackIds) == "function" then nil else p18.turnFeedbackIds.sequenceId
 			TurnKey = if SequenceId == nil then SessionId else `{SessionId}:{SequenceId}`
 		else
-			TurnKey = p16.turnKey
+			TurnKey = p18.turnKey
 		end
 		return {
 			{

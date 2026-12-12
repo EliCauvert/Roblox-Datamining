@@ -5138,6 +5138,13 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox ti ha sospeso da questo gioco per {number} ore
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox ti ha sospeso da questo gioco per 1 minuto
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox ti ha sospeso da questo gioco per {number} minuti
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,"La tua chat vocale ha violato le regole. In caso di ulteriori violazioni, potresti perdere l'accesso."
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,"La tua chat vocale ha violato le regole. Se non le rispetti, potremmo decidere di sospenderla."
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,"La tua chat vocale ha violato le regole. Se dovesse accadere di nuovo, potresti subire una sospensione più lunga."
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,Ricordati di rispettare le nostre regole
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,Avviso sulla chat vocale
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,La chat vocale è stata sospesa per 1 minuto
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,Non puoi usare questa funzionalità perché il tuo comportamento ha violato le regole della nostra community.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,"Se continui a infrangere le regole della nostra community, potresti perdere temporaneamente la capacità di usare questa funzionalità."
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,"Non puoi usare questa funzionalità perché il tuo comportamento ha violato le regole della nostra community. Se dovesse capitare di nuovo, potresti incorrere in un ban."
@@ -5145,6 +5152,8 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,Abbiamo sospeso 
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,Potresti perdere l'accesso alla seguente funzionalità: {abuseVector}
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,{abuseVector}: funzione sospesa per 1 minuto
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,{abuseVector}: funzione sospesa per {number} minuti
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,Pensi che abbiamo commesso un errore? {startLink}Presenta un ricorso{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,Pensi che abbiamo commesso un errore? {startLink}Invia un feedback{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,Condividi un messaggio
 Feature.UniversalShareSheet.Response.NotSharedMessage,Il messaggio non può essere inviato

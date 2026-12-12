@@ -5092,6 +5092,13 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,تم تعليق وصولك إلى هذه اللعبة من قِبل منصة Roblox لمدة {number} من الساعات
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,تم تعليق وصولك إلى هذه اللعبة من قِبل منصة Roblox لمدة دقيقة واحدة
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,تم تعليق وصولك إلى هذه اللعبة من قِبل منصة Roblox لمدة {number} من الدقائق
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,انتهكت محادثتك الصوتية القواعد. قد تفقد إمكانية الوصول إلى المحادثة الصوتية في حال تعدّدت الانتهاكات.
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,انتهكت محادثتك الصوتية القواعد. إذا لم تتبِّع القواعد، فقد يتم تعليق استخدامك لخاصية المحادثة الصوتية.
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,انتهكت محادثتك الصوتية القواعد. إذا تكرر ذلك، فقد يتم تعليق استخدامك لخاصية المحادثة الصوتية لمدة أطول.
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,تذكّر اتّباع قواعدنا
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,تحذير بشأن المحادثة الصوتية
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,تم تعليق استخدامك لخاصية المحادثة الصوتية لمدة دقيقة واحدة
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,تم تعليق استخدامك لخاصية المحادثة الصوتية لمدة {number} من الدقائق
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,لا يمكنك استخدام هذه الميزة لأن سلوكك انتهك قواعد مجتمعنا.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,قد يتم تعليق استخدامك لهذه الميزة إذا واصلت انتهاك قواعد مجتمعنا.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,لا يمكنك استخدام هذه الميزة لأن سلوكك انتهك قواعد مجتمعنا. وإذا خالفت القواعد مرة أخرى، فقد يتم حظرك.
@@ -5099,6 +5106,8 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,تم حظرك م
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,قد تفقد الوصول إلى {abuseVector}
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,تم تعليق {abuseVector} لمدة دقيقة واحدة
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,تم تعليق {abuseVector} لمدة {number} من الدقائق
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,هل ارتكبنا أي خطأ؟ {startLink}أرسِل استئنافًا{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,هل ارتكبنا أي خطأ؟ {startLink}أرسِل ملاحظاتك{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,تم النسخ
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,مشاركة رسالة
 Feature.UniversalShareSheet.Response.NotSharedMessage,تعذّر إرسال الرسالة

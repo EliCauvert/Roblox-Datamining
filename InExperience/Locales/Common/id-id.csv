@@ -5152,6 +5152,13 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox telah menangguhkan aksesmu ke game ini selama {number} jam
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox telah menangguhkan aksesmu ke game ini selama 1 menit
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox telah menangguhkan aksesmu ke game ini selama {number} menit
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,Chat suaramu melanggar aturan. Kamu dapat kehilangan akses ke chat suara setelah melanggar beberapa kali.
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,"Chat suaramu melanggar aturan. Jika kamu tidak mematuhinya, obrolan suaramu dapat ditangguhkan."
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,"Chat suaramu melanggar aturan. Jika pelanggaran ini terjadi lagi, kamu dapat dikenai penangguhan yang lebih lama."
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,Ingatlah untuk mematuhi aturan kami
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,Peringatan chat suara
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,Chat suara ditangguhkan selama 1 menit
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,Chat suara ditangguhkan selama {number} menit
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,Kamu tidak dapat menggunakan fitur ini karena perilakumu melanggar peraturan komunitas kami.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,Kamu mungkin akan ditangguhkan dari penggunaan fitur ini jika kamu terus melanggar peraturan komunitas kami.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,"Kamu tidak dapat menggunakan fitur ini karena perilakumu melanggar peraturan komunitas kami. Jika kembali melanggar, kamu mungkin akan diblokir."
@@ -5159,6 +5166,8 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,Kami telah membl
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,Kamu dapat kehilangan akses ke {abuseVector}
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,{abuseVector} ditangguhkan selama 1 menit
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,{abuseVector} ditangguhkan selama {number} menit
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,Kami melakukan kesalahan? {startLink}Ajukan banding{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,Kami melakukan kesalahan? {startLink}Kirim masukan{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,Tersalin
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,Bagikan pesan
 Feature.UniversalShareSheet.Response.NotSharedMessage,Pesan tidak dapat dikirim

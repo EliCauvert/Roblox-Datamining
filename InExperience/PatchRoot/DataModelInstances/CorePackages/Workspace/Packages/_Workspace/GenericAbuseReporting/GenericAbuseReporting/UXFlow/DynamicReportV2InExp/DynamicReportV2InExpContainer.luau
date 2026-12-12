@@ -24,12 +24,11 @@ local UseInExpConfigLoadingSkeletonFunction = require(script.Parent.useInExpConf
 local _ = require(GenericAbuseReporting.BeduiV2.Hooks.AbuseSheetFlow.useAbuseSheetFlow)
 local UseIsVoiceChatReportableFunction = require(script.Parent.useIsVoiceChatReportable).useIsVoiceChatReportable
 local _ = require(GenericAbuseReporting.BeduiV2.Utils.appendReportAnythingTags)
-local FFlagAbuseReportInExpShowConfigLoadingSkeletonModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportInExpShowConfigLoadingSkeleton)
 local FFlagInlineSurveyOnInExpReportModule = require(GenericAbuseReporting.Flags.FFlagInlineSurveyOnInExpReport)
 local FFlagAbuseReportListTabsV6Module = require(GenericAbuseReporting.Flags.FFlagAbuseReportListTabsV6)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), UseIsVoiceChatReportableFunction (copy), GetIsInExpSceneSelectionAvailableModule (copy), FFlagAbuseReportListTabsV6Module (copy), UseDynamicInExpConfigFunction (copy), UseDeviceOrientationFunction (copy), GuiService (copy), FFlagAbuseReportInExpShowConfigLoadingSkeletonModule (copy), UseInExpConfigLoadingSkeletonFunction (copy), GetUsersModule (copy), RecentlyLeftSignalsModule (copy), UseInExpClientActionHandlersFunction (copy), FFlagInlineSurveyOnInExpReportModule (copy), SendBoundaryErrorTelemetryModule (copy), DynamicReportV2InExpLoadingModule (copy), DynamicReportV2InExpErrorModule (copy), InlineSurveyModule (copy), InlineEventTypeModule (copy), InlineSurveyPresetModule (copy), AbuseReportErrorBoundaryModule (copy), AbuseReportContentInExpModule (copy)
+	-- upvalues: ReactModule (copy), UseIsVoiceChatReportableFunction (copy), GetIsInExpSceneSelectionAvailableModule (copy), FFlagAbuseReportListTabsV6Module (copy), UseDynamicInExpConfigFunction (copy), UseDeviceOrientationFunction (copy), GuiService (copy), UseInExpConfigLoadingSkeletonFunction (copy), GetUsersModule (copy), RecentlyLeftSignalsModule (copy), UseInExpClientActionHandlersFunction (copy), FFlagInlineSurveyOnInExpReportModule (copy), SendBoundaryErrorTelemetryModule (copy), DynamicReportV2InExpLoadingModule (copy), DynamicReportV2InExpErrorModule (copy), InlineSurveyModule (copy), InlineEventTypeModule (copy), InlineSurveyPresetModule (copy), AbuseReportErrorBoundaryModule (copy), AbuseReportContentInExpModule (copy)
 	local PreselectedPlayer = p1.preselectedPlayer
 	local UseMemoResult = ReactModule.useMemo(function(): string
 		return (tostring(game.GameId))
@@ -71,8 +70,7 @@ return ReactModule.memo(function(p1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local IsViewportDisplaySizeMatch = GuiService.ViewportDisplaySize == Enum.DisplaySize.Small
 	local IsLandscape: boolean = UseDeviceOrientationFunction() == "Landscape" or not IsViewportDisplaySizeMatch
-	local NoHasError: boolean = p1.isReportTabVisible and (Config == nil and not HasError)
-	local UseInExpConfigLoadingSkeletonResult = if FFlagAbuseReportInExpShowConfigLoadingSkeletonModule then UseInExpConfigLoadingSkeletonFunction(p1.isReportTabVisible, NoHasError) else false
+	local UseInExpConfigLoadingSkeletonResult = UseInExpConfigLoadingSkeletonFunction(p1.isReportTabVisible, p1.isReportTabVisible and (Config == nil and not HasError))
 	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: GetUsersModule (upval), p1 (copy)
 		local config = { users = { type = "listItem", fetch = GetUsersModule } }
@@ -158,7 +156,7 @@ return ReactModule.memo(function(p1)
 		-- upvalues: SetHasErrorFunction (copy)
 		SetHasErrorFunction(true)
 	end, { SetHasErrorFunction })
-	local UseResult3 = ReactModule.useCallback(function(p2)
+	local UseResult21 = ReactModule.useCallback(function(p2)
 		-- upvalues: SendBoundaryErrorTelemetryModule (upval), AbuseVector (copy), UseMemoResult (copy), SetHasErrorFunction (copy)
 		warn("AbuseReportErrorBoundary (in-exp) caught:", p2)
 		SendBoundaryErrorTelemetryModule(p2, { abuse_vector = AbuseVector, target_id = UseMemoResult })
@@ -182,7 +180,7 @@ return ReactModule.memo(function(p1)
 			preset = InlineSurveyPresetModule.ModalInviteToModalSurvey,
 			onClose = UseResult1
 		}) else nil
-		local Element1 = if p1.isReportTabVisible and Config and not HasError then ReactModule.createElement(AbuseReportErrorBoundaryModule, { onError = UseResult3 }, {
+		local Element1 = if p1.isReportTabVisible and Config and not HasError then ReactModule.createElement(AbuseReportErrorBoundaryModule, { onError = UseResult21 }, {
 			AbuseReportContentInExp = ReactModule.createElement(AbuseReportContentInExpModule, {
 				rawConfig = Config,
 				abuseVector = AbuseVector,

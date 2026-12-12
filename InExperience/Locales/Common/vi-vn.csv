@@ -5154,6 +5154,13 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox đã tạm rút quyền chơi trò chơi này của bạn trong {number} giờ
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox đã tạm rút quyền chơi trò chơi này của bạn trong 1 phút
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox đã tạm rút quyền chơi trò chơi này của bạn trong {number} phút
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,"Nội dung nói chuyện của bạn đã vi phạm quy tắc. Nếu vi phạm nhiều lần, bạn có thể mất quyền nói chuyện."
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,"Nội dung nói chuyện của bạn đã vi phạm quy tắc. Nếu không tuân thủ, bạn có thể bị đình chỉ nói chuyện."
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,"Nội dung nói chuyện của bạn đã vi phạm quy tắc. Nếu tái phạm, bạn có thể bị đình chỉ lâu hơn."
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,Hãy luôn tuân thủ quy tắc của chúng tôi
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,Cảnh cáo về cuộc nói chuyện
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,Bạn bị đình chỉ nói chuyện trong 1 phút
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,Bạn bị đình chỉ nói chuyện trong {number} phút
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,Bạn không được phép sử dụng tính năng này vì hành vi của bạn đã vi phạm quy tắc cộng đồng của chúng tôi.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,Bạn có thể bị đình chỉ sử dụng tính năng này nếu tiếp tục vi phạm quy tắc cộng đồng của chúng tôi.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,"Bạn không được phép sử dụng tính năng này vì hành vi của bạn đã vi phạm quy tắc cộng đồng của chúng tôi. Nếu tiếp tục vi phạm, bạn có thể bị cấm sử dụng."
@@ -5161,6 +5168,8 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,Chúng tôi đã
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,Bạn có thể mất quyền truy cập vào {abuseVector}
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,{abuseVector} bị tạm ngưng trong 1 phút
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,{abuseVector} bị tạm ngưng trong {number} phút
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,Bạn nghĩ chúng tôi đã nhầm lẫn? {startLink}Gửi khiếu nại{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,Bạn nghĩ chúng tôi đã nhầm lẫn? {startLink}Gửi phản hồi{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,Đã sao chép
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,Chia sẻ tin nhắn
 Feature.UniversalShareSheet.Response.NotSharedMessage,Không thể gửi tin nhắn

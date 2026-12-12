@@ -5151,6 +5151,13 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,A Roblox suspendeu você deste jogo por {number} horas
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,A Roblox suspendeu você deste jogo por 1 minuto
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,A Roblox suspendeu você deste jogo por {number} minutos
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,Seu chat de voz violou as regras. Você pode perder o acesso ao chat de voz após várias violações.
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,"Seu chat de voz violou as regras. Se você não as seguir, seu chat de voz poderá ser suspenso."
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,"Seu chat de voz violou as regras. Se isso acontecer novamente, você pode receber um período de suspensão mais longo."
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,Lembre-se de seguir nossas regras
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,Aviso de chat de voz
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,Chat de voz suspenso por 1 minuto
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,Chat de voz suspenso por {number} minutos
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,Você não pode usar este recurso porque seu comportamento infringiu as regras da nossa comunidade.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,Seu acesso a este recurso pode ser suspenso se você continuar violando as regras da nossa comunidade.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,"Você não pode usar este recurso porque seu comportamento infringiu as regras da nossa comunidade. Se você infringir as regras de novo, sua conta poderá ser banida."
@@ -5158,6 +5165,8 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,Banimos você de
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,Você pode perder o acesso a {abuseVector}
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,{abuseVector} suspenso por 1 minuto
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,{abuseVector} suspenso por {number} minutos
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,Cometemos um erro? {startLink}Envie um recurso{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,Cometemos um erro? {startLink}Envie um feedback{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,Compartilhe uma mensagem
 Feature.UniversalShareSheet.Response.NotSharedMessage,A mensagem não pode ser enviada

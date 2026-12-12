@@ -5152,6 +5152,13 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox zawiesił Cię w tej grze na {number} godz.
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox zawiesił Cię w tej grze na minutę
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox zawiesił Cię w tej grze na {number} min
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,Twój czat głosowy naruszył zasady. Wielokrotne naruszenia mogą skutkować utratą dostępu do czatu głosowego.
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,"Twój czat głosowy naruszył zasady. Jeśli nie będziesz ich przestrzegać, możemy zawiesić możliwość korzystania z czatu głosowego."
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,"Twój czat głosowy naruszył zasady. Jeśli to się powtórzy, możemy go zawiesić na dłużej."
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,"Pamiętaj, aby przestrzegać naszych zasad"
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,Ostrzeżenie dotyczące czatu głosowego
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,Zawieszenie możliwość korzystania z czatu głosowego na 1 minutę
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,Zawieszono możliwość korzystania z czatu głosowego na {number} min
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,"Nie możesz korzystać z tej funkcji, ponieważ Twoje zachowanie naruszyło zasady naszej społeczności."
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,"Jeśli nadal będziesz naruszać zasady naszej społeczności, możemy zawiesić możliwość korzystania przez Ciebie z tej funkcji."
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,"Nie możesz korzystać z tej funkcji, ponieważ Twoje zachowanie naruszyło zasady naszej społeczności. Jeśli ponownie naruszysz zasady, możemy zablokować Twoje konto."
@@ -5159,6 +5166,8 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,Zbanowaliśmy Tw
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,Możesz utracić dostęp do elementu {abuseVector}
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,{abuseVector} – zawieszono na 1 minutę
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,{abuseVector} – zawieszono na {number} min
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,Pomyliliśmy się? {startLink}Prześlij odwołanie{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,Pomyliliśmy się? {startLink}Prześlij opinię{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,Udostępnij wiadomość
 Feature.UniversalShareSheet.Response.NotSharedMessage,Nie można wysłać wiadomości

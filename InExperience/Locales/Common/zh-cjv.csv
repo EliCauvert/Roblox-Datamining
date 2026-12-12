@@ -5166,13 +5166,13 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox 已暂停你游玩此游戏 {number} 小时
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox 已暂停你游玩此游戏 1 分钟
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox 已暂停你游玩此游戏 {number} 分钟
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,你在语音聊天中违反了规定。如果多次违规，你可能会失去语音聊天的使用权限。
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,你在语音聊天中违反了规定。如果不遵守这些规定，你的语音聊天功能可能会被暂停。
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,你在语音聊天中违反了规定。如果这种情况再次发生，你的语音聊天功能可能会被暂停更长时间。
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,请记得遵守我们的规定
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,语音聊天警告
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,语音聊天功能暂停 1 分钟
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,语音聊天功能暂停 {number} 分钟
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,由于你的行为违反了我们的社区规则，你无法使用此功能。
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,如果你继续违反我们的社区规则，你使用此功能的权限可能会被暂停。
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,由于你的行为违反了我们的社区规则，你无法使用此功能。如果你再次违反规则，可能会被封禁。
@@ -5180,8 +5180,8 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,我们已禁止�
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,你可能会失去使用{abuseVector}的权限
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,{abuseVector}暂停 1 分钟
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,{abuseVector}暂停 {number} 分钟
-Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,
-Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,我们是不是搞错了？{startLink}发送申诉{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,我们是不是搞错了？{startLink}发送反馈{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,分享信息
 Feature.UniversalShareSheet.Response.NotSharedMessage,信息无法发送

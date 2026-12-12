@@ -1,8 +1,10 @@
 ﻿local Parent = script.Parent.Parent
 local _ = require(script.Parent.captureSnapshotTree)
 local CaptureTypeModule = require(Parent.Enums.CaptureType)
+local FFlagCapturesGalleryScene3DSnapshotIndicatorModule = require(Parent.Flags.FFlagCapturesGalleryScene3DSnapshotIndicator)
 local FIntCapturesInExpScene3DSnapshotSaveTimeoutSecondsModule = require(Parent.Flags.FIntCapturesInExpScene3DSnapshotSaveTimeoutSeconds)
 local GetCaptureObjectModule = require(Parent.Utils.getCaptureObject)
+local GetScene3DSnapshotStoreModule = require(Parent.Stores.GetScene3DSnapshotStore)
 local StoreFaceExpressionsFunction = require(script.Parent.storeFaceExpressions).storeFaceExpressions
 local TriggerSourceTypeModule = require(Parent.Enums.TriggerSourceType)
 local _ = require(Parent.Types)
@@ -89,13 +91,13 @@ local _ = function(p1)
 end
 
 local function attachToScreenshot(p2, p3)
-	-- upvalues: StoreFaceExpressionsFunction (copy), CaptureServiceModule (copy)
+	-- upvalues: StoreFaceExpressionsFunction (copy), CaptureServiceModule (copy), FFlagCapturesGalleryScene3DSnapshotIndicatorModule (copy), GetScene3DSnapshotStoreModule (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: p2 (copy), StoreFaceExpressionsFunction (upval), CaptureServiceModule (upval), p3 (copy)
 		for _, root in p2:GetRoots() do
 			StoreFaceExpressionsFunction(root)
 		end
-		CaptureServiceModule:AttachSnapshotAsync(p3, p2, {})
+		return CaptureServiceModule:AttachSnapshotAsync(p3, p2, {})
 	end)
 	
 	if not Success then
@@ -103,6 +105,9 @@ local function attachToScreenshot(p2, p3)
 	end
 	for _, root in p2:GetRoots() do
 		root:Destroy()
+	end
+	if FFlagCapturesGalleryScene3DSnapshotIndicatorModule and Success and Result == true then
+		GetScene3DSnapshotStoreModule(false).snapshotAttached()
 	end
 end
 

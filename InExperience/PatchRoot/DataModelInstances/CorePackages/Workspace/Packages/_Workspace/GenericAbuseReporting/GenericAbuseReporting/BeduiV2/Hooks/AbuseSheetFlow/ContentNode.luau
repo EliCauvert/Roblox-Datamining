@@ -12,11 +12,10 @@ local TabListNodeModule = require(GenericAbuseReporting.BeduiV2.Components.Nodes
 local TelemetryEventType = require(GenericAbuseReporting.BeduiV2.Analytics.analyticsService).TelemetryEventType
 local UseAbuseReportAnalyticsFunction = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext).useAbuseReportAnalytics
 local FFlagSupportSubmissionOnAllReportNodes = require(Parent.SharedFlags).FFlagSupportSubmissionOnAllReportNodes
-local FFlagAbuseReportImproveErrorEventsModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportImproveErrorEvents)
 local FFlagAbuseReportListTabsV6Module = require(GenericAbuseReporting.Flags.FFlagAbuseReportListTabsV6)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseAbuseReportAnalyticsFunction (copy), ReactModule (copy), ListNodeV2Module (copy), DashModule (copy), FFlagAbuseReportListTabsV6Module (copy), TabListNodeModule (copy), CommentNodeModule (copy), ConfirmationNodeModule (copy), FFlagSupportSubmissionOnAllReportNodes (copy), ParagraphNodeModule (copy), ReviewNodeModule (copy), GenericAbuseReporting (copy), TelemetryEventType (copy), FFlagAbuseReportImproveErrorEventsModule (copy)
+	-- upvalues: UseAbuseReportAnalyticsFunction (copy), ReactModule (copy), ListNodeV2Module (copy), DashModule (copy), FFlagAbuseReportListTabsV6Module (copy), TabListNodeModule (copy), CommentNodeModule (copy), ConfirmationNodeModule (copy), FFlagSupportSubmissionOnAllReportNodes (copy), ParagraphNodeModule (copy), ReviewNodeModule (copy), GenericAbuseReporting (copy), TelemetryEventType (copy)
 	local SendEventFunction: (any) -> () = UseAbuseReportAnalyticsFunction().sendEvent
 	
 	if p1.node.type == "list" then
@@ -144,10 +143,10 @@ return ReactModule.memo(function(p1)
 	else
 		SendEventFunction({
 			sub_event_type = TelemetryEventType.Error,
-			error_detail = if FFlagAbuseReportImproveErrorEventsModule then {
+			error_detail = {
 				error_message = "Unknown node type",
 				error_metadata = { node_type = tostring(p1.node.type) }
-			} else { error_message = `Unknown node type: {p1.node.type}` }
+			}
 		})
 		
 		return ReactModule.createElement(ReactModule.Fragment)

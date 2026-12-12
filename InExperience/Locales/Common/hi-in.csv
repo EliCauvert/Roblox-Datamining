@@ -5136,6 +5136,13 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox ने आपको {number} घंटों के लिए इस गेम से सस्पेंड कर दिया है
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox ने आपको 1 मिनट के लिए इस गेम से सस्पेंड कर दिया है
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox ने आपको {number} मिनट के लिए इस गेम से सस्पेंड कर दिया है
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,"आपकी वॉइस चैट ने नियमों का उल्लंघन किया है. बार-बार उल्लंघन करने पर, हो सकता है कि आपके पास वॉइस चैट का ऐक्सेस ही न रहे."
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,"आपकी वॉइस चैट ने नियमों का उल्लंघन किया है. नियमों का पालन नहीं करने पर, आपकी वॉइस चैट सस्पेंड की जा सकती है."
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,"आपकी वॉइस चैट ने नियमों का उल्लंघन किया है. ऐसा दोबारा होने पर, आपका अकाउंट लंबे समय के लिए सस्पेंड किया जा सकता है."
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,हमारे नियमों का पालन करना न भूलें
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,वॉइस चैट से जुड़ी वॉर्निंग
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,वॉइस चैट 1 मिनट के लिए सस्पेंड की गई है
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,वॉइस चैट को {number} मिनट के लिए सस्पेंड कर दिया गया है
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,"आपको इस सुविधा का इस्तेमाल करने नहीं दिया जा सकता, क्योंकि आपके बिहेवियर से हमारी कम्यूनिटी के नियम टूटे हैं."
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,"अगर आपकी ओर से हमारी कम्यूनिटी के नियमों का उल्लंघन जारी रहता है, तो आपको इस सुविधा का इस्तेमाल करने से सस्पेंड किया जा सकता है."
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,"आपके पास इस सुविधा का इस्तेमाल करने की अनुमति नहीं है, क्योंकि आपके बिहेवियर से हमारी कम्यूनिटी के नियम टूटे हैं. अगर आपने फिर से नियमों का उल्लंघन किया, तो आपको बैन किया जा सकता है."
@@ -5143,6 +5150,8 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,हमने आ
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,आपसे {abuseVector} का ऐक्सेस वापस लिया जा सकता है
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,{abuseVector} को 1 मिनट के लिए सस्पेंड कर दिया गया
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,{abuseVector} को {number} मिनट के लिए सस्पेंड कर दिया गया
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,क्या हमसे कोई गलती हुई? {startLink}अपील भेजें{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,क्या हमसे कोई गलती हुई? {startLink}फ़ीडबैक भेजें{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,कॉपी हो गया
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,मैसेज शेयर करें
 Feature.UniversalShareSheet.Response.NotSharedMessage,मैसेज नहीं भेजा जा सकता

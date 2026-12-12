@@ -22,7 +22,8 @@ return {
 	Flags = {
 		FFlagTTOnboardingSheet = require(v1.Flags.FFlagTTOnboardingSheet),
 		FFlagClaimSheetWaitForCampaignStrings = require(v1.Flags.FFlagClaimSheetWaitForCampaignStrings),
-		FFlagSubscriptionSheetCampaignLocalizations = require(Parent.SharedFlags).FFlagSubscriptionSheetCampaignLocalizations
+		FFlagSubscriptionSheetCampaignLocalizations = require(Parent.SharedFlags).FFlagSubscriptionSheetCampaignLocalizations,
+		FFlagRobloxPlusSheetLayoutOptions = require(v1.Flags.FFlagRobloxPlusSheetLayoutOptions)
 	},
 	Components = {
 		BlackbirdUpsellBanner = require(v1.Components.BlackbirdUpsellBanner),

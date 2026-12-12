@@ -14,8 +14,11 @@ local SduiBuilder = SduiCoreSystemModule.SduiBuilder
 local SduiErrors = SduiCoreSystemModule.SduiErrors
 local FFlagSnapScrollOnSnapStart = SnapScrollModule.FFlagSnapScrollOnSnapStart
 local UseSnapScrollFunction = SnapScrollModule.useSnapScroll
+local FFlagSnapScrollInputModeSwitchFix = SnapScrollModule.FFlagSnapScrollInputModeSwitchFix
+local FFlagSnapScrollFocusNavInput = SnapScrollModule.FFlagSnapScrollFocusNavInput
 local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
 local UseTokensFunction = FoundationModule.Hooks.useTokens
+local UseSnappingFeedFocusPagingFunction = require(SduiSharedContent.Components.useSnappingFeedFocusPaging).useSnappingFeedFocusPaging
 local SduiFeedContext = require(Parent.SduiSharedUtilities).SduiFeedContext
 local UseSnappingFeedImpressionsModule = require(SduiSharedContent.Components.useSnappingFeedImpressions)
 local FIntSduiSnappingFeedDragDistancePercentModule: number = require(SduiSharedContent.Flags.FIntSduiSnappingFeedDragDistancePercent)
@@ -28,7 +31,7 @@ local Frozen2 = table.freeze({
 })
 
 local function SnappingFeedPage(p1)
-	-- upvalues: ReactModule (copy), GetSduiComponentWrapperFunction (copy)
+	-- upvalues: ReactModule (copy), GetSduiComponentWrapperFunction (copy), FFlagSnapScrollFocusNavInput (copy)
 	local Index: number = p1.index
 	local RegisterPageFunction = p1.registerPage
 	
@@ -42,7 +45,9 @@ local function SnappingFeedPage(p1)
 			RegisterPageFunction(Index, p2)
 		end, { Index, RegisterPageFunction }),
 		Size = UDim2.new(1, 0, 0, p1.pageHeight),
-		Position = UDim2.fromOffset(0, (Index - 1) * (p1.pageHeight + p1.gap))
+		Position = UDim2.fromOffset(0, (Index - 1) * (p1.pageHeight + p1.gap)),
+		SelectionBehaviorUp = if FFlagSnapScrollFocusNavInput and p1.stopsFocusAtTop then Enum.SelectionBehavior.Stop else nil,
+		SelectionBehaviorDown = if FFlagSnapScrollFocusNavInput and p1.stopsFocusAtBottom then Enum.SelectionBehavior.Stop else nil
 	}, {
 		Item = ReactModule.createElement(GetSduiComponentWrapperFunction(p1.config), {
 			debugName = `{p1.debugName}.Page_{Index}`,
@@ -60,7 +65,7 @@ local function SnappingFeedPage(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: Frozen (copy), UseTokensFunction (copy), ReactModule (copy), AppCommonLibModule (copy), ResponsiveModule (copy), UsePreferencesFunction (copy), FFlagSnapScrollOnSnapStart (copy), UseSnappingFeedImpressionsModule (copy), UseSnapScrollFunction (copy), Frozen2 (copy), GuiService (copy), FindAnalyticsFieldFunction (copy), Frozen1 (copy), SduiBuilder (copy), SduiErrors (copy), SnappingFeedPage (copy), SduiFeedContext (copy)
+	-- upvalues: Frozen (copy), UseTokensFunction (copy), ReactModule (copy), AppCommonLibModule (copy), ResponsiveModule (copy), UsePreferencesFunction (copy), FFlagSnapScrollOnSnapStart (copy), UseSnappingFeedImpressionsModule (copy), UseSnapScrollFunction (copy), FFlagSnapScrollInputModeSwitchFix (copy), Frozen2 (copy), FFlagSnapScrollFocusNavInput (copy), UseSnappingFeedFocusPagingFunction (copy), GuiService (copy), FindAnalyticsFieldFunction (copy), Frozen1 (copy), SduiBuilder (copy), SduiErrors (copy), SnappingFeedPage (copy), SduiFeedContext (copy)
 	local SduiContext = p1.sduiContext
 	local FeedItems = p1.feedItems or Frozen
 	local DebugName = p1.debugName or "SnappingFeed"
@@ -95,12 +100,13 @@ return ReactModule.memo(function(p1)
 	local IsUsePreferredInputResultMatch = ResponsiveModule.usePreferredInput() == ResponsiveModule.Input.Touch
 	local OnActiveItemChangedFunction = p1.onActiveItemChanged
 	local CountFeedItems = #FeedItems
-	local ScrollToIndexFunction = UseSnapScrollFunction({
+	local UseSnapScrollResult = UseSnapScrollFunction({
 		scrollingFrame = UseStateResult,
 		count = CountFeedItems,
 		distanceBetweenItemStarts = if UseStateResult1 > 0 then UseStateResult1 + Largest else 0,
 		initialIndex = p1.initialIndex,
 		nativeScrollEnabled = IsUsePreferredInputResultMatch,
+		nativeScrollFollowsTouch = if FFlagSnapScrollInputModeSwitchFix then true else nil,
 		animated = not UsePreferencesFunction().reducedMotion,
 		releaseConfig = Frozen2,
 		onActiveIndexChanged = ReactModule.useCallback(function(ActiveIndex)
@@ -114,7 +120,8 @@ return ReactModule.memo(function(p1)
 			feedItems = FeedItems,
 			scrollingFrame = UseStateResult
 		}) else nil
-	}).scrollToIndex
+	})
+	local ScrollToIndexFunction = UseSnapScrollResult.scrollToIndex
 	local UseRefResult2 = ReactModule.useRef({})
 	local UseResult3 = ReactModule.useCallback(function(p2, p3)
 		-- upvalues: UseRefResult2 (copy)
@@ -126,45 +133,70 @@ return ReactModule.memo(function(p1)
 			UseRefResult2.current[p2] = nil
 		end
 	end, {})
-	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult2 (copy), ScrollToIndexFunction (copy), GuiService (upval)
-		local function onSelectionChanged(SelectedCoreObject)
-			-- upvalues: UseRefResult2 (upval), ScrollToIndexFunction (upval)
-			if SelectedCoreObject == nil then return end
-			for i, Ancestor in UseRefResult2.current do
-				if SelectedCoreObject == Ancestor or SelectedCoreObject:IsDescendantOf(Ancestor) then
-					ScrollToIndexFunction(i)
-					break
+	local UseSnappingFeedFocusPagingResult = if FFlagSnapScrollFocusNavInput then UseSnappingFeedFocusPagingFunction({
+		pageFramesRef = UseRefResult2,
+		getDisplayedIndex = UseSnapScrollResult.getTargetIndex or UseSnapScrollResult.getActiveIndex,
+		scrollToIndex = ScrollToIndexFunction,
+		scrollingFrameRef = ReactModule.useCallback(function(ScrollingFrame)
+			-- upvalues: UseResult (copy)
+			UseResult(if ScrollingFrame and ScrollingFrame:IsA("ScrollingFrame") then ScrollingFrame else nil)
+		end, { UseResult })
+	}) else nil
+	
+	if not FFlagSnapScrollFocusNavInput then
+		ReactModule.useEffect(function()
+			-- upvalues: UseRefResult2 (copy), ScrollToIndexFunction (copy), GuiService (upval)
+			local function onSelectionChanged(SelectedCoreObject)
+				-- upvalues: UseRefResult2 (upval), ScrollToIndexFunction (upval)
+				if SelectedCoreObject == nil then return end
+				for i, Ancestor in UseRefResult2.current do
+					if SelectedCoreObject == Ancestor or SelectedCoreObject:IsDescendantOf(Ancestor) then
+						ScrollToIndexFunction(i)
+						break
+					end
 				end
 			end
+			
+			local Connection = GuiService:GetPropertyChangedSignal("SelectedObject"):Connect(function()
+				-- upvalues: onSelectionChanged (copy), GuiService (upval)
+				onSelectionChanged(GuiService.SelectedObject)
+			end)
+			local Connection1 = GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(function()
+				-- upvalues: onSelectionChanged (copy), GuiService (upval)
+				onSelectionChanged(GuiService.SelectedCoreObject)
+			end)
+			
+			return function()
+				-- upvalues: Connection (copy), Connection1 (copy)
+				Connection:Disconnect()
+				Connection1:Disconnect()
+			end
+		end, { ScrollToIndexFunction })
+	end
+	local Index1 = nil
+	local Index2 = nil
+	
+	if FFlagSnapScrollFocusNavInput and UseStateResult1 > 0 then
+		for i, feedItem in FeedItems do
+			if FindAnalyticsFieldFunction("componentType", feedItem.analyticsData or Frozen1) or SduiBuilder.getComponentType(feedItem, SduiContext) then
+				Index1 = Index1 or i
+				Index2 = i
+			end
 		end
-		
-		local Connection = GuiService:GetPropertyChangedSignal("SelectedObject"):Connect(function()
-			-- upvalues: onSelectionChanged (copy), GuiService (upval)
-			onSelectionChanged(GuiService.SelectedObject)
-		end)
-		local Connection1 = GuiService:GetPropertyChangedSignal("SelectedCoreObject"):Connect(function()
-			-- upvalues: onSelectionChanged (copy), GuiService (upval)
-			onSelectionChanged(GuiService.SelectedCoreObject)
-		end)
-		
-		return function()
-			-- upvalues: Connection (copy), Connection1 (copy)
-			Connection:Disconnect()
-			Connection1:Disconnect()
-		end
-	end, { ScrollToIndexFunction })
+	end
 	local Elements = {}
 	
 	if UseStateResult1 > 0 then
-		for Index, feedItem in FeedItems do
-			local ComponentType = FindAnalyticsFieldFunction("componentType", feedItem.analyticsData or Frozen1) or SduiBuilder.getComponentType(feedItem, SduiContext)
+		for Index, feedItem1 in FeedItems do
+			local ComponentType = FindAnalyticsFieldFunction("componentType", feedItem1.analyticsData or Frozen1) or SduiBuilder.getComponentType(feedItem1, SduiContext)
 			
 			if ComponentType then
 				Elements[`Page_{Index}_{ComponentType}`] = ReactModule.createElement(SnappingFeedPage, {
-					config = feedItem,
+					config = feedItem1,
 					componentType = ComponentType,
 					index = Index,
+					stopsFocusAtTop = if FFlagSnapScrollFocusNavInput then Index ~= Index1 else nil,
+					stopsFocusAtBottom = if FFlagSnapScrollFocusNavInput then Index ~= Index2 else nil,
 					pageHeight = UseStateResult1,
 					gap = Largest,
 					sduiContext = SduiContext,
@@ -192,7 +224,7 @@ return ReactModule.memo(function(p1)
 		end, { Current })
 	}, {
 		Scroll = ReactModule.createElement("ScrollingFrame", {
-			ref = UseResult,
+			ref = if FFlagSnapScrollFocusNavInput then UseSnappingFeedFocusPagingResult else UseResult,
 			LayoutOrder = p1.layoutOrder,
 			Size = UDim2.fromScale(1, 1),
 			CanvasSize = UDim2.fromOffset(0, if CountFeedItems > 0 then CountFeedItems * UseStateResult1 + (CountFeedItems - 1) * Largest else 0),

@@ -5137,6 +5137,13 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox ระงับไม่ให้คุณเล่นเกมนี้เป็นเวลา {number} ชั่วโมง
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox ระงับไม่ให้คุณเล่นเกมนี้เป็นเวลา 1 นาที
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox ระงับไม่ให้คุณเล่นเกมนี้เป็นเวลา {number} นาที
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,การแชทด้วยเสียงของคุณละเมิดกฎ คุณอาจเสียสิทธิ์ในการเข้าถึงการแชทด้วยเสียงหากทำการละเมิดหลายครั้ง
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,การแชทด้วยเสียงของคุณละเมิดกฎ หากไม่ปฏิบัติตามกฎ การแชทด้วยเสียงของคุณอาจถูกระงับ
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,การแชทด้วยเสียงของคุณละเมิดกฎ หากเกิดเหตุการณ์นี้ขึ้นอีกครั้ง คุณอาจถูกระงับการใช้งานนานขึ้น
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,อย่าลืมปฏิบัติตามกฎของเรา
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,คำเตือนเกี่ยวกับการแชทด้วยเสียง
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,การแชทด้วยเสียงถูกระงับเป็นเวลา 1 นาที
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,คุณไม่สามารถใช้คุณสมบัตินี้ได้ เนื่องจากพฤติกรรมของคุณละเมิดกฎของชุมชน
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,เราอาจระงับไม่ให้คุณใช้คุณสมบัตินี้หากยังละเมิดกฎของชุมชนต่อ
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,คุณไม่สามารถใช้คุณสมบัตินี้ได้ เนื่องจากพฤติกรรมของคุณละเมิดกฎของชุมชน หากฝ่าฝืนอีกครั้ง คุณอาจถูกแบน
@@ -5144,6 +5151,8 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,เราแบ�
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,คุณอาจเสียสิทธิ์ในการเข้าถึง{abuseVector}
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,{abuseVector} ถูกระงับเป็นเวลา 1 นาที
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,{abuseVector} ถูกระงับเป็นเวลา {number} นาที
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,หากมีอะไรผิดพลาด โปรด{startLink}ยื่นอุทธรณ์{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,หากมีอะไรผิดพลาด โปรด{startLink}ส่งข้อเสนอแนะ{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,แชร์ข้อความ
 Feature.UniversalShareSheet.Response.NotSharedMessage,ไม่สามารถส่งข้อความได้

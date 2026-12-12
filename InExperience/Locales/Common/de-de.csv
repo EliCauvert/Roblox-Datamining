@@ -5079,6 +5079,13 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox hat dich für {number} Stunden von diesem Spiel gesperrt
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox hat dich für eine Minute von diesem Spiel gesperrt
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox hat dich für {number} Minuten von diesem Spiel gesperrt
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,Dein Sprachchat hat gegen die Regeln verstoßen. Nach mehreren Verstößen kannst du den Zugriff auf den Sprachchat verlieren.
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,"Dein Sprachchat hat gegen die Regeln verstoßen. Wenn du sie nicht befolgst, kann dein Sprachchat gesperrt werden."
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,"Dein Sprachchat hat gegen die Regeln verstoßen. Wenn dies erneut passiert, kannst du für längere Zeit gesperrt werden."
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,"Denke daran, unsere Regeln einzuhalten"
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,Sprachchat-Warnung
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,Sprachchat für 1 Minute gesperrt
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,Sprachchat für {number} Minuten gesperrt
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,"Du kannst diese Funktion nicht nutzen, da dein Verhalten gegen die Regeln unserer Community verstoßen hat."
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,"Deine Nutzung dieser Funktion kann gesperrt werden, wenn du weiterhin gegen die Regeln unserer Community verstößt."
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,"Du kannst diese Funktion nicht nutzen, da dein Verhalten gegen die Regeln unserer Community verstoßen hat. Wenn du erneut gegen die Regeln verstößt, kannst du gesperrt werden."
@@ -5086,6 +5093,8 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,Wir haben dich v
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,Du kannst den Zugriff auf {abuseVector} verlieren
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,{abuseVector} für 1 Minute gesperrt
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,{abuseVector} für {number} Minuten gesperrt
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,Haben wir einen Fehler gemacht? {startLink}Widerspruch einlegen{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,Haben wir einen Fehler gemacht? {startLink}Feedback senden{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,Eine Nachricht teilen
 Feature.UniversalShareSheet.Response.NotSharedMessage,Nachricht kann nicht gesendet werden

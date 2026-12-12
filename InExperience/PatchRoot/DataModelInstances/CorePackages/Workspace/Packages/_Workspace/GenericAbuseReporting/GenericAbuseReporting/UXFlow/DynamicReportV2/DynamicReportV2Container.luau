@@ -34,10 +34,9 @@ local FixDynamicReportV2VRAsync = game:DefineFastFlag("FixDynamicReportV2VRAsync
 local FFlagEnableInlineSurveyOnUserReport = require(Parent.SharedFlags).FFlagEnableInlineSurveyOnUserReport
 local FFlagSurvBloxEventTypeEnabled = require(Parent.SharedFlags).FFlagSurvBloxEventTypeEnabled
 local FFlagAbuseReportAttributes = require(Parent.SharedFlags).FFlagAbuseReportAttributes
-local FFlagAbuseReportImproveErrorEventsModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportImproveErrorEvents)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseRoactServiceFunction (copy), RoactNetworking (copy), ReactModule (copy), FFlagAbuseReportAttributes (copy), FFlagEnableInlineSurveyOnUserReport (copy), DashModule (copy), FetchConfigWithAttributesModule (copy), SendAnalyticsEventFunction (copy), TelemetryEventType (copy), GetNewRunIdFunction (copy), FFlagAbuseReportImproveErrorEventsModule (copy), FormatErrorDetailForAnalyticsFunction (copy), FFlagSurvBloxEventTypeEnabled (copy), SurveyEventPublisherModule (copy), WebViewEventTypeModule (copy), AbuseVectorModule (copy), SendBoundaryErrorTelemetryModule (copy), UseFocusNavigationRefsModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), CoreGui (copy), UseIsSpatialFunction (copy), FixDynamicReportV2VRAsync (copy), UseVrOverlayModule (copy), Sheet (copy), DialogSize (copy), AbuseReportErrorBoundaryModule (copy), AbuseReportContentModule (copy), DynamicReportV2LoadingModule (copy), DynamicReportV2ErrorModule (copy), OverlayProvider (copy), InlineSurveyModule (copy), InlineEventTypeModule (copy)
+	-- upvalues: UseRoactServiceFunction (copy), RoactNetworking (copy), ReactModule (copy), FFlagAbuseReportAttributes (copy), FFlagEnableInlineSurveyOnUserReport (copy), DashModule (copy), FetchConfigWithAttributesModule (copy), SendAnalyticsEventFunction (copy), TelemetryEventType (copy), GetNewRunIdFunction (copy), FormatErrorDetailForAnalyticsFunction (copy), FFlagSurvBloxEventTypeEnabled (copy), SurveyEventPublisherModule (copy), WebViewEventTypeModule (copy), AbuseVectorModule (copy), SendBoundaryErrorTelemetryModule (copy), UseFocusNavigationRefsModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), CoreGui (copy), UseIsSpatialFunction (copy), FixDynamicReportV2VRAsync (copy), UseVrOverlayModule (copy), Sheet (copy), DialogSize (copy), AbuseReportErrorBoundaryModule (copy), AbuseReportContentModule (copy), DynamicReportV2LoadingModule (copy), DynamicReportV2ErrorModule (copy), OverlayProvider (copy), InlineSurveyModule (copy), InlineEventTypeModule (copy)
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactNetworking)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
@@ -68,7 +67,7 @@ return ReactModule.memo(function(p1)
 		Attributes = UseRefResult2.current or false
 	end
 	ReactModule.useEffect(function()
-		-- upvalues: FetchConfigWithAttributesModule (upval), UseRoactServiceResult (copy), p1 (copy), FFlagAbuseReportAttributes (upval), UseStateResult2 (copy), SendAnalyticsEventFunction (upval), UseRefResult (ref), TelemetryEventType (upval), UseStateResult2_1 (copy), GetNewRunIdFunction (upval), FFlagAbuseReportImproveErrorEventsModule (upval), FormatErrorDetailForAnalyticsFunction (upval), DashModule (upval)
+		-- upvalues: FetchConfigWithAttributesModule (upval), UseRoactServiceResult (copy), p1 (copy), FFlagAbuseReportAttributes (upval), UseStateResult2 (copy), SendAnalyticsEventFunction (upval), UseRefResult (ref), TelemetryEventType (upval), UseStateResult2_1 (copy), GetNewRunIdFunction (upval), FormatErrorDetailForAnalyticsFunction (upval)
 		local Flag = false
 		local UnixTimestampMillis = DateTime.now().UnixTimestampMillis
 		FetchConfigWithAttributesModule(UseRoactServiceResult, p1.abuseVector, if FFlagAbuseReportAttributes then p1.attributes else { targetId = p1.targetId }):andThen(function(Result)
@@ -96,7 +95,7 @@ return ReactModule.memo(function(p1)
 				return
 			end
 		end):catch(function(Err)
-			-- upvalues: Flag (ref), UseStateResult2_1 (upval), SendAnalyticsEventFunction (upval), p1 (upval), FFlagAbuseReportAttributes (upval), UseRefResult (upval), GetNewRunIdFunction (upval), TelemetryEventType (upval), FFlagAbuseReportImproveErrorEventsModule (upval), FormatErrorDetailForAnalyticsFunction (upval), DashModule (upval)
+			-- upvalues: Flag (ref), UseStateResult2_1 (upval), SendAnalyticsEventFunction (upval), p1 (upval), FFlagAbuseReportAttributes (upval), UseRefResult (upval), GetNewRunIdFunction (upval), TelemetryEventType (upval), FormatErrorDetailForAnalyticsFunction (upval)
 			if not Flag then
 				warn("Failed to fetch Dynamic Report V2 config:", Err)
 				UseStateResult2_1(true)
@@ -108,9 +107,7 @@ return ReactModule.memo(function(p1)
 					path = {}
 				}, {
 					sub_event_type = TelemetryEventType.Error,
-					error_detail = if FFlagAbuseReportImproveErrorEventsModule then FormatErrorDetailForAnalyticsFunction("Failed to fetch config", Err) else {
-						error_message = "Failed to fetch config: " .. DashModule.pretty(Err, { depth = 10, multiline = true })
-					}
+					error_detail = FormatErrorDetailForAnalyticsFunction("Failed to fetch config", Err)
 				})
 				
 				return
@@ -253,7 +250,7 @@ return ReactModule.memo(function(p1)
 		ErrorDialog = if UseStateResult1 then ReactModule.createElement(DynamicReportV2ErrorModule, nil) else nil
 	})
 	
-	return if FixDynamicReportV2VRAsync and (UseIsSpatialResult and not UseVrOverlayModuleResult) then nil elseif FFlagEnableInlineSurveyOnUserReport and v1 then ReactModule.createElement(OverlayProvider, { gui = UseVrOverlayModuleResult }, {
+	return if FixDynamicReportV2VRAsync and UseIsSpatialResult and not UseVrOverlayModuleResult then nil elseif FFlagEnableInlineSurveyOnUserReport and v1 then ReactModule.createElement(OverlayProvider, { gui = UseVrOverlayModuleResult }, {
 		Survey = ReactModule.createElement(InlineSurveyModule, {
 			eventType = InlineEventTypeModule.UserReportButtonClicked,
 			onEligible = UseResult1,

@@ -294,6 +294,7 @@ return function(p1)
 				Inset = ReactModule.createElement(MomentOverlayInsetContextModule.Context.Provider, { value = p1.bottomInset }, {
 					Feed = ReactModule.createElement(MomentsFeedSurfaceModule, {
 						source = p1.selectedSource,
+						telemetry = p1.telemetry,
 						initialIndex = p1.selectedIndex,
 						active = p1.playbackActive,
 						playbackActive = p1.playbackActive,

@@ -5155,6 +5155,13 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox에서 {number}시간 동안 회원님의 이 게임 이용을 정지했습니다
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox에서 1분 동안 회원님의 이 게임 이용을 정지했습니다
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox에서 {number}분 동안 회원님의 이 게임 이용을 정지했습니다
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,음성 채팅에서 규칙을 위반하셨습니다. 여러 번 위반할 경우 음성 채팅 이용 권한을 잃을 수 있습니다.
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,음성 채팅에서 규칙을 위반하셨습니다. 규칙을 준수하지 않으면 음성 채팅이 일시 정지될 수 있습니다.
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,음성 채팅에서 규칙을 위반하셨습니다. 이러한 일이 다시 발생하면 더 오랫동안 계정이 일시 정지될 수 있습니다.
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,규정을 준수해 주세요
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,음성 채팅 경고
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,1분간 음성 채팅 사용이 정지되었습니다
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,{number}분간 음성 채팅 사용이 정지되었습니다
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,커뮤니티 규칙에 맞지 않는 행동을 하셨기 때문에 이 기능을 사용할 수 없습니다.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,커뮤니티 규칙을 계속 위반하는 경우 이 기능 사용이 일시 중지될 수 있습니다.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,커뮤니티 규칙에 맞지 않는 행동을 하셨기 때문에 이 기능을 사용할 수 없습니다. 재차 규정을 위반하면 일시 정지 조치가 취해질 수 있습니다.
@@ -5162,6 +5169,8 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,회원님의 {ab
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,{abuseVector}에 대한 액세스 권한을 잃을 수 있습니다
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,{abuseVector} 사용이 1분 동안 정지되었습니다
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,{abuseVector} 사용이 {number}분 동안 정지되었습니다
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,Roblox의 판단이 잘못되었나요? {startLink}이의 제기하기{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,Roblox의 판단이 잘못되었나요? {startLink}피드백 보내기{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,메시지 공유
 Feature.UniversalShareSheet.Response.NotSharedMessage,메시지를 전송할 수 없습니다.

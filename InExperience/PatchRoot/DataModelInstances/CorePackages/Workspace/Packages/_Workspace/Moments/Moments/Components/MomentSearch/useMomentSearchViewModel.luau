@@ -44,7 +44,7 @@ local function initialState()
 	return { query = "", cursor = nil, status = "idle", ids = {} }
 end
 
-return function(p1)
+return function(p1, Telemetry)
 	-- upvalues: FoundationModule (copy), LocalizationModule (copy), config (copy), ReactModule (copy), MomentsCommonModule (copy), UseFormFactorFunction (copy), FFlagMomentsSearchInterfaceModule (copy), UseCompositionLayoutFunction (copy), GetMomentsCapabilitiesFunction (copy), UseSignalStateFunction (copy), initialState (copy), FormFactor (copy), FireAnalyticsEventFunction (copy), EventNames (copy), ReportMomentsSearchActionFunction (copy), ReportMomentsSearchResultsFunction (copy), ReportMomentsSearchLatencyFunction (copy), ToMediaItemModule (copy), LocalizationService (copy), CreateSnapshotFeedSourceModule (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), FocusNavigationUtilsModule (copy), GetCommentsSheetStoreModule (copy), UseEventCallbackFunction (copy), MomentSearchBackHandlerModule (copy), InputHandlersModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseLocalizationResult = LocalizationModule.Hooks.useLocalization(config)
@@ -632,6 +632,7 @@ return function(p1)
 		presentation = Popover,
 		onCancel = p1.onBack,
 		selectedSource = if UseMemoResult then UseMemoResult.source else nil,
+		telemetry = Telemetry,
 		selectedIndex = if UseMemoResult then UseMemoResult.index else 1,
 		backEventHandlers = {
 			[FocusNavigationUtilsModule.FocusNavigationEventNameEnum.NavigateBack] = {

@@ -1,7 +1,6 @@
 ﻿local LocalizationService = game:GetService("LocalizationService")
 local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local FFlagBuildExperienceMonetizationNativeUIModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationNativeUI)
-local FFlagBuildExperienceToolLocalizationModule = require(BuildExperience.Flags.FFlagBuildExperienceToolLocalization)
 local SharedFlagsModule = require(BuildExperience.Parent.SharedFlags)
 local FFlagEnableShareSheet = SharedFlagsModule.FFlagEnableShareSheet
 local FFlagEnableTeamTestLua = SharedFlagsModule.FFlagEnableTeamTestLua
@@ -172,39 +171,37 @@ config.search_client_datamodel = {
 	failed = "Feature.Build.Label.ToolClientDMFailed",
 	running = "Feature.Build.Label.ToolClientDMRunning"
 }
+config.ask_analytics_agent = {
+	completed = "Feature.Build.Label.ToolAnalyticsDone",
+	failed = "Feature.Build.Label.ToolAnalyticsFailed",
+	running = "Feature.Build.Label.ToolAnalyticsRunning"
+}
+config.check_ad_campaign_eligibility = {
+	completed = "Feature.Build.Label.ToolAdEligibilityDone",
+	failed = "Feature.Build.Label.ToolAdEligibilityFailed",
+	running = "Feature.Build.Label.ToolAdEligibilityRunning"
+}
+config.compile_luau = {
+	completed = "Feature.Build.Label.ToolCompileDone",
+	failed = "Feature.Build.Label.ToolCompileFailed",
+	running = "Feature.Build.Label.ToolCompileRunning"
+}
+config.verify_luau = {
+	completed = "Feature.Build.Label.ToolVerifyDone",
+	failed = "Feature.Build.Label.ToolVerifyFailed",
+	running = "Feature.Build.Label.ToolVerifyRunning"
+}
+config.lookup_engine_api_docs = {
+	completed = "Feature.Build.Label.ToolApiDocsDone",
+	failed = "Feature.Build.Label.ToolApiDocsFailed",
+	running = "Feature.Build.Label.ToolApiDocsRunning"
+}
+config.restore_version = {
+	completed = "Feature.Build.Label.ToolRestoreVersionDone",
+	failed = "Feature.Build.Label.ToolRestoreVersionFailed",
+	running = "Feature.Build.Label.ToolRestoreVersionRunning"
+}
 
-if FFlagBuildExperienceToolLocalizationModule then
-	config.ask_analytics_agent = {
-		completed = "Feature.Build.Label.ToolAnalyticsDone",
-		failed = "Feature.Build.Label.ToolAnalyticsFailed",
-		running = "Feature.Build.Label.ToolAnalyticsRunning"
-	}
-	config.check_ad_campaign_eligibility = {
-		completed = "Feature.Build.Label.ToolAdEligibilityDone",
-		failed = "Feature.Build.Label.ToolAdEligibilityFailed",
-		running = "Feature.Build.Label.ToolAdEligibilityRunning"
-	}
-	config.compile_luau = {
-		completed = "Feature.Build.Label.ToolCompileDone",
-		failed = "Feature.Build.Label.ToolCompileFailed",
-		running = "Feature.Build.Label.ToolCompileRunning"
-	}
-	config.verify_luau = {
-		completed = "Feature.Build.Label.ToolVerifyDone",
-		failed = "Feature.Build.Label.ToolVerifyFailed",
-		running = "Feature.Build.Label.ToolVerifyRunning"
-	}
-	config.lookup_engine_api_docs = {
-		completed = "Feature.Build.Label.ToolApiDocsDone",
-		failed = "Feature.Build.Label.ToolApiDocsFailed",
-		running = "Feature.Build.Label.ToolApiDocsRunning"
-	}
-	config.restore_version = {
-		completed = "Feature.Build.Label.ToolRestoreVersionDone",
-		failed = "Feature.Build.Label.ToolRestoreVersionFailed",
-		running = "Feature.Build.Label.ToolRestoreVersionRunning"
-	}
-end
 return {
 	AD_UPSELL_CARD_CREATE = "Feature.Build.Action.Create",
 	AD_UPSELL_CARD_DESC = "Feature.Build.Description.BoostAudienceForPlays",
@@ -297,6 +294,11 @@ return {
 	BUILD_SUBLINE = "Feature.Build.Message.WhatToCreate",
 	BUILD_NEW_USER_SUBLINE = "Feature.Build.Message.MakeTheGame",
 	BUILD_NEW_USER_TITLE = "Feature.Build.Message.Welcome",
+	FTUX_HINT_GENRE = "Feature.Build.Message.FtuxHintGenre",
+	FTUX_HINT_ART_STYLE = "Feature.Build.Message.FtuxHintArtStyle",
+	FTUX_HINT_WORLD = "Feature.Build.Message.FtuxHintWorld",
+	FTUX_HINT_CORE_LOOP = "Feature.Build.Message.FtuxHintCoreLoop",
+	FTUX_HINT_SEND = "Feature.Build.Message.FtuxHintSend",
 	BUILD_MENU_AUDIENCE = "Feature.Build.Title.Audience",
 	BUILD_MENU_BACK_TO_BUILD = "Feature.Build.Label.BackToBuild",
 	BUILD_MENU_GET_USERS = "Feature.Build.Title.GetUsers",

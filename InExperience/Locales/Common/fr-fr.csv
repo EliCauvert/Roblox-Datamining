@@ -5154,6 +5154,13 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox a suspendu ton accès à cette expérience pour {number} heures
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox a suspendu ton accès à cette expérience pour 1 minute
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox a suspendu ton accès à cette expérience pour {number} minutes
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,Ton message dans le chat vocal a enfreint les règles. Des violations répétées pourraient te coûter ton accès au chat vocal.
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,Ton chat vocal a enfreint les règles. Toute récidive pourrait entraîner la suspension de ton accès au chat vocal.
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,Ton chat vocal a enfreint les règles. Toute récidive pourrait entraîner une prolongation de ta suspension.
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,Veille à respecter notre règlement
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,Avertissement relatif au chat vocal
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,Chat vocal suspendu pendant 1 minute
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,Chat vocal suspendu pendant {number} minutes
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,"Tu ne peux pas utiliser cette fonctionnalité, car ton comportement a enfreint les règles de notre communauté."
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,Cette fonctionnalité risque d'être suspendue sur ton compte si tu continues à enfreindre les règles de notre communauté.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,"Tu ne peux pas utiliser cette fonctionnalité, car ton comportement a enfreint les règles de notre communauté. En cas de récidive, ton compte pourrait être banni."
@@ -5161,6 +5168,8 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,Nous avons banni
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,Tu pourrais perdre l'accès à {abuseVector}
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,{abuseVector} : suspension active pendant 1 minute
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,{abuseVector} : suspension active pendant {number} minutes
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,Nous nous sommes trompés ? {startLink}Tu peux faire appel{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,Nous nous sommes trompés ? {startLink}Fais-le nous savoir{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,Partager un message
 Feature.UniversalShareSheet.Response.NotSharedMessage,Impossible d'envoyer le message

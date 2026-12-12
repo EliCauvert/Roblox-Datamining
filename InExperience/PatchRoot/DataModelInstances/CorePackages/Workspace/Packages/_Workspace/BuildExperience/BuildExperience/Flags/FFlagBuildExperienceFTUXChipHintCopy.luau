@@ -1,0 +1,3 @@
+﻿local FFlagBuildExperienceFTUXChipSendGuidanceModule = require(script.Parent.FFlagBuildExperienceFTUXChipSendGuidance)
+
+return game:DefineFastFlag("BuildExperienceFTUXChipHintCopy", false) and FFlagBuildExperienceFTUXChipSendGuidanceModule

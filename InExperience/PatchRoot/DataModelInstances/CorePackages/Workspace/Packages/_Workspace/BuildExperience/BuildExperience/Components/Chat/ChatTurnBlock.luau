@@ -15,6 +15,7 @@ local ChatCardEmphasisPositionProviderModule = require(script.Parent.ChatCardEmp
 local _ = require(BuildExperience.Chat.chatTypes)
 local AnswersCardContainerModule = require(script.Parent.AnswersCardContainer)
 local FFlagBuildExperienceStepListModule = require(BuildExperience.Flags.FFlagBuildExperienceStepList)
+local FFlagBuildExperienceStepTimerServerTimeModule = require(BuildExperience.Flags.FFlagBuildExperienceStepTimerServerTime)
 local FFlagBuildExperienceTurnWorkTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceTurnWorkTelemetry)
 local FFlagBuildExperienceTurnWorkTelemetryModule1 = FFlagBuildExperienceStepListModule and FFlagBuildExperienceTurnWorkTelemetryModule
 local TurnStepListContainerModule = if FFlagBuildExperienceStepListModule then require(script.Parent.TurnStepListContainer) else nil
@@ -310,7 +311,7 @@ local function renderNamedSteps(List, OnNamedStep)
 end
 
 local function useStepListState(List, WasDone)
-	-- upvalues: ReactModule (copy), UseStepRowsModule (copy), useReactiveValue (copy), t1 (copy), StepSentencesModule (copy)
+	-- upvalues: ReactModule (copy), FFlagBuildExperienceStepTimerServerTimeModule (copy), UseStepRowsModule (copy), useReactiveValue (copy), t1 (copy), StepSentencesModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local IsOpen = if UseStateResult == nil or UseStateResult.wasDone ~= WasDone then nil else UseStateResult.isOpen
 	local UseResult = ReactModule.useCallback(function(IsOpen)
@@ -367,12 +368,12 @@ local function useStepListState(List, WasDone)
 		end)
 	end, {})
 	local UseResult4 = ReactModule.useCallback(function(p1, p2)
-		-- upvalues: UseStateResult2_3 (copy)
+		-- upvalues: UseStateResult2_3 (copy), FFlagBuildExperienceStepTimerServerTimeModule (upval)
 		UseStateResult2_3(function(Tbl)
-			-- upvalues: p1 (copy), p2 (copy)
+			-- upvalues: p1 (copy), p2 (copy), FFlagBuildExperienceStepTimerServerTimeModule (upval)
 			local Entry = Tbl[p1]
 			
-			if Entry == p2 or Entry ~= nil and p2 ~= nil and Entry.key == p2.key and Entry.title == p2.title and Entry.isRunning == p2.isRunning and Entry.isFailed == p2.isFailed then
+			if Entry == p2 or Entry ~= nil and p2 ~= nil and Entry.key == p2.key and Entry.title == p2.title and Entry.isRunning == p2.isRunning and Entry.isFailed == p2.isFailed and (not FFlagBuildExperienceStepTimerServerTimeModule or Entry.startEmittedTime == p2.startEmittedTime) then
 				return Tbl
 			end
 			local Copy = table.clone(Tbl)
@@ -416,14 +417,14 @@ local function useStepListState(List, WasDone)
 		end
 	end
 	local UseReactiveValueResult = useReactiveValue(if HeaderSegment == nil then t1 else HeaderSegment.activityItems)
-	local V115 = v1 or StepSentencesModule.hasSteps(UseReactiveValueResult)
+	local V116 = v1 or StepSentencesModule.hasSteps(UseReactiveValueResult)
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: V115 (copy), UseStateResult2_1 (copy)
-		if V115 then
+		-- upvalues: V116 (copy), UseStateResult2_1 (copy)
+		if V116 then
 			UseStateResult2_1(true)
 		end
 		return nil
-	end, { V115 })
+	end, { V116 })
 	local UseReactiveValueResult1 = useReactiveValue(HeaderSegment ~= nil and (HeaderSegment.isLoading or false))
 	local LoadingRowId: string? = nil
 	

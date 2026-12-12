@@ -5153,6 +5153,13 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox 已暫時禁止你遊玩此遊戲 {number} 小時
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox 已暫時禁止你遊玩此遊戲 1 分鐘
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox 已暫時禁止你遊玩此遊戲 {number} 分鐘
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,你的語音聊天違反了規定。若屢次違規，你可能會失去語音聊天的存取權。
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,你的語音聊天違反了規定。若不遵守規定，你的語音聊天功能可能會遭到禁用。
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,你的語音聊天違反了規定。如果此情形再次發生，禁用此功能的時間可能會延長。
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,請務必遵守我們的規定
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,語音聊天警告
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,語音聊天功能遭禁用 1 分鐘
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,語音聊天功能遭禁用 {number} 分鐘
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,你的行為違反了我們的社群規範，因此無法使用此功能。
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,若持續違反我們的社群規範，系統可能會暫停你使用此功能的權限。
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,你的行為違反了我們的社群規範，因此無法使用此功能。若再次違規，你可能會遭到停權。
@@ -5160,6 +5167,8 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,我們已禁止�
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,你可能會失去{abuseVector}的存取權
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,暫停{abuseVector} 1 分鐘
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,暫停{abuseVector} {number} 分鐘
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,是我們搞錯了嗎？{startLink}提出上訴{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,是我們搞錯了嗎？{startLink}傳送回饋{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,分享訊息
 Feature.UniversalShareSheet.Response.NotSharedMessage,無法傳送訊息

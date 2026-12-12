@@ -5,6 +5,8 @@ local ReactModule = require(SnapScroll.Parent.React)
 local SnapMathModule = require(SnapScroll.snapMath)
 local FFlagSnapScrollInputImprovementsModule = require(SnapScroll.Flags.FFlagSnapScrollInputImprovements)
 local FFlagSnapScrollOnSnapStartModule = require(SnapScroll.Flags.FFlagSnapScrollOnSnapStart)
+local FFlagSnapScrollInputModeSwitchFixModule = require(SnapScroll.Flags.FFlagSnapScrollInputModeSwitchFix)
+local FFlagSnapScrollFocusNavInputModule = require(SnapScroll.Flags.FFlagSnapScrollFocusNavInput)
 
 local function isShown(ScrollingFrame)
 	local Parent = ScrollingFrame
@@ -34,11 +36,12 @@ local function _(Frame: Frame, Vector): boolean
 end
 
 return function(Current)
-	-- upvalues: ReactModule (copy), FFlagSnapScrollInputImprovementsModule (copy), SnapMathModule (copy), FFlagSnapScrollOnSnapStartModule (copy), RunService (copy), UserInputService (copy), isShown (copy)
+	-- upvalues: FFlagSnapScrollInputModeSwitchFixModule (copy), ReactModule (copy), FFlagSnapScrollInputImprovementsModule (copy), SnapMathModule (copy), FFlagSnapScrollOnSnapStartModule (copy), RunService (copy), UserInputService (copy), isShown (copy), FFlagSnapScrollFocusNavInputModule (copy)
 	local ScrollingFrame = Current.scrollingFrame
 	local Count = Current.count
 	local DistanceBetweenItemStarts = Current.distanceBetweenItemStarts
 	local NativeScrollEnabled = Current.nativeScrollEnabled
+	local IsNativeScrollFollowsTouch: boolean = FFlagSnapScrollInputModeSwitchFixModule and Current.nativeScrollFollowsTouch == true
 	local UseRefResult = ReactModule.useRef(Current)
 	UseRefResult.current = Current
 	local UseRefResult1 = ReactModule.useRef(1)
@@ -208,109 +211,274 @@ return function(Current)
 			UseResult2()
 		end
 	end, { UseResult2 })
-	ReactModule.useEffect(function()
-		-- upvalues: ScrollingFrame (copy), NativeScrollEnabled (copy), UseRefResult11 (copy), UserInputService (upval), isShown (upval), UseRefResult12 (copy), UseRefResult13 (copy), FFlagSnapScrollInputImprovementsModule (upval), UseRefResult14 (copy), UseRefResult7 (copy), UseRefResult1 (copy), UseResult2 (copy), UseResult5 (copy)
-		if not ScrollingFrame or not NativeScrollEnabled then return end
-		UseRefResult11.current = {}
-		local InputBeganConnection = UserInputService.InputBegan:Connect(function(Input)
-			-- upvalues: ScrollingFrame (copy), isShown (upval), UseRefResult11 (upval), UseRefResult12 (upval), UseRefResult13 (upval), FFlagSnapScrollInputImprovementsModule (upval), UseRefResult14 (upval), UseRefResult7 (upval), UseRefResult1 (upval), UseResult2 (upval)
-			if Input.UserInputType == Enum.UserInputType.Touch then
-				local Position = Input.Position
-				local IsYBelow = nil
-				
-				if isShown(ScrollingFrame) then
-					local AbsolutePosition = ScrollingFrame.AbsolutePosition
-					local AbsoluteSize = ScrollingFrame.AbsoluteSize
-					IsYBelow = AbsolutePosition.X <= Position.X and (Position.X <= AbsolutePosition.X + AbsoluteSize.X and (AbsolutePosition.Y <= Position.Y and Position.Y <= AbsolutePosition.Y + AbsoluteSize.Y))
-				else
-					IsYBelow = false
-				end
-				if IsYBelow then
-					UseRefResult11.current[Input] = true
-					
-					if next(UseRefResult11.current) == nil then
-						UseRefResult12.current = true
-						UseRefResult13.current = ScrollingFrame.CanvasPosition.Y
-						
-						if FFlagSnapScrollInputImprovementsModule and UseRefResult14 then
-							local Current = UseRefResult14.current
-							Current.interruptedTarget = if UseRefResult7.current then UseRefResult1.current else nil
-							Current.interruptedFromGesture = Current.springFromGesture
-						end
-						UseResult2()
-					end
-					return
-				end
-			end
-		end)
-		local InputEndedConnection = UserInputService.InputEnded:Connect(function(Input)
-			-- upvalues: UseRefResult11 (upval), UseRefResult12 (upval), ScrollingFrame (copy), FFlagSnapScrollInputImprovementsModule (upval), UseRefResult14 (upval), UseResult5 (upval), UseRefResult13 (upval)
-			if not UseRefResult11.current[Input] then return end
-			UseRefResult11.current[Input] = nil
-			
-			if next(UseRefResult11.current) ~= nil then return end
-			UseRefResult12.current = false
-			local Negated = -ScrollingFrame:GetScrollVelocity().Y
-			
-			if FFlagSnapScrollInputImprovementsModule and UseRefResult14 then
-				local Current = UseRefResult14.current
-				UseResult5(UseRefResult13.current, ScrollingFrame.CanvasPosition.Y, Negated, Current.interruptedTarget, Current.interruptedFromGesture)
-				Current.springFromGesture = true
-				
-				return
-			else
-				UseResult5(UseRefResult13.current, ScrollingFrame.CanvasPosition.Y, Negated)
-			end
-		end)
-		
-		return function()
-			-- upvalues: InputBeganConnection (copy), InputEndedConnection (copy), UseRefResult11 (upval), UseRefResult12 (upval)
-			InputBeganConnection:Disconnect()
-			InputEndedConnection:Disconnect()
+	
+	if not FFlagSnapScrollInputModeSwitchFixModule then
+		ReactModule.useEffect(function()
+			-- upvalues: ScrollingFrame (copy), NativeScrollEnabled (copy), UseRefResult11 (copy), UserInputService (upval), isShown (upval), UseRefResult12 (copy), UseRefResult13 (copy), FFlagSnapScrollInputImprovementsModule (upval), UseRefResult14 (copy), UseRefResult7 (copy), UseRefResult1 (copy), UseResult2 (copy), UseResult5 (copy)
+			if not ScrollingFrame or not NativeScrollEnabled then return end
 			UseRefResult11.current = {}
-			UseRefResult12.current = false
-		end
-	end, {
-		ScrollingFrame,
-		NativeScrollEnabled,
-		UseResult5,
-		UseResult2
-	})
-	ReactModule.useEffect(function()
-		-- upvalues: ScrollingFrame (copy), NativeScrollEnabled (copy), UserInputService (upval), isShown (upval), UseRefResult16 (copy), UseResult3 (copy), UseRefResult1 (copy)
-		if not ScrollingFrame or NativeScrollEnabled then return end
-		local InputChangedConnection = UserInputService.InputChanged:Connect(function(Input)
-			-- upvalues: ScrollingFrame (copy), isShown (upval), UseRefResult16 (upval), UseResult3 (upval), UseRefResult1 (upval)
-			if Input.UserInputType == Enum.UserInputType.MouseWheel then
-				local Position = Input.Position
-				local IsYBelow = nil
-				
-				if isShown(ScrollingFrame) then
-					local AbsolutePosition = ScrollingFrame.AbsolutePosition
-					local AbsoluteSize = ScrollingFrame.AbsoluteSize
-					IsYBelow = AbsolutePosition.X <= Position.X and (Position.X <= AbsolutePosition.X + AbsoluteSize.X and (AbsolutePosition.Y <= Position.Y and Position.Y <= AbsolutePosition.Y + AbsoluteSize.Y))
-				else
-					IsYBelow = false
-				end
-				if IsYBelow then
-					local ClockTime = os.clock()
-					local IsClockTimeAbove = ClockTime - UseRefResult16.current > 0.3
-					UseRefResult16.current = ClockTime
-					local Z: number = Input.Position.Z
+			local InputBeganConnection = UserInputService.InputBegan:Connect(function(Input)
+				-- upvalues: ScrollingFrame (copy), isShown (upval), UseRefResult11 (upval), UseRefResult12 (upval), UseRefResult13 (upval), FFlagSnapScrollInputImprovementsModule (upval), UseRefResult14 (upval), UseRefResult7 (upval), UseRefResult1 (upval), UseResult2 (upval)
+				if Input.UserInputType == Enum.UserInputType.Touch then
+					local Position = Input.Position
+					local IsYBelow = nil
 					
-					if IsClockTimeAbove and Z ~= 0 then
-						UseResult3(UseRefResult1.current + (if Z > 0 then -1 else 1), 0)
+					if isShown(ScrollingFrame) then
+						local AbsolutePosition = ScrollingFrame.AbsolutePosition
+						local AbsoluteSize = ScrollingFrame.AbsoluteSize
+						IsYBelow = AbsolutePosition.X <= Position.X and (Position.X <= AbsolutePosition.X + AbsoluteSize.X and (AbsolutePosition.Y <= Position.Y and Position.Y <= AbsolutePosition.Y + AbsoluteSize.Y))
+					else
+						IsYBelow = false
 					end
+					if IsYBelow then
+						UseRefResult11.current[Input] = true
+						
+						if next(UseRefResult11.current) == nil then
+							UseRefResult12.current = true
+							UseRefResult13.current = ScrollingFrame.CanvasPosition.Y
+							
+							if FFlagSnapScrollInputImprovementsModule and UseRefResult14 then
+								local Current = UseRefResult14.current
+								Current.interruptedTarget = if UseRefResult7.current then UseRefResult1.current else nil
+								Current.interruptedFromGesture = Current.springFromGesture
+							end
+							UseResult2()
+						end
+						return
+					end
+				end
+			end)
+			local InputEndedConnection = UserInputService.InputEnded:Connect(function(Input)
+				-- upvalues: UseRefResult11 (upval), UseRefResult12 (upval), ScrollingFrame (copy), FFlagSnapScrollInputImprovementsModule (upval), UseRefResult14 (upval), UseResult5 (upval), UseRefResult13 (upval)
+				if not UseRefResult11.current[Input] then return end
+				UseRefResult11.current[Input] = nil
+				
+				if next(UseRefResult11.current) ~= nil then return end
+				UseRefResult12.current = false
+				local Negated = -ScrollingFrame:GetScrollVelocity().Y
+				
+				if FFlagSnapScrollInputImprovementsModule and UseRefResult14 then
+					local Current = UseRefResult14.current
+					UseResult5(UseRefResult13.current, ScrollingFrame.CanvasPosition.Y, Negated, Current.interruptedTarget, Current.interruptedFromGesture)
+					Current.springFromGesture = true
+					
 					return
+				else
+					UseResult5(UseRefResult13.current, ScrollingFrame.CanvasPosition.Y, Negated)
+				end
+			end)
+			
+			return function()
+				-- upvalues: InputBeganConnection (copy), InputEndedConnection (copy), UseRefResult11 (upval), UseRefResult12 (upval)
+				InputBeganConnection:Disconnect()
+				InputEndedConnection:Disconnect()
+				UseRefResult11.current = {}
+				UseRefResult12.current = false
+			end
+		end, {
+			ScrollingFrame,
+			NativeScrollEnabled,
+			UseResult5,
+			UseResult2
+		})
+	end
+	if not FFlagSnapScrollInputModeSwitchFixModule then
+		ReactModule.useEffect(function()
+			-- upvalues: ScrollingFrame (copy), NativeScrollEnabled (copy), UserInputService (upval), isShown (upval), UseRefResult16 (copy), UseResult3 (copy), UseRefResult1 (copy)
+			if not ScrollingFrame or NativeScrollEnabled then return end
+			local InputChangedConnection = UserInputService.InputChanged:Connect(function(Input)
+				-- upvalues: ScrollingFrame (copy), isShown (upval), UseRefResult16 (upval), UseResult3 (upval), UseRefResult1 (upval)
+				if Input.UserInputType == Enum.UserInputType.MouseWheel then
+					local Position = Input.Position
+					local IsYBelow = nil
+					
+					if isShown(ScrollingFrame) then
+						local AbsolutePosition = ScrollingFrame.AbsolutePosition
+						local AbsoluteSize = ScrollingFrame.AbsoluteSize
+						IsYBelow = AbsolutePosition.X <= Position.X and (Position.X <= AbsolutePosition.X + AbsoluteSize.X and (AbsolutePosition.Y <= Position.Y and Position.Y <= AbsolutePosition.Y + AbsoluteSize.Y))
+					else
+						IsYBelow = false
+					end
+					if IsYBelow then
+						local ClockTime = os.clock()
+						local IsClockTimeAbove = ClockTime - UseRefResult16.current > 0.3
+						UseRefResult16.current = ClockTime
+						local Z: number = Input.Position.Z
+						
+						if IsClockTimeAbove and Z ~= 0 then
+							UseResult3(UseRefResult1.current + (if Z > 0 then -1 else 1), 0)
+						end
+						return
+					end
+				end
+			end)
+			
+			return function()
+				-- upvalues: InputChangedConnection (copy)
+				InputChangedConnection:Disconnect()
+			end
+		end, { ScrollingFrame, NativeScrollEnabled, UseResult3 })
+	end
+	if FFlagSnapScrollInputModeSwitchFixModule then
+		ReactModule.useEffect(function()
+			-- upvalues: ScrollingFrame (copy), UseRefResult11 (copy), NativeScrollEnabled (copy), IsNativeScrollFollowsTouch (copy), UseRefResult12 (copy), UseRefResult13 (copy), UseRefResult15 (copy), FFlagSnapScrollInputImprovementsModule (upval), UseRefResult14 (copy), UseRefResult7 (copy), UseRefResult1 (copy), UseResult2 (copy), UseResult5 (copy), UserInputService (upval), isShown (upval), UseResult3 (copy), UseRefResult16 (copy)
+			if not ScrollingFrame then return end
+			UseRefResult11.current = {}
+			
+			local function _()
+				-- upvalues: NativeScrollEnabled (upval), IsNativeScrollFollowsTouch (upval), UseRefResult11 (upval)
+				return NativeScrollEnabled or IsNativeScrollFollowsTouch and next(UseRefResult11.current) ~= nil
+			end
+			
+			local _ = function()
+				-- upvalues: IsNativeScrollFollowsTouch (upval), ScrollingFrame (copy), NativeScrollEnabled (upval), UseRefResult11 (upval)
+				if IsNativeScrollFollowsTouch then
+					ScrollingFrame.ScrollingEnabled = NativeScrollEnabled or IsNativeScrollFollowsTouch and next(UseRefResult11.current) ~= nil
 				end
 			end
-		end)
-		
-		return function()
-			-- upvalues: InputChangedConnection (copy)
-			InputChangedConnection:Disconnect()
-		end
-	end, { ScrollingFrame, NativeScrollEnabled, UseResult3 })
+			
+			if IsNativeScrollFollowsTouch then
+				ScrollingFrame.ScrollingEnabled = NativeScrollEnabled or IsNativeScrollFollowsTouch and next(UseRefResult11.current) ~= nil
+			end
+			local Current = 0
+			
+			local _ = function()
+				-- upvalues: UseRefResult12 (upval), UseRefResult13 (upval), ScrollingFrame (copy), Current (ref), UseRefResult15 (upval), FFlagSnapScrollInputImprovementsModule (upval), UseRefResult14 (upval), UseRefResult7 (upval), UseRefResult1 (upval), UseResult2 (upval)
+				UseRefResult12.current = true
+				UseRefResult13.current = ScrollingFrame.CanvasPosition.Y
+				Current = UseRefResult15.current
+				
+				if FFlagSnapScrollInputImprovementsModule and UseRefResult14 then
+					local Current1 = UseRefResult14.current
+					Current1.interruptedTarget = if UseRefResult7.current then UseRefResult1.current else nil
+					Current1.interruptedFromGesture = Current1.springFromGesture
+				end
+				UseResult2()
+			end
+			
+			local _ = function(p1)
+				-- upvalues: FFlagSnapScrollInputImprovementsModule (upval), UseRefResult14 (upval), UseResult5 (upval), UseRefResult13 (upval), ScrollingFrame (copy)
+				if FFlagSnapScrollInputImprovementsModule and UseRefResult14 then
+					local Current = UseRefResult14.current
+					UseResult5(UseRefResult13.current, ScrollingFrame.CanvasPosition.Y, p1, Current.interruptedTarget, Current.interruptedFromGesture)
+					Current.springFromGesture = true
+					
+					return
+				else
+					UseResult5(UseRefResult13.current, ScrollingFrame.CanvasPosition.Y, p1)
+				end
+			end
+			
+			local InputBeganConnection = UserInputService.InputBegan:Connect(function(Input)
+				-- upvalues: ScrollingFrame (copy), isShown (upval), UseRefResult11 (upval), IsNativeScrollFollowsTouch (upval), NativeScrollEnabled (upval), UseRefResult12 (upval), UseRefResult13 (upval), Current (ref), UseRefResult15 (upval), FFlagSnapScrollInputImprovementsModule (upval), UseRefResult14 (upval), UseRefResult7 (upval), UseRefResult1 (upval), UseResult2 (upval)
+				if Input.UserInputType == Enum.UserInputType.Touch then
+					local Position = Input.Position
+					local IsYBelow = nil
+					
+					if isShown(ScrollingFrame) then
+						local AbsolutePosition = ScrollingFrame.AbsolutePosition
+						local AbsoluteSize = ScrollingFrame.AbsoluteSize
+						IsYBelow = AbsolutePosition.X <= Position.X and (Position.X <= AbsolutePosition.X + AbsoluteSize.X and (AbsolutePosition.Y <= Position.Y and Position.Y <= AbsolutePosition.Y + AbsoluteSize.Y))
+					else
+						IsYBelow = false
+					end
+					if IsYBelow then
+						local NoNextEntry = next(UseRefResult11.current) == nil
+						UseRefResult11.current[Input] = true
+						
+						if IsNativeScrollFollowsTouch then
+							ScrollingFrame.ScrollingEnabled = NativeScrollEnabled or IsNativeScrollFollowsTouch and next(UseRefResult11.current) ~= nil
+						end
+						if NoNextEntry and (NativeScrollEnabled or IsNativeScrollFollowsTouch and next(UseRefResult11.current) ~= nil) then
+							UseRefResult12.current = true
+							UseRefResult13.current = ScrollingFrame.CanvasPosition.Y
+							Current = UseRefResult15.current
+							
+							if FFlagSnapScrollInputImprovementsModule and UseRefResult14 then
+								local Current1 = UseRefResult14.current
+								Current1.interruptedTarget = if UseRefResult7.current then UseRefResult1.current else nil
+								Current1.interruptedFromGesture = Current1.springFromGesture
+							end
+							UseResult2()
+						end
+						return
+					end
+				end
+			end)
+			local InputEndedConnection = UserInputService.InputEnded:Connect(function(Input)
+				-- upvalues: UseRefResult11 (upval), ScrollingFrame (copy), IsNativeScrollFollowsTouch (upval), NativeScrollEnabled (upval), UseRefResult12 (upval), Current (ref), UseRefResult15 (upval), UseResult3 (upval), UseRefResult1 (upval), FFlagSnapScrollInputImprovementsModule (upval), UseRefResult14 (upval), UseResult5 (upval), UseRefResult13 (upval)
+				if not UseRefResult11.current[Input] then return end
+				UseRefResult11.current[Input] = nil
+				
+				if next(UseRefResult11.current) ~= nil then return end
+				local Negated = -ScrollingFrame:GetScrollVelocity().Y
+				
+				if IsNativeScrollFollowsTouch then
+					ScrollingFrame.ScrollingEnabled = NativeScrollEnabled or IsNativeScrollFollowsTouch and next(UseRefResult11.current) ~= nil
+				end
+				if not UseRefResult12.current then return end
+				UseRefResult12.current = false
+				
+				if Current ~= UseRefResult15.current then
+					UseResult3(UseRefResult1.current, 0)
+					
+					return
+				end
+				if FFlagSnapScrollInputImprovementsModule and UseRefResult14 then
+					local Current1 = UseRefResult14.current
+					UseResult5(UseRefResult13.current, ScrollingFrame.CanvasPosition.Y, Negated, Current1.interruptedTarget, Current1.interruptedFromGesture)
+					Current1.springFromGesture = true
+					
+					return
+				else
+					UseResult5(UseRefResult13.current, ScrollingFrame.CanvasPosition.Y, Negated)
+				end
+			end)
+			local InputChangedConnection = UserInputService.InputChanged:Connect(function(Input)
+				-- upvalues: ScrollingFrame (copy), isShown (upval), NativeScrollEnabled (upval), IsNativeScrollFollowsTouch (upval), UseRefResult11 (upval), UseRefResult16 (upval), UseResult3 (upval), UseRefResult1 (upval)
+				if Input.UserInputType == Enum.UserInputType.MouseWheel then
+					local Position = Input.Position
+					local IsYBelow = nil
+					
+					if isShown(ScrollingFrame) then
+						local AbsolutePosition = ScrollingFrame.AbsolutePosition
+						local AbsoluteSize = ScrollingFrame.AbsoluteSize
+						IsYBelow = AbsolutePosition.X <= Position.X and (Position.X <= AbsolutePosition.X + AbsoluteSize.X and (AbsolutePosition.Y <= Position.Y and Position.Y <= AbsolutePosition.Y + AbsoluteSize.Y))
+					else
+						IsYBelow = false
+					end
+					if IsYBelow then
+						if NativeScrollEnabled or IsNativeScrollFollowsTouch and next(UseRefResult11.current) ~= nil then return end
+						local ClockTime = os.clock()
+						local IsClockTimeAbove = ClockTime - UseRefResult16.current > 0.3
+						UseRefResult16.current = ClockTime
+						local Z: number = Input.Position.Z
+						
+						if IsClockTimeAbove and Z ~= 0 then
+							UseResult3(UseRefResult1.current + (if Z > 0 then -1 else 1), 0)
+						end
+						return
+					end
+				end
+			end)
+			
+			return function()
+				-- upvalues: InputBeganConnection (copy), InputEndedConnection (copy), InputChangedConnection (copy), UseRefResult11 (upval), UseRefResult12 (upval), IsNativeScrollFollowsTouch (upval), ScrollingFrame (copy), NativeScrollEnabled (upval)
+				InputBeganConnection:Disconnect()
+				InputEndedConnection:Disconnect()
+				InputChangedConnection:Disconnect()
+				UseRefResult11.current = {}
+				UseRefResult12.current = false
+				
+				if IsNativeScrollFollowsTouch then
+					ScrollingFrame.ScrollingEnabled = NativeScrollEnabled or IsNativeScrollFollowsTouch and next(UseRefResult11.current) ~= nil
+				end
+			end
+		end, {
+			ScrollingFrame, NativeScrollEnabled, IsNativeScrollFollowsTouch, UseResult5,
+			UseResult3, UseResult2
+		})
+	end
 	ReactModule.useEffect(function()
 		-- upvalues: ScrollingFrame (copy), UseRefResult10 (copy), UseRefResult12 (copy), UseRefResult7 (copy), UseRefResult15 (copy), UseRefResult (copy), UseResult5 (copy), SnapMathModule (upval), UseRefResult1 (copy)
 		if not ScrollingFrame then return end
@@ -347,6 +515,10 @@ return function(Current)
 			-- upvalues: UseRefResult2 (copy)
 			return UseRefResult2.current
 		end, {}),
+		getTargetIndex = if FFlagSnapScrollFocusNavInputModule then ReactModule.useCallback(function()
+			-- upvalues: UseRefResult1 (copy)
+			return UseRefResult1.current
+		end, {}) else nil,
 		scrollToIndex = UseResult4
 	}
 end

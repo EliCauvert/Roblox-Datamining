@@ -7,12 +7,11 @@ local _ = require(UserList.Common.Types)
 local UserListHeaderModule = require(UserList.Components.UserListHeader)
 local UserListFooterModule = require(UserList.Components.UserListFooter)
 local VerticalUserListModule = require(script.Parent.VerticalUserList)
-local FFlagUserListCtaIntegrationEnabled = require(Parent.SharedFlags).FFlagUserListCtaIntegrationEnabled
 local FFlagUserListSurfaceExtensions = require(Parent.SharedFlags).FFlagUserListSurfaceExtensions
 local FFlagUserListRowSelectionOriginSourceModule = require(UserList.Flags.FFlagUserListRowSelectionOriginSource)
 
 return function(p1)
-	-- upvalues: ReactModule (copy), View (copy), UserListHeaderModule (copy), UserListFooterModule (copy), VerticalUserListModule (copy), FFlagUserListRowSelectionOriginSourceModule (copy), FFlagUserListCtaIntegrationEnabled (copy), FFlagUserListSurfaceExtensions (copy)
+	-- upvalues: ReactModule (copy), View (copy), UserListHeaderModule (copy), UserListFooterModule (copy), VerticalUserListModule (copy), FFlagUserListRowSelectionOriginSourceModule (copy), FFlagUserListSurfaceExtensions (copy)
 	local Element = if p1.header then ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y padding-bottom-small",
 		LayoutOrder = if p1.isScrollEnabled then nil else 1
@@ -35,7 +34,7 @@ return function(p1)
 		ListHeaderComponent = Element,
 		ListFooterComponent = Element1,
 		renderRow = p1.renderRow,
-		ctaConfig = if FFlagUserListCtaIntegrationEnabled then p1.ctaConfig else nil,
+		ctaConfig = p1.ctaConfig,
 		layoutOrder = p1.layoutOrder,
 		configs = p1.configs,
 		onEndReached = if FFlagUserListSurfaceExtensions then p1.onEndReached else nil,
@@ -53,7 +52,7 @@ return function(p1)
 			onRowSelected = p1.onRowSelectedOverride,
 			rowSelectionConfig = if FFlagUserListRowSelectionOriginSourceModule then p1.rowSelectionConfig else nil,
 			renderRow = p1.renderRow,
-			ctaConfig = if FFlagUserListCtaIntegrationEnabled then p1.ctaConfig else nil,
+			ctaConfig = p1.ctaConfig,
 			configs = p1.configs,
 			firstRowRef = if FFlagUserListSurfaceExtensions then p1.firstRowRef else nil
 		}),
