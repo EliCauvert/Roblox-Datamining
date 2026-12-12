@@ -358,10 +358,6 @@
     transform: scale(.875)
 }
 
-.builder-font .game-main-content.follow-button-enabled .favorite-follow-vote-share .game-favorite-button-container .favorite-button {
-    width: 68px
-}
-
 .builder-font .game-main-content .game-calls-to-action .game-buttons-container {
     padding: 0
 }
@@ -644,4 +640,4 @@
     font-weight: var(--font-weight-700)
 }
 
-/*# sourceMappingURL=https://sourcemaps.rbxcdn.com/builder-4760232c3252aa72.css.map*/
+/*# sourceMappingURL=https://sourcemaps.rbxcdn.com/builder-a069fe31a0d8121b.css.map*/

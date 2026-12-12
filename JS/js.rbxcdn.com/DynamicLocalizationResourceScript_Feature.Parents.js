@@ -633,6 +633,8 @@ Roblox.LangDynamic["Feature.Parents"] = {
     "Email.MomentsUsageLimit.Intro": "To help you manage your child's experience, Roblox is introducing new parental controls for Moments, a feature where players can discover new games by watching short gameplay videos uploaded by developers for kids and young teens.",
     "Description.VPCRequestMomentsUsageLimit": "Moments time limit",
     "Heading.PendingODPUpgradeReminderParent": "Finish creating your parent account",
-    "Description.PendingODPUpgradeReminderChild": "Your parent needs to finish creating their account. We sent them an email for that."
+    "Description.PendingODPUpgradeReminderChild": "Your parent needs to finish creating their account. We sent them an email for that.",
+    "Heading.ConsentNoLongerValid": "Request no longer valid",
+    "Description.ConsentNoLongerValid": "Your child's request is no longer valid. Go to Settings > Parental Controls to see what you can manage and what your child's age group can do."
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.Parents");

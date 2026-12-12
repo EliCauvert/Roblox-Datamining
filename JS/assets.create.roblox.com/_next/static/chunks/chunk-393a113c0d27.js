@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "a3b9aceb-cc59-0e61-2916-81bd3e3bbf57")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "02ad9ffd-a47b-1c99-810d-d060bf39e348")
     } catch (e) {}
 }();
 (() => {
@@ -98,215 +98,220 @@
         var b = a.i(366157);
         let c = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "analyticsChartLoadEventstreamEnabled",
+                name: "ownershipWatermarkV4Enabled",
                 defaultValue: !1
             }),
             d = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isLimitedAnalyticsAdminMonitoringNavigationEnabled",
+                name: "analyticsChartLoadEventstreamEnabled",
                 defaultValue: !1
             }),
             e = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "visibleAssetIdInPersonalizationEnabled",
+                name: "isLimitedAnalyticsAdminMonitoringNavigationEnabled",
                 defaultValue: !1
             }),
             f = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isExperimentationTemplatesEnabled",
+                name: "visibleAssetIdInPersonalizationEnabled",
                 defaultValue: !1
             }),
             g = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isCustomMetricsBackendEnabled",
+                name: "isExperimentationTemplatesEnabled",
                 defaultValue: !1
             }),
             h = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isCustomMetricMdeEnabled",
+                name: "isCustomMetricsBackendEnabled",
                 defaultValue: !1
             }),
             i = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isExperimentTargetingEnabled",
-                defaultValue: !0
+                name: "isCustomMetricMdeEnabled",
+                defaultValue: !1
             }),
             j = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isTargetingConfigsEnabled",
+                name: "isExperimentTargetingEnabled",
                 defaultValue: !0
             }),
             k = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isExperimentNullControlValueEnabled",
+                name: "isTargetingConfigsEnabled",
                 defaultValue: !0
             }),
             l = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isExperimentRolloutEnabled",
+                name: "isExperimentNullControlValueEnabled",
                 defaultValue: !0
             }),
             m = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "IsGeneralBreakGlassBannerEnabled",
-                defaultValue: !1
+                name: "isExperimentRolloutEnabled",
+                defaultValue: !0
             }),
             n = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "IsMonetizationBreakGlassBannerEnabled",
+                name: "IsGeneralBreakGlassBannerEnabled",
                 defaultValue: !1
             }),
             o = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isPlayerFeedbackExampleCommentsEnabled",
+                name: "IsMonetizationBreakGlassBannerEnabled",
                 defaultValue: !1
             }),
             p = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isAnalyticsAssistantSummaryReportChatEnabled",
+                name: "isPlayerFeedbackExampleCommentsEnabled",
                 defaultValue: !1
             }),
             q = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isAnalyticsAssistantChatHistoryEnabled",
+                name: "isAnalyticsAssistantSummaryReportChatEnabled",
                 defaultValue: !1
             }),
             r = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isAnalyticsAssistantChatEnabled",
+                name: "isAnalyticsAssistantChatHistoryEnabled",
                 defaultValue: !1
             }),
             s = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isAnalyticsAssistantStreamSilenceRecoveryEnabled",
+                name: "isAnalyticsAssistantChatEnabled",
                 defaultValue: !1
             }),
             t = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isAnalyticsAssistantIssueBannerEnabled",
+                name: "isAnalyticsAssistantStreamSilenceRecoveryEnabled",
                 defaultValue: !1
             }),
             u = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "showCreatorRewardsReportingDisclaimer",
+                name: "isAnalyticsAssistantIssueBannerEnabled",
                 defaultValue: !1
             }),
             v = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isRotraceMetricEnabled",
+                name: "showCreatorRewardsReportingDisclaimer",
                 defaultValue: !1
             }),
             w = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isTelemetryMigrationEnabled",
+                name: "isRotraceMetricEnabled",
                 defaultValue: !1
             }),
             x = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "showVideoServiceDashboard",
+                name: "isTelemetryMigrationEnabled",
                 defaultValue: !1
             }),
             y = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isTreemapColorBySiblingProportionEnabled",
+                name: "showVideoServiceDashboard",
                 defaultValue: !1
             }),
             z = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isAssistantChartOverflowMenuEnabled",
+                name: "isTreemapColorBySiblingProportionEnabled",
                 defaultValue: !1
             }),
             A = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isAnalyticsMetricAwareYAxisFormatterEnabled",
+                name: "isAssistantChartOverflowMenuEnabled",
                 defaultValue: !1
             }),
             B = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isCustomDashboardsLocalStorageEnabled",
+                name: "isAnalyticsMetricAwareYAxisFormatterEnabled",
                 defaultValue: !1
             }),
             C = (0, b.f)({
                 namespace: "creator-analytics",
+                name: "isCustomDashboardsLocalStorageEnabled",
+                defaultValue: !1
+            }),
+            D = (0, b.f)({
+                namespace: "creator-analytics",
                 name: "isJourneyEventsEnabled",
                 defaultValue: !0
             }),
-            D = (0, b.f)({
+            E = (0, b.f)({
                 namespace: "creator-analytics",
                 name: "isClientSessionsEnabled",
                 defaultValue: !1
             }),
-            E = (0, b.f)({
+            F = (0, b.f)({
                 namespace: "creator-analytics",
                 name: "isEhdResultsEnabled",
                 defaultValue: !1
             }),
-            F = (0, b.f)({
+            G = (0, b.f)({
                 namespace: "creator-analytics",
                 name: "isEhdResultsAlwaysFetched",
                 defaultValue: !1
             }),
-            G = (0, b.f)({
+            H = (0, b.f)({
                 namespace: "creator-analytics",
                 name: "isMetricVariantChartStateEnabled",
                 defaultValue: !1
             }),
-            H = (0, b.f)({
+            I = (0, b.f)({
                 namespace: "creator-analytics",
                 name: "isExperimentSegmentationEnabled",
                 defaultValue: !1
             }),
-            I = (0, b.f)({
+            J = (0, b.f)({
                 namespace: "creator-analytics",
                 name: "deferAnalyticsDataUntilVisible",
                 defaultValue: !1
             }),
-            J = (0, b.f)({
+            K = (0, b.f)({
                 namespace: "creator-analytics",
                 name: "isExperimentSampleSizeEnabled",
                 defaultValue: !1
             }),
-            K = (0, b.f)({
+            L = (0, b.f)({
                 namespace: "creator-analytics",
                 name: "isExperimentMetricsV2Enabled",
                 defaultValue: !1
             }),
-            L = (0, b.f)({
+            M = (0, b.f)({
                 namespace: "creator-analytics",
                 name: "isExperimentLiftChartEnabled",
                 defaultValue: !1
             }),
-            M = (0, b.f)({
+            N = (0, b.f)({
                 namespace: "creator-analytics",
                 name: "isExperimentSignificanceCaasEnabled",
                 defaultValue: !1
             }),
-            N = (0, b.f)({
+            O = (0, b.f)({
                 namespace: "creator-analytics",
                 name: "isClientSessionDetailsV2Enabled",
                 defaultValue: !1
             }),
-            O = (0, b.f)({
+            P = (0, b.f)({
                 namespace: "creator-analytics",
                 name: "isObservabilityDataCapturesEnabled",
                 defaultValue: !1
             }),
-            P = (0, b.f)({
+            Q = (0, b.f)({
                 namespace: "creator-analytics",
                 name: "observabilityInsightMock",
                 defaultValue: ""
             }),
-            Q = (0, b.f)({
+            R = (0, b.f)({
                 namespace: "creator-analytics",
                 name: "observabilityInsightMockSessionList",
                 defaultValue: ""
             }),
-            R = (0, b.f)({
+            S = (0, b.f)({
                 namespace: "creator-analytics",
                 name: "isRaqiv2RequestQueryEnabled",
                 defaultValue: !1
             });
-        a.s(["$", 0, P, "C", 0, L, "D", 0, t, "E", 0, H, "G", 0, c, "H", 0, f, "J", 0, s, "L", 0, v, "P", 0, O, "R", 0, K, "S", 0, l, "T", 0, u, "U", 0, k, "V", 0, w, "W", 0, y, "X", 0, o, "Y", 0, R, "Z", 0, I, "a", 0, r, "b", 0, A, "c", 0, x, "d", 0, J, "e", 0, n, "f", 0, j, "i", 0, E, "j", 0, i, "k", 0, F, "l", 0, G, "m", 0, g, "n", 0, e, "o", 0, q, "p", 0, m, "q", 0, h, "r", 0, D, "s", 0, d, "t", 0, Q, "u", 0, M, "v", 0, p, "w", 0, z, "x", 0, C, "y", 0, B, "z", 0, N])
+        a.s(["$", 0, Q, "C", 0, M, "D", 0, u, "E", 0, I, "G", 0, d, "H", 0, g, "I", 0, c, "J", 0, t, "L", 0, w, "P", 0, P, "R", 0, L, "S", 0, m, "T", 0, v, "U", 0, l, "V", 0, x, "W", 0, z, "X", 0, p, "Y", 0, S, "Z", 0, J, "a", 0, s, "b", 0, B, "c", 0, y, "d", 0, K, "e", 0, o, "f", 0, k, "i", 0, F, "j", 0, j, "k", 0, G, "l", 0, H, "m", 0, h, "n", 0, f, "o", 0, r, "p", 0, n, "q", 0, i, "r", 0, E, "s", 0, e, "t", 0, R, "u", 0, N, "v", 0, q, "w", 0, A, "x", 0, D, "y", 0, C, "z", 0, O])
     }, 97782, a => {
         var b = a.i(730530),
             c = a.i(881670);
@@ -1419,7 +1424,7 @@
                         color: "secondary",
                         component: "span",
                         children: [P, (0, b.jsx)("img", {
-                            src: "".concat("https://assets.create.roblox.com/559906e929bf6d67e72ba9f71efa4ea8b0938b31/assets", "/navigation/privacy_icon.png"),
+                            src: "".concat("https://assets.create.roblox.com/c3ff699370237e700358bf26912e82cf9cc581a1/assets", "/navigation/privacy_icon.png"),
                             alt: "",
                             style: {
                                 marginLeft: "8px",
@@ -1489,5 +1494,5 @@
     }]);
 })()
 
-//# debugId=a3b9aceb-cc59-0e61-2916-81bd3e3bbf57
-//# sourceMappingURL=3uz8arttx_emb.js.map
+//# debugId=02ad9ffd-a47b-1c99-810d-d060bf39e348
+//# sourceMappingURL=37hn962p5juot.js.map
