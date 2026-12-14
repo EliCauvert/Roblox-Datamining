@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "93c0f233-30c7-85c8-6376-b09e34f53ed0")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "6bf4338b-7c38-1654-84fc-b7b6315b6cb9")
     } catch (e) {}
 }();
 (() => {
@@ -1565,10 +1565,12 @@
             l = a.i(877051),
             m = a.i(392782),
             n = a.i(991707),
-            o = a.i(252842);
+            o = a.i(694612),
+            p = a.i(252842),
+            q = a.i(927868);
         let {
-            getCurrentPlatform: p
-        } = o.E, q = {
+            getCurrentPlatform: r
+        } = p.E, s = ["roblox-studio-sitetest3", "roblox-studio-sitetest2", "roblox-studio-sitetest1", "roblox-studio", "roblox-studio-qq"], t = {
             light: "https://cdn.foundation.".concat("roblox.com", "/current/StudioLogo-Light.svg"),
             dark: "https://cdn.foundation.".concat("roblox.com", "/current/StudioLogo-Dark.svg")
         };
@@ -1578,11 +1580,11 @@
             } = a, {
                 themeMode: h
             } = (0, f.g)(), j = (0, c.useMemo)(() => (0, g.q)({
-                logoSrc: q[h],
+                logoSrc: t[h],
                 target: "global",
                 environment: "production",
                 fetchers: {
-                    userChannel: async () => (await i.s.getUserChannel(p() === o.o.macOS ? i.b.MacStudio : i.b.WindowsStudio)).channelName
+                    userChannel: async () => (await i.s.getUserChannel(r() === p.o.macOS ? i.b.MacStudio : i.b.WindowsStudio)).channelName
                 },
                 errorHandler: a => (0, d.y)(a)
             }), [h]);
@@ -1596,40 +1598,46 @@
             } = (0, h.f)(), {
                 locale: i
             } = (0, e.z)(), {
-                translate: o
+                translate: p
             } = (0, e.A)(), {
-                trackerClient: q
-            } = (0, k.l)(), r = null == d ? void 0 : d.onDialogClose, s = {
-                "Action.DownloadStudio": o("Action.DownloadStudio"),
-                "Message.CheckingStudio": o("Message.CheckingStudio"),
-                "Message.OpenStudioError": o("Message.OpenStudioError"),
-                "Message.StartYourCreation": o("Message.DownloadStudioModalBody") || o("Message.StartYourCreation")
+                trackerClient: t
+            } = (0, k.l)(), u = null == d ? void 0 : d.onDialogClose, v = {
+                "Action.DownloadStudio": p("Action.DownloadStudio"),
+                "Message.CheckingStudio": p("Message.CheckingStudio"),
+                "Message.OpenStudioError": p("Message.OpenStudioError"),
+                "Message.StartYourCreation": p("Message.DownloadStudioModalBody") || p("Message.StartYourCreation")
             }, {
-                isCompatible: t,
-                open: u,
-                dialog: v,
-                getStudioDownloadUrlAsync: w
-            } = (0, g.T)(null != a ? a : s, {
-                startAttempt: a => q.sendEvent((0, j.x)(a.task)),
-                startSuccess: (a, b) => q.sendEvent((0, j.c)(a.task, null == b ? void 0 : b.hasAuthCode, null == b ? void 0 : b.authCodeHash)),
+                isCompatible: w,
+                open: x,
+                dialog: y,
+                getStudioDownloadUrlAsync: z
+            } = (0, g.T)(null != a ? a : v, {
+                startAttempt: a => t.sendEvent((0, j.x)(a.task)),
+                startSuccess: (a, b) => t.sendEvent((0, j.c)(a.task, null == b ? void 0 : b.hasAuthCode, null == b ? void 0 : b.authCodeHash)),
                 download: (a, b) => {
                     (null == b ? void 0 : b.getDownloadCode) ? b.getDownloadCode().then(a => {
-                        void 0 !== a ? q.sendEvent((0, j.V)(a)) : q.sendEvent((0, j.V)())
+                        void 0 !== a ? t.sendEvent((0, j.V)(a)) : t.sendEvent((0, j.V)())
                     }).catch(() => {
-                        q.sendEvent((0, j.V)())
-                    }): q.sendEvent((0, j.V)())
+                        t.sendEvent((0, j.V)())
+                    }): t.sendEvent((0, j.V)())
                 },
-                close: () => null == r ? void 0 : r()
-            }), [x, y] = (0, c.useState)(!1), z = (0, c.useCallback)(() => {
-                y(!1), null == r || r()
-            }, [r]), A = (0, c.useCallback)((a, b) => u(a, b), [u]);
+                close: () => null == u ? void 0 : u()
+            }), [A, B] = (0, c.useState)(!1), C = (0, c.useCallback)(() => {
+                B(!1), null == u || u()
+            }, [u]), D = (0, c.useCallback)((a, b) => x(a, b), [x]);
             return {
-                isCompatible: t,
+                isCompatible: w,
                 open: (0, c.useCallback)(a => {
                     let b = {
                         userId: null == f ? void 0 : f.id,
                         locale: null != i ? i : e.v.English,
-                        protocolScheme: (p(), "roblox-studio"),
+                        protocolScheme: (() => {
+                            r();
+                            let {
+                                studioProtocol: a
+                            } = o.default.env;
+                            return (0, q.I)(s, a) ? a : "roblox-studio"
+                        })(),
                         distributorType: "Global"
                     };
                     (async () => {
@@ -1647,22 +1655,22 @@
                                         var b;
                                         return (null == (b = (await n.f.getPlaceSafetyStatusById(a)).placeSafetyStatus) ? void 0 : b.userPlayabilityRestrictions) !== "RestrictedForAll"
                                     }))).every(Boolean)
-                                }(a.universeId, a.placeId)) return void y(!0)
+                                }(a.universeId, a.placeId)) return void B(!0)
                         } catch (a) {}
-                        A(a, b)
+                        D(a, b)
                     })().catch(() => {})
-                }, [null == f ? void 0 : f.id, i, A]),
+                }, [null == f ? void 0 : f.id, i, D]),
                 dialog: (0, b.jsxs)(b.Fragment, {
-                    children: [v, (0, b.jsx)(l.f, {
-                        open: x,
-                        onClose: z
+                    children: [y, (0, b.jsx)(l.f, {
+                        open: A,
+                        onClose: C
                     })]
                 }),
-                getStudioDownloadUrlAsync: w
+                getStudioDownloadUrlAsync: z
             }
         }], 893949)
     }]);
 })()
 
-//# debugId=93c0f233-30c7-85c8-6376-b09e34f53ed0
-//# sourceMappingURL=2_vh1xrpzgx8u.js.map
+//# debugId=6bf4338b-7c38-1654-84fc-b7b6315b6cb9
+//# sourceMappingURL=0znj44r59pn4m.js.map

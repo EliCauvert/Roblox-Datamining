@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "b8822dd4-192c-7078-3d1f-fb6c07134be2")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "49cd7f50-495f-4531-db6a-796e1778af35")
     } catch (e) {}
 }();
 (() => {
@@ -310,8 +310,13 @@
                 namespace: "creator-analytics",
                 name: "isRaqiv2RequestQueryEnabled",
                 defaultValue: !1
+            }),
+            T = (0, b.f)({
+                namespace: "creator-analytics",
+                name: "isAnalyticsAlertCurrentValueQueryMigrationEnabled",
+                defaultValue: !1
             });
-        a.s(["$", 0, Q, "C", 0, M, "D", 0, u, "E", 0, I, "G", 0, d, "H", 0, g, "I", 0, c, "J", 0, t, "L", 0, w, "P", 0, P, "R", 0, L, "S", 0, m, "T", 0, v, "U", 0, l, "V", 0, x, "W", 0, z, "X", 0, p, "Y", 0, S, "Z", 0, J, "a", 0, s, "b", 0, B, "c", 0, y, "d", 0, K, "e", 0, o, "f", 0, k, "i", 0, F, "j", 0, j, "k", 0, G, "l", 0, H, "m", 0, h, "n", 0, f, "o", 0, r, "p", 0, n, "q", 0, i, "r", 0, E, "s", 0, e, "t", 0, R, "u", 0, N, "v", 0, q, "w", 0, A, "x", 0, D, "y", 0, C, "z", 0, O])
+        a.s(["$", 0, Q, "C", 0, M, "D", 0, u, "E", 0, I, "G", 0, d, "H", 0, g, "I", 0, c, "J", 0, t, "L", 0, w, "P", 0, P, "R", 0, L, "S", 0, m, "T", 0, v, "U", 0, l, "V", 0, x, "W", 0, z, "X", 0, p, "Y", 0, S, "Z", 0, J, "_", 0, D, "a", 0, s, "b", 0, B, "c", 0, y, "d", 0, K, "e", 0, o, "f", 0, k, "i", 0, F, "j", 0, j, "k", 0, G, "l", 0, H, "m", 0, h, "n", 0, f, "o", 0, r, "p", 0, n, "q", 0, i, "r", 0, E, "s", 0, e, "t", 0, R, "u", 0, T, "v", 0, q, "w", 0, A, "x", 0, N, "y", 0, C, "z", 0, O])
     }, 97782, a => {
         var b = a.i(730530),
             c = a.i(881670);
@@ -1138,22 +1143,30 @@
                     let e = (j(a, {
                             link: "",
                             hrefEnd: ""
-                        }) || "").replaceAll(/{link}/g, "").replaceAll(/{hrefEnd}/g, ""),
+                        }) || "").replaceAll("{link}", "").replaceAll("{hrefEnd}", ""),
                         f = e.split(/{aTagWithHref}|{aTagEnd}/),
                         g = a => {
                             let d = a.split(/{lineBreak}/);
-                            return 1 === d.length ? a : (0, b.jsx)(b.Fragment, {
+                            return 1 === d.length ? (0, b.jsx)("span", {
+                                children: a
+                            }) : (0, b.jsx)(b.Fragment, {
                                 children: d.map((a, e) => {
-                                    let f = "linebreak-".concat(e, "-").concat(a.substring(0, 10));
+                                    let f = "linebreak-".concat(e, "-").concat(a.slice(0, 10));
                                     return (0, b.jsxs)(c.Fragment, {
-                                        children: [a, e < d.length - 1 && w]
+                                        children: [(0, b.jsx)("span", {
+                                            children: a
+                                        }), e < d.length - 1 && w]
                                     }, f)
                                 })
                             })
                         };
-                    return 3 === f.length ? (0, b.jsxs)(b.Fragment, {
-                        children: [g(f[0]), d(f[1]), g(f[2])]
-                    }) : g(e)
+                    if (3 === f.length) {
+                        let [a, c, e] = f;
+                        return (0, b.jsxs)(b.Fragment, {
+                            children: [g(a), d(c), g(e)]
+                        })
+                    }
+                    return g(e)
                 }, [j, w]);
                 return (0, b.jsxs)(b.Fragment, {
                     children: [(0, b.jsxs)(f.K, {
@@ -1223,47 +1236,57 @@
                         })
                     })]
                 })
-            },
-            I = a => {
-                let {
-                    inline: e = !1
-                } = a, {
-                    translate: g,
-                    translateHTML: j
-                } = (0, u.A)(), k = (0, u.z)(), l = (0, d.a)().preferences, m = (0, c.useRef)(null), o = (0, c.useRef)(!1), [q, s] = (0, c.useState)(!1), {
-                    classes: {
-                        container: v
-                    }
-                } = A(), {
-                    classes: y
-                } = G(), C = (0, c.useCallback)(() => {
-                    if ("u" < typeof document) return {};
-                    let a = document.cookie.split("; ").find(a => a.startsWith("RBXcb="));
-                    if (!a) return {};
-                    let b = a.substring(6),
-                        c = b;
-                    try {
-                        c = decodeURIComponent(b)
-                    } catch (a) {}
-                    let d = {};
-                    return c.split("&").forEach(a => {
-                        let [b, c] = a.split("=");
-                        b && (d[b] = "true" === c)
-                    }), d
-                }, []), [D, E] = (0, c.useState)({
-                    isGpcDetected: !1,
-                    initialGpcState: !1,
-                    hasUserMadeCookieChanges: !1,
-                    scenario: "no-signal"
-                });
-                (0, c.useEffect)(() => () => {
-                    m.current && m.current.cleanup()
-                }, []), (0, c.useEffect)(() => {
-                    if (q && !o.current) {
-                        let a = C();
-                        m.current = new t(Object.keys(a).length > 0 ? a : l), o.current = !0, E(m.current.getGpcState())
-                    }
-                }, [q, l, C]), (0, c.useEffect)(() => {
+            };
+        a.s(["default", 0, a => {
+            let {
+                inline: e = !1
+            } = a, {
+                translate: g,
+                translateHTML: j
+            } = (0, u.A)(), k = (0, u.z)(), l = (0, d.a)().preferences, m = (0, c.useRef)(null), o = (0, c.useRef)(!1), [q, s] = (0, c.useState)(!1), {
+                classes: {
+                    container: v
+                }
+            } = A(), {
+                classes: y
+            } = G(), C = (0, c.useCallback)(() => {
+                if ("u" < typeof document) return {};
+                let a = document.cookie.split("; ").find(a => a.startsWith("RBXcb="));
+                if (!a) return {};
+                let b = a.slice(6),
+                    c = b;
+                try {
+                    c = decodeURIComponent(b)
+                } catch (a) {}
+                let d = {};
+                return c.split("&").forEach(a => {
+                    let [b, c] = a.split("=");
+                    b && (d[b] = "true" === c)
+                }), d
+            }, []), [D, E] = (0, c.useState)({
+                isGpcDetected: !1,
+                initialGpcState: !1,
+                hasUserMadeCookieChanges: !1,
+                scenario: "no-signal"
+            });
+            (0, c.useEffect)(() => () => {
+                m.current && m.current.cleanup()
+            }, []), (0, c.useEffect)(() => {
+                if (q && !o.current) {
+                    let a = C();
+                    m.current = new t(Object.keys(a).length > 0 ? a : l), o.current = !0, E(m.current.getGpcState())
+                }
+            }, [q, l, C]), (0, c.useEffect)(() => {
+                if (m.current) {
+                    let a = C(),
+                        b = Object.keys(a).length > 0 ? a : l;
+                    m.current.updateCookiePreferences(b);
+                    let c = m.current.getGpcState();
+                    E(a => a.scenario !== c.scenario || a.isGpcDetected !== c.isGpcDetected || a.hasUserMadeCookieChanges !== c.hasUserMadeCookieChanges ? c : a)
+                }
+            }, [l, C]), (0, c.useEffect)(() => {
+                if (!m.current) return;
+                let a = setInterval(() => {
                     if (m.current) {
                         let a = C(),
                             b = Object.keys(a).length > 0 ? a : l;
@@ -1271,219 +1294,197 @@
                         let c = m.current.getGpcState();
                         E(a => a.scenario !== c.scenario || a.isGpcDetected !== c.isGpcDetected || a.hasUserMadeCookieChanges !== c.hasUserMadeCookieChanges ? c : a)
                     }
-                }, [l, C]), (0, c.useEffect)(() => {
-                    if (!m.current) return;
-                    let a = setInterval(() => {
-                        if (m.current) {
-                            let a = C(),
-                                b = Object.keys(a).length > 0 ? a : l;
-                            m.current.updateCookiePreferences(b);
-                            let c = m.current.getGpcState();
-                            E(a => a.scenario !== c.scenario || a.isGpcDetected !== c.isGpcDetected || a.hasUserMadeCookieChanges !== c.hasUserMadeCookieChanges ? c : a)
-                        }
-                    }, 2e3);
-                    return () => clearInterval(a)
-                }, [l, C]);
+                }, 2e3);
+                return () => clearInterval(a)
+            }, [l, C]);
+            let {
+                user: F
+            } = (0, z.f)(), I = !!F, {
+                data: J,
+                isLoading: K
+            } = (a => {
                 let {
-                    user: F
-                } = (0, z.f)(), I = !!F, {
-                    data: J,
-                    isLoading: K
-                } = (a => {
-                    let {
-                        showModal: b,
-                        gpcTrackerRef: c,
-                        userSettingsApiBaseUrl: d,
-                        apiGatewayBaseUrl: e,
-                        isAuthenticated: f
-                    } = a;
-                    return (0, h.f)({
-                        queryKey: ["yourPrivacyChoicesModal", b],
-                        queryFn: async () => {
-                            var a, b, g;
-                            let h = null != (a = null == f ? void 0 : f()) && a,
-                                j = null != (b = null == (g = c.current) ? void 0 : g.getGpcState()) ? b : {
-                                    isGpcDetected: !1,
-                                    scenario: "no-signal"
-                                },
-                                {
-                                    isGpcDetected: k
-                                } = j;
-                            h && k && await (async a => {
-                                let b = r(a);
+                    showModal: b,
+                    gpcTrackerRef: c,
+                    userSettingsApiBaseUrl: d,
+                    apiGatewayBaseUrl: e,
+                    isAuthenticated: f
+                } = a;
+                return (0, h.f)({
+                    queryKey: ["yourPrivacyChoicesModal", b],
+                    queryFn: async () => {
+                        var a, b, g;
+                        let h = null != (a = null == f ? void 0 : f()) && a,
+                            j = null != (b = null == (g = c.current) ? void 0 : g.getGpcState()) ? b : {
+                                isGpcDetected: !1,
+                                scenario: "no-signal"
+                            },
+                            {
+                                isGpcDetected: k
+                            } = j;
+                        h && k && await (async a => {
+                            let b = r(a);
+                            try {
+                                await b.userSettingsApiSetGlobalPrivacyControl()
+                            } catch (b) {
+                                let a = b instanceof Error ? b.message : "Unknown error";
+                                throw Error("Failed to set Global Privacy Control: ".concat(a), {
+                                    cause: b
+                                })
+                            }
+                        })(d);
+                        let l = !1;
+                        if (h) try {
+                            let {
+                                access: a
+                            } = await (async (a, b, c) => {
+                                let d, e, f = (d = "".concat(a, "/access-management"), (e = p.get(d)) || (e = new n(new i.x({
+                                    basePath: d,
+                                    credentials: "include",
+                                    enableMrRouter: !0
+                                })), p.set(d, e)), e);
                                 try {
-                                    await b.userSettingsApiSetGlobalPrivacyControl()
+                                    let a = await f.accessManagementAPIGetUpsellFeatureAccessRaw({
+                                        featureName: b,
+                                        namespace: c
+                                    });
+                                    return await a.raw.json()
                                 } catch (b) {
                                     let a = b instanceof Error ? b.message : "Unknown error";
-                                    throw Error("Failed to set Global Privacy Control: ".concat(a), {
+                                    throw Error("Failed to check feature access: ".concat(a), {
+                                        cause: b
+                                    })
+                                }
+                            })(e, "ShouldShowAdsSettings", "account_management/UserSettingsPolicy");
+                            l = "Granted" === a
+                        } catch (a) {
+                            console.error("Failed to check feature access:", a)
+                        }
+                        let m = !1;
+                        if (h) try {
+                            let a = await (async a => {
+                                let b = r(a);
+                                try {
+                                    return await b.userSettingsApiGet({
+                                        requestedUserSettings: "allowSellShareData"
+                                    })
+                                } catch (b) {
+                                    let a = b instanceof Error ? b.message : "Unknown error";
+                                    throw Error("Failed to get user settings: ".concat(a), {
                                         cause: b
                                     })
                                 }
                             })(d);
-                            let l = !1;
-                            if (h) try {
-                                let {
-                                    access: a
-                                } = await (async (a, b, c) => {
-                                    let d, e, f = (d = "".concat(a, "/access-management"), (e = p.get(d)) || (e = new n(new i.x({
-                                        basePath: d,
-                                        credentials: "include",
-                                        enableMrRouter: !0
-                                    })), p.set(d, e)), e);
-                                    try {
-                                        let a = await f.accessManagementAPIGetUpsellFeatureAccessRaw({
-                                            featureName: b,
-                                            namespace: c
-                                        });
-                                        return await a.raw.json()
-                                    } catch (b) {
-                                        let a = b instanceof Error ? b.message : "Unknown error";
-                                        throw Error("Failed to check feature access: ".concat(a), {
-                                            cause: b
-                                        })
-                                    }
-                                })(e, "ShouldShowAdsSettings", "account_management/UserSettingsPolicy");
-                                l = "Granted" === a
-                            } catch (a) {
-                                console.error("Failed to check feature access:", a)
+                            m = "Enabled" === a.allowSellShareData
+                        } catch (a) {
+                            console.error("Failed to get user settings:", a)
+                        } else if ("u" > typeof document) {
+                            let a = document.cookie.split("; ").find(a => a.trim().startsWith("RBXcb="));
+                            if (a) {
+                                let b = a.substring(6),
+                                    c = b;
+                                try {
+                                    c = decodeURIComponent(b)
+                                } catch (a) {}
+                                let d = c.split("&"),
+                                    e = d.some(a => {
+                                        let [b, c] = a.split("=");
+                                        return "GoogleAnalytics" === b && "true" === c
+                                    }),
+                                    f = d.some(a => {
+                                        let [b, c] = a.split("=");
+                                        return "RBXSource" === b && "true" === c
+                                    });
+                                (e || f) && (m = !0)
                             }
-                            let m = !1;
-                            if (h) try {
-                                let a = await (async a => {
-                                    let b = r(a);
-                                    try {
-                                        return await b.userSettingsApiGet({
-                                            requestedUserSettings: "allowSellShareData"
-                                        })
-                                    } catch (b) {
-                                        let a = b instanceof Error ? b.message : "Unknown error";
-                                        throw Error("Failed to get user settings: ".concat(a), {
-                                            cause: b
-                                        })
-                                    }
-                                })(d);
-                                m = "Enabled" === a.allowSellShareData
-                            } catch (a) {
-                                console.error("Failed to get user settings:", a)
-                            } else if ("u" > typeof document) {
-                                let a = document.cookie.split("; ").find(a => a.trim().startsWith("RBXcb="));
-                                if (a) {
-                                    let b = a.substring(6),
-                                        c = b;
-                                    try {
-                                        c = decodeURIComponent(b)
-                                    } catch (a) {}
-                                    let d = c.split("&"),
-                                        e = d.some(a => {
-                                            let [b, c] = a.split("=");
-                                            return "GoogleAnalytics" === b && "true" === c
-                                        }),
-                                        f = d.some(a => {
-                                            let [b, c] = a.split("=");
-                                            return "RBXSource" === b && "true" === c
-                                        });
-                                    (e || f) && (m = !0)
-                                }
-                            } return {
-                                isGpcDetected: k,
-                                canUserManageAdsSettings: l,
-                                isAdsSellShareDataEnabled: m,
-                                scenario: j.scenario
-                            }
-                        },
-                        enabled: b,
-                        gcTime: 0
-                    })
-                })({
-                    showModal: q,
-                    gpcTrackerRef: m,
-                    userSettingsApiBaseUrl: (0, c.useMemo)(() => "".concat("https://apis.roblox.com", "/user-settings-api"), []),
-                    apiGatewayBaseUrl: (0, c.useMemo)(() => "https://apis.roblox.com", []),
-                    isAuthenticated: () => I
-                }), L = (0, c.useMemo)(() => k.locale ? (0, u.f)(k.locale) : "en_us", [k.locale]), M = (0, c.useMemo)(() => {
-                    let a = "/my/account#!/privacy/AdPreferences?locale=".concat(L);
-                    return "https://www.roblox.com".concat(a)
-                }, [L]), N = (0, c.useCallback)(a => {
-                    a.preventDefault(), s(!0)
-                }, []), O = (0, c.useCallback)(() => {
-                    s(!1)
-                }, []), P = g("Label.YourPrivacyChoices") || "", Q = (0, b.jsx)("button", {
-                    type: "button",
-                    onClick: N,
-                    style: {
-                        display: "inline-flex",
-                        alignItems: "center",
-                        background: "none",
-                        border: "none",
-                        padding: 0,
-                        cursor: "pointer",
-                        color: "inherit"
+                        } return {
+                            isGpcDetected: k,
+                            canUserManageAdsSettings: l,
+                            isAdsSellShareDataEnabled: m,
+                            scenario: j.scenario
+                        }
                     },
-                    children: (0, b.jsxs)(w.f, {
-                        variant: "footer",
-                        color: "secondary",
-                        component: "span",
-                        children: [P, (0, b.jsx)("img", {
-                            src: "".concat("https://assets.create.roblox.com/9ae493e0ba4967f8e3c9363c2e69ae72c6d55077/assets", "/navigation/privacy_icon.png"),
-                            alt: "",
-                            style: {
-                                marginLeft: "8px",
-                                height: "16px",
-                                width: "auto",
-                                verticalAlign: "middle"
-                            }
-                        })]
-                    })
-                });
-                return (0, b.jsxs)(b.Fragment, {
-                    children: [e ? Q : (0, b.jsx)(x.f, {
-                        classes: {
-                            root: v
-                        },
-                        container: !0,
-                        justifyContent: "center",
-                        item: !0,
-                        children: Q
-                    }), (0, b.jsx)(f.N, {
-                        open: q,
-                        onOpenChange: O,
-                        size: "Small",
-                        isModal: !0,
-                        hasCloseAffordance: !0,
-                        closeLabel: g("Action.Close"),
-                        children: (0, b.jsx)(f.d, {
-                            children: K ? (0, b.jsxs)(f.K, {
-                                children: [(0, b.jsx)(f.F, {
-                                    className: "text-heading-small",
-                                    children: g(B) || ""
-                                }), (0, b.jsx)("div", {
-                                    className: "text-body-medium",
-                                    children: g("Description.Loading") || ""
-                                })]
-                            }) : (0, b.jsx)(H, {
-                                gpcState: D,
-                                modalData: J,
-                                translate: g,
-                                translateHTML: j,
-                                handleClose: O,
-                                privacyPreferencesUrl: M,
-                                modalLinkClass: y.modalLink
-                            })
-                        })
+                    enabled: b,
+                    gcTime: 0
+                })
+            })({
+                showModal: q,
+                gpcTrackerRef: m,
+                userSettingsApiBaseUrl: (0, c.useMemo)(() => "".concat("https://apis.roblox.com", "/user-settings-api"), []),
+                apiGatewayBaseUrl: (0, c.useMemo)(() => "https://apis.roblox.com", []),
+                isAuthenticated: () => I
+            }), L = (0, c.useMemo)(() => k.locale ? (0, u.f)(k.locale) : "en_us", [k.locale]), M = (0, c.useMemo)(() => {
+                let a = "/my/account#!/privacy/AdPreferences?locale=".concat(L);
+                return "https://www.roblox.com".concat(a)
+            }, [L]), N = (0, c.useCallback)(a => {
+                a.preventDefault(), s(!0)
+            }, []), O = (0, c.useCallback)(() => {
+                s(!1)
+            }, []), P = g("Label.YourPrivacyChoices") || "", Q = (0, b.jsx)("button", {
+                type: "button",
+                onClick: N,
+                style: {
+                    display: "inline-flex",
+                    alignItems: "center",
+                    background: "none",
+                    border: "none",
+                    padding: 0,
+                    cursor: "pointer",
+                    color: "inherit"
+                },
+                children: (0, b.jsxs)(w.f, {
+                    variant: "footer",
+                    color: "secondary",
+                    component: "span",
+                    children: [P, (0, b.jsx)("img", {
+                        src: "".concat("https://assets.create.roblox.com/66166c1759d8a1d6ff5b2348215ec3a37d48444d/assets", "/navigation/privacy_icon.png"),
+                        alt: "",
+                        style: {
+                            marginLeft: "8px",
+                            height: "16px",
+                            width: "auto",
+                            verticalAlign: "middle"
+                        }
                     })]
                 })
-            };
-        a.s(["default", 0, a => {
-            let {
-                inline: c = !1
-            } = a;
-            try {
-                return (0, b.jsx)(I, {
-                    inline: c
-                })
-            } catch (a) {
-                return console.error("Error rendering PrivacyChoicesFooterLink:", a), null
-            }
+            });
+            return (0, b.jsxs)(b.Fragment, {
+                children: [e ? Q : (0, b.jsx)(x.f, {
+                    classes: {
+                        root: v
+                    },
+                    container: !0,
+                    justifyContent: "center",
+                    item: !0,
+                    children: Q
+                }), (0, b.jsx)(f.N, {
+                    open: q,
+                    onOpenChange: O,
+                    size: "Small",
+                    isModal: !0,
+                    hasCloseAffordance: !0,
+                    closeLabel: g("Action.Close"),
+                    children: (0, b.jsx)(f.d, {
+                        children: K ? (0, b.jsxs)(f.K, {
+                            children: [(0, b.jsx)(f.F, {
+                                className: "text-heading-small",
+                                children: g(B) || ""
+                            }), (0, b.jsx)("div", {
+                                className: "text-body-medium",
+                                children: g("Description.Loading") || ""
+                            })]
+                        }) : (0, b.jsx)(H, {
+                            gpcState: D,
+                            modalData: J,
+                            translate: g,
+                            translateHTML: j,
+                            handleClose: O,
+                            privacyPreferencesUrl: M,
+                            modalLinkClass: y.modalLink
+                        })
+                    })
+                })]
+            })
         }], 174528)
     }, 86027, a => {
         var b = a.i(118413),
@@ -1494,5 +1495,5 @@
     }]);
 })()
 
-//# debugId=b8822dd4-192c-7078-3d1f-fb6c07134be2
-//# sourceMappingURL=1et4x4in8zwjx.js.map
+//# debugId=49cd7f50-495f-4531-db6a-796e1778af35
+//# sourceMappingURL=2pa7edo4cdymr.js.map

@@ -199,6 +199,7 @@ Roblox.LangDynamic["Feature.Friends"] = {
     "Label.NoFriendsYet": "{name} doesn’t have any friends yet.",
     "Label.Followed": "Followed",
     "Label.FriendIsPlayingExperience": "{userName} is playing <b>{experienceName}</b>",
-    "Label.FriendOfUser": "Friend of {displayName}"
+    "Label.FriendOfUser": "Friend of {displayName}",
+    "Description.FromSharedLink": "From shared link"
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.Friends");

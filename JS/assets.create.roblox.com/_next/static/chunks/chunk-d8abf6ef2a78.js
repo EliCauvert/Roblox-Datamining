@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "03bc6d57-9c77-466d-5f6c-d0ec538d2748")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "c04874b5-6dda-f398-4fff-d5b3fa52c580")
     } catch (e) {}
 }();
 (() => {
@@ -1427,7 +1427,7 @@
             } = a, m = (0, c.useRef)(null), n = () => {
                 m.current && m.current.click()
             }, o = a => {
-                ((a instanceof Event ? a instanceof KeyboardEvent : a.nativeEvent && a.nativeEvent instanceof KeyboardEvent) ? ["Spacebar", " ", "Enter"].includes(a.key) : (console.info("The event passed in is not a keyboard event, are you using the handler in the wrong place?"), !1)) && (a.preventDefault(), n())
+                (a instanceof Event ? a instanceof KeyboardEvent : a.nativeEvent && a.nativeEvent instanceof KeyboardEvent) && ["Spacebar", " ", "Enter"].includes(a.key) && (a.preventDefault(), n())
             }, p = j ? j(n, o, a => {
                 a.preventDefault();
                 let {
@@ -1667,5 +1667,5 @@
     }]);
 })()
 
-//# debugId=03bc6d57-9c77-466d-5f6c-d0ec538d2748
-//# sourceMappingURL=1bcctp4yc6z7_.js.map
+//# debugId=c04874b5-6dda-f398-4fff-d5b3fa52c580
+//# sourceMappingURL=23mfbhaxehfmc.js.map

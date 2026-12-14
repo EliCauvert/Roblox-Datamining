@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "c198b0b2-2fbf-be09-5a52-739645df35b5")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "278dba30-d5c6-488f-9db9-63d6b31164bb")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, (() => {
@@ -10474,11 +10474,10 @@
             let {
                 providers: b,
                 children: c
-            } = a, d = c;
-            for (let a = b.length - 1; a >= 0; a -= 1) d = gM.default.cloneElement(b[a], {}, d);
-            return (0, s.jsx)(s.Fragment, {
-                children: d
-            })
+            } = a;
+            return b.reduceRight((a, b) => gM.default.cloneElement(b, {}, a), (0, s.jsx)(s.Fragment, {
+                children: c
+            }))
         };
         var ku = a.i(893949),
             kv = a.i(413019),
@@ -10561,7 +10560,7 @@
         };
         var kF = a.i(37819),
             kG = a.i(673386);
-        let kH = "".concat("".concat("https://assets.create.roblox.com/9ae493e0ba4967f8e3c9363c2e69ae72c6d55077/assets", "/opengraph"), "/global_og_image.png"),
+        let kH = "".concat("".concat("https://assets.create.roblox.com/66166c1759d8a1d6ff5b2348215ec3a37d48444d/assets", "/opengraph"), "/global_og_image.png"),
             kI = (0, g$.K)(a => {
                 let {
                     openGraphMetadata: {
@@ -16435,5 +16434,5 @@
     })
 }]);
 
-//# debugId=c198b0b2-2fbf-be09-5a52-739645df35b5
-//# sourceMappingURL=031v5rynbvric.js.map
+//# debugId=278dba30-d5c6-488f-9db9-63d6b31164bb
+//# sourceMappingURL=1x1odqv5zk4ll.js.map

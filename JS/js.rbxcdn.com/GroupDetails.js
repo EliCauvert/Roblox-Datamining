@@ -13273,18 +13273,18 @@
                 r.r(t);
                 var n = r(76125);
 
-                function o(e, t, r) {
+                function o(e, t) {
                     return {
                         restrict: "A",
-                        templateUrl: r.templates.groupBaseTemplate,
-                        link: function(r, n, o) {
-                            e.captchaActionTypes = t.captchaActionTypes, e.captcha = {
+                        templateUrl: t.templates.groupBaseTemplate,
+                        link: function(t, r, n) {
+                            e.captcha = {
                                 activated: !1
                             }
                         }
                     }
                 }
-                o.$inject = ["$rootScope", "captchaV2Constants", "groupResources"], n.A.directive("groupBase", o), t.default = o
+                o.$inject = ["$rootScope", "groupResources"], n.A.directive("groupBase", o), t.default = o
             },
             42454: function(e, t, r) {
                 "use strict";
@@ -13677,7 +13677,7 @@
                 "use strict";
                 var n = r(87577),
                     o = r(10127),
-                    i = r.n(o)().module("group", ["robloxApp", "groupDetailsHtmlTemplateApp", "groups", "ui.bootstrap", "cursorPagination", "ui.router", "modal", "socialLinksJumbotron", "thumbnails", "captchaV2", "groupPayouts", "groupList", "systemFeedback", "infiniteScroll", "searchDropdown"]).config(["$stateProvider", "$urlRouterProvider", "$locationProvider", "languageResourceProvider", function(e, t, r, o) {
+                    i = r.n(o)().module("group", ["robloxApp", "groupDetailsHtmlTemplateApp", "groups", "ui.bootstrap", "cursorPagination", "ui.router", "modal", "socialLinksJumbotron", "thumbnails", "groupPayouts", "groupList", "systemFeedback", "infiniteScroll", "searchDropdown"]).config(["$stateProvider", "$urlRouterProvider", "$locationProvider", "languageResourceProvider", function(e, t, r, o) {
                         var i = window.location.href; - 1 !== i.indexOf("#") && -1 === i.indexOf("#!") && (window.location.href = i.replace("#", "#!")), r.html5Mode(!1), r.hashPrefix("!"), t.otherwise("/about"), e.state("about", {
                             url: "/about",
                             label: "About",
@@ -18405,7 +18405,7 @@
             }))
         }()
 }();
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/eeedd6626d500e8b04da53b93aee71f1-groupDetails.bundle.min.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/642a460d3405bd546ff29d5efd10c539-groupDetails.bundle.min.js.map
 
 /*! For license information please see groupProfileHeader.bundle.min.js.LICENSE.txt */
 ! function() {

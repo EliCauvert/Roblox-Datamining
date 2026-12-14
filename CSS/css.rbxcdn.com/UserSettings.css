@@ -4156,77 +4156,6 @@ input[type=button].btn-block {
     overflow: auto
 }
 
-.friends-carousel-container {
-    white-space: nowrap;
-    scrollbar-width: none;
-    padding-left: 15px;
-    display: block;
-    overflow-x: auto
-}
-
-.friends-carousel-container .friends-carousel {
-    border-radius: 8px;
-    padding: 12px 0
-}
-
-.friends-carousel-container .friends-carousel .friend-carousel-item {
-    padding-right: 12px;
-    display: inline-block
-}
-
-.friends-carousel-container .friends-carousel .friend-thumbnails-container .friend-thumbnail {
-    background-color: #d4d4d4;
-    border-radius: 50%;
-    width: 88px;
-    height: 88px
-}
-
-.friends-carousel-container::-webkit-scrollbar {
-    display: none
-}
-
-.friend-item {
-    -ms-flex-direction: column;
-    flex-direction: column;
-    -ms-flex-align: center;
-    align-items: center;
-    display: -ms-flexbox;
-    display: flex
-}
-
-.friend-item .friend-name-parent-container {
-    -ms-flex-pack: center;
-    justify-content: center;
-    width: 88px;
-    display: -ms-inline-flexbox;
-    display: inline-flex
-}
-
-.friend-item .friend-name-parent-container .friend-name-container {
-    max-width: 100%;
-    margin: 6px 0 0;
-    display: -ms-inline-flexbox;
-    display: inline-flex
-}
-
-.friend-item .friend-name-parent-container .friend-name-container .verified-badge {
-    padding-left: 5px
-}
-
-.friend-item .friend-name-parent-container .friend-name-container .friend-name {
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-weight: var(--font-weight-700);
-    font-size: 14px;
-    display: block;
-    overflow: hidden
-}
-
-.light-theme .friend-item .friend-name-parent-container .friend-name-container .friend-name,
-.dark-theme .friend-item .friend-name-parent-container .friend-name-container .friend-name {
-    color: var(--color-content-emphasis)
-}
-
 .friend-list-container .chip-container {
     -ms-flex-wrap: wrap;
     flex-wrap: wrap;
@@ -4525,16 +4454,6 @@ input[type=button].btn-block {
     display: flex
 }
 
-.robux-balance-card {
-    border-radius: 6px;
-    margin: 12px 0
-}
-
-.light-theme .robux-balance-card,
-.dark-theme .robux-balance-card {
-    background-color: var(--color-surface-300)
-}
-
 .screentime-chart-container {
     border-radius: 6px;
     margin: 12px 0;
@@ -4547,7 +4466,8 @@ input[type=button].btn-block {
     color: var(--color-content-default)
 }
 
-.screentime-chart-container .screentime-chart-header {
+.screentime-chart-container .screentime-chart-header,
+.screentime-chart-card .screentime-chart-header {
     -ms-flex-direction: column;
     flex-direction: column;
     gap: 4px;
@@ -4555,20 +4475,24 @@ input[type=button].btn-block {
     display: flex
 }
 
-.screentime-chart-container .screentime-chart-average {
+.screentime-chart-container .screentime-chart-average,
+.screentime-chart-card .screentime-chart-average {
     margin: 0
 }
 
-.screentime-chart-container .screentime-chart {
+.screentime-chart-container .screentime-chart,
+.screentime-chart-card .screentime-chart {
     padding: 12px 0 0
 }
 
-.screentime-chart-container .screentime-chart-plot {
+.screentime-chart-container .screentime-chart-plot,
+.screentime-chart-card .screentime-chart-plot {
     height: 155px;
     position: relative
 }
 
-.screentime-chart-container .screentime-chart-bars {
+.screentime-chart-container .screentime-chart-bars,
+.screentime-chart-card .screentime-chart-bars {
     -ms-flex-align: end;
     align-items: flex-end;
     display: -ms-flexbox;
@@ -4603,6 +4527,31 @@ input[type=button].btn-block {
     right: 32px
 }
 
+.screentime-chart-card .screentime-chart-bars:not(:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    left: 0;
+    right: 32px
+}
+
+.screentime-chart-card .screentime-chart-bars:not(:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    left: 0;
+    right: 32px
+}
+
+.screentime-chart-card .screentime-chart-bars:not(:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    left: 0;
+    right: 32px
+}
+
+.screentime-chart-card .screentime-chart-bars:not(:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    left: 0;
+    right: 32px
+}
+
+.screentime-chart-card .screentime-chart-bars:not(:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    left: 0;
+    right: 32px
+}
+
 .screentime-chart-container .screentime-chart-bars:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
     left: 32px;
     right: 0
@@ -4618,7 +4567,23 @@ input[type=button].btn-block {
     right: 0
 }
 
-.screentime-chart-container .screentime-chart-bar-column {
+.screentime-chart-card .screentime-chart-bars:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    left: 32px;
+    right: 0
+}
+
+.screentime-chart-card .screentime-chart-bars:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    left: 32px;
+    right: 0
+}
+
+.screentime-chart-card .screentime-chart-bars:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    left: 32px;
+    right: 0
+}
+
+.screentime-chart-container .screentime-chart-bar-column,
+.screentime-chart-card .screentime-chart-bar-column {
     -ms-flex: 1 1 0;
     flex: 1 1 0;
     -ms-flex-pack: center;
@@ -4630,7 +4595,8 @@ input[type=button].btn-block {
     display: flex
 }
 
-.screentime-chart-container .screentime-chart-bar-hitbox {
+.screentime-chart-container .screentime-chart-bar-hitbox,
+.screentime-chart-card .screentime-chart-bar-hitbox {
     -webkit-appearance: none;
     -moz-appearance: none;
     -ms-appearance: none;
@@ -4657,13 +4623,19 @@ input[type=button].btn-block {
     outline: revert
 }
 
-.screentime-chart-container .screentime-chart-bar {
+.screentime-chart-card .screentime-chart-bar-hitbox:focus-visible {
+    outline: revert
+}
+
+.screentime-chart-container .screentime-chart-bar,
+.screentime-chart-card .screentime-chart-bar {
     border-radius: 8px 8px 0 0;
     width: 100%;
     transition: opacity .25s
 }
 
-.screentime-chart-container .screentime-chart-bar-hitbox:hover .screentime-chart-bar {
+.screentime-chart-container .screentime-chart-bar-hitbox:hover .screentime-chart-bar,
+.screentime-chart-card .screentime-chart-bar-hitbox:hover .screentime-chart-bar {
     opacity: .75;
     transition: opacity 50ms
 }
@@ -4673,7 +4645,13 @@ input[type=button].btn-block {
     transition: opacity 50ms
 }
 
-.screentime-chart-container .screentime-chart-tooltip {
+.screentime-chart-card .screentime-chart-bar-hitbox:focus-visible .screentime-chart-bar {
+    opacity: .75;
+    transition: opacity 50ms
+}
+
+.screentime-chart-container .screentime-chart-tooltip,
+.screentime-chart-card .screentime-chart-tooltip {
     white-space: nowrap;
     pointer-events: none;
     z-index: 1;
@@ -4701,6 +4679,26 @@ input[type=button].btn-block {
     left: 50%
 }
 
+.screentime-chart-card .screentime-chart-tooltip:not(:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    left: 50%
+}
+
+.screentime-chart-card .screentime-chart-tooltip:not(:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    left: 50%
+}
+
+.screentime-chart-card .screentime-chart-tooltip:not(:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    left: 50%
+}
+
+.screentime-chart-card .screentime-chart-tooltip:not(:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    left: 50%
+}
+
+.screentime-chart-card .screentime-chart-tooltip:not(:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    left: 50%
+}
+
 .screentime-chart-container .screentime-chart-tooltip:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
     right: 50%
 }
@@ -4713,7 +4711,20 @@ input[type=button].btn-block {
     right: 50%
 }
 
-.screentime-chart-container .screentime-chart-yaxis {
+.screentime-chart-card .screentime-chart-tooltip:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    right: 50%
+}
+
+.screentime-chart-card .screentime-chart-tooltip:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    right: 50%
+}
+
+.screentime-chart-card .screentime-chart-tooltip:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    right: 50%
+}
+
+.screentime-chart-container .screentime-chart-yaxis,
+.screentime-chart-card .screentime-chart-yaxis {
     width: 32px;
     position: absolute;
     top: 0;
@@ -4740,6 +4751,26 @@ input[type=button].btn-block {
     right: 0
 }
 
+.screentime-chart-card .screentime-chart-yaxis:not(:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    right: 0
+}
+
+.screentime-chart-card .screentime-chart-yaxis:not(:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    right: 0
+}
+
+.screentime-chart-card .screentime-chart-yaxis:not(:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    right: 0
+}
+
+.screentime-chart-card .screentime-chart-yaxis:not(:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    right: 0
+}
+
+.screentime-chart-card .screentime-chart-yaxis:not(:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    right: 0
+}
+
 .screentime-chart-container .screentime-chart-yaxis:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
     left: 0
 }
@@ -4752,7 +4783,20 @@ input[type=button].btn-block {
     left: 0
 }
 
-.screentime-chart-container .screentime-chart-ylabel {
+.screentime-chart-card .screentime-chart-yaxis:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    left: 0
+}
+
+.screentime-chart-card .screentime-chart-yaxis:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    left: 0
+}
+
+.screentime-chart-card .screentime-chart-yaxis:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    left: 0
+}
+
+.screentime-chart-container .screentime-chart-ylabel,
+.screentime-chart-card .screentime-chart-ylabel {
     white-space: nowrap;
     position: absolute;
     transform: translateY(50%)
@@ -4778,6 +4822,26 @@ input[type=button].btn-block {
     right: 4px
 }
 
+.screentime-chart-card .screentime-chart-ylabel:not(:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    right: 4px
+}
+
+.screentime-chart-card .screentime-chart-ylabel:not(:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    right: 4px
+}
+
+.screentime-chart-card .screentime-chart-ylabel:not(:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    right: 4px
+}
+
+.screentime-chart-card .screentime-chart-ylabel:not(:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    right: 4px
+}
+
+.screentime-chart-card .screentime-chart-ylabel:not(:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    right: 4px
+}
+
 .screentime-chart-container .screentime-chart-ylabel:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
     left: 4px
 }
@@ -4790,7 +4854,20 @@ input[type=button].btn-block {
     left: 4px
 }
 
-.screentime-chart-container .screentime-chart-xlabels {
+.screentime-chart-card .screentime-chart-ylabel:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    left: 4px
+}
+
+.screentime-chart-card .screentime-chart-ylabel:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    left: 4px
+}
+
+.screentime-chart-card .screentime-chart-ylabel:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    left: 4px
+}
+
+.screentime-chart-container .screentime-chart-xlabels,
+.screentime-chart-card .screentime-chart-xlabels {
     margin-top: 12px;
     display: -ms-flexbox;
     display: flex
@@ -4816,6 +4893,26 @@ input[type=button].btn-block {
     padding-right: 32px
 }
 
+.screentime-chart-card .screentime-chart-xlabels:not(:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    padding-right: 32px
+}
+
+.screentime-chart-card .screentime-chart-xlabels:not(:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    padding-right: 32px
+}
+
+.screentime-chart-card .screentime-chart-xlabels:not(:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    padding-right: 32px
+}
+
+.screentime-chart-card .screentime-chart-xlabels:not(:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    padding-right: 32px
+}
+
+.screentime-chart-card .screentime-chart-xlabels:not(:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    padding-right: 32px
+}
+
 .screentime-chart-container .screentime-chart-xlabels:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
     padding-left: 32px
 }
@@ -4828,13 +4925,27 @@ input[type=button].btn-block {
     padding-left: 32px
 }
 
-.screentime-chart-container .screentime-chart-xlabel {
+.screentime-chart-card .screentime-chart-xlabels:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    padding-left: 32px
+}
+
+.screentime-chart-card .screentime-chart-xlabels:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    padding-left: 32px
+}
+
+.screentime-chart-card .screentime-chart-xlabels:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    padding-left: 32px
+}
+
+.screentime-chart-container .screentime-chart-xlabel,
+.screentime-chart-card .screentime-chart-xlabel {
     text-align: center;
     -ms-flex: 1 1 0;
     flex: 1 1 0
 }
 
-.screentime-chart-container .screentime-error {
+.screentime-chart-container .screentime-error,
+.screentime-chart-card .screentime-error {
     -ms-flex-pack: center;
     justify-content: center;
     -ms-flex-align: center;
@@ -4845,7 +4956,9 @@ input[type=button].btn-block {
 }
 
 .light-theme .screentime-chart-container .screentime-error,
-.dark-theme .screentime-chart-container .screentime-error {
+.light-theme .screentime-chart-card .screentime-error,
+.dark-theme .screentime-chart-container .screentime-error,
+.dark-theme .screentime-chart-card .screentime-error {
     color: var(--color-content-muted)
 }
 
@@ -5130,6 +5243,10 @@ input[type=button].btn-block {
     left: 50%
 }
 
+.left-\[calc\(var\(--padding-xlarge\)\+var\(--size-1000\)\+var\(--gap-medium\)\)\] {
+    left: calc(var(--padding-xlarge) + var(--size-1000) + var(--gap-medium))
+}
+
 .right-\[0px\] {
     right: 0
 }
@@ -5164,6 +5281,10 @@ input[type=button].btn-block {
     margin-bottom: 5px
 }
 
+.margin-bottom-\[var\(--gap-xxsmall\)\] {
+    margin-bottom: var(--gap-xxsmall)
+}
+
 .margin-top-\[5px\] {
     margin-top: 5px
 }
@@ -5176,6 +5297,10 @@ input[type=button].btn-block {
     gap: var(--size-150)
 }
 
+.gap-x-\[var\(--size-150\)\] {
+    column-gap: var(--size-150)
+}
+
 .scroll {
     overflow: auto
 }
@@ -5183,6 +5308,11 @@ input[type=button].btn-block {
 .grow {
     -ms-flex: 1 0 auto;
     flex: 1 0 auto
+}
+
+.\!size-\[75\%\] {
+    width: 75% !important;
+    height: 75% !important
 }
 
 .size-\[1em\] {
@@ -5235,6 +5365,14 @@ input[type=button].btn-block {
 
 .height-\[180px\] {
     height: 180px
+}
+
+.height-\[1lh\] {
+    height: 1lh
+}
+
+.height-\[var\(--stroke-standard\)\] {
+    height: var(--stroke-standard)
 }
 
 .max-height-\[2lh\] {
@@ -5331,6 +5469,16 @@ input[type=button].btn-block {
     padding: var(--size-150)
 }
 
+.padding-x-\[var\(--size-250\)\] {
+    padding-left: var(--size-250);
+    padding-right: var(--size-250)
+}
+
+.padding-x-\[var\(--size-350\)\] {
+    padding-left: var(--size-350);
+    padding-right: var(--size-350)
+}
+
 .padding-y-\[var\(--size-150\)\] {
     padding-top: var(--size-150);
     padding-bottom: var(--size-150)
@@ -5342,6 +5490,22 @@ input[type=button].btn-block {
 
 .padding-left-\[var\(--size-150\)\] {
     padding-left: var(--size-150)
+}
+
+.padding-left-\[var\(--size-500\)\] {
+    padding-left: var(--size-500)
+}
+
+.padding-left-\[var\(--size-600\)\] {
+    padding-left: var(--size-600)
+}
+
+.padding-left-\[var\(--size-700\)\] {
+    padding-left: var(--size-700)
+}
+
+.padding-left-\[var\(--size-800\)\] {
+    padding-left: var(--size-800)
 }
 
 .padding-right-\[var\(--size-1100\)\] {
@@ -5356,6 +5520,10 @@ input[type=button].btn-block {
     padding-right: var(--size-250)
 }
 
+.padding-right-\[var\(--size-350\)\] {
+    padding-right: var(--size-350)
+}
+
 .padding-top-\[var\(--size-150\)\] {
     padding-top: var(--size-150)
 }
@@ -5366,10 +5534,6 @@ input[type=button].btn-block {
 
 .content-\[var\(--inverse-content-emphasis\)\] {
     color: var(--inverse-content-emphasis)
-}
-
-.content-\[var\(--inverse-surface-0\)\] {
-    color: var(--inverse-surface-0)
 }
 
 .content-\[var\(--light-mode-content-emphasis\)\] {
@@ -5473,6 +5637,10 @@ input[type=button].btn-block {
     background-color: rgb(from var(--color-system-warning)r g b/.2)
 }
 
+.bg-\[var\(--color-stroke-default\)\] {
+    background-color: var(--color-stroke-default)
+}
+
 .bg-\[var\(--light-mode-over-media-0\)\] {
     background-color: var(--light-mode-over-media-0)
 }
@@ -5507,6 +5675,10 @@ input[type=button].btn-block {
 
 .icon-regular-bell {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M15.0359 3C11.3279 3 8.10586 5.54806 7.25128 9.15627L4.02709 22.7695C3.90776 23.2734 4.19274 23.785 4.68394 23.9487L5.00017 23C4.68394 23.9487 4.68394 23.9487 4.68394 23.9487L4.68745 23.9498L4.69206 23.9514L4.7046 23.9554L4.7431 23.9674C4.77479 23.9771 4.81862 23.9901 4.87507 24.0059C4.98796 24.0375 5.15134 24.0804 5.36906 24.1306C5.80447 24.2311 6.45738 24.3612 7.35875 24.49C8.30867 24.6257 9.535 24.76 11.0741 24.8567C11.137 25.2183 11.2396 25.5727 11.3808 25.9134C11.632 26.52 12.0003 27.0712 12.4646 27.5355C12.9289 27.9998 13.4801 28.3681 14.0867 28.6194C14.6934 28.8707 15.3436 29 16.0002 29C16.6568 29 17.307 28.8707 17.9136 28.6194C18.5202 28.3681 19.0714 27.9998 19.5357 27.5355C20 27.0712 20.3683 26.52 20.6196 25.9134C20.7607 25.5727 20.8633 25.2183 20.9262 24.8567C22.4653 24.76 23.6917 24.6257 24.6416 24.49C25.5429 24.3612 26.1959 24.2311 26.6313 24.1306C26.849 24.0804 27.0124 24.0375 27.1253 24.0059C27.1817 23.9901 27.2255 23.9771 27.2572 23.9674L27.2957 23.9554L27.3083 23.9514L27.3129 23.9498L27.3148 23.9492C27.3148 23.9492 27.3164 23.9487 27.0002 23L27.3164 23.9487C27.8076 23.785 28.0926 23.2734 27.9732 22.7695L24.7491 9.15627C23.8945 5.54806 20.6724 3 16.9644 3H15.0359ZM18.8441 24.9551C18.8222 25.0202 18.7981 25.0845 18.7718 25.1481C18.621 25.512 18.4001 25.8427 18.1215 26.1213C17.8429 26.3999 17.5122 26.6209 17.1482 26.7716C16.7842 26.9224 16.3941 27 16.0002 27C15.6062 27 15.2161 26.9224 14.8521 26.7716C14.4881 26.6209 14.1574 26.3999 13.8788 26.1213C13.6003 25.8427 13.3793 25.512 13.2285 25.1481C13.2022 25.0845 13.1781 25.0202 13.1563 24.9551C14.0267 24.9837 14.9733 25 16.0002 25C17.0271 25 17.9737 24.9837 18.8441 24.9551ZM7.64159 22.51C7.0384 22.4239 6.5623 22.3384 6.20194 22.2649L9.19744 9.6172C9.83837 6.91104 12.2549 5 15.0359 5H16.9644C19.7454 5 22.162 6.91104 22.8029 9.6172L25.7984 22.2649C25.438 22.3384 24.9619 22.4239 24.3587 22.51C22.6612 22.7526 19.9589 23 16.0002 23C12.0414 23 9.33913 22.7526 7.64159 22.51Z' fill='black'/%3E%3C/svg%3E")
+}
+
+.icon-regular-check {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M23.7071 10.2929C24.0976 10.6834 24.0976 11.3166 23.7071 11.7071L13.7071 21.7071C13.3166 22.0976 12.6834 22.0976 12.2929 21.7071L8.29289 17.7071C7.90237 17.3166 7.90237 16.6834 8.29289 16.2929C8.68342 15.9024 9.31658 15.9024 9.70711 16.2929L13 19.5858L22.2929 10.2929C22.6834 9.90237 23.3166 9.90237 23.7071 10.2929Z' fill='black'/%3E%3C/svg%3E")
 }
 
 .icon-filled-check {
@@ -5601,6 +5773,10 @@ input[type=button].btn-block {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M21.6659 3.69715C23.4539 1.60984 26.6414 1.48719 28.5849 3.43054C30.5174 5.3636 30.4074 8.52954 28.3456 10.3241L15.6581 21.3641C15.9545 22.6655 15.7648 24.0755 14.999 25.328C13.5107 27.7582 10.522 28.9972 7.85931 28.996C6.96126 28.9955 5.87297 28.9955 4.8681 28.995C2.7066 28.9935 1.29258 26.7288 2.23919 24.786L2.37981 24.4999L2.3847 24.4901L2.38958 24.4794L2.39446 24.4696C2.39766 24.4635 2.40323 24.4536 2.40911 24.4423C2.42143 24.4185 2.43981 24.3831 2.46282 24.3387C2.50956 24.2487 2.57718 24.1183 2.66106 23.9579C2.82932 23.6362 3.06382 23.1907 3.32708 22.6981C3.84989 21.7199 4.50073 20.5275 4.9804 19.743C6.12065 17.8783 8.21225 16.8986 10.3075 17.0067C10.3435 16.9345 10.3885 16.8647 10.4433 16.8007L21.6659 3.69715ZM11.913 19.4843C10.0639 18.4741 7.72308 19.0933 6.68743 20.787C6.24156 21.5162 5.6143 22.6609 5.09075 23.6405C4.83099 24.1266 4.59881 24.5668 4.43255 24.8846C4.34967 25.0431 4.28313 25.1722 4.23724 25.2606C4.21446 25.3045 4.19643 25.3391 4.1845 25.3622C4.17869 25.3734 4.17382 25.3828 4.17083 25.3886L4.16692 25.3964L4.03704 25.662C3.73751 26.277 4.18536 26.9942 4.86907 26.995C5.87393 26.9955 6.96227 26.9955 7.86028 26.996C10.0155 26.9969 12.2581 25.9754 13.2939 24.2841C14.3069 22.6262 13.7318 20.4781 11.913 19.4843ZM12.457 17.5243C12.5969 17.5872 12.7356 17.6549 12.872 17.7294C13.673 18.167 14.325 18.7628 14.8085 19.453L16.9999 17.5458L14.5488 15.202C14.5295 15.1836 14.5115 15.164 14.4941 15.1444L12.457 17.5243ZM27.1699 4.84461C26.0505 3.72543 24.2154 3.79608 23.1855 4.99793L15.7831 13.6395C15.8352 13.6733 15.8851 13.7123 15.9316 13.7567L18.5146 16.2274L27.0322 8.81629C28.2201 7.78253 28.2833 5.95815 27.1699 4.84461Z' fill='black'/%3E%3C/svg%3E")
 }
 
+.icon-filled-person {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M11.7142 2.56785C12.0165 1.43977 13.176 0.770309 14.3041 1.07258L20.4318 2.7145C21.5599 3.01678 22.2294 4.17631 21.9271 5.3044L20.2852 11.4321C19.9829 12.5602 18.8234 13.2297 17.6953 12.9274L11.5676 11.2855C10.4395 10.9832 9.77001 9.82369 10.0723 8.6956L11.7142 2.56785Z' fill='black'/%3E %3Cpath d='M6.83768 18.9378C7.33735 16.6394 9.37144 15 11.7236 15H20.2758C22.628 15 24.6621 16.6394 25.1617 18.9379L26.8927 26.9004C26.9975 27.3824 26.9375 28.0411 26.4234 28.5242C25.4616 29.4282 22.8109 31 15.9997 31C9.18851 31 6.53782 29.4282 5.57598 28.5242C5.06195 28.0411 5.00192 27.3824 5.1067 26.9004L6.83768 18.9378Z' fill='black'/%3E%3C/svg%3E")
+}
+
 .icon-regular-person-with-smaller-person {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M12.3654 14.9992C15.3334 14.9993 17.9068 17.0542 18.5646 19.9484L19.8322 25.5295C19.998 26.2603 19.7548 27.1631 18.9259 27.6027C16.6713 28.7611 13.9926 28.9992 11.4992 28.9992C7.28987 28.9991 4.99561 27.9999 3.95521 27.3517C3.19935 26.8802 3.00185 26.0185 3.16615 25.3283L4.46205 19.8839C5.144 17.0207 7.70326 14.9994 10.6466 14.9992H12.3654ZM10.6466 16.9992C8.62931 16.9994 6.87473 18.3854 6.40736 20.3478L5.12904 25.7209C5.90189 26.1709 7.81644 26.9991 11.4992 26.9992C15.1243 26.9992 17.0518 26.2997 17.8654 25.8966L16.6144 20.3908C16.1634 18.4075 14.3994 16.9993 12.3654 16.9992H10.6466Z' fill='black'/%3E %3Cpath d='M23.6388 18.9992C25.7239 18.9993 27.5463 20.4219 28.0245 22.4484L28.9288 26.2804C29.1013 27.0115 28.9626 27.7233 28.4181 28.2404C27.9578 28.6773 27.3373 28.8414 26.8497 28.9172C26.3335 28.9973 25.7737 29.005 25.2853 28.9972C24.7368 28.9885 24.3736 28.965 23.9904 28.965C23.4384 28.9647 22.9904 28.5171 22.9904 27.965C22.9906 27.4131 23.4385 26.9653 23.9904 26.965C24.3534 26.965 24.9141 26.9908 25.3165 26.9972C25.7789 27.0046 26.1999 26.9937 26.5421 26.9406C26.7625 26.9064 26.9228 26.8512 26.9933 26.8156C26.9906 26.797 26.9891 26.7714 26.9816 26.7394L26.0783 22.9074C25.8162 21.7975 24.8104 20.9993 23.6388 20.9992H21.9992C21.4472 20.9987 20.9992 20.5511 20.9992 19.9992C20.9994 19.4473 21.4473 18.9995 21.9992 18.9992H23.6388Z' fill='black'/%3E %3Cpath d='M21.4992 9.99918C23.4319 9.99918 24.9988 11.5665 24.9992 13.4992C24.9992 15.4322 23.4322 16.9992 21.4992 16.9992C19.5664 16.9989 17.9992 15.432 17.9992 13.4992C17.9995 11.5667 19.5666 9.99949 21.4992 9.99918ZM21.4992 11.9992C20.6712 11.9995 19.9995 12.6713 19.9992 13.4992C19.9992 14.3274 20.671 14.9989 21.4992 14.9992C22.3276 14.9992 22.9992 14.3276 22.9992 13.4992C22.9988 12.6711 22.3274 11.9992 21.4992 11.9992Z' fill='black'/%3E %3Cpath d='M7.47572 4.60563C7.78223 3.46305 8.95699 2.78511 10.0997 3.09098L15.0372 4.41325C16.1802 4.71953 16.8579 5.89526 16.5519 7.03825L15.2296 11.9748C14.9233 13.1179 13.7478 13.7967 12.6046 13.4904L7.6681 12.1672C6.52533 11.8607 5.84637 10.686 6.15248 9.54313L7.47572 4.60563ZM9.58217 5.02262C9.50634 5.00263 9.42798 5.04756 9.40736 5.12321L8.0851 10.0607C8.06472 10.1368 8.10976 10.2149 8.18568 10.2355L13.1232 11.5578C13.1993 11.578 13.2766 11.5333 13.297 11.4572L14.6203 6.51969C14.6401 6.44387 14.5954 6.36633 14.5197 6.34586L9.58217 5.02262Z' fill='black'/%3E%3C/svg%3E")
 }
@@ -5670,6 +5846,10 @@ input[type=button].btn-block {
     border-right-width: 0
 }
 
+.\[box-sizing\:border-box\] {
+    box-sizing: border-box
+}
+
 .\[display\:-webkit-box\] {
     display: -webkit-box
 }
@@ -5686,8 +5866,32 @@ input[type=button].btn-block {
     grid-template-columns: repeat(2, minmax(0, 1fr))
 }
 
+.\[margin-block\:var\(--padding-small\)\] {
+    margin-block: var(--padding-small)
+}
+
+.\[margin-block\:var\(--padding-xsmall\)\] {
+    margin-block: var(--padding-xsmall)
+}
+
+.\[margin-inline\:calc\(var\(--padding-small\)\*-1\)\] {
+    margin-inline: calc(var(--padding-small)*-1)
+}
+
+.\[margin-inline\:calc\(var\(--padding-xsmall\)\*-1\)\] {
+    margin-inline: calc(var(--padding-xsmall)*-1)
+}
+
+.\[object-fit\:cover\] {
+    object-fit: cover
+}
+
 .\[overflow-wrap\:anywhere\] {
     overflow-wrap: anywhere
+}
+
+.\[overflow\:hidden\] {
+    overflow: hidden
 }
 
 .\[padding-inline-end\:var\(--size-800\)\]:not(:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
@@ -5812,6 +6016,13 @@ input[type=button].btn-block {
     text-decoration-line: underline
 }
 
+.hover\:no-underline:hover {
+    -webkit-text-decoration-skip-ink: auto;
+    text-decoration-skip-ink: auto;
+    -webkit-text-decoration-line: none;
+    text-decoration-line: none
+}
+
 .hover\:cursor-pointer:hover {
     cursor: pointer
 }
@@ -5820,9 +6031,21 @@ input[type=button].btn-block {
     opacity: .8
 }
 
+.focus-visible\:stroke-system-alert:focus-visible {
+    border-color: var(--color-system-alert)
+}
+
+.focus-visible\:stroke-system-emphasis:focus-visible {
+    border-color: var(--color-system-emphasis)
+}
+
 .focus-visible\:outline-focus:focus-visible {
     outline: var(--stroke-thicker)solid var(--color-selection-start);
     outline-offset: var(--stroke-thicker)
+}
+
+.focus-visible\:outline-none:focus-visible {
+    outline: var(--stroke-none)solid var(--color-none)
 }
 
 .focus-visible\:\[outline-color\:var\(--color-system-emphasis\)\]:focus-visible {
@@ -5915,6 +6138,10 @@ input[type=button].btn-block {
     height: var(--size-0)
 }
 
+.group\/interactable[data-highlighted] .group-data-\[highlighted\]\/interactable\:bg-\[var\(--color-state-hover\)\] {
+    background-color: var(--color-state-hover)
+}
+
 .group\/toggle[data-state=checked] .group-data-\[state\=checked\]\/toggle\:opacity-\[1\] {
     opacity: 1
 }
@@ -5989,6 +6216,11 @@ input[type=button].btn-block {
     }
 }
 
+.rtl\:\[transform\:scaleX\(-1\)\]:where([dir=rtl], [dir=rtl] *) {
+    transform: scaleX(-1)
+}
+
+.\[\&\>\*\+\*\]\:\[border-top\:var\(--stroke-standard\)_solid_var\(--color-stroke-default\)\]>*+*,
 .\[\&\>div\+div\]\:\[border-top\:var\(--stroke-standard\)_solid_var\(--color-stroke-default\)\]>div+div,
 .\[\&\>li\+li\]\:\[border-top\:var\(--stroke-standard\)_solid_var\(--color-stroke-default\)\]>li+li {
     border-top: var(--stroke-standard)solid var(--color-stroke-default)
@@ -6000,4 +6232,12 @@ input[type=button].btn-block {
 
 .\[\&_div\]\:max-width-full div {
     max-width: 100%
+}
+
+.foundation-web-menu-section+.\[\.foundation-web-menu-section\+\&\]\:\[margin-block-start\:calc\(var\(--padding-small\)\*2\)\] {
+    margin-top: calc(var(--padding-small)*2)
+}
+
+.foundation-web-menu-section+.\[\.foundation-web-menu-section\+\&\]\:\[margin-block-start\:calc\(var\(--padding-xsmall\)\*2\)\] {
+    margin-top: calc(var(--padding-xsmall)*2)
 }

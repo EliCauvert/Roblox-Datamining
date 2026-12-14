@@ -183,6 +183,10 @@ Roblox.LangDynamic["Purchasing.RedeemGameCard"] = {
     "Action.Equip": "Equip",
     "Heading.RedemptionTakingLonger": "Redemptions are taking longer than usual right now",
     "Message.RedemptionTakingLonger": "We are processing your redemption. Your balance will update soon!",
-    "Response.OutOfService": "Code redemption is temporarily unavailable. Please try again at a later time."
+    "Response.OutOfService": "Code redemption is temporarily unavailable. Please try again at a later time.",
+    "Heading.RedemptionOutageBanner": "Redemption Outage",
+    "Message.RedemptionOutageBanner": "We’re having trouble redeeming some gift cards right now. If your code doesn’t work, please hold on to it and try again later.",
+    "Heading.RedemptionOutageUpdateBanner": "Redemption Outage Update",
+    "Message.RedemptionOutageUpdateBanner": "We’ve fixed the issue that affected some gift card redemptions. If your code didn’t work earlier, try it again now."
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Purchasing.RedeemGameCard");

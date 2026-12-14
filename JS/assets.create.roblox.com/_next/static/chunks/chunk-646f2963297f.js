@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "6f63d038-8dc1-4a95-2b64-ee3945282a33")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "c475b2b1-4a02-4c1a-3487-a5ee4ca2f48e")
     } catch (e) {}
 }();
 (() => {
@@ -1654,8 +1654,9 @@
             g = a.i(156071),
             h = a.i(881670),
             i = a.i(745873),
-            j = a.i(338653);
-        let k = (0, c.createContext)({
+            j = a.i(338653),
+            k = a.i(809576);
+        let l = (0, c.createContext)({
             isAffiliateProgramLoading: !1,
             requiresActionToJoinProgram: void 0,
             compliantWithAllUserRequirements: void 0,
@@ -1663,84 +1664,88 @@
             isCurrentUserGroupOwner: void 0,
             isGroupEligible: void 0
         });
-        k.displayName = "AffiliateProgram";
-        let l = (0, e.K)(a => {
+        l.displayName = "AffiliateProgram";
+        let m = (0, e.K)(a => {
             let {
                 children: e
             } = a, {
                 user: h
-            } = (0, f.f)(), l = (0, i.W)(), [m, n] = (0, c.useState)(void 0), [o, p] = (0, c.useState)(), [q, r] = (0, c.useState)(), [s, t] = (0, c.useState)(), [u, v] = (0, c.useState)(), w = (0, c.useMemo)(() => {
+            } = (0, f.f)(), m = (0, i.W)(), [n, o] = (0, c.useState)(void 0), [p, q] = (0, c.useState)(), [r, s] = (0, c.useState)(), [t, u] = (0, c.useState)(), [v, w] = (0, c.useState)(), x = (0, c.useMemo)(() => {
                 var a;
-                return (null != (a = null == l ? void 0 : l.id) ? a : 0) !== 0
-            }, [l]), [x, y] = (0, c.useState)(void 0), z = void 0 === m || void 0 === o || void 0 === q && w, A = (0, c.useCallback)(async () => {
+                return (null != (a = null == m ? void 0 : m.id) ? a : 0) !== 0
+            }, [m]), [y, z] = (0, c.useState)(void 0), A = null == m ? void 0 : m.id, B = null == h ? void 0 : h.id, {
+                data: C,
+                isPending: D,
+                errorUpdateCount: E
+            } = (0, k.$)(A, B), F = void 0 === C && E > 0, G = null != B && !F && D, H = (null == C ? void 0 : C.canViewUniverseAnalytics) === !1, I = !H && r, J = void 0 === n || void 0 === p || void 0 === I && x, K = (0, c.useCallback)(async () => {
                 try {
-                    if (w && (null == l ? void 0 : l.id)) {
-                        let a = await (0, j.R)(l.id);
-                        n(a);
+                    if (x && A) {
+                        let a = await (0, j.R)(A);
+                        o(a);
                         return
                     }
-                    if (!w && (null == h ? void 0 : h.id)) {
+                    if (!x && B) {
                         let a = await (0, j.e)();
-                        n(a);
+                        o(a);
                         return
                     }
                 } catch (a) {
                     return
                 }
-                n(null)
-            }, [null == l ? void 0 : l.id, w, null == h ? void 0 : h.id]), B = (0, c.useCallback)(async () => {
-                if (w && x || !w) try {
+                o(null)
+            }, [A, x, B]), L = (0, c.useCallback)(async () => {
+                if (x && y || !x) try {
                     let a = await (0, j.L)();
-                    p(a.requirements);
+                    q(a.requirements);
                     return
                 } catch (a) {
                     return
                 }
-                p(null)
-            }, [x, w]), C = (0, c.useCallback)(async () => {
-                if (w && (null == l ? void 0 : l.id)) try {
-                    let a = await (0, j.Y)(l.id);
-                    r(a.isEligible)
+                q(null)
+            }, [y, x]), M = (0, c.useCallback)(async () => {
+                if (x && (null == m ? void 0 : m.id) && !G && !H) try {
+                    let a = await (0, j.Y)(m.id);
+                    s(a.isEligible)
                 } catch (a) {
-                    r(!1)
+                    s(!1)
                 }
-            }, [l, w]);
+            }, [m, x, G, H]);
             (0, c.useEffect)(() => {
-                z ? v(void 0) : w && !x ? v(!1) : v(!1 === s)
-            }, [w, x, s, z]), (0, c.useEffect)(() => {
+                J ? w(void 0) : x && !y ? w(!1) : w(!1 === t)
+            }, [x, y, t, J]), (0, c.useEffect)(() => {
                 (async () => {
-                    if (w && (null == l ? void 0 : l.id)) {
+                    if (x && (null == m ? void 0 : m.id)) {
                         var a;
-                        return null == (a = (await g.U.getGroupInfo(l.id)).owner) ? void 0 : a.userId
+                        return null == (a = (await g.U.getGroupInfo(m.id)).owner) ? void 0 : a.userId
                     }
                 })().then(a => {
-                    a && h && y(a === h.id)
+                    a && h && z(a === h.id)
                 })
-            }, [null == l ? void 0 : l.id, w, h]), (0, c.useEffect)(() => {
-                z || !o || w && !x ? t(void 0) : t((null == o ? void 0 : o.length) === 0 || (null == o ? void 0 : o.length) === 1 && o[0] === d.q.Payable)
-            }, [x, w, z, o]), (0, c.useEffect)(() => {
-                A()
-            }, [A]), (0, c.useEffect)(() => {
-                B()
-            }, [B]), (0, c.useEffect)(() => {
-                C()
-            }, [C]);
-            let D = (0, c.useMemo)(() => ({
-                isAffiliateProgramLoading: z,
-                requiresActionToJoinProgram: u,
-                compliantWithAllUserRequirements: s,
-                creatorMetadata: null != m ? m : void 0,
-                requirements: null != o ? o : void 0,
-                isCurrentUserGroupOwner: x,
-                isGroupEligible: null != q ? q : void 0
-            }), [z, u, s, m, o, x, q]);
-            return (0, b.jsx)(k.Provider, {
-                value: D,
+            }, [null == m ? void 0 : m.id, x, h]), (0, c.useEffect)(() => {
+                J || !p || x && !y ? u(void 0) : u((null == p ? void 0 : p.length) === 0 || (null == p ? void 0 : p.length) === 1 && p[0] === d.q.Payable)
+            }, [y, x, J, p]), (0, c.useEffect)(() => {
+                K()
+            }, [K]), (0, c.useEffect)(() => {
+                L()
+            }, [L]), (0, c.useEffect)(() => {
+                M()
+            }, [M]);
+            let N = (0, c.useMemo)(() => ({
+                isAffiliateProgramLoading: J,
+                requiresActionToJoinProgram: v,
+                compliantWithAllUserRequirements: t,
+                creatorMetadata: null != n ? n : void 0,
+                requirements: null != p ? p : void 0,
+                isCurrentUserGroupOwner: y,
+                isGroupEligible: null != I ? I : void 0
+            }), [J, v, t, n, p, y, I]);
+            return (0, b.jsx)(l.Provider, {
+                value: N,
                 children: e
             })
         }, [h.f.Organization]);
-        a.s(["U", 0, l, "t", 0, function() {
-            return (0, c.useContext)(k)
+        a.s(["U", 0, m, "t", 0, function() {
+            return (0, c.useContext)(l)
         }])
     }, 714039, 550868, a => {
         var b, c = a.i(785517),
@@ -3255,5 +3260,5 @@
     }]);
 })()
 
-//# debugId=6f63d038-8dc1-4a95-2b64-ee3945282a33
-//# sourceMappingURL=1iggg5mcxfhwi.js.map
+//# debugId=c475b2b1-4a02-4c1a-3487-a5ee4ca2f48e
+//# sourceMappingURL=1ulw2far3f8pb.js.map
