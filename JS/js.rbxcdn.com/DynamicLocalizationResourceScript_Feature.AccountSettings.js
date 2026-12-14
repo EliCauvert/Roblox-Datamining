@@ -2078,6 +2078,12 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
     "Label.FriendsCountPillSingular": "{numberOfFriends} friend",
     "Label.PerTransferLimit": "Per transfer limit",
     "Description.FreeTransfersRemaining": "You have {count} free transfers remaining.",
-    "Label.YearsOldPlural": "{ageInYears, plural, =1 {# year old} other {# years old}}"
+    "Label.YearsOldPlural": "{ageInYears, plural, =1 {# year old} other {# years old}}",
+    "ScopeType.GroupAuditLog": "Community Audit Log",
+    "ScopeType.GroupMembership": "Community Members",
+    "ScopeType.GroupProfile": "Community Profile",
+    "ScopeType.GroupRole": "Community Roles",
+    "ScopeType.GroupSetting": "Community Settings",
+    "ScopeType.GroupSocialLink": "Community Social Links"
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.AccountSettings");
