@@ -36,6 +36,7 @@ local function DynamicReportV2Adapter(p1)
 		analyticsTargetId = if TargetId == nil then p1.analyticsTargetId else TargetId,
 		onClose = p1.onClose,
 		onSubmit = p1.onSubmit,
+		onCustomSubmit = p1.onCustomSubmit,
 		clientActionHandlers = p1.clientActionHandlers,
 		custom = p1.custom
 	})
@@ -52,6 +53,7 @@ return ReactModule.memo(function(p1)
 			targetId = p1.targetId,
 			onClose = p1.onClose,
 			onSubmit = p1.onSubmit,
+			onCustomSubmit = p1.onCustomSubmit,
 			clientActionHandlers = p1.clientActionHandlers,
 			custom = p1.custom
 		})

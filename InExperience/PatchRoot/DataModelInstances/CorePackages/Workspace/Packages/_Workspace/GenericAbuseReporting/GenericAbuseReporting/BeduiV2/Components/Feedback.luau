@@ -6,9 +6,9 @@ local ReactModule = require(Parent.React)
 local AlertSeverity = FoundationModule.Enums.AlertSeverity
 local FeedbackAlert = FoundationModule.FeedbackAlert
 local View = FoundationModule.View
-local AbuseReportAnalyticsContextModule = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext)
 local TelemetryEventType = require(GenericAbuseReporting.BeduiV2.Analytics.analyticsService).TelemetryEventType
-local UseAbuseReportAnalyticsFunction = AbuseReportAnalyticsContextModule.useAbuseReportAnalytics
+local UseAbuseReportAnalyticsFunction = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext).useAbuseReportAnalytics
+local FFlagAbuseReportImproveErrorEventsModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportImproveErrorEvents)
 local State = MotionModule.createState({
 	groupTransparency = 1,
 	sizeY = 0,
@@ -24,20 +24,22 @@ local config = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: MotionModule (copy), State (copy), ReactModule (copy), UseAbuseReportAnalyticsFunction (copy), config (copy), TelemetryEventType (copy), View (copy), FeedbackAlert (copy), AlertSeverity (copy)
+	-- upvalues: MotionModule (copy), State (copy), ReactModule (copy), UseAbuseReportAnalyticsFunction (copy), config (copy), TelemetryEventType (copy), FFlagAbuseReportImproveErrorEventsModule (copy), View (copy), FeedbackAlert (copy), AlertSeverity (copy)
 	local UsePresenceResult = MotionModule.usePresence()
 	local UseMotionResult, UseMotionResult2 = MotionModule.useMotion(State)
 	local UseRefResult = ReactModule.useRef(0)
 	local UseRefResult1 = ReactModule.useRef(UsePresenceResult.isPresent)
 	local SendEventFunction = UseAbuseReportAnalyticsFunction().sendEvent
 	ReactModule.useEffect(function()
-		-- upvalues: config (upval), p1 (copy), SendEventFunction (copy), TelemetryEventType (upval)
+		-- upvalues: config (upval), p1 (copy), SendEventFunction (copy), TelemetryEventType (upval), FFlagAbuseReportImproveErrorEventsModule (upval)
 		if not config[p1.severity] then
 			SendEventFunction({
 				sub_event_type = TelemetryEventType.Error,
-				error_detail = {
+				error_detail = if FFlagAbuseReportImproveErrorEventsModule then {
 					error_message = "feedback missing correct severity",
 					error_metadata = { received_severity = p1.severity }
+				} else {
+					error_message = "feedback missing correct severity, received type: " .. tostring(p1.severity)
 				}
 			})
 		end

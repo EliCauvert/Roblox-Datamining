@@ -14,6 +14,7 @@ local IconSize = FoundationModule.Enums.IconSize
 local StatusIndicator = FoundationModule.StatusIndicator
 local StatusIndicatorVariant = FoundationModule.Enums.StatusIndicatorVariant
 local Radius = FoundationModule.Enums.Radius
+local FFlagSocialCarouselShowLoadingSkeletonModule = require(SocialCarousel.Flags.FFlagSocialCarouselShowLoadingSkeleton)
 local FFlagSocialCarouselUnselectableSkeletonModule = require(SocialCarousel.Flags.FFlagSocialCarouselUnselectableSkeleton)
 local FFlagSocialCarouselXSmallTileTextModule = require(SocialCarousel.Flags.FFlagSocialCarouselXSmallTileText)
 local FFlagSocialCarouselXXSmallTilesModule = require(SocialCarousel.Flags.FFlagSocialCarouselXXSmallTiles)
@@ -21,7 +22,7 @@ local UseXSmallTileTypographyModule = require(SocialCarousel.Hooks.useXSmallTile
 local FIntSocalCarouselMaxNewRequestsCountModule = require(SocialCarousel.Flags.FIntSocalCarouselMaxNewRequestsCount)
 
 return function(p1)
-	-- upvalues: ReactModule (copy), UseTokensFunction (copy), FFlagSocialCarouselXXSmallTilesModule (copy), FFlagSocialCarouselXSmallTileTextModule (copy), UseXSmallTileTypographyModule (copy), GetTextSizeFunction (copy), View (copy), Image (copy), Enums (copy), Text (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), FIntSocalCarouselMaxNewRequestsCountModule (copy), FFlagSocialCarouselUnselectableSkeletonModule (copy), Skeleton (copy), Radius (copy), Icon (copy), IconSize (copy)
+	-- upvalues: ReactModule (copy), UseTokensFunction (copy), FFlagSocialCarouselXXSmallTilesModule (copy), FFlagSocialCarouselXSmallTileTextModule (copy), UseXSmallTileTypographyModule (copy), FFlagSocialCarouselShowLoadingSkeletonModule (copy), GetTextSizeFunction (copy), View (copy), Image (copy), Enums (copy), Text (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), FIntSocalCarouselMaxNewRequestsCountModule (copy), FFlagSocialCarouselUnselectableSkeletonModule (copy), Skeleton (copy), Radius (copy), Icon (copy), IconSize (copy)
 	local TileRef = p1.tileRef or ReactModule.useRef(nil)
 	local UseTokensResult = UseTokensFunction()
 	local v1 = nil
@@ -47,7 +48,7 @@ return function(p1)
 	local UseXSmallTileTypographyModuleResult = if FFlagSocialCarouselXSmallTileTextModule then UseXSmallTileTypographyModule() else nil
 	local Title = if UseXSmallTileTypographyModuleResult then UseXSmallTileTypographyModuleResult.title else UseTokensResult.Typography.TitleSmall
 	local Label = if UseXSmallTileTypographyModuleResult then UseXSmallTileTypographyModuleResult.label else UseTokensResult.Typography.LabelSmall
-	local IsLoading = p1.isLoading
+	local IsLoading = FFlagSocialCarouselShowLoadingSkeletonModule and p1.isLoading
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), GetTextSizeFunction (upval), Title (copy)
 		return if p1.title then GetTextSizeFunction(p1.title, Title.FontSize, Title.Font, Vector2.new(500, 500), { addTemporaryPadding = false }) else Vector2.new(0, 0)

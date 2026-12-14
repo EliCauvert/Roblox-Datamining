@@ -41,7 +41,6 @@ local UseSinkCoreShortcutsModule = require(InterventionShared.Hooks.useSinkCoreS
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseWebViewModule = require(InterventionShared.Hooks.useWebView)
 local FFlagInterventionDialogBlockExperienceInputModule = require(InterventionShared.Flags.FFlagInterventionDialogBlockExperienceInput)
-local FFlagInterventionDialogDefaultFocusCtaModule = require(InterventionShared.Flags.FFlagInterventionDialogDefaultFocusCta)
 local FFlagUFRSupportDisclaimerVariantModule = require(InterventionShared.Flags.FFlagUFRSupportDisclaimerVariant)
 local IconsActionsAccept = Images["icons/actions/accept"]
 
@@ -50,7 +49,7 @@ local function _(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), UseRefFunction (copy), UseInterventionPlacementModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), UrlBuilder (copy), UseWebViewModule (copy), LinkingProtocol (copy), UseInterventionFocusRootModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagInterventionDialogBlockExperienceInputModule (copy), UseSinkCoreShortcutsModule (copy), UseEffectFunction (copy), InterventionAnalyticsModule (copy), UseCallbackFunction (copy), PostDismissInterventionModule (copy), NotificationModalsManagerModule (copy), IconsActionsAccept (copy), VRService (copy), ReactModule (copy), Text (copy), View (copy), Divider (copy), EvidenceFieldModule (copy), Badge (copy), BadgeVariant (copy), IconName (copy), IconPosition (copy), IconVariant (copy), CryoModule (copy), FFlagInterventionDialogDefaultFocusCtaModule (copy), Button (copy), ButtonVariant (copy), ButtonSize (copy), Dialog (copy), DialogSize (copy), InterventionDialogLoadingSkeletonModule (copy), InterventionDialogFooterModule (copy), FFlagUFRSupportDisclaimerVariantModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseRefFunction (copy), UseInterventionPlacementModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), UrlBuilder (copy), UseWebViewModule (copy), LinkingProtocol (copy), UseInterventionFocusRootModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagInterventionDialogBlockExperienceInputModule (copy), UseSinkCoreShortcutsModule (copy), UseEffectFunction (copy), InterventionAnalyticsModule (copy), UseCallbackFunction (copy), PostDismissInterventionModule (copy), NotificationModalsManagerModule (copy), IconsActionsAccept (copy), VRService (copy), ReactModule (copy), Text (copy), View (copy), Divider (copy), EvidenceFieldModule (copy), Badge (copy), BadgeVariant (copy), IconName (copy), IconPosition (copy), IconVariant (copy), CryoModule (copy), Button (copy), ButtonVariant (copy), ButtonSize (copy), Dialog (copy), DialogSize (copy), InterventionDialogLoadingSkeletonModule (copy), InterventionDialogFooterModule (copy), FFlagUFRSupportDisclaimerVariantModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local InterventionId = p1.interventionId
 	local InterventionId1 = if InterventionId == "" then nil else InterventionId
@@ -73,7 +72,7 @@ return ReactModule.memo(function(p1)
 	local ViolationResult = if ViolationUid1 then UrlBuilder.static.safetyDashboard.violation({ id = ViolationUid1 }) else UrlBuilder.static.safetyDashboard.violations()
 	local UseWebViewModuleResult = UseWebViewModule(ViolationResult, UseLocalizationResult.AccountStatusTitleText)
 	local Default = LinkingProtocol.default
-	local UseInterventionFocusRootModuleResult, UseInterventionFocusRootModuleResult2 = UseInterventionFocusRootModule({
+	local UseInterventionFocusRootModuleResult = UseInterventionFocusRootModule({
 		isAutoFocusRoot = true,
 		surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.ModerationOverlay
 	})
@@ -302,8 +301,7 @@ return ReactModule.memo(function(p1)
 			LayoutOrder = 2
 		}, {
 			ReactModule.createElement(View, {
-				tag = "size-full-0 auto-y col gap-small padding-medium radius-medium bg-surface-200 stroke-standard stroke-default",
-				key = if FFlagInterventionDialogDefaultFocusCtaModule then "EvidenceBox" else nil
+				tag = "size-full-0 auto-y col gap-small padding-medium radius-medium bg-surface-200 stroke-standard stroke-default"
 			}, {
 				EvidenceText = Evidence1 and ReactModule.createElement(Text, {
 					tag = "auto-xy text-body-medium text-align-x-left text-wrap",
@@ -340,8 +338,7 @@ return ReactModule.memo(function(p1)
 			variant = ButtonVariant.Emphasis,
 			size = ButtonSize.Small,
 			text = UseLocalizationResult.OkText,
-			onActivated = UseCallbackResult1,
-			ref = UseInterventionFocusRootModuleResult2
+			onActivated = UseCallbackResult1
 		}
 	}
 	
@@ -355,7 +352,6 @@ return ReactModule.memo(function(p1)
 		DialogTitle = not p1.isLoading and ReactModule.createElement(Dialog.Title, { text = p1.titleText }),
 		DialogContent = ReactModule.createElement(Dialog.Content, if UseDetailedLayout then { LayoutOrder = 2 } else nil, if p1.isLoading then ReactModule.createElement(InterventionDialogLoadingSkeletonModule) else ReactModule.createElement(View, { tag = "size-full-0 auto-y col gap-medium" }, t)),
 		DialogFooter = not p1.isLoading and (UseDetailedLayout and ReactModule.createElement(InterventionDialogFooterModule, {
-			ctaRef = UseInterventionFocusRootModuleResult2,
 			ctaText = UseLocalizationResult.OkText,
 			disclaimerVariant = if FFlagUFRSupportDisclaimerVariantModule then p1.disclaimerVariant else nil,
 			dsaMessage = p1.dsaMessage,

@@ -5,11 +5,12 @@ local FFlagUserRowCtaAnalytics = require(Parent.SharedFlags).FFlagUserRowCtaAnal
 local View = require(Parent.Foundation).View
 local _ = require(UserList.Common.Types)
 local EntityRow = require(UserList.Components.UserRow).EntityRow
+local FFlagUserListCtaIntegrationEnabled = require(Parent.SharedFlags).FFlagUserListCtaIntegrationEnabled
 local FFlagUserListSurfaceExtensions = require(Parent.SharedFlags).FFlagUserListSurfaceExtensions
 local FFlagUserListClientRowProps = require(Parent.SharedFlags).FFlagUserListClientRowProps
 
 return function(p1)
-	-- upvalues: FFlagUserListSurfaceExtensions (copy), ReactModule (copy), View (copy), EntityRow (copy), FFlagUserRowCtaAnalytics (copy), FFlagUserListClientRowProps (copy)
+	-- upvalues: FFlagUserListSurfaceExtensions (copy), ReactModule (copy), View (copy), EntityRow (copy), FFlagUserRowCtaAnalytics (copy), FFlagUserListCtaIntegrationEnabled (copy), FFlagUserListClientRowProps (copy)
 	local OnActivated = p1.onActivated
 	local RenderRowFunction = p1.renderRow
 	local EntitiesMap = p1.entitiesMap
@@ -18,11 +19,11 @@ return function(p1)
 	local FirstRowRef = if FFlagUserListSurfaceExtensions then p1.firstRowRef else nil
 	
 	return (ReactModule.useCallback(function(p2, LayoutOrder, Size)
-		-- upvalues: EntitiesMap (copy), RenderRowFunction (copy), OnActivated (copy), ReactModule (upval), View (upval), FFlagUserListSurfaceExtensions (upval), FirstRowRef (copy), EntityRow (upval), FFlagUserRowCtaAnalytics (upval), Configs (copy), LayoutMode (copy), FFlagUserListClientRowProps (upval)
+		-- upvalues: EntitiesMap (copy), RenderRowFunction (copy), OnActivated (copy), ReactModule (upval), View (upval), FFlagUserListSurfaceExtensions (upval), FirstRowRef (copy), EntityRow (upval), FFlagUserRowCtaAnalytics (upval), FFlagUserListCtaIntegrationEnabled (upval), Configs (copy), LayoutMode (copy), FFlagUserListClientRowProps (upval)
 		local Entities = EntitiesMap[p2]
 		
 		return if Entities then if RenderRowFunction then RenderRowFunction(function(p3)
-			-- upvalues: Entities (copy), LayoutOrder (copy), OnActivated (upval), ReactModule (upval), View (upval), Size (copy), FFlagUserListSurfaceExtensions (upval), FirstRowRef (upval), EntityRow (upval), FFlagUserRowCtaAnalytics (upval), Configs (upval), LayoutMode (upval), FFlagUserListClientRowProps (upval)
+			-- upvalues: Entities (copy), LayoutOrder (copy), OnActivated (upval), ReactModule (upval), View (upval), Size (copy), FFlagUserListSurfaceExtensions (upval), FirstRowRef (upval), EntityRow (upval), FFlagUserRowCtaAnalytics (upval), FFlagUserListCtaIntegrationEnabled (upval), Configs (upval), LayoutMode (upval), FFlagUserListClientRowProps (upval)
 			return ReactModule.createElement(View, {
 				tag = "size-full-full",
 				Size = Size,
@@ -41,7 +42,7 @@ return function(p1)
 					end else OnActivated,
 					primaryCta = p3.primaryCta,
 					secondaryCta = p3.secondaryCta,
-					ctaLoading = p3.ctaLoading,
+					ctaLoading = if FFlagUserListCtaIntegrationEnabled then p3.ctaLoading else nil,
 					contextualInfo = p3.contextualInfo,
 					loadingState = p3.loadingState,
 					presence = p3.presence,

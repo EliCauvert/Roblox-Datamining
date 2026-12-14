@@ -15,7 +15,6 @@ local Skeleton = FoundationModule.Skeleton
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local IconName = FoundationModule.Enums.IconName
-local SpatialLayer = FoundationModule.Enums.SpatialLayer
 local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local FocusRoot = FocusNavigationUtilsModule.FocusRoot
@@ -304,7 +303,7 @@ local function EngagementSection(Frame)
 end
 
 return function(ViewProps)
-	-- upvalues: UseDeviceInsetsFunction (copy), UseFormFactorFunction (copy), FormFactor (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), Frozen (copy), View (copy), noop (copy), StateLayerAffordance (copy), HeaderBar (copy), SpatialLayer (copy), IconName (copy), Text (copy), ScrollView (copy), Summary (copy), OverviewSection (copy), EngagementSection (copy)
+	-- upvalues: UseDeviceInsetsFunction (copy), UseFormFactorFunction (copy), FormFactor (copy), ReactModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), Frozen (copy), View (copy), noop (copy), StateLayerAffordance (copy), HeaderBar (copy), IconName (copy), Text (copy), ScrollView (copy), Summary (copy), OverviewSection (copy), EngagementSection (copy)
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
 	local OnBackFunction = ViewProps.onBack
 	
@@ -346,11 +345,7 @@ return function(ViewProps)
 					right = UDim.new(0, UseDeviceInsetsResult.right)
 				}
 			}, {
-				HeaderBar = ReactModule.createElement(HeaderBar.Root, {
-					hasBackground = false,
-					testId = "post-insights-header",
-					spatialLayer = SpatialLayer.Base
-				}, {
+				HeaderBar = ReactModule.createElement(HeaderBar.Root, { hasBackground = false, testId = "post-insights-header" }, {
 					Leading = ReactModule.createElement(HeaderBar.Leading, nil, {
 						Actions = ReactModule.createElement(HeaderBar.Actions, {
 							actions = {

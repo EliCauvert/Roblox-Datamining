@@ -8,6 +8,7 @@ local PromiseModule = require(Parent.Promise)
 local NewResult = require(AppChat.Logger):new(script.Name)
 local GetResponseBodyModule = require(AppChat.Stores.Ingestion.getResponseBody)
 local SerializeChatTimeoutRangeModule = require(AppChat.Utils.serializeChatTimeoutRange)
+local FFlagAppChatReactiveFeatureRestrictions = require(Parent.SharedFlags).FFlagAppChatReactiveFeatureRestrictions
 local config = { status = "none" }
 
 local function _()
@@ -79,7 +80,7 @@ local function mapResponseToStatuses(p1, p2)
 end
 
 local function createChatModerationStatusDataHydrationStore()
-	-- upvalues: DataHydrationModule (copy), NewResult (copy), AppChatNetworkingModule (copy), mapResponseToStatuses (copy), Players (copy), PromiseModule (copy), config (copy)
+	-- upvalues: DataHydrationModule (copy), NewResult (copy), AppChatNetworkingModule (copy), mapResponseToStatuses (copy), Players (copy), PromiseModule (copy), config (copy), FFlagAppChatReactiveFeatureRestrictions (copy)
 	local DataCache = DataHydrationModule.createDataCache()
 	local DataCache1 = DataHydrationModule.createDataCache()
 	local Count = 0
@@ -231,9 +232,11 @@ local function createChatModerationStatusDataHydrationStore()
 			DataCache1.replaceItem(p4, config)
 		end,
 		clear = function()
-			-- upvalues: Count1 (ref), Tbl (copy), DataResolver (copy), DataResolver1 (copy)
-			Count1 = nil
-			table.clear(Tbl)
+			-- upvalues: FFlagAppChatReactiveFeatureRestrictions (upval), Count1 (ref), Tbl (copy), DataResolver (copy), DataResolver1 (copy)
+			if FFlagAppChatReactiveFeatureRestrictions then
+				Count1 = nil
+				table.clear(Tbl)
+			end
 			DataResolver.clear()
 			DataResolver1.clear()
 		end

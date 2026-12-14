@@ -8,9 +8,12 @@ local V2 = FoundationSliderCapture and v1
 return {
 	FoundationUsePath2DSpinner = SafeFlagsModule.createGetFFlag("FoundationUsePath2DSpinner")(),
 	FoundationDisableTokenScaling = SafeFlagsModule.createGetFFlag("FoundationDisableTokenScaling2")(),
+	FoundationBaseMenuContentSizing = SafeFlagsModule.createGetFFlag("FoundationBaseMenuContentSizing")(),
+	FoundationViewMemoizationChanges = SafeFlagsModule.createGetFFlag("FoundationViewMemoizationChanges")(),
 	FoundationWidgetManagerSnapshotFlush = SafeFlagsModule.createGetFFlag("FoundationWidgetManagerSnapshotFlush")(),
 	FoundationSegmentedControlBeta = SafeFlagsModule.createGetFFlag("FoundationSegmentedControlBeta")(),
 	FoundationPopoverPluginAnchorRefresh = SafeFlagsModule.createGetFFlag("FoundationPopoverPluginAnchorRefresh")(),
+	FoundationPopoverContentAnchorFix = SafeFlagsModule.createGetFFlag("FoundationPopoverContentAnchorFix")(),
 	FoundationPopoverRecomputeContentSize = SafeFlagsModule.createGetFFlag("FoundationPopoverRecomputeContentSize")(),
 	FoundationProviderStableEmptyTable = SafeFlagsModule.createGetFFlag("FoundationProviderStableEmptyTable")(),
 	FoundationPluginShadowSize = SafeFlagsModule.createGetFFlag("FoundationPluginShadowSize")(),
@@ -34,6 +37,7 @@ return {
 	FoundationHeaderBarSlotSizing = SafeFlagsModule.createGetFFlag("FoundationHeaderBarSlotSizing")(),
 	FoundationMetadataTruncateFallback = SafeFlagsModule.createGetFFlag("FoundationMetadataTruncateFallback")(),
 	FoundationPopoverPluginPoolReclaim = SafeFlagsModule.createGetFFlag("FoundationPopoverPluginPoolReclaim")(),
+	FoundationScreenRegionProvider = SafeFlagsModule.createGetFFlag("FoundationScreenRegionProvider")(),
 	FoundationSharedViewportBreakpoint = SafeFlagsModule.createGetFFlag("FoundationSharedViewportBreakpoint")(),
 	FoundationColorPickerSliderRebuild = SafeFlagsModule.createGetFFlag("FoundationColorPickerSliderRebuild")(),
 	FoundationPopoverClampOffscreenAnchor = SafeFlagsModule.createGetFFlag("FoundationPopoverClampOffscreenAnchor")(),
@@ -53,12 +57,6 @@ return {
 	FoundationSliderSharedCapture = SafeFlagsModule.createGetFFlag("FoundationSliderSharedCapture")(),
 	FoundationCardSideMediaAspectRatio = SafeFlagsModule.createGetFFlag("FoundationCardSideMediaAspectRatio")(),
 	FoundationTileIconMatchHandoff = SafeFlagsModule.createGetFFlag("FoundationTileIconMatchHandoff")(),
-	FoundationBaseMenuContentSizing = SafeFlagsModule.createGetFFlag("FoundationBaseMenuContentSizing2")(),
-	FoundationBaseMenuTrailingColumn = SafeFlagsModule.createGetFFlag("FoundationBaseMenuTrailingColumn")(),
-	FoundationCardBannerRefresh = SafeFlagsModule.createGetFFlag("FoundationCardBannerRefresh")(),
-	FoundationPopoverContentSizingWrapper = SafeFlagsModule.createGetFFlag("FoundationPopoverContentSizingWrapper")(),
 	FoundationSliderAutoSizeFix = FoundationSliderAutoSizeFix,
-	FoundationSliderCapture = FoundationSliderCapture,
-	FoundationSpatialModelV2 = SafeFlagsModule.createGetFFlag("FoundationSpatialModelV2")(),
-	FoundationViewLoggerWarningOnce = SafeFlagsModule.createGetFFlag("FoundationViewLoggerWarningOnce")()
+	FoundationSliderCapture = FoundationSliderCapture
 }

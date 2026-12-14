@@ -1,3 +1,0 @@
-﻿local FFlagFriendsCallingCallPipModule = require(script.Parent.FFlagFriendsCallingCallPip)
-
-return game:DefineFastFlag("FriendsCallingCallPipExclusiveThemes", false) and FFlagFriendsCallingCallPipModule

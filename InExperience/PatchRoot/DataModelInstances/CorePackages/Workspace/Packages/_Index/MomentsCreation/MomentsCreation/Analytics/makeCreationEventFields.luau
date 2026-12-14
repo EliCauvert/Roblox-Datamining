@@ -5,7 +5,6 @@ local EventNames = MomentsCommonModule.Analytics.EventNames
 local FunnelEventNames = MomentsCommonModule.Analytics.FunnelEventNames
 local SessionManager = MomentsCommonModule.Analytics.SessionManager
 local GetFFlagEnableMomentTextGenerationFunction = MomentsCommonModule.Flags.GetFFlagEnableMomentTextGeneration
-local FFlagMomentsAvatarTelemetryParity = require(Parent.SharedFlags).FFlagMomentsAvatarTelemetryParity
 local CreationFlowSteps = FunnelEventNames.CreationFlowSteps
 local config = {
 	[EventNames.MomentsEditingFlowContinueToEditButtonPressed] = CreationFlowSteps.GalleryItemSelectedContinuePressed,
@@ -45,19 +44,19 @@ return {
 		return if CreationSessionId == nil then {} else { creationSessionId = CreationSessionId }
 	end,
 	makeVoiceEventFields = function(List)
-		-- upvalues: FFlagMomentsAvatarTelemetryParity (copy), SessionManager (copy), FunnelEventNames (copy)
+		-- upvalues: SessionManager (copy), FunnelEventNames (copy)
 		local config = { tool = "voice" }
-		local CreationEditSessionId = if FFlagMomentsAvatarTelemetryParity then SessionManager.getCreationEditSessionId() else SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)
+		local SessionId = SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)
 		local v1 = nil
 		local t = nil
 		local v2 = nil
 		
-		if CreationEditSessionId == nil then
+		if SessionId == nil then
 			t = {}
 			v1 = nil
 			v2 = nil
 		else
-			t = { creationSessionId = CreationEditSessionId }
+			t = { creationSessionId = SessionId }
 			v1 = nil
 			v2 = nil
 		end
@@ -72,19 +71,19 @@ return {
 		return config
 	end,
 	makeTextOverlayEventFields = function(List)
-		-- upvalues: FFlagMomentsAvatarTelemetryParity (copy), SessionManager (copy), FunnelEventNames (copy)
+		-- upvalues: SessionManager (copy), FunnelEventNames (copy)
 		local config = { tool = "text" }
-		local CreationEditSessionId = if FFlagMomentsAvatarTelemetryParity then SessionManager.getCreationEditSessionId() else SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)
+		local SessionId = SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)
 		local v3 = nil
 		local t = nil
 		local v4 = nil
 		
-		if CreationEditSessionId == nil then
+		if SessionId == nil then
 			t = {}
 			v3 = nil
 			v4 = nil
 		else
-			t = { creationSessionId = CreationEditSessionId }
+			t = { creationSessionId = SessionId }
 			v3 = nil
 			v4 = nil
 		end

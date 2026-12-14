@@ -1,6 +1,4 @@
-﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
-local FFlagBuildExperienceTurnWorkTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceTurnWorkTelemetry)
-local FFlagBuildExperienceStepTimerServerTimeModule = require(BuildExperience.Flags.FFlagBuildExperienceStepTimerServerTime)
+﻿local FFlagBuildExperienceTurnWorkTelemetryModule = require(script:FindFirstAncestor("BuildExperience").Flags.FFlagBuildExperienceTurnWorkTelemetry)
 local _ = require(script.Parent.chatTypes)
 local ThoughtHeadingModule = require(script.Parent.thoughtHeading)
 
@@ -52,7 +50,7 @@ local function _(p1, p2)
 end
 
 local function groupSteps(List, Callback, p1, p2)
-	-- upvalues: ThoughtHeadingModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule (copy), FFlagBuildExperienceStepTimerServerTimeModule (copy)
+	-- upvalues: ThoughtHeadingModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule (copy)
 	local List1 = {}
 	local Body = nil
 	
@@ -67,8 +65,7 @@ local function groupSteps(List, Callback, p1, p2)
 						key = `Step{i}`,
 						title = Callback(value),
 						titleSource = if FFlagBuildExperienceTurnWorkTelemetryModule then "failed" else nil,
-						localTool = LocalTool,
-						startEmittedTime = if FFlagBuildExperienceStepTimerServerTimeModule then value.emittedTime else nil
+						localTool = LocalTool
 					})
 					continue
 				else
@@ -102,7 +99,6 @@ local function groupSteps(List, Callback, p1, p2)
 						config.isFallback = DisplaySummary == nil
 						config.toolKey = if DisplaySummary == nil then value.title or "" else nil
 						config.hasActiveCall = value.kind == "tool_call" and (value.status == "pending" or (value.status == "in_progress" or value.status == nil))
-						config.startEmittedTime = if FFlagBuildExperienceStepTimerServerTimeModule then value.emittedTime else nil
 						table.insert(List1, config)
 						Body = nil
 					end
@@ -121,8 +117,7 @@ local function groupSteps(List, Callback, p1, p2)
 				key = `Step{i}`,
 				title = Title,
 				titleSource = if FFlagBuildExperienceTurnWorkTelemetryModule then "heading" else nil,
-				body = if Body == nil or Body == "" then Body1 elseif Body1 == nil or Body1 == "" then Body else `{Body}\n\n{Body1}`,
-				startEmittedTime = if FFlagBuildExperienceStepTimerServerTimeModule then value.emittedTime else nil
+				body = if Body == nil or Body == "" then Body1 elseif Body1 == nil or Body1 == "" then Body else `{Body}\n\n{Body1}`
 			})
 			Body = nil
 		elseif SplitThoughtResult.body ~= "" then
@@ -147,38 +142,25 @@ local function groupSteps(List, Callback, p1, p2)
 end
 
 local function buildStepRows(p3, p4, p5, Enabled, p6, Callback)
-	-- upvalues: mergeRepeats (copy), groupSteps (copy), FFlagBuildExperienceStepTimerServerTimeModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule (copy)
-	local MergeRepeatsResult = mergeRepeats((groupSteps(p3, p4, p5 and Enabled ~= true, p6)))
-	local v2: number? = nil
-	
-	if FFlagBuildExperienceStepTimerServerTimeModule then
-		v2 = 1
-		
-		for i, value in MergeRepeatsResult do
-			if value.localTool ~= nil then
-				v2 = i + 1
-			end
-		end
-	end
+	-- upvalues: mergeRepeats (copy), groupSteps (copy), FFlagBuildExperienceTurnWorkTelemetryModule (copy)
 	local List = {}
 	
-	for i1, value1 in MergeRepeatsResult do
-		local IsHasActiveCall: boolean = p5 and (not value1.isFailed and value1.hasActiveCall == true)
-		local LocalTool = value1.localTool
+	for _, value in mergeRepeats((groupSteps(p3, p4, p5 and Enabled ~= true, p6))) do
+		local IsHasActiveCall: boolean = p5 and (not value.isFailed and value.hasActiveCall == true)
+		local LocalTool = value.localTool
 		local CallbackResult = if LocalTool == nil or Callback == nil then nil else Callback(LocalTool)
-		local Body = value1.body
+		local Body = value.body
 		local Text = if CallbackResult == nil then nil else CallbackResult.text
 		table.insert(List, {
-			key = value1.key,
-			title = value1.title,
-			titleSource = value1.titleSource,
-			toolKey = if FFlagBuildExperienceTurnWorkTelemetryModule then value1.toolKey else nil,
+			key = value.key,
+			title = value.title,
+			titleSource = value.titleSource,
+			toolKey = if FFlagBuildExperienceTurnWorkTelemetryModule then value.toolKey else nil,
 			body = if Body == nil or Body == "" then Text elseif Text == nil or Text == "" then Body else `{Body}\n\n{Text}`,
 			markdown = if CallbackResult == nil then nil else CallbackResult.markdown,
 			answers = if LocalTool == nil then nil else LocalTool.answers,
-			isFailed = value1.isFailed,
-			isRunning = if IsHasActiveCall then true else nil,
-			startEmittedTime = if v2 == nil or v2 > i1 then nil else value1.startEmittedTime
+			isFailed = value.isFailed,
+			isRunning = if IsHasActiveCall then true else nil
 		})
 	end
 	return List

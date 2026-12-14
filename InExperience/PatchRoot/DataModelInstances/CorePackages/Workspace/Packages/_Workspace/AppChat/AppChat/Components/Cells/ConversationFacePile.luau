@@ -4,6 +4,7 @@ local ReactModule = require(Parent.React)
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local FoundationModule = require(Parent.Foundation)
+local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local EscapeRichFormattingFunction = require(Parent.InlineRichText).escapeRichFormatting
 local UseIsRobloxSubscriberFunction = require(Parent.UserProfiles).Hooks.useIsRobloxSubscriber
 local UserTile = require(Parent.UserTile).UserTile
@@ -36,7 +37,7 @@ local _ = function(p1)
 end
 
 local function ConversationFacePileInner(p1)
-	-- upvalues: UseLocalUserIdFunction (copy), ReactModule (copy), UseSelectorFunction (copy), SignalsModule (copy), GetResult (copy), PresenceType (copy), groupPresenceAggregateEquals (copy), SignalsReactModule (copy), UseFoundationPresenceModule (copy), UserPresence (copy), UseIsRobloxSubscriberFunction (copy), UserTile (copy), LayoutMode (copy), EscapeRichFormattingFunction (copy)
+	-- upvalues: UseLocalUserIdFunction (copy), ReactModule (copy), UseSelectorFunction (copy), SignalsModule (copy), GetResult (copy), PresenceType (copy), groupPresenceAggregateEquals (copy), SignalsReactModule (copy), UseFoundationPresenceModule (copy), UserPresence (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), UserTile (copy), LayoutMode (copy), EscapeRichFormattingFunction (copy)
 	local ConversationId = p1.conversationId
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local LocalUserId = p1.localUserId
@@ -107,7 +108,7 @@ local function ConversationFacePileInner(p1)
 	end
 	local v1: string? = nil
 	
-	if #Participants == 2 then
+	if FFlagEnableBlackbirdCheck and #Participants == 2 then
 		local Text2 = nil
 		for _, participant1 in Participants do
 			if type(participant1) == "table" then
@@ -122,6 +123,8 @@ local function ConversationFacePileInner(p1)
 			end
 		end
 	end
+	local UseIsRobloxSubscriberResult = UseIsRobloxSubscriberFunction(v1)
+	
 	return ReactModule.createElement(UserTile, {
 		userId = Entry,
 		facePileSecondUserId = List[2] or nil,
@@ -135,7 +138,7 @@ local function ConversationFacePileInner(p1)
 		selectable = p1.selectable,
 		customTextTruncation = Enum.TextTruncate.SplitWord,
 		trustedConnectionIndicatorEnabled = p1.trustedConnectionIndicatorEnabled,
-		isRobloxSubscriber = UseIsRobloxSubscriberFunction(v1),
+		isRobloxSubscriber = if FFlagEnableBlackbirdCheck then UseIsRobloxSubscriberResult else nil,
 		shouldShowUnfilteredChatIndicator = p1.shouldShowUnfilteredChatIndicator
 	})
 end

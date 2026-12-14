@@ -2,8 +2,10 @@
 local AppStorageService = game:GetService("AppStorageService")
 local Players = game:GetService("Players")
 local HttpService = game:GetService("HttpService")
+local Parent = AuthCommon.Parent
 local AuthLocalStorageKeysModule = require(AuthCommon.Enums.AuthLocalStorageKeys)
-local Logger = require(AuthCommon.Parent.Loggers).Logger
+local Logger = require(Parent.Loggers).Logger
+local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local HasRobloxSubscriptionStorageKeyEngineFeature = game:GetEngineFeature("HasRobloxSubscriptionStorageKey")
 local UserModule = {}
 UserModule.__index = UserModule
@@ -25,20 +27,20 @@ function UserModule.new(UserId, Username, Number, IsAgeBracketMatch, CountryCode
 end
 
 function UserModule:fromRequest()
-	-- upvalues: UserModule (copy)
-	return UserModule.new(self.responseBody.UserId, self.responseBody.Username, tonumber(self.responseBody.MembershipType), self.responseBody.AgeBracket == 1, self.responseBody.CountryCode, self.responseBody.DisplayName or nil, self.responseBody.HasRobloxSubscription == true)
+	-- upvalues: FFlagEnableBlackbirdCheck (copy), UserModule (copy)
+	return UserModule.new(self.responseBody.UserId, self.responseBody.Username, tonumber(self.responseBody.MembershipType), self.responseBody.AgeBracket == 1, self.responseBody.CountryCode, self.responseBody.DisplayName or nil, if FFlagEnableBlackbirdCheck then self.responseBody.HasRobloxSubscription == true else nil)
 end
 
 function UserModule:fromUserInfoRequest()
-	-- upvalues: UserModule (copy)
-	return UserModule.new(self.responseBody.id, self.responseBody.name, if self.responseBody.isPremium then 4 else 0, self.responseBody.ageBracket == 1, self.responseBody.countryCode, self.responseBody.displayName or nil, self.responseBody.hasRobloxSubscription == true)
+	-- upvalues: FFlagEnableBlackbirdCheck (copy), UserModule (copy)
+	return UserModule.new(self.responseBody.id, self.responseBody.name, if self.responseBody.isPremium then 4 else 0, self.responseBody.ageBracket == 1, self.responseBody.countryCode, self.responseBody.displayName or nil, if FFlagEnableBlackbirdCheck then self.responseBody.hasRobloxSubscription == true else nil)
 end
 
 function UserModule.fromLocalStorage()
-	-- upvalues: HasRobloxSubscriptionStorageKeyEngineFeature (copy), AppStorageService (copy), AuthLocalStorageKeysModule (copy), Logger (copy), UserModule (copy)
+	-- upvalues: FFlagEnableBlackbirdCheck (copy), HasRobloxSubscriptionStorageKeyEngineFeature (copy), AppStorageService (copy), AuthLocalStorageKeysModule (copy), Logger (copy), UserModule (copy)
 	local IsTrue: boolean? = nil
 	
-	if HasRobloxSubscriptionStorageKeyEngineFeature then
+	if FFlagEnableBlackbirdCheck and HasRobloxSubscriptionStorageKeyEngineFeature then
 		local Success, Result = pcall(function()
 			-- upvalues: AppStorageService (upval), AuthLocalStorageKeysModule (upval)
 			return AppStorageService:GetItem(AuthLocalStorageKeysModule.HasRobloxSubscription)
@@ -54,7 +56,7 @@ function UserModule.fromLocalStorage()
 end
 
 function UserModule.clearLocalStorage()
-	-- upvalues: AppStorageService (copy), AuthLocalStorageKeysModule (copy), HasRobloxSubscriptionStorageKeyEngineFeature (copy), Logger (copy)
+	-- upvalues: AppStorageService (copy), AuthLocalStorageKeysModule (copy), FFlagEnableBlackbirdCheck (copy), HasRobloxSubscriptionStorageKeyEngineFeature (copy), Logger (copy)
 	AppStorageService:SetItem(AuthLocalStorageKeysModule.UserId, "-1")
 	AppStorageService:SetItem(AuthLocalStorageKeysModule.Username, "")
 	AppStorageService:SetItem(AuthLocalStorageKeysModule.Membership, "")
@@ -62,7 +64,7 @@ function UserModule.clearLocalStorage()
 	AppStorageService:SetItem(AuthLocalStorageKeysModule.DisplayName, "")
 	AppStorageService:SetItem(AuthLocalStorageKeysModule.CountryCode, "")
 	
-	if HasRobloxSubscriptionStorageKeyEngineFeature then
+	if FFlagEnableBlackbirdCheck and HasRobloxSubscriptionStorageKeyEngineFeature then
 		local Success, Result = pcall(function()
 			-- upvalues: AppStorageService (upval), AuthLocalStorageKeysModule (upval)
 			AppStorageService:SetItem(AuthLocalStorageKeysModule.HasRobloxSubscription, "")
@@ -76,18 +78,18 @@ function UserModule.clearLocalStorage()
 end
 
 function UserModule:setToLocalPlayer()
-	-- upvalues: Players (copy)
-	if self.hasRobloxSubscription == nil then
-		Players:SetLocalPlayerInfo(self.userId, self.username, self.displayName or "", self.membershipType, self.isUnder13)
+	-- upvalues: FFlagEnableBlackbirdCheck (copy), Players (copy)
+	if FFlagEnableBlackbirdCheck and self.hasRobloxSubscription ~= nil then
+		Players:SetLocalPlayerInfo(self.userId, self.username, self.displayName or "", self.membershipType, self.isUnder13, self.hasRobloxSubscription)
 		
 		return
 	else
-		Players:SetLocalPlayerInfo(self.userId, self.username, self.displayName or "", self.membershipType, self.isUnder13, self.hasRobloxSubscription)
+		Players:SetLocalPlayerInfo(self.userId, self.username, self.displayName or "", self.membershipType, self.isUnder13)
 	end
 end
 
 function UserModule:setToLocalStorage()
-	-- upvalues: AppStorageService (copy), AuthLocalStorageKeysModule (copy), HasRobloxSubscriptionStorageKeyEngineFeature (copy), Logger (copy)
+	-- upvalues: AppStorageService (copy), AuthLocalStorageKeysModule (copy), FFlagEnableBlackbirdCheck (copy), HasRobloxSubscriptionStorageKeyEngineFeature (copy), Logger (copy)
 	AppStorageService:SetItem(AuthLocalStorageKeysModule.UserId, (tostring(self.userId)))
 	AppStorageService:SetItem(AuthLocalStorageKeysModule.Username, self.username)
 	AppStorageService:SetItem(AuthLocalStorageKeysModule.Membership, (tostring(self.membershipType)))
@@ -95,7 +97,7 @@ function UserModule:setToLocalStorage()
 	AppStorageService:SetItem(AuthLocalStorageKeysModule.DisplayName, (tostring(self.displayName)))
 	AppStorageService:SetItem(AuthLocalStorageKeysModule.CountryCode, (tostring(self.countryCode)))
 	
-	if HasRobloxSubscriptionStorageKeyEngineFeature then
+	if FFlagEnableBlackbirdCheck and HasRobloxSubscriptionStorageKeyEngineFeature then
 		local Success, Result = pcall(function()
 			-- upvalues: AppStorageService (upval), AuthLocalStorageKeysModule (upval), self (copy)
 			AppStorageService:SetItem(AuthLocalStorageKeysModule.HasRobloxSubscription, (tostring(self.hasRobloxSubscription == true)))
@@ -112,25 +114,64 @@ function UserModule:isSame(p1): boolean
 	return self.userId == p1.userId
 end
 
-function UserModule:isEqual(p1): boolean
-	return self.userId == p1.userId and (self.username == p1.username and (self.membershipType == p1.membershipType and (self.isUnder13 == p1.isUnder13 and (self.displayName == p1.displayName and self.countryCode == p1.countryCode)))) and self.hasRobloxSubscription == p1.hasRobloxSubscription
+function UserModule:isEqual(Input1): boolean
+	-- upvalues: FFlagEnableBlackbirdCheck (copy)
+	local Flag = false
+	
+	if self.userId == Input1.userId then
+		Flag = false
+		
+		if self.username == Input1.username then
+			Flag = false
+			
+			if self.membershipType == Input1.membershipType then
+				Flag = false
+				
+				if self.isUnder13 == Input1.isUnder13 then
+					Flag = false
+					
+					if self.displayName == Input1.displayName then
+						Flag = false
+						
+						if self.countryCode == Input1.countryCode then
+							if FFlagEnableBlackbirdCheck then
+								return self.hasRobloxSubscription == Input1.hasRobloxSubscription
+							end
+							Flag = true
+						end
+					end
+				end
+			end
+		end
+	end
+	return Flag
 end
 
 function UserModule:toString(): string
-	return string.format("userId:%s, username:%s, membershipType:%s, isUnder13:%s, countryCode:%s", tostring(self.userId), self.username, tostring(self.membershipType), tostring(self.isUnder13), (tostring(self.countryCode))) .. string.format(", hasRobloxSubscription:%s", (tostring(self.hasRobloxSubscription)))
+	-- upvalues: FFlagEnableBlackbirdCheck (copy)
+	local Formatted = string.format("userId:%s, username:%s, membershipType:%s, isUnder13:%s, countryCode:%s", tostring(self.userId), self.username, tostring(self.membershipType), tostring(self.isUnder13), (tostring(self.countryCode)))
+	
+	if FFlagEnableBlackbirdCheck then
+		Formatted ..= string.format(", hasRobloxSubscription:%s", (tostring(self.hasRobloxSubscription)))
+	end
+	return Formatted
 end
 
 function UserModule:toJsonData()
-	-- upvalues: HttpService (copy)
-	return HttpService:JSONEncode({
+	-- upvalues: FFlagEnableBlackbirdCheck (copy), HttpService (copy)
+	local config = {
 		userId = self.userId,
 		username = self.username,
 		displayName = self.displayName or nil,
 		membershipType = self.membershipType,
 		isUnder13 = self.isUnder13,
-		countryCode = self.countryCode,
-		hasRobloxSubscription = self.hasRobloxSubscription
-	})
+		countryCode = self.countryCode
+	}
+	
+	if FFlagEnableBlackbirdCheck then
+		config.hasRobloxSubscription = self.hasRobloxSubscription
+	end
+	return HttpService:JSONEncode(config)
 end
 
 return UserModule

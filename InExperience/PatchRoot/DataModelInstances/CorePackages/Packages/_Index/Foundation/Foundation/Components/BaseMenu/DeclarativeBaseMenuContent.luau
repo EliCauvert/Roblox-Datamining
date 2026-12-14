@@ -2,13 +2,12 @@
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
-local FlagsModule = require(Foundation.Utility.Flags)
 local _ = require(Foundation.Components.Types)
 local BaseMenuGroupModule = require(script.Parent.BaseMenuGroup)
 local BaseMenuItemModule = require(script.Parent.BaseMenuItem)
 
 local function DeclarativeBaseMenuContent(p1)
-	-- upvalues: ReactModule (copy), DashModule (copy), FlagsModule (copy), BaseMenuGroupModule (copy), BaseMenuItemModule (copy), DeclarativeBaseMenuContent (copy)
+	-- upvalues: ReactModule (copy), DashModule (copy), BaseMenuGroupModule (copy), BaseMenuItemModule (copy), DeclarativeBaseMenuContent (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: DashModule (upval), p1 (copy)
 		local GetResult = DashModule.get(p1.items, { 1, "id" })
@@ -17,26 +16,22 @@ local function DeclarativeBaseMenuContent(p1)
 	end, { p1.items })
 	local t = {}
 	local MenuHasCheck = false
-	local Flag = false
 	
 	for i, value in UseMemoResult do
-		local Flag1 = false
+		local Flag = false
 		
 		for _, item in value.items do
-			if not Flag1 and (item.leading ~= nil or item.icon ~= nil) then
-				Flag1 = true
+			if not Flag and (item.leading ~= nil or item.icon ~= nil) then
+				Flag = true
 			end
 			if not MenuHasCheck and item.isChecked == true then
 				MenuHasCheck = true
 			end
-			if FlagsModule.FoundationBaseMenuTrailingColumn and not Flag and (item.trailing ~= nil or item.items ~= nil) then
-				Flag = true
-			end
 		end
-		t[i] = Flag1
+		t[i] = Flag
 	end
 	return ReactModule.createElement(ReactModule.Fragment, nil, DashModule.map(UseMemoResult, function(p2, Key)
-		-- upvalues: t (copy), ReactModule (upval), BaseMenuGroupModule (upval), MenuHasCheck (ref), DashModule (upval), BaseMenuItemModule (upval), FlagsModule (upval), Flag (ref), DeclarativeBaseMenuContent (upval)
+		-- upvalues: t (copy), ReactModule (upval), BaseMenuGroupModule (upval), MenuHasCheck (ref), DashModule (upval), BaseMenuItemModule (upval), DeclarativeBaseMenuContent (upval)
 		local Entry = t[Key]
 		
 		return ReactModule.createElement(BaseMenuGroupModule, {
@@ -46,7 +41,7 @@ local function DeclarativeBaseMenuContent(p1)
 			menuHasLeading = Entry,
 			menuHasCheck = MenuHasCheck
 		}, DashModule.map(p2.items, function(p3, LayoutOrder)
-			-- upvalues: ReactModule (upval), BaseMenuItemModule (upval), Entry (copy), MenuHasCheck (upval), FlagsModule (upval), Flag (upval), DeclarativeBaseMenuContent (upval)
+			-- upvalues: ReactModule (upval), BaseMenuItemModule (upval), Entry (copy), MenuHasCheck (upval), DeclarativeBaseMenuContent (upval)
 			return ReactModule.createElement(BaseMenuItemModule, {
 				LayoutOrder = LayoutOrder,
 				key = p3.id,
@@ -61,8 +56,7 @@ local function DeclarativeBaseMenuContent(p1)
 				testId = if p3.items then "--foundation-menu-submenu-item" else "--foundation-menu-item",
 				ref = p3.ref,
 				menuHasLeading = Entry,
-				menuHasCheck = MenuHasCheck,
-				menuHasTrailing = if FlagsModule.FoundationBaseMenuTrailingColumn then Flag else nil
+				menuHasCheck = MenuHasCheck
 			}, if p3.items then ReactModule.createElement(DeclarativeBaseMenuContent, { items = p3.items }) else nil)
 		end))
 	end))

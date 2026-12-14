@@ -4,9 +4,7 @@ local FFlagPeopleTabUseProfileFrameThumbnailModule = require(PeopleReactView.Fla
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local PeopleServiceModule = require(Parent.PeopleService)
-local SignalsReactModule = require(Parent.SignalsReact)
 local UserProfilesModule = require(Parent.UserProfiles)
-local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local Avatar = FoundationModule.Avatar
 local Icon = FoundationModule.Icon
@@ -16,24 +14,25 @@ local InputSize = FoundationModule.Enums.InputSize
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local UseSignalBindingFunction = SignalsReactModule.useSignalBinding
-local UseDeviceOrientationFunction = RobloxAppHooksModule.useDeviceOrientation
+local UseSignalBindingFunction = require(Parent.SignalsReact).useSignalBinding
+local UseDeviceOrientationFunction = require(Parent.RobloxAppHooks).useDeviceOrientation
 local UseIsRobloxSubscriberFunction = UserProfilesModule.Hooks.useIsRobloxSubscriber
 local UseInExperienceCombinedNameModule = require(PeopleReactView.Hooks.useInExperienceCombinedName)
 local PlatformNameModule = require(PeopleReactView.Components.Buttons.PlatformName)
 local PersonButtonRowModule = require(PeopleReactView.Components.List.PersonButtonRow)
 local PeoplePageLayoutContextModule = require(PeopleReactView.PeoplePageLayoutContext)
 local FormatUsernameFunction = UserProfilesModule.Formatters.formatUsername
+local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local FFlagPeopleListButtonOverflowModule = require(PeopleReactView.Flags.FFlagPeopleListButtonOverflow)
 local PlayerListRefactorUsernameFormatting = game:DefineFastFlag("PlayerListRefactorUsernameFormatting", false)
 local GetFFlagAddPeoplePageCardLayoutFunction = PeopleServiceModule.getService("Flags").GetFFlagAddPeoplePageCardLayout
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), ReactModule (copy), PeoplePageLayoutContextModule (copy), FFlagPeopleListButtonOverflowModule (copy), UseIsRobloxSubscriberFunction (copy), PeopleServiceModule (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy), UseInExperienceCombinedNameModule (copy), UseSignalBindingFunction (copy), Avatar (copy), InputSize (copy), FFlagPeopleTabUseProfileFrameThumbnailModule (copy), Text (copy), View (copy), Icon (copy), IconName (copy), IconSize (copy), PlayerListRefactorUsernameFormatting (copy), FormatUsernameFunction (copy), PersonButtonRowModule (copy), PlatformNameModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), ReactModule (copy), PeoplePageLayoutContextModule (copy), FFlagPeopleListButtonOverflowModule (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), PeopleServiceModule (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy), UseInExperienceCombinedNameModule (copy), UseSignalBindingFunction (copy), Avatar (copy), InputSize (copy), FFlagPeopleTabUseProfileFrameThumbnailModule (copy), Text (copy), View (copy), Icon (copy), IconName (copy), IconSize (copy), PlayerListRefactorUsernameFormatting (copy), FormatUsernameFunction (copy), PersonButtonRowModule (copy), PlatformNameModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseContextResult = ReactModule.useContext(PeoplePageLayoutContextModule)
 	local IsUseDeviceOrientationResultMatch = UseDeviceOrientationFunction() == RobloxAppEnumsModule.DeviceOrientationMode.Portrait or FFlagPeopleListButtonOverflowModule and UseContextResult.isCompact
-	local UseIsRobloxSubscriberResult = UseIsRobloxSubscriberFunction((tostring(p1.person.UserId)))
+	local UseIsRobloxSubscriberResult = if FFlagEnableBlackbirdCheck then UseIsRobloxSubscriberFunction((tostring(p1.person.UserId))) else nil
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseResult = ReactModule.useCallback(function(Current)
 		-- upvalues: PeopleServiceModule (upval), p1 (copy), UseRefResult (copy)
@@ -105,7 +104,7 @@ return function(p1)
 					tag = "col gap-small auto-xy flex-evenly",
 					LayoutOrder = 2
 				}, {
-					DisplayName = if UseIsRobloxSubscriberResult then ReactModule.createElement(View, {
+					DisplayName = if FFlagEnableBlackbirdCheck and UseIsRobloxSubscriberResult then ReactModule.createElement(View, {
 						tag = "row gap-xsmall auto-xy align-y-center",
 						LayoutOrder = 1
 					}, {

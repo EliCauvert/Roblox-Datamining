@@ -31,9 +31,6 @@ local FFlagBuildExperienceInGameCaptureToChat = require(Parent1.SharedFlags).FFl
 local FFlagMomentsCaptureEndIxpEnabledModule = require(Parent.Flags.FFlagMomentsCaptureEndIxpEnabled)
 local FFlagCapturesInExpAttachScene3DSnapshotModule = require(Parent.Flags.FFlagCapturesInExpAttachScene3DSnapshot)
 local FFlagCapturesInExpLazyMomentsEligibilityModule = require(Parent.Flags.FFlagCapturesInExpLazyMomentsEligibility)
-local FFlagCapturesInExpScene3DSnapshotExperienceGuiModule = require(Parent.Flags.FFlagCapturesInExpScene3DSnapshotExperienceGui)
-local FFlagCapturesInExpScene3DSnapshotAdornedGuisModule = require(Parent.Flags.FFlagCapturesInExpScene3DSnapshotAdornedGuis)
-local FFlagCapturesInExpScene3DSnapshotHideNameplatesAndBillboardsModule = require(Parent.Flags.FFlagCapturesInExpScene3DSnapshotHideNameplatesAndBillboards)
 local DebugAPPEXP4747B = game:DefineFastFlag("DebugAPPEXP4747B", false)
 
 local function saveScreenshotCapture(Json)
@@ -78,9 +75,9 @@ local _ = function()
 end
 
 return function(p1)
-	-- upvalues: FFlagBuildExperienceInGameCaptureToChat (copy), PendingCaptureToastActionModule (copy), ToastTriggeredModule (copy), CapturesToastTypeModule (copy), FFlagCapturesInExpLazyMomentsEligibilityModule (copy), CaptureGenerationsModule (copy), CanCreateMomentsModule (copy), CheckMomentsEligibilityModule (copy), UserInputService (copy), GetScreenshotHudModule (copy), DebugAPPEXP4747B (copy), GuiService (copy), RemoveCoreUIModule (copy), OverlayActivatedModule (copy), CaptureServiceModule (copy), GetAvatarAssetsModule (copy), GetUserMetadataModule (copy), FFlagCapturesInExpAttachScene3DSnapshotModule (copy), SaveSnapshotWithScreenshotModule (copy), saveScreenshotCapture (copy), HttpService (copy), OverlayFlashActivatedModule (copy), FFlagCapturesInExpScene3DSnapshotExperienceGuiModule (copy), FFlagCapturesInExpScene3DSnapshotHideNameplatesAndBillboardsModule (copy), FFlagCapturesInExpScene3DSnapshotAdornedGuisModule (copy), CaptureSnapshotTree (copy), OverlayFlashDeactivatedModule (copy), OverlayDeactivatedModule (copy), IXPServiceWrapper (copy), FStringSocialCaptureTakenIXPLayer (copy), FFlagMomentsCaptureEndIxpEnabledModule (copy), LogCaptureEndExposureWhenEligibleModule (copy), IsEligibleForMomentsModule (copy), ConstantsModule (copy), LogCaptureEndLayerExposureModule (copy)
+	-- upvalues: FFlagBuildExperienceInGameCaptureToChat (copy), PendingCaptureToastActionModule (copy), ToastTriggeredModule (copy), CapturesToastTypeModule (copy), FFlagCapturesInExpLazyMomentsEligibilityModule (copy), CaptureGenerationsModule (copy), CanCreateMomentsModule (copy), CheckMomentsEligibilityModule (copy), UserInputService (copy), GetScreenshotHudModule (copy), DebugAPPEXP4747B (copy), GuiService (copy), RemoveCoreUIModule (copy), OverlayActivatedModule (copy), CaptureServiceModule (copy), GetAvatarAssetsModule (copy), GetUserMetadataModule (copy), FFlagCapturesInExpAttachScene3DSnapshotModule (copy), SaveSnapshotWithScreenshotModule (copy), saveScreenshotCapture (copy), HttpService (copy), OverlayFlashActivatedModule (copy), CaptureSnapshotTree (copy), OverlayFlashDeactivatedModule (copy), OverlayDeactivatedModule (copy), IXPServiceWrapper (copy), FStringSocialCaptureTakenIXPLayer (copy), FFlagMomentsCaptureEndIxpEnabledModule (copy), LogCaptureEndExposureWhenEligibleModule (copy), IsEligibleForMomentsModule (copy), ConstantsModule (copy), LogCaptureEndLayerExposureModule (copy)
 	return function(p2)
-		-- upvalues: FFlagBuildExperienceInGameCaptureToChat (upval), PendingCaptureToastActionModule (upval), p1 (copy), ToastTriggeredModule (upval), CapturesToastTypeModule (upval), FFlagCapturesInExpLazyMomentsEligibilityModule (upval), CaptureGenerationsModule (upval), CanCreateMomentsModule (upval), CheckMomentsEligibilityModule (upval), UserInputService (upval), GetScreenshotHudModule (upval), DebugAPPEXP4747B (upval), GuiService (upval), RemoveCoreUIModule (upval), OverlayActivatedModule (upval), CaptureServiceModule (upval), GetAvatarAssetsModule (upval), GetUserMetadataModule (upval), FFlagCapturesInExpAttachScene3DSnapshotModule (upval), SaveSnapshotWithScreenshotModule (upval), saveScreenshotCapture (upval), HttpService (upval), OverlayFlashActivatedModule (upval), FFlagCapturesInExpScene3DSnapshotExperienceGuiModule (upval), FFlagCapturesInExpScene3DSnapshotHideNameplatesAndBillboardsModule (upval), FFlagCapturesInExpScene3DSnapshotAdornedGuisModule (upval), CaptureSnapshotTree (upval), OverlayFlashDeactivatedModule (upval), OverlayDeactivatedModule (upval), IXPServiceWrapper (upval), FStringSocialCaptureTakenIXPLayer (upval), FFlagMomentsCaptureEndIxpEnabledModule (upval), LogCaptureEndExposureWhenEligibleModule (upval), IsEligibleForMomentsModule (upval), ConstantsModule (upval), LogCaptureEndLayerExposureModule (upval)
+		-- upvalues: FFlagBuildExperienceInGameCaptureToChat (upval), PendingCaptureToastActionModule (upval), p1 (copy), ToastTriggeredModule (upval), CapturesToastTypeModule (upval), FFlagCapturesInExpLazyMomentsEligibilityModule (upval), CaptureGenerationsModule (upval), CanCreateMomentsModule (upval), CheckMomentsEligibilityModule (upval), UserInputService (upval), GetScreenshotHudModule (upval), DebugAPPEXP4747B (upval), GuiService (upval), RemoveCoreUIModule (upval), OverlayActivatedModule (upval), CaptureServiceModule (upval), GetAvatarAssetsModule (upval), GetUserMetadataModule (upval), FFlagCapturesInExpAttachScene3DSnapshotModule (upval), SaveSnapshotWithScreenshotModule (upval), saveScreenshotCapture (upval), HttpService (upval), OverlayFlashActivatedModule (upval), CaptureSnapshotTree (upval), OverlayFlashDeactivatedModule (upval), OverlayDeactivatedModule (upval), IXPServiceWrapper (upval), FStringSocialCaptureTakenIXPLayer (upval), FFlagMomentsCaptureEndIxpEnabledModule (upval), LogCaptureEndExposureWhenEligibleModule (upval), IsEligibleForMomentsModule (upval), ConstantsModule (upval), LogCaptureEndLayerExposureModule (upval)
 		local Flag = false
 		local Flag1 = false
 		
@@ -151,18 +148,7 @@ return function(p1)
 		if FFlagCapturesInExpAttachScene3DSnapshotModule and SaveScreenshotCaptureResult ~= nil then
 			task.wait()
 			task.wait()
-			local t = {}
-			
-			if FFlagCapturesInExpScene3DSnapshotExperienceGuiModule then
-				t.includeExperienceGui = not Flag1 and GuiService:GetGuiIsVisible(Enum.GuiType.Custom)
-			end
-			if FFlagCapturesInExpScene3DSnapshotHideNameplatesAndBillboardsModule then
-				t.hideNameplatesAndBillboards = not DebugAPPEXP4747B
-			end
-			if FFlagCapturesInExpScene3DSnapshotAdornedGuisModule then
-				t.includeAdornedGuis = true
-			end
-			local Success, Result = pcall(CaptureSnapshotTree, t)
+			local Success, Result = pcall(CaptureSnapshotTree)
 			
 			if not Success then
 				warn("captureSnapshotTree failed with error:", Result)

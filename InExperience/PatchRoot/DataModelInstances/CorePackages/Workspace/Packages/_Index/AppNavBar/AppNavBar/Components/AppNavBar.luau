@@ -19,12 +19,14 @@ local AppNavItemModule = require(Parent.Components.AppNavItem)
 local StudioCTAIconModule = require(Parent.Components.StudioCTAIcon)
 local ConstantsModule = require(Parent.Constants)
 local VisibilityControlModule = require(Parent.VisibilityControl)
+local GetScrollAwayEnabledModule = require(Parent.getScrollAwayEnabled)
 local AppNavTelemetryModule = require(Parent.Telemetry.AppNavTelemetry)
 local WebViewRedesignEnabledEngineFeature = game:GetEngineFeature("WebViewRedesignEnabled")
 local FFlagAddGamepadBumperNavigation = require(Parent1.SharedFlags).FFlagAddGamepadBumperNavigation
 local FFlagShrinkAppNavBar = require(Parent1.SharedFlags).FFlagShrinkAppNavBar
 local FFlagEnableNavRailTooltipAndTruncation = require(Parent1.SharedFlags).FFlagEnableNavRailTooltipAndTruncation
 local AppNavBarGateFooterVisibleOnPlacement = game:DefineFastFlag("AppNavBarGateFooterVisibleOnPlacement", false)
+local AppNavBarFooterVisibleWithoutScrollAway = game:DefineFastFlag("AppNavBarFooterVisibleWithoutScrollAway", false)
 
 local function _(p1, p2, p3, p4)
 	-- upvalues: CryoModule (copy)
@@ -38,7 +40,7 @@ local config = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), FFlagEnableNavRailTooltipAndTruncation (copy), UseTokensFunction (copy), UseAppPolicyFunction (copy), UseRoactServiceFunction (copy), RoactServiceTagsModule (copy), ReactModule (copy), StudioCTAIconModule (copy), WebViewRedesignEnabledEngineFeature (copy), ConstantsModule (copy), AppNavItemModule (copy), FFlagShrinkAppNavBar (copy), PopoverSide (copy), PopoverAlign (copy), VisibilityControlModule (copy), AppNavBarGateFooterVisibleOnPlacement (copy), PlacementModule (copy), AppNavTelemetryModule (copy), NavigationBar (copy), NavigationBarAlignment (copy), NavigationRailV2 (copy), NavigationRailAlignment (copy), FFlagAddGamepadBumperNavigation (copy)
+	-- upvalues: CryoModule (copy), config (copy), FFlagEnableNavRailTooltipAndTruncation (copy), UseTokensFunction (copy), UseAppPolicyFunction (copy), UseRoactServiceFunction (copy), RoactServiceTagsModule (copy), ReactModule (copy), StudioCTAIconModule (copy), WebViewRedesignEnabledEngineFeature (copy), ConstantsModule (copy), AppNavItemModule (copy), FFlagShrinkAppNavBar (copy), PopoverSide (copy), PopoverAlign (copy), GetScrollAwayEnabledModule (copy), AppNavBarFooterVisibleWithoutScrollAway (copy), VisibilityControlModule (copy), AppNavBarGateFooterVisibleOnPlacement (copy), PlacementModule (copy), AppNavTelemetryModule (copy), NavigationBar (copy), NavigationBarAlignment (copy), NavigationRailV2 (copy), NavigationRailAlignment (copy), FFlagAddGamepadBumperNavigation (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseTokensResult = if FFlagEnableNavRailTooltipAndTruncation then UseTokensFunction() else nil
 	local UseAppPolicyResult = UseAppPolicyFunction(function(p2)
@@ -106,14 +108,18 @@ return ReactModule.memo(function(p1)
 			tooltipAlign = if FFlagEnableNavRailTooltipAndTruncation then PopoverAlign.Center else nil
 		})
 	end, { JoinResult.systemBarLabelTextSizeBinding })
-	local FooterBinding = VisibilityControlModule.getFooterBinding()
-	ReactModule.useEffect(function()
-		-- upvalues: AppNavBarGateFooterVisibleOnPlacement (upval), JoinResult (copy), PlacementModule (upval), VisibilityControlModule (upval)
-		VisibilityControlModule.setFooterVisible(if AppNavBarGateFooterVisibleOnPlacement then JoinResult.isVisible and JoinResult.placement == PlacementModule.Bottom else JoinResult.isVisible)
-	end, {
-		JoinResult.isVisible,
-		if AppNavBarGateFooterVisibleOnPlacement then JoinResult.placement else nil
-	})
+	local FooterBinding = nil
+	
+	if GetScrollAwayEnabledModule() or AppNavBarFooterVisibleWithoutScrollAway then
+		FooterBinding = VisibilityControlModule.getFooterBinding()
+		ReactModule.useEffect(function()
+			-- upvalues: AppNavBarGateFooterVisibleOnPlacement (upval), JoinResult (copy), PlacementModule (upval), VisibilityControlModule (upval)
+			VisibilityControlModule.setFooterVisible(if AppNavBarGateFooterVisibleOnPlacement then JoinResult.isVisible and JoinResult.placement == PlacementModule.Bottom else JoinResult.isVisible)
+		end, {
+			JoinResult.isVisible,
+			if AppNavBarGateFooterVisibleOnPlacement then JoinResult.placement else nil
+		})
+	end
 	ReactModule.useEffect(function()
 		-- upvalues: JoinResult1 (copy), NewSelectedIndex (copy), AppNavTelemetryModule (upval)
 		local JoinResultEntry = JoinResult1[NewSelectedIndex]

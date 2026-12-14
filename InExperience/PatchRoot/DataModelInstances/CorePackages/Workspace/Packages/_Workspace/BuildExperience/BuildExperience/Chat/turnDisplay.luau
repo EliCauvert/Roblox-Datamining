@@ -4,7 +4,17 @@ local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local StudioAskUserTool = CreatorAgentChatModule.StudioAskUserTool
 local StudioProposePlanTool = CreatorAgentChatModule.StudioProposePlanTool
 
-local function _(p1): boolean
+local function _(p1)
+	if typeof(p1) == "string" and p1 ~= "" then
+		local _DateTime = DateTime.fromIsoDate(p1)
+		
+		return if _DateTime == nil then nil else _DateTime.UnixTimestampMillis
+	else
+		return nil
+	end
+end
+
+local _ = function(p1): boolean
 	-- upvalues: StudioProposePlanTool (copy), StudioAskUserTool (copy)
 	return StudioProposePlanTool.extractPlanFromToolCall(p1) ~= nil or StudioAskUserTool.extractQuestionsFromToolCall(p1) ~= nil
 end
@@ -99,14 +109,5 @@ return {
 			end
 		end
 		return nil
-	end,
-	parseEmittedTimeMillis = function(p3)
-		if typeof(p3) == "string" and p3 ~= "" then
-			local _DateTime = DateTime.fromIsoDate(p3)
-			
-			return if _DateTime == nil then nil else _DateTime.UnixTimestampMillis
-		else
-			return nil
-		end
 	end
 }

@@ -11,10 +11,12 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local UseFoundationPresenceModule = require(AppChat.Hooks.useFoundationPresence)
 local FFlagAppChatContextCardNameLoadingShimmerModule = require(AppChat.Flags.FFlagAppChatContextCardNameLoadingShimmer)
 local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
-local FFlagAppChatDiscloseUpdateSecondVersion = require(Parent.SharedFlags).FFlagAppChatDiscloseUpdateSecondVersion
+local SharedFlagsModule = require(Parent.SharedFlags)
+local FFlagEnableBlackbirdCheck = SharedFlagsModule.FFlagEnableBlackbirdCheck
+local FFlagAppChatDiscloseUpdateSecondVersion = SharedFlagsModule.FFlagAppChatDiscloseUpdateSecondVersion
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: UseTokensFunction (copy), UseFoundationPresenceModule (copy), UseLocalizationFunction (copy), FFlagAppChatDiscloseUpdateSecondVersion (copy), UniversalAppPolicyModule (copy), FFlagAppChatContextCardNameLoadingShimmerModule (copy), ReactModule (copy), FoundationModule (copy), Skeleton (copy), UserTile (copy), LayoutMode (copy), FFlagAppChatConsoleFocusFixesModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseFoundationPresenceModule (copy), UseLocalizationFunction (copy), FFlagAppChatDiscloseUpdateSecondVersion (copy), UniversalAppPolicyModule (copy), FFlagAppChatContextCardNameLoadingShimmerModule (copy), ReactModule (copy), FoundationModule (copy), Skeleton (copy), UserTile (copy), LayoutMode (copy), FFlagEnableBlackbirdCheck (copy), FFlagAppChatConsoleFocusFixesModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Size = UseTokensResult.Size
 	local UseFoundationPresenceModuleResult = UseFoundationPresenceModule(p1.userId)
@@ -64,7 +66,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 						layoutMode = LayoutMode.compact,
 						userPresenceType = UseFoundationPresenceModuleResult.presence,
 						onActivated = p1.onAvatarActivated,
-						isRobloxSubscriber = p1.isRobloxSubscriber,
+						isRobloxSubscriber = if FFlagEnableBlackbirdCheck then p1.isRobloxSubscriber else nil,
 						selectable = not FFlagAppChatConsoleFocusFixesModule and nil
 					})
 				}),
@@ -76,7 +78,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 						LayoutOrder = 1,
 						Size = UDim2.new(0, Size.Size_2500, 0, UseTokensResult.Typography.TitleMedium.FontSize),
 						radius = FoundationModule.Enums.Radius.Large
-					}) elseif p1.isRobloxSubscriber and not p1.hasError then ReactModule.createElement(FoundationModule.View, {
+					}) elseif FFlagEnableBlackbirdCheck and p1.isRobloxSubscriber and not p1.hasError then ReactModule.createElement(FoundationModule.View, {
 						tag = "row auto-xy align-y-center gap-xsmall",
 						LayoutOrder = 1
 					}, {
@@ -163,12 +165,12 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 						layoutMode = LayoutMode.compact,
 						userPresenceType = UseFoundationPresenceModuleResult.presence,
 						onActivated = p1.onAvatarActivated,
-						isRobloxSubscriber = p1.isRobloxSubscriber,
+						isRobloxSubscriber = if FFlagEnableBlackbirdCheck then p1.isRobloxSubscriber else nil,
 						selectable = not FFlagAppChatConsoleFocusFixesModule and nil
 					})
 				}),
 				AvatarTextContainer = ReactModule.createElement(FoundationModule.View, { tag = "col auto-xy align-x-center", LayoutOrder = 2 }, {
-					DisplayName = if p1.isRobloxSubscriber then ReactModule.createElement(FoundationModule.View, {
+					DisplayName = if FFlagEnableBlackbirdCheck and p1.isRobloxSubscriber then ReactModule.createElement(FoundationModule.View, {
 						tag = "row auto-xy align-y-center gap-xsmall",
 						LayoutOrder = 1
 					}, {

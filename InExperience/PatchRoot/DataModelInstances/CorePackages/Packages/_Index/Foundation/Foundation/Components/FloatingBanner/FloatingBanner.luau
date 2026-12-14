@@ -5,19 +5,17 @@ local _ = require(Foundation.Components.Banner.Banner)
 local InternalFloatingElementModule = require(Foundation.Components.InternalFloatingElement)
 local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
-local AffixedEdgeModule = require(Foundation.Enums.AffixedEdge)
 local BannerSizeModule = require(Foundation.Enums.BannerSize)
 local CardDensityModule = require(Foundation.Enums.CardDensity)
+local ElevationLayerModule = require(Foundation.Enums.ElevationLayer)
+local ScreenRegionModule = require(Foundation.Providers.ScreenRegion.ScreenRegion)
+local ScreenRegionKindModule = require(Foundation.Providers.ScreenRegion.ScreenRegionKind)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local config = { testId = "--foundation-floating-banner" }
-local Queue = {
-	region = AffixedEdgeModule.Bottom,
-	tier = AffixedEdgeModule.Bottom
-}
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), InternalFloatingElementModule (copy), WithCommonPropsModule (copy), Queue (copy), ViewModule (copy), BannerModule (copy), BannerSizeModule (copy), CardDensityModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), InternalFloatingElementModule (copy), WithCommonPropsModule (copy), ElevationLayerModule (copy), ScreenRegionModule (copy), ScreenRegionKindModule (copy), ViewModule (copy), BannerModule (copy), BannerSizeModule (copy), CardDensityModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	ReactModule.useEffect(function()
@@ -32,7 +30,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	return ReactModule.createElement(InternalFloatingElementModule, WithCommonPropsModule(WithDefaultsModuleResult, {
 		isOpen = WithDefaultsModuleResult.isOpen and not UseStateResult,
 		onCloseComplete = WithDefaultsModuleResult.onCloseComplete,
-		queue = Queue,
+		layer = ElevationLayerModule.Floating,
+		queue = {
+			region = ScreenRegionModule.Bottom,
+			kind = ScreenRegionKindModule.FloatingBanner
+		},
 		ref = Ref
 	}), {
 		Fill = ReactModule.createElement(ViewModule, {
