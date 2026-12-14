@@ -39,7 +39,6 @@ local FFlagSduiChipAccessoryProps = require(Parent.SharedFlags).FFlagSduiChipAcc
 local FFlagLuaAppDismissUnlockUpsell = require(Parent.SharedFlags).FFlagLuaAppDismissUnlockUpsell
 local FFlagLuaAppSduiGameTileFeedback = require(Parent.SharedFlags).FFlagLuaAppSduiGameTileFeedback
 local FFlagMigrateSduiButton = require(Parent.SharedFlags).FFlagMigrateSduiButton
-local FFlagMigrateSduiChip = require(Parent.SharedFlags).FFlagMigrateSduiChip
 local FFlagSduiGameTileDirectAction = require(Parent.SharedFlags).FFlagSduiGameTileDirectAction
 local FFlagSduiOptionSelectorFeed = require(Parent.SharedFlags).FFlagSduiOptionSelectorFeed
 local FFlagSduiOptionSelectorCollection = require(Parent.SharedFlags).FFlagSduiOptionSelectorCollection
@@ -57,7 +56,7 @@ local SduiComponentDefinitionsModule = {}
 SduiComponentDefinitionsModule.__index = SduiComponentDefinitionsModule
 
 function SduiComponentDefinitionsModule.new()
-	-- upvalues: ParseVector2Prop (copy), GetEngineEnumParserFunction (copy), ParseColor3Prop (copy), ParseNumberProp (copy), ParseIntegerProp (copy), ParseUDim2Prop (copy), CryoModule (copy), ParseBooleanProp (copy), ParseStringProp (copy), SduiComponentType (copy), Parent (copy), ParseCallbackProp (copy), ParseUiComponentProp (copy), ParseTypographyTokenProp (copy), ParseColorTokenProp (copy), GetLuaTableEnumParserFunction (copy), FoundationModule (copy), ParseImageStringProp (copy), TModule (copy), FFlagMigrateSduiButton (copy), ParseIconProp (copy), ParseUDimProp (copy), ServerDrivenUi (copy), CollectionItemSize (copy), ItemHeightModeModule (copy), FFlagLuaAppRespectClipAncestorImpressions (copy), GetArrayMetatableParserFunction (copy), ParseLazyUiComponentProp (copy), FFlagSduiCollectionGridPlaceholder (copy), FFlagSduiCollectionCarouselPlaceholderItem (copy), FFlagSduiOptionSelectorCollection (copy), FFlagSduiOptionSelectorFeed (copy), FFlagSduiCollectionGridRevealRows (copy), ParseFocusNavActionsProp (copy), ReactModule (copy), FFlagLuaAppSduiFullBleedHero (copy), ParseGradientProp (copy), FFlagLuaAppSduiPersonalizedRecommendationsEntryPoint (copy), FFlagLuaAppSduiSearchAutocompleteSuggestionComponent (copy), ParseImageSetOrImageProp (copy), FFlagSduiTileDisableLegacyHover (copy), FFlagLuaAppSduiGameTileFeedback (copy), FFlagSduiGameTileDirectAction (copy), FFlagSduiEnableHeroUnitBottomRow (copy), FFlagLuaAppHeroUnitSecondaryLabelTextModule (copy), FFlagMigrateSduiChip (copy), FFlagSduiChipAccessoryProps (copy), FFlagSduiExperienceDetailsSocialProof (copy), FFlagSduiIndividualFeedItemSpacing (copy), Config (copy), FFlagLuaAppDismissUnlockUpsell (copy), SduiComponentDefinitionsModule (copy)
+	-- upvalues: ParseVector2Prop (copy), GetEngineEnumParserFunction (copy), ParseColor3Prop (copy), ParseNumberProp (copy), ParseIntegerProp (copy), ParseUDim2Prop (copy), CryoModule (copy), ParseBooleanProp (copy), ParseStringProp (copy), SduiComponentType (copy), Parent (copy), ParseCallbackProp (copy), ParseUiComponentProp (copy), ParseTypographyTokenProp (copy), ParseColorTokenProp (copy), GetLuaTableEnumParserFunction (copy), FoundationModule (copy), ParseImageStringProp (copy), TModule (copy), FFlagMigrateSduiButton (copy), ParseIconProp (copy), ParseUDimProp (copy), ServerDrivenUi (copy), CollectionItemSize (copy), ItemHeightModeModule (copy), FFlagLuaAppRespectClipAncestorImpressions (copy), GetArrayMetatableParserFunction (copy), ParseLazyUiComponentProp (copy), FFlagSduiCollectionGridPlaceholder (copy), FFlagSduiCollectionCarouselPlaceholderItem (copy), FFlagSduiOptionSelectorCollection (copy), FFlagSduiOptionSelectorFeed (copy), FFlagSduiCollectionGridRevealRows (copy), ParseFocusNavActionsProp (copy), ReactModule (copy), FFlagLuaAppSduiFullBleedHero (copy), ParseGradientProp (copy), FFlagLuaAppSduiPersonalizedRecommendationsEntryPoint (copy), FFlagLuaAppSduiSearchAutocompleteSuggestionComponent (copy), ParseImageSetOrImageProp (copy), FFlagSduiTileDisableLegacyHover (copy), FFlagLuaAppSduiGameTileFeedback (copy), FFlagSduiGameTileDirectAction (copy), FFlagSduiEnableHeroUnitBottomRow (copy), FFlagLuaAppHeroUnitSecondaryLabelTextModule (copy), FFlagSduiChipAccessoryProps (copy), FFlagSduiExperienceDetailsSocialProof (copy), FFlagSduiIndividualFeedItemSpacing (copy), Config (copy), FFlagLuaAppDismissUnlockUpsell (copy), SduiComponentDefinitionsModule (copy)
 	local IconOverrides = {
 		anchorPoint = ParseVector2Prop,
 		automaticSize = GetEngineEnumParserFunction(Enum.AutomaticSize),
@@ -642,8 +641,8 @@ function SduiComponentDefinitionsModule.new()
 			}
 		}
 	end
-	config._registeredComponents[SduiComponentType.Chip] = if FFlagMigrateSduiChip then nil else {
-		component = require(Parent.SduiFoundation).SduiChip,
+	config._registeredComponents[SduiComponentType.Chip] = {
+		component = require(Parent.SduiSharedContent).SduiChip,
 		propParsers = {
 			anchorPoint = ParseVector2Prop,
 			layoutOrder = ParseIntegerProp,

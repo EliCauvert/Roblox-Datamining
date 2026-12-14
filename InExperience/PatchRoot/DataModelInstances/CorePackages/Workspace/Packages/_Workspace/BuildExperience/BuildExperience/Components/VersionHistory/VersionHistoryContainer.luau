@@ -23,6 +23,11 @@ local DataStatus = DataHydrationModule.DataStatus
 local DateHelper = TimeModule.DateHelper
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 
+local function _(p1: number, p2)
+	-- upvalues: LocalizationStringsModule (copy)
+	return p2:Format(if p1 < 10 then LocalizationStringsModule.VERSION_HISTORY_VERSION_PADDED else LocalizationStringsModule.VERSION_HISTORY_VERSION_COMPACT, { VERSION_NUMBER = p1 })
+end
+
 local function formatLocalizedCreatedDate(CreatedTime, p1, p2)
 	-- upvalues: VersionHistoryUtilsModule (copy), LocalizationStringsModule (copy)
 	local CreatedDateParts, CreatedDateParts2, CreatedDateParts3 = VersionHistoryUtilsModule.getCreatedDateParts(CreatedTime)
@@ -36,22 +41,32 @@ local function formatLocalizedCreatedDate(CreatedTime, p1, p2)
 end
 
 local function formatLocalizedBadge(p3, BadgeKind, p4)
-	-- upvalues: LocalizationStringsModule (copy), VersionHistoryUtilsModule (copy)
-	return if BadgeKind == "published" then p4:Format(LocalizationStringsModule.VERSION_HISTORY_PUBLISHED) elseif BadgeKind == "previouslyPublished" then p4:Format(LocalizationStringsModule.VERSION_HISTORY_PREVIOUSLY_PUBLISHED) elseif BadgeKind == "restored" and p3.parentAssetVersionId ~= nil then p4:Format(LocalizationStringsModule.VERSION_HISTORY_RESTORED_BADGE, {
-		VERSION = VersionHistoryUtilsModule.formatVersionNumber(p3.parentAssetVersionId, p4)
-	}) elseif BadgeKind == "autosaved" then p4:Format(LocalizationStringsModule.VERSION_HISTORY_AUTOSAVED) else nil
+	-- upvalues: LocalizationStringsModule (copy)
+	if BadgeKind == "published" then
+		return p4:Format(LocalizationStringsModule.VERSION_HISTORY_PUBLISHED)
+	elseif BadgeKind == "previouslyPublished" then
+		return p4:Format(LocalizationStringsModule.VERSION_HISTORY_PREVIOUSLY_PUBLISHED)
+	elseif BadgeKind == "restored" and p3.parentAssetVersionId ~= nil then
+		local ParentAssetVersionId: number = p3.parentAssetVersionId
+		
+		return p4:Format(LocalizationStringsModule.VERSION_HISTORY_RESTORED_BADGE, {
+			VERSION = p4:Format(if ParentAssetVersionId < 10 then LocalizationStringsModule.VERSION_HISTORY_VERSION_PADDED else LocalizationStringsModule.VERSION_HISTORY_VERSION_COMPACT, { VERSION_NUMBER = ParentAssetVersionId })
+		})
+	else
+		return if BadgeKind == "autosaved" then p4:Format(LocalizationStringsModule.VERSION_HISTORY_AUTOSAVED) else nil
+	end
 end
 
 local function mapLocalizedVersionToEntry(p3, p4, p5, p6)
 	-- upvalues: VersionHistoryUtilsModule (copy), LocalizationStringsModule (copy), formatLocalizedCreatedDate (copy), formatLocalizedBadge (copy)
-	local VersionNumber = VersionHistoryUtilsModule.getVersionNumber(p3)
+	local VersionNumber: number = VersionHistoryUtilsModule.getVersionNumber(p3)
 	local BadgeKind = VersionHistoryUtilsModule.getBadgeKind(p3)
 	
 	return {
 		id = tostring(VersionNumber),
 		versionNumber = VersionNumber,
 		versionLabel = p6:Format(LocalizationStringsModule.VERSION_HISTORY_VERSION_LABEL, {
-			VERSION = VersionHistoryUtilsModule.formatVersionNumber(VersionNumber, p6),
+			VERSION = p6:Format(if VersionNumber < 10 then LocalizationStringsModule.VERSION_HISTORY_VERSION_PADDED else LocalizationStringsModule.VERSION_HISTORY_VERSION_COMPACT, { VERSION_NUMBER = VersionNumber }),
 			CREATED_DATE = formatLocalizedCreatedDate(p3.createdTime, p4, p6)
 		}),
 		title = if p3.title == nil or p3.title == "" then p6:Format(LocalizationStringsModule.VERSION_HISTORY_VERSION_TITLE, { VERSION = VersionNumber }) else p3.title,
@@ -59,8 +74,7 @@ local function mapLocalizedVersionToEntry(p3, p4, p5, p6)
 		noteTitle = p3.title,
 		noteDescription = p3.description,
 		badgeText = formatLocalizedBadge(p3, BadgeKind, p6),
-		isAutosaved = BadgeKind == "autosaved",
-		createdTime = p3.createdTime
+		isAutosaved = BadgeKind == "autosaved"
 	}
 end
 
@@ -77,7 +91,7 @@ local function mapLocalizedHistoryToEntries(UseSignalStateResult, p3, FallbackDe
 	return List
 end
 
-local function _(Failed, p4)
+local _ = function(Failed, p4)
 	-- upvalues: DataStatus (copy), LocalizationStringsModule (copy)
 	return if Failed == DataStatus.NotReady then LocalizationStringsModule.VERSION_HISTORY_LOADING elseif Failed == DataStatus.Failed then LocalizationStringsModule.VERSION_HISTORY_LOAD_FAILED elseif #p4 == 0 then LocalizationStringsModule.VERSION_HISTORY_EMPTY else nil
 end

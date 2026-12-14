@@ -22,22 +22,18 @@ local FFlagBuildExperiencePageImpressionsModule = require(BuildExperience.Flags.
 local UseBuildPageImpressionModule = require(BuildExperience.Telemetry.useBuildPageImpression)
 local FFlagBuildExperienceOverflowMenuTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceOverflowMenuTelemetry)
 local FFlagBuildPublishSheetReturnOnBackModule = require(BuildExperience.Flags.FFlagBuildPublishSheetReturnOnBack)
-local FFlagBuildExperienceSuggestedContentRatingModule = require(BuildExperience.Flags.FFlagBuildExperienceSuggestedContentRating)
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
 local UseGamePermissionsModule = require(BuildExperience.useGamePermissions)
 local UseGetAdCampaignEligibilityModule = require(BuildExperience.Components.Ads.useGetAdCampaignEligibility)
 local AdCampaignEligibilityUtilsModule = require(BuildExperience.Components.Ads.adCampaignEligibilityUtils)
 local IconButton = FoundationModule.IconButton
 local Menu = FoundationModule.Menu
-local StatusIndicator = FoundationModule.StatusIndicator
-local View = FoundationModule.View
 local UseScaledValueFunction = FoundationModule.Hooks.useScaledValue
 local BadgeVariant = FoundationModule.Enums.BadgeVariant
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local InputSize = FoundationModule.Enums.InputSize
 local PopoverAlign = FoundationModule.Enums.PopoverAlign
 local PopoverSide = FoundationModule.Enums.PopoverSide
-local StatusIndicatorVariant = FoundationModule.Enums.StatusIndicatorVariant
 local _ = require(BuildExperience.Stores.GetBuildOverflowMenuStore.createBuildOverflowMenuStore)
 local ReleaseAnyFocusModule = require(Parent.BuildExperiencePlaytestLaunch.releaseAnyFocus)
 local BuildOverflowMenuWidth = game:DefineFastInt("BuildOverflowMenuWidth", 172)
@@ -67,7 +63,7 @@ local function sendOverflowMenuEvent(p1, Target, Item)
 end
 
 return function(p1)
-	-- upvalues: UseScaledValueFunction (copy), BuildOverflowMenuWidth (copy), UseOpenWebViewFunction (copy), ReactModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), UseExperienceShareFlowModule (copy), UseSharePublishedExperienceFunction (copy), FFlagEnableBuildAdPromotionModule (copy), UseGetAdCampaignEligibilityModule (copy), AdCampaignEligibilityUtilsModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), UseLocalizationFunction (copy), UseCreatorCreditMenuItemFunction (copy), BadgeVariant (copy), StatusIndicatorVariant (copy), UserInputService (copy), FFlagBuildExperienceOverflowMenuTelemetryModule (copy), sendOverflowMenuEvent (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), DeveloperProducts (copy), LocalizationStringsModule (copy), ReleaseAnyFocusModule (copy), FFlagBuildExperiencePrivateInvitesModule (copy), LeaveExperienceModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), VersionHistoryContainerModule (copy), IconButton (copy), ButtonVariant (copy), InputSize (copy), Menu (copy), PopoverSide (copy), PopoverAlign (copy), View (copy), StatusIndicator (copy), ExperienceShareOverlaysModule (copy), FriendsOnlyShareDialogModule (copy)
+	-- upvalues: UseScaledValueFunction (copy), BuildOverflowMenuWidth (copy), UseOpenWebViewFunction (copy), ReactModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), UseExperienceShareFlowModule (copy), UseSharePublishedExperienceFunction (copy), FFlagEnableBuildAdPromotionModule (copy), UseGetAdCampaignEligibilityModule (copy), AdCampaignEligibilityUtilsModule (copy), UseLocalizationFunction (copy), UseCreatorCreditMenuItemFunction (copy), BadgeVariant (copy), UserInputService (copy), FFlagBuildExperienceOverflowMenuTelemetryModule (copy), sendOverflowMenuEvent (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), DeveloperProducts (copy), LocalizationStringsModule (copy), ReleaseAnyFocusModule (copy), FFlagBuildExperiencePrivateInvitesModule (copy), LeaveExperienceModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), VersionHistoryContainerModule (copy), Menu (copy), PopoverSide (copy), InputSize (copy), PopoverAlign (copy), IconButton (copy), ButtonVariant (copy), ExperienceShareOverlaysModule (copy), FriendsOnlyShareDialogModule (copy)
 	local UseScaledValueResult = UseScaledValueFunction(BuildOverflowMenuWidth)
 	local UseOpenWebViewResult = UseOpenWebViewFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
@@ -93,7 +89,6 @@ return function(p1)
 	local HasOnOpenCreatorCreditPage1: boolean = p1.target.universeId == nil and HasOnOpenCreatorCreditPage
 	local IsIsDisabled: boolean = p1.isDisabled == true or p1.target.universeId == nil and not HasOnOpenCreatorCreditPage1
 	local IsHasPublishedTurn = p1.hasPublishedTurn == true
-	local NoUseGamePermissionsModuleResult = FFlagBuildExperienceSuggestedContentRatingModule and (p1.hasPublishAttention == true and (not IsIsDisabled and (UseGamePermissionsModuleResult == nil or UseGamePermissionsModuleResult.canPublish and UseGamePermissionsModuleResult.canEdit)))
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), UseExperienceShareFlowModuleResult (copy), IsHasPublishedTurn (copy), IsNotUniverseIdMatch (copy), IsUserEligible (copy), IsIsUniversePublic (copy), FreeCreditsRemainingResult (copy)
 		return if p1.target.universeId == nil then nil else {
@@ -178,54 +173,12 @@ return function(p1)
 		-- upvalues: UseStateResult2_2 (copy)
 		UseStateResult2_2(nil)
 	end, {})
-	local Element = if UseStateResult1 and p1.target.placeId ~= nil then ReactModule.createElement(VersionHistoryContainerModule, {
-		isOpen = true,
-		testId = "build-version-history",
-		universeId = p1.target.universeId,
-		placeId = p1.target.placeId,
-		sessionId = p1.target.sessionId,
-		onClose = UseResult,
-		onAgentRollbackStarted = UseResult,
-		onOpenPublish = if FFlagBuildPublishSheetReturnOnBackModule and p1.onAction ~= nil then UseResult1 else nil
-	}) else nil
-	local Element1 = ReactModule.createElement(IconButton, {
-		isCircular = true,
-		testId = "build-header-overflow-button",
-		icon = p1.icon,
-		variant = ButtonVariant.Utility,
-		size = InputSize.Medium,
-		isDisabled = IsIsDisabled,
-		onActivated = ReactModule.useCallback(function()
-			-- upvalues: IsIsDisabled (copy), UserInputService (upval), FFlagBuildExperienceOverflowMenuTelemetryModule (upval), UseStateResult (copy), sendOverflowMenuEvent (upval), p1 (copy), UseStateResult2 (copy)
-			if IsIsDisabled then return end
-			local FocusedTextBox = UserInputService:GetFocusedTextBox()
-			
-			if FocusedTextBox then
-				FocusedTextBox:ReleaseFocus()
-			end
-			if FFlagBuildExperienceOverflowMenuTelemetryModule and not UseStateResult then
-				sendOverflowMenuEvent("OVERFLOW_MENU_OPEN", p1.target)
-			end
-			UseStateResult2(function(p2): boolean
-				return not p2
-			end)
-			
-			if p1.onActivated then
-				p1.onActivated()
-			end
-		end, {
-			IsIsDisabled,
-			p1.onActivated,
-			if FFlagBuildExperienceOverflowMenuTelemetryModule then UseStateResult else nil,
-			if FFlagBuildExperienceOverflowMenuTelemetryModule then p1.target else nil
-		})
-	})
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Menu = ReactModule.createElement(Menu, {
 			isOpen = UseStateResult and not IsIsDisabled,
 			items = (function()
-				-- upvalues: IsIsDisabled (copy), UseMemoResult (copy), UseItemsResult (copy), UseGamePermissionsModuleResult (ref), UseLocalizationResult (copy), FFlagBuildExperienceSuggestedContentRatingModule (upval), NoUseGamePermissionsModuleResult (copy), StatusIndicatorVariant (upval), BadgeVariant (upval), HasOnOpenCreatorCreditPage (copy), UseCreatorCreditMenuItemResult (copy)
+				-- upvalues: IsIsDisabled (copy), UseMemoResult (copy), UseItemsResult (copy), UseGamePermissionsModuleResult (ref), UseLocalizationResult (copy), BadgeVariant (upval), HasOnOpenCreatorCreditPage (copy), UseCreatorCreditMenuItemResult (copy)
 				local List = {}
 				
 				if not IsIsDisabled then
@@ -240,10 +193,7 @@ return function(p1)
 									text = UseLocalizationResult[item.id],
 									icon = item.icon,
 									isDisabled = not (UseGamePermissionsModuleResult1 == nil or item.requiredPermission == nil or UseGamePermissionsModuleResult1[item.requiredPermission]) or (if item.isDisabled == nil then nil else item.isDisabled(UseMemoResult)),
-									trailing = if FFlagBuildExperienceSuggestedContentRatingModule and NoUseGamePermissionsModuleResult and item.id == "publish" then {
-										type = "StatusIndicator",
-										variant = StatusIndicatorVariant.Emphasis
-									} elseif item.getTrailingText == nil then nil elseif item.getTrailingText(UseMemoResult) == nil then nil else {
+									trailing = if item.getTrailingText == nil then nil elseif item.getTrailingText(UseMemoResult) == nil then nil else {
 										type = "Badge",
 										text = UseLocalizationResult[item.id .. ":trailing"],
 										variant = BadgeVariant.Standard
@@ -337,16 +287,38 @@ return function(p1)
 			}),
 			LayoutOrder = p1.layoutOrder,
 			width = UDim.new(0, UseScaledValueResult)
-		}, if FFlagBuildExperienceSuggestedContentRatingModule then ReactModule.createElement(View, { tag = "auto-xy" }, {
-			Button = Element1,
-			PublishAttention = if NoUseGamePermissionsModuleResult then ReactModule.createElement(StatusIndicator, {
-				ZIndex = 2,
-				testId = "build-header-overflow-button.PublishAttention",
-				variant = StatusIndicatorVariant.Emphasis,
-				AnchorPoint = Vector2.new(1, 0),
-				Position = UDim2.fromScale(1, 0)
-			}) else nil
-		}) else Element1),
+		}, ReactModule.createElement(IconButton, {
+			isCircular = true,
+			testId = "build-header-overflow-button",
+			icon = p1.icon,
+			variant = ButtonVariant.Utility,
+			size = InputSize.Medium,
+			isDisabled = IsIsDisabled,
+			onActivated = ReactModule.useCallback(function()
+				-- upvalues: IsIsDisabled (copy), UserInputService (upval), FFlagBuildExperienceOverflowMenuTelemetryModule (upval), UseStateResult (copy), sendOverflowMenuEvent (upval), p1 (copy), UseStateResult2 (copy)
+				if IsIsDisabled then return end
+				local FocusedTextBox = UserInputService:GetFocusedTextBox()
+				
+				if FocusedTextBox then
+					FocusedTextBox:ReleaseFocus()
+				end
+				if FFlagBuildExperienceOverflowMenuTelemetryModule and not UseStateResult then
+					sendOverflowMenuEvent("OVERFLOW_MENU_OPEN", p1.target)
+				end
+				UseStateResult2(function(p2): boolean
+					return not p2
+				end)
+				
+				if p1.onActivated then
+					p1.onActivated()
+				end
+			end, {
+				IsIsDisabled,
+				p1.onActivated,
+				if FFlagBuildExperienceOverflowMenuTelemetryModule then UseStateResult else nil,
+				if FFlagBuildExperienceOverflowMenuTelemetryModule then p1.target else nil
+			})
+		})),
 		ShareOverlays = if FFlagBuildExperiencePrivateInvitesModule then ReactModule.createElement(ExperienceShareOverlaysModule, {
 			activeDialog = UseExperienceShareFlowModuleResult.activeDialog,
 			hasShareError = UseExperienceShareFlowModuleResult.hasShareError,
@@ -355,6 +327,15 @@ return function(p1)
 			onConfirmPlaytesters = UseExperienceShareFlowModuleResult.onConfirmPlaytesters
 		}) else nil,
 		FriendsOnlyShareDialog = if FFlagBuildExperiencePrivateInvitesModule or UseStateResult3 == nil then nil else ReactModule.createElement(FriendsOnlyShareDialogModule, { onCancel = UseResult3, onShare = UseResult2 }),
-		VersionHistory = Element
+		VersionHistory = if UseStateResult1 and p1.target.placeId ~= nil then ReactModule.createElement(VersionHistoryContainerModule, {
+			isOpen = true,
+			testId = "build-version-history",
+			universeId = p1.target.universeId,
+			placeId = p1.target.placeId,
+			sessionId = p1.target.sessionId,
+			onClose = UseResult,
+			onAgentRollbackStarted = UseResult,
+			onOpenPublish = if FFlagBuildPublishSheetReturnOnBackModule and p1.onAction ~= nil then UseResult1 else nil
+		}) else nil
 	})
 end

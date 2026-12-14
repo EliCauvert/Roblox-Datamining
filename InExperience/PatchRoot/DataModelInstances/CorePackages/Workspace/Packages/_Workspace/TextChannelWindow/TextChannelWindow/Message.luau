@@ -1,22 +1,16 @@
 ﻿local Parent = script.Parent.Parent
-local _ = require(script.Parent.PlayerRoles.IdentityRoleTypes)
+local ChatUIPrimitivesModule = require(Parent.ChatUIPrimitives)
 local HttpService = game:GetService("HttpService")
 local GetFFlagExpChatProtectedChatInternalAPIsFunction = require(Parent.SharedFlags).getFFlagExpChatProtectedChatInternalAPIs
 local GetTextAndTranslationModule = require(script.Parent.getTextAndTranslation)
 local FFlagExpChatTCWMessageListModule = require(script.Parent.Flags.FFlagExpChatTCWMessageList)
-local FFlagExpChatMessageListFinishIntervals = require(Parent.ChatUIPrimitives).Flags.FFlagExpChatMessageListFinishIntervals
-local GetPlayerRolesModule = require(script.Parent.PlayerRoles.getPlayerRoles)
-local FFlagExpChatTextChannelWindowPlayerRoles = require(Parent.SharedFlags).FFlagExpChatTextChannelWindowPlayerRoles
-local FFlagDebugExpChatTextChannelWindowStressPlayerRolesModule = require(script.Parent.Flags.FFlagDebugExpChatTextChannelWindowStressPlayerRoles)
-local FFlagDebugExpChatTextChannelWindowReferencePlayerRolesModule = require(script.Parent.Flags.FFlagDebugExpChatTextChannelWindowReferencePlayerRoles)
-local PlayerRolesStressTestModule = require(script.Parent.PlayerRoles.PlayerRolesStressTest)
+local FFlagExpChatMessageListFinishIntervals = ChatUIPrimitivesModule.Flags.FFlagExpChatMessageListFinishIntervals
 
 local function _(Text: string): boolean
 	return Text ~= nil and string.sub(Text, 1, 7) == "Roblox."
 end
 
 local function createUserMessage(UserMessage)
-	-- upvalues: FFlagExpChatTextChannelWindowPlayerRoles (copy)
 	return {
 		messageType = "user",
 		messageId = UserMessage.messageId,
@@ -30,8 +24,7 @@ local function createUserMessage(UserMessage)
 		originalText = UserMessage.originalText,
 		translation = UserMessage.translation,
 		textChatMessageInstance = UserMessage.textChatMessageInstance,
-		presetId = UserMessage.presetId,
-		roles = if FFlagExpChatTextChannelWindowPlayerRoles then UserMessage.roles else nil
+		presetId = UserMessage.presetId
 	}
 end
 
@@ -88,38 +81,23 @@ return {
 	end,
 	createUserMessage = createUserMessage,
 	createUserMessageFromTextChatMessage = function(TextChatMessageInstance, p1)
-		-- upvalues: GetTextAndTranslationModule (copy), FFlagExpChatTextChannelWindowPlayerRoles (copy), GetPlayerRolesModule (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (copy), FFlagDebugExpChatTextChannelWindowReferencePlayerRolesModule (copy), PlayerRolesStressTestModule (copy), FFlagDebugExpChatTextChannelWindowStressPlayerRolesModule (copy), createUserMessage (copy)
+		-- upvalues: GetTextAndTranslationModule (copy), createUserMessage (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (copy)
 		local TextSource = TextChatMessageInstance.TextSource
 		local TextAndTranslationModule, TextAndTranslationModule2 = GetTextAndTranslationModule(TextChatMessageInstance)
-		local Roles = nil
 		
-		if FFlagExpChatTextChannelWindowPlayerRoles then
-			local PlayerRolesModule = GetPlayerRolesModule(TextChatMessageInstance)
-			Roles = if #PlayerRolesModule > 0 then PlayerRolesModule else nil
-		end
-		local PrefixTextInternal = if GetFFlagExpChatProtectedChatInternalAPIsFunction() then TextChatMessageInstance.PrefixTextInternal else TextChatMessageInstance.PrefixText
-		local IsTextMatch = tostring(TextSource.UserId) == p1
-		
-		if FFlagExpChatTextChannelWindowPlayerRoles and FFlagDebugExpChatTextChannelWindowReferencePlayerRolesModule and IsTextMatch then
-			Roles = PlayerRolesStressTestModule.getReferenceRoles()
-		elseif FFlagExpChatTextChannelWindowPlayerRoles and FFlagDebugExpChatTextChannelWindowStressPlayerRolesModule and IsTextMatch then
-			PrefixTextInternal = PlayerRolesStressTestModule.formatPrefix(PrefixTextInternal)
-			Roles = PlayerRolesStressTestModule.getRoles()
-		end
 		return (createUserMessage({
 			status = nil,
 			messageId = TextChatMessageInstance.MessageId,
 			senderUserId = tostring(TextSource.UserId),
-			prefixText = PrefixTextInternal,
+			prefixText = if GetFFlagExpChatProtectedChatInternalAPIsFunction() then TextChatMessageInstance.PrefixTextInternal else TextChatMessageInstance.PrefixText,
 			content = TextAndTranslationModule,
 			translation = TextAndTranslationModule2,
 			wasRewritten = if TextChatMessageInstance.WasRewritten then true else nil,
 			originalText = if TextChatMessageInstance.WasRewritten then TextChatMessageInstance.OriginalText else nil,
 			timestamp = TextChatMessageInstance.Timestamp,
-			isOutgoing = IsTextMatch,
+			isOutgoing = tostring(TextSource.UserId) == p1,
 			textChatMessageInstance = TextChatMessageInstance,
-			presetId = if game:GetEngineFeature("TextChatPresetsEnabled") then TextChatMessageInstance.PresetId else nil,
-			roles = Roles
+			presetId = if game:GetEngineFeature("TextChatPresetsEnabled") then TextChatMessageInstance.PresetId else nil
 		}))
 	end
 }

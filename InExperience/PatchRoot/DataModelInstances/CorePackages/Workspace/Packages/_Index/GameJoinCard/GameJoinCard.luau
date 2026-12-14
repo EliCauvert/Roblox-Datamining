@@ -1,5 +1,4 @@
 ﻿local AnalyticsConstantsModule = require(script.Analytics.AnalyticsConstants)
-local UseJoinCardSurfaceModule = require(script.Hooks.useJoinCardSurface)
 local FFlagSocialCarouselBuildPresence = require(script.Parent.SharedFlags).FFlagSocialCarouselBuildPresence
 
 return {
@@ -18,10 +17,6 @@ return {
 		return require(script.Components.InExperienceGameJoinCard.InExperienceGameJoinCard)
 	end,
 	useGameJoinCardNavigation = require(script.Components.DesktopGameJoinCard.useGameJoinCardNavigation),
-	JoinCardSurface = require(script.Enums.JoinCardSurface),
-	resolveJoinCardSurface = UseJoinCardSurfaceModule.resolveJoinCardSurface,
-	useJoinCardSurface = UseJoinCardSurfaceModule.useJoinCardSurface,
-	usePlayerNameWithPlatform = require(script.Hooks.usePlayerNameWithPlatform),
 	useJoinUserActions = require(script.Hooks.useJoinUserActions),
 	usePrefetchInGameFriendsMedia = require(script.Hooks.usePrefetchInGameFriendsMedia),
 	MobileGameJoinCard = require(script.Components.MobileGameJoinCard),

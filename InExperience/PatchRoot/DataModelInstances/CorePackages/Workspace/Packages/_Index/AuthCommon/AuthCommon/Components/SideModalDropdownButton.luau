@@ -12,7 +12,6 @@ return function(p1)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), ControlState (copy), View (copy), Text (copy), Icon (copy), IconSize (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
-	local HasChevronInset = p1.chevronInset ~= nil
 	
 	return ReactModule.createElement(View, {
 		Size = UDim2.new(if p1.fixSizeToParent then 1 else 0, 0, 0, p1.height or 40),
@@ -21,9 +20,7 @@ return function(p1)
 			["radius-medium"] = true,
 			["align-x-left"] = true,
 			["align-y-center"] = true,
-			["padding-xxsmall"] = not HasChevronInset,
-			["padding-y-xxsmall"] = HasChevronInset,
-			["padding-left-xxsmall"] = HasChevronInset,
+			["padding-xxsmall"] = true,
 			["bg-shift-100"] = true
 		},
 		onStateChanged = ReactModule.useCallback(function(Hover)
@@ -56,16 +53,9 @@ return function(p1)
 			LayoutOrder = 0,
 			Text = p1.text or "",
 			TextXAlignment = Enum.TextXAlignment.Left,
-			Size = UDim2.new(1, -(if HasChevronInset then UseTokensResult.Size.Size_900 + p1.chevronInset else 40), 1, 0)
+			Size = UDim2.new(1, -40, 1, 0)
 		}),
-		IconContainer = ReactModule.createElement(View, {
-			LayoutOrder = 1,
-			tag = {
-				["auto-xy"] = true,
-				["padding-right-small"] = not HasChevronInset
-			},
-			padding = if HasChevronInset then { right = UDim.new(0, p1.chevronInset) } else nil
-		}, {
+		IconContainer = ReactModule.createElement(View, { tag = "auto-xy padding-right-small", LayoutOrder = 1 }, {
 			Icon = ReactModule.createElement(Icon, {
 				name = "icons/actions/truncationExpand",
 				LayoutOrder = 1,

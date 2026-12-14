@@ -3,7 +3,7 @@ local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactUtilsModule = require(Parent.ReactUtils)
 local SharedFlagsModule = require(script:FindFirstAncestor("AppBlox").Parent.SharedFlags)
-local FFlagAppBloxComposerLatestReturnHandler = SharedFlagsModule.FFlagAppBloxComposerLatestReturnHandler
+local FFlagComposerFooter = SharedFlagsModule.FFlagComposerFooter
 local FFlagComposerHeader = SharedFlagsModule.FFlagComposerHeader
 local ComposerMultiLineCaretFix = game:DefineFastFlag("ComposerMultiLineCaretFix", false)
 local ComposerDraftTextBindingSync = game:DefineFastFlag("ComposerDraftTextBindingSync", false)
@@ -27,7 +27,6 @@ local ComposerDebugModule = require(script.Parent.composerDebug)
 local MeasureTextLineCountModule = require(script.Parent.measureTextLineCount)
 local UseComposerFocusLockModule = require(script.Parent.useComposerFocusLock)
 local UseComposerKeyboardConnectionsModule = require(script.Parent.useComposerKeyboardConnections)
-local EnterReturnNewlineModule = require(script.Parent.enterReturnNewline)
 local UseBindableModule = require(Foundation.Utility.useBindable)
 local UsePreferredInputModule = require(Foundation.Utility.usePreferredInput)
 local UseStyleTagsModule = require(Foundation.Providers.Style.useStyleTags)
@@ -89,7 +88,7 @@ local MemoResult = ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 end))
 
 return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), FFlagComposerHeader (copy), ReactModule (copy), GetBindableValueModule (copy), UseTextInputVariantsModule (copy), InputVariantModule (copy), UseStyleTagsModule (copy), UsePreferredInputModule (copy), UseComposerFocusLockModule (copy), GetDisabledStyleModule (copy), GetMultiLineTextHeightModule (copy), ComposerDebugModule (copy), MeasureTextLineCountModule (copy), NormalizeFontFaceModule (copy), ComposerMultiLineCaretFix (copy), InputFocusBehaviorModule (copy), FFlagAppBloxComposerLatestReturnHandler (copy), ComposerDraftTextBindingSync (copy), EnterReturnNewlineModule (copy), UseComposerKeyboardConnectionsModule (copy), ControlStateModule (copy), RadiusModule (copy), TruncateTextToCursorModule (copy), UseBindableModule (copy), ReactUtilsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), BlendTransparenciesModule (copy), ConstantsModule (copy), StateLayerAffordanceModule (copy), DividerModule (copy), ScrollViewModule (copy), MemoResult (copy), MapBindableModule (copy), IconModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), FFlagComposerFooter (copy), FFlagComposerHeader (copy), ReactModule (copy), GetBindableValueModule (copy), UseTextInputVariantsModule (copy), InputVariantModule (copy), UseStyleTagsModule (copy), UsePreferredInputModule (copy), UseComposerFocusLockModule (copy), GetDisabledStyleModule (copy), GetMultiLineTextHeightModule (copy), ComposerDebugModule (copy), MeasureTextLineCountModule (copy), NormalizeFontFaceModule (copy), ComposerMultiLineCaretFix (copy), InputFocusBehaviorModule (copy), ComposerDraftTextBindingSync (copy), UseComposerKeyboardConnectionsModule (copy), ControlStateModule (copy), RadiusModule (copy), TruncateTextToCursorModule (copy), UseBindableModule (copy), ReactUtilsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), BlendTransparenciesModule (copy), ConstantsModule (copy), StateLayerAffordanceModule (copy), DividerModule (copy), ScrollViewModule (copy), MemoResult (copy), MapBindableModule (copy), IconModule (copy)
 	local Tbl1 = Tbl
 	
 	if Tbl.Selectable == nil then
@@ -98,7 +97,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 	end
 	local WithDefaultsModuleResult = WithDefaultsModule(Tbl1, config)
 	local UseTokensModuleResult = UseTokensModule()
-	local HasFooterElement = WithDefaultsModuleResult.footerElement ~= nil
+	local HasFooterElement: boolean = FFlagComposerFooter and WithDefaultsModuleResult.footerElement ~= nil
 	local HasHeaderElement: boolean = FFlagComposerHeader and WithDefaultsModuleResult.headerElement ~= nil
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
@@ -319,11 +318,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 		UseResult9, UseResult7, UseResult8, UseResult5, UseResult6, UseResult3,
 		UseResult2
 	})
-	local UseResult11 = ReactModule.useCallback(function(TextBox)
-		-- upvalues: UseRefResult4 (copy), UseRefResult10 (copy), ComposerDraftTextBindingSync (upval), HasMaxLines (copy), UseRefResult5 (copy), UseStateResult2_5 (copy), UseStateResult2_3 (copy), UseResult1 (copy), UseRefResult8 (copy), FFlagAppBloxComposerLatestReturnHandler (upval), WithDefaultsModuleResult (copy), IsUsePreferredInputModuleResultMatch (copy), EnterReturnNewlineModule (upval), ComposerDebugModule (upval), IsLargestAbove (copy), UseRefResult2 (copy)
-		if TextBox == nil or TextBox.Parent == nil or UseRefResult4.current ~= "" then return end
+	local UseResult11 = ReactModule.useCallback(function(p2)
+		-- upvalues: UseRefResult4 (copy), UseRefResult10 (copy), ComposerDraftTextBindingSync (upval), HasMaxLines (copy), UseRefResult5 (copy), UseStateResult2_5 (copy), UseStateResult2_3 (copy), UseResult1 (copy), UseRefResult8 (copy), IsLargestAbove (copy), UseRefResult2 (copy), WithDefaultsModuleResult (copy)
+		if p2 == nil or p2.Parent == nil or UseRefResult4.current ~= "" then return end
 		if UseRefResult10.current then
-			local Text = TextBox.Text
+			local Text = p2.Text
 			
 			if ComposerDraftTextBindingSync and HasMaxLines and Text ~= "" and Text ~= UseRefResult5.current then
 				UseRefResult5.current = Text
@@ -332,21 +331,9 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 			end
 			return
 		else
-			local Text1 = TextBox.Text
+			local Text1 = p2.Text
 			
 			if UseRefResult8.current and Text1 ~= "" then return end
-			if FFlagAppBloxComposerLatestReturnHandler and WithDefaultsModuleResult.onReturnPressed ~= nil and not IsUsePreferredInputModuleResultMatch and EnterReturnNewlineModule.isPlainReturnHeld() then
-				local Current = UseRefResult5.current
-				local InsertedNewline = if typeof(Current) == "string" then EnterReturnNewlineModule.findInsertedNewline(Current, Text1, TextBox.CursorPosition) else nil
-				
-				if InsertedNewline ~= nil then
-					ComposerDebugModule.log("returnNewline", "source=TextBox.Text plainEnter=true removed=true")
-					TextBox.Text = Current
-					TextBox.CursorPosition = InsertedNewline
-					
-					return
-				end
-			end
 			if Text1 == UseRefResult5.current then return end
 			UseRefResult5.current = Text1
 			
@@ -365,11 +352,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 			end
 			WithDefaultsModuleResult.onChanged(Text1)
 		end
-	end, if FFlagAppBloxComposerLatestReturnHandler then {
-		WithDefaultsModuleResult.onChanged, WithDefaultsModuleResult.onReturnPressed,
-		IsUsePreferredInputModuleResultMatch, IsLargestAbove,
-		WithDefaultsModuleResult.maxLines, UseResult1, HasMaxLines
-	} else {
+	end, {
 		WithDefaultsModuleResult.onChanged,
 		IsLargestAbove,
 		WithDefaultsModuleResult.maxLines,
@@ -591,12 +574,12 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 		}
 	end, { UseTokensModuleResult, Container.radius, UseMemoResult2 })
 	local UseMemoResult4, UseMemoResult2_1, UseMemoResult3_1 = ReactModule.useMemo(function()
-		-- upvalues: Container (copy), ScaledCeiled (copy), GetMultiLineTextHeightModule (upval), FontSize (copy), LineHeight (copy), HasFooterElement (copy), UseTokensModuleResult (copy), UseMemoResult (copy)
+		-- upvalues: Container (copy), ScaledCeiled (copy), GetMultiLineTextHeightModule (upval), FontSize (copy), LineHeight (copy), FFlagComposerFooter (upval), HasFooterElement (copy), UseTokensModuleResult (copy), UseMemoResult (copy)
 		local RoundedRatio = math.round((Container.minHeight - ScaledCeiled - GetMultiLineTextHeightModule(FontSize, 1, LineHeight)) * 2) / 2
 		local _UDim = UDim.new(0, (math.floor(RoundedRatio / 2)))
 		local _UDim1 = UDim.new(0, (math.ceil(RoundedRatio / 2)))
 		
-		if HasFooterElement then
+		if FFlagComposerFooter and HasFooterElement then
 			local Smallest = math.min(UseTokensModuleResult.Size.Size_100, _UDim1.Offset)
 			_UDim += UDim.new(0, Smallest)
 			_UDim1 -= UDim.new(0, Smallest)
@@ -611,7 +594,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 		}, NewUseMemoResult + ScaledCeiled, NewUseMemoResult
 	end, {
 		Container.minHeight, ScaledCeiled, ScaledCeiled1, FontSize, UseMemoResult,
-		LineHeight, HasFooterElement, UseTokensModuleResult
+		LineHeight, if FFlagComposerFooter then HasFooterElement else nil,
+		if FFlagComposerFooter then UseTokensModuleResult else nil
 	})
 	local NewOffset = UseMemoResult4.bottom.Offset + UseMemoResult4.top.Offset
 	local NoUseStateResult3: boolean = IsLargestAbove and (WithDefaultsModuleResult.maxLines ~= nil and not UseStateResult3)
@@ -619,12 +603,12 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 	local NoUseStateResult3_1: boolean = IsTextPaddingOnParent and NoUseStateResult3
 	local NoNoUseStateResult3_1: boolean = IsTextPaddingOnParent and not NoUseStateResult3_1
 	local UseMemoResult5 = if IsTextPaddingOnParent then nil else UseMemoResult4
-	local YOffset = if IsTextPaddingOnParent then UseMemoResult else UseMemoResult + NewOffset
+	local YOffset1 = if IsTextPaddingOnParent then UseMemoResult else UseMemoResult + NewOffset
 	local UseStateResult7 = if IsTextPaddingOnParent then UseStateResult5 else UseStateResult5 + NewOffset
-	local Largest2 = if NoUseStateResult3 then math.max(YOffset, UseStateResult7) else YOffset
-	local YOffset1 = if NoNoUseStateResult3_1 then Largest2 + NewOffset else Largest2
+	local Largest2 = if NoUseStateResult3 then math.max(YOffset1, UseStateResult7) else YOffset1
+	local YOffset = if NoNoUseStateResult3_1 then Largest2 + NewOffset else Largest2
 	local _UDim2 = UDim2.new(1, 0, 0, Largest2)
-	local _UDim2_1 = UDim2.new(1, 0, 0, YOffset)
+	local _UDim2_1 = UDim2.new(1, 0, 0, YOffset1)
 	ReactModule.useEffect(function()
 		-- upvalues: WithDefaultsModuleResult (copy), ComposerDebugModule (upval), Largest1 (copy), UseMemoResult2_1 (copy)
 		if WithDefaultsModuleResult.maxLines then
@@ -733,11 +717,15 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 		UseTokensModuleResult.Stroke.Standard
 	})
 	local UseComposedRefResult = ReactUtilsModule.useComposedRef(UseRefResult1, UseResult26)
+	local Config = if XSmall == nil then nil else {
+		FillDirection = Enum.FillDirection.Horizontal,
+		Padding = UDim.new(0, XSmall),
+		SortOrder = Enum.SortOrder.LayoutOrder
+	}
 	
 	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
-		tag = "col",
 		Size = UDim2.new(1, 0, 0, UseMemoResult2_1),
-		AutomaticSize = Enum.AutomaticSize.Y,
+		AutomaticSize = if FFlagComposerFooter then Enum.AutomaticSize.Y else nil,
 		selection = {
 			Selectable = WithDefaultsModuleResult.Selectable and not IsDisabled,
 			NextSelectionUp = WithDefaultsModuleResult.NextSelectionUp,
@@ -752,10 +740,21 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 			Thickness = Container.strokeThickness,
 			BorderStrokePosition = if UseStateResult1 or UseStateResult then Enum.BorderStrokePosition.Center else Enum.BorderStrokePosition.Inner
 		} else nil,
-		cornerRadius = UseMemoResult2 or UDim.new(0, if WithDefaultsModuleResult.radius then UseTokensModuleResult.Radius[WithDefaultsModuleResult.radius] else Container.radius),
-		padding = {
+		cornerRadius = if FFlagComposerFooter then UseMemoResult2 or UDim.new(0, if WithDefaultsModuleResult.radius then UseTokensModuleResult.Radius[WithDefaultsModuleResult.radius] else Container.radius) else UseMemoResult2,
+		padding = if FFlagComposerFooter then {
 			left = UDim.new(0, Standard),
 			right = UDim.new(0, Standard),
+			top = UDim.new(0, Standard),
+			bottom = UDim.new(0, Standard)
+		} else {
+			left = UseBindableModuleResult:map(function(p2): UDim
+				-- upvalues: Standard (copy)
+				return UDim.new(0, Standard) + p2
+			end),
+			right = if WithDefaultsModuleResult.trailingElement == nil and WithDefaultsModuleResult.hasClearButton then UDim.new(0, Standard) else UseBindableModuleResult1:map(function(p2): UDim
+				-- upvalues: Standard (copy)
+				return UDim.new(0, Standard) + p2
+			end),
 			top = UDim.new(0, Standard),
 			bottom = UDim.new(0, Standard)
 		},
@@ -767,10 +766,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 			Transparency = if WithDefaultsModuleResult.backgroundGradient then 0 else Container.bgStyle.Transparency
 		}, NoHasHeaderElement) else nil,
 		stateLayer = { affordance = StateLayerAffordanceModule.None },
-		layout = {
+		layout = if FFlagComposerFooter then {
 			FillDirection = Enum.FillDirection.Vertical,
 			SortOrder = Enum.SortOrder.LayoutOrder
-		},
+		} else Config,
+		tag = if FFlagComposerFooter then "col" else Replaced,
 		testId = `{WithDefaultsModuleResult.testId}--outer-container`
 	}), {
 		DragDetector = UseMemoResult8,
@@ -786,21 +786,17 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 				testId = `{WithDefaultsModuleResult.testId}--header-divider`
 			})
 		}) else nil,
-		InputRow = ReactModule.createElement(ViewModule, {
+		InputRow = ReactModule.createElement(if FFlagComposerFooter then ViewModule else ReactModule.Fragment, if FFlagComposerFooter then {
 			LayoutOrder = 1,
 			Size = UDim2.new(1, 0, 0, UseMemoResult3_1),
-			layout = if XSmall == nil then nil else {
-				FillDirection = Enum.FillDirection.Horizontal,
-				Padding = UDim.new(0, XSmall),
-				SortOrder = Enum.SortOrder.LayoutOrder
-			},
+			layout = Config,
 			padding = {
 				left = UseBindableModuleResult,
 				right = if WithDefaultsModuleResult.trailingElement == nil and WithDefaultsModuleResult.hasClearButton then UDim.new(0, 0) else UseBindableModuleResult1
 			},
 			tag = Replaced,
 			testId = `{WithDefaultsModuleResult.testId}--input-row`
-		}, {
+		} else nil, {
 			Leading = if WithDefaultsModuleResult.leadingElement then ReactModule.createElement(ViewModule, {
 				LayoutOrder = 1,
 				tag = "col align-y-bottom self-stretch size-0-full auto-x",
@@ -810,7 +806,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 			TextBoxWrapper = ReactModule.createElement(if IsLargestAbove then ScrollViewModule else ViewModule, {
 				LayoutOrder = 2,
 				tag = "fill size-full clip",
-				testId = `{WithDefaultsModuleResult.testId}--viewport`,
+				testId = if FFlagComposerFooter then `{WithDefaultsModuleResult.testId}--viewport` else nil,
 				padding = if NoUseStateResult3_1 then UseMemoResult4 else nil,
 				selection = { Selectable = false },
 				scroll = UseMemoResult7,
@@ -819,7 +815,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 				scrollingFrameRef = if IsLargestAbove then UseResult25 else nil
 			}, {
 				TextContent = ReactModule.createElement(ViewModule, {
-					Size = if NoUseStateResult3 then UDim2.new(1, 0, 0, YOffset1) else nil,
+					Size = if NoUseStateResult3 then UDim2.new(1, 0, 0, YOffset) else nil,
 					tag = { ["fill size-full"] = not NoUseStateResult3 },
 					padding = if NoNoUseStateResult3_1 then UseMemoResult4 else nil,
 					selection = { Selectable = false },
@@ -838,7 +834,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 						ref = UseRefResult,
 						tag = `{UseStyleTagsModuleResult or ""} data-testid={WithDefaultsModuleResult.testId}--textbox`,
 						Size = if IsLargestAbove then _UDim2 else nil,
-						automaticSize = if WithDefaultsModuleResult.maxLines then nil elseif HasMaxLines then if IsLargestAbove and not UseStateResult3 and UseStateResult6 ~= "" then Enum.AutomaticSize.Y else nil else MapBindableModule(WithDefaultsModuleResult.text, function(p2)
+						automaticSize = if WithDefaultsModuleResult.maxLines then nil elseif HasMaxLines then if IsLargestAbove and (not UseStateResult3 and UseStateResult6 ~= "") then Enum.AutomaticSize.Y else nil else MapBindableModule(WithDefaultsModuleResult.text, function(p2)
 							-- upvalues: IsLargestAbove (copy), UseStateResult3 (copy)
 							return if IsLargestAbove and not UseStateResult3 and p2 ~= "" then Enum.AutomaticSize.Y else nil
 						end),
@@ -851,7 +847,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 						onInputChanged = UseResult12,
 						onInputEnded = UseResult17,
 						manualFocusRelease = if IsUsePreferredInputModuleResultMatch then WithDefaultsModuleResult.manualFocusRelease else nil,
-						shouldEmitReturnEvents = IsUsePreferredInputModuleResultMatch and WithDefaultsModuleResult.manualFocusRelease == true and WithDefaultsModuleResult.alwaysMultiLine == true or nil
+						shouldEmitReturnEvents = IsUsePreferredInputModuleResultMatch and (WithDefaultsModuleResult.manualFocusRelease == true and WithDefaultsModuleResult.alwaysMultiLine == true) or nil
 					}, {
 						DragDetector = UseMemoResult8,
 						BoundsChecker = if IsLargestAbove then ReactModule.createElement(MemoResult, {
@@ -862,7 +858,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(Tbl, p1)
 							ref = UseRefResult2
 						}) else nil
 					}),
-					MobileFocusTarget = if IsLargestAbove and IsUsePreferredInputModuleResultMatch and (not UseStateResult3 and not IsDisabled) then ReactModule.createElement(ViewModule, {
+					MobileFocusTarget = if IsLargestAbove and (IsUsePreferredInputModuleResultMatch and not UseStateResult3 and not IsDisabled) then ReactModule.createElement(ViewModule, {
 						tag = "size-full",
 						ZIndex = 2,
 						onActivated = UseResult5,

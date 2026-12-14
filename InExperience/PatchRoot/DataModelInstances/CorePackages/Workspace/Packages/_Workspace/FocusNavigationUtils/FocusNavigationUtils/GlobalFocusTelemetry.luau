@@ -87,10 +87,7 @@ return {
 		end
 		TelemetryService:LogEvent(config2, {
 			customFields = FullNames,
-			standardizedFields = {
-				Enum.TelemetryStandardizedField.AddSessionInfo,
-				Enum.TelemetryStandardizedField.AddOsInfo
-			}
+			standardizedFields = { "addSessionId", "addSessionInfo", "addOSInfo" }
 		})
 		
 		if RunService:IsStudio() then

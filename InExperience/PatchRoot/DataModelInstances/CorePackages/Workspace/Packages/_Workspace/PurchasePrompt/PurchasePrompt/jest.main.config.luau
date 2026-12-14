@@ -4,9 +4,11 @@ return {
 	displayName = "PurchasePrompt",
 	testMatch = { "**/*.test" },
 	testPathIgnorePatterns = {
-		"launchRobuxPackagePurchase", "NativePurchaseFinishedConnector",
-		"Network.getPlayerOwns.test", "Network.engineGcsChallengeHandling",
-		"ProductPurchaseContainerGameplayPaused", "ProductPurchaseContainerDidMount"
+		"launchRobuxPackagePurchase",
+		"NativePurchaseFinishedConnector",
+		"Network.getPlayerOwns.test",
+		"ProductPurchaseContainerGameplayPaused",
+		"ProductPurchaseContainerDidMount"
 	},
 	setupFilesAfterEnv = {
 		JestConfigsModule.setupFiles.UIBloxInitializer,

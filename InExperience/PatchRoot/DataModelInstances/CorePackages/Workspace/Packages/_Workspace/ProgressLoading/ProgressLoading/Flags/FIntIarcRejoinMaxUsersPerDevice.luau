@@ -1,1 +1,0 @@
-﻿return game:DefineFastInt("IarcRejoinMaxUsersPerDevice", 5)

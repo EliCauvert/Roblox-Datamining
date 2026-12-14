@@ -2,7 +2,6 @@
 local LoginErrorCodesModule = require(AuthCommon.Enums.LoginErrorCodes)
 local LoginErrorCodeSSOModule = require(AuthCommon.Enums.LoginErrorCodeSSO)
 local FFlagEnableIllegalChildAccountLinkingErrorMessageOnSSOModule = require(AuthCommon.Flags.FFlagEnableIllegalChildAccountLinkingErrorMessageOnSSO)
-local FFlagEnableQuickLoginNetworkChangedErrorModule = require(AuthCommon.Flags.FFlagEnableQuickLoginNetworkChangedError)
 local PlatformAccountName = require(AuthCommon.Parent.UniversalAppPolicy).getAppFeaturePolicies().getPlatformAccountName()
 local config = {
 	[LoginErrorCodeSSOModule.AuthError] = "Authentication.Login.Response.SomethingWentWrong",
@@ -31,9 +30,6 @@ local config = {
 
 if FFlagEnableIllegalChildAccountLinkingErrorMessageOnSSOModule then
 	config[LoginErrorCodesModule.IllegalChildAccountLinking] = "Authentication.Login.LinkIllegalChildAccountLinking"
-end
-if FFlagEnableQuickLoginNetworkChangedErrorModule then
-	config[LoginErrorCodesModule.NetworkChanged] = "Authentication.CrossDevice.Label.InvalidLocationError"
 end
 return function(p1)
 	-- upvalues: config (copy)

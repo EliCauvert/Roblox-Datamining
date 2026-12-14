@@ -1,1 +1,0 @@
-﻿return game:DefineFastFlag("BuildExperienceLibraryPolish1204", false)

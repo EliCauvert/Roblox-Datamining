@@ -9,5 +9,11 @@ local _ = require(SduiCoreSystem.SduiComponentType)
 local _ = require(SduiCoreSystem.ClientBinding.SduiDataBindingContentType)
 
 return {
-	PropResultCategory = require(SduiCoreSystem.ClientBinding.PropResultCategory)
+	PropResultCategory = {
+		Literal = "Literal",
+		PropSignal = "PropSignal",
+		NestedComponentConfig = "NestedComponentConfig",
+		NestedComponentConfigListPropSignal = "NestedComponentConfigListPropSignal",
+		Failed = "Failed"
+	}
 }

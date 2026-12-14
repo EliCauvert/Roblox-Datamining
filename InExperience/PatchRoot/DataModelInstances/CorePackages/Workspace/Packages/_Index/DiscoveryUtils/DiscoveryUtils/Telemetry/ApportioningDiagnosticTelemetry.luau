@@ -7,10 +7,7 @@ local config = {
 	backends = { "EventIngest", "Points" },
 	throttlingPercentage = game:DefineFastInt("LuaAppNxMApportioningDiagnosticThrottleHundredthsPercent", 0)
 }
-local StandardizedFields = {
-	Enum.TelemetryStandardizedField.AddOsInfo,
-	Enum.TelemetryStandardizedField.AddSessionInfo
-}
+local StandardizedFields = { "addOSInfo", "addSessionInfo", "addSessionId" }
 
 return {
 	log = function(EventKind, p1)

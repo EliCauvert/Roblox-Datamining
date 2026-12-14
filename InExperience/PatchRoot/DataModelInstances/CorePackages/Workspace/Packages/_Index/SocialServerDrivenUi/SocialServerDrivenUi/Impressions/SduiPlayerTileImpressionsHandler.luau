@@ -44,10 +44,7 @@ return function(p1, List, p2, p3, p4)
 			lastUpdated = { 26, 7, 17 }
 		}, {
 			eventContext = p3.eventContext or "playerSearch",
-			standardizedFields = {
-				Enum.TelemetryStandardizedField.AddSessionInfo,
-				Enum.TelemetryStandardizedField.AddOsInfo
-			},
+			standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
 			customFields = {
 				tilePos = table.concat(List1, ","),
 				playerId = table.concat(List2, ","),

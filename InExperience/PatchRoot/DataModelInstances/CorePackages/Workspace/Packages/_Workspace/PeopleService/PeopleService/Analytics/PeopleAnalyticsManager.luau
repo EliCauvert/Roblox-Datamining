@@ -372,10 +372,10 @@ if GetFFlagAddPeoplePageCardLayoutFunction() then
 		TelemetryService:LogEvent(TelemetryConfigs.PeoplePageLayoutChanged.eventConfig, {
 			customFields = { layout = p1.Name },
 			standardizedFields = {
-				Enum.TelemetryStandardizedField.AddPlaceId,
-				Enum.TelemetryStandardizedField.AddUniverseId,
-				Enum.TelemetryStandardizedField.AddPlaySessionId,
-				Enum.TelemetryStandardizedField.AddSessionInfo
+				"addPlaceId",
+				"addUniverseId",
+				"addPlaySessionId",
+				"addSessionInfo"
 			}
 		})
 	end
@@ -385,10 +385,10 @@ if GetFFlagAddPeoplePageCardLayoutFunction() then
 		TelemetryService:LogEvent(TelemetryConfigs.PersonCardMenuToggled.eventConfig, {
 			customFields = { is_toggled_on = tostring(p1) },
 			standardizedFields = {
-				Enum.TelemetryStandardizedField.AddPlaceId,
-				Enum.TelemetryStandardizedField.AddUniverseId,
-				Enum.TelemetryStandardizedField.AddPlaySessionId,
-				Enum.TelemetryStandardizedField.AddSessionInfo
+				"addPlaceId",
+				"addUniverseId",
+				"addPlaySessionId",
+				"addSessionInfo"
 			}
 		})
 	end
@@ -469,10 +469,7 @@ function PeopleAnalyticsManager:trackPerUserVoiceVolumeChanged(p1)
 			voiceChatVolume = UserGameSettings.VoiceChatVolume,
 			dragDurationMs = p1.dragDurationMs
 		},
-		standardizedFields = {
-			Enum.TelemetryStandardizedField.AddPlaceId,
-			Enum.TelemetryStandardizedField.AddUniverseId
-		}
+		standardizedFields = { "addPlaceId", "addUniverseId" }
 	})
 	config.changedPerUserVolume = true
 	
@@ -511,10 +508,7 @@ function PeopleAnalyticsManager:flushPerUserVoiceVolumeSession(PlaySessionId, Vo
 				changedPerUserVolume = config.changedPerUserVolume,
 				uxVariant = if FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted then UXVARIANT.DISABLE_WHEN_MUTED elseif FFlagVoiceChatVolumePerUserMuteVolumeSync then UXVARIANT.SYNC else UXVARIANT.INDEPENDENT
 			},
-			standardizedFields = {
-				Enum.TelemetryStandardizedField.AddPlaceId,
-				Enum.TelemetryStandardizedField.AddUniverseId
-			}
+			standardizedFields = { "addPlaceId", "addUniverseId" }
 		})
 		config.openedVolumeUiList = false
 		config.openedVolumeUiCard = false

@@ -1,9 +1,12 @@
 ﻿local Parent = script:FindFirstAncestor("AvatarExperienceUIKit").Parent
 local ReactModule = require(Parent.React)
 local UseDesignTokensFunction = require(Parent.Style).useDesignTokens
+local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
+local FFlagAXAddTransparencyToItemCardHeader = AvatarExperienceFlagsModule.FFlagAXAddTransparencyToItemCardHeader
+local FFlagAXItemCardComponentsMemo = AvatarExperienceFlagsModule.FFlagAXItemCardComponentsMemo
 
 local function ItemCardHeader(Frame: Frame)
-	-- upvalues: UseDesignTokensFunction (copy), ReactModule (copy)
+	-- upvalues: UseDesignTokensFunction (copy), ReactModule (copy), FFlagAXAddTransparencyToItemCardHeader (copy)
 	local UseDesignTokensResult = UseDesignTokensFunction()
 	local Shimmer = UseDesignTokensResult.Color.Common.Shimmer
 	
@@ -11,7 +14,7 @@ local function ItemCardHeader(Frame: Frame)
 		BorderSizePixel = 0,
 		Size = if Frame.Size then Frame.Size else UDim2.fromScale(1, 1),
 		BackgroundColor3 = Shimmer.Color3,
-		BackgroundTransparency = Frame.BackgroundTransparency or Shimmer.Transparency,
+		BackgroundTransparency = FFlagAXAddTransparencyToItemCardHeader and Frame.BackgroundTransparency or Shimmer.Transparency,
 		LayoutOrder = Frame.LayoutOrder,
 		ZIndex = Frame.ZIndex
 	}, {
@@ -28,4 +31,4 @@ local function ItemCardHeader(Frame: Frame)
 	})
 end
 
-return if require(Parent.AvatarExperienceFlags).FFlagAXItemCardComponentsMemo then ReactModule.memo(ItemCardHeader) else ItemCardHeader
+return if FFlagAXItemCardComponentsMemo then ReactModule.memo(ItemCardHeader) else ItemCardHeader

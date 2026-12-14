@@ -1,8 +1,6 @@
-﻿local FriendsCalling = script:FindFirstAncestor("FriendsCalling")
-local Parent = FriendsCalling.Parent
+﻿local Parent = script:FindFirstAncestor("FriendsCalling").Parent
 local GuiService = game:GetService("GuiService")
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
-local FFlagFriendsCallingBugBashReportInChatModule = require(FriendsCalling.Flags.FFlagFriendsCallingBugBashReportInChat)
 local FoundationModule = require(Parent.Foundation)
 local InputHandlersModule = require(Parent.InputHandlers)
 local ReactModule = require(Parent.React)
@@ -103,6 +101,7 @@ local function renderForm(p2)
 				LayoutOrder = 2,
 				variant = ButtonVariant.Emphasis,
 				onActivated = p2.onSubmit,
+				isDisabled = p2.isSubmitDisabled,
 				fillBehavior = FoundationModule.Enums.FillBehavior.Fill
 			})
 		})
@@ -110,7 +109,7 @@ local function renderForm(p2)
 end
 
 local function renderSubmitted(p2, SubmittedReportId)
-	-- upvalues: ReactModule (copy), Text (copy), View (copy), Button (copy), ButtonVariant (copy), FoundationModule (copy)
+	-- upvalues: ReactModule (copy), Text (copy), Button (copy), ButtonVariant (copy), FoundationModule (copy)
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Sent = ReactModule.createElement(Text, {
 			tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-default",
@@ -118,14 +117,13 @@ local function renderSubmitted(p2, SubmittedReportId)
 			LayoutOrder = 2,
 			Text = `Sent! Report ID: {SubmittedReportId}`
 		}),
-		Actions = ReactModule.createElement(View, { tag = "row size-full-0 auto-y", LayoutOrder = 3 }, {
-			Done = ReactModule.createElement(Button, {
-				text = "Done",
-				testId = "friends-calling-bug-bash-done",
-				variant = ButtonVariant.Emphasis,
-				onActivated = p2.onClose,
-				fillBehavior = FoundationModule.Enums.FillBehavior.Fill
-			})
+		Done = ReactModule.createElement(Button, {
+			text = "Done",
+			testId = "friends-calling-bug-bash-done",
+			LayoutOrder = 3,
+			variant = ButtonVariant.Emphasis,
+			onActivated = p2.onClose,
+			fillBehavior = FoundationModule.Enums.FillBehavior.Fill
 		})
 	})
 end
@@ -245,7 +243,7 @@ local function BugBashReportPanel(p2)
 end
 
 return function(p2)
-	-- upvalues: ReactModule (copy), FFlagFriendsCallingBugBashReportInChatModule (copy), Button (copy), ButtonVariant (copy), InputSize (copy), BugBashReportPanel (copy)
+	-- upvalues: ReactModule (copy), Button (copy), ButtonVariant (copy), InputSize (copy), BugBashReportPanel (copy)
 	return ReactModule.createElement("ScreenGui", {
 		DisplayOrder = p2.displayOrder,
 		IgnoreGuiInset = true,
@@ -253,7 +251,7 @@ return function(p2)
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 		[ReactModule.Tag] = "data-testid=friends-calling-bug-bash-screen"
 	}, {
-		OpenButton = if p2.isOpen or FFlagFriendsCallingBugBashReportInChatModule then nil else ReactModule.createElement(Button, {
+		OpenButton = if p2.isOpen then nil else ReactModule.createElement(Button, {
 			text = "Report bug",
 			icon = "bug",
 			testId = "friends-calling-bug-bash-open",

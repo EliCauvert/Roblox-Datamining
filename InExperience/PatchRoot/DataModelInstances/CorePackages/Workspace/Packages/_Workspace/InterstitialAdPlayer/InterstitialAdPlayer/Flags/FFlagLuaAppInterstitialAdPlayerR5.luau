@@ -1,3 +1,0 @@
-﻿local FFlagLuaAppInterstitialAdPlayerR1Module = require(script.Parent.FFlagLuaAppInterstitialAdPlayerR1)
-
-return game:DefineFastFlag("LuaAppInterstitialAdPlayerR5Dev", false) and FFlagLuaAppInterstitialAdPlayerR1Module

@@ -1,1 +1,0 @@
-﻿return game:DefineFastString("BuildChatPhotoCompressQualitySteps", "85, 78, 70, 62, 55")

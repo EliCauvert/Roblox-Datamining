@@ -1,3 +1,1 @@
-﻿return {
-	FFlagUFRSupportDisclaimerVariant = require(script.FFlagUFRSupportDisclaimerVariant)
-}
+﻿return {}

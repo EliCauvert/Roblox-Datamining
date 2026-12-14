@@ -10,14 +10,13 @@ local SendAudioPlayerAnalyticsModule = require(Songbird.Analytics.sendAudioPlaye
 local _ = require(Songbird.types)
 local ReportSongDialogModule = require(Songbird.Components.ReportSongDialog)
 local GetFFlagSongDetailsPageDesignPassFunction = require(Songbird.Parent.SharedFlags).GetFFlagSongDetailsPageDesignPass
-local FFlagUserLibrary = require(Songbird.Parent.SharedFlags).FFlagUserLibrary
 local UseLocalizationFunction = require(Songbird.Parent.Localization).Hooks.useLocalization
 local UseCallbackFunction = ReactModule.useCallback
 local UseStateFunction = ReactModule.useState
 local CreateNextOrderFunction = ReactUtilsModule.createNextOrder
 
 return function(Frame)
-	-- upvalues: UseLocalizationFunction (copy), UseStateFunction (copy), CreateNextOrderFunction (copy), UseCallbackFunction (copy), SendAudioPlayerAnalyticsModule (copy), FFlagUserLibrary (copy), AnalyticActionsModule (copy), ReactModule (copy), FoundationModule (copy), GetFFlagSongDetailsPageDesignPassFunction (copy), CustomFoundationChipModule (copy), ReactRobloxModule (copy), ReportSongDialogModule (copy), CoreGui (copy)
+	-- upvalues: UseLocalizationFunction (copy), UseStateFunction (copy), CreateNextOrderFunction (copy), UseCallbackFunction (copy), SendAudioPlayerAnalyticsModule (copy), AnalyticActionsModule (copy), ReactModule (copy), FoundationModule (copy), GetFFlagSongDetailsPageDesignPassFunction (copy), CustomFoundationChipModule (copy), ReactRobloxModule (copy), ReportSongDialogModule (copy), CoreGui (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		favorite = "Feature.SongDetails.Action.Favorite",
 		report = "Feature.SongDetails.Action.Report"
@@ -25,20 +24,18 @@ return function(Frame)
 	local UseStateResult, UseStateResult2 = UseStateFunction(false)
 	local NextOrder = CreateNextOrderFunction()
 	local UseCallbackResult = UseCallbackFunction(function(Action)
-		-- upvalues: Frame (copy), SendAudioPlayerAnalyticsModule (upval), FFlagUserLibrary (upval)
+		-- upvalues: Frame (copy), SendAudioPlayerAnalyticsModule (upval)
 		SendAudioPlayerAnalyticsModule({
 			action = Action,
 			songId = Frame.audio.assetId:gsub("rbxassetid://", ""),
 			thumbnailId = (if Frame.audio.thumbnailAssetId then Frame.audio.thumbnailAssetId:gsub("rbxassetid://", "") else nil) or "-1",
-			source = Frame.analyticsSource,
-			origin = if FFlagUserLibrary then Frame.analyticsOrigin else nil
+			source = Frame.analyticsSource
 		})
 	end, {
 		Frame.audio.assetId,
 		Frame.audio.thumbnail,
 		Frame.audio.thumbnailAssetId,
-		Frame.analyticsSource,
-		Frame.analyticsOrigin
+		Frame.analyticsSource
 	})
 	local UseCallbackResult1 = UseCallbackFunction(function()
 		-- upvalues: Frame (copy), UseCallbackResult (copy), AnalyticActionsModule (upval)

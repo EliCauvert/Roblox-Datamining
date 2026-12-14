@@ -311,7 +311,9 @@ return function(UniverseId, Callback, PageName)
 						backends = { LoggingProtocolModule.TelemetryBackends.Points },
 						throttlingPercentage = UnknownUpsellErrorEventHundredthsPercent,
 						lastUpdated = { 25, 8, 26 }
-					}, { Enum.TelemetryStandardizedField.AddOsInfo }, {
+					}, {
+						LoggingProtocolModule.default.StandardizedFields.addOsInfo
+					}, {
 						eventName = "ExperienceParentalControlsUpsellUnexpectedContentMaturityRating",
 						contentMaturityRating = UseSelectorResult,
 						universeId = UniverseId

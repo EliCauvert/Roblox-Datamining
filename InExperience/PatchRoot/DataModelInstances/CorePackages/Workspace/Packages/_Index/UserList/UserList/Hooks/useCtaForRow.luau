@@ -1,7 +1,6 @@
 ﻿local UserList = script:FindFirstAncestor("UserList")
 local Parent = UserList.Parent
 local ReactModule = require(Parent.React)
-local FFlagUserRowCtaAnalytics = require(Parent.SharedFlags).FFlagUserRowCtaAnalytics
 local FoundationModule = require(Parent.Foundation)
 local EnumsModule = require(UserList.Common.Enums)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -9,6 +8,7 @@ local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
 local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
 local FFlagUserListCtaAnalyticsEnabled = require(Parent.SharedFlags).FFlagUserListCtaAnalyticsEnabled
+local FFlagGameJoinCardSourceAttribution = require(Parent.SharedFlags).FFlagGameJoinCardSourceAttribution
 local FFlagUserListSurfaceExtensions = require(Parent.SharedFlags).FFlagUserListSurfaceExtensions
 local FFlagUserListCanonicalCtaAnalyticsModule = require(UserList.Flags.FFlagUserListCanonicalCtaAnalytics)
 local FFlagUserListViewCtaAnalyticsModule = require(UserList.Flags.FFlagUserListViewCtaAnalytics)
@@ -35,15 +35,15 @@ local function _(Tbl, p1, OnActivated)
 end
 
 return function(p1, NotReady, p2, Detail, p3, p4, p5)
-	-- upvalues: UseDispatchFunction (copy), UseLocalUserIdFunction (copy), ReactModule (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), EnumsModule (copy), FFlagUserListViewCtaAnalyticsModule (copy), FFlagUserRowCtaAnalytics (copy), ReportViewCtaModule (copy), ButtonTypes (copy), ButtonVariant (copy), FFlagUserListRowViewCtaModule (copy), MapClientActionsToRowCtaModule (copy), FFlagUserListCanonicalCtaAnalyticsModule (copy), DataStatus (copy), config (copy), MapServerActionsToRowCtaModule (copy), FFlagUserListCtaAnalyticsEnabled (copy), ReportCtaActivatedModule (copy), FFlagUserListSurfaceExtensions (copy)
+	-- upvalues: UseDispatchFunction (copy), UseLocalUserIdFunction (copy), ReactModule (copy), AppPage (copy), FFlagGameJoinCardSourceAttribution (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), EnumsModule (copy), FFlagUserListViewCtaAnalyticsModule (copy), ReportViewCtaModule (copy), ButtonTypes (copy), ButtonVariant (copy), FFlagUserListRowViewCtaModule (copy), MapClientActionsToRowCtaModule (copy), FFlagUserListCanonicalCtaAnalyticsModule (copy), DataStatus (copy), config (copy), MapServerActionsToRowCtaModule (copy), FFlagUserListCtaAnalyticsEnabled (copy), ReportCtaActivatedModule (copy), FFlagUserListSurfaceExtensions (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
-	local UseResult = ReactModule.useCallback(function(UserId, JoinSource)
-		-- upvalues: AppPage (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
+	local UseResult = ReactModule.useCallback(function(UserId, p6)
+		-- upvalues: AppPage (upval), FFlagGameJoinCardSourceAttribution (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
 		local config = {
 			name = AppPage.GameJoinCard,
 			userId = UserId,
-			joinSource = JoinSource
+			joinSource = if FFlagGameJoinCardSourceAttribution then p6 else nil
 		}
 		
 		if FFlagSignalsNavP3Dispatch then
@@ -72,11 +72,11 @@ return function(p1, NotReady, p2, Detail, p3, p4, p5)
 	end, { UseDispatchResult, Detail })
 	
 	return ReactModule.useMemo(function()
-		-- upvalues: p3 (copy), Detail (copy), UseLocalUserIdResult (copy), UseResult1 (copy), FFlagUserListViewCtaAnalyticsModule (upval), FFlagUserRowCtaAnalytics (upval), ReportViewCtaModule (upval), ButtonTypes (upval), ButtonVariant (upval), FFlagUserListRowViewCtaModule (upval), MapClientActionsToRowCtaModule (upval), p2 (copy), FFlagUserListCanonicalCtaAnalyticsModule (upval), p5 (copy), NotReady (copy), DataStatus (upval), config (upval), MapServerActionsToRowCtaModule (upval), p1 (copy), p4 (copy), FFlagUserListCtaAnalyticsEnabled (upval), ReportCtaActivatedModule (upval), FFlagUserListSurfaceExtensions (upval), UseResult (copy)
+		-- upvalues: p3 (copy), Detail (copy), UseLocalUserIdResult (copy), UseResult1 (copy), FFlagUserListViewCtaAnalyticsModule (upval), ReportViewCtaModule (upval), ButtonTypes (upval), ButtonVariant (upval), FFlagUserListRowViewCtaModule (upval), MapClientActionsToRowCtaModule (upval), p2 (copy), FFlagUserListCanonicalCtaAnalyticsModule (upval), p5 (copy), NotReady (copy), DataStatus (upval), config (upval), MapServerActionsToRowCtaModule (upval), p1 (copy), p4 (copy), FFlagUserListCtaAnalyticsEnabled (upval), ReportCtaActivatedModule (upval), FFlagUserListSurfaceExtensions (upval), UseResult (copy), FFlagGameJoinCardSourceAttribution (upval)
 		if p3 and p3.showSelfProfileCta and Detail == UseLocalUserIdResult then
 			local OnActivated: () -> () = UseResult1
 			
-			if FFlagUserListViewCtaAnalyticsModule and not FFlagUserRowCtaAnalytics then
+			if FFlagUserListViewCtaAnalyticsModule then
 				local Analytics = p3.analytics
 				
 				OnActivated = function()
@@ -87,7 +87,6 @@ return function(p1, NotReady, p2, Detail, p3, p4, p5)
 			end
 			return {
 				secondaryCta = nil,
-				isSelfProfileCta = if FFlagUserRowCtaAnalytics then true else nil,
 				primaryCta = {
 					type = ButtonTypes.View,
 					onActivated = OnActivated,
@@ -114,8 +113,8 @@ return function(p1, NotReady, p2, Detail, p3, p4, p5)
 				local Copy = table.clone(PrimaryCta)
 				
 				function Copy.onActivated()
-					-- upvalues: FFlagUserListCtaAnalyticsEnabled (upval), FFlagUserRowCtaAnalytics (upval), p3 (upval), ButtonTypes (upval), Detail (upval), FFlagUserListCanonicalCtaAnalyticsModule (upval), ReportCtaActivatedModule (upval), p5 (upval), FFlagUserListSurfaceExtensions (upval), UseResult (upval)
-					if FFlagUserListCtaAnalyticsEnabled and not FFlagUserRowCtaAnalytics then
+					-- upvalues: FFlagUserListCtaAnalyticsEnabled (upval), p3 (upval), ButtonTypes (upval), Detail (upval), FFlagUserListCanonicalCtaAnalyticsModule (upval), ReportCtaActivatedModule (upval), p5 (upval), FFlagUserListSurfaceExtensions (upval), UseResult (upval), FFlagGameJoinCardSourceAttribution (upval)
+					if FFlagUserListCtaAnalyticsEnabled then
 						local OnCtaActivated: (any) -> () = if p3 then p3.onCtaActivated else nil
 						
 						if OnCtaActivated ~= nil then
@@ -124,7 +123,7 @@ return function(p1, NotReady, p2, Detail, p3, p4, p5)
 					end
 					local Analytics = if p3 then p3.analytics else nil
 					
-					if FFlagUserListCanonicalCtaAnalyticsModule and not FFlagUserRowCtaAnalytics then
+					if FFlagUserListCanonicalCtaAnalyticsModule then
 						ReportCtaActivatedModule(Analytics, ButtonTypes.Join, Detail, p5)
 					end
 					if FFlagUserListSurfaceExtensions and p3 and p3.join then
@@ -132,7 +131,7 @@ return function(p1, NotReady, p2, Detail, p3, p4, p5)
 						
 						return
 					else
-						UseResult(Detail, Analytics)
+						UseResult(Detail, if FFlagGameJoinCardSourceAttribution then Analytics else nil)
 					end
 				end
 				

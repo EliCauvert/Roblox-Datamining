@@ -78,8 +78,8 @@ return {
 			page = Page
 		})
 		P5:logRobloxTelemetryEvent(config, {
-			Enum.TelemetryStandardizedField.AddSessionInfo,
-			Enum.TelemetryStandardizedField.AddOsInfo
+			"addSessionInfo",
+			LoggingProtocolModule.StandardizedFields.addOsInfo
 		}, CryoModule.Dictionary.union({ errorType = ErrorType, page = Page }, p1 or {}), Page)
 		
 		if not _G.__TESTEZ_RUNNING_TEST__ then
@@ -114,8 +114,8 @@ return {
 		
 		for Flow, value in List do
 			P12:logRobloxTelemetryEvent(config2, {
-				Enum.TelemetryStandardizedField.AddSessionInfo,
-				Enum.TelemetryStandardizedField.AddOsInfo
+				"addSessionInfo",
+				LoggingProtocolModule.StandardizedFields.addOsInfo
 			}, {
 				flow = Flow,
 				durationMs = value.durationMs,
@@ -181,8 +181,8 @@ return {
 			t2.hasOneByTwo = HasOneByTwo
 		end
 		P17:logRobloxTelemetryEvent(config3, {
-			Enum.TelemetryStandardizedField.AddSessionInfo,
-			Enum.TelemetryStandardizedField.AddOsInfo
+			"addSessionInfo",
+			LoggingProtocolModule.StandardizedFields.addOsInfo
 		}, t2, AppPage)
 	end,
 	reportSduiV2FeedStats = if FFlagLuaAppSduiHomeFeedStats then function(List, AppPage, SduiResponseRequestId, p5, HasOneByTwo)
@@ -208,7 +208,7 @@ return {
 			ItemCounts.hasOneByTwo = HasOneByTwo
 		end
 		P22:logRobloxTelemetryEvent(config3, {
-			Enum.TelemetryStandardizedField.AddSessionInfo,
+			"addSessionInfo",
 			LoggingProtocolModule.StandardizedFields.addOsInfo
 		}, ItemCounts, AppPage)
 	end else nil

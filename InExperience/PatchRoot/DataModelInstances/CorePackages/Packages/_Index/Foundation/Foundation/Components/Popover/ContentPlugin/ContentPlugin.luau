@@ -31,9 +31,6 @@ local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local IsPointInGuiObjectBoundsModule = require(Foundation.Utility.isPointInGuiObjectBounds)
 local ElevationOwnerScope = require(Foundation.Providers.Elevation.ElevationProvider).ElevationOwnerScope
-local TransientOwnerScopeModule = require(Foundation.Providers.Spatial.TransientOwnerScope)
-local TransientTierModule = require(Foundation.Enums.TransientTier)
-local UseTransientSlotModule = require(Foundation.Providers.Spatial.useTransientSlot)
 local _ = require(Foundation.Providers.StudioPanels.Types)
 local PLUGINSHADOWSIZE = if FlagsModule.FoundationPluginShadowSize then ConstantsModule.PLUGIN_SHADOW_SIZE else ConstantsModule.SHADOW_SIZE
 local config = {
@@ -49,7 +46,7 @@ local config1 = {
 }
 
 return ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UsePanelsContextModule (copy), ReactModule (copy), PluginPopoverParentContextModule (copy), PopoverContextModule (copy), UseStyleSheetFunction (copy), UseTokensModule (copy), FlagsModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UseTransientSlotModule (copy), TransientTierModule (copy), ElevationModule (copy), UseOverlayModule (copy), PopoverSideModule (copy), PopoverAlignModule (copy), UsePluginAnchorModule (copy), GetPanelPositionModule (copy), PLUGINSHADOWSIZE (copy), LoggerModule (copy), PositioningModule (copy), UsePanelModule (copy), IsPointInGuiObjectBoundsModule (copy), UseArrowPositionModule (copy), ReactRobloxModule (copy), ViewModule (copy), PopoverShadowModule (copy), config1 (copy), PopoverArrowModule (copy), TransientOwnerScopeModule (copy), ElevationOwnerScope (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UsePanelsContextModule (copy), ReactModule (copy), PluginPopoverParentContextModule (copy), PopoverContextModule (copy), UseStyleSheetFunction (copy), UseTokensModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), ElevationModule (copy), FlagsModule (copy), UseOverlayModule (copy), PopoverSideModule (copy), PopoverAlignModule (copy), UsePluginAnchorModule (copy), GetPanelPositionModule (copy), PLUGINSHADOWSIZE (copy), LoggerModule (copy), PositioningModule (copy), UsePanelModule (copy), IsPointInGuiObjectBoundsModule (copy), UseArrowPositionModule (copy), ReactRobloxModule (copy), ViewModule (copy), PopoverShadowModule (copy), config1 (copy), PopoverArrowModule (copy), ElevationOwnerScope (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UsePanelsContextModuleResult = UsePanelsContextModule()
 	local UseContextResult = ReactModule.useContext(PluginPopoverParentContextModule)
@@ -57,19 +54,8 @@ return ReactModule.forwardRef(function(p1, p2)
 	local UseContextResult1 = ReactModule.useContext(PopoverContextModule)
 	local UseStyleSheetResult = UseStyleSheetFunction()
 	local UseTokensModuleResult = UseTokensModule()
-	local UseElevationModuleResult = if FlagsModule.FoundationSpatialModelV2 then nil else UseElevationModule(ElevationLayerModule.Popover, { stackAboveOwner = true })
-	local UseTransientSlotModuleResult = if FlagsModule.FoundationSpatialModelV2 then UseTransientSlotModule({
-		tier = TransientTierModule.TetheredPopover,
-		anchor = if typeof(UseContextResult1.anchor) == "Instance" then UseContextResult1.anchor else nil
-	}) else nil
-	local ZIndexDelta1 = nil
-	
-	if FlagsModule.FoundationSpatialModelV2 then
-		local ZIndexDelta = UseTransientSlotModuleResult.zIndex - (if UseTransientSlotModuleResult.owner.tier == TransientTierModule.TetheredTooltip then UseTransientSlotModuleResult.owner.context.tooltipStart else UseTransientSlotModuleResult.owner.context.popoverStart)
-		ZIndexDelta1 = if UseContextResult.depth == nil then ZIndexDelta else math.max(ZIndexDelta, UseContextResult.depth + 1)
-	else
-		ZIndexDelta1 = ElevationModule.getRelativeIndex(UseElevationModuleResult)
-	end
+	local UseElevationModuleResult = UseElevationModule(ElevationLayerModule.Popover, { stackAboveOwner = true })
+	local RelativeIndex = ElevationModule.getRelativeIndex(UseElevationModuleResult)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseRefResult = if FlagsModule.FoundationPopoverPluginSettleRenders then ReactModule.useRef(nil) else nil
 	local UseResult = if FlagsModule.FoundationPopoverPluginSettleRenders then ReactModule.useCallback(function(Current)
@@ -169,7 +155,7 @@ return ReactModule.forwardRef(function(p1, p2)
 	})
 	local UseResult2 = ReactModule.useCallback(function(p3, p4, p5, p6, p7, p8, p9)
 		-- upvalues: UsePanelsContextModuleResult (copy), FlagsModule (upval)
-		return UsePanelsContextModuleResult.registerPopoverAsync(p3, p4, p5, p6, p7, p8, if FlagsModule.FoundationPopoverPluginPoolReclaim then p9 else nil)
+		return UsePanelsContextModuleResult.registerPopoverAsync(p3, p4, p5, p6, p7, if FlagsModule.FoundationPopoverPluginFocusable then p8 else nil, if FlagsModule.FoundationPopoverPluginPoolReclaim then p9 else nil)
 	end, { UsePanelsContextModuleResult.registerPopoverAsync })
 	local UseRefResult1 = ReactModule.useRef(false)
 	ReactModule.useEffect(function()
@@ -183,9 +169,9 @@ return ReactModule.forwardRef(function(p1, p2)
 	local UsePanelModuleResult = UsePanelModule({
 		isOpen = if FlagsModule.FoundationPopoverPluginPoolReclaim then Ready and NewPopoverBounds ~= nil else Ready,
 		onClose = ReactModule.useCallback(function()
-			-- upvalues: WithDefaultsModuleResult (copy), UseContextResult1 (copy)
+			-- upvalues: WithDefaultsModuleResult (copy), FlagsModule (upval), UseContextResult1 (copy)
 			if WithDefaultsModuleResult.onPressedOutside then
-				if typeof(UseContextResult1.anchor) == "Instance" and UseContextResult1.anchor.GuiState ~= Enum.GuiState.Idle then return end
+				if FlagsModule.FoundationPopoverClickOutsideInGuiShadow and typeof(UseContextResult1.anchor) == "Instance" and UseContextResult1.anchor.GuiState ~= Enum.GuiState.Idle then return end
 				WithDefaultsModuleResult.onPressedOutside()
 			end
 		end, {
@@ -195,13 +181,14 @@ return ReactModule.forwardRef(function(p1, p2)
 		anchorUri = UsePluginAnchorModuleResult.uri,
 		registerPanelAsync = UseResult2,
 		position = UseMemoResult1,
-		depth = if ZIndexDelta1 == nil then 0 else ZIndexDelta1,
+		depth = if RelativeIndex == nil then 0 else RelativeIndex,
 		parentPopoverId = Id,
-		isFocusable = WithDefaultsModuleResult.isFocusable,
+		isFocusable = if FlagsModule.FoundationPopoverPluginFocusable then WithDefaultsModuleResult.isFocusable else nil,
 		initialSize = if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else nil
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: UsePanelModuleResult (copy), WithDefaultsModuleResult (copy), UseStateResult (copy), IsPointInGuiObjectBoundsModule (upval)
+		-- upvalues: FlagsModule (upval), UsePanelModuleResult (copy), WithDefaultsModuleResult (copy), UseStateResult (copy), IsPointInGuiObjectBoundsModule (upval)
+		if not FlagsModule.FoundationPopoverClickOutsideInGuiShadow then return end
 		if not UsePanelModuleResult or not UsePanelModuleResult.container or not WithDefaultsModuleResult.onPressedOutside then return end
 		local InputBeganConnection = UsePanelModuleResult.container.InputBegan:Connect(function(Input)
 			-- upvalues: UseStateResult (upval), IsPointInGuiObjectBoundsModule (upval), WithDefaultsModuleResult (upval)
@@ -314,13 +301,12 @@ return ReactModule.forwardRef(function(p1, p2)
 	local UseArrowPositionModuleResult = UseArrowPositionModule(UseBindingResult1, Position, WithDefaultsModuleResult.radius, v1, SizeRatio, if UsePluginAnchorModuleResult.isVirtual or typeof(UseContextResult1.anchor) ~= "Instance" then nil else UseContextResult1.anchor)
 	local Ready1: boolean = UsePanelModuleResult ~= nil and (if FlagsModule.FoundationPopoverPluginPoolReclaim then NewPopoverBounds else UseMemoResult2) ~= nil
 	local UseMemoResult3 = ReactModule.useMemo(function()
-		-- upvalues: UsePanelModuleResult (copy), Ready1 (copy), FlagsModule (upval), ZIndexDelta1 (copy)
+		-- upvalues: UsePanelModuleResult (copy), Ready1 (copy)
 		return {
 			id = if UsePanelModuleResult then UsePanelModuleResult.popoverId else nil,
-			ready = Ready1,
-			depth = if FlagsModule.FoundationSpatialModelV2 then ZIndexDelta1 else nil
+			ready = Ready1
 		}
-	end, { UsePanelModuleResult, Ready1, ZIndexDelta1 })
+	end, { UsePanelModuleResult, Ready1 })
 	local Portal = nil
 	
 	if (HasUseOverlayModuleResult or v2) and UseMemoResult then
@@ -330,7 +316,6 @@ return ReactModule.forwardRef(function(p1, p2)
 		Portal = ReactRobloxModule.createPortal(ReactModule.createElement(ReactModule.Fragment, nil, {
 			StyleLink = ReactModule.createElement("StyleLink", { StyleSheet = UseStyleSheetResult }),
 			Container = ReactModule.createElement(ViewModule, {
-				ref = if FlagsModule.FoundationSpatialModelV2 then UseTransientSlotModuleResult.rootRef else nil,
 				AutomaticSize = XY,
 				Size = if NewPopoverBounds2 == nil then nil else UseBindingResult,
 				testId = `{UseContextResult1.testId}--container`
@@ -358,7 +343,7 @@ return ReactModule.forwardRef(function(p1, p2)
 					backgroundStyle = BackgroundStyle,
 					testId = `{UseContextResult1.testId}--content`
 				}, ReactModule.createElement(PluginPopoverParentContextModule.Provider, { value = UseMemoResult3 }, {
-					Nested = if FlagsModule.FoundationSpatialModelV2 then ReactModule.createElement(TransientOwnerScopeModule, { owner = UseTransientSlotModuleResult.owner }, WithDefaultsModuleResult.children) else ReactModule.createElement(ElevationOwnerScope, { owner = UseElevationModuleResult }, WithDefaultsModuleResult.children)
+					Nested = ReactModule.createElement(ElevationOwnerScope, { owner = UseElevationModuleResult }, WithDefaultsModuleResult.children)
 				}))
 			})
 		}), UseMemoResult)

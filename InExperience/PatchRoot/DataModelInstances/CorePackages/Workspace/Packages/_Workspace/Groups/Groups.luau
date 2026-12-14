@@ -1,7 +1,6 @@
 ﻿local v1 = script
 local _ = require(v1.Analytics.EventNames)
 local _ = require(v1.Common.Types)
-local _ = require(v1.Common.getGroupSduiPageConfig)
 
 return {
 	GroupsInExperienceApp = require(v1.GroupsInExperienceApp),
@@ -13,10 +12,6 @@ return {
 	Hooks = require(v1.Hooks),
 	Navigation = require(v1.Navigation),
 	CommunityListRouting = require(v1.CommunityListRouting),
-	getCommunityLinkRouting = function()
-		-- upvalues: v1 (copy)
-		return require(v1.CommunityLinkRouting)
-	end,
 	getGroupSidebar = function()
 		-- upvalues: v1 (copy)
 		return require(v1.Common.GroupSidebar)
@@ -24,10 +19,6 @@ return {
 	getGroupHeader = function()
 		-- upvalues: v1 (copy)
 		return require(v1.Common.GroupHeader)
-	end,
-	getGroupMembers = function()
-		-- upvalues: v1 (copy)
-		return require(v1.Common.GroupMembers)
 	end,
 	["jest.config"] = script["jest.config"]
 }

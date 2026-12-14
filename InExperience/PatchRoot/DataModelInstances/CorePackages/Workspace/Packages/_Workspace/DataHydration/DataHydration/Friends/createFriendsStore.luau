@@ -9,6 +9,8 @@ local CryoModule = require(Parent.Cryo)
 local SignalsModule = require(Parent.Signals)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local LocalUserIdStore = require(Parent.LocalUserIdStore).LocalUserIdStore
+local FFlagEnableFriendsStoreChallengeInterceptor = SharedFlagsModule.FFlagEnableFriendsStoreChallengeInterceptor
+local FFlagFriendSortedByPresenceSignalsImplementation = SharedFlagsModule.FFlagFriendSortedByPresenceSignalsImplementation
 local FFlagFriendsStoreSortOnlineFriendsByRank = SharedFlagsModule.FFlagFriendsStoreSortOnlineFriendsByRank
 local FFlagPresenceRefetchTelemetryEnabledModule = require(DataHydration.Flags.FFlagPresenceRefetchTelemetryEnabled)
 local FFlagAddFriendsPageTrustedFriendRequestSection = require(Parent.SharedFlags).FFlagAddFriendsPageTrustedFriendRequestSection
@@ -152,8 +154,9 @@ local _ = function(p3)
 end
 
 return function()
-	-- upvalues: PresenceStoreModule (copy), CreateDataCacheModule (copy), OnlineFriendsCacheTtlSec (copy), IsFriendsWithCacheTtlSec (copy), AllFriendsCacheTtlSec (copy), FriendshipStatusCacheTtlSec (copy), FriendsCountCacheTtlSec (copy), LocalUserIdStore (copy), GetLocalPlayerUserIdFunction (copy), FFlagAddFriendsPageTrustedFriendRequestSection (copy), MergeListsWithoutDuplicatesFunction (copy), mergeListsWithoutDuplicates (copy), NormalizePresenceRawDataModule (copy), PresenceTypeModule (copy), normalizeStoredOnlineFriendRow (copy), normalizePresenceFromOnlineFriendsRow (copy), CreateDataResolverModule (copy), RequestsModule (copy), MapFriendshipStatusToEnumModule (copy), CryoModule (copy), FriendsPageSize (copy), InitialFriendsPageSize (copy), FindFriendsSortModule (copy), normalizeFindFriendsPageResponse (copy), mergeAllFriendsPage (copy), SignalsModule (copy), FFlagFriendsStoreSortOnlineFriendsByRank (copy), DataStatus (copy), EventType (copy), FFlagFriendsStoresRealtimeListener (copy), FriendshipNotificationsModule (copy), FFlagPresenceRefetchTelemetryEnabledModule (copy)
+	-- upvalues: PresenceStoreModule (copy), FFlagFriendSortedByPresenceSignalsImplementation (copy), GetLocalPlayerUserIdFunction (copy), CreateDataCacheModule (copy), OnlineFriendsCacheTtlSec (copy), IsFriendsWithCacheTtlSec (copy), AllFriendsCacheTtlSec (copy), FriendshipStatusCacheTtlSec (copy), FriendsCountCacheTtlSec (copy), LocalUserIdStore (copy), FFlagAddFriendsPageTrustedFriendRequestSection (copy), MergeListsWithoutDuplicatesFunction (copy), mergeListsWithoutDuplicates (copy), NormalizePresenceRawDataModule (copy), PresenceTypeModule (copy), normalizeStoredOnlineFriendRow (copy), normalizePresenceFromOnlineFriendsRow (copy), CreateDataResolverModule (copy), RequestsModule (copy), MapFriendshipStatusToEnumModule (copy), CryoModule (copy), FriendsPageSize (copy), InitialFriendsPageSize (copy), FindFriendsSortModule (copy), normalizeFindFriendsPageResponse (copy), mergeAllFriendsPage (copy), SignalsModule (copy), FFlagFriendsStoreSortOnlineFriendsByRank (copy), DataStatus (copy), EventType (copy), FFlagFriendsStoresRealtimeListener (copy), FriendshipNotificationsModule (copy), FFlagEnableFriendsStoreChallengeInterceptor (copy), FFlagPresenceRefetchTelemetryEnabledModule (copy)
 	local GetResult = PresenceStoreModule.get()
+	local Text = if FFlagFriendSortedByPresenceSignalsImplementation then nil else tostring(GetLocalPlayerUserIdFunction())
 	local DataCacheModule = CreateDataCacheModule(if OnlineFriendsCacheTtlSec and OnlineFriendsCacheTtlSec > 0 then OnlineFriendsCacheTtlSec else 1e999)
 	local IsFriendsWithCacheTtlSec1: number = IsFriendsWithCacheTtlSec
 	local DataCacheModule1 = CreateDataCacheModule(if IsFriendsWithCacheTtlSec1 and IsFriendsWithCacheTtlSec1 > 0 then IsFriendsWithCacheTtlSec1 else 1e999)
@@ -164,23 +167,27 @@ return function()
 	local Tbl = {}
 	
 	local function appendUserToAllFriends(Id)
-		-- upvalues: LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval), DataCacheModule2 (copy), FFlagAddFriendsPageTrustedFriendRequestSection (upval), MergeListsWithoutDuplicatesFunction (upval), mergeListsWithoutDuplicates (upval)
-		local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
-		local CurrentUserId1 = nil
-		
-		if CurrentUserId == "" then
-			local LocalPlayerUserId = GetLocalPlayerUserIdFunction()
-			CurrentUserId1 = if LocalPlayerUserId then tostring(LocalPlayerUserId) else ""
+		-- upvalues: FFlagFriendSortedByPresenceSignalsImplementation (upval), LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval), Text (copy), DataCacheModule2 (copy), FFlagAddFriendsPageTrustedFriendRequestSection (upval), MergeListsWithoutDuplicatesFunction (upval), mergeListsWithoutDuplicates (upval)
+		local Text1 = nil
+		if FFlagFriendSortedByPresenceSignalsImplementation then
+			local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
+			
+			if CurrentUserId == "" then
+				local LocalPlayerUserId = GetLocalPlayerUserIdFunction()
+				Text1 = if LocalPlayerUserId then tostring(LocalPlayerUserId) else ""
+			else
+				Text1 = CurrentUserId
+			end
 		else
-			CurrentUserId1 = CurrentUserId
+			Text1 = Text
 		end
-		local DataResult = DataCacheModule2.getItem(CurrentUserId1).data(false)
+		local DataResult = DataCacheModule2.getItem(Text1).data(false)
 		
 		if DataResult then
 			local Id1 = if FFlagAddFriendsPageTrustedFriendRequestSection then MergeListsWithoutDuplicatesFunction(DataResult.friends, { { id = Id } }, "id") else mergeListsWithoutDuplicates(DataResult.friends, { { id = Id } }, "id")
 			
 			if #Id1 == #DataResult.friends then return end
-			DataCacheModule2.replaceItem(CurrentUserId1, {
+			DataCacheModule2.replaceItem(Text1, {
 				friends = Id1,
 				nextCursor = DataResult.nextCursor,
 				hasMore = DataResult.hasMore
@@ -264,17 +271,21 @@ return function()
 	})
 	
 	local _ = function(p6)
-		-- upvalues: LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval), RequestsModule (upval), MapFriendshipStatusToEnumModule (upval)
-		local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
-		local CurrentUserId1 = nil
-		
-		if CurrentUserId == "" then
-			local LocalPlayerUserId = GetLocalPlayerUserIdFunction()
-			CurrentUserId1 = if LocalPlayerUserId then tostring(LocalPlayerUserId) else ""
+		-- upvalues: FFlagFriendSortedByPresenceSignalsImplementation (upval), LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval), Text (copy), RequestsModule (upval), MapFriendshipStatusToEnumModule (upval)
+		local Text1 = nil
+		if FFlagFriendSortedByPresenceSignalsImplementation then
+			local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
+			
+			if CurrentUserId == "" then
+				local LocalPlayerUserId = GetLocalPlayerUserIdFunction()
+				Text1 = if LocalPlayerUserId then tostring(LocalPlayerUserId) else ""
+			else
+				Text1 = CurrentUserId
+			end
 		else
-			CurrentUserId1 = CurrentUserId
+			Text1 = Text
 		end
-		return RequestsModule.MultiGetFriendshipStatuses(CurrentUserId1, p6):andThen(function(Result)
+		return RequestsModule.MultiGetFriendshipStatuses(Text1, p6):andThen(function(Result)
 			-- upvalues: MapFriendshipStatusToEnumModule (upval)
 			local t = {}
 			
@@ -294,18 +305,23 @@ return function()
 		cache = DataCacheModule1,
 		queueProcessDelaySec = game:GetFastInt("FriendsStoreProcessDelaySec"),
 		fetchFn = function(p7)
-			-- upvalues: CryoModule (upval), LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval), RequestsModule (upval), MapFriendshipStatusToEnumModule (upval), DataCacheModule3 (copy)
+			-- upvalues: CryoModule (upval), FFlagFriendSortedByPresenceSignalsImplementation (upval), LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval), Text (copy), RequestsModule (upval), MapFriendshipStatusToEnumModule (upval), DataCacheModule3 (copy)
 			local KeysResult = CryoModule.Dictionary.keys(p7)
-			local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
-			local CurrentUserId1 = nil
+			local Text1 = nil
 			
-			if CurrentUserId == "" then
-				local LocalPlayerUserId = GetLocalPlayerUserIdFunction()
-				CurrentUserId1 = if LocalPlayerUserId then tostring(LocalPlayerUserId) else ""
+			if FFlagFriendSortedByPresenceSignalsImplementation then
+				local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
+				
+				if CurrentUserId == "" then
+					local LocalPlayerUserId = GetLocalPlayerUserIdFunction()
+					Text1 = if LocalPlayerUserId then tostring(LocalPlayerUserId) else ""
+				else
+					Text1 = CurrentUserId
+				end
 			else
-				CurrentUserId1 = CurrentUserId
+				Text1 = Text
 			end
-			return RequestsModule.MultiGetFriendshipStatuses(CurrentUserId1, KeysResult):andThen(function(Result)
+			return RequestsModule.MultiGetFriendshipStatuses(Text1, KeysResult):andThen(function(Result)
 				-- upvalues: MapFriendshipStatusToEnumModule (upval)
 				local t = {}
 				
@@ -334,18 +350,23 @@ return function()
 		cache = DataCacheModule3,
 		queueProcessDelaySec = game:GetFastInt("FriendsStoreProcessDelaySec"),
 		fetchFn = function(p8)
-			-- upvalues: CryoModule (upval), LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval), RequestsModule (upval), MapFriendshipStatusToEnumModule (upval), DataCacheModule1 (copy)
+			-- upvalues: CryoModule (upval), FFlagFriendSortedByPresenceSignalsImplementation (upval), LocalUserIdStore (upval), GetLocalPlayerUserIdFunction (upval), Text (copy), RequestsModule (upval), MapFriendshipStatusToEnumModule (upval), DataCacheModule1 (copy)
 			local KeysResult = CryoModule.Dictionary.keys(p8)
-			local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
-			local CurrentUserId1 = nil
+			local Text1 = nil
 			
-			if CurrentUserId == "" then
-				local LocalPlayerUserId = GetLocalPlayerUserIdFunction()
-				CurrentUserId1 = if LocalPlayerUserId then tostring(LocalPlayerUserId) else ""
+			if FFlagFriendSortedByPresenceSignalsImplementation then
+				local CurrentUserId = LocalUserIdStore.getCurrentUserId(false)
+				
+				if CurrentUserId == "" then
+					local LocalPlayerUserId = GetLocalPlayerUserIdFunction()
+					Text1 = if LocalPlayerUserId then tostring(LocalPlayerUserId) else ""
+				else
+					Text1 = CurrentUserId
+				end
 			else
-				CurrentUserId1 = CurrentUserId
+				Text1 = Text
 			end
-			return RequestsModule.MultiGetFriendshipStatuses(CurrentUserId1, KeysResult):andThen(function(Result)
+			return RequestsModule.MultiGetFriendshipStatuses(Text1, KeysResult):andThen(function(Result)
 				-- upvalues: MapFriendshipStatusToEnumModule (upval)
 				local t = {}
 				
@@ -821,8 +842,10 @@ return function()
 			end
 		end,
 		RequestFriendship = function(p13, p14, p15, p16)
-			-- upvalues: RequestsModule (upval), DataCacheModule3 (copy), UpdateIsFriendsWith (copy)
-			return (if p15 and p15.isContact then RequestsModule.RequestFriendshipFromContactId(p13, p16) else RequestsModule.RequestFriendshipFromUserId(p13, p14, p16)):andThen(function()
+			-- upvalues: FFlagEnableFriendsStoreChallengeInterceptor (upval), RequestsModule (upval), DataCacheModule3 (copy), UpdateIsFriendsWith (copy)
+			local v1 = if FFlagEnableFriendsStoreChallengeInterceptor then p16 else nil
+			
+			return (if p15 and p15.isContact then RequestsModule.RequestFriendshipFromContactId(p13, v1) else RequestsModule.RequestFriendshipFromUserId(p13, p14, v1)):andThen(function()
 				-- upvalues: p13 (copy), DataCacheModule3 (upval), UpdateIsFriendsWith (upval)
 				local FriendRequestSent = Enum.FriendStatus.FriendRequestSent
 				DataCacheModule3.replaceItem(p13, FriendRequestSent)

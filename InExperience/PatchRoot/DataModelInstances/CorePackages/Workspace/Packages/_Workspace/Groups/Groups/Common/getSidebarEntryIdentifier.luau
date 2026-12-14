@@ -1,8 +1,10 @@
-﻿local Groups = script:FindFirstAncestor("Groups")
-local _ = require(Groups.Parent.Signals)
-local GetSavedEntryIdentifierModule = require(Groups.Common.getSavedEntryIdentifier)
+﻿local Parent = script:FindFirstAncestor("Groups").Parent
+local _ = require(Parent.Signals)
+local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
 
 return function(p1, p2)
-	-- upvalues: GetSavedEntryIdentifierModule (copy)
-	return GetSavedEntryIdentifierModule(p1, "groupSidebar", p2)
+	-- upvalues: SduiSharedUtilitiesModule (copy)
+	local SduiApiStore = SduiSharedUtilitiesModule.getSduiApiStore()
+	
+	return if SduiApiStore.getRootConfig(p1, p2, `{p1}_groupSidebar`) == nil and SduiApiStore.getRootConfig(p1, p2, p1) ~= nil then nil else "groupSidebar"
 end

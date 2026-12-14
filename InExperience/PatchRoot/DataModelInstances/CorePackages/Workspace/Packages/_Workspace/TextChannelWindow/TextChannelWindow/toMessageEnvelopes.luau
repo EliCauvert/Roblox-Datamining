@@ -5,24 +5,19 @@ local PlainTextContentModelModule = require(Parent.ChatUIPrimitives.PlainTextCon
 local PresetContentModelModule = require(Parent.ChatUIPrimitives.PresetContentModel)
 local SystemContentModelModule = require(Parent.ChatUIPrimitives.SystemContentModel)
 local _ = require(Parent.ChatUIPrimitives)
-local FFlagExpChatTextChannelWindowPlayerRoles = require(Parent.SharedFlags).FFlagExpChatTextChannelWindowPlayerRoles
 local _ = require(script.Parent.Message)
 local StripRichTextModule = require(script.Parent.stripRichText)
 local UnescapeRichTextModule = require(script.Parent.unescapeRichText)
 
 local function _(p1)
-	-- upvalues: StripRichTextModule (copy), FFlagExpChatTextChannelWindowPlayerRoles (copy)
+	-- upvalues: StripRichTextModule (copy)
 	if p1.senderUserId == nil then
 		return nil
 	else
 		local PrefixText = p1.prefixText
 		local Replaced: string = if PrefixText == nil then "" else string.gsub(string.gsub(StripRichTextModule(PrefixText), "^%s+", ""), "[%s:]+$", "")
 		
-		return if Replaced == "" then nil else {
-			userId = p1.senderUserId,
-			displayName = Replaced,
-			roles = if FFlagExpChatTextChannelWindowPlayerRoles then p1.roles else nil
-		}
+		return if Replaced == "" then nil else { userId = p1.senderUserId, displayName = Replaced }
 	end
 end
 
@@ -58,7 +53,7 @@ local _ = function(p1)
 end
 
 local function toEnvelope(p1, SentAtUnixMilliseconds)
-	-- upvalues: SystemContentModelModule (copy), MessageEnvelopeModelModule (copy), StripRichTextModule (copy), FFlagExpChatTextChannelWindowPlayerRoles (copy), MessageDraftModelModule (copy), UnescapeRichTextModule (copy), PresetContentModelModule (copy), plainTextContentOf (copy)
+	-- upvalues: SystemContentModelModule (copy), MessageEnvelopeModelModule (copy), StripRichTextModule (copy), MessageDraftModelModule (copy), UnescapeRichTextModule (copy), PresetContentModelModule (copy), plainTextContentOf (copy)
 	if p1.messageType ~= "user" then
 		return MessageEnvelopeModelModule.incoming({
 			author = nil,
@@ -75,11 +70,7 @@ local function toEnvelope(p1, SentAtUnixMilliseconds)
 	else
 		local PrefixText = p1.prefixText
 		local Replaced: string = if PrefixText == nil then "" else string.gsub(string.gsub(StripRichTextModule(PrefixText), "^%s+", ""), "[%s:]+$", "")
-		Author = if Replaced == "" then nil else {
-			userId = p1.senderUserId,
-			displayName = Replaced,
-			roles = if FFlagExpChatTextChannelWindowPlayerRoles then p1.roles else nil
-		}
+		Author = if Replaced == "" then nil else { userId = p1.senderUserId, displayName = Replaced }
 	end
 	if p1.status == nil then
 		local Contents = {

@@ -35,13 +35,6 @@ function PlusUpsellModule.open(p1, p2, p3, p4)
 	end
 	
 	local _ = function()
-		-- upvalues: Flag1 (ref), p4 (copy)
-		if not Flag1 and p4.onGrantChecksEnded then
-			p4.onGrantChecksEnded()
-		end
-	end
-	
-	local _ = function()
 		-- upvalues: p1 (copy), PlusUpsellModule (upval), Flag (ref), Flag1 (ref), p3 (copy), p4 (copy)
 		p1.spawn(function()
 			-- upvalues: PlusUpsellModule (upval), p1 (upval), Flag (upval), Flag1 (upval), p3 (upval), p4 (upval)
@@ -52,11 +45,7 @@ function PlusUpsellModule.open(p1, p2, p3, p4)
 					Flag1 = true
 					p1.count("subscribed", p3)
 					p4.onSubscribed()
-					
-					return
 				end
-			elseif not Flag1 and p4.onGrantChecksEnded then
-				p4.onGrantChecksEnded()
 			end
 		end)
 	end
@@ -85,7 +74,7 @@ function PlusUpsellModule.open(p1, p2, p3, p4)
 					for _ = 1, PlusUpsellModule.GrantChecks do
 						p1.wait(PlusUpsellModule.GrantCheckSeconds)
 						
-						if Flag1 then return end
+						if Flag1 then break end
 						if PlusUpsellModule.isSubscriber(p1) ~= true then
 							continue
 						end
@@ -96,10 +85,7 @@ function PlusUpsellModule.open(p1, p2, p3, p4)
 							p1.count("subscribed", p3)
 							p4.onSubscribed()
 						end
-						return
-					end
-					if not Flag1 and p4.onGrantChecksEnded then
-						p4.onGrantChecksEnded()
+						break
 					end
 				end)
 				
@@ -120,11 +106,7 @@ function PlusUpsellModule.open(p1, p2, p3, p4)
 							Flag1 = true
 							p1.count("subscribed", p3)
 							p4.onSubscribed()
-							
-							return
 						end
-					elseif not Flag1 and p4.onGrantChecksEnded then
-						p4.onGrantChecksEnded()
 					end
 				end)
 			end
@@ -151,11 +133,7 @@ function PlusUpsellModule.open(p1, p2, p3, p4)
 							Flag1 = true
 							p1.count("subscribed", p3)
 							p4.onSubscribed()
-							
-							return
 						end
-					elseif not Flag1 and p4.onGrantChecksEnded then
-						p4.onGrantChecksEnded()
 					end
 				end)
 				

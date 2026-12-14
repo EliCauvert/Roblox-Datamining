@@ -6,10 +6,7 @@ local DeviceTier = require(Parent1.Devices).DeviceTier
 local AppNavDeviceTier = game:DefineFastFlag("AppNavDeviceTier", false)
 local FFlagAppNavTelemetryLogger = require(Parent1.SharedFlags).FFlagAppNavTelemetryLogger
 local AppNavTelemetry = if FFlagAppNavTelemetryLogger then require(Parent1.Loggers).Logger:new("AppNavTelemetry") else nil
-local StandardizedFields = {
-	Enum.TelemetryStandardizedField.AddOsInfo,
-	Enum.TelemetryStandardizedField.AddSessionInfo
-}
+local StandardizedFields = { "addOSInfo", "addSessionId", "addSessionInfo" }
 local DeviceMemoryTier = if AppNavDeviceTier then DeviceTier.GetDeviceMemoryTier() else nil
 local config = {
 	eventName = "AppNav_SwitchTab",

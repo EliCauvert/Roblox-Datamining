@@ -58,66 +58,61 @@ local config = {
 		lastUpdated = { 22, 10, 25 }
 	}
 }
-local StandardizedFields = {
-	Enum.TelemetryStandardizedField.AddPlaceId,
-	Enum.TelemetryStandardizedField.AddUniverseId,
-	Enum.TelemetryStandardizedField.AddPlaySessionId
-}
 local TraversalTelemetryModule = {}
 TraversalTelemetryModule.__index = TraversalTelemetryModule
 
 function TraversalTelemetryModule.sendBackButtonActionEvent(CustomFields)
-	-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy)
+	-- upvalues: TelemetryService (copy), config (copy)
 	TelemetryService:LogEvent(config.BackButtonActions, {
-		standardizedFields = StandardizedFields,
+		standardizedFields = { "addPlaceId", "addUniverseId", "addPlaySessionId" },
 		customFields = CustomFields
 	})
 end
 
 function TraversalTelemetryModule.sendHistoryMenuButtonActionEvent(CustomFields)
-	-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy)
+	-- upvalues: TelemetryService (copy), config (copy)
 	TelemetryService:LogEvent(config.HistoryMenuButtonActions, {
-		standardizedFields = StandardizedFields,
+		standardizedFields = { "addPlaceId", "addUniverseId", "addPlaySessionId" },
 		customFields = CustomFields
 	})
 end
 
 function TraversalTelemetryModule.sendHistoryMenuItemClick(CustomFields)
-	-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy)
+	-- upvalues: TelemetryService (copy), config (copy)
 	TelemetryService:LogEvent(config.HistoryMenuItemClick, {
-		standardizedFields = StandardizedFields,
+		standardizedFields = { "addPlaceId", "addUniverseId", "addPlaySessionId" },
 		customFields = CustomFields
 	})
 end
 
 function TraversalTelemetryModule.sendHistoryMenuHistoryClick(CustomFields)
-	-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy)
+	-- upvalues: TelemetryService (copy), config (copy)
 	TelemetryService:LogEvent(config.HistoryMenuHistoryClick, {
-		standardizedFields = StandardizedFields,
+		standardizedFields = { "addPlaceId", "addUniverseId", "addPlaySessionId" },
 		customFields = CustomFields
 	})
 end
 
 function TraversalTelemetryModule.sendHistoryPageBackButtonClick(CustomFields)
-	-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy)
+	-- upvalues: TelemetryService (copy), config (copy)
 	TelemetryService:LogEvent(config.HistoryPageBackButtonClick, {
-		standardizedFields = StandardizedFields,
+		standardizedFields = { "addPlaceId", "addUniverseId", "addPlaySessionId" },
 		customFields = CustomFields
 	})
 end
 
 function TraversalTelemetryModule.sendHistoryPageExperienceTileClick(CustomFields)
-	-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy)
+	-- upvalues: TelemetryService (copy), config (copy)
 	TelemetryService:LogEvent(config.HistoryPageExperienceTileClick, {
-		standardizedFields = StandardizedFields,
+		standardizedFields = { "addPlaceId", "addUniverseId", "addPlaySessionId" },
 		customFields = CustomFields
 	})
 end
 
 function TraversalTelemetryModule.sendTeleportConfirmationActions(CustomFields)
-	-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy)
+	-- upvalues: TelemetryService (copy), config (copy)
 	TelemetryService:LogEvent(config.TeleportConfirmationActions, {
-		standardizedFields = StandardizedFields,
+		standardizedFields = { "addPlaceId", "addUniverseId", "addPlaySessionId" },
 		customFields = CustomFields
 	})
 end

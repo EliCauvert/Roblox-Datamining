@@ -2,7 +2,6 @@
 local Parent = script.Parent
 local _ = require(Parent.SduiCoreSystem)
 local FFlagHomePageRefetchOnDataHydrationAccountReset = require(Parent.SharedFlags).FFlagHomePageRefetchOnDataHydrationAccountReset
-local FFlagSduiPreloadImageClientHint = require(Parent.SharedFlags).FFlagSduiPreloadImageClientHint
 
 return {
 	["jest.config"] = script["jest.config"],
@@ -51,20 +50,12 @@ return {
 	SduiSurfaceLoadTimeTracker = require(script.SduiSurfaceLoadTimeTracker),
 	SduiPageEntryPoint = require(script.SduiPageEntryPoint),
 	SduiPageWrapperEntryPoint = require(script.SduiPageWrapperEntryPoint),
-	SduiFeedItem = require(script.SduiFeedItem),
-	SduiFeedContext = require(script.SduiFeedContext),
-	SduiFeedImpressionsDetector = require(script.SduiFeedImpressionsDetector),
-	getSpacingAfterFeedItem = require(script.getSpacingAfterFeedItem),
-	SduiVerticalFeedRules = require(script.SduiVerticalFeedRules),
-	SduiPoolLayoutStoreWiring = require(script.SduiPoolLayoutStoreWiring),
-	useFeedVideoScrollCallbacks = require(script.hooks.useFeedVideoScrollCallbacks),
 	SduiPageNavigationHeader = require(script.SduiPageNavigationHeader),
 	useScrollAwayHeaderPosition = require(script.useScrollAwayHeaderPosition),
 	SduiFeatureEntryPoint = require(script.SduiFeatureEntryPoint),
 	getSduiTemplateStore = require(script.getSduiTemplateStore),
 	getSduiPageEntrySnackbarStore = require(script.getSduiPageEntrySnackbarStore),
 	requestTemplateImage = require(script.ImageShare.imageShareHosts).requestTemplateImage,
-	ImageShareError = require(script.ImageShare.ImageShareError),
 	isImageShareInProgress = require(script.ImageShare.imageShareHosts).isImageShareInProgress,
 	PageEntryImageShare = require(script.ImageShare.PageEntryImageShare),
 	usePageEntrySnackbar = require(script.usePageEntrySnackbar),
@@ -79,7 +70,6 @@ return {
 	SduiProtobufResponseHelpers = require(script.SduiProtobufResponseHelpers),
 	SduiPageAnalytics = require(script.SduiPageAnalytics),
 	SduiRequestConcurrencyPolicy = require(script.SduiIntegrationTypes).SduiRequestConcurrencyPolicy,
-	SduiRetryPolicy = require(script.SduiRetryPolicy),
 	SduiResponseType = require(script.SduiIntegrationTypes).SduiResponseType,
 	SduiApiStorePostConfigContentType = require(script.SduiApiStorePostConfig).SduiApiStorePostConfigContentType,
 	SduiOverlayEntryPoint = require(script.SduiOverlayEntryPoint),
@@ -89,6 +79,5 @@ return {
 	getSduiDataBinder = require(Parent.SduiCoreSystem).getSduiDataBinder,
 	streamingFeedMergeStrategy = require(script.streamingFeedMergeStrategy),
 	buildSduiCollectionInfo = require(script.buildSduiCollectionInfo),
-	getPreferredTextSizeLineBudget = require(script.getPreferredTextSizeLineBudget),
-	isRobloxContentUrl = if FFlagSduiPreloadImageClientHint then require(script.isRobloxContentUrl) else nil
+	getPreferredTextSizeLineBudget = require(script.getPreferredTextSizeLineBudget)
 }

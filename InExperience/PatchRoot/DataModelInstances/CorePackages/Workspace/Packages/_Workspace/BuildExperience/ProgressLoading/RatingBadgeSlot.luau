@@ -1,1 +1,1 @@
-﻿return (require(script.Parent.Parent.Parent.Parent._Workspace.ProgressLoading.ProgressLoading.RatingDisplay.RatingBadgeSlot))
+﻿return (require(script.Parent.Parent.Parent.Parent._Index.ProgressLoading.ProgressLoading.RatingDisplay.RatingBadgeSlot))

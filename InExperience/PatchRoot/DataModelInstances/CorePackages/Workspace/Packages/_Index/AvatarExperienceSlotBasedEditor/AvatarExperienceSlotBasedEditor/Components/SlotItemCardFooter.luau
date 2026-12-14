@@ -4,9 +4,10 @@ local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local Text = FoundationModule.Text
 local ResponsiveModule = require(Parent.Responsive)
+local FFlagAXAddTextXAlignmentProp = require(Parent.AvatarExperienceFlags).FFlagAXAddTextXAlignmentProp
 
 return function(Label)
-	-- upvalues: UseTokensFunction (copy), ResponsiveModule (copy), ReactModule (copy), Text (copy)
+	-- upvalues: UseTokensFunction (copy), ResponsiveModule (copy), ReactModule (copy), Text (copy), FFlagAXAddTextXAlignmentProp (copy)
 	local UseTokensResult = UseTokensFunction()
 	local IsUseOrientationResultMatch = ResponsiveModule.useOrientation() == ResponsiveModule.BreakpointConfig.Enum.Portrait
 	
@@ -41,7 +42,7 @@ return function(Label)
 				textStyle = UseTokensResult.Color.Content.Emphasis,
 				fontStyle = if IsUseOrientationResultMatch then UseTokensResult.Typography.CaptionSmall else UseTokensResult.Typography.CaptionMedium,
 				Text = Label.title,
-				TextXAlignment = if Label.TextXAlignment then Label.TextXAlignment else Enum.TextXAlignment.Left,
+				TextXAlignment = if FFlagAXAddTextXAlignmentProp and Label.TextXAlignment then Label.TextXAlignment else Enum.TextXAlignment.Left,
 				Size = UDim2.fromScale(1, 0),
 				AutomaticSize = Enum.AutomaticSize.Y,
 				TextTruncate = Enum.TextTruncate.SplitWord

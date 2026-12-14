@@ -80,12 +80,17 @@
 		CannotSendDaysText = "Feature.InExperienceIntervention.Description.CannotSendDays",
 		TextChatSuspensionText = "Feature.InExperienceIntervention.Heading.TextChatSuspension",
 		MayLoseAccessText = "Feature.InExperienceIntervention.Description.MayLoseAccess",
+		CantUsePartyChatText = "Feature.InExperienceIntervention.Description.CantUsePartyChat",
+		PartyChatMayBeSuspendedText = "Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended",
+		DontSharePersonalInformationText = "Feature.InExperienceIntervention.Heading.DontSharePersonalInformation",
+		PartyChatSuspendedText = "Feature.InExperienceIntervention.Heading.PartyChatSuspended",
 		EndsOnText = "Feature.InExperienceIntervention.Label.EndsOn",
 		CompleteText = "Feature.InExperienceIntervention.Label.Complete",
 		ReportMistakeText = "Feature.NotApproved.Action.ReportMistake",
 		ReasonText = "Feature.NotApproved.Label.Reason",
 		ModeratorNoteLabel = "Feature.NotApproved.Label.ModeratorNote",
 		OkText = "Feature.AppealsPortal.Action.OK",
+		AppealsPortalTitleText = "Feature.AppealsPortal.Label.ReportAndAppeals",
 		AccountStatusTitleText = "Feature.SafetyDashboard.Heading.AccountStatus.V2"
 	}
 }

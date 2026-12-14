@@ -3,8 +3,6 @@ local Parent = BuildExperience.Parent
 local _ = require(BuildExperience.Components.ModelPicker.ModelPickerTypes)
 local FFlagBuildExperienceModelPickerModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPicker)
 local FFlagBuildChatPasteAsAttachmentModule = require(BuildExperience.Flags.FFlagBuildChatPasteAsAttachment)
-local FFlagBuildChatAttachPhotosModule = require(BuildExperience.Flags.FFlagBuildChatAttachPhotos)
-local FFlagBuildChatAttachTextFilesModule = require(BuildExperience.Flags.FFlagBuildChatAttachTextFiles)
 local FFlagBuildExperienceLibrary = require(Parent.SharedFlags).FFlagBuildExperienceLibrary
 local FoundationModule = require(Parent.Foundation)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
@@ -20,20 +18,17 @@ local BuyMoreRobuxCardModule = require(BuildExperience.Components.Chat.BuyMoreRo
 local _ = require(script.Parent.useChatSheetFundingRecovery)
 local BuildPillMenuPageHostModule = require(BuildExperience.Components.BuildPillMenu.BuildPillMenuPageHost)
 local ChatActionsModule = require(BuildExperience.Components.Chat.ChatActions)
-local _ = require(BuildExperience.Components.Chat.createComposerDictationTelemetry)
 local ChatCardEmphasisProviderModule = require(BuildExperience.Components.Chat.ChatCardEmphasis.ChatCardEmphasisProvider)
 local ChatMessageListModule = require(BuildExperience.Components.Chat.ChatMessageList)
 local ChatPermissionsContextModule = require(BuildExperience.Chat.ChatPermissionsContext)
 local ChatScrollAnchorContextModule = require(BuildExperience.Chat.ChatScrollAnchorContext)
 local _ = require(BuildExperience.Chat.chatTypes)
-local _ = require(BuildExperience.PromptQueue.PromptQueueUiTypes)
 local ChatConstantsModule = require(BuildExperience.Chat.chatConstants)
-local FFlagBuildExperienceFTUXLandingCardModule = require(BuildExperience.Flags.FFlagBuildExperienceFTUXLandingCard)
-local AnswerFormContainerModule = require(BuildExperience.Components.AnswerForm.AnswerFormContainer)
+local FFlagBuildExperienceAnswerFormModule = require(BuildExperience.Flags.FFlagBuildExperienceAnswerForm)
+local AnswerFormContainerModule = if FFlagBuildExperienceAnswerFormModule then require(BuildExperience.Components.AnswerForm.AnswerFormContainer) else nil
 local _ = require(BuildExperience.Chat.useChatSessionCore)
 local FFlagBuildExperienceMonetizationNativeUIModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationNativeUI)
-local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
-local ChatSessionTelemetryGranularityContextModule = if FFlagBuildChatAttachmentTelemetryModule then require(BuildExperience.Chat.ChatSessionTelemetryGranularityContext) else nil
+local FFlagBuildExperienceChatCardEmphasisModule = require(BuildExperience.Flags.FFlagBuildExperienceChatCardEmphasis)
 local FFlagBuildExperienceInGameShell = require(Parent.SharedFlags).FFlagBuildExperienceInGameShell
 local FFlagBuildExperienceInGameShellComposer = require(Parent.SharedFlags).FFlagBuildExperienceInGameShellComposer
 local FFlagBuildExperienceChatAccordionScrollAnchorModule = require(BuildExperience.Flags.FFlagBuildExperienceChatAccordionScrollAnchor)
@@ -96,8 +91,8 @@ local function ChatSheetContent(p1)
 end
 
 return function(p1)
-	-- upvalues: Sheet (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), UseTokensFunction (copy), ReactModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), ReactUtilsModule (copy), ChatMessageListModule (copy), BuildEmptyStateModule (copy), FFlagBuildExperienceFTUXLandingCardModule (copy), FFlagBuildExperienceModelPickerModule (copy), BuyMoreRobuxCardModule (copy), AnswerFormContainerModule (copy), ChatConstantsModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FFlagBuildCheckGamePermissionsModule (copy), ChatPermissionsContextModule (copy), View (copy), FFlagBuildExperienceLibrary (copy), ChatActionsModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildChatSheetComposerOnlyBeforeFirstPromptModule (copy), DialogSize (copy), ChatSheetContent (copy), BuildPillMenuPageHostModule (copy), FFlagBuildExperienceInGameShell (copy), BuildPillMenuPortalModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), ChatSessionTelemetryGranularityContextModule (copy), ChatCardEmphasisProviderModule (copy)
-	local HasAnswerForm = p1.answerForm ~= nil
+	-- upvalues: FFlagBuildExperienceAnswerFormModule (copy), Sheet (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), UseTokensFunction (copy), ReactModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), ReactUtilsModule (copy), ChatMessageListModule (copy), BuildEmptyStateModule (copy), FFlagBuildExperienceModelPickerModule (copy), BuyMoreRobuxCardModule (copy), AnswerFormContainerModule (copy), ChatConstantsModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FFlagBuildCheckGamePermissionsModule (copy), ChatPermissionsContextModule (copy), View (copy), FFlagBuildExperienceLibrary (copy), ChatActionsModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), FFlagBuildExperienceInGameShellComposer (copy), FFlagBuildChatSheetComposerOnlyBeforeFirstPromptModule (copy), DialogSize (copy), ChatSheetContent (copy), BuildPillMenuPageHostModule (copy), FFlagBuildExperienceInGameShell (copy), BuildPillMenuPortalModule (copy), FFlagBuildExperienceChatCardEmphasisModule (copy), ChatCardEmphasisProviderModule (copy)
+	local HasAnswerForm: boolean = FFlagBuildExperienceAnswerFormModule and p1.answerForm ~= nil
 	local SheetComponent = p1.sheetComponent or Sheet
 	local UseLocalizationResult = UseLocalizationFunction({
 		composerPlaceholder = LocalizationStringsModule.CHAT_COMPOSER_PLACEHOLDER
@@ -131,7 +126,7 @@ return function(p1)
 		messages = p1.messages,
 		clockBinding = p1.clockBinding,
 		localToolActions = p1.localToolActions,
-		emptyState = if HasAnswerForm then nil else ReactModule.createElement(BuildEmptyStateModule, if FFlagBuildExperienceFTUXLandingCardModule then { isNewBuildUser = p1.isNewBuildUser } else nil),
+		emptyState = if HasAnswerForm then nil else ReactModule.createElement(BuildEmptyStateModule),
 		isHistoryLoading = p1.isHistoryLoading,
 		onPlaytest = p1.onPlaytest,
 		isPlaytestLoading = p1.isPlaytestLoading
@@ -196,9 +191,7 @@ return function(p1)
 		isSendBlocked = p1.isComposerSendBlocked,
 		tracksExternalText = p1.tracksExternalComposerText,
 		resourceAttachments = p1.composerResourceAttachments,
-		onAddPastedText = if FFlagBuildChatPasteAsAttachmentModule then p1.onAddComposerPastedText else nil,
-		onAddPickedTextFiles = if FFlagBuildChatAttachTextFilesModule then p1.onAddComposerPickedTextFiles else nil,
-		onAddPickedImages = if FFlagBuildChatAttachPhotosModule then p1.onAddComposerPickedImages else nil,
+		onAddResourceAttachment = if FFlagBuildChatPasteAsAttachmentModule then p1.onAddComposerResourceAttachment else nil,
 		onRemoveResourceAttachment = p1.onRemoveComposerResourceAttachment,
 		onActivateResourceAttachment = p1.onActivateComposerResourceAttachment,
 		placeholder = UseLocalizationResult.composerPlaceholder,
@@ -208,13 +201,10 @@ return function(p1)
 		canSendWhileResponding = p1.canSendWhileResponding,
 		allowsTypingWhileResponding = p1.allowsComposerTypingWhileResponding,
 		isReadOnly = p1.isChatReadOnly,
-		dictationSurface = p1.dictationSurface,
-		getDictationTelemetryGranularity = p1.getDictationTelemetryGranularity,
 		onSelectionActivated = if FFlagBuildExperienceInGameShellComposer then p1.onComposerSelectionActivated else nil,
 		onCaptureActivated = if FFlagBuildExperienceInGameShellComposer then p1.onComposerCaptureActivated else nil,
 		onSend = p1.onSend,
-		onStop = p1.onStop,
-		promptQueue = p1.promptQueue
+		onStop = p1.onStop
 	})
 	local Element3 = ReactModule.createElement(SheetComponent.Root, {
 		ref = UseComposedRefResult,
@@ -247,8 +237,5 @@ return function(p1)
 		})
 	})
 	
-	if FFlagBuildChatAttachmentTelemetryModule and p1.getDictationTelemetryGranularity ~= nil then
-		Element3 = ReactModule.createElement(ChatSessionTelemetryGranularityContextModule.Provider, { value = p1.getDictationTelemetryGranularity }, Element3)
-	end
-	return ReactModule.createElement(ChatCardEmphasisProviderModule, nil, Element3)
+	return if FFlagBuildExperienceChatCardEmphasisModule then ReactModule.createElement(ChatCardEmphasisProviderModule, nil, Element3) else Element3
 end

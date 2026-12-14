@@ -5,13 +5,14 @@ local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local SduiActionType = SduiCoreSystemModule.SduiActionType
 local FriendsStore = require(Parent.DataHydration).Friends.FriendsStore
 local FriendsStoreChallengeNetworkModule = require(SocialServerDrivenUi.Networking.friendsStoreChallengeNetwork)
+local FFlagEnableFriendsStoreChallengeInterceptor = require(Parent.SharedFlags).FFlagEnableFriendsStoreChallengeInterceptor
 local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
 local FirePlayerFriendAddTelemetryModule = require(SocialServerDrivenUi.Analytics.firePlayerFriendAddTelemetry)
 local FFlagSduiSearchPeoplePlayerTileTelemetry = require(Parent.SharedFlags).FFlagSduiSearchPeoplePlayerTileTelemetry
 local RawValueResult = require(Parent.FriendsNetworking).Enums.FriendshipOriginSourceType.PlayerSearch.rawValue()
 
 return function(p1, p2, p3)
-	-- upvalues: SduiErrorType (copy), SduiActionType (copy), RawValueResult (copy), FriendsStore (copy), FriendsStoreChallengeNetworkModule (copy), SetCurrentToastMessageFunction (copy), FFlagSduiSearchPeoplePlayerTileTelemetry (copy), FirePlayerFriendAddTelemetryModule (copy)
+	-- upvalues: SduiErrorType (copy), SduiActionType (copy), RawValueResult (copy), FriendsStore (copy), FFlagEnableFriendsStoreChallengeInterceptor (copy), FriendsStoreChallengeNetworkModule (copy), SetCurrentToastMessageFunction (copy), FFlagSduiSearchPeoplePlayerTileTelemetry (copy), FirePlayerFriendAddTelemetryModule (copy)
 	local ActionParams = p1 and p1.actionParams or nil
 	
 	if ActionParams == nil then
@@ -34,7 +35,7 @@ return function(p1, p2, p3)
 		return
 	end
 	local Source = ActionParams.source
-	FriendsStore.get().RequestFriendship(TargetUserId, if typeof(Source) == "string" and Source ~= "" then Source else RawValueResult, nil, FriendsStoreChallengeNetworkModule):andThen(function()
+	FriendsStore.get().RequestFriendship(TargetUserId, if typeof(Source) == "string" and Source ~= "" then Source else RawValueResult, nil, if FFlagEnableFriendsStoreChallengeInterceptor then FriendsStoreChallengeNetworkModule else nil):andThen(function()
 		-- upvalues: p3 (copy), SetCurrentToastMessageFunction (upval)
 		p3.dependencies.dispatch(SetCurrentToastMessageFunction({
 			toastMessage = "Feature.Friends.Action.FriendRequestSent",

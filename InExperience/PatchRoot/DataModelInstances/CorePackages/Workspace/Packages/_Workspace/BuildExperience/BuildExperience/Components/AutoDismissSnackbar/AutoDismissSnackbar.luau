@@ -25,7 +25,6 @@ return function(p1)
 		AnchorPoint = Vector2.new(0.5, 1),
 		Position = UDim2.new(0.5, 0, 1, -UseTokensResult.Padding.XLarge),
 		title = p1.title,
-		action = p1.action,
 		onClose = if IsUsePreferredInputResultMatch then nil else p1.onClose,
 		testId = p1.testId
 	}), UseOverlayResult)

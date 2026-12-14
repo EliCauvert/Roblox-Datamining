@@ -8,6 +8,9 @@ local SignalsReactModule = require(Parent.SignalsReact)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local UserProfilesModule = require(Parent.UserProfiles)
+local MyFriendsNetworkingModule = require(UserRelationshipModals.Networking.myFriendsNetworking)
+local FriendshipOriginSourceType = require(Parent.FriendsNetworking).Enums.FriendshipOriginSourceType
+local FFlagMigrateFriendshipStatusesRemainingActions = require(Parent.SharedFlags).FFlagMigrateFriendshipStatusesRemainingActions
 local GetResult = require(Parent.DataHydration).Friends.FriendsStore.get()
 local Enums = require(Parent.DataHydration).Friends.Enums
 local AnalyticsModule = require(UserRelationshipModals.Analytics)
@@ -26,7 +29,7 @@ end
 local GetResult1 = UserProfilesModule.Stores.UserProfileStore.get()
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), UseLocalUserIdFunction (copy), AnalyticsModule (copy), UseEffectFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), SignalsModule (copy), GetResult1 (copy), SignalsReactModule (copy), Players (copy), GetResult (copy), Enums (copy), PromptFriendRequestModalModule (copy)
+	-- upvalues: UseDispatchFunction (copy), UseLocalUserIdFunction (copy), AnalyticsModule (copy), UseEffectFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), SignalsModule (copy), GetResult1 (copy), SignalsReactModule (copy), Players (copy), FFlagMigrateFriendshipStatusesRemainingActions (copy), GetResult (copy), Enums (copy), MyFriendsNetworkingModule (copy), FriendshipOriginSourceType (copy), PromptFriendRequestModalModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local FireAnalyticsEventFunction = AnalyticsModule.useUserRelationshipModalAnalytics(AnalyticsModule.RelationshipTypes.Friends, tonumber(UseLocalUserIdResult) or 0, p1.userId).fireAnalyticsEvent
@@ -63,12 +66,16 @@ return function(p1)
 			p1.onClose()
 		end,
 		onSendClicked = ReactModule.useCallback(function()
-			-- upvalues: FireAnalyticsEventFunction (copy), AnalyticsModule (upval), Players (upval), p1 (copy), UseLocalizationResult (copy), GetResult (upval), Enums (upval)
+			-- upvalues: FireAnalyticsEventFunction (copy), AnalyticsModule (upval), Players (upval), p1 (copy), UseLocalizationResult (copy), FFlagMigrateFriendshipStatusesRemainingActions (upval), GetResult (upval), Enums (upval), UseDispatchResult (copy), MyFriendsNetworkingModule (upval), UseLocalUserIdResult (copy), FriendshipOriginSourceType (upval)
 			FireAnalyticsEventFunction(AnalyticsModule.EventNames.CreateActionPressed)
 			local Player = Players:GetPlayerByUserId(p1.userId)
 			
 			if Players.LocalPlayer == nil or Player == nil then
-				GetResult.RequestFriendship(tostring(p1.userId), Enums.FriendshipOriginSourceType.InGame):andThen(function()
+				(if FFlagMigrateFriendshipStatusesRemainingActions then GetResult.RequestFriendship(tostring(p1.userId), Enums.FriendshipOriginSourceType.InGame) else UseDispatchResult(MyFriendsNetworkingModule.RequestFriendshipFromUserId.API({
+					currentUserId = UseLocalUserIdResult,
+					targetUserId = tostring(p1.userId),
+					friendshipOriginSourceType = FriendshipOriginSourceType.InGame.rawValue()
+				}))):andThen(function()
 					-- upvalues: UseLocalizationResult (upval)
 					triggerToast(UseLocalizationResult.friendRequestSent)
 				end):catch(function(_)

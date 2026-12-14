@@ -1,12 +1,11 @@
 ﻿local Parent = script:FindFirstAncestor("DataHydration").Parent
 local UrlBase = require(Parent.UrlBuilder).UrlBase
-local FFlagDataHydrationAccountReset = require(Parent.SharedFlags).FFlagDataHydrationAccountReset
+local FFlagBuildExperienceModelPickerData = require(Parent.SharedFlags).FFlagBuildExperienceModelPickerData
 local _ = require(script.Parent.Parent.Types.model)
 local MyStatsExperienceStatsPath = game:DefineFastString("MyStatsExperienceStatsPath", "/my-stats-service/v1")
 
 return {
 	ProtocolVersion = 2,
-	QueueClientMarker = "v1",
 	CapRtnNamespace = "AssistantPlugin",
 	acpUrl = function(): string
 		-- upvalues: UrlBase (copy), MyStatsExperienceStatsPath (copy)
@@ -28,8 +27,6 @@ return {
 		UnreadSummary = "_roblox/unread/summary",
 		UnreadList = "_roblox/unread/list",
 		UnreadAck = "_roblox/unread/ack",
-		QueueGet = "_roblox/queue/get",
-		QueueApply = "_roblox/queue/apply",
 		AdCampaignEligibility = "_roblox/ad_campaign/eligibility",
 		AdCampaignCheckFunds = "_roblox/ad_campaign/check_funds",
 		AdCampaignCreate = "_roblox/ad_campaign/create",
@@ -65,7 +62,7 @@ return {
 		end
 	end,
 	buildSessionNewWireParams = function(_roblox)
-		-- upvalues: FFlagDataHydrationAccountReset (copy)
+		-- upvalues: FFlagBuildExperienceModelPickerData (copy)
 		local config = {
 			universeId = _roblox.project.universeId,
 			placeId = _roblox.project.placeId
@@ -74,7 +71,7 @@ return {
 		if _roblox.experiment ~= nil then
 			config.experiment = _roblox.experiment
 		end
-		if FFlagDataHydrationAccountReset and _roblox.model ~= nil then
+		if FFlagBuildExperienceModelPickerData and _roblox.model ~= nil then
 			config.model = _roblox.model
 		end
 		if _roblox.application ~= nil then
@@ -90,10 +87,10 @@ return {
 		}
 	end,
 	buildSessionPromptWireParams = function(p1)
-		-- upvalues: FFlagDataHydrationAccountReset (copy)
+		-- upvalues: FFlagBuildExperienceModelPickerData (copy)
 		local config = { sessionId = p1.sessionId, prompt = p1.prompt }
 		
-		if FFlagDataHydrationAccountReset and (p1.model ~= nil or p1.experiment ~= nil) then
+		if FFlagBuildExperienceModelPickerData and (p1.model ~= nil or p1.experiment ~= nil) then
 			local T = if p1.meta == nil then {} else table.clone(p1.meta)
 			local T1 = if T._roblox == nil then {} else table.clone(T._roblox)
 			

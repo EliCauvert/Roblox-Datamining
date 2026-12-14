@@ -11,7 +11,6 @@ local Text = FoundationModule.Text
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local IconName = FoundationModule.Enums.IconName
 local IconSize = FoundationModule.Enums.IconSize
-local SpatialLayer = FoundationModule.Enums.SpatialLayer
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local FocusNavigatorWrapperModule = require(script.Parent.FocusNavigatorWrapper)
@@ -113,7 +112,7 @@ local function createStackedLayout(p1, XOffset, YOffset)
 end
 
 local function EditProfileImageBody(p1)
-	-- upvalues: UseTokensFunction (copy), UseGuiInsetFunction (copy), TextKeysModule (copy), FFlagProfileFramesUpsellFreeTrialModule (copy), UseLocalizationFunction (copy), UseEditProfileImageLayoutFunction (copy), FFlagSplitPaneProfileEditFillPane (copy), UseEditProfileImageViewModelModule (copy), FFlagEditProfileImageR15UpgradePrompt (copy), ReactModule (copy), EditProfileImageAnalyticsModule (copy), EnumsModule (copy), RobloxPlusUpsellBanner (copy), renderFramesPlusUpsellBanner (copy), FramesPlusUpsellBarModule (copy), ConstantsModule (copy), AssetGridScrollSectionModule (copy), IconName (copy), View (copy), ExpandedEmotesGridContentModule (copy), CombinedCarouselsContentModule (copy), EditProfileImageFooterModule (copy), RotatableAvatarPreviewModule (copy), IconButton (copy), IconSize (copy), ButtonVariant (copy), FoundationModule (copy), SpatialLayer (copy), Text (copy), createSplitLayout (copy), createStackedLayout (copy), FocusNavigatorWrapperModule (copy), RoactNavigationModule (copy), FFlagAXEnableProfileTab (copy)
+	-- upvalues: UseTokensFunction (copy), UseGuiInsetFunction (copy), TextKeysModule (copy), FFlagProfileFramesUpsellFreeTrialModule (copy), UseLocalizationFunction (copy), UseEditProfileImageLayoutFunction (copy), FFlagSplitPaneProfileEditFillPane (copy), UseEditProfileImageViewModelModule (copy), FFlagEditProfileImageR15UpgradePrompt (copy), ReactModule (copy), EditProfileImageAnalyticsModule (copy), EnumsModule (copy), RobloxPlusUpsellBanner (copy), renderFramesPlusUpsellBanner (copy), FramesPlusUpsellBarModule (copy), ConstantsModule (copy), AssetGridScrollSectionModule (copy), IconName (copy), View (copy), ExpandedEmotesGridContentModule (copy), CombinedCarouselsContentModule (copy), EditProfileImageFooterModule (copy), RotatableAvatarPreviewModule (copy), IconButton (copy), IconSize (copy), ButtonVariant (copy), FoundationModule (copy), Text (copy), createSplitLayout (copy), createStackedLayout (copy), FocusNavigatorWrapperModule (copy), RoactNavigationModule (copy), FFlagAXEnableProfileTab (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseGuiInsetResult = UseGuiInsetFunction()
 	local config = { editProfilePicture = TextKeysModule.EditProfilePicture }
@@ -307,7 +306,7 @@ local function EditProfileImageBody(p1)
 			LayoutOrder = 1,
 			ref = Navigation.closeButtonRef
 		}, {
-			Bar = ReactModule.createElement(HeaderBar.Root, { spatialLayer = SpatialLayer.Base }, {
+			Bar = ReactModule.createElement(HeaderBar.Root, nil, {
 				Leading = ReactModule.createElement(HeaderBar.Leading, nil, {
 					Actions = ReactModule.createElement(HeaderBar.Actions, {
 						actions = {

@@ -73,15 +73,13 @@ return {
 		SquadAcceptJoinRequest = "SquadAcceptJoinRequest",
 		SquadStartPartyPrompt = "SquadStartPartyPrompt",
 		SquadNudgeInvite = "SquadNudgeInvite",
-		SquadPartyInvitePrompt = "SquadPartyInvitePrompt",
 		NudgeForInviterSquad = "NudgeForInviterSquad",
 		PromptUserToRequest = "PromptUserToRequest",
 		RequestToJoinParty = "RequestToJoinParty",
 		ClientNotification = "ClientNotification",
 		FriendRequestReceived = "FriendRequestReceived",
 		SecurityAlert = "SecurityAlert",
-		VoiceCallReceived = "VoiceCallReceived",
-		PresenceOnlineToast = "PresenceOnlineToast"
+		VoiceCallReceived = "VoiceCallReceived"
 	},
 	SnoozeActionEnum = { Mute = "Mute", Unmute = "Unmute" }
 }

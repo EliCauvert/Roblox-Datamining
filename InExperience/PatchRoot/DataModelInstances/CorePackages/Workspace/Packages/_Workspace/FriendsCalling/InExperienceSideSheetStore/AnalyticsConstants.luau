@@ -1,1 +1,0 @@
-﻿return require(script.Parent.Parent.Parent.Parent._Index.InExperienceSideSheetStore.InExperienceSideSheetStore.Analytics.AnalyticsConstants)

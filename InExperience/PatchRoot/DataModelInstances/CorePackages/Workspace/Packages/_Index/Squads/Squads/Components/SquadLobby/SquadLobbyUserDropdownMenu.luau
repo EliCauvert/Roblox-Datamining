@@ -10,15 +10,18 @@ local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local SquadPartySheetActionEnumModule = require(Squads.Enums.SquadPartySheetActionEnum)
 local _ = require(Squads.Common.ModelTypes)
 local Cryo = DependenciesModule.Cryo
+local PresenceType = DependenciesModule.RoduxPresence.Enums.PresenceType
 local React = DependenciesModule.React
 local SharedFlags = DependenciesModule.SharedFlags
-local UseGetPresenceByUserIdFunction = require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId
-local PresenceType = require(Parent.DataHydration).Presence.PresenceEnums.PresenceType
+local FFlagSquadsPresenceStoreMigration = require(Parent.SquadsCore.Flags).FFlagSquadsPresenceStoreMigration
+local UseGetPresenceByUserId = if FFlagSquadsPresenceStoreMigration then require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId else nil
+local PresenceType1 = if FFlagSquadsPresenceStoreMigration then require(Parent.DataHydration).Presence.PresenceEnums.PresenceType else nil
 local Images = UIBloxModule.App.ImageSet.Images
 local ModalBottomSheet = UIBloxModule.ModalBottomSheet
 local UseDispatchFunction = DependenciesModule.Hooks.useDispatch
 local UseLocalizationFunction = DependenciesModule.Hooks.useLocalization
 local UseStoreFunction = DependenciesModule.Hooks.useStore
+local UseSelectorFunction = DependenciesModule.Hooks.useSelector
 local UseBackgroundExperienceFunction = CrossExperienceVoiceModule.Hooks.useBackgroundExperience
 local UseParticipantsFunction = CrossExperienceVoiceModule.Hooks.useParticipants
 local UseVoiceStatusFunction = CrossExperienceVoiceModule.Hooks.useVoiceStatus
@@ -53,7 +56,7 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: Cryo (copy), config (copy), React (copy), SquadExternalContractContext (copy), UseDispatchFunction (copy), UseLocalUserIdFunction (copy), UseStoreFunction (copy), UseVoiceStatusFunction (copy), UseSquadUserDropdownMenuButtonsModule (copy), UseIsParticipantMutedLocallyFunction (copy), UseLocalizationFunction (copy), EventNamesModule (copy), SquadPartySheetActionEnumModule (copy), SquadPromptType (copy), GetFFlagEnableCrossExpVoiceFunction (copy), UseBackgroundExperienceFunction (copy), UseParticipantsFunction (copy), UseGetPresenceByUserIdFunction (copy), PresenceType (copy), GameParams (copy), FFlagSquadLaunchExperienceMobileFix (copy), SquadLocationEnum (copy), ExperienceService (copy), IconsControlsHeadphoneDeafenSmall (copy), IconsCommonPlay (copy), IconsActionsLeave (copy), IconsMenuProfile (copy), IconsActionsFeedback (copy), IconsControlsMicrophoneMute (copy), IconsControlsMicrophone (copy), Default (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), ModalBottomSheet (copy)
+	-- upvalues: Cryo (copy), config (copy), React (copy), SquadExternalContractContext (copy), UseDispatchFunction (copy), UseLocalUserIdFunction (copy), UseStoreFunction (copy), UseVoiceStatusFunction (copy), UseSquadUserDropdownMenuButtonsModule (copy), UseIsParticipantMutedLocallyFunction (copy), UseLocalizationFunction (copy), EventNamesModule (copy), SquadPartySheetActionEnumModule (copy), SquadPromptType (copy), GetFFlagEnableCrossExpVoiceFunction (copy), UseBackgroundExperienceFunction (copy), UseParticipantsFunction (copy), FFlagSquadsPresenceStoreMigration (copy), UseGetPresenceByUserId (copy), UseSelectorFunction (copy), PresenceType1 (copy), PresenceType (copy), GameParams (copy), FFlagSquadLaunchExperienceMobileFix (copy), SquadLocationEnum (copy), ExperienceService (copy), IconsControlsHeadphoneDeafenSmall (copy), IconsCommonPlay (copy), IconsActionsLeave (copy), IconsMenuProfile (copy), IconsActionsFeedback (copy), IconsControlsMicrophoneMute (copy), IconsControlsMicrophone (copy), Default (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), ModalBottomSheet (copy)
 	local UnionResult = Cryo.Dictionary.union(config, p1)
 	local UseContextResult = React.useContext(SquadExternalContractContext)
 	local UseDispatchResult = UseDispatchFunction()
@@ -141,18 +144,38 @@ return function(p1)
 			return if UseBackgroundExperienceResult then UseBackgroundExperienceResult.voiceSessionId else nil
 		end, { UseBackgroundExperienceResult })
 	end
-	local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction((tostring(UnionResult.userId)))
-	local UseMemoResult3 = React.useMemo(function(): boolean
-		-- upvalues: UseSquadUserDropdownMenuButtonsModuleResult (copy), UseGetPresenceByUserIdResult (copy), PresenceType (upval)
-		return table.find(UseSquadUserDropdownMenuButtonsModuleResult, "JoinButton") ~= nil and (UseGetPresenceByUserIdResult and (UseGetPresenceByUserIdResult.userPresenceType == PresenceType.InGame and UseGetPresenceByUserIdResult.placeId ~= ""))
+	local UseResult2 = React.useCallback(function(p2)
+		-- upvalues: UnionResult (copy)
+		return p2.Squad.Presence.byUserId[UnionResult.userId]
+	end, { UnionResult.userId })
+	local UseGetPresenceByUserIdResult = if FFlagSquadsPresenceStoreMigration then UseGetPresenceByUserId((tostring(UnionResult.userId))) else UseSelectorFunction(UseResult2)
+	local UseMemoResult3 = React.useMemo(function()
+		-- upvalues: UseSquadUserDropdownMenuButtonsModuleResult (copy), UseGetPresenceByUserIdResult (copy), FFlagSquadsPresenceStoreMigration (upval), PresenceType1 (upval), PresenceType (upval)
+		local PlaceId = false
+		
+		if table.find(UseSquadUserDropdownMenuButtonsModuleResult, "JoinButton") ~= nil then
+			PlaceId = UseGetPresenceByUserIdResult
+			
+			if PlaceId then
+				PlaceId = false
+				
+				if UseGetPresenceByUserIdResult.userPresenceType == (if FFlagSquadsPresenceStoreMigration then PresenceType1.InGame else PresenceType.InGame) then
+					if FFlagSquadsPresenceStoreMigration then
+						return UseGetPresenceByUserIdResult.placeId ~= ""
+					end
+					PlaceId = UseGetPresenceByUserIdResult.placeId
+				end
+			end
+		end
+		return PlaceId
 	end, {
 		UseGetPresenceByUserIdResult,
 		UseSquadUserDropdownMenuButtonsModuleResult
 	})
-	local UseResult2 = React.useCallback(function()
-		-- upvalues: UseMemoResult3 (copy), GameParams (upval), UnionResult (copy), UseGetPresenceByUserIdResult (copy), FFlagSquadLaunchExperienceMobileFix (upval), UseContextResult (copy), SquadLocationEnum (upval), ExperienceService (upval)
+	local UseResult3 = React.useCallback(function()
+		-- upvalues: UseMemoResult3 (copy), GameParams (upval), UnionResult (copy), FFlagSquadsPresenceStoreMigration (upval), UseGetPresenceByUserIdResult (copy), FFlagSquadLaunchExperienceMobileFix (upval), UseContextResult (copy), SquadLocationEnum (upval), ExperienceService (upval)
 		if UseMemoResult3 then
-			local FromUserIdResult = GameParams.fromUserId(UnionResult.userId, UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.placeId)
+			local FromUserIdResult = GameParams.fromUserId(UnionResult.userId, if FFlagSquadsPresenceStoreMigration then UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.placeId else UseGetPresenceByUserIdResult.placeId)
 			
 			if UnionResult.isInExperience and FFlagSquadLaunchExperienceMobileFix then
 				game:Shutdown()
@@ -167,7 +190,7 @@ return function(p1)
 		UseGetPresenceByUserIdResult
 	})
 	local UseMemoResult4 = React.useMemo(function()
-		-- upvalues: IconsControlsHeadphoneDeafenSmall (upval), UseLocalizationResult (copy), IconsCommonPlay (upval), UseResult2 (copy), IconsActionsLeave (upval), UseResult1 (copy), IconsMenuProfile (upval), UseResult (copy), IconsActionsFeedback (upval), UseLocalUserIdResult (copy), UnionResult (copy), UseMemoResult1 (ref), UseMemoResult2 (ref), UseMemoResult (ref), UseIsParticipantMutedLocallyResult (copy), IconsControlsMicrophoneMute (upval), IconsControlsMicrophone (upval), Default (upval), UseSquadUserDropdownMenuButtonsModuleResult (copy)
+		-- upvalues: IconsControlsHeadphoneDeafenSmall (upval), UseLocalizationResult (copy), IconsCommonPlay (upval), UseResult3 (copy), IconsActionsLeave (upval), UseResult1 (copy), IconsMenuProfile (upval), UseResult (copy), IconsActionsFeedback (upval), UseLocalUserIdResult (copy), UnionResult (copy), UseMemoResult1 (ref), UseMemoResult2 (ref), UseMemoResult (ref), UseIsParticipantMutedLocallyResult (copy), IconsControlsMicrophoneMute (upval), IconsControlsMicrophone (upval), Default (upval), UseSquadUserDropdownMenuButtonsModuleResult (copy)
 		local config = {
 			VoiceIneligibleButton = {
 				stayOnActivated = true,
@@ -177,7 +200,7 @@ return function(p1)
 			JoinButton = {
 				icon = IconsCommonPlay,
 				text = UseLocalizationResult.joinButtonText,
-				onActivated = UseResult2
+				onActivated = UseResult3
 			},
 			RemoveUserButton = {
 				icon = IconsActionsLeave,
@@ -246,7 +269,7 @@ return function(p1)
 		UseLocalizationResult.muteVoiceButtonText,
 		UseLocalizationResult.unmuteVoiceButtonText, UseLocalUserIdResult,
 		UseMemoResult1, UseMemoResult2, UseMemoResult, UseResult1,
-		UseSquadUserDropdownMenuButtonsModuleResult, UseResult2, UseResult,
+		UseSquadUserDropdownMenuButtonsModuleResult, UseResult3, UseResult,
 		UseIsParticipantMutedLocallyResult
 	})
 	

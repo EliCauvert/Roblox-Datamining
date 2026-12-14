@@ -110,10 +110,7 @@ return function(p1, UniverseId, PageContext)
 			end
 		end
 		TelemetryService:LogEvent(VideoBlockingTelemetryConfig, {
-			standardizedFields = {
-				Enum.TelemetryStandardizedField.AddOsInfo,
-				Enum.TelemetryStandardizedField.AddSessionInfo
-			},
+			standardizedFields = { "addOSInfo", "addSessionInfo" },
 			customFields = {
 				pageContext = PageContext,
 				universeId = UniverseId,

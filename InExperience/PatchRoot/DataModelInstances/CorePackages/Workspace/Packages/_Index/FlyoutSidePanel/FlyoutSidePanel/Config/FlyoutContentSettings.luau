@@ -14,6 +14,7 @@ local FlyoutMomentsPlaceURI = game:DefineFastString("FlyoutMomentsPlaceURI", "ro
 local FFlagEnableArgus = SharedFlagsModule.FFlagEnableArgus
 local FFlagEnableBlackbird = SharedFlagsModule.FFlagEnableBlackbird
 local FFlagEnableBlackbirdOnFlyoutMenu = SharedFlagsModule.FFlagEnableBlackbirdOnFlyoutMenu
+local FFlagFlyoutAddAdjustScreenModule = require(script.Parent.Parent.Flags.FFlagFlyoutAddAdjustScreen)
 local FFlagEnableGroupSidebarSdui = SharedFlagsModule.FFlagEnableGroupSidebarSdui
 local FFlagFlyoutSidePanelTradesEntryModule = require(script.Parent.Parent.Flags.FFlagFlyoutSidePanelTradesEntry)
 local FFlagFlyoutFilterWebViewsAndBrowserLinks = SharedFlagsModule.FFlagFlyoutFilterWebViewsAndBrowserLinks
@@ -21,7 +22,6 @@ local FFlagEnableLuaCommunityList = SharedFlagsModule.FFlagEnableLuaCommunityLis
 local FFlagFlyoutResolveItemContextOnActivationModule = require(FlyoutSidePanel.Flags.FFlagFlyoutResolveItemContextOnActivation)
 local FFlagEnableChartsInFlyout = SharedFlagsModule.FFlagEnableChartsInFlyout
 local FFlagUserLibrary = SharedFlagsModule.FFlagUserLibrary
-local FFlagRenameMessagesToInbox = SharedFlagsModule.FFlagRenameMessagesToInbox
 local CommunityListRouting = require(Parent.Groups).CommunityListRouting
 local ItemType = {
 	Favorites = "Favorites",
@@ -65,7 +65,7 @@ local ItemTextKey = {
 	[ItemType.Inventory] = "CommonUI.Features.Label.Inventory",
 	[ItemType.Connections] = "CommonUI.Features.Label.Friends",
 	[ItemType.Communities] = "CommonUI.Features.Label.Groups",
-	[ItemType.Messages] = if FFlagRenameMessagesToInbox then "CommonUI.Features.Label.Inbox" else "CommonUI.Features.Label.Messages",
+	[ItemType.Messages] = "CommonUI.Features.Label.Messages",
 	[ItemType.Settings] = "CommonUI.Features.Label.Settings",
 	[ItemType.AdjustScreen] = "CommonUI.Features.Label.AdjustScreen",
 	[ItemType.HelpAndSafety] = "CommonUI.Features.Label.HelpAndSafety",
@@ -198,7 +198,7 @@ local ItemInfo = {
 			destinationType = DestinationType.AppPage
 		}
 	},
-	[ItemType.AdjustScreen] = {
+	[ItemType.AdjustScreen] = if FFlagFlyoutAddAdjustScreenModule then {
 		itemType = ItemType.AdjustScreen,
 		textKey = ItemTextKey[ItemType.AdjustScreen],
 		icon = BuilderIconsModule.Icon.SquareDualArrowsToCorner,
@@ -206,7 +206,7 @@ local ItemInfo = {
 			appPage = AppPage.AdjustScreen,
 			destinationType = DestinationType.AppPage
 		}
-	},
+	} else nil,
 	[ItemType.HelpAndSafety] = {
 		itemType = ItemType.HelpAndSafety,
 		textKey = ItemTextKey[ItemType.HelpAndSafety],

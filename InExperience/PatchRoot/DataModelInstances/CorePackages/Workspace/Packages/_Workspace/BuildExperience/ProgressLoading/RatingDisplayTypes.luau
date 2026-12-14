@@ -1,1 +1,1 @@
-﻿return (require(script.Parent.Parent.Parent.Parent._Workspace.ProgressLoading.ProgressLoading.RatingDisplay.RatingDisplayTypes))
+﻿return (require(script.Parent.Parent.Parent.Parent._Index.ProgressLoading.ProgressLoading.RatingDisplay.RatingDisplayTypes))

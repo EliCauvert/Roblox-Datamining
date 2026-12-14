@@ -9,20 +9,19 @@ local SignalsReactModule = require(Parent.SignalsReact)
 local GetShortcutBarStatusStoreFunction = require(Parent.AppShortcutBarStore).GetShortcutBarStatusStore
 local FFlagLuaAppUseScreenFillBoundsForFrameBoundsImpressions = SharedFlagsModule.FFlagLuaAppUseScreenFillBoundsForFrameBoundsImpressions
 local FFlagLuaAppRespectClipAncestorImpressions = SharedFlagsModule.FFlagLuaAppRespectClipAncestorImpressions
-local FFlagLuaAppPersistentImpressionsSeen = SharedFlagsModule.FFlagLuaAppPersistentImpressionsSeen
 local FFlagUnifyShortcutBarFixImpressions = SharedFlagsModule.FFlagUnifyShortcutBarFixImpressions
 local FFlagOptionalNavigation = SharedFlagsModule.FFlagOptionalNavigation
 local FFlagLuaAppSduiGameDwell = SharedFlagsModule.FFlagLuaAppSduiGameDwell
 
 return function(p1)
-	-- upvalues: FFlagOptionalNavigation (copy), UseNavigationFunction (copy), FFlagUnifyShortcutBarFixImpressions (copy), SignalsReactModule (copy), GetShortcutBarStatusStoreFunction (copy), FFlagLuaAppUseScreenFillBoundsForFrameBoundsImpressions (copy), UseViewportBoundsFunction (copy), FFlagLuaAppRespectClipAncestorImpressions (copy), FFlagLuaAppPersistentImpressionsSeen (copy), FFlagLuaAppSduiGameDwell (copy), ReactModule (copy), ImpressionsTrackerWithoutNavigationModule (copy), ImpressionsTrackerModule (copy)
+	-- upvalues: FFlagOptionalNavigation (copy), UseNavigationFunction (copy), FFlagUnifyShortcutBarFixImpressions (copy), SignalsReactModule (copy), GetShortcutBarStatusStoreFunction (copy), FFlagLuaAppUseScreenFillBoundsForFrameBoundsImpressions (copy), UseViewportBoundsFunction (copy), FFlagLuaAppRespectClipAncestorImpressions (copy), FFlagLuaAppSduiGameDwell (copy), ReactModule (copy), ImpressionsTrackerWithoutNavigationModule (copy), ImpressionsTrackerModule (copy)
 	local UseNavigationResult = if FFlagOptionalNavigation then UseNavigationFunction() else nil
 	local UseSignalStateResult = if FFlagUnifyShortcutBarFixImpressions then SignalsReactModule.useSignalState(GetShortcutBarStatusStoreFunction(false).getShortcutBarReservedHeight) else nil
 	local v1 = nil
 	local UseViewportBoundsResult = nil
 	
 	if FFlagLuaAppUseScreenFillBoundsForFrameBoundsImpressions then
-		UseViewportBoundsResult, v14 = UseViewportBoundsFunction(p1.parentRef, nil, if FFlagLuaAppRespectClipAncestorImpressions then p1.respectClipAncestors else nil, if FFlagUnifyShortcutBarFixImpressions then UseSignalStateResult else nil)
+		UseViewportBoundsResult, v13 = UseViewportBoundsFunction(p1.parentRef, nil, if FFlagLuaAppRespectClipAncestorImpressions then p1.respectClipAncestors else nil, if FFlagUnifyShortcutBarFixImpressions then UseSignalStateResult else nil)
 	else
 		UseViewportBoundsResult = UseViewportBoundsFunction(p1.parentRef, nil, if FFlagLuaAppRespectClipAncestorImpressions then p1.respectClipAncestors else nil, if FFlagUnifyShortcutBarFixImpressions then UseSignalStateResult else nil)
 	end
@@ -33,8 +32,6 @@ return function(p1)
 		scrollViewPositionChangedSignal = p1.scrollViewPositionChangedSignal,
 		sendImpressions = p1.sendImpressions,
 		dataUpdatedTimestamp = p1.dataUpdatedTimestamp,
-		keepsSeenInPageRecord = if FFlagLuaAppPersistentImpressionsSeen then p1.keepsSeenInPageRecord else nil,
-		getSeenItemId = if FFlagLuaAppPersistentImpressionsSeen then p1.getSeenItemId else nil,
 		viewPortBounds = UseViewportBoundsResult,
 		viewPortFillBounds = if FFlagLuaAppUseScreenFillBoundsForFrameBoundsImpressions then v1 else nil
 	}

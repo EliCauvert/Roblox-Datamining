@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("GameJoinRatingContextParams2", false)
+﻿return game:DefineFastFlag("GameJoinRatingContextParams", false)

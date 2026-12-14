@@ -60,7 +60,6 @@ Amp.Upsell.Title.RequestSent,रिक्वेस्ट भेजी गई
 Authentication.AccountSwitch.Action.SwitchAccount,अकाउंट बदलें
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,क्विक साइन-इन
-Authentication.CrossDevice.Label.InvalidLocationError,आपकी लोकेशन का डिवाइस से मैच नहीं किया जा सका. उसी नेटवर्क पर फिर से कोशिश करें.
 Authentication.Login.Action.DownloadNow,अभी डाउनलोड करें
 Authentication.Login.Action.Leave,छोड़ें
 Authentication.Login.Action.QuickSignIn,क्विक साइन-इन करें
@@ -186,7 +185,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"हेड के�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,"बाहरी केज के बदले गए वर्टिसेज़ का {irrelevant_percent}% हिस्सा ऐक्सेसरीज़ को कवर नहीं करता है. कृपया केज को एडजस्ट करें, ताकि वह ऐक्सेसरी के आकार के मुताबिक बेहतर ढंग से फ़िट हो सके."
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name} में गलत UV वैल्यू हैं. {incorrect_uv_count} गलत UV ({unreferenced_vertex_count} रेफ़रेंस नहीं दिए गए, {non_template_uv_count} नॉन-टेम्पलेट, {duplicate_mapping_count} डुप्लिकेट मैपिंग), {unmatched_template_count} अनमैच टेम्पलेट वर्टिसेज़."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} में {degenerate_triangle_percent}% डिजेनरेट ट्रायंगल हैं.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"डायनैमिक हेड के एक्सप्रेशन की क्वॉलिटी में समस्याएँ हैं. स्क्रीन पर मौजूद बाईं आँख (विज़ुअलाइज़ेशन प्लग-इन में सिर की बाईं ओर लाल डॉट्स) बंद है : {left_eye_close}, स्क्रीन पर मौजूद दाईं आँख (विज़ुअलाइज़ेशन प्लग-इन में सिर की दाईं ओर नीले डॉट्स) बंद है : {right_eye_close}, मुँह खुला (विज़ुअलाइज़ेशन प्लग-इन में हरे डॉट्स) है : {mouth_open}, खुश : {is_happy}, उदास : {is_sad}. स्कोर जितना ज़्यादा होगा, नतीजा उतना अच्छा मिलेगा. {threshold} या इससे कम स्कोर होने पर अपलोड नहीं हो पाएगा. आँख पूरी तरह से बंद हो, तो आँख बंद होने का स्कोर 1.00 होता है और उसके मूव नहीं होने पर स्कोर 0 होता है. नेगेटिव स्कोर का मतलब है कि एक्सप्रेशन गलत दिशा में है या बहुत ज़्यादा बदल गया है. उदाहरण के लिए, आँख बहुत ज़्यादा खुल गई हो या ऊपरी पलक, निचली पलक से बहुत आगे निकल गई हो. -1.00 के स्कोर का मतलब यह भी हो सकता है कि सामान्य एक्सप्रेशन में आँख या मुँह के ऊपर और नीचे वाले डॉट्स एक ही ऊँचाई पर हैं, इसलिए इसका हिसाब नहीं लगाया जा सकता कि वे कितना खुले हुए हैं."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"इस जॉइंट कॉन्फ़िगरेशन की उम्मीद नहीं थी. कुल जॉइंट : {joint_number}, बाएँ हाथ के जॉइंट : {left_hand_joint_number}, दाएँ हाथ के जॉइंट : {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} में कुल {num_disconnected_components} कॉम्पोनेंट में से {num_small_volume_islands} छोटे डिस्कनेक्ट हुए मेश आइलैंड मौजूद हैं. कृपया फ़्लोटिंग ज्योमेट्री हटा दें.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} में नॉन-मैनिफ़ोल्ड ज्योमेट्री है. कृपया देखें कि कहीं नॉन-प्लेनर फ़ेस, आपस में कटती हुई सर्फ़ेस या दो से ज़्यादा फ़ेस द्वारा शेयर किए जाने वाले एज तो नहीं हैं."
@@ -195,7 +193,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,"मेश वर�
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,"{measureName} के लिए वैलिडेशन डेटा का हिसाब नहीं लगाया जा सका, क्योंकि इनपुट डेटा अधूरा या अमान्य था. इससे आपका अपलोड ब्लॉक नहीं होता है."
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,टेक्स्चर {textureName} थोड़ा कम मुश्किल है. हो सकता है कि टेक्स्चर में पर्याप्त जानकारी या वेरिएशन न हो.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,टेक्स्चर {textureName} का रिज़ॉल्यूशन {texture_width}x{texture_height} कम है. ज़्यादा रिज़ॉल्यूशन वाला टेक्स्चर इस्तेमाल करें.
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName} के {intersecting_tri_face_percent}% चेहरे आपस में इंटरसेक्ट हो रहे हैं, जो तय सीमा {threshold}% से ज़्यादा हैं. विज़ुअलाइज़ेशन प्लग-इन इन चेहरों को लाल रंग से आउटलाइन करता है. उनके वर्टिसेज़ को इस तरह से मूव करें कि सतह अपने ही आर-पार न जाए. केज में, यह आम तौर पर वह जगह होती है, जहाँ उसका कोई हिस्सा मुड़कर अपने ही ऊपर आ जाता है."
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName} में {intersecting_tri_face_percent}% चेहरे आपस में इंटरसेक्ट हो रहे हैं, जो तय सीमा {threshold}% से ज़्यादा हैं."
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,"{partName} में {uv_outside_bound_vert_percent}% UV वर्टिसेज़ हैं, जो [0,1] की सीमा से बाहर हैं."
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,"{partName} में {similar_vertex_percent}% मिलते-जुलते वर्टिसेज़ हैं, जो तय सीमा {threshold}% से ज़्यादा हैं."
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,'{PartName}' में ऐक्सेसरी अटैचमेंट '{AttachmentName}' को मेश की सतह के पास रखना चाहिए. मौजूदा पोज़िशन [{CurrentPosition}] मान्य क्षेत्र से बाहर है. इसे [{ClosestValidPosition}] के करीब लाएँ.
@@ -329,11 +327,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,{lowerPart} को {uppe
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,FaceControls पर InternalOverrideFACSData प्रॉपर्टी अपलोड के समय खाली होनी चाहिए.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,बेस चेहरे में आँखों के ज़रूरी फ़ीचर्स मौजूद नहीं हैं. बेस चेहरे में आँखें जोड़कर फिर से कोशिश करें.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,"बेस चेहरे में मुँह ज़रूरी है, लेकिन वह मौजूद नहीं है. बेस चेहरे में मुँह जोड़कर फिर से कोशिश करें."
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,"खुशी का एक्सप्रेशन नहीं पहचाना जा सका. मुँह के केज (विज़ुअलाइज़ेशन प्लग-इन में मौजूद हरे डॉट्स) या खुशी वाले FACS पोज़ में बदलाव करें, ताकि प्रोजेक्ट किया गया मुँह का मेश उम्मीद के मुताबिक मुड़ सके."
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,"खुशी का एक्सप्रेशन नहीं पहचाना जा सका. मुँह के केज या खुशी वाले FACS पोज़ में बदलाव करें, ताकि प्रोजेक्ट किया गया मुँह का मेश उम्मीद के मुताबिक मुड़ सके."
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,स्क्रीन पर मौजूद बाईं आँख (विज़ुअलाइज़ेशन प्लग-इन में सिर की बाईं ओर लाल डॉट्स) ठीक से बंद नहीं हो रही है. दाईं आँख के FACS कंट्रोल और संबंधित केज को चेक करें.
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,"मुँह खोलने का एक्सप्रेशन नहीं पहचाना जा सका. मुँह के केज (विज़ुअलाइज़ेशन प्लग-इन में मौजूद हरे डॉट्स) या मुँह खोलने वाले FACS पोज़ में बदलाव करें, ताकि प्रोजेक्ट किया गया मुँह का मेश उम्मीद के मुताबिक मुड़ सके."
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,"मुँह खोलने का एक्सप्रेशन नहीं पहचाना जा सका. मुँह के केज या मुँह खोलने वाले FACS पोज़ में बदलाव करें, ताकि प्रोजेक्ट किया गया मुँह का मेश उम्मीद के मुताबिक मुड़ सके."
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,स्क्रीन पर मौजूद दाईं आँख (विज़ुअलाइज़ेशन प्लग-इन में सिर की दाईं ओर मौजूद नीले डॉट्स) ठीक से बंद नहीं हो रही है. बाईं आँख के FACS कंट्रोल और संबंधित केज को चेक करें.
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,"उदासी का एक्सप्रेशन नहीं पहचाना जा सका. मुँह के केज (विज़ुअलाइज़ेशन प्लग-इन में मौजूद हरे डॉट्स) या उदासी वाले FACS पोज़ में बदलाव करें, ताकि प्रोजेक्ट किया गया मुँह का मेश उम्मीद के मुताबिक मुड़ सके."
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,"उदासी का एक्सप्रेशन नहीं पहचाना जा सका. मुँह के केज या उदासी वाले FACS पोज़ में बदलाव करें, ताकि प्रोजेक्ट किया गया मुँह का मेश उम्मीद के मुताबिक मुड़ सके."
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,"FACs को आपके सिर को {modPercent}% तक फैलाते हुए पाया गया, लेकिन सिर में बदलाव करना 'चेहरे के ऐनिमेशन के लिए मार्केटप्लेस पॉलिसी' के खिलाफ़ है."
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,"डायनैमिक हेड में ज़्यादा-से-ज़्यादा {maxFacsJointCount} FACS जॉइंट हो सकते हैं, लेकिन इस हेड में {actualJointCount} हैं. कृपया FACS जॉइंट की संख्या कम करके फिर से कोशिश करें."
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,"FACs को आपके सिर को {modPercent}% तक सिकोड़ते हुए पाया गया, लेकिन सिर में बदलाव करना 'चेहरे के ऐनिमेशन के लिए मार्केटप्लेस पॉलिसी' के खिलाफ़ है."
@@ -389,13 +387,12 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,"'{fullName}' मे�
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,{instanceName} के ColorMap में {assetTypeName} ऐसेट टाइप के लिए प्रतिबंधित UV एरिया [{minBound}] और [{maxBound}] के बीच आर-पार न देखे जा सकने वाले पिक्सेल पाए गए.
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,"{instanceName} के ColorMap का आर-पास नहीं दिखने वाला एरिया, {assetTypeName} ऐसेट टाइप के लिए तय अनुमत UV एरिया [{minBound}] और [{maxBound}] के अंदर नहीं है."
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,नीचे दिए गए इंस्टैंस में एक अमान्य मटीरियल है : {InstanceNameList}. सिर्फ़ इन मटीरियल की परमिशन है : {AllowedMaterials}.
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,"बॉडी केज, बॉडी मेश को इंटरसेक्ट कर रहा है. बॉडी केज के {negtiveSDFPercent}% वर्टिसेज़, बॉडी मेश के अंदर हैं. इन वर्टिसेज़ को बाहर की ओर इस तरह से मूव करें कि वे माँसपेशियों जैसी जोड़ी गई अतिरिक्त बारीकियों सहित मेश के ठीक बाहर रहें."
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,"बॉडी केज, बॉडी मेश के साथ इंटरसेक्ट कर रहा है. बॉडी केज के {negtiveSDFPercent}% वर्टिसेस, बॉडी मेश के अंदर हैं."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,"बॉडी केज, बॉडी मेश से बहुत दूर है. बॉडी केज और मेश के बीच की अधिकतम दूरी {max_sdf} है, जो {max_sdf_threshold} की अधिकतम सीमा से ज़्यादा है"
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,"हेड केज, हेड मेश के साथ इंटरसेक्ट कर रहा है. हेड केज के {negtiveSDFPercent}% वर्टिसेस, हेड मेश के अंदर हैं."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,"हेड केज, हेड मेश से बहुत दूर है. हेड केज और मेश के बीच की अधिकतम दूरी {max_sdf} है, जो {max_sdf_threshold} की अधिकतम सीमा से ज़्यादा है"
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,"बाहरी केज, रेंडर मेश के साथ इंटरसेक्ट कर रहा है. बाहरी केज के {negtiveSDFPercent}% वर्टिसेस, रेंडर मेश के अंदर हैं."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,"बाहरी केज, रेंडर मेश से बहुत दूर है. बाहरी केज और मेश के बीच की अधिकतम दूरी {max_sdf} है, जो कि {max_sdf_threshold} की अधिकतम सीमा से ज़्यादा है"
-Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,"बाहरी केज के बदले गए वर्टिसेज़ का {outer_cage_face_irrelevant_percent}% हिस्सा ऐक्सेसरीज़ को कवर नहीं करता. पक्का करें कि बाहरी केज को सिर्फ़ ज़रूरत पड़ने पर ही मूव किया जाए. इसे ठीक करने के लिए, ऐक्सेसरीज़ से दूर मौजूद बाहरी केज के वर्टिसेज़ को वापस ठीक उसी जगह पर ले जाएँ, जहाँ अंदर वाले केज के वर्टिसेज़ हैं. आम तौर पर आपको ऐक्सेसरी को बदलने की ज़रूरत नहीं होती. विज़ुअलाइज़ेशन प्लग-इन उन केज फ़ेस को लाल रंग से आउटलाइन करता है, जो ऐक्सेसरी को कवर नहीं करते."
 Common.UGCValidation.ErrorLabel.MeasureCageUV,"केज {cage_name} में {incorrect_uv_count} ऐसी UV वैल्यू हैं, जो गलत हैं या टेम्पलेट से संबंधित नहीं हैं. कृपया केज UV को सही करें."
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,"ऐक्सेसरी के {mesh_outside_outer_cage_percent}% मेश वर्टिसेस, उसके बाहरी केज के बाहर हैं. एडजस्टमेंट करें, जिससे कि ऐक्सेसरी का ज़्यादा-से-ज़्यादा हिस्सा केज के बीच रहे."
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,"{meshName} का आकार अधिकतम अनुमत बाउंडिंग साइज़ से बड़ा है. {assetTypeName} टाइप के लिए अधिकतम अनुमत साइज़ [{maxSizeX},{maxSizeY}, {maxSizeZ}] है."
@@ -425,7 +422,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,"{assetName} का �
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,{ClassName} '{InstancePath}' में अमान्य प्रॉपर्टी हैं : {ProblematicProperties}. दिखाई गई बाइट लिमिट पार हो गई है (0 की लिमिट का मतलब है कि प्रॉपर्टी खाली होनी चाहिए); किसी भी अन्य प्रॉपर्टी में NaN/Inf वैल्यू हैं या वह अपनी डिफ़ॉल्ट साइज़ लिमिट से ज़्यादा है.
 Common.UGCValidation.ErrorLabel.PropertyNotFound,"प्रॉपर्टी '{PropertyName}', '{InstancePath}' पर नहीं मिली."
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,'{InstancePath}' पर प्रॉपर्टी '{PropertyName}' अमान्य है. इसकी वैल्यू {ComparisonMethod} {ExpectedValue} होनी चाहिए थी.
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"रेंडर किए गए ऐनिमेशन में चेहरे के एक या एक से ज़्यादा ज़रूरी एक्सप्रेशन (आँख बंद, मुँह खुला, खुश, उदास) मौजूद नहीं हैं. विज़ुअलाइज़ेशन प्लग-इन में, लाल और नीले डॉट्स स्क्रीन पर मौजूद बाईं और दाईं आँख को दिखाते हैं और हरे डॉट्स मुँह को दिखाते हैं."
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"रेंडर किए गए ऐनिमेशन में एक या एक से ज़्यादा ज़रूरी फ़ेशियल एक्सप्रेशन (आँख बंद, मुँह खुला, खुश, उदास) मौजूद नहीं हैं."
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,"'{PartName}' में रिग अटैचमेंट '{AttachmentName}' को जॉइंट की उस सीमा के पास रखना चाहिए, जहाँ यह बॉडी पार्ट आस-पास मौजूद किसी दूसरे पार्ट से जुड़ता है. मौजूदा पोज़िशन [{CurrentPosition}] कनेक्शन प्लेन से बहुत दूर है. इसे [{ClosestValidPosition}] के करीब लाएँ."
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,SurfaceAppearance '{FullName}' के लिए टेक्स्चर '{FieldName}' को लोड नहीं किया जा सका. पक्का करें कि टेक्स्चर मौजूद है और फिर दोबारा कोशिश करें.
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,SurfaceAppearance ({FullName}) में अमान्य AlphaMode है. Enum.AlphaMode.Overlay की उम्मीद थी.
@@ -552,12 +549,12 @@ CommonUI.Features.Label.ControllerBar.ToPlaySuffix,खेलने के लि
 CommonUI.Features.Label.CreateGames,
 CommonUI.Features.Label.DevSubs,सब्सक्रिप्शन
 CommonUI.Features.Label.Friends,फ़्रेंड्स
+CommonUI.Features.Label.Game,एक्सपीरिएंस
 CommonUI.Features.Label.Games,गेम्स
 CommonUI.Features.Label.GiftCards,गिफ़्ट कार्ड्स खरीदें
 CommonUI.Features.Label.Groups,कम्यूनिटी
 CommonUI.Features.Label.HelpAndSafety,हेल्प और सेफ़्टी
 CommonUI.Features.Label.Home,होम
-CommonUI.Features.Label.Inbox,इनबॉक्स
 CommonUI.Features.Label.Inventory,इनवेंट्री
 CommonUI.Features.Label.InviteConnections,कनेक्शंस को इनवाइट करें
 CommonUI.Features.Label.Learn,जानें
@@ -572,6 +569,7 @@ CommonUI.Features.Label.RM,मोमेंट्स
 CommonUI.Features.Label.Redeem,कोड्स रिडीम करें
 CommonUI.Features.Label.ReportLogs,लॉग की रिपोर्ट करें
 CommonUI.Features.Label.ReportLogsSentenceCase,
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,भेज दिया गया
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,शर्तें
@@ -579,7 +577,7 @@ CommonUI.Features.Label.TermsOfUse,उपयोग की शर्तें
 CommonUI.Features.Label.TheHunt,Roblox इवेंट्स
 CommonUI.Features.Label.Trades,ट्रेड
 CommonUI.Features.Label.Unchecked,अनचेक किया गया
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,इससे कनेक्ट करें
 CommonUI.Features.NavBar.Build,बिल्ड
@@ -643,12 +641,8 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,आप अपना रि�
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,"यह एक टेस्ट ऐड है. असली ऐड नहीं दिखाए जाएँगे, क्योंकि आपका एक्सपीरिएंस ज़रूरी शर्तें पूरी नहीं करता है."
 CoreScripts.Ads.Label.SkipAd,ऐड छोड़ें
 CoreScripts.Ads.Label.SkipIn,{RBX_NUMBER} में छोड़ें
-CoreScripts.Ads.Label.SkipToGameIn,{RBX_NUMBER} में गेम लोड हो रहा है
 CoreScripts.Ads.Label.SponsoredAds,स्पॉन्सर्ड
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"स्पॉन्सर किए गए एक्सपीरिएंस का पेमेंट क्रिएटर्स करते हैं. EU के यूज़र के लिए, डिवाइस टाइप, लोकेशन और डेमोग्राफ़िक के बारे में सामान्य जानकारी के आधार पर ऐड दिखाया जा सकता है. EU के बाहर, अतिरिक्त जानकारी के आधार पर भी ऐड दिखाए जा सकते हैं."
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,यहाँ एक वीडियो ऐड चलेगा
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,"इस ऐड के चलने के दौरान, गेम बैकग्राउंड में लोड होता है. पक्का करें कि गेम जॉइन करने पर शुरू होने वाले मोमेंट, ऐड खत्म होने के बाद ही शुरू हों"
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderToggle,प्लेयर एम्युलेटर में इसे चालू या बंद करें.
 CoreScripts.Ads.Label.Teleporting,टेलीपोर्ट किया जा रहा है...
 CoreScripts.Ads.Label.WhyThisAd,यह ऐड क्यों दिखाया जा रहा है?
 CoreScripts.AssetPreviewView.Action.ResetView,व्यू रीसेट करें
@@ -909,11 +903,11 @@ CoreScripts.InGameMenu.Cancel,
 CoreScripts.InGameMenu.ConfirmLeaveGame,क्या आप वाकई अभी गेम छोड़ना चाहते हैं?
 CoreScripts.InGameMenu.ControllerBar.Back,
 CoreScripts.InGameMenu.ControllerBar.Cancel,
-CoreScripts.InGameMenu.ControllerBar.CloseMoreMenu,'ज़्यादा' मेन्यू बंद करें
+CoreScripts.InGameMenu.ControllerBar.CloseMoreMenu,और मेन्यू बंद करें
 CoreScripts.InGameMenu.ControllerBar.Leave,
 CoreScripts.InGameMenu.ControllerBar.OpenMoreMenu,और मेन्यू खोलें
 CoreScripts.InGameMenu.ControllerBar.Respawn,
-CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,कैरेक्टर को दोबारा स्पॉन करें
+CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,कैरेक्टर रीसेट करें
 CoreScripts.InGameMenu.Controls.AccessoriesTitle,ऐक्सेसरीज़
 CoreScripts.InGameMenu.Controls.BackExitLabel,वापस जाएँ / बाहर निकलें
 CoreScripts.InGameMenu.Controls.BackGamepad,
@@ -982,7 +976,7 @@ CoreScripts.InGameMenu.EducationalPopup.MenuIconTooltip,ज़्यादा �
 CoreScripts.InGameMenu.EducationalPopup.UINavigation.Description,"कुछ एक्सपीरिएंस UI नेविगेशन मोड की परमिशन देते हैं, जो इन-एक्सपीरिएंस UI के साथ इंटरैक्ट करने के लिए सिलेक्शन बॉक्स या वर्चुअल कर्सर को चालू करता है."
 CoreScripts.InGameMenu.EducationalPopup.UINavigation.Title,UI नेविगेशन मोड कैसे टॉगल करें
 CoreScripts.InGameMenu.ExitModal.ActionExit,Roblox बंद करें
-CoreScripts.InGameMenu.ExitModal.ActionHome,होम पेज पर वापस जाएँ
+CoreScripts.InGameMenu.ExitModal.ActionHome,होमपेज पर वापस जाएँ
 CoreScripts.InGameMenu.ExitModal.BodyTextClickHome,होम आइकॉन पर क्लिक करें
 CoreScripts.InGameMenu.ExitModal.BodyTextOpenMenu,Roblox मेन्यू खोलें
 CoreScripts.InGameMenu.ExitModal.OptionDontShow,फिर से न दिखाएँ
@@ -1091,11 +1085,11 @@ CoreScripts.InGameMenu.PageTitle.JoinOrInviteFriends,जॉइन करें �
 CoreScripts.InGameMenu.PageTitle.Players,लोग
 CoreScripts.InGameMenu.PageTitle.Report,रिपोर्ट करें
 CoreScripts.InGameMenu.PageTitle.VRComfortSettings,कम्फ़र्ट सेटिंग्स
-CoreScripts.InGameMenu.PeoplePage.SwitchServer,सर्वर बदलें
-CoreScripts.InGameMenu.Prompt.BackToHome,"हाँ, होम पेज पर जाएँ"
+CoreScripts.InGameMenu.PeoplePage.SwitchServer,सर्वर स्विच करें
+CoreScripts.InGameMenu.Prompt.BackToHome,होमपेज पर जाएँ
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,क्या आपको वाकई गेम छोड़ना है?
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,क्या आपको वाकई अपना कैरेक्टर रीस्पॉन करना है?
-CoreScripts.InGameMenu.Prompt.LeaveGame,"हाँ, गेम छोड़ें"
+CoreScripts.InGameMenu.Prompt.LeaveGame,
 CoreScripts.InGameMenu.Prompt.LeaveGameBodyText,"एक्सपीरिएंस को छोड़ने पर, आपके सेव नहीं किए गए ऐक्शन वापस नहीं मिलेंगे."
 CoreScripts.InGameMenu.Prompt.LeaveGameTitle,इस एक्सपीरिएंस को छोड़ना है?
 CoreScripts.InGameMenu.Prompt.ResumeGame,फिर से शुरू करें
@@ -1121,7 +1115,7 @@ CoreScripts.InGameMenu.Report.Category.Description.Experience,इस एक्�
 CoreScripts.InGameMenu.Report.Category.Description.Other,"यह व्यक्ति खराब-सी शर्ट पहने मेरा पीछा कर रहा है, वगैरह."
 CoreScripts.InGameMenu.Report.Category.Description.Text,इस व्यक्ति ने टेक्स्ट चैट में कोई अपशब्द टाइप किया था.
 CoreScripts.InGameMenu.Report.Category.Description.Voice,यह व्यक्ति बहुत तेज़ आवाज़ में चिल्ला रहा था.
-CoreScripts.InGameMenu.Report.Category.Header.Experience,एक्सपीरिएंस
+CoreScripts.InGameMenu.Report.Category.Header.Experience,
 CoreScripts.InGameMenu.Report.Category.Header.Other,
 CoreScripts.InGameMenu.Report.Category.Header.Text,टेक्स्ट चैट
 CoreScripts.InGameMenu.Report.Category.Header.Voice,वॉइस चैट
@@ -1361,7 +1355,7 @@ CoreScripts.TopBar.MoreMenu,और मेन्यू
 CoreScripts.TopBar.Music,म्यूज़िक
 CoreScripts.TopBar.MusicLoading,कोई ऑडियो नहीं चल रहा
 CoreScripts.TopBar.MusicNotVerified,प्ले किया जा रहा ऑडियो वेरिफ़ाइड नहीं है
-CoreScripts.TopBar.Respawn,कैरेक्टर रीसेट करें
+CoreScripts.TopBar.Respawn,
 CoreScripts.TopBar.RobloxMenu,
 CoreScripts.TopBar.RobloxMenuReferralRewardTooltip,फ़्रेंड्स को {referralRewardName} के लिए इनवाइट करें
 CoreScripts.TopBar.RobloxPermissionErrorBody,Roblox सेटिंग्स › प्राइवेसी › माइक्रोफ़ोन और कैमरा इनपुट
@@ -1370,6 +1364,7 @@ CoreScripts.TopBar.RobloxPermissionErrorHeader,कैमरा ऐक्से�
 CoreScripts.TopBar.SelfViewLabel,सेल्फ़ व्यू
 CoreScripts.TopBar.ShowChat,चैट दिखाएँ
 CoreScripts.TopBar.Title.ExperienceControls,एक्सपीरिएंस कंट्रोल
+CoreScripts.TopBar.ToggleMic,खुद को म्यूट/अनम्यूट करें
 CoreScripts.TopBar.Traversal.BackButtonDefault,पिछला एक्सपीरिएंस
 CoreScripts.TopBar.Traversal.History,हिस्ट्री
 CoreScripts.VRFTUX.Action.Next,
@@ -1403,14 +1398,14 @@ CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,ख�
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.CrossGame,टेलीपोर्ट करें
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Curation,Roblox ने फ़ीचर किया है
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Friends,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,होम पेज पर अन्य सेक्शन
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,होम पेज पर अन्य
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,होम पेज का सुझाव
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Moments,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Others,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,पोर्टल ऐड्स
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Search,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SearchAds,ऐड्स सर्च करें
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SponsoredAds,स्पॉन्सर किए गए ऐड
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SponsoredAds,स्पॉन्सर्ड ऐड
 CreatorDashboard.Analytics.Overview.Description.D1Retention,अगले दिन वापस आने वाले नए प्लेयर्स की संख्या.
 CreatorDashboard.Analytics.Overview.Description.D7Retention,एक हफ़्ते बाद वापस आने वाले प्लेयर्स की संख्या.
 CreatorDashboard.Analytics.Overview.Description.DailyActiveUsers,हर दिन आपका गेम खेलने वाले लोगों की संख्या.
@@ -1516,6 +1511,7 @@ Feature.AgeVerificationUpsell.Modal.ContentText,"इस एक्सपीरि
 Feature.AgeVerificationUpsell.Modal.Title,
 Feature.AgeVerificationUpsell.Title.AgeSettingsRedirect,सेटिंग्स में जाकर उम्र वेरिफ़ाई करें
 Feature.AppealsPortal.Action.OK,
+Feature.AppealsPortal.Label.ReportAndAppeals,उल्लंघन और अपील
 Feature.Avatar.Action.AddNewMakeupLook,नया लुक जोड़ें
 Feature.Avatar.Action.Cancel,
 Feature.Avatar.Action.CancelSelection,सिलेक्शन कैंसिल करें
@@ -1792,7 +1788,6 @@ Feature.Avatar.Label.HeadSize,सिर का साइज़
 Feature.Avatar.Label.Heads,
 Feature.Avatar.Label.Idle,Idle
 Feature.Avatar.Label.IdleAnimations,Idle ऐनिमेशन
-Feature.Avatar.Label.InspiredByRecentPurchases,आपकी हाल की खरीदारियों के आधार पर
 Feature.Avatar.Label.Jacket,जैकेट
 Feature.Avatar.Label.Jackets,
 Feature.Avatar.Label.Jump,
@@ -1978,10 +1973,7 @@ Feature.Avatar.Message.LCSortUnequipBody,क्या आपको आइटम 
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,लेयर वाला कोई मेकअप आइटम नहीं लगाया गया है. एडिट करने के लिए आइटम लगाएँ.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,आपने अपने एडजस्टमेंट्स लागू नहीं किए हैं. क्या आपको वाकई इसे छोड़ना है?
 Feature.Avatar.Message.LeavingComposerWithoutSave,"अगर आप अभी पेज छोड़ दें, तो आपने जो बदलाव किए हैं वे सेव नहीं होंगे."
-Feature.Avatar.Message.LookApiAvatarHashModerated,इस आउटफ़िट को मॉडरेट कर दिया गया है.
 Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,आपके पास सिर्फ़ एक emote और एक बैकग्राउंड चुनने का विकल्प है.
-Feature.Avatar.Message.LookApiInvalidOutfit,इस आउटफ़िट को Moments पर अपलोड नहीं किया जा सकता.
-Feature.Avatar.Message.LookApiInvalidOwnership,इस आउटफ़िट के सभी आइटम आपके नहीं हैं.
 Feature.Avatar.Message.LookApiItemNotPubliclyVisible,आपके अवतार में मौजूद एक या एक से ज़्यादा आइटम सभी के लिए उपलब्ध नहीं हैं.
 Feature.Avatar.Message.LookApiPlusIneligibleBackground,"चुने गए बैकग्राउंड का इस्तेमाल करने के लिए, आपके पास Roblox Plus का सब्सक्रिप्शन होना चाहिए."
 Feature.Avatar.Message.LookApiUnownedBackground,चुना गया बैकग्राउंड आपका नहीं है.
@@ -2123,29 +2115,16 @@ Feature.AvatarSwitcher.Message.SelectAvatar,कोई अवतार चुन�
 Feature.AvatarSwitcher.Message.SwitchingDeferred,आपको यह अवतार अगली बार रीस्पॉन करने के बाद या आपके अगले एक्सपीरिएंस जॉइन करने पर दिखेगा. किसी भी समय दूसरे अवतार पर स्विच किया जा सकता है.
 Feature.AvatarSwitcher.Message.UnknownSupport,"आप अभी भी अपना अवतार बदल सकते हैं, लेकिन हो सकता है कि वह इस एक्सपीरिएंस में सही ढंग से न दिखे."
 Feature.AvatarSwitcher.Message.Unsupported,यह एक्सपीरिएंस कस्टम अवतार का इस्तेमाल करता है और Roblox अवतारों को सपोर्ट नहीं करता है.
-Feature.AvatarWorkshop.Action.AddAvatar,अवतार जोड़ें
 Feature.AvatarWorkshop.Action.EditAvatar,अवतार एडिट करें
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,इस अवतार को अपने अवतारों में जोड़ना है?
-Feature.AvatarWorkshop.Description.AddAvatarFirst,"यह लुक अभी आपके अवतारों में मौजूद नहीं है. इसे नए अवतार के रूप में जोड़ें. फिर, इसे {gameName} में पिन किया जा सकता है."
-Feature.AvatarWorkshop.Description.PinAvatarToGame,"हर बार {gameName} को जॉइन करने पर, आपको यह अवतार इस्तेमाल करना है. आपकी प्रोफ़ाइल का अवतार नहीं बदलेगा."
 Feature.AvatarWorkshop.Heading.AddAvatar,अवतार जोड़ना है?
-Feature.AvatarWorkshop.Heading.AddAvatarFirst,पहले इस अवतार को जोड़ें
 Feature.AvatarWorkshop.Heading.Customize,कस्टमाइज़ करें
-Feature.AvatarWorkshop.Heading.PinAvatarToGame,अवतार को {gameName} में पिन करें
 Feature.AvatarWorkshop.Heading.YourAvatars,आपके अवतार
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
-Feature.AvatarWorkshop.Message.AvatarAdded,{avatarName} जोड़ा गया
-Feature.AvatarWorkshop.Message.AvatarMayLookDifferent,गेम में आपका अवतार अलग दिख सकता है.
-Feature.AvatarWorkshop.Message.AvatarPinned,{avatarName} को {gameName} में पिन किया गया
-Feature.AvatarWorkshop.Message.AvatarUnpinned,{avatarName} को {gameName} से अनपिन किया गया
-Feature.AvatarWorkshop.Message.CannotShowAvatarParts,इस गेम में इस अवतार के कुछ हिस्से नहीं दिखाए जा सकते.
 Feature.AvatarWorkshop.Message.LoadItemsError,आपके आइटम लोड नहीं हो सके.
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,और आइटम लोड नहीं किए जा सके.
 Feature.AvatarWorkshop.Message.NoItemsOwned,आपके पास अभी तक यहाँ कोई भी आइटम नहीं है.
-Feature.AvatarWorkshop.Message.PinAvatarError,कोई अज्ञात गड़बड़ी हुई है. अवतार को पिन नहीं किया जा सका.
-Feature.AvatarWorkshop.Message.UnpinAvatarError,कोई अज्ञात गड़बड़ी हुई है. अवतार को अनपिन नहीं किया जा सका.
-Feature.AvatarWorkshop.Message.UsesPresetAvatars,इस गेम में प्रीसेट अवतारों का इस्तेमाल होता है
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,अपना बाहरी ब्राउज़र खोलें और यह कन्फ़र्म करने के लिए क्विक सेल्फ़ी लें कि आप एक इंसान हैं.
@@ -2174,7 +2153,6 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,
 Feature.Build.Action.BuyRobux,
 Feature.Build.Action.Cancel,
-Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,टेक्स्ट कॉपी करें
 Feature.Build.Action.Create,ऐड क्रिएट करें
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2199,7 +2177,6 @@ Feature.Build.Action.NotifyMe,मुझे नोटिफ़ाई करें
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,सेटिंग्स खोलें
 Feature.Build.Action.Options,विकल्प
-Feature.Build.Action.Photos,फ़ोटो
 Feature.Build.Action.Play,खेलें
 Feature.Build.Action.Playtest,प्लेटेस्ट
 Feature.Build.Action.Preview,
@@ -2300,7 +2277,6 @@ Feature.Build.Content.NewGame,नया गेम
 Feature.Build.CreateDeveloperProductDraft,मेरे गेम के लिए डेवलपर प्रॉडक्ट बनाने में मेरी मदद करें.
 Feature.Build.CreatePassDraft,मेरे गेम के लिए पास क्रिएट करने में मेरी मदद करें.
 Feature.Build.CreateSubscriptionDraft,मेरे गेम के लिए सब्सक्रिप्शन क्रिएट करने में मेरी मदद करें.
-Feature.Build.Description.AcceptSuggestedRating,"अपने गेम की रेटिंग अपडेट करने के लिए इसे स्वीकार करें. ऐसा न करने पर, इस पर 'कॉन्टेंट अलग हो सकता है' दिखता रहेगा."
 Feature.Build.Description.ActivateDeveloperProduct,डेवलपर प्रॉडक्ट {PRODUCT_ID} को खरीदने के लिए उपलब्ध कराएँ.
 Feature.Build.Description.ActivateGamePass,गेम पास {PRODUCT_ID} को खरीदने के लिए उपलब्ध कराएँ.
 Feature.Build.Description.ActivateSubscription,सब्सक्रिप्शन {PRODUCT_ID} को खरीदने के लिए उपलब्ध कराएँ.
@@ -2347,14 +2323,14 @@ Feature.Build.Description.MakeAudienceAvail,"अपने एक्सपीर�
 Feature.Build.Description.ManageAppearance,यह मैनेज करें कि आपका गेम दूसरों को कैसा दिखता है.
 Feature.Build.Description.ManageDeveloperProduct,डेवलपर प्रॉडक्ट मैनेज करें.
 Feature.Build.Description.ManagedPricingAcknowledgement,'मैनेज की जा रही कीमतें' सुविधा के तहत हर क्षेत्र के लिए अपने-आप अलग-अलग कीमत सेट हो जाती है.
-Feature.Build.Description.ManagedPricingCurrentProducts,"सभी मौजूदा प्रॉडक्ट के लिए, 'मैनेज की जा रही कीमतें' फ़ीचर का इस्तेमाल करें."
+Feature.Build.Description.ManagedPricingCurrentProducts,"सभी मौजूदा प्रॉडक्ट्स के लिए, 'मैनेज की जा रही कीमतें' फ़ीचर का इस्तेमाल करें"
 Feature.Build.Description.ManagedPricingUnavailable,इस एक्सपीरिएंस के लिए 'मैनेज की जा रही कीमतें' सुविधा उपलब्ध नहीं है.
 Feature.Build.Description.NoEligibleManagedPricingProducts,अभी तक कोई भी प्रॉडक्ट इसका इस्तेमाल नहीं कर सकता
 Feature.Build.Description.NoMonetizationDeveloperProducts,"डेवलपर प्रॉडक्ट ऐसे आइटम होते हैं, जिन्हें प्लेयर्स आपके गेम में बार-बार खरीद सकते हैं"
-Feature.Build.Description.NoMonetizationPasses,पास (pass) से लोगों को आपके गेम में खास फ़ायदे मिलते हैं.
+Feature.Build.Description.NoMonetizationPasses,"पास से, आपके पास विकल्प होता है कि आप प्लेयर्स को अपने गेम में एक बार अनलॉक करने की सुविधा दे सकें"
 Feature.Build.Description.NoMonetizationProducts,"उस आइटम के बारे में बताएँ, जिसे बेचकर आपको Robux कमाना शुरू करना है."
-Feature.Build.Description.NoMonetizationSubscriptions,सब्सक्रिप्शन से लोगों को हर महीने आपके गेम में खास फ़ायदे मिलते हैं.
-Feature.Build.Description.PlayAfterPublish,यह चुनें कि आपका गेम पब्लिश होने के बाद इसे कौन-कौन खेल सकता है.
+Feature.Build.Description.NoMonetizationSubscriptions,"गेम में सब्सक्रिप्शन के ज़रिए, आपके यूज़र्स को हर महीने के शुल्क पर फ़ायदे बार-बार मिलते हैं"
+Feature.Build.Description.PlayAfterPublish,यह चुनें कि इस एक्सपीरिएंस के पब्लिश होने के बाद इसे कौन-कौन खेल सकता है.
 Feature.Build.Description.PlaytestLatest,"आपके द्वारा अपना सबसे नया वर्ज़न प्ले-टेस्ट किया जा रहा है. जब आपका गेम लोगों के खेलने के लिए तैयार हो जाए, तो उसे पब्लिश करें."
 Feature.Build.Description.PlaytestLocked,"अपना पहला गेम क्रिएट करने के बाद, प्लेटेस्टिंग शुरू की जा सकती है."
 Feature.Build.Description.PlaytesterAccess,फ़्रेंड्स को अर्ली टेस्टर के रूप में इनवाइट करें या अपने गेम की ऑडियंस सेटिंग बदलकर ज़्यादा लोगों को अपना गेम खेलने दें.
@@ -2367,13 +2343,11 @@ Feature.Build.Description.RatingAgreement,पब्लिश करने का
 Feature.Build.Description.RequiredRobuxForAdvanced,"एडवांस्ड मॉडल के साथ क्रिएट करते रहने के लिए, आपके पास कम-से-कम {ROBUX} Robux होने चाहिए. आपके पास फिर से डिफ़ॉल्ट पर स्विच करने का विकल्प भी है या फिर अपने फ़्री इस्तेमाल की लिमिट के रीसेट होने का इंतज़ार करें."
 Feature.Build.Description.RequiredRobuxForDefault,"क्रिएट करते रहने के लिए, आपके पास कम-से-कम {ROBUX} Robux होने चाहिए या फिर अपने फ़्री इस्तेमाल की लिमिट के रीसेट होने का इंतज़ार करें."
 Feature.Build.Description.RestoreLatest,यह वर्ज़न आपका सबसे हाल में पब्लिश किया गया वर्ज़न बन जाएगा.
-Feature.Build.Description.RestoreVersionConfirmation,आपका गेम {CREATED_DATE} से वापस {VERSION} पर चला जाएगा. आप कभी भी किसी भी अन्य वर्ज़न पर वापस जा सकते हैं.
 Feature.Build.Description.RevertToVersion,"अगर आपको यह बदलाव वापस लेना है, तो आपका गेम वापस {VERSION} पर चला जाएगा."
 Feature.Build.Description.ShareLatest,शेयर करें कि आपके सबसे नए वर्ज़न में क्या बदला है.
-Feature.Build.Description.ShopButton,अपने गेम में 'खरीदें' बटन दिखाएँ.
+Feature.Build.Description.ShopButton,अपने गेम में 'खरीदें' बटन दिखाएँ
 Feature.Build.Description.ShortAdCampaign,यह जानने का तेज़ तरीका कि लोग आपके गेम के बारे में क्या सोचते हैं.
 Feature.Build.Description.StopBuild,"'बिल्ड' अभी भी काम कर रहा है. इसे अभी रोकने पर, आपको अपनी रिक्वेस्ट फिर से भेजनी होगी."
-Feature.Build.Description.SuggestedRatingContent,"आपके गेम पब्लिश करने पर, ज़रूरत होने पर हम आपके गेम के लिए एक रेटिंग सुझाएँगे. आपके पास रेटिंग से जुड़े सवालों के जवाब खुद से भी देने का विकल्प होगा."
 Feature.Build.Description.UpdateDeveloperProduct,डेवलपर प्रॉडक्ट {PRODUCT_ID} को अपडेट करें.
 Feature.Build.Description.UpdateGamePass,गेम पास {PRODUCT_ID} को अपडेट करें.
 Feature.Build.Description.UpdateSubscription,सब्सक्रिप्शन {PRODUCT_ID} को अपडेट करें.
@@ -2406,9 +2380,8 @@ Feature.Build.Header.AllVersions,सभी वर्ज़न
 Feature.Build.Header.Answers,जवाब
 Feature.Build.Header.ContentMaturity,कॉन्टेंट मैच्योरिटी
 Feature.Build.Header.CustomAnswer,कस्टम जवाब
-Feature.Build.Header.GameConfiguration,बिक्री
+Feature.Build.Header.GameConfiguration,बिक्री और ऐड्स
 Feature.Build.Header.GameDetails,गेम की जानकारी
-Feature.Build.Header.MoreSettings,ज़्यादा सेटिंग्स
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,पिछले ऐड्स
 Feature.Build.Header.UpdateDetails,जानकारी अपडेट करें
@@ -2467,7 +2440,6 @@ Feature.Build.Label.GroupGames,ग्रुप गेम्स
 Feature.Build.Label.Groups,ग्रुप
 Feature.Build.Label.Hi,हैलो
 Feature.Build.Label.IconThumbnails,आइकॉन और थंबनेल
-Feature.Build.Label.ImageNumber,इमेज {number}
 Feature.Build.Label.Images2D,2D इमेज
 Feature.Build.Label.InProgress,जारी है
 Feature.Build.Label.InputNeeded,इनपुट चाहिए
@@ -2476,7 +2448,6 @@ Feature.Build.Label.InternalSpec,इंटरनल स्पेसिफ़ि�
 Feature.Build.Label.InternalTesting,इंटरनल टेस्टिंग
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,सीमित
-Feature.Build.Label.Listening,सुना जा रहा है...
 Feature.Build.Label.Live,पब्लिश किया गया
 Feature.Build.Label.Loading,लोड किया जा रहा है...
 Feature.Build.Label.ManagedPricing,मैनेज की जा रही कीमतें
@@ -2518,7 +2489,7 @@ Feature.Build.Label.Search,
 Feature.Build.Label.SearchGames,गेम्स सर्च करें
 Feature.Build.Label.SearchTasks,टास्क सर्च करें
 Feature.Build.Label.SelectOption,कोई विकल्प चुनें
-Feature.Build.Label.SharedWithMe,आपके साथ शेयर किए गए
+Feature.Build.Label.SharedWithMe,मेरे साथ शेयर किए गए
 Feature.Build.Label.ShopButton,'शॉप' बटन
 Feature.Build.Label.ShopUi,
 Feature.Build.Label.Sounds,साउंड
@@ -2631,13 +2602,11 @@ Feature.Build.Message.AccountRequirements,"आपका अकाउंट, ब�
 Feature.Build.Message.AccountTooNew,आपका अकाउंट बिल्कुल नया होने की वजह से पब्लिश नहीं किया जा सकता. 2 दिन बाद फिर से कोशिश करें.
 Feature.Build.Message.AdCampaignCreateFailed,हम आपका कैंपेन क्रिएट नहीं कर सके. फिर से कोशिश करें.
 Feature.Build.Message.AdPerformanceLoadFailed,आपके ऐड के रिज़ल्ट लोड नहीं हो सके. कुछ देर बाद फिर से देखें.
-Feature.Build.Message.AdsDataDelayed,डेटा दिखने में 48 घंटे तक की देर हो सकती है.
 Feature.Build.Message.AdsStatsEmpty,"एक ऐड चलाएँ, ताकि ज़्यादा लोग आपका गेम खोज सकें."
 Feature.Build.Message.AdsStatsEmptyFree,"फ़्री ऐड चलाएँ, ताकि ज़्यादा लोग आपका गेम खोज सकें."
 Feature.Build.Message.AllFriendsAdded,आपने अपने सभी फ़्रेंड्स को अर्ली टेस्टर्स के रूप में इनवाइट किया है.
 Feature.Build.Message.AnswerBuildQuestion,नीचे बिल्ड के सवाल का जवाब दें.
 Feature.Build.Message.AssetDetailsUnavailable,विस्तृत जानकारी लोड नहीं हो सकी
-Feature.Build.Message.AttachmentsLoadFailed,कुछ फ़ाइलें लोड नहीं हुईं.
 Feature.Build.Message.AudienceIneligible,इस ऑडियंस के लिए योग्य नहीं है
 Feature.Build.Message.BuildAccountBlocked,बिल्ड अभी आपके अकाउंट के लिए उपलब्ध नहीं है.
 Feature.Build.Message.BuildBusy,बिल्ड व्यस्त है. थोड़ी देर इंतज़ार करें और फिर से कोशिश करें.
@@ -2658,11 +2627,8 @@ Feature.Build.Message.ExpandAudience,Creator Hub पर अपने कॉन�
 Feature.Build.Message.ExperiencesLoadFailed,एक्सपीरिएंस लोड नहीं हो सके
 Feature.Build.Message.FailedTitle,{TITLE} नहीं हो सका
 Feature.Build.Message.FailedWithTitle,फ़ेल हो गया : {TITLE}
-Feature.Build.Message.FilePickerGenericError,कुछ गड़बड़ी हुई है. दोबारा कोशिश करें.
 Feature.Build.Message.FileTypesNotSupported,कुछ फ़ाइलें नहीं जोड़ी जा सकतीं. किसी दूसरी टाइप की फ़ाइल आज़माएँ.
 Feature.Build.Message.FilesExceedSizeLimit,"एक या एक से ज़्यादा फ़ाइलें, {size} के तय साइज़ से बड़ी हैं."
-Feature.Build.Message.FilesTrunatedSingular,हमने 1 फ़ाइल जोड़ी है. बाकी की फ़ाइलें अपने अगले मैसेज में जोड़ें.
-Feature.Build.Message.FilesTruncated,हमने {count} फ़ाइलें जोड़ दी हैं. बाकी फ़ाइलें अपने अगले मैसेज में जोड़ें.
 Feature.Build.Message.FinishedTitle,{TITLE} पूरा हो गया
 Feature.Build.Message.FriendsLoadFailed,फ़्रेंड्स लोड नहीं हो सके. फिर से कोशिश करें.
 Feature.Build.Message.GameNotCreated,आपका गेम क्रिएट नहीं हुआ. फिर से कोशिश करें.
@@ -2670,21 +2636,13 @@ Feature.Build.Message.GamePublishFailed,आपका गेम पब्लि�
 Feature.Build.Message.GameShared,गेम शेयर किया गया
 Feature.Build.Message.GameSharedWith,गेम इनके साथ शेयर किया गया {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,"हैलो, {DISPLAY_NAME}"
-Feature.Build.Message.ImageModRejected,कुछ इमेज हमारे नियमों के खिलाफ़ हैं और उन्हें जोड़ा नहीं जा सकता.
 Feature.Build.Message.ImageUploadFailed,आपकी इमेज अपलोड नहीं की जा सकीं. फिर से कोशिश करें.
-Feature.Build.Message.ImageUploadFailedClickRetry,कुछ इमेज अपलोड नहीं हो सकीं. दोबारा कोशिश करने के लिए क्लिक करें.
-Feature.Build.Message.ImageUploadFailedTapRetry,कुछ इमेज अपलोड नहीं हो सकीं. दोबारा कोशिश करने के लिए टैप करें.
-Feature.Build.Message.ImagesTrunatedSingular,हमने 1 इमेज जोड़ी है. बाकी की इमेज अपने अगले मैसेज में जोड़ें.
-Feature.Build.Message.ImagesTruncated,हमने {count} इमेज जोड़ दी हैं. बाकी इमेज अपने अगले मैसेज में जोड़ें.
 Feature.Build.Message.InvalidMessage,आपके मैसेज में कुछ गड़बड़ी हुई. इसे एडिट करके फिर से कोशिश करें.
 Feature.Build.Message.InvitesLoadFailed,इनवाइट्स लोड नहीं हो सके
 Feature.Build.Message.LimitBelowSpend,आपने आज पहले ही {ALREADY_SPENT} Robux खर्च कर लिए हैं. कम-से-कम उतने के बराबर लिमिट सेट करें.
 Feature.Build.Message.LinkCopied,लिंक को क्लिपबोर्ड पर कॉपी किया गया.
 Feature.Build.Message.LoadingVersions,वर्ज़न हिस्ट्री लोड हो रही है...
-Feature.Build.Message.MakeGamesByChatting,"हो सकता है कि आपका अगला पसंदीदा गेम वही हो, जिसे आप खुद बनाएँ."
-Feature.Build.Message.MakeTheGame,"वह गेम बनाएँ, जिसे खेलने की इच्छा हमेशा से आपको थी."
-Feature.Build.Message.MaxFiles,ज़्यादा-से-ज़्यादा {limit} फ़ाइलें जोड़ी जा सकती हैं. और फ़ाइलें जोड़ने के लिए कोई एक फ़ाइल हटाएँ.
-Feature.Build.Message.MaxImages,ज़्यादा-से-ज़्यादा {limit} इमेज जोड़ी जा सकती हैं. और इमेज जोड़ने के लिए कोई एक इमेज हटाएँ.
+Feature.Build.Message.MakeGamesByChatting,कोई गेम बनाने का आइडिया है? जल्द ही सिर्फ़ चैट करके उसे हकीकत में बदला जा सकेगा.
 Feature.Build.Message.NoAssetsFound,अभी तक यहाँ कोई ऐसेट नहीं है.
 Feature.Build.Message.NoCapturesAvailable,अभी तक कोई कैप्चर नहीं है
 Feature.Build.Message.NoDescriptionProvided,कोई जानकारी नहीं दी गई.
@@ -2702,7 +2660,6 @@ Feature.Build.Message.PublishExpandAudience,अपनी ऑडियंस ब�
 Feature.Build.Message.PublishNotReverted,आपका पब्लिश रिवर्ट नहीं हुआ. फिर से कोशिश करें.
 Feature.Build.Message.PublishPromotionUpsell,"अपना गेम पब्लिश करने पर आपको बधाई! आपके पास {promotionCount} फ़्री ऐड्स हैं, जिनकी मदद से ज़्यादा लोग इसे खोज सकते हैं."
 Feature.Build.Message.PublishPromotionUpsellSingular,"अपना गेम पब्लिश करने पर आपको बधाई! आपके पास 1 फ़्री ऐड है, जिसकी मदद से ज़्यादा लोग इसे खोज सकते हैं."
-Feature.Build.Message.PublishedSuggestedRatingComing,"गेम पब्लिश हो गया. अगर आपकी रेटिंग में कोई बदलाव करना ज़रूरी हो, तो हम आपको बताएँगे."
 Feature.Build.Message.QuestionnaireNeeded,"इस गेम को बिल्ड के बाहर एडिट किया गया था. पब्लिश करने के लिए, कॉन्टेंट क्वेश्चनेयर पूरा करें."
 Feature.Build.Message.ReadyToPlay,आपका गेम Roblox पर खेलने के लिए तैयार है!
 Feature.Build.Message.ResetHours,{HOURS} घंटे में रीसेट होगा
@@ -2717,9 +2674,6 @@ Feature.Build.Message.ShareLinkFailed,शेयर लिंक नहीं ब
 Feature.Build.Message.SignedOut,आपको साइन-आउट कर दिया गया है. साइन-इन करके फिर से कोशिश करें.
 Feature.Build.Message.StepForMinutesSeconds,{TITLE} के लिए {MINUTES} मिनट {REM_SECONDS} सेकंड
 Feature.Build.Message.StepForSeconds,{TITLE} के लिए {SECONDS} सेकंड
-Feature.Build.Message.SuggestedRatingFailed,हम आपके गेम की रेटिंग अपडेट नहीं कर सके. दोबारा कोशिश करें.
-Feature.Build.Message.SuggestedRatingNotAllowed,आपके पास इस गेम की रेटिंग बदलने की परमिशन नहीं है.
-Feature.Build.Message.SuggestedRatingOutOfDate,सुझाई गई रेटिंग पुरानी है. नई रेटिंग जानने के लिए अपना गेम देखें.
 Feature.Build.Message.TasksCompleted,{NUM_COMPLETED_TASKS} टास्क पूरे हुए
 Feature.Build.Message.ThinkingSeconds,{SECONDS} सेकंड तक प्रोसेस कर रहा है
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,"इस क्रिएटर का गेम खेलने के लिए, उनके भरोसेमंद दोस्त बनें."
@@ -2727,7 +2681,6 @@ Feature.Build.Message.TryAgain,फिर से कोशिश करें.
 Feature.Build.Message.TurnToPortrait,"अपने गेम पर काम जारी रखने के लिए, अपने डिवाइस को पोर्ट्रेट मोड पर रखें."
 Feature.Build.Message.UpdateSettingsToPlaytest,"इस गेम को खेलने के लिए, अपने गेम की प्रीव्यू सेटिंग को अपडेट करें."
 Feature.Build.Message.VersionHistoryLoad,वर्ज़न हिस्ट्री लोड नहीं हो सकी.
-Feature.Build.Message.Welcome,'बिल्ड' में आपका स्वागत है
 Feature.Build.Message.WhatToCreate,आपको आज क्या क्रिएट करना है?
 Feature.Build.Message.WorkedMinutesSeconds,{MINUTES} मिनट {REM_SECONDS} सेकंड तक काम किया
 Feature.Build.Message.WorkedSeconds,{SECONDS} सेकंड तक काम किया
@@ -2778,7 +2731,7 @@ Feature.Build.Title.InsufficientRobuxForModel,आपके पास पर्�
 Feature.Build.Title.ManagedPricingAcknowledgement,'मैनेज की जा रही कीमतें' फ़ीचर चालू करना है?
 Feature.Build.Title.Monetization,
 Feature.Build.Title.NoMonetizationDeveloperProducts,आपने कोई डेवलपर प्रॉडक्ट क्रिएट नहीं किया है
-Feature.Build.Title.NoMonetizationPasses,आपने कोई पास (pass) क्रिएट नहीं किया है
+Feature.Build.Title.NoMonetizationPasses,आपने कोई पास क्रिएट नहीं किया है
 Feature.Build.Title.NoMonetizationProducts,अपने गेम में कमाना शुरू करें
 Feature.Build.Title.NoMonetizationSubscriptions,आपने कोई सब्सक्रिप्शन क्रिएट नहीं किया है
 Feature.Build.Title.NoRobuxForUsage,बिल्ड के इस्तेमाल के लिए कोई Robux नहीं बचा
@@ -2793,11 +2746,9 @@ Feature.Build.Title.PromoteGameFreePlural,आपको {promotionCount} फ़�
 Feature.Build.Title.PromoteGameFreeSingular,आपको एक फ़्री ऐड मिला है
 Feature.Build.Title.PromoteGamePaid,और प्लेयर्स इंतज़ार कर रहे हैं
 Feature.Build.Title.PushNotifications,पुश नोटिफ़िकेशंस
-Feature.Build.Title.RestoreVersionConfirmation,{VERSION} को रिस्टोर करना है?
 Feature.Build.Title.RevertLastChange,पिछला बदलाव वापस लेना है?
 Feature.Build.Title.StopBuild,इस रिक्वेस्ट को रोकना है?
 Feature.Build.Title.Subscription,
-Feature.Build.Title.SuggestedRating,सुझाई गई रेटिंग : {displayName}
 Feature.Build.Title.Tasks,टास्क
 Feature.Build.Title.TurnActivity,ऐक्टिविटी
 Feature.Build.Title.UseYourAdCredits,अपने ऐड क्रेडिट इस्तेमाल करें
@@ -2889,7 +2840,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,अपने अवतार के बारे में बताएँ (ज़रूरी नहीं)
 Feature.Catalog.Action.Favorite,
-Feature.Catalog.Action.Favorites.BrowseMarketplace,मार्केटप्लेस से खरीदें
+Feature.Catalog.Action.Favorites.BrowseMarketplace,मार्केटप्लेस ब्राउज़ करें
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,आइटम ऑप्शंस
 Feature.Catalog.Action.LoadMore,और लोड करें
@@ -3133,7 +3084,7 @@ Feature.Catalog.Label.ReportItem,आइटम की रिपोर्ट क�
 Feature.Catalog.Label.ResaleFeePolicy,रीसेल शुल्क से जुड़ी पॉलिसी
 Feature.Catalog.Label.Resellable,रीसेल करने लायक
 Feature.Catalog.Label.RobuxFee, {feePercentage}% शुल्क के बाद:
-Feature.Catalog.Label.Sale,
+Feature.Catalog.Label.Sale,बिक्री
 Feature.Catalog.Label.SalePrice,बिक्री की कीमत :
 Feature.Catalog.Label.SaveAsCharacter,कैरेक्टर के तौर पर सेव करें
 Feature.Catalog.Label.SaveOptions,सेव करने के विकल्प
@@ -3511,7 +3462,6 @@ Feature.Durables.PartiallyExpiredItems.BodyText,सेव किए गए इ�
 Feature.Durables.PartiallyExpiredItems.TitleText,आइटम की समय-सीमा खत्म हो गई है
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} दिन (खरीदारी के बाद शुरू)
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,"EU डिजिटल सर्विसेज़ ऐक्ट के तहत गैर-कानूनी कॉन्टेंट की रिपोर्ट करने के लिए, यहाँ जाएँ : https://www.roblox.com/illegal-content-reporting"
-Feature.EditUserBio.Label.Title,बायो एडिट करें
 Feature.EmptyStatePage.Message.NoInternet,इंटरनेट कनेक्शन नहीं है
 Feature.EnhancedVideo.Label.Ad,ऐड
 Feature.ExperienceDetails.Action.ExitFullScreen,फ़ुलस्क्रीन से बाहर निकलें
@@ -3987,6 +3937,7 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,आप 1 घंट�
 Feature.InExperienceIntervention.Description.CannotSend1Min,आप 1 मिनट के लिए टेक्स्ट चैट में मैसेज नहीं भेज सकते.
 Feature.InExperienceIntervention.Description.CannotSendDays,आप {number} दिन तक टेक्स्ट चैट में मैसेज नहीं भेज सकते.
 Feature.InExperienceIntervention.Description.CannotSendHours,आप {number} घंटे के लिए टेक्स्ट चैट में मैसेज नहीं भेज सकते.
+Feature.InExperienceIntervention.Description.CantUsePartyChat,"फ़िलहाल मैसेज नहीं भेजे जा सकंगे. नियमों का फिर से उल्लंघन करने पर, आपके अकाउंट का ऐक्सेस खत्म हो सकता है."
 Feature.InExperienceIntervention.Description.ChatDisabled,"Roblox के कम्यूनिटी स्टैंडर्ड का बार-बार उल्लंघन होने की वजह से, हमने चैट में मैसेज भेजने की आपकी क्षमता को कुछ समय के लिए बंद कर दिया है."
 Feature.InExperienceIntervention.Description.ChatIncludes,आपकी टेक्स्ट चैट में ये चीज़ें शामिल हैं :
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,"आपकी चैट का {number}-दिन का सस्पेंशन खत्म हो गया है. अगर आपने फिर से नियमों का उल्लंघन किया, तो आपको बैन किया जा सकता है."
@@ -4001,6 +3952,7 @@ Feature.InExperienceIntervention.Description.KeepWordsKindCommunitySafe,वि�
 Feature.InExperienceIntervention.Description.LoseAccess,"अगर ऐसा फिर से होता है, तो आपके अकाउंट का ऐक्सेस बंद किया जा सकता है."
 Feature.InExperienceIntervention.Description.MayLoseAccess,नियमों का फिर से उल्लंघन करने पर आपके अकाउंट का ऐक्सेस बंद किया जा सकता है.
 Feature.InExperienceIntervention.Description.Mistake,क्या हमसे कोई गलती हुई?
+Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,Roblox पर निजी जानकारी शेयर करने की परमिशन नहीं है. नियमों को फिर से उल्लंघन करने पर आपकी चैट को सस्पेंड किया जा सकता है.
 Feature.InExperienceIntervention.Description.StartNewGameToTurnOnVoiceChat,"वॉइस चैट चालू करने के लिए, नया गेम शुरू करें."
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,"नियमों का फिर से उल्लंघन करने पर, आपके टेक्स्ट चैट का इस्तेमाल सस्पेंड किया जा सकता है."
 Feature.InExperienceIntervention.Heading.CannotChat,आप {number} मिनट के लिए चैट नहीं भेज सकते
@@ -4013,6 +3965,8 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,आपकी च
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,"चैट, {number} घंटों के लिए सस्पेंड कर दी गई है"
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,चैट {number} मिनट के लिए सस्पेंड कर दी गई है
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,"चैट, {number} दिनों के लिए सस्पेंड कर दी गई है"
+Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,निजी जानकारी शेयर न करें
+Feature.InExperienceIntervention.Heading.PartyChatSuspended,{remainingTime} के लिए चैट सस्पेंड कर दी गई है
 Feature.InExperienceIntervention.Heading.TakeALook,हम आपके फ़ीडबैक पर गौर करेंगे
 Feature.InExperienceIntervention.Heading.TextChatSuspension,टेक्स्ट चैट सस्पेंशन
 Feature.InExperienceIntervention.Heading.VoiceTypingMayBeTurnedOff,"नियमों का उल्लंघन करने पर, वॉइस टाइपिंग की सुविधा बंद हो सकती है"
@@ -4102,7 +4056,6 @@ Feature.Moments.Action.KeepEditing,एडिटिंग जारी रखे�
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,
 Feature.Moments.Action.Minimize,छोटा करें
-Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,
 Feature.Moments.Action.Post,
@@ -4115,7 +4068,6 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,जानकारी दिखाएँ
 Feature.Moments.Action.ShowMore,
-Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,वीडियो ट्रिम करें
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4153,6 +4105,7 @@ Feature.Moments.Description.NoMusicResults,कोई म्यूज़िक �
 Feature.Moments.Description.NonInfiniteScrollEndBody,हमने आपकी फ़ीड को रोक दिया है. आपको तय करना है कि आपको देखना जारी रखना है या नहीं.
 Feature.Moments.Description.NothingHereYet,अभी तक यहाँ कुछ भी नहीं है...
 Feature.Moments.Description.PublishMoment,अपने Moment के बारे में बताएँ
+Feature.Moments.Description.StayFriendly,चलो दोस्ताना माहौल बनाए रखते हैं
 Feature.Moments.Description.TimeLimitReachedBody,"लिमिट, उम्र के आधार पर तय होती हैं. Moments कल देखें."
 Feature.Moments.Description.TooManyUploads,आपने आज बहुत सारे वीडियो अपलोड कर दिए हैं. कल फिर से कोशिश करें.
 Feature.Moments.Disclaimer.EveryoneMoments,Moments में मौजूद हर कोई पब्लिश की गई चीज़ें देख सकता है
@@ -4212,6 +4165,8 @@ Feature.Moments.Label.HowToUseCaptureTitle,कैप्चर का इस्�
 Feature.Moments.Label.LinkCopied,लिंक कॉपी किया गया
 Feature.Moments.Label.LinkCopyFailed,लिंक कॉपी नहीं हो सका.
 Feature.Moments.Label.ModeratedRodeoBody,"हमने इस Moment को हटा दिया, क्योंकि यह हमारे कम्यूनिटी स्टैंडर्ड के मुताबिक नहीं है. अपने Moments दिखाने के लिए, पक्का करें कि आपको नियम पता हों और उनका पालन किया जा रहा हो."
+Feature.Moments.Label.MomentDeletedBody,"किसी Moment के डिलीट होने के बाद, उसे रिकवर नहीं किया जा सकता."
+Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,
 Feature.Moments.Label.MomentFailedToPostTitle,Moment पोस्ट नहीं किया जा सका
 Feature.Moments.Label.MomentNoLongerAvailable,यह Moment अब उपलब्ध नहीं है.
@@ -4226,13 +4181,8 @@ Feature.Moments.Label.MomentsOffTitle,Moments बंद है
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,अभी तक कोई कमेंट नहीं है
 Feature.Moments.Label.NonInfiniteScrollEndTitle,देखने के लिए और भी कई Moments हैं
-Feature.Moments.Label.NotInterested.Boring,बोरिंग
-Feature.Moments.Label.NotInterested.Irrelevant,दिलचस्प नहीं है
-Feature.Moments.Label.NotInterested.Misleading,भ्रामक
-Feature.Moments.Label.NotInterested.Offensive,आपत्तिजनक
-Feature.Moments.Label.NotInterested.Other,
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,
+Feature.Moments.Label.Photos,फ़ोटो
 Feature.Moments.Label.PostDeleted,Moment डिलीट किया गया
 Feature.Moments.Label.PostFeedbackModeratedBadge,हटा दिया गया
 Feature.Moments.Label.PostFeedbackPostingBadge,पोस्ट किया जा रहा है…
@@ -4283,28 +4233,7 @@ Feature.Moments.Label.VoicePlaceholder,"वह टेक्स्ट टाइ�
 Feature.Moments.Label.VoiceTimeoutBody,वॉइसओवर जेनरेशन टाइम आउट हो गया.
 Feature.Moments.Label.VoiceTooManyNumbersError,स्क्रिप्ट में बहुत ज़्यादा नंबर हैं
 Feature.Moments.Label.WriteComment,कमेंट लिखें
-Feature.Moments.Placeholder.NotInterested.TellUsMore,अपना मैसेज यहाँ टाइप करें
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Badge.Label,3D
-Feature.Moments.Reframe.Distance.Close,नज़दीक
-Feature.Moments.Reframe.Distance.Far,दूर
-Feature.Moments.Reframe.Editor.DiscardBody,आपके कैमरे में किए गए बदलाव सेव नहीं होंगे.
-Feature.Moments.Reframe.Editor.DiscardTitle,'रीफ़्रेम' छोड़ना है?
-Feature.Moments.Reframe.Editor.Reset,
-Feature.Moments.Reframe.Editor.ReverseDirection,उलटी दिशा में चलाएँ
-Feature.Moments.Reframe.Editor.Section.Adjust,कैमरे में एडजस्टमेंट
-Feature.Moments.Reframe.Editor.Section.Camera,कोई कैमरा चुनें
-Feature.Moments.Reframe.Editor.Section.Distance,दूरी
-Feature.Moments.Reframe.Editor.Section.Frame,क्रॉप करें
-Feature.Moments.Reframe.Editor.Title,रीफ़्रेम करें
-Feature.Moments.Reframe.Preset.Above,ऊपर से
-Feature.Moments.Reframe.Preset.Action,ऐक्शन शॉट
-Feature.Moments.Reframe.Preset.Drone,ड्रोन से
-Feature.Moments.Reframe.Preset.Follow,
-Feature.Moments.Reframe.Preset.Front,सामने से
-Feature.Moments.Reframe.Preset.Orbit,चक्कर लगाना
-Feature.Moments.Reframe.Preset.YourCamera,आपका कैमरा
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,कमेंट्स
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ कमेंट्स
 Feature.Moments.Title.CommentsWithCount,{count} कमेंट्स
@@ -4321,10 +4250,9 @@ Feature.Moments.Title.GenerateTextFeedbackReason,क्या गड़बड़
 Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,क्या आपको ‘Moment’ क्रिएशन छोड़ना है?
 Feature.Moments.Title.MomentRemoved,Moment हटा दिया गया
-Feature.Moments.Title.NotInterested,आपकी दिलचस्पी क्यों नहीं है?
-Feature.Moments.Title.NotInterested.TellUsMore,हमें इसकी वजह के बारे में और बताएँ
 Feature.Moments.Title.ReportPost,पोस्ट की रिपोर्ट करें
 Feature.Moments.Title.UnfollowConfirmationDialog,@{username} को अनफ़ॉलो करना है?
+Feature.Moments.Tooltip.Creation,एक्सपीरिएंस में मौजूद हर कोई आपके मोमेंट देख सकता है.
 Feature.Moments.Tooltip.PostInsightsBody,"व्यूज़, देखने में बिताया गया समय और यह देखें कि आपकी ऑडियंस को Moment कैसा लगा."
 Feature.Moments.Tooltip.PostInsightsTitle,आपके Moment की जानकारी यहाँ है
 Feature.Moments.Tooltip.ShareFirstMomentBody,अपने कैप्चर्स से एक Moment क्रिएट करें
@@ -4432,21 +4360,16 @@ Feature.PlayerSearchResults.Label.ThisIsYou,यह आप हैं
 Feature.PlayerSearchResults.Label.You,आप
 Feature.PlayerSearchResults.Label.YouAreFollowing,आप इन्हें फ़ॉलो कर रहे/रही हैं
 Feature.PlayerSearchResults.Label.YouAreFriends,आप फ़्रेंड्स हैं
-Feature.PrivateServers.Action.AddAndInvite,जोड़ें और इनवाइट करें
 Feature.PrivateServers.Action.CreatePrivateServer,प्राइवेट सर्वर क्रिएट करें
 Feature.PrivateServers.Action.FreeWithBlackbird,Plus सब्सक्रिप्शन के साथ फ़्री
 Feature.PrivateServers.Action.Generate,जेनरेट करें
-Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} अभी आपके सर्वर की मेंबर लिस्ट में शामिल नहीं हैं, इसलिए वे आपको जॉइन नहीं कर सकते. उन्हें जोड़ने पर, वे तब तक कभी भी जॉइन कर सकते हैं, जब तक कि उन्हें हटा नहीं दिया जाता."
-Feature.PrivateServers.Description.AnyFriendCanJoin,"कोई भी फ़्रेंड बिना इनवाइट के कभी भी जॉइन कर सकता है. यह वैसे ही काम करता है, जैसे आपके सर्वर की सेटिंग्स में फ़्रेंड्स को परमिशन दी जाती है."
 Feature.PrivateServers.Description.FriendsAllowed,आपके फ़्रेंड्स की लिस्ट में शामिल कोई भी व्यक्ति बिना इनवाइट के जॉइन कर सकता है
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studio में प्राइवेट सर्वर नहीं खरीदे जा सकते.
 Feature.PrivateServers.Description.VipServersNotSupported,इस गेम के लिए प्राइवेट सर्वर इस्तेमाल नहीं किए जा सकते.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,प्राइवेट सर्वर कॉन्फ़िगर करें
-Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,{player} को अपने प्राइवेट सर्वर में जोड़ना है?
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,इस लिंक वाला कोई भी व्यक्ति जॉइन कर सकता है
 Feature.PrivateServers.Label.FriendsAllowed,फ़्रेंड्स की परमिशन है
 Feature.PrivateServers.Label.InThisServer,इस सर्वर में
-Feature.PrivateServers.Label.LetAllFriendsJoin,सभी फ़्रेंड्स को जॉइन करने दें
 Feature.PrivateServers.Label.OwnersServer,{displayName} का सर्वर
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,प्राइवेट सर्वर लिंक जेनरेट करें
 Feature.PrivateServers.Label.PrivateServerLink,प्राइवेट सर्वर लिंक
@@ -4503,7 +4426,6 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,नाम अपडेट किया गया.
-Feature.Profile.Heading.Bio,बायो
 Feature.Profile.Heading.DisplayName,डिसप्ले नाम
 Feature.Profile.Heading.DisplayNameUpdated,डिसप्ले नाम अपडेट किया गया
 Feature.Profile.Heading.EditAgedUpDisplayName,नाम एडिट करें
@@ -4515,7 +4437,6 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,यूज़रनेम अपडेट किया गया
-Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,{name} के बारे में जानकारी
 Feature.Profile.Label.AboutPlaceholder,कुछ कहें...
 Feature.Profile.Label.AddFriend,
@@ -4535,8 +4456,7 @@ Feature.Profile.Label.DisplayNameFailed,डिसप्ले नाम से�
 Feature.Profile.Label.DisplayNameModalCaption,आपका डिसप्ले नाम हर 7 दिन में सिर्फ़ एक बार बदला जा सकता है
 Feature.Profile.Label.DisplayNameTooShort,डिसप्ले नाम में कम से कम 3 कैरेक्टर होने चाहिए.
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaPlus,Plus
-Feature.Profile.Label.InsigniaRobloxAdmin,ऐडमिन
+Feature.Profile.Label.InsigniaRobloxAdmin,Roblox ऐडमिन
 Feature.Profile.Label.InsigniaVerified,वेरिफ़ाई किया गया
 Feature.Profile.Label.IsMakingGameIn,द्वारा इसमें गेम बनाया जा रहा है
 Feature.Profile.Label.IsMakingGameInBuild,द्वारा 'बिल्ड' में एक गेम बनाया जा रहा है
@@ -4816,7 +4736,7 @@ Feature.SettingsHub.Label.ChooseOne,
 Feature.SettingsHub.Label.Connected,कनेक्ट हो चुका है
 Feature.SettingsHub.Label.DefaultInviteMessage,क्या आपको {DisplayName} को अपने साथ शामिल करने के लिए इनवाइट करना है?
 Feature.SettingsHub.Label.Disconnected,डिसकनेक्ट हो गया है
-Feature.SettingsHub.Label.DontLeaveButton,
+Feature.SettingsHub.Label.DontLeaveButton,न छोड़ें
 Feature.SettingsHub.Label.FriendsListLoadErrorMessage,"फ़्रेंड्स लिस्ट को लोड नहीं किया जा सकता. बाद में, फिर से कोशिश करें."
 Feature.SettingsHub.Label.GameInviteError,"एक्सपीरिएंस का इनवाइट नहीं भेजा जा सका. थोड़ी देर बाद, फिर से कोशिश करें."
 Feature.SettingsHub.Label.Hide,
@@ -5154,13 +5074,6 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox ने आपको {number} घंटों के लिए इस गेम से सस्पेंड कर दिया है
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox ने आपको 1 मिनट के लिए इस गेम से सस्पेंड कर दिया है
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox ने आपको {number} मिनट के लिए इस गेम से सस्पेंड कर दिया है
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,"आपकी वॉइस चैट ने नियमों का उल्लंघन किया है. बार-बार उल्लंघन करने पर, हो सकता है कि आपके पास वॉइस चैट का ऐक्सेस ही न रहे."
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,"आपकी वॉइस चैट ने नियमों का उल्लंघन किया है. नियमों का पालन नहीं करने पर, आपकी वॉइस चैट सस्पेंड की जा सकती है."
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,"आपकी वॉइस चैट ने नियमों का उल्लंघन किया है. ऐसा दोबारा होने पर, आपका अकाउंट लंबे समय के लिए सस्पेंड किया जा सकता है."
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,हमारे नियमों का पालन करना न भूलें
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,वॉइस चैट से जुड़ी वॉर्निंग
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,वॉइस चैट 1 मिनट के लिए सस्पेंड की गई है
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,वॉइस चैट को {number} मिनट के लिए सस्पेंड कर दिया गया है
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,"आपको इस सुविधा का इस्तेमाल करने नहीं दिया जा सकता, क्योंकि आपके बिहेवियर से हमारी कम्यूनिटी के नियम टूटे हैं."
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,"अगर आपकी ओर से हमारी कम्यूनिटी के नियमों का उल्लंघन जारी रहता है, तो आपको इस सुविधा का इस्तेमाल करने से सस्पेंड किया जा सकता है."
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,"आपके पास इस सुविधा का इस्तेमाल करने की अनुमति नहीं है, क्योंकि आपके बिहेवियर से हमारी कम्यूनिटी के नियम टूटे हैं. अगर आपने फिर से नियमों का उल्लंघन किया, तो आपको बैन किया जा सकता है."
@@ -5168,8 +5081,6 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,हमने आ
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,आपसे {abuseVector} का ऐक्सेस वापस लिया जा सकता है
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,{abuseVector} को 1 मिनट के लिए सस्पेंड कर दिया गया
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,{abuseVector} को {number} मिनट के लिए सस्पेंड कर दिया गया
-Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,क्या हमसे कोई गलती हुई? {startLink}अपील भेजें{endLink}
-Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,क्या हमसे कोई गलती हुई? {startLink}फ़ीडबैक भेजें{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,कॉपी हो गया
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,मैसेज शेयर करें
 Feature.UniversalShareSheet.Response.NotSharedMessage,मैसेज नहीं भेजा जा सकता
@@ -5315,9 +5226,7 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,आगे जाएँ
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,दोबारा कोशिश करें
-Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,"आपके पास 1 फ़्री ट्रांसफ़र बचा है. Robux भेजने के लिए आपको उम्र का वेरिफ़िकेशन करना होगा या पेरेंट की परमिशन लेनी होगी. एक बार भेजने के बाद, इसे कैंसिल नहीं किया जा सकता."
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,"Robux भेजने के लिए आपको उम्र का वेरिफ़िकेशन करना होगा या पेरेंट्स की अनुमति लेनी होगी. भेजने के बाद, कैंसिल नहीं किया जा सकता."
-Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,"आपके पास {numFreeTransfersRemaining} फ़्री ट्रांसफ़र बचे हैं. Robux भेजने के लिए आपको उम्र का वेरिफ़िकेशन करना होगा या पेरेंट की परमिशन लेनी होगी. एक बार भेजने के बाद, इसे कैंसिल नहीं किया जा सकता."
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,@{username} फ़िलहाल Robux नहीं पा सकता.
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,आपके पास {numFreeTransfersRemaining} फ़्री ट्रांसफ़र बचे हैं. इसकी मदद से Robux बिना किसी शुल्क के तुरंत भेजे सकते हैं.
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,आपके पास 1 फ़्री ट्रांसफ़र बचा है. इसकी मदद से Robux बिना किसी शुल्क के तुरंत भेजे सकते हैं.
@@ -5597,7 +5506,6 @@ InGame.ConnectionError.RemoteAttestationGeneralFailure,"Roblox पर ऐप क
 InGame.ConnectionError.RemoteAttestationOSOutOfDate,इस गेम के लिए Android का अप-टू-डेट इंस्टॉलेशन ज़रूरी है. कृपया पक्का करें कि आपका ऑपरेटिंग सिस्टम अप-टू-डेट हो.
 InGame.ConnectionError.RemoteAttestationTimeout,नेटवर्क में समस्या की वजह से Roblox पर ऐप की इंटीग्रिटी वेरिफ़ाई नहीं हो सकी. कृपया फिर से कनेक्ट करें.
 InGame.ConnectionError.RemoteAttestationUnsupported,"इस गेम में हार्डवेयर सुरक्षा से जुड़ी अतिरिक्त शर्तें चालू की गई हैं. कृपया Roblox को किसी ऐसे डिवाइस पर चलाएँ, जिस पर वह काम करता हो."
-InGame.ConnectionError.ServerOutOfMemory,एक्सपीरिएंस से डिस्कनेक्ट हुआ. सर्वर की मेमोरी खत्म हो गई और वह बंद हो गया.
 InGame.ConnectionError.ServerShutdown,एक्सपीरिएंस से डिस्कनेक्ट हुआ. सर्वर बंद हो गया है.
 InGame.ConnectionError.TeleportErrors,अचानक हुई गड़बड़ी के कारण टेलीपोर्ट नहीं हो सका. फिर से टेलीपोर्ट करने की कोशिश करें.
 InGame.ConnectionError.TeleportFailure,

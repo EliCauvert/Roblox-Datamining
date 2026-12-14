@@ -5,27 +5,23 @@ local ReactModule = require(Parent.React)
 local ChatConstantsModule = require(BuildExperience.Chat.chatConstants)
 local _ = require(BuildExperience.Chat.chatTypes)
 local FFlagBuildAgentAdCampaignCardModule = require(BuildExperience.Flags.FFlagBuildAgentAdCampaignCard)
-local FFlagBuildChatCardCarouselModule = require(BuildExperience.Flags.FFlagBuildChatCardCarousel)
-local FFlagBuildExperienceCompactEmptyStateModule = require(BuildExperience.Flags.FFlagBuildExperienceCompactEmptyState)
 local View = FoundationModule.View
 local ChatHistoryLoadingStateModule = require(script.Parent.ChatHistoryLoadingState)
 local ChatMessageItemModule = require(script.Parent.ChatMessageItem)
 
 return function(p1)
-	-- upvalues: ReactModule (copy), ChatHistoryLoadingStateModule (copy), FFlagBuildChatCardCarouselModule (copy), FFlagBuildExperienceCompactEmptyStateModule (copy), View (copy), ChatMessageItemModule (copy), ChatConstantsModule (copy), FFlagBuildAgentAdCampaignCardModule (copy)
+	-- upvalues: ReactModule (copy), ChatHistoryLoadingStateModule (copy), View (copy), ChatMessageItemModule (copy), ChatConstantsModule (copy), FFlagBuildAgentAdCampaignCardModule (copy)
 	local Elements = {}
 	
 	if #p1.messages == 0 then
 		local Element = if p1.isHistoryLoading then ReactModule.createElement(ChatHistoryLoadingStateModule) else p1.emptyState
-		local Tag = "col align-x-center align-y-center padding-large"
 		
-		if FFlagBuildChatCardCarouselModule and p1.isEmptyStateUnpadded and not p1.isHistoryLoading then
-			Tag = "col align-x-center align-y-center"
-		elseif FFlagBuildExperienceCompactEmptyStateModule and p1.isEmptyStateBottomAligned and not p1.isHistoryLoading then
-			Tag = "col align-x-center align-y-bottom padding-x-large padding-y-small"
-		end
 		if Element ~= nil then
-			Elements.EmptyState = ReactModule.createElement(View, { LayoutOrder = 0, Size = UDim2.fromScale(1, 1), tag = Tag }, Element)
+			Elements.EmptyState = ReactModule.createElement(View, {
+				LayoutOrder = 0,
+				tag = "col align-x-center align-y-center padding-large",
+				Size = UDim2.fromScale(1, 1)
+			}, Element)
 		end
 		return Elements
 	else

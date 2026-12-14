@@ -1,3 +1,0 @@
-﻿local FFlagPlayerSupportSharedFormFieldsModule = require(script.Parent.FFlagPlayerSupportSharedFormFields)
-
-return game:DefineFastFlag("PlayerSupportAlwaysShareUserId", false) and FFlagPlayerSupportSharedFormFieldsModule

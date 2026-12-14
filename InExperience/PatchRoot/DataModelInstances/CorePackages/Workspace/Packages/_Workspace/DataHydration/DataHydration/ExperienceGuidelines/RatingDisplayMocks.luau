@@ -14,7 +14,6 @@ return {
 		sourceType = "RATING_SOURCE_TYPE_RA",
 		source = "PEGI",
 		rating = "PEGI 7",
-		tier = "RATING_TIER_NON_MATURE",
 		fullIconVariant = {
 			contentId = "rbxassetid://0",
 			widthPx = 64,
@@ -41,7 +40,6 @@ return {
 		sourceType = "RATING_SOURCE_TYPE_CONTENT_MATURITY",
 		source = "Roblox",
 		rating = "Moderate",
-		tier = "RATING_TIER_MATURE",
 		fullIconVariant = {
 			contentId = "rbxassetid://0",
 			widthPx = 64,

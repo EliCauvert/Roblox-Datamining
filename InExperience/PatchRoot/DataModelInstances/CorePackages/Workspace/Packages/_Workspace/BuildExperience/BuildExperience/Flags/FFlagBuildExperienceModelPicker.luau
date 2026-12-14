@@ -1,3 +1,4 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
 
-return require(BuildExperience.Parent.SharedFlags).FFlagDataHydrationAccountReset and require(BuildExperience.Flags.FFlagBuildExperienceUseCommonTextArea)
+return require(Parent.SharedFlags).FFlagBuildExperienceModelPickerData and (require(BuildExperience.Flags.FFlagBuildExperienceUseCommonTextArea) and require(Parent.SharedFlags).FFlagComposerFooter)

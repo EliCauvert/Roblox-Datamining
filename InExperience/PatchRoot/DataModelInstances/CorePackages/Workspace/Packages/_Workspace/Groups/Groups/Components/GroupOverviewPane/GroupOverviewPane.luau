@@ -10,12 +10,10 @@ local FFlagEnableGroupHeader = require(Parent.SharedFlags).FFlagEnableGroupHeade
 local FFlagEnableGroupSidebarSdui = require(Parent.SharedFlags).FFlagEnableGroupSidebarSdui
 local ConstantsModule = require(Groups.Common.constants)
 local FFlagGroupSduiPublishContainerWidth = require(Parent.SharedFlags).FFlagGroupSduiPublishContainerWidth
-local FFlagSduiGroupTelemetryHandlers = require(Parent.SharedFlags).FFlagSduiGroupTelemetryHandlers
 local GroupPageContentLoadingModule = if FFlagEnableGroupHeader then require(Groups.Components.GroupPageFrame.GroupPageContentLoading) else nil
 local GroupPageFrameContextModule = if FFlagEnableGroupHeader then require(Groups.Contexts.GroupPageFrameContext) else nil
 local GroupPageFrameSelectionScrollModule = if FFlagEnableGroupHeader then require(Groups.Components.GroupPageFrame.GroupPageFrameSelectionScroll) else nil
 local UseGroupsWrapperContextModule = require(Groups.Contexts.useGroupsWrapperContext)
-local GetCommunityEnterFromModule = require(Groups.Analytics.getCommunityEnterFrom)
 local GetGroupSduiPageConfigModule = require(Groups.Common.getGroupSduiPageConfig)
 local FetchGroupSduiPageModule = require(Groups.Common.fetchGroupSduiPage)
 local RegisterOverviewPaneActionsModule = require(Groups.Common.registerOverviewPaneActions)
@@ -55,37 +53,6 @@ local function createPageTimer(p1, Page)
 	return LoadTimerWithSurfaceLoadTime
 end
 
-local function useGroupTelemetryAnalyticsData(Source, p1)
-	-- upvalues: FFlagEnableGroupHeader (copy), ReactModule (copy), GroupPageFrameContextModule (copy), ConstantsModule (copy), GetCommunityEnterFromModule (copy)
-	local UseContextResult = if FFlagEnableGroupHeader then ReactModule.useContext(GroupPageFrameContextModule) else nil
-	local UseMemoResult = ReactModule.useMemo(function()
-		return game:GetService("HttpService"):GenerateGUID(false)
-	end, { p1 })
-	local SessionId = if UseContextResult and UseContextResult.sessionId then UseContextResult.sessionId else UseMemoResult
-	local LocationTab = if UseContextResult then UseContextResult.locationTab else ConstantsModule.OVERVIEW_LOCATION_TAB
-	local CommunityEnterFromModule = GetCommunityEnterFromModule(if UseContextResult then UseContextResult.enterFrom else Source)
-	
-	return ReactModule.useMemo(function()
-		-- upvalues: Source (copy), p1 (copy), SessionId (copy), LocationTab (copy), CommunityEnterFromModule (copy)
-		return {
-			channel = "communityOverview",
-			groupEventContext = "groupHomepage",
-			source = Source,
-			groupId = tonumber(p1.groupId),
-			sessionId = SessionId,
-			locationTab = LocationTab,
-			pageRoute = `/{LocationTab}`,
-			enterFrom = CommunityEnterFromModule
-		}
-	end, {
-		Source,
-		p1,
-		SessionId,
-		LocationTab,
-		CommunityEnterFromModule
-	})
-end
-
 local function useFinishPageTimerWhenEmpty(ConfigKey, PageTimer)
 	-- upvalues: UseUiStatusFunction (copy), UseComponentConfigFunction (copy), UiStatus (copy), ReactModule (copy)
 	local UseUiStatusResult = UseUiStatusFunction(ConfigKey)
@@ -111,7 +78,7 @@ local function ContainerWidthFrame(p1)
 end
 
 local function GroupOverviewPaneContent(p1)
-	-- upvalues: NavigationModule (copy), UsePageScopeRefFunction (copy), ReactModule (copy), createPageTimer (copy), FFlagEnableGroupSidebarSdui1 (copy), UseGroupsWrapperContextModule (copy), Signal (copy), RegisterOverviewPaneActionsModule (copy), FetchSduiPageOnMountModule (copy), ConstantsModule (copy), FetchGroupSduiPageModule (copy), SidebarChangeCountsModule (copy), FFlagEnableGroupHeader (copy), SduiSharedUtilitiesModule (copy), SignalsModule (copy), DataStatus (copy), RefreshSduiPageModule (copy), SignalsReactModule (copy), UseOnChangeModule (copy), useFinishPageTimerWhenEmpty (copy), FFlagSduiGroupTelemetryHandlers (copy), useGroupTelemetryAnalyticsData (copy), GroupPageFrameContextModule (copy), GroupPageFrameSelectionScrollModule (copy), SduiPageEntryPoint (copy), AppPage (copy), GroupPageContentLoadingModule (copy), View (copy), FFlagGroupSduiPublishContainerWidth (copy), ContainerWidthFrame (copy)
+	-- upvalues: NavigationModule (copy), UsePageScopeRefFunction (copy), ReactModule (copy), createPageTimer (copy), FFlagEnableGroupSidebarSdui1 (copy), UseGroupsWrapperContextModule (copy), Signal (copy), RegisterOverviewPaneActionsModule (copy), FetchSduiPageOnMountModule (copy), ConstantsModule (copy), FetchGroupSduiPageModule (copy), SidebarChangeCountsModule (copy), FFlagEnableGroupHeader (copy), SduiSharedUtilitiesModule (copy), SignalsModule (copy), DataStatus (copy), RefreshSduiPageModule (copy), SignalsReactModule (copy), UseOnChangeModule (copy), useFinishPageTimerWhenEmpty (copy), GroupPageFrameContextModule (copy), GroupPageFrameSelectionScrollModule (copy), SduiPageEntryPoint (copy), AppPage (copy), GroupPageContentLoadingModule (copy), View (copy), FFlagGroupSduiPublishContainerWidth (copy), ContainerWidthFrame (copy)
 	local Config = p1.config
 	local UseRouteNameResult = NavigationModule.useRouteName()
 	UsePageScopeRefFunction(Config.configKey)
@@ -195,7 +162,6 @@ local function GroupOverviewPaneContent(p1)
 		-- upvalues: p1 (copy)
 		return { channel = "communityOverview", source = p1.source }
 	end, { p1.source })
-	local UseGroupTelemetryAnalyticsDataResult = if FFlagSduiGroupTelemetryHandlers then useGroupTelemetryAnalyticsData(p1.source, Config) else nil
 	
 	if FFlagEnableGroupHeader then
 		local UseContextResult = ReactModule.useContext(GroupPageFrameContextModule)
@@ -220,7 +186,7 @@ local function GroupOverviewPaneContent(p1)
 			end,
 			contentTag = ConstantsModule.OVERVIEW_UNDER_HEADER_CONTENT_TAG,
 			scrollingFrameRef = UseContextResult.scrollingFrameRef,
-			additionalAnalyticsData = UseGroupTelemetryAnalyticsDataResult or UseMemoResult1,
+			additionalAnalyticsData = UseMemoResult1,
 			loadingSlot = ReactModule.createElement(GroupPageContentLoadingModule),
 			errorSlot = if v1 then ReactModule.createElement(View, {
 				tag = "size-full-0 auto-y",
@@ -239,7 +205,7 @@ local function GroupOverviewPaneContent(p1)
 			includeNavigationHeaderBar = p1.includeNavigationHeaderBar,
 			onCloseActivated = p1.onCloseActivated,
 			refresh = UseResult,
-			additionalAnalyticsData = UseGroupTelemetryAnalyticsDataResult or UseMemoResult1
+			additionalAnalyticsData = UseMemoResult1
 		})
 		
 		return if FFlagGroupSduiPublishContainerWidth then ReactModule.createElement(ContainerWidthFrame, { configKey = Config.configKey }, { Page = Element }) else Element

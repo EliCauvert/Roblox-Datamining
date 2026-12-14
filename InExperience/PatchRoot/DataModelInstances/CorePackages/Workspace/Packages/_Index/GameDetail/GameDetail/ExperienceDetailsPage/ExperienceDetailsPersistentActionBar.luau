@@ -1,5 +1,4 @@
-﻿local GameDetail = script:FindFirstAncestor("GameDetail")
-local Parent = GameDetail.Parent
+﻿local Parent = script:FindFirstAncestor("GameDetail").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local View = FoundationModule.View
@@ -14,10 +13,7 @@ local PlayButtonContextualMessageImpressionsDetector = GamePlayButtonModule.Play
 local PlusEarlyAccessUpsellBanner = GamePlayButtonModule.PlusEarlyAccessUpsellBanner
 local ExperienceDetailsPageConstantsModule = require(script.Parent.ExperienceDetailsPageConstants)
 local ExperienceDetailsFallbackActionBarModule = require(script.Parent.Fallback.ExperienceDetailsFallbackActionBar)
-local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
-local SduiFeatureEntryPoint = SduiSharedUtilitiesModule.SduiFeatureEntryPoint
-local UiStatus = SduiSharedUtilitiesModule.UiStatus
-local UseUiStatusFunction = SduiSharedUtilitiesModule.useUiStatus
+local SduiFeatureEntryPoint = require(Parent.SduiSharedUtilities).SduiFeatureEntryPoint
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
 local RoactServiceTagsModule = require(Parent.RoactServiceTags)
@@ -25,7 +21,6 @@ local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagLuaAppLaunchWhenLoadingEdp = SharedFlagsModule.FFlagLuaAppLaunchWhenLoadingEdp
 local FFlagEnableGameJoinEarlyAccess = SharedFlagsModule.FFlagEnableGameJoinEarlyAccess
 local FFlagEnableSplitPaneEDPFix = SharedFlagsModule.FFlagEnableSplitPaneEDPFix
-local FFlagSduiEdpPlayButtonShowedMaturityRatingModule = require(GameDetail.Flags.FFlagSduiEdpPlayButtonShowedMaturityRating)
 local ColSizeFull0AutoYGapSmallBgSurface0AlignXCenterPaddingXMediumPaddingTopMedium: string = if FFlagEnableSplitPaneEDPFix then "col size-full-0 auto-y gap-small bg-surface-0 align-x-center padding-x-medium padding-top-medium" else "col size-full-0 auto-y gap-small bg-surface-0 align-x-center padding-x-medium padding-top-medium stroke-default"
 
 local function PersistentActionBarContextualMessage(p1)
@@ -59,9 +54,7 @@ local function PersistentActionBarContextualMessage(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FFlagSduiEdpPlayButtonShowedMaturityRatingModule (copy), UseUiStatusFunction (copy), UiStatus (copy), ReactModule (copy), PlayButton (copy), ButtonSize (copy), FoundationModule (copy), FFlagLuaAppLaunchWhenLoadingEdp (copy), FFlagEnableGameJoinEarlyAccess (copy), View (copy), FFlagEnableSplitPaneEDPFix (copy), ColSizeFull0AutoYGapSmallBgSurface0AlignXCenterPaddingXMediumPaddingTopMedium (copy), SduiFeatureEntryPoint (copy), AppPage (copy), ExperienceDetailsPageConstantsModule (copy), ExperienceDetailsFallbackActionBarModule (copy), PersistentActionBarContextualMessage (copy), PlusEarlyAccessUpsellBanner (copy)
-	local IsUseUiStatusResultMatch = if FFlagSduiEdpPlayButtonShowedMaturityRatingModule then UseUiStatusFunction(p1.configKey) == UiStatus.Resolved else nil
-	
+	-- upvalues: ReactModule (copy), PlayButton (copy), ButtonSize (copy), FoundationModule (copy), FFlagLuaAppLaunchWhenLoadingEdp (copy), FFlagEnableGameJoinEarlyAccess (copy), View (copy), FFlagEnableSplitPaneEDPFix (copy), ColSizeFull0AutoYGapSmallBgSurface0AlignXCenterPaddingXMediumPaddingTopMedium (copy), SduiFeatureEntryPoint (copy), AppPage (copy), ExperienceDetailsPageConstantsModule (copy), ExperienceDetailsFallbackActionBarModule (copy), PersistentActionBarContextualMessage (copy), PlusEarlyAccessUpsellBanner (copy)
 	return ReactModule.createElement("Frame", {
 		Size = UDim2.new(1, 0, 0, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
@@ -117,8 +110,7 @@ return ReactModule.memo(function(p1)
 						fillBehavior = FoundationModule.Enums.FillBehavior.Fill,
 						launchWhenLoading = if FFlagLuaAppLaunchWhenLoadingEdp then true else nil,
 						enableEarlyAccessPlusTooltip = if FFlagEnableGameJoinEarlyAccess then true else nil,
-						enableEarlyAccessState = if FFlagEnableGameJoinEarlyAccess then true else nil,
-						hasShownCompleteIarcRating = if FFlagSduiEdpPlayButtonShowedMaturityRatingModule then IsUseUiStatusResultMatch else nil
+						enableEarlyAccessState = if FFlagEnableGameJoinEarlyAccess then true else nil
 					})
 				})
 			}),

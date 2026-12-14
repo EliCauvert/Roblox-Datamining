@@ -13,23 +13,20 @@ local function variantsFactory(p1)
 			body = { tag = "fill size-full-0" },
 			column = { tag = "col flex-y-between auto-y" },
 			container = { tag = "clip" },
-			content = { tag = "col clip" },
+			content = { tag = "col size-full-full" },
 			edge = {
 				AnchorPoint = Vector2.new(1, 0),
 				Position = UDim2.fromScale(1, 0)
 			},
 			footerItems = {
-				tag = "col gap-small size-full-0 auto-y padding-x-medium padding-bottom-small padding-top-xxsmall"
+				tag = "col gap-xxsmall size-full-0 auto-y padding-x-medium padding-bottom-small padding-top-xxsmall"
 			},
 			header = {
 				tag = "col size-full-0 auto-y padding-x-medium padding-y-small"
 			},
 			items = {
-				tag = "col gap-small size-full-0 auto-y padding-x-medium",
+				tag = "col gap-xxsmall size-full-0 auto-y padding-x-medium",
 				heldWidth = ScaledSize - 2 * p1.Size.Size_300
-			},
-			labeledFooterItems = {
-				tag = "col gap-small size-full-0 auto-y padding-bottom-small"
 			},
 			labeledList = { tag = "col gap-small size-full-0 auto-y" },
 			widths = { collapsed = Size1800, expanded = ScaledSize }

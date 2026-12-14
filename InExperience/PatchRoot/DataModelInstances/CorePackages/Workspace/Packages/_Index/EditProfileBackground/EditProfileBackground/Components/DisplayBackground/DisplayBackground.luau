@@ -6,7 +6,6 @@ local FoundationModule = require(Parent.Foundation)
 local IconSize = FoundationModule.Enums.IconSize
 local Loading = FoundationModule.Loading
 local View = FoundationModule.View
-local Image = FoundationModule.Image
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local UseSelectedThemeFunction = require(Parent.RoactUtils).Hooks.useSelectedTheme
 local GetDisplayBackgroundIdFunction = require(EditProfileBackground.Common.BackgroundUtils).getDisplayBackgroundId
@@ -44,12 +43,6 @@ local FFlagPPVEnable3DBackground = require(Parent.SharedFlags).FFlagPPVEnable3DB
 local FFlagProfileInspectAvatarSpin = require(Parent.SharedFlags).FFlagProfileInspectAvatarSpin
 local FFlagProfileInspectAvatarShopChip = require(Parent.SharedFlags).FFlagProfileInspectAvatarShopChip
 local AvatarModelPrefetchModule = require(EditProfileBackground.Common.AvatarModelPrefetch)
-local FFlagProfileAvatarSeamlessLoad = require(Parent.SharedFlags).FFlagProfileAvatarSeamlessLoad
-local FFlagProfileAvatarLoadTelemetry = require(Parent.SharedFlags).FFlagProfileAvatarLoadTelemetry
-local FFlagProfileAvatarStandInBodyShape = require(Parent.SharedFlags).FFlagProfileAvatarStandInBodyShape
-local AvatarStandInModule = require(script.Parent.AvatarStandIn)
-local UseAvatarCrossfadeModule = require(script.Parent.useAvatarCrossfade)
-local UseSeamlessAvatarLoadModule = require(script.Parent.useSeamlessAvatarLoad)
 local GetCharacterAppearanceInfoAsyncModule = require(EditProfileBackground.Common.getCharacterAppearanceInfoAsync)
 local InsertService = game:GetService("InsertService")
 local Count = 0
@@ -99,7 +92,7 @@ local function playToolAnimation(Object)
 end
 
 return function(p1)
-	-- upvalues: UseLocalUserIdFunction (copy), UseSelectedThemeFunction (copy), ReactModule (copy), IsGetThrottleFramerateEnabledAvailableEngineFeature (copy), FFlagPPVEnable3DBackground (copy), InsertService (copy), GetDisplayBackgroundIdFunction (copy), _Color3 (copy), _Color3_1 (copy), PPVBackgroundUnthrottleRefCount (copy), Count (ref), Enabled (ref), RunService (copy), releaseUnthrottle (copy), playToolAnimation (copy), FFlagProfileAvatarSeamlessLoad (copy), FFlagProfileAvatarLoadTelemetry (copy), PromiseModule (copy), AvatarModelPrefetchModule (copy), FFlagProfileInspectAvatarSpin (copy), FFlagProfileInspectAvatarShopChip (copy), GetCharacterAppearanceInfoAsyncModule (copy), CryoModule (copy), ErrorTypes (copy), _CFrame (copy), FFlagProfilePlatformNewProfileHeader (copy), v2 (copy), FFlagProfilePlatformMeTabMobileProfileHero (copy), Radians (copy), MinValue (copy), MaxValue (copy), UserInputService (copy), UseSeamlessAvatarLoadModule (copy), FoundationModule (copy), UseAvatarCrossfadeModule (copy), View (copy), AvatarStandInModule (copy), FFlagProfileAvatarStandInBodyShape (copy), Image (copy), FFlagPPVBackgroundUse2DAsLoadingState (copy), LoadableImage (copy), Loading (copy), IconSize (copy)
+	-- upvalues: UseLocalUserIdFunction (copy), UseSelectedThemeFunction (copy), ReactModule (copy), IsGetThrottleFramerateEnabledAvailableEngineFeature (copy), FFlagPPVEnable3DBackground (copy), InsertService (copy), GetDisplayBackgroundIdFunction (copy), _Color3 (copy), _Color3_1 (copy), PPVBackgroundUnthrottleRefCount (copy), Count (ref), Enabled (ref), RunService (copy), releaseUnthrottle (copy), playToolAnimation (copy), PromiseModule (copy), AvatarModelPrefetchModule (copy), FFlagProfileInspectAvatarSpin (copy), FFlagProfileInspectAvatarShopChip (copy), GetCharacterAppearanceInfoAsyncModule (copy), CryoModule (copy), ErrorTypes (copy), _CFrame (copy), FFlagProfilePlatformNewProfileHeader (copy), v2 (copy), FFlagProfilePlatformMeTabMobileProfileHero (copy), Radians (copy), MinValue (copy), MaxValue (copy), UserInputService (copy), View (copy), FFlagPPVBackgroundUse2DAsLoadingState (copy), LoadableImage (copy), Loading (copy), IconSize (copy)
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UserId = p1.userId or UseLocalUserIdResult and tonumber(UseLocalUserIdResult)
 	local UseSelectedThemeResult = UseSelectedThemeFunction()
@@ -228,214 +221,169 @@ return function(p1)
 		Weld.C1 = v3
 	end, {})
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagProfileAvatarSeamlessLoad (upval), UserId (copy), FFlagProfileAvatarLoadTelemetry (upval), UseStateResult2 (copy), PromiseModule (upval), AvatarModelPrefetchModule (upval), FFlagProfileInspectAvatarSpin (upval), FFlagProfileInspectAvatarShopChip (upval), GetCharacterAppearanceInfoAsyncModule (upval), InsertService (upval), CryoModule (upval), p1 (copy), ErrorTypes (upval), UseRefResult1 (copy), _CFrame (upval), UseRefResult3 (copy), UseResult (copy), UseResult1 (copy), FFlagProfilePlatformNewProfileHeader (upval), UseRefResult2 (copy), v2 (upval), FFlagProfilePlatformMeTabMobileProfileHero (upval), Radians (upval), MinValue (upval), MaxValue (upval), UseRefResult (copy), IsGetThrottleFramerateEnabledAvailableEngineFeature (upval), UserInputService (upval)
-		if FFlagProfileAvatarSeamlessLoad then
-			return nil
-		else
-			local Flag = false
-			task.defer(function()
-				-- upvalues: UserId (upval), FFlagProfileAvatarLoadTelemetry (upval), UseStateResult2 (upval), PromiseModule (upval), AvatarModelPrefetchModule (upval), FFlagProfileInspectAvatarSpin (upval), FFlagProfileInspectAvatarShopChip (upval), GetCharacterAppearanceInfoAsyncModule (upval), InsertService (upval), CryoModule (upval), p1 (upval), ErrorTypes (upval), Flag (ref), UseRefResult1 (upval), _CFrame (upval), UseRefResult3 (upval), UseResult (upval), UseResult1 (upval), FFlagProfilePlatformNewProfileHeader (upval), UseRefResult2 (upval), v2 (upval), FFlagProfilePlatformMeTabMobileProfileHero (upval), Radians (upval), MinValue (upval), MaxValue (upval), UseRefResult (upval), IsGetThrottleFramerateEnabledAvailableEngineFeature (upval), UserInputService (upval)
-				if not UserId then return end
-				local ClockTime: number = if FFlagProfileAvatarLoadTelemetry then os.clock() else 0
-				UseStateResult2(true)
-				local ResolveResult = PromiseModule.resolve(nil)
-				local ResolveResult1 = PromiseModule.resolve(nil)
-				local v4, v5 = PromiseModule.all({
-					AvatarModelPrefetchModule.get(UserId),
-					PromiseModule.new(function(Callback: (any) -> ())
-						-- upvalues: FFlagProfileInspectAvatarSpin (upval), FFlagProfileInspectAvatarShopChip (upval), GetCharacterAppearanceInfoAsyncModule (upval), UserId (upval), ResolveResult (ref), PromiseModule (upval), InsertService (upval), CryoModule (upval), ResolveResult1 (ref)
-						local Success, Result = pcall(function()
-							-- upvalues: FFlagProfileInspectAvatarSpin (upval), FFlagProfileInspectAvatarShopChip (upval), GetCharacterAppearanceInfoAsyncModule (upval), UserId (upval)
-							return if FFlagProfileInspectAvatarSpin or FFlagProfileInspectAvatarShopChip then GetCharacterAppearanceInfoAsyncModule(UserId) else game:GetService("Players"):GetCharacterAppearanceInfoAsync(UserId)
-						end)
-						
-						if Success and Result then
-							if Result.emotes and #Result.emotes > 0 then
-								ResolveResult = PromiseModule.new(function(Callback: (any) -> ())
-									-- upvalues: InsertService (upval), Result (copy)
-									local Success, Result1 = pcall(function()
-										-- upvalues: InsertService (upval), Result (upval)
-										return (InsertService:LoadAsset(Result.emotes[1].assetId):FindFirstChildOfClass("Animation"))
-									end)
-									Callback(if Success then Result1 else nil)
-								end)
-							end
-							if Result.assets then
-								local Where = CryoModule.List.findWhere(Result.assets, function(p2): boolean
-									return p2.assetType.name == "Gear"
-								end)
-								
-								if Where then
-									local Asset = Result.assets[Where]
-									ResolveResult1 = PromiseModule.new(function(Callback: (any) -> ())
-										-- upvalues: InsertService (upval), Asset (copy)
-										local Success, Result = pcall(function()
-											-- upvalues: InsertService (upval), Asset (upval)
-											return InsertService:LoadAsset(Asset.id):FindFirstChildOfClass("Tool")
-										end)
-										Callback(if Success and Result and Result:IsA("Tool") then Result else nil)
-									end)
-								end
-							end
-						end
-						Callback(if Success then Result else nil)
-					end):catch(function()
-						return nil
+		-- upvalues: UserId (copy), UseStateResult2 (copy), PromiseModule (upval), AvatarModelPrefetchModule (upval), FFlagProfileInspectAvatarSpin (upval), FFlagProfileInspectAvatarShopChip (upval), GetCharacterAppearanceInfoAsyncModule (upval), InsertService (upval), CryoModule (upval), p1 (copy), ErrorTypes (upval), UseRefResult1 (copy), _CFrame (upval), UseRefResult3 (copy), UseResult (copy), UseResult1 (copy), FFlagProfilePlatformNewProfileHeader (upval), UseRefResult2 (copy), v2 (upval), FFlagProfilePlatformMeTabMobileProfileHero (upval), Radians (upval), MinValue (upval), MaxValue (upval), UseRefResult (copy), IsGetThrottleFramerateEnabledAvailableEngineFeature (upval), UserInputService (upval)
+		task.defer(function()
+			-- upvalues: UserId (upval), UseStateResult2 (upval), PromiseModule (upval), AvatarModelPrefetchModule (upval), FFlagProfileInspectAvatarSpin (upval), FFlagProfileInspectAvatarShopChip (upval), GetCharacterAppearanceInfoAsyncModule (upval), InsertService (upval), CryoModule (upval), p1 (upval), ErrorTypes (upval), UseRefResult1 (upval), _CFrame (upval), UseRefResult3 (upval), UseResult (upval), UseResult1 (upval), FFlagProfilePlatformNewProfileHeader (upval), UseRefResult2 (upval), v2 (upval), FFlagProfilePlatformMeTabMobileProfileHero (upval), Radians (upval), MinValue (upval), MaxValue (upval), UseRefResult (upval), IsGetThrottleFramerateEnabledAvailableEngineFeature (upval), UserInputService (upval)
+			if not UserId then return end
+			UseStateResult2(true)
+			local ResolveResult = PromiseModule.resolve(nil)
+			local ResolveResult1 = PromiseModule.resolve(nil)
+			local v4, v5 = PromiseModule.all({
+				AvatarModelPrefetchModule.get(UserId),
+				PromiseModule.new(function(Callback: (any) -> ())
+					-- upvalues: FFlagProfileInspectAvatarSpin (upval), FFlagProfileInspectAvatarShopChip (upval), GetCharacterAppearanceInfoAsyncModule (upval), UserId (upval), ResolveResult (ref), PromiseModule (upval), InsertService (upval), CryoModule (upval), ResolveResult1 (ref)
+					local Success, Result = pcall(function()
+						-- upvalues: FFlagProfileInspectAvatarSpin (upval), FFlagProfileInspectAvatarShopChip (upval), GetCharacterAppearanceInfoAsyncModule (upval), UserId (upval)
+						return if FFlagProfileInspectAvatarSpin or FFlagProfileInspectAvatarShopChip then GetCharacterAppearanceInfoAsyncModule(UserId) else game:GetService("Players"):GetCharacterAppearanceInfoAsync(UserId)
 					end)
-				}):await()
-				
-				if v4 then
-					local Character = v5[1]
-					local v6 = v5[2]
-					AvatarModelPrefetchModule.clear(UserId)
-					Character.Name = "Character"
-					Character.Parent = UseRefResult1.current
 					
-					if Character.PrimaryPart then
-						Character.PrimaryPart.CFrame = _CFrame
-					end
-					UseRefResult3.current = Character
-					
-					if v6 then
-						local _, v7 = ResolveResult1:await()
-						
-						if v7 then
-							local PlayerAvatarType = v6.playerAvatarType
-							
-							if PlayerAvatarType == "R15" then
-								UseResult(Character, v7)
-							elseif PlayerAvatarType == "R6" then
-								UseResult1(Character, v7)
-							end
+					if Success and Result then
+						if Result.emotes and #Result.emotes > 0 then
+							ResolveResult = PromiseModule.new(function(Callback: (any) -> ())
+								-- upvalues: InsertService (upval), Result (copy)
+								local Success, Result1 = pcall(function()
+									-- upvalues: InsertService (upval), Result (upval)
+									return (InsertService:LoadAsset(Result.emotes[1].assetId):FindFirstChildOfClass("Animation"))
+								end)
+								Callback(if Success then Result1 else nil)
+							end)
 						end
-					end
-					local Humanoid = Character:FindFirstChild("Humanoid")
-					
-					if Humanoid then
-						PromiseModule.race({
-							PromiseModule.fromEvent(Humanoid.ClusterCompositionFinished),
-							PromiseModule.delay(3)
-						}):await()
-					end
-					if Character.PrimaryPart then
-						Character.PrimaryPart.CFrame = CFrame.lookAt(vector.create(0, 0, 0), vector.create(0, 0, -10))
-						local RightFoot = Character:FindFirstChild("RightFoot") or Character:FindFirstChild("Right Leg")
-						
-						if RightFoot and RightFoot:IsA("BasePart") then
-							Character.PrimaryPart.CFrame = CFrame.lookAt(Vector3.new(0, Character.PrimaryPart.Position.Y + (-3 - (RightFoot.Position.Y - RightFoot.Size.Y / 2)), 0), vector.create(0, 0, -10))
+						if Result.assets then
+							local Where = CryoModule.List.findWhere(Result.assets, function(p2): boolean
+								return p2.assetType.name == "Gear"
+							end)
 							
-							if FFlagProfilePlatformNewProfileHeader and UseRefResult2.current then
-								local BoundingCFrame, BoundingSize = Character:GetBoundingBox()
-								local NewY = BoundingSize.Y + v2
-								local Y = BoundingCFrame.Position.Y
-								local ClampedValue = nil
-								
-								if FFlagProfilePlatformMeTabMobileProfileHero then
-									local CameraDistanceScale = p1.cameraDistanceScale or 1
-									ClampedValue = math.clamp(NewY / (math.tan(Radians) * 2) * CameraDistanceScale, MinValue * CameraDistanceScale, MaxValue * CameraDistanceScale)
-								else
-									ClampedValue = math.clamp(NewY / (math.tan(Radians) * 2), MinValue, MaxValue)
-								end
-								UseRefResult2.current.CFrame = CFrame.lookAt(Vector3.new(0, 0, -ClampedValue), (Vector3.new(0, Y, 10)))
-							end
-						end
-					end
-					UseStateResult2(false)
-					
-					if FFlagProfileAvatarLoadTelemetry and not Flag and p1.onAvatarLoadFinished and UseRefResult1.current then
-						p1.onAvatarLoadFinished({
-							succeeded = true,
-							loadTimeMs = (os.clock() - ClockTime) * 1000
-						})
-					end
-					if FFlagProfileInspectAvatarSpin or FFlagProfileInspectAvatarShopChip then
-						local OnSceneReadyFunction: (any) -> () = p1.onSceneReady
-						
-						if OnSceneReadyFunction and (UseRefResult2.current and UseRefResult.current and UseRefResult1.current) then
-							OnSceneReadyFunction({
-								character = Character,
-								camera = UseRefResult2.current,
-								viewportFrame = UseRefResult.current,
-								worldModel = UseRefResult1.current
-							})
-						end
-					end
-					if IsGetThrottleFramerateEnabledAvailableEngineFeature or UserInputService.PreferredInput ~= Enum.PreferredInput.Touch then
-						local Success, _ = pcall(function()
-							-- upvalues: ResolveResult (ref), Character (copy)
-							local _, Animation = ResolveResult:await()
-							local Animation1 = Character:FindFirstChild("Animate"):FindFirstChild("idle"):FindFirstChild("Animation1")
-							local Animator = Character:FindFirstChild("Humanoid"):FindFirstChild("Animator")
-							
-							if Animation1 and Animator and Animator:IsA("Animator") then
-								local AnimationTrack = Animator:LoadAnimation(Animation1)
-								
-								if Animation then
-									local AnimationTrack1 = Animator:LoadAnimation(Animation)
-									AnimationTrack1.Looped = false
-									AnimationTrack1:Play()
-									AnimationTrack1.Stopped:Connect(function()
-										-- upvalues: AnimationTrack (copy)
-										AnimationTrack:Play()
+							if Where then
+								local Asset = Result.assets[Where]
+								ResolveResult1 = PromiseModule.new(function(Callback: (any) -> ())
+									-- upvalues: InsertService (upval), Asset (copy)
+									local Success, Result = pcall(function()
+										-- upvalues: InsertService (upval), Asset (upval)
+										return InsertService:LoadAsset(Asset.id):FindFirstChildOfClass("Tool")
 									end)
-									
-									return
-								else
-									AnimationTrack:Play()
-								end
+									Callback(if Success and Result and Result:IsA("Tool") then Result else nil)
+								end)
 							end
-						end)
-						
-						if not Success and p1.analytics then
-							p1.analytics.fireAnalyticsEvent("EditProfileBackgroundFailure", { errorType = ErrorTypes.CharacterAnimationFailed })
 						end
 					end
-					return
-				else
-					if p1.analytics then
-						p1.analytics.fireAnalyticsEvent("EditProfileBackgroundFailure", { errorType = ErrorTypes.CharacterModelCreationFailed })
-					end
-					UseStateResult2(false)
+					Callback(if Success then Result else nil)
+				end):catch(function()
+					return nil
+				end)
+			}):await()
+			
+			if v4 then
+				local Character = v5[1]
+				local v6 = v5[2]
+				AvatarModelPrefetchModule.clear(UserId)
+				Character.Name = "Character"
+				Character.Parent = UseRefResult1.current
+				
+				if Character.PrimaryPart then
+					Character.PrimaryPart.CFrame = _CFrame
+				end
+				UseRefResult3.current = Character
+				
+				if v6 then
+					local _, v7 = ResolveResult1:await()
 					
-					if FFlagProfileAvatarLoadTelemetry and not Flag and p1.onAvatarLoadFinished and UseRefResult1.current then
-						p1.onAvatarLoadFinished({
-							succeeded = false,
-							loadTimeMs = (os.clock() - ClockTime) * 1000
+					if v7 then
+						local PlayerAvatarType = v6.playerAvatarType
+						
+						if PlayerAvatarType == "R15" then
+							UseResult(Character, v7)
+						elseif PlayerAvatarType == "R6" then
+							UseResult1(Character, v7)
+						end
+					end
+				end
+				local Humanoid = Character:FindFirstChild("Humanoid")
+				
+				if Humanoid then
+					PromiseModule.race({
+						PromiseModule.fromEvent(Humanoid.ClusterCompositionFinished),
+						PromiseModule.delay(3)
+					}):await()
+				end
+				if Character.PrimaryPart then
+					Character.PrimaryPart.CFrame = CFrame.lookAt(vector.create(0, 0, 0), vector.create(0, 0, -10))
+					local RightFoot = Character:FindFirstChild("RightFoot") or Character:FindFirstChild("Right Leg")
+					
+					if RightFoot and RightFoot:IsA("BasePart") then
+						Character.PrimaryPart.CFrame = CFrame.lookAt(Vector3.new(0, Character.PrimaryPart.Position.Y + (-3 - (RightFoot.Position.Y - RightFoot.Size.Y / 2)), 0), vector.create(0, 0, -10))
+						
+						if FFlagProfilePlatformNewProfileHeader and UseRefResult2.current then
+							local BoundingCFrame, BoundingSize = Character:GetBoundingBox()
+							local NewY = BoundingSize.Y + v2
+							local Y = BoundingCFrame.Position.Y
+							local ClampedValue = nil
+							
+							if FFlagProfilePlatformMeTabMobileProfileHero then
+								local CameraDistanceScale = p1.cameraDistanceScale or 1
+								ClampedValue = math.clamp(NewY / (math.tan(Radians) * 2) * CameraDistanceScale, MinValue * CameraDistanceScale, MaxValue * CameraDistanceScale)
+							else
+								ClampedValue = math.clamp(NewY / (math.tan(Radians) * 2), MinValue, MaxValue)
+							end
+							UseRefResult2.current.CFrame = CFrame.lookAt(Vector3.new(0, 0, -ClampedValue), (Vector3.new(0, Y, 10)))
+						end
+					end
+				end
+				UseStateResult2(false)
+				
+				if FFlagProfileInspectAvatarSpin or FFlagProfileInspectAvatarShopChip then
+					local OnSceneReadyFunction: (any) -> () = p1.onSceneReady
+					
+					if OnSceneReadyFunction and UseRefResult2.current and UseRefResult.current and UseRefResult1.current then
+						OnSceneReadyFunction({
+							character = Character,
+							camera = UseRefResult2.current,
+							viewportFrame = UseRefResult.current,
+							worldModel = UseRefResult1.current
 						})
 					end
 				end
-			end)
-			
-			return if FFlagProfileAvatarLoadTelemetry then function()
-				-- upvalues: Flag (ref)
-				Flag = true
-			end else nil
-		end
+				if IsGetThrottleFramerateEnabledAvailableEngineFeature or UserInputService.PreferredInput ~= Enum.PreferredInput.Touch then
+					local Success, _ = pcall(function()
+						-- upvalues: ResolveResult (ref), Character (copy)
+						local _, Animation = ResolveResult:await()
+						local Animation1 = Character:FindFirstChild("Animate"):FindFirstChild("idle"):FindFirstChild("Animation1")
+						local Animator = Character:FindFirstChild("Humanoid"):FindFirstChild("Animator")
+						
+						if Animation1 and Animator and Animator:IsA("Animator") then
+							local AnimationTrack = Animator:LoadAnimation(Animation1)
+							
+							if Animation then
+								local AnimationTrack1 = Animator:LoadAnimation(Animation)
+								AnimationTrack1.Looped = false
+								AnimationTrack1:Play()
+								AnimationTrack1.Stopped:Connect(function()
+									-- upvalues: AnimationTrack (copy)
+									AnimationTrack:Play()
+								end)
+								
+								return
+							else
+								AnimationTrack:Play()
+							end
+						end
+					end)
+					
+					if not Success and p1.analytics then
+						p1.analytics.fireAnalyticsEvent("EditProfileBackgroundFailure", { errorType = ErrorTypes.CharacterAnimationFailed })
+					end
+				end
+				return
+			else
+				if p1.analytics then
+					p1.analytics.fireAnalyticsEvent("EditProfileBackgroundFailure", { errorType = ErrorTypes.CharacterModelCreationFailed })
+				end
+				UseStateResult2(false)
+			end
+		end)
 	end, {
 		UserId,
 		if FFlagProfilePlatformMeTabMobileProfileHero then p1.cameraDistanceScale else nil
 	})
-	local UseSeamlessAvatarLoadModuleResult = if FFlagProfileAvatarSeamlessLoad then UseSeamlessAvatarLoadModule({
-		userId = UserId,
-		localUserId = UseLocalUserIdResult,
-		cameraDistanceScale = p1.cameraDistanceScale,
-		shouldAnimate = IsGetThrottleFramerateEnabledAvailableEngineFeature or UserInputService.PreferredInput ~= Enum.PreferredInput.Touch,
-		analytics = p1.analytics,
-		onSceneReady = p1.onSceneReady,
-		onAvatarLoadFinished = p1.onAvatarLoadFinished,
-		viewportFrameRef = UseRefResult,
-		worldModelRef = UseRefResult1,
-		cameraRef = UseRefResult2,
-		characterRef = UseRefResult3,
-		equipGearR15 = UseResult,
-		equipGearR6 = UseResult1
-	}) else nil
-	local HasFailed = if FFlagProfileAvatarSeamlessLoad then UseSeamlessAvatarLoadModuleResult.hasFailed else false
-	local IsReducedMotion: boolean = if FFlagProfileAvatarSeamlessLoad then FoundationModule.Hooks.usePreferences().reducedMotion == true else false
-	local UseAvatarCrossfadeModuleResult = if FFlagProfileAvatarSeamlessLoad then UseAvatarCrossfadeModule({
-		isRevealed = not UseSeamlessAvatarLoadModuleResult.isLoading,
-		isReducedMotion = IsReducedMotion
-	}) else nil
 	ReactModule.useEffect(function()
 		-- upvalues: UseRefResult (copy), UseRefResult2 (copy)
 		if UseRefResult.current and UseRefResult2.current then
@@ -449,8 +397,7 @@ return function(p1)
 			Size = UDim2.fromScale(1, 1),
 			ref = UseRefResult,
 			Ambient = _Color3,
-			LightColor = _Color3_1,
-			ImageTransparency = if FFlagProfileAvatarSeamlessLoad then UseAvatarCrossfadeModuleResult.avatarTransparency else nil
+			LightColor = _Color3_1
 		}, {
 			WorldModel = ReactModule.createElement("WorldModel", { ref = UseRefResult1 }),
 			Camera = ReactModule.createElement("Camera", {
@@ -459,27 +406,7 @@ return function(p1)
 				ref = UseRefResult2
 			})
 		}),
-		StandIn = if FFlagProfileAvatarSeamlessLoad and UseAvatarCrossfadeModuleResult.isStandInShown and not HasFailed then ReactModule.createElement(View, { tag = "size-full-full", ZIndex = 2 }, {
-			AvatarStandIn = ReactModule.createElement(AvatarStandInModule, {
-				transparency = UseAvatarCrossfadeModuleResult.standInTransparency,
-				cameraCFrame = CFrame.lookAt(vector.create(0, 0, -8), vector.create(0, 1, 10)),
-				ambient = _Color3,
-				lightColor = _Color3_1,
-				cameraDistanceScale = p1.cameraDistanceScale,
-				shouldAnimate = IsGetThrottleFramerateEnabledAvailableEngineFeature or UserInputService.PreferredInput ~= Enum.PreferredInput.Touch,
-				userId = if FFlagProfileAvatarStandInBodyShape then UserId else nil,
-				isReducedMotion = if FFlagProfileAvatarStandInBodyShape then IsReducedMotion else nil
-			})
-		}) else nil,
-		FailedThumbnail = if FFlagProfileAvatarSeamlessLoad and HasFailed and p1.userThumbnail then ReactModule.createElement(Image, {
-			tag = "anchor-center-center",
-			ZIndex = 2,
-			Position = UDim2.new(0.5, 0, 0.5, -24),
-			Size = UDim2.new(1, -48, 1, -48),
-			ScaleType = Enum.ScaleType.Fit,
-			Image = p1.userThumbnail
-		}) else nil,
-		LoadingFrame = not FFlagProfileAvatarSeamlessLoad and (UseStateResult and ReactModule.createElement(View, { tag = "size-full-full", ZIndex = 2 }, {
+		LoadingFrame = UseStateResult and ReactModule.createElement(View, { tag = "size-full-full", ZIndex = 2 }, {
 			if FFlagPPVBackgroundUse2DAsLoadingState then ReactModule.createElement(LoadableImage, {
 				BackgroundTransparency = 1,
 				useShimmerAnimationWhileLoading = true,
@@ -494,6 +421,6 @@ return function(p1)
 				Position = UDim2.fromScale(0.5, 0.5),
 				AnchorPoint = Vector2.new(0.5, 0.5)
 			})
-		}))
+		})
 	})
 end

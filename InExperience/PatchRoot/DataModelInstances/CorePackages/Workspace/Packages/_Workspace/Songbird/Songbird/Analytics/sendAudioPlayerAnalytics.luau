@@ -7,7 +7,7 @@ local config = {
 	links = "",
 	backends = { LoggingProtocolModule.TelemetryBackends.EventIngest },
 	throttlingPercentage = require(Songbird.Flags.getFIntSongbirdTelemetryThrottle)(),
-	lastUpdated = { 26, 12, 10 }
+	lastUpdated = { 25, 10, 24 }
 }
 
 local function createCounterEventConfig(Action)

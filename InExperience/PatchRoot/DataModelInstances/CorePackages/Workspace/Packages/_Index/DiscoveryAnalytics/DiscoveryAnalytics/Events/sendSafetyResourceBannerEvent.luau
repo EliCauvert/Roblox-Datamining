@@ -25,10 +25,7 @@ return function(CustomFields)
 	
 	if StrictInterfaceResultResult then
 		TelemetryService:LogEvent(config, {
-			standardizedFields = {
-				Enum.TelemetryStandardizedField.AddSessionInfo,
-				Enum.TelemetryStandardizedField.AddOsInfo
-			},
+			standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
 			customFields = CustomFields
 		})
 		

@@ -1,7 +1,7 @@
 ﻿local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
-local SduiSharedContent = script:FindFirstAncestor("SduiSharedContent")
-local Parent = SduiSharedContent.Parent
+local UserInputService = game:GetService("UserInputService")
+local Parent = script:FindFirstAncestor("SduiSharedContent").Parent
 local DiscoveryAnalyticsModule = require(Parent.DiscoveryAnalytics)
 local Default = require(Parent.ExternalContentSharingProtocol).ExternalContentSharingProtocol.default
 local FoundationModule = require(Parent.Foundation)
@@ -16,27 +16,29 @@ local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
 local GetSduiPageEntrySnackbarStoreFunction = SduiSharedUtilitiesModule.getSduiPageEntrySnackbarStore
 local RequestTemplateImageFunction = SduiSharedUtilitiesModule.requestTemplateImage
 local IsImageShareInProgressFunction = SduiSharedUtilitiesModule.isImageShareInProgress
-local ImageShareError = SduiSharedUtilitiesModule.ImageShareError
 local UrlBase = UrlBuilderModule.UrlBase
 local UrlBuilder = UrlBuilderModule.UrlBuilder
 local GameCopyExperienceLinkFunction = DiscoveryAnalyticsModule.Events.gameCopyExperienceLink
 local GameShareExperienceLinkFunction = DiscoveryAnalyticsModule.Events.gameShareExperienceLink
 local FFlagLuaAppAddUniverseIdToEngagementEvents = require(Parent.SharedFlags).FFlagLuaAppAddUniverseIdToEngagementEvents
 local FFlagSduiImageShare = require(Parent.SharedFlags).FFlagSduiImageShare
-local FFlagSduiImageShareLinkFallback = require(Parent.SharedFlags).FFlagSduiImageShareLinkFallback
-local FFlagSduiImageShareFunnelTelemetry = require(Parent.SharedFlags).FFlagSduiImageShareFunnelTelemetry
-local CreateImageShareFunnelModule = require(SduiSharedContent.Analytics.createImageShareFunnel)
-local IsDesktopPlatformModule = require(script.Parent.isDesktopPlatform)
-local Largest = math.max(game:DefineFastInt("SduiImageShareLinkTimeoutSeconds", 10), 1)
+
+local function _(): boolean
+	-- upvalues: UserInputService (copy)
+	local Platform = UserInputService:GetPlatform()
+	
+	return Platform == Enum.Platform.Windows or (Platform == Enum.Platform.OSX or Platform == Enum.Platform.UWP)
+end
 
 local function logExperienceDetailsShareAnalytics(PlaceId, Ctx, LinkId, Stamp, p1)
-	-- upvalues: Players (copy), IsDesktopPlatformModule (copy), GameCopyExperienceLinkFunction (copy), FFlagLuaAppAddUniverseIdToEngagementEvents (copy), GameShareExperienceLinkFunction (copy)
+	-- upvalues: Players (copy), UserInputService (copy), GameCopyExperienceLinkFunction (copy), FFlagLuaAppAddUniverseIdToEngagementEvents (copy), GameShareExperienceLinkFunction (copy)
 	local LocalPlayer = Players.LocalPlayer
 	
 	if not LocalPlayer then return end
 	local Text = tostring(LocalPlayer.UserId)
+	local Platform = UserInputService:GetPlatform()
 	
-	if IsDesktopPlatformModule() then
+	if Platform == Enum.Platform.Windows or (Platform == Enum.Platform.OSX or Platform == Enum.Platform.UWP) then
 		GameCopyExperienceLinkFunction({
 			ctx = Ctx,
 			uid = Text,
@@ -154,141 +156,57 @@ local function reportShareFailure(p1, EntryPointKey, p2)
 	end
 end
 
-local function shareEntryImage(ConfigKey, Template, ShareLinkData, EntryPointKey, p1, p2)
-	-- upvalues: IsImageShareInProgressFunction (copy), FFlagSduiImageShareFunnelTelemetry (copy), CreateImageShareFunnelModule (copy), resolveShareUrl (copy), Largest (copy), SduiErrorType (copy), SduiActionType (copy), RequestTemplateImageFunction (copy), FFlagSduiImageShareLinkFallback (copy), Default (copy), ImageShareError (copy), reportShareFailure (copy), IsDesktopPlatformModule (copy), GetSduiPageEntrySnackbarStoreFunction (copy), FoundationModule (copy), PromiseModule (copy)
-	if IsImageShareInProgressFunction() then return end
-	local ImageShareFunnelModule = if FFlagSduiImageShareFunnelTelemetry then CreateImageShareFunnelModule({
-		configKey = ConfigKey,
-		template = Template,
-		linkType = ShareLinkData.linkType or (if ShareLinkData.url == nil then "None" else "Url")
-	}) else nil
-	local ResolveShareUrlResult = resolveShareUrl(ShareLinkData)
-	
-	if FFlagSduiImageShareFunnelTelemetry and ImageShareFunnelModule then
-		ResolveShareUrlResult = ResolveShareUrlResult:andThen(function(Result)
-			-- upvalues: ImageShareFunnelModule (copy)
-			ImageShareFunnelModule.linkSettled(if Result == nil then "None" else "Resolved")
-			
-			return Result
-		end)
-	end
-	local Promise = ResolveShareUrlResult:timeout(Largest, "Share link timed out"):catch(function(Err)
-		-- upvalues: FFlagSduiImageShareFunnelTelemetry (upval), ImageShareFunnelModule (copy), p1 (copy), SduiErrorType (upval), SduiActionType (upval)
-		if FFlagSduiImageShareFunnelTelemetry and ImageShareFunnelModule then
-			ImageShareFunnelModule.linkSettled(if Err == "Share link timed out" then "TimedOut" else "Failed")
-		end
-		p1.dependencies.logger.reportError(SduiErrorType.FailedToExecuteAction, {
-			name = SduiActionType.Share,
-			message = `Share link failed open: {tostring(Err)}`
-		}, p1.appPage)
-		
-		return nil
-	end)
-	local RequestTemplateImageResult = RequestTemplateImageFunction(ConfigKey, Template, {
-		captureBackgroundColor = p2.captureBackgroundColor,
-		captureBackgroundImage = p2.captureBackgroundImage,
-		holdSpinnerUntil = Promise,
-		holdSpinnerOnFailure = if FFlagSduiImageShareLinkFallback then true else nil,
-		onRendered = if FFlagSduiImageShareFunnelTelemetry and ImageShareFunnelModule then ImageShareFunnelModule.cardLoaded else nil,
-		onCaptured = if FFlagSduiImageShareFunnelTelemetry and ImageShareFunnelModule then ImageShareFunnelModule.screenshotCaptured else nil
-	})
-	
-	if FFlagSduiImageShareLinkFallback then
-		RequestTemplateImageResult:andThen(function(Result)
-			-- upvalues: Promise (copy), FFlagSduiImageShareFunnelTelemetry (upval), ImageShareFunnelModule (copy), Default (upval), ShareLinkData (copy)
-			return Promise:andThen(function(Result1)
-				-- upvalues: FFlagSduiImageShareFunnelTelemetry (upval), ImageShareFunnelModule (upval), Default (upval), ShareLinkData (upval), Result (copy)
-				if FFlagSduiImageShareFunnelTelemetry and ImageShareFunnelModule then
-					ImageShareFunnelModule.shareSheetRequested("Image", Result1 ~= nil)
+local function shareEntryImage(ConfigKey, ImageShareTemplate, ShareLinkData, EntryPointKey, p1, p2)
+	-- upvalues: IsImageShareInProgressFunction (copy), RequestTemplateImageFunction (copy), resolveShareUrl (copy), SduiErrorType (copy), SduiActionType (copy), PromiseModule (copy), Default (copy), reportShareFailure (copy)
+	if not IsImageShareInProgressFunction() then
+		local Flag = false
+		PromiseModule.all({
+			RequestTemplateImageFunction(ConfigKey, ImageShareTemplate, {
+				scrimOpacity = p2.scrimOpacity,
+				showCloseButton = p2.showCloseButton,
+				closeButtonCorner = p2.closeButtonCorner,
+				onDismissed = function()
+					-- upvalues: Flag (ref)
+					Flag = true
 				end
+			}),
+			(resolveShareUrl(ShareLinkData):catch(function(Err)
+				-- upvalues: p1 (copy), SduiErrorType (upval), SduiActionType (upval)
+				p1.dependencies.logger.reportError(SduiErrorType.FailedToExecuteAction, {
+					name = SduiActionType.Share,
+					message = `Share link failed open: {tostring(Err)}`
+				}, p1.appPage)
+				
+				return nil
+			end))
+		}):andThen(function(Entry)
+			-- upvalues: Flag (ref), Default (upval), ShareLinkData (copy)
+			if not Flag then
 				Default:shareImage({
 					context = ShareLinkData.shareUrlContext or "",
-					image = Result,
-					url = Result1
+					image = Entry[1],
+					url = Entry[2]
 				})
-			end)
-		end, function(p3)
-			-- upvalues: ImageShareError (upval), Promise (copy), FFlagSduiImageShareFunnelTelemetry (upval), ImageShareFunnelModule (copy), reportShareFailure (upval), EntryPointKey (copy), p1 (copy), SduiErrorType (upval), SduiActionType (upval), Default (upval), ShareLinkData (copy), IsDesktopPlatformModule (upval), GetSduiPageEntrySnackbarStoreFunction (upval), FoundationModule (upval)
-			local Reason = ImageShareError.getReason(p3)
-			
-			if Reason ~= ImageShareError.Reason.Cancelled then
-				return Promise:andThen(function(Result)
-					-- upvalues: FFlagSduiImageShareFunnelTelemetry (upval), ImageShareFunnelModule (upval), Reason (copy), reportShareFailure (upval), p3 (copy), EntryPointKey (upval), p1 (upval), SduiErrorType (upval), SduiActionType (upval), Default (upval), ShareLinkData (upval), IsDesktopPlatformModule (upval), GetSduiPageEntrySnackbarStoreFunction (upval), FoundationModule (upval)
-					if Result == nil then
-						if FFlagSduiImageShareFunnelTelemetry and ImageShareFunnelModule then
-							ImageShareFunnelModule.aborted(Reason)
-						end
-						reportShareFailure(p3, EntryPointKey, p1)
-						
-						return
-					else
-						p1.dependencies.logger.reportError(SduiErrorType.FailedToExecuteAction, {
-							name = SduiActionType.Share,
-							message = `Image capture failed, sharing the link: {tostring(p3)}`
-						}, p1.appPage)
-						
-						if FFlagSduiImageShareFunnelTelemetry and ImageShareFunnelModule then
-							ImageShareFunnelModule.shareSheetRequested("Link", true, Reason)
-						end
-						Default:shareUrl({
-							context = ShareLinkData.shareUrlContext or "",
-							url = Result
-						})
-						
-						if IsDesktopPlatformModule() and EntryPointKey then
-							GetSduiPageEntrySnackbarStoreFunction().show(EntryPointKey, {
-								title = p1.dependencies.localization:Format("Feature.GameDetails.Toast.LinkCopied"),
-								icon = FoundationModule.Enums.IconName.CircleCheck
-							})
-						end
-					end
-				end)
-			end
-			Promise:cancel()
-			
-			if FFlagSduiImageShareFunnelTelemetry and ImageShareFunnelModule then
-				ImageShareFunnelModule.aborted(Reason)
+				
+				return
 			end
 		end):catch(function(Err)
 			-- upvalues: reportShareFailure (upval), EntryPointKey (copy), p1 (copy)
-			reportShareFailure(Err, EntryPointKey, p1)
-		end)
-		
-		return
-	else
-		PromiseModule.all({ RequestTemplateImageResult, Promise }):andThen(function(Entry)
-			-- upvalues: FFlagSduiImageShareFunnelTelemetry (upval), ImageShareFunnelModule (copy), Default (upval), ShareLinkData (copy)
-			local Entry1 = Entry[1]
-			local Entry2 = Entry[2]
-			
-			if FFlagSduiImageShareFunnelTelemetry and ImageShareFunnelModule then
-				ImageShareFunnelModule.shareSheetRequested("Image", Entry2 ~= nil)
-			end
-			Default:shareImage({
-				context = ShareLinkData.shareUrlContext or "",
-				image = Entry1,
-				url = Entry2
-			})
-		end):catch(function(Err)
-			-- upvalues: FFlagSduiImageShareFunnelTelemetry (upval), ImageShareFunnelModule (copy), ImageShareError (upval), reportShareFailure (upval), EntryPointKey (copy), p1 (copy)
 			local Text = tostring(Err)
 			
 			if string.find(Text, "PageEntryImageShare was cancelled", 1, true) == nil and string.find(Text, "PageEntryImageShare was unmounted", 1, true) == nil and string.find(Text, "The screenshot was cancelled", 1, true) == nil then
-				if FFlagSduiImageShareFunnelTelemetry and ImageShareFunnelModule then
-					ImageShareFunnelModule.aborted(ImageShareError.getReason(Err))
-				end
 				reportShareFailure(Err, EntryPointKey, p1)
 				
 				return
-			elseif FFlagSduiImageShareFunnelTelemetry and ImageShareFunnelModule then
-				ImageShareFunnelModule.aborted(ImageShareError.Reason.Cancelled)
 			end
 		end)
+		
+		return
 	end
 end
 
 return function(p1, p2, p3)
-	-- upvalues: SduiErrorType (copy), SduiActionType (copy), FFlagSduiImageShare (copy), shareEntryImage (copy), PromiseModule (copy), fetchLandingPageShareUrl (copy), fetchShareLinkId (copy), UrlBuilder (copy), Default (copy), IsDesktopPlatformModule (copy), GetSduiPageEntrySnackbarStoreFunction (copy), FoundationModule (copy), GetActionTelemetryFieldValueFunction (copy), FFlagLuaAppAddUniverseIdToEngagementEvents (copy), logExperienceDetailsShareAnalytics (copy), reportShareFailure (copy)
+	-- upvalues: SduiErrorType (copy), SduiActionType (copy), FFlagSduiImageShare (copy), shareEntryImage (copy), PromiseModule (copy), fetchLandingPageShareUrl (copy), fetchShareLinkId (copy), UrlBuilder (copy), Default (copy), UserInputService (copy), GetSduiPageEntrySnackbarStoreFunction (copy), FoundationModule (copy), GetActionTelemetryFieldValueFunction (copy), FFlagLuaAppAddUniverseIdToEngagementEvents (copy), logExperienceDetailsShareAnalytics (copy), reportShareFailure (copy)
 	local ActionParams = p1 and p1.actionParams or nil
 	
 	if ActionParams == nil then
@@ -306,12 +224,12 @@ return function(p1, p2, p3)
 	local ConfigKey = p3.configKey
 	
 	if FFlagSduiImageShare and ConfigKey ~= nil and typeof(ImageShareTemplate) == "string" and ImageShareTemplate ~= "" then
-		local CaptureBackgroundColor = ActionParams.captureBackgroundColor
-		local CaptureBackgroundColor1 = if typeof(CaptureBackgroundColor) == "Color3" then CaptureBackgroundColor elseif typeof(CaptureBackgroundColor) == "table" then CaptureBackgroundColor.Color3 else nil
-		local CaptureBackgroundImage = ActionParams.captureBackgroundImage
+		local PreviewScrimOpacity = ActionParams.previewScrimOpacity
+		local PreviewCloseButtonCorner = ActionParams.previewCloseButtonCorner
 		shareEntryImage(ConfigKey, ImageShareTemplate, ShareLinkData, EntryPointKey, p3, {
-			captureBackgroundColor = CaptureBackgroundColor1,
-			captureBackgroundImage = if type(CaptureBackgroundImage) == "string" and CaptureBackgroundImage ~= "" then CaptureBackgroundImage else nil
+			scrimOpacity = if type(PreviewScrimOpacity) == "number" then PreviewScrimOpacity else nil,
+			showCloseButton = ActionParams.showPreviewCloseButton == true,
+			closeButtonCorner = if type(PreviewCloseButtonCorner) == "string" then PreviewCloseButtonCorner else nil
 		})
 		
 		return
@@ -329,18 +247,18 @@ return function(p1, p2, p3)
 		elseif FFlagSduiImageShare and LinkType == "LandingPage" then
 			MissingUrlInShareLinkData = fetchLandingPageShareUrl(LinkType, LinkData)
 		elseif FFlagSduiImageShare then
-			local function v63(LinkId1, Stamp)
+			local function v53(LinkId1, Stamp)
 				-- upvalues: LinkId (ref), Text (ref)
 				LinkId = LinkId1
 				Text = Stamp
 			end
 			
 			MissingUrlInShareLinkData = fetchShareLinkId(LinkType, LinkData):andThen(function(Result)
-				-- upvalues: v63 (copy), UrlBuilder (upval), LinkType (copy)
+				-- upvalues: v53 (copy), UrlBuilder (upval), LinkType (copy)
 				local Text = tostring(DateTime.now().UnixTimestampMillis)
 				
-				if v63 then
-					v63(Result, Text)
+				if v53 then
+					v53(Result, Text)
 				end
 				return UrlBuilder.sharelinks.shortUrl({ linkId = Result, type = LinkType, stamp = Text })
 			end)
@@ -358,10 +276,11 @@ return function(p1, p2, p3)
 		MissingUrlInShareLinkData = if Url == nil then PromiseModule.reject("Missing url in shareLinkData") else PromiseModule.resolve(Url)
 	end
 	MissingUrlInShareLinkData:andThen(function(Result)
-		-- upvalues: Default (upval), ShareUrlContext (copy), IsDesktopPlatformModule (upval), EntryPointKey (copy), p3 (copy), GetSduiPageEntrySnackbarStoreFunction (upval), FoundationModule (upval), ShareLinkData (copy), GetActionTelemetryFieldValueFunction (upval), p1 (copy), p2 (copy), FFlagLuaAppAddUniverseIdToEngagementEvents (upval), logExperienceDetailsShareAnalytics (upval), LinkId (ref), Text (ref)
+		-- upvalues: Default (upval), ShareUrlContext (copy), UserInputService (upval), EntryPointKey (copy), p3 (copy), GetSduiPageEntrySnackbarStoreFunction (upval), FoundationModule (upval), ShareLinkData (copy), GetActionTelemetryFieldValueFunction (upval), p1 (copy), p2 (copy), FFlagLuaAppAddUniverseIdToEngagementEvents (upval), logExperienceDetailsShareAnalytics (upval), LinkId (ref), Text (ref)
 		Default:shareUrl({ context = ShareUrlContext, url = Result })
+		local Platform = UserInputService:GetPlatform()
 		
-		if IsDesktopPlatformModule() and EntryPointKey then
+		if (Platform == Enum.Platform.Windows or (Platform == Enum.Platform.OSX or Platform == Enum.Platform.UWP)) and EntryPointKey then
 			GetSduiPageEntrySnackbarStoreFunction().show(EntryPointKey, {
 				title = p3.dependencies.localization:Format("Feature.GameDetails.Toast.LinkCopied"),
 				icon = FoundationModule.Enums.IconName.CircleCheck

@@ -18,10 +18,12 @@ local UseColdStartLayoutReadyModule = require(SocialCarousel.Hooks.useColdStartL
 local UseAddFriendsTileSeenImpressionModule = require(SocialCarousel.Hooks.useAddFriendsTileSeenImpression)
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
 local UseTilesSeenCollectionModule = require(SocialCarousel.Analytics.useTilesSeenCollection)
+local FFlagSocialCarouselShowLoadingSkeletonModule = require(SocialCarousel.Flags.FFlagSocialCarouselShowLoadingSkeleton)
 local FixCarouselTileSizeScaling = game:DefineFastFlag("FixCarouselTileSizeScaling", false)
 local FFlagFlyoutHideFriendsHeaderModule = require(SocialCarousel.Flags.FFlagFlyoutHideFriendsHeader)
 local FlyoutSidePanelIXP = require(Parent.SharedExperimentDefinition).FlyoutSidePanelIXP
 local SharedFlagsModule = require(Parent.SharedFlags)
+local FFlagEnableFlyoutFriendsHeaderFix = SharedFlagsModule.FFlagEnableFlyoutFriendsHeaderFix
 local FFlagLuaAppCompositionAlways = require(Parent.SharedFlags).FFlagLuaAppCompositionAlways
 local FFlagLuaAppFriendsSortHeaderByPosition = SharedFlagsModule.FFlagLuaAppFriendsSortHeaderByPosition
 local FFlagSocialCarouselInGameTitleMarquee = require(Parent.SharedFlags).FFlagSocialCarouselInGameTitleMarquee
@@ -66,7 +68,7 @@ local _ = function(List)
 end
 
 return function(p1)
-	-- upvalues: FFlagLuaAppCompositionAlways (copy), FixCarouselTileSizeScaling (copy), UseTokensFunction (copy), UseSocialCarouselContextModule (copy), UseTilesSeenCollectionModule (copy), ReactModule (copy), ConstantsModule (copy), UseLocalizationFunction (copy), UsePageSideMarginFunction (copy), UseCollectionLayoutParamsFunction (copy), CollectionItemSize (copy), FFlagSocialCarouselXXSmallTilesModule (copy), FFlagSocialCarouselXSmallTileTextModule (copy), RobloxAppHooksModule (copy), RobloxAppEnumsModule (copy), UseCollectionLayoutFunction (copy), UseColdStartLayoutReadyModule (copy), FFlagSocialCarouselLogNewFriendRequestsBadgeModule (copy), Tile (copy), UseAddFriendsTileSeenImpressionModule (copy), FFlagSocialCarouselInGameTitleMarquee (copy), UseCarouselMarquee (ref), FFlagSocialCarouselBuildPresence (copy), TileComponentsModule (copy), FFlagShowRequestsInCarouselForAllUsers (copy), config (copy), t (copy), CollectionCarousel (copy), FFlagLuaAppFriendsSortHeaderByPosition (copy), FFlagFlyoutHideFriendsHeaderModule (copy), FlyoutSidePanelIXP (copy), MarqueeScrollContext (copy)
+	-- upvalues: FFlagLuaAppCompositionAlways (copy), FixCarouselTileSizeScaling (copy), UseTokensFunction (copy), UseSocialCarouselContextModule (copy), UseTilesSeenCollectionModule (copy), ReactModule (copy), FFlagSocialCarouselShowLoadingSkeletonModule (copy), ConstantsModule (copy), UseLocalizationFunction (copy), UsePageSideMarginFunction (copy), UseCollectionLayoutParamsFunction (copy), CollectionItemSize (copy), FFlagSocialCarouselXXSmallTilesModule (copy), FFlagSocialCarouselXSmallTileTextModule (copy), RobloxAppHooksModule (copy), RobloxAppEnumsModule (copy), UseCollectionLayoutFunction (copy), UseColdStartLayoutReadyModule (copy), FFlagSocialCarouselLogNewFriendRequestsBadgeModule (copy), Tile (copy), UseAddFriendsTileSeenImpressionModule (copy), FFlagSocialCarouselInGameTitleMarquee (copy), UseCarouselMarquee (ref), FFlagSocialCarouselBuildPresence (copy), TileComponentsModule (copy), FFlagShowRequestsInCarouselForAllUsers (copy), config (copy), t (copy), CollectionCarousel (copy), FFlagLuaAppFriendsSortHeaderByPosition (copy), FFlagFlyoutHideFriendsHeaderModule (copy), FFlagEnableFlyoutFriendsHeaderFix (copy), FlyoutSidePanelIXP (copy), MarqueeScrollContext (copy)
 	local FFlagLuaAppCompositionAlways1 = FFlagLuaAppCompositionAlways or p1.appCompositionEnabled
 	local UseTokensResult = if FixCarouselTileSizeScaling then UseTokensFunction() else nil
 	local UseSocialCarouselContextModuleResult = UseSocialCarouselContextModule()
@@ -77,7 +79,7 @@ return function(p1)
 	local UseRefResult2 = ReactModule.useRef(false)
 	local UseRefResult3 = ReactModule.useRef(nil)
 	local UseRefResult4 = ReactModule.useRef(nil)
-	local IsFriendCountAbove: boolean = not UseSocialCarouselContextModuleResult.isLoading and UseSocialCarouselContextModuleResult.friendCount > 0
+	local IsFriendCountAbove: boolean = if FFlagSocialCarouselShowLoadingSkeletonModule then not UseSocialCarouselContextModuleResult.isLoading and UseSocialCarouselContextModuleResult.friendCount > 0 else UseSocialCarouselContextModuleResult.friendCount > 0
 	local UseLocalizationResult = UseLocalizationFunction({
 		friendsLabel = if IsFriendCountAbove then {
 			ConstantsModule.LOCALIZATION.FRIENDS_LABEL_WITH_COUNT,
@@ -155,7 +157,7 @@ return function(p1)
 		if FFlagSocialCarouselXSmallTileTextModule and UseTokensResult then UseTokensResult.Config.UI.Scale else nil
 	})
 	local SelectionOrderBase = UseSocialCarouselContextModuleResult.selectionOrderBase
-	local IsLoading = UseSocialCarouselContextModuleResult.isLoading
+	local IsLoading = FFlagSocialCarouselShowLoadingSkeletonModule and UseSocialCarouselContextModuleResult.isLoading
 	local ScrollContext = nil
 	local ActiveByIndex = nil
 	local IsPaused = false
@@ -234,9 +236,12 @@ return function(p1)
 		UseRefResult5
 	})
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: NewItemsPerRow1 (copy), Tile (upval)
+		-- upvalues: FFlagSocialCarouselShowLoadingSkeletonModule (upval), NewItemsPerRow1 (copy), Tile (upval)
 		local t = {}
 		
+		if not FFlagSocialCarouselShowLoadingSkeletonModule then
+			return t
+		end
 		for i = 1, (NewItemsPerRow1 or 5) + 1 do
 			t[i] = { id = "skeleton_" .. i, tileType = Tile.Skeleton }
 		end
@@ -364,7 +369,7 @@ return function(p1)
 			onViewableItemsChanged = if IsLoading or not UseColdStartLayoutReadyModuleResult then nil else UseResult2,
 			onChangeCanvasPosition = if UseSocialCarouselContextModuleResult.unifiedLogging and not IsLoading and UseColdStartLayoutReadyModuleResult then UseSocialCarouselContextModuleResult.unifiedLogging.onCollectionViewabilityChanged else nil,
 			onActivateHeader = p1.onActivateHeader,
-			headerComponent = if FFlagLuaAppFriendsSortHeaderByPosition then if UseSocialCarouselContextModuleResult.hideCarouselHeader then ReactModule.createElement(ReactModule.Fragment, nil, {}) else nil elseif UseSocialCarouselContextModuleResult.hideCarouselHeader or FFlagFlyoutHideFriendsHeaderModule and FlyoutSidePanelIXP.isFriendsSortHeaderHiddenInFlyoutIxp() then ReactModule.createElement(ReactModule.Fragment, nil, {}) else nil
+			headerComponent = if FFlagLuaAppFriendsSortHeaderByPosition then if UseSocialCarouselContextModuleResult.hideCarouselHeader then ReactModule.createElement(ReactModule.Fragment, nil, {}) else nil elseif UseSocialCarouselContextModuleResult.hideCarouselHeader then ReactModule.createElement(ReactModule.Fragment, nil, {}) elseif FFlagFlyoutHideFriendsHeaderModule and (if FFlagEnableFlyoutFriendsHeaderFix then FlyoutSidePanelIXP.isFriendsSortHeaderHiddenInFlyoutIxp() else FlyoutSidePanelIXP.isFlyoutSidePanelEnabled()) then ReactModule.createElement(ReactModule.Fragment, nil, {}) else nil
 		}),
 		ScreenSizeImpressionsTracker = if UseSocialCarouselContextModuleResult.unifiedLogging and UseColdStartLayoutReadyModuleResult then UseSocialCarouselContextModuleResult.unifiedLogging.renderImpressionsTrackerComponent(UseRefResult) else nil
 	})

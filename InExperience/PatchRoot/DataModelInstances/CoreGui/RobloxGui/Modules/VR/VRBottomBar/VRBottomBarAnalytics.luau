@@ -13,11 +13,7 @@ return {
 			throttlingPercentage = game:DefineFastInt("VRBottomBarActionEventThrottleHunderedthsPercent", 0),
 			lastUpdated = { 2025, 5, 12 }
 		}
-		local StandardizedFields = {
-			Enum.TelemetryStandardizedField.AddPlaceId,
-			Enum.TelemetryStandardizedField.AddUniverseId,
-			Enum.TelemetryStandardizedField.AddSessionInfo
-		}
+		local StandardizedFields = { "addPlaceId", "addUniverseId", "addSessionInfo" }
 		local CustomFields = {
 			integration_id = p1.integrationId,
 			is_toggle_on = tostring(p1.isToggleOn),
@@ -25,7 +21,7 @@ return {
 		}
 		
 		if TelemetryServicePlaySessionInfoEnabledEngineFeature then
-			table.insert(StandardizedFields, Enum.TelemetryStandardizedField.AddPlaySessionId)
+			table.insert(StandardizedFields, "addPlaySessionId")
 		else
 			CustomFields.playsessionid = RbxAnalyticsService:GetPlaySessionId()
 		end

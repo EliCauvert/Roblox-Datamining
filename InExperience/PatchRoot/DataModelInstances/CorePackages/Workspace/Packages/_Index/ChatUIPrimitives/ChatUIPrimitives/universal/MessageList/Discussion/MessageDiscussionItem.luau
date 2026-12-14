@@ -39,7 +39,6 @@ return function(p1)
 		if Entry then
 			Elements["content" .. i] = ReactModule.createElement(Entry, {
 				getContent = content.getContent,
-				getMessageId = UseMessageDiscussionViewModelModuleResult.getMessageId,
 				LayoutOrder = NextOrder1()
 			})
 		end

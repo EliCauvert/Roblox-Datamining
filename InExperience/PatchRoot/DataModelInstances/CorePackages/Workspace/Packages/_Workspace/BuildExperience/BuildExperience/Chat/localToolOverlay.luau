@@ -12,7 +12,6 @@ return function()
 	local Signal1, Signal2_1 = SignalsModule.createSignal({
 		onAnswerSelectedByToolCallId = {},
 		onAnswerConfirmedByToolCallId = {},
-		onAnswerBackByToolCallId = {},
 		onPlanAcceptedByToolCallId = {},
 		onDevProductApprovedByToolCallId = {},
 		onDevProductRejectedByToolCallId = {}
@@ -37,7 +36,6 @@ return function()
 		local config = {
 			onAnswerSelectedByToolCallId = table.clone(SignalResult.onAnswerSelectedByToolCallId),
 			onAnswerConfirmedByToolCallId = table.clone(SignalResult.onAnswerConfirmedByToolCallId),
-			onAnswerBackByToolCallId = table.clone(SignalResult.onAnswerBackByToolCallId),
 			onPlanAcceptedByToolCallId = table.clone(SignalResult.onPlanAcceptedByToolCallId),
 			onDevProductApprovedByToolCallId = table.clone(SignalResult.onDevProductApprovedByToolCallId),
 			onDevProductRejectedByToolCallId = table.clone(SignalResult.onDevProductRejectedByToolCallId)
@@ -91,23 +89,18 @@ return function()
 				p2.planByToolCallId[p1] = nil
 			end)
 		end,
-		setAnswerAction = function(p1, p2, p3, p4)
+		setAnswerAction = function(p1, p2, p3)
 			-- upvalues: updateActions (copy)
-			updateActions(function(p5)
-				-- upvalues: p1 (copy), p2 (copy), p3 (copy), p4 (copy)
-				p5.onAnswerSelectedByToolCallId[p1] = p2
+			updateActions(function(p4)
+				-- upvalues: p1 (copy), p2 (copy), p3 (copy)
+				p4.onAnswerSelectedByToolCallId[p1] = p2
 				
 				if p3 == nil then
-					p5.onAnswerConfirmedByToolCallId[p1] = nil
-				else
-					p5.onAnswerConfirmedByToolCallId[p1] = p3
-				end
-				if p4 == nil then
-					p5.onAnswerBackByToolCallId[p1] = nil
+					p4.onAnswerConfirmedByToolCallId[p1] = nil
 					
 					return
 				else
-					p5.onAnswerBackByToolCallId[p1] = p4
+					p4.onAnswerConfirmedByToolCallId[p1] = p3
 				end
 			end)
 		end,
@@ -117,7 +110,6 @@ return function()
 				-- upvalues: p1 (copy)
 				p2.onAnswerSelectedByToolCallId[p1] = nil
 				p2.onAnswerConfirmedByToolCallId[p1] = nil
-				p2.onAnswerBackByToolCallId[p1] = nil
 			end)
 		end,
 		setPlanAction = function(p1, p2)

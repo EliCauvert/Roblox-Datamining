@@ -1,10 +1,7 @@
 ﻿local TelemetryService = game:GetService("TelemetryService")
 local FFlagSduiPlayWithRewardRefactor = require(script:FindFirstAncestor("PlayWithRewardComponent").Parent.SharedFlags).FFlagSduiPlayWithRewardRefactor
-local StandardizedFields = {
-	Enum.TelemetryStandardizedField.AddOsInfo,
-	Enum.TelemetryStandardizedField.AddSessionInfo
-}
-local StandardizedFields1 = { Enum.TelemetryStandardizedField.AddOsInfo }
+local StandardizedFields = { "addOSInfo", "addSessionInfo", "addSessionId" }
+local StandardizedFields1 = { "addOSInfo" }
 local config = {
 	eventName = "PlayWithRewardAdRequested",
 	description = "        This is fired when a Play with Reward ad is requested.\n    ",

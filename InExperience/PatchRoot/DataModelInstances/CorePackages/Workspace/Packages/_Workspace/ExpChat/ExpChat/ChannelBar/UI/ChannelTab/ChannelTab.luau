@@ -5,16 +5,21 @@ local ConfigModule = require(ExpChat.Config)
 local ReactModule = require(Parent.React)
 local Dictionary = require(Parent.llama).Dictionary
 local UIBloxModule = require(Parent.UIBlox)
-local ChannelTabDisplayLabel = require(Parent.ExpChatShared).ChannelTabDisplayLabel
+local ExpChatSharedModule = require(Parent.ExpChatShared)
+local SharedFlagsModule = require(Parent.SharedFlags)
+local ChannelTabDisplayLabel = ExpChatSharedModule.ChannelTabDisplayLabel
 local CursorKind = UIBloxModule.App.SelectionImage.CursorKind
 local Interactable = UIBloxModule.Core.Control.Interactable
 local UseSelectionCursorFunction = UIBloxModule.App.SelectionImage.useSelectionCursor
+local FFlagExpChatUseSharedChannelTabDisplayLabel = SharedFlagsModule.FFlagExpChatUseSharedChannelTabDisplayLabel
 local TextService = game:GetService("TextService")
 local LocalizationModule = require(ExpChat.Localization)
+local GetOtherDisplayNameInWhisperChannelModule = require(ExpChat.getOtherDisplayNameInWhisperChannel)
 local GetUnreadIndicatorLayoutModule = require(script.Parent.getUnreadIndicatorLayout)
 local UseTabImpressionModule = require(script.Parent.useTabImpression)
 local FFlagExpChatGlobalTabDefaultModule = require(ExpChat.Flags.FFlagExpChatGlobalTabDefault)
 local FFlagExpChatMemoizeChannelBarModule = require(ExpChat.Flags.FFlagExpChatMemoizeChannelBar)
+local UnreachableFunction = ExpChatSharedModule.TabTypes.unreachable
 local _Color3 = Color3.fromRGB(255, 255, 255)
 local config = {
 	channelName = "",
@@ -44,7 +49,7 @@ local function createUnreadDot(Position, SetTransparencyResult)
 end
 
 local function ChannelTab(p1)
-	-- upvalues: Dictionary (copy), config (copy), UseTabImpressionModule (copy), FFlagExpChatGlobalTabDefaultModule (copy), LocalizationModule (copy), ChannelTabDisplayLabel (copy), Players (copy), ReactModule (copy), UseSelectionCursorFunction (copy), CursorKind (copy), TextService (copy), GetUnreadIndicatorLayoutModule (copy), FFlagExpChatMemoizeChannelBarModule (copy), Interactable (copy), createUnreadDot (copy), _Color3 (copy), ConfigModule (copy)
+	-- upvalues: Dictionary (copy), config (copy), UseTabImpressionModule (copy), FFlagExpChatGlobalTabDefaultModule (copy), LocalizationModule (copy), FFlagExpChatUseSharedChannelTabDisplayLabel (copy), ChannelTabDisplayLabel (copy), Players (copy), GetOtherDisplayNameInWhisperChannelModule (copy), UnreachableFunction (copy), ReactModule (copy), UseSelectionCursorFunction (copy), CursorKind (copy), TextService (copy), GetUnreadIndicatorLayoutModule (copy), FFlagExpChatMemoizeChannelBarModule (copy), Interactable (copy), createUnreadDot (copy), _Color3 (copy), ConfigModule (copy)
 	local JoinResult = Dictionary.join(config, p1)
 	UseTabImpressionModule({
 		enabled = JoinResult.isLayoutReady,
@@ -56,7 +61,44 @@ local function ChannelTab(p1)
 		hasUnreadMessages = JoinResult.hasUnreadMessages,
 		isSelected = if FFlagExpChatGlobalTabDefaultModule then JoinResult.isTabSelected else nil
 	})
-	local DisplayLabel = ChannelTabDisplayLabel.getDisplayLabel(JoinResult.tabType, JoinResult.channelName, JoinResult.textChannel, Players.LocalPlayer, (LocalizationModule.useLocalization(ChannelTabDisplayLabel.LocalizationKeys)))
+	local UseLocalizationResult = LocalizationModule.useLocalization(if FFlagExpChatUseSharedChannelTabDisplayLabel then ChannelTabDisplayLabel.LocalizationKeys else {
+		yourServer = "CoreScripts.TextChat.ChannelTabs.Here",
+		moreServers = "CoreScripts.TextChat.ChannelTabs.Global2",
+		friends = "CoreScripts.TextChat.ChannelTabs.Friends",
+		system = "CoreScripts.TextChat.ChannelTabs.System",
+		team = "CoreScripts.TextChat.ChannelTabs.Team"
+	})
+	local TabType = JoinResult.tabType
+	local ChannelName = JoinResult.channelName
+	
+	if FFlagExpChatUseSharedChannelTabDisplayLabel then
+		ChannelName = ChannelTabDisplayLabel.getDisplayLabel(TabType, JoinResult.channelName, JoinResult.textChannel, Players.LocalPlayer, UseLocalizationResult)
+	elseif TabType == "TextChat" then
+		local ChannelName1: string = JoinResult.channelName
+		
+		if string.find(ChannelName1, "RBXGeneral") then
+			ChannelName = UseLocalizationResult.yourServer
+		elseif string.find(ChannelName1, "RBXSystem") then
+			ChannelName = UseLocalizationResult.system
+		elseif string.find(ChannelName1, "^RBXTeam") then
+			ChannelName = UseLocalizationResult.team
+		elseif string.find(ChannelName1, "^RBXWhisper") and JoinResult.textChannel and Players.LocalPlayer then
+			local OtherDisplayNameInWhisperChannelModule = GetOtherDisplayNameInWhisperChannelModule(JoinResult.textChannel, Players.LocalPlayer)
+			
+			if OtherDisplayNameInWhisperChannelModule then
+				ChannelName = OtherDisplayNameInWhisperChannelModule
+			end
+		end
+	elseif TabType == "UniverseChat" then
+		if string.find(JoinResult.channelName, "RBXGlobal") then
+			ChannelName = UseLocalizationResult.moreServers
+		end
+	elseif TabType == "FriendsChat" then
+		ChannelName = UseLocalizationResult.friends
+	else
+		UnreachableFunction(TabType)
+	end
+	local Text = ChannelName
 	local UseStateResult, UseStateResult2 = ReactModule.useState(JoinResult.channelTabsSettings.BackgroundColor3)
 	local UseSelectionCursorResult = UseSelectionCursorFunction(CursorKind.RoundedSlot)
 	local NoIsTabCollapsed: boolean = JoinResult.hasUnreadMessages and not JoinResult.isTabCollapsed
@@ -65,21 +107,21 @@ local function ChannelTab(p1)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(nil)
 	local UseBindingResult1, UseBindingResult2_1 = ReactModule.useBinding(nil)
 	
-	local function v32(Frame)
+	local function v39(Frame)
 		-- upvalues: UseBindingResult2_1 (copy)
 		UseBindingResult2_1(Frame.AbsoluteSize.X)
 	end
 	
 	ReactModule.useEffect(function()
-		-- upvalues: UseBindingResult2 (copy), JoinResult (copy), DisplayLabel (copy), TextService (upval)
+		-- upvalues: UseBindingResult2 (copy), JoinResult (copy), Text (copy), TextService (upval)
 		UseBindingResult2(nil)
 		
 		if not JoinResult.hasUnreadMessages or JoinResult.isTabCollapsed then return end
 		local Flag = false
 		task.spawn(function()
-			-- upvalues: DisplayLabel (upval), JoinResult (upval), TextService (upval), Flag (ref), UseBindingResult2 (upval)
+			-- upvalues: Text (upval), JoinResult (upval), TextService (upval), Flag (ref), UseBindingResult2 (upval)
 			local GetTextBoundsParams = Instance.new("GetTextBoundsParams")
-			GetTextBoundsParams.Text = DisplayLabel
+			GetTextBoundsParams.Text = Text
 			GetTextBoundsParams.Font = JoinResult.channelTabsSettings.FontFace
 			GetTextBoundsParams.Size = JoinResult.channelTabsSettings.TextSize
 			GetTextBoundsParams.Width = 1e999
@@ -102,7 +144,7 @@ local function ChannelTab(p1)
 		JoinResult.channelTabsSettings.TextSize,
 		JoinResult.hasUnreadMessages,
 		JoinResult.isTabCollapsed,
-		DisplayLabel
+		Text
 	})
 	
 	if NoIsTabCollapsed then
@@ -133,7 +175,7 @@ local function ChannelTab(p1)
 		end, { JoinResult.tabRef, JoinResult.channelName }) else JoinResult.tabRef,
 		SelectionImageObject = UseSelectionCursorResult,
 		onStateChanged = if FFlagExpChatMemoizeChannelBarModule then nil else function() end,
-		[ReactModule.Change.AbsoluteSize] = v32,
+		[ReactModule.Change.AbsoluteSize] = v39,
 		[ReactModule.Event.Activated] = if FFlagExpChatMemoizeChannelBarModule then ReactModule.useCallback(function()
 			-- upvalues: JoinResult (copy)
 			if JoinResult.onTabSelected then
@@ -158,7 +200,7 @@ local function ChannelTab(p1)
 			BorderSizePixel = 0,
 			Size = MapResult or UDim2.fromScale(1, 1),
 			Position = MapResult1,
-			Text = DisplayLabel,
+			Text = Text,
 			FontFace = JoinResult.channelTabsSettings.FontFace,
 			TextSize = JoinResult.channelTabsSettings.TextSize,
 			TextColor3 = JoinResult.isTabSelected and JoinResult.channelTabsSettings.SelectedTabTextColor3 or JoinResult.channelTabsSettings.TextColor3,

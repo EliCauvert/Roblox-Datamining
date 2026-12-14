@@ -17,13 +17,11 @@ local UseGamePermissionsModule = require(BuildExperience.useGamePermissions)
 local FFlagBuildExperiencePrivateInvitesModule = require(BuildExperience.Flags.FFlagBuildExperiencePrivateInvites)
 local FFlagBuildCheckGamePermissionsModule = require(BuildExperience.Flags.FFlagBuildCheckGamePermissions)
 local FFlagBuildExperienceHomeTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceHomeTelemetry)
-local FFlagBuildExperienceSuggestedContentRatingModule = require(BuildExperience.Flags.FFlagBuildExperienceSuggestedContentRating)
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
 local Menu = FoundationModule.Menu
 local UseScaledValueFunction = FoundationModule.Hooks.useScaledValue
 local InputSize = FoundationModule.Enums.InputSize
-local StatusIndicatorVariant = FoundationModule.Enums.StatusIndicatorVariant
 local PopoverAlign = FoundationModule.Enums.PopoverAlign
 local PopoverSide = FoundationModule.Enums.PopoverSide
 local PrivacyType = UniverseConfigurationModule.PrivacyType
@@ -37,7 +35,7 @@ local function _(TelemetryGranularity)
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), UseScaledValueFunction (copy), UseExperienceShareFlowModule (copy), UseArchiveGameFlowModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), PrivacyType (copy), FFlagBuildExperiencePrivateInvitesModule (copy), ReactModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), StatusIndicatorVariant (copy), FFlagBuildExperienceHomeTelemetryModule (copy), SendBuildExperienceEventModule (copy), UseClosableFocusRootModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), Menu (copy), PopoverSide (copy), PopoverAlign (copy), InputSize (copy), ExperienceShareOverlaysModule (copy), ArchiveGameDialogModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), UseScaledValueFunction (copy), UseExperienceShareFlowModule (copy), UseArchiveGameFlowModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), PrivacyType (copy), FFlagBuildExperiencePrivateInvitesModule (copy), ReactModule (copy), FFlagBuildExperienceHomeTelemetryModule (copy), SendBuildExperienceEventModule (copy), UseClosableFocusRootModule (copy), FocusNavigableSurfaceIdentifierEnum (copy), Menu (copy), PopoverSide (copy), PopoverAlign (copy), InputSize (copy), ExperienceShareOverlaysModule (copy), ArchiveGameDialogModule (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		archiveGame = LocalizationStringsModule.GAME_CONFIGURATION_ARCHIVE_GAME,
 		publish = LocalizationStringsModule.BUILD_MENU_PUBLISH,
@@ -67,18 +65,13 @@ return function(p1)
 		-- upvalues: p1 (copy)
 		return { current = p1.anchor }
 	end, { p1.anchor })
-	local CanEdit1: boolean = FFlagBuildExperienceSuggestedContentRatingModule and (p1.hasPublishAttention == true and (CanPublish and CanEdit))
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: Publish (copy), CanPublish (ref), CanEdit1 (copy), StatusIndicatorVariant (upval), Share (copy), NoAudience (copy), Settings (copy), CanEdit (ref), ArchiveGame (copy)
+		-- upvalues: Publish (copy), CanPublish (ref), Share (copy), NoAudience (copy), Settings (copy), CanEdit (ref), ArchiveGame (copy)
 		return {
 			{
 				id = "publish",
 				text = Publish,
-				isDisabled = not CanPublish,
-				trailing = if CanEdit1 then {
-					type = "StatusIndicator",
-					variant = StatusIndicatorVariant.Emphasis
-				} else nil
+				isDisabled = not CanPublish
 			},
 			{ id = "share", text = Share, isDisabled = NoAudience },
 			{
@@ -93,8 +86,7 @@ return function(p1)
 			}
 		}
 	end, {
-		ArchiveGame, CanEdit, CanPublish, CanEdit1, NoAudience, Publish, Settings,
-		Share
+		ArchiveGame, CanEdit, CanPublish, NoAudience, Publish, Settings, Share
 	})
 	local OnCloseFunction = p1.onClose
 	local OnOpenConfigurationPageFunction = p1.onOpenConfigurationPage

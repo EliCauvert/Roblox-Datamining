@@ -21,7 +21,6 @@ local function noopGetRootSignal()
 		title = "root",
 		leafId = nil,
 		component = nil,
-		items = nil,
 		order = 0,
 		defaultCollapsed = nil,
 		children = {}

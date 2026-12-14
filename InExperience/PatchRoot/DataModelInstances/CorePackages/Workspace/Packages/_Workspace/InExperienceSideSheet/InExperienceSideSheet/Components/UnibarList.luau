@@ -5,6 +5,7 @@ local SignalsReactModule = require(Parent.SignalsReact)
 local View = require(Parent.Foundation).View
 local GetIntegrationsStoreModule = require(InExperienceSideSheet.Stores.GetIntegrationsStore)
 local UnibarItemModule = require(InExperienceSideSheet.Components.UnibarItem)
+local FFlagSideSheetFocusNav = require(Parent.SharedFlags).FFlagSideSheetFocusNav
 
 local function getIntegrations(p1)
 	-- upvalues: GetIntegrationsStoreModule (copy)
@@ -12,7 +13,7 @@ local function getIntegrations(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: SignalsReactModule (copy), getIntegrations (copy), ReactModule (copy), UnibarItemModule (copy), View (copy)
+	-- upvalues: SignalsReactModule (copy), getIntegrations (copy), ReactModule (copy), UnibarItemModule (copy), FFlagSideSheetFocusNav (copy), View (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(getIntegrations)
 	
 	if #UseSignalStateResult == 0 then
@@ -27,7 +28,7 @@ return ReactModule.memo(function(p1)
 			onActivated = value.activated,
 			icon = value.component,
 			notification = value.integration.notification,
-			disableGamepadDirections = if LayoutOrder == 1 then { left = true } else nil
+			disableGamepadDirections = if FFlagSideSheetFocusNav and LayoutOrder == 1 then { left = true } else nil
 		})
 	end
 	return ReactModule.createElement(View, {

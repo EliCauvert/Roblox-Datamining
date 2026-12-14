@@ -3,9 +3,10 @@ local ReactModule = require(Parent.React)
 local MessageModule = require(script.Parent.Message)
 local MessageWriterContextModule = require(script.Parent.MessageWriterContext)
 local UseInExperienceLocalizationFunction = require(Parent.ChatUIPrimitives).Hooks.useInExperienceLocalization
+local FFlagExpChatMemoizeSystemMessageModule = require(script.Parent.Flags.FFlagExpChatMemoizeSystemMessage)
 
 return function()
-	-- upvalues: MessageWriterContextModule (copy), UseInExperienceLocalizationFunction (copy), ReactModule (copy), MessageModule (copy)
+	-- upvalues: MessageWriterContextModule (copy), UseInExperienceLocalizationFunction (copy), ReactModule (copy), MessageModule (copy), FFlagExpChatMemoizeSystemMessageModule (copy)
 	local UseMessageWriterResult = MessageWriterContextModule.useMessageWriter()
 	local UseInExperienceLocalizationResult = UseInExperienceLocalizationFunction()
 	local UseResult = ReactModule.useCallback(function(p1, p2)
@@ -31,12 +32,16 @@ return function()
 			UseMessageWriterResult.remove("Roblox.ChatDisabled.Info")
 		end
 	end, { UseMessageWriterResult })
-	
-	return (ReactModule.useMemo(function()
+	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseResult (copy), UseResult1 (copy)
 		return {
 			displayRobloxSystemMessage = UseResult,
 			clearAvailabilityMessage = UseResult1
 		}
-	end, { UseResult, UseResult1 }))
+	end, { UseResult, UseResult1 })
+	
+	return if FFlagExpChatMemoizeSystemMessageModule then UseMemoResult else {
+		displayRobloxSystemMessage = UseResult,
+		clearAvailabilityMessage = UseResult1
+	}
 end

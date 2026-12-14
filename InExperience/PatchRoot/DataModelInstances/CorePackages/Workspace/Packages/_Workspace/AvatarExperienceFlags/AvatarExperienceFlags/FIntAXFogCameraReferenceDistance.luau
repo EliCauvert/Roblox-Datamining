@@ -1,1 +1,0 @@
-﻿return game:DefineFastInt("AXFogCameraReferenceDistance", 15)

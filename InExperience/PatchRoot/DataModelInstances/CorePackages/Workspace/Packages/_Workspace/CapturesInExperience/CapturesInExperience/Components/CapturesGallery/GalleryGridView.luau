@@ -77,19 +77,17 @@ return function(Frame)
 		local XDeltaDelta = XDelta1 - 4 * (ClampedValue2 - 1)
 		local Smallest1 = math.min(XDeltaDelta / ClampedValue2, XDeltaDelta)
 		_Vector2 = Vector2.new(math.floor(Smallest1), (math.floor(Smallest1 * ClampedValue)))
-		local Largest1 = nil
 		
 		if YDelta <= 0 then
-			Largest1 = 0
+			Largest = 0
 		else
 			local Floored = math.floor(YDelta / _Vector2.Y)
 			
 			if YDelta < _Vector2.Y * Floored + (Floored - 1) * 4 then
 				Floored -= 1
 			end
-			Largest1 = math.max(Floored * math.clamp(math.floor(XDelta1 / 120), 1, 4), 8)
+			Largest = math.max(Floored * math.clamp(math.floor(XDelta1 / 120), 1, 4), 8)
 		end
-		Largest = Largest1
 	end
 	UseEffectOnceFunction(function()
 		-- upvalues: UseStateResult2_1 (copy), Largest (ref)

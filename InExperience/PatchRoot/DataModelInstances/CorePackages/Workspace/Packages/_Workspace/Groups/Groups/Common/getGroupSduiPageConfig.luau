@@ -64,61 +64,35 @@ local Frozen = table.freeze({
 		buildUrl = UrlBuilder.new({
 			path = "v1/groups/{groupId}/pages/header",
 			base = HttpModule.Url.GROUPS_URL
-		}),
-		cacheSingleEntryWithIdentifier = if FFlagEnableGroupHeader then true else nil,
-		replacesSavedEntries = if FFlagEnableGroupHeader then true else nil
-	}),
-	members = table.freeze({
-		surfaceKey = "GroupMembers",
-		configKey = "Groups-GroupMembers-{viewer}-{groupId}-{role}",
-		requiresGroupId = true,
-		protoModule = "group_members_page",
-		protoMessage = "GroupMembersPage",
-		allowNoConfigsBuilt = true,
-		keepsSavedPage = true,
-		pagesMembers = true,
-		buildUrl = UrlBuilder.new({
-			path = "v1/groups/{groupId}/pages/members",
-			base = HttpModule.Url.GROUPS_URL
-		}),
-		clearsSavedPageWhenEmpty = not FFlagSduiAlwaysCacheWithIdentifier or nil
+		})
 	})
 })
 
 return table.freeze({
-	getGroupSduiPageConfig = function(Page, p1, p2, p3, p4)
+	getGroupSduiPageConfig = function(Page, p1, p2, p3)
 		-- upvalues: Frozen (copy)
 		local FrozenEntry = Frozen[Page]
 		
 		if p2 == nil and FrozenEntry.requiresGroupId or p2 ~= nil and (p2 == nil or string.match(tostring(p2), "^[1-9]%d*$") == nil) then
 			return nil
 		end
-		local Text = if FrozenEntry.pagesMembers and p4 ~= nil then tostring(p4) else nil
-		
-		if Text ~= nil and (Text == nil or string.match(tostring(Text), "^[1-9]%d*$") == nil) then
-			return nil
-		end
-		local Text1 = if p2 == nil then nil else tostring(p2)
+		local Text = if p2 == nil then nil else tostring(p2)
 		local P5 = if FrozenEntry.hasPresentation then p3 or "expanded" else nil
 		local config = {
 			viewer = if p1 == "" then "unknown" else p1,
-			groupId = Text1 or "primary"
+			groupId = Text or "primary"
 		}
 		
 		if P5 then
 			config.presentation = P5
 		end
-		if FrozenEntry.pagesMembers then
-			config.role = Text or "default"
-		end
 		return {
 			page = Page,
 			surfaceKey = FrozenEntry.surfaceKey,
 			configKey = string.gsub(FrozenEntry.configKey, "{(%a+)}", config),
-			url = FrozenEntry.buildUrl({ groupId = Text1 }),
-			groupId = Text1,
-			presentation = P5,
-			roleSetId = Text
+			url = FrozenEntry.buildUrl({ groupId = Text }),
+			groupId = Text,
+			presentation = P5
 		}
 	end,
 	isValidGroupId = function(p1): boolean

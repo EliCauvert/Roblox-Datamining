@@ -1,1 +1,0 @@
-﻿return game:DefineFastInt("BuildChatPhotoMaxFileBytes", 33554432)

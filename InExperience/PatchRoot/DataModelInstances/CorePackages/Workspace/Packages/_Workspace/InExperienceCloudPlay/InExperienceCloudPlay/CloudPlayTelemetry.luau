@@ -93,10 +93,7 @@ local config = {
 		lastUpdated = LastUpdated
 	}
 }
-local StandardizedFields = {
-	Enum.TelemetryStandardizedField.AddPlaySessionId,
-	Enum.TelemetryStandardizedField.AddSessionInfo
-}
+local StandardizedFields = { "addPlaySessionId", "addSessionInfo" }
 
 local function getCloudClientContext()
 	-- upvalues: GetCloudClientServiceModule (copy)

@@ -56,6 +56,7 @@ local FFlagLuaAppFeatureTileHapticsFix = SharedFlagsModule.FFlagLuaAppFeatureTil
 local FFlagLuaAppTileVideoCandidateOnly = SharedFlagsModule.FFlagLuaAppTileVideoCandidateOnly
 local FFlagLuaAppHomeThumbnailPrefetch = SharedFlagsModule.FFlagLuaAppHomeThumbnailPrefetch
 local FFlagLuaAppSduiSponsoredTwoByOneTile = SharedFlagsModule.FFlagLuaAppSduiSponsoredTwoByOneTile
+local FFlagLuaAppEnableReportExperience = SharedFlagsModule.FFlagLuaAppEnableReportExperience
 local FFlagLuaAppSponsoredTileFootnoteText = SharedFlagsModule.FFlagLuaAppSponsoredTileFootnoteText
 local FFlagLuaAppEnableFlexibleFeatureTileVariants = SharedFlagsModule.FFlagLuaAppEnableFlexibleFeatureTileVariants
 local FFlagLuaAppAdClickoutDeeplink = SharedFlagsModule.FFlagLuaAppAdClickoutDeeplink
@@ -92,7 +93,7 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: UseNavigateToGameDetailsFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), AppSessionService (copy), UseLocalizationFunction (copy), FFlagLuaAppEnableFlexibleFeatureTileVariants (copy), OmniRecommendationsContentType (copy), UseNavigationFunction (copy), config (copy), UseTokensFunction (copy), ResponsiveModule (copy), LuaAppTwoByOneTileSmallScreenBreakpoint (copy), ButtonSize (copy), ReactModule (copy), GetTextSizeFunction (copy), LuaAppTwoByOneTileLogoHeightPercentLandscapeRatio (copy), LuaAppTwoByOneTileLogoHeightPercentSquareRatio (copy), UseValidTileBadgesFunction (copy), UseTriggerFeedbackFunction (copy), UseOverflowMenuOpenFunction (copy), UseIsHoveredTileFunction (copy), FFlagLuaAppSduiSponsoredTwoByOneTile (copy), SponsoredGamesRecordClickFunction (copy), GameCollectionItemTypes (copy), TwoByOneTileTelemetry (copy), GetAvailableGameTileOverflowMenuItemsFunction (copy), TileLongPress (copy), GetOverflowMenuSignalStoreFunction (copy), SetGamePlaySessionFunction (copy), SessionType (copy), HoverTileCoordinator (copy), UsePlayButtonStateFunction (copy), UseOnPlayButtonCallbackFunction (copy), FFlagLuaAppAdClickoutEventModule (copy), SponsoredTilesTelemetryModule (copy), FFlagLuaAppAdClickoutDeeplink (copy), OpenAdClickoutUrlModule (copy), AppPage (copy), FFlagLuaAppHomeThumbnailPrefetch (copy), ResolveGameTileThumbnailUri (copy), FormatExperienceThumbnailFunction (copy), ImpressionsTagUtility (copy), UseTagAsViewportAutoplayCandidateFunction (copy), FFlagLuaAppTileVideoCandidateOnly (copy), UseTagAsSponsoredAdViewabilityCandidateFunction (copy), HiddenTileContent (copy), NormalizeFontFaceFunction (copy), FFlagLuaAppHomePageFirstImageLoadObserver (copy), LuaAppTwoByOneTileGradientWidthPercentRatio (copy), _Color3 (copy), LuaAppTwoByOneTileGradientStartOpacityPercentRatio (copy), LuaAppTwoByOneTileGradientEndOpacityPercentRatio (copy), _Color3_1 (copy), GameTileThumbnailBadges (copy), FFlagLuaAppSponsoredTileBadgeContentPaddingModule (copy), Image (copy), PlayButton (copy), FFlagLuaAppSponsoredTileFootnoteText (copy), SponsoredFootnoteLabelModule (copy), SpanTileOverflowMenuModule (copy)
+	-- upvalues: UseNavigateToGameDetailsFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), AppSessionService (copy), UseLocalizationFunction (copy), FFlagLuaAppEnableFlexibleFeatureTileVariants (copy), OmniRecommendationsContentType (copy), UseNavigationFunction (copy), config (copy), UseTokensFunction (copy), ResponsiveModule (copy), LuaAppTwoByOneTileSmallScreenBreakpoint (copy), ButtonSize (copy), ReactModule (copy), GetTextSizeFunction (copy), LuaAppTwoByOneTileLogoHeightPercentLandscapeRatio (copy), LuaAppTwoByOneTileLogoHeightPercentSquareRatio (copy), UseValidTileBadgesFunction (copy), UseTriggerFeedbackFunction (copy), UseOverflowMenuOpenFunction (copy), UseIsHoveredTileFunction (copy), FFlagLuaAppSduiSponsoredTwoByOneTile (copy), SponsoredGamesRecordClickFunction (copy), GameCollectionItemTypes (copy), TwoByOneTileTelemetry (copy), GetAvailableGameTileOverflowMenuItemsFunction (copy), FFlagLuaAppEnableReportExperience (copy), TileLongPress (copy), GetOverflowMenuSignalStoreFunction (copy), SetGamePlaySessionFunction (copy), SessionType (copy), HoverTileCoordinator (copy), UsePlayButtonStateFunction (copy), UseOnPlayButtonCallbackFunction (copy), FFlagLuaAppAdClickoutEventModule (copy), SponsoredTilesTelemetryModule (copy), FFlagLuaAppAdClickoutDeeplink (copy), OpenAdClickoutUrlModule (copy), AppPage (copy), FFlagLuaAppHomeThumbnailPrefetch (copy), ResolveGameTileThumbnailUri (copy), FormatExperienceThumbnailFunction (copy), ImpressionsTagUtility (copy), UseTagAsViewportAutoplayCandidateFunction (copy), FFlagLuaAppTileVideoCandidateOnly (copy), UseTagAsSponsoredAdViewabilityCandidateFunction (copy), HiddenTileContent (copy), NormalizeFontFaceFunction (copy), FFlagLuaAppHomePageFirstImageLoadObserver (copy), LuaAppTwoByOneTileGradientWidthPercentRatio (copy), _Color3 (copy), LuaAppTwoByOneTileGradientStartOpacityPercentRatio (copy), LuaAppTwoByOneTileGradientEndOpacityPercentRatio (copy), _Color3_1 (copy), GameTileThumbnailBadges (copy), FFlagLuaAppSponsoredTileBadgeContentPaddingModule (copy), Image (copy), PlayButton (copy), FFlagLuaAppSponsoredTileFootnoteText (copy), SponsoredFootnoteLabelModule (copy), SpanTileOverflowMenuModule (copy)
 	local UseNavigateToGameDetailsResult = UseNavigateToGameDetailsFunction()
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactNetworking)
 	local UseRoactServiceResult1 = UseRoactServiceFunction(AppSessionService)
@@ -109,13 +110,13 @@ return function(p1)
 	local UseTokensResult = UseTokensFunction()
 	local _UDim = UDim.new(0, UseTokensResult.Radius.Medium)
 	local TitleSmall = nil
-	local TitleLarge = nil
-	local Medium1 = nil
-	local Size800 = nil
 	local Small = nil
-	local XXSmall = nil
 	local Medium = nil
+	local Medium1 = nil
+	local TitleLarge = nil
+	local Size800 = nil
 	local BodySmall = nil
+	local XXSmall = nil
 	local CaptionSmall = nil
 	
 	if ResponsiveModule.useResponsive({
@@ -227,17 +228,18 @@ return function(p1)
 	end, { p1.onSelectionLost })
 	local IsSponsored = p1.isSponsored
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: GetAvailableGameTileOverflowMenuItemsFunction (upval), IsSponsored (copy), p1 (copy), FFlagLuaAppEnableFlexibleFeatureTileVariants (upval), IsContentTypeMatch (copy)
+		-- upvalues: GetAvailableGameTileOverflowMenuItemsFunction (upval), IsSponsored (copy), p1 (copy), FFlagLuaAppEnableReportExperience (upval), FFlagLuaAppEnableFlexibleFeatureTileVariants (upval), IsContentTypeMatch (copy)
 		return GetAvailableGameTileOverflowMenuItemsFunction({
 			isSponsored = IsSponsored,
 			enableSponsoredFeedback = p1.enableSponsoredFeedback,
 			enableReportAd = p1.enableReportAd,
-			enableReportExperience = if FFlagLuaAppEnableFlexibleFeatureTileVariants and IsContentTypeMatch then nil else p1.enableReportExperience,
+			enableReportExperience = if FFlagLuaAppEnableReportExperience then if FFlagLuaAppEnableFlexibleFeatureTileVariants and IsContentTypeMatch then nil else p1.enableReportExperience else nil,
 			enableExplicitFeedback = if FFlagLuaAppEnableFlexibleFeatureTileVariants and IsContentTypeMatch then nil else p1.enableExplicitFeedback
 		})
 	end, {
 		IsSponsored, p1.enableSponsoredFeedback, p1.enableReportAd,
-		p1.enableReportExperience, p1.enableExplicitFeedback,
+		if FFlagLuaAppEnableReportExperience then p1.enableReportExperience else nil,
+		p1.enableExplicitFeedback,
 		if FFlagLuaAppEnableFlexibleFeatureTileVariants then IsContentTypeMatch else nil
 	})
 	local UseResult5 = ReactModule.useCallback(function()

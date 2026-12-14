@@ -1,4 +1,5 @@
 ﻿local Parent = script:FindFirstAncestor("SearchResults").Parent
+local FFlagSduiUseInputData = require(Parent.SharedFlags).FFlagSduiUseInputData
 local ReactModule = require(Parent.React)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
@@ -10,9 +11,9 @@ local UseUiStatusFunction = SduiSharedUtilitiesModule.useUiStatus
 local UiStatus = SduiSharedUtilitiesModule.UiStatus
 
 return function(p1)
-	-- upvalues: UseUiStatusFunction (copy), UseInputDataFunction (copy), ReactModule (copy), UiStatus (copy), SduiLogger (copy), SduiErrors (copy), AppPage (copy)
+	-- upvalues: UseUiStatusFunction (copy), FFlagSduiUseInputData (copy), UseInputDataFunction (copy), ReactModule (copy), UiStatus (copy), SduiLogger (copy), SduiErrors (copy), AppPage (copy)
 	local UseUiStatusResult = UseUiStatusFunction(p1)
-	local SearchResultsFeed = UseInputDataFunction(p1, "search_results_feed")
+	local SearchResultsFeed = if FFlagSduiUseInputData then UseInputDataFunction(p1, "search_results_feed") else nil
 	local UseMemoResult, UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: UseUiStatusResult (copy), UiStatus (upval), SearchResultsFeed (copy)
 		if UseUiStatusResult ~= UiStatus.Resolved or typeof(SearchResultsFeed) ~= "table" then

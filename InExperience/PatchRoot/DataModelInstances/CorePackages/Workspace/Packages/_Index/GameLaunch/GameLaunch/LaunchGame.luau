@@ -6,11 +6,10 @@ local ExperienceService = require(Parent.ExperienceService).ExperienceService
 local GetFFlagMoveLuaExpLaunchBeginFunction = require(Parent.ExperienceService).Flags.GetFFlagMoveLuaExpLaunchBegin
 local FFlagDeferInExperienceRbxmDownload = require(Parent.SharedFlags).FFlagDeferInExperienceRbxmDownload
 local FFlagEnableDeferredAssetManagerService = require(Parent.SharedFlags).FFlagEnableDeferredAssetManagerService
-local FFlagLuaAppPlayButtonShowedMaturityRating = require(Parent.SharedFlags).FFlagLuaAppPlayButtonShowedMaturityRating
 local DeferredAssetManagerService = if FFlagDeferInExperienceRbxmDownload and FFlagEnableDeferredAssetManagerService then game:GetService("DeferredAssetManagerService") else nil
 
-return function(p1, ReferralPage, p2, _, p3, p4, Enabled)
-	-- upvalues: GetFFlagMoveLuaExpLaunchBeginFunction (copy), Default (copy), CryoModule (copy), FFlagLuaAppPlayButtonShowedMaturityRating (copy), FFlagDeferInExperienceRbxmDownload (copy), FFlagEnableDeferredAssetManagerService (copy), DeferredAssetManagerService (copy), ExperienceService (copy)
+return function(p1, ReferralPage, p2, _, p3, p4)
+	-- upvalues: GetFFlagMoveLuaExpLaunchBeginFunction (copy), Default (copy), CryoModule (copy), FFlagDeferInExperienceRbxmDownload (copy), FFlagEnableDeferredAssetManagerService (copy), DeferredAssetManagerService (copy), ExperienceService (copy)
 	if not GetFFlagMoveLuaExpLaunchBeginFunction() then
 		Default:logEvent("experience_launch_begin")
 	end
@@ -18,9 +17,6 @@ return function(p1, ReferralPage, p2, _, p3, p4, Enabled)
 	
 	if p2 then
 		JoinResult = CryoModule.Dictionary.join(JoinResult, p2)
-	end
-	if FFlagLuaAppPlayButtonShowedMaturityRating then
-		JoinResult = CryoModule.Dictionary.join(JoinResult, { showedMaturityRating = Enabled == true })
 	end
 	if FFlagDeferInExperienceRbxmDownload and FFlagEnableDeferredAssetManagerService then
 		DeferredAssetManagerService.JoiningPlaceId = JoinResult.placeId or 0

@@ -3,7 +3,6 @@ local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local TextChannelWindowAnalyticsModule = require(script.Parent.TextChannelWindowAnalytics)
 local TextChannelWindowPerfTracker = require(Parent.ChatUIPrimitives).Telemetry.TextChannelWindowPerfTracker
-local FFlagExpChatMessageListInlineMetrics = require(Parent.ChatUIPrimitives).Flags.FFlagExpChatMessageListInlineMetrics
 local ChatAppModule = require(script.Parent.ChatApp)
 local _ = require(script.Parent.Message)
 local MountToTargetInstanceModule = require(script.Parent.mountToTargetInstance)
@@ -34,7 +33,7 @@ local _ = function(Mouse)
 end
 
 local function TextChannelWindowRoot(p1)
-	-- upvalues: UseTextChannelWindowPropsModule (copy), UseLocalUserInTextChannelModule (copy), UseLocalUserChatAvailabilityFunction (copy), ReactModule (copy), Signal (copy), UseAvailabilitySystemMessageModule (copy), UseWelcomeSystemMessageModule (copy), UseSummarySystemMessageModule (copy), TextChannelWindowPerfTracker (copy), TextChannelWindowAnalyticsModule (copy), TextChatService (copy), SignalsModule (copy), ChatAppModule (copy), FFlagExpChatMessageListInlineMetrics (copy)
+	-- upvalues: UseTextChannelWindowPropsModule (copy), UseLocalUserInTextChannelModule (copy), UseLocalUserChatAvailabilityFunction (copy), ReactModule (copy), Signal (copy), UseAvailabilitySystemMessageModule (copy), UseWelcomeSystemMessageModule (copy), UseSummarySystemMessageModule (copy), TextChannelWindowPerfTracker (copy), TextChannelWindowAnalyticsModule (copy), TextChatService (copy), SignalsModule (copy), ChatAppModule (copy)
 	local UseTextChannelWindowPropsModuleResult = UseTextChannelWindowPropsModule(p1.textChannelWindow)
 	local Target = UseTextChannelWindowPropsModuleResult.target
 	local UseLocalUserInTextChannelModuleResult = UseLocalUserInTextChannelModule(Target, p1.localUserId)
@@ -99,8 +98,7 @@ local function TextChannelWindowRoot(p1)
 		backgroundColor = UseTextChannelWindowPropsModuleResult.backgroundColor,
 		fontFace = UseTextChannelWindowPropsModuleResult.fontOverride,
 		windowName = Name,
-		windowInstance = p1.textChannelWindow,
-		showAvatars = if FFlagExpChatMessageListInlineMetrics then UseTextChannelWindowPropsModuleResult.showAvatars else nil
+		windowInstance = p1.textChannelWindow
 	})
 end
 

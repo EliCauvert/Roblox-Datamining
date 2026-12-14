@@ -2,9 +2,6 @@
 local Parent = DataHydration.Parent
 local DashModule = require(Parent.Dash)
 local _ = require(Parent.HttpClient)
-local FFlagLoadingScreenSharedUniverseId = require(Parent.SharedFlags).FFlagLoadingScreenSharedUniverseId
-local FFlagDataHydrationAccountResetGenerationModule = require(DataHydration.Flags.FFlagDataHydrationAccountResetGeneration)
-local FFlagBuildExperienceMonetizationMultiKindModule = require(DataHydration.Flags.FFlagBuildExperienceMonetizationMultiKind) or FFlagDataHydrationAccountResetGenerationModule
 local CreateDataCacheModule = require(DataHydration.createDataCache)
 local CreateDataResolverModule = require(DataHydration.createDataResolver)
 local _ = require(DataHydration.DataHydrationTypes)
@@ -12,7 +9,7 @@ local FetchPlaceDetailsModule = require(script.Parent.fetchPlaceDetails)
 local _ = require(script.Parent.PlaceDetailsStoreTypes)
 
 return function(p1)
-	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), FetchPlaceDetailsModule (copy), DashModule (copy), FFlagLoadingScreenSharedUniverseId (copy), FFlagBuildExperienceMonetizationMultiKindModule (copy)
+	-- upvalues: CreateDataCacheModule (copy), CreateDataResolverModule (copy), FetchPlaceDetailsModule (copy), DashModule (copy)
 	local P0 = p1 or {}
 	local config = { network = P0.network, baseUrl = P0.baseUrl }
 	local DataCacheModule = CreateDataCacheModule()
@@ -50,7 +47,6 @@ return function(p1)
 			DataCacheModule.replaceItems({ [p3] = p4 })
 		end,
 		clear = DataResolverModule.clear,
-		dispose = DataResolverModule.dispose,
-		getAccountResetGeneration = if FFlagLoadingScreenSharedUniverseId and FFlagBuildExperienceMonetizationMultiKindModule then DataResolverModule.getAccountResetGeneration else nil
+		dispose = DataResolverModule.dispose
 	}
 end

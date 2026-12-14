@@ -1,5 +1,8 @@
 ﻿local Players = game:GetService("Players")
 local TextChatService = game:GetService("TextChatService")
+local SharedFlagsModule = require(game:GetService("CorePackages").Workspace.Packages.SharedFlags)
+local FFlagEnableGlobalChatAbuseReporting = SharedFlagsModule.FFlagEnableGlobalChatAbuseReporting
+local FFlagAbuseReportAttributedRBXSystemMessages = SharedFlagsModule.FFlagAbuseReportAttributedRBXSystemMessages
 local ExpChatMessageHelpersModule = {
 	CHANNEL_GENERAL = "RBXGeneral",
 	CHANNEL_GLOBAL = "RBXGlobal",
@@ -9,8 +12,43 @@ local ExpChatMessageHelpersModule = {
 		
 		return ChannelTabsConfiguration ~= nil and ChannelTabsConfiguration.Enabled
 	end,
+	localizeString = function(p1, p2)
+		if p1 then
+			local Success, Result = pcall(p1.TranslateGameText, p1, game, p2)
+			
+			return if Success and type(Result) == "string" then Result else p2
+		else
+			return p2
+		end
+	end,
 	isSystemMessage = function(p1): boolean
-		return not p1.userId or p1.userId == "0"
+		-- upvalues: FFlagAbuseReportAttributedRBXSystemMessages (copy)
+		return not FFlagAbuseReportAttributedRBXSystemMessages and p1.textChannel and p1.textChannel.Name == "RBXSystem" or (not p1.userId or p1.userId == "0")
+	end,
+	formatChannelLabel = function(Text: string, Object)
+		-- upvalues: Players (copy), FFlagEnableGlobalChatAbuseReporting (copy)
+		if string.find(Text, "RBXGeneral") then
+			return "General"
+		end
+		if string.find(Text, "^RBXTeam") then
+			return "Team"
+		end
+		if not string.find(Text, "^RBXWhisper") then
+			return if FFlagEnableGlobalChatAbuseReporting and Text == "RBXGlobal" then "Global" else Text
+		end
+		if Object and Players.LocalPlayer then
+			local Player = nil
+			for _, TextSource in ipairs(Object:GetChildren()) do
+				if TextSource:IsA("TextSource") then
+					Player = Players:GetPlayerByUserId(TextSource.UserId)
+					
+					if Player and Player ~= Players.LocalPlayer then
+						return Player.DisplayName
+					end
+				end
+			end
+		end
+		return "Whisper"
 	end,
 	formatMessageLabel = function(p1)
 		local PrefixText = p1.prefixText or ""

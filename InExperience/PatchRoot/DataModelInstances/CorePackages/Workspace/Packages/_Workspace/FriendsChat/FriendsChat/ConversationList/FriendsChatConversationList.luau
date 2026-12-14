@@ -32,13 +32,11 @@ local FFlagAppChatSearchSessionTelemetryModule = require(Parent.AppChat.FFlagApp
 local FFlagAppChatSearchSendPlacementModule = require(Parent.AppChat.FFlagAppChatSearchSendPlacement)
 local UseFriendsChatLandingTelemetryModule = require(script.Parent.Parent.Telemetry.ChatLanding.useFriendsChatLandingTelemetry)
 local GetLandingEmptyStateTypeModule = require(script.Parent.Parent.Telemetry.ChatLanding.getLandingEmptyStateType)
-local UseSuggestedUsersImpressionTelemetryModule = require(script.Parent.Parent.Telemetry.ChatLanding.useSuggestedUsersImpressionTelemetry)
 local UseSuggestedUserItemsModule = require(script.Parent.SuggestedUsers.useSuggestedUserItems)
 local RenderSuggestedUserModule = require(script.Parent.SuggestedUsers.renderSuggestedUser)
 local ShouldHideSearchBarModule = require(script.Parent.shouldHideSearchBar)
 local UseIsUnderFriendCountThresholdModule = require(script.Parent.SuggestedUsers.useIsUnderFriendCountThreshold)
 local FFlagFriendsChatSuggestedUsersModule = require(FriendsChat.Flags.FFlagFriendsChatSuggestedUsers)
-local FFlagFriendsChatSuggestedUsersImpressionTelemetryModule = require(FriendsChat.Flags.FFlagFriendsChatSuggestedUsersImpressionTelemetry)
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local Icon = FoundationModule.Icon
 local IconButton = FoundationModule.IconButton
@@ -129,7 +127,7 @@ local _ = function(p1, Pattern): boolean
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), FFlagFriendsChatScaleConversationRowHeightModule (copy), UseTextSizeOffsetFunction (copy), UseChatPlatformModule (copy), UseChatWindowSettingsModule (copy), ReactModule (copy), UseLocalizationFunction (copy), config1 (copy), UseInterpolatedClientSettingsModule (copy), ReactIsModule (copy), mergeTransparency (copy), GetConversationRowHeightModule (copy), UseChatInputBarSettingsModule (copy), LayoutConstantsModule (copy), FFlagExpChatTabShortcutNav (copy), FoundationModule (copy), UseConversationListFunction (copy), UseConversationListPaginationModule (copy), FFlagFriendsChatServerSideConversationSearchModule (copy), GetConversationTitleFunction (copy), UseConversationSearchModule (copy), FFlagAppChatSearchSendPlacementModule (copy), ChatPlacementContextModule (copy), FFlagAppChatSearchSessionTelemetryModule (copy), UseChatSearchResultsTelemetryModule (copy), ResolveListStateModule (copy), FFlagFriendsChatLandingTelemetryFieldsModule (copy), GetLandingEmptyStateTypeModule (copy), UseChatSearchSessionModule (copy), UseFriendsChatLandingTelemetryModule (copy), FFlagFriendsChatSuggestedUsersModule (copy), UseSuggestedUserItemsModule (copy), ConversationListTrailingItemsModule (copy), FFlagFriendsChatSuggestedUsersImpressionTelemetryModule (copy), UseSuggestedUsersImpressionTelemetryModule (copy), UseIsUnderFriendCountThresholdModule (copy), ShouldHideSearchBarModule (copy), SearchIntroducedConversationIdsModule (copy), RenderSuggestedUserModule (copy), UseChatWindowReportModule (copy), NoFFlagFriendsChatUseViewRecyclerConversationListModule (copy), ReactOtterModule (copy), FriendsChatConversationListScrollbarIdleHideMsRatio (copy), config (copy), FFlagFriendsChatConversationListFocusNav (copy), UseFocusConversationListModule (copy), ConversationRow (copy), PromiseModule (copy), FFlagFriendsChatUseViewRecyclerConversationListModule (copy), ConversationListViewRecycler (copy), FriendsChatConversationListScrollbarThickness (copy), BidirectionalFlatList (copy), FriendsChatConversationListWindowSize (copy), FriendsChatConversationListInitialNumToRender (copy), FriendsChatConversationListPaginationThresholdRows (copy), FriendsChatConversationListAutoscrollToTopThreshold (copy), View (copy), Icon (copy), IconName (copy), IconSize (copy), NormalizeFontFaceFunction (copy), Text (copy), IconButton (copy), InputSize (copy), ButtonVariant (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagFriendsChatScaleConversationRowHeightModule (copy), UseTextSizeOffsetFunction (copy), UseChatPlatformModule (copy), UseChatWindowSettingsModule (copy), ReactModule (copy), UseLocalizationFunction (copy), config1 (copy), UseInterpolatedClientSettingsModule (copy), ReactIsModule (copy), mergeTransparency (copy), GetConversationRowHeightModule (copy), UseChatInputBarSettingsModule (copy), LayoutConstantsModule (copy), FFlagExpChatTabShortcutNav (copy), FoundationModule (copy), UseConversationListFunction (copy), UseConversationListPaginationModule (copy), FFlagFriendsChatServerSideConversationSearchModule (copy), GetConversationTitleFunction (copy), UseConversationSearchModule (copy), FFlagAppChatSearchSendPlacementModule (copy), ChatPlacementContextModule (copy), FFlagAppChatSearchSessionTelemetryModule (copy), UseChatSearchResultsTelemetryModule (copy), ResolveListStateModule (copy), FFlagFriendsChatLandingTelemetryFieldsModule (copy), GetLandingEmptyStateTypeModule (copy), UseChatSearchSessionModule (copy), UseFriendsChatLandingTelemetryModule (copy), FFlagFriendsChatSuggestedUsersModule (copy), UseSuggestedUserItemsModule (copy), ConversationListTrailingItemsModule (copy), UseIsUnderFriendCountThresholdModule (copy), ShouldHideSearchBarModule (copy), SearchIntroducedConversationIdsModule (copy), RenderSuggestedUserModule (copy), UseChatWindowReportModule (copy), NoFFlagFriendsChatUseViewRecyclerConversationListModule (copy), ReactOtterModule (copy), FriendsChatConversationListScrollbarIdleHideMsRatio (copy), config (copy), FFlagFriendsChatConversationListFocusNav (copy), UseFocusConversationListModule (copy), ConversationRow (copy), PromiseModule (copy), FFlagFriendsChatUseViewRecyclerConversationListModule (copy), ConversationListViewRecycler (copy), FriendsChatConversationListScrollbarThickness (copy), BidirectionalFlatList (copy), FriendsChatConversationListWindowSize (copy), FriendsChatConversationListInitialNumToRender (copy), FriendsChatConversationListPaginationThresholdRows (copy), FriendsChatConversationListAutoscrollToTopThreshold (copy), View (copy), Icon (copy), IconName (copy), IconSize (copy), NormalizeFontFaceFunction (copy), Text (copy), IconButton (copy), InputSize (copy), ButtonVariant (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseTextSizeOffsetResult = if FFlagFriendsChatScaleConversationRowHeightModule then UseTextSizeOffsetFunction() else nil
 	local GetTransparencyStoreFunction = UseChatPlatformModule().getTransparencyStore
@@ -145,7 +143,7 @@ return ReactModule.memo(function(Frame)
 	local UseLocalizationResult = UseLocalizationFunction(config1)
 	local UseInterpolatedClientSettingsModuleResult = UseInterpolatedClientSettingsModule(ChatWindowSettings)
 	local BackgroundTransparency = UseInterpolatedClientSettingsModuleResult.BackgroundTransparency
-	local BackgroundColor3 = UseInterpolatedClientSettingsModuleResult.BackgroundColor3 or ChatWindowSettings.BackgroundColor3
+	local BackgroundColor3 = UseInterpolatedClientSettingsModuleResult.BackgroundColor3 or (UseInterpolatedClientSettingsModuleResult.BackgroundColor or ChatWindowSettings.BackgroundColor3)
 	local TransparencyValue = Frame.transparencyValue or UseChatWindowSettingsModuleResult.ChatWindowBackgroundTransparency
 	local MapResult = nil
 	
@@ -240,7 +238,6 @@ return ReactModule.memo(function(Frame)
 	local LoadingConversations = if ResolveListStateModuleResult.isInitialLoading then config2.loadingConversations elseif ResolveListStateModuleResult.shouldShowBlockingError then config2.loadConversationsError elseif ResolveListStateModuleResult.shouldShowEmptyState then if ResolveListStateModuleResult.hasNoFriends then if FFlagFriendsChatSuggestedUsersModule then nil else config2.noFriends else config2.noLoadedConversationsFound else nil
 	local UseMemoResult2 = nil
 	local HasNewFriend = nil
-	local v4 = nil
 	
 	if FFlagFriendsChatSuggestedUsersModule then
 		local UseSuggestedUserItemsModuleResult = UseSuggestedUserItemsModule({
@@ -264,19 +261,15 @@ return ReactModule.memo(function(Frame)
 				return list
 			end
 		end, { Items2, LoadingConversations, ShouldOfferRetry })
-		
-		if FFlagFriendsChatSuggestedUsersImpressionTelemetryModule then
-			v4 = UseSuggestedUsersImpressionTelemetryModule(UseMemoResult2)
-		end
 	end
 	local HasLoadingConversations: boolean = UseMemoResult2 ~= nil and LoadingConversations ~= nil
-	local ShouldHideSearchBarModule1 = nil
+	local v4 = nil
 	local Callback = nil
 	
 	if FFlagFriendsChatSuggestedUsersModule then
 		local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 		Callback = UseStateResult2_1
-		ShouldHideSearchBarModule1 = ShouldHideSearchBarModule({
+		v4 = ShouldHideSearchBarModule({
 			isUnderFriendCountThreshold = UseIsUnderFriendCountThresholdModule(),
 			hasSearchText = IsNotUseStateResultMatch,
 			isSearchBoxFocused = UseStateResult1
@@ -291,9 +284,9 @@ return ReactModule.memo(function(Frame)
 		Frame.onConversationActivated(p1.id)
 	end, { Frame.onConversationActivated })
 	local UseResult1 = if FFlagFriendsChatSuggestedUsersModule then ReactModule.useCallback(function(p1)
-		-- upvalues: RenderSuggestedUserModule (upval), Frame (copy), v4 (ref)
-		return RenderSuggestedUserModule(p1, Frame.onConversationActivated, v4)
-	end, { Frame.onConversationActivated, v4 }) else nil
+		-- upvalues: RenderSuggestedUserModule (upval), Frame (copy)
+		return RenderSuggestedUserModule(p1, Frame.onConversationActivated)
+	end, { Frame.onConversationActivated }) else nil
 	local UseChatWindowReportModuleResult = UseChatWindowReportModule(Frame.onAbsoluteSizeChanged)
 	local UseChatWindowReportModuleResult1 = UseChatWindowReportModule(Frame.onAbsolutePositionChanged)
 	local UseResult2 = ReactModule.useCallback(function()
@@ -458,7 +451,7 @@ return ReactModule.memo(function(Frame)
 			BorderSizePixel = 0,
 			LayoutOrder = 1,
 			Size = UDim2.new(1, 0, 0, Size1200),
-			Visible = not ShouldHideSearchBarModule1
+			Visible = not v4
 		}, {
 			SearchContent = ReactModule.createElement("Frame", {
 				Name = "SearchContent",
@@ -539,7 +532,7 @@ return ReactModule.memo(function(Frame)
 		Name = "ListArea",
 		BorderSizePixel = 0,
 		LayoutOrder = 2,
-		Size = UDim2.new(1, 0, 1, if ShouldHideSearchBarModule1 then 0 else -Size1200)
+		Size = UDim2.new(1, 0, 1, if v4 then 0 else -Size1200)
 	}
 	local t = {}
 	local CreateElementFunction = ReactModule.createElement

@@ -1,1 +1,0 @@
-﻿return game:DefineFastInt("GameJoinRatingPresentTimeoutMs", 2000)

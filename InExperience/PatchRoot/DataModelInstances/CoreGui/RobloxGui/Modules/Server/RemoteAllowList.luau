@@ -2,11 +2,10 @@
 local FFlagEnableModerateChatRemoteEvent = SharedFlagsModule.FFlagEnableModerateChatRemoteEvent
 local FFlagPlatformLeaderboardRccEnabled = SharedFlagsModule.FFlagPlatformLeaderboardRccEnabled
 local FFlagLuaAppsEnablePromptVIPServerPurchase = SharedFlagsModule.FFlagLuaAppsEnablePromptVIPServerPurchase
-local FFlagEnableGetIsVipServerOwnerRemote = SharedFlagsModule.FFlagEnableGetIsVipServerOwnerRemote
 local RemoteAllowListAddExpChatFeatureValueChanged = game:DefineFastFlag("RemoteAllowListAddExpChatFeatureValueChanged", false)
 
 return function()
-	-- upvalues: FFlagEnableGetIsVipServerOwnerRemote (copy), FFlagEnableModerateChatRemoteEvent (copy), RemoteAllowListAddExpChatFeatureValueChanged (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), FFlagPlatformLeaderboardRccEnabled (copy)
+	-- upvalues: FFlagEnableModerateChatRemoteEvent (copy), RemoteAllowListAddExpChatFeatureValueChanged (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), FFlagPlatformLeaderboardRccEnabled (copy)
 	assert(game:FindService("NetworkServer") ~= nil)
 	local NetworkServer = game:GetService("NetworkServer")
 	local List = {}
@@ -14,10 +13,6 @@ return function()
 	table.insert(List, "GetServerChannel")
 	table.insert(List, "WhisperChat")
 	table.insert(List, "GetServerType")
-	
-	if FFlagEnableGetIsVipServerOwnerRemote then
-		table.insert(List, "GetIsVipServerOwner")
-	end
 	table.insert(List, "ServerSideBulkPurchaseEvent")
 	table.insert(List, "CanChatWith")
 	table.insert(List, "SetPlayerBlockList")

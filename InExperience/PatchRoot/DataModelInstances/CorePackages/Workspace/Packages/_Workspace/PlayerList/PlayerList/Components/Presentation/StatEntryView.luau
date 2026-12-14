@@ -9,23 +9,32 @@ local FFlagFontFacePlayerList = require(Parent1.SharedFlags).FFlagFontFacePlayer
 local FormatStatStringModule = require(Parent.Common.FormatStatString)
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local UseLayoutValuesModule = require(Parent.Common.useLayoutValues)
+local FFlagRemoveNewPlayerListOverlayModule = require(Parent.Flags.FFlagRemoveNewPlayerListOverlay)
+local FFlagEnableMobilePlayerListOnConsoleModule = require(Parent.Flags.FFlagEnableMobilePlayerListOnConsole)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseStyleFunction (copy), UseLayoutValuesModule (copy), FFlagFontFacePlayerList (copy), UseTokensFunction (copy), NormalizeFontFaceFunction (copy), ReactModule (copy), FormatStatStringModule (copy)
+	-- upvalues: UseStyleFunction (copy), UseLayoutValuesModule (copy), FFlagFontFacePlayerList (copy), UseTokensFunction (copy), NormalizeFontFaceFunction (copy), FFlagEnableMobilePlayerListOnConsoleModule (copy), ReactModule (copy), FormatStatStringModule (copy), FFlagRemoveNewPlayerListOverlayModule (copy)
 	local UseStyleResult = UseStyleFunction()
 	local UseLayoutValuesModuleResult = UseLayoutValuesModule()
 	local UseTokensResult = if FFlagFontFacePlayerList then UseTokensFunction() else nil
 	local NormalizeFontFaceResult = nil
-	local StatTextSize = UseLayoutValuesModuleResult.StatTextSize
+	local StatTextSize = nil
 	local TextDefault = UseStyleResult.Theme.TextDefault
 	local TextStyle = p1.textStyle
 	local Color = if TextStyle then TextStyle.Color else TextDefault.Color
 	local Transparency = if TextStyle then TextStyle.Transparency else TextDefault.Transparency
 	local StrokeColor = if TextStyle then TextStyle.StrokeColor else nil
 	local StrokeTransparency = if TextStyle and TextStyle.StrokeTransparency then TextStyle.StrokeTransparency else nil
-	NormalizeFontFaceResult = if UseLayoutValuesModuleResult.IsTenFoot then if p1.isTeamEntry then if FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseLayoutValuesModuleResult.TeamStatFont) else UseLayoutValuesModuleResult.TeamStatFont elseif FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseLayoutValuesModuleResult.StatFont) else UseLayoutValuesModuleResult.StatFont elseif FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseTokensResult.Typography.CaptionLarge.Font) else UseStyleResult.Font.CaptionHeader.Font
+	
+	if UseLayoutValuesModuleResult.IsTenFoot then
+		StatTextSize = UseLayoutValuesModuleResult.StatTextSize
+		NormalizeFontFaceResult = if p1.isTeamEntry then if FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseLayoutValuesModuleResult.TeamStatFont) else UseLayoutValuesModuleResult.TeamStatFont elseif FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseLayoutValuesModuleResult.StatFont) else UseLayoutValuesModuleResult.StatFont
+	else
+		NormalizeFontFaceResult = if FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseTokensResult.Typography.CaptionLarge.Font) else UseStyleResult.Font.CaptionHeader.Font
+		StatTextSize = if FFlagEnableMobilePlayerListOnConsoleModule then UseLayoutValuesModuleResult.StatTextSize else UseStyleResult.Font.CaptionHeader.RelativeSize * UseStyleResult.Font.BaseSize
+	end
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: p1 (copy), FormatStatStringModule (upval), FFlagFontFacePlayerList (upval), NormalizeFontFaceResult (ref), StatTextSize (copy), Color (copy), Transparency (copy), StrokeColor (copy), StrokeTransparency (copy)
+		-- upvalues: p1 (copy), FormatStatStringModule (upval), FFlagFontFacePlayerList (upval), NormalizeFontFaceResult (ref), StatTextSize (ref), Color (copy), Transparency (copy), StrokeColor (copy), StrokeTransparency (copy)
 		return {
 			BackgroundTransparency = 1,
 			Text = p1.statValue:map(function(p2)
@@ -77,19 +86,19 @@ return ReactModule.memo(function(p1)
 			}),
 			StatText = ReactModule.createElement("TextLabel", UseMemoResult)
 		}) else ReactModule.createElement("TextLabel", UseMemoResult),
-		DoubleOverLay = if p1.doubleOverlay and p1.overlayStyle then ReactModule.createElement("Frame", {
+		DoubleOverLay = if FFlagRemoveNewPlayerListOverlayModule or not p1.doubleOverlay or not p1.overlayStyle then nil else ReactModule.createElement("Frame", {
 			ZIndex = 1,
 			BorderSizePixel = 0,
 			Size = UDim2.new(1, 0, 1, 0),
 			BackgroundTransparency = p1.overlayStyle.Transparency,
 			BackgroundColor3 = p1.overlayStyle.Color
-		}) else nil,
-		OverlayFrame = if p1.overlayStyle then ReactModule.createElement("Frame", {
+		}),
+		OverlayFrame = if FFlagRemoveNewPlayerListOverlayModule or not p1.overlayStyle then nil else ReactModule.createElement("Frame", {
 			ZIndex = 2,
 			BorderSizePixel = 0,
 			Size = UDim2.new(1, 0, 1, 0),
 			BackgroundTransparency = p1.overlayStyle.Transparency,
 			BackgroundColor3 = p1.overlayStyle.Color
-		}) else nil
+		})
 	})
 end)

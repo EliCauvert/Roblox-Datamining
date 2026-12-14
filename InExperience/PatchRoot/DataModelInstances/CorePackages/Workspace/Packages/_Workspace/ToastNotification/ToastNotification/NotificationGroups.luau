@@ -1,9 +1,5 @@
 ﻿local Parent = script.Parent
-local Parent1 = Parent.Parent
-local TypeModule = require(Parent.type)
-local FFlagAppChatEnableReactions = require(Parent1.SharedFlags).FFlagAppChatEnableReactions
-local FFlagEnablePartyInvitePromptToast = require(Parent1.SharedFlags).FFlagEnablePartyInvitePromptToast
-local NotificationTypeEnum = TypeModule.NotificationTypeEnum
+local NotificationTypeEnum = require(Parent.type).NotificationTypeEnum
 local NotificationGroupsModule = {
 	ChatMessageGroup = {
 		NotificationTypeEnum.ChatNewMessage,
@@ -16,15 +12,11 @@ local NotificationGroupsModule = {
 		NotificationTypeEnum.SquadNudgeInvite
 	},
 	SquadNudgeInviteGroup = { NotificationTypeEnum.SquadNudgeInvite },
-	SquadStartPartyPromptGroup = { NotificationTypeEnum.SquadStartPartyPrompt },
-	SquadPartyInvitePromptGroup = { NotificationTypeEnum.SquadPartyInvitePrompt }
+	SquadStartPartyPromptGroup = { NotificationTypeEnum.SquadStartPartyPrompt }
 }
 
-if FFlagAppChatEnableReactions then
+if require(Parent.Parent.SharedFlags).FFlagAppChatEnableReactions then
 	table.insert(NotificationGroupsModule.ChatMessageGroup, NotificationTypeEnum.ChatMessageReaction)
 	table.insert(NotificationGroupsModule.ChatLandingNotificationsGroup, NotificationTypeEnum.ChatMessageReaction)
-end
-if FFlagEnablePartyInvitePromptToast then
-	table.insert(NotificationGroupsModule.ChatLandingNotificationsGroup, NotificationTypeEnum.SquadPartyInvitePrompt)
 end
 return NotificationGroupsModule

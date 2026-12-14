@@ -4,7 +4,6 @@ return {
 	displayName = "SduiSharedUtilities-MockDataModel",
 	mockDataModel = true,
 	testMatch = {
-		"**/SduiImagePreload.test",
 		"**/SduiPageAnalytics.test",
 		"**/createSduiApiStore.test",
 		"**/captureScreenshotToShareableFileAsync.test"

@@ -18,6 +18,7 @@ local ButtonVariant = require(Parent.Foundation).Enums.ButtonVariant
 local FriendTileWithTrustedIndicatorModule = require(script.Parent.FriendTileWithTrustedIndicator)
 local FFlagFriendsPageUserListEnabled = require(Parent.SharedFlags).FFlagFriendsPageUserListEnabled
 local FFlagFriendsPageViewBtnEnabled = require(Parent.SharedFlags).FFlagFriendsPageViewBtnEnabled
+local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local FFlagFriendsPageUserListCtaEnabledModule = require(FriendsLanding.Flags.FFlagFriendsPageUserListCtaEnabled)
 local FriendTile = Roact.PureComponent:extend("FriendTile")
 FriendTile.validateProps = T.strictInterface({
@@ -84,7 +85,7 @@ function FriendTile.didMount(p1)
 end
 
 function FriendTile.render(p1)
-	-- upvalues: GetCorrectUserPresenceModule (copy), UserPresenceTextModule (copy), UserPresenceIconModule (copy), WithStyleFunction (copy), WithLocalizationFunction (copy), FFlagFriendsPageUserListEnabled (copy), FFlagFriendsPageUserListCtaEnabledModule (copy), FFlagFriendsPageViewBtnEnabled (copy), ButtonTypes (copy), ButtonVariant (copy), UserProfilesModule (copy), React (copy), FriendTileWithTrustedIndicatorModule (copy)
+	-- upvalues: GetCorrectUserPresenceModule (copy), UserPresenceTextModule (copy), UserPresenceIconModule (copy), WithStyleFunction (copy), WithLocalizationFunction (copy), FFlagFriendsPageUserListEnabled (copy), FFlagFriendsPageUserListCtaEnabledModule (copy), FFlagFriendsPageViewBtnEnabled (copy), ButtonTypes (copy), ButtonVariant (copy), UserProfilesModule (copy), React (copy), FriendTileWithTrustedIndicatorModule (copy), FFlagEnableBlackbirdCheck (copy)
 	local User = p1.props.user
 	local CorrectUserPresenceModule = GetCorrectUserPresenceModule(User)
 	local UserPresenceTextModuleEntry = UserPresenceTextModule[CorrectUserPresenceModule]
@@ -94,13 +95,13 @@ function FriendTile.render(p1)
 		p1:setState({ isFirstRender = false })
 	end
 	return WithStyleFunction(function(p2)
-		-- upvalues: WithLocalizationFunction (upval), UserPresenceTextModuleEntry (copy), FFlagFriendsPageUserListEnabled (upval), p1 (copy), User (copy), UserPresenceIconModuleEntry (copy), CorrectUserPresenceModule (copy), FFlagFriendsPageUserListCtaEnabledModule (upval), FFlagFriendsPageViewBtnEnabled (upval), ButtonTypes (upval), ButtonVariant (upval), UserProfilesModule (upval), React (upval), FriendTileWithTrustedIndicatorModule (upval)
+		-- upvalues: WithLocalizationFunction (upval), UserPresenceTextModuleEntry (copy), FFlagFriendsPageUserListEnabled (upval), p1 (copy), User (copy), UserPresenceIconModuleEntry (copy), CorrectUserPresenceModule (copy), FFlagFriendsPageUserListCtaEnabledModule (upval), FFlagFriendsPageViewBtnEnabled (upval), ButtonTypes (upval), ButtonVariant (upval), UserProfilesModule (upval), React (upval), FriendTileWithTrustedIndicatorModule (upval), FFlagEnableBlackbirdCheck (upval)
 		return WithLocalizationFunction({
 			accountDeletedText = "Feature.Friends.Action.AccountDeleted",
 			trustedText = "Feature.Friends.TrustedConnection.Label.Trusted",
 			presenceText = UserPresenceTextModuleEntry
 		})(function(p3)
-			-- upvalues: FFlagFriendsPageUserListEnabled (upval), p1 (upval), User (upval), UserPresenceIconModuleEntry (upval), p2 (copy), CorrectUserPresenceModule (upval), FFlagFriendsPageUserListCtaEnabledModule (upval), FFlagFriendsPageViewBtnEnabled (upval), ButtonTypes (upval), ButtonVariant (upval), UserProfilesModule (upval), React (upval), FriendTileWithTrustedIndicatorModule (upval)
+			-- upvalues: FFlagFriendsPageUserListEnabled (upval), p1 (upval), User (upval), UserPresenceIconModuleEntry (upval), p2 (copy), CorrectUserPresenceModule (upval), FFlagFriendsPageUserListCtaEnabledModule (upval), FFlagFriendsPageViewBtnEnabled (upval), ButtonTypes (upval), ButtonVariant (upval), UserProfilesModule (upval), React (upval), FriendTileWithTrustedIndicatorModule (upval), FFlagEnableBlackbirdCheck (upval)
 			local PresenceText = p3.presenceText or nil
 			local AccountDeletedText = p3.accountDeletedText
 			
@@ -140,7 +141,7 @@ function FriendTile.render(p1)
 				buttons = p1.props.buttons,
 				isTrustedConnection = p1.props.trustedConnection,
 				isVerified = p1.props.userProfile and p1.props.userProfile.isVerified,
-				isRobloxSubscriber = p1.props.isRobloxSubscriber
+				isRobloxSubscriber = if FFlagEnableBlackbirdCheck then p1.props.isRobloxSubscriber else nil
 			})
 		end)
 	end)

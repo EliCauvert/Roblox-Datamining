@@ -24,12 +24,14 @@ local function GroupOverviewRoute(p1)
 	local Navigation = p1.navigation
 	local GroupIdParam = Navigation.getParam("groupId", nil)
 	local SourceParam = Navigation.getParam("source", nil)
+	local UseGroupOverviewRouteViewModelModuleResult = UseGroupOverviewRouteViewModelModule(GroupIdParam)
 	
 	return ReactModule.createElement(v1, {
 		includeNavigationHeaderBar = true,
-		groupId = UseGroupOverviewRouteViewModelModule(GroupIdParam).groupId,
+		groupId = UseGroupOverviewRouteViewModelModuleResult.groupId,
 		locationTab = ConstantsModule.OVERVIEW_LOCATION_TAB,
 		enterFrom = SourceParam,
+		title = UseGroupOverviewRouteViewModelModuleResult.title,
 		onCloseActivated = Navigation.goBack
 	}, {
 		Pane = ReactModule.createElement(GroupOverviewPaneModule, { groupId = GroupIdParam, source = SourceParam })

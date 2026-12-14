@@ -52,7 +52,6 @@
 		Followers = "followers",
 		School = "school",
 		ViewPlayerProfile = "viewPlayerProfile",
-		ViewMore = "viewMore",
 		ContextualMenu = "contextualMenu",
 		Following = "following",
 		ViewCatalogItem = "viewCatalogItem",

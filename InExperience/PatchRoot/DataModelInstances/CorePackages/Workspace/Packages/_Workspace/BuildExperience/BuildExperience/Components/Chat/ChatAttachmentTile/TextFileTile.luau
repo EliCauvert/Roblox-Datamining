@@ -1,9 +1,11 @@
-﻿local ReactModule = require(script:FindFirstAncestor("BuildExperience").Parent.React)
-local AttachmentIconModule = require(script.Parent.AttachmentIcon)
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+local FoundationModule = require(Parent.Foundation)
+local ReactModule = require(Parent.React)
 local ChatAttachmentTileModule = require(script.Parent.ChatAttachmentTile)
 local IconTextTileContentModule = require(script.Parent.IconTextTileContent)
 local TileAspectRatioModule = require(script.Parent.TileAspectRatio)
 local TruncateWithEllipsisModule = require(script.Parent.truncateWithEllipsis)
+local IconName = FoundationModule.Enums.IconName
 
 local function _(Text: string)
 	-- upvalues: TruncateWithEllipsisModule (copy)
@@ -18,7 +20,7 @@ local function _(Text: string)
 end
 
 return function(Tile)
-	-- upvalues: TruncateWithEllipsisModule (copy), ReactModule (copy), ChatAttachmentTileModule (copy), TileAspectRatioModule (copy), IconTextTileContentModule (copy), AttachmentIconModule (copy)
+	-- upvalues: TruncateWithEllipsisModule (copy), ReactModule (copy), ChatAttachmentTileModule (copy), TileAspectRatioModule (copy), IconTextTileContentModule (copy), IconName (copy)
 	local TestId = Tile.testId or "TextFileTile"
 	local FileName: string = Tile.fileName
 	local TruncateWithEllipsisModuleResult = TruncateWithEllipsisModule(FileName, 20)
@@ -40,7 +42,7 @@ return function(Tile)
 		testId = TestId
 	}, {
 		Content = ReactModule.createElement(IconTextTileContentModule, {
-			iconName = AttachmentIconModule.TextFile,
+			iconName = IconName.TextTSerif,
 			text = Text,
 			suffix = Suffix,
 			testId = `{TestId}.Content`

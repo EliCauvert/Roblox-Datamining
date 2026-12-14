@@ -38,10 +38,7 @@ return function(p1, EventContext, CustomFields)
 		TelemetryService:LogEvent(config, {
 			eventContext = EventContext,
 			customFields = CustomFields,
-			standardizedFields = {
-				Enum.TelemetryStandardizedField.AddSessionInfo,
-				Enum.TelemetryStandardizedField.AddOsInfo
-			}
+			standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" }
 		})
 		
 		return

@@ -6,6 +6,7 @@ local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
+local FFlagEnableHomeRobloxLogo = require(Parent.SharedFlags).FFlagEnableHomeRobloxLogo
 local FFlagBuildUpdatedSearchUXForGAModule = require(BuildExperience.Flags.FFlagBuildUpdatedSearchUXForGA)
 local UseThemeBackgroundFunction = require(Parent.ThemeBackground).useThemeBackground
 local HeaderBar = require(Parent.UIBlox).App.Bar.HeaderBar
@@ -26,11 +27,11 @@ local _ = require(BuildExperience.Stores.GetSearchQueryStore.createSearchQuerySt
 local BuildSearchBarWidth = game:DefineFastInt("BuildSearchBarWidth", 400)
 
 local function renderFlyoutLeftHeader(TitleText)
-	-- upvalues: ReactModule (copy), FlyoutLeftHeader (copy), FlyoutSidePanelIXP (copy)
+	-- upvalues: ReactModule (copy), FlyoutLeftHeader (copy), FFlagEnableHomeRobloxLogo (copy), FlyoutSidePanelIXP (copy)
 	return ReactModule.createElement(FlyoutLeftHeader, {
 		isRobloxLogoEnabled = false,
 		titleText = TitleText,
-		isFlyoutEntrypointEnabled = FlyoutSidePanelIXP.isFlyoutSidePanelEnabled(),
+		isFlyoutEntrypointEnabled = if FFlagEnableHomeRobloxLogo then FlyoutSidePanelIXP.isFlyoutSidePanelEnabled() else nil,
 		isAlternateEntryPointEnabled = FlyoutSidePanelIXP.isAlternateEntryPointEnabled()
 	})
 end

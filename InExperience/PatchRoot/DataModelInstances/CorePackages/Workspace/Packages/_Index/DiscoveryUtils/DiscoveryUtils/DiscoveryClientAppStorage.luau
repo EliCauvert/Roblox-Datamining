@@ -27,7 +27,7 @@ function getJsonStorageData(CacheKey, Version)
 	if Item == nil or Item == "" then
 		if LuaAppDiscoveryClientAppStorageEmptyCacheTelemetry then
 			TelemetryService:LogEvent(Config, {
-				standardizedFields = { Enum.TelemetryStandardizedField.AddSessionInfo },
+				standardizedFields = { "addSessionInfo" },
 				customFields = { cacheKey = CacheKey }
 			})
 		end

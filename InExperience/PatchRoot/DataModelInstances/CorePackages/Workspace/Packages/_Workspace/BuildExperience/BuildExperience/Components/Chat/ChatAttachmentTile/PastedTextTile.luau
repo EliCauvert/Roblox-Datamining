@@ -1,13 +1,29 @@
-﻿local ReactModule = require(script:FindFirstAncestor("BuildExperience").Parent.React)
-local AttachmentIconModule = require(script.Parent.AttachmentIcon)
+﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+local FoundationModule = require(Parent.Foundation)
+local ReactModule = require(Parent.React)
 local ChatAttachmentTileModule = require(script.Parent.ChatAttachmentTile)
 local IconTextTileContentModule = require(script.Parent.IconTextTileContent)
 local TileAspectRatioModule = require(script.Parent.TileAspectRatio)
-local CollapseWhitespaceModule = require(script.Parent.collapseWhitespace)
 local TruncateWithEllipsisModule = require(script.Parent.truncateWithEllipsis)
+local IconName = FoundationModule.Enums.IconName
+local config = {
+	[" "] = " ",
+	[" "] = " ",
+	[" "] = " ",
+	[" "] = " ",
+	[" "] = " ",
+	["　"] = " ",
+	[" "] = " ",
+	[" "] = " "
+}
+
+local function getSnippet(Text: string)
+	-- upvalues: config (copy), TruncateWithEllipsisModule (copy)
+	return TruncateWithEllipsisModule(string.match(string.gsub(string.gsub(Text, utf8.charpattern, config), "%s+", " "), "^ ?(.-) ?$"), 27)
+end
 
 return function(Tile)
-	-- upvalues: ReactModule (copy), ChatAttachmentTileModule (copy), TileAspectRatioModule (copy), IconTextTileContentModule (copy), AttachmentIconModule (copy), TruncateWithEllipsisModule (copy), CollapseWhitespaceModule (copy)
+	-- upvalues: ReactModule (copy), ChatAttachmentTileModule (copy), TileAspectRatioModule (copy), IconTextTileContentModule (copy), IconName (copy), getSnippet (copy)
 	local TestId = Tile.testId or "PastedTextTile"
 	
 	return ReactModule.createElement(ChatAttachmentTileModule, {
@@ -17,8 +33,8 @@ return function(Tile)
 		testId = TestId
 	}, {
 		Content = ReactModule.createElement(IconTextTileContentModule, {
-			iconName = AttachmentIconModule.PastedText,
-			text = TruncateWithEllipsisModule(CollapseWhitespaceModule(Tile.text), 27),
+			iconName = IconName.ClipboardPencil,
+			text = getSnippet(Tile.text),
 			testId = `{TestId}.Content`
 		})
 	})

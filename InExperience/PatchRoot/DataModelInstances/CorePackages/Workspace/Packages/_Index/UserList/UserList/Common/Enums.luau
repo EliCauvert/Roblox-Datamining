@@ -25,10 +25,8 @@
 		Invited = "Invited"
 	},
 	CtaSurfaces = {
-		FriendsChat = "FriendsChat",
 		SocialTabsPage = "SocialTabsPage",
-		FriendsLandingPage = "FriendsLandingPage",
-		GroupMembers = "GroupMembers"
+		FriendsLandingPage = "FriendsLandingPage"
 	},
 	ClientCtaActions = {
 		ViewProfile = "ViewProfile",

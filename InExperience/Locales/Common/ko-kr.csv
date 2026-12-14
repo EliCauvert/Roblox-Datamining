@@ -77,7 +77,6 @@ Amp.Upsell.Title.RequestSent,요청 전송 완료
 Authentication.AccountSwitch.Action.SwitchAccount,계정 전환
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,빠른 로그인
-Authentication.CrossDevice.Label.InvalidLocationError,로그인하려는 기기와 위치가 일치하지 않습니다. 동일한 네트워크에서 다시 시도하세요.
 Authentication.Login.Action.DownloadNow,지금 다운로드
 Authentication.Login.Action.Leave,나가기
 Authentication.Login.Action.QuickSignIn,
@@ -203,7 +202,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"헤드 케이지�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,수정된 외부 케이지 버텍스의 {irrelevant_percent}%가 장신구를 포함하지 않습니다. 장신구 모양에 더 잘 맞도록 케이지를 조정하세요.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name}에 잘못된 UV 값이 있습니다. 잘못된 UV {incorrect_uv_count}개(미참조 {unreferenced_vertex_count}개, 템플릿 외 {non_template_uv_count}개, 중복 매핑 {duplicate_mapping_count}개), 일치하지 않는 템플릿 버텍스 {unmatched_template_count}개가 있습니다."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName}에는 퇴화 삼각형이 {degenerate_triangle_percent}% 존재합니다.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"다이내믹 헤드에 표정 품질 문제가 있습니다. 화면의 왼쪽 눈(시각화 플러그인에서 머리 왼쪽의 빨간색 점) 감기: {left_eye_close}, 화면의 오른쪽 눈(시각화 플러그인에서 머리 오른쪽의 파란색 점) 감기: {right_eye_close}, 입 벌리기(시각화 플러그인에서 녹색 점): {mouth_open}, 행복: {is_happy}, 슬픔: {is_sad}. 점수가 높을수록 좋으며, 점수가 {threshold} 이하인 경우 업로드에 실패합니다. 눈이 완전히 감기면 눈 감기 점수는 1.00이고, 눈이 움직이지 않으면 0입니다. 음수 점수는 표정이 잘못된 방향으로 움직였거나 너무 많이 움직였다는 것을 의미합니다. 예를 들어, 눈이 더 크게 떠지거나 위쪽 눈꺼풀이 아래쪽 눈꺼풀을 훨씬 지나쳐 내려갔을 수 있습니다. 점수가 -1.00인 경우, 해당 눈이나 입의 위쪽과 아래쪽 점이 중립적인 포즈에서 같은 높이에 있어 측정할 수 있을 정도로 열리지 않는다는 의미일 수도 있습니다."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"예상치 못한 조인트 구성입니다. 총 조인트 수: {joint_number}, 왼손 조인트 수: {left_hand_joint_number}, 오른손 조인트 수: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName}에 총 {num_disconnected_components}개의 구성 요소 중 {num_small_volume_islands}개의 소형 메시 분리 영역이 존재합니다. 플로팅 지오메트리를 제거하세요.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName}에 비다양체 지오메트리가 있습니다. 비평면 면, 자기 교차면 또는 두 개 이상의 면이 공유하는 모서리가 있는지 확인하세요."
@@ -212,7 +210,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,메시 버텍스의
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,입력 데이터가 불완전하거나 유효하지 않아 {measureName}의 검증 데이터를 계산할 수 없습니다. 이로 인해 업로드가 차단되지는 않습니다.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,텍스처 {textureName}의 복잡도가 낮습니다. 텍스처에 세부 사항이나 변화가 충분하지 않을 수 있습니다.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,텍스처 {textureName}의 해상도가 {texture_width}x{texture_height}로 낮습니다. 해상도가 더 높은 텍스처를 사용하는 것이 좋습니다.
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName}에 존재하는 자기 교차 면이 {intersecting_tri_face_percent}%로, 허용치인 {threshold}%를 초과합니다. 시각화 플러그인은 이러한 면을 빨간색으로 표시합니다. 표면이 더 이상 자신을 통과하지 않도록 해당 버텍스를 이동하세요. 케이지의 경우, 일반적으로 케이지가 스스로 접히는 지점입니다."
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName}에 존재하는 자기 교차 면이 {intersecting_tri_face_percent}%로, 허용치인 {threshold}%를 초과합니다."
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,"{partName}에는 [0,1] 경계 밖에 있는 UV 버텍스가 {uv_outside_bound_vert_percent}% 존재합니다."
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,"{partName}에 존재하는 유사한 버텍스가 {similar_vertex_percent}%로, 허용치인 {threshold}%를 초과합니다."
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,'{AttachmentName}'의 액세서리 부착물 '{PartName}'은(는) 메쉬 표면 근처에 배치해야 합니다. 현재 위치 [{CurrentPosition}]이(가) 유효 영역을 벗어났습니다. [{ClosestValidPosition}]에 더 가깝게 이동하세요.
@@ -346,11 +344,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,{lowerPart}은(는) {upp
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,FaceControls의 InternalOverrideFACSData 속성은 업로드 시 비워두어야 합니다.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,기본 얼굴에 필수 눈 특징이 없습니다. 기본 얼굴에 눈을 추가하고 다시 시도하세요.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,기본 얼굴에 필수 입이 없습니다. 기본 얼굴에 입을 추가하고 다시 시도하세요.
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,행복한 표정을 감지할 수 없습니다. 투사된 입 메시가 예상대로 변형되도록 입 케이지(시각화 플러그인에서 녹색 점) 또는 행복한 표정 FACS를 조정하세요.
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,행복한 표정을 감지할 수 없습니다. 투사된 입 메쉬가 예상대로 변형되도록 입 케이지 또는 행복한 표정 FACS를 조정하세요.
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,화면의 왼쪽 눈(시각화 플러그인에서 머리 왼쪽의 빨간색 점)이 충분히 감기지 않습니다. 오른쪽 눈 FACS 컨트롤과 해당 케이지를 확인하세요.
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,입을 벌린 표정을 감지할 수 없습니다. 투사된 입 메시가 예상대로 변형되도록 입 케이지(시각화 플러그인에서 녹색 점) 또는 입 벌림 FACS를 조정하세요.
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,입을 벌린 표정을 감지할 수 없습니다. 투사된 입 메쉬가 예상대로 변형되도록 입 케이지 또는 입 벌림 FACS를 조정하세요.
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,화면의 오른쪽 눈(시각화 플러그인에서 머리 오른쪽의 파란색 점)이 충분히 감기지 않습니다. 왼쪽 눈 FACS 컨트롤과 해당 케이지를 확인하세요.
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,슬픈 표정을 감지할 수 없습니다. 투사된 입 메시가 예상대로 변형되도록 입 케이지(시각화 플러그인에서 녹색 점) 또는 슬픈 표정 FACS를 조정하세요.
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,슬픈 표정을 감지할 수 없습니다. 투사된 입 메쉬가 예상대로 변형되도록 입 케이지 또는 슬픈 표정 FACS를 조정하세요.
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,FACS(표정 코딩 시스템)이 사용자의 머리가 {modPercent}% 확대된 것을 감지했습니다. 머리를 변경하는 것은 얼굴 애니메이션에 대한 마켓플레이스 정책에 위배됩니다.
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,"다이내믹 헤드에는 최대 {maxFacsJointCount}개의 FACS 조인트를 포함할 수 있지만, 이 헤드에는 {actualJointCount}개가 있습니다. FACS 조인트 개수를 줄이고 다시 시도하세요."
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,FACS(표정 코딩 시스템)이 사용자의 머리가 {modPercent}% 축소된 것을 감지했습니다. 머리를 변경하는 것은 얼굴 애니메이션에 대한 마켓플레이스 정책에 위배됩니다.
@@ -406,13 +404,13 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,'{fullName}'에서 찾
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,{instanceName}의 ColorMap의 불투명 픽셀이 애셋 유형 {assetTypeName}의 제한된 UV 범위인 [{minBound}] 및 [{maxBound}] 내에서 발견되었습니다.
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,{instanceName}의 ColorMap의 불투명 영역이 애셋 유형 {assetTypeName}의 혀용된 UV 범위인 [{minBound}] 및 [{maxBound}] 내에 존재하지 않습니다.
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,다음 인스턴스에 유효하지 않은 재질이 있습니다: {InstanceNameList}. 다음 재질만 허용됩니다: {AllowedMaterials}.
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,바디 케이지가 바디 메시와 교차합니다. 바디 케이지 버텍스의 {negtiveSDFPercent}%가 바디 메시 내부에 있습니다. 근육과 같은 추가된 세부 사항을 포함해 해당 케이지 꼭짓점이 메시 바로 바깥쪽에 위치할 때까지 바깥쪽으로 이동하세요.
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,바디 케이지가 바디 메시와 교차합니다. 바디 케이지 정점의 {negtiveSDFPercent}%가 바디 메시 내부에 있습니다.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,"헤드 케이지가 헤드 메시에서 너무 멀리 떨어져 있습니다. 헤드 케이지와 메시 사이의 최대 거리가 {max_sdf}이며, 이는 허용 한도 {max_sdf_threshold}을(를) 초과합니다"
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,헤드 케이지가 헤드 메시와 교차합니다. 헤드 케이지 정점의 {negtiveSDFPercent}%가 헤드 메시 내부에 있습니다.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,외부 케이지가 렌더링 메시와 교차합니다. 외부 케이지 정점의 {negtiveSDFPercent}%가 렌더링 메시 내부에 있습니다.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,"외부 케이지가 렌더 메시에서 너무 멀리 떨어져 있습니다. 외부 케이지와 메시 사이의 최대 거리가 {max_sdf}이며 , 이는 허용 한도 {max_sdf_threshold}을(를) 초과합니다."
-Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,수정된 외부 케이지 버텍스의 {outer_cage_face_irrelevant_percent}%가 장신구를 포함하지 않습니다. 반드시 필요한 경우에만 외부 케이지를 움직이세요. 이 문제를 해결하려면 장신구에서 멀리 떨어진 외부 케이지 버텍스를 내부 케이지와 정확히 동일한 위치로 다시 이동하세요. 일반적으로 액세서리 자체를 변경할 필요는 없습니다. 시각화 플러그인은 장신구를 포함하지 않는 케이지 면을 빨간색으로 표시합니다.
+Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,수정된 외부 케이지 정점의 {outer_cage_face_irrelevant_percent}%가 장신구를 포함하지 않습니다. 반드시 필요한 경우에만 외부 케이지를 움직이세요.
 Common.UGCValidation.ErrorLabel.MeasureCageUV,{cage_name} 케이지 내에 올바르지 않거나 템플릿에 속하지 않는 UV 값이 {incorrect_uv_count}개 있습니다. 케이지 UV를 수정하세요.
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,장신구의 메시 정점 중 {mesh_outside_outer_cage_percent}%가 외부 케이지 외부에 있습니다. 장신구의 더 많은 부분이 케이지 사이에 위치하도록 조정하세요.
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,"{meshName}의 크기가 허용되는 최대 경계 크기보다 큽니다. {assetTypeName}의 최대 크기는 [{maxSizeX}, {maxSizeY}, {maxSizeZ}]입니다."
@@ -442,7 +440,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,"{assetName}의 방향
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,{ClassName} '{InstancePath}'에 유효하지 않은 속성({ProblematicProperties})이 있습니다. 표시된 바이트 제한을 초과했습니다(제한이 0이면 속성이 비어 있어야 함). 다른 속성에는 NaN/Inf 값이 포함되어 있거나 기본 크기 제한을 초과합니다.
 Common.UGCValidation.ErrorLabel.PropertyNotFound,'{InstancePath}'에서 '{PropertyName}' 속성을 찾지 못했습니다.
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,'{InstancePath}'의 '{PropertyName}' 속성이 유효하지 않습니다. {ComparisonMethod} {ExpectedValue}이(가) 되어야 합니다.
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"렌더링된 애니메이션에 하나 이상의 필수 표정(눈 감기, 입 벌리기, 행복, 슬픔)이 없습니다. 시각화 플러그인에서 빨간색과 파란색 점은 화면의 왼쪽 눈과 오른쪽 눈을 나타내고, 녹색 점은 입을 나타냅니다."
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"렌더링된 애니메이션에 하나 이상의 필수 표정(눈 감기, 입 벌리기, 행복, 슬픔)이 없습니다."
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,'{AttachmentName}'의 리그 부착물 '{PartName}'은(는) 이 신체 부위가 인접 부위에 연결되는 조인트 경계 근처에 배치해야 합니다. 현재 위치 [{CurrentPosition}]가 연결 평면에서 너무 멀리 떨어져 있습니다. [{ClosestValidPosition}]에 더 가깝게 이동하세요.
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,SurfaceAppearance '{FullName}'의 '{FieldName}' 텍스처를 불러오지 못했습니다. 텍스처가 있는지 확인하고 다시 시도하세요.
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,SurfaceAppearance({FullName})의 AlphaMode가 유효하지 않습니다. 예상되는 항목은 Enum.AlphaMode.Overlay입니다.
@@ -569,12 +567,12 @@ CommonUI.Features.Label.ControllerBar.ToPlaySuffix,플레이
 CommonUI.Features.Label.CreateGames,
 CommonUI.Features.Label.DevSubs,가입
 CommonUI.Features.Label.Friends,친구
+CommonUI.Features.Label.Game,체험
 CommonUI.Features.Label.Games,게임
 CommonUI.Features.Label.GiftCards,기프트 카드 구매
 CommonUI.Features.Label.Groups,커뮤니티
 CommonUI.Features.Label.HelpAndSafety,도움말 및 안전
 CommonUI.Features.Label.Home,홈
-CommonUI.Features.Label.Inbox,수신함
 CommonUI.Features.Label.Inventory,인벤토리
 CommonUI.Features.Label.InviteConnections,인맥 초대
 CommonUI.Features.Label.Learn,학습
@@ -589,6 +587,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,코드 사용
 CommonUI.Features.Label.ReportLogs,로그 보고
 CommonUI.Features.Label.ReportLogsSentenceCase,로그 전송
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,전송 완료
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,이용 약관
@@ -596,7 +595,7 @@ CommonUI.Features.Label.TermsOfUse,
 CommonUI.Features.Label.TheHunt,Roblox 이벤트
 CommonUI.Features.Label.Trades,거래
 CommonUI.Features.Label.Unchecked,선택 해제됨
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,연결 대상
 CommonUI.Features.NavBar.Build,빌드
@@ -660,12 +659,8 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,조금만 더 기다리면 �
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,테스트 광고입니다. 체험에 권한이 없어 실제 광고가 표시되지 않습니다.
 CoreScripts.Ads.Label.SkipAd,광고 건너뛰기
 CoreScripts.Ads.Label.SkipIn,{RBX_NUMBER}초 후 건너뛰기
-CoreScripts.Ads.Label.SkipToGameIn,게임 {RBX_NUMBER} 불러오는 중
 CoreScripts.Ads.Label.SponsoredAds,스폰서
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"스폰서 체험은 크리에이터가 비용을 지불합니다. EU 사용자의 경우, 기기 유형, 위치, 인구 통계에 관한 일반적인 정보를 기반으로 표시될 수 있습니다. EU 외 지역은 추가 정보를 기반으로 광고가 표시될 수 있습니다."
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,여기에 동영상 광고가 재생됩니다.
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,이 광고 뒤에 회원님의 게임을 불러옵니다. 참여 시점이 광고가 종료된 후에 시작되게 하세요.
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderToggle,플레이어 에뮬레이터에서 이 기능을 켜거나 끄세요.
 CoreScripts.Ads.Label.Teleporting,텔레포트 중...
 CoreScripts.Ads.Label.WhyThisAd,왜 이 광고가 나타나나요?
 CoreScripts.AssetPreviewView.Action.ResetView,뷰 재설정
@@ -861,7 +856,6 @@ CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Hint.Under13,어린 플레
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.OkayButton,
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Title,피드백 이용 불가
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Add,
-CoreScripts.FeedbackPrompt.PlayerSupportPrompt.AllowCreatorReply.Label,크리에이터의 답변을 허용
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.BackButton,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Cancel,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Captures.Add,캡처 추가
@@ -1054,7 +1048,7 @@ CoreScripts.InGameMenu.GameSettings.ReadOnlyView,읽기 전용으로 보기
 CoreScripts.InGameMenu.GameSettings.ReadOnlyViewDescription,역할 권한에 따라 크리에이터로서 채팅을 볼 수 있습니다.
 CoreScripts.InGameMenu.GameSettings.ReduceMotionDescription,모션 효과 중지 또는 감소
 CoreScripts.InGameMenu.GameSettings.ReduceMotionLabel,모션 감소
-CoreScripts.InGameMenu.GameSettings.RequestSent,신청 전송됨
+CoreScripts.InGameMenu.GameSettings.RequestSent,요청 보냄
 CoreScripts.InGameMenu.GameSettings.RestartPending,다시 시작 대기 중
 CoreScripts.InGameMenu.GameSettings.SafetyBubbleModeAnyone,모두
 CoreScripts.InGameMenu.GameSettings.SafetyBubbleModeDescription,가까이 와도 사라지지 않고 나에게 다가올 수 있는 사람을 지정하세요
@@ -1138,7 +1132,7 @@ CoreScripts.InGameMenu.Report.Category.Description.Experience,부적절한 콘�
 CoreScripts.InGameMenu.Report.Category.Description.Other,"나를 계속 따라옴, 부적절한 셔츠를 입음 등."
 CoreScripts.InGameMenu.Report.Category.Description.Text,텍스트 채팅으로 악의적인 단어를 언급함.
 CoreScripts.InGameMenu.Report.Category.Description.Voice,목청껏 소리 지름.
-CoreScripts.InGameMenu.Report.Category.Header.Experience,체험
+CoreScripts.InGameMenu.Report.Category.Header.Experience,
 CoreScripts.InGameMenu.Report.Category.Header.Other,
 CoreScripts.InGameMenu.Report.Category.Header.Text,텍스트 채팅
 CoreScripts.InGameMenu.Report.Category.Header.Voice,음성 채팅
@@ -1388,6 +1382,7 @@ CoreScripts.TopBar.RobloxPermissionErrorHeader,카메라 액세스 허용
 CoreScripts.TopBar.SelfViewLabel,셀프 뷰
 CoreScripts.TopBar.ShowChat,채팅 보기
 CoreScripts.TopBar.Title.ExperienceControls,체험 제어
+CoreScripts.TopBar.ToggleMic,나를 음소거/음소거 해제
 CoreScripts.TopBar.Traversal.BackButtonDefault,이전 체험
 CoreScripts.TopBar.Traversal.History,기록
 CoreScripts.VRFTUX.Action.Next,
@@ -1534,6 +1529,7 @@ Feature.AgeVerificationUpsell.Modal.ContentText,"이 체험에 액세스하려�
 Feature.AgeVerificationUpsell.Modal.Title,
 Feature.AgeVerificationUpsell.Title.AgeSettingsRedirect,설정에서 나이 확인 받기
 Feature.AppealsPortal.Action.OK,
+Feature.AppealsPortal.Label.ReportAndAppeals,규정 위반 및 이의 신청
 Feature.Avatar.Action.AddNewMakeupLook,새로운 룩 추가
 Feature.Avatar.Action.Cancel,
 Feature.Avatar.Action.CancelSelection,
@@ -1810,7 +1806,6 @@ Feature.Avatar.Label.HeadSize,머리 크기
 Feature.Avatar.Label.Heads,
 Feature.Avatar.Label.Idle,빈둥대기
 Feature.Avatar.Label.IdleAnimations,빈둥대기 애니메이션
-Feature.Avatar.Label.InspiredByRecentPurchases,최근 구매 내역 기반 추천
 Feature.Avatar.Label.Jacket,재킷
 Feature.Avatar.Label.Jackets,
 Feature.Avatar.Label.Jump,
@@ -1996,10 +1991,7 @@ Feature.Avatar.Message.LCSortUnequipBody,아이템을 장착 해제할까요?
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,장착된 레이어드 메이크업 아이템이 없습니다. 편집하려면 아이템을 장착하세요.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,조정을 적용하지 않았습니다. 정말로 나가시겠어요?
 Feature.Avatar.Message.LeavingComposerWithoutSave,종료하면 지금까지의 변경 사항이 저장되지 않습니다.
-Feature.Avatar.Message.LookApiAvatarHashModerated,이 의상은 규정에 맞지 않습니다.
 Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,감정 표현과 배경은 각각 하나만 선택할 수 있습니다.
-Feature.Avatar.Message.LookApiInvalidOutfit,이 의상은 모멘트에 업로드할 수 없습니다.
-Feature.Avatar.Message.LookApiInvalidOwnership,이 의상의 아이템을 모두 보유하고 있지 않습니다.
 Feature.Avatar.Message.LookApiItemNotPubliclyVisible,아바타에 공개적으로 제공되지 않는 아이템이 한 개 이상 있습니다.
 Feature.Avatar.Message.LookApiPlusIneligibleBackground,선택한 배경을 사용하려면 Roblox Plus가 필요합니다.
 Feature.Avatar.Message.LookApiUnownedBackground,선택한 배경을 보유하고 있지 않습니다.
@@ -2141,29 +2133,16 @@ Feature.AvatarSwitcher.Message.SelectAvatar,아바타 선택
 Feature.AvatarSwitcher.Message.SwitchingDeferred,다음 리스폰 또는 체험 참가 시 이 아바타가 사용됩니다. 언제든 다른 아바타로 전환할 수 있습니다.
 Feature.AvatarSwitcher.Message.UnknownSupport,아바타를 변경할 수 있지만 이 체험에서는 올바르게 표시되지 않을 수 있습니다.
 Feature.AvatarSwitcher.Message.Unsupported,이 체험은 커스텀 아바타를 사용하며 Roblox 아바타를 지원하지 않습니다.
-Feature.AvatarWorkshop.Action.AddAvatar,아바타 추가
 Feature.AvatarWorkshop.Action.EditAvatar,아바타 수정
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,이 아바타를 내 아바타에 추가할까요?
-Feature.AvatarWorkshop.Description.AddAvatarFirst,이 룩은 아직 내 아바타에 없습니다. 새로운 아바타로 추가하세요. 그런 다음 {gameName}에 고정할 수 있습니다.
-Feature.AvatarWorkshop.Description.PinAvatarToGame,{gameName}에 참가할 때마다 이 아바타를 사용하게 됩니다. 프로필 아바타는 변경되지 않습니다.
 Feature.AvatarWorkshop.Heading.AddAvatar,아바타를 추가할까요?
-Feature.AvatarWorkshop.Heading.AddAvatarFirst,먼저 이 아바타를 추가하세요
 Feature.AvatarWorkshop.Heading.Customize,꾸미기
-Feature.AvatarWorkshop.Heading.PinAvatarToGame,아바타를 {gameName}에 고정
 Feature.AvatarWorkshop.Heading.YourAvatars,
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
-Feature.AvatarWorkshop.Message.AvatarAdded,{avatarName} 추가됨
-Feature.AvatarWorkshop.Message.AvatarMayLookDifferent,게임에서 아바타가 다르게 표시될 수 있습니다.
-Feature.AvatarWorkshop.Message.AvatarPinned,{avatarName}이(가) {gameName}에 고정됨
-Feature.AvatarWorkshop.Message.AvatarUnpinned,{avatarName}이(가) {gameName}에서 고정 해제됨
-Feature.AvatarWorkshop.Message.CannotShowAvatarParts,이 게임에서는 이 아바타의 일부 요소를 표시할 수 없습니다.
 Feature.AvatarWorkshop.Message.LoadItemsError,아이템을 불러오던 중 문제가 발생했습니다.
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,아이템을 더 불러올 수 없습니다.
 Feature.AvatarWorkshop.Message.NoItemsOwned,아직 여기에 보유한 아이템이 없습니다.
-Feature.AvatarWorkshop.Message.PinAvatarError,알 수 없는 오류가 발생했습니다. 아바타가 고정되지 않았습니다.
-Feature.AvatarWorkshop.Message.UnpinAvatarError,알 수 없는 오류가 발생했습니다. 아바타가 고정 해제되지 않았습니다.
-Feature.AvatarWorkshop.Message.UsesPresetAvatars,이 게임에서는 사전 설정된 아바타를 사용합니다
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,인간 여부를 확인하려면 외부 브라우저를 열고 잠시 셀카를 찍으세요.
@@ -2192,7 +2171,6 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,구매하기
 Feature.Build.Action.BuyRobux,Robux 구매하기
 Feature.Build.Action.Cancel,
-Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,텍스트 복사
 Feature.Build.Action.Create,광고 만들기
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2217,15 +2195,11 @@ Feature.Build.Action.NotifyMe,알림 받기
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,설정 열기
 Feature.Build.Action.Options,옵션
-Feature.Build.Action.Photos,사진
 Feature.Build.Action.Play,
 Feature.Build.Action.Playtest,플레이테스트
 Feature.Build.Action.Preview,
 Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,최신 게시
-Feature.Build.Action.QueueEdit,
-Feature.Build.Action.QueueRemove,
-Feature.Build.Action.QueueSendNow,지금 보내기
 Feature.Build.Action.Reject,거절
 Feature.Build.Action.Restore,복원
 Feature.Build.Action.Resume,다시 시작
@@ -2321,7 +2295,6 @@ Feature.Build.Content.NewGame,새 게임
 Feature.Build.CreateDeveloperProductDraft,내 게임을 위한 개발자 상품을 만드는 걸 도와줘.
 Feature.Build.CreatePassDraft,내 게임을 위한 패스를 만드는 걸 도와줘.
 Feature.Build.CreateSubscriptionDraft,내 게임을 위한 구독을 만드는 걸 도와줘.
-Feature.Build.Description.AcceptSuggestedRating,게임 등급을 업데이트하려면 수락하세요. 수락하지 않으면 '콘텐츠는 다를 수 있습니다'로 유지됩니다.
 Feature.Build.Description.ActivateDeveloperProduct,개발자 상품 {PRODUCT_ID}을(를) 구매할 수 있게 설정합니다.
 Feature.Build.Description.ActivateGamePass,게임 패스 {PRODUCT_ID}을(를) 구매할 수 있게 설정합니다.
 Feature.Build.Description.ActivateSubscription,{PRODUCT_ID} 구독을 구매할 수 있도록 설정합니다.
@@ -2368,14 +2341,14 @@ Feature.Build.Description.MakeAudienceAvail,이 대상에게 체험을 제공하
 Feature.Build.Description.ManageAppearance,게임이 다른 사람에게 표시되는 방식을 관리하세요.
 Feature.Build.Description.ManageDeveloperProduct,개발자 상품을 관리합니다.
 Feature.Build.Description.ManagedPricingAcknowledgement,관리형 가격은 지역별로 서로 다른 가격을 자동으로 설정합니다.
-Feature.Build.Description.ManagedPricingCurrentProducts,현재 모든 상품에 관리형 가격 책정을 사용합니다.
+Feature.Build.Description.ManagedPricingCurrentProducts,현재 모든 상품에 관리형 가격 책정 사용
 Feature.Build.Description.ManagedPricingUnavailable,이 게임에는 관리형 가격 책정을 이용할 수 없습니다.
 Feature.Build.Description.NoEligibleManagedPricingProducts,아직 이 기능을 사용할 수 있는 상품이 없습니다.
 Feature.Build.Description.NoMonetizationDeveloperProducts,개발자 상품은 플레이어가 게임 내에서 반복적으로 구매할 수 있는 아이템입니다.
-Feature.Build.Description.NoMonetizationPasses,패스를 통해 사용자에게 게임 내 특별 혜택을 제공할 수 있습니다.
+Feature.Build.Description.NoMonetizationPasses,패스를 통해 플레이어에게 게임 내 일회성 잠금 해제 혜택을 제공할 수 있습니다.
 Feature.Build.Description.NoMonetizationProducts,Robux를 받고 판매할 아이템에 대해 설명해 주세요.
-Feature.Build.Description.NoMonetizationSubscriptions,구독을 통해 매월 게임 내에서 혜택을 제공할 수 있습니다.
-Feature.Build.Description.PlayAfterPublish,이 게임을 게시한 후 플레이할 수 있는 사람을 선택하세요.
+Feature.Build.Description.NoMonetizationSubscriptions,게임 내 구독을 통해 월간 수수료를 지불하는 사용자에게 반복적인 혜택을 제공할 수 있습니다.
+Feature.Build.Description.PlayAfterPublish,이 체험을 게시한 후 플레이할 수 있는 사람을 선택하세요.
 Feature.Build.Description.PlaytestLatest,최신 버전을 플레이테스트하고 있습니다. 사람들이 플레이할 준비가 되면 게시하세요.
 Feature.Build.Description.PlaytestLocked,첫 게임을 만든 후 플레이테스트를 시작할 수 있습니다.
 Feature.Build.Description.PlaytesterAccess,친구를 얼리 테스터로 초대하거나 게임의 대상 설정을 변경하여 더 많은 사람이 플레이할 수 있도록 하세요.
@@ -2388,13 +2361,11 @@ Feature.Build.Description.RatingAgreement,게시하면 이 콘텐츠 등급이 �
 Feature.Build.Description.RequiredRobuxForAdvanced,고급 모델로 계속 제작하려면 최소 {ROBUX} Robux가 필요합니다. 기본 모드로 다시 전환하거나 무료 사용량이 재설정될 때까지 기다릴 수도 있습니다.
 Feature.Build.Description.RequiredRobuxForDefault,계속 제작하려면 최소 {ROBUX} Robux가 필요합니다. Robux를 충전하거나 무료 사용량이 재설정될 때까지 기다리세요.
 Feature.Build.Description.RestoreLatest,이 버전이 최신 게시 버전이 됩니다.
-Feature.Build.Description.RestoreVersionConfirmation,게임이 {VERSION} 버전에서 {CREATED_DATE} 버전으로 돌아갑니다. 언제든지 다른 버전으로 다시 전환할 수 있습니다.
 Feature.Build.Description.RevertToVersion,이 변경 사항을 실행 취소하면 게임이 {VERSION}버전으로 돌아갑니다.
 Feature.Build.Description.ShareLatest,최신 버전에서 변경된 사항을 공유하세요.
-Feature.Build.Description.ShopButton,게임에 상점 버튼을 표시합니다.
+Feature.Build.Description.ShopButton,게임에 상점 버튼 표시
 Feature.Build.Description.ShortAdCampaign,사람들이 내 게임에 대해 어떻게 생각하는지 빠르게 확인할 수 있는 방법입니다.
 Feature.Build.Description.StopBuild,빌드가 아직 작동 중입니다. 지금 중지하면 다시 요청하셔야 합니다.
-Feature.Build.Description.SuggestedRatingContent,"게임을 게시하실 때, 게임에 등급이 필요한 경우 등급을 제안해 드리겠습니다. 등급 관련 질문에 직접 답변하실 수도 있습니다."
 Feature.Build.Description.UpdateDeveloperProduct,개발자 상품 {PRODUCT_ID}을(를) 업데이트하세요.
 Feature.Build.Description.UpdateGamePass,게임 패스 {PRODUCT_ID}을(를) 업데이트합니다.
 Feature.Build.Description.UpdateSubscription,구독({PRODUCT_ID})을 업데이트하세요.
@@ -2427,9 +2398,8 @@ Feature.Build.Header.AllVersions,모든 버전
 Feature.Build.Header.Answers,답변
 Feature.Build.Header.ContentMaturity,콘텐츠 수위
 Feature.Build.Header.CustomAnswer,사용자 정의 답변
-Feature.Build.Header.GameConfiguration,매출
+Feature.Build.Header.GameConfiguration,판매 및 광고
 Feature.Build.Header.GameDetails,게임 세부 정보
-Feature.Build.Header.MoreSettings,
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,과거 광고
 Feature.Build.Header.UpdateDetails,세부 정보 업데이트
@@ -2488,7 +2458,6 @@ Feature.Build.Label.GroupGames,그룹 게임
 Feature.Build.Label.Groups,그룹
 Feature.Build.Label.Hi,안녕하세요
 Feature.Build.Label.IconThumbnails,아이콘 및 섬네일
-Feature.Build.Label.ImageNumber,이미지 {number}
 Feature.Build.Label.Images2D,2D 이미지
 Feature.Build.Label.InProgress,진행 중
 Feature.Build.Label.InputNeeded,입력 필요
@@ -2497,7 +2466,6 @@ Feature.Build.Label.InternalSpec,내부 사양
 Feature.Build.Label.InternalTesting,내부 테스트
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,제한됨
-Feature.Build.Label.Listening,듣는 중...
 Feature.Build.Label.Live,게시됨
 Feature.Build.Label.Loading,
 Feature.Build.Label.ManagedPricing,관리형 가격
@@ -2527,8 +2495,6 @@ Feature.Build.Label.Private,비공개
 Feature.Build.Label.Public,공개
 Feature.Build.Label.PubliclyUnavailable,공개적으로 이용 불가
 Feature.Build.Label.Published,
-Feature.Build.Label.QueueCount,대기열에 {count}개 등록됨
-Feature.Build.Label.QueuePaused,일시 중지됨
 Feature.Build.Label.Ready,준비
 Feature.Build.Label.RegionalPricing,지역별 가격
 Feature.Build.Label.ResetsDaily,매일 재설정
@@ -2541,7 +2507,7 @@ Feature.Build.Label.Search,
 Feature.Build.Label.SearchGames,게임 검색
 Feature.Build.Label.SearchTasks,작업 검색
 Feature.Build.Label.SelectOption,옵션 선택
-Feature.Build.Label.SharedWithMe,회원님과 공유된 체험
+Feature.Build.Label.SharedWithMe,나와 공유된 항목
 Feature.Build.Label.ShopButton,상점 버튼
 Feature.Build.Label.ShopUi,둘러보기
 Feature.Build.Label.Sounds,사운드
@@ -2654,13 +2620,11 @@ Feature.Build.Message.AccountRequirements,회원님의 계정이 Build 사용 �
 Feature.Build.Message.AccountTooNew,계정을 새로 만든 지 얼마 안 돼서 게시할 수 없습니다. 2일 후에 다시 시도해 보세요.
 Feature.Build.Message.AdCampaignCreateFailed,캠페인을 생성하지 못했습니다. 다시 시도하세요.
 Feature.Build.Message.AdPerformanceLoadFailed,광고 결과를 불러오지 못했습니다. 나중에 다시 확인해 보세요.
-Feature.Build.Message.AdsDataDelayed,데이터가 최대 48시간 지연될 수 있습니다.
 Feature.Build.Message.AdsStatsEmpty,광고를 게재하여 더 많은 사람이 게임을 찾을 수 있도록 하세요.
 Feature.Build.Message.AdsStatsEmptyFree,무료 광고를 게재하여 더 많은 사람이 게임을 찾을 수 있도록 하세요.
 Feature.Build.Message.AllFriendsAdded,모든 친구를 얼리 테스터로 초대했습니다.
 Feature.Build.Message.AnswerBuildQuestion,아래에서 Build의 질문에 답하세요.
 Feature.Build.Message.AssetDetailsUnavailable,세부 정보를 불러오지 못했습니다.
-Feature.Build.Message.AttachmentsLoadFailed,일부 파일을 불러오지 못했습니다.
 Feature.Build.Message.AudienceIneligible,이 오디언스에 대한 자격 없음
 Feature.Build.Message.BuildAccountBlocked,현재 회원님의 계정에서는 Build를 이용할 수 없습니다.
 Feature.Build.Message.BuildBusy,Build 사용량이 많습니다. 잠시 후 다시 시도하세요.
@@ -2681,11 +2645,8 @@ Feature.Build.Message.ExpandAudience,크리에이터 허브에서 오디언스 �
 Feature.Build.Message.ExperiencesLoadFailed,체험을 불러오지 못함
 Feature.Build.Message.FailedTitle,{TITLE} 실패
 Feature.Build.Message.FailedWithTitle,실패함: {TITLE}
-Feature.Build.Message.FilePickerGenericError,
 Feature.Build.Message.FileTypesNotSupported,일부 파일을 추가할 수 없습니다. 다른 파일 유형을 사용해 보세요.
 Feature.Build.Message.FilesExceedSizeLimit,하나 이상의 파일이 한도({size})를 초과합니다.
-Feature.Build.Message.FilesTrunatedSingular,파일 1개가 추가되었습니다. 다음 메시지에 나머지 파일을 추가하세요.
-Feature.Build.Message.FilesTruncated,파일 {count}개를 추가했습니다. 다음 메시지에 나머지 파일을 추가하세요.
 Feature.Build.Message.FinishedTitle,{TITLE} 완료
 Feature.Build.Message.FriendsLoadFailed,친구를 불러오지 못했습니다. 다시 시도해 보세요.
 Feature.Build.Message.GameNotCreated,게임이 만들어지지 않았습니다. 다시 시도하세요.
@@ -2693,21 +2654,13 @@ Feature.Build.Message.GamePublishFailed,게임을 게시하지 못했습니다. 
 Feature.Build.Message.GameShared,게임 공유됨
 Feature.Build.Message.GameSharedWith,{DISPLAY_NAME} 님에게 게임 공유됨
 Feature.Build.Message.HiDisplayName,"{DISPLAY_NAME} 님, 안녕하세요"
-Feature.Build.Message.ImageModRejected,일부 이미지가 Roblox 규정을 위반하여 추가할 수 없습니다.
 Feature.Build.Message.ImageUploadFailed,이미지를 업로드하지 못했습니다. 다시 시도해 보세요.
-Feature.Build.Message.ImageUploadFailedClickRetry,일부 이미지를 업로드하지 못했습니다. 다시 시도하려면 클릭하세요.
-Feature.Build.Message.ImageUploadFailedTapRetry,일부 이미지를 업로드하지 못했습니다. 다시 시도하려면 누르세요.
-Feature.Build.Message.ImagesTrunatedSingular,이미지 1개가 추가되었습니다. 다음 메시지에 나머지 파일을 추가하세요.
-Feature.Build.Message.ImagesTruncated,이미지 {count}개를 추가했습니다. 다음 메시지에 나머지 이미지를 추가하세요.
 Feature.Build.Message.InvalidMessage,메시지에 문제가 발생했어요. 메시지를 수정하고 다시 시도하세요.
 Feature.Build.Message.InvitesLoadFailed,초대를 불러오지 못함
 Feature.Build.Message.LimitBelowSpend,오늘 이미 {ALREADY_SPENT} Robux를 사용하셨습니다. 해당 금액 이상의 한도를 설정하세요.
 Feature.Build.Message.LinkCopied,링크가 클립보드에 복사되었습니다.
 Feature.Build.Message.LoadingVersions,버전 기록을 불러오는 중...
-Feature.Build.Message.MakeGamesByChatting,다음 최애 게임은 바로 여러분이 만든 게임일 수도 있습니다.
-Feature.Build.Message.MakeTheGame,항상 플레이하고 싶었던 게임을 만들어 보세요.
-Feature.Build.Message.MaxFiles,파일을 최대 {limit}개 추가할 수 있습니다. 더 추가하려면 하나를 제거하세요.
-Feature.Build.Message.MaxImages,이미지를 최대 {limit}개 추가할 수 있습니다. 더 추가하려면 하나를 제거하세요.
+Feature.Build.Message.MakeGamesByChatting,게임 아이디어가 있으신가요? 곧 채팅만으로 아이디어를 현실로 만들 수 있습니다.
 Feature.Build.Message.NoAssetsFound,아직 여기에 애셋이 없습니다.
 Feature.Build.Message.NoCapturesAvailable,아직 캡처가 없습니다
 Feature.Build.Message.NoDescriptionProvided,설명을 입력하지 않았습니다.
@@ -2725,7 +2678,6 @@ Feature.Build.Message.PublishExpandAudience,오디언스를 확대하려면 게�
 Feature.Build.Message.PublishNotReverted,게시한 내용을 되돌리지 못했습니다. 다시 시도하세요.
 Feature.Build.Message.PublishPromotionUpsell,게임을 게시하신 것을 축하드립니다! 더 많은 사람이 게임을 찾을 수 있도록 도와주는 무료 광고를 {promotionCount}번 이용할 수 있습니다.
 Feature.Build.Message.PublishPromotionUpsellSingular,게임을 게시하신 것을 축하드립니다! 더 많은 사람이 게임을 찾을 수 있도록 도와주는 무료 광고를 1건 이용할 수 있습니다.
-Feature.Build.Message.PublishedSuggestedRatingComing,게임이 게시되었습니다. 등급 변경이 필요한 경우 알려드리겠습니다.
 Feature.Build.Message.QuestionnaireNeeded,이 게임은 Build 외부에서 편집되었습니다. 게시하려면 콘텐츠 설문지를 작성해 주세요.
 Feature.Build.Message.ReadyToPlay,게임을 Roblox에서 플레이할 준비가 되었습니다!
 Feature.Build.Message.ResetHours,{HOURS}시간 후 재설정
@@ -2740,9 +2692,6 @@ Feature.Build.Message.ShareLinkFailed,공유 링크를 생성하지 못했습니
 Feature.Build.Message.SignedOut,로그아웃되었습니다. 로그인한 후 다시 시도해 주세요.
 Feature.Build.Message.StepForMinutesSeconds,{MINUTES}분 {REM_SECONDS}초 동안 {TITLE}
 Feature.Build.Message.StepForSeconds,{SECONDS}초 동안 {TITLE}
-Feature.Build.Message.SuggestedRatingFailed,게임 등급을 업데이트하지 못했습니다. 다시 시도해 보세요.
-Feature.Build.Message.SuggestedRatingNotAllowed,이 게임의 등급을 변경할 권한이 없습니다.
-Feature.Build.Message.SuggestedRatingOutOfDate,제안된 등급이 만료되었습니다. 게임에서 최신 등급을 확인하세요.
 Feature.Build.Message.TasksCompleted,{NUM_COMPLETED_TASKS}개 작업 완료
 Feature.Build.Message.ThinkingSeconds,{SECONDS}초 동안 생각 중
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,이 크리에이터의 게임을 플레이하려면 이 크리에이터와 신뢰할 수 있는 친구가 되세요.
@@ -2750,7 +2699,6 @@ Feature.Build.Message.TryAgain,다시 시도하세요.
 Feature.Build.Message.TurnToPortrait,게임을 계속 진행하려면 기기를 세로 모드로 전환하세요.
 Feature.Build.Message.UpdateSettingsToPlaytest,이 게임을 하려면 게임 미리보기 설정을 업데이트하세요.
 Feature.Build.Message.VersionHistoryLoad,버전 기록을 불러오지 못했습니다.
-Feature.Build.Message.Welcome,빌드에 오신 걸 환영해요
 Feature.Build.Message.WhatToCreate,오늘 무엇을 만들어 보시겠어요?
 Feature.Build.Message.WorkedMinutesSeconds,{MINUTES}분 {REM_SECONDS}초 동안 작업함
 Feature.Build.Message.WorkedSeconds,{SECONDS}초 동안 작업함
@@ -2801,9 +2749,9 @@ Feature.Build.Title.InsufficientRobuxForModel,Robux가 부족합니다
 Feature.Build.Title.ManagedPricingAcknowledgement,관리형 가격 책정을 켜시겠습니까?
 Feature.Build.Title.Monetization,
 Feature.Build.Title.NoMonetizationDeveloperProducts,아직 개발자 상품을 만들지 않으셨습니다.
-Feature.Build.Title.NoMonetizationPasses,아직 패스를 만들지 않으셨습니다
+Feature.Build.Title.NoMonetizationPasses,아직 패스를 만들지 않으셨습니다.
 Feature.Build.Title.NoMonetizationProducts,게임 내에서 수익을 올리세요
-Feature.Build.Title.NoMonetizationSubscriptions,아직 구독을 만들지 않으셨습니다
+Feature.Build.Title.NoMonetizationSubscriptions,아직 구독을 만들지 않으셨습니다.
 Feature.Build.Title.NoRobuxForUsage,Build 사용량을 위한 Robux가 남아 있지 않음
 Feature.Build.Title.PastedText,붙여넣은 텍스트
 Feature.Build.Title.PickCampaign,기간을 선택하세요.
@@ -2816,13 +2764,10 @@ Feature.Build.Title.PromoteGameFreePlural,무료 광고를 {promotionCount}개 �
 Feature.Build.Title.PromoteGameFreeSingular,무료 광고를 이용할 수 있습니다
 Feature.Build.Title.PromoteGamePaid,더 많은 플레이어가 기다리고 있어요
 Feature.Build.Title.PushNotifications,푸시 알림
-Feature.Build.Title.QueueTasks,작업
-Feature.Build.Title.RestoreVersionConfirmation,{VERSION} 버전을 복원하시겠어요?
 Feature.Build.Title.RevertLastChange,마지막 변경 사항을 실행 취소하시겠어요?
 Feature.Build.Title.StopBuild,이 요청을 중단하시겠어요?
 Feature.Build.Title.Subscription,구독
-Feature.Build.Title.SuggestedRating,권장 등급: {displayName}
-Feature.Build.Title.Tasks,
+Feature.Build.Title.Tasks,작업
 Feature.Build.Title.TurnActivity,활동
 Feature.Build.Title.UseYourAdCredits,광고 크레딧 사용
 Feature.Build.Title.VersionHistory,버전 기록
@@ -2913,7 +2858,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,아바타 설명(선택)
 Feature.Catalog.Action.Favorite,
-Feature.Catalog.Action.Favorites.BrowseMarketplace,마켓플레이스에서 쇼핑하기
+Feature.Catalog.Action.Favorites.BrowseMarketplace,마켓플레이스 둘러보기
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,아이템 옵션
 Feature.Catalog.Action.LoadMore,더 불러오기
@@ -3536,7 +3481,6 @@ Feature.Durables.PartiallyExpiredItems.BodyText,저장된 아바타의 일부 �
 Feature.Durables.PartiallyExpiredItems.TitleText,만료된 아이템
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days}일(구매 후 시작)
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,
-Feature.EditUserBio.Label.Title,소개 편집
 Feature.EmptyStatePage.Message.NoInternet,인터넷에 연결되지 않음
 Feature.EnhancedVideo.Label.Ad,
 Feature.ExperienceDetails.Action.ExitFullScreen,전체 화면 종료
@@ -4013,6 +3957,7 @@ Feature.InExperienceIntervention.Description.CannotSend1Min,1분 동안 텍스�
 Feature.InExperienceIntervention.Description.CannotSendDays,{number}일 동안 텍스트 채팅에서 메시지를 보낼 수 없습니다.
 Feature.InExperienceIntervention.Description.CannotSendHours,"{number}시간 동안 텍스트 채팅에서 메시지를 보
 낼 수 없습니다."
+Feature.InExperienceIntervention.Description.CantUsePartyChat,지금은 메시지를 보낼 수 없습니다. 또 규칙을 위반하면 계정 액세스가 차단될 수 있습니다.
 Feature.InExperienceIntervention.Description.ChatDisabled,Roblox의 커뮤니티 규정을 반복적으로 위반해 채팅에서 메시지를 보내는 기능을 일시적으로 비활성화했습니다.
 Feature.InExperienceIntervention.Description.ChatIncludes,텍스트 채팅에 포함된 내용:
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,채팅 {number}일 정지 기간이 끝났습니다. 규정을 또 위반하면 일시 정지당할 수 있습니다.
@@ -4027,6 +3972,7 @@ Feature.InExperienceIntervention.Description.KeepWordsKindCommunitySafe,친절�
 Feature.InExperienceIntervention.Description.LoseAccess,이러한 일이 다시 발생하면 계정에 액세스하지 못하게 될 수도 있습니다.
 Feature.InExperienceIntervention.Description.MayLoseAccess,규칙을 다시 위반하면 계정에 액세스하지 못하게 될 수도 있습니다.
 Feature.InExperienceIntervention.Description.Mistake,오류가 있나요?
+Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,Roblox에서는 개인정보 공유가 허용되지 않습니다. 규칙을 다시 위반할 경우 채팅 사용이 정지될 수 있습니다.
 Feature.InExperienceIntervention.Description.StartNewGameToTurnOnVoiceChat,음성 채팅을 켜려면 새 게임을 시작하세요.
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,규칙을 다시 위반하면 텍스트 채팅 사용이 일시 정지될 수 있습니다.
 Feature.InExperienceIntervention.Heading.CannotChat,{number}분 동안 채팅을 보낼 수 없습니다
@@ -4039,6 +3985,8 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,채팅을 다시
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,{number}시간 동안 채팅 사용이 정지되었습니다
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,{number}일간 채팅 사용이 정지되었습니다
+Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,개인정보 공유 금지
+Feature.InExperienceIntervention.Heading.PartyChatSuspended,채팅 정지 해제까지 {remainingTime}
 Feature.InExperienceIntervention.Heading.TakeALook,확인해 보겠습니다
 Feature.InExperienceIntervention.Heading.TextChatSuspension,텍스트 채팅 일시 정지
 Feature.InExperienceIntervention.Heading.VoiceTypingMayBeTurnedOff,규칙을 위반하면 음성 입력이 꺼질 수 있습니다.
@@ -4128,7 +4076,6 @@ Feature.Moments.Action.KeepEditing,계속 편집
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,
 Feature.Moments.Action.Minimize,최소화
-Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,
 Feature.Moments.Action.Post,
@@ -4141,7 +4088,6 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,세부 정보 표시
 Feature.Moments.Action.ShowMore,
-Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,동영상 잘라내기
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4179,6 +4125,7 @@ Feature.Moments.Description.NoMusicResults,음악을 찾을 수 없음
 Feature.Moments.Description.NonInfiniteScrollEndBody,피드가 일시 중지되었습니다. 계속 시청할지 여부를 결정하실 수 있습니다.
 Feature.Moments.Description.NothingHereYet,아직 아무것도 없네요...
 Feature.Moments.Description.PublishMoment,모멘트에 대한 설명을 작성해 주세요
+Feature.Moments.Description.StayFriendly,친근한 분위기를 유지해 보세요
 Feature.Moments.Description.TimeLimitReachedBody,한도는 연령에 따라 다릅니다. 내일 모멘트를 시청하세요.
 Feature.Moments.Description.TooManyUploads,오늘 업로드한 동영상이 너무 많습니다. 내일 다시 시도하세요.
 Feature.Moments.Disclaimer.EveryoneMoments,모멘트에 참여하는 모든 사람이 게시된 내용을 볼 수 있습니다
@@ -4238,6 +4185,8 @@ Feature.Moments.Label.HowToUseCaptureTitle,캡처 사용 방법
 Feature.Moments.Label.LinkCopied,링크 복사됨
 Feature.Moments.Label.LinkCopyFailed,링크를 복사하지 못했습니다.
 Feature.Moments.Label.ModeratedRodeoBody,이 모멘트는 당사 커뮤니티 규정에 위배되므로 삭제되었습니다. 모멘트가 계속 표시되도록 하려면 규정을 숙지하고 준수하세요.
+Feature.Moments.Label.MomentDeletedBody,
+Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,문제가 발생했습니다.
 Feature.Moments.Label.MomentFailedToPostTitle,모멘트를 게시하지 못했습니다
 Feature.Moments.Label.MomentNoLongerAvailable,이 모멘트는 더 이상 이용할 수 없습니다.
@@ -4252,13 +4201,8 @@ Feature.Moments.Label.MomentsOffTitle,모멘트가 꺼져 있습니다
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,코멘트 아직 없음
 Feature.Moments.Label.NonInfiniteScrollEndTitle,시청할 모멘트가 더 있습니다
-Feature.Moments.Label.NotInterested.Boring,지루함
-Feature.Moments.Label.NotInterested.Irrelevant,관련 없음
-Feature.Moments.Label.NotInterested.Misleading,오해의 소지가 있음
-Feature.Moments.Label.NotInterested.Offensive,부적절함
-Feature.Moments.Label.NotInterested.Other,
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,
+Feature.Moments.Label.Photos,사진
 Feature.Moments.Label.PostDeleted,모멘트 삭제됨
 Feature.Moments.Label.PostFeedbackModeratedBadge,제거됨
 Feature.Moments.Label.PostFeedbackPostingBadge,게시 중...
@@ -4278,7 +4222,7 @@ Feature.Moments.Label.RobloxPartnerContent,Roblox 파트너 콘텐츠
 Feature.Moments.Label.RodeoPublishingTitle,
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,Roblox의 모멘트
-Feature.Moments.Label.StayFriendlyModeration,친근한 분위기를 유지해 보세요
+Feature.Moments.Label.StayFriendlyModeration,
 Feature.Moments.Label.TextGenerateInProgressBody,오버레이를 수동으로 편집하기 전에 AI가 생성한 텍스트가 표시될 때까지 기다려 주세요.
 Feature.Moments.Label.TextGenerateInProgressTitle,생성 진행 중
 Feature.Moments.Label.TextGenerateOverrideBody,생성 시 현재 텍스트 오버레이 및 설명이 대체됩니다.
@@ -4309,28 +4253,7 @@ Feature.Moments.Label.VoicePlaceholder,보이스오버에서 말하고자 하는
 Feature.Moments.Label.VoiceTimeoutBody,보이스오버 생성 시간이 초과되었습니다.
 Feature.Moments.Label.VoiceTooManyNumbersError,스크립트에 숫자가 너무 많습니다
 Feature.Moments.Label.WriteComment,코멘트를 남기세요
-Feature.Moments.Placeholder.NotInterested.TellUsMore,여기에 메시지를 입력하세요.
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Badge.Label,3D
-Feature.Moments.Reframe.Distance.Close,근거리
-Feature.Moments.Reframe.Distance.Far,원거리
-Feature.Moments.Reframe.Editor.DiscardBody,카메라 변경 사항이 삭제됩니다.
-Feature.Moments.Reframe.Editor.DiscardTitle,구도 다시 잡기에서 나갈까요?
-Feature.Moments.Reframe.Editor.Reset,초기화
-Feature.Moments.Reframe.Editor.ReverseDirection,방향 반전
-Feature.Moments.Reframe.Editor.Section.Adjust,카메라 조정
-Feature.Moments.Reframe.Editor.Section.Camera,카메라를 선택하세요
-Feature.Moments.Reframe.Editor.Section.Distance,거리
-Feature.Moments.Reframe.Editor.Section.Frame,자르기
-Feature.Moments.Reframe.Editor.Title,구도 다시 잡기
-Feature.Moments.Reframe.Preset.Above,위
-Feature.Moments.Reframe.Preset.Action,액션 샷
-Feature.Moments.Reframe.Preset.Drone,드론
-Feature.Moments.Reframe.Preset.Follow,따라가기
-Feature.Moments.Reframe.Preset.Front,정면
-Feature.Moments.Reframe.Preset.Orbit,궤도
-Feature.Moments.Reframe.Preset.YourCamera,내 카메라
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,코멘트
 Feature.Moments.Title.CommentsWithCappedCount,코멘트 {count}개 이상
 Feature.Moments.Title.CommentsWithCount,코멘트 {count}개
@@ -4347,10 +4270,9 @@ Feature.Moments.Title.GenerateTextFeedbackReason,어떤 문제가 생겼나요?
 Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,모멘트 만들기를 종료할까요?
 Feature.Moments.Title.MomentRemoved,
-Feature.Moments.Title.NotInterested,관심이 없는 이유가 무엇인가요?
-Feature.Moments.Title.NotInterested.TellUsMore,이유를 더 자세히 알려주세요.
 Feature.Moments.Title.ReportPost,게시물 신고
 Feature.Moments.Title.UnfollowConfirmationDialog,@{username} 님을 언팔로우하시겠어요?
+Feature.Moments.Tooltip.Creation,체험에 참여하는 모든 사람이 내 모멘트를 볼 수 있습니다.
 Feature.Moments.Tooltip.PostInsightsBody,"조회수, 시청 시간, 그리고 모멘트에 대한 오디언스의 반응을 확인해 보세요."
 Feature.Moments.Tooltip.PostInsightsTitle,모멘트 인사이트를 확인하세요
 Feature.Moments.Tooltip.ShareFirstMomentBody,캡처에서 모멘트를 만드세요
@@ -4458,21 +4380,16 @@ Feature.PlayerSearchResults.Label.ThisIsYou,회원님이네요
 Feature.PlayerSearchResults.Label.You,나
 Feature.PlayerSearchResults.Label.YouAreFollowing,
 Feature.PlayerSearchResults.Label.YouAreFriends,여러분은 친구예요
-Feature.PrivateServers.Action.AddAndInvite,추가 및 초대
 Feature.PrivateServers.Action.CreatePrivateServer,비공개 서버 만들기
 Feature.PrivateServers.Action.FreeWithBlackbird,Plus로 무료 이용
 Feature.PrivateServers.Action.Generate,생성
-Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} 님이 아직 서버의 멤버 목록에 없으므로 참가할 수 없습니다. 이 사용자를 추가하면, 귀하가 삭제하기 전까지 언제든지 참가할 수 있습니다."
-Feature.PrivateServers.Description.AnyFriendCanJoin,모든 친구가 초대 없이 언제든지 참가할 수 있습니다. 이 기능은 서버 설정에서 '허용된 친구'와 동일하게 작동합니다.
 Feature.PrivateServers.Description.FriendsAllowed,친구 목록에 있는 사람은 누구나 초대 없이 참가할 수 있습니다.
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studio에서는 비공개 서버 구매가 지원되지 않습니다.
 Feature.PrivateServers.Description.VipServersNotSupported,이 게임은 비공개 서버를 지원하지 않습니다.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,비공개 서버 구성
-Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,{player} 님을 비공개 서버에 추가할까요?
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,링크가 있는 모든 사용자가 참가할 수 있습니다.
 Feature.PrivateServers.Label.FriendsAllowed,허용된 친구
 Feature.PrivateServers.Label.InThisServer,이 서버 내
-Feature.PrivateServers.Label.LetAllFriendsJoin,모든 친구가 참여하도록 허용
 Feature.PrivateServers.Label.OwnersServer,{displayName} 님의 서버
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,비공개 서버 링크 생성
 Feature.PrivateServers.Label.PrivateServerLink,비공개 서버 링크
@@ -4529,7 +4446,6 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,이름이 업데이트되었습니다.
-Feature.Profile.Heading.Bio,
 Feature.Profile.Heading.DisplayName,표시 이름
 Feature.Profile.Heading.DisplayNameUpdated,표시 이름이 업데이트되었습니다
 Feature.Profile.Heading.EditAgedUpDisplayName,이름 편집
@@ -4541,7 +4457,6 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,사용자 이름을 업데이트했습니다
-Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,{name} 정보
 Feature.Profile.Label.AboutPlaceholder,내용을 입력하세요...
 Feature.Profile.Label.AddFriend,
@@ -4561,8 +4476,7 @@ Feature.Profile.Label.DisplayNameFailed,표시 이름을 저장할 수 없습니
 Feature.Profile.Label.DisplayNameModalCaption,표시 이름은 7일에 한 번만 변경할 수 있습니다.
 Feature.Profile.Label.DisplayNameTooShort,표시 이름의 길이는 최소 3자 이상이어야 합니다.
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaPlus,Plus
-Feature.Profile.Label.InsigniaRobloxAdmin,관리자
+Feature.Profile.Label.InsigniaRobloxAdmin,Roblox 관리자
 Feature.Profile.Label.InsigniaVerified,인증 완료
 Feature.Profile.Label.IsMakingGameIn,님이 다음에서 게임을 만들고 있습니다:
 Feature.Profile.Label.IsMakingGameInBuild,위 사용자가 빌드에서 게임을 만드는 중입니다.
@@ -5169,7 +5083,7 @@ Feature.Toast.VoteError.NotSaved,투표가 저장되지 않았습니다
 Feature.Toast.VoteError.PlayGame,체험을 평가하려면 먼저 이 체험을 방문하셔야 합니다.
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogBody.Suspended,커뮤니티 규정을 반복적으로 위반하셨기 때문에 지금은 회원님의 나이를 확인할 수 없습니다. 제한이 종료된 후 다시 시도하세요.
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogTitle.Suspended,나이 확인 일시 중지됨
-Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,
+Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,음성
 Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice,
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Banned,규칙을 반복해서 위반했거나 위반 정도가 심각해 이 게임을 플레이하는 것이 금지되었습니다.
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Suspended,규칙을 어기는 행동을 하셨기 때문에 이 게임을 플레이할 수 없습니다.
@@ -5180,13 +5094,6 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox에서 {number}시간 동안 회원님의 이 게임 이용을 정지했습니다
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox에서 1분 동안 회원님의 이 게임 이용을 정지했습니다
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox에서 {number}분 동안 회원님의 이 게임 이용을 정지했습니다
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,음성 채팅에서 규칙을 위반하셨습니다. 여러 번 위반할 경우 음성 채팅 이용 권한을 잃을 수 있습니다.
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,음성 채팅에서 규칙을 위반하셨습니다. 규칙을 준수하지 않으면 음성 채팅이 일시 정지될 수 있습니다.
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,음성 채팅에서 규칙을 위반하셨습니다. 이러한 일이 다시 발생하면 더 오랫동안 계정이 일시 정지될 수 있습니다.
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,규정을 준수해 주세요
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,음성 채팅 경고
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,1분간 음성 채팅 사용이 정지되었습니다
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,{number}분간 음성 채팅 사용이 정지되었습니다
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,커뮤니티 규칙에 맞지 않는 행동을 하셨기 때문에 이 기능을 사용할 수 없습니다.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,커뮤니티 규칙을 계속 위반하는 경우 이 기능 사용이 일시 중지될 수 있습니다.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,커뮤니티 규칙에 맞지 않는 행동을 하셨기 때문에 이 기능을 사용할 수 없습니다. 재차 규정을 위반하면 일시 정지 조치가 취해질 수 있습니다.
@@ -5194,8 +5101,6 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,회원님의 {ab
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,{abuseVector}에 대한 액세스 권한을 잃을 수 있습니다
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,{abuseVector} 사용이 1분 동안 정지되었습니다
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,{abuseVector} 사용이 {number}분 동안 정지되었습니다
-Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,Roblox의 판단이 잘못되었나요? {startLink}이의 제기하기{endLink}
-Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,Roblox의 판단이 잘못되었나요? {startLink}피드백 보내기{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,메시지 공유
 Feature.UniversalShareSheet.Response.NotSharedMessage,메시지를 전송할 수 없습니다.
@@ -5341,9 +5246,7 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
-Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,남은 무료 전송 횟수는 1회입니다. Robux를 보내려면 나이 확인 또는 보호자 동의가 필요합니다. 한 번 보내면 취소할 수 없습니다.
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,Robux를 보내려면 나이 확인 또는 보호자 동의가 필요합니다. Robux는 한 번 보내면 취소할 수 없습니다.
-Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,남은 무료 전송 횟수는 {numFreeTransfersRemaining}회입니다. Robux를 보내려면 나이 확인 또는 보호자 동의가 필요합니다. 한 번 보내면 취소할 수 없습니다.
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,현재 @{username} 님은 Robux를 받을 수 없습니다.
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,남은 무료 전송 횟수는 {numFreeTransfersRemaining}회입니다. Robux는 수수료 없이 즉시 전송됩니다.
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,남은 무료 전송 횟수는 1회입니다. Robux는 수수료 없이 즉시 전송됩니다.
@@ -5623,7 +5526,6 @@ InGame.ConnectionError.RemoteAttestationGeneralFailure,"Roblox에서 앱의 무�
 InGame.ConnectionError.RemoteAttestationOSOutOfDate,이 게임을 이용하려면 최신 버전의 Android가 설치되어 있어야 합니다. 운영 체제가 최신 버전인지 확인하세요.
 InGame.ConnectionError.RemoteAttestationTimeout,네트워크 문제로 인해 Roblox에서 앱의 무결성을 확인할 수 없습니다. 다시 연결해 주세요.
 InGame.ConnectionError.RemoteAttestationUnsupported,이 게임은 추가 하드웨어 보안 요건을 활성화했습니다. 지원되는 기기에서 Roblox를 실행하세요.
-InGame.ConnectionError.ServerOutOfMemory,체험 연결이 끊어졌습니다. 서버의 메모리가 부족하여 종료되었습니다.
 InGame.ConnectionError.ServerShutdown,체험 연결이 끊어졌습니다. 서버가 종료되었습니다.
 InGame.ConnectionError.TeleportErrors,예기치 못한 오류로 인해 텔레포트에 실패했습니다. 다시 시도해 보세요.
 InGame.ConnectionError.TeleportFailure,

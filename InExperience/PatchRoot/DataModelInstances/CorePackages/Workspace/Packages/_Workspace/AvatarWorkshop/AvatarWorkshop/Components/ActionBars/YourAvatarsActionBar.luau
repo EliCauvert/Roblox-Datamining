@@ -7,11 +7,9 @@ local ScreensModule = require(AvatarWorkshop.Navigation.Screens)
 local UseContinueActionModule = require(AvatarWorkshop.Hooks.useContinueAction)
 local UseNavigationModule = require(AvatarWorkshop.Hooks.useNavigation)
 local ActionBarModule = require(script.Parent.ActionBar)
-local FFlagAXAvatarWorkshopPinningModule = require(AvatarWorkshop.Flags.FFlagAXAvatarWorkshopPinning)
-local PinAvatarContainerModule = require(AvatarWorkshop.Components.PinAvatar.PinAvatarContainer)
 
 return function()
-	-- upvalues: UseNavigationModule (copy), UseContinueActionModule (copy), UseLocalizationFunction (copy), ReactModule (copy), ScreensModule (copy), ActionBarModule (copy), FoundationModule (copy), FFlagAXAvatarWorkshopPinningModule (copy), PinAvatarContainerModule (copy)
+	-- upvalues: UseNavigationModule (copy), UseContinueActionModule (copy), UseLocalizationFunction (copy), ReactModule (copy), ScreensModule (copy), ActionBarModule (copy), FoundationModule (copy)
 	local UseNavigationModuleResult = UseNavigationModule()
 	local UseContinueActionModuleResult = UseContinueActionModule()
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -38,7 +36,6 @@ return function()
 				end, { UseNavigationModuleResult }),
 				variant = FoundationModule.Enums.ButtonVariant.Standard
 			}
-		},
-		trailing = if FFlagAXAvatarWorkshopPinningModule then ReactModule.createElement(PinAvatarContainerModule) else nil
+		}
 	})
 end

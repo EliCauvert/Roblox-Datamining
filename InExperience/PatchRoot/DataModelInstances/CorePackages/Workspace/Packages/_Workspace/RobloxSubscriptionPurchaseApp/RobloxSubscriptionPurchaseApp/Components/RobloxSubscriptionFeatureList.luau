@@ -15,12 +15,10 @@ local FFlagRobloxPlusEnableNewFeatureListModule = require(RobloxSubscriptionPurc
 local FFlagRobloxPlusTrialDiscountTimingModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagRobloxPlusTrialDiscountTiming)
 local FFlagEnablePlusReferralLandingSheet = require(Parent.SharedFlags).FFlagEnablePlusReferralLandingSheet
 local FFlagRobloxPlusAppIconBenefitModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagRobloxPlusAppIconBenefit)
-local FFlagRobloxPlusSheetLayoutOptionsModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagRobloxPlusSheetLayoutOptions)
 local FFlagAppIconSelectionPage = require(Parent.SharedFlags).FFlagAppIconSelectionPage
 local UniversalAppPolicyModule = if FFlagRobloxPlusAppIconBenefitModule then require(Parent.UniversalAppPolicy) else nil
 local Array = require(Parent.LuauPolyfill).Array
 local FeatureRowModule = require(script.Parent.FeatureRow)
-local _ = require(RobloxSubscriptionPurchaseApp.types)
 local View = FoundationModule.View
 local IconName = FoundationModule.Enums.IconName
 
@@ -51,7 +49,7 @@ local function _(p1)
 end
 
 return function(p1)
-	-- upvalues: RobloxSubscriptionStoreModule (copy), SignalsReactModule (copy), GetPeriodTypeDisplayLabelModule (copy), FFlagRobloxPlusTrialDiscountTimingModule (copy), GetFreeTrialOfferModule (copy), IsSupportedTrialPeriodTypeModule (copy), UseLocalizationFunction (copy), getVirtualTransactionDiscounts (copy), Array (copy), GetTrialUnlockDaysModule (copy), FFlagRobloxPlusAppIconBenefitModule (copy), FFlagAppIconSelectionPage (copy), UniversalAppPolicyModule (copy), FeatureRowModule (copy), FFlagRobloxPlusSheetLayoutOptionsModule (copy), FFlagRobloxPlusEnableNewFeatureListModule (copy), IconName (copy), RobloxPlusUpdateDiscountIcons (copy), ReactModule (copy), View (copy), FFlagEnablePlusReferralLandingSheet (copy)
+	-- upvalues: RobloxSubscriptionStoreModule (copy), SignalsReactModule (copy), GetPeriodTypeDisplayLabelModule (copy), FFlagRobloxPlusTrialDiscountTimingModule (copy), GetFreeTrialOfferModule (copy), IsSupportedTrialPeriodTypeModule (copy), UseLocalizationFunction (copy), getVirtualTransactionDiscounts (copy), Array (copy), GetTrialUnlockDaysModule (copy), FFlagRobloxPlusAppIconBenefitModule (copy), FFlagAppIconSelectionPage (copy), UniversalAppPolicyModule (copy), FeatureRowModule (copy), FFlagRobloxPlusEnableNewFeatureListModule (copy), IconName (copy), RobloxPlusUpdateDiscountIcons (copy), ReactModule (copy), View (copy), FFlagEnablePlusReferralLandingSheet (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(RobloxSubscriptionStoreModule.get().getRobloxSubscriptionProduct)
 	local Text: string = UseSignalStateResult and UseSignalStateResult.PeriodType and tostring(UseSignalStateResult.PeriodType) or ""
 	local PeriodTypeDisplayLabelModule = GetPeriodTypeDisplayLabelModule(Text, true)
@@ -88,34 +86,21 @@ return function(p1)
 	local List = {}
 	
 	local function _(IconName, Text)
-		-- upvalues: List (copy), FeatureRowModule (upval), FFlagRobloxPlusSheetLayoutOptionsModule (upval), p1 (copy)
+		-- upvalues: List (copy), FeatureRowModule (upval)
 		table.insert(List, FeatureRowModule({
 			layoutOrder = #List + 1,
 			iconName = IconName,
-			text = Text,
-			compact = if FFlagRobloxPlusSheetLayoutOptionsModule then p1.dense else nil
+			text = Text
 		}))
 	end
 	
-	if FFlagRobloxPlusSheetLayoutOptionsModule then
-		local LeadingBenefits = p1.leadingBenefits or {}
-		for _, leadingBenefit in LeadingBenefits do
-			table.insert(List, FeatureRowModule({
-				layoutOrder = #List + 1,
-				iconName = leadingBenefit.iconName,
-				text = leadingBenefit.text,
-				compact = if FFlagRobloxPlusSheetLayoutOptionsModule then p1.dense else nil
-			}))
-		end
-	end
 	if FFlagRobloxPlusEnableNewFeatureListModule then
 		if p1.noPurchaseMethodRequired then
 			if VirtualTransactionDiscounts then
 				table.insert(List, FeatureRowModule({
 					layoutOrder = #List + 1,
 					iconName = IconName.Tag,
-					text = UseLocalizationResult1.baseVirtualTransactionDiscountText,
-					compact = if FFlagRobloxPlusSheetLayoutOptionsModule then p1.dense else nil
+					text = UseLocalizationResult1.baseVirtualTransactionDiscountText
 				}))
 			end
 		else
@@ -123,22 +108,19 @@ return function(p1)
 				table.insert(List, FeatureRowModule({
 					layoutOrder = #List + 1,
 					iconName = IconName.Tag,
-					text = if IsSupportedTrialPeriodTypeModule1 then UseLocalizationResult1.discountFeatureTextV3 else UseLocalizationResult1.discountFeatureText,
-					compact = if FFlagRobloxPlusSheetLayoutOptionsModule then p1.dense else nil
+					text = if IsSupportedTrialPeriodTypeModule1 then UseLocalizationResult1.discountFeatureTextV3 else UseLocalizationResult1.discountFeatureText
 				}))
 			elseif VirtualTransactionDiscounts and not VirtualTransactionDiscounts2 then
 				table.insert(List, FeatureRowModule({
 					layoutOrder = #List + 1,
 					iconName = IconName.Tag,
-					text = UseLocalizationResult1.baseVirtualTransactionDiscountText,
-					compact = if FFlagRobloxPlusSheetLayoutOptionsModule then p1.dense else nil
+					text = UseLocalizationResult1.baseVirtualTransactionDiscountText
 				}))
 			end
 			table.insert(List, FeatureRowModule({
 				layoutOrder = #List + 1,
 				iconName = IconName.PaintBrush,
-				text = UseLocalizationResult1.customizeFeatureText,
-				compact = if FFlagRobloxPlusSheetLayoutOptionsModule then p1.dense else nil
+				text = UseLocalizationResult1.customizeFeatureText
 			}))
 		end
 	else
@@ -146,16 +128,14 @@ return function(p1)
 			table.insert(List, FeatureRowModule({
 				layoutOrder = #List + 1,
 				iconName = if RobloxPlusUpdateDiscountIcons then IconName.Tag else IconName.TagSparkle,
-				text = UseLocalizationResult1.baseVirtualTransactionDiscountText,
-				compact = if FFlagRobloxPlusSheetLayoutOptionsModule then p1.dense else nil
+				text = UseLocalizationResult1.baseVirtualTransactionDiscountText
 			}))
 		end
 		if VirtualTransactionDiscounts2 and typeof(VirtualTransactionDiscounts2.DiscountPercent) == "number" and not p1.noPurchaseMethodRequired then
 			table.insert(List, FeatureRowModule({
 				layoutOrder = #List + 1,
 				iconName = if RobloxPlusUpdateDiscountIcons then IconName.TagArrowUp else IconName.TagSparkleArrowUp,
-				text = UseLocalizationResult1.nextVirtualTransactionDiscountText,
-				compact = if FFlagRobloxPlusSheetLayoutOptionsModule then p1.dense else nil
+				text = UseLocalizationResult1.nextVirtualTransactionDiscountText
 			}))
 		end
 	end
@@ -163,20 +143,18 @@ return function(p1)
 		table.insert(List, FeatureRowModule({
 			layoutOrder = #List + 1,
 			iconName = IconName.Controller,
-			text = UseLocalizationResult1.privateServerDiscountText,
-			compact = if FFlagRobloxPlusSheetLayoutOptionsModule then p1.dense else nil
+			text = UseLocalizationResult1.privateServerDiscountText
 		}))
 	end
-	if FeatureConfig and FeatureConfig.IsRobuxTransferEnabled and (not FFlagRobloxPlusSheetLayoutOptionsModule or p1.showRobuxTransfer ~= false) then
+	if FeatureConfig and FeatureConfig.IsRobuxTransferEnabled then
 		table.insert(List, FeatureRowModule({
 			layoutOrder = #List + 1,
 			iconName = IconName.Robux,
-			text = UseLocalizationResult1.robuxTransfersText,
-			compact = if FFlagRobloxPlusSheetLayoutOptionsModule then p1.dense else nil
+			text = UseLocalizationResult1.robuxTransfersText
 		}))
 	end
 	return ReactModule.createElement(View, {
-		tag = if FFlagEnablePlusReferralLandingSheet and p1.compact then "col auto-y size-full-0 align-x-left gap-small padding-top-small" elseif FFlagRobloxPlusSheetLayoutOptionsModule and p1.dense then "col auto-y size-full-0 align-x-left gap-small padding-top-small" else "col auto-y size-full-0 align-x-left gap-medium padding-top-large",
+		tag = if FFlagEnablePlusReferralLandingSheet and p1.compact then "col auto-y size-full-0 align-x-left gap-small padding-top-small" else "col auto-y size-full-0 align-x-left gap-medium padding-top-large",
 		LayoutOrder = p1.layoutOrder
 	}, List)
 end

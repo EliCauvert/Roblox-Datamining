@@ -1,7 +1,9 @@
-﻿local FriendsNetworking = require(script:FindFirstAncestor("FriendsLanding").dependencies).FriendsNetworking
+﻿local FriendsLanding = script:FindFirstAncestor("FriendsLanding")
+local FriendsNetworking = require(FriendsLanding.dependencies).FriendsNetworking
+local FFlagMigrateFriendshipStatusesRemainingActions = require(FriendsLanding.Parent.SharedFlags).FFlagMigrateFriendshipStatusesRemainingActions
 
 return function(Callback)
-	-- upvalues: FriendsNetworking (copy)
+	-- upvalues: FriendsNetworking (copy), FFlagMigrateFriendshipStatusesRemainingActions (copy)
 	return {
 		fetchFriends = function(p1)
 			-- upvalues: Callback (copy), FriendsNetworking (upval)
@@ -14,6 +16,10 @@ return function(Callback)
 		getInactiveFriends = function(p1)
 			-- upvalues: Callback (copy), FriendsNetworking (upval)
 			return Callback(FriendsNetworking.GetInactiveFriends.API(p1))
+		end,
+		unfriendTargetUser = if FFlagMigrateFriendshipStatusesRemainingActions then nil else function(p1)
+			-- upvalues: Callback (copy), FriendsNetworking (upval)
+			return Callback(FriendsNetworking.UnfriendTargetUserId.API(p1))
 		end
 	}
 end

@@ -16,6 +16,7 @@ local FriendsNetworking = DependenciesModule.FriendsNetworking
 local EnumScreensModule = require(FriendsLanding.EnumScreens)
 local MemoizeFunction = DependenciesModule.memoize
 local Otter = DependenciesModule.Otter
+local FFlagMigrateFriendshipStatusesRemainingActions = require(Parent.SharedFlags).FFlagMigrateFriendshipStatusesRemainingActions
 local GetResult = require(Parent.DataHydration).Friends.FriendsStore.get()
 local FriendsLandingContextualMenu = Roact.PureComponent:extend("FriendsLandingContextualMenu")
 local MotorOverrideOptions = {
@@ -25,7 +26,7 @@ local MotorOverrideOptions = {
 }
 
 function FriendsLandingContextualMenu.init(p1)
-	-- upvalues: MemoizeFunction (copy), EnumScreensModule (copy), GetResult (copy), Images (copy)
+	-- upvalues: MemoizeFunction (copy), EnumScreensModule (copy), FFlagMigrateFriendshipStatusesRemainingActions (copy), GetResult (copy), Images (copy)
 	function p1.onClose()
 		-- upvalues: p1 (copy)
 		if p1.props.navigation then
@@ -42,13 +43,16 @@ function FriendsLandingContextualMenu.init(p1)
 		})
 	end)
 	p1.onActivated = MemoizeFunction(function(p2, p3)
-		-- upvalues: p1 (copy), GetResult (upval), Images (upval)
+		-- upvalues: p1 (copy), FFlagMigrateFriendshipStatusesRemainingActions (upval), GetResult (upval), Images (upval)
 		return function()
-			-- upvalues: p1 (upval), GetResult (upval), p2 (copy), Images (upval), p3 (copy)
+			-- upvalues: p1 (upval), FFlagMigrateFriendshipStatusesRemainingActions (upval), GetResult (upval), p2 (copy), Images (upval), p3 (copy)
 			local UserId = p1.props.navigation.state.params.userId
 			
 			if UserId ~= nil then
-				GetResult.Unfriend(UserId):andThen(function()
+				(if FFlagMigrateFriendshipStatusesRemainingActions then GetResult.Unfriend(UserId) else p1.props.unfriendTargetUserId({
+					targetUserId = UserId,
+					currentUserId = p1.props.localUserId
+				})):andThen(function()
 					-- upvalues: p1 (upval), p2 (upval), Images (upval)
 					p1.onUnfriend(p2, Images["icons/actions/friends/friendRemove"])
 				end):catch(function()

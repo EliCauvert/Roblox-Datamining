@@ -12,7 +12,6 @@ local UseSubscriptionPollingTimeoutGuardModule = require(RobloxSubscriptionPurch
 local UseMembershipConfigChangePollerModule = require(RobloxSubscriptionPurchaseApp.Hooks.useMembershipConfigChangePoller)
 local FFlagPlusMembershipConfigChangeCheck = require(Parent.SharedFlags).FFlagPlusMembershipConfigChangeCheck
 local FFlagOnboardingSheetLayout = require(Parent.SharedFlags).FFlagOnboardingSheetLayout
-local FFlagRobloxPlusSheetLayoutOptionsModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagRobloxPlusSheetLayoutOptions)
 local Sheet = FoundationModule.Sheet
 local DialogSize = FoundationModule.Enums.DialogSize
 local BlackbirdSheetContentModule = require(script.Parent.BlackbirdSheetContent)
@@ -26,9 +25,8 @@ local config1 = {
 }
 
 return function()
-	-- upvalues: RobloxSubscriptionStoreModule (copy), SignalsReactModule (copy), UseNativePurchaseFinishedListenerModule (copy), UseRobloxSubscriptionChangedListenerModule (copy), UseSubscriptionPollingTimeoutGuardModule (copy), FFlagPlusMembershipConfigChangeCheck (copy), UseMembershipConfigChangePollerModule (copy), FFlagRobloxPlusSheetLayoutOptionsModule (copy), BlackbirdSheetContentModule (copy), ErrorSheetContentModule (copy), config (copy), config1 (copy), ReactModule (copy), Sheet (copy), CompleteRobloxSubscriptionUpsellFlowModule (copy), DialogSize (copy), FFlagOnboardingSheetLayout (copy)
-	local GetResult = RobloxSubscriptionStoreModule.get()
-	local UseSignalStateResult = SignalsReactModule.useSignalState(GetResult.getPromptState)
+	-- upvalues: RobloxSubscriptionStoreModule (copy), SignalsReactModule (copy), UseNativePurchaseFinishedListenerModule (copy), UseRobloxSubscriptionChangedListenerModule (copy), UseSubscriptionPollingTimeoutGuardModule (copy), FFlagPlusMembershipConfigChangeCheck (copy), UseMembershipConfigChangePollerModule (copy), BlackbirdSheetContentModule (copy), ErrorSheetContentModule (copy), config (copy), config1 (copy), ReactModule (copy), Sheet (copy), CompleteRobloxSubscriptionUpsellFlowModule (copy), DialogSize (copy), FFlagOnboardingSheetLayout (copy)
+	local UseSignalStateResult = SignalsReactModule.useSignalState(RobloxSubscriptionStoreModule.get().getPromptState)
 	UseNativePurchaseFinishedListenerModule()
 	UseRobloxSubscriptionChangedListenerModule()
 	UseSubscriptionPollingTimeoutGuardModule()
@@ -36,7 +34,6 @@ return function()
 	if FFlagPlusMembershipConfigChangeCheck then
 		UseMembershipConfigChangePollerModule()
 	end
-	local UseSignalStateResult1 = if FFlagRobloxPlusSheetLayoutOptionsModule then SignalsReactModule.useSignalState(GetResult.getPurchaseUIOptions) else nil
 	local BlackbirdSheetContentModuleResult = BlackbirdSheetContentModule()
 	local ErrorSheetContentModuleResult = ErrorSheetContentModule()
 	local ErrorSheetContentModuleResult1 = if config[UseSignalStateResult] == true then ErrorSheetContentModuleResult else BlackbirdSheetContentModuleResult
@@ -47,7 +44,7 @@ return function()
 			-- upvalues: CompleteRobloxSubscriptionUpsellFlowModule (upval)
 			CompleteRobloxSubscriptionUpsellFlowModule()
 		end,
-		size = if FFlagRobloxPlusSheetLayoutOptionsModule and UseSignalStateResult1 and UseSignalStateResult1.sheetSize and not config[UseSignalStateResult] then UseSignalStateResult1.sheetSize else DialogSize.Medium
+		size = DialogSize.Medium
 	}, {
 		Header = ErrorSheetContentModuleResult1.Header,
 		FullBleed = if FFlagOnboardingSheetLayout then ErrorSheetContentModuleResult1.FullBleed else nil,

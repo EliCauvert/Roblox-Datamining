@@ -1,13 +1,13 @@
 ﻿local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local ReactModule = require(Parent.React)
-local HttpService = game:GetService("HttpService")
 local _ = require(Parent.Signals)
 local CreateCommunitySessionTrackerModule = require(Groups.Analytics.createCommunitySessionTracker)
 local CreateInputActivityTrackerModule = require(Groups.Analytics.createInputActivityTracker)
 local GetAppAttentionStoreModule = require(Groups.Analytics.getAppAttentionStore)
 local GetCommunityEnterFromModule = require(Groups.Analytics.getCommunityEnterFrom)
 local IsValidGroupIdFunction = require(Groups.Common.getGroupSduiPageConfig).isValidGroupId
+local GroupsRoutesModule = require(Groups.Navigation.GroupsRoutes)
 local UseGroupsWrapperContextModule = require(Groups.Contexts.useGroupsWrapperContext)
 local UseGroupsAnalyticsModule = require(script.Parent.useGroupsAnalytics)
 
@@ -22,25 +22,14 @@ local function _(p1, p2)
 end
 
 return function(p1)
-	-- upvalues: UseGroupsAnalyticsModule (copy), UseGroupsWrapperContextModule (copy), IsValidGroupIdFunction (copy), ReactModule (copy), HttpService (copy), CreateInputActivityTrackerModule (copy), CreateCommunitySessionTrackerModule (copy), GetAppAttentionStoreModule (copy), GetCommunityEnterFromModule (copy)
+	-- upvalues: UseGroupsAnalyticsModule (copy), UseGroupsWrapperContextModule (copy), ReactModule (copy), IsValidGroupIdFunction (copy), CreateInputActivityTrackerModule (copy), CreateCommunitySessionTrackerModule (copy), GetAppAttentionStoreModule (copy), GroupsRoutesModule (copy), GetCommunityEnterFromModule (copy)
 	local FireAnalyticsEvent = UseGroupsAnalyticsModule().fireAnalyticsEvent
 	local GetIsFocusedFunction = UseGroupsWrapperContextModule().getIsFocused
 	local GroupId = p1.groupId
 	local Source = p1.source
-	local LocationTab = p1.locationTab
-	local IsValidGroupId = IsValidGroupIdFunction(GroupId)
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: IsValidGroupId (copy), HttpService (upval)
-		return if IsValidGroupId then HttpService:GenerateGUID(false) else nil
-	end, {
-		FireAnalyticsEvent, GetIsFocusedFunction, GroupId, Source, LocationTab,
-		IsValidGroupId
-	})
-	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	ReactModule.useEffect(function()
-		-- upvalues: UseMemoResult (copy), CreateInputActivityTrackerModule (upval), CreateCommunitySessionTrackerModule (upval), FireAnalyticsEvent (copy), GetAppAttentionStoreModule (upval), GetIsFocusedFunction (copy), HttpService (upval), UseStateResult2 (copy), GroupId (copy), LocationTab (copy), GetCommunityEnterFromModule (upval), Source (copy)
-		if UseMemoResult then
-			local Flag = false
+		-- upvalues: IsValidGroupIdFunction (upval), GroupId (copy), CreateInputActivityTrackerModule (upval), CreateCommunitySessionTrackerModule (upval), FireAnalyticsEvent (copy), GetAppAttentionStoreModule (upval), GetIsFocusedFunction (copy), GroupsRoutesModule (upval), GetCommunityEnterFromModule (upval), Source (copy)
+		if IsValidGroupIdFunction(GroupId) then
 			local InputActivityTrackerModule = CreateInputActivityTrackerModule({
 				clock = function()
 					return DateTime.now().UnixTimestampMillis
@@ -56,27 +45,11 @@ return function(p1)
 					
 					return not v1 and Inverted
 				end,
-				inputActivity = InputActivityTrackerModule,
-				newId = function()
-					-- upvalues: Flag (ref), UseMemoResult (copy), HttpService (upval)
-					if Flag then
-						return HttpService:GenerateGUID(false)
-					else
-						Flag = true
-						
-						return UseMemoResult
-					end
-				end,
-				onSessionChange = function(SessionId)
-					-- upvalues: UseMemoResult (copy), UseStateResult2 (upval)
-					if SessionId ~= UseMemoResult then
-						UseStateResult2({ after = UseMemoResult, sessionId = SessionId })
-					end
-				end
+				inputActivity = InputActivityTrackerModule
 			}).start({
 				groupId = tonumber(GroupId),
-				pageRoute = `/{LocationTab}`,
-				locationTab = LocationTab,
+				pageRoute = GroupsRoutesModule.GroupOverviewPane,
+				locationTab = GroupsRoutesModule.GroupOverviewPane,
 				enterFrom = GetCommunityEnterFromModule(Source)
 			})
 			
@@ -89,9 +62,9 @@ return function(p1)
 			return nil
 		end
 	end, {
-		FireAnalyticsEvent, GetIsFocusedFunction, GroupId, Source, LocationTab,
-		UseMemoResult
+		FireAnalyticsEvent,
+		GetIsFocusedFunction,
+		GroupId,
+		Source
 	})
-	
-	return if UseStateResult and UseStateResult.after == UseMemoResult then UseStateResult.sessionId else UseMemoResult
 end

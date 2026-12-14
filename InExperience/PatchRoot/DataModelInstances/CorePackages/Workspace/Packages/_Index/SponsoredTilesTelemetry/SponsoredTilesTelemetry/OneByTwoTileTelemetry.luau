@@ -1,9 +1,6 @@
 ﻿local TelemetryService = game:GetService("TelemetryService")
 local FFlagLuaAppEnableOneByTwoTileFunnelTelemetry = require(script:FindFirstAncestor("SponsoredTilesTelemetry").Parent.SharedFlags).FFlagLuaAppEnableOneByTwoTileFunnelTelemetry
-local List = if FFlagLuaAppEnableOneByTwoTileFunnelTelemetry then {
-	Enum.TelemetryStandardizedField.AddOsInfo,
-	Enum.TelemetryStandardizedField.AddSessionInfo
-} else nil
+local List = if FFlagLuaAppEnableOneByTwoTileFunnelTelemetry then { "addOSInfo", "addSessionInfo", "addSessionId" } else nil
 local T = if FFlagLuaAppEnableOneByTwoTileFunnelTelemetry then {} else nil
 local config = {
 	eventName = "OneByTwoTileActivated",
@@ -76,10 +73,7 @@ return {
 	logOneByTwoTileVideoLoaded = function(VideoLengthSec, LoadDurationSec, NativeAdData)
 		-- upvalues: TelemetryService (copy), config3 (copy)
 		TelemetryService:LogEvent(config3, {
-			standardizedFields = {
-				Enum.TelemetryStandardizedField.AddOsInfo,
-				Enum.TelemetryStandardizedField.AddSessionInfo
-			},
+			standardizedFields = { "addOSInfo", "addSessionInfo", "addSessionId" },
 			customFields = {
 				videoLengthSec = VideoLengthSec,
 				loadDurationSec = LoadDurationSec,

@@ -16,6 +16,7 @@ local FFlagGameInviteInExpUserListExposureModule = require(GameInvite.Flags.FFla
 local FStringGameInviteInExpIxpLayerModule = require(GameInvite.Flags.FStringGameInviteInExpIxpLayer)
 local IsGameInviteJoinForPioneerEnabled = require(Parent.NotificationsCommon).isGameInviteJoinForPioneerEnabled
 game:DefineFastFlag("GameInviteModalAnalyticsEmptyEventContextFix", false)
+local FFlagGameInviteOpenModalWithoutBlockingOnCanPrompt = require(Parent.SharedFlags).FFlagGameInviteOpenModalWithoutBlockingOnCanPrompt
 local FFlagKeepSideSheetOpenBesideMenu = require(Parent.SharedFlags).FFlagKeepSideSheetOpenBesideMenu
 local IsInviteFriendsClaimedBesideSideSheet = false
 local Module = {}
@@ -74,18 +75,20 @@ local function openDeveloperInviteModalNonBlocking(p1, p2, p3)
 end
 
 function Module:openModal(p1, p2)
-	-- upvalues: FFlagKeepSideSheetOpenBesideMenu (copy), IsInviteFriendsClaimedBesideSideSheet (ref), GameInvite (copy), IsTriggerDDIFunction (copy), openDeveloperInviteModalNonBlocking (copy), GetCustomizedInvitePromptParamsModule (copy), GetCanSendAndCanCustomizeInvitesModule (copy), CryoModule (copy), GameInviteAnalyticsManagerModule (copy), FFlagGameInviteInExpUserListExposureModule (copy), IsTriggerGameMenuFunction (copy), IsGameInviteJoinForPioneerEnabled (copy), IXPServiceWrapper (copy), FStringGameInviteInExpIxpLayerModule (copy), ContextActionService (copy)
+	-- upvalues: FFlagKeepSideSheetOpenBesideMenu (copy), IsInviteFriendsClaimedBesideSideSheet (ref), GameInvite (copy), FFlagGameInviteOpenModalWithoutBlockingOnCanPrompt (copy), IsTriggerDDIFunction (copy), openDeveloperInviteModalNonBlocking (copy), GetCustomizedInvitePromptParamsModule (copy), GetCanSendAndCanCustomizeInvitesModule (copy), CryoModule (copy), GameInviteAnalyticsManagerModule (copy), FFlagGameInviteInExpUserListExposureModule (copy), IsTriggerGameMenuFunction (copy), IsGameInviteJoinForPioneerEnabled (copy), IXPServiceWrapper (copy), FStringGameInviteInExpIxpLayerModule (copy), ContextActionService (copy)
 	if not self.isModalOpen then
 		self.isModalOpen = true
 		
 		if FFlagKeepSideSheetOpenBesideMenu then
 			IsInviteFriendsClaimedBesideSideSheet = require(GameInvite.utils.inviteFriendsBesideSideSheet).isInviteFriendsClaimedBesideSideSheet()
 		end
-		self.openSession += 1
+		if FFlagGameInviteOpenModalWithoutBlockingOnCanPrompt then
+			self.openSession += 1
+		end
 		self.openTrigger = p1.trigger
 		self.placeId = p1.rootPlaceId or tostring(game.PlaceId)
 		
-		if IsTriggerDDIFunction(p1.trigger) then
+		if IsTriggerDDIFunction(p1.trigger) and FFlagGameInviteOpenModalWithoutBlockingOnCanPrompt then
 			openDeveloperInviteModalNonBlocking(self, p1, p2)
 			
 			return
@@ -157,7 +160,7 @@ function Module:openModal(p1, p2)
 end
 
 function Module:closeModal(Max_recipient_row_number)
-	-- upvalues: IsTriggerDDIFunction (copy), GameInviteAnalyticsManagerModule (copy), ContextActionService (copy), FFlagKeepSideSheetOpenBesideMenu (copy), IsInviteFriendsClaimedBesideSideSheet (ref), GameInvite (copy)
+	-- upvalues: IsTriggerDDIFunction (copy), GameInviteAnalyticsManagerModule (copy), ContextActionService (copy), FFlagGameInviteOpenModalWithoutBlockingOnCanPrompt (copy), FFlagKeepSideSheetOpenBesideMenu (copy), IsInviteFriendsClaimedBesideSideSheet (ref), GameInvite (copy)
 	if self.isModalOpen then
 		local IsNotLaunchDataMatch = false
 		local IsNotPromptMessageMatch = false
@@ -181,7 +184,10 @@ function Module:closeModal(Max_recipient_row_number)
 		})
 		ContextActionService:UnbindCoreAction("hideGameInviteModal")
 		self.isModalOpen = false
-		self.openSession += 1
+		
+		if FFlagGameInviteOpenModalWithoutBlockingOnCanPrompt then
+			self.openSession += 1
+		end
 		self.openTrigger = nil
 		self.placeId = nil
 		

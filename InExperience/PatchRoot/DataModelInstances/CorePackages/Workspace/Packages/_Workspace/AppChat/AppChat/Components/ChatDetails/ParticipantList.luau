@@ -14,17 +14,18 @@ local PresenceSortComparator = SocialLibrariesModule.Utils.presenceSortComparato
 local SortedList = SocialLibrariesModule.Components.SortedList
 local ParticipantEntryRightFrameModule = require(script.Parent.ParticipantEntryRightFrame)
 local ParticipantEntryModule = require(script.Parent.ParticipantEntry)
+local FFlagAppChatPresenceStoreMigrationModule = require(AppChat.Flags.FFlagAppChatPresenceStoreMigration)
 local FFlagDebugAppChatEnableDomLocatorsModule = require(AppChat.Flags.FFlagDebugAppChatEnableDomLocators)
 local DomLocatorsModule = require(AppChat.Utils.DomLocators)
-local PresenceType = DataHydrationModule.Presence.PresenceEnums.PresenceType
-local GetResult = DataHydrationModule.Presence.PresenceStore.get()
-local config = {
+local PresenceType = if FFlagAppChatPresenceStoreMigrationModule then DataHydrationModule.Presence.PresenceEnums.PresenceType else nil
+local GetResult = if FFlagAppChatPresenceStoreMigrationModule then DataHydrationModule.Presence.PresenceStore.get() else nil
+local Config = if FFlagAppChatPresenceStoreMigrationModule then {
 	[PresenceType.Offline] = UserModel.PresenceType.OFFLINE,
 	[PresenceType.Online] = UserModel.PresenceType.ONLINE,
 	[PresenceType.InGame] = UserModel.PresenceType.IN_GAME,
 	[PresenceType.InStudio] = UserModel.PresenceType.IN_STUDIO
-}
-local config1 = {
+} else nil
+local config = {
 	entryHeight = 64,
 	pendingKey = "Feature.Chat.Label.Pending",
 	invitedKey = "Feature.SettingsHub.Label.Invited",
@@ -38,18 +39,18 @@ local config1 = {
 }
 
 function ParticipantList(p1)
-	-- upvalues: CryoModule (copy), config1 (copy), ReactModule (copy), UseLocalizationFunction (copy), SignalsModule (copy), GetResult (copy), config (copy), SignalsReactModule (copy), ParticipantEntryModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), ParticipantEntryRightFrameModule (copy), SortedList (copy)
-	local JoinResult = CryoModule.Dictionary.join(config1, p1)
-	local OnEntryActivated = JoinResult.onEntryActivated or config1.onEntryActivated
+	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), UseLocalizationFunction (copy), FFlagAppChatPresenceStoreMigrationModule (copy), SignalsModule (copy), GetResult (copy), Config (copy), SignalsReactModule (copy), ParticipantEntryModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), ParticipantEntryRightFrameModule (copy), SortedList (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
+	local OnEntryActivated = JoinResult.onEntryActivated or config.onEntryActivated
 	local UseRefResult = ReactModule.useRef({})
 	local UseLocalizationResult = UseLocalizationFunction({
 		pendingLabelText = JoinResult.pendingKey,
 		invitedLabelText = JoinResult.invitedKey
 	})
-	local UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-		-- upvalues: SignalsModule (upval), JoinResult (copy), GetResult (upval), config (upval)
+	local UseSignalStateResult = if FFlagAppChatPresenceStoreMigrationModule then SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+		-- upvalues: SignalsModule (upval), JoinResult (copy), GetResult (upval), Config (upval)
 		return SignalsModule.createComputed(function(p2)
-			-- upvalues: JoinResult (upval), GetResult (upval), config (upval)
+			-- upvalues: JoinResult (upval), GetResult (upval), Config (upval)
 			local t = {}
 			
 			for _, entry in pairs(JoinResult.entries) do
@@ -57,12 +58,12 @@ function ParticipantList(p1)
 				local DataResult = GetResult.GetPresenceByUserId(Text).data(p2)
 				
 				if DataResult then
-					t[Text] = config[DataResult.userPresenceType]
+					t[Text] = Config[DataResult.userPresenceType]
 				end
 			end
 			return t
 		end)
-	end, { JoinResult.entries })))
+	end, { JoinResult.entries }))) else nil
 	
 	local function _(p2)
 		-- upvalues: UseRefResult (copy), ReactModule (upval)
@@ -100,14 +101,16 @@ function ParticipantList(p1)
 	local Entries = {}
 	
 	for _, entry in pairs(JoinResult.entries) do
-		local config2 = {
-			presence = UseSignalStateResult and UseSignalStateResult[tostring(entry.id)] or nil
-		}
+		local t = {}
+		
+		if FFlagAppChatPresenceStoreMigrationModule then
+			t.presence = UseSignalStateResult and UseSignalStateResult[tostring(entry.id)] or nil
+		end
 		local NoIsLocalUser = not entry.isLocalUser
 		local IsPending = entry.metadata and entry.metadata.isPending
 		
 		if NoIsLocalUser or IsPending then
-			local config3 = {
+			local config1 = {
 				labelText = if IsPending then UseLocalizationResult.pendingLabelText else nil,
 				shouldShowDots = NoIsLocalUser,
 				testId = if FFlagDebugAppChatEnableDomLocatorsModule and NoIsLocalUser then DomLocatorsModule.chatDetailsParticipantMoreButton(entry.displayName) else nil
@@ -120,21 +123,21 @@ function ParticipantList(p1)
 					UseRefResult.current[Text] = ReactModule.createRef()
 				end
 				local CurrentEntry = UseRefResult.current[Text]
-				config3.dotsRef = CurrentEntry
+				config1.dotsRef = CurrentEntry
 				
-				function config3.onDotsActivated()
+				function config1.onDotsActivated()
 					-- upvalues: OnEntryActivated (copy), entry (copy), CurrentEntry (copy)
 					OnEntryActivated(entry, CurrentEntry)
 				end
 			else
-				config3.dotsRef = nil
-				config3.onDotsActivated = nil
+				config1.dotsRef = nil
+				config1.onDotsActivated = nil
 			end
-			config2.children = {
-				rightFrame = ReactModule.createElement(ParticipantEntryRightFrameModule, config3)
+			t.children = {
+				rightFrame = ReactModule.createElement(ParticipantEntryRightFrameModule, config1)
 			}
 		end
-		table.insert(Entries, CryoModule.Dictionary.join(config2, entry))
+		table.insert(Entries, CryoModule.Dictionary.join(t, entry))
 	end
 	return ReactModule.createElement(SortedList, {
 		entries = Entries,

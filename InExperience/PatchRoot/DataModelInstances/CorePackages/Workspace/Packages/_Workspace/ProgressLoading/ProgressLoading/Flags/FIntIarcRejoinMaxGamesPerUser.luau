@@ -1,1 +1,0 @@
-﻿return game:DefineFastInt("IarcRejoinMaxGamesPerUser", 500)

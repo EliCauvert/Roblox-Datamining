@@ -32,7 +32,7 @@ return function(p1)
 	if not Settings then
 		v1, v19 = Manager:GetNudgeAnalyticsData()
 	end
-	local LegacyVoiceRestrictionDetailModule, LegacyVoiceRestrictionDetailModule2 = BuildLegacyVoiceRestrictionDetailModule({
+	local LegacyVoiceRestrictionDetailModule = BuildLegacyVoiceRestrictionDetailModule({
 		settings = Settings,
 		userId = UserId,
 		now = DateTime.now().UnixTimestamp,
@@ -99,7 +99,6 @@ return function(p1)
 				Analytics:reportBanMessageEventV2(Understood, BanReason, UserId, PreviousSessionId)
 			end
 		end,
-		onAppeal = if RestrictionTypeModule == "Nudge" or RestrictionTypeModule == "NudgeBan" then onAppeal else nil,
-		disclaimerVariant = LegacyVoiceRestrictionDetailModule2
+		onAppeal = if RestrictionTypeModule == "Nudge" or RestrictionTypeModule == "NudgeBan" then onAppeal else nil
 	})
 end

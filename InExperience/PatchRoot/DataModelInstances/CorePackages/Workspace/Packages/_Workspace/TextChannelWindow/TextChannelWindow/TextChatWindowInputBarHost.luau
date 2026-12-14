@@ -14,9 +14,12 @@ local RunVirtualChatCommandsModule = require(script.Parent.runVirtualChatCommand
 local UseCanSendToChannelFunction = require(script.Parent.useCanSendToChannel).useCanSendToChannel
 local GetFFlagExpChatProtectedChatInternalAPIsFunction = require(Parent.SharedFlags).getFFlagExpChatProtectedChatInternalAPIs
 local SendTextToChannelModule = require(script.Parent.sendTextToChannel)
+local GetFFlagExpChatUseChatMuteStoreModule = require(script.Parent.getFFlagExpChatUseChatMuteStore)
+local FFlagExpChatTextChannelWindowThemeByBackgroundModule = require(script.Parent.Flags.FFlagExpChatTextChannelWindowThemeByBackground)
 local FFlagExpChatComposerFigmaParity = require(Parent.SharedFlags).FFlagExpChatComposerFigmaParity
 local FFlagExpChatTextChannelWindowExpressionTrayModule = require(script.Parent.Flags.FFlagExpChatTextChannelWindowExpressionTray)
 local FFlagExpChatTextChannelWindowExpressionTrayEmojiModule = require(script.Parent.Flags.FFlagExpChatTextChannelWindowExpressionTrayEmoji)
+local FFlagExpChatTextChannelWindowFocusNavModule = require(script.Parent.Flags.FFlagExpChatTextChannelWindowFocusNav)
 local FFlagExpChatTextChannelWindowMessageComposerModule = require(script.Parent.Flags.FFlagExpChatTextChannelWindowMessageComposer)
 local FFlagExpChatTCWRestoreSendSelectionGatedByInputModeModule = require(script.Parent.Flags.FFlagExpChatTCWRestoreSendSelectionGatedByInputMode)
 local FFlagExpChatTextChannelWindowQuickWordsNonDirectModule = require(script.Parent.Flags.FFlagExpChatTextChannelWindowQuickWordsNonDirect)
@@ -30,7 +33,7 @@ local MessageComposerModule = require(Parent.ChatUIPrimitives.MessageComposer)
 local UseFocusInputBarFunction = ChatUIPrimitivesModule.Hooks.useFocusInputBar
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FoundationModule (copy), GuiService (copy), UseLastInputModeFunction (copy), UseCanSendToChannelFunction (copy), UseInExperienceLocalizationFunction (copy), ReactModule (copy), MessageWriterContextModule (copy), FFlagExpChatTCWRestoreSendSelectionGatedByInputModeModule (copy), RunVirtualChatCommandsModule (copy), MessageModule (copy), FFlagExpChatTextChannelWindowExpressionTrayEmojiModule (copy), SendTextToChannelModule (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (copy), TextChannelWindowAnalyticsModule (copy), LoggerModule (copy), UseFocusInputBarFunction (copy), SendExpressionModule (copy), FFlagExpChatTextChannelWindowQuickWordsNonDirectModule (copy), IsDirectChatChannelModule (copy), FFlagExpChatTextChannelWindowExpressionTrayModule (copy), Static (copy), FFlagExpChatTextChannelWindowMessageComposerModule (copy), UseTextChannelWindowComposerViewModelModule (copy), MessageComposerModule (copy), ChatInputBarView (copy), FFlagExpChatComposerFigmaParity (copy)
+	-- upvalues: FoundationModule (copy), GuiService (copy), UseLastInputModeFunction (copy), UseCanSendToChannelFunction (copy), UseInExperienceLocalizationFunction (copy), ReactModule (copy), MessageWriterContextModule (copy), FFlagExpChatTCWRestoreSendSelectionGatedByInputModeModule (copy), GetFFlagExpChatUseChatMuteStoreModule (copy), RunVirtualChatCommandsModule (copy), MessageModule (copy), FFlagExpChatTextChannelWindowExpressionTrayEmojiModule (copy), SendTextToChannelModule (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (copy), TextChannelWindowAnalyticsModule (copy), LoggerModule (copy), UseFocusInputBarFunction (copy), SendExpressionModule (copy), FFlagExpChatTextChannelWindowQuickWordsNonDirectModule (copy), IsDirectChatChannelModule (copy), FFlagExpChatTextChannelWindowExpressionTrayModule (copy), FFlagExpChatComposerFigmaParity (copy), FFlagExpChatTextChannelWindowFocusNavModule (copy), Static (copy), FFlagExpChatTextChannelWindowMessageComposerModule (copy), UseTextChannelWindowComposerViewModelModule (copy), MessageComposerModule (copy), ChatInputBarView (copy), FFlagExpChatTextChannelWindowThemeByBackgroundModule (copy)
 	local TargetChannel = p1.targetChannel
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local GuiService1 = p1.guiService or GuiService
@@ -52,7 +55,7 @@ return ReactModule.memo(function(p1)
 	local UseMessageWriterResult = MessageWriterContextModule.useMessageWriter()
 	local Name = if TargetChannel then TargetChannel.Name else nil
 	local UseResult = ReactModule.useCallback(function(Message)
-		-- upvalues: UseCanSendToChannelResult (copy), TargetChannel (copy), FocusNavEnabled (copy), FFlagExpChatTCWRestoreSendSelectionGatedByInputModeModule (upval), UseLastInputModeResult (copy), TextBoxRef (copy), GuiService1 (copy), p1 (copy), RunVirtualChatCommandsModule (upval), UseMessageWriterResult (copy), MessageModule (upval), UseInExperienceLocalizationResult (copy), FFlagExpChatTextChannelWindowExpressionTrayEmojiModule (upval), SendTextToChannelModule (upval), GetFFlagExpChatProtectedChatInternalAPIsFunction (upval), TextChannelWindowAnalyticsModule (upval), Name (copy), LoggerModule (upval)
+		-- upvalues: UseCanSendToChannelResult (copy), TargetChannel (copy), FocusNavEnabled (copy), FFlagExpChatTCWRestoreSendSelectionGatedByInputModeModule (upval), UseLastInputModeResult (copy), TextBoxRef (copy), GuiService1 (copy), GetFFlagExpChatUseChatMuteStoreModule (upval), p1 (copy), RunVirtualChatCommandsModule (upval), UseMessageWriterResult (copy), MessageModule (upval), UseInExperienceLocalizationResult (copy), FFlagExpChatTextChannelWindowExpressionTrayEmojiModule (upval), SendTextToChannelModule (upval), GetFFlagExpChatProtectedChatInternalAPIsFunction (upval), TextChannelWindowAnalyticsModule (upval), Name (copy), LoggerModule (upval)
 		if not UseCanSendToChannelResult then return end
 		if TargetChannel and Message ~= "" then
 			if FocusNavEnabled and (not FFlagExpChatTCWRestoreSendSelectionGatedByInputModeModule or UseLastInputModeResult == "Focus") then
@@ -62,7 +65,7 @@ return ReactModule.memo(function(p1)
 					GuiService1.SelectedCoreObject = Current
 				end
 			end
-			if p1.localUserId then
+			if GetFFlagExpChatUseChatMuteStoreModule() and p1.localUserId then
 				local RunVirtualChatCommandsModuleResult = RunVirtualChatCommandsModule(Message, p1.localUserId)
 				
 				if RunVirtualChatCommandsModuleResult then
@@ -125,14 +128,14 @@ return ReactModule.memo(function(p1)
 		return SendExpressionModule(p2, TargetChannel, NoCanLocalUserChat)
 	end, { TargetChannel, NoCanLocalUserChat })
 	local IsDirectChatChannelModule1 = FFlagExpChatTextChannelWindowQuickWordsNonDirectModule and (not FFlagExpChatTextChannelWindowExpressionTrayEmojiModule and (TargetChannel ~= nil and IsDirectChatChannelModule(TargetChannel)))
-	local Config = if FFlagExpChatTextChannelWindowExpressionTrayModule then {
+	local Config = if FFlagExpChatTextChannelWindowExpressionTrayModule and FFlagExpChatComposerFigmaParity then {
 		sendExpression = UseResult1,
 		canLocalUserChat = NoCanLocalUserChat,
 		canSend = UseCanSendToChannelResult and (TargetChannel ~= nil and not IsDirectChatChannelModule1),
 		onKeyboardActivated = UseFocusInputBarResult.focus,
 		footerText = UseMemoResult.presetDisclaimer,
-		focusNavEnabled = FocusNavEnabled == true,
-		onOpenChanged = p1.onExpressionTrayOpenChanged,
+		focusNavEnabled = FocusNavEnabled == true and FFlagExpChatTextChannelWindowFocusNavModule,
+		onOpenChanged = if FFlagExpChatTextChannelWindowFocusNavModule then p1.onExpressionTrayOpenChanged else nil,
 		catalogResource = Static
 	} else nil
 	local Config1 = if Config then {
@@ -170,7 +173,6 @@ return ReactModule.memo(function(p1)
 		fontFace = p1.fontFace
 	}))) else ReactModule.createElement(ChatInputBarView, {
 		maximumCharacterLimit = 200,
-		themedColors = true,
 		onSend = UseResult,
 		canLocalUserChat = UseCanSendToChannelResult1,
 		textSize = UseTokensResult.Typography.CaptionMedium.FontSize,
@@ -178,6 +180,7 @@ return ReactModule.memo(function(p1)
 		placeholderText = UseMemoResult.placeholder,
 		disabledChatPlaceholderText = ChatUnavailable,
 		autocomplete = UseMemoResult1,
+		themedColors = FFlagExpChatTextChannelWindowThemeByBackgroundModule,
 		textBoxRef = UseFocusInputBarResult.ref,
 		expressionTray = Config,
 		composerLayout = FFlagExpChatComposerFigmaParity,

@@ -15,7 +15,6 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local UseEffectFunction = ReactModule.useEffect
-local UseRefFunction = ReactModule.useRef
 local UseStateFunction = ReactModule.useState
 local TimeUnit = TimeModule.TimeUnit
 local DateHelper = TimeModule.DateHelper
@@ -33,7 +32,7 @@ end
 local config = { minAgeAllowed = 0, maxAgeAllowed = 99 }
 
 return ReactModule.memo(function(p2)
-	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), UseLocalizationFunction (copy), DateHelper (copy), UseStateFunction (copy), UseRefFunction (copy), TimeUnit (copy), ReactModule (copy), v16 (copy), UseEffectFunction (copy), Birthday (copy), ValidateBirthdayModule (copy), EventStreamConstants (copy), AuthFormInteractionFunction (copy), View (copy), DropdownWithPopover (copy), Text (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), UseLocalizationFunction (copy), DateHelper (copy), UseStateFunction (copy), TimeUnit (copy), ReactModule (copy), v16 (copy), UseEffectFunction (copy), Birthday (copy), ValidateBirthdayModule (copy), EventStreamConstants (copy), AuthFormInteractionFunction (copy), View (copy), DropdownWithPopover (copy), Text (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p2)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -43,12 +42,9 @@ return ReactModule.memo(function(p2)
 		yearLabel = "Authentication.SignUp.Label.Year"
 	})
 	local UseLocalizationResult1 = UseLocalizationFunction(DateHelper.MonthsLocalizationKeys)
-	local InitialBirthday = JoinResult.initialBirthday
-	local UseStateResult, UseStateResult2 = UseStateFunction(if InitialBirthday then InitialBirthday.Day else nil)
-	local UseStateResult1, UseStateResult2_1 = UseStateFunction(if InitialBirthday then InitialBirthday.Month else nil)
-	local UseStateResult3, UseStateResult2_2 = UseStateFunction(if InitialBirthday then InitialBirthday.Year else nil)
-	local UseRefResult = UseRefFunction(InitialBirthday ~= nil)
-	local DropdownHeight = JoinResult.dropdownHeight or 40
+	local UseStateResult, UseStateResult2 = UseStateFunction(nil)
+	local UseStateResult1, UseStateResult2_1 = UseStateFunction(nil)
+	local UseStateResult3, UseStateResult2_2 = UseStateFunction(nil)
 	local UseStateResult4, UseStateResult2_3 = UseStateFunction(false)
 	local CurrentDateEntry = DateHelper:getCurrentDate()[TimeUnit.Years]
 	local MinAgeAllowed = JoinResult.minAgeAllowed
@@ -72,10 +68,7 @@ return ReactModule.memo(function(p2)
 	end, {})
 	local FocusOnMount = JoinResult.focusOnMount
 	UseEffectFunction(function()
-		-- upvalues: UseRefResult (copy), UseStateResult1 (copy), UseStateResult (copy), UseStateResult3 (copy), Birthday (upval), ValidateBirthdayModule (upval), MinAgeAllowed (copy), JoinResult (copy), UseStateResult2_3 (copy), EventStreamConstants (upval), AuthFormInteractionFunction (upval)
-		local Current = UseRefResult.current
-		UseRefResult.current = false
-		
+		-- upvalues: UseStateResult1 (copy), UseStateResult (copy), UseStateResult3 (copy), Birthday (upval), ValidateBirthdayModule (upval), MinAgeAllowed (copy), JoinResult (copy), UseStateResult2_3 (copy), EventStreamConstants (upval), AuthFormInteractionFunction (upval)
 		if UseStateResult1 == nil or UseStateResult == nil or UseStateResult3 == nil then return end
 		local NewBirthday = Birthday.new({
 			Month = UseStateResult1,
@@ -86,25 +79,20 @@ return ReactModule.memo(function(p2)
 		if ValidateBirthdayModule(UseStateResult1, UseStateResult, UseStateResult3, MinAgeAllowed) then
 			JoinResult.onBirthdaySelected(NewBirthday, NewBirthday:GetAgeInYears(), true)
 			UseStateResult2_3(false)
+			AuthFormInteractionFunction(JoinResult.analyticsEventContext, EventStreamConstants.Field.BirthdayDropdown, EventStreamConstants.State.BirthdayDropdownBirthdaySelected .. "," .. NewBirthday:ToString(","))
 			
-			if not Current then
-				AuthFormInteractionFunction(JoinResult.analyticsEventContext, EventStreamConstants.Field.BirthdayDropdown, EventStreamConstants.State.BirthdayDropdownBirthdaySelected .. "," .. NewBirthday:ToString(","))
-				
-				return
-			end
+			return
 		else
 			JoinResult.onBirthdaySelected(NewBirthday, NewBirthday:GetAgeInYears(), false)
 			UseStateResult2_3(true)
-			
-			if not Current then
-				AuthFormInteractionFunction(JoinResult.analyticsEventContext, EventStreamConstants.Field.BirthdayDropdown, EventStreamConstants.State.BirthdayDropdownInvalidBirthdayError)
-			end
+			AuthFormInteractionFunction(JoinResult.analyticsEventContext, EventStreamConstants.Field.BirthdayDropdown, EventStreamConstants.State.BirthdayDropdownInvalidBirthdayError)
 		end
 	end, { UseStateResult1, UseStateResult, UseStateResult3 })
 	
 	return ReactModule.createElement(View, { tag = "col size-full-0 auto-y gap-small align-x-start" }, {
 		DropdownContainer = ReactModule.createElement(View, { tag = "row size-full-0 flex-x-fill auto-y gap-medium" }, {
 			MonthDropdown = ReactModule.createElement(DropdownWithPopover, {
+				dropdownHeight = 40,
 				fixSizeToParent = true,
 				placeholder = UseLocalizationResult.monthLabel,
 				value = UseStateResult1,
@@ -114,12 +102,10 @@ return ReactModule.memo(function(p2)
 				errorState = UseStateResult4,
 				focusOnMount = FocusOnMount and DateTypeOrderEntry1 == 1,
 				backgroundColorToken = UseTokensResult.Color.Common.Shadow,
-				dropdownHeight = DropdownHeight,
-				onDropdownOpened = JoinResult.onDropdownOpened,
-				chevronInset = JoinResult.chevronInset,
-				focusValueOnOpen = JoinResult.focusValueOnOpen
+				onDropdownOpened = JoinResult.onDropdownOpened
 			}),
 			DayDropdown = ReactModule.createElement(DropdownWithPopover, {
+				dropdownHeight = 40,
 				fixSizeToParent = true,
 				placeholder = UseLocalizationResult.dayLabel,
 				value = UseStateResult,
@@ -129,12 +115,10 @@ return ReactModule.memo(function(p2)
 				errorState = UseStateResult4,
 				focusOnMount = FocusOnMount and DateTypeOrderEntry2 == 1,
 				backgroundColorToken = UseTokensResult.Color.Common.Shadow,
-				dropdownHeight = DropdownHeight,
-				onDropdownOpened = JoinResult.onDropdownOpened,
-				chevronInset = JoinResult.chevronInset,
-				focusValueOnOpen = JoinResult.focusValueOnOpen
+				onDropdownOpened = JoinResult.onDropdownOpened
 			}),
 			YearDropdown = ReactModule.createElement(DropdownWithPopover, {
+				dropdownHeight = 40,
 				fixSizeToParent = true,
 				placeholder = UseLocalizationResult.yearLabel,
 				value = UseStateResult3,
@@ -144,10 +128,7 @@ return ReactModule.memo(function(p2)
 				errorState = UseStateResult4,
 				focusOnMount = FocusOnMount and DateTypeOrderEntry3 == 1,
 				backgroundColorToken = UseTokensResult.Color.Common.Shadow,
-				dropdownHeight = DropdownHeight,
-				onDropdownOpened = JoinResult.onDropdownOpened,
-				chevronInset = JoinResult.chevronInset,
-				focusValueOnOpen = JoinResult.focusValueOnOpen
+				onDropdownOpened = JoinResult.onDropdownOpened
 			})
 		}),
 		ErrorText = UseStateResult4 and ReactModule.createElement(Text, {

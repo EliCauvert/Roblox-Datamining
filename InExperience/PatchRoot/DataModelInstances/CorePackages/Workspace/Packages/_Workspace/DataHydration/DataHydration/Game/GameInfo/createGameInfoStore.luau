@@ -13,26 +13,8 @@ local TrimFunction = require(Parent.LuauPolyfill).String.trim
 local FFlagLuaAppInExperienceDetailsPrompt = require(Parent.SharedFlags).FFlagLuaAppInExperienceDetailsPrompt
 local GetFIntLuaAppThrottleRefreshPlayabilityIntervalSecondsFunction = require(Parent.SharedFlags).GetFIntLuaAppThrottleRefreshPlayabilityIntervalSeconds
 local FFlagLuaAppDataHydrationUpdateItem = require(Parent.SharedFlags).FFlagLuaAppDataHydrationUpdateItem
-local FFlagSduiUniverseOnlyFetchFetchableFields = require(Parent.SharedFlags).FFlagSduiUniverseOnlyFetchFetchableFields
 local FIntLuaAppThrottleRefreshPlayabilityIntervalSeconds = if FFlagLuaAppInExperienceDetailsPrompt then GetFIntLuaAppThrottleRefreshPlayabilityIntervalSecondsFunction() else nil
-local Frozen = nil
 
-if FFlagSduiUniverseOnlyFetchFetchableFields then
-	local config = {
-		name = true,
-		rootPlaceId = true,
-		universeId = true,
-		playerCount = true,
-		totalVisits = true
-	}
-	
-	if FFlagLuaAppInExperienceDetailsPrompt then
-		config.description = true
-		config.creator = true
-		config.isUnavailable = true
-	end
-	Frozen = table.freeze(config)
-end
 local function sanitizeGameInfo(p1)
 	-- upvalues: TrimFunction (copy)
 	if p1.name then
@@ -42,7 +24,7 @@ local function sanitizeGameInfo(p1)
 end
 
 return function()
-	-- upvalues: FFlagLuaAppInExperienceDetailsPrompt (copy), CreateDataCacheModule (copy), FIntLuaAppThrottleRefreshPlayabilityIntervalSeconds (copy), sanitizeGameInfo (copy), CreateDataResolverModule (copy), LogResponseErrorFunction (copy), DiscoveryEventErrorLogger (copy), DashModule (copy), FetchGameDetailsModule (copy), GameInfoStoreTypesModule (copy), FFlagLuaAppDataHydrationUpdateItem (copy), Frozen (ref)
+	-- upvalues: FFlagLuaAppInExperienceDetailsPrompt (copy), CreateDataCacheModule (copy), FIntLuaAppThrottleRefreshPlayabilityIntervalSeconds (copy), sanitizeGameInfo (copy), CreateDataResolverModule (copy), LogResponseErrorFunction (copy), DiscoveryEventErrorLogger (copy), DashModule (copy), FetchGameDetailsModule (copy), GameInfoStoreTypesModule (copy), FFlagLuaAppDataHydrationUpdateItem (copy)
 	local t = {}
 	
 	local function _(p1, p2)
@@ -200,7 +182,6 @@ return function()
 			-- upvalues: t (copy)
 			return t[tostring(p3)]
 		end,
-		fetchableFields = Frozen,
 		applyVoteChange = function(p3, Enabled1, Enabled)
 			-- upvalues: DataResolverModule (copy), DataCacheModule (copy)
 			local CachedItem = DataResolverModule.getCachedItem(p3)

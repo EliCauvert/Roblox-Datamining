@@ -2,7 +2,6 @@
 local Parent = AvatarWorkshop.Parent
 local CreateSignalFunction = require(Parent.Signals).createSignal
 local AvatarInventoryModule = require(Parent.DataHydration.AvatarInventory)
-local FFlagAXAvatarWorkshopPinningModule = require(AvatarWorkshop.Flags.FFlagAXAvatarWorkshopPinning)
 local _ = require(AvatarWorkshop.Constants.InventoryPagesData)
 
 local function getQuery(p1)
@@ -20,7 +19,7 @@ local function getQuery(p1)
 end
 
 return function(p2, p3)
-	-- upvalues: AvatarInventoryModule (copy), getQuery (copy), CreateSignalFunction (copy), FFlagAXAvatarWorkshopPinningModule (copy)
+	-- upvalues: AvatarInventoryModule (copy), getQuery (copy), CreateSignalFunction (copy)
 	local P2 = p3 or AvatarInventoryModule.getAvatarInventoryStore(false)
 	local Query = getQuery(p2)
 	local Signal, Signal2 = CreateSignalFunction({})
@@ -104,19 +103,13 @@ return function(p2, p3)
 		getHasFetchError = Signal6,
 		fetchNextPage = fetchNextPage,
 		refresh = function()
-			-- upvalues: Count (ref), NextPageToken (ref), Flag (ref), Signal2_3 (copy), FFlagAXAvatarWorkshopPinningModule (upval), Signal2_4 (copy), Signal2_5 (copy), fetchNextPage (copy)
+			-- upvalues: Count (ref), NextPageToken (ref), Flag (ref), Signal2_3 (copy), Signal2_5 (copy), Signal2_4 (copy), fetchNextPage (copy)
 			Count += 1
 			NextPageToken = nil
 			Flag = true
 			Signal2_3(false)
-			
-			if FFlagAXAvatarWorkshopPinningModule then
-				Signal2_4(false)
-				Signal2_5(false)
-			else
-				Signal2_5(false)
-				Signal2_4(false)
-			end
+			Signal2_5(false)
+			Signal2_4(false)
 			fetchNextPage()
 		end,
 		getItem = function(p5)

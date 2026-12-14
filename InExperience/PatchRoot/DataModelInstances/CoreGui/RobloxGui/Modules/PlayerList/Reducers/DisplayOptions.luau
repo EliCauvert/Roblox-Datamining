@@ -14,6 +14,7 @@ local SetHasPermissionToVoiceChatModule = require(Actions.SetHasPermissionToVoic
 local SetMinimizedModule = require(Actions.SetMinimized)
 local SetSubjectToChinaPoliciesModule = require(Actions.SetSubjectToChinaPolicies)
 local FFlagPlayerListPersistVisibilityModule = require(script.Parent.Parent.Flags.FFlagPlayerListPersistVisibility)
+local FFlagAddNewPlayerListMobileFocusNav = require(CorePackages.Workspace.Packages.PlayerList).Flags.FFlagAddNewPlayerListMobileFocusNav
 local GameSettings = if FFlagPlayerListPersistVisibilityModule then UserSettings().GameSettings else nil
 
 local function _(p1)
@@ -30,7 +31,6 @@ end
 
 return (RoduxModule.createReducer({
 	isMinimized = false,
-	setVisible = false,
 	isVisible = true,
 	isSmallTouchDevice = false,
 	performanceStatsVisible = false,
@@ -39,6 +39,7 @@ return (RoduxModule.createReducer({
 	isUsingGamepad = false,
 	hasPermissionToVoiceChat = false,
 	subjectToChinaPolicies = true,
+	setVisible = not FFlagAddNewPlayerListMobileFocusNav and (not FFlagPlayerListPersistVisibilityModule or GameSettings.PlayerListVisible),
 	vrEnabled = game:GetService("VRService").VREnabled,
 	inspectMenuEnabled = game:GetService("GuiService"):GetInspectMenuEnabled(),
 	tempHideKeys = {}
@@ -59,10 +60,11 @@ return (RoduxModule.createReducer({
 		return JoinResult
 	end,
 	[SetPlayerListEnabledModule.name] = function(p1, p2)
-		-- upvalues: CryoModule (copy)
+		-- upvalues: FFlagAddNewPlayerListMobileFocusNav (copy), CryoModule (copy)
+		local v1 = (not FFlagAddNewPlayerListMobileFocusNav or p2.isEnabled) and nil
 		local JoinResult = CryoModule.Dictionary.join(p1, {
 			playerlistCoreGuiEnabled = p2.isEnabled,
-			setVisible = if p2.isEnabled then nil else false
+			setVisible = if FFlagAddNewPlayerListMobileFocusNav then v1 else nil
 		})
 		JoinResult.isVisible = JoinResult.setVisible
 		

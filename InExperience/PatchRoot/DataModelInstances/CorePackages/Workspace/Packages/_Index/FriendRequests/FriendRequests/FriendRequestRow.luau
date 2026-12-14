@@ -4,7 +4,6 @@ local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local FoundationModule = require(Parent.Foundation)
 local UserListModule = require(Parent.UserList)
-local FFlagUserRowCtaAnalytics = require(Parent.SharedFlags).FFlagUserRowCtaAnalytics
 local DataHydrationModule = require(Parent.DataHydration)
 local FriendsRequestsModule = require(Parent.DataHydration.FriendsRequests)
 local RemoveAcceptedFriendRequestModule = require(script.Parent.removeAcceptedFriendRequest)
@@ -58,7 +57,7 @@ local function _(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: useFriendshipStatus (copy), usePresence (copy), ReactModule (copy), ButtonVariant (copy), NOOP (copy), UserListModule (copy), UseFriendRequestContextInfoSourceModule (copy), ClientCtaActions (copy), RemoveAcceptedFriendRequestModule (copy), FriendsRequestsModule (copy), FFlagUserRowCtaAnalytics (copy), RowLayoutMode (copy)
+	-- upvalues: useFriendshipStatus (copy), usePresence (copy), ReactModule (copy), ButtonVariant (copy), NOOP (copy), UserListModule (copy), UseFriendRequestContextInfoSourceModule (copy), ClientCtaActions (copy), RemoveAcceptedFriendRequestModule (copy), FriendsRequestsModule (copy), RowLayoutMode (copy)
 	local Request = p1.request
 	local Id = Request.id
 	local UseFriendshipStatusResult = useFriendshipStatus(Id)
@@ -92,7 +91,6 @@ return ReactModule.memo(function(p1)
 	
 	return if NoUseFriendshipStatusResult or IsUseFriendshipStatusResultMatch and UseMemoResult then ReactModule.createElement(UserListModule.UserRow, {
 		entityId = Id,
-		analytics = if FFlagUserRowCtaAnalytics then p1.analytics else nil,
 		layoutMode = RowLayoutMode.Wide,
 		rowSize = p1.rowSize,
 		layoutOrder = p1.layoutOrder,

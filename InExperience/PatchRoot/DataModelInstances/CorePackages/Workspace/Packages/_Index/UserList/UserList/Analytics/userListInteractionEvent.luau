@@ -9,7 +9,7 @@ return SocialLuaAnalyticsModule.Telemetry.new({
 	backendsList = {
 		{
 			type = SocialLuaAnalyticsModule.Analytics.Enums.SupportedTelemetryBackends.EventIngest,
-			standardizedFields = { Enum.TelemetryStandardizedField.AddSessionInfo },
+			standardizedFields = { "addSessionInfo", "addSessionId" },
 			format = function(p1, _)
 				return p1
 			end

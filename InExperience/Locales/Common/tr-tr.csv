@@ -77,7 +77,6 @@ Amp.Upsell.Title.RequestSent,Talep gönderildi
 Authentication.AccountSwitch.Action.SwitchAccount,Hesap Değiştir
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,Hesap değiştir
 Authentication.CrossDevice.Heading.QuickLogin,Hızlı giriş
-Authentication.CrossDevice.Label.InvalidLocationError,"Konumunu, giriş yapmaya çalışan cihazla eşleştiremedik. Lütfen aynı ağ üzerinde tekrar dene."
 Authentication.Login.Action.DownloadNow,Şimdi İndir
 Authentication.Login.Action.Leave,Ayrıl
 Authentication.Login.Action.QuickSignIn,
@@ -203,7 +202,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"Kafa kafesi, kafa 
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,Değiştirilen dış kafes köşelerinin yüzde {irrelevant_percent} kadarı aksesuarı kapsamıyor. Lütfen kafesi aksesuarın şekline daha iyi uyacak şekilde ayarla.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name}, yanlış UV değerleri içeriyor. {incorrect_uv_count} yanlış UV ({unreferenced_vertex_count} referanssız, {non_template_uv_count} şablon dışı, {duplicate_mapping_count} yinelenen eşleme), {unmatched_template_count} eşleşmeyen şablon köşesi."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} için bozuk üçgen oranı yüzde {degenerate_triangle_percent}.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"Dinamik kafada ifade kalitesi sorunları var. Ekranda sol göz (Görselleştirme Eklentisinde kafanın sol tarafındaki kırmızı noktalar) kapalı: {left_eye_close}, ekranda sağ göz (Görselleştirme Eklentisinde kafanın sağ tarafındaki mavi noktalar) kapalı: {right_eye_close}, ağız açık (Görselleştirme Eklentisindeki yeşil noktalar): {mouth_open}, mutlu: {is_happy}, üzgün: {is_sad}. Daha yüksek puan daha iyidir ve {threshold} veya daha düşük bir puan yüklemenin başarısız olmasına neden olur. Göz tamamen kapandığında göz kapanma değeri 1,00, göz hiç hareket etmediğinde ise 0'dır. Negatif bir puan, ifadenin yanlış yönde veya çok fazla hareket ettiği anlamına gelir; örneğin göz daha fazla açılmış veya üst göz kapağı alt göz kapağının çok ötesine geçmiş olabilir. -1,00 puanı, o gözün veya ağzın üst ve alt noktalarının nötr pozda aynı yükseklikte olduğu anlamına da gelebilir, yani ölçülecek bir açıklık yoktur."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"Beklenmeyen eklem yapılandırması. Toplam eklem sayısı: {joint_number}, sol el eklemleri: {left_hand_joint_number}, sağ el eklemleri: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,"{partName}, toplam {num_disconnected_components} bileşen içinde {num_small_volume_islands} küçük bağlantısız mesh adasına sahip. Lütfen serbest geometriyi kaldır."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} çok katlı olmayan geometri içeriyor. Lütfen düzlemsel olmayan yüzleri, kendi kendini kesen yüzeyleri veya ikiden fazla yüz tarafından paylaşılan kenarları kontrol et."
@@ -212,7 +210,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,"Mesh köşelerinin
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,"Giriş verileri eksik veya geçersiz olduğundan {measureName} için doğrulama verileri hesaplanamadı. Bu, yükleme işlemini engellemez."
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,{textureName} dokusu düşük karmaşıklığa sahip. Dokuda yeterli ayrıntı veya çeşitlilik olmayabilir.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,{textureName} dokusu düşük bir çözünürlüğe ({texture_width}x{texture_height}) sahip. Daha yüksek çözünürlüklü bir doku kullanmayı düşün.
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName} için kendi kendini kesen yüz oranı yüzde {intersecting_tri_face_percent} ve bu, yüzde {threshold} olan izin verilen oranı aşıyor. Görselleştirme Eklentisi bu yüzleri kırmızı renkle gösterir. Yüzeyin artık kendi içinden geçmemesi için köşelerini taşı. Bir kafeste bu, genellikle kafesin kendi üzerine katlandığı bir noktadır."
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName} için kendi kendini kesen yüz oranı yüzde {intersecting_tri_face_percent} ve bu, yüzde {threshold} olan izin verilen oranı aşıyor."
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,"{partName} için [0,1] sınır değerleri dışındaki UV köşesi oranı yüzde {uv_outside_bound_vert_percent}."
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,"{partName} için benzer köşe oranı yüzde {similar_vertex_percent} ve bu, yüzde {threshold} olan izin verilen oranı aşıyor."
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,"""{PartName}"" içindeki ""{AttachmentName}"" aksesuar eklentisi, mesh yüzeyine yakın yerleştirilmelidir. Mevcut konum [{CurrentPosition}], geçerli bölgenin dışında. [{ClosestValidPosition}] konumuna yaklaştır."
@@ -346,11 +344,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,"{lowerPart}, {upperPart
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,FaceControls'taki InternalOverrideFACSData özelliği yükleme sırasında boş olmalıdır.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,Temel yüzde gerekli göz özellikleri eksik. Temel yüze göz ekleyip tekrar dene.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,Temel yüzde gerekli olan ağız eksik. Temel yüze bir ağız ekleyerek tekrar dene.
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,"Mutluluk ifadesi algılanamıyor. Ağız kafesini (Görselleştirme Eklentisindeki yeşil noktalar) veya mutlu ifade Yüz Hareketi Kodlama Sistemini (FACS), ağız için yansıtılan mesh beklendiği gibi deforme olacak şekilde ayarla."
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,"Mutluluk ifadesi algılanamıyor. Ağız kafesini veya mutlu ifade Yüz Hareketi Kodlama Sistemini (FACS), ağız için yansıtılan mesh beklendiği gibi deforme olacak şekilde ayarla."
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,Ekranda sol göz (Görselleştirme Eklentisinde kafanın sol tarafındaki kırmızı noktalar) yeterince kapanmıyor. Sağ göz Yüz Hareketi Kodlama Sistemi (FACS) denetimlerini ve ilgili kafesi kontrol et.
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,"Ağız açık ifadesi algılanamıyor. Ağız kafesini (Görselleştirme Eklentisindeki yeşil noktalar) veya ağız açık Yüz Hareketi Kodlama Sistemini (FACS), ağız için yansıtılan mesh beklendiği gibi deforme olacak şekilde ayarla."
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,"Ağız açık ifadesi algılanamıyor. Ağız kafesini veya ağız açık Yüz Hareketi Kodlama Sistemini (FACS), ağız için yansıtılan mesh beklendiği gibi deforme olacak şekilde ayarla."
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,Ekranda sağ göz (Görselleştirme Eklentisinde kafanın sağ tarafındaki mavi noktalar) yeterince kapanmıyor. Sol göz Yüz Hareketi Kodlama Sistemi (FACS) denetimlerini ve ilgili kafesi kontrol et.
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,"Üzüntü ifadesi algılanamıyor. Ağız kafesini (Görselleştirme Eklentisindeki yeşil noktalar) veya üzgün ifade Yüz Hareketi Kodlama Sistemini (FACS), ağız için yansıtılan mesh beklendiği gibi deforme olacak şekilde ayarla."
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,"Üzüntü ifadesi algılanamıyor. Ağız kafesini veya üzgün ifade Yüz Hareketi Kodlama Sistemini (FACS), ağız için yansıtılan mesh beklendiği gibi deforme olacak şekilde ayarla."
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,"Yüz Hareketi Kodlama Sistemi'nin (FAC) başını {modPercent}% oranında büyüttüğü tespit edildi oysa başı değiştirmek, yüz animasyonları için pazar yeri politikasına aykırıdır."
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,Dinamik kafalarda en fazla {maxFacsJointCount} Yüz Hareketi Kodlama Sistemi (FACS) eklemi olabilir ancak bu kafada {actualJointCount} eklem var. Lütfen FACS eklemi sayısını azaltıp tekrar dene.
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,"Yüz Hareketi Kodlama Sistemi'nin (FAC) başını {modPercent}% oranında küçülttüğü tespit edildi oysa başı değiştirmek, yüz animasyonları için pazar yeri politikasına aykırıdır."
@@ -406,13 +404,13 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,"""{fullName}"" içind
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,"{instanceName} için Renk Haritasındaki opak pikseller, {assetTypeName} varlık tipi için [{minBound}]-[{maxBound}] değerlerindeki kısıtlı UV alanında bulundu."
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,"{instanceName} için ColorMap'in opak alanı, {assetTypeName} varlık tipi için izin verilen [{minBound}]-[{maxBound}] değerlerindeki UV alanına denk gelmiyor."
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,Şu durumlarda geçersiz bir malzeme var: {InstanceNameList}. Yalnızca şu malzemelere izin verilir: {AllowedMaterials}.
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,"Vücut kafesi, vücut mesh'iyle kesişiyor. Vücut kafesi köşelerinin yüzde {negtiveSDFPercent} kadarı vücut mesh'inin içinde yer alıyor. Bu kafes köşelerini, kaslar gibi eklenen ayrıntıların da üzerinde olmak üzere mesh'in hemen dışına yerleşene kadar dışarı doğru kaydır."
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,"Vücut kafesi, vücut mesh'iyle kesişiyor. Vücut kafesi köşelerinin yüzde {negtiveSDFPercent} kadarı vücut mesh'inin içinde yer alıyor."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,"Kafa kafesi, gövde mesh'ine çok uzak. Gövde kafesi ile mesh arasındaki maksimum mesafe {max_sdf} olup izin verilen {max_sdf_threshold} eşiğinin üzerinde."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,"Kafa kafesi, kafa mesh'iyle kesişiyor. Kafa kafesi köşelerinin yüzde {negtiveSDFPercent} kadarı kafa mesh'inin içinde."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,"Kafa kafesi, kafa mesh'ine çok uzak. Kafa kafesi ile mesh arasındaki maksimum mesafe {max_sdf} olup izin verilen {max_sdf_threshold} eşiğinin üzerindedir."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,"Dış kafes, görsele dönüştürme mesh'i ile kesişiyor. Dış kafes köşelerinin yüzde {negtiveSDFPercent} kadarı görsele dönüştürme mesh'inin içinde."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,"Dış kafes, görsele dönüştürme mesh'ine çok uzak. Dış kafes ile mesh arasındaki maksimum mesafe {max_sdf} olup izin verilen {max_sdf_threshold} eşiğinin üzerinde."
-Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,"Değiştirilen dış kafes köşelerinin yüzde {outer_cage_face_irrelevant_percent} kadarı aksesuarı kapsamıyor. Dış kafesi yalnızca gerektiğinde hareket ettirmeye dikkat et. Bunu düzeltmek için aksesuardan uzakta olan dış kafes köşelerini, iç kafesle tam olarak aynı konumlara geri taşı. Genellikle aksesuarın kendisini değiştirmenize gerek yoktur. Görselleştirme Eklentisi, aksesuarı kapsamayan kafes yüzlerini kırmızı renkle gösterir."
+Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,Değiştirilen dış kafes köşelerinin yüzde {outer_cage_face_irrelevant_percent} kadarı aksesuarı kapsamıyor. Dış kafesi yalnızca gerektiğinde hareket ettirmeye dikkat et.
 Common.UGCValidation.ErrorLabel.MeasureCageUV,{cage_name} kafesindeki {incorrect_uv_count} UV değeri yanlış veya şabloba ait değil. Lütfen kafes UV'sini düzelt.
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,Aksesuara ait ağ köşelerinin yüzde {mesh_outside_outer_cage_percent} kadarı dış kafesinin dışında. Aksesuarın daha büyük bir kısmının kafesler arasına yerleştirilmesi için ayarlamalar yap.
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,"{meshName}, izin verilen maksimum sınırlayıcı boyuttan daha büyük bir boyuta sahip. {assetTypeName} tipi için boyut maksimum [{maxSizeX}, {maxSizeY}, {maxSizeZ}] olabilir."
@@ -442,7 +440,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,"{assetName}, dünya Z
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,"{ClassName} ""{InstancePath}"" geçersiz özelliklere sahip: {ProblematicProperties}. Gösterilen bayt sınırı aşıldı (0 sınırı, özelliğin boş olması gerektiği anlamına gelir); diğer tüm özellikler NaN/Inf değerleri içeriyor veya varsayılan boyut sınırını aşıyor."
 Common.UGCValidation.ErrorLabel.PropertyNotFound,"""{InstancePath}"" üzerinde ""{PropertyName}"" özelliği bulunamadı."
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,"""{InstancePath}"" üzerindeki ""{PropertyName}"" özelliği geçersiz. {ComparisonMethod} {ExpectedValue} olması bekleniyordu."
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"Görsele dönüştürülen animasyonda gerekli yüz ifadelerinden en az biri (göz kapalı, ağız açık, mutlu, üzgün) eksik. Görselleştirme Eklentisinde kırmızı ve mavi noktalar ekranda sol ve sağ gözü, yeşil noktalar ise ağzı işaretler."
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"Görsele dönüştürülen animasyonda gerekli yüz ifadelerinden en az biri (göz kapalı, ağız açık, mutlu, üzgün) eksik."
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,"""{PartName}"" içindeki ""{AttachmentName}"" düzenek eklentisi, bu vücut parçasının bitişik bir parçaya bağlandığı eklem sınırının yakınına yerleştirilmelidir. Mevcut konum [{CurrentPosition}], bağlantı düzleminden çok uzak. [{ClosestValidPosition}] konumuna yaklaştır."
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,"""{FullName}"" SurfaceAppearance için ""{FieldName}"" dokusu yüklenemedi. Dokunun mevcut olduğundan emin ol ve tekrar dene."
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,SurfaceAppearance ({FullName}) geçersiz bir AlphaMode içeriyor. Enum.AlphaMode.Overlay bekleniyordu.
@@ -569,12 +567,12 @@ CommonUI.Features.Label.ControllerBar.ToPlaySuffix,düğmesine basılı tut
 CommonUI.Features.Label.CreateGames,
 CommonUI.Features.Label.DevSubs,Abonelikler
 CommonUI.Features.Label.Friends,Arkadaşlar
+CommonUI.Features.Label.Game,Deneyimler
 CommonUI.Features.Label.Games,Oyunlar
 CommonUI.Features.Label.GiftCards,Hediye Kartları Satın Al
 CommonUI.Features.Label.Groups,Topluluklar
 CommonUI.Features.Label.HelpAndSafety,Yardım ve Güvenlik
 CommonUI.Features.Label.Home,Ana Sayfa
-CommonUI.Features.Label.Inbox,Gelen Kutusu
 CommonUI.Features.Label.Inventory,Envanter
 CommonUI.Features.Label.InviteConnections,Bağlantı Davet Et
 CommonUI.Features.Label.Learn,Öğren
@@ -589,6 +587,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Kodları kullan
 CommonUI.Features.Label.ReportLogs,Kayıtları Bildir
 CommonUI.Features.Label.ReportLogsSentenceCase,Kayıtları bildir
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,Gönderildi
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,Koşullar
@@ -596,7 +595,7 @@ CommonUI.Features.Label.TermsOfUse,Kullanım Koşulları
 CommonUI.Features.Label.TheHunt,Roblox Etkinlikleri
 CommonUI.Features.Label.Trades,Takaslar
 CommonUI.Features.Label.Unchecked,Kontrol edilmedi
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Şuna bağlan:
 CommonUI.Features.NavBar.Build,
@@ -660,12 +659,8 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,Ödülünü kazanmaya çok y
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,Bu bir deneme reklamıdır. Deneyimin uygun olmadığı için gerçek reklamlar gösterilmez.
 CoreScripts.Ads.Label.SkipAd,Reklamı atla
 CoreScripts.Ads.Label.SkipIn,{RBX_NUMBER} sn. sonra atla
-CoreScripts.Ads.Label.SkipToGameIn,Oyun yükleniyor {RBX_NUMBER}
 CoreScripts.Ads.Label.SponsoredAds,Sponsorlu
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"Sponsorlu Deneyimlerin ücreti, Yaratıcılar tarafından ödenir. Reklamlar, AB bölgelerindeki kullanıcılar için cihazının türü, konumu ve demografik hakkındaki genel bilgilere dayalı olarak sana gösterilebilir. Reklamlar, AB dışındaki bölgeler için ilave başka bilgilere dayalı olarak gösterilebilir."
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,Burada bir video reklamı oynayacak
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,Oyunun bu reklam oynatılırken arka planda yüklenir. Oyuna giriş anlarının reklam bittikten sonra başladığından emin ol
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderToggle,Bu özelliği Oyuncu Emülatörü'nde aç veya kapat.
 CoreScripts.Ads.Label.Teleporting,Işınlanıyor...
 CoreScripts.Ads.Label.WhyThisAd,Neden Bu Reklam?
 CoreScripts.AssetPreviewView.Action.ResetView,Görünümü sıfırla
@@ -1388,6 +1383,7 @@ CoreScripts.TopBar.RobloxPermissionErrorHeader,Kamera Erişimine İzin Ver
 CoreScripts.TopBar.SelfViewLabel,Kendi Görüntün
 CoreScripts.TopBar.ShowChat,Sohbeti göster
 CoreScripts.TopBar.Title.ExperienceControls,Deneyim Kontrolleri
+CoreScripts.TopBar.ToggleMic,Kendini Sessize Al/Sesini Aç
 CoreScripts.TopBar.Traversal.BackButtonDefault,Önceki deneyim
 CoreScripts.TopBar.Traversal.History,Geçmiş
 CoreScripts.VRFTUX.Action.Next,
@@ -1490,6 +1486,7 @@ Feature.AgeVerificationUpsell.Modal.ContentText,"Bu deneyime erişmek için yaş
 Feature.AgeVerificationUpsell.Modal.Title,
 Feature.AgeVerificationUpsell.Title.AgeSettingsRedirect,Ayarlarda yaş kontrolü yaptır
 Feature.AppealsPortal.Action.OK,
+Feature.AppealsPortal.Label.ReportAndAppeals,İhlaller ve İtirazlar
 Feature.Avatar.Action.AddNewMakeupLook,Yeni görünüm ekle
 Feature.Avatar.Action.Cancel,
 Feature.Avatar.Action.CancelSelection,Seçimi iptal et
@@ -1766,7 +1763,6 @@ Feature.Avatar.Label.HeadSize,Kafa Boyutu
 Feature.Avatar.Label.Heads,Kafalar
 Feature.Avatar.Label.Idle,Boşta durma
 Feature.Avatar.Label.IdleAnimations,Boşta Durma Animasyonları
-Feature.Avatar.Label.InspiredByRecentPurchases,Son Satın Alımlarından Esinlendi
 Feature.Avatar.Label.Jacket,Ceket
 Feature.Avatar.Label.Jackets,Ceketler
 Feature.Avatar.Label.Jump,Zıplama
@@ -1952,10 +1948,7 @@ Feature.Avatar.Message.LCSortUnequipBody,Bu öğeyi donanmayı bırakmak ister m
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,Donanılan Hiç Katmanlı Makyaj Öğesi Yok. Düzenlemek için Öğeyi Donan.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,Ayarlaman henüz uygulanmadı. Ayrılmak istediğine emin misin?
 Feature.Avatar.Message.LeavingComposerWithoutSave,Ayrılırsan yaptığın değişiklikler kaydedilmeyecek.
-Feature.Avatar.Message.LookApiAvatarHashModerated,Bu kıyafet denetlenmiştir.
 Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,Yalnızca bir ifade ve bir arka plan seçebilirsin.
-Feature.Avatar.Message.LookApiInvalidOutfit,Bu kıyafet Anlar'a yüklenemez.
-Feature.Avatar.Message.LookApiInvalidOwnership,Bu kıyafetteki tüm öğelere sahip değilsin.
 Feature.Avatar.Message.LookApiItemNotPubliclyVisible,Avatarındaki bir veya daha fazla öğe herkese açık değil.
 Feature.Avatar.Message.LookApiPlusIneligibleBackground,Seçilen arka planın kullanılabilmesi için Roblox Plus gerekir.
 Feature.Avatar.Message.LookApiUnownedBackground,Seçilen arka plan sana ait değil.
@@ -2097,29 +2090,16 @@ Feature.AvatarSwitcher.Message.SelectAvatar,Bir avatar seç
 Feature.AvatarSwitcher.Message.SwitchingDeferred,Bu avatarı bir dahaki sıfırlamadan sonra veya bir deneyime katıldığında göreceksin. İstediğin zaman başka bir avatara geçebilirsin.
 Feature.AvatarSwitcher.Message.UnknownSupport,Avatarını yine de değiştirebilirsin ancak bu deneyimde doğru şekilde görünmeyebilir.
 Feature.AvatarSwitcher.Message.Unsupported,Bu deneyim özel bir avatar kullanıyor ve Roblox avatarlarını desteklemiyor.
-Feature.AvatarWorkshop.Action.AddAvatar,Avatar ekle
 Feature.AvatarWorkshop.Action.EditAvatar,Avatarı düzenle
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,Bu avatarı avatarlarına eklemek istiyor musun?
-Feature.AvatarWorkshop.Description.AddAvatarFirst,Bu görünüm henüz avatarlarında yok. Bunu yeni bir avatar olarak ekle. Sonrasında bunu {gameName} oyununa sabitleyebilirsin.
-Feature.AvatarWorkshop.Description.PinAvatarToGame,Her {gameName} isimli oyuna katıldığında bu avatarı kullanacaksın. Profil avatarın değişmeyecek.
 Feature.AvatarWorkshop.Heading.AddAvatar,Avatar eklensin mi?
-Feature.AvatarWorkshop.Heading.AddAvatarFirst,Önce bu avatarı ekle
 Feature.AvatarWorkshop.Heading.Customize,Özelleştir
-Feature.AvatarWorkshop.Heading.PinAvatarToGame,Avatarı şuraya sabitle: {gameName}
 Feature.AvatarWorkshop.Heading.YourAvatars,Avatarların
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
-Feature.AvatarWorkshop.Message.AvatarAdded,{avatarName} eklendi
-Feature.AvatarWorkshop.Message.AvatarMayLookDifferent,Avatarın oyunda farklı görünebilir.
-Feature.AvatarWorkshop.Message.AvatarPinned,{avatarName} şuraya sabitlendi: {gameName}
-Feature.AvatarWorkshop.Message.AvatarUnpinned,{avatarName} şuradan sabitlemesi kaldırıldı: {gameName}
-Feature.AvatarWorkshop.Message.CannotShowAvatarParts,"Bu oyun, bu avatarın bazı kısımlarını gösteremiyor."
 Feature.AvatarWorkshop.Message.LoadItemsError,Öğelerin yüklenirken bir şeyler ters gitti.
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,Daha fazla öğe yüklenemedi.
 Feature.AvatarWorkshop.Message.NoItemsOwned,Burada henüz hiçbir öğen yok.
-Feature.AvatarWorkshop.Message.PinAvatarError,Bilinmeyen bir hata oluştu. Avatar sabitlenmedi.
-Feature.AvatarWorkshop.Message.UnpinAvatarError,Bilinmeyen bir hata oluştu. Avatarın sabitlenmesi kaldırılmadı.
-Feature.AvatarWorkshop.Message.UsesPresetAvatars,Bu oyun ön ayarlı avatarları kullanır
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,İnsan olduğunu onaylamak için haricî tarayıcını aç ve hızlı bir selfie çek.
@@ -2148,7 +2128,6 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,
 Feature.Build.Action.BuyRobux,
 Feature.Build.Action.Cancel,
-Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,Metni kopyala
 Feature.Build.Action.Create,Reklam oluştur
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2173,7 +2152,6 @@ Feature.Build.Action.NotifyMe,Bana haber ver
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,Ayarları aç
 Feature.Build.Action.Options,Seçenekler
-Feature.Build.Action.Photos,Fotoğraflar
 Feature.Build.Action.Play,Oyna
 Feature.Build.Action.Playtest,Oynanış testi
 Feature.Build.Action.Preview,
@@ -2274,7 +2252,6 @@ Feature.Build.Content.NewGame,Yeni oyun
 Feature.Build.CreateDeveloperProductDraft,Oyunum için bir geliştirici ürünü oluşturmama yardımcı ol.
 Feature.Build.CreatePassDraft,Oyunum için bir bilet oluşturmama yardımcı ol.
 Feature.Build.CreateSubscriptionDraft,Oyunum için bir abonelik oluşturmama yardımcı ol.
-Feature.Build.Description.AcceptSuggestedRating,"Oyununun yaş sınırlamasını güncellemek için bunu kabul et. Aksi takdirde, ""Düzey değişiklik gösterebilir"" olarak kalacaktır."
 Feature.Build.Description.ActivateDeveloperProduct,{PRODUCT_ID} kimlikli geliştirici ürününü satışa hazır hâle getir.
 Feature.Build.Description.ActivateGamePass,{PRODUCT_ID} kimlikli oyun biletini satışa hazır hâle getir.
 Feature.Build.Description.ActivateSubscription,{PRODUCT_ID} kimlikli aboneliği satışa hazır hâle getir.
@@ -2321,14 +2298,14 @@ Feature.Build.Description.MakeAudienceAvail,Bu kitleye sunmak için deneyimini y
 Feature.Build.Description.ManageAppearance,Oyununun başkalarına nasıl görüneceğini yönet.
 Feature.Build.Description.ManageDeveloperProduct,Geliştirici ürününü yönet.
 Feature.Build.Description.ManagedPricingAcknowledgement,"Yönetilen Fiyatlandırma, her bölge için otomatik olarak farklı bir fiyat belirler."
-Feature.Build.Description.ManagedPricingCurrentProducts,Mevcut tüm ürünler için Yönetilen Fiyatlandırmayı kullan.
+Feature.Build.Description.ManagedPricingCurrentProducts,Mevcut tüm ürünler için Yönetilen Fiyatlandırmayı kullan
 Feature.Build.Description.ManagedPricingUnavailable,Bu oyun için Yönetilen Fiyatlandırma kullanılamıyor.
 Feature.Build.Description.NoEligibleManagedPricingProducts,Henüz hiçbir ürün bunu kullanamıyor
 Feature.Build.Description.NoMonetizationDeveloperProducts,"Geliştirici Ürünleri, oyuncuların oyununda tekrar tekrar satın alabileceği öğelerdir"
-Feature.Build.Description.NoMonetizationPasses,"Biletler, oyununda insanlara özel avantajlar sağlar."
+Feature.Build.Description.NoMonetizationPasses,"Biletle oyunculara, oyununda tek seferlik bir kilidi açma imkânı sunarsın"
 Feature.Build.Description.NoMonetizationProducts,Robux kazanmaya başlamak için satmak istediğin bir öğeyi tarif et.
-Feature.Build.Description.NoMonetizationSubscriptions,"Abonelikler, insanlara her ay oyununda avantajlar sağlar."
-Feature.Build.Description.PlayAfterPublish,Oyununu yayınladıktan sonra kimlerin oynayabileceğini seç.
+Feature.Build.Description.NoMonetizationSubscriptions,Oyun içindeki Abonelikler aracılığıyla kullanıcılara aylık ücret karşılığında yinelenen avantajlar sunarsın
+Feature.Build.Description.PlayAfterPublish,Bu deneyimi yayınladıktan sonra kimlerin oynayabileceğini seç.
 Feature.Build.Description.PlaytestLatest,Son versiyonunda oynanış testi yapıyorsun. İnsanların oynamasına hazır olduğunda yayınla.
 Feature.Build.Description.PlaytestLocked,İlk oyununu oluşturduktan sonra oynanış testine başlayabilirsin.
 Feature.Build.Description.PlaytesterAccess,Arkadaşlarını erken test kullanıcısı olmaya davet et veya daha fazla insanın oynamasına izin vermek için oyununun Kitle ayarını değiştir.
@@ -2341,13 +2318,11 @@ Feature.Build.Description.RatingAgreement,Yayınlayarak bu içerik derecelendirm
 Feature.Build.Description.RequiredRobuxForAdvanced,Gelişmiş modelle bir şeyler oluşturmaya devam etmek için en az {ROBUX} Robux'a ihtiyacın var. Ayrıca Varsayılana geri dönebilir veya ücretsiz kullanım hakkının sıfırlanmasını bekleyebilirsin.
 Feature.Build.Description.RequiredRobuxForDefault,Bir şeyler oluşturmaya devam etmek için en az {ROBUX} Robux'a ihtiyacın var veya ücretsiz kullanım hakkının sıfırlanmasını beklemen gerekiyor.
 Feature.Build.Description.RestoreLatest,"Bu versiyon, en son yayınlanan versiyonun olacak."
-Feature.Build.Description.RestoreVersionConfirmation,Oyunun {CREATED_DATE} tarihli {VERSION} sürümüne geri dönecek. Dilediğin zaman başka bir sürüme geri dönebilirsin.
 Feature.Build.Description.RevertToVersion,Bu değişikliği geri alırsan oyunun {VERSION} versiyonuna döner.
 Feature.Build.Description.ShareLatest,En son versiyonunda nelerin değiştiğini paylaş.
-Feature.Build.Description.ShopButton,Oyununda alışveriş düğmesi göster.
+Feature.Build.Description.ShopButton,Oyununda alışveriş düğmesi göster
 Feature.Build.Description.ShortAdCampaign,"İnsanların, oyunun hakkında ne düşündüğünü görmenin hızlı bir yolu."
 Feature.Build.Description.StopBuild,İnşa Et hâlâ çalışıyor. Şimdi son verirsen talebini tekrar göndermen gerekecek.
-Feature.Build.Description.SuggestedRatingContent,"Oyununu yayınladığında, oyunun için ihtiyaç varsa bir yaş sınırlaması önereceğiz. Yaş sınırlaması sorularını kendin de yanıtlayabilirsin."
 Feature.Build.Description.UpdateDeveloperProduct,Geliştirici ürününü ({PRODUCT_ID}) güncelle.
 Feature.Build.Description.UpdateGamePass,{PRODUCT_ID} kimlikli oyun biletini güncelle.
 Feature.Build.Description.UpdateSubscription,{PRODUCT_ID} kimlikli aboneliği güncelle.
@@ -2380,9 +2355,8 @@ Feature.Build.Header.AllVersions,Tüm versiyonlar
 Feature.Build.Header.Answers,Yanıtlar
 Feature.Build.Header.ContentMaturity,İçerik Olgunluk Düzeyi
 Feature.Build.Header.CustomAnswer,Özel yanıt
-Feature.Build.Header.GameConfiguration,Satış
+Feature.Build.Header.GameConfiguration,Satışlar ve reklamlar
 Feature.Build.Header.GameDetails,Oyun ayrıntıları
-Feature.Build.Header.MoreSettings,Daha fazla ayar
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Geçmiş reklamlar
 Feature.Build.Header.UpdateDetails,Güncelleme ayrıntıları
@@ -2441,7 +2415,6 @@ Feature.Build.Label.GroupGames,Grup oyunları
 Feature.Build.Label.Groups,Gruplar
 Feature.Build.Label.Hi,Merhaba
 Feature.Build.Label.IconThumbnails,Simge ve küçük resimler
-Feature.Build.Label.ImageNumber,{number}. görsel
 Feature.Build.Label.Images2D,2 boyutlu görseller
 Feature.Build.Label.InProgress,Devam ediyor
 Feature.Build.Label.InputNeeded,Giriş gerekli
@@ -2450,7 +2423,6 @@ Feature.Build.Label.InternalSpec,Dâhilî özellikler
 Feature.Build.Label.InternalTesting,Dâhilî testler
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,Sınırlı
-Feature.Build.Label.Listening,Dinleniyor...
 Feature.Build.Label.Live,Yayınlandı
 Feature.Build.Label.Loading,
 Feature.Build.Label.ManagedPricing,Yönetilen Fiyatlandırma
@@ -2492,7 +2464,7 @@ Feature.Build.Label.Search,
 Feature.Build.Label.SearchGames,Oyun ara
 Feature.Build.Label.SearchTasks,Görev ara
 Feature.Build.Label.SelectOption,Bir seçenek belirle
-Feature.Build.Label.SharedWithMe,Seninle paylaşılanlar
+Feature.Build.Label.SharedWithMe,Benimle paylaşılanlar
 Feature.Build.Label.ShopButton,Alışveriş yap düğmesi
 Feature.Build.Label.ShopUi,Alışveriş yap
 Feature.Build.Label.Sounds,Sesler
@@ -2605,13 +2577,11 @@ Feature.Build.Message.AccountRequirements,"Hesabın, İnşa Et'i kullanma gerekl
 Feature.Build.Message.AccountTooNew,Hesabın yayınlanamayacak kadar yeni. 2 günü doldurduğunda tekrar dene.
 Feature.Build.Message.AdCampaignCreateFailed,Kampanyanı oluşturamadık. Tekrar dene.
 Feature.Build.Message.AdPerformanceLoadFailed,Reklam sonuçların yüklenemedi. Daha sonra tekrar kontrol et.
-Feature.Build.Message.AdsDataDelayed,Veriler 48 saate kadar gecikebilir.
 Feature.Build.Message.AdsStatsEmpty,Daha fazla insanın oyununu bulabilmesi için bir reklam yayınla.
 Feature.Build.Message.AdsStatsEmptyFree,Daha fazla insanın oyununu bulabilmesi için ücretsiz bir reklam yayınla.
 Feature.Build.Message.AllFriendsAdded,Tüm arkadaşlarını erken test kullanıcısı olmaya davet ettin.
 Feature.Build.Message.AnswerBuildQuestion,İnşa Et'in sorusunu aşağıda yanıtla.
 Feature.Build.Message.AssetDetailsUnavailable,Ayrıntılar yüklenemedi
-Feature.Build.Message.AttachmentsLoadFailed,Bazı dosyalar yüklenmedi.
 Feature.Build.Message.AudienceIneligible,Bu kitle için gerekli şartları karşılamıyor
 Feature.Build.Message.BuildAccountBlocked,İnşa Et şu anda hesabında kullanılamıyor.
 Feature.Build.Message.BuildBusy,İnşa Et meşgul. Bir dakika bekle ve tekrar dene.
@@ -2632,11 +2602,8 @@ Feature.Build.Message.ExpandAudience,Yaratıcı Merkezi'nde gerekli şartları k
 Feature.Build.Message.ExperiencesLoadFailed,Deneyimler yüklenemedi
 Feature.Build.Message.FailedTitle,{TITLE} sonuçsuz kaldı
 Feature.Build.Message.FailedWithTitle,
-Feature.Build.Message.FilePickerGenericError,Bir şeyler ters gitti. Tekrar dene.
 Feature.Build.Message.FileTypesNotSupported,Bazı dosyalar eklenemiyor. Farklı bir dosya türü dene.
 Feature.Build.Message.FilesExceedSizeLimit,Bir veya daha fazla dosya {size} sınırını aşıyor.
-Feature.Build.Message.FilesTrunatedSingular,1 dosya ekledik. Geri kalanını bir sonraki mesajında ekle.
-Feature.Build.Message.FilesTruncated,{count} dosya ekledik. Geri kalanını bir sonraki mesajında ekle.
 Feature.Build.Message.FinishedTitle,{TITLE} tamamlandı
 Feature.Build.Message.FriendsLoadFailed,Arkadaşlar yüklenemedi. Tekrar dene.
 Feature.Build.Message.GameNotCreated,Oyunun oluşturulmadı. Tekrar dene.
@@ -2644,21 +2611,13 @@ Feature.Build.Message.GamePublishFailed,Oyunun yayınlanamadı. Tekrar dene.
 Feature.Build.Message.GameShared,Oyun paylaşıldı
 Feature.Build.Message.GameSharedWith,Oyun {DISPLAY_NAME} ile paylaşıldı
 Feature.Build.Message.HiDisplayName,Merhaba {DISPLAY_NAME}
-Feature.Build.Message.ImageModRejected,Bazı görseller kurallarımıza aykırı ve eklenemiyor.
 Feature.Build.Message.ImageUploadFailed,Görsellerin yüklenemedi. Tekrar dene.
-Feature.Build.Message.ImageUploadFailedClickRetry,Bazı görseller yüklenemedi. Tekrar denemek için tıkla.
-Feature.Build.Message.ImageUploadFailedTapRetry,Bazı görseller yüklenemedi. Tekrar denemek için dokun.
-Feature.Build.Message.ImagesTrunatedSingular,1 görsel ekledik. Geri kalanını bir sonraki mesajında ekle.
-Feature.Build.Message.ImagesTruncated,{count} görsel ekledik. Geri kalanını bir sonraki mesajında ekle.
 Feature.Build.Message.InvalidMessage,Mesajınla ilgili bir şeyler yanlış gitti. Düzenle ve tekrar dene.
 Feature.Build.Message.InvitesLoadFailed,Davetler yüklenemedi
 Feature.Build.Message.LimitBelowSpend,Bugün zaten {ALREADY_SPENT} Robux harcadın. En az bu kadar olan bir sınır belirle.
 Feature.Build.Message.LinkCopied,"Bağlantı, panoya kopyalandı."
 Feature.Build.Message.LoadingVersions,Sürüm geçmişi yükleniyor...
-Feature.Build.Message.MakeGamesByChatting,Bir sonraki favori oyunun senin yapacağın bir oyun olabilir.
-Feature.Build.Message.MakeTheGame,Her zaman oynamak istediğin oyunu yap.
-Feature.Build.Message.MaxFiles,En fazla {limit} dosya ekleyebilirsin. Daha fazla eklemek için birini kaldır.
-Feature.Build.Message.MaxImages,En fazla {limit} görsel ekleyebilirsin. Daha fazla eklemek için birini kaldır.
+Feature.Build.Message.MakeGamesByChatting,Bir oyun fikrin mi var? Yakında sadece sohbet ederek bunu gerçeğe dönüştürebileceksin.
 Feature.Build.Message.NoAssetsFound,Burada henüz varlık yok.
 Feature.Build.Message.NoCapturesAvailable,Henüz hiçbir şey yakalanmadı
 Feature.Build.Message.NoDescriptionProvided,Açıklama sağlanmadı.
@@ -2676,7 +2635,6 @@ Feature.Build.Message.PublishExpandAudience,Kitleni genişletmek için yayınla
 Feature.Build.Message.PublishNotReverted,Yayınlaman geri döndürülmedi. Tekrar dene.
 Feature.Build.Message.PublishPromotionUpsell,Oyununu yayınladığın için tebrikler! Daha fazla insanın oyununu bulmasına yardımcı olmak için {promotionCount} ücretsiz reklamın var.
 Feature.Build.Message.PublishPromotionUpsellSingular,Oyununu yayınladığın için tebrikler! Daha fazla insanın oyununu bulmasına yardımcı olmak için 1 ücretsiz reklamın var.
-Feature.Build.Message.PublishedSuggestedRatingComing,Oyun yayınlandı. Yaş sınırlamanın değiştirilmesi gerekiyorsa sana bildireceğiz.
 Feature.Build.Message.QuestionnaireNeeded,Bu oyun İnşa Et dışında düzenlendi. Yayınlamak için içerik anketini tamamla.
 Feature.Build.Message.ReadyToPlay,Oyunun Roblox'ta oynamaya hazır!
 Feature.Build.Message.ResetHours,{HOURS} saat içinde sıfırlanacak
@@ -2691,9 +2649,6 @@ Feature.Build.Message.ShareLinkFailed,Paylaşım bağlantısı oluşturulamadı.
 Feature.Build.Message.SignedOut,Çıkış yaptın. Giriş yapıp tekrar dene.
 Feature.Build.Message.StepForMinutesSeconds,{MINUTES} dk. {REM_SECONDS} sn. için {TITLE}
 Feature.Build.Message.StepForSeconds,{SECONDS} sn. için {TITLE}
-Feature.Build.Message.SuggestedRatingFailed,Oyununun yaş sınırlamasını güncelleyemedik. Tekrar dene.
-Feature.Build.Message.SuggestedRatingNotAllowed,Bu oyunun yaş sınırlamasını değiştirme iznin yok.
-Feature.Build.Message.SuggestedRatingOutOfDate,Önerilen yaş sınırlaması güncel değil. En son yaş sınırlamasını görmek için oyununu kontrol et.
 Feature.Build.Message.TasksCompleted,{NUM_COMPLETED_TASKS} görev tamamlandı
 Feature.Build.Message.ThinkingSeconds,{SECONDS} saniyedir düşünülüyor
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,Oyununu oynamak için bu yaratıcıyla birbirinizin güvenilir arkadaşı olun.
@@ -2701,7 +2656,6 @@ Feature.Build.Message.TryAgain,Tekrar dene.
 Feature.Build.Message.TurnToPortrait,Oyunun üzerinde çalışmaya devam etmek için cihazını portre moduna getir.
 Feature.Build.Message.UpdateSettingsToPlaytest,Bu oyunu oynamak için oyun ön izleme ayarını güncelle.
 Feature.Build.Message.VersionHistoryLoad,Versiyon geçmişi yüklenemedi.
-Feature.Build.Message.Welcome,İnşa Et'e hoş geldin
 Feature.Build.Message.WhatToCreate,Bugün ne yaratmak istiyorsun?
 Feature.Build.Message.WorkedMinutesSeconds,{MINUTES} dk. {REM_SECONDS} sn. çalışıldı
 Feature.Build.Message.WorkedSeconds,{SECONDS} sn. çalışıldı
@@ -2754,7 +2708,7 @@ Feature.Build.Title.Monetization,
 Feature.Build.Title.NoMonetizationDeveloperProducts,Hiç Geliştirici Ürünü oluşturmadın
 Feature.Build.Title.NoMonetizationPasses,Hiç bilet oluşturmadın
 Feature.Build.Title.NoMonetizationProducts,Oyununda kazanmaya başla
-Feature.Build.Title.NoMonetizationSubscriptions,Hiç abonelik oluşturmadın
+Feature.Build.Title.NoMonetizationSubscriptions,Hiç Abonelik oluşturmadın
 Feature.Build.Title.NoRobuxForUsage,İnşa Et kullanım hakkı için Robux kalmadı
 Feature.Build.Title.PastedText,Yapıştırılan metin
 Feature.Build.Title.PickCampaign,Süre seç
@@ -2767,11 +2721,9 @@ Feature.Build.Title.PromoteGameFreePlural,{promotionCount} ücretsiz reklamın v
 Feature.Build.Title.PromoteGameFreeSingular,Ücretsiz bir reklamın var
 Feature.Build.Title.PromoteGamePaid,Daha fazla oyuncu seni bekliyor
 Feature.Build.Title.PushNotifications,Anlık bildirimler
-Feature.Build.Title.RestoreVersionConfirmation,{VERSION} geri yüklensin mi?
 Feature.Build.Title.RevertLastChange,Son değişiklik geri alınsın mı?
 Feature.Build.Title.StopBuild,Bu talep durdurulsun mu?
 Feature.Build.Title.Subscription,Abonelik
-Feature.Build.Title.SuggestedRating,Önerilen yaş sınırlaması: {displayName}
 Feature.Build.Title.Tasks,Görevler
 Feature.Build.Title.TurnActivity,Etkinlik
 Feature.Build.Title.UseYourAdCredits,Reklam kredilerini kullan
@@ -2863,7 +2815,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,Avatarı Sil
 Feature.Catalog.Action.DescribeAvatar,Avatarını tarif et (İsteğe Bağlı)
 Feature.Catalog.Action.Favorite,Favori
-Feature.Catalog.Action.Favorites.BrowseMarketplace,Pazar Yeri'nde Alışveriş Yap
+Feature.Catalog.Action.Favorites.BrowseMarketplace,Pazar Yerine Göz At
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,Öğe Seçenekleri
 Feature.Catalog.Action.LoadMore,Daha Fazlasını Yükle
@@ -3107,7 +3059,7 @@ Feature.Catalog.Label.ReportItem,Öğeyi Bildir
 Feature.Catalog.Label.ResaleFeePolicy,Yeniden Satış Komisyonu Politikası
 Feature.Catalog.Label.Resellable,Yeniden Satılabilir
 Feature.Catalog.Label.RobuxFee,%{feePercentage} Komisyondan Sonra:
-Feature.Catalog.Label.Sale,
+Feature.Catalog.Label.Sale,Satış
 Feature.Catalog.Label.SalePrice,Satış Fiyatı:
 Feature.Catalog.Label.SaveAsCharacter,Karakter olarak kaydet
 Feature.Catalog.Label.SaveOptions,Kaydetme Seçenekleri
@@ -3403,7 +3355,7 @@ Feature.CloudClient.Description.RobloxRealityOffer,"{productName}, favori oyunla
 Feature.CloudClient.Description.RobloxRealityPreview,Restyle bir erken ön izlemedir. Bazı şeyler orijinal oyundan farklı görünebilir.
 Feature.CloudClient.Description.RobloxRealityPreviewV2,{productName} bir erken ön izlemedir. Bazı şeyler orijinal oyundan farklı görünebilir.
 Feature.CloudClient.Heading.CloudPlayOffer,Cloud Play ile oyna
-Feature.CloudClient.Heading.GalleryUnavailableCloudPlay,Galeri henüz Cloud Play ile kullanılamıyor.
+Feature.CloudClient.Heading.GalleryUnavailableCloudPlay,Galeri henüz Cloud Play'de kullanılamıyor.
 Feature.CloudClient.Heading.GalleryUnavailableRobloxReality,Galeri henüz Restyle ile kullanılamıyor.
 Feature.CloudClient.Heading.GalleryUnavailableRobloxRealityV2,Galeri henüz {productName} ürünü ile kullanılamıyor.
 Feature.CloudClient.Heading.RobloxRealityOffer,Oyununu {productName} ile dene
@@ -3485,7 +3437,6 @@ Feature.Durables.PartiallyExpiredItems.BodyText,Bu kayıtlı avatardaki bazı ö
 Feature.Durables.PartiallyExpiredItems.TitleText,Öğelerin süresi doldu
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} gün (satın alımdan sonra başlar)
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,
-Feature.EditUserBio.Label.Title,Biyografiyi Düzenle
 Feature.EmptyStatePage.Message.NoInternet,İnternet bağlantısı yok
 Feature.EnhancedVideo.Label.Ad,Reklam
 Feature.ExperienceDetails.Action.ExitFullScreen,Tam Ekrandan Çık
@@ -3961,6 +3912,7 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,1 saat boyunca yaz�
 Feature.InExperienceIntervention.Description.CannotSend1Min,1 dakikalığına metin sohbeti mesajı gönderemezsin.
 Feature.InExperienceIntervention.Description.CannotSendDays,{number} gün boyunca yazılı sohbet mesajı gönderemezsin.
 Feature.InExperienceIntervention.Description.CannotSendHours,{number} saat boyunca yazılı sohbet mesajı gönderemezsin.
+Feature.InExperienceIntervention.Description.CantUsePartyChat,Şu anda mesaj yollayamazsın. Kuralları tekrar çiğnemen hâlinde hesabına erişimi kaybedebilirsin.
 Feature.InExperienceIntervention.Description.ChatDisabled,Roblox Topluluk Standartlarının tekrarlanan ihlali nedeniyle sohbete mesaj gönderebilme özelliğini geçici olarak devre dışı bıraktık.
 Feature.InExperienceIntervention.Description.ChatIncludes,Sohbet mesajın şunları içeriyor:
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,{number} günlük sohbetin askıya alınma süresi sona erdi. Kuralları tekrar çiğnemen hâlinde engellenebilirsin.
@@ -3975,6 +3927,7 @@ Feature.InExperienceIntervention.Description.KeepWordsKindCommunitySafe,Nazik ke
 Feature.InExperienceIntervention.Description.LoseAccess,Bu durumun tekrarlanması hâlinde hesabına erişimi kaybedebilirsin.
 Feature.InExperienceIntervention.Description.MayLoseAccess,Kuralları tekrar çiğnemen hâlinde hesabına erişimi kaybedebilirsin.
 Feature.InExperienceIntervention.Description.Mistake,Bir hata mı yaptık?
+Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,Roblox'ta kişisel bilgilerin paylaşılmasına izin verilmez. Kuralları tekrar çiğnersen sohbeti kullanma erişimin askıya alınabilir.
 Feature.InExperienceIntervention.Description.StartNewGameToTurnOnVoiceChat,Sesli sohbeti açmak için yeni bir oyun başlat.
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,Kuralları tekrar çiğnersen metin sohbeti kullanma erişimin askıya alınabilir.
 Feature.InExperienceIntervention.Heading.CannotChat,{number} dakikalığına sohbete mesaj gönderemezsin
@@ -3987,6 +3940,8 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,Sohbeti tekrar k
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,Sohbet {number} saat süreyle askıya alındı
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,Sohbet {number} dakikalığına askıya alındı
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,Sohbet {number} gün süreyle askıya alındı
+Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,Kişisel bilgiler paylaşma
+Feature.InExperienceIntervention.Heading.PartyChatSuspended,Sohbetin {remainingTime} süreliğine askıya alındı
 Feature.InExperienceIntervention.Heading.TakeALook,Sohbeti inceleyeceğiz
 Feature.InExperienceIntervention.Heading.TextChatSuspension,Metin sohbeti uzaklaştırması
 Feature.InExperienceIntervention.Heading.VoiceTypingMayBeTurnedOff,Kuralları çiğnersen sesli yazma kapatılabilir
@@ -4076,7 +4031,6 @@ Feature.Moments.Action.KeepEditing,Düzenlemeye devam et
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,Daha fazla yükle
 Feature.Moments.Action.Minimize,Küçült
-Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,
 Feature.Moments.Action.Post,
@@ -4089,7 +4043,6 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,Ayrıntıları göster
 Feature.Moments.Action.ShowMore,
-Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,Videoyu Kırp
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4127,6 +4080,7 @@ Feature.Moments.Description.NoMusicResults,Müzik bulunamadı
 Feature.Moments.Description.NonInfiniteScrollEndBody,Sayfanı duraklattık. İzlemeye devam etmek isteyip istemediğine karar verebilirsin.
 Feature.Moments.Description.NothingHereYet,Burada henüz bir şey yok...
 Feature.Moments.Description.PublishMoment,Anını anlat
+Feature.Moments.Description.StayFriendly,Dostça davranalım
 Feature.Moments.Description.TimeLimitReachedBody,Sınırlar yaşa göre belirlenir. Anları yarın izle.
 Feature.Moments.Description.TooManyUploads,Bugün çok fazla video yükledin. Yarın tekrar dene.
 Feature.Moments.Disclaimer.EveryoneMoments,Anlardaki herkes yayınlananları görüntüleyebilir
@@ -4186,6 +4140,8 @@ Feature.Moments.Label.HowToUseCaptureTitle,Yakalama nasıl kullanılır?
 Feature.Moments.Label.LinkCopied,Bağlantı kopyalandı
 Feature.Moments.Label.LinkCopyFailed,Bağlantı kopyalanamadı.
 Feature.Moments.Label.ModeratedRodeoBody,Topluluk Standartlarımıza aykırı olduğu için bu Anı kaldırdık. Anlarının görünür kalması için kuralları öğrenip uygulamaya özen göstermelisin.
+Feature.Moments.Label.MomentDeletedBody,
+Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,Bir şeyler ters gitti.
 Feature.Moments.Label.MomentFailedToPostTitle,An paylaşılamadı
 Feature.Moments.Label.MomentNoLongerAvailable,Bu An artık mevcut değil.
@@ -4200,13 +4156,8 @@ Feature.Moments.Label.MomentsOffTitle,Anlar kapalı
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,Henüz yorum yok
 Feature.Moments.Label.NonInfiniteScrollEndTitle,İzlenecek daha fazla An var
-Feature.Moments.Label.NotInterested.Boring,Sıkıcı
-Feature.Moments.Label.NotInterested.Irrelevant,Alakasız
-Feature.Moments.Label.NotInterested.Misleading,Aldatıcı
-Feature.Moments.Label.NotInterested.Offensive,Uygunsuz
-Feature.Moments.Label.NotInterested.Other,
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,
+Feature.Moments.Label.Photos,Fotoğraflar
 Feature.Moments.Label.PostDeleted,An silindi
 Feature.Moments.Label.PostFeedbackModeratedBadge,Kaldırıldı
 Feature.Moments.Label.PostFeedbackPostingBadge,Paylaşılıyor...
@@ -4226,7 +4177,7 @@ Feature.Moments.Label.RobloxPartnerContent,Roblox iş ortağı içeriği
 Feature.Moments.Label.RodeoPublishingTitle,Anın yayınlanıyor
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,Roblox'taki Anlar
-Feature.Moments.Label.StayFriendlyModeration,Dostça davranalım
+Feature.Moments.Label.StayFriendlyModeration,
 Feature.Moments.Label.TextGenerateInProgressBody,Bindirmeyi manuel olarak düzenlemeden önce lütfen yapay zekâ tarafından oluşturulan metni bekle.
 Feature.Moments.Label.TextGenerateInProgressTitle,Oluşturma Devam Ediyor
 Feature.Moments.Label.TextGenerateOverrideBody,"Oluşturma, mevcut metin bindirmenizin ve açıklamanızın yerini alacaktır."
@@ -4257,28 +4208,7 @@ Feature.Moments.Label.VoicePlaceholder,Seslendirmenin ne söylemesini istediğin
 Feature.Moments.Label.VoiceTimeoutBody,Seslendirme oluşturma işlemi zaman aşımına uğradı.
 Feature.Moments.Label.VoiceTooManyNumbersError,Komut dosyası çok fazla sayıda rakam içeriyor
 Feature.Moments.Label.WriteComment,Yorum yaz
-Feature.Moments.Placeholder.NotInterested.TellUsMore,Mesajını buraya yaz
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Badge.Label,3 boyutlu
-Feature.Moments.Reframe.Distance.Close,
-Feature.Moments.Reframe.Distance.Far,Uzak
-Feature.Moments.Reframe.Editor.DiscardBody,Kamerada yaptığın değişiklikler kaybolacak.
-Feature.Moments.Reframe.Editor.DiscardTitle,Yeniden çerçevelemeden ayrılmak mı istiyorsun?
-Feature.Moments.Reframe.Editor.Reset,
-Feature.Moments.Reframe.Editor.ReverseDirection,Yönü tersine çevir
-Feature.Moments.Reframe.Editor.Section.Adjust,Kamera ayarlaması
-Feature.Moments.Reframe.Editor.Section.Camera,Bir kamera seç
-Feature.Moments.Reframe.Editor.Section.Distance,Mesafe
-Feature.Moments.Reframe.Editor.Section.Frame,Kırp
-Feature.Moments.Reframe.Editor.Title,Yeniden çerçevele
-Feature.Moments.Reframe.Preset.Above,Üstten
-Feature.Moments.Reframe.Preset.Action,Aksiyon çekimi
-Feature.Moments.Reframe.Preset.Drone,Drone
-Feature.Moments.Reframe.Preset.Follow,
-Feature.Moments.Reframe.Preset.Front,Önden
-Feature.Moments.Reframe.Preset.Orbit,Yörünge
-Feature.Moments.Reframe.Preset.YourCamera,Kameran
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Yorumlar
 Feature.Moments.Title.CommentsWithCappedCount,En az {count} yorum
 Feature.Moments.Title.CommentsWithCount,{count} yorum
@@ -4295,10 +4225,9 @@ Feature.Moments.Title.GenerateTextFeedbackReason,Ne yanlış gitti?
 Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,An yaratmadan çıkılsın mı?
 Feature.Moments.Title.MomentRemoved,An kaldırıldı
-Feature.Moments.Title.NotInterested,Neden ilgini çekmiyor?
-Feature.Moments.Title.NotInterested.TellUsMore,Bize nedenini daha ayrıntılı olarak anlat
 Feature.Moments.Title.ReportPost,Paylaşımı raporla
 Feature.Moments.Title.UnfollowConfirmationDialog,@{username} takipten çıkılsın mı?
+Feature.Moments.Tooltip.Creation,"Deneyimdeki herkes, Anlarını görüntüleyebilir."
 Feature.Moments.Tooltip.PostInsightsBody,"Görüntüleme sayılarını, izleme süresini ve An'ın kitlen tarafından nasıl karşılandığını kontrol et."
 Feature.Moments.Tooltip.PostInsightsTitle,An analizlerin burada
 Feature.Moments.Tooltip.ShareFirstMomentBody,Yakaladığın görüntülerden bir An oluştur
@@ -4406,21 +4335,16 @@ Feature.PlayerSearchResults.Label.ThisIsYou,Bu sensin
 Feature.PlayerSearchResults.Label.You,Sen
 Feature.PlayerSearchResults.Label.YouAreFollowing,Takip ediyorsun
 Feature.PlayerSearchResults.Label.YouAreFriends,Arkadaşsınız
-Feature.PrivateServers.Action.AddAndInvite,Ekle ve davet et
 Feature.PrivateServers.Action.CreatePrivateServer,Özel Sunucu Oluştur
 Feature.PrivateServers.Action.FreeWithBlackbird,Plus ile ücretsiz
 Feature.PrivateServers.Action.Generate,
-Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} henüz sunucunun üye listesinde değil, bu nedenle sana katılamaz. Ama onu eklersen sen kaldırana kadar istediği zaman katılabilir."
-Feature.PrivateServers.Description.AnyFriendCanJoin,"Arkadaşların davet edilmeden de istedikleri zaman katılabilir. Bunun işleyişi, sunucu ayarlarındaki ""İzin verilen arkadaşlar"" ile aynıdır."
 Feature.PrivateServers.Description.FriendsAllowed,Arkadaş listendeki herkes davet edilmeden katılabilir
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Özel sunucu satın alma işlemleri Studio'da desteklenmiyor.
 Feature.PrivateServers.Description.VipServersNotSupported,"Bu oyun, özel sunucuları desteklemiyor."
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Özel Sunucuyu Yapılandır
-Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,{player} özel sunucuna eklensin mi?
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,Bu bağlantıya sahip olan herkes katılabilir
 Feature.PrivateServers.Label.FriendsAllowed,İzin verilen arkadaşlar
 Feature.PrivateServers.Label.InThisServer,Bu sunucuda
-Feature.PrivateServers.Label.LetAllFriendsJoin,Tüm arkadaşların katılmasına izin ver
 Feature.PrivateServers.Label.OwnersServer,{displayName} adlı kişinin sunucusu
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,Özel sunucu bağlantısı oluştur
 Feature.PrivateServers.Label.PrivateServerLink,Özel sunucu bağlantısı
@@ -4477,7 +4401,6 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Ad Güncellendi.
-Feature.Profile.Heading.Bio,Biyografi
 Feature.Profile.Heading.DisplayName,Görünen Ad
 Feature.Profile.Heading.DisplayNameUpdated,Görünen Ad Güncellendi
 Feature.Profile.Heading.EditAgedUpDisplayName,Adı Düzenle
@@ -4489,7 +4412,6 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,Kullanıcı Adı Güncellendi
-Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,{name} hakkında
 Feature.Profile.Label.AboutPlaceholder,Bir şeyler söyle...
 Feature.Profile.Label.AddFriend,
@@ -4509,8 +4431,7 @@ Feature.Profile.Label.DisplayNameFailed,Görünen ad kaydedilemiyor. Tekrar dene
 Feature.Profile.Label.DisplayNameModalCaption,Görünen adın yalnızca 7 günde bir kez değiştirilebilir.
 Feature.Profile.Label.DisplayNameTooShort,Görünen ad en az 3 karakterden oluşmalı.
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaPlus,Plus
-Feature.Profile.Label.InsigniaRobloxAdmin,Yönetici
+Feature.Profile.Label.InsigniaRobloxAdmin,Roblox Yöneticisi
 Feature.Profile.Label.InsigniaVerified,Doğrulandı
 Feature.Profile.Label.IsMakingGameIn,şurada bir oyun oluşturuyor:
 Feature.Profile.Label.IsMakingGameInBuild,İnşa Et'te bir oyun oluşturuyor
@@ -5128,13 +5049,6 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox bu oyuna erişimini {number} saatliğine askıya aldı
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox bu oyuna erişimini 1 dakikalığına askıya aldı
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox bu oyuna erişimini {number} dakikalığına askıya aldı
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,Sesli sohbetin kuralları ihlal etti. Birden fazla ihlalden sonra sesli sohbete erişimini kaybedebilirsin.
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,Sesli sohbetin kuralları ihlal etti. Kurallara uymadığın takdirde sesli sohbetin askıya alınabilir.
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,Sesli sohbetin kuralları ihlal etti. Bu durumun tekrarlanması hâlinde daha uzun süreliğine askıya alınabilirsin.
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,Kurallarımıza uymayı unutma
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,Sesli sohbet uyarısı
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,Sesli sohbet 1 dakikalığına askıya alındı
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,Sesli sohbet {number} dakikalığına askıya alındı
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,Davranışın topluluğumuzun kurallarını ihlal ettiği için bu özelliği kullanamazsın.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,Topluluğumuzun kurallarını ihlal etmeye devam edersen bu özelliği kullanma erişimin askıya alınabilir.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,Davranışın topluluğumuzun kurallarını ihlal ettiği için bu özelliği kullanamazsın. Kuralları tekrar çiğnemen hâlinde engellenebilirsin.
@@ -5142,8 +5056,6 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,{abuseVector} i�
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,{abuseVector} erişimini kaybedebilirsin
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,{abuseVector} 1 dakikalığına askıya alındı
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,{abuseVector} {number} dakikalığına askıya alındı
-Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,Bir hata mı yaptık? {startLink}İtiraz et{endLink}
-Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,Bir hata mı yaptık? {startLink}Geri bildirim gönder{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,Bir mesaj paylaş
 Feature.UniversalShareSheet.Response.NotSharedMessage,Mesaj gönderilemiyor
@@ -5289,9 +5201,7 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
-Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,1 ücretsiz transfer hakkın kaldı. Robux göndermek için yaş kontrolünden geçmen veya ebeveyninden izin alman gerekiyor. Gönderdikten sonra işlemi iptal edemezsin.
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,Robux göndermek için yaş kontrolünden geçmen veya ebeveyninden izin alman gerekiyor. Gönderdikten sonra işlemi iptal edemezsin.
-Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,{numFreeTransfersRemaining} ücretsiz transfer hakkın kaldı. Robux göndermek için yaş kontrolünden geçmen veya ebeveyninden izin alman gerekiyor. Gönderdikten sonra işlemi iptal edemezsin.
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,@{username} şu anda Robux alamıyor.
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,{numFreeTransfersRemaining} ücretsiz transfer hakkın kaldı. Robux ücretsiz olarak anında gönderilir.
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,1 ücretsiz transferin kaldı. Robux ücretsiz olarak anında gönderilir.
@@ -5571,7 +5481,6 @@ InGame.ConnectionError.RemoteAttestationGeneralFailure,"Roblox, uygulamanın ori
 InGame.ConnectionError.RemoteAttestationOSOutOfDate,Bu yer için güncel bir Android kurulumu gerekiyor. Lütfen işletim sisteminin güncelliğini kontrol et.
 InGame.ConnectionError.RemoteAttestationTimeout,"Roblox, bir ağ sorunu nedeniyle oyunun orijinalliğini doğrulayamadı. Lütfen yeniden bağlan."
 InGame.ConnectionError.RemoteAttestationUnsupported,Bu oyun için donanım güvenliğiyle ilgili ek gereklilikler söz konusu. Lütfen desteklenen bir cihazda Roblox'u çalıştır.
-InGame.ConnectionError.ServerOutOfMemory,Deneyimle bağlantı kesildi. Sunucunun belleği tükendi ve sunucu kapatıldı.
 InGame.ConnectionError.ServerShutdown,Deneyimle bağlantı kesildi. Sunucu kapatıldı.
 InGame.ConnectionError.TeleportErrors,Beklenmedik bir hata nedeniyle ışınlanma başarısız oldu. Lütfen tekrar ışınlanmayı dene.
 InGame.ConnectionError.TeleportFailure,

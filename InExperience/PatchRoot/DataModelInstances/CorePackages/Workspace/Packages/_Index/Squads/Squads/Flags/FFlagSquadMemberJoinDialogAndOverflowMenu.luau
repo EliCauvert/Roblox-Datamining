@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("SquadMemberJoinDialogAndOverflowMenuV3", false)
+﻿return game:DefineFastFlag("SquadMemberJoinDialogAndOverflowMenuV2", false)

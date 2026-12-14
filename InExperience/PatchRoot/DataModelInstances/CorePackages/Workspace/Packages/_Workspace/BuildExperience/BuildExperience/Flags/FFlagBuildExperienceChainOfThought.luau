@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("BuildExperienceChainOfThought2", false)
+﻿return game:DefineFastFlag("BuildExperienceChainOfThought", false)

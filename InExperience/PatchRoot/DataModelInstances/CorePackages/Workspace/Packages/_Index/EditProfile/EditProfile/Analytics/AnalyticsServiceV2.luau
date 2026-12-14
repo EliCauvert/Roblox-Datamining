@@ -27,7 +27,7 @@ local function sendAnalyticsEvent(p1, p2)
 	-- upvalues: CryoModule (copy), TelemetryService (copy), config (copy)
 	TelemetryService:LogEvent(config, {
 		customFields = CryoModule.Dictionary.join(p1 or {}, p2),
-		standardizedFields = { Enum.TelemetryStandardizedField.AddSessionInfo }
+		standardizedFields = { "addSessionInfo" }
 	})
 end
 

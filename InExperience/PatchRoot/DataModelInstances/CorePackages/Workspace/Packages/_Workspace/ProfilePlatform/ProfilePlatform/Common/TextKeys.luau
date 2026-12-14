@@ -1,6 +1,7 @@
 ﻿local ProfilePlatform = script:FindFirstAncestor("ProfilePlatform")
 local FFlagJoinabilityCTARefactor = require(ProfilePlatform.Parent.SharedFlags).FFlagJoinabilityCTARefactor
 local FFlagProfilePlatformTradeActionLabelModule = require(ProfilePlatform.Flags.FFlagProfilePlatformTradeActionLabel)
+local ProfilePlatformExperiencesGamesLabel = game:DefineFastFlag("ProfilePlatformExperiencesGamesLabel", false)
 
 return {
 	Profile = "CommonUI.Features.Label.Profile",
@@ -35,7 +36,6 @@ return {
 	Unblock = "Feature.Friends.Action.Unblock",
 	Unfriend = "Feature.Friends.Action.Unfriend",
 	ViewFullProfile = "Feature.Profile.Action.ViewFullProfile",
-	ViewMore = "Feature.Friends.Action.ViewMore",
 	ViewRecentActivity = "Feature.FriendsActivityFeed.Label.ViewRecentActivity",
 	RemoveTrustedConnection = "Feature.Friends.TrustedFriend.Action.RemoveTrustedFriend",
 	ViewPlatformProfile = "Feature.Friends.Action.ViewPlatformProfile",
@@ -122,7 +122,7 @@ return {
 	ContentTextLow = "Feature.Groups.Modal.ContentTextLow",
 	Continue = "Feature.Groups.Action.Continue",
 	Cancel = "Feature.Groups.Action.Cancel",
-	Experiences = "CommonUI.Features.Label.Games",
+	Experiences = if ProfilePlatformExperiencesGamesLabel then "CommonUI.Features.Label.Games" else "CommonUI.Features.Label.Game",
 	SocialMedia = "Feature.Groups.Heading.SocialMedia",
 	Facebook = "Feature.AccountSettings.Label.Facebook",
 	X = "Feature.AccountSettings.Label.X",
@@ -145,12 +145,11 @@ return {
 	Request = "Feature.Friends.Label.Request",
 	InsigniaTrusted = "Feature.Friends.TrustedFriend.Label.Title",
 	InsigniaVerified = "Feature.Profile.Label.InsigniaVerified",
-	InsigniaPlus = "Feature.Profile.Label.InsigniaPlus",
+	InsigniaRobloxPlus = "CommonUI.Features.Label.RobloxPlus",
 	InsigniaRobloxAdmin = "Feature.Profile.Label.InsigniaRobloxAdmin",
 	About = "CommonUI.Features.Label.About",
 	AboutDetailsHeading = "Feature.Profile.Label.AboutDetailsHeading",
 	AboutThisProfile = "Feature.Profile.Action.AboutThisProfile",
-	Bio = "Feature.Profile.Heading.Bio",
 	NoBioYet = "Feature.Profile.Label.NoBioYet",
 	SocialLinks = "Feature.Groups.Heading.SocialLinksNew",
 	NoSocialLink = "Feature.Profile.Label.NoSocialLink",

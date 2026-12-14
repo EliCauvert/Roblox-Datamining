@@ -1,9 +1,10 @@
 ﻿local TelemetryService = game:GetService("TelemetryService")
 local StandardizedFields = {
-	Enum.TelemetryStandardizedField.AddPlaceId,
-	Enum.TelemetryStandardizedField.AddUniverseId,
-	Enum.TelemetryStandardizedField.AddOsInfo,
-	Enum.TelemetryStandardizedField.AddSessionInfo
+	"addPlaceId",
+	"addUniverseId",
+	"addSessionId",
+	"addOSInfo",
+	"addSessionInfo"
 }
 local config = {
 	eventName = "ServeEnhancedVideoError",

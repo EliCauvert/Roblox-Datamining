@@ -12,6 +12,7 @@ local GetConversationListStoreModule = require(AppChat.Stores.GetConversationLis
 local GetConversationStoreModule = require(AppChat.Stores.GetConversationStore)
 local GetConversationSearchDataHydrationModule = require(AppChat.Stores.GetConversationSearchDataHydration)
 local SearchIntroducedConversationIdsModule = require(AppChat.Stores.searchIntroducedConversationIds)
+local NetworkingBlockingModule = require(AppChat.Http.NetworkingBlocking)
 local NetworkingChatModule = require(AppChat.Http.NetworkingChat)
 local GetMessageSentUnixSecondsModule = require(AppChat.Utils.getMessageSentUnixSeconds)
 local GetUnixTimestampMillisModule = require(AppChat.Utils.getUnixTimestampMillis)
@@ -20,12 +21,22 @@ local _ = require(AppChat.AppChatData.Types)
 local FindNewestPreviewableMessageModule = require(AppChat.AppChatData.Conversations.findNewestPreviewableMessage)
 local HasPreviewableMessageNewerThanModule = require(AppChat.AppChatData.Conversations.hasPreviewableMessageNewerThan)
 local ShouldMarkUnreadModule = require(AppChat.AppChatData.Unread.shouldMarkUnread)
-local ReconciledPushHistoryModule = require(AppChat.Conversations.Actions.ReconciledPushHistory)
+local ChangedParticipantsModule = require(AppChat.Conversations.Actions.ChangedParticipants)
+local ConversationModerationTypeChangedModule = require(AppChat.Conversations.Actions.ConversationModerationTypeChanged)
+local FriendConversationCreatedModule = require(AppChat.Conversations.Actions.FriendConversationCreated)
+local FriendshipDestroyedModule = require(AppChat.Actions.FriendshipDestroyed)
+local ReceivedChannelsMigrationConflictModule = require(AppChat.Conversations.Actions.ReceivedChannelsMigrationConflict)
+local ReceivedConversationModule = require(AppChat.Conversations.Actions.ReceivedConversation)
+local ReceivedPageConversationsModule = require(AppChat.Conversations.Actions.ReceivedPageConversations)
+local RemovedConversationModule = require(AppChat.Conversations.Actions.RemovedConversation)
+local RenamedGroupConversationModule = require(AppChat.Conversations.Actions.RenamedGroupConversation)
+local RequestPageConversationsModule = require(AppChat.Conversations.Actions.RequestPageConversations)
+local ReceivedMessages = require(AppChat.Conversations).Actions.ReceivedMessages
+local SetUserTypingModule = require(AppChat.Conversations.Actions.SetUserTyping)
 local FFlagAppChatConversationLoadRetryModule = require(AppChat.Flags.FFlagAppChatConversationLoadRetry)
 local FFlagAppChatAnyServerSideConversationSearchModule = require(AppChat.Flags.FFlagAppChatAnyServerSideConversationSearch)
 local AppChatBatchConversationPageUpsert = game:DefineFastFlag("AppChatBatchConversationPageUpsert", false)
 local FFlagAppChatDerivedConversationLatestActivityModule = require(AppChat.Flags.FFlagAppChatDerivedConversationLatestActivity)
-local FFlagAppChatRefreshHistoryOnPush = require(Parent.SharedFlags).FFlagAppChatRefreshHistoryOnPush
 local config = {
 	[ConstantsModule.OptInVariant.OsaContextCard] = {
 		field = "osaAcknowledgementStatus",
@@ -281,26 +292,6 @@ local function handleGetConversationDetailsSucceeded(p2, p3)
 	upsertConversationResponses(p3, p2.responseBody)
 end
 
-local function handleReconciledPushHistory(p2, p3)
-	-- upvalues: AppChat (copy), GetConversationMessageViewModelStoreModule (copy), CryoModule (copy)
-	local Conversation = p3.getConversation(p2.conversationId, false)
-	
-	if not Conversation then return end
-	local GetPushHistoryPreviewUpdateModule = require(AppChat.Utils.getPushHistoryPreviewUpdate)
-	local Message = Conversation.previewMessageId and GetConversationMessageViewModelStoreModule(false).conversationMessageStore.getMessage(Conversation.previewMessageId, false)
-	local PushHistoryPreviewUpdateModule = GetPushHistoryPreviewUpdateModule(p2.messages, if Message then Message.created_at else nil, Conversation.lastUpdated)
-	
-	if PushHistoryPreviewUpdateModule then
-		local ConversationId = p2.conversationId
-		
-		if ConversationId == nil then return end
-		local Conversation1 = p3.getConversation(ConversationId, false)
-		
-		if Conversation1 == nil then return end
-		p3.upsertConversation(CryoModule.Dictionary.join(Conversation1, PushHistoryPreviewUpdateModule), false)
-	end
-end
-
 local config1 = {
 	[AppChatNetworkingModule.rodux.CreateConversation.Succeeded.name] = function(p2, p3)
 		-- upvalues: upsertConversationResponse (copy), FFlagAppChatAnyServerSideConversationSearchModule (copy), GetConversationSearchDataHydrationModule (copy)
@@ -449,7 +440,7 @@ local config1 = {
 		end
 	end,
 	[NetworkingChatModule.GetUserConversations.Failed.name] = handleGetUserConversationsFailed,
-	[require(AppChat.Http.NetworkingBlocking).BlockUserById.Succeeded.name] = function(p8, p9)
+	[NetworkingBlockingModule.BlockUserById.Succeeded.name] = function(p8, p9)
 		-- upvalues: ConversationChannelsModule (copy)
 		local Users = p8.namedIds and p8.namedIds.users
 		
@@ -465,10 +456,10 @@ local config1 = {
 		end
 		p9.removeConversation(ConversationChannelsModule.getFriendConversationId({ Text }))
 	end,
-	[require(AppChat.Conversations.Actions.ReceivedConversation).name] = function(p10, p11)
+	[ReceivedConversationModule.name] = function(p10, p11)
 		p11.upsertConversation(p10.conversation)
 	end,
-	[require(AppChat.Conversations).Actions.ReceivedMessages.name] = function(p10, p11)
+	[ReceivedMessages.name] = function(p10, p11)
 		-- upvalues: FFlagAppChatDerivedConversationLatestActivityModule (copy), updateConversationFromMessages (copy), updateConversationLastUpdatedFromMessages (copy)
 		if FFlagAppChatDerivedConversationLatestActivityModule then
 			updateConversationFromMessages(p11, p10.conversationId, p10.messages, p10.shouldMarkConversationUnread)
@@ -478,12 +469,12 @@ local config1 = {
 			updateConversationLastUpdatedFromMessages(p11, p10.conversationId, p10.messages, p10.shouldMarkConversationUnread)
 		end
 	end,
-	[require(AppChat.Conversations.Actions.RemovedConversation).name] = function(p10, p11)
+	[RemovedConversationModule.name] = function(p10, p11)
 		if p10.conversationId then
 			p11.removeConversation(p10.conversationId)
 		end
 	end,
-	[require(AppChat.Conversations.Actions.RenamedGroupConversation).name] = function(p10, p11)
+	[RenamedGroupConversationModule.name] = function(p10, p11)
 		-- upvalues: CryoModule (copy)
 		local ConversationId = p10.conversationId
 		local config = {
@@ -501,7 +492,7 @@ local config1 = {
 			return
 		end
 	end,
-	[require(AppChat.Conversations.Actions.ChangedParticipants).name] = function(p10, p11)
+	[ChangedParticipantsModule.name] = function(p10, p11)
 		-- upvalues: CryoModule (copy)
 		local ConversationId = p10.conversationId
 		local config = {
@@ -519,7 +510,7 @@ local config1 = {
 			return
 		end
 	end,
-	[require(AppChat.Conversations.Actions.SetUserTyping).name] = function(p10, p11)
+	[SetUserTypingModule.name] = function(p10, p11)
 		local Conversation = p10.conversationId and p11.getConversation(p10.conversationId, false)
 		
 		if Conversation ~= nil then
@@ -530,7 +521,7 @@ local config1 = {
 			return
 		end
 	end,
-	[require(AppChat.Conversations.Actions.ConversationModerationTypeChanged).name] = function(p10, p11)
+	[ConversationModerationTypeChangedModule.name] = function(p10, p11)
 		-- upvalues: CryoModule (copy)
 		local ConversationId = p10.conversationId
 		local config = { moderationType = p10.moderationType }
@@ -544,7 +535,7 @@ local config1 = {
 			return
 		end
 	end,
-	[require(AppChat.Conversations.Actions.FriendConversationCreated).name] = function(p10, p11)
+	[FriendConversationCreatedModule.name] = function(p10, p11)
 		-- upvalues: FFlagAppChatAnyServerSideConversationSearchModule (copy), GetConversationSearchDataHydrationModule (copy)
 		if p10.oldFriendConversationId then
 			p11.removeConversation(p10.oldFriendConversationId)
@@ -553,7 +544,7 @@ local config1 = {
 			GetConversationSearchDataHydrationModule(false).invalidate()
 		end
 	end,
-	[require(AppChat.Actions.FriendshipDestroyed).name] = function(p10, p11)
+	[FriendshipDestroyedModule.name] = function(p10, p11)
 		-- upvalues: ConversationChannelsModule (copy)
 		local UserId2 = if p10.userId1 == "localUserId" then if p10.userId2 == "localUserId" then nil else p10.userId2 else p10.userId1
 		
@@ -563,10 +554,10 @@ local config1 = {
 			return
 		end
 	end,
-	[require(AppChat.Conversations.Actions.RequestPageConversations).name] = function(_, p10)
+	[RequestPageConversationsModule.name] = function(_, p10)
 		p10.setListStatus({ isFetchingConversations = true })
 	end,
-	[require(AppChat.Conversations.Actions.ReceivedPageConversations).name] = function(_, p10)
+	[ReceivedPageConversationsModule.name] = function(_, p10)
 		p10.setListStatus({ isFetchingConversations = false })
 	end,
 	[AppChatNetworkingModule.rodux.GetNewerMessages.Succeeded.name] = function(p10, p11)
@@ -583,16 +574,13 @@ local config1 = {
 			updateConversationLastUpdatedFromMessages(p11, ConversationId, Messages, shouldMarkConversationUnreadFromMessages(ConversationId, Messages))
 		end
 	end,
-	[require(AppChat.Conversations.Actions.ReceivedChannelsMigrationConflict).name] = function(_, p10)
+	[ReceivedChannelsMigrationConflictModule.name] = function(_, p10)
 		-- upvalues: GetConversationListStoreModule (copy)
 		p10.clear()
 		GetConversationListStoreModule(false).setLatestMessagesFetching(false)
 	end
 }
 
-if FFlagAppChatRefreshHistoryOnPush and not FFlagAppChatDerivedConversationLatestActivityModule then
-	config1[ReconciledPushHistoryModule.name] = handleReconciledPushHistory
-end
 return function(Callback, _)
 	-- upvalues: config1 (copy), GetConversationStoreModule (copy)
 	return function(p10)

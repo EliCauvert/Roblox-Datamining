@@ -3,11 +3,13 @@ local CoreGui = game:GetService("CoreGui")
 local ReactModule = require(CorePackages.Packages.React)
 local SignalsReactModule = require(CorePackages.Packages.SignalsReact)
 local NormalizeFontFaceFunction = require(CorePackages.Packages.Foundation).Utility.normalizeFontFace
+local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
 local _ = require(CorePackages.Workspace.Packages.LeaderboardStore)
 local GameTranslatorModule = require(CoreGui:WaitForChild("RobloxGui").Modules.GameTranslator)
 local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTranslator)
-local UseLayoutValuesFunction = require(CorePackages.Workspace.Packages.PlayerList).Common.useLayoutValues
+local UseLayoutValuesFunction = PlayerListModule.Common.useLayoutValues
 local UseStyleFunction = require(CorePackages.Packages.UIBlox).Core.Style.useStyle
+local FFlagEnableMobilePlayerListOnConsole = PlayerListModule.Flags.FFlagEnableMobilePlayerListOnConsole
 local config = {
 	showDivider = false,
 	showBackground = false,
@@ -18,7 +20,7 @@ local config = {
 }
 
 return ReactModule.memo(function(List)
-	-- upvalues: config (copy), UseLayoutValuesFunction (copy), UseStyleFunction (copy), ReactModule (copy), RobloxTranslatorModule (copy), NormalizeFontFaceFunction (copy), SignalsReactModule (copy), GameTranslatorModule (copy), CoreGui (copy), CorePackages (copy)
+	-- upvalues: config (copy), UseLayoutValuesFunction (copy), UseStyleFunction (copy), ReactModule (copy), RobloxTranslatorModule (copy), NormalizeFontFaceFunction (copy), FFlagEnableMobilePlayerListOnConsole (copy), SignalsReactModule (copy), GameTranslatorModule (copy), CoreGui (copy), CorePackages (copy)
 	local t = {}
 	
 	for i, value in pairs(config) do
@@ -45,7 +47,7 @@ return ReactModule.memo(function(List)
 			TextXAlignment = Enum.TextXAlignment.Left,
 			TextYAlignment = Enum.TextYAlignment.Center,
 			FontFace = NormalizeFontFaceFunction(UseStyleResult.Tokens.Typography.CaptionSmall.Font),
-			TextSize = UseLayoutValuesResult.TitleBarTextSize,
+			TextSize = if FFlagEnableMobilePlayerListOnConsole then UseLayoutValuesResult.TitleBarTextSize else UseStyleResult.Font.BaseSize * UseStyleResult.Font.Footer.RelativeSize,
 			TextTransparency = Transparency,
 			TextColor3 = CustomTextColor
 		}, {
@@ -64,7 +66,7 @@ return ReactModule.memo(function(List)
 				TextXAlignment = Enum.TextXAlignment.Center,
 				TextYAlignment = Enum.TextYAlignment.Center,
 				FontFace = NormalizeFontFaceFunction(UseStyleResult.Tokens.Typography.CaptionSmall.Font),
-				TextSize = UseLayoutValuesResult.TitleBarTextSize,
+				TextSize = if FFlagEnableMobilePlayerListOnConsole then UseLayoutValuesResult.TitleBarTextSize else UseStyleResult.Font.BaseSize * UseStyleResult.Font.Footer.RelativeSize,
 				TextTransparency = Transparency,
 				TextColor3 = CustomTextColor,
 				TextTruncate = Enum.TextTruncate.AtEnd

@@ -9,23 +9,20 @@ local UseUserDataValuesModule = require(UserList.Hooks.useUserDataValues)
 local UseRowCtaFromClientActionsModule = require(UserList.Hooks.useRowCtaFromClientActions)
 local UseContextualInfoFromSourceModule = require(UserList.Hooks.useContextualInfoFromSource)
 local BaseRowModule = require(script.Parent.BaseRow)
-local FFlagUserRowCtaAnalytics = require(Parent.SharedFlags).FFlagUserRowCtaAnalytics
-local UserProfilesModule = require(Parent.UserProfiles)
-local UseIsRobloxSubscriberFunction = UserProfilesModule.Hooks.useIsRobloxSubscriber
-local UseIsVerifiedFunction = UserProfilesModule.Hooks.useIsVerified
-local FFlagTrustedFriendStarEnabled = require(Parent.SharedFlags).FFlagTrustedFriendStarEnabled
+local UseIsRobloxSubscriberFunction = require(Parent.UserProfiles).Hooks.useIsRobloxSubscriber
+local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local ContextInfoTypes = EnumsModule.ContextInfoTypes
+local FFlagUserListCtaIntegrationEnabled = require(Parent.SharedFlags).FFlagUserListCtaIntegrationEnabled
 local FFlagUserListSurfaceExtensions = require(Parent.SharedFlags).FFlagUserListSurfaceExtensions
 local FFlagProfilePlatformSeededPymk = require(Parent.SharedFlags).FFlagProfilePlatformSeededPymk
 local FFlagUserListClientRowProps = require(Parent.SharedFlags).FFlagUserListClientRowProps
 
-local function v17() end
+local function v16() end
 
 local function UserRow(p1)
-	-- upvalues: UseUserDataValuesModule (copy), UseIsRobloxSubscriberFunction (copy), FFlagTrustedFriendStarEnabled (copy), UseIsVerifiedFunction (copy), FoundationModule (copy), ConvertToFoundationPresenceEnumFunction (copy), FFlagUserListClientRowProps (copy), ContextInfoTypes (copy), ReactModule (copy), BaseRowModule (copy), FFlagUserRowCtaAnalytics (copy), FFlagUserListSurfaceExtensions (copy), EnumsModule (copy), FFlagProfilePlatformSeededPymk (copy)
+	-- upvalues: UseUserDataValuesModule (copy), FFlagEnableBlackbirdCheck (copy), UseIsRobloxSubscriberFunction (copy), FoundationModule (copy), ConvertToFoundationPresenceEnumFunction (copy), FFlagUserListClientRowProps (copy), ContextInfoTypes (copy), ReactModule (copy), BaseRowModule (copy), FFlagUserListCtaIntegrationEnabled (copy), FFlagUserListSurfaceExtensions (copy), EnumsModule (copy), FFlagProfilePlatformSeededPymk (copy)
 	local UseUserDataValuesModuleResult = UseUserDataValuesModule(p1.entityId)
-	local IsShowInsignia: boolean = FFlagTrustedFriendStarEnabled and (p1.configs ~= nil and p1.configs.showInsignia == true)
-	local UseIsVerifiedResult = if FFlagTrustedFriendStarEnabled then UseIsVerifiedFunction(if IsShowInsignia then p1.entityId else nil) else nil
+	local UseIsRobloxSubscriberResult = if FFlagEnableBlackbirdCheck then UseIsRobloxSubscriberFunction(if p1.entityId then p1.entityId else nil) else nil
 	local NoConfigs = not p1.configs or p1.configs.showSubtitle == nil or p1.configs.showSubtitle
 	local Text = if UseUserDataValuesModuleResult.username == "" then nil else `@{UseUserDataValuesModuleResult.username}`
 	local Text1 = if NoConfigs then Text else nil
@@ -33,10 +30,6 @@ local function UserRow(p1)
 	
 	return ReactModule.createElement(BaseRowModule, {
 		userId = p1.entityId,
-		analytics = if FFlagUserRowCtaAnalytics then p1.analytics else nil,
-		analyticsIndex = if FFlagUserRowCtaAnalytics then p1.analyticsIndex else nil,
-		isSelfProfileCta = if FFlagUserRowCtaAnalytics then p1.isSelfProfileCta else nil,
-		onCtaActivated = if FFlagUserRowCtaAnalytics then p1.onCtaActivated else nil,
 		userPresenceType = if NoConfigs1 and p1.presence then ConvertToFoundationPresenceEnumFunction(p1.presence) else FoundationModule.Enums.UserPresence.None,
 		title = if UseUserDataValuesModuleResult.combinedName == "" then nil else UseUserDataValuesModuleResult.combinedName,
 		subtitle = Text1,
@@ -50,13 +43,11 @@ local function UserRow(p1)
 		primaryCta = p1.primaryCta,
 		secondaryCta = p1.secondaryCta,
 		shouldShowNewIndicator = p1.shouldShowNewIndicator,
-		ctaLoading = p1.ctaLoading,
+		ctaLoading = if FFlagUserListCtaIntegrationEnabled then p1.ctaLoading else nil,
 		trailingContent = p1.trailingContent,
 		layoutOrder = p1.layoutOrder,
 		trustedConnectionIndicatorEnabled = (not FFlagUserListSurfaceExtensions or not p1.configs or p1.configs.showTrustedFriendIndicator ~= false) and p1.layoutMode == EnumsModule.RowLayoutMode.Wide,
-		isRobloxSubscriber = UseIsRobloxSubscriberFunction(if p1.entityId then p1.entityId else nil),
-		showInsignia = if FFlagTrustedFriendStarEnabled and IsShowInsignia then true else nil,
-		isVerified = if FFlagTrustedFriendStarEnabled and IsShowInsignia then UseIsVerifiedResult else nil,
+		isRobloxSubscriber = if FFlagEnableBlackbirdCheck then UseIsRobloxSubscriberResult else nil,
 		disableRowActivation = if FFlagUserListSurfaceExtensions and p1.configs then p1.configs.disableRowActivation else nil,
 		textTruncation = if FFlagProfilePlatformSeededPymk and p1.configs then p1.configs.textTruncation else nil
 	})
@@ -82,13 +73,13 @@ local function renderUserRow(p1)
 end
 
 local function UserRowWithClientActions(Tbl)
-	-- upvalues: UseRowCtaFromClientActionsModule (copy), v17 (copy), renderUserRow (copy)
+	-- upvalues: UseRowCtaFromClientActionsModule (copy), v16 (copy), renderUserRow (copy)
 	local UseRowCtaFromClientActionsModuleResult = UseRowCtaFromClientActionsModule({
 		userId = Tbl.entityId,
 		primaryClientAction = Tbl.primaryClientAction,
 		secondaryClientAction = Tbl.secondaryClientAction,
 		onClientActionSuccess = Tbl.onClientActionSuccess,
-		showToast = Tbl.showToast or v17,
+		showToast = Tbl.showToast or v16,
 		friendshipOriginSourceType = Tbl.friendshipOriginSourceType
 	})
 	local Copy = table.clone(Tbl)

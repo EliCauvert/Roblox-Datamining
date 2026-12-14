@@ -7,24 +7,42 @@ else
 	local CryoModule = require(Parent.Cryo)
 	local DataHydrationModule = require(Parent.DataHydration)
 	local ReactModule = require(Parent.React)
-	local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
+	local RoactUtilsModule = require(Parent.RoactUtils)
+	local SetUserPresencesFunction = require(Parent.UserLib).Thunks.SetUserPresences
+	local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 	local UseEffectFunction = ReactModule.useEffect
+	local AppChatRealtimeExternal = require(AppChat.Logger):new("AppChat.RealtimeExternal")
+	local NetworkingPresenceModule = require(AppChat.Http.NetworkingPresence)
 	local ChatFriendshipDestroyedModule = require(AppChat.App.Thunks.ChatFriendshipDestroyed)
 	local ChatFriendshipCreatedModule = require(AppChat.App.Thunks.ChatFriendshipCreated)
-	local GetResult = DataHydrationModule.Presence.PresenceStore.get()
+	local FFlagAppChatPresenceStoreMigrationModule = require(AppChat.Flags.FFlagAppChatPresenceStoreMigration)
+	local GetResult = if FFlagAppChatPresenceStoreMigrationModule then DataHydrationModule.Presence.PresenceStore.get() else nil
 	local config = { localUserId = 0 }
 	
 	function ChatExternalEventReceiver(p1)
-		-- upvalues: CryoModule (copy), config (copy), UseDispatchFunction (copy), UseEffectFunction (copy), GetResult (copy), ChatFriendshipDestroyedModule (copy), ChatFriendshipCreatedModule (copy)
+		-- upvalues: CryoModule (copy), config (copy), UseDispatchFunction (copy), UseEffectFunction (copy), FFlagAppChatPresenceStoreMigrationModule (copy), GetResult (copy), NetworkingPresenceModule (copy), SetUserPresencesFunction (copy), AppChatRealtimeExternal (copy), ChatFriendshipDestroyedModule (copy), ChatFriendshipCreatedModule (copy)
 		local JoinResult = CryoModule.Dictionary.join(config, p1)
 		local UseDispatchResult = UseDispatchFunction()
 		UseEffectFunction(function()
-			-- upvalues: JoinResult (copy), CryoModule (upval), GetResult (upval)
+			-- upvalues: JoinResult (copy), CryoModule (upval), FFlagAppChatPresenceStoreMigrationModule (upval), GetResult (upval), UseDispatchResult (copy), NetworkingPresenceModule (upval), SetUserPresencesFunction (upval), AppChatRealtimeExternal (upval)
 			local PresenceBulkNotifications = JoinResult.robloxEventReceiver:observeEvent("PresenceBulkNotifications", function(p2)
-				-- upvalues: CryoModule (upval), GetResult (upval)
-				for _, value in CryoModule.List.map(p2, function(Player): string
+				-- upvalues: CryoModule (upval), FFlagAppChatPresenceStoreMigrationModule (upval), GetResult (upval), UseDispatchResult (upval), NetworkingPresenceModule (upval), SetUserPresencesFunction (upval), AppChatRealtimeExternal (upval)
+				local MapResult = CryoModule.List.map(p2, function(Player): string
 					return (tostring(Player.UserId))
-				end) do
+				end)
+				
+				if not FFlagAppChatPresenceStoreMigrationModule then
+					UseDispatchResult(NetworkingPresenceModule.GetPresencesFromUserIds.API(MapResult)):andThen(function(Result)
+						-- upvalues: UseDispatchResult (upval), SetUserPresencesFunction (upval)
+						UseDispatchResult(SetUserPresencesFunction(Result.responseBody.userPresences))
+					end):catch(function(Err)
+						-- upvalues: AppChatRealtimeExternal (upval)
+						AppChatRealtimeExternal:warning("NetworkingPresence failure in ChatExternalEventReceiver->PresenceBulkNotifications, Status: " .. tostring(Err))
+					end)
+					
+					return
+				end
+				for _, value in MapResult do
 					GetResult.RefreshPresenceByUserId(value)
 				end
 			end)

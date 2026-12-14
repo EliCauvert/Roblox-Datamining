@@ -13,6 +13,7 @@ local UseTelemetryModule = require(AppChat.Telemetry.useTelemetry)
 local ChatLandingTelemetryLayerModule = require(AppChat.Telemetry.Layers.ChatLandingTelemetryLayer)
 local GetConversationStoreModule = require(AppChat.Stores.GetConversationStore)
 local GetConversationViewModelStoreModule = require(AppChat.Stores.GetConversationViewModelStore)
+local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local FFlagAppChatUseActivationOnFocus = require(Parent.SharedFlags).FFlagAppChatUseActivationOnFocus
 local ConversationFocusActivationDelaySecondsModule = require(AppChat.Flags.conversationFocusActivationDelaySeconds)
 local FFlagDebugAppChatEnableDomLocatorsModule = require(AppChat.Flags.FFlagDebugAppChatEnableDomLocators)
@@ -24,12 +25,12 @@ local UseRelativeTimestampSignalBindingModule = require(script.Parent.useRelativ
 local NormalizeConversationForTelemetryModule = require(script.Parent.normalizeConversationForTelemetry)
 
 local function useSubscriptionBadgeVisibility(Callback, p1)
-	-- upvalues: ReactModule (copy), UserProfilesModule (copy), FFlagAppChatUseBindingConversationFacePileModule (copy), SignalsModule (copy), GetOtherParticipantsModule (copy)
+	-- upvalues: ReactModule (copy), UserProfilesModule (copy), FFlagEnableBlackbirdCheck (copy), FFlagAppChatUseBindingConversationFacePileModule (copy), SignalsModule (copy), GetOtherParticipantsModule (copy)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(false)
 	local GetResult = UserProfilesModule.Stores.UserProfileStore.get()
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: FFlagAppChatUseBindingConversationFacePileModule (upval), SignalsModule (upval), Callback (copy), p1 (copy), GetOtherParticipantsModule (upval), GetResult (copy), UseBindingResult2 (copy)
-		if not FFlagAppChatUseBindingConversationFacePileModule then return end
+		-- upvalues: FFlagEnableBlackbirdCheck (upval), FFlagAppChatUseBindingConversationFacePileModule (upval), SignalsModule (upval), Callback (copy), p1 (copy), GetOtherParticipantsModule (upval), GetResult (copy), UseBindingResult2 (copy)
+		if not FFlagEnableBlackbirdCheck or not FFlagAppChatUseBindingConversationFacePileModule then return end
 		local v1 = nil
 		local NamesByUserIds = nil
 		local IsHasRobloxSubscription = false

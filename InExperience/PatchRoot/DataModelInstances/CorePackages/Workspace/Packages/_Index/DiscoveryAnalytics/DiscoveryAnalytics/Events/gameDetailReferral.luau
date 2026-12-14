@@ -6,6 +6,7 @@ local CryoModule = require(Parent.Cryo)
 local GetPlatformTargetFunction = require(Parent.Analytics).getPlatformTarget
 local TModule = require(Parent.t)
 local DiscoveryEventErrorLogger = require(Parent.DiscoveryUtils).DiscoveryEventErrorLogger
+local FFlagEnableShareLinksInGameDetailEvent = require(Parent.SharedFlags).FFlagEnableShareLinksInGameDetailEvent
 local FFlagEnableTopSongsSort = require(Parent.SharedFlags).FFlagEnableTopSongsSort
 local FFlagLuaAppGameDetailEventMobileAdsId = require(Parent.SharedFlags).FFlagLuaAppGameDetailEventMobileAdsId
 local FFlagLuaAppMigrateGameEventsTelemetryService = require(Parent.SharedFlags).FFlagLuaAppMigrateGameEventsTelemetryService
@@ -47,8 +48,8 @@ local StrictInterfaceResult = TModule.strictInterface({
 	fromWhere = TModule.optional(TModule.string),
 	locale = TModule.optional(TModule.string),
 	conversationId = TModule.optional(TModule.number),
-	shareLinkType = TModule.optional(TModule.string),
-	shareLinkId = TModule.optional(TModule.string),
+	shareLinkType = if FFlagEnableShareLinksInGameDetailEvent then TModule.optional(TModule.string) else nil,
+	shareLinkId = if FFlagEnableShareLinksInGameDetailEvent then TModule.optional(TModule.string) else nil,
 	rowOnPage = TModule.optional(TModule.number),
 	appliedFilters = TModule.optional(TModule.string),
 	topicDataPosition = TModule.optional(TModule.number),
@@ -107,10 +108,7 @@ return function(p1, EventContext, Tbl)
 		Tbl.isAd = if Tbl.isAd == true then "true" elseif Tbl.isAd == false then "false" else nil
 		TelemetryService:LogEvent(Config, {
 			eventContext = EventContext,
-			standardizedFields = {
-				Enum.TelemetryStandardizedField.AddSessionInfo,
-				Enum.TelemetryStandardizedField.AddOsInfo
-			},
+			standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
 			customFields = Tbl,
 			legacyOverrideTargetForEventIngest = GetPlatformTargetFunction()
 		})
@@ -123,10 +121,7 @@ return function(p1, EventContext, Tbl)
 		Copy.isAd = if Copy.isAd == true then "true" elseif Copy.isAd == false then "false" else Copy.isAd
 		TelemetryService:LogEvent(Config1, {
 			eventContext = EventContext,
-			standardizedFields = {
-				Enum.TelemetryStandardizedField.AddSessionInfo,
-				Enum.TelemetryStandardizedField.AddOsInfo
-			},
+			standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
 			customFields = Copy,
 			legacyOverrideTargetForEventIngest = GetPlatformTargetFunction()
 		})

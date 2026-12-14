@@ -38,10 +38,7 @@ return function(p1, List, p2, p3, _)
 			lastUpdated = { 26, 6, 24 }
 		}, {
 			eventContext = p1.appPage,
-			standardizedFields = {
-				Enum.TelemetryStandardizedField.AddSessionInfo,
-				Enum.TelemetryStandardizedField.AddOsInfo
-			},
+			standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
 			customFields = {
 				absPositions = table.concat(List1, ","),
 				queryTexts = table.concat(List2, ","),

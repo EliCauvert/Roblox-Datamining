@@ -21,11 +21,7 @@ local Events = {
 		lastUpdated = { 2026, 7, 6 }
 	}
 }
-local StandardizedFields = {
-	Enum.TelemetryStandardizedField.AddPlaceId,
-	Enum.TelemetryStandardizedField.AddUniverseId,
-	Enum.TelemetryStandardizedField.AddPlaySessionId
-}
+local StandardizedFields = { "addPlaceId", "addUniverseId", "addPlaySessionId" }
 local WhatsNewTelemetryModule = {
 	Events = Events,
 	InteractionType = { IMPRESSION = 1, CLICK = 2, DISMISS = 3, SKIP = 4 },

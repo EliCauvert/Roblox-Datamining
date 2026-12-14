@@ -27,17 +27,11 @@ return function()
 			UseRefResult.current = true
 			TelemetryService:LogEvent(config1, {
 				customFields = {},
-				standardizedFields = {
-					Enum.TelemetryStandardizedField.AddOsInfo,
-					Enum.TelemetryStandardizedField.AddSessionInfo
-				}
+				standardizedFields = { "addSessionId", "addOSInfo", "addSessionInfo" }
 			})
 			TelemetryService:LogCounter(config, {
 				customFields = {},
-				standardizedFields = {
-					Enum.TelemetryStandardizedField.AddOsInfo,
-					Enum.TelemetryStandardizedField.AddSessionInfo
-				}
+				standardizedFields = { "addSessionId", "addOSInfo", "addSessionInfo" }
 			})
 		end
 	end, { UseLastInputModeResult, UseLastInputResult })

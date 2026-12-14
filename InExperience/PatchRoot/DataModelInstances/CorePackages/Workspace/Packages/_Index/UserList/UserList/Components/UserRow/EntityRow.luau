@@ -1,15 +1,15 @@
 ﻿local UserList = script:FindFirstAncestor("UserList")
 local Parent = UserList.Parent
 local ReactModule = require(Parent.React)
-local FFlagUserRowCtaAnalytics = require(Parent.SharedFlags).FFlagUserRowCtaAnalytics
 local EnumsModule = require(UserList.Common.Enums)
 local _ = require(UserList.Common.Types)
 local UserRowModule = require(script.Parent.UserRow)
 local ContactRowModule = require(script.Parent.ContactRow)
+local FFlagUserListCtaIntegrationEnabled = require(Parent.SharedFlags).FFlagUserListCtaIntegrationEnabled
 local FFlagUserListClientRowProps = require(Parent.SharedFlags).FFlagUserListClientRowProps
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), EnumsModule (copy), ContactRowModule (copy), FFlagUserRowCtaAnalytics (copy), UserRowModule (copy), FFlagUserListClientRowProps (copy)
+	-- upvalues: ReactModule (copy), EnumsModule (copy), ContactRowModule (copy), UserRowModule (copy), FFlagUserListCtaIntegrationEnabled (copy), FFlagUserListClientRowProps (copy)
 	local Entity = p1.entity
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), Entity (copy)
@@ -21,10 +21,6 @@ return ReactModule.memo(function(p1)
 	
 	return if Entity.type == EnumsModule.EntityType.Contact then ReactModule.createElement(ContactRowModule, {
 		entityId = Entity.id,
-		analytics = if FFlagUserRowCtaAnalytics then p1.analytics else nil,
-		analyticsIndex = if FFlagUserRowCtaAnalytics then p1.analyticsIndex else nil,
-		isSelfProfileCta = if FFlagUserRowCtaAnalytics then p1.isSelfProfileCta else nil,
-		onCtaActivated = if FFlagUserRowCtaAnalytics then p1.onCtaActivated else nil,
 		layoutMode = Compact,
 		onActivated = UseResult,
 		layoutOrder = p1.layoutOrder,
@@ -36,15 +32,11 @@ return ReactModule.memo(function(p1)
 		configs = p1.configs
 	}) else ReactModule.createElement(UserRowModule, {
 		entityId = Entity.id,
-		analytics = if FFlagUserRowCtaAnalytics then p1.analytics else nil,
-		analyticsIndex = if FFlagUserRowCtaAnalytics then p1.analyticsIndex else nil,
-		isSelfProfileCta = if FFlagUserRowCtaAnalytics then p1.isSelfProfileCta else nil,
-		onCtaActivated = if FFlagUserRowCtaAnalytics then p1.onCtaActivated else nil,
 		layoutMode = Compact,
 		onActivated = UseResult,
 		primaryCta = p1.primaryCta,
 		secondaryCta = p1.secondaryCta,
-		ctaLoading = p1.ctaLoading,
+		ctaLoading = if FFlagUserListCtaIntegrationEnabled then p1.ctaLoading else nil,
 		contextualInfo = p1.contextualInfo,
 		layoutOrder = p1.layoutOrder,
 		loadingState = p1.loadingState,

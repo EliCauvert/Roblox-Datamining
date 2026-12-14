@@ -9,6 +9,7 @@ local StatusCodesModule = require(Http.StatusCodes)
 local HttpCancellerModule = require(Http.NetworkLayers.HttpCanceller)
 local GreenlistedEndpointsForLoggingModule = require(Http.Logger.GreenlistedEndpointsForLogging)
 local MrRouterHeadersModule = require(Parent.MrRouterHeaders)
+local LuaAppHttpSupportNoContent = game:DefineFastFlag("LuaAppHttpSupportNoContent", false)
 local EnableRetryOnPrefetch401 = game:DefineFastFlag("EnableRetryOnPrefetch401", false)
 local None = Enum.HttpCachePolicy.None
 local config = {
@@ -70,16 +71,24 @@ function Module:start(Resolve, Reject)
 end
 
 function Module:processResponse(p1)
-	-- upvalues: StatusCodesModule (copy), HttpService (copy), FFlagDisableLegacyReportToDiagModule (copy), NetworkProfilerModule (copy), GreenlistedEndpointsForLoggingModule (copy)
-	local v1 = nil
-	local ResponseBody = nil
-	if p1.StatusCode == StatusCodesModule.NO_CONTENT then
-		v1 = true
-		ResponseBody = nil
+	-- upvalues: LuaAppHttpSupportNoContent (copy), StatusCodesModule (copy), HttpService (copy), FFlagDisableLegacyReportToDiagModule (copy), NetworkProfilerModule (copy), GreenlistedEndpointsForLoggingModule (copy)
+	local Success = nil
+	local Result = nil
+	if LuaAppHttpSupportNoContent then
+		local v1 = nil
+		local v2 = nil
+		if p1.StatusCode == StatusCodesModule.NO_CONTENT then
+			v1 = true
+			v2 = nil
+		else
+			v1, v23 = pcall(HttpService.JSONDecode, HttpService, p1.Body)
+		end
+		Success = v1
+		Result = v2
 	else
-		v1, ResponseBody = pcall(HttpService.JSONDecode, HttpService, p1.Body)
+		Success, Result = pcall(HttpService.JSONDecode, HttpService, p1.Body)
 	end
-	if not v1 then
+	if not Success then
 		self.reject({ isJSONValid = false, HttpError = Enum.HttpError.OK })
 		
 		return
@@ -99,8 +108,8 @@ function Module:processResponse(p1)
 		requestUrl = self.internalOptions.Url,
 		responseTimeMs = p1.Stats.RoundTripTime * 1000,
 		isJSONValid = true,
-		ResponseBody,
-		responseBody = ResponseBody,
+		Result,
+		responseBody = Result,
 		responseStats = p1.Stats,
 		responseSize = if p1.Body and typeof(p1.Body) == "string" then #p1.Body else 0
 	})

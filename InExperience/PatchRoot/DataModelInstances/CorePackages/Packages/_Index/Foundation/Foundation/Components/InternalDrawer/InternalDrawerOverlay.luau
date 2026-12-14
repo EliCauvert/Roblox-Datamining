@@ -8,9 +8,6 @@ local BackdropModule = require(Foundation.Components.Backdrop)
 local ConstantsModule = require(Foundation.Constants)
 local OnCloseCallbackReasonModule = require(Foundation.Enums.OnCloseCallbackReason)
 local ElevationOwnerScope = require(Foundation.Providers.Elevation.ElevationProvider).ElevationOwnerScope
-local FlagsModule = require(Foundation.Utility.Flags)
-local TransientOwnerScopeModule = require(Foundation.Providers.Spatial.TransientOwnerScope)
-local _ = require(Foundation.Providers.Spatial.useTransientSlot)
 local InternalDrawerDismissSwipeModule = require(script.Parent.InternalDrawerDismissSwipe)
 local ScrollViewModule = require(Foundation.Components.ScrollView)
 local StateLayerAffordanceModule = require(Foundation.Enums.StateLayerAffordance)
@@ -39,7 +36,7 @@ local function _(Callback: (any) -> (), Current)
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Callback)
-	-- upvalues: UseOverlayModule (copy), UseTokensModule (copy), UseInternalDrawerVariantsModule (copy), InternalDrawerShadowModule (copy), UsePreferencesModule (copy), UseSurfaceWidthModule (copy), InternalDrawerSideModule (copy), ReactModule (copy), InternalDrawerOpenPhaseModule (copy), UseAnimatedBindingFunction (copy), DrawerMotionModule (copy), InternalDrawerBackdropModule (copy), OnCloseCallbackReasonModule (copy), ReactRobloxModule (copy), ViewModule (copy), FlagsModule (copy), StateLayerAffordanceModule (copy), DashModule (copy), ConstantsModule (copy), TransientOwnerScopeModule (copy), ElevationOwnerScope (copy), ScrollViewModule (copy), BackdropModule (copy), InternalDrawerDismissSwipeModule (copy)
+	-- upvalues: UseOverlayModule (copy), UseTokensModule (copy), UseInternalDrawerVariantsModule (copy), InternalDrawerShadowModule (copy), UsePreferencesModule (copy), UseSurfaceWidthModule (copy), InternalDrawerSideModule (copy), ReactModule (copy), InternalDrawerOpenPhaseModule (copy), UseAnimatedBindingFunction (copy), DrawerMotionModule (copy), InternalDrawerBackdropModule (copy), OnCloseCallbackReasonModule (copy), ReactRobloxModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), DashModule (copy), ConstantsModule (copy), ElevationOwnerScope (copy), ScrollViewModule (copy), BackdropModule (copy), InternalDrawerDismissSwipeModule (copy)
 	local UseOverlayModuleResult = UseOverlayModule()
 	local UseTokensModuleResult = UseTokensModule()
 	local UseInternalDrawerVariantsModuleResult = UseInternalDrawerVariantsModule(p1.layout, p1.side)
@@ -183,7 +180,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Callback)
 		tag = "size-full",
 		Visible = p1.openPhase ~= InternalDrawerOpenPhaseModule.Pressed,
 		ZIndex = Elevation.zIndex,
-		ref = if FlagsModule.FoundationSpatialModelV2 then Elevation.rootRef else nil,
 		testId = `{p1.testId}--container`
 	}, {
 		Surface = ReactModule.createElement(ViewModule, {
@@ -203,9 +199,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Callback)
 				tag = "col size-full",
 				padding = Config,
 				testId = `{p1.testId}--column`
-			}, ReactModule.createElement(if FlagsModule.FoundationSpatialModelV2 then TransientOwnerScopeModule else ElevationOwnerScope, {
-				owner = if FlagsModule.FoundationSpatialModelV2 then Elevation.owner else Elevation
-			}, {
+			}, ReactModule.createElement(ElevationOwnerScope, { owner = Elevation }, {
 				Header = if p1.header == nil then nil else ReactModule.createElement(ViewModule, {
 					LayoutOrder = 1,
 					tag = "col size-full-0 auto-y",

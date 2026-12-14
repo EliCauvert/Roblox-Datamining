@@ -15,17 +15,12 @@ local ConversationModule = require(AppChat.Models.Conversation)
 local ConversationRoduxSeedModule = require(AppChat.Utils.ConversationRoduxSeed)
 local IsFriendsPlaceholderConversationFunction = ConversationRoduxSeedModule.isFriendsPlaceholderConversation
 local FFlagAppChatShowOSAOnPageEntry = SharedFlagsModule.FFlagAppChatShowOSAOnPageEntry
-local FFlagAppChatRefreshHistoryOnPush = SharedFlagsModule.FFlagAppChatRefreshHistoryOnPush
 
-local function evaluateAndShowGate(p1, p2, Callback)
-	-- upvalues: FFlagAppChatRefreshHistoryOnPush (copy), ShouldShowU13ChatOptInForConversationModule (copy), ConversationModule (copy), ConstantsModule (copy), ShouldShowOSAForConversationModule (copy), GetOverlayStoreModule (copy), LoggerModule (copy), OverlayTypesModule (copy), HttpService (copy), RemovedConversationModule (copy)
+local function evaluateAndShowGate(p1, p2)
+	-- upvalues: ShouldShowU13ChatOptInForConversationModule (copy), ConversationModule (copy), ConstantsModule (copy), ShouldShowOSAForConversationModule (copy), GetOverlayStoreModule (copy), LoggerModule (copy), OverlayTypesModule (copy), HttpService (copy), RemovedConversationModule (copy)
 	local ConversationId = p1.conversationId
 	local DispatchFunction = p1.dispatch
-	local OnAccepted: () -> () = if FFlagAppChatRefreshHistoryOnPush and Callback then function()
-		-- upvalues: p1 (copy), Callback (copy)
-		p1.onAccepted()
-		Callback()
-	end else p1.onAccepted
+	local OnAcceptedFunction: () -> () = p1.onAccepted
 	local OnDeclinedFunction = p1.onDeclined
 	local ChatOptInInfoCard = nil
 	local ShouldShowU13ChatOptInForConversationModule1 = ShouldShowU13ChatOptInForConversationModule(p2)
@@ -46,9 +41,9 @@ local function evaluateAndShowGate(p1, p2, Callback)
 			impressionId = HttpService:GenerateGUID(false),
 			modalVariant = ChatOptInInfoCard,
 			onJoin = function()
-				-- upvalues: OverlayStoreModule (copy), OnAccepted (copy)
+				-- upvalues: OverlayStoreModule (copy), OnAcceptedFunction (copy)
 				OverlayStoreModule.dismissOverlay()
-				OnAccepted()
+				OnAcceptedFunction()
 			end,
 			onDecline = function()
 				-- upvalues: ConversationId (copy), p2 (copy), ConversationModule (upval), DispatchFunction (copy), RemovedConversationModule (upval), OverlayStoreModule (copy), OnDeclinedFunction (copy)
@@ -71,7 +66,7 @@ local function evaluateAndShowGate(p1, p2, Callback)
 		
 		return
 	else
-		OnAccepted()
+		OnAcceptedFunction()
 	end
 end
 
@@ -100,7 +95,7 @@ local _ = function(Callback: (any) -> (), p1)
 end
 
 return function(p1)
-	-- upvalues: FFlagAppChatShowOSAOnPageEntry (copy), GetConversationStoreModule (copy), ConversationRoduxSeedModule (copy), ReceivedConversationModule (copy), IsFriendsPlaceholderConversationFunction (copy), evaluateAndShowGate (copy), FetchLatestConversationDetailsModule (copy), FFlagAppChatRefreshHistoryOnPush (copy), LoggerModule (copy)
+	-- upvalues: FFlagAppChatShowOSAOnPageEntry (copy), GetConversationStoreModule (copy), ConversationRoduxSeedModule (copy), ReceivedConversationModule (copy), IsFriendsPlaceholderConversationFunction (copy), evaluateAndShowGate (copy), FetchLatestConversationDetailsModule (copy), LoggerModule (copy)
 	local ConversationId = p1.conversationId
 	local DispatchFunction = p1.dispatch
 	local OnAcceptedFunction: () -> () = p1.onAccepted
@@ -138,14 +133,14 @@ return function(p1)
 		
 		return
 	else
-		DispatchFunction(FetchLatestConversationDetailsModule(ConversationId)):andThen(function(Result)
-			-- upvalues: evaluateAndShowGate (upval), p1 (copy), DispatchFunction (copy), ConversationId (copy), FFlagAppChatRefreshHistoryOnPush (upval)
+		DispatchFunction(FetchLatestConversationDetailsModule(ConversationId)):andThen(function()
+			-- upvalues: evaluateAndShowGate (upval), p1 (copy), DispatchFunction (copy), ConversationId (copy)
 			local Conversation = nil
 			DispatchFunction(function(p2)
 				-- upvalues: Conversation (ref), ConversationId (copy)
 				Conversation = p2:getState().ChatAppReducer.Conversations[ConversationId]
 			end)
-			evaluateAndShowGate(p1, Conversation, if FFlagAppChatRefreshHistoryOnPush and Result then p1.afterAcceptedWithDetails else nil)
+			evaluateAndShowGate(p1, Conversation)
 		end):catch(function(Err)
 			-- upvalues: LoggerModule (upval), ConversationId (copy), p1 (copy)
 			LoggerModule:warning("[OSA Gate] Error fetching conversation details for {}: {}", ConversationId, (tostring(Err)))

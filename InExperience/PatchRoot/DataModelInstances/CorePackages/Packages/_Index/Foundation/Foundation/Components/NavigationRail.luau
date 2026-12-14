@@ -1,3 +1,1 @@
-﻿local _ = require(script.useNavigationRailCollapse)
-
-return (require(script.NavigationRail))
+﻿return (require(script.NavigationRail))

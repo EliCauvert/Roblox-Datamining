@@ -7,13 +7,14 @@ local _ = require(Foundation.Enums.IconSize)
 local RadiusModule = require(Foundation.Enums.Radius)
 local _ = require(Foundation.Utility.composeStyleVariant)
 local _ = require(Foundation.Providers.Style.Tokens)
+local FlagsModule = require(Foundation.Utility.Flags)
 
 return function(p1)
-	-- upvalues: InputSizeModule (copy), InputVariantModule (copy), DashModule (copy), RadiusModule (copy)
+	-- upvalues: FlagsModule (copy), InputSizeModule (copy), InputVariantModule (copy), DashModule (copy), RadiusModule (copy)
 	return {
 		common = {
 			container = {
-				fgStyle = p1.Color.Shift.Shift_200,
+				fgStyle = if FlagsModule.FoundationFixColorOnScrubbableNumberInput then p1.Color.Shift.Shift_200 else nil,
 				strokeStyle = p1.Color.Stroke.Emphasis,
 				strokeThickness = p1.Stroke.Standard
 			}
@@ -28,7 +29,7 @@ return function(p1)
 			[InputVariantModule.Standard] = {},
 			[InputVariantModule.Contrast] = {
 				container = {
-					fgStyle = p1.Color.Shift.Shift_300,
+					fgStyle = if FlagsModule.FoundationFixColorOnScrubbableNumberInput then p1.Color.Shift.Shift_300 else nil,
 					bgStyle = p1.Color.Shift.Shift_200,
 					strokeStyle = DashModule.None
 				}

@@ -1,1 +1,0 @@
-﻿return { Auto = "Auto", Default = "Default", Compact = "Compact" }

@@ -14,7 +14,7 @@ local config = {
 	throttlingPercentage = game:DefineFastInt("GameJoinFriendsInGameThrottleHundrethsPercent", 10000),
 	lastUpdated = { 26, 4, 29 }
 }
-local StandardizedFields = { Enum.TelemetryStandardizedField.AddSessionInfo }
+local StandardizedFields = { "addSessionInfo" }
 
 return function(CustomFields, EventContext)
 	-- upvalues: StrictInterfaceResult (copy), DiscoveryEventErrorLogger (copy), TelemetryService (copy), config (copy), StandardizedFields (copy)

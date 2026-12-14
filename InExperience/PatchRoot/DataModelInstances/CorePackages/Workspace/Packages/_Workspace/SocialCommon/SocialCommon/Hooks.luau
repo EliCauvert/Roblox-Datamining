@@ -7,5 +7,5 @@
 	useRecommendationContextualInfoDisplay = require(script.useRecommendationContextualInfoDisplay),
 	useGetPersonalizationSettingItem = require(script.useGetPersonalizationSettingItem),
 	useGetRatingDisplayByUniverseId = require(script.useGetRatingDisplayByUniverseId),
-	useGetFullRatingIcon = require(script.useGetFullRatingIcon)
+	useGetMinimizedRatingIcon = require(script.useGetMinimizedRatingIcon)
 }

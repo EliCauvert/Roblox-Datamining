@@ -21,10 +21,11 @@ return {
 	logAction = function(Action, p1)
 		-- upvalues: TelemetryService (ref), config (copy), config1 (copy)
 		local StandardizedFields = {
-			Enum.TelemetryStandardizedField.AddPlaceId,
-			Enum.TelemetryStandardizedField.AddUniverseId,
-			Enum.TelemetryStandardizedField.AddSessionInfo,
-			Enum.TelemetryStandardizedField.AddPlaySessionId
+			"addPlaceId",
+			"addUniverseId",
+			"addSessionInfo",
+			"addSessionId",
+			"addPlaySessionId"
 		}
 		local CustomFields = { action = Action }
 		

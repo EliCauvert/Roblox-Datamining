@@ -1,7 +1,9 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local Composer = require(Parent.AppBlox).Composer
+local FFlagBuildExperienceAnswerFormModule = require(BuildExperience.Flags.FFlagBuildExperienceAnswerForm)
+local Composer = if FFlagBuildExperienceAnswerFormModule then require(Parent.AppBlox).Composer else FoundationModule.TextInput
 local List = FoundationModule.List
 local View = FoundationModule.View
 local Text = FoundationModule.Text
@@ -9,44 +11,44 @@ local Divider = FoundationModule.Divider
 local IconButton = FoundationModule.IconButton
 
 return function(Frame)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), List (copy), View (copy), Divider (copy), IconButton (copy), Composer (copy), Text (copy)
-	local UseTokensResult = FoundationModule.Hooks.useTokens()
+	-- upvalues: FFlagBuildExperienceAnswerFormModule (copy), FoundationModule (copy), ReactModule (copy), List (copy), View (copy), Divider (copy), IconButton (copy), Composer (copy), Text (copy)
+	local UseTokensResult = if FFlagBuildExperienceAnswerFormModule then FoundationModule.Hooks.useTokens() else nil
 	local IsIsReadOnly = Frame.isReadOnly == true
 	local IsSubmitting = Frame.isSubmitting or IsIsReadOnly
 	local Elements = {}
 	
 	for LayoutOrder, option in Frame.options do
-		Elements[option.id] = ReactModule.createElement(View, {
-			tag = "col size-full-0 auto-y radius-medium",
+		local Element = ReactModule.createElement(List.Item, {
+			title = option.title,
+			description = option.description,
 			LayoutOrder = LayoutOrder,
+			testId = `AnswerForm.Option.{option.id}`,
+			trailing = if Frame.isMultiSelect then ReactModule.createElement(FoundationModule.Checkbox, {
+				label = "",
+				Selectable = false,
+				isChecked = option.isSelected,
+				isDisabled = IsSubmitting,
+				onActivated = option.onActivated
+			}) else nil
+		})
+		Elements[option.id] = ReactModule.createElement(View, {
+			LayoutOrder = LayoutOrder,
+			tag = {
+				["size-full-0 auto-y radius-medium"] = true,
+				col = FFlagBuildExperienceAnswerFormModule
+			},
 			onActivated = option.onActivated,
 			isDisabled = IsSubmitting,
 			selection = { Selectable = not IsSubmitting }
 		}, {
-			Item = ReactModule.createElement(View, {
+			Item = if FFlagBuildExperienceAnswerFormModule then ReactModule.createElement(View, {
 				LayoutOrder = 1,
 				tag = "size-full-0 auto-y padding-x-large"
-			}, (ReactModule.createElement(List.Item, {
-				title = option.title,
-				description = option.description,
-				LayoutOrder = LayoutOrder,
-				testId = `AnswerForm.Option.{option.id}`,
-				trailing = if Frame.isMultiSelect then ReactModule.createElement(FoundationModule.Checkbox, {
-					label = "",
-					Selectable = false,
-					isChecked = option.isSelected,
-					isDisabled = IsSubmitting,
-					onActivated = option.onActivated
-				}) elseif option.isSelected then ReactModule.createElement(FoundationModule.Icon, {
-					name = FoundationModule.Enums.IconName.Check,
-					style = UseTokensResult.Color.Content.Emphasis,
-					testId = `AnswerForm.OptionSelected.{option.id}`
-				}) else nil
-			}))),
-			Divider = ReactModule.createElement(Divider, {
+			}, Element) else Element,
+			Divider = if FFlagBuildExperienceAnswerFormModule then ReactModule.createElement(Divider, {
 				LayoutOrder = 2,
 				testId = `AnswerForm.OptionDivider.{option.id}`
-			})
+			}) else nil
 		})
 	end
 	local Element = ReactModule.createElement(IconButton, {
@@ -59,19 +61,19 @@ return function(Frame)
 		onActivated = Frame.onStop
 	})
 	local Element1 = ReactModule.createElement(Composer, {
-		LayoutOrder = 1,
 		label = "",
 		placeholder = "",
-		maxLines = 5,
 		testId = "AnswerForm.CustomInput",
+		LayoutOrder = if FFlagBuildExperienceAnswerFormModule then 1 else #Frame.options + 1,
 		text = Frame.customTextBinding or Frame.customText,
 		onChanged = Frame.onCustomChanged,
 		isDisabled = IsSubmitting,
 		width = UDim.new(1, 0),
-		size = FoundationModule.Enums.InputSize.Medium,
+		maxLines = if FFlagBuildExperienceAnswerFormModule then 5 else nil,
+		size = if FFlagBuildExperienceAnswerFormModule then FoundationModule.Enums.InputSize.Medium else FoundationModule.Enums.InputSize.Large,
 		variant = FoundationModule.Enums.InputVariant.Utility
 	})
-	Elements.Custom = if Frame.isCustom then ReactModule.createElement(View, {
+	Elements.Custom = if Frame.isCustom then if FFlagBuildExperienceAnswerFormModule then ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y",
 		testId = "AnswerForm.CustomRow",
 		LayoutOrder = #Frame.options + 1,
@@ -79,7 +81,7 @@ return function(Frame)
 			top = UDim.new(0, UseTokensResult.Size.Size_150),
 			bottom = UDim.new(0, UseTokensResult.Size.Size_150)
 		}
-	}, { Input = Element1 }) else ReactModule.createElement(View, {
+	}, { Input = Element1 }) else Element1 else ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y padding-large",
 		testId = "AnswerForm.Custom",
 		LayoutOrder = #Frame.options + 1,
@@ -87,8 +89,12 @@ return function(Frame)
 		isDisabled = IsSubmitting
 	}, {
 		Label = ReactModule.createElement(Text, {
-			tag = "size-full-0 auto-y text-wrap text-align-x-left text-body-medium content-default",
-			Text = Frame.customLabel
+			Text = Frame.customLabel,
+			tag = {
+				["size-full-0 auto-y text-wrap text-align-x-left"] = true,
+				["text-body-medium content-default"] = FFlagBuildExperienceAnswerFormModule,
+				["text-title-small content-emphasis"] = not FFlagBuildExperienceAnswerFormModule
+			}
 		})
 	})
 	
@@ -107,7 +113,7 @@ return function(Frame)
 				tag = "fill auto-y text-title-medium text-wrap text-align-x-left content-emphasis",
 				Text = Frame.title
 			}),
-			Close = ReactModule.createElement(View, {
+			Close = if FFlagBuildExperienceAnswerFormModule then ReactModule.createElement(View, {
 				LayoutOrder = 2,
 				testId = "AnswerForm.CloseSlot",
 				Size = UDim2.fromOffset(UseTokensResult.Size.Size_600, UseTokensResult.Size.Size_800)
@@ -116,7 +122,7 @@ return function(Frame)
 					tag = "position-center-center anchor-center-center",
 					Size = UDim2.fromOffset(UseTokensResult.Size.Size_800, UseTokensResult.Size.Size_800)
 				}, { Button = Element })
-			})
+			}) else Element
 		}),
 		HeaderDivider = ReactModule.createElement(Divider, { LayoutOrder = 2 }),
 		Body = ReactModule.createElement(View, {
@@ -126,8 +132,11 @@ return function(Frame)
 		}, {
 			Options = ReactModule.createElement(List.Root, {
 				LayoutOrder = 1,
-				hasDivider = false,
-				isContained = { isContained = false, hasMargin = false }
+				hasDivider = not FFlagBuildExperienceAnswerFormModule and { hasDivider = true, isInset = false },
+				isContained = {
+					isContained = false,
+					hasMargin = not FFlagBuildExperienceAnswerFormModule
+				}
 			}, Elements)
 		}),
 		Error = if Frame.errorText == nil then nil else ReactModule.createElement(Text, {
@@ -146,17 +155,6 @@ return function(Frame)
 				tag = "position-center-center anchor-center-center auto-xy text-body-medium content-default",
 				Text = Frame.progressText
 			}),
-			Back = if Frame.showBack then ReactModule.createElement(IconButton, {
-				isCircular = true,
-				testId = "AnswerForm.Back",
-				icon = FoundationModule.Enums.IconName.ArrowLargeLeft,
-				size = FoundationModule.Enums.InputSize.Small,
-				variant = FoundationModule.Enums.ButtonVariant.Utility,
-				Position = UDim2.new(0, Frame.footerInset, 0.5, 0),
-				AnchorPoint = Vector2.new(0, 0.5),
-				isDisabled = Frame.isBackDisabled,
-				onActivated = Frame.onBack
-			}) else nil,
 			Forward = if Frame.showForward then ReactModule.createElement(IconButton, {
 				isCircular = true,
 				testId = "AnswerForm.Forward",

@@ -15,6 +15,7 @@ local ThumbnailType = FoundationModule.Enums.ThumbnailType
 local ThumbnailSize = FoundationModule.Enums.ThumbnailSize
 local Image = FoundationModule.Image
 local View = FoundationModule.View
+local PeopleServiceModule = require(Parent.PeopleService)
 local PersonButtonConfigsModule = require(PeopleReactView.Configs.PersonButtonConfigs)
 local UseGetPeopleServiceModule = require(PeopleReactView.Hooks.useGetPeopleService)
 local UseIsComponentInputEndedModule = require(PeopleReactView.Hooks.useIsComponentInputEnded)
@@ -23,13 +24,14 @@ local ConnectButtonModule = require(PeopleReactView.Components.Card.ConnectButto
 local FFlagSideSheetOpenPeoplePage = require(Parent.SharedFlags).FFlagSideSheetOpenPeoplePage
 local FFlagPeoplePageAvatarBackgroundModule = require(PeopleReactView.Flags.FFlagPeoplePageAvatarBackground)
 local UseAvatarBackgroundImageModule = if FFlagPeoplePageAvatarBackgroundModule then require(PeopleReactView.Hooks.useAvatarBackgroundImage) else nil
+local GetFFlagPeoplePageLazyRenderCardsFunction = PeopleServiceModule.getService("Flags").GetFFlagPeoplePageLazyRenderCards
 local PeoplePageFixCardMenuZIndex = game:DefineFastFlag("PeoplePageFixCardMenuZIndex", false)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), UsePreferredInputFunction (copy), UseLastInputModeFunction (copy), UseGetPeopleServiceModule (copy), PersonButtonConfigsModule (copy), FFlagPeoplePageAvatarBackgroundModule (copy), UseAvatarBackgroundImageModule (copy), SignalsReactModule (copy), FFlagSideSheetOpenPeoplePage (copy), UseIsComponentInputEndedModule (copy), ControlState (copy), Input (copy), View (copy), StateLayerAffordance (copy), Image (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), PeoplePageFixCardMenuZIndex (copy), CardMenuModule (copy), ConnectButtonModule (copy), InputSize (copy)
+	-- upvalues: ReactModule (copy), GetFFlagPeoplePageLazyRenderCardsFunction (copy), UsePreferredInputFunction (copy), UseLastInputModeFunction (copy), UseGetPeopleServiceModule (copy), PersonButtonConfigsModule (copy), FFlagPeoplePageAvatarBackgroundModule (copy), UseAvatarBackgroundImageModule (copy), SignalsReactModule (copy), FFlagSideSheetOpenPeoplePage (copy), UseIsComponentInputEndedModule (copy), ControlState (copy), Input (copy), View (copy), StateLayerAffordance (copy), Image (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), PeoplePageFixCardMenuZIndex (copy), CardMenuModule (copy), ConnectButtonModule (copy), InputSize (copy)
 	local UseRefResult = ReactModule.useRef(nil)
-	local UsePreferredInputResult = UsePreferredInputFunction()
-	local UseLastInputModeResult = UseLastInputModeFunction()
+	local UsePreferredInputResult = if GetFFlagPeoplePageLazyRenderCardsFunction() then nil else UsePreferredInputFunction()
+	local UseLastInputModeResult = if GetFFlagPeoplePageLazyRenderCardsFunction() then nil else UseLastInputModeFunction()
 	local Constants = UseGetPeopleServiceModule("Constants")
 	local PeopleVoiceChatStore = UseGetPeopleServiceModule("PeopleVoiceChatStore")
 	local PersonButtonConfigsModuleResult = PersonButtonConfigsModule(p1.person.UserId)
@@ -111,14 +113,13 @@ return ReactModule.memo(function(p1)
 					UseStateResult2_1(Hover == ControlState.Hover)
 				end, {}),
 				Visible = ReactModule.useMemo(function()
-					-- upvalues: UseStateResult (copy), UseStateResult3 (copy), UseSignalStateResult (copy), UseLastInputModeResult (copy), UsePreferredInputResult (copy), Input (upval)
-					return UseStateResult or (UseStateResult3 or (UseSignalStateResult or (UseLastInputModeResult == "Focus" or UsePreferredInputResult ~= Input.Pointer)))
+					-- upvalues: GetFFlagPeoplePageLazyRenderCardsFunction (upval), p1 (copy), UseLastInputModeResult (copy), UsePreferredInputResult (copy), Input (upval), UseStateResult (copy), UseStateResult3 (copy), UseSignalStateResult (copy)
+					local ShouldShowMenu = if GetFFlagPeoplePageLazyRenderCardsFunction() then p1.shouldShowMenu else UseLastInputModeResult == "Focus" or UsePreferredInputResult ~= Input.Pointer
+					
+					return UseStateResult or (UseStateResult3 or (UseSignalStateResult or ShouldShowMenu))
 				end, {
-					UseStateResult,
-					UseStateResult3,
-					UseSignalStateResult,
-					UsePreferredInputResult,
-					UseLastInputModeResult
+					UseStateResult, UseStateResult3, UseSignalStateResult, UsePreferredInputResult,
+					UseLastInputModeResult, p1.shouldShowMenu
 				})
 			}, {
 				CardMenu = ReactModule.createElement(CardMenuModule, { person = p1.person, onIsOpenChanged = UseStateResult2_2 })

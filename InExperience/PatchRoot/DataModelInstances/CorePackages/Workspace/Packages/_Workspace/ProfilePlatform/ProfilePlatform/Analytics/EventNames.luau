@@ -1,7 +1,6 @@
 ﻿return {
 	ProfileLoadingStageTime = "ProfileLoadingStageTime",
 	ProfileLoadingStage = "ProfileLoadingStage",
-	ProfileAvatarLoaded = "ProfileAvatarLoaded",
 	ProfileInExperienceUserLoadingStage = "ProfileInExperienceUserLoadingStage",
 	ProfilePlatformPageReloaded = "ProfilePlatformPageReloaded",
 	ProfilePageLazyLoaded = "ProfilePageLazyLoaded",
@@ -59,7 +58,6 @@
 	FollowingsButton = "ProfileFollowingsButton",
 	MutualFriendsButton = "ProfileMutualFriendsButton",
 	ViewPlayerProfileButton = "ProfileViewPlayerProfileButton",
-	ViewMoreButton = "ProfileViewMoreButton",
 	ContextualMenuButton = "ProfileContextualMenuButton",
 	GameDetailsButton = "ProfileGameDetailsButton",
 	EditDisplayNameButton = "ProfileEditDisplayNameButton",

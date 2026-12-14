@@ -1,5 +1,6 @@
 ﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
+local DashModule = require(Parent.Dash)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local RoactNetworking = require(Parent.RoactServiceTags).RoactNetworking
@@ -26,11 +27,12 @@ local TelemetryEventType = AnalyticsServiceModule.TelemetryEventType
 local UnblockUserFunction = UserBlockModule.unblockUser
 local UseAbuseReportAnalyticsFunction = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext).useAbuseReportAnalytics
 local UseLayoutSlotsFunction = require(GenericAbuseReporting.BeduiV2.Components.LayoutSlots).useLayoutSlots
+local FFlagAbuseReportImproveErrorEventsModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportImproveErrorEvents)
 local FFlagAbuseReportOptimisticBlockToggleModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportOptimisticBlockToggle)
 local FFlagSupportSubmissionOnAllReportNodes = SharedFlagsModule.FFlagSupportSubmissionOnAllReportNodes
 
 local function useBlockToggle(BlockToggle)
-	-- upvalues: ReactModule (copy), FFlagAbuseReportOptimisticBlockToggleModule (copy), UseAbuseReportAnalyticsFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), IsBlockedUserFunction (copy), TelemetryEventType (copy), FormatErrorDetailForAnalyticsFunction (copy), UnblockUserFunction (copy), BlockUserFunction (copy)
+	-- upvalues: ReactModule (copy), FFlagAbuseReportOptimisticBlockToggleModule (copy), UseAbuseReportAnalyticsFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), IsBlockedUserFunction (copy), TelemetryEventType (copy), FFlagAbuseReportImproveErrorEventsModule (copy), FormatErrorDetailForAnalyticsFunction (copy), DashModule (copy), UnblockUserFunction (copy), BlockUserFunction (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(if BlockToggle then "Loading" else "Hidden")
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 	local IsBlockRequestInFlight = nil
@@ -42,17 +44,19 @@ local function useBlockToggle(BlockToggle)
 	local SendEventFunction = UseAbuseReportAnalyticsFunction().sendEvent
 	local UseRoactServiceResult = UseRoactServiceFunction(RoactNetworking)
 	ReactModule.useEffect(function()
-		-- upvalues: BlockToggle (copy), IsBlockedUserFunction (upval), UseRoactServiceResult (copy), UseStateResult2 (copy), SendEventFunction (copy), TelemetryEventType (upval), FormatErrorDetailForAnalyticsFunction (upval)
+		-- upvalues: BlockToggle (copy), IsBlockedUserFunction (upval), UseRoactServiceResult (copy), UseStateResult2 (copy), SendEventFunction (copy), TelemetryEventType (upval), FFlagAbuseReportImproveErrorEventsModule (upval), FormatErrorDetailForAnalyticsFunction (upval), DashModule (upval)
 		if BlockToggle and BlockToggle.userId then
 			IsBlockedUserFunction(UseRoactServiceResult, BlockToggle.userId):andThen(function(Result)
 				-- upvalues: UseStateResult2 (upval)
 				UseStateResult2(if Result.responseBody then "Hidden" else "Visible")
 			end):catch(function(Err)
-				-- upvalues: UseStateResult2 (upval), SendEventFunction (upval), TelemetryEventType (upval), FormatErrorDetailForAnalyticsFunction (upval)
+				-- upvalues: UseStateResult2 (upval), SendEventFunction (upval), TelemetryEventType (upval), FFlagAbuseReportImproveErrorEventsModule (upval), FormatErrorDetailForAnalyticsFunction (upval), DashModule (upval)
 				UseStateResult2("Hidden")
 				SendEventFunction({
 					sub_event_type = TelemetryEventType.Error,
-					error_detail = FormatErrorDetailForAnalyticsFunction("isBlockedUser failed", Err, { includeResponseBody = true })
+					error_detail = if FFlagAbuseReportImproveErrorEventsModule then FormatErrorDetailForAnalyticsFunction("isBlockedUser failed", Err, { includeResponseBody = true }) else {
+						error_message = "isBlockedUser: " .. DashModule.pretty(Err, { depth = 10 })
+					}
 				})
 			end)
 			SendEventFunction({ sub_event_type = TelemetryEventType.IsUserBlockAvailable })
@@ -70,7 +74,7 @@ local function useBlockToggle(BlockToggle)
 	return {
 		blockToggleState = UseStateResult,
 		handleBlockToggleChange = ReactModule.useCallback(function()
-			-- upvalues: BlockToggle (copy), FFlagAbuseReportOptimisticBlockToggleModule (upval), IsBlockRequestInFlight (ref), Callback (ref), UseStateResult2_1 (copy), UseStateResult1 (copy), UnblockUserFunction (upval), UseRoactServiceResult (copy), UseStateResult2 (copy), SendEventFunction (copy), TelemetryEventType (upval), FormatErrorDetailForAnalyticsFunction (upval), BlockUserFunction (upval)
+			-- upvalues: BlockToggle (copy), FFlagAbuseReportOptimisticBlockToggleModule (upval), IsBlockRequestInFlight (ref), Callback (ref), UseStateResult2_1 (copy), UseStateResult1 (copy), UnblockUserFunction (upval), UseRoactServiceResult (copy), UseStateResult2 (copy), SendEventFunction (copy), TelemetryEventType (upval), FFlagAbuseReportImproveErrorEventsModule (upval), FormatErrorDetailForAnalyticsFunction (upval), DashModule (upval), BlockUserFunction (upval)
 			if BlockToggle == nil or BlockToggle.userId == nil then return end
 			if FFlagAbuseReportOptimisticBlockToggleModule then
 				if IsBlockRequestInFlight then return end
@@ -85,14 +89,16 @@ local function useBlockToggle(BlockToggle)
 					-- upvalues: UseStateResult2_1 (upval)
 					UseStateResult2_1(false)
 				end):catch(function(Err)
-					-- upvalues: FFlagAbuseReportOptimisticBlockToggleModule (upval), UseStateResult2_1 (upval), UseStateResult2 (upval), SendEventFunction (upval), TelemetryEventType (upval), FormatErrorDetailForAnalyticsFunction (upval)
+					-- upvalues: FFlagAbuseReportOptimisticBlockToggleModule (upval), UseStateResult2_1 (upval), UseStateResult2 (upval), SendEventFunction (upval), TelemetryEventType (upval), FFlagAbuseReportImproveErrorEventsModule (upval), FormatErrorDetailForAnalyticsFunction (upval), DashModule (upval)
 					if FFlagAbuseReportOptimisticBlockToggleModule then
 						UseStateResult2_1(true)
 					end
 					UseStateResult2("Error")
 					SendEventFunction({
 						sub_event_type = TelemetryEventType.Error,
-						error_detail = FormatErrorDetailForAnalyticsFunction("unblockUser failed", Err, { includeResponseBody = true })
+						error_detail = if FFlagAbuseReportImproveErrorEventsModule then FormatErrorDetailForAnalyticsFunction("unblockUser failed", Err, { includeResponseBody = true }) else {
+							error_message = "unblockUser: " .. DashModule.pretty(Err, { depth = 10 })
+						}
 					})
 				end)
 				SendEventFunction({ sub_event_type = TelemetryEventType.DidUnblockUser })
@@ -104,14 +110,16 @@ local function useBlockToggle(BlockToggle)
 					end
 					UseStateResult2_1(true)
 				end):catch(function(Err)
-					-- upvalues: FFlagAbuseReportOptimisticBlockToggleModule (upval), UseStateResult2_1 (upval), UseStateResult2 (upval), SendEventFunction (upval), TelemetryEventType (upval), FormatErrorDetailForAnalyticsFunction (upval)
+					-- upvalues: FFlagAbuseReportOptimisticBlockToggleModule (upval), UseStateResult2_1 (upval), UseStateResult2 (upval), SendEventFunction (upval), TelemetryEventType (upval), FFlagAbuseReportImproveErrorEventsModule (upval), FormatErrorDetailForAnalyticsFunction (upval), DashModule (upval)
 					if FFlagAbuseReportOptimisticBlockToggleModule then
 						UseStateResult2_1(false)
 					end
 					UseStateResult2("Error")
 					SendEventFunction({
 						sub_event_type = TelemetryEventType.Error,
-						error_detail = FormatErrorDetailForAnalyticsFunction("blockUser failed", Err, { includeResponseBody = true })
+						error_detail = if FFlagAbuseReportImproveErrorEventsModule then FormatErrorDetailForAnalyticsFunction("blockUser failed", Err, { includeResponseBody = true }) else {
+							error_message = "blockUser: " .. DashModule.pretty(Err, { depth = 10 })
+						}
 					})
 				end)
 				

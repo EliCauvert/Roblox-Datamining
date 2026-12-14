@@ -7,16 +7,17 @@ local MomentsGating = require(Parent.Loggers).Logger:new("Moments.Gating")
 local FFlagEnableArgus = SharedFlagsModule.FFlagEnableArgus
 local FFlagArgoEnableMoments = SharedFlagsModule.FFlagArgoEnableMoments
 local DebugMomentsGating = game:DefineFastFlag("DebugMomentsGating", false)
+local FFlagFlyoutRemoveMomentsForArgoEnabled = SharedFlagsModule.FFlagFlyoutRemoveMomentsForArgoEnabled
 local GetMomentsCapabilitiesModule = require(MomentsCommon.Stores.GetMomentsCapabilities)
-local GetIsSupportedOnPlatformModule = require(MomentsCommon.Utils.getIsSupportedOnPlatform)
+local GetIsSupportedOnPlatformModule = if FFlagFlyoutRemoveMomentsForArgoEnabled then require(MomentsCommon.Utils.getIsSupportedOnPlatform) else nil
 
 return function()
-	-- upvalues: FFlagEnableArgus (copy), GetMomentsCapabilitiesModule (copy), UseSignalStateFunction (copy), GetIsSupportedOnPlatformModule (copy), ReactModule (copy), FFlagArgoEnableMoments (copy), DebugMomentsGating (copy), MomentsGating (copy)
+	-- upvalues: FFlagEnableArgus (copy), GetMomentsCapabilitiesModule (copy), UseSignalStateFunction (copy), FFlagFlyoutRemoveMomentsForArgoEnabled (copy), GetIsSupportedOnPlatformModule (copy), ReactModule (copy), FFlagArgoEnableMoments (copy), DebugMomentsGating (copy), MomentsGating (copy)
 	local MomentsCapabilitiesModule = GetMomentsCapabilitiesModule(false)
 	local UseSignalStateResult = UseSignalStateFunction(MomentsCapabilitiesModule.getHasMomentsAccess)
 	local UseSignalStateResult1 = UseSignalStateFunction(MomentsCapabilitiesModule.getIsInfluencerContentEnabled)
 	local UseSignalStateResult2 = UseSignalStateFunction(MomentsCapabilitiesModule.getCanCreateMoments)
-	local IsSupportedOnPlatformModule = GetIsSupportedOnPlatformModule()
+	local IsSupportedOnPlatformModule = if FFlagFlyoutRemoveMomentsForArgoEnabled then GetIsSupportedOnPlatformModule() else false
 	local UseSignalStateResult3 = FFlagEnableArgus and UseSignalStateResult
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: FFlagArgoEnableMoments (upval), UseSignalStateResult3 (copy), FFlagEnableArgus (copy), UseSignalStateResult (copy), IsSupportedOnPlatformModule (copy), UseSignalStateResult2 (copy), UseSignalStateResult1 (copy)

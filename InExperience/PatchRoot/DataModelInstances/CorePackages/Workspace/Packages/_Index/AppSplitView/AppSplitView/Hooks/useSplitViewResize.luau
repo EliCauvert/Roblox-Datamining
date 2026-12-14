@@ -1,7 +1,5 @@
 ﻿local AppSplitView = script:FindFirstAncestor("AppSplitView")
-local Parent = AppSplitView.Parent
-local ReactModule = require(Parent.React)
-local FFlagSplitPaneKeepRootStackMounted = require(Parent.SharedFlags).FFlagSplitPaneKeepRootStackMounted
+local ReactModule = require(AppSplitView.Parent.React)
 local EnumsModule = require(AppSplitView.Common.Enums)
 
 local function toSupportSize(XOffset): UDim2
@@ -9,7 +7,7 @@ local function toSupportSize(XOffset): UDim2
 end
 
 return function(Current)
-	-- upvalues: EnumsModule (copy), ReactModule (copy), FFlagSplitPaneKeepRootStackMounted (copy), toSupportSize (copy)
+	-- upvalues: EnumsModule (copy), ReactModule (copy), toSupportSize (copy)
 	local NavWidth = Current.navWidth
 	local SupportWidth = Current.supportWidth
 	local IsSplitRightMatch = (Current.variant or EnumsModule.SplitVariant.SplitRight) == EnumsModule.SplitVariant.SplitRight
@@ -25,17 +23,6 @@ return function(Current)
 			UseStateResult2(true)
 		end
 	end, { Current.hasWidthOverride })
-	
-	if FFlagSplitPaneKeepRootStackMounted then
-		ReactModule.useLayoutEffect(function()
-			-- upvalues: SupportWidth (copy), UseRefResult (copy), UseBindingResult2_1 (copy), UseBindingResult2 (copy)
-			if SupportWidth > 0 and UseRefResult.current == 0 then
-				UseRefResult.current = SupportWidth
-				UseBindingResult2_1(SupportWidth)
-				UseBindingResult2(SupportWidth)
-			end
-		end, { SupportWidth })
-	end
 	ReactModule.useEffect(function()
 		-- upvalues: UseBindingResult2 (copy), SupportWidth (copy), UseRefResult (copy), UseBindingResult2_1 (copy)
 		UseBindingResult2(SupportWidth)

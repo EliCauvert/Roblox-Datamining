@@ -22,6 +22,5 @@
 	MarketplaceHeroUnit = "MarketplaceHeroUnit",
 	AvatarSpawnEffects = "AvatarSpawnEffects",
 	Notification = "notification",
-	CampaignPage = "CampaignPage",
-	InterstitialAd = "InterstitialAd"
+	CampaignPage = "CampaignPage"
 }

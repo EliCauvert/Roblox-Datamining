@@ -4,6 +4,5 @@
 	GenerateTextOptions = "GenerateTextOptions",
 	VoiceoverError = "VoiceoverError",
 	VoiceoverDelete = "VoiceoverDelete",
-	VoiceSelector = "VoiceSelector",
-	ReframeDiscard = "ReframeDiscard"
+	VoiceSelector = "VoiceSelector"
 }

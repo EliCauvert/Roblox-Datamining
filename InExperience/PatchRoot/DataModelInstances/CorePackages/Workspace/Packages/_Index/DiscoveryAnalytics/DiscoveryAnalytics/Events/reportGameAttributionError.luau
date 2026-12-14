@@ -31,7 +31,7 @@ return function(p1, p2)
 		ReportWarningModule(LoggingProtocolModule.default, "EventLogging", StrictInterfaceResultResult2)
 	end
 	LoggingProtocolModule.default:logRobloxTelemetryEvent(config, {
-		Enum.TelemetryStandardizedField.AddSessionInfo,
-		Enum.TelemetryStandardizedField.AddOsInfo
+		"addSessionInfo",
+		LoggingProtocolModule.StandardizedFields.addOsInfo
 	}, p2, p1)
 end

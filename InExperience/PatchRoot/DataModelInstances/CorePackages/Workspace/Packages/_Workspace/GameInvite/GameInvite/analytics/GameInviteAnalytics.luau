@@ -20,12 +20,7 @@ GameInviteAnalyticsModule.ActionType = {
 	ModalOpen = "modalOpen",
 	InviteTriggered = "inviteTriggered",
 	ModalClose = "modalClose",
-	InviteFailure = "inviteFailure",
-	FriendsAllowedToggleShown = "friendsAllowedToggleShown",
-	FriendsAllowedToggleClicked = "friendsAllowedToggleClicked",
-	AddMemberConfirmShown = "addMemberConfirmShown",
-	AddMemberConfirmed = "addMemberConfirmed",
-	AddMemberCancelled = "addMemberCancelled"
+	InviteFailure = "inviteFailure"
 }
 GameInviteAnalyticsModule.DiagCounters = {
 	EntryPoint = {

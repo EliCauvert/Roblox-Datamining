@@ -13,27 +13,18 @@ local GetSduiFocusActivationStoreFunction = require(Parent.SduiSharedUtilities).
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local FFlagLuaAppLaunchWhenLoadingEdp = require(Parent.SharedFlags).FFlagLuaAppLaunchWhenLoadingEdp
 local FFlagEnableGameJoinEarlyAccess = require(Parent.SharedFlags).FFlagEnableGameJoinEarlyAccess
-local FFlagLuaAppPlayButtonShowedMaturityRating = require(Parent.SharedFlags).FFlagLuaAppPlayButtonShowedMaturityRating
-local FFlagLuaAppSduiGameTileLaunchData = require(Parent.SharedFlags).FFlagLuaAppSduiGameTileLaunchData
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), GetSduiActionHandlerRegistryFunction (copy), SduiActionType (copy), FFlagLuaAppSduiGameTileLaunchData (copy), FindAnalyticsFieldFunction (copy), UseSduiReportExperienceLaunchedModule (copy), ExecuteActionFunction (copy), GetSduiFocusActivationStoreFunction (copy), FFlagEnableGameJoinEarlyAccess (copy), AppPage (copy), PlayButton (copy), CryoModule (copy), FFlagLuaAppLaunchWhenLoadingEdp (copy), FFlagLuaAppPlayButtonShowedMaturityRating (copy)
+	-- upvalues: ReactModule (copy), GetSduiActionHandlerRegistryFunction (copy), SduiActionType (copy), FindAnalyticsFieldFunction (copy), UseSduiReportExperienceLaunchedModule (copy), ExecuteActionFunction (copy), GetSduiFocusActivationStoreFunction (copy), FFlagEnableGameJoinEarlyAccess (copy), AppPage (copy), PlayButton (copy), CryoModule (copy), FFlagLuaAppLaunchWhenLoadingEdp (copy)
 	local AnalyticsContext = p1.analyticsContext
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: GetSduiActionHandlerRegistryFunction (upval), SduiActionType (upval), FFlagLuaAppSduiGameTileLaunchData (upval), p1 (copy)
+		-- upvalues: GetSduiActionHandlerRegistryFunction (upval), SduiActionType (upval), p1 (copy)
 		local ActionHandlerConfig = GetSduiActionHandlerRegistryFunction().getActionHandlerConfig(SduiActionType.OpenGameDetails)
 		
 		if ActionHandlerConfig and ActionHandlerConfig.handler then
-			ActionHandlerConfig.handler(if FFlagLuaAppSduiGameTileLaunchData and p1.openGameDetailsActionParams then {
-				actionType = SduiActionType.OpenGameDetails,
-				actionParams = p1.openGameDetailsActionParams
-			} else nil, p1.analyticsContext, p1.sduiContext)
+			ActionHandlerConfig.handler(nil, p1.analyticsContext, p1.sduiContext)
 		end
-	end, {
-		p1.sduiContext,
-		p1.analyticsContext,
-		if FFlagLuaAppSduiGameTileLaunchData then p1.openGameDetailsActionParams else nil
-	})
+	end, { p1.sduiContext, p1.analyticsContext })
 	local PlaceId = p1.placeId or p1.rootPlaceId
 	local IsAppPageMatch: boolean = FFlagEnableGameJoinEarlyAccess and (p1.sduiContext.appPage == AppPage.ExperienceDetail or p1.sduiContext.appPage == AppPage.GameDetail)
 	
@@ -69,7 +60,6 @@ return ReactModule.memo(function(p1)
 		launchWhenLoading = if FFlagLuaAppLaunchWhenLoadingEdp then p1.launchWhenLoading else nil,
 		launchOnReleaseAfterUnmount = p1.launchOnReleaseAfterUnmount,
 		enableEarlyAccessPlusTooltip = if FFlagEnableGameJoinEarlyAccess and IsAppPageMatch then true else nil,
-		enableEarlyAccessState = if FFlagEnableGameJoinEarlyAccess and p1.enableEarlyAccessState ~= nil then p1.enableEarlyAccessState elseif FFlagEnableGameJoinEarlyAccess and IsAppPageMatch then true else nil,
-		hasShownCompleteIarcRating = if FFlagLuaAppPlayButtonShowedMaturityRating then p1.hasShownCompleteIarcRating else CryoModule.None
+		enableEarlyAccessState = if FFlagEnableGameJoinEarlyAccess and p1.enableEarlyAccessState ~= nil then p1.enableEarlyAccessState elseif FFlagEnableGameJoinEarlyAccess and IsAppPageMatch then true else nil
 	}))
 end)

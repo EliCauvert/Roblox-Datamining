@@ -25,6 +25,7 @@ return {
 	t = require(Parent.t),
 	useNavigation = require(Parent.Navigation).useNavigation,
 	RoduxPresence = HttpModule.RoduxPresence,
+	NetworkingPresence = HttpModule.NetworkingPresence,
 	RoduxSquads = require(Parent.SquadsCore.RoduxSquads),
 	NetworkingSquads = HttpModule.NetworkingSquads,
 	UserBlockingRodux = HttpModule.UserBlockingRodux,

@@ -29,10 +29,7 @@ return function(p1, p2, p3)
 			lastUpdated = { 26, 7, 17 }
 		}, {
 			eventContext = GetActionTelemetryFieldValueFunction(p1, p2, "eventContext") or "playerSearch",
-			standardizedFields = {
-				Enum.TelemetryStandardizedField.AddSessionInfo,
-				Enum.TelemetryStandardizedField.AddOsInfo
-			},
+			standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
 			customFields = {
 				actionType = "OpenProfile",
 				playerId = PlayerId,

@@ -9,8 +9,6 @@ local EnvironmentModule = require(InterstitialAdPlayer.Environment)
 local InterstitialAdPlayerContainerModule = require(InterstitialAdPlayer.Player.InterstitialAdPlayerContainer)
 local ProvidersModule = require(InterstitialAdPlayer.Providers)
 local _ = require(InterstitialAdPlayer.types)
-local FFlagLuaAppInterstitialAdCreativeFieldsModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdCreativeFields)
-local FFlagLuaAppInterstitialAdPlayerR5Module = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlayerR5)
 local FFlagLuaAppStudioPrerollAdSimulationModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppStudioPrerollAdSimulation)
 
 local function _(Name, DisplayOrder, ScreenInsets)
@@ -44,52 +42,18 @@ local function missingField(p1)
 	end
 end
 
-local List = {}
-
-if FFlagLuaAppInterstitialAdPlayerR5Module then
-	table.insert(List, "advertiserLogo")
-end
-if FFlagLuaAppInterstitialAdCreativeFieldsModule then
-	table.insert(List, "endCardTitle")
-	table.insert(List, "displayUrl")
-end
-local function withShownStringsChecked(Tbl)
-	-- upvalues: List (copy)
-	local Config = Tbl.config
-	local Config1 = nil
-	
-	for _, value in List do
-		local Entry = Config[value]
-		
-		if Entry ~= nil and (type(Entry) ~= "string" or Entry == "") then
-			local Config1_1 = Config1 or table.clone(Config)
-			Config1_1[value] = nil
-			Config1 = Config1_1
-		end
-	end
-	if Config1 == nil then
-		return Tbl
-	else
-		local Copy = table.clone(Tbl)
-		Copy.config = Config1
-		
-		return Copy
-	end
-end
-
 return {
-	mount = function(p1, p2)
-		-- upvalues: missingField (copy), AdSessionModule (copy), List (copy), withShownStringsChecked (copy), CoreGui (copy), ReactRobloxModule (copy), ReactModule (copy), FoundationModule (copy), OverlayStyleLink (copy), ProvidersModule (copy), InterstitialAdPlayerContainerModule (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy), EnvironmentModule (copy)
-		local MissingFieldResult = missingField(p1.config)
+	mount = function(Host, p1)
+		-- upvalues: missingField (copy), AdSessionModule (copy), CoreGui (copy), ReactRobloxModule (copy), ReactModule (copy), FoundationModule (copy), OverlayStyleLink (copy), ProvidersModule (copy), InterstitialAdPlayerContainerModule (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy), EnvironmentModule (copy)
+		local MissingFieldResult = missingField(Host.config)
 		
 		if MissingFieldResult then
 			warn(`InterstitialAdPlayer: the ad has no valid {MissingFieldResult}, so it doesn't play`)
-			p1.reportResult(AdSessionModule.Result.Failed, 0)
-			p1.reportReadyToEnter()
+			Host.reportResult(AdSessionModule.Result.Failed, 0)
+			Host.reportReadyToEnter()
 			
 			return function() end
 		else
-			local WithShownStringsCheckedResult = if #List > 0 then withShownStringsChecked(p1) else p1
 			local InterstitialAdPlayer = Instance.new("ScreenGui")
 			InterstitialAdPlayer.Name = "InterstitialAdPlayer"
 			InterstitialAdPlayer.DisplayOrder = 1
@@ -111,8 +75,8 @@ return {
 				OverlayStyleLink = ReactModule.createElement(OverlayStyleLink, { overlayGui = InterstitialAdOverlay }),
 				Providers = ReactModule.createElement(ProvidersModule, nil, {
 					Player = ReactModule.createElement(InterstitialAdPlayerContainerModule, {
-						host = WithShownStringsCheckedResult,
-						environment = if FFlagLuaAppStudioPrerollAdSimulationModule and p2 then p2 else EnvironmentModule.default()
+						host = Host,
+						environment = if FFlagLuaAppStudioPrerollAdSimulationModule and p1 then p1 else EnvironmentModule.default()
 					})
 				})
 			}))

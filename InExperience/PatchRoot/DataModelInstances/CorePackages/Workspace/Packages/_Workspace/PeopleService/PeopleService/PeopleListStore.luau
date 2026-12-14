@@ -1,13 +1,18 @@
-﻿local Players = game:GetService("Players")
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local CryoModule = require(Parent1.Cryo)
 local SignalsModule = require(Parent1.Signals)
+local CreateSignalMapFunction = require(Parent1.CoreScriptsRoactCommon).Utilities.createSignalMap
+local CreatePersonStoreModule = require(Parent.createPersonStore)
 local PeopleUtilityModule = require(Parent.PeopleUtility)
+local GetFFlagPeoplePageEnablePersonSignalStoreFunction = require(Parent.Flags).GetFFlagPeoplePageEnablePersonSignalStore
 
-return ((function()
-	-- upvalues: Players (copy), PeopleUtilityModule (copy), SignalsModule (copy), CryoModule (copy)
-	local SortPeopleResult = PeopleUtilityModule.sortPeople((Players:GetPlayers()))
+local function createPeopleListStore(p1)
+	-- upvalues: GetFFlagPeoplePageEnablePersonSignalStoreFunction (copy), CreateSignalMapFunction (copy), PeopleUtilityModule (copy), SignalsModule (copy), CryoModule (copy), CreatePersonStoreModule (copy)
+	local P0 = p1 or game:GetService("Players")
+	local T = if GetFFlagPeoplePageEnablePersonSignalStoreFunction() then {} else nil
+	local SignalMap = if GetFFlagPeoplePageEnablePersonSignalStoreFunction() then CreateSignalMapFunction() else nil
+	local SortPeopleResult = PeopleUtilityModule.sortPeople((P0:GetPlayers()))
 	local Signal, Signal2 = SignalsModule.createSignal(SortPeopleResult)
 	local Signal1, Signal2_1 = SignalsModule.createSignal({})
 	local JoinResult = {}
@@ -49,8 +54,26 @@ return ((function()
 		end
 	end
 	
+	local Callback: (any) -> () = if GetFFlagPeoplePageEnablePersonSignalStoreFunction() then function(Player: Player)
+		-- upvalues: T (copy), CreatePersonStoreModule (upval), SignalMap (copy), PeopleUtilityModule (upval)
+		if not T[Player.UserId] then
+			local PersonStoreModule = CreatePersonStoreModule(Player)
+			T[Player.UserId] = PersonStoreModule
+			SignalMap.setData(Player.UserId, {
+				getPerson = PersonStoreModule.getPerson,
+				getOrder = PersonStoreModule.getOrder
+			}, false)
+			PeopleUtilityModule.sortPersonStores(T)
+			
+			return
+		end
+	end else nil
+	
 	local function addPerson(Player: Player)
-		-- upvalues: SortPeopleResult (ref), PeopleUtilityModule (upval), CryoModule (upval), Signal2 (copy), MapResult (ref), fetchProfiles (copy), fetchPlatformData (copy)
+		-- upvalues: GetFFlagPeoplePageEnablePersonSignalStoreFunction (upval), Callback (copy), SortPeopleResult (ref), PeopleUtilityModule (upval), CryoModule (upval), Signal2 (copy), MapResult (ref), fetchProfiles (copy), fetchPlatformData (copy)
+		if GetFFlagPeoplePageEnablePersonSignalStoreFunction() then
+			Callback(Player)
+		end
 		local v1 = 1
 		
 		for i, value in SortPeopleResult do
@@ -62,7 +85,7 @@ return ((function()
 				continue
 			end
 		end
-		SortPeopleResult = if #SortPeopleResult < v1 then CryoModule.List.join(SortPeopleResult, { Player }) else CryoModule.List.join(CryoModule.List.getRange(SortPeopleResult, 1, v1 - 1), { Player }, CryoModule.List.getRange(SortPeopleResult, v1, #SortPeopleResult))
+		SortPeopleResult = if #SortPeopleResult < v1 then CryoModule.List.join(SortPeopleResult, { Player }) elseif GetFFlagPeoplePageEnablePersonSignalStoreFunction() and v1 == 1 then CryoModule.List.join({ Player }, SortPeopleResult) else CryoModule.List.join(CryoModule.List.getRange(SortPeopleResult, 1, v1 - 1), { Player }, CryoModule.List.getRange(SortPeopleResult, v1, #SortPeopleResult))
 		Signal2(SortPeopleResult)
 		MapResult = CryoModule.List.join(MapResult, { Player.UserId })
 		fetchProfiles({ Player.UserId })
@@ -70,7 +93,11 @@ return ((function()
 	end
 	
 	local function removePerson(Player: Player)
-		-- upvalues: CryoModule (upval), SortPeopleResult (ref), Signal2 (copy), MapResult (ref), JoinResult (ref), JoinResult1 (ref), Signal2_1 (copy)
+		-- upvalues: GetFFlagPeoplePageEnablePersonSignalStoreFunction (upval), T (copy), SignalMap (copy), CryoModule (upval), SortPeopleResult (ref), Signal2 (copy), MapResult (ref), JoinResult (ref), JoinResult1 (ref), Signal2_1 (copy)
+		if GetFFlagPeoplePageEnablePersonSignalStoreFunction() and T[Player.UserId] then
+			T[Player.UserId] = nil
+			SignalMap.removeData(Player.UserId, false)
+		end
 		local FilterResult = CryoModule.List.filter(SortPeopleResult, function(Player1): boolean
 			-- upvalues: Player (copy)
 			return Player1 ~= Player
@@ -93,46 +120,54 @@ return ((function()
 		end
 	end
 	
-	local function getProfile(p1)
+	local function getProfile(p2)
 		-- upvalues: JoinResult (ref), fetchProfiles (copy)
-		local Text = tostring(p1)
+		local Text = tostring(p2)
 		
 		if not JoinResult[Text] then
-			fetchProfiles({ p1 })
+			fetchProfiles({ p2 })
 		end
 		return JoinResult[Text]
 	end
 	
-	local function getPlatformName(p1)
+	local function getPlatformName(p2)
 		-- upvalues: JoinResult1 (ref), fetchPlatformData (copy)
-		local Text = tostring(p1)
+		local Text = tostring(p2)
 		
 		if not JoinResult1[Text] then
-			fetchPlatformData({ p1 })
+			fetchPlatformData({ p2 })
 		end
 		return JoinResult1[Text].platformName
 	end
 	
-	local function getPlatformProfileId(p1)
+	local function getPlatformProfileId(p2)
 		-- upvalues: JoinResult1 (ref), fetchPlatformData (copy)
-		local Text = tostring(p1)
+		local Text = tostring(p2)
 		
 		if not JoinResult1[Text] then
-			fetchPlatformData({ p1 })
+			fetchPlatformData({ p2 })
 		end
 		return JoinResult1[Text].platformProfileId
 	end
 	
 	fetchProfiles(MapResult)
 	fetchPlatformData(MapResult)
-	Players.PlayerAdded:Connect(addPerson)
-	Players.PlayerRemoving:Connect(removePerson)
+	P0.PlayerAdded:Connect(addPerson)
+	P0.PlayerRemoving:Connect(removePerson)
 	
+	if GetFFlagPeoplePageEnablePersonSignalStoreFunction() then
+		for _, player in P0:GetPlayers() do
+			Callback(player)
+		end
+	end
 	return {
 		people = Signal,
+		peopleSignalMap = if GetFFlagPeoplePageEnablePersonSignalStoreFunction() then SignalMap else nil,
 		peopleProfiles = Signal1,
 		getProfile = getProfile,
 		getPlatformName = getPlatformName,
 		getPlatformProfileId = getPlatformProfileId
 	}
-end)())
+end
+
+return if GetFFlagPeoplePageEnablePersonSignalStoreFunction() then createPeopleListStore else createPeopleListStore()

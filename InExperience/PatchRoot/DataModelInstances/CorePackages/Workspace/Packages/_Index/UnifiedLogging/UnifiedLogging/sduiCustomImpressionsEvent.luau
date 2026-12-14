@@ -11,10 +11,7 @@ return function(EventName, EventContext, CustomFields)
 		description = `SDUI custom impression event: {EventName}`
 	}, {
 		eventContext = EventContext,
-		standardizedFields = {
-			Enum.TelemetryStandardizedField.AddSessionInfo,
-			Enum.TelemetryStandardizedField.AddOsInfo
-		},
+		standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
 		customFields = CustomFields
 	})
 end

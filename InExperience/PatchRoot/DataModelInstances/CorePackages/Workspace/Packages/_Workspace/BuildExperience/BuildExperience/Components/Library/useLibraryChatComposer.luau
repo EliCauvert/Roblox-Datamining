@@ -7,44 +7,34 @@ local GetLibraryStoreModule = require(BuildExperience.Stores.GetLibraryStore)
 local _ = require(BuildExperience.Stores.GetLibraryStore.createLibraryStore)
 local LibraryTypesModule = require(script.Parent.LibraryTypes)
 local _ = require(BuildExperience.Chat.chatTypes)
-local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
-local FFlagBuildChatAttachPhotosModule = require(BuildExperience.Flags.FFlagBuildChatAttachPhotos)
-local FFlagBuildChatAttachTextFilesModule = require(BuildExperience.Flags.FFlagBuildChatAttachTextFiles)
-local FFlagBuildLibraryAttachPhotosAndFilesModule = require(BuildExperience.Flags.FFlagBuildLibraryAttachPhotosAndFiles)
-local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
-local _ = require(BuildExperience.Telemetry.attachmentTelemetry)
+local FFlagBuildExperienceAnswerFormModule = require(BuildExperience.Flags.FFlagBuildExperienceAnswerForm)
 local _ = require(BuildExperience.Components.ModelPicker.ModelPickerTypes)
-local _ = require(BuildExperience.PromptQueue.PromptQueueUiTypes)
-local GetPromptQueueViewKeyModule = require(BuildExperience.PromptQueue.getPromptQueueViewKey)
-local FFlagBuildExperiencePromptQueueModule = require(BuildExperience.Flags.FFlagBuildExperiencePromptQueue)
 
-return function(Current, p1, IsReadOnly, ModelPicker, p2)
-	-- upvalues: GetLibraryStoreModule (copy), SignalsReactModule (copy), ReactModule (copy), LibraryTypesModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), FFlagBuildExperiencePromptQueueModule (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy), FFlagBuildExperienceComposerDictationModule (copy), GetPromptQueueViewKeyModule (copy)
+return function(Current, p1, IsReadOnly, ModelPicker)
+	-- upvalues: GetLibraryStoreModule (copy), SignalsReactModule (copy), ReactModule (copy), LibraryTypesModule (copy), FFlagBuildExperienceAnswerFormModule (copy)
 	local LibraryStoreModule = GetLibraryStoreModule()
 	local UseSignalStateResult = SignalsReactModule.useSignalState(LibraryStoreModule.getChatResourceRequest)
 	local UseRefResult = ReactModule.useRef(0)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseRefResult2 = ReactModule.useRef(Current)
 	UseRefResult2.current = Current
-	local UseResult = ReactModule.useCallback(function(p3, p4, p5): boolean
-		-- upvalues: UseRefResult2 (copy), LibraryTypesModule (upval), FFlagBuildChatAttachmentTelemetryModule (upval)
-		local Current = UseRefResult2.current
-		local ResourceAttachment = LibraryTypesModule.toResourceAttachment(p3)
-		
-		if Current.findComposerResourceAttachmentIndexByUri(ResourceAttachment.uri) ~= nil then
-			return false
-		end
-		if FFlagBuildChatAttachmentTelemetryModule then
-			Current.addComposerResourceAttachment(ResourceAttachment, p4, p5)
-		else
-			Current.addComposerResourceAttachment(ResourceAttachment)
-		end
-		return true
-	end, {})
-	local UseResult1 = ReactModule.useCallback(function(p3): boolean
+	local UseResult = ReactModule.useCallback(function(p2): boolean
 		-- upvalues: UseRefResult2 (copy), LibraryTypesModule (upval)
 		local Current = UseRefResult2.current
-		local ComposerResourceAttachmentIndexByUri = Current.findComposerResourceAttachmentIndexByUri(LibraryTypesModule.toResourceUri(p3))
+		local ResourceAttachment = LibraryTypesModule.toResourceAttachment(p2)
+		
+		if Current.findComposerResourceAttachmentIndexByUri(ResourceAttachment.uri) == nil then
+			Current.addComposerResourceAttachment(ResourceAttachment)
+			
+			return true
+		else
+			return false
+		end
+	end, {})
+	local UseResult1 = ReactModule.useCallback(function(p2): boolean
+		-- upvalues: UseRefResult2 (copy), LibraryTypesModule (upval)
+		local Current = UseRefResult2.current
+		local ComposerResourceAttachmentIndexByUri = Current.findComposerResourceAttachmentIndexByUri(LibraryTypesModule.toResourceUri(p2))
 		
 		if ComposerResourceAttachmentIndexByUri == nil then
 			return false
@@ -54,14 +44,12 @@ return function(Current, p1, IsReadOnly, ModelPicker, p2)
 			return true
 		end
 	end, {})
-	local PromptQueue = if FFlagBuildExperiencePromptQueueModule then p2 else nil
-	local QueuesWhileResponding = PromptQueue ~= nil and PromptQueue.queuesWhileResponding
-	local IsComposerSendBlocked = Current.isComposerSendBlocked or Current.isAssistantResponding and (#Current.composerResourceAttachments > 0 and not QueuesWhileResponding)
-	local AnswerForm = Current.answerForm
-	local LocalToolActions = Current.localToolActions
-	local SubmitAnswerText = Current.submitAnswerText
+	local IsComposerSendBlocked = Current.isComposerSendBlocked or Current.isAssistantResponding and #Current.composerResourceAttachments > 0
+	local AnswerForm = if FFlagBuildExperienceAnswerFormModule then Current.answerForm else nil
+	local LocalToolActions = if FFlagBuildExperienceAnswerFormModule then Current.localToolActions else nil
+	local SubmitAnswerText = if FFlagBuildExperienceAnswerFormModule then Current.submitAnswerText else nil
 	ReactModule.useEffect(function()
-		-- upvalues: UseSignalStateResult (copy), UseRefResult (copy), UseResult1 (copy), FFlagBuildChatAttachmentTelemetryModule (upval), UseResult (copy), LibraryStoreModule (copy), p1 (copy), AnswerForm (copy), Current (copy)
+		-- upvalues: UseSignalStateResult (copy), UseRefResult (copy), UseResult1 (copy), UseResult (copy), LibraryStoreModule (copy), p1 (copy), AnswerForm (copy), Current (copy)
 		if UseSignalStateResult == nil or UseSignalStateResult.token <= UseRefResult.current then return end
 		UseRefResult.current = UseSignalStateResult.token
 		local Resources = UseSignalStateResult.resources
@@ -82,11 +70,7 @@ return function(Current, p1, IsReadOnly, ModelPicker, p2)
 				end
 			end
 			for _, resource2 in Resources do
-				if FFlagBuildChatAttachmentTelemetryModule then
-					UseResult(resource2, "library_sheet")
-				else
-					UseResult(resource2)
-				end
+				UseResult(resource2)
 			end
 		end
 		LibraryStoreModule.consumeChatResourceRequest(UseSignalStateResult.token)
@@ -99,7 +83,7 @@ return function(Current, p1, IsReadOnly, ModelPicker, p2)
 		UseResult1, Current.textBoxRef
 	})
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: ModelPicker (copy), AnswerForm (copy), LocalToolActions (copy), SubmitAnswerText (copy), Current (copy), UseResult (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (upval), FFlagBuildChatAttachTextFilesModule (upval), FFlagBuildChatAttachPhotosModule (upval), UseResult1 (copy), IsComposerSendBlocked (copy), IsReadOnly (copy), PromptQueue (copy), FFlagBuildExperienceComposerDictationModule (upval), FFlagBuildChatAttachmentTelemetryModule (upval), UseRefResult1 (copy), LibraryStoreModule (copy)
+		-- upvalues: ModelPicker (copy), AnswerForm (copy), LocalToolActions (copy), SubmitAnswerText (copy), Current (copy), UseResult (copy), UseResult1 (copy), IsComposerSendBlocked (copy), IsReadOnly (copy), UseRefResult1 (copy), LibraryStoreModule (copy)
 		local Current1 = {
 			tracksExternalText = true,
 			modelPicker = ModelPicker,
@@ -114,8 +98,6 @@ return function(Current, p1, IsReadOnly, ModelPicker, p2)
 			onRetryImage = Current.retryComposerImage,
 			resourceAttachments = Current.composerResourceAttachments,
 			onAddResource = UseResult,
-			onAddPickedTextFiles = if FFlagBuildLibraryAttachPhotosAndFilesModule and FFlagBuildChatAttachTextFilesModule then Current.addComposerPickedTextFiles else nil,
-			onAddPickedImages = if FFlagBuildLibraryAttachPhotosAndFilesModule and FFlagBuildChatAttachPhotosModule then Current.addComposerPickedImages else nil,
 			onRemoveResourceAttachment = Current.removeComposerResourceAttachmentAtIndex,
 			onRemoveResourceByPath = UseResult1,
 			isSendBlocked = IsComposerSendBlocked,
@@ -124,10 +106,8 @@ return function(Current, p1, IsReadOnly, ModelPicker, p2)
 			isAssistantResponding = Current.isAssistantResponding,
 			canStopAssistantResponse = Current.canStopAssistantResponse,
 			canSendWhileResponding = Current.canSendWhileResponding,
-			onSend = if PromptQueue == nil then Current.sendMessage else PromptQueue.onSend,
-			onStop = Current.stopAssistantResponse,
-			promptQueue = PromptQueue,
-			currentSessionId = if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then Current.currentSessionId else nil
+			onSend = Current.sendMessage,
+			onStop = Current.stopAssistantResponse
 		}
 		UseRefResult1.current = Current1
 		LibraryStoreModule.setChatComposerState(Current1)
@@ -136,22 +116,11 @@ return function(Current, p1, IsReadOnly, ModelPicker, p2)
 		LocalToolActions, SubmitAnswerText, Current.composerErrorText,
 		Current.setComposerText, Current.composerImages, Current.setComposerImages,
 		Current.retryComposerImage, Current.composerResourceAttachments, UseResult,
-		if FFlagBuildLibraryAttachPhotosAndFilesModule and FFlagBuildChatAttachTextFilesModule then Current.addComposerPickedTextFiles else nil,
-		if FFlagBuildLibraryAttachPhotosAndFilesModule and FFlagBuildChatAttachPhotosModule then Current.addComposerPickedImages else nil,
 		Current.removeComposerResourceAttachmentAtIndex, UseResult1,
 		IsComposerSendBlocked, IsReadOnly, Current.textBoxRef,
 		Current.isAssistantResponding, Current.canStopAssistantResponse,
 		Current.canSendWhileResponding, Current.sendMessage,
-		Current.stopAssistantResponse,
-		if FFlagBuildExperiencePromptQueueModule then GetPromptQueueViewKeyModule(PromptQueue) else false,
-		PromptQueue ~= nil and PromptQueue.onSend,
-		PromptQueue ~= nil and PromptQueue.onQueue,
-		PromptQueue ~= nil and PromptQueue.onRemove,
-		PromptQueue ~= nil and PromptQueue.onEdit,
-		PromptQueue ~= nil and PromptQueue.onSteer,
-		PromptQueue ~= nil and PromptQueue.onMove,
-		PromptQueue ~= nil and PromptQueue.isEditDisabled, QueuesWhileResponding,
-		if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then Current.currentSessionId else nil
+		Current.stopAssistantResponse
 	})
 	ReactModule.useEffect(function()
 		-- upvalues: LibraryStoreModule (copy), UseRefResult1 (copy)

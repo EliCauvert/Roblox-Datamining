@@ -10,12 +10,14 @@ local CreateComputedFunction = SignalsModule.createComputed
 local UserProfileStoreMaxLoggingLevel = game:DefineFastString("UserProfileStoreMaxLoggingLevel", LumberyakModule.Logger.Levels.Error)
 local UserProfileStoreHttpTimeout = game:DefineFastInt("UserProfileStoreHttpTimeout", 1500)
 local FIntUserProfileStoreBatchSize = SharedFlagsModule.FIntUserProfileStoreBatchSize
+local UserProfileStoreQueueProcessDelay = game:DefineFastInt("UserProfileStoreQueueProcessDelay", 1)
 local FFlagEnableVerifiedBadgeStore = SharedFlagsModule.FFlagEnableVerifiedBadgeStore
+local FFlagEnableBlackbirdCheck = SharedFlagsModule.FFlagEnableBlackbirdCheck
 local UserProfileModelModule = require(script.Parent.UserProfileModel)
 local FFlagUserProfileStoreSplitPlatformFieldsModule = require(UserProfiles.Flags.FFlagUserProfileStoreSplitPlatformFields)
 local FFlagUserProfileStoreSplitPlatformFieldsModule1 = FFlagUserProfilePlatformProfile and FFlagUserProfileStoreSplitPlatformFieldsModule
 local Computed = CreateComputedFunction(function(_)
-	-- upvalues: Parent (copy), LumberyakModule (copy), UserProfileStoreMaxLoggingLevel (copy), UserProfileStoreHttpTimeout (copy), FFlagEnableVerifiedBadgeStore (copy), UserProfileModelModule (copy), FIntUserProfileStoreBatchSize (copy), FFlagUserProfilePlatformProfile (copy), PlatformProfileRequestModule (copy), FFlagUserProfileStoreSplitPlatformFieldsModule1 (copy), CreateSignalFunction (copy), CreateComputedFunction (copy)
+	-- upvalues: Parent (copy), LumberyakModule (copy), UserProfileStoreMaxLoggingLevel (copy), UserProfileStoreHttpTimeout (copy), FFlagEnableVerifiedBadgeStore (copy), FFlagEnableBlackbirdCheck (copy), UserProfileModelModule (copy), FIntUserProfileStoreBatchSize (copy), FFlagUserProfilePlatformProfile (copy), PlatformProfileRequestModule (copy), FFlagUserProfileStoreSplitPlatformFieldsModule1 (copy), CreateSignalFunction (copy), UserProfileStoreQueueProcessDelay (copy), CreateComputedFunction (copy)
 	local UrlBuilderModule = require(Parent.UrlBuilder)
 	local UrlBuilder = UrlBuilderModule.UrlBuilder
 	local UrlBase = UrlBuilderModule.UrlBase
@@ -39,8 +41,8 @@ local Computed = CreateComputedFunction(function(_)
 		CONTACT_NAME = "names.contactName",
 		ALIAS = "names.alias",
 		PLATFORM_PROFILE_ID = "platformProfileId",
-		HAS_ROBLOX_SUBSCRIPTION = "hasRobloxSubscription",
-		IS_VERIFIED = if FFlagEnableVerifiedBadgeStore then "isVerified" else nil
+		IS_VERIFIED = if FFlagEnableVerifiedBadgeStore then "isVerified" else nil,
+		HAS_ROBLOX_SUBSCRIPTION = if FFlagEnableBlackbirdCheck then "hasRobloxSubscription" else nil
 	}
 	local CreateResults = {}
 	local t = {}
@@ -223,7 +225,7 @@ local Computed = CreateComputedFunction(function(_)
 	end
 	
 	local function fetchByUserIds(UserIds, List, Callback: (any) -> ())
-		-- upvalues: t (copy), CreateResults (copy), UserProfileStore (copy), UserProfileModelModule (upval), CreateSignalFunction (upval), t1 (ref), Flag (ref), processQueuedRequests (copy)
+		-- upvalues: t (copy), CreateResults (copy), UserProfileStore (copy), UserProfileModelModule (upval), CreateSignalFunction (upval), t1 (ref), Flag (ref), FFlagEnableBlackbirdCheck (upval), processQueuedRequests (copy), UserProfileStoreQueueProcessDelay (upval)
 		table.sort(List)
 		local Joined = table.concat(List, ",")
 		local Entry = t[Joined]
@@ -283,11 +285,20 @@ local Computed = CreateComputedFunction(function(_)
 			
 			if not Flag then
 				Flag = true
-				task.defer(function()
-					-- upvalues: processQueuedRequests (upval), Flag (upval)
-					processQueuedRequests()
-					Flag = false
-				end)
+				
+				if FFlagEnableBlackbirdCheck then
+					task.defer(function()
+						-- upvalues: processQueuedRequests (upval), Flag (upval)
+						processQueuedRequests()
+						Flag = false
+					end)
+				else
+					task.delay(UserProfileStoreQueueProcessDelay, function()
+						-- upvalues: processQueuedRequests (upval), Flag (upval)
+						processQueuedRequests()
+						Flag = false
+					end)
+				end
 			end
 			if Callback ~= nil then
 				Callback(config1)
@@ -297,7 +308,7 @@ local Computed = CreateComputedFunction(function(_)
 	end
 	
 	local function getNameFields(p3)
-		-- upvalues: config (copy), FFlagUserProfilePlatformProfile (upval), FFlagUserProfileStoreSplitPlatformFieldsModule1 (upval), FFlagEnableVerifiedBadgeStore (upval)
+		-- upvalues: config (copy), FFlagUserProfilePlatformProfile (upval), FFlagUserProfileStoreSplitPlatformFieldsModule1 (upval), FFlagEnableVerifiedBadgeStore (upval), FFlagEnableBlackbirdCheck (upval)
 		local List = {
 			config.COMBINED_NAME, config.DISPLAY_NAME, config.USERNAME,
 			config.IN_EXPERIENCE_COMBINED_NAME, config.CONTACT_NAME, config.ALIAS
@@ -310,8 +321,9 @@ local Computed = CreateComputedFunction(function(_)
 		if FFlagEnableVerifiedBadgeStore then
 			table.insert(List, config.IS_VERIFIED)
 		end
-		table.insert(List, config.HAS_ROBLOX_SUBSCRIPTION)
-		
+		if FFlagEnableBlackbirdCheck then
+			table.insert(List, config.HAS_ROBLOX_SUBSCRIPTION)
+		end
 		return List
 	end
 	

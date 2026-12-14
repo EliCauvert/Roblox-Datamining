@@ -52,10 +52,10 @@ local config = {
 	}
 }
 local StandardizedFields = {
-	Enum.TelemetryStandardizedField.AddPlaceId,
-	Enum.TelemetryStandardizedField.AddUniverseId,
-	Enum.TelemetryStandardizedField.AddPlaySessionId,
-	Enum.TelemetryStandardizedField.AddSessionInfo
+	"addPlaceId",
+	"addUniverseId",
+	"addPlaySessionId",
+	"addSessionInfo"
 }
 local config1 = {
 	eventName = "shareSheetOpened",

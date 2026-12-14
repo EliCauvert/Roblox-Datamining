@@ -1,7 +1,5 @@
 ﻿local AvatarEditorService = game:GetService("AvatarEditorService")
-local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
-local _ = require(AvatarWorkshop.Stores.AvatarStateTypes)
-local FFlagAvatarWorkshopTelemetryModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopTelemetry)
+local _ = require(script:FindFirstAncestor("AvatarWorkshop").Stores.AvatarStateTypes)
 local Frozen = table.freeze({
 	BodyColors = true,
 	AvatarType = true,
@@ -11,7 +9,7 @@ local Frozen = table.freeze({
 })
 
 return function(p1)
-	-- upvalues: AvatarEditorService (copy), Frozen (copy), FFlagAvatarWorkshopTelemetryModule (copy)
+	-- upvalues: AvatarEditorService (copy), Frozen (copy)
 	local Success, Result, Result3 = pcall(function()
 		-- upvalues: AvatarEditorService (upval), p1 (copy), Frozen (upval)
 		local function _()
@@ -27,25 +25,12 @@ return function(p1)
 	if not Success then
 		warn("AvatarWorkshop: couldn't save the avatar:", Result)
 		
-		if FFlagAvatarWorkshopTelemetryModule then
-			return false, nil, "Error"
-		else
-			return false, nil
-		end
+		return false, nil
 	elseif Result == Enum.AvatarPromptResult.Success then
 		return true, Result3
 	else
 		warn("AvatarWorkshop: the avatar wasn't saved:", Result)
 		
-		if not FFlagAvatarWorkshopTelemetryModule then
-			return false, Result3
-		end
-		local v1 = false
-		
-		if Result then
-			return v1, Result3, Result.Name
-		else
-			return v1, Result3, "Error"
-		end
+		return false, Result3
 	end
 end

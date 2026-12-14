@@ -1,8 +1,5 @@
 ﻿local TelemetryService = game:GetService("TelemetryService")
-local StandardizedFields = {
-	Enum.TelemetryStandardizedField.AddOsInfo,
-	Enum.TelemetryStandardizedField.AddSessionInfo
-}
+local StandardizedFields = { "addOSInfo", "addSessionInfo", "addSessionId" }
 local config = {
 	eventName = "AdDisclosureMenuToggledCounter",
 	description = "\t\tCounts the number of times the ad disclosure menu is toggled. \n\t\tCustom field \"isOpened\" indicates whether the menu was opened (true) or closed (false).\n\t",

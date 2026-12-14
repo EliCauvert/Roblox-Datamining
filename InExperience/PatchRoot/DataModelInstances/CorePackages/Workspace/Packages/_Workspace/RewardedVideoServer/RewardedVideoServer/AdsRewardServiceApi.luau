@@ -29,10 +29,7 @@ local config2 = {
 local function reportHttpError(Endpoint, UnixTimestampMillis, Message)
 	-- upvalues: TelemetryService (copy), config2 (copy)
 	TelemetryService:LogEvent(config2, {
-		standardizedFields = {
-			Enum.TelemetryStandardizedField.AddUniverseId,
-			Enum.TelemetryStandardizedField.AddPlaceId
-		},
+		standardizedFields = { "addUniverseId", "addPlaceId" },
 		customFields = {
 			endpoint = Endpoint,
 			latency = DateTime.now().UnixTimestampMillis - UnixTimestampMillis,

@@ -21,7 +21,8 @@ local RobloxGui = CoreGui.RobloxGui
 local GameSettings = UserSettings().GameSettings
 local FFlagCoreScriptShowTeleportPromptModule = require(RobloxGui.Modules.Flags.FFlagCoreScriptShowTeleportPrompt)
 local FriendingUtilityModule = require(RobloxGui.Modules.FriendingUtility)
-local _ = game:GetEngineFeature("ClientToastNotificationsEnabled")
+local ClientToastNotificationsEnabledEngineFeature = game:GetEngineFeature("ClientToastNotificationsEnabled")
+local GetFFlagClientToastNotificationsRedirectModule = require(RobloxGui.Modules.Flags.GetFFlagClientToastNotificationsRedirect)
 local GetFFlagFriendshipNotifsUseSendrModule = require(RobloxGui.Modules.Flags.GetFFlagFriendshipNotifsUseSendr)
 local NotificationsRenameFriendRequestToConnection = game:DefineFastFlag("NotificationsRenameFriendRequestToConnection", false)
 local ShouldSaveScreenshotToAlbumModule = require(RobloxGui.Modules.shouldSaveScreenshotToAlbum)
@@ -59,10 +60,10 @@ local SocialUtilModule = require(RobloxGui.Modules.SocialUtil)
 local GameTranslatorModule = require(RobloxGui.Modules.GameTranslator)
 local CachedPolicyServiceModule = require(CorePackages.Workspace.Packages.CachedPolicyService)
 local ScaledPreferredTransparency = 0.6 * GameSettings.PreferredTransparency
-local XOffset1: number = if IsEnabled then 72 else 48
+local XOffset2: number = if IsEnabled then 72 else 48
 local YOffset1: number = if IsEnabled then 145 else 64
 local XOffset: number = if IsEnabled then 450 else 200
-local XOffsetRatio = XOffset1 / 6
+local XOffset1 = XOffset2 / 6
 local YOffset2: number = if IsEnabled then 42 else 18
 local v3: number = if IsEnabled then 84 else 36
 local Negated = -YOffset2
@@ -71,7 +72,7 @@ local YOffset3: number = if IsEnabled then 72 else 28
 local v4: number = if IsEnabled then 144 else 56
 local Size36 = IsEnabled and Enum.FontSize.Size36 or Enum.FontSize.Size14
 local YOffset = YOffset1 / 2
-local Offset = XOffsetRatio / 2
+local Offset = XOffset1 / 2
 local Size42_1 = IsEnabled and Enum.FontSize.Size42 or Enum.FontSize.Size18
 local MaxTextSize: number = if IsEnabled then 42 else 18
 local MinTextSize: number = if IsEnabled then 30 else 14
@@ -193,16 +194,16 @@ local Object = (function()
 end)()
 local NotificationTitle = Instance.new("TextLabel")
 NotificationTitle.Name = "NotificationTitle"
-NotificationTitle.Size = UDim2.new(1, -XOffsetRatio * 2, 0, YOffset2)
-NotificationTitle.Position = UDim2.new(0, XOffsetRatio, 0.5, Negated)
+NotificationTitle.Size = UDim2.new(1, -XOffset1 * 2, 0, YOffset2)
+NotificationTitle.Position = UDim2.new(0, XOffset1, 0.5, Negated)
 NotificationTitle.BackgroundTransparency = 1
 NotificationTitle.Font = Enum.Font.SourceSansBold
 NotificationTitle.FontSize = Size42
 NotificationTitle.TextColor3 = Color3.new(0.97, 0.97, 0.97)
 local NotificationText = Instance.new("TextLabel")
 NotificationText.Name = "NotificationText"
-NotificationText.Size = UDim2.new(1, -XOffsetRatio * 2, 0, YOffset3)
-NotificationText.Position = UDim2.new(0, XOffsetRatio, 0.5, 1)
+NotificationText.Size = UDim2.new(1, -XOffset1 * 2, 0, YOffset3)
+NotificationText.Position = UDim2.new(0, XOffset1, 0.5, 1)
 NotificationText.BackgroundTransparency = 1
 NotificationText.Font = Enum.Font.SourceSans
 NotificationText.FontSize = Size36
@@ -211,8 +212,8 @@ NotificationText.TextWrap = true
 NotificationText.TextYAlignment = Enum.TextYAlignment.Top
 local NotificationImage = Instance.new("ImageLabel")
 NotificationImage.Name = "NotificationImage"
-NotificationImage.Size = UDim2.new(0, XOffset1, 0, XOffset1)
-NotificationImage.Position = UDim2.new(0, XOffsetRatio, 0, 0.5 * (YOffset1 - XOffset1))
+NotificationImage.Size = UDim2.new(0, XOffset2, 0, XOffset2)
+NotificationImage.Position = UDim2.new(0, XOffset1, 0, 0.5 * (YOffset1 - XOffset2))
 NotificationImage.BackgroundTransparency = 1
 NotificationImage.Image = ""
 local _UDim21 = UDim2.new(0.5, -180, 0.5, -50)
@@ -269,7 +270,7 @@ local _ = function(p1)
 end
 
 local function createNotification(Text, Text1, Image)
-	-- upvalues: Object (copy), YOffset1 (copy), NotificationTitle (copy), NotificationText (copy), TextService (copy), v3 (copy), NotificationFrame (copy), v4 (copy), XOffset1 (copy), XOffsetRatio (copy), NotificationImage (copy), GuiService (copy), HttpService (copy)
+	-- upvalues: Object (copy), YOffset1 (copy), NotificationTitle (copy), NotificationText (copy), TextService (copy), v3 (copy), NotificationFrame (copy), v4 (copy), XOffset2 (copy), XOffset1 (copy), NotificationImage (copy), GuiService (copy), HttpService (copy)
 	local ObjectClone = Object:Clone()
 	ObjectClone.Position = UDim2.new(1, 4, 1, -YOffset1 - 4)
 	local NotificationTitleClone = NotificationTitle:Clone()
@@ -307,14 +308,14 @@ local function createNotification(Text, Text1, Image)
 			ObjectClone.Size += UDim2.new(0, 0, 0, Smallest)
 			break
 		end
-		local NewXOffset = XOffset1 + XOffsetRatio * 2
+		local NewXOffset = XOffset2 + XOffset1 * 2
 		local NotificationImageClone = NotificationImage:Clone()
 		NotificationImageClone.Image = Image
 		NotificationImageClone.Parent = ObjectClone
-		NotificationTitleClone.Size = UDim2.new(1, -NewXOffset - XOffsetRatio, 0, NotificationTitleClone.Size.Y.Offset)
+		NotificationTitleClone.Size = UDim2.new(1, -NewXOffset - XOffset1, 0, NotificationTitleClone.Size.Y.Offset)
 		NotificationTitleClone.Position = UDim2.new(0, NewXOffset, NotificationTitleClone.Position.Y.Scale, NotificationTitleClone.Position.Y.Offset)
 		NotificationTitleClone.TextXAlignment = Enum.TextXAlignment.Left
-		NotificationTextClone.Size = UDim2.new(1, -NewXOffset - XOffsetRatio, 0, NotificationTextClone.Size.Y.Offset)
+		NotificationTextClone.Size = UDim2.new(1, -NewXOffset - XOffset1, 0, NotificationTextClone.Size.Y.Offset)
 		NotificationTextClone.Position = UDim2.new(0, NewXOffset, NotificationTextClone.Position.Y.Scale, NotificationTextClone.Position.Y.Offset)
 		NotificationTextClone.TextXAlignment = Enum.TextXAlignment.Left
 		
@@ -496,119 +497,188 @@ local _ = function(p4)
 	SendNotificationInfo:Fire(p4)
 end
 
-local _ = function(Text, ButtonType, Callback)
+local _ = function(Text, ButtonType, p4)
 	return {
 		Text = Text,
 		ButtonType = ButtonType,
 		OnActivated = function()
-			-- upvalues: Callback (copy), Text (copy)
-			if Callback and type(Callback) ~= "function" then
+			-- upvalues: p4 (copy), Text (copy)
+			if p4 and type(p4) ~= "function" then
 				pcall(function()
-					-- upvalues: Callback (upval), Text (upval)
-					Callback:Invoke(Text)
+					-- upvalues: p4 (upval), Text (upval)
+					p4:Invoke(Text)
 				end)
 				
 				return
 			end
-			if type(Callback) == "function" then
-				Callback(Text)
+			if type(p4) == "function" then
+				p4(Text)
 			end
 		end
 	}
 end
 
 SendNotificationInfo.Event:connect(function(p4)
-	-- upvalues: VRService (copy), createNotification (copy), GameTranslatorModule (copy), CoreGui (copy), createTextButton (copy), Callback (ref), YOffset (copy), v6 (ref)
+	-- upvalues: VRService (copy), ClientToastNotificationsEnabledEngineFeature (copy), GetFFlagClientToastNotificationsRedirectModule (copy), GameTranslatorModule (copy), CoreGui (copy), GuiService (copy), createNotification (copy), createTextButton (copy), Callback (ref), YOffset (copy), v6 (ref)
 	if VRService.VREnabled then return end
 	local CallbackFunction = p4.Callback
 	local Button1Text = p4.Button1Text
 	local Button2Text = p4.Button2Text
-	local t = {}
-	local Notification = if p4.AutoLocalize then createNotification(GameTranslatorModule:TranslateGameText(CoreGui, p4.Title), GameTranslatorModule:TranslateGameText(CoreGui, p4.Text), p4.Image) else createNotification(p4.Title, p4.Text, p4.Image)
-	local Button1 = nil
 	
-	if Button1Text and Button1Text ~= "" then
-		t.IsFriend = true
-		Button1 = createTextButton("Button1", UDim2.new(0, 0, 1, 2))
+	if ClientToastNotificationsEnabledEngineFeature and GetFFlagClientToastNotificationsRedirectModule() then
+		local List = {}
 		
-		if p4.AutoLocalize then
-			GameTranslatorModule:TranslateAndRegister(Button1, CoreGui, Button1Text)
-		else
-			Button1.Text = Button1Text
+		if Button1Text and Button1Text ~= "" then
+			table.insert(List, {
+				Text = Button1Text,
+				ButtonType = Enum.NotificationButtonType.Primary,
+				OnActivated = function()
+					-- upvalues: CallbackFunction (copy), Button1Text (copy)
+					if CallbackFunction and type(CallbackFunction) ~= "function" then
+						pcall(function()
+							-- upvalues: CallbackFunction (upval), Button1Text (upval)
+							CallbackFunction:Invoke(Button1Text)
+						end)
+						
+						return
+					end
+					if type(CallbackFunction) == "function" then
+						CallbackFunction(Button1Text)
+					end
+				end
+			})
 		end
-		Button1.Parent = Notification
-		local MouseButton1ClickConnection = nil
-		MouseButton1ClickConnection = Button1.MouseButton1Click:connect(function()
-			-- upvalues: MouseButton1ClickConnection (ref), Callback (upval), t (copy), CallbackFunction (copy), Button1Text (copy)
-			if MouseButton1ClickConnection then
-				MouseButton1ClickConnection:disconnect()
-				MouseButton1ClickConnection = nil
-				Callback(t)
-				
-				if CallbackFunction and type(CallbackFunction) ~= "function" then
-					pcall(function()
-						-- upvalues: CallbackFunction (upval), Button1Text (upval)
-						CallbackFunction:Invoke(Button1Text)
-					end)
-					
-					return
+		if Button2Text and Button2Text ~= "" then
+			table.insert(List, {
+				Text = Button2Text,
+				ButtonType = Enum.NotificationButtonType.Secondary,
+				OnActivated = function()
+					-- upvalues: CallbackFunction (copy), Button2Text (copy)
+					if CallbackFunction and type(CallbackFunction) ~= "function" then
+						pcall(function()
+							-- upvalues: CallbackFunction (upval), Button2Text (upval)
+							CallbackFunction:Invoke(Button2Text)
+						end)
+						
+						return
+					end
+					if type(CallbackFunction) == "function" then
+						CallbackFunction(Button2Text)
+					end
 				end
-				if type(CallbackFunction) == "function" then
-					CallbackFunction(Button1Text)
-				end
-			end
-		end)
-	end
-	if Button2Text and Button2Text ~= "" then
-		t.IsFriend = true
-		local Button2 = createTextButton("Button2", UDim2.new(0.5, 1, 1, 2))
+			})
+		end
+		GuiService:SendNotification({
+			Title = if p4.Autolocalize then GameTranslatorModule:TranslateGameText(CoreGui, p4.Title) else p4.Title,
+			Text = if p4.AutoLocalize then GameTranslatorModule:TranslateGameText(CoreGui, p4.Text) else p4.Text,
+			Icon = p4.Image,
+			OnDisplay = p4.OnDisplay,
+			OnDismiss = p4.OnDismiss,
+			Buttons = List
+		})
 		
-		if p4.AutoLocalize then
-			GameTranslatorModule:TranslateAndRegister(Button2, CoreGui, Button2Text)
-		else
-			Button2.Text = Button2Text
-		end
-		Button2.Parent = Notification
-		local MouseButton1ClickConnection1 = nil
-		MouseButton1ClickConnection1 = Button2.MouseButton1Click:connect(function()
-			-- upvalues: MouseButton1ClickConnection1 (ref), Callback (upval), t (copy), CallbackFunction (copy), Button2Text (copy), p4 (copy)
-			if MouseButton1ClickConnection1 then
-				MouseButton1ClickConnection1:disconnect()
-				MouseButton1ClickConnection1 = nil
-				Callback(t)
-				
-				if CallbackFunction and type(CallbackFunction) ~= "function" then
-					pcall(function()
-						-- upvalues: CallbackFunction (upval), Button2Text (upval)
-						CallbackFunction:Invoke(Button2Text)
-					end)
-					
-					return
-				end
-				if type(CallbackFunction) == "function" then
-					CallbackFunction(p4.Button2Text)
-				end
+		return
+	else
+		local t = {}
+		local Notification = if p4.AutoLocalize then createNotification(GameTranslatorModule:TranslateGameText(CoreGui, p4.Title), GameTranslatorModule:TranslateGameText(CoreGui, p4.Text), p4.Image) else createNotification(p4.Title, p4.Text, p4.Image)
+		local Button1 = nil
+		
+		if Button1Text and Button1Text ~= "" then
+			t.IsFriend = true
+			Button1 = createTextButton("Button1", UDim2.new(0, 0, 1, 2))
+			
+			if p4.AutoLocalize then
+				GameTranslatorModule:TranslateAndRegister(Button1, CoreGui, Button1Text)
+			else
+				Button1.Text = Button1Text
 			end
-		end)
-	elseif Button1 then
-		Button1.Size = UDim2.new(1, 0, 0, YOffset)
+			Button1.Parent = Notification
+			local MouseButton1ClickConnection = nil
+			MouseButton1ClickConnection = Button1.MouseButton1Click:connect(function()
+				-- upvalues: MouseButton1ClickConnection (ref), Callback (upval), t (copy), CallbackFunction (copy), Button1Text (copy)
+				if MouseButton1ClickConnection then
+					MouseButton1ClickConnection:disconnect()
+					MouseButton1ClickConnection = nil
+					Callback(t)
+					
+					if CallbackFunction and type(CallbackFunction) ~= "function" then
+						pcall(function()
+							-- upvalues: CallbackFunction (upval), Button1Text (upval)
+							CallbackFunction:Invoke(Button1Text)
+						end)
+						
+						return
+					end
+					if type(CallbackFunction) == "function" then
+						CallbackFunction(Button1Text)
+					end
+				end
+			end)
+		end
+		if Button2Text and Button2Text ~= "" then
+			t.IsFriend = true
+			local Button2 = createTextButton("Button2", UDim2.new(0.5, 1, 1, 2))
+			
+			if p4.AutoLocalize then
+				GameTranslatorModule:TranslateAndRegister(Button2, CoreGui, Button2Text)
+			else
+				Button2.Text = Button2Text
+			end
+			Button2.Parent = Notification
+			local MouseButton1ClickConnection1 = nil
+			MouseButton1ClickConnection1 = Button2.MouseButton1Click:connect(function()
+				-- upvalues: MouseButton1ClickConnection1 (ref), Callback (upval), t (copy), CallbackFunction (copy), Button2Text (copy), p4 (copy)
+				if MouseButton1ClickConnection1 then
+					MouseButton1ClickConnection1:disconnect()
+					MouseButton1ClickConnection1 = nil
+					Callback(t)
+					
+					if CallbackFunction and type(CallbackFunction) ~= "function" then
+						pcall(function()
+							-- upvalues: CallbackFunction (upval), Button2Text (upval)
+							CallbackFunction:Invoke(Button2Text)
+						end)
+						
+						return
+					end
+					if type(CallbackFunction) == "function" then
+						CallbackFunction(p4.Button2Text)
+					end
+				end
+			end)
+		elseif Button1 then
+			Button1.Size = UDim2.new(1, 0, 0, YOffset)
+		end
+		t.Frame = Notification
+		t.Duration = p4.Duration
+		v6(t)
 	end
-	t.Frame = Notification
-	t.Duration = p4.Duration
-	v6(t)
 end)
 StarterGui:RegisterSetCore("SendNotification", function(p4)
-	-- upvalues: SendNotificationInfo (copy)
+	-- upvalues: ClientToastNotificationsEnabledEngineFeature (copy), GetFFlagClientToastNotificationsRedirectModule (copy), SendNotificationInfo (copy)
 	if type(p4) == "table" and type(p4.Title) == "string" and type(p4.Text) == "string" then
+		local Icon = type(p4.Icon) == "string" and p4.Icon or ""
+		local Duration = type(p4.Duration) == "number" and p4.Duration or 5
+		local Callback = typeof(p4.Callback) == "Instance" and p4.Callback:IsA("BindableFunction") and p4.Callback or nil
+		local Button2 = nil
+		local Button1 = nil
+		
+		if ClientToastNotificationsEnabledEngineFeature and GetFFlagClientToastNotificationsRedirectModule() then
+			Button1 = type(p4.Button1) == "string" and p4.Button1 or nil
+			Button2 = type(p4.Button2) == "string" and p4.Button2 or nil
+		else
+			Button1 = type(p4.Button1) == "string" and p4.Button1 or ""
+			Button2 = type(p4.Button2) == "string" and p4.Button2 or ""
+		end
 		local config = {
 			GroupName = "Developer",
 			Title = p4.Title,
 			Text = p4.Text,
-			Image = type(p4.Icon) == "string" and p4.Icon or "",
-			Duration = type(p4.Duration) == "number" and p4.Duration or 5,
-			Callback = typeof(p4.Callback) == "Instance" and p4.Callback:IsA("BindableFunction") and p4.Callback or nil,
-			Button1Text = type(p4.Button1) == "string" and p4.Button1 or "",
-			Button2Text = type(p4.Button2) == "string" and p4.Button2 or "",
+			Image = Icon,
+			Duration = Duration,
+			Callback = Callback,
+			Button1Text = Button1,
+			Button2Text = Button2,
 			AutoLocalize = p4.AutoLocalize == nil or p4.AutoLocalize == true
 		}
 		config.Duration = config.Duration or 5

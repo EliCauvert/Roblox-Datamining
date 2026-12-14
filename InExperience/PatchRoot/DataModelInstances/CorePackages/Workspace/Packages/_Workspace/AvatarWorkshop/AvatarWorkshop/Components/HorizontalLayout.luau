@@ -1,13 +1,11 @@
-﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
-local Parent = AvatarWorkshop.Parent
+﻿local Parent = script:FindFirstAncestor("AvatarWorkshop").Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local DividerOrientation = FoundationModule.Enums.DividerOrientation
 local FFlagAlignSideSheetWindowCloseRight = require(Parent.SharedFlags).FFlagAlignSideSheetWindowCloseRight
-local FFlagAvatarWorkshopAlignCloseRightModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopAlignCloseRight)
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FoundationModule (copy), DividerOrientation (copy), FFlagAlignSideSheetWindowCloseRight (copy), FFlagAvatarWorkshopAlignCloseRightModule (copy)
+	-- upvalues: ReactModule (copy), FoundationModule (copy), DividerOrientation (copy), FFlagAlignSideSheetWindowCloseRight (copy)
 	return (ReactModule.createElement(FoundationModule.View, { tag = "size-full-full" }, {
 		LeftPanel = ReactModule.createElement(FoundationModule.View, { tag = "col", Size = UDim2.fromScale(0.67, 1) }, {
 			Header = ReactModule.createElement(FoundationModule.View, { tag = "size-full-0 auto-y", LayoutOrder = 1 }, { HeaderSlot = p1.headerSlot }),
@@ -22,7 +20,7 @@ return function(p1)
 			Position = UDim2.fromScale(0.67, 0),
 			orientation = DividerOrientation.Vertical
 		}),
-		CloseButtonContainer = if (FFlagAlignSideSheetWindowCloseRight or FFlagAvatarWorkshopAlignCloseRightModule) and p1.onClose then ReactModule.createElement(FoundationModule.View, {
+		CloseButtonContainer = if FFlagAlignSideSheetWindowCloseRight and p1.onClose then ReactModule.createElement(FoundationModule.View, {
 			tag = "row align-y-center position-top-right anchor-top-right size-0-1200 auto-x padding-x-medium",
 			ZIndex = 3
 		}, {

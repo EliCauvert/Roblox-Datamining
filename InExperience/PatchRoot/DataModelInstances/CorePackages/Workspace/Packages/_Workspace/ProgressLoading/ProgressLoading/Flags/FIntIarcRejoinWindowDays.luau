@@ -1,1 +1,0 @@
-﻿return game:DefineFastInt("IarcRejoinWindowDays", 0)

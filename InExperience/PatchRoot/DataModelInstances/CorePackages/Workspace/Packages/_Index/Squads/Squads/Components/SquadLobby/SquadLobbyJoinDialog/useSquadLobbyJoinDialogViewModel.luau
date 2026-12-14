@@ -22,7 +22,9 @@ local UseGetRatingDisplayByUniverseId = if FFlagExperienceGuidelinesRatingDispla
 local FFlagSquadLaunchExperienceMobileFix = DependenciesModule.SharedFlags.FFlagSquadLaunchExperienceMobileFix
 local FFlagGameJoinRatingContextParams = DependenciesModule.SharedFlags.FFlagGameJoinRatingContextParams
 local UseLocalizationFunction = DependenciesModule.Hooks.useLocalization
-local UseGetPresenceByUserIdFunction = require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId
+local UseSelectorFunction = DependenciesModule.Hooks.useSelector
+local FFlagSquadsPresenceStoreMigration = require(Parent.SquadsCore.Flags).FFlagSquadsPresenceStoreMigration
+local UseGetPresenceByUserId = if FFlagSquadsPresenceStoreMigration then require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId else nil
 local GameParams = ExperienceServiceModule.GameParams
 local ExperienceService = ExperienceServiceModule.ExperienceService
 local GetRbxThumbFunction = FoundationModule.Utility.getRbxThumb
@@ -42,13 +44,17 @@ local function _(p1)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), SquadExternalContractContext (copy), UseVoiceStatusFunction (copy), UseCurrentSquadParentChannelIdFunction (copy), UseGetPresenceByUserIdFunction (copy), IsPresenceJoinableModule (copy), FFlagGameJoinRatingContextParams (copy), FFlagExperienceGuidelinesRatingDisplayStoreModule (copy), UseGetRatingDisplayByUniverseId (copy), UserProfilesModule (copy), UseLocalizationFunction (copy), FFlagSquadLaunchExperienceMobileFix (copy), SquadLocationEnum (copy), GameParams (copy), ExperienceService (copy), EventNamesModule (copy), SquadPartySheetActionEnumModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), UseLastInputModeFunction (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), SquadLobbyRatingIconModule (copy)
+	-- upvalues: ReactModule (copy), SquadExternalContractContext (copy), UseVoiceStatusFunction (copy), UseCurrentSquadParentChannelIdFunction (copy), FFlagSquadsPresenceStoreMigration (copy), UseGetPresenceByUserId (copy), UseSelectorFunction (copy), IsPresenceJoinableModule (copy), FFlagGameJoinRatingContextParams (copy), FFlagExperienceGuidelinesRatingDisplayStoreModule (copy), UseGetRatingDisplayByUniverseId (copy), UserProfilesModule (copy), UseLocalizationFunction (copy), FFlagSquadLaunchExperienceMobileFix (copy), SquadLocationEnum (copy), GameParams (copy), ExperienceService (copy), EventNamesModule (copy), SquadPartySheetActionEnumModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), UseLastInputModeFunction (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), SquadLobbyRatingIconModule (copy)
 	local UserId = p1.userId
 	local OnCloseFunction = p1.onClose
 	local UseContextResult = ReactModule.useContext(SquadExternalContractContext)
 	local UseVoiceStatusResult = UseVoiceStatusFunction()
 	local UseCurrentSquadParentChannelIdResult = UseCurrentSquadParentChannelIdFunction() or ""
-	local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction(UserId)
+	local UseResult = ReactModule.useCallback(function(p2)
+		-- upvalues: UserId (copy)
+		return p2.Squad.Presence.byUserId[UserId]
+	end, { UserId })
+	local UseGetPresenceByUserIdResult = if FFlagSquadsPresenceStoreMigration then UseGetPresenceByUserId(UserId) else UseSelectorFunction(UseResult)
 	local PlaceId = nil
 	repeat
 		if UseGetPresenceByUserIdResult then
@@ -102,7 +108,7 @@ return function(p1)
 	else
 		v1 = nil
 	end
-	local FullIconVariant = if type(v1) == "table" then v1.fullIconVariant else nil
+	local MinimizedIconVariant = if type(v1) == "table" then v1.minimizedIconVariant else nil
 	local UseUserProfilesFetchResult = UserProfilesModule.Hooks.useUserProfilesFetch({
 		userIds = { UserId },
 		query = UserProfilesModule.Queries.userProfilesCombinedNameByUserIds
@@ -126,7 +132,7 @@ return function(p1)
 			OnCloseFunction()
 		end
 	end, { IsPresenceJoinableModule1, OnCloseFunction })
-	local UseResult = ReactModule.useCallback(function()
+	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: OnCloseFunction (copy), p1 (copy), FFlagSquadLaunchExperienceMobileFix (upval), UseContextResult (copy), SquadLocationEnum (upval), GameParams (upval), UserId (copy), PlaceId (copy), UniverseId (copy), ExperienceService (upval)
 		OnCloseFunction()
 		
@@ -144,7 +150,7 @@ return function(p1)
 		PlaceId, OnCloseFunction, p1.isInExperience, UseContextResult.squadLocation,
 		UserId, UniverseId
 	})
-	local UseResult1 = ReactModule.useCallback(function()
+	local UseResult11 = ReactModule.useCallback(function()
 		-- upvalues: UseContextResult (copy), EventNamesModule (upval), UseCurrentSquadParentChannelIdResult (copy), SquadPartySheetActionEnumModule (upval), UseVoiceStatusResult (copy), OnCloseFunction (copy), p1 (copy), UserId (copy)
 		UseContextResult.fireSquadAnalytics(EventNamesModule.PartySheetAction, {
 			parentChannelId = UseCurrentSquadParentChannelIdResult,
@@ -183,13 +189,13 @@ return function(p1)
 		isPlayingText = UseLocalizationResult.isPlaying,
 		experienceName = UseGetPresenceByUserIdResult1 or UseLocalizationResult.inExperience,
 		joinText = UseLocalizationResult.join,
-		onJoin = UseResult,
+		onJoin = UseResult1,
 		viewProfileText = if p1.isInExperience then nil else UseLocalizationResult.viewProfile,
-		onViewProfile = if p1.isInExperience then nil else UseResult1,
+		onViewProfile = if p1.isInExperience then nil else UseResult11,
 		onClose = if IsFocus then nil else OnCloseFunction,
-		rating = if type(FullIconVariant) == "table" and type(FullIconVariant.contentId) == "string" and (FullIconVariant.contentId ~= "" and type(FullIconVariant.aspectRatio) == "number" and FullIconVariant.aspectRatio > 0) then ReactModule.createElement(SquadLobbyRatingIconModule, {
-			image = FullIconVariant.contentId,
-			aspectRatio = FullIconVariant.aspectRatio
+		rating = if type(MinimizedIconVariant) == "table" and type(MinimizedIconVariant.contentId) == "string" and MinimizedIconVariant.contentId ~= "" and type(MinimizedIconVariant.aspectRatio) == "number" and MinimizedIconVariant.aspectRatio > 0 then ReactModule.createElement(SquadLobbyRatingIconModule, {
+			image = MinimizedIconVariant.contentId,
+			aspectRatio = MinimizedIconVariant.aspectRatio
 		}) else nil,
 		isWideMode = p1.isWideMode,
 		dialogRef = UseFocusRootResult,

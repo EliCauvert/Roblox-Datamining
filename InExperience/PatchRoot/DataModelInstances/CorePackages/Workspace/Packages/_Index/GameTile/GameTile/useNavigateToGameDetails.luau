@@ -5,17 +5,21 @@ local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispa
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
 local RoactNetworking = require(Parent.RoactServiceTags).RoactNetworking
+local FFlagLuaAppSduiEdpEnabled = require(Parent.SharedFlags).FFlagLuaAppSduiEdpEnabled
 
 return function()
-	-- upvalues: UseDispatchFunction (copy), UseNavigationFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), ReactModule (copy), OpenGameDetailsFunction (copy)
+	-- upvalues: UseDispatchFunction (copy), UseNavigationFunction (copy), FFlagLuaAppSduiEdpEnabled (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), ReactModule (copy), OpenGameDetailsFunction (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseNavigationResult = UseNavigationFunction()
-	local UseRoactServiceResult = UseRoactServiceFunction(RoactNetworking)
+	local UseRoactServiceResult = if FFlagLuaAppSduiEdpEnabled then UseRoactServiceFunction(RoactNetworking) else nil
 	local UseRefResult = ReactModule.useRef(UseNavigationResult)
 	UseRefResult.current = UseNavigationResult
 	
 	return ReactModule.useCallback(function(p1, p2)
-		-- upvalues: UseDispatchResult (copy), OpenGameDetailsFunction (upval), UseRefResult (copy), UseRoactServiceResult (copy)
-		UseDispatchResult(OpenGameDetailsFunction(p1, UseRefResult.current, p2, UseRoactServiceResult))
-	end, { UseDispatchResult, UseRoactServiceResult })
+		-- upvalues: UseDispatchResult (copy), OpenGameDetailsFunction (upval), UseRefResult (copy), FFlagLuaAppSduiEdpEnabled (upval), UseRoactServiceResult (ref)
+		UseDispatchResult(OpenGameDetailsFunction(p1, UseRefResult.current, p2, if FFlagLuaAppSduiEdpEnabled then UseRoactServiceResult else nil))
+	end, {
+		UseDispatchResult,
+		if FFlagLuaAppSduiEdpEnabled then UseRoactServiceResult else nil
+	})
 end

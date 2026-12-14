@@ -27,7 +27,7 @@ return function(CustomFields, EventContext)
 		lastUpdated = { 25, 11, 11 }
 	}, {
 		eventContext = EventContext,
-		standardizedFields = { Enum.TelemetryStandardizedField.AddSessionInfo },
+		standardizedFields = { "addSessionInfo" },
 		customFields = CustomFields
 	})
 end

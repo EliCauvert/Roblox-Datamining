@@ -6,10 +6,7 @@ local config = {
 	throttlingPercentage = game:DefineFastInt("CoachmarkImpressionThrottleHundredthsPercent", 10000),
 	lastUpdated = { 26, 6, 16 }
 }
-local StandardizedFields = {
-	Enum.TelemetryStandardizedField.AddOsInfo,
-	Enum.TelemetryStandardizedField.AddSessionInfo
-}
+local StandardizedFields = { "addOSInfo", "addSessionInfo" }
 
 return function(CollectionServiceAnchorTag, HasMedia)
 	-- upvalues: TelemetryService (copy), config (copy), StandardizedFields (copy)

@@ -39,10 +39,7 @@ return function(List, List1, List2, EventContext)
 	if StrictInterfaceResultResult then
 		TelemetryService:LogEvent(config, {
 			eventContext = EventContext,
-			standardizedFields = {
-				Enum.TelemetryStandardizedField.AddSessionInfo,
-				Enum.TelemetryStandardizedField.AddOsInfo
-			},
+			standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
 			customFields = CustomFields
 		})
 		

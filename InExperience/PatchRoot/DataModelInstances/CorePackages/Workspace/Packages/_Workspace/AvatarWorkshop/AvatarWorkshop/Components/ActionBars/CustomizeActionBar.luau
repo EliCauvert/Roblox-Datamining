@@ -5,11 +5,9 @@ local FoundationModule = require(Parent.Foundation)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseContinueActionModule = require(AvatarWorkshop.Hooks.useContinueAction)
 local ActionBarModule = require(script.Parent.ActionBar)
-local FFlagAXAvatarWorkshopPinningModule = require(AvatarWorkshop.Flags.FFlagAXAvatarWorkshopPinning)
-local PinAvatarContainerModule = require(AvatarWorkshop.Components.PinAvatar.PinAvatarContainer)
 
 return function()
-	-- upvalues: UseContinueActionModule (copy), UseLocalizationFunction (copy), ReactModule (copy), ActionBarModule (copy), FoundationModule (copy), FFlagAXAvatarWorkshopPinningModule (copy), PinAvatarContainerModule (copy)
+	-- upvalues: UseContinueActionModule (copy), UseLocalizationFunction (copy), ReactModule (copy), ActionBarModule (copy), FoundationModule (copy)
 	return ReactModule.createElement(ActionBarModule, {
 		actions = {
 			{
@@ -19,7 +17,6 @@ return function()
 				onActivated = UseContinueActionModule(),
 				variant = FoundationModule.Enums.ButtonVariant.Emphasis
 			}
-		},
-		trailing = if FFlagAXAvatarWorkshopPinningModule then ReactModule.createElement(PinAvatarContainerModule) else nil
+		}
 	})
 end

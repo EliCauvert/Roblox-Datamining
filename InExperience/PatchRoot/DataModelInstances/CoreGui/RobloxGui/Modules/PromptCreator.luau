@@ -1,4 +1,4 @@
-﻿local t = {}
+﻿local PromptCreatorModule = {}
 local UserInputService = game:GetService("UserInputService")
 local ContextActionService = game:GetService("ContextActionService")
 local TextService = game:GetService("TextService")
@@ -7,8 +7,6 @@ local PromptCreatorTransientDialog = game:DefineFastFlag("PromptCreatorTransient
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local Modules = RobloxGui:WaitForChild("Modules")
 local TenFootInterfaceModule = require(Modules:WaitForChild("TenFootInterface"))
-local FFlagVRFlatPresentationCoreScriptsModule = require(Modules.Flags.FFlagVRFlatPresentationCoreScripts)
-local VRService = if FFlagVRFlatPresentationCoreScriptsModule then game:GetService("VRService") else nil
 local DialogModule = require(Modules:WaitForChild("VR"):WaitForChild("Dialog"))
 local NewResult = nil
 local PromptDialog = nil
@@ -705,7 +703,7 @@ if not PromptCreatorTransientDialog then
 	UserInputService.InputBegan:connect(OnInputChanged)
 	
 	local _ = function(p3)
-		-- upvalues: NewResult (ref), DialogModule (copy), PromptDialog (ref), Flag (ref), FFlagVRFlatPresentationCoreScriptsModule (copy), RobloxGui (copy)
+		-- upvalues: NewResult (ref), DialogModule (copy), PromptDialog (ref), Flag (ref), RobloxGui (copy)
 		if p3 then
 			if not NewResult then
 				NewResult = DialogModule.new()
@@ -719,65 +717,33 @@ if not PromptCreatorTransientDialog then
 			
 			if NewResult then
 				NewResult:SetContent(nil)
-				
-				if FFlagVRFlatPresentationCoreScriptsModule then
-					NewResult:Close()
-				end
 			end
 			PromptDialog.Parent = RobloxGui
 		end
 	end
 	
-	if VRService then
-		spawn(function()
-			-- upvalues: VRService (copy), NewResult (ref), DialogModule (copy), PromptDialog (ref), Flag (ref), FFlagVRFlatPresentationCoreScriptsModule (copy), RobloxGui (copy)
-			if VRService.VREnabled then
-				if not NewResult then
-					NewResult = DialogModule.new()
-				end
-				NewResult:SetContent(PromptDialog)
-				Flag = true
-				
-				return
-			else
-				Flag = false
-				
-				if NewResult then
-					NewResult:SetContent(nil)
-					
-					if FFlagVRFlatPresentationCoreScriptsModule then
-						NewResult:Close()
-					end
-				end
-				PromptDialog.Parent = RobloxGui
+	spawn(function()
+		-- upvalues: UserInputService (copy), NewResult (ref), DialogModule (copy), PromptDialog (ref), Flag (ref), RobloxGui (copy)
+		if UserInputService.VREnabled then
+			if not NewResult then
+				NewResult = DialogModule.new()
 			end
-		end)
-		VRService:GetPropertyChangedSignal("VREnabled"):Connect(function()
-			-- upvalues: VRService (copy), NewResult (ref), DialogModule (copy), PromptDialog (ref), Flag (ref), FFlagVRFlatPresentationCoreScriptsModule (copy), RobloxGui (copy)
-			if VRService.VREnabled then
-				if not NewResult then
-					NewResult = DialogModule.new()
-				end
-				NewResult:SetContent(PromptDialog)
-				Flag = true
-				
-				return
-			else
-				Flag = false
-				
-				if NewResult then
-					NewResult:SetContent(nil)
-					
-					if FFlagVRFlatPresentationCoreScriptsModule then
-						NewResult:Close()
-					end
-				end
-				PromptDialog.Parent = RobloxGui
+			NewResult:SetContent(PromptDialog)
+			Flag = true
+			
+			return
+		else
+			Flag = false
+			
+			if NewResult then
+				NewResult:SetContent(nil)
 			end
-		end)
-	else
-		spawn(function()
-			-- upvalues: UserInputService (copy), NewResult (ref), DialogModule (copy), PromptDialog (ref), Flag (ref), FFlagVRFlatPresentationCoreScriptsModule (copy), RobloxGui (copy)
+			PromptDialog.Parent = RobloxGui
+		end
+	end)
+	UserInputService.Changed:connect(function(Property)
+		-- upvalues: UserInputService (copy), NewResult (ref), DialogModule (copy), PromptDialog (ref), Flag (ref), RobloxGui (copy)
+		if Property == "VREnabled" then
 			if UserInputService.VREnabled then
 				if not NewResult then
 					NewResult = DialogModule.new()
@@ -791,40 +757,11 @@ if not PromptCreatorTransientDialog then
 				
 				if NewResult then
 					NewResult:SetContent(nil)
-					
-					if FFlagVRFlatPresentationCoreScriptsModule then
-						NewResult:Close()
-					end
 				end
 				PromptDialog.Parent = RobloxGui
 			end
-		end)
-		UserInputService.Changed:connect(function(Property)
-			-- upvalues: UserInputService (copy), NewResult (ref), DialogModule (copy), PromptDialog (ref), Flag (ref), FFlagVRFlatPresentationCoreScriptsModule (copy), RobloxGui (copy)
-			if Property == "VREnabled" then
-				if UserInputService.VREnabled then
-					if not NewResult then
-						NewResult = DialogModule.new()
-					end
-					NewResult:SetContent(PromptDialog)
-					Flag = true
-					
-					return
-				else
-					Flag = false
-					
-					if NewResult then
-						NewResult:SetContent(nil)
-						
-						if FFlagVRFlatPresentationCoreScriptsModule then
-							NewResult:Close()
-						end
-					end
-					PromptDialog.Parent = RobloxGui
-				end
-			end
-		end)
-	end
+		end
+	end)
 	GuiService.Changed:connect(function(Property)
 		-- upvalues: Flag1 (ref), GuiService (copy), CoreGuiNavigationEnabled (ref), GuiNavigationEnabled (ref), AutoSelectGuiEnabled (ref)
 		if Flag1 then
@@ -849,7 +786,7 @@ if not PromptCreatorTransientDialog then
 		end
 	end)
 end
-function t:CreatePrompt(p3): boolean
+function PromptCreatorModule:CreatePrompt(p3): boolean
 	-- upvalues: Flag1 (ref), PromptCreatorTransientDialog (copy), createPromptDialog (copy)
 	if Flag1 then
 		return false
@@ -866,9 +803,9 @@ function t:CreatePrompt(p3): boolean
 	return true
 end
 
-function t:IsCurrentlyPrompting()
+function PromptCreatorModule:IsCurrentlyPrompting()
 	-- upvalues: Flag1 (ref)
 	return Flag1
 end
 
-return t
+return PromptCreatorModule

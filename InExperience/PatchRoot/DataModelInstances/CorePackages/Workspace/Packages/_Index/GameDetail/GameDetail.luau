@@ -7,7 +7,6 @@
 	ExperienceDetailsPageUtils = require(script.ExperienceDetailsPage.ExperienceDetailsPageUtils),
 	createExperienceDetailsPageTimer = require(script.ExperienceDetailsPage.createExperienceDetailsPageTimer),
 	fetchExperienceDetailsPage = require(script.ExperienceDetailsPage.fetchExperienceDetailsPage),
-	prefetchExperienceDetailsPage = require(script.ExperienceDetailsPage.ExperienceDetailsPrefetch).prefetchExperienceDetailsPage,
 	getExperienceDetailsPageKey = require(script.ExperienceDetailsPage.getExperienceDetailsPageKey),
 	useExperienceBannerImage = require(script.ExperienceDetailsPage.useExperienceBannerImage),
 	AgeCheckUpsellDismissedData = require(script.Signals.AgeCheckUpsellDismissedData),

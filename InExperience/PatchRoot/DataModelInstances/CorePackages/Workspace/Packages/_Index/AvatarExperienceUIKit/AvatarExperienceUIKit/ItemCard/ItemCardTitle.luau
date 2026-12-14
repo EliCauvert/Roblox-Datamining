@@ -4,11 +4,12 @@ local FoundationModule = require(Parent.Foundation)
 local Text = FoundationModule.Text
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseTextSizeOffsetFunction = FoundationModule.Hooks.useTextSizeOffset
+local FFlagAXAddTextXAlignmentProp = require(Parent.AvatarExperienceFlags).FFlagAXAddTextXAlignmentProp
 local FFlagAXItemCardComponentsMemo = require(Parent.AvatarExperienceFlags).FFlagAXItemCardComponentsMemo
 local FFlagAXItemCardTitleMaxLines = require(Parent.AvatarExperienceFlags).FFlagAXItemCardTitleMaxLines
 
 local function ItemCardTitle(Label)
-	-- upvalues: UseTokensFunction (copy), FFlagAXItemCardTitleMaxLines (copy), UseTextSizeOffsetFunction (copy), ReactModule (copy), Text (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagAXItemCardTitleMaxLines (copy), UseTextSizeOffsetFunction (copy), ReactModule (copy), Text (copy), FFlagAXAddTextXAlignmentProp (copy)
 	local UseTokensResult = UseTokensFunction()
 	local v1 = nil
 	local MaxLines = nil
@@ -31,7 +32,7 @@ local function ItemCardTitle(Label)
 		fontStyle = if FFlagAXItemCardTitleMaxLines and Label.maxLines then v1 elseif Label.titleTextSize then Label.titleTextSize else UseTokensResult.Typography.TitleMedium,
 		LayoutOrder = Label.LayoutOrder,
 		Text = Label.title,
-		TextXAlignment = if Label.TextXAlignment then Label.TextXAlignment else Enum.TextXAlignment.Left,
+		TextXAlignment = if FFlagAXAddTextXAlignmentProp and Label.TextXAlignment then Label.TextXAlignment else Enum.TextXAlignment.Left,
 		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		TextWrapped = if MaxLines then true else nil,

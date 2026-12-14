@@ -7,7 +7,6 @@ local UserInputService = game:GetService("UserInputService")
 local ReactModule = require(Parent.React)
 local GetInspectAvatarHeroStoreModule = require(ProfilePlatform.Stores.GetInspectAvatarHeroStore)
 local _ = require(Parent.EditProfileBackground)
-local _ = require(script.Parent.Types)
 local config = {
 	rootHeight = 0,
 	progress = 0,

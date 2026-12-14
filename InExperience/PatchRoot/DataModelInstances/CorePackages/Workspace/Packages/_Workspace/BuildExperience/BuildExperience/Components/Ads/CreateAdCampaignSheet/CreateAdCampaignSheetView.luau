@@ -1,4 +1,5 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local InlineLayoutModule = require(Parent.InlineLayout)
@@ -16,6 +17,7 @@ local LinkElement = InlineLayoutModule.Components.InlineLayoutElements.LinkEleme
 local TextElement = InlineLayoutModule.Components.InlineLayoutElements.TextElement
 local CreateAdCampaignSheetConfigModule = require(script.Parent.CreateAdCampaignSheetConfig)
 local FundedErrorDialogContainerModule = require(script.Parent.FundedErrorDialog.FundedErrorDialogContainer)
+local FFlagBuildAdsUiPolishModule = require(BuildExperience.Flags.FFlagBuildAdsUiPolish)
 local FFlagBuildAdsFundedNotCreatedError = require(Parent.SharedFlags).FFlagBuildAdsFundedNotCreatedError
 local AlertSeverity = FoundationModule.Enums.AlertSeverity
 local AlertVariant = FoundationModule.Enums.AlertVariant
@@ -238,7 +240,7 @@ local function CampaignOptionItem(Frame)
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagBuildAdsFundedNotCreatedError (copy), ReactModule (copy), Sheet (copy), SnapPoints (copy), View (copy), IconButton (copy), FoundationModule (copy), InputSize (copy), ButtonVariant (copy), Chip (copy), ChipVariant (copy), ChipSize (copy), Text (copy), OptionSelectorGroup (copy), OptionSelectorGroupSize (copy), CampaignOptionItem (copy), Icon (copy), IconSize (copy), createBenefitRows (copy), AdCampaignLegalText (copy), Alert (copy), AlertVariant (copy), AlertSeverity (copy), Button (copy), FundedErrorDialogContainerModule (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagBuildAdsFundedNotCreatedError (copy), ReactModule (copy), Sheet (copy), SnapPoints (copy), View (copy), IconButton (copy), FoundationModule (copy), InputSize (copy), ButtonVariant (copy), FFlagBuildAdsUiPolishModule (copy), Chip (copy), ChipVariant (copy), ChipSize (copy), Icon (copy), IconSize (copy), Text (copy), OptionSelectorGroup (copy), OptionSelectorGroupSize (copy), CampaignOptionItem (copy), createBenefitRows (copy), AdCampaignLegalText (copy), Alert (copy), AlertVariant (copy), AlertSeverity (copy), Button (copy), FundedErrorDialogContainerModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local IsTwoOptions = p1.variant == "twoOptions"
 	local SelectedOption = if FFlagBuildAdsFundedNotCreatedError and IsTwoOptions and p1.isOptionLocked then p1.selectedOption else nil
@@ -270,7 +272,7 @@ return function(p1)
 					onActivated = p1.onClose,
 					testId = if IsTwoOptions then `{TwoOptionsAdCampaign}-close` else nil
 				}),
-				Balance = ReactModule.createElement(Chip, {
+				Balance = if FFlagBuildAdsUiPolishModule then ReactModule.createElement(Chip, {
 					LayoutOrder = 2,
 					text = p1.balanceText,
 					leading = FoundationModule.Enums.IconName.Robux,
@@ -279,6 +281,30 @@ return function(p1)
 					onActivated = if IsTwoOptions then p1.onOpenBuyRobux else function() end,
 					isDisabled = not IsTwoOptions or p1.isCreatePending,
 					testId = if IsTwoOptions then "two-options-ad-campaign-balance" else nil
+				}) else ReactModule.createElement(View, {
+					LayoutOrder = 2,
+					tag = "row align-y-center gap-small auto-xy padding-right-small",
+					onActivated = if IsTwoOptions and not p1.isCreatePending then p1.onOpenBuyRobux else nil,
+					testId = if IsTwoOptions then "two-options-ad-campaign-balance" else nil
+				}, {
+					Icon = ReactModule.createElement(Icon, {
+						LayoutOrder = 1,
+						name = FoundationModule.Enums.IconName.Robux,
+						size = IconSize.Medium,
+						tag = {
+							["content-emphasis"] = p1.balanceState == "ready",
+							["content-muted"] = p1.balanceState ~= "ready"
+						}
+					}),
+					Amount = ReactModule.createElement(Text, {
+						LayoutOrder = 2,
+						Text = p1.balanceText,
+						tag = {
+							["auto-xy text-label-medium"] = true,
+							["content-emphasis"] = p1.balanceState == "ready",
+							["content-muted"] = p1.balanceState ~= "ready"
+						}
+					})
 				})
 			})
 		}),

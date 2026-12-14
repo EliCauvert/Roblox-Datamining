@@ -5,6 +5,7 @@ local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
 local FadeVolumeModule = require(MomentsCreation.Audio.fadeVolume)
 local StartAudioOnLoadModule = require(MomentsCreation.Audio.startAudioOnLoad)
+local FFlagMomentsCreationStartAudioOnLoadModule = require(MomentsCreation.Flags.FFlagMomentsCreationStartAudioOnLoad)
 local GetFFlagMomentsTTSAudioOverlayModule = require(MomentsCreation.Flags.GetFFlagMomentsTTSAudioOverlay)
 local UseCallbackFunction = ReactModule.useCallback
 local UseEffectFunction = ReactModule.useEffect
@@ -19,7 +20,7 @@ local function _(p1)
 end
 
 return function(p1, p2, p3)
-	-- upvalues: UseRefFunction (copy), UseToggleStateFunction (copy), UseStateFunction (copy), UseMemoFunction (copy), UseCallbackFunction (copy), UseEffectFunction (copy), StartAudioOnLoadModule (copy), LocalPlayer (copy), GetFFlagMomentsTTSAudioOverlayModule (copy), FadeVolumeModule (copy), RunService (copy)
+	-- upvalues: UseRefFunction (copy), UseToggleStateFunction (copy), FFlagMomentsCreationStartAudioOnLoadModule (copy), UseStateFunction (copy), UseMemoFunction (copy), UseCallbackFunction (copy), UseEffectFunction (copy), StartAudioOnLoadModule (copy), LocalPlayer (copy), GetFFlagMomentsTTSAudioOverlayModule (copy), FadeVolumeModule (copy), RunService (copy)
 	local P3 = p3 or {}
 	local Autoplay = P3.autoplay ~= nil and P3.autoplay
 	local Looping = P3.looping ~= nil and P3.looping
@@ -29,7 +30,10 @@ return function(p1, p2, p3)
 	local UseToggleStateResult = UseToggleStateFunction(Autoplay)
 	local UseToggleStateResult1 = UseToggleStateFunction(false)
 	local UseRefResult1 = UseRefFunction(UseToggleStateResult.enabled)
-	UseRefResult1.current = UseToggleStateResult.enabled
+	
+	if FFlagMomentsCreationStartAudioOnLoadModule then
+		UseRefResult1.current = UseToggleStateResult.enabled
+	end
 	local UseStateResult, UseStateResult2 = UseStateFunction(0)
 	local UseStateResult1, UseStateResult2_1 = UseStateFunction(0)
 	local UseStateResult3, UseStateResult2_2 = UseStateFunction(0)
@@ -57,7 +61,7 @@ return function(p1, p2, p3)
 		end
 	end, { p1, PlaybackRegion })
 	UseEffectFunction(function()
-		-- upvalues: UseMemoResult (copy), PlaybackRegion (copy), Looping (copy), UseStateResult2 (copy), UseRefResult (copy), StartAudioOnLoadModule (upval), UseRefResult1 (copy), LocalPlayer (upval)
+		-- upvalues: UseMemoResult (copy), PlaybackRegion (copy), Looping (copy), UseStateResult2 (copy), UseRefResult (copy), FFlagMomentsCreationStartAudioOnLoadModule (upval), StartAudioOnLoadModule (upval), UseRefResult1 (copy), LocalPlayer (upval)
 		if UseMemoResult == nil then return end
 		local Folder = Instance.new("Folder")
 		Folder.Name = `AudioPlayback_{UseMemoResult}`
@@ -79,10 +83,10 @@ return function(p1, p2, p3)
 		Wire.TargetInstance = AudioDeviceOutput
 		Wire.Parent = Folder
 		UseRefResult.current = AudioPlayer
-		local StartAudioOnLoadModuleResult = StartAudioOnLoadModule(AudioPlayer, function()
+		local StartAudioOnLoadModuleResult = if FFlagMomentsCreationStartAudioOnLoadModule then StartAudioOnLoadModule(AudioPlayer, function()
 			-- upvalues: UseRefResult1 (upval)
 			return UseRefResult1.current
-		end)
+		end) else nil
 		local Flag = false
 		task.spawn(function()
 			-- upvalues: LocalPlayer (upval), Flag (ref), Folder (copy)
@@ -96,7 +100,7 @@ return function(p1, p2, p3)
 		end)
 		
 		return function()
-			-- upvalues: Flag (ref), StartAudioOnLoadModuleResult (copy), Folder (copy)
+			-- upvalues: Flag (ref), StartAudioOnLoadModuleResult (ref), Folder (copy)
 			Flag = true
 			
 			if StartAudioOnLoadModuleResult ~= nil then
@@ -106,14 +110,18 @@ return function(p1, p2, p3)
 		end
 	end, { UseMemoResult })
 	UseEffectFunction(function()
-		-- upvalues: UseRefResult (copy), PlaybackRegion (copy)
+		-- upvalues: UseRefResult (copy), PlaybackRegion (copy), FFlagMomentsCreationStartAudioOnLoadModule (upval)
 		local Current = UseRefResult.current
 		
 		if Current then
 			Current.PlaybackRegion = PlaybackRegion
 			
-			if Current.IsReady then
+			if not FFlagMomentsCreationStartAudioOnLoadModule then
+				Current.TimePosition = 0
+			elseif Current.IsReady then
 				Current.TimePosition = PlaybackRegion.Min
+				
+				return
 			end
 		end
 	end, { PlaybackRegion })
@@ -122,11 +130,11 @@ return function(p1, p2, p3)
 		UseStateResult2_2((math.min(PlaybackRegion.Max - PlaybackRegion.Min, UseStateResult)))
 	end, { UseStateResult, PlaybackRegion })
 	UseEffectFunction(function()
-		-- upvalues: UseRefResult (copy), UseToggleStateResult (copy)
+		-- upvalues: UseRefResult (copy), FFlagMomentsCreationStartAudioOnLoadModule (upval), UseToggleStateResult (copy)
 		local Current = UseRefResult.current
 		
 		if Current then
-			if not Current.IsReady then
+			if FFlagMomentsCreationStartAudioOnLoadModule and not Current.IsReady then
 				Current.PlaybackSpeed = 0
 				
 				return

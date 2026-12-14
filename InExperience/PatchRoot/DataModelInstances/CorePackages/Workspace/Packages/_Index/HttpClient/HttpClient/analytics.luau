@@ -79,7 +79,7 @@ return {
 		end
 		TelemetryService:LogEvent(config, {
 			customFields = CustomFields,
-			standardizedFields = { Enum.TelemetryStandardizedField.AddOsInfo }
+			standardizedFields = { "addOSInfo" }
 		})
 		local LuaHttpClientRequestStatusEventHundredthsPercentFastInt: number = game:GetFastInt("LuaHttpClientRequestStatusEventHundredthsPercent")
 		

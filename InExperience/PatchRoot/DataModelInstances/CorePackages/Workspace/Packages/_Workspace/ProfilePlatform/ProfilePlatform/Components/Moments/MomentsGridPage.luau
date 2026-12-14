@@ -51,6 +51,7 @@ local FFlagEnableArgus = SharedFlagsModule.FFlagEnableArgus
 local FFlagProfileRenderAvatarMoments = SharedFlagsModule.FFlagProfileRenderAvatarMoments
 local FFlagProfileMomentSceneOutfitPoster = SharedFlagsModule.FFlagProfileMomentSceneOutfitPoster
 local FFlagProfileMomentsLoadFailureAnalyticsModule = require(ProfilePlatform.Flags.FFlagProfileMomentsLoadFailureAnalytics)
+local ProfileMomentsGridMeTabTopInset = game:DefineFastFlag("ProfileMomentsGridMeTabTopInset", false)
 local FFlagProfileRenderAvatarMoments1 = FFlagProfileMomentsFeedRootRoute and (FFlagEnableArgus and FFlagProfileRenderAvatarMoments)
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
 local FFlagProfileMomentsFeedRootRoute1 = FFlagProfileMomentsFeedRootRoute or FFlagProfileRenderAvatarMoments
@@ -62,7 +63,7 @@ local ChevronLargeLeft = FoundationModule.Enums.IconName.ChevronLargeLeft
 local Frozen = table.freeze({})
 
 return function()
-	-- upvalues: UseNavigationFunction (copy), FFlagProfileMomentsFeedRootRoute1 (copy), UseDispatchFunction (copy), UseStyleFunction (copy), UseTokensFunction (copy), UseProfileFormFactorModule (copy), EnumsModule (copy), FFlagAXEnableProfileTab (copy), UseProfileWrapperContextModule (copy), UseScreenSizeFunction (copy), UseSelectorFunction (copy), GetSafeAreaSizeFunction (copy), UseStatusBarHeightFunction (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagSwitchProfileWidthHookToSocialCommon (copy), UseProfileCardWidthFunction (copy), UseProfileCardWidthModule (copy), ConstantsModule (copy), ReactModule (copy), UseUserProfilesFetchFunction (copy), UserProfilesModule (copy), UseUserMomentsModule (copy), UseLocalizationFunction (copy), TextKeysModule (copy), UseAppPolicyFunction (copy), FFlagMomentsOptimisticProfilePending (copy), FireAnalyticsEventFunction (copy), EventNames (copy), FFlagProfileMomentsLoadFailureAnalyticsModule (copy), MakeProfileTileFieldsModule (copy), FFlagProfileRenderAvatarMoments1 (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), MomentGridItemModule (copy), View (copy), IconButton (copy), ChevronLargeLeft (copy), ButtonSize (copy), UserTile (copy), LayoutMode (copy), FFlagProfileMomentSceneOutfitPoster (copy), IsPlayableVideoMomentModule (copy), UseNavigationFocusFunction (copy), FoundationModule (copy), ScrollingGridView (copy), MomentsCarouselMediaProviderModule (copy), Frozen (copy), ProfileModalViewModule (copy), FullscreenPageWithSafeArea (copy)
+	-- upvalues: UseNavigationFunction (copy), FFlagProfileMomentsFeedRootRoute1 (copy), UseDispatchFunction (copy), UseStyleFunction (copy), UseTokensFunction (copy), UseProfileFormFactorModule (copy), EnumsModule (copy), FFlagAXEnableProfileTab (copy), UseProfileWrapperContextModule (copy), UseScreenSizeFunction (copy), UseSelectorFunction (copy), GetSafeAreaSizeFunction (copy), ProfileMomentsGridMeTabTopInset (copy), UseStatusBarHeightFunction (copy), FFlagProfilePlatformNewProfileHeader (copy), FFlagSwitchProfileWidthHookToSocialCommon (copy), UseProfileCardWidthFunction (copy), UseProfileCardWidthModule (copy), ConstantsModule (copy), ReactModule (copy), UseUserProfilesFetchFunction (copy), UserProfilesModule (copy), UseUserMomentsModule (copy), UseLocalizationFunction (copy), TextKeysModule (copy), UseAppPolicyFunction (copy), FFlagMomentsOptimisticProfilePending (copy), FireAnalyticsEventFunction (copy), EventNames (copy), FFlagProfileMomentsLoadFailureAnalyticsModule (copy), MakeProfileTileFieldsModule (copy), FFlagProfileRenderAvatarMoments1 (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), MomentGridItemModule (copy), View (copy), IconButton (copy), ChevronLargeLeft (copy), ButtonSize (copy), UserTile (copy), LayoutMode (copy), FFlagProfileMomentSceneOutfitPoster (copy), IsPlayableVideoMomentModule (copy), UseNavigationFocusFunction (copy), FoundationModule (copy), ScrollingGridView (copy), MomentsCarouselMediaProviderModule (copy), Frozen (copy), ProfileModalViewModule (copy), FullscreenPageWithSafeArea (copy)
 	local UseNavigationResult = UseNavigationFunction()
 	local UseDispatchResult = if FFlagProfileMomentsFeedRootRoute1 then UseDispatchFunction() else nil
 	local ExtraPropsParam = UseNavigationResult.getParam("extraProps")
@@ -74,7 +75,7 @@ return function()
 	local SafeAreaSize = GetSafeAreaSizeFunction(UseScreenSizeFunction(), (UseSelectorFunction(function(p1)
 		return p1.GlobalGuiInset
 	end)))
-	local UseStatusBarHeightResult = UseStatusBarHeightFunction()
+	local UseStatusBarHeightResult = if ProfileMomentsGridMeTabTopInset then UseStatusBarHeightFunction() else 0
 	local UseProfileCardWidthResult = if FFlagProfilePlatformNewProfileHeader then if FFlagSwitchProfileWidthHookToSocialCommon then UseProfileCardWidthFunction() else UseProfileCardWidthModule(IsFormFactorMatch) else math.min(SafeAreaSize.X.Offset, ConstantsModule.MAXIMUM_CONTAINER_WIDTH)
 	local ProfileId = if ExtraPropsParam then ExtraPropsParam.profileId else nil
 	local UseUserProfilesFetchResult = UseUserProfilesFetchFunction({
@@ -265,14 +266,14 @@ return function()
 	
 	if FFlagAXEnableProfileTab and IsForceFullView then
 		return ReactModule.createElement(View, {
-			tag = "col gap-medium size-full",
 			backgroundStyle = {
 				Color3 = Theme.BackgroundDefault.Color,
 				Transparency = Theme.BackgroundDefault.Transparency
 			},
-			padding = {
+			padding = if ProfileMomentsGridMeTabTopInset then {
 				top = UDim.new(0, UseStatusBarHeightResult + UseTokensResult.Padding.XLarge)
-			}
+			} else nil,
+			tag = if ProfileMomentsGridMeTabTopInset then "col gap-medium size-full" else "col gap-medium size-full padding-top-xlarge"
 		}, { Header = Element, Grid = Element2 })
 	elseif IsFormFactorMatch then
 		local NewXLarge = 56 + UseTokensResult.Padding.XLarge

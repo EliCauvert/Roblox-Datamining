@@ -439,41 +439,6 @@ return function(p1)
 				end)
 			end)))
 		end,
-		removeFromInventory = function(GamePassId, GamePassId1)
-			-- upvalues: GetLocalPlayerUserId (copy), Generation (ref), PromiseModule (upval), tokenBoundGet (copy), runMutation (copy), FetchGamePassConfigModule (upval), config (copy), Frozen (upval), Flag (ref), failedError (copy), StatusCodes (upval)
-			local LocalPlayerUserId = GetLocalPlayerUserId()
-			local v2 = nil
-			local config1 = nil
-			
-			if LocalPlayerUserId == nil then
-				v2 = nil
-				config1 = {
-					outcome = "failed",
-					errorMessage = "The Game Pass request was rejected: a signed-in local user is required.",
-					cause = nil,
-					gamePass = if GamePassId1 == nil then nil else { gamePassId = GamePassId1 }
-				}
-			else
-				v2 = { generation = Generation, userId = LocalPlayerUserId }
-				config1 = nil
-			end
-			return if v2 == nil then PromiseModule.reject(config1) else tokenBoundGet(v2, GamePassId, GamePassId1):andThen(function()
-				-- upvalues: runMutation (upval), v2 (copy), GamePassId1 (copy), FetchGamePassConfigModule (upval), config (upval)
-				return runMutation(v2, GamePassId1, function()
-					-- upvalues: FetchGamePassConfigModule (upval), GamePassId1 (upval), config (upval)
-					return FetchGamePassConfigModule.removeFromInventory(GamePassId1, config)
-				end)
-			end, function(Cause)
-				-- upvalues: Frozen (upval), v2 (copy), Flag (upval), Generation (upval), GetLocalPlayerUserId (upval), PromiseModule (upval), failedError (upval), GamePassId1 (copy), StatusCodes (upval)
-				if Cause == Frozen or (if Flag or v2.generation ~= Generation or v2.userId ~= GetLocalPlayerUserId() then Frozen else nil) ~= nil then
-					return PromiseModule.reject((failedError(GamePassId1, Frozen.errorMessage, Cause)))
-				else
-					local IsNotResponseCodeMatch: boolean = typeof(Cause) == "table" and (Cause.responseCode ~= nil and (StatusCodes.BAD_REQUEST <= Cause.responseCode and Cause.responseCode < StatusCodes.INTERNAL_SERVER_ERROR and Cause.responseCode ~= StatusCodes.REQUEST_TIMEOUT))
-					
-					return PromiseModule.reject((failedError(GamePassId1, if IsNotResponseCodeMatch then "the game pass could not be found in this experience. Nothing was removed" else "the game pass could not be read before removing it. Nothing was removed; try again", Cause)))
-				end
-			end)
-		end,
 		getSalesLimit = function(p6)
 			-- upvalues: FetchGamePassConfigModule (upval), config (copy)
 			return FetchGamePassConfigModule.getSalesLimit(p6, config)

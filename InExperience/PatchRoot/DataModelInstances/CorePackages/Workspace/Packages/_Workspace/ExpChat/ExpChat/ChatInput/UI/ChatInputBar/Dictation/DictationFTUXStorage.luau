@@ -1,4 +1,4 @@
-﻿local PerUserAppStorageModule = require(script:FindFirstAncestor("ExpChat").Parent.ExpChatShared.perUserAppStorage)
+﻿local PerUserAppStorageModule = require(script:FindFirstAncestor("ExpChat").Utils.perUserAppStorage)
 
 return {
 	hasBeenDismissed = function(): boolean

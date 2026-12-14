@@ -12,10 +12,11 @@ local ChatPermissionsContextModule = require(BuildExperience.Chat.ChatPermission
 local ChatScrollAnchorContextModule = require(BuildExperience.Chat.ChatScrollAnchorContext)
 local FFlagBuildCheckGamePermissionsModule = require(BuildExperience.Flags.FFlagBuildCheckGamePermissions)
 local ChatCardEmphasisPositionProviderModule = require(script.Parent.ChatCardEmphasis.ChatCardEmphasisPositionProvider)
+local FFlagBuildExperienceChatCardEmphasisModule = require(BuildExperience.Flags.FFlagBuildExperienceChatCardEmphasis)
 local _ = require(BuildExperience.Chat.chatTypes)
-local AnswersCardContainerModule = require(script.Parent.AnswersCardContainer)
+local FFlagBuildExperienceAnswerFormModule = require(BuildExperience.Flags.FFlagBuildExperienceAnswerForm)
+local AnswersCardContainerModule = if FFlagBuildExperienceAnswerFormModule then require(script.Parent.AnswersCardContainer) else nil
 local FFlagBuildExperienceStepListModule = require(BuildExperience.Flags.FFlagBuildExperienceStepList)
-local FFlagBuildExperienceStepTimerServerTimeModule = require(BuildExperience.Flags.FFlagBuildExperienceStepTimerServerTime)
 local FFlagBuildExperienceTurnWorkTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceTurnWorkTelemetry)
 local FFlagBuildExperienceTurnWorkTelemetryModule1 = FFlagBuildExperienceStepListModule and FFlagBuildExperienceTurnWorkTelemetryModule
 local TurnStepListContainerModule = if FFlagBuildExperienceStepListModule then require(script.Parent.TurnStepListContainer) else nil
@@ -42,6 +43,8 @@ local GetMarkdownRendererPropsModule = require(BuildExperience.utils.getMarkdown
 local FFlagBuildExperienceMarkdownCommonMarkProfileModule = require(BuildExperience.Flags.FFlagBuildExperienceMarkdownCommonMarkProfile)
 local AgentPlanCardModule = require(BuildExperience.Components.AgentCard.AgentPlanCard)
 local AgentDevProductCardModule = if FFlagBuildExperienceManageDevProductModule then require(BuildExperience.Components.AgentCard.AgentDevProductCard) else nil
+local AnswerStackModule = require(BuildExperience.Components.AnswerStack.AnswerStack)
+local OptionSelectorModule = require(BuildExperience.Components.AnswerStack.OptionSelector)
 local AgentTurnFeedbackModule = require(script.Parent.AgentTurnFeedback)
 local ChatUserMessageModule = require(script.Parent.ChatUserMessage)
 local PlaytestCompletedCardModule = require(script.Parent.PlaytestCompletedCard)
@@ -63,7 +66,6 @@ local t1 = {}
 local config = {
 	onAnswerSelectedByToolCallId = {},
 	onAnswerConfirmedByToolCallId = {},
-	onAnswerBackByToolCallId = {},
 	onPlanAcceptedByToolCallId = {},
 	onDevProductApprovedByToolCallId = {},
 	onDevProductRejectedByToolCallId = {}
@@ -96,6 +98,90 @@ local function _(): boolean
 	else
 		return false
 	end
+end
+
+local _ = function(p1): boolean
+	return typeof(p1) == "string" or typeof(p1) == "table" and #p1 > 0
+end
+
+local function AnswerStackSection(Frame)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildCheckGamePermissionsModule (copy), ReactModule (copy), ChatPermissionsContextModule (copy), View (copy), Text (copy), OptionSelectorModule (copy), AnswerStackModule (copy)
+	local UseLocalizationResult = UseLocalizationFunction({
+		customAnswer = LocalizationStringsModule.ANSWER_STACK_CUSTOM_ANSWER,
+		next = LocalizationStringsModule.ANSWER_STACK_NEXT,
+		submit = LocalizationStringsModule.ANSWER_STACK_SUBMIT
+	})
+	local NoCanEditOnBuild = nil
+	
+	if FFlagBuildCheckGamePermissionsModule then
+		local UseContextResult = ReactModule.useContext(ChatPermissionsContextModule)
+		NoCanEditOnBuild = UseContextResult ~= nil and not UseContextResult.canEditOnBuild
+	else
+		NoCanEditOnBuild = false
+	end
+	local Prompt = Frame.prompt
+	local Question = Prompt.question
+	local CustomResponseText = Prompt.customResponseText
+	local NoNoCanEditOnBuild: boolean = Frame.isActive == true and not NoCanEditOnBuild
+	local OnAnswerSelected = if NoCanEditOnBuild then nil else Frame.onAnswerSelected
+	local IsMultiSelect = Question.responseType == "multi_select"
+	local Next = if Prompt.isLastQuestion == false then UseLocalizationResult.next else UseLocalizationResult.submit
+	local CreateElementFunction = ReactModule.createElement
+	local config = {
+		tag = "col gap-medium size-full-0 auto-y",
+		LayoutOrder = Frame.LayoutOrder,
+		testId = `ChatTurnBlock.AnswerStack.{Question.id}`
+	}
+	local config1 = {
+		Question = ReactModule.createElement(Text, {
+			LayoutOrder = 1,
+			tag = "size-full-0 auto-y text-title-medium text-wrap text-align-x-left content-emphasis",
+			Text = Question.question
+		})
+	}
+	local Element = nil
+	
+	if CustomResponseText == nil then
+		if #Question.options > 0 then
+			local SelectedOptionId = Prompt.selectedOptionId
+			Element = ReactModule.createElement(AnswerStackModule, {
+				LayoutOrder = 2,
+				options = Question.options,
+				selectedOptionId = Prompt.selectedOptionId,
+				selectionMode = if IsMultiSelect then "multi" else "single",
+				confirmLabel = Next,
+				isConfirmDisabled = not (typeof(SelectedOptionId) == "string" or typeof(SelectedOptionId) == "table" and #SelectedOptionId > 0),
+				onConfirm = if IsMultiSelect and NoNoCanEditOnBuild then Frame.onAnswerConfirmed else nil,
+				testId = `AnswerStack.{Question.id}`,
+				onOptionSelected = function(p1)
+					-- upvalues: OnAnswerSelected (copy), IsMultiSelect (copy), NoNoCanEditOnBuild (copy), Question (copy), Prompt (copy)
+					if OnAnswerSelected == nil then return end
+					if IsMultiSelect then
+						if NoNoCanEditOnBuild then
+							OnAnswerSelected(Question, p1)
+						end
+						return
+					elseif Prompt.selectedOptionId == nil then
+						OnAnswerSelected(Question, p1)
+					end
+				end
+			})
+		else
+			Element = nil
+		end
+	else
+		Element = ReactModule.createElement(OptionSelectorModule, {
+			LayoutOrder = 2,
+			isSelected = true,
+			title = UseLocalizationResult.customAnswer,
+			description = CustomResponseText,
+			testId = `AnswerStack.{Question.id}.CustomAnswer`,
+			onActivated = function() end
+		})
+	end
+	config1.Answers = Element
+	
+	return CreateElementFunction(View, config, config1)
 end
 
 local function PlanProposalSection(Frame: Frame)
@@ -246,8 +332,11 @@ local function DevProductProposalSection(Frame)
 end
 
 local function renderClientToolSegment(Segment, LayoutOrder, p1)
-	-- upvalues: ReactModule (copy), AnswersCardContainerModule (copy), PlanProposalSection (copy), FFlagBuildExperienceManageDevProductModule (copy), DevProductProposalSection (copy)
-	return if Segment.answeredPrompts == nil then if Segment.answerStackPrompt == nil then if Segment.planProposal == nil then if FFlagBuildExperienceManageDevProductModule and Segment.devProductProposal ~= nil then ReactModule.createElement(DevProductProposalSection, {
+	-- upvalues: FFlagBuildExperienceAnswerFormModule (copy), ReactModule (copy), AnswersCardContainerModule (copy), AnswerStackSection (copy), PlanProposalSection (copy), FFlagBuildExperienceManageDevProductModule (copy), DevProductProposalSection (copy)
+	return if FFlagBuildExperienceAnswerFormModule and Segment.answeredPrompts ~= nil then ReactModule.createElement(AnswersCardContainerModule, {
+		LayoutOrder = LayoutOrder,
+		prompts = Segment.answeredPrompts
+	}) elseif FFlagBuildExperienceAnswerFormModule and Segment.answerStackPrompt ~= nil then nil elseif Segment.answerStackPrompt == nil then if Segment.planProposal == nil then if FFlagBuildExperienceManageDevProductModule and Segment.devProductProposal ~= nil then ReactModule.createElement(DevProductProposalSection, {
 		LayoutOrder = LayoutOrder,
 		devProductProposal = Segment.devProductProposal,
 		onApprove = if Segment.isActive then p1.onDevProductApprovedByToolCallId[Segment.toolCallId] else nil,
@@ -256,9 +345,12 @@ local function renderClientToolSegment(Segment, LayoutOrder, p1)
 		LayoutOrder = LayoutOrder,
 		planProposal = Segment.planProposal,
 		onPlanAccepted = if Segment.isActive then p1.onPlanAcceptedByToolCallId[Segment.toolCallId] else nil
-	}) else nil else ReactModule.createElement(AnswersCardContainerModule, {
+	}) else ReactModule.createElement(AnswerStackSection, {
 		LayoutOrder = LayoutOrder,
-		prompts = Segment.answeredPrompts
+		prompt = Segment.answerStackPrompt,
+		isActive = Segment.isActive,
+		onAnswerSelected = if Segment.isActive then p1.onAnswerSelectedByToolCallId[Segment.toolCallId] else nil,
+		onAnswerConfirmed = if Segment.isActive then p1.onAnswerConfirmedByToolCallId[Segment.toolCallId] else nil
 	})
 end
 
@@ -311,7 +403,7 @@ local function renderNamedSteps(List, OnNamedStep)
 end
 
 local function useStepListState(List, WasDone)
-	-- upvalues: ReactModule (copy), FFlagBuildExperienceStepTimerServerTimeModule (copy), UseStepRowsModule (copy), useReactiveValue (copy), t1 (copy), StepSentencesModule (copy)
+	-- upvalues: ReactModule (copy), useReactiveValue (copy), t1 (copy), StepSentencesModule (copy), UseStepRowsModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local IsOpen = if UseStateResult == nil or UseStateResult.wasDone ~= WasDone then nil else UseStateResult.isOpen
 	local UseResult = ReactModule.useCallback(function(IsOpen)
@@ -368,12 +460,12 @@ local function useStepListState(List, WasDone)
 		end)
 	end, {})
 	local UseResult4 = ReactModule.useCallback(function(p1, p2)
-		-- upvalues: UseStateResult2_3 (copy), FFlagBuildExperienceStepTimerServerTimeModule (upval)
+		-- upvalues: UseStateResult2_3 (copy)
 		UseStateResult2_3(function(Tbl)
-			-- upvalues: p1 (copy), p2 (copy), FFlagBuildExperienceStepTimerServerTimeModule (upval)
+			-- upvalues: p1 (copy), p2 (copy)
 			local Entry = Tbl[p1]
 			
-			if Entry == p2 or Entry ~= nil and p2 ~= nil and Entry.key == p2.key and Entry.title == p2.title and Entry.isRunning == p2.isRunning and Entry.isFailed == p2.isFailed and (not FFlagBuildExperienceStepTimerServerTimeModule or Entry.startEmittedTime == p2.startEmittedTime) then
+			if Entry == p2 or Entry ~= nil and p2 ~= nil and Entry.key == p2.key and Entry.title == p2.title and Entry.isRunning == p2.isRunning and Entry.isFailed == p2.isFailed then
 				return Tbl
 			end
 			local Copy = table.clone(Tbl)
@@ -389,42 +481,53 @@ local function useStepListState(List, WasDone)
 			end
 		end)
 	end, {})
-	local HeaderStretch = UseStepRowsModule.getHeaderStretch(List, UseStateResult4)
-	local HeaderSegment = HeaderStretch.headerSegment
-	local AgentMessagesBeforeHeader = HeaderStretch.agentMessagesBeforeHeader
-	local OtherStep = HeaderStretch.otherStep
+	local HeaderSegment = nil
+	local Count = 0
+	local AgentMessagesBeforeHeader = 0
 	local v1 = false
+	local OtherStep = nil
+	local v2 = nil
 	local StartIndexByKey = {}
 	local Key = nil
 	local AutoOpenRowId: string? = nil
 	local Total = 0
 	
 	for _, value in List do
-		if value.kind == "activity_summary" then
+		if value.kind == "agent_message" then
+			Count += 1
+		elseif value.kind == "activity_summary" then
+			HeaderSegment = value
+			AgentMessagesBeforeHeader = Count
 			v1 = v1 or value.summaryKind == "completed"
-			StartIndexByKey[value.key] = Total
-			local UseStateResultEntry = UseStateResult6[value.key]
+			OtherStep = v2
+			local UseStateResultEntry = UseStateResult4[value.key]
 			
-			if UseStateResultEntry ~= nil then
-				AutoOpenRowId = `{value.key}:{UseStateResultEntry}`
+			if UseStateResultEntry ~= nil and (UseStateResultEntry.isRunning or v2 == nil or not v2.isRunning) then
+				v2 = UseStateResultEntry
 			end
-			local UseStateResultEntry1 = UseStateResult3[value.key] or 0
+			StartIndexByKey[value.key] = Total
+			local UseStateResultEntry1 = UseStateResult6[value.key]
 			
-			if UseStateResultEntry1 > 0 then
-				Total += UseStateResultEntry1
+			if UseStateResultEntry1 ~= nil then
+				AutoOpenRowId = `{value.key}:{UseStateResultEntry1}`
+			end
+			local UseStateResultEntry2 = UseStateResult3[value.key] or 0
+			
+			if UseStateResultEntry2 > 0 then
+				Total += UseStateResultEntry2
 				Key = value.key
 			end
 		end
 	end
 	local UseReactiveValueResult = useReactiveValue(if HeaderSegment == nil then t1 else HeaderSegment.activityItems)
-	local V116 = v1 or StepSentencesModule.hasSteps(UseReactiveValueResult)
+	local V134 = v1 or StepSentencesModule.hasSteps(UseReactiveValueResult)
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: V116 (copy), UseStateResult2_1 (copy)
-		if V116 then
+		-- upvalues: V134 (copy), UseStateResult2_1 (copy)
+		if V134 then
 			UseStateResult2_1(true)
 		end
 		return nil
-	end, { V116 })
+	end, { V134 })
 	local UseReactiveValueResult1 = useReactiveValue(HeaderSegment ~= nil and (HeaderSegment.isLoading or false))
 	local LoadingRowId: string? = nil
 	
@@ -458,7 +561,7 @@ local function useStepListState(List, WasDone)
 end
 
 local function buildWorkChildren(List, IsDone, p1, Frame)
-	-- upvalues: renderWorkSegment (copy), ReactModule (copy), ChatCardEmphasisPositionProviderModule (copy)
+	-- upvalues: renderWorkSegment (copy), FFlagBuildExperienceChatCardEmphasisModule (copy), ReactModule (copy), ChatCardEmphasisPositionProviderModule (copy)
 	local Elements = {}
 	local ChildOrder = 1
 	
@@ -480,7 +583,10 @@ local function buildWorkChildren(List, IsDone, p1, Frame)
 			IsNotClientTool = RenderWorkSegmentResult == nil
 		end
 		if not IsNotClientTool then
-			Elements[value.key] = ReactModule.createElement(ChatCardEmphasisPositionProviderModule, { childOrder = ChildOrder }, RenderWorkSegmentResult)
+			if FFlagBuildExperienceChatCardEmphasisModule then
+				RenderWorkSegmentResult = ReactModule.createElement(ChatCardEmphasisPositionProviderModule, { childOrder = ChildOrder }, RenderWorkSegmentResult)
+			end
+			Elements[value.key] = RenderWorkSegmentResult
 			ChildOrder += 1
 		end
 	end
@@ -656,7 +762,7 @@ local function TurnWorkSegment(Frame)
 end
 
 return ReactModule.memo(function(Frame: Frame)
-	-- upvalues: ReactModule (copy), TurnProjectionModule (copy), ReportTurnActivityGapModule (copy), useReactiveValue (copy), t (copy), FFlagBuildAgentAdCampaignCardModule (copy), UseAgentAdCampaignTurnCardsModule (copy), config (copy), FoundationModule (copy), FFlagBuildCheckGamePermissionsModule (copy), ChatPermissionsContextModule (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule1 (copy), UseTurnWorkTelemetryModule (copy), renderWorkSegment (copy), TurnWorkSegment (copy), FFlagBuildExperiencePlaytestCardPublishCtaModule (copy), PlaytestCardSection (copy), PlaytestCompletedCardModule (copy), FFlagBuildAgentAdCampaignRefreshEligibilityModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), AdCampaignIsActiveCardModule (copy), AdUpsellCardModule (copy), ChatCardEmphasisPositionProviderModule (copy), View (copy), AgentTurnFeedbackModule (copy), TurnWorkTelemetryContextModule (copy)
+	-- upvalues: ReactModule (copy), TurnProjectionModule (copy), ReportTurnActivityGapModule (copy), useReactiveValue (copy), t (copy), FFlagBuildAgentAdCampaignCardModule (copy), UseAgentAdCampaignTurnCardsModule (copy), config (copy), FoundationModule (copy), FFlagBuildCheckGamePermissionsModule (copy), ChatPermissionsContextModule (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule1 (copy), UseTurnWorkTelemetryModule (copy), renderWorkSegment (copy), TurnWorkSegment (copy), FFlagBuildExperiencePlaytestCardPublishCtaModule (copy), PlaytestCardSection (copy), PlaytestCompletedCardModule (copy), FFlagBuildAgentAdCampaignRefreshEligibilityModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), AdCampaignIsActiveCardModule (copy), AdUpsellCardModule (copy), FFlagBuildExperienceChatCardEmphasisModule (copy), ChatCardEmphasisPositionProviderModule (copy), View (copy), AgentTurnFeedbackModule (copy), TurnWorkTelemetryContextModule (copy)
 	local Turn = Frame.turn
 	local TurnState = Turn.turnState
 	local TurnKey = Turn.turnKey
@@ -755,13 +861,13 @@ return ReactModule.memo(function(Frame: Frame)
 		OnPlaytestFunction,
 		UseReactiveValueResult
 	})
-	local v2: string? = nil
+	local v3: string? = nil
 	
 	if FFlagBuildExperienceTurnWorkTelemetryModule1 and TurnState ~= nil then
 		if TurnState.status == "failed" or TurnState.stopReason == "error" then
-			v2 = "failed"
+			v3 = "failed"
 		elseif TurnState.status == "cancelled" or TurnState.stopReason == "cancelled" then
-			v2 = "stopped"
+			v3 = "stopped"
 		end
 	end
 	local UseTurnWorkTelemetryModuleResult = if FFlagBuildExperienceTurnWorkTelemetryModule1 then UseTurnWorkTelemetryModule(IsDone, TurnState ~= nil and not IsDone, {
@@ -770,7 +876,7 @@ return ReactModule.memo(function(Frame: Frame)
 		conversationId = UseReactiveValueResult.sessionId,
 		messageId = UseReactiveValueResult.sequenceId,
 		turnId = UseReactiveValueResult.turnId
-	}, v2) else nil
+	}, v3) else nil
 	
 	if FFlagBuildExperienceTurnWorkTelemetryModule1 then
 		local Flag = false
@@ -868,10 +974,13 @@ return ReactModule.memo(function(Frame: Frame)
 			end
 		end
 		if Element ~= nil then
-			Elements[Segment.key] = ReactModule.createElement(ChatCardEmphasisPositionProviderModule, {
-				messageOrder = Frame.LayoutOrder or 0,
-				segmentOrder = LayoutOrder
-			}, Element)
+			if FFlagBuildExperienceChatCardEmphasisModule then
+				Element = ReactModule.createElement(ChatCardEmphasisPositionProviderModule, {
+					messageOrder = Frame.LayoutOrder or 0,
+					segmentOrder = LayoutOrder
+				}, Element)
+			end
+			Elements[Segment.key] = Element
 			LayoutOrder += 1
 		end
 	end

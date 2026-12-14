@@ -60,7 +60,6 @@ Amp.Upsell.Title.RequestSent,Verzoek verzonden
 Authentication.AccountSwitch.Action.SwitchAccount,Van account wisselen
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,Snel aanmelden
-Authentication.CrossDevice.Label.InvalidLocationError,We konden je locatie niet koppelen aan het apparaat waarop je probeert in te loggen. Probeer het opnieuw op hetzelfde netwerk.
 Authentication.Login.Action.DownloadNow,Nu downloaden
 Authentication.Login.Action.Leave,Afsluiten
 Authentication.Login.Action.QuickSignIn,
@@ -186,7 +185,6 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"De hoofdkooi volgt
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,"{irrelevant_percent}% van de gewijzigde hoekpunten van de buitenste kooi bedekken het accessoire niet. Pas de kooi aan, zodat deze beter past bij de vorm van het accessoire."
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"De {cage_name} heeft onjuiste UV-waarden. {incorrect_uv_count} onjuiste UV's ({unreferenced_vertex_count} zonder referentie, {non_template_uv_count} niet-sjabloon, {duplicate_mapping_count} dubbele toewijzingen), {unmatched_template_count} niet-overeenkomende sjabloonvertices."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} heeft {degenerate_triangle_percent}% onjuiste driehoeken.
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"Het dynamisch hoofd heeft problemen met de kwaliteit van de gezichtsuitdrukkingen. Sluiten van het linkeroog op het scherm (rode stippen aan de linkerkant van het hoofd in de Visualization Plugin): {left_eye_close}, sluiten van het rechteroog op het scherm (blauwe stippen aan de rechterkant van het hoofd in de Visualization Plugin): {right_eye_close}, openen van de mond (groene stippen in de Visualization Plugin): {mouth_open}, blij: {is_happy}, verdrietig: {is_sad}. Hoe hoger de score, hoe beter. Bij een score van {threshold} of lager wordt de upload afgekeurd. Een score van 1,00 voor oogsluiting betekent dat het oog volledig sluit, terwijl een score van 0 betekent dat het oog niet beweegt. Een negatieve score betekent dat de gezichtsuitdrukking de verkeerde kant op bewoog of te ver ging. Het oog ging bijvoorbeeld verder open of het bovenste ooglid ging ver voorbij het onderste ooglid. Een score van -1,00 kan ook betekenen dat de bovenste en onderste stippen van dat oog of de mond in de neutrale pose op dezelfde hoogte staan, waardoor er geen opening is om te meten."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"Onverwachte gewricht-configuratie. Totaal aantal gewrichten: {joint_number}, gewrichten linkerhand: {left_hand_joint_number}, gewrichten rechterhand: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} heeft {num_small_volume_islands} kleine niet-verbonden mesheilanden van de {num_disconnected_components} componenten in totaal. Verwijder de zwevende geometrie.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} heeft een niet-manifoldgeometrie. Controleer op niet-vlakke vlakken, zelfsnijdende oppervlakken of randen die door meer dan twee vlakken worden gedeeld."
@@ -195,7 +193,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,{mesh_outside_outer
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,De validatiegegevens voor {measureName} kon niet worden berekend omdat de invoergegevens onvolledig of ongeldig waren. Dit blokkeert je upload niet.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,Textuur {textureName} heeft een lage complexiteit. De textuur heeft mogelijk onvoldoende detail of variatie.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,Textuur {textureName} heeft een lage resolutie van {texture_width}x{texture_height}. Overweeg om een textuur met een hogere resolutie te gebruiken.
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,{partName} heeft {intersecting_tri_face_percent}% zelfdoorsnijdende vlakken. Dit overschrijdt de toegestane {threshold}%. De Visualization Plugin markeert deze vlakken in rood. Verplaats de bijbehorende vertices zodat het oppervlak zichzelf niet langer doorsnijdt. Bij een cage gaat het meestal om een plek waar de cage over zichzelf heen vouwt.
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName} heeft {intersecting_tri_face_percent}% zelfsnijdende vlakken, wat het toegestane percentage van {threshold}% overschrijdt."
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,"{partName} heeft {uv_outside_bound_vert_percent}% UV-hoekpunten buiten de grenzen [0,1]."
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,"{partName} heeft {similar_vertex_percent}% vergelijkbare hoekpunten, wat het toegestane percentage van {threshold}% overschrijdt."
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,Accessoirebevestiging '{AttachmentName}' in '{PartName}' moet dicht bij het oppervlak van het mesh worden geplaatst. De huidige positie [{CurrentPosition}] bevindt zich buiten het geldige gebied. Verplaats het dichter bij [{ClosestValidPosition}].
@@ -329,11 +327,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,{lowerPart} kan niet uit
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,De eigenschap InternalOverrideFACSData op FaceControls moet leeg zijn bij het uploaden.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,Op het basisgezicht ontbreken de vereiste oogkenmerken. Voeg ogen toe aan het basisgezicht en probeer het opnieuw.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,Op het basisgezicht ontbreekt een vereiste mond. Voeg een mond toe aan het basisgezicht en probeer het opnieuw.
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,"Kan geen blije expressie detecteren. Pas de mondcage (groene stippen in de Visualization Plugin) of de FACS voor een blije uitdrukking aan, zodat de geprojecteerde mondmesh vervormt zoals verwacht."
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,"Kan geen blije expressie detecteren. Pas de mondcage of de FACS voor een blije uitdrukking aan, zodat het geprojecteerde mondmesh vervormt zoals verwacht."
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,Het linkeroog op het scherm (rode stippen aan de linkerkant van het hoofd in de Visualisatie-plugin) sluit niet voldoende. Controleer de FACS-besturingselementen van het rechteroog en de bijbehorende kooi.
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,"Kan de uitdrukking voor het openen van de mond niet detecteren. Pas de mondcage (groene stippen in de Visualization Plugin) of de FACS voor een open mond aan, zodat de geprojecteerde mondmesh vervormt zoals verwacht."
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,"Kan de uitdrukking voor het openen van de mond niet detecteren. Pas de mondcage of de FACS voor een open mond aan, zodat het geprojecteerde mondmesh vervormt zoals verwacht."
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,Het rechteroog op het scherm (blauwe stippen aan de rechterkant van het hoofd in de Visualisatie-plugin) sluit niet voldoende. Controleer de FACS-besturingselementen van het linkeroog en de bijbehorende kooi.
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,"Kan geen verdrietige expressie detecteren. Pas de mondcage (groene stippen in de Visualization Plugin) of de FACS voor een droevige uitdrukking aan, zodat de geprojecteerde mondmesh vervormt zoals verwacht."
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,"Kan geen verdrietige expressie detecteren. Pas de mondcage of de FACS voor een verdrietige uitdrukking aan, zodat het geprojecteerde mondmesh vervormt zoals verwacht."
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,"Er is gedetecteerd dat FACS je hoofd vergroot tot {modPercent}%, maar het wijzigen van het hoofd is in strijd met het marktplaatsbeleid voor gezichtsanimaties."
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,"Dynamische hoofden mogen maximaal {maxFacsJointCount} FACS-joints hebben, maar dit hoofd heeft er {actualJointCount}. Verminder het aantal FACS-joints en probeer het opnieuw."
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,"Er is gedetecteerd dat FACS je hoofd verkleint tot {modPercent}%, maar het wijzigen van het hoofd is in strijd met het marktplaatsbeleid voor gezichtsanimaties."
@@ -389,14 +387,14 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,De textuurresolutie {s
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,Ondoorzichtige pixels in de ColorMap voor {instanceName} werden gevonden binnen een beperkt UV-gebied van [{minBound}] en [{maxBound}] voor het assettype {assetTypeName}.
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,Het ondoorzichtige gebied van de ColorMap voor {instanceName} valt niet binnen het toegestane UV-gebied van [{minBound}] en [{maxBound}] voor het assettype {assetTypeName}.
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,De volgende instanties hebben een ongeldig materiaal: {InstanceNameList}. Alleen deze materialen zijn toegestaan: {AllowedMaterials}.
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,"De lichaamscage snijdt door de lichaamsmesh. {negtiveSDFPercent}% van de vertices van de lichaamscage bevindt zich binnen de lichaamsmesh. Verplaats deze cage-vertices naar buiten totdat ze net buiten de mesh liggen, ook ter hoogte van toegevoegde details zoals spieren."
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,Lichaamscage kruist met de lichaamsmesh. {negtiveSDFPercent}% van de hoekpunten van de lichaamscage bevinden zich binnen de lichaamsmesh.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,"De body cage bevindt zich te ver van de body mesh. De maximale afstand tussen de body cage en de mesh is {max_sdf}. Dit ligt boven de toegestane drempelwaarde van {max_sdf_threshold}.
 "
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,Hoofdcage kruist met hoofdmesh. {negtiveSDFPercent}% van de hoekpunten van de hoofdcage bevinden zich binnen de hoofdmesh.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,"De hoofdcage is te ver van de hoofdmesh verwijderd. De maximale afstand tussen de hoofdcage en de mesh is {max_sdf}, wat boven de toegestane drempel van {max_sdf_threshold} ligt"
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,Buitenste cage kruist met de rendermesh. {negtiveSDFPercent}% van de hoekpunten van de buitenste cage bevinden zich binnen de rendermesh.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,"De buitenste cage is te ver van de rendermesh verwijderd. De maximale afstand tussen de buitenste cage en de mesh is {max_sdf}, wat boven de toegestane drempel van {max_sdf_threshold} ligt"
-Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,{outer_cage_face_irrelevant_percent}% van de aangepaste vertices van de buitenste cage bedekt het accessoire niet. Zorg ervoor dat je de buitenste cage alleen verplaatst waar dat nodig is. Verplaats de vertices van de buitenste cage die zich ver van het accessoire bevinden terug naar exact dezelfde posities als de binnenste cage om dit probleem op te lossen. Meestal hoef je het accessoire zelf niet aan te passen. De Visualization Plugin markeert de vlakken van de cage die het accessoire niet bedekken in rood.
+Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,{outer_cage_face_irrelevant_percent}% van de gewijzigde hoekpunten van de buitenste cage bedekken het accessoire niet. Zorg ervoor dat je de buitenste cage alleen verplaatst waar dat nodig is.
 Common.UGCValidation.ErrorLabel.MeasureCageUV,Er zijn {incorrect_uv_count} UV-waarden in cage {cage_name} die onjuist zijn of niet bij het sjabloon horen. Corrigeer de cage-UV.
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,{mesh_outside_outer_cage_percent}% van de mesh-hoekpunten voor het accessoire bevinden zich buiten de buitenste cage. Voer aanpassingen uit om meer van het accessoire tussen de cages te plaatsen.
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,"{meshName} heeft een grotere afmeting dan de maximaal toegestane begrenzingsafmeting. De maximale grootte voor type {assetTypeName} is [{maxSizeX}, {maxSizeY}, {maxSizeZ}]."
@@ -426,7 +424,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,"{assetName} wijst lan
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,{ClassName} '{InstancePath}' heeft ongeldige eigenschappen: {ProblematicProperties}. Een weergegeven bytelimiet is overschreden (een limiet van 0 betekent dat de eigenschap leeg moet zijn); elke andere eigenschap bevat NaN/Inf-waarden of overschrijdt de standaardafmetingslimiet.
 Common.UGCValidation.ErrorLabel.PropertyNotFound,Eigenschap '{PropertyName}' is niet gevonden op '{InstancePath}'.
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,Eigenschap '{PropertyName}' op '{InstancePath}' is ongeldig. Er werd verwacht dat het {ComparisonMethod} {ExpectedValue} zou zijn.
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"Er ontbreken een of meer vereiste gezichtsuitdrukkingen (oog sluiten, mond openen, blij, verdrietig) in de weergegeven animatie. In de Visualization Plugin markeren rode en blauwe stippen het linker- en rechteroog op het scherm, en groene stippen markeren de mond."
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"Er ontbreken een of meer vereiste gezichtsuitdrukkingen (oog gesloten, mond open, blij, verdrietig) in de weergegeven animatie."
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,Rig-bevestiging '{AttachmentName}' in '{PartName}' moet worden geplaatst nabij de gewrichtsgrens waar dit lichaamsdeel verbonden is met een aangrenzend deel. De huidige positie [{CurrentPosition}] bevindt zich te ver van het verbindingsvlak. Verplaats het dichter bij [{ClosestValidPosition}].
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,Laden van textuurgegevens '{FieldName}' voor SurfaceAppearance '{FullName}' is mislukt. Controleer of de textuur bestaat en probeer het opnieuw.
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,SurfaceAppearance ({FullName}) heeft een ongeldige AlphaMode. Verwacht Enum.AlphaMode.Overlay.
@@ -553,12 +551,12 @@ CommonUI.Features.Label.ControllerBar.ToPlaySuffix,om te spelen
 CommonUI.Features.Label.CreateGames,
 CommonUI.Features.Label.DevSubs,Abonnementen
 CommonUI.Features.Label.Friends,Vrienden
+CommonUI.Features.Label.Game,Ervaringen
 CommonUI.Features.Label.Games,Spelletjes
 CommonUI.Features.Label.GiftCards,Cadeaubonnen kopen
 CommonUI.Features.Label.Groups,Community's
 CommonUI.Features.Label.HelpAndSafety,Help en veiligheid
 CommonUI.Features.Label.Home,Startpagina
-CommonUI.Features.Label.Inbox,Inbox
 CommonUI.Features.Label.Inventory,Inventaris
 CommonUI.Features.Label.InviteConnections,Connecties uitnodigen
 CommonUI.Features.Label.Learn,
@@ -573,6 +571,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Codes verzilveren
 CommonUI.Features.Label.ReportLogs,Meldingslogboeken
 CommonUI.Features.Label.ReportLogsSentenceCase,
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,Verzonden
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,Voorwaarden
@@ -580,7 +579,7 @@ CommonUI.Features.Label.TermsOfUse,Gebruiksvoorwaarden
 CommonUI.Features.Label.TheHunt,Roblox-evenementen
 CommonUI.Features.Label.Trades,Ruilen
 CommonUI.Features.Label.Unchecked,Niet geverifieerd
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Verbinding maken met
 CommonUI.Features.NavBar.Build,Bouwen
@@ -644,12 +643,8 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,Je krijgt bijna een beloning
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,Dit is een testadvertentie. Je ervaring komt niet voor echte advertenties in aanmerking.
 CoreScripts.Ads.Label.SkipAd,Advertentie overslaan
 CoreScripts.Ads.Label.SkipIn,Overslaan over {RBX_NUMBER}
-CoreScripts.Ads.Label.SkipToGameIn,Game laden {RBX_NUMBER}
 CoreScripts.Ads.Label.SponsoredAds,Gesponsord
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"Gesponsorde ervaringsen worden betaald door makers. Gebruikers in de EU krijgen die te zien op basis van algemene informatie over je apparaattype, locatie en demografische gegevens. Buiten de EU worden dit soort advertenties ook getoond op basis van aanvullende informatie."
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,Hier zou een videoadvertentie worden afgespeeld
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,Je game wordt geladen achter deze advertentie. Zorg ervoor dat momenten waarop spelers kunnen deelnemen beginnen nadat de advertentie is afgelopen.
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderToggle,Schakel dit in of uit in Player Emulator.
 CoreScripts.Ads.Label.Teleporting,Teleporteren...
 CoreScripts.Ads.Label.WhyThisAd,Waarom deze advertentie?
 CoreScripts.AssetPreviewView.Action.ResetView,Weergave resetten
@@ -846,7 +841,6 @@ CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Hint.Under13,"Om jongere s
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.OkayButton,
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Title,Feedback niet beschikbaar
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Add,
-CoreScripts.FeedbackPrompt.PlayerSupportPrompt.AllowCreatorReply.Label,De creator toestaan te antwoorden
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.BackButton,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Cancel,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Captures.Add,Opnames toevoegen
@@ -915,7 +909,7 @@ CoreScripts.InGameMenu.ControllerBar.CloseMoreMenu,Menu Meer sluiten
 CoreScripts.InGameMenu.ControllerBar.Leave,
 CoreScripts.InGameMenu.ControllerBar.OpenMoreMenu,Menu Meer openen
 CoreScripts.InGameMenu.ControllerBar.Respawn,Respawnen
-CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,Personage opnieuw laten verschijnen
+CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,Personage respawnen
 CoreScripts.InGameMenu.Controls.AccessoriesTitle,Accessoires
 CoreScripts.InGameMenu.Controls.BackExitLabel,Terug / Afsluiten
 CoreScripts.InGameMenu.Controls.BackGamepad,
@@ -984,7 +978,7 @@ CoreScripts.InGameMenu.EducationalPopup.MenuIconTooltip,Op zoek naar meer ervari
 CoreScripts.InGameMenu.EducationalPopup.UINavigation.Description,"Bij sommige ervaringen is de UI-navigatiemodus mogelijk, waardoor een selectievak of virtuele cursor kan communiceren met de UI in de ervaring."
 CoreScripts.InGameMenu.EducationalPopup.UINavigation.Title,De UI-navigatiemodus in-/uitschakelen
 CoreScripts.InGameMenu.ExitModal.ActionExit,Roblox sluiten
-CoreScripts.InGameMenu.ExitModal.ActionHome,Terug naar startpagina
+CoreScripts.InGameMenu.ExitModal.ActionHome,Terug naar Startpagina
 CoreScripts.InGameMenu.ExitModal.BodyTextClickHome,Klik op het pictogram Startpagina
 CoreScripts.InGameMenu.ExitModal.BodyTextOpenMenu,Open het Roblox-menu
 CoreScripts.InGameMenu.ExitModal.OptionDontShow,Niet meer weergeven
@@ -1039,7 +1033,7 @@ CoreScripts.InGameMenu.GameSettings.ReadOnlyView,Alleen-lezen-weergave
 CoreScripts.InGameMenu.GameSettings.ReadOnlyViewDescription,"Dit is de weergave van de chat als maker, afhankelijk van je rolmachtigingen."
 CoreScripts.InGameMenu.GameSettings.ReduceMotionDescription,Bewegingseffecten stoppen of verminderen
 CoreScripts.InGameMenu.GameSettings.ReduceMotionLabel,Beweging verminderen
-CoreScripts.InGameMenu.GameSettings.RequestSent,Aanvraag verzonden
+CoreScripts.InGameMenu.GameSettings.RequestSent,
 CoreScripts.InGameMenu.GameSettings.RestartPending,Opnieuw opstarten in behandeling
 CoreScripts.InGameMenu.GameSettings.SafetyBubbleModeAnyone,Iedereen
 CoreScripts.InGameMenu.GameSettings.SafetyBubbleModeDescription,Bepaal wie dicht bij je mag komen zonder ongemerkt te hoeven verdwijnen
@@ -1094,7 +1088,7 @@ CoreScripts.InGameMenu.PageTitle.Players,Personen
 CoreScripts.InGameMenu.PageTitle.Report,Melden
 CoreScripts.InGameMenu.PageTitle.VRComfortSettings,Comfortinstellingen
 CoreScripts.InGameMenu.PeoplePage.SwitchServer,Wisselen van server
-CoreScripts.InGameMenu.Prompt.BackToHome,"Ja, naar startpagina"
+CoreScripts.InGameMenu.Prompt.BackToHome,"Ja, ga naar Startpagina"
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,Weet je zeker dat je het spel wilt verlaten?
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,Weet je zeker dat je je personage opnieuw wilt laten verschijnen?
 CoreScripts.InGameMenu.Prompt.LeaveGame,"Ja, verlaten"
@@ -1371,6 +1365,7 @@ CoreScripts.TopBar.RobloxPermissionErrorHeader,Toegang tot camera toestaan
 CoreScripts.TopBar.SelfViewLabel,Zelfweergave
 CoreScripts.TopBar.ShowChat,Chat weergeven
 CoreScripts.TopBar.Title.ExperienceControls,Ervaringsbesturing
+CoreScripts.TopBar.ToggleMic,Jezelf dempen/dempen ongedaan maken
 CoreScripts.TopBar.Traversal.BackButtonDefault,Vorige ervaring
 CoreScripts.TopBar.Traversal.History,Geschiedenis
 CoreScripts.VRFTUX.Action.Next,
@@ -1404,8 +1399,8 @@ CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,Door
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.CrossGame,Teleporteren
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Curation,Uitgelicht door Roblox
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Friends,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,Overige op startpagina
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,Aanbeveling op startpagina
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,Overige startpagina
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,Aanbeveling voor startpagina
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Moments,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Others,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,Portaaladvertenties
@@ -1517,6 +1512,7 @@ Feature.AgeVerificationUpsell.Modal.ContentText,"Verifieer je leeftijd om toegan
 Feature.AgeVerificationUpsell.Modal.Title,
 Feature.AgeVerificationUpsell.Title.AgeSettingsRedirect,Vraag een leeftijdscontrole aan via Instellingen
 Feature.AppealsPortal.Action.OK,
+Feature.AppealsPortal.Label.ReportAndAppeals,Overtredingen en bezwaren
 Feature.Avatar.Action.AddNewMakeupLook,Nieuwe look toevoegen
 Feature.Avatar.Action.Cancel,
 Feature.Avatar.Action.CancelSelection,Selectie annuleren
@@ -1793,7 +1789,6 @@ Feature.Avatar.Label.HeadSize,Hoofdmaten
 Feature.Avatar.Label.Heads,Hoofden
 Feature.Avatar.Label.Idle,Inactief
 Feature.Avatar.Label.IdleAnimations,Inactieve animaties
-Feature.Avatar.Label.InspiredByRecentPurchases,Geïnspireerd door je recente aankopen
 Feature.Avatar.Label.Jacket,Jas
 Feature.Avatar.Label.Jackets,Jassen
 Feature.Avatar.Label.Jump,Springen
@@ -1979,10 +1974,7 @@ Feature.Avatar.Message.LCSortUnequipBody,Wil je het item niet meer gebruiken?
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,Geen gelaagde make-upitems gebruikt. Gebruik een item om te bewerken.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,Je hebt je aanpassingen niet toegepast. Weet je zeker dat je wilt afsluiten?
 Feature.Avatar.Message.LeavingComposerWithoutSave,"De wijzigingen die je hebt aangebracht, worden niet opgeslagen als je stopt."
-Feature.Avatar.Message.LookApiAvatarHashModerated,Deze outfit is gemodereerd.
 Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,Je kunt slechts één emote en één achtergrond selecteren.
-Feature.Avatar.Message.LookApiInvalidOutfit,Deze outfit is niet beschikbaar om naar Momenten te worden geüpload.
-Feature.Avatar.Message.LookApiInvalidOwnership,Je bezit niet alle items in deze outfit.
 Feature.Avatar.Message.LookApiItemNotPubliclyVisible,Een of meer items in je avatar zijn niet openbaar beschikbaar.
 Feature.Avatar.Message.LookApiPlusIneligibleBackground,Voor de geselecteerde achtergrond is Roblox Plus vereist.
 Feature.Avatar.Message.LookApiUnownedBackground,Je bent niet de eigenaar van de geselecteerde achtergrond.
@@ -2124,29 +2116,16 @@ Feature.AvatarSwitcher.Message.SelectAvatar,Selecteer een avatar
 Feature.AvatarSwitcher.Message.SwitchingDeferred,Je ziet deze avatar na je volgende respawn of wanneer je deelneemt aan een ervaring. Je kunt op elk moment van avatar wisselen.
 Feature.AvatarSwitcher.Message.UnknownSupport,"Je kunt je avatar nog steeds wisselen, maar deze wordt mogelijk niet correct weergegeven in deze ervaring."
 Feature.AvatarSwitcher.Message.Unsupported,Deze ervaring maakt gebruik van een aangepaste avatar en ondersteunt geen Roblox-avatars.
-Feature.AvatarWorkshop.Action.AddAvatar,Avatar toevoegen
 Feature.AvatarWorkshop.Action.EditAvatar,Avatar bewerken
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,Deze avatar toevoegen aan je avatars?
-Feature.AvatarWorkshop.Description.AddAvatarFirst,Deze look zit nog niet in je avatars. Voeg deze toe als een nieuwe avatar. Daarna kun je deze vastzetten op {gameName}.
-Feature.AvatarWorkshop.Description.PinAvatarToGame,Je gebruikt deze avatar elke keer dat je deelneemt aan {gameName}. Je profielavatar verandert niet.
 Feature.AvatarWorkshop.Heading.AddAvatar,Avatar toevoegen?
-Feature.AvatarWorkshop.Heading.AddAvatarFirst,Voeg eerst deze avatar toe
 Feature.AvatarWorkshop.Heading.Customize,Aanpassen
-Feature.AvatarWorkshop.Heading.PinAvatarToGame,Avatar vastpinnen op {gameName}
 Feature.AvatarWorkshop.Heading.YourAvatars,Je avatars
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
-Feature.AvatarWorkshop.Message.AvatarAdded,{avatarName} is toegevoegd
-Feature.AvatarWorkshop.Message.AvatarMayLookDifferent,Je avatar kan er in de game anders uitzien.
-Feature.AvatarWorkshop.Message.AvatarPinned,{avatarName} vastgepind op {gameName}
-Feature.AvatarWorkshop.Message.AvatarUnpinned,{avatarName} ontkoppeld van {gameName}
-Feature.AvatarWorkshop.Message.CannotShowAvatarParts,Deze game kan bepaalde onderdelen van deze avatar niet weergeven.
 Feature.AvatarWorkshop.Message.LoadItemsError,Er is iets misgegaan bij het laden van je items.
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,Kan geen items meer laden.
 Feature.AvatarWorkshop.Message.NoItemsOwned,Je hebt hier nog geen items.
-Feature.AvatarWorkshop.Message.PinAvatarError,Er is een onbekende fout opgetreden. Avatar niet vastgepind.
-Feature.AvatarWorkshop.Message.UnpinAvatarError,Er is een onbekende fout opgetreden. Avatar niet ontkoppeld.
-Feature.AvatarWorkshop.Message.UsesPresetAvatars,Deze game gebruikt vooraf ingestelde avatars
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,Open je externe browser en maak snel een selfie om te bevestigen dat je een mens bent.
@@ -2175,7 +2154,6 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,Kopen
 Feature.Build.Action.BuyRobux,
 Feature.Build.Action.Cancel,
-Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,Tekst kopiëren
 Feature.Build.Action.Create,Advertentie maken
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2200,15 +2178,11 @@ Feature.Build.Action.NotifyMe,Stuur me een melding
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,Instellingen openen
 Feature.Build.Action.Options,Opties
-Feature.Build.Action.Photos,Foto's
 Feature.Build.Action.Play,Spelen
 Feature.Build.Action.Playtest,Playtest
 Feature.Build.Action.Preview,
 Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Nieuwste publiceren
-Feature.Build.Action.QueueEdit,
-Feature.Build.Action.QueueRemove,
-Feature.Build.Action.QueueSendNow,Nu verzenden
 Feature.Build.Action.Reject,Afwijzen
 Feature.Build.Action.Restore,Herstellen
 Feature.Build.Action.Resume,
@@ -2304,7 +2278,6 @@ Feature.Build.Content.NewGame,Nieuw spel
 Feature.Build.CreateDeveloperProductDraft,Help me een ontwikkelaarsproduct te maken voor mijn spel.
 Feature.Build.CreatePassDraft,Help me een pas te maken voor mijn game.
 Feature.Build.CreateSubscriptionDraft,Help me een abonnement te maken voor mijn game.
-Feature.Build.Description.AcceptSuggestedRating,"Accepteer deze om de classificatie van je game bij te werken. Als je dat niet doet, blijft de classificatie ‘Content kan variëren’."
 Feature.Build.Description.ActivateDeveloperProduct,Ontwikkelaarsproduct {PRODUCT_ID} beschikbaar maken om te kopen.
 Feature.Build.Description.ActivateGamePass,Game pass {PRODUCT_ID} beschikbaar maken om te kopen.
 Feature.Build.Description.ActivateSubscription,Abonnement {PRODUCT_ID} beschikbaar maken om te kopen.
@@ -2351,14 +2324,14 @@ Feature.Build.Description.MakeAudienceAvail,Publiceer je ervaring om deze beschi
 Feature.Build.Description.ManageAppearance,Beheren hoe je spel er voor anderen uitziet.
 Feature.Build.Description.ManageDeveloperProduct,Ontwikkelaarsproduct beheren.
 Feature.Build.Description.ManagedPricingAcknowledgement,Beheerde prijzen stelt automatisch een andere prijs in voor elke regio.
-Feature.Build.Description.ManagedPricingCurrentProducts,Beheerde prijzen gebruiken voor alle huidige producten.
+Feature.Build.Description.ManagedPricingCurrentProducts,Beheerde prijzen gebruiken voor alle huidige producten
 Feature.Build.Description.ManagedPricingUnavailable,Beheerde prijzen zijn niet beschikbaar voor deze game.
 Feature.Build.Description.NoEligibleManagedPricingProducts,Er kunnen nog geen producten dit gebruiken
 Feature.Build.Description.NoMonetizationDeveloperProducts,Ontwikkelaarsproducten zijn items die spelers keer op keer in je spel kunnen kopen
-Feature.Build.Description.NoMonetizationPasses,Met passen krijgen mensen speciale voordelen in je game.
+Feature.Build.Description.NoMonetizationPasses,Met passen geef je spelers de sleutel tot een eenmalige ontgrendeling in je game
 Feature.Build.Description.NoMonetizationProducts,Beschrijf een item dat je wilt verkopen om Robux te gaan verdienen.
-Feature.Build.Description.NoMonetizationSubscriptions,Met abonnementen krijgen mensen elke maand voordelen in je game.
-Feature.Build.Description.PlayAfterPublish,Kies wie je game kan spelen nadat je deze hebt gepubliceerd.
+Feature.Build.Description.NoMonetizationSubscriptions,Met abonnementen in games kun je gebruikers vaste voordelen bieden tegen een maandelijks bedrag
+Feature.Build.Description.PlayAfterPublish,Kies wie kan spelen nadat je deze ervaring hebt gepubliceerd.
 Feature.Build.Description.PlaytestLatest,Je bent je nieuwste versie aan het testen. Publiceer deze wanneer je er klaar voor bent dat mensen deze spelen.
 Feature.Build.Description.PlaytestLocked,Je kunt beginnen met playtesten nadat je je eerste spel hebt gemaakt.
 Feature.Build.Description.PlaytesterAccess,Nodig vrienden uit als vroege testers of wijzig de instelling Doelgroep van je spel om meer mensen te laten spelen.
@@ -2371,13 +2344,11 @@ Feature.Build.Description.RatingAgreement,"Door te publiceren, ga je ermee akkoo
 Feature.Build.Description.RequiredRobuxForAdvanced,Je hebt ten minste {ROBUX} Robux nodig om content te blijven maken met het geavanceerde model. Je kunt ook terugschakelen naar standaard of wachten tot je gratis gebruikstegoed wordt gereset.
 Feature.Build.Description.RequiredRobuxForDefault,"Je hebt ten minste {ROBUX} Robux nodig om content te blijven maken, of je kunt wachten tot je gratis gebruikstegoed wordt gereset."
 Feature.Build.Description.RestoreLatest,Deze versie wordt je meest recent gepubliceerde versie.
-Feature.Build.Description.RestoreVersionConfirmation,Je game gaat terug naar {VERSION} vanaf {CREATED_DATE}. Je kunt op elk moment terugschakelen naar een andere versie.
 Feature.Build.Description.RevertToVersion,"Als je deze wijziging ongedaan maakt, gaat je game terug naar {VERSION}."
 Feature.Build.Description.ShareLatest,Deel wat er is veranderd in je nieuwste versie.
-Feature.Build.Description.ShopButton,Geef de knop 'Shoppen' weer in je game.
+Feature.Build.Description.ShopButton,Geef de knop 'Shoppen' weer in je game
 Feature.Build.Description.ShortAdCampaign,Een snelle manier om te zien wat mensen van je game vinden.
 Feature.Build.Description.StopBuild,"Build is nog steeds bezig. Als je nu stopt, moet je je verzoek opnieuw verzenden."
-Feature.Build.Description.SuggestedRatingContent,"Wanneer je publiceert, zullen we een classificatie voorstellen als je game er een nodig heeft. Je kunt de classificatievragen ook zelf beantwoorden."
 Feature.Build.Description.UpdateDeveloperProduct,Ontwikkelaarsproduct {PRODUCT_ID} bijwerken.
 Feature.Build.Description.UpdateGamePass,Game pass {PRODUCT_ID} bijwerken.
 Feature.Build.Description.UpdateSubscription,Abonnement {PRODUCT_ID} bijwerken.
@@ -2410,9 +2381,8 @@ Feature.Build.Header.AllVersions,Alle versies
 Feature.Build.Header.Answers,Antwoorden
 Feature.Build.Header.ContentMaturity,Contentclassificatie
 Feature.Build.Header.CustomAnswer,Aangepast antwoord
-Feature.Build.Header.GameConfiguration,Verkoop
+Feature.Build.Header.GameConfiguration,Verkopen en advertenties
 Feature.Build.Header.GameDetails,Speldetails
-Feature.Build.Header.MoreSettings,Meer instellingen
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Afgelopen advertenties
 Feature.Build.Header.UpdateDetails,Details bijwerken
@@ -2471,7 +2441,6 @@ Feature.Build.Label.GroupGames,Games van de groep
 Feature.Build.Label.Groups,Groepen
 Feature.Build.Label.Hi,Hallo
 Feature.Build.Label.IconThumbnails,Pictogram en miniaturen
-Feature.Build.Label.ImageNumber,Afbeelding {number}
 Feature.Build.Label.Images2D,2D-afbeeldingen
 Feature.Build.Label.InProgress,In uitvoering
 Feature.Build.Label.InputNeeded,Input vereist
@@ -2480,7 +2449,6 @@ Feature.Build.Label.InternalSpec,Interne specificatie
 Feature.Build.Label.InternalTesting,Intern testen
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,Beperkt
-Feature.Build.Label.Listening,Bezig met luisteren...
 Feature.Build.Label.Live,Gepubliceerd
 Feature.Build.Label.Loading,Bezig met laden…
 Feature.Build.Label.ManagedPricing,Beheerde prijzen
@@ -2510,8 +2478,6 @@ Feature.Build.Label.Private,Privé
 Feature.Build.Label.Public,Openbaar
 Feature.Build.Label.PubliclyUnavailable,Niet openbaar beschikbaar
 Feature.Build.Label.Published,
-Feature.Build.Label.QueueCount,{count} in de wachtrij geplaatst
-Feature.Build.Label.QueuePaused,Gepauzeerd
 Feature.Build.Label.Ready,Gereed
 Feature.Build.Label.RegionalPricing,Regionale prijzen
 Feature.Build.Label.ResetsDaily,Wordt dagelijks gereset
@@ -2524,7 +2490,7 @@ Feature.Build.Label.Search,
 Feature.Build.Label.SearchGames,Spellen zoeken
 Feature.Build.Label.SearchTasks,Taken zoeken
 Feature.Build.Label.SelectOption,Selecteer een optie
-Feature.Build.Label.SharedWithMe,Gedeeld met jou
+Feature.Build.Label.SharedWithMe,Gedeeld met mij
 Feature.Build.Label.ShopButton,Winkelknop
 Feature.Build.Label.ShopUi,Shoppen
 Feature.Build.Label.Sounds,Geluiden
@@ -2637,13 +2603,11 @@ Feature.Build.Message.AccountRequirements,Je account voldoet niet aan de vereist
 Feature.Build.Message.AccountTooNew,Je account is te nieuw om te publiceren. Probeer het nog een keer wanneer het 2 dagen oud is.
 Feature.Build.Message.AdCampaignCreateFailed,Kan je campagne niet aanmaken. Probeer het opnieuw.
 Feature.Build.Message.AdPerformanceLoadFailed,Kan je advertentieresultaten niet laden. Kom later terug.
-Feature.Build.Message.AdsDataDelayed,Gegevens kunnen maximaal 48 uur vertraagd zijn.
 Feature.Build.Message.AdsStatsEmpty,"Plaats een advertentie, zodat meer mensen je game kunnen vinden."
 Feature.Build.Message.AdsStatsEmptyFree,"Plaats een gratis advertentie, zodat meer mensen je game kunnen vinden."
 Feature.Build.Message.AllFriendsAdded,Je hebt al je vrienden uitgenodigd als vroege testers.
 Feature.Build.Message.AnswerBuildQuestion,Beantwoord hieronder de vraag van Build.
 Feature.Build.Message.AssetDetailsUnavailable,Kan details niet laden
-Feature.Build.Message.AttachmentsLoadFailed,Sommige bestanden zijn niet geladen.
 Feature.Build.Message.AudienceIneligible,Komt geschikt voor deze doelgroep
 Feature.Build.Message.BuildAccountBlocked,Build is op dit moment niet beschikbaar voor je account.
 Feature.Build.Message.BuildBusy,Build is bezet. Wacht even en probeer het nog een keer.
@@ -2664,11 +2628,8 @@ Feature.Build.Message.ExpandAudience,Breid je geschiktheid voor doelgroepen uit 
 Feature.Build.Message.ExperiencesLoadFailed,Kan ervaringen niet laden
 Feature.Build.Message.FailedTitle,{TITLE} mislukt
 Feature.Build.Message.FailedWithTitle,Mislukt: {TITLE}
-Feature.Build.Message.FilePickerGenericError,
 Feature.Build.Message.FileTypesNotSupported,Sommige bestanden kunnen niet worden toegevoegd. Probeer een ander bestandstype.
 Feature.Build.Message.FilesExceedSizeLimit,Een of meer bestanden overschrijden de limiet van {size}.
-Feature.Build.Message.FilesTrunatedSingular,We hebben 1 bestand toegevoegd. Voeg de rest toe in je volgende bericht.
-Feature.Build.Message.FilesTruncated,We hebben {count} bestanden toegevoegd. Voeg de rest toe in je volgende bericht.
 Feature.Build.Message.FinishedTitle,{TITLE} voltooid
 Feature.Build.Message.FriendsLoadFailed,Kan je vrienden niet laden. Probeer het nog een keer.
 Feature.Build.Message.GameNotCreated,Je spel is niet gemaakt. Probeer het nog een keer.
@@ -2676,21 +2637,13 @@ Feature.Build.Message.GamePublishFailed,Je spel kon niet worden gepubliceerd. Pr
 Feature.Build.Message.GameShared,Spel gedeeld
 Feature.Build.Message.GameSharedWith,Spel gedeeld met {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,"Hallo, {DISPLAY_NAME}"
-Feature.Build.Message.ImageModRejected,Sommige afbeeldingen zijn in strijd met onze regels en kunnen niet worden toegevoegd.
 Feature.Build.Message.ImageUploadFailed,Je afbeeldingen konden niet worden geüpload. Probeer het nog een keer.
-Feature.Build.Message.ImageUploadFailedClickRetry,Sommige afbeeldingen konden niet worden geüpload. Klik om het opnieuw te proberen.
-Feature.Build.Message.ImageUploadFailedTapRetry,Sommige afbeeldingen konden niet worden geüpload. Tik om het opnieuw te proberen.
-Feature.Build.Message.ImagesTrunatedSingular,We hebben 1 afbeelding toegevoegd. Voeg de rest toe in je volgende bericht.
-Feature.Build.Message.ImagesTruncated,We hebben {count} afbeeldingen toegevoegd. Voeg de rest toe in je volgende bericht.
 Feature.Build.Message.InvalidMessage,Er is iets misgegaan met je bericht. Bewerk het en probeer het nog een keer.
 Feature.Build.Message.InvitesLoadFailed,Kan uitnodigingen niet laden
 Feature.Build.Message.LimitBelowSpend,Je hebt vandaag al {ALREADY_SPENT} Robux uitgegeven. Stel een limiet in die ten minste even hoog is.
 Feature.Build.Message.LinkCopied,Link gekopieerd naar klembord.
 Feature.Build.Message.LoadingVersions,Bezig met laden van versiegeschiedenis...
-Feature.Build.Message.MakeGamesByChatting,Je volgende favoriete game is misschien wel een game die je zelf maakt.
-Feature.Build.Message.MakeTheGame,Maak de game die je zelf altijd al hebt willen spelen.
-Feature.Build.Message.MaxFiles,Je kunt maximaal {limit} bestanden toevoegen. Verwijder er een om er meer toe te voegen.
-Feature.Build.Message.MaxImages,Je kunt maximaal {limit} afbeeldingen toevoegen. Verwijder er een om er meer toe te voegen.
+Feature.Build.Message.MakeGamesByChatting,Heb je een idee voor een game? Binnenkort kun je het realiseren door gewoon te chatten.
 Feature.Build.Message.NoAssetsFound,Nog geen assets.
 Feature.Build.Message.NoCapturesAvailable,Nog geen opnames
 Feature.Build.Message.NoDescriptionProvided,Geen beschrijving verstrekt.
@@ -2708,7 +2661,6 @@ Feature.Build.Message.PublishExpandAudience,Publiceer om je doelgroep te vergrot
 Feature.Build.Message.PublishNotReverted,Je publicatie is niet teruggedraaid. Probeer het nog een keer.
 Feature.Build.Message.PublishPromotionUpsell,Gefeliciteerd met het publiceren van je game! Je hebt {promotionCount} gratis advertenties om meer mensen te helpen de game te vinden.
 Feature.Build.Message.PublishPromotionUpsellSingular,Gefeliciteerd met het publiceren van je game! Je hebt 1 gratis advertentie om meer mensen te helpen de game te vinden.
-Feature.Build.Message.PublishedSuggestedRatingComing,Game gepubliceerd. We laten je weten of je classificatie moet worden gewijzigd.
 Feature.Build.Message.QuestionnaireNeeded,Deze game is buiten Build om bewerkt. Vul de contentvragenlijst in om te publiceren.
 Feature.Build.Message.ReadyToPlay,Je spel is klaar om te worden gespeeld op Roblox!
 Feature.Build.Message.ResetHours,Wordt over {HOURS} uur gereset
@@ -2723,9 +2675,6 @@ Feature.Build.Message.ShareLinkFailed,Kan de link om te delen niet maken. Probee
 Feature.Build.Message.SignedOut,Je bent afgemeld. Meld je aan en probeer het nog een keer.
 Feature.Build.Message.StepForMinutesSeconds,{TITLE} gedurende {MINUTES} min {REM_SECONDS} sec
 Feature.Build.Message.StepForSeconds,{TITLE} gedurende {SECONDS} sec
-Feature.Build.Message.SuggestedRatingFailed,We konden de classificatie van je game niet bijwerken. Probeer het opnieuw.
-Feature.Build.Message.SuggestedRatingNotAllowed,Je hebt geen toestemming om de classificatie van deze game te wijzigen.
-Feature.Build.Message.SuggestedRatingOutOfDate,De voorgestelde classificatie is verouderd. Controleer je game op de meest recente classificatie.
 Feature.Build.Message.TasksCompleted,{NUM_COMPLETED_TASKS} taken voltooid
 Feature.Build.Message.ThinkingSeconds,{SECONDS} sec. nagedacht
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,Word een vertrouwde vriend van deze maker om zijn/haar spel te spelen.
@@ -2733,7 +2682,6 @@ Feature.Build.Message.TryAgain,Nog een keer proberen.
 Feature.Build.Message.TurnToPortrait,Draai je apparaat verticaal om verder te werken aan je spel.
 Feature.Build.Message.UpdateSettingsToPlaytest,"Om dit spel te spelen, moet je je instelling voor spelvoorbeelden bijwerken."
 Feature.Build.Message.VersionHistoryLoad,Kan versiegeschiedenis niet laden.
-Feature.Build.Message.Welcome,Welkom bij Bouwen
 Feature.Build.Message.WhatToCreate,Wat wil je vandaag gaan maken?
 Feature.Build.Message.WorkedMinutesSeconds,{MINUTES} min. en {REM_SECONDS} sec. gewerkt
 Feature.Build.Message.WorkedSeconds,{SECONDS} sec. gewerkt
@@ -2799,13 +2747,10 @@ Feature.Build.Title.PromoteGameFreePlural,Je hebt {promotionCount} gratis advert
 Feature.Build.Title.PromoteGameFreeSingular,Je hebt een gratis advertentie
 Feature.Build.Title.PromoteGamePaid,Er staan nog meer spelers voor je klaar
 Feature.Build.Title.PushNotifications,Pushmeldingen
-Feature.Build.Title.QueueTasks,Taken
-Feature.Build.Title.RestoreVersionConfirmation,{VERSION} herstellen?
 Feature.Build.Title.RevertLastChange,Laatste wijziging ongedaan maken?
 Feature.Build.Title.StopBuild,Dit verzoek stopzetten?
 Feature.Build.Title.Subscription,Abonnement
-Feature.Build.Title.SuggestedRating,Voorgestelde classificatie: {displayName}
-Feature.Build.Title.Tasks,
+Feature.Build.Title.Tasks,Taken
 Feature.Build.Title.TurnActivity,Activiteit
 Feature.Build.Title.UseYourAdCredits,Gebruik je advertentietegoed
 Feature.Build.Title.VersionHistory,Versiegeschiedenis
@@ -2896,7 +2841,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,Avatar verwijderen
 Feature.Catalog.Action.DescribeAvatar,Beschrijf je avatar (optioneel)
 Feature.Catalog.Action.Favorite,Favoriet
-Feature.Catalog.Action.Favorites.BrowseMarketplace,Op Marktplaats shoppen
+Feature.Catalog.Action.Favorites.BrowseMarketplace,Marktplaats browsen
 Feature.Catalog.Action.GoBack,Ga terug
 Feature.Catalog.Action.ItemOptions,Itemopties
 Feature.Catalog.Action.LoadMore,Meer laden
@@ -3193,7 +3138,7 @@ Feature.Catalog.LabelCollectibles,Verzamelitems
 Feature.Catalog.LabelContentDeleted,Content verwijderd
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,Geen wederverkopers
-Feature.Catalog.LabelOffSale,Uit de verkoop
+Feature.Catalog.LabelOffSale,Niet in de verkoop
 Feature.Catalog.LabelPants,Broek
 Feature.Catalog.LabelPastDay,Afgelopen dag
 Feature.Catalog.LabelPastWeek,Afgelopen week
@@ -3436,7 +3381,7 @@ Feature.CloudClient.Description.RobloxRealityOffer,{productName} geeft je favori
 Feature.CloudClient.Description.RobloxRealityPreview,Restyle is een vroege preview. Dingen kunnen er anders uitzien dan in de originele game.
 Feature.CloudClient.Description.RobloxRealityPreviewV2,{productName} is een vroege preview. Dingen kunnen er anders uitzien dan in de originele game.
 Feature.CloudClient.Heading.CloudPlayOffer,Spelen met Cloud Play
-Feature.CloudClient.Heading.GalleryUnavailableCloudPlay,Galerij is nog niet beschikbaar met Cloud Play.
+Feature.CloudClient.Heading.GalleryUnavailableCloudPlay,Galerij is nog niet beschikbaar in Cloud Play.
 Feature.CloudClient.Heading.GalleryUnavailableRobloxReality,Galerij is nog niet beschikbaar met Restyle.
 Feature.CloudClient.Heading.GalleryUnavailableRobloxRealityV2,Galerij is nog niet beschikbaar met {productName}.
 Feature.CloudClient.Heading.RobloxRealityOffer,Probeer je game met {productName}
@@ -3518,7 +3463,6 @@ Feature.Durables.PartiallyExpiredItems.BodyText,Sommige items in deze opgeslagen
 Feature.Durables.PartiallyExpiredItems.TitleText,Items verlopen
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} dagen (start na aankoop)
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,
-Feature.EditUserBio.Label.Title,Bio bewerken
 Feature.EmptyStatePage.Message.NoInternet,Geen internetverbinding
 Feature.EnhancedVideo.Label.Ad,Ad
 Feature.ExperienceDetails.Action.ExitFullScreen,Volledig scherm afsluiten
@@ -3994,6 +3938,7 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,Je kunt gedurende 1
 Feature.InExperienceIntervention.Description.CannotSend1Min,Je kunt gedurende 1 minuut geen berichten in de tekstchat versturen.
 Feature.InExperienceIntervention.Description.CannotSendDays,Je kunt gedurende {number} dagen geen berichten in de tekstchat versturen.
 Feature.InExperienceIntervention.Description.CannotSendHours,Je kunt gedurende {number} uur geen berichten in de tekstchat versturen.
+Feature.InExperienceIntervention.Description.CantUsePartyChat,"Je kunt nu geen berichten versturen. Als je de regels opnieuw overtreedt, kun je de toegang tot je account verliezen."
 Feature.InExperienceIntervention.Description.ChatDisabled,"Vanwege herhaalde overtredingen van de Communityrichtlijnen van Roblox, hebben we je mogelijkheid om berichten te versturen in de chat tijdelijk uitgeschakeld."
 Feature.InExperienceIntervention.Description.ChatIncludes,Je tekstchat bevat:
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,"Je schorsing van {number} dagen voor de chat is afgelopen. Als je de regels opnieuw overtreedt, kun je worden verbannen."
@@ -4008,6 +3953,7 @@ Feature.InExperienceIntervention.Description.KeepWordsKindCommunitySafe,Gebruik 
 Feature.InExperienceIntervention.Description.LoseAccess,"Als dit opnieuw gebeurt, kun je de toegang tot je account verliezen."
 Feature.InExperienceIntervention.Description.MayLoseAccess,"Als je opnieuw de regels overtreedt, kun je de toegang tot je account verliezen."
 Feature.InExperienceIntervention.Description.Mistake,Hebben we een fout gemaakt?
+Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,Het delen van persoonlijke informatie is niet toegestaan op Roblox. Je chat kan worden opgeschort als je de regels opnieuw overtreedt.
 Feature.InExperienceIntervention.Description.StartNewGameToTurnOnVoiceChat,Start een nieuw spel om spraakchat in te schakelen.
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,Je gebruik van de tekstchat kan worden opgeschort als je de regels opnieuw overtreedt.
 Feature.InExperienceIntervention.Heading.CannotChat,Je kunt gedurende {number} minuten geen chats versturen
@@ -4020,6 +3966,8 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,Je kunt de chat 
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,Chat is voor {number} uur opgeschorst
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,Chat is voor {number} dagen opgeschorst
+Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,Deel geen persoonlijke informatie
+Feature.InExperienceIntervention.Heading.PartyChatSuspended,Chat is opgeschorst gedurende {remainingTime}
 Feature.InExperienceIntervention.Heading.TakeALook,We zullen ernaar kijken
 Feature.InExperienceIntervention.Heading.TextChatSuspension,Schorsing van tekstchat
 Feature.InExperienceIntervention.Heading.VoiceTypingMayBeTurnedOff,Spraakgestuurd typen kan worden uitgeschakeld als je de regels overtreedt
@@ -4109,7 +4057,6 @@ Feature.Moments.Action.KeepEditing,Doorgaan met bewerken
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,
 Feature.Moments.Action.Minimize,Minimaliseren
-Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,
 Feature.Moments.Action.Post,
@@ -4122,7 +4069,6 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,Details weergeven
 Feature.Moments.Action.ShowMore,
-Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,Video inkorten
 Feature.Moments.Action.TryAgain,Nog een keer proberen
 Feature.Moments.Action.View,
@@ -4160,6 +4106,7 @@ Feature.Moments.Description.NoMusicResults,Geen muziek gevonden
 Feature.Moments.Description.NonInfiniteScrollEndBody,We hebben je feed gepauzeerd. Je kunt beslissen of je wilt blijven kijken.
 Feature.Moments.Description.NothingHereYet,Hier is nog niets te zien...
 Feature.Moments.Description.PublishMoment,Beschrijf je moment
+Feature.Moments.Description.StayFriendly,Laten we het vriendelijk houden
 Feature.Moments.Description.TimeLimitReachedBody,Limieten zijn gebaseerd op leeftijd. Bekijk Momenten morgen.
 Feature.Moments.Description.TooManyUploads,Je hebt vandaag al te veel video's geüpload. Probeer het morgen nog een keer.
 Feature.Moments.Disclaimer.EveryoneMoments,Iedereen in Momenten kan zien wat er is gepubliceerd
@@ -4219,6 +4166,8 @@ Feature.Moments.Label.HowToUseCaptureTitle,Zo gebruik je een opname
 Feature.Moments.Label.LinkCopied,Link gekopieerd
 Feature.Moments.Label.LinkCopyFailed,Link kon niet worden gekopieerd.
 Feature.Moments.Label.ModeratedRodeoBody,"We hebben dit moment verwijderd omdat het in strijd is met onze Communityrichtlijnen. Als je de regels kent en naleeft, blijven je momenten zichtbaar."
+Feature.Moments.Label.MomentDeletedBody,
+Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,Er is iets misgegaan.
 Feature.Moments.Label.MomentFailedToPostTitle,Moment kon niet worden gepost
 Feature.Moments.Label.MomentNoLongerAvailable,Dit moment is niet meer beschikbaar.
@@ -4233,13 +4182,8 @@ Feature.Moments.Label.MomentsOffTitle,Momenten is uitgeschakeld
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,Nog geen reacties
 Feature.Moments.Label.NonInfiniteScrollEndTitle,Er zijn meer momenten om te bekijken
-Feature.Moments.Label.NotInterested.Boring,Saai
-Feature.Moments.Label.NotInterested.Irrelevant,Niet relevant
-Feature.Moments.Label.NotInterested.Misleading,Misleidend
-Feature.Moments.Label.NotInterested.Offensive,Aanstootgevend
-Feature.Moments.Label.NotInterested.Other,
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,
+Feature.Moments.Label.Photos,Foto's
 Feature.Moments.Label.PostDeleted,Moment verwijderd
 Feature.Moments.Label.PostFeedbackModeratedBadge,
 Feature.Moments.Label.PostFeedbackPostingBadge,Bezig met posten...
@@ -4259,7 +4203,7 @@ Feature.Moments.Label.RobloxPartnerContent,Roblox-partnercontent
 Feature.Moments.Label.RodeoPublishingTitle,Je moment wordt gepubliceerd
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,Momenten op Roblox
-Feature.Moments.Label.StayFriendlyModeration,Laten we het vriendelijk houden
+Feature.Moments.Label.StayFriendlyModeration,
 Feature.Moments.Label.TextGenerateInProgressBody,Wacht op de door AI gegenereerde tekst voordat je de overlay handmatig bewerkt.
 Feature.Moments.Label.TextGenerateInProgressTitle,Bezig met genereren…
 Feature.Moments.Label.TextGenerateOverrideBody,Genereerde tekst vervangt je huidige tekstoverlay en beschrijving.
@@ -4290,28 +4234,7 @@ Feature.Moments.Label.VoicePlaceholder,Voer in wat je wilt dat je voice-over zeg
 Feature.Moments.Label.VoiceTimeoutBody,De tijdslimiet voor het genereren van de voice-over is bereikt.
 Feature.Moments.Label.VoiceTooManyNumbersError,Script bevat te veel getallen
 Feature.Moments.Label.WriteComment,Schrijf een reactie
-Feature.Moments.Placeholder.NotInterested.TellUsMore,Typ hier je bericht
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Badge.Label,3D
-Feature.Moments.Reframe.Distance.Close,Dichtbij
-Feature.Moments.Reframe.Distance.Far,Ver
-Feature.Moments.Reframe.Editor.DiscardBody,Je camerawijzigingen gaan verloren.
-Feature.Moments.Reframe.Editor.DiscardTitle,Opnieuw kadreren afsluiten?
-Feature.Moments.Reframe.Editor.Reset,
-Feature.Moments.Reframe.Editor.ReverseDirection,Richting omkeren
-Feature.Moments.Reframe.Editor.Section.Adjust,Camera-aanpassingen
-Feature.Moments.Reframe.Editor.Section.Camera,Een camera kiezen
-Feature.Moments.Reframe.Editor.Section.Distance,Afstand
-Feature.Moments.Reframe.Editor.Section.Frame,Bijsnijden
-Feature.Moments.Reframe.Editor.Title,Opnieuw kadreren
-Feature.Moments.Reframe.Preset.Above,Boven
-Feature.Moments.Reframe.Preset.Action,Actieshot
-Feature.Moments.Reframe.Preset.Drone,Drone
-Feature.Moments.Reframe.Preset.Follow,
-Feature.Moments.Reframe.Preset.Front,Voor
-Feature.Moments.Reframe.Preset.Orbit,Omloop
-Feature.Moments.Reframe.Preset.YourCamera,Jouw camera
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,
 Feature.Moments.Title.CommentsWithCappedCount,{count}+ reacties
 Feature.Moments.Title.CommentsWithCount,{count} reacties
@@ -4328,10 +4251,9 @@ Feature.Moments.Title.GenerateTextFeedbackReason,Wat is er misgegaan?
 Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,Moment maken afsluiten?
 Feature.Moments.Title.MomentRemoved,
-Feature.Moments.Title.NotInterested,Waarom ben je niet geïnteresseerd?
-Feature.Moments.Title.NotInterested.TellUsMore,Vertel ons waarom
 Feature.Moments.Title.ReportPost,Post melden
 Feature.Moments.Title.UnfollowConfirmationDialog,@{username} ontvolgen?
+Feature.Moments.Tooltip.Creation,Iedereen in de ervaring kan je momenten zien.
 Feature.Moments.Tooltip.PostInsightsBody,"Bekijk het aantal weergaven, de kijktijd en hoe het Moment bij je doelgroep is overgekomen."
 Feature.Moments.Tooltip.PostInsightsTitle,Je momentinzichten zijn hier
 Feature.Moments.Tooltip.ShareFirstMomentBody,Maak een moment van je opnames
@@ -4439,21 +4361,16 @@ Feature.PlayerSearchResults.Label.ThisIsYou,Dit ben jij
 Feature.PlayerSearchResults.Label.You,Jij
 Feature.PlayerSearchResults.Label.YouAreFollowing,
 Feature.PlayerSearchResults.Label.YouAreFriends,Jullie zijn vrienden
-Feature.PrivateServers.Action.AddAndInvite,Toevoegen en uitnodigen
 Feature.PrivateServers.Action.CreatePrivateServer,Privéserver maken
 Feature.PrivateServers.Action.FreeWithBlackbird,Gratis met Plus
 Feature.PrivateServers.Action.Generate,Genereren
-Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} staat nog niet op de ledenlijst van je server, dus diegene kan niet met je meedoen. Als je deze persoon toevoegt, kan die op elk moment deelnemen totdat je die persoon verwijdert."
-Feature.PrivateServers.Description.AnyFriendCanJoin,Elke vriend kan op elk moment deelnemen zonder uitnodiging. Dit werkt hetzelfde als Vrienden toestaan in je serverinstellingen.
 Feature.PrivateServers.Description.FriendsAllowed,Iedereen op je vriendenlijst kan deelnemen zonder uitnodiging
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Aankopen van privéservers worden niet ondersteund in Studio.
 Feature.PrivateServers.Description.VipServersNotSupported,Deze game ondersteunt geen privéservers.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Privéserver configureren
-Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,{player} toevoegen aan je privéserver?
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,Iedereen met deze link kan deelnemen
 Feature.PrivateServers.Label.FriendsAllowed,Vrienden toestaan
 Feature.PrivateServers.Label.InThisServer,Op deze server
-Feature.PrivateServers.Label.LetAllFriendsJoin,Alle vrienden laten deelnemen
 Feature.PrivateServers.Label.OwnersServer,{displayName}'s server
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,Link naar de privéserver genereren
 Feature.PrivateServers.Label.PrivateServerLink,Link privéserver
@@ -4510,7 +4427,6 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Naam bijgewerkt.
-Feature.Profile.Heading.Bio,Biografie
 Feature.Profile.Heading.DisplayName,Schermnaam
 Feature.Profile.Heading.DisplayNameUpdated,Schermnaam bijgewerkt
 Feature.Profile.Heading.EditAgedUpDisplayName,Naam bewerken
@@ -4522,7 +4438,6 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,Gebruikersnaam bijgewerkt
-Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,Over {name}
 Feature.Profile.Label.AboutPlaceholder,Zeg iets ...
 Feature.Profile.Label.AddFriend,
@@ -4542,8 +4457,7 @@ Feature.Profile.Label.DisplayNameFailed,De schermnaam kan niet worden opgeslagen
 Feature.Profile.Label.DisplayNameModalCaption,Je schermnaam kan slechts één keer per zeven dagen worden gewijzigd.
 Feature.Profile.Label.DisplayNameTooShort,Schermnaam moet ten minste 3 tekens bevatten.
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaPlus,Plus
-Feature.Profile.Label.InsigniaRobloxAdmin,Beheerder
+Feature.Profile.Label.InsigniaRobloxAdmin,Roblox-beheerder
 Feature.Profile.Label.InsigniaVerified,Geverifieerd
 Feature.Profile.Label.IsMakingGameIn,is een game aan het maken in
 Feature.Profile.Label.IsMakingGameInBuild,is een game aan het maken in Bouwen
@@ -5150,8 +5064,8 @@ Feature.Toast.VoteError.NotSaved,Stem is niet opgeslagen
 Feature.Toast.VoteError.PlayGame,Je moet deze ervaring bezoeken voordat je deze kunt beoordelen.
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogBody.Suspended,Je kunt je leeftijd nu niet controleren omdat je herhaaldelijk onze Communityrichtlijnen hebt overtreden. Je kunt het opnieuw proberen nadat de beperking is afgelopen.
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogTitle.Suspended,Leeftijdscontroles opgeschort
-Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,
-Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice,spraakchat
+Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,Spraak
+Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice,spraak
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Banned,Je bent verbannen van deze game vanwege herhaalde of ernstige overtreding van de regels.
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Suspended,Je kunt deze game niet spelen omdat je gedrag de regels heeft overtreden.
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Banned,Roblox heeft je van deze game verbannen
@@ -5161,13 +5075,6 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox heeft je deelname aan deze game {number} uur opgeschort
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox heeft je deelname aan deze game 1 minuut opgeschort
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox heeft je deelname aan deze game {number} minuten opgeschort
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,Je spraakchat heeft de regels overtreden. Na meerdere overtredingen kun je de toegang tot spraakchat verliezen.
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,"Je spraakchat heeft de regels overtreden. Als je je niet aan de regels houdt, kan je spraakchat worden opgeschort."
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,"Je spraakchat heeft de regels overtreden. Als dit opnieuw gebeurt, kun je een langere opschorting krijgen."
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,Houd je aan onze regels
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,Waarschuwing voor spraakchat
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,Spraakchat is voor 1 minuut opgeschort
-Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,Spraakchat is voor {number} minuten opgeschort
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,Je kunt deze functie niet gebruiken omdat je gedrag de regels van onze community heeft overtreden.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,Je kunt worden geschorst voor het gebruik van deze functie als je de regels van onze community blijft overtreden.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,"Je kunt deze functie niet gebruiken omdat je gedrag de regels van onze community heeft overtreden. Als je de regels opnieuw overtreedt, kun je worden verbannen."
@@ -5175,8 +5082,6 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,We hebben je ver
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,Je kunt de toegang verliezen tot {abuseVector}
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,{abuseVector} voor 1 minuut opgeschort
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,{abuseVector} voor {number} minuten opgeschort
-Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,Hebben we een fout gemaakt? {startLink}Dien een bezwaar in{endLink}
-Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,Hebben we een fout gemaakt? {startLink}Stuur feedback{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,Een bericht delen
 Feature.UniversalShareSheet.Response.NotSharedMessage,Bericht kan niet worden verzonden
@@ -5322,9 +5227,7 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
-Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,"Je hebt nog 1 gratis overdracht over. Je hebt een leeftijdscontrole of ouderlijke toestemming nodig om Robux te sturen. Zodra je ze hebt verzonden, kun je ze niet meer annuleren."
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,"Je hebt een leeftijdscontrole of ouderlijke toestemming nodig om Robux te sturen. Zodra je ze hebt verzonden, kun je ze niet meer annuleren."
-Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,"Je hebt nog {numFreeTransfersRemaining} gratis overdrachten over. Je hebt een leeftijdscontrole of ouderlijke toestemming nodig om Robux te sturen. Zodra je ze hebt verzonden, kun je ze niet meer annuleren."
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,@{username} kan op dit moment geen Robux ontvangen.
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,Je hebt nog {numFreeTransfersRemaining} gratis overdrachten over. Robux wordt direct en kosteloos verzonden.
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,Je hebt nog 1 gratis overdracht over. Robux wordt direct en kosteloos verzonden.
@@ -5604,7 +5507,6 @@ InGame.ConnectionError.RemoteAttestationGeneralFailure,Roblox kon de integriteit
 InGame.ConnectionError.RemoteAttestationOSOutOfDate,Voor dit spel is een up-to-date Android-installatie vereist. Zorg ervoor dat je besturingssysteem up-to-date is.
 InGame.ConnectionError.RemoteAttestationTimeout,Roblox kon de integriteit van de app niet verifiëren vanwege een netwerkprobleem. Maak opnieuw verbinding.
 InGame.ConnectionError.RemoteAttestationUnsupported,Voor dit spel zijn aanvullende hardwarebeveiligingsvereisten ingeschakeld. Voer Roblox uit op een ondersteund apparaat.
-InGame.ConnectionError.ServerOutOfMemory,De verbinding met de ervaring is verbroken. De server had onvoldoende geheugen en is gedeactiveerd.
 InGame.ConnectionError.ServerShutdown,De verbinding met de ervaring is verbroken. De server is gedeactiveerd.
 InGame.ConnectionError.TeleportErrors,Teleporteren is mislukt vanwege een onverwachte fout. Probeer opnieuw te teleporteren.
 InGame.ConnectionError.TeleportFailure,
@@ -5671,7 +5573,7 @@ InGame.InspectMenu.Description.SingleBundleNotice,Dit item maakt deel uit van ee
 InGame.InspectMenu.Label.Avatar,{PLAYER_NAME}'s avatar
 InGame.InspectMenu.Label.Limited,
 InGame.InspectMenu.Label.LimitedItems,Beperkt item
-InGame.InspectMenu.Label.Offsale,
+InGame.InspectMenu.Label.Offsale,Uit de verkoop
 InGame.InspectMenu.Label.Owned,
 InGame.InspectMenu.Label.OwnedItems,Items in bezit ({QUANTITY})
 InGame.InspectMenu.Label.PremiumOnly,Alleen Premium

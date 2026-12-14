@@ -2,9 +2,12 @@
 local AppStorageService = game:GetService("AppStorageService")
 local MessageBusService = game:GetService("MessageBusService")
 local Parent1 = Parent.Parent
-local DependenciesModule = require(Parent.dependencies)
 local ReactModule = require(Parent1.React)
 local DashModule = require(Parent1.Dash)
+local CryoModule = require(Parent1.Cryo)
+local UseQueryFunction = require(Parent1.ApolloClient).useQuery
+local ApolloFriendsModule = require(Parent1.ApolloFriends)
+local Queries = require(Parent1.ApolloLocalState).queries
 local SocialLuaAnalyticsModule = require(Parent1.SocialLuaAnalytics)
 local AnalyticsFactory = SocialLuaAnalyticsModule.Analytics.AnalyticsFactory
 local DefaultAnalyticsService = SocialLuaAnalyticsModule.Analytics.DefaultAnalyticsService
@@ -16,11 +19,14 @@ local UserIdExistsFunction = require(Parent1.SocialCommon).Utils.userIdExists
 local PermissionsProtocol = require(Parent1.PermissionsProtocol).PermissionsProtocol
 local UserProfilesModule = require(Parent1.UserProfiles)
 local UseLocalUserIdFunction = require(Parent1.RobloxAppHooks).useLocalUserId
-local UniversalAppPolicy = DependenciesModule.UniversalAppPolicy
+local UniversalAppPolicy = require(Parent.dependencies).UniversalAppPolicy
 local GetAppFeaturePoliciesFunction = require(Parent1.UniversalAppPolicy).getAppFeaturePolicies
+local PaginatedFriendsCarouselIXPModule = require(Parent.Experiments.PaginatedFriendsCarouselIXP)
 local EarlierFetchTimeForFriendsCarouselV1 = game:DefineFastFlag("EarlierFetchTimeForFriendsCarousel_v1", false)
 local PrefetchProfileNamesOnStartupV2 = game:DefineFastFlag("PrefetchProfileNamesOnStartup_v2", false)
+local FIntFriendsCarouselInitialFetchSize = require(Parent1.SharedFlags).FIntFriendsCarouselInitialFetchSize
 local FFlagRegisterQRCodeKeyInEngine = require(Parent1.SharedFlags).FFlagRegisterQRCodeKeyInEngine
+local FFlagFriendSortedByPresenceSignalsImplementation = require(Parent1.SharedFlags).FFlagFriendSortedByPresenceSignalsImplementation
 local UseSignalStateFunction = require(Parent1.SignalsReact).useSignalState
 local GetResult = require(Parent1.DataHydration).Friends.FriendsStore.get()
 local UnseenRequestsStore = require(Parent1.DataHydration.FriendsRequests).UnseenRequestsStore
@@ -43,39 +49,64 @@ return UniversalAppPolicy.connect(function(p1)
 		isContactImporterPolicyEnabled = p1.getContactImporterEnabled()
 	}
 end)(function(p1)
-	-- upvalues: UseLocalUserIdFunction (copy), GetAppFeaturePoliciesFunction (copy), UseFetchContactImporterInfoOnceFunction (copy), EarlierFetchTimeForFriendsCarouselV1 (copy), ReactModule (copy), GetResult (copy), UseSignalStateFunction (copy), PrefetchProfileNamesOnStartupV2 (copy), UserIdExistsFunction (copy), GetResult1 (copy), FriendsRecommendationsStore (copy), DataSource (copy), UseAutoSyncContactsFunction (copy), UnseenRequestsStore (copy), MessageBusService (copy), RealtimeMessageId (copy), AnalyticsFactory (copy), EventStream (copy), DefaultAnalyticsService (copy), AppStorageService (copy), ProfileQrCodeCameraSettingsModalSeen (copy), PermissionsProtocol (copy)
+	-- upvalues: UseLocalUserIdFunction (copy), GetAppFeaturePoliciesFunction (copy), UseFetchContactImporterInfoOnceFunction (copy), EarlierFetchTimeForFriendsCarouselV1 (copy), PaginatedFriendsCarouselIXPModule (copy), ApolloFriendsModule (copy), FFlagFriendSortedByPresenceSignalsImplementation (copy), ReactModule (copy), GetResult (copy), UseSignalStateFunction (copy), UseQueryFunction (copy), Queries (copy), UserIdExistsFunction (copy), CryoModule (copy), FIntFriendsCarouselInitialFetchSize (copy), PrefetchProfileNamesOnStartupV2 (copy), GetResult1 (copy), FriendsRecommendationsStore (copy), DataSource (copy), UseAutoSyncContactsFunction (copy), UnseenRequestsStore (copy), MessageBusService (copy), RealtimeMessageId (copy), AnalyticsFactory (copy), EventStream (copy), DefaultAnalyticsService (copy), AppStorageService (copy), ProfileQrCodeCameraSettingsModalSeen (copy), PermissionsProtocol (copy)
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local IsContactImporterPolicyEnabled = p1.isContactImporterPolicyEnabled or GetAppFeaturePoliciesFunction().getContactImporterEnabled()
 	UseFetchContactImporterInfoOnceFunction({ policyIsEnabled = IsContactImporterPolicyEnabled })
+	local v1 = nil
 	local Friends = nil
 	
 	if EarlierFetchTimeForFriendsCarouselV1 then
-		local UseSignalStateResult = UseSignalStateFunction((ReactModule.useMemo(function()
-			-- upvalues: GetResult (upval)
-			return GetResult.GetAllFriends()
-		end, {})))
-		Friends = UseSignalStateResult and UseSignalStateResult.friends or nil
-		ReactModule.useEffect(function()
-			-- upvalues: GetResult (upval)
-			GetResult.GetOnlineFriends()
-		end, {})
+		local UsePaginatedFriendsCarouselExperimentResult, UsePaginatedFriendsCarouselExperimentResult2 = PaginatedFriendsCarouselIXPModule.usePaginatedFriendsCarouselExperiment()
+		local Variables = {
+			userId = UseLocalUserIdResult,
+			sort = if UsePaginatedFriendsCarouselExperimentResult and UsePaginatedFriendsCarouselExperimentResult2 then UsePaginatedFriendsCarouselExperimentResult2 else ApolloFriendsModule.Enums.Sort.FriendshipScore
+		}
+		
+		if FFlagFriendSortedByPresenceSignalsImplementation then
+			local UseSignalStateResult = UseSignalStateFunction((ReactModule.useMemo(function()
+				-- upvalues: GetResult (upval)
+				return GetResult.GetAllFriends()
+			end, {})))
+			Friends = UseSignalStateResult and UseSignalStateResult.friends or nil
+			ReactModule.useEffect(function()
+				-- upvalues: GetResult (upval)
+				GetResult.GetOnlineFriends()
+			end, {})
+		else
+			v1 = UseQueryFunction(Queries.allFriendsByUserId, {
+				errorPolicy = "all",
+				notifyOnNetworkStatusChange = true,
+				skip = not UsePaginatedFriendsCarouselExperimentResult or not UserIdExistsFunction(UseLocalUserIdResult),
+				variables = CryoModule.Dictionary.join(Variables, {
+					pageCursor = "",
+					pageLimit = FIntFriendsCarouselInitialFetchSize
+				})
+			})
+			UseQueryFunction(Queries.onlineFriendsByUserId, {
+				notifyOnNetworkStatusChange = true,
+				skip = not UsePaginatedFriendsCarouselExperimentResult or not UserIdExistsFunction(UseLocalUserIdResult),
+				variables = Variables
+			})
+		end
 	end
 	if PrefetchProfileNamesOnStartupV2 then
+		local Friends1 = if FFlagFriendSortedByPresenceSignalsImplementation then Friends else v1 and (v1.data and (v1.data.allFriendsByUserId and v1.data.allFriendsByUserId.friends))
 		ReactModule.useEffect(function()
-			-- upvalues: UserIdExistsFunction (upval), UseLocalUserIdResult (copy), Friends (copy), GetResult1 (upval)
+			-- upvalues: UserIdExistsFunction (upval), UseLocalUserIdResult (copy), Friends1 (copy), GetResult1 (upval)
 			if UserIdExistsFunction(UseLocalUserIdResult) then
 				local List = { (tostring(UseLocalUserIdResult)) }
 				
-				if Friends then
-					for _, friend in Friends do
-						if friend and friend.id then
-							table.insert(List, (tostring(friend.id)))
+				if Friends1 then
+					for _, value in Friends1 do
+						if value and value.id then
+							table.insert(List, (tostring(value.id)))
 						end
 					end
 				end
 				GetResult1.fetchNamesByUserIds(List)
 			end
-		end, { UseLocalUserIdResult, Friends })
+		end, { UseLocalUserIdResult, Friends1 })
 	end
 	ReactModule.useEffect(function()
 		-- upvalues: GetAppFeaturePoliciesFunction (upval), FriendsRecommendationsStore (upval), DataSource (upval)

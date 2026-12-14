@@ -9,8 +9,6 @@ local PromptStateModule = require(CurrencyTransfers.Enums.PromptState)
 local TransferDirectionModule = require(CurrencyTransfers.Enums.TransferDirection)
 local TransferOriginationModule = require(CurrencyTransfers.Enums.TransferOrigination)
 local GetFFlagCurrencyTransferUseBackendTransferLimitsModule = require(CurrencyTransfers.Flags.GetFFlagCurrencyTransferUseBackendTransferLimits)
-local FFlagShowRemainingTransfersForNonPlusModule = require(CurrencyTransfers.Flags.FFlagShowRemainingTransfersForNonPlus)
-local TransferBenefitSourceModule = require(CurrencyTransfers.Enums.TransferBenefitSource)
 local HandleTransferErrorModule = require(CurrencyTransfers.Actions.Send.handleTransferError)
 local HandleTransferBlockModule = require(CurrencyTransfers.Actions.Send.handleTransferBlock)
 local FailureReasonModule = require(CurrencyTransfers.Enums.FailureReason)
@@ -23,7 +21,7 @@ local LogCurrencyTransferCounterModule = require(CurrencyTransfers.Utils.logCurr
 local LogRobuxTransferFlowEventModule = require(CurrencyTransfers.Utils.logRobuxTransferFlowEvent)
 
 return function(p1)
-	-- upvalues: CreateTransferStoreModule (copy), SharedFlagsModule (copy), HttpService (copy), TransferDirectionModule (copy), TransferOriginationModule (copy), LogCurrencyTransferCounterModule (copy), CurrencyTransferTelemetryModule (copy), LogRobuxTransferFlowEventModule (copy), RobuxTransferFlowEventNameModule (copy), GetFFlagCurrencyTransferUseBackendTransferLimitsModule (copy), ErrorTransferModelModule (copy), FailureReasonModule (copy), AmpWizardTransferConstantsModule (copy), HandleTransferBlockModule (copy), TransferRetryOriginModule (copy), HandleTransferErrorModule (copy), ReactModule (copy), TransferRobuxAppModule (copy), FFlagShowRemainingTransfersForNonPlusModule (copy), TransferBenefitSourceModule (copy), PromptStateModule (copy)
+	-- upvalues: CreateTransferStoreModule (copy), SharedFlagsModule (copy), HttpService (copy), TransferDirectionModule (copy), TransferOriginationModule (copy), LogCurrencyTransferCounterModule (copy), CurrencyTransferTelemetryModule (copy), LogRobuxTransferFlowEventModule (copy), RobuxTransferFlowEventNameModule (copy), GetFFlagCurrencyTransferUseBackendTransferLimitsModule (copy), ErrorTransferModelModule (copy), FailureReasonModule (copy), AmpWizardTransferConstantsModule (copy), HandleTransferBlockModule (copy), TransferRetryOriginModule (copy), HandleTransferErrorModule (copy), ReactModule (copy), TransferRobuxAppModule (copy), PromptStateModule (copy)
 	local InitiateResponse = p1.initiateResponse
 	assert(type(InitiateResponse) == "table", "[InExperienceTransferFlow] initiateResponse must be a table")
 	local TransferStoreModule = CreateTransferStoreModule()
@@ -60,11 +58,6 @@ return function(p1)
 		TransferStoreModule.setRecipient(InitiateResponse.robuxTransfer.recipient)
 		TransferStoreModule.setSender(InitiateResponse.robuxTransfer.sender)
 		TransferStoreModule.setSelectedAmount(TransferAmount)
-		
-		if FFlagShowRemainingTransfersForNonPlusModule then
-			TransferStoreModule.setTransferBenefitSource(TransferBenefitSourceModule.fromValue(InitiateResponse.benefitSource))
-			TransferStoreModule.setNumFreeTransfersRemaining(if type(InitiateResponse.numFreeTransfersRemaining) == "number" then InitiateResponse.numFreeTransfersRemaining else nil)
-		end
 		TransferStoreModule.setPromptState(PromptStateModule.TransferConfirm)
 		
 		return ReactModule.createElement(TransferRobuxAppModule, { transferStore = TransferStoreModule })

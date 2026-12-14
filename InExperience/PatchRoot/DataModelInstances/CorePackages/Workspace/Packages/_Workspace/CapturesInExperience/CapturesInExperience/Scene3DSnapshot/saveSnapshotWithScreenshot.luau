@@ -1,20 +1,18 @@
 ﻿local Parent = script.Parent.Parent
 local _ = require(script.Parent.captureSnapshotTree)
 local CaptureTypeModule = require(Parent.Enums.CaptureType)
-local FFlagCapturesGalleryScene3DSnapshotIndicatorModule = require(Parent.Flags.FFlagCapturesGalleryScene3DSnapshotIndicator)
-local FIntCapturesInExpScene3DSnapshotSaveTimeoutSecondsModule = require(Parent.Flags.FIntCapturesInExpScene3DSnapshotSaveTimeoutSeconds)
 local GetCaptureObjectModule = require(Parent.Utils.getCaptureObject)
-local GetScene3DSnapshotStoreModule = require(Parent.Stores.GetScene3DSnapshotStore)
 local StoreFaceExpressionsFunction = require(script.Parent.storeFaceExpressions).storeFaceExpressions
 local TriggerSourceTypeModule = require(Parent.Enums.TriggerSourceType)
 local _ = require(Parent.Types)
 local CaptureServiceModule = require(Parent.Services.CaptureService)
-local SettleScreenshots = {}
+local List = {}
+local List1 = {}
 local CaptureSavedInternalConnection = nil
 
 local function _()
-	-- upvalues: SettleScreenshots (copy), CaptureSavedInternalConnection (ref)
-	if next(SettleScreenshots) == nil and CaptureSavedInternalConnection ~= nil then
+	-- upvalues: List (copy), CaptureSavedInternalConnection (ref)
+	if #List == 0 and CaptureSavedInternalConnection ~= nil then
 		CaptureSavedInternalConnection:Disconnect()
 		CaptureSavedInternalConnection = nil
 	end
@@ -25,63 +23,80 @@ local _ = function(p1, p2): boolean
 	return if p2 == nil then p1.type == CaptureTypeModule.Screenshot else p2.CaptureType == Enum.CaptureType.Screenshot
 end
 
-local _ = function(p1)
-	if typeof(p1) == "table" then
-		local CaptureId = p1.captureId
-		
-		return if typeof(CaptureId) == "number" then CaptureId else nil
-	else
-		return nil
-	end
-end
-
 local function onCaptureSaved(CaptureInfo, TriggerSource)
-	-- upvalues: TriggerSourceTypeModule (copy), SettleScreenshots (copy), GetCaptureObjectModule (copy), CaptureTypeModule (copy), CaptureSavedInternalConnection (ref)
+	-- upvalues: TriggerSourceTypeModule (copy), GetCaptureObjectModule (copy), CaptureTypeModule (copy), List (copy), List1 (copy), CaptureSavedInternalConnection (ref)
 	if TriggerSource ~= TriggerSourceTypeModule.UserSave then return end
-	local v1 = nil
-	if typeof(CaptureInfo) == "table" then
-		local CaptureId = CaptureInfo.captureId
-		v1 = if typeof(CaptureId) == "number" then CaptureId else nil
-	else
-		v1 = nil
-	end
-	if v1 == nil then return end
-	local SettleScreenshot: (any) -> () = SettleScreenshots[v1]
-	
-	if SettleScreenshot == nil then return end
 	local CaptureObjectModule = GetCaptureObjectModule(CaptureInfo)
 	
 	if not (if CaptureObjectModule == nil then CaptureInfo.type == CaptureTypeModule.Screenshot else CaptureObjectModule.CaptureType == Enum.CaptureType.Screenshot) then return end
-	SettleScreenshots[v1] = nil
+	if #List == 0 then return end
+	local CaptureTime = if CaptureObjectModule == nil then nil else CaptureObjectModule.CaptureTime
+	local Index: number? = nil
 	
-	if next(SettleScreenshots) == nil and CaptureSavedInternalConnection ~= nil then
+	if CaptureTime == nil then
+		Index = 1
+	else
+		local UnixTimestampMillis = CaptureTime.UnixTimestampMillis
+		local ListenedAtMs = nil
+		
+		for i, value in List1 do
+			if math.abs(UnixTimestampMillis - value) <= 1000 then
+				if ListenedAtMs ~= nil then return end
+				ListenedAtMs = value
+			end
+		end
+		for i, value1 in List do
+			if value1.listenedAtMs == ListenedAtMs then
+				Index = i
+				break
+			end
+		end
+	end
+	if Index == nil then return end
+	local Removed = table.remove(List, Index)
+	
+	if #List == 0 and CaptureSavedInternalConnection ~= nil then
 		CaptureSavedInternalConnection:Disconnect()
 		CaptureSavedInternalConnection = nil
 	end
-	SettleScreenshot(CaptureObjectModule)
+	Removed.takeScreenshot(CaptureObjectModule)
 end
 
-local _ = function(Key, p1)
-	-- upvalues: SettleScreenshots (copy), CaptureSavedInternalConnection (ref), CaptureServiceModule (copy), onCaptureSaved (copy)
-	SettleScreenshots[Key] = p1
+local function waitForScreenshot(TakeScreenshot)
+	-- upvalues: List1 (copy), List (copy), CaptureSavedInternalConnection (ref), CaptureServiceModule (copy), onCaptureSaved (copy)
+	local UnixTimestampMillis: number = DateTime.now().UnixTimestampMillis
+	local UnixTimestampMillisDelta = UnixTimestampMillis - 10000 - 2000
+	
+	for i = #List1, 1, -1 do
+		if List1[i] < UnixTimestampMillisDelta then
+			table.remove(List1, i)
+		end
+	end
+	table.insert(List1, UnixTimestampMillis)
+	table.insert(List, {
+		takeScreenshot = TakeScreenshot,
+		listenedAtMs = UnixTimestampMillis
+	})
 	
 	if CaptureSavedInternalConnection == nil then
 		CaptureSavedInternalConnection = CaptureServiceModule.CaptureSavedInternal:Connect(onCaptureSaved)
 	end
 end
 
-local _ = function(Key, p1): boolean
-	-- upvalues: SettleScreenshots (copy), CaptureSavedInternalConnection (ref)
-	if SettleScreenshots[Key] ~= p1 then
-		return false
+local function stopWaitingForScreenshot(SettleScreenshot): boolean
+	-- upvalues: List (copy), CaptureSavedInternalConnection (ref)
+	for i, value in List do
+		if value.takeScreenshot == SettleScreenshot then
+			table.remove(List, i)
+			
+			if #List == 0 and CaptureSavedInternalConnection ~= nil then
+				CaptureSavedInternalConnection:Disconnect()
+				CaptureSavedInternalConnection = nil
+			end
+			return true
+		end
 	end
-	SettleScreenshots[Key] = nil
-	
-	if next(SettleScreenshots) == nil and CaptureSavedInternalConnection ~= nil then
-		CaptureSavedInternalConnection:Disconnect()
-		CaptureSavedInternalConnection = nil
-	end
-	return true
+	return false
 end
 
 local _ = function(p1)
@@ -91,13 +106,13 @@ local _ = function(p1)
 end
 
 local function attachToScreenshot(p2, p3)
-	-- upvalues: StoreFaceExpressionsFunction (copy), CaptureServiceModule (copy), FFlagCapturesGalleryScene3DSnapshotIndicatorModule (copy), GetScene3DSnapshotStoreModule (copy)
+	-- upvalues: StoreFaceExpressionsFunction (copy), CaptureServiceModule (copy)
 	local Success, Result = pcall(function()
 		-- upvalues: p2 (copy), StoreFaceExpressionsFunction (upval), CaptureServiceModule (upval), p3 (copy)
 		for _, root in p2:GetRoots() do
 			StoreFaceExpressionsFunction(root)
 		end
-		return CaptureServiceModule:AttachSnapshotAsync(p3, p2, {})
+		CaptureServiceModule:AttachSnapshotAsync(p3, p2, {})
 	end)
 	
 	if not Success then
@@ -106,14 +121,12 @@ local function attachToScreenshot(p2, p3)
 	for _, root in p2:GetRoots() do
 		root:Destroy()
 	end
-	if FFlagCapturesGalleryScene3DSnapshotIndicatorModule and Success and Result == true then
-		GetScene3DSnapshotStoreModule(false).snapshotAttached()
-	end
 end
 
 return {
-	listen = function(Key)
-		-- upvalues: attachToScreenshot (copy), SettleScreenshots (copy), CaptureSavedInternalConnection (ref), CaptureServiceModule (copy), onCaptureSaved (copy), FIntCapturesInExpScene3DSnapshotSaveTimeoutSecondsModule (copy)
+	SCREENSHOT_SAVE_TIMEOUT_SECONDS = 10,
+	listen = function()
+		-- upvalues: attachToScreenshot (copy), waitForScreenshot (copy), stopWaitingForScreenshot (copy)
 		local Flag = false
 		local v1 = nil
 		local Flag1 = false
@@ -160,28 +173,12 @@ return {
 			end
 		end
 		
-		SettleScreenshots[Key] = settleScreenshot
-		
-		if CaptureSavedInternalConnection == nil then
-			CaptureSavedInternalConnection = CaptureServiceModule.CaptureSavedInternal:Connect(onCaptureSaved)
-		end
-		task.delay(FIntCapturesInExpScene3DSnapshotSaveTimeoutSecondsModule, function()
-			-- upvalues: Key (copy), settleScreenshot (copy), SettleScreenshots (upval), CaptureSavedInternalConnection (upval), v2 (ref), Flag1 (ref), FIntCapturesInExpScene3DSnapshotSaveTimeoutSecondsModule (upval), Flag (ref), v1 (ref), attachToScreenshot (upval)
-			local Flag2 = nil
-			if SettleScreenshots[Key] == settleScreenshot then
-				SettleScreenshots[Key] = nil
-				
-				if next(SettleScreenshots) == nil and CaptureSavedInternalConnection ~= nil then
-					CaptureSavedInternalConnection:Disconnect()
-					CaptureSavedInternalConnection = nil
-				end
-				Flag2 = true
-			else
-				Flag2 = false
-			end
-			if Flag2 then
-				if v2 ~= nil or not Flag1 then
-					warn(`Screenshot was not saved within {FIntCapturesInExpScene3DSnapshotSaveTimeoutSecondsModule}s; dropping its 3D snapshot`)
+		waitForScreenshot(settleScreenshot)
+		task.delay(10, function()
+			-- upvalues: stopWaitingForScreenshot (upval), settleScreenshot (copy), Flag1 (ref), v2 (ref), Flag (ref), v1 (ref), attachToScreenshot (upval)
+			if stopWaitingForScreenshot(settleScreenshot) then
+				if not Flag1 or v2 ~= nil then
+					warn(`Screenshot was not saved within {10}s; dropping its 3D snapshot`)
 				end
 				if Flag then return end
 				Flag = true
@@ -207,38 +204,27 @@ return {
 		
 		return {
 			attach = function(p5)
-				-- upvalues: Flag1 (ref), Key (copy), settleScreenshot (copy), SettleScreenshots (upval), CaptureSavedInternalConnection (upval), v2 (ref), Flag (ref), v1 (ref), attachToScreenshot (upval)
+				-- upvalues: Flag1 (ref), v2 (ref), Flag (ref), v1 (ref), attachToScreenshot (upval)
 				if Flag1 then return end
 				Flag1 = true
+				v2 = p5
+				local v9 = v2
 				
-				if p5 ~= nil then
-					v2 = p5
-					local v9 = v2
+				if Flag and Flag1 then
+					if v9 == nil then return end
+					v2 = nil
+					local v10 = v1
 					
-					if Flag and Flag1 then
-						if v9 == nil then return end
-						v2 = nil
-						local v10 = v1
-						
-						if v10 == nil then
-							for _, root in v9:GetRoots() do
-								root:Destroy()
-							end
-							return
-						else
-							task.spawn(attachToScreenshot, v9, v10)
+					if v10 == nil then
+						for _, root in v9:GetRoots() do
+							root:Destroy()
 						end
+						return
+					else
+						task.spawn(attachToScreenshot, v9, v10)
 					end
-					return
-				elseif SettleScreenshots[Key] ~= settleScreenshot then return end
-				SettleScreenshots[Key] = nil
-				
-				if next(SettleScreenshots) == nil and CaptureSavedInternalConnection ~= nil then
-					CaptureSavedInternalConnection:Disconnect()
-					CaptureSavedInternalConnection = nil
 				end
 			end
 		}
-	end,
-	SCREENSHOT_SAVE_TIMEOUT_SECONDS = FIntCapturesInExpScene3DSnapshotSaveTimeoutSecondsModule
+	end
 }

@@ -23,7 +23,7 @@ function EventStreamReporterModule:sendTelemetryEvent(p1, EventName, p2)
 		throttlingPercentage = 10000,
 		eventName = EventName,
 		backends = { "EventIngest" }
-	}, { Enum.TelemetryStandardizedField.AddSessionInfo }, P6, p1)
+	}, { "addSessionId", "addSessionInfo" }, P6, p1)
 end
 
 return EventStreamReporterModule

@@ -1,3 +1,1 @@
-﻿local SharedFlagsModule = require(script:FindFirstAncestor("AppChat").Parent.SharedFlags)
-
-return SharedFlagsModule.FFlagDebugAppChatEnableDomLocators or SharedFlagsModule.FFlagLuaAppAddTestIdsForArrow
+﻿return require(script:FindFirstAncestor("AppChat").Parent.SharedFlags).FFlagDebugAppChatEnableDomLocators

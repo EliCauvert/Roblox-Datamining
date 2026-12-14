@@ -24,10 +24,7 @@ return {
 				customFields = { error = p1.error, signalSource = p1.signalSource }
 			}, 1)
 			TelemetryService:LogEvent(config.ErrorEvent, {
-				standardizedFields = {
-					Enum.TelemetryStandardizedField.AddSessionInfo,
-					Enum.TelemetryStandardizedField.AddOsInfo
-				},
+				standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
 				customFields = { error = p1.error, signalSource = p1.signalSource }
 			})
 			

@@ -5,8 +5,6 @@ local TModule = require(Parent.t)
 local FFlagUseNavigationSelectors = require(Parent.SharedFlags).FFlagUseNavigationSelectors
 local Selectors = require(Parent.NavigationRodux).Selectors
 local FFlagSignalsNavP3gAvatarExperience = require(Parent.SharedFlags).FFlagSignalsNavP3gAvatarExperience
-local FFlagAXCatalogUseViewRecycler = require(Parent.AvatarExperienceFlags).FFlagAXCatalogUseViewRecycler
-local ViewRecyclerImpressionsUtilsModule = require(script.Parent.Utils.ViewRecyclerImpressionsUtils)
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local UseSignalState = require(Parent.SignalsReact).useSignalState
@@ -96,7 +94,7 @@ function AvatarExperienceImpressionsDetector._defaultObjectCollector(Object)
 end
 
 function AvatarExperienceImpressionsDetector._calculateImpressions(p1)
-	-- upvalues: FFlagSignalsNavP3gAvatarExperience (copy), FFlagAXCatalogUseViewRecycler (copy), ViewRecyclerImpressionsUtilsModule (copy), ArgCheckModule (copy)
+	-- upvalues: FFlagSignalsNavP3gAvatarExperience (copy), ArgCheckModule (copy)
 	if not p1.isMounted then return end
 	if p1.props.pageFilter then
 		if not p1.props.pageFilter(p1.props.currentPage) then return end
@@ -112,7 +110,7 @@ function AvatarExperienceImpressionsDetector._calculateImpressions(p1)
 	
 	if Guis1 then
 		for _, Gui in Guis1 do
-			if Gui:IsA("GuiObject") and p1:_isInstanceVisible(Gui) and (not FFlagAXCatalogUseViewRecycler or not ViewRecyclerImpressionsUtilsModule.isInHiddenRow(Gui, Current)) and (p1.props.filterImpressionFunc == nil or p1.props.filterImpressionFunc(Gui)) then
+			if Gui:IsA("GuiObject") and p1:_isInstanceVisible(Gui) and (p1.props.filterImpressionFunc == nil or p1.props.filterImpressionFunc(Gui)) then
 				table.insert(Guis, Gui)
 			end
 		end

@@ -5,7 +5,7 @@ local PromiseModule = require(Parent.Promise)
 local CreateDataCacheModule = require(script.Parent.Parent.createDataCache)
 local _ = require(script.Parent.types)
 local _ = require(DataHydration.DataHydrationTypes)
-local FFlagDataHydrationAccountReset = require(Parent.SharedFlags).FFlagDataHydrationAccountReset
+local FFlagBuildExperienceModelPickerData = require(Parent.SharedFlags).FFlagBuildExperienceModelPickerData
 
 local function _()
 	return {
@@ -34,7 +34,7 @@ local _ = function()
 end
 
 return function(p1)
-	-- upvalues: CreateDataCacheModule (copy), FFlagDataHydrationAccountReset (copy), LuauPolyfillModule (copy), PromiseModule (copy)
+	-- upvalues: CreateDataCacheModule (copy), FFlagBuildExperienceModelPickerData (copy), LuauPolyfillModule (copy), PromiseModule (copy)
 	local P0 = p1 or {}
 	local DataCacheModule = CreateDataCacheModule(300, 300)
 	local DataCacheModule1 = CreateDataCacheModule(300, 300)
@@ -42,8 +42,8 @@ return function(p1)
 	local Flag = false
 	
 	local function getTierEntry(Product, Tier)
-		-- upvalues: FFlagDataHydrationAccountReset (upval), Flag (ref), t (copy), CreateDataCacheModule (upval)
-		assert(FFlagDataHydrationAccountReset, "Tier quota requires FFlagDataHydrationAccountReset")
+		-- upvalues: FFlagBuildExperienceModelPickerData (upval), Flag (ref), t (copy), CreateDataCacheModule (upval)
+		assert(FFlagBuildExperienceModelPickerData, "Tier quota requires FFlagBuildExperienceModelPickerData")
 		assert(not Flag, "Creator Credit tier store is disposed")
 		assert(Product == "PRODUCT_BUILD" or Product == "PRODUCT_BUILD_IN_STUDIO", "Invalid quota product")
 		assert(Tier == "default" or Tier == "advanced", "Invalid model tier")
@@ -89,7 +89,7 @@ return function(p1)
 		end
 	end
 	
-	if FFlagDataHydrationAccountReset and P0.initialTierQuotas then
+	if FFlagBuildExperienceModelPickerData and P0.initialTierQuotas then
 		for i, initialTierQuota in P0.initialTierQuotas do
 			for i1, Quota in initialTierQuota do
 				local TierEntry = getTierEntry(i, i1)
@@ -201,10 +201,10 @@ return function(p1)
 			return PromiseModule.resolve(DataResult)
 		end,
 		setDailyLimit = function(p2)
-			-- upvalues: DataCacheModule1 (copy), FFlagDataHydrationAccountReset (upval), t (copy), refreshTierQuotaSummary (copy), PromiseModule (upval)
+			-- upvalues: DataCacheModule1 (copy), FFlagBuildExperienceModelPickerData (upval), t (copy), refreshTierQuotaSummary (copy), PromiseModule (upval)
 			DataCacheModule1.replaceItem("current-user", p2)
 			
-			if FFlagDataHydrationAccountReset then
+			if FFlagBuildExperienceModelPickerData then
 				for _, value in t do
 					value.cache.clear()
 					
@@ -216,11 +216,11 @@ return function(p1)
 			return PromiseModule.resolve(p2)
 		end,
 		clear = function()
-			-- upvalues: DataCacheModule (copy), DataCacheModule1 (copy), FFlagDataHydrationAccountReset (upval), t (copy)
+			-- upvalues: DataCacheModule (copy), DataCacheModule1 (copy), FFlagBuildExperienceModelPickerData (upval), t (copy)
 			DataCacheModule.clear()
 			DataCacheModule1.clear()
 			
-			if FFlagDataHydrationAccountReset then
+			if FFlagBuildExperienceModelPickerData then
 				for _, value in t do
 					value.cache.clear()
 					value.quota = nil
@@ -229,15 +229,15 @@ return function(p1)
 			end
 		end,
 		dispose = function()
-			-- upvalues: FFlagDataHydrationAccountReset (upval), Flag (ref), DataCacheModule (copy), DataCacheModule1 (copy), t (copy)
-			if FFlagDataHydrationAccountReset then
+			-- upvalues: FFlagBuildExperienceModelPickerData (upval), Flag (ref), DataCacheModule (copy), DataCacheModule1 (copy), t (copy)
+			if FFlagBuildExperienceModelPickerData then
 				if Flag then return end
 				Flag = true
 			end
 			DataCacheModule.dispose()
 			DataCacheModule1.dispose()
 			
-			if FFlagDataHydrationAccountReset then
+			if FFlagBuildExperienceModelPickerData then
 				for _, value in t do
 					value.cache.dispose()
 				end
@@ -280,7 +280,7 @@ return function(p1)
 		end
 	}
 	
-	if FFlagDataHydrationAccountReset then
+	if FFlagBuildExperienceModelPickerData then
 		function config.getTierQuotaSummary(Product, Tier)
 			-- upvalues: getTierEntry (copy), refreshTierQuotaSummary (copy)
 			local TierEntry = getTierEntry(Product, Tier)

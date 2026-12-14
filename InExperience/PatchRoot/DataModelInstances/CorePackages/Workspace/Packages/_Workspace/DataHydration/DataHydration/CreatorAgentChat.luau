@@ -3,21 +3,12 @@ local TypesModule = require(script.types)
 local FFlagBuildExperienceManageGamePass = SharedFlagsModule.FFlagBuildExperienceManageGamePass
 local FFlagBuildExperienceManageSubscription = SharedFlagsModule.FFlagBuildExperienceManageSubscription
 local FFlagBuildExperienceManageMonetizationTool = SharedFlagsModule.FFlagBuildExperienceManageMonetizationTool
-local _ = require(script.Queue.serverQueueStoreTypes)
-local _ = require(script.Queue.mockQueueServerTypes)
 
 return {
 	FFlagBuildAgentAdCampaignCard = require(script.FFlagBuildAgentAdCampaignCard),
 	FFlagBuildExperienceThoughtStatus = require(script.FFlagBuildExperienceThoughtStatus),
-	FFlagBuildExperiencePromptQueue = require(script.FFlagBuildExperiencePromptQueue),
-	FFlagBuildExperienceGameListLiveHeader = require(script.FFlagBuildExperienceGameListLiveHeader),
-	FFlagBuildExperienceGameListSaveTitle = require(script.FFlagBuildExperienceGameListSaveTitle),
 	getCreatorAgentChatStore = require(script.getCreatorAgentChatStore),
 	getUnreadStore = require(script.getUnreadStore),
-	unreadGameDots = require(script.unreadGameDots),
-	setUnreadStoreReporter = function(p1)
-		require(script.unreadStoreTelemetry).setReporter(p1)
-	end,
 	createUnreadStore = require(script.createUnreadStore),
 	createCreatorAgentChatStore = require(script.createCreatorAgentChatStore),
 	createMockStore = require(script.createMockStore),
@@ -45,19 +36,6 @@ return {
 	chatOpenTelemetry = require(script.chatOpenTelemetry),
 	captureSendConfiguration = require(script.sendConfiguration).capture,
 	PreviewSpecs = require(script.PreviewSpecs),
-	ServerQueue = {
-		createServerQueueStore = function(p1)
-			return require(script.Queue.createServerQueueStore)(p1)
-		end,
-		createQueueTransport = function(p1, p2)
-			return require(script.Queue.createQueueTransport)(p1, p2)
-		end,
-		createMockQueueServer = function(p1)
-			return require(script.Queue.createMockQueueServer)(p1)
-		end,
-		serverQueueMode = require(script.Queue.serverQueueMode),
-		QUEUE_CLIENT_MARKER = require(script.Acp.AcpProtocol).QueueClientMarker
-	},
 	ErrorCodes = require(script.Acp.AcpProtocol).ErrorCodes,
 	resolveCreatorAgentAcp = require(script.Env.resolveAcpUrl).resolveCreatorAgentAcp
 }

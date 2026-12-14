@@ -22,5 +22,8 @@ return function(Action, p1)
 		turnId = p1.turnId
 	}
 	Debug.log("info", "agent_turn_feedback sending event", { customFields = CustomFields })
-	TelemetryService:LogEvent(config, { customFields = CustomFields })
+	TelemetryService:LogEvent(config, {
+		standardizedFields = { "addUserId" },
+		customFields = CustomFields
+	})
 end

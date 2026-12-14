@@ -1,9 +1,10 @@
 ﻿local Parent = script:FindFirstAncestor("Drawer").Parent
 local ReactModule = require(Parent.React)
 local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
+local DrawerScrimCanBeModal = game:DefineFastFlag("DrawerScrimCanBeModal", false)
 
 return (ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), DrawerScrimCanBeModal (copy)
 	return ReactModule.createElement("TextButton", {
 		ref = Ref,
 		Size = UDim2.new(1, 0, 1, 0),
@@ -16,6 +17,6 @@ return (ReactModule.forwardRef(function(p1, Ref)
 		[ReactModule.Change.AbsoluteSize] = p1.onSizeChanged,
 		[ReactModule.Event.Activated] = p1.onActivated,
 		BorderSizePixel = 0,
-		Modal = p1.isModal
+		Modal = if DrawerScrimCanBeModal then p1.isModal else nil
 	}, p1.children)
 end))

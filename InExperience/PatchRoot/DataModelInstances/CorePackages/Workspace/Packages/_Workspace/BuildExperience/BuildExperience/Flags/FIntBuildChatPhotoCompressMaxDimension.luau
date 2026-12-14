@@ -1,1 +1,0 @@
-﻿return game:DefineFastInt("BuildChatPhotoCompressMaxDimension", 1080)

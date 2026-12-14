@@ -14,8 +14,6 @@ local FFlagAXBackgroundGenerationAnalytics = AvatarExperienceFlagsModule.FFlagAX
 local FFlagAXPhotoboothMomentsPage = AvatarExperienceFlagsModule.FFlagAXPhotoboothMomentsPage
 local FFlagAXPhotoboothMomentsLogging = AvatarExperienceFlagsModule.FFlagAXPhotoboothMomentsLogging
 local FFlagAXEnableInventorySearch = AvatarExperienceFlagsModule.FFlagAXEnableInventorySearch
-local FFlagAXInventorySearchUnifiedLogging = AvatarExperienceFlagsModule.FFlagAXInventorySearchUnifiedLogging
-local FFlagAXFavoritesSavedLogging = AvatarExperienceFlagsModule.FFlagAXFavoritesSavedLogging
 local FFlagAXFixAvatarScreenVR = AvatarExperienceFlagsModule.FFlagAXFixAvatarScreenVR
 local FFlagAXGifting = AvatarExperienceFlagsModule.FFlagAXGifting
 local FFlagAXMakeupReleaseFTUX = AvatarExperienceFlagsModule.FFlagAXMakeupReleaseFTUX
@@ -193,10 +191,7 @@ local config1 = {
 	[AvatarScreenModule.FavoritesSaved] = {
 		refinementButtonVisible = true,
 		VRPanelPlacement = "None",
-		VRPanelRoundedCorners = true,
-		analyticsData = if FFlagAXFavoritesSavedLogging then {
-			unifiedLoggingSurface = UnifiedLoggingSurfaceModule.FAVORITES_SAVED_PAGE
-		} else nil
+		VRPanelRoundedCorners = true
 	},
 	[AvatarScreenModule.CommunityAvatarEntryMenu] = { VRPanelPlacement = "Left" },
 	[AvatarScreenModule.SearchLandingFocusedWidgetPage] = {
@@ -408,15 +403,12 @@ if FFlagAXEnableInventorySearch then
 	config1[AvatarScreenModule.InventorySearchLanding] = {
 		refinementButtonVisible = true,
 		VRPanelPlacement = "None",
-		VRPanelRoundedCorners = true,
-		analyticsData = if FFlagAXInventorySearchUnifiedLogging then {
-			unifiedLoggingSurface = UnifiedLoggingSurfaceModule.INVENTORY_SEARCH_LANDING_PAGE
-		} else nil
+		VRPanelRoundedCorners = true
 	}
 end
-local JoinResults = {}
+local AvatarScreenPropertiesModule = {}
 
 for _, value in AvatarScreenModule do
-	JoinResults[value] = CryoModule.Dictionary.join(config, config1[value] or {})
+	AvatarScreenPropertiesModule[value] = CryoModule.Dictionary.join(config, config1[value] or {})
 end
-return JoinResults
+return AvatarScreenPropertiesModule
