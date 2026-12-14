@@ -56,6 +56,7 @@ local FFlagMomentsCreationGalleryExitAnalytics = MomentsCommonModule.Flags.FFlag
 local FFlagMomentsCreateAvatarPosts = require(Parent.SharedFlags).FFlagMomentsCreateAvatarPosts
 local FFlagMomentsRenderCreatePostStatus = require(Parent.SharedFlags).FFlagMomentsRenderCreatePostStatus
 local FFlagMomentsAvatarLookPublishErrors = require(Parent.SharedFlags).FFlagMomentsAvatarLookPublishErrors
+local FFlagMomentsAvatarTelemetryParity = require(Parent.SharedFlags).FFlagMomentsAvatarTelemetryParity
 local LogMomentsLayerExposureFunction = MomentsCommonModule.Utils.logMomentsLayerExposure
 local StepStubModule = require(script.Parent.StepStub)
 local CreationFlowStateModule = require(MomentsCreation.Enums.CreationFlowState)
@@ -107,7 +108,7 @@ local function GallerySourceView(p1)
 end
 
 local function CreationFlowContent(p1)
-	-- upvalues: UseCreationControllerFunction (copy), GetFFlagMomentsCreationSaveDraftFunction (copy), UseDraftRestoreEffectModule (copy), UseDraftSaveEffectModule (copy), FFlagMomentsTTSDraftRestoreModule (copy), UseRestoredVoiceoverCheckModule (copy), UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseFormFactorFunction (copy), UseToggleStateFunction (copy), UseAutoDismissStateModule (copy), UseSignalStateFunction (copy), FFlagMomentsCreateAvatarPosts (copy), IsAvatarMomentModule (copy), FFlagMomentsRenderCreatePostStatus (copy), UseDescriptionKeyboardInsetModule (copy), CreationFlowStateModule (copy), GetFFlagMomentsTTSAudioOverlayModule (copy), FFlagMomentsReframeToolModule (copy), ReactModule (copy), UseCallbackFunction (copy), FFlagMomentsCreationMusicEditorRedesignModule (copy), UseMemoFunction (copy), SessionManager (copy), FunnelEventNames (copy), CryoModule (copy), MakeCreationEventFieldsModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), DialogTypeModule (copy), UseRefFunction (copy), UseEffectFunction (copy), FFlagMomentsCreationGalleryExitAnalytics (copy), SampleCapturesModule1 (copy), GetFFlagMomentsStickerButtonFunction (copy), FFlagMomentsCreationToolsIxpEnabledModule (copy), LogMomentsLayerExposureFunction (copy), FStringMomentsCreationToolsIxpLayerModule (copy), FFlagMomentsCreationToolsIxpEnabled2Module (copy), FStringMomentsCreationToolsIxpLayer2Module (copy), FFlagMomentsCreationToolsIxpEnabled3Module (copy), FStringMomentsCreationToolsIxpLayer3Module (copy), ExitConfirmationDialogModule (copy), TextFilteredDialogModule (copy), GenerateTextOptionsDialogModule (copy), VoiceoverErrorDialogModule (copy), VoiceoverDeleteConfirmDialogModule (copy), VoiceSelectorDialogModule (copy), ReframeDiscardDialogModule (copy), StepStubModule (copy), SignalsModule (copy), FFlagMomentsTextOverlayDragToDeleteRefinementModule (copy), MomentsCreation (copy), View (copy), StateLayer (copy), FFlagMomentsCreationCompactPanelSquareCornersModule (copy), FormFactor (copy), _Vector2 (copy), noopActivated (copy), VoiceBackControlsModule (copy), FFlagMomentsTextOverlayTopNavModule (copy), GetFFlagMomentsCreationCloseButtonZIndexFixModule (copy), Icon (copy), FoundationModule (copy), CaptureViewModule (copy), GradientBackdrop (copy), MusicChipModule (copy), PlaybackControlsModule (copy), EditCTABarModule (copy), GetFFlagEnableMomentTextGenerationFunction (copy), GetFFlagMomentsTTSCoachmarkModule (copy), GallerySourceView (copy), GalleryViewModule (copy), PreviewViewModule (copy), DescriptionViewModule (copy), DockedEditorContextModule (copy), CreationMediaProviderModule (copy)
+	-- upvalues: UseCreationControllerFunction (copy), GetFFlagMomentsCreationSaveDraftFunction (copy), UseDraftRestoreEffectModule (copy), UseDraftSaveEffectModule (copy), FFlagMomentsTTSDraftRestoreModule (copy), UseRestoredVoiceoverCheckModule (copy), UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseFormFactorFunction (copy), UseToggleStateFunction (copy), UseAutoDismissStateModule (copy), UseSignalStateFunction (copy), FFlagMomentsCreateAvatarPosts (copy), IsAvatarMomentModule (copy), FFlagMomentsRenderCreatePostStatus (copy), UseDescriptionKeyboardInsetModule (copy), CreationFlowStateModule (copy), GetFFlagMomentsTTSAudioOverlayModule (copy), FFlagMomentsReframeToolModule (copy), ReactModule (copy), UseCallbackFunction (copy), FFlagMomentsCreationMusicEditorRedesignModule (copy), UseMemoFunction (copy), FFlagMomentsAvatarTelemetryParity (copy), SessionManager (copy), FunnelEventNames (copy), CryoModule (copy), MakeCreationEventFieldsModule (copy), FireAnalyticsEventModule (copy), EventNames (copy), DialogTypeModule (copy), UseRefFunction (copy), UseEffectFunction (copy), FFlagMomentsCreationGalleryExitAnalytics (copy), SampleCapturesModule1 (copy), GetFFlagMomentsStickerButtonFunction (copy), FFlagMomentsCreationToolsIxpEnabledModule (copy), LogMomentsLayerExposureFunction (copy), FStringMomentsCreationToolsIxpLayerModule (copy), FFlagMomentsCreationToolsIxpEnabled2Module (copy), FStringMomentsCreationToolsIxpLayer2Module (copy), FFlagMomentsCreationToolsIxpEnabled3Module (copy), FStringMomentsCreationToolsIxpLayer3Module (copy), ExitConfirmationDialogModule (copy), TextFilteredDialogModule (copy), GenerateTextOptionsDialogModule (copy), VoiceoverErrorDialogModule (copy), VoiceoverDeleteConfirmDialogModule (copy), VoiceSelectorDialogModule (copy), ReframeDiscardDialogModule (copy), StepStubModule (copy), SignalsModule (copy), FFlagMomentsTextOverlayDragToDeleteRefinementModule (copy), MomentsCreation (copy), View (copy), StateLayer (copy), FFlagMomentsCreationCompactPanelSquareCornersModule (copy), FormFactor (copy), _Vector2 (copy), noopActivated (copy), VoiceBackControlsModule (copy), FFlagMomentsTextOverlayTopNavModule (copy), GetFFlagMomentsCreationCloseButtonZIndexFixModule (copy), Icon (copy), FoundationModule (copy), CaptureViewModule (copy), GradientBackdrop (copy), MusicChipModule (copy), PlaybackControlsModule (copy), EditCTABarModule (copy), GetFFlagEnableMomentTextGenerationFunction (copy), GetFFlagMomentsTTSCoachmarkModule (copy), GallerySourceView (copy), GalleryViewModule (copy), PreviewViewModule (copy), DescriptionViewModule (copy), DockedEditorContextModule (copy), CreationMediaProviderModule (copy)
 	local UseCreationControllerResult = UseCreationControllerFunction()
 	
 	if GetFFlagMomentsCreationSaveDraftFunction() then
@@ -168,10 +169,11 @@ local function CreationFlowContent(p1)
 		UseCreationControllerResult,
 		UseAutoDismissStateModuleResult2
 	})
+	local AvatarCreationSessionId = if FFlagMomentsAvatarTelemetryParity then p1.avatarCreationSessionId else nil
 	
 	local function withCreationSession(StepField)
-		-- upvalues: SessionManager (upval), FunnelEventNames (upval), CryoModule (upval), MakeCreationEventFieldsModule (upval)
-		return CryoModule.Dictionary.join(StepField, MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))))
+		-- upvalues: FFlagMomentsAvatarTelemetryParity (upval), AvatarCreationSessionId (copy), SessionManager (upval), FunnelEventNames (upval), CryoModule (upval), MakeCreationEventFieldsModule (upval)
+		return CryoModule.Dictionary.join(StepField, MakeCreationEventFieldsModule.makeCreationBaseFields(if FFlagMomentsAvatarTelemetryParity then AvatarCreationSessionId or SessionManager.getCreationEditSessionId() else SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)))
 	end
 	
 	local function flowStepFields()
@@ -187,23 +189,36 @@ local function CreationFlowContent(p1)
 		FireAnalyticsEventModule(EventNames.MomentsEditingFlowContinueToEditButtonPressed, withCreationSession(MakeCreationEventFieldsModule.makeStepField(EventNames.MomentsEditingFlowContinueToEditButtonPressed)))
 	end, {
 		UseCreationControllerResult,
-		UseAutoDismissStateModuleResult2
+		UseAutoDismissStateModuleResult2,
+		if FFlagMomentsAvatarTelemetryParity then AvatarCreationSessionId else false
 	})
 	local UseCallbackResult2 = UseCallbackFunction(function()
-		-- upvalues: FireAnalyticsEventModule (upval), EventNames (upval), flowStepFields (copy), UseCreationControllerResult (copy), CreationFlowStateModule (upval), UseToggleStateResult (copy), withCreationSession (copy), MakeCreationEventFieldsModule (upval)
+		-- upvalues: FireAnalyticsEventModule (upval), EventNames (upval), flowStepFields (copy), UseCreationControllerResult (copy), CreationFlowStateModule (upval), UseToggleStateResult (copy), MakeCreationEventFieldsModule (upval), FFlagMomentsAvatarTelemetryParity (upval), AvatarCreationSessionId (copy), SessionManager (upval), FunnelEventNames (upval), CryoModule (upval)
 		FireAnalyticsEventModule(EventNames.EditingFlowNextButtonPressed, flowStepFields())
 		UseCreationControllerResult.navigate(CreationFlowStateModule.Description)
 		UseToggleStateResult.disable()
-		FireAnalyticsEventModule(EventNames.MomentsEditingFlowContinueToDescriptionButtonPressed, withCreationSession(MakeCreationEventFieldsModule.makeStepField(EventNames.MomentsEditingFlowContinueToDescriptionButtonPressed)))
+		local JoinResult = CryoModule.Dictionary.join(MakeCreationEventFieldsModule.makeStepField(EventNames.MomentsEditingFlowContinueToDescriptionButtonPressed), MakeCreationEventFieldsModule.makeCreationBaseFields(if FFlagMomentsAvatarTelemetryParity then AvatarCreationSessionId or SessionManager.getCreationEditSessionId() else SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)))
+		
+		if FFlagMomentsAvatarTelemetryParity and AvatarCreationSessionId ~= nil then
+			FireAnalyticsEventModule(EventNames.MomentsEditingFlowContinueToDescriptionButtonPressed, JoinResult, AvatarCreationSessionId)
+			
+			return
+		else
+			FireAnalyticsEventModule(EventNames.MomentsEditingFlowContinueToDescriptionButtonPressed, JoinResult)
+		end
 	end, {
 		UseCreationControllerResult,
-		UseToggleStateResult.disable
+		UseToggleStateResult.disable,
+		if FFlagMomentsAvatarTelemetryParity then AvatarCreationSessionId else false
 	})
 	local UseCallbackResult3 = UseCallbackFunction(function()
 		-- upvalues: FireAnalyticsEventModule (upval), EventNames (upval), flowStepFields (copy), UseCreationControllerResult (copy), CreationFlowStateModule (upval)
 		FireAnalyticsEventModule(EventNames.EditingFlowReturnButtonPressed, flowStepFields())
 		UseCreationControllerResult.navigate(CreationFlowStateModule.Preview)
-	end, { UseCreationControllerResult })
+	end, {
+		UseCreationControllerResult,
+		if FFlagMomentsAvatarTelemetryParity then AvatarCreationSessionId else false
+	})
 	local UseCallbackResult4 = UseCallbackFunction(function(p2)
 		-- upvalues: UseCreationControllerResult (copy)
 		UseCreationControllerResult.beginTool(p2)
@@ -233,7 +248,8 @@ local function CreationFlowContent(p1)
 		})
 	end, {
 		UseCreationControllerResult,
-		UseToggleStateResult.disable
+		UseToggleStateResult.disable,
+		if FFlagMomentsAvatarTelemetryParity then AvatarCreationSessionId else false
 	})
 	local UseCallbackResult8 = UseCallbackFunction(function()
 		-- upvalues: UseCreationControllerResult (copy)
@@ -623,10 +639,11 @@ local function CreationFlowContent(p1)
 end
 
 return function(p2)
-	-- upvalues: FFlagMomentsRenderCreatePostStatus (copy), ReactModule (copy), FFlagMomentsAvatarLookPublishErrors (copy), IsTextFilteredModule (copy), v1 (copy), PublishMomentModule (copy), FoundationProvider (copy), ColorMode (copy), CreationControllerProvider (copy), FFlagMomentsCreateAvatarPosts (copy), CreationFlowContent (copy)
+	-- upvalues: FFlagMomentsAvatarTelemetryParity (copy), FFlagMomentsRenderCreatePostStatus (copy), ReactModule (copy), FFlagMomentsAvatarLookPublishErrors (copy), IsTextFilteredModule (copy), v1 (copy), PublishMomentModule (copy), FoundationProvider (copy), ColorMode (copy), CreationControllerProvider (copy), FFlagMomentsCreateAvatarPosts (copy), CreationFlowContent (copy)
 	local OnExit = p2.onExit
 	local Host = p2.host
 	local CaptureSource = p2.captureSource
+	local AvatarCreationSessionId = if FFlagMomentsAvatarTelemetryParity then p2.avatarCreationSessionId else nil
 	local CanDismissCreationFlow = if FFlagMomentsRenderCreatePostStatus then p2.canDismissCreationFlow else nil
 	local UseRefResult = nil
 	
@@ -635,9 +652,10 @@ return function(p2)
 		UseRefResult.current = p2.onPublishFinished
 	end
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: Host (copy), OnExit (copy), FFlagMomentsRenderCreatePostStatus (upval), CanDismissCreationFlow (copy), UseRefResult (ref), FFlagMomentsAvatarLookPublishErrors (upval), CaptureSource (copy), IsTextFilteredModule (upval), v1 (upval), PublishMomentModule (upval)
+		-- upvalues: Host (copy), OnExit (copy), AvatarCreationSessionId (copy), FFlagMomentsRenderCreatePostStatus (upval), CanDismissCreationFlow (copy), UseRefResult (ref), FFlagMomentsAvatarLookPublishErrors (upval), CaptureSource (copy), IsTextFilteredModule (upval), v1 (upval), PublishMomentModule (upval)
 		return if Host == nil then {
 			exitCreationFlow = OnExit,
+			avatarCreationSessionId = AvatarCreationSessionId,
 			canDismissCreationFlow = if FFlagMomentsRenderCreatePostStatus then CanDismissCreationFlow else nil,
 			onPublishFinished = if FFlagMomentsRenderCreatePostStatus then function(p3, p4)
 				-- upvalues: UseRefResult (upval), FFlagMomentsAvatarLookPublishErrors (upval)
@@ -662,7 +680,8 @@ return function(p2)
 		Host,
 		OnExit,
 		CaptureSource,
-		if FFlagMomentsRenderCreatePostStatus then CanDismissCreationFlow else nil
+		if FFlagMomentsRenderCreatePostStatus then CanDismissCreationFlow else nil,
+		if FFlagMomentsAvatarTelemetryParity then AvatarCreationSessionId else false
 	})
 	
 	return ReactModule.createElement(FoundationProvider, { colorMode = ColorMode.Dark }, {
@@ -673,6 +692,7 @@ return function(p2)
 		}, {
 			Content = ReactModule.createElement(CreationFlowContent, {
 				excludeGallery = p2.excludeGallery,
+				avatarCreationSessionId = AvatarCreationSessionId,
 				captureSource = UseMemoResult.captureSource,
 				disableDrafts = UseMemoResult.disableDrafts,
 				disableExperimentExposure = UseMemoResult.disableExperimentExposure

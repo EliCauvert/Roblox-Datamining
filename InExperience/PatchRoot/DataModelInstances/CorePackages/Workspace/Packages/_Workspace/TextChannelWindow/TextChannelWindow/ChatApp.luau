@@ -17,7 +17,6 @@ local UseChatWindowEntryHandoffModule = require(script.Parent.useChatWindowEntry
 local SelectionInputsModule = require(script.Parent.FocusNavigation.SelectionInputs)
 local FFlagExpChatExpressionTrayReducedMotion = ChatUIPrimitivesModule.Flags.FFlagExpChatExpressionTrayReducedMotion
 local ExpChatTCWAllowKeyboardNav = game:DefineFastFlag("ExpChatTCWAllowKeyboardNav", false)
-local FFlagExpChatTCWMemoizeChatWindowBodyModule = require(script.Parent.Flags.FFlagExpChatTCWMemoizeChatWindowBody)
 local FFlagExpChatMessageListInlineMetrics = ChatUIPrimitivesModule.Flags.FFlagExpChatMessageListInlineMetrics
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
@@ -46,8 +45,7 @@ local config = {
 	SelectionBehaviorLeft = Enum.SelectionBehavior.Stop,
 	SelectionBehaviorRight = Enum.SelectionBehavior.Stop
 }
-
-local function ChatWindowBody(p1)
+local MemoResult = ReactModule.memo(function(p1)
 	-- upvalues: CreateNextOrderFunction (copy), ReactModule (copy), FoundationModule (copy), config (copy), MessageListAreaModule (copy), FFlagExpChatMessageListInlineMetrics (copy), TextChatWindowInputBarHostModule (copy), ChatWindowTopBannerModule (copy)
 	local NextOrder = CreateNextOrderFunction()
 	
@@ -93,9 +91,7 @@ local function ChatWindowBody(p1)
 			onOpenChanged = p1.setReportMenuOpen
 		})
 	})
-end
-
-local MemoResult = if FFlagExpChatTCWMemoizeChatWindowBodyModule then ReactModule.memo(ChatWindowBody) else ChatWindowBody
+end)
 
 local function ChatAppFocusNav(Tbl)
 	-- upvalues: ReactModule (copy), ResponsiveModule (copy), ExpChatTCWAllowKeyboardNav (copy), FoundationModule (copy), GuiService (copy), ReactFocusNavigationModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UserInputService (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), t (copy), NavigateBacks (copy), UseChatWindowEntryHandoffModule (copy), MemoResult (copy)

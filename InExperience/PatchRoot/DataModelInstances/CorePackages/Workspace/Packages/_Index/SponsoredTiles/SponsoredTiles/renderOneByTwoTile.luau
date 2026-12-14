@@ -6,11 +6,10 @@ local OneByTwoTileModule = require(SponsoredTiles.OneByTwoTile)
 local GetTileBadgeByPositionConfigFromEntryFunction = require(Parent.GameTile).getTileBadgeByPositionConfigFromEntry
 local _ = require(Parent.VideoUtils)
 local SharedFlagsModule = require(Parent.SharedFlags)
-local FFlagLuaAppEnableReportExperience = SharedFlagsModule.FFlagLuaAppEnableReportExperience
 local FFlagLuaAppEnableOneByTwoTileFunnelTelemetry = SharedFlagsModule.FFlagLuaAppEnableOneByTwoTileFunnelTelemetry
 local FFlagLuaAppSponsoredTileFootnoteText = SharedFlagsModule.FFlagLuaAppSponsoredTileFootnoteText
 local MemoResult = ReactModule.memo(function(p1)
-	-- upvalues: GetTileBadgeByPositionConfigFromEntryFunction (copy), ReactModule (copy), OneByTwoTileModule (copy), FFlagLuaAppSponsoredTileFootnoteText (copy), FFlagLuaAppEnableReportExperience (copy), FFlagLuaAppEnableOneByTwoTileFunnelTelemetry (copy)
+	-- upvalues: GetTileBadgeByPositionConfigFromEntryFunction (copy), ReactModule (copy), OneByTwoTileModule (copy), FFlagLuaAppSponsoredTileFootnoteText (copy), FFlagLuaAppEnableOneByTwoTileFunnelTelemetry (copy)
 	local Negated = -((p1.maxItemIndex or 0) + 1)
 	
 	return ReactModule.createElement(OneByTwoTileModule, {
@@ -51,7 +50,7 @@ local MemoResult = ReactModule.memo(function(p1)
 		setGameHidden = p1.setGameHidden,
 		enableSponsoredFeedback = p1.enableSponsoredFeedback,
 		enableReportAd = p1.enableReportAd,
-		enableReportExperience = if FFlagLuaAppEnableReportExperience then p1.enableReportExperience else nil,
+		enableReportExperience = p1.enableReportExperience,
 		enableExplicitFeedback = p1.enableExplicitFeedback,
 		onSelectionGained = ReactModule.useCallback(function()
 			-- upvalues: p1 (copy)

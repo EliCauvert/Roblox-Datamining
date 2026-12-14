@@ -45,6 +45,13 @@ local config1 = {
 		lastUpdated = { 2026, 11, 3 }
 	}
 }
+local config2 = {
+	eventName = "VoiceAsyncInitDurationMs",
+	description = "Milliseconds from the first CoreVoiceManager:asyncInit call until it resolves or rejects. Never sent for a deferred join the user doesn't finish, and a deferred join includes the time until the user joins. customFields: success; deferReason (none when voice joins automatically, else why the join waited for the user: upsell for a user who isn't voice enabled, deferConnection, disconnectedCookie when the user left voice last session, ageCheck); ftux (a new seamless voice user who hasn't left the voice FTUX); micPermission (alreadyGranted, promptGranted or promptDenied when it wasn't granted before the request, unknown, notRequested when init ended before the request; the OS may not show the prompt again after an earlier denial); heldForAd (the join waited for a join ad).",
+	links = "",
+	backends = { "RobloxTelemetryStat" },
+	lastUpdated = { 2026, 12, 7 }
+}
 
 function AnalyticsModule.new(_impl)
 	-- upvalues: RbxAnalyticsService (copy), AnalyticsModule (copy)
@@ -356,6 +363,19 @@ end
 function AnalyticsModule:reportVoiceDisconnected(p1)
 	-- upvalues: TelemetryService (copy), config1 (copy)
 	TelemetryService:LogCounter(config1.Disconnected, { customFields = { reason = p1 or "none" } }, 1)
+end
+
+function AnalyticsModule:reportVoiceAsyncInitDuration(p1)
+	-- upvalues: TelemetryService (copy), config2 (copy)
+	TelemetryService:LogStat(config2, {
+		customFields = {
+			success = tostring(p1.success),
+			deferReason = p1.deferReason,
+			ftux = tostring(p1.ftux),
+			micPermission = p1.micPermission,
+			heldForAd = tostring(p1.heldForAd)
+		}
+	}, p1.durationMs)
 end
 
 return AnalyticsModule

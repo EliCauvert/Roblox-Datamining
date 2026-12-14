@@ -659,7 +659,7 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,"Du bist kurz davor, dir dei
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,"Dies ist eine Testanzeige. Es werden keine echten Anzeigen geschaltet, da deine Experience die Voraussetzungen nicht erfüllt."
 CoreScripts.Ads.Label.SkipAd,Werbung überspringen
 CoreScripts.Ads.Label.SkipIn,In {RBX_NUMBER} überspringen
-CoreScripts.Ads.Label.SkipToGameIn,In {RBX_NUMBER} Sek. zum Spiel springen
+CoreScripts.Ads.Label.SkipToGameIn,Spiel wird geladen: {RBX_NUMBER}
 CoreScripts.Ads.Label.SponsoredAds,Gesponsert
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"Gesponserte Experiences werden von den Creators bezahlt. Für Nutzer in der EU können sie dir basierend auf allgemeinen Informationen über deinen Gerätetyp, Standort und demografische Daten angezeigt werden. Außerhalb der EU kann Werbung auch auf zusätzlichen Informationen basieren."
 CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,Hier würde eine Videowerbung abgespielt werden
@@ -1342,11 +1342,11 @@ Corescripts.AvatarContextMenu.Friends,
 Corescripts.AvatarContextMenu.PlayerBlocked,Person blockiert
 Corescripts.AvatarContextMenu.Wave,Winken
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Charts,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,Weiter spielen
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,Weiterspielen
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.CrossGame,Teleport
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Curation,Präsentiert von Roblox
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Friends,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,Nicht Home
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,Sonstiges auf der Startseite
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,Empfehlung auf der Startseite
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Moments,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Others,Sonstige
@@ -2117,6 +2117,7 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,Kaufen
 Feature.Build.Action.BuyRobux,
 Feature.Build.Action.Cancel,
+Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,Text kopieren
 Feature.Build.Action.Create,Werbung erstellen
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2296,7 +2297,7 @@ Feature.Build.Description.NoMonetizationDeveloperProducts,"Entwicklerprodukte si
 Feature.Build.Description.NoMonetizationPasses,Mit Pässen erhalten Spieler besondere Vorteile in deinem Spiel.
 Feature.Build.Description.NoMonetizationProducts,"Beschreibe einen Artikel, den du verkaufen möchtest, um Robux zu verdienen."
 Feature.Build.Description.NoMonetizationSubscriptions,Mit Abonnements erhalten Spieler jeden Monat Vorteile in deinem Spiel.
-Feature.Build.Description.PlayAfterPublish,"Wähle aus, wer diese Experience spielen kann, nachdem du sie veröffentlicht hast."
+Feature.Build.Description.PlayAfterPublish,"Wähle aus, wer dein Spiel spielen kann, nachdem du es veröffentlicht hast."
 Feature.Build.Description.PlaytestLatest,"Du testest gerade die neueste Version. Veröffentliche sie, wenn sie bereit ist, von anderen Personen gespielt zu werden."
 Feature.Build.Description.PlaytestLocked,"Du kannst mit dem Spieltest beginnen, nachdem du dein erstes Spiel erstellt hast."
 Feature.Build.Description.PlaytesterAccess,"Lade Freunde als Vorabtester ein oder ändere die Zielgruppeneinstellung deines Spiels, damit mehr Personen spielen können."
@@ -2309,6 +2310,7 @@ Feature.Build.Description.RatingAgreement,"Durch die Veröffentlichung erklärst
 Feature.Build.Description.RequiredRobuxForAdvanced,"Du benötigst mindestens {ROBUX} Robux, um mit dem erweiterten Modell weiter zu erstellen. Du kannst auch wieder auf das Standardmodell wechseln oder warten, bis dein kostenloses Kontingent zurückgesetzt wird."
 Feature.Build.Description.RequiredRobuxForDefault,"Du benötigst mindestens {ROBUX} Robux, um weiter zu erstellen, oder du wartest, bis dein kostenloses Kontingent zurückgesetzt wird."
 Feature.Build.Description.RestoreLatest,Diese Version wird zu Ihrer neuesten veröffentlichten Version.
+Feature.Build.Description.RestoreVersionConfirmation,Dein Spiel kehrt zu {VERSION} vom {CREATED_DATE} zurück. Du kannst jederzeit zu einer anderen Version zurückwechseln.
 Feature.Build.Description.RevertToVersion,"Wenn du diese Änderung rückgängig machst, kehrt dein Spiel zu {VERSION} zurück."
 Feature.Build.Description.ShareLatest,"Beschreibe, was sich alles in der neuesten Version geändert hat."
 Feature.Build.Description.ShopButton,Zeige eine Shop-Schaltfläche in deinem Spiel an.
@@ -2347,8 +2349,9 @@ Feature.Build.Header.AllVersions,Alle Versionen
 Feature.Build.Header.Answers,Antworten
 Feature.Build.Header.ContentMaturity,Inhaltseinstufung
 Feature.Build.Header.CustomAnswer,Benutzerdefinierte Antwort
-Feature.Build.Header.GameConfiguration,Verkäufe und Werbung
+Feature.Build.Header.GameConfiguration,Verkäufe
 Feature.Build.Header.GameDetails,Spielinfos
+Feature.Build.Header.MoreSettings,Weitere Einstellungen
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Frühere Werbung
 Feature.Build.Header.UpdateDetails,Details aktualisieren
@@ -2416,6 +2419,7 @@ Feature.Build.Label.InternalSpec,Interne Spezifikation
 Feature.Build.Label.InternalTesting,Interner Test
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,Limitiert
+Feature.Build.Label.Listening,Zuhören …
 Feature.Build.Label.Live,Veröffentlicht
 Feature.Build.Label.Loading,Wird geladen …
 Feature.Build.Label.ManagedPricing,Verwaltete Preisgestaltung
@@ -2641,7 +2645,7 @@ Feature.Build.Message.PublishExpandAudience,"Veröffentliche, um deine Zielgrupp
 Feature.Build.Message.PublishNotReverted,Deine Veröffentlichung wurde nicht rückgängig gemacht. Bitte versuche es erneut.
 Feature.Build.Message.PublishPromotionUpsell,"Herzlichen Glückwunsch – dein Spiel wurde veröffentlicht! Du hast {promotionCount} kostenlose Werbungen, damit mehr Leute es finden können."
 Feature.Build.Message.PublishPromotionUpsellSingular,"Herzlichen Glückwunsch – dein Spiel wurde veröffentlicht! Du hast 1 kostenlose Werbung, damit mehr Leute es finden können."
-Feature.Build.Message.PublishedSuggestedRatingComing,"Spiel veröffentlicht. Wir werden dir in Kürze eine Einstufung vorschlagen, die du überprüfen kannst."
+Feature.Build.Message.PublishedSuggestedRatingComing,"Spiel veröffentlicht. Wir werden dich informieren, falls sich deine Einstufung ändern sollte."
 Feature.Build.Message.QuestionnaireNeeded,"Dieses Spiel wurde außerhalb von Build bearbeitet. Fülle den Inhaltsfragebogen aus, um es zu veröffentlichen."
 Feature.Build.Message.ReadyToPlay,"Dein Spiel ist bereit, auf Roblox gespielt zu werden!"
 Feature.Build.Message.ResetHours,Wird in {HOURS} Stunden zurückgesetzt
@@ -2732,6 +2736,7 @@ Feature.Build.Title.PromoteGameFreePlural,Du hast {promotionCount} kostenlose We
 Feature.Build.Title.PromoteGameFreeSingular,Du hast eine kostenlose Werbeanzeige erhalten
 Feature.Build.Title.PromoteGamePaid,Weitere Spieler warten auf dich
 Feature.Build.Title.PushNotifications,Push-Benachrichtigungen
+Feature.Build.Title.RestoreVersionConfirmation,{VERSION} wiederherstellen?
 Feature.Build.Title.RevertLastChange,Letzte Änderung rückgängig machen?
 Feature.Build.Title.StopBuild,Diese Anfrage abbrechen?
 Feature.Build.Title.Subscription,Abonnement
@@ -3536,7 +3541,7 @@ Feature.FaceChat.Subtitle.UnsupportedDevice,"Deine Hardware entspricht nicht den
 Feature.FaceChat.Subtitle.VideoPerformancePromptDisable,Das Ausschalten deiner Kamera kann die Leistung der Experience verbessern.
 Feature.FaceChat.Subtitle.VideoUnsupported,Roblox kann deine Kamera nicht für die Animation deines Avatars verwenden.
 Feature.Favorites.Label.Favorite,
-Feature.FlyoutSidePanel.Action.ContinuePlaying,Weiterspielen
+Feature.FlyoutSidePanel.Action.ContinuePlaying,
 Feature.FlyoutSidePanel.Description.SwitchAccountsHere,Du kannst jetzt hier zwischen Konten wechseln.
 Feature.FlyoutSidePanel.Label.TooltipBody,"Dein Profil, deine Inhalte und deine Einstellungen wurden an einen neuen Ort verschoben."
 Feature.FlyoutSidePanel.Label.TooltipTitle,<b>{itemName}</b> wurde verschoben
@@ -4053,6 +4058,7 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,
 Feature.Moments.Action.ShowMore,
+Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,Video zuschneiden
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4090,7 +4096,6 @@ Feature.Moments.Description.NoMusicResults,Keine Musik gefunden
 Feature.Moments.Description.NonInfiniteScrollEndBody,"Wir haben deinen Feed pausiert. Du kannst entscheiden, ob du weiter zuschauen möchtest."
 Feature.Moments.Description.NothingHereYet,Hier ist noch nichts …
 Feature.Moments.Description.PublishMoment,Beschreibe deinen Moment
-Feature.Moments.Description.StayFriendly,Lass uns höflich bleiben
 Feature.Moments.Description.TimeLimitReachedBody,Die Zeitlimits hängen vom Alter ab. Morgen kannst du Moments wieder anschauen.
 Feature.Moments.Description.TooManyUploads,Du hast heute zu viele Videos hochgeladen. Versuche es morgen erneut.
 Feature.Moments.Disclaimer.EveryoneMoments,"Jeder in Moments kann sehen, was veröffentlicht wird"
@@ -4164,6 +4169,11 @@ Feature.Moments.Label.MomentsOffTitle,Moments ist ausgeschaltet
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,Noch keine Kommentare
 Feature.Moments.Label.NonInfiniteScrollEndTitle,Es gibt noch mehr Moments zum Ansehen
+Feature.Moments.Label.NotInterested.Boring,Langweilig
+Feature.Moments.Label.NotInterested.Irrelevant,Nicht relevant
+Feature.Moments.Label.NotInterested.Misleading,Irreführend
+Feature.Moments.Label.NotInterested.Offensive,Anstößig
+Feature.Moments.Label.NotInterested.Other,
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment gelöscht
@@ -4185,7 +4195,7 @@ Feature.Moments.Label.RobloxPartnerContent,Roblox-Partnerinhalte
 Feature.Moments.Label.RodeoPublishingTitle,Dein Moment wird veröffentlicht
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,Moments auf Roblox
-Feature.Moments.Label.StayFriendlyModeration,
+Feature.Moments.Label.StayFriendlyModeration,Lass uns höflich bleiben
 Feature.Moments.Label.TextGenerateInProgressBody,"Bitte warte auf den KI-generierten Text, bevor du das Overlay manuell bearbeitest."
 Feature.Moments.Label.TextGenerateInProgressTitle,Generierung läuft
 Feature.Moments.Label.TextGenerateOverrideBody,Die Generierung ersetzt deine aktuelle Texteinblendung und Beschreibung.
@@ -4216,6 +4226,7 @@ Feature.Moments.Label.VoicePlaceholder,"Gib ein, was dein Voiceover sagen soll."
 Feature.Moments.Label.VoiceTimeoutBody,Zeitüberschreitung bei der Erstellung des Voiceovers.
 Feature.Moments.Label.VoiceTooManyNumbersError,Das Skript enthält zu viele Ziffern
 Feature.Moments.Label.WriteComment,Verfasse einen Kommentar
+Feature.Moments.Placeholder.NotInterested.TellUsMore,Gib hier deine Nachricht ein
 Feature.Moments.PostInsights.Stats,
 Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,Nah
@@ -4253,9 +4264,10 @@ Feature.Moments.Title.GenerateTextFeedbackReason,Was ist schiefgelaufen?
 Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,Moment-Kreation verlassen?
 Feature.Moments.Title.MomentRemoved,Moment entfernt
+Feature.Moments.Title.NotInterested,Warum bist du nicht interessiert?
+Feature.Moments.Title.NotInterested.TellUsMore,Erzähle uns mehr darüber
 Feature.Moments.Title.ReportPost,Post melden
 Feature.Moments.Title.UnfollowConfirmationDialog,@{username} entfolgen?
-Feature.Moments.Tooltip.Creation,Jeder in der Experience kann deine Moments sehen.
 Feature.Moments.Tooltip.PostInsightsBody,"Überprüfe die Aufrufe, die Wiedergabezeit und wie der Moment bei deiner Zielgruppe angekommen ist."
 Feature.Moments.Tooltip.PostInsightsTitle,Die Einblicke für deinen Moment sind da
 Feature.Moments.Tooltip.ShareFirstMomentBody,Erstelle einen Moment aus deinen Aufnahmen
@@ -4363,6 +4375,7 @@ Feature.PlayerSearchResults.Label.ThisIsYou,Das bist du
 Feature.PlayerSearchResults.Label.You,Du
 Feature.PlayerSearchResults.Label.YouAreFollowing,
 Feature.PlayerSearchResults.Label.YouAreFriends,Ihr seid befreundet
+Feature.PrivateServers.Action.AddAndInvite,Hinzufügen und einladen
 Feature.PrivateServers.Action.CreatePrivateServer,Privaten Server erstellen
 Feature.PrivateServers.Action.FreeWithBlackbird,Mit Plus-Abo gratis
 Feature.PrivateServers.Action.Generate,Generieren
@@ -5404,7 +5417,7 @@ InGame.Chat.Response.EmotesNotSupported,Du kannst hier keine Emotes verwenden.
 InGame.Chat.Response.EmotesTemporarilyUnavailable,Du kannst Emotes derzeit nicht verwenden.
 InGame.Chat.Response.EmotesWrongAvatarType,Nur R15 Avatars können Emotes verwenden.
 InGame.CommonUI.Badge.Popup.LearnMoreLink,
-InGame.CommonUI.Button.KeepPlaying,
+InGame.CommonUI.Button.KeepPlaying,Weiter spielen
 InGame.CommonUI.Button.Ok,
 InGame.CommonUI.Button.Retry,
 InGame.CommonUI.Label.Custom,Individualisiert

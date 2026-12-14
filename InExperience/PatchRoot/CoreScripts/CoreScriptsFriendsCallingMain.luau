@@ -2,9 +2,13 @@
 local CorePackages = game:GetService("CorePackages")
 local ReactModule = require(CorePackages.Packages.React)
 local ReactRobloxModule = require(CorePackages.Packages.ReactRoblox)
+local FoundationModule = require(CorePackages.Packages.Foundation)
 local CallPipModule = require(CorePackages.Workspace.Packages.FriendsCalling.CallPip)
+local FFlagFriendsCallingCallPipExclusiveThemesModule = require(CorePackages.Workspace.Packages.FriendsCalling.FFlagFriendsCallingCallPipExclusiveThemes)
 local FriendsCallingExternalContextModule = require(CorePackages.Workspace.Packages.FriendsCalling.FriendsCallingExternalContext)
 local VoiceCallReceivedEventReceiverModule = require(CorePackages.Workspace.Packages.FriendsCalling.VoiceCallReceivedEventReceiver)
+local ColorMode = FoundationModule.Enums.ColorMode
+local FoundationProvider = FoundationModule.FoundationProvider
 local FriendsCalling = Instance.new("Folder")
 FriendsCalling.Name = "FriendsCalling"
 FriendsCalling.Parent = CoreGui
@@ -29,7 +33,7 @@ if require(CorePackages.Workspace.Packages.FriendsCalling.FFlagFriendsCallingCal
 		end
 	end
 	Element = ReactModule.createElement(function()
-		-- upvalues: ReactModule (copy), Default (copy), OnOpenChat (ref), FriendsCallingExternalContextModule (copy), CallPipModule (copy), Host (copy)
+		-- upvalues: ReactModule (copy), Default (copy), OnOpenChat (ref), CallPipModule (copy), Host (copy), FFlagFriendsCallingCallPipExclusiveThemesModule (copy), FoundationProvider (copy), ColorMode (copy), FriendsCallingExternalContextModule (copy)
 		local UseResult = ReactModule.useCallback(function(p1)
 			-- upvalues: Default (upval)
 			local FriendsCallingUnmute = if p1 then "FriendsCallingUnmute" else nil
@@ -47,6 +51,7 @@ if require(CorePackages.Workspace.Packages.FriendsCalling.FFlagFriendsCallingCal
 				MicManager:SetMicActiveForAllConsumers(false, FriendsCallingUnmute)
 			end
 		end, {})
+		local Element = ReactModule.createElement(CallPipModule, { host = Host })
 		
 		return ReactModule.createElement(FriendsCallingExternalContextModule.Context.Provider, {
 			value = ReactModule.useMemo(function()
@@ -57,7 +62,7 @@ if require(CorePackages.Workspace.Packages.FriendsCalling.FFlagFriendsCallingCal
 				}
 			end, { UseResult })
 		}, {
-			CallPip = ReactModule.createElement(CallPipModule, { host = Host })
+			CallPip = if FFlagFriendsCallingCallPipExclusiveThemesModule then ReactModule.createElement(FoundationProvider, { colorMode = ColorMode.Dark }, { Content = Element }) else Element
 		})
 	end)
 end

@@ -4,7 +4,6 @@ local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
-local SignalsReactModule = require(Parent.SignalsReact)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagMomentsComments = require(Parent.SharedFlags).FFlagMomentsComments
 local Button = FoundationModule.Button
@@ -16,7 +15,7 @@ local Toggle = FoundationModule.Toggle
 local View = FoundationModule.View
 local UseCallbackFunction = ReactModule.useCallback
 local UseDeviceInsetsFunction = MomentsCommonModule.Hooks.useDeviceInsets
-local UseSignalStateFunction = SignalsReactModule.useSignalState
+local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local GetCreationFlowStoreModule = require(MomentsCreation.Stores.GetCreationFlowStore)
 local FireAnalyticsEventModule = require(MomentsCreation.Analytics.fireAnalyticsEvent)
@@ -27,13 +26,14 @@ local UseCreationFlowStringsModule = require(MomentsCreation.Hooks.useCreationFl
 local EventNames = MomentsCommonModule.Analytics.EventNames
 local SessionManager = MomentsCommonModule.Analytics.SessionManager
 local FunnelEventNames = MomentsCommonModule.Analytics.FunnelEventNames
+local FFlagMomentsAvatarTelemetryParity = require(Parent.SharedFlags).FFlagMomentsAvatarTelemetryParity
 local FFlagMomentTextGenerationFilteredSignal = MomentsCommonModule.Flags.FFlagMomentTextGenerationFilteredSignal
 local GetFFlagMomentsUseUploadPostAsyncFunction = MomentsCommonModule.Flags.GetFFlagMomentsUseUploadPostAsync
 local FFlagMomentsRenderCreatePostStatus = SharedFlagsModule.FFlagMomentsRenderCreatePostStatus
 local FFlagMomentsCommentsCreatorControlModule = require(MomentsCreation.Flags.FFlagMomentsCommentsCreatorControl)
 
 local function AllowCommentsToggle(p1)
-	-- upvalues: UseCreationFlowStringsModule (copy), GetCreationFlowStoreModule (copy), UseSignalStateFunction (copy), UseCallbackFunction (copy), FFlagMomentsComments (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), EventNames (copy), CryoModule (copy), MakeCreationEventFieldsModule (copy), ReactModule (copy), Toggle (copy), InputPlacement (copy), InputSize (copy)
+	-- upvalues: UseCreationFlowStringsModule (copy), GetCreationFlowStoreModule (copy), UseSignalStateFunction (copy), UseCallbackFunction (copy), FFlagMomentsComments (copy), FFlagMomentsAvatarTelemetryParity (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), EventNames (copy), CryoModule (copy), MakeCreationEventFieldsModule (copy), ReactModule (copy), Toggle (copy), InputPlacement (copy), InputSize (copy)
 	local UseCreationFlowStringsModuleResult = UseCreationFlowStringsModule()
 	local CreationFlowStoreModule = GetCreationFlowStoreModule(false)
 	
@@ -43,11 +43,11 @@ local function AllowCommentsToggle(p1)
 		label = UseCreationFlowStringsModuleResult.PublishingAllowComments,
 		LayoutOrder = p1.layoutOrder,
 		onActivated = UseCallbackFunction(function(p2)
-			-- upvalues: CreationFlowStoreModule (copy), FFlagMomentsComments (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), EventNames (upval), CryoModule (upval), MakeCreationEventFieldsModule (upval)
+			-- upvalues: CreationFlowStoreModule (copy), FFlagMomentsComments (upval), FFlagMomentsAvatarTelemetryParity (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), EventNames (upval), CryoModule (upval), MakeCreationEventFieldsModule (upval)
 			CreationFlowStoreModule.updateCommentsEnabled(p2)
 			
 			if FFlagMomentsComments then
-				FireAnalyticsEventModule(EventNames.MomentCommentsSettingToggled, CryoModule.Dictionary.join(MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))), { commentsEnabled = tostring(p2) }))
+				FireAnalyticsEventModule(EventNames.MomentCommentsSettingToggled, CryoModule.Dictionary.join(MakeCreationEventFieldsModule.makeCreationBaseFields(if FFlagMomentsAvatarTelemetryParity then SessionManager.getCreationEditSessionId() else SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)), { commentsEnabled = tostring(p2) }))
 			end
 		end, { CreationFlowStoreModule.updateCommentsEnabled }),
 		placement = InputPlacement.End,
@@ -56,7 +56,7 @@ local function AllowCommentsToggle(p1)
 end
 
 return function(p1)
-	-- upvalues: UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseCreationFlowStringsModule (copy), GetCreationFlowStoreModule (copy), ReactModule (copy), UseSignalStateFunction (copy), FFlagMomentsCommentsCreatorControlModule (copy), GetFFlagMomentsUseUploadPostAsyncFunction (copy), UseCallbackFunction (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), EventNames (copy), CryoModule (copy), MakeCreationEventFieldsModule (copy), View (copy), ConstantsModule (copy), AllowCommentsToggle (copy), FFlagMomentTextGenerationFilteredSignal (copy), GeneratedTextFeedbackContainerModule (copy), Button (copy), FoundationModule (copy), FFlagMomentsRenderCreatePostStatus (copy), InputSize (copy), ButtonVariant (copy), Text (copy)
+	-- upvalues: UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseCreationFlowStringsModule (copy), GetCreationFlowStoreModule (copy), ReactModule (copy), UseSignalStateFunction (copy), FFlagMomentsCommentsCreatorControlModule (copy), GetFFlagMomentsUseUploadPostAsyncFunction (copy), UseCallbackFunction (copy), FFlagMomentsAvatarTelemetryParity (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), EventNames (copy), CryoModule (copy), MakeCreationEventFieldsModule (copy), View (copy), ConstantsModule (copy), AllowCommentsToggle (copy), FFlagMomentTextGenerationFilteredSignal (copy), GeneratedTextFeedbackContainerModule (copy), Button (copy), FoundationModule (copy), FFlagMomentsRenderCreatePostStatus (copy), InputSize (copy), ButtonVariant (copy), Text (copy)
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
 	local UseTokensResult = UseTokensFunction()
 	local UseCreationFlowStringsModuleResult = UseCreationFlowStringsModule()
@@ -120,10 +120,10 @@ return function(p1)
 						end
 					end, {}),
 					[ReactModule.Event.FocusLost] = UseCallbackFunction(function()
-						-- upvalues: UseRefResult (copy), CreationFlowStoreModule (copy), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), EventNames (upval), CryoModule (upval), MakeCreationEventFieldsModule (upval)
+						-- upvalues: UseRefResult (copy), CreationFlowStoreModule (copy), FFlagMomentsAvatarTelemetryParity (upval), SessionManager (upval), FunnelEventNames (upval), FireAnalyticsEventModule (upval), EventNames (upval), CryoModule (upval), MakeCreationEventFieldsModule (upval)
 						local Current = UseRefResult.current
 						CreationFlowStoreModule.updateDescription(if Current == nil then "" else Current.Text)
-						FireAnalyticsEventModule(EventNames.EditingFlowDescriptionEdited, CryoModule.Dictionary.join(MakeCreationEventFieldsModule.makeToolFieldFromKind("description"), MakeCreationEventFieldsModule.makeCreationBaseFields((SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow)))))
+						FireAnalyticsEventModule(EventNames.EditingFlowDescriptionEdited, CryoModule.Dictionary.join(MakeCreationEventFieldsModule.makeToolFieldFromKind("description"), MakeCreationEventFieldsModule.makeCreationBaseFields(if FFlagMomentsAvatarTelemetryParity then SessionManager.getCreationEditSessionId() else SessionManager.getSessionId(FunnelEventNames.FunnelTypes.CreationFlow))))
 					end, { CreationFlowStoreModule.updateDescription })
 				})
 			}),

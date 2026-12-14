@@ -34,5 +34,6 @@
 	coarseLoginErrorBucket = require(script.coarseLoginErrorBucket),
 	isNonTerminalLoginError = require(script.isNonTerminalLoginError),
 	fillGenericLoginErrorKey = require(script.fillGenericLoginErrorKey),
-	isLoggedOutUserId = require(script.isLoggedOutUserId)
+	isLoggedOutUserId = require(script.isLoggedOutUserId),
+	isMobilePlatform = require(script.isMobilePlatform)
 }

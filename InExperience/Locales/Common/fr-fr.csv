@@ -660,11 +660,12 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,Tu es si près de gagner ta 
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,Ceci est une annonce test. Les annonces réelles ne seront pas affichées parce que ton expérience n'est pas éligible.
 CoreScripts.Ads.Label.SkipAd,Ignorer l'annonce
 CoreScripts.Ads.Label.SkipIn,Ignorer dans {RBX_NUMBER}
-CoreScripts.Ads.Label.SkipToGameIn,Passer au jeu dans {RBX_NUMBER} s
+CoreScripts.Ads.Label.SkipToGameIn,Chargement du jeu : {RBX_NUMBER} s
 CoreScripts.Ads.Label.SponsoredAds,Sponsorisé
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"Les expériences sponsorisées sont payées par les créateurs. Pour les utilisateurs de l'UE, elles peuvent vous être présentées sur la base d'informations générales concernant votre type d'appareil, votre localisation et vos données démographiques. En dehors de l'UE, les publicités peuvent également être affichées sur la base d'informations supplémentaires."
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,Marqueur d'annonce pré-roll
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,Activer/désactiver la simulation d'annonce dans l'émulateur de joueur
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,Emplacement d'une vidéo d'annonce ici
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,Ton jeu se charge en arrière-plan de cette annonce. Veille à ce que les moments de connexion ne commencent qu'une fois l'annonce terminée.
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderToggle,Active ou désactive cette option dans l'émulateur de joueur.
 CoreScripts.Ads.Label.Teleporting,Téléportation...
 CoreScripts.Ads.Label.WhyThisAd,Pourquoi cette annonce ?
 CoreScripts.AssetPreviewView.Action.ResetView,Réinitialiser la vue
@@ -1420,13 +1421,13 @@ CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,Cont
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.CrossGame,Téléportation
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Curation,Mis à la une par Roblox
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Friends,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,Accueil Autre
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,Accueil Recommandation
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,Autres contenus de l'accueil
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,Recommandations de l'accueil
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Moments,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Others,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,Annonces sur le portail
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,Annonces du portail
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Search,Chercher
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SearchAds,Rechercher dans les annonces
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SearchAds,Annonces fondées sur les recherches
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SponsoredAds,Annonces sponsorisées
 CreatorDashboard.Analytics.Overview.Description.D1Retention,Nombre de nouveaux joueurs revenant le lendemain.
 CreatorDashboard.Analytics.Overview.Description.D7Retention,Nombre de nouveaux joueurs revenant une semaine plus tard.
@@ -2191,6 +2192,7 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,Acheter
 Feature.Build.Action.BuyRobux,
 Feature.Build.Action.Cancel,
+Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,Copier le texte
 Feature.Build.Action.Create,Créer une annonce
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2363,14 +2365,14 @@ Feature.Build.Description.MakeAudienceAvail,Publie ton expérience pour la rendr
 Feature.Build.Description.ManageAppearance,Gère la façon dont ton jeu apparaît pour les autres.
 Feature.Build.Description.ManageDeveloperProduct,Gère le produit développeur.
 Feature.Build.Description.ManagedPricingAcknowledgement,La tarification gérée fixe automatiquement un prix différent pour chaque région.
-Feature.Build.Description.ManagedPricingCurrentProducts,Utiliser la tarification gérée pour tous les produits actuels
+Feature.Build.Description.ManagedPricingCurrentProducts,Applique la tarification gérée à tous les produits existants.
 Feature.Build.Description.ManagedPricingUnavailable,La tarification gérée n'est pas disponible pour ce jeu.
 Feature.Build.Description.NoEligibleManagedPricingProducts,Aucun produit ne peut encore l'utiliser
 Feature.Build.Description.NoMonetizationDeveloperProducts,Les produits développeur sont des items que les joueurs peuvent acheter à plusieurs reprises dans ton expérience
-Feature.Build.Description.NoMonetizationPasses,Les passes te permettent d'accorder aux joueurs un déblocage unique dans ton jeu
+Feature.Build.Description.NoMonetizationPasses,Les passes permettent aux joueurs de profiter d'avantages spéciaux dans ton jeu.
 Feature.Build.Description.NoMonetizationProducts,"Pour commencer à gagner des Robux, décris l'item que tu souhaites vendre."
-Feature.Build.Description.NoMonetizationSubscriptions,Les abonnements dans les jeux te permettent d'offrir aux utilisateurs des avantages récurrents moyennant des frais mensuels.
-Feature.Build.Description.PlayAfterPublish,Choisis qui pourra jouer après la publication de cette expérience.
+Feature.Build.Description.NoMonetizationSubscriptions,Les abonnements offrent chaque mois des avantages aux joueurs dans ton jeu.
+Feature.Build.Description.PlayAfterPublish,Choisis qui pourra jouer à ton jeu après sa publication.
 Feature.Build.Description.PlaytestLatest,Tu es en train de tester la dernière version de ton jeu. Publie-la quand tu veux que les gens puissent y jouer.
 Feature.Build.Description.PlaytestLocked,Crée ton premier jeu pour commencer à le tester.
 Feature.Build.Description.PlaytesterAccess,Invite des amis à tester ton jeu en avant-première ou modifie son paramètre Audience pour permettre à davantage de personnes d'y jouer.
@@ -2383,9 +2385,10 @@ Feature.Build.Description.RatingAgreement,"En publiant, tu confirmes que cette c
 Feature.Build.Description.RequiredRobuxForAdvanced,Tu as besoin d'au moins {ROBUX} Robux pour continuer tes créations avec le modèle Avancé. Tu peux également revenir au mode par défaut ou attendre la réinitialisation de ton quota d'utilisations gratuites.
 Feature.Build.Description.RequiredRobuxForDefault,"Tu as besoin d'au moins {ROBUX} Robux pour continuer tes créations. Sinon, attends la réinitialisation de ton quota d'utilisations gratuites."
 Feature.Build.Description.RestoreLatest,Cette version deviendra ta dernière version publiée.
+Feature.Build.Description.RestoreVersionConfirmation,"Ton jeu sera restauré à la version {VERSION}, créée le {CREATED_DATE}. Tu peux rétablir n'importe quelle autre version à tout moment."
 Feature.Build.Description.RevertToVersion,"Si tu annules cette modification, ton jeu reviendra à la version {VERSION}."
 Feature.Build.Description.ShareLatest,Présente les nouveautés de cette dernière version.
-Feature.Build.Description.ShopButton,Affiche un bouton Boutique dans ton jeu
+Feature.Build.Description.ShopButton,Affiche un bouton Boutique dans ton jeu.
 Feature.Build.Description.ShortAdCampaign,Permet de savoir rapidement ce que les utilisateurs pensent de ton jeu.
 Feature.Build.Description.StopBuild,"Construire est toujours en train de travailler. Si tu arrêtes maintenant, tu devras envoyer ta demande à nouveau."
 Feature.Build.Description.SuggestedRatingContent,"Si, lors de sa publication, ton jeu nécessite une classification, nous t'en suggérons une. Tu peux aussi répondre toi-même au questionnaire de classification."
@@ -2421,8 +2424,9 @@ Feature.Build.Header.AllVersions,Toutes les versions
 Feature.Build.Header.Answers,Réponses
 Feature.Build.Header.ContentMaturity,Maturité du contenu
 Feature.Build.Header.CustomAnswer,Réponse personnalisée
-Feature.Build.Header.GameConfiguration,Ventes et annonces
+Feature.Build.Header.GameConfiguration,Ventes
 Feature.Build.Header.GameDetails,Infos sur le jeu
+Feature.Build.Header.MoreSettings,
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Annonces passées
 Feature.Build.Header.UpdateDetails,Modifier les détails
@@ -2490,6 +2494,7 @@ Feature.Build.Label.InternalSpec,Spécification interne
 Feature.Build.Label.InternalTesting,Test interne
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,Limité
+Feature.Build.Label.Listening,Écoute en cours…
 Feature.Build.Label.Live,Publié
 Feature.Build.Label.Loading,Chargement…
 Feature.Build.Label.ManagedPricing,Tarification gérée
@@ -2531,7 +2536,7 @@ Feature.Build.Label.Search,
 Feature.Build.Label.SearchGames,Rechercher des jeux
 Feature.Build.Label.SearchTasks,Rechercher des tâches
 Feature.Build.Label.SelectOption,Sélectionner une option
-Feature.Build.Label.SharedWithMe,Partagés avec moi
+Feature.Build.Label.SharedWithMe,Partagés avec toi
 Feature.Build.Label.ShopButton,Bouton Boutique
 Feature.Build.Label.ShopUi,
 Feature.Build.Label.Sounds,Sons
@@ -2695,6 +2700,7 @@ Feature.Build.Message.LimitBelowSpend,Tu as déjà dépensé {ALREADY_SPENT} Ro
 Feature.Build.Message.LinkCopied,Lien copié dans le presse-papiers.
 Feature.Build.Message.LoadingVersions,Chargement de l'historique des versions…
 Feature.Build.Message.MakeGamesByChatting,Ton prochain jeu préféré pourrait être celui que tu crées.
+Feature.Build.Message.MakeTheGame,Crée le jeu qui te fait envie.
 Feature.Build.Message.MaxFiles,Tu peux ajouter jusqu'à {limit} fichiers. Supprimes-en un pour en ajouter d'autres.
 Feature.Build.Message.MaxImages,Tu peux ajouter jusqu'à {limit} images. Supprimes-en une pour en ajouter d'autres.
 Feature.Build.Message.NoAssetsFound,Aucun contenu ici pour le moment.
@@ -2714,7 +2720,7 @@ Feature.Build.Message.PublishExpandAudience,Publie pour élargir ton public
 Feature.Build.Message.PublishNotReverted,Ta publication n'a pas été rétablie. Réessaie.
 Feature.Build.Message.PublishPromotionUpsell,"Félicitations, ton jeu est publié ! Tu disposes de {promotionCount} annonces gratuites pour aider davantage de personnes à le trouver."
 Feature.Build.Message.PublishPromotionUpsellSingular,"Félicitations, ton jeu est publié ! Tu disposes de 1 annonce gratuite pour aider davantage de personnes à le trouver."
-Feature.Build.Message.PublishedSuggestedRatingComing,Jeu publié. Une suggestion de classification à examiner te sera adressée.
+Feature.Build.Message.PublishedSuggestedRatingComing,Jeu publié. Nous te préviendrons si sa classification doit être modifiée.
 Feature.Build.Message.QuestionnaireNeeded,Ce jeu a été modifié en dehors de Construire. Remplis le questionnaire sur le contenu pour le publier.
 Feature.Build.Message.ReadyToPlay,Les joueurs peuvent jouer à ton jeu sur Roblox !
 Feature.Build.Message.ResetHours,Réinitialisation dans {HOURS} heures
@@ -2739,6 +2745,7 @@ Feature.Build.Message.TryAgain,Essaye à nouveau.
 Feature.Build.Message.TurnToPortrait,Mets ton appareil en mode portrait pour continuer à travailler sur ton jeu.
 Feature.Build.Message.UpdateSettingsToPlaytest,Modifie ton paramètre d'aperçu de jeu afin de pouvoir jouer à celui-ci.
 Feature.Build.Message.VersionHistoryLoad,Impossible de charger l'historique des versions.
+Feature.Build.Message.Welcome,Bienvenue dans Construction
 Feature.Build.Message.WhatToCreate,Que veux-tu créer aujourd'hui ?
 Feature.Build.Message.WorkedMinutesSeconds,A travaillé pendant {MINUTES} m {REM_SECONDS} s
 Feature.Build.Message.WorkedSeconds,A travaillé pendant {SECONDS} s
@@ -2804,6 +2811,7 @@ Feature.Build.Title.PromoteGameFreePlural,Tu as droit à {promotionCount} annon
 Feature.Build.Title.PromoteGameFreeSingular,Tu as droit à une annonce gratuite
 Feature.Build.Title.PromoteGamePaid,D'autres joueurs t'attendent
 Feature.Build.Title.PushNotifications,Notifications push
+Feature.Build.Title.RestoreVersionConfirmation,Restaurer la {VERSION} ?
 Feature.Build.Title.RevertLastChange,Annuler la dernière modification ?
 Feature.Build.Title.StopBuild,Arrêter cette demande ?
 Feature.Build.Title.Subscription,Abonnement
@@ -4125,6 +4133,7 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,Afficher les détails
 Feature.Moments.Action.ShowMore,
+Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,Rogner la vidéo
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4162,7 +4171,6 @@ Feature.Moments.Description.NoMusicResults,Aucune musique trouvée
 Feature.Moments.Description.NonInfiniteScrollEndBody,Nous avons mis ton fil d'actualité en pause. À toi de décider si tu veux continuer à regarder des Moments.
 Feature.Moments.Description.NothingHereYet,Rien ici pour l'instant…
 Feature.Moments.Description.PublishMoment,Décris ton Moment
-Feature.Moments.Description.StayFriendly,Maintenons un esprit convivial
 Feature.Moments.Description.TimeLimitReachedBody,Les limites dépendent de l'âge. Reviens demain pour regarder d'autres Moments.
 Feature.Moments.Description.TooManyUploads,Tu as téléchargé trop de vidéos aujourd'hui. Réessaie demain.
 Feature.Moments.Disclaimer.EveryoneMoments,Tous les participants aux Moments peuvent voir ce qui est publié
@@ -4236,6 +4244,11 @@ Feature.Moments.Label.MomentsOffTitle,Les Moments sont désactivés
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,Aucun commentaire
 Feature.Moments.Label.NonInfiniteScrollEndTitle,Il y a d'autres Moments à regarder
+Feature.Moments.Label.NotInterested.Boring,Ennuyeux
+Feature.Moments.Label.NotInterested.Irrelevant,Non pertinent
+Feature.Moments.Label.NotInterested.Misleading,Trompeur
+Feature.Moments.Label.NotInterested.Offensive,Offensant
+Feature.Moments.Label.NotInterested.Other,
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment supprimé
@@ -4288,6 +4301,7 @@ Feature.Moments.Label.VoicePlaceholder,Saisis le texte à faire prononcer par ta
 Feature.Moments.Label.VoiceTimeoutBody,La génération de la voix off a expiré.
 Feature.Moments.Label.VoiceTooManyNumbersError,Le script contient trop de chiffres
 Feature.Moments.Label.WriteComment,Écrire un commentaire
+Feature.Moments.Placeholder.NotInterested.TellUsMore,Saisis ton message ici
 Feature.Moments.PostInsights.Stats,
 Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,Proche
@@ -4325,9 +4339,10 @@ Feature.Moments.Title.GenerateTextFeedbackReason,Que s'est-il passé ?
 Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,Quitter la création de Moment ?
 Feature.Moments.Title.MomentRemoved,
+Feature.Moments.Title.NotInterested,Pourquoi ce Moment ne t'intéresse pas ?
+Feature.Moments.Title.NotInterested.TellUsMore,
 Feature.Moments.Title.ReportPost,Signaler un post
 Feature.Moments.Title.UnfollowConfirmationDialog,Ne plus suivre @{username} ?
-Feature.Moments.Tooltip.Creation,Tous les participants à l'expérience peuvent voir tes Moments.
 Feature.Moments.Tooltip.PostInsightsBody,"Consulte le nombre de vues, la durée de visionnage et l'accueil réservé au Moment par ton audience."
 Feature.Moments.Tooltip.PostInsightsTitle,Retrouve ici les statistiques de ton Moment
 Feature.Moments.Tooltip.ShareFirstMomentBody,Créer un Moment à partir de tes captures
@@ -4435,6 +4450,7 @@ Feature.PlayerSearchResults.Label.ThisIsYou,C'est vous
 Feature.PlayerSearchResults.Label.You,Toi
 Feature.PlayerSearchResults.Label.YouAreFollowing,Vous suivez
 Feature.PlayerSearchResults.Label.YouAreFriends,Vous êtes amis
+Feature.PrivateServers.Action.AddAndInvite,Ajouter et inviter
 Feature.PrivateServers.Action.CreatePrivateServer,Créer un Serveur Privé
 Feature.PrivateServers.Action.FreeWithBlackbird,Gratuit avec Plus
 Feature.PrivateServers.Action.Generate,Générer

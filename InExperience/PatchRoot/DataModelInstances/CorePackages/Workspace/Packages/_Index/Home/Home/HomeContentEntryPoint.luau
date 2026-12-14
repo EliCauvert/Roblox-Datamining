@@ -5,6 +5,7 @@ local Parent = Home.Parent
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local UseSponsoredAdViewabilityDetectorFunction = require(Parent.SponsoredAdViewability).useSponsoredAdViewabilityDetector
+local UseImpressionsSeenStoreFunction = require(Parent.Impressions).useImpressionsSeenStore
 local _ = require(Parent.Navigation)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local ResponsiveModule = require(Parent.Responsive)
@@ -23,11 +24,12 @@ local FFlagLuaAppAddHomeExtraTopPadding = require(Parent.SharedFlags).FFlagLuaAp
 local FFlagLuaAppOneByTwoHoverIdleAutoplay = require(Parent.SharedFlags).FFlagLuaAppOneByTwoHoverIdleAutoplay
 local FFlagLuaAppSduiSuppressVideoDetectorDuringScroll = require(Parent.SharedFlags).FFlagLuaAppSduiSuppressVideoDetectorDuringScroll
 local FFlagSduiDismissPromptPageScope = require(Parent.SharedFlags).FFlagSduiDismissPromptPageScope
-local FFlagAppPageShellScrollToTopFocus = require(Parent.SharedFlags).FFlagAppPageShellScrollToTopFocus
 local FFlagAppPageShellScrollTelemetry = require(Parent.SharedFlags).FFlagAppPageShellScrollTelemetry
 local FFlagHomePageRefetchOnDataHydrationAccountReset = require(Parent.SharedFlags).FFlagHomePageRefetchOnDataHydrationAccountReset
 local FFlagLuaAppSduiHomeSponsoredAdViewabilityModule = require(Home.Flags.FFlagLuaAppSduiHomeSponsoredAdViewability)
 local FFlagSduiHomeStartupSnapshot = require(Parent.SharedFlags).FFlagSduiHomeStartupSnapshot
+local FFlagLuaAppHomeImpressionsKeepSeenInPage = require(Parent.SharedFlags).FFlagLuaAppHomeImpressionsKeepSeenInPage
+local FFlagLuaAppPersistentImpressionsSeen = require(Parent.SharedFlags).FFlagLuaAppPersistentImpressionsSeen
 
 local function _(p1, p2)
 	return p1[p2] or p1.navigation and p1.navigation.getParam(p2)
@@ -41,7 +43,7 @@ local function getCommittedHomeSessionId(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: HomeConstantsModule (copy), FFlagLuaAppAddHomeExtraTopPadding (copy), UseEntrySurfacingFunction (copy), FFlagSduiDismissPromptPageScope (copy), UsePageScopeRefFunction (copy), ReactModule (copy), SduiSharedUtilitiesModule (copy), AppPage (copy), FFlagHomePageRefetchOnDataHydrationAccountReset (copy), FetchHomePageModule (copy), Home (copy), UseHomeCollectionLayoutSyncModule (copy), FFlagLuaAppOneByTwoHoverIdleAutoplay (copy), ResponsiveModule (copy), VideoUtilsModule (copy), FFlagLuaAppSduiHomeSponsoredAdViewabilityModule (copy), SignalsReactModule (copy), getCommittedHomeSessionId (copy), UseSponsoredAdViewabilityDetectorFunction (copy), AppLifecycleObserverService (copy), FFlagSduiHomeStartupSnapshot (copy), UseHomeStartupSnapshotModule (copy), FFlagLuaAppSduiSuppressVideoDetectorDuringScroll (copy), ExperienceService (copy), SduiPageWrapperEntryPoint (copy), RefreshHomePageModule (copy), FFlagAppPageShellScrollTelemetry (copy), FFlagAppPageShellScrollToTopFocus (copy)
+	-- upvalues: HomeConstantsModule (copy), FFlagLuaAppAddHomeExtraTopPadding (copy), UseEntrySurfacingFunction (copy), FFlagSduiDismissPromptPageScope (copy), UsePageScopeRefFunction (copy), FFlagLuaAppHomeImpressionsKeepSeenInPage (copy), UseImpressionsSeenStoreFunction (copy), AppPage (copy), FFlagLuaAppPersistentImpressionsSeen (copy), ReactModule (copy), SduiSharedUtilitiesModule (copy), FFlagHomePageRefetchOnDataHydrationAccountReset (copy), FetchHomePageModule (copy), Home (copy), UseHomeCollectionLayoutSyncModule (copy), FFlagLuaAppOneByTwoHoverIdleAutoplay (copy), ResponsiveModule (copy), VideoUtilsModule (copy), FFlagLuaAppSduiHomeSponsoredAdViewabilityModule (copy), SignalsReactModule (copy), getCommittedHomeSessionId (copy), UseSponsoredAdViewabilityDetectorFunction (copy), AppLifecycleObserverService (copy), FFlagSduiHomeStartupSnapshot (copy), UseHomeStartupSnapshotModule (copy), FFlagLuaAppSduiSuppressVideoDetectorDuringScroll (copy), ExperienceService (copy), SduiPageWrapperEntryPoint (copy), RefreshHomePageModule (copy), FFlagAppPageShellScrollTelemetry (copy)
 	local ConfigKey = HomeConstantsModule.ConfigKey
 	local v1 = nil
 	
@@ -51,6 +53,9 @@ return ReactModule.memo(function(p1)
 	end
 	if FFlagSduiDismissPromptPageScope then
 		UsePageScopeRefFunction(ConfigKey)
+	end
+	if FFlagLuaAppHomeImpressionsKeepSeenInPage then
+		UseImpressionsSeenStoreFunction(AppPage.Home, FFlagLuaAppPersistentImpressionsSeen)
 	end
 	local PageTimer = p1.pageTimer or p1.navigation and p1.navigation.getParam("pageTimer")
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -138,6 +143,7 @@ return ReactModule.memo(function(p1)
 		})
 	end
 	return ReactModule.createElement(SduiPageWrapperEntryPoint, {
+		handleBackButton = false,
 		ref = if FFlagSduiHomeStartupSnapshot then UseResult elseif FFlagLuaAppSduiHomeSponsoredAdViewabilityModule then Callback else nil,
 		appPage = AppPage.Home,
 		configKey = ConfigKey,
@@ -150,8 +156,7 @@ return ReactModule.memo(function(p1)
 		stickyTopPadding = p1.feedTopMargin,
 		scrollAway = p1.scrollAway,
 		videoPlaybackContext = UseFeedVideoPlaybackContextResult,
-		handleBackButton = not FFlagAppPageShellScrollToTopFocus and nil,
-		defaultFocusRef = if FFlagAppPageShellScrollToTopFocus then p1.defaultFocusRef else nil,
+		defaultFocusRef = p1.defaultFocusRef,
 		backgroundStyle = p1.backgroundStyle,
 		stickyBackgroundStyle = p1.stickyBackgroundStyle
 	})

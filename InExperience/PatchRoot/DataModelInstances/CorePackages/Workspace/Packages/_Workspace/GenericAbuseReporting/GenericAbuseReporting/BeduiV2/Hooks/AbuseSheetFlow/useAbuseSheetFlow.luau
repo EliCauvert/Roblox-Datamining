@@ -8,7 +8,7 @@ local RoactNetworking = require(Parent.RoactServiceTags).RoactNetworking
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
 local _ = require(GenericAbuseReporting.BeduiV2.Analytics.AbuseReportAnalyticsContext)
 local _ = require(script.Parent.AbuseSheetFlowTypes)
-local AbuseVectorModule = require(GenericAbuseReporting.Enums.AbuseVector)
+local _ = require(GenericAbuseReporting.Enums.AbuseVector)
 local AnalyticsServiceModule = require(GenericAbuseReporting.BeduiV2.Analytics.analyticsService)
 local ContentNodeModule = require(GenericAbuseReporting.BeduiV2.Hooks.AbuseSheetFlow.ContentNode)
 local GetInitialStateFunction = require(GenericAbuseReporting.BeduiV2.Hooks.AbuseSheetFlow.reducer).getInitialState
@@ -25,8 +25,6 @@ local TelemetryEventType = AnalyticsServiceModule.TelemetryEventType
 local LinkOpenedSource = AnalyticsServiceModule.LinkOpenedSource
 local SubmitSource = AnalyticsServiceModule.SubmitSource
 local FormatErrorDetailForAnalyticsFunction = AnalyticsServiceModule.formatErrorDetailForAnalytics
-local FFlagAbuseReportSubmissionTargetV4 = require(Parent.SharedFlags).FFlagAbuseReportSubmissionTargetV4
-local FFlagAbuseReportImproveErrorEventsModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportImproveErrorEvents)
 
 local function getSubmissionTargetTelemetry(Target)
 	return if type(Target) == "table" then if Target.type == "default" then { target_type = "default" } elseif Target.type == "clientAction" then {
@@ -57,7 +55,7 @@ local function useAbuseSheetAnalytics(p1, Abuse_vector, Target_id, Config_name)
 end
 
 return function(p1, p2)
-	-- upvalues: ReactModule (copy), ResolveStartNodeFunction (copy), Reducer (copy), GetInitialStateFunction (copy), GetNewRunIdFunction (copy), UseOpenLinkModule (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), useAbuseSheetAnalytics (copy), SelectStoreFunction (copy), ResolveArConfigFunction (copy), TelemetryEventType (copy), DashModule (copy), FFlagAbuseReportImproveErrorEventsModule (copy), LinkOpenedSource (copy), FFlagAbuseReportSubmissionTargetV4 (copy), getSubmissionTargetTelemetry (copy), SendReportModule (copy), PromiseModule (copy), AbuseVectorModule (copy), SubmitSource (copy), FormatErrorDetailForAnalyticsFunction (copy), ContentNodeModule (copy)
+	-- upvalues: ReactModule (copy), ResolveStartNodeFunction (copy), Reducer (copy), GetInitialStateFunction (copy), GetNewRunIdFunction (copy), UseOpenLinkModule (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), useAbuseSheetAnalytics (copy), SelectStoreFunction (copy), ResolveArConfigFunction (copy), TelemetryEventType (copy), DashModule (copy), LinkOpenedSource (copy), getSubmissionTargetTelemetry (copy), SendReportModule (copy), PromiseModule (copy), SubmitSource (copy), FormatErrorDetailForAnalyticsFunction (copy), ContentNodeModule (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), ResolveStartNodeFunction (upval)
 		return if p1 then ResolveStartNodeFunction(p1) else "root"
@@ -156,7 +154,7 @@ return function(p1, p2)
 	local LastResult = DashModule.last(UseReducerResult.stack)
 	local Node = UseMemoResult2 and (UseMemoResult2.nodes and (LastResult and UseMemoResult2.nodes[LastResult.nodeId]))
 	ReactModule.useEffect(function()
-		-- upvalues: p2 (copy), UseRefResult1 (copy), p1 (copy), LastResult (copy), UseAbuseSheetAnalyticsResult (copy), TelemetryEventType (upval), UseMemoResult2 (copy), Node (copy), FFlagAbuseReportImproveErrorEventsModule (upval)
+		-- upvalues: p2 (copy), UseRefResult1 (copy), p1 (copy), LastResult (copy), UseAbuseSheetAnalyticsResult (copy), TelemetryEventType (upval), UseMemoResult2 (copy), Node (copy)
 		if not p2.open or UseRefResult1.current then return end
 		if not p1 then return end
 		if not LastResult then
@@ -195,11 +193,9 @@ return function(p1, p2)
 		if not Node then
 			UseAbuseSheetAnalyticsResult({
 				sub_event_type = TelemetryEventType.Error,
-				error_detail = if FFlagAbuseReportImproveErrorEventsModule then {
+				error_detail = {
 					error_message = "No config found for current nodeId",
 					error_metadata = { node_id = LastResult.nodeId }
-				} else {
-					error_message = `No config found for current nodeId: {LastResult.nodeId}`
 				}
 			})
 			UseRefResult1.current = true
@@ -257,7 +253,7 @@ return function(p1, p2)
 	end
 	
 	ReactModule.useEffect(function()
-		-- upvalues: UseMemoResult2 (copy), Node (copy), UseReducerResult (copy), DashModule (upval), p2 (copy), UseReducerResult2 (copy), UseRefResult2 (copy), TelemetryEventType (upval), LinkOpenedSource (upval), UseOpenLinkModuleResult (copy), notifyFinish (copy), reset (copy), FFlagAbuseReportSubmissionTargetV4 (upval), getSubmissionTargetTelemetry (upval), SendReportModule (upval), UseRoactServiceResult (copy), PromiseModule (upval), AbuseVectorModule (upval), UseAbuseSheetAnalyticsResult (copy), SubmitSource (upval), UseRefResult3 (copy), FFlagAbuseReportImproveErrorEventsModule (upval), FormatErrorDetailForAnalyticsFunction (upval)
+		-- upvalues: UseMemoResult2 (copy), Node (copy), UseReducerResult (copy), DashModule (upval), p2 (copy), UseReducerResult2 (copy), UseRefResult2 (copy), TelemetryEventType (upval), LinkOpenedSource (upval), UseOpenLinkModuleResult (copy), notifyFinish (copy), reset (copy), getSubmissionTargetTelemetry (upval), SendReportModule (upval), UseRoactServiceResult (copy), PromiseModule (upval), UseAbuseSheetAnalyticsResult (copy), SubmitSource (upval), UseRefResult3 (copy), FormatErrorDetailForAnalyticsFunction (upval)
 		if not UseMemoResult2 or not Node then return end
 		if UseReducerResult.navigationState ~= "gotoNext" and UseReducerResult.navigationState ~= "gotoFailure" then return end
 		local LastResult = DashModule.last(UseReducerResult.stack)
@@ -351,24 +347,12 @@ return function(p1, p2)
 		
 		local Submission = UseMemoResult2.submission
 		local Target = Submission and Submission.target
-		local SubmissionTargetTelemetry = if FFlagAbuseReportSubmissionTargetV4 then getSubmissionTargetTelemetry(Target) else {}
+		local SubmissionTargetTelemetry = getSubmissionTargetTelemetry(Target)
 		local Target_failure_reason = nil
 		
 		local function onSubmitForm()
-			-- upvalues: FFlagAbuseReportSubmissionTargetV4 (upval), Target (copy), SendReportModule (upval), UseRoactServiceResult (upval), Submission (copy), p2 (upval), Target_failure_reason (ref), PromiseModule (upval), AbuseVectorModule (upval)
-			if not FFlagAbuseReportSubmissionTargetV4 then
-				if p2.onCustomSubmit then
-					if p2.abuseVector ~= AbuseVectorModule.MomentsFeed then
-						return (p2.onCustomSubmit(Submission))
-					end
-					local OnCustomSubmitResult = p2.onCustomSubmit(Submission)
-					
-					if OnCustomSubmitResult ~= nil then
-						return OnCustomSubmitResult
-					end
-				end
-				return SendReportModule(UseRoactServiceResult, Submission.endpoint, Submission.data)
-			elseif type(Target) == "table" and Target.type == "default" then
+			-- upvalues: Target (copy), SendReportModule (upval), UseRoactServiceResult (upval), Submission (copy), p2 (upval), Target_failure_reason (ref), PromiseModule (upval)
+			if type(Target) == "table" and Target.type == "default" then
 				return SendReportModule(UseRoactServiceResult, "abuse-reporting/v1/abuse-report", Submission.data)
 			elseif type(Target) ~= "table" or Target.type ~= "clientAction" then
 				Target_failure_reason = "unsupported-submission-target"
@@ -403,11 +387,11 @@ return function(p1, p2)
 					client_action_name = SubmissionTargetTelemetry.client_action_name
 				}
 			})
-			UseReducerResult2({ type = "startedSubmission" });
-			(if FFlagAbuseReportSubmissionTargetV4 then PromiseModule.try(function()
+			UseReducerResult2({ type = "startedSubmission" })
+			PromiseModule.try(function()
 				-- upvalues: onSubmitForm (copy)
 				return (onSubmitForm())
-			end) else onSubmitForm()):andThen(function(Result)
+			end):andThen(function(Result)
 				-- upvalues: UseReducerResult2 (upval), UseAbuseSheetAnalyticsResult (upval), TelemetryEventType (upval), UnixTimestampMillis (copy), SubmitSource (upval), SubmissionTargetTelemetry (copy), UseRefResult3 (upval), handleNextSimple (copy), NextOnFailure (copy)
 				UseReducerResult2({ type = "completedSubmission" })
 				UseAbuseSheetAnalyticsResult({
@@ -423,7 +407,7 @@ return function(p1, p2)
 				UseRefResult3.current = "completed"
 				handleNextSimple(NextOnFailure.onSuccess)
 			end):catch(function(Err)
-				-- upvalues: UseReducerResult2 (upval), UseAbuseSheetAnalyticsResult (upval), TelemetryEventType (upval), UnixTimestampMillis (copy), SubmitSource (upval), SubmissionTargetTelemetry (copy), Target_failure_reason (ref), FFlagAbuseReportImproveErrorEventsModule (upval), FormatErrorDetailForAnalyticsFunction (upval), DashModule (upval), UseRefResult3 (upval), NextOnFailure (copy), handleNextSimple (copy)
+				-- upvalues: UseReducerResult2 (upval), UseAbuseSheetAnalyticsResult (upval), TelemetryEventType (upval), UnixTimestampMillis (copy), SubmitSource (upval), SubmissionTargetTelemetry (copy), Target_failure_reason (ref), FormatErrorDetailForAnalyticsFunction (upval), UseRefResult3 (upval), NextOnFailure (copy), handleNextSimple (copy)
 				UseReducerResult2({ type = "submissionFailed" })
 				UseAbuseSheetAnalyticsResult({
 					sub_event_type = TelemetryEventType.SubmitFail,
@@ -437,9 +421,7 @@ return function(p1, p2)
 				})
 				UseAbuseSheetAnalyticsResult({
 					sub_event_type = TelemetryEventType.Error,
-					error_detail = if FFlagAbuseReportImproveErrorEventsModule then FormatErrorDetailForAnalyticsFunction("submitReport failed", Err) else {
-						error_message = "submitReport: " .. DashModule.pretty(Err, { depth = 10 })
-					}
+					error_detail = FormatErrorDetailForAnalyticsFunction("submitReport failed", Err)
 				})
 				UseRefResult3.current = "failed"
 				

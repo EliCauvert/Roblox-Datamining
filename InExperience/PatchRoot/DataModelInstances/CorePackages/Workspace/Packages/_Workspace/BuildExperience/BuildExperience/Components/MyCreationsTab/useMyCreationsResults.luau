@@ -28,6 +28,8 @@ local UniverseSearchModule = require(Parent.DataHydration.UniverseSearch)
 local FFlagBuildExperienceStepListModule1 = CreatorAgentChatModule.FFlagBuildExperienceGameListLiveHeader and FFlagBuildExperienceStepListModule
 local UseLiveHeaderLabelsModule = if FFlagBuildExperienceStepListModule1 then require(script.Parent.useLiveHeaderLabels) else nil
 local FFlagBuildExperienceGameListSaveTitle = FFlagBuildExperienceStepListModule1 and CreatorAgentChatModule.FFlagBuildExperienceGameListSaveTitle
+local FFlagBuildExperienceGameListTurnEndRefetchModule = FFlagBuildExperienceStepListModule1 and require(BuildExperience.Flags.FFlagBuildExperienceGameListTurnEndRefetch)
+local UseTurnEndRefetchModule = if FFlagBuildExperienceGameListTurnEndRefetchModule then require(script.Parent.useTurnEndRefetch) else nil
 local PrivacyType = UniverseConfigurationModule.PrivacyType
 local EscapeRichTextModule = require(BuildExperience.utils.escapeRichText)
 local ThumbForUniverseIdModule = require(BuildExperience.utils.thumbForUniverseId)
@@ -802,7 +804,7 @@ local function useBuildCreators(CreatorGroupsStore, CreatorTargetId, Filter)
 end
 
 return function(p10)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), LocalizationRoactContext (copy), LocalizationModule (copy), CreatorAgentChatModule (copy), FFlagBuildExperienceUnreadServiceModule (copy), UniverseSearchModule (copy), GetSearchQueryStoreModule (copy), GetBuildExperienceRefreshStoreModule (copy), AppLifecycleObserverService (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), UseActiveTabQueryModule (copy), UseSignalStateFunction (copy), FFlagBuildExperienceMyCreationsFindSessionsByUniverseModule (copy), Players (copy), FFlagBuildWithGroupsModule (copy), CreatorGroupsModule (copy), useBuildCreators (copy), config (copy), FFlagBuildExperienceCursorSearchPagesModule (copy), useCreatorSearchList (copy), useUniverseSearchList (copy), PromiseModule (copy), ignorePromiseRejection (copy), SignalsModule (copy), FIntMyCreationsSessionListPollingIntervalSecondsModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), GetCreatorAgentResumeStoreModule (copy), markUnreadRows (copy), FFlagBuildExperienceUnreadMetricsModule (copy), UnreadDotTelemetryModule (copy), FFlagBuildExperienceUnreadDotPolishModule (copy), FFlagBuildExperienceStepListModule1 (copy), UseLiveHeaderLabelsModule (copy), EscapeRichTextModule (copy), FFlagBuildExperienceGameListSaveTitle (copy), requestHandleToPromise (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), LocalizationRoactContext (copy), LocalizationModule (copy), CreatorAgentChatModule (copy), FFlagBuildExperienceUnreadServiceModule (copy), UniverseSearchModule (copy), GetSearchQueryStoreModule (copy), GetBuildExperienceRefreshStoreModule (copy), AppLifecycleObserverService (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), UseActiveTabQueryModule (copy), UseSignalStateFunction (copy), FFlagBuildExperienceMyCreationsFindSessionsByUniverseModule (copy), Players (copy), FFlagBuildWithGroupsModule (copy), CreatorGroupsModule (copy), useBuildCreators (copy), config (copy), FFlagBuildExperienceCursorSearchPagesModule (copy), useCreatorSearchList (copy), useUniverseSearchList (copy), PromiseModule (copy), ignorePromiseRejection (copy), SignalsModule (copy), FIntMyCreationsSessionListPollingIntervalSecondsModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), GetCreatorAgentResumeStoreModule (copy), markUnreadRows (copy), FFlagBuildExperienceUnreadMetricsModule (copy), UnreadDotTelemetryModule (copy), FFlagBuildExperienceUnreadDotPolishModule (copy), FFlagBuildExperienceStepListModule1 (copy), FFlagBuildExperienceGameListTurnEndRefetchModule (copy), UseTurnEndRefetchModule (copy), UseLiveHeaderLabelsModule (copy), EscapeRichTextModule (copy), FFlagBuildExperienceGameListSaveTitle (copy), requestHandleToPromise (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		building = LocalizationStringsModule.MY_CREATIONS_BUILDING,
 		inputNeeded = LocalizationStringsModule.MY_CREATIONS_INPUT_NEEDED,
@@ -1039,7 +1041,7 @@ return function(p10)
 	})
 	local Items = UseCreatorSearchListResult.items
 	local Items1 = UseCreatorSearchListResult.items
-	local UseResult11 = nil
+	local UseResult2 = nil
 	
 	if FFlagBuildExperienceUnreadServiceModule then
 		local UseActiveTargetResult = GetCreatorAgentResumeStoreModule().useActiveTarget()
@@ -1087,7 +1089,7 @@ return function(p10)
 				end
 			end, { UseMemoResult2, IsIsActiveTab })
 		end
-		UseResult11 = ReactModule.useCallback(function(p11)
+		UseResult2 = ReactModule.useCallback(function(p11)
 			-- upvalues: UnreadStore (copy)
 			UnreadStore.acknowledge({
 				kind = "game",
@@ -1097,7 +1099,7 @@ return function(p10)
 		end, { UnreadStore })
 	end
 	if FFlagBuildExperienceStepListModule1 then
-		local UseLiveHeaderLabelsModuleResult = UseLiveHeaderLabelsModule(CreatorAgentChatStore, ReactModule.useMemo(function()
+		local UseMemoResult2 = ReactModule.useMemo(function()
 			-- upvalues: Items1 (copy)
 			local List = {}
 			
@@ -1111,8 +1113,39 @@ return function(p10)
 				end
 			end
 			return List
-		end, { Items1 }), IsIsFocused and p10.isActiveTab ~= false)
-		local UseMemoResult2 = ReactModule.useMemo(function()
+		end, { Items1 })
+		local IsIsActiveTab1: boolean = IsIsFocused and p10.isActiveTab ~= false
+		local UseResult3 = if FFlagBuildExperienceGameListTurnEndRefetchModule then ReactModule.useCallback(function()
+			-- upvalues: FFlagBuildExperienceMyCreationsFindSessionsByUniverseModule (upval), UseRefResult2 (copy), ignorePromiseRejection (upval), SessionListStore (copy), PromiseModule (upval)
+			local List = {}
+			
+			if FFlagBuildExperienceMyCreationsFindSessionsByUniverseModule then
+				table.insert(List, UseRefResult2.current():catch(ignorePromiseRejection))
+			end
+			local RefreshResult = SessionListStore.refresh()
+			table.insert(List, PromiseModule.new(function(Callback, Callback1)
+				-- upvalues: RefreshResult (copy)
+				task.spawn(function()
+					-- upvalues: RefreshResult (upval), Callback (copy), Callback1 (copy)
+					while RefreshResult.state(false).status == "pending" do
+						task.wait()
+					end
+					local StateResult = RefreshResult.state(false)
+					
+					if StateResult.status == "succeeded" then
+						Callback(StateResult.result)
+						
+						return
+					else
+						Callback1(StateResult.error)
+					end
+				end)
+			end):catch(ignorePromiseRejection))
+			
+			return PromiseModule.all(List)
+		end, { SessionListStore }) else nil
+		local UseLiveHeaderLabelsModuleResult = UseLiveHeaderLabelsModule(CreatorAgentChatStore, UseMemoResult2, IsIsActiveTab1, if FFlagBuildExperienceGameListTurnEndRefetchModule then UseTurnEndRefetchModule(UseResult3, UseMemoResult2, IsIsActiveTab1) else nil)
+		local UseMemoResult3 = ReactModule.useMemo(function()
 			-- upvalues: Items1 (copy), UseLiveHeaderLabelsModuleResult (copy), EscapeRichTextModule (upval)
 			local t = {}
 			
@@ -1129,15 +1162,15 @@ return function(p10)
 			end
 			return t
 		end, { Items1, UseLiveHeaderLabelsModuleResult })
-		Items = UseMemoResult2
-		Items1 = UseMemoResult2
+		Items = UseMemoResult3
+		Items1 = UseMemoResult3
 		
 		if FFlagBuildExperienceGameListSaveTitle then
-			local UseMemoResult3 = ReactModule.useMemo(function()
-				-- upvalues: UseMemoResult2 (copy), UseLiveHeaderLabelsModuleResult (copy), EscapeRichTextModule (upval)
+			local UseMemoResult4 = ReactModule.useMemo(function()
+				-- upvalues: UseMemoResult3 (copy), UseLiveHeaderLabelsModuleResult (copy), EscapeRichTextModule (upval)
 				local t = {}
 				
-				for i, value in UseMemoResult2 do
+				for i, value in UseMemoResult3 do
 					local LastSaveTitle = if value.sessionId ~= nil and UseLiveHeaderLabelsModuleResult[value.sessionId] == nil and value.sessionStatus == "idle" then value.lastSaveTitle else nil
 					
 					if LastSaveTitle == nil then
@@ -1149,16 +1182,16 @@ return function(p10)
 					end
 				end
 				return t
-			end, { UseMemoResult2, UseLiveHeaderLabelsModuleResult })
-			Items = UseMemoResult3
-			Items1 = UseMemoResult3
+			end, { UseMemoResult3, UseLiveHeaderLabelsModuleResult })
+			Items = UseMemoResult4
+			Items1 = UseMemoResult4
 		end
 	end
 	local Status = UseCreatorSearchListResult.status
 	local SourceItemCount: number = UseCreatorSearchListResult.sourceItemCount
 	local IsReady: boolean = Status == "Ready" or SourceItemCount > 0
 	local IsPending = UseSignalStateResult4 == "pending"
-	local UseResult2 = ReactModule.useCallback(function()
+	local UseResult4 = ReactModule.useCallback(function()
 		-- upvalues: SessionListStore (copy), PromiseModule (upval), requestHandleToPromise (upval)
 		local More = SessionListStore.loadMore()
 		
@@ -1187,7 +1220,7 @@ return function(p10)
 		loadError = LoadError,
 		refresh = UseResult1,
 		loadMoreIfNeeded = ReactModule.useCallback(function(ScrollFrame)
-			-- upvalues: LoadMoreFunction (copy), UseSignalStateResult2 (copy), IsPending (copy), NotReady (copy), UseResult2 (copy)
+			-- upvalues: LoadMoreFunction (copy), UseSignalStateResult2 (copy), IsPending (copy), NotReady (copy), UseResult4 (copy)
 			local Y: number = ScrollFrame.AbsoluteCanvasSize.Y
 			
 			if ScrollFrame.CanvasPosition.Y <= 0 or Y <= 0 or ScrollFrame.AbsoluteWindowSize.Y <= 0 then return end
@@ -1195,12 +1228,12 @@ return function(p10)
 				LoadMoreFunction()
 				
 				if UseSignalStateResult2 ~= nil and not IsPending and NotReady == "Ready" then
-					UseResult2()
+					UseResult4()
 				end
 			end
 		end, {
 			IsPending,
-			UseResult2,
+			UseResult4,
 			LoadMoreFunction,
 			UseSignalStateResult2,
 			NotReady
@@ -1208,6 +1241,6 @@ return function(p10)
 		failedLoadMore = UseCreatorSearchListResult.failedLoadMore,
 		retryLoadMore = LoadMoreFunction,
 		isLoadingMore = UseCreatorSearchListResult.isLoadingMore,
-		acknowledgeGame = UseResult11
+		acknowledgeGame = UseResult2
 	}
 end

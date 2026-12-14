@@ -644,11 +644,12 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,Je krijgt bijna een beloning
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,Dit is een testadvertentie. Je ervaring komt niet voor echte advertenties in aanmerking.
 CoreScripts.Ads.Label.SkipAd,Advertentie overslaan
 CoreScripts.Ads.Label.SkipIn,Overslaan over {RBX_NUMBER}
-CoreScripts.Ads.Label.SkipToGameIn,Doorgaan naar game over {RBX_NUMBER} sec
+CoreScripts.Ads.Label.SkipToGameIn,Game laden {RBX_NUMBER}
 CoreScripts.Ads.Label.SponsoredAds,Gesponsord
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"Gesponsorde ervaringsen worden betaald door makers. Gebruikers in de EU krijgen die te zien op basis van algemene informatie over je apparaattype, locatie en demografische gegevens. Buiten de EU worden dit soort advertenties ook getoond op basis van aanvullende informatie."
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,Plaatshouder voor preroll-advertentie
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,Advertentiesimulatie in-/uitschakelen in Player Emulator
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,Hier zou een videoadvertentie worden afgespeeld
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,Je game wordt geladen achter deze advertentie. Zorg ervoor dat momenten waarop spelers kunnen deelnemen beginnen nadat de advertentie is afgelopen.
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderToggle,Schakel dit in of uit in Player Emulator.
 CoreScripts.Ads.Label.Teleporting,Teleporteren...
 CoreScripts.Ads.Label.WhyThisAd,Waarom deze advertentie?
 CoreScripts.AssetPreviewView.Action.ResetView,Weergave resetten
@@ -845,6 +846,7 @@ CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Hint.Under13,"Om jongere s
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.OkayButton,
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Title,Feedback niet beschikbaar
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Add,
+CoreScripts.FeedbackPrompt.PlayerSupportPrompt.AllowCreatorReply.Label,De creator toestaan te antwoorden
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.BackButton,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Cancel,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Captures.Add,Opnames toevoegen
@@ -913,7 +915,7 @@ CoreScripts.InGameMenu.ControllerBar.CloseMoreMenu,Menu Meer sluiten
 CoreScripts.InGameMenu.ControllerBar.Leave,
 CoreScripts.InGameMenu.ControllerBar.OpenMoreMenu,Menu Meer openen
 CoreScripts.InGameMenu.ControllerBar.Respawn,Respawnen
-CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,Personage respawnen
+CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,Personage opnieuw laten verschijnen
 CoreScripts.InGameMenu.Controls.AccessoriesTitle,Accessoires
 CoreScripts.InGameMenu.Controls.BackExitLabel,Terug / Afsluiten
 CoreScripts.InGameMenu.Controls.BackGamepad,
@@ -982,7 +984,7 @@ CoreScripts.InGameMenu.EducationalPopup.MenuIconTooltip,Op zoek naar meer ervari
 CoreScripts.InGameMenu.EducationalPopup.UINavigation.Description,"Bij sommige ervaringen is de UI-navigatiemodus mogelijk, waardoor een selectievak of virtuele cursor kan communiceren met de UI in de ervaring."
 CoreScripts.InGameMenu.EducationalPopup.UINavigation.Title,De UI-navigatiemodus in-/uitschakelen
 CoreScripts.InGameMenu.ExitModal.ActionExit,Roblox sluiten
-CoreScripts.InGameMenu.ExitModal.ActionHome,Terug naar Startpagina
+CoreScripts.InGameMenu.ExitModal.ActionHome,Terug naar startpagina
 CoreScripts.InGameMenu.ExitModal.BodyTextClickHome,Klik op het pictogram Startpagina
 CoreScripts.InGameMenu.ExitModal.BodyTextOpenMenu,Open het Roblox-menu
 CoreScripts.InGameMenu.ExitModal.OptionDontShow,Niet meer weergeven
@@ -1037,7 +1039,7 @@ CoreScripts.InGameMenu.GameSettings.ReadOnlyView,Alleen-lezen-weergave
 CoreScripts.InGameMenu.GameSettings.ReadOnlyViewDescription,"Dit is de weergave van de chat als maker, afhankelijk van je rolmachtigingen."
 CoreScripts.InGameMenu.GameSettings.ReduceMotionDescription,Bewegingseffecten stoppen of verminderen
 CoreScripts.InGameMenu.GameSettings.ReduceMotionLabel,Beweging verminderen
-CoreScripts.InGameMenu.GameSettings.RequestSent,
+CoreScripts.InGameMenu.GameSettings.RequestSent,Aanvraag verzonden
 CoreScripts.InGameMenu.GameSettings.RestartPending,Opnieuw opstarten in behandeling
 CoreScripts.InGameMenu.GameSettings.SafetyBubbleModeAnyone,Iedereen
 CoreScripts.InGameMenu.GameSettings.SafetyBubbleModeDescription,Bepaal wie dicht bij je mag komen zonder ongemerkt te hoeven verdwijnen
@@ -1092,7 +1094,7 @@ CoreScripts.InGameMenu.PageTitle.Players,Personen
 CoreScripts.InGameMenu.PageTitle.Report,Melden
 CoreScripts.InGameMenu.PageTitle.VRComfortSettings,Comfortinstellingen
 CoreScripts.InGameMenu.PeoplePage.SwitchServer,Wisselen van server
-CoreScripts.InGameMenu.Prompt.BackToHome,"Ja, ga naar Startpagina"
+CoreScripts.InGameMenu.Prompt.BackToHome,"Ja, naar startpagina"
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,Weet je zeker dat je het spel wilt verlaten?
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,Weet je zeker dat je je personage opnieuw wilt laten verschijnen?
 CoreScripts.InGameMenu.Prompt.LeaveGame,"Ja, verlaten"
@@ -1402,8 +1404,8 @@ CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,Door
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.CrossGame,Teleporteren
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Curation,Uitgelicht door Roblox
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Friends,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,Overige startpagina
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,Aanbeveling voor startpagina
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,Overige op startpagina
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,Aanbeveling op startpagina
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Moments,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Others,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,Portaaladvertenties
@@ -2173,6 +2175,7 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,Kopen
 Feature.Build.Action.BuyRobux,
 Feature.Build.Action.Cancel,
+Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,Tekst kopiëren
 Feature.Build.Action.Create,Advertentie maken
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2203,6 +2206,9 @@ Feature.Build.Action.Playtest,Playtest
 Feature.Build.Action.Preview,
 Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Nieuwste publiceren
+Feature.Build.Action.QueueEdit,
+Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueSendNow,Nu verzenden
 Feature.Build.Action.Reject,Afwijzen
 Feature.Build.Action.Restore,Herstellen
 Feature.Build.Action.Resume,
@@ -2345,14 +2351,14 @@ Feature.Build.Description.MakeAudienceAvail,Publiceer je ervaring om deze beschi
 Feature.Build.Description.ManageAppearance,Beheren hoe je spel er voor anderen uitziet.
 Feature.Build.Description.ManageDeveloperProduct,Ontwikkelaarsproduct beheren.
 Feature.Build.Description.ManagedPricingAcknowledgement,Beheerde prijzen stelt automatisch een andere prijs in voor elke regio.
-Feature.Build.Description.ManagedPricingCurrentProducts,Beheerde prijzen gebruiken voor alle huidige producten
+Feature.Build.Description.ManagedPricingCurrentProducts,Beheerde prijzen gebruiken voor alle huidige producten.
 Feature.Build.Description.ManagedPricingUnavailable,Beheerde prijzen zijn niet beschikbaar voor deze game.
 Feature.Build.Description.NoEligibleManagedPricingProducts,Er kunnen nog geen producten dit gebruiken
 Feature.Build.Description.NoMonetizationDeveloperProducts,Ontwikkelaarsproducten zijn items die spelers keer op keer in je spel kunnen kopen
-Feature.Build.Description.NoMonetizationPasses,Met passen geef je spelers de sleutel tot een eenmalige ontgrendeling in je game
+Feature.Build.Description.NoMonetizationPasses,Met passen krijgen mensen speciale voordelen in je game.
 Feature.Build.Description.NoMonetizationProducts,Beschrijf een item dat je wilt verkopen om Robux te gaan verdienen.
-Feature.Build.Description.NoMonetizationSubscriptions,Met abonnementen in games kun je gebruikers vaste voordelen bieden tegen een maandelijks bedrag
-Feature.Build.Description.PlayAfterPublish,Kies wie kan spelen nadat je deze ervaring hebt gepubliceerd.
+Feature.Build.Description.NoMonetizationSubscriptions,Met abonnementen krijgen mensen elke maand voordelen in je game.
+Feature.Build.Description.PlayAfterPublish,Kies wie je game kan spelen nadat je deze hebt gepubliceerd.
 Feature.Build.Description.PlaytestLatest,Je bent je nieuwste versie aan het testen. Publiceer deze wanneer je er klaar voor bent dat mensen deze spelen.
 Feature.Build.Description.PlaytestLocked,Je kunt beginnen met playtesten nadat je je eerste spel hebt gemaakt.
 Feature.Build.Description.PlaytesterAccess,Nodig vrienden uit als vroege testers of wijzig de instelling Doelgroep van je spel om meer mensen te laten spelen.
@@ -2365,9 +2371,10 @@ Feature.Build.Description.RatingAgreement,"Door te publiceren, ga je ermee akkoo
 Feature.Build.Description.RequiredRobuxForAdvanced,Je hebt ten minste {ROBUX} Robux nodig om content te blijven maken met het geavanceerde model. Je kunt ook terugschakelen naar standaard of wachten tot je gratis gebruikstegoed wordt gereset.
 Feature.Build.Description.RequiredRobuxForDefault,"Je hebt ten minste {ROBUX} Robux nodig om content te blijven maken, of je kunt wachten tot je gratis gebruikstegoed wordt gereset."
 Feature.Build.Description.RestoreLatest,Deze versie wordt je meest recent gepubliceerde versie.
+Feature.Build.Description.RestoreVersionConfirmation,Je game gaat terug naar {VERSION} vanaf {CREATED_DATE}. Je kunt op elk moment terugschakelen naar een andere versie.
 Feature.Build.Description.RevertToVersion,"Als je deze wijziging ongedaan maakt, gaat je game terug naar {VERSION}."
 Feature.Build.Description.ShareLatest,Deel wat er is veranderd in je nieuwste versie.
-Feature.Build.Description.ShopButton,Geef de knop 'Shoppen' weer in je game
+Feature.Build.Description.ShopButton,Geef de knop 'Shoppen' weer in je game.
 Feature.Build.Description.ShortAdCampaign,Een snelle manier om te zien wat mensen van je game vinden.
 Feature.Build.Description.StopBuild,"Build is nog steeds bezig. Als je nu stopt, moet je je verzoek opnieuw verzenden."
 Feature.Build.Description.SuggestedRatingContent,"Wanneer je publiceert, zullen we een classificatie voorstellen als je game er een nodig heeft. Je kunt de classificatievragen ook zelf beantwoorden."
@@ -2403,8 +2410,9 @@ Feature.Build.Header.AllVersions,Alle versies
 Feature.Build.Header.Answers,Antwoorden
 Feature.Build.Header.ContentMaturity,Contentclassificatie
 Feature.Build.Header.CustomAnswer,Aangepast antwoord
-Feature.Build.Header.GameConfiguration,Verkopen en advertenties
+Feature.Build.Header.GameConfiguration,Verkoop
 Feature.Build.Header.GameDetails,Speldetails
+Feature.Build.Header.MoreSettings,Meer instellingen
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Afgelopen advertenties
 Feature.Build.Header.UpdateDetails,Details bijwerken
@@ -2472,6 +2480,7 @@ Feature.Build.Label.InternalSpec,Interne specificatie
 Feature.Build.Label.InternalTesting,Intern testen
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,Beperkt
+Feature.Build.Label.Listening,Bezig met luisteren...
 Feature.Build.Label.Live,Gepubliceerd
 Feature.Build.Label.Loading,Bezig met laden…
 Feature.Build.Label.ManagedPricing,Beheerde prijzen
@@ -2501,6 +2510,8 @@ Feature.Build.Label.Private,Privé
 Feature.Build.Label.Public,Openbaar
 Feature.Build.Label.PubliclyUnavailable,Niet openbaar beschikbaar
 Feature.Build.Label.Published,
+Feature.Build.Label.QueueCount,{count} in de wachtrij geplaatst
+Feature.Build.Label.QueuePaused,Gepauzeerd
 Feature.Build.Label.Ready,Gereed
 Feature.Build.Label.RegionalPricing,Regionale prijzen
 Feature.Build.Label.ResetsDaily,Wordt dagelijks gereset
@@ -2513,7 +2524,7 @@ Feature.Build.Label.Search,
 Feature.Build.Label.SearchGames,Spellen zoeken
 Feature.Build.Label.SearchTasks,Taken zoeken
 Feature.Build.Label.SelectOption,Selecteer een optie
-Feature.Build.Label.SharedWithMe,Gedeeld met mij
+Feature.Build.Label.SharedWithMe,Gedeeld met jou
 Feature.Build.Label.ShopButton,Winkelknop
 Feature.Build.Label.ShopUi,Shoppen
 Feature.Build.Label.Sounds,Geluiden
@@ -2677,6 +2688,7 @@ Feature.Build.Message.LimitBelowSpend,Je hebt vandaag al {ALREADY_SPENT} Robux u
 Feature.Build.Message.LinkCopied,Link gekopieerd naar klembord.
 Feature.Build.Message.LoadingVersions,Bezig met laden van versiegeschiedenis...
 Feature.Build.Message.MakeGamesByChatting,Je volgende favoriete game is misschien wel een game die je zelf maakt.
+Feature.Build.Message.MakeTheGame,Maak de game die je zelf altijd al hebt willen spelen.
 Feature.Build.Message.MaxFiles,Je kunt maximaal {limit} bestanden toevoegen. Verwijder er een om er meer toe te voegen.
 Feature.Build.Message.MaxImages,Je kunt maximaal {limit} afbeeldingen toevoegen. Verwijder er een om er meer toe te voegen.
 Feature.Build.Message.NoAssetsFound,Nog geen assets.
@@ -2696,7 +2708,7 @@ Feature.Build.Message.PublishExpandAudience,Publiceer om je doelgroep te vergrot
 Feature.Build.Message.PublishNotReverted,Je publicatie is niet teruggedraaid. Probeer het nog een keer.
 Feature.Build.Message.PublishPromotionUpsell,Gefeliciteerd met het publiceren van je game! Je hebt {promotionCount} gratis advertenties om meer mensen te helpen de game te vinden.
 Feature.Build.Message.PublishPromotionUpsellSingular,Gefeliciteerd met het publiceren van je game! Je hebt 1 gratis advertentie om meer mensen te helpen de game te vinden.
-Feature.Build.Message.PublishedSuggestedRatingComing,Game gepubliceerd. We zullen binnenkort een classificatie voorstellen die je kunt beoordelen.
+Feature.Build.Message.PublishedSuggestedRatingComing,Game gepubliceerd. We laten je weten of je classificatie moet worden gewijzigd.
 Feature.Build.Message.QuestionnaireNeeded,Deze game is buiten Build om bewerkt. Vul de contentvragenlijst in om te publiceren.
 Feature.Build.Message.ReadyToPlay,Je spel is klaar om te worden gespeeld op Roblox!
 Feature.Build.Message.ResetHours,Wordt over {HOURS} uur gereset
@@ -2721,6 +2733,7 @@ Feature.Build.Message.TryAgain,Nog een keer proberen.
 Feature.Build.Message.TurnToPortrait,Draai je apparaat verticaal om verder te werken aan je spel.
 Feature.Build.Message.UpdateSettingsToPlaytest,"Om dit spel te spelen, moet je je instelling voor spelvoorbeelden bijwerken."
 Feature.Build.Message.VersionHistoryLoad,Kan versiegeschiedenis niet laden.
+Feature.Build.Message.Welcome,Welkom bij Bouwen
 Feature.Build.Message.WhatToCreate,Wat wil je vandaag gaan maken?
 Feature.Build.Message.WorkedMinutesSeconds,{MINUTES} min. en {REM_SECONDS} sec. gewerkt
 Feature.Build.Message.WorkedSeconds,{SECONDS} sec. gewerkt
@@ -2786,11 +2799,13 @@ Feature.Build.Title.PromoteGameFreePlural,Je hebt {promotionCount} gratis advert
 Feature.Build.Title.PromoteGameFreeSingular,Je hebt een gratis advertentie
 Feature.Build.Title.PromoteGamePaid,Er staan nog meer spelers voor je klaar
 Feature.Build.Title.PushNotifications,Pushmeldingen
+Feature.Build.Title.QueueTasks,Taken
+Feature.Build.Title.RestoreVersionConfirmation,{VERSION} herstellen?
 Feature.Build.Title.RevertLastChange,Laatste wijziging ongedaan maken?
 Feature.Build.Title.StopBuild,Dit verzoek stopzetten?
 Feature.Build.Title.Subscription,Abonnement
 Feature.Build.Title.SuggestedRating,Voorgestelde classificatie: {displayName}
-Feature.Build.Title.Tasks,Taken
+Feature.Build.Title.Tasks,
 Feature.Build.Title.TurnActivity,Activiteit
 Feature.Build.Title.UseYourAdCredits,Gebruik je advertentietegoed
 Feature.Build.Title.VersionHistory,Versiegeschiedenis
@@ -4107,6 +4122,7 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,Details weergeven
 Feature.Moments.Action.ShowMore,
+Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,Video inkorten
 Feature.Moments.Action.TryAgain,Nog een keer proberen
 Feature.Moments.Action.View,
@@ -4144,7 +4160,6 @@ Feature.Moments.Description.NoMusicResults,Geen muziek gevonden
 Feature.Moments.Description.NonInfiniteScrollEndBody,We hebben je feed gepauzeerd. Je kunt beslissen of je wilt blijven kijken.
 Feature.Moments.Description.NothingHereYet,Hier is nog niets te zien...
 Feature.Moments.Description.PublishMoment,Beschrijf je moment
-Feature.Moments.Description.StayFriendly,Laten we het vriendelijk houden
 Feature.Moments.Description.TimeLimitReachedBody,Limieten zijn gebaseerd op leeftijd. Bekijk Momenten morgen.
 Feature.Moments.Description.TooManyUploads,Je hebt vandaag al te veel video's geüpload. Probeer het morgen nog een keer.
 Feature.Moments.Disclaimer.EveryoneMoments,Iedereen in Momenten kan zien wat er is gepubliceerd
@@ -4218,6 +4233,11 @@ Feature.Moments.Label.MomentsOffTitle,Momenten is uitgeschakeld
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,Nog geen reacties
 Feature.Moments.Label.NonInfiniteScrollEndTitle,Er zijn meer momenten om te bekijken
+Feature.Moments.Label.NotInterested.Boring,Saai
+Feature.Moments.Label.NotInterested.Irrelevant,Niet relevant
+Feature.Moments.Label.NotInterested.Misleading,Misleidend
+Feature.Moments.Label.NotInterested.Offensive,Aanstootgevend
+Feature.Moments.Label.NotInterested.Other,
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment verwijderd
@@ -4239,7 +4259,7 @@ Feature.Moments.Label.RobloxPartnerContent,Roblox-partnercontent
 Feature.Moments.Label.RodeoPublishingTitle,Je moment wordt gepubliceerd
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,Momenten op Roblox
-Feature.Moments.Label.StayFriendlyModeration,
+Feature.Moments.Label.StayFriendlyModeration,Laten we het vriendelijk houden
 Feature.Moments.Label.TextGenerateInProgressBody,Wacht op de door AI gegenereerde tekst voordat je de overlay handmatig bewerkt.
 Feature.Moments.Label.TextGenerateInProgressTitle,Bezig met genereren…
 Feature.Moments.Label.TextGenerateOverrideBody,Genereerde tekst vervangt je huidige tekstoverlay en beschrijving.
@@ -4270,6 +4290,7 @@ Feature.Moments.Label.VoicePlaceholder,Voer in wat je wilt dat je voice-over zeg
 Feature.Moments.Label.VoiceTimeoutBody,De tijdslimiet voor het genereren van de voice-over is bereikt.
 Feature.Moments.Label.VoiceTooManyNumbersError,Script bevat te veel getallen
 Feature.Moments.Label.WriteComment,Schrijf een reactie
+Feature.Moments.Placeholder.NotInterested.TellUsMore,Typ hier je bericht
 Feature.Moments.PostInsights.Stats,
 Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,Dichtbij
@@ -4307,9 +4328,10 @@ Feature.Moments.Title.GenerateTextFeedbackReason,Wat is er misgegaan?
 Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,Moment maken afsluiten?
 Feature.Moments.Title.MomentRemoved,
+Feature.Moments.Title.NotInterested,Waarom ben je niet geïnteresseerd?
+Feature.Moments.Title.NotInterested.TellUsMore,Vertel ons waarom
 Feature.Moments.Title.ReportPost,Post melden
 Feature.Moments.Title.UnfollowConfirmationDialog,@{username} ontvolgen?
-Feature.Moments.Tooltip.Creation,Iedereen in de ervaring kan je momenten zien.
 Feature.Moments.Tooltip.PostInsightsBody,"Bekijk het aantal weergaven, de kijktijd en hoe het Moment bij je doelgroep is overgekomen."
 Feature.Moments.Tooltip.PostInsightsTitle,Je momentinzichten zijn hier
 Feature.Moments.Tooltip.ShareFirstMomentBody,Maak een moment van je opnames
@@ -4417,6 +4439,7 @@ Feature.PlayerSearchResults.Label.ThisIsYou,Dit ben jij
 Feature.PlayerSearchResults.Label.You,Jij
 Feature.PlayerSearchResults.Label.YouAreFollowing,
 Feature.PlayerSearchResults.Label.YouAreFriends,Jullie zijn vrienden
+Feature.PrivateServers.Action.AddAndInvite,Toevoegen en uitnodigen
 Feature.PrivateServers.Action.CreatePrivateServer,Privéserver maken
 Feature.PrivateServers.Action.FreeWithBlackbird,Gratis met Plus
 Feature.PrivateServers.Action.Generate,Genereren
@@ -5127,8 +5150,8 @@ Feature.Toast.VoteError.NotSaved,Stem is niet opgeslagen
 Feature.Toast.VoteError.PlayGame,Je moet deze ervaring bezoeken voordat je deze kunt beoordelen.
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogBody.Suspended,Je kunt je leeftijd nu niet controleren omdat je herhaaldelijk onze Communityrichtlijnen hebt overtreden. Je kunt het opnieuw proberen nadat de beperking is afgelopen.
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogTitle.Suspended,Leeftijdscontroles opgeschort
-Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,Spraak
-Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice,spraak
+Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,
+Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice,spraakchat
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Banned,Je bent verbannen van deze game vanwege herhaalde of ernstige overtreding van de regels.
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Suspended,Je kunt deze game niet spelen omdat je gedrag de regels heeft overtreden.
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Banned,Roblox heeft je van deze game verbannen

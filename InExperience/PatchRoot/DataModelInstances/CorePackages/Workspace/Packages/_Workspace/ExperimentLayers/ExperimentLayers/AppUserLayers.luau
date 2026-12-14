@@ -54,7 +54,6 @@ return {
 	PlayButtonUXExposureLayer = "PlayerApp.PlayButton.UX",
 	MorePageExposureLayer = "Universality.MorePage",
 	SettingsRootPageExposureLayer = "UniversalApp.SettingsRootPage",
-	UCUASettingsPageExposureLayer = "UniversalApp.SettingsPage",
 	UnifyShortcutBarExposureLayer = "UniversalApp.UnifyShortcutBar",
 	AvatarExperienceUAAllViews = "AvatarExperience.UA.AllViews",
 	AvatarExperienceUAAllViewsSecondary = "AvatarExperience.UA.AllViews.Secondary",

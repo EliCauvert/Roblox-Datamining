@@ -10,7 +10,6 @@ local AppFeaturePolicies = require(CorePackages.Workspace.Packages.UniversalAppP
 local ChatPolicies = require(CorePackages.Workspace.Packages.SocialPolicies).ChatPolicies
 local AvatarPolicies = require(CorePackages.Workspace.Packages.AvatarPolicies).AvatarPolicies
 local SharePolicies = require(CorePackages.Workspace.Packages.SocialPolicies).SharePolicies
-local ShareTargetGamePolicies = require(CorePackages.Workspace.Packages.SocialPolicies).ShareTargetGamePolicies
 local EnumsModule = require(CorePackages.Workspace.Packages.ProfilePlatform.Enums)
 local InstallReducerModule = require(CorePackages.Workspace.Packages.ProfilePlatform.installReducer)
 local ConstantsModule = require(CorePackages.Workspace.Packages.ProfilePlatform.Constants)
@@ -24,7 +23,7 @@ local function createStore(p1)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), RoactAppPolicy (copy), AppFeaturePolicies (copy), ChatPolicies (copy), AvatarPolicies (copy), SharePolicies (copy), ShareTargetGamePolicies (copy), ProfileWrapperContextModule (copy), ProfileTypes (copy), EnumsModule (copy), CoreScriptsRootProvider (copy), RoactRoduxModule (copy), createStore (copy), ResponsiveModule (copy), View (copy), PlayerProfileModule (copy)
+	-- upvalues: ReactModule (copy), RoactAppPolicy (copy), AppFeaturePolicies (copy), ChatPolicies (copy), AvatarPolicies (copy), SharePolicies (copy), ProfileWrapperContextModule (copy), ProfileTypes (copy), EnumsModule (copy), CoreScriptsRootProvider (copy), RoactRoduxModule (copy), createStore (copy), ResponsiveModule (copy), View (copy), PlayerProfileModule (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	
 	return ReactModule.createElement(RoactAppPolicy.Provider, {
@@ -32,8 +31,7 @@ return function(p1)
 			AppFeaturePolicies,
 			ChatPolicies,
 			AvatarPolicies,
-			SharePolicies,
-			ShareTargetGamePolicies
+			SharePolicies
 		}
 	}, {
 		ProfileWrapperProvider = ReactModule.createElement(ProfileWrapperContextModule.Provider, {

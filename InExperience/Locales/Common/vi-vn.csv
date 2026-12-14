@@ -660,11 +660,12 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,Bạn sắp nhận được 
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,Đây là quảng cáo thử nghiệm. Quảng cáo thực tế sẽ không được hiển thị vì trải nghiệm của bạn không đủ điều kiện.
 CoreScripts.Ads.Label.SkipAd,Bỏ qua quảng cáo
 CoreScripts.Ads.Label.SkipIn,Bỏ qua sau {RBX_NUMBER}
-CoreScripts.Ads.Label.SkipToGameIn,Bỏ qua để vào trò chơi sau {RBX_NUMBER} giây
+CoreScripts.Ads.Label.SkipToGameIn,Đang tải trò chơi {RBX_NUMBER}
 CoreScripts.Ads.Label.SponsoredAds,Được tài trợ
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,"Trải nghiệm được tài trợ do Người sáng tạo trả phí. Đối với người dùng EU, những trải nghiệm này có thể được hiển thị cho bạn dựa trên thông tin tổng quan về loại thiết bị, vị trí và thông tin nhân khẩu học của bạn. Ở ngoài EU, quảng cáo cũng có thể được hiển thị dựa trên các thông tin bổ sung."
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,Phần giữ chỗ cho quảng cáo mở đầu
-CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,Bật/tắt mô phỏng quảng cáo trong Trình giả lập người chơi
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,Quảng cáo dạng video sẽ phát ở đây
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,Trò chơi của bạn sẽ tải khi quảng cáo này phát. Hãy đảm bảo những sự kiện diễn ra lúc người chơi vào game bắt đầu sau khi quảng cáo kết thúc
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderToggle,Bật hoặc tắt tính năng này trong Trình giả lập người chơi.
 CoreScripts.Ads.Label.Teleporting,Đang dịch chuyển...
 CoreScripts.Ads.Label.WhyThisAd,Tại sao lại hiện quảng cáo này?
 CoreScripts.AssetPreviewView.Action.ResetView,Đặt lại chế độ xem
@@ -1416,18 +1417,18 @@ Corescripts.AvatarContextMenu.Friends,Bạn Bè
 Corescripts.AvatarContextMenu.PlayerBlocked,Đã Chặn Một Người
 Corescripts.AvatarContextMenu.Wave,Sóng
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Charts,Biểu Đồ
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,Tiếp Tục Chơi
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,Tiếp tục chơi
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.CrossGame,Dịch chuyển
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Curation,Được Roblox đề xuất
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Friends,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,Trang Chủ Khác
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,Đề Xuất Trang Chủ
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,Nội dung khác trên trang chủ
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,Nội dung đề xuất trên trang chủ
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Moments,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Others,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,Quảng Cáo Trên Cổng Thông Tin
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,Quảng cáo tại cổng dịch chuyển
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Search,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SearchAds,Quảng Cáo Tìm Kiếm
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SponsoredAds,Quảng Cáo Được Tài Trợ
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SearchAds,Quảng cáo Tìm kiếm
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SponsoredAds,Quảng cáo được tài trợ
 CreatorDashboard.Analytics.Overview.Description.D1Retention,Số lượng người chơi mới quay lại vào ngày hôm sau.
 CreatorDashboard.Analytics.Overview.Description.D7Retention,Số lượng người chơi mới quay lại sau một tuần.
 CreatorDashboard.Analytics.Overview.Description.DailyActiveUsers,Số lượng người chơi trò chơi của bạn mỗi ngày.
@@ -2191,6 +2192,7 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,Mua
 Feature.Build.Action.BuyRobux,
 Feature.Build.Action.Cancel,
+Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,Sao chép văn bản
 Feature.Build.Action.Create,Tạo quảng cáo
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2363,14 +2365,14 @@ Feature.Build.Description.MakeAudienceAvail,Đăng trải nghiệm của bạn �
 Feature.Build.Description.ManageAppearance,Quản lý giao diện hiển thị của trò chơi với người khác.
 Feature.Build.Description.ManageDeveloperProduct,Quản lý sản phẩm của nhà phát triển.
 Feature.Build.Description.ManagedPricingAcknowledgement,Chế độ Giá được quản lý sẽ tự động cài đặt mức giá khác nhau cho từng khu vực.
-Feature.Build.Description.ManagedPricingCurrentProducts,Sử dụng chế độ Giá được quản lý cho tất cả các sản phẩm hiện tại
+Feature.Build.Description.ManagedPricingCurrentProducts,Sử dụng chế độ Giá được quản lý cho tất cả các sản phẩm hiện tại.
 Feature.Build.Description.ManagedPricingUnavailable,Chế độ Giá được quản lý không khả dụng cho trò chơi này.
 Feature.Build.Description.NoEligibleManagedPricingProducts,Chưa có sản phẩm nào có thể sử dụng chế độ này
 Feature.Build.Description.NoMonetizationDeveloperProducts,Sản phẩm của nhà phát triển là những vật phẩm mà người chơi có thể mua nhiều lần trong trò chơi của bạn
-Feature.Build.Description.NoMonetizationPasses,Vé là cách để bạn cho phép người chơi thanh toán một lần để mở khóa đặc quyền trong trò chơi của bạn
+Feature.Build.Description.NoMonetizationPasses,Vé mang đến cho mọi người những đặc quyền riêng trong trò chơi của bạn.
 Feature.Build.Description.NoMonetizationProducts,Mô tả vật phẩm bạn muốn bán để bắt đầu kiếm Robux.
-Feature.Build.Description.NoMonetizationSubscriptions,Gói đăng ký trong trò chơi là cách để bạn cho phép người chơi trả phí theo tháng để hưởng những lợi ích định kỳ
-Feature.Build.Description.PlayAfterPublish,Chọn đối tượng người chơi có thể tham gia sau khi bạn đăng trải nghiệm này.
+Feature.Build.Description.NoMonetizationSubscriptions,Gói đăng ký mang đến cho mọi người những đặc quyền riêng trong trò chơi của bạn mỗi tháng.
+Feature.Build.Description.PlayAfterPublish,Chọn đối tượng người chơi có thể tham gia trò chơi của bạn sau khi đăng.
 Feature.Build.Description.PlaytestLatest,Bạn đang chơi thử phiên bản mới nhất của mình. Hãy đăng phiên bản này khi bạn đã sẵn sàng để mọi người chơi.
 Feature.Build.Description.PlaytestLocked,Bạn có thể bắt đầu chơi thử sau khi tạo trò chơi đầu tiên.
 Feature.Build.Description.PlaytesterAccess,Hãy mời bạn bè tham gia thử nghiệm sớm hoặc thay đổi cài đặt Đối tượng của trò chơi để cho phép nhiều người vào chơi hơn.
@@ -2383,9 +2385,10 @@ Feature.Build.Description.RatingAgreement,"Bằng việc đăng, bạn đồng �
 Feature.Build.Description.RequiredRobuxForAdvanced,Bạn cần có ít nhất {ROBUX} Robux để tiếp tục sử dụng mô hình Nâng cao trong quá trình sáng tạo. Bạn cũng có thể chuyển về mô hình Mặc định hoặc chờ đến khi mức sử dụng miễn phí được đặt lại.
 Feature.Build.Description.RequiredRobuxForDefault,Bạn cần có ít nhất {ROBUX} Robux để tiếp tục sáng tạo hoặc chờ đến khi mức sử dụng miễn phí được đặt lại.
 Feature.Build.Description.RestoreLatest,Phiên bản này sẽ trở thành phiên bản mới nhất được đăng của bạn.
+Feature.Build.Description.RestoreVersionConfirmation,Trò chơi của bạn sẽ chuyển về phiên bản {VERSION} từ ngày {CREATED_DATE}. Bạn có thể chuyển về bất kỳ phiên bản nào khác bất cứ lúc nào.
 Feature.Build.Description.RevertToVersion,"Nếu bạn hoàn tác nội dung thay đổi này, trò chơi của bạn sẽ quay lại phiên bản {VERSION}."
 Feature.Build.Description.ShareLatest,Chia sẻ về những thay đổi trong phiên bản mới nhất của bạn.
-Feature.Build.Description.ShopButton,Hiển thị nút cửa hàng trong trò chơi của bạn
+Feature.Build.Description.ShopButton,Hiển thị nút cửa hàng trong trò chơi của bạn.
 Feature.Build.Description.ShortAdCampaign,Cách nhanh chóng để biết mọi người nghĩ gì về trò chơi của bạn.
 Feature.Build.Description.StopBuild,"Tính năng Tạo dựng vẫn đang hoạt động. Nếu dừng lúc này, bạn sẽ cần phải gửi lại yêu cầu."
 Feature.Build.Description.SuggestedRatingContent,"Khi bạn đăng trò chơi, chúng tôi sẽ đề xuất mức phân loại nếu trò chơi cần có. Bạn cũng có thể tự trả lời các câu hỏi hỗ trợ phân loại."
@@ -2421,8 +2424,9 @@ Feature.Build.Header.AllVersions,Tất cả các phiên bản
 Feature.Build.Header.Answers,Câu trả lời
 Feature.Build.Header.ContentMaturity,Mức độ nội dung người lớn
 Feature.Build.Header.CustomAnswer,Câu trả lời tùy chỉnh
-Feature.Build.Header.GameConfiguration,Bán hàng và quảng cáo
+Feature.Build.Header.GameConfiguration,Mua bán
 Feature.Build.Header.GameDetails,Chi tiết về trò chơi
+Feature.Build.Header.MoreSettings,Cài đặt khác
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Quảng cáo trước đây
 Feature.Build.Header.UpdateDetails,Chi tiết bản cập nhật
@@ -2490,6 +2494,7 @@ Feature.Build.Label.InternalSpec,Thông số nội bộ
 Feature.Build.Label.InternalTesting,Thử nghiệm nội bộ
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,Giới hạn
+Feature.Build.Label.Listening,Đang nghe...
 Feature.Build.Label.Live,Đã đăng
 Feature.Build.Label.Loading,
 Feature.Build.Label.ManagedPricing,Giá được quản lý
@@ -2531,7 +2536,7 @@ Feature.Build.Label.Search,
 Feature.Build.Label.SearchGames,Tìm kiếm trò chơi
 Feature.Build.Label.SearchTasks,Tìm kiếm nhiệm vụ
 Feature.Build.Label.SelectOption,Chọn một tùy chọn
-Feature.Build.Label.SharedWithMe,Được chia sẻ với tôi
+Feature.Build.Label.SharedWithMe,Được chia sẻ với bạn
 Feature.Build.Label.ShopButton,Nút Cửa hàng
 Feature.Build.Label.ShopUi,Cửa hàng
 Feature.Build.Label.Sounds,
@@ -2695,6 +2700,7 @@ Feature.Build.Message.LimitBelowSpend,Hôm nay bạn đã chi tiêu {ALREADY_SPE
 Feature.Build.Message.LinkCopied,Đã sao chép đường liên kết vào bộ nhớ tạm.
 Feature.Build.Message.LoadingVersions,Đang tải lịch sử phiên bản...
 Feature.Build.Message.MakeGamesByChatting,Biết đâu trò chơi bạn thích nhất sắp tới lại do chính tay bạn tạo ra.
+Feature.Build.Message.MakeTheGame,Hãy tạo ra trò chơi mà bạn mong muốn bấy lâu nay.
 Feature.Build.Message.MaxFiles,Bạn có thể thêm tối đa {limit} tệp. Hãy xóa bớt một tệp để thêm mới.
 Feature.Build.Message.MaxImages,Bạn có thể thêm tối đa {limit} hình ảnh. Hãy xóa bớt một hình ảnh để thêm mới.
 Feature.Build.Message.NoAssetsFound,Chưa có tài sản nào ở đây.
@@ -2714,7 +2720,7 @@ Feature.Build.Message.PublishExpandAudience,Đăng để mở rộng đối tư�
 Feature.Build.Message.PublishNotReverted,Không hủy đăng được. Vui lòng thử lại.
 Feature.Build.Message.PublishPromotionUpsell,Chúc mừng bạn đã đăng trò chơi! Bạn có {promotionCount} lượt quảng cáo miễn phí để giúp nhiều người tìm thấy trò chơi hơn.
 Feature.Build.Message.PublishPromotionUpsellSingular,Chúc mừng bạn đã đăng trò chơi! Bạn có 1 lượt quảng cáo miễn phí để giúp nhiều người tìm thấy trò chơi hơn.
-Feature.Build.Message.PublishedSuggestedRatingComing,Đã đăng trò chơi. Chúng tôi sẽ sớm đề xuất mức phân loại để bạn xem xét.
+Feature.Build.Message.PublishedSuggestedRatingComing,Đã đăng trò chơi. Chúng tôi sẽ thông báo nếu mức phân loại của bạn cần thay đổi.
 Feature.Build.Message.QuestionnaireNeeded,Trò chơi này đã được chỉnh sửa bên ngoài Build. Vui lòng trả lời khảo sát nội dung để đăng.
 Feature.Build.Message.ReadyToPlay,Trò chơi của bạn đã sẵn sàng để chơi trên Roblox!
 Feature.Build.Message.ResetHours,Làm mới sau {HOURS} giờ
@@ -2739,6 +2745,7 @@ Feature.Build.Message.TryAgain,Hãy thử lại.
 Feature.Build.Message.TurnToPortrait,Hãy xoay thiết bị sang chế độ dọc để tiếp tục thao tác trên trò chơi của bạn.
 Feature.Build.Message.UpdateSettingsToPlaytest,"Để chơi trò chơi này, hãy cập nhật cài đặt xem trước trò chơi."
 Feature.Build.Message.VersionHistoryLoad,Không thể tải lịch sử phiên bản.
+Feature.Build.Message.Welcome,Chào mừng bạn đến với Tạo dựng
 Feature.Build.Message.WhatToCreate,Hôm nay bạn muốn tạo nội dung gì?
 Feature.Build.Message.WorkedMinutesSeconds,Đã xử lý trong {MINUTES} phút {REM_SECONDS} giây
 Feature.Build.Message.WorkedSeconds,Đã xử lý trong {SECONDS} giây
@@ -2789,9 +2796,9 @@ Feature.Build.Title.InsufficientRobuxForModel,Bạn không có đủ Robux
 Feature.Build.Title.ManagedPricingAcknowledgement,Mở chế độ Giá được quản lý?
 Feature.Build.Title.Monetization,
 Feature.Build.Title.NoMonetizationDeveloperProducts,Bạn chưa tạo Sản phẩm của nhà phát triển
-Feature.Build.Title.NoMonetizationPasses,Bạn chưa tạo Vé
+Feature.Build.Title.NoMonetizationPasses,Bạn chưa tạo vé
 Feature.Build.Title.NoMonetizationProducts,Bắt đầu kiếm tiền trong trò chơi của bạn
-Feature.Build.Title.NoMonetizationSubscriptions,Bạn chưa tạo Gói đăng ký
+Feature.Build.Title.NoMonetizationSubscriptions,Bạn chưa tạo gói đăng ký
 Feature.Build.Title.NoRobuxForUsage,Không còn Robux để sử dụng Build
 Feature.Build.Title.PastedText,Văn bản đã dán
 Feature.Build.Title.PickCampaign,Chọn thời lượng
@@ -2804,6 +2811,7 @@ Feature.Build.Title.PromoteGameFreePlural,Bạn có {promotionCount} quảng cá
 Feature.Build.Title.PromoteGameFreeSingular,Bạn có một quảng cáo miễn phí
 Feature.Build.Title.PromoteGamePaid,Nhiều người chơi khác đang chờ bạn
 Feature.Build.Title.PushNotifications,Thông báo đẩy
+Feature.Build.Title.RestoreVersionConfirmation,Chuyển về phiên bản {VERSION}?
 Feature.Build.Title.RevertLastChange,Khôi phục về bản thay đổi gần nhất?
 Feature.Build.Title.StopBuild,Dừng yêu cầu này?
 Feature.Build.Title.Subscription,Gói đăng ký
@@ -3608,7 +3616,7 @@ Feature.FaceChat.Subtitle.UnsupportedDevice,Phần cứng của bạn không đ�
 Feature.FaceChat.Subtitle.VideoPerformancePromptDisable,Tắt camera có thể cải thiện hiệu suất trải nghiệm.
 Feature.FaceChat.Subtitle.VideoUnsupported,Roblox không sử dụng được camera của bạn để tạo hiệu ứng động cho avatar.
 Feature.Favorites.Label.Favorite,
-Feature.FlyoutSidePanel.Action.ContinuePlaying,Tiếp tục chơi
+Feature.FlyoutSidePanel.Action.ContinuePlaying,
 Feature.FlyoutSidePanel.Description.SwitchAccountsHere,"Bây giờ, bạn có thể chuyển tài khoản ở đây."
 Feature.FlyoutSidePanel.Label.TooltipBody,"Hồ sơ, nội dung và tùy chọn cài đặt của bạn đã được di chuyển đến địa điểm mới."
 Feature.FlyoutSidePanel.Label.TooltipTitle,<b>{itemName}</b> đã được di chuyển
@@ -4125,6 +4133,7 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,Hiển thị chi tiết
 Feature.Moments.Action.ShowMore,
+Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,Cắt video
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4162,7 +4171,6 @@ Feature.Moments.Description.NoMusicResults,Không tìm thấy nhạc
 Feature.Moments.Description.NonInfiniteScrollEndBody,Chúng tôi đã tạm dừng bảng tin của bạn. Bạn có thể chọn tiếp tục xem nếu muốn.
 Feature.Moments.Description.NothingHereYet,Chưa có gì ở đây...
 Feature.Moments.Description.PublishMoment,Mô tả Khoảnh khắc của bạn
-Feature.Moments.Description.StayFriendly,Hãy giữ môi trường thân thiện
 Feature.Moments.Description.TimeLimitReachedBody,Giới hạn được áp dụng dựa trên độ tuổi. Hãy xem Khoảnh khắc vào ngày mai nhé.
 Feature.Moments.Description.TooManyUploads,Bạn đã tải lên quá nhiều video cho hôm nay. Hãy thử lại vào ngày mai.
 Feature.Moments.Disclaimer.EveryoneMoments,Ai trong Khoảnh khắc cũng có thể xem nội dung được đăng
@@ -4236,6 +4244,11 @@ Feature.Moments.Label.MomentsOffTitle,Khoảnh khắc đã bị tắt
 Feature.Moments.Label.Music,Âm nhạc
 Feature.Moments.Label.NoCommentsYet,Chưa có bình luận nào
 Feature.Moments.Label.NonInfiniteScrollEndTitle,Còn nhiều Khoảnh khắc khác để xem
+Feature.Moments.Label.NotInterested.Boring,Nhàm chán
+Feature.Moments.Label.NotInterested.Irrelevant,Không phù hợp
+Feature.Moments.Label.NotInterested.Misleading,Gây hiểu lầm
+Feature.Moments.Label.NotInterested.Offensive,Phản cảm
+Feature.Moments.Label.NotInterested.Other,
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Khoảnh khắc đã bị xóa
@@ -4257,7 +4270,7 @@ Feature.Moments.Label.RobloxPartnerContent,Nội dung do đối tác của Roblo
 Feature.Moments.Label.RodeoPublishingTitle,Đang đăng Khoảnh khắc của bạn
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,Khoảnh khắc trên Roblox
-Feature.Moments.Label.StayFriendlyModeration,
+Feature.Moments.Label.StayFriendlyModeration,Hãy giữ môi trường thân thiện
 Feature.Moments.Label.TextGenerateInProgressBody,Vui lòng chờ AI tạo văn bản trước khi tự chỉnh sửa lớp phủ.
 Feature.Moments.Label.TextGenerateInProgressTitle,Đang trong quá trình tạo
 Feature.Moments.Label.TextGenerateOverrideBody,"Nếu tạo, lớp phủ văn bản và nội dung mô tả hiện tại của bạn sẽ bị thay thế."
@@ -4288,6 +4301,7 @@ Feature.Moments.Label.VoicePlaceholder,Nhập nội dung bạn muốn thuyết m
 Feature.Moments.Label.VoiceTimeoutBody,Đã hết thời gian chờ tạo phần thuyết minh.
 Feature.Moments.Label.VoiceTooManyNumbersError,Tập lệnh chứa quá nhiều chữ số
 Feature.Moments.Label.WriteComment,Viết bình luận
+Feature.Moments.Placeholder.NotInterested.TellUsMore,Nhập ý kiến của bạn ở đây
 Feature.Moments.PostInsights.Stats,
 Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,Gần
@@ -4325,9 +4339,10 @@ Feature.Moments.Title.GenerateTextFeedbackReason,Đã xảy ra vấn đề gì?
 Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,Rời khỏi quá trình tạo Khoảnh khắc?
 Feature.Moments.Title.MomentRemoved,Đã xóa Khoảnh khắc
+Feature.Moments.Title.NotInterested,Vì sao bạn không quan tâm?
+Feature.Moments.Title.NotInterested.TellUsMore,Chia sẻ thêm với chúng tôi về lý do
 Feature.Moments.Title.ReportPost,Báo cáo bài đăng
 Feature.Moments.Title.UnfollowConfirmationDialog,Hủy theo dõi @{username}?
-Feature.Moments.Tooltip.Creation,Ai trong trải nghiệm cũng có thể xem Khoảnh khắc của bạn.
 Feature.Moments.Tooltip.PostInsightsBody,"Kiểm tra lượt xem, thời lượng xem và mức độ tương tác của khán giả với Khoảnh khắc của bạn."
 Feature.Moments.Tooltip.PostInsightsTitle,Thông tin chuyên sâu về Khoảnh khắc của bạn đã có tại đây
 Feature.Moments.Tooltip.ShareFirstMomentBody,Tạo Khoảnh khắc từ những gì bạn đã chụp
@@ -4435,6 +4450,7 @@ Feature.PlayerSearchResults.Label.ThisIsYou,Đây là bạn
 Feature.PlayerSearchResults.Label.You,Bạn
 Feature.PlayerSearchResults.Label.YouAreFollowing,
 Feature.PlayerSearchResults.Label.YouAreFriends,Đã trở thành bạn bè
+Feature.PrivateServers.Action.AddAndInvite,Thêm và mời
 Feature.PrivateServers.Action.CreatePrivateServer,Tạo Máy Chủ Riêng Tư
 Feature.PrivateServers.Action.FreeWithBlackbird,Miễn phí khi có gói Plus
 Feature.PrivateServers.Action.Generate,
@@ -5479,7 +5495,7 @@ InGame.Chat.Response.EmotesNotSupported,Bạn không thể sử dụng Biểu C�
 InGame.Chat.Response.EmotesTemporarilyUnavailable,Bạn hiện không sử dụng được Biểu Cảm.
 InGame.Chat.Response.EmotesWrongAvatarType,Chỉ avatar R15 mới sử dụng được Biểu Cảm.
 InGame.CommonUI.Badge.Popup.LearnMoreLink,
-InGame.CommonUI.Button.KeepPlaying,
+InGame.CommonUI.Button.KeepPlaying,Tiếp Tục Chơi
 InGame.CommonUI.Button.Ok,
 InGame.CommonUI.Button.Retry,
 InGame.CommonUI.Label.Custom,

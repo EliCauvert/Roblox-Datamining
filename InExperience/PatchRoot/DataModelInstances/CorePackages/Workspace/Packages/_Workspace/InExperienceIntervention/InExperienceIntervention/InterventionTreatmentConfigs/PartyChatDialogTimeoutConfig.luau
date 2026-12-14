@@ -6,7 +6,6 @@ local InterventionAnalytics = require(Parent.InterventionShared).InterventionAna
 local InterventionTreatmentShownSignal = require(Parent.InterventionShared).Signals.interventionTreatmentShownSignal
 local PartyChatTimeoutReceivedSignal = require(Parent.InterventionShared).Signals.partyChatTimeoutReceivedSignal
 local ShowFeatureRestrictionFromRealtimeModule = require(Parent.UniversalFeatureRestrictions.showFeatureRestrictionFromRealtime)
-local FFlagAppChatReactiveFeatureRestrictions = require(Parent.SharedFlags).FFlagAppChatReactiveFeatureRestrictions
 local _ = require(InExperienceIntervention.Utils.Types)
 
 local function onPartyChatTimeoutUFRShown()
@@ -36,11 +35,11 @@ return {
 		return p1.type == Constants.NotificationDialogType.Timeout and p1.abuseVector == Constants.AbuseVectorType.PartyChat
 	end,
 	onTriggerVisualTreatment = function(_, p1)
-		-- upvalues: ShowFeatureRestrictionFromRealtimeModule (copy), AbuseVectorModule (copy), onPartyChatTimeoutUFRAppeal (copy), onPartyChatTimeoutUFRShown (copy), FFlagAppChatReactiveFeatureRestrictions (copy), onPartyChatTimeoutAcknowledgementSuccess (copy)
+		-- upvalues: ShowFeatureRestrictionFromRealtimeModule (copy), AbuseVectorModule (copy), onPartyChatTimeoutUFRAppeal (copy), onPartyChatTimeoutUFRShown (copy), onPartyChatTimeoutAcknowledgementSuccess (copy)
 		ShowFeatureRestrictionFromRealtimeModule(AbuseVectorModule.PartyChat, p1, {
 			onAppeal = onPartyChatTimeoutUFRAppeal,
 			onShown = onPartyChatTimeoutUFRShown,
-			onAcknowledgementSuccess = if FFlagAppChatReactiveFeatureRestrictions then onPartyChatTimeoutAcknowledgementSuccess else nil
+			onAcknowledgementSuccess = onPartyChatTimeoutAcknowledgementSuccess
 		})
 	end,
 	onTriggerBehavioralTreatment = function(p1)

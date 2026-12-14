@@ -7,6 +7,7 @@ local CalculateRelativeColumnGapModule = require(CollectionViews.Grid.calculateR
 local LuaAppFixCollectionGridWindowAbsoluteCanvasSize = game:DefineFastFlag("LuaAppFixCollectionGridWindowAbsoluteCanvasSize", false)
 local LuaAppGridReuseUnchangedTileElements2 = game:DefineFastFlag("LuaAppGridReuseUnchangedTileElements2", false)
 local FFlagLuaAppCollectionGridRemeasureOnMove = require(Parent.SharedFlags).FFlagLuaAppCollectionGridRemeasureOnMove
+local LuaAppCollectionGridLiveCanvasOffset = game:DefineFastFlag("LuaAppCollectionGridLiveCanvasOffset", false)
 local LuaAppCollectionGridScrollSettleMs = game:DefineFastInt("LuaAppCollectionGridScrollSettleMs", 150)
 local config = {
 	maxNumRows = 1e999,
@@ -20,7 +21,7 @@ local config = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), LuaAppFixCollectionGridWindowAbsoluteCanvasSize (copy), FFlagLuaAppCollectionGridRemeasureOnMove (copy), LuaAppCollectionGridScrollSettleMs (copy), LuaAppGridReuseUnchangedTileElements2 (copy), ArgCheckModule (copy), CalculateRelativeColumnGapModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), LuaAppCollectionGridLiveCanvasOffset (copy), LuaAppFixCollectionGridWindowAbsoluteCanvasSize (copy), FFlagLuaAppCollectionGridRemeasureOnMove (copy), LuaAppCollectionGridScrollSettleMs (copy), LuaAppGridReuseUnchangedTileElements2 (copy), ArgCheckModule (copy), CalculateRelativeColumnGapModule (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseRefResult = ReactModule.useRef(nil)
 	local Smallest = math.min(math.ceil(#JoinResult.items / JoinResult.numColumns), JoinResult.maxNumRows)
@@ -32,7 +33,7 @@ return ReactModule.memo(function(p1)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(-1)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(JoinResult.bufferRowsBelowScreen + JoinResult.bufferRowsAboveScreen)
 	ReactModule.useEffect(function()
-		-- upvalues: JoinResult (copy), UseRefResult (copy), Smallest (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy), LuaAppFixCollectionGridWindowAbsoluteCanvasSize (upval), FFlagLuaAppCollectionGridRemeasureOnMove (upval), LuaAppCollectionGridScrollSettleMs (upval)
+		-- upvalues: JoinResult (copy), UseRefResult (copy), LuaAppCollectionGridLiveCanvasOffset (upval), Smallest (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy), LuaAppFixCollectionGridWindowAbsoluteCanvasSize (upval), FFlagLuaAppCollectionGridRemeasureOnMove (upval), LuaAppCollectionGridScrollSettleMs (upval)
 		local List = {}
 		local DelayedThread = nil
 		
@@ -48,23 +49,23 @@ return ReactModule.memo(function(p1)
 				return Current.AbsolutePosition.Y + Current1.CanvasPosition.Y - Y
 			end
 			
-			local YDelta = Current.AbsolutePosition.Y + Current1.CanvasPosition.Y - Y
+			local YDelta = if LuaAppCollectionGridLiveCanvasOffset then 0 else Current.AbsolutePosition.Y + Current1.CanvasPosition.Y - Y
 			
 			local function updateRowsToRender()
-				-- upvalues: Current1 (copy), JoinResult (upval), Smallest (upval), YDelta (ref), Y1 (ref), NewCeiled (ref), UseStateResult2 (upval), UseStateResult2_1 (upval)
+				-- upvalues: JoinResult (upval), Smallest (upval), LuaAppCollectionGridLiveCanvasOffset (upval), Current (copy), Current1 (copy), YDelta (ref), Y1 (ref), NewCeiled (ref), UseStateResult2 (upval), UseStateResult2_1 (upval)
 				local Y = JoinResult.itemSizeBinding:getValue().Y
 				local Largest = math.max(1, Y + JoinResult.verticalPadding)
 				local SmallestDelta = Smallest * (Y + JoinResult.verticalPadding) - JoinResult.verticalPadding
-				local YDeltaDelta = YDelta - Current1.CanvasPosition.Y
+				local YDelta1 = if LuaAppCollectionGridLiveCanvasOffset then Current.AbsolutePosition.Y - Current1.AbsolutePosition.Y else YDelta - Current1.CanvasPosition.Y
 				local ScaledBufferRowsAboveScreen = JoinResult.bufferRowsAboveScreen * Largest
 				local Smallest1 = nil
 				local Largest1 = nil
 				
-				if Y1 + JoinResult.bufferRowsBelowScreen * Largest < YDeltaDelta or YDeltaDelta + SmallestDelta < -ScaledBufferRowsAboveScreen then
+				if Y1 + JoinResult.bufferRowsBelowScreen * Largest < YDelta1 or YDelta1 + SmallestDelta < -ScaledBufferRowsAboveScreen then
 					Largest1 = -1
 					Smallest1 = -1
 				else
-					local Floored = math.floor(-YDeltaDelta / Largest)
+					local Floored = math.floor(-YDelta1 / Largest)
 					Largest1 = math.max(1, Floored + 1 - JoinResult.bufferRowsAboveScreen)
 					local NewNewCeiled = NewCeiled + JoinResult.bufferRowsBelowScreen
 					Smallest1 = math.min(Smallest, Largest1 + math.max(1, if Floored <= 0 then NewNewCeiled + Floored else NewNewCeiled + math.min(Floored, JoinResult.bufferRowsAboveScreen)) - 1)
@@ -74,11 +75,15 @@ return ReactModule.memo(function(p1)
 			end
 			
 			local function updateWindowParams()
-				-- upvalues: JoinResult (upval), Y (ref), Current1 (copy), Y1 (ref), YDelta (ref), Current (copy), NewCeiled (ref), UseStateResult2_2 (upval), Smallest (upval), updateRowsToRender (copy)
+				-- upvalues: JoinResult (upval), Y (ref), Current1 (copy), Y1 (ref), LuaAppCollectionGridLiveCanvasOffset (upval), YDelta (ref), Current (copy), NewCeiled (ref), UseStateResult2_2 (upval), Smallest (upval), updateRowsToRender (copy)
+				local Largest = math.max(1, JoinResult.itemSizeBinding:getValue().Y + JoinResult.verticalPadding)
 				Y = Current1.AbsolutePosition.Y
 				Y1 = Current1.AbsoluteWindowSize.Y
-				YDelta = Current.AbsolutePosition.Y + Current1.CanvasPosition.Y - Y
-				NewCeiled = math.ceil(Y1 / math.max(1, JoinResult.itemSizeBinding:getValue().Y + JoinResult.verticalPadding)) + 1
+				
+				if not LuaAppCollectionGridLiveCanvasOffset then
+					YDelta = Current.AbsolutePosition.Y + Current1.CanvasPosition.Y - Y
+				end
+				NewCeiled = math.ceil(Y1 / Largest) + 1
 				UseStateResult2_2((math.min(Smallest, NewCeiled + JoinResult.bufferRowsBelowScreen + JoinResult.bufferRowsAboveScreen)))
 				updateRowsToRender()
 			end
@@ -87,7 +92,15 @@ return ReactModule.memo(function(p1)
 			table.insert(List, Current1:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(updateWindowParams))
 			table.insert(List, Current1:GetPropertyChangedSignal(if LuaAppFixCollectionGridWindowAbsoluteCanvasSize then "AbsoluteCanvasSize" else "CanvasSize"):Connect(updateWindowParams))
 			
-			if FFlagLuaAppCollectionGridRemeasureOnMove then
+			if LuaAppCollectionGridLiveCanvasOffset then
+				table.insert(List, Current:GetPropertyChangedSignal("AbsolutePosition"):Connect(updateRowsToRender))
+				table.insert(List, Current.AncestryChanged:Connect(function()
+					-- upvalues: Current (copy), updateRowsToRender (copy)
+					if Current:IsDescendantOf(game) then
+						updateRowsToRender()
+					end
+				end))
+			elseif FFlagLuaAppCollectionGridRemeasureOnMove then
 				local LuaAppCollectionGridScrollSettleMsRatio = LuaAppCollectionGridScrollSettleMs / 1000
 				local ClockTime = 0
 				

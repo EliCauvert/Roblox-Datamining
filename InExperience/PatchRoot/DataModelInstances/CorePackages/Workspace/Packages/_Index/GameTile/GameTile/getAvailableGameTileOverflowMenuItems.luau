@@ -1,12 +1,9 @@
 ﻿local GameTile = script:FindFirstAncestor("GameTile")
-local GameTileConstantsModule = require(GameTile.GameTileConstants)
-local SharedFlagsModule = require(GameTile.Parent.SharedFlags)
-local TileOverflowMenuItems = GameTileConstantsModule.TileOverflowMenuItems
-local FFlagLuaAppContinueSortInstantPlay = SharedFlagsModule.FFlagLuaAppContinueSortInstantPlay
-local FFlagLuaAppEnableReportExperience = SharedFlagsModule.FFlagLuaAppEnableReportExperience
+local TileOverflowMenuItems = require(GameTile.GameTileConstants).TileOverflowMenuItems
+local FFlagLuaAppContinueSortInstantPlay = require(GameTile.Parent.SharedFlags).FFlagLuaAppContinueSortInstantPlay
 
 return function(p1)
-	-- upvalues: TileOverflowMenuItems (copy), FFlagLuaAppContinueSortInstantPlay (copy), FFlagLuaAppEnableReportExperience (copy)
+	-- upvalues: TileOverflowMenuItems (copy), FFlagLuaAppContinueSortInstantPlay (copy)
 	local t = {}
 	
 	if p1.isSponsored then
@@ -23,7 +20,7 @@ return function(p1)
 	if FFlagLuaAppContinueSortInstantPlay and p1.enableGameDetails then
 		t[TileOverflowMenuItems.GameDetails] = true
 	end
-	if FFlagLuaAppEnableReportExperience and p1.enableReportExperience and not p1.isSponsored then
+	if p1.enableReportExperience and not p1.isSponsored then
 		t[TileOverflowMenuItems.ReportExperience] = true
 	end
 	return t

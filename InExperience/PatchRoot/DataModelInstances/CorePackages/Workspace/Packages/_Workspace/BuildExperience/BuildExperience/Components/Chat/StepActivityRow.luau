@@ -48,13 +48,53 @@ local function getBodyText(Body, Answers)
 	return table.concat(List, "\n\n")
 end
 
+local function createBody(p1, p2)
+	-- upvalues: ReactModule (copy), View (copy), Text (copy), MarkdownViewer (copy)
+	return ReactModule.createElement(View, {
+		LayoutOrder = 2,
+		tag = "row gap-small size-full-0 auto-y padding-y-xxsmall"
+	}, {
+		Gutter = ReactModule.createElement(View, {
+			LayoutOrder = 1,
+			tag = "self-stretch",
+			Size = UDim2.fromOffset(p1.markerSize, 0)
+		}, {
+			Rail = if p1.showRail then ReactModule.createElement(View, {
+				tag = "bg-shift-400",
+				AnchorPoint = Vector2.new(0.5, 0),
+				Position = UDim2.fromScale(0.5, 0),
+				Size = UDim2.new(0, 1, 1, 0),
+				testId = if p2 then nil else "StepActivityRow.Rail"
+			}) else nil
+		}),
+		Content = ReactModule.createElement(View, { LayoutOrder = 2, tag = "col gap-small fill auto-y" }, {
+			Text = if p1.bodyText == nil then nil else ReactModule.createElement(Text, {
+				LayoutOrder = 1,
+				tag = "size-full-0 auto-y text-body-small text-wrap text-align-x-left content-muted",
+				RichText = p1.hasAnswers,
+				Text = p1.bodyText,
+				testId = if p2 then nil else "StepActivityRow.Body"
+			}),
+			Markdown = if p1.markdown == nil then nil else ReactModule.createElement(MarkdownViewer, {
+				Markdown = p1.markdown,
+				WrapperProps = {
+					LayoutOrder = 2,
+					tag = "col size-full-0 auto-y text-body-small content-muted",
+					testId = if p2 then nil else "StepActivityRow.Markdown"
+				},
+				MarkdownRendererProps = p1.markdownRendererProps
+			})
+		})
+	})
+end
+
 return function(Frame)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), getBodyText (copy), GetMarkdownRendererPropsModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule (copy), TurnWorkTelemetryContextModule (copy), EscapeRichTextModule (copy), FFlagBuildExperienceStepTextAnimationModule (copy), View (copy), Text (copy), MarkdownViewer (copy), StateLayerAffordance (copy), Icon (copy), IconName (copy), IconSize (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), HeightRevealModule (copy)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), getBodyText (copy), GetMarkdownRendererPropsModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule (copy), TurnWorkTelemetryContextModule (copy), EscapeRichTextModule (copy), FFlagBuildExperienceStepTextAnimationModule (copy), createBody (copy), View (copy), StateLayerAffordance (copy), Icon (copy), IconName (copy), IconSize (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), Text (copy), HeightRevealModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseBindingResult = ReactModule.useBinding(0)
 	local Size500 = UseTokensResult.Size.Size_500
 	local Answers = Frame.answers
-	local RichText: boolean = Answers ~= nil and #Answers > 0
+	local HasAnswers: boolean = Answers ~= nil and #Answers > 0
 	local BodyText = getBodyText(Frame.body, Answers)
 	local Markdown = Frame.markdown
 	local HasBodyText: boolean = BodyText ~= nil or Markdown ~= nil
@@ -111,42 +151,15 @@ return function(Frame)
 	if Match2 ~= nil and Match2 ~= "" then
 		Text1 ..= ` <font color="{`#{UseTokensResult.Color.Content.Muted.Color3:ToHex()}`}">{EscapeRichTextModule(Match2)}</font>`
 	end
-	local Element = if FFlagBuildExperienceStepTextAnimationModule or IsIsExpanded and (BodyText ~= nil or Markdown ~= nil) then ReactModule.createElement(View, {
-		LayoutOrder = 2,
-		tag = "row gap-small size-full-0 auto-y padding-y-xxsmall"
-	}, {
-		Gutter = ReactModule.createElement(View, {
-			LayoutOrder = 1,
-			tag = "self-stretch",
-			Size = UDim2.fromOffset(Size500, 0)
-		}, {
-			Rail = if Frame.isLast == true and not RichText then nil else ReactModule.createElement(View, {
-				testId = "StepActivityRow.Rail",
-				tag = "bg-shift-400",
-				AnchorPoint = Vector2.new(0.5, 0),
-				Position = UDim2.fromScale(0.5, 0),
-				Size = UDim2.new(0, 1, 1, 0)
-			})
-		}),
-		Content = ReactModule.createElement(View, { LayoutOrder = 2, tag = "col gap-small fill auto-y" }, {
-			Text = if BodyText == nil then nil else ReactModule.createElement(Text, {
-				LayoutOrder = 1,
-				testId = "StepActivityRow.Body",
-				tag = "size-full-0 auto-y text-body-small text-wrap text-align-x-left content-muted",
-				RichText = RichText,
-				Text = BodyText
-			}),
-			Markdown = if Markdown == nil then nil else ReactModule.createElement(MarkdownViewer, {
-				Markdown = Markdown,
-				WrapperProps = {
-					LayoutOrder = 2,
-					tag = "col size-full-0 auto-y text-body-small content-muted",
-					testId = "StepActivityRow.Markdown"
-				},
-				MarkdownRendererProps = UseMemoResult
-			})
-		})
-	}) else nil
+	local config = {
+		markerSize = Size500,
+		showRail = Frame.isLast ~= true or HasAnswers,
+		hasAnswers = HasAnswers,
+		bodyText = BodyText,
+		markdown = Markdown,
+		markdownRendererProps = UseMemoResult
+	}
+	local Body = if FFlagBuildExperienceStepTextAnimationModule or IsIsExpanded and (BodyText ~= nil or Markdown ~= nil) then createBody(config, false) else nil
 	
 	return ReactModule.createElement(View, {
 		tag = "col size-full-0 auto-y",
@@ -218,7 +231,11 @@ return function(Frame)
 				})
 			}) else nil
 		}),
-		Body = if FFlagBuildExperienceStepTextAnimationModule then ReactModule.createElement(HeightRevealModule, { LayoutOrder = 2, isOpen = IsIsExpanded and HasBodyText }, { Body = Element }) else Element,
+		Body = if FFlagBuildExperienceStepTextAnimationModule then ReactModule.createElement(HeightRevealModule, {
+			LayoutOrder = 2,
+			isOpen = IsIsExpanded and HasBodyText,
+			measureChildren = createBody(config, true)
+		}, { Body = Body }) else Body,
 		Connector = if Frame.isLast == true then nil else ReactModule.createElement(View, {
 			LayoutOrder = 3,
 			tag = "align-x-center align-y-center",

@@ -6,11 +6,12 @@ local CardMediaPlacementModule = require(Foundation.Enums.CardMediaPlacement)
 local CardVariantModule = require(Foundation.Enums.CardVariant)
 local _ = require(script.Parent.cardMediaLayout)
 local ComposeStyleVariantModule = require(Foundation.Utility.composeStyleVariant)
+local ConstantsModule = require(script.Parent.constants)
 local _ = require(Foundation.Providers.Style.Tokens)
 local VariantsContextModule = require(Foundation.Providers.Style.VariantsContext)
 
 local function variantsFactory(_)
-	-- upvalues: CardDensityModule (copy), CardHeaderSizeModule (copy), CardVariantModule (copy), CardHeightModule (copy), CardMediaPlacementModule (copy)
+	-- upvalues: CardDensityModule (copy), CardHeaderSizeModule (copy), ConstantsModule (copy), CardVariantModule (copy), CardHeightModule (copy), CardMediaPlacementModule (copy)
 	local Densities = {
 		[CardDensityModule.Compact] = {
 			container = { tag = "radius-medium" },
@@ -61,11 +62,31 @@ local function variantsFactory(_)
 		},
 		densities = Densities,
 		headerSizes = {
-			[CardHeaderSizeModule.XXSmall] = { content = { tag = "gap-medium" } },
-			[CardHeaderSizeModule.XSmall] = { content = { tag = "gap-medium" } },
-			[CardHeaderSizeModule.Small] = { content = { tag = "gap-medium" } },
-			[CardHeaderSizeModule.Medium] = { content = { tag = "gap-large" } },
-			[CardHeaderSizeModule.Large] = { content = { tag = "gap-large" } }
+			[CardHeaderSizeModule.XXSmall] = {
+				content = {
+					tag = ConstantsModule.HEADER_SIZE_GAP[CardHeaderSizeModule.XXSmall]
+				}
+			},
+			[CardHeaderSizeModule.XSmall] = {
+				content = {
+					tag = ConstantsModule.HEADER_SIZE_GAP[CardHeaderSizeModule.XSmall]
+				}
+			},
+			[CardHeaderSizeModule.Small] = {
+				content = {
+					tag = ConstantsModule.HEADER_SIZE_GAP[CardHeaderSizeModule.Small]
+				}
+			},
+			[CardHeaderSizeModule.Medium] = {
+				content = {
+					tag = ConstantsModule.HEADER_SIZE_GAP[CardHeaderSizeModule.Medium]
+				}
+			},
+			[CardHeaderSizeModule.Large] = {
+				content = {
+					tag = ConstantsModule.HEADER_SIZE_GAP[CardHeaderSizeModule.Large]
+				}
+			}
 		},
 		variants = {
 			[CardVariantModule.Standard] = { container = { tag = "stroke-standard stroke-default" } },
@@ -78,7 +99,9 @@ local function variantsFactory(_)
 			},
 			[CardHeightModule.Fill] = {
 				container = { tag = "fill self-stretch size-full-0" },
-				body = { tag = "size-full" }
+				body = { tag = "size-full" },
+				content = { tag = "grow self-stretch" },
+				children = { tag = "grow" }
 			}
 		},
 		bodyByPlacement = BodyByPlacement,

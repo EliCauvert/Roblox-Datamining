@@ -75,7 +75,6 @@ local FFlagChromeChatGamepadSupportFix = SharedFlagsModule.FFlagChromeChatGamepa
 local FFlagConsoleChatUseChromeFocusUtils = SharedFlagsModule.FFlagConsoleChatUseChromeFocusUtils
 local ChatOptimizeCommandProcessing = game:DefineFastFlag("ChatOptimizeCommandProcessing", false)
 local ExpChatDoNotSetCursorPosition = game:DefineFastFlag("ExpChatDoNotSetCursorPosition", false)
-local FFlagExpChatBackspaceExitsTargetChannelInGlobalTabsModule = require(ExpChat.Flags.FFlagExpChatBackspaceExitsTargetChannelInGlobalTabs)
 local FFlagExpChatFixBackspaceNilTargetChannel = ExpChatSharedModule.Flags.FFlagExpChatFixBackspaceNilTargetChannel
 local FFlagExpChatChannelChipMaxWidthModule = require(ExpChat.Flags.FFlagExpChatChannelChipMaxWidth)
 local GetFFlagTextChatEnableUniverseChatTabsFunction = ExpChatSharedModule.Flags.GetFFlagTextChatEnableUniverseChatTabs
@@ -259,7 +258,7 @@ return ReactModule.memo((LocalizationModule.connect(function(p1)
 		targetTextChannelDisplayName = TargetTextChannelDisplayName
 	}
 end)(function(Frame)
-	-- upvalues: ReactModule (copy), FFlagExpChatUseUnifiedTooltipStore (copy), GetChatTooltipStoreModule (copy), ExpChatMainInputBarClickAnalytics (copy), FFlagExpChatDictation1 (copy), UseSendTelemetryModule (copy), FFlagExpChatEmojiDropdownDismissAnalyticsModule (copy), ReactFocusNavigationModule (copy), SignalsReactModule (copy), FocusNavigationStoreModule (copy), GetMessagesStoreModule (copy), FFlagExpChatPresetChatEnabled (copy), GetPresetChatStoreModule (copy), FFlagExpChatTabShortcutNav (copy), UseFocusInputBarFunction (copy), UseInputBarTabNavigationFunction (copy), SignalsModule (copy), TextChatService (copy), NewResult2 (ref), AutocompleteTextModule (copy), InitializeCommandsModule (copy), GetEnableChatInputBarConfigurationAutocompleteEnabledModule (copy), NewResult1 (ref), InitializeEmojisModule (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), NewResult3 (ref), InitializeGlobalCommandsModule (copy), InitialCommandsModule (copy), NewResult (copy), FFlagExpChatDictation (copy), FFlagExpChatPresetChatGamepadEnabledModule (copy), GuiService (copy), FFlagExpChatPresetChatAutocompleteAnalyticsEnabledModule (copy), UsePresetAutocompleteAnalyticsModule (copy), PresetSearchModule (copy), FIntPresetChatCooldownLuaMsRatio (copy), SendPresetModule (copy), ExpChatSharedModule (copy), ConstantsModule (copy), FFlagExpChatAutocompleteDropdownRedesignModule (copy), FFlagExpChatPresetChatAutocompleteEnabledModule (copy), PresetEntryTextModule (copy), ExpChatDoNotSetCursorPosition (copy), FFlagExpChatFixDevTextBoxResetModule (copy), ExpChatPresetChatIXPExposure (copy), IXPServiceWrapper (copy), ExpChatPresetChatIXPLayerName (copy), FFlagExpChatBackspaceExitsTargetChannelInGlobalTabsModule (copy), FFlagExpChatFixBackspaceNilTargetChannel (copy), ConfigModule (copy), FFlagExpChatReleaseFocusClosesAutocompleteModule (copy), Players (copy), FFlagEnableConsoleExpControls (copy), FFlagChromeChatGamepadSupportFix (copy), onChatInputBarFocusLost (copy), ActionBindableEvent (copy), useEffectChatInputBarFocus (copy), FFlagExpChatUniverseChatPresetEnabledModule (copy), ExpChatPresetAutocompleteSearchVariants (copy), ExpChatPresetChatAutocompleteExperimentation (copy), SortCommandResultsCallbackModule (copy), SortEmojiResultsCallbackModule (copy), List (copy), Name (ref), RBXTeamCommand (copy), Name1 (ref), RBXWhisperCommand (copy), ChatOptimizeCommandProcessing (copy), AutoCastCommandFunction (copy), PromiseModule (copy), UseCursorFunction (copy), ExpChatDictationIXPExposure (copy), ExpChatDictationIXPLayerName (copy), ExpChatPresetAutocompleteIxpEnabled (copy), ExpChatPresetAutocompleteIxpLayer (copy), FFlagExpChatPresetChatSendEnabled (copy), UseInterpolatedClientSettingsModule (copy), FFlagExpChatNewInputBarModule (copy), AutocompleteDropdownModule (copy), setTransparency (copy), FFlagExpChatEmojiDropdownShowAnalyticsModule (copy), FFlagExpChatNewInputBarDictationModule (copy), ChatInputBarV2DictationModule (copy), ChatInputBarV2Module (copy), DictationInputBarModule (copy), ChannelChipModule (copy), FFlagExpChatChannelChipMaxWidthModule (copy), ImageSetLabel (copy), Images (copy)
+	-- upvalues: ReactModule (copy), FFlagExpChatUseUnifiedTooltipStore (copy), GetChatTooltipStoreModule (copy), ExpChatMainInputBarClickAnalytics (copy), FFlagExpChatDictation1 (copy), UseSendTelemetryModule (copy), FFlagExpChatEmojiDropdownDismissAnalyticsModule (copy), ReactFocusNavigationModule (copy), SignalsReactModule (copy), FocusNavigationStoreModule (copy), GetMessagesStoreModule (copy), FFlagExpChatPresetChatEnabled (copy), GetPresetChatStoreModule (copy), FFlagExpChatTabShortcutNav (copy), UseFocusInputBarFunction (copy), UseInputBarTabNavigationFunction (copy), SignalsModule (copy), TextChatService (copy), NewResult2 (ref), AutocompleteTextModule (copy), InitializeCommandsModule (copy), GetEnableChatInputBarConfigurationAutocompleteEnabledModule (copy), NewResult1 (ref), InitializeEmojisModule (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), NewResult3 (ref), InitializeGlobalCommandsModule (copy), InitialCommandsModule (copy), NewResult (copy), FFlagExpChatDictation (copy), FFlagExpChatPresetChatGamepadEnabledModule (copy), GuiService (copy), FFlagExpChatPresetChatAutocompleteAnalyticsEnabledModule (copy), UsePresetAutocompleteAnalyticsModule (copy), PresetSearchModule (copy), FIntPresetChatCooldownLuaMsRatio (copy), SendPresetModule (copy), ExpChatSharedModule (copy), ConstantsModule (copy), FFlagExpChatAutocompleteDropdownRedesignModule (copy), FFlagExpChatPresetChatAutocompleteEnabledModule (copy), PresetEntryTextModule (copy), ExpChatDoNotSetCursorPosition (copy), FFlagExpChatFixDevTextBoxResetModule (copy), ExpChatPresetChatIXPExposure (copy), IXPServiceWrapper (copy), ExpChatPresetChatIXPLayerName (copy), FFlagExpChatFixBackspaceNilTargetChannel (copy), ConfigModule (copy), FFlagExpChatReleaseFocusClosesAutocompleteModule (copy), Players (copy), FFlagEnableConsoleExpControls (copy), FFlagChromeChatGamepadSupportFix (copy), onChatInputBarFocusLost (copy), ActionBindableEvent (copy), useEffectChatInputBarFocus (copy), FFlagExpChatUniverseChatPresetEnabledModule (copy), ExpChatPresetAutocompleteSearchVariants (copy), ExpChatPresetChatAutocompleteExperimentation (copy), SortCommandResultsCallbackModule (copy), SortEmojiResultsCallbackModule (copy), List (copy), Name (ref), RBXTeamCommand (copy), Name1 (ref), RBXWhisperCommand (copy), ChatOptimizeCommandProcessing (copy), AutoCastCommandFunction (copy), PromiseModule (copy), UseCursorFunction (copy), ExpChatDictationIXPExposure (copy), ExpChatDictationIXPLayerName (copy), ExpChatPresetAutocompleteIxpEnabled (copy), ExpChatPresetAutocompleteIxpLayer (copy), FFlagExpChatPresetChatSendEnabled (copy), UseInterpolatedClientSettingsModule (copy), FFlagExpChatNewInputBarModule (copy), AutocompleteDropdownModule (copy), setTransparency (copy), FFlagExpChatEmojiDropdownShowAnalyticsModule (copy), FFlagExpChatNewInputBarDictationModule (copy), ChatInputBarV2DictationModule (copy), ChatInputBarV2Module (copy), DictationInputBarModule (copy), ChannelChipModule (copy), FFlagExpChatChannelChipMaxWidthModule (copy), ImageSetLabel (copy), Images (copy)
 	local UseRefResult = ReactModule.useRef("")
 	
 	if FFlagExpChatUseUnifiedTooltipStore then
@@ -673,9 +672,9 @@ end)(function(Frame)
 		Frame.autocompleteDropdownReducer
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: GetFFlagTextChatEnableUniverseChatTabsFunction (upval), Frame (copy), FFlagExpChatBackspaceExitsTargetChannelInGlobalTabsModule (upval), UseRefResult8 (copy), UseRefResult4 (copy), UseRefResult3 (copy), UseRefResult10 (copy), FFlagExpChatFixBackspaceNilTargetChannel (upval), NewResult (upval), UseStateResult (copy)
+		-- upvalues: GetFFlagTextChatEnableUniverseChatTabsFunction (upval), Frame (copy), UseRefResult8 (copy), UseRefResult4 (copy), UseRefResult3 (copy), UseRefResult10 (copy), FFlagExpChatFixBackspaceNilTargetChannel (upval), NewResult (upval), UseStateResult (copy)
 		local NoDeveloperChannelTabsEnabled: boolean = GetFFlagTextChatEnableUniverseChatTabsFunction() and not Frame.developerChannelTabsEnabled
-		local NoIsChannelBarVisible: boolean = if FFlagExpChatBackspaceExitsTargetChannelInGlobalTabsModule then not Frame.isChannelBarVisible or NoDeveloperChannelTabsEnabled else not Frame.isChannelBarVisible
+		local NoIsChannelBarVisible: boolean = not Frame.isChannelBarVisible or NoDeveloperChannelTabsEnabled
 		UseRefResult8.current = Frame.userInputService.InputEnded:connect(function(Input, _)
 			-- upvalues: UseRefResult4 (upval), UseRefResult3 (upval), Frame (upval), UseRefResult10 (upval), NoIsChannelBarVisible (copy), FFlagExpChatFixBackspaceNilTargetChannel (upval), NewResult (upval), UseStateResult (upval)
 			if if UseRefResult4.current then UseRefResult4.current and (UseRefResult4.current:IsFocused() and (Input and Input.KeyCode == Enum.KeyCode.Backspace)) else UseRefResult3.current and (UseRefResult3.current:IsFocused() and (Input and Input.KeyCode == Enum.KeyCode.Backspace)) then
@@ -705,7 +704,7 @@ end)(function(Frame)
 	end, {
 		Frame.userInputService, UseRefResult4.current, Frame.isChannelBarVisible,
 		Frame.targetTextChannelDisplayName, Frame.resetTargetChannel,
-		if FFlagExpChatBackspaceExitsTargetChannelInGlobalTabsModule then Frame.developerChannelTabsEnabled else nil,
+		Frame.developerChannelTabsEnabled,
 		if FFlagExpChatFixBackspaceNilTargetChannel then Frame.isGlobalChatTabActive else nil
 	})
 	ReactModule.useEffect(function()
@@ -1193,7 +1192,7 @@ end)(function(Frame)
 	local IsSpatialUIEnabled = Frame.isSpatialUIEnabled
 	local CreateElementFunction2 = ReactModule.createElement
 	local v1 = "Frame"
-	local config = {
+	local config5 = {
 		AutomaticSize = Enum.AutomaticSize.Y,
 		BackgroundColor3 = UseInterpolatedClientSettingsModule(ChatWindowSettings).BackgroundColor3,
 		BackgroundTransparency = if FFlagExpChatNewInputBarModule then 1 else Frame.transparencyValue:map(function(p3): number
@@ -1224,7 +1223,7 @@ end)(function(Frame)
 			end
 		end)
 	}
-	local config1 = {
+	local config6 = {
 		AutocompleteDropdown = GetEnableChatInputBarConfigurationAutocompleteEnabledModule() and Frame.autocompleteEnabled and ReactModule.createElement(AutocompleteDropdownModule, {
 			chatInputBarSettings = ChatInputBarSettings,
 			chatWindowSettings = ChatWindowSettings,
@@ -1251,7 +1250,7 @@ end)(function(Frame)
 			PaddingTop = Frame.addTopPadding and UDim.new(0, 8) or UDim.new(0, 0),
 			PaddingBottom = UDim.new(0, 1)
 		}),
-		ChatInputBarV2 = if FFlagExpChatNewInputBarModule then if FFlagExpChatNewInputBarDictationModule and (FFlagExpChatDictation1 and CanLocalUserChat) then ReactModule.createElement(ChatInputBarV2DictationModule, {
+		ChatInputBarV2 = if FFlagExpChatNewInputBarModule then if FFlagExpChatNewInputBarDictationModule and FFlagExpChatDictation1 and CanLocalUserChat then ReactModule.createElement(ChatInputBarV2DictationModule, {
 			transparencyValue = Frame.transparencyValue,
 			sendButtonContainerWidth = Frame.sendButtonContainerWidth,
 			resetTargetChannel = Frame.resetTargetChannel,
@@ -1368,7 +1367,7 @@ end)(function(Frame)
 	else
 		local CreateElementFunction3 = ReactModule.createElement
 		local v2 = "Frame"
-		local config2 = {
+		local config = {
 			AutomaticSize = Enum.AutomaticSize.XY,
 			BackgroundColor3 = ChatInputBarSettings.BackgroundColor3,
 			BackgroundTransparency = if FFlagExpChatNewInputBarModule then 1 else Frame.transparencyValue:map(function(p3): number
@@ -1378,7 +1377,7 @@ end)(function(Frame)
 			Size = UDim2.new(1, 0, 0, 0)
 		}
 		local ChatInputBarBorderTransparency = ConfigModule.ChatInputBarBorderTransparency
-		local config3 = {
+		local config1 = {
 			Border = ReactModule.createElement("UIStroke", {
 				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 				Color = ConfigModule.ChatInputBarBorderColor3,
@@ -1391,7 +1390,7 @@ end)(function(Frame)
 		}
 		local CreateElementFunction4 = ReactModule.createElement
 		local v3 = "Frame"
-		local config4 = {
+		local config2 = {
 			BackgroundTransparency = 1,
 			AutomaticSize = Enum.AutomaticSize.Y,
 			Size = UDim2.fromScale(1, 0)
@@ -1399,13 +1398,13 @@ end)(function(Frame)
 		local t = {}
 		local CreateElementFunction1 = ReactModule.createElement
 		local v4 = "Frame"
-		local config5 = {
+		local config3 = {
 			BackgroundTransparency = 1,
 			AutomaticSize = Enum.AutomaticSize.Y,
 			Size = UDim2.new(1, -Frame.sendButtonContainerWidth, 0, 0)
 		}
 		local v5 = 0
-		local config6 = {
+		local config4 = {
 			TargetChannelChip = ReactModule.createElement(ChannelChipModule, {
 				transparency = Frame.transparencyValue:map(function(p3): number
 					-- upvalues: v5 (copy)
@@ -1449,10 +1448,10 @@ end)(function(Frame)
 				ref = UseRefResult5
 			})
 		end
-		config6.DisabledPlaceholderLabel = NoUseSignalStateResult1
-		local Element1 = UseSignalStateResult1
+		config4.DisabledPlaceholderLabel = NoUseSignalStateResult1
+		local TextBoxContainer = UseSignalStateResult1
 		
-		if Element1 then
+		if TextBoxContainer then
 			local CreateElementFunction = ReactModule.createElement
 			local v7 = "Frame"
 			local config7 = {
@@ -1506,16 +1505,16 @@ end)(function(Frame)
 				})
 			end
 			t1.TextBox = TextBox
-			Element1 = CreateElementFunction(v7, config7, t1)
+			TextBoxContainer = CreateElementFunction(v7, config7, t1)
 		end
-		config6.TextBoxContainer = Element1
-		config6.UIPadding = ReactModule.createElement("UIPadding", {
+		config4.TextBoxContainer = TextBoxContainer
+		config4.UIPadding = ReactModule.createElement("UIPadding", {
 			PaddingBottom = UDim.new(0, 10),
 			PaddingLeft = UDim.new(0, 10),
 			PaddingRight = UDim.new(0, 10),
 			PaddingTop = UDim.new(0, 10)
 		})
-		t.TextContainer = CreateElementFunction1(v4, config5, config6)
+		t.TextContainer = CreateElementFunction1(v4, config3, config4)
 		local v9: number = if IsUseStateResultMatch then 0.5 else 0
 		t.SendButton = ReactModule.createElement("TextButton", {
 			AnchorPoint = Vector2.new(1, 0),
@@ -1543,10 +1542,10 @@ end)(function(Frame)
 				Size = UDim2.new(0, 30, 0, 30)
 			})
 		})
-		config3.Container = CreateElementFunction4(v3, config4, t)
-		Element = CreateElementFunction3(v2, config2, config3)
+		config1.Container = CreateElementFunction4(v3, config2, t)
+		Element = CreateElementFunction3(v2, config, config1)
 	end
-	config1.Background = Element
+	config6.Background = Element
 	
-	return CreateElementFunction2(v1, config, config1)
+	return CreateElementFunction2(v1, config5, config6)
 end)))

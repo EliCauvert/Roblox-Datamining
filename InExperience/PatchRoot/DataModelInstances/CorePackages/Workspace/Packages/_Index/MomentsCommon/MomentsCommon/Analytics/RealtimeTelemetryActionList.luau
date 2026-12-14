@@ -1,8 +1,10 @@
 ﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
-local SocialLuaAnalyticsModule = require(MomentsCommon.Parent.SocialLuaAnalytics)
+local Parent = MomentsCommon.Parent
+local SocialLuaAnalyticsModule = require(Parent.SocialLuaAnalytics)
 local SupportedTelemetryBackends = SocialLuaAnalyticsModule.Analytics.Enums.SupportedTelemetryBackends
 local RealtimeEventNamesModule = require(script.Parent.RealtimeEventNames)
 local FFlagMomentsParentTimeLimitModule = require(MomentsCommon.Flags.FFlagMomentsParentTimeLimit)
+local FFlagMomentsAvatarTelemetryParity = require(Parent.SharedFlags).FFlagMomentsAvatarTelemetryParity
 local Telemetry = SocialLuaAnalyticsModule.Telemetry
 local config = {
 	watch_tab = "watch_tab",
@@ -116,7 +118,8 @@ local _ = function(p1)
 end
 
 local _ = function(p1)
-	return if p1 == "screenshot" or p1 == "video" then p1 else "unknown"
+	-- upvalues: FFlagMomentsAvatarTelemetryParity (copy)
+	return if FFlagMomentsAvatarTelemetryParity and p1 == "avatar" then "avatar" elseif p1 == "screenshot" or p1 == "video" then p1 else "unknown"
 end
 
 local _ = function(p1)
@@ -525,19 +528,20 @@ return {
 		}
 	}),
 	[RealtimeEventNamesModule.MomentsPublishedByCaptureType] = Telemetry.new({
-		description = "Counts published moments by bounded capture type (screenshot/video).",
 		throttlingThousandths = 10000,
 		name = RealtimeEventNamesModule.MomentsPublishedByCaptureType,
+		description = if FFlagMomentsAvatarTelemetryParity then "Counts publish taps by bounded media kind." else "Counts published moments by bounded capture type (screenshot/video).",
 		lastUpdated = { 2026, 8, 5 },
 		backendsList = {
 			{
 				incrementValue = 1,
 				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
 				format = function(p1)
+					-- upvalues: FFlagMomentsAvatarTelemetryParity (copy)
 					local CaptureType = p1.captureType
 					
 					return {
-						captureType = if CaptureType == "screenshot" or CaptureType == "video" then CaptureType else "unknown"
+						captureType = if FFlagMomentsAvatarTelemetryParity and CaptureType == "avatar" then "avatar" elseif CaptureType == "screenshot" or CaptureType == "video" then CaptureType else "unknown"
 					}
 				end
 			}

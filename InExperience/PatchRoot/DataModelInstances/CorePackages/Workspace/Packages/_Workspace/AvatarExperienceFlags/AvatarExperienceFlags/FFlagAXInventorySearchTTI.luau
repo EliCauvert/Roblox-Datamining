@@ -1,0 +1,3 @@
+﻿local FFlagAXTTIEditorEnableMilestonesModule = require(script.Parent.FFlagAXTTIEditorEnableMilestones)
+
+return game:DefineFastFlag("AXInventorySearchTTI", false) and FFlagAXTTIEditorEnableMilestonesModule

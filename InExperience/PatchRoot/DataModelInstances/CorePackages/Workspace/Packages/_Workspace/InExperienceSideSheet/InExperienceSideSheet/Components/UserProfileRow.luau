@@ -5,10 +5,9 @@ local ProfileCardModule = require(Parent.ProfileCard)
 local ReactModule = require(Parent.React)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local View = require(Parent.Foundation).View
-local FFlagEnableBlackbirdCheck = SharedFlagsModule.FFlagEnableBlackbirdCheck
 local FFlagFlyoutSidePanelUseProfileFrameThumbnail = SharedFlagsModule.FFlagFlyoutSidePanelUseProfileFrameThumbnail
 local UnibarListModule = require(InExperienceSideSheet.Components.UnibarList)
-local ReadHasRobloxSubscriptionLuaEngineFeature = FFlagEnableBlackbirdCheck and game:GetEngineFeature("ReadHasRobloxSubscriptionLua")
+local ReadHasRobloxSubscriptionLuaEngineFeature = game:GetEngineFeature("ReadHasRobloxSubscriptionLua")
 local List = if ReadHasRobloxSubscriptionLuaEngineFeature then {
 	"Name",
 	"DisplayName",
@@ -113,7 +112,7 @@ local function useLocalUser()
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: useLocalUser (copy), ReactModule (copy), View (copy), ProfileCardModule (copy), FFlagEnableBlackbirdCheck (copy), FFlagFlyoutSidePanelUseProfileFrameThumbnail (copy), UnibarListModule (copy)
+	-- upvalues: useLocalUser (copy), ReactModule (copy), View (copy), ProfileCardModule (copy), FFlagFlyoutSidePanelUseProfileFrameThumbnail (copy), UnibarListModule (copy)
 	local UseLocalUserResult, UseLocalUserResult2 = useLocalUser()
 	
 	return ReactModule.createElement(View, {
@@ -126,7 +125,7 @@ return ReactModule.memo(function(p1)
 				layoutOrder = 0,
 				isCompact = true,
 				localUserModel = UseLocalUserResult,
-				isRobloxSubscriber = if FFlagEnableBlackbirdCheck then UseLocalUserResult2 else nil,
+				isRobloxSubscriber = UseLocalUserResult2,
 				useProfileFrameThumbnail = FFlagFlyoutSidePanelUseProfileFrameThumbnail
 			})
 		}),

@@ -28,7 +28,6 @@ local ContentType = require(Parent.UnifiedLogging).ContentType
 local RoactAnalyticsCommonGameEvents = require(Parent.RoactServiceTags).RoactAnalyticsCommonGameEvents
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
 local SharedFlagsModule = require(Parent.SharedFlags)
-local ProfilePlatformFavoritesNavigateToWebV2 = game:DefineFastFlag("ProfilePlatformFavoritesNavigateToWeb_V2", false)
 local ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics = game:DefineFastFlag("ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics", false)
 local FFlagProfilePlatformFavoritesEnableGameDetailAnalytics = SharedFlagsModule.FFlagProfilePlatformFavoritesEnableGameDetailAnalytics
 local FFlagProfilePlatformEnableImpressions = require(Parent.SharedFlags).FFlagProfilePlatformEnableImpressions
@@ -77,33 +76,31 @@ local function useFavoriteExperiences(_)
 end
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), UseProfileWrapperContextModule (copy), ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics (copy), UseProfileAnalyticsContextModule (copy), FFlagProfilePlatformEnableImpressions (copy), UseGenerateImpressionsTagModule (copy), EnumsModule (copy), UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), EventNamesModule (copy), ProfilePlatformFavoritesNavigateToWebV2 (copy), AppPage (copy), Url (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), getSquareExperienceTileHeight (copy), useFavoriteExperiences (copy), FFlagProfilePlatformFavoritesEnableGameDetailAnalytics (copy), UseRoactServiceFunction (copy), RoactAnalyticsCommonGameEvents (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (copy), UseRenderExperienceTileModule (copy), UseRenderExperienceTileDEPRECATEDModule (copy), FormatExperienceDetailsForImpressionsModule (copy), UseSendItemImpressionsModule (copy), ContentType (copy), CryoModule (copy), SquareCollectionGridViewModule (copy)
+	-- upvalues: UseDispatchFunction (copy), UseProfileWrapperContextModule (copy), ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics (copy), UseProfileAnalyticsContextModule (copy), FFlagProfilePlatformEnableImpressions (copy), UseGenerateImpressionsTagModule (copy), EnumsModule (copy), UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), EventNamesModule (copy), AppPage (copy), Url (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), getSquareExperienceTileHeight (copy), useFavoriteExperiences (copy), FFlagProfilePlatformFavoritesEnableGameDetailAnalytics (copy), UseRoactServiceFunction (copy), RoactAnalyticsCommonGameEvents (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (copy), UseRenderExperienceTileModule (copy), UseRenderExperienceTileDEPRECATEDModule (copy), FormatExperienceDetailsForImpressionsModule (copy), UseSendItemImpressionsModule (copy), ContentType (copy), CryoModule (copy), SquareCollectionGridViewModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseProfileAnalyticsContextModuleResult = if ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics then UseProfileAnalyticsContextModule() else nil
 	local UseGenerateImpressionsTagModuleResult = if FFlagProfilePlatformEnableImpressions then UseGenerateImpressionsTagModule(EnumsModule.Components.FavoriteExperiences) else nil
 	local ProfileId = UseProfileWrapperContextModule().profileId
 	local UseLocalizationResult = UseLocalizationFunction({ title = TextKeysModule.Favorites })
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics (upval), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), ProfilePlatformFavoritesNavigateToWebV2 (upval), AppPage (upval), Url (upval), ProfileId (copy), TextKeysModule (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
+		-- upvalues: ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics (upval), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), AppPage (upval), Url (upval), ProfileId (copy), TextKeysModule (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval)
 		if ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics and UseProfileAnalyticsContextModuleResult then
 			UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.FavoriteExperienceSeeAll)
 		end
-		if ProfilePlatformFavoritesNavigateToWebV2 then
-			local config = {
-				name = AppPage.GenericWebPage,
-				detail = string.format("%susers/%s/favorites#!/places", Url.BASE_URL, ProfileId),
-				extraProps = { titleKey = TextKeysModule.Favorites }
-			}
+		local config = {
+			name = AppPage.GenericWebPage,
+			detail = string.format("%susers/%s/favorites#!/places", Url.BASE_URL, ProfileId),
+			extraProps = { titleKey = TextKeysModule.Favorites }
+		}
+		
+		if FFlagSignalsNavP3Dispatch then
+			NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
 			
-			if FFlagSignalsNavP3Dispatch then
-				NavigationCommands.down(NavigationCommands.fromLegacyPage(config))
-				
-				return
-			end
+			return
+		else
 			UseDispatchResult(NavigateDownFunction(config, nil))
 		end
 	end, if ProfilePlatformFavoritesEnableProfilePlatformClickAnalytics then { ProfileId, UseProfileAnalyticsContextModuleResult } else nil)
-	local NoProfilePlatformFavoritesNavigateToWebV2 = not ProfilePlatformFavoritesNavigateToWebV2
 	local UseFavoriteExperiencesResult = useFavoriteExperiences(ProfileId)
 	local UseRoactServiceResult = if FFlagProfilePlatformFavoritesEnableGameDetailAnalytics then UseRoactServiceFunction(RoactAnalyticsCommonGameEvents) else nil
 	local UseResult1 = ReactModule.useCallback(function(p2, PositionInComponent, p3)
@@ -132,7 +129,6 @@ return function(p1)
 	
 	return if CryoModule.isEmpty(UseFavoriteExperiencesResult) then nil else ReactModule.createElement(SquareCollectionGridViewModule, {
 		getItemHeight = getSquareExperienceTileHeight,
-		hideHeaderButton = NoProfilePlatformFavoritesNavigateToWebV2,
 		items = UseFavoriteExperiencesResult,
 		layoutOrder = p1.layoutOrder,
 		onActivateHeader = UseResult,

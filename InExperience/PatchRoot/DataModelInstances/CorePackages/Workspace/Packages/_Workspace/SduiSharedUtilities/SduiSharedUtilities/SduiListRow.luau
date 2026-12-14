@@ -7,13 +7,12 @@ local PageContext = require(Parent.AppPageShell).PageContext
 local GetSduiComponentWrapperFunction = require(Parent.SduiCoreSystem).getSduiComponentWrapper
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagSduiCollectionGridRevealRows = SharedFlagsModule.FFlagSduiCollectionGridRevealRows
-local FFlagAppPageShellScrollToTopFocus = SharedFlagsModule.FFlagAppPageShellScrollToTopFocus
 local FFlagLuaAppSduiHomeFriendCarousel = SharedFlagsModule.FFlagLuaAppSduiHomeFriendCarousel
 local SduiFeedItemModule = require(SduiSharedUtilities.SduiFeedItem)
 local SduiVerticalFeedRulesModule = require(SduiSharedUtilities.SduiVerticalFeedRules)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), PageContext (copy), SduiVerticalFeedRulesModule (copy), FFlagSduiCollectionGridRevealRows (copy), FFlagAppPageShellScrollToTopFocus (copy), Constants (copy), FFlagLuaAppSduiHomeFriendCarousel (copy), SduiFeedItemModule (copy), GetSduiComponentWrapperFunction (copy)
+	-- upvalues: ReactModule (copy), PageContext (copy), SduiVerticalFeedRulesModule (copy), FFlagSduiCollectionGridRevealRows (copy), Constants (copy), FFlagLuaAppSduiHomeFriendCarousel (copy), SduiFeedItemModule (copy), GetSduiComponentWrapperFunction (copy)
 	local UseContextResult = ReactModule.useContext(PageContext)
 	local Config = p1.config
 	local Index = p1.index
@@ -28,7 +27,7 @@ return ReactModule.memo(function(p1)
 		impressionsTag = p1.impressionsTag,
 		selectionBehaviorLeft = p1.selectionBehaviorLeft,
 		selectionBehaviorRight = p1.selectionBehaviorRight,
-		defaultFocusRef = if FFlagAppPageShellScrollToTopFocus and Index == 1 then p1.defaultFocusRef else nil
+		defaultFocusRef = if Index == 1 then p1.defaultFocusRef else nil
 	}, {
 		Wrapper = ReactModule.createElement(GetSduiComponentWrapperFunction(Config), {
 			debugName = p1.debugName,
@@ -39,12 +38,12 @@ return ReactModule.memo(function(p1)
 				return SduiVerticalFeedRulesModule.getChildLocalAnalyticsData(Index, ComponentType)
 			end, { Index, ComponentType }),
 			extraLocalProps = ReactModule.useMemo(function()
-				-- upvalues: StartRowGetter (copy), Index (copy), FFlagSduiCollectionGridRevealRows (upval), Config (copy), FFlagAppPageShellScrollToTopFocus (upval), Constants (upval), UseContextResult (copy), FFlagLuaAppSduiHomeFriendCarousel (upval), RefreshSignal (copy)
+				-- upvalues: StartRowGetter (copy), Index (copy), FFlagSduiCollectionGridRevealRows (upval), Config (copy), Constants (upval), UseContextResult (copy), FFlagLuaAppSduiHomeFriendCarousel (upval), RefreshSignal (copy)
 				return {
 					startRow = if StartRowGetter == nil then Index else nil,
 					setDisplayedRowCount = if FFlagSduiCollectionGridRevealRows then Config.setDisplayedRowCount else nil,
 					index = Index,
-					selectionOrderBase = if FFlagAppPageShellScrollToTopFocus then Constants.SORT_SELECTION_ORDER_BASE + Index * Constants.SORT_INDEX_SELECTION_ORDER_MULTIPLIER else nil,
+					selectionOrderBase = Constants.SORT_SELECTION_ORDER_BASE + Index * Constants.SORT_INDEX_SELECTION_ORDER_MULTIPLIER,
 					verticalScrollingFrameRef = UseContextResult.verticalScrollingFrameRef,
 					scrollViewPositionChangedSignal = UseContextResult.scrollViewPositionChangedSignal,
 					refreshSignal = if FFlagLuaAppSduiHomeFriendCarousel then RefreshSignal else nil

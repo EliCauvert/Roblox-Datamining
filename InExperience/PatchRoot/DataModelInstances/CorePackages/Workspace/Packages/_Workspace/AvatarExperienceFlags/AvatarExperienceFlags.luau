@@ -18,6 +18,7 @@
 	FFlagMeProfileEntryTooltipVerticalCenter = require(script.FFlagMeProfileEntryTooltipVerticalCenter),
 	FFlagAXAddManageOutfitClickTracking = require(script.FFlagAXAddManageOutfitClickTracking),
 	FFlagAXFavoritesManagerNavEntry = require(script.FFlagAXFavoritesManagerNavEntry),
+	FFlagAXFavoritesSavedAnalytics = require(script.FFlagAXFavoritesSavedAnalytics),
 	FFlagAXItemCardComponentsMemo = require(script.FFlagAXItemCardComponentsMemo),
 	FFlagAXItemCardTitleMaxLines = require(script.FFlagAXItemCardTitleMaxLines),
 	FFlagAXMemoizeEquippedLayeredMakeupAssets = require(script.FFlagAXMemoizeEquippedLayeredMakeupAssets),
@@ -194,6 +195,7 @@
 	FFlagAXInventorySearchRestoreSelection = require(script.FFlagAXInventorySearchRestoreSelection),
 	FFlagAXInventorySearchSendAllTabCategories = require(script.FFlagAXInventorySearchSendAllTabCategories),
 	FFlagAXInventorySearchUnifiedLogging = require(script.FFlagAXInventorySearchUnifiedLogging),
+	FFlagAXInventorySearchTTI = require(script.FFlagAXInventorySearchTTI),
 	FFlagAXFavoritesSavedLogging = require(script.FFlagAXFavoritesSavedLogging),
 	FFlagAXDurablesFooter = require(script.FFlagAXDurablesFooter),
 	FFlagAXTimedOptionsPopoverSkipFocusOnCursor = require(script.FFlagAXTimedOptionsPopoverSkipFocusOnCursor),
@@ -494,6 +496,10 @@
 	FFlagAXSduiSeeAllResponsiveColumns = require(script.FFlagAXSduiSeeAllResponsiveColumns),
 	FFlagAXDeferSeeAllBreakpointRefetch = require(script.FFlagAXDeferSeeAllBreakpointRefetch),
 	FFlagAXRestoreSduiSeeAllOnRemount = require(script.FFlagAXRestoreSduiSeeAllOnRemount),
+	FFlagAXGetAvatarV4 = require(script.FFlagAXGetAvatarV4),
+	FFlagAXGetOutfitNameV4 = require(script.FFlagAXGetOutfitNameV4),
+	FFlagAXCreateMakeupLookOutfitsV4 = require(script.FFlagAXCreateMakeupLookOutfitsV4),
+	FFlagAXPPEFetchConfigV4 = require(script.FFlagAXPPEFetchConfigV4),
 	FFlagAXSduiCatalogFeedTopSpacer = require(script.FFlagAXSduiCatalogFeedTopSpacer),
 	FFlagAXSduiCatalogFeedDisableTopSpacer = require(script.FFlagAXSduiCatalogFeedDisableTopSpacer)
 }

@@ -10,7 +10,6 @@ local AdvanceHistoryScrollModule = require(script.Parent.advanceHistoryScroll)
 local UseStyleFunction = require(Parent.UIBlox).Core.Style.useStyle
 local DebounceModule = require(ExpChat.ChatWindow.Helpers.debounce)
 local GetFFlagExpChatSendWindowScrollEventModule = require(ExpChat.Flags.getFFlagExpChatSendWindowScrollEvent)
-local FFlagExpChatLimitScrollingV2WindowModule = require(ExpChat.Flags.FFlagExpChatLimitScrollingV2Window)
 local FFlagExpChatScrollbarInsetModule = require(ExpChat.Flags.FFlagExpChatScrollbarInset)
 local FFlagExpChatRenderHistoricalMessagesModule = require(ExpChat.Flags.FFlagExpChatRenderHistoricalMessages)
 local ExpChatPerfTracker = require(Parent.ChatUIPrimitives).Telemetry.ExpChatPerfTracker
@@ -37,7 +36,7 @@ local Callback = DebounceModule(function()
 end, (game:DefineFastInt("ExpChatWindowScrollV3Debounce", 0)))
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseStyleFunction (copy), ReactModule (copy), SignalsReactModule (copy), UserInputService (copy), ExpChatPerfTracker (copy), FFlagExpChatPerfTrackerTabName (copy), ExpChatScrollLockThresholdRatio (copy), GetFFlagExpChatSendWindowScrollEventModule (copy), Callback (copy), FFlagExpChatRenderHistoricalMessagesModule (copy), AdvanceHistoryScrollModule (copy), ConfigModule (copy), FFlagExpChatScrollbarInsetModule (copy), FFlagExpChatLimitScrollingV2WindowModule (copy)
+	-- upvalues: UseStyleFunction (copy), ReactModule (copy), SignalsReactModule (copy), UserInputService (copy), ExpChatPerfTracker (copy), FFlagExpChatPerfTrackerTabName (copy), ExpChatScrollLockThresholdRatio (copy), GetFFlagExpChatSendWindowScrollEventModule (copy), Callback (copy), FFlagExpChatRenderHistoricalMessagesModule (copy), AdvanceHistoryScrollModule (copy), ConfigModule (copy), FFlagExpChatScrollbarInsetModule (copy)
 	local Theme = UseStyleFunction().Theme
 	local UseRefResult = ReactModule.useRef(nil)
 	local IsScrollToTopOnReset = p1.scrollToTopOnReset == true
@@ -209,7 +208,7 @@ return ReactModule.memo(function(p1)
 			end),
 			ScrollBarThickness = ConfigModule.ChatWindowScrollBarThickness,
 			VerticalScrollBarInset = if FFlagExpChatScrollbarInsetModule then Enum.ScrollBarInset.Always else nil,
-			ScrollingDirection = if FFlagExpChatLimitScrollingV2WindowModule then Enum.ScrollingDirection.Y else nil,
+			ScrollingDirection = Enum.ScrollingDirection.Y,
 			Selectable = false,
 			BackgroundTransparency = 1,
 			Size = UDim2.fromScale(1, 1),
