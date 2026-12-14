@@ -182,6 +182,7 @@ Roblox.LangDynamic["Purchasing.RedeemGameCard"] = {
     "Description.FreeItemReceived": "Your code has been successfully redeemed and you've received a free item.",
     "Action.Equip": "Equip",
     "Heading.RedemptionTakingLonger": "Redemptions are taking longer than usual right now",
-    "Message.RedemptionTakingLonger": "We are processing your redemption. Your balance will update soon!"
+    "Message.RedemptionTakingLonger": "We are processing your redemption. Your balance will update soon!",
+    "Response.OutOfService": "Code redemption is temporarily unavailable. Please try again at a later time."
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Purchasing.RedeemGameCard");
