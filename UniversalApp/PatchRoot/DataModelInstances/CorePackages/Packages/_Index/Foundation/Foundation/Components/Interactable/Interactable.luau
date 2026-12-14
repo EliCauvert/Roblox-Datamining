@@ -1,4 +1,5 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -17,24 +18,39 @@ local _ = require(Foundation.Enums.StateLayerMode)
 local ControlStateModule = require(Foundation.Enums.ControlState)
 local config = { component = "ImageButton", isDisabled = false }
 local _Color3 = Color3.fromRGB(163, 162, 165)
+local list = {
+	function(p1)
+		return p1.Color3
+	end,
+	function(p1)
+		return p1.Transparency
+	end
+}
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), UseTokensModule (copy), UseCursorModule (copy), ControlStateModule (copy), _Color3 (copy), GetOriginalBackgroundStyleModule (copy), StateLayerAffordanceModule (copy), GetStateLayerStyleModule (copy), BlendColorsModule (copy), JoinBindablesModule (copy), UseGuiControlStateModule (copy), MapBindableModule (copy), DashModule (copy)
+	-- upvalues: ReactCompilerRuntimeModule (copy), WithDefaultsModule (copy), config (copy), ReactModule (copy), UseTokensModule (copy), UseCursorModule (copy), ControlStateModule (copy), _Color3 (copy), GetOriginalBackgroundStyleModule (copy), StateLayerAffordanceModule (copy), GetStateLayerStyleModule (copy), BlendColorsModule (copy), JoinBindablesModule (copy), UseGuiControlStateModule (copy), MapBindableModule (copy), list (copy), DashModule (copy)
+	local Frame = nil
+	local UseRefResult = nil
+	local UseTokensModuleResult = nil
+	local UseBindingResult = nil
+	local UseBindingResult2 = nil
+	local UseRefResult1 = nil
+	local UseMemoResult = nil
+	local UseResult = nil
+	local CResult = ReactCompilerRuntimeModule.c(3)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
-	local UseRefResult = ReactModule.useRef(nil)
-	local UseTokensModuleResult = UseTokensModule()
-	local UseCursorModuleResult = UseCursorModule(WithDefaultsModuleResult.cursor)
-	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(ControlStateModule.Initialize)
-	local UseRefResult1 = ReactModule.useRef(nil)
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: GetOriginalBackgroundStyleModule (upval), WithDefaultsModuleResult (copy)
-		return GetOriginalBackgroundStyleModule(WithDefaultsModuleResult.BackgroundColor3, WithDefaultsModuleResult.BackgroundTransparency)
-	end, {
-		WithDefaultsModuleResult.BackgroundColor3,
-		WithDefaultsModuleResult.BackgroundTransparency
-	})
-	local UseResult = ReactModule.useCallback(function(Default, p3, p4, None)
-		-- upvalues: ControlStateModule (upval), StateLayerAffordanceModule (upval), UseRefResult1 (copy), GetStateLayerStyleModule (upval), UseTokensModuleResult (copy), BlendColorsModule (upval)
+	Frame = WithDefaultsModuleResult
+	UseRefResult = ReactModule.useRef(nil)
+	UseTokensModuleResult = UseTokensModule()
+	local UseCursorModuleResult = UseCursorModule(Frame.cursor)
+	UseBindingResult, UseBindingResult2 = ReactModule.useBinding(ControlStateModule.Initialize)
+	UseRefResult1 = ReactModule.useRef(nil)
+	UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: GetOriginalBackgroundStyleModule (upval), Frame (ref)
+		return GetOriginalBackgroundStyleModule(Frame.BackgroundColor3, Frame.BackgroundTransparency)
+	end, { Frame.BackgroundColor3, Frame.BackgroundTransparency })
+	UseResult = ReactModule.useCallback(function(Default, p3, p4, None)
+		-- upvalues: ControlStateModule (upval), StateLayerAffordanceModule (upval), UseRefResult1 (ref), GetStateLayerStyleModule (upval), UseTokensModuleResult (ref), BlendColorsModule (upval)
 		if Default == ControlStateModule.Initialize or Default == ControlStateModule.Default or Default == ControlStateModule.Disabled or None == StateLayerAffordanceModule.None then
 			return p3
 		end
@@ -49,16 +65,16 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		return BlendColorsModule(config, (GetStateLayerStyleModule(UseTokensModuleResult, p4, Default)))
 	end, {
 		UseTokensModuleResult,
-		WithDefaultsModuleResult.BackgroundColor3,
-		WithDefaultsModuleResult.BackgroundTransparency
+		Frame.BackgroundColor3,
+		Frame.BackgroundTransparency
 	})
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: JoinBindablesModule (upval), UseBindingResult (copy), UseMemoResult (copy), WithDefaultsModuleResult (copy), UseResult (copy)
+		-- upvalues: JoinBindablesModule (upval), UseBindingResult (ref), UseMemoResult (ref), Frame (ref), UseResult (ref)
 		return JoinBindablesModule({
 			controlState = UseBindingResult,
 			backgroundStyle = UseMemoResult,
-			mode = if WithDefaultsModuleResult.stateLayer then WithDefaultsModuleResult.stateLayer.mode else nil,
-			affordance = if WithDefaultsModuleResult.stateLayer then WithDefaultsModuleResult.stateLayer.affordance else nil
+			mode = if Frame.stateLayer then Frame.stateLayer.mode else nil,
+			affordance = if Frame.stateLayer then Frame.stateLayer.affordance else nil
 		}, function(p3)
 			-- upvalues: UseResult (upval)
 			return UseResult(p3.controlState, p3.backgroundStyle, p3.mode, p3.affordance)
@@ -67,11 +83,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		UseMemoResult,
 		UseBindingResult,
 		UseResult,
-		if WithDefaultsModuleResult.stateLayer then WithDefaultsModuleResult.stateLayer.mode else nil,
-		if WithDefaultsModuleResult.stateLayer then WithDefaultsModuleResult.stateLayer.affordance else nil
+		if Frame.stateLayer then Frame.stateLayer.mode else nil,
+		if Frame.stateLayer then Frame.stateLayer.affordance else nil
 	})
 	local UseGuiControlStateModuleResult = UseGuiControlStateModule(UseRefResult, (ReactModule.useCallback(function(p3)
-		-- upvalues: UseBindingResult (copy), ControlStateModule (upval), UseRefResult (copy), _Color3 (upval), UseRefResult1 (copy), UseBindingResult2 (copy), WithDefaultsModuleResult (copy)
+		-- upvalues: UseBindingResult (ref), ControlStateModule (upval), UseRefResult (ref), _Color3 (upval), UseRefResult1 (ref), UseBindingResult2 (ref), Frame (ref)
 		if UseBindingResult:getValue() == ControlStateModule.Default and UseRefResult.current ~= nil then
 			local BackgroundColor3Styled = UseRefResult.current:GetStyled("BackgroundColor3")
 			local BackgroundTransparencyStyled = UseRefResult.current:GetStyled("BackgroundTransparency")
@@ -85,27 +101,23 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		end
 		UseBindingResult2(p3)
 		
-		if WithDefaultsModuleResult.onStateChanged ~= nil then
-			WithDefaultsModuleResult.onStateChanged(p3)
+		if Frame.onStateChanged ~= nil then
+			Frame.onStateChanged(p3)
 		end
-	end, { WithDefaultsModuleResult.onStateChanged })))
+	end, { Frame.onStateChanged })))
 	ReactModule.useImperativeHandle(p2, function()
-		-- upvalues: UseRefResult (copy)
+		-- upvalues: UseRefResult (ref)
 		return UseRefResult.current
 	end, {})
-	local UnionResult = DashModule.union(WithDefaultsModuleResult, {
-		BackgroundColor3 = MapBindableModule(UseMemoResult1, function(p3)
-			return p3.Color3
-		end),
-		BackgroundTransparency = MapBindableModule(UseMemoResult1, function(p3)
-			return p3.Transparency
-		end),
-		Active = not WithDefaultsModuleResult.isDisabled,
-		Interactable = not WithDefaultsModuleResult.isDisabled,
-		[ReactModule.Event.Activated] = if WithDefaultsModuleResult.isDisabled then nil else WithDefaultsModuleResult.onActivated,
-		[ReactModule.Event.SecondaryActivated] = if WithDefaultsModuleResult.isDisabled then nil else WithDefaultsModuleResult.onSecondaryActivated,
+	local UnionResult = DashModule.union(Frame, {
+		BackgroundColor3 = MapBindableModule(UseMemoResult1, list[1]),
+		BackgroundTransparency = MapBindableModule(UseMemoResult1, list[2]),
+		Active = not Frame.isDisabled,
+		Interactable = not Frame.isDisabled,
+		[ReactModule.Event.Activated] = if Frame.isDisabled then nil else Frame.onActivated,
+		[ReactModule.Event.SecondaryActivated] = if Frame.isDisabled then nil else Frame.onSecondaryActivated,
 		ref = UseGuiControlStateModuleResult,
-		SelectionImageObject = WithDefaultsModuleResult.SelectionImageObject or UseCursorModuleResult
+		SelectionImageObject = Frame.SelectionImageObject or UseCursorModuleResult
 	})
 	UnionResult.component = nil
 	UnionResult.isDisabled = nil
@@ -114,6 +126,15 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	UnionResult.onStateChanged = nil
 	UnionResult.stateLayer = nil
 	UnionResult.cursor = nil
+	local Component = Frame.component
+	local Component1 = WithDefaultsModuleResult.component
+	local CResultEntry = CResult[3]
 	
-	return ReactModule.createElement(WithDefaultsModuleResult.component, UnionResult)
+	if CResult[1] ~= Component1 or CResult[2] ~= UnionResult then
+		CResultEntry = ReactModule.createElement(Component, UnionResult)
+		CResult[1] = Component1
+		CResult[2] = UnionResult
+		CResult[3] = CResultEntry
+	end
+	return CResultEntry
 end))

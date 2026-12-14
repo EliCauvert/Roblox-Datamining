@@ -1,1 +1,1 @@
-﻿return { Medium = "Medium", Small = "Small", XSmall = "XSmall" }
+﻿return { Medium = "Medium", Small = "Small" }

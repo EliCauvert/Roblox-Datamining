@@ -1,4 +1,5 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -9,17 +10,30 @@ local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local config = { size = 1, testId = "--foundation-grid--cell" }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), DashModule (copy), ReactModule (copy), GetGridSizeTagModule (copy), ViewModule (copy)
+	-- upvalues: ReactCompilerRuntimeModule (copy), WithDefaultsModule (copy), config (copy), DashModule (copy), ReactModule (copy), GetGridSizeTagModule (copy), ViewModule (copy)
+	local WithDefaultsModuleResult1 = nil
+	local CResult = ReactCompilerRuntimeModule.c(3)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
-	
-	return ReactModule.createElement(ViewModule, DashModule.assign(DashModule.omit(WithDefaultsModuleResult, { "size" }), {
+	WithDefaultsModuleResult1 = WithDefaultsModuleResult
+	local AssignResult = DashModule.assign(DashModule.omit(WithDefaultsModuleResult1, { "size" }), {
 		tag = table.concat({
 			ReactModule.useMemo(function()
-				-- upvalues: GetGridSizeTagModule (upval), WithDefaultsModuleResult (copy)
-				return GetGridSizeTagModule(WithDefaultsModuleResult.size)
-			end, { WithDefaultsModuleResult.size }),
-			WithDefaultsModuleResult.tag
+				-- upvalues: GetGridSizeTagModule (upval), WithDefaultsModuleResult1 (ref)
+				return GetGridSizeTagModule(WithDefaultsModuleResult1.size)
+			end, { WithDefaultsModuleResult1.size }),
+			WithDefaultsModuleResult1.tag
 		}, " "),
 		ref = Ref
-	}), WithDefaultsModuleResult.children)
+	})
+	local Children = WithDefaultsModuleResult1.children
+	local Children1 = WithDefaultsModuleResult.children
+	local CResultEntry = CResult[3]
+	
+	if CResult[1] ~= Children1 or CResult[2] ~= AssignResult then
+		CResultEntry = ReactModule.createElement(ViewModule, AssignResult, Children)
+		CResult[1] = Children1
+		CResult[2] = AssignResult
+		CResult[3] = CResultEntry
+	end
+	return CResultEntry
 end))

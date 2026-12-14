@@ -1,4 +1,5 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ImageModule = require(Foundation.Components.Image)
 local StateLayerAffordanceModule = require(Foundation.Enums.StateLayerAffordance)
@@ -65,26 +66,50 @@ local function BottomRowSwatches(p1)
 	return ReactModule.createElement(ViewModule, { tag = "size-full", ref = UseRefResult }, Elements)
 end
 
-return function(p2)
-	-- upvalues: UseTokensModule (copy), ReactModule (copy), BrickColorConstantsModule (copy), calculateGridRadius (copy), ImageModule (copy), ViewModule (copy), WithCommonPropsModule (copy), StateLayerAffordanceModule (copy), BottomRowSwatches (copy)
-	local UseTokensModuleResult = UseTokensModule()
-	local Size200 = UseTokensModuleResult.Size.Size_200
-	local Size350 = UseTokensModuleResult.Size.Size_350
-	local Size400 = UseTokensModuleResult.Size.Size_400
-	local Size100 = UseTokensModuleResult.Size.Size_100
-	local Size350_1 = UseTokensModuleResult.Size.Size_350
-	local Size400_1 = UseTokensModuleResult.Size.Size_400
-	local Size200_1 = UseTokensModuleResult.Size.Size_200
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: BrickColorConstantsModule (upval)
+local StateLayers = {
+	function()
+		-- upvalues: BrickColorConstantsModule (copy)
 		return BrickColorConstantsModule.MAIN
-	end, {})
-	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: BrickColorConstantsModule (upval)
+	end,
+	function()
+		-- upvalues: BrickColorConstantsModule (copy)
 		return BrickColorConstantsModule.BOTTOM
-	end, {})
-	local UseMemoResult2 = ReactModule.useMemo(function(): number
-		-- upvalues: calculateGridRadius (upval), UseMemoResult (copy)
+	end,
+	false,
+	false
+}
+
+return function(p2)
+	-- upvalues: ReactCompilerRuntimeModule (copy), UseTokensModule (copy), ReactModule (copy), StateLayers (copy), calculateGridRadius (copy), ImageModule (copy), StateLayerAffordanceModule (copy), WithCommonPropsModule (copy), ViewModule (copy), BottomRowSwatches (copy)
+	local v1 = nil
+	local UseTokensModuleResult1 = nil
+	local Size200 = nil
+	local Size350 = nil
+	local Size400 = nil
+	local Size100 = nil
+	local Size200_1 = nil
+	local UseMemoResult = nil
+	local Colors = nil
+	local UseMemoResult2 = nil
+	local UseMemoResult3 = nil
+	local UseMemoResult2_1 = nil
+	local UseResult2 = nil
+	local CResult = ReactCompilerRuntimeModule.c(11)
+	v1 = p2
+	local UseTokensModuleResult = UseTokensModule()
+	UseTokensModuleResult1 = UseTokensModuleResult
+	Size200 = UseTokensModuleResult1.Size.Size_200
+	Size350 = UseTokensModuleResult1.Size.Size_350
+	Size400 = UseTokensModuleResult1.Size.Size_400
+	Size100 = UseTokensModuleResult1.Size.Size_100
+	local Size350_1 = UseTokensModuleResult1.Size.Size_350
+	local Size400_1 = UseTokensModuleResult1.Size.Size_400
+	Size200_1 = UseTokensModuleResult1.Size.Size_200
+	UseMemoResult = ReactModule.useMemo(StateLayers[1], {})
+	local UseMemoResult1 = ReactModule.useMemo(StateLayers[2], {})
+	Colors = UseMemoResult1
+	UseMemoResult2 = ReactModule.useMemo(function(): number
+		-- upvalues: calculateGridRadius (upval), UseMemoResult (ref)
 		local GridRadius: number = calculateGridRadius(#UseMemoResult)
 		
 		if GridRadius < 3 then
@@ -95,19 +120,21 @@ return function(p2)
 			return GridRadius
 		end
 	end, {})
-	local UseMemoResult3, UseMemoResult2_1 = ReactModule.useMemo(function()
-		-- upvalues: UseMemoResult2 (copy), Size200 (copy), UseMemoResult (copy), Size350 (copy), Size400 (copy)
+	UseMemoResult3, UseMemoResult2_1 = ReactModule.useMemo(function()
+		-- upvalues: UseMemoResult2 (ref), Size200 (ref), UseMemoResult (ref), Size350 (ref), Size400 (ref)
 		local List = {}
 		local Count = 1
+		local UseMemoResult1: number = UseMemoResult2
 		local NewSize = Size200 + 1
+		local Size: number = Size200
 		local Rounded = math.round(NewSize * 1.5)
 		
-		for i = 0, UseMemoResult2 - 1 do
-			for i1 = 0, 2 * UseMemoResult2 - 1 - 1 do
-				if math.abs(math.floor(UseMemoResult2 / 2) - i) + math.abs(math.floor((2 * UseMemoResult2 - 1) / 2) - i1) < UseMemoResult2 and i % 2 == i1 % 2 and Count <= #UseMemoResult then
+		for i = 0, UseMemoResult1 - 1 do
+			for i1 = 0, 2 * UseMemoResult1 - 1 - 1 do
+				if math.abs(math.floor(UseMemoResult1 / 2) - i) + math.abs(math.floor((2 * UseMemoResult1 - 1) / 2) - i1) < UseMemoResult1 and i % 2 == i1 % 2 and Count <= #UseMemoResult then
 					table.insert(List, {
 						brickColor = UseMemoResult[Count],
-						x = Size200 * i1,
+						x = Size * i1,
 						y = if Rounded then Rounded * i else math.round(NewSize * 1.5 * i)
 					})
 					Count += 1
@@ -131,11 +158,58 @@ return function(p2)
 			offset = Vector2.new(X, Y)
 		}
 	end, {
-		UseMemoResult2, Size200, UseMemoResult, UseMemoResult1,
-		UseTokensModuleResult.Size.Size_100, UseTokensModuleResult.Size.Size_50
+		UseMemoResult2, Size200, UseMemoResult, Colors,
+		UseTokensModuleResult1.Size.Size_100, UseTokensModuleResult1.Size.Size_50
 	})
-	local UseResult = ReactModule.useCallback(function(Vector, p3)
-		-- upvalues: UseMemoResult2_1 (copy), ReactModule (upval), ImageModule (upval), Size350 (copy), Size200_1 (copy), Size400 (copy), UseTokensModuleResult (copy)
+	local UseResult = ReactModule.useCallback(function(Frame: Frame, Input)
+		-- upvalues: UseMemoResult2_1 (ref), UseMemoResult3 (ref), Size200 (ref), v1 (ref)
+		if Input.UserInputType == Enum.UserInputType.MouseButton1 then
+			local v2 = nil
+			local v3 = 1e999
+			local NewX = Input.Position.X - Frame.AbsolutePosition.X + UseMemoResult2_1.offset.X
+			local NewY = Input.Position.Y - Frame.AbsolutePosition.Y + UseMemoResult2_1.offset.Y
+			
+			for _, value in UseMemoResult3 do
+				local NewNewX = (NewX - value.x) ^ 2 + (NewY - value.y) ^ 2
+				
+				if NewNewX < v3 then
+					v3 = NewNewX
+					v2 = value
+				end
+			end
+			if v2 and v3 < Size200 * Size200 then
+				v1.onBrickColorChanged(v2.brickColor)
+				
+				if v1.onColorChanged then
+					v1.onColorChanged(v2.brickColor.Color)
+				end
+			end
+		end
+	end, {
+		UseMemoResult3,
+		UseMemoResult2_1,
+		Size200,
+		v1.onBrickColorChanged,
+		v1.onColorChanged
+	})
+	local UseResult1 = ReactModule.useCallback(function(Frame: Frame, Input)
+		-- upvalues: Size100 (ref), Colors (ref), v1 (ref)
+		if Input.UserInputType == Enum.UserInputType.MouseButton1 then
+			local XDelta = Frame.AbsoluteSize.X - 2 * Size100
+			local XDelta1 = Input.Position.X - Frame.AbsolutePosition.X - Size100
+			
+			if XDelta1 >= 0 and XDelta1 <= XDelta then
+				local Color = Colors[math.clamp(math.floor(XDelta1 / XDelta * #Colors) + 1, 1, #Colors)]
+				v1.onBrickColorChanged(Color)
+				
+				if v1.onColorChanged then
+					v1.onColorChanged(Color.Color)
+				end
+			end
+		end
+	end, { Colors, v1.onBrickColorChanged, v1.onColorChanged })
+	UseResult2 = ReactModule.useCallback(function(Vector, p3)
+		-- upvalues: UseMemoResult2_1 (ref), ReactModule (upval), ImageModule (upval), Size350 (ref), Size200_1 (ref), Size400 (ref), UseTokensModuleResult1 (ref)
 		local _UDim2 = UDim2.fromOffset(Vector.x - UseMemoResult2_1.offset.X, Vector.y - UseMemoResult2_1.offset.Y)
 		local t = {}
 		
@@ -146,7 +220,7 @@ return function(p2)
 				Size = UDim2.fromOffset(Size350 + Size200_1, Size400 + Size200_1),
 				Position = _UDim2,
 				AnchorPoint = Vector2.new(0.5, 0.5),
-				imageStyle = UseTokensModuleResult.Color.System.Emphasis
+				imageStyle = UseTokensModuleResult1.Color.System.Emphasis
 			})
 		end
 		t.hexagon = ReactModule.createElement(ImageModule, {
@@ -164,90 +238,79 @@ return function(p2)
 		UseMemoResult2_1.offset.Y,
 		Size350,
 		Size400,
-		UseTokensModuleResult
+		UseTokensModuleResult1
 	})
+	local StateLayer = StateLayers[3]
 	
-	return ReactModule.createElement(ViewModule, WithCommonPropsModule(p2, { tag = "col align-x-center gap-small size-full-0 auto-y" }), {
-		ColorGrid = ReactModule.createElement(ViewModule, {
-			LayoutOrder = 1,
-			Size = UDim2.fromOffset(UseMemoResult2_1.width, UseMemoResult2_1.height),
-			onActivated = ReactModule.useCallback(function(Frame: Frame, Input)
-				-- upvalues: UseMemoResult2_1 (copy), UseMemoResult3 (copy), Size200 (copy), p2 (copy)
-				if Input.UserInputType == Enum.UserInputType.MouseButton1 then
-					local v1 = nil
-					local v2 = 1e999
-					local NewX = Input.Position.X - Frame.AbsolutePosition.X + UseMemoResult2_1.offset.X
-					local NewY = Input.Position.Y - Frame.AbsolutePosition.Y + UseMemoResult2_1.offset.Y
-					
-					for _, value in UseMemoResult3 do
-						local NewNewX = (NewX - value.x) ^ 2 + (NewY - value.y) ^ 2
-						
-						if NewNewX < v2 then
-							v2 = NewNewX
-							v1 = value
-						end
-					end
-					if v1 and v2 < Size200 * Size200 then
-						p2.onBrickColorChanged(v1.brickColor)
-						
-						if p2.onColorChanged then
-							p2.onColorChanged(v1.brickColor.Color)
-						end
-					end
-				end
-			end, {
-				UseMemoResult3,
-				UseMemoResult2_1,
-				Size200,
-				p2.onBrickColorChanged,
-				p2.onColorChanged
-			}),
-			stateLayer = { affordance = StateLayerAffordanceModule.None }
-		}, (ReactModule.useCallback(function()
-			-- upvalues: p2 (copy), UseMemoResult3 (copy), UseResult (copy)
-			local t = {}
-			local Value = p2.selectedColor and p2.selectedColor:getValue() or nil
-			for i, value in UseMemoResult3 do
-				local IsValueMatch: boolean = Value ~= nil and Value == value.brickColor.Color
-				for i1, value1 in UseResult(value, IsValueMatch) do
-					t[`{i1}_{i}`] = value1
-				end
+	if StateLayer == false then
+		StateLayer = { affordance = StateLayerAffordanceModule.None }
+		StateLayers[3] = StateLayer
+	end
+	local UseResult3 = ReactModule.useCallback(function()
+		-- upvalues: v1 (ref), UseMemoResult3 (ref), UseResult2 (ref)
+		local t = {}
+		local Value = v1.selectedColor and v1.selectedColor:getValue() or nil
+		for i, value in UseMemoResult3 do
+			local IsValueMatch: boolean = Value ~= nil and Value == value.brickColor.Color
+			for i1, value1 in UseResult2(value, IsValueMatch) do
+				t[`{i1}_{i}`] = value1
 			end
-			return t
-		end, { p2.selectedColor })())),
-		BottomRow = ReactModule.createElement(ViewModule, {
+		end
+		return t
+	end, { v1.selectedColor })
+	local WithCommonPropsModuleResult = WithCommonPropsModule(v1, { tag = "col align-x-center gap-small size-full-0 auto-y" })
+	local JsxResult = ReactCompilerRuntimeModule.jsx(ViewModule, {
+		LayoutOrder = 1,
+		Size = UDim2.fromOffset(UseMemoResult2_1.width, UseMemoResult2_1.height),
+		onActivated = UseResult,
+		stateLayer = StateLayer
+	}, (UseResult3()))
+	local _UDim2 = UDim2.new(1, -UseTokensModuleResult1.Size.Size_400, 0, UseTokensModuleResult1.Size.Size_500)
+	local StateLayer1 = StateLayers[4]
+	
+	if StateLayer1 == false then
+		StateLayer1 = { affordance = StateLayerAffordanceModule.None }
+		StateLayers[4] = StateLayer1
+	end
+	local config = CResult[3]
+	
+	if CResult[1] ~= UseResult1 or CResult[2] ~= _UDim2 then
+		config = {
 			tag = "stroke-standard stroke-muted radius-circle bg-surface-100",
 			LayoutOrder = 2,
-			Size = UDim2.new(1, -UseTokensModuleResult.Size.Size_400, 0, UseTokensModuleResult.Size.Size_500),
-			onActivated = ReactModule.useCallback(function(Frame: Frame, Input)
-				-- upvalues: Size100 (copy), UseMemoResult1 (copy), p2 (copy)
-				if Input.UserInputType == Enum.UserInputType.MouseButton1 then
-					local XDelta = Frame.AbsoluteSize.X - 2 * Size100
-					local XDelta1 = Input.Position.X - Frame.AbsolutePosition.X - Size100
-					
-					if XDelta1 >= 0 and XDelta1 <= XDelta then
-						local UseMemoResultEntry = UseMemoResult1[math.clamp(math.floor(XDelta1 / XDelta * #UseMemoResult1) + 1, 1, #UseMemoResult1)]
-						p2.onBrickColorChanged(UseMemoResultEntry)
-						
-						if p2.onColorChanged then
-							p2.onColorChanged(UseMemoResultEntry.Color)
-						end
-					end
-				end
-			end, {
-				UseMemoResult1,
-				p2.onBrickColorChanged,
-				p2.onColorChanged
-			}),
-			stateLayer = { affordance = StateLayerAffordanceModule.None }
-		}, {
-			Swatches = ReactModule.createElement(BottomRowSwatches, {
-				colors = UseMemoResult1,
-				paddingHorizontal = Size100,
-				swatchWidth = Size350_1,
-				swatchHeight = Size400_1,
-				swatchCenterY = UseTokensModuleResult.Size.Size_250
-			})
+			Size = _UDim2,
+			onActivated = UseResult1,
+			stateLayer = StateLayer1
+		}
+		CResult[1] = UseResult1
+		CResult[2] = _UDim2
+		CResult[3] = config
+	end
+	local Size250 = UseTokensModuleResult1.Size.Size_250
+	local Size100_1 = UseTokensModuleResult.Size.Size_100
+	local Size250_1 = UseTokensModuleResult.Size.Size_250
+	local Size350_2 = UseTokensModuleResult.Size.Size_350
+	local Size400_2 = UseTokensModuleResult.Size.Size_400
+	local _ = CResult[10]
+	local CResultEntry = CResult[11]
+	
+	if CResult[4] ~= Size100_1 or CResult[5] ~= Size250_1 or CResult[6] ~= Size350_2 or CResult[7] ~= Size400_2 or CResult[8] ~= UseMemoResult1 or CResult[9] ~= config then
+		local JsxResult1 = ReactCompilerRuntimeModule.jsx(BottomRowSwatches, {
+			colors = Colors,
+			paddingHorizontal = Size100,
+			swatchWidth = Size350_1,
+			swatchHeight = Size400_1,
+			swatchCenterY = Size250
 		})
-	})
+		CResultEntry = ReactModule.createElement(ViewModule, config, { Swatches = JsxResult1 })
+		CResult[4] = Size100_1
+		CResult[5] = Size250_1
+		CResult[6] = Size350_2
+		CResult[7] = Size400_2
+		CResult[8] = UseMemoResult1
+		CResult[9] = config
+		CResult[10] = JsxResult1
+		CResult[11] = CResultEntry
+	end
+	return ReactModule.createElement(ViewModule, WithCommonPropsModuleResult, { ColorGrid = JsxResult, BottomRow = CResultEntry })
 end

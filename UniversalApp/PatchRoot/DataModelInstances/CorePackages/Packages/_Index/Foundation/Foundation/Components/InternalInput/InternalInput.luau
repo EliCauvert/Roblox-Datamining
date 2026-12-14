@@ -1,4 +1,5 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local UseMotionFunction = require(Parent.Motion).useMotion
 local DashModule = require(Parent.Dash)
@@ -23,90 +24,102 @@ local config = {
 	testId = "--foundation-internal-input",
 	size = require(Foundation.Enums.InputSize).Medium
 }
+local list = {
+	function()
+		-- upvalues: StateLayerAffordanceModule (copy)
+		return {
+			inset = nil,
+			mode = nil,
+			affordance = StateLayerAffordanceModule.None
+		}
+	end,
+	function(p1)
+		return p1.Color3
+	end
+}
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseInputVariantsModule (copy), ReactModule (copy), UseInputMotionStatesModule (copy), UseMotionFunction (copy), ConstantsModule (copy), StateLayerAffordanceModule (copy), ViewModule (copy), WithCommonPropsModule (copy), DashModule (copy), InputLabelModule (copy), GetInputTextSizeModule (copy), InputHintModule (copy)
+	-- upvalues: ReactCompilerRuntimeModule (copy), WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseInputVariantsModule (copy), ReactModule (copy), UseInputMotionStatesModule (copy), UseMotionFunction (copy), ConstantsModule (copy), StateLayerAffordanceModule (copy), list (copy), WithCommonPropsModule (copy), DashModule (copy), ViewModule (copy), GetInputTextSizeModule (copy), InputLabelModule (copy), InputHintModule (copy)
+	local Gui = nil
+	local HasText = nil
+	local UseTokensModuleResult = nil
+	local IsChecked = nil
+	local UseInputMotionStatesModuleResult = nil
+	local Callback = nil
+	local CResult = ReactCompilerRuntimeModule.c(3)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
-	local Text = WithDefaultsModuleResult.label.text
-	local Position = WithDefaultsModuleResult.label.position or Enum.HorizontalAlignment.Right
-	local HasText: boolean = if typeof(Text) == "string" then #Text > 0 else Text ~= nil
-	local UseTokensModuleResult = UseTokensModule()
-	local IsChecked = WithDefaultsModuleResult.isChecked or WithDefaultsModuleResult.isIndeterminate
-	local UseInputVariantsModuleResult = UseInputVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.size, Position)
+	Gui = WithDefaultsModuleResult
+	local Text = Gui.label.text
+	local Position = Gui.label.position or Enum.HorizontalAlignment.Right
+	HasText = if typeof(Text) == "string" then #Text > 0 else Text ~= nil
+	UseTokensModuleResult = UseTokensModule()
+	IsChecked = Gui.isChecked or Gui.isIndeterminate
+	local UseInputVariantsModuleResult = UseInputVariantsModule(UseTokensModuleResult, Gui.size, Position)
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: WithDefaultsModuleResult (copy), UseTokensModuleResult (copy)
+		-- upvalues: Gui (ref), UseTokensModuleResult (ref)
 		return {
-			radius = WithDefaultsModuleResult.customVariantProps.cursorRadius or UDim.new(0, 0),
+			radius = Gui.customVariantProps.cursorRadius or UDim.new(0, 0),
 			offset = UseTokensModuleResult.Size.Size_200,
 			borderWidth = UseTokensModuleResult.Stroke.Thicker
 		}
 	end, {
 		UseTokensModuleResult,
 		HasText,
-		WithDefaultsModuleResult.customVariantProps.cursorRadius
+		Gui.customVariantProps.cursorRadius
 	})
-	local UseInputMotionStatesModuleResult = UseInputMotionStatesModule(UseTokensModuleResult, WithDefaultsModuleResult.customVariantProps.colors)
+	UseInputMotionStatesModuleResult = UseInputMotionStatesModule(UseTokensModuleResult, Gui.customVariantProps.colors)
 	local UseMotionResult, UseMotionResult2 = UseMotionFunction(UseInputMotionStatesModuleResult.Default)
+	Callback = UseMotionResult2
 	ReactModule.useEffect(function()
-		-- upvalues: IsChecked (copy), UseMotionResult2 (copy), UseInputMotionStatesModuleResult (copy)
+		-- upvalues: IsChecked (ref), Callback (ref), UseInputMotionStatesModuleResult (ref)
 		if IsChecked then
-			UseMotionResult2(UseInputMotionStatesModuleResult.Checked)
+			Callback(UseInputMotionStatesModuleResult.Checked)
 			
 			return
 		else
-			UseMotionResult2(UseInputMotionStatesModuleResult.Default)
+			Callback(UseInputMotionStatesModuleResult.Default)
 		end
 	end, { IsChecked, UseInputMotionStatesModuleResult })
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: WithDefaultsModuleResult (copy)
-		if not WithDefaultsModuleResult.isDisabled then
-			WithDefaultsModuleResult.onActivated(not WithDefaultsModuleResult.isChecked)
+		-- upvalues: Gui (ref)
+		if not Gui.isDisabled then
+			Gui.onActivated(not Gui.isChecked)
 			
 			return
 		end
-	end, {
-		WithDefaultsModuleResult.isDisabled,
-		WithDefaultsModuleResult.isChecked,
-		WithDefaultsModuleResult.onActivated
-	})
+	end, { Gui.isDisabled, Gui.isChecked, Gui.onActivated })
 	local Selection = {
-		Selectable = not WithDefaultsModuleResult.isDisabled and WithDefaultsModuleResult.Selectable,
-		NextSelectionUp = WithDefaultsModuleResult.NextSelectionUp,
-		NextSelectionDown = WithDefaultsModuleResult.NextSelectionDown,
-		NextSelectionLeft = WithDefaultsModuleResult.NextSelectionLeft,
-		NextSelectionRight = WithDefaultsModuleResult.NextSelectionRight
+		Selectable = not Gui.isDisabled and Gui.Selectable,
+		NextSelectionUp = Gui.NextSelectionUp,
+		NextSelectionDown = Gui.NextSelectionDown,
+		NextSelectionLeft = Gui.NextSelectionLeft,
+		NextSelectionRight = Gui.NextSelectionRight
 	}
 	local config1 = {
-		Active = not WithDefaultsModuleResult.isDisabled,
-		GroupTransparency = if WithDefaultsModuleResult.isDisabled then ConstantsModule.DISABLED_TRANSPARENCY else 0,
+		Active = not Gui.isDisabled,
+		GroupTransparency = if Gui.isDisabled then ConstantsModule.DISABLED_TRANSPARENCY else 0,
 		onActivated = UseResult,
 		stateLayer = { affordance = StateLayerAffordanceModule.None },
 		selection = if HasText then { Selectable = false } else Selection,
 		cursor = if HasText then nil else UseMemoResult,
-		isDisabled = WithDefaultsModuleResult.isDisabled,
+		isDisabled = Gui.isDisabled,
 		ref = Ref
 	}
-	local Thickness = if WithDefaultsModuleResult.customVariantProps.stroke and WithDefaultsModuleResult.customVariantProps.stroke.thickness ~= nil then WithDefaultsModuleResult.customVariantProps.stroke.thickness else UseInputVariantsModuleResult.input.stroke.thickness
+	local HasThickness: boolean = Gui.customVariantProps.stroke and Gui.customVariantProps.stroke.thickness ~= nil
+	local Thickness = if HasThickness then Gui.customVariantProps.stroke.thickness else UseInputVariantsModuleResult.input.stroke.thickness
+	local StrokeStyle = UseMotionResult.strokeStyle
+	local StrokeStyle1 = UseMotionResult.strokeStyle
 	local config2 = {
-		tag = WithDefaultsModuleResult.customVariantProps.tag,
-		Size = WithDefaultsModuleResult.customVariantProps.size - UDim2.fromOffset(Thickness, Thickness),
+		tag = Gui.customVariantProps.tag,
+		Size = Gui.customVariantProps.size - UDim2.fromOffset(Thickness, Thickness),
 		backgroundStyle = UseMotionResult.backgroundStyle,
 		onActivated = UseResult,
-		stateLayer = ReactModule.useMemo(function()
-			-- upvalues: StateLayerAffordanceModule (upval)
-			return {
-				inset = nil,
-				mode = nil,
-				affordance = StateLayerAffordanceModule.None
-			}
-		end, {}),
+		stateLayer = ReactModule.useMemo(list[1], {}),
 		stroke = {
-			Color = UseMotionResult.strokeStyle:map(function(p2)
-				return p2.Color3
-			end),
-			Transparency = UseMotionResult.strokeStyle:map(function(p2)
-				-- upvalues: WithDefaultsModuleResult (copy), HasText (copy), ConstantsModule (upval)
-				return if WithDefaultsModuleResult.isDisabled and not HasText then ConstantsModule.DISABLED_TRANSPARENCY else p2.Transparency
+			Color = StrokeStyle.map(StrokeStyle, list[2]),
+			Transparency = StrokeStyle1.map(StrokeStyle1, function(p2)
+				-- upvalues: Gui (ref), HasText (ref), ConstantsModule (upval)
+				return if Gui.isDisabled and not HasText then ConstantsModule.DISABLED_TRANSPARENCY else p2.Transparency
 			end),
 			Thickness = Thickness,
 			BorderStrokePosition = Enum.BorderStrokePosition.Inner
@@ -114,18 +127,19 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		selection = Selection,
 		cursor = if HasText then UseMemoResult else nil,
 		LayoutOrder = if HasText then if Position == Enum.HorizontalAlignment.Left then 1 else -1 else nil,
-		testId = `{WithDefaultsModuleResult.testId}--container`
+		testId = ("" .. tostring(Gui.testId)) .. "--container"
 	}
 	
 	if HasText then
-		local Element = if typeof(Text) == "string" then ReactModule.createElement(InputLabelModule, {
+		local JsxResult = if typeof(Text) == "string" then ReactCompilerRuntimeModule.jsx(InputLabelModule, {
 			Text = Text,
 			textStyle = UseMotionResult.labelStyle,
-			size = GetInputTextSizeModule(WithDefaultsModuleResult.size),
-			testId = `{WithDefaultsModuleResult.testId}--label`
+			size = GetInputTextSizeModule(Gui.size),
+			testId = ("" .. tostring(Gui.testId)) .. "--label"
 		}) else Text
+		local IsNotHintMatch: boolean = Gui.label.hint ~= nil and Gui.label.hint ~= ""
 		
-		return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, DashModule.union({
+		return ReactModule.createElement(ViewModule, WithCommonPropsModule(Gui, DashModule.union({
 			tag = UseInputVariantsModuleResult.container.tag,
 			padding = {
 				top = UseInputVariantsModuleResult.container.padding,
@@ -134,18 +148,28 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				right = if Position == Enum.HorizontalAlignment.Left then UseInputVariantsModuleResult.container.padding else nil
 			}
 		}, config1)), {
-			Input = ReactModule.createElement(ViewModule, config2, WithDefaultsModuleResult.children),
-			InputLabel = if WithDefaultsModuleResult.label.hint == nil or WithDefaultsModuleResult.label.hint == "" then Element else ReactModule.createElement(ViewModule, { tag = "col gap-xxsmall auto-xy" }, {
-				InputLabel = Element,
-				Hint = ReactModule.createElement(InputHintModule, {
+			Input = ReactModule.createElement(ViewModule, config2, Gui.children),
+			InputLabel = if IsNotHintMatch then ReactCompilerRuntimeModule.jsx(ViewModule, { tag = "col gap-xxsmall auto-xy" }, {
+				InputLabel = JsxResult,
+				Hint = ReactCompilerRuntimeModule.jsx(InputHintModule, {
 					LayoutOrder = 2,
-					text = WithDefaultsModuleResult.label.hint,
-					size = GetInputTextSizeModule(WithDefaultsModuleResult.size),
-					testId = `{WithDefaultsModuleResult.testId}--hint`
+					text = Gui.label.hint,
+					size = GetInputTextSizeModule(Gui.size),
+					testId = ("" .. tostring(Gui.testId)) .. "--hint"
 				})
-			})
+			}) else JsxResult
 		})
-	else
-		return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, DashModule.union(config1, config2)), WithDefaultsModuleResult.children)
 	end
+	local WithCommonPropsModuleResult = WithCommonPropsModule(Gui, DashModule.union(config1, config2))
+	local Children = Gui.children
+	local Children1 = WithDefaultsModuleResult.children
+	local CResultEntry = CResult[3]
+	
+	if CResult[1] ~= Children1 or CResult[2] ~= WithCommonPropsModuleResult then
+		CResultEntry = ReactModule.createElement(ViewModule, WithCommonPropsModuleResult, Children)
+		CResult[1] = Children1
+		CResult[2] = WithCommonPropsModuleResult
+		CResult[3] = CResultEntry
+	end
+	return CResultEntry
 end))

@@ -1,4 +1,5 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -16,27 +17,58 @@ local config = {
 	Size = UDim2.fromScale(2, 2)
 }
 
-return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), MapBindableModule (copy), DashModule (copy), ConstantsModule (copy), StateLayerAffordanceModule (copy)
+local function Backdrop(p1, Ref)
+	-- upvalues: ReactCompilerRuntimeModule (copy), Backdrop (copy), WithDefaultsModule (copy), config (copy), UseTokensModule (copy), MapBindableModule (copy), DashModule (copy), StateLayerAffordanceModule (copy), WithCommonPropsModule (copy), ConstantsModule (copy), ReactModule (copy), ViewModule (copy)
+	local UseTokensModuleResult = nil
+	local CgResult = ReactCompilerRuntimeModule.cg(7, Backdrop)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
-	local UseTokensModuleResult = UseTokensModule()
+	UseTokensModuleResult = UseTokensModule()
+	local Size = WithDefaultsModuleResult.Size
+	local MapBindableModuleResult = MapBindableModule(WithDefaultsModuleResult.transparency, function(Alpha: number)
+		-- upvalues: UseTokensModuleResult (ref)
+		return {
+			Color3 = UseTokensModuleResult.Color.Common.Backdrop.Color3,
+			Transparency = math.lerp(UseTokensModuleResult.Color.Common.Backdrop.Transparency, 1, Alpha)
+		}
+	end)
+	local OnActivated = WithDefaultsModuleResult.onActivated or DashModule.noop
+	local CgResultEntry = CgResult[2]
 	
-	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
-		Size = WithDefaultsModuleResult.Size,
-		backgroundStyle = MapBindableModule(WithDefaultsModuleResult.transparency, function(Alpha: number)
-			-- upvalues: UseTokensModuleResult (copy)
-			return {
-				Color3 = UseTokensModuleResult.Color.Common.Backdrop.Color3,
-				Transparency = math.lerp(UseTokensModuleResult.Color.Common.Backdrop.Transparency, 1, Alpha)
-			}
-		end),
-		onActivated = WithDefaultsModuleResult.onActivated or DashModule.noop,
-		selection = ConstantsModule.MODAL.DISABLE_SELECTION,
-		stateLayer = { affordance = StateLayerAffordanceModule.None },
-		tag = {
+	if CgResult[1] ~= true then
+		CgResultEntry = { affordance = StateLayerAffordanceModule.None }
+		CgResult[1] = true
+		CgResult[2] = CgResultEntry
+	end
+	local AnchorPoint = WithDefaultsModuleResult.AnchorPoint
+	local Position = WithDefaultsModuleResult.Position
+	local CgResultEntry1 = CgResult[5]
+	
+	if CgResult[3] ~= AnchorPoint or CgResult[4] ~= Position then
+		CgResultEntry1 = {
 			["position-center-center"] = WithDefaultsModuleResult.Position == nil,
 			["anchor-center-center"] = WithDefaultsModuleResult.AnchorPoint == nil
-		},
+		}
+		CgResult[3] = AnchorPoint
+		CgResult[4] = Position
+		CgResult[5] = CgResultEntry1
+	end
+	local WithCommonPropsModuleResult = WithCommonPropsModule(WithDefaultsModuleResult, {
+		Size = Size,
+		backgroundStyle = MapBindableModuleResult,
+		onActivated = OnActivated,
+		selection = ConstantsModule.MODAL.DISABLE_SELECTION,
+		stateLayer = CgResultEntry,
+		tag = CgResultEntry1,
 		ref = Ref
-	}))
-end))
+	})
+	local CgResultEntry2 = CgResult[7]
+	
+	if CgResult[6] ~= WithCommonPropsModuleResult then
+		CgResultEntry2 = ReactModule.createElement(ViewModule, WithCommonPropsModuleResult)
+		CgResult[6] = WithCommonPropsModuleResult
+		CgResult[7] = CgResultEntry2
+	end
+	return CgResultEntry2
+end
+
+return ReactModule.memo(ReactModule.forwardRef(Backdrop))

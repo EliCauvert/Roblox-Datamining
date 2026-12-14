@@ -2,10 +2,8 @@
 local ChildrenModule = require(script.Parent.Children)
 local _ = require(Markdown.Parent.CommonMark)
 local ListMarkersModule = require(script.Parent.ListMarkers)
-local PlainTextModule = require(script.Parent.PlainText)
 local _ = require(script.Parent.Registry)
 local RendererNodesModule = require(script.Parent.RendererNodes)
-local TableKindModule = require(script.Parent.Tables.TableKind)
 local _ = require(Markdown.Types)
 local Frozen = table.freeze({})
 
@@ -16,32 +14,6 @@ local function _(p1)
 		Text = string.sub(Text, 1, -2)
 	end
 	return string.split(Text, "\n")
-end
-
-local function tableRows(Registry, Block)
-	-- upvalues: PlainTextModule (copy)
-	local List = {}
-	local FirstChild = Block:getFirstChild()
-	while FirstChild ~= nil do
-		local FirstChild1 = FirstChild:getFirstChild()
-		while FirstChild1 ~= nil do
-			local List1 = {}
-			local v1 = false
-			local FirstChild2 = FirstChild1:getFirstChild()
-			while FirstChild2 ~= nil do
-				local Replaced = string.gsub(PlainTextModule(Registry, FirstChild2), "\n", " ")
-				v1 = v1 or Replaced ~= ""
-				table.insert(List1, (string.gsub(Replaced, "|", "\\|")))
-				FirstChild2 = FirstChild2:getNext()
-			end
-			if v1 then
-				table.insert(List, table.concat(List1, " | "))
-			end
-			FirstChild1 = FirstChild1:getNext()
-		end
-		FirstChild = FirstChild:getNext()
-	end
-	return List
 end
 
 local _ = function(List, p1)
@@ -120,7 +92,7 @@ return {
 		}
 	end,
 	resume = function(p5)
-		-- upvalues: beginLine (copy), RendererNodesModule (copy), TableKindModule (copy), tableRows (copy), ListMarkersModule (copy), ChildrenModule (copy)
+		-- upvalues: beginLine (copy), RendererNodesModule (copy), ListMarkersModule (copy), ChildrenModule (copy)
 		local OpenLine = p5._openLine
 		
 		if OpenLine ~= nil then
@@ -198,42 +170,6 @@ return {
 					end
 					p5._startedLine = BeginLineResult.startedBefore
 				end
-			elseif Kind == TableKindModule.TableBlock then
-				local Removed1 = Removed
-				local Flag = false
-				
-				for _, value1 in tableRows(p5._registry, Block) do
-					local BeginLineResult = beginLine(p5, Removed1)
-					RendererNodesModule.appendText(Out, value1)
-					local Children = p5._out.children
-					
-					if BeginLineResult.contentStart < #Children then
-						p5._drew[BeginLineResult.entry.top] = true
-					else
-						for i4 = #Children, BeginLineResult.mark + 1, -1 do
-							Children[i4] = nil
-						end
-						p5._startedLine = BeginLineResult.startedBefore
-					end
-					if not Flag then
-						Flag = true
-						Removed1 = table.clone(Removed)
-						Removed1.separator = "line"
-						Removed1.prefix = nil
-					end
-				end
-				if Flag then continue end
-				local BeginLineResult = beginLine(p5, Removed)
-				local Children = p5._out.children
-				
-				if BeginLineResult.contentStart < #Children then
-					p5._drew[BeginLineResult.entry.top] = true
-				else
-					for i5 = #Children, BeginLineResult.mark + 1, -1 do
-						Children[i5] = nil
-					end
-					p5._startedLine = BeginLineResult.startedBefore
-				end
 			elseif Kind == "ThematicBreak" then
 				local BeginLineResult = beginLine(p5, Removed)
 				RendererNodesModule.appendText(Out, "---")
@@ -242,8 +178,8 @@ return {
 				if BeginLineResult.contentStart < #Children then
 					p5._drew[BeginLineResult.entry.top] = true
 				else
-					for i6 = #Children, BeginLineResult.mark + 1, -1 do
-						Children[i6] = nil
+					for i4 = #Children, BeginLineResult.mark + 1, -1 do
+						Children[i4] = nil
 					end
 					p5._startedLine = BeginLineResult.startedBefore
 				end
@@ -257,8 +193,8 @@ return {
 					if BeginLineResult.contentStart < #Children then
 						p5._drew[BeginLineResult.entry.top] = true
 					else
-						for i8 = #Children, BeginLineResult.mark + 1, -1 do
-							Children[i8] = nil
+						for i5 = #Children, BeginLineResult.mark + 1, -1 do
+							Children[i5] = nil
 						end
 						p5._startedLine = BeginLineResult.startedBefore
 					end
@@ -288,8 +224,8 @@ return {
 						top = Removed.top
 					})
 				end
-				for i7 = #List, 1, -1 do
-					table.insert(Stack, List[i7])
+				for i6 = #List, 1, -1 do
+					table.insert(Stack, List[i6])
 				end
 			else
 				local UnitsResult = ChildrenModule.units(Block, p5._registry, false)
@@ -301,8 +237,8 @@ return {
 					if BeginLineResult.contentStart < #Children then
 						p5._drew[BeginLineResult.entry.top] = true
 					else
-						for i9 = #Children, BeginLineResult.mark + 1, -1 do
-							Children[i9] = nil
+						for i7 = #Children, BeginLineResult.mark + 1, -1 do
+							Children[i7] = nil
 						end
 						p5._startedLine = BeginLineResult.startedBefore
 					end
@@ -311,17 +247,17 @@ return {
 				local Line: string = if Kind == "ListItem" then "line" else "paragraph"
 				local List = {}
 				
-				for i10, Unit1 in UnitsResult do
+				for i8, Unit1 in UnitsResult do
 					table.insert(List, {
 						unit = Unit1,
-						separator = if i10 == 1 then Removed.separator else Line,
-						prefix = if i10 == 1 then Removed.prefix else nil,
+						separator = if i8 == 1 then Removed.separator else Line,
+						prefix = if i8 == 1 then Removed.prefix else nil,
 						level = NewLevel,
 						top = Removed.top
 					})
 				end
-				for i11 = #List, 1, -1 do
-					table.insert(Stack, List[i11])
+				for i9 = #List, 1, -1 do
+					table.insert(Stack, List[i9])
 				end
 			end
 		end

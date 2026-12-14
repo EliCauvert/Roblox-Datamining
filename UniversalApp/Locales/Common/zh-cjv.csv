@@ -175,7 +175,6 @@ Authentication.AccountRecovery.Heading.PhoneNumberAdded,已添加手机号码
 Authentication.AccountRecovery.Heading.ResetPassword,
 Authentication.AccountRecovery.Heading.RobloxAccountRecovery,Roblox 帐户恢复
 Authentication.AccountRecovery.Heading.SaveTwoStepMethod,需要我们保留现有的两步验证方式吗？
-Authentication.AccountRecovery.Heading.SomethingWentWrong,出错了
 Authentication.AccountRecovery.Heading.TwoStepMethodAdded,已添加{value}
 Authentication.AccountRecovery.Heading.UpdateEmail,更新你的电子邮件
 Authentication.AccountRecovery.Heading.UseAnotherDevice,使用另一台设备
@@ -203,8 +202,6 @@ Authentication.AccountRecovery.Message.Error.AccountNotFound,未找到帐户。
 Authentication.AccountRecovery.Message.Error.InvalidCode,代码无效。
 Authentication.AccountRecovery.Message.Error.InvalidEmail,电子邮件无效。
 Authentication.AccountRecovery.Message.Error.InvalidPassword,密码无效。
-Authentication.AccountRecovery.Message.Error.RecoveryNoLongerActive,更新你帐户的安全设置时出错。请在“设置”中查看。
-Authentication.AccountRecovery.Message.Error.RestartRecovery,移除两步验证时出现问题。请重新开始恢复。
 Authentication.AccountRecovery.Message.Error.TooManyRequests,请求次数过多，请稍后重试。
 Authentication.AccountRecovery.Message.Error.TryADifferentOne,请试试其他的。
 Authentication.AccountRecovery.MessagePasswordsDoNotMatch,密码不匹配。
@@ -557,7 +554,6 @@ Authentication.SignUp.Label.BirthdayWithAge,生日（{yearsOld} 岁）
 Authentication.SignUp.Label.ConfirmBirthday,确认生日
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,日
-Authentication.SignUp.Label.DontUseRealName,请勿使用真实姓名
 Authentication.SignUp.Label.EmailAddress,
 Authentication.SignUp.Label.EnterYourEmail,输入你的电子邮箱
 Authentication.SignUp.Label.EnterYourParentsEmail,输入你家长的电子邮箱
@@ -601,7 +597,6 @@ Authentication.SignUp.Label.SetUpPasskey,或设置通行密钥
 Authentication.SignUp.Label.SignUp,注册
 Authentication.SignUp.Label.Skip,跳过
 Authentication.SignUp.Label.Use8CharPassword,使用 8 个或更多字符
-Authentication.SignUp.Label.Username,
 Authentication.SignUp.Label.UsernameError1,只包含字母、数字及“ _”
 Authentication.SignUp.Label.UsernameError2,3 到 20 个字符之间
 Authentication.SignUp.Label.UsernameError3,未被使用
@@ -704,7 +699,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,头部笼架未紧�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,修改后的外部笼架顶点中有 {irrelevant_percent}% 未覆盖配饰。请调整笼架，使其更贴合配饰形状。
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,“{cage_name}”的 UV 值不正确。其中有 {incorrect_uv_count} 个错误 UV（{unreferenced_vertex_count} 个未引用，{non_template_uv_count} 个非模板，{duplicate_mapping_count} 个重复映射），{unmatched_template_count} 个未匹配的模板顶点。
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,“{partName}”有 {degenerate_triangle_percent}% 的退化三角形。
-Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,动态头部存在表情质量问题。屏幕上的左眼（可视化插件中头部左侧的红点）闭合：{left_eye_close}；屏幕上的右眼（可视化插件中头部右侧的蓝点）闭合：{right_eye_close}；嘴部张开（可视化插件中的绿点）：{mouth_open}；高兴：{is_happy}；悲伤：{is_sad}。分数越高越好，分数不超过 {threshold} 则上传失败。当眼睛完全闭合时，闭眼分数为 1.00，当眼睛不移动时，分数为 0。负分表示表情动作方向错误或幅度过大，例如眼睛睁得过大，或上眼睑远远超过下眼睑。分数为 -1.00 也可能意味着在中性面部表情时，该眼睛的上下点或嘴巴的上下点位于同一高度，因此无法测量其张开程度。
+Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,接头配置异常。接头总数：{joint_number}；左手接头：{left_hand_joint_number}；右手接头：{right_hand_joint_number}。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,在总计 {num_disconnected_components} 个组件中，“{partName}”有 {num_small_volume_islands} 个小的不相连网格孤岛。请移除浮动几何体。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,“{partName}”包含非流形几何体。请检查是否存在非平面面、自相交表面或由两个以上面共用的边。
@@ -713,7 +708,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,{mesh_outside_outer
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,无法计算“{measureName}”的验证数据，原因是输入数据不完整或无效。你的上传操作不受影响。
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,纹理“{textureName}”的复杂度较低。该纹理可能缺乏足够的细节或变化。
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,纹理“{textureName}”的分辨率较低，为 {texture_width}x{texture_height}。请考虑使用更高分辨率的纹理。
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,{partName}有 {intersecting_tri_face_percent}% 的面自相交，超出了允许的 {threshold}%。可视化插件会以红色勾勒出这些面。请移动它们的顶点，使表面不再穿过自身。在笼架中，这通常是笼架折叠到自身的位置。
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,“{partName}”有 {intersecting_tri_face_percent}% 的面自相交，超出了允许的 {threshold}%。
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,"“{partName}”有 {uv_outside_bound_vert_percent}% 的 UV 顶点超出 [0,1] 边界。"
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,“{partName}”有 {similar_vertex_percent}% 的顶点相似，超出了允许的 {threshold}%。
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,“{PartName}”中的配件附件“{AttachmentName}”必须放置在网格表面附近。当前位置 [{CurrentPosition}] 在有效区域之外。请将其移动到更靠近 [{ClosestValidPosition}] 的位置。
@@ -848,11 +843,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,“{lowerPart}”无法�
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,上传时，FaceControls 上的 InternalOverrideFACSData 属性必须为空。
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,基础面部缺少必需的眼睛特征。请为基础面部添加眼睛，然后重试。
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,基础面部缺少必需的嘴部。请为基础面部添加嘴部，然后重试。
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,无法检测到高兴表情。请调整嘴部笼架（可视化插件中的绿点）或高兴表情 FACS，使投影的嘴部网格按预期变形。
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,无法检测到高兴表情。请调整嘴部笼或高兴表情 FACS，使投影的嘴部网格按预期变形。
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,屏幕上的左眼（可视化插件中头部左侧的红点）闭合不足。请检查右眼 FACS 控制项和对应的笼架。
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,无法检测到张嘴表情。请调整嘴部笼架（可视化插件中的绿点）或张嘴 FACS，使投影的嘴部网格按预期变形。
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,无法检测到张嘴表情。请调整嘴部笼架或张嘴 FACS，使投影的嘴部网格按预期变形。
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,屏幕上的右眼（可视化插件中头部右侧的蓝点）闭合不足。请检查左眼 FACS 控制项和对应的笼架。
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,无法检测到悲伤表情。请调整嘴部笼架（可视化插件中的绿点）或悲伤表情 FACS，使投影的嘴部网格按预期变形。
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,无法检测到悲伤表情。请调整嘴部笼架或悲伤表情 FACS，使投影的嘴部网格按预期变形。
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,检测到 FACS 将你的头部扩大到 {modPercent}%，但修改头部大小违反了脸部动画的商城政策。
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,动态头部最多可以有 {maxFacsJointCount} 个 FACS 关节，但此头部有 {actualJointCount} 个。请减少 FACS 关节的数量，然后重试。
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,检测到 FACS 将你的头部缩小到 {modPercent}%，但修改头部大小违反了脸部动画的商城政策。
@@ -908,13 +903,13 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,在“{fullName}”中
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,在素材类型“{assetTypeName}”的 [{minBound}] 至 [{maxBound}] 受限 UV 区域内，发现“{instanceName}”的 ColorMap 存在不透明像素。
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,“{instanceName}”的 ColorMap 不透明区域不在素材类型“{assetTypeName}”允许的 UV 区域 [{minBound}] 至 [{maxBound}] 内。
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,以下实例的材质无效：{InstanceNameList}。只允许使用以下材质：{AllowedMaterials}。
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,身体笼架与身体网格相交。{negtiveSDFPercent}% 的身体笼架顶点位于身体网格内。将这些笼架顶点移出，直到它们刚好位于网格之外，包括肌肉等新增细节的上方。
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,身体笼架与身体网格相交。{negtiveSDFPercent}% 的身体包围体顶点位于身体网格内。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,身体笼架与身体网格之间的距离过大。身体笼架与身体网格之间的最大距离为 {max_sdf}，超过了允许的阈值 {max_sdf_threshold}
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,头部笼架与头部网格相交。{negtiveSDFPercent}% 的头部笼架顶点位于头部网格内。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,头部笼架与头部网格之间的距离过大。头部笼架与头部网格之间的最大距离为 {max_sdf}，超过了允许的上限 {max_sdf_threshold}。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,外部笼架与渲染网格相交。{negtiveSDFPercent}% 的外部笼架顶点位于渲染网格内。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,外部笼架与渲染网格之间的距离过大。外部笼架与渲染网格之间的最大距离为 {max_sdf}，超过了允许的阈值 {max_sdf_threshold}
-Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,{outer_cage_face_irrelevant_percent}% 的已修改外部笼架顶点未覆盖配饰。请确保仅在必要的位置移动外部笼架。要解决此问题，请将距离配饰较远的外部笼架顶点移回与内部笼架完全相同的位置。通常情况下，你无需更改配饰本身。可视化插件会以红色勾勒出未覆盖配饰的笼架面。
+Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,{outer_cage_face_irrelevant_percent}% 的已修改外部笼架顶点未覆盖配饰。请确保仅在必要的位置移动外部笼架。
 Common.UGCValidation.ErrorLabel.MeasureCageUV,在笼架“{cage_name}”中，有 {incorrect_uv_count} 个 UV 值不正确或不属于该模板。请更正笼架的 UV 值。
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,{mesh_outside_outer_cage_percent}% 的配饰网格顶点位于其外部笼架之外。请进行调整，将配饰的更多部分置于两个笼架之间。
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,"“{meshName}”的尺寸大于允许的最大边界尺寸。类型“{assetTypeName}”的最大尺寸为 [{maxSizeX}, {maxSizeY}, {maxSizeZ}]。"
@@ -944,7 +939,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,“{assetName}”指�
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,{ClassName} '{InstancePath}' 有无效属性： {ProblematicProperties}。超出了显示的字节限制（限制为 0 表示属性必须为空）；任何其他属性包含 NaN/Inf 值或超出其默认大小限制。
 Common.UGCValidation.ErrorLabel.PropertyNotFound,在“{InstancePath}”上未找到属性“{PropertyName}”。
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,“{InstancePath}”上的属性“{PropertyName}”无效，预期应为 {ComparisonMethod} {ExpectedValue}。
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,渲染的动画缺少一个或多个必要的面部表情（闭眼、张嘴、高兴、悲伤）。在可视化插件中，红点和蓝点分别标记屏幕上的左眼和右眼，绿点标记嘴部。
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,渲染的动画缺少一个或多个必要的面部表情（闭眼、张嘴、高兴、悲伤）。
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,“{PartName}”中的骨架附件“{AttachmentName}”必须放置在该身体部位与相邻部位连接的关节边界附近。当前位置 [{CurrentPosition}] 离连接平面过远。请将其移动到更靠近 [{ClosestValidPosition}] 的位置。
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,SurfaceAppearance“{FullName}”的纹理“{FieldName}”加载失败。请确保纹理存在，然后重试。
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,SurfaceAppearance ({FullName}) 的 AlphaMode 无效。预期为 Enum.AlphaMode.Overlay。
@@ -1094,7 +1089,6 @@ CommonUI.Features.Label.Groups,社区
 CommonUI.Features.Label.Help,帮助
 CommonUI.Features.Label.HelpAndSafety,帮助和安全
 CommonUI.Features.Label.Home,首页
-CommonUI.Features.Label.Inbox,收件箱
 CommonUI.Features.Label.Inventory,道具库
 CommonUI.Features.Label.Learn,学习
 CommonUI.Features.Label.Licensing,正在授权
@@ -1118,6 +1112,7 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,兑换兑换码
 CommonUI.Features.Label.ReportLogs,举报日志
 CommonUI.Features.Label.ReportLogsSentenceCase,报告日志
+CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,启动
 CommonUI.Features.Label.SupportCenter,体验支持历史记录
@@ -1138,7 +1133,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,Roblox 现已更名为 Roblox - VN�
 CommonUI.Features.Label.VRFTUX,VR 教程
 CommonUI.Features.Label.Version,版本
 CommonUI.Features.Label.VersionWithNumber,版本：{versionNumber}
-CommonUI.Features.Label.X,Roblox Plus
+CommonUI.Features.Label.X,
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,连接至
 CommonUI.Features.Labels.OrYouCan,或者你可以
@@ -1369,7 +1364,7 @@ CoreScripts.TopBar.MusicLoading,没有正在播放的音频
 CoreScripts.TopBar.MusicNotVerified,正在播放的音频未验证
 CoreScripts.TopBar.Traversal.History,历史记录
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Charts,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,继续游玩
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,持续游玩
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.CrossGame,传送
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Curation,Roblox 精选
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Friends,
@@ -1377,7 +1372,7 @@ CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendati
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,首页推荐
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Moments,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Others,其他
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,门户广告
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,传送门广告
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Search,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SearchAds,搜索广告
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SponsoredAds,赞助广告
@@ -2121,7 +2116,6 @@ Feature.Avatar.Label.HeadSize,头部尺寸
 Feature.Avatar.Label.Heads,
 Feature.Avatar.Label.Idle,闲置
 Feature.Avatar.Label.IdleAnimations,闲置动画
-Feature.Avatar.Label.InspiredByRecentPurchases,根据你最近的购买记录推荐
 Feature.Avatar.Label.Jacket,夹克
 Feature.Avatar.Label.Jackets,
 Feature.Avatar.Label.Jump,跳跃
@@ -2307,10 +2301,10 @@ Feature.Avatar.Message.LCSortUnequipBody,是否确定要解除装备道具？
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,未装备层叠妆容道具，装备后即可编辑。
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,你尚未应用你的调整。是否确定要离开？
 Feature.Avatar.Message.LeavingComposerWithoutSave,如果你离开，你所做的更改将不会被保存。
-Feature.Avatar.Message.LookApiAvatarHashModerated,此穿搭未通过审核。
+Feature.Avatar.Message.LookApiAvatarHashModerated,
 Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,你只能选择一个表情和一个背景。
-Feature.Avatar.Message.LookApiInvalidOutfit,此穿搭无法上传到“精彩瞬间”。
-Feature.Avatar.Message.LookApiInvalidOwnership,此穿搭中的部分道具不属于你。
+Feature.Avatar.Message.LookApiInvalidOutfit,
+Feature.Avatar.Message.LookApiInvalidOwnership,
 Feature.Avatar.Message.LookApiItemNotPubliclyVisible,你的虚拟形象中有道具未公开提供。
 Feature.Avatar.Message.LookApiPlusIneligibleBackground,所选背景需要拥有 Roblox Plus 才能使用。
 Feature.Avatar.Message.LookApiUnownedBackground,你不拥有所选的背景。
@@ -2417,7 +2411,6 @@ Feature.Avatar.Title.SelectSet,选择集合
 Feature.Avatar.Title.SingleDeleteOutfit,要删除“{outfitName}”吗？
 Feature.Avatar.Title.TrendingItemWidget,热门道具
 Feature.Avatar.Title.TrendingLooksWidget,热门造型
-Feature.Avatar.Title.TrendingSearchWidget,热门话题
 Feature.Avatar.Title.UnsavedChanges,未保存的更改
 Feature.Avatar.Title.UpdateMakeupLook,要更新这个造型吗？
 Feature.Avatar.Title.YourTryOns,你的试穿
@@ -2473,7 +2466,6 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,购买
 Feature.Build.Action.BuyRobux,购买 Robux
 Feature.Build.Action.Cancel,
-Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,复制文本
 Feature.Build.Action.Create,创建广告
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2498,16 +2490,11 @@ Feature.Build.Action.NotifyMe,通知我
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,打开设置
 Feature.Build.Action.Options,选项
-Feature.Build.Action.Photos,照片
 Feature.Build.Action.Play,游玩
 Feature.Build.Action.Playtest,游戏测试
 Feature.Build.Action.Preview,
 Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,发布最新版本
-Feature.Build.Action.QueueEdit,
-Feature.Build.Action.QueueRemove,
-Feature.Build.Action.QueueResume,
-Feature.Build.Action.QueueSendNow,立即发送
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,恢复
 Feature.Build.Action.Resume,
@@ -2603,7 +2590,6 @@ Feature.Build.Content.NewGame,新游戏
 Feature.Build.CreateDeveloperProductDraft,帮我为我的游戏创建开发者产品。
 Feature.Build.CreatePassDraft,帮我为我的游戏创建通行证。
 Feature.Build.CreateSubscriptionDraft,帮我为我的游戏创建订阅。
-Feature.Build.Description.AcceptSuggestedRating,接受该评级以更新你游戏的评级。如果你不接受，分级将保持为“内容可能有所不同”。
 Feature.Build.Description.ActivateDeveloperProduct,使开发者产品 {PRODUCT_ID} 可供购买。
 Feature.Build.Description.ActivateGamePass,使游戏通行证 {PRODUCT_ID} 可供购买。
 Feature.Build.Description.ActivateSubscription,使订阅 {PRODUCT_ID} 可供购买。
@@ -2650,14 +2636,14 @@ Feature.Build.Description.MakeAudienceAvail,面向此受众群体发布你的体
 Feature.Build.Description.ManageAppearance,管理你的游戏向他人显示的方式。
 Feature.Build.Description.ManageDeveloperProduct,管理开发者产品。
 Feature.Build.Description.ManagedPricingAcknowledgement,托管定价会自动为每个地区设置不同的价格。
-Feature.Build.Description.ManagedPricingCurrentProducts,对当前所有产品使用托管定价。
+Feature.Build.Description.ManagedPricingCurrentProducts,对当前所有商品使用托管定价
 Feature.Build.Description.ManagedPricingUnavailable,此游戏无法使用托管定价。
 Feature.Build.Description.NoEligibleManagedPricingProducts,尚无产品可以使用此功能
 Feature.Build.Description.NoMonetizationDeveloperProducts,开发者产品是玩家可以在你的游戏中反复购买的道具
-Feature.Build.Description.NoMonetizationPasses,游戏通行证为用户提供你游戏中的特殊福利。
+Feature.Build.Description.NoMonetizationPasses,利用游戏通行证，你可以为玩家提供一次性解锁游戏的机会
 Feature.Build.Description.NoMonetizationProducts,描述你想出售的道具，以便开始赚取 Robux。
-Feature.Build.Description.NoMonetizationSubscriptions,订阅可让用户每月在你的游戏中享受特别福利。
-Feature.Build.Description.PlayAfterPublish,选择谁可以在游戏发布后游玩。
+Feature.Build.Description.NoMonetizationSubscriptions,通过游戏内订阅，你可以为用户提供按月付费的持续权益
+Feature.Build.Description.PlayAfterPublish,选择谁可以在此体验发布后游玩。
 Feature.Build.Description.PlaytestLatest,你正在对最新版本进行游戏测试。准备好让大家游玩后即可发布。
 Feature.Build.Description.PlaytestLocked,创建你的第一款游戏后，你就可以开始游戏测试。
 Feature.Build.Description.PlaytesterAccess,邀请好友成为初期测试玩家，或更改游戏的受众设置，允许更多人游玩。
@@ -2670,13 +2656,11 @@ Feature.Build.Description.RatingAgreement,发布即表示你同意此内容评�
 Feature.Build.Description.RequiredRobuxForAdvanced,你需要至少 {ROBUX} Robux 才能继续使用高级模型进行创作。你也可以切换回“默认”模式，或等待你的免费使用额度重置。
 Feature.Build.Description.RequiredRobuxForDefault,你需要至少 {ROBUX} Robux 才能继续创作，或等待你的免费使用额度重置。
 Feature.Build.Description.RestoreLatest,此版本将成为你的最新发布版本。
-Feature.Build.Description.RestoreVersionConfirmation,你的游戏将在 {CREATED_DATE}回退至 {VERSION}。你可以随时切换回任何其他版本。
 Feature.Build.Description.RevertToVersion,如果你撤消此更改，你的游戏将返回到 {VERSION}。
 Feature.Build.Description.ShareLatest,分享最新版本的变化。
-Feature.Build.Description.ShopButton,在你的游戏中显示购买按钮。
+Feature.Build.Description.ShopButton,在你的游戏中显示购买按钮
 Feature.Build.Description.ShortAdCampaign,快速了解人们对你游戏的看法。
 Feature.Build.Description.StopBuild,Build 仍在运行。如果你现在停止，你需要再次发送请求。
-Feature.Build.Description.SuggestedRatingContent,当你发布时，如果你的游戏需要评级，我们会建议一个评级。你也可以自行回答评级问题。
 Feature.Build.Description.UpdateDeveloperProduct,更新开发者产品 {PRODUCT_ID}。
 Feature.Build.Description.UpdateGamePass,更新游戏通行证 {PRODUCT_ID}。
 Feature.Build.Description.UpdateSubscription,更新订阅 {PRODUCT_ID}。
@@ -2709,9 +2693,8 @@ Feature.Build.Header.AllVersions,所有版本
 Feature.Build.Header.Answers,回答
 Feature.Build.Header.ContentMaturity,内容成熟度
 Feature.Build.Header.CustomAnswer,自定义回答
-Feature.Build.Header.GameConfiguration,促销
+Feature.Build.Header.GameConfiguration,销售和广告
 Feature.Build.Header.GameDetails,游戏详情
-Feature.Build.Header.MoreSettings,更多设置
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,过去的广告
 Feature.Build.Header.UpdateDetails,更新详情
@@ -2770,7 +2753,6 @@ Feature.Build.Label.GroupGames,群组游戏
 Feature.Build.Label.Groups,
 Feature.Build.Label.Hi,你好
 Feature.Build.Label.IconThumbnails,标志和缩略图
-Feature.Build.Label.ImageNumber,图片 {number}
 Feature.Build.Label.Images2D,2D 图片
 Feature.Build.Label.InProgress,进行中
 Feature.Build.Label.InputNeeded,需要输入内容
@@ -2779,7 +2761,6 @@ Feature.Build.Label.InternalSpec,内部规格
 Feature.Build.Label.InternalTesting,内部测试
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,受限
-Feature.Build.Label.Listening,正在聆听…
 Feature.Build.Label.Live,已发布
 Feature.Build.Label.Loading,正在加载…
 Feature.Build.Label.ManagedPricing,托管定价
@@ -2809,8 +2790,6 @@ Feature.Build.Label.Private,私人
 Feature.Build.Label.Public,公开
 Feature.Build.Label.PubliclyUnavailable,不公开
 Feature.Build.Label.Published,
-Feature.Build.Label.QueueCount,{count} 个已加入队列
-Feature.Build.Label.QueuePaused,已暂停
 Feature.Build.Label.Ready,准备就绪
 Feature.Build.Label.RegionalPricing,区域定价
 Feature.Build.Label.ResetsDaily,每日重置
@@ -2823,7 +2802,7 @@ Feature.Build.Label.Search,
 Feature.Build.Label.SearchGames,搜索游戏
 Feature.Build.Label.SearchTasks,搜索任务
 Feature.Build.Label.SelectOption,选择一个选项
-Feature.Build.Label.SharedWithMe,已与你分享
+Feature.Build.Label.SharedWithMe,已与我分享
 Feature.Build.Label.ShopButton,商店按钮
 Feature.Build.Label.ShopUi,
 Feature.Build.Label.Sounds,声音
@@ -2936,13 +2915,13 @@ Feature.Build.Message.AccountRequirements,你的帐户不符合使用 Build 的�
 Feature.Build.Message.AccountTooNew,你的帐户刚刚创建，暂时无法发布。请在帐户创建 2 天后重试。
 Feature.Build.Message.AdCampaignCreateFailed,无法创建广告活动。请重试。
 Feature.Build.Message.AdPerformanceLoadFailed,无法加载你的广告结果。请稍后再来。
-Feature.Build.Message.AdsDataDelayed,数据最多可能延迟 48 小时显示。
+Feature.Build.Message.AdsDataDelayed,
 Feature.Build.Message.AdsStatsEmpty,投放广告，让更多人找到你的游戏。
 Feature.Build.Message.AdsStatsEmptyFree,投放免费广告，让更多人找到你的游戏。
 Feature.Build.Message.AllFriendsAdded,你已邀请所有好友成为初期测试玩家。
 Feature.Build.Message.AnswerBuildQuestion,在下方回答 Build 的问题。
 Feature.Build.Message.AssetDetailsUnavailable,无法加载详细信息
-Feature.Build.Message.AttachmentsLoadFailed,部分文件未加载。
+Feature.Build.Message.AttachmentsLoadFailed,
 Feature.Build.Message.AudienceIneligible,不具备面向此受众发布的资格
 Feature.Build.Message.BuildAccountBlocked,你的帐户目前无法使用 Build。
 Feature.Build.Message.BuildBusy,Build 忙碌中。请稍后重试。
@@ -2963,38 +2942,23 @@ Feature.Build.Message.ExpandAudience,在创作者中心扩大受众适用范围
 Feature.Build.Message.ExperiencesLoadFailed,无法加载体验
 Feature.Build.Message.FailedTitle,{TITLE}失败
 Feature.Build.Message.FailedWithTitle,失败：{TITLE}
-Feature.Build.Message.FilePickerGenericError,出错了。请重试。
 Feature.Build.Message.FileTypesNotSupported,部分文件无法添加。请改用其他文件类型。
 Feature.Build.Message.FilesExceedSizeLimit,一个或多个文件超出了 {size} 的上限。
-Feature.Build.Message.FilesTrunatedSingular,我们添加了 1 个文件。请在下一条信息中添加其余文件。
-Feature.Build.Message.FilesTruncated,我们添加了 {count} 个文件。请在下一条信息中添加其余文件。
 Feature.Build.Message.FinishedTitle,{TITLE}已完成
 Feature.Build.Message.FriendsLoadFailed,无法加载好友。请重试。
-Feature.Build.Message.FtuxHintArtStyle,
-Feature.Build.Message.FtuxHintCoreLoop,
-Feature.Build.Message.FtuxHintGenre,
-Feature.Build.Message.FtuxHintSend,添加更多详细信息，或在准备就绪后发送。
-Feature.Build.Message.FtuxHintWorld,
 Feature.Build.Message.GameNotCreated,你的游戏未创建。请重试。
 Feature.Build.Message.GamePublishFailed,你的游戏无法发布。请重试。
 Feature.Build.Message.GameShared,游戏已分享
 Feature.Build.Message.GameSharedWith,游戏已分享给{DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,{DISPLAY_NAME}，你好！
-Feature.Build.Message.ImageModRejected,部分图片违反了我们的规则，无法添加。
 Feature.Build.Message.ImageUploadFailed,无法上传你的图片。请重试。
-Feature.Build.Message.ImageUploadFailedClickRetry,部分图片无法上传。请点按以重试。
-Feature.Build.Message.ImageUploadFailedTapRetry,部分图片无法上传。请轻点以重试。
-Feature.Build.Message.ImagesTrunatedSingular,我们添加了 1 张图片。请在下一条信息中添加其余图片。
-Feature.Build.Message.ImagesTruncated,我们添加了 {count} 张图片。请在下一条信息中添加其余图片。
 Feature.Build.Message.InvalidMessage,信息出错了。请编辑并重试。
 Feature.Build.Message.InvitesLoadFailed,无法加载邀请
 Feature.Build.Message.LimitBelowSpend,你今天已经花费了 {ALREADY_SPENT} Robux。设置的限额至少应达到该金额。
 Feature.Build.Message.LinkCopied,链接已复制到剪贴板。
 Feature.Build.Message.LoadingVersions,正在加载版本历史记录…
-Feature.Build.Message.MakeGamesByChatting,你的下一款心仪游戏可能就是你制作的游戏。
-Feature.Build.Message.MakeTheGame,制作你一直想玩的游戏。
-Feature.Build.Message.MaxFiles,你最多可以添加 {limit} 个文件。请移除一个文件，以便添加更多。
-Feature.Build.Message.MaxImages,你最多可以添加 {limit} 个图片。请移除一个图片，以便添加更多。
+Feature.Build.Message.MakeGamesByChatting,有游戏创意吗？很快，你只需聊天就能将它变为现实。
+Feature.Build.Message.MaxFiles,
 Feature.Build.Message.NoAssetsFound,这里尚无素材。
 Feature.Build.Message.NoCapturesAvailable,尚无截图
 Feature.Build.Message.NoDescriptionProvided,没有提供描述。
@@ -3012,7 +2976,6 @@ Feature.Build.Message.PublishExpandAudience,发布并扩大受众范围
 Feature.Build.Message.PublishNotReverted,你的发布未还原。请重试。
 Feature.Build.Message.PublishPromotionUpsell,恭喜你成功发布游戏！你有 {promotionCount} 次免费广告机会，可以帮助更多人找到该游戏。
 Feature.Build.Message.PublishPromotionUpsellSingular,恭喜你成功发布游戏！你有 1 次免费广告机会，可以帮助更多人找到该游戏。
-Feature.Build.Message.PublishedSuggestedRatingComing,游戏已发布。如果你的评级需要更改，我们会通知你。
 Feature.Build.Message.QuestionnaireNeeded,此游戏是在 Build 之外编辑的。请填写内容问卷，以便发布游戏。
 Feature.Build.Message.ReadyToPlay,你的游戏已可在 Roblox 上游玩！
 Feature.Build.Message.ResetHours,{HOURS} 小时后重置
@@ -3027,9 +2990,6 @@ Feature.Build.Message.ShareLinkFailed,无法创建分享链接。请重试。
 Feature.Build.Message.SignedOut,你已注销。请登录并重试。
 Feature.Build.Message.StepForMinutesSeconds,{TITLE}（{MINUTES} 分 {REM_SECONDS} 秒）
 Feature.Build.Message.StepForSeconds,{TITLE}（{SECONDS} 秒）
-Feature.Build.Message.SuggestedRatingFailed,我们无法更新你游戏的评级。请重试。
-Feature.Build.Message.SuggestedRatingNotAllowed,你没有更改此游戏评级的权限。
-Feature.Build.Message.SuggestedRatingOutOfDate,建议的分级已过期。请检查你的游戏，确认最新评级。
 Feature.Build.Message.TasksCompleted,{NUM_COMPLETED_TASKS} 个任务已完成
 Feature.Build.Message.ThinkingSeconds,正在思考（{SECONDS} 秒）
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,成为此创作者的可信好友，以便游玩他们的游戏。
@@ -3037,7 +2997,6 @@ Feature.Build.Message.TryAgain,请重试。
 Feature.Build.Message.TurnToPortrait,将你的设备切换为竖向模式，以继续在游戏上操作。
 Feature.Build.Message.UpdateSettingsToPlaytest,要游玩此游戏，请更新你的游戏预览设置。
 Feature.Build.Message.VersionHistoryLoad,无法加载版本历史记录。
-Feature.Build.Message.Welcome,欢迎来到构建
 Feature.Build.Message.WhatToCreate,你今天想创作什么？
 Feature.Build.Message.WorkedMinutesSeconds,已完成（{MINUTES} 分 {REM_SECONDS} 秒）
 Feature.Build.Message.WorkedSeconds,已完成（{SECONDS} 秒）
@@ -3082,7 +3041,7 @@ Feature.Build.Title.FreeUsageReached,已达到免费 Build 使用额度上限
 Feature.Build.Title.FriendsOnlyPlay,只有好友可以游玩
 Feature.Build.Title.GameCreationDone,游戏创建已完成
 Feature.Build.Title.GamePass,游戏通行证
-Feature.Build.Title.GenericError,
+Feature.Build.Title.GenericError,出错了
 Feature.Build.Title.GetUsers,
 Feature.Build.Title.InsufficientRobuxForModel,你的 Robux 不足
 Feature.Build.Title.ManagedPricingAcknowledgement,是否开启托管定价？
@@ -3103,14 +3062,10 @@ Feature.Build.Title.PromoteGameFreePlural,你获得了 {promotionCount} 条免�
 Feature.Build.Title.PromoteGameFreeSingular,你获得了一条免费广告
 Feature.Build.Title.PromoteGamePaid,更多玩家正在等待
 Feature.Build.Title.PushNotifications,推送通知
-Feature.Build.Title.QueueTasks,任务
-Feature.Build.Title.QueueTasksPaused,任务（已暂停）
-Feature.Build.Title.RestoreVersionConfirmation,恢复为 {VERSION}？
 Feature.Build.Title.RevertLastChange,是否撤消上次更改？
 Feature.Build.Title.StopBuild,要停止此请求吗？
 Feature.Build.Title.Subscription,
-Feature.Build.Title.SuggestedRating,建议评级：{displayName}
-Feature.Build.Title.Tasks,
+Feature.Build.Title.Tasks,任务
 Feature.Build.Title.TurnActivity,活动
 Feature.Build.Title.UseYourAdCredits,使用你的广告点数
 Feature.Build.Title.VersionHistory,版本历史记录
@@ -3142,7 +3097,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,描述你的虚拟形象（可选）
 Feature.Catalog.Action.Favorite,
-Feature.Catalog.Action.Favorites.BrowseMarketplace,逛商城
+Feature.Catalog.Action.Favorites.BrowseMarketplace,浏览商城
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,物品选项
 Feature.Catalog.Action.LoadMore,加载更多
@@ -3386,7 +3341,7 @@ Feature.Catalog.Label.ReportItem,举报物品
 Feature.Catalog.Label.ResaleFeePolicy,转卖费政策
 Feature.Catalog.Label.Resellable,可转售
 Feature.Catalog.Label.RobuxFee,扣除 {feePercentage}% 费用后：
-Feature.Catalog.Label.Sale,
+Feature.Catalog.Label.Sale,促销
 Feature.Catalog.Label.SalePrice,售价：
 Feature.Catalog.Label.SaveAsCharacter,另存为角色
 Feature.Catalog.Label.SaveOptions,保存选项
@@ -3530,6 +3485,7 @@ Feature.Chat.Action.Reply,回复
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,举报用户
 Feature.Chat.Action.Save,
+Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,
 Feature.Chat.Action.Stay,留下
 Feature.Chat.Action.Translate,翻译
@@ -3568,12 +3524,14 @@ Feature.Chat.Heading.PartyWithConnections,与联系人组队游玩
 Feature.Chat.Heading.PartyWithFriends,与好友组队
 Feature.Chat.Heading.SafeChattingWithThisUser,与此用户聊天时请注意安全
 Feature.Chat.Heading.SafeChattingWithUsername,与 {displayName} 聊天时请注意安全
+Feature.Chat.Heading.ShareGameToChat,分享挑战至聊天窗口
 Feature.Chat.Heading.UserInvitedYouToJoin,{combinedName}邀请你加入
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,“{combinedName}”邀请你加入群组
 Feature.Chat.Heading.YouWereInvitedToGroup,你已受邀加入群组
 Feature.Chat.Label.AddFriends,
 Feature.Chat.Label.Available,
 Feature.Chat.Label.Blocked,已屏蔽
+Feature.Chat.Label.ByBuilder,自 {USERNAME}
 Feature.Chat.Label.ChatDetails,聊天详情
 Feature.Chat.Label.ChatDisabled,聊天已停用
 Feature.Chat.Label.ChatGroupName,群聊名称
@@ -3609,9 +3567,11 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,回复{DISPLAY_NAME}
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,回复自己
 Feature.Chat.Label.ReplyingToOthers,{DISPLAY_NAME} 表示...
 Feature.Chat.Label.ReplyingToYourself,你表示...
+Feature.Chat.Label.SearchForFriendsAndChat,搜索对话
 Feature.Chat.Label.SearchFriends,搜索好友
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,选择以移除
+Feature.Chat.Label.Sent,已发送
 Feature.Chat.Label.SnoozePartyNotifications,将体验中的队伍通知静音：
 Feature.Chat.Label.StartChatting,开始聊天
 Feature.Chat.Label.SwipeToReplyTooltip,滑动以回复
@@ -3665,7 +3625,9 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1}和{DISPLAY_NAME_2}正在输
 Feature.Chat.PresetChat.Disclaimer,快捷短语让所有年龄段的玩家都能协同游戏。
 Feature.Chat.Response.ChatNameFullyModerated,群聊名称已被过滤。
 Feature.Chat.Response.ChatNameFullyModerated.V2,群组名称已被过滤。
+Feature.Chat.Response.Failed,失败
 Feature.Chat.Response.NetworkError,网络错误
+Feature.Chat.Response.Sending,正在发送
 Feature.Chat.RobloxConnectUnavailableWithUser,此用户当前无法使用 Roblox Connect 功能。
 Feature.Chat.Text.NoFriends,你尚未添加任何好友。若要开始，请在 Roblox 上寻找并添加你的好友。
 Feature.Chat.Title.NewChat,新聊天
@@ -3821,7 +3783,6 @@ Feature.Durables.TimeRemaining.Hours,
 Feature.Durables.TimeRemaining.Minutes,
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} 天（购买后开始计时）
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,若要举报《欧盟数字服务法》定义的非法内容，请访问 https://www.roblox.com/illegal-content-reporting
-Feature.EditUserBio.Label.Title,编辑个人简介
 Feature.EmptyStatePage.Message.NoInternet,无网络连接
 Feature.EnhancedVideo.Label.Ad,
 Feature.ExperienceDetails.Action.ExitFullScreen,退出全屏
@@ -3903,7 +3864,7 @@ Feature.FaceChat.Subtitle.FeatureDisabled,暂时无法使用面部动画功能�
 Feature.FaceChat.Subtitle.UnableToAccessCamera,若要使用摄像头制作动态虚拟形象，请前往你的操作系统，允许 Roblox 使用摄像头
 Feature.Favorites.Label.Favorite,设为最爱
 Feature.Favorites.Label.Favorited,从最爱移除
-Feature.FlyoutSidePanel.Action.ContinuePlaying,
+Feature.FlyoutSidePanel.Action.ContinuePlaying,继续游玩
 Feature.FlyoutSidePanel.Description.SwitchAccountsHere,你现在可以在这里切换帐户。
 Feature.FlyoutSidePanel.Label.TooltipBody,你的个人资料、内容和设置已移至新位置。
 Feature.FlyoutSidePanel.Label.TooltipTitle,“<b>{itemName}</b>”已移动
@@ -3921,6 +3882,7 @@ Feature.Friends.Action.FriendRequestSent,已发送好友邀请
 Feature.Friends.Action.GetStarted,开始使用
 Feature.Friends.Action.GoToAddFriends,前往添加好友
 Feature.Friends.Action.InviteFriends,邀请联系人成为 Roblox 好友。
+Feature.Friends.Action.InviteProviderFriends,邀请{provider}好友
 Feature.Friends.Action.PendingRequest,请求待处理
 Feature.Friends.Action.ShareQR,分享二维码
 Feature.Friends.Action.ShowMore,
@@ -4270,7 +4232,6 @@ Feature.Groups.Heading.RemovePrimaryGroup,
 Feature.Groups.Heading.SocialLinksNew,社交链接
 Feature.Groups.Heading.SocialMedia,社交媒体
 Feature.Groups.Heading.VerificationRequired,需要帐户验证
-Feature.Groups.Label.AllRoles,所有成员
 Feature.Groups.Label.ByOwnerWithFormat,所有者：{ownerName}
 Feature.Groups.Label.ChangeOwner,变更群主
 Feature.Groups.Label.Follower,
@@ -4286,7 +4247,6 @@ Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,
 Feature.Groups.Label.MemberLowerCasePlural,
 Feature.Groups.Label.Owned,
-Feature.Groups.Label.Owner,群主
 Feature.Groups.Label.PreviousNames,先前名称
 Feature.Groups.Label.Replies,
 Feature.Groups.Label.Reply,
@@ -4346,6 +4306,7 @@ Feature.Groups.Title.Join,加入“{groupName}”
 Feature.Groups.Title.RequestedToJoin,你已请求加入“{groupName}”
 Feature.Groups.Title.UnableToJoin,无法加入“{groupName}”
 Feature.Home.ActionSeeAll,
+Feature.Home.AddProviderFriendHintTitle,按下此处添加{provider}好友！
 Feature.Home.Button.Join,
 Feature.Home.ClientCacheFallbackBanner.Action.Refresh,
 Feature.Home.ClientCacheFallbackBanner.Label.Error,
@@ -4428,6 +4389,7 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,你在 1 小时内�
 Feature.InExperienceIntervention.Description.CannotSend1Min,你在 1 分钟内将无法传送文字聊天信息。
 Feature.InExperienceIntervention.Description.CannotSendDays,你在 {number} 天内将无法发送文字聊天信息。
 Feature.InExperienceIntervention.Description.CannotSendHours,你在 {number} 小时内将无法发送文字聊天信息。
+Feature.InExperienceIntervention.Description.CantUsePartyChat,你现在不能发送消息。如果再次违反规则，你可能会失去帐户的访问权限。
 Feature.InExperienceIntervention.Description.ChatDisabled,由于你屡次违反 Roblox 的社区准则，我们已暂时停用你在聊天中发送信息的权限。
 Feature.InExperienceIntervention.Description.ChatIncludes,你的文字聊天包括：
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,你为期 {number} 天的聊天禁令已结束。如果你再次违反规则，可能会被封禁。
@@ -4441,6 +4403,7 @@ Feature.InExperienceIntervention.Description.FeedbackHelps,你的反馈有助于
 Feature.InExperienceIntervention.Description.LoseAccess,如果这种情况再次发生，那么你可能会失去对帐户的访问权限。
 Feature.InExperienceIntervention.Description.MayLoseAccess,如果你再次违反规则，你可能会失去对帐户的访问权限。
 Feature.InExperienceIntervention.Description.Mistake,我们有什么误会吗？
+Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,Roblox 不允许分享私人信息。如果你再次违反规则，你将会被暂停使用聊天功能。
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,如果你再次违规，系统可能会暂停你的文字聊天功能使用权限。
 Feature.InExperienceIntervention.Heading.CannotChat,你在 {number} 分钟内无法发送聊天信息
 Feature.InExperienceIntervention.Heading.ChatBreaksRules,你的文字聊天违反规定
@@ -4452,6 +4415,8 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,聊天功能已�
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,聊天功能暂停 {number} 小时
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,聊天功能暂停 {number} 分钟
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,聊天功能暂停 {number} 天
+Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,不要分享个人信息
+Feature.InExperienceIntervention.Heading.PartyChatSuspended,暂停聊天功能权限 {remainingTime}
 Feature.InExperienceIntervention.Heading.TakeALook,我们会深入调查
 Feature.InExperienceIntervention.Heading.TextChatSuspension,文字聊天停用
 Feature.InExperienceIntervention.Label.Complete,
@@ -4527,7 +4492,6 @@ Feature.Moments.Action.KeepEditing,继续编辑
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,
 Feature.Moments.Action.Minimize,最小化
-Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,播放
 Feature.Moments.Action.Post,
@@ -4540,7 +4504,6 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,显示详情
 Feature.Moments.Action.ShowMore,
-Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,裁剪视频
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4638,6 +4601,8 @@ Feature.Moments.Label.HowToUseCaptureTitle,如何使用截图
 Feature.Moments.Label.LinkCopied,链接已复制
 Feature.Moments.Label.LinkCopyFailed,无法复制链接。
 Feature.Moments.Label.ModeratedRodeoBody,该精彩瞬间因违反社区准则已被移除。为了让精彩瞬间正常展示，请务必了解并遵守相关规则。
+Feature.Moments.Label.MomentDeletedBody,
+Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,出错了。
 Feature.Moments.Label.MomentFailedToPostTitle,无法发布精彩瞬间
 Feature.Moments.Label.MomentNoLongerAvailable,此精彩瞬间已不再可用。
@@ -4652,13 +4617,8 @@ Feature.Moments.Label.MomentsOffTitle,“精彩瞬间”已关闭
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,暂无评论
 Feature.Moments.Label.NonInfiniteScrollEndTitle,还有更多精彩瞬间可供观看
-Feature.Moments.Label.NotInterested.Boring,无聊
-Feature.Moments.Label.NotInterested.Irrelevant,不相关
-Feature.Moments.Label.NotInterested.Misleading,误导性
-Feature.Moments.Label.NotInterested.Offensive,令人反感
-Feature.Moments.Label.NotInterested.Other,
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,
+Feature.Moments.Label.Photos,照片
 Feature.Moments.Label.PostDeleted,精彩瞬间已删除
 Feature.Moments.Label.PostFeedbackModeratedBadge,已移除
 Feature.Moments.Label.PostFeedbackPostingBadge,正在发布…
@@ -4709,28 +4669,7 @@ Feature.Moments.Label.VoicePlaceholder,请输入你希望旁白说的话。
 Feature.Moments.Label.VoiceTimeoutBody,旁白生成超时。
 Feature.Moments.Label.VoiceTooManyNumbersError,脚本包含的数字过多
 Feature.Moments.Label.WriteComment,留下评论
-Feature.Moments.Placeholder.NotInterested.TellUsMore,在此处输入你的信息
 Feature.Moments.PostInsights.Stats,
-Feature.Moments.Reframe.Badge.Label,3D
-Feature.Moments.Reframe.Distance.Close,
-Feature.Moments.Reframe.Distance.Far,远
-Feature.Moments.Reframe.Editor.DiscardBody,你的镜头更改将丢失。
-Feature.Moments.Reframe.Editor.DiscardTitle,是否离开“重新构图”？
-Feature.Moments.Reframe.Editor.Reset,
-Feature.Moments.Reframe.Editor.ReverseDirection,反向
-Feature.Moments.Reframe.Editor.Section.Adjust,镜头调整
-Feature.Moments.Reframe.Editor.Section.Camera,选择镜头
-Feature.Moments.Reframe.Editor.Section.Distance,距离
-Feature.Moments.Reframe.Editor.Section.Frame,裁剪
-Feature.Moments.Reframe.Editor.Title,重新构图
-Feature.Moments.Reframe.Preset.Above,上方
-Feature.Moments.Reframe.Preset.Action,动作镜头
-Feature.Moments.Reframe.Preset.Drone,无人机
-Feature.Moments.Reframe.Preset.Follow,跟随
-Feature.Moments.Reframe.Preset.Front,前方
-Feature.Moments.Reframe.Preset.Orbit,轨道
-Feature.Moments.Reframe.Preset.YourCamera,你的镜头
-Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,评论
 Feature.Moments.Title.CommentsWithCappedCount,超过 {count} 条评论
 Feature.Moments.Title.CommentsWithCount,{count} 条评论
@@ -4748,8 +4687,6 @@ Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,要离开“精彩瞬间”创建页面吗？
 Feature.Moments.Title.MomentPosting,正在发布你的精彩瞬间
 Feature.Moments.Title.MomentRemoved,精彩瞬间已移除
-Feature.Moments.Title.NotInterested,你为什么不感兴趣？
-Feature.Moments.Title.NotInterested.TellUsMore,请告诉我们详细原因
 Feature.Moments.Title.ReportPost,举报帖子
 Feature.Moments.Title.UnfollowConfirmationDialog,要取消关注 @{username} 吗？
 Feature.Moments.Tooltip.PostInsightsBody,查看观看次数、观看时长以及精彩瞬间在受众中的反响。
@@ -4952,7 +4889,6 @@ Feature.NotApproved.Label.AbuseType.BlockedContent,屏蔽内容
 Feature.NotApproved.Label.AbuseType.Bullying.Kids,霸凌
 Feature.NotApproved.Label.AbuseType.Bullying.Note.Kids,我们在你的活动中发现了伤害性言论。
 Feature.NotApproved.Label.AbuseType.Chargeback,拒付
-Feature.NotApproved.Label.AbuseType.CheatAndExploits.V2,
 Feature.NotApproved.Label.AbuseType.CheatandExploits,作弊和外挂
 Feature.NotApproved.Label.AbuseType.ChildEndangerment,儿童危害行为
 Feature.NotApproved.Label.AbuseType.ChildEndangerment.V2,剥削儿童
@@ -5000,7 +4936,7 @@ Feature.NotApproved.Label.AbuseType.IrlDangerousActivities,真实世界危险行
 Feature.NotApproved.Label.AbuseType.LoudEarbleeders,音量过大
 Feature.NotApproved.Label.AbuseType.Malicious,恶意
 Feature.NotApproved.Label.AbuseType.MinorSwearing,轻微粗话
-Feature.NotApproved.Label.AbuseType.Misleading,
+Feature.NotApproved.Label.AbuseType.Misleading,误导性
 Feature.NotApproved.Label.AbuseType.MisusingRobloxSystems,
 Feature.NotApproved.Label.AbuseType.Nazis,纳粹
 Feature.NotApproved.Label.AbuseType.None,
@@ -5227,7 +5163,6 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,发送垃圾信息违反规�
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,禁止使用脏话
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,禁止极端暴力
 Feature.NotApproved.Title.AvatarBrokeRules,你的虚拟形象违反了规定
-Feature.NotApproved.ViewStandard.RuleExpl.Asset,查看我们的社区准则
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 分钟
@@ -5296,21 +5231,16 @@ Feature.Premium.Heading.GeneralError,
 Feature.Premium.Heading.ScaryModalTitle,
 Feature.Premium.Message.PleaseTryAgain,
 Feature.Premium.Message.SomethingWentWrong,
-Feature.PrivateServers.Action.AddAndInvite,添加并邀请
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,Plus 订阅用户免费
 Feature.PrivateServers.Action.Generate,生成
-Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,{username} 尚未出现在你的服务器成员列表中，因此他们无法加入。如果你添加他们，他们可以随时加入，直到你将他们移除。
-Feature.PrivateServers.Description.AnyFriendCanJoin,任何好友都可以随时加入，无需邀请。此功能与服务器设置中“允许好友加入”的运作方式相同。
 Feature.PrivateServers.Description.FriendsAllowed,你的好友列表中的任何人都无需邀请即可加入
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studio 中不支持购买私人服务器。
 Feature.PrivateServers.Description.VipServersNotSupported,此游戏不支持私人服务器。
 Feature.PrivateServers.Heading.ConfigurePrivateServer,配置私人服务器
-Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,要将 {player} 添加到你的私人服务器吗？
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,任何有此链接的人都可以加入
 Feature.PrivateServers.Label.FriendsAllowed,允许好友加入
 Feature.PrivateServers.Label.InThisServer,在此服务器中
-Feature.PrivateServers.Label.LetAllFriendsJoin,让所有好友加入
 Feature.PrivateServers.Label.OwnersServer,{displayName}的服务器
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,生成私人服务器链接
 Feature.PrivateServers.Label.PrivateServerLink,私人服务器链接
@@ -5368,7 +5298,6 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,名称已更新。
-Feature.Profile.Heading.Bio,个人简介
 Feature.Profile.Heading.DisplayName,
 Feature.Profile.Heading.DisplayNameUpdated,昵称已更新
 Feature.Profile.Heading.EditAgedUpDisplayName,编辑名称
@@ -5380,7 +5309,6 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,统计资料
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,用户名已更新
-Feature.Profile.Label.About,关于
 Feature.Profile.Label.AboutDetailsHeading,关于{name}
 Feature.Profile.Label.AboutPlaceholder,说点什么...
 Feature.Profile.Label.AddFriend,
@@ -5400,8 +5328,7 @@ Feature.Profile.Label.DisplayNameFailed,无法保存昵称，请重试。
 Feature.Profile.Label.DisplayNameModalCaption,你的昵称每 7 天只能更改一次。
 Feature.Profile.Label.DisplayNameTooShort,昵称应至少包含 3 个字符。
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaPlus,Plus
-Feature.Profile.Label.InsigniaRobloxAdmin,管理员
+Feature.Profile.Label.InsigniaRobloxAdmin,Roblox 管理员
 Feature.Profile.Label.InsigniaVerified,已验证
 Feature.Profile.Label.IsMakingGameIn,正在使用以下工具制作游戏：
 Feature.Profile.Label.IsMakingGameInBuild,正在 Build 中制作游戏
@@ -5591,7 +5518,6 @@ Feature.RobloxSubscription.Title.SubscribeToPlus,订阅 Plus
 Feature.RobloxSubscription.Title.UnsupportedPlatform,Roblox Plus 在这里不可用
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Body,你可以比其他人更早加入活动。
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Title,Plus 订阅用户抢先体验
-Feature.RobloxSubscription.Tooltip.PickSpawnEffect,选择一个重生点效果，让你在游戏中的登场更加炫酷。
 Feature.RobloxSubscription.label.week,周
 Feature.RobloxSubscription.label.weeks,
 Feature.SafetyDashboard.Heading.AccountStatus.V2,帐户状态、违规和申诉
@@ -5613,7 +5539,6 @@ Feature.Schools.Body.EnterCode,UNiDAYS 已将一封包含一次性验证码的�
 Feature.Schools.Body.UnidaysShare,其他人不会看到你的电子邮件地址。
 Feature.Schools.Body.UnidaysTerms,我们与 UNiDAYS 合作，以验证你的学校电子邮件地址。点按“继续”即表示你同意 UNiDAYS 的服务条款和隐私政策。
 Feature.Schools.Body.UnidaysTermsCollege,选择“继续”，即表示你已同意 UNiDAYS 的服务条款，并确认 UNiDAYS 可以根据其隐私政策使用你的学院电子邮件地址。
-Feature.Schools.Body.UnidaysTermsUniversity,选择“继续”，即表示你同意 UNiDAYS 的服务条款，并确认 UNiDAYS 可以根据其隐私政策使用你的大学电子邮件地址。
 Feature.Schools.Caption.AlumniGroupOnGraduate,毕业后，你将加入{school}的校友群组。
 Feature.Schools.Caption.RemovedOnGraduate,毕业后，系统会将你从{school}移除。
 Feature.Schools.Description.CantFindSchoolNotify,你的学校加入 Roblox 时，我们会通知你。
@@ -5621,7 +5546,6 @@ Feature.Schools.Description.CantVerifySchool,根据你提供的信息，我们�
 Feature.Schools.Description.ConnectWithFellowAlumni,与其他校友建立联系
 Feature.Schools.Description.FeatureAvailableBody,寻找同校的好友。
 Feature.Schools.Description.FeatureAvailableBodyCollege,
-Feature.Schools.Description.FeatureAvailableBodyUniversity,寻找大学校友。
 Feature.Schools.Description.InviteFriendsExclusiveItem,邀请其他人进行验证。在你的学校上线时获得免费道具。
 Feature.Schools.Description.InviteFriendsUnlockSooner,让你们学校的校友群组尽快上线。
 Feature.Schools.Description.InviteOthersToVerify,邀请其他人进行验证
@@ -5633,10 +5557,8 @@ Feature.Schools.Description.SchoolIsLiveBody,
 Feature.Schools.Description.SchoolUnavailableBody,此学校目前在 Roblox 上不可用。
 Feature.Schools.Description.UpsellDisclaimer,你的学校信息只对同校的人可见。你可以随时更新或移除你的学校。
 Feature.Schools.Description.UpsellDisclaimerCollege,你的学院信息只对同校的人可见。你可以随时更新或移除你的学院。
-Feature.Schools.Description.UpsellDisclaimerUniversity,你的大学信息只对同校的人可见。你可以随时更新或移除你的大学。
 Feature.Schools.Description.UpsellTagline,找到已通过验证的同校学生，与他们交流并一起游玩。
 Feature.Schools.Description.UpsellTaglineCollege,
-Feature.Schools.Description.UpsellTaglineUniversity,找到已通过验证的大学校友，与他们交流并一起游玩。
 Feature.Schools.Description.WaitlistAlumniBody,你已完成验证。你的学校校友群组上线后，我们会立即通知你。
 Feature.Schools.Description.WaitlistBody,你是创始成员。不妨邀请同学一起让你们的学校上线。
 Feature.Schools.Error.AlreadyLinked,此电子邮件地址已经与另一个帐户关联。
@@ -5656,13 +5578,11 @@ Feature.Schools.GiftForYou,为你准备的礼物
 Feature.Schools.Heading.AddCollege,添加学院
 Feature.Schools.Heading.AddSchool,添加学校
 Feature.Schools.Heading.AddSchoolNow,加入同学们的行列
-Feature.Schools.Heading.AddUniversity,添加大学
 Feature.Schools.Heading.CantFindSchool,我们找不到你的学校
 Feature.Schools.Heading.CantVerifySchool,我们无法验证你的学校
 Feature.Schools.Heading.CheckYourEmail,检查你的电子邮箱
 Feature.Schools.Heading.EnterCollegeEmail,输入你的学院电子邮箱
 Feature.Schools.Heading.EnterSchoolEmail,输入你学校的电子邮件地址
-Feature.Schools.Heading.EnterUniversityEmail,输入你的大学电子邮箱
 Feature.Schools.Heading.InviteYourClassmates,邀请你的同学
 Feature.Schools.Heading.InviteYourFriends,邀请你的好友
 Feature.Schools.Heading.JoinClassmates,
@@ -5689,11 +5609,9 @@ Feature.Schools.Label.SuggestedEmail,你是否想输入“{email}”？
 Feature.Schools.Label.UnlockAlumniGroup,校友群组待上线
 Feature.Schools.Label.UpsellPerkFindFriends,寻找同校的好友
 Feature.Schools.Label.UpsellPerkFindFriendsCollege,寻找同一学院的好友
-Feature.Schools.Label.UpsellPerkFindFriendsUniversity,寻找大学校友
 Feature.Schools.Label.UpsellPerkPlayAndChat,查看在线好友，轻松一起游玩
 Feature.Schools.Label.UpsellPerkTrends,探索你学校的热门内容
 Feature.Schools.Label.UpsellPerkTrendsCollege,探索你所在学院的热门内容
-Feature.Schools.Label.UpsellPerkTrendsUniversity,探索你的大学的热门内容
 Feature.Schools.Placeholder.Email,学生电子邮件
 Feature.Schools.Placeholder.SchoolName,学校名称
 Feature.Schools.Placeholder.SixDigitCode,
@@ -5760,7 +5678,7 @@ Feature.SettingsHub.Label.NoFriendsPageMessage,添加好友，一起探索。
 Feature.SettingsHub.Label.NoFriendsScreen,认识更多朋友，邀请他们和你一起体验！
 Feature.SettingsHub.Label.ReportComment,请自行描述不当的事项。
 Feature.SettingsHub.Label.SearchForFriendsPlaceholder.FriendsRename,
-Feature.SettingsHub.Label.Sending,正在发送
+Feature.SettingsHub.Label.Sending,
 Feature.SettingsHub.Prompt.AllowAccessToCamera,要允许访问相机吗？
 Feature.SettingsHub.Prompt.AllowAccessToContacts,要允许访问联系人吗？
 Feature.SettingsHub.Prompt.NeedCameraAccess,需要摄像头访问权限
@@ -5783,6 +5701,7 @@ Feature.SocialShare.Label.InviterNotHereError,邀请者不在这里
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,请稍后重试。
 Feature.SocialShare.ShareWithPeopleYouKnow,分享给你认识的人
+Feature.SocialTab.Label.AddFriendHint,按此添加好友
 Feature.SocialTab.Label.AddFriendHintBody,好友可让罗布乐思更加有趣！
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,创建和探索社区
@@ -5790,7 +5709,7 @@ Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,
 Feature.SongDetails.Action.Report,
 Feature.SongDetails.Action.ReportAudio,举报音频
-Feature.SongDetails.Body.DescriptionTitle,
+Feature.SongDetails.Body.DescriptionTitle,关于
 Feature.SongDetails.Label.DateUploaded,上传日期
 Feature.SongDetails.Label.ExperiencesFeaturing,使用的体验
 Feature.SongDetails.Label.ExperiencesFeaturingTrack,使用“{trackName}”的体验
@@ -5990,8 +5909,6 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Roblox 已暂停你游玩此游戏 {number} 小时
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Roblox 已暂停你游玩此游戏 1 分钟
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Roblox 已暂停你游玩此游戏 {number} 分钟
-Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,我们是不是搞错了？{startLink}发送申诉{endLink}
-Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,我们是不是搞错了？{startLink}发送反馈{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,分享信息
 Feature.UniversalShareSheet.Response.NotSharedMessage,信息无法发送
@@ -6001,7 +5918,6 @@ Feature.UniversalShareSheet.Response.SharedMessage,信息已发送
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE}和另外 {N} 人
 Feature.UserLibrary.Label.Library,资源库
-Feature.UserLibrary.Response.RefreshFailed,无法刷新
 Feature.VIPServer.Message.TooManyFreeServersOnGame,你无法为此游戏添加更多免费私人服务器。
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,您无法激活更多免费私人服务器。请先关闭一些其他的服务器。
 Feature.VerificationUpsell.Action.AddPhone,添加手机
@@ -6159,9 +6075,7 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
-Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,你还有 1 次免费转账机会。你需要先完成年龄验证或获得家长同意才能发送 Robux。一旦发送，将无法取消。
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,你需要先完成年龄验证才能发送 Robux。发送后，你将无法取消。
-Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,你还有 {numFreeTransfersRemaining} 次免费转账机会。你需要先完成年龄验证或获得家长同意才能发送 Robux。一旦发送，将无法取消。
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,@{username}目前无法接收 Robux。
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,你还有 {numFreeTransfersRemaining} 次免费转账机会。Robux 将即时发送，不收取任何费用。
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,你还有 1 次免费转账机会。Robux 将即时发送，不收取任何费用。

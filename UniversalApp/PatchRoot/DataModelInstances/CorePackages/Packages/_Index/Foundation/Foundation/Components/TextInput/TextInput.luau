@@ -1,4 +1,5 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local Components = Foundation.Components
 local IconModule = require(Components.Icon)
@@ -19,66 +20,140 @@ local config = {
 	size = require(Foundation.Enums.InputSize).Large
 }
 
-return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseTextInputVariantsModule (copy), ReactModule (copy), InputFieldModule (copy), WithCommonPropsModule (copy), GetInputTextSizeModule (copy), InternalTextInputModule (copy), ViewModule (copy), IconModule (copy), IconButtonModule (copy)
+local function TextInput(p1, Ref)
+	-- upvalues: ReactCompilerRuntimeModule (copy), TextInput (copy), WithDefaultsModule (copy), config (copy), UseTextInputVariantsModule (copy), UseTokensModule (copy), GetInputTextSizeModule (copy), ReactModule (copy), InternalTextInputModule (copy), ViewModule (copy), IconModule (copy), IconButtonModule (copy), WithCommonPropsModule (copy), InputFieldModule (copy)
+	local Gui = nil
+	local UseTextInputVariantsModuleResult1 = nil
+	local CgResult = ReactCompilerRuntimeModule.cg(26, TextInput)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
-	local UseTextInputVariantsModuleResult = UseTextInputVariantsModule(UseTokensModule(), WithDefaultsModuleResult.size, WithDefaultsModuleResult.variant)
+	Gui = WithDefaultsModuleResult
+	local UseTextInputVariantsModuleResult = UseTextInputVariantsModule(UseTokensModule(), Gui.size, Gui.variant)
+	UseTextInputVariantsModuleResult1 = UseTextInputVariantsModuleResult
+	local Width = Gui.width
+	local Label = Gui.label
+	local InputTextSizeModule = GetInputTextSizeModule(Gui.size)
+	local IsRequired = Gui.isRequired
+	local IsDisabled = Gui.isDisabled
+	local HasError = Gui.hasError
+	local Hint = Gui.hint
+	local TextBoxRef = Gui.textBoxRef
+	local NextSelectionDown = WithDefaultsModuleResult.NextSelectionDown
+	local NextSelectionLeft = WithDefaultsModuleResult.NextSelectionLeft
+	local NextSelectionRight = WithDefaultsModuleResult.NextSelectionRight
+	local NextSelectionUp = WithDefaultsModuleResult.NextSelectionUp
+	local Selectable = WithDefaultsModuleResult.Selectable
+	local FocusBehavior = WithDefaultsModuleResult.focusBehavior
+	local HasClearButton = WithDefaultsModuleResult.hasClearButton
+	local HasError1 = WithDefaultsModuleResult.hasError
+	local IconTrailing = WithDefaultsModuleResult.iconTrailing
+	local InputRef = WithDefaultsModuleResult.inputRef
+	local IsDisabled1 = WithDefaultsModuleResult.isDisabled
+	local LeadingIcon = WithDefaultsModuleResult.leadingIcon
+	local OnChanged = WithDefaultsModuleResult.onChanged
+	local OnFocusGained = WithDefaultsModuleResult.onFocusGained
+	local OnFocusLost = WithDefaultsModuleResult.onFocusLost
+	local OnReturnPressed = WithDefaultsModuleResult.onReturnPressed
+	local Placeholder = WithDefaultsModuleResult.placeholder
+	local Size = WithDefaultsModuleResult.size
+	local TestId = WithDefaultsModuleResult.testId
+	local Text = WithDefaultsModuleResult.text
+	local TextInputType = WithDefaultsModuleResult.textInputType
+	local Variant = WithDefaultsModuleResult.variant
+	local CgResultEntry: (any) -> any = CgResult[24]
 	
-	return ReactModule.createElement(InputFieldModule, WithCommonPropsModule(WithDefaultsModuleResult, {
-		width = WithDefaultsModuleResult.width,
-		ref = Ref,
-		label = WithDefaultsModuleResult.label,
-		size = GetInputTextSizeModule(WithDefaultsModuleResult.size),
-		isRequired = WithDefaultsModuleResult.isRequired,
-		isDisabled = WithDefaultsModuleResult.isDisabled,
-		hasError = WithDefaultsModuleResult.hasError,
-		hint = WithDefaultsModuleResult.hint,
-		textBoxRef = WithDefaultsModuleResult.textBoxRef,
-		input = function(Ref)
-			-- upvalues: ReactModule (upval), InternalTextInputModule (upval), WithDefaultsModuleResult (copy), UseTextInputVariantsModuleResult (copy), ViewModule (upval), IconModule (upval), IconButtonModule (upval)
+	if CgResult[1] ~= NextSelectionDown or CgResult[2] ~= NextSelectionLeft or CgResult[3] ~= NextSelectionRight or CgResult[4] ~= NextSelectionUp or CgResult[5] ~= Selectable or CgResult[6] ~= FocusBehavior or CgResult[7] ~= HasClearButton or CgResult[8] ~= HasError1 or CgResult[9] ~= IconTrailing or CgResult[10] ~= InputRef or CgResult[11] ~= IsDisabled1 or CgResult[12] ~= LeadingIcon or CgResult[13] ~= OnChanged or CgResult[14] ~= OnFocusGained or CgResult[15] ~= OnFocusLost or CgResult[16] ~= OnReturnPressed or CgResult[17] ~= Placeholder or CgResult[18] ~= Size or CgResult[19] ~= TestId or CgResult[20] ~= Text or CgResult[21] ~= TextInputType or CgResult[22] ~= Variant or CgResult[23] ~= UseTextInputVariantsModuleResult then
+		CgResultEntry = function(Ref)
+			-- upvalues: ReactModule (upval), InternalTextInputModule (upval), Gui (ref), UseTextInputVariantsModuleResult1 (ref), ViewModule (upval), IconModule (upval), IconButtonModule (upval)
 			return ReactModule.createElement(InternalTextInputModule, {
 				ref = Ref,
-				inputRef = WithDefaultsModuleResult.inputRef,
-				hasError = WithDefaultsModuleResult.hasError,
-				isDisabled = WithDefaultsModuleResult.isDisabled,
-				hasClearButton = WithDefaultsModuleResult.hasClearButton,
-				text = WithDefaultsModuleResult.text,
-				textInputType = WithDefaultsModuleResult.textInputType,
-				focusBehavior = WithDefaultsModuleResult.focusBehavior,
-				size = WithDefaultsModuleResult.size,
-				variant = WithDefaultsModuleResult.variant,
-				Selectable = WithDefaultsModuleResult.Selectable,
-				NextSelectionUp = WithDefaultsModuleResult.NextSelectionUp,
-				NextSelectionDown = WithDefaultsModuleResult.NextSelectionDown,
-				NextSelectionLeft = WithDefaultsModuleResult.NextSelectionLeft,
-				NextSelectionRight = WithDefaultsModuleResult.NextSelectionRight,
+				inputRef = Gui.inputRef,
+				hasError = Gui.hasError,
+				isDisabled = Gui.isDisabled,
+				hasClearButton = Gui.hasClearButton,
+				text = Gui.text,
+				textInputType = Gui.textInputType,
+				focusBehavior = Gui.focusBehavior,
+				size = Gui.size,
+				variant = Gui.variant,
+				Selectable = Gui.Selectable,
+				NextSelectionUp = Gui.NextSelectionUp,
+				NextSelectionDown = Gui.NextSelectionDown,
+				NextSelectionLeft = Gui.NextSelectionLeft,
+				NextSelectionRight = Gui.NextSelectionRight,
 				horizontalPadding = {
-					left = UseTextInputVariantsModuleResult.container.horizontalPadding,
-					right = UseTextInputVariantsModuleResult.container.horizontalPadding
+					left = UseTextInputVariantsModuleResult1.container.horizontalPadding,
+					right = UseTextInputVariantsModuleResult1.container.horizontalPadding
 				},
-				onChanged = WithDefaultsModuleResult.onChanged,
-				onFocus = WithDefaultsModuleResult.onFocusGained,
-				onFocusLost = WithDefaultsModuleResult.onFocusLost,
-				onReturnPressed = WithDefaultsModuleResult.onReturnPressed,
-				placeholder = WithDefaultsModuleResult.placeholder,
-				leadingElement = if WithDefaultsModuleResult.leadingIcon then ReactModule.createElement(ViewModule, { tag = "row align-y-center size-0-full auto-x" }, ReactModule.createElement(IconModule, {
-					name = WithDefaultsModuleResult.leadingIcon,
-					style = UseTextInputVariantsModuleResult.icon.style,
-					size = UseTextInputVariantsModuleResult.icon.size
+				onChanged = Gui.onChanged,
+				onFocus = Gui.onFocusGained,
+				onFocusLost = Gui.onFocusLost,
+				onReturnPressed = Gui.onReturnPressed,
+				placeholder = Gui.placeholder,
+				leadingElement = if Gui.leadingIcon then ReactModule.createElement(ViewModule, { tag = "row align-y-center size-0-full auto-x" }, ReactModule.createElement(IconModule, {
+					name = Gui.leadingIcon,
+					style = UseTextInputVariantsModuleResult1.icon.style,
+					size = UseTextInputVariantsModuleResult1.icon.size
 				})) else nil,
-				trailingElement = if WithDefaultsModuleResult.iconTrailing then ReactModule.createElement(ViewModule, { tag = "row align-y-center size-0-full auto-x" }, if type(WithDefaultsModuleResult.iconTrailing) == "table" and WithDefaultsModuleResult.iconTrailing.onActivated then ReactModule.createElement(IconButtonModule, {
-					onActivated = WithDefaultsModuleResult.iconTrailing.onActivated,
-					isDisabled = WithDefaultsModuleResult.isDisabled,
-					size = UseTextInputVariantsModuleResult.icon.size,
-					icon = WithDefaultsModuleResult.iconTrailing.name,
-					testId = `{WithDefaultsModuleResult.testId}--trailing-icon-button`
+				trailingElement = if Gui.iconTrailing then ReactModule.createElement(ViewModule, { tag = "row align-y-center size-0-full auto-x" }, if type(Gui.iconTrailing) == "table" and Gui.iconTrailing.onActivated then ReactModule.createElement(IconButtonModule, {
+					onActivated = Gui.iconTrailing.onActivated,
+					isDisabled = Gui.isDisabled,
+					size = UseTextInputVariantsModuleResult1.icon.size,
+					icon = Gui.iconTrailing.name,
+					testId = `{Gui.testId}--trailing-icon-button`
 				}) else ReactModule.createElement(IconModule, {
-					name = if type(WithDefaultsModuleResult.iconTrailing) == "table" then WithDefaultsModuleResult.iconTrailing.name else WithDefaultsModuleResult.iconTrailing,
-					style = UseTextInputVariantsModuleResult.icon.style,
-					size = UseTextInputVariantsModuleResult.icon.size
+					name = if type(Gui.iconTrailing) == "table" then Gui.iconTrailing.name else Gui.iconTrailing,
+					style = UseTextInputVariantsModuleResult1.icon.style,
+					size = UseTextInputVariantsModuleResult1.icon.size
 				})) else nil,
-				testId = `{WithDefaultsModuleResult.testId}--internal-text-input`
+				testId = `{Gui.testId}--internal-text-input`
 			})
 		end
-	}))
-end))
+		
+		CgResult[1] = NextSelectionDown
+		CgResult[2] = NextSelectionLeft
+		CgResult[3] = NextSelectionRight
+		CgResult[4] = NextSelectionUp
+		CgResult[5] = Selectable
+		CgResult[6] = FocusBehavior
+		CgResult[7] = HasClearButton
+		CgResult[8] = HasError1
+		CgResult[9] = IconTrailing
+		CgResult[10] = InputRef
+		CgResult[11] = IsDisabled1
+		CgResult[12] = LeadingIcon
+		CgResult[13] = OnChanged
+		CgResult[14] = OnFocusGained
+		CgResult[15] = OnFocusLost
+		CgResult[16] = OnReturnPressed
+		CgResult[17] = Placeholder
+		CgResult[18] = Size
+		CgResult[19] = TestId
+		CgResult[20] = Text
+		CgResult[21] = TextInputType
+		CgResult[22] = Variant
+		CgResult[23] = UseTextInputVariantsModuleResult
+		CgResult[24] = CgResultEntry
+	end
+	local WithCommonPropsModuleResult = WithCommonPropsModule(Gui, {
+		width = Width,
+		ref = Ref,
+		label = Label,
+		size = InputTextSizeModule,
+		isRequired = IsRequired,
+		isDisabled = IsDisabled,
+		hasError = HasError,
+		hint = Hint,
+		textBoxRef = TextBoxRef,
+		input = CgResultEntry
+	})
+	local CgResultEntry1 = CgResult[26]
+	
+	if CgResult[25] ~= WithCommonPropsModuleResult then
+		CgResultEntry1 = ReactModule.createElement(InputFieldModule, WithCommonPropsModuleResult)
+		CgResult[25] = WithCommonPropsModuleResult
+		CgResult[26] = CgResultEntry1
+	end
+	return CgResultEntry1
+end
+
+return ReactModule.memo(ReactModule.forwardRef(TextInput))

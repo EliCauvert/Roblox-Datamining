@@ -111,16 +111,16 @@ function ReactRobloxHostConfig.appendInitialChild(Parent, p4)
 	p4.Parent = Parent
 end
 
-function ReactRobloxHostConfig.finalizeInitialChildren(p4, p5, p6, p7, _): boolean
+function ReactRobloxHostConfig.finalizeInitialChildren(p4, p5, p6, p7, _, p8): boolean
 	-- upvalues: SetInitialPropertiesFunction (copy)
-	SetInitialPropertiesFunction(p4, p5, p6, p7)
+	SetInitialPropertiesFunction(p4, p5, p6, p7, p8)
 	
 	return false
 end
 
-function ReactRobloxHostConfig.prepareUpdate(p4, p5, p6, p7, p8, _)
+function ReactRobloxHostConfig.prepareUpdate(p4, p5, p6, p7, p8, _, p9)
 	-- upvalues: DiffPropertiesFunction (copy)
-	return DiffPropertiesFunction(p4, p5, p6, p7, p8)
+	return DiffPropertiesFunction(p4, p5, p6, p7, p8, p9)
 end
 
 function ReactRobloxHostConfig:shouldSetTextContent(_): boolean

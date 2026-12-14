@@ -5,6 +5,7 @@ local InputSizeModule = require(Foundation.Enums.InputSize)
 local InputVariantModule = require(Foundation.Enums.InputVariant)
 local IconSizeModule = require(Foundation.Enums.IconSize)
 local _ = require(Foundation.Enums.Radius)
+local FlagsModule = require(Foundation.Utility.Flags)
 local ComposeStyleVariantModule = require(Foundation.Utility.composeStyleVariant)
 local GetInputVariantsFactoryModule = require(Foundation.Components.InputField.getInputVariantsFactory)
 local _ = require(Foundation.Providers.Style.Tokens)
@@ -28,12 +29,12 @@ local function computeProps(p1)
 end
 
 local function variantsFactory(p1)
-	-- upvalues: InputSizeModule (copy), computeProps (copy), IconSizeModule (copy), BuilderIconsModule (copy)
+	-- upvalues: FlagsModule (copy), InputSizeModule (copy), computeProps (copy), IconSizeModule (copy), BuilderIconsModule (copy)
 	return {
 		common = {
 			container = {
 				tag = "row",
-				fgStyle = p1.Color.Shift.Shift_200,
+				fgStyle = if FlagsModule.FoundationFixColorOnScrubbableNumberInput then p1.Color.Shift.Shift_200 else nil,
 				strokeStyle = p1.Color.Stroke.Emphasis,
 				strokeThickness = p1.Stroke.Standard
 			},

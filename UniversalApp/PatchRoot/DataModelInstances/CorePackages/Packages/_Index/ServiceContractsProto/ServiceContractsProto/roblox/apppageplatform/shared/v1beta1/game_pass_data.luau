@@ -138,7 +138,7 @@ function Module1.new(p1)
 		total_up_votes = if p1 == nil or p1.total_up_votes == nil then nil else p1.total_up_votes,
 		total_down_votes = if p1 == nil or p1.total_down_votes == nil then nil else p1.total_down_votes,
 		user_vote = if p1 == nil or p1.user_vote == nil then nil else p1.user_vote,
-		is_purchasable = if p1 == nil or p1.is_purchasable == nil then nil else p1.is_purchasable
+		is_purchasable = p1 ~= nil and p1.is_purchasable ~= nil and p1.is_purchasable
 	}, Module1))
 end
 
@@ -216,7 +216,7 @@ function Module1:encode()
 		local WriteTagResult16, WriteTagResult2_15 = ProtoModule.writeTag(Buf, Count, 16, ProtoModule.wireTypes.varint)
 		Buf, Count = ProtoModule.writeVarInt(WriteTagResult16, WriteTagResult2_15, if self.user_vote then 1 else 0)
 	end
-	if self.is_purchasable ~= nil then
+	if self.is_purchasable then
 		local WriteTagResult17, WriteTagResult2_16 = ProtoModule.writeTag(Buf, Count, 17, ProtoModule.wireTypes.varint)
 		Buf, Count = ProtoModule.writeVarInt(WriteTagResult17, WriteTagResult2_16, if self.is_purchasable then 1 else 0)
 	end
@@ -369,7 +369,7 @@ function Module1:jsonEncode()
 	if self.user_vote ~= nil then
 		t.userVote = self.user_vote
 	end
-	if self.is_purchasable ~= nil then
+	if self.is_purchasable then
 		t.isPurchasable = self.is_purchasable
 	end
 	return t

@@ -1,4 +1,5 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local BannerContextPresentationModule = require(Foundation.Enums.BannerContextPresentation)
 local BannerContextVariantModule = require(Foundation.Enums.BannerContextVariant)
@@ -14,17 +15,29 @@ local config = {
 	presentation = BannerContextPresentationModule.Inline
 }
 
-return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseBannerContextVariantsModule (copy), ReactModule (copy), InternalNoticeModule (copy), WithCommonPropsModule (copy)
+local function BannerContext(p1, Ref)
+	-- upvalues: ReactCompilerRuntimeModule (copy), BannerContext (copy), WithDefaultsModule (copy), config (copy), UseBannerContextVariantsModule (copy), UseTokensModule (copy), ReactModule (copy), InternalNoticeModule (copy), WithCommonPropsModule (copy)
+	local CgResult = ReactCompilerRuntimeModule.cg(4, BannerContext)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	local UseBannerContextVariantsModuleResult = UseBannerContextVariantsModule(UseTokensModule(), WithDefaultsModuleResult.presentation, WithDefaultsModuleResult.variant)
+	local CgResultEntry = CgResult[4]
 	
-	return ReactModule.createElement(InternalNoticeModule, WithCommonPropsModule(WithDefaultsModuleResult, {
-		truncation = true,
-		text = WithDefaultsModuleResult.text,
-		icon = WithDefaultsModuleResult.icon,
-		link = WithDefaultsModuleResult.link,
-		onClose = WithDefaultsModuleResult.onClose,
-		variantProps = UseBannerContextVariantsModule(UseTokensModule(), WithDefaultsModuleResult.presentation, WithDefaultsModuleResult.variant),
-		ref = Ref
-	}))
-end))
+	if CgResult[1] ~= Ref or CgResult[2] ~= WithDefaultsModuleResult or CgResult[3] ~= UseBannerContextVariantsModuleResult then
+		CgResultEntry = ReactModule.createElement(InternalNoticeModule, (WithCommonPropsModule(WithDefaultsModuleResult, {
+			truncation = true,
+			text = WithDefaultsModuleResult.text,
+			icon = WithDefaultsModuleResult.icon,
+			link = WithDefaultsModuleResult.link,
+			onClose = WithDefaultsModuleResult.onClose,
+			variantProps = UseBannerContextVariantsModuleResult,
+			ref = Ref
+		})))
+		CgResult[1] = Ref
+		CgResult[2] = WithDefaultsModuleResult
+		CgResult[3] = UseBannerContextVariantsModuleResult
+		CgResult[4] = CgResultEntry
+	end
+	return CgResultEntry
+end
+
+return ReactModule.memo(ReactModule.forwardRef(BannerContext))

@@ -1,6 +1,1 @@
-﻿return {
-	Start = "Start",
-	End = "End",
-	Bottom = "Bottom",
-	Background = "Background"
-}
+﻿return { End = "End", Bottom = "Bottom" }

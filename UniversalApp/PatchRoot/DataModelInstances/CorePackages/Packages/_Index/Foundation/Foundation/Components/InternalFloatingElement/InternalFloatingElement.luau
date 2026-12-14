@@ -1,4 +1,5 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -7,15 +8,7 @@ local UsePreviousFunction = require(Parent.ReactUtils).usePrevious
 local ConstantsModule = require(Foundation.Constants)
 local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
-local AffixedEdgeModule = require(Foundation.Enums.AffixedEdge)
-local ElevationLayerModule = require(Foundation.Enums.ElevationLayer)
-local FlagsModule = require(Foundation.Utility.Flags)
-local TransientOwnerScopeModule = require(Foundation.Providers.Spatial.TransientOwnerScope)
-local _ = require(Foundation.Enums.TransientTier)
-local SpatialSpecModule = require(Foundation.Providers.Spatial.spatialSpec)
-local UseAffixedInsetsModule = require(Foundation.Providers.Spatial.useAffixedInsets)
-local UseAffixedSlotModule = require(Foundation.Providers.Spatial.useAffixedSlot)
-local UseTransientSlotModule = require(Foundation.Providers.Spatial.useTransientSlot)
+local _ = require(Foundation.Enums.ElevationLayer)
 local ElevationOwnerScope = require(Foundation.Providers.Elevation.ElevationProvider).ElevationOwnerScope
 local UseElevationModule = require(Foundation.Providers.Elevation.useElevation)
 local UseOverlayModule = require(Foundation.Providers.Overlay.useOverlay)
@@ -25,185 +18,166 @@ local UseStableContainerModule = require(Foundation.Utility.useStableContainer)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local _ = require(Foundation.Providers.Spatial.regionQueuePolicies)
-local UseRegionQueueModule = require(Foundation.Providers.Spatial.useRegionQueue)
+local _ = require(Foundation.Providers.ScreenRegion.ScreenRegion)
+local ScreenRegionKindModule = require(Foundation.Providers.ScreenRegion.ScreenRegionKind)
+local UseRegionEntryModule = require(Foundation.Providers.ScreenRegion.useRegionEntry)
 local config = { testId = "--foundation-floating-element" }
-
-local function LegacyFloatingContent(p1)
-	-- upvalues: DashModule (copy), UseTokensModule (copy), UseOverlayModule (copy), UseElevationModule (copy), ElevationLayerModule (copy), UseScaledValueModule (copy), ConstantsModule (copy), UseStableContainerModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ElevationOwnerScope (copy), ReactRobloxModule (copy)
-	local AssignResult = DashModule.assign({ LayoutOrder = 1 }, p1)
-	local UseTokensModuleResult = UseTokensModule()
-	local UseOverlayModuleResult = UseOverlayModule()
-	local UseElevationModuleResult = UseElevationModule(AssignResult.layer or ElevationLayerModule.Floating, { stackAboveOwner = false })
-	local UseScaledValueModuleResult = UseScaledValueModule(ConstantsModule.FLOATING_MAX_WIDTH)
-	local UseStableContainerModuleResult, UseStableContainerModuleResult2 = UseStableContainerModule()
-	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
-	local Size800: number = UseTokensModuleResult.Size.Size_800
-	local SizeDelta = Size800 - UseTokensModuleResult.Padding.Large
-	local Element = ReactModule.createElement(ViewModule, {
-		tag = "size-full",
-		ZIndex = UseElevationModuleResult.zIndex,
-		testId = `{AssignResult.testId}--container`
-	}, {
-		Transition = ReactModule.createElement(ViewModule, {
-			ZIndex = UseElevationModuleResult.zIndex,
-			AnchorPoint = Vector2.new(0.5, 1),
-			Position = AssignResult.progress:map(function(p2: number): UDim2
-				-- upvalues: SizeDelta (copy), UseTokensModuleResult (copy)
-				return UDim2.new(0.5, 0, 1, SizeDelta + (1 - p2) * UseTokensModuleResult.Size.Size_800)
-			end),
-			Size = UseBindingResult:map(function(p2): UDim2
-				-- upvalues: SizeDelta (copy), Size800 (copy)
-				return UDim2.new(1, SizeDelta * 2, 0, p2 + Size800 * 2)
-			end),
-			sizeConstraint = {
-				MaxSize = Vector2.new(UseScaledValueModuleResult + Size800 * 2, 1e999)
-			},
-			GroupTransparency = if AssignResult.isAnimating then AssignResult.progress:map(function(p2: number): number
-				return 1 - p2
-			end) else nil,
-			ref = UseStableContainerModuleResult2,
-			testId = `{AssignResult.testId}--transition`
-		})
-	})
-	
-	return ReactModule.createElement(ReactModule.Fragment, nil, {
-		Overlay = if UseOverlayModuleResult == nil then Element else ReactRobloxModule.createPortal(Element, UseOverlayModuleResult),
-		StableContent = ReactRobloxModule.createPortal(ReactModule.createElement(ViewModule, {
-			tag = "col align-x-center size-full",
-			padding = UDim.new(0, Size800)
-		}, {
-			Content = ReactModule.createElement(ViewModule, DashModule.assign(WithCommonPropsModule(AssignResult, {
-				tag = "col align-x-center size-full-0 auto-y",
-				ref = AssignResult.forwardRef
-			}), {
-				onAbsoluteSizeChanged = function(Frame)
-					-- upvalues: UseBindingResult2 (copy), AssignResult (copy)
-					UseBindingResult2(Frame.AbsoluteSize.Y)
-					
-					if AssignResult.onAbsoluteSizeChanged then
-						AssignResult.onAbsoluteSizeChanged(Frame)
-					end
-				end
-			}), ReactModule.createElement(ElevationOwnerScope, { owner = UseElevationModuleResult }, AssignResult.children))
-		}), UseStableContainerModuleResult)
-	})
-end
+local list = {
+	function(p1: number): number
+		return 1 - p1
+	end
+}
 
 local function FloatingContent(p1)
-	-- upvalues: DashModule (copy), UseTokensModule (copy), UseOverlayModule (copy), UseScaledValueModule (copy), ConstantsModule (copy), UseStableContainerModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ReactRobloxModule (copy)
+	-- upvalues: ReactCompilerRuntimeModule (copy), DashModule (copy), UseTokensModule (copy), UseOverlayModule (copy), UseElevationModule (copy), UseScaledValueModule (copy), ConstantsModule (copy), UseStableContainerModule (copy), ReactModule (copy), list (copy), ViewModule (copy), WithCommonPropsModule (copy), ElevationOwnerScope (copy), ReactRobloxModule (copy)
+	local AssignResult1 = nil
+	local UseTokensModuleResult = nil
+	local Callback = nil
+	local Size800 = nil
+	local SizeDelta = nil
+	local CResult = ReactCompilerRuntimeModule.c(15)
 	local AssignResult = DashModule.assign({ LayoutOrder = 1 }, p1)
-	local UseTokensModuleResult = UseTokensModule()
+	AssignResult1 = AssignResult
+	UseTokensModuleResult = UseTokensModule()
 	local UseOverlayModuleResult = UseOverlayModule()
+	local UseElevationModuleResult = UseElevationModule(AssignResult1.layer, { stackAboveOwner = false })
 	local UseScaledValueModuleResult = UseScaledValueModule(ConstantsModule.FLOATING_MAX_WIDTH)
 	local UseStableContainerModuleResult, UseStableContainerModuleResult2 = UseStableContainerModule()
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
-	local Size800: number = UseTokensModuleResult.Size.Size_800
-	local SizeDelta = Size800 - UseTokensModuleResult.Padding.Large
-	local Element = ReactModule.createElement(ViewModule, {
+	Callback = UseBindingResult2
+	Size800 = UseTokensModuleResult.Size.Size_800
+	SizeDelta = Size800 - UseTokensModuleResult.Padding.Large
+	local config = {
 		tag = "size-full",
-		ZIndex = AssignResult.zIndex,
-		ref = AssignResult.rootRef,
-		testId = `{AssignResult.testId}--container`
-	}, {
-		Transition = ReactModule.createElement(ViewModule, {
-			ZIndex = AssignResult.zIndex,
-			AnchorPoint = Vector2.new(0.5, 1),
-			Position = AssignResult.progress:map(function(p2: number): UDim2
-				-- upvalues: SizeDelta (copy), UseTokensModuleResult (copy), AssignResult (copy)
-				return UDim2.new(0.5, 0, 1, SizeDelta + (1 - p2) * UseTokensModuleResult.Size.Size_800 - AssignResult.bottomOffset)
-			end),
-			Size = UseBindingResult:map(function(p2): UDim2
-				-- upvalues: SizeDelta (copy), Size800 (copy)
-				return UDim2.new(1, SizeDelta * 2, 0, p2 + Size800 * 2)
-			end),
-			sizeConstraint = {
-				MaxSize = Vector2.new(UseScaledValueModuleResult + Size800 * 2, 1e999)
-			},
-			GroupTransparency = if AssignResult.isAnimating then AssignResult.progress:map(function(p2: number): number
-				return 1 - p2
-			end) else nil,
+		ZIndex = UseElevationModuleResult.zIndex,
+		testId = ("" .. tostring(AssignResult1.testId)) .. "--container"
+	}
+	local ZIndex = UseElevationModuleResult.zIndex
+	local _Vector2 = Vector2.new(0.5, 1)
+	local Progress = AssignResult1.progress
+	local MapResult = Progress.map(Progress, function(p2: number): UDim2
+		-- upvalues: SizeDelta (ref), UseTokensModuleResult (ref)
+		return UDim2.new(0.5, 0, 1, SizeDelta + (1 - p2) * UseTokensModuleResult.Size.Size_800)
+	end)
+	local MapResult1 = UseBindingResult.map(UseBindingResult, function(p2): UDim2
+		-- upvalues: SizeDelta (ref), Size800 (ref)
+		return UDim2.new(1, SizeDelta * 2, 0, p2 + Size800 * 2)
+	end)
+	local SizeConstraint = {
+		MaxSize = Vector2.new(UseScaledValueModuleResult + Size800 * 2, 1e999)
+	}
+	local MapResult2 = nil
+	
+	if AssignResult1.isAnimating then
+		local Progress1 = AssignResult1.progress
+		MapResult2 = Progress1.map(Progress1, list[1])
+	else
+		MapResult2 = nil
+	end
+	local JsxResult = ReactCompilerRuntimeModule.jsx(ViewModule, config, {
+		Transition = ReactCompilerRuntimeModule.jsx(ViewModule, {
+			ZIndex = ZIndex,
+			AnchorPoint = _Vector2,
+			Position = MapResult,
+			Size = MapResult1,
+			sizeConstraint = SizeConstraint,
+			GroupTransparency = MapResult2,
 			ref = UseStableContainerModuleResult2,
-			testId = `{AssignResult.testId}--transition`
+			testId = ("" .. tostring(AssignResult1.testId)) .. "--transition"
 		})
 	})
+	local _UDim = UDim.new(0, Size800)
+	local CResultEntry = CResult[2]
 	
-	return ReactModule.createElement(ReactModule.Fragment, nil, {
-		Overlay = if UseOverlayModuleResult == nil then Element else ReactRobloxModule.createPortal(Element, UseOverlayModuleResult),
-		StableContent = ReactRobloxModule.createPortal(ReactModule.createElement(ViewModule, {
-			tag = "col align-x-center size-full",
-			padding = UDim.new(0, Size800)
-		}, {
-			Content = ReactModule.createElement(ViewModule, DashModule.assign(WithCommonPropsModule(AssignResult, {
-				tag = "col align-x-center size-full-0 auto-y",
-				ref = AssignResult.forwardRef
-			}), {
-				onAbsoluteSizeChanged = function(Frame)
-					-- upvalues: UseBindingResult2 (copy), AssignResult (copy)
-					local Y = Frame.AbsoluteSize.Y
-					UseBindingResult2(Y)
-					
-					if AssignResult.onMeasuredHeight then
-						AssignResult.onMeasuredHeight(Y)
-					end
-					if AssignResult.onAbsoluteSizeChanged then
-						AssignResult.onAbsoluteSizeChanged(Frame)
-					end
-				end
-			}), AssignResult.children)
-		}), UseStableContainerModuleResult)
+	if CResult[1] ~= _UDim then
+		CResultEntry = { tag = "col align-x-center size-full", padding = _UDim }
+		CResult[1] = _UDim
+		CResult[2] = CResultEntry
+	end
+	local AssignResult2 = DashModule.assign(WithCommonPropsModule(AssignResult1, {
+		tag = "col align-x-center size-full-0 auto-y",
+		ref = AssignResult1.forwardRef
+	}), {
+		onAbsoluteSizeChanged = function(Frame: Frame)
+			-- upvalues: Callback (ref), AssignResult1 (ref)
+			Callback(Frame.AbsoluteSize.Y)
+			
+			if AssignResult1.onAbsoluteSizeChanged then
+				AssignResult1.onAbsoluteSizeChanged(Frame)
+			end
+		end
 	})
-end
-
-local function AffixedFloatingHost(p1)
-	-- upvalues: UseTokensModule (copy), UseAffixedSlotModule (copy), AffixedEdgeModule (copy), SpatialSpecModule (copy), ReactModule (copy), FloatingContent (copy), DashModule (copy)
-	local UseTokensModuleResult = UseTokensModule()
-	local UseAffixedSlotModuleResult = UseAffixedSlotModule(AffixedEdgeModule.Bottom, SpatialSpecModule.AFFIXED_ORDER.Floating)
-	local Large = UseTokensModuleResult.Padding.Large
+	local CResultEntry1 = CResult[4]
 	
-	return ReactModule.createElement(FloatingContent, DashModule.assign({}, p1, {
-		zIndex = UseAffixedSlotModuleResult.zIndex,
-		bottomOffset = UseAffixedSlotModuleResult.offset,
-		onMeasuredHeight = ReactModule.useCallback(function(p2: number)
-			-- upvalues: UseAffixedSlotModuleResult (copy), Large (copy)
-			UseAffixedSlotModuleResult.reportSize(if p2 > 0 then p2 + Large else 0)
-		end, { UseAffixedSlotModuleResult.reportSize, Large })
-	}))
-end
-
-local function TransientFloatingHost(p1)
-	-- upvalues: UseTransientSlotModule (copy), UseAffixedInsetsModule (copy), ReactModule (copy), FloatingContent (copy), DashModule (copy), TransientOwnerScopeModule (copy)
-	local UseTransientSlotModuleResult = UseTransientSlotModule({ tier = p1.tier })
+	if CResult[3] ~= UseElevationModuleResult then
+		CResultEntry1 = { owner = UseElevationModuleResult }
+		CResult[3] = UseElevationModuleResult
+		CResult[4] = CResultEntry1
+	end
+	local Children = AssignResult1.children
+	local Children1 = AssignResult.children
+	local _ = CResult[9]
+	local _ = CResult[10]
+	local Element2 = CResult[11]
 	
-	return ReactModule.createElement(FloatingContent, DashModule.assign({}, p1, {
-		zIndex = UseTransientSlotModuleResult.zIndex,
-		bottomOffset = UseAffixedInsetsModule().bottom,
-		rootRef = UseTransientSlotModuleResult.rootRef,
-		children = ReactModule.createElement(TransientOwnerScopeModule, { owner = UseTransientSlotModuleResult.owner }, p1.children)
-	}))
+	if CResult[5] ~= Children1 or (CResult[6] ~= CResultEntry or CResult[7] ~= AssignResult2 or CResult[8] ~= CResultEntry1) then
+		local Element = ReactModule.createElement(ElevationOwnerScope, CResultEntry1, Children)
+		local Element1 = ReactModule.createElement(ViewModule, AssignResult2, Element)
+		Element2 = ReactModule.createElement(ViewModule, CResultEntry, { Content = Element1 })
+		CResult[5] = Children1
+		CResult[6] = CResultEntry
+		CResult[7] = AssignResult2
+		CResult[8] = CResultEntry1
+		CResult[9] = Element
+		CResult[10] = Element1
+		CResult[11] = Element2
+	end
+	local JsxResult1 = if UseOverlayModuleResult == nil then JsxResult else ReactRobloxModule.createPortal(JsxResult, UseOverlayModuleResult)
+	local Element = CResult[15]
+	
+	if CResult[12] ~= UseStableContainerModuleResult or CResult[13] ~= Element2 or CResult[14] ~= JsxResult1 then
+		Element = ReactModule.createElement(ReactModule.Fragment, nil, {
+			Overlay = JsxResult1,
+			StableContent = ReactRobloxModule.createPortal(Element2, UseStableContainerModuleResult)
+		})
+		CResult[12] = UseStableContainerModuleResult
+		CResult[13] = Element2
+		CResult[14] = JsxResult1
+		CResult[15] = Element
+	end
+	return Element
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, ForwardRef)
-	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), UseRegionQueueModule (copy), UseOverlayTransitionModule (copy), UsePreviousFunction (copy), FlagsModule (copy), LegacyFloatingContent (copy), ElevationLayerModule (copy), AffixedFloatingHost (copy), SpatialSpecModule (copy), TransientFloatingHost (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: ReactCompilerRuntimeModule (copy), WithDefaultsModule (copy), config (copy), ReactModule (copy), ScreenRegionKindModule (copy), UseRegionEntryModule (copy), UseOverlayTransitionModule (copy), UsePreviousFunction (copy), DashModule (copy), FloatingContent (copy)
+	local WithDefaultsModuleResult = nil
+	local Callback = nil
+	local OnCloseCompleteFunction = nil
+	local UseOverlayTransitionModuleResult = nil
+	local UsePreviousResult = nil
+	local CResult = ReactCompilerRuntimeModule.c(2)
+	WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
-	local UseRegionQueueModuleResult = UseRegionQueueModule(WithDefaultsModuleResult.queue, {
+	Callback = UseStateResult2
+	local Queue = WithDefaultsModuleResult.queue
+	local UseRegionEntryModuleResult = UseRegionEntryModule(if Queue then Queue.region else nil, {
+		kind = if Queue then Queue.kind else ScreenRegionKindModule.FloatingBanner,
 		isOpen = WithDefaultsModuleResult.isOpen,
 		isMounted = UseStateResult
 	})
-	local OnCloseCompleteFunction = WithDefaultsModuleResult.onCloseComplete
-	local UseOverlayTransitionModuleResult = UseOverlayTransitionModule({
-		isOpen = WithDefaultsModuleResult.isOpen and UseRegionQueueModuleResult.isVisible,
+	OnCloseCompleteFunction = WithDefaultsModuleResult.onCloseComplete
+	UseOverlayTransitionModuleResult = UseOverlayTransitionModule({
+		isOpen = WithDefaultsModuleResult.isOpen and UseRegionEntryModuleResult.isVisible,
 		onExited = function()
-			-- upvalues: WithDefaultsModuleResult (copy), OnCloseCompleteFunction (copy)
+			-- upvalues: WithDefaultsModuleResult (ref), OnCloseCompleteFunction (ref)
 			if not WithDefaultsModuleResult.isOpen and OnCloseCompleteFunction then
 				OnCloseCompleteFunction()
 			end
 		end
 	})
-	local UsePreviousResult = UsePreviousFunction(WithDefaultsModuleResult.isOpen)
+	UsePreviousResult = UsePreviousFunction(WithDefaultsModuleResult.isOpen)
 	ReactModule.useEffect(function()
-		-- upvalues: UsePreviousResult (copy), WithDefaultsModuleResult (copy), UseOverlayTransitionModuleResult (copy), OnCloseCompleteFunction (copy)
+		-- upvalues: UsePreviousResult (ref), WithDefaultsModuleResult (ref), UseOverlayTransitionModuleResult (ref), OnCloseCompleteFunction (ref)
 		if UsePreviousResult and not WithDefaultsModuleResult.isOpen and not UseOverlayTransitionModuleResult.isMounted and OnCloseCompleteFunction then
 			OnCloseCompleteFunction()
 		end
@@ -214,24 +188,24 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, ForwardRef)
 		OnCloseCompleteFunction
 	})
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: UseStateResult2 (copy), UseOverlayTransitionModuleResult (copy)
-		UseStateResult2(UseOverlayTransitionModuleResult.isMounted)
+		-- upvalues: Callback (ref), UseOverlayTransitionModuleResult (ref)
+		Callback(UseOverlayTransitionModuleResult.isMounted)
 	end, { UseOverlayTransitionModuleResult.isMounted })
 	
 	if not UseOverlayTransitionModuleResult.isMounted then
 		return nil
 	end
-	WithDefaultsModuleResult.progress = UseOverlayTransitionModuleResult.progress
-	WithDefaultsModuleResult.isAnimating = UseOverlayTransitionModuleResult.isAnimating
-	WithDefaultsModuleResult.forwardRef = ForwardRef
+	local AssignResult = DashModule.assign({}, WithDefaultsModuleResult, {
+		progress = UseOverlayTransitionModuleResult.progress,
+		isAnimating = UseOverlayTransitionModuleResult.isAnimating,
+		forwardRef = ForwardRef
+	})
+	local CResultEntry = CResult[2]
 	
-	if not FlagsModule.FoundationSpatialModelV2 then
-		return ReactModule.createElement(LegacyFloatingContent, WithDefaultsModuleResult)
-	elseif WithDefaultsModuleResult.layer == nil or WithDefaultsModuleResult.layer == ElevationLayerModule.Floating then
-		return ReactModule.createElement(AffixedFloatingHost, WithDefaultsModuleResult)
-	else
-		WithDefaultsModuleResult.tier = SpatialSpecModule.TIER_FOR_LAYER[WithDefaultsModuleResult.layer]
-		
-		return ReactModule.createElement(TransientFloatingHost, WithDefaultsModuleResult)
+	if CResult[1] ~= AssignResult then
+		CResultEntry = ReactModule.createElement(FloatingContent, AssignResult)
+		CResult[1] = AssignResult
+		CResult[2] = CResultEntry
 	end
+	return CResultEntry
 end))

@@ -1,6 +1,14 @@
-﻿local ReactModule = require(script:FindFirstAncestor("Foundation").Parent.React)
+﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
+local _ = require(script:FindFirstAncestor("Foundation").Parent.React)
+local Frames = { false }
 
 return function()
-	-- upvalues: ReactModule (copy)
-	return ReactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new() })
+	-- upvalues: Frames (copy), ReactCompilerRuntimeModule (copy)
+	local Frame = Frames[1]
+	
+	if Frame == false then
+		Frame = ReactCompilerRuntimeModule.el("Frame", { BackgroundTransparency = 1, Size = UDim2.new() })
+		Frames[1] = Frame
+	end
+	return Frame
 end

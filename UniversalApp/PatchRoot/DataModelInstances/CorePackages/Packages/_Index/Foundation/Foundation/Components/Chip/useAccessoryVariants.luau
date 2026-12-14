@@ -54,11 +54,6 @@ local function variantsFactory(p1)
 				[ChipSizeModule.Medium] = UDim.new(0, p1.Size.Size_150),
 				[ChipSizeModule.Large] = UDim.new(0, p1.Padding.Small)
 			}
-		},
-		reactionGap = {
-			[ChipSizeModule.Small] = UDim.new(0, p1.Size.Size_0),
-			[ChipSizeModule.Medium] = UDim.new(0, p1.Size.Size_100),
-			[ChipSizeModule.Large] = UDim.new(0, p1.Size.Size_100)
 		}
 	}
 end
@@ -82,7 +77,6 @@ return function(p1, p2, p3, p4, p5)
 				left = ChipAccessory.textSpacing[Leading][p2],
 				right = ChipAccessory.accessorySpacing[Circular][p2]
 			}
-		},
-		reactions = { gap = ChipAccessory.reactionGap[p2] }
+		}
 	})
 end

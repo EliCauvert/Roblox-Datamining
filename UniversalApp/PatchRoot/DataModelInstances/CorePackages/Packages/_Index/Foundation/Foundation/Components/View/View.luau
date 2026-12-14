@@ -1,4 +1,5 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local LoggerModule = require(Foundation.Utility.Logger)
 local InteractableModule = require(Foundation.Components.Interactable)
@@ -16,41 +17,77 @@ local config = {
 	isDisabled = false,
 	layout = { SortOrder = Enum.SortOrder.LayoutOrder }
 }
-local Flag = false
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseDefaultTagsModule (copy), UseStyleTagsModule (copy), FlagsModule (copy), LoggerModule (copy), Flag (ref), WithGuiObjectPropsModule (copy), ReactModule (copy), InteractableModule (copy), GuiObjectChildrenModule (copy)
+	-- upvalues: ReactCompilerRuntimeModule (copy), WithDefaultsModule (copy), config (copy), UseStyleTagsModule (copy), UseDefaultTagsModule (copy), FlagsModule (copy), ReactModule (copy), LoggerModule (copy), WithGuiObjectPropsModule (copy), InteractableModule (copy), GuiObjectChildrenModule (copy)
+	local WithDefaultsModuleResult1 = nil
+	local HasOnStateChanged = nil
+	local IsTable = nil
+	local CResult = ReactCompilerRuntimeModule.c(6)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
-	local UseStyleTagsModuleResult = UseStyleTagsModule((UseDefaultTagsModule(WithDefaultsModuleResult.tag, if WithDefaultsModuleResult.backgroundStyle == nil then "gui-object-defaults" else "gui-object-defaults x-default-transparency")))
-	local HasOnStateChanged: boolean = WithDefaultsModuleResult.onStateChanged ~= nil or WithDefaultsModuleResult.onActivated ~= nil or WithDefaultsModuleResult.onSecondaryActivated ~= nil
-	local IsTable: boolean = WithDefaultsModuleResult.GroupTransparency ~= nil and (type(WithDefaultsModuleResult.GroupTransparency) == "table" or WithDefaultsModuleResult.GroupTransparency > 0)
-	local CanvasGroup: string = if IsTable then "CanvasGroup" elseif HasOnStateChanged then "ImageButton" else "Frame"
+	WithDefaultsModuleResult1 = WithDefaultsModuleResult
+	local UseStyleTagsModuleResult = UseStyleTagsModule((UseDefaultTagsModule(WithDefaultsModuleResult1.tag, if WithDefaultsModuleResult1.backgroundStyle == nil then "gui-object-defaults" else "gui-object-defaults x-default-transparency")))
+	HasOnStateChanged = WithDefaultsModuleResult1.onStateChanged ~= nil or WithDefaultsModuleResult1.onActivated ~= nil or WithDefaultsModuleResult1.onSecondaryActivated ~= nil
+	IsTable = nil
 	
-	if IsTable and HasOnStateChanged and not WithDefaultsModuleResult.isDisabled then
-		if FlagsModule.FoundationViewLoggerWarningOnce then
-			LoggerModule:warningOnce("Some state changes are not supported with GroupTransparency")
-		elseif not Flag then
-			Flag = true
-			LoggerModule:warning("Some state changes are not supported with GroupTransparency")
-		end
+	if FlagsModule.FoundationViewMemoizationChanges then
+		local HasGroupTransparency = WithDefaultsModuleResult1.GroupTransparency ~= nil
+		IsTable = if HasGroupTransparency then type(WithDefaultsModuleResult1.GroupTransparency) == "table" or WithDefaultsModuleResult1.GroupTransparency > 0 else HasGroupTransparency
+	else
+		IsTable = ReactModule.useMemo(function(): boolean
+			-- upvalues: WithDefaultsModuleResult1 (ref)
+			return WithDefaultsModuleResult1.GroupTransparency ~= nil and (type(WithDefaultsModuleResult1.GroupTransparency) == "table" or WithDefaultsModuleResult1.GroupTransparency > 0)
+		end, { WithDefaultsModuleResult1.GroupTransparency })
 	end
-	local WithGuiObjectPropsModuleResult = WithGuiObjectPropsModule(WithDefaultsModuleResult, {
-		AutoButtonColor = CanvasGroup ~= "ImageButton" and nil,
-		GroupTransparency = if IsTable then WithDefaultsModuleResult.GroupTransparency else nil,
+	local UseMemoResult = nil
+	if FlagsModule.FoundationViewMemoizationChanges then
+		local CanvasGroup: string = if IsTable then "CanvasGroup" elseif HasOnStateChanged then "ImageButton" else "Frame"
+		
+		if IsTable and HasOnStateChanged and not WithDefaultsModuleResult1.isDisabled then
+			LoggerModule.warningOnce(LoggerModule, "Some state changes are not supported with GroupTransparency")
+		end
+		UseMemoResult = CanvasGroup
+	else
+		UseMemoResult = ReactModule.useMemo(function(): string
+			-- upvalues: IsTable (ref), HasOnStateChanged (ref), WithDefaultsModuleResult1 (ref), LoggerModule (upval)
+			if not IsTable then
+				return if HasOnStateChanged then "ImageButton" else "Frame"
+			end
+			if HasOnStateChanged and not WithDefaultsModuleResult1.isDisabled then
+				LoggerModule:warning("Some state changes are not supported with GroupTransparency")
+			end
+			return "CanvasGroup"
+		end, { IsTable, HasOnStateChanged })
+	end
+	local WithGuiObjectPropsModuleResult = WithGuiObjectPropsModule(WithDefaultsModuleResult1, {
+		AutoButtonColor = UseMemoResult ~= "ImageButton" and nil,
+		GroupTransparency = if IsTable then WithDefaultsModuleResult1.GroupTransparency else nil,
 		ref = Ref,
 		[ReactModule.Tag] = UseStyleTagsModuleResult
 	})
-	local CanvasGroup1: string = CanvasGroup
+	local InteractableModule1 = nil
 	
 	if HasOnStateChanged then
-		CanvasGroup1 = InteractableModule
-		WithGuiObjectPropsModuleResult.component = CanvasGroup
-		WithGuiObjectPropsModuleResult.onActivated = WithDefaultsModuleResult.onActivated
-		WithGuiObjectPropsModuleResult.onSecondaryActivated = WithDefaultsModuleResult.onSecondaryActivated
-		WithGuiObjectPropsModuleResult.onStateChanged = WithDefaultsModuleResult.onStateChanged
-		WithGuiObjectPropsModuleResult.stateLayer = WithDefaultsModuleResult.stateLayer
-		WithGuiObjectPropsModuleResult.isDisabled = WithDefaultsModuleResult.isDisabled
-		WithGuiObjectPropsModuleResult.cursor = WithDefaultsModuleResult.cursor
+		WithGuiObjectPropsModuleResult.component = UseMemoResult
+		WithGuiObjectPropsModuleResult.onActivated = WithDefaultsModuleResult1.onActivated
+		WithGuiObjectPropsModuleResult.onSecondaryActivated = WithDefaultsModuleResult1.onSecondaryActivated
+		WithGuiObjectPropsModuleResult.onStateChanged = WithDefaultsModuleResult1.onStateChanged
+		WithGuiObjectPropsModuleResult.stateLayer = WithDefaultsModuleResult1.stateLayer
+		WithGuiObjectPropsModuleResult.isDisabled = WithDefaultsModuleResult1.isDisabled
+		WithGuiObjectPropsModuleResult.cursor = WithDefaultsModuleResult1.cursor
+		InteractableModule1 = InteractableModule
+	else
+		InteractableModule1 = UseMemoResult
 	end
-	return ReactModule.createElement(CanvasGroup1, WithGuiObjectPropsModuleResult, GuiObjectChildrenModule(WithDefaultsModuleResult))
+	local Packed = table.pack(GuiObjectChildrenModule(WithDefaultsModuleResult1))
+	local Element = CResult[6]
+	
+	if CResult[3] ~= WithDefaultsModuleResult or CResult[4] ~= WithGuiObjectPropsModuleResult or CResult[5] ~= InteractableModule1 then
+		Element = ReactModule.createElement(InteractableModule1, WithGuiObjectPropsModuleResult, table.unpack(Packed, 1, Packed.n))
+		CResult[3] = WithDefaultsModuleResult
+		CResult[4] = WithGuiObjectPropsModuleResult
+		CResult[5] = InteractableModule1
+		CResult[6] = Element
+	end
+	return Element
 end))

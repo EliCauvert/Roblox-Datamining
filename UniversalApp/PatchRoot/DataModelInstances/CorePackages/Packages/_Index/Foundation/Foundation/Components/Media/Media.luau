@@ -1,4 +1,5 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
+local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ImageModule = require(Foundation.Components.Image)
 local MediaAspectRatioModule = require(Foundation.Enums.MediaAspectRatio)
@@ -20,27 +21,44 @@ local config1 = {
 	orientation = MediaOrientationModule.Landscape
 }
 
-return ReactModule.memo(function(p1)
-	-- upvalues: WithDefaultsModule (copy), config1 (copy), ReactModule (copy), config (copy), MediaOrientationModule (copy), ImageModule (copy), WithCommonPropsModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config1)
-	local Content = WithDefaultsModuleResult.content
+local function Media(p1)
+	-- upvalues: ReactCompilerRuntimeModule (copy), WithDefaultsModule (copy), config1 (copy), config (copy), MediaOrientationModule (copy), ReactModule (copy), ImageModule (copy), WithCommonPropsModule (copy)
+	local CResult = ReactCompilerRuntimeModule.c(6)
+	local _ = CResult[2]
+	local CResultEntry = CResult[3]
 	
-	return ReactModule.createElement(ImageModule, WithCommonPropsModule(WithDefaultsModuleResult, {
-		Image = if Content and Content.type == "Image" then Content.source else nil,
-		ScaleType = Enum.ScaleType.Crop,
-		Size = UDim2.fromScale(1, 0),
-		aspectRatio = ReactModule.useMemo(function()
-			-- upvalues: config (upval), WithDefaultsModuleResult (copy), MediaOrientationModule (upval)
+	if CResult[1] ~= p1 then
+		local WithDefaultsModuleResult = WithDefaultsModule(p1, config1)
+		local AspectRatio = WithDefaultsModuleResult.aspectRatio
+		local Orientation = WithDefaultsModuleResult.orientation
+		local CResultEntry1 = CResult[6]
+		
+		if CResult[4] ~= AspectRatio or CResult[5] ~= Orientation then
 			local Entry: number = config[WithDefaultsModuleResult.aspectRatio]
-			
-			return {
+			CResultEntry1 = {
 				AspectRatio = if WithDefaultsModuleResult.orientation == MediaOrientationModule.Portrait then 1 / Entry else Entry,
 				AspectType = Enum.AspectType.ScaleWithParentSize,
 				DominantAxis = Enum.DominantAxis.Width
 			}
-		end, {
-			WithDefaultsModuleResult.aspectRatio,
-			WithDefaultsModuleResult.orientation
-		})
-	}))
-end)
+			CResult[4] = AspectRatio
+			CResult[5] = Orientation
+			CResult[6] = CResultEntry1
+		end
+		local Content = WithDefaultsModuleResult.content
+		local IsImage: boolean = Content and Content.type == "Image"
+		CResultEntry = ReactModule.createElement(ImageModule, (WithCommonPropsModule(WithDefaultsModuleResult, {
+			Image = if IsImage then Content.source else nil,
+			ScaleType = Enum.ScaleType.Crop,
+			Size = UDim2.fromScale(1, 0),
+			aspectRatio = CResultEntry1
+		})))
+		CResult[1] = p1
+		CResult[2] = IsImage
+		CResult[3] = CResultEntry
+	end
+	return CResultEntry
+end
+
+ReactCompilerRuntimeModule.am(Media, true)
+
+return ReactModule.memo(Media)

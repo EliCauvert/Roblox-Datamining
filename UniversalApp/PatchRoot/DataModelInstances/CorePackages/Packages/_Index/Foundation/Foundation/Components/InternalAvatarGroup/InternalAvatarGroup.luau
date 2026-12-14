@@ -1,4 +1,5 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactIsModule = require(Parent.ReactIs)
@@ -24,25 +25,72 @@ local config = {
 }
 
 local function AvatarOverflow(p1)
-	-- upvalues: UseTokensModule (copy), UsePresentationContextFunction (copy), UseCumulativeBackgroundModule (copy), ColorNamespaceModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), IconModule (copy), Icon (copy), IconSizeModule (copy), TextModule (copy)
+	-- upvalues: ReactCompilerRuntimeModule (copy), AvatarOverflow (copy), UseTokensModule (copy), UsePresentationContextFunction (copy), UseCumulativeBackgroundModule (copy), ColorNamespaceModule (copy), WithCommonPropsModule (copy), IconModule (copy), Icon (copy), IconSizeModule (copy), TextModule (copy), ReactModule (copy), ViewModule (copy)
+	local CgResult = ReactCompilerRuntimeModule.cg(14, AvatarOverflow)
+	local UseTokensModuleResult = UseTokensModule()
+	local UsePresentationContextResult = UsePresentationContextFunction()
+	local UseCumulativeBackgroundModuleResult = UseCumulativeBackgroundModule(p1.backplateStyle, p1.backgroundStyle)
 	local TextCaptionSmall: string = if p1.isEllipsed then "text-caption-small" else "text-caption-medium"
-	local Emphasis = UseTokensModule()[UsePresentationContextFunction().colorNamespace or ColorNamespaceModule.Color].Content.Emphasis
+	local UseTokensModuleResultEntry = UseTokensModuleResult[UsePresentationContextResult.colorNamespace or ColorNamespaceModule.Color]
+	local CgResultEntry = CgResult[3]
 	
-	return ReactModule.createElement(ViewModule, WithCommonPropsModule(p1, {
-		tag = "row align-x-center align-y-center radius-circle",
-		Size = p1.Size,
-		backgroundStyle = UseCumulativeBackgroundModule(p1.backplateStyle, p1.backgroundStyle)
-	}), if p1.isEllipsed then ReactModule.createElement(IconModule, {
-		name = Icon.ThreeDotsHorizontal,
-		size = IconSizeModule.XSmall,
-		style = Emphasis,
-		testId = `{p1.testId}--ellipses`
-	}) else ReactModule.createElement(TextModule, {
-		Text = `+{p1.count}`,
-		tag = `auto-xy text-align-x-center {TextCaptionSmall}`,
-		textStyle = Emphasis,
-		testId = `{p1.testId}--text`
-	}))
+	if CgResult[1] ~= p1 or CgResult[2] ~= UseCumulativeBackgroundModuleResult then
+		CgResultEntry = WithCommonPropsModule(p1, {
+			tag = "row align-x-center align-y-center radius-circle",
+			Size = p1.Size,
+			backgroundStyle = UseCumulativeBackgroundModuleResult
+		})
+		CgResult[1] = p1
+		CgResult[2] = UseCumulativeBackgroundModuleResult
+		CgResult[3] = CgResultEntry
+	end
+	local JsxResult = nil
+	if p1.isEllipsed then
+		local Text = ("" .. tostring(p1.testId)) .. "--ellipses"
+		local CgResultEntry1 = CgResult[11]
+		
+		if CgResult[9] ~= UseTokensModuleResultEntry.Content.Emphasis or CgResult[10] ~= Text then
+			CgResultEntry1 = ReactCompilerRuntimeModule.jsx(IconModule, {
+				name = Icon.ThreeDotsHorizontal,
+				size = IconSizeModule.XSmall,
+				style = UseTokensModuleResultEntry.Content.Emphasis,
+				testId = Text
+			})
+			CgResult[9] = UseTokensModuleResultEntry.Content.Emphasis
+			CgResult[10] = Text
+			CgResult[11] = CgResultEntry1
+		end
+		JsxResult = CgResultEntry1
+	else
+		local Text1 = "+" .. tostring(p1.count)
+		local Text2 = "auto-xy text-align-x-center " .. tostring(TextCaptionSmall)
+		local Text3 = ("" .. tostring(p1.testId)) .. "--text"
+		local CgResultEntry2 = CgResult[8]
+		
+		if CgResult[4] ~= UseTokensModuleResultEntry.Content.Emphasis or CgResult[5] ~= Text1 or CgResult[6] ~= Text2 or CgResult[7] ~= Text3 then
+			CgResultEntry2 = ReactCompilerRuntimeModule.jsx(TextModule, {
+				Text = Text1,
+				tag = Text2,
+				textStyle = UseTokensModuleResultEntry.Content.Emphasis,
+				testId = Text3
+			})
+			CgResult[4] = UseTokensModuleResultEntry.Content.Emphasis
+			CgResult[5] = Text1
+			CgResult[6] = Text2
+			CgResult[7] = Text3
+			CgResult[8] = CgResultEntry2
+		end
+		JsxResult = CgResultEntry2
+	end
+	local CgResultEntry3 = CgResult[14]
+	
+	if CgResult[12] ~= CgResultEntry or CgResult[13] ~= JsxResult then
+		CgResultEntry3 = ReactModule.createElement(ViewModule, CgResultEntry, JsxResult)
+		CgResult[12] = CgResultEntry
+		CgResult[13] = JsxResult
+		CgResult[14] = CgResultEntry3
+	end
+	return CgResultEntry3
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)

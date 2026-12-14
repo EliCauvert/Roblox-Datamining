@@ -1,11 +1,10 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
-local DashModule = require(Parent.Dash)
 local LoggerModule = require(Foundation.Utility.Logger)
 local ReactModule = require(Parent.React)
 local ConstantsModule = require(Foundation.Constants)
-local FlagsModule = require(Foundation.Utility.Flags)
 local IconModule = require(Foundation.Components.Icon)
 local PopoverModule = require(Foundation.Components.Popover)
 local TextModule = require(Foundation.Components.Text)
@@ -20,282 +19,383 @@ local _ = require(Foundation.Enums.InputSize)
 local PopoverAlignModule = require(Foundation.Enums.PopoverAlign)
 local PopoverSideModule = require(Foundation.Enums.PopoverSide)
 local RadiusModule = require(Foundation.Enums.Radius)
+local FlagsModule = require(Foundation.Utility.Flags)
 local BaseMenuItemAccessoryModule = require(script.Parent.BaseMenuItemAccessory)
 local BaseMenuContextModule = require(script.Parent.BaseMenuContext)
 local BaseMenuScrollContainerModule = require(script.Parent.BaseMenuScrollContainer)
 local UseBaseMenuItemVariantsModule = require(script.Parent.useBaseMenuItemVariants)
 local UseMenuItemHoverModule = require(script.Parent.useMenuItemHover)
-local UseTrailingColumnModule = require(script.Parent.useTrailingColumn)
 local config = { isChecked = false }
 
 local function _(IconName)
 	return if IconName == nil then nil elseif type(IconName) == "string" then { iconName = IconName } else IconName
 end
 
-local function measureAncestorScale(Frame): number
-	local ScaledScale = 1
-	local Parent = Frame
-	while Parent ~= nil do
-		local UIScale = Parent:FindFirstChildOfClass("UIScale")
-		
-		if UIScale ~= nil and UIScale:IsA("UIScale") then
-			ScaledScale *= UIScale.Scale
-		end
-		Parent = Parent.Parent
+local InputSink = (function()
+	-- upvalues: FlagsModule (copy)
+	if not FlagsModule.FoundationGuiObjectInputSinkProperty then
+		return nil
 	end
-	return if ScaledScale > 0 then ScaledScale else 1
-end
+	local Success, Result = pcall(game.GetEngineFeature, game, "GuiObjectInputSink")
+	
+	if Success and Result then
+		local Success1, Result1 = pcall(function()
+			return Enum.InputSink.All
+		end)
+		
+		return if Success1 then Result1 else nil
+	else
+		return nil
+	end
+end)()
 
-local function getContainerPadding(Container, IsIsChecked)
+local _ = function(p1, p2)
 	return {
-		left = UDim.new(0, (if IsIsChecked then Container.paddingLeftWithCheck else Container.paddingLeftWithoutCheck) or 0),
-		right = UDim.new(0, Container.paddingRight or 0)
+		left = UDim.new(0, (if p2 then p1.paddingLeftWithCheck else p1.paddingLeftWithoutCheck) or 0),
+		right = UDim.new(0, p1.paddingRight or 0)
 	}
 end
 
-local function SubmenuContextProvider(p1)
-	-- upvalues: UseTrailingColumnModule (copy), ReactModule (copy), DashModule (copy), BaseMenuContextModule (copy)
-	local UseTrailingColumnModuleResult = UseTrailingColumnModule()
-	
-	return ReactModule.createElement(BaseMenuContextModule.Provider, {
-		value = ReactModule.useMemo(function()
-			-- upvalues: DashModule (upval), p1 (copy), UseTrailingColumnModuleResult (copy)
-			return DashModule.join(p1.baseContextValue, {
-				hasTrailing = UseTrailingColumnModuleResult.hasTrailing,
-				trailingColumnWidth = UseTrailingColumnModuleResult.trailingColumnWidth,
-				setTrailingItemWidth = UseTrailingColumnModuleResult.setTrailingItemWidth
-			})
-		end, {
-			p1.baseContextValue,
-			UseTrailingColumnModuleResult.hasTrailing,
-			UseTrailingColumnModuleResult.trailingColumnWidth,
-			UseTrailingColumnModuleResult.setTrailingItemWidth
-		})
-	}, p1.children)
-end
+local list = {
+	function(IconName)
+		return if IconName == nil then nil elseif type(IconName) == "string" then { iconName = IconName } else IconName
+	end,
+	function(p1, p2)
+		return {
+			left = UDim.new(0, (if p2 then p1.paddingLeftWithCheck else p1.paddingLeftWithoutCheck) or 0),
+			right = UDim.new(0, p1.paddingRight or 0)
+		}
+	end,
+	{ FlexMode = Enum.UIFlexMode.Fill }
+}
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), BaseMenuContextModule (copy), UseTokensModule (copy), UseBaseMenuItemVariantsModule (copy), FlagsModule (copy), measureAncestorScale (copy), UseMenuItemHoverModule (copy), LoggerModule (copy), UseBindableModule (copy), UseComposedRefFunction (copy), getContainerPadding (copy), ViewModule (copy), IconModule (copy), BuilderIconsModule (copy), BaseMenuItemAccessoryModule (copy), TextModule (copy), WithCommonPropsModule (copy), ConstantsModule (copy), SubmenuContextProvider (copy), BaseMenuScrollContainerModule (copy), PopoverModule (copy), PopoverSideModule (copy), PopoverAlignModule (copy), RadiusModule (copy)
+	-- upvalues: ReactCompilerRuntimeModule (copy), WithDefaultsModule (copy), config (copy), ReactModule (copy), BaseMenuContextModule (copy), UseTokensModule (copy), list (copy), UseBaseMenuItemVariantsModule (copy), UseMenuItemHoverModule (copy), LoggerModule (copy), UseBindableModule (copy), UseComposedRefFunction (copy), IconModule (copy), BuilderIconsModule (copy), ViewModule (copy), BaseMenuItemAccessoryModule (copy), TextModule (copy), ConstantsModule (copy), WithCommonPropsModule (copy), BaseMenuScrollContainerModule (copy), InputSink (copy), PopoverModule (copy), PopoverSideModule (copy), PopoverAlignModule (copy), RadiusModule (copy)
+	local WithDefaultsModuleResult1 = nil
+	local UseContextResult = nil
+	local Tokens = nil
+	local Size1 = nil
+	local Depth = nil
+	local HasChildren = nil
+	local IsOpen = nil
+	local UseStateResult = nil
+	local UseStateResult2 = nil
+	local UseResult = nil
+	local HasAccessory = nil
+	local CResult = ReactCompilerRuntimeModule.c(77)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
-	local UseContextResult = ReactModule.useContext(BaseMenuContextModule)
-	local IsHasLeading = if WithDefaultsModuleResult.menuHasLeading == nil then UseContextResult.hasLeading == true else WithDefaultsModuleResult.menuHasLeading
-	local IsIsChecked = if WithDefaultsModuleResult.menuHasCheck == nil then WithDefaultsModuleResult.isChecked == true else WithDefaultsModuleResult.menuHasCheck
+	WithDefaultsModuleResult1 = WithDefaultsModuleResult
+	UseContextResult = ReactModule.useContext(BaseMenuContextModule)
+	local IsHasLeading = if WithDefaultsModuleResult1.menuHasLeading == nil then UseContextResult.hasLeading == true else WithDefaultsModuleResult1.menuHasLeading
+	local IsIsChecked = if WithDefaultsModuleResult1.menuHasCheck == nil then WithDefaultsModuleResult1.isChecked == true else WithDefaultsModuleResult1.menuHasCheck
 	local UseTokensModuleResult = UseTokensModule()
-	local Size = WithDefaultsModuleResult.size or UseContextResult.size
-	local Depth = UseContextResult.depth
-	local HasChildren = WithDefaultsModuleResult.children ~= nil
-	local IsHoverOpenPathEntryMatch: boolean = HasChildren and UseContextResult.hoverOpenPath[Depth] == WithDefaultsModuleResult.id
-	local Leading = WithDefaultsModuleResult.leading or WithDefaultsModuleResult.icon
-	local Config = if Leading == nil then nil elseif type(Leading) == "string" then { iconName = Leading } else Leading
-	local Trailing = WithDefaultsModuleResult.trailing
-	local Config1 = if Trailing == nil then nil elseif type(Trailing) == "string" then { iconName = Trailing } else Trailing
-	local HasConfig: boolean = Config1 ~= nil or HasChildren
-	local IsHasTrailing = if WithDefaultsModuleResult.menuHasTrailing == nil then UseContextResult.hasTrailing == true else WithDefaultsModuleResult.menuHasTrailing
+	Tokens = UseTokensModuleResult
+	local Size = WithDefaultsModuleResult1.size or UseContextResult.size
+	Size1 = Size
+	Depth = UseContextResult.depth
+	HasChildren = WithDefaultsModuleResult1.children ~= nil
+	local IsHoverOpenPathEntryMatch: boolean = HasChildren and UseContextResult.hoverOpenPath[Depth] == WithDefaultsModuleResult1.id
+	IsOpen = IsHoverOpenPathEntryMatch
+	local Accessory = list[1](WithDefaultsModuleResult1.leading or WithDefaultsModuleResult1.icon)
+	local Accessory1 = list[1](WithDefaultsModuleResult1.trailing)
 	local HasMaxHeight = UseContextResult.maxHeight ~= nil
-	local UseBaseMenuItemVariantsModuleResult = UseBaseMenuItemVariantsModule(UseTokensModuleResult, Size, HasMaxHeight)
+	local UseBaseMenuItemVariantsModuleResult = UseBaseMenuItemVariantsModule(Tokens, Size1, HasMaxHeight)
 	local UseRefResult = ReactModule.useRef(nil)
-	local NoHasChildren: boolean = WithDefaultsModuleResult.isChecked == true and not HasChildren
-	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
-	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2 (copy)
+	local NoHasChildren: boolean = WithDefaultsModuleResult1.isChecked == true and not HasChildren
+	UseStateResult, UseStateResult2 = ReactModule.useState(false)
+	UseResult = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2 (ref)
 		UseStateResult2(true)
 	end, {})
-	local HasConfig1 = Config ~= nil
+	HasAccessory = Accessory ~= nil
 	ReactModule.useEffect(function()
-		-- upvalues: HasConfig1 (copy), UseContextResult (copy)
-		if HasConfig1 and UseContextResult.setHasLeading then
+		-- upvalues: HasAccessory (ref), UseContextResult (ref)
+		if HasAccessory and UseContextResult.setHasLeading then
 			UseContextResult.setHasLeading()
 		end
-	end, { HasConfig1, UseContextResult.setHasLeading })
-	local UseRefResult1 = if FlagsModule.FoundationBaseMenuTrailingColumn then ReactModule.useRef({}) else nil
-	local UseRefResult2 = if FlagsModule.FoundationBaseMenuTrailingColumn then ReactModule.useRef(0) else nil
-	local NoMenuHasTrailing = WithDefaultsModuleResult.menuHasTrailing == nil
-	
-	if FlagsModule.FoundationBaseMenuTrailingColumn then
-		ReactModule.useEffect(function()
-			-- upvalues: UseContextResult (copy), HasConfig (copy), UseRefResult1 (copy), NoMenuHasTrailing (copy), UseRefResult2 (copy)
-			local SetTrailingItemWidthFunction: (any, any, any) -> () = UseContextResult.setTrailingItemWidth
-			
-			if not HasConfig or not SetTrailingItemWidthFunction then
-				return nil
-			end
-			local Current = UseRefResult1.current
-			
-			if NoMenuHasTrailing then
-				SetTrailingItemWidthFunction(Current, UseRefResult2.current, true)
-			end
-			return function()
-				-- upvalues: UseRefResult2 (upval), SetTrailingItemWidthFunction (copy), Current (copy)
-				UseRefResult2.current = 0
-				SetTrailingItemWidthFunction(Current, nil)
-			end
-		end, {
-			HasConfig,
-			NoMenuHasTrailing,
-			UseContextResult.setTrailingItemWidth
-		})
-	end
-	local UseResult1 = if FlagsModule.FoundationBaseMenuTrailingColumn then ReactModule.useCallback(function(Frame)
-		-- upvalues: measureAncestorScale (upval), UseRefResult2 (copy), UseContextResult (copy), UseRefResult1 (copy), NoMenuHasTrailing (copy)
-		local XRatio = Frame.AbsoluteSize.X / measureAncestorScale(Frame)
-		UseRefResult2.current = XRatio
-		
-		if UseContextResult.setTrailingItemWidth then
-			UseContextResult.setTrailingItemWidth(UseRefResult1.current, XRatio, NoMenuHasTrailing)
-		end
-	end, { UseContextResult.setTrailingItemWidth, NoMenuHasTrailing }) else nil
-	local UseMemoResult = if FlagsModule.FoundationBaseMenuTrailingColumn then ReactModule.useMemo(function()
-		-- upvalues: UseContextResult (copy)
-		return if UseContextResult.trailingColumnWidth then UseContextResult.trailingColumnWidth:map(function(XOffset): UDim2
-			return UDim2.fromOffset(XOffset, 0)
-		end) else nil
-	end, { UseContextResult.trailingColumnWidth }) else nil
+	end, { HasAccessory, UseContextResult.setHasLeading })
 	UseMenuItemHoverModule({
 		itemRef = UseRefResult,
-		id = WithDefaultsModuleResult.id,
+		id = WithDefaultsModuleResult1.id,
 		depth = Depth,
 		isSubmenu = HasChildren,
-		isDisabled = WithDefaultsModuleResult.isDisabled,
+		isDisabled = WithDefaultsModuleResult1.isDisabled,
 		hoverOpenAtDepth = UseContextResult.hoverOpenAtDepth,
 		hoverCloseAtDepth = UseContextResult.hoverCloseAtDepth
 	})
-	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: HasChildren (copy), WithDefaultsModuleResult (copy), UseContextResult (copy), IsHoverOpenPathEntryMatch (copy), Depth (copy), LoggerModule (upval)
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: HasChildren (ref), WithDefaultsModuleResult1 (ref), UseContextResult (ref), IsOpen (ref), Depth (ref), LoggerModule (upval)
 		if not HasChildren then
 			if UseContextResult.hoverReset then
 				UseContextResult.hoverReset()
 			end
-			local OnActivated: (any) -> () = if WithDefaultsModuleResult.onActivated then WithDefaultsModuleResult.onActivated else UseContextResult.onActivated
+			local OnActivated: (any) -> () = if WithDefaultsModuleResult1.onActivated then WithDefaultsModuleResult1.onActivated else UseContextResult.onActivated
 			
 			if OnActivated then
-				OnActivated(WithDefaultsModuleResult.id)
+				OnActivated(WithDefaultsModuleResult1.id)
 			else
 				LoggerModule:warning("Menu should have either onActivated on itself or on all of its children")
 			end
 			if Depth > 1 and UseContextResult.onNestedLeafActivated then
 				UseContextResult.onNestedLeafActivated()
 			end
-		elseif WithDefaultsModuleResult.isDisabled then return end
-		if UseContextResult.hoverOpenAtDepth and not IsHoverOpenPathEntryMatch then
-			UseContextResult.hoverOpenAtDepth(Depth, WithDefaultsModuleResult.id, true)
+		elseif WithDefaultsModuleResult1.isDisabled then return end
+		if UseContextResult.hoverOpenAtDepth and not IsOpen then
+			UseContextResult.hoverOpenAtDepth(Depth, WithDefaultsModuleResult1.id, true)
 			
 			return
 		end
 	end, {
-		HasChildren, WithDefaultsModuleResult.isDisabled, IsHoverOpenPathEntryMatch,
-		Depth, WithDefaultsModuleResult.id, WithDefaultsModuleResult.onActivated,
+		HasChildren, WithDefaultsModuleResult1.isDisabled, IsOpen, Depth,
+		WithDefaultsModuleResult1.id, WithDefaultsModuleResult1.onActivated,
 		UseContextResult.onActivated, UseContextResult.onNestedLeafActivated,
 		UseContextResult.hoverOpenAtDepth, UseContextResult.hoverReset
 	})
-	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: UseContextResult (copy)
+	local UseResult2 = ReactModule.useCallback(function()
+		-- upvalues: UseContextResult (ref)
 		if UseContextResult.hoverReset then
 			UseContextResult.hoverReset()
 		end
 	end, { UseContextResult.hoverReset })
 	local UseBindableModuleResult = UseBindableModule(UseContextResult.maxHeight)
-	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: UseTokensModuleResult (copy)
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: Tokens (ref)
 		return {
-			radius = UDim.new(0, UseTokensModuleResult.Radius.Small),
-			offset = UseTokensModuleResult.Size.Size_200,
-			borderWidth = UseTokensModuleResult.Stroke.Thicker
+			radius = UDim.new(0, Tokens.Radius.Small),
+			offset = Tokens.Size.Size_200,
+			borderWidth = Tokens.Stroke.Thicker
 		}
-	end, { UseTokensModuleResult })
+	end, { Tokens })
 	local UseComposedRefResult = UseComposedRefFunction(UseRefResult, p2)
-	local ContainerPadding = getContainerPadding(UseBaseMenuItemVariantsModuleResult.container, IsIsChecked)
-	local Element = if IsIsChecked then ReactModule.createElement(ViewModule, {
-		LayoutOrder = 1,
-		tag = `{UseBaseMenuItemVariantsModuleResult.slotAlign.tag} {UseBaseMenuItemVariantsModuleResult.check.tag}`,
-		testId = `{WithDefaultsModuleResult.testId}--check-column`
-	}, {
-		Check = if NoHasChildren then ReactModule.createElement(IconModule, {
-			name = BuilderIconsModule.Icon.Check,
-			style = UseBaseMenuItemVariantsModuleResult.check.style,
-			size = UseBaseMenuItemVariantsModuleResult.check.size,
-			testId = `{WithDefaultsModuleResult.testId}--checkmark`
-		}) else nil
-	}) else nil
-	local Element1 = if HasChildren then ReactModule.createElement(IconModule, {
-		LayoutOrder = if FlagsModule.FoundationBaseMenuTrailingColumn then 1 else 3,
-		name = BuilderIconsModule.Icon.ChevronSmallRight,
-		style = UseBaseMenuItemVariantsModuleResult.check.style,
-		size = UseBaseMenuItemVariantsModuleResult.chevron.size,
-		testId = `{WithDefaultsModuleResult.testId}--chevron`
-	}) elseif Config1 == nil then nil else ReactModule.createElement(BaseMenuItemAccessoryModule, {
-		LayoutOrder = if FlagsModule.FoundationBaseMenuTrailingColumn then 1 else 3,
-		accessory = Config1,
-		iconVariant = UseBaseMenuItemVariantsModuleResult.icon,
-		size = Size,
-		tokens = UseTokensModuleResult,
-		testId = `{WithDefaultsModuleResult.testId}--trailing`
-	})
-	local Element2 = if FlagsModule.FoundationBaseMenuTrailingColumn and (IsHasTrailing or HasConfig) then ReactModule.createElement(ViewModule, {
-		LayoutOrder = 3,
-		tag = "row align-x-right align-y-center auto-xy",
-		Size = UseMemoResult,
-		testId = `{WithDefaultsModuleResult.testId}--trailing-column`
-	}, {
-		Measure = if Element1 then ReactModule.createElement(ViewModule, {
-			LayoutOrder = 1,
-			tag = "auto-xy",
-			onAbsoluteSizeChanged = UseResult1
-		}, { Content = Element1 }) else nil
-	}) else nil
-	local Element3 = ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
-		GroupTransparency = if WithDefaultsModuleResult.isDisabled then ConstantsModule.DISABLED_TRANSPARENCY else nil,
-		isDisabled = WithDefaultsModuleResult.isDisabled,
-		onActivated = UseResult2,
-		selection = { Selectable = not WithDefaultsModuleResult.isDisabled },
-		cursor = UseMemoResult1,
-		tag = UseBaseMenuItemVariantsModuleResult.container.tag,
-		padding = ContainerPadding,
-		layout = {
+	local Container = UseBaseMenuItemVariantsModuleResult.container
+	local CResultEntry = CResult[3]
+	
+	if CResult[1] ~= IsIsChecked or CResult[2] ~= Container then
+		CResultEntry = list[2](UseBaseMenuItemVariantsModuleResult.container, IsIsChecked)
+		CResult[1] = IsIsChecked
+		CResult[2] = Container
+		CResult[3] = CResultEntry
+	end
+	local CResultEntry1 = CResult[5]
+	
+	if CResult[4] ~= true then
+		CResultEntry1 = {
 			FillDirection = Enum.FillDirection.Horizontal,
 			VerticalAlignment = Enum.VerticalAlignment.Center,
 			Padding = UDim.new(0, 0),
 			SortOrder = Enum.SortOrder.LayoutOrder
-		},
-		ref = UseComposedRefResult
-	}), {
-		Check = Element,
-		Wrapper = ReactModule.createElement(ViewModule, {
+		}
+		CResult[4] = true
+		CResult[5] = CResultEntry1
+	end
+	local Gap = UseBaseMenuItemVariantsModuleResult.wrapper and UseBaseMenuItemVariantsModuleResult.wrapper.gap or 0
+	local Check = nil
+	
+	if IsIsChecked then
+		local Text = (("" .. tostring(UseBaseMenuItemVariantsModuleResult.slotAlign.tag)) .. " ") .. tostring(UseBaseMenuItemVariantsModuleResult.check.tag)
+		local Text1 = ("" .. tostring(WithDefaultsModuleResult1.testId)) .. "--check-column"
+		local Check1 = nil
+		
+		if NoHasChildren then
+			local Style = UseBaseMenuItemVariantsModuleResult.check.style
+			local Size3 = UseBaseMenuItemVariantsModuleResult.check.size
+			local Text2 = ("" .. tostring(WithDefaultsModuleResult1.testId)) .. "--checkmark"
+			local CResultEntry2 = CResult[9]
+			
+			if CResult[6] ~= Size3 or CResult[7] ~= Style or CResult[8] ~= Text2 then
+				CResultEntry2 = ReactCompilerRuntimeModule.jsx(IconModule, {
+					name = BuilderIconsModule.Icon.Check,
+					style = Style,
+					size = Size3,
+					testId = Text2
+				})
+				CResult[6] = Size3
+				CResult[7] = Style
+				CResult[8] = Text2
+				CResult[9] = CResultEntry2
+			end
+			Check1 = CResultEntry2
+		else
+			Check1 = nil
+		end
+		local CResultEntry4 = CResult[13]
+		
+		if CResult[10] ~= Text or CResult[11] ~= Text1 or CResult[12] ~= Check1 then
+			CResultEntry4 = ReactCompilerRuntimeModule.jsx(ViewModule, { LayoutOrder = 1, tag = Text, testId = Text1 }, { Check = Check1 })
+			CResult[10] = Text
+			CResult[11] = Text1
+			CResult[12] = Check1
+			CResult[13] = CResultEntry4
+		end
+		Check = CResultEntry4
+	else
+		Check = nil
+	end
+	local Leading = nil
+	if Accessory == nil then
+		if IsHasLeading then
+			local Text6 = (("" .. tostring(UseBaseMenuItemVariantsModuleResult.slotAlign.tag)) .. " ") .. tostring(UseBaseMenuItemVariantsModuleResult.icon.tag)
+			local CResultEntry3 = CResult[15]
+			
+			if CResult[14] ~= Text6 then
+				CResultEntry3 = ReactCompilerRuntimeModule.jsx(ViewModule, { LayoutOrder = 1, tag = Text6 })
+				CResult[14] = Text6
+				CResult[15] = CResultEntry3
+			end
+			Leading = CResultEntry3
+		else
+			Leading = nil
+		end
+	else
+		local Icon = UseBaseMenuItemVariantsModuleResult.icon
+		local Text3 = ("" .. tostring(WithDefaultsModuleResult1.testId)) .. "--leading"
+		local JsxResult2 = CResult[21]
+		
+		if CResult[16] ~= UseTokensModuleResult or CResult[17] ~= Size or CResult[18] ~= Accessory or (CResult[19] ~= Icon or CResult[20] ~= Text3) then
+			JsxResult2 = ReactCompilerRuntimeModule.jsx(BaseMenuItemAccessoryModule, {
+				LayoutOrder = 1,
+				accessory = Accessory,
+				iconVariant = Icon,
+				size = Size1,
+				tokens = Tokens,
+				testId = Text3
+			})
+			CResult[16] = UseTokensModuleResult
+			CResult[17] = Size
+			CResult[18] = Accessory
+			CResult[19] = Icon
+			CResult[20] = Text3
+			CResult[21] = JsxResult2
+		end
+		Leading = JsxResult2
+	end
+	local Text4 = WithDefaultsModuleResult1.text
+	local Tag2 = UseBaseMenuItemVariantsModuleResult.text.tag
+	local Text5 = WithDefaultsModuleResult.text
+	local JsxResult = CResult[24]
+	
+	if CResult[22] ~= Text5 or CResult[23] ~= Tag2 then
+		JsxResult = ReactCompilerRuntimeModule.jsx(TextModule, { LayoutOrder = 2, Text = Text4, tag = Tag2 })
+		CResult[22] = Text5
+		CResult[23] = Tag2
+		CResult[24] = JsxResult
+	end
+	local Trailing = nil
+	if HasChildren then
+		local Style = UseBaseMenuItemVariantsModuleResult.check.style
+		local Size4 = UseBaseMenuItemVariantsModuleResult.chevron.size
+		local Text7 = ("" .. tostring(WithDefaultsModuleResult1.testId)) .. "--chevron"
+		local CResultEntry5 = CResult[34]
+		
+		if CResult[31] ~= Style or CResult[32] ~= Size4 or CResult[33] ~= Text7 then
+			CResultEntry5 = ReactCompilerRuntimeModule.jsx(IconModule, {
+				LayoutOrder = 3,
+				name = BuilderIconsModule.Icon.ChevronSmallRight,
+				style = Style,
+				size = Size4,
+				testId = Text7
+			})
+			CResult[31] = Style
+			CResult[32] = Size4
+			CResult[33] = Text7
+			CResult[34] = CResultEntry5
+		end
+		Trailing = CResultEntry5
+	elseif Accessory1 == nil then
+		Trailing = nil
+	else
+		local Icon = UseBaseMenuItemVariantsModuleResult.icon
+		local Text8 = ("" .. tostring(WithDefaultsModuleResult1.testId)) .. "--trailing"
+		local CResultEntry6 = CResult[30]
+		
+		if CResult[25] ~= UseTokensModuleResult or CResult[26] ~= Size or CResult[27] ~= Accessory1 or CResult[28] ~= Icon or CResult[29] ~= Text8 then
+			CResultEntry6 = ReactCompilerRuntimeModule.jsx(BaseMenuItemAccessoryModule, {
+				LayoutOrder = 3,
+				accessory = Accessory1,
+				iconVariant = Icon,
+				size = Size1,
+				tokens = Tokens,
+				testId = Text8
+			})
+			CResult[25] = UseTokensModuleResult
+			CResult[26] = Size
+			CResult[27] = Accessory1
+			CResult[28] = Icon
+			CResult[29] = Text8
+			CResult[30] = CResultEntry6
+		end
+		Trailing = CResultEntry6
+	end
+	local Tag = UseBaseMenuItemVariantsModuleResult.container.tag
+	local CResultEntry2 = CResult[41]
+	
+	if CResult[35] ~= WithDefaultsModuleResult or CResult[36] ~= Tag or CResult[37] ~= UseResult1 or CResult[38] ~= UseMemoResult or CResult[39] ~= UseComposedRefResult or CResult[40] ~= CResultEntry then
+		local DISABLEDTRANSPARENCY = if WithDefaultsModuleResult1.isDisabled then ConstantsModule.DISABLED_TRANSPARENCY else nil
+		local IsDisabled = WithDefaultsModuleResult1.isDisabled
+		local NoIsDisabled = not WithDefaultsModuleResult1.isDisabled
+		local CResultEntry3 = CResult[43]
+		
+		if CResult[42] ~= NoIsDisabled then
+			CResultEntry3 = { Selectable = NoIsDisabled }
+			CResult[42] = NoIsDisabled
+			CResult[43] = CResultEntry3
+		end
+		CResultEntry2 = WithCommonPropsModule(WithDefaultsModuleResult1, {
+			GroupTransparency = DISABLEDTRANSPARENCY,
+			isDisabled = IsDisabled,
+			onActivated = UseResult1,
+			selection = CResultEntry3,
+			cursor = UseMemoResult,
+			tag = UseBaseMenuItemVariantsModuleResult.container.tag,
+			padding = CResultEntry,
+			layout = CResultEntry1,
+			ref = UseComposedRefResult
+		})
+		CResult[35] = WithDefaultsModuleResult
+		CResult[36] = Tag
+		CResult[37] = UseResult1
+		CResult[38] = UseMemoResult
+		CResult[39] = UseComposedRefResult
+		CResult[40] = CResultEntry
+		CResult[41] = CResultEntry2
+	end
+	local _UDim = UDim.new(0, Gap)
+	local _ = CResult[50]
+	local Element = CResult[51]
+	
+	if CResult[44] ~= JsxResult or (CResult[45] ~= CResultEntry2 or CResult[46] ~= _UDim or CResult[47] ~= Check or CResult[48] ~= Leading or CResult[49] ~= Trailing) then
+		local JsxResult1 = ReactCompilerRuntimeModule.jsx(ViewModule, {
 			LayoutOrder = 2,
 			tag = "auto-xy",
-			flexItem = { FlexMode = Enum.UIFlexMode.Fill },
+			flexItem = list[3],
 			layout = {
 				FillDirection = Enum.FillDirection.Horizontal,
 				HorizontalFlex = Enum.UIFlexAlignment.SpaceBetween,
 				VerticalAlignment = Enum.VerticalAlignment.Center,
-				Padding = UDim.new(0, UseBaseMenuItemVariantsModuleResult.wrapper and UseBaseMenuItemVariantsModuleResult.wrapper.gap or 0),
+				Padding = _UDim,
 				SortOrder = Enum.SortOrder.LayoutOrder
 			}
 		}, {
-			Leading = if Config == nil then if IsHasLeading then ReactModule.createElement(ViewModule, {
-				LayoutOrder = 1,
-				tag = `{UseBaseMenuItemVariantsModuleResult.slotAlign.tag} {UseBaseMenuItemVariantsModuleResult.icon.tag}`
-			}) else nil else ReactModule.createElement(BaseMenuItemAccessoryModule, {
-				LayoutOrder = 1,
-				accessory = Config,
-				iconVariant = UseBaseMenuItemVariantsModuleResult.icon,
-				size = Size,
-				tokens = UseTokensModuleResult,
-				testId = `{WithDefaultsModuleResult.testId}--leading`
-			}),
-			Title = ReactModule.createElement(TextModule, {
-				LayoutOrder = 2,
-				Text = WithDefaultsModuleResult.text,
-				tag = UseBaseMenuItemVariantsModuleResult.text.tag
-			}),
-			Trailing = if FlagsModule.FoundationBaseMenuTrailingColumn then Element2 else Element1
+			Leading = Leading,
+			Title = JsxResult,
+			Trailing = Trailing
 		})
-	})
-	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: UseContextResult (copy), Size (copy), UseStateResult (copy), UseResult (copy), Depth (copy)
+		Element = ReactModule.createElement(ViewModule, CResultEntry2, { Check = Check, Wrapper = JsxResult1 })
+		CResult[44] = JsxResult
+		CResult[45] = CResultEntry2
+		CResult[46] = _UDim
+		CResult[47] = Check
+		CResult[48] = Leading
+		CResult[49] = Trailing
+		CResult[50] = JsxResult1
+		CResult[51] = Element
+	end
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: UseContextResult (ref), Size1 (ref), UseStateResult (ref), UseResult (ref), Depth (ref)
 		return {
 			onActivated = UseContextResult.onActivated,
 			onNestedLeafActivated = UseContextResult.onNestedLeafActivated,
-			size = Size,
+			size = Size1,
 			hasLeading = UseStateResult,
 			setHasLeading = UseResult,
 			hoverOpenPath = UseContextResult.hoverOpenPath,
@@ -306,44 +406,103 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 			maxHeight = UseContextResult.maxHeight
 		}
 	end, {
-		UseContextResult.onActivated, UseContextResult.onNestedLeafActivated, Size,
+		UseContextResult.onActivated, UseContextResult.onNestedLeafActivated, Size1,
 		UseStateResult, UseContextResult.hoverOpenPath,
 		UseContextResult.hoverOpenAtDepth, UseContextResult.hoverCloseAtDepth,
 		UseContextResult.hoverReset, Depth, UseContextResult.maxHeight
 	})
 	
-	if HasChildren then
-		local Size1: number = UseBaseMenuItemVariantsModuleResult.groupPadding.size
-		local Element4 = if FlagsModule.FoundationBaseMenuTrailingColumn then ReactModule.createElement(SubmenuContextProvider, { baseContextValue = UseMemoResult2 }, WithDefaultsModuleResult.children) else ReactModule.createElement(BaseMenuContextModule.Provider, { value = UseMemoResult2 }, WithDefaultsModuleResult.children)
-		
-		return ReactModule.createElement(ReactModule.Fragment, nil, {
-			Item = Element3,
-			Submenu = ReactModule.createElement(PopoverModule.Root, {
-				isOpen = IsHoverOpenPathEntryMatch,
-				testId = `{WithDefaultsModuleResult.testId}--submenu`
-			}, {
-				Anchor = ReactModule.createElement(PopoverModule.Anchor, { anchorRef = UseRefResult }),
-				Content = ReactModule.createElement(PopoverModule.Content, {
-					hasArrow = false,
-					side = {
-						position = PopoverSideModule.Right,
-						offset = Size1 / 2 + UseTokensModuleResult.Stroke.Standard
-					},
-					align = { position = PopoverAlignModule.Start, offset = -Size1 },
-					onPressedOutside = UseResult3,
-					backgroundStyle = UseTokensModuleResult.Color.Surface.Surface_200,
-					radius = RadiusModule.Medium
-				}, if HasMaxHeight then ReactModule.createElement(BaseMenuScrollContainerModule, {
-					maxHeight = UseBindableModuleResult,
-					scrollViewProps = {
-						tag = UseBaseMenuItemVariantsModuleResult.submenuContent.tag
-					}
-				}, Element4) else ReactModule.createElement(ViewModule, {
-					tag = UseBaseMenuItemVariantsModuleResult.submenuContent.tag
-				}, Element4))
-			})
-		})
-	else
-		return Element3
+	if not HasChildren then
+		return Element
 	end
+	local Standard = Tokens.Stroke.Standard
+	local Size2: number = UseBaseMenuItemVariantsModuleResult.groupPadding.size
+	local Children = WithDefaultsModuleResult1.children
+	local Children1 = WithDefaultsModuleResult.children
+	local CResultEntry11 = CResult[54]
+	
+	if CResult[52] ~= Children1 or CResult[53] ~= UseMemoResult1 then
+		CResultEntry11 = ReactCompilerRuntimeModule.jsx(BaseMenuContextModule.Provider, { value = UseMemoResult1 }, Children)
+		CResult[52] = Children1
+		CResult[53] = UseMemoResult1
+		CResult[54] = CResultEntry11
+	end
+	local JsxResult3 = nil
+	if HasMaxHeight then
+		local Tag1 = UseBaseMenuItemVariantsModuleResult.submenuContent.tag
+		local CResultEntry5 = CResult[61]
+		
+		if CResult[58] ~= Tag1 or CResult[59] ~= UseBindableModuleResult or CResult[60] ~= CResultEntry11 then
+			CResultEntry5 = ReactCompilerRuntimeModule.jsx(BaseMenuScrollContainerModule, {
+				maxHeight = UseBindableModuleResult,
+				scrollViewProps = { tag = Tag1, InputSink = InputSink }
+			}, CResultEntry11)
+			CResult[58] = Tag1
+			CResult[59] = UseBindableModuleResult
+			CResult[60] = CResultEntry11
+			CResult[61] = CResultEntry5
+		end
+		JsxResult3 = CResultEntry5
+	else
+		local Tag1 = UseBaseMenuItemVariantsModuleResult.submenuContent.tag
+		local CResultEntry6 = CResult[57]
+		
+		if CResult[55] ~= Tag1 or CResult[56] ~= CResultEntry11 then
+			CResultEntry6 = ReactCompilerRuntimeModule.jsx(ViewModule, { tag = Tag1, InputSink = InputSink }, CResultEntry11)
+			CResult[55] = Tag1
+			CResult[56] = CResultEntry11
+			CResult[57] = CResultEntry6
+		end
+		JsxResult3 = CResultEntry6
+	end
+	local Text9 = ("" .. tostring(WithDefaultsModuleResult1.testId)) .. "--submenu"
+	local CResultEntry7 = CResult[63]
+	
+	if CResult[62] ~= true then
+		CResultEntry7 = ReactCompilerRuntimeModule.jsx(PopoverModule.Anchor, { anchorRef = UseRefResult })
+		CResult[62] = true
+		CResult[63] = CResultEntry7
+	end
+	local NewSize = Size2 / 2 + Standard
+	local CResultEntry8 = CResult[65]
+	
+	if CResult[64] ~= NewSize then
+		CResultEntry8 = { position = PopoverSideModule.Right, offset = NewSize }
+		CResult[64] = NewSize
+		CResult[65] = CResultEntry8
+	end
+	local Negated = -Size2
+	local Surface200 = UseTokensModuleResult.Color.Surface.Surface_200
+	local _ = CResult[73]
+	local JsxResult1 = CResult[74]
+	
+	if CResult[66] ~= Surface200 or CResult[67] ~= IsHoverOpenPathEntryMatch or CResult[68] ~= UseResult2 or (CResult[69] ~= JsxResult3 or CResult[70] ~= Text9 or (CResult[71] ~= CResultEntry8 or CResult[72] ~= Negated)) then
+		local JsxResult4 = ReactCompilerRuntimeModule.jsx(PopoverModule.Content, {
+			hasArrow = false,
+			side = CResultEntry8,
+			align = { position = PopoverAlignModule.Start, offset = Negated },
+			onPressedOutside = UseResult2,
+			backgroundStyle = Tokens.Color.Surface.Surface_200,
+			radius = RadiusModule.Medium
+		}, JsxResult3)
+		JsxResult1 = ReactCompilerRuntimeModule.jsx(PopoverModule.Root, { isOpen = IsOpen, testId = Text9 }, { Anchor = CResultEntry7, Content = JsxResult4 })
+		CResult[66] = Surface200
+		CResult[67] = IsHoverOpenPathEntryMatch
+		CResult[68] = UseResult2
+		CResult[69] = JsxResult3
+		CResult[70] = Text9
+		CResult[71] = CResultEntry8
+		CResult[72] = Negated
+		CResult[73] = JsxResult4
+		CResult[74] = JsxResult1
+	end
+	local CResultEntry9 = CResult[77]
+	
+	if CResult[75] ~= Element or CResult[76] ~= JsxResult1 then
+		CResultEntry9 = ReactModule.createElement(ReactModule.Fragment, nil, { Item = Element, Submenu = JsxResult1 })
+		CResult[75] = Element
+		CResult[76] = JsxResult1
+		CResult[77] = CResultEntry9
+	end
+	return CResultEntry9
 end))

@@ -170,7 +170,15 @@ if SupportsMutation then
 		local MemoizedProps = p3.memoizedProps
 		
 		if MemoizedProps == PendingProps then return end
-		local PrepareUpdateResult = PrepareUpdateFunction(Return.stateNode, Type, MemoizedProps, PendingProps, p4, (GetHostContextFunction()))
+		local HostPatch = Return._hostPatch
+		local v1 = nil
+		
+		if HostPatch ~= nil and HostPatch == p3._hostPatch then
+			if #HostPatch ~= 0 then
+				v1 = HostPatch
+			elseif HostPatch.diffAll ~= true then return end
+		end
+		local PrepareUpdateResult = PrepareUpdateFunction(Return.stateNode, Type, MemoizedProps, PendingProps, p4, GetHostContextFunction(), v1)
 		
 		if ReactFeatureFlags.enableWorkLoopTrims then
 			if PrepareUpdateResult ~= nil or Return.updateQueue ~= nil then
@@ -349,7 +357,7 @@ return {
 					Callback(CreateInstanceResult, Return, false, false)
 					Return.stateNode = CreateInstanceResult
 					
-					if FinalizeInitialChildrenFunction(CreateInstanceResult, Type, PendingProps, RootHostContainer, HostContext) then
+					if FinalizeInitialChildrenFunction(CreateInstanceResult, Type, PendingProps, RootHostContainer, HostContext, Return._hostPatch) then
 						Return.flags = bit32.bor(Return.flags, Update)
 					end
 				end
@@ -441,44 +449,44 @@ return {
 					bubbleProperties(Return)
 					
 					if EnableProfilerTimer and bit32.band(Return.mode, ProfileMode) ~= NoMode and MemoizedState ~= nil then
-						local Child = Return.child
+						local Child2 = Return.child
 						
-						if Child ~= nil then
-							Return.treeBaseDuration -= Child.treeBaseDuration
+						if Child2 ~= nil then
+							Return.treeBaseDuration -= Child2.treeBaseDuration
 						end
 					end
 					return nil
 				end
 			elseif bit32.band(Return.flags, DidCapture) == NoFlags then
-				local HasMemoizedState1 = MemoizedState ~= nil
-				local HasMemoizedState2 = false
+				local HasMemoizedState = MemoizedState ~= nil
+				local HasMemoizedState1 = false
 				
 				if p3 == nil then
 					if Return.memoizedProps.fallback ~= nil then
 						PopHydrationStateFunction(Return)
 					end
 				else
-					HasMemoizedState2 = p3.memoizedState ~= nil
+					HasMemoizedState1 = p3.memoizedState ~= nil
 				end
-				if HasMemoizedState1 and not HasMemoizedState2 and bit32.band(Return.mode, BlockingMode) ~= NoMode then
+				if HasMemoizedState and not HasMemoizedState1 and bit32.band(Return.mode, BlockingMode) ~= NoMode then
 					if p3 == nil and Return.memoizedProps.unstable_avoidThisFallback ~= true or HasSuspenseContextFunction(SuspenseStackCursor.current, InvisibleParentSuspenseContext) then
 						RenderDidSuspendFunction()
 					else
 						RenderDidSuspendDelayIfPossibleFunction()
 					end
 				end
-				if SupportsPersistence and HasMemoizedState1 then
+				if SupportsPersistence and HasMemoizedState then
 					Return.flags = bit32.bor(Return.flags, Update)
 				end
-				if SupportsMutation and (HasMemoizedState1 or HasMemoizedState2) then
+				if SupportsMutation and (HasMemoizedState or HasMemoizedState1) then
 					Return.flags = bit32.bor(Return.flags, Update)
 				end
-				if EnableSuspenseCallback and (Return.updateQueue ~= nil and Return.memoizedProps.suspenseCallback ~= nil) then
+				if EnableSuspenseCallback and Return.updateQueue ~= nil and Return.memoizedProps.suspenseCallback ~= nil then
 					Return.flags = bit32.bor(Return.flags, Update)
 				end
 				bubbleProperties(Return)
 				
-				if EnableProfilerTimer and bit32.band(Return.mode, ProfileMode) ~= NoMode and HasMemoizedState1 then
+				if EnableProfilerTimer and bit32.band(Return.mode, ProfileMode) ~= NoMode and HasMemoizedState then
 					local Child = Return.child
 					
 					if Child ~= nil then

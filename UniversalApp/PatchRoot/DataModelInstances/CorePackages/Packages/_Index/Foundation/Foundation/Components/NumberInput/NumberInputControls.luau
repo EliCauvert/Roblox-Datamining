@@ -1,4 +1,5 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
@@ -78,40 +79,97 @@ local function IncrementButton(Frame)
 end
 
 local function IncrementControls(p1)
-	-- upvalues: UseTokensModule (copy), UseNumberInputVariantsModule (copy), ReactModule (copy), ViewModule (copy), IncrementButton (copy), BuilderIconsModule (copy)
+	-- upvalues: ReactCompilerRuntimeModule (copy), IncrementControls (copy), UseNumberInputVariantsModule (copy), UseTokensModule (copy), IncrementButton (copy), BuilderIconsModule (copy), ViewModule (copy)
+	local CgResult = ReactCompilerRuntimeModule.cg(21, IncrementControls)
 	local Controls = UseNumberInputVariantsModule(UseTokensModule(), p1.size).controls
+	local Tag = Controls.tag
+	local _UDim2 = UDim2.fromOffset(Controls.width, Controls.buttonSize)
+	local Text = ("" .. tostring(p1.testId)) .. "--increment-buttons"
+	local IconSize = Controls.iconSize
+	local Radius = Controls.radius
+	local ButtonSize = Controls.buttonSize
+	local Text1 = ("" .. tostring(p1.testId)) .. "--decrement"
+	local CgResultEntry = CgResult[7]
 	
-	return ReactModule.createElement(ViewModule, {
-		LayoutOrder = 1,
-		tag = Controls.tag,
-		Size = UDim2.fromOffset(Controls.width, Controls.buttonSize),
-		testId = `{p1.testId}--increment-buttons`
-	}, {
-		ControlDecrement = ReactModule.createElement(IncrementButton, {
+	if CgResult[1] ~= p1.decrement.isDisabled or CgResult[2] ~= p1.decrement.onClick or CgResult[3] ~= ButtonSize or CgResult[4] ~= IconSize or CgResult[5] ~= Radius or CgResult[6] ~= Text1 then
+		CgResultEntry = ReactCompilerRuntimeModule.jsx(IncrementButton, {
 			LayoutOrder = 1,
 			icon = BuilderIconsModule.Icon.MinusSmall,
-			iconSize = Controls.iconSize,
+			iconSize = IconSize,
 			isDisabled = p1.decrement.isDisabled,
 			onActivated = p1.decrement.onClick,
-			radius = Controls.radius,
-			size = Controls.buttonSize,
-			testId = `{p1.testId}--decrement`
-		}),
-		ControlIncrement = ReactModule.createElement(IncrementButton, {
+			radius = Radius,
+			size = ButtonSize,
+			testId = Text1
+		})
+		local OnClick = p1.decrement.onClick
+		CgResult[1] = p1.decrement.isDisabled
+		CgResult[2] = OnClick
+		CgResult[3] = ButtonSize
+		CgResult[4] = IconSize
+		CgResult[5] = Radius
+		CgResult[6] = Text1
+		CgResult[7] = CgResultEntry
+	end
+	local IconSize1 = Controls.iconSize
+	local Radius1 = Controls.radius
+	local ButtonSize1 = Controls.buttonSize
+	local Text2 = ("" .. tostring(p1.testId)) .. "--increment"
+	local CgResultEntry1 = CgResult[15]
+	
+	if CgResult[8] ~= p1.hasDivider or CgResult[9] ~= p1.increment.isDisabled or CgResult[10] ~= p1.increment.onClick or CgResult[11] ~= ButtonSize1 or CgResult[12] ~= IconSize1 or CgResult[13] ~= Radius1 or CgResult[14] ~= Text2 then
+		CgResultEntry1 = ReactCompilerRuntimeModule.jsx(IncrementButton, {
 			LayoutOrder = 2,
 			icon = BuilderIconsModule.Icon.PlusSmall,
-			iconSize = Controls.iconSize,
+			iconSize = IconSize1,
 			hasDivider = p1.hasDivider,
 			isDisabled = p1.increment.isDisabled,
 			onActivated = p1.increment.onClick,
-			radius = Controls.radius,
-			size = Controls.buttonSize,
-			testId = `{p1.testId}--increment`
+			radius = Radius1,
+			size = ButtonSize1,
+			testId = Text2
 		})
-	})
+		local IsDisabled = p1.increment.isDisabled
+		local OnClick = p1.increment.onClick
+		CgResult[8] = p1.hasDivider
+		CgResult[9] = IsDisabled
+		CgResult[10] = OnClick
+		CgResult[11] = ButtonSize1
+		CgResult[12] = IconSize1
+		CgResult[13] = Radius1
+		CgResult[14] = Text2
+		CgResult[15] = CgResultEntry1
+	end
+	local JsxResult = CgResult[21]
+	
+	if CgResult[16] ~= Tag or CgResult[17] ~= _UDim2 or (CgResult[18] ~= Text or CgResult[19] ~= CgResultEntry or CgResult[20] ~= CgResultEntry1) then
+		JsxResult = ReactCompilerRuntimeModule.jsx(ViewModule, { LayoutOrder = 1, tag = Tag, Size = _UDim2, testId = Text }, {
+			ControlDecrement = CgResultEntry,
+			ControlIncrement = CgResultEntry1
+		})
+		CgResult[16] = Tag
+		CgResult[17] = _UDim2
+		CgResult[18] = Text
+		CgResult[19] = CgResultEntry
+		CgResult[20] = CgResultEntry1
+		CgResult[21] = JsxResult
+	end
+	return JsxResult
 end
 
-return function(p1)
-	-- upvalues: ReactModule (copy), IncrementControls (copy)
-	return ReactModule.createElement(IncrementControls, p1)
+local function NumberInputControls(p1)
+	-- upvalues: ReactCompilerRuntimeModule (copy), NumberInputControls (copy), ReactModule (copy), IncrementControls (copy)
+	local CgResult = ReactCompilerRuntimeModule.cg(2, NumberInputControls)
+	local CgResultEntry = CgResult[2]
+	
+	if CgResult[1] ~= p1 then
+		CgResultEntry = ReactModule.createElement(IncrementControls, p1)
+		CgResult[1] = p1
+		CgResult[2] = CgResultEntry
+	end
+	return CgResultEntry
 end
+
+ReactCompilerRuntimeModule.am(NumberInputControls, true)
+
+return NumberInputControls

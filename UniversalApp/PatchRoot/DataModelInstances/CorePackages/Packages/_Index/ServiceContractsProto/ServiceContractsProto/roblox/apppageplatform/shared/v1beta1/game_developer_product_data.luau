@@ -15,7 +15,7 @@ function Module.new(p1)
 		status_tooltip = if p1 == nil or p1.status_tooltip == nil then "" else p1.status_tooltip,
 		base_price_in_robux = if p1 == nil or p1.base_price_in_robux == nil then 0 else p1.base_price_in_robux,
 		is_discounted = p1 ~= nil and p1.is_discounted ~= nil and p1.is_discounted,
-		is_purchasable = if p1 == nil or p1.is_purchasable == nil then nil else p1.is_purchasable
+		is_purchasable = p1 ~= nil and p1.is_purchasable ~= nil and p1.is_purchasable
 	}, Module))
 end
 
@@ -60,7 +60,7 @@ function Module:encode()
 		local WriteTagResult8, WriteTagResult2_7 = ProtoModule.writeTag(Buf, Count, 9, ProtoModule.wireTypes.varint)
 		Buf, Count = ProtoModule.writeVarInt(WriteTagResult8, WriteTagResult2_7, if self.is_discounted then 1 else 0)
 	end
-	if self.is_purchasable ~= nil then
+	if self.is_purchasable then
 		local WriteTagResult10, WriteTagResult2_9 = ProtoModule.writeTag(Buf, Count, 10, ProtoModule.wireTypes.varint)
 		Buf, Count = ProtoModule.writeVarInt(WriteTagResult10, WriteTagResult2_9, if self.is_purchasable then 1 else 0)
 	end
@@ -163,7 +163,7 @@ function Module:jsonEncode()
 	if self.is_discounted then
 		t.isDiscounted = self.is_discounted
 	end
-	if self.is_purchasable ~= nil then
+	if self.is_purchasable then
 		t.isPurchasable = self.is_purchasable
 	end
 	return t

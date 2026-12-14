@@ -1,4 +1,5 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -12,38 +13,68 @@ local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local MAXACTIONCOUNT = require(script.Parent.AlertConstants).MAX_ACTION_COUNT
 local config = { testId = "--foundation-alert-actions" }
 
-return ReactModule.memo(function(p1)
-	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), MAXACTIONCOUNT (copy), LoggerModule (copy), DashModule (copy), InputSizeModule (copy), ButtonModule (copy), ViewModule (copy), WithCommonPropsModule (copy)
+local function AlertActions(p1)
+	-- upvalues: ReactCompilerRuntimeModule (copy), WithDefaultsModule (copy), config (copy), MAXACTIONCOUNT (copy), LoggerModule (copy), ReactModule (copy), DashModule (copy), InputSizeModule (copy), ButtonModule (copy), ViewModule (copy), WithCommonPropsModule (copy)
+	local WithDefaultsModuleResult1 = nil
+	local CResult = ReactCompilerRuntimeModule.c(6)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
-	ReactModule.useEffect(function()
-		-- upvalues: WithDefaultsModuleResult (copy), MAXACTIONCOUNT (upval), LoggerModule (upval)
-		if WithDefaultsModuleResult.actions and MAXACTIONCOUNT < #WithDefaultsModuleResult.actions then
-			LoggerModule:warning(`Alert components only support up to {MAXACTIONCOUNT} actions`)
+	WithDefaultsModuleResult1 = WithDefaultsModuleResult
+	local Actions = WithDefaultsModuleResult.actions
+	local CResultEntry: () -> () = CResult[2]
+	local CResultEntry1 = CResult[3]
+	
+	if CResult[1] ~= Actions then
+		CResultEntry = function()
+			-- upvalues: WithDefaultsModuleResult1 (ref), MAXACTIONCOUNT (upval), LoggerModule (upval)
+			if WithDefaultsModuleResult1.actions and MAXACTIONCOUNT < #WithDefaultsModuleResult1.actions then
+				LoggerModule:warning(`Alert components only support up to {MAXACTIONCOUNT} actions`)
+			end
 		end
-	end, { WithDefaultsModuleResult.actions })
+		
+		CResultEntry1 = { WithDefaultsModuleResult1.actions }
+		CResult[1] = Actions
+		CResult[2] = CResultEntry
+		CResult[3] = CResultEntry1
+	end
+	ReactModule.useEffect(CResultEntry, CResultEntry1)
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: WithDefaultsModuleResult (copy), MAXACTIONCOUNT (upval), DashModule (upval), InputSizeModule (upval), ReactModule (upval), ButtonModule (upval)
-		if not WithDefaultsModuleResult.actions or #WithDefaultsModuleResult.actions <= 0 then
+		-- upvalues: WithDefaultsModuleResult1 (ref), MAXACTIONCOUNT (upval), DashModule (upval), InputSizeModule (upval), ReactModule (upval), ButtonModule (upval)
+		if not WithDefaultsModuleResult1.actions or #WithDefaultsModuleResult1.actions <= 0 then
 			return nil
 		end
 		local Elements = {}
 		
-		for LayoutOrder, action in WithDefaultsModuleResult.actions do
+		for LayoutOrder, action in WithDefaultsModuleResult1.actions do
 			if MAXACTIONCOUNT < LayoutOrder then break end
 			Elements["ActionButton" .. LayoutOrder] = ReactModule.createElement(ButtonModule, (DashModule.join(action, {
 				LayoutOrder = LayoutOrder,
 				size = InputSizeModule.Small,
-				testId = `{WithDefaultsModuleResult.testId}--action-{LayoutOrder}`
+				testId = `{WithDefaultsModuleResult1.testId}--action-{LayoutOrder}`
 			})))
 		end
 		return Elements
 	end, {
-		WithDefaultsModuleResult.actions,
-		WithDefaultsModuleResult.testId
+		WithDefaultsModuleResult1.actions,
+		WithDefaultsModuleResult1.testId
 	})
 	
-	return if UseMemoResult then ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
-		tag = WithDefaultsModuleResult.tag or "auto-xy row gap-small",
-		padding = WithDefaultsModuleResult.padding
-	}), UseMemoResult) else nil
-end)
+	if not UseMemoResult then
+		return nil
+	end
+	local CResultEntry2 = CResult[6]
+	
+	if CResult[4] ~= WithDefaultsModuleResult or CResult[5] ~= UseMemoResult then
+		CResultEntry2 = ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult1, {
+			tag = WithDefaultsModuleResult1.tag or "auto-xy row gap-small",
+			padding = WithDefaultsModuleResult1.padding
+		}), UseMemoResult)
+		CResult[4] = WithDefaultsModuleResult
+		CResult[5] = UseMemoResult
+		CResult[6] = CResultEntry2
+	end
+	return CResultEntry2
+end
+
+ReactCompilerRuntimeModule.am(AlertActions, true)
+
+return ReactModule.memo(AlertActions)

@@ -1,4 +1,5 @@
-﻿local Foundation = script:FindFirstAncestor("Foundation")
+﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
+local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -24,20 +25,46 @@ local function _(p1, p2, p3)
 	return if p3 then StepperStepStateModule.Current elseif p1 < p2 then StepperStepStateModule.Complete else StepperStepStateModule.Incomplete
 end
 
+local list = {
+	function(p1, p2, p3)
+		-- upvalues: StepperStepStateModule (copy)
+		return if p3 then StepperStepStateModule.Current elseif p1 < p2 then StepperStepStateModule.Complete else StepperStepStateModule.Incomplete
+	end,
+	function(X): Vector2
+		return Vector2.new(X, 1e999)
+	end,
+	function(Entry): UDim2
+		return UDim2.fromOffset(Entry[1], Entry[2])
+	end
+}
+
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), DashModule (copy), FillBehaviorModule (copy), ReactModule (copy), UseAnimatedHighlightModule (copy), StepperStepStateModule (copy), StepItemModule (copy), ViewModule (copy), WithCommonPropsModule (copy), OverflowScrollContainerModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: ReactCompilerRuntimeModule (copy), WithDefaultsModule (copy), config (copy), UseTokensModule (copy), DashModule (copy), FillBehaviorModule (copy), ReactModule (copy), UseAnimatedHighlightModule (copy), list (copy), StepItemModule (copy), WithCommonPropsModule (copy), OverflowScrollContainerModule (copy), ViewModule (copy)
+	local WithDefaultsModuleResult = nil
+	local ActiveStepId = nil
+	local UseRefResult1 = nil
+	local Callback = nil
+	local Standard = nil
+	local CResult = ReactCompilerRuntimeModule.c(26)
+	WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
-	local ActiveStepId = WithDefaultsModuleResult.activeStepId or DashModule.get(WithDefaultsModuleResult, { "steps", 1, "id" })
+	ActiveStepId = WithDefaultsModuleResult.activeStepId or DashModule.get(WithDefaultsModuleResult, { "steps", 1, "id" })
 	local Index = DashModule.findIndex(WithDefaultsModuleResult.steps, function(p3): boolean
-		-- upvalues: ActiveStepId (copy)
+		-- upvalues: ActiveStepId (ref)
 		return p3.id == ActiveStepId
 	end) or 1
 	local IsFillBehaviorMatch = WithDefaultsModuleResult.fillBehavior == FillBehaviorModule.Fill
 	local UseRefResult = ReactModule.useRef(nil)
-	local UseRefResult1 = ReactModule.useRef({})
+	local CResultEntry = CResult[2]
+	
+	if CResult[1] ~= true then
+		CResultEntry = {}
+		CResult[1] = true
+		CResult[2] = CResultEntry
+	end
+	UseRefResult1 = ReactModule.useRef(CResultEntry)
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: UseRefResult1 (copy), WithDefaultsModuleResult (copy), ReactModule (upval)
+		-- upvalues: UseRefResult1 (ref), WithDefaultsModuleResult (ref), ReactModule (upval)
 		local Current = UseRefResult1.current
 		
 		for _, step in WithDefaultsModuleResult.steps do
@@ -49,78 +76,77 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	end, { WithDefaultsModuleResult.steps })
 	local UseAnimatedHighlightModuleResult = UseAnimatedHighlightModule(ActiveStepId, p2 or UseRefResult, UseMemoResult, WithDefaultsModuleResult.size, WithDefaultsModuleResult.fillBehavior)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
+	Callback = UseBindingResult2
 	local UseResult = ReactModule.useCallback(function(Frame)
-		-- upvalues: UseBindingResult2 (copy)
-		UseBindingResult2(Frame.AbsoluteSize.X)
+		-- upvalues: Callback (ref)
+		Callback(Frame.AbsoluteSize.X)
 	end, {})
-	local Standard = UseTokensModuleResult.Stroke.Standard
-	local Elements = {}
+	Standard = UseTokensModuleResult.Stroke.Standard
+	local JsxResults = {}
 	
 	for Index1, step in ipairs(WithDefaultsModuleResult.steps) do
-		local IsActiveStepIdMatch = ActiveStepId == step.id
-		Elements[`Step{step.id}`] = ReactModule.createElement(StepItemModule, {
+		JsxResults["Step" .. tostring(step.id)] = ReactCompilerRuntimeModule.jsx(StepItemModule, {
 			step = step,
 			index = Index1,
-			stepState = if IsActiveStepIdMatch then StepperStepStateModule.Current elseif Index1 < Index then StepperStepStateModule.Complete else StepperStepStateModule.Incomplete,
+			stepState = list[1](Index1, Index, ActiveStepId == step.id),
 			size = WithDefaultsModuleResult.size,
 			fillBehavior = WithDefaultsModuleResult.fillBehavior,
 			LayoutOrder = Index1,
-			testId = `{WithDefaultsModuleResult.testId}--step-{step.id}`,
+			testId = (("" .. tostring(WithDefaultsModuleResult.testId)) .. "--step-") .. tostring(step.id),
 			ref = UseMemoResult[step.id]
 		})
 	end
+	local HighlightWidth = UseAnimatedHighlightModuleResult.highlightWidth
+	local JoinBindingsResult = ReactModule.joinBindings({
+		UseAnimatedHighlightModuleResult.highlightPosition,
+		UseAnimatedHighlightModuleResult.activeItemHeight
+	})
+	
 	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
 		tag = "size-full-0 auto-y no-clip",
 		sizeConstraint = if IsFillBehaviorMatch then nil else {
-			MaxSize = UseBindingResult:map(function(X): Vector2
-				return Vector2.new(X, 1e999)
-			end)
+			MaxSize = UseBindingResult.map(UseBindingResult, list[2])
 		}
 	}), {
-		Stepper = ReactModule.createElement(ViewModule, {
+		Stepper = ReactCompilerRuntimeModule.jsx(ViewModule, {
 			tag = "col size-full-0 auto-y",
 			ref = p2 or UseRefResult,
 			ZIndex = WithDefaultsModuleResult.ZIndex,
-			testId = `{WithDefaultsModuleResult.testId}--container`
+			testId = ("" .. tostring(WithDefaultsModuleResult.testId)) .. "--container"
 		}, {
-			ScrollContainer = ReactModule.createElement(OverflowScrollContainerModule, {
+			ScrollContainer = ReactCompilerRuntimeModule.jsx(OverflowScrollContainerModule, {
 				LayoutOrder = 1,
 				size = WithDefaultsModuleResult.size,
 				scrimBottomInset = Standard,
-				testId = `{WithDefaultsModuleResult.testId}--scroll-container`
+				testId = ("" .. tostring(WithDefaultsModuleResult.testId)) .. "--scroll-container"
 			}, {
-				StepList = ReactModule.createElement(ViewModule, {
+				StepList = ReactCompilerRuntimeModule.jsx(ViewModule, {
 					onAbsoluteSizeChanged = UseResult,
 					tag = {
 						["row flex-y-fill auto-xy"] = true,
 						["size-full-0"] = IsFillBehaviorMatch
 					},
-					testId = `{WithDefaultsModuleResult.testId}--list`
-				}, Elements)
+					testId = ("" .. tostring(WithDefaultsModuleResult.testId)) .. "--list"
+				}, JsxResults)
 			}),
-			Border = ReactModule.createElement(ViewModule, {
+			Border = ReactCompilerRuntimeModule.jsx(ViewModule, {
 				LayoutOrder = 2,
 				tag = "position-bottom-left anchor-bottom-left",
 				Size = UDim2.new(1, 0, 0, UseTokensModuleResult.Stroke.Standard),
 				backgroundStyle = UseTokensModuleResult.Color.Stroke.Default,
-				testId = `{WithDefaultsModuleResult.testId}--border`
+				testId = ("" .. tostring(WithDefaultsModuleResult.testId)) .. "--border"
 			})
 		}),
-		AnimatedBorder = ReactModule.createElement(ViewModule, {
+		AnimatedBorder = ReactCompilerRuntimeModule.jsx(ViewModule, {
 			LayoutOrder = 0,
 			tag = "anchor-bottom-left bg-system-contrast",
 			ZIndex = WithDefaultsModuleResult.ZIndex + 1,
-			Size = UseAnimatedHighlightModuleResult.highlightWidth:map(function(XOffset): UDim2
-				-- upvalues: Standard (copy)
+			Size = HighlightWidth.map(HighlightWidth, function(XOffset): UDim2
+				-- upvalues: Standard (ref)
 				return UDim2.fromOffset(XOffset, Standard)
 			end),
-			Position = ReactModule.joinBindings({
-				UseAnimatedHighlightModuleResult.highlightPosition,
-				UseAnimatedHighlightModuleResult.activeItemHeight
-			}):map(function(Entry): UDim2
-				return UDim2.fromOffset(Entry[1], Entry[2])
-			end),
-			testId = `{WithDefaultsModuleResult.testId}--animated-border`
+			Position = JoinBindingsResult.map(JoinBindingsResult, list[3]),
+			testId = ("" .. tostring(WithDefaultsModuleResult.testId)) .. "--animated-border"
 		})
 	})
 end))
