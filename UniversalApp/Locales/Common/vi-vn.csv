@@ -3507,6 +3507,7 @@ Feature.Chat.Action.Reply,Trả lời
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,Báo Cáo Người Chơi
 Feature.Chat.Action.Save,
+Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,
 Feature.Chat.Action.Stay,
 Feature.Chat.Action.Translate,Dịch
@@ -3547,12 +3548,14 @@ Feature.Chat.Heading.PartyWithConnections,Lập Party với bạn bè
 Feature.Chat.Heading.PartyWithFriends,Lập Party với Bạn Bè
 Feature.Chat.Heading.SafeChattingWithThisUser,Hãy thận trọng khi trò chuyện với người này
 Feature.Chat.Heading.SafeChattingWithUsername,Hãy thận trọng khi trò chuyện với {displayName}
+Feature.Chat.Heading.ShareGameToChat,Chia sẻ trải nghiệm để trò chuyện
 Feature.Chat.Heading.UserInvitedYouToJoin,{combinedName} đã mời bạn tham gia
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,{combinedName} đã mời bạn tham gia nhóm
 Feature.Chat.Heading.YouWereInvitedToGroup,Bạn đã được mời tham gia nhóm
 Feature.Chat.Label.AddFriends,Thêm Bạn Bè
 Feature.Chat.Label.Available,
 Feature.Chat.Label.Blocked,Bị chặn
+Feature.Chat.Label.ByBuilder,Bởi {USERNAME}
 Feature.Chat.Label.ChatDetails,Chi Tiết Cuộc Trò Chuyện
 Feature.Chat.Label.ChatDisabled,Cuộc Trò Chuyện Bị Vô Hiệu Hóa
 Feature.Chat.Label.ChatGroupName,Tên Cuộc Trò Chuyện Nhóm
@@ -3588,9 +3591,11 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,Trả lời {DISPLAY_NAME}
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,Trả lời chính mình
 Feature.Chat.Label.ReplyingToOthers,{DISPLAY_NAME} nói...
 Feature.Chat.Label.ReplyingToYourself,Bạn đã nói...
+Feature.Chat.Label.SearchForFriendsAndChat,Tìm cuộc hội thoại
 Feature.Chat.Label.SearchFriends,Tìm kiếm bạn bè
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,Chọn để xóa
+Feature.Chat.Label.Sent,Đã Gửi
 Feature.Chat.Label.SnoozePartyNotifications,Tắt thông báo tổ đội trong trải nghiệm đối với:
 Feature.Chat.Label.StartChatting,Bắt đầu trò chuyện
 Feature.Chat.Label.SwipeToReplyTooltip,Vuốt để trả lời
@@ -3644,7 +3649,9 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1} và {DISPLAY_NAME_2} đang 
 Feature.Chat.PresetChat.Disclaimer,Tính năng Tin nhắn nhanh cho phép người chơi ở mọi độ tuổi trao đổi với nhau khi chơi.
 Feature.Chat.Response.ChatNameFullyModerated,Tên cuộc trò chuyện nhóm đã được kiểm duyệt.
 Feature.Chat.Response.ChatNameFullyModerated.V2,Tên nhóm đã được kiểm duyệt.
+Feature.Chat.Response.Failed,Thất Bại
 Feature.Chat.Response.NetworkError,Lỗi Mạng
+Feature.Chat.Response.Sending,Đang gửi
 Feature.Chat.RobloxConnectUnavailableWithUser,Roblox Connect không khả dụng với người dùng này tại thời điểm này.
 Feature.Chat.Text.NoFriends,"Bạn chưa thêm bất kỳ người bạn nào. Để bắt đầu, hãy tìm và thêm bạn bè trên Roblox."
 Feature.Chat.Title.NewChat,Cuộc trò chuyện mới

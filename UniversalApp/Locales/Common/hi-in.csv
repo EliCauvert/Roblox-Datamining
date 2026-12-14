@@ -3488,6 +3488,7 @@ Feature.Chat.Action.Reply,जवाब दें
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,यूज़र की रिपोर्ट करें
 Feature.Chat.Action.Save,
+Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,
 Feature.Chat.Action.Stay,
 Feature.Chat.Action.Translate,अनुवाद करें
@@ -3528,12 +3529,14 @@ Feature.Chat.Heading.PartyWithConnections,फ़्रेंड्स के स
 Feature.Chat.Heading.PartyWithFriends,
 Feature.Chat.Heading.SafeChattingWithThisUser,इस व्यक्ति से चैट करते समय सावधान रहें
 Feature.Chat.Heading.SafeChattingWithUsername,{displayName} से चैट करते समय सावधान रहें
+Feature.Chat.Heading.ShareGameToChat,चैट के लिए एक्सपीरिएंस शेयर करें
 Feature.Chat.Heading.UserInvitedYouToJoin,{combinedName} ने आपको जॉइन करने के लिए इनवाइट किया है
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,{combinedName} ने आपको एक ग्रुप में जॉइन करने के लिए इनवाइट किया है
 Feature.Chat.Heading.YouWereInvitedToGroup,आपको ग्रुप में शामिल होने का इनवाइट भेजा गया था
 Feature.Chat.Label.AddFriends,फ़्रेंड्स को जोड़ें
 Feature.Chat.Label.Available,
 Feature.Chat.Label.Blocked,ब्लॉक किया गया
+Feature.Chat.Label.ByBuilder,{USERNAME} के ज़रिए
 Feature.Chat.Label.ChatDetails,चैट की जानकारी
 Feature.Chat.Label.ChatDisabled,चैट की सुविधा बंद है
 Feature.Chat.Label.ChatGroupName,चैट ग्रुप का नाम
@@ -3569,9 +3572,11 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,{DISPLAY_NAME} को जवाब 
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,खुद को जवाब दें
 Feature.Chat.Label.ReplyingToOthers,{DISPLAY_NAME} ने कहा...
 Feature.Chat.Label.ReplyingToYourself,आपने कहा...
+Feature.Chat.Label.SearchForFriendsAndChat,बातचीत सर्च करें
 Feature.Chat.Label.SearchFriends,फ़्रेंड्स के लिए सर्च करें
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,हटाने के लिए चुनें
+Feature.Chat.Label.Sent,भेज दिया गया
 Feature.Chat.Label.SnoozePartyNotifications,इन एक्सपीरिएंस पार्टी नोटिफ़िकेशन को म्यूट करें:
 Feature.Chat.Label.StartChatting,चैट करना शुरू करें
 Feature.Chat.Label.SwipeToReplyTooltip,जवाब देने के लिए स्वाइप करें
@@ -3625,7 +3630,9 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1} और {DISPLAY_NAME_2} ट
 Feature.Chat.PresetChat.Disclaimer,Quick Words हर उम्र के प्लेयर्स को गेमप्ले कोऑर्डिनेट करने की सुविधा देता है.
 Feature.Chat.Response.ChatNameFullyModerated,चैट ग्रुप का नाम मॉडरेट किया गया.
 Feature.Chat.Response.ChatNameFullyModerated.V2,ग्रुप का नाम मॉडरेट किया गया.
+Feature.Chat.Response.Failed,नहीं किया जा सका
 Feature.Chat.Response.NetworkError,नेटवर्क संबंधी गड़बड़ी
+Feature.Chat.Response.Sending,भेजा जा रहा है
 Feature.Chat.RobloxConnectUnavailableWithUser,"इस समय, इस यूज़र के लिए Roblox Connect की सुविधा उपलब्ध नहीं है."
 Feature.Chat.Text.NoFriends,आपके पास अभी तक कोई फ़्रेंड नहीं है. Roblox पर शुरू करने के लिए फ़्रेंड्स को खोजें और जोड़ें.
 Feature.Chat.Title.NewChat,नई चैट
@@ -5702,7 +5709,7 @@ Feature.SettingsHub.Label.NoFriendsPageMessage,"फ़्रेंड्स ज�
 Feature.SettingsHub.Label.NoFriendsScreen,"फ़्रेंड्स बनाएँ, ताकि आप उन्हें अपने साथ जुड़ने के लिए इनवाइट कर सकें!"
 Feature.SettingsHub.Label.ReportComment,"अपने शब्दों में, हमें यह समझने में मदद करें कि क्या गड़बड़ी हुई."
 Feature.SettingsHub.Label.SearchForFriendsPlaceholder.FriendsRename,
-Feature.SettingsHub.Label.Sending,भेजा जा रहा है
+Feature.SettingsHub.Label.Sending,
 Feature.SettingsHub.Prompt.AllowAccessToCamera,कैमरे का ऐक्सेस देना है?
 Feature.SettingsHub.Prompt.AllowAccessToContacts,कॉन्टैक्ट्स का ऐक्सेस देना है?
 Feature.SettingsHub.Prompt.NeedCameraAccess,कैमरे का ऐक्सेस चाहिए

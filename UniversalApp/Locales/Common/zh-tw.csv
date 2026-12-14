@@ -3506,6 +3506,7 @@ Feature.Chat.Action.Reply,回覆
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,檢舉使用者
 Feature.Chat.Action.Save,
+Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,
 Feature.Chat.Action.Stay,
 Feature.Chat.Action.Translate,翻譯
@@ -3546,12 +3547,14 @@ Feature.Chat.Heading.PartyWithConnections,與好友組隊同樂
 Feature.Chat.Heading.PartyWithFriends,與好友利用 Party 同樂
 Feature.Chat.Heading.SafeChattingWithThisUser,與此使用者聊天時請注意安全
 Feature.Chat.Heading.SafeChattingWithUsername,與 {displayName} 聊天時請注意安全
+Feature.Chat.Heading.ShareGameToChat,分享體驗到聊天室
 Feature.Chat.Heading.UserInvitedYouToJoin,{combinedName} 邀請你加入
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,{combinedName} 邀請你加入群組
 Feature.Chat.Heading.YouWereInvitedToGroup,你已受邀加入群組
 Feature.Chat.Label.AddFriends,
 Feature.Chat.Label.Available,
 Feature.Chat.Label.Blocked,已封鎖
+Feature.Chat.Label.ByBuilder,創作者：{USERNAME}
 Feature.Chat.Label.ChatDetails,聊天室資料
 Feature.Chat.Label.ChatDisabled,聊天停用中
 Feature.Chat.Label.ChatGroupName,群組名稱
@@ -3587,9 +3590,11 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,回覆 {DISPLAY_NAME}
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,回覆給自己
 Feature.Chat.Label.ReplyingToOthers,{DISPLAY_NAME} 說...
 Feature.Chat.Label.ReplyingToYourself,你說…
+Feature.Chat.Label.SearchForFriendsAndChat,搜尋對話
 Feature.Chat.Label.SearchFriends,搜尋好友
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,選擇以移除
+Feature.Chat.Label.Sent,已傳送
 Feature.Chat.Label.SnoozePartyNotifications,將體驗內的隊伍通知靜音：
 Feature.Chat.Label.StartChatting,開始聊天
 Feature.Chat.Label.SwipeToReplyTooltip,滑動以回覆
@@ -3643,7 +3648,9 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1} 與 {DISPLAY_NAME_2} 正在
 Feature.Chat.PresetChat.Disclaimer,簡短文字讓所有年齡層的玩家都能在遊戲遊玩中合作。
 Feature.Chat.Response.ChatNameFullyModerated,群組名稱遭到過濾。
 Feature.Chat.Response.ChatNameFullyModerated.V2,群組名稱已審核。
+Feature.Chat.Response.Failed,失敗
 Feature.Chat.Response.NetworkError,網路錯誤
+Feature.Chat.Response.Sending,正在傳送
 Feature.Chat.RobloxConnectUnavailableWithUser,此使用者目前無法使用 Roblox Connect。
 Feature.Chat.Text.NoFriends,你尚未新增任何好友。若要開始，請在 Roblox 上尋找並新增好友。
 Feature.Chat.Title.NewChat,新聊天
@@ -5721,7 +5728,7 @@ Feature.SettingsHub.Label.NoFriendsPageMessage,新增好友一起探索。
 Feature.SettingsHub.Label.NoFriendsScreen,結交好友，開始同樂！
 Feature.SettingsHub.Label.ReportComment,請自行描述不當的事項。
 Feature.SettingsHub.Label.SearchForFriendsPlaceholder.FriendsRename,
-Feature.SettingsHub.Label.Sending,正在傳送
+Feature.SettingsHub.Label.Sending,
 Feature.SettingsHub.Prompt.AllowAccessToCamera,要允許存取相機嗎？
 Feature.SettingsHub.Prompt.AllowAccessToContacts,要允許存取通訊錄嗎？
 Feature.SettingsHub.Prompt.NeedCameraAccess,需要相機存取權

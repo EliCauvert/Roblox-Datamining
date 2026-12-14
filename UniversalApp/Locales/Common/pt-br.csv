@@ -3506,6 +3506,7 @@ Feature.Chat.Action.Reply,Responder
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,Denunciar usuário
 Feature.Chat.Action.Save,
+Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,
 Feature.Chat.Action.Stay,
 Feature.Chat.Action.Translate,Traduzir
@@ -3546,12 +3547,14 @@ Feature.Chat.Heading.PartyWithConnections,Turma com conexões
 Feature.Chat.Heading.PartyWithFriends,Formar Turma com suas amizades
 Feature.Chat.Heading.SafeChattingWithThisUser,Tenha cuidado ao conversar com esta pessoa
 Feature.Chat.Heading.SafeChattingWithUsername,Tenha cuidado ao conversar com {displayName}
+Feature.Chat.Heading.ShareGameToChat,Compartilhe uma experiência para conversar
 Feature.Chat.Heading.UserInvitedYouToJoin,{combinedName} convidou você para se juntar
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,{combinedName} convidou você a entrar para um grupo
 Feature.Chat.Heading.YouWereInvitedToGroup,Você foi convidado para se juntar ao grupo
 Feature.Chat.Label.AddFriends,
 Feature.Chat.Label.Available,Disponível
 Feature.Chat.Label.Blocked,Bloqueado
+Feature.Chat.Label.ByBuilder,De {USERNAME}
 Feature.Chat.Label.ChatDetails,Informações do chat
 Feature.Chat.Label.ChatDisabled,chat desabilitado
 Feature.Chat.Label.ChatGroupName,Nome do chat em grupo
@@ -3587,9 +3590,11 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,Responder a {DISPLAY_NAME}
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,Responder a si
 Feature.Chat.Label.ReplyingToOthers,{DISPLAY_NAME} disse...
 Feature.Chat.Label.ReplyingToYourself,Você disse...
+Feature.Chat.Label.SearchForFriendsAndChat,Pesquisar conversas
 Feature.Chat.Label.SearchFriends,Procurar amigos
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,Selecione para remover
+Feature.Chat.Label.Sent,Enviado
 Feature.Chat.Label.SnoozePartyNotifications,Silenciar notificações da Turma na experiência para:
 Feature.Chat.Label.StartChatting,Começar a conversar
 Feature.Chat.Label.SwipeToReplyTooltip,Deslize para responder
@@ -3643,7 +3648,9 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1} e {DISPLAY_NAME_2} estão d
 Feature.Chat.PresetChat.Disclaimer,As mensagens rápidas permitem que jogadores de todas as idades coordenem a jogabilidade.
 Feature.Chat.Response.ChatNameFullyModerated,O nome do chat em grupo passou por moderação.
 Feature.Chat.Response.ChatNameFullyModerated.V2,O nome do grupo foi moderado.
+Feature.Chat.Response.Failed,Falha
 Feature.Chat.Response.NetworkError,Erro de rede
+Feature.Chat.Response.Sending,Enviando
 Feature.Chat.RobloxConnectUnavailableWithUser,"No momento, o Roblox Connect não está disponível com este usuário."
 Feature.Chat.Text.NoFriends,"Você ainda não adicionou nenhum amigo. Para começar, encontre e adicione seus amigos na Roblox."
 Feature.Chat.Title.NewChat,Novo chat
@@ -5720,7 +5727,7 @@ Feature.SettingsHub.Label.NoFriendsPageMessage,Adicione amizades para que vocês
 Feature.SettingsHub.Label.NoFriendsScreen,Faça amizades e convide-as para visitar uma experiência com você!
 Feature.SettingsHub.Label.ReportComment,"Em suas próprias palavras, ajude-nos a entender o que deu errado."
 Feature.SettingsHub.Label.SearchForFriendsPlaceholder.FriendsRename,Pesquisar amigos
-Feature.SettingsHub.Label.Sending,Enviando
+Feature.SettingsHub.Label.Sending,
 Feature.SettingsHub.Prompt.AllowAccessToCamera,Permitir acesso à câmera?
 Feature.SettingsHub.Prompt.AllowAccessToContacts,Permitir acesso aos contatos?
 Feature.SettingsHub.Prompt.NeedCameraAccess,É necessário acesso à câmera

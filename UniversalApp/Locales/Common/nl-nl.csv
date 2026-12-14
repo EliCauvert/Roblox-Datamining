@@ -3489,6 +3489,7 @@ Feature.Chat.Action.Reply,Reageren
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,Gebruiker melden
 Feature.Chat.Action.Save,
+Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,
 Feature.Chat.Action.Stay,
 Feature.Chat.Action.Translate,Vertalen
@@ -3529,12 +3530,14 @@ Feature.Chat.Heading.PartyWithConnections,Groep met vrienden
 Feature.Chat.Heading.PartyWithFriends,
 Feature.Chat.Heading.SafeChattingWithThisUser,Chat veilig met deze persoon
 Feature.Chat.Heading.SafeChattingWithUsername,Chat veilig met {displayName}
+Feature.Chat.Heading.ShareGameToChat,Deel ervaring om te chatten
 Feature.Chat.Heading.UserInvitedYouToJoin,{combinedName} heeft je uitgenodigd om deel te nemen
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,{combinedName} heeft je uitgenodigd om lid te worden van een groep
 Feature.Chat.Heading.YouWereInvitedToGroup,Je bent uitgenodigd om lid te worden van de groep
 Feature.Chat.Label.AddFriends,
 Feature.Chat.Label.Available,Beschikbaar
 Feature.Chat.Label.Blocked,Geblokkeerd
+Feature.Chat.Label.ByBuilder,Door{USERNAME} 
 Feature.Chat.Label.ChatDetails,Chatgegevens
 Feature.Chat.Label.ChatDisabled,Chat uitgeschakeld
 Feature.Chat.Label.ChatGroupName,Naam van chatgroep
@@ -3570,9 +3573,11 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,Reageren op {DISPLAY_NAME}
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,Reageer op jezelf
 Feature.Chat.Label.ReplyingToOthers,{DISPLAY_NAME} zei...
 Feature.Chat.Label.ReplyingToYourself,Je zei...
+Feature.Chat.Label.SearchForFriendsAndChat,Gesprekken zoeken
 Feature.Chat.Label.SearchFriends,Vrienden zoeken
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,Selecteren om te verwijderen
+Feature.Chat.Label.Sent,Verzonden
 Feature.Chat.Label.SnoozePartyNotifications,Groepsmeldingen in de ervaring dempen voor:
 Feature.Chat.Label.StartChatting,Beginnen met chatten
 Feature.Chat.Label.SwipeToReplyTooltip,Veeg om te antwoorden
@@ -3626,7 +3631,9 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1} en {DISPLAY_NAME_2} zijn aa
 Feature.Chat.PresetChat.Disclaimer,Met Quick Words kunnen spelers van alle leeftijden de game coördineren.
 Feature.Chat.Response.ChatNameFullyModerated,De naam van de chatgroep is gemodereerd.
 Feature.Chat.Response.ChatNameFullyModerated.V2,De naam van de groep is gemodereerd.
+Feature.Chat.Response.Failed,Mislukt
 Feature.Chat.Response.NetworkError,Netwerkfout
+Feature.Chat.Response.Sending,
 Feature.Chat.RobloxConnectUnavailableWithUser,Op dit moment is Roblox Connect niet beschikbaar voor deze gebruiker.
 Feature.Chat.Text.NoFriends,Je hebt nog geen vrienden toegevoegd. Zoek en voeg je vrienden toe op Roblox om te beginnen.
 Feature.Chat.Title.NewChat,Nieuwe chat

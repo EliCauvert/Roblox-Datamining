@@ -3507,6 +3507,7 @@ Feature.Chat.Action.Reply,Balas
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,Laporkan Pengguna
 Feature.Chat.Action.Save,
+Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,
 Feature.Chat.Action.Stay,Tinggal
 Feature.Chat.Action.Translate,Terjemahkan
@@ -3545,12 +3546,14 @@ Feature.Chat.Heading.PartyWithConnections,Party dengan Teman
 Feature.Chat.Heading.PartyWithFriends,
 Feature.Chat.Heading.SafeChattingWithThisUser,Berhati-hatilah saat chat dengan orang ini
 Feature.Chat.Heading.SafeChattingWithUsername,Berhati-hatilah saat chat dengan {displayName}
+Feature.Chat.Heading.ShareGameToChat,Bagikan pengalaman virtual ke chat
 Feature.Chat.Heading.UserInvitedYouToJoin,{combinedName} mengundangmu untuk bergabung
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,{combinedName} mengundangmu bergabung ke grup
 Feature.Chat.Heading.YouWereInvitedToGroup,Kamu diundang untuk bergabung ke grup
 Feature.Chat.Label.AddFriends,
 Feature.Chat.Label.Available,Tersedia
 Feature.Chat.Label.Blocked,Diblokir
+Feature.Chat.Label.ByBuilder,Oleh {USERNAME}
 Feature.Chat.Label.ChatDetails,Detail Chat
 Feature.Chat.Label.ChatDisabled,Chat Dinonaktifkan
 Feature.Chat.Label.ChatGroupName,Nama Chat Grup
@@ -3586,9 +3589,11 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,Balas ke {DISPLAY_NAME}
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,Balas ke diri sendiri
 Feature.Chat.Label.ReplyingToOthers,{DISPLAY_NAME} mengatakan...
 Feature.Chat.Label.ReplyingToYourself,Kamu mengatakan...
+Feature.Chat.Label.SearchForFriendsAndChat,Cari percakapan
 Feature.Chat.Label.SearchFriends,Cari teman
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,Pilih untuk menghapus
+Feature.Chat.Label.Sent,Terkirim
 Feature.Chat.Label.SnoozePartyNotifications,Bisukan notifikasi party dalam pengalaman virtual selama:
 Feature.Chat.Label.StartChatting,Mulai chat
 Feature.Chat.Label.SwipeToReplyTooltip,Geser untuk membalas
@@ -3642,7 +3647,9 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1} dan {DISPLAY_NAME_2} sedang
 Feature.Chat.PresetChat.Disclaimer,Pesan Cepat memungkinkan pemain dari semua usia untuk berkoordinasi dalam gameplay.
 Feature.Chat.Response.ChatNameFullyModerated,Nama chat grup dimoderasi.
 Feature.Chat.Response.ChatNameFullyModerated.V2,Nama grup dimoderasi.
+Feature.Chat.Response.Failed,Gagal
 Feature.Chat.Response.NetworkError,Jaringan Eror
+Feature.Chat.Response.Sending,Mengirim
 Feature.Chat.RobloxConnectUnavailableWithUser,"Saat ini, Roblox Connect tidak tersedia dengan pengguna ini."
 Feature.Chat.Text.NoFriends,"Kamu belum menambahkan satu teman pun. Untuk memulai, cari dan tambahkan temanmu di Roblox."
 Feature.Chat.Title.NewChat,Chat baru
@@ -5720,7 +5727,7 @@ Feature.SettingsHub.Label.NoFriendsPageMessage,Tambahkan teman agar kamu dapat m
 Feature.SettingsHub.Label.NoFriendsScreen,Bertemanlah agar kamu dapat mengundang mereka untuk bergabung dengan kamu.
 Feature.SettingsHub.Label.ReportComment,Beri penjelasan untuk membantu kami memahami masalahnya.
 Feature.SettingsHub.Label.SearchForFriendsPlaceholder.FriendsRename,
-Feature.SettingsHub.Label.Sending,Mengirim
+Feature.SettingsHub.Label.Sending,
 Feature.SettingsHub.Prompt.AllowAccessToCamera,Izinkan akses ke kamera?
 Feature.SettingsHub.Prompt.AllowAccessToContacts,Izinkan akses ke kontak?
 Feature.SettingsHub.Prompt.NeedCameraAccess,Perlu Akses Kamera

@@ -3490,6 +3490,7 @@ Feature.Chat.Action.Reply,ตอบกลับ
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,รายงานผู้ใช้
 Feature.Chat.Action.Save,
+Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,
 Feature.Chat.Action.Stay,
 Feature.Chat.Action.Translate,แปล
@@ -3530,12 +3531,14 @@ Feature.Chat.Heading.PartyWithConnections,Party กับเพื่อน
 Feature.Chat.Heading.PartyWithFriends,
 Feature.Chat.Heading.SafeChattingWithThisUser,โปรดใช้ความระมัดระวังเมื่อแชทกับบุคคลนี้
 Feature.Chat.Heading.SafeChattingWithUsername,โปรดใช้ความระมัดระวังเมื่อแชทกับ {displayName}
+Feature.Chat.Heading.ShareGameToChat,แชร์ประสบการณ์ไปยังแชท
 Feature.Chat.Heading.UserInvitedYouToJoin,{combinedName} ชวนคุณเข้าร่วม
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,{combinedName} เชิญคุณเข้าร่วมกลุ่ม
 Feature.Chat.Heading.YouWereInvitedToGroup,คุณได้รับเชิญให้เข้าร่วมกลุ่ม
 Feature.Chat.Label.AddFriends,
 Feature.Chat.Label.Available,พร้อมให้บริการ
 Feature.Chat.Label.Blocked,บล็อคแล้ว
+Feature.Chat.Label.ByBuilder,โดย {USERNAME}
 Feature.Chat.Label.ChatDetails,รายละเอียดแชท
 Feature.Chat.Label.ChatDisabled,ปิดใช้งานการแชท
 Feature.Chat.Label.ChatGroupName,ชื่อกลุ่มแชท
@@ -3571,9 +3574,11 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,ตอบกลับ {DISPLAY_NAME
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,
 Feature.Chat.Label.ReplyingToOthers,{DISPLAY_NAME} พูดว่า...
 Feature.Chat.Label.ReplyingToYourself,คุณพูดว่า...
+Feature.Chat.Label.SearchForFriendsAndChat,ค้นหาการสนทนา
 Feature.Chat.Label.SearchFriends,ค้นหาเพื่อน
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,เลือกเพื่อลบออก
+Feature.Chat.Label.Sent,ส่งแล้ว
 Feature.Chat.Label.SnoozePartyNotifications,ปิดเสียงการแจ้งเตือนเกี่ยวกับ Party ในประสบการณ์สำหรับ:
 Feature.Chat.Label.StartChatting,เริ่มแชท
 Feature.Chat.Label.SwipeToReplyTooltip,ปัดเพื่อตอบกลับ
@@ -3627,7 +3632,9 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1} และ {DISPLAY_NAME_2} 
 Feature.Chat.PresetChat.Disclaimer,Quick Words ช่วยให้ผู้เล่นทุกวัยสามารถประสานการเล่นเกมได้
 Feature.Chat.Response.ChatNameFullyModerated,ชื่อกลุ่มแชทไม่ผ่านเกณฑ์การกลั่นกรอง
 Feature.Chat.Response.ChatNameFullyModerated.V2,ชื่อกลุ่มไม่ผ่านเกณฑ์การกลั่นกรอง
+Feature.Chat.Response.Failed,ไม่สำเร็จ
 Feature.Chat.Response.NetworkError,เกิดข้อผิดพลาดกับเครือข่าย
+Feature.Chat.Response.Sending,กําลังส่ง
 Feature.Chat.RobloxConnectUnavailableWithUser,ตอนนี้ผู้ใช้รายนี้ใช้งาน Roblox Connect ไม่ได้
 Feature.Chat.Text.NoFriends,คุณยังไม่ได้เพิ่มเพื่อน หากต้องการเริ่ม ให้ค้นหาและเพิ่มเพื่อนของคุณบน Roblox
 Feature.Chat.Title.NewChat,แชทใหม่
