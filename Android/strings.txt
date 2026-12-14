@@ -365,6 +365,7 @@
 %1$s só funciona com uma versão atualizada do Google Play Services.
 %1$s soat
 %1$s sta riscontrando problemi con Google Play Services. Riprova.
+%1$s tarafından yapılan çağrıyı kaçırdın
 %1$s te ha enviado un mensaje privado
 %1$s te ha enviado una solicitud de amistad.
 %1$s té problemes amb Serveis de Google Play. Torna-ho a provar.
@@ -605,6 +606,7 @@
 %1$s 님, %2$s 님 및 다른 사용자가 친구 요청을 수락했어요.
 %1$s 님과 %2$s 님이 친구 요청을 보냈어요.
 %1$s 님과 %2$s 님이 친구 요청을 수락했어요.
+%1$s 님의 부재중 전화가 있습니다.
 %1$s 님이 새로운 비공개 메시지를 보냈어요
 %1$s 님이 친구 요청을 보냈어요.
 %1$s 님이 친구 요청을 수락했어요.
@@ -722,6 +724,7 @@
 %1$s、%2$s 和其他人已接受了你的好友邀请。
 %1$s、%2$s 和另一位用户向你发出了好友邀请。
 %1$s、%2$s 和另一位用户已接受了你的好友邀请。
+%1$s...
 %1$s: %2$s
 %1$s: वापरा
 %1$s~%2$s
@@ -743,6 +746,7 @@
 %1$sさん、%2$sさん、他1人のユーザーが、あなたの友達リクエストを承認しました。
 %1$sさん、%2$sさんなどが、あなたの友達リクエストを承認しました！
 %1$sさんが、あなたの友達リクエストを承認しました。
+%1$sさんからの不在着信がありました
 %1$sさんと%2$sさんが、あなたの友達リクエストを承認しました！
 %1$sの実行には、Google Play開発者サービスの有効化が必要です。
 %1$sの実行にはGoogle Play開発者サービスが必要ですが、このサービスは現在更新中です。
@@ -953,7 +957,9 @@
 ¡Lo sentimos! No has iniciado sesión.
 ¡No se pudo lanzar la Play Store!
 ¡Puntúanos!
+¡Roblox es mejor entre amigos! Agrega amistades en Roblox.
 ¿Cancelar?
+¿Estás disfrutando esta app?
 ¿Estás disfrutando Roblox?
 ¿Quieres cerrar sesión?
 ¿Quieres salir de la aplicación?
@@ -997,7 +1003,7 @@
 94% 评分
 99
 99+
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‎‏‎‏‏‏‎‎‎‏‏‏‏‎‎‏‎‎‏‏‎‏‎‏‏‎‎‏‎‏‏‎‎‎‏‎‎‎‎‎‎‎‏‎‎‎‎‏‎‏‎‏‎‎‎‎‏‎‎‎‎‎‎999+‎‏‎‎‏‎
+999+
 ९९९+
 ৯৯৯+
 ၉၉၉+
@@ -1017,6 +1023,7 @@ A hitelesítést megszakította a felhasználó.
 A hivatalos személyazonosító igazolvány fényképezéséhez kameraengedély szükséges.
 A kamera be van kapcsolva
 A mikrofonengedélyek szükségesek a személyazonosság igazolásához.
+A Roblox fica mais divertida com seus amigos! Adicione amizades na Roblox.
 A személyazonossága ellenőrzéséhez engedélyeznie kell a kamerát.
 A(z) %1$s alkalmazás csak akkor fog működni, ha frissíti a Google Play-szolgáltatásokat.
 A(z) %1$s alkalmazás csak akkor működik, ha engedélyezi a Google Play-szolgáltatásokat.
@@ -1069,6 +1076,7 @@ Accéder à l'année en cours : %1$d
 Acceder con Google
 Accéder rapidement aux expériences jouées récemment
 Accedi
+Accedi al tuo account Roblox.
 Accedi con Google
 Accedi rapidamente alle esperienze giocate di recente
 ACCEPT
@@ -1091,17 +1099,17 @@ Acquisto non supportato.
 Acquisto riuscito
 Acquisto riuscito, il tuo prodotto sarà consegnato a breve.
 Actief gesprek
-Activa
+ACTIVA
 Activa Serveis de Google Play
 ACTIVADO
-Activar
+ACTIVAR
 Activar flash
 Activar servizos de Google Play
 ACTIVAT
 Activați blițul
 Activează
 Activează serviciile Google Play
-Activer
+ACTIVER
 Activer le flash
 Activer les services Google Play
 Activer les services Google Play
@@ -1112,6 +1120,8 @@ Actualiza Servicios de Google Play
 Actualiza tu versión de Android para permitir realizar compras.
 Actualización de Roblox
 Actualizaciones importantes sobre la seguridad de tu cuenta.
+Actualizado: %1$s
+Actualizando…
 Actualizar
 Actualizar os servizos de Google Play
 Actualizar servicios de Google Play
@@ -1119,8 +1129,6 @@ Actualizează
 Actualizează serviciile Google Play
 Ada pembelian pending dengan nama pengguna Roblox. Log in dengan nama pengguna: %1$s
 Adauga imagine
-Add Friends
-Add friends to see when they’re online.
 Add image
 Adgangskode
 Aðgangslykill
@@ -1143,7 +1151,10 @@ Ağ hatası. Lütfen internet bağlantınızı kontrol edin ve tekrar deneyin.
 Aggiorna
 Aggiorna Google Play Services
 Aggiorna la tua versione Android per abilitare gli acquisti.
+Aggiornamento dell'app
 Aggiornamento di Roblox
+Aggiornamento in corso...
+Aggiornato: %1$s
 Aggiungi immagine
 Agora não
 Ahendamine
@@ -1153,6 +1164,7 @@ Aikavälin ulkop.: %1$s
 Aikoni ya buruta
 Aikoni ya buruta imeguswa mara mbili
 Aikoni ya Kidirisha
+Aimes-tu cette app ?
 Aimes-tu Roblox ?
 Aiškiai nufotografuokite savo vairuotojo pažymėjime esantį brūkšninį kodą.
 Aiškiai nufotografuokite savo vairuotojo pažymėjimo galinę dalį.
@@ -1188,6 +1200,7 @@ Aktivizo
 Aktivizo shërbimet e "Luaj me Google"
 Aktivni klic
 Aktualisieren
+Aktualisiert: %1$s
 Aktualizace služeb Google Play
 Aktualizácia služieb Google Play
 Aktualizovat
@@ -1238,8 +1251,10 @@ Alkamispäivä
 Alkamispäivä – %1$s
 Alkamispäivä – päättymispäivä
 Alkamispäivän valinta: %1$s – päättymispäivän valinta: %2$s
+All other notifications from this app.
 All other notifications happening on Roblox.
 állami igazolvány felülvizsgálatra
+Alle anderen Benachrichtigungen von dieser App.
 Alle anzeigen
 Alles tonen
 Allgemeine Benachrichtigungen
@@ -1251,13 +1266,15 @@ Alt sayfayı genişlet
 Alt மற்றும்
 Alt +
 Alt + 
-Alt+
+‎Alt+‎
 Alterar para o mês anterior
 Alterar para o próximo mês
 alternar texto seguro
 Alterne para o modo de entrada de texto para informar o horário.
 Alterne para o modo de relógio para informar o horário.
 Alternēšanas taustiņš +
+Alto-falante
+Alto-falante desligado
 Altre opzioni
 Alumise lehe ahendamine
 Alumise lehe laiendamine
@@ -1292,6 +1309,7 @@ Amigos e diversão
 Amigos y diversión
 Amis
 Amis et divertissement
+Amistades
 Amizades
 AN
 Añadir imagen
@@ -1307,7 +1325,7 @@ Anında bildirimler için kayıt yapılamıyor. Lütfen tekrar dene.
 Aniqlanmadi
 Ankündigungen
 Anmelden
-Annehmen
+ANNEHMEN
 Annonces
 Announcements
 Annuler
@@ -1319,6 +1337,7 @@ Annulla?
 Annuller
 Annullera
 Annunci
+Anrufe
 Ansa per arrossegar
 Ansicht am unteren Rand maximieren
 Ansicht am unteren Rand minimieren
@@ -1371,12 +1390,21 @@ Aplikasi Perlu Dimulai ulang
 Åpne i nettleseren
 Åpne på telefonen
 App auswählen
+App Upgrade
 App verlassen
+App 升級
+App 升级
 Appel en cours
+Appel en cours...
 Appel entrant
+Appel manqué
+Appel manqué de %1$s
 Appel Roblox
+Appels
+Appels manqués
 Applicazione filtro a chiamata in arrivo
 Apply Fast Flags
+App-Upgrade
 Appuyer pour passer à la vue "Agenda"
 Appuyer pour passer à la vue "Année"
 Appuyez sur lecteur d'empreinte
@@ -1390,8 +1418,11 @@ Aralık Seçin
 Aralıq seçin
 Arama sorgusu
 Aramak
+Aramalar
+Aranıyor...
 Arbelean kopiatu da esteka
 Are you enjoying Roblox?
+Are you enjoying this app?
 Arifa %d mpya
 Arifa mpya
 Ark på sidan av skärmen
@@ -1458,7 +1489,10 @@ Attiva
 Attiva flash
 Attiva Google Play Services
 attiva/disattiva il testo protetto
+Atualização do aplicativo
 Atualização Roblox
+Atualizado em: %1$s
+Atualizando...
 Atualizar
 Atualizar o Google Play Services
 Atualizar serviços do Google Play
@@ -1495,7 +1529,7 @@ Autentifikavimą atšaukė naudotojas.
 Autentikasi dibatalkan oleh pengguna.
 Autentiseringen ble avbrutt av brukeren.
 Authenticating...
-Authentication canceled by user.
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‏‎‎‏‎‏‎‏‏‏‎‎‎‏‏‏‏‎‏‎‏‎‎‏‏‎‎‏‎‎‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‎‏‎‎‏‏‏‎‏‎Authentication canceled by user.‎‏‎‎‏‎
 Authentication cancelled by user.
 Authentification annulée par l'utilisateur.
 Authentifizierung vom Nutzer abgebrochen.
@@ -1538,7 +1572,7 @@ Ažurirajte Google Play usluge
 Ažuriranje Google Play usluga
 Ažuriranje usluga Google Playa
 b
-back
+Back
 Badilisha iwe katika hali ya maandishi wakati wa kuweka muda.
 Badilisha umbo liwe la saa ya mishale wakati wa kuweka muda.
 Bagikan dengan
@@ -1561,6 +1595,8 @@ Bạn có %1$s tin nhắn riêng tư mới
 Bạn có muốn đăng xuất?
 Bạn có muốn thoát ứng dụng?
 Bạn có thích Roblox không?
+Bạn có thích ứng dụng này không?
+Bạn đã bỏ lỡ cuộc gọi từ %1$s
 Bạn đã hủy bỏ giao dịch mua này.
 Bạn đã thay đổi biểu tượng của "Roblox".
 Bạn đã thử quá nhiều lần. Vui lòng thử lại sau.
@@ -1620,7 +1656,7 @@ Bejövő hívás szűrése
 Beklenmeyen bir hata nedeniyle bazı dosya(lar) eklenemedi.
 Beklenmeyen bir hata nedeniyle bazı dosya(lar) yüklenemedi.
 Bekor qilish
-belakang
+Belakang
 Belge önizlemesi
 Belgelerinizin fotoğraflarını çekmek için, %1$s'nin kameranıza erişmesine izin verin.
 Belgenin fotoğrafını çekmek için kamera izinleri gereklidir.
@@ -1628,6 +1664,7 @@ Belgenin yakalanan görüntüsü
 Belgilangan
 Belgilanmagan
 Benachrichtigungen
+Benachrichtigungen über eingehende Sprachanrufe.
 Benachrichtigungs-Stream
 Bendrinti naudojant programą „%s“
 Bendrinti nuorodą
@@ -1641,6 +1678,7 @@ Beralih ke mode masukan teks untuk masukan waktu.
 Beralih kepada mod input kalendar
 Beralih kepada mod input teks
 Beri kami rating
+Beri rating aplikasi ini kalau kamu menyukainya.
 Beri rating aplikasi kami jika kamu menikmati Roblox.
 Berita Platform
 Beschikbaarheid van Google Play-services
@@ -1670,6 +1708,7 @@ bilslá
 Bình luận trên diễn đàn
 Bir uygulama seçin
 Birritan sakatu da arrastatzeko kontrol-puntua
+Bisukan
 Bitiş tarihi
 Bitiş tarihi: %1$s
 Bitmə tarixi
@@ -1695,6 +1734,8 @@ Blitz einschalten
 Blixt
 Blykstė
 BỎ QUA
+Bocina
+Bocina desactivada
 Bočna tabela
 Bočni list
 Bočný hárok
@@ -1743,6 +1784,10 @@ Bu qurilmada barmoq izi skaneri yo‘q
 Bu qurilmada PIN kod, grafik kalit va parol ishlamaydi.
 Bu satın alım işlemi tamamlanmadı.
 Bu satın alım işlemini iptal ettin.
+Bu uygulamadan çıkılıyor
+Bu uygulamadan gelen diğer tüm bildirimler.
+Bu uygulamayı beğendin mi?
+Bu uygulamayı beğendiysen lütfen değerlendir.
 Bugun %1$s
 Bugün, %1$s
 Bugün: %1$s
@@ -1756,6 +1801,7 @@ Buka tahun %1$d
 Buksan sa browser
 Buksan sa telepono
 Bumalik
+Bunyikan
 Busca a consulta
 Busca por voz
 Busca…
@@ -1789,7 +1835,7 @@ Bytt til klokkemodus for tidsinndata.
 Bytt til tekstinndatamodus
 Bytt til tekstinndatamodus for tidsinndata.
 Cadwch yn gyson.
-Cài đặt
+Cài đặt
 Cài đặt dịch vụ của Google Play
 Cal una nova versió de Serveis de Google Play. S'actualitzarà automàticament aviat.
 Calendar को इनपुट मोडमा बदल्नुहोस्
@@ -1799,6 +1845,7 @@ Calendar વ્યૂ પર સ્વિચ કરવા માટે ટૅપ
 Calendar ವೀಕ್ಷಣೆಗೆ ಬದಲಾಯಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ
 Calendar-en ikuspegira aldatzeko, sakatu hau
 Çalışıyor…
+Calling...
 Calls
 Cambia al modo de entrada de texto para ingresar la hora.
 Cambia al modo de introducción de texto para escribir la hora.
@@ -1913,6 +1960,8 @@ Cet appareil ne possède pas de capteur d'empreintes digitales
 Cet appareil ne prend pas en charge les NIP, les schémas ni les mots de passe.
 Cet appareil n'est pas compatible avec les codes, schémas ni mots de passe.
 Cette expérience ne peut être partagée pour le moment.
+Cevapsız çağrı
+Cevapsız çağrılar
 CH
 Chagua AM au PM
 Chagua dakika
@@ -1927,8 +1976,12 @@ Chamada em andamento
 Chamada em curso
 Chamada en curso
 Chamada entrante
+Chamada não atendida
 Chamada recebida
 Chamada Roblox
+Chamadas
+Chamadas não atendidas
+Chamando...
 Change to next month
 Change to previous month
 Changement de langue...
@@ -1952,11 +2005,16 @@ Chia sẻ với
 Chia sẻ với %s
 Chiamata in arrivo
 Chiamata in corso
+Chiamata persa
 Chiamata Roblox
+Chiamata...
+Chiamate
+Chiamate perse
 Chính sách riêng tư
 Chip detected
 Chiudi
 Cho phép truy cập máy ảnh là điều bắt buộc để xác thực danh tính của bạn.
+Chơi Roblox cùng bạn bè sẽ vui hơn! Hãy thêm bạn bè trên Roblox.
 Choisir un fichier
 Chọn dải ô
 Chọn giờ
@@ -2006,7 +2064,7 @@ Classification : 94 %
 Clau d'accés
 Clave de acceso
 Clé d'accès
-Clear query
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‎‏‏‎‎‏‏‏‏‏‎‏‎‏‏‎‏‎‏‎‎‎‏‎‎‏‏‏‏‎‎‎‏‎‏‎‎‎‎‎‏‏‎‏‏‎‎‏‎‏‏‎‎‎‏‎‏‏‏‎‎‏‏‎Clear query‎‏‎‎‏‎
 Clear text
 Cliccando su "Continua", il sistema ti reindirizzerà su un sito web che non è di proprietà né è gestito da Roblox. I relativi termini e l'informativa sulla privacy potrebbero pertanto essere differenti.
 Click troubleshooting tips button to see guidelines
@@ -2087,6 +2145,7 @@ Leave these settings blank to use autoconfiguration defaults.
 Configure seu Google Play para fazer compras.
 Confira %1$s na Roblox
 Cộng đồng
+Connecte-toi à ton compte Roblox.
 Connection error
 Connection Failed
 Connection OK
@@ -2123,15 +2182,14 @@ Copiază linkul
 Copier le lien
 Copiouse a ligazón no portapapeis
 Copy
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‎‏‏‏‏‏‏‎‏‏‎‎‎‎‎‏‏‏‏‏‏‎‏‏‏‏‎‏‎‏‏‎‏‏‏‏‎‏‏‎‎‏‎‏‏‎‎‎‏‏‎‎‎‎‏‏‎‏‎‏‎‏‏‎Copy link‎‏‎‎‏‎
+Copy link
 Could not launch Play Store!
-Couldn’t load your friends.
 Csúszka
 CTRL +
 Ctrl மற்றும்
 Ctrl +
 Ctrl + 
-Ctrl+‎
+Ctrl+
 Cuba semula
 cubic-bezier(0, 0, 0, 1)
 cubic-bezier(0, 0, 0.2, 1)
@@ -2146,8 +2204,11 @@ cubic-bezier(0.4, 0, 0.2, 1)
 cubic-bezier(0.4, 0, 1, 1)
 cubic-bezier(0.4, 0.0, 0.2, 1.0)
 cubic-bezier(0.4, 0.0, 1.0, 1.0)
+Cuộc gọi
+Cuộc gọi đang diễn ra
 Cuộc gọi đang thực hiện
 Cuộc gọi đến
+Cuộc gọi nhỡ
 Cuộc gọi Roblox
 Current selection: %1$s
 Cyflwyno llun clir o'ch ID llywodraeth.
@@ -2187,8 +2248,10 @@ Danas %1$s
 Danas: %1$s
 Danes %1$s
 Đang cài đặt ngôn ngữ...
+Đang cập nhật...
 Đang đăng xuất tài khoản.
 Đang đăng xuất.
+Đang gọi...
 Đang hoạt động...
 Đăng ký theo dõi bài đăng trên diễn đàn
 Đăng nhập
@@ -2275,7 +2338,7 @@ Dátum
 Datum auswählen
 Datum početka
 Datum početka – %1$s
-Datum početka – datum završetka
+Datum početka – Datum završetka
 Datum početka %1$s
 Datum ukončení
 Datum ukončení %1$s
@@ -2295,7 +2358,7 @@ Datums
 Daugiau failų įkelti neįmanoma.
 Daugiau parinkčių
 Davam edən zəng
-Daxil olun
+daxil olun
 Dayakan
 Dayakan perkhidmatan Google Play
 Để chụp ảnh ID chính phủ của bạn, hãy cho phép %1$s truy cập vào máy ảnh của bạn.
@@ -2307,11 +2370,12 @@ Dê sua avaliação!
 de.
 DEAKTİV
 Debes actualizar con la versión más reciente, descarga la versión nueva para iniciar sesión.
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‎‏‎‏‏‎‎‏‏‎‏‎‎‎‏‏‎‎‎‎‏‎‎‏‏‏‎‏‎‎‏‏‎‎‎‎‏‎‎‏‏‎‎‏‏‏‏‏‎‎‏‎‎‏‎‎‎‎‏‎‎‏‎‎Decline‎‏‎‎‏‎
+Decline
 Déconnexion
 Déconnexion du compte.
 Déconnexion.
 Découvre %1$s sur Roblox
+Découvre quels sont tes amis en ligne et à quoi ils jouent
 Deel met
 Deel met %s
 Deel skakel
@@ -2326,9 +2390,11 @@ Deine Nachricht wurde moderiert und nicht an %1$s gesendet.
 Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.
 Deine Transaktion kann derzeit leider nicht durchgeführt werden, da du ein Kauflimit erreicht hast. Bitte probiere die Transaktion erneut in 24 bis 72 Stunden. Sollte es dann immer noch nicht klappen, musst du eventuell bis zu 30 Tage warten, bevor du einen weiteren Kauf durchführen kannst. Kauflimits können nicht geändert oder entfernt werden.
 Deine Transaktion kann derzeit leider nicht durchgeführt werden, da du ein Transaktionslimit erreicht hast.
+Deine Version dieser App ist veraltet und wird nicht richtig funktionieren. Du wirst zu %1$s weitergeleitet, um ein Upgrade durchzuführen.
 Deine Version von Roblox ist veraltet und wird nicht ordnungsgemäß funktionieren. Du wirst zu %1$s weitergeleitet, um das Spiel zu aktualisieren.
 Deine Version von Roblox ist veraltet und wird nicht richtig funktionieren.
 Dejanje s prstnim odtisom je preklical uporabnik.
+Dejar de silenciar
 dekat
 Del link
 Del med
@@ -2338,7 +2404,7 @@ Dela med
 Dela med %s
 Delen met
 Delen met %s
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‎‎‏‎‏‏‏‎‏‎‎‎‎‏‎‎‏‎‏‏‎‏‏‎‏‎‏‏‏‏‏‎‏‏‎‎‏‎‏‎‎‏‏‏‎‏‏‏‏‏‏‎‎‎‎‏‏‏‎‏‎‎‎delete‎‏‎‎‏‎
+delete
 Delete 鍵
 Delete 键
 Deli link
@@ -2390,6 +2456,7 @@ Descargar Servicios de Google Play
 Descargar servizos de Google Play
 Deschide în browser
 Deschide pe telefon
+Descubre qué amistades están conectadas y qué están jugando
 Deseja sair?
 Desligar
 Desligar flash
@@ -2422,7 +2489,8 @@ Detalles de la experiencia
 Dettagli dell'esperienza
 Dev server port: default is 33445
 Devam eden arama
-Devam et
+Devam eden çağrı
+Devam Et
 Développer à moitié
 Développer en entier
 Développer la bottom sheet
@@ -2451,6 +2519,7 @@ Die Erlaubnis zum Mikrofonieren ist erforderlich, um Ihre Identität zu überpr�
 Điểm xếp hạng %1$s
 Dien een duidelijke foto van uw overheidsidentiteitsbewijs in.
 Dien navraag in
+Diese App verlassen
 Diese Experience kann gerade nicht geteilt werden.
 Dieser Kauf wurde nicht abgeschlossen.
 Dieses Gerät hat keinen Fingerabdrucksensor
@@ -2487,6 +2556,7 @@ Dispozitivul nu acceptă codul PIN, modelul sau parola.
 Dit apparaat heeft geen vingerafdruksensor
 Dit apparaat ondersteunt geen pincode, patroon of wachtwoord.
 Ditandai
+Di-update: %1$s
 Djelimično označeno
 Djelomično potvrđeno
 Dnes %1$s
@@ -2510,7 +2580,7 @@ Doigt non reconnu
 Dois toques no indicador para arrastar
 Dokumento peržiūra
 Dolazni poziv
-Done
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‎‎‎‎‎‏‎‎‎‏‏‏‏‎‎‎‎‎‎‎‎‎‎‏‏‎‏‏‏‎‎‏‏‎‏‎‎‏‏‏‎‎‎‎‏‎‎‎‏‏‏‎‎‏‎‎‎‏‎‎‎‎‎Done‎‏‎‎‏‎
 Đóng
 Đồng ý, hủy
 Donne-nous une note !
@@ -2555,6 +2625,7 @@ Du har trykket to gange på håndtaget
 Du hast %1$s neue private Nachrichten.
 Du hast das Symbol für "Roblox" geändert.
 Du hast diesen Kauf storniert.
+Du hast einen Anruf von %1$s verpasst
 Du hast keine Apps, die diesen Link öffnen können.
 Du hast keine Apps, mit denen du Inhalte teilen kannst.
 Du må installere en ny versjon av Google Play-tjenester. Appen oppdateres automatisk om en kort stund.
@@ -2686,11 +2757,12 @@ Enheten har inte stöd för pinkod, lösenord eller grafiskt lösenord.
 Enlace copiado en el portapapeles
 Enregistrer
 Enrere
-enter
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‏‎‏‏‏‎‏‏‎‏‎‏‎‏‏‏‎‏‎‏‏‏‏‏‏‏‎‏‏‎‎‎‎‏‏‎‎‏‏‎‏‏‎‏‏‏‏‏‎‏‏‏‎‏‎‏‎‎‎‎‏‏‎enter‎‏‎‎‏‎
 Enter your local settings here
 Enter 鍵
 Enter 键
 Entferne Bild
+Entre na sua conta Roblox.
 entrée
 Entrega silenciosa durante la ventana de 'No molestar' de Roblox. Desactívala para dejar de recibir notificaciones en estas horas.
 Envía a consulta
@@ -2757,7 +2829,7 @@ Error desconocido
 Error encountered when saving JSON: %1$s
 Error sa Mga Serbisyo ng Google Play
 Error tidak diketahui
-Error: Invalid
+Error: invalid
 Error: no vàlid
 Error: no válida
 Error: No válido
@@ -2776,6 +2848,7 @@ Errorea: ez du balio
 Érvénytelen formátum.
 Érvénytelen tartomány.
 Es gibt keine kürzlich gespielten Experiences. Öffne die Roblox-App, um neue Experiences zu entdecken.
+Es klingelt ...
 Es können keine weiteren Dateien hochgeladen werden.
 Es necesario reiniciar la aplicación.
 Əsas səhifəyə keçin
@@ -2790,7 +2863,7 @@ Escolher uma app
 Esempio: %1$s
 Esimerkki: %1$s
 espace
-espacio
+Espacio
 espaço
 Espai
 Espandi a metà
@@ -3125,10 +3198,12 @@ Geen PIN, patroon of wagwoord is gestel nie.
 Geen pincode, patroon of wachtwoord ingesteld.
 Geen vingerafdrukke is geregistreer nie.
 Geen vingerafdrukken geregistreerd.
+Gefällt dir diese App?
 Gefällt dir Roblox?
 Gekose datum
 Gelen arama
 Gelen arama süzülüyor
+Gelen sesli aramalar için bildirimler.
 Gələn zəng
 Gələn zəng göstərilir
 Gem
@@ -3443,6 +3518,8 @@ Guna kata laluan
 Gunakan sandi
 Gunakan: %1$s
 Güncelle
+Güncelleme tarihi: %1$s
+Güncelleniyor...
 Güncəlləyin
 Gündüz və ya axşam seçin
 Gusa ili ubadilishe kwenda mwonekano wa Kalenda
@@ -3466,6 +3543,7 @@ Hafna
 Hai %1$s nuovi messaggi
 Hai annullato questo acquisto.
 Hai cambiato l'icona di "Roblox".
+Hai perso una chiamata da %1$s
 Haitambuliwi
 Hajtsa jobbra a fejét.
 Hakijateuliwa
@@ -3490,8 +3568,9 @@ Handgreep voor slepen
 Handtag
 Håndtag
 Håndtak
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‎‏‎‎‏‎‎‏‏‏‎‏‎‎‎‎‏‎‎‏‎‏‎‏‏‏‎‏‎‎‏‏‎‎‎‎‎‎‏‏‎‏‏‎‎‏‏‏‏‎‎‎‎‎‎‎‎‎‏‎‏‏‏‎Hang Up‎‏‎‎‏‎
+Hang up
 Hangalapú keresés
+Hangi arkadaşlarının çevrimiçi olduğunu ve hangi oyunu oynadıklarını gör
 Hape në shfletues
 Hape në telefon
 hapësirë
@@ -3531,9 +3610,12 @@ Hautatu data
 Hautatu minutuak
 Hautatu ordua
 Hautatutako data
+Haut-parleur
+Haut-parleur désactivé
 Havoladan nusxa olish
 Havoladan vaqtinchalik xotiraga nusxa olindi
 Havolani ulashish
+Hãy đăng nhập vào tài khoản Roblox của bạn.
 Hãy thử chơi %1$s trên Roblox
 Hay una compra pendiente con el nombre de usuario de Roblox. Inicia sesión con el nombre de usuario: %1$s
 Hayır
@@ -3599,6 +3681,8 @@ Hold still.
 Hold your phone 10 to 20 inches from the center of your face.
 Hôm nay %1$s
 Hơn %1$d thông báo mới
+Hoparlör
+Hoparlörü kapat
 Hora
 Hors de la plage : %1$s
 Hors limite : %1$s
@@ -3709,6 +3793,7 @@ I-expand ang bottom sheet
 I-expand hanggang gitna
 If you cancel, your progress may be lost.
 If you’re enjoying Roblox please rate our app.
+If you're enjoying this app, please rate it.
 Ifomethi engavumelekile.
 Įgalinkite „Google Play“ paslaugas
 Įgalinti
@@ -3832,6 +3917,7 @@ inget
 Ingia katika akaunti
 Ingia katika akaunti ukitumia Google
 Inicia la sessió amb Google
+Inicia sesión en tu cuenta de Roblox.
 Inicia sessió
 Iniciar sesión
 Iniciar sesión con Google
@@ -4065,7 +4151,9 @@ Kameran är på
 Kameros klaida. Prašau, pabandykite dar kartą.
 Kamu ingin keluar dari aplikasi?
 Kamu ingin log out?
+Kamu melewatkan panggilan dari %1$s
 Kamu memiliki %1$s pesan privat baru
+Kamu suka aplikasi ini?
 Kamu telah membatalkan pembelian ini.
 Kamu telah mengubah ikon untuk “Roblox”.
 Kamu tidak memiliki aplikasi apa pun yang dapat membuka tautan ini
@@ -4135,6 +4223,7 @@ Keine PIN, kein Muster und kein Passwort festgelegt.
 Keines
 Kell %1$s
 Keluar dari Aplikasi
+Keluar dari aplikasi ini
 Keluar dari Roblox
 Kemas kini
 Kemaskinikan perkhidmatan Google Play
@@ -4314,6 +4403,7 @@ Ktrl +
 Kudingeka inguqulo entsha yamasevisi we-Google Play. Izozibuyekeza ngokwayo maduze.
 Kufiri i karaktereve është kaluar: %1$d nga %2$d
 Külgmine leht
+Kullandığın uygulama sürümü güncel değil ve düzgün çalışmaz. Güncelleme için seni %1$s sayfasına yönlendiriyoruz.
 Kullanım Koşulları
 KULUNGILE
 Kumakiwe
@@ -4353,6 +4443,7 @@ La sesión caducó. Vuelve a iniciarla.
 La tecnologia NFC non è disponibile su questo dispositivo.
 La tua sessione è scaduta. Accedi di nuovo.
 La tua versione di Luobu non è aggiornata e non può funzionare correttamente. Devi scaricare l'ultima versione per continuare.
+La tua versione di questa app è obsoleta e non funzionerà correttamente. Ti stiamo portando su %1$s per un aggiornamento.
 La tua versione di Roblox è obsoleta e non funzionerà correttamente.
 La tua versione di Roblox non è aggiornata e non funzionerà correttamente. Ti portiamo al sito %1$s per un aggiornamento.
 Laajenna alapaneeli
@@ -4390,7 +4481,10 @@ L'appli %1$s éprouve un problème avec les services Google Play. Veuillez rée
 L'application %1$s ne fonctionnera pas sans les services Google Play, qui ne sont pas pris en charge par votre appareil.
 L'application %1$s rencontre des problèmes avec les services Google Play. Veuillez réessayer.
 L'articolo bonus è stato aggiunto al tuo inventario.
+Laufender Anruf
 L'authentification a été annulée par l'utilisateur.
+Lautsprecher
+Lautsprecher aus
 Lavori in corso...
 Layanan penagihan sedang tidak tersedia. Coba lagi nanti.
 Le autorizzazioni della fotocamera sono necessarie per verificare la tua identità.
@@ -4401,6 +4495,7 @@ Le matériel de lecture d'empreintes digitales n'est pas accessible.
 Le service de facturation est actuellement indisponible. Réessaye plus tard.
 Leave App
 Leaving Roblox
+Leaving this app
 Lebih dari %1$d notifikasi baru
 Lebih daripada %1$d pemberitahuan baharu
 Leertaste
@@ -4431,6 +4526,7 @@ Ligar flash
 Lihat %1$s di Roblox
 Lihat Detail
 Lihat semua
+Lihat teman yang sedang online dan game yang sedang mereka mainkan
 Liian monta epäonnistunutta yritystä. Yritä myöhemmin uudelleen.
 Liiga palju katseid. Proovige hiljem uuesti.
 Liigu avalehele
@@ -4474,7 +4570,10 @@ L'item en bonus a été ajouté à ton inventaire.
 Llamada de Roblox
 Llamada en curso
 Llamada entrante
+Llamada perdida
 Llamadas
+Llamadas perdidas
+Llamando...
 Llave de acceso
 Lo sentimos, esta experiencia finalizó.
 Lo sentimos, esta experiencia no pudo recuperar el script de unión.
@@ -4486,11 +4585,10 @@ Lo sentimos, la persona a la que seguías salió de la experiencia.
 Lo sentimos, no se pudo iniciar la experiencia por un motivo inesperado.
 Lo sentimos, tu transacción no puede completarse en este momento porque has alcanzado el número límite de transacciones.
 Lo sentimos, tu transacción no se puede completar porque has alcanzado el número límite de compras. Vuelve a intentarlo en 24-72 horas. Si no se procesa, es posible que tengas que esperar hasta 30 días para realizar una nueva compra. El número límite de compras no se puede cambiar o eliminar.
+Loa
 Loading
-Loading…
 Local Settings
-Log In
-Log in to see your friends.
+Log in ke akun Roblox-mu.
 Log ind
 Log ind med Google
 Log masuk
@@ -4671,23 +4769,27 @@ Mégse
 Megszünteti
 Mehr als %1$d neue Benachrichtigungen
 Mein Feed
+Mejora de la app
 Meklējiet…
 Meklēšanas vaicājums
 Meklēt
 Meklēt ar balsi
 Meld aan
 Meld aan met Google
+Melde dich bei deinem Roblox-Konto an.
 Melebihi batas karakter %1$d dari %2$d
 Melebihi had aksara %1$d daripada %2$d
 mellemrum
 mellomrom
 Meluaskan sheet bawah
+Memanggil...
 Membership
 Memproses …
 Menciutkan sheet bawah
 mengambil gambar
 Menghapus %1$s
 Menghapus teks
+Meng-update...
 Meni +
 Menit
 Meniu+
@@ -4698,11 +4800,11 @@ Mensagens
 Mensaje de chat
 Mensajes
 Mentés
-MENU +
+Menu +
 Menú +
 Menu மற்றும்
 Menú +
-Menu+‎
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‎‎‏‏‎‎‏‎‎‏‏‏‎‎‎‎‎‎‏‏‏‎‏‏‏‏‎‎‎‎‎‏‎‎‎‏‎‏‏‏‏‎‏‎‏‏‏‎‎‎‎‏‏‏‏‎‏‏‏‏‏‎‎Menu+‎‏‎‎‏‎
 Menú+
 Menü+
 Menua +
@@ -4731,7 +4833,7 @@ Messages
 Messaggi
 Messaggio Chat
 Messaggio non inviato
-META +
+Meta +
 Meta taustiņš +
 Meta மற்றும்
 Meta +
@@ -4783,9 +4885,12 @@ Minutt
 Minutua
 Minuut
 Minuutti
+Mis à jour : %1$s
 Mis noticias
 Miscellaneous
+Mise à jour de l'app
 Mise à jour de Roblox
+Mise à jour…
 Missed call
 Missed calls
 Mit %s teilen
@@ -4794,11 +4899,13 @@ Mitgliedschaft
 Mittelwichtige Benachrichtigungen
 Mở rộng bảng dưới cùng
 Mở rộng một nửa
+Mở tiếng
 Mở trên điện thoại
 Mở trong trình duyệt
 Möchtest du dich abmelden?
 Möchtest du die App verlassen?
-More options
+Mọi thông báo khác từ ứng dụng này.
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‎‏‏‎‏‏‎‏‎‏‎‎‏‎‎‎‎‏‎‎‎‏‎‏‎‏‎‏‏‏‏‏‏‏‎‏‏‎‎‏‏‎‏‏‎‎‎‎‏‎‎‏‎‏‏‏‏‏‎‏‎‎‏‎More options‎‏‎‎‏‎
 More than %1$d new notifications
 Mostra el menú desplegable
 Mostra il menu a discesa
@@ -4831,6 +4938,7 @@ Mude para o modo de introdução de texto para a introdução da hora.
 Mude para o modo de relógio para a introdução da hora.
 Muitas tentativas. Tente novamente mais tarde.
 Muloqot ikonkasi
+Mute
 Muundo si sahihi
 My Feed
 Mygtukas
@@ -4863,6 +4971,7 @@ Namestitev storitev Google Play
 Namuhla %1$s
 Nâng cấp
 Nâng Cấp Roblox
+Nâng cấp ứng dụng
 Nanti
 Não
 Não é possível carregar mais arquivos.
@@ -4909,7 +5018,7 @@ Navigasi ke atas
 Navigasi ke tahun %1$d
 Navigasi ke tahun semasa %1$d
 Navigasi laman utama
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‎‏‎‎‏‎‏‏‏‏‎‎‎‏‎‎‏‎‎‏‎‏‎‎‎‎‏‏‎‏‎‏‏‎‎‏‎‎‎‏‎‏‎‏‏‏‎‏‎‎‎‎‏‏‎‏‏‏‏‏‏‎‎Navigate home‎‏‎‎‏‎
+Navigate home
 Navigate to current year %1$d
 Navigate to year %1$d
 ‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‏‏‎‏‎‎‎‏‏‎‏‎‎‎‏‏‎‎‎‏‏‏‏‎‏‎‎‎‎‏‏‎‏‏‎‏‎‎‏‎‎‏‎‎‎‎‎‎‏‎‏‎‎‎‎‏‏‏‎‎‎‎‎Navigate up‎‏‎‎‏‎
@@ -5000,6 +5109,7 @@ Network error. Please check your internet connection and try again.
 Netzwerkfehler. Bitte überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.
 Nếu bạn hủy, tiến trình của bạn sẽ bị mất.
 Nếu bạn thích Roblox, vui lòng đánh giá ứng dụng của chúng tôi.
+Nếu bạn thích ứng dụng này, hãy đánh giá nhé.
 Neue Benachrichtigung
 Neustart der App erforderlich
 Neužregistruota jokių kontrolinių kodų.
@@ -5117,12 +5227,12 @@ No
 No commits found for this branch.
 No es posible ejecutar la aplicación %1$s sin los Servicios de Google Play, que no son compatibles con tu dispositivo.
 No file chosen
-No fingerprints enrolled.
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‏‎‏‎‎‎‎‏‎‏‏‏‏‎‏‏‏‏‎‎‎‎‎‏‏‏‎‎‎‏‎‎‏‏‏‏‎‎‎‏‏‏‏‎‎‏‏‎‏‎‎‏‏‏‏‏‏‎‎‎‎‎‎No fingerprints enrolled.‎‏‎‎‏‎
 No fue posible completar la solicitud. Inténtalo de nuevo.
 No hay experiencias jugadas recientemente. Abre la aplicación de Roblox para encontrar nuevas.
 No momento, esta experiência não pode ser compartilhada.
 No PIN, pattern or password set.
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‎‏‏‎‏‎‎‏‎‎‏‏‏‏‏‎‎‏‎‎‎‎‎‏‎‏‎‏‎‎‎‎‏‏‏‏‎‎‎‏‎‏‏‏‏‏‏‎‎‏‎‎‏‎‏‏‏‎‎‏‎‎‏‎No PIN, pattern, or password set.‎‏‎‎‏‎
+No PIN, pattern, or password set.
 No se estableció ningún PIN, patrón ni contraseña.
 No se ha definido el PIN, el patrón o la contraseña.
 No se ha registrado ninguna huella digital.
@@ -5152,7 +5262,7 @@ No, resume
 No, riprendi
 Nog opsies
 Nombre maximal de caractères dépassé : %1$d sur %2$d
-Non
+NON
 Non ci sono esperienze a cui hai giocato di recente. Apri l'app Roblox per scoprirne di nuove.
 Non cochée
 Non compresa nell'intervallo: %1$s
@@ -5206,6 +5316,7 @@ Notificaciones generales
 Notificaciones silenciosas
 Notificaciones urgentes
 Notificações
+Notificações de chamadas de voz recebidas.
 Notificações de segurança
 Notificações gerais
 Notificações urgentes
@@ -5218,12 +5329,14 @@ Notifications d'importance moyenne
 Notifications d'importance par défaut
 Notifications for incoming voice calls.
 Notifications générales
+Notifications relatives aux appels vocaux entrants.
 Notifications urgentes
 Notifiche
 Notifiche di importanza minima
 Notifiche di importanza predefinite
 Notifiche di sicurezza
 Notifiche generali
+Notifiche per le chiamate vocali in arrivo.
 Notifiche urgenti
 Notifikasi
 Notifikasi baru
@@ -5232,6 +5345,7 @@ Notifikasi Penting Default
 Notifikasi Penting Medium
 Notifikasi Penting Minimum
 Notifikasi Umum
+Notifikasi untuk panggilan suara masuk.
 Notifikasi Urgen
 Notīrīt tekstu
 Notīrīt vaicājumu
@@ -5341,14 +5455,14 @@ Odstrániť položku %1$s
 Odstranite %1$s
 Odustani
 Of margar tilraunir. Reyndu aftur síðar.
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‎‏‏‏‎‏‎‏‎‎‎‎‎‏‎‎‎‏‏‏‎‏‏‎‎‏‏‎‏‏‎‏‎‎‎‎‎‏‏‎‏‎‏‏‎‏‏‏‎‎‏‎‎‏‏‎‎‏‏‏‎‏‏‎OFF‎‏‎‎‏‎
+OFF
 Oggi %1$s
 Ógilt snið.
 Ógilt svið.
 Ogiltigt format.
 Ogiltigt intervall.
 Ograničenje broja znakova premašuje %1$d od %2$d
-OK
+Ok
 Okänt fel
 Okay
 Oke
@@ -5361,10 +5475,10 @@ Omejitev števila znakov je presegla %1$d od %2$d
 Omhoog navigeren
 Omogočanje storitev Google Play
 Omogoči
-Omogući
+Omogući
 Omogućite Google Play usluge
 Omogućivanje usluga Google Playa
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‎‎‏‏‎‎‎‏‎‎‏‎‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‏‎‎‎‎‎‎‎‏‎‎‎‎‏‎‎‎‏‏‏‏‏‎‎‏‏‎‏‏‎‎‎‎ON‎‏‎‎‏‎
+ON
 Ön
 Onartutako barrutitik kanpo: %1$s
 Onbekende fout
@@ -5375,7 +5489,7 @@ Ongeldige formaat.
 Ongeldige indeling.
 Ongeldige reeks.
 Onglet
-Ongoing call
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‏‏‎‏‏‏‏‎‏‎‏‏‎‏‏‏‏‏‏‏‎‏‎‎‎‏‎‏‏‎‎‏‏‏‏‏‎‎‎‎‎‏‎‏‏‏‎‎‎‏‎‏‎‎‏‎‏‏‏‏‏‎‎Ongoing call‎‏‎‎‏‎
 On-going call
 Onyesha menyu kunjuzi
 Onyesha nenosiri
@@ -5451,7 +5565,7 @@ Otvoriť v telefóne
 Otvoriť v prehliadači
 Otwórz na telefonie
 Otwórz w przeglądarce
-Oui
+OUI
 Oui, annuler
 Out of range: %1$s
 Ouvrir dans le navigateur
@@ -5510,9 +5624,11 @@ Palieskite, kad perjungtumėte į metų rodinį
 Palos
 Palos fletën e poshtme
 Panell lateral
+Panggilan
 Panggilan masuk
 Panggilan Roblox
 Panggilan sedang berlangsung
+Panggilan tak terjawab
 Panua nusu
 Panua safu ya chini
 Papasok na tawag
@@ -5615,7 +5731,7 @@ Passer au mois précédent
 Passer au mois suivant
 Passer en mode horloge pour la saisie de l'heure.
 Passer en mode saisie de texte pour la saisie de l'heure.
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‎‏‏‎‏‏‎‏‎‎‎‎‏‏‎‏‎‏‎‏‎‏‎‎‏‏‎‎‏‏‏‎‎‏‎‏‏‏‎‎‎‎‏‏‏‎‎‏‎‏‎‏‎‏‏‏‏‏‏‎‏‏‎‎Passkey‎‏‎‎‏‎
+Passkey
 Passnøkkel
 Passord
 ‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‏‏‎‏‎‎‏‎‎‎‏‎‎‎‎‎‏‏‎‎‎‏‎‎‏‎‎‏‎‏‏‎‏‏‏‎‎‏‏‎‏‎‏‎‏‏‎‏‏‏‏‏‏‏‏‎‏‎‎‎‏‏‎Password‎‏‎‎‏‎
@@ -5733,6 +5849,7 @@ Phendula
 Phiên bản Luobu của bạn đã lỗi thời và không thể hoạt động ổn định. Bạn cần tải xuống phiên bản mới nhất để tiếp tục.
 Phiên bản Roblox của bạn đã lỗi thời và sẽ hoạt động không ổn định. Đang đưa bạn đến %1$s để nâng cấp.
 Phiên bản Roblox của bạn đã lỗi thời và sẽ không hoạt động đúng cách.
+Phiên bản ứng dụng bạn dùng đã cũ và sẽ không hoạt động bình thường. Đang chuyển bạn đến %1$s để nâng cấp.
 Phiên của bạn đã hết hạn. Vui lòng đăng nhập lại.
 Phút
 Pictogramă de dialog
@@ -6070,6 +6187,7 @@ Quickly access recently played experiences
 Quita %1$s
 Quita la imagen
 Quitar %1$s
+Quitter cette app
 Quitter l'application
 Quitter Roblox
 Quraşdırın
@@ -6116,6 +6234,7 @@ Ready to scan. Move your device slowly across your ID.
 Realiza buscas
 Realizați o fotografie clară a codului de bare de pe permisul dvs. de conducere.
 Realizați o fotografie clară a permisului dvs. de conducere.
+Reativar áudio
 Rebutja
 Recently Played
 Rechazar
@@ -6196,6 +6315,7 @@ Rexeitar
 Rhagolwg o'r ddogfen
 Rhowch flaen eich ID yn y ffrâm. Daliwch eich ffôn tua phump i ddeg modfedd o ganol blaen eich ID.
 Riaggancia
+Riattiva audio
 Riavvio applicazione richiesto
 Ricerca
 Ricerca vocale
@@ -6212,21 +6332,29 @@ Riprova
 RISPONDI
 Risposte del forum
 Roblox
+Roblox arkadaşlarla daha güzel! Roblox'ta arkadaş ekle.
 Roblox Çağrısı
 Roblox Call
 Roblox Catalog
 Roblox Desteği
+Roblox è meglio con gli amici! Aggiungi amici su Roblox.
 Roblox Etkinlikleri
 Roblox Events
 Roblox Güncellemesi
+Roblox hesabında oturum aç.
+Roblox is better with friends! Add friends on Roblox.
+Roblox ist noch besser mit Freunden! Füge Freunde auf Roblox hinzu.
 Roblox Kataloğu
 Roblox Kullanıcı Adıyla bekleyen bir Satın Alım işlemi var. Lütfen %1$s Kullanıcı Adıyla giriş yap.
+Roblox lebih seru dengan teman! Tambahkan teman di Roblox.
 Roblox Support
 Roblox sürümün güncel değil ve düzgün çalışmayacak.
 Roblox sürümün güncel değil ve düzgün çalışmıyor. Güncelleme için seni %1$s menüsüne aktarıyoruz.
 Roblox Upgrade
 Roblox VN
 Roblox サポート
+Roblox จะสนุกยิ่งขึ้นถ้าเล่นกับเพื่อน! เพิ่มเพื่อนบน Roblox เลย
+Roblox 계정에 로그인하세요.
 Roblox 사용자 이름 %1$s(으)로 완료하지 못한 구매가 있습니다. 해당 사용자 이름으로 로그인하세요.
 'Roblox' 아이콘을 변경했습니다.
 Roblox 업그레이드
@@ -6246,6 +6374,7 @@ Roblox 活動
 Roblox 目錄
 Roblox 通话
 Roblox（ロブロックス）
+Roblox, c'est mieux entre amis ! Ajoute les tiens.
 roblox_config
 Roblox-Aufruf
 Roblox-Events
@@ -6256,6 +6385,7 @@ Roblox'tan Çıkılıyor
 Roblox'u beğendin mi?
 Roblox'u beğendiysen lütfen uygulamamıza puan ver.
 Roblox-Upgrade
+Robloxアカウントにログインします。
 Robloxイベント
 Robloxカタログ
 Robloxから退出中
@@ -6265,6 +6395,7 @@ Robloxのアップグレード
 Robloxユーザーネームの購入で承認待ちのものがあります。以下のユーザーネームでログインしてください: %1$s
 Robloxをお楽しみいただけたら、アプリの評価をお願いします。
 Robloxをお楽しみいただけていますか？
+Roblox는 친구와 함께할 때 즐거움이 배가되죠! Roblox에서 친구를 추가하세요.
 Roblox를 재미있게 즐기고 계신가요?
 Roblox를 재미있게 즐기고 계신가요? 앱을 평가해주시겠어요?
 Roblox에서 %1$s 살펴보기
@@ -6277,6 +6408,7 @@ Rögzített kép a dokumentumról
 Rohkem kui %1$d uut märguannet
 Rohkem valikuid
 Rời khỏi Roblox
+Rời khỏi ứng dụng này
 Röstsökning
 Rozbaliť dolný hárok
 Rozbaliť napoly
@@ -6314,6 +6446,7 @@ Sagutin
 Saiakera gehiegi egin dira. Saiatu berriro geroago.
 Saindo
 Saindo da Roblox
+Saindo deste aplicativo
 Saindo.
 Sair
 Sair do aplicativo
@@ -6331,6 +6464,7 @@ Sākuma datums: %1$s
 Sākuma datums–beigu datums
 Salasana
 Saldo: %1$s Robux
+Saliendo de esta app
 Salin link
 Salin pautan
 Salir de la aplicación
@@ -6397,7 +6531,8 @@ Scheda
 Scheda secondaria
 Schließen
 Scopri %1$s su Roblox
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‎‎‎‏‏‎‏‎‎‎‏‏‏‎‎‏‎‎‏‎‏‎‎‎‏‏‎‎‏‎‎‎‏‏‏‎‎‏‎‏‎‏‏‏‏‏‎‏‏‏‏‎‏‎‏‏‏‎‎‎Screening an incoming call‎‏‎‎‏‎
+Scopri quali amici sono online e a quale gioco stanno giocando
+Screening an incoming call
 SCV41
 SCV42
 SCV45
@@ -6422,15 +6557,17 @@ Se realizó la compra. Tu producto se entragará en breve.
 Se requiere un permiso de cámara para tomar una foto de su identificación gubernamental.
 Se requieren permisos de cámara para tomar una foto del documento.
 Se requieren permisos de cámara para verificar su identidad.
+Se ti piace questa app, lascia una valutazione.
 Se ti piace Roblox, valuta la nostra app.
 Se você cancelar, seu progresso pode ser perdido.
 Se você está gostando da Roblox, avalie nosso aplicativo.
+Se você está gostando deste aplicativo, avalie-o.
 ‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‎‏‎‏‏‎‏‏‏‎‏‏‏‎‏‏‏‏‏‎‎‎‎‏‎‏‏‎‎‎‏‎‏‏‎‎‏‎‏‎‎‏‎‎‏‎‎‎‏‎‏‏‎‎‏‎‏‎‏‏‎‎‎Search‎‏‎‎‏‎
 Search catalog
 Search communities
 Search Experiences
 Search players
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‎‎‏‎‎‏‏‎‎‏‏‏‏‏‎‎‏‎‎‏‎‎‎‎‎‎‏‎‏‎‎‏‏‏‎‏‏‎‏‎‎‎‏‏‎‎‎‎‎‎‏‏‎‎‏‏‎‏‏‎‏‏‎Search query‎‏‎‎‏‎
+Search query
 ‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‏‎‎‏‎‎‎‎‎‎‏‎‎‎‎‎‏‏‏‎‏‏‏‎‏‏‎‏‎‎‎‏‎‎‎‏‏‏‏‏‏‎‎‎‎‏‏‏‏‏‎‏‏‏‏‎‏‏‎‏‎‎‎Search…‎‏‎‎‏‎
 Sebahagiannya ditandai
 Sebenzisa iphasiwedi
@@ -6440,7 +6577,7 @@ Seçilmiş tarix
 Security Notifications
 See all
 See seade ei toeta PIN-koodi, mustrit ega parooli.
-See which friends are online and join them
+See which friends are online and what game they are playing
 SEES
 Segnala abuso
 Segure firme.
@@ -6492,7 +6629,7 @@ Selecione os minutos
 Select a.m. or p.m.
 Select AM or PM
 Select Commit
-Select Date
+Select date
 Select hour
 Select minutes
 Select range
@@ -6531,6 +6668,7 @@ Selezionata
 Selezione attuale: %1$s
 Selezione della data di inizio: %1$s. Selezione della data di fine: %2$s
 Selles seadmes pole sõrmejäljeandurit
+Semua notifikasi lainnya dari aplikasi ini.
 Senda fyrirspurn
 Senha
 Sentuh penderia cap jari
@@ -6557,7 +6695,7 @@ S'ha copiat l'enllaç al porta-retalls
 S'ha superat el límit de caràcters (%1$d de %2$d)
 Share link
 Share with
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‏‏‏‏‎‏‏‎‏‎‏‎‏‎‏‏‎‎‎‏‏‎‏‏‏‎‎‏‎‏‎‎‏‎‏‏‏‎‎‏‏‏‏‏‎‎‏‎‎‏‏‏‏‎‎‎‎‏‏‏‎‎‎Share with ‎‏‎‎‏‏‎%s‎‏‎‎‏‏‏‎‎‏‎‎‏‎
+Share with %s
 Sheet Samping
 Shembull: %1$s
 Shfaq çdo gjë
@@ -6566,7 +6704,7 @@ Shfaq menynë me lëshim poshtë
 Shift +
 Shift மற்றும்
 Shift +
-‎Shift+‎
+Shift+‎
 Shintshela kumodi yewashi ngokufakwa kwesikhathi.
 Shintshela kumodi yokufaka umbhalo ngokufaka isikhathi.
 Shintshela kunyanga edlule
@@ -6585,6 +6723,8 @@ Sì
 Si cancela, su progreso puede perderse.
 Si è verificato un errore nell'inviare il tuo messaggio a %1$s
 Si estás disfrutando con Roblox, puntúa nuestra aplicación.
+Si estás disfrutando esta aplicación, califícala.
+Si tu aimes cette app, pense à l'évaluer.
 Si tu aimes Roblox, pense à évaluer notre application.
 Si vous annulez, votre progression peut être perdue.
 Sì, annulla
@@ -6595,14 +6735,16 @@ Siamo spiacenti, la transazione non può essere completata in questo momento poi
 Síar símtal sem berst
 Sicheren Text umschalten
 Sicherheitsbenachrichtigungen
-Side sheet
+Side Sheet
 Sideark
 Sieh dir „%1$s“ auf Roblox an!
+Sieh dir an, welche Freunde online sind und welche Spiele sie spielen
 Sien alles
 Şifre
 Şifre kullan
 Şifreyi göster
 Sign In
+Sign in to your Roblox account.
 Sign in with Google
 Signaler une infraction
 Siirry etusivulle
@@ -6616,8 +6758,10 @@ Sikertelen feltöltés. A(z) %1$s fájlok nem elfogadhatók. Az elfogadott fájl
 Sikertelen feltöltés. Kérjük, győződjön meg róla, hogy a PDF nincs jelszóval védve, vagy próbáljon meg egy másik dokumentumot.
 Sikertelen feltöltés. Kérjük, próbáljon meg egy másik képet vagy PDF-et.
 sil
+Silenciar
 Silent delivery during your Roblox 'Do Not Disturb' window. Turn off to stop receiving notifications during these hours.
 Silent Notifications
+Silenzia
 silin
 Sim
 Sim, cancelar
@@ -6727,6 +6871,7 @@ Some file(s) could not be added due to an unexpected error.
 Some file(s) could not uploaded due to an unexpected error.
 Sommige bestanden kunnen niet worden geüpload vanwege een onverwachte fout.
 Sommige bestanden kunnen niet worden toegevoegd vanwege een onverwachte fout.
+Son
 Sonic Speed Simulator
 Šoninis lapas
 Sono presenti %2$d caratteri in più rispetto al limite di %1$d
@@ -6754,6 +6899,7 @@ Sostenga el teléfono a una distancia de entre 25 y 50 centímetros del centro d
 Sot %1$s
 Soumettez une photo claire de votre pièce d'identité gouvernementale.
 SourceSansPro-Regular.ttf
+Sourdine
 Sovelluksella %1$s on ongelmia Google Play Palveluiden kanssa. Yritä uudelleen.
 Space
 spacja
@@ -6765,6 +6911,10 @@ Spate
 Später erinnern.
 spatie
 SPAZIO
+Speaker
+Speaker disattivato
+Speaker nonaktif
+Speaker off
 Speichern
 Spiacente! L'utente che stavi seguendo è uscito dall'esperienza.
 Spiacente! Non è possibile avviare l'esperienza per un errore imprevisto.
@@ -6829,6 +6979,8 @@ Strnitev
 Strnitev razdelka na dnu zaslona
 Strojna oprema za prstne odtise ni na voljo.
 Studio Deployment
+Stumm aus
+Stummschalten
 Stunda
 Stunde
 Stunde auswählen
@@ -6838,6 +6990,7 @@ Sự kiện trong trò chơi
 Sua mensagem foi moderada e não foi enviada para %1$s
 Sua sessão foi encerrada. Entre novamente.
 Sua versão da Roblox está desatualizada e não funcionará de maneira adequada. Você será levado(a) para %1$s para fazer a atualização.
+Sua versão deste aplicativo está desatualizada e não funcionará corretamente. Você irá para %1$s para fazer a atualização.
 Sua versão do aplicativo Roblox está desatualizada e não funcionará corretamente.
 Sua versão do Luobu está desatualizada e pode não ser executada corretamente. Você precisa baixar a versão mais recente para continuar.
 Submit a clear photo of your government ID.
@@ -6868,6 +7021,8 @@ Sürükleme tutamacına iki kez dokunuldu
 Susa i-%1$s
 Suscripción
 Suscripciones a publicaciones del foro
+Sustur
+Susturmayı bitir
 Sutraukti
 Sutraukti apatinį lapą
 Sužavanje donje tabele
@@ -6884,7 +7039,7 @@ Switch to text input mode for the time input.
 Sym +
 Sym மற்றும்
 Sym +
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‎‏‎‏‎‏‏‏‎‎‎‏‎‏‏‎‏‏‏‎‏‏‏‎‏‏‎‏‎‎‏‏‏‏‏‎‏‎‎‎‎‎‎‎‎‎‎‎‏‎‎‎‏‎‎‏‏‎‏‏‏‎‎Sym+‎‏‎‎‏‎
+Sym+
 Symbol + 
 Sym-Taste +
 Sýna aðgangsorð
@@ -6908,6 +7063,7 @@ Ta ett bra synligt foto på streckkoden på ditt körkort.
 ta foto
 Ta naprava ne podpira kode PIN, vzorca ali gesla.
 Ta naprava nima tipala prstnih odtisov
+Ta version de cette app est obsolète et risque de ne pas fonctionner correctement. Une redirection vers %1$s va se faire pour la mettre à jour.
 Ta version de Luobu n'est pas à jour et ne peut pas fonctionner correctement. Tu dois télécharger la dernière version pour continuer.
 Ta version de Roblox est obsolète et ne fonctionnera pas correctement.
 Ta version de Roblox n'est plus à jour et ne fonctionnera pas correctement. Redirection vers %1$s pour la mise à jour.
@@ -6993,6 +7149,8 @@ Tartsa stabilan.
 taster za razmak
 TẮT
 Tắt đèn flash
+Tắt loa
+Tắt tiếng
 Tavsiye Edilen Oyunlar
 Te doreza e zvarritjes u trokit dy herë
 Te veel pogingen. Probeer het later opnieuw.
@@ -7065,7 +7223,7 @@ The IP address should be the local address of the machine running Studio and the
 
 IMPORTANT: This requires the "StudioUA" version of the Client to be installed from AppCenter. It WILL NOT work with any other version.
 Studio also must have the correct flags enabled.
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‎‏‎‏‏‏‏‎‎‎‎‏‏‎‏‏‏‎‏‏‎‎‏‏‏‏‏‎‎‏‏‏‎‎‏‏‎‎‎‎‎‎‎‏‏‏‏‎‏‏‏‏‎‏‎‎‏‏‏‏‏‎‎This device does not have a fingerprint sensor‎‏‎‎‏‎
+This device does not have a fingerprint sensor
 This device does not support PIN, pattern or password.
 ‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‎‏‏‏‎‎‏‎‎‎‏‎‏‎‏‎‏‎‎‏‏‎‏‏‏‎‎‏‏‎‏‎‎‎‏‎‎‏‏‏‏‎‎‏‏‎‏‎‎‏‏‏‏‎‎‎‏‎‏‏‏‎‎‎This device does not support PIN, pattern, or password.‎‏‎‎‏‎
 This experience cannot be shared at this moment.
@@ -7073,6 +7231,7 @@ This purchase was not completed.
 This will apply the fast flags of the loaded branch
 Thoát
 Thoát Ứng Dụng
+Thời gian cập nhật: %1$s
 Thola amasevisi we-Google Play
 Thông báo
 Thông báo bảo mật
@@ -7082,10 +7241,12 @@ Thông Báo Phổ Quát
 Thông Báo Quan Trọng Mặc Định
 Thông Báo Quan Trọng Tối Thiểu
 Thông Báo Quan Trọng Vừa Phải
+Thông báo về cuộc gọi thoại đến.
 Thu gọn
 Thu gọn bảng dưới cùng
 Thử lại
 Thumela umbuzo
+Ti piace questa app?
 Ti piace Roblox?
 tiada
 Tiada cap jari didaftarkan.
@@ -7108,6 +7269,7 @@ Tidak ditandai
 Tidak, teruskan
 Tienda Samsung Galaxy
 Tienes %1$s mensaje(s) privado(s) nuevo(s).
+Tienes una llamada perdida de %1$s
 Tieni fermo il documento.
 Tiếp tục
 Tiivistä
@@ -7122,7 +7284,7 @@ TIL
 Til baka
 Tilbage
 Tilbake
-Tillbaka
+tillbaka
 Tillgänglighet för Google Plays tjänster
 Tilt your head to the left.
 Tilt your head to the right.
@@ -7177,6 +7339,8 @@ Tocca per passare alla visualizzazione Calendario
 Tocca sensore impronte
 Toccando Registrati, accetti %1$s e %2$s. Riceverai un SMS per confermare il tuo numero di telefono. Potrebbe essere applicato un costo per l'SMS.
 Toccando Registrati, accetti %1$s, inclusa la clausola arbitrale, e prendi atto di %2$s.
+Todas as outras notificações deste aplicativo.
+Todas las demás notificaciones de esta aplicación.
 Todas las demás notificaciones de Roblox.
 Today %1$s
 Toegangssleutel
@@ -7213,9 +7377,10 @@ Touch. capteur empr. digitales
 Toucher pour passer à la vue de l'année
 Toucher pour passer à la vue du calendrier
 Tout afficher
+Toutes les autres notifications de cette app.
 További lehetőségek
 Tower Defense
-TRẢ LỜI
+Trả lời
 Trabajando…
 Trải nghiệm
 Trải nghiệm này hiện không chia sẻ được.
@@ -7248,7 +7413,7 @@ Trước
 Truy cập nhanh những trải nghiệm vừa mới chơi
 Truy vấn tìm kiếm
 Trwa połączenie
-Try Again
+Try again
 Tryck för att byta till årsvy
 Tryck för att byta till kalendervy
 Tryck på fingeravtryckssensorn
@@ -7265,6 +7430,7 @@ Từ chối
 Tu mensaje ha sido moderado y no se ha enviado a %1$s
 Tu ne possède pas d'applications permettant le partage.
 Tu ne possède pas d'applications pouvant ouvrir ce lien.
+Tu versión de esta aplicación está desactualizada y no funcionará correctamente. Te redireccionamos a %1$s para actualizarla.
 Tu versión de Loubu está desactualizada y no funciona correctamente. Descarga la última versión para continuar.
 Tu versión de Roblox está desactualizada y no funcionará correctamente.
 Tu versión de Roblox está obsoleta y no funcionará correctamente. Te estamos llevando a %1$s para que la actualices.
@@ -7302,6 +7468,7 @@ Tut uns leid! Diese Experience wurde bereits beendet.
 Tut uns leid! Diese Experience wurde deaktiviert. Bitte tritt einer anderen Experience bei.
 Tut uns leid! Du wurdest abgemeldet.
 Tut uns leid! Von dir gefolgte Benutzer hat diese Experience verlassen.
+Tutte le altre notifiche di questa app.
 Tutup
 Tùy chọn khác
 Tyhjennä kysely
@@ -7382,7 +7549,8 @@ Uneseno znakova: %1$d od %2$d
 Uneti znakovi: %1$d od %2$d
 Ungültiger Bereich.
 Ungültiges Format.
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‎‎‎‎‏‎‎‏‎‎‏‎‏‎‏‏‎‎‏‎‏‏‎‏‏‏‏‎‎‏‎‏‏‎‏‎‏‎‏‎‏‎‏‏‎‎‎‎‎‏‎‎‎‎‎‏‏‏‎‏‏‎‎Unknown error‎‏‎‎‏‎
+Unknown error
+Unmute
 Untuk mengambil foto dokumen anda, benarkan %1$s akses kepada kamera anda.
 Untuk mengambil foto ID kerajaan anda, benarkan %1$s akses kepada kamera anda.
 Untuk mengesahkan identiti anda, benarkan %1$s mengakses lokasi anda.
@@ -7393,10 +7561,11 @@ Upatikanaji wa huduma za Google Play
 Update
 Update Google Play services
 Updated: %1$s
-Updated: 4:16 PM
 Updaten
+Updating…
 Upgrade
 Upgrade Android untuk melakukan pembelian.
+Upgrade Aplikasi
 Upgrade Roblox
 Upit za pretraživanje
 Uporaba gesla
@@ -7420,9 +7589,10 @@ Usar contraseña
 Usar contrasinal
 Usar senha
 Usar: %1$s
+Uscita da questa app
 Use Google Wallet
 Use Google Wallet?
-Use password
+‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‎‏‎‎‏‎‎‎‎‎‏‏‏‎‎‏‎‎‎‎‎‎‎‎‎‏‏‏‏‎‎‎‎‎‏‎‏‏‏‎‏‏‎‏‏‏‏‎‏‎‏‏‏‏‏‏‎‎‏‎‎‏‎Use password‎‏‎‎‏‎
 Use this photo
 Use: %1$s
 User Agent Settings
@@ -7453,6 +7623,7 @@ Uus märguanne
 Uusi Google Play Palveluiden versio tarvitaan. Se päivittyy pian.
 Uusi ilmoitus
 Üyelik
+Uygulama Güncellemesi
 Uygulamadan çık
 Uygulamadan çıkmak istiyor musun?
 Uždaryti
@@ -7576,6 +7747,7 @@ Več kot toliko novih obvestil: %1$d
 Več možnosti
 Vee navraag uit
 Vee teks uit
+Veja quais amizades estão online e que jogo estão jogando
 Veldu dagsetningu
 Veldu forrit
 Veldu mínútur
@@ -7602,6 +7774,9 @@ Verfügbarkeit von Google Play-Diensten
 Verificado parcialmente
 Verificatie geannuleerd door gebruiker.
 Verify with
+Verpasste Anrufe
+Verpasster Anruf
+Versi aplikasimu sudah kedaluwarsa dan tidak akan berfungsi dengan benar. Membuka %1$s untuk upgrade.
 Versi baharu perkhidmatan Google Play diperlukan. Kemas kini automatik akan dijalankan sebentar lagi.
 Versi Luobu kamu sudah kedaluwarsa dan tidak dapat berfungsi dengan benar. Kamu perlu men-download versi terbaru untuk melanjutkan.
 Versi Roblox kamu sudah kedaluwarsa dan tidak akan berfungsi dengan benar.
@@ -7619,7 +7794,7 @@ Veza je kopirana u međuspremnik
 Ví dụ: %1$s
 Viac než %1$d nových upozornení
 Více než %1$d nových oznámení
-‎‏‎‎‎‎‎‏‎‏‏‏‎‎‎‎‎‎‏‎‎‏‎‎‎‎‏‏‏‏‏‏‏‏‏‏‏‎‏‎‎‎‎‎‏‎‎‏‏‏‎‎‎‏‎‎‎‏‎‏‎‏‎‎‏‏‎‎‏‏‎‎‏‎‎‎‎‏‎‏‎‏‎‎‏‏‎‏‎‎‏‎‎‎‎‎‎Video‎‏‎‎‏‎
+Video
 Vídeo
 Vidéo
 Videó
@@ -7665,11 +7840,13 @@ Visualizza dettagli
 VKLOP
 VM.
 Você cancelou esta compra.
+Você está gostando deste aplicativo?
 Você está gostando do aplicativo Roblox?
 Você mudou o ícone para "Roblox".
 Você não tem nenhum aplicativo que consiga abrir este link
 Você não tem nenhum aplicativo que consiga abrir este link.
 Você não tem nenhum aplicativo que permita compartilhar
+Você perdeu uma chamada de %1$s
 Você tem %1$s novas mensagens privadas
 Voeg afbeelding toe
 Voice search
@@ -7755,12 +7932,14 @@ Weigeren
 Weitere Optionen
 Weitermachen
 Weniger wichtige Benachrichtigungen
+Wenn dir diese App gefällt, bewerte sie bitte.
 Wenn dir Roblox gefällt, bewerte unsere App bitte.
 Wenn du auf "Weiter" klickst, wirst du zu einer Website weitergeleitet, die nicht Roblox gehört und nicht von Roblox betrieben wird. Sie hat möglicherweise andere Nutzungsbedingungen und Datenschutzrichtlinien.
 Wenn Sie kündigen, kann Ihr Fortschritt verloren gehen.
 Wideo
 Więcej opcji
 Wiederholen
+Wird aktualisiert …
 Wird geladen
 WŁ.
 Włącz
@@ -7793,6 +7972,7 @@ X
 Xato
 Xato: yaroqsiz
 Xem chi tiết
+Xem những người bạn nào đang trực tuyến và họ đang chơi trò gì
 Xem tất cả
 Xem trước tài liệu
 Xếp hạng 94%
@@ -7868,6 +8048,7 @@ Your message was moderated and not sent to %1$s
 Your session has expired. Please login again.
 Your version of Roblox is out of date and will not work properly.
 Your version of Roblox is out of date and will not work properly. Taking you to the %1$s for an upgrade.
+Your version of this app is out of date and will not work properly. Taking you to the %1$s for an upgrade.
 yoxdur
 Ýtt tvisvar á dragkló
 Ýttu til að skipta yfir í ársyfirlit
@@ -7924,7 +8105,15 @@ Zdieľať s
 Zdieľať s aplikáciou %s
 Zeichenbeschränkung überschritten: %1$d/%2$d
 Zeitraum auswählen
+zevcoveragelatestos7501207750
+zevcoveragelatestos7501207control750
+zevcoveragelatestoz7501207750
+zevcoveragelatestoz7501207control750
+zevcoverageos750750
+zevcoverageos750control750
 ZfeatureQUEST_VR_DEMO
+zfsdfdsfds750
+zfsdfdsfdscontrol750
 Zgjedhja aktuale: %1$s
 Zgjedhja e datës së fillimit: %1$s - Zgjedhja e datës së përfundimit: %2$s
 Zgjero fletën e poshtme
@@ -7934,7 +8123,6 @@ Zgjidh gamën
 Zgjidh një aplikacion
 Zgjidh orën
 Zgjidh paradite ose pasdite
-zgooglebinaryorderfilerefresh749
 Ziehpunkt
 Zijblad
 zintegration
@@ -7944,6 +8132,12 @@ zlive1
 Zložiť
 Zmień na następny miesiąc
 Zmień na poprzedni miesiąc
+zmimallocm3750750
+zmimallocm3750control750
+zmimallocm3opt750750
+zmimallocm3opt750control750
+zmimallocv3750750
+zmimallocv3750control750
 Zobrazit heslo
 Zobraziť heslo
 Zobrazit rozbalovací nabídku
@@ -7955,6 +8149,7 @@ Zoeken…
 Zoekopdracht
 Zoekopdracht verzenden
 Zoekopdracht wissen
+zofflineplayandroid750750
 Zpět
 Žr. viską
 Zrób wyraźne zdjęcie kodu kreskowego swojego prawa jazdy.
@@ -7964,6 +8159,8 @@ Zrób zdjęcie
 Zrušit
 Zrušiť
 zsocialteam
+ztestinabc750
+ztestinabccontrol750
 Zu viele Versuche. Versuche es bitte später noch einmal.
 Zulazulela ekhaya
 Zulazulela phezulu
@@ -8672,7 +8869,7 @@ Zwiń planszę dolną
 Начална дата: %1$s
 Не вибрано
 Не вказано PIN-код, ключ або пароль.
-не выбрана
+Не выбрана
 Не двигайтесь.
 Не е поставен PIN, шема или лозинка.
 Не е разпознато
@@ -9332,7 +9529,7 @@ Zwiń planszę dolną
 Մեկնարկի ամսաթիվը – Ավարտի ամսաթիվը
 Մեկնարկի ամսաթվի ընտրություն՝ %1$s – Ավարտի ամսաթվի ընտրություն՝ %2$s
 Մերժել
-Միացնել
+ՄԻԱՑՆԵԼ
 Միացնել Google Play ծառայությունները
 Մուտք գործել
 Մուտք գործել Google-ով
@@ -9496,6 +9693,7 @@ Zwiń planszę dolną
 あとで通知。
 あなたのLuobuバージョンが最新ではないため、正常に実行できません。続けるには最新バージョンをダウンロードする必要があります。
 あなたの身元を確認するために、%1$s にマイクへのアクセスを許可してください。
+アプリのアップグレード
 アプリの再起動が必要
 アプリの選択
 アプリを終了
@@ -9521,6 +9719,11 @@ Zwiń planszę dolną
 ゲーム
 ゲームイベント
 ゲームへの招待
+このアプリからのその他すべての通知。
+このアプリのお使いのバージョンは古いため、正しく動作しません。%1$sに移動し、アップグレードしてください。
+このアプリをお楽しみいただけていますか？
+このアプリをお楽しみいただけましたら、ぜひ評価をお願いします。
+このアプリを離れます
 このデバイスではNFCは利用できません。
 このデバイスには指紋認証センサーがありません
 このデバイスは PIN、パターン、パスワードをサポートしていません。
@@ -9536,6 +9739,8 @@ Zwiń planszę dolną
 サイドシート
 シェアするためのアプリがインストールされていません
 システムエラーです。後でもう一度お試しください。
+スピーカー
+スピーカーオフ
 すべて表示
 スマートフォンで開く
 セキュリティ保護されたテキストを切り替えます
@@ -9553,6 +9758,7 @@ Zwiń planszę dolną
 ドキュメントのプレビュー
 ドキュメントの写真を撮るには、%1$s にカメラへのアクセスを許可してください。
 ドキュメントの写真を撮るには、カメラのアクセス許可が必要です。
+どの友達がオンラインで、どのゲームをプレイしているかを確認できます
 ドラッグ ハンドル
 ドラッグ ハンドルをダブルタップしました
 なし
@@ -9591,6 +9797,8 @@ Zwiń planszę dolną
 ボトムシートを閉じる
 ボトムシートを開く
 マイフィード
+ミュート
+ミュート解除
 メールアプリケーションを起動できませんでした。info@roblox.comまでお問い合わせください。
 メッセージ
 メッセージは、規制により %1$s さんに送信されませんでした。
@@ -11656,6 +11864,7 @@ Zwiń planszę dolną
 เปลี่ยนไปที่เดือนก่อนหน้า
 เปลี่ยนไปที่เดือนถัดไป
 เปิด
+เปิดเสียง
 เปิดแฟลช
 เปิดแอปพลิเคชันอีเมลไม่สำเร็จ โปรดส่งอีเมลไปที่ info@roblox.com
 เปิดใช้
@@ -11697,6 +11906,7 @@ Zwiń planszę dolną
 แฟลช
 แสดงเมนูแบบเลื่อนลง
 แสดงรหัสผ่าน
+แอปเวอร์ชันนี้ไม่เป็นปัจจุบันและจะทำงานอย่างไม่ถูกต้อง ระบบกำลังนำคุณไปยัง %1$s เพื่อทำการอัปเกรด
 แฮนเดิลการลาก
 โทรผ่าน Roblox
 โปรไฟล์
@@ -11753,14 +11963,18 @@ Zwiń planszę dolną
 การแจ้งเตือนใหม่ %d รายการ
 การแจ้งเตือนใหม่มากกว่า %1$d รายการ
 การแจ้งเตือนทั่วไป
+การแจ้งเตือนสำหรับสายเรียกเข้า
+การแจ้งเตือนอื่นๆ ทั้งหมดจากแอปนี้
 การแตะที่ "ลงทะเบียน" จะถือว่าคุณยอมรับ%1$sและ%2$s คุณจะได้รับ SMS เพื่อยืนยันหมายเลขโทรศัพท์ของคุณ อาจมีการคิดค่าบริการ SMS
 การแตะที่ "ลงทะเบียน" จะถือว่าคุณยอมรับ%1$sซึ่งรวมถึงข้อกำหนดการใช้อนุญาโตตุลาการและรับทราบถึง%2$s
+การโทร
 การคลิก “ดำเนินการต่อ” จะนำคุณไปยังเว็บไซต์ที่ Roblox ไม่ได้เป็นเจ้าของหรือดำเนินการ ซึ่งอาจมีข้อกำหนดและนโยบายความเป็นส่วนตัวที่แตกต่างออกไป
 การซื้อสำเร็จเรียบร้อยแล้ว
 การซื้ออยู่ระหว่างการประมวลผล โปรดลองอีกครั้งในภายหลัง
 การตอบกลับในฟอรัม
 การตั้งค่า
 การสมัครรับข้อมูลจากโพสต์ในฟอรัม
+กําลังโทร...
 กำลังโหลด
 กำลังดำเนินการ…
 กำลังตั้งค่าภาษา...
@@ -11768,6 +11982,8 @@ Zwiń planszę dolną
 กำลังลงชื่อออกจากบัญชี
 กำลังสกรีนสายเรียกเข้า
 กำลังออกจาก Roblox
+กำลังออกจากแอปนี้
+กำลังอัปเดต...
 กิจกรรมเกม
 กิจกรรมของ Roblox
 ขยาย Bottom Sheet
@@ -11820,12 +12036,14 @@ Zwiń planszę dolną
 คุณต้องการลงชื่อออกใช่หรือไม่?
 คุณต้องการออกจากแอปใช่หรือไม่?
 คุณมีข้อความส่วนตัวใหม่ %1$s ข้อความ
+คุณมีสายที่ไม่ได้รับจาก %1$s
 จัดวางให้รหัส QR ของเพื่อนของคุณอยู่ในกรอบเพื่อทำการเพิ่มเพื่อนบน Roblox อย่างรวดเร็ว!
 จำเป็นต้องใช้บริการ Google Play เวอร์ชันใหม่ ซึ่งจะอัปเดตอัตโนมัติในอีกไม่ช้า
 จำเป็นต้องรีสตาร์ทแอป
 จำเป็นต้องอัปเกรดเวอร์ชันปัจจุบัน โปรดดาวน์โหลดเวอร์ชันใหม่เพื่อลงชื่อเข้าใช้
 ช่วงไม่ถูกต้อง
 ชอบเล่น Roblox ไหม?
+ชอบแอปนี้ไหม?
 ชั่วโมง
 ชีตด้านข้าง
 ชุมชน
@@ -11834,6 +12052,7 @@ Zwiń planszę dolną
 ดูตัวอย่างเอกสาร
 ดูทั้งหมด
 ดูรายละเอียด
+ดูว่าเพื่อนคนไหนออนไลน์อยู่และกำลังเล่นเกมอะไร
 ตกลง
 ต้องได้รับอนุญาตจากไมโครโฟนเพื่อยืนยันตัวตนของคุณ
 ต้องได้รับอนุญาตจากกล้องเพื่อถ่ายภาพเอกสาร
@@ -11864,7 +12083,9 @@ Zwiń planszę dolną
 ประสบการณ์
 ป้อนอักขระแล้ว %1$d จาก %2$d ตัว
 ปิด
+ปิดเสียง
 ปิดแฟลช
+ปิดลำโพง
 ปุ่ม
 ผู้ใช้ Roblox ที่ใช้ชื่อ %1$s มีการซื้อที่รอดำเนินการอยู่ โปรดลงชื่อเข้าใช้ด้วยชื่อผู้ใช้นั้น
 ผู้ใช้ยกเลิกการตรวจสอบสิทธิ์
@@ -11889,6 +12110,7 @@ Zwiń planszę dolną
 รูปแบบไม่ถูกต้อง
 ลงชื่อเข้าใช้
 ลงชื่อเข้าใช้ด้วย Google
+ลงชื่อเข้าใช้บัญชี Roblox ของคุณ
 ลงชื่อออก
 ลบ
 ลบภาพ
@@ -11896,6 +12118,7 @@ Zwiń planszę dolną
 ลองอีกครั้ง
 ล้างข้อความ
 ล้างคำค้นหา
+ลำโพง
 ว
 วันที่
 วันที่เริ่มต้น
@@ -11922,19 +12145,24 @@ Zwiń planszę dolną
 สลับไปยังกล้องถัดไป
 สลับข้อความที่ปลอดภัย
 สายเรียกเข้า
+สายที่ไม่ได้รับ
 สายที่สนทนาอยู่
 สำรวจ %1$s บน Roblox
 หน้า
 หลัง
 หากคุณชื่นชอบ Roblox โปรดให้คะแนนแอปของเรา
 หากคุณยกเลิก ความคืบหน้าของคุณอาจหายไป
+หากชอบแอปนี้ ช่วยให้คะแนนแอปด้วยนะ
 หากต้องการถ่ายรูปเอกสาร ให้อนุญาต %1$s เข้าถึงกล้องของคุณ
 หากต้องการถ่ายรูปบัตรประจำตัวที่ออกโดยรัฐบาล โปรดอนุญาตให้ %1$s เข้าถึงกล้องของคุณ
 หากต้องการยืนยันตัวตนของคุณ โปรดอนุญาตให้ %1$s เข้าถึงตำแหน่งของคุณ
+อยู่ในสาย
 ออกจากแอป
 อัปเกรด
 อัปเกรด Roblox
+อัปเกรดแอป
 อัปเดต
+อัปเดตเมื่อ: %1$s
 อัปเดตบริการ Google Play
 อัปโหลดไม่สำเร็จ เอกสารไม่ควรเกิน %1$d หน้า
 อัปโหลดไม่สำเร็จ เอกสารต้องมีขนาดใหญ่กว่า %1$d พิกเซล
@@ -12491,6 +12719,7 @@ Zwiń planszę dolną
 본 링크를 열 수 있는 앱을 찾을 수 없습니다
 본 링크를 열 수 있는 앱이 없습니다.
 본인 확인을 위해 카메라 권한이 필요합니다.
+부재중 전화
 분
 분 선택
 불러오는 중
@@ -12526,6 +12755,8 @@ Zwiń planszę dolną
 수신 전화 검사 중
 스마트폰에서 열기
 스페이스바
+스피커
+스피커 꺼짐
 시간
 시간 선택
 시간 입력을 위해 시계 모드로 전환합니다.
@@ -12548,9 +12779,11 @@ Zwiń planszę dolną
 알림
 알림 스트림
 앱 선택
+앱 업그레이드
 앱 종료
 앱을 다시 시작해야 합니다
 앱을 종료할까요?
+어떤 친구가 온라인 상태인지, 어떤 게임을 플레이하고 있는지 확인하세요
 어이쿠! 예기치 못한 오류가 발생해 체험을 시작하지 못했어요.
 어이쿠! 이 체험은 이미 종료되었어요.
 어이쿠! 이 체험을 시작할 수 없습니다. 다른 체험에 참가해 보세요.
@@ -12563,6 +12796,8 @@ Zwiń planszę dolną
 얼굴 중앙에서 25~50센티미터 정도 떨어진 위치에서 휴대전화를 듭니다.
 업그레이드
 업데이트
+업데이트 중...
+업데이트된 시간: %1$s
 업로드하지 못했습니다. %1$s 파일은 허용되지 않습니다. 허용되는 파일 형식은 %2$s입니다.
 업로드하지 못했습니다. PDF가 암호로 보호되어 있지 않은지 확인하거나 다른 문서를 시도하십시오.
 업로드하지 못했습니다. 다른 이미지나 PDF를 사용해 보세요.
@@ -12590,13 +12825,21 @@ Zwiń planszę dolną
 월
 위로 이동
 음성 검색
+음성 통화 수신 알림
+음소거
+음소거 해제
 이 기기에서는 NFC를 사용할 수 없습니다.
+이 앱에서 전송되는 그 외 모든 알림.
+이 앱을 나가는 중
+이 앱을 재미있게 즐기고 계시다면 앱을 평가해주세요.
+이 앱을 재미있게 즐기고 계신가요?
 이 체험은 현재 공유할 수 없습니다.
 이메일 앱 실행에 실패했습니다. info@roblox.com으로 이메일을 보내 주세요.
 이미지 삭제
 이미지 추가
 이용 약관
 이용 중인 Roblox의 버전이 오래되어 제대로 작동하지 않습니다.
+이용 중인 이 앱의 버전이 오래되어 제대로 작동하지 않습니다. 업데이트를 위해 %1$s(으)로 이동합니다.
 이전 달로 변경
 인식할 수 없음
 일
@@ -12610,6 +12853,7 @@ Zwiń planszę dolną
 전면
 전송되지 않은 메시지
 전체 보기
+전화 거는 중...
 전화 끊기
 접기
 정부 발급 신분증 사진을 찍으려면 카메라 권한이 필요합니다.
@@ -12709,6 +12953,7 @@ Zwiń planszę dolną
 下次再說
 不，继续
 不在允许的范围内：%1$s
+不在着信
 不支持购买。
 不支援此購買。
 不明なエラーです
@@ -12735,15 +12980,19 @@ Zwiń planszę dolną
 作品详情
 作業逾時，請重新登入。
 你喜欢 Roblox 吗？
+你喜欢这款 App 吗？
 你已取消此次购买。
 你已更改“Roblox”的标志。
 你已變更「Roblox」的圖示。
 你必須啟用 Google Play 服務，方可執行「%1$s」。
 你必須更新「Google Play 服務」，才能執行 %1$s。
 你有 %1$s 条新私人信息
+你有一个未接来电，来自%1$s
 你没有可以打开此链接的 App。
 你没有可打开此链接的 App
 你没有启用分享功能的 App
+你的 App 使用體驗如何呢？
+你的 App 版本过旧，将无法正常运行。你将跳转至%1$s以升级。
 你的 Roblox 使用體驗如何呢？
 你的 Roblox 版本已经过时，将无法正常运行。
 你的 Roblox 版本已过时，无法正确运行。正将你送往 %1$s 以升级。
@@ -12752,6 +13001,7 @@ Zwiń planszę dolną
 你的信息已被过滤，未能发送至 %1$s
 你的裝置不支援 Google Play 服務，因此無法執行「%1$s」。
 你的裝置尚未安裝 Google Play 服務，因此無法執行「%1$s」。
+你錯過了來自 %1$s 的來電
 使用 Google 帳戶登入
 使用 Google 账号登录
 使用: %1$s
@@ -12766,6 +13016,7 @@ Zwiń planszę dolną
 使用者已取消驗證。
 使用者已取消驗證作業。
 來電
+來電語音通知。
 例: %1$s
 例如：%1$s
 供审查的政府颁发的证件
@@ -12833,10 +13084,13 @@ Zwiń planszę dolną
 升級
 升级
 午前または午後を選択
+即将退出此 App
 即將離開 Roblox
+即將離開此 App
 去今個年度 %1$d
 友だちと楽しもう
 友達
+友達と一緒なら、Robloxをもっと楽しめます！Robloxに友達を追加しましょう。
 友達のQRコードをフレームに合わせて、Robloxに素早く追加しましょう！
 友達のオンライン状況
 友達リクエストが承認されました
@@ -12846,12 +13100,15 @@ Zwiń planszę dolną
 取得 Google Play 服務
 取消
 取消？
+取消静音
+取消靜音
 后置
 向上瀏覽
 否
 启用
 启用 Google Play 服务
 告知
+和好友一起玩 Roblox 更开心！在 Roblox 上添加好友。
 啟用
 啟用 Google Play 服務
 嘗試次數過多，請稍後再試。
@@ -12876,6 +13133,7 @@ Zwiń planszę dolną
 好友狀態
 好的
 如果你喜欢 Roblox，请给我们的 App 评分。
+如果你喜欢这款 App，请为其评分。
 如果您取消，您的进度可能会丢失。
 如果您取消，您的進度可能會丟失。
 如果点按“继续”，你将会重新导向至并非由 Roblox 运营并操作的网站，该网站可能受不同的条款及隐私政策约束。
@@ -12927,6 +13185,7 @@ Zwiń planszę dolną
 已接受好友邀請
 已收到好友邀請
 已收到好友邀请
+已更新：%1$s
 已輕觸兩下拖曳控點
 已輸入 %1$d 個字元 (上限為 %2$d 個字元)
 已輸入 %1$d 個字元 (共 %2$d 個)
@@ -12976,6 +13235,8 @@ Zwiń planszę dolną
 所選日期
 所選開始日期：%1$s - 所選結束日期：%2$s
 扫描二维码
+扬声器
+扬声器关闭
 承認する
 把你的身份證件正面放在相框裡。 把你的手機放在距離身份證件正面中心5到10英寸的地方。
 把头稍微偏向右边。
@@ -13030,6 +13291,7 @@ Zwiń planszę dolną
 提交一張清晰的政府身份證照片。
 提交查詢
 提交查询
+揚聲器
 搜尋
 搜尋…
 搜尋型錄
@@ -13091,6 +13353,9 @@ Zwiń planszę dolną
 更新
 更新 Google Play 服务
 更新 Google Play 服務
+更新中...
+更新日時：%1$s
+更新时间：%1$s
 最小重要通知
 最近プレイ
 最近プレイしたバーチャル空間にすばやくアクセス
@@ -13102,11 +13367,14 @@ Zwiń planszę dolną
 有 %1$d 条以上的新通知
 有一项以 Roblox 用户名为名义的待处理购买。请使用以下用户名登录：%1$s
 有以 Roblox 使用者名稱為名義的待處理購買。請以此使用者名稱登入：%1$s
+有关拨入语音通话的通知。
 有効にする
 期間を選択してください
 未勾選
 未启动电子邮件应用程序。请发送邮件至 info@roblox.com。
 未完成此购买。
+未接來電
+未接来电
 未注册任何指纹。
 未登錄任何指紋。
 未知错误
@@ -13121,6 +13389,8 @@ Zwiń planszę dolną
 本人確認のため、マイクの許可は必要です。
 来电
 查看全部
+查看哪些好友在線上，以及他們正在玩什麼遊戲
+查看哪些好友在线，以及他们正在玩什么游戏
 查看详情
 标签页
 格式无效。
@@ -13134,7 +13404,10 @@ Zwiń planszę dolną
 檢視詳細資料
 次のカメラに切り替える
 正在加载
+正在呼叫...
+正在呼叫……
 正在更新 Google Play 服務，更新完成後方可執行「%1$s」。
+正在更新...
 正在登出。
 正在登出帳號。
 正在离开 Roblox
@@ -13143,11 +13416,15 @@ Zwiń planszę dolną
 正在載入
 正在过滤来电
 正在运作...
+正在进行的通话
 正在退出登录。
 正在退出登录帐户。
 正在通话
+正在進行的通話
 正在運作……
 正在過濾來電
+此 App 版本太舊，無法正常運作。正在重新導向至 %1$s 以升級。
+此 App 的所有其他通知。
 此裝置沒有指紋感應器
 此設備不支援 NFC。
 此设备不提供 NFC 功能。
@@ -13166,6 +13443,7 @@ Zwiń planszę dolną
 游戏
 游戏活动
 游戏邀请
+滿意的話，請為這個 App 評分。
 瀏覽主頁
 瀏覽至 %1$d 年
 瀏覽首頁
@@ -13206,9 +13484,12 @@ Zwiń planszę dolną
 申し訳ありませんが、購入上限に達したためご購入処理が完了できませんでした。24〜72時間以内にもう1度ご購入してみてください。もし、できない場合は、新規購入するためには、最長30日まで待つ必要があるかもしれません。購入限度は変更や削除はできません。
 画像を削除
 画像を追加
+発信中...
 登入
+登入你的 Roblox 帳號。
 登出
 登录
+登录你的 Roblox 帐户。
 目前无法分享此作品。
 目前無法分享此體驗。
 目前選取：%1$s
@@ -13218,6 +13499,7 @@ Zwiń planszę dolną
 相機開啟
 着信
 着信をスクリーニング中
+着信音声通話の通知。
 确定
 確定
 確認を行う政府発行の身分証明書
@@ -13340,6 +13622,7 @@ Zwiń planszę dolną
 超出範圍：%1$s
 超過 %1$d 則新通知
 超過字元限制 (共 %1$d 字元，上限 %2$d 字元)
+跟好友一起玩 Roblox，樂趣升級！新增 Roblox 好友。
 身份證
 身份证
 身元を確認するには、%1$s にあなたの位置情報へのアクセスを許可してください。
@@ -13378,8 +13661,10 @@ Zwiń planszę dolną
 通知の重要度（デフォルト）
 通知の重要度（中）
 通行密钥
+通話
 通話中
 通話終了
+通话
 連結已複製到剪貼簿
 連線錯誤
 遊戲
@@ -13422,6 +13707,7 @@ Zwiń planszę dolną
 開始日期係 %1$s
 開始日期選項：%1$s – 結束日期選項：%2$s
 關閉
+關閉揚聲器
 關閉閃光燈
 闪光灯
 隐私政策
@@ -13439,7 +13725,9 @@ Zwiń planszę dolną
 需要重新啟動 App
 需要麥克風權限才能驗證您的身份。
 需要麦克风许可来验证你的身份。
+静音
 靜止不動。
+靜音
 音声検索
 預設重要性通知
 頭を少しだけ右に傾けて下さい

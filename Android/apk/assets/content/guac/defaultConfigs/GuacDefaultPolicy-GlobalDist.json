@@ -235,7 +235,6 @@
     "ShowUncheckedBadge": true,
     "ChatWithOnlyTF": false,
     "DisablePlayableWhenLoading": true,
-    "DisplayMomentsMoreTabTile": false,
     "DevicePreferencesPersistentPresenceVariant": "",
     "ShouldShowFaceIDText": false,
     "SupportCenterEnabled": false,
@@ -245,8 +244,6 @@
     "CanUsePlatformChat2": false,
     "AccountSwitcherEnabled": false,
     "AccountPickerEnabled": false,
-    "MomentsCanAutoPlay": false,
-    "MomentsInfiniteScrollEnabled": false,
     "CanViewBuild": false,
     "CanUseBuild": false,
     "ShowLoginRevamp": false,
@@ -323,5 +320,8 @@
     "showInContextPersonalizedRecommendationsHomeGameItems": false,
     "showInContextPersonalizedRecommendationsSearchOmnisearchGameItems": false,
     "showInContextPersonalizedRecommendationsExperienceDetailsStore": false,
-    "showInContextPersonalizedRecommendationsMomentsFeed": false
+    "showInContextPersonalizedRecommendationsMomentsFeed": false,
+    "showInContextPersonalizedRecommendationsSearchLandingPageTrendingGames": false,
+    "showInContextPersonalizedRecommendationsSearchLandingPageRecommendedForParty": false,
+    "showInContextPersonalizedRecommendationsSettings": false
 }

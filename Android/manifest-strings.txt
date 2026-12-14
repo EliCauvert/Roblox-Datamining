@@ -16,7 +16,7 @@
 :isolate
 :personaIsolate
 16
-2.749.1427
+2.750.2046
 9.0.0
 action
 activity
@@ -121,6 +121,7 @@ authorities
 autoVerify
 backend:com.google.android.datatransport.cct.CctBackendFactory
 base,personasdk
+base__abi
 ca-app-pub-6934957019599250~2990093015
 category
 cct
@@ -134,6 +135,7 @@ com.android.vending.BILLING
 com.android.vending.billing.InAppBillingService.BIND
 com.android.vending.derived.apk.id
 com.android.vending.splits
+com.android.vending.splits.required
 com.appsflyer.referrer.INSTALL_PROVIDER
 com.facebook.ads.AudienceNetworkActivity
 com.facebook.katana
@@ -237,6 +239,7 @@ com.roblox.client.startup.LauncherAliasHalloween2026
 com.roblox.client.startup.LauncherAliasMain
 com.roblox.client.startup.MainGameActivity
 com.roblox.client.widgets.friends.FriendsWidgetProvider
+com.roblox.client.widgets.friends.FriendsWidgetRefreshReceiver
 com.roblox.client.widgets.RecentlyPlayedWidgetProvider
 com.samsung.android.mapsagent
 com.samsung.android.mapsagent.permission.READ_APP_INFO
@@ -268,6 +271,7 @@ icon
 initOrder
 intent
 intent-filter
+io.sentry.enable-root-check
 label
 largeHeap
 largeScreens
@@ -301,6 +305,7 @@ provider
 queries
 receiver
 required
+requiredSplitTypes
 requiresSmallestWidthDp
 resizeableActivity
 resource
@@ -317,7 +322,8 @@ showForAllUsers
 showOnLockScreen
 smallScreens
 sms
-STAMP_TYPE_STANDALONE_APK
+splitTypes
+STAMP_TYPE_DISTRIBUTION_APK
 stateNotNeeded
 supports-screens
 targetActivity
