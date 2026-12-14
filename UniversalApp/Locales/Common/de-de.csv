@@ -183,6 +183,7 @@ Authentication.AccountRecovery.Heading.PhoneNumberAdded,Telefonnummer hinzugefü
 Authentication.AccountRecovery.Heading.ResetPassword,
 Authentication.AccountRecovery.Heading.RobloxAccountRecovery,Kontowiederherstellung auf Roblox
 Authentication.AccountRecovery.Heading.SaveTwoStepMethod,Sollen wir die bestehende zweistufige Verifizierungsmethode beibehalten?
+Authentication.AccountRecovery.Heading.SomethingWentWrong,Etwas ist schiefgelaufen
 Authentication.AccountRecovery.Heading.TwoStepMethodAdded,{value} hinzugefügt
 Authentication.AccountRecovery.Heading.UpdateEmail,Aktualisiere deine E-Mail-Adresse
 Authentication.AccountRecovery.Heading.UseAnotherDevice,Ein anderes Gerät verwenden
@@ -210,6 +211,8 @@ Authentication.AccountRecovery.Message.Error.AccountNotFound,Konto nicht gefunde
 Authentication.AccountRecovery.Message.Error.InvalidCode,Ungültiger Code.
 Authentication.AccountRecovery.Message.Error.InvalidEmail,Ungültige E-Mail-Adresse.
 Authentication.AccountRecovery.Message.Error.InvalidPassword,Ungültiges Passwort.
+Authentication.AccountRecovery.Message.Error.RecoveryNoLongerActive,Beim Aktualisieren der Sicherheitseinstellungen deines Kontos ist ein Problem aufgetreten. Bitte überprüfe sie in den Einstellungen.
+Authentication.AccountRecovery.Message.Error.RestartRecovery,Beim Entfernen der zweistufigen Verifizierung ist ein Problem aufgetreten. Bitte starte die Wiederherstellung erneut.
 Authentication.AccountRecovery.Message.Error.TooManyRequests,Zu viele Anfragen gestellt. Versuche es später erneut.
 Authentication.AccountRecovery.Message.Error.TryADifferentOne,Versuche es mit einem anderen.
 Authentication.AccountRecovery.MessagePasswordsDoNotMatch,Passwörter stimmen nicht überein.
@@ -1363,11 +1366,11 @@ CoreScripts.TopBar.MusicLoading,Es wird kein Audio abgespielt
 CoreScripts.TopBar.MusicNotVerified,Das aktuelle Audio ist nicht verifiziert
 CoreScripts.TopBar.Traversal.History,Verlauf
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Charts,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,Weiter spielen
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,Weiterspielen
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.CrossGame,Teleport
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Curation,Präsentiert von Roblox
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Friends,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,Nicht Home
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,Sonstiges auf der Startseite
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,Empfehlung auf der Startseite
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Moments,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Others,Sonstige
@@ -2460,6 +2463,7 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,Kaufen
 Feature.Build.Action.BuyRobux,Robux kaufen
 Feature.Build.Action.Cancel,
+Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,Text kopieren
 Feature.Build.Action.Create,Werbung erstellen
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2639,7 +2643,7 @@ Feature.Build.Description.NoMonetizationDeveloperProducts,"Entwicklerprodukte si
 Feature.Build.Description.NoMonetizationPasses,Mit Pässen erhalten Spieler besondere Vorteile in deinem Spiel.
 Feature.Build.Description.NoMonetizationProducts,"Beschreibe einen Artikel, den du verkaufen möchtest, um Robux zu verdienen."
 Feature.Build.Description.NoMonetizationSubscriptions,Mit Abonnements erhalten Spieler jeden Monat Vorteile in deinem Spiel.
-Feature.Build.Description.PlayAfterPublish,"Wähle aus, wer diese Experience spielen kann, nachdem du sie veröffentlicht hast."
+Feature.Build.Description.PlayAfterPublish,"Wähle aus, wer dein Spiel spielen kann, nachdem du es veröffentlicht hast."
 Feature.Build.Description.PlaytestLatest,"Du testest gerade die neueste Version. Veröffentliche sie, wenn sie bereit ist, von anderen Personen gespielt zu werden."
 Feature.Build.Description.PlaytestLocked,"Du kannst mit dem Spieltest beginnen, nachdem du dein erstes Spiel erstellt hast."
 Feature.Build.Description.PlaytesterAccess,"Lade Freunde als Vorabtester ein oder ändere die Zielgruppeneinstellung deines Spiels, damit mehr Personen spielen können."
@@ -2652,6 +2656,7 @@ Feature.Build.Description.RatingAgreement,"Durch die Veröffentlichung erklärst
 Feature.Build.Description.RequiredRobuxForAdvanced,"Du benötigst mindestens {ROBUX} Robux, um mit dem erweiterten Modell weiter zu erstellen. Du kannst auch wieder auf das Standardmodell wechseln oder warten, bis dein kostenloses Kontingent zurückgesetzt wird."
 Feature.Build.Description.RequiredRobuxForDefault,"Du benötigst mindestens {ROBUX} Robux, um weiter zu erstellen, oder du wartest, bis dein kostenloses Kontingent zurückgesetzt wird."
 Feature.Build.Description.RestoreLatest,Diese Version wird zu Ihrer neuesten veröffentlichten Version.
+Feature.Build.Description.RestoreVersionConfirmation,Dein Spiel kehrt zu {VERSION} vom {CREATED_DATE} zurück. Du kannst jederzeit zu einer anderen Version zurückwechseln.
 Feature.Build.Description.RevertToVersion,"Wenn du diese Änderung rückgängig machst, kehrt dein Spiel zu {VERSION} zurück."
 Feature.Build.Description.ShareLatest,"Beschreibe, was sich alles in der neuesten Version geändert hat."
 Feature.Build.Description.ShopButton,Zeige eine Shop-Schaltfläche in deinem Spiel an.
@@ -2690,8 +2695,9 @@ Feature.Build.Header.AllVersions,Alle Versionen
 Feature.Build.Header.Answers,Antworten
 Feature.Build.Header.ContentMaturity,Inhaltseinstufung
 Feature.Build.Header.CustomAnswer,Benutzerdefinierte Antwort
-Feature.Build.Header.GameConfiguration,Verkäufe und Werbung
+Feature.Build.Header.GameConfiguration,Verkäufe
 Feature.Build.Header.GameDetails,Spielinfos
+Feature.Build.Header.MoreSettings,Weitere Einstellungen
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Frühere Werbung
 Feature.Build.Header.UpdateDetails,Details aktualisieren
@@ -2759,6 +2765,7 @@ Feature.Build.Label.InternalSpec,Interne Spezifikation
 Feature.Build.Label.InternalTesting,Interner Test
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,Limitiert
+Feature.Build.Label.Listening,Zuhören …
 Feature.Build.Label.Live,Veröffentlicht
 Feature.Build.Label.Loading,Wird geladen …
 Feature.Build.Label.ManagedPricing,Verwaltete Preisgestaltung
@@ -2984,7 +2991,7 @@ Feature.Build.Message.PublishExpandAudience,"Veröffentliche, um deine Zielgrupp
 Feature.Build.Message.PublishNotReverted,Deine Veröffentlichung wurde nicht rückgängig gemacht. Bitte versuche es erneut.
 Feature.Build.Message.PublishPromotionUpsell,"Herzlichen Glückwunsch – dein Spiel wurde veröffentlicht! Du hast {promotionCount} kostenlose Werbungen, damit mehr Leute es finden können."
 Feature.Build.Message.PublishPromotionUpsellSingular,"Herzlichen Glückwunsch – dein Spiel wurde veröffentlicht! Du hast 1 kostenlose Werbung, damit mehr Leute es finden können."
-Feature.Build.Message.PublishedSuggestedRatingComing,"Spiel veröffentlicht. Wir werden dir in Kürze eine Einstufung vorschlagen, die du überprüfen kannst."
+Feature.Build.Message.PublishedSuggestedRatingComing,"Spiel veröffentlicht. Wir werden dich informieren, falls sich deine Einstufung ändern sollte."
 Feature.Build.Message.QuestionnaireNeeded,"Dieses Spiel wurde außerhalb von Build bearbeitet. Fülle den Inhaltsfragebogen aus, um es zu veröffentlichen."
 Feature.Build.Message.ReadyToPlay,"Dein Spiel ist bereit, auf Roblox gespielt zu werden!"
 Feature.Build.Message.ResetHours,Wird in {HOURS} Stunden zurückgesetzt
@@ -3054,7 +3061,7 @@ Feature.Build.Title.FreeUsageReached,Kostenloses Build-Kontingent erreicht
 Feature.Build.Title.FriendsOnlyPlay,Nur Freunde können spielen
 Feature.Build.Title.GameCreationDone,Spielerstellung abgeschlossen
 Feature.Build.Title.GamePass,Spielpass
-Feature.Build.Title.GenericError,Etwas ist schiefgelaufen
+Feature.Build.Title.GenericError,
 Feature.Build.Title.GetUsers,Werbung
 Feature.Build.Title.InsufficientRobuxForModel,Du hast nicht genügend Robux
 Feature.Build.Title.ManagedPricingAcknowledgement,Verwaltete Preisgestaltung aktivieren?
@@ -3075,6 +3082,7 @@ Feature.Build.Title.PromoteGameFreePlural,Du hast {promotionCount} kostenlose We
 Feature.Build.Title.PromoteGameFreeSingular,Du hast eine kostenlose Werbeanzeige erhalten
 Feature.Build.Title.PromoteGamePaid,Weitere Spieler warten auf dich
 Feature.Build.Title.PushNotifications,Push-Benachrichtigungen
+Feature.Build.Title.RestoreVersionConfirmation,{VERSION} wiederherstellen?
 Feature.Build.Title.RevertLastChange,Letzte Änderung rückgängig machen?
 Feature.Build.Title.StopBuild,Diese Anfrage abbrechen?
 Feature.Build.Title.Subscription,Abonnement
@@ -3499,7 +3507,6 @@ Feature.Chat.Action.Reply,
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,Benutzer melden
 Feature.Chat.Action.Save,
-Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,Chatten
 Feature.Chat.Action.Stay,
 Feature.Chat.Action.Translate,Übersetzen
@@ -3540,14 +3547,12 @@ Feature.Chat.Heading.PartyWithConnections,Party mit Freunden
 Feature.Chat.Heading.PartyWithFriends,
 Feature.Chat.Heading.SafeChattingWithThisUser,"Sei vorsichtig, wenn du mit dieser Person chattest"
 Feature.Chat.Heading.SafeChattingWithUsername,"Sei vorsichtig, wenn du mit {displayName} chattest"
-Feature.Chat.Heading.ShareGameToChat,Teile Experience zum Chatten
 Feature.Chat.Heading.UserInvitedYouToJoin,"{combinedName} hat dich eingeladen, beizutreten"
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,"{combinedName} hat dich eingeladen, einer Gruppe beizutreten"
 Feature.Chat.Heading.YouWereInvitedToGroup,"Du wurdest eingeladen, der Gruppe beizutreten"
 Feature.Chat.Label.AddFriends,
 Feature.Chat.Label.Available,
 Feature.Chat.Label.Blocked,Blockiert
-Feature.Chat.Label.ByBuilder,Von {USERNAME}
 Feature.Chat.Label.ChatDetails,Chatinfos
 Feature.Chat.Label.ChatDisabled,Chat deaktiviert
 Feature.Chat.Label.ChatGroupName,Name der Chatgruppe
@@ -3583,11 +3588,9 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,{DISPLAY_NAME} antworten
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,Antworte dir selbst
 Feature.Chat.Label.ReplyingToOthers,{DISPLAY_NAME} hat gesagt …
 Feature.Chat.Label.ReplyingToYourself,Du hast gesagt …
-Feature.Chat.Label.SearchForFriendsAndChat,Nach Gesprächen suchen
 Feature.Chat.Label.SearchFriends,Suche nach Freunden
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,Zum Entfernen auswählen
-Feature.Chat.Label.Sent,Gesendet
 Feature.Chat.Label.SnoozePartyNotifications,In-Experience Party-Benachrichtigungen stummschalten für:
 Feature.Chat.Label.StartChatting,Mit dem Chatten beginnen
 Feature.Chat.Label.SwipeToReplyTooltip,Zum Antworten wischen
@@ -3641,9 +3644,7 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1} und {DISPLAY_NAME_2} schrei
 Feature.Chat.PresetChat.Disclaimer,"Schnelle Nachrichten ermöglichen es Spielern aller Altersgruppen, das Gameplay zu koordinieren."
 Feature.Chat.Response.ChatNameFullyModerated,Name der Chatgruppe wurde moderiert.
 Feature.Chat.Response.ChatNameFullyModerated.V2,Name der Gruppe wurde moderiert.
-Feature.Chat.Response.Failed,Fehlgeschlagen
 Feature.Chat.Response.NetworkError,Netzwerkfehler
-Feature.Chat.Response.Sending,Wird gesendet
 Feature.Chat.RobloxConnectUnavailableWithUser,Derzeit ist Roblox Connect für diesen Benutzer nicht verfügbar.
 Feature.Chat.Text.NoFriends,"Du hast noch keine Freunde hinzugefügt. Um loszulegen, finde deine Freunde auf Roblox und füge sie hinzu."
 Feature.Chat.Title.NewChat,Neuer Chat
@@ -3881,7 +3882,7 @@ Feature.FaceChat.Subtitle.FeatureDisabled,Gesichtsanimation ist verübergehend n
 Feature.FaceChat.Subtitle.UnableToAccessCamera,"Um deinen Avatar per Kamera zu animieren, gehe in die OS-Einstellungen, um Roblox die Verwendung der Kamera zu erlauben"
 Feature.Favorites.Label.Favorite,
 Feature.Favorites.Label.Favorited,
-Feature.FlyoutSidePanel.Action.ContinuePlaying,Weiterspielen
+Feature.FlyoutSidePanel.Action.ContinuePlaying,
 Feature.FlyoutSidePanel.Description.SwitchAccountsHere,Du kannst jetzt hier zwischen Konten wechseln.
 Feature.FlyoutSidePanel.Label.TooltipBody,"Dein Profil, deine Inhalte und deine Einstellungen wurden an einen neuen Ort verschoben."
 Feature.FlyoutSidePanel.Label.TooltipTitle,<b>{itemName}</b> wurde verschoben
@@ -4519,6 +4520,7 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,Details anzeigen
 Feature.Moments.Action.ShowMore,
+Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,Video zuschneiden
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4630,6 +4632,11 @@ Feature.Moments.Label.MomentsOffTitle,Moments ist ausgeschaltet
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,Noch keine Kommentare
 Feature.Moments.Label.NonInfiniteScrollEndTitle,Es gibt noch mehr Moments zum Ansehen
+Feature.Moments.Label.NotInterested.Boring,Langweilig
+Feature.Moments.Label.NotInterested.Irrelevant,Nicht relevant
+Feature.Moments.Label.NotInterested.Misleading,Irreführend
+Feature.Moments.Label.NotInterested.Offensive,Anstößig
+Feature.Moments.Label.NotInterested.Other,Sonstiges
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Moment gelöscht
@@ -4682,6 +4689,7 @@ Feature.Moments.Label.VoicePlaceholder,"Gib ein, was dein Voiceover sagen soll."
 Feature.Moments.Label.VoiceTimeoutBody,Zeitüberschreitung bei der Erstellung des Voiceovers.
 Feature.Moments.Label.VoiceTooManyNumbersError,Das Skript enthält zu viele Ziffern
 Feature.Moments.Label.WriteComment,Verfasse einen Kommentar
+Feature.Moments.Placeholder.NotInterested.TellUsMore,Gib hier deine Nachricht ein
 Feature.Moments.PostInsights.Stats,
 Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,Nah
@@ -4720,6 +4728,8 @@ Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,Moment-Kreation verlassen?
 Feature.Moments.Title.MomentPosting,Dein Moment wird gepostet
 Feature.Moments.Title.MomentRemoved,Moment entfernt
+Feature.Moments.Title.NotInterested,Warum bist du nicht interessiert?
+Feature.Moments.Title.NotInterested.TellUsMore,Erzähle uns mehr darüber
 Feature.Moments.Title.ReportPost,Post melden
 Feature.Moments.Title.UnfollowConfirmationDialog,@{username} entfolgen?
 Feature.Moments.Tooltip.PostInsightsBody,"Überprüfe die Aufrufe, die Wiedergabezeit und wie der Moment bei deiner Zielgruppe angekommen ist."
@@ -4964,7 +4974,7 @@ Feature.NotApproved.Label.AbuseType.IrlDangerousActivities,Gefährliche Aktivit�
 Feature.NotApproved.Label.AbuseType.LoudEarbleeders,Laute Earbleeder
 Feature.NotApproved.Label.AbuseType.Malicious,Bösartig
 Feature.NotApproved.Label.AbuseType.MinorSwearing,Milde Schimpfwörter
-Feature.NotApproved.Label.AbuseType.Misleading,Irreführend
+Feature.NotApproved.Label.AbuseType.Misleading,
 Feature.NotApproved.Label.AbuseType.MisusingRobloxSystems,
 Feature.NotApproved.Label.AbuseType.Nazis,Nazis
 Feature.NotApproved.Label.AbuseType.None,
@@ -4972,7 +4982,7 @@ Feature.NotApproved.Label.AbuseType.NoneoftheAbove,Keine der oben Aufgeführten
 Feature.NotApproved.Label.AbuseType.NotRelatedtoRoblox,Nicht mit Roblox verbunden
 Feature.NotApproved.Label.AbuseType.OffPlatformSpeechandBehavior,Off-Plattform-Rede und -verhalten
 Feature.NotApproved.Label.AbuseType.OffSiteLinks,Off-Site Links
-Feature.NotApproved.Label.AbuseType.Other,Sonstiges
+Feature.NotApproved.Label.AbuseType.Other,
 Feature.NotApproved.Label.AbuseType.PersonalAttackHarassmentBullying,Persönlicher Angriff/Belästigung/Mobbing
 Feature.NotApproved.Label.AbuseType.PhishingScam,Phishing/Scam
 Feature.NotApproved.Label.AbuseType.PlayersScreamingintoMicrophone,"Spieler, die ins Mikrofon schreien"
@@ -5258,6 +5268,7 @@ Feature.Premium.Heading.GeneralError,
 Feature.Premium.Heading.ScaryModalTitle,Achtung
 Feature.Premium.Message.PleaseTryAgain,
 Feature.Premium.Message.SomethingWentWrong,
+Feature.PrivateServers.Action.AddAndInvite,Hinzufügen und einladen
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,Mit Plus-Abo gratis
 Feature.PrivateServers.Action.Generate,Generieren
@@ -5716,7 +5727,7 @@ Feature.SettingsHub.Label.NoFriendsPageMessage,"Füge Freunde hinzu, damit ihr g
 Feature.SettingsHub.Label.NoFriendsScreen,Finde Freunde und lade sie zu gemeinsamen Experiences ein!
 Feature.SettingsHub.Label.ReportComment,"Beschreibe in deinen eigenen Worten, was passiert ist."
 Feature.SettingsHub.Label.SearchForFriendsPlaceholder.FriendsRename,
-Feature.SettingsHub.Label.Sending,
+Feature.SettingsHub.Label.Sending,Wird gesendet
 Feature.SettingsHub.Prompt.AllowAccessToCamera,Zugriff auf die Kamera erlauben?
 Feature.SettingsHub.Prompt.AllowAccessToContacts,Zugriff auf Kontakte erlauben?
 Feature.SettingsHub.Prompt.NeedCameraAccess,Kamerazugriff erforderlich
@@ -6266,7 +6277,7 @@ IAPExperience.U13Confirm.Text.U13MonthlyThreshold1Modal,"Du hast diesen Monat vi
 IAPExperience.U13Confirm.Text.U13MonthlyThreshold2Modal,
 IAPExperience.U13Confirm.Text.U13PaymentModal,"Dieser Kauf enthält den Austausch von echtem Geld. Ich bestätige, dass ich mindestens 18 Jahre alt bin und dass ich ein Elternteil oder Erziehungsberechtigter des Kontoinhabers bin. Ich genehmige diesen Kauf und stimme den Nutzungsbedingungen zu."
 IAPExperience.U13Confirm.Title.Warning,Achtung!
-InGame.CommonUI.Button.KeepPlaying,
+InGame.CommonUI.Button.KeepPlaying,Weiter spielen
 InGame.CommonUI.Button.Retry,
 InGame.CommonUI.Label.FAQWebviewTitle,Sprach-FAQ
 InGame.ConnectionError.Action.JoinNewServer,Neuem Server beitreten

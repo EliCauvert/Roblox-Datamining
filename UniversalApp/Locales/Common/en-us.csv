@@ -184,6 +184,7 @@ Authentication.AccountRecovery.Heading.PhoneNumberAdded,Phone number added
 Authentication.AccountRecovery.Heading.ResetPassword,Reset Password
 Authentication.AccountRecovery.Heading.RobloxAccountRecovery,Roblox account recovery
 Authentication.AccountRecovery.Heading.SaveTwoStepMethod,Should we keep the existing two-step verification method?
+Authentication.AccountRecovery.Heading.SomethingWentWrong,Something went wrong
 Authentication.AccountRecovery.Heading.TwoStepMethodAdded,{value} added
 Authentication.AccountRecovery.Heading.UpdateEmail,Update Your Email
 Authentication.AccountRecovery.Heading.UseAnotherDevice,Use another device
@@ -211,6 +212,8 @@ Authentication.AccountRecovery.Message.Error.AccountNotFound,Account not found.
 Authentication.AccountRecovery.Message.Error.InvalidCode,Invalid code.
 Authentication.AccountRecovery.Message.Error.InvalidEmail,Invalid email.
 Authentication.AccountRecovery.Message.Error.InvalidPassword,Invalid password.
+Authentication.AccountRecovery.Message.Error.RecoveryNoLongerActive,There was a problem updating your account's security settings. Please review them in Settings.
+Authentication.AccountRecovery.Message.Error.RestartRecovery,There was a problem removing 2-step verification. Please start recovery again.
 Authentication.AccountRecovery.Message.Error.TooManyRequests,Too many requests made. Try again later.
 Authentication.AccountRecovery.Message.Error.TryADifferentOne,Try a different one.
 Authentication.AccountRecovery.MessagePasswordsDoNotMatch,Passwords do not match.
@@ -308,7 +311,7 @@ Authentication.Login.Action.ConnectionError.RetryWait,Retry in: {WaitTime}
 Authentication.Login.Action.Continue,
 Authentication.Login.Action.ContinueSetup,Continue setup
 Authentication.Login.Action.ContinueWithProvider,Continue with {provider}
-Authentication.Login.Action.CreateANewAccount,Create A New Account
+Authentication.Login.Action.CreateANewAccount,Create new account
 Authentication.Login.Action.DownloadNow,Download Now
 Authentication.Login.Action.EmailACode,Email a code
 Authentication.Login.Action.EmailMeCode,Email me a code
@@ -1172,7 +1175,7 @@ CommonUI.Messages.Label.ToExitFullscreen,To Exit Fullscreen
 CommonUI.Messages.Message.NoLicenses,No Licenses
 CommonUI.Messages.Response.NoResults,No results
 CommonUI.Messages.Response.PageError,Error loading page
-CommonUI.Messages.Response.SomethingWentWrong,Something went wrong
+CommonUI.Messages.Response.SomethingWentWrong,
 CommonUI.Messages.SystemMessage.AndroidDeprecationBodyPhase1,"In the near future, Roblox will no longer support Android 6 and 7. Please upgrade your device to Android 8 or higher to continue playing."
 CommonUI.Messages.SystemMessage.AndroidDeprecationBodyPhase2,"Starting {date}, Roblox will no longer support Android 6 and 7. Please upgrade your device to Android 8 or higher to continue playing."
 CommonUI.Messages.SystemMessage.AndroidDeprecationBodyPhase2Fallback,"Starting July 19, 2025, Roblox will no longer support Android 6 and 7. Please upgrade your device to Android 8 or higher to continue playing."
@@ -2422,6 +2425,7 @@ Feature.Avatar.Title.SelectSet,Select set
 Feature.Avatar.Title.SingleDeleteOutfit,"Delete ""{outfitName}""?"
 Feature.Avatar.Title.TrendingItemWidget,Trending Items
 Feature.Avatar.Title.TrendingLooksWidget,Trending Styles
+Feature.Avatar.Title.TrendingSearchWidget,Popular Topics
 Feature.Avatar.Title.UnsavedChanges,Unsaved Changes
 Feature.Avatar.Title.UpdateMakeupLook,Update this look?
 Feature.Avatar.Title.YourTryOns,Your Try-Ons
@@ -2508,6 +2512,10 @@ Feature.Build.Action.Playtest,Playtest
 Feature.Build.Action.Preview,
 Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Publish latest
+Feature.Build.Action.QueueEdit,
+Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,Restart
+Feature.Build.Action.QueueSendNow,Send now
 Feature.Build.Action.Reject,Reject
 Feature.Build.Action.Restore,Restore
 Feature.Build.Action.Resume,Resume
@@ -2809,6 +2817,8 @@ Feature.Build.Label.Private,Private
 Feature.Build.Label.Public,Public
 Feature.Build.Label.PubliclyUnavailable,Publicly unavailable
 Feature.Build.Label.Published,
+Feature.Build.Label.QueueCount,{count} queued
+Feature.Build.Label.QueuePaused,Paused
 Feature.Build.Label.Ready,Ready
 Feature.Build.Label.RegionalPricing,Regional pricing
 Feature.Build.Label.ResetsDaily,Resets daily
@@ -2968,6 +2978,11 @@ Feature.Build.Message.FilesTrunatedSingular,We added 1 file. Add the rest in you
 Feature.Build.Message.FilesTruncated,We added {count} files. Add the rest in your next message.
 Feature.Build.Message.FinishedTitle,Finished {TITLE}
 Feature.Build.Message.FriendsLoadFailed,Couldn't load friends. Try again.
+Feature.Build.Message.FtuxHintArtStyle,What should it look like?
+Feature.Build.Message.FtuxHintCoreLoop,What do players do?
+Feature.Build.Message.FtuxHintGenre,What kind of game do you want to make?
+Feature.Build.Message.FtuxHintSend,"Add more details, or send it when you're ready."
+Feature.Build.Message.FtuxHintWorld,Where does it take place?
 Feature.Build.Message.GameNotCreated,Your game wasn't created. Try again.
 Feature.Build.Message.GamePublishFailed,Your game couldn't be published. Try again.
 Feature.Build.Message.GameShared,Game shared
@@ -3096,12 +3111,14 @@ Feature.Build.Title.PromoteGameFreePlural,You've got {promotionCount} free ads
 Feature.Build.Title.PromoteGameFreeSingular,You've got a free ad
 Feature.Build.Title.PromoteGamePaid,More players are waiting
 Feature.Build.Title.PushNotifications,Push notifications
+Feature.Build.Title.QueueTasks,Tasks
+Feature.Build.Title.QueueTasksPaused,Tasks (paused)
 Feature.Build.Title.RestoreVersionConfirmation,Restore {VERSION}?
 Feature.Build.Title.RevertLastChange,Undo last change?
 Feature.Build.Title.StopBuild,Stop this request?
 Feature.Build.Title.Subscription,Subscription
 Feature.Build.Title.SuggestedRating,Suggested rating: {displayName}
-Feature.Build.Title.Tasks,Tasks
+Feature.Build.Title.Tasks,
 Feature.Build.Title.TurnActivity,Activity
 Feature.Build.Title.UseYourAdCredits,Use your ad credits
 Feature.Build.Title.VersionHistory,Version history
@@ -3521,7 +3538,6 @@ Feature.Chat.Action.Reply,Reply
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,Report User
 Feature.Chat.Action.Save,
-Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,
 Feature.Chat.Action.Stay,
 Feature.Chat.Action.Translate,Translate
@@ -3562,14 +3578,12 @@ Feature.Chat.Heading.PartyWithConnections,Party with Friends
 Feature.Chat.Heading.PartyWithFriends,
 Feature.Chat.Heading.SafeChattingWithThisUser,Be safe chatting with this person
 Feature.Chat.Heading.SafeChattingWithUsername,Be safe chatting with {displayName}
-Feature.Chat.Heading.ShareGameToChat,Share experience to chat
 Feature.Chat.Heading.UserInvitedYouToJoin,{combinedName} invited you to join
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,{combinedName} invited you to join a group
 Feature.Chat.Heading.YouWereInvitedToGroup,You were invited to join the group
 Feature.Chat.Label.AddFriends,Add Friends
 Feature.Chat.Label.Available,Available
 Feature.Chat.Label.Blocked,Blocked
-Feature.Chat.Label.ByBuilder,By {USERNAME}
 Feature.Chat.Label.ChatDetails,Chat Details
 Feature.Chat.Label.ChatDisabled,Chat Disabled
 Feature.Chat.Label.ChatGroupName,Chat Group Name
@@ -3605,11 +3619,9 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,Reply to {DISPLAY_NAME}
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,Reply to yourself
 Feature.Chat.Label.ReplyingToOthers,{DISPLAY_NAME} said...
 Feature.Chat.Label.ReplyingToYourself,You said...
-Feature.Chat.Label.SearchForFriendsAndChat,Search for conversations
 Feature.Chat.Label.SearchFriends,Search for friends
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,Select to remove
-Feature.Chat.Label.Sent,Sent
 Feature.Chat.Label.SnoozePartyNotifications,Mute in-experience party notifications for:
 Feature.Chat.Label.StartChatting,Start chatting
 Feature.Chat.Label.SwipeToReplyTooltip,Swipe to reply
@@ -3663,9 +3675,7 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1} and {DISPLAY_NAME_2} are ty
 Feature.Chat.PresetChat.Disclaimer,Quick Words allow players of all ages to coordinate gameplay.
 Feature.Chat.Response.ChatNameFullyModerated,Chat group name was moderated.
 Feature.Chat.Response.ChatNameFullyModerated.V2,Group name was moderated.
-Feature.Chat.Response.Failed,Failed
 Feature.Chat.Response.NetworkError,Network Error
-Feature.Chat.Response.Sending,Sending
 Feature.Chat.RobloxConnectUnavailableWithUser,"At this time, Roblox Connect is not available with this user."
 Feature.Chat.Text.NoFriends,"You haven't added any friends yet. To get started, find and add your friends on Roblox."
 Feature.Chat.Title.NewChat,New chat
@@ -4952,6 +4962,7 @@ Feature.NotApproved.Label.AbuseType.BlockedContent,BlockedContent
 Feature.NotApproved.Label.AbuseType.Bullying.Kids,Bullying
 Feature.NotApproved.Label.AbuseType.Bullying.Note.Kids,We found hurtful words in your activity.
 Feature.NotApproved.Label.AbuseType.Chargeback,Chargeback
+Feature.NotApproved.Label.AbuseType.CheatAndExploits.V2,
 Feature.NotApproved.Label.AbuseType.CheatandExploits,Cheat and Exploits
 Feature.NotApproved.Label.AbuseType.ChildEndangerment,Child Endangerment
 Feature.NotApproved.Label.AbuseType.ChildEndangerment.V2,Child Exploitation
@@ -5759,7 +5770,7 @@ Feature.SettingsHub.Label.NoFriendsPageMessage,Add friends so you can explore to
 Feature.SettingsHub.Label.NoFriendsScreen,Make friends so you can invite them to join you!
 Feature.SettingsHub.Label.ReportComment,"In your own words, help us understand what went wrong."
 Feature.SettingsHub.Label.SearchForFriendsPlaceholder.FriendsRename,
-Feature.SettingsHub.Label.Sending,
+Feature.SettingsHub.Label.Sending,Sending
 Feature.SettingsHub.Prompt.AllowAccessToCamera,Allow access to camera?
 Feature.SettingsHub.Prompt.AllowAccessToContacts,Allow access to contacts?
 Feature.SettingsHub.Prompt.NeedCameraAccess,Need Camera Access
@@ -6315,7 +6326,7 @@ InGame.CommonUI.Button.Retry,
 InGame.CommonUI.Label.FAQWebviewTitle,Voice FAQ
 InGame.ConnectionError.Action.JoinNewServer,Join new server
 InGame.ConnectionError.Action.JoinTheLine,Join the line
-InGame.ConnectionError.Action.Restart,Restart
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Description.DontWantToWait,Don't want to wait?
 InGame.ConnectionError.Description.FriendsServerIsFullJoiningNewServer,Your friend's server is full. Joining new server.
 InGame.ConnectionError.Description.FriendsServerIsFullWaitingToJoin,Friend's server is full. Waiting to join.

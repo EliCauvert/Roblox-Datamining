@@ -167,6 +167,7 @@ Authentication.AccountRecovery.Heading.PhoneNumberAdded,Numero di telefono aggiu
 Authentication.AccountRecovery.Heading.ResetPassword,
 Authentication.AccountRecovery.Heading.RobloxAccountRecovery,Recupero dell'account Roblox
 Authentication.AccountRecovery.Heading.SaveTwoStepMethod,Mantenere il metodo di verifica in due passaggi già presente?
+Authentication.AccountRecovery.Heading.SomethingWentWrong,Si è verificato un errore
 Authentication.AccountRecovery.Heading.TwoStepMethodAdded,Metodo {value} aggiunto
 Authentication.AccountRecovery.Heading.UpdateEmail,Aggiorna il tuo indirizzo email
 Authentication.AccountRecovery.Heading.UseAnotherDevice,Usa un altro dispositivo
@@ -194,6 +195,8 @@ Authentication.AccountRecovery.Message.Error.AccountNotFound,Account non trovato
 Authentication.AccountRecovery.Message.Error.InvalidCode,Codice non valido.
 Authentication.AccountRecovery.Message.Error.InvalidEmail,Email non valida.
 Authentication.AccountRecovery.Message.Error.InvalidPassword,Password non valida.
+Authentication.AccountRecovery.Message.Error.RecoveryNoLongerActive,Si è verificato un problema durante l'aggiornamento delle impostazioni di sicurezza del tuo account. Controllale nelle Impostazioni.
+Authentication.AccountRecovery.Message.Error.RestartRecovery,C'è stato un problema nella rimozione della verifica in due passaggi. Riavvia la procedura di ripristino.
 Authentication.AccountRecovery.Message.Error.TooManyRequests,Troppe richieste effettuate. Riprova più tardi.
 Authentication.AccountRecovery.Message.Error.TryADifferentOne,Prova con un altro.
 Authentication.AccountRecovery.MessagePasswordsDoNotMatch,Le password non corrispondono.
@@ -291,7 +294,7 @@ Authentication.Login.Action.ConnectionError.RetryWait,Riprova in: {WaitTime}
 Authentication.Login.Action.Continue,Prosegui
 Authentication.Login.Action.ContinueSetup,Continua configurazione
 Authentication.Login.Action.ContinueWithProvider,Continua con {provider}
-Authentication.Login.Action.CreateANewAccount,
+Authentication.Login.Action.CreateANewAccount,Crea un nuovo account
 Authentication.Login.Action.DownloadNow,Scarica ora
 Authentication.Login.Action.EmailACode,Invia un codice via email
 Authentication.Login.Action.EmailMeCode,Inviami un codice via email
@@ -1360,10 +1363,10 @@ CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.CrossGame,Teletrasp
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Curation,In primo piano su Roblox
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Friends,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,Inizio altro
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,Consigli pagina iniziale
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,Consigliati nella pagina iniziale
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Moments,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Others,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,Portale di annunci
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,Annunci del portale
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Search,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SearchAds,Cerca annunci
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SponsoredAds,Annunci sponsorizzati
@@ -2452,6 +2455,7 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,Acquista
 Feature.Build.Action.BuyRobux,Acquista Robux
 Feature.Build.Action.Cancel,
+Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,Copia testo
 Feature.Build.Action.Create,Crea annuncio
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2631,7 +2635,7 @@ Feature.Build.Description.NoMonetizationDeveloperProducts,I Developer Product so
 Feature.Build.Description.NoMonetizationPasses,I pass offrono agli utenti vantaggi speciali nel tuo gioco.
 Feature.Build.Description.NoMonetizationProducts,Descrivi un oggetto che vuoi vendere per iniziare a guadagnare Robux.
 Feature.Build.Description.NoMonetizationSubscriptions,Gli abbonamenti offrono alle persone dei vantaggi nel tuo gioco ogni mese.
-Feature.Build.Description.PlayAfterPublish,Scegli chi può giocare a questa esperienza dopo la pubblicazione.
+Feature.Build.Description.PlayAfterPublish,Scegli chi può giocare al tuo gioco dopo la pubblicazione.
 Feature.Build.Description.PlaytestLatest,Stai testando la tua ultima versione. Pubblicala quando è pronta per essere giocata.
 Feature.Build.Description.PlaytestLocked,Puoi iniziare il playtest dopo aver creato il tuo primo gioco.
 Feature.Build.Description.PlaytesterAccess,Invita amici come early tester o modifica l'impostazione Pubblico del tuo gioco per consentire a più persone di giocare.
@@ -2644,6 +2648,7 @@ Feature.Build.Description.RatingAgreement,"Pubblicando, confermi che questa clas
 Feature.Build.Description.RequiredRobuxForAdvanced,"Hai bisogno di almeno {ROBUX} Robux per continuare a creare con il modello Avanzato. Puoi acquistarli, usare il modello predefinito oppure attendere che si ricarichi il credito gratuito."
 Feature.Build.Description.RequiredRobuxForDefault,Hai bisogno di almeno {ROBUX} Robux per continuare a creare. Puoi acquistarli o attendere che si ricarichino quelli gratuiti.
 Feature.Build.Description.RestoreLatest,Questa versione diventerà la tua ultima versione pubblicata.
+Feature.Build.Description.RestoreVersionConfirmation,Il tuo gioco tornerà alla versione {VERSION} del giorno {CREATED_DATE}. Puoi tornare a qualsiasi altra versione in qualsiasi momento.
 Feature.Build.Description.RevertToVersion,"Se annulli questa modifica, il tuo gioco tornerà a {VERSION}."
 Feature.Build.Description.ShareLatest,Condividi le modifiche apportate alla tua ultima versione.
 Feature.Build.Description.ShopButton,Mostra il pulsante Negozio nel tuo gioco.
@@ -2682,8 +2687,9 @@ Feature.Build.Header.AllVersions,Tutte le versioni
 Feature.Build.Header.Answers,Risposte
 Feature.Build.Header.ContentMaturity,Maturità contenuti
 Feature.Build.Header.CustomAnswer,Risposta personalizzata
-Feature.Build.Header.GameConfiguration,Vendite e annunci
+Feature.Build.Header.GameConfiguration,Vendite
 Feature.Build.Header.GameDetails,Dettagli del gioco
+Feature.Build.Header.MoreSettings,Altre impostazioni
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Annunci passati
 Feature.Build.Header.UpdateDetails,Aggiorna i dettagli
@@ -2751,6 +2757,7 @@ Feature.Build.Label.InternalSpec,Specifiche interne
 Feature.Build.Label.InternalTesting,Test interno
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,Limitata
+Feature.Build.Label.Listening,Ascolto in corso...
 Feature.Build.Label.Live,Pubblicato
 Feature.Build.Label.Loading,
 Feature.Build.Label.ManagedPricing,Prezzi gestiti
@@ -2976,7 +2983,7 @@ Feature.Build.Message.PublishExpandAudience,Pubblica per ampliare il tuo pubblic
 Feature.Build.Message.PublishNotReverted,La tua pubblicazione non è stata ripristinata. Riprova.
 Feature.Build.Message.PublishPromotionUpsell,Congratulazioni per la pubblicazione del tuo gioco! Hai {promotionCount} annunci gratuiti per aiutare più persone a trovarlo.
 Feature.Build.Message.PublishPromotionUpsellSingular,Congratulazioni per la pubblicazione del tuo gioco! Hai 1 annuncio gratuito per aiutare più persone a trovarlo.
-Feature.Build.Message.PublishedSuggestedRatingComing,Gioco pubblicato. A breve ti suggeriremo una valutazione da esaminare.
+Feature.Build.Message.PublishedSuggestedRatingComing,Gioco pubblicato. Ti faremo sapere se la tua valutazione dovesse cambiare.
 Feature.Build.Message.QuestionnaireNeeded,Questo gioco è stato modificato al di fuori di Build. Compila il questionario sui contenuti per pubblicarlo.
 Feature.Build.Message.ReadyToPlay,Il tuo gioco è pronto per essere giocato su Roblox!
 Feature.Build.Message.ResetHours,Si ripristina tra {HOURS} ore
@@ -3046,7 +3053,7 @@ Feature.Build.Title.FreeUsageReached,Limite di utilizzo gratuito di Build raggiu
 Feature.Build.Title.FriendsOnlyPlay,Solo gli amici possono giocare
 Feature.Build.Title.GameCreationDone,Creazione del gioco completata
 Feature.Build.Title.GamePass,Pass di gioco
-Feature.Build.Title.GenericError,Si è verificato un errore
+Feature.Build.Title.GenericError,
 Feature.Build.Title.GetUsers,Annunci
 Feature.Build.Title.InsufficientRobuxForModel,Non hai abbastanza Robux
 Feature.Build.Title.ManagedPricingAcknowledgement,Attivare i prezzi gestiti?
@@ -3067,6 +3074,7 @@ Feature.Build.Title.PromoteGameFreePlural,Hai {promotionCount} annunci gratuiti
 Feature.Build.Title.PromoteGameFreeSingular,Hai un annuncio gratuito
 Feature.Build.Title.PromoteGamePaid,Altri giocatori ti aspettano
 Feature.Build.Title.PushNotifications,Notifiche push
+Feature.Build.Title.RestoreVersionConfirmation,Ripristinare versione {VERSION}?
 Feature.Build.Title.RevertLastChange,Vuoi annullare l'ultima modifica?
 Feature.Build.Title.StopBuild,Vuoi interrompere questa richiesta?
 Feature.Build.Title.Subscription,Abbonamento
@@ -3491,7 +3499,6 @@ Feature.Chat.Action.Reply,Rispondi
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,Segnala utente
 Feature.Chat.Action.Save,
-Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,
 Feature.Chat.Action.Stay,
 Feature.Chat.Action.Translate,Traduci
@@ -3532,14 +3539,12 @@ Feature.Chat.Heading.PartyWithConnections,Party con gli amici
 Feature.Chat.Heading.PartyWithFriends,
 Feature.Chat.Heading.SafeChattingWithThisUser,Fai attenzione quando chatti con questa persona
 Feature.Chat.Heading.SafeChattingWithUsername,Fai attenzione quando chatti con {displayName}
-Feature.Chat.Heading.ShareGameToChat,Condividi l'esperienza per chattare
 Feature.Chat.Heading.UserInvitedYouToJoin,{combinedName} ti ha invitato a unirti
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,{combinedName} ti ha invitato a unirti a un gruppo
 Feature.Chat.Heading.YouWereInvitedToGroup,Hai ricevuto un invito a unirti al gruppo
 Feature.Chat.Label.AddFriends,
 Feature.Chat.Label.Available,Disponibile
 Feature.Chat.Label.Blocked,Bloccato
-Feature.Chat.Label.ByBuilder,Da {USERNAME}
 Feature.Chat.Label.ChatDetails,Dettagli della chat
 Feature.Chat.Label.ChatDisabled,Chat disabilitata
 Feature.Chat.Label.ChatGroupName,Nome chat di gruppo
@@ -3575,11 +3580,9 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,Rispondi a {DISPLAY_NAME}
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,Rispondi a te stesso/a
 Feature.Chat.Label.ReplyingToOthers,{DISPLAY_NAME} ha detto...
 Feature.Chat.Label.ReplyingToYourself,Hai detto...
-Feature.Chat.Label.SearchForFriendsAndChat,Cerca conversazioni
 Feature.Chat.Label.SearchFriends,Cerca amici
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,Seleziona per rimuovere
-Feature.Chat.Label.Sent,Inviato
 Feature.Chat.Label.SnoozePartyNotifications,Silenzia notifiche gruppo dell'esperienza per:
 Feature.Chat.Label.StartChatting,Inizia a chattare
 Feature.Chat.Label.SwipeToReplyTooltip,Scorri per rispondere
@@ -3633,9 +3636,7 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1} e {DISPLAY_NAME_2} stanno s
 Feature.Chat.PresetChat.Disclaimer,I messaggi rapidi consentono ai giocatori di tutte le età di coordinare la partita.
 Feature.Chat.Response.ChatNameFullyModerated,Il nome della chat del gruppo è stato moderato.
 Feature.Chat.Response.ChatNameFullyModerated.V2,Il nome del gruppo è stato moderato.
-Feature.Chat.Response.Failed,Fallito
 Feature.Chat.Response.NetworkError,Errore di rete
-Feature.Chat.Response.Sending,Invio
 Feature.Chat.RobloxConnectUnavailableWithUser,"Al momento, Roblox Connect non è disponibile per questo utente."
 Feature.Chat.Text.NoFriends,"Non hai ancora aggiunto nessun amico. Per iniziare, trova e aggiungi i tuoi amici su Roblox."
 Feature.Chat.Title.NewChat,Nuova chat
@@ -4511,6 +4512,7 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,Mostra dettagli
 Feature.Moments.Action.ShowMore,
+Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,Ritaglia video
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4622,6 +4624,11 @@ Feature.Moments.Label.MomentsOffTitle,Moments è disattivato
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,Ancora nessun commento
 Feature.Moments.Label.NonInfiniteScrollEndTitle,Ci sono altri Momenti da guardare
+Feature.Moments.Label.NotInterested.Boring,Noioso
+Feature.Moments.Label.NotInterested.Irrelevant,Non pertinente
+Feature.Moments.Label.NotInterested.Misleading,Fuorviante
+Feature.Moments.Label.NotInterested.Offensive,Offensivo
+Feature.Moments.Label.NotInterested.Other,
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Momento eliminato
@@ -4674,6 +4681,7 @@ Feature.Moments.Label.VoicePlaceholder,Scrivi ciò che vuoi che dica la tua voce
 Feature.Moments.Label.VoiceTimeoutBody,Tempo di generazione della voce fuori campo scaduto.
 Feature.Moments.Label.VoiceTooManyNumbersError,Lo script contiene troppi numeri
 Feature.Moments.Label.WriteComment,Scrivi un commento
+Feature.Moments.Placeholder.NotInterested.TellUsMore,Scrivi qui il tuo messaggio
 Feature.Moments.PostInsights.Stats,
 Feature.Moments.Reframe.Badge.Label,3D
 Feature.Moments.Reframe.Distance.Close,
@@ -4712,6 +4720,8 @@ Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,Vuoi interrompere la creazione del Momento?
 Feature.Moments.Title.MomentPosting,
 Feature.Moments.Title.MomentRemoved,Momento rimosso
+Feature.Moments.Title.NotInterested,Perché non ti interessa?
+Feature.Moments.Title.NotInterested.TellUsMore,Forniscici maggiori dettagli sul motivo
 Feature.Moments.Title.ReportPost,Segnala post
 Feature.Moments.Title.UnfollowConfirmationDialog,Non vuoi più seguire @{username}?
 Feature.Moments.Tooltip.PostInsightsBody,"Controlla le visualizzazioni, il tempo di visione e l'accoglienza del Momento da parte del tuo pubblico."
@@ -4909,6 +4919,7 @@ Feature.NotApproved.Label.AbuseType.BlockedContent,ContenutoBloccato
 Feature.NotApproved.Label.AbuseType.Bullying.Kids,Bullismo
 Feature.NotApproved.Label.AbuseType.Bullying.Note.Kids,Abbiamo trovato parole offensive nelle tue attività.
 Feature.NotApproved.Label.AbuseType.Chargeback,Storno di addebito
+Feature.NotApproved.Label.AbuseType.CheatAndExploits.V2,
 Feature.NotApproved.Label.AbuseType.CheatandExploits,Trucchi e sfruttamenti
 Feature.NotApproved.Label.AbuseType.ChildEndangerment,Pericolo per i minori
 Feature.NotApproved.Label.AbuseType.ChildEndangerment.V2,Sfruttamento minorile
@@ -4956,7 +4967,7 @@ Feature.NotApproved.Label.AbuseType.IrlDangerousActivities,IRL Attività Pericol
 Feature.NotApproved.Label.AbuseType.LoudEarbleeders,Grida
 Feature.NotApproved.Label.AbuseType.Malicious,Dannoso
 Feature.NotApproved.Label.AbuseType.MinorSwearing,Bestemmia minore
-Feature.NotApproved.Label.AbuseType.Misleading,Fuorviante
+Feature.NotApproved.Label.AbuseType.Misleading,
 Feature.NotApproved.Label.AbuseType.MisusingRobloxSystems,Usare Improprio Dei Sistemi Roblox
 Feature.NotApproved.Label.AbuseType.Nazis,Nazi
 Feature.NotApproved.Label.AbuseType.None,
@@ -5248,6 +5259,7 @@ Feature.Premium.Heading.GeneralError,
 Feature.Premium.Heading.ScaryModalTitle,
 Feature.Premium.Message.PleaseTryAgain,Per favore riprova.
 Feature.Premium.Message.SomethingWentWrong,
+Feature.PrivateServers.Action.AddAndInvite,Aggiungi e invita
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,Gratis con il piano Plus
 Feature.PrivateServers.Action.Generate,Genera

@@ -166,6 +166,7 @@ Authentication.AccountRecovery.Heading.PhoneNumberAdded,تمت إضافة رقم
 Authentication.AccountRecovery.Heading.ResetPassword,
 Authentication.AccountRecovery.Heading.RobloxAccountRecovery,استرداد حساب Roblox
 Authentication.AccountRecovery.Heading.SaveTwoStepMethod,هل ترغب في الاحتفاظ بطريقة التحقُّق بخطوتين الحالية؟
+Authentication.AccountRecovery.Heading.SomethingWentWrong,
 Authentication.AccountRecovery.Heading.TwoStepMethodAdded,تمت إضافة {value}
 Authentication.AccountRecovery.Heading.UpdateEmail,تحديث بريدك الإلكتروني
 Authentication.AccountRecovery.Heading.UseAnotherDevice,استخدام جهاز آخر
@@ -193,6 +194,8 @@ Authentication.AccountRecovery.Message.Error.AccountNotFound,لم يتم الع�
 Authentication.AccountRecovery.Message.Error.InvalidCode,كود غير صالح.
 Authentication.AccountRecovery.Message.Error.InvalidEmail,البريد الإلكتروني غير صالح.
 Authentication.AccountRecovery.Message.Error.InvalidPassword,كلمة المرور غير صالحة.
+Authentication.AccountRecovery.Message.Error.RecoveryNoLongerActive,حدثت مشكلة أثناء تحديث إعدادات الأمان في حسابك. راجعها في الإعدادات.
+Authentication.AccountRecovery.Message.Error.RestartRecovery,حدثت مشكلة أثناء إزالة التحقق بخطوتين. ابدأ عملية الاسترداد مرة أخرى.
 Authentication.AccountRecovery.Message.Error.TooManyRequests,تم تقديم عدد كبير جدًا من الطلبات. يُرجى إعادة المحاولة لاحقًا.
 Authentication.AccountRecovery.Message.Error.TryADifferentOne,جرّب طريقة اتصال أخرى.
 Authentication.AccountRecovery.MessagePasswordsDoNotMatch,كلمتا المرور غير متطابقتين.
@@ -2351,6 +2354,7 @@ Feature.Avatar.Title.SelectSet,تحديد المجموعة
 Feature.Avatar.Title.SingleDeleteOutfit,"هل تريد حذف ""{outfitName}""؟"
 Feature.Avatar.Title.TrendingItemWidget,عناصر دارجة
 Feature.Avatar.Title.TrendingLooksWidget,الأنماط الرائجة
+Feature.Avatar.Title.TrendingSearchWidget,المواضيع الرائجة
 Feature.Avatar.Title.UnsavedChanges,التغييرات غير محفوظة
 Feature.Avatar.Title.UpdateMakeupLook,هل تريد تحديث هذه الإطلالة؟
 Feature.Avatar.Title.YourTryOns,تجريباتك
@@ -2406,6 +2410,7 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,شراء
 Feature.Build.Action.BuyRobux,شراء عملات Robux
 Feature.Build.Action.Cancel,
+Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,نسخ النص
 Feature.Build.Action.Create,إنشاء إعلان
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2436,6 +2441,9 @@ Feature.Build.Action.Playtest,اختبار اللعب
 Feature.Build.Action.Preview,
 Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,نشر الإصدار الأحدث
+Feature.Build.Action.QueueEdit,
+Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueSendNow,الإرسال الآن
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,استعادة
 Feature.Build.Action.Resume,استئناف
@@ -2585,7 +2593,7 @@ Feature.Build.Description.NoMonetizationDeveloperProducts,منتجات المط�
 Feature.Build.Description.NoMonetizationPasses,تمنح التذاكر الأشخاص مزايا خاصة في لعبتك.
 Feature.Build.Description.NoMonetizationProducts,صِف عنصرًا تريد بيعه لبدء ربح عملات Robux.
 Feature.Build.Description.NoMonetizationSubscriptions,تمنح الاشتراكات الأشخاص مزايا في لعبتك كل شهر.
-Feature.Build.Description.PlayAfterPublish,اختر من يمكنه اللعب بعد نشر هذه التجربة.
+Feature.Build.Description.PlayAfterPublish,اختر من يمكنه تشغيل لعبتك بعد نشرها.
 Feature.Build.Description.PlaytestLatest,أنت تختبر اللعب على أحدث إصدار لديك. انشره عندما تكون جاهزًا ليلعبه الآخرون.
 Feature.Build.Description.PlaytestLocked,يمكنك بدء اختبار اللعب بعد إنشاء لعبتك الأولى.
 Feature.Build.Description.PlaytesterAccess,يمكنك دعوة الأصدقاء كمختبري لعب مبكرين أو تغيير إعدادات جمهور لعبتك للسماح لمزيد من الأشخاص باللعب.
@@ -2598,6 +2606,7 @@ Feature.Build.Description.RatingAgreement,من خلال النشر، فإنك ت
 Feature.Build.Description.RequiredRobuxForAdvanced,تحتاج إلى {ROBUX} من عملات Robux على الأقل لمواصلة الإنشاء باستخدام النموذج المتقدم. يمكنك أيضًا الرجوع إلى الوضع الافتراضي أو الانتظار حتى تتم إعادة تعيين استخدامك المجاني.
 Feature.Build.Description.RequiredRobuxForDefault,تحتاج إلى {ROBUX} من عملات Robux على الأقل لمواصلة الإنشاء، أو الانتظار حتى إعادة تعيين استخدامك المجاني.
 Feature.Build.Description.RestoreLatest,سيصبح هذا الإصدار أحدث إصدار منشور لك.
+Feature.Build.Description.RestoreVersionConfirmation,ستعود لعبتك إلى الإصدار {VERSION} بتاريخ {CREATED_DATE}. يمكنك التبديل إلى أي إصدار آخر في أي وقت.
 Feature.Build.Description.RevertToVersion,إذا تراجعت عن هذا التغيير، فستعود لعبتك إلى {VERSION}.
 Feature.Build.Description.ShareLatest,شارك التغييرات التي أُجريت على أحدث إصدار لديك.
 Feature.Build.Description.ShopButton,إظهار زر المتجر في لعبتك.
@@ -2636,8 +2645,9 @@ Feature.Build.Header.AllVersions,جميع الإصدارات
 Feature.Build.Header.Answers,الإجابات
 Feature.Build.Header.ContentMaturity,حساسية المحتوى
 Feature.Build.Header.CustomAnswer,إجابة مخصصة
-Feature.Build.Header.GameConfiguration,المبيعات والإعلانات
+Feature.Build.Header.GameConfiguration,المبيعات
 Feature.Build.Header.GameDetails,تفاصيل اللعبة
+Feature.Build.Header.MoreSettings,المزيد من الإعدادات
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,الإعلانات السابقة
 Feature.Build.Header.UpdateDetails,تحديث التفاصيل
@@ -2705,6 +2715,7 @@ Feature.Build.Label.InternalSpec,مواصفات داخلية
 Feature.Build.Label.InternalTesting,اختبار داخلي
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,محدودة
+Feature.Build.Label.Listening,جارٍ الاستماع...
 Feature.Build.Label.Live,منشورة
 Feature.Build.Label.Loading,
 Feature.Build.Label.ManagedPricing,التسعير المُدار
@@ -2734,6 +2745,8 @@ Feature.Build.Label.Private,خاص
 Feature.Build.Label.Public,عامّ
 Feature.Build.Label.PubliclyUnavailable,غير متاحة علنًا
 Feature.Build.Label.Published,
+Feature.Build.Label.QueueCount,{count} في الرتل
+Feature.Build.Label.QueuePaused,متوقف مؤقتًا
 Feature.Build.Label.Ready,جاهزة
 Feature.Build.Label.RegionalPricing,التسعير الإقليمي
 Feature.Build.Label.ResetsDaily,تتم إعادة التعيين يوميًا
@@ -2893,6 +2906,11 @@ Feature.Build.Message.FilesTrunatedSingular,أضفنا ملفًا واحدًا. 
 Feature.Build.Message.FilesTruncated,أضفنا {count} من الملفات. أضف الباقي في رسالتك التالية.
 Feature.Build.Message.FinishedTitle,انتهت عملية {TITLE}
 Feature.Build.Message.FriendsLoadFailed,تعذَّر تحميل الأصدقاء. حاول مرة أخرى.
+Feature.Build.Message.FtuxHintArtStyle,كيف تريد أن يبدو شكلها؟
+Feature.Build.Message.FtuxHintCoreLoop,ماذا يفعل اللاعبون؟
+Feature.Build.Message.FtuxHintGenre,ما نوع اللعبة التي تريد إنشاءها؟
+Feature.Build.Message.FtuxHintSend,أضف المزيد من التفاصيل، أو أرسلها عندما تكون جاهزًا.
+Feature.Build.Message.FtuxHintWorld,أين تدور أحداثها؟
 Feature.Build.Message.GameNotCreated,لم يتم إنشاء لعبتك. حاوِل مرة أخرى.
 Feature.Build.Message.GamePublishFailed,تعذَّر نشر لعبتك. حاول مرة أخرى.
 Feature.Build.Message.GameShared,تمت مشاركة اللعبة
@@ -3021,11 +3039,14 @@ Feature.Build.Title.PromoteGameFreePlural,لقد حصلت على {promotionCount
 Feature.Build.Title.PromoteGameFreeSingular,لقد حصلت على إعلان مجاني
 Feature.Build.Title.PromoteGamePaid,المزيد من اللاعبين في انتظارك
 Feature.Build.Title.PushNotifications,الإشعارات الفورية
+Feature.Build.Title.QueueTasks,المهام
+Feature.Build.Title.QueueTasksPaused,المهام (متوقفة مؤقتًا)
+Feature.Build.Title.RestoreVersionConfirmation,هل تريد استعادة الإصدار {VERSION}؟
 Feature.Build.Title.RevertLastChange,هل تريد التراجع عن آخر تغيير؟
 Feature.Build.Title.StopBuild,هل تريد إيقاف هذا الطلب؟
 Feature.Build.Title.Subscription,الاشتراك
 Feature.Build.Title.SuggestedRating,التصنيف المقترح: {displayName}
-Feature.Build.Title.Tasks,المهام
+Feature.Build.Title.Tasks,
 Feature.Build.Title.TurnActivity,النشاط
 Feature.Build.Title.UseYourAdCredits,استخدِم أرصدتك الإعلانية
 Feature.Build.Title.VersionHistory,سجل الإصدارات
@@ -3445,7 +3466,6 @@ Feature.Chat.Action.Reply,رد
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,الإبلاغ عن المستخدم
 Feature.Chat.Action.Save,
-Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,
 Feature.Chat.Action.Stay,
 Feature.Chat.Action.Translate,ترجم
@@ -3486,14 +3506,12 @@ Feature.Chat.Heading.PartyWithConnections,كوِّن فرقة مع الأصدق�
 Feature.Chat.Heading.PartyWithFriends,فرقة مع الأصدقاء
 Feature.Chat.Heading.SafeChattingWithThisUser,حافِظ على سلامتك أثناء الدردشة مع هذا الشخص
 Feature.Chat.Heading.SafeChattingWithUsername,حافِظ على سلامتك أثناء الدردشة مع {displayName}
-Feature.Chat.Heading.ShareGameToChat,شارك التجربة في الدردشة
 Feature.Chat.Heading.UserInvitedYouToJoin,تمت دعوتك من {combinedName} للانضمام إلى الدردشة
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,تمت دعوتك من {combinedName} للانضمام إلى مجموعة
 Feature.Chat.Heading.YouWereInvitedToGroup,لقد تلقيتَ دعوة للانضمام إلى المجموعة
 Feature.Chat.Label.AddFriends,
 Feature.Chat.Label.Available,متاحة
 Feature.Chat.Label.Blocked,محظور
-Feature.Chat.Label.ByBuilder,بواسطة {USERNAME}
 Feature.Chat.Label.ChatDetails,تفاصيل المحادثة
 Feature.Chat.Label.ChatDisabled,الدردشة معطّلة
 Feature.Chat.Label.ChatGroupName,اسم مجموعة الدردشة
@@ -3529,11 +3547,9 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,الرد على {DISPLAY_NAME}
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,رد على رسالتك
 Feature.Chat.Label.ReplyingToOthers,رسالة {DISPLAY_NAME} مفادها...
 Feature.Chat.Label.ReplyingToYourself,رسالتك مفادها…
-Feature.Chat.Label.SearchForFriendsAndChat,البحث عن محادثات
 Feature.Chat.Label.SearchFriends,البحث عن أصدقاء
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,اضغط للإزالة
-Feature.Chat.Label.Sent,مرسلة
 Feature.Chat.Label.SnoozePartyNotifications,كتم إشعارات الفرقة داخل التجربة لمدة:
 Feature.Chat.Label.StartChatting,ابدأ الدردشة
 Feature.Chat.Label.SwipeToReplyTooltip,اسحب للرد
@@ -3587,9 +3603,7 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1} و {DISPLAY_NAME_2} يكت�
 Feature.Chat.PresetChat.Disclaimer,تتيح العبارات السريعة للاعبين من جميع الأعمار تنسيق اللعب.
 Feature.Chat.Response.ChatNameFullyModerated,تم الإشراف على اسم مجموعة الدردشة.
 Feature.Chat.Response.ChatNameFullyModerated.V2,تم الإشراف على اسم المجموعة.
-Feature.Chat.Response.Failed,فشل
 Feature.Chat.Response.NetworkError,خطأ في الشبكة
-Feature.Chat.Response.Sending,جاري الإرسال
 Feature.Chat.RobloxConnectUnavailableWithUser,لا تتوفر ميزة Roblox Connect مع هذا المستخدم في الوقت الحالي.
 Feature.Chat.Text.NoFriends,لم تضف أي أصدقاء بعد. للبدء، ابحث عن أصدقائك على منصّة Roblox ثم أضفهم.
 Feature.Chat.Title.NewChat,دردشة جديدة
@@ -4465,6 +4479,7 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,
 Feature.Moments.Action.ShowMore,اعرض المزيد
+Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,قص الفيديو
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4576,6 +4591,11 @@ Feature.Moments.Label.MomentsOffTitle,"تم إيقاف تشغيل ميزة ""ا�
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,لا توجد أي تعليقات حتى الآن
 Feature.Moments.Label.NonInfiniteScrollEndTitle,هناك المزيد من اللحظات لمشاهدتها
+Feature.Moments.Label.NotInterested.Boring,مملة
+Feature.Moments.Label.NotInterested.Irrelevant,غير ذات صلة
+Feature.Moments.Label.NotInterested.Misleading,مضللة
+Feature.Moments.Label.NotInterested.Offensive,مسيئة
+Feature.Moments.Label.NotInterested.Other,أخرى
 Feature.Moments.Label.Overview,
 Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,تم حذف اللحظة
@@ -4628,6 +4648,7 @@ Feature.Moments.Label.VoicePlaceholder,اكتب ما تريد أن يقوله ت
 Feature.Moments.Label.VoiceTimeoutBody,انتهت المدة لإنشاء التعليق الصوتي.
 Feature.Moments.Label.VoiceTooManyNumbersError,يحتوي النص البرمجي على عدد كبير جدًا من الأرقام
 Feature.Moments.Label.WriteComment,اكتب تعليقًا
+Feature.Moments.Placeholder.NotInterested.TellUsMore,اكتب رسالتك هنا
 Feature.Moments.PostInsights.Stats,
 Feature.Moments.Reframe.Badge.Label,ثلاثي الأبعاد
 Feature.Moments.Reframe.Distance.Close,قريب
@@ -4666,6 +4687,8 @@ Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,هل تريد الخروج من إنشاء اللحظة؟
 Feature.Moments.Title.MomentPosting,جارٍ نشر لحظتك
 Feature.Moments.Title.MomentRemoved,تمت إزالة اللحظة
+Feature.Moments.Title.NotInterested,ما سبب عدم اهتمامك؟
+Feature.Moments.Title.NotInterested.TellUsMore,أخبرنا بمزيد من التفاصيل عن السبب
 Feature.Moments.Title.ReportPost,الإبلاغ عن المنشور
 Feature.Moments.Title.UnfollowConfirmationDialog,هل تريد إلغاء متابعة @{username}؟
 Feature.Moments.Tooltip.PostInsightsBody,تحقق من المشاهدات وزمن المشاهدة ومدى تفاعل جمهورك مع اللحظة.
@@ -4863,6 +4886,7 @@ Feature.NotApproved.Label.AbuseType.BlockedContent,المحتويات المحظ
 Feature.NotApproved.Label.AbuseType.Bullying.Kids,التنمّر
 Feature.NotApproved.Label.AbuseType.Bullying.Note.Kids,لقد عثرنا على كلمات مسيئة في نشاطك.
 Feature.NotApproved.Label.AbuseType.Chargeback,رد المبالغ المدفوعة
+Feature.NotApproved.Label.AbuseType.CheatAndExploits.V2,الغش
 Feature.NotApproved.Label.AbuseType.CheatandExploits,غش واستغلال
 Feature.NotApproved.Label.AbuseType.ChildEndangerment,تعريض الطفل للخطر
 Feature.NotApproved.Label.AbuseType.ChildEndangerment.V2,استغلال الأطفال
@@ -5204,6 +5228,7 @@ Feature.Premium.Heading.GeneralError,
 Feature.Premium.Heading.ScaryModalTitle,
 Feature.Premium.Message.PleaseTryAgain,يُرجى إعادة المحاولة.
 Feature.Premium.Message.SomethingWentWrong,
+Feature.PrivateServers.Action.AddAndInvite,إضافة ودعوة
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,مجانًا مع Plus
 Feature.PrivateServers.Action.Generate,
@@ -5666,7 +5691,7 @@ Feature.SettingsHub.Label.NoFriendsPageMessage,أضف أصدقاءك حتى تت
 Feature.SettingsHub.Label.NoFriendsScreen,أنشئ صداقات لكي تتمكن من دعوتهم للانضمام إليك.
 Feature.SettingsHub.Label.ReportComment,الرجاء شرح المشكلة بدقة لنتمكن من مساعدتك.
 Feature.SettingsHub.Label.SearchForFriendsPlaceholder.FriendsRename,
-Feature.SettingsHub.Label.Sending,
+Feature.SettingsHub.Label.Sending,جاري الإرسال
 Feature.SettingsHub.Prompt.AllowAccessToCamera,هل تريد السماح بالوصول إلى الكاميرا؟
 Feature.SettingsHub.Prompt.AllowAccessToContacts,هل تريد السماح بالوصول إلى جهات الاتصال؟
 Feature.SettingsHub.Prompt.NeedCameraAccess,بحاجة إلى الوصول إلى الكاميرا

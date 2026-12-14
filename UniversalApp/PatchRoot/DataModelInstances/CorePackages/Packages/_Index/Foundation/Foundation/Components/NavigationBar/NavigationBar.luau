@@ -2,13 +2,18 @@
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
+local AffixedEdgeModule = require(Foundation.Enums.AffixedEdge)
+local AffixedPortalModule = require(Foundation.Providers.Spatial.AffixedPortal)
 local DividerModule = require(Foundation.Components.Divider)
+local FlagsModule = require(Foundation.Utility.Flags)
 local NavigationBarActiveIndicatorModule = require(script.Parent.NavigationBarActiveIndicator)
 local NavigationBarTabModule = require(script.Parent.NavigationBarTab)
 local OrientationModule = require(Foundation.Enums.Orientation)
+local SpatialLayerModule = require(Foundation.Enums.SpatialLayer)
 local StateLayerAffordanceModule = require(Foundation.Enums.StateLayerAffordance)
 local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
+local SpatialSpecModule = require(Foundation.Providers.Spatial.spatialSpec)
 local UseNavigationBarVariantsModule = require(script.Parent.useNavigationBarVariants)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
@@ -17,11 +22,12 @@ local config = {
 	isDocked = true,
 	hasLabels = true,
 	testId = "--foundation-navigation-bar",
+	spatialLayer = SpatialLayerModule.Affixed,
 	orientation = OrientationModule.Horizontal
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), DashModule (copy), UseTokensModule (copy), UseNavigationBarVariantsModule (copy), OrientationModule (copy), NavigationBarActiveIndicatorModule (copy), NavigationBarTabModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), WithCommonPropsModule (copy), DividerModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), DashModule (copy), UseTokensModule (copy), UseNavigationBarVariantsModule (copy), OrientationModule (copy), NavigationBarActiveIndicatorModule (copy), NavigationBarTabModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), WithCommonPropsModule (copy), DividerModule (copy), FlagsModule (copy), AffixedPortalModule (copy), AffixedEdgeModule (copy), SpatialSpecModule (copy), SpatialLayerModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(WithDefaultsModuleResult.defaultActiveItemId or DashModule.get(WithDefaultsModuleResult.items, { 1, "id" }))
 	local UseStateResult1 = if WithDefaultsModuleResult.activeItemId == nil then UseStateResult else WithDefaultsModuleResult.activeItemId
@@ -83,12 +89,12 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			testId = `{WithDefaultsModuleResult.testId}--item-{Item.id}`
 		})
 	end)
+	local Element1 = nil
 	
 	if NoIsDocked then
 		local CountItems = #WithDefaultsModuleResult.items
 		local NewCountItems = CountItems * (UseTokensModuleResult.Size.Size_2400 - 2 * Size200) + math.max(CountItems - 1, 0) * UseTokensModuleResult.Size.Size_150 + UseTokensModuleResult.Padding.Medium * 2
-		
-		return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
+		Element1 = ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
 			tag = UseNavigationBarVariantsModuleResult.container.tag,
 			ref = Ref
 		}), {
@@ -111,7 +117,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			})
 		})
 	else
-		return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
+		Element1 = ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
 			tag = UseNavigationBarVariantsModuleResult.container.tag,
 			backgroundStyle = UseNavigationBarVariantsModuleResult.container.backgroundStyle,
 			onActivated = DashModule.noop,
@@ -129,4 +135,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			}, MapResult)
 		})
 	end
+	return if FlagsModule.FoundationSpatialModelV2 then ReactModule.createElement(AffixedPortalModule, {
+		edge = if IsOrientationMatch then AffixedEdgeModule.End else AffixedEdgeModule.Bottom,
+		order = SpatialSpecModule.AFFIXED_ORDER.Chrome,
+		isAffixed = WithDefaultsModuleResult.spatialLayer == SpatialLayerModule.Affixed,
+		testId = WithDefaultsModuleResult.testId
+	}, Element1) else Element1
 end))
