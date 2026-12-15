@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "e552a670-72a8-9791-6527-50e1717c6c63")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "a7a88e2e-7208-3bc1-b919-d75690d8623d")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 602635, a => {
@@ -6276,6 +6276,29 @@
         },
         e4 = a => {
             let {
+                label: b,
+                onClick: d,
+                analyticsChat: e
+            } = a, {
+                translate: f
+            } = (0, aR.A)(), g = e && f("Heading.AskAssistant") || b, h = c.default.createElement(k.f, {
+                color: "secondary",
+                size: "medium",
+                "aria-label": g,
+                onClick: d
+            }, c.default.createElement(a6.f, {
+                name: "icon-regular-nebula"
+            }));
+            return e ? c.default.createElement(a7.W, {
+                title: g,
+                position: "bottom-center"
+            }, c.default.createElement(a7.y, {
+                asChild: !0
+            }, h)) : h
+        },
+        e5 = (0, aR.K)(e4, ["CreatorDashboard.AnalyticsAssistant"]),
+        e6 = a => {
+            let {
                 user: b
             } = a, {
                 translate: d
@@ -6289,11 +6312,8 @@
                 analyticsAssistantChatUniverseId: h,
                 sendEvent: i
             } = bv();
-            return b && (null != g || bI.includes(f)) ? c.default.createElement(k.f, {
-                color: "secondary",
-                size: "medium",
-                "aria-label": d("Heading.Assistant"),
-                onClick: () => {
+            if (!b || null == g && !bI.includes(f)) return null;
+            let j = () => {
                     if (null != g) {
                         let a;
                         i({
@@ -6308,12 +6328,18 @@
                         return
                     }
                     aP.default.push(e)
-                }
-            }, c.default.createElement(a6.f, {
-                name: "icon-regular-nebula"
-            })) : null
+                },
+                k = d("Heading.Assistant");
+            return null != g ? c.default.createElement(e5, {
+                analyticsChat: !0,
+                label: k,
+                onClick: j
+            }) : c.default.createElement(e4, {
+                label: k,
+                onClick: j
+            })
         },
-        e5 = a => {
+        e7 = a => {
             let {
                 text: b,
                 onSelect: d,
@@ -6334,7 +6360,7 @@
                 ...g
             }) : c.default.createElement(a1.d, g))
         },
-        e6 = (a, b) => {
+        e8 = (a, b) => {
             let c = {
                 ...a
             };
@@ -6347,27 +6373,27 @@
             return c
         };
 
-    function e7(a, b) {
+    function e9(a, b) {
         var c;
         let d = d3;
-        return a && (d = null != (c = er.get(a)) ? c : d3), e6(d, b).href
+        return a && (d = null != (c = er.get(a)) ? c : d3), e8(d, b).href
     }
-    let e8 = "creatorHubSwitchedAccounts",
-        e9 = "RBXASBlob",
-        fa = "RBXASBlobSynced";
-    var fb = ((cw = {}).CheckLoaded = "checkLoadedRequest", cw.ReadLocalStorage = "readLocalStorageRequest", cw.SetLocalStorage = "setLocalStorageRequest", cw),
-        fc = ((cx = {}).Loaded = "loaded", cx.LocalStorageValue = "localStorageValue", cx.SetLocalStorageValueAck = "setLocalStorageValueAck", cx);
-    class fd extends Error {
+    let fa = "creatorHubSwitchedAccounts",
+        fb = "RBXASBlob",
+        fc = "RBXASBlobSynced";
+    var fd = ((cw = {}).CheckLoaded = "checkLoadedRequest", cw.ReadLocalStorage = "readLocalStorageRequest", cw.SetLocalStorage = "setLocalStorageRequest", cw),
+        fe = ((cx = {}).Loaded = "loaded", cx.LocalStorageValue = "localStorageValue", cx.SetLocalStorageValueAck = "setLocalStorageValueAck", cx);
+    class ff extends Error {
         constructor(a, c) {
             super("Operation: ".concat(a, " timed out after ").concat(c, " ms.")), (0, b._)(this, "operation", void 0), this.name = "TimeoutError", this.operation = a
         }
     }
 
-    function fe(a, b) {
+    function fg(a, b) {
         let c = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 2e4;
         return new Promise((d, e) => {
             let f, g = setTimeout(() => {
-                null == f || f(), e(new fd(a, c))
+                null == f || f(), e(new ff(a, c))
             }, c);
             b({
                 onSuccess: a => {
@@ -6382,15 +6408,15 @@
             })
         })
     }
-    let ff = (a, b) => "https://www.".concat(bK(a, b)),
-        fg = (a, b) => {
+    let fh = (a, b) => "https://www.".concat(bK(a, b)),
+        fi = (a, b) => {
             if (document) {
                 let d = document.getElementById("account-switcher-frame");
                 if (null === d) {
                     var c;
                     let d;
                     return {
-                        accountSwitcherFrame: ((d = document.createElement("iframe")).id = "account-switcher-frame", d.style.cssText = "position: fixed; top: 0; left: 0; width: 0; height: 0; border: none;", d.src = "".concat(ff(a, b), "/account-switcher/iframe"), d.sandbox = "allow-scripts allow-same-origin allow-popups", (null == (c = document) ? void 0 : c.body) ? document.body.appendChild(d) : null),
+                        accountSwitcherFrame: ((d = document.createElement("iframe")).id = "account-switcher-frame", d.style.cssText = "position: fixed; top: 0; left: 0; width: 0; height: 0; border: none;", d.src = "".concat(fh(a, b), "/account-switcher/iframe"), d.sandbox = "allow-scripts allow-same-origin allow-popups", (null == (c = document) ? void 0 : c.body) ? document.body.appendChild(d) : null),
                         wasCreated: !0
                     }
                 }
@@ -6405,13 +6431,13 @@
             }
         };
 
-    function fh(a, b, c, d) {
+    function fj(a, b, c, d) {
         var e;
-        null == a || null == (e = a.contentWindow) || e.postMessage(d, ff(b, c))
+        null == a || null == (e = a.contentWindow) || e.postMessage(d, fh(b, c))
     }
 
-    function fi(a, b, c, d, e) {
-        let f = ff(b, c),
+    function fk(a, b, c, d, e) {
+        let f = fh(b, c),
             g = null == a ? void 0 : a.contentWindow,
             h = a => {
                 if (a.origin !== f || a.source !== g) return;
@@ -6423,70 +6449,70 @@
             };
         return window.addEventListener("message", h), h
     }
-    async function fj(a, b) {
+    async function fl(a, b) {
         let {
             accountSwitcherFrame: c,
             wasCreated: d
-        } = fg(a, b);
-        return d ? fe("checkAccountSwitcherFrameReady", d => {
+        } = fi(a, b);
+        return d ? fg("checkAccountSwitcherFrameReady", d => {
             let {
                 onSuccess: e,
                 onTimeout: f
-            } = d, g = fi(c, a, b, fc.Loaded, (a, b) => {
+            } = d, g = fk(c, a, b, fe.Loaded, (a, b) => {
                 window.removeEventListener("message", b), e(c)
             });
             f(() => {
                 window.removeEventListener("message", g)
-            }), fh(c, a, b, {
-                msg: fb.CheckLoaded
+            }), fj(c, a, b, {
+                msg: fd.CheckLoaded
             })
         }) : c
     }
-    async function fk(a, b) {
-        let c = await fj(a, b);
-        return fe("readRBXASBlob", d => {
+    async function fm(a, b) {
+        let c = await fl(a, b);
+        return fg("readRBXASBlob", d => {
             let {
                 onSuccess: e,
                 onTimeout: f
-            } = d, g = fi(c, a, b, fc.LocalStorageValue, (a, b) => {
-                if (a.key === e9) {
+            } = d, g = fk(c, a, b, fe.LocalStorageValue, (a, b) => {
+                if (a.key === fb) {
                     let c = null !== a.value ? a.value.replaceAll('"', "") : "";
                     window.removeEventListener("message", b), e(c)
                 }
             });
             f(() => {
                 window.removeEventListener("message", g)
-            }), fh(c, a, b, {
-                msg: fb.ReadLocalStorage,
-                key: e9
+            }), fj(c, a, b, {
+                msg: fd.ReadLocalStorage,
+                key: fb
             })
         })
     }
-    async function fl(a, b, c) {
-        let d = await fj(a, b);
-        return fe("syncRBXASBlob", e => {
+    async function fn(a, b, c) {
+        let d = await fl(a, b);
+        return fg("syncRBXASBlob", e => {
             let {
                 onSuccess: f,
                 onTimeout: g
-            } = e, h = !1, i = !1, j = fi(d, a, b, fc.SetLocalStorageValueAck, (a, b) => {
-                a.key === e9 ? h = !0 : a.key === fa && (i = !0), h && i && (window.removeEventListener("message", b), f())
+            } = e, h = !1, i = !1, j = fk(d, a, b, fe.SetLocalStorageValueAck, (a, b) => {
+                a.key === fb ? h = !0 : a.key === fc && (i = !0), h && i && (window.removeEventListener("message", b), f())
             });
             g(() => {
                 window.removeEventListener("message", j)
-            }), fh(d, a, b, {
-                msg: fb.SetLocalStorage,
-                key: e9,
+            }), fj(d, a, b, {
+                msg: fd.SetLocalStorage,
+                key: fb,
                 value: '"'.concat(c, '"')
-            }), fh(d, a, b, {
-                msg: fb.SetLocalStorage,
-                key: fa,
+            }), fj(d, a, b, {
+                msg: fd.SetLocalStorage,
+                key: fc,
                 value: "true"
             })
         })
     }
-    let fm = "accountSwitcher_";
+    let fo = "accountSwitcher_";
 
-    function fn() {
+    function fp() {
         let {
             target: a,
             robloxEnvironment: b
@@ -6498,9 +6524,9 @@
         })), [a, b])
     }
 
-    function fo(a) {
+    function fq(a) {
         var b;
-        let c = fn(),
+        let c = fp(),
             {
                 user: d,
                 isFetched: e
@@ -6512,21 +6538,21 @@
         return (0, aT.f)({
             enabled: (null == a ? void 0 : a.enabled) && e && null !== d,
             queryFn: async () => {
-                let a = await fk(f, g),
+                let a = await fm(f, g),
                     b = await c.accountSwitchGetLoggedInUsersMetadata({
                         post: {
                             encryptedUsersDataBlob: a,
                             removeInvalidActiveUser: !1
                         }
                     });
-                return b.encryptedUsersDataBlob && a !== b.encryptedUsersDataBlob && await fl(f, g, b.encryptedUsersDataBlob), b
+                return b.encryptedUsersDataBlob && a !== b.encryptedUsersDataBlob && await fn(f, g, b.encryptedUsersDataBlob), b
             },
-            queryKey: ["".concat(fm, "getLoggedInUsersMetadata")],
+            queryKey: ["".concat(fo, "getLoggedInUsersMetadata")],
             retry: null == a ? void 0 : a.retry,
             staleTime: null != (b = null == a ? void 0 : a.staleTime) ? b : 1e4
         })
     }
-    let fp = a => {
+    let fr = a => {
             var b, d, e, f;
             let {
                 isLoaded: g,
@@ -6547,7 +6573,7 @@
                 variables: t
             } = function(a, b) {
                 let c = (0, aW.d)(),
-                    d = fn(),
+                    d = fp(),
                     {
                         translate: e
                     } = (0, aR.A)(),
@@ -6557,10 +6583,10 @@
                         environment: h,
                         sendEvent: i
                     } = bv(),
-                    [, j] = (0, aS._)(e8, null);
+                    [, j] = (0, aS._)(fa, null);
                 return (0, aV.f)({
                     mutationFn: async a => {
-                        let b = await fk(g, h),
+                        let b = await fm(g, h),
                             c = await d.accountSwitch({
                                 post: {
                                     ...a,
@@ -6569,7 +6595,7 @@
                             });
                         if (!c.encryptedUsersDataBlob) throw Error("Switch accounts failed: encryptedUsersDataBlob was null");
                         if (c.errors && c.errors.length > 0) throw Error("Switch accounts failed: ".concat(c.errors.map(a => "Error code ".concat(a.code, ": ").concat(a.message)).join(", ")));
-                        return await fl(g, h, c.encryptedUsersDataBlob), {
+                        return await fn(g, h, c.encryptedUsersDataBlob), {
                             ...c,
                             encryptedUsersDataBlob: c.encryptedUsersDataBlob
                         }
@@ -6599,7 +6625,7 @@
                             title: e("Message.AccountSwitchFailed"),
                             isError: !0
                         }), c.resetQueries({
-                            queryKey: ["".concat(fm, "getLoggedInUsersMetadata")]
+                            queryKey: ["".concat(fo, "getLoggedInUsersMetadata")]
                         })
                     },
                     onSuccess: (a, b) => {
@@ -6624,18 +6650,18 @@
                             switchedFromUserId: Number(b.switchedFromUserId),
                             switchedToUserId: Number(b.switchedToUserId)
                         }), setTimeout(() => {
-                            window.open(e7(f, window.location.origin), "_self")
+                            window.open(e9(f, window.location.origin), "_self")
                         }, 100)
                     },
-                    mutationKey: ["".concat(fm, "useSwitchAccounts")]
+                    mutationKey: ["".concat(fo, "useSwitchAccounts")]
                 })
             }(i, j), {
                 data: u,
                 isSuccess: v,
                 error: w
-            } = fo({
+            } = fq({
                 enabled: g && h
-            }), [x, y] = (0, c.useState)(!1), z = r || s, A = "https://www.".concat(bK(m, o), "/login?returnUrl=").concat(encodeURIComponent(e7(l, window.location.origin))), B = null != (b = null == u || null == (e = u.loggedInUsersMetadata) ? void 0 : e.map(a => a.userId).sort((a, b) => Number(null != a ? a : 0) - Number(null != b ? b : 0)).join(",")) ? b : "";
+            }), [x, y] = (0, c.useState)(!1), z = r || s, A = "https://www.".concat(bK(m, o), "/login?returnUrl=").concat(encodeURIComponent(e9(l, window.location.origin))), B = null != (b = null == u || null == (e = u.loggedInUsersMetadata) ? void 0 : e.map(a => a.userId).sort((a, b) => Number(null != a ? a : 0) - Number(null != b ? b : 0)).join(",")) ? b : "";
             (0, c.useEffect)(() => {
                 h && w && (p((a => {
                     let {
@@ -6797,7 +6823,7 @@
                 "data-testid": "add-account-button"
             }, k("Action.AddAccount")))))
         },
-        fq = a => {
+        fs = a => {
             let {
                 config: b,
                 setConfig: d
@@ -6814,13 +6840,13 @@
                 title: e
             })
         },
-        fr = () => {
+        ft = () => {
             var a;
             if (!window.navigator) return !1;
             let b = null != (a = window.navigator.userAgent) ? a : "";
             return /RobloxApp\/|ROBLOX\s+\w+\s+App/i.test(b)
         },
-        fs = a => {
+        fu = a => {
             var b;
             let {
                 desktopDropdownContent: d,
@@ -6860,7 +6886,7 @@
                     await t()
                 } catch (a) {}
                 h && h(), j(!1)
-            }, [t, h, s, j]), A = !fr();
+            }, [t, h, s, j]), A = !ft();
             return c.default.createElement(a1.k, {
                 size: "Medium",
                 className: "min-width-[260px]"
@@ -6869,25 +6895,25 @@
                     username: null != (b = null == u ? void 0 : u.name) ? b : ""
                 }),
                 disabled: !0
-            }), c.default.createElement(e5, {
+            }), c.default.createElement(e7, {
                 text: o("Heading.Settings"),
                 onSelect: w,
                 href: v
-            })), c.default.createElement(a1.Z, null), d && d.length > 0 && c.default.createElement(c.default.Fragment, null, c.default.createElement(a1.T, null, d), c.default.createElement(a1.Z, null)), c.default.createElement(a1.T, null, c.default.createElement(e5, {
+            })), c.default.createElement(a1.Z, null), d && d.length > 0 && c.default.createElement(c.default.Fragment, null, c.default.createElement(a1.T, null, d), c.default.createElement(a1.Z, null)), c.default.createElement(a1.T, null, c.default.createElement(e7, {
                 key: "CopyUserId",
                 text: o("Action.CopyUserId"),
                 onSelect: x
-            }), g && (!e || f) ? c.default.createElement(e5, {
+            }), g && (!e || f) ? c.default.createElement(e7, {
                 key: "SwitchAccounts",
                 text: o("Action.SwitchAccounts"),
                 onSelect: y
-            }) : null), A && c.default.createElement(c.default.Fragment, null, c.default.createElement(a1.Z, null), c.default.createElement(a1.T, null, c.default.createElement(e5, {
+            }) : null), A && c.default.createElement(c.default.Fragment, null, c.default.createElement(a1.Z, null), c.default.createElement(a1.T, null, c.default.createElement(e7, {
                 key: "LogOut",
                 text: o("Action.LogOut"),
                 onSelect: z
             }))))
         },
-        ft = a => {
+        fv = a => {
             let {
                 isOpen: b,
                 switchedFromUserId: d,
@@ -6963,8 +6989,8 @@
                 "data-testid": "refresh-dialog-button"
             }, f("Action.Ok")))))
         },
-        fu = "flex justify-center items-center min-width-1900 min-height-1200",
-        fv = a => {
+        fw = "flex justify-center items-center min-width-1900 min-height-1200",
+        fx = a => {
             var b;
             let {
                 desktopDropdownContent: d,
@@ -7013,7 +7039,7 @@
             })({
                 enabled: l && null !== k && "Forum" !== h,
                 refetchOnWindowFocus: !0
-            }), o = !fr() && !(() => {
+            }), o = !ft() && !(() => {
                 var a;
                 if (!window.navigator) return !1;
                 let b = null != (a = window.navigator.userAgent) ? a : "",
@@ -7039,24 +7065,24 @@
                     let {
                         accountSwitcherFrame: c,
                         wasCreated: e
-                    } = fg(b, d);
-                    fi(c, b, d, fc.Loaded, (a, b) => {
+                    } = fi(b, d);
+                    fk(c, b, d, fe.Loaded, (a, b) => {
                         let {
                             enabled: c
                         } = a;
                         f(!0), h(c), window.removeEventListener("message", b)
-                    }), e || fh(c, b, d, {
-                        msg: fb.CheckLoaded
+                    }), e || fj(c, b, d, {
+                        msg: fd.CheckLoaded
                     })
                 }, [a, b, d]), {
                     isLoaded: e,
                     isEnabled: g
                 }
             }(o && r);
-            fo({
+            fq({
                 enabled: o && t
             });
-            let [v, w] = (0, c.useState)(void 0), [x, y] = (0, c.useState)(0), [z, A] = (0, c.useState)(!1), [B, C] = (0, aS._)(e8, null), D = !l || z;
+            let [v, w] = (0, c.useState)(void 0), [x, y] = (0, c.useState)(0), [z, A] = (0, c.useState)(!1), [B, C] = (0, aS._)(fa, null), D = !l || z;
             (0, c.useEffect)(() => {
                 l && n && (null == k ? void 0 : k.id) !== (null == m ? void 0 : m.id) && y(2)
             }, [null == m ? void 0 : m.id, n, l, null == k ? void 0 : k.id]), (0, c.useEffect)(() => {
@@ -7078,31 +7104,31 @@
                     a && (i(cK), s(!0)), q(a)
                 }, [i]);
             return D ? c.default.createElement("div", {
-                className: fu
+                className: fw
             }, c.default.createElement(ba.f, {
                 ariaLabel: "Loading Navigation",
                 variant: "Indeterminate",
                 size: "Medium"
             })) : null === k ? c.default.createElement("div", {
-                className: fu
+                className: fw
             }, c.default.createElement(a5.f, {
                 size: "Large",
                 variant: "Utility",
                 onClick: () => j()
-            }, g("Action.LogIn"))) : c.default.createElement(c.default.Fragment, null, c.default.createElement(fq, {
+            }, g("Action.LogIn"))) : c.default.createElement(c.default.Fragment, null, c.default.createElement(fs, {
                 config: v,
                 setConfig: w
-            }), c.default.createElement(fp, {
+            }), c.default.createElement(fr, {
                 isLoaded: t,
                 isOpen: 1 === x,
                 setIsOpen: E,
                 setSnackbarConfig: w
-            }), c.default.createElement(ft, {
+            }), c.default.createElement(fv, {
                 isOpen: 2 === x,
                 switchedFromUserId: k.id,
                 switchedToUserId: null == m ? void 0 : m.id
             }), c.default.createElement("div", {
-                className: fu
+                className: fw
             }, c.default.createElement(a3.V, {
                 open: p,
                 onOpenChange: G
@@ -7122,7 +7148,7 @@
                 align: "end",
                 ariaLabel: g("Label.NavigationMenu"),
                 onKeyDown: F
-            }, c.default.createElement(fs, {
+            }, c.default.createElement(fu, {
                 desktopDropdownContent: d,
                 isAccountSwitcherFrameLoaded: t,
                 isAccountSwitcherEnabled: u,
@@ -7134,7 +7160,7 @@
                 setSnackbarConfig: w
             })))))
         },
-        fw = a => {
+        fy = a => {
             let {
                 menuItems: b,
                 onLogout: d
@@ -7144,19 +7170,19 @@
                     onClick: d,
                     label: e
                 } = a;
-                return c.default.createElement(e5, {
+                return c.default.createElement(e7, {
                     key: b,
                     text: e,
                     onSelect: d,
                     href: b
                 })
             });
-            return c.default.createElement(fv, {
+            return c.default.createElement(fx, {
                 desktopDropdownContent: e,
                 onLogout: d
             })
         },
-        fx = (0, f.f)()(a => ({
+        fz = (0, f.f)()(a => ({
             header: {
                 fontSize: "24px",
                 fontWeight: 600,
@@ -7200,7 +7226,7 @@
                 marginLeft: "0px"
             }
         })),
-        fy = [{
+        fA = [{
             path: "https://www.roblox.com/info/terms",
             title: "Label.Terms"
         }, {
@@ -7213,16 +7239,16 @@
             path: "https://www.roblox.com/info/help",
             title: "Label.Support"
         }],
-        fz = [...fy, {
+        fB = [...fA, {
             path: "https://en.help.roblox.com/hc/de/articles/4401758349844-Impressum",
             title: "Label.Impressum"
         }],
-        fA = {
+        fC = {
             path: "https://www.youtube.com/@RobloxCreators",
             title: "YouTube",
             icon: av.f
         },
-        fB = [{
+        fD = [{
             path: "https://x.com/Roblox",
             title: "X",
             icon: ar.f
@@ -7238,8 +7264,8 @@
             path: "https://www.instagram.com/roblox/",
             title: "Instagram",
             icon: au.f
-        }, fA],
-        fC = (0, f.f)()(a => ({
+        }, fC],
+        fE = (0, f.f)()(a => ({
             root: {
                 backgroundColor: a.palette.surface[0],
                 width: "100%",
@@ -7298,9 +7324,9 @@
             }
         }));
 
-    function fD() {}
+    function fF() {}
 
-    function fE(a) {
+    function fG(a) {
         let {
             className: b,
             behavior: d,
@@ -7326,7 +7352,7 @@
                 social: u
             },
             cx: v
-        } = fC();
+        } = fE();
         return c.default.createElement(h.f, {
             classes: {
                 root: v(o, b)
@@ -7346,7 +7372,7 @@
             copyrightYear: "".concat((0, bk.O)())
         })), c.default.createElement(h.f, {
             className: t
-        }, ((null == d ? void 0 : d.showGermanyOnlyLink) === !0 ? fz : fy).reduce((a, b, d, e) => {
+        }, ((null == d ? void 0 : d.showGermanyOnlyLink) === !0 ? fB : fA).reduce((a, b, d, e) => {
             let {
                 path: h,
                 title: i
@@ -7372,7 +7398,7 @@
             color: "secondary"
         }, "·"), e))), c.default.createElement(h.f, {
             className: u
-        }, fB.map(a => {
+        }, fD.map(a => {
             let {
                 path: b,
                 title: e,
@@ -7399,10 +7425,10 @@
             avatar: c.default.createElement(n.f, {
                 alt: "language"
             }, c.default.createElement(P.f, null)),
-            onClick: fD
+            onClick: fF
         })))))
     }
-    let fF = [{
+    let fH = [{
             title: "Label.CreatorHub",
             links: [{
                 path: "https://create.roblox.com",
@@ -7481,7 +7507,7 @@
                 title: "Heading.Licenses"
             }]
         }],
-        fG = (0, f.f)()(a => ({
+        fI = (0, f.f)()(a => ({
             root: {
                 backgroundColor: a.palette.surface[0],
                 width: "100%",
@@ -7505,7 +7531,7 @@
             }
         }));
 
-    function fH(a) {
+    function fJ(a) {
         let {
             className: b
         } = a, {
@@ -7519,10 +7545,10 @@
                 accordion: j
             },
             cx: k
-        } = fG(), l = (0, c.useMemo)(() => (null == e ? void 0 : e.includes("Store")) ? fF.map(a => ({
+        } = fI(), l = (0, c.useMemo)(() => (null == e ? void 0 : e.includes("Store")) ? fH.map(a => ({
             ...a,
             links: a.links.filter(a => "Heading.Store" !== a.title)
-        })) : fF, [e]), n = (0, m.f)(a => a.breakpoints.down("Medium"));
+        })) : fH, [e]), n = (0, m.f)(a => a.breakpoints.down("Medium"));
         return c.default.createElement(h.f, {
             classes: {
                 root: k(f, b)
@@ -7586,7 +7612,7 @@
             }))
         })))
     }
-    class fI extends aY._ {
+    class fK extends aY._ {
         async loadBehavior(a) {
             return (await this.request({
                 path: "/v1/bundles/".concat(a),
@@ -7603,11 +7629,11 @@
             }))
         }
     }
-    let fJ = {
+    let fL = {
             showGermanyOnlyLink: !1
         },
-        fK = aR.v.German,
-        fL = (0, f.f)()(a => ({
+        fM = aR.v.German,
+        fN = (0, f.f)()(a => ({
             root: {
                 display: "flex",
                 flexDirection: "column",
@@ -7650,7 +7676,7 @@
                 zIndex: a.zIndex.mobileStepper
             }
         })),
-        fM = c.default.forwardRef((a, b) => {
+        fO = c.default.forwardRef((a, b) => {
             let {
                 children: d,
                 stickyContent: e,
@@ -7671,7 +7697,7 @@
                     let {
                         target: a,
                         robloxEnvironment: b
-                    } = bv(), d = (0, c.useMemo)(() => new fI(bU("guac-v2", a, b)), [b, a]);
+                    } = bv(), d = (0, c.useMemo)(() => new fK(bU("guac-v2", a, b)), [b, a]);
                     return (0, aT.f)({
                         queryKey: ["guac", "loadBehavior"],
                         queryFn: () => d.loadBehavior("creator-hub-footer-link")
@@ -7695,7 +7721,7 @@
                 })();
                 return (0, c.useMemo)(() => {
                     let c = ["Documentation", "Assistant"].includes(a) ? b.creatorSettings : d.accountSettings,
-                        i = fA.path;
+                        i = fC.path;
                     if (f && h) return {
                         showGermanyOnlyLink: !0,
                         youTubeLink: i,
@@ -7712,11 +7738,11 @@
                         return {
                             settingsLink: c,
                             youTubeLink: i,
-                            showGermanyOnlyLink: void 0 !== a && (0, aR.a)(a) === fK
+                            showGermanyOnlyLink: void 0 !== a && (0, aR.a)(a) === fM
                         }
                     }
                     return {
-                        ...fJ,
+                        ...fL,
                         youTubeLink: i,
                         settingsLink: c
                     }
@@ -7729,7 +7755,7 @@
                     sticky: o,
                     banner: p
                 }
-            } = fL(), {
+            } = fN(), {
                 classes: {
                     scroll: q
                 }
@@ -7753,16 +7779,19 @@
                 classes: {
                     root: n
                 }
-            }, d), f && c.default.createElement(fH, null), c.default.createElement(fE, {
+            }, d), f && c.default.createElement(fJ, null), c.default.createElement(fG, {
                 behavior: k,
                 additionalLinks: j
             }))
         });
-    fM.displayName = "PageContent";
-    let fN = (0, f.f)()(() => ({
+    fO.displayName = "PageContent";
+    let fP = (0, f.f)()(() => ({
             container: {
                 display: "grid",
                 height: "100vh",
+                "@supports (height: 100dvh)": {
+                    height: "100dvh"
+                },
                 width: "100vw",
                 overflow: "hidden",
                 gridTemplateAreas: '\n      "'.concat(bx, " ").concat(by, '"\n      "').concat(bx, " ").concat(bz, '"\n    '),
@@ -7770,14 +7799,14 @@
                 gridTemplateColumns: "auto 1fr"
             }
         })),
-        fO = a => {
+        fQ = a => {
             let {
                 children: b
             } = a, {
                 classes: {
                     container: e
                 }
-            } = fN(), f = (0, d.usePathname)(), {
+            } = fP(), f = (0, d.usePathname)(), {
                 drawerVariant: g,
                 setPrimaryRailOpen: i,
                 setAllToolsOpen: j
@@ -7790,7 +7819,7 @@
                 }
             }, b)
         },
-        fP = a => {
+        fR = a => {
             let {
                 children: b
             } = a, {
@@ -7804,20 +7833,20 @@
                 robloxSiteDomain: j,
                 currentProduct: h,
                 creatorHubSearchIxpParams: i
-            }, c.default.createElement(e.c, null, c.default.createElement(fO, null, c.default.createElement(d ? e.l : e.d, null), b)))
+            }, c.default.createElement(e.c, null, c.default.createElement(fQ, null, c.default.createElement(d ? e.l : e.d, null), b)))
         },
-        fQ = a => {
+        fS = a => {
             let {
                 children: b
             } = a;
-            return c.default.createElement(c_, null, c.default.createElement(ce, null, c.default.createElement(fP, null, b)))
+            return c.default.createElement(c_, null, c.default.createElement(ce, null, c.default.createElement(fR, null, b)))
         };
 
-    function fR(a) {
+    function fT(a) {
         var b;
         return a ? "Forum" === a ? "Heading.DeveloperForum" : null != (b = eq.get(a)) ? b : d3.title : d3.title
     }
-    fQ.Header = a => {
+    fS.Header = a => {
         let {
             children: b,
             menuItems: d,
@@ -7831,7 +7860,7 @@
                 hamburgerTitle: n,
                 container: o
             }
-        } = fx(), {
+        } = fz(), {
             primaryRailOpen: p,
             drawerVariant: q,
             setPrimaryRailOpen: r
@@ -7864,18 +7893,18 @@
             classes: {
                 root: l
             }
-        }, c.default.createElement(e4, {
+        }, c.default.createElement(e6, {
             user: s
         }), c.default.createElement(e.S, {
             enableNotificationsM2: t
         }), c.default.createElement(e3, {
             user: s,
             size: "medium"
-        }), c.default.createElement(fw, {
+        }), c.default.createElement(fy, {
             onLogout: f,
             menuItems: d
         }))))
-    }, fQ.PageContent = fM, fQ.Rail = a => {
+    }, fS.PageContent = fO, fS.Rail = a => {
         let {
             children: b,
             ...d
@@ -7892,7 +7921,7 @@
             ...d
         }, b)
     };
-    let fS = a => {
+    let fU = a => {
             let {
                 navigationDropdownTabs: b,
                 ...d
@@ -7910,7 +7939,7 @@
                     return a = "luobu" === g ? "production" === h ? ep : "staging" === h ? en : eo : "production" === h ? ek : "staging" === h ? el : em, i ? a.filter(a => !i.includes(a.key)) : a
                 }, [i, h, g]), m = null == (b = window) ? void 0 : b.location.origin;
                 ((null == (d = window) ? void 0 : d.location.host.startsWith("devforum")) || (null == (e = window) ? void 0 : e.location.host.startsWith("music"))) && (m = null == m ? void 0 : m.replace(/(devforum|music)/, "create"));
-                let n = (f = m, l.map(a => e6(a, f)));
+                let n = (f = m, l.map(a => e8(a, f)));
                 if ("luobu" === g) return l;
                 let o = n.findIndex(a => "Forum" === a.key);
                 return "dropdown" === j ? "topNav" === k ? n = n.map(a => "Forum" === a.key ? ej : a) : n.splice(o + 1, 0, ei) : "tab" === j && n.splice(o + 1, 0, ei), n
@@ -7919,8 +7948,8 @@
                 type: (null == b ? void 0 : b.includes(a.key)) ? d2.Dropdown : "Basic"
             }))
         },
-        fT = /^\/docs\/([a-z]{2}-[a-z]{2,3})/,
-        fU = (0, f.f)()(a => ({
+        fV = /^\/docs\/([a-z]{2}-[a-z]{2,3})/,
+        fW = (0, f.f)()(a => ({
             button: {
                 paddingTop: "18px",
                 paddingBottom: "18px",
@@ -7941,7 +7970,7 @@
                 color: a.palette.content.muted
             }
         })),
-        fV = a => {
+        fX = a => {
             let {
                 tab: b,
                 focused: d
@@ -7957,9 +7986,9 @@
                     title: w
                 },
                 cx: x
-            } = fU(), y = (0, c.useRef)(null), z = (0, c.useCallback)(() => {
+            } = fW(), y = (0, c.useRef)(null), z = (0, c.useCallback)(() => {
                 j(!1), e(cF(b.key)), setTimeout(() => {
-                    let a, c = (null == (a = window.location.pathname.match(fT)) ? void 0 : a[1]) || "",
+                    let a, c = (null == (a = window.location.pathname.match(fV)) ? void 0 : a[1]) || "",
                         d = b.tabPath ? "".concat(b.href).concat(b.tabPath) : b.href,
                         e = c ? "".concat(d, "/").concat(c) : d;
                     window.open(e, "_self")
@@ -8017,11 +8046,11 @@
                 onKeyDownMenu: J
             }, c.default.createElement(b.dropdownContentComponent)))
         },
-        fW = a => a.split("-").reduce((a, b) => {
+        fY = a => a.split("-").reduce((a, b) => {
             var c;
             return a + (null != (c = b[0]) ? c : "").toUpperCase() + b.slice(1)
         }, ""),
-        fX = (0, f.f)()({
+        fZ = (0, f.f)()({
             flex: {
                 display: "flex"
             },
@@ -8068,7 +8097,7 @@
                 flexWrap: "nowrap"
             }
         }),
-        fY = (0, c.forwardRef)((a, b) => {
+        f$ = (0, c.forwardRef)((a, b) => {
             let {
                 classes: d,
                 flexDirection: e,
@@ -8082,14 +8111,14 @@
                     ...k
                 },
                 cx: l
-            } = fX();
+            } = fZ();
             return c.default.createElement("div", {
                 ref: b,
-                className: l(j, null == d ? void 0 : d.root, k["flexDirection".concat(fW(null != e ? e : ""))], k["flexWrap".concat(fW(null != f ? f : ""))], k["alignItems".concat(fW(null != h ? h : ""))], k["justifyContent".concat(fW(null != g ? g : ""))])
+                className: l(j, null == d ? void 0 : d.root, k["flexDirection".concat(fY(null != e ? e : ""))], k["flexWrap".concat(fY(null != f ? f : ""))], k["alignItems".concat(fY(null != h ? h : ""))], k["justifyContent".concat(fY(null != g ? g : ""))])
             }, i)
         });
-    fY.displayName = "Flex";
-    let fZ = (0, f.f)()(a => ({
+    f$.displayName = "Flex";
+    let f_ = (0, f.f)()(a => ({
             drawerPaper: {
                 width: "100%",
                 [a.breakpoints.up("Medium")]: {
@@ -8119,7 +8148,7 @@
                 backgroundColor: a.palette.backdropOverlay
             }
         })),
-        f$ = a => {
+        f0 = a => {
             let {
                 open: b,
                 className: d,
@@ -8131,7 +8160,7 @@
                     drawerPaperBelowAppBar: h,
                     backdrop: i
                 }
-            } = fZ(), {
+            } = f_(), {
                 drawerVariant: j
             } = bv(), k = "belowAppBar" === j;
             return c.default.createElement(z.f, {
@@ -8154,7 +8183,7 @@
                 }
             }, f)
         },
-        f_ = (0, f.f)()(a => ({
+        f1 = (0, f.f)()(a => ({
             root: {
                 width: "100%",
                 height: 60,
@@ -8168,7 +8197,7 @@
                 }
             }
         })),
-        f0 = a => {
+        f2 = a => {
             let {
                 className: b,
                 children: d
@@ -8177,7 +8206,7 @@
                     root: e
                 },
                 cx: f
-            } = f_();
+            } = f1();
             return c.default.createElement(h.f, {
                 className: f(e, b),
                 container: !0,
@@ -8185,12 +8214,12 @@
                 wrap: "nowrap"
             }, d)
         },
-        f1 = (0, f.f)()(a => ({
+        f3 = (0, f.f)()(a => ({
             heading: {
                 padding: a.spacing(0, 0, 0, .5)
             }
         })),
-        f2 = a => {
+        f4 = a => {
             let {
                 header: b,
                 onClickClose: d
@@ -8198,8 +8227,8 @@
                 classes: {
                     heading: e
                 }
-            } = f1();
-            return c.default.createElement(f0, null, c.default.createElement(h.f, {
+            } = f3();
+            return c.default.createElement(f2, null, c.default.createElement(h.f, {
                 container: !0,
                 alignItems: "center",
                 wrap: "nowrap",
@@ -8223,7 +8252,7 @@
                 size: "large"
             }, c.default.createElement(l.f, null)))))
         },
-        f3 = (0, f.f)()(a => ({
+        f5 = (0, f.f)()(a => ({
             drawerContent: {
                 padding: a.spacing(0, 3)
             },
@@ -8234,7 +8263,7 @@
                 padding: a.spacing(0, 3)
             }
         })),
-        f4 = a => {
+        f6 = a => {
             let {
                 open: b,
                 onClickClose: d,
@@ -8248,18 +8277,18 @@
                     backButtonContainer: l,
                     dividerContainer: m
                 }
-            } = f3(), {
+            } = f5(), {
                 translate: n
-            } = (0, aR.A)(), o = fR(j);
-            return c.default.createElement(f$, {
+            } = (0, aR.A)(), o = fT(j);
+            return c.default.createElement(f0, {
                 open: b,
                 onClose: d
-            }, c.default.createElement(f2, {
+            }, c.default.createElement(f4, {
                 header: c.default.createElement(dS, {
                     content: o
                 }),
                 onClickClose: d
-            }), c.default.createElement(fY, {
+            }), c.default.createElement(f$, {
                 flexDirection: "row",
                 alignItems: "center",
                 classes: {
@@ -8279,12 +8308,12 @@
                 className: k
             }, f))
         },
-        f5 = (0, f.f)()(a => ({
+        f7 = (0, f.f)()(a => ({
             drawerContent: {
                 padding: a.spacing(2, 3)
             }
         })),
-        f6 = a => {
+        f8 = a => {
             let {
                 open: b,
                 onClickClose: d,
@@ -8294,11 +8323,11 @@
                 classes: {
                     drawerContent: g
                 }
-            } = f5(), h = fR(f);
-            return c.default.createElement(f$, {
+            } = f7(), h = fT(f);
+            return c.default.createElement(f0, {
                 open: b,
                 onClose: d
-            }, c.default.createElement(f2, {
+            }, c.default.createElement(f4, {
                 header: c.default.createElement(dS, {
                     content: h
                 }),
@@ -8307,7 +8336,7 @@
                 className: g
             }, e))
         },
-        f7 = (0, f.f)()(a => ({
+        f9 = (0, f.f)()(a => ({
             listItem: {
                 padding: a.spacing(1.5, 1)
             },
@@ -8338,7 +8367,7 @@
                 minWidth: 40
             }
         })),
-        f8 = a => {
+        ga = a => {
             let {
                 open: b,
                 onClickClose: d
@@ -8351,7 +8380,7 @@
                 drawerVariant: k,
                 navigationDropdownTabs: l,
                 sendEvent: m
-            } = bv(), n = fS({
+            } = bv(), n = fU({
                 target: f,
                 environment: e,
                 position: "drawer",
@@ -8364,7 +8393,7 @@
                     listItemNew: p,
                     listItemIcon: q
                 }
-            } = f7(), [r, s] = (0, c.useState)(new Map), t = (0, c.useCallback)(a => {
+            } = f9(), [r, s] = (0, c.useState)(new Map), t = (0, c.useCallback)(a => {
                 m({
                     eventType: "clickNavList",
                     context: "click",
@@ -8378,7 +8407,7 @@
             }, []), v = (0, c.useCallback)(() => {
                 s(new Map), d()
             }, [d]), w = "belowAppBar" === k;
-            return c.default.createElement(f6, {
+            return c.default.createElement(f8, {
                 open: b,
                 onClickClose: v,
                 productKey: "CreatorHub"
@@ -8411,7 +8440,7 @@
                     variant: "largeLabel1"
                 }, c.default.createElement(dS, {
                     content: a.title
-                })))), a.type === d2.Dropdown && a.dropdownContentComponent && c.default.createElement(f4, {
+                })))), a.type === d2.Dropdown && a.dropdownContentComponent && c.default.createElement(f6, {
                     open: b && (r.get(a.key) || !1),
                     onClickBack: () => u(a.key),
                     onClickClose: v,
@@ -8422,13 +8451,13 @@
                 })))
             })))
         },
-        f9 = (0, f.f)()(a => ({
+        gb = (0, f.f)()(a => ({
             drawerContent: {
                 padding: a.spacing(2, 3),
                 flexGrow: 1
             }
         })),
-        ga = a => {
+        gc = a => {
             let {
                 open: b,
                 onClickClose: d,
@@ -8438,11 +8467,11 @@
                 classes: {
                     drawerContent: g
                 }
-            } = f9();
-            return c.default.createElement(f$, {
+            } = gb();
+            return c.default.createElement(f0, {
                 open: b,
                 onClose: d
-            }, c.default.createElement(f0, null, c.default.createElement(h.f, {
+            }, c.default.createElement(f2, null, c.default.createElement(h.f, {
                 container: !0,
                 alignItems: "center",
                 wrap: "nowrap",
@@ -8466,7 +8495,7 @@
                 className: g
             }, f))
         },
-        gb = (0, f.f)()(a => ({
+        gd = (0, f.f)()(a => ({
             root: {
                 width: "100%",
                 height: 60,
@@ -8519,7 +8548,7 @@
                 }
             }
         })),
-        gc = (0, f.f)()(a => ({
+        ge = (0, f.f)()(a => ({
             tabs: {
                 padding: "6px 0"
             },
@@ -8546,9 +8575,9 @@
                 }
             }
         }));
-    var gd = ((cy = gd || {}).disableProducts = "disableProducts", cy.enableLuobu = "enableLuobu", cy.creatorEventsVariant = "creatorEventsVariant", cy.enableAssistant = "enableAssistant", cy.enableNotificationsM2 = "enableNotificationsM2", cy.updateIA2026Q4 = "UpdatedIA", cy),
-        ge = ((cz = ge || {}).enableTalentHubV2M2 = "enableTalentHubV2M2", cz);
-    let gf = bn.z.object({
+    var gf = ((cy = gf || {}).disableProducts = "disableProducts", cy.enableLuobu = "enableLuobu", cy.creatorEventsVariant = "creatorEventsVariant", cy.enableAssistant = "enableAssistant", cy.enableNotificationsM2 = "enableNotificationsM2", cy.updateIA2026Q4 = "UpdatedIA", cy),
+        gg = ((cz = gg || {}).enableTalentHubV2M2 = "enableTalentHubV2M2", cz);
+    let gh = bn.z.object({
             enableNavigationReorder: bo.z.boolean().default(!1),
             enableNotificationsM2: bo.z.boolean().nullable().default(!1),
             enableAssistant: bo.z.boolean().default(!1),
@@ -8558,7 +8587,7 @@
             enableTalentHubV2M2: br.z.union([bo.z.boolean(), bs.z.number()]).nullable().default(!1),
             creatorHubSearchIxpParams: bs.z.number().nullable().default(e.i)
         }),
-        gg = bn.z.object({
+        gi = bn.z.object({
             enableNavigationReorder: bo.z.boolean().default(!1),
             disableProducts: bp.z.array(bq.z.string()).default([]),
             enableLuobu: bo.z.boolean().default(!1),
@@ -8569,27 +8598,27 @@
             enableTalentHubV2M2: br.z.union([bo.z.boolean(), bs.z.number()]).default(!1),
             creatorHubSearchIxpParams: bs.z.number().nullable().default(e.i)
         }),
-        gh = bt.z.preprocess(a => null != a ? a : void 0, bo.z.boolean().optional()).catch(void 0),
-        gi = bt.z.preprocess(a => null != a ? a : void 0, bs.z.number().optional()).catch(void 0),
-        gj = bt.z.preprocess(a => null != a ? a : void 0, bq.z.string().optional()).catch(void 0),
-        gk = bn.z.object({
-            UpdatedIA: gh,
-            disableProducts: bt.z.preprocess(a => null != a ? a : void 0, bp.z.array(bq.z.string()).optional()).catch(void 0),
-            enableLuobu: gh,
-            enableNotificationsM2: gh,
-            enableAssistant: gh,
-            creatorEventsVariant: gj,
-            layoutVariant: gj
-        }).catch({}),
-        gl = bn.z.object({
-            searchVersion: gi
-        }).catch({}),
+        gj = bt.z.preprocess(a => null != a ? a : void 0, bo.z.boolean().optional()).catch(void 0),
+        gk = bt.z.preprocess(a => null != a ? a : void 0, bs.z.number().optional()).catch(void 0),
+        gl = bt.z.preprocess(a => null != a ? a : void 0, bq.z.string().optional()).catch(void 0),
         gm = bn.z.object({
+            UpdatedIA: gj,
+            disableProducts: bt.z.preprocess(a => null != a ? a : void 0, bp.z.array(bq.z.string()).optional()).catch(void 0),
+            enableLuobu: gj,
+            enableNotificationsM2: gj,
+            enableAssistant: gj,
+            creatorEventsVariant: gl,
+            layoutVariant: gl
+        }).catch({}),
+        gn = bn.z.object({
+            searchVersion: gk
+        }).catch({}),
+        go = bn.z.object({
             enableTalentHubV2M2: bt.z.preprocess(a => null != a ? a : void 0, br.z.union([bo.z.boolean(), bs.z.number()]).optional()).catch(void 0)
         }).catch({}),
-        gn = "_navigation_v3",
-        go = gf.parse({});
-    async function gp(a, b, c, d) {
+        gp = "_navigation_v3",
+        gq = gh.parse({});
+    async function gr(a, b, c, d) {
         let e = bL("product-experimentation-platform", b, c),
             f = Object.values(d).join(","),
             g = "".concat(e, "/v1/projects/1/layers/").concat(a, "/values?parameters=").concat(f),
@@ -8598,30 +8627,30 @@
             });
         return await h.json()
     }
-    let gq = c.useLayoutEffect,
-        gr = new Map;
+    let gs = c.useLayoutEffect,
+        gt = new Map;
 
-    function gs(a, b, d) {
+    function gu(a, b, d) {
         let e = (0, c.useMemo)(() => (function(a, b) {
             let c, d = (c = bK(a, b), "https://ecsv2.".concat(c)),
-                e = gr.get(d);
+                e = gt.get(d);
             if (e) return e;
             let f = new a_.f({
                 eventBaseUrl: d,
                 product: "CreatorHubShell",
                 sessionProductGroup: "CreatorHub"
             });
-            return gr.set(d, f), f
+            return gt.set(d, f), f
         })(b, d), [d, b]);
         return (0, c.useCallback)(b => {
             cZ(e, a, b)
         }, [a, e])
     }
-    let gt = {
+    let gv = {
             enabled: !1,
             isFetched: !1
         },
-        gu = ((0, f.f)()(a => ({
+        gw = ((0, f.f)()(a => ({
             column: {
                 padding: "16px 24px"
             },
@@ -8648,33 +8677,33 @@
                 color: a.palette.text.primary
             }
         })), "navTreeLabel"),
-        gv = "navTreeContentWithTrailing",
-        gw = "navTreeExpandOnly",
-        gx = "var(--gap-xsmall)",
-        gy = "var(--padding-medium)",
-        gz = (0, f.f)()(a => ({
+        gx = "navTreeContentWithTrailing",
+        gy = "navTreeExpandOnly",
+        gz = "var(--gap-xsmall)",
+        gA = "var(--padding-medium)",
+        gB = (0, f.f)()(a => ({
             root: {
                 display: "flex",
                 flexDirection: "column",
-                gap: gx,
+                gap: gz,
                 ["& .".concat(aL.f.groupTransition)]: {
                     paddingTop: "var(--padding-xsmall)",
                     marginLeft: 0
                 },
-                ["& .".concat(gu)]: {
-                    paddingLeft: gy
+                ["& .".concat(gw)]: {
+                    paddingLeft: gA
                 },
-                ["& .".concat(aL.f.groupTransition, " .").concat(gu)]: {
-                    paddingLeft: "calc(".concat(gy, " * 2)")
+                ["& .".concat(aL.f.groupTransition, " .").concat(gw)]: {
+                    paddingLeft: "calc(".concat(gA, " * 2)")
                 },
-                ["& .".concat(aL.f.groupTransition, " .").concat(aL.f.groupTransition, " .").concat(gu)]: {
-                    paddingLeft: "calc(".concat(gy, " * 3)")
+                ["& .".concat(aL.f.groupTransition, " .").concat(aL.f.groupTransition, " .").concat(gw)]: {
+                    paddingLeft: "calc(".concat(gA, " * 3)")
                 },
-                ["& .".concat(aL.f.groupTransition, " .").concat(aL.f.groupTransition, " .").concat(aL.f.groupTransition, " .").concat(gu)]: {
-                    paddingLeft: "calc(".concat(gy, " * 4)")
+                ["& .".concat(aL.f.groupTransition, " .").concat(aL.f.groupTransition, " .").concat(aL.f.groupTransition, " .").concat(gw)]: {
+                    paddingLeft: "calc(".concat(gA, " * 4)")
                 },
-                ["& .".concat(aL.f.groupTransition, " .").concat(aL.f.groupTransition, " .").concat(aL.f.groupTransition, " .").concat(aL.f.groupTransition, " .").concat(gu)]: {
-                    paddingLeft: "calc(".concat(gy, " * 5)")
+                ["& .".concat(aL.f.groupTransition, " .").concat(aL.f.groupTransition, " .").concat(aL.f.groupTransition, " .").concat(aL.f.groupTransition, " .").concat(gw)]: {
+                    paddingLeft: "calc(".concat(gA, " * 5)")
                 },
                 ["& .".concat(aL.f.content)]: {
                     minHeight: 40,
@@ -8729,7 +8758,7 @@
                         color: "inherit"
                     }
                 },
-                ["& .".concat(aL.f.content, ".").concat(gv, " .").concat(aL.f.iconContainer, ":not(:empty)")]: {
+                ["& .".concat(aL.f.content, ".").concat(gx, " .").concat(aL.f.iconContainer, ":not(:empty)")]: {
                     paddingLeft: 4
                 },
                 ["& .".concat(aL.f.iconContainer, ":empty")]: {
@@ -8738,13 +8767,13 @@
                     margin: 0,
                     padding: 0
                 },
-                ["&& .".concat(aL.f.content, ".").concat(gw, "[data-focused]:not([data-selected])")]: {
+                ["&& .".concat(aL.f.content, ".").concat(gy, "[data-focused]:not([data-selected])")]: {
                     backgroundColor: "transparent"
                 },
-                ["&& .".concat(aL.f.content, ":hover, && .").concat(aL.f.content, ".").concat(gw, "[data-focused]:not([data-selected]):hover, && .").concat(aL.f.content, "[data-selected], && .").concat(aL.f.content, "[data-selected][data-focused], && .").concat(aL.f.content, "[data-focused]:not(.").concat(gw, ")")]: {
+                ["&& .".concat(aL.f.content, ":hover, && .").concat(aL.f.content, ".").concat(gy, "[data-focused]:not([data-selected]):hover, && .").concat(aL.f.content, "[data-selected], && .").concat(aL.f.content, "[data-selected][data-focused], && .").concat(aL.f.content, "[data-focused]:not(.").concat(gy, ")")]: {
                     backgroundColor: "var(--color-shift-200)"
                 },
-                ["&& .".concat(aL.f.content, ":active:hover, && .").concat(aL.f.content, ".").concat(gw, "[data-focused]:not([data-selected]):active:hover, && .").concat(aL.f.content, "[data-selected]:hover, && .").concat(aL.f.content, "[data-selected][data-focused]:hover, && .").concat(aL.f.content, "[data-focused]:not(.").concat(gw, "):hover")]: {
+                ["&& .".concat(aL.f.content, ":active:hover, && .").concat(aL.f.content, ".").concat(gy, "[data-focused]:not([data-selected]):active:hover, && .").concat(aL.f.content, "[data-selected]:hover, && .").concat(aL.f.content, "[data-selected][data-focused]:hover, && .").concat(aL.f.content, "[data-focused]:not(.").concat(gy, "):hover")]: {
                     backgroundColor: "var(--color-shift-300)"
                 },
                 ["& .".concat(aL.f.label)]: {
@@ -8761,7 +8790,7 @@
                 ["& .".concat(aK.f.wrapperInner)]: {
                     display: "flex",
                     flexDirection: "column",
-                    gap: gx
+                    gap: gz
                 }
             },
             collapseIcon: {
@@ -8773,7 +8802,7 @@
                 color: "inherit"
             }
         })),
-        gA = (0, f.f)()(() => ({
+        gC = (0, f.f)()(() => ({
             link: {
                 fontWeight: "inherit",
                 color: "inherit",
@@ -8879,10 +8908,10 @@
                 }
             }
         })),
-        gB = a => {
+        gD = a => {
             cf(a.nativeEvent) && a.stopPropagation()
         },
-        gC = {
+        gE = {
             timeout: 100,
             easing: {
                 enter: "ease-out",
@@ -8892,7 +8921,7 @@
     a.s(["$", 0, () => {
         let {
             currentProduct: a
-        } = bv(), b = fR(a);
+        } = bv(), b = fT(a);
         return c.default.createElement(dS, {
             content: b
         })
@@ -8903,7 +8932,7 @@
             analyticsAssistantChatHref: e,
             analyticsAssistantChatUniverseId: f,
             children: g
-        } = a, h = bv(), i = gs(b, h.target, h.environment), j = (0, c.useMemo)(() => ({
+        } = a, h = bv(), i = gu(b, h.target, h.environment), j = (0, c.useMemo)(() => ({
             ...h,
             currentProduct: b,
             drawerVariant: null != d ? d : h.drawerVariant,
@@ -8929,7 +8958,7 @@
                 expandIcon: k,
                 collapseIcon: l
             }
-        } = gz(), [m, n] = (0, c.useState)(null != f ? f : []), o = (0, c.useCallback)((a, b) => {
+        } = gB(), [m, n] = (0, c.useState)(null != f ? f : []), o = (0, c.useCallback)((a, b) => {
             d && b.filter(a => !m.includes(a)).forEach(d), e && m.filter(a => !b.includes(a)).forEach(e), n(b)
         }, [m, e, d]), p = (0, c.useCallback)((a, b) => {
             i && a && b && i(a, b)
@@ -8964,7 +8993,7 @@
             compactBreakpoint: i,
             drawerVariant: j = "fullScreen",
             children: k,
-            signalRCrossTab: l = gt,
+            signalRCrossTab: l = gv,
             useStaticTranslations: n = !1,
             enableGroupModeration: o = !1,
             analyticsAssistantChatHref: p,
@@ -9000,7 +9029,7 @@
             }), () => {
                 a = !0
             }
-        }, [v, g]), gq(() => {
+        }, [v, g]), gs(() => {
             let {
                 enableNavigationReorder: a,
                 creatorEventsVariant: c,
@@ -9010,7 +9039,7 @@
                 creatorHubSearchIxpParams: h
             } = function(a, b) {
                 var c;
-                let d = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : go,
+                let d = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : gq,
                     e = null != (c = function(a) {
                         try {
                             let b = window.localStorage.getItem(a);
@@ -9018,19 +9047,19 @@
                         } catch (b) {
                             return console.warn("Error reading localStorage key “".concat(a, "”:"), b), null
                         }
-                    }(gn)) ? c : d;
+                    }(gp)) ? c : d;
                 return (async function(a, b) {
                     let c = await async function(a, b, c) {
-                        let [d, e, f, g] = await Promise.allSettled([gp("CreatorHub.Navigation", a, b, c), gp("CreatorHub.Navigation.User", a, b, c), gp("CreatorHub.CreatorDocumentation.Search.UserId", a, b, {
+                        let [d, e, f, g] = await Promise.allSettled([gr("CreatorHub.Navigation", a, b, c), gr("CreatorHub.Navigation.User", a, b, c), gr("CreatorHub.CreatorDocumentation.Search.UserId", a, b, {
                             searchVersion: "searchVersion"
-                        }), gp("CreatorHub.TalentHub.UserId", a, b, ge)]);
+                        }), gr("CreatorHub.TalentHub.UserId", a, b, gg)]);
                         return "fulfilled" === d.status && "fulfilled" === e.status && "fulfilled" === f.status && "fulfilled" === g.status ? {
-                            ixpParamsValue: gk.parse(d.value),
-                            ixpParamsByUserValue: gk.parse(e.value),
-                            ixpParamsCreatorHubSearchValue: gl.parse(f.value),
-                            ixpParamsTalentHubValue: gm.parse(g.value)
+                            ixpParamsValue: gm.parse(d.value),
+                            ixpParamsByUserValue: gm.parse(e.value),
+                            ixpParamsCreatorHubSearchValue: gn.parse(f.value),
+                            ixpParamsTalentHubValue: go.parse(g.value)
                         } : null
-                    }(a, b, gd);
+                    }(a, b, gf);
                     if (c) {
                         var d, e, f;
                         let {
@@ -9039,7 +9068,7 @@
                             ixpParamsCreatorHubSearchValue: g,
                             ixpParamsTalentHubValue: h
                         } = c;
-                        return gg.parse({
+                        return gi.parse({
                             enableNavigationReorder: !0 === a.UpdatedIA,
                             disableProducts: null != (d = a.disableProducts) ? d : b.disableProducts,
                             enableLuobu: a.enableLuobu || b.enableLuobu,
@@ -9058,7 +9087,7 @@
                     } catch (b) {
                         console.warn("Error setting localStorage key “".concat(a, "”:"), b)
                     }
-                })(gn, null != a ? a : d)), e
+                })(gp, null != a ? a : d)), e
             }(g, b);
             y({
                 ...x,
@@ -9070,7 +9099,7 @@
                 creatorHubSearchIxpParams: h
             }), "dropdown" === c && B(a => [...a, "Community"])
         }, []);
-        let F = gs(h, g, b),
+        let F = gu(h, g, b),
             G = function() {
                 let a = (0, d.usePathname)(),
                     [b, e] = (0, c.useState)({
@@ -9150,7 +9179,7 @@
                 tab: g,
                 labelText: h
             }
-        } = gc(), {
+        } = ge(), {
             currentProduct: i,
             enableAssistant: j
         } = bv();
@@ -9176,7 +9205,7 @@
             component: "a",
             href: d8.href
         })) : null
-    }, "d", 0, ["CreatorDashboard.Navigation", "CreatorDocumentation.Navigation", "CreatorDashboard.Controls", "CreatorDashboard.AssetTypes", "CreatorDocumentation.Search"], "p", 0, fQ, "q", 0, a => {
+    }, "d", 0, ["CreatorDashboard.Navigation", "CreatorDocumentation.Navigation", "CreatorDashboard.Controls", "CreatorDashboard.AssetTypes", "CreatorDocumentation.Search"], "p", 0, fS, "q", 0, a => {
         let {
             nodeId: b,
             href: d,
@@ -9202,14 +9231,14 @@
                 category: w,
                 subheading: x
             }
-        } = gA(), y = "smallLabel2" === i, z = h ? dB(h) : void 0, A = null != l ? l : null == d, B = c.default.Children.count(f) > 0, C = (0, c.useCallback)(a => {
+        } = gC(), y = "smallLabel2" === i, z = h ? dB(h) : void 0, A = null != l ? l : null == d, B = c.default.Children.count(f) > 0, C = (0, c.useCallback)(a => {
             let b = a.target instanceof Element ? a.target : null;
             B && (null == b ? void 0 : b.closest(".".concat(aL.f.iconContainer))) || null == m || m(a)
         }, [B, m]), D = c.default.createElement("div", {
             className: o(r, d ? s : void 0, B ? t : void 0)
         }, c.default.createElement(g.f, {
             classes: {
-                root: o(gu, u, y ? w : x)
+                root: o(gw, u, y ? w : x)
             },
             variant: i
         }, e), z ? c.default.createElement("span", {
@@ -9218,23 +9247,23 @@
         return d && (D = c.default.createElement(a$.default, {
             className: o(p, B ? q : void 0),
             href: d,
-            onClick: gB
+            onClick: gD
         }, D)), c.default.createElement(aO.f, {
             nodeId: b,
             label: D,
             classes: {
                 ...j,
-                content: o(null == j ? void 0 : j.content, h ? gv : void 0, A ? gw : void 0)
+                content: o(null == j ? void 0 : j.content, h ? gx : void 0, A ? gy : void 0)
             },
             slotProps: {
                 ...k,
-                groupTransition: gC
+                groupTransition: gE
             },
             ...n,
             onClick: C,
             disableSelection: A
         }, f)
-    }, "r", 0, fH, "u", 0, bv, "v", 0, fw, "w", 0, fE, "x", 0, a => {
+    }, "r", 0, fJ, "u", 0, bv, "v", 0, fy, "w", 0, fG, "x", 0, a => {
         let {
             rightContent: b,
             bottomContent: d,
@@ -9249,7 +9278,7 @@
                 heading: n
             },
             cx: o
-        } = gb(), {
+        } = gd(), {
             homeDrawerOpen: p,
             productNavigationDrawerOpen: q,
             environment: r,
@@ -9262,14 +9291,14 @@
             sendEvent: z,
             toggleHomeDrawerOpen: A,
             toggleProductNavigationDrawer: B
-        } = bv(), C = (0, c.useMemo)(() => "production" === r ? d4.href : "staging" === r ? d5.href : d6.href, [r]), D = fS({
+        } = bv(), C = (0, c.useMemo)(() => "production" === r ? d4.href : "staging" === r ? d5.href : d6.href, [r]), D = fU({
             target: t,
             environment: r,
             position: "topNav",
             disableProducts: v,
             creatorEventsVariant: w,
             navigationDropdownTabs: x
-        }), F = fR(u), G = u === bX ? bY : u;
+        }), F = fT(u), G = u === bX ? bY : u;
         (0, c.useEffect)(() => {
             z(cE)
         }, [z]);
@@ -9294,7 +9323,7 @@
                             content: b
                         })
                     });
-                return a.type === d2.Dropdown ? c.default.createElement(fV, {
+                return a.type === d2.Dropdown ? c.default.createElement(fX, {
                     focused: a.key === G,
                     key: a.key,
                     tab: a
@@ -9328,7 +9357,7 @@
             classes: {
                 root: m
             },
-            href: e7(u, window.location.origin)
+            href: e9(u, window.location.origin)
         }, c.default.createElement(g.f, {
             variant: "h5",
             className: n
@@ -9340,7 +9369,7 @@
             wrap: "nowrap"
         }, b)), d, c.default.createElement(h.f, {
             id: "top-navigation-drawer"
-        }, e ? c.default.createElement(ga, {
+        }, e ? c.default.createElement(gc, {
             open: q,
             onClickClose: () => {
                 B(!1)
@@ -9348,7 +9377,7 @@
             onClickBack: () => {
                 A(!0), z(cJ)
             }
-        }, e) : null, c.default.createElement(f8, {
+        }, e) : null, c.default.createElement(ga, {
             open: p,
             onClickClose: () => {
                 A(!1)
@@ -9399,5 +9428,5 @@
     }, "y", 0, cd])
 }]);
 
-//# debugId=e552a670-72a8-9791-6527-50e1717c6c63
-//# sourceMappingURL=38nmt6kg9vgxa.js.map
+//# debugId=a7a88e2e-7208-3bc1-b919-d75690d8623d
+//# sourceMappingURL=3plpg6t0tjplb.js.map

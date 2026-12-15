@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "8a041977-4e23-b9b3-5b45-217204405718")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "83c5f427-8c98-962d-bd1a-eb6e475f7435")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, (() => {
@@ -14665,12 +14665,12 @@
                                 name: "NextjsClientStackFrameNormalization"
                             }
                         })({
-                            assetPrefix: "https://assets.create.roblox.com/7619059b94605ee42c06e53b911f4deed1d6d73e",
+                            assetPrefix: "https://assets.create.roblox.com/d2abbac2a2dc814a9cd01018fbf602e9e6fcae42",
                             basePath: e,
-                            rewriteFramesAssetPrefixPath: "/7619059b94605ee42c06e53b911f4deed1d6d73e",
+                            rewriteFramesAssetPrefixPath: "/d2abbac2a2dc814a9cd01018fbf602e9e6fcae42",
                             experimentalThirdPartyOriginStackFrames: f
                         })), d),
-                        release: "Hub-7619059b94605ee42c06e53b911f4deed1d6d73e",
+                        release: "Hub-d2abbac2a2dc814a9cd01018fbf602e9e6fcae42",
                         ...a
                     };
                     ! function(a) {
@@ -14802,7 +14802,7 @@
             }({
                 environment: "production",
                 enabled: !0,
-                release: "Hub-7619059b94605ee42c06e53b911f4deed1d6d73e",
+                release: "Hub-d2abbac2a2dc814a9cd01018fbf602e9e6fcae42",
                 dsn: "https://2c039001a72b4824851c1b3f71ce1f8f@o293668.ingest.sentry.io/5337301",
                 allowUrls: [/https?:\/\/create\.roblox\.com/, /https?:\/\/create\.sitetest1\.robloxlabs\.com/, /https?:\/\/assets\.create\.roblox\.com/, /https?:\/\/assets\.create\.sitetest1\.robloxlabs\.com/],
                 ...{
@@ -14905,5 +14905,5 @@
     })
 }]);
 
-//# debugId=8a041977-4e23-b9b3-5b45-217204405718
-//# sourceMappingURL=1a5tas2n-rlis.js.map
+//# debugId=83c5f427-8c98-962d-bd1a-eb6e475f7435
+//# sourceMappingURL=1fwcwwc9161z9.js.map

@@ -736,6 +736,10 @@
     margin-bottom: -8px
 }
 
+.margin-bottom-\[var\(--gap-xxsmall\)\] {
+    margin-bottom: var(--gap-xxsmall)
+}
+
 .margin-left-\[6px\] {
     margin-left: 6px
 }
@@ -756,6 +760,10 @@
     gap: var(--size-150)
 }
 
+.gap-x-\[var\(--size-150\)\] {
+    column-gap: var(--size-150)
+}
+
 .scroll {
     overflow: auto
 }
@@ -763,6 +771,11 @@
 .\!size-1800 {
     width: var(--size-1800) !important;
     height: var(--size-1800) !important
+}
+
+.\!size-\[75\%\] {
+    width: 75% !important;
+    height: 75% !important
 }
 
 .size-\[11px\] {
@@ -825,6 +838,10 @@
 
 .height-\[158px\] {
     height: 158px
+}
+
+.height-\[1lh\] {
+    height: 1lh
 }
 
 .height-\[28px\] {
@@ -925,6 +942,16 @@
     padding: var(--size-150)
 }
 
+.padding-x-\[var\(--size-250\)\] {
+    padding-left: var(--size-250);
+    padding-right: var(--size-250)
+}
+
+.padding-x-\[var\(--size-350\)\] {
+    padding-left: var(--size-350);
+    padding-right: var(--size-350)
+}
+
 .padding-y-\[4px\] {
     padding-top: 4px;
     padding-bottom: 4px
@@ -939,8 +966,32 @@
     padding-left: 58px
 }
 
+.padding-left-\[var\(--size-500\)\] {
+    padding-left: var(--size-500)
+}
+
+.padding-left-\[var\(--size-600\)\] {
+    padding-left: var(--size-600)
+}
+
+.padding-left-\[var\(--size-700\)\] {
+    padding-left: var(--size-700)
+}
+
+.padding-left-\[var\(--size-800\)\] {
+    padding-left: var(--size-800)
+}
+
 .padding-right-\[var\(--size-1100\)\] {
     padding-right: var(--size-1100)
+}
+
+.padding-right-\[var\(--size-250\)\] {
+    padding-right: var(--size-250)
+}
+
+.padding-right-\[var\(--size-350\)\] {
+    padding-right: var(--size-350)
 }
 
 .padding-top-\[var\(--size-150\)\] {
@@ -961,10 +1012,6 @@
 
 .content-\[var\(--inverse-content-emphasis\)\] {
     color: var(--inverse-content-emphasis)
-}
-
-.content-\[var\(--inverse-surface-0\)\] {
-    color: var(--inverse-surface-0)
 }
 
 .content-\[var\(--light-mode-content-emphasis\)\] {
@@ -1023,6 +1070,10 @@
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M25.4762 6.52384C23.4444 4.49205 20.1502 4.49205 18.1184 6.52384L14.7071 9.93515C14.3166 10.3257 13.6834 10.3257 13.2929 9.93515C12.9024 9.54463 12.9024 8.91146 13.2929 8.52094L16.7042 5.10962C19.517 2.29679 24.0775 2.29679 26.8904 5.10962C29.7032 7.92246 29.7032 12.483 26.8904 15.2958L23.4791 18.7071C23.0885 19.0976 22.4554 19.0976 22.0648 18.7071C21.6743 18.3166 21.6743 17.6834 22.0648 17.2929L25.4762 13.8816C27.5079 11.8498 27.5079 8.55562 25.4762 6.52384Z' fill='black'/%3E %3Cpath d='M9.93515 13.2929C10.3257 13.6834 10.3257 14.3166 9.93515 14.7071L6.52384 18.1184C4.49205 20.1502 4.49205 23.4444 6.52384 25.4762C8.55562 27.5079 11.8498 27.5079 13.8816 25.4762L17.2929 22.0648C17.6834 21.6743 18.3166 21.6743 18.7071 22.0648C19.0976 22.4554 19.0976 23.0885 18.7071 23.4791L15.2958 26.8904C12.483 29.7032 7.92246 29.7032 5.10962 26.8904C2.29679 24.0775 2.29679 19.517 5.10963 16.7042L8.52094 13.2929C8.91146 12.9024 9.54463 12.9024 9.93515 13.2929Z' fill='black'/%3E %3Cpath d='M20.7071 12.7071C21.0976 12.3166 21.0976 11.6834 20.7071 11.2929C20.3166 10.9024 19.6834 10.9024 19.2929 11.2929L11.2929 19.2929C10.9024 19.6834 10.9024 20.3166 11.2929 20.7071C11.6834 21.0976 12.3166 21.0976 12.7071 20.7071L20.7071 12.7071Z' fill='black'/%3E%3C/svg%3E")
 }
 
+.icon-regular-check {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M23.7071 10.2929C24.0976 10.6834 24.0976 11.3166 23.7071 11.7071L13.7071 21.7071C13.3166 22.0976 12.6834 22.0976 12.2929 21.7071L8.29289 17.7071C7.90237 17.3166 7.90237 16.6834 8.29289 16.2929C8.68342 15.9024 9.31658 15.9024 9.70711 16.2929L13 19.5858L22.2929 10.2929C22.6834 9.90237 23.3166 9.90237 23.7071 10.2929Z' fill='black'/%3E%3C/svg%3E")
+}
+
 .icon-filled-check {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M24.0607 9.93934C23.4749 9.35355 22.5251 9.35355 21.9393 9.93934L13 18.8787L10.0607 15.9393C9.47487 15.3536 8.52513 15.3536 7.93934 15.9393C7.35355 16.5251 7.35355 17.4749 7.93934 18.0607L11.9393 22.0607C12.5251 22.6464 13.4749 22.6464 14.0607 22.0607L24.0607 12.0607C24.6464 11.4749 24.6464 10.5251 24.0607 9.93934Z' fill='black'/%3E%3C/svg%3E")
 }
@@ -1049,6 +1100,10 @@
 
 .icon-filled-chevron-large-up {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M15.0536 8.83591C15.6427 8.35579 16.5114 8.3904 17.0604 8.93942L27.0604 18.9394L27.1639 19.0537C27.6441 19.6428 27.6095 20.5115 27.0604 21.0605C26.5114 21.6095 25.6428 21.6441 25.0536 21.164L24.9393 21.0605L15.9999 12.1211L7.06043 21.0605C6.47465 21.6463 5.52513 21.6463 4.93934 21.0605C4.35355 20.4747 4.35355 19.5252 4.93934 18.9394L14.9393 8.93942L15.0536 8.83591Z' fill='black'/%3E%3C/svg%3E")
+}
+
+.icon-regular-chevron-small-right {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M20.7071 16.7071C21.0976 16.3166 21.0976 15.6834 20.7071 15.2929L14.7071 9.29289C14.3166 8.90237 13.6834 8.90237 13.2929 9.29289C12.9024 9.68342 12.9024 10.3166 13.2929 10.7071L18.5858 16L13.2929 21.2929C12.9024 21.6834 12.9024 22.3166 13.2929 22.7071C13.6834 23.0976 14.3166 23.0976 14.7071 22.7071L20.7071 16.7071Z' fill='black'/%3E%3C/svg%3E")
 }
 
 .icon-filled-circle-check {
@@ -1227,6 +1282,10 @@
     border-right-width: 0
 }
 
+.\[box-sizing\:border-box\] {
+    box-sizing: border-box
+}
+
 .\[color\:var\(--color-extended-gray-600\)\] {
     color: var(--color-extended-gray-600)
 }
@@ -1267,6 +1326,22 @@
     height: 97vh !important
 }
 
+.\[margin-block\:var\(--padding-small\)\] {
+    margin-block: var(--padding-small)
+}
+
+.\[margin-block\:var\(--padding-xsmall\)\] {
+    margin-block: var(--padding-xsmall)
+}
+
+.\[margin-inline\:calc\(var\(--padding-small\)\*-1\)\] {
+    margin-inline: calc(var(--padding-small)*-1)
+}
+
+.\[margin-inline\:calc\(var\(--padding-xsmall\)\*-1\)\] {
+    margin-inline: calc(var(--padding-xsmall)*-1)
+}
+
 .\!\[max-height\:92vh\] {
     max-height: 92vh !important
 }
@@ -1275,8 +1350,16 @@
     max-height: 97vh !important
 }
 
+.\[object-fit\:cover\] {
+    object-fit: cover
+}
+
 .\[overflow-wrap\:anywhere\] {
     overflow-wrap: anywhere
+}
+
+.\[overflow\:hidden\] {
+    overflow: hidden
 }
 
 .\!\[padding-bottom\:env\(safe-area-inset-bottom\)\] {
@@ -1882,9 +1965,21 @@ h5 {
     opacity: .8
 }
 
+.focus-visible\:stroke-system-alert:focus-visible {
+    border-color: var(--color-system-alert)
+}
+
+.focus-visible\:stroke-system-emphasis:focus-visible {
+    border-color: var(--color-system-emphasis)
+}
+
 .focus-visible\:outline-focus:focus-visible {
     outline: var(--stroke-thicker)solid var(--color-selection-start);
     outline-offset: var(--stroke-thicker)
+}
+
+.focus-visible\:outline-none:focus-visible {
+    outline: var(--stroke-none)solid var(--color-none)
 }
 
 .focus-visible\:\[outline-color\:var\(--color-system-emphasis\)\]:focus-visible {
@@ -1947,6 +2042,10 @@ h5 {
 
 .data-\[state\=indeterminate\]\:icon-filled-minus[data-state=indeterminate] {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M23.5 14.5C24.3284 14.5 25 15.1716 25 16C25 16.8284 24.3284 17.5 23.5 17.5C13.0512 17.5 19.8215 17.5 8.5 17.5C7.67157 17.5 7 16.8284 7 16C7 15.1716 7.67157 14.5 8.5 14.5C19.1461 14.5 11.9213 14.5 23.5 14.5Z' fill='black'/%3E%3C/svg%3E")
+}
+
+.group\/interactable[data-highlighted] .group-data-\[highlighted\]\/interactable\:bg-\[var\(--color-state-hover\)\] {
+    background-color: var(--color-state-hover)
 }
 
 @media (prefers-reduced-motion:no-preference) {
@@ -2362,4 +2461,12 @@ h5 {
         width: var(--icon-size-medium);
         height: var(--icon-size-medium)
     }
+}
+
+.foundation-web-menu-section+.\[\.foundation-web-menu-section\+\&\]\:\[margin-block-start\:calc\(var\(--padding-small\)\*2\)\] {
+    margin-top: calc(var(--padding-small)*2)
+}
+
+.foundation-web-menu-section+.\[\.foundation-web-menu-section\+\&\]\:\[margin-block-start\:calc\(var\(--padding-xsmall\)\*2\)\] {
+    margin-top: calc(var(--padding-xsmall)*2)
 }

@@ -5918,6 +5918,30 @@ input[type=button].btn-block {
     padding-left: var(--size-800)
 }
 
+.\[padding-inline-start\:var\(--padding-large\)\]:not(:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    padding-left: var(--padding-large)
+}
+
+.\[padding-inline-start\:var\(--padding-large\)\]:not(:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    padding-left: var(--padding-large)
+}
+
+.\[padding-inline-start\:var\(--padding-large\)\]:not(:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi))) {
+    padding-left: var(--padding-large)
+}
+
+.\[padding-inline-start\:var\(--padding-large\)\]:-webkit-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    padding-right: var(--padding-large)
+}
+
+.\[padding-inline-start\:var\(--padding-large\)\]:-moz-any(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    padding-right: var(--padding-large)
+}
+
+.\[padding-inline-start\:var\(--padding-large\)\]:is(:lang(ae), :lang(ar), :lang(arc), :lang(bcc), :lang(bqi), :lang(ckb), :lang(dv), :lang(fa), :lang(glk), :lang(he), :lang(ku), :lang(mzn), :lang(nqo), :lang(pnb), :lang(ps), :lang(sd), :lang(ug), :lang(ur), :lang(yi)) {
+    padding-right: var(--padding-large)
+}
+
 .\[text-align\:inherit\] {
     text-align: inherit
 }
@@ -6221,9 +6245,20 @@ input[type=button].btn-block {
 }
 
 .\[\&\>\*\+\*\]\:\[border-top\:var\(--stroke-standard\)_solid_var\(--color-stroke-default\)\]>*+*,
-.\[\&\>div\+div\]\:\[border-top\:var\(--stroke-standard\)_solid_var\(--color-stroke-default\)\]>div+div,
+.\[\&\>div\+div\]\:\[border-top\:var\(--stroke-standard\)_solid_var\(--color-stroke-default\)\]>div+div {
+    border-top: var(--stroke-standard)solid var(--color-stroke-default)
+}
+
+.\[\&\>li\+li\]\:padding-top-xsmall>li+li {
+    padding-top: var(--padding-xsmall)
+}
+
 .\[\&\>li\+li\]\:\[border-top\:var\(--stroke-standard\)_solid_var\(--color-stroke-default\)\]>li+li {
     border-top: var(--stroke-standard)solid var(--color-stroke-default)
+}
+
+.\[\&\>li\]\:\[list-style-type\:disc\]>li {
+    list-style-type: disc
 }
 
 .\[\&_\.fui-sheet-close-affordance-container\]\:hidden .fui-sheet-close-affordance-container {

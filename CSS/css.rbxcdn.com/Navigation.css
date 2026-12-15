@@ -543,12 +543,20 @@ button.download-link-underline {
     margin-bottom: -8px
 }
 
+.margin-bottom-\[var\(--gap-xxsmall\)\] {
+    margin-bottom: var(--gap-xxsmall)
+}
+
 .margin-left-\[6px\] {
     margin-left: 6px
 }
 
 .gap-\[var\(--size-150\)\] {
     gap: var(--size-150)
+}
+
+.gap-x-\[var\(--size-150\)\] {
+    column-gap: var(--size-150)
 }
 
 .scroll {
@@ -558,6 +566,11 @@ button.download-link-underline {
 .\!size-1800 {
     width: var(--size-1800) !important;
     height: var(--size-1800) !important
+}
+
+.\!size-\[75\%\] {
+    width: 75% !important;
+    height: 75% !important
 }
 
 .size-\[1em\] {
@@ -593,6 +606,10 @@ button.download-link-underline {
 .size-\[var\(--icon-size-xxlarge\)\] {
     width: var(--icon-size-xxlarge);
     height: var(--icon-size-xxlarge)
+}
+
+.height-\[1lh\] {
+    height: 1lh
 }
 
 .height-\[40px\] {
@@ -646,12 +663,46 @@ button.download-link-underline {
     padding-bottom: var(--padding-xsmall) !important
 }
 
+.padding-x-\[var\(--size-250\)\] {
+    padding-left: var(--size-250);
+    padding-right: var(--size-250)
+}
+
+.padding-x-\[var\(--size-350\)\] {
+    padding-left: var(--size-350);
+    padding-right: var(--size-350)
+}
+
 .\!padding-left-medium {
     padding-left: var(--padding-medium) !important
 }
 
 .\!padding-right-xsmall {
     padding-right: var(--padding-xsmall) !important
+}
+
+.padding-left-\[var\(--size-500\)\] {
+    padding-left: var(--size-500)
+}
+
+.padding-left-\[var\(--size-600\)\] {
+    padding-left: var(--size-600)
+}
+
+.padding-left-\[var\(--size-700\)\] {
+    padding-left: var(--size-700)
+}
+
+.padding-left-\[var\(--size-800\)\] {
+    padding-left: var(--size-800)
+}
+
+.padding-right-\[var\(--size-250\)\] {
+    padding-right: var(--size-250)
+}
+
+.padding-right-\[var\(--size-350\)\] {
+    padding-right: var(--size-350)
 }
 
 .content-\[var\(--color-action-standard-background\)\] {
@@ -668,10 +719,6 @@ button.download-link-underline {
 
 .content-\[var\(--dark-mode-content-emphasis\)\] {
     color: var(--dark-mode-content-emphasis)
-}
-
-.content-\[var\(--inverse-surface-0\)\] {
-    color: var(--inverse-surface-0)
 }
 
 .content-\[var\(--light-mode-content-emphasis\)\] {
@@ -762,6 +809,10 @@ button.download-link-underline {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M10 2C10.5523 2 11 2.44772 11 3V5H21V3C21 2.44772 21.4477 2 22 2C22.5523 2 23 2.44772 23 3V5H25C27.2091 5 29 6.79086 29 9V10H3V9C3 6.79086 4.79086 5 7 5H9V3C9 2.44772 9.44772 2 10 2Z' fill='black'/%3E %3Cpath d='M3 12H29V24.8769C29 26.7124 27.7417 28.2788 25.919 28.4948C23.795 28.7465 20.5312 29 16 29C11.4688 29 8.20501 28.7465 6.08097 28.4948C4.25826 28.2788 3 26.7124 3 24.8769V12ZM10 16C9.44772 16 9 16.4477 9 17C9 17.5523 9.44772 18 10 18C10.5523 18 11 17.5523 11 17C11 16.4477 10.5523 16 10 16ZM15 17C15 17.5523 15.4477 18 16 18C16.5523 18 17 17.5523 17 17C17 16.4477 16.5523 16 16 16C15.4477 16 15 16.4477 15 17ZM15 23C15 23.5523 15.4477 24 16 24C16.5523 24 17 23.5523 17 23C17 22.4477 16.5523 22 16 22C15.4477 22 15 22.4477 15 23ZM22 22C21.4477 22 21 22.4477 21 23C21 23.5523 21.4477 24 22 24C22.5523 24 23 23.5523 23 23C23 22.4477 22.5523 22 22 22ZM21 17C21 17.5523 21.4477 18 22 18C22.5523 18 23 17.5523 23 17C23 16.4477 22.5523 16 22 16C21.4477 16 21 16.4477 21 17ZM9 23C9 23.5523 9.44772 24 10 24C10.5523 24 11 23.5523 11 23C11 22.4477 10.5523 22 10 22C9.44772 22 9 22.4477 9 23Z' fill='black'/%3E%3C/svg%3E")
 }
 
+.icon-regular-check {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M23.7071 10.2929C24.0976 10.6834 24.0976 11.3166 23.7071 11.7071L13.7071 21.7071C13.3166 22.0976 12.6834 22.0976 12.2929 21.7071L8.29289 17.7071C7.90237 17.3166 7.90237 16.6834 8.29289 16.2929C8.68342 15.9024 9.31658 15.9024 9.70711 16.2929L13 19.5858L22.2929 10.2929C22.6834 9.90237 23.3166 9.90237 23.7071 10.2929Z' fill='black'/%3E%3C/svg%3E")
+}
+
 .icon-filled-check {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M24.0607 9.93934C23.4749 9.35355 22.5251 9.35355 21.9393 9.93934L13 18.8787L10.0607 15.9393C9.47487 15.3536 8.52513 15.3536 7.93934 15.9393C7.35355 16.5251 7.35355 17.4749 7.93934 18.0607L11.9393 22.0607C12.5251 22.6464 13.4749 22.6464 14.0607 22.0607L24.0607 12.0607C24.6464 11.4749 24.6464 10.5251 24.0607 9.93934Z' fill='black'/%3E%3C/svg%3E")
 }
@@ -776,6 +827,10 @@ button.download-link-underline {
 
 .icon-regular-chevron-small-down {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M15.2929 20.7071C15.6834 21.0976 16.3166 21.0976 16.7071 20.7071L22.7071 14.7071C23.0976 14.3166 23.0976 13.6834 22.7071 13.2929C22.3166 12.9024 21.6834 12.9024 21.2929 13.2929L16 18.5858L10.7071 13.2929C10.3166 12.9024 9.68342 12.9024 9.29289 13.2929C8.90237 13.6834 8.90237 14.3166 9.29289 14.7071L15.2929 20.7071Z' fill='black'/%3E%3C/svg%3E")
+}
+
+.icon-regular-chevron-small-right {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M20.7071 16.7071C21.0976 16.3166 21.0976 15.6834 20.7071 15.2929L14.7071 9.29289C14.3166 8.90237 13.6834 8.90237 13.2929 9.29289C12.9024 9.68342 12.9024 10.3166 13.2929 10.7071L18.5858 16L13.2929 21.2929C12.9024 21.6834 12.9024 22.3166 13.2929 22.7071C13.6834 23.0976 14.3166 23.0976 14.7071 22.7071L20.7071 16.7071Z' fill='black'/%3E%3C/svg%3E")
 }
 
 .icon-regular-circle-i {
@@ -954,8 +1009,32 @@ button.download-link-underline {
     --icon-size-small: 1em
 }
 
+.\[box-sizing\:border-box\] {
+    box-sizing: border-box
+}
+
 .\[font-size\:var\(--font-size-350\)\] {
     font-size: var(--font-size-350)
+}
+
+.\[margin-block\:var\(--padding-small\)\] {
+    margin-block: var(--padding-small)
+}
+
+.\[margin-block\:var\(--padding-xsmall\)\] {
+    margin-block: var(--padding-xsmall)
+}
+
+.\[margin-inline\:calc\(var\(--padding-small\)\*-1\)\] {
+    margin-inline: calc(var(--padding-small)*-1)
+}
+
+.\[margin-inline\:calc\(var\(--padding-xsmall\)\*-1\)\] {
+    margin-inline: calc(var(--padding-xsmall)*-1)
+}
+
+.\[object-fit\:cover\] {
+    object-fit: cover
 }
 
 .\[outline\:2px_solid_var\(--color-surface-100\)\] {
@@ -964,6 +1043,10 @@ button.download-link-underline {
 
 .\[outline\:solid_3px\] {
     outline: 3px solid
+}
+
+.\[overflow\:hidden\] {
+    overflow: hidden
 }
 
 .\[text-align\:inherit\] {
@@ -5542,9 +5625,21 @@ body .alert-system-feedback .alert.on {
     opacity: .8
 }
 
+.focus-visible\:stroke-system-alert:focus-visible {
+    border-color: var(--color-system-alert)
+}
+
+.focus-visible\:stroke-system-emphasis:focus-visible {
+    border-color: var(--color-system-emphasis)
+}
+
 .focus-visible\:outline-focus:focus-visible {
     outline: var(--stroke-thicker)solid var(--color-selection-start);
     outline-offset: var(--stroke-thicker)
+}
+
+.focus-visible\:outline-none:focus-visible {
+    outline: var(--stroke-none)solid var(--color-none)
 }
 
 .focus-visible\:\[outline-color\:var\(--color-system-emphasis\)\]:focus-visible {
@@ -5577,6 +5672,10 @@ body .alert-system-feedback .alert.on {
 
 .group\/interactable:disabled .group-disabled\/interactable\:bg-none {
     background-color: var(--color-none)
+}
+
+.group\/interactable[data-highlighted] .group-data-\[highlighted\]\/interactable\:bg-\[var\(--color-state-hover\)\] {
+    background-color: var(--color-state-hover)
 }
 
 @media (prefers-reduced-motion:no-preference) {
@@ -5682,4 +5781,12 @@ body .alert-system-feedback .alert.on {
 
 .\[\&\>li\]\:relative>li {
     position: relative
+}
+
+.foundation-web-menu-section+.\[\.foundation-web-menu-section\+\&\]\:\[margin-block-start\:calc\(var\(--padding-small\)\*2\)\] {
+    margin-top: calc(var(--padding-small)*2)
+}
+
+.foundation-web-menu-section+.\[\.foundation-web-menu-section\+\&\]\:\[margin-block-start\:calc\(var\(--padding-xsmall\)\*2\)\] {
+    margin-top: calc(var(--padding-xsmall)*2)
 }
