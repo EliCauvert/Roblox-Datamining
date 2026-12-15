@@ -54,7 +54,7 @@ return {
 		return { styleKey = "", cellWidths = {} }
 	end,
 	measureColumnContentWidths = function(p2, p3, WidthCache)
-		-- upvalues: getStyleKey (copy), MergeContextsModule (copy), GetRowContextModule (copy), getContentKey (copy), DashModule (copy), IsInlineElement (copy), measureUnwrappedWidth (copy)
+		-- upvalues: getStyleKey (copy), MergeContextsModule (copy), GetRowContextModule (copy), getContentKey (copy), DashModule (copy), measureUnwrappedWidth (copy), IsInlineElement (copy)
 		local StyleKey = getStyleKey(p3)
 		local CellWidths = if WidthCache.styleKey == StyleKey then WidthCache.cellWidths else {}
 		local CellWidths1 = {}
@@ -65,7 +65,13 @@ return {
 			
 			for i, child1 in child.children do
 				local Text = child.name .. getContentKey(child1)
-				local CellWidth = (if CellWidths1[Text] then CellWidths1[Text] else CellWidths[Text]) or measureUnwrappedWidth((DashModule.filter(MergeContextsModuleResult.processChildren(child1, MergeContextsModuleResult), IsInlineElement)))
+				local CellWidth = CellWidths1[Text] or CellWidths[Text]
+				
+				if not CellWidth then
+					local ProcessChildrenResult = MergeContextsModuleResult.processChildren(child1, MergeContextsModuleResult)
+					local RecycledInlineLayout = MergeContextsModuleResult.recycledInlineLayout
+					CellWidth = if RecycledInlineLayout then RecycledInlineLayout.measureNaturalWidth(DashModule.filter(ProcessChildrenResult, RecycledInlineLayout.isElement)) else measureUnwrappedWidth(DashModule.filter(ProcessChildrenResult, IsInlineElement))
+				end
 				CellWidths1[Text] = CellWidth
 				Largests[i] = math.max(Largests[i] or 0, CellWidth)
 			end

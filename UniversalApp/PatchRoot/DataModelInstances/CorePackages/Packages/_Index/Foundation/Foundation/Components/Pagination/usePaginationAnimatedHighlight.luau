@@ -1,5 +1,4 @@
-﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local _ = require(Parent.Otter)
 local ReactModule = require(Parent.React)
@@ -13,39 +12,20 @@ local Signal = WrappersModule.Signal
 local _ = require(script.Parent.paginationSlotsUtils)
 
 return function(Current, p1, p2, p3, p4)
-	-- upvalues: ReactCompilerRuntimeModule (copy), UseTokensModule (copy), ReactOtterModule (copy), ReactModule (copy), Signal (copy), WrappersModuleInstance (copy), Connection (copy)
-	local Time100 = nil
-	local Callback1 = nil
-	local Callback2 = nil
-	local Callback = nil
-	local Callback3 = nil
-	local UseRefResult = nil
-	local UseRefResult1 = nil
-	local UseRefResult2 = nil
-	local UseRefResult3 = nil
-	local UseRefResult4 = nil
-	local resetTransitionState = nil
-	local UseResult = nil
-	local Callback4 = nil
-	local UseResult2 = nil
-	local CResult = ReactCompilerRuntimeModule.c(4)
-	Time100 = UseTokensModule().Time.Time_100
+	-- upvalues: UseTokensModule (copy), ReactOtterModule (copy), ReactModule (copy), Signal (copy), WrappersModuleInstance (copy), Connection (copy)
+	local Time100 = UseTokensModule().Time.Time_100
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0)
-	Callback1 = UseAnimatedBindingResult2
 	local UseAnimatedBindingResult1, UseAnimatedBindingResult2_1 = ReactOtterModule.useAnimatedBinding(0)
-	Callback2 = UseAnimatedBindingResult2_1
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
-	Callback = UseBindingResult2
 	local UseBindingResult1, UseBindingResult2_1 = ReactModule.useBinding(false)
-	Callback3 = UseBindingResult2_1
-	UseRefResult = ReactModule.useRef(Current)
-	UseRefResult1 = ReactModule.useRef(false)
-	UseRefResult2 = ReactModule.useRef(false)
-	UseRefResult3 = ReactModule.useRef(nil)
-	UseRefResult4 = ReactModule.useRef(nil)
+	local UseRefResult = ReactModule.useRef(Current)
+	local UseRefResult1 = ReactModule.useRef(false)
+	local UseRefResult2 = ReactModule.useRef(false)
+	local UseRefResult3 = ReactModule.useRef(nil)
+	local UseRefResult4 = ReactModule.useRef(nil)
 	
-	resetTransitionState = function(p5)
-		-- upvalues: UseRefResult3 (ref), UseRefResult1 (ref), UseRefResult2 (ref)
+	local function _(p5)
+		-- upvalues: UseRefResult3 (copy), UseRefResult1 (copy), UseRefResult2 (copy)
 		if UseRefResult3.current then
 			task.cancel(UseRefResult3.current)
 			UseRefResult3.current = nil
@@ -57,8 +37,8 @@ return function(Current, p1, p2, p3, p4)
 		end
 	end
 	
-	UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult3 (ref), UseRefResult1 (ref), Time100 (ref), UseRefResult2 (ref), UseRefResult4 (ref)
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: UseRefResult3 (copy), UseRefResult1 (copy), Time100 (copy), UseRefResult2 (copy), UseRefResult4 (copy)
 		if UseRefResult3.current then
 			task.cancel(UseRefResult3.current)
 		end
@@ -79,9 +59,9 @@ return function(Current, p1, p2, p3, p4)
 		end)
 	end, { Time100 })
 	local UseResult1 = ReactModule.useCallback(function(p5, p6): boolean
-		-- upvalues: p1 (copy), Callback3 (ref), UseRefResult1 (ref), UseRefResult2 (ref), Callback2 (ref), ReactOtterModule (upval), Callback1 (ref), UseResult (ref), Time100 (ref), Callback (ref)
+		-- upvalues: p1 (copy), UseBindingResult2_1 (copy), UseRefResult1 (copy), UseRefResult2 (copy), UseAnimatedBindingResult2_1 (copy), ReactOtterModule (upval), UseAnimatedBindingResult2 (copy), UseResult (copy), Time100 (copy), UseBindingResult2 (copy)
 		if not p5.current or not p1.current then
-			Callback3(false)
+			UseBindingResult2_1(false)
 			
 			return false
 		end
@@ -90,7 +70,7 @@ return function(Current, p1, p2, p3, p4)
 		local Y: number = p5.current.AbsoluteSize.Y
 		
 		if X <= 0 or Y <= 0 then
-			Callback3(false)
+			UseBindingResult2_1(false)
 			
 			return false
 		end
@@ -100,8 +80,8 @@ return function(Current, p1, p2, p3, p4)
 			return false
 		end
 		if p6 then
-			Callback2(ReactOtterModule.instant(X))
-			Callback1(ReactOtterModule.instant(XDelta))
+			UseAnimatedBindingResult2_1(ReactOtterModule.instant(X))
+			UseAnimatedBindingResult2(ReactOtterModule.instant(XDelta))
 		else
 			UseRefResult2.current = false
 			UseResult()
@@ -109,29 +89,28 @@ return function(Current, p1, p2, p3, p4)
 				easingStyle = Enum.EasingStyle.Linear,
 				duration = Time100
 			}
-			Callback1(ReactOtterModule.ease(XDelta, config))
-			Callback2(ReactOtterModule.ease(X, config))
+			UseAnimatedBindingResult2(ReactOtterModule.ease(XDelta, config))
+			UseAnimatedBindingResult2_1(ReactOtterModule.ease(X, config))
 		end
-		Callback(Y)
-		Callback3(true)
+		UseBindingResult2(Y)
+		UseBindingResult2_1(true)
 		
 		return true
 	end, { Time100, p1, UseResult })
-	Callback4 = UseResult1
-	UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: Current (copy), p2 (copy), Callback4 (ref)
+	local UseResult2 = ReactModule.useCallback(function()
+		-- upvalues: Current (copy), p2 (copy), UseResult1 (copy)
 		if Current then
 			local v1 = p2[Current]
 			
 			if v1 then
-				Callback4(v1, true)
+				UseResult1(v1, true)
 			end
 		end
-	end, { Current, p2, Callback4 })
+	end, { Current, p2, UseResult1 })
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: Current (copy), p2 (copy), UseRefResult (ref), resetTransitionState (ref), p1 (copy), Callback4 (ref), Callback3 (ref)
+		-- upvalues: Current (copy), p2 (copy), UseRefResult (copy), UseRefResult3 (copy), UseRefResult1 (copy), UseRefResult2 (copy), p1 (copy), UseResult1 (copy), UseBindingResult2_1 (copy)
 		if not Current then
-			Callback3(false)
+			UseBindingResult2_1(false)
 			UseRefResult.current = nil
 			
 			return
@@ -140,23 +119,28 @@ return function(Current, p1, p2, p3, p4)
 		local IsCurrentMatch = Current == UseRefResult.current
 		
 		if not IsCurrentMatch then
-			resetTransitionState(true)
+			if UseRefResult3.current then
+				task.cancel(UseRefResult3.current)
+				UseRefResult3.current = nil
+			end
+			UseRefResult1.current = false
+			UseRefResult2.current = false
 		end
 		if v1 and v1.current and p1.current then
-			Callback4(v1, IsCurrentMatch)
+			UseResult1(v1, IsCurrentMatch)
 		else
-			Callback3(false)
+			UseBindingResult2_1(false)
 		end
 		UseRefResult.current = Current
 	end, {
 		Current,
 		p2,
-		Callback4,
+		UseResult1,
 		p3,
 		p4
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: Current (copy), p2 (copy), p1 (copy), Signal (upval), WrappersModuleInstance (upval), UseResult2 (ref), Connection (upval)
+		-- upvalues: Current (copy), p2 (copy), p1 (copy), Signal (upval), WrappersModuleInstance (upval), UseResult2 (copy), Connection (upval)
 		if Current then
 			local v1 = p2[Current]
 			
@@ -178,11 +162,11 @@ return function(Current, p1, p2, p3, p4)
 		return function() end
 	end, { Current, p2, UseResult2 })
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult4 (ref), UseResult2 (ref)
+		-- upvalues: UseRefResult4 (copy), UseResult2 (copy)
 		UseRefResult4.current = UseResult2
 	end, { UseResult2 })
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult3 (ref)
+		-- upvalues: UseRefResult3 (copy)
 		return function()
 			-- upvalues: UseRefResult3 (upval)
 			if UseRefResult3.current then
@@ -191,20 +175,12 @@ return function(Current, p1, p2, p3, p4)
 			end
 		end
 	end, {})
-	local CResultEntry = CResult[4]
 	
-	if CResult[1] ~= UseAnimatedBindingResult or CResult[2] ~= UseAnimatedBindingResult1 or CResult[3] ~= UseResult1 then
-		CResultEntry = {
-			activeItemHeight = UseBindingResult,
-			highlightPosition = UseAnimatedBindingResult,
-			highlightWidth = UseAnimatedBindingResult1,
-			isVisible = UseBindingResult1,
-			updateHighlight = Callback4
-		}
-		CResult[1] = UseAnimatedBindingResult
-		CResult[2] = UseAnimatedBindingResult1
-		CResult[3] = UseResult1
-		CResult[4] = CResultEntry
-	end
-	return CResultEntry
+	return {
+		activeItemHeight = UseBindingResult,
+		highlightPosition = UseAnimatedBindingResult,
+		highlightWidth = UseAnimatedBindingResult1,
+		isVisible = UseBindingResult1,
+		updateHighlight = UseResult1
+	}
 end

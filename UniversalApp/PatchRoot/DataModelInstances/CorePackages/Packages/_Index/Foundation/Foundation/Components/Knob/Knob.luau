@@ -1,5 +1,4 @@
-﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local _ = require(Parent.BuilderIcons)
 local DashModule = require(Parent.Dash)
@@ -25,45 +24,22 @@ local config = {
 	testId = "--foundation-knob",
 	size = require(Foundation.Enums.InputSize).Medium
 }
-local list = {
-	function(p1)
-		return p1.Transparency or 0
-	end,
-	function(p1)
-		-- upvalues: BlendTransparenciesModule (copy), ConstantsModule (copy)
-		return {
-			Color3 = p1.Color3,
-			Transparency = BlendTransparenciesModule(p1.Transparency, ConstantsModule.DISABLED_TRANSPARENCY)
-		}
-	end,
-	function(p1)
-		-- upvalues: BlendTransparenciesModule (copy), ConstantsModule (copy)
-		return {
-			Color3 = p1.Color3,
-			Transparency = BlendTransparenciesModule(p1.Transparency, ConstantsModule.DISABLED_TRANSPARENCY)
-		}
-	end,
-	function(p1: number): boolean
-		return p1 < 1
-	end
-}
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactCompilerRuntimeModule (copy), WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UsePresentationContextFunction (copy), ColorNamespaceModule (copy), UseKnobVariantsModule (copy), MapBindableModule (copy), list (copy), UseBindableModule (copy), ReactModule (copy), ReactIsModule (copy), WithCommonPropsModule (copy), ViewModule (copy), IconModule (copy), DashModule (copy), BlendTransparenciesModule (copy), ConstantsModule (copy)
-	local WithDefaultsModuleResult = nil
-	local UseKnobVariantsModuleResult = nil
-	local CResult = ReactCompilerRuntimeModule.c(9)
-	WithDefaultsModuleResult = WithDefaultsModule(p1, config)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UsePresentationContextFunction (copy), UseKnobVariantsModule (copy), ColorNamespaceModule (copy), MapBindableModule (copy), UseBindableModule (copy), ReactModule (copy), ReactIsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), IconModule (copy), BlendTransparenciesModule (copy), ConstantsModule (copy), DashModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UsePresentationContextResult = UsePresentationContextFunction()
-	UseKnobVariantsModuleResult = UseKnobVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.size, UsePresentationContextResult and UsePresentationContextResult.colorNamespace == ColorNamespaceModule.Inverse)
+	local UseKnobVariantsModuleResult = UseKnobVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.size, UsePresentationContextResult and UsePresentationContextResult.colorNamespace == ColorNamespaceModule.Inverse)
 	local Style = WithDefaultsModuleResult.style or UseKnobVariantsModuleResult.knob.style
-	local MapBindableModuleResult = MapBindableModule(Style, list[1])
+	local MapBindableModuleResult = MapBindableModule(Style, function(p2)
+		return p2.Transparency or 0
+	end)
 	local UseBindableModuleResult = UseBindableModule(if WithDefaultsModuleResult.stroke then WithDefaultsModuleResult.stroke.Transparency else nil)
 	local UseBindableModuleResult1 = UseBindableModule(Style)
 	local UseBindableModuleResult2 = UseBindableModule(UseKnobVariantsModuleResult.knob.style)
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: UseKnobVariantsModuleResult (ref), WithDefaultsModuleResult (ref), ReactIsModule (upval)
+		-- upvalues: UseKnobVariantsModuleResult (copy), WithDefaultsModuleResult (copy), ReactIsModule (upval)
 		local Size = UseKnobVariantsModuleResult.knob.size
 		
 		if WithDefaultsModuleResult.stroke and WithDefaultsModuleResult.stroke.Thickness then
@@ -81,79 +57,61 @@ return ReactModule.memo(function(p1)
 		UseKnobVariantsModuleResult,
 		WithDefaultsModuleResult.stroke
 	})
-	local WithCommonPropsModuleResult = WithCommonPropsModule(WithDefaultsModuleResult, {
+	
+	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
 		Size = UseKnobVariantsModuleResult.knob.size,
 		isDisabled = WithDefaultsModuleResult.isDisabled
-	})
-	local JsxResult = nil
-	
-	if WithDefaultsModuleResult.icon then
-		JsxResult = ReactCompilerRuntimeModule.jsx(ViewModule, {
+	}), {
+		Icon = if WithDefaultsModuleResult.icon then ReactModule.createElement(ViewModule, {
 			ZIndex = 4,
 			tag = UseKnobVariantsModuleResult.knob.tag,
 			Size = UseMemoResult,
 			backgroundStyle = UseKnobVariantsModuleResult.iconContainer.backgroundStyle
-		}, ReactCompilerRuntimeModule.jsx(IconModule, {
+		}, ReactModule.createElement(IconModule, {
 			name = WithDefaultsModuleResult.icon.name,
 			variant = WithDefaultsModuleResult.icon.variant,
-			style = if WithDefaultsModuleResult.isDisabled then UseBindableModuleResult2.map(UseBindableModuleResult2, list[2]) else UseKnobVariantsModuleResult.knob.style,
+			style = if WithDefaultsModuleResult.isDisabled then UseBindableModuleResult2:map(function(p2)
+				-- upvalues: BlendTransparenciesModule (upval), ConstantsModule (upval)
+				return {
+					Color3 = p2.Color3,
+					Transparency = BlendTransparenciesModule(p2.Transparency, ConstantsModule.DISABLED_TRANSPARENCY)
+				}
+			end) else UseKnobVariantsModuleResult.knob.style,
 			size = UseKnobVariantsModuleResult.knob.iconSize,
-			testId = ("" .. tostring(WithDefaultsModuleResult.testId)) .. "--icon"
-		}))
-	else
-		local MapResult = UseBindableModuleResult.map(UseBindableModuleResult, function(p2)
-			-- upvalues: WithDefaultsModuleResult (ref), DashModule (upval), BlendTransparenciesModule (upval), ConstantsModule (upval)
-			local Stroke = WithDefaultsModuleResult.stroke
-			
-			if WithDefaultsModuleResult.stroke and p2 ~= nil and WithDefaultsModuleResult.isDisabled then
-				Stroke = DashModule.join(Stroke, {
-					Transparency = BlendTransparenciesModule(p2, ConstantsModule.DISABLED_TRANSPARENCY)
-				})
-			end
-			return Stroke
-		end)
-		JsxResult = ReactCompilerRuntimeModule.jsx(ViewModule, {
-			tag = UseKnobVariantsModuleResult.knob.tag,
-			backgroundStyle = if WithDefaultsModuleResult.isDisabled then UseBindableModuleResult1.map(UseBindableModuleResult1, list[3]) else Style,
-			Size = UseMemoResult,
-			stroke = MapResult.getValue(MapResult),
+			testId = `{WithDefaultsModuleResult.testId}--icon`
+		})) else ReactModule.createElement(ViewModule, {
 			ZIndex = 4,
-			testId = ("" .. tostring(WithDefaultsModuleResult.testId)) .. "--circle"
-		})
-	end
-	local Shadow = nil
-	if WithDefaultsModuleResult.hasShadow and not WithDefaultsModuleResult.isDisabled then
-		local MapBindableModuleResult1 = MapBindableModule(MapBindableModuleResult, list[4])
-		local Text = ("" .. tostring(WithDefaultsModuleResult.testId)) .. "--shadow"
-		local CResultEntry = CResult[5]
-		
-		if CResult[1] ~= MapBindableModuleResult or CResult[2] ~= UseMemoResult or CResult[3] ~= MapBindableModuleResult1 or CResult[4] ~= Text then
-			CResultEntry = ReactCompilerRuntimeModule.jsx(ViewModule, {
-				tag = "position-center-center anchor-center-center radius-circle shadow-raised-100",
-				ZIndex = 3,
-				GroupTransparency = MapBindableModuleResult,
-				Size = UseMemoResult,
-				Visible = MapBindableModuleResult1,
-				testId = Text
-			})
-			CResult[1] = MapBindableModuleResult
-			CResult[2] = UseMemoResult
-			CResult[3] = MapBindableModuleResult1
-			CResult[4] = Text
-			CResult[5] = CResultEntry
-		end
-		Shadow = CResultEntry
-	else
-		Shadow = nil
-	end
-	local Element = CResult[9]
-	
-	if CResult[6] ~= WithCommonPropsModuleResult or CResult[7] ~= JsxResult or CResult[8] ~= Shadow then
-		Element = ReactModule.createElement(ViewModule, WithCommonPropsModuleResult, { Icon = JsxResult, Shadow = Shadow })
-		CResult[6] = WithCommonPropsModuleResult
-		CResult[7] = JsxResult
-		CResult[8] = Shadow
-		CResult[9] = Element
-	end
-	return Element
+			tag = UseKnobVariantsModuleResult.knob.tag,
+			backgroundStyle = if WithDefaultsModuleResult.isDisabled then UseBindableModuleResult1:map(function(p2)
+				-- upvalues: BlendTransparenciesModule (upval), ConstantsModule (upval)
+				return {
+					Color3 = p2.Color3,
+					Transparency = BlendTransparenciesModule(p2.Transparency, ConstantsModule.DISABLED_TRANSPARENCY)
+				}
+			end) else Style,
+			Size = UseMemoResult,
+			stroke = UseBindableModuleResult:map(function(p2)
+				-- upvalues: WithDefaultsModuleResult (copy), DashModule (upval), BlendTransparenciesModule (upval), ConstantsModule (upval)
+				local Stroke = WithDefaultsModuleResult.stroke
+				
+				if WithDefaultsModuleResult.stroke and p2 ~= nil and WithDefaultsModuleResult.isDisabled then
+					Stroke = DashModule.join(Stroke, {
+						Transparency = BlendTransparenciesModule(p2, ConstantsModule.DISABLED_TRANSPARENCY)
+					})
+				end
+				return Stroke
+			end):getValue(),
+			testId = `{WithDefaultsModuleResult.testId}--circle`
+		}),
+		Shadow = if WithDefaultsModuleResult.hasShadow and not WithDefaultsModuleResult.isDisabled then ReactModule.createElement(ViewModule, {
+			tag = "position-center-center anchor-center-center radius-circle shadow-raised-100",
+			ZIndex = 3,
+			GroupTransparency = MapBindableModuleResult,
+			Size = UseMemoResult,
+			Visible = MapBindableModule(MapBindableModuleResult, function(p2: number): boolean
+				return p2 < 1
+			end),
+			testId = `{WithDefaultsModuleResult.testId}--shadow`
+		}) else nil
+	})
 end)

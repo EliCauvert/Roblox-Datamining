@@ -1,16 +1,12 @@
-﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local _ = require(Foundation.Components.Dropdown)
 
 return function(p1, Id)
-	-- upvalues: ReactCompilerRuntimeModule (copy), ReactModule (copy)
-	local UseRefResult = nil
-	local Callback = nil
-	local CResult = ReactCompilerRuntimeModule.c(3)
-	UseRefResult = ReactModule.useRef(nil)
+	-- upvalues: ReactModule (copy)
+	local UseRefResult = ReactModule.useRef(nil)
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult (ref)
+		-- upvalues: UseRefResult (copy)
 		if UseRefResult.current then
 			for _, Connection in UseRefResult.current do
 				Connection:Disconnect()
@@ -18,10 +14,9 @@ return function(p1, Id)
 			UseRefResult.current = nil
 		end
 	end, {})
-	Callback = UseResult
 	local UseResult1 = ReactModule.useCallback(function(ScrollFrame)
-		-- upvalues: Callback (ref), p1 (copy), Id (copy), UseRefResult (ref)
-		Callback()
+		-- upvalues: UseResult (copy), p1 (copy), Id (copy), UseRefResult (copy)
+		UseResult()
 		
 		if not ScrollFrame then return end
 		local function scrollToSelected(): boolean
@@ -49,9 +44,9 @@ return function(p1, Id)
 		
 		if not scrollToSelected() then
 			local function onSizeChanged()
-				-- upvalues: scrollToSelected (copy), Callback (upval)
+				-- upvalues: scrollToSelected (copy), UseResult (upval)
 				if scrollToSelected() then
-					Callback()
+					UseResult()
 				end
 			end
 			
@@ -60,22 +55,11 @@ return function(p1, Id)
 				ScrollFrame:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(onSizeChanged)
 			}
 		end
-	end, { p1, Id, Callback })
-	local CResultEntry: () -> any = CResult[2]
-	local CResultEntry1 = CResult[3]
-	
-	if CResult[1] ~= UseResult then
-		CResultEntry = function()
-			-- upvalues: Callback (ref)
-			return Callback
-		end
-		
-		CResultEntry1 = { Callback }
-		CResult[1] = UseResult
-		CResult[2] = CResultEntry
-		CResult[3] = CResultEntry1
-	end
-	ReactModule.useEffect(CResultEntry, CResultEntry1)
+	end, { p1, Id, UseResult })
+	ReactModule.useEffect(function()
+		-- upvalues: UseResult (copy)
+		return UseResult
+	end, { UseResult })
 	
 	return UseResult1
 end

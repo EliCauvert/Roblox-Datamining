@@ -162,70 +162,49 @@ local function applyProps(p4, List)
 	end
 end
 
-local function applyPlainProps(p5, List)
-	for i, value in List do
-		if i ~= "children" then
-			p5[i] = value
-		end
-	end
-end
-
-local function applyPlainKeyProps(p6, List)
-	-- upvalues: ReactSymbols (copy), attachBinding (copy)
-	for i, value in List do
-		if i ~= "children" then
-			if typeof(value) == "table" and value["$$typeof"] == ReactSymbols.REACT_BINDING_TYPE then
-				attachBinding(p6, i, value)
-			else
-				p6[i] = value
-			end
-		end
-	end
-end
-
-local function setInitialProperties(p7, _, p8, _, p9)
-	-- upvalues: applyPlainProps (copy), applyPlainKeyProps (copy), applyProps (copy), identity (copy), Console (copy), _instanceToEventManager (copy)
-	local Success, Result = xpcall(if p9 == nil or p9.plain ~= true then if p9 == nil or p9.plainKeys ~= true then applyProps else applyPlainKeyProps else applyPlainProps, identity, p7, p8)
+local function setInitialProperties(p5, _, p6, _)
+	-- upvalues: applyProps (copy), identity (copy), Console (copy), _instanceToEventManager (copy)
+	local Success, Result = xpcall(applyProps, identity, p5, p6)
 	
 	if not Success then
-		local Formatted = string.format("Error applying initial props to Roblox Instance '%s' (%s):\n  %s\n", p7.Name, p7.ClassName, (tostring(Result)))
+		local Formatted = string.format("Error applying initial props to Roblox Instance '%s' (%s):\n  %s\n", p5.Name, p5.ClassName, (tostring(Result)))
 		Console.error(Formatted)
 		error(Formatted, 0)
 	end
-	if (p9 == nil or p9.plain ~= true and p9.plainKeys ~= true) and _instanceToEventManager[p7] ~= nil then
-		_instanceToEventManager[p7]:resume()
+	if _instanceToEventManager[p5] ~= nil then
+		_instanceToEventManager[p5]:resume()
 	end
 end
 
-local function safelyApplyProperties(p7, p8, p9)
+local function safelyApplyProperties(p5, p6, p7)
 	-- upvalues: Object (copy), applyProp (copy)
-	for i = 1, #p8, 2 do
-		local Key = p8[i]
-		local None = p8[i + 1]
+	for i = 1, #p6, 2 do
+		local Key = p6[i]
+		local None = p6[i + 1]
 		
 		if None == Object.None then
 			None = nil
 		end
 		if Key ~= "ref" and Key ~= "children" then
-			applyProp(p7, Key, None, p9[Key])
+			applyProp(p5, Key, None, p7[Key])
 		end
 	end
 end
 
-local function updateProperties(p10, p11, p12)
+local function updateProperties(p8, p9, p10)
 	-- upvalues: _instanceToEventManager (copy), safelyApplyProperties (copy), identity (copy), Console (copy)
-	if _instanceToEventManager[p10] ~= nil then
-		_instanceToEventManager[p10]:suspend()
+	if _instanceToEventManager[p8] ~= nil then
+		_instanceToEventManager[p8]:suspend()
 	end
-	local Success, Result = xpcall(safelyApplyProperties, identity, p10, p11, p12)
+	local Success, Result = xpcall(safelyApplyProperties, identity, p8, p9, p10)
 	
 	if not Success then
-		local Formatted = string.format("Error updating props on Roblox Instance '%s' (%s):\n  %s\n", p10.Name, p10.ClassName, Result)
+		local Formatted = string.format("Error updating props on Roblox Instance '%s' (%s):\n  %s\n", p8.Name, p8.ClassName, Result)
 		Console.error(Formatted)
 		error(Formatted, 0)
 	end
-	if _instanceToEventManager[p10] ~= nil then
-		_instanceToEventManager[p10]:resume()
+	if _instanceToEventManager[p8] ~= nil then
+		_instanceToEventManager[p8]:resume()
 	end
 end
 

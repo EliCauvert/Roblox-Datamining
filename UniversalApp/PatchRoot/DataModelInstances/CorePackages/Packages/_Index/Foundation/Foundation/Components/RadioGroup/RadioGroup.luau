@@ -1,5 +1,4 @@
-﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local _ = require(Foundation.Components.Types)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
@@ -13,81 +12,43 @@ local config = {
 	placement = require(Foundation.Enums.InputPlacement).Start
 }
 
-local function RadioGroup(p1, Ref)
-	-- upvalues: ReactCompilerRuntimeModule (copy), WithDefaultsModule (copy), config (copy), ReactModule (copy), WithCommonPropsModule (copy), RadioGroupContextModule (copy), InternalInputGroupModule (copy)
-	local WithDefaultsModuleResult1 = nil
-	local UseStateResult = nil
-	local UseStateResult2 = nil
-	local UseResult = nil
-	local CResult = ReactCompilerRuntimeModule.c(10)
+return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
+	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), InternalInputGroupModule (copy), WithCommonPropsModule (copy), RadioGroupContextModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
-	WithDefaultsModuleResult1 = WithDefaultsModuleResult
-	UseStateResult, UseStateResult2 = ReactModule.useState(WithDefaultsModuleResult1.value)
+	local UseStateResult, UseStateResult2 = ReactModule.useState(WithDefaultsModuleResult.value)
 	ReactModule.useEffect(function()
-		-- upvalues: WithDefaultsModuleResult1 (ref), UseStateResult2 (ref)
-		if WithDefaultsModuleResult1.value ~= nil then
-			UseStateResult2(WithDefaultsModuleResult1.value)
+		-- upvalues: WithDefaultsModuleResult (copy), UseStateResult2 (copy)
+		if WithDefaultsModuleResult.value ~= nil then
+			UseStateResult2(WithDefaultsModuleResult.value)
 		end
-	end, { WithDefaultsModuleResult1.value })
-	UseResult = ReactModule.useCallback(function(p2)
-		-- upvalues: UseStateResult2 (ref), WithDefaultsModuleResult1 (ref)
+	end, { WithDefaultsModuleResult.value })
+	local UseResult = ReactModule.useCallback(function(p2)
+		-- upvalues: UseStateResult2 (copy), WithDefaultsModuleResult (copy)
 		UseStateResult2(p2)
-		WithDefaultsModuleResult1.onValueChanged(p2)
-	end, {
-		UseStateResult2,
-		WithDefaultsModuleResult1.onValueChanged
-	})
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: UseStateResult (ref), UseResult (ref), WithDefaultsModuleResult1 (ref)
-		return {
-			value = UseStateResult,
-			onValueChanged = UseResult,
-			Selectable = WithDefaultsModuleResult1.Selectable,
-			testId = WithDefaultsModuleResult1.testId
-		}
-	end, {
-		UseStateResult,
-		UseResult,
-		WithDefaultsModuleResult1.Selectable,
-		WithDefaultsModuleResult1.testId
-	})
-	local CResultEntry = CResult[3]
+		WithDefaultsModuleResult.onValueChanged(p2)
+	end, { UseStateResult2, WithDefaultsModuleResult.onValueChanged })
 	
-	if CResult[1] ~= Ref or CResult[2] ~= WithDefaultsModuleResult then
-		CResultEntry = WithCommonPropsModule(WithDefaultsModuleResult1, {
-			size = WithDefaultsModuleResult1.size,
-			placement = WithDefaultsModuleResult1.placement,
-			legend = WithDefaultsModuleResult1.legend,
-			ref = Ref
-		})
-		CResult[1] = Ref
-		CResult[2] = WithDefaultsModuleResult
-		CResult[3] = CResultEntry
-	end
-	local CResultEntry1 = CResult[5]
-	
-	if CResult[4] ~= UseMemoResult then
-		CResultEntry1 = { value = UseMemoResult }
-		CResult[4] = UseMemoResult
-		CResult[5] = CResultEntry1
-	end
-	local Children = WithDefaultsModuleResult1.children
-	local Children1 = WithDefaultsModuleResult.children
-	local _ = CResult[9]
-	local CResultEntry2 = CResult[10]
-	
-	if CResult[6] ~= Children1 or CResult[7] ~= CResultEntry or CResult[8] ~= CResultEntry1 then
-		local Element = ReactModule.createElement(RadioGroupContextModule.Provider, CResultEntry1, Children)
-		CResultEntry2 = ReactModule.createElement(InternalInputGroupModule, CResultEntry, { RadioGroupContext = Element })
-		CResult[6] = Children1
-		CResult[7] = CResultEntry
-		CResult[8] = CResultEntry1
-		CResult[9] = Element
-		CResult[10] = CResultEntry2
-	end
-	return CResultEntry2
-end
-
-ReactCompilerRuntimeModule.am(RadioGroup, true)
-
-return ReactModule.memo(ReactModule.forwardRef(RadioGroup))
+	return (ReactModule.createElement(InternalInputGroupModule, WithCommonPropsModule(WithDefaultsModuleResult, {
+		size = WithDefaultsModuleResult.size,
+		placement = WithDefaultsModuleResult.placement,
+		legend = WithDefaultsModuleResult.legend,
+		ref = Ref
+	}), {
+		RadioGroupContext = ReactModule.createElement(RadioGroupContextModule.Provider, {
+			value = ReactModule.useMemo(function()
+				-- upvalues: UseStateResult (copy), UseResult (copy), WithDefaultsModuleResult (copy)
+				return {
+					value = UseStateResult,
+					onValueChanged = UseResult,
+					Selectable = WithDefaultsModuleResult.Selectable,
+					testId = WithDefaultsModuleResult.testId
+				}
+			end, {
+				UseStateResult,
+				UseResult,
+				WithDefaultsModuleResult.Selectable,
+				WithDefaultsModuleResult.testId
+			})
+		}, WithDefaultsModuleResult.children)
+	}))
+end))

@@ -2,6 +2,6 @@
 
 return {
 	FFlagMarkdownAssistantParity = SafeFlagsModule.createGetFFlag("MarkdownAssistantParity")(),
-	FFlagMarkdownTables = SafeFlagsModule.createGetFFlag("MarkdownTables")(),
-	FFlagMarkdownTagFallbacks = SafeFlagsModule.createGetFFlag("MarkdownTagFallbacks")()
+	FFlagMarkdownTables = SafeFlagsModule.createGetFFlag("MarkdownTables2")(),
+	FFlagMarkdownTagFallbacks = SafeFlagsModule.createGetFFlag("MarkdownTagFallbacks2")()
 }

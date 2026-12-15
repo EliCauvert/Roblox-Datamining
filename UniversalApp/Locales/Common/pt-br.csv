@@ -183,6 +183,7 @@ Authentication.AccountRecovery.Heading.PhoneNumberAdded,Número de telefone adic
 Authentication.AccountRecovery.Heading.ResetPassword,
 Authentication.AccountRecovery.Heading.RobloxAccountRecovery,Recuperação da conta Roblox
 Authentication.AccountRecovery.Heading.SaveTwoStepMethod,Devemos manter o método atual de verificação em duas etapas?
+Authentication.AccountRecovery.Heading.SomethingWentWrong,
 Authentication.AccountRecovery.Heading.TwoStepMethodAdded,{value} adicionado
 Authentication.AccountRecovery.Heading.UpdateEmail,Atualize seu e-mail
 Authentication.AccountRecovery.Heading.UseAnotherDevice,Use outro dispositivo
@@ -210,6 +211,8 @@ Authentication.AccountRecovery.Message.Error.AccountNotFound,Conta não encontra
 Authentication.AccountRecovery.Message.Error.InvalidCode,Código inválido.
 Authentication.AccountRecovery.Message.Error.InvalidEmail,E-mail inválido.
 Authentication.AccountRecovery.Message.Error.InvalidPassword,Senha inválida
+Authentication.AccountRecovery.Message.Error.RecoveryNoLongerActive,Ocorreu um erro ao atualizar as configurações de segurança da sua conta. Revise-as nas Configurações.
+Authentication.AccountRecovery.Message.Error.RestartRecovery,Ocorreu um erro ao remover a verificação em duas etapas. Inicie a recuperação novamente.
 Authentication.AccountRecovery.Message.Error.TooManyRequests,Muitas solicitações feitas. Tente novamente mais tarde.
 Authentication.AccountRecovery.Message.Error.TryADifferentOne,Tente um diferente.
 Authentication.AccountRecovery.MessagePasswordsDoNotMatch,As senhas não correspondem.
@@ -562,6 +565,7 @@ Authentication.SignUp.Label.BirthdayWithAge,Data de nascimento ({yearsOld} anos 
 Authentication.SignUp.Label.ConfirmBirthday,Confirmar aniversário
 Authentication.SignUp.Label.Continue,
 Authentication.SignUp.Label.Day,Dia
+Authentication.SignUp.Label.DontUseRealName,Não use o seu nome verdadeiro
 Authentication.SignUp.Label.EmailAddress,
 Authentication.SignUp.Label.EnterYourEmail,Digite seu e-mail
 Authentication.SignUp.Label.EnterYourParentsEmail,Insira o e-mail do seu responsável
@@ -605,6 +609,7 @@ Authentication.SignUp.Label.SetUpPasskey,Ou configure uma chave de acesso
 Authentication.SignUp.Label.SignUp,Cadastrar-se
 Authentication.SignUp.Label.Skip,Pular
 Authentication.SignUp.Label.Use8CharPassword,Use 8 caracteres ou mais
+Authentication.SignUp.Label.Username,Usuário
 Authentication.SignUp.Label.UsernameError1,"Contém apenas letras, números e _"
 Authentication.SignUp.Label.UsernameError2,Contém entre 3 e 20 caracteres
 Authentication.SignUp.Label.UsernameError3,Não está sendo usado
@@ -707,6 +712,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,"A gaiola da cabeç
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,{irrelevant_percent}% dos vértices da gaiola externa modificados não cobrem o acessório. Ajuste a gaiola para se encaixar melhor no formato do acessório.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,"{cage_name} tem valores de UV incorretos. Há {incorrect_uv_count} UVs incorretas ({unreferenced_vertex_count} não referenciadas, {non_template_uv_count} que não pertencem ao modelo, {duplicate_mapping_count} mapeamentos duplicados) e {unmatched_template_count} vértices do modelo sem correspondência."
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName} tem {degenerate_triangle_percent}% de triângulos degenerados.
+Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,"A cabeça dinâmica tem problemas de qualidade de expressão. Olho esquerdo na tela (pontos vermelhos no lado esquerdo da cabeça no plugin de visualização) fechado: {left_eye_close}, olho direito na tela (pontos azuis no lado direito da cabeça no plugin de visualização) fechado: {right_eye_close}, boca aberta (pontos verdes no plugin de visualização): {mouth_open}, feliz: {is_happy}, triste: {is_sad}. Quanto maior, melhor. Uma pontuação de {threshold} ou menos reprova o envio. O fechamento do olho é 1,00 quando o olho fecha completamente e 0 quando ele não se move. Uma pontuação negativa significa que a expressão se moveu na direção errada ou demais, por exemplo, o olho se abriu mais ou a pálpebra superior passou muito além da pálpebra inferior. Uma pontuação de -1,00 também pode significar que os pontos superior e inferior desse olho ou da boca ficam na mesma altura na pose neutra, então não há abertura para medir."
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,"Configuração inesperada da articulação. Total de articulações: {joint_number}, articulações da mão esquerda: {left_hand_joint_number}, articulações da mão direita: {right_hand_joint_number}."
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName} tem {num_small_volume_islands} pequenas ilhas de malha desconectadas de um total de {num_disconnected_components} componentes. Remova a geometria flutuante.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,"{partName} contém geometria não manifold. Verifique se há faces não planas, superfícies que se cruzam ou arestas compartilhadas por mais de duas faces."
@@ -715,7 +721,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,{mesh_outside_outer
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,Os dados de validação para {measureName} não puderam ser calculados porque os dados de entrada estavam incompletos ou inválidos. Isso não bloqueia seu upload.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,A textura {textureName} tem baixa complexidade. A textura pode não ter detalhes ou variações suficientes.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,"A textura {textureName} tem resolução baixa, de {texture_width}x{texture_height}. Considere usar uma textura com resolução mais alta."
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName} tem {intersecting_tri_face_percent}% de faces com autointerseção, o que ultrapassa o limite permitido de {threshold}%."
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,"{partName} tem {intersecting_tri_face_percent}% de faces com autointerseção, o que ultrapassa o limite permitido de {threshold}%. O plugin de visualização destaca essas faces em vermelho. Mova seus vértices para que a superfície não passe mais por si mesma. Em uma gaiola, esse problema geralmente ocorre num ponto em que ela se dobra sobre si mesma."
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,"{partName} tem {uv_outside_bound_vert_percent}% de vértices UV fora dos limites [0,1]."
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,"{partName} tem {similar_vertex_percent}% de vértices semelhantes, o que ultrapassa o limite permitido de {threshold}%."
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,O anexo de acessório '{AttachmentName}' em '{PartName}' deve ser posicionado próximo à superfície da malha. A posição atual [{CurrentPosition}] está fora da região válida. Mova-o para mais perto de [{ClosestValidPosition}].
@@ -849,11 +855,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,{lowerPart} não pode se
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,A propriedade InternalOverrideFACSData em FaceControls deve estar vazia no envio.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,O rosto base não tem as características oculares obrigatórias. Adicione olhos ao rosto base e tente novamente.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,"O rosto base não tem uma boca, que é obrigatória. Adicione uma boca ao rosto base e tente novamente."
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,Não é possível detectar a expressão de felicidade. Ajuste a malha de deformação da boca ou o SCAF de expressão de felicidade para que a malha projetada da boca se deforme como esperado.
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,Não é possível detectar a expressão de felicidade. Ajuste a malha de deformação da boca (pontos verdes no plugin de visualização) ou o FACS (sigla em inglês para Sistema de Codificação de Ações Faciais) de expressão de felicidade para que a malha projetada da boca se deforme como esperado.
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,O olho esquerdo na tela (pontos vermelhos no lado esquerdo da cabeça no plugin de visualização) não fecha o suficiente. Verifique os controles do SCAF do olho direito e a gaiola correspondente.
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,Não é possível detectar a expressão de boca aberta. Ajuste a malha de deformação da boca ou o SCAF de boca aberta para que a malha projetada da boca se deforme como esperado.
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,Não é possível detectar a expressão de boca aberta. Ajuste a malha de deformação da boca (pontos verdes no plugin de visualização) ou o FACS (sigla em inglês para Sistema de Codificação de Ações Faciais) de boca aberta para que a malha projetada da boca se deforme como esperado.
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,O olho direito na tela (pontos azuis no lado direito da cabeça no plugin de visualização) não fecha o suficiente. Verifique os controles do SCAF do olho esquerdo e a gaiola correspondente.
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,Não é possível detectar a expressão de tristeza. Ajuste a malha de deformação da boca ou o SCAF de expressão de tristeza para que a malha projetada da boca se deforme como esperado.
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,Não é possível detectar a expressão de tristeza. Ajuste a malha de deformação da boca (pontos verdes no plugin de visualização) ou o FACS (sigla em inglês para Sistema de Codificação de Ações Faciais) de expressão de tristeza para que a malha projetada da boca se deforme como esperado.
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,"Foi detectado que o SCAF - Sistema de Codificação de Ações Faciais expandiu sua cabeça para {modPercent}%, mas alterar a cabeça é contra a política do mercado para animações faciais."
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,"As cabeças dinâmicas podem ter no máximo {maxFacsJointCount} articulações do Sistema de Codificação de Ações Faciais (SCAF), mas esta cabeça tem {actualJointCount}. Reduza o número de articulações do SCAF e tente novamente."
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,"Foi detectado que o SCAF - Sistema de Codificação de Ações Faciais encolheu sua cabeça para {modPercent}%, mas alterar a cabeça é contra a política do mercado para animações faciais."
@@ -909,13 +915,13 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,A resolução da textu
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,Foram encontrados pixels opacos no ColorMap de {instanceName} dentro de uma área UV restrita de [{minBound}] e [{maxBound}] para o tipo de ativo {assetTypeName}.
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,A área opaca do ColorMap de {instanceName} não está dentro da área UV permitida de [{minBound}] e [{maxBound}] para o tipo de ativo {assetTypeName}.
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,As seguintes instâncias têm material inválido: {InstanceNameList}. Apenas estes materiais são permitidos: {AllowedMaterials}.
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,A gaiola do corpo se cruza com a malha do corpo. {negtiveSDFPercent}% dos vértices da gaiola do corpo estão dentro da malha do corpo.
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,"A gaiola do corpo se cruza com a malha do corpo. {negtiveSDFPercent}% dos vértices da gaiola do corpo estão dentro da malha do corpo. Mova esses vértices da gaiola para fora até que fiquem logo do lado de fora da malha, inclusive sobre detalhes adicionados, como músculos."
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,"A gaiola da cabeça está longe demais da malha da cabeça. A distância máxima entre a gaiola da cabeça e a malha é de {max_sdf}, o que está acima do limite permitido de {max_sdf_threshold}"
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,A gaiola da cabeça se cruza com a malha da cabeça. {negtiveSDFPercent}% dos vértices da gaiola da cabeça estão dentro da malha da cabeça.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,"A gaiola da cabeça está longe demais da malha da cabeça. A distância máxima entre a gaiola da cabeça e a malha é de {max_sdf}, o que está acima do limite permitido. {max_sdf_threshold}"
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,A gaiola externa se cruza com a malha de renderização. {negtiveSDFPercent}% dos vértices da gaiola externa estão dentro da malha de renderização.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,"A gaiola externa está longe demais da malha de renderização. A distância máxima entre a gaiola externa e a malha é de {max_sdf}, o que está acima do limite permitido de {max_sdf_threshold}"
-Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,{outer_cage_face_irrelevant_percent}% dos vértices da gaiola externa modificados não cobrem o acessório. Só mova a gaiola externa quando necessário.
+Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,"{outer_cage_face_irrelevant_percent}% dos vértices da gaiola externa modificados não cobrem o acessório. Só mova a gaiola externa nas regiões necessárias. Para corrigir isso, mova os vértices da gaiola externa que estão distantes do acessório de volta às mesmas posições exatas da gaiola interna. Normalmente, você não precisa alterar o próprio acessório. O plugin de visualização destaca em vermelho as faces da gaiola que não cobrem o acessório."
 Common.UGCValidation.ErrorLabel.MeasureCageUV,Há {incorrect_uv_count} valores UV na gaiola {cage_name} que estão incorretos ou não pertencem ao modelo. Corrija o UV da gaiola.
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,{mesh_outside_outer_cage_percent}% dos vértices da malha do acessório estão fora da gaiola externa. Ajuste para que uma parte maior do acessório fique entre as gaiolas.
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,"{meshName} tem um tamanho maior do que o tamanho máximo permitido da caixa delimitadora. O tamanho máximo para o tipo {assetTypeName} é [{maxSizeX}, {maxSizeY}, {maxSizeZ}]."
@@ -945,7 +951,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,"{assetName} está apo
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,{ClassName} '{InstancePath}' tem propriedades inválidas: {ProblematicProperties}. Um limite de bytes mostrado foi excedido (um limite de 0 significa que a propriedade deve estar vazia); qualquer outra propriedade contém valores NaN/Inf ou excede o limite de tamanho padrão.
 Common.UGCValidation.ErrorLabel.PropertyNotFound,A propriedade '{PropertyName}' não foi encontrada em '{InstancePath}'.
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,A propriedade '{PropertyName}' em '{InstancePath}' é inválida. O esperado é {ComparisonMethod} {ExpectedValue}.
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"A animação renderizada não tem uma ou mais expressões faciais obrigatórias (olho fechado, boca aberta, feliz, triste)."
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,"A animação renderizada não tem uma ou mais expressões faciais obrigatórias (olho fechado, boca aberta, feliz, triste). No plugin de visualização, os pontos vermelhos e azuis marcam os olhos esquerdo e direito na tela, e os pontos verdes marcam a boca."
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,"O anexo de rig '{AttachmentName}' em '{PartName}' deve ser posicionado próximo ao limite da articulação, onde essa parte do corpo se conecta a uma parte adjacente. A posição atual [{CurrentPosition}] está longe demais do plano de conexão. Mova-o para mais perto de [{ClosestValidPosition}]."
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,Falha ao carregar a textura '{FieldName}' para SurfaceAppearance '{FullName}'. Verifique se a textura existe e tente novamente.
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,A SurfaceAppearance ({FullName}) tem um AlphaMode inválido. O valor esperado é Enum.AlphaMode.Overlay.
@@ -1093,6 +1099,7 @@ CommonUI.Features.Label.Groups,Comunidades
 CommonUI.Features.Label.Help,Ajuda
 CommonUI.Features.Label.HelpAndSafety,Ajuda e Segurança
 CommonUI.Features.Label.Home,Início
+CommonUI.Features.Label.Inbox,Caixa de entrada
 CommonUI.Features.Label.Inventory,Inventário
 CommonUI.Features.Label.Learn,Aprenda
 CommonUI.Features.Label.Licensing,Licenciando
@@ -1116,7 +1123,6 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,Resgatar códigos
 CommonUI.Features.Label.ReportLogs,Registros de relatório
 CommonUI.Features.Label.ReportLogsSentenceCase,Enviar relatório
-CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Startup,
 CommonUI.Features.Label.SupportCenter,Histórico de suporte da experiência
@@ -1137,7 +1143,7 @@ CommonUI.Features.Label.VNGMigrationTitlePC,O aplicativo Roblox agora é Roblox-
 CommonUI.Features.Label.VRFTUX,Tutorial RV
 CommonUI.Features.Label.Version,Versão
 CommonUI.Features.Label.VersionWithNumber,Versão:{versionNumber}
-CommonUI.Features.Label.X,
+CommonUI.Features.Label.X,Roblox Plus
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,Conectar-se com
 CommonUI.Features.Labels.OrYouCan,Ou você pode
@@ -1380,7 +1386,7 @@ CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Moments,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Others,Outro
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,Anúncios de portal
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Search,Busca
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SearchAds,Pesquisar anúncios
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SearchAds,Anúncios de pesquisa
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SponsoredAds,Anúncios patrocinados
 CreatorDashboard.Analytics.Overview.Description.D1Retention,Quantos novos jogadores voltam no dia seguinte.
 CreatorDashboard.Analytics.Overview.Description.D7Retention,Quantos novos jogadores voltam uma semana depois.
@@ -2117,6 +2123,7 @@ Feature.Avatar.Label.HeadSize,Tamanho da cabeça
 Feature.Avatar.Label.Heads,Cabeças
 Feature.Avatar.Label.Idle,Inatividade
 Feature.Avatar.Label.IdleAnimations,Animações de inatividade
+Feature.Avatar.Label.InspiredByRecentPurchases,Inspirados nas suas compras recentes
 Feature.Avatar.Label.Jacket,Jaqueta
 Feature.Avatar.Label.Jackets,Jaquetas
 Feature.Avatar.Label.Jump,
@@ -2302,7 +2309,10 @@ Feature.Avatar.Message.LCSortUnequipBody,Gostaria de remover o item?
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,Nenhum item de maquiagem em camadas equipado. Equipe um item para editar.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,Você não aplicou seus ajustes. Tem certeza de que deseja sair?
 Feature.Avatar.Message.LeavingComposerWithoutSave,As alterações feitas não serão salvas se você sair.
+Feature.Avatar.Message.LookApiAvatarHashModerated,Este traje foi moderado.
 Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,Você só pode selecionar uma expressão e um plano de fundo.
+Feature.Avatar.Message.LookApiInvalidOutfit,Este traje não está disponível para ser enviado para os Momentos.
+Feature.Avatar.Message.LookApiInvalidOwnership,Você não possui todos os itens deste traje.
 Feature.Avatar.Message.LookApiItemNotPubliclyVisible,Um ou mais itens do seu avatar não estão disponíveis publicamente.
 Feature.Avatar.Message.LookApiPlusIneligibleBackground,O fundo selecionado requer o Roblox Plus para ser usado.
 Feature.Avatar.Message.LookApiUnownedBackground,Você não possui o plano de fundo selecionado.
@@ -2463,6 +2473,7 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,Comprar
 Feature.Build.Action.BuyRobux,Comprar Robux
 Feature.Build.Action.Cancel,
+Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,Copiar texto
 Feature.Build.Action.Create,Criar anúncio
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2487,6 +2498,7 @@ Feature.Build.Action.NotifyMe,Me enviar notificação
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,Abrir configurações
 Feature.Build.Action.Options,Opções
+Feature.Build.Action.Photos,Fotos
 Feature.Build.Action.Play,Jogar
 Feature.Build.Action.Playtest,Teste de jogo
 Feature.Build.Action.Preview,Pré-visualização
@@ -2587,6 +2599,7 @@ Feature.Build.Content.NewGame,Novo jogo
 Feature.Build.CreateDeveloperProductDraft,Preciso de ajuda para criar um Produto do Desenvolvedor para meu jogo.
 Feature.Build.CreatePassDraft,Preciso de ajuda para criar um passe para meu jogo.
 Feature.Build.CreateSubscriptionDraft,Preciso de ajuda para criar uma assinatura para meu jogo.
+Feature.Build.Description.AcceptSuggestedRating,"Aceite-a para atualizar a classificação do seu jogo. Se você não fizer isso, permanecerá como ""O conteúdo pode variar""."
 Feature.Build.Description.ActivateDeveloperProduct,Disponibilize o produto do desenvolvedor {PRODUCT_ID} para compra.
 Feature.Build.Description.ActivateGamePass,Disponibilizar o passe de jogo {PRODUCT_ID} para compra.
 Feature.Build.Description.ActivateSubscription,Disponibilizar a assinatura {PRODUCT_ID} para compra.
@@ -2633,14 +2646,14 @@ Feature.Build.Description.MakeAudienceAvail,Publique sua experiência para dispo
 Feature.Build.Description.ManageAppearance,Gerencie como seu jogo aparece para outras pessoas.
 Feature.Build.Description.ManageDeveloperProduct,Gerencie o produto de desenvolvedor.
 Feature.Build.Description.ManagedPricingAcknowledgement,Os preços gerenciados definem automaticamente um preço diferente para cada região.
-Feature.Build.Description.ManagedPricingCurrentProducts,Usar os preços gerenciados para todos os produtos atuais
+Feature.Build.Description.ManagedPricingCurrentProducts,Usar os preços gerenciados para todos os produtos atuais.
 Feature.Build.Description.ManagedPricingUnavailable,Os preços gerenciados não estão disponíveis para este jogo.
 Feature.Build.Description.NoEligibleManagedPricingProducts,Nenhum produto pode usar isso ainda
 Feature.Build.Description.NoMonetizationDeveloperProducts,Os produtos do desenvolvedor são itens que os jogadores podem comprar quantas vezes quiserem no seu jogo
-Feature.Build.Description.NoMonetizationPasses,Os passes permitem que você ofereça aos jogadores um desbloqueio único no seu jogo
+Feature.Build.Description.NoMonetizationPasses,Os passes oferecem às pessoas vantagens especiais no seu jogo.
 Feature.Build.Description.NoMonetizationProducts,Descreva um item que você quer vender para começar a ganhar Robux.
-Feature.Build.Description.NoMonetizationSubscriptions,As assinaturas dentro dos jogos permitem que você ofereça aos usuários benefícios recorrentes por um valor mensal
-Feature.Build.Description.PlayAfterPublish,Escolha quem poderá jogar depois que você publicar esta experiência.
+Feature.Build.Description.NoMonetizationSubscriptions,As assinaturas oferecem vantagens às pessoas no seu jogo a cada mês.
+Feature.Build.Description.PlayAfterPublish,Escolha quem poderá jogar seu jogo depois que você publicá-lo.
 Feature.Build.Description.PlaytestLatest,Você está testando sua versão mais recente. Publique-a quando estiver tudo pronto para as pessoas jogarem.
 Feature.Build.Description.PlaytestLocked,Você pode começar o teste de jogo depois de criar seu primeiro jogo.
 Feature.Build.Description.PlaytesterAccess,Convide amizades para serem os primeiros a testar o jogo ou altere a configuração de público do seu jogo para permitir que mais pessoas joguem.
@@ -2653,11 +2666,13 @@ Feature.Build.Description.RatingAgreement,"Ao publicar, você concorda que esta 
 Feature.Build.Description.RequiredRobuxForAdvanced,"Para continuar criando com o modelo Avançado, você precisa de pelo menos {ROBUX} Robux. Se preferir, volte para o modo Padrão ou aguarde a renovação do seu limite gratuito."
 Feature.Build.Description.RequiredRobuxForDefault,Você precisa de pelo menos {ROBUX} Robux para continuar criando ou aguardar até que seu limite gratuito seja renovado.
 Feature.Build.Description.RestoreLatest,Esta versão se tornará sua versão mais recente publicada.
+Feature.Build.Description.RestoreVersionConfirmation,Seu jogo voltará para {VERSION} de {CREATED_DATE}. Você pode voltar para qualquer outra versão a qualquer momento.
 Feature.Build.Description.RevertToVersion,"Se você desfizer esta alteração, seu jogo voltará para {VERSION}."
 Feature.Build.Description.ShareLatest,Compartilhe o que mudou na sua versão mais recente.
-Feature.Build.Description.ShopButton,Mostre um botão de loja no seu jogo
+Feature.Build.Description.ShopButton,Mostre um botão de loja no seu jogo.
 Feature.Build.Description.ShortAdCampaign,Uma maneira rápida de ver o que as pessoas acham do seu jogo.
 Feature.Build.Description.StopBuild,"A função Criar ainda está em andamento. Se você parar agora, precisará enviar sua solicitação novamente."
+Feature.Build.Description.SuggestedRatingContent,"Quando você publicar, vamos sugerir uma classificação se o seu jogo precisar de uma. Você também pode responder às perguntas de classificação por conta própria."
 Feature.Build.Description.UpdateDeveloperProduct,Atualize o produto de desenvolvedor {PRODUCT_ID}.
 Feature.Build.Description.UpdateGamePass,Atualizar o passe de jogo {PRODUCT_ID}.
 Feature.Build.Description.UpdateSubscription,Atualizar assinatura {PRODUCT_ID}.
@@ -2690,8 +2705,9 @@ Feature.Build.Header.AllVersions,Todas as versões
 Feature.Build.Header.Answers,Respostas
 Feature.Build.Header.ContentMaturity,Maturidade do conteúdo
 Feature.Build.Header.CustomAnswer,Resposta personalizada
-Feature.Build.Header.GameConfiguration,Vendas e anúncios
+Feature.Build.Header.GameConfiguration,Vendas
 Feature.Build.Header.GameDetails,Detalhes do jogo
+Feature.Build.Header.MoreSettings,Mais configurações
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Anúncios anteriores
 Feature.Build.Header.UpdateDetails,Atualizar detalhes
@@ -2750,6 +2766,7 @@ Feature.Build.Label.GroupGames,Jogos em grupo
 Feature.Build.Label.Groups,Grupos
 Feature.Build.Label.Hi,Olá
 Feature.Build.Label.IconThumbnails,Ícone e miniaturas
+Feature.Build.Label.ImageNumber,Imagem {number}
 Feature.Build.Label.Images2D,Imagens 2D
 Feature.Build.Label.InProgress,Em andamento
 Feature.Build.Label.InputNeeded,Informações necessárias
@@ -2758,6 +2775,7 @@ Feature.Build.Label.InternalSpec,Especificação interna
 Feature.Build.Label.InternalTesting,Testes internos
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,Limitado
+Feature.Build.Label.Listening,Escutando...
 Feature.Build.Label.Live,Publicado
 Feature.Build.Label.Loading,Carregando…
 Feature.Build.Label.ManagedPricing,Preços gerenciados
@@ -2799,7 +2817,7 @@ Feature.Build.Label.Search,
 Feature.Build.Label.SearchGames,Pesquisar jogos
 Feature.Build.Label.SearchTasks,Pesquisar tarefas
 Feature.Build.Label.SelectOption,Selecione uma opção
-Feature.Build.Label.SharedWithMe,Compartilhados comigo
+Feature.Build.Label.SharedWithMe,Compartilhado com você
 Feature.Build.Label.ShopButton,Botão da loja
 Feature.Build.Label.ShopUi,
 Feature.Build.Label.Sounds,Sons
@@ -2912,11 +2930,13 @@ Feature.Build.Message.AccountRequirements,Sua conta não atende aos requisitos p
 Feature.Build.Message.AccountTooNew,Sua conta é muito recente para publicar. Tente novamente quando ela tiver 2 dias.
 Feature.Build.Message.AdCampaignCreateFailed,Não conseguimos criar sua campanha. Tente novamente.
 Feature.Build.Message.AdPerformanceLoadFailed,Não foi possível carregar os resultados do seu anúncio. Volte mais tarde.
+Feature.Build.Message.AdsDataDelayed,Os dados podem ter um atraso de até 48 horas.
 Feature.Build.Message.AdsStatsEmpty,Publique um anúncio para que mais pessoas possam encontrar seu jogo.
 Feature.Build.Message.AdsStatsEmptyFree,Publique um anúncio grátis para que mais pessoas possam encontrar seu jogo.
 Feature.Build.Message.AllFriendsAdded,Você convidou todas as suas amizades como testadores antecipados.
 Feature.Build.Message.AnswerBuildQuestion,Responda à pergunta da função Criar abaixo.
 Feature.Build.Message.AssetDetailsUnavailable,Não foi possível carregar os detalhes
+Feature.Build.Message.AttachmentsLoadFailed,Alguns arquivos não foram carregados.
 Feature.Build.Message.AudienceIneligible,Não é elegível para este público
 Feature.Build.Message.BuildAccountBlocked,A função Criar não está disponível para sua conta no momento.
 Feature.Build.Message.BuildBusy,A função Criar está indisponível. Aguarde um minuto e tente novamente.
@@ -2937,8 +2957,11 @@ Feature.Build.Message.ExpandAudience,Aumente a elegibilidade do seu público no 
 Feature.Build.Message.ExperiencesLoadFailed,Não foi possível carregar as experiências
 Feature.Build.Message.FailedTitle,Houve um erro em {TITLE}
 Feature.Build.Message.FailedWithTitle,Erro: {TITLE}
+Feature.Build.Message.FilePickerGenericError,
 Feature.Build.Message.FileTypesNotSupported,Alguns arquivos não podem ser adicionados. Tente um tipo de arquivo diferente.
 Feature.Build.Message.FilesExceedSizeLimit,Um ou mais arquivos excedem o limite de {size}.
+Feature.Build.Message.FilesTrunatedSingular,Adicionamos 1 arquivo. Adicione o restante na sua próxima mensagem.
+Feature.Build.Message.FilesTruncated,Adicionamos {count} arquivos. Adicione o restante na sua próxima mensagem.
 Feature.Build.Message.FinishedTitle,{TITLE} concluído
 Feature.Build.Message.FriendsLoadFailed,Não foi possível carregar suas amizades. Tente novamente.
 Feature.Build.Message.GameNotCreated,Seu jogo não foi criado. Tente novamente.
@@ -2946,13 +2969,21 @@ Feature.Build.Message.GamePublishFailed,Não foi possível publicar seu jogo. Te
 Feature.Build.Message.GameShared,Jogo compartilhado
 Feature.Build.Message.GameSharedWith,Jogo compartilhado com {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,"Olá, {DISPLAY_NAME}!"
+Feature.Build.Message.ImageModRejected,Algumas imagens vão contra as nossas regras e não podem ser adicionadas.
 Feature.Build.Message.ImageUploadFailed,Não foi possível enviar suas imagens. Tente novamente.
+Feature.Build.Message.ImageUploadFailedClickRetry,Não foi possível enviar algumas imagens. Clique para tentar novamente.
+Feature.Build.Message.ImageUploadFailedTapRetry,Não foi possível enviar algumas imagens. Toque para tentar novamente.
+Feature.Build.Message.ImagesTrunatedSingular,Adicionamos 1 imagem. Adicione o restante na sua próxima mensagem.
+Feature.Build.Message.ImagesTruncated,Adicionamos {count} imagens. Adicione o restante na sua próxima mensagem.
 Feature.Build.Message.InvalidMessage,Algo deu errado com sua mensagem. Escreva outra e tente novamente.
 Feature.Build.Message.InvitesLoadFailed,Não foi possível carregar os convites
 Feature.Build.Message.LimitBelowSpend,Você já gastou {ALREADY_SPENT} Robux hoje. Defina um limite que seja pelo menos esse valor.
 Feature.Build.Message.LinkCopied,Link copiado para área de transferência.
 Feature.Build.Message.LoadingVersions,Carregando o histórico de versões...
-Feature.Build.Message.MakeGamesByChatting,"Tem uma ideia de jogo? Em breve, você poderá torná-la realidade apenas usando o chat."
+Feature.Build.Message.MakeGamesByChatting,Seu próximo jogo favorito pode ser um que você mesmo criou.
+Feature.Build.Message.MakeTheGame,Crie o jogo que você sempre quis jogar.
+Feature.Build.Message.MaxFiles,Você pode adicionar até {limit} arquivos. Remova um para adicionar mais.
+Feature.Build.Message.MaxImages,Você pode adicionar até {limit} imagens. Remova uma para adicionar mais.
 Feature.Build.Message.NoAssetsFound,Ainda não há ativos aqui.
 Feature.Build.Message.NoCapturesAvailable,Ainda não há capturas
 Feature.Build.Message.NoDescriptionProvided,Nenhuma descrição foi fornecida.
@@ -2970,6 +3001,7 @@ Feature.Build.Message.PublishExpandAudience,Publique para ampliar seu público
 Feature.Build.Message.PublishNotReverted,Sua publicação não foi revertida. Tente novamente.
 Feature.Build.Message.PublishPromotionUpsell,Parabéns por publicar seu jogo! Você tem {promotionCount} anúncios gratuitos para ajudar mais pessoas a encontrá-lo.
 Feature.Build.Message.PublishPromotionUpsellSingular,Parabéns por publicar seu jogo! Você tem 1 anúncio gratuito para ajudar mais pessoas a encontrá-lo.
+Feature.Build.Message.PublishedSuggestedRatingComing,Jogo publicado. Avisaremos você se sua classificação precisar ser alterada.
 Feature.Build.Message.QuestionnaireNeeded,Este jogo foi editado fora da função Criar. Preencha o questionário de conteúdo para publicar.
 Feature.Build.Message.ReadyToPlay,Seu jogo está pronto para ser jogado na Roblox!
 Feature.Build.Message.ResetHours,Reinicia em {HOURS} horas
@@ -2984,6 +3016,9 @@ Feature.Build.Message.ShareLinkFailed,Não foi possível criar o link de compart
 Feature.Build.Message.SignedOut,Você saiu. Entre e tente novamente.
 Feature.Build.Message.StepForMinutesSeconds,{TITLE} por {MINUTES} minutos e {REM_SECONDS} segundos
 Feature.Build.Message.StepForSeconds,{TITLE} por {SECONDS} segundos
+Feature.Build.Message.SuggestedRatingFailed,Não conseguimos atualizar a classificação do seu jogo. Tente novamente.
+Feature.Build.Message.SuggestedRatingNotAllowed,Você não tem permissão para alterar a classificação deste jogo.
+Feature.Build.Message.SuggestedRatingOutOfDate,A classificação sugerida está desatualizada. Verifique a classificação mais recente do seu jogo.
 Feature.Build.Message.TasksCompleted,{NUM_COMPLETED_TASKS} tarefas concluídas
 Feature.Build.Message.ThinkingSeconds,Pensando há {SECONDS} segundos
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,Faça parte das amizades confiáveis deste criador para entrar no jogo dele.
@@ -2991,6 +3026,7 @@ Feature.Build.Message.TryAgain,
 Feature.Build.Message.TurnToPortrait,Coloque seu dispositivo no modo retrato para continuar trabalhando no jogo.
 Feature.Build.Message.UpdateSettingsToPlaytest,"Para jogar este jogo, atualize a configuração de prévia de jogo."
 Feature.Build.Message.VersionHistoryLoad,Não foi possível carregar o histórico de versões.
+Feature.Build.Message.Welcome,Este é o Build
 Feature.Build.Message.WhatToCreate,O que você quer criar hoje?
 Feature.Build.Message.WorkedMinutesSeconds,Trabalhou por {MINUTES} min e {REM_SECONDS} segundos
 Feature.Build.Message.WorkedSeconds, Trabalhou por {SECONDS} segundos
@@ -3056,9 +3092,11 @@ Feature.Build.Title.PromoteGameFreePlural,Você tem {promotionCount} anúncios g
 Feature.Build.Title.PromoteGameFreeSingular,Você tem um anúncio gratuito
 Feature.Build.Title.PromoteGamePaid,Mais jogadores estão à sua espera
 Feature.Build.Title.PushNotifications,Notificações push
+Feature.Build.Title.RestoreVersionConfirmation,Restaurar {VERSION}?
 Feature.Build.Title.RevertLastChange,Desfazer a última alteração?
 Feature.Build.Title.StopBuild,Interromper esta solicitação?
 Feature.Build.Title.Subscription,Assinatura
+Feature.Build.Title.SuggestedRating,Classificação sugerida: {displayName}
 Feature.Build.Title.Tasks,Tarefas
 Feature.Build.Title.TurnActivity,Atividade
 Feature.Build.Title.UseYourAdCredits,Use seus créditos de anúncios
@@ -3091,7 +3129,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,Descreva seu avatar (opcional)
 Feature.Catalog.Action.Favorite,Adicionar aos favoritos
-Feature.Catalog.Action.Favorites.BrowseMarketplace,Explorar o Mercado
+Feature.Catalog.Action.Favorites.BrowseMarketplace,Comprar no Mercado
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,Opções de item
 Feature.Catalog.Action.LoadMore,Carregar mais
@@ -3388,7 +3426,7 @@ Feature.Catalog.LabelCollectibles,Itens colecionáveis
 Feature.Catalog.LabelContentDeleted,Conteúdo excluído
 Feature.Catalog.LabelFree,
 Feature.Catalog.LabelNoResellers,Nenhum revendedor
-Feature.Catalog.LabelOffSale,
+Feature.Catalog.LabelOffSale,Não está a venda
 Feature.Catalog.LabelPants,
 Feature.Catalog.LabelPastDay,Dia anterior
 Feature.Catalog.LabelPastWeek,
@@ -3479,7 +3517,6 @@ Feature.Chat.Action.Reply,Responder
 Feature.Chat.Action.Report,
 Feature.Chat.Action.ReportUser,Denunciar usuário
 Feature.Chat.Action.Save,
-Feature.Chat.Action.Send,
 Feature.Chat.Action.StartChatWithFriends,
 Feature.Chat.Action.Stay,
 Feature.Chat.Action.Translate,Traduzir
@@ -3520,14 +3557,12 @@ Feature.Chat.Heading.PartyWithConnections,Turma com conexões
 Feature.Chat.Heading.PartyWithFriends,Formar Turma com suas amizades
 Feature.Chat.Heading.SafeChattingWithThisUser,Tenha cuidado ao conversar com esta pessoa
 Feature.Chat.Heading.SafeChattingWithUsername,Tenha cuidado ao conversar com {displayName}
-Feature.Chat.Heading.ShareGameToChat,Compartilhe uma experiência para conversar
 Feature.Chat.Heading.UserInvitedYouToJoin,{combinedName} convidou você para se juntar
 Feature.Chat.Heading.UserInvitedYouToJoinAGroup,{combinedName} convidou você a entrar para um grupo
 Feature.Chat.Heading.YouWereInvitedToGroup,Você foi convidado para se juntar ao grupo
 Feature.Chat.Label.AddFriends,
 Feature.Chat.Label.Available,Disponível
 Feature.Chat.Label.Blocked,Bloqueado
-Feature.Chat.Label.ByBuilder,De {USERNAME}
 Feature.Chat.Label.ChatDetails,Informações do chat
 Feature.Chat.Label.ChatDisabled,chat desabilitado
 Feature.Chat.Label.ChatGroupName,Nome do chat em grupo
@@ -3563,11 +3598,9 @@ Feature.Chat.Label.ReplyChatInputPlaceholder,Responder a {DISPLAY_NAME}
 Feature.Chat.Label.ReplyToYourselfChatInputPlaceholder,Responder a si
 Feature.Chat.Label.ReplyingToOthers,{DISPLAY_NAME} disse...
 Feature.Chat.Label.ReplyingToYourself,Você disse...
-Feature.Chat.Label.SearchForFriendsAndChat,Pesquisar conversas
 Feature.Chat.Label.SearchFriends,Procurar amigos
 Feature.Chat.Label.SearchWord,
 Feature.Chat.Label.SelectToRemove,Selecione para remover
-Feature.Chat.Label.Sent,Enviado
 Feature.Chat.Label.SnoozePartyNotifications,Silenciar notificações da Turma na experiência para:
 Feature.Chat.Label.StartChatting,Começar a conversar
 Feature.Chat.Label.SwipeToReplyTooltip,Deslize para responder
@@ -3584,7 +3617,7 @@ Feature.Chat.Label.TimestampWeeksAbbreviatedPlural,{num_weeks} sem.
 Feature.Chat.Label.Unavailable,
 Feature.Chat.Label.UnfilteredChat,Chat sem filtro
 Feature.Chat.Label.UnknownUser,usuário desconhecido
-Feature.Chat.Label.User,Usuário
+Feature.Chat.Label.User,
 Feature.Chat.Label.ViewProfile,Ver perfil
 Feature.Chat.Label.YouRepliedToYou,Você respondeu a si mesmo
 Feature.Chat.Message.AddFriendsLimit,Você pode ter até {connectionsNum} amizades no chat em grupo.
@@ -3621,9 +3654,7 @@ Feature.Chat.Message.TwoUsersTyping,{DISPLAY_NAME_1} e {DISPLAY_NAME_2} estão d
 Feature.Chat.PresetChat.Disclaimer,As mensagens rápidas permitem que jogadores de todas as idades coordenem a jogabilidade.
 Feature.Chat.Response.ChatNameFullyModerated,O nome do chat em grupo passou por moderação.
 Feature.Chat.Response.ChatNameFullyModerated.V2,O nome do grupo foi moderado.
-Feature.Chat.Response.Failed,Falha
 Feature.Chat.Response.NetworkError,Erro de rede
-Feature.Chat.Response.Sending,Enviando
 Feature.Chat.RobloxConnectUnavailableWithUser,"No momento, o Roblox Connect não está disponível com este usuário."
 Feature.Chat.Text.NoFriends,"Você ainda não adicionou nenhum amigo. Para começar, encontre e adicione seus amigos na Roblox."
 Feature.Chat.Title.NewChat,Novo chat
@@ -3661,9 +3692,6 @@ Feature.CloudClient.Label.SelfViewUnavailableRobloxRealityV2,A visualização pr
 Feature.CloudClient.Label.StillWeakConnection,Sua conexão ainda está fraca.
 Feature.CloudClient.Label.TimeLeft,
 Feature.CloudClient.Label.WeakConnection,Conexão fraca.
-Feature.CommunityLinks.Description.CommunityDefault,Junte-se à comunidade oficial do Guilded para {experienceName} para ver comunicados e muito mais!
-Feature.CommunityLinks.Heading.CommunityTitle,Junte-se à comunidade
-Feature.CommunityLinks.Label.ViewButton,
 Feature.ContactMethodUpsell.Action.AddPhoneNumber,Adicionar número de telefone
 Feature.ContactMethodUpsell.Action.Continue,
 Feature.ContactMethodUpsell.Action.LearnMore,
@@ -3779,6 +3807,7 @@ Feature.Durables.TimeRemaining.Hours,{number}h
 Feature.Durables.TimeRemaining.Minutes,{number}min
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} dias (começa após a compra)
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,"Para denunciar conteúdo ilegal de acordo com o Regulamento Serviços Digitais da UE, visite: https:// www.roblox.com/illegal-content-reporting"
+Feature.EditUserBio.Label.Title,"Editar ""Sobre"""
 Feature.EmptyStatePage.Message.NoInternet,Sem conexão com a internet
 Feature.EnhancedVideo.Label.Ad,
 Feature.ExperienceDetails.Action.ExitFullScreen,Sair da tela cheia
@@ -3878,7 +3907,6 @@ Feature.Friends.Action.FriendRequestSent,Pedido de amizade enviado
 Feature.Friends.Action.GetStarted,Vamos Começar
 Feature.Friends.Action.GoToAddFriends,Vá para adicionar amizades
 Feature.Friends.Action.InviteFriends,Convidou você para ser uma amizade na Roblox.
-Feature.Friends.Action.InviteProviderFriends,Convidar amizades de {provider}
 Feature.Friends.Action.PendingRequest,Solicitação pendente
 Feature.Friends.Action.ShareQR,Compartilhar código QR
 Feature.Friends.Action.ShowMore,
@@ -4228,6 +4256,7 @@ Feature.Groups.Heading.RemovePrimaryGroup,Remover comunidade primária
 Feature.Groups.Heading.SocialLinksNew,Links sociais
 Feature.Groups.Heading.SocialMedia,
 Feature.Groups.Heading.VerificationRequired,Verificação de conta necessária
+Feature.Groups.Label.AllRoles,Todos os membros
 Feature.Groups.Label.ByOwnerWithFormat,Por {ownerName}
 Feature.Groups.Label.ChangeOwner,Trocar de proprietário(a)
 Feature.Groups.Label.Follower,seguidor
@@ -4243,6 +4272,7 @@ Feature.Groups.Label.MemberCapitalPlural,
 Feature.Groups.Label.MemberLowerCase,membro
 Feature.Groups.Label.MemberLowerCasePlural,membros
 Feature.Groups.Label.Owned,Adquirido
+Feature.Groups.Label.Owner,Proprietário(a)
 Feature.Groups.Label.PreviousNames,Nomes anteriores
 Feature.Groups.Label.Replies,respostas
 Feature.Groups.Label.Reply,responder
@@ -4303,7 +4333,6 @@ Feature.Groups.Title.Join,Entrar em {groupName}
 Feature.Groups.Title.RequestedToJoin,Você já pediu para entrar em {groupName}
 Feature.Groups.Title.UnableToJoin,Não é possível entrar em {groupName}
 Feature.Home.ActionSeeAll,Ver todas
-Feature.Home.AddProviderFriendHintTitle,Aperte aqui para adicionar amizades de {provider}!
 Feature.Home.Button.Join,
 Feature.Home.ClientCacheFallbackBanner.Action.Refresh,
 Feature.Home.ClientCacheFallbackBanner.Label.Error,
@@ -4386,7 +4415,6 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,Você não pode env
 Feature.InExperienceIntervention.Description.CannotSend1Min,Você não pode enviar mensagens no chat por 1 minuto.
 Feature.InExperienceIntervention.Description.CannotSendDays,Você não pode enviar mensagens no chat por {number} dias.
 Feature.InExperienceIntervention.Description.CannotSendHours,Você não pode enviar mensagens no chat por {number} horas.
-Feature.InExperienceIntervention.Description.CantUsePartyChat,"Você não pode enviar mensagens agora. Se você quebrar as regras novamente, você pode perder o acesso à conta."
 Feature.InExperienceIntervention.Description.ChatDisabled,"Por violar várias vezes as regras da Roblox, você não pode enviar mensagens no chat temporariamente."
 Feature.InExperienceIntervention.Description.ChatIncludes,Seu chat por texto inclui:
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,"Sua suspensão de {number} dias do chat terminou. Se você quebrar as regras novamente, poderá sofrer banimento."
@@ -4400,7 +4428,6 @@ Feature.InExperienceIntervention.Description.FeedbackHelps,Seu feedback ajuda no
 Feature.InExperienceIntervention.Description.LoseAccess,"Se isso acontecer novamente, você pode perder o acesso à sua conta."
 Feature.InExperienceIntervention.Description.MayLoseAccess,"Se você quebrar as regras novamente, você poderá perder o acesso à sua conta."
 Feature.InExperienceIntervention.Description.Mistake,Cometemos um erro?
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,"Na Roblox, não é permitido compartilhar informações pessoais. O seu chat pode ser suspenso se você quebrar as regras novamente."
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,Seu chat pode ser suspenso se você quebrar as regras novamente.
 Feature.InExperienceIntervention.Heading.CannotChat,Você não pode enviar mensagens por {number} minutos
 Feature.InExperienceIntervention.Heading.ChatBreaksRules,Seu chat de texto quebra as regras
@@ -4412,8 +4439,6 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,Você pode volta
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,Chat suspenso por {number} horas
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,Chat suspenso por {number} dias
-Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,Não compartilhar informações pessoais
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,Chat suspenso por {remainingTime}
 Feature.InExperienceIntervention.Heading.TakeALook,Daremos uma olhada
 Feature.InExperienceIntervention.Heading.TextChatSuspension,Suspensão de chat de texto
 Feature.InExperienceIntervention.Label.Complete,
@@ -4489,6 +4514,7 @@ Feature.Moments.Action.KeepEditing,Continuar editando
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,
 Feature.Moments.Action.Minimize,Minimizar
+Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,
 Feature.Moments.Action.Post,
@@ -4501,6 +4527,7 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,Mostrar detalhes
 Feature.Moments.Action.ShowMore,
+Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,Cortar vídeo
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4598,8 +4625,6 @@ Feature.Moments.Label.HowToUseCaptureTitle,Como usar a captura
 Feature.Moments.Label.LinkCopied,Link copiado
 Feature.Moments.Label.LinkCopyFailed,Falha ao copiar link.
 Feature.Moments.Label.ModeratedRodeoBody,"Removemos este Momento porque ele vai contra as Regras da Comunidade. Para que seus Momentos continuem disponíveis, confira e siga as regras."
-Feature.Moments.Label.MomentDeletedBody,
-Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,Algo deu errado.
 Feature.Moments.Label.MomentFailedToPostTitle,Erro ao publicar o Momento
 Feature.Moments.Label.MomentNoLongerAvailable,Este Momento não está mais disponível.
@@ -4614,8 +4639,13 @@ Feature.Moments.Label.MomentsOffTitle,Os Momentos estão desativados
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,Nenhum comentário ainda
 Feature.Moments.Label.NonInfiniteScrollEndTitle,Há mais Momentos para assistir
+Feature.Moments.Label.NotInterested.Boring,Chato
+Feature.Moments.Label.NotInterested.Irrelevant,Irrelevante
+Feature.Moments.Label.NotInterested.Misleading,Enganoso
+Feature.Moments.Label.NotInterested.Offensive,Ofensivo
+Feature.Moments.Label.NotInterested.Other,Outros
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,Fotos
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,Momento excluído
 Feature.Moments.Label.PostFeedbackModeratedBadge,Removido
 Feature.Moments.Label.PostFeedbackPostingBadge,Publicando...
@@ -4666,7 +4696,28 @@ Feature.Moments.Label.VoicePlaceholder,Digite o que você quer que sua narraçã
 Feature.Moments.Label.VoiceTimeoutBody,Tempo limite da geração da narração esgotado.
 Feature.Moments.Label.VoiceTooManyNumbersError,O script contém muitos números
 Feature.Moments.Label.WriteComment,Escrever um comentário
+Feature.Moments.Placeholder.NotInterested.TellUsMore,Digite sua mensagem aqui
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Badge.Label,3D
+Feature.Moments.Reframe.Distance.Close,Perto
+Feature.Moments.Reframe.Distance.Far,Longe
+Feature.Moments.Reframe.Editor.DiscardBody,Suas alterações na câmera serão perdidas.
+Feature.Moments.Reframe.Editor.DiscardTitle,Sair do reenquadramento?
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,Inverter direção
+Feature.Moments.Reframe.Editor.Section.Adjust,Ajustes da câmera
+Feature.Moments.Reframe.Editor.Section.Camera,Escolha uma câmera
+Feature.Moments.Reframe.Editor.Section.Distance,Distância
+Feature.Moments.Reframe.Editor.Section.Frame,Cortar
+Feature.Moments.Reframe.Editor.Title,Reenquadrar
+Feature.Moments.Reframe.Preset.Above,Acima
+Feature.Moments.Reframe.Preset.Action,Foto de ação
+Feature.Moments.Reframe.Preset.Drone,Drone
+Feature.Moments.Reframe.Preset.Follow,
+Feature.Moments.Reframe.Preset.Front,Da frente
+Feature.Moments.Reframe.Preset.Orbit,Órbita
+Feature.Moments.Reframe.Preset.YourCamera,Sua câmera
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,Comentários
 Feature.Moments.Title.CommentsWithCappedCount,Mais de {count} comentários
 Feature.Moments.Title.CommentsWithCount,{count} comentários
@@ -4684,6 +4735,8 @@ Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,Sair da criação de Momento?
 Feature.Moments.Title.MomentPosting,Publicando seu Momento
 Feature.Moments.Title.MomentRemoved,Momento removido
+Feature.Moments.Title.NotInterested,Por que você não tem interesse?
+Feature.Moments.Title.NotInterested.TellUsMore,Gostaríamos de saber mais sobre o motivo
 Feature.Moments.Title.ReportPost,Denunciar publicação
 Feature.Moments.Title.UnfollowConfirmationDialog,Parar de seguir @{username}?
 Feature.Moments.Tooltip.PostInsightsBody,"Confira as visualizações, o tempo de visualização e como o Momento foi recebido pelo seu público."
@@ -5153,6 +5206,7 @@ Feature.NotApproved.SubHeading.RuleExplanation.Spam,O envio de spam é contra as
 Feature.NotApproved.SubHeading.RuleExplanation.Swearing,Sem palavrões
 Feature.NotApproved.SubHeading.RuleExplanation.ViolentContentAndGore,Sem violência extrema
 Feature.NotApproved.Title.AvatarBrokeRules,Seu avatar violou as regras
+Feature.NotApproved.ViewStandard.RuleExpl.Asset,Confira as Regras da Comunidade
 Feature.Notifications.Action.PushUpsellAllow,
 Feature.Notifications.Action.PushUpsellNotNow,
 Feature.Notifications.Action.SnoozeFifteenMinutes,15 minutos
@@ -5222,16 +5276,21 @@ Feature.Premium.Heading.GeneralError,
 Feature.Premium.Heading.ScaryModalTitle,
 Feature.Premium.Message.PleaseTryAgain,Tente novamente.
 Feature.Premium.Message.SomethingWentWrong,
+Feature.PrivateServers.Action.AddAndInvite,Adicionar e convidar
 Feature.PrivateServers.Action.CreatePrivateServer,
 Feature.PrivateServers.Action.FreeWithBlackbird,Grátis com o Plus
 Feature.PrivateServers.Action.Generate,
+Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} ainda não está na lista de membros do seu servidor, por isso não pode entrar com você. Se você adicionar essa pessoa, ela poderá entrar a qualquer momento até que você a remova."
+Feature.PrivateServers.Description.AnyFriendCanJoin,Qualquer amigo pode entrar a qualquer momento sem um convite. Isso funciona da mesma forma que a opção Amizades permitida nas configurações do seu servidor.
 Feature.PrivateServers.Description.FriendsAllowed,Qualquer pessoa na sua lista de amizades pode entrar sem um convite
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,As compras de servidores privados não são suportadas no Studio.
 Feature.PrivateServers.Description.VipServersNotSupported,Este jogo não suporta servidores privados.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Configurar servidor privado
+Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,Adicionar {player} ao seu servidor privado?
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,Qualquer um com este link pode entrar
 Feature.PrivateServers.Label.FriendsAllowed,Amizades permitidas
 Feature.PrivateServers.Label.InThisServer,Neste servidor
+Feature.PrivateServers.Label.LetAllFriendsJoin,Permitir que todos os amigos participem
 Feature.PrivateServers.Label.OwnersServer,Servidor de {displayName}
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,Gerar um link de servidor privado
 Feature.PrivateServers.Label.PrivateServerLink,Link do servidor privado
@@ -5289,6 +5348,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,Nome atualizado.
+Feature.Profile.Heading.Bio,
 Feature.Profile.Heading.DisplayName,
 Feature.Profile.Heading.DisplayNameUpdated,Nome de exibição atualizado
 Feature.Profile.Heading.EditAgedUpDisplayName,Editar nome
@@ -5300,6 +5360,7 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,Nome de usuário atualizado
+Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,Sobre {name}
 Feature.Profile.Label.AboutPlaceholder,Diga algo...
 Feature.Profile.Label.AddFriend,
@@ -5318,7 +5379,8 @@ Feature.Profile.Label.DisplayNameFailed,O nome de exibição não pode ser salvo
 Feature.Profile.Label.DisplayNameModalCaption,Seu nome de exibição só pode ser alterado uma vez a cada 7 dias.
 Feature.Profile.Label.DisplayNameTooShort,
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,Administrador da Roblox
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,Administrador
 Feature.Profile.Label.InsigniaVerified,Verificado
 Feature.Profile.Label.IsMakingGameIn,está criando um jogo com a função
 Feature.Profile.Label.IsMakingGameInBuild,está criando um jogo com a função Criar
@@ -5481,7 +5543,6 @@ Feature.RobloxSubscription.Label.BlackbirdPriceTag,{price}/{periodType}
 Feature.RobloxSubscription.Label.BlackbirdTr,Envie Robux de graça
 Feature.RobloxSubscription.Label.BlackbirdUpsellBanner,Ganhe {discountPercentage}% de desconto com o Roblox Plus
 Feature.RobloxSubscription.Label.BlackbirdVTDiscountFirst,"{discountPercent}% de desconto em itens do jogo, avatares e muito mais"
-Feature.RobloxSubscription.Label.BlackbirdVTDiscountSecond,{discountPercent}% de desconto nesses itens após {periodIndex} {periodType}
 Feature.RobloxSubscription.Label.FreeTrialDisclosureShort,"Ao clicar em “Continuar”, você concorda com os {linkStart}Termos de assinatura da Roblox{linkEnd}."
 Feature.RobloxSubscription.Label.FreeTrialDisclosureV2,"Ao clicar em “Teste grátis”, você concorda com os {linkStart}Termos de assinatura da Roblox.{linkEnd} Seu teste grátis termina em 1 mês. A cobrança será automática todo mês até você cancelar."
 Feature.RobloxSubscription.Label.FreeTrialDisclosureV3,"Ao clicar em “Teste grátis”, você concorda com os {linkStart}Termos de assinatura da Roblox.{linkEnd} Seu teste grátis termina em {trialDuration} {trialPeriodLabel}, e a cobrança será automática a cada {billingPeriodLabel} até você cancelar."
@@ -5507,6 +5568,7 @@ Feature.RobloxSubscription.Title.SubscribeToPlus,Assine o Plus
 Feature.RobloxSubscription.Title.UnsupportedPlatform,O Roblox Plus não está disponível aqui
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Body,Você pode participar do evento antes de todos os outros.
 Feature.RobloxSubscription.ToolTip.EarlyAccess.Title,Acesso antecipado com o Plus
+Feature.RobloxSubscription.Tooltip.PickSpawnEffect,Escolha um efeito de surgimento para melhorar sua aparência em um jogo.
 Feature.RobloxSubscription.label.week,semana
 Feature.RobloxSubscription.label.weeks,semanas
 Feature.SafetyDashboard.Heading.AccountStatus.V2,"Status da conta, violações e recursos"
@@ -5528,6 +5590,7 @@ Feature.Schools.Body.EnterCode,A UNiDAYS enviou um e-mail com seu código de uso
 Feature.Schools.Body.UnidaysShare,Seu endereço de e-mail não ficará visível para outras pessoas.
 Feature.Schools.Body.UnidaysTerms,"Fizemos uma parceria com a UNiDAYS para fazer a verificação do seu endereço de e-mail da escola. Ao clicar em “Continuar”, você concorda com os Termos de Serviço e a Política de Privacidade da UNiDAYS."
 Feature.Schools.Body.UnidaysTermsCollege,"Ao selecionar Continuar, você concorda com os Termos de Serviço da UNiDAYS e reconhece que a UNiDAYS pode usar seu endereço de e-mail da faculdade de acordo com sua Política de Privacidade."
+Feature.Schools.Body.UnidaysTermsUniversity,"Ao selecionar Continuar, você concorda com os Termos de Serviço da UNiDAYS e reconhece que a UNiDAYS pode usar seu endereço de e-mail da universidade de acordo com sua Política de Privacidade."
 Feature.Schools.Caption.AlumniGroupOnGraduate,"Depois que você se formar, fará parte do grupo de ex-alunos da {school}."
 Feature.Schools.Caption.RemovedOnGraduate,"Depois que você se formar, não fará mais parte da escola {school}."
 Feature.Schools.Description.CantFindSchoolNotify,Notificaremos você quando sua escola estiver na Roblox.
@@ -5535,6 +5598,7 @@ Feature.Schools.Description.CantVerifySchool,"Com base nas informações que voc
 Feature.Schools.Description.ConnectWithFellowAlumni,Interaja com outros ex-alunos
 Feature.Schools.Description.FeatureAvailableBody,Encontre amigos da sua escola.
 Feature.Schools.Description.FeatureAvailableBodyCollege,Encontre amigos da sua faculdade.
+Feature.Schools.Description.FeatureAvailableBodyUniversity,Encontre amigos da sua universidade.
 Feature.Schools.Description.InviteFriendsExclusiveItem,Convide outras pessoas para fazerem a verificação. Receba um item grátis quando sua escola for lançada.
 Feature.Schools.Description.InviteFriendsUnlockSooner,Ajude a lançar o grupo de ex-alunos da sua escola mais rápido.
 Feature.Schools.Description.InviteOthersToVerify,Convide outros para fazerem a verificação
@@ -5546,8 +5610,10 @@ Feature.Schools.Description.SchoolIsLiveBody,
 Feature.Schools.Description.SchoolUnavailableBody,Esta escola não está disponível na Roblox no momento.
 Feature.Schools.Description.UpsellDisclaimer,Sua escola só ficará visível para pessoas da mesma escola. Você pode atualizar ou remover sua escola a qualquer momento.
 Feature.Schools.Description.UpsellDisclaimerCollege,Sua faculdade só ficará visível para pessoas da mesma faculdade. Você pode atualizar ou remover sua faculdade a qualquer momento.
+Feature.Schools.Description.UpsellDisclaimerUniversity,Sua universidade só ficará visível para pessoas da mesma universidade. Você pode atualizar ou remover sua universidade a qualquer momento.
 Feature.Schools.Description.UpsellTagline,"Conheça, interaja e jogue com alunos da sua escola que foram confirmados."
 Feature.Schools.Description.UpsellTaglineCollege,"Conheça, interaja e jogue com alunos da sua faculdade que foram confirmados."
+Feature.Schools.Description.UpsellTaglineUniversity,"Conheça, interaja e jogue com alunos da sua universidade que foram confirmados."
 Feature.Schools.Description.WaitlistAlumniBody,Tudo pronto. Vamos informar você assim que o grupo de ex-alunos da sua escola for lançado.
 Feature.Schools.Description.WaitlistBody,Você é um membro fundador. Convide seus colegas para lançar sua escola juntos.
 Feature.Schools.Error.AlreadyLinked,Este endereço de e-mail já está vinculado a outra conta.
@@ -5567,11 +5633,13 @@ Feature.Schools.GiftForYou,Um presente para você
 Feature.Schools.Heading.AddCollege,Adicionar faculdade
 Feature.Schools.Heading.AddSchool,Adicionar escola
 Feature.Schools.Heading.AddSchoolNow,Junte-se aos seus colegas
+Feature.Schools.Heading.AddUniversity,Adicionar universidade
 Feature.Schools.Heading.CantFindSchool,Não conseguimos encontrar sua escola
 Feature.Schools.Heading.CantVerifySchool,Não conseguimos verificar sua escola
 Feature.Schools.Heading.CheckYourEmail,Faça a verificação do seu e-mail
 Feature.Schools.Heading.EnterCollegeEmail,Digite o e-mail da sua faculdade
 Feature.Schools.Heading.EnterSchoolEmail,Digite o e-mail da sua escola
+Feature.Schools.Heading.EnterUniversityEmail,
 Feature.Schools.Heading.InviteYourClassmates,Convide seus colegas
 Feature.Schools.Heading.InviteYourFriends,Convide seus amigos
 Feature.Schools.Heading.JoinClassmates,
@@ -5598,9 +5666,11 @@ Feature.Schools.Label.SuggestedEmail,Você quis dizer {email}?
 Feature.Schools.Label.UnlockAlumniGroup,Grupo de ex-alunos pendente
 Feature.Schools.Label.UpsellPerkFindFriends,Encontre amigos da sua escola
 Feature.Schools.Label.UpsellPerkFindFriendsCollege,Encontre amigos da sua faculdade
+Feature.Schools.Label.UpsellPerkFindFriendsUniversity,Encontre amigos da sua universidade
 Feature.Schools.Label.UpsellPerkPlayAndChat,É muito simples ver quem está online para jogar
 Feature.Schools.Label.UpsellPerkTrends,Descubra o que está em alta na sua escola
 Feature.Schools.Label.UpsellPerkTrendsCollege,Descubra o que está em alta na sua faculdade
+Feature.Schools.Label.UpsellPerkTrendsUniversity,Descubra o que está em alta na sua universidade
 Feature.Schools.Placeholder.Email,E-mail do aluno
 Feature.Schools.Placeholder.SchoolName,Nome da escola
 Feature.Schools.Placeholder.SixDigitCode,
@@ -5667,7 +5737,7 @@ Feature.SettingsHub.Label.NoFriendsPageMessage,Adicione amizades para que vocês
 Feature.SettingsHub.Label.NoFriendsScreen,Faça amizades e convide-as para visitar uma experiência com você!
 Feature.SettingsHub.Label.ReportComment,"Em suas próprias palavras, ajude-nos a entender o que deu errado."
 Feature.SettingsHub.Label.SearchForFriendsPlaceholder.FriendsRename,Pesquisar amigos
-Feature.SettingsHub.Label.Sending,
+Feature.SettingsHub.Label.Sending,Enviando
 Feature.SettingsHub.Prompt.AllowAccessToCamera,Permitir acesso à câmera?
 Feature.SettingsHub.Prompt.AllowAccessToContacts,Permitir acesso aos contatos?
 Feature.SettingsHub.Prompt.NeedCameraAccess,É necessário acesso à câmera
@@ -5690,7 +5760,6 @@ Feature.SocialShare.Label.InviterNotHereError,A pessoa que convidou não está a
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,Tente mais tarde.
 Feature.SocialShare.ShareWithPeopleYouKnow,Compartilhar com pessoas que você conhece
-Feature.SocialTab.Label.AddFriendHint,Aperte aqui para adicionar amizades
 Feature.SocialTab.Label.AddFriendHintBody,Amizades deixam a Roblox mais divertida!
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,Criar e explorar comunidades
@@ -5897,6 +5966,8 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,A Roblox suspendeu você deste jogo por {number} horas
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,A Roblox suspendeu você deste jogo por 1 minuto
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,A Roblox suspendeu você deste jogo por {number} minutos
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,Cometemos um erro? {startLink}Envie um recurso{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,Cometemos um erro? {startLink}Envie um feedback{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,Compartilhe uma mensagem
 Feature.UniversalShareSheet.Response.NotSharedMessage,A mensagem não pode ser enviada
@@ -5906,6 +5977,7 @@ Feature.UniversalShareSheet.Response.SharedMessage,A mensagem foi enviada
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,As mensagens foram enviadas
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} outras pessoas
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Response.RefreshFailed,Não foi possível atualizar
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Você não pode ter mais servidores privados gratuitos neste jogo.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,"Você não pode ter mais servidores gratuitos ativos. Primeiro, desative alguns dos outros servidores."
 Feature.VerificationUpsell.Action.AddPhone,
@@ -5975,6 +6047,7 @@ Feature.VerificationUpsell.Label.SixDigitCode,
 Feature.VerificationUpsell.Label.VerifyPhoneNumber,Verificar número de telefone
 Feature.VerificationUpsell.Label.Verifying,Verificando
 Feature.VerificationUpsell.Message.Confirmation,Enviaremos o código de verificação para {phoneNumber}. Tarifas de SMS podem ser aplicadas.
+Feature.VerificationUpsell.Message.ConfirmationEmailNotSent,O e-mail de confirmação não foi enviado. Tente novamente mais tarde.
 Feature.VerificationUpsell.Message.InvalidEmailAddress,
 Feature.VerificationUpsell.Message.InvalidSmsCode,O código é inválido.
 Feature.VerificationUpsell.Message.WrongPassword,Senha incorreta. Tente novamente.
@@ -6063,7 +6136,9 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,"Você tem 1 transferência gratuita restante. Você precisa fazer a verificação de idade ou obter o consentimento dos pais para enviar Robux. Depois de enviar, não é possível cancelar."
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,"Você precisa fazer a verificação de idade ou obter o consentimento dos pais para enviar Robux. Depois de enviar, não é possível cancelar."
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,"Você tem {numFreeTransfersRemaining} transferências gratuitas restantes. Você precisa fazer a verificação de idade ou obter o consentimento dos pais para enviar Robux. Depois de enviar, não é possível cancelar."
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,@{username} não pode receber Robux no momento.
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,Você tem {numFreeTransfersRemaining} transferências gratuitas restantes. Os Robux são enviados instantaneamente sem taxas.
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,Você tem 1 transferência gratuita restante. Os Robux são enviados instantaneamente sem taxas.

@@ -77,6 +77,13 @@ local function cframeAroundLookAt(Target, Z, Degrees: number, Degrees1: number):
 	return CFrame.lookAt(Target + (CFrame.Angles(0, math.rad(Degrees), 0) * CFrame.Angles(-math.rad(Degrees1), 0, 0)):VectorToWorldSpace((Vector3.new(0, 0, Z))), Target)
 end
 
+local function cframeAroundCamera(CF, p1, Degrees: number, Degrees1: number): CFrame
+	local NewPosition = CF.Position + CF.LookVector * p1
+	local _CFrame = CFrame.fromAxisAngle(vector.create(0, 1, 0), (math.rad(Degrees)))
+	
+	return CFrame.new(NewPosition) * (CFrame.fromAxisAngle(_CFrame:VectorToWorldSpace(CF.RightVector), -math.rad(Degrees1)) * _CFrame) * CFrame.new(-NewPosition) * CF
+end
+
 local Closeup = {
 	{ alpha = 0, yawDegrees = 0, pitchDegrees = 0 },
 	{ alpha = 0.35, yawDegrees = 8, pitchDegrees = 4 },
@@ -102,7 +109,14 @@ return {
 		
 		return cframeAroundLookAt(p1, p2, SampleKeysResult, SampleKeysResult2)
 	end,
+	evalAroundCamera = function(CF, p1, p2, p3)
+		-- upvalues: sampleKeys (copy), cframeAroundCamera (copy)
+		local SampleKeysResult, SampleKeysResult2 = sampleKeys(p2, p3)
+		
+		return (cframeAroundCamera(CF, p1, SampleKeysResult, SampleKeysResult2))
+	end,
 	cframeAroundLookAt = cframeAroundLookAt,
+	cframeAroundCamera = cframeAroundCamera,
 	sampleKeys = sampleKeys,
 	resolve = function(p1)
 		-- upvalues: config (copy), Closeup (copy)

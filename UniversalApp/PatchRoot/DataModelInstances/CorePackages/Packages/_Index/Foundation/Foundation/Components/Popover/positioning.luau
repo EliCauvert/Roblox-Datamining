@@ -1,12 +1,8 @@
 ﻿local Foundation = script:FindFirstAncestor("Foundation")
-local FlagsModule = require(Foundation.Utility.Flags)
 local PopoverAlignModule = require(Foundation.Enums.PopoverAlign)
 local PopoverSideModule = require(Foundation.Enums.PopoverSide)
 
 return {
-	adjustForOnScreenKeyboard = function(p1, p2, p3): Rect
-		return Rect.new(p1.Min, Vector2.new(p1.Max.X, (math.min(p1.Max.Y, (p2 - p3).Y))))
-	end,
 	isOnScreen = function(p1, p2): boolean
 		return p2.Max.X >= p1.Min.X and p1.Max.X >= p2.Min.X and p2.Max.Y >= p1.Min.Y and p1.Max.Y >= p2.Min.Y
 	end,
@@ -36,7 +32,7 @@ return {
 		return Bottom
 	end,
 	calculatePositions = function(Top, p1: number, Center, p2: number, p3, p4, p5: number, Vector)
-		-- upvalues: PopoverSideModule (copy), PopoverAlignModule (copy), FlagsModule (copy)
+		-- upvalues: PopoverSideModule (copy), PopoverAlignModule (copy)
 		local Vector1 = { X = 0, Y = 0 }
 		local config = { X = 0, Y = 0 }
 		local config1 = { X = 0, Y = 0 }
@@ -102,7 +98,7 @@ return {
 		local Largest = math.max(Y, VectorEntryDelta1)
 		local Smallest = math.min(Y2, NewVectorEntryDelta1)
 		config[v2] = (if Largest <= Smallest then (Largest + Smallest) / 2 elseif NewVectorEntryDelta1 < Y then NewVectorEntryDelta1 - p5 else VectorEntryDelta1 + p5) - Vector1[v2]
-		Vector1[v1] = math.clamp(Vector1[v1], X3, (math.max(X4 - X1 - v3, if FlagsModule.FoundationPopoverClampMinBound then X3 else 0)))
+		Vector1[v1] = math.clamp(Vector1[v1], X3, (math.max(X4 - X1 - v3, X3)))
 		Vector1.X -= p4.Min.X
 		Vector1.Y -= p4.Min.Y
 		

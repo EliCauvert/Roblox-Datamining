@@ -1,5 +1,4 @@
-﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ImageModule = require(Foundation.Components.Image)
 local _ = require(Foundation.Components.Types)
@@ -16,46 +15,26 @@ local config = {
 	testId = "--foundation-avatar-icon",
 	size = require(Foundation.Enums.AvatarIconSize).Medium
 }
-local list = {
-	function(p1)
-		-- upvalues: GetRbxThumbModule (copy), ThumbnailTypeModule (copy), ThumbnailSizeModule (copy)
-		return GetRbxThumbModule(ThumbnailTypeModule.AvatarHeadShot, p1, ThumbnailSizeModule.Medium)
-	end
-}
 
-local function AvatarIcon(p1, Ref)
-	-- upvalues: ReactCompilerRuntimeModule (copy), AvatarIcon (copy), WithDefaultsModule (copy), config (copy), UseAvatarIconVariantsModule (copy), UseTokensModule (copy), WithCommonPropsModule (copy), MapBindableModule (copy), list (copy), ImageModule (copy), ReactModule (copy), ViewModule (copy)
-	local CgResult = ReactCompilerRuntimeModule.cg(6, AvatarIcon)
+return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseAvatarIconVariantsModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ImageModule (copy), MapBindableModule (copy), GetRbxThumbModule (copy), ThumbnailTypeModule (copy), ThumbnailSizeModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseAvatarIconVariantsModuleResult = UseAvatarIconVariantsModule(UseTokensModule(), WithDefaultsModuleResult.size, WithDefaultsModuleResult.backplateStyle)
-	local WithCommonPropsModuleResult = WithCommonPropsModule(WithDefaultsModuleResult, {
+	
+	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
 		tag = UseAvatarIconVariantsModuleResult.container.tag,
 		ref = Ref,
 		stroke = UseAvatarIconVariantsModuleResult.container.stroke,
 		backgroundStyle = WithDefaultsModuleResult.backplateStyle,
 		Size = UDim2.fromOffset(UseAvatarIconVariantsModuleResult.container.size, UseAvatarIconVariantsModuleResult.container.size)
-	})
-	local MapBindableModuleResult = MapBindableModule(WithDefaultsModuleResult.userId, list[1])
-	local Tag = UseAvatarIconVariantsModuleResult.avatar.tag
-	local BackgroundStyle = WithDefaultsModuleResult.backgroundStyle
-	local _ = CgResult[5]
-	local CgResultEntry = CgResult[6]
-	
-	if CgResult[1] ~= BackgroundStyle or CgResult[2] ~= Tag or CgResult[3] ~= WithCommonPropsModuleResult or CgResult[4] ~= MapBindableModuleResult then
-		local JsxResult = ReactCompilerRuntimeModule.jsx(ImageModule, {
-			Image = MapBindableModuleResult,
-			tag = Tag,
-			backgroundStyle = BackgroundStyle
+	}), {
+		Image = ReactModule.createElement(ImageModule, {
+			Image = MapBindableModule(WithDefaultsModuleResult.userId, function(p2)
+				-- upvalues: GetRbxThumbModule (upval), ThumbnailTypeModule (upval), ThumbnailSizeModule (upval)
+				return GetRbxThumbModule(ThumbnailTypeModule.AvatarHeadShot, p2, ThumbnailSizeModule.Medium)
+			end),
+			tag = UseAvatarIconVariantsModuleResult.avatar.tag,
+			backgroundStyle = WithDefaultsModuleResult.backgroundStyle
 		})
-		CgResultEntry = ReactModule.createElement(ViewModule, WithCommonPropsModuleResult, { Image = JsxResult })
-		CgResult[1] = BackgroundStyle
-		CgResult[2] = Tag
-		CgResult[3] = WithCommonPropsModuleResult
-		CgResult[4] = MapBindableModuleResult
-		CgResult[5] = JsxResult
-		CgResult[6] = CgResultEntry
-	end
-	return CgResultEntry
-end
-
-return ReactModule.memo(ReactModule.forwardRef(AvatarIcon))
+	})
+end))

@@ -1,5 +1,4 @@
-﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local DateTimeEqualityUtilitiesModule = require(script.Parent.Parent.Utilities.DateTimeEqualityUtilities)
 local DateTimePickerDateRangePresetModule = require(Foundation.Enums.DateTimePickerDateRangePreset)
@@ -31,50 +30,29 @@ local function buildPresetChip(p1, SelectedDates, ReferenceDate, SelectableDateR
 	}
 end
 
-local function DateRangePresets(Frame: Frame)
-	-- upvalues: ReactCompilerRuntimeModule (copy), list (copy), buildPresetChip (copy), ReactModule (copy), ChipGroupModule (copy), ChipSizeModule (copy)
-	local CResult = ReactCompilerRuntimeModule.c(4)
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: list (upval), buildPresetChip (upval), Frame (copy)
-		local List = {}
-		
-		for i = 1, #list do
-			local PresetChip = buildPresetChip(list[i], Frame.selectedDates, Frame.referenceDate, Frame.selectableDateRange, Frame.onPresetSelected)
+return function(Frame)
+	-- upvalues: ReactModule (copy), list (copy), buildPresetChip (copy), ChipGroupModule (copy), ChipSizeModule (copy)
+	return ReactModule.createElement(ChipGroupModule, {
+		chips = ReactModule.useMemo(function()
+			-- upvalues: list (upval), buildPresetChip (upval), Frame (copy)
+			local List = {}
 			
-			if PresetChip then
-				table.insert(List, PresetChip)
+			for i = 1, #list do
+				local PresetChip = buildPresetChip(list[i], Frame.selectedDates, Frame.referenceDate, Frame.selectableDateRange, Frame.onPresetSelected)
+				
+				if PresetChip then
+					table.insert(List, PresetChip)
+				end
 			end
-		end
-		return List
-	end, {
-		Frame.selectedDates,
-		Frame.referenceDate,
-		Frame.onPresetSelected,
-		Frame.selectableDateRange
+			return List
+		end, {
+			Frame.selectedDates,
+			Frame.referenceDate,
+			Frame.onPresetSelected,
+			Frame.selectableDateRange
+		}),
+		LayoutOrder = Frame.LayoutOrder,
+		size = ChipSizeModule.Small,
+		testId = Frame.testId
 	})
-	local LayoutOrder = Frame.LayoutOrder
-	local TestId = Frame.testId
-	local CResultEntry = CResult[4]
-	
-	if CResult[1] ~= Frame.LayoutOrder or CResult[2] ~= Frame.testId or CResult[3] ~= UseMemoResult then
-		CResultEntry = ReactCompilerRuntimeModule.jsx(ChipGroupModule, {
-			chips = UseMemoResult,
-			LayoutOrder = LayoutOrder,
-			size = ChipSizeModule.Small,
-			testId = TestId
-		})
-		local TestId1 = Frame.testId
-		CResult[1] = Frame.LayoutOrder
-		CResult[2] = TestId1
-		CResult[3] = UseMemoResult
-		CResult[4] = CResultEntry
-	end
-	return CResultEntry
 end
-
-ReactCompilerRuntimeModule.am(DateRangePresets, {
-	"LayoutOrder", "onPresetSelected", "referenceDate", "selectableDateRange",
-	"selectedDates", "testId"
-})
-
-return DateRangePresets

@@ -7,9 +7,6 @@ local ReactFilterInternalStackFrames = SafeFlagsModule.createGetFFlag("ReactFilt
 return {
 	enableDebugTracing = false,
 	enableSchedulingProfiler = SafeFlagsModule.createGetFFlag("ReactEnableSchedulingProfiler")() or ReactGlobalsModule.__PROFILE__ and ReactGlobalsModule.__EXPERIMENTAL__,
-	enableCompilerRuntimeRelease1 = SafeFlagsModule.createGetFFlag("ReactEnableCompilerRuntimeRelease1", false)(),
-	enableClassCompilerRuntimeRelease1 = SafeFlagsModule.createGetFFlag("ReactEnableClassCompilerRuntimeRelease1", false)(),
-	enableNoCloningCompilerMemoCache = SafeFlagsModule.createGetFFlag("ReactEnableNoCloningCompilerMemoCache", false)(),
 	catchYieldingInDEV = ReactGlobalsModule.__DEV__ and ReactCatchYieldingInDEV(),
 	debugRenderPhaseSideEffectsForStrictMode = ReactGlobalsModule.__DEV__,
 	replayFailedUnitOfWorkWithInvokeGuardedCallback = ReactGlobalsModule.__DEV__,
@@ -50,5 +47,6 @@ return {
 	enableReentrantSafeSignals = SafeFlagsModule.createGetFFlag("ReactReentrantSafeSignals", false)(),
 	keepSyncQueueOnError = SafeFlagsModule.createGetFFlag("ReactKeepSyncQueueOnError", false)(),
 	fixGetInstanceFromNode = SafeFlagsModule.createGetFFlag("ReactFixGetInstanceFromNode", false)(),
-	fixEagerReducerError = SafeFlagsModule.createGetFFlag("ReactFixEagerReducerError", false)()
+	fixEagerReducerError = SafeFlagsModule.createGetFFlag("ReactFixEagerReducerError", false)(),
+	fixStableKeyMutation = SafeFlagsModule.createGetFFlag("ReactFixStableKeyMutation", false)()
 }

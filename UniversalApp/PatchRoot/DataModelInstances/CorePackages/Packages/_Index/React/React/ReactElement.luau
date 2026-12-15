@@ -87,14 +87,14 @@ local function warnIfStringRefCannotBeAutoConverted(p1)
 	end
 end
 
-local function ReactElement(Type1, Key, Ref, _self, Source, Current, Props)
+local function ReactElement(Type1, Key, Ref, _self, Source, Owner, Props)
 	-- upvalues: REACTELEMENTTYPE (copy), DEV (copy)
 	local config = {
 		type = Type1,
 		key = Key,
 		ref = Ref,
 		props = Props,
-		_owner = Current,
+		_owner = Owner,
 		["$$typeof"] = REACTELEMENTTYPE
 	}
 	
@@ -205,113 +205,21 @@ return {
 		end
 		return (ReactElement(Callback, Key, Ref, nil, Source, ReactCurrentOwner.current, T))
 	end,
-	createElementWithOwnedProps = function(p1, p2, ...)
-		-- upvalues: DEV (copy), ReactElement (copy), ReactCurrentOwner (copy), REACTELEMENTTYPE (copy)
-		local T = if p2 == nil then {} else p2
-		local Key = nil
-		local Ref = nil
-		
-		if p2 ~= nil then
-			local Ref1 = T.ref
-			
-			if Ref1 ~= nil then
-				Ref = Ref1
-				T.ref = nil
-			end
-			local Key1 = T.key
-			
-			if Key1 ~= nil then
-				Key = if type(Key1) == "number" then Key1 else tostring(Key1)
-				T.key = nil
-			end
-			if T.__self ~= nil then
-				T.__self = nil
-			end
-			if T.__source ~= nil then
-				T.__source = nil
-			end
-		end
-		local Selected: number = select("#", ...)
-		
-		if Selected == 1 then
-			T.children = (...)
-		elseif Selected > 1 then
-			local Buffer = table.create(Selected)
-			
-			for i = 1, Selected do
-				table.insert(Buffer, (select(i, ...)))
-			end
-			T.children = Buffer
-		end
-		if type(p1) == "table" then
-			local DefaultProps = p1.defaultProps
-			
-			if DefaultProps ~= nil then
-				for i1, defaultProp in DefaultProps do
-					if T[i1] == nil then
-						T[i1] = defaultProp
-					end
-				end
-			end
-		end
-		return if DEV then ReactElement(p1, Key, Ref, nil, nil, ReactCurrentOwner.current, T) else {
-			["$$typeof"] = REACTELEMENTTYPE,
-			type = p1,
-			key = Key,
-			ref = Ref,
-			props = T,
-			_owner = ReactCurrentOwner.current
-		}
-	end,
-	createHostElement = function(p3, Props, Children, _hostPatch)
-		-- upvalues: REACTELEMENTTYPE (copy)
-		if Children ~= nil then
-			Props.children = Children
-		end
-		return if _hostPatch == nil then {
-			["$$typeof"] = REACTELEMENTTYPE,
-			type = p3,
-			props = Props
-		} else {
-			["$$typeof"] = REACTELEMENTTYPE,
-			type = p3,
-			props = Props,
-			_hostPatch = _hostPatch
-		}
-	end,
-	createStaticHostElement = function(p3, Tbl, Children, _hostPatch)
-		-- upvalues: REACTELEMENTTYPE (copy)
-		local Copy = table.clone(Tbl)
-		
-		if Children ~= nil then
-			Copy.children = Children
-		end
-		return if _hostPatch == nil then {
-			["$$typeof"] = REACTELEMENTTYPE,
-			type = p3,
-			props = Copy
-		} else {
-			["$$typeof"] = REACTELEMENTTYPE,
-			type = p3,
-			props = Copy,
-			_hostPatch = _hostPatch
-		}
-	end,
-	cloneAndReplaceKey = function(p3, Key)
+	cloneAndReplaceKey = function(p1, Key)
 		-- upvalues: ReactElement (copy)
-		return (ReactElement(p3.type, Key, p3.ref, p3._self, p3._source, p3._owner, p3.props))
+		return (ReactElement(p1.type, Key, p1.ref, p1._self, p1._source, p1._owner, p1.props))
 	end,
-	cloneElement = function(p3, List, ...)
+	cloneElement = function(p1, List, ...)
 		-- upvalues: Error1 (copy), ReactCurrentOwner (copy), DEV (copy), config (copy), ReactElement (copy)
-		if p3 == nil then
-			error(Error1.new("React.cloneElement(...): The argument must be a React element, but you passed " .. tostring(p3)))
+		if p1 == nil then
+			error(Error1.new("React.cloneElement(...): The argument must be a React element, but you passed " .. tostring(p1)))
 		end
-		local Props = p3.props
+		local Props = p1.props
 		local T = if Props == nil then {} else table.clone(Props)
-		local Key = p3.key
-		local Ref = p3.ref
-		local Source = p3._source
-		local Owner = p3._owner
+		local Key = p1.key
+		local Ref = p1.ref
+		local Source = p1._source
+		local Owner = p1._owner
 		
 		if List ~= nil then
 			local Ref1 = List.ref
@@ -326,7 +234,7 @@ return {
 				Key = if type(Key1) == "number" then Key1 else Key1 or "nil"
 			end
 		end
-		local Type1 = p3.type
+		local Type1 = p1.type
 		local DefaultProps = if type(Type1) == "table" then Type1.defaultProps else nil
 		
 		if List ~= nil then
@@ -347,10 +255,10 @@ return {
 		elseif Selected > 1 then
 			T.children = { ... }
 		end
-		return (ReactElement(p3.type, Key, Ref, nil, Source, Owner, T))
+		return (ReactElement(p1.type, Key, Ref, nil, Source, Owner, T))
 	end,
-	isValidElement = function(p4): boolean
+	isValidElement = function(p2): boolean
 		-- upvalues: REACTELEMENTTYPE (copy)
-		return type(p4) == "table" and p4["$$typeof"] == REACTELEMENTTYPE
+		return type(p2) == "table" and p2["$$typeof"] == REACTELEMENTTYPE
 	end
 }

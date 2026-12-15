@@ -28,13 +28,6 @@ Foundation:setContext({ prefix = "[{loggerName} - {level}] - " })
 Foundation:addSink(FoundationSink)
 local t = {}
 local LoggerModule = {
-	warningOnce = function(_, Key)
-		-- upvalues: t (copy), Foundation (copy)
-		if not t[Key] then
-			t[Key] = true
-			Foundation:warning(Key)
-		end
-	end,
 	foundationSink = FoundationSink,
 	setLogLevel = function(p1, MaxLevel)
 		p1.foundationSink.maxLevel = MaxLevel
@@ -43,6 +36,13 @@ local LoggerModule = {
 	enableTraceLog = function(p1)
 		-- upvalues: Logger (copy)
 		p1:setLogLevel(Logger.Levels.Trace)
+	end,
+	warningOnce = function(_, Key)
+		-- upvalues: t (copy), Foundation (copy)
+		if not t[Key] then
+			t[Key] = true
+			Foundation:warning(Key)
+		end
 	end
 }
 setmetatable(LoggerModule, { __index = Foundation })

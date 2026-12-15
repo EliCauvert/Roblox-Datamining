@@ -337,9 +337,6 @@ return {
 			if Alternate.updateQueue ~= nil or Alternate1.updateQueue ~= nil then
 				Alternate1.updateQueue = Alternate.updateQueue
 			end
-			if Alternate.memoCache ~= nil or Alternate1.memoCache ~= nil then
-				Alternate1.memoCache = Alternate.memoCache
-			end
 			local Dependencies1 = Alternate.dependencies
 			
 			if Dependencies1 == nil then
@@ -365,7 +362,6 @@ return {
 			Alternate1.memoizedProps = Alternate.memoizedProps
 			Alternate1.memoizedState = Alternate.memoizedState
 			Alternate1.updateQueue = Alternate.updateQueue
-			Alternate1.memoCache = Alternate.memoCache
 			local Dependencies = Alternate.dependencies
 			
 			if Dependencies == nil then
@@ -416,13 +412,6 @@ return {
 			p1.memoizedProps = nil
 			p1.memoizedState = nil
 			p1.updateQueue = nil
-			
-			if p1.memoCache ~= nil then
-				p1.memoCache = nil
-			end
-			if p1._lastMemoChildren ~= nil then
-				p1._lastMemoChildren = nil
-			end
 			p1.dependencies = nil
 			p1.stateNode = nil
 			
@@ -441,7 +430,6 @@ return {
 			p1.memoizedProps = Alternate.memoizedProps
 			p1.memoizedState = Alternate.memoizedState
 			p1.updateQueue = Alternate.updateQueue
-			p1.memoCache = Alternate.memoCache
 			p1.type = Alternate.type
 			local Dependencies = Alternate.dependencies
 			
@@ -470,13 +458,10 @@ return {
 		return (createFiber(HostRoot, nil, nil, Bits))
 	end,
 	createFiberFromTypeAndProps = createFiberFromTypeAndProps,
-	createFiberFromElement = function(p1, p2, p3)
-		-- upvalues: DEV (copy), createFiberFromTypeAndProps (copy)
-		local FiberFromTypeAndProps = createFiberFromTypeAndProps(p1.type, p1.key, p1.props, if DEV then p1._owner else nil, p2, p3)
+	createFiberFromElement = function(p1, p2, p3, p4)
+		-- upvalues: DEV (copy), ReactFeatureFlags (copy), createFiberFromTypeAndProps (copy)
+		local FiberFromTypeAndProps = createFiberFromTypeAndProps(p1.type, if ReactFeatureFlags.fixStableKeyMutation and p4 ~= nil then p4 else p1.key, p1.props, if DEV then p1._owner else nil, p2, p3)
 		
-		if p1._hostPatch ~= nil then
-			FiberFromTypeAndProps._hostPatch = p1._hostPatch
-		end
 		if DEV then
 			FiberFromTypeAndProps._debugSource = p1._source
 			FiberFromTypeAndProps._debugOwner = p1._owner
@@ -507,9 +492,9 @@ return {
 		-- upvalues: createFiber (copy), DehydratedFragment (copy), NoMode (copy)
 		return (createFiber(DehydratedFragment, nil, nil, NoMode, nil, nil, StateNode))
 	end,
-	createFiberFromPortal = function(p1, Mode, p2)
-		-- upvalues: createFiber (copy), HostPortal (copy)
-		return (createFiber(HostPortal, if p1.children == nil then {} else p1.children, p1.key, Mode, nil, nil, {
+	createFiberFromPortal = function(p1, Mode, p2, p3)
+		-- upvalues: ReactFeatureFlags (copy), createFiber (copy), HostPortal (copy)
+		return (createFiber(HostPortal, if p1.children == nil then {} else p1.children, if ReactFeatureFlags.fixStableKeyMutation and p3 ~= nil then p3 else p1.key, Mode, nil, nil, {
 			pendingChildren = nil,
 			containerInfo = p1.containerInfo,
 			implementation = p1.implementation

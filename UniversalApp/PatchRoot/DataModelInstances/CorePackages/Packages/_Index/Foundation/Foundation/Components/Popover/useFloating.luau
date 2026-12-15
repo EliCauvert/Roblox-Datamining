@@ -1,5 +1,4 @@
-﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local FlagsModule = require(Foundation.Utility.Flags)
 local _ = require(Foundation.Enums.PopoverAlign)
 local _ = require(Foundation.Enums.PopoverSide)
@@ -9,19 +8,10 @@ local PositioningModule = require(script.Parent.positioning)
 local _ = require(Foundation.Components.Types)
 
 local function useConnectSignals(Frame, PropertyNames, UseRefResult)
-	-- upvalues: ReactCompilerRuntimeModule (copy), ReactModule (copy)
-	local UseRefResult1 = nil
-	local CResult = ReactCompilerRuntimeModule.c(2)
-	local CResultEntry = CResult[2]
-	
-	if CResult[1] ~= true then
-		CResultEntry = {}
-		CResult[1] = true
-		CResult[2] = CResultEntry
-	end
-	UseRefResult1 = ReactModule.useRef(CResultEntry)
+	-- upvalues: ReactModule (copy)
+	local UseRefResult1 = ReactModule.useRef({})
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: Frame (copy), PropertyNames (copy), UseRefResult1 (ref), UseRefResult (copy)
+		-- upvalues: Frame (copy), PropertyNames (copy), UseRefResult1 (copy), UseRefResult (copy)
 		if Frame ~= nil then
 			for _, propertyName in PropertyNames do
 				UseRefResult1.current[propertyName] = (if typeof(Frame) == "Instance" then Frame:GetPropertyChangedSignal(propertyName) else Frame:GetPropertyChangedSignal(propertyName)):Connect(if type(UseRefResult) == "table" then function()
@@ -69,7 +59,7 @@ return function(p1, Frame: Frame, Frame1: Frame, Frame2: Frame, p2, Position, p3
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(Vector2.new())
 	local UseBindingResult1, UseBindingResult2_1 = ReactModule.useBinding(true)
 	local UseBindingResult3, UseBindingResult2_2 = ReactModule.useBinding(UDim2.new())
-	local UseBindingResult4, UseBindingResult2_3 = ReactModule.useBinding(Vector2.new())
+	local UseBindingResult4, UseBindingResult2_3 = ReactModule.useBinding(if FlagsModule.FoundationPopoverContentSizingWrapper then Vector2.new(1e999, 1e999) else Vector2.new())
 	local UseBindingResult5, UseBindingResult2_4 = ReactModule.useBinding(Vector2.new())
 	local UseBindingResult6, UseBindingResult2_5 = ReactModule.useBinding(Vector2.new(0, 0))
 	local UseRefResult = ReactModule.useRef(function() end)

@@ -42,9 +42,9 @@ local RobloxMarkdownModule = {
 	parseOptions = ParserModule.parseOptions,
 	renderOptions = Frozen4,
 	formattingTagsExtension = Frozen2,
-	parse = function(p1)
+	parse = function(p1, p2)
 		-- upvalues: ParserModule (copy)
-		return ParserModule.parseDocument(p1)
+		return ParserModule.parseDocument(p1, p2)
 	end,
 	toRendererAst = function(p1, p2)
 		-- upvalues: ParserModule (copy)
@@ -52,9 +52,9 @@ local RobloxMarkdownModule = {
 	end
 }
 
-function RobloxMarkdownModule.safeParse(p1)
+function RobloxMarkdownModule.safeParse(p1, p2)
 	-- upvalues: RobloxMarkdownModule (copy)
-	return pcall(RobloxMarkdownModule.parse, p1)
+	return pcall(RobloxMarkdownModule.parse, p1, p2)
 end
 
 function RobloxMarkdownModule.renderHtml(p1)

@@ -1,5 +1,4 @@
-﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ControlStateModule = require(Foundation.Enums.ControlState)
 local InputSizeModule = require(Foundation.Enums.InputSize)
@@ -29,21 +28,18 @@ local config1 = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: ReactCompilerRuntimeModule (copy), WithDefaultsModule (copy), config1 (copy), UseTokensModule (copy), UseLinkVariantsModule (copy), ReactModule (copy), config (copy), WithCommonPropsModule (copy), StateLayerAffordanceModule (copy), EscapeRichTextModule (copy), TextModule (copy), ViewModule (copy)
-	local UseTokensModuleResult = nil
-	local Callback = nil
-	local CResult = ReactCompilerRuntimeModule.c(11)
+	-- upvalues: WithDefaultsModule (copy), config1 (copy), UseTokensModule (copy), UseLinkVariantsModule (copy), ReactModule (copy), config (copy), ViewModule (copy), WithCommonPropsModule (copy), StateLayerAffordanceModule (copy), TextModule (copy), EscapeRichTextModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config1)
-	UseTokensModuleResult = UseTokensModule()
+	local UseTokensModuleResult = UseTokensModule()
 	local UseLinkVariantsModuleResult = UseLinkVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.size, WithDefaultsModuleResult.variant, WithDefaultsModuleResult.textOverflow)
 	local Style = UseLinkVariantsModuleResult.content.style
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
-	Callback = UseStateResult2
 	local HasUnderline = WithDefaultsModuleResult.hasUnderline or UseStateResult
-	local WithCommonPropsModuleResult = WithCommonPropsModule(WithDefaultsModuleResult, {
+	
+	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
 		tag = UseLinkVariantsModuleResult.container.tag,
 		cursor = ReactModule.useMemo(function()
-			-- upvalues: UseTokensModuleResult (ref)
+			-- upvalues: UseTokensModuleResult (copy)
 			return {
 				radius = UDim.new(0, UseTokensModuleResult.Radius.XSmall),
 				offset = UseTokensModuleResult.Size.Size_50,
@@ -53,8 +49,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		stateLayer = { affordance = StateLayerAffordanceModule.None },
 		onActivated = WithDefaultsModuleResult.onActivated,
 		onStateChanged = ReactModule.useCallback(function(p2)
-			-- upvalues: Callback (ref), config (upval)
-			Callback(config[p2] == true)
+			-- upvalues: UseStateResult2 (copy), config (upval)
+			UseStateResult2(config[p2] == true)
 		end, {}),
 		selection = {
 			Selectable = WithDefaultsModuleResult.Selectable,
@@ -64,41 +60,14 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			NextSelectionRight = WithDefaultsModuleResult.NextSelectionRight
 		},
 		ref = Ref
-	})
-	local Text = if HasUnderline then ("<u>" .. tostring((EscapeRichTextModule(WithDefaultsModuleResult.text)))) .. "</u>" else WithDefaultsModuleResult.text
-	local Tag = UseLinkVariantsModuleResult.text.tag
-	local StyleColor3 = Style.Color3
-	local Transparency = Style.Transparency
-	local CResultEntry = CResult[3]
-	
-	if CResult[1] ~= StyleColor3 or CResult[2] ~= Transparency then
-		CResultEntry = { Color3 = StyleColor3, Transparency = Transparency }
-		CResult[1] = StyleColor3
-		CResult[2] = Transparency
-		CResult[3] = CResultEntry
-	end
-	local Text1 = ("" .. tostring(WithDefaultsModuleResult.testId)) .. "--text"
-	local _ = CResult[10]
-	local CResultEntry1 = CResult[11]
-	
-	if CResult[4] ~= Tag or CResult[5] ~= HasUnderline or CResult[6] ~= WithCommonPropsModuleResult or CResult[7] ~= Text or CResult[8] ~= CResultEntry or CResult[9] ~= Text1 then
-		local JsxResult = ReactCompilerRuntimeModule.jsx(TextModule, {
+	}), {
+		Text = ReactModule.createElement(TextModule, {
 			LayoutOrder = 1,
-			Text = Text,
+			Text = if HasUnderline then `<u>{EscapeRichTextModule(WithDefaultsModuleResult.text)}</u>` else WithDefaultsModuleResult.text,
 			RichText = HasUnderline,
-			tag = Tag,
-			textStyle = CResultEntry,
-			testId = Text1
+			tag = UseLinkVariantsModuleResult.text.tag,
+			textStyle = { Color3 = Style.Color3, Transparency = Style.Transparency },
+			testId = `{WithDefaultsModuleResult.testId}--text`
 		})
-		CResultEntry1 = ReactModule.createElement(ViewModule, WithCommonPropsModuleResult, { Text = JsxResult })
-		CResult[4] = Tag
-		CResult[5] = HasUnderline
-		CResult[6] = WithCommonPropsModuleResult
-		CResult[7] = Text
-		CResult[8] = CResultEntry
-		CResult[9] = Text1
-		CResult[10] = JsxResult
-		CResult[11] = CResultEntry1
-	end
-	return CResultEntry1
+	})
 end))

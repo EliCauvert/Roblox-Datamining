@@ -1,5 +1,4 @@
-﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local FoundationCloudAssetsModule = require(Parent.FoundationCloudAssets)
 local FoundationImagesModule = require(Parent.FoundationImages)
@@ -54,44 +53,16 @@ local _ = function(p1)
 	return IsCloudAssetModule1
 end
 
-local list = {
-	function(p1)
-		return p1.center
-	end,
-	function(p1)
-		return p1.scale
-	end,
-	function(p1)
-		-- upvalues: IsFoundationImageModule (copy), IsCloudAssetModule (copy), IconImagesDEPRECATED (copy), IsDEV (copy), Images (copy)
-		if not IsFoundationImageModule(p1) then
-			return false
-		end
-		local v1 = IsCloudAssetModule(p1)
-		
-		if not v1 then
-			local v2 = IconImagesDEPRECATED[p1]
-			v1 = (if v2 then v2 elseif IsDEV then Images[p1] else rawget(Images, p1)) ~= nil
-		end
-		return v1
-	end
-}
-
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: ReactCompilerRuntimeModule (copy), WithDefaultsModule (copy), config (copy), ReactModule (copy), ReactIsModule (copy), IsCloudAssetModule (copy), IsFoundationImageModule (copy), Assets (copy), IconImagesDEPRECATED (copy), IsDEV (copy), Images (copy), GetScaledSliceModule (copy), list (copy), UseStyleTagsModule (copy), UseDefaultTagsModule (copy), UseOnLoadedModule (copy), IndexBindableModule (copy), WithGuiObjectPropsModule (copy), InteractableModule (copy), GuiObjectChildrenModule (copy)
-	local Button = nil
-	local AspectRatio = nil
-	local UseStateResult = nil
-	local UseStateResult2 = nil
-	local CResult = ReactCompilerRuntimeModule.c(23)
+	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), ReactIsModule (copy), IsCloudAssetModule (copy), IsFoundationImageModule (copy), Assets (copy), IconImagesDEPRECATED (copy), IsDEV (copy), Images (copy), GetScaledSliceModule (copy), UseDefaultTagsModule (copy), UseStyleTagsModule (copy), UseOnLoadedModule (copy), WithGuiObjectPropsModule (copy), IndexBindableModule (copy), InteractableModule (copy), GuiObjectChildrenModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
-	Button = WithDefaultsModuleResult
-	local HasOnStateChanged: boolean = Button.onStateChanged ~= nil or Button.onActivated ~= nil or Button.onSecondaryActivated ~= nil
-	AspectRatio = Button.aspectRatio
-	UseStateResult, UseStateResult2 = ReactModule.useState(false)
+	local HasOnStateChanged: boolean = WithDefaultsModuleResult.onStateChanged ~= nil or WithDefaultsModuleResult.onActivated ~= nil or WithDefaultsModuleResult.onSecondaryActivated ~= nil
+	local AspectRatio = WithDefaultsModuleResult.aspectRatio
+	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	ReactModule.useEffect(function()
-		-- upvalues: ReactIsModule (upval), Button (ref), UseStateResult2 (ref), IsCloudAssetModule (upval), ReactModule (upval)
-		if not ReactIsModule.isBinding(Button.Image) then return end
-		local Image = Button.Image
+		-- upvalues: ReactIsModule (upval), WithDefaultsModuleResult (copy), UseStateResult2 (copy), IsCloudAssetModule (upval), ReactModule (upval)
+		if not ReactIsModule.isBinding(WithDefaultsModuleResult.Image) then return end
+		local Image = WithDefaultsModuleResult.Image
 		UseStateResult2(IsCloudAssetModule(Image:getValue()))
 		local SubscribeToBindingResult = ReactModule.__subscribeToBinding(Image, function(p2)
 			-- upvalues: UseStateResult2 (upval), IsCloudAssetModule (upval)
@@ -102,21 +73,21 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			-- upvalues: SubscribeToBindingResult (copy)
 			SubscribeToBindingResult()
 		end
-	end, { Button.Image, AspectRatio })
+	end, { WithDefaultsModuleResult.Image, AspectRatio })
 	local UseMemoResult, UseMemoResult2, UseMemoResult3, UseMemoResult4 = ReactModule.useMemo(function()
-		-- upvalues: Button (ref), AspectRatio (ref), ReactIsModule (upval), IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), UseStateResult (ref)
-		local Image = Button.Image
-		local Offset = if Button.imageRect then Button.imageRect.offset else nil
-		local Size = if Button.imageRect then Button.imageRect.size else nil
+		-- upvalues: WithDefaultsModuleResult (copy), AspectRatio (copy), ReactIsModule (upval), IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), UseStateResult (copy)
+		local Image = WithDefaultsModuleResult.Image
+		local Offset = if WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.offset else nil
+		local Size = if WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.size else nil
 		local MapResult = AspectRatio
 		
-		if ReactIsModule.isBinding(Button.Image) then
+		if ReactIsModule.isBinding(WithDefaultsModuleResult.Image) then
 			local function _(p2)
-				-- upvalues: Button (upval), IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), AspectRatio (upval)
-				return Button.Image:map(function(p3)
-					-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), p2 (copy), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), AspectRatio (upval), Button (upval)
+				-- upvalues: WithDefaultsModuleResult (upval), IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), AspectRatio (upval)
+				return WithDefaultsModuleResult.Image:map(function(p3)
+					-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), p2 (copy), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), AspectRatio (upval), WithDefaultsModuleResult (upval)
 					if not IsFoundationImageModule(p3) then
-						return if p2 == "Image" then p3 elseif p2 == "ImageRectOffset" and Button.imageRect then Button.imageRect.offset elseif p2 == "ImageRectSize" and Button.imageRect then Button.imageRect.size else nil
+						return if p2 == "Image" then p3 elseif p2 == "ImageRectOffset" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.offset elseif p2 == "ImageRectSize" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.size else nil
 					elseif not IsCloudAssetModule(p3) then
 						local IconImagesDEPRECATEDEntry = IconImagesDEPRECATED[p3]
 						local IconImagesDEPRECATEDEntry1 = if IconImagesDEPRECATEDEntry then IconImagesDEPRECATEDEntry elseif IsDEV then Images[p3] else rawget(Images, p3)
@@ -140,10 +111,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			
 			if UseStateResult then
 				local v1 = "AspectRatio"
-				MapResult = Button.Image:map(function(p2)
-					-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), v1 (copy), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), AspectRatio (upval), Button (upval)
+				MapResult = WithDefaultsModuleResult.Image:map(function(p2)
+					-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), v1 (copy), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), AspectRatio (upval), WithDefaultsModuleResult (upval)
 					if not IsFoundationImageModule(p2) then
-						return if v1 == "Image" then p2 elseif v1 == "ImageRectOffset" and Button.imageRect then Button.imageRect.offset elseif v1 == "ImageRectSize" and Button.imageRect then Button.imageRect.size else nil
+						return if v1 == "Image" then p2 elseif v1 == "ImageRectOffset" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.offset elseif v1 == "ImageRectSize" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.size else nil
 					elseif not IsCloudAssetModule(p2) then
 						local IconImagesDEPRECATEDEntry = IconImagesDEPRECATED[p2]
 						local IconImagesDEPRECATEDEntry1 = if IconImagesDEPRECATEDEntry then IconImagesDEPRECATEDEntry elseif IsDEV then Images[p2] else rawget(Images, p2)
@@ -167,10 +138,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				MapResult = AspectRatio
 			end
 			local v2 = "Image"
-			Image = Button.Image:map(function(p2)
-				-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), v2 (copy), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), AspectRatio (upval), Button (upval)
+			Image = WithDefaultsModuleResult.Image:map(function(p2)
+				-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), v2 (copy), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), AspectRatio (upval), WithDefaultsModuleResult (upval)
 				if not IsFoundationImageModule(p2) then
-					return if v2 == "Image" then p2 elseif v2 == "ImageRectOffset" and Button.imageRect then Button.imageRect.offset elseif v2 == "ImageRectSize" and Button.imageRect then Button.imageRect.size else nil
+					return if v2 == "Image" then p2 elseif v2 == "ImageRectOffset" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.offset elseif v2 == "ImageRectSize" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.size else nil
 				elseif not IsCloudAssetModule(p2) then
 					local IconImagesDEPRECATEDEntry = IconImagesDEPRECATED[p2]
 					local IconImagesDEPRECATEDEntry1 = if IconImagesDEPRECATEDEntry then IconImagesDEPRECATEDEntry elseif IsDEV then Images[p2] else rawget(Images, p2)
@@ -191,10 +162,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				end
 			end)
 			local v3 = "ImageRectOffset"
-			Offset = Button.Image:map(function(p2)
-				-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), v3 (copy), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), AspectRatio (upval), Button (upval)
+			Offset = WithDefaultsModuleResult.Image:map(function(p2)
+				-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), v3 (copy), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), AspectRatio (upval), WithDefaultsModuleResult (upval)
 				if not IsFoundationImageModule(p2) then
-					return if v3 == "Image" then p2 elseif v3 == "ImageRectOffset" and Button.imageRect then Button.imageRect.offset elseif v3 == "ImageRectSize" and Button.imageRect then Button.imageRect.size else nil
+					return if v3 == "Image" then p2 elseif v3 == "ImageRectOffset" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.offset elseif v3 == "ImageRectSize" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.size else nil
 				elseif not IsCloudAssetModule(p2) then
 					local IconImagesDEPRECATEDEntry = IconImagesDEPRECATED[p2]
 					local IconImagesDEPRECATEDEntry1 = if IconImagesDEPRECATEDEntry then IconImagesDEPRECATEDEntry elseif IsDEV then Images[p2] else rawget(Images, p2)
@@ -215,10 +186,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				end
 			end)
 			local v4 = "ImageRectSize"
-			Size = Button.Image:map(function(p2)
-				-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), v4 (copy), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), AspectRatio (upval), Button (upval)
+			Size = WithDefaultsModuleResult.Image:map(function(p2)
+				-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), Assets (upval), v4 (copy), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), AspectRatio (upval), WithDefaultsModuleResult (upval)
 				if not IsFoundationImageModule(p2) then
-					return if v4 == "Image" then p2 elseif v4 == "ImageRectOffset" and Button.imageRect then Button.imageRect.offset elseif v4 == "ImageRectSize" and Button.imageRect then Button.imageRect.size else nil
+					return if v4 == "Image" then p2 elseif v4 == "ImageRectOffset" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.offset elseif v4 == "ImageRectSize" and WithDefaultsModuleResult.imageRect then WithDefaultsModuleResult.imageRect.size else nil
 				elseif not IsCloudAssetModule(p2) then
 					local IconImagesDEPRECATEDEntry = IconImagesDEPRECATED[p2]
 					local IconImagesDEPRECATEDEntry1 = if IconImagesDEPRECATEDEntry then IconImagesDEPRECATEDEntry elseif IsDEV then Images[p2] else rawget(Images, p2)
@@ -241,16 +212,16 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			
 			return Image, Offset, Size, MapResult
 		else
-			if typeof(Button.Image) == "string" and IsFoundationImageModule(Button.Image) then
-				if IsCloudAssetModule(Button.Image) then
-					local Asset = Assets[Button.Image]
+			if typeof(WithDefaultsModuleResult.Image) == "string" and IsFoundationImageModule(WithDefaultsModuleResult.Image) then
+				if IsCloudAssetModule(WithDefaultsModuleResult.Image) then
+					local Asset = Assets[WithDefaultsModuleResult.Image]
 					Image = Asset.assetId
 					local Size1 = Asset.size
 					MapResult = Size1.X / Size1.Y
 					
 					return Image, Offset, Size, MapResult
 				end
-				local Image1 = Button.Image
+				local Image1 = WithDefaultsModuleResult.Image
 				local IconImagesDEPRECATEDEntry = IconImagesDEPRECATED[Image1]
 				local IconImagesDEPRECATEDEntry1 = if IconImagesDEPRECATEDEntry then IconImagesDEPRECATEDEntry elseif IsDEV then Images[Image1] else rawget(Images, Image1)
 				
@@ -263,24 +234,20 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			return Image, Offset, Size, MapResult
 		end
 	end, {
-		Button.Image,
-		Button.imageRect,
+		WithDefaultsModuleResult.Image,
+		WithDefaultsModuleResult.imageRect,
 		UseStateResult,
 		AspectRatio,
 		Images
 	})
-	local ScaleType = Button.ScaleType
-	local ScaleType1 = nil
-	local SliceCenter = nil
-	local SliceScale = nil
+	local Center = nil
+	local Scale = nil
+	local ScaleType = WithDefaultsModuleResult.ScaleType
 	
-	if Button.slice then
-		local MapResult1 = nil
-		local MapResult2 = nil
-		if ReactIsModule.isBinding(Button.Image) then
-			local Image = Button.Image
-			local MapResult = Image.map(Image, function(p2)
-				-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), GetScaledSliceModule (upval), Button (ref)
+	if WithDefaultsModuleResult.slice then
+		if ReactIsModule.isBinding(WithDefaultsModuleResult.Image) then
+			local MapResult = WithDefaultsModuleResult.Image:map(function(p2)
+				-- upvalues: IsFoundationImageModule (upval), IsCloudAssetModule (upval), IconImagesDEPRECATED (upval), IsDEV (upval), Images (upval), GetScaledSliceModule (upval), WithDefaultsModuleResult (copy)
 				local v1 = nil
 				if IsFoundationImageModule(p2) then
 					v1 = IsCloudAssetModule(p2)
@@ -292,135 +259,75 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				else
 					v1 = false
 				end
-				return if v1 then GetScaledSliceModule(Button.slice.center, Button.slice.scale) else Button.slice
+				return if v1 then GetScaledSliceModule(WithDefaultsModuleResult.slice.center, WithDefaultsModuleResult.slice.scale) else WithDefaultsModuleResult.slice
 			end)
-			MapResult1 = MapResult.map(MapResult, list[1])
-			MapResult2 = MapResult.map(MapResult, list[2])
-		elseif typeof(Button.Image) == "string" then
-			local Center = nil
-			local Scale = nil
-			if list[3](Button.Image) then
-				local ScaledSliceModule = GetScaledSliceModule(Button.slice.center, Button.slice.scale)
+			Center = MapResult:map(function(p2)
+				return p2.center
+			end)
+			Scale = MapResult:map(function(p2)
+				return p2.scale
+			end)
+		elseif typeof(WithDefaultsModuleResult.Image) == "string" then
+			local Image = WithDefaultsModuleResult.Image
+			local v1 = nil
+			
+			if IsFoundationImageModule(Image) then
+				v1 = IsCloudAssetModule(Image)
+				
+				if not v1 then
+					local IconImagesDEPRECATEDEntry = IconImagesDEPRECATED[Image]
+					v1 = (if IconImagesDEPRECATEDEntry then IconImagesDEPRECATEDEntry elseif IsDEV then Images[Image] else rawget(Images, Image)) ~= nil
+				end
+			else
+				v1 = false
+			end
+			if v1 then
+				local ScaledSliceModule = GetScaledSliceModule(WithDefaultsModuleResult.slice.center, WithDefaultsModuleResult.slice.scale)
 				Center = ScaledSliceModule.center
 				Scale = ScaledSliceModule.scale
 			else
-				Center = Button.slice.center
-				Scale = Button.slice.scale
+				Center = WithDefaultsModuleResult.slice.center
+				Scale = WithDefaultsModuleResult.slice.scale
 			end
-			MapResult1 = Center
-			MapResult2 = Scale
-		else
-			MapResult1 = nil
-			MapResult2 = nil
 		end
-		SliceCenter = MapResult1
-		SliceScale = MapResult2
-		ScaleType1 = Enum.ScaleType.Slice
-	else
-		SliceCenter = nil
-		SliceScale = nil
-		ScaleType1 = ScaleType
+		ScaleType = Enum.ScaleType.Slice
 	end
-	Button.aspectRatio = UseMemoResult4
-	local UseStyleTagsModuleResult = UseStyleTagsModule((UseDefaultTagsModule(Button.tag, if Button.backgroundStyle == nil then "gui-object-defaults" else "gui-object-defaults x-default-transparency")))
-	UseOnLoadedModule(UseMemoResult, Button.onLoaded)
-	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: ReactIsModule (upval), Button (ref)
-		return if ReactIsModule.isBinding(Button.ImageContent) then Button.ImageContent:map(function(p2)
-			return if typeof(p2) == "string" then Content.fromUri(p2) else p2
-		end) elseif typeof(Button.ImageContent) == "string" then Content.fromUri(Button.ImageContent) else Button.ImageContent
-	end, { Button.ImageContent })
-	local ImageButton1: string = if HasOnStateChanged then "ImageButton" else "ImageLabel"
-	local CResultEntry1 = CResult[13]
-	local CResultEntry2 = CResult[14]
-	local ImageButton = CResult[15]
+	WithDefaultsModuleResult.aspectRatio = UseMemoResult4
+	local UseStyleTagsModuleResult = UseStyleTagsModule((UseDefaultTagsModule(WithDefaultsModuleResult.tag, if WithDefaultsModuleResult.backgroundStyle == nil then "gui-object-defaults" else "gui-object-defaults x-default-transparency")))
+	UseOnLoadedModule(UseMemoResult, WithDefaultsModuleResult.onLoaded)
+	local ImageButton: string = if HasOnStateChanged then "ImageButton" else "ImageLabel"
+	local WithGuiObjectPropsModuleResult = WithGuiObjectPropsModule(WithDefaultsModuleResult, {
+		AutoButtonColor = if ImageButton == "ImageButton" then WithDefaultsModuleResult.AutoButtonColor else nil,
+		Image = UseMemoResult,
+		ImageContent = ReactModule.useMemo(function()
+			-- upvalues: ReactIsModule (upval), WithDefaultsModuleResult (copy)
+			return if ReactIsModule.isBinding(WithDefaultsModuleResult.ImageContent) then WithDefaultsModuleResult.ImageContent:map(function(p2)
+				return if typeof(p2) == "string" then Content.fromUri(p2) else p2
+			end) elseif typeof(WithDefaultsModuleResult.ImageContent) == "string" then Content.fromUri(WithDefaultsModuleResult.ImageContent) else WithDefaultsModuleResult.ImageContent
+		end, { WithDefaultsModuleResult.ImageContent }),
+		ImageColor3 = if WithDefaultsModuleResult.imageStyle then IndexBindableModule(WithDefaultsModuleResult.imageStyle, "Color3") else nil,
+		ImageTransparency = if WithDefaultsModuleResult.imageStyle then IndexBindableModule(WithDefaultsModuleResult.imageStyle, "Transparency") else nil,
+		ImageRectOffset = UseMemoResult2,
+		ImageRectSize = UseMemoResult3,
+		ResampleMode = WithDefaultsModuleResult.ResampleMode,
+		ScaleType = ScaleType,
+		SliceCenter = Center,
+		SliceScale = Scale,
+		TileSize = WithDefaultsModuleResult.TileSize,
+		ref = Ref,
+		[ReactModule.Tag] = UseStyleTagsModuleResult
+	})
+	local ImageButton1: string = ImageButton
 	
-	if CResult[1] ~= Ref or CResult[2] ~= WithDefaultsModuleResult or (CResult[3] ~= HasOnStateChanged or CResult[4] ~= UseMemoResult or CResult[5] ~= UseMemoResult2 or CResult[6] ~= UseMemoResult3 or (CResult[7] ~= UseStyleTagsModuleResult or CResult[8] ~= UseMemoResult1 or CResult[9] ~= ImageButton1 or CResult[10] ~= SliceCenter or CResult[11] ~= SliceScale or CResult[12] ~= ScaleType1)) then
-		local AutoButtonColor = if ImageButton1 == "ImageButton" then Button.AutoButtonColor else nil
-		local ImageColor3 = nil
-		
-		if Button.imageStyle then
-			local ImageStyle = WithDefaultsModuleResult.imageStyle
-			local CResultEntry = CResult[17]
-			
-			if CResult[16] ~= ImageStyle then
-				CResultEntry = IndexBindableModule(Button.imageStyle, "Color3")
-				CResult[16] = ImageStyle
-				CResult[17] = CResultEntry
-			end
-			ImageColor3 = CResultEntry
-		else
-			ImageColor3 = nil
-		end
-		local ImageTransparency = nil
-		if Button.imageStyle then
-			local ImageStyle = WithDefaultsModuleResult.imageStyle
-			local Transparency = CResult[19]
-			
-			if CResult[18] ~= ImageStyle then
-				Transparency = IndexBindableModule(Button.imageStyle, "Transparency")
-				CResult[18] = ImageStyle
-				CResult[19] = Transparency
-			end
-			ImageTransparency = Transparency
-		else
-			ImageTransparency = nil
-		end
-		CResultEntry1 = WithGuiObjectPropsModule(Button, {
-			AutoButtonColor = AutoButtonColor,
-			Image = UseMemoResult,
-			ImageContent = UseMemoResult1,
-			ImageColor3 = ImageColor3,
-			ImageTransparency = ImageTransparency,
-			ImageRectOffset = UseMemoResult2,
-			ImageRectSize = UseMemoResult3,
-			ResampleMode = Button.ResampleMode,
-			ScaleType = ScaleType1,
-			SliceCenter = SliceCenter,
-			SliceScale = SliceScale,
-			TileSize = Button.TileSize,
-			ref = Ref,
-			[ReactModule.Tag] = UseStyleTagsModuleResult
-		})
-		
-		if HasOnStateChanged then
-			CResultEntry2 = InteractableModule
-			CResultEntry1.component = ImageButton1
-			CResultEntry1.onActivated = Button.onActivated
-			CResultEntry1.onSecondaryActivated = Button.onSecondaryActivated
-			CResultEntry1.onStateChanged = Button.onStateChanged
-			CResultEntry1.stateLayer = Button.stateLayer
-			CResultEntry1.isDisabled = Button.isDisabled
-			CResultEntry1.cursor = Button.cursor
-			ImageButton = CResultEntry2
-		else
-			ImageButton = ImageButton1
-		end
-		CResult[1] = Ref
-		CResult[2] = WithDefaultsModuleResult
-		CResult[3] = HasOnStateChanged
-		CResult[4] = UseMemoResult
-		CResult[5] = UseMemoResult2
-		CResult[6] = UseMemoResult3
-		CResult[7] = UseStyleTagsModuleResult
-		CResult[8] = UseMemoResult1
-		CResult[9] = ImageButton1
-		CResult[10] = SliceCenter
-		CResult[11] = SliceScale
-		CResult[12] = ScaleType1
-		CResult[13] = CResultEntry1
-		CResult[14] = CResultEntry2
-		CResult[15] = ImageButton
+	if HasOnStateChanged then
+		ImageButton1 = InteractableModule
+		WithGuiObjectPropsModuleResult.component = ImageButton
+		WithGuiObjectPropsModuleResult.onActivated = WithDefaultsModuleResult.onActivated
+		WithGuiObjectPropsModuleResult.onSecondaryActivated = WithDefaultsModuleResult.onSecondaryActivated
+		WithGuiObjectPropsModuleResult.onStateChanged = WithDefaultsModuleResult.onStateChanged
+		WithGuiObjectPropsModuleResult.stateLayer = WithDefaultsModuleResult.stateLayer
+		WithGuiObjectPropsModuleResult.isDisabled = WithDefaultsModuleResult.isDisabled
+		WithGuiObjectPropsModuleResult.cursor = WithDefaultsModuleResult.cursor
 	end
-	local Packed = table.pack(GuiObjectChildrenModule(Button))
-	local Element = CResult[23]
-	
-	if CResult[20] ~= WithDefaultsModuleResult or (CResult[21] ~= CResultEntry1 or CResult[22] ~= ImageButton) then
-		Element = ReactModule.createElement(ImageButton, CResultEntry1, table.unpack(Packed, 1, Packed.n))
-		CResult[20] = WithDefaultsModuleResult
-		CResult[21] = CResultEntry1
-		CResult[22] = ImageButton
-		CResult[23] = Element
-	end
-	return Element
+	return ReactModule.createElement(ImageButton1, WithGuiObjectPropsModuleResult, GuiObjectChildrenModule(WithDefaultsModuleResult))
 end))

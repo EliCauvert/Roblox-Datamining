@@ -1,5 +1,4 @@
-﻿local ReactCompilerRuntimeModule = require(game:GetService("CorePackages").Packages.ReactCompilerRuntime)
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local Icon = require(Parent.BuilderIcons).Icon
@@ -22,135 +21,50 @@ local config = {
 	size = require(Foundation.Enums.InputSize).Medium
 }
 
-local function BreadcrumbItem(Frame: Frame)
-	-- upvalues: ReactCompilerRuntimeModule (copy), BreadcrumbItem (copy), TextModule (copy), LinkModule (copy), LinkVariantModule (copy), BreadcrumbAccessoryModule (copy), IconModule (copy), Icon (copy), ViewModule (copy)
-	local CgResult = ReactCompilerRuntimeModule.cg(28, BreadcrumbItem)
-	local Text = nil
+local function BreadcrumbItem(Frame)
+	-- upvalues: ReactModule (copy), TextModule (copy), LinkModule (copy), LinkVariantModule (copy), ViewModule (copy), BreadcrumbAccessoryModule (copy), IconModule (copy), Icon (copy)
+	local Item = Frame.item
+	local VariantProps = Frame.variantProps
+	local TestId = Frame.testId
 	
-	if Frame.isCurrent or Frame.item.onActivated == nil then
-		local Tag = if Frame.isCurrent then Frame.variantProps.current.tag else Frame.variantProps.label.tag
-		local Text1 = ("" .. tostring(Frame.testId)) .. "--text"
-		local CgResultEntry = CgResult[9]
-		
-		if CgResult[6] ~= Frame.item.text or CgResult[7] ~= Tag or CgResult[8] ~= Text1 then
-			CgResultEntry = ReactCompilerRuntimeModule.jsx(TextModule, {
+	return ReactModule.createElement(ViewModule, {
+		tag = VariantProps.item.tag,
+		ref = Item.ref,
+		onActivated = if Frame.hasDropdown then Frame.onDropdownActivated else nil,
+		LayoutOrder = Frame.LayoutOrder,
+		testId = TestId
+	}, {
+		Leading = if Item.leading == nil then nil else ReactModule.createElement(BreadcrumbAccessoryModule, {
+			LayoutOrder = 1,
+			config = Item.leading,
+			variant = VariantProps.accessory,
+			testId = `{TestId}--leading`
+		}),
+		ItemText = ReactModule.createElement(ViewModule, { LayoutOrder = 2, tag = VariantProps.itemText.tag }, {
+			Text = if Frame.isCurrent or Item.onActivated == nil then ReactModule.createElement(TextModule, {
 				LayoutOrder = 1,
-				Text = Frame.item.text,
-				tag = Tag,
-				testId = Text1
-			})
-			CgResult[6] = Frame.item.text
-			CgResult[7] = Tag
-			CgResult[8] = Text1
-			CgResult[9] = CgResultEntry
-		end
-		Text = CgResultEntry
-	else
-		local Text1 = ("" .. tostring(Frame.testId)) .. "--link"
-		local CgResultEntry1 = CgResult[5]
-		
-		if CgResult[1] ~= Frame.item.onActivated or CgResult[2] ~= Frame.item.text or CgResult[3] ~= Frame.size or CgResult[4] ~= Text1 then
-			CgResultEntry1 = ReactCompilerRuntimeModule.jsx(LinkModule, {
+				Text = Item.text,
+				tag = if Frame.isCurrent then VariantProps.current.tag else VariantProps.label.tag,
+				testId = `{TestId}--text`
+			}) else ReactModule.createElement(LinkModule, {
 				hasUnderline = false,
 				LayoutOrder = 1,
-				text = Frame.item.text,
-				onActivated = Frame.item.onActivated,
+				text = Item.text,
+				onActivated = Item.onActivated,
 				variant = LinkVariantModule.Standard,
 				size = Frame.size,
-				testId = Text1
-			})
-			local Text2 = Frame.item.text
-			local Size = Frame.size
-			CgResult[1] = Frame.item.onActivated
-			CgResult[2] = Text2
-			CgResult[3] = Size
-			CgResult[4] = Text1
-			CgResult[5] = CgResultEntry1
-		end
-		Text = CgResultEntry1
-	end
-	local OnDropdownActivated = if Frame.hasDropdown then Frame.onDropdownActivated else nil
-	local Leading = nil
-	
-	if Frame.item.leading == nil then
-		Leading = nil
-	else
-		local Text3 = ("" .. tostring(Frame.testId)) .. "--leading"
-		local CgResultEntry = CgResult[13]
-		
-		if CgResult[10] ~= Frame.item.leading or CgResult[11] ~= Frame.variantProps.accessory or CgResult[12] ~= Text3 then
-			CgResultEntry = ReactCompilerRuntimeModule.jsx(BreadcrumbAccessoryModule, {
-				LayoutOrder = 1,
-				config = Frame.item.leading,
-				variant = Frame.variantProps.accessory,
-				testId = Text3
-			})
-			local Accessory = Frame.variantProps.accessory
-			CgResult[10] = Frame.item.leading
-			CgResult[11] = Accessory
-			CgResult[12] = Text3
-			CgResult[13] = CgResultEntry
-		end
-		Leading = CgResultEntry
-	end
-	local Chevron = nil
-	if Frame.hasDropdown then
-		local Text4 = ("" .. tostring(Frame.testId)) .. "--chevron"
-		local JsxResult = CgResult[17]
-		
-		if CgResult[14] ~= Frame.variantProps.accessory.iconSize or CgResult[15] ~= Frame.variantProps.accessory.style or CgResult[16] ~= Text4 then
-			JsxResult = ReactCompilerRuntimeModule.jsx(IconModule, {
+				testId = `{TestId}--link`
+			}),
+			Chevron = if Frame.hasDropdown then ReactModule.createElement(IconModule, {
 				LayoutOrder = 2,
 				name = Icon.ChevronLargeDown,
-				size = Frame.variantProps.accessory.iconSize,
-				style = Frame.variantProps.accessory.style,
-				testId = Text4
-			})
-			local Style = Frame.variantProps.accessory.style
-			CgResult[14] = Frame.variantProps.accessory.iconSize
-			CgResult[15] = Style
-			CgResult[16] = Text4
-			CgResult[17] = JsxResult
-		end
-		Chevron = JsxResult
-	else
-		Chevron = nil
-	end
-	local _ = CgResult[27]
-	local JsxResult1 = CgResult[28]
-	
-	if CgResult[18] ~= Frame.LayoutOrder or CgResult[19] ~= Frame.item.ref or CgResult[20] ~= Frame.testId or CgResult[21] ~= Frame.variantProps.item.tag or CgResult[22] ~= Frame.variantProps.itemText.tag or (CgResult[23] ~= OnDropdownActivated or CgResult[24] ~= Leading or (CgResult[25] ~= Chevron or CgResult[26] ~= Text)) then
-		local JsxResult = ReactCompilerRuntimeModule.jsx(ViewModule, { LayoutOrder = 2, tag = Frame.variantProps.itemText.tag }, { Text = Text, Chevron = Chevron })
-		JsxResult1 = ReactCompilerRuntimeModule.jsx(ViewModule, {
-			tag = Frame.variantProps.item.tag,
-			ref = Frame.item.ref,
-			onActivated = OnDropdownActivated,
-			LayoutOrder = Frame.LayoutOrder,
-			testId = Frame.testId
-		}, { Leading = Leading, ItemText = JsxResult })
-		local Ref = Frame.item.ref
-		local TestId = Frame.testId
-		local Tag = Frame.variantProps.item.tag
-		local Tag1 = Frame.variantProps.itemText.tag
-		CgResult[18] = Frame.LayoutOrder
-		CgResult[19] = Ref
-		CgResult[20] = TestId
-		CgResult[21] = Tag
-		CgResult[22] = Tag1
-		CgResult[23] = OnDropdownActivated
-		CgResult[24] = Leading
-		CgResult[25] = Chevron
-		CgResult[26] = Text
-		CgResult[27] = JsxResult
-		CgResult[28] = JsxResult1
-	end
-	return JsxResult1
+				size = VariantProps.accessory.iconSize,
+				style = VariantProps.accessory.style,
+				testId = `{TestId}--chevron`
+			}) else nil
+		})
+	})
 end
-
-ReactCompilerRuntimeModule.am(BreadcrumbItem, {
-	"LayoutOrder", "hasDropdown", "isCurrent", "item", "onDropdownActivated",
-	"size", "testId", "variantProps"
-})
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseBreadcrumbVariantsModule (copy), ReactModule (copy), IconButtonModule (copy), Icon (copy), ButtonVariantModule (copy), BreadcrumbItem (copy), ViewModule (copy), TextModule (copy), MenuModule (copy), WithCommonPropsModule (copy)
