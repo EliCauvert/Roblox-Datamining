@@ -2,7 +2,7 @@
 local DebugInfo = debug.info(1, "s")
 
 if DebugInfo and type(DebugInfo) == "string" then
-	_G.LUAUWEAVE_SENTRY_DEBUG_IDS[DebugInfo] = "2565e263-caaa-5ad9-969c-1104255e2d23"
+	_G.LUAUWEAVE_SENTRY_DEBUG_IDS[DebugInfo] = "d3e5f5c4-2d04-5026-bfa7-bf5ac38666d9"
 end
 local LUAUWEAVESENTRYDEBUGIDS = _G.LUAUWEAVE_SENTRY_DEBUG_IDS
 _G.ENVIRONMENT = "PRODUCTION"
@@ -62402,15 +62402,18 @@ return table.freeze({
 					})
 				}
 				
-				for LayoutOrder, NextNode in Frame.content do
-					if NextNode.type ~= "text" then
-						Elements[NextNode.icon .. tostring(LayoutOrder)] = Abq.createElement(Alj, { icon = NextNode.icon, LayoutOrder = LayoutOrder })
-					elseif NextNode.text ~= "" then
-						Elements[NextNode.text .. tostring(LayoutOrder)] = Abq.createElement(Text, {
+				for LayoutOrder, ClearAllButtonStyles in Frame.content do
+					if ClearAllButtonStyles.type ~= "text" then
+						Elements[ClearAllButtonStyles.icon .. tostring(LayoutOrder)] = Abq.createElement(Alj, {
+							icon = ClearAllButtonStyles.icon,
+							LayoutOrder = LayoutOrder
+						})
+					elseif ClearAllButtonStyles.text ~= "" then
+						Elements[ClearAllButtonStyles.text .. tostring(LayoutOrder)] = Abq.createElement(Text, {
 							textStyle = UseTokensResult.Color.Content.Emphasis,
 							fontStyle = UseTokensResult.Typography.TitleSmall,
 							LayoutOrder = LayoutOrder,
-							Text = NextNode.text,
+							Text = ClearAllButtonStyles.text,
 							TextXAlignment = Enum.TextXAlignment.Left,
 							Size = UDim2.fromScale(0, 0),
 							AutomaticSize = Enum.AutomaticSize.XY,
@@ -63494,29 +63497,29 @@ return table.freeze({
 				return Elements
 			end
 			
-			local function renderContentChildren(NextNode, PriceLineName, IconLayoutOrder, p187, ResolvedColorStyle, Tokens, DesignTokens)
+			local function renderContentChildren(ClearAllButtonStyles, PriceLineName, IconLayoutOrder, p187, ResolvedColorStyle, Tokens, DesignTokens)
 				-- upvalues: Amy (copy), FFlagAXIaBPlusExclusiveUpsell (copy), renderIconTextPair (copy)
 				local Icon = nil
 				local Text = nil
 				local TextIcon: string? = nil
 				local v59: string? = nil
 				
-				if NextNode.type == "price" then
+				if ClearAllButtonStyles.type == "price" then
 					Icon = "robux"
-					Text = Amy(NextNode.price)
+					Text = Amy(ClearAllButtonStyles.price)
 					TextIcon = "RobuxIcon"
 					v59 = "Amount"
-				elseif NextNode.type == "timedOption" then
-					Icon = NextNode.icon
-					Text = NextNode.text
+				elseif ClearAllButtonStyles.type == "timedOption" then
+					Icon = ClearAllButtonStyles.icon
+					Text = ClearAllButtonStyles.text
 					TextIcon = "TimedOptionIcon"
 					v59 = "TimedOptionText"
 				else
-					if NextNode.type ~= "text" then
+					if ClearAllButtonStyles.type ~= "text" then
 						return {}
 					end
-					Icon = if FFlagAXIaBPlusExclusiveUpsell then NextNode.icon else nil
-					Text = NextNode.text
+					Icon = if FFlagAXIaBPlusExclusiveUpsell then ClearAllButtonStyles.icon else nil
+					Text = ClearAllButtonStyles.text
 					TextIcon = if FFlagAXIaBPlusExclusiveUpsell then "TextIcon" else "Text"
 					v59 = "Text"
 				end
@@ -63868,15 +63871,15 @@ return table.freeze({
 			local Text = Ale.Text
 			local UseTokensFunction = Ale.Hooks.useTokens
 			
-			return function(Frame)
+			return function(ClearAllButtonStyles)
 				-- upvalues: UseTokensFunction (copy), Abq (copy), Text (copy)
 				local UseTokensResult = UseTokensFunction()
 				
 				return Abq.createElement(Text, {
 					textStyle = UseTokensResult.Inverse.Content.Emphasis,
 					fontStyle = UseTokensResult.Typography.LabelSmall,
-					LayoutOrder = Frame.LayoutOrder,
-					Text = Frame.text,
+					LayoutOrder = ClearAllButtonStyles.LayoutOrder,
+					Text = ClearAllButtonStyles.text,
 					TextXAlignment = Enum.TextXAlignment.Left,
 					Size = UDim2.fromScale(0, 0),
 					AutomaticSize = Enum.AutomaticSize.XY,
@@ -78506,14 +78509,14 @@ return table.freeze({
 				return Abq.createElement(ScrollView, Copy)
 			end
 			
-			local function VirtualizedFeedBackToTopButton(NextNode)
+			local function VirtualizedFeedBackToTopButton(Buttons)
 				-- upvalues: UseLocalizationFunction (copy), config (copy), Abq (copy), Button (copy), ButtonVariant (copy)
 				local UseLocalizationResult = UseLocalizationFunction(config)
 				
 				return Abq.createElement(Button, {
-					text = NextNode.text or UseLocalizationResult.backToTop,
+					text = Buttons.text or UseLocalizationResult.backToTop,
 					variant = ButtonVariant.Link,
-					onActivated = NextNode.onActivated
+					onActivated = Buttons.onActivated
 				})
 			end
 			
@@ -82440,11 +82443,11 @@ return table.freeze({
 			local FFlagAXInventoryDurablesSupport = AsY.FFlagAXInventoryDurablesSupport
 			local FFlagAXMarketplaceItemCardIndicatorStack = AsY.FFlagAXMarketplaceItemCardIndicatorStack
 			
-			local function v11034(NextNode)
-				local List = { { type = "icon", icon = NextNode.icon } }
+			local function v11034(ClearAllButtonStyles)
+				local List = { { type = "icon", icon = ClearAllButtonStyles.icon } }
 				
-				if NextNode.text then
-					table.insert(List, { type = "text", text = NextNode.text })
+				if ClearAllButtonStyles.text then
+					table.insert(List, { type = "text", text = ClearAllButtonStyles.text })
 				end
 				return List
 			end
@@ -82569,14 +82572,14 @@ return table.freeze({
 				return List
 			end
 			
-			local function buildItemStatusContent(NextNode, Icon, Text, IsSelected)
+			local function buildItemStatusContent(ClearAllButtonStyles, Icon, Text, IsSelected)
 				-- upvalues: AuG (copy), buildBadgeStatusContent (copy), AuF (copy), FFlagAXInventoryDurablesSupport (copy), DURABLEICON (copy)
-				if NextNode then
-					local BadgeStatusContent = if NextNode.type == AuG.Badge then buildBadgeStatusContent(Icon, NextNode.text) else nil
+				if ClearAllButtonStyles then
+					local BadgeStatusContent = if ClearAllButtonStyles.type == AuG.Badge then buildBadgeStatusContent(Icon, ClearAllButtonStyles.text) else nil
 					
-					if NextNode.type == AuG.Text and NextNode.text then
-						return { type = "text", text = NextNode.text }
-					elseif NextNode.type == AuG.Badge and BadgeStatusContent then
+					if ClearAllButtonStyles.type == AuG.Text and ClearAllButtonStyles.text then
+						return { type = "text", text = ClearAllButtonStyles.text }
+					elseif ClearAllButtonStyles.type == AuG.Badge and BadgeStatusContent then
 						return {
 							type = "badge",
 							displayBorder = true,
@@ -82584,7 +82587,7 @@ return table.freeze({
 						}
 					elseif Icon then
 						return { type = "icon", icon = Icon }
-					elseif not IsSelected or NextNode.iconType == AuF.Moderated then
+					elseif not IsSelected or ClearAllButtonStyles.iconType == AuF.Moderated then
 						return nil
 					end
 				end
@@ -82598,10 +82601,10 @@ return table.freeze({
 				} else nil
 			end
 			
-			local function buildSelectedOverlayBadge(NextNode, Icon, Text)
+			local function buildSelectedOverlayBadge(ClearAllButtonStyles, Icon, Text)
 				-- upvalues: AuF (copy), FAEICON (copy), FFlagAXInventoryDurablesSupport (copy), DURABLEICON (copy)
-				local IconType = NextNode and NextNode.iconType
-				local Text1 = NextNode and NextNode.text
+				local IconType = ClearAllButtonStyles and ClearAllButtonStyles.iconType
+				local Text1 = ClearAllButtonStyles and ClearAllButtonStyles.text
 				
 				return if IconType == AuF.FAE then { icon = FAEICON } elseif Icon and Text1 then { icon = Icon, text = Text1 } elseif FFlagAXInventoryDurablesSupport and Text and IconType ~= AuF.Moderated then { icon = DURABLEICON, text = Text } else nil
 			end
@@ -84779,7 +84782,7 @@ return table.freeze({
 			local FFlagAXResetAvatarButton = AsY.FFlagAXResetAvatarButton
 			local FFlagAXRobuxBalanceAndPhotoboothButtonOverMedia = AsY.FFlagAXRobuxBalanceAndPhotoboothButtonOverMedia
 			
-			return (Abm.forwardRef(function(NextNode, Ref)
+			return (Abm.forwardRef(function(Buttons, Ref)
 				-- upvalues: AsR (copy), UseCursorFunction (copy), CursorType (copy), Abm (copy), FFlagAXResetAvatarButton (copy), FFlagAXRobuxBalanceAndPhotoboothButtonOverMedia (copy)
 				local UseTokensResult = AsR.Hooks.useTokens()
 				local UseCursorResult = UseCursorFunction(CursorType.SmallPill)
@@ -84800,7 +84803,7 @@ return table.freeze({
 					testId = "RobuxBalance",
 					tag = if FFlagAXResetAvatarButton then "row auto-xy align-y-center radius-circle padding-x-large gap-xsmall size-0-1000" else "row auto-xy align-y-center radius-circle padding-x-large gap-xsmall size-0-1100",
 					ref = Ref,
-					onActivated = NextNode.onActivated,
+					onActivated = Buttons.onActivated,
 					onStateChanged = if FFlagAXRobuxBalanceAndPhotoboothButtonOverMedia then nil else UseResult,
 					backgroundStyle = if FFlagAXRobuxBalanceAndPhotoboothButtonOverMedia then UseTokensResult.Color.OverMedia.OverMedia_0 else UseBindingResult:map(function(p207)
 						-- upvalues: UseTokensResult (copy)
@@ -84810,7 +84813,7 @@ return table.freeze({
 					selection = {
 						Selectable = true,
 						SelectionImageObject = UseCursorResult,
-						NextSelectionLeft = NextNode.NextSelectionLeft
+						NextSelectionLeft = Buttons.NextSelectionLeft
 					}
 				}, {
 					RobuxBalanceIcon = Abm.createElement(AsR.Icon, {
@@ -84824,7 +84827,7 @@ return table.freeze({
 						tag = "auto-xy",
 						testId = "RobuxBalanceText",
 						LayoutOrder = 2,
-						Text = NextNode.text,
+						Text = Buttons.text,
 						textStyle = UseTokensResult.Color.Content.Emphasis,
 						fontStyle = UseTokensResult.Typography.LabelMedium,
 						selection = { Selectable = false }
@@ -154760,11 +154763,11 @@ return table.freeze({
 				-- upvalues: AWa (copy)
 				local config = { name = Default.name, attributes = Default.attributes }
 				
-				return AWa.List.map(p547.processChildren(Default, p547), function(NextNode)
+				return AWa.List.map(p547.processChildren(Default, p547), function(ClearAllButtonStyles)
 					-- upvalues: AWa (upval), config (copy)
 					return {
-						text = NextNode.text,
-						engineTags = AWa.List.join(NextNode.engineTags, { config })
+						text = ClearAllButtonStyles.text,
+						engineTags = AWa.List.join(ClearAllButtonStyles.engineTags, { config })
 					}
 				end)
 			end
@@ -154846,12 +154849,12 @@ return table.freeze({
 			
 			return function(p549, p550)
 				-- upvalues: AWa (copy), TextElement (copy)
-				return AWa.List.map(p550.processChildren(p549, p550), function(NextNode, LayoutOrder)
+				return AWa.List.map(p550.processChildren(p549, p550), function(ClearAllButtonStyles, LayoutOrder)
 					-- upvalues: TextElement (upval), p550 (copy)
 					return TextElement.new({
 						LayoutOrder = LayoutOrder,
-						EngineTags = NextNode.engineTags,
-						Text = NextNode.text,
+						EngineTags = ClearAllButtonStyles.engineTags,
+						Text = ClearAllButtonStyles.text,
 						fontStyle = p550.styles.fontStyle,
 						textStyle = p550.styles.textStyle
 					})
@@ -154881,12 +154884,12 @@ return table.freeze({
 				elseif EvaluateLinkBehaviorResult == AVW.Disable then
 					return AWp(AWa.Dictionary.join(p549, { name = "TEXT_SPAN" }), p550)
 				else
-					local MapResult = AWa.List.map(p550.processChildren(p549, p550), function(NextNode, LayoutOrder)
+					local MapResult = AWa.List.map(p550.processChildren(p549, p550), function(ClearAllButtonStyles, LayoutOrder)
 						-- upvalues: TextElement (upval), UnionResult (copy), AWa (upval), p550 (copy), config (copy)
 						return TextElement.new({
 							LayoutOrder = LayoutOrder,
-							EngineTags = if UnionResult.showUnderline then AWa.List.join({ { name = "u", attributes = {} } }, NextNode.engineTags) else NextNode.engineTags,
-							Text = NextNode.text,
+							EngineTags = if UnionResult.showUnderline then AWa.List.join({ { name = "u", attributes = {} } }, ClearAllButtonStyles.engineTags) else ClearAllButtonStyles.engineTags,
+							Text = ClearAllButtonStyles.text,
 							fontStyle = p550.styles.fontStyle,
 							textStyle = AWa.Dictionary.union(config.textStyle, UnionResult.textStyle)
 						})
@@ -191541,12 +191544,12 @@ return table.freeze({
 				return function(p598, p599)
 					-- upvalues: Bnv (upval), TextElement (upval), config (upval), LinkElement (upval), Callback (copy)
 					local Href = p598.attributes.href or ""
-					local MapResult = Bnv.List.map(p599.processChildren(p598, p599), function(NextNode, LayoutOrder)
+					local MapResult = Bnv.List.map(p599.processChildren(p598, p599), function(ClearAllButtonStyles, LayoutOrder)
 						-- upvalues: TextElement (upval), Bnv (upval), config (upval), p599 (copy)
 						return TextElement.new({
 							LayoutOrder = LayoutOrder,
-							EngineTags = Bnv.List.join({ config }, NextNode.engineTags),
-							Text = NextNode.text,
+							EngineTags = Bnv.List.join({ config }, ClearAllButtonStyles.engineTags),
+							Text = ClearAllButtonStyles.text,
 							fontStyle = p599.styles.fontStyle,
 							textStyle = p599.styles.textStyle
 						})
@@ -215348,11 +215351,11 @@ return table.freeze({
 						isOpen = UseStateResult,
 						items = BzV.useMemo(function()
 							-- upvalues: BzO (upval), p624 (copy), UseLocalizationResult (copy), IconName (upval), UseResult3 (copy)
-							return (BzO.List.join(BzO.List.map(p624.historyItems, function(NextNode)
+							return (BzO.List.join(BzO.List.map(p624.historyItems, function(ClearAllButtonStyles)
 								return {
-									id = NextNode.universeId,
-									text = NextNode.text,
-									icon = NextNode.icon
+									id = ClearAllButtonStyles.universeId,
+									text = ClearAllButtonStyles.text,
+									icon = ClearAllButtonStyles.icon
 								}
 							end), {
 								{
@@ -295302,7 +295305,7 @@ return table.freeze({
 			local ChO = Tbl1.loadModule("chO")
 			local BAW = Tbl1.loadModule("bAW")
 			
-			return BzV.memo(BzV.forwardRef(function(NextNode, Ref)
+			return BzV.memo(BzV.forwardRef(function(ClearAllButtonStyles, Ref)
 				-- upvalues: TeleportService (copy), ChO (copy), BzZ (copy), BzV (copy), View (copy), BAW (copy), Icon (copy), IconName (copy), IconSize (copy), Text (copy)
 				local ThirdPartyTeleportInfo, ThirdPartyTeleportInfo2 = TeleportService:GetThirdPartyTeleportInfo(false)
 				local ChOResult = ChO(ThirdPartyTeleportInfo2)
@@ -295328,12 +295331,12 @@ return table.freeze({
 						style = Foreground,
 						size = IconSize.Medium
 					}),
-					TeleportText = NextNode.text and BzV.createElement(Text, {
+					TeleportText = ClearAllButtonStyles.text and BzV.createElement(Text, {
 						tag = "auto-x size-0-full text-truncate-split text-label-medium",
 						LayoutOrder = 2,
-						Text = NextNode.text,
-						sizeConstraint = NextNode.textLimitWidth and {
-							MaxSize = Vector2.new(NextNode.textLimitWidth, UseTokensResult.Size.Size_1100)
+						Text = ClearAllButtonStyles.text,
+						sizeConstraint = ClearAllButtonStyles.textLimitWidth and {
+							MaxSize = Vector2.new(ClearAllButtonStyles.textLimitWidth, UseTokensResult.Size.Size_1100)
 						},
 						textStyle = Foreground
 					})
@@ -344149,11 +344152,11 @@ return table.freeze({
 				})
 			end
 			
-			local function renderViewProfileLink(NextNode, LayoutOrder)
+			local function renderViewProfileLink(Buttons, LayoutOrder)
 				-- upvalues: CKV (copy), CLW (copy), FFlagLuaAppAddTestIdsForArrow (copy)
 				return CKV.createElement(CLW, {
-					text = NextNode.text,
-					onActivated = NextNode.onActivated,
+					text = Buttons.text,
+					onActivated = Buttons.onActivated,
 					LayoutOrder = LayoutOrder,
 					testId = if FFlagLuaAppAddTestIdsForArrow then "--build-join-card-action-ViewProfile" else nil
 				})
@@ -344769,13 +344772,13 @@ return table.freeze({
 						inputSize = InputSize.Medium,
 						width = UDim.new(1, 0),
 						text = Credentials.localized[UserCtaAction.ViewProfile],
-						render = function(NextNode, LayoutOrder)
+						render = function(Buttons, LayoutOrder)
 							-- upvalues: CKV (upval), FFlagSocialCarouselBuildPresence (upval), CLW (upval), ViewProfileLink (upval), ViewProfileSourceValues (upval), FFlagLuaAppAddTestIdsForArrow (upval)
 							return CKV.createElement(if FFlagSocialCarouselBuildPresence then CLW else ViewProfileLink, {
-								text = NextNode.text,
+								text = Buttons.text,
 								onActivated = function()
-									-- upvalues: NextNode (copy), ViewProfileSourceValues (upval)
-									NextNode.onActivated(ViewProfileSourceValues.ViewProfileButton)
+									-- upvalues: Buttons (copy), ViewProfileSourceValues (upval)
+									Buttons.onActivated(ViewProfileSourceValues.ViewProfileButton)
 								end,
 								LayoutOrder = LayoutOrder,
 								testId = if FFlagLuaAppAddTestIdsForArrow then "--game-join-card-action-ViewProfile" else nil
@@ -352653,16 +352656,16 @@ return table.freeze({
 				return Count
 			end
 			
-			local function formatString(NextNode)
+			local function formatString(ClearAllButtonStyles)
 				-- upvalues: EnableNotificationStyledTextUtf16Offsets (copy), config (copy), Text (copy), utf16IndexToCodepointIndex (copy)
 				if EnableNotificationStyledTextUtf16Offsets then
-					local Text2 = NextNode.text
+					local Text2 = ClearAllButtonStyles.text
 					local Length = utf8.len(Text2)
 					
 					if Length == nil then
 						return Text2
 					end
-					local StyledElements = NextNode.styledElements
+					local StyledElements = ClearAllButtonStyles.styledElements
 					local List = {
 						{ Position = 0, ReferenceCount = 0, Format = "highlight" },
 						{
@@ -352717,14 +352720,14 @@ return table.freeze({
 					end
 					return Text.Trim(Text4)
 				else
-					local Text1 = NextNode.text .. " "
-					local StyledElements = NextNode.styledElements
+					local Text1 = ClearAllButtonStyles.text .. " "
+					local StyledElements = ClearAllButtonStyles.styledElements
 					local List = {
 						{ Position = 0, ReferenceCount = 0, Format = "highlight" },
 						{
 							ReferenceCount = 0,
 							Format = "highlight",
-							Position = utf8.len(NextNode.text)
+							Position = utf8.len(ClearAllButtonStyles.text)
 						}
 					}
 					
@@ -369245,7 +369248,7 @@ return table.freeze({
 			return function(p949)
 				-- upvalues: Dcl (copy), UseDesignTokensFunction (copy), UseTokensFunction (copy), Dbm (copy), View (copy), Icon (copy), IconSize (copy), IconVariant (copy), Text (copy)
 				local DclResult = Dcl(p949.profileInsightIconItems)
-				local UseResult = Dbm.useCallback(function(NextNode, LayoutOrder)
+				local UseResult = Dbm.useCallback(function(ClearAllButtonStyles, LayoutOrder)
 					-- upvalues: Dbm (upval), View (upval), Icon (upval), IconSize (upval), IconVariant (upval), Text (upval)
 					return Dbm.createElement(View, {
 						tag = "auto-xy size-0 row align-y-center gap-xsmall padding-x-xsmall",
@@ -369253,14 +369256,14 @@ return table.freeze({
 					}, {
 						Icon = Dbm.createElement(Icon, {
 							LayoutOrder = 1,
-							name = NextNode.icon,
+							name = ClearAllButtonStyles.icon,
 							size = IconSize.XSmall,
 							variant = IconVariant.Filled
 						}),
 						Text = Dbm.createElement(Text, {
 							tag = "auto-xy size-0 text-align-x-left text-truncate-end text-body-medium",
 							LayoutOrder = 2,
-							Text = NextNode.text
+							Text = ClearAllButtonStyles.text
 						})
 					})
 				end, { UseDesignTokensFunction(), (UseTokensFunction()) })
@@ -379195,30 +379198,30 @@ return table.freeze({
 				return if p972 < 0.6 then math.lerp(0.55, 1, easeOut(p972 / 0.6)) else 1
 			end
 			
-			local function CountText(NextNode)
+			local function CountText(ClearAllButtonStyles)
 				-- upvalues: UseTokensFunction (copy), DgL (copy), DgJ (copy), Text (copy), getPopScale (copy), easeOut (copy)
 				local Default = UseTokensFunction().Color.Content.Default
-				local UseAnimatedBindingResult, UseAnimatedBindingResult2 = DgL.useAnimatedBinding(if NextNode.isAnimated then 0 else 1)
+				local UseAnimatedBindingResult, UseAnimatedBindingResult2 = DgL.useAnimatedBinding(if ClearAllButtonStyles.isAnimated then 0 else 1)
 				DgJ.useLayoutEffect(function()
-					-- upvalues: NextNode (copy), UseAnimatedBindingResult2 (copy), DgL (upval)
-					if NextNode.isAnimated then
+					-- upvalues: ClearAllButtonStyles (copy), UseAnimatedBindingResult2 (copy), DgL (upval)
+					if ClearAllButtonStyles.isAnimated then
 						UseAnimatedBindingResult2(DgL.ease(1, { duration = 0.24 }))
 					end
-				end, { NextNode.isAnimated })
+				end, { ClearAllButtonStyles.isAnimated })
 				
 				return DgJ.createElement(Text, {
 					tag = "auto-xy text-label-small content-default",
 					LayoutOrder = 2,
-					Text = NextNode.text,
-					scale = if NextNode.isAnimated then UseAnimatedBindingResult:map(getPopScale) else nil,
-					textStyle = if NextNode.isAnimated then UseAnimatedBindingResult:map(function(p972: number)
+					Text = ClearAllButtonStyles.text,
+					scale = if ClearAllButtonStyles.isAnimated then UseAnimatedBindingResult:map(getPopScale) else nil,
+					textStyle = if ClearAllButtonStyles.isAnimated then UseAnimatedBindingResult:map(function(p972: number)
 						-- upvalues: Default (copy), easeOut (upval)
 						return {
 							Color3 = Default.Color3,
 							Transparency = 1 - (1 - (Default.Transparency or 0)) * (if p972 < 0.6 then math.lerp(0.55, 1, easeOut(p972 / 0.6)) else 1)
 						}
 					end) else nil,
-					testId = NextNode.testId
+					testId = ClearAllButtonStyles.testId
 				})
 			end
 			
@@ -425340,13 +425343,13 @@ return table.freeze({
 					getLink = SessionScopedSignal1,
 					getTimestamp = SessionScopedSignal3,
 					getUpdateRequested = SessionScopedSignal4,
-					processSiteAlertInfoPayload = function(NextNode)
+					processSiteAlertInfoPayload = function(PollContext)
 						-- upvalues: DBN (upval), SessionScopedSignal2 (copy), SessionScopedSignal2_1 (copy), SessionScopedSignal2_2 (copy), SessionScopedSignal2_3 (copy)
 						DBN.batch(function()
-							-- upvalues: SessionScopedSignal2 (upval), NextNode (copy), SessionScopedSignal2_1 (upval), SessionScopedSignal2_2 (upval), SessionScopedSignal2_3 (upval)
-							SessionScopedSignal2(NextNode.visible and NextNode.text or nil)
-							SessionScopedSignal2_1(NextNode.visible and NextNode.link or nil)
-							SessionScopedSignal2_2(NextNode.timestamp or nil)
+							-- upvalues: SessionScopedSignal2 (upval), PollContext (copy), SessionScopedSignal2_1 (upval), SessionScopedSignal2_2 (upval), SessionScopedSignal2_3 (upval)
+							SessionScopedSignal2(PollContext.visible and PollContext.text or nil)
+							SessionScopedSignal2_1(PollContext.visible and PollContext.link or nil)
+							SessionScopedSignal2_2(PollContext.timestamp or nil)
 							SessionScopedSignal2_3(false)
 						end)
 					end,
@@ -443694,7 +443697,7 @@ return table.freeze({
 			local DLb = Tbl1.loadModule("dLb")
 			local FFlagSafetyResourceBannerTelemetry = Tbl1.loadModule("dGc").FFlagSafetyResourceBannerTelemetry
 			
-			return function(NextNode)
+			return function(ClearAllButtonStyles)
 				-- upvalues: UseStyleFunction (copy), UseSelectorFunction (copy), DHq (copy), DGb (copy), UseRoactServiceFunction (copy), AppLinking (copy), ExtractAndStyleRichTextLinksFunction (copy), UseDispatchFunction (copy), FFlagSafetyResourceBannerTelemetry (copy), DLb (copy), Signal (copy), UseImpressionsTaggerFunction (copy), SafetyResourceBannerAction (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), CloseCentralOverlayFunction (copy), NormalizeFontFaceFunction (copy), ScreenSizeImpressionsDetector (copy)
 				local UseStyleResult = UseStyleFunction()
 				local UseStyleResultFont = UseStyleResult.Font
@@ -443711,17 +443714,17 @@ return table.freeze({
 				end
 				
 				local PageSideMargin = UseStateResult.X and DGb.getPageSideMargin(UseStateResult.X) or 0
-				local SidePadding = NextNode.sidePadding or PageSideMargin
+				local SidePadding = ClearAllButtonStyles.sidePadding or PageSideMargin
 				local UseRoactServiceResult = UseRoactServiceFunction(AppLinking)
 				local UseMemoResult = DHq.useMemo(function()
-					-- upvalues: ExtractAndStyleRichTextLinksFunction (upval), NextNode (copy)
-					local ExtractAndStyleRichTextLinksResult, ExtractAndStyleRichTextLinksResult2 = ExtractAndStyleRichTextLinksFunction(NextNode.text)
+					-- upvalues: ExtractAndStyleRichTextLinksFunction (upval), ClearAllButtonStyles (copy)
+					local ExtractAndStyleRichTextLinksResult, ExtractAndStyleRichTextLinksResult2 = ExtractAndStyleRichTextLinksFunction(ClearAllButtonStyles.text)
 					
 					return {
 						link = if #ExtractAndStyleRichTextLinksResult > 0 then ExtractAndStyleRichTextLinksResult[1] else nil,
 						styledText = ExtractAndStyleRichTextLinksResult2
 					}
-				end, { NextNode.text })
+				end, { ClearAllButtonStyles.text })
 				local UseDispatchResult = UseDispatchFunction()
 				local v337 = nil
 				local UseRefResult = nil
@@ -443729,10 +443732,10 @@ return table.freeze({
 				local SafetyResourceBannerName: string? = nil
 				
 				if FFlagSafetyResourceBannerTelemetry then
-					v337 = DLb(NextNode.safetyResourceTelemetry, UseMemoResult.link)
+					v337 = DLb(ClearAllButtonStyles.safetyResourceTelemetry, UseMemoResult.link)
 					UseRefResult = DHq.useRef(nil)
 					UseRefResult1 = DHq.useRef(Signal.new())
-					local SafetyResourceTelemetry = NextNode.safetyResourceTelemetry
+					local SafetyResourceTelemetry = ClearAllButtonStyles.safetyResourceTelemetry
 					
 					if SafetyResourceTelemetry and UseMemoResult.link then
 						SafetyResourceBannerName = `SafetyResourceBanner_{SafetyResourceTelemetry.textFilterRequestId}_{SafetyResourceTelemetry.surface}`
@@ -478281,16 +478284,16 @@ return table.freeze({
 					for i, autocompleteTerm in AutocompleteTerms do
 						table.insert(List, autocompleteTerm)
 					end
-					for i, NextNode in List do
-						function NextNode.onActivate()
-							-- upvalues: UseResult7 (upval), NextNode (copy), i (copy)
-							UseResult7(NextNode.text, NextNode.type, i)
+					for i, ClearAllButtonStyles in List do
+						function ClearAllButtonStyles.onActivate()
+							-- upvalues: UseResult7 (upval), ClearAllButtonStyles (copy), i (copy)
+							UseResult7(ClearAllButtonStyles.text, ClearAllButtonStyles.type, i)
 						end
 						
-						if NextNode.type == Eex.Recent then
-							function NextNode.onRemove()
-								-- upvalues: UseResult2 (upval), NextNode (copy), i (copy)
-								UseResult2(NextNode.text, i)
+						if ClearAllButtonStyles.type == Eex.Recent then
+							function ClearAllButtonStyles.onRemove()
+								-- upvalues: UseResult2 (upval), ClearAllButtonStyles (copy), i (copy)
+								UseResult2(ClearAllButtonStyles.text, i)
 							end
 						end
 					end
@@ -480501,16 +480504,16 @@ return table.freeze({
 			local EgR = Tbl1.loadModule("egR")
 			local _ = Tbl1.loadModule("egO")
 			
-			return function(Frame)
+			return function(Buttons)
 				-- upvalues: EgR (copy), Ega (copy)
 				return Ega.createElement(EgR.Button, {
-					text = Frame.text or "Save",
-					isDisabled = Frame.disabled,
+					text = Buttons.text or "Save",
+					isDisabled = Buttons.disabled,
 					size = EgR.Enums.InputSize.Medium,
-					variant = if Frame.disabled then EgR.Enums.ButtonVariant.Standard else EgR.Enums.ButtonVariant.Emphasis,
-					onActivated = Frame.onActivated,
+					variant = if Buttons.disabled then EgR.Enums.ButtonVariant.Standard else EgR.Enums.ButtonVariant.Emphasis,
+					onActivated = Buttons.onActivated,
 					width = UDim.new(0, EgR.Hooks.useTokens().Size.Size_2300),
-					LayoutOrder = Frame.LayoutOrder
+					LayoutOrder = Buttons.LayoutOrder
 				})
 			end
 		end
@@ -536673,7 +536676,7 @@ return table.freeze({
 				submit = "Feature.Moments.Action.Submit"
 			}
 			
-			local function FeedbackInput(NextNode)
+			local function FeedbackInput(ClearAllButtonStyles)
 				-- upvalues: ELR (copy), View (copy), TextArea (copy)
 				local UseRefResult = ELR.useRef(nil)
 				ELR.useEffect(function()
@@ -536690,9 +536693,9 @@ return table.freeze({
 						label = "",
 						numLines = 4,
 						testId = "moments-not-interested-other-textarea",
-						placeholder = NextNode.placeholder,
-						text = NextNode.text,
-						onChanged = NextNode.onChanged,
+						placeholder = ClearAllButtonStyles.placeholder,
+						text = ClearAllButtonStyles.text,
+						onChanged = ClearAllButtonStyles.onChanged,
 						width = UDim.new(1, 0),
 						textBoxRef = UseRefResult
 					})
@@ -569653,10 +569656,10 @@ return table.freeze({
 				-- upvalues: FireAnalyticsEventFunction (copy), EventNames (copy), FFlagMomentsPostFeedbackResultCards (copy)
 				local Copy = table.clone(Tbl)
 				
-				function Copy.triggerToast(NextNode)
+				function Copy.triggerToast(ClearAllButtonStyles)
 					-- upvalues: p1447 (copy), p1444 (copy), p1442 (copy), Tbl (copy), p1443 (copy), FireAnalyticsEventFunction (upval), EventNames (upval), p1448 (copy), FFlagMomentsPostFeedbackResultCards (upval), p1445 (copy), p1446 (copy)
-					if p1447 == nil or NextNode.title ~= p1444 or not p1442() then
-						return if FFlagMomentsPostFeedbackResultCards and NextNode.title == p1445 and NextNode.text == p1446 and p1442() then 0 else Tbl.triggerToast(NextNode)
+					if p1447 == nil or ClearAllButtonStyles.title ~= p1444 or not p1442() then
+						return if FFlagMomentsPostFeedbackResultCards and ClearAllButtonStyles.title == p1445 and ClearAllButtonStyles.text == p1446 and p1442() then 0 else Tbl.triggerToast(ClearAllButtonStyles)
 					else
 						local TriggerToastResult = Tbl.triggerToast({
 							text = "",
@@ -569793,10 +569796,10 @@ return table.freeze({
 								})
 								ToastStore = table.clone(EPwResult)
 								
-								function ToastStore.triggerToast(NextNode)
+								function ToastStore.triggerToast(ClearAllButtonStyles)
 									-- upvalues: PostingSnackbar (copy), PublishingTitle (copy), HasPendingRecordFunction (copy), EPwResult (copy), SetPostingSnackbarIdFunction (copy), FireAnalyticsEventFunction (upval), EventNames (upval), FdWResult (copy), FFlagMomentsPostFeedbackResultCards (upval), FailedTitle (copy), FailedBody (copy)
-									if PostingSnackbar == nil or NextNode.title ~= PublishingTitle or not HasPendingRecordFunction() then
-										return if FFlagMomentsPostFeedbackResultCards and NextNode.title == FailedTitle and NextNode.text == FailedBody and HasPendingRecordFunction() then 0 else EPwResult.triggerToast(NextNode)
+									if PostingSnackbar == nil or ClearAllButtonStyles.title ~= PublishingTitle or not HasPendingRecordFunction() then
+										return if FFlagMomentsPostFeedbackResultCards and ClearAllButtonStyles.title == FailedTitle and ClearAllButtonStyles.text == FailedBody and HasPendingRecordFunction() then 0 else EPwResult.triggerToast(ClearAllButtonStyles)
 									else
 										local TriggerToastResult = EPwResult.triggerToast({
 											text = "",
@@ -584580,12 +584583,12 @@ return table.freeze({
 				})
 			end
 			
-			local function SectionHeading(Frame)
+			local function SectionHeading(ClearAllButtonStyles)
 				-- upvalues: ELR (copy), Text (copy)
 				return ELR.createElement(Text, {
 					tag = "auto-xy text-heading-small content-emphasis",
-					LayoutOrder = Frame.LayoutOrder,
-					Text = Frame.text
+					LayoutOrder = ClearAllButtonStyles.LayoutOrder,
+					Text = ClearAllButtonStyles.text
 				})
 			end
 			
@@ -587070,15 +587073,15 @@ return table.freeze({
 				local Elements = {}
 				local UseStateResult, UseStateResult2 = Dlz.useState(DefaultValue or "")
 				
-				for i, NextNode in pairs(UseMemoResult) do
+				for i, ClearAllButtonStyles in pairs(UseMemoResult) do
 					local UseStateResult1, UseStateResult2_1 = Dlz.useState(false)
 					local UseResult = Dlz.useCallback(function()
-						-- upvalues: UseStateResult2 (copy), NextNode (copy), Callback (copy), Callback1 (copy), p1488 (copy), UseStateResult2_1 (copy)
-						UseStateResult2(NextNode.value)
-						Callback(NextNode.value, NextNode.text)
+						-- upvalues: UseStateResult2 (copy), ClearAllButtonStyles (copy), Callback (copy), Callback1 (copy), p1488 (copy), UseStateResult2_1 (copy)
+						UseStateResult2(ClearAllButtonStyles.value)
+						Callback(ClearAllButtonStyles.value, ClearAllButtonStyles.text)
 						
 						if Callback1 then
-							Callback1(p1488[NextNode.value])
+							Callback1(p1488[ClearAllButtonStyles.value])
 						end
 						UseStateResult2_1(true)
 					end, { Callback, Callback1, UseStateResult2_1 })
@@ -587104,13 +587107,13 @@ return table.freeze({
 								PaddingBottom = UDim.new(0, 10)
 							}),
 							Button = Dlz.createElement(InputLabel, {
-								Text = NextNode.text,
+								Text = ClearAllButtonStyles.text,
 								textStyle = if UseStateResult1 then UseTokensResult.Color.Content.Emphasis else UseTokensResult.Color.Content.Default,
 								onActivated = UseResult,
 								onHover = UseStateResult2_1,
 								size = InputLabelSize.Medium
 							}),
-							Icon = if NextNode.value == UseStateResult then Dlz.createElement(Icon, {
+							Icon = if ClearAllButtonStyles.value == UseStateResult then Dlz.createElement(Icon, {
 								name = "icons/status/success_small",
 								size = IconSize.Small
 							}) else nil
@@ -590438,18 +590441,18 @@ return table.freeze({
 				return if Flag then SSes else nil
 			end
 			
-			local function buildResponse(p1491, NextNode)
+			local function buildResponse(p1491, ClearAllButtonStyles)
 				-- upvalues: FjY (copy), FFlagInlineSurveyChoiceTextEntry (copy), buildChoiceTexts (copy)
 				if p1491.type == FjY.Text then
-					local SS = (NextNode.text or ""):gsub("^%s*(.-)%s*$", "%1")
+					local SS = (ClearAllButtonStyles.text or ""):gsub("^%s*(.-)%s*$", "%1")
 					
 					return if SS == "" then nil else { text = SS }
 				else
-					local ChoiceIds = NextNode.choiceIds or {}
+					local ChoiceIds = ClearAllButtonStyles.choiceIds or {}
 					
 					return if #ChoiceIds == 0 then nil else {
 						choiceIds = ChoiceIds,
-						choiceTexts = if FFlagInlineSurveyChoiceTextEntry then buildChoiceTexts(NextNode) else nil
+						choiceTexts = if FFlagInlineSurveyChoiceTextEntry then buildChoiceTexts(ClearAllButtonStyles) else nil
 					}
 				end
 			end
@@ -594654,19 +594657,19 @@ return table.freeze({
 						DetailsContainer = Dlz.createElement(View, {
 							tag = "col gap-medium size-full-0 auto-y",
 							LayoutOrder = 3
-						}, FiS.map(p1504.details, function(NextNode)
+						}, FiS.map(p1504.details, function(ClearAllButtonStyles)
 							-- upvalues: Dlz (upval), View (upval), Fla (upval)
 							return Dlz.createElement(View, { tag = "col gap-xsmall size-full-0 auto-y" }, {
 								Heading = Dlz.createElement(Fla, {
 									tag = "size-full-0 auto-y text-body-medium",
 									layoutOrder = 1,
-									input = NextNode.heading,
+									input = ClearAllButtonStyles.heading,
 									fontStyle = { Font = Enum.Font.BuilderSansBold }
 								}),
 								Text = Dlz.createElement(Fla, {
 									tag = "size-full-0 auto-y text-body-medium",
 									layoutOrder = 2,
-									input = NextNode.text
+									input = ClearAllButtonStyles.text
 								})
 							})
 						end)),
@@ -673901,16 +673904,16 @@ return table.freeze({
 				end
 			}
 			
-			local function formatString(NextNode): string
+			local function formatString(ClearAllButtonStyles): string
 				-- upvalues: config (copy)
-				local Text: string = NextNode.text
-				local StyledElements = NextNode.styledElements
+				local Text: string = ClearAllButtonStyles.text
+				local StyledElements = ClearAllButtonStyles.styledElements
 				local List = {
 					{ Position = 0, ReferenceCount = 0, Format = "highlight" },
 					{
 						ReferenceCount = 0,
 						Format = "highlight",
-						Position = #NextNode.text
+						Position = #ClearAllButtonStyles.text
 					}
 				}
 				
@@ -738852,10 +738855,10 @@ return table.freeze({
 				text = GYb.optional(GYb.match(".+")),
 				textKey = GYb.optional(GYb.match(".+")),
 				textKeyParameters = GYb.optional(GYb.table)
-			}), function(NextNode)
-				if not NextNode.text and not NextNode.textKey then
+			}), function(ClearAllButtonStyles)
+				if not ClearAllButtonStyles.text and not ClearAllButtonStyles.textKey then
 					return false, "textElement must have at least one of 'text' or 'textKey'"
-				elseif NextNode.textKeyParameters and not NextNode.textKey then
+				elseif ClearAllButtonStyles.textKeyParameters and not ClearAllButtonStyles.textKey then
 					return false, "textKeyParameters requires textKey to be present"
 				else
 					return true, ""
@@ -739705,12 +739708,12 @@ return table.freeze({
 						-- upvalues: UseMemoResult (copy), GYe (upval), Translations (copy), GXL (upval), Constants (upval), HttpService (upval), GXG (upval), GYp (upval)
 						local Elements = {}
 						
-						for LayoutOrder, NextNode in UseMemoResult do
-							if NextNode.type == "text" then
-								local Text = NextNode.text
+						for LayoutOrder, ClearAllButtonStyles in UseMemoResult do
+							if ClearAllButtonStyles.type == "text" then
+								local Text = ClearAllButtonStyles.text
 								
-								if GYe and NextNode.textKey then
-									local Translation = Translations[NextNode.textKey .. "_" .. NextNode.labelKey]
+								if GYe and ClearAllButtonStyles.textKey then
+									local Translation = Translations[ClearAllButtonStyles.textKey .. "_" .. ClearAllButtonStyles.labelKey]
 									
 									if Translation and Translation ~= "" then
 										Text = Translation
@@ -739718,16 +739721,16 @@ return table.freeze({
 										GXL({
 											eventType = Constants.EVENT_TYPES.MissingTranslation,
 											additionalInfo = HttpService:JSONEncode({
-												key = NextNode.textKey,
-												params = NextNode.textKeyParameters
+												key = ClearAllButtonStyles.textKey,
+												params = ClearAllButtonStyles.textKeyParameters
 											})
 										})
-										Text = NextNode.textKey
+										Text = ClearAllButtonStyles.textKey
 									end
 								end
 								table.insert(Elements, GXG.createElement(GYp, {
-									fieldLabel = Translations[NextNode.labelKey],
-									fieldValue = if GYe then Text else NextNode.text,
+									fieldLabel = Translations[ClearAllButtonStyles.labelKey],
+									fieldValue = if GYe then Text else ClearAllButtonStyles.text,
 									layoutOrder = LayoutOrder
 								}))
 							end
@@ -764646,11 +764649,11 @@ return table.freeze({
 					body = GetDeepValueFunction(p1823, "modal_layout.body.text"),
 					isDismissable = GetDeepValueFunction(p1823, "modal_layout.dismissible"),
 					labelItems = LabelItems,
-					buttons = ClJ.List.filterMap(ModalLayoutButtons, function(NextNode)
+					buttons = ClJ.List.filterMap(ModalLayoutButtons, function(ClearAllButtonStyles)
 						-- upvalues: config1 (upval)
-						local Entry = if NextNode.action and NextNode.action.type then config1[NextNode.action.type] else nil
+						local Entry = if ClearAllButtonStyles.action and ClearAllButtonStyles.action.type then config1[ClearAllButtonStyles.action.type] else nil
 						
-						return if Entry and NextNode.text then { text = NextNode.text, action = Entry } else nil
+						return if Entry and ClearAllButtonStyles.text then { text = ClearAllButtonStyles.text, action = Entry } else nil
 					end)
 				})
 			end
@@ -767018,21 +767021,21 @@ return table.freeze({
 				}) else nil
 			end
 			
-			local function GameStat(Frame)
+			local function GameStat(ClearAllButtonStyles)
 				-- upvalues: CnI (copy), View (copy), Icon (copy), IconSize (copy), Text (copy)
 				return CnI.createElement(View, {
 					tag = "row align-y-center gap-xsmall auto-xy",
-					LayoutOrder = Frame.LayoutOrder
+					LayoutOrder = ClearAllButtonStyles.LayoutOrder
 				}, {
 					Icon = CnI.createElement(Icon, {
 						LayoutOrder = 1,
-						name = Frame.icon,
+						name = ClearAllButtonStyles.icon,
 						size = IconSize.Small
 					}),
 					Text = CnI.createElement(Text, {
 						tag = "auto-xy text-body-small content-default",
 						LayoutOrder = 2,
-						Text = Frame.text
+						Text = ClearAllButtonStyles.text
 					})
 				})
 			end
@@ -797490,12 +797493,12 @@ return table.freeze({
 						AutomaticSize = Enum.AutomaticSize.Y
 					}, {
 						MonthMenu = ReactModule.createElement(ContextualMenu, {
-							buttonProps = DashModule.map(list, function(NextNode)
+							buttonProps = DashModule.map(list, function(ClearAllButtonStyles)
 								-- upvalues: UseStateResult2 (upval), p1871 (upval), UseStateResult2_1 (upval), UseStateResult (upval)
-								local Key = NextNode.key
+								local Key = ClearAllButtonStyles.key
 								
 								return {
-									text = NextNode.text,
+									text = ClearAllButtonStyles.text,
 									onActivated = function()
 										-- upvalues: UseStateResult2 (upval), Key (copy), p1871 (upval), UseStateResult2_1 (upval)
 										UseStateResult2(Key)
@@ -806333,7 +806336,7 @@ return table.freeze({
 					})
 				end
 				
-				local NextNode = GPj.getUseOtherSignInOptions()(ExcludeExternalIdentityOtherSignInOptions, function()
+				local ClearAllButtonStyles = GPj.getUseOtherSignInOptions()(ExcludeExternalIdentityOtherSignInOptions, function()
 					-- upvalues: UseDispatchResult (copy), Ezy (upval)
 					UseDispatchResult(Ezy({ HttpError = Enum.HttpError.OK }))
 				end, {
@@ -806369,7 +806372,7 @@ return table.freeze({
 					modalField = EventStreamConstants.Field.LoginOtherSignInOptionsModal
 				})
 				
-				return if NextNode == nil then nil else ReactModule.createElement(ReactModule.Fragment, nil, {
+				return if ClearAllButtonStyles == nil then nil else ReactModule.createElement(ReactModule.Fragment, nil, {
 					OtherSignInOptionsPadding = ReactModule.createElement("Frame", {
 						BackgroundTransparency = 1,
 						Size = UDim2.new(1, 0, 0, UseDesignTokensResult.LuaApps.LoginView.loginContentsPadding),
@@ -806379,12 +806382,12 @@ return table.freeze({
 						testId = "--auth-login-button-other-sign-in-options",
 						variant = if FXJ then ButtonVariant.Standard else ButtonVariant.Subtle,
 						size = ButtonSize.Large,
-						text = NextNode.text,
-						onActivated = NextNode.open,
+						text = ClearAllButtonStyles.text,
+						onActivated = ClearAllButtonStyles.open,
 						width = UDim.new(1, 0),
 						LayoutOrder = Frame.LayoutOrder + 1
 					}),
-					OtherSignInOptionsDialog = NextNode.dialog
+					OtherSignInOptionsDialog = ClearAllButtonStyles.dialog
 				})
 			end
 		end
@@ -839491,19 +839494,42 @@ return table.freeze({
 			}
 		end
 		
+		function Tbl1.iCI()
+			-- upvalues: Tbl1 (ref)
+			local CnI = Tbl1.loadModule("cnI")
+			local HKI = Tbl1.loadModule("hKI")
+			local UseSelectorFunction = Tbl1.loadModule("frs").Hooks.RoactRodux.useSelector
+			
+			return {
+				computeTopInset = function(p1907: number, p1908: number): number
+					return math.max(0, p1907) + math.max(0, p1908)
+				end,
+				useTopInset = function()
+					-- upvalues: UseSelectorFunction (copy), HKI (copy), CnI (copy)
+					local UseSelectorResult = UseSelectorFunction(function(p1907)
+						return if p1907.GlobalGuiInset then p1907.GlobalGuiInset.top else 0
+					end)
+					local UseDeviceInsetsResult = HKI.useDeviceInsets()
+					
+					return CnI.useMemo(function(): number
+						-- upvalues: UseSelectorResult (copy), UseDeviceInsetsResult (copy)
+						return math.max(0, UseSelectorResult) + math.max(0, UseDeviceInsetsResult.top)
+					end, { UseSelectorResult, UseDeviceInsetsResult.top })
+				end
+			}
+		end
+		
 		function Tbl1.iCD()
 			-- upvalues: Tbl1 (ref)
 			local CnI = Tbl1.loadModule("cnI")
-			local UseSelectorFunction = Tbl1.loadModule("frs").Hooks.RoactRodux.useSelector
 			local ICE = Tbl1.loadModule("iCE")
 			local UseKeyboardInsetFunction = Tbl1.loadModule("iCH").useKeyboardInset
+			local UseTopInsetFunction = Tbl1.loadModule("iCI").useTopInset
 			
 			return function(p1907)
-				-- upvalues: UseKeyboardInsetFunction (copy), UseSelectorFunction (copy), CnI (copy), ICE (copy)
+				-- upvalues: UseKeyboardInsetFunction (copy), UseTopInsetFunction (copy), CnI (copy), ICE (copy)
 				local UseKeyboardInsetResult = UseKeyboardInsetFunction()
-				local UseSelectorResult = UseSelectorFunction(function(p1908)
-					return if p1908.GlobalGuiInset then p1908.GlobalGuiInset.top else 0
-				end)
+				local UseTopInsetResult = UseTopInsetFunction()
 				local UseStateResult, UseStateResult2 = CnI.useState(nil)
 				
 				return CnI.createElement(ICE, {
@@ -839511,14 +839537,14 @@ return table.freeze({
 					onToggle = p1907.onToggle,
 					displayOrder = p1907.displayOrder,
 					keyboardInset = UseKeyboardInsetResult.keyboardInset,
-					topInset = UseSelectorResult,
+					topInset = UseTopInsetResult,
 					dragInputTarget = UseStateResult,
 					onDragInputTarget = UseStateResult2
 				})
 			end
 		end
 		
-		function Tbl1.iCJ()
+		function Tbl1.iCK()
 			-- upvalues: Tbl1 (ref)
 			local CnI = Tbl1.loadModule("cnI")
 			local EbK = Tbl1.loadModule("ebK")
@@ -839700,7 +839726,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iCK()
+		function Tbl1.iCL()
 			-- upvalues: Tbl1 (ref)
 			local UserInputService = game:GetService("UserInputService")
 			local CnI = Tbl1.loadModule("cnI")
@@ -839771,12 +839797,11 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iCI()
+		function Tbl1.iCJ()
 			-- upvalues: Tbl1 (ref)
 			local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 			local CnI = Tbl1.loadModule("cnI")
 			local HUk = Tbl1.loadModule("hUk")
-			local UseSelectorFunction = Tbl1.loadModule("frs").Hooks.RoactRodux.useSelector
 			local UseLocalUserIdFunction = Tbl1.loadModule("hHL").useLocalUserId
 			local Idl = Tbl1.loadModule("idl")
 			local HKs = Tbl1.loadModule("hKs")
@@ -839785,20 +839810,19 @@ return table.freeze({
 			local Idv = Tbl1.loadModule("idv")
 			local FrI = Tbl1.loadModule("frI")
 			local GetChatEntryConfigStoreFunction = Tbl1.loadModule("HF").Stores.GetChatEntryConfigStore
-			local ICJ = Tbl1.loadModule("iCJ")
-			local UseKeyboardInsetFunction = Tbl1.loadModule("iCH").useKeyboardInset
 			local ICK = Tbl1.loadModule("iCK")
+			local UseKeyboardInsetFunction = Tbl1.loadModule("iCH").useKeyboardInset
+			local UseTopInsetFunction = Tbl1.loadModule("iCI").useTopInset
+			local ICL = Tbl1.loadModule("iCL")
 			
 			return function(p1907)
-				-- upvalues: UseLocalUserIdFunction (copy), Idv (copy), RbxAnalyticsService (copy), ICK (copy), UseKeyboardInsetFunction (copy), UseSelectorFunction (copy), CnI (copy), FrI (copy), GetChatEntryConfigStoreFunction (copy), CnH (copy), ICJ (copy), HUk (copy), HapticFeedbackConfig (copy), Idl (copy), HKs (copy)
+				-- upvalues: UseLocalUserIdFunction (copy), Idv (copy), RbxAnalyticsService (copy), ICL (copy), UseKeyboardInsetFunction (copy), UseTopInsetFunction (copy), CnI (copy), FrI (copy), GetChatEntryConfigStoreFunction (copy), CnH (copy), ICK (copy), HUk (copy), HapticFeedbackConfig (copy), Idl (copy), HKs (copy)
 				local UseLocalUserIdResult = UseLocalUserIdFunction()
 				local IdvResult = Idv()
 				local PlaySessionId = RbxAnalyticsService:GetPlaySessionId()
-				local ICKResult = ICK({ userId = p1907.userId, onClose = p1907.onClose })
+				local ICLResult = ICL({ userId = p1907.userId, onClose = p1907.onClose })
 				local UseKeyboardInsetResult = UseKeyboardInsetFunction()
-				local UseSelectorResult = UseSelectorFunction(function(p1908)
-					return if p1908.GlobalGuiInset then p1908.GlobalGuiInset.top else 0
-				end)
+				local UseTopInsetResult = UseTopInsetFunction()
 				local UseStateResult, UseStateResult2 = CnI.useState(nil)
 				local UseSignalStateResult = FrI.useSignalState(GetChatEntryConfigStoreFunction().getAllowPinChat)
 				local OnCollapseFunction = p1907.onCollapse
@@ -839823,28 +839847,28 @@ return table.freeze({
 						end, { IdvResult, UseLocalUserIdResult, PlaySessionId })
 					}, {
 						content = CnI.createElement(HUk.InteractionFeedbackContext.Provider, { value = HapticFeedbackConfig }, {
-							content = CnI.createElement(ICJ, {
-								conversationId = ICKResult.conversationId,
-								hasError = ICKResult.hasError,
-								title = ICKResult.title,
-								updateConversationTitle = ICKResult.updateConversationTitle,
-								onClose = ICKResult.onClose,
-								onOpenInChatTab = ICKResult.onOpenInChatTab,
+							content = CnI.createElement(ICK, {
+								conversationId = ICLResult.conversationId,
+								hasError = ICLResult.hasError,
+								title = ICLResult.title,
+								updateConversationTitle = ICLResult.updateConversationTitle,
+								onClose = ICLResult.onClose,
+								onOpenInChatTab = ICLResult.onOpenInChatTab,
 								canCollapse = UseSignalStateResult,
 								isCollapsed = UseSignalStateResult and p1907.isCollapsed,
 								collapsedPresentation = p1907.collapsedPresentation or "bubble",
 								stackIndex = p1907.stackIndex,
 								onCollapse = CnI.useCallback(function()
-									-- upvalues: ICKResult (copy), OnCollapseFunction (copy)
-									ICKResult.onDismissKeyboard()
+									-- upvalues: ICLResult (copy), OnCollapseFunction (copy)
+									ICLResult.onDismissKeyboard()
 									OnCollapseFunction()
-								end, { ICKResult.onDismissKeyboard, OnCollapseFunction }),
+								end, { ICLResult.onDismissKeyboard, OnCollapseFunction }),
 								onExpand = p1907.onExpand,
-								onDismissKeyboard = ICKResult.onDismissKeyboard,
+								onDismissKeyboard = ICLResult.onDismissKeyboard,
 								displayOrder = p1907.displayOrder,
 								keyboardInset = UseKeyboardInsetResult.keyboardInset,
 								screenSize = UseKeyboardInsetResult.screenSize,
-								topInset = UseSelectorResult,
+								topInset = UseTopInsetResult,
 								dragInputTarget = UseStateResult,
 								onDragInputTarget = UseStateResult2,
 								openViewProfile = p1907.onClose
@@ -839864,7 +839888,7 @@ return table.freeze({
 			local ICD = Tbl1.loadModule("iCD")
 			local LazyComponent = Tbl1.loadModule("frs").Components.createLazyComponent(function()
 				-- upvalues: Tbl1 (upval)
-				return Tbl1.loadModule("iCI")
+				return Tbl1.loadModule("iCJ")
 			end)
 			
 			return CnI.memo(function(p1907)
@@ -839953,7 +839977,7 @@ return table.freeze({
 			return (Tbl1.loadModule("iCC"))
 		end
 		
-		function Tbl1.iCL()
+		function Tbl1.iCM()
 			-- upvalues: Tbl1 (ref)
 			local EAq = Tbl1.loadModule("eAq")
 			local EAr = Tbl1.loadModule("eAr")
@@ -840026,18 +840050,18 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iCN()
+		function Tbl1.iCO()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("bRg"))
 		end
 		
-		function Tbl1.iCM()
+		function Tbl1.iCN()
 			-- upvalues: Tbl1 (ref)
 			local Ezt = Tbl1.loadModule("ezt")
 			local PointerOverlay = require(game:GetService("CorePackages").Packages.UIBlox).Core.VR.PointerOverlay
 			local VRControllerModel = Tbl1.loadModule("irU").VRControllerModel
 			local LaserPointer = Tbl1.loadModule("irU").LaserPointer
-			local UseIsFPSAtTargetFunction = Tbl1.loadModule("iCN").useIsFPSAtTarget
+			local UseIsFPSAtTargetFunction = Tbl1.loadModule("iCO").useIsFPSAtTarget
 			
 			return function()
 				-- upvalues: UseIsFPSAtTargetFunction (copy), Ezt (copy), PointerOverlay (copy), LaserPointer (copy), VRControllerModel (copy)
@@ -840048,17 +840072,17 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iCO()
+		function Tbl1.iCP()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("gwA"))
 		end
 		
-		function Tbl1.iCP()
+		function Tbl1.iCQ()
 			-- upvalues: Tbl1 (ref)
 			local RunService = game:GetService("RunService")
 			local Ezt = Tbl1.loadModule("ezt")
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
-			local UseIsFPSAtTargetFunction = Tbl1.loadModule("iCN").useIsFPSAtTarget
+			local UseIsFPSAtTargetFunction = Tbl1.loadModule("iCO").useIsFPSAtTarget
 			
 			return ReactModule.memo(function()
 				-- upvalues: UseIsFPSAtTargetFunction (copy), ReactModule (copy), RunService (copy), Ezt (copy)
@@ -840101,20 +840125,20 @@ return table.freeze({
 			end)
 		end
 		
-		function Tbl1.iCR()
+		function Tbl1.iCS()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("anL"))
 		end
 		
-		function Tbl1.iCQ()
+		function Tbl1.iCR()
 			-- upvalues: Tbl1 (ref)
-			local UseLogStatusBarTappedFunction = Tbl1.loadModule("iCR").useLogStatusBarTapped
+			local UseLogStatusBarTappedFunction = Tbl1.loadModule("iCS").useLogStatusBarTapped
 			local AppEventIngestService = Tbl1.loadModule("evU").AppEventIngestService
 			local UseRoactServiceFunction = Tbl1.loadModule("eAk").useRoactService
-			local UseLogInputTypeChangedFunction = Tbl1.loadModule("iCR").useLogInputTypeChanged
-			local UseLogKeyboardFocusModeEnteredFunction = Tbl1.loadModule("iCR").useLogKeyboardFocusModeEntered
-			local UseLogOrientationChangedFunction = Tbl1.loadModule("iCR").useLogOrientationChanged
-			local UseLogFocusNavigationTelemetryFunction = Tbl1.loadModule("iCR").useLogFocusNavigationTelemetry
+			local UseLogInputTypeChangedFunction = Tbl1.loadModule("iCS").useLogInputTypeChanged
+			local UseLogKeyboardFocusModeEnteredFunction = Tbl1.loadModule("iCS").useLogKeyboardFocusModeEntered
+			local UseLogOrientationChangedFunction = Tbl1.loadModule("iCS").useLogOrientationChanged
+			local UseLogFocusNavigationTelemetryFunction = Tbl1.loadModule("iCS").useLogFocusNavigationTelemetry
 			local FFlagEnableFocusNavTelemetry = Tbl1.loadModule("vT").FFlagEnableFocusNavTelemetry
 			
 			return function(p1908)
@@ -840134,7 +840158,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iCS()
+		function Tbl1.iCT()
 			-- upvalues: Tbl1 (ref)
 			local GuiService = game:GetService("GuiService")
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
@@ -840162,7 +840186,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iCT()
+		function Tbl1.iCU()
 			-- upvalues: Tbl1 (ref)
 			local AppStorageService = game:GetService("AppStorageService")
 			local EnableSystemTrayEngineFeature = game:GetEngineFeature("EnableSystemTray")
@@ -840223,7 +840247,7 @@ return table.freeze({
 			return game:DefineFastFlag("NavBarSlideInJank2", false)
 		end
 		
-		function Tbl1.iCV()
+		function Tbl1.iCW()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -840231,8 +840255,8 @@ return table.freeze({
 			local CjY = Tbl1.loadModule("cjY")
 			local VT = Tbl1.loadModule("vT")
 			local DQK = Tbl1.loadModule("dQK")
-			local ICW = Tbl1.loadModule("LuaAppHideDeviceInsetBackgroundOnAvatarWrapperPages")
-			local ICX = Tbl1.loadModule("NavBarSlideInJank2")
+			local ICX = Tbl1.loadModule("LuaAppHideDeviceInsetBackgroundOnAvatarWrapperPages")
+			local ICY = Tbl1.loadModule("NavBarSlideInJank2")
 			local IBu = Tbl1.loadModule("iBu")
 			local FFlagEnableSplitPane = VT.FFlagEnableSplitPane
 			local FFlagEnableStickyShortcutBarOnAllPlatforms = VT.FFlagEnableStickyShortcutBarOnAllPlatforms
@@ -840275,11 +840299,11 @@ return table.freeze({
 			end
 			
 			return function(p1908)
-				-- upvalues: CjY (copy), useWidthWhenSplitPaneIsActive (copy), ICW (copy), IBu (copy), DQK (copy), Ebz (copy), Erh (copy), ICX (copy), FFlagEnableStickyShortcutBarOnAllPlatforms (copy)
+				-- upvalues: CjY (copy), useWidthWhenSplitPaneIsActive (copy), ICX (copy), IBu (copy), DQK (copy), Ebz (copy), Erh (copy), ICY (copy), FFlagEnableStickyShortcutBarOnAllPlatforms (copy)
 				local UseDeviceInsetsResult = CjY.useDeviceInsets()
 				local UsePreferredInputResult = CjY.usePreferredInput()
 				local UseWidthWhenSplitPaneIsActiveResult = useWidthWhenSplitPaneIsActive(p1908.navBarSize, UseDeviceInsetsResult.left)
-				local IBuResult = if ICW then IBu(p1908.currentPage) else p1908.currentPage == DQK.AvatarExperienceRoot
+				local IBuResult = if ICX then IBu(p1908.currentPage) else p1908.currentPage == DQK.AvatarExperienceRoot
 				local IsNavBarPlacementMatch = p1908.navBarPlacement == Ebz.Placement.Left
 				local IsTopAbove: boolean = UseDeviceInsetsResult.top > 0 or (UseDeviceInsetsResult.bottom > 0 or (UseDeviceInsetsResult.left > 0 or UseDeviceInsetsResult.right > 0))
 				local NoIBuResult: boolean = Erh.shouldUseDeviceSafeInsets and (if IsTopAbove then not IBuResult or IsNavBarPlacementMatch else UsePreferredInputResult == CjY.Input.Touch and (not IBuResult or IsNavBarPlacementMatch))
@@ -840297,7 +840321,7 @@ return table.freeze({
 						size = if IsNavBarPlacementMatch and not p1908.bottomBarVisible and (not FFlagEnableStickyShortcutBarOnAllPlatforms or not ExperienceDetailInNavTree) then UDim2.fromOffset(0, 0) else UDim2.fromOffset(XOffset, p1908.screenSize.Y + UseDeviceInsetsResult.top + UseDeviceInsetsResult.bottom)
 					}
 				else
-					return if ICX and ContentPadding ~= nil then {
+					return if ICY and ContentPadding ~= nil then {
 						backgroundColor = p1908.backgroundColor,
 						backgroundTransparency = p1908.backgroundTransparency,
 						position = UDim2.fromOffset(-ContentPadding.X, -ContentPadding.Y),
@@ -840307,67 +840331,67 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iCU()
+		function Tbl1.iCV()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
-			local ICV = Tbl1.loadModule("iCV")
+			local ICW = Tbl1.loadModule("iCW")
 			
 			return ReactModule.memo(function(p1908)
-				-- upvalues: ICV (copy), ReactModule (copy)
-				local ICVResult = ICV(p1908)
+				-- upvalues: ICW (copy), ReactModule (copy)
+				local ICWResult = ICW(p1908)
 				
-				return if ICVResult == nil then nil else ReactModule.createElement("Frame", {
+				return if ICWResult == nil then nil else ReactModule.createElement("Frame", {
 					BorderSizePixel = 0,
 					ZIndex = 0,
-					Position = ICVResult.position,
-					Size = ICVResult.size,
-					BackgroundColor3 = ICVResult.backgroundColor,
-					BackgroundTransparency = ICVResult.backgroundTransparency
+					Position = ICWResult.position,
+					Size = ICWResult.size,
+					BackgroundColor3 = ICWResult.backgroundColor,
+					BackgroundTransparency = ICWResult.backgroundTransparency
 				})
 			end)
 		end
 		
-		function Tbl1.iCY()
+		function Tbl1.iCZ()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("eKS"))
 		end
 		
-		function Tbl1.iCZ()
+		function Tbl1.iDa()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("frj"))
 		end
 		
-		function Tbl1.iDd()
+		function Tbl1.iDe()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("vX"))
 		end
 		
-		function Tbl1.iDf()
+		function Tbl1.iDg()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("wE"))
 		end
 		
-		function Tbl1.iDg()
+		function Tbl1.iDh()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("ww"))
 		end
 		
-		function Tbl1.iDi()
+		function Tbl1.iDj()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("xU"))
 		end
 		
-		function Tbl1.iDj()
+		function Tbl1.iDk()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("aTJ"))
 		end
 		
-		function Tbl1.iDh()
+		function Tbl1.iDi()
 			-- upvalues: Tbl1 (ref)
-			local IDd = Tbl1.loadModule("iDd")
-			local IDi = Tbl1.loadModule("iDi")
+			local IDe = Tbl1.loadModule("iDe")
 			local IDj = Tbl1.loadModule("iDj")
-			local FFlagSubscriptionSheetCampaignLocalizations = IDj.Flags.FFlagSubscriptionSheetCampaignLocalizations
+			local IDk = Tbl1.loadModule("iDk")
+			local FFlagSubscriptionSheetCampaignLocalizations = IDk.Flags.FFlagSubscriptionSheetCampaignLocalizations
 			local config = {
 				["Feature.RobloxSubscription.Heading.OnboardingLook"] = "Lorem ipsum dolor sit amet",
 				["Feature.RobloxSubscription.Description.OnboardingLook"] = "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
@@ -840380,10 +840404,10 @@ return table.freeze({
 			local t = {}
 			
 			return function(p1908)
-				-- upvalues: FFlagSubscriptionSheetCampaignLocalizations (copy), IDi (copy), IDj (copy), t (copy), IDd (copy), config (copy)
-				local UseSignalStateResult = if FFlagSubscriptionSheetCampaignLocalizations then IDi.useSignalState(IDj.CampaignLocalizations.getCampaignLocalizations) else t
+				-- upvalues: FFlagSubscriptionSheetCampaignLocalizations (copy), IDj (copy), IDk (copy), t (copy), IDe (copy), config (copy)
+				local UseSignalStateResult = if FFlagSubscriptionSheetCampaignLocalizations then IDj.useSignalState(IDk.CampaignLocalizations.getCampaignLocalizations) else t
 				
-				return IDd.useMemo(function()
+				return IDe.useMemo(function()
 					-- upvalues: p1908 (copy), UseSignalStateResult (copy), FFlagSubscriptionSheetCampaignLocalizations (upval), config (upval)
 					local t = {}
 					
@@ -840401,50 +840425,50 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iDe()
+		function Tbl1.iDf()
 			-- upvalues: Tbl1 (ref)
-			local IDf = Tbl1.loadModule("iDf")
-			local IDd = Tbl1.loadModule("iDd")
 			local IDg = Tbl1.loadModule("iDg")
+			local IDe = Tbl1.loadModule("iDe")
 			local IDh = Tbl1.loadModule("iDh")
-			local UseOverlayFunction = IDf.Hooks.useOverlay
-			local UseTokensFunction = IDf.Hooks.useTokens
+			local IDi = Tbl1.loadModule("iDi")
+			local UseOverlayFunction = IDg.Hooks.useOverlay
+			local UseTokensFunction = IDg.Hooks.useTokens
 			local config = { title = "Feature.RobloxSubscription.Label.TTSnackbar" }
 			
 			return function()
-				-- upvalues: UseOverlayFunction (copy), UseTokensFunction (copy), IDh (copy), config (copy), IDg (copy), IDd (copy), IDf (copy)
+				-- upvalues: UseOverlayFunction (copy), UseTokensFunction (copy), IDi (copy), config (copy), IDh (copy), IDe (copy), IDg (copy)
 				local UseOverlayResult = UseOverlayFunction()
 				local UseTokensResult = UseTokensFunction()
-				local Title = IDh(config).title
+				local Title = IDi(config).title
 				
-				return if UseOverlayResult and Title ~= config.title and Title ~= "" then IDg.createPortal(IDd.createElement(IDf.Snackbar_DEPRECATED, {
+				return if UseOverlayResult and Title ~= config.title and Title ~= "" then IDh.createPortal(IDe.createElement(IDg.Snackbar_DEPRECATED, {
 					testId = "roblox-subscription-onboarding-snackbar",
 					AnchorPoint = Vector2.new(0.5, 1),
 					Position = UDim2.new(0.5, 0, 1, -UseTokensResult.Padding.XLarge),
-					icon = IDf.Enums.IconName.RobloxPlus,
+					icon = IDg.Enums.IconName.RobloxPlus,
 					title = Title
 				}), UseOverlayResult) else nil
 			end
 		end
 		
-		function Tbl1.iDc()
+		function Tbl1.iDd()
 			-- upvalues: Tbl1 (ref)
-			local IDd = Tbl1.loadModule("iDd")
+			local IDe = Tbl1.loadModule("iDe")
 			
 			return function(p1908)
-				-- upvalues: IDd (copy), Tbl1 (upval)
-				local UseStateResult, UseStateResult2 = IDd.useState(nil)
-				IDd.useEffect(function()
+				-- upvalues: IDe (copy), Tbl1 (upval)
+				local UseStateResult, UseStateResult2 = IDe.useState(nil)
+				IDe.useEffect(function()
 					-- upvalues: p1908 (copy), UseStateResult2 (copy)
 					if p1908 then
 						UseStateResult2(nil)
 					end
 				end, { p1908 })
-				local UseResult = IDd.useCallback(function()
+				local UseResult = IDe.useCallback(function()
 					-- upvalues: UseStateResult2 (copy)
 					UseStateResult2({})
 				end, {})
-				IDd.useEffect(function()
+				IDe.useEffect(function()
 					-- upvalues: UseStateResult (copy), UseStateResult2 (copy)
 					if UseStateResult == nil then
 						return nil
@@ -840460,29 +840484,29 @@ return table.freeze({
 				
 				return {
 					show = UseResult,
-					element = if UseStateResult and not p1908 then IDd.createElement((Tbl1.loadModule("iDe"))) else nil
+					element = if UseStateResult and not p1908 then IDe.createElement((Tbl1.loadModule("iDf"))) else nil
 				}
 			end
 		end
 		
-		function Tbl1.iDb()
+		function Tbl1.iDc()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iDc"))
+			return (Tbl1.loadModule("iDd"))
 		end
 		
-		function Tbl1.iDa()
+		function Tbl1.iDb()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
 			local SignalsModule = require(CorePackages.Packages.Signals)
 			local FFlagRobloxSubscriptionOnboardingSnackbar = Tbl1.loadModule("vT").FFlagRobloxSubscriptionOnboardingSnackbar
 			local GAm = Tbl1.loadModule("gAm")
-			local IDb = if FFlagRobloxSubscriptionOnboardingSnackbar then Tbl1.loadModule("iDb") else nil
+			local IDc = if FFlagRobloxSubscriptionOnboardingSnackbar then Tbl1.loadModule("iDc") else nil
 			
 			return function()
-				-- upvalues: ReactModule (copy), FFlagRobloxSubscriptionOnboardingSnackbar (copy), IDb (copy), GAm (copy), SignalsModule (copy), Tbl1 (upval)
+				-- upvalues: ReactModule (copy), FFlagRobloxSubscriptionOnboardingSnackbar (copy), IDc (copy), GAm (copy), SignalsModule (copy), Tbl1 (upval)
 				local UseStateResult, UseStateResult2 = ReactModule.useState(false)
-				local IDbResult = if FFlagRobloxSubscriptionOnboardingSnackbar then IDb(UseStateResult) else nil
+				local IDcResult = if FFlagRobloxSubscriptionOnboardingSnackbar then IDc(UseStateResult) else nil
 				ReactModule.useEffect(function()
 					-- upvalues: GAm (upval), SignalsModule (upval), UseStateResult2 (copy)
 					local Generation = GAm.getGeneration(false)
@@ -840501,21 +840525,21 @@ return table.freeze({
 					-- upvalues: UseStateResult2 (copy)
 					UseStateResult2(false)
 				end, {})
-				local Element = if UseStateResult then ReactModule.createElement(Tbl1.resolveChunk("deferred").loadModule("iDk"), {
+				local Element = if UseStateResult then ReactModule.createElement(Tbl1.resolveChunk("deferred").loadModule("iDl"), {
 					onClose = UseResult,
-					onDismiss = if IDbResult then IDbResult.show else nil
+					onDismiss = if IDcResult then IDcResult.show else nil
 				}) else nil
 				
-				return if FFlagRobloxSubscriptionOnboardingSnackbar and IDbResult then ReactModule.createElement(ReactModule.Fragment, nil, { Sheet = Element, Snackbar = IDbResult.element }) else Element
+				return if FFlagRobloxSubscriptionOnboardingSnackbar and IDcResult then ReactModule.createElement(ReactModule.Fragment, nil, { Sheet = Element, Snackbar = IDcResult.element }) else Element
 			end
 		end
 		
-		function Tbl1.iDK()
+		function Tbl1.iDL()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("bUb"))
 		end
 		
-		function Tbl1.iDL()
+		function Tbl1.iDM()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
 			local VT = Tbl1.loadModule("vT")
@@ -840576,19 +840600,19 @@ return table.freeze({
 			end)
 		end
 		
-		function Tbl1.iDO()
+		function Tbl1.iDP()
 			-- upvalues: Tbl1 (ref)
 			local FFlagEnableMeTabProfile = Tbl1.loadModule("vT").FFlagEnableMeTabProfile
 			
 			return game:DefineFastFlag("FlyoutProfileEntryGoesToMeTab", false) and FFlagEnableMeTabProfile
 		end
 		
-		function Tbl1.iDQ()
+		function Tbl1.iDR()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("cZK"))
 		end
 		
-		function Tbl1.iDP()
+		function Tbl1.iDQ()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -840597,7 +840621,7 @@ return table.freeze({
 			local ButtonSize = FoundationModule.Enums.ButtonSize
 			local InputSize = FoundationModule.Enums.InputSize
 			local DQK = Tbl1.loadModule("dQK")
-			local UseSetDrawerVisibleFunction = Tbl1.loadModule("iDQ").Hooks.useSetDrawerVisible
+			local UseSetDrawerVisibleFunction = Tbl1.loadModule("iDR").Hooks.useSetDrawerVisible
 			local Irq = Tbl1.loadModule("irq")
 			local VT = Tbl1.loadModule("vT")
 			local FXB = Tbl1.loadModule("CTAChangeLogOutToSignOut")
@@ -840626,7 +840650,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iDR()
+		function Tbl1.iDS()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -840663,7 +840687,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iDS()
+		function Tbl1.iDT()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -840711,7 +840735,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iDN()
+		function Tbl1.iDO()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local IXPService = game:GetService("IXPService")
@@ -840735,11 +840759,11 @@ return table.freeze({
 			local UseHasPendingReferral = if FFlagEnablePlusReferralRecipientFlyoutEntry then HoI.useHasPendingReferral else nil
 			local UseReferralEligibility = if FFlagEnablePlusReferralFlyoutEntry or FFlagEnablePlusReferralRecipientFlyoutEntry then HoI.useReferralEligibility else nil
 			local NavigationCommands = if FFlagSignalsNavP3Dispatch then Tbl1.loadModule("dQP").NavigationCommands else nil
-			local IDO = Tbl1.loadModule("iDO")
-			local FlyoutSidePanelComponent = Tbl1.loadModule("fPk").Components.FlyoutSidePanelComponent
 			local IDP = Tbl1.loadModule("iDP")
-			local IDR = Tbl1.loadModule("iDR")
+			local FlyoutSidePanelComponent = Tbl1.loadModule("fPk").Components.FlyoutSidePanelComponent
+			local IDQ = Tbl1.loadModule("iDQ")
 			local IDS = Tbl1.loadModule("iDS")
+			local IDT = Tbl1.loadModule("iDT")
 			local UseSelectorFunction = Tbl1.loadModule("dRY").Hooks.RoactRodux.useSelector
 			local Iri = Tbl1.loadModule("ForceEnableReportLogsButton")
 			local UseUserExperimentFunction = require(CorePackages.Packages.RoactAppExperiment).useUserExperiment
@@ -840748,7 +840772,7 @@ return table.freeze({
 			local AppUserLayers = Ejf.AppUserLayers
 			
 			return function(p1908, _)
-				-- upvalues: UseDispatchFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), ReactModule (copy), FPu (copy), Irn (copy), UseSelectorFunction (copy), IDP (copy), IDR (copy), IDS (copy), IDO (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), DQK (copy), GDF (copy), EAF (copy), Iri (copy), UseUserExperimentFunction (copy), AppUserLayers (copy), FFlagEnablePlusReferralRecipientFlyoutEntry (copy), UseHasPendingReferral (copy), UseReferralEligibility (copy), FFlagEnablePlusReferralFlyoutEntry (copy), FYM (copy), FFlagEnablePlusReferralEntrypointTelemetry (copy), IXPService (copy), AppBtidLayers (copy), FlyoutSidePanelComponent (copy), FXs (copy)
+				-- upvalues: UseDispatchFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), ReactModule (copy), FPu (copy), Irn (copy), UseSelectorFunction (copy), IDQ (copy), IDS (copy), IDT (copy), IDP (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), DQK (copy), GDF (copy), EAF (copy), Iri (copy), UseUserExperimentFunction (copy), AppUserLayers (copy), FFlagEnablePlusReferralRecipientFlyoutEntry (copy), UseHasPendingReferral (copy), UseReferralEligibility (copy), FFlagEnablePlusReferralFlyoutEntry (copy), FYM (copy), FFlagEnablePlusReferralEntrypointTelemetry (copy), IXPService (copy), AppBtidLayers (copy), FlyoutSidePanelComponent (copy), FXs (copy)
 				local UseDispatchResult = UseDispatchFunction()
 				local UseRoactServiceResult = UseRoactServiceFunction(RoactNetworking)
 				local UseResult = ReactModule.useCallback(function()
@@ -840763,14 +840787,14 @@ return table.freeze({
 					return p1909.Users[p1909.LocalUserId]
 				end)
 				local UseResult2 = ReactModule.useCallback(function(LayoutOrder)
-					-- upvalues: ReactModule (upval), IDP (upval)
-					return ReactModule.createElement(IDP, { layoutOrder = LayoutOrder })
+					-- upvalues: ReactModule (upval), IDQ (upval)
+					return ReactModule.createElement(IDQ, { layoutOrder = LayoutOrder })
 				end, {})
-				local IDRResult, IDRResult2 = IDR()
-				local IDSResult = IDS(IDRResult2)
+				local IDSResult, IDSResult2 = IDS()
+				local IDTResult = IDT(IDSResult2)
 				local UseResult3 = ReactModule.useCallback(function()
-					-- upvalues: IDO (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), DQK (upval), UseDispatchResult (copy), GDF (upval), UseSelectorResult (copy), EAF (upval)
-					if IDO then
+					-- upvalues: IDP (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), DQK (upval), UseDispatchResult (copy), GDF (upval), UseSelectorResult (copy), EAF (upval)
+					if IDP then
 						if FFlagSignalsNavP3Dispatch then
 							NavigationCommands.to(NavigationCommands.fromLegacyPage({ name = DQK.AvatarExperienceRoot }))
 							
@@ -840814,7 +840838,7 @@ return table.freeze({
 					displayOrder = p1908.displayOrder,
 					renderLogOut = UseResult2,
 					localUserModel = UseSelectorResult,
-					onSwitchAccountActivated = if IDRResult then IDSResult else nil,
+					onSwitchAccountActivated = if IDSResult then IDTResult else nil,
 					onProfileActivated = UseResult3,
 					openPurchaseRobuxPage = UseResult,
 					openReportLogConfirmation = if IriResult then UseResult1 else nil,
@@ -840827,20 +840851,20 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iDM()
+		function Tbl1.iDN()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
 			local LazyRequireFlyoutSidePanel = game:DefineFastFlag("LazyRequireFlyoutSidePanel", false)
-			local IDN = if LazyRequireFlyoutSidePanel then nil else Tbl1.loadModule("iDN")
-			local UseDrawerShouldMountFunction = Tbl1.loadModule("iDQ").Hooks.useDrawerShouldMount
+			local IDO = if LazyRequireFlyoutSidePanel then nil else Tbl1.loadModule("iDO")
+			local UseDrawerShouldMountFunction = Tbl1.loadModule("iDR").Hooks.useDrawerShouldMount
 			
 			return ReactModule.memo(function(p1908)
-				-- upvalues: UseDrawerShouldMountFunction (copy), ReactModule (copy), LazyRequireFlyoutSidePanel (copy), Tbl1 (upval), IDN (copy)
-				return if UseDrawerShouldMountFunction() then ReactModule.createElement(if LazyRequireFlyoutSidePanel then Tbl1.loadModule("iDN") else IDN, p1908) else nil
+				-- upvalues: UseDrawerShouldMountFunction (copy), ReactModule (copy), LazyRequireFlyoutSidePanel (copy), Tbl1 (upval), IDO (copy)
+				return if UseDrawerShouldMountFunction() then ReactModule.createElement(if LazyRequireFlyoutSidePanel then Tbl1.loadModule("iDO") else IDO, p1908) else nil
 			end)
 		end
 		
-		function Tbl1.iDT()
+		function Tbl1.iDU()
 			-- upvalues: Tbl1 (ref)
 			local AppPage = Tbl1.loadModule("dLI").AppPage
 			
@@ -840856,7 +840880,7 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iDV()
+		function Tbl1.iDW()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local FoundationModule = require(CorePackages.Packages.Foundation)
@@ -840884,7 +840908,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iDX()
+		function Tbl1.iDY()
 			local Signal, Signal2 = require(game:GetService("CorePackages").Packages.Signals).createSignal(nil)
 			
 			return {
@@ -840901,7 +840925,7 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iDY()
+		function Tbl1.iDZ()
 			-- upvalues: Tbl1 (ref)
 			local SupportPaneMode = Tbl1.loadModule("dSb").Enums.SupportPaneMode
 			
@@ -840911,61 +840935,61 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iDW()
+		function Tbl1.iDX()
 			-- upvalues: Tbl1 (ref)
 			local SignalsReactModule = require(game:GetService("CorePackages").Packages.SignalsReact)
 			local SplitPaneStore = Tbl1.loadModule("dZW").SplitPaneStore
-			local IDX = Tbl1.loadModule("iDX")
 			local IDY = Tbl1.loadModule("iDY")
+			local IDZ = Tbl1.loadModule("iDZ")
 			
 			return function()
-				-- upvalues: SignalsReactModule (copy), SplitPaneStore (copy), IDX (copy), IDY (copy)
-				return IDY(SignalsReactModule.useSignalState(SplitPaneStore.getStore().getSupportPaneModeIfActive), (SignalsReactModule.useSignalState(IDX.getContentRegionRect)))
+				-- upvalues: SignalsReactModule (copy), SplitPaneStore (copy), IDY (copy), IDZ (copy)
+				return IDZ(SignalsReactModule.useSignalState(SplitPaneStore.getStore().getSupportPaneModeIfActive), (SignalsReactModule.useSignalState(IDY.getContentRegionRect)))
 			end
 		end
 		
-		function Tbl1.iDU()
+		function Tbl1.iDV()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
 			local EAW = Tbl1.loadModule("eAW")
 			local IsVRAppBuildFunction = Tbl1.loadModule("ckb").IsVRAppBuild
 			local UseDesignTokensFunction = Tbl1.loadModule("eAj").useDesignTokens
-			local IDV = Tbl1.loadModule("iDV")
-			local IDT = Tbl1.loadModule("iDT")
 			local IDW = Tbl1.loadModule("iDW")
+			local IDU = Tbl1.loadModule("iDU")
+			local IDX = Tbl1.loadModule("iDX")
 			
 			return function(p1908)
-				-- upvalues: IDV (copy), UseDesignTokensFunction (copy), IsVRAppBuildFunction (copy), IDT (copy), IDW (copy), ReactModule (copy), EAW (copy)
-				local IDVResult = IDV()
+				-- upvalues: IDW (copy), UseDesignTokensFunction (copy), IsVRAppBuildFunction (copy), IDU (copy), IDX (copy), ReactModule (copy), EAW (copy)
+				local IDWResult = IDW()
 				local UseDesignTokensResult = UseDesignTokensFunction()
 				local IsVRAppBuild = if p1908.isVR == nil then IsVRAppBuildFunction() else p1908.isVR
-				local IsIDTEntry: boolean = IDVResult ~= nil and (not IsVRAppBuild and (p1908.currentPage ~= nil and IDT[p1908.currentPage] == true))
-				local IDWResult = IDW()
-				local NoIsHidden: boolean = IsIDTEntry and not IDWResult.isHidden
+				local IsIDUEntry: boolean = IDWResult ~= nil and (not IsVRAppBuild and (p1908.currentPage ~= nil and IDU[p1908.currentPage] == true))
+				local IDXResult = IDX()
+				local NoIsHidden: boolean = IsIDUEntry and not IDXResult.isHidden
 				
 				return ReactModule.createElement(ReactModule.Fragment, nil, {
 					Layer = ReactModule.createElement(EAW.ThemeBackgroundLayer, {
 						overscan = 200,
-						image = if NoIsHidden then IDVResult else nil,
+						image = if NoIsHidden then IDWResult else nil,
 						baseColor = UseDesignTokensResult.LuaApps.App.Page.BackgroundColor,
-						clipRight = IDWResult.clipRight
+						clipRight = IDXResult.clipRight
 					}, p1908.children),
 					DeviceInsetBackground = if NoIsHidden then nil else p1908.deviceInsetBackground
 				})
 			end
 		end
 		
-		function Tbl1.iEc()
+		function Tbl1.iEd()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("vX"))
 		end
 		
-		function Tbl1.iEd()
+		function Tbl1.iEe()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("ww"))
 		end
 		
-		function Tbl1.iEe()
+		function Tbl1.iEf()
 			return {
 				WindowProtocolService = game:GetService("WindowProtocolService"),
 				ExperienceService = game:GetService("ExperienceService"),
@@ -840973,27 +840997,27 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iEg()
+		function Tbl1.iEh()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("wE"))
 		end
 		
-		function Tbl1.iEi()
+		function Tbl1.iEj()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("Cr"))
 		end
 		
-		function Tbl1.iEh()
+		function Tbl1.iEi()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iEi").useDesignTokens
+			return Tbl1.loadModule("iEj").useDesignTokens
 		end
 		
-		function Tbl1.iEj()
+		function Tbl1.iEk()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("Cp"))
 		end
 		
-		function Tbl1.iEk()
+		function Tbl1.iEl()
 			return {
 				SHIFT_OVERLAY_Z_INDEX = 0,
 				DRAG_LAYER_Z_INDEX = 1,
@@ -841003,7 +841027,7 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iEm()
+		function Tbl1.iEn()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("Bz"))
 		end
@@ -841016,76 +841040,76 @@ return table.freeze({
 			return game:DefineFastInt("CustomTitleBarTelemetryThrottleHundredthsPercent", 0)
 		end
 		
-		function Tbl1.iEo()
+		function Tbl1.iEp()
 			-- upvalues: Tbl1 (ref)
-			local IEm = Tbl1.loadModule("iEm")
-			local IEp = Tbl1.loadModule("CustomTitleBarTelemetryThrottleHundredthsPercent")
+			local IEn = Tbl1.loadModule("iEn")
+			local IEq = Tbl1.loadModule("CustomTitleBarTelemetryThrottleHundredthsPercent")
 			
 			return {
 				CaptionButtonPressed = {
 					eventName = "CustomTitleBar_CaptionButtonPressed",
 					description = "Counter fired when a caption button is pressed. The \"action\" field distinguishes Minimize, Maximize, Restore, and Close.",
 					links = "",
-					backends = { IEm.TelemetryBackends.Counter },
+					backends = { IEn.TelemetryBackends.Counter },
 					lastUpdated = { 2026, 8, 19 },
-					throttlingPercentage = IEp
+					throttlingPercentage = IEq
 				},
 				DragAreaInteraction = {
 					eventName = "CustomTitleBar_DragAreaInteraction",
 					description = "Counter fired on drag-area interactions. The \"action\" field distinguishes DragBegan, DoubleClicked, and RightClicked.",
 					links = "",
-					backends = { IEm.TelemetryBackends.Counter },
+					backends = { IEn.TelemetryBackends.Counter },
 					lastUpdated = { 2026, 8, 19 },
-					throttlingPercentage = IEp
+					throttlingPercentage = IEq
 				}
 			}
 		end
 		
-		function Tbl1.iEl()
+		function Tbl1.iEm()
 			-- upvalues: Tbl1 (ref)
-			local IEc = Tbl1.loadModule("iEc")
-			local WindowProtocolService = Tbl1.loadModule("iEe").WindowProtocolService
-			local IEm = Tbl1.loadModule("iEm")
-			local IEn = Tbl1.loadModule("CustomTitleBarTelemetryEnabled")
-			local IEo = Tbl1.loadModule("iEo")
-			local IEk = Tbl1.loadModule("iEk")
+			local IEd = Tbl1.loadModule("iEd")
+			local WindowProtocolService = Tbl1.loadModule("iEf").WindowProtocolService
+			local IEn = Tbl1.loadModule("iEn")
+			local IEo = Tbl1.loadModule("CustomTitleBarTelemetryEnabled")
+			local IEp = Tbl1.loadModule("iEp")
+			local IEl = Tbl1.loadModule("iEl")
 			
 			return function(p1908)
-				-- upvalues: IEn (copy), IEm (copy), IEo (copy), WindowProtocolService (copy), IEc (copy), IEk (copy)
+				-- upvalues: IEo (copy), IEn (copy), IEp (copy), WindowProtocolService (copy), IEd (copy), IEl (copy)
 				local Window = p1908.window
 				
-				return IEc.createElement("TextButton", {
+				return IEd.createElement("TextButton", {
 					Text = "",
 					BackgroundTransparency = 1,
 					BorderSizePixel = 0,
 					Size = UDim2.fromScale(1, 1),
 					AutoButtonColor = false,
-					ZIndex = IEk.DRAG_LAYER_Z_INDEX,
-					[IEc.Event.InputBegan] = function(_, Input)
-						-- upvalues: IEn (upval), IEm (upval), IEo (upval), WindowProtocolService (upval), Window (copy)
+					ZIndex = IEl.DRAG_LAYER_Z_INDEX,
+					[IEd.Event.InputBegan] = function(_, Input)
+						-- upvalues: IEo (upval), IEn (upval), IEp (upval), WindowProtocolService (upval), Window (copy)
 						local UserInputType = Input.UserInputType
 						
 						if UserInputType ~= Enum.UserInputType.MouseButton1 and UserInputType ~= Enum.UserInputType.Touch then return end
-						if IEn then
-							IEm.default:logRobloxTelemetryCounter(IEo.DragAreaInteraction, 1, { action = "DragBegan" })
+						if IEo then
+							IEn.default:logRobloxTelemetryCounter(IEp.DragAreaInteraction, 1, { action = "DragBegan" })
 						end
 						WindowProtocolService:BeginDrag(Window)
 					end,
-					[IEc.Event.Activated] = function(_, Input, p1909)
-						-- upvalues: IEn (upval), IEm (upval), IEo (upval), WindowProtocolService (upval), Window (copy)
+					[IEd.Event.Activated] = function(_, Input, p1909)
+						-- upvalues: IEo (upval), IEn (upval), IEp (upval), WindowProtocolService (upval), Window (copy)
 						if p1909 ~= 1 then return end
 						local UserInputType = Input.UserInputType
 						
 						if UserInputType ~= Enum.UserInputType.MouseButton1 and UserInputType ~= Enum.UserInputType.Touch then return end
-						if IEn then
-							IEm.default:logRobloxTelemetryCounter(IEo.DragAreaInteraction, 1, { action = "DoubleClicked" })
+						if IEo then
+							IEn.default:logRobloxTelemetryCounter(IEp.DragAreaInteraction, 1, { action = "DoubleClicked" })
 						end
 						WindowProtocolService:OnDragAreaDoubleClicked(Window)
 					end,
-					[IEc.Event.SecondaryActivated] = function(_, _)
-						-- upvalues: IEn (upval), IEm (upval), IEo (upval), WindowProtocolService (upval), Window (copy)
-						if IEn then
-							IEm.default:logRobloxTelemetryCounter(IEo.DragAreaInteraction, 1, { action = "RightClicked" })
+					[IEd.Event.SecondaryActivated] = function(_, _)
+						-- upvalues: IEo (upval), IEn (upval), IEp (upval), WindowProtocolService (upval), Window (copy)
+						if IEo then
+							IEn.default:logRobloxTelemetryCounter(IEp.DragAreaInteraction, 1, { action = "RightClicked" })
 						end
 						WindowProtocolService:OnDragAreaRightClicked(Window)
 					end
@@ -841093,40 +841117,40 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iEr()
+		function Tbl1.iEs()
 			-- upvalues: Tbl1 (ref)
-			local IEg = Tbl1.loadModule("iEg")
-			local IEc = Tbl1.loadModule("iEc")
-			local View = IEg.View
-			local Icon = IEg.Icon
-			local IconVariant = IEg.Enums.IconVariant
-			local ControlState = IEg.Enums.ControlState
-			local UseTokensFunction = IEg.Hooks.useTokens
+			local IEh = Tbl1.loadModule("iEh")
+			local IEd = Tbl1.loadModule("iEd")
+			local View = IEh.View
+			local Icon = IEh.Icon
+			local IconVariant = IEh.Enums.IconVariant
+			local ControlState = IEh.Enums.ControlState
+			local UseTokensFunction = IEh.Hooks.useTokens
 			
 			return function(Frame)
-				-- upvalues: UseTokensFunction (copy), IEc (copy), ControlState (copy), View (copy), Icon (copy), IconVariant (copy)
+				-- upvalues: UseTokensFunction (copy), IEd (copy), ControlState (copy), View (copy), Icon (copy), IconVariant (copy)
 				local UseTokensResult = UseTokensFunction()
-				local UseStateResult, UseStateResult2 = IEc.useState(ControlState.Default)
+				local UseStateResult, UseStateResult2 = IEd.useState(ControlState.Default)
 				local IsUseStateResultMatch: boolean = UseStateResult == ControlState.Hover or UseStateResult == ControlState.Pressed
 				
-				return IEc.createElement(View, {
+				return IEd.createElement(View, {
 					tag = "row align-x-center align-y-center",
 					LayoutOrder = Frame.LayoutOrder,
 					Size = UDim2.new(0, 0, 1, 0),
 					backgroundStyle = if IsUseStateResultMatch then Frame.hoveredBackgroundStyle else Frame.backgroundStyle,
 					onActivated = Frame.onActivated,
-					onStateChanged = IEc.useCallback(function(p1908)
+					onStateChanged = IEd.useCallback(function(p1908)
 						-- upvalues: UseStateResult2 (copy)
 						UseStateResult2(p1908)
 					end, {}),
 					testId = Frame.testId
 				}, {
-					IconContainer = IEc.createElement("Frame", {
+					IconContainer = IEd.createElement("Frame", {
 						BackgroundTransparency = 1,
 						BorderSizePixel = 0,
 						AutomaticSize = Enum.AutomaticSize.XY
 					}, {
-						ButtonIcon = IEc.createElement(Icon, {
+						ButtonIcon = IEd.createElement(Icon, {
 							tag = "auto-xy content-emphasis",
 							name = Frame.icon,
 							variant = IconVariant.Regular,
@@ -841144,43 +841168,43 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iEq()
+		function Tbl1.iEr()
 			-- upvalues: Tbl1 (ref)
-			local IEg = Tbl1.loadModule("iEg")
-			local IEc = Tbl1.loadModule("iEc")
-			local WindowProtocolService = Tbl1.loadModule("iEe").WindowProtocolService
-			local UseStyleFunction = Tbl1.loadModule("iEj").Core.Style.useStyle
-			local IEm = Tbl1.loadModule("iEm")
-			local IEn = Tbl1.loadModule("CustomTitleBarTelemetryEnabled")
-			local IEo = Tbl1.loadModule("iEo")
-			local IEk = Tbl1.loadModule("iEk")
-			local IEr = Tbl1.loadModule("iEr")
-			local View = IEg.View
+			local IEh = Tbl1.loadModule("iEh")
+			local IEd = Tbl1.loadModule("iEd")
+			local WindowProtocolService = Tbl1.loadModule("iEf").WindowProtocolService
+			local UseStyleFunction = Tbl1.loadModule("iEk").Core.Style.useStyle
+			local IEn = Tbl1.loadModule("iEn")
+			local IEo = Tbl1.loadModule("CustomTitleBarTelemetryEnabled")
+			local IEp = Tbl1.loadModule("iEp")
+			local IEl = Tbl1.loadModule("iEl")
+			local IEs = Tbl1.loadModule("iEs")
+			local View = IEh.View
 			local DoNotCacheCaptionButtonBounds = game:DefineFastFlag("DoNotCacheCaptionButtonBounds", false)
 			local HoveredBackgroundStyle = { Transparency = 0, Color3 = Color3.fromRGB(232, 17, 35) }
 			
 			return function(p1908)
-				-- upvalues: UseStyleFunction (copy), IEc (copy), WindowProtocolService (copy), DoNotCacheCaptionButtonBounds (copy), View (copy), IEk (copy), IEg (copy), IEr (copy), IEn (copy), IEm (copy), IEo (copy), HoveredBackgroundStyle (copy)
+				-- upvalues: UseStyleFunction (copy), IEd (copy), WindowProtocolService (copy), DoNotCacheCaptionButtonBounds (copy), View (copy), IEl (copy), IEh (copy), IEs (copy), IEo (copy), IEn (copy), IEp (copy), HoveredBackgroundStyle (copy)
 				local UseStyleResult = UseStyleFunction()
 				local Window = p1908.window
-				local UseMemoResult = IEc.useMemo(function()
+				local UseMemoResult = IEd.useMemo(function()
 					-- upvalues: WindowProtocolService (upval), Window (copy)
 					return WindowProtocolService:GetLogicalCaptionButtonsBounds(Window)
 				end, { Window })
 				local LogicalCaptionButtonsBounds = if DoNotCacheCaptionButtonBounds then WindowProtocolService:GetLogicalCaptionButtonsBounds(Window) else UseMemoResult
-				local UseMemoResult1 = IEc.useMemo(function()
+				local UseMemoResult1 = IEd.useMemo(function()
 					-- upvalues: WindowProtocolService (upval)
 					return WindowProtocolService:ShouldRenderTitleBarControlsNatively()
 				end, {})
-				local X: number = if IEc.useMemo(function()
+				local X: number = if IEd.useMemo(function()
 					-- upvalues: WindowProtocolService (upval)
 					return WindowProtocolService:GetNativeTitleBarControlsPosition()
 				end, {}) == Enum.TitleBarControlsPosition.Left then 0 else 1
-				local UseStateResult, UseStateResult2 = IEc.useState(function()
+				local UseStateResult, UseStateResult2 = IEd.useState(function()
 					-- upvalues: WindowProtocolService (upval), Window (copy)
 					return WindowProtocolService:GetWindowState(Window)
 				end)
-				IEc.useEffect(function()
+				IEd.useEffect(function()
 					-- upvalues: WindowProtocolService (upval), Window (copy), UseStateResult2 (copy)
 					local OnWindowStateChangedConnection = WindowProtocolService.OnWindowStateChanged:Connect(function(WindowId, NewState)
 						-- upvalues: Window (upval), UseStateResult2 (upval)
@@ -841197,21 +841221,21 @@ return table.freeze({
 					end
 				end, { Window })
 				
-				return if UseMemoResult1 then IEc.createElement(View, {
+				return if UseMemoResult1 then IEd.createElement(View, {
 					BackgroundTransparency = 1,
 					testId = "custom-title-bar-caption-buttons-native-placeholder",
 					AnchorPoint = Vector2.new(X, 0.5),
 					Position = UDim2.new(X, 0, 0.5, 0),
 					Size = UDim2.new(0, LogicalCaptionButtonsBounds.Width, 1, 0),
-					ZIndex = IEk.CAPTION_BUTTONS_Z_INDEX
-				}) else IEc.createElement(View, {
+					ZIndex = IEl.CAPTION_BUTTONS_Z_INDEX
+				}) else IEd.createElement(View, {
 					BackgroundTransparency = 1,
 					AnchorPoint = Vector2.new(X, 0.5),
 					Position = UDim2.new(X, 0, 0.5, 0),
 					Size = UDim2.new(0, LogicalCaptionButtonsBounds.Width, 1, 0),
-					ZIndex = IEk.CAPTION_BUTTONS_Z_INDEX,
+					ZIndex = IEl.CAPTION_BUTTONS_Z_INDEX,
 					onActivated = function() end,
-					stateLayer = { affordance = IEg.Enums.StateLayerAffordance.None },
+					stateLayer = { affordance = IEh.Enums.StateLayerAffordance.None },
 					layout = {
 						FillDirection = Enum.FillDirection.Horizontal,
 						HorizontalFlex = Enum.UIFlexAlignment.Fill,
@@ -841220,53 +841244,53 @@ return table.freeze({
 						Padding = UDim.new(0, 1)
 					}
 				}, {
-					MinimizeButton = IEc.createElement(IEr, {
+					MinimizeButton = IEd.createElement(IEs, {
 						LayoutOrder = 0,
 						testId = "custom-title-bar-minimize-button",
-						icon = IEg.Enums.IconName.Minus,
-						iconSize = IEg.Enums.IconSize.Small,
+						icon = IEh.Enums.IconName.Minus,
+						iconSize = IEh.Enums.IconSize.Small,
 						hoveredBackgroundStyle = UseStyleResult.Theme.BackgroundOnHover,
 						onActivated = function()
-							-- upvalues: IEn (upval), IEm (upval), IEo (upval), WindowProtocolService (upval), Window (copy)
-							if IEn then
-								IEm.default:logRobloxTelemetryCounter(IEo.CaptionButtonPressed, 1, { action = "Minimize" })
+							-- upvalues: IEo (upval), IEn (upval), IEp (upval), WindowProtocolService (upval), Window (copy)
+							if IEo then
+								IEn.default:logRobloxTelemetryCounter(IEp.CaptionButtonPressed, 1, { action = "Minimize" })
 							end
 							WindowProtocolService:Minimize(Window)
 						end
 					}),
-					MaximizeButton = IEc.createElement(IEr, {
+					MaximizeButton = IEd.createElement(IEs, {
 						LayoutOrder = 1,
 						testId = "custom-title-bar-maximize-button",
-						icon = if UseStateResult == Enum.WindowState.Maximized then IEg.Enums.IconName.SquareCornerLineSmall else IEg.Enums.IconName.SquareSmall,
-						iconSize = IEg.Enums.IconSize.Small,
+						icon = if UseStateResult == Enum.WindowState.Maximized then IEh.Enums.IconName.SquareCornerLineSmall else IEh.Enums.IconName.SquareSmall,
+						iconSize = IEh.Enums.IconSize.Small,
 						hoveredBackgroundStyle = UseStyleResult.Theme.BackgroundOnHover,
 						onActivated = function()
-							-- upvalues: UseStateResult (copy), IEn (upval), IEm (upval), IEo (upval), WindowProtocolService (upval), Window (copy)
+							-- upvalues: UseStateResult (copy), IEo (upval), IEn (upval), IEp (upval), WindowProtocolService (upval), Window (copy)
 							if UseStateResult == Enum.WindowState.Maximized then
-								if IEn then
-									IEm.default:logRobloxTelemetryCounter(IEo.CaptionButtonPressed, 1, { action = "Restore" })
+								if IEo then
+									IEn.default:logRobloxTelemetryCounter(IEp.CaptionButtonPressed, 1, { action = "Restore" })
 								end
 								WindowProtocolService:Restore(Window)
 								
 								return
 							else
-								if IEn then
-									IEm.default:logRobloxTelemetryCounter(IEo.CaptionButtonPressed, 1, { action = "Maximize" })
+								if IEo then
+									IEn.default:logRobloxTelemetryCounter(IEp.CaptionButtonPressed, 1, { action = "Maximize" })
 								end
 								WindowProtocolService:Maximize(Window)
 							end
 						end
 					}),
-					CloseButton = IEc.createElement(IEr, {
+					CloseButton = IEd.createElement(IEs, {
 						LayoutOrder = 2,
 						testId = "custom-title-bar-close-button",
-						icon = IEg.Enums.IconName.X,
-						iconSize = IEg.Enums.IconSize.Small,
+						icon = IEh.Enums.IconName.X,
+						iconSize = IEh.Enums.IconSize.Small,
 						hoveredBackgroundStyle = HoveredBackgroundStyle,
 						onActivated = function()
-							-- upvalues: IEn (upval), IEm (upval), IEo (upval), WindowProtocolService (upval), Window (copy)
-							if IEn then
-								IEm.default:logRobloxTelemetryCounter(IEo.CaptionButtonPressed, 1, { action = "Close" })
+							-- upvalues: IEo (upval), IEn (upval), IEp (upval), WindowProtocolService (upval), Window (copy)
+							if IEo then
+								IEn.default:logRobloxTelemetryCounter(IEp.CaptionButtonPressed, 1, { action = "Close" })
 							end
 							WindowProtocolService:Close(Window)
 						end
@@ -841275,68 +841299,68 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iEs()
+		function Tbl1.iEt()
 			-- upvalues: Tbl1 (ref)
-			local IEc = Tbl1.loadModule("iEc")
-			local Text = Tbl1.loadModule("iEg").Text
-			local WindowProtocolService = Tbl1.loadModule("iEe").WindowProtocolService
-			local IEk = Tbl1.loadModule("iEk")
+			local IEd = Tbl1.loadModule("iEd")
+			local Text = Tbl1.loadModule("iEh").Text
+			local WindowProtocolService = Tbl1.loadModule("iEf").WindowProtocolService
+			local IEl = Tbl1.loadModule("iEl")
 			
 			return function(p1908)
-				-- upvalues: IEc (copy), WindowProtocolService (copy), IEk (copy), Text (copy)
+				-- upvalues: IEd (copy), WindowProtocolService (copy), IEl (copy), Text (copy)
 				local Window = p1908.window
-				local UseMemoResult = IEc.useMemo(function()
+				local UseMemoResult = IEd.useMemo(function()
 					-- upvalues: WindowProtocolService (upval), Window (copy)
 					return WindowProtocolService:GetLogicalCaptionButtonsBounds(Window)
 				end, { Window })
 				
-				return if IEc.useMemo(function()
+				return if IEd.useMemo(function()
 					-- upvalues: WindowProtocolService (upval)
 					return WindowProtocolService:GetNativeTitleBarControlsPosition()
-				end, {}) == Enum.TitleBarControlsPosition.Left then IEc.createElement("Frame", {
+				end, {}) == Enum.TitleBarControlsPosition.Left then IEd.createElement("Frame", {
 					Size = UDim2.fromScale(1, 1),
 					BackgroundTransparency = 1,
 					BorderSizePixel = 0,
 					ClipsDescendants = true,
-					ZIndex = IEk.TITLE_LABEL_Z_INDEX,
-					[IEc.Tag] = "data-testid=custom-title-bar-title-label"
+					ZIndex = IEl.TITLE_LABEL_Z_INDEX,
+					[IEd.Tag] = "data-testid=custom-title-bar-title-label"
 				}, {
-					Layout = IEc.createElement("UIListLayout", {
+					Layout = IEd.createElement("UIListLayout", {
 						FillDirection = Enum.FillDirection.Horizontal,
 						VerticalAlignment = Enum.VerticalAlignment.Center,
 						HorizontalAlignment = Enum.HorizontalAlignment.Center,
 						SortOrder = Enum.SortOrder.LayoutOrder
 					}),
-					Title = IEc.createElement(Text, {
+					Title = IEd.createElement(Text, {
 						tag = "auto-xy text-title-medium content-emphasis",
 						Text = p1908.title
 					})
-				}) else IEc.createElement("Frame", {
+				}) else IEd.createElement("Frame", {
 					Size = UDim2.new(1, -UseMemoResult.Width, 1, 0),
 					BackgroundTransparency = 1,
 					BorderSizePixel = 0,
 					ClipsDescendants = true,
-					ZIndex = IEk.TITLE_LABEL_Z_INDEX,
-					[IEc.Tag] = "data-testid=custom-title-bar-title-label"
+					ZIndex = IEl.TITLE_LABEL_Z_INDEX,
+					[IEd.Tag] = "data-testid=custom-title-bar-title-label"
 				}, {
-					Layout = IEc.createElement("UIListLayout", {
+					Layout = IEd.createElement("UIListLayout", {
 						FillDirection = Enum.FillDirection.Horizontal,
 						VerticalAlignment = Enum.VerticalAlignment.Center,
 						HorizontalAlignment = Enum.HorizontalAlignment.Left,
 						SortOrder = Enum.SortOrder.LayoutOrder,
 						Padding = UDim.new(0, 6)
 					}),
-					Padding = IEc.createElement("UIPadding", { PaddingLeft = UDim.new(0, 8) }),
-					Icon = IEc.createElement("ImageLabel", {
+					Padding = IEd.createElement("UIPadding", { PaddingLeft = UDim.new(0, 8) }),
+					Icon = IEd.createElement("ImageLabel", {
 						Image = "rbxasset://textures/ui/LuaApp/icons/pc_window_icon_128.png",
 						Size = UDim2.fromOffset(16, 16),
 						ScaleType = Enum.ScaleType.Fit,
 						LayoutOrder = 1,
-						[IEc.Tag] = "data-testid=custom-title-bar-title-label-icon"
+						[IEd.Tag] = "data-testid=custom-title-bar-title-label-icon"
 					}, {
-						Corner = IEc.createElement("UICorner", { CornerRadius = UDim.new(0.25, 0) })
+						Corner = IEd.createElement("UICorner", { CornerRadius = UDim.new(0.25, 0) })
 					}),
-					Title = IEc.createElement(Text, {
+					Title = IEd.createElement(Text, {
 						LayoutOrder = 2,
 						tag = "auto-xy text-label-medium content-emphasis",
 						Text = p1908.title
@@ -841349,29 +841373,29 @@ return table.freeze({
 			return game:DefineFastFlag("LuaFixIsInExperienceInitialValue", false) and game:GetEngineFeature("ExperienceServiceExposeIsInExperience")
 		end
 		
-		function Tbl1.iEf()
+		function Tbl1.iEg()
 			-- upvalues: Tbl1 (ref)
-			local IEg = Tbl1.loadModule("iEg")
-			local IEc = Tbl1.loadModule("iEc")
-			local View = IEg.View
-			local Divider = IEg.Divider
-			local IEe = Tbl1.loadModule("iEe")
-			local WindowProtocolService = IEe.WindowProtocolService
-			local ExperienceService = IEe.ExperienceService
-			local UserGameSettings = UserSettings():GetService("UserGameSettings")
 			local IEh = Tbl1.loadModule("iEh")
-			local UseStyleFunction = Tbl1.loadModule("iEj").Core.Style.useStyle
-			local IEk = Tbl1.loadModule("iEk")
+			local IEd = Tbl1.loadModule("iEd")
+			local View = IEh.View
+			local Divider = IEh.Divider
+			local IEf = Tbl1.loadModule("iEf")
+			local WindowProtocolService = IEf.WindowProtocolService
+			local ExperienceService = IEf.ExperienceService
+			local UserGameSettings = UserSettings():GetService("UserGameSettings")
+			local IEi = Tbl1.loadModule("iEi")
+			local UseStyleFunction = Tbl1.loadModule("iEk").Core.Style.useStyle
 			local IEl = Tbl1.loadModule("iEl")
-			local IEq = Tbl1.loadModule("iEq")
-			local IEs = Tbl1.loadModule("iEs")
-			local IEt = Tbl1.loadModule("LuaFixIsInExperienceInitialValue")
+			local IEm = Tbl1.loadModule("iEm")
+			local IEr = Tbl1.loadModule("iEr")
+			local IEt = Tbl1.loadModule("iEt")
+			local IEu = Tbl1.loadModule("LuaFixIsInExperienceInitialValue")
 			
 			return function(Vector1)
-				-- upvalues: IEc (copy), UserGameSettings (copy), IEt (copy), ExperienceService (copy), WindowProtocolService (copy), UseStyleFunction (copy), IEh (copy), View (copy), IEk (copy), IEl (copy), IEs (copy), IEq (copy), Divider (copy)
-				local UseStateResult, UseStateResult2 = IEc.useState(UserGameSettings:InFullScreen())
-				local UseStateResult1, UseStateResult2_1 = IEc.useState(if IEt then ExperienceService:IsInExperience() else false)
-				IEc.useEffect(function()
+				-- upvalues: IEd (copy), UserGameSettings (copy), IEu (copy), ExperienceService (copy), WindowProtocolService (copy), UseStyleFunction (copy), IEi (copy), View (copy), IEl (copy), IEm (copy), IEt (copy), IEr (copy), Divider (copy)
+				local UseStateResult, UseStateResult2 = IEd.useState(UserGameSettings:InFullScreen())
+				local UseStateResult1, UseStateResult2_1 = IEd.useState(if IEu then ExperienceService:IsInExperience() else false)
+				IEd.useEffect(function()
 					-- upvalues: UserGameSettings (upval), UseStateResult2 (copy)
 					local FullscreenChangedConnection = UserGameSettings.FullscreenChanged:Connect(function(IsFullscreen)
 						-- upvalues: UseStateResult2 (upval)
@@ -841383,8 +841407,8 @@ return table.freeze({
 						FullscreenChangedConnection:Disconnect()
 					end
 				end, {})
-				IEc.useEffect(function()
-					-- upvalues: ExperienceService (upval), UseStateResult2_1 (copy), IEt (upval)
+				IEd.useEffect(function()
+					-- upvalues: ExperienceService (upval), UseStateResult2_1 (copy), IEu (upval)
 					local RegisterForExperienceJoinResult = ExperienceService:RegisterForExperienceJoin(function()
 						-- upvalues: UseStateResult2_1 (upval)
 						UseStateResult2_1(true)
@@ -841394,7 +841418,7 @@ return table.freeze({
 						UseStateResult2_1(false)
 					end)
 					
-					if IEt then
+					if IEu then
 						UseStateResult2_1(ExperienceService:IsInExperience())
 					end
 					return function()
@@ -841409,15 +841433,15 @@ return table.freeze({
 				end, {})
 				local NoUseStateResult1: boolean = not UseStateResult and not UseStateResult1
 				local Window = Vector1.window
-				IEc.useEffect(function()
+				IEd.useEffect(function()
 					-- upvalues: WindowProtocolService (upval), Window (copy), UseStateResult1 (copy)
 					WindowProtocolService:SetTitleBarMode(Window, if UseStateResult1 then Enum.TitleBarMode.Native else Enum.TitleBarMode.Custom)
 				end, { UseStateResult1, Window })
-				IEc.useEffect(function()
+				IEd.useEffect(function()
 					-- upvalues: WindowProtocolService (upval), Window (copy), NoUseStateResult1 (copy), Vector1 (copy)
 					WindowProtocolService:SetCustomTitleBarHeight(Window, if NoUseStateResult1 then Vector1.height else 0)
 				end, { NoUseStateResult1, Window, Vector1.height })
-				IEc.useEffect(function()
+				IEd.useEffect(function()
 					-- upvalues: WindowProtocolService (upval), Window (copy)
 					return function()
 						-- upvalues: WindowProtocolService (upval), Window (upval)
@@ -841426,9 +841450,9 @@ return table.freeze({
 					end
 				end, { Window })
 				local UseStyleResult = UseStyleFunction()
-				local IEhResult = IEh()
+				local IEiResult = IEi()
 				
-				return if NoUseStateResult1 then IEc.createElement(View, {
+				return if NoUseStateResult1 then IEd.createElement(View, {
 					BorderSizePixel = 0,
 					testId = "custom-title-bar-root",
 					backgroundStyle = {
@@ -841437,23 +841461,23 @@ return table.freeze({
 					},
 					Size = UDim2.new(1, 0, 0, Vector1.height)
 				}, {
-					ShiftOverlay = IEc.createElement("Frame", {
+					ShiftOverlay = IEd.createElement("Frame", {
 						BorderSizePixel = 0,
 						Size = UDim2.fromScale(1, 1),
-						BackgroundColor3 = IEhResult.Color.Shift.Shift_100.Color3,
-						BackgroundTransparency = IEhResult.Color.Shift.Shift_100.Transparency,
-						ZIndex = IEk.SHIFT_OVERLAY_Z_INDEX
+						BackgroundColor3 = IEiResult.Color.Shift.Shift_100.Color3,
+						BackgroundTransparency = IEiResult.Color.Shift.Shift_100.Transparency,
+						ZIndex = IEl.SHIFT_OVERLAY_Z_INDEX
 					}),
-					DragArea = IEc.createElement(IEl, { window = Window }),
-					TitleLabel = if Vector1.title then IEc.createElement(IEs, { window = Window, title = Vector1.title }) else nil,
-					CaptionButtons = IEc.createElement(IEq, { window = Window }),
-					BottomDivider = IEc.createElement(View, {
+					DragArea = IEd.createElement(IEm, { window = Window }),
+					TitleLabel = if Vector1.title then IEd.createElement(IEt, { window = Window, title = Vector1.title }) else nil,
+					CaptionButtons = IEd.createElement(IEr, { window = Window }),
+					BottomDivider = IEd.createElement(View, {
 						BorderSizePixel = 0,
 						AnchorPoint = Vector2.new(0, 1),
 						Position = UDim2.new(0, 0, 1, 0),
 						Size = UDim2.new(1, 0, 0, 1),
-						ZIndex = IEk.BOTTOM_DIVIDER_Z_INDEX
-					}, { Line = IEc.createElement(Divider, {}) })
+						ZIndex = IEl.BOTTOM_DIVIDER_Z_INDEX
+					}, { Line = IEd.createElement(Divider, {}) })
 				}) else nil
 			end
 		end
@@ -841462,70 +841486,70 @@ return table.freeze({
 			return game:DefineFastFlag("CustomTitleBarRoundReservedHeight", false)
 		end
 		
-		function Tbl1.iEb()
+		function Tbl1.iEc()
 			-- upvalues: Tbl1 (ref)
-			local IEc = Tbl1.loadModule("iEc")
 			local IEd = Tbl1.loadModule("iEd")
 			local IEe = Tbl1.loadModule("iEe")
-			local WindowProtocolService = IEe.WindowProtocolService
-			local CoreGui = IEe.CoreGui
 			local IEf = Tbl1.loadModule("iEf")
-			local IEu = Tbl1.loadModule("CustomTitleBarRoundReservedHeight")
+			local WindowProtocolService = IEf.WindowProtocolService
+			local CoreGui = IEf.CoreGui
+			local IEg = Tbl1.loadModule("iEg")
+			local IEv = Tbl1.loadModule("CustomTitleBarRoundReservedHeight")
 			local CustomTitleBarDesiredHeight = game:DefineFastInt("CustomTitleBarDesiredHeight", 28)
 			
 			return function(p1908)
-				-- upvalues: WindowProtocolService (copy), CustomTitleBarDesiredHeight (copy), IEu (copy), IEd (copy), IEc (copy), IEf (copy), CoreGui (copy)
+				-- upvalues: WindowProtocolService (copy), CustomTitleBarDesiredHeight (copy), IEv (copy), IEe (copy), IEd (copy), IEg (copy), CoreGui (copy)
 				if not WindowProtocolService:IsAvailable() then
 					return nil
 				end
 				local Value = Enum.KnownWindow.Main.Value
 				local Largest = math.max(CustomTitleBarDesiredHeight, WindowProtocolService:GetLogicalCaptionButtonsBounds(Value).Height)
 				
-				if IEu then
+				if IEv then
 					Largest = math.ceil(Largest)
 				end
-				return IEd.createPortal({
-					CustomTitleBarScreenGui = IEc.createElement("ScreenGui", {
+				return IEe.createPortal({
+					CustomTitleBarScreenGui = IEd.createElement("ScreenGui", {
 						Enabled = true,
 						IgnoresTitleBarReservation = true,
 						ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 						DisplayOrder = p1908.displayOrder
 					}, {
-						CustomTitleBar = IEc.createElement(IEf, { window = Value, height = Largest, title = p1908.title })
+						CustomTitleBar = IEd.createElement(IEg, { window = Value, height = Largest, title = p1908.title })
 					})
 				}, CoreGui)
 			end
 		end
 		
+		function Tbl1.iEb()
+			-- upvalues: Tbl1 (ref)
+			return { CustomTitleBarPortal = Tbl1.loadModule("iEc") }
+		end
+		
 		function Tbl1.iEa()
 			-- upvalues: Tbl1 (ref)
-			return { CustomTitleBarPortal = Tbl1.loadModule("iEb") }
-		end
-		
-		function Tbl1.iDZ()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iEa"))
-		end
-		
-		function Tbl1.iEv()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("aAn"))
-		end
-		
-		function Tbl1.iEx()
-			local function v134545() end
-			
-			return {
-				register = function()
-					-- upvalues: v134545 (copy)
-					return v134545
-				end
-			}
+			return (Tbl1.loadModule("iEb"))
 		end
 		
 		function Tbl1.iEw()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iEx"))
+			return (Tbl1.loadModule("aAn"))
+		end
+		
+		function Tbl1.iEy()
+			local function v134549() end
+			
+			return {
+				register = function()
+					-- upvalues: v134549 (copy)
+					return v134549
+				end
+			}
+		end
+		
+		function Tbl1.iEx()
+			-- upvalues: Tbl1 (ref)
+			return (Tbl1.loadModule("iEy"))
 		end
 		
 		function Tbl1.ivK()
@@ -841609,16 +841633,16 @@ return table.freeze({
 			local AppUserLayers = Tbl1.loadModule("ejf").AppUserLayers
 			local EAq = Tbl1.loadModule("eAq")
 			local EAr = Tbl1.loadModule("eAr")
-			local ICL = Tbl1.loadModule("iCL")
 			local ICM = Tbl1.loadModule("iCM")
+			local ICN = Tbl1.loadModule("iCN")
 			local IsVRAppBuildFunction = Tbl1.loadModule("ckb").IsVRAppBuild
 			local Eby = Tbl1.loadModule("eby")
-			local AppToastNotificationContainer = Tbl1.loadModule("iCO").AppToastNotificationContainer
-			local ICP = Tbl1.loadModule("iCP")
+			local AppToastNotificationContainer = Tbl1.loadModule("iCP").AppToastNotificationContainer
+			local ICQ = Tbl1.loadModule("iCQ")
 			local Iug = Tbl1.loadModule("iug")
 			local GameInviteModal = Iug.GameInviteModal
 			local GameInviteConstants = Iug.GameInviteConstants
-			local ICQ = Tbl1.loadModule("iCQ")
+			local ICR = Tbl1.loadModule("iCR")
 			local EAX = Tbl1.loadModule("eAX")
 			local AppShortcutBarContainer = EAX.AppShortcutBarContainer
 			local AppShortcutBarContext = EAX.AppShortcutBarContext
@@ -841635,12 +841659,12 @@ return table.freeze({
 			local TTIPerformanceManager = Hev.TTIPerformanceManager
 			local WidgetsPercievedTTIManager = Hev.WidgetsPercievedTTIManager
 			local EbA = Tbl1.loadModule("ebA")
-			local ICS = Tbl1.loadModule("iCS")
 			local ICT = Tbl1.loadModule("iCT")
+			local ICU = Tbl1.loadModule("iCU")
 			local FFlagEnableStickyShortcutBarOnAllPlatforms = VT.FFlagEnableStickyShortcutBarOnAllPlatforms
 			local FFlagUnifyShortcutBarUnifiedIXPExposure = VT.FFlagUnifyShortcutBarUnifiedIXPExposure
 			local FFlagLuaAppEnableDeviceInsetBackground = VT.FFlagLuaAppEnableDeviceInsetBackground
-			local ICU = Tbl1.loadModule("iCU")
+			local ICV = Tbl1.loadModule("iCV")
 			local HasPageInCurrentRouteFunction = Tbl1.loadModule("hAv").hasPageInCurrentRoute
 			local FFlagEnableSplitPaneAvatarOverlay = VT.FFlagEnableSplitPaneAvatarOverlay
 			local FFlagAppContainerReadyToRender = VT.FFlagAppContainerReadyToRender
@@ -841650,22 +841674,22 @@ return table.freeze({
 			local FFlagAppNavMyStatsTab = VT.FFlagAppNavMyStatsTab
 			local FFlagEnableArgus = VT.FFlagEnableArgus
 			local UseSignalStateFunction = require(CorePackages.Packages.SignalsReact).useSignalState
-			local ICY = Tbl1.loadModule("iCY")
+			local ICZ = Tbl1.loadModule("iCZ")
 			local GetLegacyNavigationStore = if FFlagSignalsNavP3dRouteGated then Tbl1.loadModule("dLX").GetLegacyNavigationStore else nil
 			local EnableProgressLoadingAssetsAppContainer = game:DefineFastFlag("EnableProgressLoadingAssetsAppContainer", false)
 			local FFlagEnableShareSheet = VT.FFlagEnableShareSheet
-			local UniversalShareSheetHost = if FFlagEnableShareSheet then Tbl1.loadModule("iCZ").UniversalShareSheetHost else nil
+			local UniversalShareSheetHost = if FFlagEnableShareSheet then Tbl1.loadModule("iDa").UniversalShareSheetHost else nil
 			local GaU = Tbl1.loadModule("gaU")
-			local IDa = if GaU then Tbl1.loadModule("iDa") else nil
+			local IDb = if GaU then Tbl1.loadModule("iDb") else nil
 			local ProgressLoadingAssetsScreenGui = nil
 			local PreGameLoadingScreen = nil
 			local GetDeferredAssetStoreFunction = nil
 			
 			if EnableProgressLoadingAssetsAppContainer then
-				local IDK = Tbl1.loadModule("iDK")
-				ProgressLoadingAssetsScreenGui = IDK.ProgressLoadingAssetsScreenGui
-				PreGameLoadingScreen = IDK.PreGameLoadingScreen
-				GetDeferredAssetStoreFunction = IDK.GetDeferredAssetStore
+				local IDL = Tbl1.loadModule("iDL")
+				ProgressLoadingAssetsScreenGui = IDL.ProgressLoadingAssetsScreenGui
+				PreGameLoadingScreen = IDL.PreGameLoadingScreen
+				GetDeferredAssetStoreFunction = IDL.GetDeferredAssetStore
 			end
 			local function getPregameLoadingScreenOnly(p1908)
 				-- upvalues: GetDeferredAssetStoreFunction (ref)
@@ -841675,14 +841699,14 @@ return table.freeze({
 			end
 			
 			local SduiDiscoveryDependencyUpdater = Tbl1.loadModule("dQf").SduiDiscoveryDependencyUpdater
-			local IDL = Tbl1.loadModule("iDL")
+			local IDM = Tbl1.loadModule("iDM")
 			local DRW = Tbl1.loadModule("dRW")
 			local EbM = Tbl1.loadModule("ebM")
-			local IDM = nil
+			local IDN = nil
 			local FlyoutScrollAwayControl = nil
 			
 			if EbM then
-				IDM = Tbl1.loadModule("iDM")
+				IDN = Tbl1.loadModule("iDN")
 				FlyoutScrollAwayControl = Tbl1.loadModule("fPk").FlyoutScrollAwayControl
 			end
 			local config = {
@@ -841695,7 +841719,7 @@ return table.freeze({
 				FFlagLuaAppUseOverlayInAppContainer = VT.FFlagLuaAppUseOverlayInAppContainer
 			}
 			local LuaAppEnableToastNotifications4 = game:DefineFastFlag("LuaAppEnableToastNotifications4", false)
-			local ICW = Tbl1.loadModule("LuaAppHideDeviceInsetBackgroundOnAvatarWrapperPages")
+			local ICX = Tbl1.loadModule("LuaAppHideDeviceInsetBackgroundOnAvatarWrapperPages")
 			local PartyTabBadgeMaxCount = game:DefineFastInt("PartyTabBadgeMaxCount", 49)
 			local FFlagLuaAppSupportDeviceSafeInsets = VT.FFlagLuaAppSupportDeviceSafeInsets
 			local ShouldUseDeviceSafeInsets = Tbl1.loadModule("erh").shouldUseDeviceSafeInsets
@@ -841710,16 +841734,16 @@ return table.freeze({
 			local FFlagAppIaScrollAwayPinHeader = VT.FFlagAppIaScrollAwayPinHeader
 			local FFlagAppIaScopedScrollAway = VT.FFlagAppIaScopedScrollAway
 			local FFlagMomentsDarkAppNavBar = VT.FFlagMomentsDarkAppNavBar
-			local HasNextEntry = next((Tbl1.loadModule("iDT"))) ~= nil
-			local IDU = if HasNextEntry then Tbl1.loadModule("iDU") else nil
+			local HasNextEntry = next((Tbl1.loadModule("iDU"))) ~= nil
+			local IDV = if HasNextEntry then Tbl1.loadModule("iDV") else nil
 			local FQE = Tbl1.loadModule("fQE")
 			local FFlagCustomTitleBarM1Enabled = VT.FFlagCustomTitleBarM1Enabled
-			local CustomTitleBarPortal = if FFlagCustomTitleBarM1Enabled then Tbl1.loadModule("iDZ").CustomTitleBarPortal else nil
+			local CustomTitleBarPortal = if FFlagCustomTitleBarM1Enabled then Tbl1.loadModule("iEa").CustomTitleBarPortal else nil
 			local DebugPanel = nil
 			local P = nil
 			
 			if FFlagAppDebugPanel then
-				DebugPanel = Tbl1.loadModule("iEv").DebugPanel
+				DebugPanel = Tbl1.loadModule("iEw").DebugPanel
 				
 				if FFlagAppDebugTagAnnotation then
 					P = Tbl1.loadModule("p")
@@ -841727,7 +841751,7 @@ return table.freeze({
 			end
 			local AppNavAppContainerBottomBarIndexFromNav = game:DefineFastFlag("AppNavAppContainerBottomBarIndexFromNav", false)
 			local AppNavAppContainerCurrentPageFromNav = game:DefineFastFlag("AppNavAppContainerCurrentPageFromNav", false)
-			local ICX = Tbl1.loadModule("NavBarSlideInJank2")
+			local ICY = Tbl1.loadModule("NavBarSlideInJank2")
 			local FFlagPioneerBackgroundFillsDeviceInsets = VT.FFlagPioneerBackgroundFillsDeviceInsets
 			local FFlagLuaAppSduiFullTakeoverEnabled = VT.FFlagLuaAppSduiFullTakeoverEnabled
 			local GDT = Tbl1.loadModule("gDT")
@@ -841920,7 +841944,7 @@ return table.freeze({
 			end
 			
 			function AppContainer.didMount(p1908)
-				-- upvalues: FFlagSignalsNavP3dRouteGated (copy), Ebw (copy), FFlagAppDebugPanel (copy), FFlagAppDebugTagAnnotation (copy), P (ref), GetFFlagAccountSettingsEntryPointsXRLeaveConfirmationFunction (copy), IsVRAppBuildFunction (copy), Tbl1 (upval), ICL (copy), GroupsDebugPanel (copy), config (copy), FFlagAppContainerReadyToRender (copy)
+				-- upvalues: FFlagSignalsNavP3dRouteGated (copy), Ebw (copy), FFlagAppDebugPanel (copy), FFlagAppDebugTagAnnotation (copy), P (ref), GetFFlagAccountSettingsEntryPointsXRLeaveConfirmationFunction (copy), IsVRAppBuildFunction (copy), Tbl1 (upval), ICM (copy), GroupsDebugPanel (copy), config (copy), FFlagAppContainerReadyToRender (copy)
 				local Store = p1908.props.store
 				
 				if not FFlagSignalsNavP3dRouteGated then
@@ -841931,12 +841955,12 @@ return table.freeze({
 				end
 				if GetFFlagAccountSettingsEntryPointsXRLeaveConfirmationFunction() and IsVRAppBuildFunction() then
 					p1908.unregisterAccountSettingsLeaveConfirmation = Tbl1.loadModule("ivc").registerLeaveRobloxConfirmation(function(p1909, p1910)
-						-- upvalues: Store (copy), ICL (upval)
-						Store:dispatch(ICL(p1909, p1910))
+						-- upvalues: Store (copy), ICM (upval)
+						Store:dispatch(ICM(p1909, p1910))
 					end)
 				end
 				if FFlagAppDebugPanel and GroupsDebugPanel then
-					p1908.unregisterGroupDebugSections = Tbl1.loadModule("iEw").register()
+					p1908.unregisterGroupDebugSections = Tbl1.loadModule("iEx").register()
 				end
 				if config.GetFFlagEnableAccessBlockAtAppContainerLevel() and (p1908.props.userLoggedIn and p1908.props.policyShouldBlockUAppAccess) then
 					p1908.props.resetNavigationHistoryToBlockPage()
@@ -841959,12 +841983,12 @@ return table.freeze({
 			end
 			
 			function AppContainer.willUpdate_DEPRECATED(p1908, p1909)
-				-- upvalues: DRZ (copy), resolveTabBarVisible (copy), ICX (copy), config (copy), Ebz (copy), FixScrollAwayNavBarRevealFlicker (copy), VisibilityControl (copy), EbM (copy), FlyoutScrollAwayControl (ref), FFlagAppIaScrollAwayPinHeader (copy), FFlagAppIaScopedScrollAway (copy)
+				-- upvalues: DRZ (copy), resolveTabBarVisible (copy), ICY (copy), config (copy), Ebz (copy), FixScrollAwayNavBarRevealFlicker (copy), VisibilityControl (copy), EbM (copy), FlyoutScrollAwayControl (ref), FFlagAppIaScrollAwayPinHeader (copy), FFlagAppIaScopedScrollAway (copy)
 				local DRZEntry = DRZ[p1909.currentPage] or {}
 				local ResolveTabBarVisibleResult = resolveTabBarVisible(p1909, p1908.props.shouldSystemBarUsuallyBePresent)
 				
 				if not DRZEntry.overridesAppRouterTabBarControl and ResolveTabBarVisibleResult ~= p1909.bottomBarVisible then
-					if ICX then
+					if ICY then
 						p1908.props.setTabBarVisible(ResolveTabBarVisibleResult, ResolveTabBarVisibleResult == p1908:getRenderedBottomBarVisible(p1909))
 					else
 						p1908.props.setTabBarVisible(ResolveTabBarVisibleResult)
@@ -842001,10 +842025,10 @@ return table.freeze({
 				end
 			end
 			function AppContainer.didUpdate(p1908, p1909, _)
-				-- upvalues: ICX (copy), Ebz (copy), AppNavAppContainerCurrentPageFromNav (copy), DRZ (copy), resolveTabBarVisible (copy), config (copy), FixScrollAwayNavBarRevealFlicker (copy), VisibilityControl (copy), EbM (copy), FlyoutScrollAwayControl (ref), FFlagAppIaScrollAwayPinHeader (copy), FFlagAppIaScopedScrollAway (copy), DQK (copy)
+				-- upvalues: ICY (copy), Ebz (copy), AppNavAppContainerCurrentPageFromNav (copy), DRZ (copy), resolveTabBarVisible (copy), config (copy), FixScrollAwayNavBarRevealFlicker (copy), VisibilityControl (copy), EbM (copy), FlyoutScrollAwayControl (ref), FFlagAppIaScrollAwayPinHeader (copy), FFlagAppIaScopedScrollAway (copy), DQK (copy)
 				local RenderedBottomBarVisible = nil
 				
-				if ICX then
+				if ICY then
 					RenderedBottomBarVisible = p1908:getRenderedBottomBarVisible(p1908.props)
 					
 					if RenderedBottomBarVisible ~= p1908:getRenderedBottomBarVisible(p1909) and RenderedBottomBarVisible ~= p1908.props.bottomBarVisible then
@@ -842018,7 +842042,7 @@ return table.freeze({
 					local ResolveTabBarVisibleResult = resolveTabBarVisible(p1908.props, p1908.props.shouldSystemBarUsuallyBePresent)
 					
 					if not DRZEntry.overridesAppRouterTabBarControl and ResolveTabBarVisibleResult ~= p1908.props.bottomBarVisible then
-						if ICX then
+						if ICY then
 							p1908.props.setTabBarVisible(ResolveTabBarVisibleResult, ResolveTabBarVisibleResult == RenderedBottomBarVisible)
 						else
 							p1908.props.setTabBarVisible(ResolveTabBarVisibleResult)
@@ -842061,7 +842085,7 @@ return table.freeze({
 			end
 			
 			function AppContainer.render(p1908)
-				-- upvalues: EnableProgressLoadingAssetsAppContainer (copy), RoactModule (copy), PreGameLoadingScreen (ref), ICX (copy), AppNavAppContainerBottomBarIndexFromNav (copy), AppNavAppContainerCurrentPageFromNav (copy), Ebz (copy), FFlagPioneerBackgroundFillsDeviceInsets (copy), DQK (copy), IsPioneerLandingPageFunction (copy), IsPioneerLaunchFunction (copy), FFlagLuaAppSduiFullTakeoverEnabled (copy), DRZ (copy), FFlagMomentsDarkAppNavBar (copy), ICM (copy), HardwareSafeAreaInsets (copy), WithStyleFunction (copy), ShouldUseDeviceSafeInsets (copy), FFlagLuaAppSupportDeviceSafeInsets (copy), config (copy), VT (copy), FFlagLuaAppEnableDeviceInsetBackground (copy), ICW (copy), IBu (copy), CjY (copy), FFlagEnableStickyShortcutBarOnAllPlatforms (copy), FFlagFixNavigationInsetsOnHiddenTabBar (copy), ReactModule (copy), v635 (ref), FocusNavigableSurfaceWrapper (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagAddGamepadBumperNavigation (copy), FFlagEnableSplitPaneAvatarOverlay (copy), IAN (copy), FFlagSignalsNavP3dRouteGated (copy), MemoResult (copy), DQQ (copy), IAO (copy), DLT (copy), IBy (copy), FFlagUnifyShortcutBarUnifiedIXPExposure (copy), StickyShortcutBarExposureLogger (copy), AppShortcutBarContext (copy), AppShortcutBarContainer (copy), ICS (copy), ICT (copy), ICU (copy), HasNextEntry (copy), IDU (copy), VRReadyWrapper (copy), VRConstants (copy), IsVRAppBuildFunction (copy), CoreGui (copy), FFlagCustomTitleBarM1Enabled (copy), CustomTitleBarPortal (copy), IvL (copy), LuaAppEnableToastNotifications4 (copy), AppToastNotificationContainer (copy), GameInviteModal (copy), GameInviteConstants (copy), IvO (copy), ICB (copy), IBn (copy), EbM (copy), IDM (ref), IBv (copy), ICP (copy), ICQ (copy), ProgressLoadingAssetsScreenGui (ref), SduiDiscoveryDependencyUpdater (copy), IDL (copy), FFlagEnableShareSheet (copy), UniversalShareSheetHost (ref), GaU (copy), IDa (ref), FFlagAppDebugPanel (copy), DebugPanel (ref)
+				-- upvalues: EnableProgressLoadingAssetsAppContainer (copy), RoactModule (copy), PreGameLoadingScreen (ref), ICY (copy), AppNavAppContainerBottomBarIndexFromNav (copy), AppNavAppContainerCurrentPageFromNav (copy), Ebz (copy), FFlagPioneerBackgroundFillsDeviceInsets (copy), DQK (copy), IsPioneerLandingPageFunction (copy), IsPioneerLaunchFunction (copy), FFlagLuaAppSduiFullTakeoverEnabled (copy), DRZ (copy), FFlagMomentsDarkAppNavBar (copy), ICN (copy), HardwareSafeAreaInsets (copy), WithStyleFunction (copy), ShouldUseDeviceSafeInsets (copy), FFlagLuaAppSupportDeviceSafeInsets (copy), config (copy), VT (copy), FFlagLuaAppEnableDeviceInsetBackground (copy), ICX (copy), IBu (copy), CjY (copy), FFlagEnableStickyShortcutBarOnAllPlatforms (copy), FFlagFixNavigationInsetsOnHiddenTabBar (copy), ReactModule (copy), v635 (ref), FocusNavigableSurfaceWrapper (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagAddGamepadBumperNavigation (copy), FFlagEnableSplitPaneAvatarOverlay (copy), IAN (copy), FFlagSignalsNavP3dRouteGated (copy), MemoResult (copy), DQQ (copy), IAO (copy), DLT (copy), IBy (copy), FFlagUnifyShortcutBarUnifiedIXPExposure (copy), StickyShortcutBarExposureLogger (copy), AppShortcutBarContext (copy), AppShortcutBarContainer (copy), ICT (copy), ICU (copy), ICV (copy), HasNextEntry (copy), IDV (copy), VRReadyWrapper (copy), VRConstants (copy), IsVRAppBuildFunction (copy), CoreGui (copy), FFlagCustomTitleBarM1Enabled (copy), CustomTitleBarPortal (copy), IvL (copy), LuaAppEnableToastNotifications4 (copy), AppToastNotificationContainer (copy), GameInviteModal (copy), GameInviteConstants (copy), IvO (copy), ICB (copy), IBn (copy), EbM (copy), IDN (ref), IBv (copy), ICQ (copy), ICR (copy), ProgressLoadingAssetsScreenGui (ref), SduiDiscoveryDependencyUpdater (copy), IDM (copy), FFlagEnableShareSheet (copy), UniversalShareSheetHost (ref), GaU (copy), IDb (ref), FFlagAppDebugPanel (copy), DebugPanel (ref)
 				if EnableProgressLoadingAssetsAppContainer and p1908.props.pregameLoadingScreenOnly then
 					return RoactModule.createElement("Folder", {}, {
 						PreGameLoadingScreen = RoactModule.createElement(PreGameLoadingScreen)
@@ -842069,7 +842093,7 @@ return table.freeze({
 				end
 				local ScreenSize = p1908.props.screenSize
 				local GlobalGuiInset = p1908.props.globalGuiInset
-				local RenderedBottomBarVisible = if ICX then p1908:getRenderedBottomBarVisible(p1908.props) else p1908.props.bottomBarVisible
+				local RenderedBottomBarVisible = if ICY then p1908:getRenderedBottomBarVisible(p1908.props) else p1908.props.bottomBarVisible
 				local SelectedBottomBarItemIndex = if AppNavAppContainerBottomBarIndexFromNav then p1908:getSelectedBottomBarItemIndex() else p1908.props.selectedBottomBarItemIndex
 				local CurrentPage = if AppNavAppContainerCurrentPageFromNav then p1908:getCurrentPage() else p1908.props.currentPage
 				local IsNavBarPlacementMatch: boolean = RenderedBottomBarVisible and (not p1908.props.use3DPanels and p1908.props.navBarPlacement == Ebz.Placement.Left)
@@ -842089,7 +842113,7 @@ return table.freeze({
 					local BottomBarItem = SelectedBottomBarItemIndex and BottomBarItems[SelectedBottomBarItemIndex]
 					IsMomentsMatch = (BottomBarItem and BottomBarItem.page) == DQK.Moments or CurrentPage == DQK.Moments
 				end
-				local Element = RoactModule.createElement(ICM)
+				local Element = RoactModule.createElement(ICN)
 				local DeviceInsetsResult = HardwareSafeAreaInsets.deviceInsets()
 				
 				return RoactModule.createElement("Folder", {}, {
@@ -842109,11 +842133,11 @@ return table.freeze({
 					}),
 					RNBypassTree = RoactModule.createElement(RoactModule.Portal, { target = CoreGui }, {
 						LuaAppScreenGui = WithStyleFunction(function(p1909)
-							-- upvalues: GlobalGuiInset (copy), ICX (upval), IsNavBarPlacementMatch (copy), p1908 (copy), ShouldUseDeviceSafeInsets (upval), FFlagLuaAppSupportDeviceSafeInsets (upval), config (upval), RoactModule (upval), VT (upval), FFlagLuaAppEnableDeviceInsetBackground (upval), ICW (upval), IBu (upval), DQK (upval), DeviceInsetsResult (copy), CjY (upval), Ebz (upval), FFlagEnableStickyShortcutBarOnAllPlatforms (upval), RenderedBottomBarVisible (copy), ScreenSize (copy), FFlagFixNavigationInsetsOnHiddenTabBar (upval), CurrentPage (copy), FFlagMomentsDarkAppNavBar (upval), ReactModule (upval), v635 (upval), IsMomentsMatch (ref), FocusNavigableSurfaceWrapper (upval), FocusNavigableSurfaceIdentifierEnum (upval), FFlagAddGamepadBumperNavigation (upval), FFlagEnableSplitPaneAvatarOverlay (upval), IAN (upval), FFlagSignalsNavP3dRouteGated (upval), MemoResult (upval), DQQ (upval), IAO (upval), DLT (upval), SelectedBottomBarItemIndex (copy), BottomBarItems (copy), IsPioneerLandingPage (ref), IBy (upval), FFlagUnifyShortcutBarUnifiedIXPExposure (upval), StickyShortcutBarExposureLogger (upval), AppShortcutBarContext (upval), AppShortcutBarContainer (upval), ICS (upval), ICT (upval), ICU (upval), HasNextEntry (upval), IDU (upval), VRReadyWrapper (upval), VRConstants (upval), IsVRAppBuildFunction (upval)
+							-- upvalues: GlobalGuiInset (copy), ICY (upval), IsNavBarPlacementMatch (copy), p1908 (copy), ShouldUseDeviceSafeInsets (upval), FFlagLuaAppSupportDeviceSafeInsets (upval), config (upval), RoactModule (upval), VT (upval), FFlagLuaAppEnableDeviceInsetBackground (upval), ICX (upval), IBu (upval), DQK (upval), DeviceInsetsResult (copy), CjY (upval), Ebz (upval), FFlagEnableStickyShortcutBarOnAllPlatforms (upval), RenderedBottomBarVisible (copy), ScreenSize (copy), FFlagFixNavigationInsetsOnHiddenTabBar (upval), CurrentPage (copy), FFlagMomentsDarkAppNavBar (upval), ReactModule (upval), v635 (upval), IsMomentsMatch (ref), FocusNavigableSurfaceWrapper (upval), FocusNavigableSurfaceIdentifierEnum (upval), FFlagAddGamepadBumperNavigation (upval), FFlagEnableSplitPaneAvatarOverlay (upval), IAN (upval), FFlagSignalsNavP3dRouteGated (upval), MemoResult (upval), DQQ (upval), IAO (upval), DLT (upval), SelectedBottomBarItemIndex (copy), BottomBarItems (copy), IsPioneerLandingPage (ref), IBy (upval), FFlagUnifyShortcutBarUnifiedIXPExposure (upval), StickyShortcutBarExposureLogger (upval), AppShortcutBarContext (upval), AppShortcutBarContainer (upval), ICT (upval), ICU (upval), ICV (upval), HasNextEntry (upval), IDV (upval), VRReadyWrapper (upval), VRConstants (upval), IsVRAppBuildFunction (upval)
 							local UIPadding = nil
 							local X = 0
 							local Y = 0
-							local NavBarSize = if ICX then if IsNavBarPlacementMatch then p1908.props.navBarSize else 0 else GlobalGuiInset.left
+							local NavBarSize = if ICY then if IsNavBarPlacementMatch then p1908.props.navBarSize else 0 else GlobalGuiInset.left
 							
 							if ShouldUseDeviceSafeInsets or not FFlagLuaAppSupportDeviceSafeInsets then
 								if ShouldUseDeviceSafeInsets and VT.FFlagFixOverlayTopInsetForDeviceSafeInsets then
@@ -842129,12 +842153,12 @@ return table.freeze({
 									PaddingLeft = UDim.new(0, NavBarSize)
 								})
 							end
-							local _Vector2 = if ICX and IsNavBarPlacementMatch then Vector2.new(X, Y) else nil
+							local _Vector2 = if ICY and IsNavBarPlacementMatch then Vector2.new(X, Y) else nil
 							local v637 = false
 							local _UDim2 = UDim2.fromOffset(0, 0)
 							
 							if not FFlagLuaAppEnableDeviceInsetBackground then
-								local IBuResult = if ICW then IBu(p1908.props.currentPage) else p1908.props.currentPage == DQK.AvatarExperienceRoot
+								local IBuResult = if ICX then IBu(p1908.props.currentPage) else p1908.props.currentPage == DQK.AvatarExperienceRoot
 								v637 = ShouldUseDeviceSafeInsets and (if DeviceInsetsResult.top > 0 or DeviceInsetsResult.bottom > 0 or DeviceInsetsResult.left > 0 or DeviceInsetsResult.right > 0 then not IBuResult or p1908.props.navBarPlacement == Ebz.Placement.Left else p1908.props.usePreferredInput == CjY.Input.Touch and (not IBuResult or p1908.props.navBarPlacement == Ebz.Placement.Left))
 								local ExperienceDetailInNavTree = FFlagEnableStickyShortcutBarOnAllPlatforms and p1908.props.experienceDetailInNavTree
 								_UDim2 = if RenderedBottomBarVisible or ExperienceDetailInNavTree then if IBuResult then UDim2.fromOffset(DeviceInsetsResult.left + p1908.props.navBarSize, ScreenSize.Y + DeviceInsetsResult.top + DeviceInsetsResult.bottom) else UDim2.fromOffset(ScreenSize.X + DeviceInsetsResult.left + DeviceInsetsResult.right, ScreenSize.Y + DeviceInsetsResult.top + DeviceInsetsResult.bottom) else UDim2.fromOffset(0, 0)
@@ -842172,8 +842196,8 @@ return table.freeze({
 										ShortcutBar = RoactModule.createElement(AppShortcutBarContainer)
 									})
 								}),
-								NativeCloseEventConnector = if config.FFlagEnableSystemTrayModals then RoactModule.createElement(ICS, { onNativeCloseEvent = ICT }) else nil,
-								DeviceInsetBackground = if FFlagLuaAppEnableDeviceInsetBackground or _Vector2 and not v637 then RoactModule.createElement(ICU, {
+								NativeCloseEventConnector = if config.FFlagEnableSystemTrayModals then RoactModule.createElement(ICT, { onNativeCloseEvent = ICU }) else nil,
+								DeviceInsetBackground = if FFlagLuaAppEnableDeviceInsetBackground or _Vector2 and not v637 then RoactModule.createElement(ICV, {
 									backgroundColor = p1909.Theme.BackgroundDefault.Color,
 									backgroundTransparency = p1909.Theme.BackgroundDefault.Transparency,
 									bottomBarVisible = RenderedBottomBarVisible,
@@ -842194,7 +842218,7 @@ return table.freeze({
 							}
 							
 							if HasNextEntry then
-								config1.AppThemeBackgroundLayer = ReactModule.createElement(IDU, {
+								config1.AppThemeBackgroundLayer = ReactModule.createElement(IDV, {
 									currentPage = CurrentPage,
 									deviceInsetBackground = config1.DeviceInsetBackground
 								}, { RNAppContainer = config1.RNAppContainer })
@@ -842223,20 +842247,20 @@ return table.freeze({
 						end)
 					}),
 					TopBanner = if config.GetFFlagLuaAppEnableTopBanner() then RoactModule.createElement(IBn, { displayOrder = DLT.DisplayOrder.TopBanner }) else nil,
-					FlyoutSidePanel = if EbM then RoactModule.createElement(IDM, { displayOrder = DLT.DisplayOrder.FlyoutSidePanel }) else nil,
+					FlyoutSidePanel = if EbM then RoactModule.createElement(IDN, { displayOrder = DLT.DisplayOrder.FlyoutSidePanel }) else nil,
 					FullscreenTitleBar = RoactModule.createElement(IBv, { displayOrder = DLT.DisplayOrder.FullscreenTitleBar }),
 					CustomTitleBar = if FFlagCustomTitleBarM1Enabled and CustomTitleBarPortal then RoactModule.createElement(CustomTitleBarPortal, {
 						title = "Roblox",
 						displayOrder = DLT.DisplayOrder.CustomTitleBar
 					}) else nil,
 					VRPointer = if p1908.props.use3DPanels then Element else nil,
-					AppLoadingSplashScreen = RoactModule.createElement(ICP),
-					ShellEventsContainer = RoactModule.createElement(ICQ, { currentPage = CurrentPage }),
+					AppLoadingSplashScreen = RoactModule.createElement(ICQ),
+					ShellEventsContainer = RoactModule.createElement(ICR, { currentPage = CurrentPage }),
 					ProgressLoadingAssetsScreenGui = if EnableProgressLoadingAssetsAppContainer then RoactModule.createElement(ProgressLoadingAssetsScreenGui, { displayOrder = DLT.DisplayOrder.ProgressLoadingAssets }) else nil,
 					SduiDiscoveryDependencyUpdater = RoactModule.createElement(SduiDiscoveryDependencyUpdater),
-					SduiOpenSearchResultsWithQueryReceiver = RoactModule.createElement(IDL),
+					SduiOpenSearchResultsWithQueryReceiver = RoactModule.createElement(IDM),
 					UniversalShareSheet = if FFlagEnableShareSheet then RoactModule.createElement(UniversalShareSheetHost) else nil,
-					RobloxSubscriptionOnboardingSheet = if GaU then RoactModule.createElement(IDa) else nil,
+					RobloxSubscriptionOnboardingSheet = if GaU then RoactModule.createElement(IDb) else nil,
 					DebugPanel = if FFlagAppDebugPanel then RoactModule.createElement(DebugPanel) else nil
 				})
 			end
@@ -842410,7 +842434,7 @@ return table.freeze({
 				loggingProtocol = AppLogging,
 				appLifecycleObserverService = if FFlagAppContainerReadyToRender then AppAppLifecycleObserverService else nil
 			})((ReactModule.memo(function(p1908)
-				-- upvalues: FFlagSignalsNavProjected (copy), ReactModule (copy), computeAppContainerNavPropsFromRouteHistory (copy), GetLegacyHistoryFromRoactNavigationState (copy), FFlagSignalsNavP3dRouteGated (copy), GetLegacyNavigationStore (copy), SignalsModule (copy), TutilsModule (copy), UseSignalStateFunction (copy), FFlagUseSignalsForAuthenticationStatus (copy), GetAuthenticationStatusStore (copy), GBY (copy), FFlagEnableArgus (copy), ICY (copy), FFlagUseSignalsForDeviceOrientation (copy), FFlagLuaAppEdpKeepFullPageOnPortraitRotation (copy), GetDeviceOrientationStore (copy), v637 (copy), CryoModule (copy)
+				-- upvalues: FFlagSignalsNavProjected (copy), ReactModule (copy), computeAppContainerNavPropsFromRouteHistory (copy), GetLegacyHistoryFromRoactNavigationState (copy), FFlagSignalsNavP3dRouteGated (copy), GetLegacyNavigationStore (copy), SignalsModule (copy), TutilsModule (copy), UseSignalStateFunction (copy), FFlagUseSignalsForAuthenticationStatus (copy), GetAuthenticationStatusStore (copy), GBY (copy), FFlagEnableArgus (copy), ICZ (copy), FFlagUseSignalsForDeviceOrientation (copy), FFlagLuaAppEdpKeepFullPageOnPortraitRotation (copy), GetDeviceOrientationStore (copy), v637 (copy), CryoModule (copy)
 				local t = {}
 				
 				if FFlagSignalsNavProjected then
@@ -842436,7 +842460,7 @@ return table.freeze({
 					end
 				end
 				t.userLoggedIn = if FFlagUseSignalsForAuthenticationStatus then UseSignalStateFunction(GetAuthenticationStatusStore(false).getStatus) == GBY.LOGGED_IN else nil
-				t.displayMomentsTab = if FFlagEnableArgus then ICY().isAmpPolicyEnabled else nil
+				t.displayMomentsTab = if FFlagEnableArgus then ICZ().isAmpPolicyEnabled else nil
 				t.deviceOrientation = if FFlagUseSignalsForDeviceOrientation and FFlagLuaAppEdpKeepFullPageOnPortraitRotation then UseSignalStateFunction(GetDeviceOrientationStore(false).getDeviceOrientation) else nil
 				
 				return ReactModule.createElement(v637, CryoModule.Dictionary.union(p1908, t))
@@ -842522,7 +842546,7 @@ return table.freeze({
 			return game:DefineFastFlag("AppThemeIconSnapshot", false)
 		end
 		
-		function Tbl1.iEC()
+		function Tbl1.iED()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
 			local FXZ = Tbl1.loadModule("fXZ")
@@ -842558,7 +842582,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iEE()
+		function Tbl1.iEF()
 			-- upvalues: Tbl1 (ref)
 			local FXZ = Tbl1.loadModule("fXZ")
 			local FQG = Tbl1.loadModule("fQG")
@@ -842639,7 +842663,7 @@ return table.freeze({
 			return game:DefineFastFlag("AppThemeIconSnapshotOncePerDay", false) and game:GetEngineFeature("UserIdToThemeIconSnapshotDayKeyAvailable")
 		end
 		
-		function Tbl1.iEG()
+		function Tbl1.iEH()
 			-- upvalues: Tbl1 (ref)
 			local HttpService = game:GetService("HttpService")
 			local AppStorageService = game:GetService("AppStorageService")
@@ -842696,7 +842720,7 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iED()
+		function Tbl1.iEE()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -842707,18 +842731,18 @@ return table.freeze({
 			local FQE = Tbl1.loadModule("fQE")
 			local FYQ = Tbl1.loadModule("fYQ")
 			local FZi = Tbl1.loadModule("fZi")
-			local IEE = Tbl1.loadModule("iEE")
+			local IEF = Tbl1.loadModule("iEF")
 			local FXY = Tbl1.loadModule("fXY")
-			local IEF = Tbl1.loadModule("AppThemeIconSnapshotOncePerDay")
-			local IEG = if IEF then Tbl1.loadModule("iEG") else nil
-			local AppAppLifecycleObserverService = if IEF then Tbl1.loadModule("evU").AppAppLifecycleObserverService else nil
+			local IEG = Tbl1.loadModule("AppThemeIconSnapshotOncePerDay")
+			local IEH = if IEG then Tbl1.loadModule("iEH") else nil
+			local AppAppLifecycleObserverService = if IEG then Tbl1.loadModule("evU").AppAppLifecycleObserverService else nil
 			local FOX = Tbl1.loadModule("fOX")
-			local EBg = if IEF then Tbl1.loadModule("eBg") else nil
+			local EBg = if IEG then Tbl1.loadModule("eBg") else nil
 			local t = {}
 			local UnixTimestampRatios = {}
 			
 			return function(p1909: number, p1910, p1911, IsRobloxPlusUpsellEligible, CanApplyPlusThemes)
-				-- upvalues: UseSignalStateFunction (copy), FFlagAppIconSelectionPage (copy), FOX (copy), Eml (copy), ReactModule (copy), SignalsModule (copy), IEF (copy), UnixTimestampRatios (copy), IEG (copy), t (copy), FXY (copy), IEE (copy), FQE (copy), FYQ (copy), FZi (copy), EBg (copy), AppAppLifecycleObserverService (copy)
+				-- upvalues: UseSignalStateFunction (copy), FFlagAppIconSelectionPage (copy), FOX (copy), Eml (copy), ReactModule (copy), SignalsModule (copy), IEG (copy), UnixTimestampRatios (copy), IEH (copy), t (copy), FXY (copy), IEF (copy), FQE (copy), FYQ (copy), FZi (copy), EBg (copy), AppAppLifecycleObserverService (copy)
 				local IsUseSignalStateResult = UseSignalStateFunction(p1910) == true
 				local IsFOXResult: boolean = if FFlagAppIconSelectionPage then FOX(function(p1912)
 					return p1912.getShowAppIconSetting()
@@ -842733,20 +842757,20 @@ return table.freeze({
 				end, { UserSettingsStore })))
 				local Inverted: boolean = p1909 > 0 and (not ((if CanApplyPlusThemes == nil then IsUseSignalStateResult else CanApplyPlusThemes) and p1911) or UseSignalStateResult ~= "NotReady")
 				local UseResult = ReactModule.useCallback(function()
-					-- upvalues: Inverted (copy), IEF (upval), UnixTimestampRatios (upval), p1909 (copy), IEG (upval), t (upval), FXY (upval), IEE (upval), FQE (upval), FYQ (upval), IsFOXResult (copy), FZi (upval), IsUseSignalStateResult (copy), CanApplyPlusThemes (copy), IsRobloxPlusUpsellEligible (copy), p1911 (copy)
+					-- upvalues: Inverted (copy), IEG (upval), UnixTimestampRatios (upval), p1909 (copy), IEH (upval), t (upval), FXY (upval), IEF (upval), FQE (upval), FYQ (upval), IsFOXResult (copy), FZi (upval), IsUseSignalStateResult (copy), CanApplyPlusThemes (copy), IsRobloxPlusUpsellEligible (copy), p1911 (copy)
 					if not Inverted then return end
-					local UnixTimestampRatio = if IEF then DateTime.now().UnixTimestamp // 86400 else nil
+					local UnixTimestampRatio = if IEG then DateTime.now().UnixTimestamp // 86400 else nil
 					
-					if IEF then
+					if IEG then
 						if UnixTimestampRatios[p1909] == UnixTimestampRatio then return end
 						UnixTimestampRatios[p1909] = UnixTimestampRatio
 						
-						if IEG.wasSentOnDay(p1909, UnixTimestampRatio) then return end
+						if IEH.wasSentOnDay(p1909, UnixTimestampRatio) then return end
 					else
 						if t[p1909] then return end
 						t[p1909] = true
 					end
-					FXY.reportThemeIconSnapshot(IEE({
+					FXY.reportThemeIconSnapshot(IEF({
 						storedThemeKey = FQE(false).getColorThemeKey(false),
 						deviceThemeKey = FYQ.getThemeKey(),
 						appliedAppIcon = if IsFOXResult then FZi(false).getAppIcon(false) else nil,
@@ -842756,8 +842780,8 @@ return table.freeze({
 						isKids = not p1911
 					}))
 					
-					if IEF then
-						IEG.markSentOnDay(p1909, UnixTimestampRatio)
+					if IEG then
+						IEH.markSentOnDay(p1909, UnixTimestampRatio)
 					end
 				end, {
 					p1909, Inverted, IsUseSignalStateResult, p1911, IsRobloxPlusUpsellEligible,
@@ -842777,7 +842801,7 @@ return table.freeze({
 					end
 				end, { Inverted, UseResult })
 				
-				if IEF then
+				if IEG then
 					local EBgResult = EBg(AppAppLifecycleObserverService)
 					ReactModule.useEffect(function()
 						-- upvalues: EBgResult (copy), UseResult (copy)
@@ -842796,7 +842820,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iEz()
+		function Tbl1.iEA()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -842815,11 +842839,11 @@ return table.freeze({
 			local FYq = Tbl1.loadModule("SystemThemeLuaEnabled10_2")
 			local SystemThemeService = FYq.GetSystemThemeService()
 			local FFlagSeedAccountThemeFromDisk = Tbl1.loadModule("vT").FFlagSeedAccountThemeFromDisk
-			local IEA = Tbl1.loadModule("AppIconResetToDefault")
+			local IEB = Tbl1.loadModule("AppIconResetToDefault")
 			local FYN = Tbl1.loadModule("AppThemesAccessFromAmp")
 			local FFlagAppIconSelectionPage = Tbl1.loadModule("vT").FFlagAppIconSelectionPage
 			local FYb = Tbl1.loadModule("AppThemeIconTelemetry")
-			local IEB = Tbl1.loadModule("AppThemeIconSnapshot")
+			local IEC = Tbl1.loadModule("AppThemeIconSnapshot")
 			local FXY = if FYb then Tbl1.loadModule("fXY") else nil
 			
 			local function selectDarkColorModeForSyncedTheme(ColorThemeKey, Halloween)
@@ -842854,11 +842878,11 @@ return table.freeze({
 			local EBg = Tbl1.loadModule("eBg")
 			local FYL = Tbl1.loadModule("fYL")
 			local FOX = Tbl1.loadModule("fOX")
-			local IEC = if FFlagAppIconSelectionPage then Tbl1.loadModule("iEC") else nil
-			local IED = if IEB then Tbl1.loadModule("iED") else nil
+			local IED = if FFlagAppIconSelectionPage then Tbl1.loadModule("iED") else nil
+			local IEE = if IEC then Tbl1.loadModule("iEE") else nil
 			
 			return function()
-				-- upvalues: Eml (copy), FYM (copy), FYU (copy), FYL (copy), FYN (copy), ReactModule (copy), IEA (copy), FFlagAppIconSelectionPage (copy), SystemThemeService (copy), FOX (copy), UseSignalStateFunction (copy), IEC (copy), FFlagSeedAccountThemeFromDisk (copy), FQE (copy), FQG (copy), FQH (copy), SignalsModule (copy), selectDarkColorModeForSyncedTheme (copy), FYb (copy), FYQ (copy), FYW (copy), FXY (copy), UseRealtimeNamespaceFunction (copy), UseRealtimeConnectionStateChangedFunction (copy), EBg (copy), AppAppLifecycleObserverService (copy), IEB (copy), IED (copy)
+				-- upvalues: Eml (copy), FYM (copy), FYU (copy), FYL (copy), FYN (copy), ReactModule (copy), IEB (copy), FFlagAppIconSelectionPage (copy), SystemThemeService (copy), FOX (copy), UseSignalStateFunction (copy), IED (copy), FFlagSeedAccountThemeFromDisk (copy), FQE (copy), FQG (copy), FQH (copy), SignalsModule (copy), selectDarkColorModeForSyncedTheme (copy), FYb (copy), FYQ (copy), FYW (copy), FXY (copy), UseRealtimeNamespaceFunction (copy), UseRealtimeConnectionStateChangedFunction (copy), EBg (copy), AppAppLifecycleObserverService (copy), IEC (copy), IEE (copy)
 				local UserSettingsStore = Eml.UserSettings.getUserSettingsStore(false)
 				local GetHasRobloxSubscriptionFunction = FYM.RobloxSubscriptionSignals.get().getHasRobloxSubscription
 				local FYUResult = FYU()
@@ -842873,7 +842897,7 @@ return table.freeze({
 						return HasRobloxPlusSubscription
 					end, { HasRobloxPlusSubscription })
 				end
-				if IEA and not FFlagAppIconSelectionPage then
+				if IEB and not FFlagAppIconSelectionPage then
 					ReactModule.useLayoutEffect(function()
 						-- upvalues: SystemThemeService (upval)
 						if SystemThemeService then
@@ -842882,7 +842906,7 @@ return table.freeze({
 					end, {})
 				end
 				if FFlagAppIconSelectionPage then
-					IEC(FYUResult, UseSignalStateFunction(GetHasRobloxSubscriptionFunction) == true, (FOX(function(p1909)
+					IED(FYUResult, UseSignalStateFunction(GetHasRobloxSubscriptionFunction) == true, (FOX(function(p1909)
 						return p1909.getShowAppIconSetting()
 					end)))
 				end
@@ -843044,13 +843068,13 @@ return table.freeze({
 					end
 				end, { EBgResult, UseResult })
 				
-				if IEB then
-					IED(FYUResult, GetHasRobloxSubscriptionFunction, CanSeeExclusiveThemes, FYLResult.isRobloxPlusUpsellEligible, if FYN then Callback(false) else nil)
+				if IEC then
+					IEE(FYUResult, GetHasRobloxSubscriptionFunction, CanSeeExclusiveThemes, FYLResult.isRobloxPlusUpsellEligible, if FYN then Callback(false) else nil)
 				end
 			end
 		end
 		
-		function Tbl1.iEy()
+		function Tbl1.iEz()
 			-- upvalues: Tbl1 (ref)
 			local CoreGui = game:GetService("CoreGui")
 			local CorePackages = game:GetService("CorePackages")
@@ -843061,13 +843085,13 @@ return table.freeze({
 			local CryoModule = require(CorePackages.Packages.Cryo)
 			local ThemeName = require(CorePackages.Packages.Foundation).Enums.ThemeName
 			local FZo = Tbl1.loadModule("fZo")
-			local IEz = Tbl1.loadModule("iEz")
+			local IEA = Tbl1.loadModule("iEA")
 			local IBl = Tbl1.loadModule("LuaAppStableStyleProviderElements")
 			local FFlagSubscriptionPurchaseFollowsAppTheme = Tbl1.loadModule("vT").FFlagSubscriptionPurchaseFollowsAppTheme
 			
 			return function(p1909)
-				-- upvalues: IEz (copy), FZo (copy), FFlagSubscriptionPurchaseFollowsAppTheme (copy), ReactModule (copy), EAj (copy), ThemeName (copy), CryoModule (copy), IBl (copy), UiModeStyleProvider (copy), ReactRobloxModule (copy), CoreGui (copy)
-				IEz()
+				-- upvalues: IEA (copy), FZo (copy), FFlagSubscriptionPurchaseFollowsAppTheme (copy), ReactModule (copy), EAj (copy), ThemeName (copy), CryoModule (copy), IBl (copy), UiModeStyleProvider (copy), ReactRobloxModule (copy), CoreGui (copy)
+				IEA()
 				local FZoResult = FZo()
 				
 				if FFlagSubscriptionPurchaseFollowsAppTheme then
@@ -843096,7 +843120,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iEH()
+		function Tbl1.iEI()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -843252,7 +843276,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iEI()
+		function Tbl1.iEJ()
 			-- upvalues: Tbl1 (ref)
 			local RunService = game:GetService("RunService")
 			local RoactServices = Tbl1.loadModule("evT").RoactServices
@@ -843295,7 +843319,7 @@ return table.freeze({
 			return RoactServices.connect({ analytics = EvX })(EventStreamUpdateComponent)
 		end
 		
-		function Tbl1.iEL()
+		function Tbl1.iEM()
 			-- upvalues: Tbl1 (ref)
 			local Players = game:GetService("Players")
 			local VS = Tbl1.loadModule("vS")
@@ -843344,17 +843368,17 @@ return table.freeze({
 			return removePlayerPersonalData
 		end
 		
-		function Tbl1.iEP()
+		function Tbl1.iEQ()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("K"))
 		end
 		
-		function Tbl1.iEO()
+		function Tbl1.iEP()
 			-- upvalues: Tbl1 (ref)
 			local SessionService = game:GetService("SessionService")
 			
 			return {
-				SessionChangedSignal = Tbl1.loadModule("iEP").Signal.new(),
+				SessionChangedSignal = Tbl1.loadModule("iEQ").Signal.new(),
 				GetRootSID = function(_)
 					-- upvalues: SessionService (copy)
 					return SessionService:GetRootSID()
@@ -843414,9 +843438,9 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iEQ()
+		function Tbl1.iER()
 			-- upvalues: Tbl1 (ref)
-			local Signal = Tbl1.loadModule("iEP").Signal
+			local Signal = Tbl1.loadModule("iEQ").Signal
 			local Module = {}
 			Module.__index = Module
 			
@@ -843452,16 +843476,16 @@ return table.freeze({
 				return Text1
 			end
 			
-			function LUAUWEAVE_MODULE_GLOBALS_iEQ_findSid(p1910, Sid)
+			function LUAUWEAVE_MODULE_GLOBALS_iER_findSid(p1910, Sid)
 				if p1910.sid == Sid then
 					return p1910
 				end
-				local LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult = nil
+				local LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult = nil
 				for _, child in p1910.children do
-					LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult = LUAUWEAVE_MODULE_GLOBALS_iEQ_findSid(child, Sid)
+					LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult = LUAUWEAVE_MODULE_GLOBALS_iER_findSid(child, Sid)
 					
-					if LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult ~= nil then
-						return LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult
+					if LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult ~= nil then
+						return LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult
 					end
 				end
 				return nil
@@ -843487,7 +843511,7 @@ return table.freeze({
 			end
 			
 			function Module1:_findSid(p1911)
-				return LUAUWEAVE_MODULE_GLOBALS_iEQ_findSid(self.mockRootNode, p1911)
+				return LUAUWEAVE_MODULE_GLOBALS_iER_findSid(self.mockRootNode, p1911)
 			end
 			
 			function Module1._dumpSessionTree(p1911)
@@ -843499,23 +843523,23 @@ return table.freeze({
 			end
 			
 			function Module1:SetSession(p1911, p1912, p1913)
-				(LUAUWEAVE_MODULE_GLOBALS_iEQ_findSid(self.mockRootNode, p1911) or self.mockRootNode):addChild(p1912, p1913)
+				(LUAUWEAVE_MODULE_GLOBALS_iER_findSid(self.mockRootNode, p1911) or self.mockRootNode):addChild(p1912, p1913)
 			end
 			
 			function Module1:ReplaceSession(p1911, p1912)
-				local LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult = LUAUWEAVE_MODULE_GLOBALS_iEQ_findSid(self.mockRootNode, p1911)
+				local LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult = LUAUWEAVE_MODULE_GLOBALS_iER_findSid(self.mockRootNode, p1911)
 				
-				if LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult ~= nil and LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult.parent ~= nil then
-					LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult.parent.children[p1911] = nil
-					LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult.parent:addChild(p1911, p1912)
+				if LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult ~= nil and LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult.parent ~= nil then
+					LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult.parent.children[p1911] = nil
+					LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult.parent:addChild(p1911, p1912)
 				end
 			end
 			
 			function Module1:RemoveSession(p1911)
-				local LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult = LUAUWEAVE_MODULE_GLOBALS_iEQ_findSid(self.mockRootNode, p1911)
+				local LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult = LUAUWEAVE_MODULE_GLOBALS_iER_findSid(self.mockRootNode, p1911)
 				
-				if LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult ~= nil then
-					local Parent = LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult.parent
+				if LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult ~= nil then
+					local Parent = LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult.parent
 					
 					if Parent ~= nil then
 						Parent.children[p1911] = nil
@@ -843524,21 +843548,21 @@ return table.freeze({
 			end
 			
 			function Module1:GetMetadata(p1911, p1912)
-				local LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult = LUAUWEAVE_MODULE_GLOBALS_iEQ_findSid(self.mockRootNode, p1911)
+				local LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult = LUAUWEAVE_MODULE_GLOBALS_iER_findSid(self.mockRootNode, p1911)
 				
-				return if LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult == nil then nil else LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult.metadata[p1912]
+				return if LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult == nil then nil else LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult.metadata[p1912]
 			end
 			
 			function Module1:SetMetadata(p1911, p1912, p1913)
-				local LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult = LUAUWEAVE_MODULE_GLOBALS_iEQ_findSid(self.mockRootNode, p1911)
+				local LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult = LUAUWEAVE_MODULE_GLOBALS_iER_findSid(self.mockRootNode, p1911)
 				
-				if LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult ~= nil then
-					LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult.metadata[p1912] = p1913
+				if LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult ~= nil then
+					LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult.metadata[p1912] = p1913
 				end
 			end
 			
 			function Module1:SessionExists(p1911): boolean
-				return LUAUWEAVE_MODULE_GLOBALS_iEQ_findSid(self.mockRootNode, p1911) ~= nil
+				return LUAUWEAVE_MODULE_GLOBALS_iER_findSid(self.mockRootNode, p1911) ~= nil
 			end
 			
 			function Module1:RemoveSessionsWithMetadataKey(p1911)
@@ -843573,23 +843597,23 @@ return table.freeze({
 			end
 			
 			function Module1:GetSessionTag(p1913)
-				local LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult = LUAUWEAVE_MODULE_GLOBALS_iEQ_findSid(self.mockRootNode, p1913)
+				local LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult = LUAUWEAVE_MODULE_GLOBALS_iER_findSid(self.mockRootNode, p1913)
 				
-				return if LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult == nil then "" else LUAUWEAVE_MODULE_GLOBALS_iEQ_findSidResult.tag
+				return if LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult == nil then "" else LUAUWEAVE_MODULE_GLOBALS_iER_findSidResult.tag
 			end
 			
 			return Module1
 		end
 		
-		function Tbl1.iES()
+		function Tbl1.iET()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("Cg"))
 		end
 		
-		function Tbl1.iER()
+		function Tbl1.iES()
 			-- upvalues: Tbl1 (ref)
 			local SessionService = game:GetService("SessionService")
-			local SessionType = Tbl1.loadModule("iES").SessionType
+			local SessionType = Tbl1.loadModule("iET").SessionType
 			local Module = {}
 			Module.__index = Module
 			
@@ -843641,21 +843665,21 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iEN()
+		function Tbl1.iEO()
 			-- upvalues: Tbl1 (ref)
 			return {
-				SessionServiceWrapper = Tbl1.loadModule("iEO"),
-				MockSessionService = Tbl1.loadModule("iEQ"),
-				SessionInfo = Tbl1.loadModule("iER")
+				SessionServiceWrapper = Tbl1.loadModule("iEP"),
+				MockSessionService = Tbl1.loadModule("iER"),
+				SessionInfo = Tbl1.loadModule("iES")
 			}
 		end
 		
-		function Tbl1.iEM()
+		function Tbl1.iEN()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iEN"))
+			return (Tbl1.loadModule("iEO"))
 		end
 		
-		function Tbl1.iET()
+		function Tbl1.iEU()
 			-- upvalues: Tbl1 (ref)
 			return {
 				description = "Report Lua errors to Points with document name \"luashellerrors\"",
@@ -843667,7 +843691,7 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iEU()
+		function Tbl1.iEV()
 			-- upvalues: Tbl1 (ref)
 			return {
 				eventName = "LuaAppsError",
@@ -843678,7 +843702,7 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iEV()
+		function Tbl1.iEW()
 			local TelemetryService = game:GetService("TelemetryService")
 			local config = {
 				eventName = "LuaAppObservedErrorSignal",
@@ -843699,13 +843723,13 @@ return table.freeze({
 			return game:DefineFastFlag("LuaAppEnableObservedErrorSignalCounter", false)
 		end
 		
-		function Tbl1.iFf()
+		function Tbl1.iFg()
 			return { SDK_VERSION = "1.0.0", SENTRY_VERSION = "7" }
 		end
 		
-		function Tbl1.iFe()
+		function Tbl1.iFf()
 			-- upvalues: Tbl1 (ref)
-			local IFf = Tbl1.loadModule("iFf")
+			local IFg = Tbl1.loadModule("iFg")
 			
 			return {
 				parse_dsn = function(p1912)
@@ -843753,21 +843777,21 @@ return table.freeze({
 					return `https://{Attributes.host}/api/{Attributes.project_id}/envelope/`
 				end,
 				build_auth_header = function(Dsn): string
-					-- upvalues: IFf (copy)
-					return `Sentry sentry_version={IFf.SENTRY_VERSION}, sentry_key={Dsn.public_key}, sentry_client=sentry-lua/{IFf.SDK_VERSION}`
+					-- upvalues: IFg (copy)
+					return `Sentry sentry_version={IFg.SENTRY_VERSION}, sentry_key={Dsn.public_key}, sentry_client=sentry-lua/{IFg.SDK_VERSION}`
 				end
 			}
 		end
 		
-		function Tbl1.iFd()
+		function Tbl1.iFe()
 			-- upvalues: Tbl1 (ref)
-			local IFe = Tbl1.loadModule("iFe")
+			local IFf = Tbl1.loadModule("iFf")
 			local Module = {}
 			Module.__index = Module
 			
 			function Module:new(p1912, HttpServiceImpl)
-				-- upvalues: IFe (copy), Module (copy)
-				local Parse_dsnResult, Parse_dsnResult2 = IFe.parse_dsn(p1912 or "")
+				-- upvalues: IFf (copy), Module (copy)
+				local Parse_dsnResult, Parse_dsnResult2 = IFf.parse_dsn(p1912 or "")
 				
 				if not Parse_dsnResult then
 					error("Invalid DSN: " .. (Parse_dsnResult2 or "Unknown error"))
@@ -843775,9 +843799,9 @@ return table.freeze({
 				return (setmetatable({
 					httpServiceImpl = HttpServiceImpl,
 					dsn = Parse_dsnResult,
-					endpoint = IFe.build_ingest_url(Parse_dsnResult),
+					endpoint = IFf.build_ingest_url(Parse_dsnResult),
 					headers = {
-						["X-Sentry-Auth"] = IFe.build_auth_header(Parse_dsnResult)
+						["X-Sentry-Auth"] = IFf.build_auth_header(Parse_dsnResult)
 					}
 				}, Module))
 			end
@@ -843816,7 +843840,7 @@ return table.freeze({
 			end
 			
 			function Module:send_attachments(Event_id, List, Callback: (any, any) -> ())
-				-- upvalues: IFe (copy)
+				-- upvalues: IFf (copy)
 				local HttpServiceImpl = self.httpServiceImpl
 				
 				if Event_id and #List ~= 0 then
@@ -843837,7 +843861,7 @@ return table.freeze({
 						table.insert(List1, value.data)
 					end
 					local Joined = table.concat(List1, "\n")
-					local Envelope_url = IFe.build_envelope_url(self.dsn)
+					local Envelope_url = IFf.build_envelope_url(self.dsn)
 					local Success, Result = pcall(function()
 						-- upvalues: HttpServiceImpl (copy), Envelope_url (copy), self (copy), Joined (copy), Callback (copy)
 						HttpServiceImpl:RequestInternal({
@@ -843879,10 +843903,10 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iFc()
+		function Tbl1.iFd()
 			-- upvalues: Tbl1 (ref), LUAUWEAVESENTRYDEBUGIDS (upval)
-			local IFd = Tbl1.loadModule("iFd")
-			local IFf = Tbl1.loadModule("iFf")
+			local IFe = Tbl1.loadModule("iFe")
+			local IFg = Tbl1.loadModule("iFg")
 			local IsStudio = game:GetService("RunService"):IsStudio()
 			
 			local function _(): boolean
@@ -843951,13 +843975,13 @@ return table.freeze({
 			Module.__index = Module
 			
 			function Module:new(Config, HttpService)
-				-- upvalues: IFd (copy), Module (copy)
+				-- upvalues: IFe (copy), Module (copy)
 				if not Config.dsn then
 					error("DSN is required")
 				end
 				return (setmetatable({
 					user = nil,
-					transport = IFd:new(Config.dsn, HttpService),
+					transport = IFe:new(Config.dsn, HttpService),
 					httpService = HttpService,
 					tags = {},
 					extra = {},
@@ -843984,7 +844008,7 @@ return table.freeze({
 			end
 			
 			function Module:capture_message(Message, p1912, p1913, p1914)
-				-- upvalues: IFf (copy)
+				-- upvalues: IFg (copy)
 				local NoNextEntry = next(self.extra) == nil
 				local HttpService = self.httpService
 				self.transport:send({
@@ -843995,14 +844019,14 @@ return table.freeze({
 					timestamp = os.time(),
 					environment = self.config.environment or "production",
 					release = self.config.release or "unknown",
-					sdk = { name = "sentry.lua", version = IFf.SDK_VERSION },
+					sdk = { name = "sentry.lua", version = IFg.SDK_VERSION },
 					user = self.user,
 					tags = self.tags,
 					extra = if NoNextEntry then nil else self.extra,
 					breadcrumbs = p1914 or self.breadcrumbs,
 					contexts = {
 						roblox = {
-							version = IFf.SDK_VERSION,
+							version = IFg.SDK_VERSION,
 							place_id = tostring(game.PlaceId),
 							job_id = game.JobId or "unknown"
 						}
@@ -844045,11 +844069,11 @@ return table.freeze({
 			end
 			
 			function Module:capture_exception(p1912, p1913, List, Threads, p1914, p1915, p1916, List1)
-				-- upvalues: IFf (copy), IsStudio (copy)
-				local P45046 = p1913 or "error"
+				-- upvalues: IFg (copy), IsStudio (copy)
+				local P45047 = p1913 or "error"
 				local Contexts = {
 					roblox = {
-						version = IFf.SDK_VERSION,
+						version = IFg.SDK_VERSION,
 						place_id = tostring(game.PlaceId),
 						job_id = game.JobId or "unknown"
 					}
@@ -844081,11 +844105,11 @@ return table.freeze({
 					platform = "roblox",
 					server_name = "roblox-server",
 					exception = Exception,
-					level = P45046,
+					level = P45047,
 					timestamp = p1916 or os.time(),
 					environment = self.config.environment or "production",
 					release = self.config.release or "unknown",
-					sdk = { name = "sentry.lua", version = IFf.SDK_VERSION },
+					sdk = { name = "sentry.lua", version = IFg.SDK_VERSION },
 					user = self.user,
 					tags = self.tags,
 					extra = if NoNextEntry then nil else self.extra,
@@ -844212,54 +844236,54 @@ return table.freeze({
 			return Module
 		end
 		
+		function Tbl1.iFc()
+			-- upvalues: Tbl1 (ref)
+			return { Client = Tbl1.loadModule("iFd") }
+		end
+		
 		function Tbl1.iFb()
 			-- upvalues: Tbl1 (ref)
-			return { Client = Tbl1.loadModule("iFc") }
-		end
-		
-		function Tbl1.iFa()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iFb"))
-		end
-		
-		function Tbl1.iFg()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("ym"))
+			return (Tbl1.loadModule("iFc"))
 		end
 		
 		function Tbl1.iFh()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("Bw"))
+			return (Tbl1.loadModule("ym"))
 		end
 		
 		function Tbl1.iFi()
 			-- upvalues: Tbl1 (ref)
+			return (Tbl1.loadModule("Bw"))
+		end
+		
+		function Tbl1.iFj()
+			-- upvalues: Tbl1 (ref)
 			local RunService = game:GetService("RunService")
-			local IFg = Tbl1.loadModule("iFg")
 			local IFh = Tbl1.loadModule("iFh")
+			local IFi = Tbl1.loadModule("iFi")
 			local Module = {}
 			Module.__index = Module
-			local TupleResult = IFh.tuple(IFh.callback, IFh.optional(IFh.strictInterface({
-				queueTimeLimit = IFh.optional(IFh.numberPositive),
-				queueErrorLimit = IFh.optional(IFh.numberPositive),
-				queueKeyLimit = IFh.optional(IFh.numberPositive),
-				flushImmediately = IFh.optional(IFh.boolean)
+			local TupleResult = IFi.tuple(IFi.callback, IFi.optional(IFi.strictInterface({
+				queueTimeLimit = IFi.optional(IFi.numberPositive),
+				queueErrorLimit = IFi.optional(IFi.numberPositive),
+				queueKeyLimit = IFi.optional(IFi.numberPositive),
+				flushImmediately = IFi.optional(IFi.boolean)
 			})))
 			
 			function Module.new(_reportMethod, p1917)
 				-- upvalues: TupleResult (copy), Module (copy)
 				assert(TupleResult(_reportMethod, p1917))
-				local P45067 = p1917 or {}
+				local P45068 = p1917 or {}
 				local config = {
 					_totalErrorCount = 0,
 					_totalKeyCount = 0,
 					_runningTime = 0,
 					_renderSteppedConnection = nil,
 					_reportMethod = _reportMethod,
-					_queueTimeLimit = P45067.queueTimeLimit or 30,
-					_queueErrorLimit = P45067.queueErrorLimit or 30,
-					_queueKeyLimit = P45067.queueKeyLimit or 10,
-					_flushImmediately = P45067.flushImmediately == true,
+					_queueTimeLimit = P45068.queueTimeLimit or 30,
+					_queueErrorLimit = P45068.queueErrorLimit or 30,
+					_queueKeyLimit = P45068.queueKeyLimit or 10,
+					_flushImmediately = P45068.flushImmediately == true,
 					_errors = {}
 				}
 				setmetatable(config, Module)
@@ -844291,8 +844315,8 @@ return table.freeze({
 			end
 			
 			function Module:reportAllErrors()
-				-- upvalues: IFg (copy)
-				local JoinResult = IFg.Dictionary.join(self._errors, {})
+				-- upvalues: IFh (copy)
+				local JoinResult = IFh.Dictionary.join(self._errors, {})
 				self._errors = {}
 				self._totalErrorCount = 0
 				self._totalKeyCount = 0
@@ -844345,7 +844369,7 @@ return table.freeze({
 			return game:DefineFastInt("SentryDebugLevelQueueTimeLimitSeconds", 30)
 		end
 		
-		function Tbl1.iFn()
+		function Tbl1.iFo()
 			local function splitStringWithMarks(p1917, List)
 				if type(p1917) ~= "string" or type(List) ~= "table" then
 					return p1917, ""
@@ -844424,24 +844448,24 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iFo()
+		function Tbl1.iFp()
 			return { DEFAULT_ERROR_LEVEL = "error" }
 		end
 		
-		function Tbl1.iFm()
+		function Tbl1.iFn()
 			-- upvalues: Tbl1 (ref)
-			local IFg = Tbl1.loadModule("iFg")
 			local IFh = Tbl1.loadModule("iFh")
-			local _ = Tbl1.loadModule("iFa")
-			local IFn = Tbl1.loadModule("iFn")
+			local IFi = Tbl1.loadModule("iFi")
+			local _ = Tbl1.loadModule("iFb")
 			local IFo = Tbl1.loadModule("iFo")
-			local OptionalResult = IFh.optional(IFh.map(IFh.string, IFh.some(IFh.string, IFh.number, IFh.boolean)))
-			local OptionalResult1 = IFh.optional(IFh.map(IFh.string, function(p1918)
-				-- upvalues: IFh (copy)
+			local IFp = Tbl1.loadModule("iFp")
+			local OptionalResult = IFi.optional(IFi.map(IFi.string, IFi.some(IFi.string, IFi.number, IFi.boolean)))
+			local OptionalResult1 = IFi.optional(IFi.map(IFi.string, function(p1918)
+				-- upvalues: IFi (copy)
 				local function checkTypeRecursive(List)
-					-- upvalues: checkTypeRecursive (copy), IFh (upval)
+					-- upvalues: checkTypeRecursive (copy), IFi (upval)
 					if type(List) ~= "table" then
-						return IFh.some(IFh.string, IFh.number, IFh.boolean)(List), nil
+						return IFi.some(IFi.string, IFi.number, IFi.boolean)(List), nil
 					end
 					local CheckTypeRecursiveResult2 = nil
 					for i, value in pairs(List) do
@@ -844459,41 +844483,41 @@ return table.freeze({
 				
 				return CheckTypeRecursiveResult, CheckTypeRecursiveResult2
 			end))
-			local OptionalResult2 = IFh.optional(IFh.map(IFh.string, (IFh.map(IFh.string, IFh.some(IFh.string, IFh.number, IFh.boolean)))))
-			local OptionalResult3 = IFh.optional(IFh.array((IFh.interface({
-				type = IFh.optional(IFh.string),
-				category = IFh.optional(IFh.string),
-				message = IFh.optional(IFh.string),
-				data = IFh.optional(IFh.table),
-				level = IFh.optional(IFh.string),
-				timestamp = IFh.optional(IFh.number),
-				origin = IFh.optional(IFh.string)
+			local OptionalResult2 = IFi.optional(IFi.map(IFi.string, (IFi.map(IFi.string, IFi.some(IFi.string, IFi.number, IFi.boolean)))))
+			local OptionalResult3 = IFi.optional(IFi.array((IFi.interface({
+				type = IFi.optional(IFi.string),
+				category = IFi.optional(IFi.string),
+				message = IFi.optional(IFi.string),
+				data = IFi.optional(IFi.table),
+				level = IFi.optional(IFi.string),
+				timestamp = IFi.optional(IFi.number),
+				origin = IFi.optional(IFi.string)
 			}))))
-			local IntersectionResult = IFh.intersection(IFh.strictInterface({
-				threads = IFh.map(IFh.string, (IFh.strictInterface({
-					name = IFh.optional(IFh.string),
-					fault = IFh.optional(IFh.boolean),
-					stack = IFh.optional(IFh.array((IFh.strictInterface({
-						guessed_frame = IFh.optional(IFh.boolean),
-						funcName = IFh.optional(IFh.string),
-						address = IFh.optional(IFh.string),
-						line = IFh.optional(IFh.string),
-						column = IFh.optional(IFh.string),
-						sourceCode = IFh.optional(IFh.string),
-						library = IFh.optional(IFh.string),
-						debug_identifier = IFh.optional(IFh.string),
-						faulted = IFh.optional(IFh.boolean),
-						registers = IFh.optional(IFh.map(IFh.string, IFh.some(IFh.string, IFh.number)))
+			local IntersectionResult = IFi.intersection(IFi.strictInterface({
+				threads = IFi.map(IFi.string, (IFi.strictInterface({
+					name = IFi.optional(IFi.string),
+					fault = IFi.optional(IFi.boolean),
+					stack = IFi.optional(IFi.array((IFi.strictInterface({
+						guessed_frame = IFi.optional(IFi.boolean),
+						funcName = IFi.optional(IFi.string),
+						address = IFi.optional(IFi.string),
+						line = IFi.optional(IFi.string),
+						column = IFi.optional(IFi.string),
+						sourceCode = IFi.optional(IFi.string),
+						library = IFi.optional(IFi.string),
+						debug_identifier = IFi.optional(IFi.string),
+						faulted = IFi.optional(IFi.boolean),
+						registers = IFi.optional(IFi.map(IFi.string, IFi.some(IFi.string, IFi.number)))
 					}))))
 				}))),
-				message = IFh.optional(IFh.string),
-				level = IFh.optional(IFh.string),
+				message = IFi.optional(IFi.string),
+				level = IFi.optional(IFi.string),
 				attributes = OptionalResult,
 				annotations = OptionalResult1,
-				tags = IFh.optional(IFh.map(IFh.string, IFh.string)),
+				tags = IFi.optional(IFi.map(IFi.string, IFi.string)),
 				customMetadata = OptionalResult2,
 				breadcrumbs = OptionalResult3,
-				timestamp = IFh.optional(IFh.number)
+				timestamp = IFi.optional(IFi.number)
 			}))
 			local Module = {
 				IAttributes = OptionalResult,
@@ -844523,9 +844547,9 @@ return table.freeze({
 			end
 			
 			function Module:addAttributes(p1919)
-				-- upvalues: IFg (copy)
+				-- upvalues: IFh (copy)
 				if type(p1919) == "table" then
-					self.attributes = IFg.Dictionary.join(self.attributes, p1919)
+					self.attributes = IFh.Dictionary.join(self.attributes, p1919)
 					
 					return
 				else
@@ -844534,9 +844558,9 @@ return table.freeze({
 			end
 			
 			function Module:addAnnotations(p1919)
-				-- upvalues: IFg (copy)
+				-- upvalues: IFh (copy)
 				if type(p1919) == "table" then
-					self.annotations = IFg.Dictionary.join(self.annotations, p1919)
+					self.annotations = IFh.Dictionary.join(self.annotations, p1919)
 					
 					return
 				else
@@ -844561,7 +844585,7 @@ return table.freeze({
 			end
 			
 			function Module:addCustomMetadata(List)
-				-- upvalues: sanitizeCustomMetadataGroup (copy), IFg (copy)
+				-- upvalues: sanitizeCustomMetadataGroup (copy), IFh (copy)
 				if type(List) ~= "table" then
 					warn("Cannot add custom metadata of type: ", (type(List)))
 					
@@ -844578,7 +844602,7 @@ return table.freeze({
 						if CustomMeta == nil then
 							CustomMetadata[i] = SanitizeCustomMetadataGroupResult
 						else
-							CustomMetadata[i] = IFg.Dictionary.join(CustomMeta, SanitizeCustomMetadataGroupResult)
+							CustomMetadata[i] = IFh.Dictionary.join(CustomMeta, SanitizeCustomMetadataGroupResult)
 						end
 					end
 				end
@@ -844615,31 +844639,31 @@ return table.freeze({
 			end
 			
 			function Module.fromMessageAndStack(Message, Stack, Level)
-				-- upvalues: Module (copy), IFo (copy), IFn (copy)
+				-- upvalues: Module (copy), IFp (copy), IFo (copy)
 				local NewModule = Module.new()
 				NewModule.message = Message
-				NewModule.level = Level or IFo.DEFAULT_ERROR_LEVEL
-				local IFnResult, IFnResult2 = IFn(Stack)
+				NewModule.level = Level or IFp.DEFAULT_ERROR_LEVEL
+				local IFoResult, IFoResult2 = IFo(Stack)
 				
-				for _, value in IFnResult do
-					if value.sourceCode and IFnResult2[value.sourceCode] then
-						value.sourceCode = IFnResult2[value.sourceCode].path
+				for _, value in IFoResult do
+					if value.sourceCode and IFoResult2[value.sourceCode] then
+						value.sourceCode = IFoResult2[value.sourceCode].path
 					end
 				end
-				NewModule.threads = { main = { name = "main", stack = IFnResult } }
+				NewModule.threads = { main = { name = "main", stack = IFoResult } }
 				
 				return NewModule
 			end
 			
 			function Module:fromDetails()
-				-- upvalues: Module (copy), IFo (copy)
+				-- upvalues: Module (copy), IFp (copy)
 				local FromMessageAndStackResult = nil
 				if self.stack then
 					FromMessageAndStackResult = Module.fromMessageAndStack(self.message, self.stack, self.level)
 				else
 					FromMessageAndStackResult = Module.new()
 					FromMessageAndStackResult.message = self.message
-					FromMessageAndStackResult.level = self.level or IFo.DEFAULT_ERROR_LEVEL
+					FromMessageAndStackResult.level = self.level or IFp.DEFAULT_ERROR_LEVEL
 				end
 				if self.annotations then
 					FromMessageAndStackResult:addAnnotations(self.annotations)
@@ -844650,9 +844674,9 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iFp()
+		function Tbl1.iFq()
 			-- upvalues: Tbl1 (ref)
-			local _ = Tbl1.loadModule("iFm")
+			local _ = Tbl1.loadModule("iFn")
 			local SentryIncludeRolloutFlagsContext = game:DefineFastFlag("SentryIncludeRolloutFlagsContext", false)
 			local SentryIncludeIxpEnrolledExperimentsContext = game:DefineFastFlag("SentryIncludeIxpEnrolledExperimentsContext", false)
 			
@@ -845015,7 +845039,7 @@ return table.freeze({
 			return game:DefineFastFlag("LuaAppSentryReportIxpLayersAsFeatureFlags", false)
 		end
 		
-		function Tbl1.iFr()
+		function Tbl1.iFs()
 			local function sortedKeys(List)
 				local List1 = {}
 				
@@ -845078,39 +845102,39 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iFs()
+		function Tbl1.iFt()
 			return game:GetService("RunService"):IsStudio()
 		end
 		
-		function Tbl1.iEZ()
+		function Tbl1.iFa()
 			-- upvalues: Tbl1 (ref)
-			local Client = Tbl1.loadModule("iFa").Client
+			local Client = Tbl1.loadModule("iFb").Client
 			local RunService = game:GetService("RunService")
-			local IFg = Tbl1.loadModule("iFg")
 			local IFh = Tbl1.loadModule("iFh")
 			local IFi = Tbl1.loadModule("iFi")
-			local IFj = Tbl1.loadModule("OldestUAVersionToReportErrors")
-			local IFk = Tbl1.loadModule("SentryErrorLevelQueueTimeLimitSeconds")
-			local IFl = Tbl1.loadModule("SentryDebugLevelQueueTimeLimitSeconds")
-			local IFm = Tbl1.loadModule("iFm")
+			local IFj = Tbl1.loadModule("iFj")
+			local IFk = Tbl1.loadModule("OldestUAVersionToReportErrors")
+			local IFl = Tbl1.loadModule("SentryErrorLevelQueueTimeLimitSeconds")
+			local IFm = Tbl1.loadModule("SentryDebugLevelQueueTimeLimitSeconds")
+			local IFn = Tbl1.loadModule("iFn")
+			local IFq = Tbl1.loadModule("iFq")
 			local IFp = Tbl1.loadModule("iFp")
-			local IFo = Tbl1.loadModule("iFo")
-			local IFq = Tbl1.loadModule("LuaAppSentryReportIxpLayersAsFeatureFlags")
-			local IFr = Tbl1.loadModule("iFr")
-			local IAttributesFunction = IFm.IAttributes
-			local IAnnotationsFunction = IFm.IAnnotations
+			local IFr = Tbl1.loadModule("LuaAppSentryReportIxpLayersAsFeatureFlags")
 			local IFs = Tbl1.loadModule("iFs")
+			local IAttributesFunction = IFn.IAttributes
+			local IAnnotationsFunction = IFn.IAnnotations
+			local IFt = Tbl1.loadModule("iFt")
 			local SentryReportBreadcrumbs = game:DefineFastFlag("SentryReportBreadcrumbs", false)
 			
 			local function _(p1920)
-				local CountP45118 = #p1920
+				local CountP45119 = #p1920
 				
-				if CountP45118 <= 100 then
+				if CountP45119 <= 100 then
 					return p1920
 				end
 				local List = {}
 				
-				for i = CountP45118 - 100 + 1, CountP45118 do
+				for i = CountP45119 - 100 + 1, CountP45119 do
 					table.insert(List, p1920[i])
 				end
 				return List
@@ -845140,39 +845164,39 @@ return table.freeze({
 				return string.format("%s | %s", p1921 or "", p1922 or "")
 			end
 			
-			local StrictInterfaceResult = IFh.strictInterface({
-				httpService = IFh.some(IFh.instanceOf("HttpService"), IFh.interface({
-					JSONEncode = IFh.callback,
-					JSONDecode = IFh.callback,
-					RequestInternal = IFh.callback
+			local StrictInterfaceResult = IFi.strictInterface({
+				httpService = IFi.some(IFi.instanceOf("HttpService"), IFi.interface({
+					JSONEncode = IFi.callback,
+					JSONDecode = IFi.callback,
+					RequestInternal = IFi.callback
 				})),
-				processErrorReportMethod = IFh.optional(IFh.callback),
-				debugQueueOptions = IFh.optional(IFh.table),
-				errorQueueOptions = IFh.optional(IFh.table),
-				generateLogMethod = IFh.optional(IFh.callback),
-				logIntervalInSeconds = IFh.optional(IFh.numberPositive),
-				dsn = IFh.string,
-				environment = IFh.optional(IFh.string),
-				release = IFh.optional(IFh.string),
-				errorQueuedCallback = IFh.optional(IFh.callback),
-				errorFlushedCallback = IFh.optional(IFh.callback),
-				sentryClientSuccessCallback = IFh.optional(IFh.callback),
-				sentryClientFailureCallback = IFh.optional(IFh.callback),
-				logAttachmentSuccessCallback = IFh.optional(IFh.callback),
-				logAttachmentFailureCallback = IFh.optional(IFh.callback),
-				disableDevelopmentLogging = IFh.optional(IFh.boolean),
-				ixpService = IFh.optional(IFh.some(IFh.instanceOf("IXPService"), IFh.interface({
-					GetRegisteredUserLayersToStatus = IFh.callback,
-					GetUserLayerVariables = IFh.callback
+				processErrorReportMethod = IFi.optional(IFi.callback),
+				debugQueueOptions = IFi.optional(IFi.table),
+				errorQueueOptions = IFi.optional(IFi.table),
+				generateLogMethod = IFi.optional(IFi.callback),
+				logIntervalInSeconds = IFi.optional(IFi.numberPositive),
+				dsn = IFi.string,
+				environment = IFi.optional(IFi.string),
+				release = IFi.optional(IFi.string),
+				errorQueuedCallback = IFi.optional(IFi.callback),
+				errorFlushedCallback = IFi.optional(IFi.callback),
+				sentryClientSuccessCallback = IFi.optional(IFi.callback),
+				sentryClientFailureCallback = IFi.optional(IFi.callback),
+				logAttachmentSuccessCallback = IFi.optional(IFi.callback),
+				logAttachmentFailureCallback = IFi.optional(IFi.callback),
+				disableDevelopmentLogging = IFi.optional(IFi.boolean),
+				ixpService = IFi.optional(IFi.some(IFi.instanceOf("IXPService"), IFi.interface({
+					GetRegisteredUserLayersToStatus = IFi.callback,
+					GetUserLayerVariables = IFi.callback
 				})))
 			})
 			
 			function Module.new(p1921)
-				-- upvalues: StrictInterfaceResult (copy), IFs (copy), IFq (copy), Client (copy), Module (copy), IFg (copy), IFl (copy), IFi (copy), IFk (copy)
+				-- upvalues: StrictInterfaceResult (copy), IFt (copy), IFr (copy), Client (copy), Module (copy), IFh (copy), IFm (copy), IFj (copy), IFl (copy)
 				local StrictInterfaceResultResult, StrictInterfaceResultResult2 = StrictInterfaceResult(p1921)
 				
 				if not StrictInterfaceResultResult then
-					if not IFs then
+					if not IFt then
 						return nil
 					end
 					error("invalid arguments for SentryReporter: " .. StrictInterfaceResultResult2)
@@ -845183,7 +845207,7 @@ return table.freeze({
 					_errorLevelQueue = nil,
 					_lastLogTime = 0,
 					_httpService = p1921.httpService,
-					_ixpService = if IFq then p1921.ixpService else nil,
+					_ixpService = if IFr then p1921.ixpService else nil,
 					_processErrorReportMethod = p1921.processErrorReportMethod,
 					_sharedAttributes = {},
 					_sharedAnnotations = {},
@@ -845203,7 +845227,7 @@ return table.freeze({
 					_sentryClientFailureCallback = p1921.sentryClientFailureCallback or nil,
 					_logAttachmentSuccessCallback = p1921.logAttachmentSuccessCallback or nil,
 					_logAttachmentFailureCallback = p1921.logAttachmentFailureCallback or nil,
-					_shouldLogDevelopmentInfo = IFs and p1921.disableDevelopmentLogging ~= true
+					_shouldLogDevelopmentInfo = IFt and p1921.disableDevelopmentLogging ~= true
 				}
 				setmetatable(config, Module)
 				
@@ -845214,21 +845238,21 @@ return table.freeze({
 					end
 				end
 				
-				local NewIFi = IFi.new(reportQueuedError, (IFg.Dictionary.join({ queueTimeLimit = IFl }, p1921.debugQueueOptions or {})))
-				config._debugLevelQueue = NewIFi
-				NewIFi:startTimer()
-				local NewIFi1 = IFi.new(reportQueuedError, IFg.Dictionary.join({ flushImmediately = true, queueTimeLimit = IFk }, p1921.errorQueueOptions or {}))
-				config._errorLevelQueue = NewIFi1
-				NewIFi1:startTimer()
+				local NewIFj = IFj.new(reportQueuedError, (IFh.Dictionary.join({ queueTimeLimit = IFm }, p1921.debugQueueOptions or {})))
+				config._debugLevelQueue = NewIFj
+				NewIFj:startTimer()
+				local NewIFj1 = IFj.new(reportQueuedError, IFh.Dictionary.join({ flushImmediately = true, queueTimeLimit = IFl }, p1921.errorQueueOptions or {}))
+				config._errorLevelQueue = NewIFj1
+				NewIFj1:startTimer()
 				
 				return config
 			end
 			
 			function Module:isTooOldToReportErrors(): boolean
-				-- upvalues: RunService (copy), IFj (copy)
+				-- upvalues: RunService (copy), IFk (copy)
 				local Number: number? = tonumber(string.match(RunService:GetRobloxVersion(), ".(%d+)."))
 				
-				return Number and Number < IFj or false
+				return Number and Number < IFk or false
 			end
 			
 			function Module:_sendLogAttachment(p1921, Text: string)
@@ -845305,23 +845329,23 @@ return table.freeze({
 			end
 			
 			function Module:sendErrorReport(p1921, p1922): boolean
-				-- upvalues: IFs (copy), IFo (copy), IFp (copy), IFq (copy), IFr (copy), SentryReportBreadcrumbs (copy)
+				-- upvalues: IFt (copy), IFp (copy), IFq (copy), IFr (copy), IFs (copy), SentryReportBreadcrumbs (copy)
 				if not self._isEnabled then
 					return false
 				end
 				if self:isTooOldToReportErrors() then
 					return false
 				end
-				if IFs then
+				if IFt then
 					assert(p1921:validate())
 				end
 				local Message = p1921.message or "Unknown error message"
-				local Level = p1921.level or IFo.DEFAULT_ERROR_LEVEL
-				local ParseErrorToContextResult = IFp.parseErrorToContext(p1921)
-				local ParseThreadsToSentryResult = IFp.parseThreadsToSentry(p1921.threads)
+				local Level = p1921.level or IFp.DEFAULT_ERROR_LEVEL
+				local ParseErrorToContextResult = IFq.parseErrorToContext(p1921)
+				local ParseThreadsToSentryResult = IFq.parseThreadsToSentry(p1921.threads)
 				
-				if IFq then
-					ParseErrorToContextResult.flags = IFr(self._ixpService or game:GetService("IXPService"))
+				if IFr then
+					ParseErrorToContextResult.flags = IFs(self._ixpService or game:GetService("IXPService"))
 				end
 				local Stacktrace = nil
 				
@@ -845393,12 +845417,12 @@ return table.freeze({
 			end
 			
 			function Module:_generateErrorReport(p1923, p1924, StackDetails, p1925, Level)
-				-- upvalues: IFg (copy), IFm (copy)
+				-- upvalues: IFh (copy), IFn (copy)
 				local FromDetailsResult = nil
 				if type(StackDetails) == "table" then
-					FromDetailsResult = IFm.fromDetails(if Level == nil then StackDetails else IFg.Dictionary.join(StackDetails, { level = Level }))
+					FromDetailsResult = IFn.fromDetails(if Level == nil then StackDetails else IFh.Dictionary.join(StackDetails, { level = Level }))
 				else
-					FromDetailsResult = IFm.fromMessageAndStack(p1923, p1924, Level)
+					FromDetailsResult = IFn.fromMessageAndStack(p1923, p1924, Level)
 					
 					if type(StackDetails) == "string" then
 						FromDetailsResult:addAnnotations({ stackDetails = StackDetails })
@@ -845430,8 +845454,8 @@ return table.freeze({
 			end
 			
 			function Module:_getQueueForLevel(p1923)
-				-- upvalues: IFo (copy)
-				if self._errorLevelQueue == nil or (p1923 or IFo.DEFAULT_ERROR_LEVEL) ~= "error" then
+				-- upvalues: IFp (copy)
+				if self._errorLevelQueue == nil or (p1923 or IFp.DEFAULT_ERROR_LEVEL) ~= "error" then
 					return self._debugLevelQueue
 				else
 					return self._errorLevelQueue
@@ -845476,12 +845500,12 @@ return table.freeze({
 			end
 			
 			function Module:updateSharedAttributes(p1923)
-				-- upvalues: IFg (copy), IAttributesFunction (copy), IFs (copy)
-				local JoinResult = IFg.Dictionary.join(self._sharedAttributes, p1923)
+				-- upvalues: IFh (copy), IAttributesFunction (copy), IFt (copy)
+				local JoinResult = IFh.Dictionary.join(self._sharedAttributes, p1923)
 				local IAttributesResult, IAttributesResult2 = IAttributesFunction(JoinResult)
 				
 				if not IAttributesResult then
-					if not IFs then return end
+					if not IFt then return end
 					assert(IAttributesResult, IAttributesResult2)
 				end
 				self._sharedAttributes = JoinResult
@@ -845496,12 +845520,12 @@ return table.freeze({
 			end
 			
 			function Module:updateSharedAnnotations(p1923)
-				-- upvalues: IFg (copy), IAnnotationsFunction (copy), IFs (copy)
-				local JoinResult = IFg.Dictionary.join(self._sharedAnnotations, p1923)
+				-- upvalues: IFh (copy), IAnnotationsFunction (copy), IFt (copy)
+				local JoinResult = IFh.Dictionary.join(self._sharedAnnotations, p1923)
 				local IAnnotationsResult, IAnnotationsResult2 = IAnnotationsFunction(JoinResult)
 				
 				if not IAnnotationsResult then
-					if not IFs then return end
+					if not IFt then return end
 					assert(IAnnotationsResult, IAnnotationsResult2)
 				end
 				self._sharedAnnotations = JoinResult
@@ -845510,19 +845534,19 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iFu()
+		function Tbl1.iFv()
 			-- upvalues: Tbl1 (ref)
 			local HttpService = game:GetService("HttpService")
-			local IFg = Tbl1.loadModule("iFg")
 			local IFh = Tbl1.loadModule("iFh")
-			local IFn = Tbl1.loadModule("iFn")
-			local OptionalResult = IFh.optional(IFh.map(IFh.string, IFh.some(IFh.string, IFh.number, IFh.boolean)))
-			local OptionalResult1 = IFh.optional(IFh.map(IFh.string, function(p1923)
-				-- upvalues: IFh (copy)
+			local IFi = Tbl1.loadModule("iFi")
+			local IFo = Tbl1.loadModule("iFo")
+			local OptionalResult = IFi.optional(IFi.map(IFi.string, IFi.some(IFi.string, IFi.number, IFi.boolean)))
+			local OptionalResult1 = IFi.optional(IFi.map(IFi.string, function(p1923)
+				-- upvalues: IFi (copy)
 				local function checkTypeRecursive(List)
-					-- upvalues: checkTypeRecursive (copy), IFh (upval)
+					-- upvalues: checkTypeRecursive (copy), IFi (upval)
 					if type(List) ~= "table" then
-						return IFh.some(IFh.string, IFh.number, IFh.boolean)(List)
+						return IFi.some(IFi.string, IFi.number, IFi.boolean)(List)
 					end
 					local CheckTypeRecursiveResult2 = nil
 					for i, value in pairs(List) do
@@ -845538,66 +845562,66 @@ return table.freeze({
 				
 				return checkTypeRecursive(p1923)
 			end))
-			local IntersectionResult = IFh.intersection(IFh.strictInterface({
-				uuid = IFh.string,
-				timestamp = IFh.number,
-				lang = IFh.string,
-				langVersion = IFh.string,
-				agent = IFh.string,
-				agentVersion = IFh.string,
-				threads = IFh.map(IFh.string, (IFh.strictInterface({
-					name = IFh.optional(IFh.string),
-					fault = IFh.optional(IFh.boolean),
-					stack = IFh.optional(IFh.array((IFh.strictInterface({
-						guessed_frame = IFh.optional(IFh.boolean),
-						funcName = IFh.optional(IFh.string),
-						address = IFh.optional(IFh.string),
-						line = IFh.optional(IFh.string),
-						column = IFh.optional(IFh.string),
-						sourceCode = IFh.optional(IFh.string),
-						library = IFh.optional(IFh.string),
-						debug_identifier = IFh.optional(IFh.string),
-						faulted = IFh.optional(IFh.boolean),
-						registers = IFh.optional(IFh.map(IFh.string, IFh.some(IFh.string, IFh.number)))
+			local IntersectionResult = IFi.intersection(IFi.strictInterface({
+				uuid = IFi.string,
+				timestamp = IFi.number,
+				lang = IFi.string,
+				langVersion = IFi.string,
+				agent = IFi.string,
+				agentVersion = IFi.string,
+				threads = IFi.map(IFi.string, (IFi.strictInterface({
+					name = IFi.optional(IFi.string),
+					fault = IFi.optional(IFi.boolean),
+					stack = IFi.optional(IFi.array((IFi.strictInterface({
+						guessed_frame = IFi.optional(IFi.boolean),
+						funcName = IFi.optional(IFi.string),
+						address = IFi.optional(IFi.string),
+						line = IFi.optional(IFi.string),
+						column = IFi.optional(IFi.string),
+						sourceCode = IFi.optional(IFi.string),
+						library = IFi.optional(IFi.string),
+						debug_identifier = IFi.optional(IFi.string),
+						faulted = IFi.optional(IFi.boolean),
+						registers = IFi.optional(IFi.map(IFi.string, IFi.some(IFi.string, IFi.number)))
 					}))))
 				}))),
-				mainThread = IFh.string,
+				mainThread = IFi.string,
 				attributes = OptionalResult,
 				annotations = OptionalResult1,
-				symbolication = IFh.optional(IFh.literal("minidump")),
-				entryThread = IFh.optional(IFh.string),
-				arch = IFh.optional((IFh.strictInterface({
-					name = IFh.string,
-					registers = IFh.map(IFh.string, IFh.string)
+				symbolication = IFi.optional(IFi.literal("minidump")),
+				entryThread = IFi.optional(IFi.string),
+				arch = IFi.optional((IFi.strictInterface({
+					name = IFi.string,
+					registers = IFi.map(IFi.string, IFi.string)
 				}))),
-				fingerprint = IFh.optional(IFh.string),
-				classifiers = IFh.optional(IFh.array(IFh.string)),
-				sourceCode = IFh.optional(IFh.map(IFh.string, (IFh.strictInterface({
-					text = IFh.optional(IFh.string),
-					startLine = IFh.optional(IFh.number),
-					startColumn = IFh.optional(IFh.number),
-					startPos = IFh.optional(IFh.number),
-					path = IFh.optional(IFh.string),
-					tabWidth = IFh.optional(IFh.number)
+				fingerprint = IFi.optional(IFi.string),
+				classifiers = IFi.optional(IFi.array(IFi.string)),
+				sourceCode = IFi.optional(IFi.map(IFi.string, (IFi.strictInterface({
+					text = IFi.optional(IFi.string),
+					startLine = IFi.optional(IFi.number),
+					startColumn = IFi.optional(IFi.number),
+					startPos = IFi.optional(IFi.number),
+					path = IFi.optional(IFi.string),
+					tabWidth = IFi.optional(IFi.number)
 				})))),
-				memory = IFh.optional(IFh.array((IFh.strictInterface({
-					start = IFh.string,
-					size = IFh.optional(IFh.number),
-					data = IFh.optional(IFh.string),
-					perms = IFh.optional((IFh.strictInterface({
-						read = IFh.boolean,
-						write = IFh.boolean,
-						exec = IFh.boolean
+				memory = IFi.optional(IFi.array((IFi.strictInterface({
+					start = IFi.string,
+					size = IFi.optional(IFi.number),
+					data = IFi.optional(IFi.string),
+					perms = IFi.optional((IFi.strictInterface({
+						read = IFi.boolean,
+						write = IFi.boolean,
+						exec = IFi.boolean
 					})))
 				})))),
-				modules = IFh.optional(IFh.array((IFh.strictInterface({
-					start = IFh.string,
-					size = IFh.number,
-					code_file = IFh.optional(IFh.string),
-					version = IFh.optional(IFh.string),
-					debug_file = IFh.optional(IFh.string),
-					debug_identifier = IFh.optional(IFh.string),
-					debug_file_exists = IFh.optional(IFh.boolean)
+				modules = IFi.optional(IFi.array((IFi.strictInterface({
+					start = IFi.string,
+					size = IFi.number,
+					code_file = IFi.optional(IFi.string),
+					version = IFi.optional(IFi.string),
+					debug_file = IFi.optional(IFi.string),
+					debug_identifier = IFi.optional(IFi.string),
+					debug_file_exists = IFi.optional(IFi.boolean)
 				}))))
 			}), function(p1924)
 				local Flag = false
@@ -845628,9 +845652,9 @@ return table.freeze({
 			Module.__index = Module
 			
 			local function _(p1925)
-				-- upvalues: IFg (copy)
+				-- upvalues: IFh (copy)
 				if p1925 and type(p1925) == "table" then
-					local KeysResult = IFg.Dictionary.keys(p1925)
+					local KeysResult = IFh.Dictionary.keys(p1925)
 					
 					if #KeysResult > 0 then
 						local v641 = p1925[KeysResult[1]]
@@ -845666,9 +845690,9 @@ return table.freeze({
 			end
 			
 			function Module:addAttributes(p1925)
-				-- upvalues: IFg (copy)
+				-- upvalues: IFh (copy)
 				if type(p1925) == "table" then
-					self.attributes = IFg.Dictionary.join(self.attributes or {}, p1925)
+					self.attributes = IFh.Dictionary.join(self.attributes or {}, p1925)
 					
 					return
 				else
@@ -845677,9 +845701,9 @@ return table.freeze({
 			end
 			
 			function Module:addAnnotations(p1925)
-				-- upvalues: IFg (copy)
+				-- upvalues: IFh (copy)
 				if type(p1925) == "table" then
-					self.annotations = IFg.Dictionary.join(self.annotations or {}, p1925)
+					self.annotations = IFh.Dictionary.join(self.annotations or {}, p1925)
 					
 					return
 				else
@@ -845688,8 +845712,8 @@ return table.freeze({
 			end
 			
 			function Module:addStackToThread(Stack, Name)
-				-- upvalues: IFg (copy)
-				self.threads = IFg.Dictionary.join(self.threads, { [Name] = { name = Name, stack = Stack } })
+				-- upvalues: IFh (copy)
+				self.threads = IFh.Dictionary.join(self.threads, { [Name] = { name = Name, stack = Stack } })
 			end
 			
 			function Module:addStackToMainThread(Stack)
@@ -845697,18 +845721,18 @@ return table.freeze({
 			end
 			
 			function Module.fromMessageAndStack(p1925, p1926)
-				-- upvalues: Module (copy), IFn (copy), IFg (copy)
+				-- upvalues: Module (copy), IFo (copy), IFh (copy)
 				local NewModule = Module.new()
 				NewModule:addAttributes({ ["error.message"] = p1925 })
-				local IFnResult, IFnResult2 = IFn(p1926)
-				NewModule:addStackToMainThread(IFnResult)
-				NewModule.sourceCode = IFnResult2
+				local IFoResult, IFoResult2 = IFo(p1926)
+				NewModule:addStackToMainThread(IFoResult)
+				NewModule.sourceCode = IFoResult2
 				local t = {}
 				local SourceCode = NewModule.sourceCode
 				local Path = nil
 				repeat
 					if SourceCode and type(SourceCode) == "table" then
-						local KeysResult = IFg.Dictionary.keys(SourceCode)
+						local KeysResult = IFh.Dictionary.keys(SourceCode)
 						
 						if #KeysResult > 0 then
 							local SourceCodeEntry = SourceCode[KeysResult[1]]
@@ -845728,22 +845752,22 @@ return table.freeze({
 			end
 			
 			function Module:fromDetails()
-				-- upvalues: Module (copy), IFn (copy), IFg (copy)
+				-- upvalues: Module (copy), IFo (copy), IFh (copy)
 				local NewModule = Module.new()
 				NewModule:addAttributes({ ["error.message"] = self.message })
 				NewModule.sourceCode = {}
 				local v641 = 0
 				
 				for i, stack in ipairs(self.stacks) do
-					local IFnResult, IFnResult2, IFnResult3 = IFn(stack, v641)
+					local IFoResult, IFoResult2, IFoResult3 = IFo(stack, v641)
 					
 					if i == 1 then
-						NewModule:addStackToMainThread(IFnResult)
+						NewModule:addStackToMainThread(IFoResult)
 					else
-						NewModule:addStackToThread(IFnResult, "stack" .. i)
+						NewModule:addStackToThread(IFoResult, "stack" .. i)
 					end
-					NewModule.sourceCode = IFg.Dictionary.join(NewModule.sourceCode, IFnResult2)
-					v641 = IFnResult3
+					NewModule.sourceCode = IFh.Dictionary.join(NewModule.sourceCode, IFoResult2)
+					v641 = IFoResult3
 				end
 				NewModule:addAnnotations(self.annotations)
 				local t = {}
@@ -845751,7 +845775,7 @@ return table.freeze({
 				local Path = nil
 				repeat
 					if SourceCode and type(SourceCode) == "table" then
-						local KeysResult = IFg.Dictionary.keys(SourceCode)
+						local KeysResult = IFh.Dictionary.keys(SourceCode)
 						
 						if #KeysResult > 0 then
 							local SourceCodeEntry = SourceCode[KeysResult[1]]
@@ -845777,33 +845801,33 @@ return table.freeze({
 			return game:DefineFastFlag("LuaAppEnableBacktraceSessionInfo", false)
 		end
 		
-		function Tbl1.iFt()
+		function Tbl1.iFu()
 			-- upvalues: Tbl1 (ref)
 			local RunService = game:GetService("RunService")
-			local IFg = Tbl1.loadModule("iFg")
 			local IFh = Tbl1.loadModule("iFh")
-			local IFu = Tbl1.loadModule("iFu")
 			local IFi = Tbl1.loadModule("iFi")
-			local IFv = Tbl1.loadModule("LuaAppEnableBacktraceSessionInfo")
+			local IFv = Tbl1.loadModule("iFv")
+			local IFj = Tbl1.loadModule("iFj")
+			local IFw = Tbl1.loadModule("LuaAppEnableBacktraceSessionInfo")
 			local IsStudio = RunService:IsStudio()
-			local IFj = Tbl1.loadModule("OldestUAVersionToReportErrors")
+			local IFk = Tbl1.loadModule("OldestUAVersionToReportErrors")
 			local Module = {}
 			Module.__index = Module
-			local StrictInterfaceResult = IFh.strictInterface({
-				httpService = IFh.some(IFh.instanceOf("HttpService"), IFh.interface({
-					JSONEncode = IFh.callback,
-					JSONDecode = IFh.callback,
-					RequestInternal = IFh.callback
+			local StrictInterfaceResult = IFi.strictInterface({
+				httpService = IFi.some(IFi.instanceOf("HttpService"), IFi.interface({
+					JSONEncode = IFi.callback,
+					JSONDecode = IFi.callback,
+					RequestInternal = IFi.callback
 				})),
-				token = IFh.string,
-				processErrorReportMethod = IFh.optional(IFh.callback),
-				queueOptions = IFh.optional(IFh.table),
-				generateLogMethod = IFh.optional(IFh.callback),
-				logIntervalInSeconds = IFh.optional(IFh.numberPositive)
+				token = IFi.string,
+				processErrorReportMethod = IFi.optional(IFi.callback),
+				queueOptions = IFi.optional(IFi.table),
+				generateLogMethod = IFi.optional(IFi.callback),
+				logIntervalInSeconds = IFi.optional(IFi.numberPositive)
 			})
 			
 			function Module.new(p1925)
-				-- upvalues: StrictInterfaceResult (copy), IsStudio (copy), Module (copy), IFi (copy)
+				-- upvalues: StrictInterfaceResult (copy), IsStudio (copy), Module (copy), IFj (copy)
 				local StrictInterfaceResultResult, StrictInterfaceResultResult2 = StrictInterfaceResult(p1925)
 				local Config = nil
 				
@@ -845828,7 +845852,7 @@ return table.freeze({
 				setmetatable(Config, Module)
 				
 				if Config._isEnabled then
-					Config._errorQueue = IFi.new(function(...)
+					Config._errorQueue = IFj.new(function(...)
 						-- upvalues: Config (ref)
 						Config:_reportErrorFromErrorQueue(...)
 					end, p1925.queueOptions)
@@ -845838,10 +845862,10 @@ return table.freeze({
 			end
 			
 			function Module:isTooOldToReportErrors(): boolean
-				-- upvalues: RunService (copy), IFj (copy)
+				-- upvalues: RunService (copy), IFk (copy)
 				local Number: number? = tonumber(string.match(RunService:GetRobloxVersion(), ".(%d+)."))
 				
-				return Number and Number < IFj or false
+				return Number and Number < IFk or false
 			end
 			
 			function Module:sendErrorReport(Input, p1925)
@@ -845917,10 +845941,10 @@ return table.freeze({
 			end
 			
 			function Module:_generateErrorReport(p1925, p1926, StackDetails, p1927)
-				-- upvalues: IFu (copy), IFv (copy)
-				local FromDetailsResult = if type(StackDetails) == "table" then IFu.fromDetails(StackDetails) else IFu.fromMessageAndStack(p1925, p1926)
+				-- upvalues: IFv (copy), IFw (copy)
+				local FromDetailsResult = if type(StackDetails) == "table" then IFv.fromDetails(StackDetails) else IFv.fromMessageAndStack(p1925, p1926)
 				
-				if IFv and p1927 ~= nil then
+				if IFw and p1927 ~= nil then
 					FromDetailsResult:addAttributes(p1927)
 				end
 				FromDetailsResult:addAttributes(self._sharedAttributes)
@@ -845965,11 +845989,11 @@ return table.freeze({
 				self:sendErrorReport(BacktraceReport, Log)
 			end
 			
-			local IAttributesFunction = IFu.IAttributes
+			local IAttributesFunction = IFv.IAttributes
 			
 			function Module:updateSharedAttributes(p1925)
-				-- upvalues: IFg (copy), IAttributesFunction (copy), IsStudio (copy)
-				local JoinResult = IFg.Dictionary.join(self._sharedAttributes, p1925)
+				-- upvalues: IFh (copy), IAttributesFunction (copy), IsStudio (copy)
+				local JoinResult = IFh.Dictionary.join(self._sharedAttributes, p1925)
 				local IAttributesResult, IAttributesResult2 = IAttributesFunction(JoinResult)
 				
 				if not IAttributesResult then
@@ -845979,11 +846003,11 @@ return table.freeze({
 				self._sharedAttributes = JoinResult
 			end
 			
-			local IAnnotationsFunction = IFu.IAnnotations
+			local IAnnotationsFunction = IFv.IAnnotations
 			
 			function Module:updateSharedAnnotations(p1925)
-				-- upvalues: IFg (copy), IAnnotationsFunction (copy), IsStudio (copy)
-				local JoinResult = IFg.Dictionary.join(self._sharedAnnotations, p1925)
+				-- upvalues: IFh (copy), IAnnotationsFunction (copy), IsStudio (copy)
+				local JoinResult = IFh.Dictionary.join(self._sharedAnnotations, p1925)
 				local IAnnotationsResult, IAnnotationsResult2 = IAnnotationsFunction(JoinResult)
 				
 				if not IAnnotationsResult then
@@ -846011,7 +846035,7 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iFw()
+		function Tbl1.iFx()
 			local Module = {}
 			Module.__index = Module
 			
@@ -846048,11 +846072,11 @@ return table.freeze({
 			end
 			
 			function Module:consume(p1925): boolean
-				local P45239 = p1925 or 1
+				local P45240 = p1925 or 1
 				self:refill()
 				
-				if P45239 <= self.currentTokens then
-					self.currentTokens -= P45239
+				if P45240 <= self.currentTokens then
+					self.currentTokens -= P45240
 					
 					return true
 				else
@@ -846088,28 +846112,28 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iEY()
+		function Tbl1.iEZ()
 			-- upvalues: Tbl1 (ref)
 			return {
-				BacktraceReporter = Tbl1.loadModule("iFt"),
-				SentryReporter = Tbl1.loadModule("iEZ"),
-				ErrorReport = Tbl1.loadModule("iFm"),
-				ErrorQueue = Tbl1.loadModule("iFi"),
-				TokenBucketRateLimiter = Tbl1.loadModule("iFw"),
+				BacktraceReporter = Tbl1.loadModule("iFu"),
+				SentryReporter = Tbl1.loadModule("iFa"),
+				ErrorReport = Tbl1.loadModule("iFn"),
+				ErrorQueue = Tbl1.loadModule("iFj"),
+				TokenBucketRateLimiter = Tbl1.loadModule("iFx"),
 				FFlagLuaAppEnableBacktraceSessionInfo = Tbl1.loadModule("LuaAppEnableBacktraceSessionInfo")
 			}
 		end
 		
-		function Tbl1.iEX()
+		function Tbl1.iEY()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iEY"))
+			return (Tbl1.loadModule("iEZ"))
 		end
 		
 		function Tbl1.LuaAppEnableTokenBucketLimiter()
 			return game:DefineFastFlag("LuaAppEnableTokenBucketLimiter", false)
 		end
 		
-		function Tbl1.iFy()
+		function Tbl1.iFz()
 			return {
 				eventName = "LuaAppSessionWithError",
 				description = "Counting Lua App Session with Error.",
@@ -846119,7 +846143,7 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iFB()
+		function Tbl1.iFC()
 			local TelemetryService = game:GetService("TelemetryService")
 			local Module = {}
 			Module.__index = Module
@@ -846169,47 +846193,47 @@ return table.freeze({
 			return Module
 		end
 		
+		function Tbl1.iFB()
+			-- upvalues: Tbl1 (ref)
+			return { SessionWithErrorReporter = Tbl1.loadModule("iFC") }
+		end
+		
 		function Tbl1.iFA()
 			-- upvalues: Tbl1 (ref)
-			return { SessionWithErrorReporter = Tbl1.loadModule("iFB") }
+			return (Tbl1.loadModule("iFB"))
 		end
 		
-		function Tbl1.iFz()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iFA"))
-		end
-		
-		function Tbl1.iFC()
+		function Tbl1.iFD()
 			return { DEBUG = "DEBUG", ERROR = "ERROR" }
 		end
 		
-		function Tbl1.iEK()
+		function Tbl1.iEL()
 			-- upvalues: Tbl1 (ref)
 			local ScriptContext = game:GetService("ScriptContext")
 			local RunService = game:GetService("RunService")
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
-			local IEL = Tbl1.loadModule("iEL")
+			local IEM = Tbl1.loadModule("iEM")
 			local NewResult = Tbl1.loadModule("ckc").new()
-			local SessionInfo = Tbl1.loadModule("iEM").SessionInfo
+			local SessionInfo = Tbl1.loadModule("iEN").SessionInfo
 			local SessionType = Tbl1.loadModule("fNb").SessionType
 			local Default = Tbl1.loadModule("cjP").default
-			local IET = Tbl1.loadModule("iET")
 			local IEU = Tbl1.loadModule("iEU")
 			local IEV = Tbl1.loadModule("iEV")
-			local IEW = Tbl1.loadModule("LuaAppEnableObservedErrorSignalCounter")
-			local FFlagLuaAppEnableBacktraceSessionInfo = Tbl1.loadModule("iEX").FFlagLuaAppEnableBacktraceSessionInfo
-			local IFx = Tbl1.loadModule("LuaAppEnableTokenBucketLimiter")
-			local TokenBucketRateLimiter = Tbl1.loadModule("iEX").TokenBucketRateLimiter
-			local IFy = Tbl1.loadModule("iFy")
-			local SessionWithErrorReporter = Tbl1.loadModule("iFz").SessionWithErrorReporter
-			local IFC = Tbl1.loadModule("iFC")
+			local IEW = Tbl1.loadModule("iEW")
+			local IEX = Tbl1.loadModule("LuaAppEnableObservedErrorSignalCounter")
+			local FFlagLuaAppEnableBacktraceSessionInfo = Tbl1.loadModule("iEY").FFlagLuaAppEnableBacktraceSessionInfo
+			local IFy = Tbl1.loadModule("LuaAppEnableTokenBucketLimiter")
+			local TokenBucketRateLimiter = Tbl1.loadModule("iEY").TokenBucketRateLimiter
+			local IFz = Tbl1.loadModule("iFz")
+			local SessionWithErrorReporter = Tbl1.loadModule("iFA").SessionWithErrorReporter
+			local IFD = Tbl1.loadModule("iFD")
 			local LuaAppsDiagErrorCounterFVariable = settings():GetFVariable("LuaAppsDiagErrorCounter")
 			local LuaErrorByPlatformCounter = game:DefineFastString("LuaErrorByPlatformCounter", "LuaErrorPlatformOther")
 			local Number: number? = tonumber(settings():GetFVariable("LuaAppErrorReporterRateLimitThreshold"))
 			local Number1: number? = tonumber(settings():GetFVariable("LuaAppErrorReporterRateLimitIntervalInSec"))
 			local LuaAppsDiagRateLimitedErrorsCounterFVariable = settings():GetFVariable("LuaAppsDiagRateLimitedErrorsCounter")
 			local ScaledNumber = Number * 2
-			local config = { [IFC.DEBUG] = "debug", [IFC.ERROR] = "error" }
+			local config = { [IFD.DEBUG] = "debug", [IFD.ERROR] = "error" }
 			local config1 = {
 				maxTokens = 3,
 				refillRate = 3,
@@ -846238,8 +846262,8 @@ return table.freeze({
 			end
 			
 			local _ = function(p1925)
-				-- upvalues: IEL (copy)
-				return IEL(p1925)
+				-- upvalues: IEM (copy)
+				return IEM(p1925)
 			end
 			
 			local function printError(Formatted, p1925, p1926, Object)
@@ -846293,11 +846317,11 @@ return table.freeze({
 			end
 			
 			function Module.new(p1925, p1926, _backtraceReporter, _severity, _sentryReporter)
-				-- upvalues: ScriptContext (copy), Number1 (copy), Number (copy), Default (copy), SessionWithErrorReporter (copy), IFy (copy), IFx (copy), TokenBucketRateLimiter (copy), config1 (copy), Module (copy), IEW (copy), IEV (copy), ReactModule (copy), RunService (copy)
+				-- upvalues: ScriptContext (copy), Number1 (copy), Number (copy), Default (copy), SessionWithErrorReporter (copy), IFz (copy), IFy (copy), TokenBucketRateLimiter (copy), config1 (copy), Module (copy), IEX (copy), IEW (copy), ReactModule (copy), RunService (copy)
 				if not p1925 then
 					p1925 = ScriptContext.Error
 				end
-				local P45261 = p1926 or Number1
+				local P45262 = p1926 or Number1
 				local config = {
 					_isInstance = true,
 					_verbose = false,
@@ -846308,21 +846332,21 @@ return table.freeze({
 					_backtraceReporter = _backtraceReporter,
 					_sentryReporter = _sentryReporter,
 					_rateLimitingThreshold = Number,
-					_rateLimitingIntervalSec = P45261,
+					_rateLimitingIntervalSec = P45262,
 					_rateLimitCounts = {},
-					_rateLimitNextTick = tick() + P45261,
+					_rateLimitNextTick = tick() + P45262,
 					_loggingProtocol = Default,
 					_severity = _severity,
-					_sessionWithErrorReporter = SessionWithErrorReporter.new(IFy, 300, nil),
-					_tokenBucketRateLimiter = if IFx then TokenBucketRateLimiter.new(config1) else nil
+					_sessionWithErrorReporter = SessionWithErrorReporter.new(IFz, 300, nil),
+					_tokenBucketRateLimiter = if IFy then TokenBucketRateLimiter.new(config1) else nil
 				}
 				setmetatable(config, Module)
 				config._signalConnectionToken = p1925:connect(function(p1927, p1928, p1929, p1930)
-					-- upvalues: IEW (upval), IEV (upval), ReactModule (upval), config (copy)
+					-- upvalues: IEX (upval), IEW (upval), ReactModule (upval), config (copy)
 					local Success, Result = pcall(function()
-						-- upvalues: IEW (upval), IEV (upval), ReactModule (upval), p1927 (ref), p1928 (ref), p1930 (ref), config (upval), p1929 (copy)
-						if IEW then
-							IEV.logObservedErrorSignal()
+						-- upvalues: IEX (upval), IEW (upval), ReactModule (upval), p1927 (ref), p1928 (ref), p1930 (ref), config (upval), p1929 (copy)
+						if IEX then
+							IEW.logObservedErrorSignal()
 						end
 						local Unstable_parseReactErrorResult, Unstable_parseReactErrorResult2 = ReactModule.unstable_parseReactError(p1927)
 						p1927 = Unstable_parseReactErrorResult.message
@@ -846408,8 +846432,8 @@ return table.freeze({
 			end
 			
 			function Module:reportRobloxTelemetryEvent(App, Err, Stack, Object)
-				-- upvalues: IET (copy)
-				self._loggingProtocol:logRobloxTelemetryEvent(IET, nil, {
+				-- upvalues: IEU (copy)
+				self._loggingProtocol:logRobloxTelemetryEvent(IEU, nil, {
 					app = App,
 					err = Err,
 					stack = Stack,
@@ -846418,13 +846442,13 @@ return table.freeze({
 			end
 			
 			function Module:reportRobloxTelemetryCounter(Tag_severity)
-				-- upvalues: IEU (copy)
+				-- upvalues: IEV (copy)
 				if Tag_severity == nil then
-					self._loggingProtocol:logRobloxTelemetryCounter(IEU, 1)
+					self._loggingProtocol:logRobloxTelemetryCounter(IEV, 1)
 					
 					return
 				else
-					self._loggingProtocol:logRobloxTelemetryCounter(IEU, 1, { tag_severity = Tag_severity })
+					self._loggingProtocol:logRobloxTelemetryCounter(IEV, 1, { tag_severity = Tag_severity })
 				end
 			end
 			
@@ -846433,18 +846457,18 @@ return table.freeze({
 			end
 			
 			function Module:handleError(p1925, p1926, p1927, p1928, Severity)
-				-- upvalues: RunService (copy), printError (copy), IEL (copy), IFx (copy), FFlagLuaAppEnableBacktraceSessionInfo (copy), config (copy), NewResult (copy), LuaAppsDiagErrorCounterFVariable (copy), LuaErrorByPlatformCounter (copy)
+				-- upvalues: RunService (copy), printError (copy), IEM (copy), IFy (copy), FFlagLuaAppEnableBacktraceSessionInfo (copy), config (copy), NewResult (copy), LuaAppsDiagErrorCounterFVariable (copy), LuaErrorByPlatformCounter (copy)
 				local Formatted = string.format("%s-%s", self._currentApp, (RunService:GetRobloxVersion()))
 				
 				if self._verbose then
 					printError(Formatted, p1925, p1926, p1927)
 				end
-				local IELResult = IEL(p1925)
-				local IELResult1: string = IEL(p1926)
+				local IEMResult = IEM(p1925)
+				local IEMResult1: string = IEM(p1926)
 				local Text = ""
 				local Flag = true
 				
-				for i in IELResult1:gmatch("[^\r\n]+") do
+				for i in IEMResult1:gmatch("[^\r\n]+") do
 					if Flag then
 						Text = i
 						Flag = false
@@ -846453,25 +846477,25 @@ return table.freeze({
 					end
 				end
 				if p1928 ~= nil then
-					p1928 = IEL(p1928)
+					p1928 = IEM(p1928)
 				end
-				if IFx then
+				if IFy then
 					if not self._tokenBucketRateLimiter:consume(1) then return end
-				elseif self:_processErrorForRateLimiting(IELResult, Text) then return end
+				elseif self:_processErrorForRateLimiting(IEMResult, Text) then return end
 				local SessionInformation = if FFlagLuaAppEnableBacktraceSessionInfo then self:getSessionInformation() else nil
 				
 				if self._sentryReporter ~= nil then
-					self._sentryReporter:reportErrorDeferred(IELResult, IELResult1, p1928, nil, config[Severity])
+					self._sentryReporter:reportErrorDeferred(IEMResult, IEMResult1, p1928, nil, config[Severity])
 				end
 				if self._backtraceReporter ~= nil then
 					if FFlagLuaAppEnableBacktraceSessionInfo then
-						self._backtraceReporter:reportErrorDeferred(IELResult, IELResult1, p1928, SessionInformation)
+						self._backtraceReporter:reportErrorDeferred(IEMResult, IEMResult1, p1928, SessionInformation)
 					else
-						self._backtraceReporter:reportErrorDeferred(IELResult, IELResult1, p1928)
+						self._backtraceReporter:reportErrorDeferred(IEMResult, IEMResult1, p1928)
 					end
 				end
 				if self._shouldReportInflux then
-					self:reportRobloxTelemetryEvent(Formatted, IELResult, Text, p1927)
+					self:reportRobloxTelemetryEvent(Formatted, IEMResult, Text, p1927)
 				end
 				if self._shouldReportDiag then
 					self:reportRobloxTelemetryCounter(Severity)
@@ -846488,7 +846512,7 @@ return table.freeze({
 			return game:DefineFastFlag("UAppReportIxpEnrolledExperimentsInLuaErrors", false) and game:GetEngineFeature("ReportIxpEnrolledExperimentsInLuaErrorsEnabled")
 		end
 		
-		function Tbl1.iFE()
+		function Tbl1.iFF()
 			-- upvalues: Tbl1 (ref)
 			local ContentProvider = game:GetService("ContentProvider")
 			local HttpService = game:GetService("HttpService")
@@ -846499,7 +846523,7 @@ return table.freeze({
 			local LuaAppErrorReportCountryCode = game:DefineFastFlag("LuaAppErrorReportCountryCode", false)
 			local SystemInfoProtocol = Tbl1.loadModule("cjN").SystemInfoProtocol
 			local LocalStorageKey = Tbl1.loadModule("dQL").Enums.LocalStorageKey
-			local IFF = Tbl1.loadModule("UAppReportIxpEnrolledExperimentsInLuaErrors")
+			local IFG = Tbl1.loadModule("UAppReportIxpEnrolledExperimentsInLuaErrors")
 			local GetAppFeaturePoliciesFunction = Tbl1.loadModule("dRW").getAppFeaturePolicies
 			local LuaAppSentryAddAppPolicyMetadata2 = game:DefineFastFlag("LuaAppSentryAddAppPolicyMetadata2", false)
 			local list = { "AccountType" }
@@ -846610,14 +846634,14 @@ return table.freeze({
 			end
 			
 			function config.processReport(p1925)
-				-- upvalues: AppStaticAttributes (ref), config (copy), LuaAppErrorReportCountryCode (copy), IFF (copy), LuaAppSentryAddAppPolicyMetadata2 (copy), list (copy)
+				-- upvalues: AppStaticAttributes (ref), config (copy), LuaAppErrorReportCountryCode (copy), IFG (copy), LuaAppSentryAddAppPolicyMetadata2 (copy), list (copy)
 				if not AppStaticAttributes then
 					AppStaticAttributes = config.getAppStaticAttributes()
 				end
 				p1925:addAttributes({
 					AppRunningTime = string.format("%.02f", elapsedTime()),
 					CountryCode = if LuaAppErrorReportCountryCode then config.getCountryCode() else nil,
-					IxpEnrolledExperiments = if IFF then config.getIxpEnrolledExperiments() else nil
+					IxpEnrolledExperiments = if IFG then config.getIxpEnrolledExperiments() else nil
 				})
 				p1925:addAttributes(AppStaticAttributes)
 				
@@ -846634,7 +846658,7 @@ return table.freeze({
 			return config
 		end
 		
-		function Tbl1.iFG()
+		function Tbl1.iFH()
 			local TelemetryService = game:GetService("TelemetryService")
 			local config = {
 				eventName = "LuaAppSentryReporterInit",
@@ -846697,7 +846721,7 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iFL()
+		function Tbl1.iFM()
 			local Module = {}
 			Module.__index = Module
 			
@@ -846770,7 +846794,7 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iFM()
+		function Tbl1.iFN()
 			local Module = {}
 			Module.__index = Module
 			
@@ -846813,15 +846837,15 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iFK()
+		function Tbl1.iFL()
 			-- upvalues: Tbl1 (ref)
-			local IFL = Tbl1.loadModule("iFL")
 			local IFM = Tbl1.loadModule("iFM")
+			local IFN = Tbl1.loadModule("iFN")
 			local Module = {}
 			Module.__index = Module
 			
 			function Module.new(Config)
-				-- upvalues: IFM (copy), Module (copy)
+				-- upvalues: IFN (copy), Module (copy)
 				assert(Config.generateId, "RoRum requires config.generateId")
 				assert(Config.generateTraceId, "RoRum requires config.generateTraceId")
 				assert(Config.generateSpanId, "RoRum requires config.generateSpanId")
@@ -846831,16 +846855,16 @@ return table.freeze({
 					generateId = Config.generateId,
 					generateTraceId = Config.generateTraceId,
 					generateSpanId = Config.generateSpanId,
-					latestSpans = IFM.new(Config.maxLatestSpans or 100)
+					latestSpans = IFN.new(Config.maxLatestSpans or 100)
 				}, Module))
 			end
 			
 			function Module.startSpan(Rorum, Tbl)
-				-- upvalues: IFL (copy)
+				-- upvalues: IFM (copy)
 				local Copy = table.clone(Tbl)
 				Copy.rorum = Rorum
 				
-				return IFL.new(Copy)
+				return IFM.new(Copy)
 			end
 			
 			function Module:recordCompletedSpan(p1925)
@@ -846854,24 +846878,24 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iFJ()
+		function Tbl1.iFK()
 			-- upvalues: Tbl1 (ref)
 			return {
-				RoRum = Tbl1.loadModule("iFK"),
-				RoSpan = Tbl1.loadModule("iFL"),
-				RingBuffer = Tbl1.loadModule("iFM")
+				RoRum = Tbl1.loadModule("iFL"),
+				RoSpan = Tbl1.loadModule("iFM"),
+				RingBuffer = Tbl1.loadModule("iFN")
 			}
+		end
+		
+		function Tbl1.iFJ()
+			-- upvalues: Tbl1 (ref)
+			return (Tbl1.loadModule("iFK"))
 		end
 		
 		function Tbl1.iFI()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iFJ"))
-		end
-		
-		function Tbl1.iFH()
-			-- upvalues: Tbl1 (ref)
 			local HttpService = game:GetService("HttpService")
-			local NewResult = Tbl1.loadModule("iFI").RoRum.new({
+			local NewResult = Tbl1.loadModule("iFJ").RoRum.new({
 				generateId = function()
 					-- upvalues: HttpService (copy)
 					return HttpService:GenerateGUID(false):lower()
@@ -846892,15 +846916,15 @@ return table.freeze({
 			return NewResult
 		end
 		
-		function Tbl1.iFO()
+		function Tbl1.iFP()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iFb"))
+			return (Tbl1.loadModule("iFc"))
 		end
 		
-		function Tbl1.iFN()
+		function Tbl1.iFO()
 			-- upvalues: Tbl1 (ref)
-			local _ = Tbl1.loadModule("iFI")
-			local _ = Tbl1.loadModule("iFO")
+			local _ = Tbl1.loadModule("iFJ")
+			local _ = Tbl1.loadModule("iFP")
 			local config = {
 				debug = true,
 				error = true,
@@ -846956,17 +846980,17 @@ return table.freeze({
 			return game:DefineFastFlag("LuaAppInitializeErrorReporterEarly", false)
 		end
 		
-		function Tbl1.iFD()
+		function Tbl1.iFE()
 			-- upvalues: Tbl1 (ref)
 			local RunService = game:GetService("RunService")
 			local HttpService = game:GetService("HttpService")
-			local SentryReporter = Tbl1.loadModule("iEX").SentryReporter
-			local IFE = Tbl1.loadModule("iFE")
+			local SentryReporter = Tbl1.loadModule("iEY").SentryReporter
+			local IFF = Tbl1.loadModule("iFF")
 			local B = Tbl1.loadModule("B")
-			local IFG = Tbl1.loadModule("iFG")
 			local IFH = Tbl1.loadModule("iFH")
-			local IFN = Tbl1.loadModule("iFN")
-			local IFP = Tbl1.loadModule("LuaAppInitializeErrorReporterEarly")
+			local IFI = Tbl1.loadModule("iFI")
+			local IFO = Tbl1.loadModule("iFO")
+			local IFQ = Tbl1.loadModule("LuaAppInitializeErrorReporterEarly")
 			local IsStudio = RunService:IsStudio()
 			local LuaAppSentryDsn = game:DefineFastString("LuaAppSentryDsn", "")
 			local LuaAppSentryReporterIncludeInTags = game:DefineFastFlag("LuaAppSentryReporterIncludeInTags", false)
@@ -846974,9 +846998,9 @@ return table.freeze({
 			local LuaAppSentryUserIdFromInstallationId = game:DefineFastFlag("LuaAppSentryUserIdFromInstallationId", false)
 			
 			local function _(p1925)
-				-- upvalues: LuaAppRoRumSentryBreadcrumbs (copy), IFH (copy), IFN (copy)
-				if LuaAppRoRumSentryBreadcrumbs and IFH and type(p1925.addBreadcrumbs) == "function" then
-					p1925:addBreadcrumbs(IFN.fromSpans(IFH:getLatestSpans()))
+				-- upvalues: LuaAppRoRumSentryBreadcrumbs (copy), IFI (copy), IFO (copy)
+				if LuaAppRoRumSentryBreadcrumbs and IFI and type(p1925.addBreadcrumbs) == "function" then
+					p1925:addBreadcrumbs(IFO.fromSpans(IFI:getLatestSpans()))
 					
 					return
 				end
@@ -846991,14 +847015,14 @@ return table.freeze({
 					print("[LuaAppSentryReporter] CoreScript Version:", CoreScriptVersion)
 				end
 				local Success, Result = pcall(function()
-					-- upvalues: SentryReporter (copy), HttpService (copy), v641 (ref), IFP (copy), LuaAppSentryReporterIncludeInTags (copy), IFE (copy), LuaAppRoRumSentryBreadcrumbs (copy), IFH (copy), IFN (copy), B (copy), LuaAppSentryDsn (copy), IsStudio (copy), CoreScriptVersion (copy), IFG (copy)
+					-- upvalues: SentryReporter (copy), HttpService (copy), v641 (ref), IFQ (copy), LuaAppSentryReporterIncludeInTags (copy), IFF (copy), LuaAppRoRumSentryBreadcrumbs (copy), IFI (copy), IFO (copy), B (copy), LuaAppSentryDsn (copy), IsStudio (copy), CoreScriptVersion (copy), IFH (copy)
 					return SentryReporter.new({
 						httpService = HttpService,
 						processErrorReportMethod = function(Input)
-							-- upvalues: v641 (upval), IFP (upval), LuaAppSentryReporterIncludeInTags (upval), IFE (upval), LuaAppRoRumSentryBreadcrumbs (upval), IFH (upval), IFN (upval)
+							-- upvalues: v641 (upval), IFQ (upval), LuaAppSentryReporterIncludeInTags (upval), IFF (upval), LuaAppRoRumSentryBreadcrumbs (upval), IFI (upval), IFO (upval)
 							local v642 = v641
 							
-							if IFP then
+							if IFQ then
 								local BeforeLegacyReporterInit = Input.attributes.before_legacy_reporter_init
 								
 								if BeforeLegacyReporterInit ~= nil then
@@ -847008,22 +847032,22 @@ return table.freeze({
 								end
 							end
 							if LuaAppSentryReporterIncludeInTags and v642 then
-								v642:setTag("country_code", (tostring(IFE.getCountryCode())))
+								v642:setTag("country_code", (tostring(IFF.getCountryCode())))
 								
-								for i, value in IFE.getAppPolicyAttributes(IFE.APP_POLICY_METADATA_KEYS) do
+								for i, value in IFF.getAppPolicyAttributes(IFF.APP_POLICY_METADATA_KEYS) do
 									v642:setTag(tostring(i), (tostring(value)))
 								end
-								for i1, value1 in IFE.getRolloutFlagAttributes() do
+								for i1, value1 in IFF.getRolloutFlagAttributes() do
 									v642:setTag(tostring(i1), (tostring(value1)))
 								end
 							end
-							local ProcessReportResult = IFE.processReport(Input)
+							local ProcessReportResult = IFF.processReport(Input)
 							
-							if LuaAppRoRumSentryBreadcrumbs and IFH then
+							if LuaAppRoRumSentryBreadcrumbs and IFI then
 								if type(ProcessReportResult.addBreadcrumbs) ~= "function" then
 									return ProcessReportResult
 								end
-								ProcessReportResult:addBreadcrumbs(IFN.fromSpans(IFH:getLatestSpans()))
+								ProcessReportResult:addBreadcrumbs(IFO.fromSpans(IFI:getLatestSpans()))
 							end
 							return ProcessReportResult
 						end,
@@ -847034,30 +847058,30 @@ return table.freeze({
 						dsn = LuaAppSentryDsn,
 						environment = if IsStudio then "development" else "production",
 						release = CoreScriptVersion or "unknown",
-						errorQueuedCallback = IFG.logErrorQueued,
-						errorFlushedCallback = IFG.logErrorFlushed,
+						errorQueuedCallback = IFH.logErrorQueued,
+						errorFlushedCallback = IFH.logErrorFlushed,
 						sentryClientSuccessCallback = function()
-							-- upvalues: IFG (upval)
-							IFG.logErrorSentSuccess()
+							-- upvalues: IFH (upval)
+							IFH.logErrorSentSuccess()
 						end,
 						sentryClientFailureCallback = function()
-							-- upvalues: IFG (upval)
-							IFG.logErrorSentFailure()
+							-- upvalues: IFH (upval)
+							IFH.logErrorSentFailure()
 						end,
 						logAttachmentSuccessCallback = function()
-							-- upvalues: IFG (upval)
-							IFG.logLogAttachmentSuccess()
+							-- upvalues: IFH (upval)
+							IFH.logLogAttachmentSuccess()
 						end,
 						logAttachmentFailureCallback = function()
-							-- upvalues: IFG (upval)
-							IFG.logLogAttachmentFailure()
+							-- upvalues: IFH (upval)
+							IFH.logLogAttachmentFailure()
 						end
 					})
 				end)
 				
 				if Success then
 					v641 = Result
-					IFG.logInitSuccess()
+					IFH.logInitSuccess()
 					
 					if v641 then
 						local RobloxVersion = RunService:GetRobloxVersion()
@@ -847070,14 +847094,14 @@ return table.freeze({
 							v641:setTag("roblox_channel", RobloxClientChannel)
 						end
 						v641:setUser({
-							id = if LuaAppSentryUserIdFromInstallationId then IFE.getSentryUserId() else HttpService:GenerateGUID(false)
+							id = if LuaAppSentryUserIdFromInstallationId then IFF.getSentryUserId() else HttpService:GenerateGUID(false)
 						})
 					end
 					if IsStudio then
 						print("[LuaAppSentryReporter] Initialized successfully")
 					end
 				else
-					IFG.logInitFailure()
+					IFH.logInitFailure()
 					
 					if IsStudio then
 						warn("[LuaAppSentryReporter] Failed to initialize:", Result)
@@ -847087,14 +847111,14 @@ return table.freeze({
 			return v641
 		end
 		
-		function Tbl1.iFQ()
+		function Tbl1.iFR()
 			-- upvalues: Tbl1 (ref)
 			local B = Tbl1.loadModule("B")
 			
-			return (Tbl1.loadModule("iEX").BacktraceReporter.new({
+			return (Tbl1.loadModule("iEY").BacktraceReporter.new({
 				httpService = game:GetService("HttpService"),
 				token = game:GetFastString("ErrorUploadToBacktraceLuaAppToken"),
-				processErrorReportMethod = Tbl1.loadModule("iFE").processReport,
+				processErrorReportMethod = Tbl1.loadModule("iFF").processReport,
 				generateLogMethod = function()
 					-- upvalues: B (copy)
 					return B:generateAppLog()
@@ -847112,21 +847136,21 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iEJ()
+		function Tbl1.iEK()
 			-- upvalues: Tbl1 (ref)
-			local IEK = Tbl1.loadModule("iEK")
-			local IFC = Tbl1.loadModule("iFC")
+			local IEL = Tbl1.loadModule("iEL")
 			local IFD = Tbl1.loadModule("iFD")
-			local IFQ = Tbl1.loadModule("iFQ")
+			local IFE = Tbl1.loadModule("iFE")
+			local IFR = Tbl1.loadModule("iFR")
 			local EzZ = Tbl1.loadModule("ezZ")
-			local IFR = Tbl1.loadModule("LuaAppBacktraceErrorReportPercentage")
+			local IFS = Tbl1.loadModule("LuaAppBacktraceErrorReportPercentage")
 			local IsRandomValueBelow = math.random(1, 100) <= math.clamp(game:DefineFastInt("EnableSentryUADebugRolloutPercentage", 0), 0, 100)
 			local MutedErrorReporter = require(game:GetService("CorePackages").Packages.Roact).Component:extend("MutedErrorReporter")
 			
 			function MutedErrorReporter.init(p1925)
-				-- upvalues: IFR (copy), IFQ (copy), IsRandomValueBelow (copy), IFD (copy), IEK (copy), EzZ (copy), IFC (copy)
+				-- upvalues: IFS (copy), IFR (copy), IsRandomValueBelow (copy), IFE (copy), IEL (copy), EzZ (copy), IFD (copy)
 				local AppName = p1925.props.appName
-				p1925.errorReporter = IEK.new(EzZ.ReportMutedError, nil, if IFR() then IFQ else nil, IFC.DEBUG, if IsRandomValueBelow then IFD else nil)
+				p1925.errorReporter = IEL.new(EzZ.ReportMutedError, nil, if IFS() then IFR else nil, IFD.DEBUG, if IsRandomValueBelow then IFE else nil)
 				p1925.errorReporter:setCurrentApp(AppName)
 			end
 			
@@ -847137,7 +847161,7 @@ return table.freeze({
 			return MutedErrorReporter
 		end
 		
-		function Tbl1.iFS()
+		function Tbl1.iFT()
 			local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 			
 			return function(p1925)
@@ -847155,7 +847179,7 @@ return table.freeze({
 			return game:DefineFastFlag("EnableL1SessionStateEngineOwned", false) and game:GetEngineFeature("L1SessionStateEngineOwnedLua")
 		end
 		
-		function Tbl1.iFT()
+		function Tbl1.iFU()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local Players = game:GetService("Players")
@@ -847180,8 +847204,8 @@ return table.freeze({
 			local GetCountryCodeStore = if FFlagUseSignalsForCountryCode then Tbl1.loadModule("dNi").GetCountryCodeStore else nil
 			local FixWrongLoggedOutSessionSwitch = game:DefineFastFlag("FixWrongLoggedOutSessionSwitch", false)
 			local TestAndroidWrongLoggedInIssue = game:DefineFastFlag("TestAndroidWrongLoggedInIssue", false)
-			local IFU = Tbl1.loadModule("EnableL1SessionStateEngineOwned")
-			local IFQ = Tbl1.loadModule("iFQ")
+			local IFV = Tbl1.loadModule("EnableL1SessionStateEngineOwned")
+			local IFR = Tbl1.loadModule("iFR")
 			
 			local function _(Text: string): string
 				return string.len(Text) > 0 and Text or "Unknown"
@@ -847205,12 +847229,12 @@ return table.freeze({
 			}
 			
 			function LocalPlayerManager.init(p1925)
-				-- upvalues: Players (copy), IFQ (copy), TestAndroidWrongLoggedInIssue (copy), RoactModule (copy), Logger (copy), IFU (copy), SessionType (copy)
+				-- upvalues: Players (copy), IFR (copy), TestAndroidWrongLoggedInIssue (copy), RoactModule (copy), Logger (copy), IFV (copy), SessionType (copy)
 				p1925:setState({
 					hasLocalPlayer = Players.LocalPlayer ~= nil,
 					localPlayerUserId = p1925.props.getLocalPlayerUserId()
 				})
-				p1925.backtraceReporter = p1925.props.backtraceReporter or IFQ
+				p1925.backtraceReporter = p1925.props.backtraceReporter or IFR
 				
 				function p1925.fetchAndUpdateLocalPlayer()
 					-- upvalues: p1925 (copy)
@@ -847251,7 +847275,7 @@ return table.freeze({
 				end
 				
 				function p1925.syncUserSession(p1926)
-					-- upvalues: TestAndroidWrongLoggedInIssue (upval), p1925 (copy), Logger (upval), IFU (upval), SessionType (upval)
+					-- upvalues: TestAndroidWrongLoggedInIssue (upval), p1925 (copy), Logger (upval), IFV (upval), SessionType (upval)
 					if TestAndroidWrongLoggedInIssue then
 						print("[FLog::SessionService] syncUserSession()")
 						
@@ -847270,8 +847294,8 @@ return table.freeze({
 						end
 						Logger:info("LocalPlayerManager:syncUserSession(checkCachedUser==true) localPlayerUserId: {}, cachedUserId: {}", LocalPlayerUserId, CachedUserId)
 					end
-					if not IFU then
-						local function v135545(LocalPlayerUserId)
+					if not IFV then
+						local function v135549(LocalPlayerUserId)
 							-- upvalues: TestAndroidWrongLoggedInIssue (upval), SessionService (copy), SessionType (upval), Logger (upval)
 							if TestAndroidWrongLoggedInIssue then
 								print("[FLog::SessionService] handleL1WithUserId")
@@ -847297,7 +847321,7 @@ return table.freeze({
 							end
 						end
 						
-						local function v135546()
+						local function v135550()
 							-- upvalues: TestAndroidWrongLoggedInIssue (upval), SessionService (copy), SessionType (upval)
 							if TestAndroidWrongLoggedInIssue then
 								print("[FLog::SessionService] handleL1WithNoUserId")
@@ -847308,11 +847332,11 @@ return table.freeze({
 						end
 						
 						if LocalPlayerUserId ~= nil then
-							v135545(LocalPlayerUserId)
+							v135549(LocalPlayerUserId)
 							
 							return
 						end
-						v135546()
+						v135550()
 					end
 				end
 				
@@ -847455,12 +847479,12 @@ return table.freeze({
 			return MemoResult
 		end
 		
-		function Tbl1.iFW()
+		function Tbl1.iFX()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("dyi"))
 		end
 		
-		function Tbl1.iFX()
+		function Tbl1.iFY()
 			local GuiService = game:GetService("GuiService")
 			local UserInputService = game:GetService("UserInputService")
 			
@@ -847485,7 +847509,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iFV()
+		function Tbl1.iFW()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local UserInputService = game:GetService("UserInputService")
@@ -847497,9 +847521,9 @@ return table.freeze({
 			local FormFactor = Tbl1.loadModule("dSd").Enums.FormFactor
 			local RoactAppPolicy = Tbl1.loadModule("dRW").RoactAppPolicy
 			local MainScreenResolution = Tbl1.loadModule("fXw").VRConstants.MainScreenResolution
-			local VrEnvironmentScene = Tbl1.loadModule("iFW").VrEnvironmentScene
+			local VrEnvironmentScene = Tbl1.loadModule("iFX").VrEnvironmentScene
 			local DeviceOrientationMode = Tbl1.loadModule("dLI").DeviceOrientationMode
-			local IFX = Tbl1.loadModule("iFX")
+			local IFY = Tbl1.loadModule("iFY")
 			local EzO = Tbl1.loadModule("ezO")
 			local Ium = Tbl1.loadModule("ium")
 			local DLJ = Tbl1.loadModule("dLJ")
@@ -847517,7 +847541,7 @@ return table.freeze({
 			local Ebz = Tbl1.loadModule("ebz")
 			local UseNavBarPlacementFunction = Ebz.useNavBarPlacement
 			local UseNavBarSizeFunction = Ebz.useNavBarSize
-			local IFY = Tbl1.loadModule("SetOrientationWhenRequested")
+			local IFZ = Tbl1.loadModule("SetOrientationWhenRequested")
 			local VT = Tbl1.loadModule("vT")
 			local GetFFlagApplyResolutionScaleFunction = VT.GetFFlagApplyResolutionScale
 			local GetFFlagLuaAppEnableTopBannerFunction = VT.GetFFlagLuaAppEnableTopBanner
@@ -847536,13 +847560,13 @@ return table.freeze({
 			local ViewportManager = RoactModule.Component:extend("ViewportManager")
 			
 			function ViewportManager.init(p1925)
-				-- upvalues: DeviceOrientationMode (copy), FFlagUseSignalsForDeviceOrientation (copy), GetDeviceOrientationStore (copy), IFY (copy), FormFactor (copy), FFlagLuaAppSupportDeviceSafeInsets (copy), HardwareSafeAreaInsets (copy), Workspace1 (copy), MainScreenResolution (copy), GetFFlagApplyResolutionScaleFunction (copy), GetVirtualResolutionScaleFunction (copy), ShouldUseDeviceSafeInsets (copy), UserInputService (copy), IFX (copy), GetFFlagLuaAppEnableTopBannerFunction (copy), Ebz (copy), Erh (copy)
+				-- upvalues: DeviceOrientationMode (copy), FFlagUseSignalsForDeviceOrientation (copy), GetDeviceOrientationStore (copy), IFZ (copy), FormFactor (copy), FFlagLuaAppSupportDeviceSafeInsets (copy), HardwareSafeAreaInsets (copy), Workspace1 (copy), MainScreenResolution (copy), GetFFlagApplyResolutionScaleFunction (copy), GetVirtualResolutionScaleFunction (copy), ShouldUseDeviceSafeInsets (copy), UserInputService (copy), IFY (copy), GetFFlagLuaAppEnableTopBannerFunction (copy), Ebz (copy), Erh (copy)
 				function p1925.updateDeviceOrientation(Vector1)
-					-- upvalues: DeviceOrientationMode (upval), FFlagUseSignalsForDeviceOrientation (upval), GetDeviceOrientationStore (upval), p1925 (copy), IFY (upval)
+					-- upvalues: DeviceOrientationMode (upval), FFlagUseSignalsForDeviceOrientation (upval), GetDeviceOrientationStore (upval), p1925 (copy), IFZ (upval)
 					local Landscape = Vector1.y < Vector1.x and DeviceOrientationMode.Landscape or DeviceOrientationMode.Portrait
 					local DeviceOrientation = if FFlagUseSignalsForDeviceOrientation then GetDeviceOrientationStore(false).getDeviceOrientation(false) else p1925.props.deviceOrientation
 					
-					if IFY() or DeviceOrientation ~= Landscape then
+					if IFZ() or DeviceOrientation ~= Landscape then
 						p1925.props.setDeviceOrientation(Landscape)
 					end
 				end
@@ -847600,11 +847624,11 @@ return table.freeze({
 				end
 				
 				function p1925.updateGlobalGuiInset()
-					-- upvalues: p1925 (copy), IFX (upval), UserInputService (upval), GetFFlagLuaAppEnableTopBannerFunction (upval), Ebz (upval), Erh (upval)
+					-- upvalues: p1925 (copy), IFY (upval), UserInputService (upval), GetFFlagLuaAppEnableTopBannerFunction (upval), Ebz (upval), Erh (upval)
 					local BottomBarVisible = p1925.props.bottomBarVisible
 					local AppTopBannerContentHeight = p1925.props.appTopBannerContentHeight
 					local AppTopBannerVisible = p1925.props.appTopBannerVisible
-					local IFXResult = IFX()
+					local IFYResult = IFY()
 					local NewNavBarSize = 0
 					local X = UserInputService.RightBarSize.X
 					local AppTopBannerContentHeight1 = if GetFFlagLuaAppEnableTopBannerFunction() and AppTopBannerVisible then AppTopBannerContentHeight else 0
@@ -847616,10 +847640,10 @@ return table.freeze({
 						left = NewNavBarSize,
 						top = AppTopBannerContentHeight1,
 						right = X,
-						bottom = IFXResult
+						bottom = IFYResult
 					})
-					p1925.props.setGlobalContextMenuInset(0, 0, X, IFXResult)
-					p1925.props.setGlobalGuiInset(NewNavBarSize, AppTopBannerContentHeight1, X, IFXResult)
+					p1925.props.setGlobalContextMenuInset(0, 0, X, IFYResult)
+					p1925.props.setGlobalGuiInset(NewNavBarSize, AppTopBannerContentHeight1, X, IFYResult)
 				end
 				
 				if FFlagLuaAppSupportDeviceSafeInsets then
@@ -847794,7 +847818,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iFZ()
+		function Tbl1.iGa()
 			-- upvalues: Tbl1 (ref)
 			local RunService = game:GetService("RunService")
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
@@ -847823,20 +847847,20 @@ return table.freeze({
 			end)
 		end
 		
-		function Tbl1.iGa()
+		function Tbl1.iGb()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local LocalizationService = game:GetService("LocalizationService")
 			local RoactModule = require(CorePackages.Packages.Roact)
 			local ReactModule = require(CorePackages.Packages.React)
 			local EzO = Tbl1.loadModule("ezO")
-			local IFQ = Tbl1.loadModule("iFQ")
+			local IFR = Tbl1.loadModule("iFR")
 			
-			function LUAUWEAVE_MODULE_GLOBALS_iGa_UpdateLocalizationWithLocale(p1925)
-				-- upvalues: LocalizationService (copy), IFQ (copy)
+			function LUAUWEAVE_MODULE_GLOBALS_iGb_UpdateLocalizationWithLocale(p1925)
+				-- upvalues: LocalizationService (copy), IFR (copy)
 				local RobloxLocaleId = LocalizationService.RobloxLocaleId
 				p1925:SetLocale(RobloxLocaleId)
-				IFQ:updateSharedAttributes({ Locale = RobloxLocaleId })
+				IFR:updateSharedAttributes({ Locale = RobloxLocaleId })
 			end
 			
 			return function(p1925)
@@ -847845,7 +847869,7 @@ return table.freeze({
 				ReactModule.useEffect(function()
 					-- upvalues: Localization (copy), LocalizationService (upval)
 					if Localization:GetLocale() ~= LocalizationService.RobloxLocaleId then
-						LUAUWEAVE_MODULE_GLOBALS_iGa_UpdateLocalizationWithLocale(Localization)
+						LUAUWEAVE_MODULE_GLOBALS_iGb_UpdateLocalizationWithLocale(Localization)
 					end
 				end, { p1925.localization })
 				
@@ -847853,13 +847877,13 @@ return table.freeze({
 					event = LocalizationService:GetPropertyChangedSignal("RobloxLocaleId"),
 					callback = function()
 						-- upvalues: Localization (copy)
-						LUAUWEAVE_MODULE_GLOBALS_iGa_UpdateLocalizationWithLocale(Localization)
+						LUAUWEAVE_MODULE_GLOBALS_iGb_UpdateLocalizationWithLocale(Localization)
 					end
 				})
 			end
 		end
 		
-		function Tbl1.iGb()
+		function Tbl1.iGc()
 			-- upvalues: Tbl1 (ref)
 			local AppStorageService = game:GetService("AppStorageService")
 			local LocalizationService = game:GetService("LocalizationService")
@@ -847913,7 +847937,7 @@ return table.freeze({
 			return game:DefineFastFlag("SessionResolveTagFromMap", false)
 		end
 		
-		function Tbl1.iGc()
+		function Tbl1.iGd()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local RoactModule = require(CorePackages.Packages.Roact)
@@ -847933,12 +847957,12 @@ return table.freeze({
 			local SignalsModule = require(CorePackages.Packages.Signals)
 			local GetLegacyNavigationStore = if FFlagSignalsNavP3cEvents then Tbl1.loadModule("dLX").GetLegacyNavigationStore else nil
 			local DQJ = Tbl1.loadModule("dQJ")
-			local IFU = Tbl1.loadModule("EnableL1SessionStateEngineOwned")
-			local IGd = Tbl1.loadModule("SessionResolveTagFromMap")
+			local IFV = Tbl1.loadModule("EnableL1SessionStateEngineOwned")
+			local IGe = Tbl1.loadModule("SessionResolveTagFromMap")
 			
 			local function computeLevel2SessionsFromRoute_deprecated(p1925)
-				-- upvalues: IGd (copy), SessionType (copy)
-				if IGd then
+				-- upvalues: IGe (copy), SessionType (copy)
+				if IGe then
 					error("computeLevel2SessionsFromRoute_deprecated must not be called when FFlagSessionResolveTagFromMap is enabled")
 				end
 				local Level2a = SessionType.StructuralIdentifier.Level2a
@@ -848028,7 +848052,7 @@ return table.freeze({
 			end
 			
 			function SessionManager.init(p1929)
-				-- upvalues: FFlagSignalsNavP3cEvents (copy), GetLegacyNavigationStore (copy), MutedErrorFunction (copy), HasPageInCurrentRouteFunction (copy), AppPage (copy), SessionType (copy), ReportWarningFunction (copy), IFU (copy), DQJ (copy), IGd (copy), computeLevel2SessionsFromRoute (copy), computeLevel2SessionsFromRoute_deprecated (copy)
+				-- upvalues: FFlagSignalsNavP3cEvents (copy), GetLegacyNavigationStore (copy), MutedErrorFunction (copy), HasPageInCurrentRouteFunction (copy), AppPage (copy), SessionType (copy), ReportWarningFunction (copy), IFV (copy), DQJ (copy), IGe (copy), computeLevel2SessionsFromRoute (copy), computeLevel2SessionsFromRoute_deprecated (copy)
 				function p1929.updateGameSearchSession()
 					-- upvalues: p1929 (copy), FFlagSignalsNavP3cEvents (upval), GetLegacyNavigationStore (upval), MutedErrorFunction (upval), HasPageInCurrentRouteFunction (upval), AppPage (upval), SessionType (upval)
 					local SessionService = p1929.props.sessionService
@@ -848099,7 +848123,7 @@ return table.freeze({
 				end
 				
 				function p1929.updateSessionService(RNLevel2a, RNLevel2b, RNLevel2a1, RNLevel2b1)
-					-- upvalues: p1929 (copy), SessionType (upval), IFU (upval)
+					-- upvalues: p1929 (copy), SessionType (upval), IFV (upval)
 					local SessionService = p1929.props.sessionService
 					local Level1 = SessionType.StructuralIdentifier.Level1
 					local Level2a = SessionType.StructuralIdentifier.Level2a
@@ -848109,7 +848133,7 @@ return table.freeze({
 					local RNLevel2a2 = RNLevel2a or {}
 					local RNLevel2b2 = RNLevel2b or {}
 					
-					if not IFU and not SessionService:SessionExists(Level1) then
+					if not IFV and not SessionService:SessionExists(Level1) then
 						SessionService:SetSession(SessionService:GetRootSID(), Level1, SessionType.Tag.Level1.Default)
 						SessionService:SetMetadata(Level1, SessionType.Metadata.User.UserId, "Unknown")
 					end
@@ -848144,13 +848168,13 @@ return table.freeze({
 				})
 				
 				function p1929._processRouteSignal(_lastRoute, L2Exclusions)
-					-- upvalues: p1929 (copy), IGd (upval), computeLevel2SessionsFromRoute (upval), computeLevel2SessionsFromRoute_deprecated (upval), SessionType (upval)
+					-- upvalues: p1929 (copy), IGe (upval), computeLevel2SessionsFromRoute (upval), computeLevel2SessionsFromRoute_deprecated (upval), SessionType (upval)
 					p1929._lastRoute = _lastRoute
 					
 					if L2Exclusions == nil and p1929.props.getL2Exclusions ~= nil then
 						L2Exclusions = p1929.props.getL2Exclusions(false, _lastRoute)
 					end
-					local v651 = (if IGd then computeLevel2SessionsFromRoute else computeLevel2SessionsFromRoute_deprecated)(_lastRoute, L2Exclusions) or {}
+					local v651 = (if IGe then computeLevel2SessionsFromRoute else computeLevel2SessionsFromRoute_deprecated)(_lastRoute, L2Exclusions) or {}
 					p1929:setState({
 						RNLevel2a = v651[SessionType.StructuralIdentifier.Level2a],
 						RNLevel2b = v651[SessionType.StructuralIdentifier.Level2b] or {}
@@ -848267,20 +848291,20 @@ return table.freeze({
 			})(SessionManager)
 		end
 		
-		function Tbl1.iGe()
+		function Tbl1.iGf()
 			-- upvalues: Tbl1 (ref)
 			local HttpService = game:GetService("HttpService")
 			local RunService = game:GetService("RunService")
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
 			local DQN = Tbl1.loadModule("dQN")
-			local IFH = nil
+			local IFI = nil
 			
 			local function _()
-				-- upvalues: IFH (ref), Tbl1 (upval)
-				if IFH == nil then
-					IFH = Tbl1.loadModule("iFH") or false
+				-- upvalues: IFI (ref), Tbl1 (upval)
+				if IFI == nil then
+					IFI = Tbl1.loadModule("iFI") or false
 				end
-				return if IFH then IFH else nil
+				return if IFI then IFI else nil
 			end
 			
 			local GetActiveRoutesFunction = DQN.getActiveRoutes
@@ -848296,14 +848320,14 @@ return table.freeze({
 			end
 			
 			local function recordNavigationSpan(Message)
-				-- upvalues: IFH (ref), Tbl1 (upval), RunService (copy), HttpService (copy)
-				if IFH == nil then
-					IFH = Tbl1.loadModule("iFH") or false
+				-- upvalues: IFI (ref), Tbl1 (upval), RunService (copy), HttpService (copy)
+				if IFI == nil then
+					IFI = Tbl1.loadModule("iFI") or false
 				end
-				local IFH1 = if IFH then IFH else nil
+				local IFI1 = if IFI then IFI else nil
 				
-				if not IFH1 then return end
-				local StartSpanResult = IFH1:startSpan({
+				if not IFI1 then return end
+				local StartSpanResult = IFI1:startSpan({
 					log_type = "navigation",
 					category = "active_route",
 					message = Message
@@ -848350,7 +848374,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iGg()
+		function Tbl1.iGh()
 			-- upvalues: Tbl1 (ref)
 			local MessageBus = Tbl1.loadModule("gCg").MessageBus
 			local Cka = Tbl1.loadModule("cka")
@@ -848402,7 +848426,7 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iGh()
+		function Tbl1.iGi()
 			-- upvalues: Tbl1 (ref)
 			local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 			local HttpService = game:GetService("HttpService")
@@ -848424,7 +848448,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iGi()
+		function Tbl1.iGj()
 			-- upvalues: Tbl1 (ref)
 			local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 			local HttpService = game:GetService("HttpService")
@@ -848448,7 +848472,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iGf()
+		function Tbl1.iGg()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local RunService = game:GetService("RunService")
@@ -848458,7 +848482,7 @@ return table.freeze({
 			local RoactServices = Tbl1.loadModule("evT").RoactServices
 			local EvU = Tbl1.loadModule("evU")
 			local ReactUtilsModule = require(CorePackages.Packages.ReactUtils)
-			local IGg = Tbl1.loadModule("iGg")
+			local IGh = Tbl1.loadModule("iGh")
 			local AppRunService = EvU.AppRunService
 			local AppUserInputService = EvU.AppUserInputService
 			local MessageBus = Tbl1.loadModule("gCg").MessageBus
@@ -848466,8 +848490,8 @@ return table.freeze({
 			local EventConnection = ReactUtilsModule.EventConnection
 			local FFlagSignalsNavP3cEvents = Tbl1.loadModule("vT").FFlagSignalsNavP3cEvents
 			local GetLegacyNavigationStore = if FFlagSignalsNavP3cEvents then Tbl1.loadModule("dLX").GetLegacyNavigationStore else nil
-			local IGh = Tbl1.loadModule("iGh")
 			local IGi = Tbl1.loadModule("iGi")
+			local IGj = Tbl1.loadModule("iGj")
 			local SelectCurrentLegacyPageFunction = DLX.Selectors.selectCurrentLegacyPage
 			local SelectCurrentLegacyRouteFunction = DLX.Selectors.selectCurrentLegacyRoute
 			game:DefineFastInt("UserHeartbeatsActionReportRolloutPerMyriad", 0)
@@ -848488,7 +848512,7 @@ return table.freeze({
 			}
 			
 			function UserHeartbeatsManager.init(p1930)
-				-- upvalues: MessageBus (copy), IGg (copy), IGh (copy), UserHeartbeatsPulseIntervalSeconds (copy), FFlagSignalsNavP3cEvents (copy), GetLegacyNavigationStore (copy), IGi (copy)
+				-- upvalues: MessageBus (copy), IGh (copy), IGi (copy), UserHeartbeatsPulseIntervalSeconds (copy), FFlagSignalsNavP3cEvents (copy), GetLegacyNavigationStore (copy), IGj (copy)
 				p1930._isMounted = false
 				p1930._nextPulseTick = tick()
 				p1930.state = { activeState = 1, inExperience = false }
@@ -848496,13 +848520,13 @@ return table.freeze({
 				p1930._rollout = Random.new():NextInteger(1, 10000)
 				p1930._isActionReportEnabled = p1930._rollout <= game:GetFastInt("UserHeartbeatsActionReportRolloutPerMyriad")
 				p1930._isPulseEnabled = p1930._rollout <= game:GetFastInt("UserHeartbeatsPulseRolloutPerMyriad")
-				p1930._experienceEventReceiver = IGg.new()
+				p1930._experienceEventReceiver = IGh.new()
 				
 				function p1930.onDataModelClose()
-					-- upvalues: p1930 (copy), IGh (upval)
+					-- upvalues: p1930 (copy), IGi (upval)
 					if not p1930._isMounted then return end
 					if p1930._isActionReportEnabled then
-						IGh(p1930.props.networking, { logoutActionInfo = {} })
+						IGi(p1930.props.networking, { logoutActionInfo = {} })
 						
 						return
 					end
@@ -848519,14 +848543,14 @@ return table.freeze({
 				end
 				
 				function p1930.heartbeatCallback()
-					-- upvalues: p1930 (copy), UserHeartbeatsPulseIntervalSeconds (upval), FFlagSignalsNavP3cEvents (upval), GetLegacyNavigationStore (upval), IGi (upval)
+					-- upvalues: p1930 (copy), UserHeartbeatsPulseIntervalSeconds (upval), FFlagSignalsNavP3cEvents (upval), GetLegacyNavigationStore (upval), IGj (upval)
 					if not p1930._isPulseEnabled then return end
 					if UserHeartbeatsPulseIntervalSeconds <= 0 then return end
 					local CurrentTime = tick()
 					
 					if CurrentTime >= p1930._nextPulseTick then
 						p1930._nextPulseTick = CurrentTime + UserHeartbeatsPulseIntervalSeconds
-						IGi(p1930.props.networking, p1930.state.activeState, (if FFlagSignalsNavP3cEvents then GetLegacyNavigationStore(false).getCurrentPage(false) else p1930.props.currentPage).name)
+						IGj(p1930.props.networking, p1930.state.activeState, (if FFlagSignalsNavP3cEvents then GetLegacyNavigationStore(false).getCurrentPage(false) else p1930.props.currentPage).name)
 						
 						return
 					end
@@ -848564,7 +848588,7 @@ return table.freeze({
 			end
 			
 			function UserHeartbeatsManager.didMount(p1930)
-				-- upvalues: config (copy), config1 (copy), RunService (copy), IGh (copy)
+				-- upvalues: config (copy), config1 (copy), RunService (copy), IGi (copy)
 				p1930._isMounted = true
 				p1930._subscriber:subscribe(config, p1930.onForegrounded)
 				p1930._subscriber:subscribe(config1, p1930.onBackgrounded)
@@ -848575,15 +848599,15 @@ return table.freeze({
 					if not RunService:IsStudio() then
 						game:BindToClose(p1930.onDataModelClose)
 					end
-					IGh(p1930.props.networking, { loginActionInfo = {} })
+					IGi(p1930.props.networking, { loginActionInfo = {} })
 				end
 			end
 			
 			function UserHeartbeatsManager.didUpdate(p1930, _, p1931)
-				-- upvalues: IGh (copy)
+				-- upvalues: IGi (copy)
 				if not p1930._isActionReportEnabled then return end
 				if p1931.activeState ~= p1930.state.activeState then
-					IGh(p1930.props.networking, {
+					IGi(p1930.props.networking, {
 						universalAppActiveStateChangeActionInfo = {
 							currentActiveState = p1930.state.activeState,
 							previousActiveState = p1931.activeState
@@ -848618,7 +848642,7 @@ return table.freeze({
 			})(UserHeartbeatsManager)
 		end
 		
-		function Tbl1.iGl()
+		function Tbl1.iGm()
 			return function(Amounts): boolean
 				if typeof(Amounts) ~= "table" then
 					return false
@@ -848646,7 +848670,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iGm()
+		function Tbl1.iGn()
 			return function(Text)
 				if Text == nil then
 					error("cannot extract keys from a nil value")
@@ -848670,16 +848694,16 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iGk()
+		function Tbl1.iGl()
 			-- upvalues: Tbl1 (ref)
 			local HttpService = game:GetService("HttpService")
-			local IGl = Tbl1.loadModule("iGl")
 			local IGm = Tbl1.loadModule("iGm")
-			local Callback2 = nil
+			local IGn = Tbl1.loadModule("iGn")
 			local Callback3 = nil
+			local Callback1 = nil
 			local Callback4 = nil
 			local Callback = nil
-			local Callback1 = nil
+			local Callback2 = nil
 			
 			local function _(p1930, p1931): number?
 				for i = 1, #p1930 do
@@ -848691,19 +848715,19 @@ return table.freeze({
 			end
 			
 			local function inspect(p1932)
-				-- upvalues: Callback2 (ref)
-				return Callback2(p1932, {})
+				-- upvalues: Callback3 (ref)
+				return Callback3(p1932, {})
 			end
 			
-			Callback2 = function(JSON, JSONs)
-				-- upvalues: HttpService (copy), Callback3 (ref)
+			Callback3 = function(JSON, JSONs)
+				-- upvalues: HttpService (copy), Callback1 (ref)
 				local ValueType = typeof(JSON)
 				
-				return if ValueType == "string" then HttpService:JSONEncode(JSON) elseif ValueType == "number" then if JSON == JSON then if JSON == 1e999 then "Infinity" elseif JSON == -1e999 then "-Infinity" else tostring(JSON) else "NaN" elseif ValueType == "function" then "[function]" elseif ValueType == "table" then Callback3(JSON, JSONs) else tostring(JSON)
+				return if ValueType == "string" then HttpService:JSONEncode(JSON) elseif ValueType == "number" then if JSON == JSON then if JSON == 1e999 then "Infinity" elseif JSON == -1e999 then "-Infinity" else tostring(JSON) else "NaN" elseif ValueType == "function" then "[function]" elseif ValueType == "table" then Callback1(JSON, JSONs) else tostring(JSON)
 			end
 			
-			Callback3 = function(Input, p1932)
-				-- upvalues: Callback2 (ref), IGl (copy), Callback4 (ref), Callback (ref)
+			Callback1 = function(Input, p1932)
+				-- upvalues: Callback3 (ref), IGm (copy), Callback4 (ref), Callback (ref)
 				local v643: number? = nil
 				
 				for i = 1, #p1932 do
@@ -848723,35 +848747,35 @@ return table.freeze({
 					local JSON = Input:toJSON(Input)
 					
 					if JSON ~= Input then
-						return if typeof(JSON) == "string" then JSON else Callback2(JSON, JSONs)
+						return if typeof(JSON) == "string" then JSON else Callback3(JSON, JSONs)
 					end
-				elseif IGl(Input) then
+				elseif IGm(Input) then
 					return Callback4(Input, JSONs)
 				end
 				return Callback(Input, JSONs)
 			end
 			
 			Callback = function(JSON, JSONs): string
-				-- upvalues: IGm (copy), Callback1 (ref), Callback2 (ref)
-				local IGmResult = IGm(JSON)
+				-- upvalues: IGn (copy), Callback2 (ref), Callback3 (ref)
+				local IGnResult = IGn(JSON)
 				
-				if #IGmResult == 0 then
+				if #IGnResult == 0 then
 					return "{}"
 				end
 				if #JSONs > 3 then
-					return "[" .. Callback1(JSON) .. "]"
+					return "[" .. Callback2(JSON) .. "]"
 				end
 				local List = {}
 				
-				for i = 1, #IGmResult do
-					local IGmResultEntry = IGmResult[i]
-					List[i] = IGmResultEntry .. ": " .. Callback2(JSON[IGmResultEntry], JSONs)
+				for i = 1, #IGnResult do
+					local IGnResultEntry = IGnResult[i]
+					List[i] = IGnResultEntry .. ": " .. Callback3(JSON[IGnResultEntry], JSONs)
 				end
 				return "{ " .. table.concat(List, ", ") .. " }"
 			end
 			
 			Callback4 = function(JSON, JSONs): string
-				-- upvalues: Callback2 (ref)
+				-- upvalues: Callback3 (ref)
 				local CountJSON = #JSON
 				
 				if CountJSON == 0 then
@@ -848765,7 +848789,7 @@ return table.freeze({
 				local List = {}
 				
 				for i = 1, Smallest do
-					List[i] = Callback2(JSON[i], JSONs)
+					List[i] = Callback3(JSON[i], JSONs)
 				end
 				if CountJSONDelta == 1 then
 					table.insert(List, "... 1 more item")
@@ -848775,14 +848799,14 @@ return table.freeze({
 				return "[" .. table.concat(List, ", ") .. "]"
 			end
 			
-			Callback1 = function(_): string
+			Callback2 = function(_): string
 				return "Object"
 			end
 			
 			return { inspect = inspect }
 		end
 		
-		function Tbl1.iGn()
+		function Tbl1.iGo()
 			local Proxy = newproxy(true)
 			
 			getmetatable(Proxy).__tostring = function(): string
@@ -848791,9 +848815,9 @@ return table.freeze({
 			
 			local function tableDiff(List, List1, p1933)
 				-- upvalues: Proxy (copy), tableDiff (copy)
-				local P45435 = p1933 or 0
+				local P45436 = p1933 or 0
 				
-				if P45435 == 10 then
+				if P45436 == 10 then
 					return nil
 				end
 				if List1 == nil then
@@ -848807,13 +848831,13 @@ return table.freeze({
 				if typeof(List) == "table" then
 					for i, value in pairs(List) do
 						if List1[i] ~= value then
-							t[i] = tableDiff(value, List1[i], P45435 + 1)
+							t[i] = tableDiff(value, List1[i], P45436 + 1)
 						end
 					end
 				end
 				for i1, value1 in pairs(List1) do
 					if typeof(List) ~= "table" or List[i1] == nil then
-						t[i1] = tableDiff(nil, value1, P45435 + 1)
+						t[i1] = tableDiff(nil, value1, P45436 + 1)
 					end
 				end
 				return if next(t) then t else nil
@@ -848822,13 +848846,13 @@ return table.freeze({
 			return tableDiff
 		end
 		
-		function Tbl1.iGj()
+		function Tbl1.iGk()
 			-- upvalues: Tbl1 (ref)
-			local InspectFunction = Tbl1.loadModule("iGk").inspect
-			local IGn = Tbl1.loadModule("iGn")
+			local InspectFunction = Tbl1.loadModule("iGl").inspect
+			local IGo = Tbl1.loadModule("iGo")
 			
 			local function backtraceDetails(p1934, p1935, Rodux_actions, p1936)
-				-- upvalues: IGn (copy)
+				-- upvalues: IGo (copy)
 				if type(p1936.thrownValue) == "string" then
 					local v644: number = p1936.thrownValue:find("\n")
 					
@@ -848837,7 +848861,7 @@ return table.freeze({
 						stacks = p1936.thrownValue:sub(v644 + 1):split("\n\n"),
 						annotations = {
 							rodux_actions = Rodux_actions,
-							rodux_diff = IGn(p1934, p1935) or {}
+							rodux_diff = IGo(p1934, p1935) or {}
 						}
 					} else nil
 				else
@@ -848846,21 +848870,21 @@ return table.freeze({
 			end
 			
 			return function(Callback)
-				-- upvalues: InspectFunction (copy), backtraceDetails (copy), IGn (copy)
+				-- upvalues: InspectFunction (copy), backtraceDetails (copy), IGo (copy)
 				return {
 					reportReducerError = function(_, p1934, p1935)
 						-- upvalues: InspectFunction (upval), Callback (copy), backtraceDetails (upval)
 						Callback(string.format("%s\n\nAction:\n%s\n\nError contents:\n%s", p1935.message, InspectFunction(p1934), (tostring(p1935.thrownValue))), (backtraceDetails({}, {}, { p1934 }, p1935)))
 					end,
 					reportUpdateError = function(p1934, p1935, Rodux_actions, p1936)
-						-- upvalues: InspectFunction (upval), IGn (upval), Callback (copy), backtraceDetails (upval)
-						Callback(string.format("%s\n\nStore changes in the last flush:\n%s\n\nMost recent actions (starting with the oldest):\n%s\n\nError contents:\n%s", p1936.message, InspectFunction(IGn(p1934, p1935)), InspectFunction(Rodux_actions), (tostring(p1936.thrownValue))), (backtraceDetails(p1934, p1935, Rodux_actions, p1936)))
+						-- upvalues: InspectFunction (upval), IGo (upval), Callback (copy), backtraceDetails (upval)
+						Callback(string.format("%s\n\nStore changes in the last flush:\n%s\n\nMost recent actions (starting with the oldest):\n%s\n\nError contents:\n%s", p1936.message, InspectFunction(IGo(p1934, p1935)), InspectFunction(Rodux_actions), (tostring(p1936.thrownValue))), (backtraceDetails(p1934, p1935, Rodux_actions, p1936)))
 					end
 				}
 			end
 		end
 		
-		function Tbl1.iGo()
+		function Tbl1.iGp()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local EvW = Tbl1.loadModule("evW")
@@ -848952,12 +848976,12 @@ return table.freeze({
 			end else v644
 		end
 		
-		function Tbl1.iGs()
+		function Tbl1.iGt()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("EnableBuildAdPromotion6"))
 		end
 		
-		function Tbl1.iGw()
+		function Tbl1.iGx()
 			local config = {
 				SpeedAdjustmentTarget = 0.5,
 				CursorRadius = 40,
@@ -848981,18 +849005,18 @@ return table.freeze({
 			return config
 		end
 		
-		function Tbl1.iGv()
+		function Tbl1.iGw()
 			-- upvalues: Tbl1 (ref)
 			local GuiService = game:GetService("GuiService")
-			local IGw = Tbl1.loadModule("iGw")
+			local IGx = Tbl1.loadModule("iGx")
 			
 			return function()
-				-- upvalues: GuiService (copy), IGw (copy)
-				return GuiService:GetScreenResolution().Magnitude * IGw.MaxSpeedRelative
+				-- upvalues: GuiService (copy), IGx (copy)
+				return GuiService:GetScreenResolution().Magnitude * IGx.MaxSpeedRelative
 			end
 		end
 		
-		function Tbl1.iGx()
+		function Tbl1.iGy()
 			return function(p1934, Frame: Frame): Vector2
 				local NewAbsolutePosition = Frame.AbsolutePosition + Frame.AbsoluteSize / 2
 				
@@ -849000,15 +849024,15 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iGy()
+		function Tbl1.iGz()
 			return function(p1934)
 				return (p1934.Min + p1934.Max) / 2
 			end
 		end
 		
-		function Tbl1.iGz()
+		function Tbl1.iGA()
 			-- upvalues: Tbl1 (ref)
-			local _ = Tbl1.loadModule("iGw")
+			local _ = Tbl1.loadModule("iGx")
 			
 			return function(KeyCode, Y)
 				local ZeroVector = Vector2.zero
@@ -849035,9 +849059,9 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iGB()
+		function Tbl1.iGC()
 			-- upvalues: Tbl1 (ref)
-			local FFlagVirtualCursorInputSink = Tbl1.loadModule("iGs").FFlagVirtualCursorInputSink
+			local FFlagVirtualCursorInputSink = Tbl1.loadModule("iGt").FFlagVirtualCursorInputSink
 			local InputSinkDefaultEngineFeature = game:GetEngineFeature("InputSinkDefault")
 			
 			return function(RolloutState): boolean
@@ -849048,27 +849072,27 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iGA()
+		function Tbl1.iGB()
 			-- upvalues: Tbl1 (ref)
 			local Workspace1 = game:GetService("Workspace")
-			local FFlagVirtualCursorInputSink = Tbl1.loadModule("iGs").FFlagVirtualCursorInputSink
-			local IGB = Tbl1.loadModule("iGB")
+			local FFlagVirtualCursorInputSink = Tbl1.loadModule("iGt").FFlagVirtualCursorInputSink
+			local IGC = Tbl1.loadModule("iGC")
 			
 			return function(p1934, p1935)
-				-- upvalues: FFlagVirtualCursorInputSink (copy), IGB (copy), Workspace1 (copy)
+				-- upvalues: FFlagVirtualCursorInputSink (copy), IGC (copy), Workspace1 (copy)
 				assert(FFlagVirtualCursorInputSink, "getUsesInputSink should only be called when VirtualCursorInputSink is enabled")
 				
 				if p1935 then
 					local LayerCollector = p1934:FindFirstAncestorWhichIsA("LayerCollector")
 					
-					return LayerCollector ~= nil and (LayerCollector.Enabled and IGB(LayerCollector.InputSinkEnabled))
+					return LayerCollector ~= nil and (LayerCollector.Enabled and IGC(LayerCollector.InputSinkEnabled))
 				else
-					return IGB(Workspace1.InputSinkEnabled)
+					return IGC(Workspace1.InputSinkEnabled)
 				end
 			end
 		end
 		
-		function Tbl1.iGC()
+		function Tbl1.iGD()
 			return function(p1934, p1935, Frame: Frame): boolean
 				local ScaledAbsoluteSize = 0.5 * Frame.AbsoluteSize
 				local Offset = p1934 - (Frame.AbsolutePosition + ScaledAbsoluteSize)
@@ -849079,7 +849103,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iGD()
+		function Tbl1.iGE()
 			return function(p1934)
 				local LayerCollector = p1934:FindFirstAncestorWhichIsA("LayerCollector")
 				
@@ -849087,11 +849111,11 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iGE()
+		function Tbl1.iGF()
 			-- upvalues: Tbl1 (ref)
-			local IGs = Tbl1.loadModule("iGs")
-			local FFlagLuaAppGamepadSelectionRespectsInteractable = IGs.FFlagLuaAppGamepadSelectionRespectsInteractable
-			local FFlagVirtualCursorInputSink = IGs.FFlagVirtualCursorInputSink
+			local IGt = Tbl1.loadModule("iGt")
+			local FFlagLuaAppGamepadSelectionRespectsInteractable = IGt.FFlagLuaAppGamepadSelectionRespectsInteractable
+			local FFlagVirtualCursorInputSink = IGt.FFlagVirtualCursorInputSink
 			
 			return function(Frame, p1934): boolean
 				-- upvalues: FFlagVirtualCursorInputSink (copy), FFlagLuaAppGamepadSelectionRespectsInteractable (copy)
@@ -849123,9 +849147,9 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iGG()
+		function Tbl1.iGH()
 			-- upvalues: Tbl1 (ref)
-			local FFlagVirtualCursorInputSink = Tbl1.loadModule("iGs").FFlagVirtualCursorInputSink
+			local FFlagVirtualCursorInputSink = Tbl1.loadModule("iGt").FFlagVirtualCursorInputSink
 			
 			return function(Object)
 				-- upvalues: FFlagVirtualCursorInputSink (copy)
@@ -849143,36 +849167,36 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iGF()
+		function Tbl1.iGG()
 			-- upvalues: Tbl1 (ref)
-			local IGG = Tbl1.loadModule("iGG")
-			local FFlagVirtualCursorInputSink = Tbl1.loadModule("iGs").FFlagVirtualCursorInputSink
+			local IGH = Tbl1.loadModule("iGH")
+			local FFlagVirtualCursorInputSink = Tbl1.loadModule("iGt").FFlagVirtualCursorInputSink
 			
 			return function(p1934, p1935)
-				-- upvalues: FFlagVirtualCursorInputSink (copy), IGG (copy)
+				-- upvalues: FFlagVirtualCursorInputSink (copy), IGH (copy)
 				if FFlagVirtualCursorInputSink and p1935 then
-					local IGGResult = IGG(p1934)
+					local IGHResult = IGH(p1934)
 					
-					return p1934.Visible and (IGGResult == Enum.InputSink.All or IGGResult == Enum.InputSink.Activate)
+					return p1934.Visible and (IGHResult == Enum.InputSink.All or IGHResult == Enum.InputSink.Activate)
 				else
 					return p1934.Visible and (p1934.Active and p1934.Interactable)
 				end
 			end
 		end
 		
-		function Tbl1.iGH()
+		function Tbl1.iGI()
 			-- upvalues: Tbl1 (ref)
-			local IGw = Tbl1.loadModule("iGw")
+			local IGx = Tbl1.loadModule("iGx")
 			
 			return function(Vector1): Vector2
-				-- upvalues: IGw (copy)
+				-- upvalues: IGx (copy)
 				local X = 0
 				local ScaledLargest = 0
 				
-				if IGw.ThumbstickDeadzone <= Vector1.Magnitude then
+				if IGx.ThumbstickDeadzone <= Vector1.Magnitude then
 					local Angle = math.atan2(Vector1.Y, Vector1.X)
-					local Magnitude = math.abs(math.cos(Angle) * IGw.ThumbstickDeadzone)
-					local Magnitude1 = math.abs(math.sin(Angle) * IGw.ThumbstickDeadzone)
+					local Magnitude = math.abs(math.cos(Angle) * IGx.ThumbstickDeadzone)
+					local Magnitude1 = math.abs(math.sin(Angle) * IGx.ThumbstickDeadzone)
 					X = math.max(math.abs(Vector1.X) - Magnitude, 0) / (1 - Magnitude) * math.sign(Vector1.X)
 					ScaledLargest = math.max(math.abs(Vector1.Y) - Magnitude1, 0) / (1 - Magnitude1) * math.sign(Vector1.Y)
 				end
@@ -849180,23 +849204,23 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iGu()
+		function Tbl1.iGv()
 			-- upvalues: Tbl1 (ref)
 			return {
-				GetMaxSpeed = Tbl1.loadModule("iGv"),
-				GetPointRotatedAroundObject = Tbl1.loadModule("iGx"),
-				GetRectCenter = Tbl1.loadModule("iGy"),
-				GetThumbstickInputFromDirectionalInput = Tbl1.loadModule("iGz"),
-				GetUsesInputSink = Tbl1.loadModule("iGA"),
-				IsCircleContainedInGuiObject = Tbl1.loadModule("iGC"),
-				IsScreenSpaceGuiObject = Tbl1.loadModule("iGD"),
-				IsSelectableGuiObject = Tbl1.loadModule("iGE"),
-				IsSinkingGuiObject = Tbl1.loadModule("iGF"),
-				ProcessThumbstickInput = Tbl1.loadModule("iGH")
+				GetMaxSpeed = Tbl1.loadModule("iGw"),
+				GetPointRotatedAroundObject = Tbl1.loadModule("iGy"),
+				GetRectCenter = Tbl1.loadModule("iGz"),
+				GetThumbstickInputFromDirectionalInput = Tbl1.loadModule("iGA"),
+				GetUsesInputSink = Tbl1.loadModule("iGB"),
+				IsCircleContainedInGuiObject = Tbl1.loadModule("iGD"),
+				IsScreenSpaceGuiObject = Tbl1.loadModule("iGE"),
+				IsSelectableGuiObject = Tbl1.loadModule("iGF"),
+				IsSinkingGuiObject = Tbl1.loadModule("iGG"),
+				ProcessThumbstickInput = Tbl1.loadModule("iGI")
 			}
 		end
 		
-		function Tbl1.iGI()
+		function Tbl1.iGJ()
 			return {
 				Behavior = {
 					VirtualCursor = "VirtualCursor",
@@ -849210,22 +849234,22 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iGt()
+		function Tbl1.iGu()
 			-- upvalues: Tbl1 (ref)
 			local ContextActionService = game:GetService("ContextActionService")
 			local GamepadService = game:GetService("GamepadService")
 			local GuiService = game:GetService("GuiService")
 			local UserInputService = game:GetService("UserInputService")
-			local IGu = Tbl1.loadModule("iGu")
-			local ProcessThumbstickInputFunction = IGu.ProcessThumbstickInput
-			local GetRectCenterFunction = IGu.GetRectCenter
-			local GetThumbstickInputFromDirectionalInputFunction = IGu.GetThumbstickInputFromDirectionalInput
-			local IGI = Tbl1.loadModule("iGI")
+			local IGv = Tbl1.loadModule("iGv")
+			local ProcessThumbstickInputFunction = IGv.ProcessThumbstickInput
+			local GetRectCenterFunction = IGv.GetRectCenter
+			local GetThumbstickInputFromDirectionalInputFunction = IGv.GetThumbstickInputFromDirectionalInput
+			local IGJ = Tbl1.loadModule("iGJ")
 			local Module = {}
 			Module.__index = Module
 			
 			function Module.new(_cursorController)
-				-- upvalues: IGI (copy), Module (copy)
+				-- upvalues: IGJ (copy), Module (copy)
 				return (setmetatable({
 					_enabled = false,
 					_previousSelection = nil,
@@ -849237,7 +849261,7 @@ return table.freeze({
 					_cursorController = _cursorController,
 					_moveVector = Vector2.new(),
 					_scrollVector = Vector2.new(),
-					_behavior = IGI.Behavior.SelectionPreview,
+					_behavior = IGJ.Behavior.SelectionPreview,
 					_activeDirections = {}
 				}, Module))
 			end
@@ -849261,8 +849285,8 @@ return table.freeze({
 			end
 			
 			function Module:OnMove(_, p1934)
-				-- upvalues: IGI (copy), GuiService (copy), ProcessThumbstickInputFunction (copy), GetRectCenterFunction (copy)
-				if self._behavior ~= IGI.Behavior.SelectionPreview then
+				-- upvalues: IGJ (copy), GuiService (copy), ProcessThumbstickInputFunction (copy), GetRectCenterFunction (copy)
+				if self._behavior ~= IGJ.Behavior.SelectionPreview then
 					return Enum.ContextActionResult.Pass
 				end
 				if GuiService.SelectedObject == nil then
@@ -849292,8 +849316,8 @@ return table.freeze({
 				if IsNotMoveVectorMatch1 and GuiService.SelectedObject then
 					local SelectedObject = GuiService.SelectedObject
 					self._selectedRectChangedConnection = SelectedObject:GetPropertyChangedSignal("SelectionRect2D"):Connect(function()
-						-- upvalues: SelectedObject (copy), self (copy), IGI (upval), GetRectCenterFunction (upval)
-						if SelectedObject and self._behavior == IGI.Behavior.SelectionPreview then
+						-- upvalues: SelectedObject (copy), self (copy), IGJ (upval), GetRectCenterFunction (upval)
+						if SelectedObject and self._behavior == IGJ.Behavior.SelectionPreview then
 							self._cursorController:TweenPosition(GetRectCenterFunction(SelectedObject.SelectionRect2D))
 						end
 					end)
@@ -849303,8 +849327,8 @@ return table.freeze({
 			end
 			
 			function Module:OnScroll(Cancel, p1934)
-				-- upvalues: IGI (copy)
-				if self._behavior == IGI.Behavior.VirtualCursor then
+				-- upvalues: IGJ (copy)
+				if self._behavior == IGJ.Behavior.VirtualCursor then
 					if Cancel == Enum.UserInputState.Change and p1934 then
 						self._scrollVector = Vector2.new(p1934.Position.X, p1934.Position.Y) * Vector2.new(1, -1)
 						
@@ -849328,8 +849352,8 @@ return table.freeze({
 			end
 			
 			function Module:OnDirectionalButtons(UserInputState, Input)
-				-- upvalues: IGI (copy), GetThumbstickInputFromDirectionalInputFunction (copy), ProcessThumbstickInputFunction (copy)
-				if self._behavior ~= IGI.Behavior.VirtualCursor or not Input then
+				-- upvalues: IGJ (copy), GetThumbstickInputFromDirectionalInputFunction (copy), ProcessThumbstickInputFunction (copy)
+				if self._behavior ~= IGJ.Behavior.VirtualCursor or not Input then
 					return Enum.ContextActionResult.Pass
 				end
 				local KeyCode = Input.KeyCode
@@ -849367,16 +849391,16 @@ return table.freeze({
 			end
 			
 			function Module:SetBehavior(_behavior)
-				-- upvalues: IGI (copy), ContextActionService (copy), GamepadService (copy), ProcessThumbstickInputFunction (copy), UserInputService (copy), GuiService (copy)
+				-- upvalues: IGJ (copy), ContextActionService (copy), GamepadService (copy), ProcessThumbstickInputFunction (copy), UserInputService (copy), GuiService (copy)
 				local Behavior = self._behavior
 				self._behavior = _behavior
 				
-				if Behavior == IGI.Behavior.VirtualCursor then
+				if Behavior == IGJ.Behavior.VirtualCursor then
 					self._moveVector = Vector2.new()
 					self._scrollVector = Vector2.new()
 					table.clear(self._activeDirections)
-					ContextActionService:UnbindCoreAction(IGI.Action.DirectionalMove)
-					ContextActionService:UnbindCoreAction(IGI.Action.Scroll)
+					ContextActionService:UnbindCoreAction(IGJ.Action.DirectionalMove)
+					ContextActionService:UnbindCoreAction(IGJ.Action.Scroll)
 					local GamepadThumbstick1ChangedConnection = self._gamepadThumbstick1ChangedConnection
 					
 					if GamepadThumbstick1ChangedConnection then
@@ -849396,8 +849420,8 @@ return table.freeze({
 						self._inputEndedConnection = nil
 					end
 					self:OnScroll(Enum.UserInputState.Cancel, nil)
-				elseif Behavior == IGI.Behavior.SelectionPreview then
-					ContextActionService:UnbindCoreAction(IGI.Action.Move)
+				elseif Behavior == IGJ.Behavior.SelectionPreview then
+					ContextActionService:UnbindCoreAction(IGJ.Action.Move)
 					local SelectedObjectChangedConnection = self._selectedObjectChangedConnection
 					
 					if SelectedObjectChangedConnection then
@@ -849411,12 +849435,12 @@ return table.freeze({
 						self._selectedRectChangedConnection = nil
 					end
 				end
-				if self._behavior == IGI.Behavior.VirtualCursor then
-					ContextActionService:BindCoreActionAtPriority(IGI.Action.Scroll, function(_, p1934, p1935)
+				if self._behavior == IGJ.Behavior.VirtualCursor then
+					ContextActionService:BindCoreActionAtPriority(IGJ.Action.Scroll, function(_, p1934, p1935)
 						-- upvalues: self (copy)
 						return self:OnScroll(p1934, p1935)
 					end, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.Thumbstick2)
-					ContextActionService:BindCoreActionAtPriority(IGI.Action.DirectionalMove, function(_, UserInputState, Input)
+					ContextActionService:BindCoreActionAtPriority(IGJ.Action.DirectionalMove, function(_, UserInputState, Input)
 						-- upvalues: self (copy)
 						return self:OnDirectionalButtons(UserInputState, Input)
 					end, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.ButtonUp, Enum.KeyCode.ButtonDown, Enum.KeyCode.ButtonLeft, Enum.KeyCode.ButtonRight)
@@ -849438,13 +849462,13 @@ return table.freeze({
 					end)
 					
 					return
-				elseif self._behavior == IGI.Behavior.SelectionPreview then
+				elseif self._behavior == IGJ.Behavior.SelectionPreview then
 					self._selectedObjectChangedConnection = GuiService:GetPropertyChangedSignal("SelectedObject"):Connect(function()
 						-- upvalues: self (copy), GuiService (upval)
 						self:OnMove(Enum.UserInputState.Change, nil)
 						self._previousSelection = GuiService.SelectedObject
 					end)
-					ContextActionService:BindCoreActionAtPriority(IGI.Action.Move, function(_, p1934, p1935)
+					ContextActionService:BindCoreActionAtPriority(IGJ.Action.Move, function(_, p1934, p1935)
 						-- upvalues: self (copy)
 						return self:OnMove(p1934, p1935)
 					end, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.Thumbstick1)
@@ -849454,18 +849478,18 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iGJ()
+		function Tbl1.iGK()
 			-- upvalues: Tbl1 (ref)
 			local TweenService = game:GetService("TweenService")
 			local VRService = game:GetService("VRService")
 			local CoreGui = game:GetService("CoreGui")
-			local IGw = Tbl1.loadModule("iGw")
+			local IGx = Tbl1.loadModule("iGx")
 			local Module = {}
 			Module.__index = Module
 			local config = { Default = 2, Hover = 2, Pressed = 1.7, Arrow = 2 }
 			
 			function Module.new()
-				-- upvalues: IGw (copy), CoreGui (copy), TweenService (copy), Module (copy)
+				-- upvalues: IGx (copy), CoreGui (copy), TweenService (copy), Module (copy)
 				local CursorContainer = Instance.new("ScreenGui")
 				CursorContainer.Enabled = false
 				CursorContainer.IgnoreGuiInset = true
@@ -849475,7 +849499,7 @@ return table.freeze({
 				local Image = Instance.new("ImageLabel")
 				Image.Active = false
 				Image.AnchorPoint = Vector2.new(0.5, 0.5)
-				Image.Size = UDim2.fromOffset(2 * IGw.CursorRadius, 2 * IGw.CursorRadius)
+				Image.Size = UDim2.fromOffset(2 * IGx.CursorRadius, 2 * IGx.CursorRadius)
 				Image.Image = "rbxasset://textures/ui/VirtualCursor/cursorDefault.png"
 				Image.Visible = false
 				Image.BackgroundTransparency = 1
@@ -849490,10 +849514,10 @@ return table.freeze({
 					_cursor = Image,
 					_cursorContainer = CursorContainer,
 					_activeSelectionTweenIn = TweenService:Create(Image, _TweenInfo, {
-						Size = UDim2.fromOffset(1.7 * IGw.CursorRadius, 1.7 * IGw.CursorRadius)
+						Size = UDim2.fromOffset(1.7 * IGx.CursorRadius, 1.7 * IGx.CursorRadius)
 					}),
 					_activeSelectionTweenOut = TweenService:Create(Image, _TweenInfo, {
-						Size = UDim2.fromOffset(2 * IGw.CursorRadius, 2 * IGw.CursorRadius)
+						Size = UDim2.fromOffset(2 * IGx.CursorRadius, 2 * IGx.CursorRadius)
 					})
 				}, Module))
 			end
@@ -849515,8 +849539,8 @@ return table.freeze({
 			end
 			
 			function Module:SetCursorSize(p1934)
-				-- upvalues: config (copy), IGw (copy)
-				local ScaledEntry = config[p1934] * IGw.CursorRadius
+				-- upvalues: config (copy), IGx (copy)
+				local ScaledEntry = config[p1934] * IGx.CursorRadius
 				self._cursor.Size = UDim2.fromOffset(ScaledEntry, ScaledEntry)
 			end
 			
@@ -849611,29 +849635,29 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iGK()
+		function Tbl1.iGL()
 			-- upvalues: Tbl1 (ref)
 			local GuiService = game:GetService("GuiService")
 			local GamepadService = game:GetService("GamepadService")
 			local Players = game:GetService("Players")
 			local CoreGui = game:GetService("CoreGui")
-			local IGs = Tbl1.loadModule("iGs")
-			local FFlagEnableVirtualCursorMoveAssist = IGs.FFlagEnableVirtualCursorMoveAssist
-			local FIntVirtualCursorMoveAssistLevel = IGs.FIntVirtualCursorMoveAssistLevel
-			local FIntVirtualCursorMoveAssistHoverSpeed = IGs.FIntVirtualCursorMoveAssistHoverSpeed
-			local FFlagVirtualCursorInputSink = IGs.FFlagVirtualCursorInputSink
-			local FIntVirtualCursorMoveAssistSpeedSizeMinScale = IGs.FIntVirtualCursorMoveAssistSpeedSizeMinScale
-			local FIntVirtualCursorMoveAssistSpeedSizeMaxScale = IGs.FIntVirtualCursorMoveAssistSpeedSizeMaxScale
-			local FIntVirtualCursorMoveAssistSpeedSmoothingTimeMs = IGs.FIntVirtualCursorMoveAssistSpeedSmoothingTimeMs
-			local IGw = Tbl1.loadModule("iGw")
-			local IGu = Tbl1.loadModule("iGu")
-			local GetMaxSpeedFunction = IGu.GetMaxSpeed
-			local GetUsesInputSinkFunction = IGu.GetUsesInputSink
-			local IsCircleContainedInGuiObjectFunction = IGu.IsCircleContainedInGuiObject
-			local IsScreenSpaceGuiObjectFunction = IGu.IsScreenSpaceGuiObject
-			local IsSelectableGuiObjectFunction = IGu.IsSelectableGuiObject
-			local IsSinkingGuiObjectFunction = IGu.IsSinkingGuiObject
-			local GetPointRotatedAroundObjectFunction = IGu.GetPointRotatedAroundObject
+			local IGt = Tbl1.loadModule("iGt")
+			local FFlagEnableVirtualCursorMoveAssist = IGt.FFlagEnableVirtualCursorMoveAssist
+			local FIntVirtualCursorMoveAssistLevel = IGt.FIntVirtualCursorMoveAssistLevel
+			local FIntVirtualCursorMoveAssistHoverSpeed = IGt.FIntVirtualCursorMoveAssistHoverSpeed
+			local FFlagVirtualCursorInputSink = IGt.FFlagVirtualCursorInputSink
+			local FIntVirtualCursorMoveAssistSpeedSizeMinScale = IGt.FIntVirtualCursorMoveAssistSpeedSizeMinScale
+			local FIntVirtualCursorMoveAssistSpeedSizeMaxScale = IGt.FIntVirtualCursorMoveAssistSpeedSizeMaxScale
+			local FIntVirtualCursorMoveAssistSpeedSmoothingTimeMs = IGt.FIntVirtualCursorMoveAssistSpeedSmoothingTimeMs
+			local IGx = Tbl1.loadModule("iGx")
+			local IGv = Tbl1.loadModule("iGv")
+			local GetMaxSpeedFunction = IGv.GetMaxSpeed
+			local GetUsesInputSinkFunction = IGv.GetUsesInputSink
+			local IsCircleContainedInGuiObjectFunction = IGv.IsCircleContainedInGuiObject
+			local IsScreenSpaceGuiObjectFunction = IGv.IsScreenSpaceGuiObject
+			local IsSelectableGuiObjectFunction = IGv.IsSelectableGuiObject
+			local IsSinkingGuiObjectFunction = IGv.IsSinkingGuiObject
+			local GetPointRotatedAroundObjectFunction = IGv.GetPointRotatedAroundObject
 			local CosFunction = math.cos
 			local SinFunction = math.sin
 			local AbsFunction = math.abs
@@ -849644,7 +849668,7 @@ return table.freeze({
 			Module.__index = Module
 			
 			function Module.new(_inputController, _cursorController, _moveAssistController)
-				-- upvalues: IGw (copy), Module (copy)
+				-- upvalues: IGx (copy), Module (copy)
 				return (setmetatable({
 					_isScrolling = false,
 					_selectedObject = nil,
@@ -849652,13 +849676,13 @@ return table.freeze({
 					_inputController = _inputController,
 					_cursorController = _cursorController,
 					_moveAssistController = _moveAssistController,
-					_selectionRadius = IGw.SelectionRadius,
+					_selectionRadius = IGx.SelectionRadius,
 					_scrolled = {}
 				}, Module))
 			end
 			
 			function Module:processScrolling(ScrollFrame, Vector1, p1934): boolean
-				-- upvalues: IGw (copy), AbsFunction (copy), CosFunction (copy), SinFunction (copy), MaxFunction (copy), MinFunction (copy), SignFunction (copy)
+				-- upvalues: IGx (copy), AbsFunction (copy), CosFunction (copy), SinFunction (copy), MaxFunction (copy), MinFunction (copy), SignFunction (copy)
 				if not ScrollFrame:IsA("ScrollingFrame") then
 					return false
 				end
@@ -849670,8 +849694,8 @@ return table.freeze({
 				end
 				self._scrolled[ScrollFrame] = true
 				local ScrollVector = self._inputController:GetScrollVector()
-				local ScaledScrollingSpeed = IGw.ScrollingSpeed * p1934
-				local ScrollingRadius = IGw.ScrollingRadius
+				local ScaledScrollingSpeed = IGx.ScrollingSpeed * p1934
+				local ScrollingRadius = IGx.ScrollingRadius
 				local AbsoluteCanvasSize = ScrollFrame.AbsoluteCanvasSize
 				local AbsoluteSize: number = ScrollFrame.AbsoluteSize
 				local ScrollingDirection = ScrollFrame.ScrollingDirection
@@ -849680,10 +849704,10 @@ return table.freeze({
 				local AbsolutePosition = ScrollFrame.AbsolutePosition
 				local ScaledRotation = ScrollFrame.Rotation / 180 * 3.141592653589793
 				
-				if IGw.ThumbstickDeadzone < AbsFunction(ScrollVector.x) and IsScrollingDirectionMatch then
+				if IGx.ThumbstickDeadzone < AbsFunction(ScrollVector.x) and IsScrollingDirectionMatch then
 					ScrollFrame.CanvasPosition += Vector2.new(ScrollVector.x * ScaledScrollingSpeed, 0)
 				end
-				if IGw.ThumbstickDeadzone < AbsFunction(ScrollVector.y) and IsScrollingDirectionMatch1 then
+				if IGx.ThumbstickDeadzone < AbsFunction(ScrollVector.y) and IsScrollingDirectionMatch1 then
 					ScrollFrame.CanvasPosition += Vector2.new(0, ScrollVector.y * ScaledScrollingSpeed)
 				end
 				local _Vector2 = Vector2.new(CosFunction(ScaledRotation), (SinFunction(ScaledRotation)))
@@ -849710,7 +849734,7 @@ return table.freeze({
 			end
 			
 			function Module:getClosestCandidate(Frames, p1934, _, p1935, p1936, CoreGui)
-				-- upvalues: FFlagVirtualCursorInputSink (copy), GetUsesInputSinkFunction (copy), IsSelectableGuiObjectFunction (copy), GetPointRotatedAroundObjectFunction (copy), IsSinkingGuiObjectFunction (copy), IsCircleContainedInGuiObjectFunction (copy), IGw (copy)
+				-- upvalues: FFlagVirtualCursorInputSink (copy), GetUsesInputSinkFunction (copy), IsSelectableGuiObjectFunction (copy), GetPointRotatedAroundObjectFunction (copy), IsSinkingGuiObjectFunction (copy), IsCircleContainedInGuiObjectFunction (copy), IGx (copy)
 				local ClosestCandidate = nil
 				local OccludingCandidate = nil
 				local ClosestDistance = 1e999
@@ -849743,7 +849767,7 @@ return table.freeze({
 							ClosestDistance = SquareRoot
 						end
 					end
-					if IsSinkingGuiObjectFunction(frame, if FFlagVirtualCursorInputSink then UsesInputSink else nil) and IsCircleContainedInGuiObjectFunction(p1934, IGw.CursorRadius * IGw.OcclusionRadiusScale, frame) then
+					if IsSinkingGuiObjectFunction(frame, if FFlagVirtualCursorInputSink then UsesInputSink else nil) and IsCircleContainedInGuiObjectFunction(p1934, IGx.CursorRadius * IGx.OcclusionRadiusScale, frame) then
 						OccludingCandidate = frame
 						
 						return ClosestCandidate, OccludingCandidate, ClosestDistance
@@ -849753,25 +849777,25 @@ return table.freeze({
 			end
 			
 			function Module:getSizeAdaptiveHoverSpeed(Frame: Frame, SpeedAdjustmentTarget: number, p1937, p1938): number
-				-- upvalues: IGw (copy), MinFunction (copy)
-				local MinResultRatio = MinFunction(Frame.AbsoluteSize.X, Frame.AbsoluteSize.Y) / (IGw.CursorRadius * 2)
+				-- upvalues: IGx (copy), MinFunction (copy)
+				local MinResultRatio = MinFunction(Frame.AbsoluteSize.X, Frame.AbsoluteSize.Y) / (IGx.CursorRadius * 2)
 				local v644 = p1938 - p1937
 				
 				return SpeedAdjustmentTarget + (1 - SpeedAdjustmentTarget) * (if v644 > 0 then math.clamp((MinResultRatio - p1937) / v644, 0, 1) else 1)
 			end
 			
 			function Module:processMoving(p1937)
-				-- upvalues: GuiService (copy), GamepadService (copy), FFlagEnableVirtualCursorMoveAssist (copy), FIntVirtualCursorMoveAssistLevel (copy), IGw (copy), GetMaxSpeedFunction (copy), FIntVirtualCursorMoveAssistHoverSpeed (copy), FIntVirtualCursorMoveAssistSpeedSizeMinScale (copy), FIntVirtualCursorMoveAssistSpeedSizeMaxScale (copy), IsScreenSpaceGuiObjectFunction (copy), FIntVirtualCursorMoveAssistSpeedSmoothingTimeMs (copy)
+				-- upvalues: GuiService (copy), GamepadService (copy), FFlagEnableVirtualCursorMoveAssist (copy), FIntVirtualCursorMoveAssistLevel (copy), IGx (copy), GetMaxSpeedFunction (copy), FIntVirtualCursorMoveAssistHoverSpeed (copy), FIntVirtualCursorMoveAssistSpeedSizeMinScale (copy), FIntVirtualCursorMoveAssistSpeedSizeMaxScale (copy), IsScreenSpaceGuiObjectFunction (copy), FIntVirtualCursorMoveAssistSpeedSmoothingTimeMs (copy)
 				local NewScreenResolution = GuiService:GetScreenResolution() + GuiService:GetGuiInset()
 				local MoveVector = self._inputController:GetMoveVector()
 				local GamepadCursorPosition = GamepadService:GetGamepadCursorPosition()
 				local IsFIntVirtualCursorMoveAssistLevelAbove: boolean = FFlagEnableVirtualCursorMoveAssist and FIntVirtualCursorMoveAssistLevel > 0
 				
-				if IsFIntVirtualCursorMoveAssistLevelAbove and not self._isScrolling and IGw.MoveAssistMinInputMagnitude <= MoveVector.Magnitude then
+				if IsFIntVirtualCursorMoveAssistLevelAbove and not self._isScrolling and IGx.MoveAssistMinInputMagnitude <= MoveVector.Magnitude then
 					MoveVector = self._moveAssistController:applyMoveAssist(MoveVector, {
 						cursorPosition = GamepadCursorPosition + self._cursorController:GetCursorScreenGuiOffset(),
 						strengthMultiplier = FIntVirtualCursorMoveAssistLevel / 100,
-						candidates = self:getAssistCandidateList(GamepadCursorPosition, IGw.MoveAssistRadius)
+						candidates = self:getAssistCandidateList(GamepadCursorPosition, IGx.MoveAssistRadius)
 					})
 				elseif FFlagEnableVirtualCursorMoveAssist then
 					self._moveAssistController:clearDebugSnapshot()
@@ -849781,14 +849805,14 @@ return table.freeze({
 				local ScaledScaledMoveVector = nil
 				
 				if IsFIntVirtualCursorMoveAssistLevelAbove then
-					local FIntVirtualCursorMoveAssistHoverSpeedRatio = if FIntVirtualCursorMoveAssistHoverSpeed > 0 then FIntVirtualCursorMoveAssistHoverSpeed / 100 else IGw.SpeedAdjustmentTarget
+					local FIntVirtualCursorMoveAssistHoverSpeedRatio = if FIntVirtualCursorMoveAssistHoverSpeed > 0 then FIntVirtualCursorMoveAssistHoverSpeed / 100 else IGx.SpeedAdjustmentTarget
 					local FIntVirtualCursorMoveAssistSpeedSizeMinScaleRatio = FIntVirtualCursorMoveAssistSpeedSizeMinScale / 100
 					local FIntVirtualCursorMoveAssistSpeedSizeMaxScaleRatio = FIntVirtualCursorMoveAssistSpeedSizeMaxScale / 100
 					
 					if FIntVirtualCursorMoveAssistSpeedSizeMinScaleRatio < FIntVirtualCursorMoveAssistSpeedSizeMaxScaleRatio and SelectedObject ~= nil and not self._isScrolling and IsScreenSpaceGuiObjectFunction(SelectedObject) then
 						FIntVirtualCursorMoveAssistHoverSpeedRatio = self:getSizeAdaptiveHoverSpeed(SelectedObject, FIntVirtualCursorMoveAssistHoverSpeedRatio, FIntVirtualCursorMoveAssistSpeedSizeMinScaleRatio, FIntVirtualCursorMoveAssistSpeedSizeMaxScaleRatio)
 					end
-					local ScrollingSlowDown = if SelectedObject == nil then 1 elseif self._isScrolling then IGw.ScrollingSlowDown else FIntVirtualCursorMoveAssistHoverSpeedRatio
+					local ScrollingSlowDown = if SelectedObject == nil then 1 elseif self._isScrolling then IGx.ScrollingSlowDown else FIntVirtualCursorMoveAssistHoverSpeedRatio
 					local FIntVirtualCursorMoveAssistSpeedSmoothingTimeMsRatio = FIntVirtualCursorMoveAssistSpeedSmoothingTimeMs / 1000
 					
 					if FIntVirtualCursorMoveAssistSpeedSmoothingTimeMsRatio > 0 then
@@ -849798,7 +849822,7 @@ return table.freeze({
 						ScaledScaledMoveVector = ScaledMoveVector * ScrollingSlowDown
 					end
 				else
-					ScaledScaledMoveVector = ScaledMoveVector * (if SelectedObject == nil then 1 elseif self._isScrolling then IGw.ScrollingSlowDown else IGw.SpeedAdjustmentTarget)
+					ScaledScaledMoveVector = ScaledMoveVector * (if SelectedObject == nil then 1 elseif self._isScrolling then IGx.ScrollingSlowDown else IGx.SpeedAdjustmentTarget)
 				end
 				if ScaledScaledMoveVector.Magnitude > 0 then
 					local NewGamepadCursorPosition: Vector2 = GamepadCursorPosition + ScaledScaledMoveVector * p1937
@@ -849895,10 +849919,10 @@ return table.freeze({
 			end
 			
 			function Module:filterAssistCandidates(p1941, Guis)
-				-- upvalues: IGw (copy), GetUsesInputSinkFunction (copy), IsSelectableGuiObjectFunction (copy), IsCircleContainedInGuiObjectFunction (copy), IsSinkingGuiObjectFunction (copy)
+				-- upvalues: IGx (copy), GetUsesInputSinkFunction (copy), IsSelectableGuiObjectFunction (copy), IsCircleContainedInGuiObjectFunction (copy), IsSinkingGuiObjectFunction (copy)
 				local Frames = {}
 				local Frames1 = {}
-				local ScaledCursorRadius = IGw.CursorRadius * IGw.OcclusionRadiusScale
+				local ScaledCursorRadius = IGx.CursorRadius * IGx.OcclusionRadiusScale
 				local Flag = nil
 				
 				for _, value in { p1941, Guis } do
@@ -849928,10 +849952,10 @@ return table.freeze({
 			end
 			
 			function Module:DEPRECATED_filterAssistCandidates(Guis)
-				-- upvalues: IGw (copy), IsSelectableGuiObjectFunction (copy), IsCircleContainedInGuiObjectFunction (copy), IsSinkingGuiObjectFunction (copy)
+				-- upvalues: IGx (copy), IsSelectableGuiObjectFunction (copy), IsCircleContainedInGuiObjectFunction (copy), IsSinkingGuiObjectFunction (copy)
 				local Frames = {}
 				local Frames1 = {}
-				local ScaledCursorRadius = IGw.CursorRadius * IGw.OcclusionRadiusScale
+				local ScaledCursorRadius = IGx.CursorRadius * IGx.OcclusionRadiusScale
 				local Flag = nil
 				
 				for _, gui in Guis do
@@ -849987,14 +850011,14 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iGL()
+		function Tbl1.iGM()
 			-- upvalues: Tbl1 (ref)
-			local IGs = Tbl1.loadModule("iGs")
-			local FFlagEnableVirtualCursorDebugging = IGs.FFlagEnableVirtualCursorDebugging
-			local FFlagVirtualCursorMoveAssistIntentRamp = IGs.FFlagVirtualCursorMoveAssistIntentRamp
-			local IGw = Tbl1.loadModule("iGw")
-			local MoveAssistMinInputMagnitude = IGw.MoveAssistMinInputMagnitude
-			local ScaledCursorRadius = IGw.CursorRadius * 0.5
+			local IGt = Tbl1.loadModule("iGt")
+			local FFlagEnableVirtualCursorDebugging = IGt.FFlagEnableVirtualCursorDebugging
+			local FFlagVirtualCursorMoveAssistIntentRamp = IGt.FFlagVirtualCursorMoveAssistIntentRamp
+			local IGx = Tbl1.loadModule("iGx")
+			local MoveAssistMinInputMagnitude = IGx.MoveAssistMinInputMagnitude
+			local ScaledCursorRadius = IGx.CursorRadius * 0.5
 			
 			local function _(Offset)
 				local Magnitude: number = Offset.Magnitude
@@ -850023,7 +850047,7 @@ return table.freeze({
 			end
 			
 			local function scoreCandidate(Frame: Frame, CursorPosition, Vector1, CursorRadius, p1942)
-				-- upvalues: computeAimPoint (copy), IGw (copy)
+				-- upvalues: computeAimPoint (copy), IGx (copy)
 				local AbsoluteSize = Frame.AbsoluteSize
 				local XRatio = (AbsoluteSize.X * math.abs(Vector1.Y) + AbsoluteSize.Y * math.abs(Vector1.X)) / p1942
 				
@@ -850037,11 +850061,11 @@ return table.freeze({
 				local Magnitude1: number = AimPointDelta.Magnitude
 				local AimPointDeltaRatio = if Magnitude1 > 0.00001 then AimPointDelta / Magnitude1 else Vector2.zero
 				local DotProduct: number = Vector1:Dot(AimPointDeltaRatio)
-				local IsDotProductAbove: boolean = Magnitude < IGw.MoveAssistRadius and DotProduct > 0.25
+				local IsDotProductAbove: boolean = Magnitude < IGx.MoveAssistRadius and DotProduct > 0.25
 				local Influence = 0
 				
 				if IsDotProductAbove then
-					local ClampedValue1 = math.clamp(1 - Magnitude / IGw.MoveAssistRadius, 0, 1)
+					local ClampedValue1 = math.clamp(1 - Magnitude / IGx.MoveAssistRadius, 0, 1)
 					Influence = ClampedValue1 * ClampedValue1 * (3 - 2 * ClampedValue1) * DotProduct * ClampedValue
 				end
 				return {
@@ -850085,7 +850109,7 @@ return table.freeze({
 			end
 			
 			function Module:applyMoveAssist(Offset, _debugSnapshot)
-				-- upvalues: FFlagEnableVirtualCursorDebugging (copy), IGw (copy), FFlagVirtualCursorMoveAssistIntentRamp (copy), MoveAssistMinInputMagnitude (copy), scoreCandidate (copy), computeAssistStrength (copy)
+				-- upvalues: FFlagEnableVirtualCursorDebugging (copy), IGx (copy), FFlagVirtualCursorMoveAssistIntentRamp (copy), MoveAssistMinInputMagnitude (copy), scoreCandidate (copy), computeAssistStrength (copy)
 				local CursorPosition = _debugSnapshot.cursorPosition
 				local Candidates = _debugSnapshot.candidates
 				local ClampedValue = math.clamp(_debugSnapshot.strengthMultiplier, 0, 1)
@@ -850108,7 +850132,7 @@ return table.freeze({
 						assistStrength = 0,
 						bestInfluence = 0,
 						cursorPosition = CursorPosition,
-						radius = IGw.MoveAssistRadius,
+						radius = IGx.MoveAssistRadius,
 						inputDir = OffsetRatio,
 						finalDir = if Magnitude1 > 0.00001 then Offset / Magnitude1 else Vector2.zero,
 						inputMagnitude = Offset.Magnitude,
@@ -850145,7 +850169,7 @@ return table.freeze({
 					end
 					ClampedValue1 = 1
 				end
-				local CursorRadius: number = IGw.CursorRadius
+				local CursorRadius: number = IGx.CursorRadius
 				local ScaledCursorRadius = CursorRadius * 2
 				local OffsetRatio = Offset / Magnitude
 				local BestInfluence = 0
@@ -850262,11 +850286,11 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iGM()
+		function Tbl1.iGN()
 			-- upvalues: Tbl1 (ref)
 			local CoreGui = game:GetService("CoreGui")
 			local UserInputService = game:GetService("UserInputService")
-			local _ = Tbl1.loadModule("iGL")
+			local _ = Tbl1.loadModule("iGM")
 			local M = Enum.KeyCode.M
 			local _Color3 = Color3.fromRGB(0, 200, 255)
 			local _Color3_1 = Color3.fromRGB(40, 230, 100)
@@ -850522,29 +850546,29 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iGr()
+		function Tbl1.iGs()
 			-- upvalues: Tbl1 (ref)
 			local GuiService = game:GetService("GuiService")
 			local RunService = game:GetService("RunService")
 			local UserInputService = game:GetService("UserInputService")
 			local GamepadService = game:GetService("GamepadService")
-			local IGs = Tbl1.loadModule("iGs")
-			local FFlagEnableVirtualCursorMoveAssist = IGs.FFlagEnableVirtualCursorMoveAssist
-			local FFlagVCWasDisabledFromMenuOpen = IGs.FFlagVCWasDisabledFromMenuOpen
-			local FFlagEnableVirtualCursorDebugging = IGs.FFlagEnableVirtualCursorDebugging
 			local IGt = Tbl1.loadModule("iGt")
-			local IGJ = Tbl1.loadModule("iGJ")
+			local FFlagEnableVirtualCursorMoveAssist = IGt.FFlagEnableVirtualCursorMoveAssist
+			local FFlagVCWasDisabledFromMenuOpen = IGt.FFlagVCWasDisabledFromMenuOpen
+			local FFlagEnableVirtualCursorDebugging = IGt.FFlagEnableVirtualCursorDebugging
+			local IGu = Tbl1.loadModule("iGu")
 			local IGK = Tbl1.loadModule("iGK")
 			local IGL = Tbl1.loadModule("iGL")
-			local IGI = Tbl1.loadModule("iGI")
+			local IGM = Tbl1.loadModule("iGM")
+			local IGJ = Tbl1.loadModule("iGJ")
 			local Module = {}
 			Module.__index = Module
 			
 			function Module.new()
-				-- upvalues: IGJ (copy), IGt (copy), FFlagEnableVirtualCursorMoveAssist (copy), IGL (copy), IGK (copy), FFlagEnableVirtualCursorDebugging (copy), Tbl1 (upval), Module (copy)
-				local NewIGJ = IGJ.new()
-				local NewIGt = IGt.new(NewIGJ)
-				local NewIGL = if FFlagEnableVirtualCursorMoveAssist then IGL.new() else nil
+				-- upvalues: IGK (copy), IGu (copy), FFlagEnableVirtualCursorMoveAssist (copy), IGM (copy), IGL (copy), FFlagEnableVirtualCursorDebugging (copy), Tbl1 (upval), Module (copy)
+				local NewIGK = IGK.new()
+				local NewIGu = IGu.new(NewIGK)
+				local NewIGM = if FFlagEnableVirtualCursorMoveAssist then IGM.new() else nil
 				local self = setmetatable({
 					_selectedObject = nil,
 					_previouslySelectedObject = nil,
@@ -850555,11 +850579,11 @@ return table.freeze({
 					_boundToRenderStep = false,
 					_wasDisabledFromMenuOpen = false,
 					_cursorPosition = Vector2.new(),
-					_cursorController = NewIGJ,
-					_inputController = NewIGt,
-					_selectionController = IGK.new(NewIGt, NewIGJ, NewIGL),
-					_moveAssistController = NewIGL,
-					_moveAssistDebugView = if FFlagEnableVirtualCursorDebugging and NewIGL then Tbl1.loadModule("iGM").new() else nil
+					_cursorController = NewIGK,
+					_inputController = NewIGu,
+					_selectionController = IGL.new(NewIGu, NewIGK, NewIGM),
+					_moveAssistController = NewIGM,
+					_moveAssistDebugView = if FFlagEnableVirtualCursorDebugging and NewIGM then Tbl1.loadModule("iGN").new() else nil
 				}, Module)
 				self:initialize()
 				
@@ -850648,10 +850672,10 @@ return table.freeze({
 			end
 			
 			function Module:EnableVirtualCursor(MouseLocation)
-				-- upvalues: GamepadService (copy), IGI (copy), RunService (copy), GuiService (copy), FFlagVCWasDisabledFromMenuOpen (copy)
+				-- upvalues: GamepadService (copy), IGJ (copy), RunService (copy), GuiService (copy), FFlagVCWasDisabledFromMenuOpen (copy)
 				self._cursorController:Enable(MouseLocation)
 				GamepadService:SetGamepadCursorPosition(MouseLocation)
-				self._inputController:SetBehavior(IGI.Behavior.VirtualCursor)
+				self._inputController:SetBehavior(IGJ.Behavior.VirtualCursor)
 				
 				if not self._boundToRenderStep then
 					RunService:BindToRenderStep("VirtualCursorStepped", Enum.RenderPriority.Input.Value + 1, function(DeltaTime)
@@ -850671,7 +850695,7 @@ return table.freeze({
 			end
 			
 			function Module:EnableSelectionPreview()
-				-- upvalues: IGI (copy), RunService (copy), GuiService (copy), FFlagVCWasDisabledFromMenuOpen (copy)
+				-- upvalues: IGJ (copy), RunService (copy), GuiService (copy), FFlagVCWasDisabledFromMenuOpen (copy)
 				local MenuOpenedEventConnection = self._menuOpenedEventConnection
 				
 				if MenuOpenedEventConnection then
@@ -850679,7 +850703,7 @@ return table.freeze({
 					self._menuOpenedEventConnection = nil
 				end
 				self._cursorController:Disable()
-				self._inputController:SetBehavior(IGI.Behavior.SelectionPreview)
+				self._inputController:SetBehavior(IGJ.Behavior.SelectionPreview)
 				
 				if self._boundToRenderStep then
 					RunService:UnbindFromRenderStep("VirtualCursorStepped")
@@ -850698,22 +850722,22 @@ return table.freeze({
 			return Module.new()
 		end
 		
+		function Tbl1.iGr()
+			-- upvalues: Tbl1 (ref)
+			return { VirtualCursor = Tbl1.loadModule("iGs") }
+		end
+		
 		function Tbl1.iGq()
 			-- upvalues: Tbl1 (ref)
-			return { VirtualCursor = Tbl1.loadModule("iGr") }
+			return (Tbl1.loadModule("iGr"))
 		end
 		
-		function Tbl1.iGp()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iGq"))
-		end
-		
-		function Tbl1.iGQ()
+		function Tbl1.iGR()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("EnableBuildAdPromotion6"))
 		end
 		
-		function Tbl1.iGS()
+		function Tbl1.iGT()
 			local config = {
 				SpeedAdjustmentTarget = 0.5,
 				CursorRadius = 40,
@@ -850734,12 +850758,12 @@ return table.freeze({
 			return config
 		end
 		
-		function Tbl1.iGT()
+		function Tbl1.iGU()
 			-- upvalues: Tbl1 (ref)
 			local CoreGui = game:GetService("CoreGui")
 			local TweenService = game:GetService("TweenService")
 			local VRService = game:GetService("VRService")
-			local IGS = Tbl1.loadModule("iGS")
+			local IGT = Tbl1.loadModule("iGT")
 			local config = {
 				Default = "rbxasset://textures/ui/VirtualCursor/cursorDefault.png",
 				Hover = "rbxasset://textures/ui/VirtualCursor/cursorHover.png",
@@ -850756,8 +850780,8 @@ return table.freeze({
 			local config1 = { Default = 2, Activated = 1.7 }
 			
 			local function getCursorSize(p1943): UDim2
-				-- upvalues: config1 (copy), IGS (copy)
-				local ScaledEntry = config1[p1943] * IGS.CursorRadius
+				-- upvalues: config1 (copy), IGT (copy)
+				local ScaledEntry = config1[p1943] * IGT.CursorRadius
 				
 				return UDim2.fromOffset(ScaledEntry, ScaledEntry)
 			end
@@ -850779,7 +850803,7 @@ return table.freeze({
 			end
 			
 			local function getOrCreateVirtualCursorContainer()
-				-- upvalues: ScreenGui (ref), Image (ref), config1 (copy), IGS (copy), CoreGui (copy), CreateResult (ref), TweenService (copy), CreateResult1 (ref)
+				-- upvalues: ScreenGui (ref), Image (ref), config1 (copy), IGT (copy), CoreGui (copy), CreateResult (ref), TweenService (copy), CreateResult1 (ref)
 				if ScreenGui == nil then
 					ScreenGui = Instance.new("ScreenGui")
 					ScreenGui.Enabled = false
@@ -850790,7 +850814,7 @@ return table.freeze({
 					Image = Instance.new("ImageLabel")
 					Image.Active = false
 					Image.AnchorPoint = Vector2.new(0.5, 0.5)
-					local ScaledDefault = config1.Default * IGS.CursorRadius
+					local ScaledDefault = config1.Default * IGT.CursorRadius
 					Image.Size = UDim2.fromOffset(ScaledDefault, ScaledDefault)
 					Image.Image = "rbxasset://textures/ui/VirtualCursor/cursorDefault.png"
 					Image.Visible = false
@@ -850799,11 +850823,11 @@ return table.freeze({
 					Image.Parent = ScreenGui
 					ScreenGui.Parent = CoreGui
 					local _TweenInfo = TweenInfo.new(0.15, Enum.EasingStyle.Sine, Enum.EasingDirection.Out, 0, false, 0)
-					local ScaledActivated = config1.Activated * IGS.CursorRadius
+					local ScaledActivated = config1.Activated * IGT.CursorRadius
 					CreateResult = TweenService:Create(Image, _TweenInfo, {
 						Size = UDim2.fromOffset(ScaledActivated, ScaledActivated)
 					})
-					local ScaledDefault1 = config1.Default * IGS.CursorRadius
+					local ScaledDefault1 = config1.Default * IGT.CursorRadius
 					CreateResult1 = TweenService:Create(Image, _TweenInfo, { Size = UDim2.fromOffset(ScaledDefault1, ScaledDefault1) })
 				end
 				return ScreenGui
@@ -850882,10 +850906,10 @@ return table.freeze({
 			}
 			
 			function config2:EnableUI(MinRatio)
-				-- upvalues: VRService (copy), getOrCreateVirtualCursorContainer (copy), Image (ref), config1 (copy), IGS (copy), config2 (copy)
+				-- upvalues: VRService (copy), getOrCreateVirtualCursorContainer (copy), Image (ref), config1 (copy), IGT (copy), config2 (copy)
 				local NoVREnabled = not VRService.VREnabled
 				getOrCreateVirtualCursorContainer().Enabled = NoVREnabled
-				local ScaledDefault = config1.Default * IGS.CursorRadius
+				local ScaledDefault = config1.Default * IGT.CursorRadius
 				Image.Size = UDim2.fromOffset(ScaledDefault, ScaledDefault)
 				Image.Position = UDim2.fromOffset(MinRatio.x, MinRatio.y)
 				Image.Visible = NoVREnabled
@@ -850901,7 +850925,7 @@ return table.freeze({
 			return config2
 		end
 		
-		function Tbl1.iGU()
+		function Tbl1.iGV()
 			local function getDirectionForKeycode(KeyCode, Y)
 				return if KeyCode == Enum.KeyCode.ButtonUp then Vector2.new(0, -Y) elseif KeyCode == Enum.KeyCode.ButtonDown then Vector2.new(0, Y) elseif KeyCode == Enum.KeyCode.ButtonLeft then Vector2.new(-Y, 0) elseif KeyCode == Enum.KeyCode.ButtonRight then Vector2.new(Y, 0) else Vector2.zero
 			end
@@ -850920,16 +850944,16 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iGR()
+		function Tbl1.iGS()
 			-- upvalues: Tbl1 (ref)
 			local ContextActionService = game:GetService("ContextActionService")
 			local GuiService = game:GetService("GuiService")
 			local UserInputService = game:GetService("UserInputService")
 			local GamepadService = game:GetService("GamepadService")
-			local FFlagVirtualCursorForTVRemoteKeycodes = Tbl1.loadModule("iGQ").FFlagVirtualCursorForTVRemoteKeycodes
-			local IGS = Tbl1.loadModule("iGS")
+			local FFlagVirtualCursorForTVRemoteKeycodes = Tbl1.loadModule("iGR").FFlagVirtualCursorForTVRemoteKeycodes
 			local IGT = Tbl1.loadModule("iGT")
 			local IGU = Tbl1.loadModule("iGU")
+			local IGV = Tbl1.loadModule("iGV")
 			local t = {}
 			local _Vector2 = Vector2.new()
 			local _Vector2_1 = Vector2.new()
@@ -850944,14 +850968,14 @@ return table.freeze({
 			local Tbl = {}
 			
 			local function processThumbstickInput(Vector1): Vector2
-				-- upvalues: IGS (copy)
+				-- upvalues: IGT (copy)
 				local X = 0
 				local ScaledLargest = 0
 				
-				if IGS.ThumbstickDeadzone <= Vector1.Magnitude then
+				if IGT.ThumbstickDeadzone <= Vector1.Magnitude then
 					local Angle = math.atan2(Vector1.y, Vector1.x)
-					local Magnitude = math.abs(math.cos(Angle) * IGS.ThumbstickDeadzone)
-					local Magnitude1 = math.abs(math.sin(Angle) * IGS.ThumbstickDeadzone)
+					local Magnitude = math.abs(math.cos(Angle) * IGT.ThumbstickDeadzone)
+					local Magnitude1 = math.abs(math.sin(Angle) * IGT.ThumbstickDeadzone)
 					X = math.max(math.abs(Vector1.x) - Magnitude, 0) / (1 - Magnitude) * math.sign(Vector1.x)
 					ScaledLargest = math.max(math.abs(Vector1.y) - Magnitude1, 0) / (1 - Magnitude1) * math.sign(Vector1.y)
 				end
@@ -850976,18 +851000,18 @@ return table.freeze({
 			end
 			
 			local function processPreviewEnabled(NoSelectedCoreObject)
-				-- upvalues: Flag1 (ref), SelectedObject (ref), IGT (copy), GuiService (copy), Connection1 (ref)
+				-- upvalues: Flag1 (ref), SelectedObject (ref), IGU (copy), GuiService (copy), Connection1 (ref)
 				if NoSelectedCoreObject and not Flag1 then
 					if SelectedObject then
 						local SelectionRect2D = SelectedObject.SelectionRect2D
-						IGT:EnableUI((SelectionRect2D.Min + SelectionRect2D.Max) / 2)
+						IGU:EnableUI((SelectionRect2D.Min + SelectionRect2D.Max) / 2)
 					else
 						local SelectionRect2D = GuiService.SelectedObject.SelectionRect2D
-						IGT:EnableUI((SelectionRect2D.Min + SelectionRect2D.Max) / 2)
+						IGU:EnableUI((SelectionRect2D.Min + SelectionRect2D.Max) / 2)
 					end
 					Flag1 = true
 				elseif not NoSelectedCoreObject and Flag1 then
-					IGT:DisableUI()
+					IGU:DisableUI()
 					Flag1 = false
 				end
 				if Connection1 then
@@ -850996,21 +851020,21 @@ return table.freeze({
 				if Flag1 and GuiService.SelectedObject then
 					local SelectedObject1 = GuiService.SelectedObject
 					Connection1 = SelectedObject1:GetPropertyChangedSignal("SelectionRect2D"):Connect(function()
-						-- upvalues: SelectedObject1 (copy), Flag1 (upval), IGT (upval)
+						-- upvalues: SelectedObject1 (copy), Flag1 (upval), IGU (upval)
 						if SelectedObject1 and Flag1 then
 							local SelectionRect2D = SelectedObject1.SelectionRect2D
-							IGT:TweenCursorPosition((SelectionRect2D.Min + SelectionRect2D.Max) / 2)
+							IGU:TweenCursorPosition((SelectionRect2D.Min + SelectionRect2D.Max) / 2)
 						end
 					end)
 				end
 				if NoSelectedCoreObject then
 					local SelectionRect2D = GuiService.SelectedObject.SelectionRect2D
-					IGT:TweenCursorPosition((SelectionRect2D.Min + SelectionRect2D.Max) / 2)
+					IGU:TweenCursorPosition((SelectionRect2D.Min + SelectionRect2D.Max) / 2)
 				end
 			end
 			
 			local function onThumbstick1Input()
-				-- upvalues: GuiService (copy), UserInputService (copy), processThumbstickInput (copy), Flag2 (ref), processPreviewEnabled (copy), Flag1 (ref), IGT (copy), Connection1 (ref)
+				-- upvalues: GuiService (copy), UserInputService (copy), processThumbstickInput (copy), Flag2 (ref), processPreviewEnabled (copy), Flag1 (ref), IGU (copy), Connection1 (ref)
 				if GuiService.SelectedObject then
 					local ZeroVector = Vector2.zero
 					
@@ -851027,7 +851051,7 @@ return table.freeze({
 					return
 				else
 					if Flag1 then
-						IGT:DisableUI()
+						IGU:DisableUI()
 						Flag1 = false
 					end
 					if Connection1 then
@@ -851036,10 +851060,10 @@ return table.freeze({
 					if Flag1 and GuiService.SelectedObject then
 						local SelectedObject = GuiService.SelectedObject
 						Connection1 = SelectedObject:GetPropertyChangedSignal("SelectionRect2D"):Connect(function()
-							-- upvalues: SelectedObject (copy), Flag1 (upval), IGT (upval)
+							-- upvalues: SelectedObject (copy), Flag1 (upval), IGU (upval)
 							if SelectedObject and Flag1 then
 								local SelectionRect2D = SelectedObject.SelectionRect2D
-								IGT:TweenCursorPosition((SelectionRect2D.Min + SelectionRect2D.Max) / 2)
+								IGU:TweenCursorPosition((SelectionRect2D.Min + SelectionRect2D.Max) / 2)
 							end
 						end)
 					end
@@ -851047,7 +851071,7 @@ return table.freeze({
 			end
 			
 			local function onDirectionalButtonsInput(_, UserInputState, Input)
-				-- upvalues: FFlagVirtualCursorForTVRemoteKeycodes (copy), Flag (ref), Tbl (copy), _Vector2 (ref), IGU (copy)
+				-- upvalues: FFlagVirtualCursorForTVRemoteKeycodes (copy), Flag (ref), Tbl (copy), _Vector2 (ref), IGV (copy)
 				if not FFlagVirtualCursorForTVRemoteKeycodes or not Flag then
 					return Enum.ContextActionResult.Pass
 				end
@@ -851059,7 +851083,7 @@ return table.freeze({
 				else
 					Tbl[Input.KeyCode] = nil
 				end
-				_Vector2 = IGU(Tbl)
+				_Vector2 = IGV(Tbl)
 				
 				return Pass
 			end
@@ -851072,17 +851096,17 @@ return table.freeze({
 			end
 			
 			UserInputService.InputBegan:Connect(function(Input)
-				-- upvalues: Flag (ref), FFlagVirtualCursorForTVRemoteKeycodes (copy), GuiService (copy), IGT (copy)
+				-- upvalues: Flag (ref), FFlagVirtualCursorForTVRemoteKeycodes (copy), GuiService (copy), IGU (copy)
 				if not Flag then return end
 				if Input.UserInputType == Enum.UserInputType.Gamepad1 and (Input.KeyCode == Enum.KeyCode.ButtonA or FFlagVirtualCursorForTVRemoteKeycodes and Input.KeyCode == Enum.KeyCode.ButtonCenter) and (GuiService.SelectedObject or GuiService.SelectedCoreObject) then
-					IGT:PlayCursorTweenActivate()
+					IGU:PlayCursorTweenActivate()
 				end
 			end)
 			UserInputService.InputEnded:Connect(function(Input)
-				-- upvalues: Flag (ref), FFlagVirtualCursorForTVRemoteKeycodes (copy), IGT (copy), onThumbstick1Input (copy)
+				-- upvalues: Flag (ref), FFlagVirtualCursorForTVRemoteKeycodes (copy), IGU (copy), onThumbstick1Input (copy)
 				if Flag then
 					if Input.UserInputType == Enum.UserInputType.Gamepad1 and (Input.KeyCode == Enum.KeyCode.ButtonA or FFlagVirtualCursorForTVRemoteKeycodes and Input.KeyCode == Enum.KeyCode.ButtonCenter) then
-						IGT:PlayCursorTweenDefault()
+						IGU:PlayCursorTweenDefault()
 						
 						return
 					end
@@ -851164,7 +851188,7 @@ return table.freeze({
 			return t
 		end
 		
-		function Tbl1.iGW()
+		function Tbl1.iGX()
 			return function(p1943, p1944, Frame: Frame): boolean
 				local ScaledAbsoluteSize = 0.5 * Frame.AbsoluteSize
 				local Offset = p1943 - (Frame.AbsolutePosition + ScaledAbsoluteSize)
@@ -851175,9 +851199,9 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iGX()
+		function Tbl1.iGY()
 			-- upvalues: Tbl1 (ref)
-			local FFlagLuaAppGamepadSelectionRespectsInteractable = Tbl1.loadModule("iGQ").FFlagLuaAppGamepadSelectionRespectsInteractable
+			local FFlagLuaAppGamepadSelectionRespectsInteractable = Tbl1.loadModule("iGR").FFlagLuaAppGamepadSelectionRespectsInteractable
 			
 			return function(Frame): boolean
 				-- upvalues: FFlagLuaAppGamepadSelectionRespectsInteractable (copy)
@@ -851207,7 +851231,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iGY()
+		function Tbl1.iGZ()
 			return function(p1943, Frame: Frame): Vector2
 				local NewAbsolutePosition = Frame.AbsolutePosition + Frame.AbsoluteSize / 2
 				
@@ -851215,19 +851239,19 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iGV()
+		function Tbl1.iGW()
 			-- upvalues: Tbl1 (ref)
 			local GuiService = game:GetService("GuiService")
 			local Players = game:GetService("Players")
 			local GamepadService = game:GetService("GamepadService")
 			local CoreGui = game:GetService("CoreGui")
 			local PlayerGui = nil
-			local IGR = Tbl1.loadModule("iGR")
-			local IGT = Tbl1.loadModule("iGT")
 			local IGS = Tbl1.loadModule("iGS")
-			local IGW = Tbl1.loadModule("iGW")
+			local IGU = Tbl1.loadModule("iGU")
+			local IGT = Tbl1.loadModule("iGT")
 			local IGX = Tbl1.loadModule("iGX")
 			local IGY = Tbl1.loadModule("iGY")
+			local IGZ = Tbl1.loadModule("iGZ")
 			local SpeedAdjustmentTarget = 1
 			local Flag = false
 			local SinFunction = math.sin
@@ -851247,7 +851271,7 @@ return table.freeze({
 			end
 			
 			local function handleScrollingFrame(ScrollFrame, Vector1, p1943): boolean
-				-- upvalues: Tbl (copy), IGR (copy), IGS (copy), AbsFunction (copy), CosFunction (copy), SinFunction (copy), MaxFunction (copy), MinFunction (copy), SignFunction (copy), IGT (copy)
+				-- upvalues: Tbl (copy), IGS (copy), IGT (copy), AbsFunction (copy), CosFunction (copy), SinFunction (copy), MaxFunction (copy), MinFunction (copy), SignFunction (copy), IGU (copy)
 				if not ScrollFrame:IsA("ScrollingFrame") then
 					return false
 				end
@@ -851258,9 +851282,9 @@ return table.freeze({
 					return false
 				end
 				Tbl[ScrollFrame] = true
-				local Thumbstick2Vector = IGR:GetThumbstick2Vector()
-				local ScaledScrollingSpeed = IGS.ScrollingSpeed * p1943
-				local ScrollingRadius = IGS.ScrollingRadius
+				local Thumbstick2Vector = IGS:GetThumbstick2Vector()
+				local ScaledScrollingSpeed = IGT.ScrollingSpeed * p1943
+				local ScrollingRadius = IGT.ScrollingRadius
 				local AbsoluteCanvasSize = ScrollFrame.AbsoluteCanvasSize
 				local AbsoluteSize = ScrollFrame.AbsoluteSize
 				local ScrollingDirection = ScrollFrame.ScrollingDirection
@@ -851270,10 +851294,10 @@ return table.freeze({
 				local AbsolutePosition = ScrollFrame.AbsolutePosition
 				local ScaledRotation = ScrollFrame.Rotation / 180 * 3.141592653589793
 				
-				if IGS.ThumbstickDeadzone < AbsFunction(Thumbstick2Vector.x) and IsScrollingDirectionMatch then
+				if IGT.ThumbstickDeadzone < AbsFunction(Thumbstick2Vector.x) and IsScrollingDirectionMatch then
 					ScrollFrame.CanvasPosition += Vector2.new(Thumbstick2Vector.x * ScaledScrollingSpeed, 0)
 				end
-				if IGS.ThumbstickDeadzone < AbsFunction(Thumbstick2Vector.y) and IsScrollingDirectionMatch1 then
+				if IGT.ThumbstickDeadzone < AbsFunction(Thumbstick2Vector.y) and IsScrollingDirectionMatch1 then
 					ScrollFrame.CanvasPosition += Vector2.new(0, Thumbstick2Vector.y * ScaledScrollingSpeed)
 				end
 				local _Vector2 = Vector2.new(CosFunction(ScaledRotation), (SinFunction(ScaledRotation)))
@@ -851286,12 +851310,12 @@ return table.freeze({
 				if AbsFunction(MinFunction(MaxFunction(VectorDelta1.x, VectorDelta1.y), 0) + Vector2.new(MaxFunction(VectorDelta1.x, 0), (MaxFunction(VectorDelta1.y, 0))).Magnitude) < ScrollingRadius then
 					if AbsFunction(VectorDelta1.x) < AbsFunction(VectorDelta1.y) and IsScrollingDirectionMatch then
 						ScrollFrame.CanvasPosition += Vector2.new(SignFunction(DotProductDelta) * ScaledScrollingSpeed, 0)
-						IGT:SetArrow(SignFunction(DotProductDelta), 0)
+						IGU:SetArrow(SignFunction(DotProductDelta), 0)
 						
 						return true
 					elseif AbsFunction(VectorDelta1.y) <= AbsFunction(VectorDelta1.x) and IsScrollingDirectionMatch1 then
 						ScrollFrame.CanvasPosition += Vector2.new(0, SignFunction(DotProductDelta1) * ScaledScrollingSpeed)
-						IGT:SetArrow(0, (SignFunction(DotProductDelta1)))
+						IGU:SetArrow(0, (SignFunction(DotProductDelta1)))
 						
 						return true
 					end
@@ -851300,22 +851324,22 @@ return table.freeze({
 			end
 			
 			local function findClosestOrOccludingGuiObject(_, Frames, Position, p1943)
-				-- upvalues: handleScrollingFrame (copy), Flag (ref), IGX (copy), v645 (ref), IGY (copy), v647 (ref), IGW (copy), IGS (copy), v646 (ref)
+				-- upvalues: handleScrollingFrame (copy), Flag (ref), IGY (copy), v645 (ref), IGZ (copy), v647 (ref), IGX (copy), IGT (copy), v646 (ref)
 				for _, frame in ipairs(Frames) do
 					if handleScrollingFrame(frame, Position, p1943) then
 						Flag = true
 						break
 					end
-					local IGXResult = IGX(frame)
+					local IGYResult = IGY(frame)
 					
-					if IGXResult and not v645 then
+					if IGYResult and not v645 then
 						v645 = frame
 					end
-					if IGXResult then
+					if IGYResult then
 						local AbsolutePosition = frame.AbsolutePosition
 						local NewAbsolutePosition = frame.AbsolutePosition + frame.AbsoluteSize
 						local SquareRoot = 0
-						local Position1 = if frame.AbsoluteRotation == 0 then Position else IGY(Position, frame)
+						local Position1 = if frame.AbsoluteRotation == 0 then Position else IGZ(Position, frame)
 						
 						if Position1.x < AbsolutePosition.x or Position1.y < AbsolutePosition.y or NewAbsolutePosition.x < Position1.x or NewAbsolutePosition.y < Position1.y then
 							SquareRoot = math.sqrt(math.pow(if Position1.x < AbsolutePosition.x then AbsolutePosition.x - Position1.x elseif NewAbsolutePosition.x < Position1.x then Position1.x - NewAbsolutePosition.x else 0, 2) + math.pow(if Position1.y < AbsolutePosition.y then AbsolutePosition.y - Position1.y elseif NewAbsolutePosition.y < Position1.y then Position1.y - NewAbsolutePosition.y else 0, 2))
@@ -851325,7 +851349,7 @@ return table.freeze({
 							v647 = SquareRoot
 						end
 					end
-					if frame.Visible and frame.Active and frame.Interactable and IGW(Position, IGS.CursorRadius * IGS.OcclusionRadiusScale, frame) then
+					if frame.Visible and frame.Active and frame.Interactable and IGX(Position, IGT.CursorRadius * IGT.OcclusionRadiusScale, frame) then
 						v646 = frame
 						break
 					end
@@ -851392,43 +851416,43 @@ return table.freeze({
 			end
 			
 			local _ = function()
-				-- upvalues: GuiService (copy), IGS (copy)
-				return GuiService:GetScreenResolution().Magnitude * IGS.MaxSpeedRelative
+				-- upvalues: GuiService (copy), IGT (copy)
+				return GuiService:GetScreenResolution().Magnitude * IGT.MaxSpeedRelative
 			end
 			
 			return function(p1947, p1948)
-				-- upvalues: GuiService (copy), IGR (copy), GamepadService (copy), SpeedAdjustmentTarget (ref), IGT (copy), Flag (ref), IGS (copy), processCursorPosition (copy), CoreGui (copy), PlayerGui (ref)
+				-- upvalues: GuiService (copy), IGS (copy), GamepadService (copy), SpeedAdjustmentTarget (ref), IGU (copy), Flag (ref), IGT (copy), processCursorPosition (copy), CoreGui (copy), PlayerGui (ref)
 				local NewScreenResolution = GuiService:GetScreenResolution() + GuiService:GetGuiInset()
-				local ThumbstickVector = IGR:GetThumbstickVector()
+				local ThumbstickVector = IGS:GetThumbstickVector()
 				local GamepadCursorPosition = GamepadService:GetGamepadCursorPosition()
 				local _ = Vector2.new()
 				
 				if p1947.SelectedObject == nil then
 					SpeedAdjustmentTarget = 1
-					IGT:SetCursorHighlight(false)
+					IGU:SetCursorHighlight(false)
 				end
 				if Flag then
-					SpeedAdjustmentTarget = IGS.ScrollingSlowDown
+					SpeedAdjustmentTarget = IGT.ScrollingSlowDown
 				end
-				local ScaledThumbstickVector = ThumbstickVector * (GuiService:GetScreenResolution().Magnitude * IGS.MaxSpeedRelative) * SpeedAdjustmentTarget
+				local ScaledThumbstickVector = ThumbstickVector * (GuiService:GetScreenResolution().Magnitude * IGT.MaxSpeedRelative) * SpeedAdjustmentTarget
 				
 				if ScaledThumbstickVector.Magnitude > 0 then
 					local NewGamepadCursorPosition: Vector2 = GamepadCursorPosition + ScaledThumbstickVector * p1948
 					GamepadCursorPosition = Vector2.new(math.clamp(NewGamepadCursorPosition.x, 0, NewScreenResolution.x), (math.clamp(NewGamepadCursorPosition.y, 0, NewScreenResolution.y)))
 				end
-				IGT:SetCursorPosition(GamepadCursorPosition)
+				IGU:SetCursorPosition(GamepadCursorPosition)
 				GamepadService:SetGamepadCursorPosition(GamepadCursorPosition)
 				p1947.CursorPosition = GamepadCursorPosition
-				local ProcessCursorPositionResult = processCursorPosition(GamepadCursorPosition, IGS.SelectionRadius, p1948)
+				local ProcessCursorPositionResult = processCursorPosition(GamepadCursorPosition, IGT.SelectionRadius, p1948)
 				
 				if ProcessCursorPositionResult ~= p1947.PreviouslySelectedObject then
 					p1947.PreviouslySelectedObject = ProcessCursorPositionResult
-					IGT:SetCursorHighlight(ProcessCursorPositionResult ~= nil)
+					IGU:SetCursorHighlight(ProcessCursorPositionResult ~= nil)
 					
 					if ProcessCursorPositionResult then
 						if ProcessCursorPositionResult ~= p1947.SelectedObject then
 							p1947.SelectedObject = ProcessCursorPositionResult
-							SpeedAdjustmentTarget = IGS.SpeedAdjustmentTarget
+							SpeedAdjustmentTarget = IGT.SpeedAdjustmentTarget
 						end
 					else
 						p1947.SelectedObject = nil
@@ -851454,16 +851478,16 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iGP()
+		function Tbl1.iGQ()
 			-- upvalues: Tbl1 (ref)
 			local GuiService = game:GetService("GuiService")
 			local RunService = game:GetService("RunService")
 			local UserInputService = game:GetService("UserInputService")
 			local GamepadService = game:GetService("GamepadService")
-			local FFlagVCWasDisabledFromMenuOpen = Tbl1.loadModule("iGQ").FFlagVCWasDisabledFromMenuOpen
-			local IGR = Tbl1.loadModule("iGR")
-			local IGT = Tbl1.loadModule("iGT")
-			local IGV = Tbl1.loadModule("iGV")
+			local FFlagVCWasDisabledFromMenuOpen = Tbl1.loadModule("iGR").FFlagVCWasDisabledFromMenuOpen
+			local IGS = Tbl1.loadModule("iGS")
+			local IGU = Tbl1.loadModule("iGU")
+			local IGW = Tbl1.loadModule("iGW")
 			local TextBox = nil
 			local LastInputTypeChangedConnection = nil
 			local MenuOpenedConnection = nil
@@ -851471,15 +851495,15 @@ return table.freeze({
 			local Flag1 = false
 			
 			local function enableVirtualCursor(MouseLocation)
-				-- upvalues: TextBox (ref), IGT (copy), GamepadService (copy), IGR (copy), RunService (copy), MenuOpenedConnection (ref), GuiService (copy), FFlagVCWasDisabledFromMenuOpen (copy), Flag1 (ref)
+				-- upvalues: TextBox (ref), IGU (copy), GamepadService (copy), IGS (copy), RunService (copy), MenuOpenedConnection (ref), GuiService (copy), FFlagVCWasDisabledFromMenuOpen (copy), Flag1 (ref)
 				if TextBox then
 					local MouseLocation1 = MouseLocation or TextBox.CursorPosition
 					TextBox.Enabled = true
 					TextBox.CursorPosition = MouseLocation1
-					IGT:EnableUI(MouseLocation1)
+					IGU:EnableUI(MouseLocation1)
 					GamepadService:SetGamepadCursorPosition(MouseLocation1)
-					IGR:EnableInput()
-					IGR:DisablePreview()
+					IGS:EnableInput()
+					IGS:DisablePreview()
 					RunService:BindToRenderStep("VirtualCursorStepped", Enum.RenderPriority.Input.Value + 1, TextBox.OnRenderStep)
 					MenuOpenedConnection = GuiService.MenuOpened:Connect(function()
 						-- upvalues: FFlagVCWasDisabledFromMenuOpen (upval), Flag1 (upval), GamepadService (upval)
@@ -851494,14 +851518,14 @@ return table.freeze({
 			end
 			
 			local function disableVirtualCursor()
-				-- upvalues: TextBox (ref), MenuOpenedConnection (ref), IGT (copy), IGR (copy), RunService (copy), FFlagVCWasDisabledFromMenuOpen (copy), Flag1 (ref), GuiService (copy)
+				-- upvalues: TextBox (ref), MenuOpenedConnection (ref), IGU (copy), IGS (copy), RunService (copy), FFlagVCWasDisabledFromMenuOpen (copy), Flag1 (ref), GuiService (copy)
 				if not TextBox.Enabled then return end
 				MenuOpenedConnection:Disconnect()
 				MenuOpenedConnection = nil
 				TextBox.PreviouslySelectedObject = nil
-				IGT:DisableUI()
-				IGR:DisableInput()
-				IGR:EnablePreview()
+				IGU:DisableUI()
+				IGS:DisableInput()
+				IGS:EnablePreview()
 				RunService:UnbindFromRenderStep("VirtualCursorStepped")
 				
 				if TextBox.SelectedObject then
@@ -851529,7 +851553,7 @@ return table.freeze({
 			end
 			
 			function Module.new()
-				-- upvalues: IGV (copy), LastInputTypeChangedConnection (ref), UserInputService (copy), GamepadService (copy), Flag (ref), IGR (copy), Module (copy), TextBox (ref)
+				-- upvalues: IGW (copy), LastInputTypeChangedConnection (ref), UserInputService (copy), GamepadService (copy), Flag (ref), IGS (copy), Module (copy), TextBox (ref)
 				local config = {
 					Enabled = false,
 					SelectedObject = nil,
@@ -851538,8 +851562,8 @@ return table.freeze({
 				}
 				
 				function config.OnRenderStep(p1946)
-					-- upvalues: IGV (upval), config (copy)
-					IGV(config, p1946)
+					-- upvalues: IGW (upval), config (copy)
+					IGW(config, p1946)
 				end
 				
 				LastInputTypeChangedConnection = UserInputService.LastInputTypeChanged:Connect(function(UserInputType)
@@ -851555,7 +851579,7 @@ return table.freeze({
 						Flag = false
 					end
 				end)
-				IGR:EnablePreview()
+				IGS:EnablePreview()
 				setmetatable(config, Module)
 				TextBox = config
 				
@@ -851579,27 +851603,27 @@ return table.freeze({
 			return Module.new()
 		end
 		
+		function Tbl1.iGP()
+			-- upvalues: Tbl1 (ref)
+			return { VirtualCursorMain = Tbl1.loadModule("iGQ") }
+		end
+		
 		function Tbl1.iGO()
 			-- upvalues: Tbl1 (ref)
-			return { VirtualCursorMain = Tbl1.loadModule("iGP") }
+			return (Tbl1.loadModule("iGP"))
 		end
 		
-		function Tbl1.iGN()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iGO"))
-		end
-		
-		function Tbl1.iGZ()
+		function Tbl1.iHa()
 			-- upvalues: Tbl1 (ref)
 			return Tbl1.loadModule("ezD").LocalizationProvider
 		end
 		
-		function Tbl1.iHb()
+		function Tbl1.iHc()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("ikG"))
 		end
 		
-		function Tbl1.iHc()
+		function Tbl1.iHd()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.loadModule("eAk")
 			local _ = Tbl1.loadModule("eAj")
@@ -851621,7 +851645,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHd()
+		function Tbl1.iHe()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.loadModule("eAk")
 			local _ = Tbl1.loadModule("eAj")
@@ -851673,7 +851697,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHe()
+		function Tbl1.iHf()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.loadModule("eAj")
 			
@@ -851701,7 +851725,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHf()
+		function Tbl1.iHg()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.loadModule("eAj")
 			local _ = Tbl1.loadModule("eAk")
@@ -851711,7 +851735,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHg()
+		function Tbl1.iHh()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.loadModule("eAk")
 			local _ = Tbl1.loadModule("eAj")
@@ -851785,7 +851809,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHh()
+		function Tbl1.iHi()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.loadModule("eAk")
 			local _ = Tbl1.loadModule("eAj")
@@ -851837,7 +851861,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHi()
+		function Tbl1.iHj()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.loadModule("eAk")
 			local _ = Tbl1.loadModule("eAj")
@@ -851870,7 +851894,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHj()
+		function Tbl1.iHk()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.loadModule("eAk")
 			local _ = Tbl1.loadModule("eAj")
@@ -851896,7 +851920,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHk()
+		function Tbl1.iHl()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.loadModule("eAk")
 			local _ = Tbl1.loadModule("eAj")
@@ -852109,7 +852133,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHl()
+		function Tbl1.iHm()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.loadModule("eAk")
 			local _ = Tbl1.loadModule("eAj")
@@ -852145,7 +852169,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHm()
+		function Tbl1.iHn()
 			-- upvalues: Tbl1 (ref)
 			local AppFonts = Tbl1.loadModule("eAj").AppFonts
 			local _ = Tbl1.loadModule("eAk")
@@ -852218,7 +852242,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHn()
+		function Tbl1.iHo()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.loadModule("eAk")
 			local _ = Tbl1.loadModule("eAj")
@@ -852246,7 +852270,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHo()
+		function Tbl1.iHp()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.loadModule("eAk")
 			local _ = Tbl1.loadModule("eAj")
@@ -852274,7 +852298,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHa()
+		function Tbl1.iHb()
 			-- upvalues: Tbl1 (ref)
 			local AuthConsoleLayoutTokenMapper = Tbl1.loadModule("cJl").DesignTokenMappers.authConsoleLayoutTokenMapper
 			local AbuseReportingTokenMapper = if Tbl1.loadModule("vT").GetFFlagEnableAbuseReport10ft() then Tbl1.loadModule("iik").abuseReportingTokenMapper else nil
@@ -852284,32 +852308,32 @@ return table.freeze({
 			
 			if Tbl1.loadModule("vT").GetFFlagEnableMultiPageSignup() then
 				MultiPageSignupTokenMapper = Tbl1.loadModule("ikz").Components.MultiPageSignupTokenMapper
-				ActivationFrameworkTokenMapper = Tbl1.loadModule("iHb").Components.ActivationFrameworkTokenMapper
+				ActivationFrameworkTokenMapper = Tbl1.loadModule("iHc").Components.ActivationFrameworkTokenMapper
 			end
 			return {
-				App = Tbl1.loadModule("iHc"),
-				HomeOmniFeed = Tbl1.loadModule("iHd"),
-				Search = Tbl1.loadModule("iHe"),
-				SeeAll = Tbl1.loadModule("iHf"),
+				App = Tbl1.loadModule("iHd"),
+				HomeOmniFeed = Tbl1.loadModule("iHe"),
+				Search = Tbl1.loadModule("iHf"),
+				SeeAll = Tbl1.loadModule("iHg"),
 				ExperienceDetails = ExperienceDetailsTokenMapper,
 				AuthConsoleLayout = AuthConsoleLayoutTokenMapper,
-				LoginView = Tbl1.loadModule("iHg"),
-				SignUpView = Tbl1.loadModule("iHh"),
-				AuthCompliance = Tbl1.loadModule("iHi"),
-				LandingPage = Tbl1.loadModule("iHj"),
-				Layout = Tbl1.loadModule("iHk"),
+				LoginView = Tbl1.loadModule("iHh"),
+				SignUpView = Tbl1.loadModule("iHi"),
+				AuthCompliance = Tbl1.loadModule("iHj"),
+				LandingPage = Tbl1.loadModule("iHk"),
+				Layout = Tbl1.loadModule("iHl"),
 				AbuseReporting = AbuseReportingTokenMapper,
-				More = Tbl1.loadModule("iHl"),
-				CrossDeviceLogin = Tbl1.loadModule("iHm"),
-				FriendsLanding = Tbl1.loadModule("iHn"),
+				More = Tbl1.loadModule("iHm"),
+				CrossDeviceLogin = Tbl1.loadModule("iHn"),
+				FriendsLanding = Tbl1.loadModule("iHo"),
 				GamepadDisconnect = Tbl1.loadModule("fQV").Gamepad.GamepadDisconnectTokenMapper,
-				Banner = Tbl1.loadModule("iHo"),
+				Banner = Tbl1.loadModule("iHp"),
 				MultiPageSignup = MultiPageSignupTokenMapper,
 				ActivationFramework = ActivationFrameworkTokenMapper
 			}
 		end
 		
-		function Tbl1.iHq()
+		function Tbl1.iHr()
 			-- upvalues: Tbl1 (ref)
 			local LayoutConfig = Tbl1.loadModule("dLI").LayoutConfig
 			local _ = Tbl1.loadModule("eAj")
@@ -852683,7 +852707,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHp()
+		function Tbl1.iHq()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -852691,10 +852715,10 @@ return table.freeze({
 			local UseDesignTokensFunction = Tbl1.loadModule("eAj").useDesignTokens
 			local ResponsiveLayoutProvider = require(CorePackages.Packages.UIBlox).Core.Layout.Responsive.ResponsiveLayoutProvider
 			local FOX = Tbl1.loadModule("fOX")
-			local IHq = Tbl1.loadModule("iHq")
+			local IHr = Tbl1.loadModule("iHr")
 			
 			return function(p1946)
-				-- upvalues: UseDesignTokensFunction (copy), FOX (copy), UseSelectorFunction (copy), ReactModule (copy), IHq (copy), ResponsiveLayoutProvider (copy)
+				-- upvalues: UseDesignTokensFunction (copy), FOX (copy), UseSelectorFunction (copy), ReactModule (copy), IHr (copy), ResponsiveLayoutProvider (copy)
 				local UseDesignTokensResult = UseDesignTokensFunction()
 				local FOXResult = FOX(function(p1947)
 					return p1947.useGridPageLayout()
@@ -852705,14 +852729,14 @@ return table.freeze({
 						return if p1947.ScreenSize then p1947.ScreenSize.X else nil
 					end),
 					config = ReactModule.useMemo(function()
-						-- upvalues: FOXResult (copy), p1946 (copy), IHq (upval), UseDesignTokensResult (copy)
-						return if FOXResult then p1946.config or IHq(UseDesignTokensResult) else {}
+						-- upvalues: FOXResult (copy), p1946 (copy), IHr (upval), UseDesignTokensResult (copy)
+						return if FOXResult then p1946.config or IHr(UseDesignTokensResult) else {}
 					end, { p1946.config, FOXResult, UseDesignTokensResult })
 				}, p1946.children)
 			end
 		end
 		
-		function Tbl1.iHt()
+		function Tbl1.iHu()
 			-- upvalues: Tbl1 (ref)
 			local Color = Tbl1.loadModule("ckb").Color
 			local GSS = Tbl1.loadModule("gSS")
@@ -853116,7 +853140,7 @@ return table.freeze({
 			return config
 		end
 		
-		function Tbl1.iHu()
+		function Tbl1.iHv()
 			-- upvalues: Tbl1 (ref)
 			local GSS = Tbl1.loadModule("gSS")
 			local FormFactor = Tbl1.loadModule("dSd").Enums.FormFactor
@@ -853367,18 +853391,18 @@ return table.freeze({
 			return config
 		end
 		
-		function Tbl1.iHs()
+		function Tbl1.iHt()
 			-- upvalues: Tbl1 (ref)
-			local IHt = Tbl1.loadModule("iHt")
+			local IHu = Tbl1.loadModule("iHu")
 			local Logging = Tbl1.loadModule("ckb").Logging
 			local config = {
 				dark = Tbl1.loadModule("irr"),
-				light = Tbl1.loadModule("iHu"),
-				classic = IHt
+				light = Tbl1.loadModule("iHv"),
+				classic = IHu
 			}
 			
 			return function(Text: string)
-				-- upvalues: config (copy), Logging (copy), IHt (copy)
+				-- upvalues: config (copy), Logging (copy), IHu (copy)
 				if Text ~= nil and #Text > 0 then
 					local Entry = config[string.lower(Text)]
 					
@@ -853387,22 +853411,22 @@ return table.freeze({
 					end
 					Logging.warn("Unrecognized theme name: " .. Text)
 				end
-				return IHt
+				return IHu
 			end
 		end
 		
-		function Tbl1.iHr()
+		function Tbl1.iHs()
 			-- upvalues: Tbl1 (ref)
 			local AppStorageService = game:GetService("AppStorageService")
 			local CorePackages = game:GetService("CorePackages")
 			local RoactModule = require(CorePackages.Packages.Roact)
 			local LocalStorageKey = Tbl1.loadModule("dQL").Enums.LocalStorageKey
 			local Tokens = require(CorePackages.Packages.UIBlox).App.Style.Tokens
-			local IHs = Tbl1.loadModule("iHs")
+			local IHt = Tbl1.loadModule("iHt")
 			local GTf = Tbl1.loadModule("gTf")
 			local ThemeProvider = RoactModule.Component:extend("ThemeProvider")
 			
-			local function v136387(Tbl, FoundationTokensDefaultScale)
+			local function v136391(Tbl, FoundationTokensDefaultScale)
 				local Copy = table.clone(Tbl)
 				Copy.ContextPrimaryButton.Color = FoundationTokensDefaultScale.Color.ActionEmphasis.Background.Color3
 				Copy.ContextPrimaryButton.Transparency = FoundationTokensDefaultScale.Color.ActionEmphasis.Background.Transparency
@@ -853438,20 +853462,20 @@ return table.freeze({
 			end
 			
 			function ThemeProvider.init(p1946, p1947)
-				-- upvalues: IHs (copy), Tokens (copy), v136387 (copy)
+				-- upvalues: IHt (copy), Tokens (copy), v136391 (copy)
 				local ThemeName = p1947.themeName
 				p1946.state = {
-					theme = v136387(IHs(ThemeName), (Tokens.getFoundationTokensDefaultScale(ThemeName)))
+					theme = v136391(IHt(ThemeName), (Tokens.getFoundationTokensDefaultScale(ThemeName)))
 				}
 			end
 			
 			function ThemeProvider.didMount(p1946)
-				-- upvalues: AppStorageService (copy), LocalStorageKey (copy), IHs (copy), Tokens (copy), v136387 (copy)
+				-- upvalues: AppStorageService (copy), LocalStorageKey (copy), IHt (copy), Tokens (copy), v136391 (copy)
 				p1946.connection = AppStorageService.ItemWasSet:Connect(function(AuthenticatedTheme, Value)
-					-- upvalues: LocalStorageKey (upval), IHs (upval), Tokens (upval), v136387 (upval), p1946 (copy)
+					-- upvalues: LocalStorageKey (upval), IHt (upval), Tokens (upval), v136391 (upval), p1946 (copy)
 					if AuthenticatedTheme == LocalStorageKey.AuthenticatedTheme then
 						p1946:setState({
-							theme = v136387(IHs(Value), (Tokens.getFoundationTokensDefaultScale(Value)))
+							theme = v136391(IHt(Value), (Tokens.getFoundationTokensDefaultScale(Value)))
 						})
 					end
 				end)
@@ -853471,12 +853495,12 @@ return table.freeze({
 			return ThemeProvider
 		end
 		
-		function Tbl1.iHv()
+		function Tbl1.iHw()
 			-- upvalues: Tbl1 (ref)
 			return Tbl1.loadModule("bWz")
 		end
 		
-		function Tbl1.iHx()
+		function Tbl1.iHy()
 			-- upvalues: Tbl1 (ref)
 			local IsTenFootInterfaceFunction = Tbl1.loadModule("ckb").isTenFootInterface
 			game:DefineFastFlag("UniversalAppCsat4", false)
@@ -853503,7 +853527,7 @@ return table.freeze({
 			return game:DefineFastFlag("LuobuShowTencentNoticePopup3", false)
 		end
 		
-		function Tbl1.iHD()
+		function Tbl1.iHE()
 			return {
 				SIGNALR_NAMESPACE = "TimedEntertainmentAllowanceNotifications",
 				SIGNALR_TYPE_NEW_INSTRUCTION = "NewInstruction",
@@ -853513,32 +853537,32 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iHF()
+		function Tbl1.iHG()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("Jc"))
 		end
 		
-		function Tbl1.iHG()
+		function Tbl1.iHH()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("EA"))
 		end
 		
-		function Tbl1.iHH()
+		function Tbl1.iHI()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("K"))
 		end
 		
-		function Tbl1.iHI()
+		function Tbl1.iHJ()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("xJ"))
 		end
 		
-		function Tbl1.iHE()
+		function Tbl1.iHF()
 			-- upvalues: Tbl1 (ref)
-			local Url = Tbl1.loadModule("iHF").Url
-			local UrlBuilder = Tbl1.loadModule("iHG").UrlBuilder
-			local Logging = Tbl1.loadModule("iHH").Logging
-			local IHI = Tbl1.loadModule("iHI")
+			local Url = Tbl1.loadModule("iHG").Url
+			local UrlBuilder = Tbl1.loadModule("iHH").UrlBuilder
+			local Logging = Tbl1.loadModule("iHI").Logging
+			local IHJ = Tbl1.loadModule("iHJ")
 			local config = {
 				GET_INSTRUCTIONS = { errorCode = "number", instructions = "table" },
 				INSTRUCTION = {
@@ -853573,8 +853597,8 @@ return table.freeze({
 			return {
 				httpService = nil,
 				new = function(Module, HttpService)
-					-- upvalues: IHI (copy)
-					IHI.isNotNil(HttpService, "httpService")
+					-- upvalues: IHJ (copy)
+					IHJ.isNotNil(HttpService, "httpService")
 					local config = { httpService = HttpService }
 					setmetatable(config, Module)
 					Module.__index = Module
@@ -853582,9 +853606,9 @@ return table.freeze({
 					return config
 				end,
 				getInstructions = function(p1947, Callback)
-					-- upvalues: IHI (copy), Url1 (copy), checkFormat (copy), config (copy), Logging (copy)
-					IHI.isNotNil(p1947.httpService, "httpService")
-					IHI.isNotNil(Callback, "callback")
+					-- upvalues: IHJ (copy), Url1 (copy), checkFormat (copy), config (copy), Logging (copy)
+					IHJ.isNotNil(p1947.httpService, "httpService")
+					IHJ.isNotNil(Callback, "callback")
 					p1947.httpService:RequestInternal({ Method = "GET", Url = Url1 }):Start(function(p1948, p1949)
 						-- upvalues: p1947 (copy), checkFormat (upval), config (upval), Logging (upval), Url1 (upval), Callback (copy)
 						local Flag = false
@@ -853601,7 +853625,7 @@ return table.freeze({
 								Flag1 = false
 								v648 = "Status code: " .. p1949.StatusCode
 							else
-								Flag1, v136403 = pcall(function()
+								Flag1, v136407 = pcall(function()
 									-- upvalues: p1947 (upval), p1949 (copy), checkFormat (upval), config (upval), Instructions (ref)
 									local Data = p1947.httpService:JSONDecode(p1949.Body)
 									checkFormat(config.GET_INSTRUCTIONS, Data)
@@ -853624,8 +853648,8 @@ return table.freeze({
 					end)
 				end,
 				reportExecution = function(p1948, InstructionName, SerialId, Callback)
-					-- upvalues: IHI (copy), Url2 (copy), checkFormat (copy), config (copy), Logging (copy)
-					IHI.isNotNil(p1948.httpService, "httpService")
+					-- upvalues: IHJ (copy), Url2 (copy), checkFormat (copy), config (copy), Logging (copy)
+					IHJ.isNotNil(p1948.httpService, "httpService")
 					p1948.httpService:RequestInternal({
 						Method = "POST",
 						Url = Url2,
@@ -853644,7 +853668,7 @@ return table.freeze({
 								Flag = false
 								v648 = "Status code: " .. p1950.StatusCode
 							else
-								Flag, v136406 = pcall(function()
+								Flag, v136410 = pcall(function()
 									-- upvalues: p1948 (upval), p1950 (copy), checkFormat (upval), config (upval)
 									local Data = p1948.httpService:JSONDecode(p1950.Body)
 									checkFormat(config.REPORT_EXECUTION, Data)
@@ -853664,8 +853688,8 @@ return table.freeze({
 					end)
 				end,
 				logout = function(p1948)
-					-- upvalues: IHI (copy), Url3 (copy)
-					IHI.isNotNil(p1948.httpService, "httpService")
+					-- upvalues: IHJ (copy), Url3 (copy)
+					IHJ.isNotNil(p1948.httpService, "httpService")
 					local RequestInternalResult = p1948.httpService:RequestInternal({
 						Method = "POST",
 						Body = "",
@@ -853680,18 +853704,18 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iHJ()
+		function Tbl1.iHK()
 			-- upvalues: Tbl1 (ref)
-			local IHI = Tbl1.loadModule("iHI")
-			local Logging = Tbl1.loadModule("iHH").Logging
+			local IHJ = Tbl1.loadModule("iHJ")
+			local Logging = Tbl1.loadModule("iHI").Logging
 			
 			return {
 				globalGetter = nil,
 				globalSetter = nil,
 				new = function(Module, p1947)
-					-- upvalues: IHI (copy)
-					IHI.isType(p1947.globalGetter, "function", "globalGetter")
-					IHI.isType(p1947.globalSetter, "function", "globalSetter")
+					-- upvalues: IHJ (copy)
+					IHJ.isType(p1947.globalGetter, "function", "globalGetter")
+					IHJ.isType(p1947.globalSetter, "function", "globalSetter")
 					local config = {
 						globalGetter = p1947.globalGetter,
 						globalSetter = p1947.globalSetter
@@ -853702,15 +853726,15 @@ return table.freeze({
 					return config
 				end,
 				isLockedOut = function(p1947): boolean
-					-- upvalues: IHI (copy)
-					IHI.isType(p1947.globalGetter, "function", "globalGetter")
+					-- upvalues: IHJ (copy)
+					IHJ.isType(p1947.globalGetter, "function", "globalGetter")
 					
 					return p1947.globalGetter("ScreenTime.lockedOut") == "true"
 				end,
 				setLockedOut = function(p1947)
-					-- upvalues: Logging (copy), IHI (copy)
+					-- upvalues: Logging (copy), IHJ (copy)
 					Logging.warn("Utils setLockedOut")
-					IHI.isType(p1947.globalSetter, "function", "globalSetter")
+					IHJ.isType(p1947.globalSetter, "function", "globalSetter")
 					p1947.globalSetter("ScreenTime.lockedOut", "true")
 				end
 			}
@@ -853724,7 +853748,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHL()
+		function Tbl1.iHM()
 			game:SetFlagVersion("EnableParentalControlsScreentimeEnforcement", 3)
 			game:DefineFastFlag("EnableParentalControlsScreentimeEnforcement", false)
 			
@@ -853733,20 +853757,20 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHC()
+		function Tbl1.iHD()
 			-- upvalues: Tbl1 (ref)
 			return {
-				Constants = Tbl1.loadModule("iHD"),
-				HttpRequests = Tbl1.loadModule("iHE"),
-				Utils = Tbl1.loadModule("iHJ"),
+				Constants = Tbl1.loadModule("iHE"),
+				HttpRequests = Tbl1.loadModule("iHF"),
+				Utils = Tbl1.loadModule("iHK"),
 				GetFFlagScreenTimeSignalR = Tbl1.loadModule("LuaEnableScreenTimeSignalR"),
-				GetFFlagEnableParentalControlsScreentimeEnforcement = Tbl1.loadModule("iHL")
+				GetFFlagEnableParentalControlsScreentimeEnforcement = Tbl1.loadModule("iHM")
 			}
 		end
 		
-		function Tbl1.iHB()
+		function Tbl1.iHC()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iHC"))
+			return (Tbl1.loadModule("iHD"))
 		end
 		
 		function Tbl1.DefaultThemeEnabled()
@@ -853765,7 +853789,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHM()
+		function Tbl1.iHN()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local NotificationService = game:GetService("NotificationService")
@@ -853787,13 +853811,13 @@ return table.freeze({
 			local FYK = Tbl1.loadModule("SystemThemeSnapshotTimeDiffMins")
 			local FOX = Tbl1.loadModule("fOX")
 			local UseLocalUserIdFunction = Tbl1.loadModule("eAk").useLocalUserId
-			local IFQ = Tbl1.loadModule("iFQ")
+			local IFR = Tbl1.loadModule("iFR")
 			local RoactAppExperimentModule = require(CorePackages.Packages.RoactAppExperiment)
 			local AppBtidLayers = Tbl1.loadModule("ejf").AppBtidLayers
 			local IXPServiceWrapper = Tbl1.loadModule("fNn").IXPServiceWrapper
-			local IHN = Tbl1.loadModule("DefaultThemeEnabled")
+			local IHO = Tbl1.loadModule("DefaultThemeEnabled")
 			local FYH = Tbl1.loadModule("EnableThemeUpdatedLoggingFix1")
-			local IHO = Tbl1.loadModule("SystemThemeExposureLoggingFix")
+			local IHP = Tbl1.loadModule("SystemThemeExposureLoggingFix")
 			local FYp = Tbl1.loadModule("UseNonYieldGetSystemTheme")
 			local FYo = Tbl1.loadModule("fYo")
 			local FFlagDeviceLevelThemeRespectForceTheme = Tbl1.loadModule("vT").FFlagDeviceLevelThemeRespectForceTheme
@@ -853801,7 +853825,7 @@ return table.freeze({
 			local DeviceLevelThemeUpdater = RoactModule.Component:extend("DeviceLevelThemeUpdater")
 			
 			function DeviceLevelThemeUpdater.init(p1947)
-				-- upvalues: FYK (copy), TelemetryService (copy), FYq (copy), Logger (copy), GBv (copy), FFlagDeviceLevelThemeRespectForceTheme (copy), NotificationService (copy), IFQ (copy), FYH (copy), HttpService (copy), MessageBusService (copy), SystemThemeMessageId (copy), SystemThemeMessageId1 (copy), RealtimeMessageId (copy), IXPServiceWrapper (copy), IHO (copy), AppBtidLayers (copy), FYo (copy), IHN (copy)
+				-- upvalues: FYK (copy), TelemetryService (copy), FYq (copy), Logger (copy), GBv (copy), FFlagDeviceLevelThemeRespectForceTheme (copy), NotificationService (copy), IFR (copy), FYH (copy), HttpService (copy), MessageBusService (copy), SystemThemeMessageId (copy), SystemThemeMessageId1 (copy), RealtimeMessageId (copy), IXPServiceWrapper (copy), IHP (copy), AppBtidLayers (copy), FYo (copy), IHO (copy)
 				p1947.deviceLevelThemeAnalytics = p1947.props.deviceLevelThemeAnalytics or FYK.new(TelemetryService)
 				
 				function p1947.getCachedDeviceLevelThemeName()
@@ -853823,14 +853847,14 @@ return table.freeze({
 				end
 				
 				function p1947.changeAppTheme(Name)
-					-- upvalues: p1947 (copy), FFlagDeviceLevelThemeRespectForceTheme (upval), Logger (upval), NotificationService (upval), IFQ (upval)
+					-- upvalues: p1947 (copy), FFlagDeviceLevelThemeRespectForceTheme (upval), Logger (upval), NotificationService (upval), IFR (upval)
 					p1947.currentAppThemeName = Name
 					local Name1 = if FFlagDeviceLevelThemeRespectForceTheme and p1947.props.appPolicyForceTheme then p1947.props.appPolicyForceTheme.Name else p1947.themeOverride or Name
 					Logger:info("Changing app theme to " .. Name1)
 					p1947.deviceLevelThemeAnalytics:onSetNativeTheme()
 					NotificationService.SelectedTheme = Name1
 					p1947.props.themeContext.setTheme(Name1)
-					IFQ:updateSharedAttributes({ AppTheme = Name1 })
+					IFR:updateSharedAttributes({ AppTheme = Name1 })
 				end
 				
 				function p1947.setTheme(CurrentThemeEnum)
@@ -853899,14 +853923,14 @@ return table.freeze({
 					}
 				end
 				function p1947.getDefaultDeviceLevelTheme(CachedThemeName)
-					-- upvalues: p1947 (copy), Logger (upval), IXPServiceWrapper (upval), IHO (upval), AppBtidLayers (upval), FYo (upval)
+					-- upvalues: p1947 (copy), Logger (upval), IXPServiceWrapper (upval), IHP (upval), AppBtidLayers (upval), FYo (upval)
 					local IxpDefaultThemeSelection = p1947.props.ixpDefaultThemeSelection
 					
 					if p1947.props.ixpDefaultThemeEnabled and (IxpDefaultThemeSelection and IxpDefaultThemeSelection ~= "") then
 						Logger:info("No cached theme found, using default theme from IXP: " .. tostring(IxpDefaultThemeSelection))
 						local IXPServiceWrapper1 = p1947.props.IXPServiceWrapper or IXPServiceWrapper
 						
-						if IHO() then
+						if IHP() then
 							IXPServiceWrapper1:LogBrowserTrackerLayerExposure(AppBtidLayers.DefaultThemeLayer)
 						else
 							IXPServiceWrapper1:LogFlagLinkedUserLayerExposure(AppBtidLayers.DefaultThemeLayer)
@@ -853932,7 +853956,7 @@ return table.freeze({
 				end
 				
 				function p1947.initTheme()
-					-- upvalues: p1947 (copy), IHN (upval), Logger (upval), FYo (upval)
+					-- upvalues: p1947 (copy), IHO (upval), Logger (upval), FYo (upval)
 					local CachedDeviceLevelThemeName = p1947.getCachedDeviceLevelThemeName()
 					local SystemThemeEnum = nil
 					
@@ -853950,7 +853974,7 @@ return table.freeze({
 						
 						if p1947.props.appPolicyDefaultTheme then
 							SystemThemeEnum = p1947.props.appPolicyDefaultTheme
-						elseif IHN() then
+						elseif IHO() then
 							SystemThemeEnum = p1947.getDefaultDeviceLevelTheme(CachedThemeName)
 						elseif CachedThemeName then
 							Logger:info("Found cached theme " .. CachedThemeName)
@@ -853995,9 +854019,9 @@ return table.freeze({
 			end
 			
 			return function(p1948)
-				-- upvalues: ReactModule (copy), AppearanceContext (copy), AppStorageService (copy), Default (copy), SystemThemeEnum (copy), FYq (copy), MessageBusService (copy), UseLocalUserIdFunction (copy), FOX (copy), IHN (copy), RoactAppExperimentModule (copy), AppBtidLayers (copy), FFlagDeviceLevelThemeRespectForceTheme (copy), RoactModule (copy), DeviceLevelThemeUpdater (copy), CryoModule (copy)
+				-- upvalues: ReactModule (copy), AppearanceContext (copy), AppStorageService (copy), Default (copy), SystemThemeEnum (copy), FYq (copy), MessageBusService (copy), UseLocalUserIdFunction (copy), FOX (copy), IHO (copy), RoactAppExperimentModule (copy), AppBtidLayers (copy), FFlagDeviceLevelThemeRespectForceTheme (copy), RoactModule (copy), DeviceLevelThemeUpdater (copy), CryoModule (copy)
 				local SystemThemeEnum1 = p1948.SystemThemeEnum or SystemThemeEnum
-				local UseBrowserTrackerExperimentResult = if IHN() then RoactAppExperimentModule.useBrowserTrackerExperiment({ AppBtidLayers.DefaultThemeLayer }, function(p1949)
+				local UseBrowserTrackerExperimentResult = if IHO() then RoactAppExperimentModule.useBrowserTrackerExperiment({ AppBtidLayers.DefaultThemeLayer }, function(p1949)
 					-- upvalues: AppBtidLayers (upval)
 					local v648 = p1949[AppBtidLayers.DefaultThemeLayer] or {}
 					
@@ -854044,24 +854068,24 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHP()
+		function Tbl1.iHQ()
 			-- upvalues: Tbl1 (ref)
 			local EvW = Tbl1.loadModule("evW")
 			local RoactServices = Tbl1.loadModule("evT").RoactServices
 			local EzC = Tbl1.loadModule("ezC")
 			local GBk = Tbl1.loadModule("gBk")
 			local GBm = Tbl1.loadModule("gBm")
-			local IHQ = Tbl1.loadModule("LuaAppUpdateNotificationBadgeCountEnabledV2")
+			local IHR = Tbl1.loadModule("LuaAppUpdateNotificationBadgeCountEnabledV2")
 			local BadgeEventReceiver = Tbl1.loadModule("ezt").Component:extend("BadgeEventReceiver")
 			
 			function BadgeEventReceiver.init(p1947)
-				-- upvalues: IHQ (copy)
+				-- upvalues: IHR (copy)
 				local SetNotificationCountFunction = p1947.props.setNotificationCount
 				local GetNotificationCountFunction = p1947.props.getNotificationCount
 				local RobloxEventReceiver = p1947.props.RobloxEventReceiver
 				local Networking = p1947.props.networking
 				
-				if IHQ() then
+				if IHR() then
 					p1947.lastSeqNumOfNotificationStream = nil
 				end
 				p1947.tokens = {
@@ -854072,19 +854096,19 @@ return table.freeze({
 						end
 					end),
 					RobloxEventReceiver:observeEvent("NotificationStream", function(p1948, p1949)
-						-- upvalues: SetNotificationCountFunction (copy), GetNotificationCountFunction (copy), Networking (copy), IHQ (upval), p1947 (copy)
+						-- upvalues: SetNotificationCountFunction (copy), GetNotificationCountFunction (copy), Networking (copy), IHR (upval), p1947 (copy)
 						if p1949 == "NotificationsRead" then
 							SetNotificationCountFunction(0)
 						else
 							GetNotificationCountFunction(Networking)
 						end
-						if IHQ() and p1948 and p1948.SequenceNumber then
+						if IHR() and p1948 and p1948.SequenceNumber then
 							p1947.lastSeqNumOfNotificationStream = p1948.SequenceNumber
 						end
 					end)
 				}
 				
-				if IHQ() then
+				if IHR() then
 					table.insert(p1947.tokens, RobloxEventReceiver:observeEvent("signalR", function(ConnectionState, _, p1948)
 						-- upvalues: p1947 (copy), GetNotificationCountFunction (copy), Networking (copy)
 						if ConnectionState == Enum.ConnectionState.Connected and p1948 and p1948.NotificationStream then
@@ -854120,7 +854144,7 @@ return table.freeze({
 			end)(BadgeEventReceiver))))
 		end
 		
-		function Tbl1.iHR()
+		function Tbl1.iHS()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local RoactModule = require(CorePackages.Packages.Roact)
@@ -854194,7 +854218,7 @@ return table.freeze({
 			end)(RobuxEventReceiver)))
 		end
 		
-		function Tbl1.iHT()
+		function Tbl1.iHU()
 			-- upvalues: Tbl1 (ref)
 			local UserService = game:GetService("UserService")
 			local ApiFetchUsersPresencesFunction = Tbl1.loadModule("cqU").Thunks.ApiFetchUsersPresences
@@ -854243,7 +854267,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHU()
+		function Tbl1.iHV()
 			-- upvalues: Tbl1 (ref)
 			local Immutable = Tbl1.loadModule("ckb").Immutable
 			local UpdateUsersFunction = Tbl1.loadModule("cqU").Thunks.UpdateUsers
@@ -854261,22 +854285,22 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHV()
+		function Tbl1.iHW()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("csV"))
 		end
 		
-		function Tbl1.iHS()
+		function Tbl1.iHT()
 			-- upvalues: Tbl1 (ref)
 			local EvW = Tbl1.loadModule("evW")
 			local Llama = require(game:GetService("CorePackages").Packages.LuaSocialLibrariesDeps).llama
 			local Ezt = Tbl1.loadModule("ezt")
 			local RoactServices = Tbl1.loadModule("evT").RoactServices
 			local EzC = Tbl1.loadModule("ezC")
-			local IHT = Tbl1.loadModule("iHT")
 			local IHU = Tbl1.loadModule("iHU")
+			local IHV = Tbl1.loadModule("iHV")
 			local CqE = Tbl1.loadModule("cqE")
-			local UseHandleFriendshipEventFunction = Tbl1.loadModule("iHV").Hooks.useHandleFriendshipEvent
+			local UseHandleFriendshipEventFunction = Tbl1.loadModule("iHW").Hooks.useHandleFriendshipEvent
 			local GetUnreadConversationCount = Tbl1.loadModule("idR").Requests.GetUnreadConversationCount
 			local GetResult = Tbl1.loadModule("eml").Friends.FriendsStore.get()
 			local FFlagFriendsStoresRealtimeListener = Tbl1.loadModule("vT").FFlagFriendsStoresRealtimeListener
@@ -854344,17 +854368,17 @@ return table.freeze({
 			local v648 = RoactServices.connect({ networking = EzC })((EvW.connect(function(p1948)
 				return { localUserId = p1948.LocalUserId }
 			end, function(Callback)
-				-- upvalues: CqE (copy), IHU (copy), IHT (copy), GetUnreadConversationCount (copy)
+				-- upvalues: CqE (copy), IHV (copy), IHU (copy), GetUnreadConversationCount (copy)
 				return {
 					friendshipCreated = function(...)
-						-- upvalues: Callback (copy), IHT (upval)
-						return Callback(IHT(...))
+						-- upvalues: Callback (copy), IHU (upval)
+						return Callback(IHU(...))
 					end,
 					friendshipDestroyed = function(p1948)
-						-- upvalues: Callback (copy), CqE (upval), IHU (upval)
+						-- upvalues: Callback (copy), CqE (upval), IHV (upval)
 						Callback(CqE.RoduxFriends.Actions.FriendshipDestroyed(p1948.otherUser, p1948.localUserId))
 						
-						return Callback(IHU(p1948.otherUser))
+						return Callback(IHV(p1948.otherUser))
 					end,
 					fetchGetUnreadConversationCount = function()
 						-- upvalues: Callback (copy), GetUnreadConversationCount (upval)
@@ -854371,15 +854395,15 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHX()
+		function Tbl1.iHY()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("aWL"))
 		end
 		
-		function Tbl1.iHW()
+		function Tbl1.iHX()
 			-- upvalues: Tbl1 (ref)
 			local MessageBusService = game:GetService("MessageBusService")
-			local IHX = Tbl1.loadModule("iHX")
+			local IHY = Tbl1.loadModule("iHY")
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
 			local UseLocalizationFunction = Tbl1.loadModule("ezD").Hooks.useLocalization
 			local GetResult = Tbl1.loadModule("eml").TrustedConnections.TrustedConnectionsStore.get()
@@ -854389,26 +854413,26 @@ return table.freeze({
 			local ToastNotificationsMessageId = MessageBusService:GetMessageId("ToastNotifications", "TrustedConnectionRequestReceived")
 			
 			return function()
-				-- upvalues: UseTCAnalyticsFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), MessageBusService (copy), ToastNotificationsMessageId (copy), GetResult (copy), EventNames (copy), IHX (copy)
+				-- upvalues: UseTCAnalyticsFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), MessageBusService (copy), ToastNotificationsMessageId (copy), GetResult (copy), EventNames (copy), IHY (copy)
 				local FireAnalyticsEventFunction = UseTCAnalyticsFunction().fireAnalyticsEvent
 				local UseLocalizationResult = UseLocalizationFunction({
 					somethingIsWrongToast = "Feature.Toast.NetworkingError.SomethingIsWrong",
 					isATrustedFriendNowToast = "Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow"
 				})
 				ReactModule.useEffect(function()
-					-- upvalues: MessageBusService (upval), ToastNotificationsMessageId (upval), GetResult (upval), FireAnalyticsEventFunction (copy), EventNames (upval), IHX (upval), UseLocalizationResult (copy)
+					-- upvalues: MessageBusService (upval), ToastNotificationsMessageId (upval), GetResult (upval), FireAnalyticsEventFunction (copy), EventNames (upval), IHY (upval), UseLocalizationResult (copy)
 					local SubscribeResult = MessageBusService:Subscribe(ToastNotificationsMessageId, function(p1947)
-						-- upvalues: GetResult (upval), FireAnalyticsEventFunction (upval), EventNames (upval), IHX (upval), UseLocalizationResult (upval)
+						-- upvalues: GetResult (upval), FireAnalyticsEventFunction (upval), EventNames (upval), IHY (upval), UseLocalizationResult (upval)
 						GetResult.acceptTrustedConnectionRequest(p1947.senderUserId):andThen(function()
-							-- upvalues: FireAnalyticsEventFunction (upval), EventNames (upval), p1947 (copy), IHX (upval), UseLocalizationResult (upval)
+							-- upvalues: FireAnalyticsEventFunction (upval), EventNames (upval), p1947 (copy), IHY (upval), UseLocalizationResult (upval)
 							FireAnalyticsEventFunction(EventNames.TCToastNotificationAcceptClicked, { friendId = p1947.senderUserId })
-							IHX.SetUIBloxToast({
+							IHY.SetUIBloxToast({
 								sequenceNumber = DateTime.now().UnixTimestamp,
 								toastTitle = string.gsub(UseLocalizationResult.isATrustedFriendNowToast, "{name}", p1947.senderName)
 							})
 						end):catch(function(_)
-							-- upvalues: IHX (upval), UseLocalizationResult (upval)
-							IHX.SetUIBloxToast({
+							-- upvalues: IHY (upval), UseLocalizationResult (upval)
+							IHY.SetUIBloxToast({
 								sequenceNumber = DateTime.now().UnixTimestamp,
 								toastTitle = UseLocalizationResult.somethingIsWrongToast
 							})
@@ -854429,7 +854453,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHZ()
+		function Tbl1.iIa()
 			-- upvalues: Tbl1 (ref)
 			local LocalizationService = game:GetService("LocalizationService")
 			local CryoModule = require(game:GetService("CorePackages").Packages.Cryo)
@@ -854469,19 +854493,19 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iIa()
+		function Tbl1.iIb()
 			-- upvalues: Tbl1 (ref)
 			local LocalizationService = game:GetService("LocalizationService")
 			local DMe = Tbl1.loadModule("dMe")
 			local CryoModule = require(game:GetService("CorePackages").Packages.Cryo)
-			local IIb = Tbl1.loadModule("LuaAppUnloadEventEnabledPageNames")
+			local IIc = Tbl1.loadModule("LuaAppUnloadEventEnabledPageNames")
 			
 			local function _(p1947): boolean
-				-- upvalues: IIb (copy)
-				local IIbResult: string = IIb()
+				-- upvalues: IIc (copy)
+				local IIcResult: string = IIc()
 				
-				if IIbResult and #IIbResult > 0 then
-					for _, value in string.split(IIbResult, ",") do
+				if IIcResult and #IIcResult > 0 then
+					for _, value in string.split(IIcResult, ",") do
 						if value == p1947 then
 							return true
 						end
@@ -854491,14 +854515,14 @@ return table.freeze({
 			end
 			
 			return function(p1948, p1949, Page, Detail: string?, p1950)
-				-- upvalues: DMe (copy), IIb (copy), LocalizationService (copy), CryoModule (copy)
+				-- upvalues: DMe (copy), IIc (copy), LocalizationService (copy), CryoModule (copy)
 				DMe.isType(p1949, "string", "eventContext")
 				DMe.isType(Page, "string", "name")
-				local IIbResult: string = IIb()
+				local IIcResult: string = IIc()
 				local Flag = nil
 				repeat
-					if IIbResult and #IIbResult > 0 then
-						for _, value in string.split(IIbResult, ",") do
+					if IIcResult and #IIcResult > 0 then
+						for _, value in string.split(IIcResult, ",") do
 							if value == Page then
 								Flag = true
 								break
@@ -854530,17 +854554,17 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iIc()
+		function Tbl1.iId()
 			-- upvalues: Tbl1 (ref)
 			return Tbl1.loadModule("MomentsSearchInterface")
 		end
 		
-		function Tbl1.iId()
+		function Tbl1.iIe()
 			-- upvalues: Tbl1 (ref)
 			return Tbl1.loadModule("feL")
 		end
 		
-		function Tbl1.iHY()
+		function Tbl1.iHZ()
 			-- upvalues: Tbl1 (ref)
 			local GuiService = game:GetService("GuiService")
 			local CorePackages = game:GetService("CorePackages")
@@ -854556,9 +854580,9 @@ return table.freeze({
 			local Selectors = Tbl1.loadModule("dLX").Selectors
 			local SelectCurrentRoactNavigationRoute = Selectors.selectCurrentRoactNavigationRoute
 			local EvY = Tbl1.loadModule("evY")
-			local IGg = Tbl1.loadModule("iGg")
-			local IHZ = Tbl1.loadModule("iHZ")
+			local IGh = Tbl1.loadModule("iGh")
 			local IIa = Tbl1.loadModule("iIa")
+			local IIb = Tbl1.loadModule("iIb")
 			local FMO = Tbl1.loadModule("fMO")
 			local AvatarScreen = Tbl1.loadModule("eiP").Enums.AvatarScreen
 			local DQK = Tbl1.loadModule("dQK")
@@ -854573,7 +854597,7 @@ return table.freeze({
 			local DQC = Tbl1.loadModule("dQC")
 			local IuB = Tbl1.loadModule("iuB")
 			local UniversalAppPolicy = Tbl1.loadModule("dRW").UniversalAppPolicy
-			local IIb = Tbl1.loadModule("LuaAppUnloadEventEnabledPageNames")
+			local IIc = Tbl1.loadModule("LuaAppUnloadEventEnabledPageNames")
 			local VT = Tbl1.loadModule("vT")
 			local FFlagUseNavigationSelectors = VT.FFlagUseNavigationSelectors
 			local FFlagAndroidTVExitWithB = VT.FFlagAndroidTVExitWithB
@@ -854600,12 +854624,12 @@ return table.freeze({
 			end
 			
 			local _ = function(): boolean
-				-- upvalues: IIb (copy)
-				return #IIb() > 0
+				-- upvalues: IIc (copy)
+				return #IIc() > 0
 			end
 			
 			local function usePageLoadEvents()
-				-- upvalues: UseRoactServiceFunction (copy), EvY (copy), AppNotificationService (copy), UseSelectorFunction (copy), SelectCurrentRoactNavigationRoute (copy), ReactModule (copy), IIb (copy), IGg (copy), IIa (copy), IHZ (copy), DRZ (copy)
+				-- upvalues: UseRoactServiceFunction (copy), EvY (copy), AppNotificationService (copy), UseSelectorFunction (copy), SelectCurrentRoactNavigationRoute (copy), ReactModule (copy), IIc (copy), IGh (copy), IIb (copy), IIa (copy), DRZ (copy)
 				local UseRoactServiceResult = UseRoactServiceFunction(EvY)
 				local UseRoactServiceResult1 = UseRoactServiceFunction(AppNotificationService)
 				local UseSelectorResult = UseSelectorFunction(SelectCurrentRoactNavigationRoute)
@@ -854613,16 +854637,16 @@ return table.freeze({
 				local Detail = if UseSelectorResult == nil or UseSelectorResult.params == nil then nil else UseSelectorResult.params.detail
 				local UseStateResult, UseStateResult2 = ReactModule.useState(os.clock())
 				local UseMemoResult = ReactModule.useMemo(function()
-					-- upvalues: IIb (upval), IGg (upval)
-					return if #IIb() > 0 then IGg.new() else nil
+					-- upvalues: IIc (upval), IGh (upval)
+					return if #IIc() > 0 then IGh.new() else nil
 				end, {})
 				ReactModule.useEffect(function()
-					-- upvalues: UseMemoResult (copy), IIa (upval), UseRoactServiceResult (copy), RouteName (copy), Detail (copy), UseStateResult (copy), UseStateResult2 (copy), IHZ (upval)
+					-- upvalues: UseMemoResult (copy), IIb (upval), UseRoactServiceResult (copy), RouteName (copy), Detail (copy), UseStateResult (copy), UseStateResult2 (copy), IIa (upval)
 					if UseMemoResult == nil then return end
 					local OnLaunchedResult = UseMemoResult:onLaunched(function(p1947)
-						-- upvalues: IIa (upval), UseRoactServiceResult (upval), RouteName (upval), Detail (upval), UseStateResult (upval), UseStateResult2 (upval)
+						-- upvalues: IIb (upval), UseRoactServiceResult (upval), RouteName (upval), Detail (upval), UseStateResult (upval), UseStateResult2 (upval)
 						local ClockTime = os.clock()
-						IIa(UseRoactServiceResult, "AppRouter", RouteName, Detail, {
+						IIb(UseRoactServiceResult, "AppRouter", RouteName, Detail, {
 							nextPage = "Experience",
 							nextDetail = p1947.placeId,
 							timeOnPage = ClockTime - UseStateResult
@@ -854630,8 +854654,8 @@ return table.freeze({
 						UseStateResult2(ClockTime)
 					end)
 					local OnLeftResult = UseMemoResult:onLeft(function(p1947)
-						-- upvalues: IHZ (upval), UseRoactServiceResult (upval), RouteName (upval), Detail (upval), UseStateResult2 (upval)
-						IHZ(UseRoactServiceResult, "AppRouter", RouteName, Detail, {
+						-- upvalues: IIa (upval), UseRoactServiceResult (upval), RouteName (upval), Detail (upval), UseStateResult2 (upval)
+						IIa(UseRoactServiceResult, "AppRouter", RouteName, Detail, {
 							previousPage = "Experience",
 							previousDetail = p1947.placeId
 						})
@@ -854646,16 +854670,16 @@ return table.freeze({
 				end, { UseMemoResult, UseRoactServiceResult, RouteName, Detail })
 				local UseRefResult = ReactModule.useRef(nil)
 				ReactModule.useEffect(function()
-					-- upvalues: UseRefResult (copy), IHZ (upval), UseRoactServiceResult (copy), RouteName (copy), Detail (copy), IIa (upval), UseStateResult (copy), UseSelectorResult (copy), UseRoactServiceResult1 (copy), DRZ (upval), UseStateResult2 (copy)
+					-- upvalues: UseRefResult (copy), IIa (upval), UseRoactServiceResult (copy), RouteName (copy), Detail (copy), IIb (upval), UseStateResult (copy), UseSelectorResult (copy), UseRoactServiceResult1 (copy), DRZ (upval), UseStateResult2 (copy)
 					local Current = UseRefResult.current
 					local RouteName1 = if Current == nil then nil else Current.routeName
 					local Current1 = UseRefResult.current
 					local Detail1 = if Current1 == nil or Current1.params == nil then nil else Current1.params.detail
-					IHZ(UseRoactServiceResult, "AppRouter", RouteName, Detail, { previousPage = RouteName1, previousDetail = Detail1 })
+					IIa(UseRoactServiceResult, "AppRouter", RouteName, Detail, { previousPage = RouteName1, previousDetail = Detail1 })
 					local ClockTime = os.clock()
 					
 					if UseRefResult.current ~= nil then
-						IIa(UseRoactServiceResult, "AppRouter", RouteName1, Detail1, {
+						IIb(UseRoactServiceResult, "AppRouter", RouteName1, Detail1, {
 							nextPage = RouteName,
 							nextDetail = Detail,
 							timeOnPage = ClockTime - UseStateResult
@@ -854669,26 +854693,26 @@ return table.freeze({
 			end
 			
 			local function usePageLoadEventsWithSignals()
-				-- upvalues: UseRoactServiceFunction (copy), EvY (copy), AppNotificationService (copy), GetLegacyNavigationStoreFunction (copy), ReactModule (copy), IIb (copy), IGg (copy), IIa (copy), IHZ (copy), DRZ (copy), SignalsModule (copy), RunService (copy)
+				-- upvalues: UseRoactServiceFunction (copy), EvY (copy), AppNotificationService (copy), GetLegacyNavigationStoreFunction (copy), ReactModule (copy), IIc (copy), IGh (copy), IIb (copy), IIa (copy), DRZ (copy), SignalsModule (copy), RunService (copy)
 				local UseRoactServiceResult = UseRoactServiceFunction(EvY)
 				local UseRoactServiceResult1 = UseRoactServiceFunction(AppNotificationService)
 				local LegacyNavigationStore = GetLegacyNavigationStoreFunction(false)
 				local UseRefResult = ReactModule.useRef(nil)
 				local UseRefResult1 = ReactModule.useRef(os.clock())
 				local UseMemoResult = ReactModule.useMemo(function()
-					-- upvalues: IIb (upval), IGg (upval)
-					return if #IIb() > 0 then IGg.new() else nil
+					-- upvalues: IIc (upval), IGh (upval)
+					return if #IIc() > 0 then IGh.new() else nil
 				end, {})
 				ReactModule.useEffect(function()
-					-- upvalues: UseMemoResult (copy), UseRefResult (copy), IIa (upval), UseRoactServiceResult (copy), UseRefResult1 (copy), IHZ (upval)
+					-- upvalues: UseMemoResult (copy), UseRefResult (copy), IIb (upval), UseRoactServiceResult (copy), UseRefResult1 (copy), IIa (upval)
 					if UseMemoResult == nil then
 						return nil
 					else
 						local OnLaunchedResult = UseMemoResult:onLaunched(function(p1947)
-							-- upvalues: UseRefResult (upval), IIa (upval), UseRoactServiceResult (upval), UseRefResult1 (upval)
+							-- upvalues: UseRefResult (upval), IIb (upval), UseRoactServiceResult (upval), UseRefResult1 (upval)
 							local ClockTime = os.clock()
 							local Current = UseRefResult.current
-							IIa(UseRoactServiceResult, "AppRouter", if Current == nil then nil else Current.routeName, if Current == nil or Current.params == nil then nil else Current.params.detail, {
+							IIb(UseRoactServiceResult, "AppRouter", if Current == nil then nil else Current.routeName, if Current == nil or Current.params == nil then nil else Current.params.detail, {
 								nextPage = "Experience",
 								nextDetail = p1947.placeId,
 								timeOnPage = ClockTime - UseRefResult1.current
@@ -854696,9 +854720,9 @@ return table.freeze({
 							UseRefResult1.current = ClockTime
 						end)
 						local OnLeftResult = UseMemoResult:onLeft(function(p1947)
-							-- upvalues: UseRefResult (upval), IHZ (upval), UseRoactServiceResult (upval), UseRefResult1 (upval)
+							-- upvalues: UseRefResult (upval), IIa (upval), UseRoactServiceResult (upval), UseRefResult1 (upval)
 							local Current = UseRefResult.current
-							IHZ(UseRoactServiceResult, "AppRouter", if Current == nil then nil else Current.routeName, if Current == nil or Current.params == nil then nil else Current.params.detail, {
+							IIa(UseRoactServiceResult, "AppRouter", if Current == nil then nil else Current.routeName, if Current == nil or Current.params == nil then nil else Current.params.detail, {
 								previousPage = "Experience",
 								previousDetail = p1947.placeId
 							})
@@ -854713,12 +854737,12 @@ return table.freeze({
 					end
 				end, { UseMemoResult, UseRoactServiceResult })
 				ReactModule.useEffect(function()
-					-- upvalues: UseRefResult (copy), IHZ (upval), UseRoactServiceResult (copy), IIa (upval), UseRefResult1 (copy), UseRoactServiceResult1 (copy), DRZ (upval), SignalsModule (upval), LegacyNavigationStore (copy), RunService (upval)
+					-- upvalues: UseRefResult (copy), IIa (upval), UseRoactServiceResult (copy), IIb (upval), UseRefResult1 (copy), UseRoactServiceResult1 (copy), DRZ (upval), SignalsModule (upval), LegacyNavigationStore (copy), RunService (upval)
 					local CurrentRoute = nil
 					local HeartbeatConnection = nil
 					
 					local function flush()
-						-- upvalues: HeartbeatConnection (ref), UseRefResult (upval), CurrentRoute (ref), IHZ (upval), UseRoactServiceResult (upval), IIa (upval), UseRefResult1 (upval), UseRoactServiceResult1 (upval), DRZ (upval)
+						-- upvalues: HeartbeatConnection (ref), UseRefResult (upval), CurrentRoute (ref), IIa (upval), UseRoactServiceResult (upval), IIb (upval), UseRefResult1 (upval), UseRoactServiceResult1 (upval), DRZ (upval)
 						HeartbeatConnection = nil
 						local Current = UseRefResult.current
 						local CurrentRoute1 = CurrentRoute
@@ -854730,11 +854754,11 @@ return table.freeze({
 						UseRefResult.current = CurrentRoute
 						
 						if Current ~= nil and RouteName == RouteName1 and Detail == Detail1 then return end
-						IHZ(UseRoactServiceResult, "AppRouter", RouteName, Detail, { previousPage = RouteName1, previousDetail = Detail1 })
+						IIa(UseRoactServiceResult, "AppRouter", RouteName, Detail, { previousPage = RouteName1, previousDetail = Detail1 })
 						local ClockTime = os.clock()
 						
 						if Current ~= nil then
-							IIa(UseRoactServiceResult, "AppRouter", RouteName1, Detail1, {
+							IIb(UseRoactServiceResult, "AppRouter", RouteName1, Detail1, {
 								nextPage = RouteName,
 								nextDetail = Detail,
 								timeOnPage = ClockTime - UseRefResult1.current
@@ -854789,7 +854813,7 @@ return table.freeze({
 						p1947.props.closeCentralOverlay()
 					end
 					return
-				elseif Name == DQK.Moments and Tbl1.loadModule("iIc") and Tbl1.loadModule("iId").tryHandle() then return end
+				elseif Name == DQK.Moments and Tbl1.loadModule("iId") and Tbl1.loadModule("iIe").tryHandle() then return end
 				if CountCurrentLegacyRoute <= 1 then
 					GuiService:BroadcastNotification("", FMO.BACK_BUTTON_NOT_CONSUMED)
 					
@@ -854972,13 +854996,13 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iIf()
+		function Tbl1.iIg()
 			return require(game:GetService("CorePackages").Packages.Rodux).makeActionCreator("SetConnectionState", function(ConnectionState)
 				return { connectionState = ConnectionState }
 			end)
 		end
 		
-		function Tbl1.iIg()
+		function Tbl1.iIh()
 			-- upvalues: Tbl1 (ref)
 			local EkD = Tbl1.loadModule("ekD")
 			local FRx = Tbl1.loadModule("fRx")
@@ -855006,7 +855030,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iIh()
+		function Tbl1.iIi()
 			-- upvalues: Tbl1 (ref)
 			local CryoModule = require(game:GetService("CorePackages").Packages.Cryo)
 			local EkE = Tbl1.loadModule("ekE")
@@ -855149,7 +855173,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iIe()
+		function Tbl1.iIf()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local RoactModule = require(CorePackages.Packages.Roact)
@@ -855157,11 +855181,11 @@ return table.freeze({
 			local EvX = Tbl1.loadModule("evX")
 			local RoactServices = Tbl1.loadModule("evT").RoactServices
 			local EzC = Tbl1.loadModule("ezC")
-			local IIf = Tbl1.loadModule("iIf")
+			local IIg = Tbl1.loadModule("iIg")
 			local HeA = if Tbl1.loadModule("eiB").FFlagAXRefetchInventoryOnUpdate then Tbl1.loadModule("heA") else Tbl1.loadModule("ekK")
 			local HGk = Tbl1.loadModule("hGk")
-			local IIg = Tbl1.loadModule("iIg")
 			local IIh = Tbl1.loadModule("iIh")
+			local IIi = Tbl1.loadModule("iIi")
 			local HuN = Tbl1.loadModule("huN")
 			local EjC = Tbl1.loadModule("ejC")
 			local EventReceiver = RoactModule.PureComponent:extend("EventReceiver")
@@ -855255,23 +855279,23 @@ return table.freeze({
 					outfitInfos = p1948.AvatarExperience.AvatarEditor.OutfitInfos
 				}
 			end, function(Callback)
-				-- upvalues: HGk (copy), IIg (copy), IIf (copy), IIh (copy), HeA (copy), HuN (copy), EjC (copy)
+				-- upvalues: HGk (copy), IIh (copy), IIg (copy), IIi (copy), HeA (copy), HuN (copy), EjC (copy)
 				return {
 					grantAsset = function(p1948, p1949, p1950, p1951, p1952)
 						-- upvalues: Callback (copy), HGk (upval)
 						return Callback(HGk(p1948, p1949, p1950, p1951, p1952))
 					end,
 					revokeAsset = function(p1948, p1949)
-						-- upvalues: Callback (copy), IIg (upval)
-						return Callback(IIg(p1948, p1949))
+						-- upvalues: Callback (copy), IIh (upval)
+						return Callback(IIh(p1948, p1949))
 					end,
 					setConnectionState = function(p1948)
-						-- upvalues: Callback (copy), IIf (upval)
-						return Callback(IIf(p1948))
+						-- upvalues: Callback (copy), IIg (upval)
+						return Callback(IIg(p1948))
 					end,
 					grantOutfit = function(p1948, p1949)
-						-- upvalues: Callback (copy), IIh (upval)
-						return Callback(IIh(tostring(p1948), p1949))
+						-- upvalues: Callback (copy), IIi (upval)
+						return Callback(IIi(tostring(p1948), p1949))
 					end,
 					revokeCostume = function(p1948)
 						-- upvalues: Callback (copy), HeA (upval)
@@ -855289,7 +855313,7 @@ return table.freeze({
 			end)((RoactServices.connect({ networking = EzC, analytics = EvX })(EventReceiver)))
 		end
 		
-		function Tbl1.iIi()
+		function Tbl1.iIj()
 			-- upvalues: Tbl1 (ref)
 			local HttpService = game:GetService("HttpService")
 			local AppStorageService = game:GetService("AppStorageService")
@@ -855504,27 +855528,27 @@ return table.freeze({
 			end)(UniversalAppRobloxHybridEventReceiver))))
 		end
 		
-		function Tbl1.iIm()
+		function Tbl1.iIn()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("vX"))
 		end
 		
-		function Tbl1.iIn()
+		function Tbl1.iIo()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("EnableBuildAdPromotion6"))
 		end
 		
-		function Tbl1.iIp()
+		function Tbl1.iIq()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("YK"))
 		end
 		
-		function Tbl1.iIo()
+		function Tbl1.iIp()
 			-- upvalues: Tbl1 (ref)
-			local IIp = Tbl1.loadModule("iIp")
-			local LinkingProtocol = IIp.LinkingProtocol
-			local AdConsentAttributionAdapter = IIp.AdConsentAttributionAdapter
-			local ReadCachedAdConsentRegionFunction = IIp.readCachedAdConsentRegion
+			local IIq = Tbl1.loadModule("iIq")
+			local LinkingProtocol = IIq.LinkingProtocol
+			local AdConsentAttributionAdapter = IIq.AdConsentAttributionAdapter
+			local ReadCachedAdConsentRegionFunction = IIq.readCachedAdConsentRegion
 			
 			return function(p1947)
 				-- upvalues: ReadCachedAdConsentRegionFunction (copy), AdConsentAttributionAdapter (copy), LinkingProtocol (copy)
@@ -855541,24 +855565,24 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iIl()
+		function Tbl1.iIm()
 			-- upvalues: Tbl1 (ref)
 			local HttpService = game:GetService("HttpService")
-			local IIm = Tbl1.loadModule("iIm")
-			local GetFFlagEnableUnifiedWebViewsFunction = Tbl1.loadModule("iIn").GetFFlagEnableUnifiedWebViews
-			local IIo = Tbl1.loadModule("iIo")
+			local IIn = Tbl1.loadModule("iIn")
+			local GetFFlagEnableUnifiedWebViewsFunction = Tbl1.loadModule("iIo").GetFFlagEnableUnifiedWebViews
+			local IIp = Tbl1.loadModule("iIp")
 			
-			return IIm.memo(function(p1947)
-				-- upvalues: IIm (copy), GetFFlagEnableUnifiedWebViewsFunction (copy), HttpService (copy), IIo (copy)
-				IIm.useEffect(function()
-					-- upvalues: GetFFlagEnableUnifiedWebViewsFunction (upval), p1947 (copy), HttpService (upval), IIo (upval)
+			return IIn.memo(function(p1947)
+				-- upvalues: IIn (copy), GetFFlagEnableUnifiedWebViewsFunction (copy), HttpService (copy), IIp (copy)
+				IIn.useEffect(function()
+					-- upvalues: GetFFlagEnableUnifiedWebViewsFunction (upval), p1947 (copy), HttpService (upval), IIp (upval)
 					local Connection = (if GetFFlagEnableUnifiedWebViewsFunction() then (p1947.webViewService or game:GetService("WebViewService")).OnJavaScriptCall else (p1947.browserService or game:GetService("BrowserService")).JavaScriptCallback):Connect(function(Input)
-						-- upvalues: HttpService (upval), IIo (upval)
+						-- upvalues: HttpService (upval), IIp (upval)
 						local Data = HttpService:JSONDecode(Input)
 						
 						if Data.moduleID == "AdConsent" and Data.functionName == "adConsentChanged" then
 							local Params = if typeof(Data.params) == "table" then Data.params else nil
-							IIo((if Params and typeof(Params.params) == "table" then Params.params else nil) or Params)
+							IIp((if Params and typeof(Params.params) == "table" then Params.params else nil) or Params)
 						end
 					end)
 					
@@ -855572,17 +855596,17 @@ return table.freeze({
 			end)
 		end
 		
+		function Tbl1.iIl()
+			-- upvalues: Tbl1 (ref)
+			return { AdConsentHybridEventReceiver = Tbl1.loadModule("iIm") }
+		end
+		
 		function Tbl1.iIk()
 			-- upvalues: Tbl1 (ref)
-			return { AdConsentHybridEventReceiver = Tbl1.loadModule("iIl") }
+			return (Tbl1.loadModule("iIl"))
 		end
 		
-		function Tbl1.iIj()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iIk"))
-		end
-		
-		function Tbl1.iIq()
+		function Tbl1.iIr()
 			-- upvalues: Tbl1 (ref)
 			local Players = game:GetService("Players")
 			local CorePackages = game:GetService("CorePackages")
@@ -855600,23 +855624,23 @@ return table.freeze({
 			local FOX = Tbl1.loadModule("fOX")
 			local AppearanceContext = Tbl1.loadModule("eAj").AppearanceContext
 			local SystemThemeEnabled = Tbl1.loadModule("SystemThemeLuaEnabled10_2").GetSystemThemeEnabled()
-			local IFQ = Tbl1.loadModule("iFQ")
+			local IFR = Tbl1.loadModule("iFR")
 			local ThemeUpdater = RoactModule.Component:extend("ThemeUpdater")
 			
 			function ThemeUpdater.init(p1947)
-				-- upvalues: SystemThemeEnabled (copy), NotificationService (copy), IFQ (copy), MemStorageService (copy), GBz (copy), GBv (copy), GDR (copy), Players (copy)
+				-- upvalues: SystemThemeEnabled (copy), NotificationService (copy), IFR (copy), MemStorageService (copy), GBz (copy), GBv (copy), GDR (copy), Players (copy)
 				local RobloxEventReceiver = p1947.props.RobloxEventReceiver
 				local Networking = p1947.props.networking
 				
 				function p1947.changeTheme(AppTheme)
-					-- upvalues: SystemThemeEnabled (upval), p1947 (copy), NotificationService (upval), IFQ (upval)
+					-- upvalues: SystemThemeEnabled (upval), p1947 (copy), NotificationService (upval), IFR (upval)
 					if SystemThemeEnabled then return end
 					if p1947.props.themeOverride then
 						AppTheme = p1947.props.themeOverride
 					end
 					NotificationService.SelectedTheme = AppTheme
 					p1947.props.themeContext.setTheme(AppTheme)
-					IFQ:updateSharedAttributes({ AppTheme = AppTheme })
+					IFR:updateSharedAttributes({ AppTheme = AppTheme })
 				end
 				
 				function p1947.updateTheme()
@@ -855683,25 +855707,25 @@ return table.freeze({
 			end)
 		end
 		
-		function Tbl1.iIs()
+		function Tbl1.iIt()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("aLU"))
 		end
 		
-		function Tbl1.iIt()
+		function Tbl1.iIu()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("coF"))
 		end
 		
-		function Tbl1.iIv()
+		function Tbl1.iIw()
 			-- upvalues: Tbl1 (ref)
 			return Tbl1.loadModule("dLW").Events.gamePlayIntent
 		end
 		
-		function Tbl1.iIu()
+		function Tbl1.iIv()
 			-- upvalues: Tbl1 (ref)
 			local EvX = Tbl1.loadModule("evX")
-			local IIv = Tbl1.loadModule("iIv")
+			local IIw = Tbl1.loadModule("iIw")
 			local GetPlatformTargetFunction = Tbl1.loadModule("ckd").getPlatformTarget
 			local EvZ = Tbl1.loadModule("evZ")
 			local EventTypes = EvZ.Analytics.Enums.EventTypes
@@ -855737,7 +855761,7 @@ return table.freeze({
 			
 			return {
 				get = function(p1947)
-					-- upvalues: EvX (copy), Contexts (copy), EventTypes (copy), CryoModule (copy), GetPlatformTargetFunction (copy), Pages (copy), IIv (copy)
+					-- upvalues: EvX (copy), Contexts (copy), EventTypes (copy), CryoModule (copy), GetPlatformTargetFunction (copy), Pages (copy), IIw (copy)
 					local GetResult = EvX.get(p1947)
 					
 					return {
@@ -855770,8 +855794,8 @@ return table.freeze({
 							GetResult.Diag:reportCounter(game:GetFastString("ShareLinkErrorDialogJoinButtonClick") .. p1948.linkType, 1)
 						end,
 						gameLaunch = function(JoinResult)
-							-- upvalues: IIv (upval), GetResult (copy), Contexts (upval)
-							IIv(GetResult.EventStream, Contexts.ShareLinks, {
+							-- upvalues: IIw (upval), GetResult (copy), Contexts (upval)
+							IIw(GetResult.EventStream, Contexts.ShareLinks, {
 								placeId = JoinResult.placeId,
 								rootPlaceId = tonumber(JoinResult.placeId),
 								linkId = JoinResult.linkId,
@@ -855786,7 +855810,7 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iIw()
+		function Tbl1.iIx()
 			-- upvalues: Tbl1 (ref)
 			local EvX = Tbl1.loadModule("evX")
 			
@@ -855817,17 +855841,17 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iIx()
+		function Tbl1.iIy()
 			-- upvalues: Tbl1 (ref)
 			return Tbl1.loadModule("fwm")
 		end
 		
-		function Tbl1.iIy()
+		function Tbl1.iIz()
 			-- upvalues: Tbl1 (ref)
 			return Tbl1.loadModule("ProfilePlatformRefreshActionsRespectPolicies")
 		end
 		
-		function Tbl1.iIz()
+		function Tbl1.iIA()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("fvU"))
 		end
@@ -855836,7 +855860,7 @@ return table.freeze({
 			return game:DefineFastFlag("EnableDeepLinkWaitForNavigationUnlock2", false)
 		end
 		
-		function Tbl1.iIB()
+		function Tbl1.iIC()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.loadModule("dLX")
 			
@@ -855864,7 +855888,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iIr()
+		function Tbl1.iIs()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local HttpService = game:GetService("HttpService")
@@ -855876,7 +855900,7 @@ return table.freeze({
 			local AmpApiProvider = Tbl1.loadModule("eBh").AmpApiProvider
 			local TelemetryConfigs = Tbl1.loadModule("fOS").TelemetryConfigs
 			local CryoModule = require(CorePackages.Packages.Cryo)
-			local IIs = Tbl1.loadModule("iIs")
+			local IIt = Tbl1.loadModule("iIt")
 			local FZD = Tbl1.loadModule("fZD")
 			local FFlagEnableAmpV2Wizard = Tbl1.loadModule("vT").FFlagEnableAmpV2Wizard
 			local RoactModule = require(CorePackages.Packages.Roact)
@@ -855896,7 +855920,7 @@ return table.freeze({
 			local FFlagAppChatRefreshHistoryOnPush = Tbl1.loadModule("vT").FFlagAppChatRefreshHistoryOnPush
 			local ShowFAESocialUpsellOverlayFunction = Tbl1.loadModule("fSm").Thunks.ShowFAESocialUpsellOverlay
 			local StartFacialAgeEstimationFunction = Tbl1.loadModule("fSm").Thunks.startFacialAgeEstimation
-			local IIt = Tbl1.loadModule("iIt")
+			local IIu = Tbl1.loadModule("iIu")
 			local Ezx = Tbl1.loadModule("ezx")
 			local Ebv = Tbl1.loadModule("ebv")
 			local FNj = Tbl1.loadModule("fNj")
@@ -855904,8 +855928,8 @@ return table.freeze({
 			local EvX = Tbl1.loadModule("evX")
 			local EzC = Tbl1.loadModule("ezC")
 			local RoactServices = Tbl1.loadModule("evT").RoactServices
-			local IIu = Tbl1.loadModule("iIu")
-			local IIw = Tbl1.loadModule("iIw")
+			local IIv = Tbl1.loadModule("iIv")
+			local IIx = Tbl1.loadModule("iIx")
 			local HD = Tbl1.loadModule("HD")
 			local QualifiedSignUpAttribution = Tbl1.loadModule("gaH").QualifiedSignUpAttribution
 			local AuthenticatedVisitAttribution = Tbl1.loadModule("gaH").AuthenticatedVisitAttribution
@@ -855941,9 +855965,9 @@ return table.freeze({
 			local DeeplinkNavDurationLog = game:DefineFastFlag("DeeplinkNavDurationLog", false)
 			local GetFFlagEnableUnifiedWebViewsFunction = Tbl1.loadModule("vT").GetFFlagEnableUnifiedWebViews
 			local FFlagTCUpdateProfileCTAButton = Tbl1.loadModule("vT").FFlagTCUpdateProfileCTAButton
-			local IIx = Tbl1.loadModule("iIx")
 			local IIy = Tbl1.loadModule("iIy")
 			local IIz = Tbl1.loadModule("iIz")
+			local IIA = Tbl1.loadModule("iIA")
 			local DeeplinkTelemetryCounters = game:DefineFastFlag("DeeplinkTelemetryCounters", false)
 			local CloseModalsWhenDeeplinking = game:DefineFastFlag("CloseModalsWhenDeeplinking", false)
 			local EnableExperienceInviteLinkTypeAttribution = game:DefineFastFlag("EnableExperienceInviteLinkTypeAttribution", false)
@@ -855964,9 +855988,9 @@ return table.freeze({
 			local ParseQueryFunction = require(CorePackages.Packages.StringUtilities).ParseQuery
 			local SocialCommsRestrictionsNamespace = game:DefineFastString("SocialCommsRestrictionsNamespace", "social/CommunicationRestrictions")
 			local EligibleForCommsAgeVerificationUpsellFeatureName = game:DefineFastString("EligibleForCommsAgeVerificationUpsellFeatureName", "EligibleForCommsAgeVerificationUpsell")
-			local IIA = Tbl1.loadModule("EnableDeepLinkWaitForNavigationUnlock2")
+			local IIB = Tbl1.loadModule("EnableDeepLinkWaitForNavigationUnlock2")
 			local EbM = Tbl1.loadModule("ebM")
-			local UseSetDrawerVisible = if EbM then Tbl1.loadModule("iDQ").Hooks.useSetDrawerVisible else nil
+			local UseSetDrawerVisible = if EbM then Tbl1.loadModule("iDR").Hooks.useSetDrawerVisible else nil
 			local PostAuthDeepLinkAvailableSignal = Tbl1.loadModule("cJl").EventReceivers.PostAuthDeepLinkAvailableSignal
 			local PostAuthPendingLuaUrlAvailableSignal = Tbl1.loadModule("cJl").EventReceivers.PostAuthPendingLuaUrlAvailableSignal
 			
@@ -855981,7 +856005,7 @@ return table.freeze({
 				return if p1947 and p1947[p1948] then p1947[p1948][1] else nil
 			end
 			
-			function LUAUWEAVE_MODULE_GLOBALS_iIr_getJoinCode(p1947)
+			function LUAUWEAVE_MODULE_GLOBALS_iIs_getJoinCode(p1947)
 				-- upvalues: JoinCodePattern (copy)
 				return (p1947:match(JoinCodePattern))
 			end
@@ -856034,7 +856058,7 @@ return table.freeze({
 			
 			local function getLiveNavigationOverCommunities(History, p1947)
 				-- upvalues: Tbl1 (upval), DQK (copy)
-				local v648 = Tbl1.loadModule("iIB")(History, p1947)
+				local v648 = Tbl1.loadModule("iIC")(History, p1947)
 				local v649 = p1947[#p1947]
 				local v650 = if v649 then v649[#v649 - 1] else nil
 				local ReplacedPage = if v648 then v648.replacedPage else nil
@@ -856045,7 +856069,7 @@ return table.freeze({
 			
 			local _ = function(p1947, p1948): boolean
 				-- upvalues: Tbl1 (upval)
-				local v648 = Tbl1.loadModule("iIB")(p1947, p1948)
+				local v648 = Tbl1.loadModule("iIC")(p1947, p1948)
 				
 				return v648 ~= nil and v648.replacedPage == nil
 			end
@@ -856081,7 +856105,7 @@ return table.freeze({
 				if not DRZEntry or not DRZEntry.isPeekView then
 					return nil
 				end
-				local v649 = Tbl1.loadModule("iIB")(History, p1947)
+				local v649 = Tbl1.loadModule("iIC")(History, p1947)
 				
 				if v649 ~= nil and v649.replacedPage == nil then
 					local MountAsFullView = if IxpTest.extraProps then IxpTest.extraProps.mountAsFullView else nil
@@ -856115,7 +856139,7 @@ return table.freeze({
 			end
 			
 			function DeepLinkEventReceiver.navigate(p1948, Text: string, p1949)
-				-- upvalues: EbM (copy), CloseModalsWhenDeeplinking (copy), FFlagStreamNotificationDropdownSingleOwner (copy), StreamNotificationStore (copy), FFlagSignalsNavP3cEvents (copy), GetLegacyNavigationStore (copy), Gbc (copy), Gbf (copy), getPagesSignature (copy), FFlagTCUpdateProfileCTAButton (copy), IIy (copy), IIz (copy), NewResult (copy), LaunchGame (copy), FFlagMomentsPostFeedbackShare (copy), Ezx (copy), FZQ (copy), FZP (copy), Tbl1 (upval), DQK (copy), FZK (copy), getBriefEdpPeekReplacement (copy), FFlagEnableGroupOverviewPane (copy), FFlagEnableGroupSidebarSdui (copy), getLiveNavigationOverCommunities (copy), GetFFlagEnableUnifiedWebViewsFunction (copy), AvatarScreen (copy), getScreenAndParams (copy), GAj (copy), FFlagEnableAmpWizardDeepLink (copy), FFlagEnableAmpV2Wizard (copy)
+				-- upvalues: EbM (copy), CloseModalsWhenDeeplinking (copy), FFlagStreamNotificationDropdownSingleOwner (copy), StreamNotificationStore (copy), FFlagSignalsNavP3cEvents (copy), GetLegacyNavigationStore (copy), Gbc (copy), Gbf (copy), getPagesSignature (copy), FFlagTCUpdateProfileCTAButton (copy), IIz (copy), IIA (copy), NewResult (copy), LaunchGame (copy), FFlagMomentsPostFeedbackShare (copy), Ezx (copy), FZQ (copy), FZP (copy), Tbl1 (upval), DQK (copy), FZK (copy), getBriefEdpPeekReplacement (copy), FFlagEnableGroupOverviewPane (copy), FFlagEnableGroupSidebarSdui (copy), getLiveNavigationOverCommunities (copy), GetFFlagEnableUnifiedWebViewsFunction (copy), AvatarScreen (copy), getScreenAndParams (copy), GAj (copy), FFlagEnableAmpWizardDeepLink (copy), FFlagEnableAmpV2Wizard (copy)
 				if EbM then
 					p1948.props.setDrawerVisible(false)
 				end
@@ -856155,12 +856179,12 @@ return table.freeze({
 				local CloseCentralOverlay = p1948.props.CloseCentralOverlay
 				local RefreshProfilePlatformActionInfoFunction: (any) -> any = p1948.props.RefreshProfilePlatformActionInfo
 				
-				if FFlagTCUpdateProfileCTAButton and IIy and RefreshProfilePlatformActionInfoFunction then
+				if FFlagTCUpdateProfileCTAButton and IIz and RefreshProfilePlatformActionInfoFunction then
 					local Props = p1948.props
 					
 					RefreshProfilePlatformActionInfoFunction = function(p1950)
-						-- upvalues: IIz (upval), Props (copy), RefreshProfilePlatformActionInfoFunction (copy)
-						return RefreshProfilePlatformActionInfoFunction(p1950, (IIz(nil, {
+						-- upvalues: IIA (upval), Props (copy), RefreshProfilePlatformActionInfoFunction (copy)
+						return RefreshProfilePlatformActionInfoFunction(p1950, (IIA(nil, {
 							areWebViewsSupported = if Props.getWebViewSupport then Props.getWebViewSupport() else nil,
 							isProfileQrCodeEnabled = if Props.getEnableProfileQrCode then Props.getEnableProfileQrCode() else nil,
 							canRenderTransferInProfile = if Props.getCanRenderTransferOnProfile then Props.getCanRenderTransferOnProfile() else nil,
@@ -856188,10 +856212,10 @@ return table.freeze({
 						
 						if FZQ and FZP and p1949 == nil then
 							History1 = if FFlagSignalsNavP3cEvents then GetLegacyNavigationStore(false).getHistory(false) else p1948.props.currentHistory
-							local v648 = Tbl1.loadModule("iIB")(History, Result)
+							local v648 = Tbl1.loadModule("iIC")(History, Result)
 							
 							if v648 and v648.replacedPage == nil and v648.page.name == DQK.GameDetail then
-								local v649 = Tbl1.loadModule("iIB")(History1, Result)
+								local v649 = Tbl1.loadModule("iIC")(History1, Result)
 								
 								if v649 == nil or v649.replacedPage ~= nil then
 									Result = FZK({ history = History1 }, { v648.page }, DQK.Home)
@@ -856223,7 +856247,7 @@ return table.freeze({
 							local AvatarExperienceLandingPage = AvatarScreen.AvatarExperienceLandingPage
 							
 							if Entry and (#Entry > 0 and (AvatarExperienceLandingPage and Entry[1].name == AvatarExperienceLandingPage)) and Entry[#Entry].name == DQK.GameDetail then
-								local v650 = Tbl1.loadModule("iIB")(History, Result)
+								local v650 = Tbl1.loadModule("iIC")(History, Result)
 								
 								if v650 ~= nil and v650.replacedPage == nil then
 									p1948.props.navigateDown(Entry[#Entry])
@@ -856325,7 +856349,7 @@ return table.freeze({
 				local _, Unpacked2 = unpack(string.split(SimpleUrlDecodeFunction(Url), "?"))
 				local ParseQueryResult = ParseQueryFunction(Unpacked2)
 				local ShareLinkType = getShareLinkType(Url)
-				local LUAUWEAVE_MODULE_GLOBALS_iIr_getJoinCodeResult = if EnableJoinLinkAttribution then LUAUWEAVE_MODULE_GLOBALS_iIr_getJoinCode(Url) else nil
+				local LUAUWEAVE_MODULE_GLOBALS_iIs_getJoinCodeResult = if EnableJoinLinkAttribution then LUAUWEAVE_MODULE_GLOBALS_iIs_getJoinCode(Url) else nil
 				AppAnalytics.EventStream:setRBXEventStream("deepLinkEventReceiver", "PendingDeepLinkProcessed", {
 					attributionUrl = AttributionUrl,
 					shareLinkType = ShareLinkType,
@@ -856339,8 +856363,8 @@ return table.freeze({
 				if ShareLinkType ~= nil and PendingLinkAfterLogin == "PendingLinkAfterSignUp" and (ShareLinkType == FZS.ExperienceAffiliate or EnableExperienceInviteLinkTypeAttribution and ShareLinkType == "ExperienceInviteLinkType") and GetFFlagEnableAffiliateLinksQualifiedSignUpTrackingFunction() then
 					QualifiedSignUpAttribution.attribute(p1948.props.networking, if ParseQueryResult and ParseQueryResult.code then ParseQueryResult.code[1] else nil, Url, if ShareLinkType == "ExperienceInviteLinkType" then FZS.ExperienceInviteLinkType else FZS.ExperienceAffiliate)
 				end
-				if LUAUWEAVE_MODULE_GLOBALS_iIr_getJoinCodeResult ~= nil and PendingLinkAfterLogin == "PendingLinkAfterSignUp" and EnableJoinLinkAttribution then
-					QualifiedSignUpAttribution.attributeJoinLink(p1948.props.networking, Url, LUAUWEAVE_MODULE_GLOBALS_iIr_getJoinCodeResult)
+				if LUAUWEAVE_MODULE_GLOBALS_iIs_getJoinCodeResult ~= nil and PendingLinkAfterLogin == "PendingLinkAfterSignUp" and EnableJoinLinkAttribution then
+					QualifiedSignUpAttribution.attributeJoinLink(p1948.props.networking, Url, LUAUWEAVE_MODULE_GLOBALS_iIs_getJoinCodeResult)
 				end
 				AppAnalytics.Diag:reportCounter(PendingLinkAfterLogin, 1)
 				
@@ -856358,7 +856382,7 @@ return table.freeze({
 				local _, Unpacked2 = unpack(string.split(SimpleUrlDecodeFunction(Url), "?"))
 				local ParseQueryResult = ParseQueryFunction(Unpacked2)
 				local ShareLinkType = getShareLinkType(Url)
-				local LUAUWEAVE_MODULE_GLOBALS_iIr_getJoinCodeResult = LUAUWEAVE_MODULE_GLOBALS_iIr_getJoinCode(Url)
+				local LUAUWEAVE_MODULE_GLOBALS_iIs_getJoinCodeResult = LUAUWEAVE_MODULE_GLOBALS_iIs_getJoinCode(Url)
 				AppAnalytics.EventStream:setRBXEventStream("deepLinkEventReceiver", "DeepLinkProcessed", {
 					attributionUrl = AttributionUrl,
 					sessionId = SessionService:GetRootSID(),
@@ -856373,8 +856397,8 @@ return table.freeze({
 				if ShareLinkType == FZS.ExperienceAffiliate and not UserDidSignUp then
 					AuthenticatedVisitAttribution.attribute(p1948.props.networking, if ParseQueryResult and ParseQueryResult.code then ParseQueryResult.code[1] else nil, Url, FZS.ExperienceAffiliate, UserDidLogIn)
 				end
-				if LUAUWEAVE_MODULE_GLOBALS_iIr_getJoinCodeResult ~= nil and not UserDidSignUp then
-					AuthenticatedVisitAttribution.attributeJoinLink(p1948.props.networking, Url, LUAUWEAVE_MODULE_GLOBALS_iIr_getJoinCodeResult, UserDidLogIn)
+				if LUAUWEAVE_MODULE_GLOBALS_iIs_getJoinCodeResult ~= nil and not UserDidSignUp then
+					AuthenticatedVisitAttribution.attributeJoinLink(p1948.props.networking, Url, LUAUWEAVE_MODULE_GLOBALS_iIs_getJoinCodeResult, UserDidLogIn)
 				end
 				if DeeplinkTelemetryCounters then
 					Default:logRobloxTelemetryCounter({
@@ -856389,7 +856413,7 @@ return table.freeze({
 			end
 			
 			function DeepLinkEventReceiver.init(p1948)
-				-- upvalues: Gbc (copy), FFlagEnableDeepLinkHistoryWithModalAPI (copy), IIs (copy), FFlagSignalsNavP3cEvents (copy), Default (copy), TelemetryConfigs (copy), FFlagNavigationCallbackParam (copy), FFlagSignalsNavPendingLock (copy), AppNavigationRegistry (copy), DQO (copy), IIA (copy), DeeplinkNavDurationLog (copy), PostAuthDeepLinkAvailableSignal (copy), PostAuthPendingLuaUrlAvailableSignal (copy), FFlagAppChatRefreshHistoryOnPush (copy), AaS (copy), FFlagEnableSquadDeeplinkWithChatId (copy), FFlagEnableAmpWizardDeepLink (copy)
+				-- upvalues: Gbc (copy), FFlagEnableDeepLinkHistoryWithModalAPI (copy), IIt (copy), FFlagSignalsNavP3cEvents (copy), Default (copy), TelemetryConfigs (copy), FFlagNavigationCallbackParam (copy), FFlagSignalsNavPendingLock (copy), AppNavigationRegistry (copy), DQO (copy), IIB (copy), DeeplinkNavDurationLog (copy), PostAuthDeepLinkAvailableSignal (copy), PostAuthPendingLuaUrlAvailableSignal (copy), FFlagAppChatRefreshHistoryOnPush (copy), AaS (copy), FFlagEnableSquadDeeplinkWithChatId (copy), FFlagEnableAmpWizardDeepLink (copy)
 				if Gbc then
 					p1948.widgetNavigationVersion = 0
 					p1948.widgetNavigationDisposed = false
@@ -856397,7 +856421,7 @@ return table.freeze({
 				p1948.loginTracking = { userDidLogIn = false, userDidSignUp = false }
 				
 				if FFlagEnableDeepLinkHistoryWithModalAPI then
-					p1948.deepLinkLuaHandlerStatusStore = IIs.DeepLinkLuaReceiverStatusStore(false)
+					p1948.deepLinkLuaHandlerStatusStore = IIt.DeepLinkLuaReceiverStatusStore(false)
 				end
 				if FFlagSignalsNavP3cEvents then
 					function p1948.processPendingDeepLink()
@@ -856415,7 +856439,7 @@ return table.freeze({
 				p1948:UpdateConnection()
 				
 				local function onPostAuthDeepLink(p1949)
-					-- upvalues: Gbc (upval), p1948 (copy), FFlagNavigationCallbackParam (upval), FFlagEnableDeepLinkHistoryWithModalAPI (upval), FFlagSignalsNavPendingLock (upval), AppNavigationRegistry (upval), FFlagSignalsNavP3cEvents (upval), DQO (upval), IIA (upval), Default (upval), TelemetryConfigs (upval), DeeplinkNavDurationLog (upval)
+					-- upvalues: Gbc (upval), p1948 (copy), FFlagNavigationCallbackParam (upval), FFlagEnableDeepLinkHistoryWithModalAPI (upval), FFlagSignalsNavPendingLock (upval), AppNavigationRegistry (upval), FFlagSignalsNavP3cEvents (upval), DQO (upval), IIB (upval), Default (upval), TelemetryConfigs (upval), DeeplinkNavDurationLog (upval)
 					if Gbc then
 						p1948.widgetNavigationVersion += 1
 					end
@@ -856429,7 +856453,7 @@ return table.freeze({
 					end
 					local IsNavigationLocked = if FFlagSignalsNavPendingLock then AppNavigationRegistry.isNavigationLocked(false) elseif FFlagSignalsNavP3cEvents then DQO.getIsNavigating(false) else p1948.props.navigationLocked
 					
-					if IIA and IsNavigationLocked then
+					if IIB and IsNavigationLocked then
 						p1948.pendingDeepLinkUrl = p1949.url
 						p1948.pendingResolvedHistory = if IsIsInAppReturn then p1949.resolvedHistory else nil
 						Default:logRobloxTelemetryCounter(TelemetryConfigs.DeepLinkPendingDueToNavigationLockConfig, 1)
@@ -856536,7 +856560,7 @@ return table.freeze({
 				end
 			end
 			function DeepLinkEventReceiver.didUpdate(p1948, p1949)
-				-- upvalues: Gbc (copy), FFlagSignalsNavP3cEvents (copy), getPagesSignature (copy), GBw (copy), IIA (copy), Default (copy), TelemetryConfigs (copy)
+				-- upvalues: Gbc (copy), FFlagSignalsNavP3cEvents (copy), getPagesSignature (copy), GBw (copy), IIB (copy), Default (copy), TelemetryConfigs (copy)
 				if Gbc and (p1949.localUserId ~= p1948.props.localUserId or p1949.userLoggedOut ~= p1948.props.userLoggedOut or not FFlagSignalsNavP3cEvents and getPagesSignature(p1949.currentHistory) ~= getPagesSignature(p1948.props.currentHistory)) then
 					p1948.widgetNavigationVersion += 1
 				end
@@ -856546,7 +856570,7 @@ return table.freeze({
 				end
 				p1948:UpdateConnection()
 				
-				if IIA and not FFlagSignalsNavP3cEvents and (p1949.navigationLocked and not p1948.props.navigationLocked and p1948.pendingDeepLinkUrl) then
+				if IIB and not FFlagSignalsNavP3cEvents and (p1949.navigationLocked and not p1948.props.navigationLocked and p1948.pendingDeepLinkUrl) then
 					local PendingDeepLinkUrl = p1948.pendingDeepLinkUrl
 					local PendingResolvedHistory = p1948.pendingResolvedHistory
 					p1948.pendingDeepLinkUrl = nil
@@ -856582,7 +856606,7 @@ return table.freeze({
 			end
 			
 			local MemoResult = RoactRoduxModule.connect(function(p1948, _)
-				-- upvalues: FFlagSignalsNavP3cEvents (copy), FFlagUseNavigationSelectors (copy), Selectors (copy), FZQ (copy), FZP (copy), FFlagUseSignalsForAuthenticationStatus (copy), GBY (copy), IIy (copy), Gbc (copy)
+				-- upvalues: FFlagSignalsNavP3cEvents (copy), FFlagUseNavigationSelectors (copy), Selectors (copy), FZQ (copy), FZP (copy), FFlagUseSignalsForAuthenticationStatus (copy), GBY (copy), IIz (copy), Gbc (copy)
 				return {
 					currentHistory = if FFlagSignalsNavP3cEvents then nil elseif FFlagUseNavigationSelectors then Selectors.selectLegacyHistory(p1948) else p1948.Navigation.history,
 					gameDetailsPeekViewState = if FZQ and FZP and p1948.GameDetailsPeekView then p1948.GameDetailsPeekView.viewState else nil,
@@ -856591,14 +856615,14 @@ return table.freeze({
 					userLoggedOut = if FFlagUseSignalsForAuthenticationStatus then nil else p1948.AuthenticationStatus.status == GBY.LOGGED_OUT,
 					username = if p1948.Users[p1948.LocalUserId] then p1948.Users[p1948.LocalUserId].name else nil,
 					navigationLocked = if FFlagSignalsNavP3cEvents then nil elseif FFlagUseNavigationSelectors then Selectors.selectNavigationLocked(p1948) else p1948.Navigation.lockNavigationActions,
-					localUserId = if IIy or Gbc then p1948.LocalUserId else nil
+					localUserId = if IIz or Gbc then p1948.LocalUserId else nil
 				}
 			end, function(Callback)
-				-- upvalues: FFlagTCUpdateProfileCTAButton (copy), IIx (copy), FRB (copy), Tbl1 (upval), HD (copy), Hho (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), EAG (copy), PeekViewState (copy), Ien (copy), EE (copy), IIt (copy), NavigateBackFunction (copy), StartFacialAgeEstimationFunction (copy), SocialUpsellType (copy), FZD (copy), AmpApiProvider (copy), EligibleForCommsAgeVerificationUpsellFeatureName (copy), SocialCommsRestrictionsNamespace (copy), AccessResponseEnum (copy), ShowFAESocialUpsellOverlayFunction (copy), UpsellComponent (copy), FFlagEnableAmpWizardDeepLink (copy), OpenAmpWizardContainer (ref), FNj (copy), FNi (copy), Ebv (copy), CqE (copy)
+				-- upvalues: FFlagTCUpdateProfileCTAButton (copy), IIy (copy), FRB (copy), Tbl1 (upval), HD (copy), Hho (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), EAG (copy), PeekViewState (copy), Ien (copy), EE (copy), IIu (copy), NavigateBackFunction (copy), StartFacialAgeEstimationFunction (copy), SocialUpsellType (copy), FZD (copy), AmpApiProvider (copy), EligibleForCommsAgeVerificationUpsellFeatureName (copy), SocialCommsRestrictionsNamespace (copy), AccessResponseEnum (copy), ShowFAESocialUpsellOverlayFunction (copy), UpsellComponent (copy), FFlagEnableAmpWizardDeepLink (copy), OpenAmpWizardContainer (ref), FNj (copy), FNi (copy), Ebv (copy), CqE (copy)
 				return {
 					RefreshProfilePlatformActionInfo = if FFlagTCUpdateProfileCTAButton then function(p1948, p1949)
-						-- upvalues: Callback (copy), IIx (upval)
-						return Callback(IIx(p1948, p1949))
+						-- upvalues: Callback (copy), IIy (upval)
+						return Callback(IIy(p1948, p1949))
 					end else nil,
 					CloseCentralOverlay = function()
 						-- upvalues: Callback (copy), FRB (upval)
@@ -856632,12 +856656,12 @@ return table.freeze({
 						return Callback(EE(p1948, p1949))
 					end,
 					NavigateIntoSquadLobbyIfExists = function(p1948, p1949)
-						-- upvalues: Callback (copy), IIt (upval)
-						return Callback(IIt(p1948, p1949))
+						-- upvalues: Callback (copy), IIu (upval)
+						return Callback(IIu(p1948, p1949))
 					end,
 					NavigateIntoFAE = function(p1948)
 						-- upvalues: FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), Callback (copy), NavigateBackFunction (upval), StartFacialAgeEstimationFunction (upval), SocialUpsellType (upval)
-						local function v136980()
+						local function v136984()
 							-- upvalues: FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), Callback (upval), NavigateBackFunction (upval)
 							if FFlagSignalsNavP3Dispatch then
 								NavigationCommands.back()
@@ -856648,7 +856672,7 @@ return table.freeze({
 							end
 						end
 						
-						return Callback(StartFacialAgeEstimationFunction(SocialUpsellType.FacialAgeEstimation .. (p1948 or ""), v136980, v136980, p1948))
+						return Callback(StartFacialAgeEstimationFunction(SocialUpsellType.FacialAgeEstimation .. (p1948 or ""), v136984, v136984, p1948))
 					end,
 					NavigateIntoOdpFlow = function(p1948)
 						-- upvalues: Callback (copy), FZD (upval)
@@ -856711,27 +856735,27 @@ return table.freeze({
 				loggingProtocol = AppLogging,
 				networking = EzC,
 				sessionService = AppSessionService,
-				shareLinksAnalytics = IIu,
-				socialProfileShareAnalytics = IIw
+				shareLinksAnalytics = IIv,
+				socialProfileShareAnalytics = IIx
 			})((UniversalAppPolicy.connect(function(p1948)
-				-- upvalues: IIy (copy)
+				-- upvalues: IIz (copy)
 				return {
 					getCanSeeChatTab = p1948.getCanSeeChatTab,
-					getWebViewSupport = if IIy then p1948.getWebViewSupport else nil,
-					getEnableProfileQrCode = if IIy then p1948.getEnableProfileQrCode else nil,
-					getCanRenderTransferOnProfile = if IIy then p1948.getCanRenderTransferOnProfile else nil
+					getWebViewSupport = if IIz then p1948.getWebViewSupport else nil,
+					getEnableProfileQrCode = if IIz then p1948.getEnableProfileQrCode else nil,
+					getCanRenderTransferOnProfile = if IIz then p1948.getCanRenderTransferOnProfile else nil
 				}
 			end)(MemoResult)))
 			
-			local function v136898(p1948)
+			local function v136902(p1948)
 				-- upvalues: UseSetDrawerVisible (ref), CryoModule (copy), RoactModule (copy), v648 (ref)
 				return RoactModule.createElement(v648, (CryoModule.Dictionary.join(p1948, { setDrawerVisible = UseSetDrawerVisible() })))
 			end
 			
-			return if EbM then v136898 else v648
+			return if EbM then v136902 else v648
 		end
 		
-		function Tbl1.iID()
+		function Tbl1.iIE()
 			-- upvalues: Tbl1 (ref)
 			local Players = game:GetService("Players")
 			local Hbc = Tbl1.loadModule("hbc")
@@ -856754,14 +856778,14 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iIC()
+		function Tbl1.iID()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local RoactModule = require(CorePackages.Packages.Roact)
 			local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 			local EzO = Tbl1.loadModule("ezO")
 			local Hba = Tbl1.loadModule("hba")
-			local IID = Tbl1.loadModule("iID")
+			local IIE = Tbl1.loadModule("iIE")
 			local HaZ = Tbl1.loadModule("haZ")
 			local EzC = Tbl1.loadModule("ezC")
 			local RoactServices = Tbl1.loadModule("evT").RoactServices
@@ -856830,11 +856854,11 @@ return table.freeze({
 			end
 			
 			return RoactRoduxModule.connect(nil, function(Callback)
-				-- upvalues: IID (copy), HaZ (copy), Hba (copy), Hbi (copy)
+				-- upvalues: IIE (copy), HaZ (copy), Hba (copy), Hbi (copy)
 				return {
 					nativePurchaseFinished = function(_, p1947, p1948)
-						-- upvalues: Callback (copy), IID (upval)
-						return Callback(IID(p1947, p1948))
+						-- upvalues: Callback (copy), IIE (upval)
+						return Callback(IIE(p1947, p1948))
 					end,
 					nativePurchaseFinishedWithNetwork = function(p1947, _, p1948, p1949, p1950)
 						-- upvalues: HaZ (upval), Callback (copy), Hba (upval), Hbi (upval)
@@ -856848,7 +856872,7 @@ return table.freeze({
 			end)((RoactServices.connect({ networking = EzC })(MarketplaceServiceEventReciever)))
 		end
 		
-		function Tbl1.iIF()
+		function Tbl1.iIG()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local CoreGui = game:GetService("CoreGui")
@@ -856886,7 +856910,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iIE()
+		function Tbl1.iIF()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local RoactModule = require(CorePackages.Packages.Roact)
@@ -856897,7 +856921,7 @@ return table.freeze({
 			local AppUserGameSettings = Tbl1.loadModule("evU").AppUserGameSettings
 			local CjY = Tbl1.loadModule("cjY")
 			local EzO = Tbl1.loadModule("ezO")
-			local IIF = Tbl1.loadModule("iIF")
+			local IIG = Tbl1.loadModule("iIG")
 			local FullscreenEventReceiver = RoactModule.PureComponent:extend("FullscreenEventReceiver")
 			
 			function FullscreenEventReceiver.init(p1947)
@@ -856916,13 +856940,13 @@ return table.freeze({
 			end
 			
 			function FullscreenEventReceiver.render(p1947)
-				-- upvalues: CjY (copy), RoactModule (copy), EzO (copy), IIF (copy)
+				-- upvalues: CjY (copy), RoactModule (copy), EzO (copy), IIG (copy)
 				return RoactModule.createFragment({
 					EventConnector = RoactModule.createElement(EzO, {
 						event = p1947.props.appUserGameSettings.FullscreenChanged,
 						callback = p1947.onFullscreenChanged
 					}),
-					ExitFullscreenToast = p1947.props.preferredInputRef and p1947.props.preferredInputRef.current == CjY.Input.Pointer and (p1947.state.fullscreenEnabled and RoactModule.createElement(IIF))
+					ExitFullscreenToast = p1947.props.preferredInputRef and p1947.props.preferredInputRef.current == CjY.Input.Pointer and (p1947.state.fullscreenEnabled and RoactModule.createElement(IIG))
 				})
 			end
 			
@@ -856950,7 +856974,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iIG()
+		function Tbl1.iIH()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local LocalStorageKey = Tbl1.loadModule("dQL").Enums.LocalStorageKey
@@ -856997,12 +857021,12 @@ return table.freeze({
 			end)(DisplayNameEventReceiver)
 		end
 		
-		function Tbl1.iII()
+		function Tbl1.iIJ()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("cDu"))
 		end
 		
-		function Tbl1.iIH()
+		function Tbl1.iII()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local RoactModule = require(CorePackages.Packages.Roact)
@@ -857011,9 +857035,9 @@ return table.freeze({
 			local VT = Tbl1.loadModule("vT")
 			local FFlagShowRequestsInCarouselForAllUsers = VT.FFlagShowRequestsInCarouselForAllUsers
 			local FFlagFriendsStoresRealtimeListener = VT.FFlagFriendsStoresRealtimeListener
-			local III = Tbl1.loadModule("iII")
-			local FriendsRequestsStore = III.FriendsRequestsStore
-			local UnseenRequestsStore = III.UnseenRequestsStore
+			local IIJ = Tbl1.loadModule("iIJ")
+			local FriendsRequestsStore = IIJ.FriendsRequestsStore
+			local UnseenRequestsStore = IIJ.UnseenRequestsStore
 			local config = { Created = 1, Deleted = 2, RequestSent = 3 }
 			
 			local function _(p1947)
@@ -857098,16 +857122,16 @@ return table.freeze({
 			end)(FriendRequestsEventReceiver)
 		end
 		
-		function Tbl1.iIK()
+		function Tbl1.iIL()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("fGt"))
 		end
 		
-		function Tbl1.iIJ()
+		function Tbl1.iIK()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
 			local UseDispatchFunction = Tbl1.loadModule("dRY").Hooks.RoactRodux.useDispatch
-			local OpenProfileQRCodePageBridge = Tbl1.loadModule("iIK").OpenProfileQRCodePageBridge
+			local OpenProfileQRCodePageBridge = Tbl1.loadModule("iIL").OpenProfileQRCodePageBridge
 			local EBc = Tbl1.loadModule("eBc")
 			
 			return function()
@@ -857130,13 +857154,13 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iIL()
+		function Tbl1.iIM()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
 			local CryoModule = require(CorePackages.Packages.Cryo)
 			local UseDispatchFunction = Tbl1.loadModule("dRY").Hooks.RoactRodux.useDispatch
-			local PymkNavigationBridge = Tbl1.loadModule("iIK").PymkNavigationBridge
+			local PymkNavigationBridge = Tbl1.loadModule("iIL").PymkNavigationBridge
 			local EAo = Tbl1.loadModule("eAo")
 			local FQn = Tbl1.loadModule("fQn")
 			
@@ -857167,7 +857191,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iIN()
+		function Tbl1.iIO()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local RoactModule = require(CorePackages.Packages.Roact)
@@ -857233,7 +857257,7 @@ return table.freeze({
 				if FocusedTextBox then
 					FocusedTextBox:ReleaseFocus()
 				end
-				local function v137087(p1948)
+				local function v137091(p1948)
 					-- upvalues: RoactModule (upval), InteractiveAlert (upval), Message (copy), ButtonType (upval), LogoutCallback (copy), p1947 (copy), Hby (upval), DLT (upval), LockOut (copy)
 					return RoactModule.createElement(Hby, {
 						ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
@@ -857268,8 +857292,8 @@ return table.freeze({
 					alertTitle = "CommonUI.Messages.Label.Alert",
 					buttonText = if LockOut then "Application.Logout.Action.Logout" else "CommonUI.Messages.Action.OK"
 				})(function(p1948)
-					-- upvalues: v137087 (copy)
-					return v137087(p1948)
+					-- upvalues: v137091 (copy)
+					return v137091(p1948)
 				end)
 			end
 			
@@ -857322,7 +857346,7 @@ return table.freeze({
 			end)(AntiAddictionPrompt))))
 		end
 		
-		function Tbl1.iIM()
+		function Tbl1.iIN()
 			-- upvalues: Tbl1 (ref)
 			local CoreGui = game:GetService("CoreGui")
 			local CorePackages = game:GetService("CorePackages")
@@ -857330,11 +857354,11 @@ return table.freeze({
 			local MemStorageService = game:GetService("MemStorageService")
 			local RunService = game:GetService("RunService")
 			local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
-			local IHB = Tbl1.loadModule("iHB")
-			local HttpRequests = IHB.HttpRequests
-			local Constants = IHB.Constants
-			local GetFFlagScreenTimeSignalRFunction = IHB.GetFFlagScreenTimeSignalR
-			local Utils = IHB.Utils
+			local IHC = Tbl1.loadModule("iHC")
+			local HttpRequests = IHC.HttpRequests
+			local Constants = IHC.Constants
+			local GetFFlagScreenTimeSignalRFunction = IHC.GetFFlagScreenTimeSignalR
+			local Utils = IHC.Utils
 			local RoactModule = require(CorePackages.Packages.Roact)
 			local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 			local Logging = Tbl1.loadModule("ckb").Logging
@@ -857342,7 +857366,7 @@ return table.freeze({
 			local EzC = Tbl1.loadModule("ezC")
 			local AppGuiService = Tbl1.loadModule("evU").AppGuiService
 			local FMO = Tbl1.loadModule("fMO")
-			local IIN = Tbl1.loadModule("iIN")
+			local IIO = Tbl1.loadModule("iIO")
 			local GBX = Tbl1.loadModule("gBX")
 			local GCe = Tbl1.loadModule("gCe")
 			local Hby = Tbl1.loadModule("hby")
@@ -857512,7 +857536,7 @@ return table.freeze({
 			end
 			
 			function ScreenTimeEventReceiver.render(p1948)
-				-- upvalues: RoactModule (copy), CoreGui (copy), Hby (copy), DLT (copy), Toast (copy), IIN (copy), EAe (copy)
+				-- upvalues: RoactModule (copy), CoreGui (copy), Hby (copy), DLT (copy), Toast (copy), IIO (copy), EAe (copy)
 				local Element = nil
 				
 				if p1948.state.promptsCount > 0 then
@@ -857531,7 +857555,7 @@ return table.freeze({
 							})
 						})
 					}) else RoactModule.createElement(RoactModule.Portal, { target = CoreGui }, {
-						["prompt:" .. Id] = RoactModule.createElement(IIN, {
+						["prompt:" .. Id] = RoactModule.createElement(IIO, {
 							okCallback = p1948.ok,
 							logoutCallback = p1948.ok,
 							message = Text,
@@ -857543,9 +857567,9 @@ return table.freeze({
 					Element = EAe({
 						heartbeatConsecutiveFailureMessage = "Feature.Screentime.Description.HeartbeatConsecutiveFailure"
 					})(function(p1949)
-						-- upvalues: RoactModule (upval), CoreGui (upval), IIN (upval), p1948 (copy)
+						-- upvalues: RoactModule (upval), CoreGui (upval), IIO (upval), p1948 (copy)
 						return RoactModule.createElement(RoactModule.Portal, { target = CoreGui }, {
-							hearbeatFailurePrompt = RoactModule.createElement(IIN, {
+							hearbeatFailurePrompt = RoactModule.createElement(IIO, {
 								lockOut = true,
 								logoutCallback = p1948.heartbeatConsecutiveFailureLogoutCallback,
 								message = p1949.heartbeatConsecutiveFailureMessage
@@ -857573,7 +857597,7 @@ return table.freeze({
 			end)(ScreenTimeEventReceiver)))
 		end
 		
-		function Tbl1.iIO()
+		function Tbl1.iIP()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -857661,7 +857685,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iIQ()
+		function Tbl1.iIR()
 			-- upvalues: Tbl1 (ref)
 			local GetFriendsActiveGamesPlaceIdsFromUsersPresenceFunction = Tbl1.loadModule("cqU").Utils.getFriendsActiveGamesPlaceIdsFromUsersPresence
 			local ApiFetchGamesDataByPlaceIdsFunction = Tbl1.loadModule("dNr").GamesByPlaceId.ApiFetchGamesDataByPlaceIds
@@ -857683,13 +857707,13 @@ return table.freeze({
 			return game:DefineFastFlag("PresenceRefetchMissingFriendCountsAsOffline", false)
 		end
 		
-		function Tbl1.iIR()
+		function Tbl1.iIS()
 			-- upvalues: Tbl1 (ref)
 			local HttpService = game:GetService("HttpService")
 			local Players = game:GetService("Players")
 			local TelemetryService = game:GetService("TelemetryService")
-			local IIS = Tbl1.loadModule("PresenceRefetchTelemetryExpectedComparisonsPerHour")
-			local IIT = Tbl1.loadModule("PresenceRefetchMissingFriendCountsAsOffline")
+			local IIT = Tbl1.loadModule("PresenceRefetchTelemetryExpectedComparisonsPerHour")
+			local IIU = Tbl1.loadModule("PresenceRefetchMissingFriendCountsAsOffline")
 			local PresenceRefetchTelemetryThrottleHundredthsPercent = game:DefineFastInt("PresenceRefetchTelemetryThrottleHundredthsPercent", 10000)
 			local config = {
 				eventName = "PresenceRefetchComparison",
@@ -857774,7 +857798,7 @@ return table.freeze({
 			end
 			
 			local function countMismatchKinds(List, Input)
-				-- upvalues: IIT (copy)
+				-- upvalues: IIU (copy)
 				local t = {}
 				
 				for _, value in List do
@@ -857796,7 +857820,7 @@ return table.freeze({
 				end
 				for _, Credentials in List do
 					if not t165[Credentials.userId] then
-						if not IIT then
+						if not IIU then
 							Count += 1
 						elseif Credentials.userPresenceType ~= "Offline" then
 							Count += 1
@@ -857810,21 +857834,21 @@ return table.freeze({
 			Module.__index = Module
 			
 			function Module.new(p1948)
-				-- upvalues: IIS (copy), TelemetryService (copy), Players (copy), Module (copy)
-				local P46124 = p1948 or {}
+				-- upvalues: IIT (copy), TelemetryService (copy), Players (copy), Module (copy)
+				local P46125 = p1948 or {}
 				
 				return (setmetatable({
 					_pendingTask = nil,
 					_started = false,
-					_expectedComparisonsPerHour = P46124.expectedComparisonsPerHour or IIS,
-					_random = P46124.random or math.random,
-					_delay = P46124.delay or task.delay,
-					_cancel = P46124.cancel or task.cancel,
-					_nowMs = P46124.nowMs or function()
+					_expectedComparisonsPerHour = P46125.expectedComparisonsPerHour or IIT,
+					_random = P46125.random or math.random,
+					_delay = P46125.delay or task.delay,
+					_cancel = P46125.cancel or task.cancel,
+					_nowMs = P46125.nowMs or function()
 						return DateTime.now().UnixTimestampMillis
 					end,
-					_telemetryService = P46124.telemetryService or TelemetryService,
-					_getUserId = P46124.getUserId or function()
+					_telemetryService = P46125.telemetryService or TelemetryService,
+					_getUserId = P46125.getUserId or function()
 						-- upvalues: Players (upval)
 						local LocalPlayer = Players.LocalPlayer
 						
@@ -857947,12 +857971,12 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iIU()
+		function Tbl1.iIV()
 			-- upvalues: Tbl1 (ref)
 			return Tbl1.loadModule("PresenceRefetchTelemetryRequestId")
 		end
 		
-		function Tbl1.iIP()
+		function Tbl1.iIQ()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local TelemetryService = game:GetService("TelemetryService")
@@ -857961,18 +857985,18 @@ return table.freeze({
 			local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 			local Llama = require(CorePackages.Packages.LuaSocialLibrariesDeps).llama
 			local DLT = Tbl1.loadModule("dLT")
-			local IIQ = Tbl1.loadModule("iIQ")
+			local IIR = Tbl1.loadModule("iIR")
 			local SetUserPresencesFunction = Tbl1.loadModule("cqU").Thunks.SetUserPresences
 			local EvX = Tbl1.loadModule("evX")
 			local EvY = Tbl1.loadModule("evY")
-			local IIR = Tbl1.loadModule("iIR")
-			local IGg = Tbl1.loadModule("iGg")
+			local IIS = Tbl1.loadModule("iIS")
+			local IGh = Tbl1.loadModule("iGh")
 			local CqE = Tbl1.loadModule("cqE")
 			local NetworkStatus = CqE.RoduxNetworking.Enum.NetworkStatus
 			local NetworkingPresence = CqE.NetworkingPresence
 			local Ioh = Tbl1.loadModule("ioh")
-			local FireFriendsSortFeRtnMessageReceivedFunction = Tbl1.loadModule("iHV").Analytics.fireFriendsSortFeRtnMessageReceived
-			local IIU = Tbl1.loadModule("iIU")
+			local FireFriendsSortFeRtnMessageReceivedFunction = Tbl1.loadModule("iHW").Analytics.fireFriendsSortFeRtnMessageReceived
+			local IIV = Tbl1.loadModule("iIV")
 			local AppAppLifecycleObserverService = Tbl1.loadModule("evU").AppAppLifecycleObserverService
 			local PresencePropagationDelayMetricName = game:DefineFastString("PresencePropagationDelayMetricName", "PresencePropagationDelay")
 			local FFlagFriendsSignalMigrationTelemetry = Tbl1.loadModule("vT").FFlagFriendsSignalMigrationTelemetry
@@ -858002,15 +858026,15 @@ return table.freeze({
 			local PresenceEventReceiver = RoactModule.PureComponent:extend("PresenceEventReceiver")
 			PresenceEventReceiver.defaultProps = {
 				networkImpl = CqE.networkImpl,
-				presenceRefetchTelemetryService = IIR.get()
+				presenceRefetchTelemetryService = IIS.get()
 			}
 			
 			function PresenceEventReceiver.init(p1948)
-				-- upvalues: IGg (copy), Llama (copy), DLT (copy), Ioh (copy), PresencePropagationDelayMetricName (copy)
+				-- upvalues: IGh (copy), Llama (copy), DLT (copy), Ioh (copy), PresencePropagationDelayMetricName (copy)
 				local RobloxEventReceiver = p1948.props.RobloxEventReceiver
 				local Analytics = p1948.props.analytics
 				local EventIngestService = p1948.props.eventIngestService
-				p1948._experienceEventReceiver = IGg.new()
+				p1948._experienceEventReceiver = IGh.new()
 				p1948._isAppBackgrounded = false
 				p1948._wasRealtimeDisconnected = false
 				p1948._staleUsers = {}
@@ -858141,17 +858165,17 @@ return table.freeze({
 			end
 			
 			function PresenceEventReceiver.didMount(p1949)
-				-- upvalues: GetResult (copy), IIU (copy), IIR (copy)
+				-- upvalues: GetResult (copy), IIV (copy), IIS (copy)
 				local PresenceRefetchTelemetryService = p1949.props.presenceRefetchTelemetryService
 				local SubscribeResult = PresenceRefetchTelemetryService:subscribe(function()
-					-- upvalues: p1949 (copy), GetResult (upval), PresenceRefetchTelemetryService (copy), IIU (upval), IIR (upval)
+					-- upvalues: p1949 (copy), GetResult (upval), PresenceRefetchTelemetryService (copy), IIV (upval), IIS (upval)
 					if not p1949.state.inExperience and not p1949._isAppBackgrounded and not p1949._presenceComparisonPending then
 						p1949._presenceComparisonPending = true
 						local FetchedFriendIds = GetResult._getFetchedFriendIds()
 						local SnapshotPresencesResult = PresenceRefetchTelemetryService:snapshotPresences(GetResult._getCachedFriendsPresences())
-						GetResult._fetchOnlineFriendsAsync(if IIU then true else nil):andThen(function()
-							-- upvalues: PresenceRefetchTelemetryService (upval), GetResult (upval), SnapshotPresencesResult (copy), IIR (upval), FetchedFriendIds (copy), p1949 (upval)
-							PresenceRefetchTelemetryService:reportComparison(SnapshotPresencesResult, PresenceRefetchTelemetryService:snapshotPresences(GetResult._getCachedFriendsPresences()), IIR.countKnownFriendsUnion(FetchedFriendIds, GetResult._getFetchedFriendIds()))
+						GetResult._fetchOnlineFriendsAsync(if IIV then true else nil):andThen(function()
+							-- upvalues: PresenceRefetchTelemetryService (upval), GetResult (upval), SnapshotPresencesResult (copy), IIS (upval), FetchedFriendIds (copy), p1949 (upval)
+							PresenceRefetchTelemetryService:reportComparison(SnapshotPresencesResult, PresenceRefetchTelemetryService:snapshotPresences(GetResult._getCachedFriendsPresences()), IIS.countKnownFriendsUnion(FetchedFriendIds, GetResult._getFetchedFriendIds()))
 							p1949._presenceComparisonPending = false
 						end):catch(function()
 							-- upvalues: p1949 (upval)
@@ -858210,7 +858234,7 @@ return table.freeze({
 				end
 			end
 			
-			local function v137204(p1950, StaleUsers)
+			local function v137208(p1950, StaleUsers)
 				-- upvalues: config2 (copy), Llama (copy)
 				local Data = p1950 and p1950.data or {}
 				local t = {}
@@ -858243,10 +858267,10 @@ return table.freeze({
 			end
 			
 			function PresenceEventReceiver.refetchOnlineFriendsAndReconcileStaleUsers(p1951)
-				-- upvalues: v137204 (copy), TelemetryService (copy), config1 (copy), config (copy)
+				-- upvalues: v137208 (copy), TelemetryService (copy), config1 (copy), config (copy)
 				p1951.props.refetchOnlineFriends():andThen(function(Result)
-					-- upvalues: v137204 (upval), p1951 (copy)
-					local v648 = v137204(Result, p1951._staleUsers)
+					-- upvalues: v137208 (upval), p1951 (copy)
+					local v648 = v137208(Result, p1951._staleUsers)
 					p1951.props.setUserPresences(v648)
 					p1951.props.updateActivePresenceGamesDetails(p1951.props.networkImpl, v648)
 					p1951._staleUsers = {}
@@ -858290,7 +858314,7 @@ return table.freeze({
 			local v648 = RoactRoduxModule.connect(function(p1951, _)
 				return { localUserId = p1951.LocalUserId }
 			end, function(Callback)
-				-- upvalues: Llama (copy), NetworkingPresence (copy), NetworkStatus (copy), SetUserPresencesFunction (copy), IIQ (copy)
+				-- upvalues: Llama (copy), NetworkingPresence (copy), NetworkStatus (copy), SetUserPresencesFunction (copy), IIR (copy)
 				return {
 					updateUserPresences = function(p1951)
 						-- upvalues: Callback (copy), Llama (upval), NetworkingPresence (upval), NetworkStatus (upval), SetUserPresencesFunction (upval)
@@ -858316,8 +858340,8 @@ return table.freeze({
 						Callback(SetUserPresencesFunction(p1951))
 					end,
 					updateActivePresenceGamesDetails = function(p1951, p1952)
-						-- upvalues: Callback (copy), IIQ (upval)
-						Callback(IIQ(p1951, p1952))
+						-- upvalues: Callback (copy), IIR (upval)
+						Callback(IIR(p1951, p1952))
 					end
 				}
 			end)((RoactServices.connect({
@@ -858336,7 +858360,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iIX()
+		function Tbl1.iIY()
 			-- upvalues: Tbl1 (ref)
 			local EoW = Tbl1.loadModule("eoW")
 			
@@ -858348,21 +858372,21 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iIW()
+		function Tbl1.iIX()
 			-- upvalues: Tbl1 (ref)
 			local Logging = Tbl1.loadModule("ckb").Logging
 			local Ezx = Tbl1.loadModule("ezx")
-			local IIX = Tbl1.loadModule("iIX")
+			local IIY = Tbl1.loadModule("iIY")
 			local DOI = Tbl1.loadModule("dOI")
 			
 			return function(p1951, p1952: string)
-				-- upvalues: IIX (copy), DOI (copy), Logging (copy), Ezx (copy)
+				-- upvalues: IIY (copy), DOI (copy), Logging (copy), Ezx (copy)
 				if type(p1952) ~= "string" then
 					error("ApiFetchGameIsFavorite thunk expects universeId to be a string")
 				end
 				return function(p1953)
-					-- upvalues: IIX (upval), p1951 (copy), p1952 (copy), DOI (upval), Logging (upval), Ezx (upval)
-					return IIX(p1951, p1952):andThen(function(Result)
+					-- upvalues: IIY (upval), p1951 (copy), p1952 (copy), DOI (upval), Logging (upval), Ezx (upval)
+					return IIY(p1951, p1952):andThen(function(Result)
 						-- upvalues: p1953 (copy), DOI (upval), p1952 (upval), Logging (upval), Ezx (upval)
 						local ResponseBody = Result.responseBody
 						
@@ -858380,7 +858404,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iIZ()
+		function Tbl1.iJa()
 			-- upvalues: Tbl1 (ref)
 			local EoW = Tbl1.loadModule("eoW")
 			
@@ -858393,24 +858417,24 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iIY()
+		function Tbl1.iIZ()
 			-- upvalues: Tbl1 (ref)
 			local Logging = Tbl1.loadModule("ckb").Logging
 			local Ezx = Tbl1.loadModule("ezx")
 			local PerformFetch = Tbl1.loadModule("dMl").PerformFetch
-			local IIZ = Tbl1.loadModule("iIZ")
+			local IJa = Tbl1.loadModule("iJa")
 			local DNv = Tbl1.loadModule("dNv")
 			local DNy = Tbl1.loadModule("dNy")
 			local DNz = Tbl1.loadModule("dNz")
 			
 			return function(p1951, Text: string)
-				-- upvalues: PerformFetch (copy), IIZ (copy), DNv (copy), DNy (copy), DNz (copy), Ezx (copy), Logging (copy)
+				-- upvalues: PerformFetch (copy), IJa (copy), DNv (copy), DNy (copy), DNz (copy), Ezx (copy), Logging (copy)
 				if type(Text) ~= "string" then
 					error("ApiFetchGameFollowingStatus thunk expects universeId to be a string")
 				end
 				return PerformFetch.Single("ApiFetchGameFollowingStatus" .. Text, function(p1952)
-					-- upvalues: IIZ (upval), p1951 (copy), Text (copy), DNv (upval), DNy (upval), DNz (upval), Ezx (upval), Logging (upval)
-					return IIZ(p1951, p1952:getState().LocalUserId, Text):andThen(function(Result)
+					-- upvalues: IJa (upval), p1951 (copy), Text (copy), DNv (upval), DNy (upval), DNz (upval), Ezx (upval), Logging (upval)
+					return IJa(p1951, p1952:getState().LocalUserId, Text):andThen(function(Result)
 						-- upvalues: p1952 (copy), DNv (upval), Text (upval), DNy (upval), DNz (upval), Ezx (upval), Logging (upval)
 						local ResponseBody = Result.responseBody
 						
@@ -858431,7 +858455,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iIV()
+		function Tbl1.iIW()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local RoactModule = require(CorePackages.Packages.Roact)
@@ -858440,8 +858464,8 @@ return table.freeze({
 			local MessageBus = Tbl1.loadModule("gCg").MessageBus
 			local TModule = require(CorePackages.Packages.t)
 			local EzC = Tbl1.loadModule("ezC")
-			local IIW = Tbl1.loadModule("iIW")
-			local IIY = Tbl1.loadModule("iIY")
+			local IIX = Tbl1.loadModule("iIX")
+			local IIZ = Tbl1.loadModule("iIZ")
 			local Eml = Tbl1.loadModule("eml")
 			local ReturnFromGameReceiver = RoactModule.PureComponent:extend("ReturnFromGameReceiver")
 			
@@ -858483,28 +858507,28 @@ return table.freeze({
 			return RoactRoduxModule.connect(function(p1951)
 				return { gameDetails = p1951.GameDetails }
 			end, function(Callback)
-				-- upvalues: IIW (copy), IIY (copy)
+				-- upvalues: IIX (copy), IIZ (copy)
 				return {
 					fetchFavoriteAndFollowingData = function(p1951, p1952)
-						-- upvalues: Callback (copy), IIW (upval), IIY (upval)
-						Callback(IIW(p1951, p1952))
-						Callback(IIY(p1951, p1952))
+						-- upvalues: Callback (copy), IIX (upval), IIZ (upval)
+						Callback(IIX(p1951, p1952))
+						Callback(IIZ(p1951, p1952))
 					end
 				}
 			end)((RoactServices.connect({ networking = EzC })(ReturnFromGameReceiver)))
 		end
 		
-		function Tbl1.iJa()
+		function Tbl1.iJb()
 			-- upvalues: Tbl1 (ref)
 			return Tbl1.loadModule("hLx")
 		end
 		
-		function Tbl1.iJe()
+		function Tbl1.iJf()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("bmu"))
 		end
 		
-		function Tbl1.iJf()
+		function Tbl1.iJg()
 			-- upvalues: Tbl1 (ref)
 			local ClJ = Tbl1.loadModule("clJ")
 			local HIe = Tbl1.loadModule("hIe")
@@ -858531,7 +858555,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iJh()
+		function Tbl1.iJi()
 			local BindableEvent = Instance.new("BindableEvent")
 			
 			return {
@@ -858543,18 +858567,18 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iJg()
+		function Tbl1.iJh()
 			-- upvalues: Tbl1 (ref)
 			local CnI = Tbl1.loadModule("cnI")
-			local IJh = Tbl1.loadModule("iJh")
+			local IJi = Tbl1.loadModule("iJi")
 			local UseExternalEventFunction = Tbl1.loadModule("frs").Hooks.useExternalEvent
 			local UseStateFunction = CnI.useState
 			local UseCallbackFunction = CnI.useCallback
 			
 			return function(p1951)
-				-- upvalues: UseStateFunction (copy), UseExternalEventFunction (copy), IJh (copy), UseCallbackFunction (copy)
+				-- upvalues: UseStateFunction (copy), UseExternalEventFunction (copy), IJi (copy), UseCallbackFunction (copy)
 				local UseStateResult, UseStateResult2 = UseStateFunction(p1951 or false)
-				UseExternalEventFunction(IJh.BindableEvent.Event, function(p1952)
+				UseExternalEventFunction(IJi.BindableEvent.Event, function(p1952)
 					-- upvalues: UseStateResult (copy), UseStateResult2 (copy)
 					if p1952 ~= UseStateResult then
 						UseStateResult2(p1952)
@@ -858568,7 +858592,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iJd()
+		function Tbl1.iJe()
 			-- upvalues: Tbl1 (ref)
 			local CnI = Tbl1.loadModule("cnI")
 			local HHD = Tbl1.loadModule("hHD")
@@ -858577,26 +858601,26 @@ return table.freeze({
 			local UseSignalStateFunction = Tbl1.loadModule("frI").useSignalState
 			local LoginStatus = Tbl1.loadModule("Hy").LoginStatus
 			local FFlagUseSignalsForAuthenticationStatus = Tbl1.loadModule("HB").FFlagUseSignalsForAuthenticationStatus
-			local GetAuthenticationStatusStore = if FFlagUseSignalsForAuthenticationStatus then Tbl1.loadModule("iJe").GetAuthenticationStatusStore else nil
+			local GetAuthenticationStatusStore = if FFlagUseSignalsForAuthenticationStatus then Tbl1.loadModule("iJf").GetAuthenticationStatusStore else nil
 			local CoA = Tbl1.loadModule("coA")
 			local HQY = Tbl1.loadModule("hQY")
 			local IaE = Tbl1.loadModule("iaE")
 			local UsePreviousFunction = Tbl1.loadModule("frs").Hooks.usePrevious
 			local FrH = Tbl1.loadModule("frH")
-			local IJf = Tbl1.loadModule("iJf")
+			local IJg = Tbl1.loadModule("iJg")
 			local Cnz = Tbl1.loadModule("cnz")
 			local FrJ = Tbl1.loadModule("frJ")
 			local Ckh = Tbl1.loadModule("AppChatUseSignalsForChatSettings2")
 			local Cko = Tbl1.loadModule("cko")
 			local CqA = Tbl1.loadModule("cqA")
-			local IJg = Tbl1.loadModule("iJg")
+			local IJh = Tbl1.loadModule("iJh")
 			local HUi = Tbl1.loadModule("DebugAppChat")
 			local FFlagEnableAEGIS2AppChatConversationBanner = Tbl1.loadModule("HB").FFlagEnableAEGIS2AppChatConversationBanner
 			local FStringAEGIS2AppChatAgeVerifiedRealtimeNamespace = Tbl1.loadModule("HB").FStringAEGIS2AppChatAgeVerifiedRealtimeNamespace
 			local AppChatAccountSettingsEventReceiver = Tbl1.loadModule("cms"):new("AppChatAccountSettingsEventReceiver")
 			
 			return function(p1951)
-				-- upvalues: UseDispatchFunction (copy), HQY (copy), FFlagUseSignalsForAuthenticationStatus (copy), UseSignalStateFunction (copy), GetAuthenticationStatusStore (copy), LoginStatus (copy), UseSelectorFunction (copy), HUi (copy), IaE (copy), AppChatAccountSettingsEventReceiver (copy), CnI (copy), CoA (copy), IJg (copy), FrH (copy), Ckh (copy), FrJ (copy), Cnz (copy), UsePreviousFunction (copy), IJf (copy), HHD (copy), Cko (copy), FFlagEnableAEGIS2AppChatConversationBanner (copy), CqA (copy), FStringAEGIS2AppChatAgeVerifiedRealtimeNamespace (copy)
+				-- upvalues: UseDispatchFunction (copy), HQY (copy), FFlagUseSignalsForAuthenticationStatus (copy), UseSignalStateFunction (copy), GetAuthenticationStatusStore (copy), LoginStatus (copy), UseSelectorFunction (copy), HUi (copy), IaE (copy), AppChatAccountSettingsEventReceiver (copy), CnI (copy), CoA (copy), IJh (copy), FrH (copy), Ckh (copy), FrJ (copy), Cnz (copy), UsePreviousFunction (copy), IJg (copy), HHD (copy), Cko (copy), FFlagEnableAEGIS2AppChatConversationBanner (copy), CqA (copy), FStringAEGIS2AppChatAgeVerifiedRealtimeNamespace (copy)
 				local UseDispatchResult = UseDispatchFunction()
 				local HQYResult = HQY()
 				local IsUseSignalStateResultMatch = if FFlagUseSignalsForAuthenticationStatus then UseSignalStateFunction(GetAuthenticationStatusStore(false).getStatus) == LoginStatus.LOGGED_IN else UseSelectorFunction(function(p1952): boolean
@@ -858621,7 +858645,7 @@ return table.freeze({
 						AppChatAccountSettingsEventReceiver:info("Finished fetching chat metadata. Determined isChatEnabled as {}", Result)
 					end)
 				end, { UseDispatchResult })
-				local IJgResult = IJg()
+				local IJhResult = IJh()
 				CnI.useEffect(function()
 					-- upvalues: p1951 (copy), IsUseSignalStateResultMatch (copy), HQYResult (copy), AppChatAccountSettingsEventReceiver (upval), UseResult (copy)
 					if if p1951.isInExperience then not HQYResult else IsUseSignalStateResultMatch and not HQYResult then
@@ -858641,10 +858665,10 @@ return table.freeze({
 				end)
 				local UsePreviousResult = UsePreviousFunction(UseSignalStateResult)
 				CnI.useEffect(function()
-					-- upvalues: FrHResult (copy), UsePreviousResult (copy), UseSignalStateResult (copy), AppChatAccountSettingsEventReceiver (upval), UseDispatchResult (copy), IJf (upval)
+					-- upvalues: FrHResult (copy), UsePreviousResult (copy), UseSignalStateResult (copy), AppChatAccountSettingsEventReceiver (upval), UseDispatchResult (copy), IJg (upval)
 					if FrHResult and UsePreviousResult ~= nil and UsePreviousResult ~= UseSignalStateResult then
 						AppChatAccountSettingsEventReceiver:info("Chat messages eligibility changed, reloading all messages")
-						UseDispatchResult(IJf()):catch(function(Err)
+						UseDispatchResult(IJg()):catch(function(Err)
 							-- upvalues: AppChatAccountSettingsEventReceiver (upval)
 							AppChatAccountSettingsEventReceiver:warn("Failed to reload all messages after chat user messages eligibility change", Err)
 						end)
@@ -858656,14 +858680,14 @@ return table.freeze({
 					UseSignalStateResult
 				})
 				HHD.useRealtimeNamespace("UserSettingsChanged", function(p1952)
-					-- upvalues: AppChatAccountSettingsEventReceiver (upval), UseDispatchResult (copy), IJf (upval), UseResult (copy)
+					-- upvalues: AppChatAccountSettingsEventReceiver (upval), UseDispatchResult (copy), IJg (upval), UseResult (copy)
 					if p1952.SettingsChanged then
 						local v649 = false
 						local FoundIndex: number? = table.find(p1952.SettingsChanged, "WhoCanUsePartyChatWithMe")
 						
 						if FoundIndex then
 							AppChatAccountSettingsEventReceiver:info("Received privacy setting notification, reloading all messages")
-							UseDispatchResult(IJf()):catch(function(Err)
+							UseDispatchResult(IJg()):catch(function(Err)
 								-- upvalues: AppChatAccountSettingsEventReceiver (upval)
 								AppChatAccountSettingsEventReceiver:warn("Failed to reload all messages after party setting change", Err)
 							end)
@@ -858682,7 +858706,7 @@ return table.freeze({
 					end
 				end, { UseResult })
 				
-				local function v137306(IsInExperience)
+				local function v137310(IsInExperience)
 					-- upvalues: UseDispatchResult (copy), Cko (upval), AppChatAccountSettingsEventReceiver (upval), FFlagEnableAEGIS2AppChatConversationBanner (upval), CqA (upval)
 					UseDispatchResult(Cko.rodux.GetChatLandingModal.API(IsInExperience)):catch(function(Err)
 						-- upvalues: AppChatAccountSettingsEventReceiver (upval)
@@ -858695,59 +858719,59 @@ return table.freeze({
 				end
 				
 				HHD.useRealtimeNamespace(FStringAEGIS2AppChatAgeVerifiedRealtimeNamespace, function(_)
-					-- upvalues: AppChatAccountSettingsEventReceiver (upval), FStringAEGIS2AppChatAgeVerifiedRealtimeNamespace (upval), HQYResult (copy), v137306 (copy), p1951 (copy), UseResult (copy)
+					-- upvalues: AppChatAccountSettingsEventReceiver (upval), FStringAEGIS2AppChatAgeVerifiedRealtimeNamespace (upval), HQYResult (copy), v137310 (copy), p1951 (copy), UseResult (copy)
 					AppChatAccountSettingsEventReceiver:info("Received Realtime: {}", FStringAEGIS2AppChatAgeVerifiedRealtimeNamespace)
 					
 					if HQYResult then
-						v137306(p1951.isInExperience)
+						v137310(p1951.isInExperience)
 						UseResult()
 						
 						return
 					end
-				end, { UseResult, HQYResult, p1951.isInExperience, IJgResult })
+				end, { UseResult, HQYResult, p1951.isInExperience, IJhResult })
 				HHD.useRealtimeConnectionStateChanged(FStringAEGIS2AppChatAgeVerifiedRealtimeNamespace, function(ConnectionState, p1952)
-					-- upvalues: AppChatAccountSettingsEventReceiver (upval), FStringAEGIS2AppChatAgeVerifiedRealtimeNamespace (upval), HQYResult (copy), v137306 (copy), p1951 (copy), UseResult (copy)
+					-- upvalues: AppChatAccountSettingsEventReceiver (upval), FStringAEGIS2AppChatAgeVerifiedRealtimeNamespace (upval), HQYResult (copy), v137310 (copy), p1951 (copy), UseResult (copy)
 					AppChatAccountSettingsEventReceiver:info("Reconnected to Realtime: {}, hasMissedEvents: {}", FStringAEGIS2AppChatAgeVerifiedRealtimeNamespace, (tostring(p1952)))
 					
 					if ConnectionState == Enum.ConnectionState.Connected and p1952 and HQYResult then
-						v137306(p1951.isInExperience)
+						v137310(p1951.isInExperience)
 						UseResult()
 						
 						return
 					end
-				end, { UseResult, HQYResult, p1951.isInExperience, IJgResult })
+				end, { UseResult, HQYResult, p1951.isInExperience, IJhResult })
 				
 				return nil
 			end
 		end
 		
-		function Tbl1.iJj()
+		function Tbl1.iJk()
 			return function(List): boolean
 				return if List then (table.find(List, "WhoCanChatWithMeInApp") or (table.find(List, "WhoCanGroupChatWithMeInApp") or (table.find(List, "WhoCanOneOnOnePartyWithMe") or table.find(List, "WhoCanGroupPartyWithMe")))) ~= nil else false
 			end
 		end
 		
-		function Tbl1.iJi()
+		function Tbl1.iJj()
 			-- upvalues: Tbl1 (ref)
 			local CnI = Tbl1.loadModule("cnI")
 			local HHD = Tbl1.loadModule("hHD")
 			local UseDispatchFunction = Tbl1.loadModule("frs").Hooks.RoactRodux.useDispatch
 			local Cko = Tbl1.loadModule("cko")
 			local Idu = Tbl1.loadModule("idu")
-			local IJj = Tbl1.loadModule("iJj")
+			local IJk = Tbl1.loadModule("iJk")
 			local PartyChatTimeoutReceivedSignal = Tbl1.loadModule("hXF").Signals.partyChatTimeoutReceivedSignal
 			local AppChatInterventionEventReceiver = Tbl1.loadModule("cms"):new("AppChatInterventionEventReceiver")
 			
 			return function(_)
-				-- upvalues: UseDispatchFunction (copy), CnI (copy), Idu (copy), HHD (copy), IJj (copy), Cko (copy), AppChatInterventionEventReceiver (copy), PartyChatTimeoutReceivedSignal (copy)
+				-- upvalues: UseDispatchFunction (copy), CnI (copy), Idu (copy), HHD (copy), IJk (copy), Cko (copy), AppChatInterventionEventReceiver (copy), PartyChatTimeoutReceivedSignal (copy)
 				local UseDispatchResult = UseDispatchFunction()
 				local UseMemoResult = CnI.useMemo(function()
 					-- upvalues: Idu (upval)
 					return Idu.createOwner()
 				end, { UseDispatchResult })
 				HHD.useRealtimeNamespace("UserSettingsChanged", function(p1951)
-					-- upvalues: IJj (upval), Idu (upval), UseMemoResult (copy), UseDispatchResult (copy), Cko (upval), AppChatInterventionEventReceiver (upval)
-					if p1951.SettingsChanged and IJj(p1951.SettingsChanged) then
+					-- upvalues: IJk (upval), Idu (upval), UseMemoResult (copy), UseDispatchResult (copy), Cko (upval), AppChatInterventionEventReceiver (upval)
+					if p1951.SettingsChanged and IJk(p1951.SettingsChanged) then
 						Idu.enqueue(UseMemoResult, function()
 							-- upvalues: UseDispatchResult (upval), Cko (upval)
 							return UseDispatchResult(Cko.rodux.GetChatModerationStatuses.API())
@@ -858783,17 +858807,17 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iJl()
+		function Tbl1.iJm()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("AI"))
 		end
 		
-		function Tbl1.iJk()
+		function Tbl1.iJl()
 			-- upvalues: Tbl1 (ref)
 			local CnI = Tbl1.loadModule("cnI")
 			local HKI = Tbl1.loadModule("hKI")
 			local UseDispatchFunction = Tbl1.loadModule("frs").Hooks.RoactRodux.useDispatch
-			local UsePropertyFunction = Tbl1.loadModule("iJl").useProperty
+			local UsePropertyFunction = Tbl1.loadModule("iJm").useProperty
 			local ClL = Tbl1.loadModule("clL")
 			local ThirdPartyUserService = game:GetService("ThirdPartyUserService")
 			
@@ -858817,7 +858841,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iJn()
+		function Tbl1.iJo()
 			-- upvalues: Tbl1 (ref)
 			local HHD = Tbl1.loadModule("hHD")
 			local _ = Tbl1.loadModule("hHT")
@@ -858833,23 +858857,23 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iJp()
+		function Tbl1.iJq()
 			-- upvalues: Tbl1 (ref)
 			return Tbl1.loadModule("cnI").createContext(function(_) end)
 		end
 		
-		function Tbl1.iJo()
+		function Tbl1.iJp()
 			-- upvalues: Tbl1 (ref)
 			local CnI = Tbl1.loadModule("cnI")
-			local IJp = Tbl1.loadModule("iJp")
+			local IJq = Tbl1.loadModule("iJq")
 			
 			return function()
-				-- upvalues: CnI (copy), IJp (copy)
-				return CnI.useContext(IJp)
+				-- upvalues: CnI (copy), IJq (copy)
+				return CnI.useContext(IJq)
 			end
 		end
 		
-		function Tbl1.iJr()
+		function Tbl1.iJs()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.loadModule("cne")
 			local CreateSessionScopedSignalFunction = Tbl1.loadModule("coD").createSessionScopedSignal
@@ -858875,12 +858899,12 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iJq()
+		function Tbl1.iJr()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("cne").createComputed((Tbl1.loadModule("iJr")))
+			return Tbl1.loadModule("cne").createComputed((Tbl1.loadModule("iJs")))
 		end
 		
-		function Tbl1.iJm()
+		function Tbl1.iJn()
 			-- upvalues: Tbl1 (ref)
 			local CnI = Tbl1.loadModule("cnI")
 			local HHD = Tbl1.loadModule("hHD")
@@ -858889,19 +858913,19 @@ return table.freeze({
 			local UseSignalStateFunction = Tbl1.loadModule("frI").useSignalState
 			local Cml = Tbl1.loadModule("cml")
 			local HLm = Tbl1.loadModule("hLm")
-			local IJn = Tbl1.loadModule("iJn")
 			local IJo = Tbl1.loadModule("iJo")
+			local IJp = Tbl1.loadModule("iJp")
 			local HPL = Tbl1.loadModule("hPL")
 			local IbQ = Tbl1.loadModule("ibQ")
-			local IJq = Tbl1.loadModule("iJq")
+			local IJr = Tbl1.loadModule("iJr")
 			local AppChatNotificationEventReceiver = Tbl1.loadModule("cms"):new("AppChatNotificationEventReceiver")
 			
 			return CnI.memo(function(p1951)
-				-- upvalues: HLm (copy), IJo (copy), UseDispatchFunction (copy), UseSignalStateFunction (copy), IJq (copy), HPL (copy), CnI (copy), IbQ (copy), AppChatNotificationEventReceiver (copy), Cko (copy), Cml (copy), IJn (copy), HHD (copy)
+				-- upvalues: HLm (copy), IJp (copy), UseDispatchFunction (copy), UseSignalStateFunction (copy), IJr (copy), HPL (copy), CnI (copy), IbQ (copy), AppChatNotificationEventReceiver (copy), Cko (copy), Cml (copy), IJo (copy), HHD (copy)
 				local HLmResult = HLm()
-				local IJoResult = IJo()
+				local IJpResult = IJp()
 				local UseDispatchResult = UseDispatchFunction()
-				local UseSignalStateResult = UseSignalStateFunction(IJq(false).getUnreadMessageCount)
+				local UseSignalStateResult = UseSignalStateFunction(IJr(false).getUnreadMessageCount)
 				local HPLResult = HPL()
 				local UseStateResult, UseStateResult2 = CnI.useState(function()
 					-- upvalues: IbQ (upval)
@@ -858937,11 +858961,11 @@ return table.freeze({
 					end)
 				end, { UseDispatchResult, HLmResult })
 				CnI.useEffect(function()
-					-- upvalues: AppChatNotificationEventReceiver (upval), UseSignalStateResult (copy), IJoResult (copy)
+					-- upvalues: AppChatNotificationEventReceiver (upval), UseSignalStateResult (copy), IJpResult (copy)
 					AppChatNotificationEventReceiver:info("Dispatching unread messsage count as {}", UseSignalStateResult)
-					IJoResult(UseSignalStateResult)
-				end, { IJoResult, UseSignalStateResult })
-				IJn(function(p1952)
+					IJpResult(UseSignalStateResult)
+				end, { IJpResult, UseSignalStateResult })
+				IJo(function(p1952)
 					-- upvalues: AppChatNotificationEventReceiver (upval), UseStateResult1 (copy), UseDispatchResult (copy), Cko (upval)
 					if p1952.Type == "ChannelMetadataUpdated" or p1952.Type == "ChannelMarkedRead" then
 						AppChatNotificationEventReceiver:info("Received event {}, fetching conversation metadata to get unread count", p1952.Type)
@@ -858988,7 +859012,7 @@ return table.freeze({
 			end)
 		end
 		
-		function Tbl1.iJs()
+		function Tbl1.iJt()
 			-- upvalues: Tbl1 (ref)
 			local CnI = Tbl1.loadModule("cnI")
 			local UseDispatchFunction = Tbl1.loadModule("frs").Hooks.RoactRodux.useDispatch
@@ -859016,7 +859040,7 @@ return table.freeze({
 			return game:DefineFastString("AppChatFriendsTabIxpLayer", "ExperienceChat.FriendsTab")
 		end
 		
-		function Tbl1.iJu()
+		function Tbl1.iJv()
 			-- upvalues: Tbl1 (ref)
 			local CnI = Tbl1.loadModule("cnI")
 			local Cne = Tbl1.loadModule("cne")
@@ -859069,7 +859093,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iJw()
+		function Tbl1.iJx()
 			-- upvalues: Tbl1 (ref)
 			local CnI = Tbl1.loadModule("cnI")
 			local Frq = Tbl1.loadModule("frq")
@@ -859096,77 +859120,77 @@ return table.freeze({
 			return game:DefineFastFlag("AppChatEphemeralSessionCoordinator", false)
 		end
 		
-		function Tbl1.iJy()
+		function Tbl1.iJz()
 			-- upvalues: Tbl1 (ref)
 			return Tbl1.loadModule("FriendsCallingCallPip_DEV4")
 		end
 		
-		function Tbl1.iJB()
+		function Tbl1.iJC()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("vX"))
 		end
 		
-		function Tbl1.iJC()
+		function Tbl1.iJD()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("xU"))
 		end
 		
-		function Tbl1.iJD()
+		function Tbl1.iJE()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("wG"))
 		end
 		
-		function Tbl1.iJE()
+		function Tbl1.iJF()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("DJ"))
 		end
 		
-		function Tbl1.iJF()
+		function Tbl1.iJG()
 			-- upvalues: Tbl1 (ref)
 			return Tbl1.loadModule("bIO")
 		end
 		
-		function Tbl1.iJG()
+		function Tbl1.iJH()
 			-- upvalues: Tbl1 (ref)
 			return Tbl1.loadModule("hLR")
 		end
 		
-		function Tbl1.iJH()
+		function Tbl1.iJI()
 			-- upvalues: Tbl1 (ref)
 			return Tbl1.loadModule("bKl")
 		end
 		
-		function Tbl1.iJI()
+		function Tbl1.iJJ()
 			-- upvalues: Tbl1 (ref)
 			return Tbl1.loadModule("bWz")
 		end
 		
-		function Tbl1.iJK()
+		function Tbl1.iJL()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("D"))
 		end
 		
-		function Tbl1.iJJ()
+		function Tbl1.iJK()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iJK").Logger:new("EphemeralSessionCoordinator")
+			return Tbl1.loadModule("iJL").Logger:new("EphemeralSessionCoordinator")
 		end
 		
-		function Tbl1.iJA()
+		function Tbl1.iJB()
 			-- upvalues: Tbl1 (ref)
 			local FriendsCallingService = game:GetService("FriendsCallingService")
-			local IJB = Tbl1.loadModule("iJB")
-			local UseSignalStateFunction = Tbl1.loadModule("iJC").useSignalState
-			local RoactRodux = Tbl1.loadModule("iJD").Hooks.RoactRodux
+			local IJC = Tbl1.loadModule("iJC")
+			local UseSignalStateFunction = Tbl1.loadModule("iJD").useSignalState
+			local RoactRodux = Tbl1.loadModule("iJE").Hooks.RoactRodux
 			local UseDispatchFunction = RoactRodux.useDispatch
 			local UseSelectorFunction = RoactRodux.useSelector
-			local IJE = Tbl1.loadModule("iJE")
 			local IJF = Tbl1.loadModule("iJF")
-			local LeaveSquadFunction = Tbl1.loadModule("iJG").leaveSquad
-			local UseCurrentSquadIdFunction = Tbl1.loadModule("iJH").useCurrentSquadId
-			local SquadExternalContractContext = Tbl1.loadModule("iJI").SquadExternalContractContext
-			local IJJ = Tbl1.loadModule("iJJ")
-			local NetworkingSquads = IJF.NetworkingSquads
-			local NetworkStatus = IJF.RoduxNetworking.Enum.NetworkStatus
+			local IJG = Tbl1.loadModule("iJG")
+			local LeaveSquadFunction = Tbl1.loadModule("iJH").leaveSquad
+			local UseCurrentSquadIdFunction = Tbl1.loadModule("iJI").useCurrentSquadId
+			local SquadExternalContractContext = Tbl1.loadModule("iJJ").SquadExternalContractContext
+			local IJK = Tbl1.loadModule("iJK")
+			local NetworkingSquads = IJG.NetworkingSquads
+			local NetworkStatus = IJG.RoduxNetworking.Enum.NetworkStatus
 			local config = { Call = "Call", Squad = "Squad", None = "None" }
 			
 			local function selectIsSquadPaused(p1951)
@@ -859181,14 +859205,14 @@ return table.freeze({
 			end
 			
 			local function _(CallId)
-				-- upvalues: FriendsCallingService (copy), IJJ (copy)
+				-- upvalues: FriendsCallingService (copy), IJK (copy)
 				local Success, Result = pcall(function()
 					-- upvalues: FriendsCallingService (upval), CallId (copy)
 					FriendsCallingService:EndCall(CallId, "LuaEndAction")
 				end)
 				
 				if not Success then
-					IJJ:warning("FriendsCallingService:EndCall failed for {}: {}", CallId, (tostring(Result)))
+					IJK:warning("FriendsCallingService:EndCall failed for {}: {}", CallId, (tostring(Result)))
 				end
 				return Success
 			end
@@ -859214,7 +859238,7 @@ return table.freeze({
 			end
 			
 			local function resolveConflict(Current, CallId, SquadId, Current1)
-				-- upvalues: config (copy), IJJ (copy), FriendsCallingService (copy), isCallLive (copy)
+				-- upvalues: config (copy), IJK (copy), FriendsCallingService (copy), isCallLive (copy)
 				if CallId == nil or SquadId == nil then
 					return "None", false
 				end
@@ -859229,14 +859253,14 @@ return table.freeze({
 					Call = if IsNotSquadIdMatch then config.Squad else config.Call
 				end
 				if Call == "Squad" then
-					IJJ:info("Squad {} is newer than call {}, ending the call", SquadId, CallId)
+					IJK:info("Squad {} is newer than call {}, ending the call", SquadId, CallId)
 					local Success, Result = pcall(function()
 						-- upvalues: FriendsCallingService (upval), CallId (copy)
 						FriendsCallingService:EndCall(CallId, "LuaEndAction")
 					end)
 					
 					if not Success then
-						IJJ:warning("FriendsCallingService:EndCall failed for {}: {}", CallId, (tostring(Result)))
+						IJK:warning("FriendsCallingService:EndCall failed for {}: {}", CallId, (tostring(Result)))
 					end
 					if not Success then
 						Call = if isCallLive(CallId) then "Call" else "None"
@@ -859246,17 +859270,17 @@ return table.freeze({
 			end
 			
 			return function()
-				-- upvalues: UseDispatchFunction (copy), IJB (copy), SquadExternalContractContext (copy), UseSignalStateFunction (copy), IJE (copy), UseCurrentSquadIdFunction (copy), UseSelectorFunction (copy), selectIsSquadPaused (copy), selectIsJoiningSquad (copy), resolveConflict (copy), IJJ (copy), LeaveSquadFunction (copy)
+				-- upvalues: UseDispatchFunction (copy), IJC (copy), SquadExternalContractContext (copy), UseSignalStateFunction (copy), IJF (copy), UseCurrentSquadIdFunction (copy), UseSelectorFunction (copy), selectIsSquadPaused (copy), selectIsJoiningSquad (copy), resolveConflict (copy), IJK (copy), LeaveSquadFunction (copy)
 				local UseDispatchResult = UseDispatchFunction()
-				local UseContextResult = IJB.useContext(SquadExternalContractContext)
-				local UseSignalStateResult = UseSignalStateFunction(IJE(false).getCallId)
+				local UseContextResult = IJC.useContext(SquadExternalContractContext)
+				local UseSignalStateResult = UseSignalStateFunction(IJF(false).getCallId)
 				local UseCurrentSquadIdResult = UseCurrentSquadIdFunction()
 				local UseSelectorResult = UseSelectorFunction(selectIsSquadPaused)
 				local UseSelectorResult1 = UseSelectorFunction(selectIsJoiningSquad)
-				local UseRefResult = IJB.useRef(nil)
-				local UseRefResult1 = IJB.useRef(nil)
-				IJB.useEffect(function()
-					-- upvalues: UseSelectorResult (copy), UseRefResult (copy), UseSignalStateResult (copy), UseRefResult1 (copy), resolveConflict (upval), UseCurrentSquadIdResult (copy), UseSelectorResult1 (copy), IJJ (upval), UseDispatchResult (copy), LeaveSquadFunction (upval), UseContextResult (copy)
+				local UseRefResult = IJC.useRef(nil)
+				local UseRefResult1 = IJC.useRef(nil)
+				IJC.useEffect(function()
+					-- upvalues: UseSelectorResult (copy), UseRefResult (copy), UseSignalStateResult (copy), UseRefResult1 (copy), resolveConflict (upval), UseCurrentSquadIdResult (copy), UseSelectorResult1 (copy), IJK (upval), UseDispatchResult (copy), LeaveSquadFunction (upval), UseContextResult (copy)
 					if UseSelectorResult then
 						UseRefResult.current = nil
 						
@@ -859276,7 +859300,7 @@ return table.freeze({
 					}
 					
 					if ResolveConflictResult2 then
-						IJJ:info("Call {} is active in squad {}, leaving the squad", UseSignalStateResult, UseCurrentSquadIdResult)
+						IJK:info("Call {} is active in squad {}, leaving the squad", UseSignalStateResult, UseCurrentSquadIdResult)
 						UseRefResult1.current = UseCurrentSquadIdResult
 						UseDispatchResult(LeaveSquadFunction(nil, UseContextResult.setSquadPrompt, nil, UseContextResult.squadLocation, true))
 					end
@@ -859290,75 +859314,75 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iJz()
+		function Tbl1.iJA()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iJA")
+			return Tbl1.loadModule("iJB")
 		end
 		
-		function Tbl1.iJc()
+		function Tbl1.iJd()
 			-- upvalues: Tbl1 (ref)
 			local CnI = Tbl1.loadModule("cnI")
-			local IJd = Tbl1.loadModule("iJd")
-			local IJi = Tbl1.loadModule("iJi")
-			local IJk = Tbl1.loadModule("iJk")
-			local IJm = Tbl1.loadModule("iJm")
-			local IJs = Tbl1.loadModule("iJs")
-			local IJt = Tbl1.loadModule("AppChatFriendsTabIxpEnabledRC1")
-			local IJu = nil
+			local IJe = Tbl1.loadModule("iJe")
+			local IJj = Tbl1.loadModule("iJj")
+			local IJl = Tbl1.loadModule("iJl")
+			local IJn = Tbl1.loadModule("iJn")
+			local IJt = Tbl1.loadModule("iJt")
+			local IJu = Tbl1.loadModule("AppChatFriendsTabIxpEnabledRC1")
+			local IJv = nil
 			
 			local function _()
-				-- upvalues: IJu (ref), Tbl1 (upval)
-				if IJu == nil then
-					IJu = Tbl1.loadModule("iJu")
+				-- upvalues: IJv (ref), Tbl1 (upval)
+				if IJv == nil then
+					IJv = Tbl1.loadModule("iJv")
 				end
-				return IJu
+				return IJv
 			end
 			
 			local FFlagEnableShareSheet = Tbl1.loadModule("HB").FFlagEnableShareSheet
-			local IJw = if FFlagEnableShareSheet then Tbl1.loadModule("iJw") else nil
+			local IJx = if FFlagEnableShareSheet then Tbl1.loadModule("iJx") else nil
 			local FFlagFriendsCallingClientGateDEV = Tbl1.loadModule("HB").FFlagFriendsCallingClientGate_DEV
-			local IJx = Tbl1.loadModule("AppChatEphemeralSessionCoordinator")
-			local IJy = Tbl1.loadModule("iJy")
-			local IJz = if IJx and FFlagFriendsCallingClientGateDEV and IJy then Tbl1.loadModule("iJz") else nil
+			local IJy = Tbl1.loadModule("AppChatEphemeralSessionCoordinator")
+			local IJz = Tbl1.loadModule("iJz")
+			local IJA = if IJy and FFlagFriendsCallingClientGateDEV and IJz then Tbl1.loadModule("iJA") else nil
 			local ThirdPartyUserService = game:GetService("ThirdPartyUserService")
 			
 			return function(p1951)
-				-- upvalues: CnI (copy), IJd (copy), IJi (copy), ThirdPartyUserService (copy), IJk (copy), IJs (copy), IJm (copy), IJt (copy), IJu (ref), Tbl1 (upval), FFlagEnableShareSheet (copy), IJw (copy), IJx (copy), FFlagFriendsCallingClientGateDEV (copy), IJy (copy), IJz (copy)
+				-- upvalues: CnI (copy), IJe (copy), IJj (copy), ThirdPartyUserService (copy), IJl (copy), IJt (copy), IJn (copy), IJu (copy), IJv (ref), Tbl1 (upval), FFlagEnableShareSheet (copy), IJx (copy), IJy (copy), FFlagFriendsCallingClientGateDEV (copy), IJz (copy), IJA (copy)
 				local CreateElementFunction1 = CnI.createElement
 				local Fragment = CnI.Fragment
 				local v649 = nil
 				local config = {
-					accountSettings = CnI.createElement(IJd, { isInExperience = p1951.isInExperience }),
-					intervention = CnI.createElement(IJi, {}),
-					thirdPartySettings = CnI.createElement(if ThirdPartyUserService == nil or not ThirdPartyUserService:IsChatRestrictionSupported() then IJs else IJk),
-					notification = CnI.createElement(IJm, { isInExperience = p1951.isInExperience })
+					accountSettings = CnI.createElement(IJe, { isInExperience = p1951.isInExperience }),
+					intervention = CnI.createElement(IJj, {}),
+					thirdPartySettings = CnI.createElement(if ThirdPartyUserService == nil or not ThirdPartyUserService:IsChatRestrictionSupported() then IJt else IJl),
+					notification = CnI.createElement(IJn, { isInExperience = p1951.isInExperience })
 				}
 				local FriendsChatExperimentExposure = nil
 				
-				if IJt and p1951.isInExperience then
+				if IJu and p1951.isInExperience then
 					local CreateElementFunction = CnI.createElement
 					
-					if IJu == nil then
-						IJu = Tbl1.loadModule("iJu")
+					if IJv == nil then
+						IJv = Tbl1.loadModule("iJv")
 					end
-					FriendsChatExperimentExposure = CreateElementFunction(IJu)
+					FriendsChatExperimentExposure = CreateElementFunction(IJv)
 				else
 					FriendsChatExperimentExposure = nil
 				end
 				config.friendsChatExperimentExposure = FriendsChatExperimentExposure
-				config.externalChatMessageSenderRegistration = if FFlagEnableShareSheet then CnI.createElement(IJw, { isInExperience = p1951.isInExperience }) else nil
-				config.ephemeralSessionCoordinator = if IJx and FFlagFriendsCallingClientGateDEV and IJy then CnI.createElement(IJz) else nil
+				config.externalChatMessageSenderRegistration = if FFlagEnableShareSheet then CnI.createElement(IJx, { isInExperience = p1951.isInExperience }) else nil
+				config.ephemeralSessionCoordinator = if IJy and FFlagFriendsCallingClientGateDEV and IJz then CnI.createElement(IJA) else nil
 				
 				return CreateElementFunction1(Fragment, v649, config)
 			end
 		end
 		
-		function Tbl1.iJb()
+		function Tbl1.iJc()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iJc")
+			return Tbl1.loadModule("iJd")
 		end
 		
-		function Tbl1.iJM()
+		function Tbl1.iJN()
 			-- upvalues: Tbl1 (ref)
 			local ELR = Tbl1.loadModule("eLR")
 			local FfC = Tbl1.loadModule("ffC")
@@ -859379,27 +859403,27 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iJL()
+		function Tbl1.iJM()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iJM")
-		end
-		
-		function Tbl1.iJP()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("Bs"))
+			return Tbl1.loadModule("iJN")
 		end
 		
 		function Tbl1.iJQ()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("aVi"))
+			return (Tbl1.loadModule("Bs"))
 		end
 		
 		function Tbl1.iJR()
 			-- upvalues: Tbl1 (ref)
+			return (Tbl1.loadModule("aVi"))
+		end
+		
+		function Tbl1.iJS()
+			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("VG"))
 		end
 		
-		function Tbl1.iJT()
+		function Tbl1.iJU()
 			-- upvalues: Tbl1 (ref)
 			local HttpService = game:GetService("HttpService")
 			local ELS = Tbl1.loadModule("eLS")
@@ -859487,7 +859511,7 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iJS()
+		function Tbl1.iJT()
 			-- upvalues: Tbl1 (ref)
 			local MessageBusService = game:GetService("MessageBusService")
 			local GAh = Tbl1.loadModule("MomentsPostOutcomeShareAnalytics")
@@ -859501,10 +859525,10 @@ return table.freeze({
 				if GAh then
 					local t = {}
 					v649 = t
-					local IJT = Tbl1.loadModule("iJT")
-					Callback = IJT.listen(function(p1952)
-						-- upvalues: IJT (copy), t (copy)
-						local ParseResult = IJT.parse(p1952)
+					local IJU = Tbl1.loadModule("iJU")
+					Callback = IJU.listen(function(p1952)
+						-- upvalues: IJU (copy), t (copy)
+						local ParseResult = IJU.parse(p1952)
 						
 						if ParseResult ~= nil and ParseResult.feedItemId ~= nil then
 							t[string.lower(ParseResult.feedItemId)] = {
@@ -859553,21 +859577,21 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iJO()
+		function Tbl1.iJP()
 			-- upvalues: Tbl1 (ref)
 			local LocalizationService = game:GetService("LocalizationService")
-			local ExperienceService = Tbl1.loadModule("iJP").ExperienceService
+			local ExperienceService = Tbl1.loadModule("iJQ").ExperienceService
 			local ELR = Tbl1.loadModule("eLR")
-			local IJQ = Tbl1.loadModule("iJQ")
-			local SetReplaceableToastMessageFunction = Tbl1.loadModule("iJR").Thunks.SetReplaceableToastMessage
+			local IJR = Tbl1.loadModule("iJR")
+			local SetReplaceableToastMessageFunction = Tbl1.loadModule("iJS").Thunks.SetReplaceableToastMessage
 			local UseDispatchFunction = Tbl1.loadModule("ePd").Hooks.RoactRodux.useDispatch
-			local IJS = Tbl1.loadModule("iJS")
+			local IJT = Tbl1.loadModule("iJT")
 			
 			return function()
-				-- upvalues: UseDispatchFunction (copy), ELR (copy), ExperienceService (copy), IJS (copy), IJQ (copy), LocalizationService (copy), SetReplaceableToastMessageFunction (copy)
+				-- upvalues: UseDispatchFunction (copy), ELR (copy), ExperienceService (copy), IJT (copy), IJR (copy), LocalizationService (copy), SetReplaceableToastMessageFunction (copy)
 				local UseDispatchResult = UseDispatchFunction()
 				ELR.useEffect(function()
-					-- upvalues: ExperienceService (upval), IJS (upval), IJQ (upval), LocalizationService (upval), UseDispatchResult (copy), SetReplaceableToastMessageFunction (upval)
+					-- upvalues: ExperienceService (upval), IJT (upval), IJR (upval), LocalizationService (upval), UseDispatchResult (copy), SetReplaceableToastMessageFunction (upval)
 					local Flag = false
 					local RegisterForExperienceJoinResult = ExperienceService:RegisterForExperienceJoin(function()
 						-- upvalues: Flag (ref)
@@ -859578,13 +859602,13 @@ return table.freeze({
 						Flag = false
 					end)
 					local v649 = nil
-					local IJSResult = IJS({
+					local IJTResult = IJT({
 						localize = function(p1951)
-							-- upvalues: v649 (ref), IJQ (upval), LocalizationService (upval)
-							local V137476 = v649 or IJQ.Localization.new(LocalizationService.RobloxLocaleId)
-							v649 = V137476
+							-- upvalues: v649 (ref), IJR (upval), LocalizationService (upval)
+							local V137480 = v649 or IJR.Localization.new(LocalizationService.RobloxLocaleId)
+							v649 = V137480
 							
-							return V137476:Format(p1951)
+							return V137480:Format(p1951)
 						end,
 						showToast = function(ToastMessage, p1951)
 							-- upvalues: UseDispatchResult (upval), SetReplaceableToastMessageFunction (upval)
@@ -859597,8 +859621,8 @@ return table.freeze({
 					})
 					
 					return function()
-						-- upvalues: IJSResult (copy), RegisterForExperienceJoinResult (copy), RegisterForExperienceLeaveResult (copy)
-						IJSResult()
+						-- upvalues: IJTResult (copy), RegisterForExperienceJoinResult (copy), RegisterForExperienceLeaveResult (copy)
+						IJTResult()
 						
 						if RegisterForExperienceJoinResult then
 							RegisterForExperienceJoinResult:Disconnect()
@@ -859613,12 +859637,12 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iJN()
+		function Tbl1.iJO()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iJO")
+			return Tbl1.loadModule("iJP")
 		end
 		
-		function Tbl1.iJY()
+		function Tbl1.iJZ()
 			-- upvalues: Tbl1 (ref)
 			local Fej = Tbl1.loadModule("fej")
 			local FdS = Tbl1.loadModule("fdS")
@@ -859663,7 +859687,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iJX()
+		function Tbl1.iJY()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.loadModule("eMD")
 			local EMi = Tbl1.loadModule("eMi")
@@ -859671,8 +859695,8 @@ return table.freeze({
 			local FdB = Tbl1.loadModule("fdB")
 			local _ = Tbl1.loadModule("fdC")
 			local FdQ = Tbl1.loadModule("fdQ")
-			local IJY = Tbl1.loadModule("iJY")
-			local _ = Tbl1.loadModule("iJT")
+			local IJZ = Tbl1.loadModule("iJZ")
+			local _ = Tbl1.loadModule("iJU")
 			local MomentsUpload = Tbl1.loadModule("eXW").Logger:new("Moments.Upload")
 			local FFlagMomentsHidePostOutcomeToast = EMi.FFlagMomentsHidePostOutcomeToast
 			local FFlagMomentsPostFeedbackResultCards = EMi.FFlagMomentsPostFeedbackResultCards
@@ -859717,15 +859741,15 @@ return table.freeze({
 			end
 			
 			local function resolveFromOutcome(Credentials, p1951)
-				-- upvalues: IJY (copy), getCurrentRecord (copy), EPN (copy), MomentsUpload (copy), FFlagMomentsPostFeedbackResultCards (copy), FdB (copy), EMi (copy), FdQ (copy)
+				-- upvalues: IJZ (copy), getCurrentRecord (copy), EPN (copy), MomentsUpload (copy), FFlagMomentsPostFeedbackResultCards (copy), FdB (copy), EMi (copy), FdQ (copy)
 				local UserId = Credentials.userId
 				local MomentId = Credentials.record.moment.momentId
-				local IJYResult = IJY(p1951, UserId)
+				local IJZResult = IJZ(p1951, UserId)
 				local CurrentRecord = getCurrentRecord(UserId, MomentId)
-				local ResolvePendingUserMomentResult = IJYResult ~= nil and (CurrentRecord ~= nil and (CurrentRecord.publishedMoment == nil and EPN(false).resolvePendingUserMoment(UserId, MomentId, IJYResult)))
-				MomentsUpload:debug("event=post_outcome_resolve momentId={} feedItemId={} found={} resolved={}", MomentId, p1951, tostring(IJYResult ~= nil), (tostring(ResolvePendingUserMomentResult)))
+				local ResolvePendingUserMomentResult = IJZResult ~= nil and (CurrentRecord ~= nil and (CurrentRecord.publishedMoment == nil and EPN(false).resolvePendingUserMoment(UserId, MomentId, IJZResult)))
+				MomentsUpload:debug("event=post_outcome_resolve momentId={} feedItemId={} found={} resolved={}", MomentId, p1951, tostring(IJZResult ~= nil), (tostring(ResolvePendingUserMomentResult)))
 				
-				if ResolvePendingUserMomentResult and IJYResult ~= nil then
+				if ResolvePendingUserMomentResult and IJZResult ~= nil then
 					EPN(false).invalidateUser(UserId)
 					
 					if FFlagMomentsPostFeedbackResultCards then
@@ -859735,7 +859759,7 @@ return table.freeze({
 						if CardFields ~= nil then
 							local Copy = table.clone(CardFields)
 							Copy.cardType = "Live"
-							Copy.publishedMoment = IJYResult
+							Copy.publishedMoment = IJZResult
 							FdBResult.add(Copy)
 						end
 					end
@@ -859907,7 +859931,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iJZ()
+		function Tbl1.iKa()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.loadModule("eMD")
 			
@@ -859950,20 +859974,20 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iJW()
+		function Tbl1.iJX()
 			-- upvalues: Tbl1 (ref)
 			local EMi = Tbl1.loadModule("eMi")
 			local EPN = Tbl1.loadModule("ePN")
 			local EXV = Tbl1.loadModule("eXV")
-			local IJX = Tbl1.loadModule("iJX")
-			local IJZ = Tbl1.loadModule("iJZ")
-			local IJT = Tbl1.loadModule("iJT")
+			local IJY = Tbl1.loadModule("iJY")
+			local IKa = Tbl1.loadModule("iKa")
+			local IJU = Tbl1.loadModule("iJU")
 			local MomentsUpload = Tbl1.loadModule("eXW").Logger:new("Moments.Upload")
 			local FFlagMomentsHidePostOutcomeToast = EMi.FFlagMomentsHidePostOutcomeToast
 			
 			return function(p1951, Callback)
-				-- upvalues: IJT (copy), MomentsUpload (copy), EXV (copy), EPN (copy), IJZ (copy), IJX (copy), EMi (copy), FFlagMomentsHidePostOutcomeToast (copy)
-				local ParseResult = IJT.parse(p1951)
+				-- upvalues: IJU (copy), MomentsUpload (copy), EXV (copy), EPN (copy), IKa (copy), IJY (copy), EMi (copy), FFlagMomentsHidePostOutcomeToast (copy)
+				local ParseResult = IJU.parse(p1951)
 				
 				if ParseResult == nil then
 					MomentsUpload:debug("event=post_outcome_toast decision=shown reason=no_outcome hasLifecycleData={}", (tostring(p1951.lifecycleData ~= nil)))
@@ -859971,21 +859995,21 @@ return table.freeze({
 					return
 				end
 				local EXVResult = EXV()
-				local IJZResult, IJZResult2 = IJZ((if EXVResult == nil then nil else EPN(false).getPendingUserMoments(false)[EXVResult]) or {}, ParseResult.correlationId)
+				local IKaResult, IKaResult2 = IKa((if EXVResult == nil then nil else EPN(false).getPendingUserMoments(false)[EXVResult]) or {}, ParseResult.correlationId)
 				
-				if EXVResult == nil or IJZResult == nil then
+				if EXVResult == nil or IKaResult == nil then
 					MomentsUpload:debug("event=post_outcome_toast status={} decision=shown reason=unmatched correlationId={}", ParseResult.status, ParseResult.correlationId)
 					
 					return
 				else
-					IJX({
+					IJY({
 						outcome = ParseResult,
-						record = IJZResult,
+						record = IKaResult,
 						userId = EXVResult,
-						matchedByCorrelationId = IJZResult2,
+						matchedByCorrelationId = IKaResult2,
 						shownElsewhere = if EMi.FFlagMomentsPostFeedbackListener then Callback ~= nil and Callback() ~= nil else nil,
 						hideToast = function()
-							-- upvalues: FFlagMomentsHidePostOutcomeToast (upval), Callback (copy), IJT (upval), p1951 (copy)
+							-- upvalues: FFlagMomentsHidePostOutcomeToast (upval), Callback (copy), IJU (upval), p1951 (copy)
 							if not FFlagMomentsHidePostOutcomeToast then
 								return false, "hide_flag_off"
 							end
@@ -859993,7 +860017,7 @@ return table.freeze({
 							
 							if CallbackResult ~= nil then
 								return false, CallbackResult
-							elseif IJT.dismiss(p1951) then
+							elseif IJU.dismiss(p1951) then
 								return true, nil
 							else
 								return false, "no_notification_id"
@@ -860004,19 +860028,19 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iJV()
+		function Tbl1.iJW()
 			-- upvalues: Tbl1 (ref)
-			local ExperienceService = Tbl1.loadModule("iJP").ExperienceService
+			local ExperienceService = Tbl1.loadModule("iJQ").ExperienceService
 			local ELR = Tbl1.loadModule("eLR")
 			local FaA = Tbl1.loadModule("faA")
-			local IJT = Tbl1.loadModule("iJT")
+			local IJU = Tbl1.loadModule("iJU")
 			
 			return function()
-				-- upvalues: ELR (copy), FaA (copy), ExperienceService (copy), IJT (copy), Tbl1 (upval)
+				-- upvalues: ELR (copy), FaA (copy), ExperienceService (copy), IJU (copy), Tbl1 (upval)
 				local UseRefResult = ELR.useRef(false)
 				UseRefResult.current = FaA()
 				ELR.useEffect(function()
-					-- upvalues: ExperienceService (upval), IJT (upval), Tbl1 (upval), UseRefResult (copy)
+					-- upvalues: ExperienceService (upval), IJU (upval), Tbl1 (upval), UseRefResult (copy)
 					local Flag = false
 					local RegisterForExperienceJoinResult = ExperienceService:RegisterForExperienceJoin(function()
 						-- upvalues: Flag (ref)
@@ -860026,9 +860050,9 @@ return table.freeze({
 						-- upvalues: Flag (ref)
 						Flag = false
 					end)
-					local ListenResult = IJT.listen(function(p1951)
+					local ListenResult = IJU.listen(function(p1951)
 						-- upvalues: Tbl1 (upval), Flag (ref), UseRefResult (upval)
-						Tbl1.loadModule("iJW")(p1951, function()
+						Tbl1.loadModule("iJX")(p1951, function()
 							-- upvalues: Flag (upval), UseRefResult (upval)
 							return if Flag then "in_experience" elseif UseRefResult.current then nil else "off_tab"
 						end)
@@ -860051,22 +860075,22 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iJU()
+		function Tbl1.iJV()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iJV")
-		end
-		
-		function Tbl1.iKc()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("gwA"))
+			return Tbl1.loadModule("iJW")
 		end
 		
 		function Tbl1.iKd()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("cSx"))
+			return (Tbl1.loadModule("gwA"))
 		end
 		
 		function Tbl1.iKe()
+			-- upvalues: Tbl1 (ref)
+			return (Tbl1.loadModule("cSx"))
+		end
+		
+		function Tbl1.iKf()
 			return {
 				Keep = "Keep",
 				ShowMissed = "ShowMissed",
@@ -860074,28 +860098,28 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iKb()
+		function Tbl1.iKc()
 			-- upvalues: Tbl1 (ref)
 			local HttpService = game:GetService("HttpService")
 			local Wk = Tbl1.loadModule("wk")
-			local IKc = Tbl1.loadModule("iKc")
-			local IKe = Tbl1.loadModule("iKe")
+			local IKd = Tbl1.loadModule("iKd")
+			local IKf = Tbl1.loadModule("iKf")
 			local Yd = Tbl1.loadModule("FriendsCallingDebugTraceLua")
 			local DQ = Tbl1.loadModule("DQ")
 			local DL = Tbl1.loadModule("DL")
 			local DM = Tbl1.loadModule("DM")
 			local DN = Tbl1.loadModule("DN")
 			local DO = Tbl1.loadModule("DO")
-			local LifecycleEvents = IKc.LifecycleEvents
-			local NotificationTypeEnum = IKc.ToastNotificationTypeModule.NotificationTypeEnum
-			local Default = Tbl1.loadModule("iKd").ToastNotificationProtocol.default
+			local LifecycleEvents = IKd.LifecycleEvents
+			local NotificationTypeEnum = IKd.ToastNotificationTypeModule.NotificationTypeEnum
+			local Default = Tbl1.loadModule("iKe").ToastNotificationProtocol.default
 			local FriendsCallingEndReason = Enum.FriendsCallingEndReason
 			local FriendsCallingPhase = Enum.FriendsCallingPhase
-			local config = { Missed = IKe.ShowMissed, Canceled = IKe.ShowMissed }
+			local config = { Missed = IKf.ShowMissed, Canceled = IKf.ShowMissed }
 			
 			local function _(FriendsCallingInstance)
-				-- upvalues: FriendsCallingPhase (copy), FriendsCallingEndReason (copy), config (copy), IKe (copy)
-				return if FriendsCallingInstance.Phase == FriendsCallingPhase.Ended and FriendsCallingInstance.EndReason ~= FriendsCallingEndReason.None then config[FriendsCallingInstance.EndReason.Name] or IKe.Dismiss elseif FriendsCallingInstance.Phase == FriendsCallingPhase.Active then IKe.Dismiss else IKe.Keep
+				-- upvalues: FriendsCallingPhase (copy), FriendsCallingEndReason (copy), config (copy), IKf (copy)
+				return if FriendsCallingInstance.Phase == FriendsCallingPhase.Ended and FriendsCallingInstance.EndReason ~= FriendsCallingEndReason.None then config[FriendsCallingInstance.EndReason.Name] or IKf.Dismiss elseif FriendsCallingInstance.Phase == FriendsCallingPhase.Active then IKf.Dismiss else IKf.Keep
 			end
 			
 			local _ = function(FriendsCallingInstances, CallId)
@@ -860140,19 +860164,19 @@ return table.freeze({
 			end
 			
 			local _ = function(NotificationId, Dismiss)
-				-- upvalues: IKe (copy), Default (copy)
-				if Dismiss == IKe.ShowMissed then
+				-- upvalues: IKf (copy), Default (copy)
+				if Dismiss == IKf.ShowMissed then
 					Default:updateNotification(NotificationId, "missed")
 					
 					return
 				end
-				if Dismiss == IKe.Dismiss then
+				if Dismiss == IKf.Dismiss then
 					Default:dismissNotification(NotificationId)
 				end
 			end
 			
 			return function(p1951)
-				-- upvalues: Wk (copy), IKe (copy), DQ (copy), Default (copy), Yd (copy), DL (copy), DO (copy), DM (copy), DN (copy), NotificationTypeEnum (copy), readCallPayload (copy), HttpService (copy), FriendsCallingPhase (copy), FriendsCallingEndReason (copy), config (copy), LifecycleEvents (copy)
+				-- upvalues: Wk (copy), IKf (copy), DQ (copy), Default (copy), Yd (copy), DL (copy), DO (copy), DM (copy), DN (copy), NotificationTypeEnum (copy), readCallPayload (copy), HttpService (copy), FriendsCallingPhase (copy), FriendsCallingEndReason (copy), config (copy), LifecycleEvents (copy)
 				local FriendsCallingService = p1951.friendsCallingService or game:GetService("FriendsCallingService")
 				local UseRefResult = Wk.useRef({})
 				
@@ -860177,16 +860201,16 @@ return table.freeze({
 				end
 				
 				local function updateToast(CallId, Dismiss)
-					-- upvalues: UseRefResult (copy), IKe (upval), DQ (upval), Default (upval), Yd (upval), DL (upval), DO (upval), DM (upval), DN (upval)
+					-- upvalues: UseRefResult (copy), IKf (upval), DQ (upval), Default (upval), Yd (upval), DL (upval), DO (upval), DM (upval), DN (upval)
 					local CurrentEntry = UseRefResult.current[CallId]
 					
-					if CurrentEntry == nil or Dismiss == IKe.Keep then return end
+					if CurrentEntry == nil or Dismiss == IKf.Keep then return end
 					UseRefResult.current[CallId] = nil
 					DQ:debug("{} - toast {}: notificationId={}, callId={}", "VoiceCallReceivedEventReceiver", Dismiss, CurrentEntry, CallId)
 					
-					if Dismiss == IKe.ShowMissed then
+					if Dismiss == IKf.ShowMissed then
 						Default:updateNotification(CurrentEntry, "missed")
-					elseif Dismiss == IKe.Dismiss then
+					elseif Dismiss == IKf.Dismiss then
 						Default:dismissNotification(CurrentEntry)
 					end
 					if Yd then
@@ -860195,9 +860219,9 @@ return table.freeze({
 				end
 				
 				Wk.useEffect(function()
-					-- upvalues: Default (upval), NotificationTypeEnum (upval), Yd (upval), readCallPayload (upval), UseRefResult (copy), HttpService (upval), DL (upval), DO (upval), DM (upval), DN (upval), FriendsCallingService (copy), DQ (upval), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), IKe (upval)
+					-- upvalues: Default (upval), NotificationTypeEnum (upval), Yd (upval), readCallPayload (upval), UseRefResult (copy), HttpService (upval), DL (upval), DO (upval), DM (upval), DN (upval), FriendsCallingService (copy), DQ (upval), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), IKf (upval)
 					local ListenToDisplayNotificationResult = Default:listenToDisplayNotification(function(ToastNotification)
-						-- upvalues: NotificationTypeEnum (upval), Yd (upval), readCallPayload (upval), UseRefResult (upval), HttpService (upval), DL (upval), DO (upval), DM (upval), DN (upval), FriendsCallingService (upval), DQ (upval), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), IKe (upval), Default (upval)
+						-- upvalues: NotificationTypeEnum (upval), Yd (upval), readCallPayload (upval), UseRefResult (upval), HttpService (upval), DL (upval), DO (upval), DM (upval), DN (upval), FriendsCallingService (upval), DQ (upval), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), IKf (upval), Default (upval)
 						if ToastNotification == nil or ToastNotification.notificationType ~= NotificationTypeEnum.VoiceCallReceived then return end
 						local CallId = nil
 						local CallData = nil
@@ -860247,7 +860271,7 @@ return table.freeze({
 								end
 							end
 							DQ:debug("{} - display: notificationId={}, callId={}, phase={}, endReason={}", "VoiceCallReceivedEventReceiver", ToastNotification.notificationId, CallId, if FriendsCallingInstance then FriendsCallingInstance.Phase.Name else "<no instance>", if FriendsCallingInstance then FriendsCallingInstance.EndReason.Name else "")
-							local Entry = if FriendsCallingInstance then if FriendsCallingInstance.Phase == FriendsCallingPhase.Ended and FriendsCallingInstance.EndReason ~= FriendsCallingEndReason.None then config[FriendsCallingInstance.EndReason.Name] or IKe.Dismiss elseif FriendsCallingInstance.Phase == FriendsCallingPhase.Active then IKe.Dismiss else IKe.Keep else IKe.Keep
+							local Entry = if FriendsCallingInstance then if FriendsCallingInstance.Phase == FriendsCallingPhase.Ended and FriendsCallingInstance.EndReason ~= FriendsCallingEndReason.None then config[FriendsCallingInstance.EndReason.Name] or IKf.Dismiss elseif FriendsCallingInstance.Phase == FriendsCallingPhase.Active then IKf.Dismiss else IKf.Keep else IKf.Keep
 							
 							if Yd then
 								DL(DO.Toast, DM.IncomingToast, DN.CheckPoint, CallId, {
@@ -860255,14 +860279,14 @@ return table.freeze({
 									phase = if FriendsCallingInstance then FriendsCallingInstance.Phase.Name else "none"
 								})
 							end
-							if Entry == IKe.Keep then
+							if Entry == IKf.Keep then
 								UseRefResult.current[CallId] = ToastNotification.notificationId
 							else
 								local NotificationId = ToastNotification.notificationId
 								
-								if Entry == IKe.ShowMissed then
+								if Entry == IKf.ShowMissed then
 									Default:updateNotification(NotificationId, "missed")
-								elseif Entry == IKe.Dismiss then
+								elseif Entry == IKf.Dismiss then
 									Default:dismissNotification(NotificationId)
 								end
 							end
@@ -860308,33 +860332,33 @@ return table.freeze({
 					end
 				end, { FriendsCallingService })
 				Wk.useEffect(function()
-					-- upvalues: DQ (upval), UseRefResult (copy), updateToast (copy), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), IKe (upval), FriendsCallingService (copy)
+					-- upvalues: DQ (upval), UseRefResult (copy), updateToast (copy), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), IKf (upval), FriendsCallingService (copy)
 					local ChangedConnections = {}
 					local ChildAddedConnection = FriendsCallingService.ChildAdded:Connect(function(Child)
-						-- upvalues: ChangedConnections (copy), DQ (upval), UseRefResult (upval), updateToast (upval), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), IKe (upval)
+						-- upvalues: ChangedConnections (copy), DQ (upval), UseRefResult (upval), updateToast (upval), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), IKf (upval)
 						if Child.ClassName == "FriendsCallingInstance" and ChangedConnections[Child] == nil then
 							ChangedConnections[Child] = Child.Changed:Connect(function(Property)
-								-- upvalues: DQ (upval), Child (copy), UseRefResult (upval), updateToast (upval), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), IKe (upval)
+								-- upvalues: DQ (upval), Child (copy), UseRefResult (upval), updateToast (upval), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), IKf (upval)
 								DQ:debug("{} - call {}: callId={}, phase={}, endReason={}, followed={}", "VoiceCallReceivedEventReceiver", Property, Child.CallId, Child.Phase.Name, Child.EndReason.Name, (tostring(UseRefResult.current[Child.CallId] ~= nil)))
-								updateToast(Child.CallId, if Child.Phase == FriendsCallingPhase.Ended and Child.EndReason ~= FriendsCallingEndReason.None then config[Child.EndReason.Name] or IKe.Dismiss elseif Child.Phase == FriendsCallingPhase.Active then IKe.Dismiss else IKe.Keep)
+								updateToast(Child.CallId, if Child.Phase == FriendsCallingPhase.Ended and Child.EndReason ~= FriendsCallingEndReason.None then config[Child.EndReason.Name] or IKf.Dismiss elseif Child.Phase == FriendsCallingPhase.Active then IKf.Dismiss else IKf.Keep)
 							end)
 							DQ:debug("{} - call {}: callId={}, phase={}, endReason={}, followed={}", "VoiceCallReceivedEventReceiver", "followed", Child.CallId, Child.Phase.Name, Child.EndReason.Name, (tostring(UseRefResult.current[Child.CallId] ~= nil)))
-							updateToast(Child.CallId, if Child.Phase == FriendsCallingPhase.Ended and Child.EndReason ~= FriendsCallingEndReason.None then config[Child.EndReason.Name] or IKe.Dismiss elseif Child.Phase == FriendsCallingPhase.Active then IKe.Dismiss else IKe.Keep)
+							updateToast(Child.CallId, if Child.Phase == FriendsCallingPhase.Ended and Child.EndReason ~= FriendsCallingEndReason.None then config[Child.EndReason.Name] or IKf.Dismiss elseif Child.Phase == FriendsCallingPhase.Active then IKf.Dismiss else IKf.Keep)
 							
 							return
 						end
 					end)
 					local ChildRemovedConnection = FriendsCallingService.ChildRemoved:Connect(function(Child)
-						-- upvalues: ChangedConnections (copy), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), IKe (upval), DQ (upval), UseRefResult (upval), updateToast (upval)
+						-- upvalues: ChangedConnections (copy), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), IKf (upval), DQ (upval), UseRefResult (upval), updateToast (upval)
 						local ChangedConnection = ChangedConnections[Child]
 						
 						if ChangedConnection == nil then return end
 						ChangedConnection:Disconnect()
 						ChangedConnections[Child] = nil
-						local Entry = if Child.Phase == FriendsCallingPhase.Ended and Child.EndReason ~= FriendsCallingEndReason.None then config[Child.EndReason.Name] or IKe.Dismiss elseif Child.Phase == FriendsCallingPhase.Active then IKe.Dismiss else IKe.Keep
+						local Entry = if Child.Phase == FriendsCallingPhase.Ended and Child.EndReason ~= FriendsCallingEndReason.None then config[Child.EndReason.Name] or IKf.Dismiss elseif Child.Phase == FriendsCallingPhase.Active then IKf.Dismiss else IKf.Keep
 						
-						if Entry == IKe.Keep then
-							Entry = IKe.Dismiss
+						if Entry == IKf.Keep then
+							Entry = IKf.Dismiss
 						end
 						DQ:debug("{} - call released: callId={}, phase={}, endReason={}, update={}, followed={}", "VoiceCallReceivedEventReceiver", Child.CallId, Child.Phase.Name, Child.EndReason.Name, Entry, (tostring(UseRefResult.current[Child.CallId] ~= nil)))
 						updateToast(Child.CallId, Entry)
@@ -860343,12 +860367,12 @@ return table.freeze({
 					for _, FriendsCallingInstance in FriendsCallingService:GetChildren() do
 						if FriendsCallingInstance.ClassName == "FriendsCallingInstance" and ChangedConnections[FriendsCallingInstance] == nil then
 							ChangedConnections[FriendsCallingInstance] = FriendsCallingInstance.Changed:Connect(function(Property)
-								-- upvalues: DQ (upval), FriendsCallingInstance (copy), UseRefResult (upval), updateToast (upval), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), IKe (upval)
+								-- upvalues: DQ (upval), FriendsCallingInstance (copy), UseRefResult (upval), updateToast (upval), FriendsCallingPhase (upval), FriendsCallingEndReason (upval), config (upval), IKf (upval)
 								DQ:debug("{} - call {}: callId={}, phase={}, endReason={}, followed={}", "VoiceCallReceivedEventReceiver", Property, FriendsCallingInstance.CallId, FriendsCallingInstance.Phase.Name, FriendsCallingInstance.EndReason.Name, (tostring(UseRefResult.current[FriendsCallingInstance.CallId] ~= nil)))
-								updateToast(FriendsCallingInstance.CallId, if FriendsCallingInstance.Phase == FriendsCallingPhase.Ended and FriendsCallingInstance.EndReason ~= FriendsCallingEndReason.None then config[FriendsCallingInstance.EndReason.Name] or IKe.Dismiss elseif FriendsCallingInstance.Phase == FriendsCallingPhase.Active then IKe.Dismiss else IKe.Keep)
+								updateToast(FriendsCallingInstance.CallId, if FriendsCallingInstance.Phase == FriendsCallingPhase.Ended and FriendsCallingInstance.EndReason ~= FriendsCallingEndReason.None then config[FriendsCallingInstance.EndReason.Name] or IKf.Dismiss elseif FriendsCallingInstance.Phase == FriendsCallingPhase.Active then IKf.Dismiss else IKf.Keep)
 							end)
 							DQ:debug("{} - call {}: callId={}, phase={}, endReason={}, followed={}", "VoiceCallReceivedEventReceiver", "followed", FriendsCallingInstance.CallId, FriendsCallingInstance.Phase.Name, FriendsCallingInstance.EndReason.Name, (tostring(UseRefResult.current[FriendsCallingInstance.CallId] ~= nil)))
-							updateToast(FriendsCallingInstance.CallId, if FriendsCallingInstance.Phase == FriendsCallingPhase.Ended and FriendsCallingInstance.EndReason ~= FriendsCallingEndReason.None then config[FriendsCallingInstance.EndReason.Name] or IKe.Dismiss elseif FriendsCallingInstance.Phase == FriendsCallingPhase.Active then IKe.Dismiss else IKe.Keep)
+							updateToast(FriendsCallingInstance.CallId, if FriendsCallingInstance.Phase == FriendsCallingPhase.Ended and FriendsCallingInstance.EndReason ~= FriendsCallingEndReason.None then config[FriendsCallingInstance.EndReason.Name] or IKf.Dismiss elseif FriendsCallingInstance.Phase == FriendsCallingPhase.Active then IKf.Dismiss else IKf.Keep)
 						end
 					end
 					return function()
@@ -860435,9 +860459,9 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iKa()
+		function Tbl1.iKb()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iKb")
+			return Tbl1.loadModule("iKc")
 		end
 		
 		function Tbl1.DeeplinkReceiversUnsubscribeOnUnmount()
@@ -860448,7 +860472,7 @@ return table.freeze({
 			return game:DefineFastFlag("DeferredDeeplinkTouchTypeGate", false)
 		end
 		
-		function Tbl1.iKf()
+		function Tbl1.iKg()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local RoactModule = require(CorePackages.Packages.Roact)
@@ -860457,15 +860481,15 @@ return table.freeze({
 			local Default = Tbl1.loadModule("cjP").default
 			local TModule = require(CorePackages.Packages.t)
 			local EoW = Tbl1.loadModule("eoW")
-			local IKg = Tbl1.loadModule("DeeplinkReceiversUnsubscribeOnUnmount")
-			local IKh = Tbl1.loadModule("DeferredDeeplinkTouchTypeGate")
+			local IKh = Tbl1.loadModule("DeeplinkReceiversUnsubscribeOnUnmount")
+			local IKi = Tbl1.loadModule("DeferredDeeplinkTouchTypeGate")
 			local LocalStorageKey = Tbl1.loadModule("dQL").Enums.LocalStorageKey
 			local HttpService = game:GetService("HttpService")
 			local UserInputService = game:GetService("UserInputService")
 			local Text = EoW.APIS_URL .. "v1/resolve/"
 			local Text1 = EoW.APIS_URL .. "v1/deferred-deeplink/"
 			
-			if IKh then
+			if IKi then
 				game:DefineFastInt("DeferredDeeplinkTouchTypeRetryIntervalMs", 10000)
 				game:DefineFastInt("DeferredDeeplinkTouchTypeMaxChecks", 4)
 			end
@@ -860486,12 +860510,12 @@ return table.freeze({
 			
 			local function resolveAndRoute(p1955, p1956)
 				-- upvalues: HttpService (copy), UserInputService (copy), LinkingProtocol (copy), Default (copy), config (copy), Text (copy)
-				local P46301 = p1956 or {}
-				local HttpService1 = P46301.httpService or HttpService
-				local UserInputService1 = P46301.userInputService or UserInputService
-				local LinkingProtocol1 = P46301.linkingProtocol or LinkingProtocol.default
-				local LoggingProtocol = P46301.loggingProtocol or Default
-				local NowMs = P46301.nowMs or function()
+				local P46302 = p1956 or {}
+				local HttpService1 = P46302.httpService or HttpService
+				local UserInputService1 = P46302.userInputService or UserInputService
+				local LinkingProtocol1 = P46302.linkingProtocol or LinkingProtocol.default
+				local LoggingProtocol = P46302.loggingProtocol or Default
+				local NowMs = P46302.nowMs or function()
 					return DateTime.now().UnixTimestampMillis
 				end
 				local AttributionAdName = if type(p1955) == "table" then p1955.attributionAdName else nil
@@ -860561,22 +860585,22 @@ return table.freeze({
 			
 			local function createTouchTypeCheck(p1955, p1956)
 				-- upvalues: HttpService (copy), UserInputService (copy), LinkingProtocol (copy), Default (copy), LocalStorageKey (copy), Tbl1 (upval), config (copy), Text1 (copy)
-				local P46307 = p1956 or {}
-				local HttpService1 = P46307.httpService or HttpService
-				local UserInputService1 = P46307.userInputService or UserInputService
-				local LinkingProtocol1 = P46307.linkingProtocol or LinkingProtocol.default
-				local LoggingProtocol = P46307.loggingProtocol or Default
-				local NowMs = P46307.nowMs or function()
+				local P46308 = p1956 or {}
+				local HttpService1 = P46308.httpService or HttpService
+				local UserInputService1 = P46308.userInputService or UserInputService
+				local LinkingProtocol1 = P46308.linkingProtocol or LinkingProtocol.default
+				local LoggingProtocol = P46308.loggingProtocol or Default
+				local NowMs = P46308.nowMs or function()
 					return DateTime.now().UnixTimestampMillis
 				end
 				local NowMsResult = NowMs()
-				local Delay1 = P46307.delay or task.delay
-				local GetBtid = P46307.getBtid or function()
+				local Delay1 = P46308.delay or task.delay
+				local GetBtid = P46308.getBtid or function()
 					-- upvalues: LocalStorageKey (upval)
 					return game:GetService("AppStorageService"):GetItem(LocalStorageKey.BrowserTrackerId)
 				end
-				local DeepLinkSignals = P46307.deepLinkSignals
-				local GetPreAuthUrlFunction = P46307.getPreAuthUrl
+				local DeepLinkSignals = P46308.deepLinkSignals
+				local GetPreAuthUrlFunction = P46308.getPreAuthUrl
 				
 				if DeepLinkSignals == nil or GetPreAuthUrlFunction == nil then
 					local CJl = Tbl1.loadModule("cJl")
@@ -860586,8 +860610,8 @@ return table.freeze({
 					}
 					GetPreAuthUrlFunction = GetPreAuthUrlFunction or CJl.Stores.PreAuthDeepLinkUrlStore.getUrl
 				end
-				local v652 = (P46307.retryIntervalMs or game:GetFastInt("DeferredDeeplinkTouchTypeRetryIntervalMs")) / 1000
-				local MaxChecks = P46307.maxChecks or game:GetFastInt("DeferredDeeplinkTouchTypeMaxChecks")
+				local v652 = (P46308.retryIntervalMs or game:GetFastInt("DeferredDeeplinkTouchTypeRetryIntervalMs")) / 1000
+				local MaxChecks = P46308.maxChecks or game:GetFastInt("DeferredDeeplinkTouchTypeMaxChecks")
 				local AttributionAdName = if type(p1955) == "table" then p1955.attributionAdName else nil
 				
 				if type(AttributionAdName) ~= "string" or AttributionAdName == "" then
@@ -860768,8 +860792,8 @@ return table.freeze({
 			end
 			
 			function DeeplinkResolutionEventReceiver.init(p1957)
-				-- upvalues: IKh (copy), createTouchTypeCheck (copy), MessageBus (copy), TModule (copy), Flag (ref), resolveAndRoute (copy)
-				p1957.touchTypeGateEnabled = if p1957.props.touchTypeGateEnabled == nil then IKh else p1957.props.touchTypeGateEnabled
+				-- upvalues: IKi (copy), createTouchTypeCheck (copy), MessageBus (copy), TModule (copy), Flag (ref), resolveAndRoute (copy)
+				p1957.touchTypeGateEnabled = if p1957.props.touchTypeGateEnabled == nil then IKi else p1957.props.touchTypeGateEnabled
 				local CreateTouchTypeCheck = p1957.props.createTouchTypeCheck or createTouchTypeCheck
 				p1957.subscriber = MessageBus.Subscriber.new()
 				p1957.subscriber:subscribe({
@@ -860813,8 +860837,8 @@ return table.freeze({
 			end
 			
 			function DeeplinkResolutionEventReceiver.willUnmount(p1957)
-				-- upvalues: IKg (copy)
-				if IKg then
+				-- upvalues: IKh (copy)
+				if IKh then
 					p1957.subscriber:unsubscribeFromAllMessages()
 				end
 				if p1957.touchTypeGateEnabled then
@@ -860859,7 +860883,7 @@ return table.freeze({
 				end
 			end
 			
-			if IKh then
+			if IKi then
 				DeeplinkResolutionEventReceiver = require(CorePackages.Packages.React).memo((withAuthState(_Component)))
 			end
 			DeeplinkResolutionEventReceiver._resolveAndRoute = resolveAndRoute
@@ -860875,14 +860899,14 @@ return table.freeze({
 			return DeeplinkResolutionEventReceiver
 		end
 		
-		function Tbl1.iKi()
+		function Tbl1.iKj()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local RoactModule = require(CorePackages.Packages.Roact)
 			local MessageBus = Tbl1.loadModule("gCg").MessageBus
 			local Default = Tbl1.loadModule("cjP").default
 			local TModule = require(CorePackages.Packages.t)
-			local IKg = Tbl1.loadModule("DeeplinkReceiversUnsubscribeOnUnmount")
+			local IKh = Tbl1.loadModule("DeeplinkReceiversUnsubscribeOnUnmount")
 			local HttpService = game:GetService("HttpService")
 			local Text = Tbl1.loadModule("eoW").APIS_URL .. "v1/attribution-contexts"
 			game:DefineFastInt("AttributionContextRecordedThrottleHundredthsPercent", 10000)
@@ -860896,10 +860920,10 @@ return table.freeze({
 			
 			local function recordAttributionContext(Last, p1957)
 				-- upvalues: HttpService (copy), Default (copy), config (copy), Text (copy)
-				local P46325 = p1957 or {}
-				local HttpService1 = P46325.httpService or HttpService
-				local LoggingProtocol = P46325.loggingProtocol or Default
-				local NowMs = P46325.nowMs or function()
+				local P46326 = p1957 or {}
+				local HttpService1 = P46326.httpService or HttpService
+				local LoggingProtocol = P46326.loggingProtocol or Default
+				local NowMs = P46326.nowMs or function()
 					return DateTime.now().UnixTimestampMillis
 				end
 				
@@ -860972,8 +860996,8 @@ return table.freeze({
 			end
 			
 			function AttributionContextEventReceiver.willUnmount(p1957)
-				-- upvalues: IKg (copy)
-				if IKg then
+				-- upvalues: IKh (copy)
+				if IKh then
 					p1957.subscriber:unsubscribeFromAllMessages()
 				end
 			end
@@ -860983,7 +861007,7 @@ return table.freeze({
 			return AttributionContextEventReceiver
 		end
 		
-		function Tbl1.iKj()
+		function Tbl1.iKk()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local MarketplaceService = game:GetService("MarketplaceService")
@@ -861229,7 +861253,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iKl()
+		function Tbl1.iKm()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -861240,7 +861264,7 @@ return table.freeze({
 			local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 			local UseLocalizationFunction = Tbl1.loadModule("ezD").Hooks.useLocalization
 			local DLT = Tbl1.loadModule("dLT")
-			local IFX = Tbl1.loadModule("iFX")
+			local IFY = Tbl1.loadModule("iFY")
 			local DQK = Tbl1.loadModule("dQK")
 			local UseDispatchFunction = Tbl1.loadModule("dRY").Hooks.RoactRodux.useDispatch
 			local EAG = Tbl1.loadModule("eAG")
@@ -861248,7 +861272,7 @@ return table.freeze({
 			local NavigationCommands = if FFlagSignalsNavP3Dispatch then Tbl1.loadModule("dQP").NavigationCommands else nil
 			
 			return function(p1957)
-				-- upvalues: UseDispatchFunction (copy), UseLocalizationFunction (copy), DQK (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), EAG (copy), UseStyleFunction (copy), IFX (copy), ReactModule (copy), PartialPageModal (copy), ButtonType (copy), NormalizeFontFaceFunction (copy), DLT (copy)
+				-- upvalues: UseDispatchFunction (copy), UseLocalizationFunction (copy), DQK (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), EAG (copy), UseStyleFunction (copy), IFY (copy), ReactModule (copy), PartialPageModal (copy), ButtonType (copy), NormalizeFontFaceFunction (copy), DLT (copy)
 				local UseDispatchResult = UseDispatchFunction()
 				local UseLocalizationResult = UseLocalizationFunction({
 					LearnMoreText = "Feature.LocaleRestriction.Label.LearnMore",
@@ -861278,7 +861302,7 @@ return table.freeze({
 				local Theme = UseStyleResult.Theme
 				local UseStyleResultFont = UseStyleResult.Font
 				local GlobalGuiInset = p1957.globalGuiInset
-				GlobalGuiInset.bottom = IFX()
+				GlobalGuiInset.bottom = IFY()
 				
 				return ReactModule.createElement("ScreenGui", {
 					IgnoreGuiInset = true,
@@ -861344,7 +861368,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iKk()
+		function Tbl1.iKl()
 			-- upvalues: Tbl1 (ref)
 			local CoreGui = game:GetService("CoreGui")
 			local CorePackages = game:GetService("CorePackages")
@@ -861370,12 +861394,12 @@ return table.freeze({
 			local GetUserAccessStore = if FFlagUseSignalsForUserAccess then Tbl1.loadModule("gEd").GetUserAccessStore else nil
 			local UseIsRestrictedBySource = if FFlagUseSignalsForUserAccess then Tbl1.loadModule("gEc").useIsRestrictedBySource else nil
 			local EvY = Tbl1.loadModule("evY")
-			local IKl = Tbl1.loadModule("iKl")
+			local IKm = Tbl1.loadModule("iKm")
 			local GDU = Tbl1.loadModule("gDU")
 			local LocaleRestrictionEventReceiver = RoactModule.PureComponent:extend("LocaleRestrictionEventReceiver")
 			
 			function LocaleRestrictionEventReceiver.render(p1957)
-				-- upvalues: CryoModule (copy), GDU (copy), ReactRobloxModule (copy), ReactModule (copy), RoactModule (copy), IKl (copy), CoreGui (copy)
+				-- upvalues: CryoModule (copy), GDU (copy), ReactRobloxModule (copy), ReactModule (copy), RoactModule (copy), IKm (copy), CoreGui (copy)
 				local UnionResult = CryoModule.Dictionary.union(p1957.props.globalGuiInset, { top = p1957.props.statusBarHeight })
 				
 				return if p1957.props.restrictionDetail and p1957.props.restrictionDetail.source == GDU.LocaleUnavailable then ReactRobloxModule.createPortal({
@@ -861385,7 +861409,7 @@ return table.freeze({
 						Size = UDim2.fromScale(1, 1),
 						ref = p1957.props.forwardRef
 					}, {
-						ModerationOverlay = RoactModule.createElement(IKl, {
+						ModerationOverlay = RoactModule.createElement(IKm, {
 							screenSize = p1957.props.screenSize,
 							globalGuiInset = UnionResult
 						})
@@ -861459,7 +861483,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iKo()
+		function Tbl1.iKp()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -861469,10 +861493,10 @@ return table.freeze({
 			local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 			local UseLocalizationFunction = Tbl1.loadModule("ezD").Hooks.useLocalization
 			local DLT = Tbl1.loadModule("dLT")
-			local IFX = Tbl1.loadModule("iFX")
+			local IFY = Tbl1.loadModule("iFY")
 			
 			return function(p1957)
-				-- upvalues: UseLocalizationFunction (copy), UseStyleFunction (copy), IFX (copy), ReactModule (copy), ButtonType (copy), InteractiveAlert (copy), DLT (copy)
+				-- upvalues: UseLocalizationFunction (copy), UseStyleFunction (copy), IFY (copy), ReactModule (copy), ButtonType (copy), InteractiveAlert (copy), DLT (copy)
 				local UseLocalizationResult = UseLocalizationFunction({
 					AddFifteenButtonText = "Feature.Screentime.Label.FifteenMoreMinutes",
 					AddFiveButtonText = "Feature.Screentime.Label.FiveMoreMinutes",
@@ -861483,7 +861507,7 @@ return table.freeze({
 				local Theme = UseStyleFunction().Theme
 				local GlobalGuiInset = p1957.globalGuiInset
 				local _UDim2 = UDim2.fromOffset(0, GlobalGuiInset.top)
-				local _UDim2_1 = UDim2.fromOffset(ScreenSize.X, ScreenSize.Y - GlobalGuiInset.top - IFX())
+				local _UDim2_1 = UDim2.fromOffset(ScreenSize.X, ScreenSize.Y - GlobalGuiInset.top - IFY())
 				local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 				
 				return ReactModule.createElement("ScreenGui", {
@@ -861552,7 +861576,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iKp()
+		function Tbl1.iKq()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -861562,10 +861586,10 @@ return table.freeze({
 			local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 			local UseLocalizationFunction = Tbl1.loadModule("ezD").Hooks.useLocalization
 			local DLT = Tbl1.loadModule("dLT")
-			local IFX = Tbl1.loadModule("iFX")
+			local IFY = Tbl1.loadModule("iFY")
 			
 			return function(p1957)
-				-- upvalues: UseLocalizationFunction (copy), UseStyleFunction (copy), IFX (copy), ReactModule (copy), ButtonType (copy), InteractiveAlert (copy), DLT (copy)
+				-- upvalues: UseLocalizationFunction (copy), UseStyleFunction (copy), IFY (copy), ReactModule (copy), ButtonType (copy), InteractiveAlert (copy), DLT (copy)
 				local UseLocalizationResult = UseLocalizationFunction({
 					RetryButtonText = "Amp.ErrorScreen.Retry",
 					OkButtonText = "CommonUI.Controls.Action.OK",
@@ -861576,7 +861600,7 @@ return table.freeze({
 				local Theme = UseStyleFunction().Theme
 				local GlobalGuiInset = p1957.globalGuiInset
 				local _UDim2 = UDim2.fromOffset(0, GlobalGuiInset.top)
-				local _UDim2_1 = UDim2.fromOffset(ScreenSize.X, ScreenSize.Y - GlobalGuiInset.top - IFX())
+				local _UDim2_1 = UDim2.fromOffset(ScreenSize.X, ScreenSize.Y - GlobalGuiInset.top - IFY())
 				local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 				
 				return ReactModule.createElement("ScreenGui", {
@@ -861654,7 +861678,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iKq()
+		function Tbl1.iKr()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -861664,10 +861688,10 @@ return table.freeze({
 			local Loading = FoundationModule.Loading
 			local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 			local DLT = Tbl1.loadModule("dLT")
-			local IFX = Tbl1.loadModule("iFX")
+			local IFY = Tbl1.loadModule("iFY")
 			
 			return function(p1957)
-				-- upvalues: UseStyleFunction (copy), IFX (copy), ReactModule (copy), DLT (copy), Loading (copy), IconSize (copy)
+				-- upvalues: UseStyleFunction (copy), IFY (copy), ReactModule (copy), DLT (copy), Loading (copy), IconSize (copy)
 				local ScreenSize = p1957.screenSize
 				local Theme = UseStyleFunction().Theme
 				local GlobalGuiInset = p1957.globalGuiInset
@@ -861690,7 +861714,7 @@ return table.freeze({
 							BorderSizePixel = 0,
 							BackgroundTransparency = 1,
 							Position = UDim2.fromOffset(0, GlobalGuiInset.top),
-							Size = UDim2.fromOffset(ScreenSize.X, ScreenSize.Y - GlobalGuiInset.top - IFX())
+							Size = UDim2.fromOffset(ScreenSize.X, ScreenSize.Y - GlobalGuiInset.top - IFY())
 						}, {
 							Content = ReactModule.createElement(Loading, {
 								AnchorPoint = Vector2.new(0.5, 0.5),
@@ -861703,7 +861727,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iKr()
+		function Tbl1.iKs()
 			-- upvalues: Tbl1 (ref)
 			local HttpService = game:GetService("HttpService")
 			local EoW = Tbl1.loadModule("eoW")
@@ -861714,7 +861738,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iKn()
+		function Tbl1.iKo()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -861731,12 +861755,12 @@ return table.freeze({
 			local GFT = Tbl1.loadModule("gFT")
 			local UseLocalizationFunction = Tbl1.loadModule("ezD").Hooks.useLocalization
 			local DLT = Tbl1.loadModule("dLT")
-			local IFX = Tbl1.loadModule("iFX")
+			local IFY = Tbl1.loadModule("iFY")
 			local UseAppPolicyFunction = Tbl1.loadModule("dRW").useAppPolicy
-			local IKo = Tbl1.loadModule("iKo")
 			local IKp = Tbl1.loadModule("iKp")
 			local IKq = Tbl1.loadModule("iKq")
 			local IKr = Tbl1.loadModule("iKr")
+			local IKs = Tbl1.loadModule("iKs")
 			local ParentalControlsScreentimeLockoutPollIntervalMs = game:DefineFastInt("ParentalControlsScreentimeLockoutPollIntervalMs", 15000)
 			local FFlagEnableScreentimeMoreTimeOption = Tbl1.loadModule("vT").FFlagEnableScreentimeMoreTimeOption
 			local FFlagEnableUserAccessServiceIntegration = Tbl1.loadModule("vT").FFlagEnableUserAccessServiceIntegration
@@ -861793,7 +861817,7 @@ return table.freeze({
 					end
 				}
 			end)(if FFlagEnableScreentimeMoreTimeOption then function(p1957)
-				-- upvalues: UseLocalizationFunction (copy), UseStyleFunction (copy), IFX (copy), FFlagEnableScreentimeMoreTimeOption (copy), UseAppPolicyFunction (copy), ReactModule (copy), ParentalControlsScreentimeLockoutPollIntervalMs (copy), SetIntervalFunction (copy), ClearIntervalFunction (copy), InteractiveAlert (copy), getAddMoreTimeButtonStackProps (copy), IKq (copy), IKo (copy), IKr (copy), IKp (copy), DLT (copy)
+				-- upvalues: UseLocalizationFunction (copy), UseStyleFunction (copy), IFY (copy), FFlagEnableScreentimeMoreTimeOption (copy), UseAppPolicyFunction (copy), ReactModule (copy), ParentalControlsScreentimeLockoutPollIntervalMs (copy), SetIntervalFunction (copy), ClearIntervalFunction (copy), InteractiveAlert (copy), getAddMoreTimeButtonStackProps (copy), IKr (copy), IKp (copy), IKs (copy), IKq (copy), DLT (copy)
 				local UseLocalizationResult = UseLocalizationFunction({
 					CloseText = "CommonUI.Controls.Action.CloseRoblox",
 					TitleText = "Feature.Screentime.Heading.ScreentimeLimitDialog",
@@ -861804,7 +861828,7 @@ return table.freeze({
 				local Theme = UseStyleFunction().Theme
 				local GlobalGuiInset = p1957.globalGuiInset
 				local _UDim2 = UDim2.fromOffset(0, GlobalGuiInset.top)
-				local _UDim2_1 = UDim2.fromOffset(ScreenSize.X, ScreenSize.Y - GlobalGuiInset.top - IFX())
+				local _UDim2_1 = UDim2.fromOffset(ScreenSize.X, ScreenSize.Y - GlobalGuiInset.top - IFY())
 				local UseAppPolicyResult = if FFlagEnableScreentimeMoreTimeOption then UseAppPolicyFunction(function(p1958)
 					return p1958.getScreentimeMoreTimeOptionEnabled()
 				end) else false
@@ -861836,7 +861860,7 @@ return table.freeze({
 					end)
 				})
 				
-				return if p1957.userAccess == nil then nil elseif UseStateResult == 5 then ReactModule.createElement(IKq, { screenSize = ScreenSize, globalGuiInset = GlobalGuiInset }) elseif UseStateResult == 2 then ReactModule.createElement(IKo, {
+				return if p1957.userAccess == nil then nil elseif UseStateResult == 5 then ReactModule.createElement(IKr, { screenSize = ScreenSize, globalGuiInset = GlobalGuiInset }) elseif UseStateResult == 2 then ReactModule.createElement(IKp, {
 					screenSize = ScreenSize,
 					globalGuiInset = GlobalGuiInset,
 					onClose = function()
@@ -861844,8 +861868,8 @@ return table.freeze({
 						UseStateResult2(1)
 					end,
 					onAddTime = function(p1958)
-						-- upvalues: IKr (upval), p1957 (copy), UseStateResult2 (copy), UseStateResult2_1 (copy)
-						IKr(p1957.networking, p1958):andThen(function()
+						-- upvalues: IKs (upval), p1957 (copy), UseStateResult2 (copy), UseStateResult2_1 (copy)
+						IKs(p1957.networking, p1958):andThen(function()
 							-- upvalues: UseStateResult2 (upval)
 							UseStateResult2(5)
 						end):catch(function()
@@ -861854,7 +861878,7 @@ return table.freeze({
 							UseStateResult2(3)
 						end)
 					end
-				}) elseif UseStateResult == 3 then ReactModule.createElement(IKp, {
+				}) elseif UseStateResult == 3 then ReactModule.createElement(IKq, {
 					screenSize = ScreenSize,
 					globalGuiInset = GlobalGuiInset,
 					onClose = function()
@@ -861862,8 +861886,8 @@ return table.freeze({
 						UseStateResult2(1)
 					end,
 					onRetry = function()
-						-- upvalues: IKr (upval), p1957 (copy), UseStateResult1 (copy), UseStateResult2 (copy)
-						IKr(p1957.networking, UseStateResult1):andThen(function()
+						-- upvalues: IKs (upval), p1957 (copy), UseStateResult1 (copy), UseStateResult2 (copy)
+						IKs(p1957.networking, UseStateResult1):andThen(function()
 							-- upvalues: UseStateResult2 (upval)
 							UseStateResult2(5)
 						end):catch(function()
@@ -861871,7 +861895,7 @@ return table.freeze({
 							UseStateResult2(4)
 						end)
 					end
-				}) elseif UseStateResult == 4 then ReactModule.createElement(IKp, {
+				}) elseif UseStateResult == 4 then ReactModule.createElement(IKq, {
 					screenSize = ScreenSize,
 					globalGuiInset = GlobalGuiInset,
 					onClose = function()
@@ -861901,7 +861925,7 @@ return table.freeze({
 					})
 				})
 			end else function(p1957)
-				-- upvalues: UseLocalizationFunction (copy), UseStyleFunction (copy), IFX (copy), ReactModule (copy), ParentalControlsScreentimeLockoutPollIntervalMs (copy), SetIntervalFunction (copy), ClearIntervalFunction (copy), PartialPageModal (copy), NormalizeFontFaceFunction (copy), DLT (copy)
+				-- upvalues: UseLocalizationFunction (copy), UseStyleFunction (copy), IFY (copy), ReactModule (copy), ParentalControlsScreentimeLockoutPollIntervalMs (copy), SetIntervalFunction (copy), ClearIntervalFunction (copy), PartialPageModal (copy), NormalizeFontFaceFunction (copy), DLT (copy)
 				local UseLocalizationResult = UseLocalizationFunction({
 					CloseText = "CommonUI.Controls.Action.CloseRoblox",
 					TitleText = "Feature.Screentime.Heading.ScreentimeLimitDialog",
@@ -861913,7 +861937,7 @@ return table.freeze({
 				local UseStyleResultFont = UseStyleResult.Font
 				local GlobalGuiInset = p1957.globalGuiInset
 				local _UDim2 = UDim2.fromOffset(0, GlobalGuiInset.top)
-				local _UDim2_1 = UDim2.fromOffset(ScreenSize.X, ScreenSize.Y - GlobalGuiInset.top - IFX())
+				local _UDim2_1 = UDim2.fromOffset(ScreenSize.X, ScreenSize.Y - GlobalGuiInset.top - IFY())
 				ReactModule.useEffect(function()
 					-- upvalues: ParentalControlsScreentimeLockoutPollIntervalMs (upval), SetIntervalFunction (upval), p1957 (copy), ClearIntervalFunction (upval)
 					local SetIntervalResult = SetIntervalFunction(function()
@@ -861981,7 +862005,7 @@ return table.freeze({
 			return (Tbl1.loadModule("evT").RoactServices.connect({ networking = Tbl1.loadModule("ezC") })(MemoResult))
 		end
 		
-		function Tbl1.iKm()
+		function Tbl1.iKn()
 			-- upvalues: Tbl1 (ref)
 			local CoreGui = game:GetService("CoreGui")
 			local CorePackages = game:GetService("CorePackages")
@@ -862005,12 +862029,12 @@ return table.freeze({
 			local UseSignalStateFunction = require(CorePackages.Packages.SignalsReact).useSignalState
 			local GetUserAccessStore = if FFlagUseSignalsForUserAccess then Tbl1.loadModule("gEd").GetUserAccessStore else nil
 			local UseIsRestrictedBySource = if FFlagUseSignalsForUserAccess then Tbl1.loadModule("gEc").useIsRestrictedBySource else nil
-			local IKn = Tbl1.loadModule("iKn")
+			local IKo = Tbl1.loadModule("iKo")
 			local GDU = Tbl1.loadModule("gDU")
 			local ParentalControlsScreentimeEventReceiver = RoactModule.PureComponent:extend("ParentalControlsScreentimeEventReceiver")
 			
 			function ParentalControlsScreentimeEventReceiver.render(p1957)
-				-- upvalues: CryoModule (copy), GDU (copy), ReactRobloxModule (copy), ReactModule (copy), IKn (copy), CoreGui (copy)
+				-- upvalues: CryoModule (copy), GDU (copy), ReactRobloxModule (copy), ReactModule (copy), IKo (copy), CoreGui (copy)
 				local UnionResult = CryoModule.Dictionary.union(p1957.props.globalGuiInset, { top = p1957.props.statusBarHeight })
 				
 				return if p1957.props.restrictionDetail and p1957.props.restrictionDetail.source == GDU.Screentime then ReactRobloxModule.createPortal({
@@ -862020,7 +862044,7 @@ return table.freeze({
 						Size = UDim2.fromScale(1, 1),
 						ref = p1957.props.forwardRef
 					}, {
-						ModerationOverlay = ReactModule.createElement(IKn, {
+						ModerationOverlay = ReactModule.createElement(IKo, {
 							screenSize = p1957.props.screenSize,
 							globalGuiInset = UnionResult
 						})
@@ -862089,7 +862113,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iKt()
+		function Tbl1.iKu()
 			-- upvalues: Tbl1 (ref)
 			local EoW = Tbl1.loadModule("eoW")
 			local HttpService = game:GetService("HttpService")
@@ -862116,7 +862140,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iKu()
+		function Tbl1.iKv()
 			-- upvalues: Tbl1 (ref)
 			local EAq = Tbl1.loadModule("eAq")
 			local EAr = Tbl1.loadModule("eAr")
@@ -862137,7 +862161,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iKv()
+		function Tbl1.iKw()
 			-- upvalues: Tbl1 (ref)
 			local EAq = Tbl1.loadModule("eAq")
 			local EAr = Tbl1.loadModule("eAr")
@@ -862151,30 +862175,30 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iKw()
+		function Tbl1.iKx()
 			-- upvalues: Tbl1 (ref)
 			local AppStorageService = game:GetService("AppStorageService")
 			local GCf = Tbl1.loadModule("gCf")
 			local config = { BASELINE = "v10.1", CLOSED_SELF_VIEW = "v10.2" }
 			
-			function LUAUWEAVE_MODULE_GLOBALS_iKw_canShowChromeSurvey(p1957): boolean
+			function LUAUWEAVE_MODULE_GLOBALS_iKx_canShowChromeSurvey(p1957): boolean
 				-- upvalues: config (copy)
 				if p1957 == "" or p1957 == nil then
 					return false
 				end
-				local LUAUWEAVE_MODULE_GLOBALS_iKw_getCurrentMenuVersionResult = LUAUWEAVE_MODULE_GLOBALS_iKw_getCurrentMenuVersion()
+				local LUAUWEAVE_MODULE_GLOBALS_iKx_getCurrentMenuVersionResult = LUAUWEAVE_MODULE_GLOBALS_iKx_getCurrentMenuVersion()
 				local Flag = false
 				
 				for _, value in config do
-					if p1957 == value and p1957 == LUAUWEAVE_MODULE_GLOBALS_iKw_getCurrentMenuVersionResult then
+					if p1957 == value and p1957 == LUAUWEAVE_MODULE_GLOBALS_iKx_getCurrentMenuVersionResult then
 						Flag = true
 						break
 					end
 				end
-				return Flag or p1957 == "v10.0" and p1957 == LUAUWEAVE_MODULE_GLOBALS_iKw_getCurrentMenuVersionResult
+				return Flag or p1957 == "v10.0" and p1957 == LUAUWEAVE_MODULE_GLOBALS_iKx_getCurrentMenuVersionResult
 			end
 			
-			function LUAUWEAVE_MODULE_GLOBALS_iKw_getCurrentMenuVersion()
+			function LUAUWEAVE_MODULE_GLOBALS_iKx_getCurrentMenuVersion()
 				-- upvalues: AppStorageService (copy), GCf (copy)
 				local Success, Result = pcall(function()
 					-- upvalues: AppStorageService (upval), GCf (upval)
@@ -862185,11 +862209,11 @@ return table.freeze({
 			end
 			
 			return {
-				canShowChromeSurvey = LUAUWEAVE_MODULE_GLOBALS_iKw_canShowChromeSurvey
+				canShowChromeSurvey = LUAUWEAVE_MODULE_GLOBALS_iKx_canShowChromeSurvey
 			}
 		end
 		
-		function Tbl1.iKx()
+		function Tbl1.iKy()
 			-- upvalues: Tbl1 (ref)
 			local CjP = Tbl1.loadModule("cjP")
 			local Default = CjP.default
@@ -862248,7 +862272,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iKs()
+		function Tbl1.iKt()
 			-- upvalues: Tbl1 (ref)
 			local Players = game:GetService("Players")
 			local CorePackages = game:GetService("CorePackages")
@@ -862269,17 +862293,17 @@ return table.freeze({
 			local RoactAppExperimentModule = require(CorePackages.Packages.RoactAppExperiment)
 			local RoactAppPolicy = Tbl1.loadModule("dRW").RoactAppPolicy
 			local FOJ = Tbl1.loadModule("fOJ")
-			local IKt = Tbl1.loadModule("iKt")
 			local IKu = Tbl1.loadModule("iKu")
 			local IKv = Tbl1.loadModule("iKv")
-			local GCf = Tbl1.loadModule("gCf")
 			local IKw = Tbl1.loadModule("iKw")
+			local GCf = Tbl1.loadModule("gCf")
 			local IKx = Tbl1.loadModule("iKx")
-			local IKy = Tbl1.loadModule("SurvBloxEnabled")
-			local IKz = Tbl1.loadModule("SurvBloxLocalStorageEnabled")
-			local IKA = Tbl1.loadModule("SurvBloxAddSurveyLinkParamsEnabled")
-			local IKB = Tbl1.loadModule("SurvBloxRequiredCooldownMs")
-			local IKC = Tbl1.loadModule("SurvBloxTrackingFixes")
+			local IKy = Tbl1.loadModule("iKy")
+			local IKz = Tbl1.loadModule("SurvBloxEnabled")
+			local IKA = Tbl1.loadModule("SurvBloxLocalStorageEnabled")
+			local IKB = Tbl1.loadModule("SurvBloxAddSurveyLinkParamsEnabled")
+			local IKC = Tbl1.loadModule("SurvBloxRequiredCooldownMs")
+			local IKD = Tbl1.loadModule("SurvBloxTrackingFixes")
 			local OPENSURVEYEVENTDESCRIPTOR = Tbl1.loadModule("fXE").OPEN_SURVEY_EVENT_DESCRIPTOR
 			local ValueOfResult = TModule.valueOf((Tbl1.loadModule("fXF")))
 			local FFlagSurvBloxEventTypeEnabled = Tbl1.loadModule("vT").FFlagSurvBloxEventTypeEnabled
@@ -862323,41 +862347,41 @@ return table.freeze({
 			}
 			
 			function CsatSurveyInterceptEventReceiver.getSurveyUrl(p1957, p1958, _, p1959)
-				-- upvalues: TModule (copy), Players (copy), IKy (copy), FFlagSurvBloxEventTypeEnabled (copy), IKt (copy), IKC (copy), IKA (copy), FOJ (copy), GCf (copy)
+				-- upvalues: TModule (copy), Players (copy), IKz (copy), FFlagSurvBloxEventTypeEnabled (copy), IKu (copy), IKD (copy), IKB (copy), FOJ (copy), GCf (copy)
 				assert(TModule.boolean(p1957.props.restrictTextInput))
-				local P46386 = p1958 or tostring(Players.LocalPlayer.UserId)
-				assert(TModule.string(P46386))
+				local P46387 = p1958 or tostring(Players.LocalPlayer.UserId)
+				assert(TModule.string(P46387))
 				local SessionInfoString = p1957.props.sessionService:generateSessionInfoString(false, true, false, false)
 				
-				if not IKy() then
+				if not IKz() then
 					assert(TModule.string(p1957.props.baseUrlFormat))
 					assert(TModule.string(p1957.props.surveyId))
 					
 					return (FOJ.fromString(p1957.props.baseUrlFormat)({
 						surveyId = p1957.props.surveyId or "",
-						userId = P46386 or "0",
+						userId = P46387 or "0",
 						restrictTextInput = tostring(p1957.props.restrictTextInput) or "true",
 						sessionIds = SessionInfoString,
 						menuVersion = p1957.props.surveyName == GCf.CHROME_SURVEY_NAME and p1957.props.menuVersion or ""
 					}))
 				end
-				local v653, v654 = IKt(p1957.props.networking, if FFlagSurvBloxEventTypeEnabled then p1959 else nil):await()
+				local v653, v654 = IKu(p1957.props.networking, if FFlagSurvBloxEventTypeEnabled then p1959 else nil):await()
 				
-				if IKC() then
+				if IKD() then
 					if v653 and v654 then
 						p1957:trackSurveyIdLocally()
 						
 						if v654.shouldPromptSurvey then
-							return if IKA() then FOJ.fromString(v654.surveyLink)({
-								userId = P46386 or "0",
+							return if IKB() then FOJ.fromString(v654.surveyLink)({
+								userId = P46387 or "0",
 								restrictTextInput = tostring(p1957.props.restrictTextInput) or "true",
 								sessionIds = SessionInfoString
 							}) else v654.surveyLink
 						end
 					end
 				elseif v653 and v654 and v654.shouldPromptSurvey then
-					return if IKA() then FOJ.fromString(v654.surveyLink)({
-						userId = P46386 or "0",
+					return if IKB() then FOJ.fromString(v654.surveyLink)({
+						userId = P46387 or "0",
 						restrictTextInput = tostring(p1957.props.restrictTextInput) or "true",
 						sessionIds = SessionInfoString
 					}) else v654.surveyLink
@@ -862395,8 +862419,8 @@ return table.freeze({
 			end
 			
 			function CsatSurveyInterceptEventReceiver.trackSurveyIdLocally(p1958)
-				-- upvalues: IKy (copy), IKz (copy), AppStorageService (copy), GCf (copy), TModule (copy), CryoModule (copy), HttpService (copy)
-				if not IKy() then
+				-- upvalues: IKz (copy), IKA (copy), AppStorageService (copy), GCf (copy), TModule (copy), CryoModule (copy), HttpService (copy)
+				if not IKz() then
 					assert(TModule.string(p1958.props.surveyId))
 					
 					if p1958:hasCompletedSurvey() then return end
@@ -862414,7 +862438,7 @@ return table.freeze({
 						warn("Uncaught exception for setting completed CSAT survey ids on app storage", Result1)
 						p1958.props.analyticsService:SetRBXEventStream(GCf.ANALYTICS_CONTEXT_APP, GCf.ANALYTICS_SURVEY_EVENT, GCf.ANALYTICS_EXPERIMENT_MENU_SET_COMPLETED_SURVEY_IDS_FIELD, { error = Result1 })
 					end
-				elseif IKz() then
+				elseif IKA() then
 					local Success, Result = pcall(function()
 						-- upvalues: AppStorageService (upval), GCf (upval)
 						AppStorageService:SetItem(GCf.LOCAL_STORAGE_KEY_CSAT_LAST_SURVBLOX_CALL_TIMESTAMP, (tostring(DateTime.now().UnixTimestampMillis)))
@@ -862430,9 +862454,9 @@ return table.freeze({
 			end
 			
 			function CsatSurveyInterceptEventReceiver.canShowSurvey(p1958)
-				-- upvalues: IKy (copy), IKz (copy), AppStorageService (copy), GCf (copy), IKx (copy), IKB (copy), TModule (copy), IKw (copy)
-				if IKy() then
-					if not IKz() then
+				-- upvalues: IKz (copy), IKA (copy), AppStorageService (copy), GCf (copy), IKy (copy), IKC (copy), TModule (copy), IKx (copy)
+				if IKz() then
+					if not IKA() then
 						return true
 					end
 					local Success, Result = pcall(function()
@@ -862445,12 +862469,12 @@ return table.freeze({
 						
 						if Number == -1 then
 							return true
-						elseif IKB() <= DateTime.now().UnixTimestampMillis - Number then
+						elseif IKC() <= DateTime.now().UnixTimestampMillis - Number then
 							return true
 						end
 					else
 						warn("Unable to fetch last time a call to SurvBlox was made ", Result)
-						IKx.logGetLastSurvBloxCallTimestampError()
+						IKy.logGetLastSurvBloxCallTimestampError()
 					end
 					return false
 				else
@@ -862461,7 +862485,7 @@ return table.freeze({
 					elseif p1958:hasCompletedSurvey() then
 						return false
 					elseif p1958.props.surveyName == GCf.CHROME_SURVEY_NAME then
-						local CanShowChromeSurvey = IKw.canShowChromeSurvey(p1958.props.menuVersion)
+						local CanShowChromeSurvey = IKx.canShowChromeSurvey(p1958.props.menuVersion)
 						
 						return p1958.props.isQualified and CanShowChromeSurvey
 					else
@@ -862471,7 +862495,7 @@ return table.freeze({
 			end
 			
 			function CsatSurveyInterceptEventReceiver.openSurveyWebviewWithPrompt(p1958, SurveyUrl, FormatResult)
-				-- upvalues: IKC (copy)
+				-- upvalues: IKD (copy)
 				function p1958.surveyPromptFunc()
 					-- upvalues: p1958 (copy), SurveyUrl (copy), FormatResult (copy)
 					wait(0.2)
@@ -862484,7 +862508,7 @@ return table.freeze({
 					p1958:trackSurveyIdLocally()
 				end
 				
-				if IKC() then
+				if IKD() then
 					p1958.props.openSurveyPromptWithSurvBlox(p1958.surveyPromptFunc, p1958.surveyPromptClose)
 					
 					return
@@ -862494,13 +862518,13 @@ return table.freeze({
 			end
 			
 			function CsatSurveyInterceptEventReceiver.openSurveyWebview(p1958, UserId, CustomProps, EventType)
-				-- upvalues: GCf (copy), IKy (copy), IKC (copy)
+				-- upvalues: GCf (copy), IKz (copy), IKD (copy)
 				if p1958:canShowSurvey() then
 					local SurveyUrl = p1958:getSurveyUrl(UserId, CustomProps, EventType)
 					local FormatResult = p1958.props.localization:Format(GCf.WEBVIEW_NAME_KEY)
 					
-					if IKy() and SurveyUrl == "" then return end
-					if IKC() then
+					if IKz() and SurveyUrl == "" then return end
+					if IKD() then
 						p1958:openSurveyWebviewWithPrompt(SurveyUrl, FormatResult)
 						
 						return
@@ -862517,10 +862541,10 @@ return table.freeze({
 			end
 			
 			function CsatSurveyInterceptEventReceiver.triggerEventTypeIsAllowed(p1958, EventType): boolean
-				-- upvalues: FFlagSurvBloxEventTypeEnabled (copy), ValueOfResult (copy), IKC (copy), GCf (copy)
+				-- upvalues: FFlagSurvBloxEventTypeEnabled (copy), ValueOfResult (copy), IKD (copy), GCf (copy)
 				if FFlagSurvBloxEventTypeEnabled then
 					return ValueOfResult(EventType) == true
-				elseif IKC() then
+				elseif IKD() then
 					if EventType == GCf.EVENT_TYPE_ENUM.ON_LEAVE_BUTTON_CLICK then
 						return true
 					end
@@ -862531,8 +862555,8 @@ return table.freeze({
 			end
 			
 			function CsatSurveyInterceptEventReceiver.init(p1958)
-				-- upvalues: IKC (copy), MessageBus (copy), FFlagSurvBloxEventTypeEnabled (copy), OPENSURVEYEVENTDESCRIPTOR (copy), GCf (copy)
-				if not IKC() then
+				-- upvalues: IKD (copy), MessageBus (copy), FFlagSurvBloxEventTypeEnabled (copy), OPENSURVEYEVENTDESCRIPTOR (copy), GCf (copy)
+				if not IKD() then
 					p1958.completedSurveyIds = p1958:getCompletedSurveyIds()
 				end
 				p1958.subscriber = MessageBus.Subscriber.new()
@@ -862548,33 +862572,33 @@ return table.freeze({
 			
 			function CsatSurveyInterceptEventReceiver:render() end
 			
-			local v653 = if IKC() then RoactRoduxModule.connect(nil, function(Callback)
-				-- upvalues: FOK (copy), IKv (copy)
+			local v653 = if IKD() then RoactRoduxModule.connect(nil, function(Callback)
+				-- upvalues: FOK (copy), IKw (copy)
 				return {
 					openWebView = function(p1958, p1959)
 						-- upvalues: Callback (copy), FOK (upval)
 						return Callback(FOK(p1958, p1959))
 					end,
 					openSurveyPromptWithSurvBlox = function(p1958, p1959)
-						-- upvalues: Callback (copy), IKv (upval)
-						Callback(IKv(p1958, p1959))
+						-- upvalues: Callback (copy), IKw (upval)
+						Callback(IKw(p1958, p1959))
 					end
 				}
 			end)(CsatSurveyInterceptEventReceiver) else RoactRoduxModule.connect(nil, function(Callback)
-				-- upvalues: FOK (copy), IKu (copy)
+				-- upvalues: FOK (copy), IKv (copy)
 				return {
 					openWebView = function(p1958, p1959)
 						-- upvalues: Callback (copy), FOK (upval)
 						return Callback(FOK(p1958, p1959))
 					end,
 					openSurveyPrompt = function(p1958, p1959, p1960, p1961, p1962, p1963)
-						-- upvalues: Callback (copy), IKu (upval)
-						Callback(IKu(p1958, p1959, p1960, p1961, p1962, p1963))
+						-- upvalues: Callback (copy), IKv (upval)
+						Callback(IKv(p1958, p1959, p1960, p1961, p1962, p1963))
 					end
 				}
 			end)(CsatSurveyInterceptEventReceiver)
 			
-			if not IKC() then
+			if not IKD() then
 				v653 = RoactAppExperimentModule.connectUserLayer({
 					AppUserLayers.GameLeaveLayer,
 					AppUserLayers.ExperienceMenuLayer
@@ -862608,84 +862632,84 @@ return table.freeze({
 			end)(v653))))
 		end
 		
-		function Tbl1.iKH()
+		function Tbl1.iKI()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("xG"))
 		end
 		
-		function Tbl1.iKI()
+		function Tbl1.iKJ()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("vX"))
 		end
 		
-		function Tbl1.iKJ()
+		function Tbl1.iKK()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("QL"))
 		end
 		
-		function Tbl1.iKK()
+		function Tbl1.iKL()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("Bz"))
 		end
 		
-		function Tbl1.iKL()
+		function Tbl1.iKM()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("wJ"))
 		end
 		
-		function Tbl1.iKM()
+		function Tbl1.iKN()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("K"))
 		end
 		
-		function Tbl1.iKN()
+		function Tbl1.iKO()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("GU"))
 		end
 		
-		function Tbl1.iKO()
+		function Tbl1.iKP()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("D"))
 		end
 		
-		function Tbl1.iKP()
+		function Tbl1.iKQ()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("ym"))
 		end
 		
-		function Tbl1.iKQ()
+		function Tbl1.iKR()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("EnableBuildAdPromotion6"))
 		end
 		
-		function Tbl1.iKG()
+		function Tbl1.iKH()
 			-- upvalues: Tbl1 (ref)
 			return {
-				RoactRodux = Tbl1.loadModule("iKH"),
-				React = Tbl1.loadModule("iKI"),
-				LuaSocialLibrariesDeps = Tbl1.loadModule("iKJ"),
-				LoggingProtocol = Tbl1.loadModule("iKK"),
-				Roact = Tbl1.loadModule("iKL"),
-				AppCommonLib = Tbl1.loadModule("iKM"),
-				tutils = Tbl1.loadModule("iKN"),
-				Loggers = Tbl1.loadModule("iKO"),
-				Cryo = Tbl1.loadModule("iKP"),
-				SharedFlags = Tbl1.loadModule("iKQ")
+				RoactRodux = Tbl1.loadModule("iKI"),
+				React = Tbl1.loadModule("iKJ"),
+				LuaSocialLibrariesDeps = Tbl1.loadModule("iKK"),
+				LoggingProtocol = Tbl1.loadModule("iKL"),
+				Roact = Tbl1.loadModule("iKM"),
+				AppCommonLib = Tbl1.loadModule("iKN"),
+				tutils = Tbl1.loadModule("iKO"),
+				Loggers = Tbl1.loadModule("iKP"),
+				Cryo = Tbl1.loadModule("iKQ"),
+				SharedFlags = Tbl1.loadModule("iKR")
 			}
 		end
 		
-		function Tbl1.iKR()
+		function Tbl1.iKS()
 			-- upvalues: Tbl1 (ref)
 			local AppStorageService = game:GetService("AppStorageService")
 			local HttpService = game:GetService("HttpService")
 			local RunService = game:GetService("RunService")
-			local IKG = Tbl1.loadModule("iKG")
-			local CallOnceFunction = IKG.AppCommonLib.callOnce
-			local Tutils = IKG.tutils
-			local Logger = IKG.Loggers.Logger
-			local Cryo = IKG.Cryo
+			local IKH = Tbl1.loadModule("iKH")
+			local CallOnceFunction = IKH.AppCommonLib.callOnce
+			local Tutils = IKH.tutils
+			local Logger = IKH.Loggers.Logger
+			local Cryo = IKH.Cryo
 			local t = {}
-			local SharedFlags = IKG.SharedFlags
+			local SharedFlags = IKH.SharedFlags
 			local FFlagEnableAppRatingPromptLua = SharedFlags.FFlagEnableAppRatingPromptLua
 			local FFlagEnableAndroidAppRatingPromptLua = SharedFlags.FFlagEnableAndroidAppRatingPromptLua
 			game:DefineFastInt("RatingPromptMinNumFriends", 1)
@@ -862885,28 +862909,28 @@ return table.freeze({
 			return t
 		end
 		
-		function Tbl1.iKS()
+		function Tbl1.iKT()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("bZA"))
 		end
 		
-		function Tbl1.iKF()
+		function Tbl1.iKG()
 			-- upvalues: Tbl1 (ref)
 			local MessageBusService = game:GetService("MessageBusService")
 			local TelemetryService = game:GetService("TelemetryService")
-			local IKG = Tbl1.loadModule("iKG")
-			local IKR = Tbl1.loadModule("iKR")
-			local RoactRodux = IKG.RoactRodux
-			local React = IKG.React
-			local LoggingProtocol = IKG.LoggingProtocol
-			local UseGetFriendsCountByUserIdFunction = Tbl1.loadModule("iKS").useGetFriendsCountByUserId
-			local CallOnceFunction = IKG.AppCommonLib.callOnce
+			local IKH = Tbl1.loadModule("iKH")
+			local IKS = Tbl1.loadModule("iKS")
+			local RoactRodux = IKH.RoactRodux
+			local React = IKH.React
+			local LoggingProtocol = IKH.LoggingProtocol
+			local UseGetFriendsCountByUserIdFunction = Tbl1.loadModule("iKT").useGetFriendsCountByUserId
+			local CallOnceFunction = IKH.AppCommonLib.callOnce
 			local AppLifecycleObserverService = nil
 			pcall(function()
 				-- upvalues: AppLifecycleObserverService (ref)
 				AppLifecycleObserverService = game:GetService("AppLifecycleObserverService")
 			end)
-			local AppRatingPromptService = IKR.GetAppRatingPromptService()
+			local AppRatingPromptService = IKS.GetAppRatingPromptService()
 			local AppRatingPromptMessageId = MessageBusService:GetMessageId("AppRatingPrompt", "leftGame")
 			local RatingPromptEventThrottleHundredthsPercent = game:DefineFastInt("RatingPromptEventThrottleHundredthsPercent", 10000)
 			local ShowRatingPromptOnGameLeave2 = game:DefineFastFlag("ShowRatingPromptOnGameLeave2", false)
@@ -862927,23 +862951,23 @@ return table.freeze({
 			local v653 = RoactRodux.connect(function(p1957)
 				return { localUserId = p1957.LocalUserId }
 			end)(function(p1957)
-				-- upvalues: AppRatingPromptService (copy), IKR (copy), UseGetFriendsCountByUserIdFunction (copy), config (copy), React (copy), config1 (copy), LoggingProtocol (copy), RatingPromptEventThrottleHundredthsPercent (copy), TelemetryService (copy), ShowPromptOnAppStart (copy), CallOnceFunction (copy), ShowRatingPromptOnGameLeave2 (copy), UseGameEngineEventForGameLeave (copy), MessageBusService (copy), AppRatingPromptMessageId (copy), EnableStickyParamForGameEndMessage (copy), AppLifecycleObserverService (ref)
+				-- upvalues: AppRatingPromptService (copy), IKS (copy), UseGetFriendsCountByUserIdFunction (copy), config (copy), React (copy), config1 (copy), LoggingProtocol (copy), RatingPromptEventThrottleHundredthsPercent (copy), TelemetryService (copy), ShowPromptOnAppStart (copy), CallOnceFunction (copy), ShowRatingPromptOnGameLeave2 (copy), UseGameEngineEventForGameLeave (copy), MessageBusService (copy), AppRatingPromptMessageId (copy), EnableStickyParamForGameEndMessage (copy), AppLifecycleObserverService (ref)
 				local UseGetFriendsCountByUserIdResult = UseGetFriendsCountByUserIdFunction(tostring(p1957.localUserId or ""), config) or 0
 				local UseRefResult = React.useRef(UseGetFriendsCountByUserIdResult)
 				local UseRefResult1 = React.useRef(config1)
 				React.useEffect(function()
-					-- upvalues: UseGetFriendsCountByUserIdResult (copy), UseRefResult (copy), IKR (copy)
+					-- upvalues: UseGetFriendsCountByUserIdResult (copy), UseRefResult (copy), IKS (copy)
 					if UseGetFriendsCountByUserIdResult == nil then return end
 					UseRefResult.current = UseGetFriendsCountByUserIdResult
 					
-					if IKR.GetMinimumNumFriends() <= UseGetFriendsCountByUserIdResult and not IKR.GetAppRatingPromptStats()[IKR.kPassedFriendsCheck] then
-						IKR.SetAppRatingPromptStat({ [IKR.kPassedFriendsCheck] = true })
+					if IKS.GetMinimumNumFriends() <= UseGetFriendsCountByUserIdResult and not IKS.GetAppRatingPromptStats()[IKS.kPassedFriendsCheck] then
+						IKS.SetAppRatingPromptStat({ [IKS.kPassedFriendsCheck] = true })
 					end
 				end, { UseGetFriendsCountByUserIdResult })
 				React.useEffect(function()
-					-- upvalues: AppRatingPromptService (copy), LoggingProtocol (upval), RatingPromptEventThrottleHundredthsPercent (upval), IKR (copy), TelemetryService (upval), UseRefResult1 (copy), UseRefResult (copy), ShowPromptOnAppStart (upval), CallOnceFunction (upval), ShowRatingPromptOnGameLeave2 (upval), UseGameEngineEventForGameLeave (upval), MessageBusService (upval), AppRatingPromptMessageId (upval), EnableStickyParamForGameEndMessage (upval), AppLifecycleObserverService (upval)
+					-- upvalues: AppRatingPromptService (copy), LoggingProtocol (upval), RatingPromptEventThrottleHundredthsPercent (upval), IKS (copy), TelemetryService (upval), UseRefResult1 (copy), UseRefResult (copy), ShowPromptOnAppStart (upval), CallOnceFunction (upval), ShowRatingPromptOnGameLeave2 (upval), UseGameEngineEventForGameLeave (upval), MessageBusService (upval), AppRatingPromptMessageId (upval), EnableStickyParamForGameEndMessage (upval), AppLifecycleObserverService (upval)
 					local function launchPrompt()
-						-- upvalues: AppRatingPromptService (upval), LoggingProtocol (upval), RatingPromptEventThrottleHundredthsPercent (upval), IKR (upval), TelemetryService (upval), UseRefResult1 (upval)
+						-- upvalues: AppRatingPromptService (upval), LoggingProtocol (upval), RatingPromptEventThrottleHundredthsPercent (upval), IKS (upval), TelemetryService (upval), UseRefResult1 (upval)
 						if AppRatingPromptService ~= nil then
 							local config = {
 								eventName = "ShowNativeRatingPromptAttempted",
@@ -862954,28 +862978,28 @@ return table.freeze({
 								lastUpdated = { 2025, 8, 6 }
 							}
 							AppRatingPromptService:showAppRatingPrompt()
-							IKR.PromptTriggered()
+							IKS.PromptTriggered()
 							TelemetryService:LogEvent(config, { customFields = UseRefResult1.current })
 						end
 					end
 					
 					local function considerRatingPrompt()
-						-- upvalues: IKR (upval), UseRefResult1 (upval), UseRefResult (upval), launchPrompt (copy)
-						local AppRatingPromptStats = IKR.GetAppRatingPromptStats()
+						-- upvalues: IKS (upval), UseRefResult1 (upval), UseRefResult (upval), launchPrompt (copy)
+						local AppRatingPromptStats = IKS.GetAppRatingPromptStats()
 						local UnixTimestamp = DateTime.now().UnixTimestamp
 						
-						if not AppRatingPromptStats[IKR.kFirstUseDay] or type(AppRatingPromptStats[IKR.kFirstUseDay]) ~= "number" or UnixTimestamp - AppRatingPromptStats[IKR.kFirstUseDay] < IKR.GetMinDaysSinceFirstUse() * 86400 then return end
-						if not AppRatingPromptStats[IKR.kLastTriggerTimestamp] or type(AppRatingPromptStats[IKR.kLastTriggerTimestamp]) ~= "number" or AppRatingPromptStats[IKR.kLastTriggerTimestamp] ~= -1 and UnixTimestamp - AppRatingPromptStats[IKR.kLastTriggerTimestamp] < IKR.GetMinNumDaysSinceLastPrompt() * 86400 then return end
-						if not AppRatingPromptStats[IKR.kLaunchesSinceLastPrompt] or type(AppRatingPromptStats[IKR.kLaunchesSinceLastPrompt]) ~= "number" or AppRatingPromptStats[IKR.kLastTriggerTimestamp] ~= -1 and AppRatingPromptStats[IKR.kLaunchesSinceLastPrompt] < IKR.GetMinNumLaunchesSinceLastPrompt() then return end
-						if not AppRatingPromptStats[IKR.kNumGamesPlayed] or type(AppRatingPromptStats[IKR.kNumGamesPlayed]) ~= "number" or AppRatingPromptStats[IKR.kNumGamesPlayed] < IKR.GetMinNumGamesPlayed() then return end
-						if not AppRatingPromptStats[IKR.kNumLaunches] or type(AppRatingPromptStats[IKR.kNumLaunches]) ~= "number" or AppRatingPromptStats[IKR.kNumLaunches] < IKR.GetMinNumLaunches() then return end
-						if AppRatingPromptStats[IKR.kVersionAlreadyRated] == nil or AppRatingPromptStats[IKR.kVersionAlreadyRated] and IKR.GetCheckVersionRated() then return end
-						if AppRatingPromptStats[IKR.kPassedFriendsCheck] then
-							UseRefResult1.current.daysSinceLastAttempt = if AppRatingPromptStats[IKR.kLastTriggerTimestamp] == -1 then -1 else math.floor((UnixTimestamp - AppRatingPromptStats[IKR.kLastTriggerTimestamp]) / 86400)
-							UseRefResult1.current.launchesSinceAttempt = AppRatingPromptStats[IKR.kLaunchesSinceLastPrompt]
-							UseRefResult1.current.numberOfLaunches = AppRatingPromptStats[IKR.kNumLaunches]
+						if not AppRatingPromptStats[IKS.kFirstUseDay] or type(AppRatingPromptStats[IKS.kFirstUseDay]) ~= "number" or UnixTimestamp - AppRatingPromptStats[IKS.kFirstUseDay] < IKS.GetMinDaysSinceFirstUse() * 86400 then return end
+						if not AppRatingPromptStats[IKS.kLastTriggerTimestamp] or type(AppRatingPromptStats[IKS.kLastTriggerTimestamp]) ~= "number" or AppRatingPromptStats[IKS.kLastTriggerTimestamp] ~= -1 and UnixTimestamp - AppRatingPromptStats[IKS.kLastTriggerTimestamp] < IKS.GetMinNumDaysSinceLastPrompt() * 86400 then return end
+						if not AppRatingPromptStats[IKS.kLaunchesSinceLastPrompt] or type(AppRatingPromptStats[IKS.kLaunchesSinceLastPrompt]) ~= "number" or AppRatingPromptStats[IKS.kLastTriggerTimestamp] ~= -1 and AppRatingPromptStats[IKS.kLaunchesSinceLastPrompt] < IKS.GetMinNumLaunchesSinceLastPrompt() then return end
+						if not AppRatingPromptStats[IKS.kNumGamesPlayed] or type(AppRatingPromptStats[IKS.kNumGamesPlayed]) ~= "number" or AppRatingPromptStats[IKS.kNumGamesPlayed] < IKS.GetMinNumGamesPlayed() then return end
+						if not AppRatingPromptStats[IKS.kNumLaunches] or type(AppRatingPromptStats[IKS.kNumLaunches]) ~= "number" or AppRatingPromptStats[IKS.kNumLaunches] < IKS.GetMinNumLaunches() then return end
+						if AppRatingPromptStats[IKS.kVersionAlreadyRated] == nil or AppRatingPromptStats[IKS.kVersionAlreadyRated] and IKS.GetCheckVersionRated() then return end
+						if AppRatingPromptStats[IKS.kPassedFriendsCheck] then
+							UseRefResult1.current.daysSinceLastAttempt = if AppRatingPromptStats[IKS.kLastTriggerTimestamp] == -1 then -1 else math.floor((UnixTimestamp - AppRatingPromptStats[IKS.kLastTriggerTimestamp]) / 86400)
+							UseRefResult1.current.launchesSinceAttempt = AppRatingPromptStats[IKS.kLaunchesSinceLastPrompt]
+							UseRefResult1.current.numberOfLaunches = AppRatingPromptStats[IKS.kNumLaunches]
 							UseRefResult1.current.friendCount = UseRefResult.current
-							UseRefResult1.current.timeSinceFirstUseSecs = UnixTimestamp - AppRatingPromptStats[IKR.kFirstUseDay]
+							UseRefResult1.current.timeSinceFirstUseSecs = UnixTimestamp - AppRatingPromptStats[IKS.kFirstUseDay]
 							UseRefResult1.current.eventTriggeredBy = "gameLeave"
 							launchPrompt()
 							
@@ -862983,7 +863007,7 @@ return table.freeze({
 						end
 					end
 					
-					IKR.onLaunch()
+					IKS.onLaunch()
 					
 					if ShowPromptOnAppStart then
 						CallOnceFunction("AppRatingPromptOnAppStart", function()
@@ -862992,9 +863016,9 @@ return table.freeze({
 						end)
 					end
 					local function onGameLeft(GameTime)
-						-- upvalues: IKR (upval), ShowRatingPromptOnGameLeave2 (upval), UseRefResult1 (upval), considerRatingPrompt (copy)
-						if GameTime < IKR.GetMinGameDurationSec() then return end
-						IKR.IncrementValues({ IKR.kNumGamesPlayed })
+						-- upvalues: IKS (upval), ShowRatingPromptOnGameLeave2 (upval), UseRefResult1 (upval), considerRatingPrompt (copy)
+						if GameTime < IKS.GetMinGameDurationSec() then return end
+						IKS.IncrementValues({ IKS.kNumGamesPlayed })
 						
 						if ShowRatingPromptOnGameLeave2 then
 							UseRefResult1.current.recentPlayTimeSeconds = GameTime
@@ -863014,8 +863038,8 @@ return table.freeze({
 					end
 					if AppLifecycleObserverService then
 						t.enteredForegroundEvent = AppLifecycleObserverService.OnUnhide:Connect(function()
-							-- upvalues: IKR (upval), ShowPromptOnAppStart (upval), considerRatingPrompt (copy)
-							IKR.IncrementValues({ IKR.kNumLaunches, IKR.kLaunchesSinceLastPrompt })
+							-- upvalues: IKS (upval), ShowPromptOnAppStart (upval), considerRatingPrompt (copy)
+							IKS.IncrementValues({ IKS.kNumLaunches, IKS.kLaunchesSinceLastPrompt })
 							
 							if ShowPromptOnAppStart then
 								considerRatingPrompt()
@@ -863034,27 +863058,27 @@ return table.freeze({
 			end)
 			
 			return function(p1958)
-				-- upvalues: IKR (copy), React (copy), v653 (copy)
-				return if IKR.GetAppRatingPromptEnabled() then React.createElement(v653, p1958) else React.createElement(React.Fragment)
+				-- upvalues: IKS (copy), React (copy), v653 (copy)
+				return if IKS.GetAppRatingPromptEnabled() then React.createElement(v653, p1958) else React.createElement(React.Fragment)
 			end
+		end
+		
+		function Tbl1.iKF()
+			-- upvalues: Tbl1 (ref)
+			return { AppRatingPromptEventReceiver = Tbl1.loadModule("iKG") }
 		end
 		
 		function Tbl1.iKE()
 			-- upvalues: Tbl1 (ref)
-			return { AppRatingPromptEventReceiver = Tbl1.loadModule("iKF") }
+			return (Tbl1.loadModule("iKF"))
 		end
 		
-		function Tbl1.iKD()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iKE"))
-		end
-		
-		function Tbl1.iKT()
+		function Tbl1.iKU()
 			-- upvalues: Tbl1 (ref)
 			return Tbl1.loadModule("gwx")
 		end
 		
-		function Tbl1.iKV()
+		function Tbl1.iKW()
 			local TModule = require(game:GetService("CorePackages").Packages.t)
 			local config = {
 				validateJson = TModule.interface({
@@ -863120,37 +863144,37 @@ return table.freeze({
 			return config
 		end
 		
-		function Tbl1.iKW()
+		function Tbl1.iKX()
 			return { BeforeLogin = "1", AfterLogin = "2" }
 		end
 		
-		function Tbl1.iKU()
+		function Tbl1.iKV()
 			-- upvalues: Tbl1 (ref)
 			local EvW = Tbl1.loadModule("evW")
-			local IKV = Tbl1.loadModule("iKV")
+			local IKW = Tbl1.loadModule("iKW")
 			local Iuv = Tbl1.loadModule("iuv")
 			local IuD = Tbl1.loadModule("iuD")
 			local GAJ = Tbl1.loadModule("gAJ")
 			local EAr = Tbl1.loadModule("eAr")
 			local EAq = Tbl1.loadModule("eAq")
-			local IKW = Tbl1.loadModule("iKW")
+			local IKX = Tbl1.loadModule("iKX")
 			local GAK = Tbl1.loadModule("gAK")
-			local IHy = Tbl1.loadModule("LuobuCJVMorePageShowTencentNotice3")
-			local IHA = Tbl1.loadModule("LuobuShowTencentNoticePopup3")
+			local IHz = Tbl1.loadModule("LuobuCJVMorePageShowTencentNotice3")
+			local IHB = Tbl1.loadModule("LuobuShowTencentNoticePopup3")
 			local TencentNoticeEventReceiver = Tbl1.loadModule("ezt").Component:extend("TencentNoticeEventReceiver")
 			
 			function TencentNoticeEventReceiver.init(p1957)
-				-- upvalues: IKV (copy), GAK (copy), IKW (copy), IHA (copy), IHy (copy)
+				-- upvalues: IKW (copy), GAK (copy), IKX (copy), IHB (copy), IHz (copy)
 				p1957.connections = {
 					p1957.props.RobloxEventReceiver:observeEvent("SyncTencentNoticeInformation", function(List, AfterLogin)
-						-- upvalues: IKV (upval), GAK (upval), IKW (upval), p1957 (copy), IHA (upval), IHy (upval)
+						-- upvalues: IKW (upval), GAK (upval), IKX (upval), p1957 (copy), IHB (upval), IHz (upval)
 						local FromJsonDataResults = {}
 						local FromJsonDataResults1 = {}
 						local FromJsonDataResults2 = {}
 						local Count = 0
 						
 						for _, value in ipairs(List) do
-							local FromJsonDataResult = IKV.fromJsonData(value)
+							local FromJsonDataResult = IKW.fromJsonData(value)
 							
 							if FromJsonDataResult ~= nil then
 								table.insert(FromJsonDataResults2, FromJsonDataResult)
@@ -863159,9 +863183,9 @@ return table.freeze({
 									Count += 1
 									
 									if FromJsonDataResult.type == GAK.Text or FromJsonDataResult.type == GAK.Image then
-										if FromJsonDataResult.scene == IKW.BeforeLogin then
+										if FromJsonDataResult.scene == IKX.BeforeLogin then
 											table.insert(FromJsonDataResults, FromJsonDataResult)
-										elseif FromJsonDataResult.scene == IKW.AfterLogin then
+										elseif FromJsonDataResult.scene == IKX.AfterLogin then
 											table.insert(FromJsonDataResults1, FromJsonDataResult)
 										end
 									end
@@ -863170,14 +863194,14 @@ return table.freeze({
 								end
 							end
 						end
-						if IHA then
-							if AfterLogin == IKW.AfterLogin and #FromJsonDataResults1 > 0 then
+						if IHB then
+							if AfterLogin == IKX.AfterLogin and #FromJsonDataResults1 > 0 then
 								p1957.props.openTencentNoticePopup(FromJsonDataResults1)
-							elseif AfterLogin == IKW.BeforeLogin and #FromJsonDataResults > 0 then
+							elseif AfterLogin == IKX.BeforeLogin and #FromJsonDataResults > 0 then
 								p1957.props.openTencentNoticePopup(FromJsonDataResults)
 							end
 						end
-						if IHy then
+						if IHz then
 							p1957.props.setTencentNoticeInfo(FromJsonDataResults2)
 							
 							if Count > 0 then
@@ -863219,7 +863243,7 @@ return table.freeze({
 			end)(TencentNoticeEventReceiver))
 		end
 		
-		function Tbl1.iKX()
+		function Tbl1.iKY()
 			-- upvalues: Tbl1 (ref)
 			local RunService = game:GetService("RunService")
 			local UserInputService = game:GetService("UserInputService")
@@ -863238,7 +863262,7 @@ return table.freeze({
 			local config1 = config
 			local CurrentTime = 0
 			
-			function LUAUWEAVE_MODULE_GLOBALS_iKX_PerformTask(MinValue: number, MaxValue: number)
+			function LUAUWEAVE_MODULE_GLOBALS_iKY_PerformTask(MinValue: number, MaxValue: number)
 				local NewCurrentTime = tick() + math.random(MinValue, MaxValue) * 0.001
 				local Count = 0
 				while tick() < NewCurrentTime do
@@ -863246,16 +863270,16 @@ return table.freeze({
 				end
 			end
 			
-			function LUAUWEAVE_MODULE_GLOBALS_iKX_FrameWork()
+			function LUAUWEAVE_MODULE_GLOBALS_iKY_FrameWork()
 				-- upvalues: CurrentTime (ref), config1 (ref)
 				if tick() < CurrentTime + 2 then
-					LUAUWEAVE_MODULE_GLOBALS_iKX_PerformTask(config1.hbMin, config1.hbMax)
+					LUAUWEAVE_MODULE_GLOBALS_iKY_PerformTask(config1.hbMin, config1.hbMax)
 				end
 			end
 			
-			function LUAUWEAVE_MODULE_GLOBALS_iKX_InputWork()
+			function LUAUWEAVE_MODULE_GLOBALS_iKY_InputWork()
 				-- upvalues: config1 (ref)
-				LUAUWEAVE_MODULE_GLOBALS_iKX_PerformTask(config1.inMin, config1.inMax)
+				LUAUWEAVE_MODULE_GLOBALS_iKY_PerformTask(config1.inMin, config1.inMax)
 			end
 			
 			return function()
@@ -863281,7 +863305,7 @@ return table.freeze({
 							local List = {}
 							local Flag = false
 							local Flag1 = false
-							table.insert(List, RunService.Stepped:Connect(LUAUWEAVE_MODULE_GLOBALS_iKX_FrameWork))
+							table.insert(List, RunService.Stepped:Connect(LUAUWEAVE_MODULE_GLOBALS_iKY_FrameWork))
 							table.insert(List, UserInputService.InputBegan:Connect(function(Input)
 								-- upvalues: Flag (ref), CurrentTime (upval)
 								if Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then
@@ -863299,7 +863323,7 @@ return table.freeze({
 							table.insert(List, UserInputService.InputEnded:Connect(function()
 								-- upvalues: Flag (ref), Flag1 (ref)
 								if Flag and not Flag1 then
-									LUAUWEAVE_MODULE_GLOBALS_iKX_InputWork()
+									LUAUWEAVE_MODULE_GLOBALS_iKY_InputWork()
 								end
 								Flag = false
 								Flag1 = false
@@ -863323,7 +863347,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLa()
+		function Tbl1.iLb()
 			-- upvalues: Tbl1 (ref)
 			local config = {
 				Unknown = "Unknown",
@@ -863338,10 +863362,10 @@ return table.freeze({
 			return ErrorKind
 		end
 		
-		function Tbl1.iKZ()
+		function Tbl1.iLa()
 			-- upvalues: Tbl1 (ref)
 			local LuauPolyfillModule = require(game:GetService("CorePackages").Packages.LuauPolyfill)
-			local ILa = Tbl1.loadModule("iLa")
+			local ILb = Tbl1.loadModule("iLb")
 			local Module = {}
 			Module.__index = Module
 			
@@ -863361,19 +863385,19 @@ return table.freeze({
 			end
 			
 			function Module:matchAbandoned(): boolean
-				-- upvalues: Module (copy), ILa (copy)
-				return Module.match(self) and self.kind == ILa.Abandoned
+				-- upvalues: Module (copy), ILb (copy)
+				return Module.match(self) and self.kind == ILb.Abandoned
 			end
 			
 			function Module.matchRateLimited(p1958)
-				-- upvalues: Module (copy), ILa (copy)
-				return if Module.match(p1958) and p1958.kind == ILa.RateLimited and p1958.data and p1958.data.retryTime and DateTime.fromIsoDate(p1958.data.retryTime) then p1958.data.retryTime else nil
+				-- upvalues: Module (copy), ILb (copy)
+				return if Module.match(p1958) and p1958.kind == ILb.RateLimited and p1958.data and p1958.data.retryTime and DateTime.fromIsoDate(p1958.data.retryTime) then p1958.data.retryTime else nil
 			end
 			
 			return Module
 		end
 		
-		function Tbl1.iKY()
+		function Tbl1.iKZ()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -863390,10 +863414,10 @@ return table.freeze({
 			local GBX = Tbl1.loadModule("gBX")
 			local Ebv = Tbl1.loadModule("ebv")
 			local GFT = Tbl1.loadModule("gFT")
-			local IKZ = Tbl1.loadModule("iKZ")
+			local ILa = Tbl1.loadModule("iLa")
 			
 			return function()
-				-- upvalues: UseDispatchFunction (copy), FFlagUseSignalsForUserAccess (copy), UseSignalStateFunction (copy), GetUserAccessStore (copy), ReactModule (copy), UseSelectorFunction (copy), FFlagAccountLockReceiverClosesModal (copy), GDU (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), GBX (copy), Ebv (copy), GFT (copy), IKZ (copy)
+				-- upvalues: UseDispatchFunction (copy), FFlagUseSignalsForUserAccess (copy), UseSignalStateFunction (copy), GetUserAccessStore (copy), ReactModule (copy), UseSelectorFunction (copy), FFlagAccountLockReceiverClosesModal (copy), GDU (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), GBX (copy), Ebv (copy), GFT (copy), ILa (copy)
 				local UseDispatchResult = UseDispatchFunction()
 				local UseSignalStateResult = if FFlagUseSignalsForUserAccess then UseSignalStateFunction(GetUserAccessStore(false).getUserAccessRestrictionDetail) else nil
 				local UseMemoResult = if FFlagUseSignalsForUserAccess then ReactModule.useMemo(function()
@@ -863406,13 +863430,13 @@ return table.freeze({
 					return p1958.CentralOverlay and p1958.CentralOverlay.OverlayType
 				end) else nil
 				ReactModule.useEffect(function()
-					-- upvalues: UseMemoResult (copy), GDU (upval), UseDispatchResult (copy), SetCentralOverlayFunction (upval), CentralOverlayType (upval), GBX (upval), Ebv (upval), GFT (upval), IKZ (upval)
+					-- upvalues: UseMemoResult (copy), GDU (upval), UseDispatchResult (copy), SetCentralOverlayFunction (upval), CentralOverlayType (upval), GBX (upval), Ebv (upval), GFT (upval), ILa (upval)
 					if UseMemoResult and UseMemoResult.restrictionDetail and UseMemoResult.restrictionDetail.source == GDU.AccountLock then
 						UseDispatchResult(SetCentralOverlayFunction(CentralOverlayType.AccountLockModal, {
 							Logout = GBX,
 							ResetNavigationHistory = Ebv,
 							ApiFetchAccessStatus = GFT,
-							ChallengeError = IKZ
+							ChallengeError = ILa
 						}))
 						
 						return
@@ -863433,7 +863457,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLf()
+		function Tbl1.iLg()
 			-- upvalues: Tbl1 (ref)
 			local EoW = Tbl1.loadModule("eoW")
 			
@@ -863443,19 +863467,19 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLe()
+		function Tbl1.iLf()
 			-- upvalues: Tbl1 (ref)
 			local DNB = Tbl1.loadModule("dNB")
 			local Ezx = Tbl1.loadModule("ezx")
 			local PerformFetch = Tbl1.loadModule("dMl").PerformFetch
 			local Hou = Tbl1.loadModule("hou")
-			local ILf = Tbl1.loadModule("iLf")
+			local ILg = Tbl1.loadModule("iLg")
 			
 			return function(p1958, Text)
-				-- upvalues: PerformFetch (copy), ILf (copy), DNB (copy), Hou (copy), Ezx (copy)
+				-- upvalues: PerformFetch (copy), ILg (copy), DNB (copy), Hou (copy), Ezx (copy)
 				return PerformFetch.Single("ApiFetchGamePasses" .. Text, function(p1959)
-					-- upvalues: ILf (upval), p1958 (copy), Text (copy), DNB (upval), Hou (upval), Ezx (upval)
-					return ILf(p1958, Text):andThen(function(Result)
+					-- upvalues: ILg (upval), p1958 (copy), Text (copy), DNB (upval), Hou (upval), Ezx (upval)
+					return ILg(p1958, Text):andThen(function(Result)
 						-- upvalues: p1959 (copy), DNB (upval), Text (upval), Hou (upval), p1958 (upval), Ezx (upval)
 						local GamePasses = Result.responseBody.gamePasses
 						p1959:dispatch(DNB(Text, GamePasses))
@@ -863474,25 +863498,25 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLd()
+		function Tbl1.iLe()
 			-- upvalues: Tbl1 (ref)
-			local ILe = Tbl1.loadModule("iLe")
+			local ILf = Tbl1.loadModule("iLf")
 			local HnV = Tbl1.loadModule("hnV")
 			local Hof = Tbl1.loadModule("hof")
 			local FFlagLuaAppGamePassesDataHydrationMigrationEnabled = Tbl1.loadModule("vT").FFlagLuaAppGamePassesDataHydrationMigrationEnabled
 			local Eml = Tbl1.loadModule("eml")
 			
 			return function(p1958, p1959: string)
-				-- upvalues: FFlagLuaAppGamePassesDataHydrationMigrationEnabled (copy), Eml (copy), ILe (copy), Hof (copy), HnV (copy)
+				-- upvalues: FFlagLuaAppGamePassesDataHydrationMigrationEnabled (copy), Eml (copy), ILf (copy), Hof (copy), HnV (copy)
 				if type(p1959) ~= "string" then
 					error(string.format("FetchExperienceStoreProducts thunk expects universeId to be a string. Got type: '%s', value: '%s'", type(p1959), (tostring(p1959))))
 				end
 				return function(p1960)
-					-- upvalues: FFlagLuaAppGamePassesDataHydrationMigrationEnabled (upval), Eml (upval), p1959 (copy), ILe (upval), p1958 (copy), Hof (upval), HnV (upval)
+					-- upvalues: FFlagLuaAppGamePassesDataHydrationMigrationEnabled (upval), Eml (upval), p1959 (copy), ILf (upval), p1958 (copy), Hof (upval), HnV (upval)
 					if FFlagLuaAppGamePassesDataHydrationMigrationEnabled then
 						Eml.Game.getGamePassStore(false).fetchPassesForUniverse(p1959)
 					else
-						p1960:dispatch(ILe(p1958, p1959))
+						p1960:dispatch(ILf(p1958, p1959))
 					end
 					p1960:dispatch(Hof(p1958, p1959))
 					local State = p1960:getState()
@@ -863510,9 +863534,9 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLc()
+		function Tbl1.iLd()
 			-- upvalues: Tbl1 (ref)
-			local ILd = Tbl1.loadModule("iLd")
+			local ILe = Tbl1.loadModule("iLe")
 			
 			local function collectUniverseIdsFromState(State)
 				local t = {}
@@ -863546,17 +863570,17 @@ return table.freeze({
 			end
 			
 			return function(p1958)
-				-- upvalues: collectUniverseIdsFromState (copy), ILd (copy)
+				-- upvalues: collectUniverseIdsFromState (copy), ILe (copy)
 				return function(p1959)
-					-- upvalues: collectUniverseIdsFromState (upval), ILd (upval), p1958 (copy)
+					-- upvalues: collectUniverseIdsFromState (upval), ILe (upval), p1958 (copy)
 					for _, value in ipairs((collectUniverseIdsFromState(p1959:getState()))) do
-						p1959:dispatch(ILd(p1958, value))
+						p1959:dispatch(ILe(p1958, value))
 					end
 				end
 			end
 		end
 		
-		function Tbl1.iLb()
+		function Tbl1.iLc()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -863578,7 +863602,7 @@ return table.freeze({
 						UseRefResult.current = UseSignalStateResult
 						
 						if UseRefResult.current == false and UseSignalStateResult == true then
-							UseDispatchResult(Tbl1.loadModule("iLc")(EBgResult))
+							UseDispatchResult(Tbl1.loadModule("iLd")(EBgResult))
 						end
 					end, { UseSignalStateResult, UseDispatchResult, EBgResult })
 					
@@ -863589,7 +863613,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLg()
+		function Tbl1.iLh()
 			-- upvalues: Tbl1 (ref)
 			local Lighting = game:GetService("Lighting")
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
@@ -863674,7 +863698,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLh()
+		function Tbl1.iLi()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
 			local UseLocalUserIdFunction = Tbl1.loadModule("eAk").useLocalUserId
@@ -863734,7 +863758,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLi()
+		function Tbl1.iLj()
 			local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 			
 			return function(p1958)
@@ -863749,7 +863773,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLj()
+		function Tbl1.iLk()
 			-- upvalues: Tbl1 (ref)
 			local GAO = Tbl1.loadModule("gAO")
 			local GCh = Tbl1.loadModule("gCh")
@@ -863762,7 +863786,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLk()
+		function Tbl1.iLl()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
 			local AppPage = Tbl1.loadModule("dLI").AppPage
@@ -863870,7 +863894,7 @@ return table.freeze({
 			return game:DefineFastFlag("SettingsSnapshotUIScale", false)
 		end
 		
-		function Tbl1.iLl()
+		function Tbl1.iLm()
 			-- upvalues: Tbl1 (ref)
 			local GuiService = game:GetService("GuiService")
 			local UserGameSettings = UserSettings():GetService("UserGameSettings")
@@ -863879,7 +863903,7 @@ return table.freeze({
 			local GetFFlagEnableReadAloudInUAFunction = Tbl1.loadModule("vT").GetFFlagEnableReadAloudInUA
 			local UseDeviceTypeFunction = Tbl1.loadModule("eAk").useDeviceType
 			local DeviceType = Tbl1.loadModule("dLI").DeviceType
-			local ILn = Tbl1.loadModule("SettingsSnapshotUIScale")
+			local ILo = Tbl1.loadModule("SettingsSnapshotUIScale")
 			local FFlagUIScaleEngineOptions = Tbl1.loadModule("vT").FFlagUIScaleEngineOptions
 			local UIScaleOptions = Tbl1.loadModule("cjY").UIScaleOptions
 			local Flag = false
@@ -863895,9 +863919,9 @@ return table.freeze({
 			end
 			
 			local function SettingsSnapshotReceiver()
-				-- upvalues: ReactModule (copy), Flag (ref), UserGameSettings (copy), GetFFlagEnableReadAloudInUAFunction (copy), ILn (copy), FFlagUIScaleEngineOptions (copy), UIScaleOptions (copy), GuiService (copy), FYc (copy)
+				-- upvalues: ReactModule (copy), Flag (ref), UserGameSettings (copy), GetFFlagEnableReadAloudInUAFunction (copy), ILo (copy), FFlagUIScaleEngineOptions (copy), UIScaleOptions (copy), GuiService (copy), FYc (copy)
 				ReactModule.useEffect(function()
-					-- upvalues: Flag (upval), UserGameSettings (upval), GetFFlagEnableReadAloudInUAFunction (upval), ILn (upval), FFlagUIScaleEngineOptions (upval), UIScaleOptions (upval), GuiService (upval), FYc (upval)
+					-- upvalues: Flag (upval), UserGameSettings (upval), GetFFlagEnableReadAloudInUAFunction (upval), ILo (upval), FFlagUIScaleEngineOptions (upval), UIScaleOptions (upval), GuiService (upval), FYc (upval)
 					if Flag then return end
 					Flag = true
 					local config = {
@@ -863912,7 +863936,7 @@ return table.freeze({
 					if GetFFlagEnableReadAloudInUAFunction() then
 						config.ReadAloud = UserGameSettings.ReadAloud
 					end
-					if ILn and FFlagUIScaleEngineOptions then
+					if ILo and FFlagUIScaleEngineOptions then
 						local GetResult = UIScaleOptions.get(GuiService)
 						
 						if GetResult then
@@ -863927,11 +863951,11 @@ return table.freeze({
 			end
 			
 			local function SettingsSnapshotReceiverWithFullscreen()
-				-- upvalues: UseDeviceTypeFunction (copy), DeviceType (copy), ReactModule (copy), Flag (ref), UserGameSettings (copy), GetFFlagEnableReadAloudInUAFunction (copy), ILn (copy), FFlagUIScaleEngineOptions (copy), UIScaleOptions (copy), GuiService (copy), FYc (copy)
+				-- upvalues: UseDeviceTypeFunction (copy), DeviceType (copy), ReactModule (copy), Flag (ref), UserGameSettings (copy), GetFFlagEnableReadAloudInUAFunction (copy), ILo (copy), FFlagUIScaleEngineOptions (copy), UIScaleOptions (copy), GuiService (copy), FYc (copy)
 				local UseDeviceTypeResult = UseDeviceTypeFunction()
 				local IsUseDeviceTypeResultMatch: boolean = UseDeviceTypeResult == DeviceType.Desktop or UseDeviceTypeResult == DeviceType.Unknown
 				ReactModule.useEffect(function()
-					-- upvalues: Flag (upval), UserGameSettings (upval), GetFFlagEnableReadAloudInUAFunction (upval), ILn (upval), FFlagUIScaleEngineOptions (upval), UIScaleOptions (upval), GuiService (upval), IsUseDeviceTypeResultMatch (copy), FYc (upval)
+					-- upvalues: Flag (upval), UserGameSettings (upval), GetFFlagEnableReadAloudInUAFunction (upval), ILo (upval), FFlagUIScaleEngineOptions (upval), UIScaleOptions (upval), GuiService (upval), IsUseDeviceTypeResultMatch (copy), FYc (upval)
 					if Flag then return end
 					Flag = true
 					local config = {
@@ -863946,7 +863970,7 @@ return table.freeze({
 					if GetFFlagEnableReadAloudInUAFunction() then
 						config.ReadAloud = UserGameSettings.ReadAloud
 					end
-					if ILn and FFlagUIScaleEngineOptions then
+					if ILo and FFlagUIScaleEngineOptions then
 						local GetResult = UIScaleOptions.get(GuiService)
 						
 						if GetResult then
@@ -863966,7 +863990,7 @@ return table.freeze({
 			return if Tbl1.loadModule("LuaAppDevicePreferencesTelemetry") then SettingsSnapshotReceiverWithFullscreen else SettingsSnapshotReceiver
 		end
 		
-		function Tbl1.iLq()
+		function Tbl1.iLr()
 			-- upvalues: Tbl1 (ref)
 			local HttpService = game:GetService("HttpService")
 			local Logger = Tbl1.loadModule("C").Logger
@@ -864000,12 +864024,12 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLp()
+		function Tbl1.iLq()
 			-- upvalues: Tbl1 (ref)
 			local AppPage = Tbl1.loadModule("dLI").AppPage
 			local Ezx = Tbl1.loadModule("ezx")
 			local GEa = Tbl1.loadModule("gEa")
-			local ILq = Tbl1.loadModule("iLq")
+			local ILr = Tbl1.loadModule("iLr")
 			local GDU = Tbl1.loadModule("gDU")
 			local GFT = Tbl1.loadModule("gFT")
 			local HbW = Tbl1.loadModule("hbW")
@@ -864019,14 +864043,14 @@ return table.freeze({
 			game:DefineFastInt("LuaAppBirthdayComplianceUnblockPollMaxRetries", 4)
 			
 			local function _(p1959)
-				-- upvalues: ILq (copy)
-				return type(p1959) == "table" and ILq(p1959)
+				-- upvalues: ILr (copy)
+				return type(p1959) == "table" and ILr(p1959)
 			end
 			
 			return function(p1959)
-				-- upvalues: Ebv (copy), AppPage (copy), GEa (copy), EventStreamConstants (copy), ILq (copy), Ezx (copy), AuthOperationTimingFunction (copy), GFT (copy), HbW (copy), GDU (copy), AuthClientErrorFunction (copy)
+				-- upvalues: Ebv (copy), AppPage (copy), GEa (copy), EventStreamConstants (copy), ILr (copy), Ezx (copy), AuthOperationTimingFunction (copy), GFT (copy), HbW (copy), GDU (copy), AuthClientErrorFunction (copy)
 				return function(p1960)
-					-- upvalues: Ebv (upval), AppPage (upval), GEa (upval), p1959 (copy), EventStreamConstants (upval), ILq (upval), Ezx (upval), AuthOperationTimingFunction (upval), GFT (upval), HbW (upval), GDU (upval), AuthClientErrorFunction (upval)
+					-- upvalues: Ebv (upval), AppPage (upval), GEa (upval), p1959 (copy), EventStreamConstants (upval), ILr (upval), Ezx (upval), AuthOperationTimingFunction (upval), GFT (upval), HbW (upval), GDU (upval), AuthClientErrorFunction (upval)
 					local LuaAppBirthdayComplianceUnblockInitialDelayMsFastIntRatio = game:GetFastInt("LuaAppBirthdayComplianceUnblockInitialDelayMs") / 1000
 					local LuaAppBirthdayComplianceUnblockPollIntervalMsFastIntRatio = game:GetFastInt("LuaAppBirthdayComplianceUnblockPollIntervalMs") / 1000
 					local LuaAppBirthdayComplianceUnblockPollMaxRetriesFastInt = game:GetFastInt("LuaAppBirthdayComplianceUnblockPollMaxRetries")
@@ -864038,15 +864062,15 @@ return table.freeze({
 					end
 					
 					local function waitUntilUnblocked(p1961)
-						-- upvalues: GEa (upval), p1959 (upval), EventStreamConstants (upval), ILq (upval), LuaAppBirthdayComplianceUnblockPollMaxRetriesFastInt (copy), Ezx (upval), LuaAppBirthdayComplianceUnblockPollIntervalMsFastIntRatio (copy), waitUntilUnblocked (copy)
+						-- upvalues: GEa (upval), p1959 (upval), EventStreamConstants (upval), ILr (upval), LuaAppBirthdayComplianceUnblockPollMaxRetriesFastInt (copy), Ezx (upval), LuaAppBirthdayComplianceUnblockPollIntervalMsFastIntRatio (copy), waitUntilUnblocked (copy)
 						return GEa(p1959):andThen(function()
 							-- upvalues: EventStreamConstants (upval)
 							return EventStreamConstants.State.GatewayUnblocked
 						end, function(p1962)
-							-- upvalues: ILq (upval), EventStreamConstants (upval), p1961 (copy), LuaAppBirthdayComplianceUnblockPollMaxRetriesFastInt (upval), Ezx (upval), LuaAppBirthdayComplianceUnblockPollIntervalMsFastIntRatio (upval), waitUntilUnblocked (upval)
-							local ILqResult = type(p1962) == "table" and ILq(p1962)
+							-- upvalues: ILr (upval), EventStreamConstants (upval), p1961 (copy), LuaAppBirthdayComplianceUnblockPollMaxRetriesFastInt (upval), Ezx (upval), LuaAppBirthdayComplianceUnblockPollIntervalMsFastIntRatio (upval), waitUntilUnblocked (upval)
+							local ILrResult = type(p1962) == "table" and ILr(p1962)
 							
-							return if ILqResult then if LuaAppBirthdayComplianceUnblockPollMaxRetriesFastInt <= p1961 then EventStreamConstants.State.GatewayRetriesExhausted else Ezx.delay(LuaAppBirthdayComplianceUnblockPollIntervalMsFastIntRatio):andThen(function()
+							return if ILrResult then if LuaAppBirthdayComplianceUnblockPollMaxRetriesFastInt <= p1961 then EventStreamConstants.State.GatewayRetriesExhausted else Ezx.delay(LuaAppBirthdayComplianceUnblockPollIntervalMsFastIntRatio):andThen(function()
 								-- upvalues: waitUntilUnblocked (upval), p1961 (upval)
 								return waitUntilUnblocked(p1961 + 1)
 							end) else EventStreamConstants.State.GatewayProbeFailed
@@ -864080,7 +864104,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLo()
+		function Tbl1.iLp()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -864102,11 +864126,11 @@ return table.freeze({
 			local Ebv = Tbl1.loadModule("ebv")
 			local GDU = Tbl1.loadModule("gDU")
 			local GFT = Tbl1.loadModule("gFT")
-			local ILp = Tbl1.loadModule("iLp")
+			local ILq = Tbl1.loadModule("iLq")
 			local FYq = Tbl1.loadModule("SystemThemeLuaEnabled10_2")
 			
 			return function()
-				-- upvalues: UseDispatchFunction (copy), UseLocalUserIdFunction (copy), FFlagUseSignalsForUserAccess (copy), UseSignalState (copy), GetUserAccessStore (copy), UseSelectorFunction (copy), GDU (copy), ReactModule (copy), DQJ (copy), AppPage (copy), GFT (copy), ILp (copy), FYq (copy), GBX (copy), Ebv (copy), IsLoggedOutUserIdFunction (copy), FFlagEnablePioneerPostAuthGameJoin (copy), IsPioneerLaunchFunction (copy)
+				-- upvalues: UseDispatchFunction (copy), UseLocalUserIdFunction (copy), FFlagUseSignalsForUserAccess (copy), UseSignalState (copy), GetUserAccessStore (copy), UseSelectorFunction (copy), GDU (copy), ReactModule (copy), DQJ (copy), AppPage (copy), GFT (copy), ILq (copy), FYq (copy), GBX (copy), Ebv (copy), IsLoggedOutUserIdFunction (copy), FFlagEnablePioneerPostAuthGameJoin (copy), IsPioneerLaunchFunction (copy)
 				local UseDispatchResult = UseDispatchFunction()
 				local UseLocalUserIdResult = UseLocalUserIdFunction()
 				local UseSignalStateResult = if FFlagUseSignalsForUserAccess then UseSignalState(GetUserAccessStore(false).getUserAccessRestrictionDetail) else UseSelectorFunction(function(p1959)
@@ -864115,7 +864139,7 @@ return table.freeze({
 				local IsSourceMatch: boolean = UseSignalStateResult ~= nil and UseSignalStateResult.source == GDU.BirthdayCompliance
 				local UseRefResult = ReactModule.useRef(false)
 				ReactModule.useEffect(function()
-					-- upvalues: IsSourceMatch (copy), UseRefResult (copy), DQJ (upval), AppPage (upval), GFT (upval), ILp (upval), FYq (upval), GBX (upval), UseDispatchResult (copy), Ebv (upval), UseSignalStateResult (copy), IsLoggedOutUserIdFunction (upval), UseLocalUserIdResult (copy), FFlagEnablePioneerPostAuthGameJoin (upval), IsPioneerLaunchFunction (upval)
+					-- upvalues: IsSourceMatch (copy), UseRefResult (copy), DQJ (upval), AppPage (upval), GFT (upval), ILq (upval), FYq (upval), GBX (upval), UseDispatchResult (copy), Ebv (upval), UseSignalStateResult (copy), IsLoggedOutUserIdFunction (upval), UseLocalUserIdResult (copy), FFlagEnablePioneerPostAuthGameJoin (upval), IsPioneerLaunchFunction (upval)
 					if IsSourceMatch and not UseRefResult.current then
 						UseRefResult.current = true
 						local DefaultAppPage = DQJ.GetDefaultAppPage()
@@ -864125,7 +864149,7 @@ return table.freeze({
 								name = AppPage.BirthdayCompliancePage,
 								extraProps = {
 									refreshUserAccess = GFT,
-									refreshUserAccessAfterUpgrade = ILp,
+									refreshUserAccessAfterUpgrade = ILq,
 									setDarkThemeOverride = FYq.SetDarkThemeOverride,
 									clearThemeOverride = FYq.ClearThemeOverride,
 									LogoutThunk = GBX
@@ -864158,7 +864182,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iHw()
+		function Tbl1.iHx()
 			-- upvalues: Tbl1 (ref)
 			local NotificationService = game:GetService("NotificationService")
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
@@ -864179,111 +864203,111 @@ return table.freeze({
 			local FFlagMomentsHidePostStatusToastEverywhere = VT.FFlagMomentsHidePostStatusToastEverywhere
 			local FFlagMomentsInExperienceShareBroadcast = VT.FFlagMomentsInExperienceShareBroadcast
 			local FFlagMomentsPostFeedbackListener = VT.FFlagMomentsPostFeedbackListener
-			local IHx = Tbl1.loadModule("iHx")
-			local IHy = Tbl1.loadModule("LuobuCJVMorePageShowTencentNotice3")
+			local IHy = Tbl1.loadModule("iHy")
+			local IHz = Tbl1.loadModule("LuobuCJVMorePageShowTencentNotice3")
 			local GetFFlagLuaAppChallengeDialogEventReceiverEnabledFunction = Tbl1.loadModule("dZX").GetFFlagLuaAppChallengeDialogEventReceiverEnabled
-			local IHz = Tbl1.loadModule("LuaAppReturnFromGame")
-			local IHA = Tbl1.loadModule("LuobuShowTencentNoticePopup3")
-			local GetFFlagEnableParentalControlsScreentimeEnforcementFunction = Tbl1.loadModule("iHB").GetFFlagEnableParentalControlsScreentimeEnforcement
+			local IHA = Tbl1.loadModule("LuaAppReturnFromGame")
+			local IHB = Tbl1.loadModule("LuobuShowTencentNoticePopup3")
+			local GetFFlagEnableParentalControlsScreentimeEnforcementFunction = Tbl1.loadModule("iHC").GetFFlagEnableParentalControlsScreentimeEnforcement
 			local GetFFlagEnablePlatformRestrictedEventReceiverFunction = VT.GetFFlagEnablePlatformRestrictedEventReceiver
 			local FFlagLuaAppBirthdayComplianceGate = VT.FFlagLuaAppBirthdayComplianceGate
 			local MagicLoginApprovePopupEventReceiver = Tbl1.loadModule("gCm").MagicLoginApprovePopupEventReceiver
 			local SystemThemeEnabled = Tbl1.loadModule("SystemThemeLuaEnabled10_2").GetSystemThemeEnabled()
-			local IHM = SystemThemeEnabled and Tbl1.loadModule("iHM") or nil
-			local IHP = Tbl1.loadModule("iHP")
-			local IHR = Tbl1.loadModule("iHR")
+			local IHN = SystemThemeEnabled and Tbl1.loadModule("iHN") or nil
+			local IHQ = Tbl1.loadModule("iHQ")
 			local IHS = Tbl1.loadModule("iHS")
-			local IHW = Tbl1.loadModule("iHW")
-			local IHY = Tbl1.loadModule("iHY")
-			local IIe = Tbl1.loadModule("iIe")
-			local IIi = Tbl1.loadModule("iIi")
-			local AdConsentHybridEventReceiver = Tbl1.loadModule("iIj").AdConsentHybridEventReceiver
-			local IIq = Tbl1.loadModule("iIq")
+			local IHT = Tbl1.loadModule("iHT")
+			local IHX = Tbl1.loadModule("iHX")
+			local IHZ = Tbl1.loadModule("iHZ")
+			local IIf = Tbl1.loadModule("iIf")
+			local IIj = Tbl1.loadModule("iIj")
+			local AdConsentHybridEventReceiver = Tbl1.loadModule("iIk").AdConsentHybridEventReceiver
 			local IIr = Tbl1.loadModule("iIr")
-			local IIC = Tbl1.loadModule("iIC")
-			local IIE = Tbl1.loadModule("iIE")
-			local IIG = Tbl1.loadModule("iIG")
+			local IIs = Tbl1.loadModule("iIs")
+			local IID = Tbl1.loadModule("iID")
+			local IIF = Tbl1.loadModule("iIF")
 			local IIH = Tbl1.loadModule("iIH")
-			local IIJ = Tbl1.loadModule("iIJ")
-			local IIL = Tbl1.loadModule("iIL")
+			local III = Tbl1.loadModule("iII")
+			local IIK = Tbl1.loadModule("iIK")
 			local IIM = Tbl1.loadModule("iIM")
-			local IIO = Tbl1.loadModule("iIO")
+			local IIN = Tbl1.loadModule("iIN")
 			local IIP = Tbl1.loadModule("iIP")
-			local IIV = Tbl1.loadModule("iIV")
+			local IIQ = Tbl1.loadModule("iIQ")
+			local IIW = Tbl1.loadModule("iIW")
 			local OnGameLeaveReceiver = Tbl1.loadModule("dFr").Modules.LuaApp.Components.EventReceivers.OnGameLeaveReceiver
-			local IJa = Tbl1.loadModule("iJa")
 			local IJb = Tbl1.loadModule("iJb")
-			local IJL = if FFlagMomentsHidePostStatusToastEverywhere then Tbl1.loadModule("iJL") else nil
-			local IJN = if FFlagMomentsInExperienceShareBroadcast then Tbl1.loadModule("iJN") else nil
-			local IJU = if FFlagMomentsPostFeedbackListener then Tbl1.loadModule("iJU") else nil
-			local IKa = if FFlagFriendsCallingClientGateDEV then Tbl1.loadModule("iKa") else nil
-			local IKf = Tbl1.loadModule("iKf")
-			local IKi = Tbl1.loadModule("iKi")
-			local ChallengeDialogEventReceiver = Tbl1.loadModule("dZX").ChallengeDialogEventReceiver
+			local IJc = Tbl1.loadModule("iJc")
+			local IJM = if FFlagMomentsHidePostStatusToastEverywhere then Tbl1.loadModule("iJM") else nil
+			local IJO = if FFlagMomentsInExperienceShareBroadcast then Tbl1.loadModule("iJO") else nil
+			local IJV = if FFlagMomentsPostFeedbackListener then Tbl1.loadModule("iJV") else nil
+			local IKb = if FFlagFriendsCallingClientGateDEV then Tbl1.loadModule("iKb") else nil
+			local IKg = Tbl1.loadModule("iKg")
 			local IKj = Tbl1.loadModule("iKj")
+			local ChallengeDialogEventReceiver = Tbl1.loadModule("dZX").ChallengeDialogEventReceiver
 			local IKk = Tbl1.loadModule("iKk")
-			local IKm = Tbl1.loadModule("iKm")
-			local IKs = Tbl1.loadModule("iKs")
-			local AppRatingPromptEventReceiver = (FFlagEnableAppRatingPromptLua or FFlagEnableAndroidAppRatingPromptLua) and Tbl1.loadModule("iKD").AppRatingPromptEventReceiver or nil
+			local IKl = Tbl1.loadModule("iKl")
+			local IKn = Tbl1.loadModule("iKn")
+			local IKt = Tbl1.loadModule("iKt")
+			local AppRatingPromptEventReceiver = (FFlagEnableAppRatingPromptLua or FFlagEnableAndroidAppRatingPromptLua) and Tbl1.loadModule("iKE").AppRatingPromptEventReceiver or nil
 			local InAppInterventionEventReceiver = Tbl1.loadModule("iAk").InAppInterventionEventReceiver
-			local IKT = if FFlagAppNavMyStatsTab then Tbl1.loadModule("iKT") else nil
-			local IKU = Tbl1.loadModule("iKU")
-			local IKX = Tbl1.loadModule("iKX")
+			local IKU = if FFlagAppNavMyStatsTab then Tbl1.loadModule("iKU") else nil
+			local IKV = Tbl1.loadModule("iKV")
 			local IKY = Tbl1.loadModule("iKY")
+			local IKZ = Tbl1.loadModule("iKZ")
 			local AmpWizardLaunchReceiver = Tbl1.loadModule("eBh").AmpWizardLaunchReceiver
-			local ILb = Tbl1.loadModule("iLb")
-			local ILg = if GetFFlagEnableVREnvironmentSettingFunction() then Tbl1.loadModule("iLg") else nil
-			local ILh = if GetFFlagEnableSkyStyleFunction() then Tbl1.loadModule("iLh") else nil
+			local ILc = Tbl1.loadModule("iLc")
+			local ILh = if GetFFlagEnableVREnvironmentSettingFunction() then Tbl1.loadModule("iLh") else nil
+			local ILi = if GetFFlagEnableSkyStyleFunction() then Tbl1.loadModule("iLi") else nil
 			local RobloxEventReceiver = Tbl1.loadModule("eAU").RobloxEventReceiver
-			local ILi = Tbl1.loadModule("iLi")
 			local ILj = Tbl1.loadModule("iLj")
 			local ILk = Tbl1.loadModule("iLk")
 			local ILl = Tbl1.loadModule("iLl")
+			local ILm = Tbl1.loadModule("iLm")
 			local FFlagEnableSettingsTelemetry = VT.FFlagEnableSettingsTelemetry
-			local ILo = Tbl1.loadModule("iLo")
+			local ILp = Tbl1.loadModule("iLp")
 			
 			return function()
-				-- upvalues: ReactModule (copy), RobloxEventReceiver (copy), NotificationService (copy), IKY (copy), FFlagRouteStandaloneAmpThroughUniversalApp (copy), AmpWizardLaunchReceiver (copy), IJb (copy), FFlagEnableAppRatingPromptLua (copy), FFlagEnableAndroidAppRatingPromptLua (copy), AppRatingPromptEventReceiver (copy), IKT (copy), GetFFlagIsSquadEnabledFunction (copy), IJa (copy), IIe (copy), IHP (copy), GetFFlagLuaAppChallengeDialogEventReceiverEnabledFunction (copy), ChallengeDialogEventReceiver (copy), IHx (copy), IKs (copy), ILj (copy), IIr (copy), SystemThemeEnabled (copy), IHM (copy), IIG (copy), IIH (copy), IHS (copy), FFlagLuaAppSduiHomeFriendCarousel (copy), IIJ (copy), FFlagLuaAppSduiHomePageSupport (copy), IIL (copy), IIE (copy), InAppInterventionEventReceiver (copy), FFlagEnableUserAccessServiceIntegration (copy), IKk (copy), IIC (copy), IIO (copy), IHY (copy), OnGameLeaveReceiver (copy), IKf (copy), IKi (copy), GetFFlagEnableParentalControlsScreentimeEnforcementFunction (copy), IKm (copy), IKX (copy), FFlagMomentsHidePostStatusToastEverywhere (copy), IJL (copy), FFlagMomentsInExperienceShareBroadcast (copy), IJN (copy), FFlagMomentsPostFeedbackListener (copy), IJU (copy), IIP (copy), IKj (copy), IHz (copy), IIV (copy), IHR (copy), IIM (copy), FFlagEnableSettingsTelemetry (copy), ILl (copy), IHy (copy), IHA (copy), IKU (copy), IIq (copy), IIi (copy), AdConsentHybridEventReceiver (copy), FFlagFriendsCallingClientGateDEV (copy), IKa (copy), GetFFlagEnablePlatformRestrictedEventReceiverFunction (copy), ILk (copy), FFlagLuaAppBirthdayComplianceGate (copy), ILo (copy), FFlagEnableMagicLogin (copy), MagicLoginApprovePopupEventReceiver (copy), IHW (copy), FFlagEnableRobloxSubscriptionEventListener (copy), ILb (copy), GetFFlagEnableSkyStyleFunction (copy), ILh (copy), ILg (copy), ILi (copy)
-				return ReactModule.createElement(ILi, {
+				-- upvalues: ReactModule (copy), RobloxEventReceiver (copy), NotificationService (copy), IKZ (copy), FFlagRouteStandaloneAmpThroughUniversalApp (copy), AmpWizardLaunchReceiver (copy), IJc (copy), FFlagEnableAppRatingPromptLua (copy), FFlagEnableAndroidAppRatingPromptLua (copy), AppRatingPromptEventReceiver (copy), IKU (copy), GetFFlagIsSquadEnabledFunction (copy), IJb (copy), IIf (copy), IHQ (copy), GetFFlagLuaAppChallengeDialogEventReceiverEnabledFunction (copy), ChallengeDialogEventReceiver (copy), IHy (copy), IKt (copy), ILk (copy), IIs (copy), SystemThemeEnabled (copy), IHN (copy), IIH (copy), III (copy), IHT (copy), FFlagLuaAppSduiHomeFriendCarousel (copy), IIK (copy), FFlagLuaAppSduiHomePageSupport (copy), IIM (copy), IIF (copy), InAppInterventionEventReceiver (copy), FFlagEnableUserAccessServiceIntegration (copy), IKl (copy), IID (copy), IIP (copy), IHZ (copy), OnGameLeaveReceiver (copy), IKg (copy), IKj (copy), GetFFlagEnableParentalControlsScreentimeEnforcementFunction (copy), IKn (copy), IKY (copy), FFlagMomentsHidePostStatusToastEverywhere (copy), IJM (copy), FFlagMomentsInExperienceShareBroadcast (copy), IJO (copy), FFlagMomentsPostFeedbackListener (copy), IJV (copy), IIQ (copy), IKk (copy), IHA (copy), IIW (copy), IHS (copy), IIN (copy), FFlagEnableSettingsTelemetry (copy), ILm (copy), IHz (copy), IHB (copy), IKV (copy), IIr (copy), IIj (copy), AdConsentHybridEventReceiver (copy), FFlagFriendsCallingClientGateDEV (copy), IKb (copy), GetFFlagEnablePlatformRestrictedEventReceiverFunction (copy), ILl (copy), FFlagLuaAppBirthdayComplianceGate (copy), ILp (copy), FFlagEnableMagicLogin (copy), MagicLoginApprovePopupEventReceiver (copy), IHX (copy), FFlagEnableRobloxSubscriptionEventListener (copy), ILc (copy), GetFFlagEnableSkyStyleFunction (copy), ILi (copy), ILh (copy), ILj (copy)
+				return ReactModule.createElement(ILj, {
 					RobloxEventReceiver = ReactModule.useMemo(function()
 						-- upvalues: RobloxEventReceiver (upval), NotificationService (upval)
 						return RobloxEventReceiver.new(NotificationService)
 					end, {}),
 					receiverComponents = ReactModule.useMemo(function()
-						-- upvalues: IKY (upval), FFlagRouteStandaloneAmpThroughUniversalApp (upval), AmpWizardLaunchReceiver (upval), IJb (upval), FFlagEnableAppRatingPromptLua (upval), FFlagEnableAndroidAppRatingPromptLua (upval), AppRatingPromptEventReceiver (upval), IKT (upval), GetFFlagIsSquadEnabledFunction (upval), IJa (upval), IIe (upval), IHP (upval), GetFFlagLuaAppChallengeDialogEventReceiverEnabledFunction (upval), ChallengeDialogEventReceiver (upval), IHx (upval), IKs (upval), ILj (upval), IIr (upval), SystemThemeEnabled (upval), IHM (upval), IIG (upval), IIH (upval), IHS (upval), FFlagLuaAppSduiHomeFriendCarousel (upval), IIJ (upval), FFlagLuaAppSduiHomePageSupport (upval), IIL (upval), IIE (upval), InAppInterventionEventReceiver (upval), FFlagEnableUserAccessServiceIntegration (upval), IKk (upval), IIC (upval), IIO (upval), IHY (upval), OnGameLeaveReceiver (upval), IKf (upval), IKi (upval), GetFFlagEnableParentalControlsScreentimeEnforcementFunction (upval), IKm (upval), IKX (upval), FFlagMomentsHidePostStatusToastEverywhere (upval), IJL (upval), FFlagMomentsInExperienceShareBroadcast (upval), IJN (upval), FFlagMomentsPostFeedbackListener (upval), IJU (upval), IIP (upval), IKj (upval), IHz (upval), IIV (upval), IHR (upval), IIM (upval), FFlagEnableSettingsTelemetry (upval), ILl (upval), IHy (upval), IHA (upval), IKU (upval), IIq (upval), IIi (upval), AdConsentHybridEventReceiver (upval), FFlagFriendsCallingClientGateDEV (upval), IKa (upval), GetFFlagEnablePlatformRestrictedEventReceiverFunction (upval), ILk (upval), FFlagLuaAppBirthdayComplianceGate (upval), ILo (upval), FFlagEnableMagicLogin (upval), MagicLoginApprovePopupEventReceiver (upval), IHW (upval), FFlagEnableRobloxSubscriptionEventListener (upval), ILb (upval), GetFFlagEnableSkyStyleFunction (upval), ILh (upval), ILg (upval)
+						-- upvalues: IKZ (upval), FFlagRouteStandaloneAmpThroughUniversalApp (upval), AmpWizardLaunchReceiver (upval), IJc (upval), FFlagEnableAppRatingPromptLua (upval), FFlagEnableAndroidAppRatingPromptLua (upval), AppRatingPromptEventReceiver (upval), IKU (upval), GetFFlagIsSquadEnabledFunction (upval), IJb (upval), IIf (upval), IHQ (upval), GetFFlagLuaAppChallengeDialogEventReceiverEnabledFunction (upval), ChallengeDialogEventReceiver (upval), IHy (upval), IKt (upval), ILk (upval), IIs (upval), SystemThemeEnabled (upval), IHN (upval), IIH (upval), III (upval), IHT (upval), FFlagLuaAppSduiHomeFriendCarousel (upval), IIK (upval), FFlagLuaAppSduiHomePageSupport (upval), IIM (upval), IIF (upval), InAppInterventionEventReceiver (upval), FFlagEnableUserAccessServiceIntegration (upval), IKl (upval), IID (upval), IIP (upval), IHZ (upval), OnGameLeaveReceiver (upval), IKg (upval), IKj (upval), GetFFlagEnableParentalControlsScreentimeEnforcementFunction (upval), IKn (upval), IKY (upval), FFlagMomentsHidePostStatusToastEverywhere (upval), IJM (upval), FFlagMomentsInExperienceShareBroadcast (upval), IJO (upval), FFlagMomentsPostFeedbackListener (upval), IJV (upval), IIQ (upval), IKk (upval), IHA (upval), IIW (upval), IHS (upval), IIN (upval), FFlagEnableSettingsTelemetry (upval), ILm (upval), IHz (upval), IHB (upval), IKV (upval), IIr (upval), IIj (upval), AdConsentHybridEventReceiver (upval), FFlagFriendsCallingClientGateDEV (upval), IKb (upval), GetFFlagEnablePlatformRestrictedEventReceiverFunction (upval), ILl (upval), FFlagLuaAppBirthdayComplianceGate (upval), ILp (upval), FFlagEnableMagicLogin (upval), MagicLoginApprovePopupEventReceiver (upval), IHX (upval), FFlagEnableRobloxSubscriptionEventListener (upval), ILc (upval), GetFFlagEnableSkyStyleFunction (upval), ILi (upval), ILh (upval)
 						return {
-							IKY,
+							IKZ,
 							if FFlagRouteStandaloneAmpThroughUniversalApp then AmpWizardLaunchReceiver else nil,
-							IJb,
+							IJc,
 							if FFlagEnableAppRatingPromptLua or FFlagEnableAndroidAppRatingPromptLua then AppRatingPromptEventReceiver else nil,
-							IKT, if GetFFlagIsSquadEnabledFunction() then IJa else nil, IIe, IHP,
+							IKU, if GetFFlagIsSquadEnabledFunction() then IJb else nil, IIf, IHQ,
 							if GetFFlagLuaAppChallengeDialogEventReceiverEnabledFunction() then ChallengeDialogEventReceiver else nil,
-							if IHx() then IKs else nil, ILj, IIr, if SystemThemeEnabled then IHM else nil,
-							IIG, IIH, IHS, if FFlagLuaAppSduiHomeFriendCarousel then IIJ else nil,
-							if FFlagLuaAppSduiHomePageSupport then IIL else nil, IIE,
+							if IHy() then IKt else nil, ILk, IIs, if SystemThemeEnabled then IHN else nil,
+							IIH, III, IHT, if FFlagLuaAppSduiHomeFriendCarousel then IIK else nil,
+							if FFlagLuaAppSduiHomePageSupport then IIM else nil, IIF,
 							InAppInterventionEventReceiver,
-							if FFlagEnableUserAccessServiceIntegration then IKk else nil, IIC, IIO, IHY,
-							OnGameLeaveReceiver, IKf, IKi,
-							if GetFFlagEnableParentalControlsScreentimeEnforcementFunction() then IKm else nil,
-							IKX, if FFlagMomentsHidePostStatusToastEverywhere then IJL else nil,
-							if FFlagMomentsInExperienceShareBroadcast then IJN else nil,
-							if FFlagMomentsPostFeedbackListener then IJU else nil, IIP, IKj,
-							if IHz() then IIV else nil, IHR, IIM,
-							if FFlagEnableSettingsTelemetry then ILl else nil,
-							if IHy or IHA then IKU else nil, IIq, IIi, AdConsentHybridEventReceiver,
-							if FFlagFriendsCallingClientGateDEV then IKa else nil,
-							if GetFFlagEnablePlatformRestrictedEventReceiverFunction() then ILk else nil,
-							if FFlagLuaAppBirthdayComplianceGate then ILo else nil,
+							if FFlagEnableUserAccessServiceIntegration then IKl else nil, IID, IIP, IHZ,
+							OnGameLeaveReceiver, IKg, IKj,
+							if GetFFlagEnableParentalControlsScreentimeEnforcementFunction() then IKn else nil,
+							IKY, if FFlagMomentsHidePostStatusToastEverywhere then IJM else nil,
+							if FFlagMomentsInExperienceShareBroadcast then IJO else nil,
+							if FFlagMomentsPostFeedbackListener then IJV else nil, IIQ, IKk,
+							if IHA() then IIW else nil, IHS, IIN,
+							if FFlagEnableSettingsTelemetry then ILm else nil,
+							if IHz or IHB then IKV else nil, IIr, IIj, AdConsentHybridEventReceiver,
+							if FFlagFriendsCallingClientGateDEV then IKb else nil,
+							if GetFFlagEnablePlatformRestrictedEventReceiverFunction() then ILl else nil,
+							if FFlagLuaAppBirthdayComplianceGate then ILp else nil,
 							if FFlagEnableMagicLogin then MagicLoginApprovePopupEventReceiver else nil,
-							IHW, if FFlagEnableRobloxSubscriptionEventListener then ILb else nil,
-							if GetFFlagEnableSkyStyleFunction() then ILh else ILg
+							IHX, if FFlagEnableRobloxSubscriptionEventListener then ILc else nil,
+							if GetFFlagEnableSkyStyleFunction() then ILi else ILh
 						}
 					end, {})
 				})
 			end
 		end
 		
-		function Tbl1.iLr()
+		function Tbl1.iLs()
 			-- upvalues: Tbl1 (ref)
 			local CoreGui = game:GetService("CoreGui")
 			local CorePackages = game:GetService("CorePackages")
@@ -864324,7 +864348,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLs()
+		function Tbl1.iLt()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local LocalizationService = game:GetService("LocalizationService")
@@ -864337,30 +864361,30 @@ return table.freeze({
 			local FFlagUseSignalsForIsLocalUserSoothsayer = Tbl1.loadModule("vT").FFlagUseSignalsForIsLocalUserSoothsayer
 			local GetIsLocalUserSoothsayerStore = if FFlagUseSignalsForIsLocalUserSoothsayer then Tbl1.loadModule("gEb").GetIsLocalUserSoothsayerStore else nil
 			local EnableVirtualizedListBacktraceTag = game:DefineFastFlag("EnableVirtualizedListBacktraceTag", false)
-			local IFQ = Tbl1.loadModule("iFQ")
+			local IFR = Tbl1.loadModule("iFR")
 			local VQ = Tbl1.loadModule("vQ")
 			local LuaAppBacktraceReporterAdaptor = RoactModule.PureComponent:extend("LuaAppBacktraceReporterAdaptor")
 			
 			function LuaAppBacktraceReporterAdaptor:updateAppGenericAttributes(_)
-				-- upvalues: VQ (copy), NotificationService (copy), LocalizationService (copy), IFQ (copy), EnableVirtualizedListBacktraceTag (copy)
-				IFQ:updateSharedAttributes((VQ(function()
+				-- upvalues: VQ (copy), NotificationService (copy), LocalizationService (copy), IFR (copy), EnableVirtualizedListBacktraceTag (copy)
+				IFR:updateSharedAttributes((VQ(function()
 					-- upvalues: NotificationService (upval), LocalizationService (upval)
 					return {
 						AppTheme = tostring(NotificationService.SelectedTheme),
 						Locale = tostring(LocalizationService.RobloxLocaleId)
 					}
 				end, {})))
-				IFQ:updateSharedAttributes({ RoactNavigationVersion = "0.5.3" })
-				IFQ:updateSharedAttributes({ Roact17Version = "17.0.1" })
+				IFR:updateSharedAttributes({ RoactNavigationVersion = "0.5.3" })
+				IFR:updateSharedAttributes({ Roact17Version = "17.0.1" })
 				
 				if EnableVirtualizedListBacktraceTag then
-					IFQ:updateSharedAttributes({ VirtualizedListVersion = "1.1.2" })
+					IFR:updateSharedAttributes({ VirtualizedListVersion = "1.1.2" })
 				end
 			end
 			
 			function LuaAppBacktraceReporterAdaptor.updateStoreAnnotations(p1959)
-				-- upvalues: IFQ (copy)
-				IFQ:updateSharedAnnotations(p1959.props)
+				-- upvalues: IFR (copy)
+				IFR:updateSharedAnnotations(p1959.props)
 			end
 			
 			function LuaAppBacktraceReporterAdaptor.didMount(p1959)
@@ -864395,7 +864419,7 @@ return table.freeze({
 			return MemoResult
 		end
 		
-		function Tbl1.iLw()
+		function Tbl1.iLx()
 			-- upvalues: Tbl1 (ref)
 			local UseSelectorFunction = Tbl1.loadModule("frs").Hooks.RoactRodux.useSelector
 			local Coa = Tbl1.loadModule("coa")
@@ -864415,12 +864439,12 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLx()
+		function Tbl1.iLy()
 			-- upvalues: Tbl1 (ref)
 			return Tbl1.loadModule("bVZ")
 		end
 		
-		function Tbl1.iLv()
+		function Tbl1.iLw()
 			-- upvalues: Tbl1 (ref)
 			local Cko = Tbl1.loadModule("cko")
 			local RetrievalStatus = Tbl1.loadModule("clK").Enum.RetrievalStatus
@@ -864431,7 +864455,7 @@ return table.freeze({
 			local FrE = Tbl1.loadModule("frE")
 			local Cop = Tbl1.loadModule("cop")
 			local HIc = Tbl1.loadModule("hIc")
-			local ILw = Tbl1.loadModule("iLw")
+			local ILx = Tbl1.loadModule("iLx")
 			local Coq = Tbl1.loadModule("coq")
 			local FrP = Tbl1.loadModule("frP")
 			local FFlagReadAppChatFetchingVariable = Tbl1.loadModule("HB").FFlagReadAppChatFetchingVariable
@@ -864440,7 +864464,7 @@ return table.freeze({
 			local FrB = Tbl1.loadModule("frB")
 			local FrD = Tbl1.loadModule("frD")
 			local HttpService = game:GetService("HttpService")
-			local CreateExperienceInviteFunction = Tbl1.loadModule("iLx").CreateExperienceInvite
+			local CreateExperienceInviteFunction = Tbl1.loadModule("iLy").CreateExperienceInvite
 			
 			return {
 				fetchParentChannelDetails = function(Callback, p1959)
@@ -864469,8 +864493,8 @@ return table.freeze({
 				end else nil,
 				useGetConversationFromId = HIc,
 				useParentChannelHasGroupUp = function(p1959)
-					-- upvalues: ILw (copy)
-					return ILw(p1959)
+					-- upvalues: ILx (copy)
+					return ILx(p1959)
 				end,
 				useParentChannelHasSquadAccess = function(p1959): boolean
 					-- upvalues: HIc (copy), Cmf (copy), Coq (copy)
@@ -864525,17 +864549,17 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iLu()
+		function Tbl1.iLv()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iLv")
+			return Tbl1.loadModule("iLw")
 		end
 		
-		function Tbl1.iLy()
+		function Tbl1.iLz()
 			-- upvalues: Tbl1 (ref)
 			return Tbl1.loadModule("hPL")
 		end
 		
-		function Tbl1.iLt()
+		function Tbl1.iLu()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local AppPage = Tbl1.loadModule("dLI").AppPage
@@ -864547,7 +864571,7 @@ return table.freeze({
 			local SquadRootViewType = Tbl1.loadModule("cJg").SquadRootViewType
 			local CentralOverlayType = Tbl1.loadModule("dLI").CentralOverlayType
 			local SetCentralOverlayFunction = Tbl1.loadModule("dQF").Actions.SetCentralOverlay
-			local ILy = Tbl1.loadModule("iLy")
+			local ILz = Tbl1.loadModule("iLz")
 			local FFlagEnableSquadTopBannerWideMode = VT.FFlagEnableSquadTopBannerWideMode
 			local FFlagUseNavigationSelectors = VT.FFlagUseNavigationSelectors
 			local FFlagSignalsNavP3dRouteGated = VT.FFlagSignalsNavP3dRouteGated
@@ -864556,7 +864580,7 @@ return table.freeze({
 			local GetLegacyNavigationStore = if FFlagSignalsNavP3dRouteGated then Tbl1.loadModule("dLX").GetLegacyNavigationStore else nil
 			local IsNavigationAvailable = if FFlagSignalsNavP3dRouteGated then Tbl1.loadModule("dQP").isNavigationAvailable else nil
 			
-			return (Tbl1.loadModule("iHv").makeSquadContract(CryoModule.Dictionary.union(Tbl1.loadModule("iLu"), {
+			return (Tbl1.loadModule("iHw").makeSquadContract(CryoModule.Dictionary.union(Tbl1.loadModule("iLv"), {
 				setSquadPrompt = function(p1959, p1960)
 					-- upvalues: SetCentralOverlayFunction (copy), CentralOverlayType (copy)
 					p1959:dispatch(SetCentralOverlayFunction(CentralOverlayType.SquadPrompt, p1960))
@@ -864571,7 +864595,7 @@ return table.freeze({
 				end,
 				closeSquadPrompt = Tbl1.loadModule("dQF").Thunks.CloseCentralOverlay,
 				useSquadRootView = function()
-					-- upvalues: FFlagSignalsNavP3dRouteGated (copy), FFlagEnableSquadTopBannerWideMode (copy), GetLegacyNavigationStore (copy), ReactModule (copy), AppPage (copy), SignalsModule (copy), IsNavigationAvailable (copy), UseSignalStateFunction (copy), UseSelectorFunction (copy), FFlagUseNavigationSelectors (copy), Selectors (copy), ILy (copy), SquadRootViewType (copy)
+					-- upvalues: FFlagSignalsNavP3dRouteGated (copy), FFlagEnableSquadTopBannerWideMode (copy), GetLegacyNavigationStore (copy), ReactModule (copy), AppPage (copy), SignalsModule (copy), IsNavigationAvailable (copy), UseSignalStateFunction (copy), UseSelectorFunction (copy), FFlagUseNavigationSelectors (copy), Selectors (copy), ILz (copy), SquadRootViewType (copy)
 					local UseSelectorResult = nil
 					if FFlagSignalsNavP3dRouteGated and FFlagEnableSquadTopBannerWideMode then
 						local LegacyNavigationStore = GetLegacyNavigationStore(false)
@@ -864606,7 +864630,7 @@ return table.freeze({
 								end
 							end
 							return false
-						end) else ILy()
+						end) else ILz()
 					end
 					return if UseSelectorResult then SquadRootViewType.UAAppChatPage else SquadRootViewType.None
 				end,
@@ -864636,12 +864660,12 @@ return table.freeze({
 			})))
 		end
 		
-		function Tbl1.iLC()
+		function Tbl1.iLD()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("cSx"))
 		end
 		
-		function Tbl1.iLD()
+		function Tbl1.iLE()
 			local HttpService = game:GetService("HttpService")
 			
 			local function isOneToOneChatToast(p1959): boolean
@@ -864694,17 +864718,17 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLB()
+		function Tbl1.iLC()
 			-- upvalues: Tbl1 (ref)
 			local HttpService = game:GetService("HttpService")
 			local ClJ = Tbl1.loadModule("clJ")
 			local CnI = Tbl1.loadModule("cnI")
 			local IcM = Tbl1.loadModule("icM")
-			local Default = Tbl1.loadModule("iLC").ToastNotificationProtocol.default
+			local Default = Tbl1.loadModule("iLD").ToastNotificationProtocol.default
 			local NotificationGroups = IcM.NotificationGroups
 			local FrH = Tbl1.loadModule("frH")
 			local UseLocalizationFunction = Tbl1.loadModule("hHC").Hooks.useLocalization
-			local ILD = Tbl1.loadModule("iLD")
+			local ILE = Tbl1.loadModule("iLE")
 			local LifecycleEvents = IcM.LifecycleEvents
 			local NotificationTypeEnum = IcM.ToastNotificationTypeModule.NotificationTypeEnum
 			local ShowNotificationSnoozeMenuSignal = IcM.Signals.ShowNotificationSnoozeMenuSignal
@@ -864722,7 +864746,7 @@ return table.freeze({
 			}
 			
 			return function(p1959)
-				-- upvalues: ClJ (copy), config (copy), UseLocalizationFunction (copy), FFlagAppChatToastChatTerminologyFixEnabled (copy), EbL (copy), GetFFlagAppChatInExpToastSnoozeMenuDismissFixFunction (copy), FrH (copy), CnI (copy), LifecycleEvents (copy), NotificationTypeEnum (copy), HttpService (copy), Default (copy), ShowNotificationSnoozeMenuSignal (copy), NotificationGroups (copy), FFlagAppChatEnableReactions (copy), ILD (copy), DismissNotificationSnoozeMenuSignal (copy)
+				-- upvalues: ClJ (copy), config (copy), UseLocalizationFunction (copy), FFlagAppChatToastChatTerminologyFixEnabled (copy), EbL (copy), GetFFlagAppChatInExpToastSnoozeMenuDismissFixFunction (copy), FrH (copy), CnI (copy), LifecycleEvents (copy), NotificationTypeEnum (copy), HttpService (copy), Default (copy), ShowNotificationSnoozeMenuSignal (copy), NotificationGroups (copy), FFlagAppChatEnableReactions (copy), ILE (copy), DismissNotificationSnoozeMenuSignal (copy)
 				local JoinResult = ClJ.Dictionary.join(config, p1959)
 				local UseLocalizationResult = UseLocalizationFunction({
 					snoozeDescription = "Feature.Chat.Description.SnoozeDescription",
@@ -864783,13 +864807,13 @@ return table.freeze({
 					end) else nil
 				end, { JoinResult.navigateToChat, UseLocalizationResult })
 				CnI.useEffect(function()
-					-- upvalues: Default (upval), NotificationTypeEnum (upval), FFlagAppChatEnableReactions (upval), JoinResult (copy), ILD (upval), IsAppChatVisible (ref), CanSeeChatTab (copy)
+					-- upvalues: Default (upval), NotificationTypeEnum (upval), FFlagAppChatEnableReactions (upval), JoinResult (copy), ILE (upval), IsAppChatVisible (ref), CanSeeChatTab (copy)
 					local ListenToDisplayNotificationResult = Default:listenToDisplayNotification(function(JoinIntent)
-						-- upvalues: NotificationTypeEnum (upval), FFlagAppChatEnableReactions (upval), JoinResult (upval), ILD (upval), IsAppChatVisible (upval), CanSeeChatTab (upval), Default (upval)
+						-- upvalues: NotificationTypeEnum (upval), FFlagAppChatEnableReactions (upval), JoinResult (upval), ILE (upval), IsAppChatVisible (upval), CanSeeChatTab (upval), Default (upval)
 						if JoinIntent.notificationType == NotificationTypeEnum.ChatNewMessage or FFlagAppChatEnableReactions and JoinIntent.notificationType == NotificationTypeEnum.ChatMessageReaction then
-							local ILDResult = JoinResult.visibleFriendsConversationId ~= nil and ILD(JoinIntent, JoinResult.visibleFriendsConversationId)
+							local ILEResult = JoinResult.visibleFriendsConversationId ~= nil and ILE(JoinIntent, JoinResult.visibleFriendsConversationId)
 							
-							if IsAppChatVisible or not CanSeeChatTab or ILDResult then
+							if IsAppChatVisible or not CanSeeChatTab or ILEResult then
 								Default:dismissNotification(JoinIntent.notificationId)
 							end
 						end
@@ -864816,7 +864840,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLE()
+		function Tbl1.iLF()
 			-- upvalues: Tbl1 (ref)
 			local ClJ = Tbl1.loadModule("clJ")
 			local CnI = Tbl1.loadModule("cnI")
@@ -864864,41 +864888,41 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLA()
+		function Tbl1.iLB()
 			-- upvalues: Tbl1 (ref)
-			local ILB = Tbl1.loadModule("iLB")
+			local ILC = Tbl1.loadModule("iLC")
 			local HE = Tbl1.loadModule("HE")
 			local EF = Tbl1.loadModule("EF")
 			local CnI = Tbl1.loadModule("cnI")
 			local HF = Tbl1.loadModule("HF")
-			local ILE = Tbl1.loadModule("iLE")
+			local ILF = Tbl1.loadModule("iLF")
 			local UseDispatchFunction = Tbl1.loadModule("frs").Hooks.RoactRodux.useDispatch
 			
-			function LUAUWEAVE_MODULE_GLOBALS_iLA_AppChatToastManagerUA()
-				-- upvalues: UseDispatchFunction (copy), CnI (copy), EF (copy), HE (copy), HF (copy), ILB (copy), ILE (copy)
+			function LUAUWEAVE_MODULE_GLOBALS_iLB_AppChatToastManagerUA()
+				-- upvalues: UseDispatchFunction (copy), CnI (copy), EF (copy), HE (copy), HF (copy), ILC (copy), ILF (copy)
 				local UseDispatchResult = UseDispatchFunction()
 				
 				return CnI.createElement(CnI.Fragment, nil, {
-					ToastEventReceiver = CnI.createElement(ILB, {
+					ToastEventReceiver = CnI.createElement(ILC, {
 						navigateToChat = CnI.useCallback(function(ConversationId)
 							-- upvalues: UseDispatchResult (copy), EF (upval), HE (upval), HF (upval)
 							UseDispatchResult(EF({ conversationId = ConversationId }, true))
 							UseDispatchResult(HE(HF.Enums.ChatEntryPointNames.ToastUniversalApp))
 						end, { UseDispatchResult })
 					}),
-					OverlayHost = CnI.createElement(ILE)
+					OverlayHost = CnI.createElement(ILF)
 				})
 			end
 			
-			return LUAUWEAVE_MODULE_GLOBALS_iLA_AppChatToastManagerUA
+			return LUAUWEAVE_MODULE_GLOBALS_iLB_AppChatToastManagerUA
 		end
 		
-		function Tbl1.iLz()
+		function Tbl1.iLA()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iLA")
+			return Tbl1.loadModule("iLB")
 		end
 		
-		function Tbl1.iLG()
+		function Tbl1.iLH()
 			-- upvalues: Tbl1 (ref)
 			local ClJ = Tbl1.loadModule("clJ")
 			local Cko = Tbl1.loadModule("cko")
@@ -865276,16 +865300,16 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLF()
+		function Tbl1.iLG()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iLG")
+			return Tbl1.loadModule("iLH")
 		end
 		
-		function Tbl1.iLH()
+		function Tbl1.iLI()
 			-- upvalues: Tbl1 (ref)
 			local SessionService = game:GetService("SessionService")
 			
-			return if game:DefineFastFlag("UseSessionServiceWrapperModule", false) then Tbl1.loadModule("iEM").SessionServiceWrapper else {
+			return if game:DefineFastFlag("UseSessionServiceWrapperModule", false) then Tbl1.loadModule("iEN").SessionServiceWrapper else {
 				SessionChangedSignal = Tbl1.loadModule("ckb").Signal.new(),
 				GetRootSID = function(_)
 					-- upvalues: SessionService (copy)
@@ -865346,7 +865370,7 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iLK()
+		function Tbl1.iLL()
 			-- upvalues: Tbl1 (ref)
 			local GBY = Tbl1.loadModule("gBY")
 			local GBX = Tbl1.loadModule("gBX")
@@ -865365,12 +865389,12 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLL()
+		function Tbl1.iLM()
 			-- upvalues: Tbl1 (ref)
 			local Logging = Tbl1.loadModule("ckb").Logging
 			local GGi = Tbl1.loadModule("gGi")
 			local GFV = Tbl1.loadModule("gFV")
-			local ILq = Tbl1.loadModule("iLq")
+			local ILr = Tbl1.loadModule("iLr")
 			local GFT = Tbl1.loadModule("gFT")
 			local GBY = Tbl1.loadModule("gBY")
 			local VT = Tbl1.loadModule("vT")
@@ -865382,9 +865406,9 @@ return table.freeze({
 			local GetModerationStore = if FFlagUseSignalsForModeration then Tbl1.loadModule("gFX").GetModerationStore else nil
 			
 			return function(p1962, p1963)
-				-- upvalues: FFlagUseSignalsForModeration (copy), GetModerationStore (copy), FFlagCheckUserModerationAfterLogin (copy), FFlagUseSignalsForAuthenticationStatus (copy), GetAuthenticationStatusStore (copy), GBY (copy), ILq (copy), Logging (copy), GFV (copy), FFlagEnableUserAccessServiceIntegration (copy), GFT (copy), GGi (copy)
+				-- upvalues: FFlagUseSignalsForModeration (copy), GetModerationStore (copy), FFlagCheckUserModerationAfterLogin (copy), FFlagUseSignalsForAuthenticationStatus (copy), GetAuthenticationStatusStore (copy), GBY (copy), ILr (copy), Logging (copy), GFV (copy), FFlagEnableUserAccessServiceIntegration (copy), GFT (copy), GGi (copy)
 				return function(p1964)
-					-- upvalues: FFlagUseSignalsForModeration (upval), GetModerationStore (upval), FFlagCheckUserModerationAfterLogin (upval), FFlagUseSignalsForAuthenticationStatus (upval), GetAuthenticationStatusStore (upval), GBY (upval), ILq (upval), p1963 (copy), Logging (upval), GFV (upval), FFlagEnableUserAccessServiceIntegration (upval), GFT (upval), p1962 (copy), GGi (upval)
+					-- upvalues: FFlagUseSignalsForModeration (upval), GetModerationStore (upval), FFlagCheckUserModerationAfterLogin (upval), FFlagUseSignalsForAuthenticationStatus (upval), GetAuthenticationStatusStore (upval), GBY (upval), ILr (upval), p1963 (copy), Logging (upval), GFV (upval), FFlagEnableUserAccessServiceIntegration (upval), GFT (upval), p1962 (copy), GGi (upval)
 					local UserModerated = nil
 					if FFlagUseSignalsForModeration then
 						UserModerated = GetModerationStore(false).getUserModerated(false) or false
@@ -865394,7 +865418,7 @@ return table.freeze({
 					end
 					if UserModerated then return end
 					if FFlagCheckUserModerationAfterLogin and (if FFlagUseSignalsForAuthenticationStatus then GetAuthenticationStatusStore(false).getStatus(false) else p1964:getState().AuthenticationStatus.status) ~= GBY.LOGGED_IN then return end
-					if ILq(p1963) then
+					if ILr(p1963) then
 						Logging.warn("The user is moderated.")
 						
 						if FFlagUseSignalsForModeration then
@@ -865413,15 +865437,15 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLJ()
+		function Tbl1.iLK()
 			-- upvalues: Tbl1 (ref)
 			local HttpService = game:GetService("HttpService")
 			local TelemetryService = game:GetService("TelemetryService")
 			local Logging = Tbl1.loadModule("ckb").Logging
 			local Ezx = Tbl1.loadModule("ezx")
 			local StatusCodes = Tbl1.loadModule("dMl").StatusCodes
-			local ILK = Tbl1.loadModule("iLK")
 			local ILL = Tbl1.loadModule("iLL")
+			local ILM = Tbl1.loadModule("iLM")
 			local Logger = Tbl1.loadModule("C").Logger
 			local TelemetryConfigs = Tbl1.loadModule("fOS").TelemetryConfigs
 			local FOS = Tbl1.loadModule("fOS")
@@ -865441,9 +865465,9 @@ return table.freeze({
 			local WebViewLastClosedDurationSeconds = game:DefineFastInt("WebViewLastClosedDurationSeconds", 1)
 			
 			return function(p1962, p1963, p1964, p1965)
-				-- upvalues: Ezx (copy), RemoveHttpErrorLog2 (copy), Logger (copy), Logging (copy), StatusCodes (copy), ILL (copy), HttpService (copy), TelemetryService (copy), TelemetryConfigs (copy), AuthClientErrorFunction (copy), FOR (copy), FFlagEnableWebViewStateTracker (copy), WebViewStateTracker (copy), EnableWebViewOpenDurationCap (copy), WebViewOpenDurationCapSeconds (copy), WebViewLastClosedDurationSeconds (copy), AuthOperationTimingFunction (copy), AuthPageloadFunction (copy), GetFFlagTriggerLogoutOnAuthErrorCodeFunction (copy), GetFStringAuthenticationErrorCodeFunction (copy), GetFStringAuthenticationErrorCodeAlternativeFunction (copy), ILK (copy)
+				-- upvalues: Ezx (copy), RemoveHttpErrorLog2 (copy), Logger (copy), Logging (copy), StatusCodes (copy), ILM (copy), HttpService (copy), TelemetryService (copy), TelemetryConfigs (copy), AuthClientErrorFunction (copy), FOR (copy), FFlagEnableWebViewStateTracker (copy), WebViewStateTracker (copy), EnableWebViewOpenDurationCap (copy), WebViewOpenDurationCapSeconds (copy), WebViewLastClosedDurationSeconds (copy), AuthOperationTimingFunction (copy), AuthPageloadFunction (copy), GetFFlagTriggerLogoutOnAuthErrorCodeFunction (copy), GetFStringAuthenticationErrorCodeFunction (copy), GetFStringAuthenticationErrorCodeAlternativeFunction (copy), ILL (copy)
 				return function(p1966)
-					-- upvalues: p1964 (copy), Ezx (upval), RemoveHttpErrorLog2 (upval), Logger (upval), p1963 (copy), Logging (upval), StatusCodes (upval), ILL (upval), p1962 (copy), HttpService (upval), TelemetryService (upval), TelemetryConfigs (upval), AuthClientErrorFunction (upval), FOR (upval), FFlagEnableWebViewStateTracker (upval), WebViewStateTracker (upval), EnableWebViewOpenDurationCap (upval), WebViewOpenDurationCapSeconds (upval), WebViewLastClosedDurationSeconds (upval), AuthOperationTimingFunction (upval), AuthPageloadFunction (upval), GetFFlagTriggerLogoutOnAuthErrorCodeFunction (upval), GetFStringAuthenticationErrorCodeFunction (upval), GetFStringAuthenticationErrorCodeAlternativeFunction (upval), ILK (upval), p1965 (copy)
+					-- upvalues: p1964 (copy), Ezx (upval), RemoveHttpErrorLog2 (upval), Logger (upval), p1963 (copy), Logging (upval), StatusCodes (upval), ILM (upval), p1962 (copy), HttpService (upval), TelemetryService (upval), TelemetryConfigs (upval), AuthClientErrorFunction (upval), FOR (upval), FFlagEnableWebViewStateTracker (upval), WebViewStateTracker (upval), EnableWebViewOpenDurationCap (upval), WebViewOpenDurationCapSeconds (upval), WebViewLastClosedDurationSeconds (upval), AuthOperationTimingFunction (upval), AuthPageloadFunction (upval), GetFFlagTriggerLogoutOnAuthErrorCodeFunction (upval), GetFStringAuthenticationErrorCodeFunction (upval), GetFStringAuthenticationErrorCodeAlternativeFunction (upval), ILL (upval), p1965 (copy)
 					if p1964 == nil then
 						return Ezx.resolve()
 					end
@@ -865457,7 +865481,7 @@ return table.freeze({
 						Logging.warn("HTTP error body:`" .. tostring(p1964.Body) .. "`")
 					end
 					if p1964.StatusCode == StatusCodes.FORBIDDEN then
-						p1966:dispatch(ILL(p1962, p1964))
+						p1966:dispatch(ILM(p1962, p1964))
 					elseif p1964.StatusCode == StatusCodes.UNAUTHORIZED then
 						local Code = "empty"
 						local Subcode = "empty"
@@ -865512,9 +865536,9 @@ return table.freeze({
 							end
 						end
 						if GetFFlagTriggerLogoutOnAuthErrorCodeFunction() and (Code == GetFStringAuthenticationErrorCodeFunction() or Code == GetFStringAuthenticationErrorCodeAlternativeFunction()) then
-							p1966:dispatch(ILK(p1962, p1965, p1963))
+							p1966:dispatch(ILL(p1962, p1965, p1963))
 						elseif not GetFFlagTriggerLogoutOnAuthErrorCodeFunction() then
-							p1966:dispatch(ILK(p1962, p1965, p1963))
+							p1966:dispatch(ILL(p1962, p1965, p1963))
 						end
 					end
 					return Ezx.reject(p1964)
@@ -865522,7 +865546,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLN()
+		function Tbl1.iLO()
 			-- upvalues: Tbl1 (ref)
 			local config = {
 				Unknown = "DENIED_REASON_UNKNOWN",
@@ -865558,7 +865582,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLR()
+		function Tbl1.iLS()
 			-- upvalues: Tbl1 (ref)
 			local DQK = Tbl1.loadModule("dQK")
 			local EAG = Tbl1.loadModule("eAG")
@@ -865601,44 +865625,44 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLM()
+		function Tbl1.iLN()
 			-- upvalues: Tbl1 (ref)
 			local HttpService = game:GetService("HttpService")
 			local Logging = Tbl1.loadModule("ckb").Logging
 			local ImA = Tbl1.loadModule("imA")
-			local IKZ = Tbl1.loadModule("iKZ")
+			local ILa = Tbl1.loadModule("iLa")
 			local Hca = Tbl1.loadModule("hca")
 			local IiW = Tbl1.loadModule("iiW")
-			local ILa = Tbl1.loadModule("iLa")
-			local ILN = Tbl1.loadModule("iLN")
-			local ILO = Tbl1.loadModule("LuaAppChallengeDisableForceWebViewVisible")
-			local ILP = Tbl1.loadModule("LuaAppChallengeCaptchaV2ForceWebViewVisible")
-			local ILQ = Tbl1.loadModule("LuaAppChallengeTurnstileForceWebViewVisible")
+			local ILb = Tbl1.loadModule("iLb")
+			local ILO = Tbl1.loadModule("iLO")
+			local ILP = Tbl1.loadModule("LuaAppChallengeDisableForceWebViewVisible")
+			local ILQ = Tbl1.loadModule("LuaAppChallengeCaptchaV2ForceWebViewVisible")
+			local ILR = Tbl1.loadModule("LuaAppChallengeTurnstileForceWebViewVisible")
 			local Ezx = Tbl1.loadModule("ezx")
 			local ImM = Tbl1.loadModule("imM")
-			local ILR = Tbl1.loadModule("iLR")
+			local ILS = Tbl1.loadModule("iLS")
 			local Ijj = Tbl1.loadModule("EnableNativeToWebviewMiddleware_2")
-			local ILS = Tbl1.loadModule("EnableBypassNavigationLockHybridWebview")
-			local ILT = Tbl1.loadModule("ChallengeInterceptorResolveOriginalNetworkImpl")
+			local ILT = Tbl1.loadModule("EnableBypassNavigationLockHybridWebview")
+			local ILU = Tbl1.loadModule("ChallengeInterceptorResolveOriginalNetworkImpl")
 			
-			function LUAUWEAVE_MODULE_GLOBALS_iLM_shouldForceWebViewVisibleForChallengeType(p1962)
-				-- upvalues: IiW (copy), ILP (copy), ILQ (copy)
+			function LUAUWEAVE_MODULE_GLOBALS_iLN_shouldForceWebViewVisibleForChallengeType(p1962)
+				-- upvalues: IiW (copy), ILQ (copy), ILR (copy)
 				local FromRawValueResult = IiW.fromRawValue(p1962)
 				
-				return FromRawValueResult ~= nil and (FromRawValueResult ~= IiW.Captcha and (FromRawValueResult ~= IiW.ProofOfWork and (FromRawValueResult ~= IiW.DeviceIntegrity and (FromRawValueResult ~= IiW.PrivateAccessToken and (FromRawValueResult ~= IiW.Biometric and (if ILP() then ILQ() or FromRawValueResult ~= IiW.Turnstile else FromRawValueResult ~= IiW.CaptchaV2 and (ILQ() or FromRawValueResult ~= IiW.Turnstile)))))))
+				return FromRawValueResult ~= nil and (FromRawValueResult ~= IiW.Captcha and (FromRawValueResult ~= IiW.ProofOfWork and (FromRawValueResult ~= IiW.DeviceIntegrity and (FromRawValueResult ~= IiW.PrivateAccessToken and (FromRawValueResult ~= IiW.Biometric and (if ILQ() then ILR() or FromRawValueResult ~= IiW.Turnstile else FromRawValueResult ~= IiW.CaptchaV2 and (ILR() or FromRawValueResult ~= IiW.Turnstile)))))))
 			end
 			
-			function LUAUWEAVE_MODULE_GLOBALS_iLM_shouldRenderNativeChallenge(Input): boolean
+			function LUAUWEAVE_MODULE_GLOBALS_iLN_shouldRenderNativeChallenge(Input): boolean
 				-- upvalues: HttpService (copy)
 				local Data = HttpService:JSONDecode(Input)
 				
 				return Data ~= nil and (Data.sharedParameters ~= nil and Data.sharedParameters.renderNativeChallenge == true)
 			end
 			
-			function LUAUWEAVE_MODULE_GLOBALS_iLM_renderChallengeWithHeaders(Callback, p1962, p1963, p1964, p1965)
-				-- upvalues: Ezx (copy), IiW (copy), ImA (copy), HttpService (copy), ILN (copy), IKZ (copy), ILa (copy), Logging (copy), ILR (copy), ILT (copy), Ijj (copy), ImM (copy), Hca (copy), ILO (copy), ILS (copy)
+			function LUAUWEAVE_MODULE_GLOBALS_iLN_renderChallengeWithHeaders(Callback, p1962, p1963, p1964, p1965)
+				-- upvalues: Ezx (copy), IiW (copy), ImA (copy), HttpService (copy), ILO (copy), ILa (copy), ILb (copy), Logging (copy), ILS (copy), ILU (copy), Ijj (copy), ImM (copy), Hca (copy), ILP (copy), ILT (copy)
 				return function(p1966)
-					-- upvalues: p1965 (copy), Ezx (upval), IiW (upval), ImA (upval), HttpService (upval), ILN (upval), IKZ (upval), ILa (upval), Logging (upval), ILR (upval), p1964 (ref), ILT (upval), Callback (copy), p1962 (copy), p1963 (copy), Ijj (upval), ImM (upval), Hca (upval), ILO (upval), ILS (upval)
+					-- upvalues: p1965 (copy), Ezx (upval), IiW (upval), ImA (upval), HttpService (upval), ILO (upval), ILa (upval), ILb (upval), Logging (upval), ILS (upval), p1964 (ref), ILU (upval), Callback (copy), p1962 (copy), p1963 (copy), Ijj (upval), ImM (upval), Hca (upval), ILP (upval), ILT (upval)
 					if p1965 == nil then
 						return Ezx.resolve()
 					elseif type(p1965.Headers) ~= "table" or not p1965.Headers["rblx-challenge-type"] or not p1965.Headers["rblx-challenge-metadata"] or not p1965.Headers["rblx-challenge-id"] then
@@ -865648,47 +865672,47 @@ return table.freeze({
 						local DecodeResult = ImA.Decode(p1965.Headers["rblx-challenge-metadata"])
 						local Data = HttpService:JSONDecode(DecodeResult)
 						
-						if FromRawValueResult == IiW.Denied and Data and Data.reason == ILN.toRawValue(ILN.RateLimited) and Data.rateLimited and Data.rateLimited.retryTime then
-							return Ezx.reject(IKZ:new(ILa.RateLimited, Data.rateLimited))
-						elseif LUAUWEAVE_MODULE_GLOBALS_iLM_shouldRenderNativeChallenge(DecodeResult) then
+						if FromRawValueResult == IiW.Denied and Data and Data.reason == ILO.toRawValue(ILO.RateLimited) and Data.rateLimited and Data.rateLimited.retryTime then
+							return Ezx.reject(ILa:new(ILb.RateLimited, Data.rateLimited))
+						elseif LUAUWEAVE_MODULE_GLOBALS_iLN_shouldRenderNativeChallenge(DecodeResult) then
 							Logging.warn("Rendering native challenge.")
 							
 							return Ezx.new(function(Callback1, Callback2)
-								-- upvalues: p1966 (copy), ILR (upval), p1965 (upval), FromRawValueResult (copy), DecodeResult (copy), p1964 (upval), ILT (upval), Callback (upval), p1962 (upval), p1963 (upval), IKZ (upval), ILa (upval), Ijj (upval), Logging (upval), ImM (upval), Hca (upval), ImA (upval), HttpService (upval), IiW (upval), ILO (upval), ILS (upval)
-								p1966:dispatch(ILR({
+								-- upvalues: p1966 (copy), ILS (upval), p1965 (upval), FromRawValueResult (copy), DecodeResult (copy), p1964 (upval), ILU (upval), Callback (upval), p1962 (upval), p1963 (upval), ILa (upval), ILb (upval), Ijj (upval), Logging (upval), ImM (upval), Hca (upval), ImA (upval), HttpService (upval), IiW (upval), ILP (upval), ILT (upval)
+								p1966:dispatch(ILS({
 									challengeId = p1965.Headers["rblx-challenge-id"],
 									challengeType = FromRawValueResult,
 									challengeMetadata = DecodeResult,
 									onSessionCompleted = function()
-										-- upvalues: p1964 (upval), p1965 (upval), ILT (upval), Callback1 (copy), Callback (upval), p1962 (upval), p1963 (upval), Callback2 (copy), IKZ (upval), ILa (upval), FromRawValueResult (upval)
+										-- upvalues: p1964 (upval), p1965 (upval), ILU (upval), Callback1 (copy), Callback (upval), p1962 (upval), p1963 (upval), Callback2 (copy), ILa (upval), ILb (upval), FromRawValueResult (upval)
 										p1964 = if type(p1964) == "table" then p1964 else {}
 										p1964.headers = if type(p1964.headers) == "table" then p1964.headers else {}
 										p1964.headers["rblx-challenge-id"] = p1965.Headers["rblx-challenge-id"]
 										p1964.headers["rblx-challenge-type"] = p1965.Headers["rblx-challenge-type"]
 										p1964.headers["rblx-challenge-metadata"] = p1965.Headers["rblx-challenge-metadata"]
 										
-										if ILT() then
+										if ILU() then
 											Callback1(Callback(p1962, p1963, p1964))
 											
 											return
 										else
 											local v654, _ = Callback(p1962, p1963, p1964):andThen(nil, function(_)
-												-- upvalues: Callback2 (upval), IKZ (upval), ILa (upval), FromRawValueResult (upval)
-												Callback2(IKZ:new(ILa.Invalidated, { challengeType = FromRawValueResult }))
+												-- upvalues: Callback2 (upval), ILa (upval), ILb (upval), FromRawValueResult (upval)
+												Callback2(ILa:new(ILb.Invalidated, { challengeType = FromRawValueResult }))
 											end)
 											Callback1(v654)
 										end
 									end,
 									onSessionFailed = function()
-										-- upvalues: Callback2 (copy), IKZ (upval), ILa (upval), FromRawValueResult (upval)
-										Callback2(IKZ:new(ILa.Invalidated, { challengeType = FromRawValueResult }))
+										-- upvalues: Callback2 (copy), ILa (upval), ILb (upval), FromRawValueResult (upval)
+										Callback2(ILa:new(ILb.Invalidated, { challengeType = FromRawValueResult }))
 									end,
 									onSessionAbandoned = function()
-										-- upvalues: Callback2 (copy), IKZ (upval), ILa (upval), FromRawValueResult (upval)
-										Callback2(IKZ:new(ILa.Abandoned, { challengeType = FromRawValueResult }))
+										-- upvalues: Callback2 (copy), ILa (upval), ILb (upval), FromRawValueResult (upval)
+										Callback2(ILa:new(ILb.Abandoned, { challengeType = FromRawValueResult }))
 									end,
 									onWebViewChallengeIssued = if Ijj() then function(GenericChallengeType, Input)
-										-- upvalues: Logging (upval), p1966 (upval), ImM (upval), Hca (upval), p1965 (upval), ImA (upval), p1964 (upval), HttpService (upval), ILT (upval), Callback1 (copy), Callback (upval), p1962 (upval), p1963 (upval), Callback2 (copy), IKZ (upval), ILa (upval), FromRawValueResult (upval), IiW (upval), ILO (upval), ILS (upval)
+										-- upvalues: Logging (upval), p1966 (upval), ImM (upval), Hca (upval), p1965 (upval), ImA (upval), p1964 (upval), HttpService (upval), ILU (upval), Callback1 (copy), Callback (upval), p1962 (upval), p1963 (upval), Callback2 (copy), ILa (upval), ILb (upval), FromRawValueResult (upval), IiW (upval), ILP (upval), ILT (upval)
 										Logging.warn("Rendering generic web challenge.")
 										p1966:dispatch(ImM({
 											challengeType = Hca.Generic,
@@ -865697,48 +865721,48 @@ return table.freeze({
 												genericChallengeType = GenericChallengeType,
 												genericChallengeMetadata = ImA.EncodeUrl(Input),
 												onChallengeCompleted = function(_)
-													-- upvalues: p1964 (upval), p1965 (upval), GenericChallengeType (copy), ImA (upval), HttpService (upval), Input (copy), ILT (upval), Callback1 (upval), Callback (upval), p1962 (upval), p1963 (upval), Callback2 (upval), IKZ (upval), ILa (upval), FromRawValueResult (upval)
+													-- upvalues: p1964 (upval), p1965 (upval), GenericChallengeType (copy), ImA (upval), HttpService (upval), Input (copy), ILU (upval), Callback1 (upval), Callback (upval), p1962 (upval), p1963 (upval), Callback2 (upval), ILa (upval), ILb (upval), FromRawValueResult (upval)
 													p1964 = if type(p1964) == "table" then p1964 else {}
 													p1964.headers = if type(p1964.headers) == "table" then p1964.headers else {}
 													p1964.headers["rblx-challenge-id"] = p1965.Headers["rblx-challenge-id"]
 													p1964.headers["rblx-challenge-type"] = GenericChallengeType
 													p1964.headers["rblx-challenge-metadata"] = ImA.Encode(HttpService:JSONEncode(Input))
 													
-													if ILT() then
+													if ILU() then
 														Callback1(Callback(p1962, p1963, p1964))
 														
 														return
 													else
 														local v654, _ = Callback(p1962, p1963, p1964):andThen(nil, function(_)
-															-- upvalues: Callback2 (upval), IKZ (upval), ILa (upval), FromRawValueResult (upval)
-															Callback2(IKZ:new(ILa.Invalidated, { challengeType = FromRawValueResult }))
+															-- upvalues: Callback2 (upval), ILa (upval), ILb (upval), FromRawValueResult (upval)
+															Callback2(ILa:new(ILb.Invalidated, { challengeType = FromRawValueResult }))
 														end)
 														Callback1(v654)
 													end
 												end,
 												onChallengeInvalidated = function(p1967)
-													-- upvalues: IiW (upval), Callback2 (upval), IKZ (upval), ILa (upval), GenericChallengeType (copy)
+													-- upvalues: IiW (upval), Callback2 (upval), ILa (upval), ILb (upval), GenericChallengeType (copy)
 													if p1967 and p1967.challengeType then
 														p1967.challengeType = IiW.fromRawValue((tostring(p1967.challengeType)))
-														Callback2(IKZ:new(ILa.Invalidated, p1967))
+														Callback2(ILa:new(ILb.Invalidated, p1967))
 														
 														return
 													else
-														Callback2(IKZ:new(ILa.Invalidated, { challengeType = IiW.fromRawValue(GenericChallengeType) }))
+														Callback2(ILa:new(ILb.Invalidated, { challengeType = IiW.fromRawValue(GenericChallengeType) }))
 													end
 												end
 											},
 											onChallengeAbandoned = function()
-												-- upvalues: Callback2 (upval), IKZ (upval), ILa (upval), IiW (upval), GenericChallengeType (copy)
-												Callback2(IKZ:new(ILa.Abandoned, { challengeType = IiW.fromRawValue(GenericChallengeType) }))
+												-- upvalues: Callback2 (upval), ILa (upval), ILb (upval), IiW (upval), GenericChallengeType (copy)
+												Callback2(ILa:new(ILb.Abandoned, { challengeType = IiW.fromRawValue(GenericChallengeType) }))
 											end,
 											onChallengeLoadFailed = function()
-												-- upvalues: Logging (upval), Callback2 (upval), IKZ (upval), ILa (upval), IiW (upval), GenericChallengeType (copy)
+												-- upvalues: Logging (upval), Callback2 (upval), ILa (upval), ILb (upval), IiW (upval), GenericChallengeType (copy)
 												Logging.warn("Load generic challenge failed.")
-												Callback2(IKZ:new(ILa.LoadFailed, { challengeType = IiW.fromRawValue(GenericChallengeType) }))
+												Callback2(ILa:new(ILb.LoadFailed, { challengeType = IiW.fromRawValue(GenericChallengeType) }))
 											end,
-											forceWebViewVisible = not ILO() or LUAUWEAVE_MODULE_GLOBALS_iLM_shouldForceWebViewVisibleForChallengeType(GenericChallengeType)
-										}, false, ILS()))
+											forceWebViewVisible = not ILP() or LUAUWEAVE_MODULE_GLOBALS_iLN_shouldForceWebViewVisibleForChallengeType(GenericChallengeType)
+										}, false, ILT()))
 									end else nil
 								}))
 							end)
@@ -865746,7 +865770,7 @@ return table.freeze({
 							Logging.warn("Rendering generic challenge.")
 							
 							return Ezx.new(function(Callback2, Callback1)
-								-- upvalues: p1966 (copy), ImM (upval), Hca (upval), p1965 (upval), ImA (upval), DecodeResult (copy), p1964 (upval), HttpService (upval), Callback (upval), p1962 (upval), p1963 (upval), IiW (upval), IKZ (upval), ILa (upval), Logging (upval), ILO (upval)
+								-- upvalues: p1966 (copy), ImM (upval), Hca (upval), p1965 (upval), ImA (upval), DecodeResult (copy), p1964 (upval), HttpService (upval), Callback (upval), p1962 (upval), p1963 (upval), IiW (upval), ILa (upval), ILb (upval), Logging (upval), ILP (upval)
 								p1966:dispatch(ImM({
 									challengeType = Hca.Generic,
 									challengeParameters = {
@@ -865763,37 +865787,37 @@ return table.freeze({
 											local CallbackResult, _ = Callback(p1962, p1963, p1964)
 											Callback2((CallbackResult:andThen(nil, function(p1968)
 												-- upvalues: p1966 (upval), Callback (upval), p1962 (upval), p1963 (upval), p1964 (upval)
-												return p1966:dispatch(LUAUWEAVE_MODULE_GLOBALS_iLM_renderChallengeWithHeaders(Callback, p1962, p1963, p1964, p1968))
+												return p1966:dispatch(LUAUWEAVE_MODULE_GLOBALS_iLN_renderChallengeWithHeaders(Callback, p1962, p1963, p1964, p1968))
 											end)))
 										end,
 										onChallengeInvalidated = function(p1967)
-											-- upvalues: IiW (upval), Callback1 (copy), IKZ (upval), ILa (upval), p1965 (upval)
+											-- upvalues: IiW (upval), Callback1 (copy), ILa (upval), ILb (upval), p1965 (upval)
 											if p1967 and p1967.challengeType then
 												p1967.challengeType = IiW.fromRawValue((tostring(p1967.challengeType)))
-												Callback1(IKZ:new(ILa.Invalidated, p1967))
+												Callback1(ILa:new(ILb.Invalidated, p1967))
 												
 												return
 											else
-												Callback1(IKZ:new(ILa.Invalidated, {
+												Callback1(ILa:new(ILb.Invalidated, {
 													challengeType = IiW.fromRawValue(p1965.Headers["rblx-challenge-type"])
 												}))
 											end
 										end
 									},
 									onChallengeAbandoned = function()
-										-- upvalues: Callback1 (copy), IKZ (upval), ILa (upval), IiW (upval), p1965 (upval)
-										Callback1(IKZ:new(ILa.Abandoned, {
+										-- upvalues: Callback1 (copy), ILa (upval), ILb (upval), IiW (upval), p1965 (upval)
+										Callback1(ILa:new(ILb.Abandoned, {
 											challengeType = IiW.fromRawValue(p1965.Headers["rblx-challenge-type"])
 										}))
 									end,
 									onChallengeLoadFailed = function()
-										-- upvalues: Logging (upval), Callback1 (copy), IKZ (upval), ILa (upval), IiW (upval), p1965 (upval)
+										-- upvalues: Logging (upval), Callback1 (copy), ILa (upval), ILb (upval), IiW (upval), p1965 (upval)
 										Logging.warn("Load generic challenge failed.")
-										Callback1(IKZ:new(ILa.LoadFailed, {
+										Callback1(ILa:new(ILb.LoadFailed, {
 											challengeType = IiW.fromRawValue(p1965.Headers["rblx-challenge-type"])
 										}))
 									end,
-									forceWebViewVisible = not ILO() or LUAUWEAVE_MODULE_GLOBALS_iLM_shouldForceWebViewVisibleForChallengeType(p1965.Headers["rblx-challenge-type"])
+									forceWebViewVisible = not ILP() or LUAUWEAVE_MODULE_GLOBALS_iLN_shouldForceWebViewVisibleForChallengeType(p1965.Headers["rblx-challenge-type"])
 								}, false))
 							end)
 						end
@@ -865801,7 +865825,7 @@ return table.freeze({
 				end
 			end
 			
-			return LUAUWEAVE_MODULE_GLOBALS_iLM_renderChallengeWithHeaders
+			return LUAUWEAVE_MODULE_GLOBALS_iLN_renderChallengeWithHeaders
 		end
 		
 		function Tbl1.LuaAppAttachChallengeInterceptor()
@@ -865812,56 +865836,56 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLI()
+		function Tbl1.iLJ()
 			-- upvalues: Tbl1 (ref)
-			local ILJ = Tbl1.loadModule("iLJ")
-			local ILM = Tbl1.loadModule("iLM")
-			local ILU = Tbl1.loadModule("LuaAppAttachChallengeInterceptor")
+			local ILK = Tbl1.loadModule("iLK")
+			local ILN = Tbl1.loadModule("iLN")
+			local ILV = Tbl1.loadModule("LuaAppAttachChallengeInterceptor")
 			local SilentlyFailIfChallenge = game:DefineFastFlag("SilentlyFailIfChallenge", true)
 			
 			local function _(p1962, p1963)
-				-- upvalues: ILM (copy)
+				-- upvalues: ILN (copy)
 				return function(p1964, p1965, p1966)
-					-- upvalues: p1962 (copy), p1963 (copy), ILM (upval)
+					-- upvalues: p1962 (copy), p1963 (copy), ILN (upval)
 					local Promise, v654 = p1962(p1964, p1965, p1966)
 					
 					return Promise:andThen(nil, function(p1967)
-						-- upvalues: p1963 (upval), ILM (upval), p1962 (upval), p1964 (copy), p1965 (copy), p1966 (copy)
-						return p1963:dispatch(ILM(p1962, p1964, p1965, p1966, p1967))
+						-- upvalues: p1963 (upval), ILN (upval), p1962 (upval), p1964 (copy), p1965 (copy), p1966 (copy)
+						return p1963:dispatch(ILN(p1962, p1964, p1965, p1966, p1967))
 					end), v654
 				end
 			end
 			
 			return function(Callback, p1962, p1963)
-				-- upvalues: SilentlyFailIfChallenge (copy), ILU (copy), ILJ (copy), ILM (copy)
+				-- upvalues: SilentlyFailIfChallenge (copy), ILV (copy), ILK (copy), ILN (copy)
 				return function(p1964, p1965, p1966, p1967)
-					-- upvalues: Callback (copy), SilentlyFailIfChallenge (upval), ILU (upval), p1962 (copy), ILJ (upval), ILM (upval), p1963 (copy)
+					-- upvalues: Callback (copy), SilentlyFailIfChallenge (upval), ILV (upval), p1962 (copy), ILK (upval), ILN (upval), p1963 (copy)
 					local CallbackResult, CallbackResult2 = Callback(p1964, p1965, p1966)
 					
 					if SilentlyFailIfChallenge and p1967 then
 						return CallbackResult, CallbackResult2
 					else
 						return CallbackResult:andThen(nil, function(p1968)
-							-- upvalues: ILU (upval), p1962 (upval), ILJ (upval), Callback (upval), ILM (upval), p1964 (copy), p1963 (upval)
-							return if ILU() then p1962:dispatch(ILJ(function(p1969, p1970, p1971)
-								-- upvalues: Callback (copy), p1962 (copy), ILM (upval)
+							-- upvalues: ILV (upval), p1962 (upval), ILK (upval), Callback (upval), ILN (upval), p1964 (copy), p1963 (upval)
+							return if ILV() then p1962:dispatch(ILK(function(p1969, p1970, p1971)
+								-- upvalues: Callback (copy), p1962 (copy), ILN (upval)
 								local Promise, v654 = Callback(p1969, p1970, p1971)
 								
 								return Promise:andThen(nil, function(p1972)
-									-- upvalues: p1962 (upval), ILM (upval), Callback (upval), p1969 (copy), p1970 (copy), p1971 (copy)
-									return p1962:dispatch(ILM(Callback, p1969, p1970, p1971, p1972))
+									-- upvalues: p1962 (upval), ILN (upval), Callback (upval), p1969 (copy), p1970 (copy), p1971 (copy)
+									return p1962:dispatch(ILN(Callback, p1969, p1970, p1971, p1972))
 								end), v654
-							end, p1964, p1968, p1963)) else p1962:dispatch(ILJ(Callback, p1964, p1968, p1963))
+							end, p1964, p1968, p1963)) else p1962:dispatch(ILK(Callback, p1964, p1968, p1963))
 						end):andThen(nil, function(p1968)
-							-- upvalues: p1962 (upval), ILM (upval), Callback (upval), p1964 (copy), p1965 (copy), p1966 (copy)
-							return p1962:dispatch(ILM(Callback, p1964, p1965, p1966, p1968))
+							-- upvalues: p1962 (upval), ILN (upval), Callback (upval), p1964 (copy), p1965 (copy), p1966 (copy)
+							return p1962:dispatch(ILN(Callback, p1964, p1965, p1966, p1968))
 						end), CallbackResult2
 					end
 				end
 			end
 		end
 		
-		function Tbl1.iLV()
+		function Tbl1.iLW()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -865897,7 +865921,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLW()
+		function Tbl1.iLX()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local AppStorageService = game:GetService("AppStorageService")
@@ -865916,7 +865940,7 @@ return table.freeze({
 				end)
 			end
 			
-			function LUAUWEAVE_MODULE_GLOBALS_iLW_ExperienceMenuIXPPreload(_)
+			function LUAUWEAVE_MODULE_GLOBALS_iLX_ExperienceMenuIXPPreload(_)
 				-- upvalues: UseUserExperimentFunction (copy), AppUserLayers (copy), ReactModule (copy), AppStorageService (copy)
 				local UseUserExperimentResult = UseUserExperimentFunction({
 					AppUserLayers.ExperienceMenuLayer,
@@ -865939,10 +865963,10 @@ return table.freeze({
 				return nil
 			end
 			
-			return LUAUWEAVE_MODULE_GLOBALS_iLW_ExperienceMenuIXPPreload
+			return LUAUWEAVE_MODULE_GLOBALS_iLX_ExperienceMenuIXPPreload
 		end
 		
-		function Tbl1.iLX()
+		function Tbl1.iLY()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local AppStorageService = game:GetService("AppStorageService")
@@ -865963,7 +865987,7 @@ return table.freeze({
 				end)
 			end
 			
-			function LUAUWEAVE_MODULE_GLOBALS_iLX_AndroidWidgetStoreIXP(_)
+			function LUAUWEAVE_MODULE_GLOBALS_iLY_AndroidWidgetStoreIXP(_)
 				-- upvalues: UseBrowserTrackerExperimentFunction (copy), AppBtidLayers (copy), ReactModule (copy), AppStorageService (copy)
 				local RecentlyPlayedWidgetVariant2 = UseBrowserTrackerExperimentFunction({ AppBtidLayers.AndroidWidgetLayer }, function(p1962)
 					-- upvalues: AppBtidLayers (upval)
@@ -865987,10 +866011,10 @@ return table.freeze({
 				return nil
 			end
 			
-			return LUAUWEAVE_MODULE_GLOBALS_iLX_AndroidWidgetStoreIXP
+			return LUAUWEAVE_MODULE_GLOBALS_iLY_AndroidWidgetStoreIXP
 		end
 		
-		function Tbl1.iLY()
+		function Tbl1.iLZ()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local AppStorageService = game:GetService("AppStorageService")
@@ -866037,7 +866061,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iLZ()
+		function Tbl1.iMa()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local AppStorageService = game:GetService("AppStorageService")
@@ -866084,12 +866108,12 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iMc()
+		function Tbl1.iMd()
 			-- upvalues: Tbl1 (ref)
 			return Tbl1.loadModule("fMZ")
 		end
 		
-		function Tbl1.iMd()
+		function Tbl1.iMe()
 			local Players = game:GetService("Players")
 			
 			return function(p1962, PlayerId, PlaceId, RootPlaceId, GameInstanceId, JoinAttemptJoinId, Source)
@@ -866119,14 +866143,14 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iMe()
+		function Tbl1.iMf()
 			return function(p1962, PlaceId)
 				assert(type(PlaceId) == "string", "Expected placeId to be a string")
 				p1962:setRBXEventStream("PlacesList", "openModalFromGameTile", { placeId = PlaceId })
 			end
 		end
 		
-		function Tbl1.iMf()
+		function Tbl1.iMg()
 			local Players = game:GetService("Players")
 			
 			return function(p1962, Btn, FriendId, Position, p1963, AbsolutePosition, p1964)
@@ -866149,7 +866173,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iMg()
+		function Tbl1.iMh()
 			local Players = game:GetService("Players")
 			
 			return function(p1962, FriendId, Position, AbsolutePosition, RootPlaceId, FromWhere)
@@ -866170,7 +866194,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iMh()
+		function Tbl1.iMi()
 			-- upvalues: Tbl1 (ref)
 			local AKP = Tbl1.loadModule("aKP")
 			local config = {
@@ -866194,33 +866218,33 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iMi()
+		function Tbl1.iMj()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("aq"))
 		end
 		
-		function Tbl1.iMj()
+		function Tbl1.iMk()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("Cg"))
 		end
 		
-		function Tbl1.iMb()
+		function Tbl1.iMc()
 			-- upvalues: Tbl1 (ref)
 			local Players = game:GetService("Players")
 			local LocalizationService = game:GetService("LocalizationService")
 			local Context = Tbl1.loadModule("aKf").Context
-			local IMc = Tbl1.loadModule("iMc")
+			local IMd = Tbl1.loadModule("iMd")
 			local AKk = Tbl1.loadModule("aKk")
 			local AKv = Tbl1.loadModule("aKv")
-			local IMd = Tbl1.loadModule("iMd")
 			local IMe = Tbl1.loadModule("iMe")
 			local IMf = Tbl1.loadModule("iMf")
 			local IMg = Tbl1.loadModule("iMg")
 			local IMh = Tbl1.loadModule("iMh")
-			local AppPage = Tbl1.loadModule("iMi").AppPage
-			local IMj = Tbl1.loadModule("iMj")
-			local SessionType = IMj.SessionType
-			local SetGamePlaySessionFunction = IMj.SetGamePlaySession
+			local IMi = Tbl1.loadModule("iMi")
+			local AppPage = Tbl1.loadModule("iMj").AppPage
+			local IMk = Tbl1.loadModule("iMk")
+			local SessionType = IMk.SessionType
+			local SetGamePlaySessionFunction = IMk.SetGamePlaySession
 			local AKj = Tbl1.loadModule("aKj")
 			local FFlagProfilePlatformFavoritesEnableGameDetailAnalytics = AKj.FFlagProfilePlatformFavoritesEnableGameDetailAnalytics
 			local FFlagProfilePlatformImproveGameDetailsAnalytics = AKj.FFlagProfilePlatformImproveGameDetailsAnalytics
@@ -866229,7 +866253,7 @@ return table.freeze({
 			
 			return {
 				get = function(p1962, p1963, p1964)
-					-- upvalues: AppPage (copy), FFlagEnableTopSongsSort (copy), FFlagLuaAppSduiHomePageSupport (copy), SetGamePlaySessionFunction (copy), SessionType (copy), LocalizationService (copy), AKk (copy), FFlagProfilePlatformFavoritesEnableGameDetailAnalytics (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (copy), IMf (copy), IMg (copy), Players (copy), Context (copy), AKv (copy), IMd (copy), IMe (copy), IMc (copy), IMh (copy)
+					-- upvalues: AppPage (copy), FFlagEnableTopSongsSort (copy), FFlagLuaAppSduiHomePageSupport (copy), SetGamePlaySessionFunction (copy), SessionType (copy), LocalizationService (copy), AKk (copy), FFlagProfilePlatformFavoritesEnableGameDetailAnalytics (copy), FFlagProfilePlatformImproveGameDetailsAnalytics (copy), IMg (copy), IMh (copy), Players (copy), Context (copy), AKv (copy), IMe (copy), IMf (copy), IMd (copy), IMi (copy)
 					local config = {
 						[AppPage.Home] = "home",
 						[AppPage.Games] = "games",
@@ -866261,7 +866285,7 @@ return table.freeze({
 					local function reportGameDetailReferralWithId(Pg, Pid, GameSetTypeId, GameSetTargetId, SortPos, Pos, Tis, IsAd, p1965, UniverseId, NavigationUniverseId, AppliedFilters, p1966, IsSdui, PositionInRow, RowNumber, RowOnPage, HeroUnitId, LoadSource, TileType, SortSubId, AnalyticsData, p1967)
 						-- upvalues: LocalizationService (upval), SetGamePlaySessionFunction (upval), p1962 (copy), SessionType (upval), AKk (upval), p1964 (copy)
 						local RobloxLocaleId = LocalizationService.RobloxLocaleId
-						local P46712 = p1965 or ""
+						local P46713 = p1965 or ""
 						SetGamePlaySessionFunction(p1962, SessionType.StructuralIdentifier.GameDetailSource, false)
 						AKk(p1964, Pg, {
 							pg = Pg,
@@ -866270,7 +866294,7 @@ return table.freeze({
 							pid = Pid,
 							ad = if IsAd then "yes" else "no",
 							isAd = IsAd,
-							nativeAdData = P46712,
+							nativeAdData = P46713,
 							universeId = UniverseId,
 							navigationUniverseId = NavigationUniverseId,
 							pos = Pos,
@@ -866424,13 +866448,13 @@ return table.freeze({
 					end
 					
 					function config1.reportPeopleListInteraction(p1965, p1966, p1967, p1968, p1969, p1970)
-						-- upvalues: IMf (upval), p1963 (copy)
-						IMf(p1963.EventStream, p1965, p1966, p1967, p1969, p1968, p1970)
+						-- upvalues: IMg (upval), p1963 (copy)
+						IMg(p1963.EventStream, p1965, p1966, p1967, p1969, p1968, p1970)
 					end
 					
 					function config1.reportViewProfileFromPeopleList(Id, Index, AbsolutePosition, UniverseRootPlaceId, VIEWGAMEDETAILSFROMBUTTON)
-						-- upvalues: IMg (upval), p1963 (copy)
-						IMg(p1963.EventStream, Id, Index, AbsolutePosition, UniverseRootPlaceId, VIEWGAMEDETAILSFROMBUTTON)
+						-- upvalues: IMh (upval), p1963 (copy)
+						IMh(p1963.EventStream, Id, Index, AbsolutePosition, UniverseRootPlaceId, VIEWGAMEDETAILSFROMBUTTON)
 					end
 					
 					function config1.reportPeopleListJoinGame(FriendId, Position, AbsolutePosition, PlaceId, RootPlaceId, GameInstanceId, InGameFriendCount, JoinAttemptId, Source)
@@ -866456,8 +866480,8 @@ return table.freeze({
 					end
 					
 					function config1.reportJoinGameInPlacesList(Id, PlaceId, UniverseRootPlaceId, GameId, JoinAttemptId)
-						-- upvalues: IMd (upval), p1963 (copy), Context (upval), AKv (upval), p1964 (copy)
-						IMd(p1963.EventStream, Id, PlaceId, UniverseRootPlaceId, GameId, JoinAttemptId)
+						-- upvalues: IMe (upval), p1963 (copy), Context (upval), AKv (upval), p1964 (copy)
+						IMe(p1963.EventStream, Id, PlaceId, UniverseRootPlaceId, GameId, JoinAttemptId)
 						AKv(p1964, Context.GamePlayIntentInPlacesList, {
 							placeId = PlaceId,
 							rootPlaceId = UniverseRootPlaceId,
@@ -866487,24 +866511,24 @@ return table.freeze({
 						end
 					end
 					function config1.reportOpenModalFromGameTileForPlacesList(p1965)
-						-- upvalues: IMe (upval), p1963 (copy)
-						IMe(p1963.EventStream, p1965)
+						-- upvalues: IMf (upval), p1963 (copy)
+						IMf(p1963.EventStream, p1965)
 					end
 					
 					function config1.reportButtonClicked(p1965, p1966)
-						-- upvalues: IMc (upval), p1963 (copy)
-						IMc(p1963.EventStream, p1965, p1966)
+						-- upvalues: IMd (upval), p1963 (copy)
+						IMd(p1963.EventStream, p1965, p1966)
 					end
 					
 					function config1.reportTouchSearchInsteadForPlayerNamed(p1965, p1966)
-						-- upvalues: IMc (upval), p1963 (copy), config (copy)
+						-- upvalues: IMd (upval), p1963 (copy), config (copy)
 						local Entry = config[p1966]
-						IMc(p1963.EventStream, if Entry then Entry else p1966, "searchInsteadForPlayerNamed", p1965)
+						IMd(p1963.EventStream, if Entry then Entry else p1966, "searchInsteadForPlayerNamed", p1965)
 					end
 					
 					function config1.reportTouchSwipe(p1965, p1966, p1967, p1968)
-						-- upvalues: IMh (upval), p1963 (copy)
-						IMh(p1963.EventStream, p1965, p1966, p1967, p1968)
+						-- upvalues: IMi (upval), p1963 (copy)
+						IMi(p1963.EventStream, p1965, p1966, p1967, p1968)
 					end
 					
 					return config1
@@ -866512,27 +866536,27 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iMa()
+		function Tbl1.iMb()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iMb")
-		end
-		
-		function Tbl1.iMk()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("Zn"))
+			return Tbl1.loadModule("iMc")
 		end
 		
 		function Tbl1.iMl()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("Zk"))
+			return (Tbl1.loadModule("Zn"))
 		end
 		
 		function Tbl1.iMm()
 			-- upvalues: Tbl1 (ref)
+			return (Tbl1.loadModule("Zk"))
+		end
+		
+		function Tbl1.iMn()
+			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
 			local Sounds = Tbl1.loadModule("fYg").Sounds
 			local SoundManager = Tbl1.loadModule("fYg").SoundManager
-			local NewResult = Tbl1.loadModule("iGg").new()
+			local NewResult = Tbl1.loadModule("iGh").new()
 			local AppMusicVolumePercentageRatio = game:DefineFastInt("AppMusicVolumePercentage", 25) / 100
 			
 			return function()
@@ -866566,7 +866590,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iMn()
+		function Tbl1.iMo()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local MemStorageService = game:GetService("MemStorageService")
@@ -866614,7 +866638,7 @@ return table.freeze({
 			end)(NativeShellEventReceiver))))
 		end
 		
-		function Tbl1.iMo()
+		function Tbl1.iMp()
 			-- upvalues: Tbl1 (ref)
 			local IsVRAppBuildFunction = Tbl1.loadModule("ckb").IsVRAppBuild
 			local IsTenFootInterfaceFunction = Tbl1.loadModule("ckb").isTenFootInterface
@@ -866625,38 +866649,38 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iMt()
+		function Tbl1.iMu()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("EA"))
 		end
 		
-		function Tbl1.iMu()
+		function Tbl1.iMv()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("R"))
 		end
 		
-		function Tbl1.iMv()
+		function Tbl1.iMw()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("cDI"))
 		end
 		
-		function Tbl1.iMs()
+		function Tbl1.iMt()
 			-- upvalues: Tbl1 (ref)
 			local MessageBusService = game:GetService("MessageBusService")
 			local HttpService = game:GetService("HttpService")
-			local IMu = Tbl1.loadModule("iMu")
 			local IMv = Tbl1.loadModule("iMv")
-			local FriendsRecommendationsStore = IMv.FriendsRecommendationsStore
-			local DataSource = IMv.Enums.DataSource
+			local IMw = Tbl1.loadModule("iMw")
+			local FriendsRecommendationsStore = IMw.FriendsRecommendationsStore
+			local DataSource = IMw.Enums.DataSource
 			local SocialGraphSyncRequestRetryCount = game:DefineFastInt("SocialGraphSyncRequestRetryCount", 1)
-			local NewResult = Tbl1.loadModule("iMt").UrlBuilder.new({
+			local NewResult = Tbl1.loadModule("iMu").UrlBuilder.new({
 				path = "platform-social-graph-sync-gateway/v1/start-sync",
-				base = Tbl1.loadModule("iMt").UrlBase.APIS
+				base = Tbl1.loadModule("iMu").UrlBase.APIS
 			})
 			
 			local function _()
-				-- upvalues: IMu (copy), NewResult (copy), MessageBusService (copy)
-				return IMu.new(function(Callback, _)
+				-- upvalues: IMv (copy), NewResult (copy), MessageBusService (copy)
+				return IMv.new(function(Callback, _)
 					-- upvalues: NewResult (upval), MessageBusService (upval)
 					MessageBusService:MakeRequest("CredentialsProtocol", "getHeaders", { url = NewResult(), method = "POST" }, function(p1962)
 						-- upvalues: Callback (copy)
@@ -866666,15 +866690,15 @@ return table.freeze({
 			end
 			
 			return function(_, Callback, p1962)
-				-- upvalues: IMu (copy), NewResult (copy), MessageBusService (copy), HttpService (copy), SocialGraphSyncRequestRetryCount (copy), FriendsRecommendationsStore (copy), DataSource (copy)
-				return IMu.new(function(Callback, _)
+				-- upvalues: IMv (copy), NewResult (copy), MessageBusService (copy), HttpService (copy), SocialGraphSyncRequestRetryCount (copy), FriendsRecommendationsStore (copy), DataSource (copy)
+				return IMv.new(function(Callback, _)
 					-- upvalues: NewResult (upval), MessageBusService (upval)
 					MessageBusService:MakeRequest("CredentialsProtocol", "getHeaders", { url = NewResult(), method = "POST" }, function(p1963)
 						-- upvalues: Callback (copy)
 						Callback(p1963)
 					end, {})
 				end):andThen(function(Result)
-					-- upvalues: HttpService (upval), SocialGraphSyncRequestRetryCount (upval), NewResult (upval), Callback (copy), FriendsRecommendationsStore (upval), DataSource (upval), p1962 (copy), IMu (upval)
+					-- upvalues: HttpService (upval), SocialGraphSyncRequestRetryCount (upval), NewResult (upval), Callback (copy), FriendsRecommendationsStore (upval), DataSource (upval), p1962 (copy), IMv (upval)
 					if Result == nil or not Result.success then
 						warn("credential headers error")
 						
@@ -866688,99 +866712,99 @@ return table.freeze({
 							-- upvalues: FriendsRecommendationsStore (upval), DataSource (upval)
 							FriendsRecommendationsStore.get().refreshFriendsRecommendations(DataSource.HomepageFriendsCarousel)
 						end, function(_)
-							-- upvalues: p1962 (upval), IMu (upval)
+							-- upvalues: p1962 (upval), IMv (upval)
 							warn("platform social graph sync request failed")
 							p1962.Diag:reportCounter("TriggerPlatformSocialGraphSyncFailed", 1)
 							
-							return IMu.resolve()
+							return IMv.resolve()
 						end)
 					end
 				end)
 			end
 		end
 		
-		function Tbl1.iMw()
+		function Tbl1.iMx()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("vX"))
 		end
 		
-		function Tbl1.iMx()
+		function Tbl1.iMy()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("wG"))
 		end
 		
-		function Tbl1.iMy()
+		function Tbl1.iMz()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("xU"))
 		end
 		
-		function Tbl1.iMz()
+		function Tbl1.iMA()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("aq"))
 		end
 		
-		function Tbl1.iMA()
+		function Tbl1.iMB()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("EnableBuildAdPromotion6"))
 		end
 		
-		function Tbl1.iMB()
+		function Tbl1.iMC()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("bmu"))
 		end
 		
-		function Tbl1.iMC()
+		function Tbl1.iMD()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("K"))
 		end
 		
-		function Tbl1.iMD()
+		function Tbl1.iME()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("Zb"))
 		end
 		
-		function Tbl1.iME()
+		function Tbl1.iMF()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("AA"))
 		end
 		
-		function Tbl1.iMF()
+		function Tbl1.iMG()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("zT"))
 		end
 		
-		function Tbl1.iMr()
+		function Tbl1.iMs()
 			-- upvalues: Tbl1 (ref)
 			local AppLifecycleObserverService = nil
 			pcall(function()
 				-- upvalues: AppLifecycleObserverService (ref)
 				AppLifecycleObserverService = game:GetService("AppLifecycleObserverService")
 			end)
-			local IMs = Tbl1.loadModule("iMs")
-			local IMw = Tbl1.loadModule("iMw")
-			local UseSelectorFunction = Tbl1.loadModule("iMx").Hooks.RoactRodux.useSelector
-			local UseSignalStateFunction = Tbl1.loadModule("iMy").useSignalState
-			local LoginStatus = Tbl1.loadModule("iMz").LoginStatus
-			local FFlagUseSignalsForAuthenticationStatus = Tbl1.loadModule("iMA").FFlagUseSignalsForAuthenticationStatus
-			local GetAuthenticationStatusStore = if FFlagUseSignalsForAuthenticationStatus then Tbl1.loadModule("iMB").GetAuthenticationStatusStore else nil
-			local _ = Tbl1.loadModule("iMC")
-			local UseDispatchFunction = Tbl1.loadModule("iMx").Hooks.RoactRodux.useDispatch
-			local UseAppPolicyFunction = Tbl1.loadModule("iMD").useAppPolicy
-			local UseRoactServiceFunction = Tbl1.loadModule("iME").useRoactService
-			local IMF = Tbl1.loadModule("iMF")
-			local RoactNetworking = IMF.RoactNetworking
-			local RoactAnalytics = IMF.RoactAnalytics
-			local FFlagChangeSocialGraphLifecycleEvent = Tbl1.loadModule("iMA").FFlagChangeSocialGraphLifecycleEvent
+			local IMt = Tbl1.loadModule("iMt")
+			local IMx = Tbl1.loadModule("iMx")
+			local UseSelectorFunction = Tbl1.loadModule("iMy").Hooks.RoactRodux.useSelector
+			local UseSignalStateFunction = Tbl1.loadModule("iMz").useSignalState
+			local LoginStatus = Tbl1.loadModule("iMA").LoginStatus
+			local FFlagUseSignalsForAuthenticationStatus = Tbl1.loadModule("iMB").FFlagUseSignalsForAuthenticationStatus
+			local GetAuthenticationStatusStore = if FFlagUseSignalsForAuthenticationStatus then Tbl1.loadModule("iMC").GetAuthenticationStatusStore else nil
+			local _ = Tbl1.loadModule("iMD")
+			local UseDispatchFunction = Tbl1.loadModule("iMy").Hooks.RoactRodux.useDispatch
+			local UseAppPolicyFunction = Tbl1.loadModule("iME").useAppPolicy
+			local UseRoactServiceFunction = Tbl1.loadModule("iMF").useRoactService
+			local IMG = Tbl1.loadModule("iMG")
+			local RoactNetworking = IMG.RoactNetworking
+			local RoactAnalytics = IMG.RoactAnalytics
+			local FFlagChangeSocialGraphLifecycleEvent = Tbl1.loadModule("iMB").FFlagChangeSocialGraphLifecycleEvent
 			
 			local function registerPlatformSocialGraphSync(p1962, p1963, p1964)
-				-- upvalues: IMs (copy), AppLifecycleObserverService (ref), FFlagChangeSocialGraphLifecycleEvent (copy)
+				-- upvalues: IMt (copy), AppLifecycleObserverService (ref), FFlagChangeSocialGraphLifecycleEvent (copy)
 				local function Callback()
-					-- upvalues: IMs (upval), p1962 (copy), p1963 (copy), p1964 (copy)
-					IMs(p1962, p1963, p1964)
+					-- upvalues: IMt (upval), p1962 (copy), p1963 (copy), p1964 (copy)
+					IMt(p1962, p1963, p1964)
 				end
 				
 				if AppLifecycleObserverService then
-					IMs(p1962, p1963, p1964)
+					IMt(p1962, p1963, p1964)
 					
 					return if FFlagChangeSocialGraphLifecycleEvent then AppLifecycleObserverService.OnUnhide:Connect(Callback) else AppLifecycleObserverService.OnBecomeActive:Connect(Callback)
 				else
@@ -866789,7 +866813,7 @@ return table.freeze({
 			end
 			
 			local function useRegisterPlatformSocialGraphSync()
-				-- upvalues: UseRoactServiceFunction (copy), RoactAnalytics (copy), RoactNetworking (copy), UseDispatchFunction (copy), UseSelectorFunction (copy), FFlagUseSignalsForAuthenticationStatus (copy), UseSignalStateFunction (copy), GetAuthenticationStatusStore (copy), LoginStatus (copy), IMw (copy), registerPlatformSocialGraphSync (copy)
+				-- upvalues: UseRoactServiceFunction (copy), RoactAnalytics (copy), RoactNetworking (copy), UseDispatchFunction (copy), UseSelectorFunction (copy), FFlagUseSignalsForAuthenticationStatus (copy), UseSignalStateFunction (copy), GetAuthenticationStatusStore (copy), LoginStatus (copy), IMx (copy), registerPlatformSocialGraphSync (copy)
 				local UseRoactServiceResult = UseRoactServiceFunction(RoactAnalytics)
 				local UseRoactServiceResult1 = UseRoactServiceFunction(RoactNetworking)
 				local UseDispatchResult = UseDispatchFunction()
@@ -866799,7 +866823,7 @@ return table.freeze({
 					}
 				end)
 				local IsLOGGEDINMatch = (if FFlagUseSignalsForAuthenticationStatus then UseSignalStateFunction(GetAuthenticationStatusStore(false).getStatus) else UseSelectorResult.authenticationStatus) == LoginStatus.LOGGED_IN
-				IMw.useEffect(function()
+				IMx.useEffect(function()
 					-- upvalues: IsLOGGEDINMatch (copy), registerPlatformSocialGraphSync (upval), UseDispatchResult (copy), UseRoactServiceResult1 (copy), UseRoactServiceResult (copy)
 					local RegisterPlatformSocialGraphSyncResult = if IsLOGGEDINMatch then registerPlatformSocialGraphSync(UseDispatchResult, UseRoactServiceResult1, UseRoactServiceResult) else nil
 					
@@ -866825,29 +866849,29 @@ return table.freeze({
 			end
 			
 			return function()
-				-- upvalues: UseAppPolicyFunction (copy), IMw (copy), SocialGraphSynchronizer (copy)
+				-- upvalues: UseAppPolicyFunction (copy), IMx (copy), SocialGraphSynchronizer (copy)
 				return if UseAppPolicyFunction(function(p1962)
 					return p1962.getSocialGraphSyncEnabled()
-				end) then IMw.createElement(SocialGraphSynchronizer) else nil
+				end) then IMx.createElement(SocialGraphSynchronizer) else nil
 			end
+		end
+		
+		function Tbl1.iMr()
+			-- upvalues: Tbl1 (ref)
+			return { SocialGraphSyncManager = Tbl1.loadModule("iMs") }
 		end
 		
 		function Tbl1.iMq()
 			-- upvalues: Tbl1 (ref)
-			return { SocialGraphSyncManager = Tbl1.loadModule("iMr") }
+			return (Tbl1.loadModule("iMr"))
 		end
 		
-		function Tbl1.iMp()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iMq"))
-		end
-		
-		function Tbl1.iMG()
+		function Tbl1.iMH()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("bAD"))
 		end
 		
-		function Tbl1.iMI()
+		function Tbl1.iMJ()
 			-- upvalues: Tbl1 (ref)
 			local UserInputService = game:GetService("UserInputService")
 			local SignalsModule = require(game:GetService("CorePackages").Packages.Signals)
@@ -866855,7 +866879,7 @@ return table.freeze({
 			local InputModeStore = CjY.GetInputModeStore(false)
 			local Input = CjY.Input
 			
-			function LUAUWEAVE_MODULE_GLOBALS_iMI_handleMouseCursor()
+			function LUAUWEAVE_MODULE_GLOBALS_iMJ_handleMouseCursor()
 				-- upvalues: InputModeStore (copy), SignalsModule (copy), Input (copy), UserInputService (copy)
 				local GetLastInputTypeFunction = InputModeStore.getLastInputType
 				
@@ -866874,77 +866898,77 @@ return table.freeze({
 				end)
 			end
 			
-			return LUAUWEAVE_MODULE_GLOBALS_iMI_handleMouseCursor
+			return LUAUWEAVE_MODULE_GLOBALS_iMJ_handleMouseCursor
 		end
 		
-		function Tbl1.iMH()
+		function Tbl1.iMI()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
-			local IMI = Tbl1.loadModule("iMI")
+			local IMJ = Tbl1.loadModule("iMJ")
 			
 			return function()
-				-- upvalues: ReactModule (copy), IMI (copy)
+				-- upvalues: ReactModule (copy), IMJ (copy)
 				ReactModule.useEffect(function()
-					-- upvalues: IMI (upval)
-					return IMI()
+					-- upvalues: IMJ (upval)
+					return IMJ()
 				end, {})
 				
 				return nil
 			end
 		end
 		
-		function Tbl1.iMM()
+		function Tbl1.iMN()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("vX"))
 		end
 		
-		function Tbl1.iMN()
+		function Tbl1.iMO()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("EX"))
 		end
 		
-		function Tbl1.iMO()
+		function Tbl1.iMP()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("aq"))
 		end
 		
-		function Tbl1.iMP()
+		function Tbl1.iMQ()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("wG"))
 		end
 		
-		function Tbl1.iMQ()
+		function Tbl1.iMR()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("AA"))
 		end
 		
-		function Tbl1.iMR()
+		function Tbl1.iMS()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("zT"))
 		end
 		
-		function Tbl1.iMS()
+		function Tbl1.iMT()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("ano"))
 		end
 		
-		function Tbl1.iML()
+		function Tbl1.iMM()
 			-- upvalues: Tbl1 (ref)
-			local IMM = Tbl1.loadModule("iMM")
-			local SetCentralOverlayFunction = Tbl1.loadModule("iMN").Actions.SetCentralOverlay
-			local CentralOverlayType = Tbl1.loadModule("iMO").CentralOverlayType
-			local UseDispatchFunction = Tbl1.loadModule("iMP").Hooks.RoactRodux.useDispatch
-			local UseRoactServiceFunction = Tbl1.loadModule("iMQ").useRoactService
-			local AppEventIngestService = Tbl1.loadModule("iMR").AppEventIngestService
-			local UseGamepadDisconnectOverlayEffectFunction = Tbl1.loadModule("iMS").Gamepad.useGamepadDisconnectOverlayEffect
+			local IMN = Tbl1.loadModule("iMN")
+			local SetCentralOverlayFunction = Tbl1.loadModule("iMO").Actions.SetCentralOverlay
+			local CentralOverlayType = Tbl1.loadModule("iMP").CentralOverlayType
+			local UseDispatchFunction = Tbl1.loadModule("iMQ").Hooks.RoactRodux.useDispatch
+			local UseRoactServiceFunction = Tbl1.loadModule("iMR").useRoactService
+			local AppEventIngestService = Tbl1.loadModule("iMS").AppEventIngestService
+			local UseGamepadDisconnectOverlayEffectFunction = Tbl1.loadModule("iMT").Gamepad.useGamepadDisconnectOverlayEffect
 			
 			return function()
-				-- upvalues: UseDispatchFunction (copy), IMM (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), UseGamepadDisconnectOverlayEffectFunction (copy)
+				-- upvalues: UseDispatchFunction (copy), IMN (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), UseGamepadDisconnectOverlayEffectFunction (copy)
 				local UseDispatchResult = UseDispatchFunction()
-				UseGamepadDisconnectOverlayEffectFunction(IMM.useCallback(function()
+				UseGamepadDisconnectOverlayEffectFunction(IMN.useCallback(function()
 					-- upvalues: UseDispatchResult (copy), SetCentralOverlayFunction (upval), CentralOverlayType (upval)
 					UseDispatchResult(SetCentralOverlayFunction(CentralOverlayType.GamepadDisconnected))
-				end, { UseDispatchResult }), IMM.useCallback(function()
+				end, { UseDispatchResult }), IMN.useCallback(function()
 					-- upvalues: UseDispatchResult (copy), SetCentralOverlayFunction (upval)
 					UseDispatchResult(SetCentralOverlayFunction())
 				end, { UseDispatchResult }), UseRoactServiceFunction(AppEventIngestService), "InApp")
@@ -866953,14 +866977,14 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iMK()
+		function Tbl1.iML()
 			-- upvalues: Tbl1 (ref)
-			return { AppGamepadDisconnectHandler = Tbl1.loadModule("iML") }
+			return { AppGamepadDisconnectHandler = Tbl1.loadModule("iMM") }
 		end
 		
-		function Tbl1.iMJ()
+		function Tbl1.iMK()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iMK"))
+			return (Tbl1.loadModule("iML"))
 		end
 		
 		function Tbl1.EnableLuaAppBootcamp()
@@ -867259,317 +867283,317 @@ return table.freeze({
 			return game:DefineFastFlag("LuaAppBootcampIntroUABOOTCAMP226", false)
 		end
 		
-		function Tbl1.iMV()
+		function Tbl1.iMW()
 			-- upvalues: Tbl1 (ref)
-			local IMW = Tbl1.loadModule("LuaAppBootcampExample")
-			local IMX = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP166")
-			local IMY = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP144")
-			local IMZ = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP10")
-			local INa = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP13")
-			local INb = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP12")
-			local INc = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP11")
-			local INd = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP14")
-			local INe = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP17")
-			local INf = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP21")
-			local INg = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP25")
-			local INh = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP27")
-			local INi = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP28")
-			local INj = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP30")
-			local INk = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP31")
-			local INl = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP35")
-			local INm = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP37")
-			local INn = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP45")
-			local INo = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP57")
-			local INp = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP_61")
-			local INq = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP65")
-			local INr = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP67")
-			local INs = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP68")
-			local INt = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP71")
-			local INu = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP77")
-			local INv = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP78")
-			local INw = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP79")
-			local INx = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP94")
-			local INy = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP93")
-			local INz = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP_97")
-			local INA = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP99")
-			local INB = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP103")
-			local INC = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP117")
-			local IND = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP123")
-			local INE = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP129")
-			local INF = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP130")
-			local ING = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP134")
-			local INH = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP132")
-			local INI = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP138")
-			local INJ = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP149")
-			local INK = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP140")
-			local INL = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP145")
-			local INM = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP152")
-			local INN = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP153")
-			local INO = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP156")
-			local INP = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP158")
-			local INQ = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP160")
-			local INR = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP163")
-			local INS = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP175")
-			local INT = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP185")
-			local INU = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP183")
-			local INV = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP184")
-			local INW = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP186")
-			local INX = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP190")
-			local INY = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP191")
-			local INZ = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP197")
-			local IOa = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP199")
-			local IOb = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP205")
-			local IOc = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP201")
-			local IOd = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP208")
-			local IOe = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP_210")
-			local IOf = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP209")
-			local IOg = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP207")
-			local IOh = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP213")
-			local IOi = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP212")
-			local IOj = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP215")
-			local IOk = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP216")
-			local IOl = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP219")
-			local IOm = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP222")
-			local IOn = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP224")
-			local IOo = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP225")
-			local IOp = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP226")
+			local IMX = Tbl1.loadModule("LuaAppBootcampExample")
+			local IMY = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP166")
+			local IMZ = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP144")
+			local INa = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP10")
+			local INb = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP13")
+			local INc = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP12")
+			local INd = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP11")
+			local INe = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP14")
+			local INf = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP17")
+			local INg = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP21")
+			local INh = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP25")
+			local INi = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP27")
+			local INj = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP28")
+			local INk = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP30")
+			local INl = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP31")
+			local INm = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP35")
+			local INn = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP37")
+			local INo = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP45")
+			local INp = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP57")
+			local INq = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP_61")
+			local INr = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP65")
+			local INs = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP67")
+			local INt = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP68")
+			local INu = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP71")
+			local INv = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP77")
+			local INw = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP78")
+			local INx = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP79")
+			local INy = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP94")
+			local INz = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP93")
+			local INA = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP_97")
+			local INB = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP99")
+			local INC = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP103")
+			local IND = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP117")
+			local INE = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP123")
+			local INF = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP129")
+			local ING = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP130")
+			local INH = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP134")
+			local INI = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP132")
+			local INJ = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP138")
+			local INK = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP149")
+			local INL = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP140")
+			local INM = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP145")
+			local INN = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP152")
+			local INO = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP153")
+			local INP = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP156")
+			local INQ = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP158")
+			local INR = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP160")
+			local INS = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP163")
+			local INT = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP175")
+			local INU = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP185")
+			local INV = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP183")
+			local INW = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP184")
+			local INX = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP186")
+			local INY = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP190")
+			local INZ = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP191")
+			local IOa = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP197")
+			local IOb = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP199")
+			local IOc = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP205")
+			local IOd = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP201")
+			local IOe = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP208")
+			local IOf = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP_210")
+			local IOg = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP209")
+			local IOh = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP207")
+			local IOi = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP213")
+			local IOj = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP212")
+			local IOk = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP215")
+			local IOl = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP216")
+			local IOm = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP219")
+			local IOn = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP222")
+			local IOo = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP224")
+			local IOp = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP225")
+			local IOq = Tbl1.loadModule("LuaAppBootcampIntroUABOOTCAMP226")
 			local List = {}
 			
-			if IMW then
+			if IMX then
 				table.insert(List, "Bootcamp example flag is on")
 			end
-			if IOm then
+			if IOn then
 				table.insert(List, "Hello world, this is EightDaisy")
 			end
-			if IMY then
+			if IMZ then
 				table.insert(List, "Hello world, this is somebody")
 			end
-			if ING then
+			if INH then
 				table.insert(List, "Hello world, this is abcdef12342")
 			end
-			if INe then
+			if INf then
 				table.insert(List, "Hello world, this is EmberAPI")
 			end
-			if IMZ then
+			if INa then
 				table.insert(List, "Hello world, this is PvddlesTheDuck")
 			end
-			if INa then
+			if INb then
 				table.insert(List, "Hello world, this is alittlebitlit")
 			end
-			if INb then
+			if INc then
 				table.insert(List, "Hello world, this is CherryPieLakes")
 			end
-			if INc then
+			if INd then
 				table.insert(List, "Hello world, this is KidWhoLovesSanMateo")
 			end
-			if INd then
+			if INe then
 				table.insert(List, "Hello world, this is robloxapplier1")
 			end
-			if INf then
+			if INg then
 				table.insert(List, "Hello world, this is fulltime_robloxian")
 			end
-			if INg then
+			if INh then
 				table.insert(List, "Hello world, this is swan")
 			end
-			if INh then
+			if INi then
 				table.insert(List, "Hello world, this is cheesinwaffles")
 			end
-			if INi then
+			if INj then
 				table.insert(List, "Hello world, this is vinceprince")
 			end
-			if INj then
+			if INk then
 				table.insert(List, "Hello world, this is romuelas")
 			end
-			if INk then
+			if INl then
 				table.insert(List, "Hello world, this is yanzhuang")
 			end
-			if INl then
+			if INm then
 				table.insert(List, "Hello world, this is QuestHiThere")
 			end
-			if INm then
+			if INn then
 				table.insert(List, "Hello world, this is AliceLostInWonder")
 			end
-			if INn then
+			if INo then
 				table.insert(List, "Hello world, this is IneffableTurle")
 			end
-			if INo then
+			if INp then
 				table.insert(List, "Hello world, this is TARSSS_233")
 			end
-			if INp then
+			if INq then
 				table.insert(List, "Hello world, this is selbsasharn")
 			end
-			if INq then
+			if INr then
 				table.insert(List, "Hello world, this is Fyntrx")
 			end
-			if INr then
+			if INs then
 				table.insert(List, "Hello world, this is NunY_exe")
 			end
-			if INs then
+			if INt then
 				table.insert(List, "Hello world, this is CloseTundra")
 			end
-			if INt then
+			if INu then
 				table.insert(List, "Hello world, this is Think_v2")
 			end
-			if INu then
+			if INv then
 				table.insert(List, "Hello world, this is Sweet_Brew")
 			end
-			if INv then
+			if INw then
 				table.insert(List, "Hello world, this is fathomlessnarwal")
 			end
-			if INw then
+			if INx then
 				table.insert(List, "Hello world, this is Cool_Cat")
 			end
-			if INx then
+			if INy then
 				table.insert(List, "Hello world, this is fezzidan")
 			end
-			if INy then
+			if INz then
 				table.insert(List, "Hello world, this is alittlebitlit again!")
 			end
-			if INz then
+			if INA then
 				table.insert(List, "Hello world, this is jblox1500")
 			end
-			if INA then
+			if INB then
 				table.insert(List, "Hello world, this is bobotan204")
 			end
-			if INB then
+			if INC then
 				table.insert(List, "Hello world, this is Xxroja..xX")
 			end
-			if INC then
+			if IND then
 				table.insert(List, "Hello world, this is cotton_sanmateo")
 			end
-			if IND then
+			if INE then
 				table.insert(List, "Hello world, this is marktronique")
 			end
-			if INE then
+			if INF then
 				table.insert(List, "Hello world, this is SmilingBloxGuy")
 			end
-			if INF then
+			if ING then
 				table.insert(List, "Hello world, this is ClaudeCodex")
 			end
-			if INH then
+			if INI then
 				table.insert(List, "Hello world, this is rusteez55")
 			end
-			if INI then
+			if INJ then
 				table.insert(List, "Hello world, this is Burgerito78")
 			end
-			if INJ then
+			if INK then
 				table.insert(List, "Hello world, this is emeraldee")
 			end
-			if INK then
+			if INL then
 				table.insert(List, "Hello world, this is ccimprob")
 			end
-			if INL then
+			if INM then
 				table.insert(List, "Hello world, this is rtk0c_rbx")
 			end
-			if INM then
+			if INN then
 				table.insert(List, "Hello world, this is nonanot2")
 			end
-			if INN then
+			if INO then
 				table.insert(List, "Hello world, this is comiiblox")
 			end
-			if INO then
+			if INP then
 				table.insert(List, "Hello world, this is UITRAFORCE!!!!!")
 			end
-			if INP then
+			if INQ then
 				table.insert(List, "Hello world, this is Mauio!")
 			end
 			table.insert(List, "Hello world, this is yankees123")
 			
-			if INQ then
+			if INR then
 				table.insert(List, "Hello world, this is dino")
 			end
-			if INR then
+			if INS then
 				table.insert(List, "Hello world, this is Luscynia")
 			end
 			table.insert(List, "Hello world, this is dknnww")
 			
-			if IMX then
+			if IMY then
 				table.insert(List, "Hello world, this is warshipcommander!")
 			end
-			if INS then
+			if INT then
 				table.insert(List, "Hello world, this is a mighty dumpling!")
 			end
-			if INT then
+			if INU then
 				table.insert(List, "Hello world, this is geneefs!")
 			end
-			if INU then
+			if INV then
 				table.insert(List, "Hello world, this is trabbyoly")
 			end
-			if INV then
+			if INW then
 				table.insert(List, "Hello world, this is icecandidate")
 			end
-			if INW then
+			if INX then
 				table.insert(List, "Hello world, this is lkroblox226")
 			end
-			if INX then
+			if INY then
 				table.insert(List, "Hello world, this is jomothy")
 			end
-			if INY then
+			if INZ then
 				table.insert(List, "Hello world, this is undesiredfish")
 			end
 			table.insert(List, "Hello world, this is rawvegansf")
 			
-			if INZ then
+			if IOa then
 				table.insert(List, "Hello world, this is blablabal")
 			end
-			if IOa then
+			if IOb then
 				table.insert(List, "Hello world, this is ch33t0lover")
 			end
-			if IOb then
+			if IOc then
 				table.insert(List, "Hello world, this is NoSugarNoIce")
 			end
-			if IOc then
+			if IOd then
 				table.insert(List, "Hello world, this is fyang")
 			end
-			if IOd then
+			if IOe then
 				table.insert(List, "Hello world, this is TheGreaterWhale")
 			end
-			if IOe then
+			if IOf then
 				table.insert(List, "Hello world, this is ffawn")
 			end
-			if IOf then
+			if IOg then
 				table.insert(List, "Hello world, this is recharged2027")
 			end
-			if IOg then
+			if IOh then
 				table.insert(List, "Hello world, this is asdfb0t")
 			end
-			if IOh then
+			if IOi then
 				table.insert(List, "Hello world, this is roblox_user_11771841066")
 			end
-			if IOi then
+			if IOj then
 				table.insert(List, "Hello world, this is daisydd")
 			end
-			if IOj then
+			if IOk then
 				table.insert(List, "Hello world, this is 9150Roblox")
 			end
-			if IOk then
+			if IOl then
 				table.insert(List, "Hello world, this is NavigationDisplay")
 			end
-			if IOl then
+			if IOm then
 				table.insert(List, "Hello world, this is ForwardBoot9051")
 			end
-			if IOn then
+			if IOo then
 				table.insert(List, "Hello world, this is icegoldf1sh")
 			end
-			if IOo then
+			if IOp then
 				table.insert(List, "Hello world, this is rbxuser_gm")
 			end
-			if IOp then
+			if IOq then
 				table.insert(List, "Hello world, this is littleoceanpig")
 			end
 			return List
 		end
 		
-		function Tbl1.iMU()
+		function Tbl1.iMV()
 			-- upvalues: Tbl1 (ref)
 			local Logging = Tbl1.loadModule("ckb").Logging
 			Logging.warn("Lua App Bootcamp Enabled")
-			local IMV = Tbl1.loadModule("iMV")
+			local IMW = Tbl1.loadModule("iMW")
 			
 			return {
 				runBootcamp = function(_)
-					-- upvalues: IMV (copy), Logging (copy)
-					for _, value in ipairs(IMV) do
+					-- upvalues: IMW (copy), Logging (copy)
+					for _, value in ipairs(IMW) do
 						Logging.warn(value)
 					end
 				end
@@ -867588,7 +867612,7 @@ return table.freeze({
 			return game:DefineFastFlag("LuaAppEnableRoRumRouteTracker", false)
 		end
 		
-		function Tbl1.iOt()
+		function Tbl1.iOu()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.loadModule("dQN")
 			local TimeToInteractiveTracker = Tbl1.loadModule("fRE").TimeToInteractiveTracker
@@ -867633,31 +867657,31 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iOu()
+		function Tbl1.iOv()
 			-- upvalues: Tbl1 (ref)
 			local StatusCodes = Tbl1.loadModule("dMl").StatusCodes
-			local ILK = Tbl1.loadModule("iLK")
 			local ILL = Tbl1.loadModule("iLL")
+			local ILM = Tbl1.loadModule("iLM")
 			local _Instance = Tbl1.loadModule("gBV").Instance
 			
-			function LUAUWEAVE_MODULE_GLOBALS_iOu_createAppHttpStoreWrapper(p1962, p1963, p1964)
-				-- upvalues: _Instance (copy), StatusCodes (copy), ILL (copy), ILK (copy)
+			function LUAUWEAVE_MODULE_GLOBALS_iOv_createAppHttpStoreWrapper(p1962, p1963, p1964)
+				-- upvalues: _Instance (copy), StatusCodes (copy), ILM (copy), ILL (copy)
 				return _Instance._create({
 					[StatusCodes.UNAUTHORIZED] = function(p1965)
-						-- upvalues: p1962 (copy), ILL (upval), p1963 (copy)
-						p1962:dispatch(ILL(p1963, p1965))
+						-- upvalues: p1962 (copy), ILM (upval), p1963 (copy)
+						p1962:dispatch(ILM(p1963, p1965))
 					end,
 					[StatusCodes.FORBIDDEN] = function(p1965)
-						-- upvalues: p1962 (copy), ILK (upval), p1963 (copy), p1964 (copy)
-						p1962:dispatch(ILK(p1963, p1964, p1965.config.Url))
+						-- upvalues: p1962 (copy), ILL (upval), p1963 (copy), p1964 (copy)
+						p1962:dispatch(ILL(p1963, p1964, p1965.config.Url))
 					end
 				})
 			end
 			
-			return LUAUWEAVE_MODULE_GLOBALS_iOu_createAppHttpStoreWrapper
+			return LUAUWEAVE_MODULE_GLOBALS_iOv_createAppHttpStoreWrapper
 		end
 		
-		function Tbl1.iOv()
+		function Tbl1.iOw()
 			-- upvalues: Tbl1 (ref)
 			return {
 				eventName = "LuaAppReactTreeUnmounted",
@@ -867667,7 +867691,7 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iOx()
+		function Tbl1.iOy()
 			return function(List)
 				local Events = {}
 				local t = {}
@@ -867691,30 +867715,30 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iOy()
+		function Tbl1.iOz()
 			return require(game:GetService("CorePackages").Packages.Roact).createContext({})
 		end
 		
-		function Tbl1.iOw()
+		function Tbl1.iOx()
 			-- upvalues: Tbl1 (ref)
-			local IOx = Tbl1.loadModule("iOx")
+			local IOy = Tbl1.loadModule("iOy")
 			local RoactModule = require(game:GetService("CorePackages").Packages.Roact)
 			local HlI = Tbl1.loadModule("hlI")
-			local IOy = Tbl1.loadModule("iOy")
+			local IOz = Tbl1.loadModule("iOz")
 			local SceneInteractionProvider = RoactModule.PureComponent:extend("SceneInteractionProvider")
 			
 			function SceneInteractionProvider.init(p1962)
-				-- upvalues: IOx (copy)
-				p1962.events, p1962.callbacks, p1962.cleanups = IOx({
+				-- upvalues: IOy (copy)
+				p1962.events, p1962.callbacks, p1962.cleanups = IOy({
 					"panByDistance", "panByPixels", "rotateByRadians", "rotateByPixels",
 					"setAngularVelocityByPixels", "zoomStraight", "zoomToPoint"
 				})
 			end
 			
 			function SceneInteractionProvider.render(p1962)
-				-- upvalues: RoactModule (copy), HlI (copy), IOy (copy)
+				-- upvalues: RoactModule (copy), HlI (copy), IOz (copy)
 				return RoactModule.createElement(HlI.Provider, { value = p1962.callbacks }, {
-					SceneInteractionEventsProvider = RoactModule.createElement(IOy.Provider, { value = p1962.events }, p1962.props[RoactModule.Children])
+					SceneInteractionEventsProvider = RoactModule.createElement(IOz.Provider, { value = p1962.events }, p1962.props[RoactModule.Children])
 				})
 			end
 			
@@ -867727,89 +867751,89 @@ return table.freeze({
 			return SceneInteractionProvider
 		end
 		
-		function Tbl1.iOA()
+		function Tbl1.iOB()
 			return require(game:GetService("CorePackages").Packages.Roact).createContext({})
 		end
 		
-		function Tbl1.iOz()
+		function Tbl1.iOA()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
-			local IOx = Tbl1.loadModule("iOx")
+			local IOy = Tbl1.loadModule("iOy")
 			local HtO = Tbl1.loadModule("htO")
-			local IOA = Tbl1.loadModule("iOA")
+			local IOB = Tbl1.loadModule("iOB")
 			local list = { "setBodyColors", "setAvatarScales" }
 			
 			return function(p1962)
-				-- upvalues: ReactModule (copy), IOx (copy), list (copy), HtO (copy), IOA (copy)
+				-- upvalues: ReactModule (copy), IOy (copy), list (copy), HtO (copy), IOB (copy)
 				local UseStateResult, UseStateResult2 = ReactModule.useState({})
 				local UseStateResult1, UseStateResult2_1 = ReactModule.useState({})
 				ReactModule.useEffect(function()
-					-- upvalues: IOx (upval), list (upval), UseStateResult2 (copy), UseStateResult2_1 (copy)
-					local IOxResult, IOxResult2, IOxResult3 = IOx(list)
-					UseStateResult2(IOxResult)
-					UseStateResult2_1(IOxResult2)
+					-- upvalues: IOy (upval), list (upval), UseStateResult2 (copy), UseStateResult2_1 (copy)
+					local IOyResult, IOyResult2, IOyResult3 = IOy(list)
+					UseStateResult2(IOyResult)
+					UseStateResult2_1(IOyResult2)
 					
 					return function()
-						-- upvalues: IOxResult3 (copy)
-						for _, value in IOxResult3 do
+						-- upvalues: IOyResult3 (copy)
+						for _, value in IOyResult3 do
 							value()
 						end
 					end
 				end, {})
 				
 				return ReactModule.createElement(HtO.Provider, { value = UseStateResult1 }, {
-					BodyDataEventsContextProvider = ReactModule.createElement(IOA.Provider, { value = UseStateResult }, p1962.children)
+					BodyDataEventsContextProvider = ReactModule.createElement(IOB.Provider, { value = UseStateResult }, p1962.children)
 				})
 			end
 		end
 		
-		function Tbl1.iOC()
+		function Tbl1.iOD()
 			return require(game:GetService("CorePackages").Packages.React).createContext({})
 		end
 		
-		function Tbl1.iOB()
+		function Tbl1.iOC()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
-			local IOx = Tbl1.loadModule("iOx")
+			local IOy = Tbl1.loadModule("iOy")
 			local HDz = Tbl1.loadModule("hDz")
-			local IOC = Tbl1.loadModule("iOC")
+			local IOD = Tbl1.loadModule("iOD")
 			
 			return function(p1962)
-				-- upvalues: ReactModule (copy), IOx (copy), HDz (copy), IOC (copy)
+				-- upvalues: ReactModule (copy), IOy (copy), HDz (copy), IOD (copy)
 				local UseStateResult, UseStateResult2 = ReactModule.useState({})
 				local UseStateResult1, UseStateResult2_1 = ReactModule.useState({})
 				ReactModule.useEffect(function()
-					-- upvalues: IOx (upval), UseStateResult2 (copy), UseStateResult2_1 (copy)
-					local IOxResult, IOxResult2, IOxResult3 = IOx({ "setAdjustments" })
-					UseStateResult2(IOxResult)
-					UseStateResult2_1(IOxResult2)
+					-- upvalues: IOy (upval), UseStateResult2 (copy), UseStateResult2_1 (copy)
+					local IOyResult, IOyResult2, IOyResult3 = IOy({ "setAdjustments" })
+					UseStateResult2(IOyResult)
+					UseStateResult2_1(IOyResult2)
 					
 					return function()
-						-- upvalues: IOxResult3 (copy)
-						for _, value in IOxResult3 do
+						-- upvalues: IOyResult3 (copy)
+						for _, value in IOyResult3 do
 							value()
 						end
 					end
 				end, {})
 				
 				return ReactModule.createElement(HDz.Provider, { value = UseStateResult1 }, {
-					AdjustmentDataEventsContextProvider = ReactModule.createElement(IOC.Provider, { value = UseStateResult }, p1962.children)
+					AdjustmentDataEventsContextProvider = ReactModule.createElement(IOD.Provider, { value = UseStateResult }, p1962.children)
 				})
 			end
 		end
 		
-		function Tbl1.iOE()
+		function Tbl1.iOF()
 			return require(game:GetService("CorePackages").Packages.React).createContext({})
 		end
 		
-		function Tbl1.iOD()
+		function Tbl1.iOE()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
-			local IOE = Tbl1.loadModule("iOE")
+			local IOF = Tbl1.loadModule("iOF")
 			local HDq = Tbl1.loadModule("hDq")
 			
 			return function(p1962)
-				-- upvalues: ReactModule (copy), IOE (copy), HDq (copy)
+				-- upvalues: ReactModule (copy), IOF (copy), HDq (copy)
 				local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(nil)
 				local UseStateResult, UseStateResult2 = ReactModule.useState({ appliedDescriptionBinding = UseBindingResult })
 				local UseResult = ReactModule.useCallback(function(p1963)
@@ -867821,7 +867845,7 @@ return table.freeze({
 					UseStateResult2({ appliedDescriptionBinding = UseBindingResult })
 				end, { UseBindingResult })
 				
-				return ReactModule.createElement(IOE.Provider, {
+				return ReactModule.createElement(IOF.Provider, {
 					value = ReactModule.useMemo(function()
 						-- upvalues: UseResult (copy)
 						return { setAppliedDescription = UseResult }
@@ -867832,7 +867856,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iOF()
+		function Tbl1.iOG()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
 			local CJk = Tbl1.loadModule("cJk")
@@ -867842,15 +867866,15 @@ return table.freeze({
 			local FFlagDeferInExperienceRbxmDownload = Tbl1.loadModule("vT").FFlagDeferInExperienceRbxmDownload
 			local LazyComponent = CreateLazyComponentFunction(function()
 				-- upvalues: Tbl1 (upval)
-				return Tbl1.resolveChunk("deferred").loadModule("iOG").QueryRefetchManager
+				return Tbl1.resolveChunk("deferred").loadModule("iOH").QueryRefetchManager
 			end)
 			local LazyComponent1 = CreateLazyComponentFunction(function()
 				-- upvalues: Tbl1 (upval)
-				return Tbl1.resolveChunk("deferred").loadModule("iOS")
+				return Tbl1.resolveChunk("deferred").loadModule("iOT")
 			end)
 			local LazyComponent2 = CreateLazyComponentFunction(function()
 				-- upvalues: Tbl1 (upval)
-				return Tbl1.resolveChunk("deferred").loadModule("iOT")
+				return Tbl1.resolveChunk("deferred").loadModule("iOU")
 			end)
 			local LazyComponent3 = CreateLazyComponentFunction(function()
 				-- upvalues: Tbl1 (upval)
@@ -867858,7 +867882,7 @@ return table.freeze({
 			end)
 			local LazyComponent4 = CreateLazyComponentFunction(function()
 				-- upvalues: Tbl1 (upval)
-				return Tbl1.loadModule("iDK").PreGameLoadingScreen
+				return Tbl1.loadModule("iDL").PreGameLoadingScreen
 			end)
 			
 			return function(_)
@@ -867873,17 +867897,17 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQe()
+		function Tbl1.iQf()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("dzu"))
 		end
 		
-		function Tbl1.iQd()
+		function Tbl1.iQe()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iQe").initializeApolloClient({})
+			return Tbl1.loadModule("iQf").initializeApolloClient({})
 		end
 		
-		function Tbl1.iQf()
+		function Tbl1.iQg()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.loadModule("dQN")
 			local RoactNavigationModule = require(game:GetService("CorePackages").Packages.RoactNavigation)
@@ -867960,12 +867984,12 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQl()
+		function Tbl1.iQm()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("cAH"))
 		end
 		
-		function Tbl1.iQk()
+		function Tbl1.iQl()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local UseDispatchFunction = Tbl1.loadModule("dRY").Hooks.RoactRodux.useDispatch
@@ -867977,7 +868001,7 @@ return table.freeze({
 			local EBb = Tbl1.loadModule("eBb")
 			local Dependencies = Tbl1.loadModule("cFx").dependencies
 			local GetContactImporterParams = Tbl1.loadModule("czq").Utils.getContactImporterParams
-			local EnumScreens = Tbl1.loadModule("iQl").EnumScreens
+			local EnumScreens = Tbl1.loadModule("iQm").EnumScreens
 			
 			return function()
 				-- upvalues: UseSelectorFunction (copy), GetContactImporterParams (copy), UseDispatchFunction (copy), UseNavigationFunction (copy), DQC (copy), EBb (copy), Dependencies (copy), ReactModule (copy), PromiseModule (copy), EnumScreens (copy)
@@ -868029,7 +868053,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQj()
+		function Tbl1.iQk()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local RoactModule = require(CorePackages.Packages.Roact)
@@ -868045,7 +868069,7 @@ return table.freeze({
 			local EntryPoints = Tbl1.loadModule("cFx").Analytics.EntryPoints
 			local IrI = Tbl1.loadModule("irI")
 			local EAF = Tbl1.loadModule("eAF")
-			local IQk = Tbl1.loadModule("iQk")
+			local IQl = Tbl1.loadModule("iQl")
 			local Sources = Tbl1.loadModule("evZ").Analytics.Enums.Sources
 			local FFlagLuaAppMoveProfileIntoTopBar = Tbl1.loadModule("vT").FFlagLuaAppMoveProfileIntoTopBar
 			local HomeUserInfoWidget = RoactModule.PureComponent:extend("HomeUserInfoWidget")
@@ -868119,15 +868143,15 @@ return table.freeze({
 				}
 			end)(HomeUserInfoWidget)))))
 			
-			function LUAUWEAVE_MODULE_GLOBALS_iQj_HomeUserInfoWidgetWrapper(p1962)
-				-- upvalues: IQk (copy), RoactModule (copy), v654 (ref), CryoModule (copy)
-				return RoactModule.createElement(v654, CryoModule.Dictionary.join({ navigateToDiscoverabilityModal = IQk() }, p1962))
+			function LUAUWEAVE_MODULE_GLOBALS_iQk_HomeUserInfoWidgetWrapper(p1962)
+				-- upvalues: IQl (copy), RoactModule (copy), v654 (ref), CryoModule (copy)
+				return RoactModule.createElement(v654, CryoModule.Dictionary.join({ navigateToDiscoverabilityModal = IQl() }, p1962))
 			end
 			
-			return LUAUWEAVE_MODULE_GLOBALS_iQj_HomeUserInfoWidgetWrapper
+			return LUAUWEAVE_MODULE_GLOBALS_iQk_HomeUserInfoWidgetWrapper
 		end
 		
-		function Tbl1.iQi()
+		function Tbl1.iQj()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local RoactModule = require(CorePackages.Packages.Roact)
@@ -868143,7 +868167,7 @@ return table.freeze({
 			local AvatarThumbnailRequests = Tbl1.loadModule("cqU").Utils.AvatarThumbnailRequests
 			local CJm = Tbl1.loadModule("cJm")
 			local OmniFeedProps = Tbl1.loadModule("dFr").Modules.Personalization.OmniFeed.OmniFeedProps
-			local IQj = Tbl1.loadModule("iQj")
+			local IQk = Tbl1.loadModule("iQk")
 			local FFlagLuaAppCompositionAlways = Tbl1.loadModule("vT").FFlagLuaAppCompositionAlways
 			local GAMECAROUSELSIDECOMPACTPADDING = CJm.Constants.GAME_CAROUSEL_SIDE_COMPACT_PADDING
 			local GAMECAROUSELSIDEWIDEPADDING = CJm.Constants.GAME_CAROUSEL_SIDE_WIDE_PADDING
@@ -868172,11 +868196,11 @@ return table.freeze({
 			end
 			
 			function UserInfoFeedItem.render(p1962)
-				-- upvalues: FFlagLuaAppCompositionAlways (copy), OmniFeedProps (copy), FormFactor (copy), GAMECAROUSELSIDECOMPACTPADDING (copy), GAMECAROUSELSIDEWIDEPADDING (copy), RoactModule (copy), IQj (copy)
+				-- upvalues: FFlagLuaAppCompositionAlways (copy), OmniFeedProps (copy), FormFactor (copy), GAMECAROUSELSIDECOMPACTPADDING (copy), GAMECAROUSELSIDEWIDEPADDING (copy), RoactModule (copy), IQk (copy)
 				local FormFactor1 = p1962.props.formFactor
 				local AppCompositionEnabled = if FFlagLuaAppCompositionAlways then true else p1962.props[OmniFeedProps.key].appCompositionEnabled
 				
-				return RoactModule.createElement(IQj, {
+				return RoactModule.createElement(IQk, {
 					sideMargin = if AppCompositionEnabled then 0 elseif FormFactor1 == FormFactor.COMPACT then GAMECAROUSELSIDECOMPACTPADDING else GAMECAROUSELSIDEWIDEPADDING
 				})
 			end
@@ -868221,12 +868245,12 @@ return table.freeze({
 			end)(UserInfoFeedItem))))
 		end
 		
-		function Tbl1.iQn()
+		function Tbl1.iQo()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("fHs"))
 		end
 		
-		function Tbl1.iQm()
+		function Tbl1.iQn()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local RoactModule = require(CorePackages.Packages.Roact)
@@ -868237,12 +868261,12 @@ return table.freeze({
 			local UseDispatchFunction = Tbl1.loadModule("dRY").Hooks.RoactRodux.useDispatch
 			local OmniFeedProps = Tbl1.loadModule("dFr").Modules.Personalization.OmniFeed.OmniFeedProps
 			local EBc = Tbl1.loadModule("eBc")
-			local IQn = Tbl1.loadModule("iQn")
-			local Constants = IQn.Constants
+			local IQo = Tbl1.loadModule("iQo")
+			local Constants = IQo.Constants
 			local FFlagLuaAppCompositionAlways = VT.FFlagLuaAppCompositionAlways
 			local FFlagMobileGameJoinCardVideo = VT.FFlagMobileGameJoinCardVideo
 			local FFlagLuaAppUserSeenCollectionUnifiedFields = VT.FFlagLuaAppUserSeenCollectionUnifiedFields
-			local FFlagFlyoutHideFriendsHeader = IQn.Flags.FFlagFlyoutHideFriendsHeader
+			local FFlagFlyoutHideFriendsHeader = IQo.Flags.FFlagFlyoutHideFriendsHeader
 			local FFlagSocialCarouselShareQREnabled = VT.FFlagSocialCarouselShareQREnabled
 			local FlyoutSidePanelIXP = Tbl1.loadModule("ebN").FlyoutSidePanelIXP
 			local FFlagLuaAppFriendsSortHeaderByPosition = VT.FFlagLuaAppFriendsSortHeaderByPosition
@@ -868267,7 +868291,7 @@ return table.freeze({
 			end
 			
 			return function(ItemId)
-				-- upvalues: StrictInterfaceResult (copy), FFlagSocialCarouselShareQREnabled (copy), UseDispatchFunction (copy), ReactModule (copy), EBc (copy), FFlagLuaAppCompositionAlways (copy), OmniFeedProps (copy), AppPage (copy), FFlagLuaAppUserSeenCollectionUnifiedFields (copy), RoactModule (copy), IQn (copy), FFlagLuaAppHomeFriendsRemoveItemImpressions (copy), Constants (copy), FFlagLuaAppFriendsSortHeaderByPosition (copy), FIntLuaAppFriendsSortHeaderMaxHiddenPosition (copy), FFlagFlyoutHideFriendsHeader (copy), FlyoutSidePanelIXP (copy), FFlagMobileGameJoinCardVideo (copy)
+				-- upvalues: StrictInterfaceResult (copy), FFlagSocialCarouselShareQREnabled (copy), UseDispatchFunction (copy), ReactModule (copy), EBc (copy), FFlagLuaAppCompositionAlways (copy), OmniFeedProps (copy), AppPage (copy), FFlagLuaAppUserSeenCollectionUnifiedFields (copy), RoactModule (copy), IQo (copy), FFlagLuaAppHomeFriendsRemoveItemImpressions (copy), Constants (copy), FFlagLuaAppFriendsSortHeaderByPosition (copy), FIntLuaAppFriendsSortHeaderMaxHiddenPosition (copy), FFlagFlyoutHideFriendsHeader (copy), FlyoutSidePanelIXP (copy), FFlagMobileGameJoinCardVideo (copy)
 				StrictInterfaceResult(ItemId)
 				local UseDispatchResult = if FFlagSocialCarouselShareQREnabled then UseDispatchFunction() else nil
 				local UseResult = if FFlagSocialCarouselShareQREnabled then ReactModule.useCallback(function(p1962)
@@ -868279,7 +868303,7 @@ return table.freeze({
 				local FeedItemPosition = ItemId[OmniFeedProps.key] and ItemId[OmniFeedProps.key].feedItemPosition or nil
 				local FeedItemStartRow = ItemId[OmniFeedProps.key] and ItemId[OmniFeedProps.key].feedItemStartRow or nil
 				local CreateElementFunction = RoactModule.createElement
-				local Entry = IQn.Entry
+				local Entry = IQo.Entry
 				local config = {
 					unifiedLogging = {
 						impressionTag = "HomeFriendCarousel",
@@ -868333,7 +868357,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQp()
+		function Tbl1.iQq()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local CryoModule = require(CorePackages.Packages.Cryo)
@@ -868363,7 +868387,7 @@ return table.freeze({
 			local IconButton = FoundationModule.IconButton
 			local View = FoundationModule.View
 			local IconSize = FoundationModule.Enums.IconSize
-			local IQq = Tbl1.loadModule("LuaAppGameCarouselUseAutoSizing")
+			local IQr = Tbl1.loadModule("LuaAppGameCarouselUseAutoSizing")
 			local FFlagLuaAppPropagateFriendsCarouselHeader = Tbl1.loadModule("vT").FFlagLuaAppPropagateFriendsCarouselHeader
 			local FFlagLuaAppDisableChevronSeeAll = Tbl1.loadModule("vT").FFlagLuaAppDisableChevronSeeAll
 			local IconsActionsCycleRight = Images["icons/actions/cycleRight"]
@@ -868402,7 +868426,7 @@ return table.freeze({
 			end
 			
 			function CarouselWidget.render(p1962)
-				-- upvalues: FFlagLuaAppPropagateFriendsCarouselHeader (copy), RoactModule (copy), ScrollingAppCarousel (copy), NormalizeFontFaceFunction (copy), FFlagLuaAppDisableChevronSeeAll (copy), ImageSetLabel (copy), IconsActionsCycleRight (copy), CursorKind (copy), DeviceType (copy), IconWithTooltip (copy), TooltipOrientation (copy), MaybeForceDarkThemeFunction (copy), LoadingStateContainer (copy), View (copy), IconButton (copy), IconSize (copy), IQq (copy), EzP (copy), WithStyleFunction (copy), WithSelectionCursorProviderFunction (copy)
+				-- upvalues: FFlagLuaAppPropagateFriendsCarouselHeader (copy), RoactModule (copy), ScrollingAppCarousel (copy), NormalizeFontFaceFunction (copy), FFlagLuaAppDisableChevronSeeAll (copy), ImageSetLabel (copy), IconsActionsCycleRight (copy), CursorKind (copy), DeviceType (copy), IconWithTooltip (copy), TooltipOrientation (copy), MaybeForceDarkThemeFunction (copy), LoadingStateContainer (copy), View (copy), IconButton (copy), IconSize (copy), IQr (copy), EzP (copy), WithStyleFunction (copy), WithSelectionCursorProviderFunction (copy)
 				local LayoutOrder = p1962.props.layoutOrder
 				local OnSeeAll = p1962.props.onSeeAll
 				local Title = p1962.props.title
@@ -868428,8 +868452,8 @@ return table.freeze({
 				local NoFFlagLuaAppPropagateFriendsCarouselHeader: boolean = not FFlagLuaAppPropagateFriendsCarouselHeader or Title ~= nil and Title ~= ""
 				local DarkThemeTextColor = if p1962.props.forceDarkThemeForHeader then DesignTokens.darkThemeTextColor else nil
 				
-				local function v139125(p1963, Callback)
-					-- upvalues: RoactModule (upval), ScrollingAppCarousel (upval), Items (copy), Index (copy), ItemCount (copy), ItemWidth (copy), ItemPadding (copy), CarouselMargin (copy), CarouselHeight (copy), CanvasWidth (copy), OnChangeCanvasPosition (copy), OnRefCallback (copy), NormalizeFontFaceFunction (upval), DesignTokens (copy), Title (copy), DarkThemeTextColor (ref), FFlagLuaAppDisableChevronSeeAll (upval), p1962 (copy), ShowSeeAll (copy), ImageSetLabel (upval), IconsActionsCycleRight (upval), ShowTooltip (copy), ScreenSize (copy), CursorKind (upval), OnSeeAll (copy), DeviceType1 (copy), DeviceType (upval), IconWithTooltip (upval), TooltipOrientation (upval), OnActivateTooltip (copy), TooltipHoverText (copy), NoFFlagLuaAppPropagateFriendsCarouselHeader (copy), MaybeForceDarkThemeFunction (upval), FetchingStatus (copy), LoadingStateContainer (upval), OnRetry (copy), View (upval), IconButton (upval), IconSize (upval), IQq (upval), LayoutOrder (copy), EzP (upval)
+				local function v139129(p1963, Callback)
+					-- upvalues: RoactModule (upval), ScrollingAppCarousel (upval), Items (copy), Index (copy), ItemCount (copy), ItemWidth (copy), ItemPadding (copy), CarouselMargin (copy), CarouselHeight (copy), CanvasWidth (copy), OnChangeCanvasPosition (copy), OnRefCallback (copy), NormalizeFontFaceFunction (upval), DesignTokens (copy), Title (copy), DarkThemeTextColor (ref), FFlagLuaAppDisableChevronSeeAll (upval), p1962 (copy), ShowSeeAll (copy), ImageSetLabel (upval), IconsActionsCycleRight (upval), ShowTooltip (copy), ScreenSize (copy), CursorKind (upval), OnSeeAll (copy), DeviceType1 (copy), DeviceType (upval), IconWithTooltip (upval), TooltipOrientation (upval), OnActivateTooltip (copy), TooltipHoverText (copy), NoFFlagLuaAppPropagateFriendsCarouselHeader (copy), MaybeForceDarkThemeFunction (upval), FetchingStatus (copy), LoadingStateContainer (upval), OnRetry (copy), View (upval), IconButton (upval), IconSize (upval), IQr (upval), LayoutOrder (copy), EzP (upval)
 					local Theme = p1963.Theme
 					local Element = RoactModule.createElement(ScrollingAppCarousel, {
 						items = Items,
@@ -868589,7 +868613,7 @@ return table.freeze({
 						})
 					}) else nil
 					
-					return if IQq() then RoactModule.createElement("Frame", {
+					return if IQr() then RoactModule.createElement("Frame", {
 						BackgroundTransparency = 1,
 						AutomaticSize = Enum.AutomaticSize.Y,
 						Size = UDim2.new(1, 0, 0, 0),
@@ -868603,10 +868627,10 @@ return table.freeze({
 				end
 				
 				return WithStyleFunction(function(p1963)
-					-- upvalues: WithSelectionCursorProviderFunction (upval), v139125 (copy)
+					-- upvalues: WithSelectionCursorProviderFunction (upval), v139129 (copy)
 					return WithSelectionCursorProviderFunction(function(p1964)
-						-- upvalues: v139125 (upval), p1963 (copy)
-						return v139125(p1963, p1964)
+						-- upvalues: v139129 (upval), p1963 (copy)
+						return v139129(p1963, p1964)
 					end)
 				end)
 			end
@@ -868641,12 +868665,12 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQs()
+		function Tbl1.iQt()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iMd")
+			return Tbl1.loadModule("iMe")
 		end
 		
-		function Tbl1.iQr()
+		function Tbl1.iQs()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -868674,7 +868698,7 @@ return table.freeze({
 			local UseLocalizationFunction = Tbl1.loadModule("ezD").Hooks.useLocalization
 			local EAF = Tbl1.loadModule("eAF")
 			local HGt = Tbl1.loadModule("hGt")
-			local IQs = Tbl1.loadModule("iQs")
+			local IQt = Tbl1.loadModule("iQt")
 			local SessionType = Tbl1.loadModule("fNb").SessionType
 			local GameTileConstants = Tbl1.loadModule("inq").GameTileConstants
 			
@@ -868687,7 +868711,7 @@ return table.freeze({
 			end
 			
 			local function createJoinButtonOverlay(Id, Text, p1962, RootPlaceId, p1963, p1964, Size)
-				-- upvalues: ReactModule (copy), Button (copy), ButtonType (copy), GameTileConstants (copy), StandardButtonSize (copy), SetGamePlaySessionFunction (copy), SessionType (copy), IQs (copy), HGt (copy)
+				-- upvalues: ReactModule (copy), Button (copy), ButtonType (copy), GameTileConstants (copy), StandardButtonSize (copy), SetGamePlaySessionFunction (copy), SessionType (copy), IQt (copy), HGt (copy)
 				return ReactModule.createElement(Button, {
 					fitContent = true,
 					isDisabled = false,
@@ -868700,15 +868724,15 @@ return table.freeze({
 					standardSize = StandardButtonSize.XSmall,
 					maxWidth = Size.X * 0.92,
 					onActivated = function()
-						-- upvalues: SetGamePlaySessionFunction (upval), p1964 (copy), SessionType (upval), IQs (upval), p1963 (copy), Id (copy), RootPlaceId (copy), HGt (upval)
+						-- upvalues: SetGamePlaySessionFunction (upval), p1964 (copy), SessionType (upval), IQt (upval), p1963 (copy), Id (copy), RootPlaceId (copy), HGt (upval)
 						SetGamePlaySessionFunction(p1964, SessionType.StructuralIdentifier.GamePlayFromJoinYourFriends, true)
-						IQs(p1963, Id, RootPlaceId, tonumber(RootPlaceId), nil, nil, "JoinYourFriends")
+						IQt(p1963, Id, RootPlaceId, tonumber(RootPlaceId), nil, nil, "JoinYourFriends")
 						HGt:ByUserAndPlaceId({ id = Id }, RootPlaceId, "JoinYourFriends")
 					end
 				})
 			end
 			
-			local function v139165(Image, ImageTransparency, p1962)
+			local function v139169(Image, ImageTransparency, p1962)
 				-- upvalues: ReactModule (copy), LoadableImage (copy)
 				return ReactModule.createElement(LoadableImage, {
 					BackgroundTransparency = 1,
@@ -868828,7 +868852,7 @@ return table.freeze({
 			end
 			
 			return function(Frame: Frame)
-				-- upvalues: UseSelectorFunction (copy), UseDispatchFunction (copy), FFlagSignalsNavP3fGameDetails (copy), FNE (copy), EBg (copy), EvY (copy), AppSessionService (copy), UseStyleFunction (copy), ReactModule (copy), getUsernameWithPresenceIcon (copy), getTextForBottomContent (copy), UseLocalizationFunction (copy), UseImpressionsTaggerFunction (copy), ExperienceTileV3 (copy), AspectRatioModeEnum (copy), v139165 (copy), createJoinButtonOverlay (copy), GetLegacyNavigationStore (copy), EAF (copy), getStyleProps (copy)
+				-- upvalues: UseSelectorFunction (copy), UseDispatchFunction (copy), FFlagSignalsNavP3fGameDetails (copy), FNE (copy), EBg (copy), EvY (copy), AppSessionService (copy), UseStyleFunction (copy), ReactModule (copy), getUsernameWithPresenceIcon (copy), getTextForBottomContent (copy), UseLocalizationFunction (copy), UseImpressionsTaggerFunction (copy), ExperienceTileV3 (copy), AspectRatioModeEnum (copy), v139169 (copy), createJoinButtonOverlay (copy), GetLegacyNavigationStore (copy), EAF (copy), getStyleProps (copy)
 				local FriendUserId = Frame.friendUserId
 				local ThumbnailAssetId = Frame.thumbnailAssetId
 				local ExperienceName = Frame.experienceName
@@ -868892,10 +868916,10 @@ return table.freeze({
 						tileWidth = Size.X,
 						thumbnailAspectRatioOverride = AspectRatioModeEnum.Wide,
 						renderTopContentOverlay = function(_, p1962)
-							-- upvalues: v139165 (upval), FriendUserId (copy), createJoinButtonOverlay (upval), UseLocalizationResult (copy), UseStyleResult (copy), Frame (copy), EBgResult (copy), EBgResult1 (copy), Size (copy)
+							-- upvalues: v139169 (upval), FriendUserId (copy), createJoinButtonOverlay (upval), UseLocalizationResult (copy), UseStyleResult (copy), Frame (copy), EBgResult (copy), EBgResult1 (copy), Size (copy)
 							return {
-								gradient = v139165("rbxassetid://13074142871", 0.3, p1962),
-								avatar = v139165(if FriendUserId then "rbxthumb://type=AvatarBust&id=" .. FriendUserId .. "&w=150&h=150" else "", 0, p1962),
+								gradient = v139169("rbxassetid://13074142871", 0.3, p1962),
+								avatar = v139169(if FriendUserId then "rbxthumb://type=AvatarBust&id=" .. FriendUserId .. "&w=150&h=150" else "", 0, p1962),
 								joinButton = createJoinButtonOverlay(FriendUserId, UseLocalizationResult.joinButtonText, UseStyleResult, Frame.rootPlaceId, EBgResult, EBgResult1, Size)
 							}
 						end,
@@ -868916,7 +868940,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQu()
+		function Tbl1.iQv()
 			-- upvalues: Tbl1 (ref)
 			local UseDispatchFunction = Tbl1.loadModule("dRY").Hooks.RoactRodux.useDispatch
 			local UseNavigationFunction = Tbl1.loadModule("dQN").useNavigation
@@ -868927,7 +868951,7 @@ return table.freeze({
 			local DQC = Tbl1.loadModule("dQC")
 			local EBb = Tbl1.loadModule("eBb")
 			local EAF = Tbl1.loadModule("eAF")
-			local EnumScreens = Tbl1.loadModule("iQl").EnumScreens
+			local EnumScreens = Tbl1.loadModule("iQm").EnumScreens
 			local GetContactImporterParams = Tbl1.loadModule("czq").Utils.getContactImporterParams
 			local OpenAmpWizardContainerFunction = Tbl1.loadModule("eBh").OpenAmpWizardContainer
 			local FFlagAmpWizardEntryPointEventCtxFallback = Tbl1.loadModule("vT").FFlagAmpWizardEntryPointEventCtxFallback
@@ -868981,16 +869005,16 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQt()
+		function Tbl1.iQu()
 			-- upvalues: Tbl1 (ref)
 			local UseDispatchFunction = Tbl1.loadModule("dRY").Hooks.RoactRodux.useDispatch
 			local FQn = Tbl1.loadModule("fQn")
 			local UseContactImporterConfigurationFunction = Tbl1.loadModule("czq").Utils.useContactImporterConfiguration
-			local IQu = Tbl1.loadModule("iQu")
+			local IQv = Tbl1.loadModule("iQv")
 			
 			return function(p1962)
-				-- upvalues: IQu (copy), UseContactImporterConfigurationFunction (copy), UseDispatchFunction (copy), FQn (copy)
-				local IQuResult = IQu()
+				-- upvalues: IQv (copy), UseContactImporterConfigurationFunction (copy), UseDispatchFunction (copy), FQn (copy)
+				local IQvResult = IQv()
 				local UseContactImporterConfigurationResult = UseContactImporterConfigurationFunction(p1962)
 				local UseDispatchResult = UseDispatchFunction()
 				
@@ -869000,9 +869024,9 @@ return table.freeze({
 				end
 				
 				return function()
-					-- upvalues: UseContactImporterConfigurationResult (copy), IQuResult (copy), UseDispatchResult (copy), FQn (upval)
+					-- upvalues: UseContactImporterConfigurationResult (copy), IQvResult (copy), UseDispatchResult (copy), FQn (upval)
 					if UseContactImporterConfigurationResult.shouldShowContactImporterModal then
-						IQuResult()
+						IQvResult()
 						
 						return
 					else
@@ -869012,7 +869036,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQo()
+		function Tbl1.iQp()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -869037,16 +869061,16 @@ return table.freeze({
 			local RetrievalStatus = Tbl1.loadModule("dMl").Enum.RetrievalStatus
 			local UseAppPolicyFunction = Tbl1.loadModule("dRW").useAppPolicy
 			local OmniFeedProps = Tbl1.loadModule("dFr").Modules.Personalization.OmniFeed.OmniFeedProps
-			local IQp = Tbl1.loadModule("iQp")
-			local IQr = Tbl1.loadModule("iQr")
+			local IQq = Tbl1.loadModule("iQq")
+			local IQs = Tbl1.loadModule("iQs")
 			local DLT = Tbl1.loadModule("dLT")
-			local IQt = Tbl1.loadModule("iQt")
+			local IQu = Tbl1.loadModule("iQu")
 			local GAMECAROUSELSIDECOMPACTPADDING = CJm.Constants.GAME_CAROUSEL_SIDE_COMPACT_PADDING
 			local GAMECAROUSELSIDEWIDEPADDING = CJm.Constants.GAME_CAROUSEL_SIDE_WIDE_PADDING
 			local GAMECAROUSELCHILDPADDING = CJm.Constants.GAME_CAROUSEL_CHILD_PADDING
 			
 			local function onImpressionsDetected(p1962, p1963, Tiles, AppPage)
-				-- upvalues: IQr (copy), DLT (copy)
+				-- upvalues: IQs (copy), DLT (copy)
 				if not p1962 or #p1962 == 0 then return end
 				local List = {}
 				local List1 = {}
@@ -869058,7 +869082,7 @@ return table.freeze({
 					local Tile = Tiles[v654]
 					
 					if Tile then
-						if Tile.type == IQr then
+						if Tile.type == IQs then
 							table.insert(List, Tile.props.friendUserId)
 							table.insert(List1, Tile.props.universeId)
 							table.insert(List2, Tile.props.rootPlaceId)
@@ -869100,7 +869124,7 @@ return table.freeze({
 			end
 			
 			local function getTilesForData(Entries, Size, p1964)
-				-- upvalues: ReactModule (copy), GAMECAROUSELCHILDPADDING (copy), createFindFriendsTile (copy), IQr (copy)
+				-- upvalues: ReactModule (copy), GAMECAROUSELCHILDPADDING (copy), createFindFriendsTile (copy), IQs (copy)
 				local Tiles = {
 					Layout = ReactModule.createElement("UIListLayout", {
 						FillDirection = Enum.FillDirection.Horizontal,
@@ -869120,7 +869144,7 @@ return table.freeze({
 					
 					for i1 = 1, #Entry.coplayUsers do
 						LayoutOrder += 1
-						Tiles[LayoutOrder] = ReactModule.createElement(IQr, {
+						Tiles[LayoutOrder] = ReactModule.createElement(IQs, {
 							impressionsTag = "JYF_TILE_IMPRESSION",
 							LayoutOrder = LayoutOrder,
 							size = Size,
@@ -869136,7 +869160,7 @@ return table.freeze({
 			end
 			
 			return function(TreatmentProps)
-				-- upvalues: UseSelectorFunction (copy), FormFactor (copy), GAMECAROUSELSIDECOMPACTPADDING (copy), DLT (copy), LayoutConfig (copy), UseResponsiveLayoutFunction (copy), GAMECAROUSELSIDEWIDEPADDING (copy), ReactModule (copy), Signal (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), OmniFeedProps (copy), UseRouteNameFunction (copy), UseLocalizationFunction (copy), GridMetrics (copy), TopicContentsReducer (copy), UseStyleFunction (copy), UseAppPolicyFunction (copy), IQt (copy), OmniFeedConstants (copy), getTilesForData (copy), GAMECAROUSELCHILDPADDING (copy), IQp (copy), RetrievalStatus (copy), ScreenSizeImpressionsDetector (copy), onImpressionsDetected (copy)
+				-- upvalues: UseSelectorFunction (copy), FormFactor (copy), GAMECAROUSELSIDECOMPACTPADDING (copy), DLT (copy), LayoutConfig (copy), UseResponsiveLayoutFunction (copy), GAMECAROUSELSIDEWIDEPADDING (copy), ReactModule (copy), Signal (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), OmniFeedProps (copy), UseRouteNameFunction (copy), UseLocalizationFunction (copy), GridMetrics (copy), TopicContentsReducer (copy), UseStyleFunction (copy), UseAppPolicyFunction (copy), IQu (copy), OmniFeedConstants (copy), getTilesForData (copy), GAMECAROUSELCHILDPADDING (copy), IQq (copy), RetrievalStatus (copy), ScreenSizeImpressionsDetector (copy), onImpressionsDetected (copy)
 				local Offset = nil
 				local NarrowColumnCount = nil
 				if UseSelectorFunction(function(p1965)
@@ -869172,7 +869196,7 @@ return table.freeze({
 				end)
 				local Entries = UseSelectorResult and UseSelectorResult.entries or {}
 				local UseStyleResult = UseStyleFunction()
-				local IQtResult = IQt({
+				local IQuResult = IQu({
 					policyIsEnabled = UseAppPolicyFunction(function(p1965)
 						return p1965.getContactImporterEnabled()
 					end)
@@ -869181,9 +869205,9 @@ return table.freeze({
 					tileText = UseLocalizationResult.findFriendsTile,
 					textFont = UseStyleResult.Font.Header2,
 					onActivated = function()
-						-- upvalues: UseRouteNameResult (copy), UseRoactServiceResult (copy), IQtResult (copy)
+						-- upvalues: UseRouteNameResult (copy), UseRoactServiceResult (copy), IQuResult (copy)
 						UseRoactServiceResult:sendEventDeferred(UseRouteNameResult, "joinYourFriendProfileViewOpen", { friendId = "FIND_FRIENDS" })
-						IQtResult()
+						IQuResult()
 					end
 				} else nil
 				local Tiles = {}
@@ -869209,7 +869233,7 @@ return table.freeze({
 						PaddingLeft = UDim.new(0, Offset),
 						PaddingBottom = UDim.new(1, 0)
 					}),
-					TileCarousel = ReactModule.createElement(IQp, {
+					TileCarousel = ReactModule.createElement(IQq, {
 						index = 1,
 						showSeeAll = false,
 						title = UseLocalizationResult.carouselTitle,
@@ -869246,7 +869270,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQw()
+		function Tbl1.iQx()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local RoactModule = require(CorePackages.Packages.Roact)
@@ -869265,12 +869289,12 @@ return table.freeze({
 			local SetCurrentToastMessageFunction = Tbl1.loadModule("dLV").Actions.SetCurrentToastMessage
 			local OmniFeedProps = Tbl1.loadModule("dFr").Modules.Personalization.OmniFeed.OmniFeedProps
 			local EAo = Tbl1.loadModule("eAo")
-			local IQt = Tbl1.loadModule("iQt")
+			local IQu = Tbl1.loadModule("iQu")
 			local LuaSocialLibrariesDepsModule = require(CorePackages.Packages.LuaSocialLibrariesDeps)
 			local GetDeepValueFunction = LuaSocialLibrariesDepsModule.SocialLibraries.config({}).Dictionary.getDeepValue
 			local Llama = LuaSocialLibrariesDepsModule.llama
 			local GetFFlagPYMKAddFriendsEntryFunction = Tbl1.loadModule("vT").getFFlagPYMKAddFriendsEntry
-			local IQx = Tbl1.loadModule("PYMKShowAddFriendsButton_DEV")
+			local IQy = Tbl1.loadModule("PYMKShowAddFriendsButton_DEV")
 			local GAMECAROUSELSIDECOMPACTPADDING = CJm.Constants.GAME_CAROUSEL_SIDE_COMPACT_PADDING
 			local GAMECAROUSELSIDEWIDEPADDING = CJm.Constants.GAME_CAROUSEL_SIDE_WIDE_PADDING
 			local PYMKCarouselEntryPoint = Tbl1.loadModule("cqV").PYMKCarouselEntryPoint
@@ -869284,7 +869308,7 @@ return table.freeze({
 				roactAnalytics = Tbl1.loadModule("evU").RoactAnalytics,
 				eventIngestService = Tbl1.loadModule("evU").AppEventIngestService
 			})(function(p1965)
-				-- upvalues: CryoModule (copy), config (copy), OmniFeedProps (copy), AppPage (copy), ReactModule (copy), UseSelectorFunction (copy), GetDeepValueFunction (copy), UseDispatchFunction (copy), UseNavigationFunction (copy), EAo (copy), IQt (copy), UseContactImporterConfigurationFunction (copy), SetCurrentToastMessageFunction (copy), FFlagLuaAppCompositionAlways (copy), FormFactor (copy), GAMECAROUSELSIDECOMPACTPADDING (copy), GAMECAROUSELSIDEWIDEPADDING (copy), OmniFeedConstants (copy), IQx (copy), RoactModule (copy), Llama (copy), GetFFlagPYMKAddFriendsEntryFunction (copy)
+				-- upvalues: CryoModule (copy), config (copy), OmniFeedProps (copy), AppPage (copy), ReactModule (copy), UseSelectorFunction (copy), GetDeepValueFunction (copy), UseDispatchFunction (copy), UseNavigationFunction (copy), EAo (copy), IQu (copy), UseContactImporterConfigurationFunction (copy), SetCurrentToastMessageFunction (copy), FFlagLuaAppCompositionAlways (copy), FormFactor (copy), GAMECAROUSELSIDECOMPACTPADDING (copy), GAMECAROUSELSIDEWIDEPADDING (copy), OmniFeedConstants (copy), IQy (copy), RoactModule (copy), Llama (copy), GetFFlagPYMKAddFriendsEntryFunction (copy)
 				local JoinResult = CryoModule.Dictionary.join(config, p1965)
 				local AppPage1 = JoinResult[OmniFeedProps.key] and JoinResult[OmniFeedProps.key].appPage or AppPage.Home
 				local FeedItemStartRow = JoinResult[OmniFeedProps.key] and JoinResult[OmniFeedProps.key].feedItemStartRow or nil
@@ -869319,14 +869343,14 @@ return table.freeze({
 					}))
 				end
 				
-				local IQtResult = IQt({
+				local IQuResult = IQu({
 					policyIsEnabled = JoinResult.isContactImporterPolicyEnabled
 				})
 				
-				local function v139300(p1966)
-					-- upvalues: IQtResult (copy), UseNavigationResult (copy), AppPage (upval)
+				local function v139304(p1966)
+					-- upvalues: IQuResult (copy), UseNavigationResult (copy), AppPage (upval)
 					if p1966 then
-						IQtResult()
+						IQuResult()
 						
 						return
 					else
@@ -869347,8 +869371,8 @@ return table.freeze({
 					Size = UDim2.new(1, 0, 1, 0)
 				}, {
 					FriendRecommendationCarouselFeedItem = JoinResult.renderFriendRecommendationCarousel({
-						findFriendsTileEnabled = TopicLayoutData[OmniFeedConstants.TopicLayoutDataKeys.PYMKFindFriendsEnabled] == "true" or (TopicLayoutData[OmniFeedConstants.TopicLayoutDataKeys.PYMKFindFriendsEnabled] == true or IQx()),
-						seeAllTileEnabled = TopicLayoutData[OmniFeedConstants.TopicLayoutDataKeys.PYMKSeeAllEnabled] == "true" or (TopicLayoutData[OmniFeedConstants.TopicLayoutDataKeys.PYMKSeeAllEnabled] == true or IQx()),
+						findFriendsTileEnabled = TopicLayoutData[OmniFeedConstants.TopicLayoutDataKeys.PYMKFindFriendsEnabled] == "true" or (TopicLayoutData[OmniFeedConstants.TopicLayoutDataKeys.PYMKFindFriendsEnabled] == true or IQy()),
+						seeAllTileEnabled = TopicLayoutData[OmniFeedConstants.TopicLayoutDataKeys.PYMKSeeAllEnabled] == "true" or (TopicLayoutData[OmniFeedConstants.TopicLayoutDataKeys.PYMKSeeAllEnabled] == true or IQy()),
 						pageContext = AppPage1,
 						scrollViewPositionChangedSignal = if JoinResult[OmniFeedProps.key] then JoinResult[OmniFeedProps.key].scrollViewPositionChangedSignal else nil,
 						carouselTitle = JoinResult.carouselTitle,
@@ -869361,7 +869385,7 @@ return table.freeze({
 						roactAnalytics = Llama.None,
 						diagService = JoinResult.roactAnalytics.Diag,
 						shouldShowContactImporterBadge = if GetFFlagPYMKAddFriendsEntryFunction() then ShouldShowContactImporterModal else nil,
-						goToAddFriendsPage = if GetFFlagPYMKAddFriendsEntryFunction() then v139300 else function() end,
+						goToAddFriendsPage = if GetFFlagPYMKAddFriendsEntryFunction() then v139304 else function() end,
 						eventIngestService = JoinResult.eventIngestService,
 						sortAnalyticsData = UseMemoResult,
 						appCompositionEnabled = AppCompositionEnabled
@@ -869379,12 +869403,12 @@ return table.freeze({
 			return v655
 		end
 		
-		function Tbl1.iQv()
+		function Tbl1.iQw()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iQw")
+			return Tbl1.loadModule("iQx")
 		end
 		
-		function Tbl1.iQz()
+		function Tbl1.iQA()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -869567,12 +869591,12 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQy()
+		function Tbl1.iQz()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iQz")
+			return Tbl1.loadModule("iQA")
 		end
 		
-		function Tbl1.iQB()
+		function Tbl1.iQC()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("bJE"))
 		end
@@ -869601,7 +869625,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQC()
+		function Tbl1.iQD()
 			-- upvalues: Tbl1 (ref)
 			local IXPService = game:GetService("IXPService")
 			local CorePackages = game:GetService("CorePackages")
@@ -869633,13 +869657,13 @@ return table.freeze({
 			local FOR = Tbl1.loadModule("fOR")
 			local Hqm = Tbl1.loadModule("hqm")
 			local Hql = Tbl1.loadModule("hql")
-			local IQk = Tbl1.loadModule("iQk")
+			local IQl = Tbl1.loadModule("iQl")
 			local EntryPoints = Tbl1.loadModule("cFx").Analytics.EntryPoints
 			local IpW = Tbl1.loadModule("ipW")
 			local IpX = Tbl1.loadModule("EnableHomePageEmailUpsellCard")
-			local IQD = Tbl1.loadModule("EnableUpdateAddPhoneDescriptionTextExperimentRelease1")
-			local IQE = Tbl1.loadModule("RemovePhoneUpsellWebview")
-			local IQF = Tbl1.loadModule("RemoveDiscoverabilityModal")
+			local IQE = Tbl1.loadModule("EnableUpdateAddPhoneDescriptionTextExperimentRelease1")
+			local IQF = Tbl1.loadModule("RemovePhoneUpsellWebview")
+			local IQG = Tbl1.loadModule("RemoveDiscoverabilityModal")
 			local Ebp = Tbl1.loadModule("EnableVoiceTrialUpsellCard")
 			local FixBannerButtonSize = game:DefineFastFlag("FixBannerButtonSize", false)
 			local FFlagHomePhoneVerificationUpsellNewCopy = Tbl1.loadModule("vT").FFlagHomePhoneVerificationUpsellNewCopy
@@ -869651,7 +869675,7 @@ return table.freeze({
 			local function noOpt() end
 			
 			return function(p1965)
-				-- upvalues: IpW (copy), Ebp (copy), UseRoactServiceFunction (copy), GRV (copy), UseEffectFunction (copy), UseUserExperimentFunction (copy), AppUserLayers (copy), UseStyleFunction (copy), IQF (copy), IQk (copy), UseLocalizationFunction (copy), UseSelectorFunction (copy), UseDispatchFunction (copy), SetHomePageUpsellCardVariationFunction (copy), Hqm (copy), Hql (copy), noOpt (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), NavigateBackFunction (copy), FOR (copy), IXPService (copy), FFlagHomePhoneVerificationUpsellNewCopy (copy), IQD (copy), IQE (copy), EntryPoints (copy), AppPage (copy), IconsGraphicPasscodeLarge (copy), IpX (copy), IconsControlsMicrophone (copy), IconsControlsHeadphone (copy), VoiceChatHelpUrl (copy), FormFactor (copy), GetTextSizeFunction (copy), RoactModule (copy), ImageSetLabel (copy), NormalizeFontFaceFunction (copy), ImD (copy), Button (copy), ButtonType (copy), FixBannerButtonSize (copy)
+				-- upvalues: IpW (copy), Ebp (copy), UseRoactServiceFunction (copy), GRV (copy), UseEffectFunction (copy), UseUserExperimentFunction (copy), AppUserLayers (copy), UseStyleFunction (copy), IQG (copy), IQl (copy), UseLocalizationFunction (copy), UseSelectorFunction (copy), UseDispatchFunction (copy), SetHomePageUpsellCardVariationFunction (copy), Hqm (copy), Hql (copy), noOpt (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), NavigateBackFunction (copy), FOR (copy), IXPService (copy), FFlagHomePhoneVerificationUpsellNewCopy (copy), IQE (copy), IQF (copy), EntryPoints (copy), AppPage (copy), IconsGraphicPasscodeLarge (copy), IpX (copy), IconsControlsMicrophone (copy), IconsControlsHeadphone (copy), VoiceChatHelpUrl (copy), FormFactor (copy), GetTextSizeFunction (copy), RoactModule (copy), ImageSetLabel (copy), NormalizeFontFaceFunction (copy), ImD (copy), Button (copy), ButtonType (copy), FixBannerButtonSize (copy)
 				local v655 = "phone"
 				local ContactMethodPhoneNumberEmailHorizontalLayout = ""
 				local TitleTextOverride = nil
@@ -869682,7 +869706,7 @@ return table.freeze({
 					return v656.ShouldUseLuaPhoneVerificationFlow, v656.ShouldUseUpdatedPhoneVerificationText
 				end)
 				local UseStyleResult = UseStyleFunction()
-				local IQkResult = if IQF() then nil else IQk()
+				local IQlResult = if IQG() then nil else IQl()
 				local UseLocalizationResult = UseLocalizationFunction({
 					addButtonText = "Feature.ContactMethodUpsell.Action.AddPhoneNumber",
 					bodyText = "Feature.ContactMethodUpsell.Label.RecoverYourAccount",
@@ -869757,7 +869781,7 @@ return table.freeze({
 				local ScaledBaseSize1 = UseStyleResult.Font.BaseSize * UseStyleResult.Font.CaptionBody.RelativeSize
 				local Top = Enum.VerticalAlignment.Top
 				local Horizontal = Enum.FillDirection.Horizontal
-				local Offset = 10
+				local Offset2 = 10
 				local LayoutOrder = 1
 				local LayoutOrder1 = 2
 				
@@ -869778,31 +869802,31 @@ return table.freeze({
 				local AddPhoneDescriptionKey = "Feature.VerificationUpsell.Description.VerificationCodeSmsFeesMayApply"
 				
 				local function OnActivated1()
-					-- upvalues: UseRoactServiceResult (copy), FOR (upval), v655 (ref), IXPService (upval), AppUserLayers (upval), FFlagHomePhoneVerificationUpsellNewCopy (upval), AddPhoneDescriptionKey (ref), IQD (upval), UseUserExperimentResult2 (copy), ContactMethodPhoneNumberEmailHorizontalLayout (ref), IpW (upval), IQE (upval), IQF (upval), UseDispatchResult (copy), SetHomePageUpsellCardVariationFunction (upval), IQkResult (copy), noOpt (upval), EntryPoints (upval), Hql (upval), UseUserExperimentResult (copy), AppPage (upval), OnSuccessCallback (copy), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), NavigateDownFunction (upval)
+					-- upvalues: UseRoactServiceResult (copy), FOR (upval), v655 (ref), IXPService (upval), AppUserLayers (upval), FFlagHomePhoneVerificationUpsellNewCopy (upval), AddPhoneDescriptionKey (ref), IQE (upval), UseUserExperimentResult2 (copy), ContactMethodPhoneNumberEmailHorizontalLayout (ref), IpW (upval), IQF (upval), IQG (upval), UseDispatchResult (copy), SetHomePageUpsellCardVariationFunction (upval), IQlResult (copy), noOpt (upval), EntryPoints (upval), Hql (upval), UseUserExperimentResult (copy), AppPage (upval), OnSuccessCallback (copy), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), NavigateDownFunction (upval)
 					UseRoactServiceResult.reportButtonClickedWithSectionAndOrigin(FOR.Context.HomepageUpsellCard, FOR.Button.Phone, v655, "homepage")
 					IXPService:LogUserLayerExposure(AppUserLayers.PhoneVerificationEntryLayer)
 					
 					if FFlagHomePhoneVerificationUpsellNewCopy then
 						AddPhoneDescriptionKey = "Feature.AccountSettings.Description.AddPhoneNumber"
-					elseif IQD() and UseUserExperimentResult2 then
+					elseif IQE() and UseUserExperimentResult2 then
 						AddPhoneDescriptionKey = "Feature.VerificationUpsell.Description.AddPhoneBody"
 					end
 					local IsContactMethodPhoneNumberEmailHorizontalLayoutMatch = ContactMethodPhoneNumberEmailHorizontalLayout == IpW.ContactMethodPhoneNumberVoiceOptIn or nil
 					
-					if IQE() then
+					if IQF() then
 						local _ = UseDispatchResult(Hql({
 							eventContext = "verificationUpsell",
 							origin = "homepage",
 							shouldAutofillAndroidPhoneNumberAtLaunch = true,
 							onSuccess = function()
-								-- upvalues: IQF (upval), UseDispatchResult (upval), SetHomePageUpsellCardVariationFunction (upval), IQkResult (upval), noOpt (upval), EntryPoints (upval)
-								if IQF() then
+								-- upvalues: IQG (upval), UseDispatchResult (upval), SetHomePageUpsellCardVariationFunction (upval), IQlResult (upval), noOpt (upval), EntryPoints (upval)
+								if IQG() then
 									local _ = UseDispatchResult(SetHomePageUpsellCardVariationFunction("", "", ""))
 									
 									return
 								else
 									local _ = UseDispatchResult(SetHomePageUpsellCardVariationFunction("", "", ""))
-									IQkResult({
+									IQlResult({
 										isStandaloneDiscoverabilityModal = true,
 										navigateOnActivated = noOpt,
 										entryPoint = EntryPoints.HomePage
@@ -869822,14 +869846,14 @@ return table.freeze({
 							origin = "homepage",
 							shouldAutofillAndroidPhoneNumberAtLaunch = true,
 							onSuccess = function()
-								-- upvalues: IQF (upval), UseDispatchResult (upval), SetHomePageUpsellCardVariationFunction (upval), IQkResult (upval), noOpt (upval), EntryPoints (upval)
-								if IQF() then
+								-- upvalues: IQG (upval), UseDispatchResult (upval), SetHomePageUpsellCardVariationFunction (upval), IQlResult (upval), noOpt (upval), EntryPoints (upval)
+								if IQG() then
 									local _ = UseDispatchResult(SetHomePageUpsellCardVariationFunction("", "", ""))
 									
 									return
 								else
 									local _ = UseDispatchResult(SetHomePageUpsellCardVariationFunction("", "", ""))
-									IQkResult({
+									IQlResult({
 										isStandaloneDiscoverabilityModal = true,
 										navigateOnActivated = noOpt,
 										entryPoint = EntryPoints.HomePage
@@ -869938,20 +869962,20 @@ return table.freeze({
 				local _UDim2 = UDim2.new(1, 0, 0, 0)
 				local _UDim2_1 = UDim2.new(1, 0, 0, 28)
 				local _UDim2_2 = UDim2.new(0.5, 0, 0, 28)
+				local Offset = 12
 				local Offset1 = 12
-				local Offset2 = 12
 				local Vertical = Enum.FillDirection.Vertical
 				local _UDim2_3 = UDim2.new(1, -25, 0, 0)
 				local AddEmail1 = if IpX() then UseLocalizationResult.addEmail else nil
 				
 				if UseSelectorResult == FormFactor.WIDE then
-					Offset1 = 12
+					Offset = 12
 					Vertical = Enum.FillDirection.Horizontal
 					_UDim2_2 = UDim2.new(1, 0, 0, 28)
-					Offset2 = 20
+					Offset1 = 20
 					Top = Enum.VerticalAlignment.Center
 					Horizontal = Enum.FillDirection.Vertical
-					Offset = 0
+					Offset2 = 0
 					LayoutOrder = 2
 					LayoutOrder1 = 1
 					UseLocalizationResult.addEmail = UseLocalizationResult.addEmailInstead
@@ -869973,7 +869997,7 @@ return table.freeze({
 						SortOrder = Enum.SortOrder.LayoutOrder,
 						FillDirection = Vertical,
 						VerticalAlignment = Enum.VerticalAlignment.Center,
-						Padding = UDim.new(0, Offset1)
+						Padding = UDim.new(0, Offset)
 					}),
 					UICorner = RoactModule.createElement("UICorner", { CornerRadius = UDim.new(0, 12) }),
 					UIStroke = RoactModule.createElement("UIStroke", {
@@ -869983,7 +870007,7 @@ return table.freeze({
 					}),
 					UIPadding = RoactModule.createElement("UIPadding", {
 						PaddingLeft = UDim.new(0, 12),
-						PaddingRight = UDim.new(0, Offset2),
+						PaddingRight = UDim.new(0, Offset1),
 						PaddingTop = UDim.new(0, 12),
 						PaddingBottom = UDim.new(0, 12)
 					}),
@@ -870061,7 +870085,7 @@ return table.freeze({
 							VerticalAlignment = Enum.VerticalAlignment.Center,
 							Padding = UDim.new(0, 10)
 						}),
-						UIPadding = RoactModule.createElement("UIPadding", { PaddingRight = UDim.new(0, Offset) }),
+						UIPadding = RoactModule.createElement("UIPadding", { PaddingRight = UDim.new(0, Offset2) }),
 						HorizontalCallToActionButton = RoactModule.createElement(ImD, {
 							BackgroundTransparency = 0,
 							testId = "discovery-home-upsell-email-cta",
@@ -870151,7 +870175,7 @@ return table.freeze({
 							VerticalAlignment = Enum.VerticalAlignment.Center,
 							Padding = UDim.new(0, 10)
 						}),
-						UIPadding = RoactModule.createElement("UIPadding", { PaddingRight = UDim.new(0, Offset) }),
+						UIPadding = RoactModule.createElement("UIPadding", { PaddingRight = UDim.new(0, Offset2) }),
 						HorizontalCallToActionButton = RoactModule.createElement(Button, {
 							layoutOrder = 1,
 							fontStyle = "CaptionHeader",
@@ -870167,7 +870191,7 @@ return table.freeze({
 						Size = _UDim2_1,
 						AutomaticSize = Enum.AutomaticSize.Y
 					}, {
-						UIPadding = RoactModule.createElement("UIPadding", { PaddingRight = UDim.new(0, Offset) }),
+						UIPadding = RoactModule.createElement("UIPadding", { PaddingRight = UDim.new(0, Offset2) }),
 						VerticalLayout = RoactModule.createElement("UIListLayout", {
 							SortOrder = Enum.SortOrder.LayoutOrder,
 							FillDirection = Horizontal,
@@ -870195,7 +870219,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQA()
+		function Tbl1.iQB()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -870215,11 +870239,11 @@ return table.freeze({
 			local OmniFeedProps = Modules.Personalization.OmniFeed.OmniFeedProps
 			local RoactNetworking = Tbl1.loadModule("evU").RoactNetworking
 			local UseRoactServiceFunction = Tbl1.loadModule("eAk").useRoactService
-			local IQB = Tbl1.loadModule("iQB")
-			local FFlagTestDeviceForFAEUpsell = IQB.FFlagTestDeviceForFAEUpsell
-			local DeviceMeetsRequirementsForFAEFunction = IQB.deviceMeetsRequirementsForFAE
-			local UsePageSideMarginFunction = Tbl1.loadModule("eAl").usePageSideMargin
 			local IQC = Tbl1.loadModule("iQC")
+			local FFlagTestDeviceForFAEUpsell = IQC.FFlagTestDeviceForFAEUpsell
+			local DeviceMeetsRequirementsForFAEFunction = IQC.deviceMeetsRequirementsForFAE
+			local UsePageSideMarginFunction = Tbl1.loadModule("eAl").usePageSideMargin
+			local IQD = Tbl1.loadModule("iQD")
 			local FormFactor = Tbl1.loadModule("dSd").Enums.FormFactor
 			local UpsellBanner = FSm.UpsellBanner
 			local CreateBannerConfigFromUpsellCardVariationFunction = FSm.Utils.createBannerConfigFromUpsellCardVariation
@@ -870237,7 +870261,7 @@ return table.freeze({
 			local GAMECAROUSELSIDEWIDEPADDING = CJm.Constants.GAME_CAROUSEL_SIDE_WIDE_PADDING
 			
 			return function(p1965)
-				-- upvalues: FFlagLuaAppCompositionAlways (copy), OmniFeedProps (copy), UseSelectorFunction (copy), UseAppPolicyFunction (copy), ReactModule (copy), FFlagAgeBasedUXHomepageVerificationBannerLockIcon (copy), FFlagAgeBasedUXHomepageVerificationBannerGreyButton (copy), FoundationModule (copy), UseDispatchFunction (copy), UseSocialUpsellOverlayControllerFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), StartFacialAgeEstimationFunction (copy), SocialUpsellType (copy), UpsellEntrySurfaceType (copy), FSm (copy), UpsellComponent (copy), PostHomePageContactMethodModuleVariationDismissFunction (copy), UseStyleFunction (copy), UseResponsiveLayoutFunction (copy), FormFactor (copy), GAMECAROUSELSIDECOMPACTPADDING (copy), GAMECAROUSELSIDEWIDEPADDING (copy), UsePageSideMarginFunction (copy), FFlagTestDeviceForFAEUpsell (copy), DeviceMeetsRequirementsForFAEFunction (copy), RoactModule (copy), IQC (copy), IsSubjectToDesktopPoliciesFunction (copy), IsVRAppBuildFunction (copy), UpsellBanner (copy), CreateBannerConfigFromUpsellCardVariationFunction (copy)
+				-- upvalues: FFlagLuaAppCompositionAlways (copy), OmniFeedProps (copy), UseSelectorFunction (copy), UseAppPolicyFunction (copy), ReactModule (copy), FFlagAgeBasedUXHomepageVerificationBannerLockIcon (copy), FFlagAgeBasedUXHomepageVerificationBannerGreyButton (copy), FoundationModule (copy), UseDispatchFunction (copy), UseSocialUpsellOverlayControllerFunction (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), StartFacialAgeEstimationFunction (copy), SocialUpsellType (copy), UpsellEntrySurfaceType (copy), FSm (copy), UpsellComponent (copy), PostHomePageContactMethodModuleVariationDismissFunction (copy), UseStyleFunction (copy), UseResponsiveLayoutFunction (copy), FormFactor (copy), GAMECAROUSELSIDECOMPACTPADDING (copy), GAMECAROUSELSIDEWIDEPADDING (copy), UsePageSideMarginFunction (copy), FFlagTestDeviceForFAEUpsell (copy), DeviceMeetsRequirementsForFAEFunction (copy), RoactModule (copy), IQD (copy), IsSubjectToDesktopPoliciesFunction (copy), IsVRAppBuildFunction (copy), UpsellBanner (copy), CreateBannerConfigFromUpsellCardVariationFunction (copy)
 				local AppCompositionEnabled = if FFlagLuaAppCompositionAlways then true else p1965[OmniFeedProps.key].appCompositionEnabled
 				local UseSelectorResult = UseSelectorFunction(function(p1966)
 					return p1966.HomePageUpsellCardVariation
@@ -870307,7 +870331,7 @@ return table.freeze({
 						PaddingRight = if AppCompositionEnabled then nil else UDim.new(0, Margin1),
 						PaddingTop = UDim.new(0, 1)
 					}),
-					HomePageUpsellCard = if UpsellCardV2Config then nil else RoactModule.createElement(IQC, {
+					HomePageUpsellCard = if UpsellCardV2Config then nil else RoactModule.createElement(IQD, {
 						upsellCardVariation = UseSelectorResult,
 						isCentered = IsSubjectToDesktopPoliciesFunction() or IsVRAppBuildFunction()
 					}),
@@ -870323,12 +870347,12 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQI()
+		function Tbl1.iQJ()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("dfY"))
 		end
 		
-		function Tbl1.iQH()
+		function Tbl1.iQI()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local UseCollectionImpressionsSignalFunction = Tbl1.loadModule("eAl").useCollectionImpressionsSignal
@@ -870349,7 +870373,7 @@ return table.freeze({
 			local EAj = Tbl1.loadModule("eAj")
 			local GetTextSizeFunction = EAj.GetTextSize
 			local UseDesignTokensFunction = EAj.useDesignTokens
-			local VariableItemWidthCarousel = Tbl1.loadModule("iQI").VariableItemWidthCarousel
+			local VariableItemWidthCarousel = Tbl1.loadModule("iQJ").VariableItemWidthCarousel
 			local UseRoactServiceFunction = Tbl1.loadModule("eAk").useRoactService
 			local SearchTypes = Tbl1.loadModule("dLI").SearchTypes
 			local Modules = Tbl1.loadModule("dFr").Modules
@@ -870363,7 +870387,7 @@ return table.freeze({
 			local FFlagLuaAppSearchPillPersonalizedRecommendationsEntryPoint = Tbl1.loadModule("vT").FFlagLuaAppSearchPillPersonalizedRecommendationsEntryPoint
 			local GAMECAROUSELSIDECOMPACTPADDING = Tbl1.loadModule("cJm").Constants.GAME_CAROUSEL_SIDE_COMPACT_PADDING
 			
-			function LUAUWEAVE_MODULE_GLOBALS_iQH_SearchPillCarousel(p1965)
+			function LUAUWEAVE_MODULE_GLOBALS_iQI_SearchPillCarousel(p1965)
 				-- upvalues: AppUserLayers (copy), UseUserExperimentFunction (copy), UseDesignTokensFunction (copy), UseDispatchFunction (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), UseNavigationFunction (copy), RoactNetworking (copy), AppSessionService (copy), UseSelectorFunction (copy), FormFactor (copy), FFlagLuaAppSearchPillPersonalizedRecommendationsEntryPoint (copy), UsePersonalizedRecommendationsMenuItemsFunction (copy), SearchConstants (copy), ReactModule (copy), UseCollectionImpressionsSignalFunction (copy), FNa (copy), FNr (copy), SearchTypes (copy), QuerySuggestionClickedFunction (copy), QueryImpressionsEventFunction (copy), GetTextSizeFunction (copy), SearchPill (copy), VariableItemWidthCarousel (copy), GAMECAROUSELSIDECOMPACTPADDING (copy), FIntSearchLandingPageSideMargin (copy), FrameBoundsImpressionsTracker (copy)
 				local UseUserExperimentResult = UseUserExperimentFunction({ AppUserLayers.SearchAutocompleteLayer }, function(p1966)
 					-- upvalues: AppUserLayers (upval)
@@ -870525,10 +870549,10 @@ return table.freeze({
 				})
 			end
 			
-			return LUAUWEAVE_MODULE_GLOBALS_iQH_SearchPillCarousel
+			return LUAUWEAVE_MODULE_GLOBALS_iQI_SearchPillCarousel
 		end
 		
-		function Tbl1.iQG()
+		function Tbl1.iQH()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
 			local OmniFeedConstants = Tbl1.loadModule("cJm").OmniFeedConstants
@@ -870536,11 +870560,11 @@ return table.freeze({
 			local TopicInfosReducer = Tbl1.loadModule("dOW").TopicInfosReducer
 			local TopicContentsReducer = Tbl1.loadModule("dOU").TopicContentsReducer
 			local OmniFeedProps = Tbl1.loadModule("dFr").Modules.Personalization.OmniFeed.OmniFeedProps
-			local IQH = Tbl1.loadModule("iQH")
+			local IQI = Tbl1.loadModule("iQI")
 			local FFlagLuaAppSearchPillPersonalizedRecommendationsEntryPoint = Tbl1.loadModule("vT").FFlagLuaAppSearchPillPersonalizedRecommendationsEntryPoint
 			
-			function LUAUWEAVE_MODULE_GLOBALS_iQG_SearchPillCarouselFeedItem(TreatmentProps)
-				-- upvalues: OmniFeedProps (copy), UseSelectorFunction (copy), TopicInfosReducer (copy), TopicContentsReducer (copy), FFlagLuaAppSearchPillPersonalizedRecommendationsEntryPoint (copy), OmniFeedConstants (copy), ReactModule (copy), IQH (copy)
+			function LUAUWEAVE_MODULE_GLOBALS_iQH_SearchPillCarouselFeedItem(TreatmentProps)
+				-- upvalues: OmniFeedProps (copy), UseSelectorFunction (copy), TopicInfosReducer (copy), TopicContentsReducer (copy), FFlagLuaAppSearchPillPersonalizedRecommendationsEntryPoint (copy), OmniFeedConstants (copy), ReactModule (copy), IQI (copy)
 				local TreatmentProp = TreatmentProps[OmniFeedProps.key]
 				local AppPage = TreatmentProp.appPage
 				local UseSelectorResult = UseSelectorFunction(function(p1965)
@@ -870606,7 +870630,7 @@ return table.freeze({
 						v655 = TopicLayout
 					end
 				end
-				return ReactModule.createElement(IQH, {
+				return ReactModule.createElement(IQI, {
 					entries = Entries,
 					headerText = DisplayName,
 					pageContext = AppPage,
@@ -870618,10 +870642,10 @@ return table.freeze({
 				})
 			end
 			
-			return LUAUWEAVE_MODULE_GLOBALS_iQG_SearchPillCarouselFeedItem
+			return LUAUWEAVE_MODULE_GLOBALS_iQH_SearchPillCarouselFeedItem
 		end
 		
-		function Tbl1.iQJ()
+		function Tbl1.iQK()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -870665,7 +870689,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQh()
+		function Tbl1.iQi()
 			-- upvalues: Tbl1 (ref)
 			local IsSubjectToDesktopPoliciesFunction = Tbl1.loadModule("vT").isSubjectToDesktopPolicies
 			local DQf = Tbl1.loadModule("dQf")
@@ -870679,30 +870703,30 @@ return table.freeze({
 			local SearchGameGridFeedItem = Modules.Personalization.OmniFeed.FeedItems.SearchGameGridFeedItem
 			local SearchTextFeedItem = Modules.Personalization.OmniFeed.FeedItems.SearchTextFeedItem
 			local GameFiltersFeedItem = Modules.Personalization.OmniFeed.FeedItems.GameFiltersFeedItem
-			local IQi = Tbl1.loadModule("iQi")
-			local IQm = Tbl1.loadModule("iQm")
-			local IQo = Tbl1.loadModule("iQo")
-			local IQv = Tbl1.loadModule("iQv")
-			local IQy = Tbl1.loadModule("iQy")
-			local IQA = Tbl1.loadModule("iQA")
-			local IQG = Tbl1.loadModule("iQG")
-			local IQJ = Tbl1.loadModule("iQJ")
+			local IQj = Tbl1.loadModule("iQj")
+			local IQn = Tbl1.loadModule("iQn")
+			local IQp = Tbl1.loadModule("iQp")
+			local IQw = Tbl1.loadModule("iQw")
+			local IQz = Tbl1.loadModule("iQz")
+			local IQB = Tbl1.loadModule("iQB")
+			local IQH = Tbl1.loadModule("iQH")
+			local IQK = Tbl1.loadModule("iQK")
 			local FFlagEnableTopSongsSort = Tbl1.loadModule("vT").FFlagEnableTopSongsSort
 			local FFlagHomePagePromptsHandlerEnabled = Tbl1.loadModule("vT").FFlagHomePagePromptsHandlerEnabled
 			local IsVRAppBuildFunction = Tbl1.loadModule("ckb").IsVRAppBuild
 			
 			local function GetComponent(AvatarCarousel)
-				-- upvalues: OmniFeedTypes (copy), GameCarouselFeedItem (copy), FFlagEnableTopSongsSort (copy), SongCarouselFeedItem (copy), IsSubjectToDesktopPoliciesFunction (copy), IsVRAppBuildFunction (copy), IQi (copy), IQo (copy), IQm (copy), SduiOmniFeedItem (copy), SduiV2OmniFeedItem (copy), IQv (copy), HomeGameGridFlexFeedItem (copy), SearchGameGridFeedItem (copy), SearchTextFeedItem (copy), IQA (copy), FFlagHomePagePromptsHandlerEnabled (copy), IQJ (copy), IQy (copy), GameFiltersFeedItem (copy), IQG (copy)
+				-- upvalues: OmniFeedTypes (copy), GameCarouselFeedItem (copy), FFlagEnableTopSongsSort (copy), SongCarouselFeedItem (copy), IsSubjectToDesktopPoliciesFunction (copy), IsVRAppBuildFunction (copy), IQj (copy), IQp (copy), IQn (copy), SduiOmniFeedItem (copy), SduiV2OmniFeedItem (copy), IQw (copy), HomeGameGridFlexFeedItem (copy), SearchGameGridFeedItem (copy), SearchTextFeedItem (copy), IQB (copy), FFlagHomePagePromptsHandlerEnabled (copy), IQK (copy), IQz (copy), GameFiltersFeedItem (copy), IQH (copy)
 				if AvatarCarousel == OmniFeedTypes.Carousel then
 					return GameCarouselFeedItem
 				elseif FFlagEnableTopSongsSort and AvatarCarousel == OmniFeedTypes.SongCarousel then
 					return SongCarouselFeedItem
 				elseif AvatarCarousel == OmniFeedTypes.UserInfo then
-					return if (IsSubjectToDesktopPoliciesFunction() or IsVRAppBuildFunction()) and not _G.__TESTEZ_RUNNING_TEST__ then nil else IQi
+					return if (IsSubjectToDesktopPoliciesFunction() or IsVRAppBuildFunction()) and not _G.__TESTEZ_RUNNING_TEST__ then nil else IQj
 				elseif AvatarCarousel == OmniFeedTypes.JoinYourFriendsCarousel then
-					return IQo
+					return IQp
 				elseif AvatarCarousel == OmniFeedTypes.FriendCarousel then
-					return IQm
+					return IQn
 				elseif AvatarCarousel == OmniFeedTypes.AvatarCarousel then
 					warn("AvatarCarousel is not currently supported on the client")
 					
@@ -870712,7 +870736,7 @@ return table.freeze({
 				elseif AvatarCarousel == OmniFeedTypes.ServerDrivenUiV2 then
 					return SduiV2OmniFeedItem
 				elseif AvatarCarousel == OmniFeedTypes.FriendRecommendationCarousel then
-					return IQv
+					return IQw
 				elseif AvatarCarousel == OmniFeedTypes.HomeGameGrid then
 					return HomeGameGridFlexFeedItem
 				elseif AvatarCarousel == OmniFeedTypes.GenreExplorer then
@@ -870724,15 +870748,15 @@ return table.freeze({
 				elseif AvatarCarousel == OmniFeedTypes.SearchText then
 					return SearchTextFeedItem
 				elseif AvatarCarousel == OmniFeedTypes.UpsellCard then
-					return IQA
+					return IQB
 				elseif FFlagHomePagePromptsHandlerEnabled and AvatarCarousel == OmniFeedTypes.Prompts then
-					return IQJ
+					return IQK
 				elseif AvatarCarousel == OmniFeedTypes.UserSearchGrid then
-					return IQy
+					return IQz
 				elseif AvatarCarousel == OmniFeedTypes.Pills then
 					return GameFiltersFeedItem
 				elseif AvatarCarousel == OmniFeedTypes.SearchPillCarousel then
-					return IQG
+					return IQH
 				else
 					warn("Unmapped omni feed item type: " .. tostring(AvatarCarousel))
 					
@@ -870749,21 +870773,21 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iQg()
+		function Tbl1.iQh()
 			-- upvalues: Tbl1 (ref)
 			local OmniFeedService = Tbl1.loadModule("dQk").OmniFeedService
-			local IQh = Tbl1.loadModule("iQh")
+			local IQi = Tbl1.loadModule("iQi")
 			
 			return function()
-				-- upvalues: OmniFeedService (copy), IQh (copy)
+				-- upvalues: OmniFeedService (copy), IQi (copy)
 				local GetResult = OmniFeedService.get()
-				GetResult:initialize(IQh)
+				GetResult:initialize(IQi)
 				
 				return GetResult
 			end
 		end
 		
-		function Tbl1.iQN()
+		function Tbl1.iQO()
 			-- upvalues: Tbl1 (ref)
 			local Cnq = Tbl1.loadModule("cnq")
 			
@@ -870804,60 +870828,60 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQM()
+		function Tbl1.iQN()
 			-- upvalues: Tbl1 (ref)
-			local IQN = Tbl1.loadModule("iQN")
+			local IQO = Tbl1.loadModule("iQO")
 			local Cof = Tbl1.loadModule("cof")
 			
 			return function(p1965)
-				-- upvalues: Cof (copy), IQN (copy)
-				return Cof(IQN(p1965))
+				-- upvalues: Cof (copy), IQO (copy)
+				return Cof(IQO(p1965))
 			end
 		end
 		
-		function Tbl1.iQP()
+		function Tbl1.iQQ()
 			return function(p1965)
 				return if p1965.isPreviewable == nil then p1965.is_previewable ~= nil and p1965.is_previewable else p1965.isPreviewable
 			end
 		end
 		
-		function Tbl1.iQO()
+		function Tbl1.iQP()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.loadModule("cnd")
 			local _ = Tbl1.loadModule("cnk")
-			local _ = Tbl1.loadModule("iQN")
-			local _ = Tbl1.loadModule("iQP")
+			local _ = Tbl1.loadModule("iQO")
+			local _ = Tbl1.loadModule("iQQ")
 			
 			return {}
 		end
 		
-		function Tbl1.iQQ()
+		function Tbl1.iQR()
 			-- upvalues: Tbl1 (ref)
-			local _ = Tbl1.loadModule("iQO")
-			local IQN = Tbl1.loadModule("iQN")
+			local _ = Tbl1.loadModule("iQP")
+			local IQO = Tbl1.loadModule("iQO")
 			local Cof = Tbl1.loadModule("cof")
-			local IQP = Tbl1.loadModule("iQP")
+			local IQQ = Tbl1.loadModule("iQQ")
 			
 			return function(List, p1965)
-				-- upvalues: IQP (copy), IQN (copy), Cof (copy)
+				-- upvalues: IQQ (copy), IQO (copy), Cof (copy)
 				local v656 = nil
 				local v657 = p1965
 				
 				for _, value in List do
-					local v658: boolean = value == nil or not IQP(value)
-					local IQNResult = nil
+					local v658: boolean = value == nil or not IQQ(value)
+					local IQOResult = nil
 					local CofResult = nil
 					
 					if not v658 then
-						IQNResult = IQN(value)
-						CofResult = Cof(IQNResult)
+						IQOResult = IQO(value)
+						CofResult = Cof(IQOResult)
 						v658 = CofResult == nil or v657 >= CofResult
 					end
 					if not v658 then
 						v657 = CofResult
 						v656 = {
 							messageId = value.id,
-							sentDateTime = IQNResult,
+							sentDateTime = IQOResult,
 							sentUnixSeconds = CofResult
 						}
 					end
@@ -870866,36 +870890,17 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQR()
-			-- upvalues: Tbl1 (ref)
-			local _ = Tbl1.loadModule("iQO")
-			local IQN = Tbl1.loadModule("iQN")
-			local Cot = Tbl1.loadModule("cot")
-			local IQP = Tbl1.loadModule("iQP")
-			
-			return function(List, p1965): boolean
-				-- upvalues: IQP (copy), Cot (copy), IQN (copy)
-				for _, value in List do
-					if value ~= nil and IQP(value) and p1965 < (Cot(IQN(value)) or 0) then
-						return true
-					end
-				end
-				return false
-			end
-		end
-		
 		function Tbl1.iQS()
 			-- upvalues: Tbl1 (ref)
-			local _ = Tbl1.loadModule("iQO")
-			local IQM = Tbl1.loadModule("iQM")
+			local _ = Tbl1.loadModule("iQP")
+			local IQO = Tbl1.loadModule("iQO")
+			local Cot = Tbl1.loadModule("cot")
+			local IQQ = Tbl1.loadModule("iQQ")
 			
-			return function(List, p1965, p1966): boolean
-				-- upvalues: IQM (copy)
+			return function(List, p1965): boolean
+				-- upvalues: IQQ (copy), Cot (copy), IQO (copy)
 				for _, value in List do
-					local IQMResult = IQM(value)
-					local SenderUserId = value.sender_user_id or value.senderTargetId
-					
-					if IQMResult ~= nil and p1965 < IQMResult and SenderUserId ~= nil and tostring(SenderUserId) ~= p1966 and value.is_badgeable == true then
+					if value ~= nil and IQQ(value) and p1965 < (Cot(IQO(value)) or 0) then
 						return true
 					end
 				end
@@ -870903,7 +870908,26 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQL()
+		function Tbl1.iQT()
+			-- upvalues: Tbl1 (ref)
+			local _ = Tbl1.loadModule("iQP")
+			local IQN = Tbl1.loadModule("iQN")
+			
+			return function(List, p1965, p1966): boolean
+				-- upvalues: IQN (copy)
+				for _, value in List do
+					local IQNResult = IQN(value)
+					local SenderUserId = value.sender_user_id or value.senderTargetId
+					
+					if IQNResult ~= nil and p1965 < IQNResult and SenderUserId ~= nil and tostring(SenderUserId) ~= p1966 and value.is_badgeable == true then
+						return true
+					end
+				end
+				return false
+			end
+		end
+		
+		function Tbl1.iQM()
 			-- upvalues: Tbl1 (ref)
 			local Players = game:GetService("Players")
 			local Cko = Tbl1.loadModule("cko")
@@ -870922,13 +870946,13 @@ return table.freeze({
 			local HUx = Tbl1.loadModule("hUx")
 			local Cow = Tbl1.loadModule("cow")
 			local Coy = Tbl1.loadModule("coy")
-			local IQM = Tbl1.loadModule("iQM")
+			local IQN = Tbl1.loadModule("iQN")
 			local Cot = Tbl1.loadModule("cot")
 			local Cof = Tbl1.loadModule("cof")
-			local _ = Tbl1.loadModule("iQO")
-			local IQQ = Tbl1.loadModule("iQQ")
+			local _ = Tbl1.loadModule("iQP")
 			local IQR = Tbl1.loadModule("iQR")
 			local IQS = Tbl1.loadModule("iQS")
+			local IQT = Tbl1.loadModule("iQT")
 			local CoU = Tbl1.loadModule("coU")
 			local HRq = Tbl1.loadModule("AppChatConversationLoadRetry")
 			local CoR = Tbl1.loadModule("coR")
@@ -871049,7 +871073,7 @@ return table.freeze({
 			end
 			
 			local function getNewestMessageUnixSeconds(p1966)
-				-- upvalues: Cnh (copy), Cki (copy), Cnx (copy), IQM (copy)
+				-- upvalues: Cnh (copy), Cki (copy), Cnx (copy), IQN (copy)
 				if p1966 == nil then
 					return 0
 				end
@@ -871060,37 +871084,37 @@ return table.freeze({
 					local OrderedId = OrderedIds[1]
 					local Message = OrderedId and CnhResult.conversationMessageStore.getMessage(OrderedId, false)
 					
-					return Message and IQM(Message) or 0
+					return Message and IQN(Message) or 0
 				end
 				local Message = nil
 				for _, orderedId in OrderedIds do
 					Message = CnhResult.conversationMessageStore.getMessage(orderedId, false)
 					
 					if Message ~= nil and not Cnx(Message) then
-						return IQM(Message) or 0
+						return IQN(Message) or 0
 					end
 				end
 				return 0
 			end
 			
 			local function shouldMarkConversationUnreadFromMessages(ConversationId, Messages)
-				-- upvalues: IQS (copy), getNewestMessageUnixSeconds (copy), Players (copy)
-				return Messages ~= nil and IQS(Messages, getNewestMessageUnixSeconds(ConversationId), (tostring(Players.LocalPlayer.UserId)))
+				-- upvalues: IQT (copy), getNewestMessageUnixSeconds (copy), Players (copy)
+				return Messages ~= nil and IQT(Messages, getNewestMessageUnixSeconds(ConversationId), (tostring(Players.LocalPlayer.UserId)))
 			end
 			
 			local _ = function(p1967)
-				-- upvalues: Cnh (copy), IQM (copy)
+				-- upvalues: Cnh (copy), IQN (copy)
 				if p1967.previewMessageId == nil then
 					return 0
 				else
 					local Message = Cnh(false).conversationMessageStore.getMessage(p1967.previewMessageId, false)
 					
-					return Message and IQM(Message) or 0
+					return Message and IQN(Message) or 0
 				end
 			end
 			
 			local function updateConversationLastUpdatedFromMessages(p1967, ConversationId, Messages, ShouldMarkConversationUnread)
-				-- upvalues: IQQ (copy), Cnh (copy), IQM (copy), Cof (copy), CoR (copy), Cow (copy), ClJ (copy)
+				-- upvalues: IQR (copy), Cnh (copy), IQN (copy), Cof (copy), CoR (copy), Cow (copy), ClJ (copy)
 				if ConversationId == nil or Messages == nil then return end
 				local Conversation = p1967.getConversation(ConversationId, false)
 				
@@ -871100,16 +871124,16 @@ return table.freeze({
 					v656 = 0
 				else
 					local Message = Cnh(false).conversationMessageStore.getMessage(Conversation.previewMessageId, false)
-					v656 = Message and IQM(Message) or 0
+					v656 = Message and IQN(Message) or 0
 				end
-				local IQQResult = IQQ(Messages, v656)
+				local IQRResult = IQR(Messages, v656)
 				local CofResult = Cof(Conversation.lastUpdated) or 0
 				
-				if IQQResult ~= nil then
-					local config = { previewMessageId = IQQResult.messageId }
+				if IQRResult ~= nil then
+					local config = { previewMessageId = IQRResult.messageId }
 					
-					if CofResult < IQQResult.sentUnixSeconds then
-						config.lastUpdated = IQQResult.sentDateTime
+					if CofResult < IQRResult.sentUnixSeconds then
+						config.lastUpdated = IQRResult.sentDateTime
 						
 						if CoR then
 							Cow.remove(ConversationId)
@@ -871139,14 +871163,14 @@ return table.freeze({
 			end
 			
 			local function updateConversationFromMessages(p1967, ConversationId, Messages, ShouldMarkConversationUnread)
-				-- upvalues: CoR (copy), Cow (copy), IQR (copy), Cot (copy), ClJ (copy)
+				-- upvalues: CoR (copy), Cow (copy), IQS (copy), Cot (copy), ClJ (copy)
 				if ConversationId == nil or Messages == nil then return end
 				local Conversation = p1967.getConversation(ConversationId, false)
 				
 				if Conversation == nil then return end
 				local Flag = false
 				
-				if CoR and Cow.has(ConversationId) and IQR(Messages, Cot(Conversation.lastUpdated) or 0) then
+				if CoR and Cow.has(ConversationId) and IQS(Messages, Cot(Conversation.lastUpdated) or 0) then
 					Cow.remove(ConversationId)
 					Flag = true
 				end
@@ -871660,12 +871684,12 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQK()
+		function Tbl1.iQL()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iQL")
+			return Tbl1.loadModule("iQM")
 		end
 		
-		function Tbl1.iQU()
+		function Tbl1.iQV()
 			-- upvalues: Tbl1 (ref)
 			local Cko = Tbl1.loadModule("cko")
 			local ClearUserSpecificData = Tbl1.loadModule("cnX").Actions.ClearUserSpecificData
@@ -871699,18 +871723,18 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQT()
+		function Tbl1.iQU()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iQU")
+			return Tbl1.loadModule("iQV")
 		end
 		
-		function Tbl1.iQW()
+		function Tbl1.iQX()
 			-- upvalues: Tbl1 (ref)
-			local IJq = Tbl1.loadModule("iJq")
+			local IJr = Tbl1.loadModule("iJr")
 			local config = {
 				[Tbl1.loadModule("cko").rodux.GetConversationMetadata.Succeeded.name] = function(p1973)
-					-- upvalues: IJq (copy)
-					IJq(false).receivedConversationMetadata(p1973.responseBody)
+					-- upvalues: IJr (copy)
+					IJr(false).receivedConversationMetadata(p1973.responseBody)
 				end
 			}
 			
@@ -871729,12 +871753,12 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQV()
+		function Tbl1.iQW()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iQW")
+			return Tbl1.loadModule("iQX")
 		end
 		
-		function Tbl1.iQZ()
+		function Tbl1.iRa()
 			-- upvalues: Tbl1 (ref)
 			local BIP = Tbl1.loadModule("bIP")
 			local BLu = Tbl1.loadModule("bLu")
@@ -871764,46 +871788,46 @@ return table.freeze({
 			end
 		end
 		
+		function Tbl1.iQZ()
+			-- upvalues: Tbl1 (ref)
+			return { SignalsSquadMiddleware = Tbl1.loadModule("iRa") }
+		end
+		
 		function Tbl1.iQY()
 			-- upvalues: Tbl1 (ref)
-			return { SignalsSquadMiddleware = Tbl1.loadModule("iQZ") }
+			return Tbl1.loadModule("iQZ")
 		end
 		
-		function Tbl1.iQX()
-			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iQY")
-		end
-		
-		function Tbl1.iRa()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("Wo"))
-		end
-		
-		function Tbl1.iRf()
+		function Tbl1.iRb()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("Wo"))
 		end
 		
 		function Tbl1.iRg()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("Mn"))
+			return (Tbl1.loadModule("Wo"))
 		end
 		
 		function Tbl1.iRh()
 			-- upvalues: Tbl1 (ref)
+			return (Tbl1.loadModule("Mn"))
+		end
+		
+		function Tbl1.iRi()
+			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("UI"))
 		end
 		
-		function Tbl1.iRe()
+		function Tbl1.iRf()
 			-- upvalues: Tbl1 (ref)
-			local ActionHandlers = Tbl1.loadModule("iRf").ActionHandlers
-			local IRg = Tbl1.loadModule("iRg")
-			local SetPlayabilityStatus = Tbl1.loadModule("iRh").PlayabilityStatus.SetPlayabilityStatus
+			local ActionHandlers = Tbl1.loadModule("iRg").ActionHandlers
+			local IRh = Tbl1.loadModule("iRh")
+			local SetPlayabilityStatus = Tbl1.loadModule("iRi").PlayabilityStatus.SetPlayabilityStatus
 			
 			return function(p1973)
-				-- upvalues: ActionHandlers (copy), SetPlayabilityStatus (copy), IRg (copy)
+				-- upvalues: ActionHandlers (copy), SetPlayabilityStatus (copy), IRh (copy)
 				ActionHandlers.register(p1973, SetPlayabilityStatus.name, function(p1974): boolean
-					-- upvalues: IRg (upval)
+					-- upvalues: IRh (upval)
 					local t = {}
 					
 					for i, PrivatePlaytestInfo in p1974.playabilityStatus do
@@ -871812,28 +871836,28 @@ return table.freeze({
 							playabilityStatus = PrivatePlaytestInfo.playabilityStatus
 						}
 					end
-					IRg.Game.getPlayabilityStore(false).updatePlayabilities(t)
+					IRh.Game.getPlayabilityStore(false).updatePlayabilities(t)
 					
 					return false
 				end)
 			end
 		end
 		
-		function Tbl1.iRd()
+		function Tbl1.iRe()
 			-- upvalues: Tbl1 (ref)
 			return {
-				registerDiscoverySignalsActionHandlers = Tbl1.loadModule("iRe")
+				registerDiscoverySignalsActionHandlers = Tbl1.loadModule("iRf")
 			}
 		end
 		
-		function Tbl1.iRc()
+		function Tbl1.iRd()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iRd"))
+			return (Tbl1.loadModule("iRe"))
 		end
 		
-		function Tbl1.iRi()
+		function Tbl1.iRj()
 			-- upvalues: Tbl1 (ref)
-			local ActionHandlers = Tbl1.loadModule("iRa").ActionHandlers
+			local ActionHandlers = Tbl1.loadModule("iRb").ActionHandlers
 			local GetStartupStoreFunction = Tbl1.loadModule("gBt").GetStartupStore
 			local CqT = Tbl1.loadModule("cqT")
 			
@@ -871850,9 +871874,9 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iRj()
+		function Tbl1.iRk()
 			-- upvalues: Tbl1 (ref)
-			local ActionHandlers = Tbl1.loadModule("iRa").ActionHandlers
+			local ActionHandlers = Tbl1.loadModule("iRb").ActionHandlers
 			local GetSiteMessageStoreFunction = Tbl1.loadModule("fNT").GetSiteMessageStore
 			local DMc = Tbl1.loadModule("dMc")
 			local DMd = Tbl1.loadModule("dMd")
@@ -871871,12 +871895,12 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iRm()
+		function Tbl1.iRn()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("Wo"))
 		end
 		
-		function Tbl1.iRn()
+		function Tbl1.iRo()
 			-- upvalues: Tbl1 (ref)
 			local Cko = Tbl1.loadModule("cko")
 			
@@ -871970,9 +871994,9 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iRl()
+		function Tbl1.iRm()
 			-- upvalues: Tbl1 (ref)
-			local ActionHandlers = Tbl1.loadModule("iRm").ActionHandlers
+			local ActionHandlers = Tbl1.loadModule("iRn").ActionHandlers
 			local Ckh = Tbl1.loadModule("AppChatUseSignalsForChatSettings2")
 			local Ckl = Tbl1.loadModule("AppChatUseSignalsForModals")
 			
@@ -872064,25 +872088,25 @@ return table.freeze({
 				end)
 				ActionHandlers.register(p1973, "DEBUG_ShowChatLandingAgeVerifiedTimedModal", function(): boolean
 					-- upvalues: Tbl1 (upval)
-					Tbl1.loadModule("hOs")(false).setChatLandingModal(Tbl1.loadModule("iRn").chatLandingAgeVerifiedTimedModal())
+					Tbl1.loadModule("hOs")(false).setChatLandingModal(Tbl1.loadModule("iRo").chatLandingAgeVerifiedTimedModal())
 					
 					return false
 				end)
 				ActionHandlers.register(p1973, "DEBUG_ShowAppChatFaeUpsell", function(): boolean
 					-- upvalues: Tbl1 (upval)
-					Tbl1.loadModule("hOs")(false).setChatLandingModal(Tbl1.loadModule("iRn").faeUpsell())
+					Tbl1.loadModule("hOs")(false).setChatLandingModal(Tbl1.loadModule("iRo").faeUpsell())
 					
 					return false
 				end)
 				ActionHandlers.register(p1973, "DEBUG_ShowNewTCOverlay", function(p1974): boolean
 					-- upvalues: Tbl1 (upval)
-					Tbl1.loadModule("hOs")(false).setConversationOverlay(p1974.conversationId, Tbl1.loadModule("iRn").conversationOverlay(p1974.modalVariant))
+					Tbl1.loadModule("hOs")(false).setConversationOverlay(p1974.conversationId, Tbl1.loadModule("iRo").conversationOverlay(p1974.modalVariant))
 					
 					return false
 				end)
 				ActionHandlers.register(p1973, "DEBUG_ShowNewTopModal", function(p1974): boolean
 					-- upvalues: Tbl1 (upval)
-					Tbl1.loadModule("hOs")(false).setConversationTopModal(p1974.conversationId, Tbl1.loadModule("iRn").conversationTopModal(p1974.modalVariant))
+					Tbl1.loadModule("hOs")(false).setConversationTopModal(p1974.conversationId, Tbl1.loadModule("iRo").conversationTopModal(p1974.modalVariant))
 					
 					return false
 				end)
@@ -872179,30 +872203,30 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iRk()
+		function Tbl1.iRl()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iRl")
+			return Tbl1.loadModule("iRm")
 		end
 		
-		function Tbl1.iRb()
+		function Tbl1.iRc()
 			-- upvalues: Tbl1 (ref)
 			local VT = Tbl1.loadModule("vT")
-			local CreateResult = Tbl1.loadModule("iRa").ActionHandlers.create()
+			local CreateResult = Tbl1.loadModule("iRb").ActionHandlers.create()
 			Tbl1.loadModule("cqU").Handlers.registerLocalUserIdSignalsActionHandlers(CreateResult)
-			Tbl1.loadModule("iRc").registerDiscoverySignalsActionHandlers(CreateResult)
+			Tbl1.loadModule("iRd").registerDiscoverySignalsActionHandlers(CreateResult)
 			
 			if VT.FFlagUseSignalsForStartup then
-				Tbl1.loadModule("iRi")(CreateResult)
-			end
-			if VT.FFlagUseSignalsForSiteMessage and not VT.FFlagSignalsNavP3Final then
 				Tbl1.loadModule("iRj")(CreateResult)
 			end
-			Tbl1.loadModule("iRk")(CreateResult)
+			if VT.FFlagUseSignalsForSiteMessage and not VT.FFlagSignalsNavP3Final then
+				Tbl1.loadModule("iRk")(CreateResult)
+			end
+			Tbl1.loadModule("iRl")(CreateResult)
 			
 			return CreateResult
 		end
 		
-		function Tbl1.iRr()
+		function Tbl1.iRs()
 			local CoreGui = game:GetService("CoreGui")
 			
 			return function(Vector1)
@@ -872247,13 +872271,13 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iRu()
+		function Tbl1.iRv()
 			return function(Text: string): string
 				return (Text:gsub("[^ -~\n]", ""))
 			end
 		end
 		
-		function Tbl1.iRv()
+		function Tbl1.iRw()
 			local function getSortedDescendantUIReadoutInfo(Object)
 				local Descendants = Object:GetDescendants()
 				table.insert(Descendants, Object)
@@ -872298,7 +872322,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iRx()
+		function Tbl1.iRy()
 			return {
 				PunctuationPauseDuration = 3,
 				TTSModelCharacterLimit = 300,
@@ -872314,35 +872338,35 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iRw()
+		function Tbl1.iRx()
 			-- upvalues: Tbl1 (ref)
-			local IRx = Tbl1.loadModule("iRx")
+			local IRy = Tbl1.loadModule("iRy")
 			
 			return function(Text: string, p1973, p1974, p1975)
-				-- upvalues: IRx (copy)
-				local Count = p1973 or IRx.PunctuationPauseDuration
-				local P47165 = p1974 or IRx.TTSModelCharacterLimit
+				-- upvalues: IRy (copy)
+				local Count = p1973 or IRy.PunctuationPauseDuration
+				local P47166 = p1974 or IRy.TTSModelCharacterLimit
 				local Text1 = string.rep(".", Count) .. " "
 				local List = {}
 				local List1 = {}
 				local Total = 0
 				local Total1 = 1
 				
-				local function v139849(Count1: number)
-					-- upvalues: Text (copy), Total1 (ref), Text1 (copy), Total (ref), P47165 (copy), List1 (copy), List (copy), Count (copy)
+				local function v139853(Count1: number)
+					-- upvalues: Text (copy), Total1 (ref), Text1 (copy), Total (ref), P47166 (copy), List1 (copy), List (copy), Count (copy)
 					local Segment = Text:sub(Total1, Count1)
 					local Amount = #Segment + #Text1
 					local Amount1 = nil
 					
-					if P47165 < Total + Amount and Total > 0 then
+					if P47166 < Total + Amount and Total > 0 then
 						table.insert(List, (table.concat(List1, Text1)))
 						table.clear(List1)
 						Total = 0
 					end
-					while P47165 < Amount do
+					while P47166 < Amount do
 						Amount1 = -1
 						
-						for i = P47165, 1, -1 do
+						for i = P47166, 1, -1 do
 							if not string.sub(Segment, i, i):match("%s") then
 								continue
 							end
@@ -872350,8 +872374,8 @@ return table.freeze({
 							break
 						end
 						if Amount1 < 1 then
-							table.insert(List, Segment:sub(1, P47165))
-							Total1 += P47165
+							table.insert(List, Segment:sub(1, P47166))
+							Total1 += P47166
 						else
 							table.insert(List, Segment:sub(1, Amount1))
 							Total1 += Amount1
@@ -872369,17 +872393,17 @@ return table.freeze({
 					Total1 = StartIndex
 				end
 				
-				for i, value in string.gmatch(Text, "()(" .. (p1975 or IRx.ValidTextTerminators) .. ")") do
+				for i, value in string.gmatch(Text, "()(" .. (p1975 or IRy.ValidTextTerminators) .. ")") do
 					if i >= Total1 then
 						local NewI = i + 1
 						
 						if value == "\n" or Text:match("^%s+%a", NewI) or Text:match("^%s*\n", NewI) then
-							v139849(i)
+							v139853(i)
 						end
 					end
 				end
 				if Total1 <= #Text then
-					v139849(#Text)
+					v139853(#Text)
 					
 					if #List1 > 0 then
 						table.insert(List, (table.concat(List1, Text1)))
@@ -872389,16 +872413,16 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iRt()
+		function Tbl1.iRu()
 			-- upvalues: Tbl1 (ref)
 			return {
-				cleanText = Tbl1.loadModule("iRu"),
-				retrieveDescendantText = Tbl1.loadModule("iRv"),
-				splitTextToReadableChunks = Tbl1.loadModule("iRw")
+				cleanText = Tbl1.loadModule("iRv"),
+				retrieveDescendantText = Tbl1.loadModule("iRw"),
+				splitTextToReadableChunks = Tbl1.loadModule("iRx")
 			}
 		end
 		
-		function Tbl1.iRy()
+		function Tbl1.iRz()
 			return {
 				Idle = "Idle",
 				Loading = "Loading",
@@ -872407,7 +872431,7 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iRz()
+		function Tbl1.iRA()
 			local config = {
 				FailedToRead = "Failed to read selected text.",
 				SystemEnabled = "Read aloud is enabled."
@@ -872429,14 +872453,14 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iRD()
+		function Tbl1.iRE()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("D"))
 		end
 		
-		function Tbl1.iRC()
+		function Tbl1.iRD()
 			-- upvalues: Tbl1 (ref)
-			local Logger = Tbl1.loadModule("iRD").Logger
+			local Logger = Tbl1.loadModule("iRE").Logger
 			
 			return function(Text)
 				-- upvalues: Logger (copy)
@@ -872444,12 +872468,12 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iRA()
+		function Tbl1.iRB()
 			-- upvalues: Tbl1 (ref)
 			local v657 = Tbl1.loadModule("ReadAloudDebugPrintouts")()
-			local IRx = Tbl1.loadModule("iRx")
-			local IRC = Tbl1.loadModule("iRC")
-			local AudioTTSTape = if v657 then IRC("AudioTTSTape") else nil
+			local IRy = Tbl1.loadModule("iRy")
+			local IRD = Tbl1.loadModule("iRD")
+			local AudioTTSTape = if v657 then IRD("AudioTTSTape") else nil
 			local Module = {}
 			Module.__index = Module
 			
@@ -872628,14 +872652,14 @@ return table.freeze({
 			end
 			
 			function Module:InitiatePreload()
-				-- upvalues: AudioTTSTape (copy), IRx (copy), iteratePreloadCoroutine (copy)
+				-- upvalues: AudioTTSTape (copy), IRy (copy), iteratePreloadCoroutine (copy)
 				if self._nextAvailableTextNode == nil then
 					AudioTTSTape:warning("AudioTTSTape tried to preload audio, but there is no text being read.")
 					
 					return
 				end
 				if self.Current.nextNode.id ~= self.Current.id then
-					self._preloadCoroutineID = (self._preloadCoroutineID + 1) % IRx.MAX_PRELOAD_COROUTINES
+					self._preloadCoroutineID = (self._preloadCoroutineID + 1) % IRy.MAX_PRELOAD_COROUTINES
 					task.spawn((coroutine.create(function()
 						-- upvalues: iteratePreloadCoroutine (upval), self (copy)
 						iteratePreloadCoroutine(self, self.Current, self._preloadCoroutineID)
@@ -872727,16 +872751,16 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iRs()
+		function Tbl1.iRt()
 			-- upvalues: Tbl1 (ref)
-			local IRt = Tbl1.loadModule("iRt")
-			local IRx = Tbl1.loadModule("iRx")
+			local IRu = Tbl1.loadModule("iRu")
 			local IRy = Tbl1.loadModule("iRy")
 			local IRz = Tbl1.loadModule("iRz")
 			local IRA = Tbl1.loadModule("iRA")
-			local IRC = Tbl1.loadModule("iRC")
+			local IRB = Tbl1.loadModule("iRB")
+			local IRD = Tbl1.loadModule("iRD")
 			local v658 = Tbl1.loadModule("ReadAloudDebugPrintouts")()
-			local TTSHandler = if v658 then IRC("TTSHandler") else nil
+			local TTSHandler = if v658 then IRD("TTSHandler") else nil
 			local Module = {}
 			Module.__index = Module
 			
@@ -872765,19 +872789,19 @@ return table.freeze({
 			end
 			
 			function Module:SetText(OriginalText)
-				-- upvalues: IRt (copy)
+				-- upvalues: IRu (copy)
 				self.originalText = OriginalText
-				self.cleanedText = IRt.cleanText(OriginalText)
-				self.splitText = IRt.splitTextToReadableChunks(self.cleanedText)
+				self.cleanedText = IRu.cleanText(OriginalText)
+				self.splitText = IRu.splitTextToReadableChunks(self.cleanedText)
 				self.TTSTape:SetTextChunks(self.splitText)
 			end
 			
 			function Module:UpdateSettings(p1978, p1979, p1980, p1981)
-				-- upvalues: IRx (copy)
-				self:SetVolume(p1978 or IRx.DefaultVolume)
-				self:SetVoiceId(p1979 or IRx.DefaultVoiceId)
-				self:SetPitch(p1980 or IRx.DefaultPitch)
-				self:SetSpeed(p1981 or IRx.DefaultSpeed)
+				-- upvalues: IRy (copy)
+				self:SetVolume(p1978 or IRy.DefaultVolume)
+				self:SetVoiceId(p1979 or IRy.DefaultVoiceId)
+				self:SetPitch(p1980 or IRy.DefaultPitch)
+				self:SetSpeed(p1981 or IRy.DefaultSpeed)
 			end
 			
 			function Module:SetState(Idle)
@@ -872786,9 +872810,9 @@ return table.freeze({
 			end
 			
 			function Module:Play()
-				-- upvalues: IRy (copy), TTSHandler (copy), v658 (copy)
+				-- upvalues: IRz (copy), TTSHandler (copy), v658 (copy)
 				if not self.TTSTape:IsLoaded() then
-					self:SetState(IRy.Loading)
+					self:SetState(IRz.Loading)
 					local LoadResult = self.TTSTape:Load()
 					local Status = LoadResult.status
 					local Time1 = LoadResult.time
@@ -872804,24 +872828,24 @@ return table.freeze({
 						TTSHandler:info(`Loaded audio in {Time1} seconds`)
 					end
 				end
-				self:SetState(IRy.Playing)
+				self:SetState(IRz.Playing)
 				self.TTSTape:Play()
 			end
 			
 			function Module:Pause()
-				-- upvalues: IRy (copy)
-				self:SetState(IRy.Paused)
+				-- upvalues: IRz (copy)
+				self:SetState(IRz.Paused)
 				self.TTSTape:Pause()
 			end
 			
 			function Module:ReadSystemTextFromKey(p1978)
-				-- upvalues: IRz (copy), v658 (copy), TTSHandler (copy)
-				local IRzEntry = IRz[p1978]
+				-- upvalues: IRA (copy), v658 (copy), TTSHandler (copy)
+				local IRAEntry = IRA[p1978]
 				
 				if v658 then
-					TTSHandler:info("TTSHandler system is reading", IRz[p1978])
+					TTSHandler:info("TTSHandler system is reading", IRA[p1978])
 				end
-				self.systemAudioTTS.Text = IRzEntry
+				self.systemAudioTTS.Text = IRAEntry
 				self.systemAudioTTS:LoadAsync()
 				self.systemAudioTTS:Play()
 			end
@@ -872840,11 +872864,11 @@ return table.freeze({
 			end
 			
 			function Module.new(p1978, p1979, p1980, p1981, p1982, p1983)
-				-- upvalues: Module (copy), IRy (copy), IRA (copy), IRx (copy), v658 (copy), TTSHandler (copy)
+				-- upvalues: Module (copy), IRz (copy), IRB (copy), IRy (copy), v658 (copy), TTSHandler (copy)
 				local Humanoid = {}
 				setmetatable(Humanoid, Module)
 				Humanoid.StateChanged = Instance.new("BindableEvent")
-				Humanoid:SetState(IRy.Idle)
+				Humanoid:SetState(IRz.Idle)
 				Humanoid.originalText = ""
 				Humanoid.cleanedText = ""
 				Humanoid.splitText = {}
@@ -872862,10 +872886,10 @@ return table.freeze({
 				Wire.Parent = AudioTextToSpeech
 				Wire.SourceInstance = AudioTextToSpeech
 				Wire.TargetInstance = AudioDeviceOutput
-				Humanoid.TTSTape = IRA.new(p1982 or 1 + IRx.NumPreloadedAudioChunks, p1983 or IRx.PreloadNextDelay, Folder, AudioDeviceOutput)
+				Humanoid.TTSTape = IRB.new(p1982 or 1 + IRy.NumPreloadedAudioChunks, p1983 or IRy.PreloadNextDelay, Folder, AudioDeviceOutput)
 				Humanoid.TTSTape.AudioEnded.Event:Connect(function()
-					-- upvalues: Humanoid (copy), IRy (upval)
-					Humanoid:SetState(IRy.Idle)
+					-- upvalues: Humanoid (copy), IRz (upval)
+					Humanoid:SetState(IRz.Idle)
 				end)
 				Humanoid:UpdateSettings(p1978, p1979, p1980, p1981)
 				
@@ -872881,7 +872905,7 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iRE()
+		function Tbl1.iRF()
 			local Highlights = Instance.new("Folder")
 			Highlights.Name = "Highlights"
 			Highlights.Parent = game:GetService("CoreGui")
@@ -872928,21 +872952,21 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iRq()
+		function Tbl1.iRr()
 			-- upvalues: Tbl1 (ref)
 			local UserInputService = game:GetService("UserInputService")
 			local RunService = game:GetService("RunService")
 			local GuiService = game:GetService("GuiService")
 			local SoundService = game:GetService("SoundService")
-			local IRr = Tbl1.loadModule("iRr")
 			local IRs = Tbl1.loadModule("iRs")
-			local IRy = Tbl1.loadModule("iRy")
 			local IRt = Tbl1.loadModule("iRt")
-			local IRx = Tbl1.loadModule("iRx")
-			local IRE = Tbl1.loadModule("iRE")
-			local IRC = Tbl1.loadModule("iRC")
+			local IRz = Tbl1.loadModule("iRz")
+			local IRu = Tbl1.loadModule("iRu")
+			local IRy = Tbl1.loadModule("iRy")
+			local IRF = Tbl1.loadModule("iRF")
+			local IRD = Tbl1.loadModule("iRD")
 			local v658 = Tbl1.loadModule("ReadAloudDebugPrintouts")()
-			local ReadAloudManager = if v658 then IRC("ReadAloudManager") else nil
+			local ReadAloudManager = if v658 then IRD("ReadAloudManager") else nil
 			local InputBeganConnection = nil
 			local NewResult = nil
 			local v659 = nil
@@ -872955,12 +872979,12 @@ return table.freeze({
 				return if config[Input.UserInputType] then true else false
 			end
 			
-			function LUAUWEAVE_MODULE_GLOBALS_iRq_TriggerTTS(p1978)
-				-- upvalues: config (copy), IRE (copy), v659 (ref), NewResult (ref), v660 (ref), v658 (copy), ReadAloudManager (copy), IRy (copy), ClockTime (ref), IRt (copy)
+			function LUAUWEAVE_MODULE_GLOBALS_iRr_TriggerTTS(p1978)
+				-- upvalues: config (copy), IRF (copy), v659 (ref), NewResult (ref), v660 (ref), v658 (copy), ReadAloudManager (copy), IRz (copy), ClockTime (ref), IRu (copy)
 				return function(Input, _)
-					-- upvalues: config (upval), IRE (upval), p1978 (copy), v659 (upval), NewResult (upval), v660 (upval), v658 (upval), ReadAloudManager (upval), IRy (upval), ClockTime (upval), IRt (upval)
+					-- upvalues: config (upval), IRF (upval), p1978 (copy), v659 (upval), NewResult (upval), v660 (upval), v658 (upval), ReadAloudManager (upval), IRz (upval), ClockTime (upval), IRu (upval)
 					if not (if config[Input.UserInputType] then true else false) then
-						IRE.highlight(p1978, v659)
+						IRF.highlight(p1978, v659)
 						
 						return
 					end
@@ -872969,17 +872993,17 @@ return table.freeze({
 							if v658 then
 								ReadAloudManager:debug("Clicked previously read object------------------------")
 							end
-							if NewResult.State == IRy.Playing then
+							if NewResult.State == IRz.Playing then
 								NewResult:Pause()
 								
 								return
 							end
-							if NewResult.State == IRy.Idle or NewResult.State == IRy.Paused then
+							if NewResult.State == IRz.Idle or NewResult.State == IRz.Paused then
 								NewResult:Play()
 								
 								return
 							end
-							if NewResult.State == IRy.Loading then
+							if NewResult.State == IRz.Loading then
 								ReadAloudManager:info("TTSHandler is loading, blocked input")
 								
 								return
@@ -872990,7 +873014,7 @@ return table.freeze({
 							end
 							ClockTime = os.clock()
 							v660 = v659
-							NewResult:SetText((IRt.retrieveDescendantText(v659)))
+							NewResult:SetText((IRu.retrieveDescendantText(v659)))
 							NewResult:Play()
 						end
 					end
@@ -872998,11 +873022,11 @@ return table.freeze({
 			end
 			
 			local _ = function(p1978)
-				-- upvalues: RunService (copy), ClockTime (ref), IRx (copy), UserInputService (copy), IRr (copy), GuiService (copy), v659 (ref), IRE (copy)
+				-- upvalues: RunService (copy), ClockTime (ref), IRy (copy), UserInputService (copy), IRs (copy), GuiService (copy), v659 (ref), IRF (copy)
 				RunService:BindToRenderStep("ReadAloudHighlight", Enum.RenderPriority.Input.Value + 1, function()
-					-- upvalues: ClockTime (upval), IRx (upval), UserInputService (upval), IRr (upval), GuiService (upval), v659 (upval), IRE (upval), p1978 (copy)
-					if IRx.ReadAloudLoadCooldown < os.clock() - ClockTime and (UserInputService:GetLastInputType() == Enum.UserInputType.MouseMovement or UserInputService:GetLastInputType() == Enum.UserInputType.MouseWheel) then
-						local v661 = IRr(UserInputService:GetMouseLocation() - GuiService:GetGuiInset())
+					-- upvalues: ClockTime (upval), IRy (upval), UserInputService (upval), IRs (upval), GuiService (upval), v659 (upval), IRF (upval), p1978 (copy)
+					if IRy.ReadAloudLoadCooldown < os.clock() - ClockTime and (UserInputService:GetLastInputType() == Enum.UserInputType.MouseMovement or UserInputService:GetLastInputType() == Enum.UserInputType.MouseWheel) then
+						local v661 = IRs(UserInputService:GetMouseLocation() - GuiService:GetGuiInset())
 						
 						if v661 ~= v659 then
 							v659 = v661
@@ -873010,7 +873034,7 @@ return table.freeze({
 					else
 						v659 = nil
 					end
-					IRE.highlight(p1978, v659)
+					IRF.highlight(p1978, v659)
 				end)
 			end
 			
@@ -873021,20 +873045,20 @@ return table.freeze({
 			
 			return {
 				Enable = function()
-					-- upvalues: NewResult (ref), ReadAloudManager (copy), IRE (copy), InputBeganConnection (ref), UserInputService (copy), IRs (copy), SoundService (copy), RunService (copy), ClockTime (ref), IRx (copy), IRr (copy), GuiService (copy), v659 (ref)
+					-- upvalues: NewResult (ref), ReadAloudManager (copy), IRF (copy), InputBeganConnection (ref), UserInputService (copy), IRt (copy), SoundService (copy), RunService (copy), ClockTime (ref), IRy (copy), IRs (copy), GuiService (copy), v659 (ref)
 					if NewResult then
 						ReadAloudManager:warning("Attempted to enable Read Aloud, but it's already enabled!")
 						
 						return
 					else
-						local SetUpHighlightResult = IRE.setUpHighlight()
-						InputBeganConnection = UserInputService.InputBegan:Connect(LUAUWEAVE_MODULE_GLOBALS_iRq_TriggerTTS(SetUpHighlightResult))
-						NewResult = IRs.new()
+						local SetUpHighlightResult = IRF.setUpHighlight()
+						InputBeganConnection = UserInputService.InputBegan:Connect(LUAUWEAVE_MODULE_GLOBALS_iRr_TriggerTTS(SetUpHighlightResult))
+						NewResult = IRt.new()
 						SoundService:SetSoundEnabled(true)
 						RunService:BindToRenderStep("ReadAloudHighlight", Enum.RenderPriority.Input.Value + 1, function()
-							-- upvalues: ClockTime (upval), IRx (upval), UserInputService (upval), IRr (upval), GuiService (upval), v659 (upval), IRE (upval), SetUpHighlightResult (copy)
-							if IRx.ReadAloudLoadCooldown < os.clock() - ClockTime and (UserInputService:GetLastInputType() == Enum.UserInputType.MouseMovement or UserInputService:GetLastInputType() == Enum.UserInputType.MouseWheel) then
-								local v661 = IRr(UserInputService:GetMouseLocation() - GuiService:GetGuiInset())
+							-- upvalues: ClockTime (upval), IRy (upval), UserInputService (upval), IRs (upval), GuiService (upval), v659 (upval), IRF (upval), SetUpHighlightResult (copy)
+							if IRy.ReadAloudLoadCooldown < os.clock() - ClockTime and (UserInputService:GetLastInputType() == Enum.UserInputType.MouseMovement or UserInputService:GetLastInputType() == Enum.UserInputType.MouseWheel) then
+								local v661 = IRs(UserInputService:GetMouseLocation() - GuiService:GetGuiInset())
 								
 								if v661 ~= v659 then
 									v659 = v661
@@ -873042,12 +873066,12 @@ return table.freeze({
 							else
 								v659 = nil
 							end
-							IRE.highlight(SetUpHighlightResult, v659)
+							IRF.highlight(SetUpHighlightResult, v659)
 						end)
 					end
 				end,
 				Disable = function()
-					-- upvalues: NewResult (ref), ReadAloudManager (copy), InputBeganConnection (ref), RunService (copy), IRE (copy)
+					-- upvalues: NewResult (ref), ReadAloudManager (copy), InputBeganConnection (ref), RunService (copy), IRF (copy)
 					if not NewResult then
 						ReadAloudManager:warning("Attempted to disable Read Aloud, but it's already disabled!")
 						
@@ -873060,7 +873084,7 @@ return table.freeze({
 					NewResult:CleanUp()
 					NewResult = nil
 					RunService:UnbindFromRenderStep("ReadAloudHighlight")
-					IRE.cleanUpHighlight()
+					IRF.cleanUpHighlight()
 				end,
 				ReadSystemTextFromKey = function(p1978)
 					-- upvalues: NewResult (ref), ReadAloudManager (copy), v658 (copy)
@@ -873070,14 +873094,14 @@ return table.freeze({
 						return
 					end
 					if v658 then
-						ReadAloudManager:debug(`Requesting system TTS for key "{p47229}"`)
+						ReadAloudManager:debug(`Requesting system TTS for key "{p47230}"`)
 					end
 					NewResult:ReadSystemTextFromKey(p1978)
 				end
 			}
 		end
 		
-		function Tbl1.iRF()
+		function Tbl1.iRG()
 			return function(p1978)
 				local UserGameSettings = UserSettings():GetService("UserGameSettings")
 				
@@ -873098,26 +873122,26 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iRp()
+		function Tbl1.iRq()
 			-- upvalues: Tbl1 (ref)
-			local IRq = Tbl1.loadModule("iRq")
-			local IRF = Tbl1.loadModule("iRF")
+			local IRr = Tbl1.loadModule("iRr")
+			local IRG = Tbl1.loadModule("iRG")
 			
 			return {
-				ReadAloudManager = IRq,
+				ReadAloudManager = IRr,
 				ConnectReadAloudToSettings = function()
-					-- upvalues: IRF (copy), IRq (copy)
-					return IRF(IRq)
+					-- upvalues: IRG (copy), IRr (copy)
+					return IRG(IRr)
 				end
 			}
 		end
 		
-		function Tbl1.iRo()
+		function Tbl1.iRp()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iRp"))
+			return (Tbl1.loadModule("iRq"))
 		end
 		
-		function Tbl1.iRI()
+		function Tbl1.iRJ()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
 			local SupportOverlayMonolithDependenciesContext = Tbl1.loadModule("iBD").Providers.SupportOverlayMonolithDependenciesContext
@@ -873145,7 +873169,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iRH()
+		function Tbl1.iRI()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -873161,7 +873185,7 @@ return table.freeze({
 			local PaneHostContext = if FFlagEnableSplitPaneEDPFix then Tbl1.loadModule("dZW").PaneHostContext else nil
 			local CjY = Tbl1.loadModule("cjY")
 			local UsePreferredInputFunction = CjY.usePreferredInput
-			local IRI = Tbl1.loadModule("iRI")
+			local IRJ = Tbl1.loadModule("iRJ")
 			local SupportRegionAvatarOverlayContainer = Tbl1.loadModule("iBD").Components.SupportRegionAvatarOverlayContainer
 			local VT = Tbl1.loadModule("vT")
 			local FFlagEnableSplitPaneTelemetry = VT.FFlagEnableSplitPaneTelemetry
@@ -873179,7 +873203,7 @@ return table.freeze({
 			local SupportPaneMode = Tbl1.loadModule("dSb").Enums.SupportPaneMode
 			
 			return ReactModule.memo(function(p1978)
-				-- upvalues: SplitPaneStore (copy), SignalsReactModule (copy), SupportPaneMode (copy), CjY (copy), FFlagSplitPaneEducationalTour (copy), GetSplitPaneEducationalTourStore (copy), UsePreferredInputFunction (copy), UseSelectorFunction (copy), FFlagEnableSplitPaneAvatarOverlay (copy), ReactModule (copy), FFlagEnableSplitPaneTelemetry (copy), SplitPaneTelemetry (copy), RoactNavigationModule (copy), FFlagSplitPaneAvatarOnlyAlwaysExpanded (copy), SplitPaneVariant (copy), FFlagSplitPaneHostChromeYieldsInExpanded (copy), FFlagEnableSplitPaneEDPFix (copy), View (copy), PaneHostContext (copy), HlC (copy), IRI (copy), SupportRegionAvatarOverlayContainer (copy), IconButton (copy), IconName (copy), IconSize (copy), ButtonVariant (copy)
+				-- upvalues: SplitPaneStore (copy), SignalsReactModule (copy), SupportPaneMode (copy), CjY (copy), FFlagSplitPaneEducationalTour (copy), GetSplitPaneEducationalTourStore (copy), UsePreferredInputFunction (copy), UseSelectorFunction (copy), FFlagEnableSplitPaneAvatarOverlay (copy), ReactModule (copy), FFlagEnableSplitPaneTelemetry (copy), SplitPaneTelemetry (copy), RoactNavigationModule (copy), FFlagSplitPaneAvatarOnlyAlwaysExpanded (copy), SplitPaneVariant (copy), FFlagSplitPaneHostChromeYieldsInExpanded (copy), FFlagEnableSplitPaneEDPFix (copy), View (copy), PaneHostContext (copy), HlC (copy), IRJ (copy), SupportRegionAvatarOverlayContainer (copy), IconButton (copy), IconName (copy), IconSize (copy), ButtonVariant (copy)
 				local Store = SplitPaneStore.getStore()
 				local UseSignalStateResult = SignalsReactModule.useSignalState(Store.getSupportPaneMode)
 				local IsUseSignalStateResultMatch = UseSignalStateResult == SupportPaneMode.Expanded
@@ -873273,7 +873297,7 @@ return table.freeze({
 						ZIndex = -100,
 						Size = UDim2.fromScale(1, 1)
 					}, { Interaction = ReactModule.createElement(HlC) }) else nil,
-					SupportRegionAvatarOverlay = if NoIsUseSignalStateResultMatch1 and not UseSignalStateResult1 then ReactModule.createElement(IRI, nil, {
+					SupportRegionAvatarOverlay = if NoIsUseSignalStateResultMatch1 and not UseSignalStateResult1 then ReactModule.createElement(IRJ, nil, {
 						Overlay = ReactModule.createElement(SupportRegionAvatarOverlayContainer)
 					}) else nil,
 					Controls = if NoUseSignalStateResult then ReactModule.createElement(View, {
@@ -873332,7 +873356,7 @@ return table.freeze({
 			end)
 		end
 		
-		function Tbl1.iRG()
+		function Tbl1.iRH()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -873344,17 +873368,17 @@ return table.freeze({
 			local SplitL3SessionHelper = DZW.SplitL3SessionHelper
 			local SplitPaneStore = DZW.SplitPaneStore
 			local DQQ = Tbl1.loadModule("dQQ")
-			local IRH = Tbl1.loadModule("iRH")
+			local IRI = Tbl1.loadModule("iRI")
 			local FFlagSplitPaneFixClassicThemeHeader = VT.FFlagSplitPaneFixClassicThemeHeader
-			local IDX = Tbl1.loadModule("iDX")
+			local IDY = Tbl1.loadModule("iDY")
 			
 			local function renderSupportContent(p1978, p1979)
-				-- upvalues: ReactModule (copy), IRH (copy)
-				return ReactModule.createElement(IRH, p1978, p1979)
+				-- upvalues: ReactModule (copy), IRI (copy)
+				return ReactModule.createElement(IRI, p1978, p1979)
 			end
 			
 			local function onContentRegionRectChanged(Frame: Frame)
-				-- upvalues: EAl (copy), FFlagSplitPaneFixClassicThemeHeader (copy), SplitPaneStore (copy), IDX (copy)
+				-- upvalues: EAl (copy), FFlagSplitPaneFixClassicThemeHeader (copy), SplitPaneStore (copy), IDY (copy)
 				local MainCollectionLayoutStore = EAl.getMainCollectionLayoutStore(false)
 				
 				if MainCollectionLayoutStore.setDefaultContentRegionWidth then
@@ -873364,7 +873388,7 @@ return table.freeze({
 					local AbsolutePosition = Frame.AbsolutePosition
 					SplitPaneStore.getStore().setContentRegionRect(Rect.new(AbsolutePosition, AbsolutePosition + Frame.AbsoluteSize))
 				end
-				IDX.setFromInstance(Frame)
+				IDY.setFromInstance(Frame)
 			end
 			
 			return function(p1978)
@@ -873385,7 +873409,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iRK()
+		function Tbl1.iRL()
 			-- upvalues: Tbl1 (ref)
 			return {
 				eventName = "luaAppRootUnmountQuitTiming",
@@ -873396,7 +873420,7 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iRL()
+		function Tbl1.iRM()
 			return game:GetEngineFeature("LuaAppRootUnmountRecordStorageKey")
 		end
 		
@@ -873404,7 +873428,7 @@ return table.freeze({
 			return game:DefineFastFlag("LuaAppRootErrorBoundary", false)
 		end
 		
-		function Tbl1.iRJ()
+		function Tbl1.iRK()
 			-- upvalues: Tbl1 (ref)
 			local AppStorageService = game:GetService("AppStorageService")
 			local HttpService = game:GetService("HttpService")
@@ -873412,9 +873436,9 @@ return table.freeze({
 			local RunService = game:GetService("RunService")
 			local UserInputService = game:GetService("UserInputService")
 			local CjP = Tbl1.loadModule("cjP")
-			local IRK = Tbl1.loadModule("iRK")
 			local IRL = Tbl1.loadModule("iRL")
-			local IRM = Tbl1.loadModule("LuaAppRootErrorBoundary")
+			local IRM = Tbl1.loadModule("iRM")
+			local IRN = Tbl1.loadModule("LuaAppRootErrorBoundary")
 			local LuaAppRootUnmountHeartbeatIntervalSeconds = game:DefineFastInt("LuaAppRootUnmountHeartbeatIntervalSeconds", 1)
 			local LuaAppRootUnmountHeartbeatMaxSeconds = game:DefineFastInt("LuaAppRootUnmountHeartbeatMaxSeconds", 900)
 			local LuaAppRootUnmountHeartbeatFastWindowSeconds = game:DefineFastInt("LuaAppRootUnmountHeartbeatFastWindowSeconds", 60)
@@ -873500,26 +873524,26 @@ return table.freeze({
 			
 			return {
 				recordUnmount = function(p1978, p1979)
-					-- upvalues: IRL (copy), getDefaultDeps (copy), IRM (copy), readRecord (copy), HttpService (copy), LuaAppRootUnmountRecord (copy), LuaAppRootUnmountHeartbeatMaxSeconds (copy), LuaAppRootUnmountHeartbeatFastWindowSeconds (copy), LuaAppRootUnmountHeartbeatIntervalSeconds (copy), LuaAppRootUnmountHeartbeatSlowIntervalSeconds (copy)
-					if not IRL then return end
-					local P47244 = p1978 or getDefaultDeps()
-					local AppStorageService = P47244.appStorageService
-					local Trigger = if IRM and p1979 then p1979.trigger else "root_unmount"
-					local SessionId = P47244.getSessionId()
+					-- upvalues: IRM (copy), getDefaultDeps (copy), IRN (copy), readRecord (copy), HttpService (copy), LuaAppRootUnmountRecord (copy), LuaAppRootUnmountHeartbeatMaxSeconds (copy), LuaAppRootUnmountHeartbeatFastWindowSeconds (copy), LuaAppRootUnmountHeartbeatIntervalSeconds (copy), LuaAppRootUnmountHeartbeatSlowIntervalSeconds (copy)
+					if not IRM then return end
+					local P47245 = p1978 or getDefaultDeps()
+					local AppStorageService = P47245.appStorageService
+					local Trigger = if IRN and p1979 then p1979.trigger else "root_unmount"
+					local SessionId = P47245.getSessionId()
 					
-					if IRM and Trigger == "root_unmount" then
+					if IRN and Trigger == "root_unmount" then
 						local Record = readRecord(AppStorageService)
 						
 						if Record and Record.trigger == "boundary" and Record.sessionId == SessionId then return end
 					end
-					local NowMs = P47244.getNowMs()
+					local NowMs = P47245.getNowMs()
 					local config = {
 						unmountMs = NowMs,
 						lastAliveMs = NowMs,
 						sessionId = SessionId,
-						appVersion = P47244.getAppVersion(),
-						trigger = if IRM then Trigger else nil,
-						restart = if IRM and p1979 then p1979.restart else nil
+						appVersion = P47245.getAppVersion(),
+						trigger = if IRN then Trigger else nil,
+						restart = if IRN and p1979 then p1979.restart else nil
 					}
 					local Success, Result = pcall(function()
 						-- upvalues: HttpService (upval), config (copy)
@@ -873530,18 +873554,18 @@ return table.freeze({
 						AppStorageService:SetItem(LuaAppRootUnmountRecord, Result)
 						AppStorageService:Flush()
 					end
-					local AppLifecycleObserverService = P47244.appLifecycleObserverService
+					local AppLifecycleObserverService = P47245.appLifecycleObserverService
 					
 					if AppLifecycleObserverService and AppLifecycleObserverService.OnHide then
 						local Connection = nil
 						Connection = AppLifecycleObserverService.OnHide:Connect(function()
-							-- upvalues: Connection (ref), AppStorageService (copy), NowMs (copy), readRecord (upval), P47244 (copy), HttpService (upval), LuaAppRootUnmountRecord (upval)
+							-- upvalues: Connection (ref), AppStorageService (copy), NowMs (copy), readRecord (upval), P47245 (copy), HttpService (upval), LuaAppRootUnmountRecord (upval)
 							Connection:Disconnect()
 							local Record = readRecord(AppStorageService)
 							local Record1 = if Record == nil or Record.unmountMs ~= NowMs then nil else Record
 							
 							if Record1 == nil or Record1.hiddenMs ~= nil then return end
-							Record1.hiddenMs = P47244.getNowMs()
+							Record1.hiddenMs = P47245.getNowMs()
 							local Success, Result = pcall(function()
 								-- upvalues: HttpService (upval), Record1 (copy)
 								return HttpService:JSONEncode(Record1)
@@ -873559,12 +873583,12 @@ return table.freeze({
 					local ScaledLuaAppRootUnmountHeartbeatFastWindowSeconds = LuaAppRootUnmountHeartbeatFastWindowSeconds * 1000
 					
 					local function beat()
-						-- upvalues: AppStorageService (copy), NowMs (copy), readRecord (upval), P47244 (copy), ScaledLuaAppRootUnmountHeartbeatMaxSeconds (copy), HttpService (upval), LuaAppRootUnmountRecord (upval), ScaledLuaAppRootUnmountHeartbeatFastWindowSeconds (copy), LuaAppRootUnmountHeartbeatIntervalSeconds (upval), LuaAppRootUnmountHeartbeatSlowIntervalSeconds (upval), beat (copy)
+						-- upvalues: AppStorageService (copy), NowMs (copy), readRecord (upval), P47245 (copy), ScaledLuaAppRootUnmountHeartbeatMaxSeconds (copy), HttpService (upval), LuaAppRootUnmountRecord (upval), ScaledLuaAppRootUnmountHeartbeatFastWindowSeconds (copy), LuaAppRootUnmountHeartbeatIntervalSeconds (upval), LuaAppRootUnmountHeartbeatSlowIntervalSeconds (upval), beat (copy)
 						local Record = readRecord(AppStorageService)
 						local Record1 = if Record == nil or Record.unmountMs ~= NowMs then nil else Record
 						
 						if Record1 == nil then return end
-						local NowMs1 = P47244.getNowMs()
+						local NowMs1 = P47245.getNowMs()
 						
 						if ScaledLuaAppRootUnmountHeartbeatMaxSeconds <= NowMs1 - NowMs then
 							Record1.lastAliveMs = NowMs + ScaledLuaAppRootUnmountHeartbeatMaxSeconds
@@ -873592,35 +873616,35 @@ return table.freeze({
 								AppStorageService:SetItem(LuaAppRootUnmountRecord, Result1)
 								AppStorageService:Flush()
 							end
-							P47244.delay(if NowMs1 - NowMs < ScaledLuaAppRootUnmountHeartbeatFastWindowSeconds then LuaAppRootUnmountHeartbeatIntervalSeconds else LuaAppRootUnmountHeartbeatSlowIntervalSeconds, beat)
+							P47245.delay(if NowMs1 - NowMs < ScaledLuaAppRootUnmountHeartbeatFastWindowSeconds then LuaAppRootUnmountHeartbeatIntervalSeconds else LuaAppRootUnmountHeartbeatSlowIntervalSeconds, beat)
 						end
 					end
 					
-					P47244.delay(LuaAppRootUnmountHeartbeatIntervalSeconds, beat)
+					P47245.delay(LuaAppRootUnmountHeartbeatIntervalSeconds, beat)
 				end,
 				reportPreviousUnmount = function(p1978)
-					-- upvalues: IRL (copy), getDefaultDeps (copy), readRecord (copy), LuaAppRootUnmountRecord (copy), IRK (copy), IRM (copy)
-					if not IRL then return end
-					local P47246 = p1978 or getDefaultDeps()
-					local AppStorageService = P47246.appStorageService
+					-- upvalues: IRM (copy), getDefaultDeps (copy), readRecord (copy), LuaAppRootUnmountRecord (copy), IRL (copy), IRN (copy)
+					if not IRM then return end
+					local P47247 = p1978 or getDefaultDeps()
+					local AppStorageService = P47247.appStorageService
 					local Record = readRecord(AppStorageService)
 					
 					if Record ~= nil then
 						AppStorageService:SetItem(LuaAppRootUnmountRecord, "")
 						AppStorageService:Flush()
 						local HiddenMs = Record.hiddenMs
-						P47246.loggingProtocol:logRobloxTelemetryEvent(IRK, {}, {
+						P47247.loggingProtocol:logRobloxTelemetryEvent(IRL, {}, {
 							msUnmountToLastAlive = Record.lastAliveMs - Record.unmountMs,
 							msUnmountToHidden = if HiddenMs then HiddenMs - Record.unmountMs else nil,
-							msUnmountToRelaunch = P47246.getNowMs() - Record.unmountMs,
+							msUnmountToRelaunch = P47247.getNowMs() - Record.unmountMs,
 							wasHidden = if HiddenMs == nil then 0 else 1,
 							heartbeatCapped = if Record.heartbeatCapped == true then 1 else 0,
-							isSameSession = if Record.sessionId == P47246.getSessionId() then 1 else 0,
+							isSameSession = if Record.sessionId == P47247.getSessionId() then 1 else 0,
 							previousSessionId = Record.sessionId,
 							previousAppVersion = Record.appVersion,
-							platform = P47246.getPlatform(),
-							trigger = if IRM then Record.trigger or "root_unmount" else nil,
-							restart = if IRM then Record.restart else nil
+							platform = P47247.getPlatform(),
+							trigger = if IRN then Record.trigger or "root_unmount" else nil,
+							restart = if IRN then Record.restart else nil
 						})
 						
 						return
@@ -873664,15 +873688,15 @@ return table.freeze({
 			local Wg = Tbl1.loadModule("wg")
 			local Wi = nil
 			local ED = nil
-			local Callback1 = nil
 			local Callback = nil
+			local Callback1 = nil
 			local ChatEntryPointNames = nil
 			
 			if Wg then
 				Wi = Tbl1.loadModule("wi")
 				ED = Tbl1.loadModule("ED")
-				Callback1 = Tbl1.loadModule("EE")
-				Callback = Tbl1.loadModule("HD")
+				Callback = Tbl1.loadModule("EE")
+				Callback1 = Tbl1.loadModule("HD")
 				ChatEntryPointNames = Tbl1.loadModule("aaS").Enums.ChatEntryPointNames
 			end
 			local _ = Tbl1.loadModule("aaT")
@@ -873693,30 +873717,30 @@ return table.freeze({
 			local FFlagEnablePioneerPostAuthGameJoin = VT.FFlagEnablePioneerPostAuthGameJoin
 			local Localization = Tbl1.loadModule("fQW").Localization
 			local Ivb = Tbl1.loadModule("ivb")
-			local IEy = Tbl1.loadModule("iEy")
-			local IEH = Tbl1.loadModule("iEH")
+			local IEz = Tbl1.loadModule("iEz")
+			local IEI = Tbl1.loadModule("iEI")
 			local DRY = Tbl1.loadModule("dRY")
 			local ProviderContainer = DRY.Components.ProviderContainer
 			local ReactProfiler = DRY.Profiling.ReactProfiler
 			local ReactProfilerContext = DRY.Profiling.ReactProfilerContext
-			local ICR = Tbl1.loadModule("iCR")
-			local IEI = Tbl1.loadModule("iEI")
-			local AaU = Tbl1.loadModule("aaU")
+			local ICS = Tbl1.loadModule("iCS")
 			local IEJ = Tbl1.loadModule("iEJ")
-			local IFS = Tbl1.loadModule("iFS")
+			local AaU = Tbl1.loadModule("aaU")
+			local IEK = Tbl1.loadModule("iEK")
 			local IFT = Tbl1.loadModule("iFT")
-			local IFV = Tbl1.loadModule("iFV")
-			local IFZ = Tbl1.loadModule("iFZ")
+			local IFU = Tbl1.loadModule("iFU")
+			local IFW = Tbl1.loadModule("iFW")
 			local IGa = Tbl1.loadModule("iGa")
 			local IGb = Tbl1.loadModule("iGb")
-			local B = Tbl1.loadModule("B")
 			local IGc = Tbl1.loadModule("iGc")
-			local IGe = Tbl1.loadModule("iGe")
+			local B = Tbl1.loadModule("B")
+			local IGd = Tbl1.loadModule("iGd")
 			local IGf = Tbl1.loadModule("iGf")
+			local IGg = Tbl1.loadModule("iGg")
 			local UIBloxModule = require(CorePackages.Packages.UIBlox)
 			local DQI = Tbl1.loadModule("dQI")
-			local IGj = Tbl1.loadModule("iGj")
-			local IGo = Tbl1.loadModule("iGo")
+			local IGk = Tbl1.loadModule("iGk")
+			local IGp = Tbl1.loadModule("iGp")
 			local InAppAchievementManager = Tbl1.loadModule("dNY").InAppAchievementManager
 			local Provider = Tbl1.loadModule("eAQ").FocusNavigableSurfaceRegistry.Provider
 			local AppReadyHandler = Tbl1.loadModule("dQR").AppReadyHandler
@@ -873726,28 +873750,28 @@ return table.freeze({
 			
 			if Tbl1.loadModule("vT").FFlagImportVirtualCursorToUA then
 				if FFlagVirtualCursorModularization then
-					Tbl1.loadModule("iGp")
+					Tbl1.loadModule("iGq")
 				else
-					Tbl1.loadModule("iGN")
+					Tbl1.loadModule("iGO")
 				end
 			end
-			local IGZ = Tbl1.loadModule("iGZ")
-			local DesignTokenProvider = Tbl1.loadModule("eAj").DesignTokenProvider
 			local IHa = Tbl1.loadModule("iHa")
-			local IHp = Tbl1.loadModule("iHp")
+			local DesignTokenProvider = Tbl1.loadModule("eAj").DesignTokenProvider
+			local IHb = Tbl1.loadModule("iHb")
+			local IHq = Tbl1.loadModule("iHq")
 			local SelectionCursorProvider = UIBloxModule.App.SelectionImage.SelectionCursorProvider
 			local CursorProvider = UIBloxModule.App.SelectionCursor.CursorProvider
-			local IHr = Tbl1.loadModule("iHr")
+			local IHs = Tbl1.loadModule("iHs")
 			local Irr = Tbl1.loadModule("irr")
 			local ApolloProvider = require(CorePackages.Packages.ApolloClient).ApolloProvider
-			local SquadExternalContractProvider = Tbl1.loadModule("iHv").SquadExternalContractProvider
+			local SquadExternalContractProvider = Tbl1.loadModule("iHw").SquadExternalContractProvider
 			local SquadLocationEnum = Tbl1.loadModule("cJg").SquadLocationEnum
-			local IHw = Tbl1.loadModule("iHw")
-			local ILr = Tbl1.loadModule("iLr")
+			local IHx = Tbl1.loadModule("iHx")
 			local ILs = Tbl1.loadModule("iLs")
 			local ILt = Tbl1.loadModule("iLt")
-			local ILz = Tbl1.loadModule("iLz")
-			local ILF = Tbl1.loadModule("iLF")
+			local ILu = Tbl1.loadModule("iLu")
+			local ILA = Tbl1.loadModule("iLA")
+			local ILG = Tbl1.loadModule("iLG")
 			local GetFFlagEnableUnifiedWebViewsFunction = Tbl1.loadModule("vT").GetFFlagEnableUnifiedWebViews
 			local FFlagSignalsNavP2NavigationPrimitives = VT.FFlagSignalsNavP2NavigationPrimitives
 			local FFlagUseSignalsForSquadExperienceInvite = VT.FFlagUseSignalsForSquadExperienceInvite
@@ -873770,53 +873794,53 @@ return table.freeze({
 			local AppContentProvider = Tbl1.loadModule("evU").AppContentProvider
 			local AppUserInputService = Tbl1.loadModule("evU").AppUserInputService
 			local AppSessionService = Tbl1.loadModule("evU").AppSessionService
-			local ILH = Tbl1.loadModule("iLH")
-			local EvY = Tbl1.loadModule("evY")
 			local ILI = Tbl1.loadModule("iLI")
+			local EvY = Tbl1.loadModule("evY")
+			local ILJ = Tbl1.loadModule("iLJ")
 			local AppUserGameSettings = Tbl1.loadModule("evU").AppUserGameSettings
 			local AppUpdateService1 = Tbl1.loadModule("evU").AppUpdateService
 			local EventIngest = Tbl1.loadModule("ckd").AnalyticsReporters.EventIngest
 			local FPb = Tbl1.loadModule("fPb")
 			local HsG = Tbl1.loadModule("hsG")
 			local AppUpdateServiceWrapper = Tbl1.loadModule("iwY").AppUpdateServiceWrapper
-			local ILV = Tbl1.loadModule("iLV")
+			local ILW = Tbl1.loadModule("iLW")
 			local RoactAppExperimentModule = require(CorePackages.Packages.RoactAppExperiment)
 			local RequestInternalWrapperFunction = Tbl1.loadModule("dMl").NetworkLayers.requestInternalWrapper
-			local ILW = Tbl1.loadModule("iLW")
 			local ILX = Tbl1.loadModule("iLX")
 			local ILY = Tbl1.loadModule("iLY")
 			local ILZ = Tbl1.loadModule("iLZ")
-			local RoactAnalyticsCommonGameEvents = Tbl1.loadModule("evU").RoactAnalyticsCommonGameEvents
 			local IMa = Tbl1.loadModule("iMa")
+			local RoactAnalyticsCommonGameEvents = Tbl1.loadModule("evU").RoactAnalyticsCommonGameEvents
+			local IMb = Tbl1.loadModule("iMb")
 			local AppStartupSequenceTag = Tbl1.loadModule("evU").AppStartupSequenceTag
 			local CreatePerformFetchMiddlewareFunction = Tbl1.loadModule("dMl").createPerformFetchMiddleware
 			local AppStartupMessageService = Tbl1.loadModule("evU").AppStartupMessageService
 			local RoactAppPolicy = Tbl1.loadModule("dRW").RoactAppPolicy
 			local AppFeaturePolicies = Tbl1.loadModule("dRW").AppFeaturePolicies
-			local ChatPolicies = Tbl1.loadModule("iMk").ChatPolicies
-			local AvatarPolicies = Tbl1.loadModule("iMl").AvatarPolicies
-			local SharePolicies = Tbl1.loadModule("iMk").SharePolicies
+			local ChatPolicies = Tbl1.loadModule("iMl").ChatPolicies
+			local AvatarPolicies = Tbl1.loadModule("iMm").AvatarPolicies
+			local SharePolicies = Tbl1.loadModule("iMl").SharePolicies
 			local Number: number? = tonumber(settings():GetFVariable("LuaAnalyticsReleasePeriod"))
-			local IMm = Tbl1.loadModule("iMm")
 			local IMn = Tbl1.loadModule("iMn")
+			local IMo = Tbl1.loadModule("iMo")
 			local Ebx = Tbl1.loadModule("ebx")
 			local HomePageLoadTracker = Tbl1.loadModule("ipp").HomePageLoadTracker
 			local DMd = Tbl1.loadModule("dMd")
-			local IMo = Tbl1.loadModule("iMo")
+			local IMp = Tbl1.loadModule("iMp")
 			local GetLegacyRouteFromRoactNavigationStateFunction = Tbl1.loadModule("dLX").Utils.getLegacyRouteFromRoactNavigationState
 			local StartupMessageContainer = Tbl1.loadModule("cJk").StartupMessageContainer
-			local SocialGraphSyncManager = Tbl1.loadModule("iMp").SocialGraphSyncManager
+			local SocialGraphSyncManager = Tbl1.loadModule("iMq").SocialGraphSyncManager
 			local FeedbackManagerInjectionContextProvider = Tbl1.loadModule("hdi").FeedbackManagerInjectionContextProvider
-			local AppInteractionFeedbackProvider = Tbl1.loadModule("iMG").AppInteractionFeedbackProvider
+			local AppInteractionFeedbackProvider = Tbl1.loadModule("iMH").AppInteractionFeedbackProvider
 			local DiscoveryAppLaunchTracker = Tbl1.loadModule("iog").DiscoveryAppLaunchTracker
 			local BugReporterEventReceiver = Tbl1.loadModule("ize").BugReporterEventReceiver
-			local IMH = Tbl1.loadModule("iMH")
-			local AppGamepadDisconnectHandler = Tbl1.loadModule("iMJ").AppGamepadDisconnectHandler
+			local IMI = Tbl1.loadModule("iMI")
+			local AppGamepadDisconnectHandler = Tbl1.loadModule("iMK").AppGamepadDisconnectHandler
 			
 			if Tbl1.loadModule("EnableLuaAppBootcamp")() then
 				local Success1, Result2 = pcall(function()
 					-- upvalues: Tbl1 (upval)
-					return Tbl1.loadModule("iMU")
+					return Tbl1.loadModule("iMV")
 				end)
 				
 				if Success1 then
@@ -873846,30 +873870,30 @@ return table.freeze({
 				FFlagLuaAppEnableRoRumRouteTracker = Tbl1.loadModule("LuaAppEnableRoRumRouteTracker"),
 				FFlagFocusNavigationRefocusSuppression = Tbl1.loadModule("vT").FFlagFocusNavigationRefocusSuppression,
 				FFlagLuaAppNavTTIMeasurementV2 = Tbl1.loadModule("vT").FFlagLuaAppNavTTIMeasurementV2,
-				markNavigationCommitted = Tbl1.loadModule("iOt").markCommitted
+				markNavigationCommitted = Tbl1.loadModule("iOu").markCommitted
 			}
-			local IOu = nil
+			local IOv = nil
 			local GBV = nil
 			
 			if config1.FFlagLuaAppUseAppHttpStore then
-				IOu = Tbl1.loadModule("iOu")
+				IOv = Tbl1.loadModule("iOv")
 				GBV = Tbl1.loadModule("gBV")
 			end
-			local IOv = if config1.FFlagLuaAppReactTreeUnmountCounter then Tbl1.loadModule("iOv") else nil
+			local IOw = if config1.FFlagLuaAppReactTreeUnmountCounter then Tbl1.loadModule("iOw") else nil
 			local config = {
-				AvatarSceneInteractionProvider = Tbl1.loadModule("iOw"),
-				BodyDataProvider = Tbl1.loadModule("iOz"),
-				AdjustmentDataProvider = Tbl1.loadModule("iOB"),
-				AppliedDescriptionProvider = Tbl1.loadModule("iOD"),
+				AvatarSceneInteractionProvider = Tbl1.loadModule("iOx"),
+				BodyDataProvider = Tbl1.loadModule("iOA"),
+				AdjustmentDataProvider = Tbl1.loadModule("iOC"),
+				AppliedDescriptionProvider = Tbl1.loadModule("iOE"),
 				AvatarSaveContextProvider = Tbl1.loadModule("hdp").Context.AvatarSaveContextProvider
 			}
-			local IOF = Tbl1.loadModule("iOF")
-			local IQd = Tbl1.loadModule("iQd")
+			local IOG = Tbl1.loadModule("iOG")
+			local IQe = Tbl1.loadModule("iQe")
 			local DQQ = Tbl1.loadModule("dQQ")
-			local IQf = Tbl1.loadModule("iQf")
+			local IQg = Tbl1.loadModule("iQg")
 			local ItU = if VT.FFlagSignalsNavPendingLock then Tbl1.loadModule("itU") else nil
 			local Hck = Tbl1.loadModule("hck")
-			local IQg = Tbl1.loadModule("iQg")
+			local IQh = Tbl1.loadModule("iQh")
 			local DQN = Tbl1.loadModule("dQN")
 			local DQO = if VT.FFlagUseSignalsNavigation then Tbl1.loadModule("dQO") else nil
 			local DZW = if VT.FFlagEnableSplitPaneSessionL3 then Tbl1.loadModule("dZW") else nil
@@ -873920,7 +873944,7 @@ return table.freeze({
 			}
 			
 			function UniversalApp.init(p1978)
-				-- upvalues: CjP (copy), AaU (copy), AvatarEditorService (copy), config1 (copy), DiscoveryAppLaunchTracker (copy), RoduxModule (copy), FFlagSignalsNavP2NavigationPrimitives (copy), Cka (copy), Ebx (copy), ResolveNavigationTargetFunction (copy), HomePageLoadTracker (copy), CreatePerformFetchMiddlewareFunction (copy), ILF (copy), Tbl1 (upval), FFlagUseSignalsForSquadExperienceInvite (copy), IGj (copy), DQI (copy), CreateStore (copy), Cke (copy), Wg (copy), Callback1 (ref), Callback (ref), ChatEntryPointNames (ref), VT (copy), createAppContainer (copy), DQQ (copy), Ckc (copy), SystemInfoProtocol (copy), LinkingProtocol (copy), GameProtocol (copy), PermissionsProtocol (copy), PrefetchProtocol (copy), ExternalContentSharingProtocol (copy), Localization (copy), LocalizationService (copy), GuiService (copy), IOu (ref), RequestInternalWrapperFunction (copy), ILH (copy), SessionService (copy), StartupMessageService (copy), EventIngest (copy), EventIngestService (copy), AppUpdateServiceWrapper (copy), AppUpdateService (copy), IMa (copy), ReactFocusNavigationModule (copy), GamepadService (copy), GetLegacyRouteFromRoactNavigationStateFunction (copy), Hck (copy), IQf (copy), DQO (copy), DZW (copy), B (copy), ILI (copy), InAppAchievementManager (copy), DRY (copy), ICR (copy), IQg (copy)
+				-- upvalues: CjP (copy), AaU (copy), AvatarEditorService (copy), config1 (copy), DiscoveryAppLaunchTracker (copy), RoduxModule (copy), FFlagSignalsNavP2NavigationPrimitives (copy), Cka (copy), Ebx (copy), ResolveNavigationTargetFunction (copy), HomePageLoadTracker (copy), CreatePerformFetchMiddlewareFunction (copy), ILG (copy), Tbl1 (upval), FFlagUseSignalsForSquadExperienceInvite (copy), IGk (copy), DQI (copy), CreateStore (copy), Cke (copy), Wg (copy), Callback (ref), Callback1 (ref), ChatEntryPointNames (ref), VT (copy), createAppContainer (copy), DQQ (copy), Ckc (copy), SystemInfoProtocol (copy), LinkingProtocol (copy), GameProtocol (copy), PermissionsProtocol (copy), PrefetchProtocol (copy), ExternalContentSharingProtocol (copy), Localization (copy), LocalizationService (copy), GuiService (copy), IOv (ref), RequestInternalWrapperFunction (copy), ILI (copy), SessionService (copy), StartupMessageService (copy), EventIngest (copy), EventIngestService (copy), AppUpdateServiceWrapper (copy), AppUpdateService (copy), IMb (copy), ReactFocusNavigationModule (copy), GamepadService (copy), GetLegacyRouteFromRoactNavigationStateFunction (copy), Hck (copy), IQg (copy), DQO (copy), DZW (copy), B (copy), ILJ (copy), InAppAchievementManager (copy), DRY (copy), ICS (copy), IQh (copy)
 				CjP.default:logEventOnce("universal_app_init_begin")
 				p1978._pageObjectManager = AaU.new()
 				local config = {
@@ -873947,24 +873971,24 @@ return table.freeze({
 					end)))
 				end
 				table.insert(List, CreatePerformFetchMiddlewareFunction(config1.FIntLuaAppBatchFetchingStatusDelayMs / 1000))
-				table.insert(List, ILF)
-				table.insert(List, Tbl1.loadModule("iQK"))
-				table.insert(List, Tbl1.loadModule("iQT"))
-				table.insert(List, Tbl1.loadModule("iQV"))
+				table.insert(List, ILG)
+				table.insert(List, Tbl1.loadModule("iQL"))
+				table.insert(List, Tbl1.loadModule("iQU"))
+				table.insert(List, Tbl1.loadModule("iQW"))
 				
 				if FFlagUseSignalsForSquadExperienceInvite then
-					table.insert(List, Tbl1.loadModule("iQX").SignalsSquadMiddleware)
+					table.insert(List, Tbl1.loadModule("iQY").SignalsSquadMiddleware)
 				end
-				table.insert(List, Tbl1.loadModule("iRa").createSignalsMiddleware((Tbl1.loadModule("iRb"))))
-				p1978._store = CreateStore(Cke, nil, List, IGj(DQI), if DiscoveryAppLaunchTracker.isEnabled() and DiscoveryAppLaunchTracker.default then _G.__RODUX_STORE_DEV_TOOLS__ or DiscoveryAppLaunchTracker.default.roduxTracker else _G.__RODUX_STORE_DEV_TOOLS__)
+				table.insert(List, Tbl1.loadModule("iRb").createSignalsMiddleware((Tbl1.loadModule("iRc"))))
+				p1978._store = CreateStore(Cke, nil, List, IGk(DQI), if DiscoveryAppLaunchTracker.isEnabled() and DiscoveryAppLaunchTracker.default then _G.__RODUX_STORE_DEV_TOOLS__ or DiscoveryAppLaunchTracker.default.roduxTracker else _G.__RODUX_STORE_DEV_TOOLS__)
 				
 				if Wg then
 					p1978._callChatContext = {
 						tryMuteExperienceVoice = function() end,
 						onOpenChat = function(ConversationId)
-							-- upvalues: p1978 (copy), Callback1 (upval), Callback (upval), ChatEntryPointNames (upval)
-							p1978._store:dispatch(Callback1({ conversationId = ConversationId }, true))
-							p1978._store:dispatch(Callback(ChatEntryPointNames.CallingPip))
+							-- upvalues: p1978 (copy), Callback (upval), Callback1 (upval), ChatEntryPointNames (upval)
+							p1978._store:dispatch(Callback({ conversationId = ConversationId }, true))
+							p1978._store:dispatch(Callback1(ChatEntryPointNames.CallingPip))
 						end
 					}
 				end
@@ -873981,13 +874005,13 @@ return table.freeze({
 				p1978._guiService = GuiService
 				
 				if config1.FFlagLuaAppUseAppHttpStore then
-					p1978._appHttpStore = IOu(p1978._store, RequestInternalWrapperFunction(p1978.props.httpService), p1978._guiService)
+					p1978._appHttpStore = IOv(p1978._store, RequestInternalWrapperFunction(p1978.props.httpService), p1978._guiService)
 				end
-				p1978._sessionService = if config1.FFlagUseSessionServiceWrapper then ILH else SessionService
+				p1978._sessionService = if config1.FFlagUseSessionServiceWrapper then ILI else SessionService
 				p1978._startupMessage = StartupMessageService
 				p1978._eventIngest = EventIngest.new(EventIngestService)
 				p1978._appUpdate = AppUpdateServiceWrapper.new(AppUpdateService)
-				p1978._commonGameEvents = IMa.get(SessionService, p1978._analytics, p1978._eventIngest)
+				p1978._commonGameEvents = IMb.get(SessionService, p1978._analytics, p1978._eventIngest)
 				p1978._appStartupSequence = Tbl1.loadModule("cJk").AppStartupSequence.default
 				p1978._focusNavigationService = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui, {
 					shouldSuppressContainerRefocus = if config1.FFlagFocusNavigationRefocusSuppression then function()
@@ -874021,7 +874045,7 @@ return table.freeze({
 					end
 				end
 				if VT.FFlagSignalsNavProjected then
-					p1978._navigationProjection = IQf(DQO, {
+					p1978._navigationProjection = IQg(DQO, {
 						onCommitted = if config1.FFlagLuaAppNavTTIMeasurementV2 then config1.markNavigationCommitted else nil,
 						onStateChange = p1978._updateRoute
 					})
@@ -874031,14 +874055,14 @@ return table.freeze({
 					DZW.SplitL3SessionHelper.onSessionsUpdated()
 				end else nil
 				B:connectToStore(p1978._store)
-				p1978._appRequestService = ILI(RequestInternalWrapperFunction(p1978.props.httpService), p1978._store, p1978._guiService)
+				p1978._appRequestService = ILJ(RequestInternalWrapperFunction(p1978.props.httpService), p1978._store, p1978._guiService)
 				p1978._achievementManager = InAppAchievementManager.new(p1978._store)
 				p1978._profilerContext = DRY.Profiling.createReactProfilerContext()
-				ICR.createAppLaunchReactProfilerLogger(p1978._profilerContext, "home_page_interactive")
-				IQg()
+				ICS.createAppLaunchReactProfilerLogger(p1978._profilerContext, "home_page_interactive")
+				IQh()
 				
 				if config1.FFlagEnableReadAloudInUA then
-					Tbl1.loadModule("iRo").ConnectReadAloudToSettings()
+					Tbl1.loadModule("iRp").ConnectReadAloudToSettings()
 				end
 				CjP.default:logEventOnce("universal_app_init_end")
 			end
@@ -874079,7 +874103,7 @@ return table.freeze({
 			end
 			
 			function UniversalApp.render(p1979)
-				-- upvalues: Irr (copy), ReactProfilerContext (copy), ReactProfiler (copy), VT (copy), DQN (copy), DQO (copy), config1 (copy), Hck (copy), RoactAppExperimentModule (copy), IXPService (copy), RoactRoduxModule (copy), RoactAppPolicy (copy), AppFeaturePolicies (copy), ChatPolicies (copy), AvatarPolicies (copy), SharePolicies (copy), IEy (copy), IEH (copy), DesignTokenProvider (copy), IHa (copy), IHp (copy), IHr (copy), IGZ (copy), ReactFocusNavigationModule (copy), Provider (copy), Tbl1 (upval), config (copy), FPb (copy), HsG (copy), ApolloProvider (copy), IQd (copy), AppInteractionFeedbackProvider (copy), FeedbackManagerInjectionContextProvider (copy), CjY (copy), SquadExternalContractProvider (copy), ILt (copy), SquadLocationEnum (copy), Wg (copy), ED (ref), ILr (copy), IMn (copy), ILW (copy), ILX (copy), ILY (copy), ILZ (copy), RoactModule (copy), IHw (copy), IFS (copy), IFT (copy), IFV (copy), IFZ (copy), IGa (copy), IEI (copy), Number (copy), IGb (copy), IEJ (copy), ILs (copy), IGc (copy), DZW (copy), DQQ (copy), IGe (copy), IGf (copy), IGo (copy), IMo (copy), IMm (copy), ILV (copy), FFlagEnablePioneerPostAuthGameJoin (copy), IsPioneerLaunchFunction (copy), UserAgreementsManager (copy), AppReadyHandler (copy), FFlagSignalsNavP2NavigationPrimitives (copy), RnBypassAdapter (copy), DMd (copy), ILz (copy), Wi (ref), Ivb (copy), StartupMessageContainer (copy), BugReporterEventReceiver (copy), SocialGraphSyncManager (copy), IMH (copy), AppGamepadDisconnectHandler (copy), IOF (copy), VU (copy), ProviderContainer (copy), SelectionCursorProvider (copy), CursorProvider (copy)
+				-- upvalues: Irr (copy), ReactProfilerContext (copy), ReactProfiler (copy), VT (copy), DQN (copy), DQO (copy), config1 (copy), Hck (copy), RoactAppExperimentModule (copy), IXPService (copy), RoactRoduxModule (copy), RoactAppPolicy (copy), AppFeaturePolicies (copy), ChatPolicies (copy), AvatarPolicies (copy), SharePolicies (copy), IEz (copy), IEI (copy), DesignTokenProvider (copy), IHb (copy), IHq (copy), IHs (copy), IHa (copy), ReactFocusNavigationModule (copy), Provider (copy), Tbl1 (upval), config (copy), FPb (copy), HsG (copy), ApolloProvider (copy), IQe (copy), AppInteractionFeedbackProvider (copy), FeedbackManagerInjectionContextProvider (copy), CjY (copy), SquadExternalContractProvider (copy), ILu (copy), SquadLocationEnum (copy), Wg (copy), ED (ref), ILs (copy), IMo (copy), ILX (copy), ILY (copy), ILZ (copy), IMa (copy), RoactModule (copy), IHx (copy), IFT (copy), IFU (copy), IFW (copy), IGa (copy), IGb (copy), IEJ (copy), Number (copy), IGc (copy), IEK (copy), ILt (copy), IGd (copy), DZW (copy), DQQ (copy), IGf (copy), IGg (copy), IGp (copy), IMp (copy), IMn (copy), ILW (copy), FFlagEnablePioneerPostAuthGameJoin (copy), IsPioneerLaunchFunction (copy), UserAgreementsManager (copy), AppReadyHandler (copy), FFlagSignalsNavP2NavigationPrimitives (copy), RnBypassAdapter (copy), DMd (copy), ILA (copy), Wi (ref), Ivb (copy), StartupMessageContainer (copy), BugReporterEventReceiver (copy), SocialGraphSyncManager (copy), IMI (copy), AppGamepadDisconnectHandler (copy), IOG (copy), VU (copy), ProviderContainer (copy), SelectionCursorProvider (copy), CursorProvider (copy)
 				local AppName = p1979.props.appName
 				local List = {}
 				table.insert(List, {
@@ -874130,21 +874154,21 @@ return table.freeze({
 				})
 				p1979:appendRoactServiceProviders(List)
 				table.insert(List, {
-					class = IEy,
+					class = IEz,
 					props = { style = { themeName = "dark", fontName = "gotham" } }
 				})
 				
 				if config1.FFlagLuaAppDesignFoundationsBridge then
-					table.insert(List, { class = IEH })
+					table.insert(List, { class = IEI })
 				end
 				table.insert(List, {
 					class = DesignTokenProvider,
-					props = { tokenMappers = IHa }
+					props = { tokenMappers = IHb }
 				})
-				table.insert(List, { class = IHp })
-				table.insert(List, { class = IHr, props = { themeName = "dark", theme = Irr } })
+				table.insert(List, { class = IHq })
+				table.insert(List, { class = IHs, props = { themeName = "dark", theme = Irr } })
 				table.insert(List, {
-					class = IGZ,
+					class = IHa,
 					props = { localization = p1979._localization }
 				})
 				table.insert(List, {
@@ -874155,7 +874179,7 @@ return table.freeze({
 				
 				if VT.FFlagEnableSplitPane then
 					table.insert(List, {
-						class = Tbl1.loadModule("iRG"),
+						class = Tbl1.loadModule("iRH"),
 						props = {
 							connectRouteSignal = if VT.FFlagEnableSplitPaneSessionL3 then p1979._connectRouteSignal else nil
 						}
@@ -874171,7 +874195,7 @@ return table.freeze({
 					class = HsG.Provider,
 					props = { pageObjectManager = p1979._pageObjectManager }
 				})
-				table.insert(List, { class = ApolloProvider, props = { client = IQd } })
+				table.insert(List, { class = ApolloProvider, props = { client = IQe } })
 				table.insert(List, { class = AppInteractionFeedbackProvider })
 				table.insert(List, { class = FeedbackManagerInjectionContextProvider })
 				table.insert(List, { class = CjY.ResponsiveProvider })
@@ -874180,7 +874204,7 @@ return table.freeze({
 					table.insert(List, {
 						class = SquadExternalContractProvider,
 						props = {
-							contract = ILt,
+							contract = ILu,
 							squadLocation = SquadLocationEnum.UniversalApp
 						}
 					})
@@ -874191,43 +874215,43 @@ return table.freeze({
 						props = { value = p1979._callChatContext }
 					})
 				end
-				table.insert(List, { class = ILr })
+				table.insert(List, { class = ILs })
 				local List1 = {}
-				table.insert(List1, IMn)
-				table.insert(List1, ILW)
+				table.insert(List1, IMo)
+				table.insert(List1, ILX)
 				
 				if config1.GetFFlagEnableAndroidWidgetsLuaIXP() then
-					table.insert(List1, ILX)
-				end
-				if config1.GetFFlagEnableIOSUIRefactorLuaIXP() then
 					table.insert(List1, ILY)
 				end
-				if config1.GetFFlagEnableIosAuthServiceLuaIXP() then
+				if config1.GetFFlagEnableIOSUIRefactorLuaIXP() then
 					table.insert(List1, ILZ)
+				end
+				if config1.GetFFlagEnableIosAuthServiceLuaIXP() then
+					table.insert(List1, IMa)
 				end
 				return RoactModule.createElement(ProviderContainer, { providers = List }, {
 					CursorProvider = RoactModule.createElement(SelectionCursorProvider, {}, {
 						NewCursorProvider = RoactModule.createElement(CursorProvider, {}, {
-							EventReceivers = RoactModule.createElement(IHw),
-							MemStorageSubscribers = next(List1) and RoactModule.createElement(IFS, { receiverComponents = List1 }) or nil,
-							LocalPlayerManager = RoactModule.createElement(IFT),
-							ViewportManager = RoactModule.createElement(IFV),
-							FrameRateManager = RoactModule.createElement(IFZ),
-							LocaleManager = RoactModule.createElement(IGa, { localization = p1979._localization }),
-							EventStreamUpdater = RoactModule.createElement(IEI, { releasePeriod = Number }),
-							LocalStorageListener = RoactModule.createElement(IGb),
-							MutedErrorReporter = RoactModule.createElement(IEJ, { appName = AppName }),
-							BacktraceReporterAdaptor = RoactModule.createElement(ILs),
-							SessionManager = RoactModule.createElement(IGc, {
+							EventReceivers = RoactModule.createElement(IHx),
+							MemStorageSubscribers = next(List1) and RoactModule.createElement(IFT, { receiverComponents = List1 }) or nil,
+							LocalPlayerManager = RoactModule.createElement(IFU),
+							ViewportManager = RoactModule.createElement(IFW),
+							FrameRateManager = RoactModule.createElement(IGa),
+							LocaleManager = RoactModule.createElement(IGb, { localization = p1979._localization }),
+							EventStreamUpdater = RoactModule.createElement(IEJ, { releasePeriod = Number }),
+							LocalStorageListener = RoactModule.createElement(IGc),
+							MutedErrorReporter = RoactModule.createElement(IEK, { appName = AppName }),
+							BacktraceReporterAdaptor = RoactModule.createElement(ILt),
+							SessionManager = RoactModule.createElement(IGd, {
 								connectRouteSignal = p1979._connectRouteSignal,
 								onSessionsUpdated = p1979._handleSessionsUpdated,
 								getL2Exclusions = if VT.FFlagEnableSplitPaneSessionL3 then DZW.SplitL3SessionHelper.createGetL2Exclusions(DQQ.router) else nil
 							}),
-							RoRumRouteTracker = if config1.FFlagLuaAppEnableRoRumRouteTracker then RoactModule.createElement(IGe) else nil,
-							UserHeartbeatsManager = RoactModule.createElement(IGf),
-							SiteAlertManager = RoactModule.createElement(IGo),
-							AppBackgroundSoundManager = if IMo() then RoactModule.createElement(IMm) else nil,
-							AppUpdateManager = RoactModule.createElement(ILV),
+							RoRumRouteTracker = if config1.FFlagLuaAppEnableRoRumRouteTracker then RoactModule.createElement(IGf) else nil,
+							UserHeartbeatsManager = RoactModule.createElement(IGg),
+							SiteAlertManager = RoactModule.createElement(IGp),
+							AppBackgroundSoundManager = if IMp() then RoactModule.createElement(IMn) else nil,
+							AppUpdateManager = RoactModule.createElement(ILW),
 							UserAgreementsManager = if FFlagEnablePioneerPostAuthGameJoin and IsPioneerLaunchFunction() then nil else RoactModule.createElement(UserAgreementsManager),
 							AppReadyHandler = RoactModule.createElement(AppReadyHandler),
 							RnBypassAdapter = if FFlagSignalsNavP2NavigationPrimitives then nil else RoactModule.createElement(RnBypassAdapter, {
@@ -874235,15 +874259,15 @@ return table.freeze({
 								ApplyRoactNavigationHistory = DMd,
 								updateRoute = p1979._updateRoute
 							}),
-							AppChatToastManagerUA = RoactModule.createElement(ILz),
+							AppChatToastManagerUA = RoactModule.createElement(ILA),
 							AppFriendsCallingCallPip = if Wi then RoactModule.createElement(Wi) else nil,
 							AppConfigurer = RoactModule.createElement(Ivb, { store = p1979._store }),
 							StartupMessageContainer = RoactModule.createElement(StartupMessageContainer),
 							BugReporterEventReceiver = if config1.GetFFlagEnableInAppBugReporting() then RoactModule.createElement(BugReporterEventReceiver) else nil,
 							SocialGraphSyncManager = RoactModule.createElement(SocialGraphSyncManager),
-							MouseCursorHandler = RoactModule.createElement(IMH),
+							MouseCursorHandler = RoactModule.createElement(IMI),
 							AppGamepadDisconnectHandler = RoactModule.createElement(AppGamepadDisconnectHandler),
-							PostAppInteractiveLoader = RoactModule.createElement(IOF),
+							PostAppInteractiveLoader = RoactModule.createElement(IOG),
 							PopLatencyOverlay = if VT.FFlagEnablePopLatencyOverlay then RoactModule.createElement(VU.default) elseif config1.FFlagDebugEnablePopLatencyOverlayForAdmins then RoactModule.createElement(VU.adminOnly) else nil
 						})
 					})
@@ -874255,24 +874279,24 @@ return table.freeze({
 				if config1.FFlagLuaAppRootUnmountQuitTiming then
 					pcall(function()
 						-- upvalues: Tbl1 (upval)
-						Tbl1.loadModule("iRJ").reportPreviousUnmount()
+						Tbl1.loadModule("iRK").reportPreviousUnmount()
 					end)
 				end
 			end
 			
 			function UniversalApp.willUnmount(p1979)
-				-- upvalues: config1 (copy), Tbl1 (upval), VT (copy), CjP (copy), IOv (ref), GBV (ref)
+				-- upvalues: config1 (copy), Tbl1 (upval), VT (copy), CjP (copy), IOw (ref), GBV (ref)
 				if config1.FFlagLuaAppRootUnmountQuitTiming then
 					pcall(function()
 						-- upvalues: Tbl1 (upval)
-						Tbl1.loadModule("iRJ").recordUnmount()
+						Tbl1.loadModule("iRK").recordUnmount()
 					end)
 				end
 				if VT.FFlagSignalsNavDeferProjection then
 					p1979._navigationProjection.invalidate()
 				end
 				if config1.FFlagLuaAppReactTreeUnmountCounter then
-					CjP.default:logRobloxTelemetryCounter(IOv, 1)
+					CjP.default:logRobloxTelemetryCounter(IOw, 1)
 				end
 				if config1.FFlagLuaAppUseAppHttpStore then
 					GBV.Instance._dispose()
@@ -874308,7 +874332,7 @@ return table.freeze({
 			return game:DefineFastFlag("LuaAppStartupFatalErrorCounter", false)
 		end
 		
-		function Tbl1.iRP()
+		function Tbl1.iRQ()
 			-- upvalues: Tbl1 (ref)
 			return {
 				eventName = "LuaAppStartupFatalError",
@@ -874318,20 +874342,20 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iRO()
+		function Tbl1.iRP()
 			-- upvalues: Tbl1 (ref)
 			local CjP = Tbl1.loadModule("cjP")
-			local IRP = Tbl1.loadModule("iRP")
+			local IRQ = Tbl1.loadModule("iRQ")
 			
 			local function getDefaultDependencies()
-				-- upvalues: CjP (copy), IRP (copy)
+				-- upvalues: CjP (copy), IRQ (copy)
 				return {
 					scriptContext = game:GetService("ScriptContext"),
 					coreGui = game:GetService("CoreGui"),
 					appStorage = game:GetService("AppStorageService"),
 					logCounter = function(Kind)
-						-- upvalues: CjP (upval), IRP (upval)
-						CjP.default:logRobloxTelemetryCounter(IRP, 1, { kind = Kind })
+						-- upvalues: CjP (upval), IRQ (upval)
+						CjP.default:logRobloxTelemetryCounter(IRQ, 1, { kind = Kind })
 					end,
 					defer = function(Callback)
 						task.defer(Callback)
@@ -874358,9 +874382,9 @@ return table.freeze({
 			return {
 				start = function(Thread, p1978)
 					-- upvalues: getDefaultDependencies (copy), reportPendingFromPreviousLaunch (copy)
-					local P47265 = p1978 or getDefaultDependencies()
-					local AppStorage = P47265.appStorage
-					reportPendingFromPreviousLaunch(P47265)
+					local P47266 = p1978 or getDefaultDependencies()
+					local AppStorage = P47266.appStorage
+					reportPendingFromPreviousLaunch(P47266)
 					local Flag = false
 					local Connection = nil
 					local Connection1 = nil
@@ -874372,7 +874396,7 @@ return table.freeze({
 					end
 					
 					local _ = function(Kind)
-						-- upvalues: Connection (ref), Connection1 (ref), AppStorage (copy), P47265 (copy)
+						-- upvalues: Connection (ref), Connection1 (ref), AppStorage (copy), P47266 (copy)
 						Connection:Disconnect()
 						Connection1:Disconnect()
 						
@@ -874381,22 +874405,22 @@ return table.freeze({
 							AppStorage:SetItem("LuaAppPendingStartupFatalError", Kind)
 							AppStorage:Flush()
 						end) then
-							P47265.logCounter(Kind)
+							P47266.logCounter(Kind)
 						end
 					end
 					
-					Connection1 = P47265.coreGui.ChildAdded:Connect(function(Child)
+					Connection1 = P47266.coreGui.ChildAdded:Connect(function(Child)
 						-- upvalues: Connection (ref), Connection1 (ref)
 						if Child.Name == "App" then
 							Connection:Disconnect()
 							Connection1:Disconnect()
 						end
 					end)
-					Connection = P47265.scriptContext.ErrorDetailed:Connect(function(Text: string)
-						-- upvalues: Connection (ref), Connection1 (ref), AppStorage (copy), P47265 (copy), Flag (ref), Thread (copy)
+					Connection = P47266.scriptContext.ErrorDetailed:Connect(function(Text: string)
+						-- upvalues: Connection (ref), Connection1 (ref), AppStorage (copy), P47266 (copy), Flag (ref), Thread (copy)
 						if string.find(Text, "------ Error caught by React ------", 1, true) == nil then
-							P47265.defer(function()
-								-- upvalues: Connection (upval), Flag (upval), Thread (upval), Connection1 (upval), AppStorage (upval), P47265 (upval)
+							P47266.defer(function()
+								-- upvalues: Connection (upval), Flag (upval), Thread (upval), Connection1 (upval), AppStorage (upval), P47266 (upval)
 								if Connection.Connected and not Flag and coroutine.status(Thread) == "dead" then
 									Connection:Disconnect()
 									Connection1:Disconnect()
@@ -874407,7 +874431,7 @@ return table.freeze({
 										AppStorage:SetItem("LuaAppPendingStartupFatalError", v661)
 										AppStorage:Flush()
 									end) then
-										P47265.logCounter("starter_death")
+										P47266.logCounter("starter_death")
 									end
 								end
 							end)
@@ -874423,7 +874447,7 @@ return table.freeze({
 							AppStorage:SetItem("LuaAppPendingStartupFatalError", v661)
 							AppStorage:Flush()
 						end) then
-							P47265.logCounter("root_error")
+							P47266.logCounter("root_error")
 						end
 					end)
 					
@@ -874441,64 +874465,64 @@ return table.freeze({
 			return game:DefineFastFlag("DebugLuaAppsUseDarkTheme", false)
 		end
 		
-		function Tbl1.iRT()
+		function Tbl1.iRU()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("EnableBuildAdPromotion6"))
 		end
 		
-		function Tbl1.iRV()
+		function Tbl1.iRW()
 			return (require(game:GetService("CorePackages").Packages.Scheduler))
 		end
 		
-		function Tbl1.iRU()
+		function Tbl1.iRV()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iRV"))
-		end
-		
-		function Tbl1.iRW()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("brB"))
+			return (Tbl1.loadModule("iRW"))
 		end
 		
 		function Tbl1.iRX()
 			-- upvalues: Tbl1 (ref)
+			return (Tbl1.loadModule("brB"))
+		end
+		
+		function Tbl1.iRY()
+			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("K"))
 		end
 		
-		function Tbl1.iRS()
+		function Tbl1.iRT()
 			-- upvalues: Tbl1 (ref)
-			local FFlagEnableSchedulerFlagOverrides = Tbl1.loadModule("iRT").FFlagEnableSchedulerFlagOverrides
-			local GetReactSchedulerIXPConfigFunction = Tbl1.loadModule("iRT").GetReactSchedulerIXPConfig
-			local GetSchedulerFlagOverrides = Tbl1.loadModule("iRT").GetSchedulerFlagOverrides
-			local IRU = Tbl1.loadModule("iRU")
-			local Default = Tbl1.loadModule("iRW").AppStartupSequence.default
-			local _ = Tbl1.loadModule("iRX")
+			local FFlagEnableSchedulerFlagOverrides = Tbl1.loadModule("iRU").FFlagEnableSchedulerFlagOverrides
+			local GetReactSchedulerIXPConfigFunction = Tbl1.loadModule("iRU").GetReactSchedulerIXPConfig
+			local GetSchedulerFlagOverrides = Tbl1.loadModule("iRU").GetSchedulerFlagOverrides
+			local IRV = Tbl1.loadModule("iRV")
+			local Default = Tbl1.loadModule("iRX").AppStartupSequence.default
+			local _ = Tbl1.loadModule("iRY")
 			local LuaAppStartupReactSchedulerDelayMs = game:DefineFastInt("LuaAppStartupReactSchedulerDelayMs", 0)
 			local LuaAppStartupReactSchedulerInterval = game:DefineFastInt("LuaAppStartupReactSchedulerInterval", 15)
 			
 			return {
 				startup = function()
-					-- upvalues: GetReactSchedulerIXPConfigFunction (copy), IRU (copy), FFlagEnableSchedulerFlagOverrides (copy), GetSchedulerFlagOverrides (copy), LuaAppStartupReactSchedulerDelayMs (copy), LuaAppStartupReactSchedulerInterval (copy), Default (copy)
+					-- upvalues: GetReactSchedulerIXPConfigFunction (copy), IRV (copy), FFlagEnableSchedulerFlagOverrides (copy), GetSchedulerFlagOverrides (copy), LuaAppStartupReactSchedulerDelayMs (copy), LuaAppStartupReactSchedulerInterval (copy), Default (copy)
 					local ReactSchedulerIXPConfig = GetReactSchedulerIXPConfigFunction()
 					
 					if ReactSchedulerIXPConfig then
-						IRU.unstable_setSchedulerFlags(ReactSchedulerIXPConfig)
+						IRV.unstable_setSchedulerFlags(ReactSchedulerIXPConfig)
 					end
 					if FFlagEnableSchedulerFlagOverrides then
 						local App = GetSchedulerFlagOverrides.getApp()
 						
 						if App then
-							IRU.unstable_setSchedulerFlags(App)
+							IRV.unstable_setSchedulerFlags(App)
 						end
 					end
 					if LuaAppStartupReactSchedulerDelayMs > 0 then
-						local Unstable_getSchedulerFlagsResult = IRU.unstable_getSchedulerFlags()
-						IRU.unstable_setSchedulerFlags({ yieldInterval = LuaAppStartupReactSchedulerInterval })
+						local Unstable_getSchedulerFlagsResult = IRV.unstable_getSchedulerFlags()
+						IRV.unstable_setSchedulerFlags({ yieldInterval = LuaAppStartupReactSchedulerInterval })
 						local DelayedThread = nil
 						local ChangedConnection = nil
 						DelayedThread = task.delay(LuaAppStartupReactSchedulerDelayMs / 1000, function()
-							-- upvalues: IRU (upval), Unstable_getSchedulerFlagsResult (copy), ChangedConnection (ref), DelayedThread (ref)
-							IRU.unstable_setSchedulerFlags(Unstable_getSchedulerFlagsResult)
+							-- upvalues: IRV (upval), Unstable_getSchedulerFlagsResult (copy), ChangedConnection (ref), DelayedThread (ref)
+							IRV.unstable_setSchedulerFlags(Unstable_getSchedulerFlagsResult)
 							
 							if ChangedConnection then
 								ChangedConnection:disconnect()
@@ -874507,10 +874531,10 @@ return table.freeze({
 							DelayedThread = nil
 						end)
 						ChangedConnection = Default.changed:connect(function()
-							-- upvalues: Default (upval), DelayedThread (ref), IRU (upval), Unstable_getSchedulerFlagsResult (copy), ChangedConnection (ref)
+							-- upvalues: Default (upval), DelayedThread (ref), IRV (upval), Unstable_getSchedulerFlagsResult (copy), ChangedConnection (ref)
 							if Default.isInteractive and DelayedThread then
 								task.cancel(DelayedThread)
-								IRU.unstable_setSchedulerFlags(Unstable_getSchedulerFlagsResult)
+								IRV.unstable_setSchedulerFlags(Unstable_getSchedulerFlagsResult)
 								
 								if ChangedConnection then
 									ChangedConnection:disconnect()
@@ -874524,12 +874548,12 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iRR()
+		function Tbl1.iRS()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iRS"))
+			return (Tbl1.loadModule("iRT"))
 		end
 		
-		function Tbl1.iRZ()
+		function Tbl1.iSa()
 			-- upvalues: Tbl1 (ref)
 			return {
 				eventName = "LuaAppRootErrorBoundaryCaught",
@@ -874547,7 +874571,7 @@ return table.freeze({
 			return game:DefineFastInt("LuaAppRootErrorBoundaryAutoRestartCooldownSeconds", 600)
 		end
 		
-		function Tbl1.iSc()
+		function Tbl1.iSd()
 			-- upvalues: Tbl1 (ref)
 			local LuaAppRootErrorLastAutoRestart = Tbl1.loadModule("dQL").Enums.LocalStorageKey.LuaAppRootErrorLastAutoRestart
 			
@@ -874569,7 +874593,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iSd()
+		function Tbl1.iSe()
 			return function(p1978, Text)
 				local Text1 = "[LuaAppRootErrorBoundary]"
 				
@@ -874584,19 +874608,19 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iRY()
+		function Tbl1.iRZ()
 			-- upvalues: Tbl1 (ref)
 			local AppStorageService = game:GetService("AppStorageService")
 			local GuiService = game:GetService("GuiService")
 			local CjP = Tbl1.loadModule("cjP")
 			local FMO = Tbl1.loadModule("fMO")
-			local IRZ = Tbl1.loadModule("iRZ")
-			local ISa = Tbl1.loadModule("LuaAppRootErrorBoundaryAutoRestartSeconds")
-			local ISb = Tbl1.loadModule("LuaAppRootErrorBoundaryAutoRestartCooldownSeconds")
-			local IOr = Tbl1.loadModule("LuaAppRootUnmountQuitTiming")
-			local IRJ = Tbl1.loadModule("iRJ")
-			local ISc = Tbl1.loadModule("iSc")
+			local ISa = Tbl1.loadModule("iSa")
+			local ISb = Tbl1.loadModule("LuaAppRootErrorBoundaryAutoRestartSeconds")
+			local ISc = Tbl1.loadModule("LuaAppRootErrorBoundaryAutoRestartCooldownSeconds")
+			local IOs = Tbl1.loadModule("LuaAppRootUnmountQuitTiming")
+			local IRK = Tbl1.loadModule("iRK")
 			local ISd = Tbl1.loadModule("iSd")
+			local ISe = Tbl1.loadModule("iSe")
 			local LuaAppRootErrorBoundary = require(game:GetService("CorePackages").Packages.React).Component:extend("LuaAppRootErrorBoundary")
 			
 			function LuaAppRootErrorBoundary:getDerivedStateFromError()
@@ -874604,40 +874628,40 @@ return table.freeze({
 			end
 			
 			function LuaAppRootErrorBoundary.init(p1978)
-				-- upvalues: ISc (copy), AppStorageService (copy), ISb (copy), GuiService (copy), FMO (copy), ISa (copy)
+				-- upvalues: ISd (copy), AppStorageService (copy), ISc (copy), GuiService (copy), FMO (copy), ISb (copy)
 				p1978.state = { hasError = false }
 				p1978.restartThread = nil
 				
 				function p1978.scheduleAutoRestart()
-					-- upvalues: p1978 (copy), ISc (upval), AppStorageService (upval), ISb (upval), GuiService (upval), FMO (upval), ISa (upval)
+					-- upvalues: p1978 (copy), ISd (upval), AppStorageService (upval), ISc (upval), GuiService (upval), FMO (upval), ISb (upval)
 					local Props = p1978.props
 					
 					if p1978.restartThread then
 						return "claimed"
 					end
-					local IScResult = ISc(Props.appStorage or AppStorageService, if Props.now then Props.now() else os.time(), ISb)
+					local ISdResult = ISd(Props.appStorage or AppStorageService, if Props.now then Props.now() else os.time(), ISc)
 					
-					if IScResult == "claimed" then
+					if ISdResult == "claimed" then
 						local function restart()
 							-- upvalues: p1978 (upval), Props (copy), GuiService (upval), FMO (upval)
 							p1978.restartThread = nil;
 							(Props.guiService or GuiService):BroadcastNotification("", FMO.RESTART_LUA_APP)
 						end
 						
-						p1978.restartThread = if Props.delay then Props.delay(ISa, restart) else task.delay(ISa, restart)
+						p1978.restartThread = if Props.delay then Props.delay(ISb, restart) else task.delay(ISb, restart)
 					end
-					return IScResult
+					return ISdResult
 				end
 			end
 			
 			function LuaAppRootErrorBoundary.componentDidCatch(p1978, p1979, p1980)
-				-- upvalues: CjP (copy), IRZ (copy), ISd (copy), IOr (copy), IRJ (copy)
+				-- upvalues: CjP (copy), ISa (copy), ISe (copy), IOs (copy), IRK (copy)
 				local ScheduleAutoRestartResult = p1978.scheduleAutoRestart()
-				CjP.default:logRobloxTelemetryCounter(IRZ, 1, { restart = ScheduleAutoRestartResult })
-				ISd(p1979, p1980 and p1980.componentStack or nil)
+				CjP.default:logRobloxTelemetryCounter(ISa, 1, { restart = ScheduleAutoRestartResult })
+				ISe(p1979, p1980 and p1980.componentStack or nil)
 				
-				if IOr then
-					pcall(IRJ.recordUnmount, nil, {
+				if IOs then
+					pcall(IRK.recordUnmount, nil, {
 						trigger = "boundary",
 						restart = ScheduleAutoRestartResult
 					})
@@ -874658,11 +874682,11 @@ return table.freeze({
 			return LuaAppRootErrorBoundary
 		end
 		
-		function Tbl1.iSe()
+		function Tbl1.iSf()
 			-- upvalues: Tbl1 (ref)
 			local VRService = game:GetService("VRService")
-			local IGg = Tbl1.loadModule("iGg")
-			local SplashScreenManager = Tbl1.loadModule("iCN").SplashScreenManager
+			local IGh = Tbl1.loadModule("iGh")
+			local SplashScreenManager = Tbl1.loadModule("iCO").SplashScreenManager
 			local IntervalPerformanceTracker = Tbl1.loadModule("fRZ").IntervalPerformanceTracker
 			local Connection = nil
 			
@@ -874677,7 +874701,7 @@ return table.freeze({
 			end
 			
 			return function()
-				-- upvalues: SplashScreenManager (copy), IntervalPerformanceTracker (copy), IGg (copy), VRService (copy), Connection (ref)
+				-- upvalues: SplashScreenManager (copy), IntervalPerformanceTracker (copy), IGh (copy), VRService (copy), Connection (ref)
 				SplashScreenManager.initialize(36, 7, 36)
 				IntervalPerformanceTracker:startTracking("appLaunchToTargetFPS")
 				SplashScreenManager.addStatusChangeListener(function(p1978)
@@ -874687,7 +874711,7 @@ return table.freeze({
 					end
 				end)
 				VRService.QuestDisplayRefreshRate = 72
-				IGg.new():onLeft(function()
+				IGh.new():onLeft(function()
 					-- upvalues: VRService (upval)
 					VRService.QuestDisplayRefreshRate = 72
 				end)
@@ -874701,7 +874725,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iSf()
+		function Tbl1.iSg()
 			local VRService = game:GetService("VRService")
 			local Connection = nil
 			local VRSessionState = VRService.VRSessionState
@@ -874725,17 +874749,17 @@ return table.freeze({
 			return game:DefineFastFlag("ProfilePlatformGranularExports2", false)
 		end
 		
-		function Tbl1.iSh()
+		function Tbl1.iSi()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("gGN"))
 		end
 		
-		function Tbl1.iSi()
+		function Tbl1.iSj()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("hLt"))
 		end
 		
-		function Tbl1.iSl()
+		function Tbl1.iSm()
 			-- upvalues: Tbl1 (ref)
 			return {
 				SetSquadPrompt = Tbl1.loadModule("cJb"),
@@ -874743,7 +874767,7 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iSm()
+		function Tbl1.iSn()
 			local config = {
 				[1] = Color3.fromRGB(245, 190, 240),
 				[2] = Color3.fromRGB(192, 206, 251),
@@ -874758,19 +874782,19 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iSn()
+		function Tbl1.iSo()
 			-- upvalues: Tbl1 (ref)
 			return { ScheduledSquadModel = Tbl1.loadModule("bKV") }
 		end
 		
-		function Tbl1.iSk()
+		function Tbl1.iSl()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.loadModule("bKu")
 			local _ = Tbl1.loadModule("bLr")
 			local _ = Tbl1.loadModule("bKX")
 			
 			return {
-				Actions = Tbl1.loadModule("iSl"),
+				Actions = Tbl1.loadModule("iSm"),
 				Analytics = {
 					EventNames = Tbl1.loadModule("bWD").EventNames,
 					logInExpCoplayTelemetry = Tbl1.loadModule("bWD").logInExpCoplayTelemetry
@@ -874788,7 +874812,7 @@ return table.freeze({
 						SQUAD_VOICE_EU_MODAL_SEEN_KEY = Tbl1.loadModule("bIW").SQUAD_VOICE_EU_MODAL_SEEN_KEY,
 						SQUAD_TOP_BANNER_TEST_ID = Tbl1.loadModule("bIW").SQUAD_TOP_BANNER_TEST_ID
 					},
-					getColorFromUserId = Tbl1.loadModule("iSm"),
+					getColorFromUserId = Tbl1.loadModule("iSn"),
 					clearSquadStorage = Tbl1.loadModule("gBU"),
 					validateSquadId = Tbl1.loadModule("hGP"),
 					encodeSquadMembers = Tbl1.loadModule("bWt"),
@@ -874801,8 +874825,8 @@ return table.freeze({
 				Flags = Tbl1.loadModule("bWw"),
 				Hooks = Tbl1.loadModule("bKl"),
 				Http = Tbl1.loadModule("bIO"),
-				Middleware = Tbl1.loadModule("iQY"),
-				Models = Tbl1.loadModule("iSn"),
+				Middleware = Tbl1.loadModule("iQZ"),
+				Models = Tbl1.loadModule("iSo"),
 				NetworkRequests = Tbl1.loadModule("bKP"),
 				RoduxKey = Tbl1.loadModule("bIW").RODUX_KEY,
 				RoduxSquads = Tbl1.loadModule("bJs"),
@@ -874823,45 +874847,45 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iSj()
+		function Tbl1.iSk()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iSk"))
-		end
-		
-		function Tbl1.iSs()
-			-- upvalues: Tbl1 (ref)
-			return { logger = Tbl1.loadModule("hRI") }
-		end
-		
-		function Tbl1.iSr()
-			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iSs")
+			return (Tbl1.loadModule("iSl"))
 		end
 		
 		function Tbl1.iSt()
 			-- upvalues: Tbl1 (ref)
+			return { logger = Tbl1.loadModule("hRI") }
+		end
+		
+		function Tbl1.iSs()
+			-- upvalues: Tbl1 (ref)
+			return Tbl1.loadModule("iSt")
+		end
+		
+		function Tbl1.iSu()
+			-- upvalues: Tbl1 (ref)
 			return {
-				PersistentEventReceivers = Tbl1.loadModule("iJc"),
-				AppChatToastEventReceiver = Tbl1.loadModule("iLB"),
+				PersistentEventReceivers = Tbl1.loadModule("iJd"),
+				AppChatToastEventReceiver = Tbl1.loadModule("iLC"),
 				ChatEventReceiver = Tbl1.loadModule("hHA"),
 				ChatEventReceiver2 = Tbl1.loadModule("hHB"),
-				AppChatNotificationEventReceiver = Tbl1.loadModule("iJm")
+				AppChatNotificationEventReceiver = Tbl1.loadModule("iJn")
 			}
 		end
 		
-		function Tbl1.iSw()
+		function Tbl1.iSx()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("dRm"))
 		end
 		
-		function Tbl1.iSz()
+		function Tbl1.iSA()
 			-- upvalues: Tbl1 (ref)
 			return Tbl1.loadModule("coe").RoduxPresence.config({ keyPath = "ChatAppReducer.Presence" })
 		end
 		
-		function Tbl1.iSy()
+		function Tbl1.iSz()
 			-- upvalues: Tbl1 (ref)
-			local PresenceType = Tbl1.loadModule("iSz").Enums.PresenceType
+			local PresenceType = Tbl1.loadModule("iSA").Enums.PresenceType
 			local ComponentAssetsCircle25 = Tbl1.loadModule("hJN").App.ImageSet.Images["component_assets/circle_25"]
 			local PresenceType1 = Tbl1.loadModule("cok").Presence.PresenceEnums.PresenceType
 			local UserPresenceText = {
@@ -874923,18 +874947,18 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iSx()
+		function Tbl1.iSy()
 			-- upvalues: Tbl1 (ref)
 			local UseGetPresenceByUserIdFunction = Tbl1.loadModule("hKJ").Hooks.useGetPresenceByUserId
-			local ISy = Tbl1.loadModule("iSy")
+			local ISz = Tbl1.loadModule("iSz")
 			
 			return function(p1978)
-				-- upvalues: UseGetPresenceByUserIdFunction (copy), ISy (copy)
-				return ISy.getUserDisplayPresence((UseGetPresenceByUserIdFunction(p1978))).image
+				-- upvalues: UseGetPresenceByUserIdFunction (copy), ISz (copy)
+				return ISz.getUserDisplayPresence((UseGetPresenceByUserIdFunction(p1978))).image
 			end
 		end
 		
-		function Tbl1.iSE()
+		function Tbl1.iSF()
 			-- upvalues: Tbl1 (ref)
 			local CnI = Tbl1.loadModule("cnI")
 			local LoadableImage = Tbl1.loadModule("hJN").App.Loading.LoadableImage
@@ -874951,7 +874975,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iSF()
+		function Tbl1.iSG()
 			-- upvalues: Tbl1 (ref)
 			local CnI = Tbl1.loadModule("cnI")
 			local UseCursorFunction = Tbl1.loadModule("ebK").Hooks.useCursor
@@ -874988,17 +875012,17 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iSD()
+		function Tbl1.iSE()
 			-- upvalues: Tbl1 (ref)
 			local CnI = Tbl1.loadModule("cnI")
 			local HLa = Tbl1.loadModule("hLa")
-			local ISE = Tbl1.loadModule("iSE")
 			local ISF = Tbl1.loadModule("iSF")
+			local ISG = Tbl1.loadModule("iSG")
 			local ImageSetLabel = Tbl1.loadModule("hJN").Core.ImageSet.ImageSetLabel
 			
 			return function(p1978)
-				-- upvalues: CnI (copy), ImageSetLabel (copy), ISF (copy), HLa (copy), ISE (copy)
-				return CnI.createElement(ISF, {
+				-- upvalues: CnI (copy), ImageSetLabel (copy), ISG (copy), HLa (copy), ISF (copy)
+				return CnI.createElement(ISG, {
 					circleColor3 = p1978.circleColor3,
 					circleTransparency = p1978.circleTransparency,
 					circleInteriorBackgroundColor3 = p1978.circleInteriorBackgroundColor3,
@@ -875027,7 +875051,7 @@ return table.freeze({
 					selectable = p1978.selectable
 				}, {
 					uiCorner = CnI.createElement("UICorner", { CornerRadius = UDim.new(1, 0) }),
-					avatar = CnI.createElement(ISE, {
+					avatar = CnI.createElement(ISF, {
 						thumbnail = p1978.thumbnail,
 						cornerRadius = UDim.new(1, 0)
 					})
@@ -875035,7 +875059,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iSH()
+		function Tbl1.iSI()
 			-- upvalues: Tbl1 (ref)
 			local CnI = Tbl1.loadModule("cnI")
 			
@@ -875050,16 +875074,16 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iSG()
+		function Tbl1.iSH()
 			-- upvalues: Tbl1 (ref)
 			local CnI = Tbl1.loadModule("cnI")
 			local HLa = Tbl1.loadModule("hLa")
-			local ISH = Tbl1.loadModule("iSH")
-			local ISE = Tbl1.loadModule("iSE")
+			local ISI = Tbl1.loadModule("iSI")
 			local ISF = Tbl1.loadModule("iSF")
+			local ISG = Tbl1.loadModule("iSG")
 			
 			return function(Frame)
-				-- upvalues: CnI (copy), HLa (copy), ISE (copy), ISH (copy), ISF (copy)
+				-- upvalues: CnI (copy), HLa (copy), ISF (copy), ISI (copy), ISG (copy)
 				local CountThumbnails = #Frame.thumbnails
 				local Value = CountThumbnails / 2
 				local Value1 = CountThumbnails % 2 == 0 and Value or math.floor(Value)
@@ -875127,12 +875151,12 @@ return table.freeze({
 							Size = UDim2.fromScale(1, 1),
 							Position = UDim2.new(XScale, 0, 0, 0)
 						}, {
-							headshot = CnI.createElement(ISE, { thumbnail = thumbnail })
+							headshot = CnI.createElement(ISF, { thumbnail = thumbnail })
 						}),
 						borderObject = Element
 					})
 				end
-				return CnI.createElement(ISF, {
+				return CnI.createElement(ISG, {
 					circleColor3 = Frame.circleColor3,
 					circleTransparency = Frame.circleTransparency,
 					circleInteriorBackgroundColor3 = Frame.circleInteriorBackgroundColor3,
@@ -875151,7 +875175,7 @@ return table.freeze({
 							Position = UDim2.fromScale(-0.5, 0)
 						}, {
 							elementContainer = CnI.createElement(HLa, { Size = UDim2.fromScale(1, 1) }, {
-								layout = CnI.createElement(ISH, { HorizontalAlignment = Enum.HorizontalAlignment.Right })
+								layout = CnI.createElement(ISI, { HorizontalAlignment = Enum.HorizontalAlignment.Right })
 							}, t)
 						}),
 						right = CnI.createElement(HLa, {
@@ -875159,7 +875183,7 @@ return table.freeze({
 							Position = UDim2.new(0.5, -2, 0, 0)
 						}, {
 							elementContainer = CnI.createElement(HLa, { Size = UDim2.fromScale(1, 1) }, {
-								layout = CnI.createElement(ISH, { HorizontalAlignment = Enum.HorizontalAlignment.Left })
+								layout = CnI.createElement(ISI, { HorizontalAlignment = Enum.HorizontalAlignment.Left })
 							}, t168)
 						})
 					})
@@ -875167,19 +875191,19 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iSC()
+		function Tbl1.iSD()
 			-- upvalues: Tbl1 (ref)
 			local ClJ = Tbl1.loadModule("clJ")
 			local CnI = Tbl1.loadModule("cnI")
-			local ISD = Tbl1.loadModule("iSD")
-			local ISG = Tbl1.loadModule("iSG")
+			local ISE = Tbl1.loadModule("iSE")
+			local ISH = Tbl1.loadModule("iSH")
 			local config = { presenceIndicatorSize = 14 }
 			
 			return function(p1978)
-				-- upvalues: ClJ (copy), config (copy), CnI (copy), ISD (copy), ISG (copy)
+				-- upvalues: ClJ (copy), config (copy), CnI (copy), ISE (copy), ISH (copy)
 				local UnionResult = ClJ.Dictionary.union(p1978, config)
 				
-				return if #UnionResult.thumbnails == 1 then CnI.createElement(ISD, {
+				return if #UnionResult.thumbnails == 1 then CnI.createElement(ISE, {
 					circleColor3 = UnionResult.circleColor3,
 					circleDividerColor3 = UnionResult.circleDividerColor3,
 					circleDividerTransparency = UnionResult.circleDividerTransparency,
@@ -875195,7 +875219,7 @@ return table.freeze({
 					selectable = UnionResult.selectable,
 					showNewPresenceImage = UnionResult.showNewPresenceImage,
 					thumbnail = UnionResult.thumbnails[1]
-				}) else CnI.createElement(ISG, {
+				}) else CnI.createElement(ISH, {
 					circleColor3 = UnionResult.circleColor3,
 					circleDividerColor3 = UnionResult.circleDividerColor3,
 					circleDividerTransparency = UnionResult.circleDividerTransparency,
@@ -875218,7 +875242,7 @@ return table.freeze({
 			return game:DefineFastFlag("AppChatTimestampInSubtitle", false)
 		end
 		
-		function Tbl1.iSB()
+		function Tbl1.iSC()
 			-- upvalues: Tbl1 (ref)
 			local CnI = Tbl1.loadModule("cnI")
 			local ClJ = Tbl1.loadModule("clJ")
@@ -875231,10 +875255,10 @@ return table.freeze({
 			local UseTextSizeOffsetFunction = HJN.Core.Style.useTextSizeOffset
 			local Ibg = Tbl1.loadModule("ibg")
 			local HOH = Tbl1.loadModule("hOH")
-			local ISC = Tbl1.loadModule("iSC")
+			local ISD = Tbl1.loadModule("iSD")
 			local HPn = Tbl1.loadModule("hPn")
-			local ISI = Tbl1.loadModule("AppChatFixPlusBadgeAlignment")
-			local ISJ = Tbl1.loadModule("AppChatTimestampInSubtitle")
+			local ISJ = Tbl1.loadModule("AppChatFixPlusBadgeAlignment")
+			local ISK = Tbl1.loadModule("AppChatTimestampInSubtitle")
 			local config = {
 				BackgroundColor3 = Color3.new(1, 1, 1),
 				BackgroundTransparency = 0,
@@ -875281,7 +875305,7 @@ return table.freeze({
 			}
 			
 			return CnI.memo(function(p1978)
-				-- upvalues: ClJ (copy), config (copy), UseTextSizeOffsetFunction (copy), ISJ (copy), CnI (copy), Ibg (copy), HPn (copy), HOH (copy), ISC (copy), Skeleton (copy), Radius (copy), ISI (copy), NormalizeFontFaceFunction (copy), EbK (copy), ImageSetLabel (copy)
+				-- upvalues: ClJ (copy), config (copy), UseTextSizeOffsetFunction (copy), ISK (copy), CnI (copy), Ibg (copy), HPn (copy), HOH (copy), ISD (copy), Skeleton (copy), Radius (copy), ISJ (copy), NormalizeFontFaceFunction (copy), EbK (copy), ImageSetLabel (copy)
 				local JoinResult = ClJ.Dictionary.join(config, p1978)
 				local UseTextSizeOffsetResult = UseTextSizeOffsetFunction()
 				local NewSubTitleTextSize = JoinResult.subTitleTextSize + UseTextSizeOffsetResult
@@ -875292,7 +875316,7 @@ return table.freeze({
 				local MapResult = nil
 				local UseMemoResult = nil
 				
-				if ISJ then
+				if ISK then
 					local UseBindingResult
 					UseBindingResult, Callback = CnI.useBinding(1e999)
 					local UseBindingResult1
@@ -875364,7 +875388,7 @@ return table.freeze({
 									onActivated = JoinResult.onCircleActivated or JoinResult.onActivated,
 									selectable = JoinResult.onCircleActivated ~= nil and nil
 								}) else nil,
-								avatarCircle = if HasConversationId then nil else CnI.createElement(ISC, {
+								avatarCircle = if HasConversationId then nil else CnI.createElement(ISD, {
 									circleColor3 = JoinResult.BackgroundColor3,
 									circleTransparency = JoinResult.BackgroundTransparency,
 									circleInteriorBackgroundColor3 = JoinResult.avatarCircleBackgroundColor3,
@@ -875405,7 +875429,7 @@ return table.freeze({
 								Size = UDim2.new(1, 0, 0, NewTitleTextSize)
 							}, {
 								layout = CnI.createElement("UIListLayout", {
-									VerticalAlignment = if ISI then Enum.VerticalAlignment.Center else Enum.VerticalAlignment.Bottom,
+									VerticalAlignment = if ISJ then Enum.VerticalAlignment.Center else Enum.VerticalAlignment.Bottom,
 									HorizontalAlignment = Enum.HorizontalAlignment.Left,
 									FillDirection = Enum.FillDirection.Horizontal,
 									SortOrder = Enum.SortOrder.LayoutOrder,
@@ -875426,7 +875450,7 @@ return table.freeze({
 								}, {
 									flex = CnI.createElement("UIFlexItem", { FlexMode = Enum.UIFlexMode.Shrink })
 								}),
-								subscriptionBadge = if ISI then if JoinResult.isRobloxSubscriber then CnI.createElement(EbK.Icon, {
+								subscriptionBadge = if ISJ then if JoinResult.isRobloxSubscriber then CnI.createElement(EbK.Icon, {
 									LayoutOrder = 2,
 									name = EbK.Enums.IconName.RobloxPlus,
 									size = EbK.Enums.IconSize.Small,
@@ -875471,7 +875495,7 @@ return table.freeze({
 								BackgroundTransparency = 1,
 								Size = UDim2.new(1, 0, 0, NewSubTitleTextSize),
 								LayoutOrder = 2,
-								[CnI.Change.AbsoluteSize] = if ISJ then function(Frame)
+								[CnI.Change.AbsoluteSize] = if ISK then function(Frame)
 									-- upvalues: Callback (ref)
 									Callback(Frame.AbsoluteSize.X)
 								end else nil
@@ -875481,7 +875505,7 @@ return table.freeze({
 									HorizontalAlignment = Enum.HorizontalAlignment.Left,
 									FillDirection = Enum.FillDirection.Horizontal,
 									SortOrder = Enum.SortOrder.LayoutOrder,
-									Padding = UDim.new(0, if ISJ and not JoinResult.subTitleIcon then 0 else JoinResult.subTitlePadding)
+									Padding = UDim.new(0, if ISK and not JoinResult.subTitleIcon then 0 else JoinResult.subTitlePadding)
 								}),
 								subTitleIcon = if JoinResult.subTitleIcon and not JoinResult.isLoading then CnI.createElement(ImageSetLabel, {
 									BackgroundTransparency = 1,
@@ -875498,19 +875522,19 @@ return table.freeze({
 								}) else CnI.createElement("TextLabel", {
 									BackgroundTransparency = 1,
 									LayoutOrder = 2,
-									AutomaticSize = if ISJ then Enum.AutomaticSize.X else nil,
-									Size = if ISJ then UDim2.new(0, 0, 0, NewSubTitleTextSize1) else UDim2.new(1, if JoinResult.subTitleIcon then -NewSubTitleTextSize - JoinResult.subTitlePadding else 0, 0, NewSubTitleTextSize1),
+									AutomaticSize = if ISK then Enum.AutomaticSize.X else nil,
+									Size = if ISK then UDim2.new(0, 0, 0, NewSubTitleTextSize1) else UDim2.new(1, if JoinResult.subTitleIcon then -NewSubTitleTextSize - JoinResult.subTitlePadding else 0, 0, NewSubTitleTextSize1),
 									TextSize = JoinResult.subTitleTextSize + 1,
 									TextColor3 = JoinResult.subTitleTextColor3,
 									TextTransparency = JoinResult.subTitleTextTransparency,
 									TextXAlignment = Enum.TextXAlignment.Left,
 									Text = JoinResult.subTitleText,
-									TextTruncate = if ISJ then Enum.TextTruncate.SplitWord else Enum.TextTruncate.AtEnd,
+									TextTruncate = if ISK then Enum.TextTruncate.SplitWord else Enum.TextTruncate.AtEnd,
 									FontFace = NormalizeFontFaceFunction(JoinResult.subTitleTextFont)
-								}, if ISJ then {
+								}, if ISK then {
 									sizeConstraint = CnI.createElement("UISizeConstraint", { MaxSize = MapResult })
 								} else nil),
-								timestampLabel = if ISJ and (JoinResult.subTitleTimestamp and not JoinResult.isLoading) then CnI.createElement("TextLabel", {
+								timestampLabel = if ISK and (JoinResult.subTitleTimestamp and not JoinResult.isLoading) then CnI.createElement("TextLabel", {
 									BackgroundTransparency = 1,
 									AutomaticSize = Enum.AutomaticSize.X,
 									Size = UDim2.new(0, 0, 0, NewSubTitleTextSize1),
@@ -875553,14 +875577,14 @@ return table.freeze({
 			end)
 		end
 		
-		function Tbl1.iSA()
+		function Tbl1.iSB()
 			-- upvalues: Tbl1 (ref)
 			local CnI = Tbl1.loadModule("cnI")
 			local ClJ = Tbl1.loadModule("clJ")
 			local _ = Tbl1.loadModule("hJN")
 			local UseTokensFunction = Tbl1.loadModule("ebK").Hooks.useTokens
 			local HPn = Tbl1.loadModule("hPn")
-			local ISB = Tbl1.loadModule("iSB")
+			local ISC = Tbl1.loadModule("iSC")
 			local config = {
 				avatarCirclePresenceImage = nil,
 				subTitleText = nil,
@@ -875581,7 +875605,7 @@ return table.freeze({
 			}
 			
 			return CnI.memo(function(p1978)
-				-- upvalues: UseTokensFunction (copy), ClJ (copy), config (copy), CnI (copy), ISB (copy), HPn (copy)
+				-- upvalues: UseTokensFunction (copy), ClJ (copy), config (copy), CnI (copy), ISC (copy), HPn (copy)
 				local UseTokensResult = UseTokensFunction()
 				local JoinResult = ClJ.Dictionary.join(config, p1978)
 				local Style = JoinResult.style
@@ -875589,7 +875613,7 @@ return table.freeze({
 				local StyleFont = Style.Font
 				local IsTable = type(JoinResult.avatarCirclePresenceImage) == "table"
 				
-				return CnI.createElement(ISB, {
+				return CnI.createElement(ISC, {
 					childWidth = JoinResult.childWidth,
 					titleText = JoinResult.titleText,
 					secondaryTitleText = JoinResult.secondaryTitleText,
@@ -875641,7 +875665,7 @@ return table.freeze({
 			end)
 		end
 		
-		function Tbl1.iSv()
+		function Tbl1.iSw()
 			-- upvalues: Tbl1 (ref)
 			local ClJ = Tbl1.loadModule("clJ")
 			local CnI = Tbl1.loadModule("cnI")
@@ -875653,14 +875677,14 @@ return table.freeze({
 			local Coq = Tbl1.loadModule("coq")
 			local HHG = Tbl1.loadModule("hHG")
 			local Cop = Tbl1.loadModule("cop")
-			local UsePageTrackerFunction = Tbl1.loadModule("iSw").usePageTracker
+			local UsePageTrackerFunction = Tbl1.loadModule("iSx").usePageTracker
 			local FFlagLuaAppEnableChatMilestones = Tbl1.loadModule("HB").FFlagLuaAppEnableChatMilestones
 			local FFlagLuaAppEnablePageLoadTracker = Tbl1.loadModule("HB").FFlagLuaAppEnablePageLoadTracker
 			local HPn = Tbl1.loadModule("hPn")
 			local UseIsRobloxSubscriberFunction = Tbl1.loadModule("hOb").Hooks.useIsRobloxSubscriber
 			local HNZ = Tbl1.loadModule("hNZ")
-			local ISx = Tbl1.loadModule("iSx")
-			local ISA = Tbl1.loadModule("iSA")
+			local ISy = Tbl1.loadModule("iSy")
+			local ISB = Tbl1.loadModule("iSB")
 			local CoS = Tbl1.loadModule("AppChatServerSideConversationSearch3")
 			local config = {
 				messageUnavailableKey = "Feature.Chat.Message.MessageUnavailable",
@@ -875673,14 +875697,14 @@ return table.freeze({
 			}
 			
 			return CnI.memo(function(p1978)
-				-- upvalues: ClJ (copy), config (copy), Coq (copy), HHG (copy), HNZ (copy), UseIsRobloxSubscriberFunction (copy), ISx (copy), HJE (copy), UseNavigationFunction (copy), FFlagLuaAppEnablePageLoadTracker (copy), FFlagLuaAppEnableChatMilestones (copy), UsePageTrackerFunction (copy), CnI (copy), CoS (copy), HA (copy), Cop (copy), UseLocalizationFunction (copy), ISA (copy), Images (copy), HPn (copy)
+				-- upvalues: ClJ (copy), config (copy), Coq (copy), HHG (copy), HNZ (copy), UseIsRobloxSubscriberFunction (copy), ISy (copy), HJE (copy), UseNavigationFunction (copy), FFlagLuaAppEnablePageLoadTracker (copy), FFlagLuaAppEnableChatMilestones (copy), UsePageTrackerFunction (copy), CnI (copy), CoS (copy), HA (copy), Cop (copy), UseLocalizationFunction (copy), ISB (copy), Images (copy), HPn (copy)
 				local JoinResult = ClJ.Dictionary.join(config, p1978)
 				local Conversation = JoinResult.conversation
 				local CoqResult = Coq(Conversation or {})
 				local HHGResult = HHG()
 				local HNZResult = HNZ(Conversation and Conversation.id)
 				local UseIsRobloxSubscriberResult = UseIsRobloxSubscriberFunction(HNZResult)
-				local ISxResult = ISx(HNZResult)
+				local ISyResult = ISy(HNZResult)
 				local UseLastInputModeResult = HJE.useLastInputMode()
 				local UseNavigationResult = UseNavigationFunction()
 				local UsePageTrackerResult = if FFlagLuaAppEnablePageLoadTracker and FFlagLuaAppEnableChatMilestones then UsePageTrackerFunction() else nil
@@ -875719,7 +875743,7 @@ return table.freeze({
 				if CoqResult then
 					SubTitleText = UseLocalizationResult.subTitleText
 				end
-				return CnI.createElement(ISA, {
+				return CnI.createElement(ISB, {
 					boldTitle = JoinResult.boldTitle,
 					style = JoinResult.style,
 					childWidth = JoinResult.childWidth,
@@ -875732,7 +875756,7 @@ return table.freeze({
 					testId = if HPn then JoinResult.testId else nil,
 					Size = JoinResult.Size,
 					isLoading = JoinResult.isLoading,
-					avatarCirclePresenceImage = ISxResult,
+					avatarCirclePresenceImage = ISyResult,
 					titleText = CopResult,
 					thumbnails = Conversation.thumbnails,
 					conversationId = Conversation.id,
@@ -875745,12 +875769,12 @@ return table.freeze({
 			end)
 		end
 		
-		function Tbl1.iSu()
+		function Tbl1.iSv()
 			-- upvalues: Tbl1 (ref)
-			return { ConversationCell = Tbl1.loadModule("iSv") }
+			return { ConversationCell = Tbl1.loadModule("iSw") }
 		end
 		
-		function Tbl1.iSL()
+		function Tbl1.iSM()
 			-- upvalues: Tbl1 (ref)
 			local CnI = Tbl1.loadModule("cnI")
 			
@@ -875763,35 +875787,35 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iSK()
+		function Tbl1.iSL()
 			-- upvalues: Tbl1 (ref)
-			return Tbl1.loadModule("iSL")
+			return Tbl1.loadModule("iSM")
+		end
+		
+		function Tbl1.iSr()
+			-- upvalues: Tbl1 (ref)
+			return {
+				ChatConversation = Tbl1.loadModule("iSs"),
+				EventReceivers = Tbl1.loadModule("iSu"),
+				Cells = Tbl1.loadModule("iSv"),
+				ChatLanding = Tbl1.loadModule("iSL")
+			}
 		end
 		
 		function Tbl1.iSq()
 			-- upvalues: Tbl1 (ref)
 			return {
-				ChatConversation = Tbl1.loadModule("iSr"),
-				EventReceivers = Tbl1.loadModule("iSt"),
-				Cells = Tbl1.loadModule("iSu"),
-				ChatLanding = Tbl1.loadModule("iSK")
+				Components = Tbl1.loadModule("iSr"),
+				Hooks = { useConversationList = Tbl1.loadModule("hRe") }
 			}
 		end
 		
 		function Tbl1.iSp()
 			-- upvalues: Tbl1 (ref)
-			return {
-				Components = Tbl1.loadModule("iSq"),
-				Hooks = { useConversationList = Tbl1.loadModule("hRe") }
-			}
+			return (Tbl1.loadModule("iSq"))
 		end
 		
-		function Tbl1.iSo()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iSp"))
-		end
-		
-		function Tbl1.iSN()
+		function Tbl1.iSO()
 			-- upvalues: Tbl1 (ref)
 			return {
 				EntryPoint = Tbl1.loadModule("ewd"),
@@ -875803,17 +875827,17 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iSM()
+		function Tbl1.iSN()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iSN"))
+			return (Tbl1.loadModule("iSO"))
 		end
 		
-		function Tbl1.iSR()
+		function Tbl1.iSS()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("EnableBuildAdPromotion6"))
 		end
 		
-		function Tbl1.iSS()
+		function Tbl1.iST()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("D"))
 		end
@@ -875831,7 +875855,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iSV()
+		function Tbl1.iSW()
 			local config = {
 				GuiBase2d = {
 					"AbsolutePosition", "AbsoluteRotation", "AbsoluteSize", "AutoLocalize",
@@ -875995,11 +876019,11 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iSU()
+		function Tbl1.iSV()
 			-- upvalues: Tbl1 (ref)
 			local CoreGui = game:GetService("CoreGui")
 			local GuiService = game:GetService("GuiService")
-			local ISV = Tbl1.loadModule("iSV")
+			local ISW = Tbl1.loadModule("iSW")
 			
 			local function hasGuiBase2dChildren(Gui): boolean
 				-- upvalues: hasGuiBase2dChildren (copy)
@@ -876017,7 +876041,7 @@ return table.freeze({
 			end
 			
 			local function getDataModelNode(Object, p1980)
-				-- upvalues: hasGuiBase2dChildren (copy), getDataModelNode (copy), ISV (copy)
+				-- upvalues: hasGuiBase2dChildren (copy), getDataModelNode (copy), ISW (copy)
 				if Object == nil then
 					return nil
 				end
@@ -876039,7 +876063,7 @@ return table.freeze({
 						table.insert(Children, DataModelNode)
 					end
 				end
-				return { Children = Children, Properties = ISV(Object, p1980) }
+				return { Children = Children, Properties = ISW(Object, p1980) }
 			end
 			
 			return function(p1981)
@@ -876075,7 +876099,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iSW()
+		function Tbl1.iSX()
 			local list = { "-inf", "-inf", "inf", "inf" }
 			local list1 = { 0, 0 }
 			local list2 = { 0, 0, 0, 0 }
@@ -876356,7 +876380,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iSX()
+		function Tbl1.iSY()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("bMY"))
 		end
@@ -876367,14 +876391,14 @@ return table.freeze({
 			game:DefineFastFlag("LuaAppEnableWebViewStateTrackerInDataModelStreaming", false)
 			local LuaAppDisableDataModelStreamingInStudio = game:DefineFastFlag("LuaAppDisableDataModelStreamingInStudio", false)
 			local RunService = game:GetService("RunService")
-			local ISR = Tbl1.loadModule("iSR")
-			local FFlagLuaAppEnableInExperienceDataModelStreamStarter = ISR.FFlagLuaAppEnableInExperienceDataModelStreamStarter
-			local FFlagEnableWebViewStateTracker = ISR.FFlagEnableWebViewStateTracker
-			local DataModelStreaming = Tbl1.loadModule("iSS").Logger:new("DataModelStreaming")
+			local ISS = Tbl1.loadModule("iSS")
+			local FFlagLuaAppEnableInExperienceDataModelStreamStarter = ISS.FFlagLuaAppEnableInExperienceDataModelStreamStarter
+			local FFlagEnableWebViewStateTracker = ISS.FFlagEnableWebViewStateTracker
+			local DataModelStreaming = Tbl1.loadModule("iST").Logger:new("DataModelStreaming")
 			local HttpService = game:GetService("HttpService")
-			local ISU = Tbl1.loadModule("iSU")
-			local ISW = Tbl1.loadModule("iSW")
-			local WebViewStateTracker = Tbl1.loadModule("iSX").WebViewStateTracker
+			local ISV = Tbl1.loadModule("iSV")
+			local ISX = Tbl1.loadModule("iSX")
+			local WebViewStateTracker = Tbl1.loadModule("iSY").WebViewStateTracker
 			local v662 = Tbl1.loadModule("LuaAppEnableDataModelStreamForConsoles")()
 			local Count = 0
 			local v663 = nil
@@ -876395,13 +876419,13 @@ return table.freeze({
 				end
 				
 				local function streamDataModel(p1984, RequestId, Properties)
-					-- upvalues: WebViewStateTracker (copy), FFlagEnableWebViewStateTracker (copy), HttpService (copy), ISW (copy), ISU (copy), DataModelStreaming (copy), splitIntoChunks (copy)
+					-- upvalues: WebViewStateTracker (copy), FFlagEnableWebViewStateTracker (copy), HttpService (copy), ISX (copy), ISV (copy), DataModelStreaming (copy), splitIntoChunks (copy)
 					local Success, Result = pcall(function()
-						-- upvalues: WebViewStateTracker (upval), FFlagEnableWebViewStateTracker (upval), HttpService (upval), ISW (upval), ISU (upval), Properties (copy)
+						-- upvalues: WebViewStateTracker (upval), FFlagEnableWebViewStateTracker (upval), HttpService (upval), ISX (upval), ISV (upval), Properties (copy)
 						return if WebViewStateTracker and FFlagEnableWebViewStateTracker and game:GetFastFlag("LuaAppEnableWebViewStateTrackerInDataModelStreaming") and WebViewStateTracker.isOpen() then HttpService:JSONEncode({
 							type = "webview",
 							webViewMetadata = WebViewStateTracker.getWebViewMetadata()
-						}) elseif game:GetFastFlag("LuaAppEnableCompactDataModelPayload") then HttpService:JSONEncode(ISW(ISU(Properties))) else HttpService:JSONEncode(ISU(Properties))
+						}) elseif game:GetFastFlag("LuaAppEnableCompactDataModelPayload") then HttpService:JSONEncode(ISX(ISV(Properties))) else HttpService:JSONEncode(ISV(Properties))
 					end)
 					
 					if not Success then
@@ -876502,10 +876526,10 @@ return table.freeze({
 				
 				return function(p1985)
 					-- upvalues: FFlagLuaAppEnableInExperienceDataModelStreamStarter (copy), LuaAppDisableDataModelStreamingInStudio (copy), RunService (copy), initDataModelStreamWsClientWithVPNGate (copy)
-					local P47329 = if FFlagLuaAppEnableInExperienceDataModelStreamStarter then p1985 or "ua" else nil
+					local P47330 = if FFlagLuaAppEnableInExperienceDataModelStreamStarter then p1985 or "ua" else nil
 					
 					if not LuaAppDisableDataModelStreamingInStudio or not RunService:IsStudio() then
-						initDataModelStreamWsClientWithVPNGate(P47329)
+						initDataModelStreamWsClientWithVPNGate(P47330)
 						
 						return
 					end
@@ -876518,90 +876542,90 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iSP()
+		function Tbl1.iSQ()
 			-- upvalues: Tbl1 (ref)
 			return { initDataModelStreamWsClient = Tbl1.loadModule("LuaAppEnableCompactDataModelPayload") }
 		end
 		
-		function Tbl1.iSO()
+		function Tbl1.iSP()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iSP"))
-		end
-		
-		function Tbl1.iTd()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("EnableBuildAdPromotion6"))
+			return (Tbl1.loadModule("iSQ"))
 		end
 		
 		function Tbl1.iTe()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("cVu"))
+			return (Tbl1.loadModule("EnableBuildAdPromotion6"))
 		end
 		
 		function Tbl1.iTf()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("cUK"))
+			return (Tbl1.loadModule("cVu"))
 		end
 		
 		function Tbl1.iTg()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("fGt"))
+			return (Tbl1.loadModule("cUK"))
 		end
 		
 		function Tbl1.iTh()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("cXs"))
+			return (Tbl1.loadModule("fGt"))
 		end
 		
 		function Tbl1.iTi()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("emt"))
+			return (Tbl1.loadModule("cXs"))
 		end
 		
 		function Tbl1.iTj()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("fSM"))
+			return (Tbl1.loadModule("emt"))
 		end
 		
 		function Tbl1.iTk()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("dTV"))
+			return (Tbl1.loadModule("fSM"))
 		end
 		
-		function Tbl1.iTo()
+		function Tbl1.iTl()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("aBh"))
+			return (Tbl1.loadModule("dTV"))
 		end
 		
 		function Tbl1.iTp()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("EnableBuildAdPromotion6"))
-		end
-		
-		function Tbl1.iTr()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("EX"))
-		end
-		
-		function Tbl1.iTs()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("aq"))
-		end
-		
-		function Tbl1.iTt()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("cgc"))
+			return (Tbl1.loadModule("aBh"))
 		end
 		
 		function Tbl1.iTq()
 			-- upvalues: Tbl1 (ref)
-			local ITo = Tbl1.loadModule("iTo")
-			local SponsoredUserCohort = Tbl1.loadModule("iTt").SponsoredUserCohort
-			local CentralOverlayType = Tbl1.loadModule("iTs").CentralOverlayType
-			local SduiActionType = ITo.SduiActionType
-			local SduiErrorType = ITo.SduiErrors.SduiErrorType
-			local SetCentralOverlayFunction = Tbl1.loadModule("iTr").Actions.SetCentralOverlay
-			local FFlagLuaAppSduiSponsoredOneByTwoTile = Tbl1.loadModule("iTp").FFlagLuaAppSduiSponsoredOneByTwoTile
+			return (Tbl1.loadModule("EnableBuildAdPromotion6"))
+		end
+		
+		function Tbl1.iTs()
+			-- upvalues: Tbl1 (ref)
+			return (Tbl1.loadModule("EX"))
+		end
+		
+		function Tbl1.iTt()
+			-- upvalues: Tbl1 (ref)
+			return (Tbl1.loadModule("aq"))
+		end
+		
+		function Tbl1.iTu()
+			-- upvalues: Tbl1 (ref)
+			return (Tbl1.loadModule("cgc"))
+		end
+		
+		function Tbl1.iTr()
+			-- upvalues: Tbl1 (ref)
+			local ITp = Tbl1.loadModule("iTp")
+			local SponsoredUserCohort = Tbl1.loadModule("iTu").SponsoredUserCohort
+			local CentralOverlayType = Tbl1.loadModule("iTt").CentralOverlayType
+			local SduiActionType = ITp.SduiActionType
+			local SduiErrorType = ITp.SduiErrors.SduiErrorType
+			local SetCentralOverlayFunction = Tbl1.loadModule("iTs").Actions.SetCentralOverlay
+			local FFlagLuaAppSduiSponsoredOneByTwoTile = Tbl1.loadModule("iTq").FFlagLuaAppSduiSponsoredOneByTwoTile
 			
 			local function _(p1983, Message, PropName)
 				-- upvalues: SduiErrorType (copy), SduiActionType (copy)
@@ -876699,12 +876723,12 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iTv()
+		function Tbl1.iTw()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("cWC"))
 		end
 		
-		function Tbl1.iTw()
+		function Tbl1.iTx()
 			return {
 				FilterPlayWithReward = "filterPlayWithReward",
 				PlayWithRewardFlowId = "playWithRewardFlowId",
@@ -876717,28 +876741,28 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iTx()
+		function Tbl1.iTy()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("bRN"))
 		end
 		
-		function Tbl1.iTu()
+		function Tbl1.iTv()
 			-- upvalues: Tbl1 (ref)
 			local AdService = game:GetService("AdService")
-			local ITv = Tbl1.loadModule("iTv")
-			local ITo = Tbl1.loadModule("iTo")
 			local ITw = Tbl1.loadModule("iTw")
+			local ITp = Tbl1.loadModule("iTp")
 			local ITx = Tbl1.loadModule("iTx")
-			local PlayWithRewardBlackoutCurtain = ITv.PlayWithRewardBlackoutCurtain
-			local PlayWithRewardTelemetry = ITv.PlayWithRewardTelemetry
-			local HandleUpdateFunction = ITx.HandleUpdate
-			local AppUpdateServiceWrapper = ITx.AppUpdateServiceWrapper
-			local SduiActionType = ITo.SduiActionType
-			local SduiErrorType = ITo.SduiErrors.SduiErrorType
-			local GetSduiActionHandlerRegistryFunction = ITo.getSduiActionHandlerRegistry
-			local GetSduiClientPageScopeFunction = ITo.getSduiClientPageScope
-			local GetStringParamFunction = ITo.SduiActionParams.getStringParam
-			local FIntPlayWithRewardFallbackBannerProductImageAssetId = Tbl1.loadModule("iTp").FIntPlayWithRewardFallbackBannerProductImageAssetId
+			local ITy = Tbl1.loadModule("iTy")
+			local PlayWithRewardBlackoutCurtain = ITw.PlayWithRewardBlackoutCurtain
+			local PlayWithRewardTelemetry = ITw.PlayWithRewardTelemetry
+			local HandleUpdateFunction = ITy.HandleUpdate
+			local AppUpdateServiceWrapper = ITy.AppUpdateServiceWrapper
+			local SduiActionType = ITp.SduiActionType
+			local SduiErrorType = ITp.SduiErrors.SduiErrorType
+			local GetSduiActionHandlerRegistryFunction = ITp.getSduiActionHandlerRegistry
+			local GetSduiClientPageScopeFunction = ITp.getSduiClientPageScope
+			local GetStringParamFunction = ITp.SduiActionParams.getStringParam
+			local FIntPlayWithRewardFallbackBannerProductImageAssetId = Tbl1.loadModule("iTq").FIntPlayWithRewardFallbackBannerProductImageAssetId
 			local LuaAppPwrExperienceJoinDataFromPageScope = game:DefineFastFlag("LuaAppPwrExperienceJoinDataFromPageScope", false)
 			local PlayWithRewardAd = SduiActionType.PlayWithRewardAd
 			local CanPerformBinaryUpdateEnabledEngineFeature = game:GetEngineFeature("CanPerformBinaryUpdateEnabled")
@@ -876756,7 +876780,7 @@ return table.freeze({
 			end
 			
 			return function(p1983, p1984, p1985, p1986)
-				-- upvalues: SduiErrorType (copy), PlayWithRewardAd (copy), GetStringParamFunction (copy), GetSduiClientPageScopeFunction (copy), ITw (copy), LuaAppPwrExperienceJoinDataFromPageScope (copy), PlayWithRewardTelemetry (copy), PlayWithRewardBlackoutCurtain (copy), AdService (copy), FIntPlayWithRewardFallbackBannerProductImageAssetId (copy), GetSduiActionHandlerRegistryFunction (copy), SduiActionType (copy), AppUpdateServiceWrapper (copy), HandleUpdateFunction (copy), CanPerformBinaryUpdateEnabledEngineFeature (copy)
+				-- upvalues: SduiErrorType (copy), PlayWithRewardAd (copy), GetStringParamFunction (copy), GetSduiClientPageScopeFunction (copy), ITx (copy), LuaAppPwrExperienceJoinDataFromPageScope (copy), PlayWithRewardTelemetry (copy), PlayWithRewardBlackoutCurtain (copy), AdService (copy), FIntPlayWithRewardFallbackBannerProductImageAssetId (copy), GetSduiActionHandlerRegistryFunction (copy), SduiActionType (copy), AppUpdateServiceWrapper (copy), HandleUpdateFunction (copy), CanPerformBinaryUpdateEnabledEngineFeature (copy)
 				local ActionParams = p1983 and p1983.actionParams or nil
 				
 				if ActionParams == nil then
@@ -876791,7 +876815,7 @@ return table.freeze({
 				else
 					local SduiClientPageScope = if p1985.configKey then GetSduiClientPageScopeFunction(p1985.configKey) else nil
 					local FlowId = GetStringParamFunction(ActionParams, "flowId")
-					local GetResult = if SduiClientPageScope then SduiClientPageScope.get(ITw.PlayWithRewardFlowId) else nil
+					local GetResult = if SduiClientPageScope then SduiClientPageScope.get(ITx.PlayWithRewardFlowId) else nil
 					local Success, Result = pcall(function()
 						return game:GetService("HttpService"):GenerateGUID(false)
 					end)
@@ -876805,13 +876829,13 @@ return table.freeze({
 					local ExperienceJoinData = if LuaAppPwrExperienceJoinDataFromPageScope and SduiClientPageScope then SduiClientPageScope.get("experienceJoinData") else nil
 					local ExperienceJoinData1 = if LuaAppPwrExperienceJoinDataFromPageScope then if typeof(ExperienceJoinData) == "table" then ExperienceJoinData else nil elseif typeof(ActionParams.experienceJoinData) == "table" then ActionParams.experienceJoinData else nil
 					HandleUpdateFunction(p1985.dependencies.dispatch, AppUpdateServiceWrapper.new(game:GetService("AppUpdateService")), CanPerformBinaryUpdateEnabledEngineFeature, p1985.dependencies.appAnalytics, "PlayWithRewardGameDetails", function()
-						-- upvalues: PlayWithRewardTelemetry (upval), GetResult1 (copy), UniverseId (copy), ProductId (copy), PlayWithRewardBlackoutCurtain (upval), SduiClientPageScope (copy), ITw (upval), AdService (upval), ProductImageAssetId (copy), ProductName (copy), FIntPlayWithRewardFallbackBannerProductImageAssetId (upval), GetSduiActionHandlerRegistryFunction (upval), SduiActionType (upval), p1985 (copy), SduiErrorType (upval), PlayWithRewardAd (upval), PlaceIdOverride (copy), LaunchSource (copy), ExperienceJoinData1 (copy), p1984 (copy), p1986 (copy)
+						-- upvalues: PlayWithRewardTelemetry (upval), GetResult1 (copy), UniverseId (copy), ProductId (copy), PlayWithRewardBlackoutCurtain (upval), SduiClientPageScope (copy), ITx (upval), AdService (upval), ProductImageAssetId (copy), ProductName (copy), FIntPlayWithRewardFallbackBannerProductImageAssetId (upval), GetSduiActionHandlerRegistryFunction (upval), SduiActionType (upval), p1985 (copy), SduiErrorType (upval), PlayWithRewardAd (upval), PlaceIdOverride (copy), LaunchSource (copy), ExperienceJoinData1 (copy), p1984 (copy), p1986 (copy)
 						PlayWithRewardTelemetry.logPlayWithRewardBlackoutCurtainAction(GetResult1, UniverseId, "shown", ProductId)
 						PlayWithRewardBlackoutCurtain.show()
 						PlayWithRewardTelemetry.logPlayWithRewardButtonClicked(GetResult1, UniverseId, ProductId)
 						
 						if SduiClientPageScope then
-							SduiClientPageScope.set(ITw.FilterPlayWithReward, true)
+							SduiClientPageScope.set(ITx.FilterPlayWithReward, true)
 						end
 						PlayWithRewardTelemetry.logPlayWithRewardAdPlaybackAttempted(GetResult1, UniverseId, ProductId)
 						local Success, Result = pcall(function()
@@ -876852,13 +876876,13 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iTn()
+		function Tbl1.iTo()
 			-- upvalues: Tbl1 (ref)
-			local ITo = Tbl1.loadModule("iTo")
-			local GetSduiActionHandlerRegistryFunction = ITo.getSduiActionHandlerRegistry
-			local SduiActionType = ITo.SduiActionType
-			local FFlagLuaAppSduiGameTileFeedback = Tbl1.loadModule("iTp").FFlagLuaAppSduiGameTileFeedback
-			local FFlagSduiPlayWithRewardRefactor = Tbl1.loadModule("iTp").FFlagSduiPlayWithRewardRefactor
+			local ITp = Tbl1.loadModule("iTp")
+			local GetSduiActionHandlerRegistryFunction = ITp.getSduiActionHandlerRegistry
+			local SduiActionType = ITp.SduiActionType
+			local FFlagLuaAppSduiGameTileFeedback = Tbl1.loadModule("iTq").FFlagLuaAppSduiGameTileFeedback
+			local FFlagSduiPlayWithRewardRefactor = Tbl1.loadModule("iTq").FFlagSduiPlayWithRewardRefactor
 			
 			return function()
 				-- upvalues: SduiActionType (copy), FFlagLuaAppSduiGameTileFeedback (copy), Tbl1 (upval), FFlagSduiPlayWithRewardRefactor (copy), GetSduiActionHandlerRegistryFunction (copy)
@@ -876867,78 +876891,78 @@ return table.freeze({
 						skipUnifiedLogging = true,
 						lazyHandler = function()
 							-- upvalues: Tbl1 (upval)
-							return Tbl1.loadModule("iTq")
+							return Tbl1.loadModule("iTr")
 						end
 					} else nil,
 					[SduiActionType.PlayWithRewardAd] = if FFlagSduiPlayWithRewardRefactor then {
 						skipUnifiedLogging = true,
 						lazyHandler = function()
 							-- upvalues: Tbl1 (upval)
-							return Tbl1.loadModule("iTu")
+							return Tbl1.loadModule("iTv")
 						end
 					} else nil
 				})
 			end
 		end
 		
-		function Tbl1.iTA()
+		function Tbl1.iTB()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("vX"))
 		end
 		
-		function Tbl1.iTB()
+		function Tbl1.iTC()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("amK"))
 		end
 		
-		function Tbl1.iTC()
+		function Tbl1.iTD()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("aKe"))
 		end
 		
-		function Tbl1.iTD()
+		function Tbl1.iTE()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("LF"))
 		end
 		
-		function Tbl1.iTE()
+		function Tbl1.iTF()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("bBk"))
 		end
 		
-		function Tbl1.iTF()
+		function Tbl1.iTG()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("cVu"))
 		end
 		
-		function Tbl1.iTz()
+		function Tbl1.iTA()
 			-- upvalues: Tbl1 (ref)
-			local ITA = Tbl1.loadModule("iTA")
-			local ITC = Tbl1.loadModule("iTC")
-			local _ = Tbl1.loadModule("iTD")
+			local ITB = Tbl1.loadModule("iTB")
+			local ITD = Tbl1.loadModule("iTD")
 			local _ = Tbl1.loadModule("iTE")
-			local ITo = Tbl1.loadModule("iTo")
-			local ITF = Tbl1.loadModule("iTF")
-			local GetOverflowMenuSignalStoreFunction = Tbl1.loadModule("iTB").getOverflowMenuSignalStore
-			local OneByTwoTile = Tbl1.loadModule("iTt").OneByTwoTile
-			local SduiTileOverflowMenu = ITF.SduiTileOverflowMenu
-			local UseSduiVideoAnalyticsFunction = ITF.useSduiVideoAnalytics
-			local UseSduiReportExperienceLaunchedFunction = ITF.useSduiReportExperienceLaunched
-			local UseUidRefStringFunction = ITo.useUidRefString
-			local FindAnalyticsFieldInAncestorsFunction = ITo.findAnalyticsFieldInAncestors
-			local SduiComponentType = ITo.SduiComponentType
-			local SduiErrorType = ITo.SduiErrors.SduiErrorType
+			local _ = Tbl1.loadModule("iTF")
 			local ITp = Tbl1.loadModule("iTp")
-			local FFlagLuaAppEnableOneByTwoTileFunnelTelemetrySdui = ITp.FFlagLuaAppEnableOneByTwoTileFunnelTelemetrySdui
-			local FFlagLuaAppSponsoredTileFootnoteText = ITp.FFlagLuaAppSponsoredTileFootnoteText
+			local ITG = Tbl1.loadModule("iTG")
+			local GetOverflowMenuSignalStoreFunction = Tbl1.loadModule("iTC").getOverflowMenuSignalStore
+			local OneByTwoTile = Tbl1.loadModule("iTu").OneByTwoTile
+			local SduiTileOverflowMenu = ITG.SduiTileOverflowMenu
+			local UseSduiVideoAnalyticsFunction = ITG.useSduiVideoAnalytics
+			local UseSduiReportExperienceLaunchedFunction = ITG.useSduiReportExperienceLaunched
+			local UseUidRefStringFunction = ITp.useUidRefString
+			local FindAnalyticsFieldInAncestorsFunction = ITp.findAnalyticsFieldInAncestors
+			local SduiComponentType = ITp.SduiComponentType
+			local SduiErrorType = ITp.SduiErrors.SduiErrorType
+			local ITq = Tbl1.loadModule("iTq")
+			local FFlagLuaAppEnableOneByTwoTileFunnelTelemetrySdui = ITq.FFlagLuaAppEnableOneByTwoTileFunnelTelemetrySdui
+			local FFlagLuaAppSponsoredTileFootnoteText = ITq.FFlagLuaAppSponsoredTileFootnoteText
 			
 			local function SduiSponsoredOneByTwoTileContent(p1983)
-				-- upvalues: UseUidRefStringFunction (copy), UseSduiReportExperienceLaunchedFunction (copy), ITA (copy), UseSduiVideoAnalyticsFunction (copy), ITC (copy), GetOverflowMenuSignalStoreFunction (copy), SduiTileOverflowMenu (copy), FFlagLuaAppEnableOneByTwoTileFunnelTelemetrySdui (copy), FindAnalyticsFieldInAncestorsFunction (copy), OneByTwoTile (copy), FFlagLuaAppSponsoredTileFootnoteText (copy)
+				-- upvalues: UseUidRefStringFunction (copy), UseSduiReportExperienceLaunchedFunction (copy), ITB (copy), UseSduiVideoAnalyticsFunction (copy), ITD (copy), GetOverflowMenuSignalStoreFunction (copy), SduiTileOverflowMenu (copy), FFlagLuaAppEnableOneByTwoTileFunnelTelemetrySdui (copy), FindAnalyticsFieldInAncestorsFunction (copy), OneByTwoTile (copy), FFlagLuaAppSponsoredTileFootnoteText (copy)
 				local UniverseId = p1983.universeId or ""
 				local RootPlaceId = p1983.rootPlaceId or ""
 				local Current = UseUidRefStringFunction().current
 				local UseSduiReportExperienceLaunchedResult = UseSduiReportExperienceLaunchedFunction(p1983.sduiContext, p1983.analyticsContext, UniverseId, p1983.placeIdOverride or RootPlaceId, RootPlaceId, nil, p1983.launchDataOverride)
-				local UseResult = ITA.useCallback(function(_, _, _, _, _, p1984)
+				local UseResult = ITB.useCallback(function(_, _, _, _, _, p1984)
 					-- upvalues: UseSduiReportExperienceLaunchedResult (copy)
 					UseSduiReportExperienceLaunchedResult(p1984)
 				end, { UseSduiReportExperienceLaunchedResult })
@@ -876949,9 +876973,9 @@ return table.freeze({
 					universeId = p1983.universeId,
 					placeId = p1983.rootPlaceId
 				})
-				local UseResult1 = ITA.useCallback(function(p1984)
-					-- upvalues: ITC (upval), UniverseId (copy), p1983 (copy)
-					ITC.Events.gameTileOverflowMenuAction({
+				local UseResult1 = ITB.useCallback(function(p1984)
+					-- upvalues: ITD (upval), UniverseId (copy), p1983 (copy)
+					ITD.Events.gameTileOverflowMenuAction({
 						universeId = UniverseId,
 						sortId = p1983.collectionId,
 						contentType = p1983.contentType,
@@ -876964,7 +876988,7 @@ return table.freeze({
 					p1983.sduiContext.appPage
 				})
 				local TriggerFeedbackFunction = p1983.sduiContext.dependencies.triggerFeedback
-				local UseResult2 = ITA.useCallback(function()
+				local UseResult2 = ITB.useCallback(function()
 					-- upvalues: GetOverflowMenuSignalStoreFunction (upval), TriggerFeedbackFunction (copy), Current (copy), p1983 (copy), UniverseId (copy), UseResult1 (copy)
 					local OverflowMenuSignalStore = GetOverflowMenuSignalStoreFunction()
 					
@@ -876978,8 +877002,8 @@ return table.freeze({
 					TriggerFeedbackFunction, UniverseId
 				})
 				local RenderOverflowMenu = if p1983.overflowMenuComponent then function(State)
-					-- upvalues: ITA (upval), SduiTileOverflowMenu (upval), p1983 (copy), UseResult1 (copy)
-					return ITA.createElement(SduiTileOverflowMenu, {
+					-- upvalues: ITB (upval), SduiTileOverflowMenu (upval), p1983 (copy), UseResult1 (copy)
+					return ITB.createElement(SduiTileOverflowMenu, {
 						debugName = "SduiSponsoredOneByTwoTile.OverflowMenu",
 						zIndex = 4,
 						componentConfig = p1983.overflowMenuComponent,
@@ -877007,7 +877031,7 @@ return table.freeze({
 					local OneByTwoTileFlowId = FindAnalyticsFieldInAncestorsFunction("oneByTwoTileFlowId", p1983.analyticsContext)
 					v664 = if typeof(OneByTwoTileFlowId) == "string" then OneByTwoTileFlowId else nil
 				end
-				return ITA.createElement(OneByTwoTile, {
+				return ITB.createElement(OneByTwoTile, {
 					rootSize = UDim2.fromScale(1, 1),
 					size = UDim2.fromScale(1, 1),
 					alignmentType = p1983.alignmentType,
@@ -877054,10 +877078,10 @@ return table.freeze({
 				})
 			end
 			
-			return ITA.memo(function(JoinResult)
-				-- upvalues: ITA (copy), SduiErrorType (copy), SduiComponentType (copy), SduiSponsoredOneByTwoTileContent (copy)
+			return ITB.memo(function(JoinResult)
+				-- upvalues: ITB (copy), SduiErrorType (copy), SduiComponentType (copy), SduiSponsoredOneByTwoTileContent (copy)
 				local IsNotClickoutUrlMatch: boolean = if JoinResult.contentType == "AdLink" then JoinResult.clickoutUrl ~= nil and JoinResult.clickoutUrl ~= "" else JoinResult.contentType == "Game" and (JoinResult.universeId ~= nil and JoinResult.universeId ~= "")
-				ITA.useEffect(function()
+				ITB.useEffect(function()
 					-- upvalues: IsNotClickoutUrlMatch (copy), JoinResult (copy), SduiErrorType (upval), SduiComponentType (upval)
 					if not IsNotClickoutUrlMatch then
 						JoinResult.sduiContext.dependencies.logger.reportError(SduiErrorType.InvalidProps, {
@@ -877074,45 +877098,45 @@ return table.freeze({
 					JoinResult.universeId
 				})
 				
-				return if IsNotClickoutUrlMatch then ITA.createElement(SduiSponsoredOneByTwoTileContent, JoinResult) else nil
+				return if IsNotClickoutUrlMatch then ITB.createElement(SduiSponsoredOneByTwoTileContent, JoinResult) else nil
 			end)
-		end
-		
-		function Tbl1.iTH()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("yw"))
 		end
 		
 		function Tbl1.iTI()
 			-- upvalues: Tbl1 (ref)
+			return (Tbl1.loadModule("yw"))
+		end
+		
+		function Tbl1.iTJ()
+			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("xU"))
 		end
 		
-		function Tbl1.iTG()
+		function Tbl1.iTH()
 			-- upvalues: Tbl1 (ref)
-			local ITA = Tbl1.loadModule("iTA")
-			local ITH = Tbl1.loadModule("iTH")
+			local ITB = Tbl1.loadModule("iTB")
 			local ITI = Tbl1.loadModule("iTI")
-			local ITC = Tbl1.loadModule("iTC")
-			local ITo = Tbl1.loadModule("iTo")
-			local ITF = Tbl1.loadModule("iTF")
-			local GetGameTileHiddenStoreFunction = Tbl1.loadModule("iTE").getGameTileHiddenStore
-			local GetOverflowMenuSignalStoreFunction = Tbl1.loadModule("iTB").getOverflowMenuSignalStore
-			local GetSduiComponentWrapperFunction = ITo.getSduiComponentWrapper
-			local SduiTileOverflowMenu = ITF.SduiTileOverflowMenu
-			local TwoByOneTile = Tbl1.loadModule("iTt").TwoByOneTile
-			local UseSduiReportExperienceLaunchedFunction = ITF.useSduiReportExperienceLaunched
-			local UseUidRefStringFunction = ITo.useUidRefString
-			local SduiComponentType = ITo.SduiComponentType
-			local SduiErrorType = ITo.SduiErrors.SduiErrorType
-			local FFlagLuaAppEnableFlexibleFeatureTileVariants = Tbl1.loadModule("iTp").FFlagLuaAppEnableFlexibleFeatureTileVariants
-			local FFlagLuaAppDropUnsupportedTwoByOneAdLinks = Tbl1.loadModule("iTp").FFlagLuaAppDropUnsupportedTwoByOneAdLinks
-			local FFlagLuaAppNotInterestedTileFeedbackButton = Tbl1.loadModule("iTp").FFlagLuaAppNotInterestedTileFeedbackButton
-			local FFlagLuaAppSponsoredTileFootnoteText = Tbl1.loadModule("iTp").FFlagLuaAppSponsoredTileFootnoteText
-			local Signal = ITH.createSignal(false)
+			local ITJ = Tbl1.loadModule("iTJ")
+			local ITD = Tbl1.loadModule("iTD")
+			local ITp = Tbl1.loadModule("iTp")
+			local ITG = Tbl1.loadModule("iTG")
+			local GetGameTileHiddenStoreFunction = Tbl1.loadModule("iTF").getGameTileHiddenStore
+			local GetOverflowMenuSignalStoreFunction = Tbl1.loadModule("iTC").getOverflowMenuSignalStore
+			local GetSduiComponentWrapperFunction = ITp.getSduiComponentWrapper
+			local SduiTileOverflowMenu = ITG.SduiTileOverflowMenu
+			local TwoByOneTile = Tbl1.loadModule("iTu").TwoByOneTile
+			local UseSduiReportExperienceLaunchedFunction = ITG.useSduiReportExperienceLaunched
+			local UseUidRefStringFunction = ITp.useUidRefString
+			local SduiComponentType = ITp.SduiComponentType
+			local SduiErrorType = ITp.SduiErrors.SduiErrorType
+			local FFlagLuaAppEnableFlexibleFeatureTileVariants = Tbl1.loadModule("iTq").FFlagLuaAppEnableFlexibleFeatureTileVariants
+			local FFlagLuaAppDropUnsupportedTwoByOneAdLinks = Tbl1.loadModule("iTq").FFlagLuaAppDropUnsupportedTwoByOneAdLinks
+			local FFlagLuaAppNotInterestedTileFeedbackButton = Tbl1.loadModule("iTq").FFlagLuaAppNotInterestedTileFeedbackButton
+			local FFlagLuaAppSponsoredTileFootnoteText = Tbl1.loadModule("iTq").FFlagLuaAppSponsoredTileFootnoteText
+			local Signal = ITI.createSignal(false)
 			
-			return ITA.memo(function(p1983)
-				-- upvalues: FFlagLuaAppEnableFlexibleFeatureTileVariants (copy), FFlagLuaAppDropUnsupportedTwoByOneAdLinks (copy), UseUidRefStringFunction (copy), UseSduiReportExperienceLaunchedFunction (copy), ITA (copy), ITC (copy), GetOverflowMenuSignalStoreFunction (copy), Signal (copy), GetGameTileHiddenStoreFunction (copy), ITH (copy), ITI (copy), FFlagLuaAppNotInterestedTileFeedbackButton (copy), SduiTileOverflowMenu (copy), GetSduiComponentWrapperFunction (copy), SduiErrorType (copy), SduiComponentType (copy), TwoByOneTile (copy), FFlagLuaAppSponsoredTileFootnoteText (copy)
+			return ITB.memo(function(p1983)
+				-- upvalues: FFlagLuaAppEnableFlexibleFeatureTileVariants (copy), FFlagLuaAppDropUnsupportedTwoByOneAdLinks (copy), UseUidRefStringFunction (copy), UseSduiReportExperienceLaunchedFunction (copy), ITB (copy), ITD (copy), GetOverflowMenuSignalStoreFunction (copy), Signal (copy), GetGameTileHiddenStoreFunction (copy), ITI (copy), ITJ (copy), FFlagLuaAppNotInterestedTileFeedbackButton (copy), SduiTileOverflowMenu (copy), GetSduiComponentWrapperFunction (copy), SduiErrorType (copy), SduiComponentType (copy), TwoByOneTile (copy), FFlagLuaAppSponsoredTileFootnoteText (copy)
 				local UniverseId = if FFlagLuaAppEnableFlexibleFeatureTileVariants then if p1983.universeId == "0" then "" else p1983.universeId or "" else p1983.universeId
 				local RootPlaceId = if FFlagLuaAppEnableFlexibleFeatureTileVariants then p1983.rootPlaceId or "" else nil
 				local IsGame = if FFlagLuaAppEnableFlexibleFeatureTileVariants then p1983.contentType == "Game" or p1983.contentType == nil else nil
@@ -877120,13 +877144,13 @@ return table.freeze({
 				local IsNotClickoutUrlMatch = if FFlagLuaAppEnableFlexibleFeatureTileVariants then if p1983.contentType == "AdLink" then p1983.clickoutUrl ~= nil and p1983.clickoutUrl ~= "" elseif IsGame then IsNot_0 else false elseif FFlagLuaAppDropUnsupportedTwoByOneAdLinks then p1983.contentType ~= "AdLink" else nil
 				local Current = UseUidRefStringFunction().current
 				local UseSduiReportExperienceLaunchedResult = UseSduiReportExperienceLaunchedFunction(p1983.sduiContext, p1983.analyticsContext, UniverseId, p1983.placeIdOverride or (if FFlagLuaAppEnableFlexibleFeatureTileVariants then RootPlaceId else p1983.rootPlaceId), if FFlagLuaAppEnableFlexibleFeatureTileVariants then RootPlaceId else p1983.rootPlaceId, nil, p1983.launchDataOverride)
-				local UseResult = ITA.useCallback(function(_, _, _, _, _, p1984)
+				local UseResult = ITB.useCallback(function(_, _, _, _, _, p1984)
 					-- upvalues: UseSduiReportExperienceLaunchedResult (copy)
 					UseSduiReportExperienceLaunchedResult(p1984)
 				end, { UseSduiReportExperienceLaunchedResult })
-				local UseResult1 = ITA.useCallback(function(p1984)
-					-- upvalues: ITC (upval), UniverseId (copy), p1983 (copy), FFlagLuaAppEnableFlexibleFeatureTileVariants (upval)
-					ITC.Events.gameTileOverflowMenuAction({
+				local UseResult1 = ITB.useCallback(function(p1984)
+					-- upvalues: ITD (upval), UniverseId (copy), p1983 (copy), FFlagLuaAppEnableFlexibleFeatureTileVariants (upval)
+					ITD.Events.gameTileOverflowMenuAction({
 						universeId = UniverseId,
 						sortId = p1983.collectionId,
 						contentType = if FFlagLuaAppEnableFlexibleFeatureTileVariants then p1983.contentType else nil,
@@ -877139,7 +877163,7 @@ return table.freeze({
 					p1983.sduiContext.appPage
 				})
 				local TriggerFeedbackFunction = p1983.sduiContext.dependencies.triggerFeedback
-				local UseResult2 = ITA.useCallback(function()
+				local UseResult2 = ITB.useCallback(function()
 					-- upvalues: GetOverflowMenuSignalStoreFunction (upval), TriggerFeedbackFunction (copy), Current (copy), p1983 (copy), UniverseId (copy), UseResult1 (copy)
 					local OverflowMenuSignalStore = GetOverflowMenuSignalStoreFunction()
 					
@@ -877153,12 +877177,12 @@ return table.freeze({
 					TriggerFeedbackFunction, UniverseId
 				})
 				local HasHiddenStateComponent: boolean = p1983.collectionId ~= nil and (p1983.collectionId ~= "" and (p1983.overflowMenuComponent ~= nil and p1983.hiddenStateComponent ~= nil))
-				local UseSignalStateResult = ITI.useSignalState((ITA.useMemo(function()
-					-- upvalues: HasHiddenStateComponent (copy), Signal (upval), GetGameTileHiddenStoreFunction (upval), p1983 (copy), ITH (upval), UniverseId (copy)
+				local UseSignalStateResult = ITJ.useSignalState((ITB.useMemo(function()
+					-- upvalues: HasHiddenStateComponent (copy), Signal (upval), GetGameTileHiddenStoreFunction (upval), p1983 (copy), ITI (upval), UniverseId (copy)
 					if HasHiddenStateComponent then
 						local GetHiddenGamesFunction = GetGameTileHiddenStoreFunction(p1983.collectionId).getHiddenGames
 						
-						return ITH.createComputed(function(p1984): boolean
+						return ITI.createComputed(function(p1984): boolean
 							-- upvalues: GetHiddenGamesFunction (copy), UniverseId (upval)
 							return GetHiddenGamesFunction(p1984)[UniverseId] == true
 						end)
@@ -877166,12 +877190,12 @@ return table.freeze({
 						return Signal
 					end
 				end, { HasHiddenStateComponent, p1983.collectionId, UniverseId })))
-				local UseSignalStateResult1 = if FFlagLuaAppNotInterestedTileFeedbackButton then ITI.useSignalState((ITA.useMemo(function()
-					-- upvalues: HasHiddenStateComponent (copy), Signal (upval), GetGameTileHiddenStoreFunction (upval), p1983 (copy), ITH (upval), UniverseId (copy)
+				local UseSignalStateResult1 = if FFlagLuaAppNotInterestedTileFeedbackButton then ITJ.useSignalState((ITB.useMemo(function()
+					-- upvalues: HasHiddenStateComponent (copy), Signal (upval), GetGameTileHiddenStoreFunction (upval), p1983 (copy), ITI (upval), UniverseId (copy)
 					if HasHiddenStateComponent then
 						local GetFeedbackOpenersFunction = GetGameTileHiddenStoreFunction(p1983.collectionId).getFeedbackOpeners
 						
-						return ITH.createComputed(function(p1984): boolean
+						return ITI.createComputed(function(p1984): boolean
 							-- upvalues: GetFeedbackOpenersFunction (copy), UniverseId (upval)
 							return GetFeedbackOpenersFunction(p1984)[UniverseId] ~= nil
 						end)
@@ -877181,8 +877205,8 @@ return table.freeze({
 				end, { HasHiddenStateComponent, p1983.collectionId, UniverseId }))) else nil
 				local SetGameHidden = if HasHiddenStateComponent then GetGameTileHiddenStoreFunction(p1983.collectionId).setGameHidden else nil
 				local RenderOverflowMenu = if p1983.overflowMenuComponent then function(State)
-					-- upvalues: ITA (upval), SduiTileOverflowMenu (upval), p1983 (copy), UseResult1 (copy)
-					return ITA.createElement(SduiTileOverflowMenu, {
+					-- upvalues: ITB (upval), SduiTileOverflowMenu (upval), p1983 (copy), UseResult1 (copy)
+					return ITB.createElement(SduiTileOverflowMenu, {
 						debugName = "SduiSponsoredTwoByOneTile.OverflowMenu",
 						zIndex = 5,
 						componentConfig = p1983.overflowMenuComponent,
@@ -877195,8 +877219,8 @@ return table.freeze({
 					})
 				end else nil
 				local RenderHiddenState = if p1983.hiddenStateComponent then function(ParentRef)
-					-- upvalues: ITA (upval), GetSduiComponentWrapperFunction (upval), p1983 (copy), FFlagLuaAppNotInterestedTileFeedbackButton (upval), UseSignalStateResult1 (ref)
-					return ITA.createElement(GetSduiComponentWrapperFunction(p1983.hiddenStateComponent), {
+					-- upvalues: ITB (upval), GetSduiComponentWrapperFunction (upval), p1983 (copy), FFlagLuaAppNotInterestedTileFeedbackButton (upval), UseSignalStateResult1 (ref)
+					return ITB.createElement(GetSduiComponentWrapperFunction(p1983.hiddenStateComponent), {
 						debugName = "SduiSponsoredTwoByOneTile.HiddenState",
 						componentConfig = p1983.hiddenStateComponent,
 						extraLocalProps = {
@@ -877218,7 +877242,7 @@ return table.freeze({
 				} else nil
 				
 				if FFlagLuaAppEnableFlexibleFeatureTileVariants then
-					ITA.useEffect(function()
+					ITB.useEffect(function()
 						-- upvalues: IsNotClickoutUrlMatch (copy), p1983 (copy), SduiErrorType (upval), SduiComponentType (upval)
 						if not IsNotClickoutUrlMatch then
 							p1983.sduiContext.dependencies.logger.reportError(SduiErrorType.InvalidProps, {
@@ -877238,7 +877262,7 @@ return table.freeze({
 				if (FFlagLuaAppEnableFlexibleFeatureTileVariants or FFlagLuaAppDropUnsupportedTwoByOneAdLinks) and IsNotClickoutUrlMatch == false then
 					return nil
 				else
-					return ITA.createElement(TwoByOneTile, {
+					return ITB.createElement(TwoByOneTile, {
 						rootSize = UDim2.fromScale(1, 1),
 						universeId = UniverseId,
 						placeId = p1983.rootPlaceId,
@@ -877277,52 +877301,52 @@ return table.freeze({
 			end)
 		end
 		
-		function Tbl1.iTK()
+		function Tbl1.iTL()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("yo"))
 		end
 		
-		function Tbl1.iTL()
+		function Tbl1.iTM()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("bCp"))
 		end
 		
-		function Tbl1.iTM()
+		function Tbl1.iTN()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("D"))
 		end
 		
-		function Tbl1.iTN()
+		function Tbl1.iTO()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("Bw"))
 		end
 		
-		function Tbl1.iTO()
+		function Tbl1.iTP()
 			return function()
 				return game:GetEngineFeature("GetInterstitialAdStatus")
 			end
 		end
 		
-		function Tbl1.iTJ()
+		function Tbl1.iTK()
 			-- upvalues: Tbl1 (ref)
 			local AdService = game:GetService("AdService")
 			local ExperienceService = game:GetService("ExperienceService")
 			local HttpService = game:GetService("HttpService")
-			local ITA = Tbl1.loadModule("iTA")
-			local ITL = Tbl1.loadModule("iTL")
-			local Logger = Tbl1.loadModule("iTM").Logger
-			local ITN = Tbl1.loadModule("iTN")
-			local PlayWithRewardTelemetry = Tbl1.loadModule("iTv").PlayWithRewardTelemetry
-			local UsePlayButtonStateFunction = ITL.usePlayButtonState
-			local PlayButtonStates = ITL.PlayButtonStates
-			local UseNavigationFocusFunction = Tbl1.loadModule("iTK").useNavigationFocus
-			local GetSduiClientPageScopeFunction = Tbl1.loadModule("iTo").getSduiClientPageScope
-			local ITw = Tbl1.loadModule("iTw")
-			local PlayWithRewardStateValue = ITw.PlayWithRewardStateValue
-			local FFlagPlayWithRewardClearOnExperienceLeave = Tbl1.loadModule("iTp").FFlagPlayWithRewardClearOnExperienceLeave
-			local LuaAppPlayWithRewardSkipForInterstitial = game:DefineFastFlag("LuaAppPlayWithRewardSkipForInterstitial", false)
+			local ITB = Tbl1.loadModule("iTB")
+			local ITM = Tbl1.loadModule("iTM")
+			local Logger = Tbl1.loadModule("iTN").Logger
 			local ITO = Tbl1.loadModule("iTO")
-			local InterfaceResult = ITN.interface({ IsEligible = ITN.boolean })
+			local PlayWithRewardTelemetry = Tbl1.loadModule("iTw").PlayWithRewardTelemetry
+			local UsePlayButtonStateFunction = ITM.usePlayButtonState
+			local PlayButtonStates = ITM.PlayButtonStates
+			local UseNavigationFocusFunction = Tbl1.loadModule("iTL").useNavigationFocus
+			local GetSduiClientPageScopeFunction = Tbl1.loadModule("iTp").getSduiClientPageScope
+			local ITx = Tbl1.loadModule("iTx")
+			local PlayWithRewardStateValue = ITx.PlayWithRewardStateValue
+			local FFlagPlayWithRewardClearOnExperienceLeave = Tbl1.loadModule("iTq").FFlagPlayWithRewardClearOnExperienceLeave
+			local LuaAppPlayWithRewardSkipForInterstitial = game:DefineFastFlag("LuaAppPlayWithRewardSkipForInterstitial", false)
+			local ITP = Tbl1.loadModule("iTP")
+			local InterfaceResult = ITO.interface({ IsEligible = ITO.boolean })
 			
 			local function isPlayWithRewardEligible(AdService, UniverseId): boolean
 				-- upvalues: Logger (copy), InterfaceResult (copy)
@@ -877378,20 +877402,20 @@ return table.freeze({
 				return Success and (AdAvailabilityResult == Enum.AdAvailabilityResult.IsAvailable and isAdUsableForPlayWithReward(ExperimentVariantData))
 			end
 			
-			return ITA.memo(function(p1983)
-				-- upvalues: UsePlayButtonStateFunction (copy), PlayButtonStates (copy), UseNavigationFocusFunction (copy), ITA (copy), LuaAppPlayWithRewardSkipForInterstitial (copy), ITO (copy), FFlagPlayWithRewardClearOnExperienceLeave (copy), ExperienceService (copy), GetSduiClientPageScopeFunction (copy), ITw (copy), AdService (copy), HttpService (copy), isPlayWithRewardEligible (copy), PlayWithRewardStateValue (copy), fetchSduiPlayWithRewardAvailability (copy)
+			return ITB.memo(function(p1983)
+				-- upvalues: UsePlayButtonStateFunction (copy), PlayButtonStates (copy), UseNavigationFocusFunction (copy), ITB (copy), LuaAppPlayWithRewardSkipForInterstitial (copy), ITP (copy), FFlagPlayWithRewardClearOnExperienceLeave (copy), ExperienceService (copy), GetSduiClientPageScopeFunction (copy), ITx (copy), AdService (copy), HttpService (copy), isPlayWithRewardEligible (copy), PlayWithRewardStateValue (copy), fetchSduiPlayWithRewardAvailability (copy)
 				local ConfigKey = p1983.sduiContext and p1983.sduiContext.configKey
 				local UsePlayButtonStateResult = UsePlayButtonStateFunction(p1983.sduiContext and (p1983.sduiContext.dependencies and p1983.sduiContext.dependencies.networking), p1983.universeId)
 				local IsPlayButtonStateMatch = UsePlayButtonStateResult.playButtonState == PlayButtonStates.Playable
 				local IsNotPlayButtonStateMatch = UsePlayButtonStateResult.playButtonState ~= PlayButtonStates.Loading
 				local UseNavigationFocusResult = UseNavigationFocusFunction()
-				local UseStateResult, UseStateResult2 = ITA.useState(false)
-				local UseStateResult1, UseStateResult2_1 = ITA.useState(nil)
-				local UseRefResult = ITA.useRef(false)
-				local UseRefResult1 = ITA.useRef(0)
-				local UseRefResult2 = ITA.useRef(true)
-				local ITOResult = LuaAppPlayWithRewardSkipForInterstitial and ITO()
-				ITA.useEffect(function()
+				local UseStateResult, UseStateResult2 = ITB.useState(false)
+				local UseStateResult1, UseStateResult2_1 = ITB.useState(nil)
+				local UseRefResult = ITB.useRef(false)
+				local UseRefResult1 = ITB.useRef(0)
+				local UseRefResult2 = ITB.useRef(true)
+				local ITPResult = LuaAppPlayWithRewardSkipForInterstitial and ITP()
+				ITB.useEffect(function()
 					-- upvalues: UseRefResult2 (copy)
 					UseRefResult2.current = true
 					
@@ -877400,7 +877424,7 @@ return table.freeze({
 						UseRefResult2.current = false
 					end
 				end, {})
-				ITA.useEffect(function()
+				ITB.useEffect(function()
 					-- upvalues: UseNavigationFocusResult (copy), UseStateResult2 (copy), UseRefResult1 (copy), UseStateResult2_1 (copy)
 					if UseNavigationFocusResult then
 						UseStateResult2(true)
@@ -877411,7 +877435,7 @@ return table.freeze({
 						UseStateResult2_1(nil)
 					end
 				end, { UseNavigationFocusResult })
-				ITA.useEffect(function()
+				ITB.useEffect(function()
 					-- upvalues: FFlagPlayWithRewardClearOnExperienceLeave (upval), ExperienceService (upval), UseRefResult (copy), UseStateResult2_1 (copy)
 					local RegisterForExperienceLeaveResult = if FFlagPlayWithRewardClearOnExperienceLeave then ExperienceService:RegisterForExperienceLeave(function()
 						-- upvalues: UseRefResult (upval), UseStateResult2_1 (upval)
@@ -877428,29 +877452,29 @@ return table.freeze({
 						end
 					end
 				end, {})
-				ITA.useLayoutEffect(function()
-					-- upvalues: ConfigKey (copy), GetSduiClientPageScopeFunction (upval), p1983 (copy), IsNotPlayButtonStateMatch (copy), IsPlayButtonStateMatch (copy), ITw (upval), UseStateResult (copy), UseNavigationFocusResult (copy), FFlagPlayWithRewardClearOnExperienceLeave (upval), UseRefResult (copy), UseStateResult1 (copy), ITOResult (copy), AdService (upval), UseStateResult2 (copy), UseStateResult2_1 (copy), HttpService (upval), isPlayWithRewardEligible (upval), PlayWithRewardStateValue (upval), UseRefResult1 (copy), fetchSduiPlayWithRewardAvailability (upval), UseRefResult2 (copy)
+				ITB.useLayoutEffect(function()
+					-- upvalues: ConfigKey (copy), GetSduiClientPageScopeFunction (upval), p1983 (copy), IsNotPlayButtonStateMatch (copy), IsPlayButtonStateMatch (copy), ITx (upval), UseStateResult (copy), UseNavigationFocusResult (copy), FFlagPlayWithRewardClearOnExperienceLeave (upval), UseRefResult (copy), UseStateResult1 (copy), ITPResult (copy), AdService (upval), UseStateResult2 (copy), UseStateResult2_1 (copy), HttpService (upval), isPlayWithRewardEligible (upval), PlayWithRewardStateValue (upval), UseRefResult1 (copy), fetchSduiPlayWithRewardAvailability (upval), UseRefResult2 (copy)
 					if not ConfigKey then return end
 					local SduiClientPageScope = GetSduiClientPageScopeFunction(ConfigKey)
 					local v664 = (tonumber(p1983.productId) or 0) ~= 0
 					
 					if IsNotPlayButtonStateMatch and not IsPlayButtonStateMatch or not v664 then
-						SduiClientPageScope.set(ITw.FilterPlayWithReward, true)
+						SduiClientPageScope.set(ITx.FilterPlayWithReward, true)
 						
 						return
 					end
-					local Current = SduiClientPageScope.get(ITw.FilterPlayWithReward) ~= true and (FFlagPlayWithRewardClearOnExperienceLeave and UseRefResult.current)
+					local Current = SduiClientPageScope.get(ITx.FilterPlayWithReward) ~= true and (FFlagPlayWithRewardClearOnExperienceLeave and UseRefResult.current)
 					
 					if UseStateResult and (IsPlayButtonStateMatch and UseNavigationFocusResult) or Current then
 						if UseStateResult1 and UseStateResult1.universeId == p1983.universeId then return end
-						if ITOResult and p1983.isUniverseInterstitialEligible == true then
+						if ITPResult and p1983.isUniverseInterstitialEligible == true then
 							local Success, Result = pcall(function()
 								-- upvalues: AdService (upval)
 								return AdService:GetInterstitialAdStatus()
 							end)
 							
 							if Success and typeof(Result) == "string" and Result ~= "None" then
-								SduiClientPageScope.set(ITw.FilterPlayWithReward, true)
+								SduiClientPageScope.set(ITx.FilterPlayWithReward, true)
 								
 								return
 							end
@@ -877462,32 +877486,32 @@ return table.freeze({
 						UseStateResult2_1({ universeId = p1983.universeId })
 						local Guid = HttpService:GenerateGUID(false)
 						local IsPlayWithRewardEligible = isPlayWithRewardEligible(AdService, p1983.universeId)
-						SduiClientPageScope.set(ITw.PlayWithRewardFlowId, Guid)
-						SduiClientPageScope.set(ITw.PlayWithRewardState, if IsPlayWithRewardEligible then PlayWithRewardStateValue.Loading else nil)
+						SduiClientPageScope.set(ITx.PlayWithRewardFlowId, Guid)
+						SduiClientPageScope.set(ITx.PlayWithRewardState, if IsPlayWithRewardEligible then PlayWithRewardStateValue.Loading else nil)
 						UseRefResult1.current += 1
 						local Current1 = UseRefResult1.current
 						task.spawn(function()
-							-- upvalues: fetchSduiPlayWithRewardAvailability (upval), AdService (upval), p1983 (upval), Guid (copy), UseRefResult1 (upval), Current1 (copy), UseRefResult2 (upval), SduiClientPageScope (copy), ITw (upval), PlayWithRewardStateValue (upval), IsPlayWithRewardEligible (copy)
+							-- upvalues: fetchSduiPlayWithRewardAvailability (upval), AdService (upval), p1983 (upval), Guid (copy), UseRefResult1 (upval), Current1 (copy), UseRefResult2 (upval), SduiClientPageScope (copy), ITx (upval), PlayWithRewardStateValue (upval), IsPlayWithRewardEligible (copy)
 							local SduiPlayWithRewardAvailability = fetchSduiPlayWithRewardAvailability(AdService, p1983.universeId, Guid, p1983.productId, p1983.variantId)
 							
 							if UseRefResult1.current ~= Current1 or not UseRefResult2.current then return end
 							if SduiPlayWithRewardAvailability then
-								SduiClientPageScope.set(ITw.PlayWithRewardState, PlayWithRewardStateValue.Available)
+								SduiClientPageScope.set(ITx.PlayWithRewardState, PlayWithRewardStateValue.Available)
 								
 								return
 							end
 							if IsPlayWithRewardEligible then
-								SduiClientPageScope.set(ITw.PlayWithRewardState, PlayWithRewardStateValue.Unavailable)
+								SduiClientPageScope.set(ITx.PlayWithRewardState, PlayWithRewardStateValue.Unavailable)
 								
 								return
 							else
-								SduiClientPageScope.set(ITw.FilterPlayWithReward, true)
+								SduiClientPageScope.set(ITx.FilterPlayWithReward, true)
 							end
 						end)
 						
 						return
 					elseif not UseStateResult1 or UseStateResult1.universeId ~= p1983.universeId then
-						SduiClientPageScope.set(ITw.PlayWithRewardState, nil)
+						SduiClientPageScope.set(ITx.PlayWithRewardState, nil)
 						
 						return
 					else
@@ -877496,22 +877520,22 @@ return table.freeze({
 					ConfigKey, UseStateResult, UseStateResult1, IsPlayButtonStateMatch,
 					IsNotPlayButtonStateMatch, p1983.universeId, p1983.productId,
 					p1983.variantId,
-					if ITOResult then p1983.isUniverseInterstitialEligible else nil,
+					if ITPResult then p1983.isUniverseInterstitialEligible else nil,
 					UseNavigationFocusResult
 				})
 				
-				return ITA.createElement(ITA.Fragment, nil, p1983.children)
+				return ITB.createElement(ITB.Fragment, nil, p1983.children)
 			end)
 		end
 		
-		function Tbl1.iTy()
+		function Tbl1.iTz()
 			-- upvalues: Tbl1 (ref)
-			local ITo = Tbl1.loadModule("iTo")
-			local GetSduiComponentRegistryFunction = ITo.getSduiComponentRegistry
-			local SduiComponentType = ITo.SduiComponentType
-			local FFlagLuaAppSduiSponsoredOneByTwoTile = Tbl1.loadModule("iTp").FFlagLuaAppSduiSponsoredOneByTwoTile
-			local FFlagLuaAppSduiSponsoredTwoByOneTile = Tbl1.loadModule("iTp").FFlagLuaAppSduiSponsoredTwoByOneTile
-			local FFlagSduiPlayWithRewardRefactor = Tbl1.loadModule("iTp").FFlagSduiPlayWithRewardRefactor
+			local ITp = Tbl1.loadModule("iTp")
+			local GetSduiComponentRegistryFunction = ITp.getSduiComponentRegistry
+			local SduiComponentType = ITp.SduiComponentType
+			local FFlagLuaAppSduiSponsoredOneByTwoTile = Tbl1.loadModule("iTq").FFlagLuaAppSduiSponsoredOneByTwoTile
+			local FFlagLuaAppSduiSponsoredTwoByOneTile = Tbl1.loadModule("iTq").FFlagLuaAppSduiSponsoredTwoByOneTile
+			local FFlagSduiPlayWithRewardRefactor = Tbl1.loadModule("iTq").FFlagSduiPlayWithRewardRefactor
 			
 			return function()
 				-- upvalues: SduiComponentType (copy), FFlagLuaAppSduiSponsoredOneByTwoTile (copy), Tbl1 (upval), FFlagLuaAppSduiSponsoredTwoByOneTile (copy), FFlagSduiPlayWithRewardRefactor (copy), GetSduiComponentRegistryFunction (copy)
@@ -877519,84 +877543,84 @@ return table.freeze({
 					[SduiComponentType.SponsoredOneByTwoTile] = if FFlagLuaAppSduiSponsoredOneByTwoTile then {
 						getLazyComponent = function()
 							-- upvalues: Tbl1 (upval)
-							return Tbl1.loadModule("iTz")
+							return Tbl1.loadModule("iTA")
 						end
 					} else nil,
 					[SduiComponentType.SponsoredTwoByOneTile] = if FFlagLuaAppSduiSponsoredTwoByOneTile then {
 						getLazyComponent = function()
 							-- upvalues: Tbl1 (upval)
-							return Tbl1.loadModule("iTG")
+							return Tbl1.loadModule("iTH")
 						end
 					} else nil,
 					[SduiComponentType.PlayWithReward] = if FFlagSduiPlayWithRewardRefactor then {
 						getLazyComponent = function()
 							-- upvalues: Tbl1 (upval)
-							return Tbl1.loadModule("iTJ")
+							return Tbl1.loadModule("iTK")
 						end
 					} else nil
 				})
 			end
 		end
 		
-		function Tbl1.iTm()
+		function Tbl1.iTn()
 			-- upvalues: Tbl1 (ref)
 			return {
-				registerAdsActions = Tbl1.loadModule("iTn"),
-				registerAdsComponents = Tbl1.loadModule("iTy")
+				registerAdsActions = Tbl1.loadModule("iTo"),
+				registerAdsComponents = Tbl1.loadModule("iTz")
 			}
 		end
 		
-		function Tbl1.iTl()
+		function Tbl1.iTm()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iTm"))
+			return (Tbl1.loadModule("iTn"))
 		end
 		
-		function Tbl1.iTP()
+		function Tbl1.iTQ()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("doO"))
 		end
 		
-		function Tbl1.iTT()
+		function Tbl1.iTU()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("aBh"))
 		end
 		
-		function Tbl1.iTU()
+		function Tbl1.iTV()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("EnableBuildAdPromotion6"))
 		end
 		
-		function Tbl1.iTW()
+		function Tbl1.iTX()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("vX"))
 		end
 		
-		function Tbl1.iTY()
+		function Tbl1.iTZ()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("wE"))
 		end
 		
-		function Tbl1.iTZ()
+		function Tbl1.iUa()
 			-- upvalues: Tbl1 (ref)
-			local ITY = Tbl1.loadModule("iTY")
-			local PopoverAlign = ITY.Enums.PopoverAlign
-			local PopoverSide = ITY.Enums.PopoverSide
-			local StateLayerAffordance = ITY.Enums.StateLayerAffordance
-			local Tooltip = ITY.Tooltip
-			local View = ITY.View
-			local UseTokensFunction = ITY.Hooks.useTokens
-			local ITW = Tbl1.loadModule("iTW")
+			local ITZ = Tbl1.loadModule("iTZ")
+			local PopoverAlign = ITZ.Enums.PopoverAlign
+			local PopoverSide = ITZ.Enums.PopoverSide
+			local StateLayerAffordance = ITZ.Enums.StateLayerAffordance
+			local Tooltip = ITZ.Tooltip
+			local View = ITZ.View
+			local UseTokensFunction = ITZ.Hooks.useTokens
+			local ITX = Tbl1.loadModule("iTX")
 			local StateLayer = { affordance = StateLayerAffordance.None }
 			
 			local function noopStateChanged(_) end
 			
-			return ITW.memo(function(Frame)
-				-- upvalues: UseTokensFunction (copy), ITW (copy), View (copy), Tooltip (copy), PopoverSide (copy), PopoverAlign (copy), noopStateChanged (copy), StateLayer (copy)
+			return ITX.memo(function(Frame)
+				-- upvalues: UseTokensFunction (copy), ITX (copy), View (copy), Tooltip (copy), PopoverSide (copy), PopoverAlign (copy), noopStateChanged (copy), StateLayer (copy)
 				local UseTokensResult = UseTokensFunction()
-				local Element = ITW.createElement(View, {
+				local Element = ITX.createElement(View, {
 					tag = "position-bottom-left anchor-bottom-left bg-system-emphasis",
 					Size = UDim2.fromOffset(Frame.width, Frame.height),
-					cornerRadius = ITW.useMemo(function()
+					cornerRadius = ITX.useMemo(function()
 						-- upvalues: UseTokensResult (copy)
 						return {
 							bottomRight = 0,
@@ -877610,11 +877634,11 @@ return table.freeze({
 				local ValueLabel = Frame.valueLabel
 				local IsNotValueLabelMatch: boolean = ValueLabel ~= nil and ValueLabel ~= ""
 				
-				return ITW.createElement(View, {
+				return ITX.createElement(View, {
 					tag = "fill size-0-full",
 					LayoutOrder = Frame.LayoutOrder
 				}, {
-					Bar = if IsNotValueLabelMatch then ITW.createElement(Tooltip, {
+					Bar = if IsNotValueLabelMatch then ITX.createElement(Tooltip, {
 						title = ValueLabel,
 						side = PopoverSide.Top,
 						align = PopoverAlign.Center,
@@ -877622,7 +877646,7 @@ return table.freeze({
 						Position = UDim2.fromScale(0, 1),
 						testId = if Frame.testId then `{Frame.testId}-tooltip` else nil
 					}, {
-						Hitbox = ITW.createElement(View, {
+						Hitbox = ITX.createElement(View, {
 							Size = UDim2.fromOffset(Frame.width, (math.max(Frame.height, UseTokensResult.Size.Size_800))),
 							onStateChanged = noopStateChanged,
 							stateLayer = StateLayer,
@@ -877633,7 +877657,7 @@ return table.freeze({
 			end)
 		end
 		
-		function Tbl1.iUa()
+		function Tbl1.iUb()
 			local function _(List)
 				local v664 = 0
 				
@@ -877672,45 +877696,45 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iTX()
+		function Tbl1.iTY()
 			-- upvalues: Tbl1 (ref)
-			local ITY = Tbl1.loadModule("iTY")
-			local Text = ITY.Text
-			local View = ITY.View
-			local UseScaledValueFunction = ITY.Hooks.useScaledValue
-			local ITW = Tbl1.loadModule("iTW")
 			local ITZ = Tbl1.loadModule("iTZ")
+			local Text = ITZ.Text
+			local View = ITZ.View
+			local UseScaledValueFunction = ITZ.Hooks.useScaledValue
+			local ITX = Tbl1.loadModule("iTX")
 			local IUa = Tbl1.loadModule("iUa")
+			local IUb = Tbl1.loadModule("iUb")
 			
-			return ITW.memo(function(Frame)
-				-- upvalues: UseScaledValueFunction (copy), ITW (copy), IUa (copy), ITZ (copy), View (copy), Text (copy)
+			return ITX.memo(function(Frame)
+				-- upvalues: UseScaledValueFunction (copy), ITX (copy), IUb (copy), IUa (copy), View (copy), Text (copy)
 				local UseScaledValueResult = UseScaledValueFunction(180)
-				local UseStateResult, UseStateResult2 = ITW.useState(Vector2.zero)
-				local UseResult = ITW.useCallback(function(Frame: Frame)
+				local UseStateResult, UseStateResult2 = ITX.useState(Vector2.zero)
+				local UseResult = ITX.useCallback(function(Frame: Frame)
 					-- upvalues: UseStateResult2 (copy)
 					UseStateResult2(function(AbsoluteSize)
 						-- upvalues: Frame (copy)
 						return if AbsoluteSize == Frame.AbsoluteSize then AbsoluteSize else Frame.AbsoluteSize
 					end)
 				end, {})
-				local UseMemoResult, UseMemoResult2 = ITW.useMemo(function()
-					-- upvalues: IUa (upval), Frame (copy), UseStateResult (copy)
-					return IUa(Frame.bars, Frame.yAxisTicks, UseStateResult)
+				local UseMemoResult, UseMemoResult2 = ITX.useMemo(function()
+					-- upvalues: IUb (upval), Frame (copy), UseStateResult (copy)
+					return IUb(Frame.bars, Frame.yAxisTicks, UseStateResult)
 				end, { Frame.bars, Frame.yAxisTicks, UseStateResult })
 				local Elements = {}
 				local Elements1 = {}
 				
 				for LayoutOrder, bar in Frame.bars do
 					local UseMemoResultEntry = UseMemoResult[LayoutOrder]
-					Elements[`BarColumn_{LayoutOrder}`] = ITW.createElement(ITZ, {
+					Elements[`BarColumn_{LayoutOrder}`] = ITX.createElement(IUa, {
 						LayoutOrder = LayoutOrder,
 						width = UseMemoResultEntry.width,
 						height = UseMemoResultEntry.height,
 						valueLabel = bar.valueLabel,
 						testId = if Frame.testId then `{Frame.testId}--bar-{LayoutOrder}` else nil
 					})
-					Elements1[`XLabelSlot_{LayoutOrder}`] = ITW.createElement(View, { tag = "fill size-0-0 auto-y", LayoutOrder = LayoutOrder }, {
-						Label = ITW.createElement(Text, {
+					Elements1[`XLabelSlot_{LayoutOrder}`] = ITX.createElement(View, { tag = "fill size-0-0 auto-y", LayoutOrder = LayoutOrder }, {
+						Label = ITX.createElement(Text, {
 							tag = "auto-y text-caption-small text-align-x-center text-truncate-end content-muted",
 							Size = UDim2.fromOffset(UseMemoResultEntry.width, 0),
 							Text = bar.label,
@@ -877721,32 +877745,32 @@ return table.freeze({
 				local Elements2 = {}
 				
 				for i, yAxisTick in Frame.yAxisTicks do
-					Elements2[`YTick_{i}`] = ITW.createElement(Text, {
+					Elements2[`YTick_{i}`] = ITX.createElement(Text, {
 						tag = "anchor-center-left auto-xy text-caption-small text-align-x-left content-muted",
 						Position = UDim2.fromScale(0, 1 - (if UseMemoResult2 > 0 then math.clamp(yAxisTick.value / UseMemoResult2, 0, 1) else 0)),
 						Text = yAxisTick.label,
 						testId = if Frame.testId then `{Frame.testId}--y-tick-{i}` else nil
 					})
 				end
-				return ITW.createElement(View, {
+				return ITX.createElement(View, {
 					tag = "row align-y-top size-full-0 auto-y padding-top-small",
 					LayoutOrder = Frame.LayoutOrder,
 					testId = Frame.testId
 				}, {
-					Chart = ITW.createElement(View, {
+					Chart = ITX.createElement(View, {
 						LayoutOrder = 1,
 						tag = "col fill gap-small size-0-0 auto-y"
 					}, {
-						Bars = ITW.createElement(View, {
+						Bars = ITX.createElement(View, {
 							LayoutOrder = 1,
 							tag = "row",
 							Size = UDim2.new(1, 0, 0, UseScaledValueResult),
 							onAbsoluteSizeChanged = UseResult,
 							testId = if Frame.testId then `{Frame.testId}--bars` else nil
 						}, Elements),
-						XLabels = ITW.createElement(View, { LayoutOrder = 2, tag = "row size-full-0 auto-y" }, Elements1)
+						XLabels = ITX.createElement(View, { LayoutOrder = 2, tag = "row size-full-0 auto-y" }, Elements1)
 					}),
-					YAxis = if #Frame.yAxisTicks > 0 then ITW.createElement(View, {
+					YAxis = if #Frame.yAxisTicks > 0 then ITX.createElement(View, {
 						LayoutOrder = 2,
 						tag = "auto-x",
 						Size = UDim2.fromOffset(0, UseScaledValueResult),
@@ -877756,10 +877780,10 @@ return table.freeze({
 			end)
 		end
 		
-		function Tbl1.iTV()
+		function Tbl1.iTW()
 			-- upvalues: Tbl1 (ref)
-			local ITW = Tbl1.loadModule("iTW")
 			local ITX = Tbl1.loadModule("iTX")
+			local ITY = Tbl1.loadModule("iTY")
 			
 			local function _(Value: number): boolean
 				return typeof(Value) == "number" and math.abs(Value) < 1e999
@@ -877808,18 +877832,18 @@ return table.freeze({
 				return List
 			end
 			
-			return ITW.memo(function(p1983)
-				-- upvalues: ITW (copy), parseBars (copy), parseYAxisTicks (copy), ITX (copy)
-				local UseMemoResult = ITW.useMemo(function()
+			return ITX.memo(function(p1983)
+				-- upvalues: ITX (copy), parseBars (copy), parseYAxisTicks (copy), ITY (copy)
+				local UseMemoResult = ITX.useMemo(function()
 					-- upvalues: parseBars (upval), p1983 (copy)
 					return (parseBars(p1983.bars))
 				end, { p1983.bars })
-				local UseMemoResult1 = ITW.useMemo(function()
+				local UseMemoResult1 = ITX.useMemo(function()
 					-- upvalues: parseYAxisTicks (upval), p1983 (copy)
 					return (parseYAxisTicks(p1983.yAxisTicks))
 				end, { p1983.yAxisTicks })
 				
-				return if #UseMemoResult == 0 then nil else ITW.createElement(ITX, {
+				return if #UseMemoResult == 0 then nil else ITX.createElement(ITY, {
 					bars = UseMemoResult,
 					yAxisTicks = UseMemoResult1,
 					LayoutOrder = p1983.layoutOrder,
@@ -877828,12 +877852,12 @@ return table.freeze({
 			end)
 		end
 		
-		function Tbl1.iTS()
+		function Tbl1.iTT()
 			-- upvalues: Tbl1 (ref)
-			local ITT = Tbl1.loadModule("iTT")
-			local SduiComponentType = ITT.SduiComponentType
-			local GetSduiComponentRegistryFunction = ITT.getSduiComponentRegistry
-			local FFlagEnableParentalControlsBarChart = Tbl1.loadModule("iTU").FFlagEnableParentalControlsBarChart
+			local ITU = Tbl1.loadModule("iTU")
+			local SduiComponentType = ITU.SduiComponentType
+			local GetSduiComponentRegistryFunction = ITU.getSduiComponentRegistry
+			local FFlagEnableParentalControlsBarChart = Tbl1.loadModule("iTV").FFlagEnableParentalControlsBarChart
 			
 			return function()
 				-- upvalues: SduiComponentType (copy), FFlagEnableParentalControlsBarChart (copy), Tbl1 (upval), GetSduiComponentRegistryFunction (copy)
@@ -877841,113 +877865,113 @@ return table.freeze({
 					[SduiComponentType.ParentalControlsBarChart] = if FFlagEnableParentalControlsBarChart then {
 						getLazyComponent = function()
 							-- upvalues: Tbl1 (upval)
-							return Tbl1.loadModule("iTV")
+							return Tbl1.loadModule("iTW")
 						end
 					} else nil
 				})
 			end
 		end
 		
-		function Tbl1.iTR()
+		function Tbl1.iTS()
 			-- upvalues: Tbl1 (ref)
 			return {
-				registerParentalControlsComponents = Tbl1.loadModule("iTS")
+				registerParentalControlsComponents = Tbl1.loadModule("iTT")
 			}
 		end
 		
-		function Tbl1.iTQ()
+		function Tbl1.iTR()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iTR"))
+			return (Tbl1.loadModule("iTS"))
 		end
 		
-		function Tbl1.iTc()
+		function Tbl1.iTd()
 			-- upvalues: Tbl1 (ref)
-			local ITd = Tbl1.loadModule("iTd")
+			local ITe = Tbl1.loadModule("iTe")
 			
 			return function()
-				-- upvalues: Tbl1 (upval), ITd (copy)
-				Tbl1.loadModule("iTe").registerSharedUiComponents()
-				Tbl1.loadModule("iTf").registerDiscoveryUiComponents()
-				Tbl1.loadModule("iTg").registerSocialComponents()
-				Tbl1.loadModule("iTh").registerFoundationComponents()
-				Tbl1.loadModule("iTi").registerAvatarExperienceUiComponents()
+				-- upvalues: Tbl1 (upval), ITe (copy)
+				Tbl1.loadModule("iTf").registerSharedUiComponents()
+				Tbl1.loadModule("iTg").registerDiscoveryUiComponents()
+				Tbl1.loadModule("iTh").registerSocialComponents()
+				Tbl1.loadModule("iTi").registerFoundationComponents()
+				Tbl1.loadModule("iTj").registerAvatarExperienceUiComponents()
 				
-				if ITd.FFlagEnableGroupsSdui then
-					Tbl1.loadModule("iTj").registerGroupsUiComponents()
+				if ITe.FFlagEnableGroupsSdui then
+					Tbl1.loadModule("iTk").registerGroupsUiComponents()
 				end
-				if ITd.FFlagEnableGroupSidebarSdui then
-					Tbl1.loadModule("iTj").registerGroupSidebarUiComponents()
+				if ITe.FFlagEnableGroupSidebarSdui then
+					Tbl1.loadModule("iTk").registerGroupSidebarUiComponents()
 				end
-				if ITd.FFlagSduiCustomFormEnabled then
-					Tbl1.loadModule("iTk").registerCustomFormComponents()
+				if ITe.FFlagSduiCustomFormEnabled then
+					Tbl1.loadModule("iTl").registerCustomFormComponents()
 				end
-				if ITd.FFlagLuaAppSduiSponsoredTwoByOneTile or ITd.FFlagLuaAppSduiGameTileFeedback or ITd.FFlagSduiPlayWithRewardRefactor then
-					Tbl1.loadModule("iTl").registerAdsComponents()
+				if ITe.FFlagLuaAppSduiSponsoredTwoByOneTile or ITe.FFlagLuaAppSduiGameTileFeedback or ITe.FFlagSduiPlayWithRewardRefactor then
+					Tbl1.loadModule("iTm").registerAdsComponents()
 				end
-				if ITd.FFlagSduiGameItemsComponent or ITd.FFlagSduiLocalFeedFilter then
-					Tbl1.loadModule("iTP").registerExperienceStoreComponents()
+				if ITe.FFlagSduiGameItemsComponent or ITe.FFlagSduiLocalFeedFilter then
+					Tbl1.loadModule("iTQ").registerExperienceStoreComponents()
 				end
-				if ITd.FFlagEnableParentalControlsBarChart then
-					Tbl1.loadModule("iTQ").registerParentalControlsComponents()
+				if ITe.FFlagEnableParentalControlsBarChart then
+					Tbl1.loadModule("iTR").registerParentalControlsComponents()
 				end
 			end
 		end
 		
-		function Tbl1.iUf()
+		function Tbl1.iUg()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("aBh"))
 		end
 		
-		function Tbl1.iUg()
+		function Tbl1.iUh()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("EnableBuildAdPromotion6"))
 		end
 		
-		function Tbl1.iUj()
+		function Tbl1.iUk()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("EX"))
 		end
 		
-		function Tbl1.iUk()
+		function Tbl1.iUl()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("EK"))
 		end
 		
-		function Tbl1.iUl()
+		function Tbl1.iUm()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("aq"))
 		end
 		
-		function Tbl1.iUm()
+		function Tbl1.iUn()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("YK"))
 		end
 		
-		function Tbl1.iUn()
+		function Tbl1.iUo()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("Zb"))
 		end
 		
-		function Tbl1.iUo()
+		function Tbl1.iUp()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("Ff"))
 		end
 		
-		function Tbl1.iUi()
+		function Tbl1.iUj()
 			-- upvalues: Tbl1 (ref)
-			local IUj = Tbl1.loadModule("iUj")
-			local IUl = Tbl1.loadModule("iUl")
-			local IUg = Tbl1.loadModule("iUg")
-			local LinkingProtocol = Tbl1.loadModule("iUm").LinkingProtocol
-			local GetAppFeaturePoliciesFunction = Tbl1.loadModule("iUn").getAppFeaturePolicies
-			local CloseCentralOverlayFunction = IUj.Thunks.CloseCentralOverlay
-			local SetCentralOverlayFunction = IUj.Actions.SetCentralOverlay
-			local NavigateDownFunction = Tbl1.loadModule("iUk").Thunks.NavigateDown
-			local AppPage = IUl.AppPage
-			local CentralOverlayType = IUl.CentralOverlayType
-			local FFlagPhoneUpsellLegalLinkPolicy = IUg.FFlagPhoneUpsellLegalLinkPolicy
-			local FFlagSignalsNavP3Dispatch = IUg.FFlagSignalsNavP3Dispatch
-			local NavigationCommands = if FFlagSignalsNavP3Dispatch then Tbl1.loadModule("iUo").NavigationCommands else nil
+			local IUk = Tbl1.loadModule("iUk")
+			local IUm = Tbl1.loadModule("iUm")
+			local IUh = Tbl1.loadModule("iUh")
+			local LinkingProtocol = Tbl1.loadModule("iUn").LinkingProtocol
+			local GetAppFeaturePoliciesFunction = Tbl1.loadModule("iUo").getAppFeaturePolicies
+			local CloseCentralOverlayFunction = IUk.Thunks.CloseCentralOverlay
+			local SetCentralOverlayFunction = IUk.Actions.SetCentralOverlay
+			local NavigateDownFunction = Tbl1.loadModule("iUl").Thunks.NavigateDown
+			local AppPage = IUm.AppPage
+			local CentralOverlayType = IUm.CentralOverlayType
+			local FFlagPhoneUpsellLegalLinkPolicy = IUh.FFlagPhoneUpsellLegalLinkPolicy
+			local FFlagSignalsNavP3Dispatch = IUh.FFlagSignalsNavP3Dispatch
+			local NavigationCommands = if FFlagSignalsNavP3Dispatch then Tbl1.loadModule("iUp").NavigationCommands else nil
 			
 			return function(p1983, p1984)
 				-- upvalues: CloseCentralOverlayFunction (copy), FFlagPhoneUpsellLegalLinkPolicy (copy), GetAppFeaturePoliciesFunction (copy), LinkingProtocol (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), SetCentralOverlayFunction (copy), CentralOverlayType (copy)
@@ -877989,21 +878013,21 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iUh()
+		function Tbl1.iUi()
 			-- upvalues: Tbl1 (ref)
-			local IUi = Tbl1.loadModule("iUi")
+			local IUj = Tbl1.loadModule("iUj")
 			
 			local function noop() end
 			
-			local SduiActionParams = Tbl1.loadModule("iUf").SduiActionParams
+			local SduiActionParams = Tbl1.loadModule("iUg").SduiActionParams
 			local GetStringParamFunction = SduiActionParams.getStringParam
 			local GetBooleanParamFunction = SduiActionParams.getBooleanParam
 			local GetCallbackParamFunction = SduiActionParams.getCallbackParam
 			
 			return function(p1983, _, p1984, _)
-				-- upvalues: GetBooleanParamFunction (copy), GetCallbackParamFunction (copy), noop (copy), GetStringParamFunction (copy), IUi (copy)
+				-- upvalues: GetBooleanParamFunction (copy), GetCallbackParamFunction (copy), noop (copy), GetStringParamFunction (copy), IUj (copy)
 				local ActionParams = p1983 and p1983.actionParams or {}
-				p1984.dependencies.dispatch(IUi({
+				p1984.dependencies.dispatch(IUj({
 					onSuccess = GetCallbackParamFunction(ActionParams, "onSuccess", noop),
 					onCancelled = GetCallbackParamFunction(ActionParams, "onCancelled", noop),
 					onFailure = GetCallbackParamFunction(ActionParams, "onFailure", noop),
@@ -878015,14 +878039,14 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iUp()
+		function Tbl1.iUq()
 			-- upvalues: Tbl1 (ref)
-			local CentralOverlayType = Tbl1.loadModule("iUl").CentralOverlayType
-			local SetCentralOverlayFunction = Tbl1.loadModule("iUj").Actions.SetCentralOverlay
+			local CentralOverlayType = Tbl1.loadModule("iUm").CentralOverlayType
+			local SetCentralOverlayFunction = Tbl1.loadModule("iUk").Actions.SetCentralOverlay
 			
 			local function noop() end
 			
-			local SduiActionParams = Tbl1.loadModule("iUf").SduiActionParams
+			local SduiActionParams = Tbl1.loadModule("iUg").SduiActionParams
 			local GetStringParamFunction = SduiActionParams.getStringParam
 			local GetBooleanParamFunction = SduiActionParams.getBooleanParam
 			local GetCallbackParamFunction = SduiActionParams.getCallbackParam
@@ -878043,28 +878067,28 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iUr()
+		function Tbl1.iUs()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("dcG"))
 		end
 		
-		function Tbl1.iUq()
+		function Tbl1.iUr()
 			-- upvalues: Tbl1 (ref)
-			local AppPage = Tbl1.loadModule("iUl").AppPage
-			local IUf = Tbl1.loadModule("iUf")
-			local IUr = Tbl1.loadModule("iUr")
-			local StartFacialAgeEstimationFunction = IUr.Thunks.startFacialAgeEstimation
-			local SocialUpsellType = IUr.Enums.SocialUpsellType
-			local UpsellEntrySurfaceType = IUr.Analytics.Enum.UpsellEntrySurfaceType
-			local SduiErrorType = IUf.SduiErrors.SduiErrorType
-			local SduiActionType = IUf.SduiActionType
+			local AppPage = Tbl1.loadModule("iUm").AppPage
+			local IUg = Tbl1.loadModule("iUg")
+			local IUs = Tbl1.loadModule("iUs")
+			local StartFacialAgeEstimationFunction = IUs.Thunks.startFacialAgeEstimation
+			local SocialUpsellType = IUs.Enums.SocialUpsellType
+			local UpsellEntrySurfaceType = IUs.Analytics.Enum.UpsellEntrySurfaceType
+			local SduiErrorType = IUg.SduiErrors.SduiErrorType
+			local SduiActionType = IUg.SduiActionType
 			
 			local function _(Home)
 				-- upvalues: AppPage (copy), UpsellEntrySurfaceType (copy)
 				return if Home == AppPage.Home then UpsellEntrySurfaceType.Homepage elseif Home == AppPage.ProfilePlatform then UpsellEntrySurfaceType.ProfileCompletion else UpsellEntrySurfaceType.Unknown
 			end
 			
-			local SduiActionParams = IUf.SduiActionParams
+			local SduiActionParams = IUg.SduiActionParams
 			local GetStringParamFunction = SduiActionParams.getStringParam
 			local GetBooleanParamFunction = SduiActionParams.getBooleanParam
 			local GetCallbackParamFunction = SduiActionParams.getCallbackParam
@@ -878097,12 +878121,12 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iUe()
+		function Tbl1.iUf()
 			-- upvalues: Tbl1 (ref)
-			local IUf = Tbl1.loadModule("iUf")
-			local SduiActionType = IUf.SduiActionType
-			local GetSduiActionHandlerRegistryFunction = IUf.getSduiActionHandlerRegistry
-			local FFlagLuaAppSduiVerificationUpsellActions = Tbl1.loadModule("iUg").FFlagLuaAppSduiVerificationUpsellActions
+			local IUg = Tbl1.loadModule("iUg")
+			local SduiActionType = IUg.SduiActionType
+			local GetSduiActionHandlerRegistryFunction = IUg.getSduiActionHandlerRegistry
+			local FFlagLuaAppSduiVerificationUpsellActions = Tbl1.loadModule("iUh").FFlagLuaAppSduiVerificationUpsellActions
 			
 			return function()
 				-- upvalues: FFlagLuaAppSduiVerificationUpsellActions (copy), SduiActionType (copy), Tbl1 (upval), GetSduiActionHandlerRegistryFunction (copy)
@@ -878112,21 +878136,21 @@ return table.freeze({
 							skipUnifiedLogging = false,
 							lazyHandler = function()
 								-- upvalues: Tbl1 (upval)
-								return Tbl1.loadModule("iUh")
+								return Tbl1.loadModule("iUi")
 							end
 						},
 						[SduiActionType.OpenEmailUpsellModal] = {
 							skipUnifiedLogging = false,
 							lazyHandler = function()
 								-- upvalues: Tbl1 (upval)
-								return Tbl1.loadModule("iUp")
+								return Tbl1.loadModule("iUq")
 							end
 						},
 						[SduiActionType.OpenFacialAgeEstimation] = {
 							skipUnifiedLogging = false,
 							lazyHandler = function()
 								-- upvalues: Tbl1 (upval)
-								return Tbl1.loadModule("iUq")
+								return Tbl1.loadModule("iUr")
 							end
 						}
 					})
@@ -878136,147 +878160,147 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iUd()
+		function Tbl1.iUe()
 			-- upvalues: Tbl1 (ref)
 			return {
-				registerVerificationUpsellActions = Tbl1.loadModule("iUe")
+				registerVerificationUpsellActions = Tbl1.loadModule("iUf")
 			}
 		end
 		
-		function Tbl1.iUc()
+		function Tbl1.iUd()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iUd"))
-		end
-		
-		function Tbl1.iUs()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("dnL"))
+			return (Tbl1.loadModule("iUe"))
 		end
 		
 		function Tbl1.iUt()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("cRX"))
+			return (Tbl1.loadModule("dnL"))
 		end
 		
 		function Tbl1.iUu()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("itl"))
+			return (Tbl1.loadModule("cRX"))
 		end
 		
 		function Tbl1.iUv()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("dWD"))
+			return (Tbl1.loadModule("itl"))
 		end
 		
 		function Tbl1.iUw()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("ieT"))
+			return (Tbl1.loadModule("dWD"))
 		end
 		
 		function Tbl1.iUx()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("beC"))
-		end
-		
-		function Tbl1.iUb()
-			-- upvalues: Tbl1 (ref)
-			local ITd = Tbl1.loadModule("iTd")
-			
-			return function()
-				-- upvalues: Tbl1 (upval), ITd (copy)
-				Tbl1.loadModule("iTe").registerSharedActions()
-				Tbl1.loadModule("iTf").registerDiscoveryActions()
-				Tbl1.loadModule("iTg").registerSocialActions()
-				Tbl1.loadModule("iUc").registerVerificationUpsellActions()
-				
-				if ITd.FFlagSduiCustomFormEnabled then
-					Tbl1.loadModule("iTk").registerCustomFormActions()
-				end
-				Tbl1.loadModule("iTi").registerAvatarExperienceActions()
-				
-				if ITd.FFlagEnableGroupSidebarSdui then
-					Tbl1.loadModule("iTj").registerGroupsActions()
-				end
-				if ITd.FFlagLuaAppSduiMovePromptsActions or ITd.FFlagSduiRequestPushNotificationPermissionActionHandler or ITd.FFlagSduiMilestoneCountActions then
-					Tbl1.loadModule("iUs").registerPromptsActions()
-				end
-				if ITd.FFlagEventRsvpPushUpsellEnabled then
-					Tbl1.loadModule("iUt").registerPromptsTriggerActions()
-				end
-				if ITd.FFlagLuaAppSduiGameTileFeedback or ITd.FFlagSduiPlayWithRewardRefactor then
-					Tbl1.loadModule("iTl").registerAdsActions()
-				end
-				if ITd.FFlagLuaAppSduiUpdateUserSettingsAction then
-					Tbl1.loadModule("iUu").registerUserSettingsActions()
-				end
-				Tbl1.loadModule("iTP").registerExperienceStoreActions()
-				
-				if ITd.FFlagSduiOpenIncomingTransferUpsellAction then
-					Tbl1.loadModule("iUv").registerCurrencyTransferSduiActions()
-				end
-				if ITd.FFlagEnableBuyRobuxSdui then
-					Tbl1.loadModule("iUw").registerBuyRobuxSduiActions()
-				end
-				if ITd.FFlagSduiOpenAccountSettingsAction then
-					Tbl1.loadModule("iUx").registerAccountSettingsEntryPointsActions()
-				end
-			end
+			return (Tbl1.loadModule("ieT"))
 		end
 		
 		function Tbl1.iUy()
 			-- upvalues: Tbl1 (ref)
-			local ITd = Tbl1.loadModule("iTd")
+			return (Tbl1.loadModule("beC"))
+		end
+		
+		function Tbl1.iUc()
+			-- upvalues: Tbl1 (ref)
+			local ITe = Tbl1.loadModule("iTe")
 			
 			return function()
-				-- upvalues: Tbl1 (upval), ITd (copy)
-				local ITf = Tbl1.loadModule("iTf")
-				ITf.registerDiscoveryImpressions()
-				Tbl1.loadModule("iUs").registerPromptsImpressions()
-				ITf.registerDiscoveryActionTelemetryHandlers()
-				local ITg = Tbl1.loadModule("iTg")
+				-- upvalues: Tbl1 (upval), ITe (copy)
+				Tbl1.loadModule("iTf").registerSharedActions()
+				Tbl1.loadModule("iTg").registerDiscoveryActions()
+				Tbl1.loadModule("iTh").registerSocialActions()
+				Tbl1.loadModule("iUd").registerVerificationUpsellActions()
 				
-				if ITg.FFlagSduiCreateSocialTelemetryRegistries then
-					ITg.registerSocialImpressions()
-					ITg.registerSocialActionTelemetryHandlers()
+				if ITe.FFlagSduiCustomFormEnabled then
+					Tbl1.loadModule("iTl").registerCustomFormActions()
 				end
-				if ITd.FFlagEnableBuyRobuxSdui then
-					local IUw = Tbl1.loadModule("iUw")
-					IUw.registerBuyRobuxSduiTelemetryHandlers()
-					IUw.registerBuyRobuxSduiImpressions()
-				end
-				Tbl1.loadModule("iTP").registerExperienceStoreImpressions()
+				Tbl1.loadModule("iTj").registerAvatarExperienceActions()
 				
-				if ITd.FFlagSduiGroupTelemetryHandlers then
-					Tbl1.loadModule("iTj").registerGroupsActionTelemetryHandlers()
+				if ITe.FFlagEnableGroupSidebarSdui then
+					Tbl1.loadModule("iTk").registerGroupsActions()
+				end
+				if ITe.FFlagLuaAppSduiMovePromptsActions or ITe.FFlagSduiRequestPushNotificationPermissionActionHandler or ITe.FFlagSduiMilestoneCountActions then
+					Tbl1.loadModule("iUt").registerPromptsActions()
+				end
+				if ITe.FFlagEventRsvpPushUpsellEnabled then
+					Tbl1.loadModule("iUu").registerPromptsTriggerActions()
+				end
+				if ITe.FFlagLuaAppSduiGameTileFeedback or ITe.FFlagSduiPlayWithRewardRefactor then
+					Tbl1.loadModule("iTm").registerAdsActions()
+				end
+				if ITe.FFlagLuaAppSduiUpdateUserSettingsAction then
+					Tbl1.loadModule("iUv").registerUserSettingsActions()
+				end
+				Tbl1.loadModule("iTQ").registerExperienceStoreActions()
+				
+				if ITe.FFlagSduiOpenIncomingTransferUpsellAction then
+					Tbl1.loadModule("iUw").registerCurrencyTransferSduiActions()
+				end
+				if ITe.FFlagEnableBuyRobuxSdui then
+					Tbl1.loadModule("iUx").registerBuyRobuxSduiActions()
+				end
+				if ITe.FFlagSduiOpenAccountSettingsAction then
+					Tbl1.loadModule("iUy").registerAccountSettingsEntryPointsActions()
 				end
 			end
 		end
 		
-		function Tbl1.iTb()
+		function Tbl1.iUz()
+			-- upvalues: Tbl1 (ref)
+			local ITe = Tbl1.loadModule("iTe")
+			
+			return function()
+				-- upvalues: Tbl1 (upval), ITe (copy)
+				local ITg = Tbl1.loadModule("iTg")
+				ITg.registerDiscoveryImpressions()
+				Tbl1.loadModule("iUt").registerPromptsImpressions()
+				ITg.registerDiscoveryActionTelemetryHandlers()
+				local ITh = Tbl1.loadModule("iTh")
+				
+				if ITh.FFlagSduiCreateSocialTelemetryRegistries then
+					ITh.registerSocialImpressions()
+					ITh.registerSocialActionTelemetryHandlers()
+				end
+				if ITe.FFlagEnableBuyRobuxSdui then
+					local IUx = Tbl1.loadModule("iUx")
+					IUx.registerBuyRobuxSduiTelemetryHandlers()
+					IUx.registerBuyRobuxSduiImpressions()
+				end
+				Tbl1.loadModule("iTQ").registerExperienceStoreImpressions()
+				
+				if ITe.FFlagSduiGroupTelemetryHandlers then
+					Tbl1.loadModule("iTk").registerGroupsActionTelemetryHandlers()
+				end
+			end
+		end
+		
+		function Tbl1.iTc()
 			-- upvalues: Tbl1 (ref)
 			return {
-				registerCommonComponents = Tbl1.loadModule("iTc"),
-				registerCommonActions = Tbl1.loadModule("iUb"),
-				registerCommonTelemetryHandlers = Tbl1.loadModule("iUy")
+				registerCommonComponents = Tbl1.loadModule("iTd"),
+				registerCommonActions = Tbl1.loadModule("iUc"),
+				registerCommonTelemetryHandlers = Tbl1.loadModule("iUz")
 			}
 		end
 		
-		function Tbl1.iTa()
+		function Tbl1.iTb()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iTb"))
-		end
-		
-		function Tbl1.iUA()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("aBh"))
+			return (Tbl1.loadModule("iTc"))
 		end
 		
 		function Tbl1.iUB()
 			-- upvalues: Tbl1 (ref)
+			return (Tbl1.loadModule("aBh"))
+		end
+		
+		function Tbl1.iUC()
+			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
 			local AppPage = Tbl1.loadModule("dLI").AppPage
 			local GetSduiClientPageScopeFunction = Tbl1.loadModule("eri").getSduiClientPageScope
-			local _ = Tbl1.loadModule("iUA")
+			local _ = Tbl1.loadModule("iUB")
 			local DLX = Tbl1.loadModule("dLX")
 			local NavigateDownFunction = DLX.Thunks.NavigateDown
 			local NavigateFromWebViewFunction = DLX.Thunks.NavigateFromWebView
@@ -878366,22 +878390,22 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iUC()
+		function Tbl1.iUD()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
-			local IQj = Tbl1.loadModule("iQj")
+			local IQk = Tbl1.loadModule("iQk")
 			
 			return ReactModule.memo(function()
-				-- upvalues: ReactModule (copy), IQj (copy)
-				return ReactModule.createElement(IQj, { sideMargin = 0 })
+				-- upvalues: ReactModule (copy), IQk (copy)
+				return ReactModule.createElement(IQk, { sideMargin = 0 })
 			end)
 		end
 		
-		function Tbl1.iUz()
+		function Tbl1.iUA()
 			-- upvalues: Tbl1 (ref)
-			local IUA = Tbl1.loadModule("iUA")
-			local GetSduiComponentRegistryFunction = IUA.getSduiComponentRegistry
-			local SduiComponentType = IUA.SduiComponentType
+			local IUB = Tbl1.loadModule("iUB")
+			local GetSduiComponentRegistryFunction = IUB.getSduiComponentRegistry
+			local SduiComponentType = IUB.SduiComponentType
 			local FFlagLuaAppSduiHomeUserInfo = Tbl1.loadModule("vT").FFlagLuaAppSduiHomeUserInfo
 			
 			return function()
@@ -878390,33 +878414,25 @@ return table.freeze({
 					[SduiComponentType.GameSortDropDown] = {
 						getLazyComponent = function()
 							-- upvalues: Tbl1 (upval)
-							return Tbl1.loadModule("iUB")
+							return Tbl1.loadModule("iUC")
 						end
 					},
 					[SduiComponentType.HomeUserInfoWidget] = if FFlagLuaAppSduiHomeUserInfo then {
 						getLazyComponent = function()
 							-- upvalues: Tbl1 (upval)
-							return Tbl1.loadModule("iUC")
+							return Tbl1.loadModule("iUD")
 						end
 					} else nil
 				})
 			end
 		end
 		
-		function Tbl1.iSZ()
+		function Tbl1.iTa()
 			-- upvalues: Tbl1 (ref)
 			return function()
 				-- upvalues: Tbl1 (upval)
-				Tbl1.loadModule("iTa").registerCommonComponents()
-				Tbl1.loadModule("iUz")()
-			end
-		end
-		
-		function Tbl1.iUD()
-			-- upvalues: Tbl1 (ref)
-			return function()
-				-- upvalues: Tbl1 (upval)
-				Tbl1.loadModule("iTa").registerCommonActions()
+				Tbl1.loadModule("iTb").registerCommonComponents()
+				Tbl1.loadModule("iUA")()
 			end
 		end
 		
@@ -878424,21 +878440,29 @@ return table.freeze({
 			-- upvalues: Tbl1 (ref)
 			return function()
 				-- upvalues: Tbl1 (upval)
-				Tbl1.loadModule("iTa").registerCommonTelemetryHandlers()
-			end
-		end
-		
-		function Tbl1.iSY()
-			-- upvalues: Tbl1 (ref)
-			return function()
-				-- upvalues: Tbl1 (upval)
-				Tbl1.loadModule("iSZ")()
-				Tbl1.loadModule("iUD")()
-				Tbl1.loadModule("iUE")()
+				Tbl1.loadModule("iTb").registerCommonActions()
 			end
 		end
 		
 		function Tbl1.iUF()
+			-- upvalues: Tbl1 (ref)
+			return function()
+				-- upvalues: Tbl1 (upval)
+				Tbl1.loadModule("iTb").registerCommonTelemetryHandlers()
+			end
+		end
+		
+		function Tbl1.iSZ()
+			-- upvalues: Tbl1 (ref)
+			return function()
+				-- upvalues: Tbl1 (upval)
+				Tbl1.loadModule("iTa")()
+				Tbl1.loadModule("iUE")()
+				Tbl1.loadModule("iUF")()
+			end
+		end
+		
+		function Tbl1.iUG()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.loadModule("Ga"))
 		end
@@ -878462,7 +878486,7 @@ return table.freeze({
 				
 				return
 			end
-			local StartResult = if Tbl1.loadModule("LuaAppStartupFatalErrorCounter") then Tbl1.loadModule("iRO").start(coroutine.running()) else nil
+			local StartResult = if Tbl1.loadModule("LuaAppStartupFatalErrorCounter") then Tbl1.loadModule("iRP").start(coroutine.running()) else nil
 			
 			if Tbl1.loadModule("DebugLuaAppsUseDarkTheme") then
 				NotificationService.SelectedTheme = "dark"
@@ -878479,30 +878503,30 @@ return table.freeze({
 				end)
 				DiscoveryAppLaunchTracker.default:onMilestoneChanged("lua_app_starter_script_requires_begin")
 			end
-			local IFP = Tbl1.loadModule("LuaAppInitializeErrorReporterEarly")
+			local IFQ = Tbl1.loadModule("LuaAppInitializeErrorReporterEarly")
 			local EnableSentryUARolloutPercentage: number = game:DefineFastInt("EnableSentryUARolloutPercentage", 0)
 			
-			if IFP and not UserSettings().GameSettings:InStudioMode() then
-				local IEK = Tbl1.loadModule("iEK")
-				local IFC = Tbl1.loadModule("iFC")
+			if IFQ and not UserSettings().GameSettings:InStudioMode() then
+				local IEL = Tbl1.loadModule("iEL")
 				local IFD = Tbl1.loadModule("iFD")
-				local IFQ = Tbl1.loadModule("iFQ")
+				local IFE = Tbl1.loadModule("iFE")
+				local IFR = Tbl1.loadModule("iFR")
 				local v666 = nil
 				local ErrorDetailed = nil
 				local v667 = nil
 				
 				if Tbl1.loadModule("LuaAppBacktraceErrorReportPercentage")() then
-					v666 = IFQ
+					v666 = IFR
 					ErrorDetailed = ScriptContext.ErrorDetailed
 				end
 				if math.random(1, 100) <= math.clamp(EnableSentryUARolloutPercentage, 0, 100) then
-					v667 = IFD
+					v667 = IFE
 					ErrorDetailed = ScriptContext.ErrorDetailed
 				end
-				if IFD then
-					IFD:updateSharedAttributes({ before_legacy_reporter_init = true })
+				if IFE then
+					IFE:updateSharedAttributes({ before_legacy_reporter_init = true })
 				end
-				IEK.new(ErrorDetailed, nil, v666, IFC.ERROR, v667):setCurrentApp("LuaApp")
+				IEL.new(ErrorDetailed, nil, v666, IFD.ERROR, v667):setCurrentApp("LuaApp")
 			end
 			Tbl1.loadModule("gCb").ExperimentCacheManager.default:initialize()
 			local RoactGamepadModule = require(CorePackages.Packages.RoactGamepad)
@@ -878519,21 +878543,21 @@ return table.freeze({
 				Tbl1.loadModule("fYI").IXPManager.default:initialize()
 			end
 			local Ezt = Tbl1.loadModule("ezt")
-			local IRR = Tbl1.loadModule("iRR")
-			local IEK = Tbl1.loadModule("iEK")
-			local IFC = Tbl1.loadModule("iFC")
+			local IRS = Tbl1.loadModule("iRS")
+			local IEL = Tbl1.loadModule("iEL")
 			local IFD = Tbl1.loadModule("iFD")
-			local IFQ1 = Tbl1.loadModule("iFQ")
+			local IFE = Tbl1.loadModule("iFE")
+			local IFR1 = Tbl1.loadModule("iFR")
 			local N = Tbl1.loadModule("n")
-			local IRM = Tbl1.loadModule("LuaAppRootErrorBoundary")
-			local IRY = Tbl1.loadModule("iRY")
-			local ISe: () -> () = Tbl1.loadModule("iSe")
+			local IRN = Tbl1.loadModule("LuaAppRootErrorBoundary")
+			local IRZ = Tbl1.loadModule("iRZ")
 			local ISf: () -> () = Tbl1.loadModule("iSf")
-			local IFR = Tbl1.loadModule("LuaAppBacktraceErrorReportPercentage")
+			local ISg: () -> () = Tbl1.loadModule("iSg")
+			local IFS = Tbl1.loadModule("LuaAppBacktraceErrorReportPercentage")
 			local IXPService = game:GetService("IXPService")
 			local AppUserLayers = Tbl1.loadModule("ejf").AppUserLayers
 			local GetDefaultQualityLevelFunction = Tbl1.loadModule("ckb").GetDefaultQualityLevel
-			local IsRandomValueBelow: boolean = not IFP and math.random(1, 100) <= math.clamp(EnableSentryUARolloutPercentage, 0, 100)
+			local IsRandomValueBelow: boolean = not IFQ and math.random(1, 100) <= math.clamp(EnableSentryUARolloutPercentage, 0, 100)
 			local DebugLuaAppThrowErrorInStarterScript = game:DefineFastFlag("DebugLuaAppThrowErrorInStarterScript", false)
 			
 			if not game:DefineFastFlag("GranularExportsBucket", false) then
@@ -878541,20 +878565,20 @@ return table.freeze({
 					Tbl1.loadModule("iev")
 				end
 				if not game:DefineFastFlag("LoginV2GranularExports", false) then
-					Tbl1.loadModule("iSh")
+					Tbl1.loadModule("iSi")
 				end
 				if not Tbl1.loadModule("vT").FFlagGenericAbuseReportingGranularExports then
 					Tbl1.loadModule("ieK")
 				end
 				if not game:DefineFastFlag("SquadsGranularExports", false) then
-					Tbl1.loadModule("iSi")
 					Tbl1.loadModule("iSj")
+					Tbl1.loadModule("iSk")
 				end
 				if not game:DefineFastFlag("AppChatGranularExports", false) then
-					Tbl1.loadModule("iSo")
+					Tbl1.loadModule("iSp")
 				end
 				if not game:DefineFastFlag("FriendsLandingExports", false) then
-					Tbl1.loadModule("iSM")
+					Tbl1.loadModule("iSN")
 				end
 				if not game:DefineFastFlag("EditProfileGranularExports", false) then
 					Tbl1.loadModule("hDh")
@@ -878562,25 +878586,25 @@ return table.freeze({
 			end
 			CjP.default:logEventOnce("lua_app_starter_script_requires_end")
 			
-			if IFP and (not UserSettings().GameSettings:InStudioMode() and IFD) then
-				IFD:updateSharedAttributes({ before_legacy_reporter_init = false })
+			if IFQ and (not UserSettings().GameSettings:InStudioMode() and IFE) then
+				IFE:updateSharedAttributes({ before_legacy_reporter_init = false })
 			end
-			if not IFP and not UserSettings().GameSettings:InStudioMode() then
-				local IFQ = nil
+			if not IFQ and not UserSettings().GameSettings:InStudioMode() then
+				local IFR = nil
 				local ErrorDetailed1 = nil
 				local v668 = nil
 				
-				if IFR() then
-					IFQ = IFQ1
+				if IFS() then
+					IFR = IFR1
 					ErrorDetailed1 = ScriptContext.ErrorDetailed
 				end
 				if IsRandomValueBelow then
-					v668 = IFD
+					v668 = IFE
 					ErrorDetailed1 = ScriptContext.ErrorDetailed
 				end
-				IEK.new(ErrorDetailed1, nil, IFQ, IFC.ERROR, v668):setCurrentApp("LuaApp")
+				IEL.new(ErrorDetailed1, nil, IFR, IFD.ERROR, v668):setCurrentApp("LuaApp")
 			end
-			Tbl1.loadModule("iSO").initDataModelStreamWsClient()
+			Tbl1.loadModule("iSP").initDataModelStreamWsClient()
 			
 			if DebugLuaAppThrowErrorInStarterScript then
 				error("This is a test error raised by FFlagDebugLuaAppThrowErrorInStarterScript")
@@ -878599,12 +878623,12 @@ return table.freeze({
 				end
 				settings().Rendering.QualityLevel = GetDefaultQualityLevelFunction()
 			end)
-			IRR.startup()
-			Tbl1.loadModule("iSY")()
+			IRS.startup()
+			Tbl1.loadModule("iSZ")()
 			local Element = Ezt.createElement(N, { appName = "LuaApp" })
 			
-			if IRM then
-				Element = Ezt.createElement(IRY, {}, { Element })
+			if IRN then
+				Element = Ezt.createElement(IRZ, {}, { Element })
 			end
 			local _ = Ezt.mount(Element, CoreGui, "App")
 			
@@ -878621,8 +878645,8 @@ return table.freeze({
 				end
 			end
 			if IsVRAppBuildFunction() then
-				ISe()
 				ISf()
+				ISg()
 			end
 			SoundManager.init()
 			
@@ -878632,12 +878656,12 @@ return table.freeze({
 			if Tbl1.loadModule("vT").FFlagAvatarJointUpgradeInUA and require(CorePackages.Packages.Thumbnailing).EmoteUtility.EmoteUtilitySupportAJU then
 				game:GetService("StarterPlayer").AvatarJointUpgrade = Enum.RolloutState.Enabled
 			end
-			local IUF = Tbl1.loadModule("iUF")
+			local IUG = Tbl1.loadModule("iUG")
 			
 			if game:DefineFastFlag("EnableCorescriptTrackerForLuaApp", false) then
-				IUF.start(true, nil, IUF.MemoryScope.UniversalApp)
+				IUG.start(true, nil, IUG.MemoryScope.UniversalApp)
 			else
-				IUF.start(false)
+				IUG.start(false)
 			end
 			CjP.default:logEventOnce("lua_app_starter_script_end")
 		end

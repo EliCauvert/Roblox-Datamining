@@ -2,7 +2,7 @@
 local DebugInfo = debug.info(1, "s")
 
 if DebugInfo and type(DebugInfo) == "string" then
-	_G.LUAUWEAVE_SENTRY_DEBUG_IDS[DebugInfo] = "524681ff-46a7-5886-b551-4f5ad5d03d16"
+	_G.LUAUWEAVE_SENTRY_DEBUG_IDS[DebugInfo] = "b9260fce-6741-56db-a1ac-cd57d2829375"
 end
 local _ = _G.LUAUWEAVE_SENTRY_DEBUG_IDS
 _G.ENVIRONMENT = "PRODUCTION"
@@ -297982,11 +297982,11 @@ return table.freeze({
 			return (Tbl1.loadModule("iAK"))
 		end
 		
-		function Tbl1.iDn()
+		function Tbl1.iDo()
 			return {}
 		end
 		
-		function Tbl1.iDq()
+		function Tbl1.iDr()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.resolveChunk("bundled").loadModule("EnableBuildAdPromotion6"))
 		end
@@ -297995,9 +297995,9 @@ return table.freeze({
 			return game:DefineFastFlag("RobloxSubscriptionOnboardingSheetGrabber", false)
 		end
 		
-		function Tbl1.iDs()
+		function Tbl1.iDt()
 			-- upvalues: Tbl1 (ref)
-			local IDd = Tbl1.resolveChunk("bundled").loadModule("iDd")
+			local IDe = Tbl1.resolveChunk("bundled").loadModule("iDe")
 			local GuiService = game:GetService("GuiService")
 			
 			return {
@@ -298005,15 +298005,15 @@ return table.freeze({
 					return DisplaySize == Enum.DisplaySize.Small and Vector.X <= Vector.Y
 				end,
 				useIsBottomSheet = function()
-					-- upvalues: GuiService (copy), IDd (copy)
+					-- upvalues: GuiService (copy), IDe (copy)
 					local CurrentCamera = workspace.CurrentCamera
-					local UseStateResult, UseStateResult2 = IDd.useState(function(): boolean
+					local UseStateResult, UseStateResult2 = IDe.useState(function(): boolean
 						-- upvalues: GuiService (upval), CurrentCamera (copy)
 						local ViewportSize = if CurrentCamera then CurrentCamera.ViewportSize else Vector2.zero
 						
 						return GuiService.ViewportDisplaySize == Enum.DisplaySize.Small and ViewportSize.X <= ViewportSize.Y
 					end)
-					IDd.useEffect(function()
+					IDe.useEffect(function()
 						-- upvalues: UseStateResult2 (copy), GuiService (upval), CurrentCamera (copy)
 						local ViewportSize = if CurrentCamera then CurrentCamera.ViewportSize else Vector2.zero
 						UseStateResult2(GuiService.ViewportDisplaySize == Enum.DisplaySize.Small and ViewportSize.X <= ViewportSize.Y)
@@ -298045,35 +298045,35 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iDp()
+		function Tbl1.iDq()
 			-- upvalues: Tbl1 (ref)
-			local IDd = Tbl1.resolveChunk("bundled").loadModule("iDd")
-			local IDf = Tbl1.resolveChunk("bundled").loadModule("iDf")
-			local Button = IDf.Button
-			local Icon = IDf.Icon
-			local Image = IDf.Image
-			local Sheet = IDf.Sheet
-			local Text = IDf.Text
-			local View = IDf.View
-			local ButtonVariant = IDf.Enums.ButtonVariant
-			local DialogSize = IDf.Enums.DialogSize
-			local FillBehavior = IDf.Enums.FillBehavior
-			local IconName = IDf.Enums.IconName
-			local IconSize = IDf.Enums.IconSize
-			local StateLayerAffordance = IDf.Enums.StateLayerAffordance
-			local UseScaledValueFunction = IDf.Hooks.useScaledValue
-			local UseTokensFunction = IDf.Hooks.useTokens
-			local FFlagOnboardingSheetLayout = Tbl1.loadModule("iDq").FFlagOnboardingSheetLayout
-			local FFlagOnboardingSheetCompactHero = Tbl1.loadModule("iDq").FFlagOnboardingSheetCompactHero
-			local IDr = Tbl1.loadModule("RobloxSubscriptionOnboardingSheetGrabber")
-			local UseIsBottomSheetFunction = Tbl1.loadModule("iDs").useIsBottomSheet
+			local IDe = Tbl1.resolveChunk("bundled").loadModule("iDe")
+			local IDg = Tbl1.resolveChunk("bundled").loadModule("iDg")
+			local Button = IDg.Button
+			local Icon = IDg.Icon
+			local Image = IDg.Image
+			local Sheet = IDg.Sheet
+			local Text = IDg.Text
+			local View = IDg.View
+			local ButtonVariant = IDg.Enums.ButtonVariant
+			local DialogSize = IDg.Enums.DialogSize
+			local FillBehavior = IDg.Enums.FillBehavior
+			local IconName = IDg.Enums.IconName
+			local IconSize = IDg.Enums.IconSize
+			local StateLayerAffordance = IDg.Enums.StateLayerAffordance
+			local UseScaledValueFunction = IDg.Hooks.useScaledValue
+			local UseTokensFunction = IDg.Hooks.useTokens
+			local FFlagOnboardingSheetLayout = Tbl1.loadModule("iDr").FFlagOnboardingSheetLayout
+			local FFlagOnboardingSheetCompactHero = Tbl1.loadModule("iDr").FFlagOnboardingSheetCompactHero
+			local IDs = Tbl1.loadModule("RobloxSubscriptionOnboardingSheetGrabber")
+			local UseIsBottomSheetFunction = Tbl1.loadModule("iDt").useIsBottomSheet
 			
 			local function noop() end
 			
 			local function renderTileContent(p672, TestId)
-				-- upvalues: IDd (copy), View (copy), Image (copy), Icon (copy), IconSize (copy)
+				-- upvalues: IDe (copy), View (copy), Image (copy), Icon (copy), IconSize (copy)
 				if p672.swatchColor then
-					return IDd.createElement(View, {
+					return IDe.createElement(View, {
 						tag = "size-700-700 stroke-standard stroke-emphasis radius-circle",
 						backgroundStyle = { Transparency = 0, Color3 = p672.swatchColor },
 						testId = `{TestId}--swatch`
@@ -298081,12 +298081,12 @@ return table.freeze({
 				else
 					local Leading: string = p672.leading
 					
-					return if Leading == nil then nil elseif string.find(Leading, "://", 1, true) then IDd.createElement(Image, {
+					return if Leading == nil then nil elseif string.find(Leading, "://", 1, true) then IDe.createElement(Image, {
 						tag = "size-full",
 						Image = Leading,
 						ScaleType = Enum.ScaleType.Fit,
 						testId = `{TestId}--image`
-					}) else IDd.createElement(Icon, {
+					}) else IDe.createElement(Icon, {
 						name = Leading,
 						size = IconSize.Medium,
 						testId = `{TestId}--icon`
@@ -298095,8 +298095,8 @@ return table.freeze({
 			end
 			
 			local function renderRow(FrameRow, LayoutOrder, TestId)
-				-- upvalues: IDd (copy), View (copy), FFlagOnboardingSheetLayout (copy), renderTileContent (copy), Text (copy), Icon (copy), IconName (copy), IconSize (copy)
-				return IDd.createElement(View, {
+				-- upvalues: IDe (copy), View (copy), FFlagOnboardingSheetLayout (copy), renderTileContent (copy), Text (copy), Icon (copy), IconName (copy), IconSize (copy)
+				return IDe.createElement(View, {
 					tag = {
 						["row align-y-center gap-medium size-full-0 auto-y padding-x-small padding-y-xsmall radius-medium"] = FFlagOnboardingSheetLayout,
 						["row align-y-center gap-medium size-full-0 auto-y padding-x-small padding-y-small radius-medium"] = not FFlagOnboardingSheetLayout
@@ -298105,27 +298105,27 @@ return table.freeze({
 					LayoutOrder = LayoutOrder,
 					testId = TestId
 				}, {
-					Tile = IDd.createElement(View, {
+					Tile = IDe.createElement(View, {
 						tag = "row align-x-center align-y-center size-1200-1200 padding-xsmall radius-medium bg-shift-200",
 						LayoutOrder = 1,
 						testId = `{TestId}--tile`
 					}, renderTileContent(FrameRow, TestId)),
-					Text = IDd.createElement(View, {
+					Text = IDe.createElement(View, {
 						tag = "col fill auto-y padding-y-xsmall",
 						LayoutOrder = 2
 					}, {
-						Title = IDd.createElement(Text, {
+						Title = IDe.createElement(Text, {
 							tag = "auto-xy text-title-medium text-wrap text-align-x-left content-emphasis",
 							LayoutOrder = 1,
 							Text = FrameRow.title
 						}),
-						Metadata = if FrameRow.metadata then IDd.createElement(Text, {
+						Metadata = if FrameRow.metadata then IDe.createElement(Text, {
 							tag = "auto-xy text-body-medium text-align-x-left text-truncate-split",
 							LayoutOrder = 2,
 							Text = FrameRow.metadata
 						}) else nil
 					}),
-					Chevron = IDd.createElement(Icon, {
+					Chevron = IDe.createElement(Icon, {
 						LayoutOrder = 3,
 						name = IconName.ChevronLargeRight,
 						size = IconSize.Medium
@@ -298134,15 +298134,15 @@ return table.freeze({
 			end
 			
 			local function renderMeasuredAction(Text, Variant, IsDisabled, OnActivated, LayoutOrder, TestId, p672, Padding)
-				-- upvalues: IDd (copy), View (copy), Button (copy)
-				return IDd.createElement(View, {
+				-- upvalues: IDe (copy), View (copy), Button (copy)
+				return IDe.createElement(View, {
 					tag = "fill auto-y",
 					padding = Padding,
 					LayoutOrder = LayoutOrder,
 					onAbsoluteSizeChanged = if LayoutOrder == 1 then p672 else nil,
 					testId = `{TestId}--slot`
 				}, {
-					Button = IDd.createElement(Button, {
+					Button = IDe.createElement(Button, {
 						text = Text,
 						variant = Variant,
 						isDisabled = IsDisabled,
@@ -298154,17 +298154,17 @@ return table.freeze({
 			end
 			
 			local function useMeasuredHeight()
-				-- upvalues: IDd (copy)
-				local UseStateResult, UseStateResult2 = IDd.useState(0)
+				-- upvalues: IDe (copy)
+				local UseStateResult, UseStateResult2 = IDe.useState(0)
 				
-				return UseStateResult, (IDd.useCallback(function(Frame)
+				return UseStateResult, (IDe.useCallback(function(Frame)
 					-- upvalues: UseStateResult2 (copy)
 					UseStateResult2(Frame.AbsoluteSize.Y)
 				end, {}))
 			end
 			
 			return function(p672)
-				-- upvalues: UseScaledValueFunction (copy), UseTokensFunction (copy), FFlagOnboardingSheetLayout (copy), useMeasuredHeight (copy), FFlagOnboardingSheetCompactHero (copy), IDr (copy), UseIsBottomSheetFunction (copy), IDd (copy), Sheet (copy), DialogSize (copy), View (copy), noop (copy), StateLayerAffordance (copy), Image (copy), Text (copy), renderRow (copy), renderMeasuredAction (copy), ButtonVariant (copy), Button (copy), FillBehavior (copy)
+				-- upvalues: UseScaledValueFunction (copy), UseTokensFunction (copy), FFlagOnboardingSheetLayout (copy), useMeasuredHeight (copy), FFlagOnboardingSheetCompactHero (copy), IDs (copy), UseIsBottomSheetFunction (copy), IDe (copy), Sheet (copy), DialogSize (copy), View (copy), noop (copy), StateLayerAffordance (copy), Image (copy), Text (copy), renderRow (copy), renderMeasuredAction (copy), ButtonVariant (copy), Button (copy), FillBehavior (copy)
 				local UseScaledValueResult = UseScaledValueFunction(181)
 				local UseTokensResult = UseTokensFunction()
 				local NewUseScaledValueResult = UseScaledValueResult + 2 * UseTokensResult.Padding.Large
@@ -298189,9 +298189,9 @@ return table.freeze({
 					Padding = { top = _UDim, bottom = _UDim1, left = _UDim1 }
 					Padding1 = { top = _UDim, bottom = _UDim1, right = _UDim1 }
 				end
-				local UseIsBottomSheetResult = if IDr then UseIsBottomSheetFunction() else false
+				local UseIsBottomSheetResult = if IDs then UseIsBottomSheetFunction() else false
 				
-				return IDd.createElement(Sheet.Root, {
+				return IDe.createElement(Sheet.Root, {
 					preferCenterSheet = true,
 					testId = "RobloxSubscriptionOnboardingSheetView",
 					ref = p672.focusRootRef,
@@ -298200,12 +298200,12 @@ return table.freeze({
 					centerSheetHeight = NewNewUseScaledValueResult,
 					onClose = p672.onClose
 				}, {
-					FullBleed = IDd.createElement(Sheet.FullBleed, {
+					FullBleed = IDe.createElement(Sheet.FullBleed, {
 						media = "",
 						height = if FFlagOnboardingSheetLayout then if FFlagOnboardingSheetCompactHero then UDim.new(0, 160 * UseTokensResult.Config.UI.Scale + 2 * UseTokensResult.Padding.XLarge) else nil else UDim.new(0, NewUseScaledValueResult),
 						aspectRatio = if FFlagOnboardingSheetLayout then if FFlagOnboardingSheetCompactHero then nil else 1.7777777777777777 else nil
 					}, {
-						Hero = IDd.createElement(View, {
+						Hero = IDe.createElement(View, {
 							testId = "roblox-subscription-onboarding-sheet-hero-band",
 							tag = {
 								["row align-x-center align-y-center size-full padding-xlarge radius-top-large bg-shift-100"] = FFlagOnboardingSheetLayout,
@@ -298216,18 +298216,18 @@ return table.freeze({
 							stateLayer = if UseIsBottomSheetResult then { affordance = StateLayerAffordance.None } else nil,
 							selection = if UseIsBottomSheetResult then { Selectable = false } else nil
 						}, {
-							Avatar = IDd.createElement(View, {
+							Avatar = IDe.createElement(View, {
 								testId = "roblox-subscription-onboarding-sheet-hero",
 								tag = if FFlagOnboardingSheetLayout then "size-full" else nil,
 								aspectRatio = if FFlagOnboardingSheetLayout then 1 else nil,
 								Size = if FFlagOnboardingSheetLayout then nil else UDim2.fromOffset(UseScaledValueResult, UseScaledValueResult)
 							}, {
-								Headshot = IDd.createElement(Image, {
+								Headshot = IDe.createElement(Image, {
 									tag = "size-full radius-circle bg-shift-200",
 									testId = "roblox-subscription-onboarding-sheet-headshot",
 									Image = p672.headshotImage
 								}),
-								Frame = if p672.frameImage then IDd.createElement(Image, {
+								Frame = if p672.frameImage then IDe.createElement(Image, {
 									tag = "size-full",
 									ZIndex = 2,
 									testId = "roblox-subscription-onboarding-sheet-frame",
@@ -298237,8 +298237,8 @@ return table.freeze({
 							})
 						})
 					}),
-					Content = IDd.createElement(Sheet.Content, { isContentFullBleed = true }, {
-						Body = IDd.createElement(View, {
+					Content = IDe.createElement(Sheet.Content, { isContentFullBleed = true }, {
+						Body = IDe.createElement(View, {
 							tag = {
 								["col gap-small size-full-0 auto-y"] = FFlagOnboardingSheetLayout and FFlagOnboardingSheetCompactHero,
 								["col gap-large size-full-0 auto-y"] = FFlagOnboardingSheetLayout and not FFlagOnboardingSheetCompactHero,
@@ -298246,24 +298246,24 @@ return table.freeze({
 							},
 							onAbsoluteSizeChanged = if FFlagOnboardingSheetLayout then v219 else nil
 						}, {
-							Details = IDd.createElement(View, {
+							Details = IDe.createElement(View, {
 								LayoutOrder = 1,
 								tag = {
 									["col gap-large size-full-0 auto-y padding-x-medium padding-top-xsmall"] = FFlagOnboardingSheetLayout and not FFlagOnboardingSheetCompactHero,
 									["col gap-large size-full-0 auto-y padding-x-xlarge"] = not FFlagOnboardingSheetLayout or FFlagOnboardingSheetCompactHero
 								}
 							}, {
-								Copy = IDd.createElement(View, {
+								Copy = IDe.createElement(View, {
 									tag = "col gap-small size-full-0 auto-y",
 									LayoutOrder = 1
 								}, {
-									Title = IDd.createElement(Text, {
+									Title = IDe.createElement(Text, {
 										tag = "size-full-0 auto-y text-heading-small text-wrap text-align-x-left content-emphasis",
 										LayoutOrder = 1,
 										testId = "roblox-subscription-onboarding-sheet-title",
 										Text = p672.titleText
 									}),
-									Body = IDd.createElement(Text, {
+									Body = IDe.createElement(Text, {
 										tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-default",
 										LayoutOrder = 2,
 										testId = "roblox-subscription-onboarding-sheet-body",
@@ -298271,7 +298271,7 @@ return table.freeze({
 									})
 								})
 							}),
-							Rows = IDd.createElement(View, {
+							Rows = IDe.createElement(View, {
 								LayoutOrder = 2,
 								testId = "roblox-subscription-onboarding-sheet-rows",
 								tag = {
@@ -298285,12 +298285,12 @@ return table.freeze({
 							})
 						})
 					}),
-					Actions = IDd.createElement(Sheet.Actions, {}, if FFlagOnboardingSheetLayout then {
+					Actions = IDe.createElement(Sheet.Actions, {}, if FFlagOnboardingSheetLayout then {
 						Shuffle = renderMeasuredAction(p672.shuffleText, ButtonVariant.Emphasis, p672.isShuffleDisabled, p672.onShuffle, 1, "roblox-subscription-onboarding-sheet-shuffle", v220, Padding),
 						Reset = renderMeasuredAction(p672.resetText, ButtonVariant.Standard, p672.isResetDisabled, p672.onReset, 2, "roblox-subscription-onboarding-sheet-reset", v220, Padding1)
 					} else {
-						Buttons = IDd.createElement(View, { tag = "row align-y-center gap-small size-full-0 auto-y" }, {
-							Shuffle = IDd.createElement(Button, {
+						Buttons = IDe.createElement(View, { tag = "row align-y-center gap-small size-full-0 auto-y" }, {
+							Shuffle = IDe.createElement(Button, {
 								LayoutOrder = 1,
 								testId = "roblox-subscription-onboarding-sheet-shuffle",
 								text = p672.shuffleText,
@@ -298299,7 +298299,7 @@ return table.freeze({
 								isDisabled = p672.isShuffleDisabled,
 								onActivated = p672.onShuffle
 							}),
-							Reset = IDd.createElement(Button, {
+							Reset = IDe.createElement(Button, {
 								LayoutOrder = 2,
 								testId = "roblox-subscription-onboarding-sheet-reset",
 								text = p672.resetText,
@@ -298314,51 +298314,51 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iDu()
+		function Tbl1.iDv()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.resolveChunk("bundled").loadModule("yh"))
 		end
 		
-		function Tbl1.iDv()
+		function Tbl1.iDw()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.resolveChunk("bundled").loadModule("zm"))
 		end
 		
-		function Tbl1.iDw()
+		function Tbl1.iDx()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.resolveChunk("bundled").loadModule("yk"))
 		end
 		
-		function Tbl1.iDx()
+		function Tbl1.iDy()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.resolveChunk("bundled").loadModule("AA"))
 		end
 		
-		function Tbl1.iDy()
+		function Tbl1.iDz()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.resolveChunk("bundled").loadModule("fxT"))
 		end
 		
-		function Tbl1.iDA()
+		function Tbl1.iDB()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.resolveChunk("bundled").loadModule("yw"))
 		end
 		
-		function Tbl1.iDB()
+		function Tbl1.iDC()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.resolveChunk("bundled").loadModule("Bh"))
 		end
 		
-		function Tbl1.iDz()
+		function Tbl1.iDA()
 			-- upvalues: Tbl1 (ref)
-			local IDA = Tbl1.loadModule("iDA")
 			local IDB = Tbl1.loadModule("iDB")
-			local _ = Tbl1.loadModule("iDn")
+			local IDC = Tbl1.loadModule("iDC")
+			local _ = Tbl1.loadModule("iDo")
 			local v216 = nil
 			
 			local function createRobloxSubscriptionOnboardingStore()
-				-- upvalues: IDB (copy)
-				local SessionScopedSignal, SessionScopedSignal2 = IDB.createSessionScopedSignal(nil)
+				-- upvalues: IDC (copy)
+				local SessionScopedSignal, SessionScopedSignal2 = IDC.createSessionScopedSignal(nil)
 				
 				return {
 					getOriginalLook = SessionScopedSignal,
@@ -298368,9 +298368,9 @@ return table.freeze({
 			
 			return {
 				get = function()
-					-- upvalues: v216 (ref), IDA (copy), createRobloxSubscriptionOnboardingStore (copy)
+					-- upvalues: v216 (ref), IDB (copy), createRobloxSubscriptionOnboardingStore (copy)
 					if v216 == nil then
-						v216 = IDA.createComputed(createRobloxSubscriptionOnboardingStore)(false)
+						v216 = IDB.createComputed(createRobloxSubscriptionOnboardingStore)(false)
 					end
 					return assert(v216, "RobloxSubscriptionOnboardingStore not initialized")
 				end,
@@ -298381,21 +298381,21 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iDD()
+		function Tbl1.iDE()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.resolveChunk("bundled").loadModule("Bz"))
 		end
 		
-		function Tbl1.iDC()
+		function Tbl1.iDD()
 			-- upvalues: Tbl1 (ref)
-			local IDD = Tbl1.loadModule("iDD")
+			local IDE = Tbl1.loadModule("iDE")
 			local RobloxSubscriptionOnboardingSheetTelemetryThrottleHundredthsPercent = game:DefineFastInt("RobloxSubscriptionOnboardingSheetTelemetryThrottleHundredthsPercent", 0)
 			
 			local function counter(EventName, Description)
-				-- upvalues: IDD (copy), RobloxSubscriptionOnboardingSheetTelemetryThrottleHundredthsPercent (copy)
+				-- upvalues: IDE (copy), RobloxSubscriptionOnboardingSheetTelemetryThrottleHundredthsPercent (copy)
 				return {
 					eventName = EventName,
-					backends = { IDD.TelemetryBackends.Counter },
+					backends = { IDE.TelemetryBackends.Counter },
 					lastUpdated = { 2026, 11, 11 },
 					throttlingPercentage = RobloxSubscriptionOnboardingSheetTelemetryThrottleHundredthsPercent,
 					description = Description
@@ -298412,24 +298412,24 @@ return table.freeze({
 				RobloxSubscriptionOnboardingSheetUiEvent = {
 					eventName = "RobloxSubscriptionOnboardingSheetUiEvent",
 					description = "Schematized event for subscription onboarding sheet interactions and the looks they apply.\n\tA look's frameAssetId is absent when it has no profile frame.",
-					backends = { IDD.TelemetryBackends.EventIngest },
+					backends = { IDE.TelemetryBackends.EventIngest },
 					lastUpdated = { 2026, 11, 13 },
 					throttlingPercentage = RobloxSubscriptionOnboardingSheetTelemetryThrottleHundredthsPercent
 				}
 			}
 		end
 		
-		function Tbl1.iDE()
+		function Tbl1.iDF()
 			-- upvalues: Tbl1 (ref)
-			local IDD = Tbl1.loadModule("iDD")
+			local IDE = Tbl1.loadModule("iDE")
 			
 			return function(p672)
-				-- upvalues: IDD (copy)
-				IDD.default:logRobloxTelemetryCounter(p672, 1)
+				-- upvalues: IDE (copy)
+				IDE.default:logRobloxTelemetryCounter(p672, 1)
 			end
 		end
 		
-		function Tbl1.iDG()
+		function Tbl1.iDH()
 			return {
 				Impressed = "onboarding_sheet_impressed",
 				LookLoaded = "onboarding_sheet_look_loaded",
@@ -298441,23 +298441,23 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iDF()
+		function Tbl1.iDG()
 			-- upvalues: Tbl1 (ref)
+			local IDE = Tbl1.loadModule("iDE")
+			local _ = Tbl1.loadModule("iDo")
 			local IDD = Tbl1.loadModule("iDD")
-			local _ = Tbl1.loadModule("iDn")
-			local IDC = Tbl1.loadModule("iDC")
-			local IDz = Tbl1.loadModule("iDz")
-			local _ = Tbl1.loadModule("iDG")
+			local IDA = Tbl1.loadModule("iDA")
+			local _ = Tbl1.loadModule("iDH")
 			
 			return function(Event_name, p672, p673)
-				-- upvalues: IDz (copy), IDD (copy), IDC (copy)
+				-- upvalues: IDA (copy), IDE (copy), IDD (copy)
 				local config = { event_name = Event_name }
 				
 				if p672 then
 					config.themeKey = p672.themeKey
 					config.frameAssetId = p672.frameAssetId
 				end
-				local OriginalLook = IDz.get().getOriginalLook(false) or p672
+				local OriginalLook = IDA.get().getOriginalLook(false) or p672
 				
 				if OriginalLook then
 					config.originalThemeKey = OriginalLook.themeKey
@@ -298468,13 +298468,13 @@ return table.freeze({
 					config.showsThemes = p673.showsThemes
 					config.showsFrames = p673.showsFrames
 				end
-				IDD.default:logRobloxTelemetryEvent(IDC.RobloxSubscriptionOnboardingSheetUiEvent, nil, config)
+				IDE.default:logRobloxTelemetryEvent(IDD.RobloxSubscriptionOnboardingSheetUiEvent, nil, config)
 			end
 		end
 		
-		function Tbl1.iDH()
+		function Tbl1.iDI()
 			-- upvalues: Tbl1 (ref)
-			local _ = Tbl1.loadModule("iDn")
+			local _ = Tbl1.loadModule("iDo")
 			
 			local function pickDifferent(FrameAssetIds, FrameAssetId, p672)
 				local List = {}
@@ -298496,7 +298496,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iDI()
+		function Tbl1.iDJ()
 			return {
 				Dismissed = "dismissed",
 				AppThemes = "app_themes",
@@ -298508,40 +298508,40 @@ return table.freeze({
 			return game:DefineFastFlag("RobloxSubscriptionOnboardingSheetLookAnalytics", false)
 		end
 		
-		function Tbl1.iDt()
+		function Tbl1.iDu()
 			-- upvalues: Tbl1 (ref)
-			local IDd = Tbl1.resolveChunk("bundled").loadModule("iDd")
-			local IDf = Tbl1.resolveChunk("bundled").loadModule("iDf")
-			local IDu = Tbl1.loadModule("iDu")
+			local IDe = Tbl1.resolveChunk("bundled").loadModule("iDe")
+			local IDg = Tbl1.resolveChunk("bundled").loadModule("iDg")
 			local IDv = Tbl1.loadModule("iDv")
-			local _ = Tbl1.loadModule("iDw")
-			local IDy = Tbl1.loadModule("iDy")
-			local IDj = Tbl1.resolveChunk("bundled").loadModule("iDj")
-			local _ = Tbl1.loadModule("iDn")
+			local IDw = Tbl1.loadModule("iDw")
+			local _ = Tbl1.loadModule("iDx")
 			local IDz = Tbl1.loadModule("iDz")
-			local IDC = Tbl1.loadModule("iDC")
-			local IDE = Tbl1.loadModule("iDE")
+			local IDk = Tbl1.resolveChunk("bundled").loadModule("iDk")
+			local _ = Tbl1.loadModule("iDo")
+			local IDA = Tbl1.loadModule("iDA")
+			local IDD = Tbl1.loadModule("iDD")
 			local IDF = Tbl1.loadModule("iDF")
-			local IDH = Tbl1.loadModule("iDH")
-			local IDh = Tbl1.resolveChunk("bundled").loadModule("iDh")
 			local IDG = Tbl1.loadModule("iDG")
 			local IDI = Tbl1.loadModule("iDI")
-			local IDJ = Tbl1.loadModule("RobloxSubscriptionOnboardingSheetLookAnalytics")
-			local FFlagRobloxSubscriptionOnboardingSnackbar = Tbl1.loadModule("iDq").FFlagRobloxSubscriptionOnboardingSnackbar
-			local _ = Tbl1.loadModule("iDp")
-			local GetRbxThumbFunction = IDf.Utility.getRbxThumb
-			local IconName = IDf.Enums.IconName
-			local ThumbnailType = IDf.Enums.ThumbnailType
-			local ThumbnailSize = IDf.Enums.ThumbnailSize
-			local UseFocusRootFunction = IDu.useFocusRoot
-			local FocusNavigableSurfaceIdentifierEnum = IDu.FocusNavigableSurfaceIdentifierEnum
-			local FocusNavigationEventNameEnum = IDu.FocusNavigationEventNameEnum
-			local UseSignalStateFunction = Tbl1.resolveChunk("bundled").loadModule("iDi").useSignalState
-			local UseLocalUserIdFunction = Tbl1.loadModule("iDx").useLocalUserId
-			local UseUserAvatarConfigurationsFunction = IDy.useUserAvatarConfigurations
-			local UseProfileFramesFunction = IDy.useProfileFrames
-			local UseProfileFramesGatingFunction = IDy.useProfileFramesGating
-			local SaveEditProfileImageFunction = IDy.saveEditProfileImage
+			local IDi = Tbl1.resolveChunk("bundled").loadModule("iDi")
+			local IDH = Tbl1.loadModule("iDH")
+			local IDJ = Tbl1.loadModule("iDJ")
+			local IDK = Tbl1.loadModule("RobloxSubscriptionOnboardingSheetLookAnalytics")
+			local FFlagRobloxSubscriptionOnboardingSnackbar = Tbl1.loadModule("iDr").FFlagRobloxSubscriptionOnboardingSnackbar
+			local _ = Tbl1.loadModule("iDq")
+			local GetRbxThumbFunction = IDg.Utility.getRbxThumb
+			local IconName = IDg.Enums.IconName
+			local ThumbnailType = IDg.Enums.ThumbnailType
+			local ThumbnailSize = IDg.Enums.ThumbnailSize
+			local UseFocusRootFunction = IDv.useFocusRoot
+			local FocusNavigableSurfaceIdentifierEnum = IDv.FocusNavigableSurfaceIdentifierEnum
+			local FocusNavigationEventNameEnum = IDv.FocusNavigationEventNameEnum
+			local UseSignalStateFunction = Tbl1.resolveChunk("bundled").loadModule("iDj").useSignalState
+			local UseLocalUserIdFunction = Tbl1.loadModule("iDy").useLocalUserId
+			local UseUserAvatarConfigurationsFunction = IDz.useUserAvatarConfigurations
+			local UseProfileFramesFunction = IDz.useProfileFrames
+			local UseProfileFramesGatingFunction = IDz.useProfileFramesGating
+			local SaveEditProfileImageFunction = IDz.saveEditProfileImage
 			local EventMap = {
 				[Enum.KeyCode.ButtonB] = FocusNavigationEventNameEnum.NavigateBack,
 				[Enum.KeyCode.Escape] = FocusNavigationEventNameEnum.NavigateBack
@@ -298570,27 +298570,27 @@ return table.freeze({
 			end
 			
 			return function(p672)
-				-- upvalues: IDh (copy), config (copy), UseLocalUserIdFunction (copy), UseSignalStateFunction (copy), IDj (copy), UseUserAvatarConfigurationsFunction (copy), UseProfileFramesFunction (copy), UseProfileFramesGatingFunction (copy), IDz (copy), IDd (copy), IDJ (copy), IDI (copy), FFlagRobloxSubscriptionOnboardingSnackbar (copy), IDE (copy), IDC (copy), IDF (copy), IDG (copy), SaveEditProfileImageFunction (copy), IDH (copy), _Random (copy), FocusNavigationEventNameEnum (copy), IDv (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), IconName (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy)
+				-- upvalues: IDi (copy), config (copy), UseLocalUserIdFunction (copy), UseSignalStateFunction (copy), IDk (copy), UseUserAvatarConfigurationsFunction (copy), UseProfileFramesFunction (copy), UseProfileFramesGatingFunction (copy), IDA (copy), IDe (copy), IDK (copy), IDJ (copy), FFlagRobloxSubscriptionOnboardingSnackbar (copy), IDF (copy), IDD (copy), IDG (copy), IDH (copy), SaveEditProfileImageFunction (copy), IDI (copy), _Random (copy), FocusNavigationEventNameEnum (copy), IDw (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), IconName (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy)
 				local Theme = p672.theme
 				local OnCloseFunction = p672.onClose
 				local OnAppThemesActivatedFunction = p672.onAppThemesActivated
 				local OnProfileFramesActivatedFunction = p672.onProfileFramesActivated
 				local OnDismissFunction = p672.onDismiss
-				local IDhResult = IDh(config)
+				local IDiResult = IDi(config)
 				local UseLocalUserIdResult = UseLocalUserIdFunction()
-				local UseSignalStateResult = UseSignalStateFunction(IDj.RobloxSubscriptionSignals.get().getHasRobloxSubscription)
+				local UseSignalStateResult = UseSignalStateFunction(IDk.RobloxSubscriptionSignals.get().getHasRobloxSubscription)
 				local UseUserAvatarConfigurationsResult, UseUserAvatarConfigurationsResult2, UseUserAvatarConfigurationsResult3, UseUserAvatarConfigurationsResult4 = UseUserAvatarConfigurationsFunction(UseLocalUserIdResult)
 				local UseProfileFramesResult = UseProfileFramesFunction()
 				local UseProfileFramesGatingResult = UseProfileFramesGatingFunction()
-				local GetResult = IDz.get()
+				local GetResult = IDA.get()
 				local UseSignalStateResult1 = UseSignalStateFunction(GetResult.getOriginalLook)
-				local UseRefResult = IDd.useRef(nil)
-				local UseStateResult, UseStateResult2 = IDd.useState(nil)
-				local UseRefResult1 = IDd.useRef(Theme.currentKey)
-				local UseRefResult2 = IDd.useRef(nil)
-				local UseRefResult3 = if IDJ then IDd.useRef(IDI.Dismissed) else nil
-				local UseRefResult4 = if IDJ then IDd.useRef(false) else nil
-				local UseResult = if FFlagRobloxSubscriptionOnboardingSnackbar then IDd.useCallback(function()
+				local UseRefResult = IDe.useRef(nil)
+				local UseStateResult, UseStateResult2 = IDe.useState(nil)
+				local UseRefResult1 = IDe.useRef(Theme.currentKey)
+				local UseRefResult2 = IDe.useRef(nil)
+				local UseRefResult3 = if IDK then IDe.useRef(IDJ.Dismissed) else nil
+				local UseRefResult4 = if IDK then IDe.useRef(false) else nil
+				local UseResult = if FFlagRobloxSubscriptionOnboardingSnackbar then IDe.useCallback(function()
 					-- upvalues: OnCloseFunction (copy), OnDismissFunction (copy)
 					OnCloseFunction()
 					
@@ -298598,12 +298598,12 @@ return table.freeze({
 						OnDismissFunction()
 					end
 				end, { OnCloseFunction, OnDismissFunction }) else OnCloseFunction
-				IDd.useEffect(function()
-					-- upvalues: IDE (upval), IDC (upval), IDJ (upval), IDF (upval), IDG (upval), UseRefResult2 (copy)
-					IDE(IDC.RobloxSubscriptionOnboardingSheetImpressedCounter)
+				IDe.useEffect(function()
+					-- upvalues: IDF (upval), IDD (upval), IDK (upval), IDG (upval), IDH (upval), UseRefResult2 (copy)
+					IDF(IDD.RobloxSubscriptionOnboardingSheetImpressedCounter)
 					
-					if IDJ then
-						IDF(IDG.Impressed)
+					if IDK then
+						IDG(IDH.Impressed)
 					end
 					return function()
 						-- upvalues: UseRefResult2 (upval)
@@ -298621,23 +298621,23 @@ return table.freeze({
 				local NoUseUserAvatarConfigurationsResult4: boolean = UseProfileFramesGatingResult.shouldShowFrames and not UseUserAvatarConfigurationsResult4
 				local CanEquipFrame = NoUseUserAvatarConfigurationsResult4 and UseProfileFramesGatingResult.canEquipFrame
 				
-				if IDJ then
-					IDd.useEffect(function()
-						-- upvalues: NoIsAmpLoading (copy), UseRefResult4 (copy), IDF (upval), IDG (upval), CurrentKey (copy), FrameAssetId (copy)
+				if IDK then
+					IDe.useEffect(function()
+						-- upvalues: NoIsAmpLoading (copy), UseRefResult4 (copy), IDG (upval), IDH (upval), CurrentKey (copy), FrameAssetId (copy)
 						if NoIsAmpLoading and not UseRefResult4.current then
 							UseRefResult4.current = true
-							IDF(IDG.LookLoaded, { themeKey = CurrentKey, frameAssetId = FrameAssetId })
+							IDG(IDH.LookLoaded, { themeKey = CurrentKey, frameAssetId = FrameAssetId })
 							
 							return
 						end
 					end, { NoIsAmpLoading, CurrentKey, FrameAssetId })
 				end
-				IDd.useEffect(function()
-					-- upvalues: UseRefResult2 (copy), IDJ (upval), NoIsAmpLoading (copy), CurrentKey (copy), UseStateResult (copy), CanEquipFrame (copy), UseUserAvatarConfigurationsResult2 (copy), IDF (upval), IDG (upval), UseRefResult3 (copy), Theme (copy), NoUseUserAvatarConfigurationsResult4 (copy), UseRefResult1 (copy), SaveEditProfileImageFunction (upval), UseUserAvatarConfigurationsResult (copy), UseLocalUserIdResult (copy), IDE (upval), IDC (upval)
+				IDe.useEffect(function()
+					-- upvalues: UseRefResult2 (copy), IDK (upval), NoIsAmpLoading (copy), CurrentKey (copy), UseStateResult (copy), CanEquipFrame (copy), UseUserAvatarConfigurationsResult2 (copy), IDG (upval), IDH (upval), UseRefResult3 (copy), Theme (copy), NoUseUserAvatarConfigurationsResult4 (copy), UseRefResult1 (copy), SaveEditProfileImageFunction (upval), UseUserAvatarConfigurationsResult (copy), UseLocalUserIdResult (copy), IDF (upval), IDD (upval)
 					function UseRefResult2.current()
-						-- upvalues: IDJ (upval), NoIsAmpLoading (upval), CurrentKey (upval), UseStateResult (upval), CanEquipFrame (upval), UseUserAvatarConfigurationsResult2 (upval), IDF (upval), IDG (upval), UseRefResult3 (upval), Theme (upval), NoUseUserAvatarConfigurationsResult4 (upval), UseRefResult1 (upval), SaveEditProfileImageFunction (upval), UseUserAvatarConfigurationsResult (upval), UseLocalUserIdResult (upval), IDE (upval), IDC (upval)
-						if IDJ then
-							IDF(IDG.Closed, if NoIsAmpLoading then {
+						-- upvalues: IDK (upval), NoIsAmpLoading (upval), CurrentKey (upval), UseStateResult (upval), CanEquipFrame (upval), UseUserAvatarConfigurationsResult2 (upval), IDG (upval), IDH (upval), UseRefResult3 (upval), Theme (upval), NoUseUserAvatarConfigurationsResult4 (upval), UseRefResult1 (upval), SaveEditProfileImageFunction (upval), UseUserAvatarConfigurationsResult (upval), UseLocalUserIdResult (upval), IDF (upval), IDD (upval)
+						if IDK then
+							IDG(IDH.Closed, if NoIsAmpLoading then {
 								themeKey = CurrentKey,
 								frameAssetId = if UseStateResult and CanEquipFrame then UseStateResult.frameAssetId else UseUserAvatarConfigurationsResult2
 							} else nil, {
@@ -298652,7 +298652,7 @@ return table.freeze({
 						if UseStateResult ~= nil and CanEquipFrame and UseStateResult.frameAssetId ~= UseUserAvatarConfigurationsResult2 then
 							local FrameAssetId = UseStateResult.frameAssetId
 							task.spawn(function()
-								-- upvalues: SaveEditProfileImageFunction (upval), UseUserAvatarConfigurationsResult (upval), FrameAssetId (copy), UseLocalUserIdResult (upval), IDE (upval), IDC (upval), IDJ (upval), IDF (upval), IDG (upval), CurrentKey (upval)
+								-- upvalues: SaveEditProfileImageFunction (upval), UseUserAvatarConfigurationsResult (upval), FrameAssetId (copy), UseLocalUserIdResult (upval), IDF (upval), IDD (upval), IDK (upval), IDG (upval), IDH (upval), CurrentKey (upval)
 								if not SaveEditProfileImageFunction({
 									emoteAssetId = UseUserAvatarConfigurationsResult.emoteAssetId,
 									profileFrameAssetId = if FrameAssetId then tonumber(FrameAssetId) else 0,
@@ -298661,10 +298661,10 @@ return table.freeze({
 									fieldOfViewDeg = UseUserAvatarConfigurationsResult.fieldOfViewDeg,
 									localUserId = UseLocalUserIdResult
 								}) then
-									IDE(IDC.RobloxSubscriptionOnboardingSheetFrameSaveFailedCounter)
+									IDF(IDD.RobloxSubscriptionOnboardingSheetFrameSaveFailedCounter)
 									
-									if IDJ then
-										IDF(IDG.FrameSaveFailed, { themeKey = CurrentKey, frameAssetId = FrameAssetId })
+									if IDK then
+										IDG(IDH.FrameSaveFailed, { themeKey = CurrentKey, frameAssetId = FrameAssetId })
 									end
 								end
 							end)
@@ -298675,25 +298675,25 @@ return table.freeze({
 				end, {
 					Theme, CurrentKey, UseStateResult, CanEquipFrame,
 					UseUserAvatarConfigurationsResult2, UseUserAvatarConfigurationsResult,
-					UseLocalUserIdResult, if IDJ then NoIsAmpLoading else nil,
-					if IDJ then NoUseUserAvatarConfigurationsResult4 else nil
+					UseLocalUserIdResult, if IDK then NoIsAmpLoading else nil,
+					if IDK then NoUseUserAvatarConfigurationsResult4 else nil
 				})
-				local UseResult1 = IDd.useCallback(function(p673)
-					-- upvalues: Theme (copy), CurrentKey (copy), CanEquipFrame (copy), FrameAssetId (copy), UseStateResult2 (copy), IDJ (upval)
+				local UseResult1 = IDe.useCallback(function(p673)
+					-- upvalues: Theme (copy), CurrentKey (copy), CanEquipFrame (copy), FrameAssetId (copy), UseStateResult2 (copy), IDK (upval)
 					if Theme.showsThemes and p673.themeKey ~= CurrentKey then
 						Theme.previewTheme(p673.themeKey)
 					end
 					if CanEquipFrame and p673.frameAssetId ~= FrameAssetId then
 						UseStateResult2({ frameAssetId = p673.frameAssetId })
 					end
-					return if IDJ then {
+					return if IDK then {
 						themeKey = if Theme.showsThemes then p673.themeKey else CurrentKey,
 						frameAssetId = if CanEquipFrame then p673.frameAssetId else FrameAssetId
 					} else nil
 				end, { Theme, CurrentKey, FrameAssetId, CanEquipFrame })
 				local FrameItems = UseProfileFramesResult.frameItems
-				local UseResult2 = IDd.useCallback(function()
-					-- upvalues: CanEquipFrame (copy), FrameItems (copy), IDH (upval), CurrentKey (copy), FrameAssetId (copy), Theme (copy), _Random (upval), UseResult1 (copy)
+				local UseResult2 = IDe.useCallback(function()
+					-- upvalues: CanEquipFrame (copy), FrameItems (copy), IDI (upval), CurrentKey (copy), FrameAssetId (copy), Theme (copy), _Random (upval), UseResult1 (copy)
 					local FrameAssetIds = {}
 					
 					if CanEquipFrame then
@@ -298701,27 +298701,27 @@ return table.freeze({
 							table.insert(FrameAssetIds, frameItem.id)
 						end
 					end
-					return UseResult1((IDH({ themeKey = CurrentKey, frameAssetId = FrameAssetId }, {
+					return UseResult1((IDI({ themeKey = CurrentKey, frameAssetId = FrameAssetId }, {
 						themeKeys = if Theme.showsThemes then Theme.shuffleKeys else {},
 						frameAssetIds = FrameAssetIds
 					}, _Random)))
 				end, {
 					UseResult1, FrameItems, CanEquipFrame, Theme, CurrentKey, FrameAssetId
 				})
-				IDd.useEffect(function()
-					-- upvalues: NoIsSaving (copy), GetResult (copy), CurrentKey (copy), FrameAssetId (copy), UseResult2 (copy), IDJ (upval), IDF (upval), IDG (upval)
+				IDe.useEffect(function()
+					-- upvalues: NoIsSaving (copy), GetResult (copy), CurrentKey (copy), FrameAssetId (copy), UseResult2 (copy), IDK (upval), IDG (upval), IDH (upval)
 					if not NoIsSaving or GetResult.getOriginalLook(false) ~= nil then return end
 					GetResult.setOriginalLook({ themeKey = CurrentKey, frameAssetId = FrameAssetId })
 					local UseResultResult = UseResult2()
 					
-					if IDJ then
-						IDF(IDG.LookAutoApplied, UseResultResult)
+					if IDK then
+						IDG(IDH.LookAutoApplied, UseResultResult)
 					end
 				end, {
 					NoIsSaving, CurrentKey, FrameAssetId, UseResult2, GetResult.getOriginalLook,
 					GetResult.setOriginalLook
 				})
-				local UseResult3 = IDd.useCallback(function()
+				local UseResult3 = IDe.useCallback(function()
 					-- upvalues: UseRefResult (copy), UseResult (copy)
 					local Current = UseRefResult.current
 					
@@ -298733,40 +298733,40 @@ return table.freeze({
 						UseResult()
 					end
 				end, { UseResult })
-				local UseResult4 = IDd.useCallback(function()
-					-- upvalues: IDE (upval), IDC (upval), UseResult2 (copy), IDJ (upval), IDF (upval), IDG (upval)
-					IDE(IDC.RobloxSubscriptionOnboardingSheetShuffleClickedCounter)
+				local UseResult4 = IDe.useCallback(function()
+					-- upvalues: IDF (upval), IDD (upval), UseResult2 (copy), IDK (upval), IDG (upval), IDH (upval)
+					IDF(IDD.RobloxSubscriptionOnboardingSheetShuffleClickedCounter)
 					local UseResultResult = UseResult2()
 					
-					if IDJ then
-						IDF(IDG.LookShuffled, UseResultResult)
+					if IDK then
+						IDG(IDH.LookShuffled, UseResultResult)
 					end
 				end, { UseResult2 })
-				local UseResult5 = IDd.useCallback(function()
-					-- upvalues: UseSignalStateResult1 (copy), IDE (upval), IDC (upval), UseResult1 (copy), IDJ (upval), IDF (upval), IDG (upval)
+				local UseResult5 = IDe.useCallback(function()
+					-- upvalues: UseSignalStateResult1 (copy), IDF (upval), IDD (upval), UseResult1 (copy), IDK (upval), IDG (upval), IDH (upval)
 					if UseSignalStateResult1 == nil then return end
-					IDE(IDC.RobloxSubscriptionOnboardingSheetResetClickedCounter)
+					IDF(IDD.RobloxSubscriptionOnboardingSheetResetClickedCounter)
 					local UseResultResult = UseResult1(UseSignalStateResult1)
 					
-					if IDJ then
-						IDF(IDG.LookReset, UseResultResult)
+					if IDK then
+						IDG(IDH.LookReset, UseResultResult)
 					end
 				end, { UseSignalStateResult1, UseResult1 })
-				local UseResult6 = IDd.useCallback(function()
-					-- upvalues: IDE (upval), IDC (upval), IDJ (upval), UseRefResult3 (copy), IDI (upval), OnAppThemesActivatedFunction (copy)
-					IDE(IDC.RobloxSubscriptionOnboardingSheetAppThemesClickedCounter)
+				local UseResult6 = IDe.useCallback(function()
+					-- upvalues: IDF (upval), IDD (upval), IDK (upval), UseRefResult3 (copy), IDJ (upval), OnAppThemesActivatedFunction (copy)
+					IDF(IDD.RobloxSubscriptionOnboardingSheetAppThemesClickedCounter)
 					
-					if IDJ then
-						UseRefResult3.current = IDI.AppThemes
+					if IDK then
+						UseRefResult3.current = IDJ.AppThemes
 					end
 					OnAppThemesActivatedFunction()
 				end, { OnAppThemesActivatedFunction })
-				local UseResult7 = IDd.useCallback(function()
-					-- upvalues: IDE (upval), IDC (upval), IDJ (upval), UseRefResult3 (copy), IDI (upval), OnProfileFramesActivatedFunction (copy), FrameAssetId (copy)
-					IDE(IDC.RobloxSubscriptionOnboardingSheetProfileFramesClickedCounter)
+				local UseResult7 = IDe.useCallback(function()
+					-- upvalues: IDF (upval), IDD (upval), IDK (upval), UseRefResult3 (copy), IDJ (upval), OnProfileFramesActivatedFunction (copy), FrameAssetId (copy)
+					IDF(IDD.RobloxSubscriptionOnboardingSheetProfileFramesClickedCounter)
 					
-					if IDJ then
-						UseRefResult3.current = IDI.ProfileFrames
+					if IDK then
+						UseRefResult3.current = IDJ.ProfileFrames
 					end
 					OnProfileFramesActivatedFunction(FrameAssetId)
 				end, { OnProfileFramesActivatedFunction, FrameAssetId })
@@ -298775,11 +298775,11 @@ return table.freeze({
 					isFocusable = true,
 					surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
 					eventMap = EventMap,
-					eventHandlers = IDd.useMemo(function()
-						-- upvalues: FocusNavigationEventNameEnum (upval), IDv (upval), UseResult3 (copy)
+					eventHandlers = IDe.useMemo(function()
+						-- upvalues: FocusNavigationEventNameEnum (upval), IDw (upval), UseResult3 (copy)
 						return {
 							[FocusNavigationEventNameEnum.NavigateBack] = {
-								handler = IDv.onRelease(function(p673)
+								handler = IDw.onRelease(function(p673)
 									-- upvalues: UseResult3 (upval)
 									p673:cancel()
 									UseResult3()
@@ -298815,24 +298815,24 @@ return table.freeze({
 					sheetRef = UseRefResult,
 					focusRootRef = UseFocusRootResult,
 					onClose = UseResult,
-					titleText = IDhResult.title,
-					bodyText = IDhResult.body,
+					titleText = IDiResult.title,
+					bodyText = IDiResult.body,
 					headshotImage = GetRbxThumbFunction(ThumbnailType.AvatarHeadShot, UseLocalUserIdResult, ThumbnailSize.Large),
 					frameImage = PreviewImage,
 					themeRow = if Theme.showsThemes then {
-						title = IDhResult.appThemes,
+						title = IDiResult.appThemes,
 						metadata = Theme.getLabel(CurrentKey),
 						swatchColor = Theme.getSwatchColor(CurrentKey),
 						onActivated = UseResult6
 					} else nil,
 					frameRow = if NoUseUserAvatarConfigurationsResult4 then {
-						title = IDhResult.profileFrames,
-						metadata = if FrameAssetId == nil then IDhResult.noProfileFrame elseif v216 then v216.label else nil,
+						title = IDiResult.profileFrames,
+						metadata = if FrameAssetId == nil then IDiResult.noProfileFrame elseif v216 then v216.label else nil,
 						leading = CircleSlash,
 						onActivated = UseResult7
 					} else nil,
-					shuffleText = IDhResult.shuffle,
-					resetText = IDhResult.reset,
+					shuffleText = IDiResult.shuffle,
+					resetText = IDiResult.reset,
 					isShuffleDisabled = not NoIsSaving,
 					isResetDisabled = not NoIsSaving or (UseSignalStateResult1 == nil or IsFrameAssetIdMatch),
 					onShuffle = UseResult4,
@@ -298841,34 +298841,34 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iDo()
+		function Tbl1.iDp()
 			-- upvalues: Tbl1 (ref)
-			local IDd = Tbl1.resolveChunk("bundled").loadModule("iDd")
-			local _ = Tbl1.loadModule("iDn")
-			local IDp = Tbl1.loadModule("iDp")
-			local IDt = Tbl1.loadModule("iDt")
+			local IDe = Tbl1.resolveChunk("bundled").loadModule("iDe")
+			local _ = Tbl1.loadModule("iDo")
+			local IDq = Tbl1.loadModule("iDq")
+			local IDu = Tbl1.loadModule("iDu")
 			
 			return function(p673)
-				-- upvalues: IDt (copy), IDd (copy), IDp (copy)
-				return IDd.createElement(IDp, (IDt(p673)))
+				-- upvalues: IDu (copy), IDe (copy), IDq (copy)
+				return IDe.createElement(IDq, (IDu(p673)))
 			end
+		end
+		
+		function Tbl1.iDn()
+			-- upvalues: Tbl1 (ref)
+			local _ = Tbl1.loadModule("iDo")
+			
+			return {
+				RobloxSubscriptionOnboardingSheetContainer = Tbl1.loadModule("iDp")
+			}
 		end
 		
 		function Tbl1.iDm()
 			-- upvalues: Tbl1 (ref)
-			local _ = Tbl1.loadModule("iDn")
-			
-			return {
-				RobloxSubscriptionOnboardingSheetContainer = Tbl1.loadModule("iDo")
-			}
+			return (Tbl1.loadModule("iDn"))
 		end
 		
 		function Tbl1.iDl()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iDm"))
-		end
-		
-		function Tbl1.iDk()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -298879,7 +298879,7 @@ return table.freeze({
 			local UseDispatchFunction = Tbl1.resolveChunk("bundled").loadModule("dRY").Hooks.RoactRodux.useDispatch
 			local Eml = Tbl1.resolveChunk("bundled").loadModule("eml")
 			local AvatarScreen = Tbl1.resolveChunk("bundled").loadModule("eiP").Enums.AvatarScreen
-			local IDl = Tbl1.loadModule("iDl")
+			local IDm = Tbl1.loadModule("iDm")
 			local Default = Tbl1.resolveChunk("bundled").loadModule("cjO").LinkingProtocol.default
 			local DQK = Tbl1.resolveChunk("bundled").loadModule("dQK")
 			local GDF = Tbl1.resolveChunk("bundled").loadModule("gDF")
@@ -298939,7 +298939,7 @@ return table.freeze({
 				t[i] = label
 			end
 			return function(p673)
-				-- upvalues: UseDispatchFunction (copy), FQE (copy), UseSignalStateFunction (copy), FYP (copy), UseLocalizationFunction (copy), t (copy), UseTokensFunction (copy), ColorMode (copy), FYL (copy), FYN (copy), FYM (copy), ReactModule (copy), Eml (copy), SignalsModule (copy), List (copy), FZb (copy), GaV (copy), GAn (copy), Text1 (copy), GDF (copy), EbM (copy), DQK (copy), Default (copy), Hho (copy), AvatarScreen (copy), FFlagEditProfileFramesEnabled (copy), Text2 (copy), IDl (copy), FFlagRobloxSubscriptionOnboardingSnackbar (copy)
+				-- upvalues: UseDispatchFunction (copy), FQE (copy), UseSignalStateFunction (copy), FYP (copy), UseLocalizationFunction (copy), t (copy), UseTokensFunction (copy), ColorMode (copy), FYL (copy), FYN (copy), FYM (copy), ReactModule (copy), Eml (copy), SignalsModule (copy), List (copy), FZb (copy), GaV (copy), GAn (copy), Text1 (copy), GDF (copy), EbM (copy), DQK (copy), Default (copy), Hho (copy), AvatarScreen (copy), FFlagEditProfileFramesEnabled (copy), Text2 (copy), IDm (copy), FFlagRobloxSubscriptionOnboardingSnackbar (copy)
 				local OnCloseFunction = p673.onClose
 				local UseDispatchResult = UseDispatchFunction()
 				local FQEResult = FQE(false)
@@ -299105,7 +299105,7 @@ return table.freeze({
 					end)
 				end, { UseDispatchResult, OnCloseFunction })
 				
-				return if UseRefResult.current then ReactModule.createElement(IDl.RobloxSubscriptionOnboardingSheetContainer, {
+				return if UseRefResult.current then ReactModule.createElement(IDm.RobloxSubscriptionOnboardingSheetContainer, {
 					theme = UseMemoResult,
 					onClose = if GaV then UseResult else OnCloseFunction,
 					onAppThemesActivated = UseResult1,
@@ -299115,51 +299115,51 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iOJ()
+		function Tbl1.iOK()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.resolveChunk("bundled").loadModule("vX"))
 		end
 		
-		function Tbl1.iOL()
+		function Tbl1.iOM()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.resolveChunk("bundled").loadModule("wG"))
 		end
 		
-		function Tbl1.iOM()
+		function Tbl1.iON()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.resolveChunk("bundled").loadModule("xU"))
 		end
 		
-		function Tbl1.iON()
+		function Tbl1.iOO()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.resolveChunk("bundled").loadModule("aq"))
 		end
 		
-		function Tbl1.iOO()
+		function Tbl1.iOP()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.resolveChunk("bundled").loadModule("EnableBuildAdPromotion6"))
 		end
 		
-		function Tbl1.iOP()
+		function Tbl1.iOQ()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.resolveChunk("bundled").loadModule("bmu"))
 		end
 		
-		function Tbl1.iOQ()
+		function Tbl1.iOR()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.resolveChunk("bundled").loadModule("aXy"))
 		end
 		
-		function Tbl1.iOK()
+		function Tbl1.iOL()
 			-- upvalues: Tbl1 (ref)
-			local IOJ = Tbl1.loadModule("iOJ")
-			local UseSelectorFunction = Tbl1.loadModule("iOL").Hooks.RoactRodux.useSelector
-			local UseSignalStateFunction = Tbl1.loadModule("iOM").useSignalState
-			local LoginStatus = Tbl1.loadModule("iON").LoginStatus
-			local FFlagUseSignalsForAuthenticationStatus = Tbl1.loadModule("iOO").FFlagUseSignalsForAuthenticationStatus
-			local GetAuthenticationStatusStore = if FFlagUseSignalsForAuthenticationStatus then Tbl1.loadModule("iOP").GetAuthenticationStatusStore else nil
-			local IOQ = Tbl1.loadModule("iOQ")
-			local UserProfileStore = IOQ.Stores.UserProfileStore
+			local IOK = Tbl1.loadModule("iOK")
+			local UseSelectorFunction = Tbl1.loadModule("iOM").Hooks.RoactRodux.useSelector
+			local UseSignalStateFunction = Tbl1.loadModule("iON").useSignalState
+			local LoginStatus = Tbl1.loadModule("iOO").LoginStatus
+			local FFlagUseSignalsForAuthenticationStatus = Tbl1.loadModule("iOP").FFlagUseSignalsForAuthenticationStatus
+			local GetAuthenticationStatusStore = if FFlagUseSignalsForAuthenticationStatus then Tbl1.loadModule("iOQ").GetAuthenticationStatusStore else nil
+			local IOR = Tbl1.loadModule("iOR")
+			local UserProfileStore = IOR.Stores.UserProfileStore
 			
 			local function selectAuthenticationStatus(p673)
 				return {
@@ -299168,19 +299168,19 @@ return table.freeze({
 			end
 			
 			return function(p673)
-				-- upvalues: UseSelectorFunction (copy), selectAuthenticationStatus (copy), FFlagUseSignalsForAuthenticationStatus (copy), UseSignalStateFunction (copy), GetAuthenticationStatusStore (copy), LoginStatus (copy), IOJ (copy), IOQ (copy), UserProfileStore (copy)
+				-- upvalues: UseSelectorFunction (copy), selectAuthenticationStatus (copy), FFlagUseSignalsForAuthenticationStatus (copy), UseSignalStateFunction (copy), GetAuthenticationStatusStore (copy), LoginStatus (copy), IOK (copy), IOR (copy), UserProfileStore (copy)
 				local UseSelectorResult = UseSelectorFunction(selectAuthenticationStatus)
 				local IsLOGGEDINMatch = (if FFlagUseSignalsForAuthenticationStatus then UseSignalStateFunction(GetAuthenticationStatusStore(false).getStatus) else UseSelectorResult.authenticationStatus) == LoginStatus.LOGGED_IN
-				local UseStateResult, UseStateResult2 = IOJ.useState({})
-				local UseUserProfilesFetchResult = IOQ.Hooks.useUserProfilesFetch({
+				local UseStateResult, UseStateResult2 = IOK.useState({})
+				local UseUserProfilesFetchResult = IOR.Hooks.useUserProfilesFetch({
 					userIds = UseStateResult,
-					query = IOQ.Queries.userProfilesDisplayUserPlatformNamesByUserIds
+					query = IOR.Queries.userProfilesDisplayUserPlatformNamesByUserIds
 				})
-				local UseUserProfilesFetchResult1 = IOQ.Hooks.useUserProfilesFetch({
+				local UseUserProfilesFetchResult1 = IOR.Hooks.useUserProfilesFetch({
 					userIds = UseStateResult,
-					query = IOQ.Queries.userProfilesCombinedAndPlatformByUserIds
+					query = IOR.Queries.userProfilesCombinedAndPlatformByUserIds
 				})
-				IOJ.useEffect(function()
+				IOK.useEffect(function()
 					-- upvalues: IsLOGGEDINMatch (copy), p673 (copy), UseStateResult2 (copy)
 					local UserProfileNotifications = if IsLOGGEDINMatch and p673 then p673:observeEvent("UserProfileNotifications", function(p674)
 						-- upvalues: UseStateResult2 (upval)
@@ -299196,7 +299196,7 @@ return table.freeze({
 						end
 					end
 				end, { IsLOGGEDINMatch, p673 })
-				IOJ.useEffect(function()
+				IOK.useEffect(function()
 					-- upvalues: UseUserProfilesFetchResult (copy), UseStateResult (copy), UseUserProfilesFetchResult1 (copy), UserProfileStore (upval)
 					UseUserProfilesFetchResult.refetch({ userIds = UseStateResult })
 					
@@ -299212,21 +299212,21 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iOR()
+		function Tbl1.iOS()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.resolveChunk("bundled").loadModule("Pn"))
 		end
 		
-		function Tbl1.iOI()
+		function Tbl1.iOJ()
 			-- upvalues: Tbl1 (ref)
-			local IOJ = Tbl1.loadModule("iOJ")
 			local IOK = Tbl1.loadModule("iOK")
+			local IOL = Tbl1.loadModule("iOL")
 			local NotificationService = game:GetService("NotificationService")
-			local RobloxEventReceiver = Tbl1.loadModule("iOR").RobloxEventReceiver
+			local RobloxEventReceiver = Tbl1.loadModule("iOS").RobloxEventReceiver
 			
 			return function()
-				-- upvalues: IOJ (copy), RobloxEventReceiver (copy), NotificationService (copy), IOK (copy)
-				IOK((IOJ.useMemo(function()
+				-- upvalues: IOK (copy), RobloxEventReceiver (copy), NotificationService (copy), IOL (copy)
+				IOL((IOK.useMemo(function()
 					-- upvalues: RobloxEventReceiver (upval), NotificationService (upval)
 					return RobloxEventReceiver.new(NotificationService)
 				end, {})))
@@ -299235,17 +299235,17 @@ return table.freeze({
 			end
 		end
 		
+		function Tbl1.iOI()
+			-- upvalues: Tbl1 (ref)
+			return { QueryRefetchManager = Tbl1.loadModule("iOJ") }
+		end
+		
 		function Tbl1.iOH()
 			-- upvalues: Tbl1 (ref)
-			return { QueryRefetchManager = Tbl1.loadModule("iOI") }
+			return (Tbl1.loadModule("iOI"))
 		end
 		
-		function Tbl1.iOG()
-			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iOH"))
-		end
-		
-		function Tbl1.iOS()
+		function Tbl1.iOT()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local IXPService = game:GetService("IXPService")
@@ -299301,7 +299301,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iOV()
+		function Tbl1.iOW()
 			return {
 				obfuscateUserId = function(p673): string
 					return if p673 == nil then "<User ID: nil>" elseif p673 == 0 then "<User ID: 0>" else "<User ID: ####>"
@@ -299318,22 +299318,22 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iPa()
+		function Tbl1.iPb()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.resolveChunk("bundled").loadModule("Pn"))
 		end
 		
-		function Tbl1.iOZ()
+		function Tbl1.iPa()
 			-- upvalues: Tbl1 (ref)
-			local IPa = Tbl1.loadModule("iPa")
+			local IPb = Tbl1.loadModule("iPb")
 			
 			return function(Callback)
-				-- upvalues: IPa (copy)
-				IPa.useRealtimeNamespace("SignupAvatarInitializationProcessor", function(_)
+				-- upvalues: IPb (copy)
+				IPb.useRealtimeNamespace("SignupAvatarInitializationProcessor", function(_)
 					-- upvalues: Callback (copy)
 					Callback()
 				end, { Callback })
-				IPa.useRealtimeConnectionStateChanged("SignupAvatarInitializationProcessor", function(_, p673)
+				IPb.useRealtimeConnectionStateChanged("SignupAvatarInitializationProcessor", function(_, p673)
 					-- upvalues: Callback (copy)
 					if p673 then
 						Callback()
@@ -299342,20 +299342,20 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPc()
+		function Tbl1.iPd()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.resolveChunk("bundled").loadModule("vX"))
 		end
 		
-		function Tbl1.iPd()
+		function Tbl1.iPe()
 			-- upvalues: Tbl1 (ref)
 			return (Tbl1.resolveChunk("bundled").loadModule("zw"))
 		end
 		
-		function Tbl1.iPb()
+		function Tbl1.iPc()
 			-- upvalues: Tbl1 (ref)
-			local IPc = Tbl1.loadModule("iPc")
-			local MessageBus = Tbl1.loadModule("iPd").MessageBus
+			local IPd = Tbl1.loadModule("iPd")
+			local MessageBus = Tbl1.loadModule("iPe").MessageBus
 			local AXAvatarUpdateOnGameLeaveDelay = game:DefineFastInt("AXAvatarUpdateOnGameLeaveDelay", 0)
 			
 			local function gameLeaveMessageValidator(p673): boolean
@@ -299363,8 +299363,8 @@ return table.freeze({
 			end
 			
 			return function(Callback)
-				-- upvalues: IPc (copy), MessageBus (copy), gameLeaveMessageValidator (copy), AXAvatarUpdateOnGameLeaveDelay (copy)
-				IPc.useEffect(function()
+				-- upvalues: IPd (copy), MessageBus (copy), gameLeaveMessageValidator (copy), AXAvatarUpdateOnGameLeaveDelay (copy)
+				IPd.useEffect(function()
 					-- upvalues: MessageBus (upval), gameLeaveMessageValidator (upval), AXAvatarUpdateOnGameLeaveDelay (upval), Callback (copy)
 					local NewResult = MessageBus.Subscriber.new()
 					local GameMessageId = MessageBus.getMessageId("Game", "onGameLeave")
@@ -299392,35 +299392,35 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iOY()
+		function Tbl1.iOZ()
 			-- upvalues: Tbl1 (ref)
-			local IOZ = Tbl1.loadModule("iOZ")
-			local IPb = Tbl1.loadModule("iPb")
+			local IPa = Tbl1.loadModule("iPa")
+			local IPc = Tbl1.loadModule("iPc")
 			local AXUpdateAvatarOnGameLeave = game:DefineFastFlag("AXUpdateAvatarOnGameLeave", false)
 			
 			return function(p673)
-				-- upvalues: IOZ (copy), AXUpdateAvatarOnGameLeave (copy), IPb (copy)
-				IOZ(p673.onUpdated)
+				-- upvalues: IPa (copy), AXUpdateAvatarOnGameLeave (copy), IPc (copy)
+				IPa(p673.onUpdated)
 				
 				if AXUpdateAvatarOnGameLeave then
-					IPb(p673.onUpdated)
+					IPc(p673.onUpdated)
 				end
 			end
 		end
 		
-		function Tbl1.iOX()
+		function Tbl1.iOY()
 			-- upvalues: Tbl1 (ref)
 			return {
-				Components = { RemoteAvatarUpdateHandler = Tbl1.loadModule("iOY") }
+				Components = { RemoteAvatarUpdateHandler = Tbl1.loadModule("iOZ") }
 			}
 		end
 		
-		function Tbl1.iOW()
+		function Tbl1.iOX()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iOX"))
+			return (Tbl1.loadModule("iOY"))
 		end
 		
-		function Tbl1.iPe()
+		function Tbl1.iPf()
 			-- upvalues: Tbl1 (ref)
 			local Logging = Tbl1.resolveChunk("bundled").loadModule("ckb").Logging
 			local PerformFetch = Tbl1.resolveChunk("bundled").loadModule("dMl").PerformFetch
@@ -299454,7 +299454,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPf()
+		function Tbl1.iPg()
 			-- upvalues: Tbl1 (ref)
 			local Logging = Tbl1.resolveChunk("bundled").loadModule("ckb").Logging
 			local PromiseModule = require(game:GetService("CorePackages").Packages.Promise)
@@ -299511,7 +299511,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPg()
+		function Tbl1.iPh()
 			-- upvalues: Tbl1 (ref)
 			local Players = game:GetService("Players")
 			local Logging = Tbl1.resolveChunk("bundled").loadModule("ckb").Logging
@@ -299570,7 +299570,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPh()
+		function Tbl1.iPi()
 			-- upvalues: Tbl1 (ref)
 			local Elz = Tbl1.resolveChunk("bundled").loadModule("elz")
 			local ElB = Tbl1.resolveChunk("bundled").loadModule("elB")
@@ -299598,7 +299598,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPi()
+		function Tbl1.iPj()
 			-- upvalues: Tbl1 (ref)
 			local Logging = Tbl1.resolveChunk("bundled").loadModule("ckb").Logging
 			local PromiseModule = require(game:GetService("CorePackages").Packages.Promise)
@@ -299631,13 +299631,13 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iOU()
+		function Tbl1.iOV()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local Players = game:GetService("Players")
 			local AvatarEditorService = game:GetService("AvatarEditorService")
 			local AxInit = Tbl1.resolveChunk("bundled").loadModule("p").LogTree.logger("ax.init")
-			local IOV = Tbl1.loadModule("iOV")
+			local IOW = Tbl1.loadModule("iOW")
 			local CryoModule = require(CorePackages.Packages.Cryo)
 			local RoactModule = require(CorePackages.Packages.Roact)
 			local ReactModule = require(CorePackages.Packages.React)
@@ -299650,15 +299650,15 @@ return table.freeze({
 			local SwitchTab = Tbl1.resolveChunk("bundled").loadModule("dLI").SwitchTab
 			local EzC = Tbl1.resolveChunk("bundled").loadModule("ezC")
 			local AvatarScreen = Tbl1.resolveChunk("bundled").loadModule("eiP").Enums.AvatarScreen
-			local RemoteAvatarUpdateHandler = Tbl1.loadModule("iOW").Components.RemoteAvatarUpdateHandler
+			local RemoteAvatarUpdateHandler = Tbl1.loadModule("iOX").Components.RemoteAvatarUpdateHandler
 			local GAV = Tbl1.resolveChunk("bundled").loadModule("gAV")
 			local _ = Tbl1.resolveChunk("bundled").loadModule("ect")
-			local IPe = Tbl1.loadModule("iPe")
-			local EjG = Tbl1.resolveChunk("bundled").loadModule("ejG")
 			local IPf = Tbl1.loadModule("iPf")
+			local EjG = Tbl1.resolveChunk("bundled").loadModule("ejG")
 			local IPg = Tbl1.loadModule("iPg")
 			local IPh = Tbl1.loadModule("iPh")
 			local IPi = Tbl1.loadModule("iPi")
+			local IPj = Tbl1.loadModule("iPj")
 			local FQU = Tbl1.resolveChunk("bundled").loadModule("fQU")
 			local RoactAppExperimentModule = require(CorePackages.Packages.RoactAppExperiment)
 			local AvatarExperienceLoadedFunction = Tbl1.resolveChunk("bundled").loadModule("ecu").Actions.AvatarExperienceLoaded
@@ -299690,7 +299690,7 @@ return table.freeze({
 			})
 			
 			function AvatarExperienceInitialization.init(p673)
-				-- upvalues: Players (copy), PromiseModule (copy), AxInit (copy), IOV (copy), AvatarEditorService (copy)
+				-- upvalues: Players (copy), PromiseModule (copy), AxInit (copy), IOW (copy), AvatarEditorService (copy)
 				p673.pendingBodyColor3s = nil
 				p673:setState({
 					getAvatarDataFailed = false,
@@ -299709,8 +299709,8 @@ return table.freeze({
 				p673.loadedPromise:andThen(function() end)
 				
 				function p673.onLocalPlayerChanged()
-					-- upvalues: AxInit (upval), IOV (upval), Players (upval), p673 (copy)
-					AxInit:info("onLocalPlayerChanged: {}", IOV.obfuscatePlayer(Players.LocalPlayer))
+					-- upvalues: AxInit (upval), IOW (upval), Players (upval), p673 (copy)
+					AxInit:info("onLocalPlayerChanged: {}", IOW.obfuscatePlayer(Players.LocalPlayer))
 					
 					if p673.state.localPlayer == nil then
 						p673:setState({ localPlayer = Players.LocalPlayer })
@@ -299718,8 +299718,8 @@ return table.freeze({
 				end
 				
 				function p673.onUserIdChanged()
-					-- upvalues: AxInit (upval), IOV (upval), Players (upval), p673 (copy)
-					AxInit:info("onUserIdChanged: {}", IOV.obfuscatePlayer(Players.LocalPlayer))
+					-- upvalues: AxInit (upval), IOW (upval), Players (upval), p673 (copy)
+					AxInit:info("onUserIdChanged: {}", IOW.obfuscatePlayer(Players.LocalPlayer))
 					
 					if p673.state.userId == 0 and Players.LocalPlayer ~= nil then
 						p673:setState({ userId = Players.LocalPlayer.UserId })
@@ -299927,27 +299927,27 @@ return table.freeze({
 					avatarExperienceActive = IsNameMatch
 				}
 			end, function(Callback)
-				-- upvalues: IPe (copy), FFlagAXModeratedItemsFlow (copy), EjG (copy), IPg (copy), IPf (copy), IPh (copy), AvatarExperienceLoadedFunction (copy), GAV (copy), IPi (copy), HBR (copy)
+				-- upvalues: IPf (copy), FFlagAXModeratedItemsFlow (copy), EjG (copy), IPh (copy), IPg (copy), IPi (copy), AvatarExperienceLoadedFunction (copy), GAV (copy), IPj (copy), HBR (copy)
 				return {
 					getAvatarData = function(p673)
-						-- upvalues: Callback (copy), IPe (upval), FFlagAXModeratedItemsFlow (upval)
-						return Callback(IPe(p673, if FFlagAXModeratedItemsFlow then true else nil))
+						-- upvalues: Callback (copy), IPf (upval), FFlagAXModeratedItemsFlow (upval)
+						return Callback(IPf(p673, if FFlagAXModeratedItemsFlow then true else nil))
 					end,
 					receivedAvatarData = function(p673)
 						-- upvalues: Callback (copy), EjG (upval)
 						return Callback(EjG(p673))
 					end,
 					getProfileConfiguration = function()
+						-- upvalues: Callback (copy), IPh (upval)
+						return Callback(IPh)
+					end,
+					getAvatarRules = function()
 						-- upvalues: Callback (copy), IPg (upval)
 						return Callback(IPg)
 					end,
-					getAvatarRules = function()
-						-- upvalues: Callback (copy), IPf (upval)
-						return Callback(IPf)
-					end,
 					processAvatarRules = function(p673)
-						-- upvalues: Callback (copy), IPh (upval)
-						return Callback(IPh(p673))
+						-- upvalues: Callback (copy), IPi (upval)
+						return Callback(IPi(p673))
 					end,
 					avatarExperienceLoaded = function()
 						-- upvalues: Callback (copy), AvatarExperienceLoadedFunction (upval)
@@ -299958,8 +299958,8 @@ return table.freeze({
 						return Callback(GAV(p673, p674))
 					end,
 					getCatalogMetadata = function(p673)
-						-- upvalues: Callback (copy), IPi (upval)
-						return Callback(IPi(p673))
+						-- upvalues: Callback (copy), IPj (upval)
+						return Callback(IPj(p673))
 					end,
 					setRangesAndSliderValuesFromBodyColor3s = function(p673)
 						-- upvalues: Callback (copy), HBR (upval)
@@ -299998,7 +299998,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPl()
+		function Tbl1.iPm()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local RunService = game:GetService("RunService")
@@ -300307,7 +300307,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPm()
+		function Tbl1.iPn()
 			-- upvalues: Tbl1 (ref)
 			local TweenService = game:GetService("TweenService")
 			local AvatarScreen = Tbl1.resolveChunk("bundled").loadModule("eiP").Enums.AvatarScreen
@@ -300322,7 +300322,7 @@ return table.freeze({
 			local FFlagLuaAppSupportDeviceSafeInsets = Tbl1.resolveChunk("bundled").loadModule("vT").FFlagLuaAppSupportDeviceSafeInsets
 			local Erh = Tbl1.resolveChunk("bundled").loadModule("erh")
 			local ShouldUseDeviceSafeInsets = Erh.shouldUseDeviceSafeInsets
-			local IPn = Tbl1.loadModule("AXCameraManagerErrorsEnabled")
+			local IPo = Tbl1.loadModule("AXCameraManagerErrorsEnabled")
 			local AXFixCameraManagerInitialization = game:DefineFastFlag("AXFixCameraManagerInitialization", false)
 			local FFlagAXIncreaseDefaultPeekViewHeight = Tbl1.resolveChunk("bundled").loadModule("eiB").FFlagAXIncreaseDefaultPeekViewHeight
 			local FFlagAXPhotoboothMomentsStableCamera = Tbl1.resolveChunk("bundled").loadModule("eiB").FFlagAXPhotoboothMomentsStableCamera
@@ -300431,22 +300431,22 @@ return table.freeze({
 			end)
 			
 			local function calculateModel2DBoundingSizeRelativeToCFrame(Model: Model, CF, EquippedAssets): Vector2
-				-- upvalues: FQU (copy), IPn (copy), MemoizeResult (copy), DQI (copy), _CFrame (copy)
+				-- upvalues: FQU (copy), IPo (copy), MemoizeResult (copy), DQI (copy), _CFrame (copy)
 				local BoundingCFrame, BoundingSize = Model:GetBoundingBox()
 				
 				if not FQU.isBoundingBoxVectorSane(BoundingSize) then
-					if IPn() then
+					if IPo() then
 						DQI("(Avatar Experience) size = " .. BoundingSize.X .. ", " .. BoundingSize.Y .. ", " .. BoundingSize.Z .. MemoizeResult(EquippedAssets))
 					end
 					BoundingSize = vector.create(4, 6, 2)
 				end
 				if not FQU.isBoundingBoxCFrameSane(BoundingCFrame) then
-					if IPn() then
+					if IPo() then
 						DQI("(Avatar Experience) orientation = " .. BoundingCFrame.X .. ", " .. BoundingCFrame.Y .. ", " .. BoundingCFrame.Z .. MemoizeResult(EquippedAssets))
 					end
 					BoundingCFrame = _CFrame
 				end
-				if IPn() and not FQU.isBoundingBoxCFrameSane(CF) then
+				if IPo() and not FQU.isBoundingBoxCFrameSane(CF) then
 					DQI("(Avatar Experience) cframe = " .. CF.X .. ", " .. CF.Y .. ", " .. CF.Z .. MemoizeResult(EquippedAssets))
 				end
 				local BoundingSizeRatio = BoundingSize / 2
@@ -300472,7 +300472,7 @@ return table.freeze({
 					Largest = math.max(Largest, Vector.X)
 					Largest1 = math.max(Largest1, Vector.Y)
 					
-					if IPn() then
+					if IPo() then
 						if Largest < Smallest then
 							DQI("(Avatar Experience) maxX = " .. Largest .. ", minX = " .. Smallest)
 						end
@@ -300654,7 +300654,7 @@ return table.freeze({
 			end
 			
 			function Module:boundPanOffset(): boolean?
-				-- upvalues: calculateRotationCFrame (copy), calculateModel2DBoundingSizeRelativeToCFrame (copy), IPn (copy), DQI (copy)
+				-- upvalues: calculateRotationCFrame (copy), calculateModel2DBoundingSizeRelativeToCFrame (copy), IPo (copy), DQI (copy)
 				local State = self.store:getState()
 				local CurrentCharacter = State.AvatarExperience.AvatarScene.Character.CurrentCharacter
 				
@@ -300669,7 +300669,7 @@ return table.freeze({
 				local NewSine = math.sin(HalfFieldsOfView2 + CameraOffsetAngles2) * math.sqrt(ScaledTangent * ScaledTangent + Negated * Negated) - CameraOrigin.Y + 0.01
 				local Model2DBoundingSizeRelativeToCFrameRatio = calculateModel2DBoundingSizeRelativeToCFrame(CurrentCharacter, ScaledRotationCFrame, State.AvatarExperience.AvatarEditor.Character.EquippedAssets) / 2
 				
-				if IPn() then
+				if IPo() then
 					if Model2DBoundingSizeRelativeToCFrameRatio.X < 0 then
 						DQI("(Avatar Experience) characterHalf2DBoundingSize.X = " .. Model2DBoundingSizeRelativeToCFrameRatio.X)
 					end
@@ -300955,15 +300955,15 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iPk()
+		function Tbl1.iPl()
 			-- upvalues: Tbl1 (ref)
 			local RunService = game:GetService("RunService")
 			local TweenService = game:GetService("TweenService")
 			local _ = Tbl1.resolveChunk("bundled").loadModule("eiP")
 			local FQU = Tbl1.resolveChunk("bundled").loadModule("fQU")
-			local IPl = Tbl1.loadModule("iPl")
-			local FRI = Tbl1.loadModule("fRI")
 			local IPm = Tbl1.loadModule("iPm")
+			local FRI = Tbl1.loadModule("fRI")
+			local IPn = Tbl1.loadModule("iPn")
 			local Ejc = Tbl1.resolveChunk("bundled").loadModule("ejc")
 			local FFlagEnableSplitPaneAvatarOverlay = Tbl1.resolveChunk("bundled").loadModule("vT").FFlagEnableSplitPaneAvatarOverlay
 			local FFlagAXPauseSceneWhenSplitPaneCollapsed = Tbl1.resolveChunk("bundled").loadModule("vT").FFlagAXPauseSceneWhenSplitPaneCollapsed
@@ -301159,15 +301159,15 @@ return table.freeze({
 			end
 			
 			function Module.new(Store, AvatarExperienceAnalytics, AvatarRoute, Events, p676)
-				-- upvalues: Module (copy), IPm (copy), IPl (copy), FFlagEnableSplitPaneAvatarOverlay (copy), SplitPaneStore (copy)
+				-- upvalues: Module (copy), IPn (copy), IPm (copy), FFlagEnableSplitPaneAvatarOverlay (copy), SplitPaneStore (copy)
 				local t = {}
 				setmetatable(t, Module)
 				t.cameraManager = nil
 				t.ppeCameraManager = nil
 				
 				if p676 then
-					t.cameraManager = IPm.new(Store, AvatarRoute, Events)
-					t.ppeCameraManager = IPl.new(Store, AvatarRoute)
+					t.cameraManager = IPn.new(Store, AvatarRoute, Events)
+					t.ppeCameraManager = IPm.new(Store, AvatarRoute)
 				end
 				t.store = Store
 				t.avatarExperienceAnalytics = AvatarExperienceAnalytics
@@ -301254,7 +301254,7 @@ return table.freeze({
 			return game:DefineFastFlag("AXSaveManagerRequireAvatarData", false)
 		end
 		
-		function Tbl1.iPo()
+		function Tbl1.iPp()
 			-- upvalues: Tbl1 (ref)
 			local AvatarEditorService = game:GetService("AvatarEditorService")
 			local CryoModule = require(game:GetService("CorePackages").Packages.Cryo)
@@ -301277,8 +301277,8 @@ return table.freeze({
 			local Ejc1 = Tbl1.resolveChunk("bundled").loadModule("ejc")
 			local Eiu = Tbl1.resolveChunk("bundled").loadModule("eiu")
 			local SendAXCounterV2Function = Ejj.sendAXCounterV2
-			local IPp = Tbl1.loadModule("AXRefreshThumbnailsOnLocalSave")
-			local IPq = Tbl1.loadModule("AXSaveManagerRequireAvatarData")
+			local IPq = Tbl1.loadModule("AXRefreshThumbnailsOnLocalSave")
+			local IPr = Tbl1.loadModule("AXSaveManagerRequireAvatarData")
 			local FFlagAXBackgroundsPersistence = Tbl1.resolveChunk("bundled").loadModule("eiB").FFlagAXBackgroundsPersistence
 			local FFlagAXSaveManagerOutsideAX = Tbl1.resolveChunk("bundled").loadModule("vT").FFlagAXSaveManagerOutsideAX
 			local EiE = Tbl1.resolveChunk("bundled").loadModule("eiE")
@@ -301375,8 +301375,8 @@ return table.freeze({
 			end
 			
 			function Module:update(p676, p677)
-				-- upvalues: IPq (copy), HwJ (copy), EiE (copy), FFlagAXTimeoutAcknowledgementGating (copy), FFlagAXBackgroundsPersistence (copy)
-				if IPq then
+				-- upvalues: IPr (copy), HwJ (copy), EiE (copy), FFlagAXTimeoutAcknowledgementGating (copy), FFlagAXBackgroundsPersistence (copy)
+				if IPr then
 					if not HwJ(p676) then return end
 					if not HwJ(p677) then
 						self:setLastSavedVariables()
@@ -301483,14 +301483,14 @@ return table.freeze({
 			end
 			
 			function Module:refreshAvatarThumbnails()
-				-- upvalues: IPp (copy), AvatarEditorService (copy)
-				if IPp and game:GetEngineFeature("AvatarEditorServiceRefreshAvatarThumbnailEnabled") then
+				-- upvalues: IPq (copy), AvatarEditorService (copy)
+				if IPq and game:GetEngineFeature("AvatarEditorServiceRefreshAvatarThumbnailEnabled") then
 					AvatarEditorService:refreshAvatarThumbnails({ "AvatarHeadShot", "AvatarBust", "Avatar" })
 				end
 			end
 			
 			function Module:persistProfileConfiguration(BackgroundAssetId)
-				-- upvalues: FFlagAXAvatarEditorServiceTelemetryV2 (copy), ReportAvatarEditorServiceCounterFunction (copy), AVATAREDITORSERVICEEVENTS (copy), AVATAREDITORSERVICECOUNTERSTATUS (copy), AvatarEditorService (copy), FFlagAXDeprecateAvatarEditorServiceTelemetryV1 (copy), ReportAvatarEventCounterNoAnalyticsArgumentFunction (copy), Ejc1 (copy), IPp (copy)
+				-- upvalues: FFlagAXAvatarEditorServiceTelemetryV2 (copy), ReportAvatarEditorServiceCounterFunction (copy), AVATAREDITORSERVICEEVENTS (copy), AVATAREDITORSERVICECOUNTERSTATUS (copy), AvatarEditorService (copy), FFlagAXDeprecateAvatarEditorServiceTelemetryV1 (copy), ReportAvatarEventCounterNoAnalyticsArgumentFunction (copy), Ejc1 (copy), IPq (copy)
 				local config = { BackgroundAssetId = BackgroundAssetId }
 				
 				if FFlagAXAvatarEditorServiceTelemetryV2 then
@@ -301519,7 +301519,7 @@ return table.freeze({
 					end
 					self.lastSavedBackgroundAssetId = BackgroundAssetId
 					
-					if IPp then
+					if IPq then
 						self:refreshAvatarThumbnails()
 						
 						return
@@ -301535,7 +301535,7 @@ return table.freeze({
 			end
 			
 			function Module:save(p676, p677)
-				-- upvalues: SendAXCounterV2Function (copy), Ejc (copy), AvatarEditorTimeBetweenSaves (copy), RemoveSaveDelayFunction (copy), IPq (copy), HwJ (copy), FFlagAXBackgroundsPersistence (copy), EiE (copy), FRy (copy), FFlagAXSpawnEffectSaveRoundTrip (copy), FFlagAXAvatarEditorServiceTelemetryV2 (copy), ReportAvatarEditorServiceCounterFunction (copy), AVATAREDITORSERVICEEVENTS (copy), AVATAREDITORSERVICECOUNTERSTATUS (copy), AvatarEditorService (copy), FFlagAXDeprecateAvatarEditorServiceTelemetryV1 (copy), ReportAvatarEventCounterNoAnalyticsArgumentFunction (copy), Ejc1 (copy), removeInvalidAssetsWithHumanoidDescription (copy), IPp (copy), Eiu (copy)
+				-- upvalues: SendAXCounterV2Function (copy), Ejc (copy), AvatarEditorTimeBetweenSaves (copy), RemoveSaveDelayFunction (copy), IPr (copy), HwJ (copy), FFlagAXBackgroundsPersistence (copy), EiE (copy), FRy (copy), FFlagAXSpawnEffectSaveRoundTrip (copy), FFlagAXAvatarEditorServiceTelemetryV2 (copy), ReportAvatarEditorServiceCounterFunction (copy), AVATAREDITORSERVICEEVENTS (copy), AVATAREDITORSERVICECOUNTERSTATUS (copy), AvatarEditorService (copy), FFlagAXDeprecateAvatarEditorServiceTelemetryV1 (copy), ReportAvatarEventCounterNoAnalyticsArgumentFunction (copy), Ejc1 (copy), removeInvalidAssetsWithHumanoidDescription (copy), IPq (copy), Eiu (copy)
 				self.saving = true
 				SendAXCounterV2Function(Ejc.Counter.SaveManager.Attempt, {
 					skipWait = tostring(p676),
@@ -301543,7 +301543,7 @@ return table.freeze({
 					timeBetweenSaves = tostring(AvatarEditorTimeBetweenSaves)
 				})
 				task.spawn(function()
-					-- upvalues: self (copy), p676 (copy), AvatarEditorTimeBetweenSaves (upval), RemoveSaveDelayFunction (upval), p677 (copy), IPq (upval), HwJ (upval), FFlagAXBackgroundsPersistence (upval), EiE (upval), FRy (upval), FFlagAXSpawnEffectSaveRoundTrip (upval), FFlagAXAvatarEditorServiceTelemetryV2 (upval), ReportAvatarEditorServiceCounterFunction (upval), AVATAREDITORSERVICEEVENTS (upval), AVATAREDITORSERVICECOUNTERSTATUS (upval), AvatarEditorService (upval), FFlagAXDeprecateAvatarEditorServiceTelemetryV1 (upval), ReportAvatarEventCounterNoAnalyticsArgumentFunction (upval), Ejc1 (upval), SendAXCounterV2Function (upval), Ejc (upval), removeInvalidAssetsWithHumanoidDescription (upval), IPp (upval), Eiu (upval)
+					-- upvalues: self (copy), p676 (copy), AvatarEditorTimeBetweenSaves (upval), RemoveSaveDelayFunction (upval), p677 (copy), IPr (upval), HwJ (upval), FFlagAXBackgroundsPersistence (upval), EiE (upval), FRy (upval), FFlagAXSpawnEffectSaveRoundTrip (upval), FFlagAXAvatarEditorServiceTelemetryV2 (upval), ReportAvatarEditorServiceCounterFunction (upval), AVATAREDITORSERVICEEVENTS (upval), AVATAREDITORSERVICECOUNTERSTATUS (upval), AvatarEditorService (upval), FFlagAXDeprecateAvatarEditorServiceTelemetryV1 (upval), ReportAvatarEventCounterNoAnalyticsArgumentFunction (upval), Ejc1 (upval), SendAXCounterV2Function (upval), Ejc (upval), removeInvalidAssetsWithHumanoidDescription (upval), IPq (upval), Eiu (upval)
 					local Elapsed = tick() - self.timeOfLastSave
 					
 					if p676 then
@@ -301563,7 +301563,7 @@ return table.freeze({
 						wait(AvatarEditorTimeBetweenSaves)
 						self.store:dispatch(RemoveSaveDelayFunction())
 					end
-					if IPq and not HwJ(self.store:getState()) then
+					if IPr and not HwJ(self.store:getState()) then
 						self.saving = false
 						
 						return
@@ -301617,7 +301617,7 @@ return table.freeze({
 					end
 					local HumanoidRigTypeEntry = Enum.HumanoidRigType[AvatarType]
 					task.spawn(function()
-						-- upvalues: config (copy), EquippedAssets (copy), FFlagAXAvatarEditorServiceTelemetryV2 (upval), ReportAvatarEditorServiceCounterFunction (upval), AVATAREDITORSERVICEEVENTS (upval), AVATAREDITORSERVICECOUNTERSTATUS (upval), AvatarEditorService (upval), HumanoidDescriptionFromState (copy), HumanoidRigTypeEntry (copy), FFlagAXDeprecateAvatarEditorServiceTelemetryV1 (upval), ReportAvatarEventCounterNoAnalyticsArgumentFunction (upval), Ejc1 (upval), SendAXCounterV2Function (upval), Ejc (upval), BodyColor3s (copy), self (upval), AvatarType (copy), AvatarScales (copy), removeInvalidAssetsWithHumanoidDescription (upval), SlotInfo (copy), IPp (upval), EiE (upval), Eiu (upval)
+						-- upvalues: config (copy), EquippedAssets (copy), FFlagAXAvatarEditorServiceTelemetryV2 (upval), ReportAvatarEditorServiceCounterFunction (upval), AVATAREDITORSERVICEEVENTS (upval), AVATAREDITORSERVICECOUNTERSTATUS (upval), AvatarEditorService (upval), HumanoidDescriptionFromState (copy), HumanoidRigTypeEntry (copy), FFlagAXDeprecateAvatarEditorServiceTelemetryV1 (upval), ReportAvatarEventCounterNoAnalyticsArgumentFunction (upval), Ejc1 (upval), SendAXCounterV2Function (upval), Ejc (upval), BodyColor3s (copy), self (upval), AvatarType (copy), AvatarScales (copy), removeInvalidAssetsWithHumanoidDescription (upval), SlotInfo (copy), IPq (upval), EiE (upval), Eiu (upval)
 						local Number: number? = 0
 						
 						if config.Assets then
@@ -301685,7 +301685,7 @@ return table.freeze({
 								self.characterUpdated = true
 								self.characterEquipped = true
 							end
-							if IPp and self.characterUpdated then
+							if IPq and self.characterUpdated then
 								self:refreshAvatarThumbnails()
 							end
 							SendAXCounterV2Function(Ejc.Counter.SaveManager.Success)
@@ -301724,7 +301724,7 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iPs()
+		function Tbl1.iPt()
 			-- upvalues: Tbl1 (ref)
 			local SetCurrentCharacterFunction = Tbl1.resolveChunk("bundled").loadModule("ecu").Actions.SetCurrentCharacter
 			
@@ -301737,7 +301737,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPv()
+		function Tbl1.iPw()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.resolveChunk("bundled").loadModule("ect")
 			local FQU = Tbl1.resolveChunk("bundled").loadModule("fQU")
@@ -301748,11 +301748,11 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPu()
+		function Tbl1.iPv()
 			-- upvalues: Tbl1 (ref)
 			local EmoteUtility = require(game:GetService("CorePackages").Packages.Thumbnailing).EmoteUtility
 			local Eql = Tbl1.resolveChunk("bundled").loadModule("eql")
-			local IPv = Tbl1.loadModule("iPv")
+			local IPw = Tbl1.loadModule("iPw")
 			local FQU = Tbl1.resolveChunk("bundled").loadModule("fQU")
 			local _ = Tbl1.loadModule("hnr")
 			local Eqi = Tbl1.resolveChunk("bundled").loadModule("eqi")
@@ -301769,7 +301769,7 @@ return table.freeze({
 			
 			return {
 				getDidSomethingRequiringPPEPoseAdjustment = function(p676, p677, p678): boolean
-					-- upvalues: Eql (copy), IPv (copy)
+					-- upvalues: Eql (copy), IPw (copy)
 					if p676.AvatarExperience.AvatarScene.Character.CharacterModelVersion ~= p677.AvatarExperience.AvatarScene.Character.CharacterModelVersion then
 						return true
 					end
@@ -301778,13 +301778,13 @@ return table.freeze({
 					
 					if FinalPageViewMode ~= FinalPageViewMode1 then
 						if FinalPageViewMode == Eql.Closeup and FinalPageViewMode1 == Eql.FullBody then
-							if IPv(p677) and not (if p678 then p678:getEquippedToolModel() ~= nil else false) then
+							if IPw(p677) and not (if p678 then p678:getEquippedToolModel() ~= nil else false) then
 								return false
 							else
 								return true
 							end
 						elseif FinalPageViewMode == Eql.FullBody and FinalPageViewMode1 == Eql.Closeup then
-							if IPv(p677) and (if p678 then p678:getEquippedToolModel() ~= nil else false) then
+							if IPw(p677) and (if p678 then p678:getEquippedToolModel() ~= nil else false) then
 								return false
 							else
 								return true
@@ -301876,7 +301876,7 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iPx()
+		function Tbl1.iPy()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.resolveChunk("bundled").loadModule("ect")
 			local Ejc = Tbl1.resolveChunk("bundled").loadModule("ejc")
@@ -301904,7 +301904,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPy()
+		function Tbl1.iPz()
 			-- upvalues: Tbl1 (ref)
 			local CryoModule = require(game:GetService("CorePackages").Packages.Cryo)
 			local Ejc = Tbl1.resolveChunk("bundled").loadModule("ejc")
@@ -301930,19 +301930,19 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPw()
+		function Tbl1.iPx()
 			-- upvalues: Tbl1 (ref)
 			local _ = Tbl1.resolveChunk("bundled").loadModule("ect")
-			local IPx = Tbl1.loadModule("iPx")
 			local IPy = Tbl1.loadModule("iPy")
+			local IPz = Tbl1.loadModule("iPz")
 			
 			return function(p676)
-				-- upvalues: IPx (copy), IPy (copy)
-				return if IPx(p676) then true else IPy(p676)
+				-- upvalues: IPy (copy), IPz (copy)
+				return if IPy(p676) then true else IPz(p676)
 			end
 		end
 		
-		function Tbl1.iPz()
+		function Tbl1.iPA()
 			-- upvalues: Tbl1 (ref)
 			local Hnu = Tbl1.loadModule("hnu")
 			local Ejc = Tbl1.resolveChunk("bundled").loadModule("ejc")
@@ -301954,14 +301954,14 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPt()
+		function Tbl1.iPu()
 			-- upvalues: Tbl1 (ref)
 			local InsertService = game:GetService("InsertService")
 			local ContentProvider = game:GetService("ContentProvider")
 			local CorePackages = game:GetService("CorePackages")
 			local FaceAnimatorService = game:GetService("FaceAnimatorService")
 			local Logging = Tbl1.resolveChunk("bundled").loadModule("ckb").Logging
-			local IPu = Tbl1.loadModule("iPu")
+			local IPv = Tbl1.loadModule("iPv")
 			local Hno = Tbl1.loadModule("hno")
 			local Eku = Tbl1.resolveChunk("bundled").loadModule("eku")
 			local Ejc = Tbl1.resolveChunk("bundled").loadModule("ejc")
@@ -301974,11 +301974,11 @@ return table.freeze({
 			local FQU1 = Tbl1.resolveChunk("bundled").loadModule("fQU")
 			local _ = Tbl1.resolveChunk("bundled").loadModule("ect")
 			local DashModule = require(CorePackages.Packages.Dash)
-			local IPw = Tbl1.loadModule("iPw")
-			local IPv = Tbl1.loadModule("iPv")
-			local Hnv: (any) -> any = Tbl1.loadModule("hnv")
 			local IPx = Tbl1.loadModule("iPx")
-			local IPz = Tbl1.loadModule("iPz")
+			local IPw = Tbl1.loadModule("iPw")
+			local Hnv: (any) -> any = Tbl1.loadModule("hnv")
+			local IPy = Tbl1.loadModule("iPy")
+			local IPA = Tbl1.loadModule("iPA")
 			local Hnt = Tbl1.loadModule("hnt")
 			local Eql = Tbl1.resolveChunk("bundled").loadModule("eql")
 			local AvatarScreen = Tbl1.resolveChunk("bundled").loadModule("eiP").Enums.AvatarScreen
@@ -302099,7 +302099,7 @@ return table.freeze({
 			end
 			
 			function Module:updateAvatarRoute(AvatarRoute, p676)
-				-- upvalues: FFlagAXSkipAnimationUpdateWhenSceneStopped (copy), FQU (copy), Hno (copy), IPu (copy)
+				-- upvalues: FFlagAXSkipAnimationUpdateWhenSceneStopped (copy), FQU (copy), Hno (copy), IPv (copy)
 				self.avatarRoute = AvatarRoute
 				
 				if not FFlagAXSkipAnimationUpdateWhenSceneStopped or self.started then
@@ -302114,7 +302114,7 @@ return table.freeze({
 				
 				if Hno.getDidMoveOutOfPPE(FQU.routeIsProfilePictureEditor(p676), FQU.routeIsProfilePictureEditor(AvatarRoute), AvatarRoute.isVisible) then
 					local CurrentCharacter = self.store:getState().AvatarExperience.AvatarScene.Character.CurrentCharacter
-					IPu.undoOldProfilePictureEditorPose(self.store, CurrentCharacter, (Hno.getHumanoidFromCharacter(CurrentCharacter)))
+					IPv.undoOldProfilePictureEditorPose(self.store, CurrentCharacter, (Hno.getHumanoidFromCharacter(CurrentCharacter)))
 				end
 			end
 			
@@ -302288,7 +302288,7 @@ return table.freeze({
 			end
 			
 			function Module:createStateDigest(p680, EditProfileImageAvatarRoute)
-				-- upvalues: FQU (copy), Hno (copy), Ejc (copy), AvatarScreen (copy), EkG (copy), FFlagAXPhotoboothMomentsTryOnEmotes (copy), Hnv (ref), Eku (copy), IPw (copy), Eql (copy), Ejg (copy), FRa (copy), IPv (copy)
+				-- upvalues: FQU (copy), Hno (copy), Ejc (copy), AvatarScreen (copy), EkG (copy), FFlagAXPhotoboothMomentsTryOnEmotes (copy), Hnv (ref), Eku (copy), IPx (copy), Eql (copy), Ejg (copy), FRa (copy), IPw (copy)
 				local Name = EditProfileImageAvatarRoute.opaque.name
 				local CategoryInfoFromState = FQU.getCategoryInfoFromState(p680, EditProfileImageAvatarRoute)
 				local AllowsTryingEmotesOrAnimations, AllowsTryingEmotesOrAnimations2 = Hno.getAllowsTryingEmotesOrAnimations(p680, EditProfileImageAvatarRoute)
@@ -302299,7 +302299,7 @@ return table.freeze({
 				end
 				local IsNameMatch1: boolean = CategoryInfoFromState.PageType == Ejc.PageType.Animation and Name == AvatarScreen.AvatarEditor
 				local IsNameMatch2 = Name == AvatarScreen.AdjustAccessoryView
-				local IPwResult = (if FFlagAXPhotoboothMomentsTryOnEmotes then Hnv(p680) else p680.AvatarExperience.AvatarEditor.Character.AvatarType) ~= Eku.AvatarType.R6 and IPw(p680)
+				local IPxResult = (if FFlagAXPhotoboothMomentsTryOnEmotes then Hnv(p680) else p680.AvatarExperience.AvatarEditor.Character.AvatarType) ~= Eku.AvatarType.R6 and IPx(p680)
 				local RouteIsProfilePictureEditorResult = FQU.routeIsProfilePictureEditor(EditProfileImageAvatarRoute)
 				local IsFinalPageViewModeMatch: boolean = RouteIsProfilePictureEditorResult and Name == AvatarScreen.ProfilePictureEditorFinal and p680.AvatarExperience.ProfilePictureEditor.FinalPageViewMode.finalPageViewMode == Eql.FullBody or false
 				local HasTool = false
@@ -302314,7 +302314,7 @@ return table.freeze({
 				return {
 					isInPPE = RouteIsProfilePictureEditorResult,
 					isInAX = EditProfileImageAvatarRoute.isVisible,
-					toolEquipped = IPv(p680),
+					toolEquipped = IPw(p680),
 					curCategoryInfo = CategoryInfoFromState,
 					isAvatarBackground = FQU.isAvatarBackground(EditProfileImageAvatarRoute.current.name),
 					pageAllowsForTryingOnEmotes = AllowsTryingEmotesOrAnimations,
@@ -302323,7 +302323,7 @@ return table.freeze({
 					pageIsEditorEmotes = IsNameMatch,
 					pageIsEditorAnimations = IsNameMatch1,
 					excludeIdleAnimation = IsNameMatch2,
-					shouldPlayMoodAnimations = IPwResult,
+					shouldPlayMoodAnimations = IPxResult,
 					canPlayCameraBasedMoodAnimation = if TestVariable then CanPlayCameraBasedMoodAnimation else nil,
 					receivedOutfitInfo = if TestVariable then CanPlayCameraBasedMoodAnimation2 else nil,
 					ppeFinalPageFullView = IsFinalPageViewModeMatch,
@@ -302333,17 +302333,17 @@ return table.freeze({
 			end
 			
 			function Module:getAssetIdsToLoad(StateDigest, p680)
-				-- upvalues: IPu (copy), IPx (copy), FQU1 (copy)
+				-- upvalues: IPv (copy), IPy (copy), FQU1 (copy)
 				if StateDigest.isInPPE then
-					return IPu.getAssetIdsToLoad(p680, StateDigest.shouldPlayMoodAnimations)
+					return IPv.getAssetIdsToLoad(p680, StateDigest.shouldPlayMoodAnimations)
 				end
 				local t = {}
 				
 				if StateDigest.shouldPlayMoodAnimations then
-					local IPxResult = IPx(p680)
+					local IPyResult = IPy(p680)
 					
-					if IPxResult then
-						t.moodAssetId = IPxResult
+					if IPyResult then
+						t.moodAssetId = IPyResult
 					else
 						t.moodAssetId = FQU1.getEquippedMoodAssetId(p680)
 					end
@@ -302405,7 +302405,7 @@ return table.freeze({
 			end
 			
 			function Module:getTryOnMainBodyAssetId(StateDigest, p681)
-				-- upvalues: Hnt (copy), AssetTypeIdStrings (copy), IPz (copy)
+				-- upvalues: Hnt (copy), AssetTypeIdStrings (copy), IPA (copy)
 				local TryOn = p681.AvatarExperience.AvatarScene.TryOn
 				local OutfitTryOn = p681.AvatarExperience.AvatarScene.OutfitTryOn
 				
@@ -302426,9 +302426,9 @@ return table.freeze({
 				if StateDigest.pageAllowsForTryingOnAnimations and TryOn.AnimationPreview and TryOn.AnimationPreviewAssetTypeIdString ~= AssetTypeIdStrings.EmoteAnimation then
 					return TryOn.AnimationPreview
 				else
-					local IPzResult = IPz(p681)
+					local IPAResult = IPA(p681)
 					
-					return if IPzResult then IPzResult else nil
+					return if IPAResult then IPAResult else nil
 				end
 			end
 			
@@ -302443,16 +302443,16 @@ return table.freeze({
 			end
 			
 			function Module.makeLoadAssetsPromise(p682, StateDigest, AssetIdsToLoad)
-				-- upvalues: PromiseModule (copy), IPu (copy), Hno (copy), DashModule (copy), ContentProvider (copy)
+				-- upvalues: PromiseModule (copy), IPv (copy), Hno (copy), DashModule (copy), ContentProvider (copy)
 				return PromiseModule.new(function(Callback1: (any) -> (), _, Callback: (any) -> ())
-					-- upvalues: IPu (upval), p682 (copy), StateDigest (copy), AssetIdsToLoad (copy), Hno (upval), DashModule (upval), ContentProvider (upval)
+					-- upvalues: IPv (upval), p682 (copy), StateDigest (copy), AssetIdsToLoad (copy), Hno (upval), DashModule (upval), ContentProvider (upval)
 					Callback(function()
-						-- upvalues: IPu (upval), p682 (upval)
-						IPu.maybeNoteLoadingFinished(p682.store)
+						-- upvalues: IPv (upval), p682 (upval)
+						IPv.maybeNoteLoadingFinished(p682.store)
 					end)
 					
 					if StateDigest.isInPPE then
-						Callback1(IPu.makeLoadedAssets(p682.store, StateDigest, AssetIdsToLoad))
+						Callback1(IPv.makeLoadedAssets(p682.store, StateDigest, AssetIdsToLoad))
 						
 						return
 					end
@@ -302480,7 +302480,7 @@ return table.freeze({
 			end
 			
 			function Module:playLoadedAssets(StateDigest, AssetIdsToLoad, CurrentLoadedAssets)
-				-- upvalues: FFlagAXPauseSceneWhenSplitPaneCollapsed (copy), Hno (copy), IPu (copy), Ejg (copy), FRa (copy)
+				-- upvalues: FFlagAXPauseSceneWhenSplitPaneCollapsed (copy), Hno (copy), IPv (copy), Ejg (copy), FRa (copy)
 				if self.unresolvedStateTransitions.didUpdateCharacter then
 					self:cleanupAllAnimationTracks()
 					self.unresolvedStateTransitions.didUpdateCharacter = false
@@ -302495,7 +302495,7 @@ return table.freeze({
 				end
 				if self.unresolvedStateTransitions.didMoveOutOfPPE then
 					local CurrentCharacter = self.store:getState().AvatarExperience.AvatarScene.Character.CurrentCharacter
-					IPu.undoOldProfilePictureEditorPose(self.store, CurrentCharacter, (Hno.getHumanoidFromCharacter(CurrentCharacter)))
+					IPv.undoOldProfilePictureEditorPose(self.store, CurrentCharacter, (Hno.getHumanoidFromCharacter(CurrentCharacter)))
 				end
 				self.unresolvedStateTransitions.didMoveOutOfPPE = false
 				self:updateToolAnimation(StateDigest)
@@ -302536,9 +302536,9 @@ return table.freeze({
 			end
 			
 			function Module.maybeProceedWithPPEPosing(p682)
-				-- upvalues: Hno (copy), IPu (copy)
+				-- upvalues: Hno (copy), IPv (copy)
 				local function maybeProceedWithPPEPosingInner()
-					-- upvalues: p682 (copy), Hno (upval), IPu (upval)
+					-- upvalues: p682 (copy), Hno (upval), IPv (upval)
 					if not p682.currentStateDigest.isInPPE then return end
 					if not p682.currentStateDigest.isInAX then return end
 					if p682.loadAssetsPromise then return end
@@ -302549,7 +302549,7 @@ return table.freeze({
 						local HumanoidFromCharacter = Hno.getHumanoidFromCharacter(CurrentCharacter)
 						
 						if HumanoidFromCharacter then
-							IPu.applyNewProfilePictureEditorPose(p682.store, CurrentCharacter, HumanoidFromCharacter, p682.currentLoadedAssets.keyframesForPose)
+							IPv.applyNewProfilePictureEditorPose(p682.store, CurrentCharacter, HumanoidFromCharacter, p682.currentLoadedAssets.keyframesForPose)
 						end
 					end
 				end
@@ -303097,7 +303097,7 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iPA()
+		function Tbl1.iPB()
 			-- upvalues: Tbl1 (ref)
 			local Ejc = Tbl1.resolveChunk("bundled").loadModule("ejc")
 			local FQU = Tbl1.resolveChunk("bundled").loadModule("fQU")
@@ -303688,7 +303688,7 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iPB()
+		function Tbl1.iPC()
 			-- upvalues: Tbl1 (ref)
 			local InsertService = game:GetService("InsertService")
 			local AvatarScreen = Tbl1.resolveChunk("bundled").loadModule("eiP").Enums.AvatarScreen
@@ -303937,7 +303937,7 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iPD()
+		function Tbl1.iPE()
 			local UserInputService = game:GetService("UserInputService")
 			
 			return function(p691, Text: string, p692)
@@ -303959,14 +303959,14 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPC()
+		function Tbl1.iPD()
 			-- upvalues: Tbl1 (ref)
 			local Players = game:GetService("Players")
 			local ReplicatedStorage = game:GetService("ReplicatedStorage")
 			local IsVRAppBuildFunction = Tbl1.resolveChunk("bundled").loadModule("ckb").IsVRAppBuild
 			local PromiseModule = require(game:GetService("CorePackages").Packages.Promise)
 			local Eku = Tbl1.resolveChunk("bundled").loadModule("eku")
-			local IPD = Tbl1.loadModule("iPD")
+			local IPE = Tbl1.loadModule("iPE")
 			local Eiw = Tbl1.resolveChunk("bundled").loadModule("eiw")
 			local Eix = Tbl1.resolveChunk("bundled").loadModule("eix")
 			local IsSpatialFunction = Tbl1.resolveChunk("bundled").loadModule("ckb").isSpatial
@@ -304144,9 +304144,9 @@ return table.freeze({
 			end
 			
 			function Module._doSimpleUpdateR15(p691, Humanoid)
-				-- upvalues: PromiseModule (copy), IPD (copy)
+				-- upvalues: PromiseModule (copy), IPE (copy)
 				return PromiseModule.new(function(Callback: (any, any) -> (), _)
-					-- upvalues: p691 (copy), Humanoid (copy), IPD (upval)
+					-- upvalues: p691 (copy), Humanoid (copy), IPE (upval)
 					local CurrentTime = tick()
 					
 					if p691.mockApplyDescription then
@@ -304154,7 +304154,7 @@ return table.freeze({
 					else
 						p691.r15current.Humanoid:ApplyDescriptionAsync(Humanoid)
 					end
-					IPD(p691.analytics, "AXCharacterStandardUpdateTimer", (tick() - CurrentTime) * 1000)
+					IPE(p691.analytics, "AXCharacterStandardUpdateTimer", (tick() - CurrentTime) * 1000)
 					Callback(p691.r15current, p691:_stillWaitingOnLCUpdates())
 				end)
 			end
@@ -304196,7 +304196,7 @@ return table.freeze({
 			end
 			
 			function Module:_completeUpdate(CurrentTime, p691)
-				-- upvalues: _CFrame1 (ref), ReplicatedStorage (copy), FFlagAXUseSignalsForApplyingLayeredClothing (copy), GetApplyingLayeredClothingStore (copy), Eix (copy), IPD (copy)
+				-- upvalues: _CFrame1 (ref), ReplicatedStorage (copy), FFlagAXUseSignalsForApplyingLayeredClothing (copy), GetApplyingLayeredClothingStore (copy), Eix (copy), IPE (copy)
 				self.r15offScreen.HumanoidRootPart.CFrame = self.r15current.HumanoidRootPart.CFrame
 				self.characterMover:cancelCurrentTween()
 				self.r15current.HumanoidRootPart.CFrame = _CFrame1
@@ -304213,9 +304213,9 @@ return table.freeze({
 				local ScaledCurrentTime = (tick() - CurrentTime) * 1000
 				
 				if p691 then
-					IPD(self.analytics, "AXCharacterLayeredUpdateTimer", ScaledCurrentTime)
+					IPE(self.analytics, "AXCharacterLayeredUpdateTimer", ScaledCurrentTime)
 				else
-					IPD(self.analytics, "AXCharacterStandardUpdateTimer", ScaledCurrentTime)
+					IPE(self.analytics, "AXCharacterStandardUpdateTimer", ScaledCurrentTime)
 				end
 				return self.r15current, self:_stillWaitingOnLCUpdates()
 			end
@@ -304354,7 +304354,7 @@ return table.freeze({
 			return game:DefineFastFlag("AXNilGuardCharacterManager", false)
 		end
 		
-		function Tbl1.iPF()
+		function Tbl1.iPG()
 			-- upvalues: Tbl1 (ref)
 			local DQI = Tbl1.resolveChunk("bundled").loadModule("dQI")
 			local SendAXCounterV2Function = Tbl1.resolveChunk("bundled").loadModule("ejj").sendAXCounterV2
@@ -304371,7 +304371,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPr()
+		function Tbl1.iPs()
 			-- upvalues: Tbl1 (ref)
 			local AvatarEditorService = game:GetService("AvatarEditorService")
 			local CorePackages = game:GetService("CorePackages")
@@ -304397,16 +304397,16 @@ return table.freeze({
 			local Ecu = Tbl1.resolveChunk("bundled").loadModule("ecu")
 			local SetCurrentCharacterFunction = Ecu.Actions.SetCurrentCharacter
 			local AssetTypeToAssetCategory = Ecu.Constants.AssetTypeToAssetCategory
-			local IPs = Tbl1.loadModule("iPs")
+			local IPt = Tbl1.loadModule("iPt")
 			local Eio = Tbl1.resolveChunk("bundled").loadModule("eio")
 			local DQC = Tbl1.resolveChunk("bundled").loadModule("dQC")
 			local Eiq = Tbl1.resolveChunk("bundled").loadModule("eiq")
 			local Eis = Tbl1.resolveChunk("bundled").loadModule("eis")
 			local EiA = Tbl1.resolveChunk("bundled").loadModule("eiA")
-			local IPt = Tbl1.loadModule("iPt")
-			local IPA = Tbl1.loadModule("iPA")
+			local IPu = Tbl1.loadModule("iPu")
 			local IPB = Tbl1.loadModule("iPB")
 			local IPC = Tbl1.loadModule("iPC")
+			local IPD = Tbl1.loadModule("iPD")
 			local HwJ = Tbl1.loadModule("hwJ")
 			local HdR = Tbl1.loadModule("hdR")
 			local HdM = Tbl1.loadModule("hdM")
@@ -304431,8 +304431,8 @@ return table.freeze({
 			local Ejc1 = Tbl1.resolveChunk("bundled").loadModule("ejc")
 			local ASSETTYPEIDSTRINGTOMAKEUPTYPE = EiE.Constants.ASSET_TYPE_ID_STRING_TO_MAKEUP_TYPE
 			local HdO = Tbl1.loadModule("FixCharacterManagerValueConversionWarning")
-			local IPE = Tbl1.loadModule("AXNilGuardCharacterManager")
-			local IPF = Tbl1.loadModule("iPF")
+			local IPF = Tbl1.loadModule("AXNilGuardCharacterManager")
+			local IPG = Tbl1.loadModule("iPG")
 			local FFlagAXCatalogMakeupSupport = EiB.FFlagAXCatalogMakeupSupport
 			local FFlagEnableHeadShapeForCharacterManager = EiB.FFlagEnableHeadShapeForCharacterManager
 			local FFlagFixHeadShapeColorSlider = EiB.FFlagFixHeadShapeColorSlider
@@ -304492,7 +304492,7 @@ return table.freeze({
 			end
 			
 			function Module.new(Store, Networking, Analytics, p691, p692, CharacterManagerEvents, CharacterManagerCallbacks, CatalogAnalytics, p693)
-				-- upvalues: Module (copy), IPC (copy), IPs (copy), Eio (copy), IPt (copy), FFlagAXSpawnEffectPreview (copy), IPA (copy), IPB (copy), IsVRAppBuildFunction (copy)
+				-- upvalues: Module (copy), IPD (copy), IPt (copy), Eio (copy), IPu (copy), FFlagAXSpawnEffectPreview (copy), IPB (copy), IPC (copy), IsVRAppBuildFunction (copy)
 				local t = {}
 				setmetatable(t, Module)
 				t.startAvatarModelLoadTime = tick()
@@ -304503,9 +304503,9 @@ return table.freeze({
 				t.characterManagerEvents = CharacterManagerEvents
 				t.characterManagerCallbacks = CharacterManagerCallbacks
 				t.catalogAnalytics = CatalogAnalytics
-				t.characterModelPool = IPC.new(Store, Analytics, p692, p693)
+				t.characterModelPool = IPD.new(Store, Analytics, p692, p693)
 				t._currentCharacter = t.characterModelPool:getCurrentCharacter()
-				t.store:dispatch(IPs(t._currentCharacter))
+				t.store:dispatch(IPt(t._currentCharacter))
 				t.store:dispatch(Eio())
 				t.characterRoot = Instance.new("Folder")
 				t.characterRoot.Name = "CharacterRoot"
@@ -304518,9 +304518,9 @@ return table.freeze({
 				t.modelInitialized = false
 				t.firstCallinPPE = true
 				t.shouldUnequipAccessoriesAndMakeupBeforeTryOn = false
-				t.animationManager = IPt.new(Store, t, p691)
-				t.spawnEffectManager = if FFlagAXSpawnEffectPreview then IPA.new(Store, p691) else nil
-				t.toolManager = IPB.new(Store, t.animationManager, t)
+				t.animationManager = IPu.new(Store, t, p691)
+				t.spawnEffectManager = if FFlagAXSpawnEffectPreview then IPB.new(Store, p691) else nil
+				t.toolManager = IPC.new(Store, t.animationManager, t)
 				t.humanoidDescriptionCurrentlyEquipped = Instance.new("HumanoidDescription")
 				t.humanoidDescriptionTryOn = Instance.new("HumanoidDescription")
 				t.lastHumanoidDescriptionApplied = Instance.new("HumanoidDescription")
@@ -304566,9 +304566,9 @@ return table.freeze({
 			end
 			
 			function Module:initAvatarScalesChangedConnection()
-				-- upvalues: IPE (copy), IPF (copy), HumanoidDescriptionScaleToName (copy)
-				if IPE and (self.characterManagerEvents == nil or self.characterManagerEvents.avatarScalesChangedEvent == nil) then
-					IPF("CharacterManager_initAvatarScalesChangedConnection_characterManagerEvents")
+				-- upvalues: IPF (copy), IPG (copy), HumanoidDescriptionScaleToName (copy)
+				if IPF and (self.characterManagerEvents == nil or self.characterManagerEvents.avatarScalesChangedEvent == nil) then
+					IPG("CharacterManager_initAvatarScalesChangedConnection_characterManagerEvents")
 					
 					return
 				else
@@ -304600,9 +304600,9 @@ return table.freeze({
 			end
 			
 			function Module:initBodyColorsChangedConnection()
-				-- upvalues: IPE (copy), IPF (copy), HdM (copy), SelectHasBodyTryOnFunction (copy), FRy (copy), FFlagAXAvatarEditorServiceTelemetryV2 (copy), ReportAvatarEditorServiceCounterFunction (copy), AVATAREDITORSERVICEEVENTS (copy), AVATAREDITORSERVICECOUNTERSTATUS (copy), AvatarEditorService (copy), FFlagAXDeprecateAvatarEditorServiceTelemetryV1 (copy), ReportAvatarEventCounterNoAnalyticsArgumentFunction (copy), Ejc1 (copy), AXCheckApplyDefaultClothingErrorGuards (copy), DQI (copy)
-				if IPE and (self.characterManagerEvents == nil or self.characterManagerEvents.bodyColorsChangedEvent == nil) then
-					IPF("CharacterManager_initBodyColorsChangedConnection_characterManagerEvents")
+				-- upvalues: IPF (copy), IPG (copy), HdM (copy), SelectHasBodyTryOnFunction (copy), FRy (copy), FFlagAXAvatarEditorServiceTelemetryV2 (copy), ReportAvatarEditorServiceCounterFunction (copy), AVATAREDITORSERVICEEVENTS (copy), AVATAREDITORSERVICECOUNTERSTATUS (copy), AvatarEditorService (copy), FFlagAXDeprecateAvatarEditorServiceTelemetryV1 (copy), ReportAvatarEventCounterNoAnalyticsArgumentFunction (copy), Ejc1 (copy), AXCheckApplyDefaultClothingErrorGuards (copy), DQI (copy)
+				if IPF and (self.characterManagerEvents == nil or self.characterManagerEvents.bodyColorsChangedEvent == nil) then
+					IPG("CharacterManager_initBodyColorsChangedConnection_characterManagerEvents")
 					
 					return
 				else
@@ -304666,9 +304666,9 @@ return table.freeze({
 			end
 			
 			function Module:initAdjustmentChangedConnection()
-				-- upvalues: IPE (copy), IPF (copy), FQU (copy)
-				if IPE and (self.characterManagerEvents == nil or self.characterManagerEvents.adjustmentChangedEvent == nil) then
-					IPF("CharacterManager_initAdjustmentChangedConnection_characterManagerEvents")
+				-- upvalues: IPF (copy), IPG (copy), FQU (copy)
+				if IPF and (self.characterManagerEvents == nil or self.characterManagerEvents.adjustmentChangedEvent == nil) then
+					IPG("CharacterManager_initAdjustmentChangedConnection_characterManagerEvents")
 					
 					return
 				else
@@ -305295,23 +305295,23 @@ return table.freeze({
 			end
 			
 			function Module:applyHumanoidDescription(ShouldUpdateHumanoidDescriptionCurrentlyEquipped, ShouldUpdateHumanoidDescriptionTryOnOutfit)
-				-- upvalues: DMf (copy), isHumanoidDescriptionEmpty (copy), Eio (copy), IPs (copy), EiA (copy)
+				-- upvalues: DMf (copy), isHumanoidDescriptionEmpty (copy), Eio (copy), IPt (copy), EiA (copy)
 				DMf.assert(self.modelInitialized, "applyHumanoidDescription called before initializeModel")
 				task.spawn(function()
-					-- upvalues: self (copy), ShouldUpdateHumanoidDescriptionTryOnOutfit (copy), isHumanoidDescriptionEmpty (upval), Eio (upval), IPs (upval), EiA (upval), ShouldUpdateHumanoidDescriptionCurrentlyEquipped (copy)
+					-- upvalues: self (copy), ShouldUpdateHumanoidDescriptionTryOnOutfit (copy), isHumanoidDescriptionEmpty (upval), Eio (upval), IPt (upval), EiA (upval), ShouldUpdateHumanoidDescriptionCurrentlyEquipped (copy)
 					if not self.destroyed and self._currentCharacter:IsDescendantOf(game) then
 						local LastHumanoidDescriptionApplied = self.lastHumanoidDescriptionApplied
 						local CombineOutfitTryOnAndEquippedHumanoidDescriptionsResult = self:combineOutfitTryOnAndEquippedHumanoidDescriptions()
 						self.checkBodyColors = false
 						local IsHumanoidDescriptionEmpty = ShouldUpdateHumanoidDescriptionTryOnOutfit and isHumanoidDescriptionEmpty(self.humanoidDescriptionTryOn)
 						self.characterModelPool:maybeUpdateCharacter(CombineOutfitTryOnAndEquippedHumanoidDescriptionsResult):andThen(function(Result, p695)
-							-- upvalues: self (upval), Eio (upval), IPs (upval), EiA (upval), CombineOutfitTryOnAndEquippedHumanoidDescriptionsResult (copy), ShouldUpdateHumanoidDescriptionCurrentlyEquipped (upval), ShouldUpdateHumanoidDescriptionTryOnOutfit (upval), IsHumanoidDescriptionEmpty (copy), LastHumanoidDescriptionApplied (copy)
+							-- upvalues: self (upval), Eio (upval), IPt (upval), EiA (upval), CombineOutfitTryOnAndEquippedHumanoidDescriptionsResult (copy), ShouldUpdateHumanoidDescriptionCurrentlyEquipped (upval), ShouldUpdateHumanoidDescriptionTryOnOutfit (upval), IsHumanoidDescriptionEmpty (copy), LastHumanoidDescriptionApplied (copy)
 							self.store:dispatch(Eio())
 							
 							if Result ~= self._currentCharacter then
 								self.toolManager:unequipTool()
 								self._currentCharacter = Result
-								self.store:dispatch(IPs(self._currentCharacter))
+								self.store:dispatch(IPt(self._currentCharacter))
 								self._currentCharacter.Parent = self.characterRoot
 								self.toolManager:checkAndEquipTool()
 							end
@@ -305329,9 +305329,9 @@ return table.freeze({
 			end
 			
 			function Module:switchAvatarType(p695)
-				-- upvalues: IPs (copy), Eio (copy)
+				-- upvalues: IPt (copy), Eio (copy)
 				self._currentCharacter = self.characterModelPool:switchAvatarType(p695)
-				self.store:dispatch(IPs(self._currentCharacter))
+				self.store:dispatch(IPt(self._currentCharacter))
 				self.store:dispatch(Eio())
 				self._currentCharacter.Parent = self.characterRoot
 				self.toolManager:notifySwitchedAvatarType()
@@ -305477,7 +305477,7 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iPH()
+		function Tbl1.iPI()
 			-- upvalues: Tbl1 (ref)
 			local Workspace1 = game:GetService("Workspace")
 			local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -305727,7 +305727,7 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iPI()
+		function Tbl1.iPJ()
 			-- upvalues: Tbl1 (ref)
 			local ReplicatedStorage = game:GetService("ReplicatedStorage")
 			local Workspace1 = game:GetService("Workspace")
@@ -305845,7 +305845,7 @@ return table.freeze({
 			return game:DefineFastFlag("AXGuardCharacterSpotLightSideAccess", false)
 		end
 		
-		function Tbl1.iPL()
+		function Tbl1.iPM()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local Lighting = game:GetService("Lighting")
@@ -305981,7 +305981,7 @@ return table.freeze({
 			return v219
 		end
 		
-		function Tbl1.iPG()
+		function Tbl1.iPH()
 			-- upvalues: Tbl1 (ref)
 			local Lighting = game:GetService("Lighting")
 			local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -305993,12 +305993,12 @@ return table.freeze({
 			local ContentProvider = game:GetService("ContentProvider")
 			local AvatarScreen = Tbl1.resolveChunk("bundled").loadModule("eiP").Enums.AvatarScreen
 			local LightUtility = require(game:GetService("CorePackages").Packages.Thumbnailing).LightUtility
-			local IPH = Tbl1.loadModule("iPH")
 			local IPI = Tbl1.loadModule("iPI")
+			local IPJ = Tbl1.loadModule("iPJ")
 			local FQU = Tbl1.resolveChunk("bundled").loadModule("fQU")
-			local IPJ = Tbl1.loadModule("AvatarEditorParticleEmitterRateOverride")
+			local IPK = Tbl1.loadModule("AvatarEditorParticleEmitterRateOverride")
 			local Ejd = Tbl1.resolveChunk("bundled").loadModule("UseUpdatedBackgroundSceneSettingsOnMobile1")
-			local IPK = Tbl1.loadModule("AXGuardCharacterSpotLightSideAccess")
+			local IPL = Tbl1.loadModule("AXGuardCharacterSpotLightSideAccess")
 			local GetSceneOverridesStoreFunction = Tbl1.resolveChunk("bundled").loadModule("eAj").getSceneOverridesStore
 			local AXSkyboxBlockerSizeX = game:DefineFastInt("AXSkyboxBlockerSizeX", 31)
 			local AXSkyboxBlockerSizeY = game:DefineFastInt("AXSkyboxBlockerSizeY", 175)
@@ -306015,7 +306015,7 @@ return table.freeze({
 			local FFlagAXBackgroundsCycloramaVR = EiB.FFlagAXBackgroundsCycloramaVR
 			local FFlagAXBackgroundGeneration = EiB.FFlagAXBackgroundGeneration
 			local FFlagAXBringingItBack = EiB.FFlagAXBringingItBack
-			local IPL = if FFlagAXSkyboxFromBackgroundAsset then Tbl1.loadModule("iPL") else nil
+			local IPM = if FFlagAXSkyboxFromBackgroundAsset then Tbl1.loadModule("iPM") else nil
 			local EiE = Tbl1.resolveChunk("bundled").loadModule("eiE")
 			local LoadBackgroundAsset = EiE.Backgrounds.loadBackgroundAsset
 			local SelectActiveBackgroundFunction = EiE.Backgrounds.selectActiveBackground
@@ -306140,9 +306140,9 @@ return table.freeze({
 			Module.darkenPixelBuffer = darkenPixelBuffer
 			
 			local function _(p702)
-				-- upvalues: IPL (copy)
-				if IPL then
-					IPL.setSkyboxOverride(`rbxassetid://{p702}`)
+				-- upvalues: IPM (copy)
+				if IPM then
+					IPM.setSkyboxOverride(`rbxassetid://{p702}`)
 				end
 			end
 			
@@ -306208,7 +306208,7 @@ return table.freeze({
 			end
 			
 			local function stageCrossfade(CycloramaState, Part: Part, p703)
-				-- upvalues: AssetService (copy), DQI (copy), _Vector2 (copy), darkenPixelBuffer (copy), FFlagAXSkyboxFromBackgroundAsset (copy), IPL (copy)
+				-- upvalues: AssetService (copy), DQI (copy), _Vector2 (copy), darkenPixelBuffer (copy), FFlagAXSkyboxFromBackgroundAsset (copy), IPM (copy)
 				local ImageId = p703.imageId
 				
 				if Part:IsA("MeshPart") then
@@ -306252,8 +306252,8 @@ return table.freeze({
 				if FFlagAXSkyboxFromBackgroundAsset then
 					local ImageId1 = p703.imageId
 					
-					if IPL then
-						IPL.setSkyboxOverride(`rbxassetid://{ImageId1}`)
+					if IPM then
+						IPM.setSkyboxOverride(`rbxassetid://{ImageId1}`)
 					end
 				end
 				local TextureBuffer = CycloramaState.textureBuffers[3 - CycloramaState.activeTextureIndex]
@@ -306280,7 +306280,7 @@ return table.freeze({
 			end
 			
 			function Module.new(Store, Networking, AvatarRoute, p703, p704)
-				-- upvalues: Module (copy), FFlagAXBringingItBack (copy), FFlagAXBackgroundsCycloramaVR (copy), IPH (copy), IPI (copy), Lighting (copy), ReplicatedStorage (copy), ParticleType (copy), config3 (copy), NotificationService (copy), FFlagAXBackgroundCycloramaRendering (copy)
+				-- upvalues: Module (copy), FFlagAXBringingItBack (copy), FFlagAXBackgroundsCycloramaVR (copy), IPI (copy), IPJ (copy), Lighting (copy), ReplicatedStorage (copy), ParticleType (copy), config3 (copy), NotificationService (copy), FFlagAXBackgroundCycloramaRendering (copy)
 				local t = {}
 				setmetatable(t, Module)
 				t.connections = {}
@@ -306296,8 +306296,8 @@ return table.freeze({
 					
 					return t
 				end
-				t.ParticleEffectManager = IPH.new(Store, AvatarRoute)
-				t.classicAvatarScene = if FFlagAXBringingItBack then IPI.resolve() else nil
+				t.ParticleEffectManager = IPI.new(Store, AvatarRoute)
+				t.classicAvatarScene = if FFlagAXBringingItBack then IPJ.resolve() else nil
 				t.colorCorrection = Lighting:FindFirstChild("ColorCorrection")
 				
 				if not t.colorCorrection then
@@ -306332,9 +306332,9 @@ return table.freeze({
 			end
 			
 			function Module:syncClassicAvatarScene(State)
-				-- upvalues: IPI (copy), ReplicatedStorage (copy)
+				-- upvalues: IPJ (copy), ReplicatedStorage (copy)
 				if self.classicAvatarScene then
-					IPI.sync(self.classicAvatarScene, self.newBackgroundScene, ReplicatedStorage, State, true, self.isClassicTheme, self.liveIsSpatial)
+					IPJ.sync(self.classicAvatarScene, self.newBackgroundScene, ReplicatedStorage, State, true, self.isClassicTheme, self.liveIsSpatial)
 					
 					return
 				end
@@ -306642,7 +306642,7 @@ return table.freeze({
 			end
 			
 			function Module:applyBackground(p705)
-				-- upvalues: Module (copy), FFlagAXSkyboxFromBackgroundAsset (copy), IPL (copy), FFlagAXBackgroundGeneration (copy), FFlagAXBackgroundsCycloramaVR (copy), TweenService (copy), _TweenInfo (copy), AssetService (copy), DQI (copy), _Vector2 (copy), darkenPixelBuffer (copy), _TweenInfo1 (copy), hideCycloramaSceneElements (copy)
+				-- upvalues: Module (copy), FFlagAXSkyboxFromBackgroundAsset (copy), IPM (copy), FFlagAXBackgroundGeneration (copy), FFlagAXBackgroundsCycloramaVR (copy), TweenService (copy), _TweenInfo (copy), AssetService (copy), DQI (copy), _Vector2 (copy), darkenPixelBuffer (copy), _TweenInfo1 (copy), hideCycloramaSceneElements (copy)
 				if not self.cyclorama then return end
 				Module.disableFogForBackground(self)
 				
@@ -306652,8 +306652,8 @@ return table.freeze({
 				if FFlagAXSkyboxFromBackgroundAsset then
 					local ImageId = p705.imageId
 					
-					if IPL then
-						IPL.setSkyboxOverride(`rbxassetid://{ImageId}`)
+					if IPM then
+						IPM.setSkyboxOverride(`rbxassetid://{ImageId}`)
 					end
 				end
 				if FFlagAXBackgroundGeneration then
@@ -306807,12 +306807,12 @@ return table.freeze({
 			end
 			
 			function Module:hideBackground()
-				-- upvalues: Module (copy), FFlagAXSkyboxFromBackgroundAsset (copy), IPL (copy), FFlagAXBackgroundGeneration (copy), FFlagAXBackgroundsCycloramaVR (copy), TweenService (copy), _TweenInfo (copy), _TweenInfo1 (copy), config3 (copy)
+				-- upvalues: Module (copy), FFlagAXSkyboxFromBackgroundAsset (copy), IPM (copy), FFlagAXBackgroundGeneration (copy), FFlagAXBackgroundsCycloramaVR (copy), TweenService (copy), _TweenInfo (copy), _TweenInfo1 (copy), config3 (copy)
 				if not self.cyclorama then return end
 				Module.restoreFogAfterBackground(self)
 				
-				if FFlagAXSkyboxFromBackgroundAsset and IPL then
-					IPL.clearSkyboxOverride()
+				if FFlagAXSkyboxFromBackgroundAsset and IPM then
+					IPM.clearSkyboxOverride()
 				end
 				local CycloramaState = self.cycloramaState
 				
@@ -307041,7 +307041,7 @@ return table.freeze({
 			end
 			
 			function Module:setLighting(p706)
-				-- upvalues: Lighting (copy), Ejd (copy), FFlagAXFogFollowsCameraDistance (copy), Module (copy), IPK (copy)
+				-- upvalues: Lighting (copy), Ejd (copy), FFlagAXFogFollowsCameraDistance (copy), Module (copy), IPL (copy)
 				Lighting.Brightness = p706.Lighting.Brightness
 				Lighting.ColorShift_Bottom = p706.Lighting.ColorShift_Bottom
 				Lighting.ColorShift_Top = p706.Lighting.ColorShift_Top
@@ -307076,7 +307076,7 @@ return table.freeze({
 				if Ejd then
 					self.newBackgroundScene.CharacterSpotLight.SpotLight.Enabled = false
 					
-					if IPK then
+					if IPL then
 						local CharacterSpotLightLeft = self.newBackgroundScene:FindFirstChild("CharacterSpotLight_Left")
 						
 						if CharacterSpotLightLeft and CharacterSpotLightLeft:FindFirstChild("SpotLight") then
@@ -307316,7 +307316,7 @@ return table.freeze({
 			end
 			
 			function Module:start()
-				-- upvalues: FFlagAXBackgroundCycloramaRendering (copy), FFlagAXBackgroundsCycloramaVR (copy), AXSkyboxBlockerSizeX (copy), AXSkyboxBlockerSizeY (copy), AXSkyboxBlockerSizeZ (copy), AXSkyboxBlockerPositionX (copy), AXSkyboxBlockerPositionY (copy), AXSkyboxBlockerPositionZ (copy), NotificationService (copy), FFlagAXBringingItBack (copy), GetSceneOverridesStoreFunction (copy), Ejd (copy), IPJ (copy), FFlagAXFogFollowsCameraDistance (copy), AvatarScreen (copy), FQU (copy), FFlagEnableSplitPane (copy), Ejc (copy)
+				-- upvalues: FFlagAXBackgroundCycloramaRendering (copy), FFlagAXBackgroundsCycloramaVR (copy), AXSkyboxBlockerSizeX (copy), AXSkyboxBlockerSizeY (copy), AXSkyboxBlockerSizeZ (copy), AXSkyboxBlockerPositionX (copy), AXSkyboxBlockerPositionY (copy), AXSkyboxBlockerPositionZ (copy), NotificationService (copy), FFlagAXBringingItBack (copy), GetSceneOverridesStoreFunction (copy), Ejd (copy), IPK (copy), FFlagAXFogFollowsCameraDistance (copy), AvatarScreen (copy), FQU (copy), FFlagEnableSplitPane (copy), Ejc (copy)
 				if FFlagAXBackgroundCycloramaRendering and self.cyclorama then
 					self.cyclorama.Parent = workspace
 				end
@@ -307389,7 +307389,7 @@ return table.freeze({
 						self.newBackgroundScene.BlobShadow.Size = Vector3.new(X, Size.Y, X)
 						self.newBackgroundScene.BlobShadow.Position = vector.create(0, -0.10000000149011612, 0)
 					end
-					local Number: number? = tonumber(IPJ())
+					local Number: number? = tonumber(IPK())
 					
 					if Number > 0 then
 						Rate = Number
@@ -307420,7 +307420,7 @@ return table.freeze({
 			end
 			
 			function Module:stop()
-				-- upvalues: FFlagAXBackgroundCycloramaRendering (copy), ReplicatedStorage (copy), FFlagAXSkyboxFromBackgroundAsset (copy), IPL (copy), FFlagAXBackgroundGeneration (copy), Module (copy), FFlagAXFogFollowsCameraDistance (copy), FFlagAXBackgroundsCycloramaVR (copy), FFlagAXBringingItBack (copy), IPI (copy), ParticleType (copy)
+				-- upvalues: FFlagAXBackgroundCycloramaRendering (copy), ReplicatedStorage (copy), FFlagAXSkyboxFromBackgroundAsset (copy), IPM (copy), FFlagAXBackgroundGeneration (copy), Module (copy), FFlagAXFogFollowsCameraDistance (copy), FFlagAXBackgroundsCycloramaVR (copy), FFlagAXBringingItBack (copy), IPJ (copy), ParticleType (copy)
 				for _, connection in self.connections do
 					connection:disconnect()
 				end
@@ -307432,8 +307432,8 @@ return table.freeze({
 					CycloramaState.activeToken += 1
 					self.cycloramaState.currentAssetId = nil
 					
-					if FFlagAXSkyboxFromBackgroundAsset and IPL then
-						IPL.clearSkyboxOverride()
+					if FFlagAXSkyboxFromBackgroundAsset and IPM then
+						IPM.clearSkyboxOverride()
 					end
 					if FFlagAXBackgroundGeneration then
 						Module.destroyActivePreviewImage(self)
@@ -307448,7 +307448,7 @@ return table.freeze({
 				
 				if FFlagAXBackgroundsCycloramaVR and self.isSpatial then return end
 				if FFlagAXBringingItBack and self.classicAvatarScene then
-					IPI.hide(self.classicAvatarScene)
+					IPJ.hide(self.classicAvatarScene)
 				end
 				self.newBackgroundScene.Parent = ReplicatedStorage
 				self.ParticleEffectManager:stop()
@@ -307485,18 +307485,18 @@ return table.freeze({
 			return Module
 		end
 		
-		function Tbl1.iPM()
+		function Tbl1.iPN()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local CryoModule = require(CorePackages.Packages.Cryo)
 			local RoactModule = require(CorePackages.Packages.Roact)
-			local IOy = Tbl1.resolveChunk("bundled").loadModule("iOy")
+			local IOz = Tbl1.resolveChunk("bundled").loadModule("iOz")
 			
 			return function(p707)
-				-- upvalues: RoactModule (copy), IOy (copy), CryoModule (copy)
+				-- upvalues: RoactModule (copy), IOz (copy), CryoModule (copy)
 				return function(p708)
-					-- upvalues: RoactModule (upval), IOy (upval), p707 (copy), CryoModule (upval)
-					return RoactModule.createElement(IOy.Consumer, {
+					-- upvalues: RoactModule (upval), IOz (upval), p707 (copy), CryoModule (upval)
+					return RoactModule.createElement(IOz.Consumer, {
 						render = function(InteractionEvents)
 							-- upvalues: RoactModule (upval), p707 (upval), CryoModule (upval), p708 (copy)
 							return RoactModule.createElement(p707, CryoModule.Dictionary.join(p708, { interactionEvents = InteractionEvents }))
@@ -307506,40 +307506,40 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPN()
-			-- upvalues: Tbl1 (ref)
-			local ReactModule = require(game:GetService("CorePackages").Packages.React)
-			local IOA = Tbl1.resolveChunk("bundled").loadModule("iOA")
-			
-			return function()
-				-- upvalues: ReactModule (copy), IOA (copy)
-				return ReactModule.useContext(IOA)
-			end
-		end
-		
 		function Tbl1.iPO()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
-			local IOC = Tbl1.resolveChunk("bundled").loadModule("iOC")
+			local IOB = Tbl1.resolveChunk("bundled").loadModule("iOB")
 			
 			return function()
-				-- upvalues: ReactModule (copy), IOC (copy)
-				return ReactModule.useContext(IOC)
+				-- upvalues: ReactModule (copy), IOB (copy)
+				return ReactModule.useContext(IOB)
 			end
 		end
 		
 		function Tbl1.iPP()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
-			local IOE = Tbl1.resolveChunk("bundled").loadModule("iOE")
+			local IOD = Tbl1.resolveChunk("bundled").loadModule("iOD")
 			
 			return function()
-				-- upvalues: ReactModule (copy), IOE (copy)
-				return ReactModule.useContext(IOE)
+				-- upvalues: ReactModule (copy), IOD (copy)
+				return ReactModule.useContext(IOD)
 			end
 		end
 		
-		function Tbl1.iPj()
+		function Tbl1.iPQ()
+			-- upvalues: Tbl1 (ref)
+			local ReactModule = require(game:GetService("CorePackages").Packages.React)
+			local IOF = Tbl1.resolveChunk("bundled").loadModule("iOF")
+			
+			return function()
+				-- upvalues: ReactModule (copy), IOF (copy)
+				return ReactModule.useContext(IOF)
+			end
+		end
+		
+		function Tbl1.iPk()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local Players = game:GetService("Players")
@@ -307560,26 +307560,26 @@ return table.freeze({
 			local ElJ = Tbl1.resolveChunk("bundled").loadModule("elJ")
 			local Hla = Tbl1.resolveChunk("bundled").loadModule("hla")
 			local FullView = Tbl1.resolveChunk("bundled").loadModule("eiE").Enums.FullView
-			local IPk = Tbl1.loadModule("iPk")
-			local IPo = Tbl1.loadModule("iPo")
-			local IPr = Tbl1.loadModule("iPr")
-			local IPG = Tbl1.loadModule("iPG")
+			local IPl = Tbl1.loadModule("iPl")
+			local IPp = Tbl1.loadModule("iPp")
+			local IPs = Tbl1.loadModule("iPs")
+			local IPH = Tbl1.loadModule("iPH")
 			local DLI = Tbl1.resolveChunk("bundled").loadModule("dLI")
 			local AppPage = DLI.AppPage
 			local SwitchTab = DLI.SwitchTab
 			local AvatarExperienceAnalyticsService = Tbl1.resolveChunk("bundled").loadModule("ejj").AvatarExperienceAnalyticsService
 			local Ejc = Tbl1.resolveChunk("bundled").loadModule("ejc")
 			local DRZ = Tbl1.resolveChunk("bundled").loadModule("dRZ")
+			local IPN = Tbl1.loadModule("iPN")
 			local IPM = Tbl1.loadModule("iPM")
-			local IPL = Tbl1.loadModule("iPL")
 			local HlE = Tbl1.resolveChunk("bundled").loadModule("hlE")
 			local HwJ = Tbl1.loadModule("hwJ")
 			local IdI = Tbl1.resolveChunk("bundled").loadModule("idI")
 			local HcJ = Tbl1.loadModule("hcJ")
 			local CryoModule = require(CorePackages.Packages.Cryo)
-			local IPN = Tbl1.loadModule("iPN")
 			local IPO = Tbl1.loadModule("iPO")
 			local IPP = Tbl1.loadModule("iPP")
+			local IPQ = Tbl1.loadModule("iPQ")
 			local UseUiModeInfoFunction = Tbl1.resolveChunk("bundled").loadModule("eAk").useUiModeInfo
 			local UiMode = DLI.UiMode
 			local HjY = Tbl1.loadModule("hjY")
@@ -307645,7 +307645,7 @@ return table.freeze({
 			}
 			
 			function AvatarSceneManager.init(p707)
-				-- upvalues: FFlagAXBringingItBack (copy), FFlagAXAvatarLoadWithRetry (copy), PromiseModule (copy), setupCharacterModels (copy), AXAvatarLoadRetryCount (copy), AXAvatarLoadRetryDelayMs (copy), IPk (copy), IPr (copy), IPG (copy), FFlagAXBackgroundsCycloramaVR (copy), AXDisableSaveManager2 (copy), IPo (copy), MutedErrorFunction (copy), AXDebugCreateHumanoidModelError (copy)
+				-- upvalues: FFlagAXBringingItBack (copy), FFlagAXAvatarLoadWithRetry (copy), PromiseModule (copy), setupCharacterModels (copy), AXAvatarLoadRetryCount (copy), AXAvatarLoadRetryDelayMs (copy), IPl (copy), IPs (copy), IPH (copy), FFlagAXBackgroundsCycloramaVR (copy), AXDisableSaveManager2 (copy), IPp (copy), MutedErrorFunction (copy), AXDebugCreateHumanoidModelError (copy)
 				local Analytics = p707.props.analytics
 				local AppAnalytics = p707.props.appAnalytics
 				local AvatarExperienceAnalytics = p707.props.avatarExperienceAnalytics
@@ -307666,9 +307666,9 @@ return table.freeze({
 				
 				if FFlagAXAvatarLoadWithRetry then
 					p707.modelLoadPromise = PromiseModule.retryWithDelay(setupCharacterModels, AXAvatarLoadRetryCount, AXAvatarLoadRetryDelayMs * 0.001):andThen(function(Result)
-						-- upvalues: p707 (copy), IPk (upval), Store (copy), AvatarExperienceAnalytics (copy), AvatarRoute (copy), InteractionEvents (copy), IPr (upval), Networking (copy), AppAnalytics (copy), SetBodyColors (copy), SetAvatarScales (copy), CatalogAnalytics (copy), ShouldManageBackground (copy), IPG (upval), FFlagAXBringingItBack (upval), IsSpatial (copy), FFlagAXBackgroundsCycloramaVR (upval), IsClassicTheme (copy), AXDisableSaveManager2 (upval), IPo (upval), Analytics (copy)
-						p707.characterMover = IPk.new(Store, AvatarExperienceAnalytics, AvatarRoute, InteractionEvents, p707.props.allowCameraMovements)
-						p707.characterManager = IPr.new(Store, Networking, AppAnalytics, AvatarRoute, p707.characterMover, {
+						-- upvalues: p707 (copy), IPl (upval), Store (copy), AvatarExperienceAnalytics (copy), AvatarRoute (copy), InteractionEvents (copy), IPs (upval), Networking (copy), AppAnalytics (copy), SetBodyColors (copy), SetAvatarScales (copy), CatalogAnalytics (copy), ShouldManageBackground (copy), IPH (upval), FFlagAXBringingItBack (upval), IsSpatial (copy), FFlagAXBackgroundsCycloramaVR (upval), IsClassicTheme (copy), AXDisableSaveManager2 (upval), IPp (upval), Analytics (copy)
+						p707.characterMover = IPl.new(Store, AvatarExperienceAnalytics, AvatarRoute, InteractionEvents, p707.props.allowCameraMovements)
+						p707.characterManager = IPs.new(Store, Networking, AppAnalytics, AvatarRoute, p707.characterMover, {
 							bodyColorsChangedEvent = SetBodyColors,
 							adjustmentChangedEvent = p707.props.setAdjustments,
 							avatarScalesChangedEvent = SetAvatarScales
@@ -307677,10 +307677,10 @@ return table.freeze({
 						}, CatalogAnalytics, Result)
 						
 						if ShouldManageBackground then
-							p707.backgroundSceneManager = IPG.new(Store, Networking, AvatarRoute, if FFlagAXBringingItBack then IsSpatial else FFlagAXBackgroundsCycloramaVR and IsSpatial, if FFlagAXBringingItBack then IsClassicTheme else nil)
+							p707.backgroundSceneManager = IPH.new(Store, Networking, AvatarRoute, if FFlagAXBringingItBack then IsSpatial else FFlagAXBackgroundsCycloramaVR and IsSpatial, if FFlagAXBringingItBack then IsClassicTheme else nil)
 						end
 						if not AXDisableSaveManager2 then
-							p707.saveManager = IPo.new(Store, Networking, Analytics)
+							p707.saveManager = IPp.new(Store, Networking, Analytics)
 						end
 						p707.finishedInitializing = true
 						
@@ -307713,12 +307713,12 @@ return table.freeze({
 					return
 				else
 					task.spawn(function()
-						-- upvalues: AXDebugCreateHumanoidModelError (upval), p707 (copy), IPk (upval), Store (copy), AvatarExperienceAnalytics (copy), AvatarRoute (copy), InteractionEvents (copy), IPr (upval), Networking (copy), AppAnalytics (copy), SetBodyColors (copy), SetAvatarScales (copy), CatalogAnalytics (copy), ShouldManageBackground (copy), IPG (upval), FFlagAXBringingItBack (upval), IsSpatial (copy), FFlagAXBackgroundsCycloramaVR (upval), IsClassicTheme (copy), AXDisableSaveManager2 (upval), IPo (upval), Analytics (copy), MutedErrorFunction (upval)
+						-- upvalues: AXDebugCreateHumanoidModelError (upval), p707 (copy), IPl (upval), Store (copy), AvatarExperienceAnalytics (copy), AvatarRoute (copy), InteractionEvents (copy), IPs (upval), Networking (copy), AppAnalytics (copy), SetBodyColors (copy), SetAvatarScales (copy), CatalogAnalytics (copy), ShouldManageBackground (copy), IPH (upval), FFlagAXBringingItBack (upval), IsSpatial (copy), FFlagAXBackgroundsCycloramaVR (upval), IsClassicTheme (copy), AXDisableSaveManager2 (upval), IPp (upval), Analytics (copy), MutedErrorFunction (upval)
 						if AXDebugCreateHumanoidModelError then
 							local Success, Result = pcall(function()
-								-- upvalues: p707 (upval), IPk (upval), Store (upval), AvatarExperienceAnalytics (upval), AvatarRoute (upval), InteractionEvents (upval), IPr (upval), Networking (upval), AppAnalytics (upval), SetBodyColors (upval), SetAvatarScales (upval), CatalogAnalytics (upval), ShouldManageBackground (upval), IPG (upval), FFlagAXBringingItBack (upval), IsSpatial (upval), FFlagAXBackgroundsCycloramaVR (upval), IsClassicTheme (upval), AXDisableSaveManager2 (upval), IPo (upval), Analytics (upval)
-								p707.characterMover = IPk.new(Store, AvatarExperienceAnalytics, AvatarRoute, InteractionEvents, p707.props.allowCameraMovements)
-								p707.characterManager = IPr.new(Store, Networking, AppAnalytics, AvatarRoute, p707.characterMover, {
+								-- upvalues: p707 (upval), IPl (upval), Store (upval), AvatarExperienceAnalytics (upval), AvatarRoute (upval), InteractionEvents (upval), IPs (upval), Networking (upval), AppAnalytics (upval), SetBodyColors (upval), SetAvatarScales (upval), CatalogAnalytics (upval), ShouldManageBackground (upval), IPH (upval), FFlagAXBringingItBack (upval), IsSpatial (upval), FFlagAXBackgroundsCycloramaVR (upval), IsClassicTheme (upval), AXDisableSaveManager2 (upval), IPp (upval), Analytics (upval)
+								p707.characterMover = IPl.new(Store, AvatarExperienceAnalytics, AvatarRoute, InteractionEvents, p707.props.allowCameraMovements)
+								p707.characterManager = IPs.new(Store, Networking, AppAnalytics, AvatarRoute, p707.characterMover, {
 									bodyColorsChangedEvent = SetBodyColors,
 									adjustmentChangedEvent = p707.props.setAdjustments,
 									avatarScalesChangedEvent = SetAvatarScales
@@ -307727,10 +307727,10 @@ return table.freeze({
 								}, CatalogAnalytics)
 								
 								if ShouldManageBackground then
-									p707.backgroundSceneManager = IPG.new(Store, Networking, AvatarRoute, if FFlagAXBringingItBack then IsSpatial else FFlagAXBackgroundsCycloramaVR and IsSpatial, if FFlagAXBringingItBack then IsClassicTheme else nil)
+									p707.backgroundSceneManager = IPH.new(Store, Networking, AvatarRoute, if FFlagAXBringingItBack then IsSpatial else FFlagAXBackgroundsCycloramaVR and IsSpatial, if FFlagAXBringingItBack then IsClassicTheme else nil)
 								end
 								if not AXDisableSaveManager2 then
-									p707.saveManager = IPo.new(Store, Networking, Analytics)
+									p707.saveManager = IPp.new(Store, Networking, Analytics)
 								end
 								p707.finishedInitializing = true
 								
@@ -307763,18 +307763,18 @@ return table.freeze({
 								return
 							end
 						else
-							p707.characterMover = IPk.new(Store, AvatarExperienceAnalytics, AvatarRoute, InteractionEvents, p707.props.allowCameraMovements)
-							p707.characterManager = IPr.new(Store, Networking, AppAnalytics, AvatarRoute, p707.characterMover, {
+							p707.characterMover = IPl.new(Store, AvatarExperienceAnalytics, AvatarRoute, InteractionEvents, p707.props.allowCameraMovements)
+							p707.characterManager = IPs.new(Store, Networking, AppAnalytics, AvatarRoute, p707.characterMover, {
 								bodyColorsChangedEvent = SetBodyColors,
 								adjustmentChangedEvent = p707.props.setAdjustments,
 								avatarScalesChangedEvent = SetAvatarScales
 							}, {
 								setAppliedDescription = p707.props.setAppliedDescription
 							}, CatalogAnalytics)
-							p707.backgroundSceneManager = IPG.new(Store, Networking, AvatarRoute, if FFlagAXBringingItBack then IsSpatial else FFlagAXBackgroundsCycloramaVR and IsSpatial, if FFlagAXBringingItBack then IsClassicTheme else nil)
+							p707.backgroundSceneManager = IPH.new(Store, Networking, AvatarRoute, if FFlagAXBringingItBack then IsSpatial else FFlagAXBackgroundsCycloramaVR and IsSpatial, if FFlagAXBringingItBack then IsClassicTheme else nil)
 							
 							if not AXDisableSaveManager2 then
-								p707.saveManager = IPo.new(Store, Networking, Analytics)
+								p707.saveManager = IPp.new(Store, Networking, Analytics)
 							end
 							p707.finishedInitializing = true
 							
@@ -308010,9 +308010,9 @@ return table.freeze({
 			end
 			
 			function AvatarSceneManager.render(p708)
-				-- upvalues: RoactModule (copy), IPL (copy)
+				-- upvalues: RoactModule (copy), IPM (copy)
 				if not p708.props.renderSky then return end
-				return RoactModule.createElement(IPL)
+				return RoactModule.createElement(IPM)
 			end
 			
 			function AvatarSceneManager.maybeStartCharacterAndSaveManager(p708)
@@ -308149,7 +308149,7 @@ return table.freeze({
 					}))
 				end)
 			end
-			local HlEResult = HlE((IPM(MemoResult)))
+			local HlEResult = HlE((IPN(MemoResult)))
 			
 			if not HnG() and HnF then
 				HlEResult = Ejg.connectTestVariables({
@@ -308161,8 +308161,8 @@ return table.freeze({
 			end)((HjY(HlEResult, false)))))
 			
 			return function(p708)
-				-- upvalues: IPN (copy), CryoModule (copy), IPO (copy), IPP (copy), Emj (copy), UseSignalStateFunction (copy), FFlagAXFavoritesManagerSdui (copy), FavoritesActiveTabStore (copy), HnG (copy), UseUiModeInfoFunction (copy), UiMode (copy), FFlagAXSaveManagerOutsideAX (copy), UseNavigationFunction (copy), GetCurrentRouteStateFunction (copy), FFlagEnableSplitPaneAvatarOverlay (copy), FFlagAXPauseSceneWhenSplitPaneCollapsed (copy), SplitPaneStore (copy), ReactModule (copy), IdIResult (ref)
-				local JoinResult = CryoModule.Dictionary.join(IPO(), CryoModule.Dictionary.join(IPN(), p708), (IPP()))
+				-- upvalues: IPO (copy), CryoModule (copy), IPP (copy), IPQ (copy), Emj (copy), UseSignalStateFunction (copy), FFlagAXFavoritesManagerSdui (copy), FavoritesActiveTabStore (copy), HnG (copy), UseUiModeInfoFunction (copy), UiMode (copy), FFlagAXSaveManagerOutsideAX (copy), UseNavigationFunction (copy), GetCurrentRouteStateFunction (copy), FFlagEnableSplitPaneAvatarOverlay (copy), FFlagAXPauseSceneWhenSplitPaneCollapsed (copy), SplitPaneStore (copy), ReactModule (copy), IdIResult (ref)
+				local JoinResult = CryoModule.Dictionary.join(IPP(), CryoModule.Dictionary.join(IPO(), p708), (IPQ()))
 				local CatalogSelectionStore = Emj.getCatalogSelectionStore()
 				JoinResult.catalogCategoryId = UseSignalStateFunction(CatalogSelectionStore.selectedCategoryId)
 				JoinResult.catalogSubcategoryId = UseSignalStateFunction(CatalogSelectionStore.selectedSubcategoryId)
@@ -308189,7 +308189,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPQ()
+		function Tbl1.iPR()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local RoactModule = require(CorePackages.Packages.Roact)
@@ -308395,7 +308395,7 @@ return table.freeze({
 			end)(ItemSelectionManager))))))
 		end
 		
-		function Tbl1.iPR()
+		function Tbl1.iPS()
 			-- upvalues: Tbl1 (ref)
 			local IXPService = game:GetService("IXPService")
 			local UseEventConnectionFunction = require(game:GetService("CorePackages").Packages.ReactUtils).useEventConnection
@@ -308422,7 +308422,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPT()
+		function Tbl1.iPU()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
 			local Default = Tbl1.resolveChunk("bundled").loadModule("cJk").AppStartupSequence.default
@@ -308476,7 +308476,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPV()
+		function Tbl1.iPW()
 			-- upvalues: Tbl1 (ref)
 			local ContentProvider = game:GetService("ContentProvider")
 			local _ = Tbl1.resolveChunk("bundled").loadModule("eiH")
@@ -308549,7 +308549,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPU()
+		function Tbl1.iPV()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local ReactModule = require(CorePackages.Packages.React)
@@ -308562,7 +308562,7 @@ return table.freeze({
 			local FFlagAXPrefetchSduiWidgetThumbnails = Tbl1.resolveChunk("bundled").loadModule("eiB").FFlagAXPrefetchSduiWidgetThumbnails
 			local FRy = Tbl1.resolveChunk("bundled").loadModule("fRy")
 			local EoU = Tbl1.resolveChunk("bundled").loadModule("eoU")
-			local IPV = Tbl1.loadModule("iPV")
+			local IPW = Tbl1.loadModule("iPW")
 			local _ = Tbl1.resolveChunk("bundled").loadModule("ect")
 			local FQU = Tbl1.resolveChunk("bundled").loadModule("fQU")
 			local _ = Tbl1.resolveChunk("bundled").loadModule("eiH")
@@ -308583,7 +308583,7 @@ return table.freeze({
 			end
 			
 			return function()
-				-- upvalues: HsI (copy), UseSelectorFunction (copy), selectContextWidgetInfo (copy), TutilsModule (copy), EoU (copy), AvatarScreen (copy), FFlagAXPrefetchSduiWidgetThumbnails (copy), Hti (copy), UseSignalStateFunction (copy), Emj (copy), HsH (copy), FQU (copy), Ejc (copy), selectSearchesInCatalog (copy), FRy (copy), CjY (copy), AXMaxThumbnailsToPrefetchPerWidgetLargeScreen (copy), AXMaxThumbnailsToPrefetchPerWidgetSmallScreen (copy), ReactModule (copy), GetCatalogPageThumbnailPrefetchItemsFunction (copy), IPV (copy)
+				-- upvalues: HsI (copy), UseSelectorFunction (copy), selectContextWidgetInfo (copy), TutilsModule (copy), EoU (copy), AvatarScreen (copy), FFlagAXPrefetchSduiWidgetThumbnails (copy), Hti (copy), UseSignalStateFunction (copy), Emj (copy), HsH (copy), FQU (copy), Ejc (copy), selectSearchesInCatalog (copy), FRy (copy), CjY (copy), AXMaxThumbnailsToPrefetchPerWidgetLargeScreen (copy), AXMaxThumbnailsToPrefetchPerWidgetSmallScreen (copy), ReactModule (copy), GetCatalogPageThumbnailPrefetchItemsFunction (copy), IPW (copy)
 				local HsIResult, HsIResult2 = HsI()
 				local UseSelectorResult = UseSelectorFunction(selectContextWidgetInfo, TutilsModule.deepEqual)
 				local ContextForWidgetsById = if HsIResult then EoU.getContextForWidgetsById(AvatarScreen.Catalog, HsIResult, HsIResult2) else nil
@@ -308609,7 +308609,7 @@ return table.freeze({
 				local AXMaxThumbnailsToPrefetchPerWidgetLargeScreen3 = if IsNotUseResponsiveResultMatch then AXMaxThumbnailsToPrefetchPerWidgetLargeScreen else AXMaxThumbnailsToPrefetchPerWidgetSmallScreen
 				
 				return (ReactModule.useCallback(function()
-					-- upvalues: FFlagAXPrefetchSduiWidgetThumbnails (upval), WidgetContext (ref), GetCatalogPageThumbnailPrefetchItemsFunction (upval), AXMaxThumbnailsToPrefetchPerWidgetLargeScreen2 (copy), AXMaxThumbnailsToPrefetchPerWidgetLargeScreen1 (copy), UseSelectorResultEntry (copy), Items (copy), AXMaxThumbnailsToPrefetchPerWidgetLargeScreen3 (copy), IPV (upval)
+					-- upvalues: FFlagAXPrefetchSduiWidgetThumbnails (upval), WidgetContext (ref), GetCatalogPageThumbnailPrefetchItemsFunction (upval), AXMaxThumbnailsToPrefetchPerWidgetLargeScreen2 (copy), AXMaxThumbnailsToPrefetchPerWidgetLargeScreen1 (copy), UseSelectorResultEntry (copy), Items (copy), AXMaxThumbnailsToPrefetchPerWidgetLargeScreen3 (copy), IPW (upval)
 					local List = {}
 					local Count = 0
 					local Count1 = 0
@@ -308661,7 +308661,7 @@ return table.freeze({
 						end
 					end
 					if #List > 0 then
-						IPV(List)
+						IPW(List)
 					end
 					return List
 				end, {
@@ -308673,7 +308673,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPS()
+		function Tbl1.iPT()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
 			local AXPrefetchMarketplaceIXP = Tbl1.loadModule("hsL").AXPrefetchMarketplaceIXP
@@ -308682,7 +308682,7 @@ return table.freeze({
 			local HsD = Tbl1.loadModule("hsD")
 			local Hth = Tbl1.loadModule("hth")
 			local Hti = Tbl1.loadModule("hti")
-			local IPT = Tbl1.loadModule("iPT")
+			local IPU = Tbl1.loadModule("iPU")
 			local HsI = Tbl1.loadModule("hsI")
 			local AXDebugForceIsRecentMarketplaceEnabled = game:DefineFastFlag("AXDebugForceIsRecentMarketplaceEnabled", false)
 			local _ = Tbl1.resolveChunk("bundled").loadModule("ect")
@@ -308693,7 +308693,7 @@ return table.freeze({
 			local FFlagAXMigrateAllTabToSduiDev = EiB.FFlagAXMigrateAllTabToSduiDev
 			local FFlagsAXPrefetchMarketplaceThumbnailsXP = EiB.FFlagsAXPrefetchMarketplaceThumbnailsXP
 			local UserIsInTreatment = FFlagAXStrictCheckForPrefetchMarketplace and FFlagsAXPrefetchMarketplaceThumbnailsXP.UserIsInTreatment
-			local IPU = Tbl1.loadModule("iPU")
+			local IPV = Tbl1.loadModule("iPV")
 			local AXAppLaunchedCounterEnabled = game:DefineFastFlag("AXAppLaunchedCounterEnabled", false)
 			local FFlagAXFixPrefetchMarketplaceStartupCrash = EiB.FFlagAXFixPrefetchMarketplaceStartupCrash
 			
@@ -308703,9 +308703,9 @@ return table.freeze({
 			end
 			
 			return function()
-				-- upvalues: AXPrefetchMarketplaceIXP (copy), Ejg (copy), IPT (copy), UseSelectorFunction (copy), selectIsRecentMarketplaceUser (copy), HsD (copy), FFlagAXMigrateAllTabToSduiDev (copy), HsI (copy), Hth (copy), Ejc (copy), Hti (copy), FFlagAXStrictCheckForPrefetchMarketplace (copy), ReactModule (copy), UserIsInTreatment (copy), IPU (copy), AXAppLaunchedCounterEnabled (copy), SendAXCounterV2Function (copy)
+				-- upvalues: AXPrefetchMarketplaceIXP (copy), Ejg (copy), IPU (copy), UseSelectorFunction (copy), selectIsRecentMarketplaceUser (copy), HsD (copy), FFlagAXMigrateAllTabToSduiDev (copy), HsI (copy), Hth (copy), Ejc (copy), Hti (copy), FFlagAXStrictCheckForPrefetchMarketplace (copy), ReactModule (copy), UserIsInTreatment (copy), IPV (copy), AXAppLaunchedCounterEnabled (copy), SendAXCounterV2Function (copy)
 				local TestVariable = if AXPrefetchMarketplaceIXP.isEnabled() then Ejg.readTestVariable(AXPrefetchMarketplaceIXP.EnabledForUser) else nil
-				local IPTResult = IPT()
+				local IPUResult = IPU()
 				local UseSelectorResult = UseSelectorFunction(selectIsRecentMarketplaceUser)
 				local HsDResult = HsD()
 				local HasFetched = HsDResult.hasFetched
@@ -308731,7 +308731,7 @@ return table.freeze({
 				
 				if UserIsInTreatment then
 					UseRefResult1 = ReactModule.useRef(false)
-					Callback = IPU()
+					Callback = IPV()
 				end
 				if AXAppLaunchedCounterEnabled then
 					ReactModule.useEffect(function()
@@ -308740,12 +308740,12 @@ return table.freeze({
 					end, {})
 				end
 				ReactModule.useEffect(function()
-					-- upvalues: FFlagAXStrictCheckForPrefetchMarketplace (upval), UseRefResult (copy), TestVariable (copy), UseSelectorResult (copy), HasFetched (ref), IsFetching (ref), IPTResult (copy), SendAXCounterV2Function (upval), Ejc (upval), FetchMarketplaceFunction (ref)
+					-- upvalues: FFlagAXStrictCheckForPrefetchMarketplace (upval), UseRefResult (copy), TestVariable (copy), UseSelectorResult (copy), HasFetched (ref), IsFetching (ref), IPUResult (copy), SendAXCounterV2Function (upval), Ejc (upval), FetchMarketplaceFunction (ref)
 					if FFlagAXStrictCheckForPrefetchMarketplace and UseRefResult and UseRefResult.current then return end
 					if not TestVariable then return end
 					if not UseSelectorResult then return end
 					if HasFetched or IsFetching then return end
-					if not IPTResult then return end
+					if not IPUResult then return end
 					SendAXCounterV2Function(Ejc.Counter.PrefetchMarketplace.isRecentMarketplaceUser)
 					FetchMarketplaceFunction()
 					
@@ -308753,7 +308753,7 @@ return table.freeze({
 						UseRefResult.current = true
 					end
 				end, {
-					HasFetched, IsFetching, IPTResult, TestVariable, UseSelectorResult,
+					HasFetched, IsFetching, IPUResult, TestVariable, UseSelectorResult,
 					if FFlagAXMigrateAllTabToSduiDev then FetchMarketplaceFunction else nil
 				})
 				
@@ -308772,12 +308772,12 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPX()
+		function Tbl1.iPY()
 			-- upvalues: Tbl1 (ref)
 			local AXPrefetchMarketplaceIXP = Tbl1.loadModule("hsL").AXPrefetchMarketplaceIXP
 			local Ejg = Tbl1.resolveChunk("bundled").loadModule("ejg")
 			local UseSelectorFunction = Tbl1.resolveChunk("bundled").loadModule("dRY").Hooks.RoactRodux.useSelector
-			local IPT = Tbl1.loadModule("iPT")
+			local IPU = Tbl1.loadModule("iPU")
 			local _ = Tbl1.resolveChunk("bundled").loadModule("ect")
 			local FFlagAXFixPrefetchMarketplaceStartupCrash = Tbl1.resolveChunk("bundled").loadModule("eiB").FFlagAXFixPrefetchMarketplaceStartupCrash
 			local AXDebugForceIsRecentMarketplaceEnabled = game:DefineFastFlag("AXDebugForceIsRecentMarketplaceEnabled", false)
@@ -308788,15 +308788,15 @@ return table.freeze({
 			end
 			
 			return function(): boolean
-				-- upvalues: AXPrefetchMarketplaceIXP (copy), Ejg (copy), IPT (copy), UseSelectorFunction (copy), selectIsRecentMarketplaceUser (copy)
-				local IPTResult = IPT()
+				-- upvalues: AXPrefetchMarketplaceIXP (copy), Ejg (copy), IPU (copy), UseSelectorFunction (copy), selectIsRecentMarketplaceUser (copy)
+				local IPUResult = IPU()
 				local UseSelectorResult = UseSelectorFunction(selectIsRecentMarketplaceUser)
 				
-				return if (if AXPrefetchMarketplaceIXP.isEnabled() then Ejg.readTestVariable(AXPrefetchMarketplaceIXP.EnabledForUser) else nil) and UseSelectorResult and IPTResult then true else false
+				return if (if AXPrefetchMarketplaceIXP.isEnabled() then Ejg.readTestVariable(AXPrefetchMarketplaceIXP.EnabledForUser) else nil) and UseSelectorResult and IPUResult then true else false
 			end
 		end
 		
-		function Tbl1.iPY()
+		function Tbl1.iPZ()
 			-- upvalues: Tbl1 (ref)
 			local RunService = game:GetService("RunService")
 			local DQI = Tbl1.resolveChunk("bundled").loadModule("dQI")
@@ -308864,24 +308864,24 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iPW()
+		function Tbl1.iPX()
 			-- upvalues: Tbl1 (ref)
 			local ReactModule = require(game:GetService("CorePackages").Packages.React)
-			local IPX = Tbl1.loadModule("iPX")
 			local IPY = Tbl1.loadModule("iPY")
+			local IPZ = Tbl1.loadModule("iPZ")
 			local AXPreloadModulesDelaySeconds = game:DefineFastInt("AXPreloadModulesDelaySeconds", 2)
 			
 			return function()
-				-- upvalues: IPX (copy), ReactModule (copy), IPY (copy), AXPreloadModulesDelaySeconds (copy)
-				local IPXResult = IPX()
+				-- upvalues: IPY (copy), ReactModule (copy), IPZ (copy), AXPreloadModulesDelaySeconds (copy)
+				local IPYResult = IPY()
 				ReactModule.useEffect(function()
-					-- upvalues: IPXResult (copy), IPY (upval), AXPreloadModulesDelaySeconds (upval)
-					return if IPXResult then IPY(AXPreloadModulesDelaySeconds) else nil
-				end, { IPXResult })
+					-- upvalues: IPYResult (copy), IPZ (upval), AXPreloadModulesDelaySeconds (upval)
+					return if IPYResult then IPZ(AXPreloadModulesDelaySeconds) else nil
+				end, { IPYResult })
 			end
 		end
 		
-		function Tbl1.iPZ()
+		function Tbl1.iQa()
 			-- upvalues: Tbl1 (ref)
 			local UnifiedEventPageStore = Tbl1.resolveChunk("bundled").loadModule("ejj").Store.UnifiedEventPageStore
 			local AvatarScreen = Tbl1.resolveChunk("bundled").loadModule("eiP").Enums.AvatarScreen
@@ -308976,7 +308976,7 @@ return table.freeze({
 			end
 		end
 		
-		function Tbl1.iQb()
+		function Tbl1.iQc()
 			local function v58494() end
 			
 			return {
@@ -308987,12 +308987,12 @@ return table.freeze({
 			}
 		end
 		
-		function Tbl1.iQa()
+		function Tbl1.iQb()
 			-- upvalues: Tbl1 (ref)
-			return (Tbl1.loadModule("iQb"))
+			return (Tbl1.loadModule("iQc"))
 		end
 		
-		function Tbl1.iQc()
+		function Tbl1.iQd()
 			-- upvalues: Tbl1 (ref)
 			local Workspace1 = game:GetService("Workspace")
 			local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -309023,7 +309023,7 @@ return table.freeze({
 			return config
 		end
 		
-		function Tbl1.iOT()
+		function Tbl1.iOU()
 			-- upvalues: Tbl1 (ref)
 			local CorePackages = game:GetService("CorePackages")
 			local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
@@ -309032,17 +309032,17 @@ return table.freeze({
 			local UseSignalStateFunction = require(CorePackages.Packages.SignalsReact).useSignalState
 			local FFlagUseSignalsForAuthenticationStatus = Tbl1.resolveChunk("bundled").loadModule("vT").FFlagUseSignalsForAuthenticationStatus
 			local GetAuthenticationStatusStore = if FFlagUseSignalsForAuthenticationStatus then Tbl1.resolveChunk("bundled").loadModule("gBW").GetAuthenticationStatusStore else nil
-			local IOU = Tbl1.loadModule("iOU")
-			local IPj = Tbl1.loadModule("iPj")
-			local IPQ = Tbl1.loadModule("iPQ")
-			local GBY = Tbl1.resolveChunk("bundled").loadModule("gBY")
+			local IOV = Tbl1.loadModule("iOV")
+			local IPk = Tbl1.loadModule("iPk")
 			local IPR = Tbl1.loadModule("iPR")
-			local AXPrefetchMarketplaceIXP = Tbl1.loadModule("hsL").AXPrefetchMarketplaceIXP
+			local GBY = Tbl1.resolveChunk("bundled").loadModule("gBY")
 			local IPS = Tbl1.loadModule("iPS")
-			local IPW = Tbl1.loadModule("iPW")
+			local AXPrefetchMarketplaceIXP = Tbl1.loadModule("hsL").AXPrefetchMarketplaceIXP
+			local IPT = Tbl1.loadModule("iPT")
+			local IPX = Tbl1.loadModule("iPX")
 			local UseIsSpatialFunction = Tbl1.resolveChunk("bundled").loadModule("cjY").useIsSpatial
 			local UseStoreFunction = Tbl1.resolveChunk("bundled").loadModule("dRY").Hooks.RoactRodux.useStore
-			local IPZ = Tbl1.loadModule("iPZ")
+			local IQa = Tbl1.loadModule("iQa")
 			local EiB = Tbl1.resolveChunk("bundled").loadModule("eiB")
 			local FFlagAXDebugPanel = EiB.FFlagAXDebugPanel
 			local FFlagAXBackgroundsCycloramaVR = EiB.FFlagAXBackgroundsCycloramaVR
@@ -309053,7 +309053,7 @@ return table.freeze({
 			local FQG = if FFlagAXBringingItBack then Tbl1.resolveChunk("bundled").loadModule("fQG") else nil
 			
 			local function AvatarExperienceMountedAtStartup(p708)
-				-- upvalues: UseIsSpatialFunction (copy), FFlagAXBringingItBack (copy), UseSignalStateFunction (copy), FQE (copy), FQG (copy), UseStoreFunction (copy), GBY (copy), AXPrefetchMarketplaceIXP (copy), IPS (copy), AXPreloadModulesAfterStartup (copy), IPW (copy), ReactModule (copy), IPZ (copy), FFlagAXDebugPanel (copy), Tbl1 (upval), FFlagAXDebugMobileRbxlContentProbe (copy), IPQ (copy), IPj (copy), FFlagAXBackgroundsCycloramaVR (copy), IOU (copy), IPR (copy)
+				-- upvalues: UseIsSpatialFunction (copy), FFlagAXBringingItBack (copy), UseSignalStateFunction (copy), FQE (copy), FQG (copy), UseStoreFunction (copy), GBY (copy), AXPrefetchMarketplaceIXP (copy), IPT (copy), AXPreloadModulesAfterStartup (copy), IPX (copy), ReactModule (copy), IQa (copy), FFlagAXDebugPanel (copy), Tbl1 (upval), FFlagAXDebugMobileRbxlContentProbe (copy), IPR (copy), IPk (copy), FFlagAXBackgroundsCycloramaVR (copy), IOV (copy), IPS (copy)
 				local UseIsSpatialResult = UseIsSpatialFunction()
 				local IsUseSignalStateResultMatch = if FFlagAXBringingItBack then UseSignalStateFunction(FQE(false).getColorThemeKey) == FQG.Classic else nil
 				local ShouldStart = p708.shouldStart
@@ -309061,31 +309061,31 @@ return table.freeze({
 				local IsAuthStatusMatch = p708.authStatus == GBY.LOGGED_IN or ShouldStart
 				
 				if AXPrefetchMarketplaceIXP.isEnabled() then
-					IPS()
+					IPT()
 				end
 				if AXPreloadModulesAfterStartup then
-					IPW()
+					IPX()
 				end
 				ReactModule.useEffect(function()
-					-- upvalues: IPZ (upval), UseStoreResult (copy)
-					IPZ(UseStoreResult)
+					-- upvalues: IQa (upval), UseStoreResult (copy)
+					IQa(UseStoreResult)
 				end, { UseStoreResult })
 				
 				if FFlagAXDebugPanel then
 					ReactModule.useEffect(function()
 						-- upvalues: Tbl1 (upval)
-						return (Tbl1.loadModule("iQa").register())
+						return (Tbl1.loadModule("iQb").register())
 					end, {})
 				end
 				if FFlagAXDebugMobileRbxlContentProbe then
 					ReactModule.useEffect(function()
 						-- upvalues: Tbl1 (upval)
-						Tbl1.loadModule("iQc").run()
+						Tbl1.loadModule("iQd").run()
 					end, {})
 				end
 				return ReactModule.createElement(ReactModule.Fragment, {}, {
-					ItemSelectionManager = ReactModule.createElement(IPQ),
-					AvatarSceneManager = if IsAuthStatusMatch then ReactModule.createElement(IPj, {
+					ItemSelectionManager = ReactModule.createElement(IPR),
+					AvatarSceneManager = if IsAuthStatusMatch then ReactModule.createElement(IPk, {
 						store = UseStoreResult,
 						shouldStart = ShouldStart,
 						shouldManageBackground = not UseIsSpatialResult or FFlagAXBackgroundsCycloramaVR,
@@ -309093,8 +309093,8 @@ return table.freeze({
 						isClassicTheme = if FFlagAXBringingItBack then IsUseSignalStateResultMatch else nil,
 						renderSky = ShouldStart
 					}) else nil,
-					AvatarExperienceInitialization = if IsAuthStatusMatch then ReactModule.createElement(IOU) else nil,
-					AvatarExperienceIXPDiagnostics = ReactModule.createElement(IPR)
+					AvatarExperienceInitialization = if IsAuthStatusMatch then ReactModule.createElement(IOV) else nil,
+					AvatarExperienceIXPDiagnostics = ReactModule.createElement(IPS)
 				})
 			end
 			
