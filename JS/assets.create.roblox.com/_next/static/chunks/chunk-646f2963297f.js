@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "c475b2b1-4a02-4c1a-3487-a5ee4ca2f48e")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "b6993562-d635-5b4b-a781-b588b1e6d6a5")
     } catch (e) {}
 }();
 (() => {
@@ -2304,7 +2304,8 @@
                 if (null == a) return;
                 let b = a instanceof Date ? a : new Date(a);
                 return Number.isNaN(b.getTime()) ? void 0 : b
-            };
+            },
+            H = /^[1-9]\d*$/;
         a.s(["$", 0, a => "All" === a, "A", 0, a => null != a && w.has(a), "B", 0, A, "C", 0, z, "D", 0, a => a !== g.G.TextDocument, "G", 0, k, "L", 0, a => {
             let {
                 defaultSource: b,
@@ -2329,37 +2330,36 @@
             let d = new Set(a.map(a => a.assetId));
             return [...a, ...[...b.values()].filter(a => null != a.assetType && (0 === c.length || c.includes(a.assetType)) && !d.has(a.assetId))]
         }, "c", 0, (a, b) => a === i.f.TextDocument ? !0 === b : x.has(a), "d", 0, j, "e", 0, a => null != a && s.has(a), "g", 0, m, "h", 0, (a, b) => null != a && !!u.has(a) && (!v.has(a) || !0 === b), "i", 0, a => {
-            var b, c, d, e, g, h, i, j, k, l, m, n;
-            let o, p = null == (e = a.assetItem) ? void 0 : e.asset;
+            var b, c, d, e, g, h, i, j, k, l, m;
+            let n, o, p = null == (d = a.assetItem) ? void 0 : d.asset;
             if (null == p) return;
             let q = "number" == typeof p.assetId ? p.assetId : Number.parseInt(null != (b = p.assetId) ? b : "", 10);
             if (Number.isNaN(q)) return;
-            let r = null == (g = p.displayName) ? void 0 : g.trim(),
-                s = null == (j = p.creationContext) || null == (i = j.creator) || null == (h = i.name) ? void 0 : h.trim(),
-                t = Number.parseInt(null != (c = p.revisionId) ? c : "", 10),
-                u = null == (k = p.moderationResult) ? void 0 : k.moderationState;
+            let r = null == (e = p.displayName) ? void 0 : e.trim(),
+                s = null == (i = p.creationContext) || null == (h = i.creator) || null == (g = h.name) ? void 0 : g.trim(),
+                t = null == (j = p.moderationResult) ? void 0 : j.moderationState;
             return {
-                id: null != (d = a.path) ? d : q.toString(),
+                id: null != (c = a.path) ? c : q.toString(),
                 assetId: q,
                 assetType: (a => {
                     if (null != a) return C[a.toString().toUpperCase()]
                 })(p.assetType),
                 created: G(p.createTime),
                 creatorName: null == s || 0 === s.length ? void 0 : s,
-                isPackage: (null == (l = a.assetItem) ? void 0 : l.isPackage) === !0,
-                moderationState: u === f.N.Approved || u === f.N.Rejected || u === f.N.Reviewing ? u : void 0,
+                isPackage: (null == (k = a.assetItem) ? void 0 : k.isPackage) === !0,
+                moderationState: t === f.N.Approved || t === f.N.Rejected || t === f.N.Reviewing ? t : void 0,
                 name: null == r || 0 === r.length ? q.toString() : r,
-                sources: (n = null == (m = a.assetItem) ? void 0 : m.sources, o = new Set, null == n || n.forEach(a => {
+                sources: (m = null == (l = a.assetItem) ? void 0 : l.sources, n = new Set, null == m || m.forEach(a => {
                     Object.entries(a).forEach(a => {
                         let [b, c] = a;
                         if (null == c) return;
                         let d = D[b];
-                        null != d && o.add(d)
+                        null != d && n.add(d)
                     })
-                }), [...o]),
+                }), [...n]),
                 state: p.state === f.A.Active || p.state === f.A.Archived ? p.state : void 0,
                 updated: G(p.updateTime),
-                version: Number.isNaN(t) || t <= 0 ? void 0 : t,
+                revisionId: null != (o = p.revisionId) && H.test(o) ? Number(o) : void 0,
                 versionStatus: p.versionStatus === f.e.Draft || p.versionStatus === f.e.Published ? p.versionStatus : void 0
             }
         }, "j", 0, (a, b) => a === p[b].ascending ? "ascending" : a === p[b].descending ? "descending" : "none", "k", 0, a => "grid" === a || "list" === a, "n", 0, a => n.some(b => b === a), "o", 0, (a, b) => b || F(1 === a.length ? a[0] : void 0), "p", 0, l, "v", 0, (a, b) => b.trim().length > 0 ? void 0 : o[a], "w", 0, (a, b) => null != b ? {
@@ -3000,45 +3000,46 @@
     }, 917852, a => {
         a.s(["$", 0, "https://".concat("roblox.com", "/my/account?addParent#!/parental-controls"), "W", 0, "https://".concat("roblox.com", "/my/account?ageVerification#!/info"), "Y", 0, "https://".concat("roblox.com", "/my/account?idVerification#!/info"), "j", 0, "https://".concat("roblox.com", "/my/account#!/security"), "l", 0, "https://".concat("roblox.com", "/my/account#!/info")])
     }, 576069, a => {
-        var b = a.i(910272),
-            c = a.i(814975),
-            d = a.i(605050);
-        let e = ["creatorEligibility"];
+        var b = a.i(463146),
+            c = a.i(910272),
+            d = a.i(814975),
+            e = a.i(605050);
+        let f = ["creatorEligibility"];
         a.s(["C", 0, function() {
             let {
                 overrideUserId: a,
-                isReady: f = !0,
-                refetchInterval: g = !1
+                isReady: g = !0,
+                refetchOnWindowFocus: h = !1
             } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {}, {
-                user: h
-            } = (0, c.f)(), i = null == h ? void 0 : h.id, j = null != a ? a : i;
-            return (0, b.f)({
-                queryKey: [...e, null != j ? j : null],
-                queryFn: async () => d.f.coreContentGetCreatorEligibility({
-                    userId: j
-                }),
-                enabled: f && !!j,
-                refetchInterval: g,
-                refetchIntervalInBackground: !0
+                user: i
+            } = (0, d.f)(), j = null == i ? void 0 : i.id, k = null != a ? a : j;
+            return (0, c.f)({
+                queryKey: [...f, null != k ? k : null],
+                queryFn: void 0 !== k ? async () => e.f.coreContentGetCreatorEligibility({
+                    userId: k
+                }) : b.V,
+                enabled: g && !!k,
+                refetchOnWindowFocus: h
             })
-        }, "r", 0, e])
+        }, "r", 0, f])
     }, 868505, a => {
-        var b = a.i(910272),
-            c = a.i(814975),
-            d = a.i(605050);
+        var b = a.i(463146),
+            c = a.i(910272),
+            d = a.i(814975),
+            e = a.i(605050);
         a.s(["f", 0, function() {
             let {
                 overrideUserId: a,
-                isReady: e = !0
+                isReady: f = !0
             } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {}, {
-                user: f
-            } = (0, c.f)(), g = null == f ? void 0 : f.id, h = null != a ? a : g;
-            return (0, b.f)({
-                queryKey: ["publishPermissions", null != h ? h : null],
-                queryFn: async () => d.f.coreContentGetCreatorPublishPermissions({
-                    userId: h
-                }),
-                enabled: e && !!h
+                user: g
+            } = (0, d.f)(), h = null == g ? void 0 : g.id, i = null != a ? a : h;
+            return (0, c.f)({
+                queryKey: ["publishPermissions", null != i ? i : null],
+                queryFn: void 0 !== i ? async () => e.f.coreContentGetCreatorPublishPermissions({
+                    userId: i
+                }) : b.V,
+                enabled: f && !!i
             })
         }])
     }, 561098, a => {
@@ -3260,5 +3261,5 @@
     }]);
 })()
 
-//# debugId=c475b2b1-4a02-4c1a-3487-a5ee4ca2f48e
-//# sourceMappingURL=1ulw2far3f8pb.js.map
+//# debugId=b6993562-d635-5b4b-a781-b588b1e6d6a5
+//# sourceMappingURL=3n5hpc3s89t_z.js.map

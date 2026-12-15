@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "2b870382-1f1a-7686-1a3c-815413221738")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "fd7c5cf4-5fd3-232a-877d-20aaeedaea26")
     } catch (e) {}
 }();
 (() => {
@@ -1210,6 +1210,7 @@
                 }, [h]));
                 return (0, b.useEffect)(() => {
                     let b = a => {
+                            if (!(a instanceof CustomEvent)) return;
                             let {
                                 key: b,
                                 newValue: c
@@ -1221,7 +1222,7 @@
                                 key: c,
                                 newValue: d
                             } = b;
-                            b.storageArea === a() && c === e && l(JSON.parse(d))
+                            b.storageArea === a() && c === e && l(JSON.parse(null != d ? d : "null"))
                         };
                     return window.addEventListener("storage", c), window.addEventListener(d, b), () => {
                         window.removeEventListener("storage", c), window.removeEventListener(d, b)
@@ -1266,5 +1267,5 @@
     }]);
 })()
 
-//# debugId=2b870382-1f1a-7686-1a3c-815413221738
-//# sourceMappingURL=3bxxl-h1eovjy.js.map
+//# debugId=fd7c5cf4-5fd3-232a-877d-20aaeedaea26
+//# sourceMappingURL=0498tktnzf0g-.js.map

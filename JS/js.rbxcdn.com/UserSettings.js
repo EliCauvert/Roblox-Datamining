@@ -2,10 +2,10 @@
     try {
         var e = "u" > typeof window ? window : "u" > typeof global ? global : "u" > typeof globalThis ? globalThis : "u" > typeof self ? self : {};
         e.SENTRY_RELEASE = {
-            id: "c211170bca67ecedd4c8c840bfab5f63bc9a373c"
+            id: "51ef937bd172bb89b6cad8c63dc651f12c9223d5"
         };
         var t = (new e.Error).stack;
-        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "377e862e-541c-4dd4-b8fe-d8723ac9cd18", e._sentryDebugIdIdentifier = "sentry-dbid-377e862e-541c-4dd4-b8fe-d8723ac9cd18")
+        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "a4f33962-01ee-4547-b3d1-919be69c7ba2", e._sentryDebugIdIdentifier = "sentry-dbid-a4f33962-01ee-4547-b3d1-919be69c7ba2")
     } catch (e) {}
 }(),
 function() {
@@ -33986,7 +33986,7 @@ function() {
                     success: function() {},
                     warning: function() {}
                 },
-                e8 = function(e) {
+                e6 = function(e) {
                     var t = e.children,
                         n = e.translatedCloseLabel,
                         r = (0, e_._)((0, em.useState)(null), 2),
@@ -34029,7 +34029,7 @@ function() {
                         }, i.id)]
                     })
                 },
-                e6 = function() {
+                e8 = function() {
                     var e = (0, em.useContext)(e4);
                     return e || {
                         snackbarService: e5
@@ -34480,10 +34480,10 @@ function() {
                 return /auto|scroll|overlay|hidden|clip/.test(n + i + r) && !t3.has(a)
             }
             var t5 = new Set(["table", "td", "th"]),
-                t8 = [":popover-open", ":modal"];
+                t6 = [":popover-open", ":modal"];
 
-            function t6(e) {
-                return t8.some(function(t) {
+            function t8(e) {
+                return t6.some(function(t) {
                     try {
                         return e.matches(t)
                     } catch (e) {
@@ -34733,7 +34733,7 @@ function() {
 
             function nC(e, t) {
                 var n, r = tJ(e);
-                if (t6(e)) return r;
+                if (t8(e)) return r;
                 if (!t1(e)) {
                     for (var i = ns(e); i && !ni(i);) {
                         if (t0(i) && !nS(i)) return i;
@@ -34745,7 +34745,7 @@ function() {
                 return a && ni(a) && nS(a) && !nt(a) ? r : a || function(e) {
                     for (var t = ns(e); t1(t) && !ni(t);) {
                         if (nt(t)) return t;
-                        if (t6(t)) break;
+                        if (t8(t)) break;
                         t = ns(t)
                     }
                     return null
@@ -34758,7 +34758,7 @@ function() {
                         r = e.offsetParent,
                         i = "fixed" === e.strategy,
                         a = tZ(r),
-                        o = !!t && t6(t.floating);
+                        o = !!t && t8(t.floating);
                     if (r === a || o && i) return n;
                     var s = {
                             scrollLeft: 0,
@@ -34785,7 +34785,7 @@ function() {
                         n = e.boundary,
                         r = e.rootBoundary,
                         i = e.strategy,
-                        a = "clippingAncestors" === n ? t6(t) ? [] : function(e, t) {
+                        a = "clippingAncestors" === n ? t8(t) ? [] : function(e, t) {
                             var n = t.get(e);
                             if (n) return n;
                             for (var r = nl(e, [], !1).filter(function(e) {
@@ -35677,7 +35677,7 @@ function() {
                 };
             n4.displayName = nJ;
             var n5 = "PopperAnchor",
-                n8 = em.forwardRef(function(e, t) {
+                n6 = em.forwardRef(function(e, t) {
                     var n = e.__scopePopper,
                         r = e.virtualRef,
                         i = eC(e, ["__scopePopper", "virtualRef"]),
@@ -35690,9 +35690,9 @@ function() {
                         ref: s
                     }))
                 });
-            n8.displayName = n5;
-            var n6 = "PopperContent",
-                n9 = (0, e_._)(n$(n6), 2),
+            n6.displayName = n5;
+            var n8 = "PopperContent",
+                n9 = (0, e_._)(n$(n8), 2),
                 n7 = n9[0],
                 re = n9[1],
                 rt = em.forwardRef(function(e, t) {
@@ -35715,7 +35715,7 @@ function() {
                         k = void 0 === P ? "optimized" : P,
                         R = e.onPlaced,
                         I = eC(e, ["__scopePopper", "side", "sideOffset", "align", "alignOffset", "arrowPadding", "avoidCollisions", "collisionBoundary", "collisionPadding", "sticky", "hideWhenDetached", "updatePositionStrategy", "onPlaced"]),
-                        D = n3(n6, p),
+                        D = n3(n8, p),
                         N = (0, e_._)(em.useState(null), 2),
                         O = N[0],
                         L = N[1],
@@ -35861,7 +35861,7 @@ function() {
                         })
                     })
                 });
-            rt.displayName = n6;
+            rt.displayName = n8;
             var rn = "PopperArrow",
                 rr = {
                     top: "bottom",
@@ -36206,7 +36206,7 @@ function() {
                         return function() {
                             return document.removeEventListener("pointerup", c)
                         }
-                    }, [c]), (0, eh.jsx)(n8, ex((0, eS._)({
+                    }, [c]), (0, eh.jsx)(n6, ex((0, eS._)({
                         asChild: !0
                     }, o), {
                         children: (0, eh.jsx)(nQ.button, ex((0, eS._)({
@@ -36751,16 +36751,16 @@ function() {
             var r3 = window.RadixUI["react-focus-guards"],
                 r4 = window.RadixUI["react-focus-scope"],
                 r5 = (null == (Ok = globalThis) ? void 0 : Ok.document) ? em.useLayoutEffect : function() {},
-                r8 = em[" useId ".trim().toString()] || function() {},
-                r6 = 0;
+                r6 = em[" useId ".trim().toString()] || function() {},
+                r8 = 0;
 
             function r9(e) {
-                var t = (0, e_._)(em.useState(r8()), 2),
+                var t = (0, e_._)(em.useState(r6()), 2),
                     n = t[0],
                     r = t[1];
                 return r5(function() {
                     e || r(function(e) {
-                        return null != e ? e : String(r6++)
+                        return null != e ? e : String(r8++)
                     })
                 }, [e]), e || (n ? "radix-".concat(n) : "")
             }
@@ -37481,18 +37481,18 @@ function() {
                         styles: i2(a, !t, i, n ? "" : "!important")
                     })
                 },
-                i8 = !1;
+                i6 = !1;
             if ("u" > typeof window) try {
-                var i6 = Object.defineProperty({}, "passive", {
+                var i8 = Object.defineProperty({}, "passive", {
                     get: function() {
-                        return i8 = !0, !0
+                        return i6 = !0, !0
                     }
                 });
-                window.addEventListener("test", i6, i6), window.removeEventListener("test", i6, i6)
+                window.addEventListener("test", i8, i8), window.removeEventListener("test", i8, i8)
             } catch (e) {
-                i8 = !1
+                i6 = !1
             }
-            var i9 = !!i8 && {
+            var i9 = !!i6 && {
                     passive: !1
                 },
                 i7 = function(e, t) {
@@ -37669,7 +37669,7 @@ function() {
                         current: null
                     },
                     itemMap: new Map
-                }), 2))[0], I5 = I3[1], (I8 = function(e) {
+                }), 2))[0], I5 = I3[1], (I6 = function(e) {
                     var t = e.scope,
                         n = e.children,
                         r = eg().useRef(null),
@@ -37680,15 +37680,15 @@ function() {
                         collectionRef: r,
                         children: n
                     })
-                }).displayName = I$, I9 = rZ(I6 = ap + "CollectionSlot"), (I7 = eg().forwardRef(function(e, t) {
+                }).displayName = I$, I9 = rZ(I8 = ap + "CollectionSlot"), (I7 = eg().forwardRef(function(e, t) {
                     var n = e.scope,
                         r = e.children,
-                        i = eV(t, I5(I6, n).collectionRef);
+                        i = eV(t, I5(I8, n).collectionRef);
                     return (0, eh.jsx)(I9, {
                         ref: i,
                         children: r
                     })
-                })).displayName = I6, Dt = "data-radix-collection-item", Dn = rZ(De = ap + "CollectionItemSlot"), (Dr = eg().forwardRef(function(e, t) {
+                })).displayName = I8, Dt = "data-radix-collection-item", Dn = rZ(De = ap + "CollectionItemSlot"), (Dr = eg().forwardRef(function(e, t) {
                     var n = e.scope,
                         r = e.children,
                         i = eC(e, ["scope", "children"]),
@@ -37707,7 +37707,7 @@ function() {
                         children: r
                     }))
                 })).displayName = De, [{
-                    Provider: I8,
+                    Provider: I6,
                     Slot: I7,
                     ItemSlot: Dr
                 }, function(e) {
@@ -38555,17 +38555,17 @@ function() {
                     })
                 });
             a5.displayName = a4;
-            var a8 = "SelectItemIndicator",
-                a6 = em.forwardRef(function(e, t) {
+            var a6 = "SelectItemIndicator",
+                a8 = em.forwardRef(function(e, t) {
                     var n = e.__scopeSelect,
                         r = eC(e, ["__scopeSelect"]);
-                    return a2(a8, n).isSelected ? (0, eh.jsx)(r7.span, ex((0, eS._)({
+                    return a2(a6, n).isSelected ? (0, eh.jsx)(r7.span, ex((0, eS._)({
                         "aria-hidden": !0
                     }, r), {
                         ref: t
                     })) : null
                 });
-            a6.displayName = a8;
+            a8.displayName = a6;
             var a9 = "SelectScrollUpButton";
             em.forwardRef(function(e, t) {
                 var n = aF(a9, e.__scopeSelect),
@@ -39416,7 +39416,7 @@ function() {
             function o5(e) {
                 return em.isValidElement(e) && "function" == typeof e.type && "__radixId" in e.type && e.type.__radixId === o4
             }(0, o2._)(Map);
-            var o8 = ["a", "button", "div", "form", "h2", "h3", "img", "input", "label", "li", "nav", "ol", "p", "select", "span", "svg", "ul"].reduce(function(e, t) {
+            var o6 = ["a", "button", "div", "form", "h2", "h3", "img", "input", "label", "li", "nav", "ol", "p", "select", "span", "svg", "ul"].reduce(function(e, t) {
                     var n = o3("Primitive.".concat(t)),
                         r = em.forwardRef(function(e, r) {
                             var i = e.asChild,
@@ -39428,7 +39428,7 @@ function() {
                         });
                     return r.displayName = "Primitive.".concat(t), ex((0, eS._)({}, e), (0, eb._)({}, t, r))
                 }, {}),
-                o6 = em[" useInsertionEffect ".trim().toString()] || r5;
+                o8 = em[" useInsertionEffect ".trim().toString()] || r5;
 
             function o9(e) {
                 var t, n, r, i, a, o, s, l, u = e.prop,
@@ -39438,7 +39438,7 @@ function() {
                     p = (0, e_._)((n = (t = {
                         defaultProp: c,
                         onChange: void 0 === d ? function() {} : d
-                    }).defaultProp, r = t.onChange, a = (i = (0, e_._)(em.useState(n), 2))[0], o = i[1], s = em.useRef(a), l = em.useRef(r), o6(function() {
+                    }).defaultProp, r = t.onChange, a = (i = (0, e_._)(em.useState(n), 2))[0], o = i[1], s = em.useRef(a), l = em.useRef(r), o8(function() {
                         l.current = r
                     }, [r]), em.useEffect(function() {
                         if (s.current !== a) {
@@ -39611,7 +39611,7 @@ function() {
                                 return e - 1
                             })
                         }, []),
-                        children: (0, eh.jsx)(o8.div, ex((0, eS._)({
+                        children: (0, eh.jsx)(o6.div, ex((0, eS._)({
                             tabIndex: _ || 0 === T ? -1 : 0,
                             "data-orientation": r
                         }, f), {
@@ -39674,7 +39674,7 @@ function() {
                         id: c,
                         focusable: i,
                         active: void 0 !== a && a,
-                        children: (0, eh.jsx)(o8.span, ex((0, eS._)({
+                        children: (0, eh.jsx)(o6.span, ex((0, eS._)({
                             tabIndex: f ? 0 : -1,
                             "data-orientation": d.orientation
                         }, l), {
@@ -39926,7 +39926,7 @@ function() {
                         "aria-hidden": !0,
                         "data-testid": "foundation-web-menu-item-check",
                         className: eR("flex items-center justify-center shrink-0", eR(sM[t], i ? sF : sj[t]))
-                    }, "dropdown" === n ? eg().createElement(a6, {
+                    }, "dropdown" === n ? eg().createElement(a8, {
                         asChild: !0
                     }, eg().createElement(sq, {
                         size: t
@@ -40237,7 +40237,7 @@ function() {
                     }), n
                 },
                 s5 = (OI = {}, (0, eb._)(OI, s2.creatorCollaboration, "/privacy/Communication/StudioCollaboration"), (0, eb._)(OI, s2.addParent, "/".concat(sZ.ParentalControls)), OI),
-                s8 = function() {
+                s6 = function() {
                     var e = s4(window.location.href),
                         t = Object.values(s2).filter(function(t) {
                             return e.has(t)
@@ -40247,7 +40247,7 @@ function() {
                         return t && s3(t)
                     })
                 },
-                s6 = function(e) {
+                s8 = function(e) {
                     var t = new URL(e, window.location.origin),
                         n = t.hash.startsWith("#") ? t.hash.slice(1) : t.hash,
                         r = n.startsWith("!") ? n.slice(1) : n,
@@ -41803,10 +41803,10 @@ function() {
                 };
             l4();
             var l5 = "Dialog",
-                l8 = (0, e_._)(rX(l5), 2),
-                l6 = l8[0];
-            l8[1];
-            var l9 = (0, e_._)(l6(l5), 2),
+                l6 = (0, e_._)(rX(l5), 2),
+                l8 = l6[0];
+            l6[1];
+            var l9 = (0, e_._)(l8(l5), 2),
                 l7 = l9[0],
                 ue = l9[1],
                 ut = function(e) {
@@ -41862,7 +41862,7 @@ function() {
                 }))
             }).displayName = un;
             var ur = "DialogPortal",
-                ui = (0, e_._)(l6(ur, {
+                ui = (0, e_._)(l8(ur, {
                     forceMount: void 0
                 }), 2),
                 ua = ui[0],
@@ -42117,7 +42117,7 @@ function() {
                     wordWrap: "normal"
                 }),
                 uk = em.forwardRef(function(e, t) {
-                    return (0, eh.jsx)(o8.span, ex((0, eS._)({}, e), {
+                    return (0, eh.jsx)(o6.span, ex((0, eS._)({}, e), {
                         ref: t,
                         style: (0, eS._)({}, uP, e.style)
                     }))
@@ -42488,8 +42488,8 @@ function() {
                 },
                 u4 = "Heading.TiredOfPasswordsUpsell",
                 u5 = "Description.PasskeysUpsellDescription",
-                u8 = "Action.AddPasskey",
-                u6 = "Label.PasskeyV2",
+                u6 = "Action.AddPasskey",
+                u8 = "Label.PasskeyV2",
                 u9 = "Label.NumPasskeysAddedSingular",
                 u7 = "Label.NumPasskeysAddedPlural",
                 ce = "Label.Manage",
@@ -42611,8 +42611,8 @@ function() {
             var c3 = "Description.SuccessDialogMessage",
                 c4 = "MessageUnknownError",
                 c5 = "Action.Dialog.Close",
-                c8 = "Action.Dialog.Success",
-                c6 = {
+                c6 = "Action.Dialog.Success",
+                c8 = {
                     title: "Heading.Dialog.DefaultSuccess",
                     body: "Response.Dialog.DefaultSuccessMessage"
                 },
@@ -43368,8 +43368,8 @@ function() {
                 d3 = window.CoreUtilities,
                 d4 = "ChallengeAbandonedError",
                 d5 = ((DB = {})[DB.TooManyRequests = 5] = "TooManyRequests", DB[DB.FeatureDisabled = 7] = "FeatureDisabled", DB),
-                d8 = ((DV = {})[DV.InvalidParameters = 1] = "InvalidParameters", DV[DV.InvalidBody = 2] = "InvalidBody", DV[DV.Unauthorized = 3] = "Unauthorized", DV[DV.Forbidden = 4] = "Forbidden", DV[DV.NullRequiredParameters = 13] = "NullRequiredParameters", DV),
-                d6 = ((Dq = {}).UserBlockingLimitReached = "UserBlockingLimitReached", Dq.ExperienceBlockingLimitReached = "ExperienceBlockingLimitReached", Dq.ParentNotVerified = "ParentNotVerified", Dq),
+                d6 = ((DV = {})[DV.InvalidParameters = 1] = "InvalidParameters", DV[DV.InvalidBody = 2] = "InvalidBody", DV[DV.Unauthorized = 3] = "Unauthorized", DV[DV.Forbidden = 4] = "Forbidden", DV[DV.NullRequiredParameters = 13] = "NullRequiredParameters", DV),
+                d8 = ((Dq = {}).UserBlockingLimitReached = "UserBlockingLimitReached", Dq.ExperienceBlockingLimitReached = "ExperienceBlockingLimitReached", Dq.ParentNotVerified = "ParentNotVerified", Dq),
                 d9 = ((Dz = {}).ConsentAlreadyApplied = "ConsentAlreadyApplied", Dz.AlreadyLinked = "AlreadyLinked", Dz.Unknown = "Unknown", Dz),
                 d7 = ((DH = {})[DH.TooShort = 1] = "TooShort", DH[DH.TooLong = 2] = "TooLong", DH[DH.InvalidCharacters = 3] = "InvalidCharacters", DH[DH.Moderated = 4] = "Moderated", DH[DH.Throttled = 5] = "Throttled", DH[DH.InvalidCharacterSetCombination = 8] = "InvalidCharacterSetCombination", DH[DH.NameNotAvailable = 9] = "NameNotAvailable", DH),
                 fe = ((DW = {}).GET = "get", DW.POST = "post", DW.DELETE = "delete", DW.PUT = "put", DW.PATCH = "patch", DW),
@@ -43734,7 +43734,7 @@ function() {
                         titleResourceId: e,
                         bodyResourceId: t,
                         neutralButtonTextResourceId: void 0,
-                        actionButtonTextResourceId: c8,
+                        actionButtonTextResourceId: c6,
                         disableActionButton: !1,
                         disabledNeutralButton: !1,
                         size: null != n ? n : "sm",
@@ -43808,7 +43808,7 @@ function() {
                 f5 = function(e, t, n) {
                     return "/parental-requests?requestType=".concat(t, "&source=SettingsPage&childUserId=").concat(e).concat(n ? "&target=".concat(encodeURIComponent(n)) : "", "&redirectUrl=").concat(encodeURIComponent(window.location.href))
                 },
-                f8 = function(e) {
+                f6 = function(e) {
                     var t = new URLSearchParams({
                         targetId: e.targetId,
                         submitterId: e.submitterId,
@@ -43816,7 +43816,7 @@ function() {
                     });
                     return "/report-abuse/?".concat(t.toString())
                 },
-                f6 = "".concat(ev.EnvironmentUrls.apiGatewayUrl, "/experience-blocking-api/v1/get-blocked-experiences"),
+                f8 = "".concat(ev.EnvironmentUrls.apiGatewayUrl, "/experience-blocking-api/v1/get-blocked-experiences"),
                 f9 = "".concat(ev.EnvironmentUrls.apiGatewayUrl, "/experience-blocking-api/v1/get-approved-experiences"),
                 f7 = "".concat(ev.EnvironmentUrls.gamesApi, "/v1/games"),
                 pe = "".concat(ev.EnvironmentUrls.apiGatewayUrl, "/experience-guidelines-service/v1beta1/multi-age-recommendation"),
@@ -43883,8 +43883,8 @@ function() {
                 pP = ((D3 = {}).AllAges = "AllAges", D3.NinePlus = "NinePlus", D3.ThirteenPlus = "ThirteenPlus", D3.SeventeenPlus = "SeventeenPlus", D3.EighteenPlus = "EighteenPlus", D3),
                 pk = ((D4 = {}).Discoverable = "Discoverable", D4.NotDiscoverable = "NotDiscoverable", D4),
                 pR = ((D5 = {}).Default = "Default", D5.Amethyst = "Amethyst", D5.Emerald = "Emerald", D5.Peridot = "Peridot", D5.Rose = "Rose", D5.Ruby = "Ruby", D5.CosmicDust = "CosmicDust", D5.PolarFreeze = "PolarFreeze", D5.SuperCharge = "SuperCharge", D5.ElectricLime = "ElectricLime", D5.LavaGlow = "LavaGlow", D5.StarBurst = "StarBurst", D5.PixelPop = "PixelPop", D5.NebulaDrift = "NebulaDrift", D5.NitroFrost = "NitroFrost", D5.CircuitRush = "CircuitRush", D5.KineticEnergy = "KineticEnergy", D5.InfernoBlast = "InfernoBlast", D5.HyperPlum = "HyperPlum", D5.QuantumPulse = "QuantumPulse", D5.Classic = "Classic", D5.Halloween2026 = "Halloween2026", D5),
-                pI = ((D8 = {}).AllUsers = "All", D8.Friends = "Friends", D8.Following = "Following", D8.Followers = "Followers", D8.NoOne = "NoOne", D8.TrustedFriends = "TrustedFriends", D8),
-                pD = ((D6 = {}).AllUsers = "AllUsers", D6.Friends = "Friends", D6.FriendsAndFollowing = "FriendsAndFollowing", D6.FriendsFollowingAndFollowers = "FriendsFollowingAndFollowers", D6.NoOne = "NoOne", D6.TrustedFriends = "TrustedFriends", D6),
+                pI = ((D6 = {}).AllUsers = "All", D6.Friends = "Friends", D6.Following = "Following", D6.Followers = "Followers", D6.NoOne = "NoOne", D6.TrustedFriends = "TrustedFriends", D6),
+                pD = ((D8 = {}).AllUsers = "AllUsers", D8.Friends = "Friends", D8.FriendsAndFollowing = "FriendsAndFollowing", D8.FriendsFollowingAndFollowers = "FriendsFollowingAndFollowers", D8.NoOne = "NoOne", D8.TrustedFriends = "TrustedFriends", D8),
                 pN = ((D9 = {}).Default = "NotificationsOnlyOnThresholdPassed", D9.AllNotifications = "NotificationsEveryAmountSpent", D9.NotificationsOff = "NotificationsOff", D9),
                 pO = ((D7 = {}).Yes = "Yes", D7.No = "No", D7),
                 pL = ((Ne = {}).Enabled = "Enabled", Ne.Disabled = "Disabled", Ne),
@@ -43943,9 +43943,9 @@ function() {
                 p3 = "".concat(p0, "/settings-and-options"),
                 p4 = "".concat(p1, "/settings-and-options-subset"),
                 p5 = "".concat(ev.EnvironmentUrls.userSettingsApi, "/v3/user-settings"),
-                p8 = "".concat(p5, "/settings-and-options"),
-                p6 = "".concat(ev.EnvironmentUrls.userSettingsApi, "/v1/account-insights"),
-                p9 = "".concat(p6, "/age-group"),
+                p6 = "".concat(p5, "/settings-and-options"),
+                p8 = "".concat(ev.EnvironmentUrls.userSettingsApi, "/v1/account-insights"),
+                p9 = "".concat(p8, "/age-group"),
                 p7 = "".concat(ev.EnvironmentUrls.billingApi, "/v1/parental-controls/get-settings"),
                 he = "".concat(ev.EnvironmentUrls.apiGatewayUrl, "/transfer/v1/robux-transfer/child-transfer-limit"),
                 ht = "".concat(ev.EnvironmentUrls.apiGatewayUrl, "/transfer/v1/robux-transfer/user-transfer-limit"),
@@ -44684,7 +44684,6 @@ function() {
                     updateInventorySettingPopupMessage: "Response.Dialog.UpdateInventorySetting",
                     updateTradeSettingPopupMessage: "Response.Dialog.UpdateTradeSetting",
                     privacyRightsRequest: "Description.PrivacyRightsRequest",
-                    tradingAndInventoryDescription: "Description.TradingAndInventory",
                     tradingLabel: "Label.Trading",
                     tradingDescription: "Description.TradeSetting",
                     parentSideTradingDescription: "Description.ParentSide.TradeSetting",
@@ -44854,7 +44853,7 @@ function() {
                 },
                 h4 = h3.pageTitles,
                 h5 = hG.pageTitles,
-                h8 = function(e) {
+                h6 = function(e) {
                     var t, n, r, i, a, o, s = (t = {}, (0, eb._)(t, hB.ContentRestrictions, {
                             name: hB.ContentRestrictions,
                             path: "".concat(e, "/").concat(hB.ContentRestrictions),
@@ -45013,7 +45012,7 @@ function() {
                         visibilityAndPrivateServersPages: f
                     }
                 },
-                h6 = function(e) {
+                h8 = function(e) {
                     var t = hY(e),
                         n = {
                             name: hq.LinkedChildDetails,
@@ -45051,7 +45050,7 @@ function() {
                         };
                     return ex((0, eS._)({
                         linkedChildDetailsLandingPage: n
-                    }, h8(t)), {
+                    }, h6(t)), {
                         consentCenterPage: r,
                         friendManagementPage: i,
                         editProfilePage: a,
@@ -45072,7 +45071,7 @@ function() {
                             prepare: function(e) {
                                 return {
                                     payload: e.childrenInfoList.reduce(function(e, t) {
-                                        return ex((0, eS._)({}, e), (0, eb._)({}, t.userId, h6(t.userId)))
+                                        return ex((0, eS._)({}, e), (0, eb._)({}, t.userId, h8(t.userId)))
                                     }, {})
                                 }
                             },
@@ -45479,7 +45478,7 @@ function() {
                         name: "experience-chat-no-one"
                     }]
                 },
-                v8 = function() {
+                v6 = function() {
                     return [{
                         label: vJ,
                         value: pD.AllUsers,
@@ -45492,7 +45491,7 @@ function() {
                         name: "experience-whisper-chat-no-one"
                     }]
                 },
-                v6 = function() {
+                v8 = function() {
                     return [{
                         label: vJ,
                         value: pU.AllConnections,
@@ -45528,7 +45527,7 @@ function() {
                         name: "studio-collaboration-no-one"
                     }]
                 },
-                v7 = (OZ = {}, (0, eb._)(OZ, pz.whoCanChatWithMeInExperiences, v5), (0, eb._)(OZ, pz.whoCanWhisperChatWithMeInExperiences, v8), (0, eb._)(OZ, pz.whoCanPartyWithMe, v6), OZ),
+                v7 = (OZ = {}, (0, eb._)(OZ, pz.whoCanChatWithMeInExperiences, v5), (0, eb._)(OZ, pz.whoCanWhisperChatWithMeInExperiences, v6), (0, eb._)(OZ, pz.whoCanPartyWithMe, v8), OZ),
                 me = "/".concat(sZ.Privacy),
                 mt = h3.pageTitles,
                 mn = (O$ = {}, (0, eb._)(O$, hB.ContentRestrictions, {
@@ -45694,7 +45693,7 @@ function() {
                                                                 switch (l.label) {
                                                                     case 0:
                                                                         return [4, r({
-                                                                            url: f6,
+                                                                            url: f8,
                                                                             postBody: ex((0, eS._)({}, e), {
                                                                                 offset: t
                                                                             }),
@@ -45781,7 +45780,7 @@ function() {
                                 },
                                 transformErrorResponse: function(e, t, n) {
                                     var r = e.data.code;
-                                    return r === d6.ParentNotVerified && (window.location.href = f5(n.childUserId, n.consentType)), r
+                                    return r === d8.ParentNotVerified && (window.location.href = f5(n.childUserId, n.consentType)), r
                                 },
                                 invalidatesTags: function(e, t, n) {
                                     return (0, eF._)(mA(n.childUserId, hP.Pending)).concat([{
@@ -46153,7 +46152,7 @@ function() {
                                 },
                                 transformErrorResponse: function(e, t, n) {
                                     var r = e.data.code;
-                                    return r === d6.ParentNotVerified && (window.location.href = f5(n.childUserId, n.consentType)), r
+                                    return r === d8.ParentNotVerified && (window.location.href = f5(n.childUserId, n.consentType)), r
                                 },
                                 invalidatesTags: function(e, t, n) {
                                     return (0, eF._)(mA(n.childUserId, hP.Pending))
@@ -46484,9 +46483,9 @@ function() {
                     })
                 },
                 mJ = (O4 = {}, (0, eb._)(O4, d5.TooManyRequests, "Message.Error.TooManyRequests"), (0, eb._)(O4, d5.FeatureDisabled, "Response.FeatureDisabled"), O4);
-            O5 = {}, (0, eb._)(O5, d8.InvalidParameters, "Message.Error.InvalidSettingOption"), (0, eb._)(O5, d8.InvalidBody, "Message.Error.InvalidSettingOption"), (0, eb._)(O5, d8.Unauthorized, "Message.Error.Unauthorized"), (0, eb._)(O5, d8.Forbidden, "Response.FeatureDisabled"), (0, eb._)(O5, d8.NullRequiredParameters, "Message.Error.InvalidSettingOption");
-            var mZ = (O8 = {}, (0, eb._)(O8, d7.TooShort, "ErrorMessage.NameTooShort"), (0, eb._)(O8, d7.TooLong, "ErrorMessage.NameTooLong"), (0, eb._)(O8, d7.InvalidCharacters, "ErrorMessage.NameUnsupportedChars"), (0, eb._)(O8, d7.Moderated, "ErrorMessage.NameInappropriate"), (0, eb._)(O8, d7.Throttled, "ErrorMessage.NameHasChanged"), (0, eb._)(O8, d7.InvalidCharacterSetCombination, "ErrorMessage.NameUnsupportedChars"), (0, eb._)(O8, d7.NameNotAvailable, "ErrorMessage.NameNotAvailable"), O8),
-                m$ = (O6 = {}, (0, eb._)(O6, d7.TooShort, "ErrorMessage.AgedUpNameTooShort"), (0, eb._)(O6, d7.TooLong, "ErrorMessage.AgedUpNameTooLong"), (0, eb._)(O6, d7.InvalidCharacters, "ErrorMessage.AgedUpNameUnsupportedChars"), (0, eb._)(O6, d7.Moderated, "ErrorMessage.AgedUpNameInappropriate"), (0, eb._)(O6, d7.Throttled, "ErrorMessage.AgedUpNameHasChanged"), (0, eb._)(O6, d7.InvalidCharacterSetCombination, "ErrorMessage.NameMoreThanOneCharacterKind"), (0, eb._)(O6, d7.NameNotAvailable, "ErrorMessage.AgedUpNameNotAvailable"), O6),
+            O5 = {}, (0, eb._)(O5, d6.InvalidParameters, "Message.Error.InvalidSettingOption"), (0, eb._)(O5, d6.InvalidBody, "Message.Error.InvalidSettingOption"), (0, eb._)(O5, d6.Unauthorized, "Message.Error.Unauthorized"), (0, eb._)(O5, d6.Forbidden, "Response.FeatureDisabled"), (0, eb._)(O5, d6.NullRequiredParameters, "Message.Error.InvalidSettingOption");
+            var mZ = (O6 = {}, (0, eb._)(O6, d7.TooShort, "ErrorMessage.NameTooShort"), (0, eb._)(O6, d7.TooLong, "ErrorMessage.NameTooLong"), (0, eb._)(O6, d7.InvalidCharacters, "ErrorMessage.NameUnsupportedChars"), (0, eb._)(O6, d7.Moderated, "ErrorMessage.NameInappropriate"), (0, eb._)(O6, d7.Throttled, "ErrorMessage.NameHasChanged"), (0, eb._)(O6, d7.InvalidCharacterSetCombination, "ErrorMessage.NameUnsupportedChars"), (0, eb._)(O6, d7.NameNotAvailable, "ErrorMessage.NameNotAvailable"), O6),
+                m$ = (O8 = {}, (0, eb._)(O8, d7.TooShort, "ErrorMessage.AgedUpNameTooShort"), (0, eb._)(O8, d7.TooLong, "ErrorMessage.AgedUpNameTooLong"), (0, eb._)(O8, d7.InvalidCharacters, "ErrorMessage.AgedUpNameUnsupportedChars"), (0, eb._)(O8, d7.Moderated, "ErrorMessage.AgedUpNameInappropriate"), (0, eb._)(O8, d7.Throttled, "ErrorMessage.AgedUpNameHasChanged"), (0, eb._)(O8, d7.InvalidCharacterSetCombination, "ErrorMessage.NameMoreThanOneCharacterKind"), (0, eb._)(O8, d7.NameNotAvailable, "ErrorMessage.AgedUpNameNotAvailable"), O8),
                 m0 = function(e, t) {
                     var n, r = "string" == typeof(n = t) ? {
                         enumValue: n
@@ -46663,7 +46662,7 @@ function() {
                             getUserSettingsAndOptionsV2: e.query({
                                 query: function(e) {
                                     return e.readsGenericSettings ? {
-                                        url: p8,
+                                        url: p6,
                                         queryParams: hE()
                                     } : {
                                         url: p4,
@@ -46784,8 +46783,8 @@ function() {
                 }),
                 m4 = m3.useGetSettingsMetadataQuery,
                 m5 = m3.useGetUserSettingsQuery,
-                m8 = m3.useUpdateUserSettingValueMutation,
-                m6 = m3.useGetUserSettingsAndOptionsQuery,
+                m6 = m3.useUpdateUserSettingValueMutation,
+                m8 = m3.useGetUserSettingsAndOptionsQuery,
                 m9 = m3.useGetUserSettingsAndOptionsV2Query,
                 m7 = m3.useUpdateUserSettingValueV2Mutation,
                 ge = m3.endpoints.getUserSettingsAndOptionsV2,
@@ -46796,8 +46795,8 @@ function() {
                         i = t.showErrorSnackbar,
                         a = void 0 === i || i,
                         o = (0, tt.useTranslation)().translate,
-                        s = e6().snackbarService,
-                        l = m6(r || void 0 !== e ? ti.skipToken : void 0),
+                        s = e8().snackbarService,
+                        l = m8(r || void 0 !== e ? ti.skipToken : void 0),
                         u = mF(r ? ti.skipToken : null != e ? e : ti.skipToken),
                         c = void 0 !== e ? u : l,
                         d = c.data,
@@ -46921,7 +46920,7 @@ function() {
                         scope: n,
                         checked: a,
                         disabled: s,
-                        children: [(0, eh.jsx)(o8.button, ex((0, eS._)({
+                        children: [(0, eh.jsx)(o6.button, ex((0, eS._)({
                             type: "button",
                             role: "radio",
                             "aria-checked": a,
@@ -46958,7 +46957,7 @@ function() {
                         a = gc(gf, n);
                     return (0, eh.jsx)(gn, {
                         present: r || a.checked,
-                        children: (0, eh.jsx)(o8.span, ex((0, eS._)({
+                        children: (0, eh.jsx)(o6.span, ex((0, eS._)({
                             "data-state": gv(a.checked),
                             "data-disabled": a.disabled ? "" : void 0
                         }, i), {
@@ -46992,7 +46991,7 @@ function() {
                             t.call(e, o), e.dispatchEvent(n)
                         }
                     }
-                }, [p, o, l]), (0, eh.jsx)(o8.input, ex((0, eS._)({
+                }, [p, o, l]), (0, eh.jsx)(o6.input, ex((0, eS._)({
                     type: "radio",
                     "aria-hidden": !0,
                     defaultChecked: o
@@ -47059,7 +47058,7 @@ function() {
                             orientation: c,
                             dir: m,
                             loop: void 0 === f || f,
-                            children: (0, eh.jsx)(o8.div, ex((0, eS._)({
+                            children: (0, eh.jsx)(o6.div, ex((0, eS._)({
                                 role: "radiogroup",
                                 "aria-required": s,
                                 "aria-orientation": c,
@@ -47371,8 +47370,8 @@ function() {
                 g3 = "authModalShown",
                 g4 = "app_theme_upsell_banner_shown",
                 g5 = "app_theme_upsell_subscribe_click",
-                g8 = "app_theme_selected",
-                g6 = "device_preferences_exit",
+                g6 = "app_theme_selected",
+                g8 = "device_preferences_exit",
                 g9 = "settingsAppTheme",
                 g7 = "settingsEmailConsent",
                 ye = "settingsPControlsFriends",
@@ -47962,13 +47961,13 @@ function() {
                         modalVersion: t
                     })
                 },
-                y8 = function(e, t) {
+                y6 = function(e, t) {
                     y0("SetEmailSucceeded", {
                         emailAction: e,
                         modalVersion: t
                     })
                 },
-                y6 = function(e, t) {
+                y8 = function(e, t) {
                     y0("SetEmailFailed", {
                         emailAction: e,
                         modalVersion: t
@@ -49470,7 +49469,7 @@ function() {
                 var n = new URL(e);
                 return n.hash = "", t && (n.search = ""), n.href
             }
-            var b8 = function() {
+            var b6 = function() {
                     function e(t) {
                         var n, r = this,
                             i = t.eventBaseUrl,
@@ -49809,13 +49808,13 @@ function() {
                         }
                     }]), e
                 }(),
-                b6 = function(e) {
+                b8 = function(e) {
                     var t;
                     return (null != (t = e.split("?")[0]) ? t : "").replace(/\/$/, "")
                 },
                 b9 = (NU = (NM = {
                     createLogger: function() {
-                        var e = new b8({
+                        var e = new b6({
                                 product: "AccountSettings",
                                 eventBaseUrl: "https://ecsv2.".concat(yS().domain)
                             }),
@@ -49826,7 +49825,7 @@ function() {
                     },
                     getActorId: p$.userId,
                     getRoute: function() {
-                        return s6(window.location.href)
+                        return s8(window.location.href)
                     }
                 }).createLogger, NB = NM.getActorId, NV = NM.getRoute, Nq = !1, Nz = function() {
                     return null != Nj || (Nj = NU()), Nj
@@ -49838,8 +49837,8 @@ function() {
                         try {
                             if (!Nq) return;
                             var t = NB(),
-                                n = b6(e.route);
-                            if (null === t || !Number.isSafeInteger(t) || t <= 0 || !e.screen || n !== "/".concat(e.area) && !n.startsWith("/".concat(e.area, "/")) || b6(NV()) !== n || (null == NF ? void 0 : NF.route) === n && NF.screen === e.screen && NF.actorId === t) return;
+                                n = b8(e.route);
+                            if (null === t || !Number.isSafeInteger(t) || t <= 0 || !e.screen || n !== "/".concat(e.area) && !n.startsWith("/".concat(e.area, "/")) || b8(NV()) !== n || (null == NF ? void 0 : NF.route) === n && NF.screen === e.screen && NF.actorId === t) return;
                             Nz().logImpressionEvent({
                                 eventName: "settingsScreenViewed",
                                 parameters: {
@@ -49854,11 +49853,11 @@ function() {
                         } catch (e) {}
                     },
                     screenLeft: function(e) {
-                        (null == NF ? void 0 : NF.route) === b6(e) && (NF = void 0)
+                        (null == NF ? void 0 : NF.route) === b8(e) && (NF = void 0)
                     },
                     editAttempted: function(e, t) {
                         try {
-                            if (!Nq || !NF || NF.area !== e || NF.actorId !== NB() || NF.route !== b6(NV())) return;
+                            if (!Nq || !NF || NF.area !== e || NF.actorId !== NB() || NF.route !== b8(NV())) return;
                             Nz().logClickEvent({
                                 eventName: "settingsEditAttempted",
                                 parameters: {
@@ -51000,7 +50999,7 @@ function() {
                     var t = e.pendingConsent,
                         n = e.translatedBody,
                         r = e.onSuccess,
-                        i = e6().snackbarService,
+                        i = e8().snackbarService,
                         a = (0, tt.useTranslation)().translate,
                         o = dI(),
                         s = (0, e_._)(mN(), 1)[0],
@@ -51882,8 +51881,8 @@ function() {
                 _3 = _2.useGetVerifiedAgeQuery,
                 _4 = _2.useGetUndoAgeVerificationEligibilityQuery,
                 _5 = _2.useUndoAgeVerificationMutation,
-                _8 = _2.useAcceptPendingDownageMutation,
-                _6 = fn.injectEndpoints({
+                _6 = _2.useAcceptPendingDownageMutation,
+                _8 = fn.injectEndpoints({
                     endpoints: function(e) {
                         return {
                             getAgeGroup: e.query({
@@ -51902,10 +51901,10 @@ function() {
                         }
                     }
                 }),
-                _9 = _6.useGetAgeGroupQuery,
+                _9 = _8.useGetAgeGroupQuery,
                 _7 = function() {
                     var e, t, n, r, i, a, o, s, l, u, c, d, f, p, h = dI(),
-                        v = e6().snackbarService,
+                        v = e8().snackbarService,
                         m = (0, tt.useTranslation)().translate,
                         g = (0, e_._)(ff(c9.title, c9.body), 2),
                         y = g[0],
@@ -51932,7 +51931,7 @@ function() {
                         U = null != (f = null == D ? void 0 : D.disableIosAccountInfoReturnpage) && f,
                         B = null != (p = null == D ? void 0 : D.disableIosReturnpage) && p,
                         V = (0, e_._)(_5(), 1)[0],
-                        q = (0, e_._)(_8(), 2),
+                        q = (0, e_._)(_6(), 2),
                         z = q[0],
                         H = q[1].isLoading,
                         W = function() {
@@ -51960,7 +51959,7 @@ function() {
                                                 forceRefetch: !0
                                             })).unwrap()];
                                         case 5:
-                                            return r = o.sent(), [4, h(_6.endpoints.getAgeGroup.initiate({
+                                            return r = o.sent(), [4, h(_8.endpoints.getAgeGroup.initiate({
                                                 bustCache: !0
                                             }, {
                                                 forceRefetch: !0
@@ -51976,7 +51975,7 @@ function() {
                                                 return r
                                             })), h(fr.util.updateQueryData("getAccountInfoAgeVerificationPolicy", void 0, function() {
                                                 return a
-                                            })), h(_6.util.updateQueryData("getAgeGroup", {}, function() {
+                                            })), h(_8.util.updateQueryData("getAgeGroup", {}, function() {
                                                 return i
                                             })), [3, 9];
                                         case 8:
@@ -53101,8 +53100,8 @@ function() {
                 S3 = n(819),
                 S4 = n(6267),
                 S5 = n(9208),
-                S8 = n(679),
-                S6 = n(4357);
+                S6 = n(679),
+                S8 = n(4357);
 
             function S9(e) {
                 var t;
@@ -53120,7 +53119,7 @@ function() {
             }
 
             function S7(e) {
-                (0, S6.S2)("parser", function() {
+                (0, S8.S2)("parser", function() {
                     !1 !== globalThis.__DEV__ && SK.V1.warn(94)
                 }), Lx || (Lx = new S4.A(S5.v.parser || 1e3));
                 var t, n, r = Lx.get(e);
@@ -53161,7 +53160,7 @@ function() {
                 return (0, SK.V1)(!!n, 79), n
             }(NK = LS || (LS = {}))[NK.Query = 0] = "Query", NK[NK.Mutation = 1] = "Mutation", NK[NK.Subscription = 2] = "Subscription", S7.resetCache = function() {
                 Lx = void 0
-            }, !1 !== globalThis.__DEV__ && (0, S8.D_)("parser", function() {
+            }, !1 !== globalThis.__DEV__ && (0, S6.D_)("parser", function() {
                 return Lx ? Lx.size : 0
             });
             var xt = n(5109),
@@ -53189,11 +53188,11 @@ function() {
                     }), _ = (b = (y = function(e, t, n, r, i) {
                         function a(a) {
                             var o, s, l, u, c;
-                            return o = LS.Query, s = (0, S6.lz)("parser", S7, [t]), l = S9(o), u = S9(s.type), (0, SK.V1)(s.type === o, 99, l, l, u), {
+                            return o = LS.Query, s = (0, S8.lz)("parser", S7, [t]), l = S9(o), u = S9(s.type), (0, SK.V1)(s.type === o, 99, l, l, u), {
                                 client: e,
                                 query: t,
                                 observable: r && r.getSSRObservable(i()) || S2.U.inactiveOnCreation.withValue(!r, function() {
-                                    return (0, S6.lz)("canonizeResults", function() {
+                                    return (0, S8.lz)("canonizeResults", function() {
                                         return e.watchQuery(xc(void 0, e, n, i()))
                                     })
                                 }),
@@ -53477,7 +53476,7 @@ function() {
                         a = e.onSuccess,
                         o = e.canSeeChatTerminology,
                         s = void 0 !== o && o,
-                        l = e6().snackbarService,
+                        l = e8().snackbarService,
                         u = fc().translate,
                         c = dI(),
                         d = (0, e_._)(mN(), 1)[0],
@@ -53592,7 +53591,7 @@ function() {
                         a = n.showErrorSnackbar,
                         o = void 0 === a || a,
                         s = (0, tt.useTranslation)().translate,
-                        l = e6().snackbarService,
+                        l = e8().snackbarService,
                         u = fi(void 0, {
                             skip: i
                         }).data,
@@ -53886,12 +53885,12 @@ function() {
                         i = null == n ? void 0 : n.userId,
                         a = fc().translate,
                         o = dI(),
-                        s = e6().snackbarService,
+                        s = e8().snackbarService,
                         l = (0, e_._)(gt(i), 1)[0],
                         u = (0, e_._)(xD(null == n ? void 0 : n.userId), 5),
                         c = u[0],
                         d = u[4],
-                        f = (0, e_._)(m8(), 1)[0],
+                        f = (0, e_._)(m6(), 1)[0],
                         p = _7(),
                         h = p.handleAgeCheckUpsells,
                         v = p.errorModal,
@@ -54031,7 +54030,7 @@ function() {
                         i = r[0],
                         a = r[1],
                         o = (0, tt.useTranslation)().translate,
-                        s = e6().snackbarService,
+                        s = e8().snackbarService,
                         l = fi().data,
                         u = xq(),
                         c = u.promotionChannels,
@@ -54065,7 +54064,7 @@ function() {
                         F = (0, e_._)(ff(N, R), 2),
                         U = F[0],
                         B = F[1],
-                        V = (0, e_._)(uV(o(N), o(R), o(c8), o(c5)), 2),
+                        V = (0, e_._)(uV(o(N), o(R), o(c6), o(c5)), 2),
                         q = V[0],
                         z = V[1],
                         H = L ? z : B;
@@ -54153,7 +54152,7 @@ function() {
                                                                 guilded: A
                                                             }).unwrap()];
                                                         case 1:
-                                                            return t.sent(), O(c6.title), I(c6.body), H.open(), [3, 3];
+                                                            return t.sent(), O(c8.title), I(c8.body), H.open(), [3, 3];
                                                         case 2:
                                                             return e = t.sent(), O(c9.title), I(e), H.open(), [3, 3];
                                                         case 3:
@@ -54426,7 +54425,7 @@ function() {
                     var n = encodeURIComponent(t);
                     return "".concat(ev.EnvironmentUrls.usersApi, "/v1/users/").concat(e, "/display-names/validate?displayName=").concat(n)
                 },
-                x8 = fn.injectEndpoints({
+                x6 = fn.injectEndpoints({
                     endpoints: function(e) {
                         return {
                             updateDisplayName: e.mutation({
@@ -54521,19 +54520,19 @@ function() {
                         }
                     }
                 }),
-                x6 = x8.useUpdateDisplayNameMutation,
-                x9 = x8.useGetGenderQuery,
-                x7 = x8.useSetGenderMutation,
-                Ce = x8.useLazyValidateDisplayNameQuery,
-                Ct = x8.useGetBirthdateQuery,
-                Cn = x8.useUpdateBirthdateMutation,
+                x8 = x6.useUpdateDisplayNameMutation,
+                x9 = x6.useGetGenderQuery,
+                x7 = x6.useSetGenderMutation,
+                Ce = x6.useLazyValidateDisplayNameQuery,
+                Ct = x6.useGetBirthdateQuery,
+                Cn = x6.useUpdateBirthdateMutation,
                 Cr = function() {
                     var e = x9(),
                         t = e.data,
                         n = e.status,
                         r = (0, e_._)(x7(), 1)[0],
                         i = (0, tt.useTranslation)().translate,
-                        a = e6().snackbarService;
+                        a = e8().snackbarService;
                     (0, em.useEffect)(function() {
                         n === ti.QueryStatus.rejected && a.warning(i(c4))
                     }, [n]);
@@ -54976,7 +54975,7 @@ function() {
                 },
                 CP = function() {
                     var e = dI(),
-                        t = e6().snackbarService,
+                        t = e8().snackbarService,
                         n = (0, tt.useTranslation)().translate,
                         r = Ci().data,
                         i = _3(),
@@ -55004,7 +55003,7 @@ function() {
                         T = (0, em.useRef)(null),
                         A = (0, em.useRef)(null),
                         P = n(c5),
-                        k = (0, e_._)(uV(n(c9.title), n(c9.body), n(c8), P), 2),
+                        k = (0, e_._)(uV(n(c9.title), n(c9.body), n(c6), P), 2),
                         R = k[0],
                         I = k[1],
                         D = function() {
@@ -55315,7 +55314,7 @@ function() {
                 CW = "experience-translations",
                 CK = function() {
                     var e = (0, tt.useTranslation)().translate,
-                        t = e6().snackbarService,
+                        t = e8().snackbarService,
                         n = Cj(),
                         r = n.data,
                         i = n.status,
@@ -55396,7 +55395,7 @@ function() {
                 },
                 CG = function() {
                     var e, t = (0, tt.useTranslation)().translate,
-                        n = e6().snackbarService,
+                        n = e8().snackbarService,
                         r = _9({}),
                         i = r.data,
                         a = r.status,
@@ -55595,10 +55594,10 @@ function() {
             C3.displayName = "TextInput";
             var C4 = "<span class='icon-robux-16x16'></span>",
                 C5 = "user-settings-redirection-check-complete",
-                C8 = function() {
+                C6 = function() {
                     window.dispatchEvent(new CustomEvent(C5))
                 },
-                C6 = function(e) {
+                C8 = function(e) {
                     ev.DeviceMeta && (0, ev.DeviceMeta)().isInApp && (null === ev.Hybrid || void 0 === ev.Hybrid ? void 0 : ev.Hybrid.Navigation) && ev.Hybrid.Navigation.navigateToFeature({
                         feature: e
                     })
@@ -55700,14 +55699,14 @@ function() {
                         v = h[0],
                         m = h[1],
                         g = (0, e_._)(Ei(), 1)[0],
-                        y = e6().snackbarService,
+                        y = e8().snackbarService,
                         b = function() {
                             c(""), p("")
                         },
                         _ = function() {
                             return u ? o(u) : ""
                         },
-                        S = (0, e_._)(uV(o(c6.title), o(u2.changeUsernameSuccessDescription), o(c8), o(c5)), 2),
+                        S = (0, e_._)(uV(o(c8.title), o(u2.changeUsernameSuccessDescription), o(c6), o(c5)), 2),
                         x = S[0],
                         C = S[1],
                         E = (0, CX.currentUserHasVerifiedBadge)(),
@@ -55779,7 +55778,7 @@ function() {
                                             case 0:
                                                 return t.trys.push([0, 2, , 3]), [4, v(f).unwrap()];
                                             case 1:
-                                                return t.sent(), C.open(), C6("UpdateUsernameModalSuccess"), b(), [3, 3];
+                                                return t.sent(), C.open(), C8("UpdateUsernameModalSuccess"), b(), [3, 3];
                                             case 2:
                                                 return e = t.sent(), b(), e !== d4 && y.warning(o(e)), [3, 3];
                                             case 3:
@@ -55789,7 +55788,7 @@ function() {
                                 })()
                             },
                             onDismiss: function() {
-                                b(), C6("CloseUpdateUsernameModal")
+                                b(), C8("CloseUpdateUsernameModal")
                             },
                             size: "Medium"
                         }), 2),
@@ -55861,10 +55860,10 @@ function() {
                         p = (0, e_._)(ff(Eu, o, "sm"), 2),
                         h = p[0],
                         v = p[1],
-                        m = (0, e_._)(uV(r(Eu), r(Es), r(c8), r(c5), "Small"), 2),
+                        m = (0, e_._)(uV(r(Eu), r(Es), r(c6), r(c5), "Small"), 2),
                         g = m[0],
                         y = m[1],
-                        b = (0, e_._)(uV(r(Eu), r(o), r(c8), r(c5), "Small"), 2),
+                        b = (0, e_._)(uV(r(Eu), r(o), r(c6), r(c5), "Small"), 2),
                         _ = b[0],
                         S = b[1],
                         x = u ? y : f,
@@ -56019,7 +56018,7 @@ function() {
                                     return e.removeEventListener("reset", t)
                                 }
                         }
-                    }, [d, g]), (0, eh.jsx)(o8.button, ex((0, eS._)({
+                    }, [d, g]), (0, eh.jsx)(o6.button, ex((0, eS._)({
                         type: "button",
                         role: "checkbox",
                         "aria-checked": EU(h) ? "mixed" : h,
@@ -56084,7 +56083,7 @@ function() {
                         a = ER(EL, n);
                     return (0, eh.jsx)(gn, {
                         present: r || EU(a.checked) || !0 === a.checked,
-                        children: (0, eh.jsx)(o8.span, ex((0, eS._)({
+                        children: (0, eh.jsx)(o6.span, ex((0, eS._)({
                             "data-state": EB(a.checked),
                             "data-disabled": a.disabled ? "" : void 0
                         }, i), {
@@ -56131,7 +56130,7 @@ function() {
                         }
                     }, [y, _, d, c]);
                     var x = em.useRef(!EU(d) && d);
-                    return (0, eh.jsx)(o8.input, ex((0, eS._)({
+                    return (0, eh.jsx)(o6.input, ex((0, eS._)({
                         type: "checkbox",
                         "aria-hidden": !0,
                         defaultChecked: null != f ? f : x.current,
@@ -56629,8 +56628,8 @@ function() {
                         }
                     }
                 }),
-                E8 = E5.useGetDisplayAgedUpDisplayNameQuery,
-                E6 = E5.useGetDisplayCameraNotAvailableQuery,
+                E6 = E5.useGetDisplayAgedUpDisplayNameQuery,
+                E8 = E5.useGetDisplayCameraNotAvailableQuery,
                 E9 = E5.useGetEmailConsentCheckboxEnabledQuery,
                 E7 = function() {
                     var e, t, n, r, i, a, o, s, l, u, c, d, f, p, h, v, m, g, y, b, _, S, x, C, E, w, T, A, P, k, R, I, D, N, O, L, M, j, F, U, B, V, q, z = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : void 0,
@@ -56685,7 +56684,7 @@ function() {
                                                 password: $
                                             }).unwrap()];
                                         case 2:
-                                            n.sent(), y8(eC, eE), n.label = 3;
+                                            n.sent(), y6(eC, eE), n.label = 3;
                                         case 3:
                                             if (n.trys.push([3, 6, , 7]), !ea) return [3, 5];
                                             return [4, el({
@@ -56707,7 +56706,7 @@ function() {
                                         case 7:
                                             return er(!0), J(""), ee(""), [3, 9];
                                         case 8:
-                                            return (t = n.sent()) !== d4 && (y6(eC, eE), Q(t)), [3, 9];
+                                            return (t = n.sent()) !== d4 && (y8(eC, eE), Q(t)), [3, 9];
                                         case 9:
                                             return [2]
                                     }
@@ -56781,7 +56780,7 @@ function() {
                         eN = (0, e_._)(fd({
                             titleResourceId: V,
                             translatedBody: en ? H(Ep) : eD,
-                            actionButtonTextResourceId: en ? c8 : eP,
+                            actionButtonTextResourceId: en ? c6 : eP,
                             shouldCloseModalOnActionButton: en,
                             onAction: en ? function() {
                                 return er(!1)
@@ -56803,16 +56802,16 @@ function() {
                             }]),
                             translatedSaveButtonText: H(eP),
                             translatedSuccessDescription: H(Ep),
-                            translatedSuccessButtonText: H(c8),
+                            translatedSuccessButtonText: H(c6),
                             enableConsentCheckbox: !!ec && eS,
                             onSuccess: function(e) {
                                 var t = e.isConsentCheckboxShown,
                                     n = e.isConsentCheckboxChecked,
                                     r = e.isConsentSaved;
-                                W(fn.util.invalidateTags([d2.AccountInfo])), y8(eC, eE), r && y9(eC, eE), t && bn.emailConsentSubmitted(n, r)
+                                W(fn.util.invalidateTags([d2.AccountInfo])), y6(eC, eE), r && y9(eC, eE), t && bn.emailConsentSubmitted(n, r)
                             },
                             onError: function() {
-                                y6(eC, eE)
+                                y8(eC, eE)
                             },
                             onConsentShown: function() {
                                 bn.emailConsentCheckboxShown(!!ex)
@@ -57003,7 +57002,7 @@ function() {
                         u = s.isLoading,
                         c = s.isError,
                         d = (0, tt.useTranslation)().translate,
-                        f = e6().snackbarService,
+                        f = e8().snackbarService,
                         p = null == l ? void 0 : l.isFreeUsernameChange,
                         h = !u,
                         v = c || h && null == l,
@@ -57114,7 +57113,7 @@ function() {
                         h = f ? e(f) : f;
                     wa(f, bn.passwordPolicyMsgShown);
                     var v = !r || !o || !u || o !== u,
-                        m = (0, e_._)(uV(e(cv), e(cm), e(c8), e(c5), "Small"), 2),
+                        m = (0, e_._)(uV(e(cv), e(cm), e(c6), e(c5), "Small"), 2),
                         g = m[0],
                         y = m[1],
                         b = (0, em.useCallback)(function() {
@@ -57306,9 +57305,9 @@ function() {
                         i = n.refetch,
                         a = n.status,
                         o = n.isLoading,
-                        s = m6().refetch,
+                        s = m8().refetch,
                         l = (0, tt.useTranslation)().translate,
-                        u = e6().snackbarService;
+                        u = e8().snackbarService;
                     (0, em.useEffect)(function() {
                         a === ti.QueryStatus.rejected && u.warning(l(c4))
                     }, [a]);
@@ -57631,15 +57630,15 @@ function() {
                         G = (0, e_._)((0, em.useState)(""), 2),
                         Q = G[0],
                         Y = G[1],
-                        X = e6().snackbarService,
+                        X = e8().snackbarService,
                         J = (0, tt.useTranslation)().translate,
                         Z = dI(),
-                        $ = (0, e_._)(x6(), 1)[0],
+                        $ = (0, e_._)(x8(), 1)[0],
                         ee = (0, e_._)(Ce(), 1)[0],
                         et = Ci(),
                         en = et.data,
                         er = et.isLoading,
-                        ei = E8().data,
+                        ei = E6().data,
                         ea = fo().data,
                         eo = fi().data,
                         es = null != (q = null == eo ? void 0 : eo.enableFoundationModals) && q,
@@ -57966,7 +57965,7 @@ function() {
                 },
                 wP = function() {
                     var e, t, n = Ci().data,
-                        r = E8().data,
+                        r = E6().data,
                         i = fo().data,
                         a = null != (e = r || (null == i ? void 0 : i.RealNamesInDisplayNamesEnabled)) && e,
                         o = (0, tt.useTranslation)().translate,
@@ -58261,8 +58260,8 @@ function() {
                     })()
                 },
                 wJ = "".concat(yS().apiGatewayUrl, "/linked-accounts-service/v1"),
-                wZ = ((N8 = {})[N8.UNKNOWN = 0] = "UNKNOWN", N8),
-                w$ = ((N6 = {})[N6.Incoming = 1] = "Incoming", N6[N6.Outgoing = 2] = "Outgoing", N6),
+                wZ = ((N6 = {})[N6.UNKNOWN = 0] = "UNKNOWN", N6),
+                w$ = ((N8 = {})[N8.Incoming = 1] = "Incoming", N8[N8.Outgoing = 2] = "Outgoing", N8),
                 w0 = ((N9 = {})[N9.LinkedAccount = 1] = "LinkedAccount", N9[N9.LinkedRecoveryAccount = 2] = "LinkedRecoveryAccount", N9),
                 w1 = {
                     withCredentials: !0,
@@ -58279,8 +58278,8 @@ function() {
                 w3 = w2("account-links"),
                 w4 = w2("cancel-account-link"),
                 w5 = w2("pending-account-link"),
-                w8 = w2("accept-account-link"),
-                w6 = w2("delete-account-link"),
+                w6 = w2("accept-account-link"),
+                w8 = w2("delete-account-link"),
                 w9 = function(e) {
                     return wX(wW.get(w1, ex((0, eS._)({}, e), {
                         linkType: w0.LinkedRecoveryAccount
@@ -59104,7 +59103,7 @@ function() {
                                                             if (!(a = null == (e = i.value) ? void 0 : e.accountLinkUpdateIntent)) return h(Th), [2];
                                                             return [4, (c = {
                                                                 accountLinkUpdateIntentId: a.accountLinkUpdateIntentId
-                                                            }, wX(wW.post(w8, c), wZ))];
+                                                            }, wX(wW.post(w6, c), wZ))];
                                                         case 4:
                                                             if ((o = l.sent()).isError) return h(429 === o.errorStatusCode ? Tv : Tf), [2];
                                                             return t(), v(), [3, 7];
@@ -59206,7 +59205,7 @@ function() {
                                             var r;
                                             return [4, (r = {
                                                 accountLinkId: e.accountLinkId
-                                            }, wX(wW.post(w6, r), wZ))];
+                                            }, wX(wW.post(w8, r), wZ))];
                                         case 1:
                                             if ((t = n.sent()).isError) throw t.errorRaw;
                                             return c(), [2]
@@ -59353,7 +59352,7 @@ function() {
                         })]
                     })
                 },
-                T8 = function() {
+                T6 = function() {
                     var e = (0, ey.useTranslation)().translate,
                         t = (0, wR.useQueryClient)(),
                         n = (0, wR.useMutation)({
@@ -59432,13 +59431,13 @@ function() {
                         })
                     })
                 },
-                T6 = function() {
+                T8 = function() {
                     var e = (0, e_._)((0, em.useState)(function() {
                         return new wR.QueryClient
                     }), 1)[0];
                     return (0, eh.jsx)(wR.QueryClientProvider, {
                         client: e,
-                        children: (0, eh.jsx)(T8, {})
+                        children: (0, eh.jsx)(T6, {})
                     })
                 },
                 T9 = function() {
@@ -59450,7 +59449,7 @@ function() {
                         a = n.refetch,
                         o = Ci().data,
                         s = (0, tt.useTranslation)().translate,
-                        l = e6().snackbarService,
+                        l = e8().snackbarService,
                         u = (0, e_._)((0, em.useState)(), 2),
                         c = u[0],
                         d = u[1];
@@ -59550,7 +59549,7 @@ function() {
                                     className: "passkey-manage-labels-container",
                                     children: [(0, eh.jsx)("span", {
                                         className: "text-title-large account-settings-label",
-                                        children: s(u6)
+                                        children: s(u8)
                                     }), (0, eh.jsx)("span", {
                                         children: t
                                     })]
@@ -59586,7 +59585,7 @@ function() {
                                     type: "button",
                                     onClick: m,
                                     children: (0, eh.jsx)("span", {
-                                        children: s(u8)
+                                        children: s(u6)
                                     })
                                 })]
                             })]
@@ -59673,7 +59672,7 @@ function() {
                 Aa = function(e) {
                     var t, n = e.betaPrograms,
                         r = (0, tt.useTranslation)().translate,
-                        i = e6().snackbarService,
+                        i = e8().snackbarService,
                         a = (0, e_._)((0, em.useState)(""), 2),
                         o = a[0],
                         s = a[1],
@@ -59762,7 +59761,7 @@ function() {
                         r = fi(),
                         i = r.data,
                         a = r.status,
-                        o = e6().snackbarService,
+                        o = e8().snackbarService,
                         s = (0, tt.useTranslation)().translate,
                         l = Et().data,
                         u = An(),
@@ -59779,7 +59778,7 @@ function() {
                             children: (0, eh.jsx)("h2", {
                                 children: s(s$)
                             })
-                        }), (0, eh.jsx)(wk, {}), (null == l ? void 0 : l.IsPasskeyFeatureEnabled) && (0, eh.jsx)(Ae, {}), f && (0, eh.jsx)(T6, {}), (0, eh.jsx)(CY, {}), !(null == t ? void 0 : t.UseSuperSafePrivacyMode) && (null == i ? void 0 : i.displaySocialMedia) && !(null == i ? void 0 : i.hideSocialLinksSection) && (0, eh.jsx)(xz, {}), !d && c && c.length > 0 && (0, eh.jsx)(Aa, {
+                        }), (0, eh.jsx)(wk, {}), (null == l ? void 0 : l.IsPasskeyFeatureEnabled) && (0, eh.jsx)(Ae, {}), f && (0, eh.jsx)(T8, {}), (0, eh.jsx)(CY, {}), !(null == t ? void 0 : t.UseSuperSafePrivacyMode) && (null == i ? void 0 : i.displaySocialMedia) && !(null == i ? void 0 : i.hideSocialLinksSection) && (0, eh.jsx)(xz, {}), !d && c && c.length > 0 && (0, eh.jsx)(Aa, {
                             betaPrograms: c
                         })]
                     })
@@ -60131,7 +60130,7 @@ function() {
                 }],
                 AL = function(e) {
                     var t = (0, tt.useTranslation)().translate,
-                        n = e6().snackbarService,
+                        n = e8().snackbarService,
                         r = (0, e_._)((0, em.useState)(), 2),
                         i = r[0],
                         a = r[1],
@@ -60243,7 +60242,7 @@ function() {
                         a = (0, tt.useTranslation)(),
                         o = a.translate,
                         s = a.intl,
-                        l = e6().snackbarService,
+                        l = e8().snackbarService,
                         u = (0, e_._)(AR(), 1)[0],
                         c = (0, e_._)(fd({
                             titleResourceId: Ah,
@@ -60418,7 +60417,7 @@ function() {
                         scope: n,
                         checked: _,
                         disabled: s,
-                        children: [(0, eh.jsx)(o8.button, ex((0, eS._)({
+                        children: [(0, eh.jsx)(o6.button, ex((0, eS._)({
                             type: "button",
                             role: "switch",
                             "aria-checked": _,
@@ -60455,7 +60454,7 @@ function() {
                     var n = e.__scopeSwitch,
                         r = eC(e, ["__scopeSwitch"]),
                         i = AH(AK, n);
-                    return (0, eh.jsx)(o8.span, ex((0, eS._)({
+                    return (0, eh.jsx)(o6.span, ex((0, eS._)({
                         "data-state": AY(i.checked),
                         "data-disabled": i.disabled ? "" : void 0
                     }, r), {
@@ -60621,16 +60620,22 @@ function() {
                 },
                 A$ = function(e) {
                     var t = e.label,
-                        n = e.value,
-                        r = e.description,
-                        i = e.idPrefix,
-                        a = e.hint,
-                        o = e.supporting,
-                        s = e.trailing,
-                        l = AZ(i),
-                        u = l.labelId,
-                        c = l.descriptionId,
-                        d = l.hintId;
+                        n = e.labelAccessory,
+                        r = e.value,
+                        i = e.description,
+                        a = e.idPrefix,
+                        o = e.hint,
+                        s = e.supporting,
+                        l = e.trailing,
+                        u = AZ(a),
+                        c = u.labelId,
+                        d = u.descriptionId,
+                        f = u.hintId,
+                        p = (0, eh.jsx)("span", {
+                            id: c,
+                            className: "text-title-medium content-emphasis",
+                            children: t
+                        });
                     return (0, eh.jsxs)("div", {
                         role: "listitem",
                         className: "flex items-center gap-xxlarge padding-x-xlarge padding-y-large",
@@ -60638,26 +60643,25 @@ function() {
                             className: "flex fill flex-col gap-xsmall min-width-0",
                             children: [(0, eh.jsxs)("div", {
                                 className: "flex flex-col",
-                                children: [(0, eh.jsx)("span", {
-                                    id: u,
-                                    className: "text-title-medium content-emphasis",
-                                    children: t
-                                }), n && (0, eh.jsx)("span", {
+                                children: [n ? (0, eh.jsxs)("div", {
+                                    className: "flex items-center gap-medium",
+                                    children: [p, n]
+                                }) : p, r && (0, eh.jsx)("span", {
                                     className: "text-body-medium content-default text-truncate-end text-no-wrap",
-                                    children: n
+                                    children: r
                                 })]
-                            }), r && (0, eh.jsx)("div", {
-                                id: c,
-                                className: "text-body-small content-muted",
-                                children: r
-                            }), a && (0, eh.jsx)("span", {
+                            }), i && (0, eh.jsx)("div", {
                                 id: d,
                                 className: "text-body-small content-muted",
-                                children: a
-                            }), o]
-                        }), s && (0, eh.jsx)("div", {
+                                children: i
+                            }), o && (0, eh.jsx)("span", {
+                                id: f,
+                                className: "text-body-small content-muted",
+                                children: o
+                            }), s]
+                        }), l && (0, eh.jsx)("div", {
                             className: "flex shrink-0 items-center gap-large",
-                            children: s
+                            children: l
                         })]
                     })
                 },
@@ -60718,8 +60722,8 @@ function() {
                     v = fc().translate,
                     m = fi().data,
                     g = null != (t = null == m ? void 0 : m.isSettingsHintTextEnabledForAllSettings) && t,
-                    y = e6().snackbarService,
-                    b = (0, e_._)(m8(), 1)[0],
+                    y = e8().snackbarService,
+                    b = (0, e_._)(m6(), 1)[0],
                     _ = (0, e_._)(gt(c), 3),
                     S = _[0],
                     x = _[1],
@@ -60979,8 +60983,8 @@ function() {
                     })
                 },
                 A5 = "".concat(ev.EnvironmentUrls.apiGatewayUrl, "/account-management-api/graphql"),
-                A8 = ev.EnvironmentUrls.groupsApi,
-                A6 = "".concat(ev.EnvironmentUrls.notificationApi, "/v2/push-notifications/get-current-device-destination"),
+                A6 = ev.EnvironmentUrls.groupsApi,
+                A8 = "".concat(ev.EnvironmentUrls.notificationApi, "/v2/push-notifications/get-current-device-destination"),
                 A9 = "".concat(ev.EnvironmentUrls.notificationApi, "/v2/notifications/experience-preferences"),
                 A7 = "".concat(ev.EnvironmentUrls.notificationApi, "/v2/notifications/group-shout-preferences"),
                 Pe = function(e, t) {
@@ -61149,8 +61153,8 @@ function() {
                 P3 = "Label.Announcements",
                 P4 = "Label.ForumReplies",
                 P5 = "Label.ForumComments",
-                P8 = "Label.ForumPostSubscriptions",
-                P6 = "Label.MyCommunities",
+                P6 = "Label.ForumPostSubscriptions",
+                P8 = "Label.MyCommunities",
                 P9 = "Description.MyCommunities",
                 P7 = "Description.CommunitySettings",
                 ke = "Description.NoCommunities",
@@ -61226,7 +61230,7 @@ function() {
                         labelKey: P5
                     },
                     GroupForumsSubscriber: {
-                        labelKey: P8
+                        labelKey: P6
                     },
                     FriendRequestReceived: {
                         labelKey: kr
@@ -61468,7 +61472,7 @@ function() {
                     abstractKey: null
                 };
             k5.hash = "961bbec389afdd236bfe3096aa4afd2e";
-            var k8 = function(e) {
+            var k6 = function(e) {
                     var t = e.categoryKey,
                         n = e.notificationTypeRow,
                         r = (0, ey.useTranslation)().translate,
@@ -61486,12 +61490,12 @@ function() {
                         })
                     })
                 },
-                k6 = function(e) {
+                k8 = function(e) {
                     var t = e.categoryKey,
                         n = e.notificationTypes;
                     return (0, eh.jsx)("nav", {
                         children: n.map(function(e) {
-                            return (0, eh.jsx)(k8, {
+                            return (0, eh.jsx)(k6, {
                                 categoryKey: t,
                                 notificationTypeRow: e
                             }, e.notificationType.value)
@@ -61613,7 +61617,7 @@ function() {
                         }), u && (0, eh.jsx)("p", {
                             className: "text-body-medium",
                             children: u
-                        }), (0, eh.jsx)(k6, {
+                        }), (0, eh.jsx)(k8, {
                             categoryKey: a.category.value,
                             notificationTypes: c
                         })]
@@ -61677,7 +61681,7 @@ function() {
 
             function Ra(e) {
                 var t = (0, ey.useTranslation)().translate,
-                    n = e6().snackbarService,
+                    n = e8().snackbarService,
                     r = (0, wR.useMutation)({
                         mutationFn: function(e) {
                             var t, n = e.settingKey,
@@ -62474,7 +62478,7 @@ function() {
                         }), l && (0, eh.jsx)("p", {
                             className: "text-body-medium",
                             children: l
-                        }), (0, eh.jsx)(k6, {
+                        }), (0, eh.jsx)(k8, {
                             categoryKey: i.category.value,
                             notificationTypes: u
                         }), c && (0, eh.jsx)("div", {
@@ -62486,7 +62490,7 @@ function() {
                                 className: "settings-list-link",
                                 children: (0, eh.jsx)(Pn, {
                                     id: "my-communities-link",
-                                    title: n(P6),
+                                    title: n(P8),
                                     description: n(P9),
                                     showArrow: !0
                                 })
@@ -62536,7 +62540,7 @@ function() {
                                                         case 0:
                                                             var t;
                                                             return [4, wj.get({
-                                                                url: (t = String(tr.authenticatedUser.id), "".concat(A8, "/v1/users/").concat(t, "/groups/roles?includeNotificationPreferences=true")),
+                                                                url: (t = String(tr.authenticatedUser.id), "".concat(A6, "/v1/users/").concat(t, "/groups/roles?includeNotificationPreferences=true")),
                                                                 withCredentials: !0
                                                             })];
                                                         case 1:
@@ -62590,7 +62594,7 @@ function() {
                                                 switch (e.label) {
                                                     case 0:
                                                         return [4, wj.patch({
-                                                            url: "".concat(A8, "/v1/groups/").concat(s, "/notification-preference"),
+                                                            url: "".concat(A6, "/v1/groups/").concat(s, "/notification-preference"),
                                                             withCredentials: !0
                                                         }, {
                                                             notificationsEnabled: u,
@@ -62633,7 +62637,7 @@ function() {
                         className: "my-communities-page",
                         children: [(0, eh.jsx)(k4, {
                             currentPagePath: k0.myCommunities,
-                            titleTranslationKey: P6
+                            titleTranslationKey: P8
                         }), i ? (0, eh.jsx)(wv, {
                             ariaLabel: "Loading",
                             size: "Medium",
@@ -62785,7 +62789,7 @@ function() {
                     var t, n = e.categories,
                         r = (0, br.useParams)().groupId,
                         i = (0, ey.useTranslation)().translate,
-                        a = e6().snackbarService,
+                        a = e8().snackbarService,
                         o = n.find(function(e) {
                             return e.category.value === Pi
                         }),
@@ -62899,7 +62903,7 @@ function() {
                         }), l && (0, eh.jsx)("p", {
                             className: "text-body-medium",
                             children: l
-                        }), (0, eh.jsx)(k6, {
+                        }), (0, eh.jsx)(k8, {
                             categoryKey: i.category.value,
                             notificationTypes: u
                         }), c && (0, eh.jsx)("div", {
@@ -63120,7 +63124,7 @@ function() {
                         r = e.description,
                         i = e.onToggled,
                         a = (0, ey.useTranslation)().translate,
-                        o = e6().snackbarService,
+                        o = e8().snackbarService,
                         s = (0, e_._)((0, em.useState)(!1), 2),
                         l = s[0],
                         u = s[1],
@@ -63998,7 +64002,7 @@ function() {
             R0.displayName = "Banner";
             var R1 = window.Roblox["core-scripts"].meta.device,
                 R2 = {
-                    url: A6,
+                    url: A8,
                     retryable: !0,
                     withCredentials: !0
                 },
@@ -64170,11 +64174,11 @@ function() {
                     abstractKey: null
                 };
             R5.hash = "64545f6352a19c8fdeb399138ff0cb75";
-            var R8 = k1(Pi),
-                R6 = k1(Pa),
+            var R6 = k1(Pi),
+                R8 = k1(Pa),
                 R9 = function() {
                     var e, t, n = (0, ey.useTranslation)().translate,
-                        r = e6().snackbarService,
+                        r = e8().snackbarService,
                         i = null == (t = (0, E0.useLazyLoadQuery)(Ro, {
                             userId: String(tr.authenticatedUser.id)
                         }).userById) || null == (e = t.settings) ? void 0 : e.notifications,
@@ -64240,7 +64244,7 @@ function() {
                             })
                         }), (0, eh.jsx)(br.Route, {
                             exact: !0,
-                            path: R8,
+                            path: R6,
                             children: (0, eh.jsx)(Rg, {
                                 categories: o
                             })
@@ -64256,7 +64260,7 @@ function() {
                             })
                         }), (0, eh.jsx)(br.Route, {
                             exact: !0,
-                            path: R6,
+                            path: R8,
                             children: (0, eh.jsx)(RC, {
                                 categories: o
                             })
@@ -64313,7 +64317,7 @@ function() {
                 Ie = ["Feature.Notifications", "CommonUI.Controls", "Feature.AccountSettings", "Feature.NotificationSettings", "Feature.DoNotDisturb", "Notifications.Preferences"],
                 It = function() {
                     var e = (0, ey.useTranslation)().translate,
-                        t = e6().snackbarService;
+                        t = e8().snackbarService;
                     return (0, em.useEffect)(function() {
                         t.warning(e(Pb))
                     }, []), (0, eh.jsx)("div", {
@@ -64340,7 +64344,7 @@ function() {
                 Ir = function(e) {
                     var t = e.children,
                         n = (0, ey.useTranslation)().translate;
-                    return (0, eh.jsx)(e8, {
+                    return (0, eh.jsx)(e6, {
                         translatedCloseLabel: n(Pm),
                         children: (0, eh.jsx)(E0.RelayEnvironmentProvider, {
                             environment: Pt,
@@ -64751,7 +64755,7 @@ function() {
                     }
                 };
             n(6773);
-            var IH, IW, IK, IG, IQ, IY, IX, IJ, IZ, I$, I0, I1, I2, I3, I4, I5, I8, I6, I9, I7, De, Dt, Dn, Dr, Di, Da, Do, Ds, Dl, Du, Dc, Dd, Df, Dp, Dh, Dv, Dm, Dg, Dy, Db, D_, DS, Dx, DC, DE, Dw, DT, DA, DP, Dk, DR, DI, DD, DN, DO, DL, DM, Dj, DF, DU, DB, DV, Dq, Dz, DH, DW, DK, DG, DQ, DY, DX, DJ, DZ, D$, D0, D1, D2, D3, D4, D5, D8, D6, D9, D7, Ne, Nt, Nn, Nr, Ni, Na, No, Ns, Nl, Nu, Nc, Nd, Nf, Np, Nh, Nv, Nm, Ng, Ny, Nb, N_, NS, Nx, NC, NE, Nw, NT, NA, NP, Nk, NR, NI, ND, NN, NO, NL, NM, Nj, NF, NU, NB, NV, Nq, Nz, NH, NW, NK, NG, NQ, NY, NX, NJ, NZ, N$, N0, N1, N2, N3, N4, N5, N8, N6, N9, N7, Oe, Ot, On, Or, Oi, Oa, Oo, Os, Ol, Ou, Oc, Od, Of, Op, Oh, Ov, Om, Og, Oy, Ob, O_, OS, Ox, OC, OE, Ow, OT, OA, OP, Ok, OR, OI, OD, ON, OO, OL, OM, Oj, OF, OU, OB, OV, Oq, Oz, OH, OW, OK, OG, OQ, OY, OX, OJ, OZ, O$, O0, O1, O2, O3, O4, O5, O8, O6, O9, O7, Le, Lt, Ln, Lr, Li, La, Lo, Ls, Ll, Lu, Lc, Ld, Lf, Lp, Lh, Lv, Lm, Lg, Ly, Lb, L_, LS, Lx, LC, LE, Lw, LT, LA, LP, Lk, LR, LI, LD, LN, LO, LL, LM, Lj, LF, LU = function(e) {
+            var IH, IW, IK, IG, IQ, IY, IX, IJ, IZ, I$, I0, I1, I2, I3, I4, I5, I6, I8, I9, I7, De, Dt, Dn, Dr, Di, Da, Do, Ds, Dl, Du, Dc, Dd, Df, Dp, Dh, Dv, Dm, Dg, Dy, Db, D_, DS, Dx, DC, DE, Dw, DT, DA, DP, Dk, DR, DI, DD, DN, DO, DL, DM, Dj, DF, DU, DB, DV, Dq, Dz, DH, DW, DK, DG, DQ, DY, DX, DJ, DZ, D$, D0, D1, D2, D3, D4, D5, D6, D8, D9, D7, Ne, Nt, Nn, Nr, Ni, Na, No, Ns, Nl, Nu, Nc, Nd, Nf, Np, Nh, Nv, Nm, Ng, Ny, Nb, N_, NS, Nx, NC, NE, Nw, NT, NA, NP, Nk, NR, NI, ND, NN, NO, NL, NM, Nj, NF, NU, NB, NV, Nq, Nz, NH, NW, NK, NG, NQ, NY, NX, NJ, NZ, N$, N0, N1, N2, N3, N4, N5, N6, N8, N9, N7, Oe, Ot, On, Or, Oi, Oa, Oo, Os, Ol, Ou, Oc, Od, Of, Op, Oh, Ov, Om, Og, Oy, Ob, O_, OS, Ox, OC, OE, Ow, OT, OA, OP, Ok, OR, OI, OD, ON, OO, OL, OM, Oj, OF, OU, OB, OV, Oq, Oz, OH, OW, OK, OG, OQ, OY, OX, OJ, OZ, O$, O0, O1, O2, O3, O4, O5, O6, O8, O9, O7, Le, Lt, Ln, Lr, Li, La, Lo, Ls, Ll, Lu, Lc, Ld, Lf, Lp, Lh, Lv, Lm, Lg, Ly, Lb, L_, LS, Lx, LC, LE, Lw, LT, LA, LP, Lk, LR, LI, LD, LN, LO, LL, LM, Lj, LF, LU = function(e) {
                     return e.replace(/#.*$/, "").replace(/\?.*$/, "").replace(/\/\d+/, "/number")
                 },
                 LB = function(e, t) {
@@ -65067,10 +65071,10 @@ function() {
                 }(),
                 L4 = "x-csrf-token",
                 L5 = ["POST", "PATCH", "DELETE", "PUT"],
-                L8 = function(e) {
+                L6 = function(e) {
                     return 403 === e.status && null !== e.headers.get(L4)
                 },
-                L6 = function() {
+                L8 = function() {
                     var e, t = "";
                     try {
                         "u" > typeof window && (t = null != (e = localStorage.getItem(L4)) ? e : "")
@@ -65079,7 +65083,7 @@ function() {
                     }
                     return t
                 },
-                L9 = L6(),
+                L9 = L8(),
                 L7 = function(e) {
                     try {
                         L9 = e, "u" > typeof window && localStorage.setItem(L4, e)
@@ -65109,7 +65113,7 @@ function() {
                         this.unifiedLogger = e, this.baseUrl = t
                     }
                     return e.prototype.post = function(e) {
-                        return L8(e.response) || this.unifiedLogger.logApiVitalsEvent(Me({
+                        return L6(e.response) || this.unifiedLogger.logApiVitalsEvent(Me({
                             elapsedTime: e.elapsedTime,
                             url: e.url,
                             status: e.response.status,
@@ -65120,7 +65124,7 @@ function() {
                 }(),
                 Mn = function() {
                     function e() {
-                        this.currentToken = L6()
+                        this.currentToken = L8()
                     }
                     return e.prototype.pre = function(e) {
                         var t = e.url,
@@ -65138,7 +65142,7 @@ function() {
                             n = e.url,
                             r = e.init,
                             i = e.response;
-                        if (L8(i)) {
+                        if (L6(i)) {
                             var a = i.headers.get(L4);
                             return this.currentToken = a, L7(a), t(n, this.prepareRequestInit(r))
                         }
@@ -66356,7 +66360,7 @@ function() {
                     })()
                 },
                 M5 = ["canAskParentForTransferLimits"],
-                M8 = function(e) {
+                M6 = function(e) {
                     var t = (0, wR.useQuery)({
                             queryKey: M5,
                             queryFn: M4,
@@ -66366,7 +66370,7 @@ function() {
                         r = t.isInitialLoading;
                     return !!e && (r ? void 0 : !0 === n)
                 },
-                M6 = function(e) {
+                M8 = function(e) {
                     var t, n, r = e.storedLimits,
                         i = (0, ey.useTranslation)().translate,
                         a = (0, wR.useQuery)({
@@ -66387,7 +66391,7 @@ function() {
                             }
                         },
                         p = void 0 !== f && (t = f.stored, n = f.tier, null !== t.daily && t.daily < n.daily || null !== t.monthly && t.monthly < n.monthly),
-                        h = M8(p),
+                        h = M6(p),
                         v = M3(!0 === h),
                         m = void 0 === h;
                     if (s || c || m) return (0, eh.jsx)("div", {
@@ -66425,7 +66429,7 @@ function() {
                     var t = e.storedLimits;
                     return (0, eh.jsx)(wR.QueryClientProvider, {
                         client: ey.queryClient,
-                        children: (0, eh.jsx)(M6, {
+                        children: (0, eh.jsx)(M8, {
                             storedLimits: t
                         })
                     })
@@ -66502,7 +66506,7 @@ function() {
                 jn = "".concat(jt, "/").concat(hB.TransferApprovals),
                 jr = function() {
                     var e = (0, tt.useTranslation)().translate,
-                        t = e6().snackbarService,
+                        t = e8().snackbarService,
                         n = (0, e_._)(m7(), 1)[0],
                         r = (0, e_._)(xD(), 3),
                         i = r[0],
@@ -66783,7 +66787,7 @@ function() {
                 },
                 jk = function(e) {
                     var t = (0, tt.useTranslation)().translate,
-                        n = e6().snackbarService,
+                        n = e8().snackbarService,
                         r = dI(),
                         i = function() {
                             var e = [d2.ParentInfo];
@@ -66869,7 +66873,7 @@ function() {
                 jD = function(e) {
                     return !!((null == e ? void 0 : e[pz.allowEnableEmailNotifications]) || (null == e ? void 0 : e[pz.allowEnablePushNotifications]) || (null == e ? void 0 : e[pz.allowEnableGroupNotifications]) || (null == e ? void 0 : e[pz.allowEnableExperienceNotifications]))
                 },
-                jN = h8(hQ),
+                jN = h6(hQ),
                 jO = jN.childSettingCategoryPages,
                 jL = [jO.ContentRestrictions, jO.Communication, {
                     name: hV.Screentime,
@@ -67173,7 +67177,7 @@ function() {
             var j5 = function() {
                     var e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
                         t = (0, tt.useTranslation)().translate,
-                        n = e6().snackbarService,
+                        n = e8().snackbarService,
                         r = dI();
                     return function() {
                         _F.authButtonClickSettingsPControlsAddParent({
@@ -67197,10 +67201,10 @@ function() {
                         }).catch(function() {})
                     }
                 },
-                j8 = function() {
+                j6 = function() {
                     var e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
                         t = (0, tt.useTranslation)().translate,
-                        n = e6().snackbarService,
+                        n = e8().snackbarService,
                         r = dI();
                     return function() {
                         _F.authButtonClickSettingsPControlsAddParent({
@@ -67221,14 +67225,14 @@ function() {
                         }).catch(function() {})
                     }
                 },
-                j6 = function() {
+                j8 = function() {
                     var e = (0, tt.useTranslation)().translate,
                         t = jJ(),
                         n = t.addParentUpsellVariant,
                         r = t.canAddOnDeviceParent,
                         i = t.canAddRemoteParent,
                         a = j5(i),
-                        o = j8(r),
+                        o = j6(r),
                         s = mM().data,
                         l = hG.addParentLink,
                         u = void 0 !== n ? l.upsellVariantHeadings[n] : l.heading;
@@ -67610,7 +67614,7 @@ function() {
                     })
                 },
                 Fd = function() {
-                    var e, t, n, r = e6().snackbarService,
+                    var e, t, n, r = e8().snackbarService,
                         i = (0, tt.useTranslation)().translate,
                         a = fi().data,
                         o = null != (t = null == a ? void 0 : a.canSeeChatTerminology) && t,
@@ -67697,7 +67701,7 @@ function() {
                 },
                 Fp = function() {
                     var e = (0, tt.useTranslation)().translate,
-                        t = e6().snackbarService,
+                        t = e8().snackbarService,
                         n = jJ(),
                         r = n.isOdpLaunchEnabled,
                         i = n.hasOnDeviceParent,
@@ -67729,7 +67733,7 @@ function() {
                         void 0 !== f && _F.authPageloadSettingsPControlsLanding(f)
                     }, [f]), c) ? (0, eh.jsx)(tn.Loading, {}) : a ? (0, eh.jsxs)(eg().Fragment, {
                         children: [(0, eh.jsx)(jZ, {}), o && (0, eh.jsx)(Fd, {})]
-                    }) : s ? r ? (0, eh.jsx)(j6, {}) : (0, eh.jsx)(j9, {}) : (0, eh.jsx)(Ff, {})
+                    }) : s ? r ? (0, eh.jsx)(j8, {}) : (0, eh.jsx)(j9, {}) : (0, eh.jsx)(Ff, {})
                 },
                 Fh = function() {
                     return (0, eh.jsx)(br.Route, {
@@ -68106,7 +68110,7 @@ function() {
                 },
                 FR = function() {
                     var e, t = (0, tt.useTranslation)().translate,
-                        n = e6().snackbarService,
+                        n = e8().snackbarService,
                         r = mL(),
                         i = r.data,
                         a = r.status,
@@ -68898,7 +68902,7 @@ function() {
                     })
                 };
 
-            function F8(e, t) {
+            function F6(e, t) {
                 try {
                     t()
                 } catch (t) {
@@ -68908,7 +68912,7 @@ function() {
                 }
             }
 
-            function F6(e, t) {
+            function F8(e, t) {
                 var n = t.publish,
                     r = t.captureException,
                     i = t.featureName;
@@ -68917,7 +68921,7 @@ function() {
                     if (null != n) {
                         var a = (0, tQ._)(n, Error) ? n.name || "Error" : "UnknownError",
                             o = i ? "".concat(i, "_").concat(e) : e;
-                        return F8("captureException", function() {
+                        return F6("captureException", function() {
                             null == r || r(n, {
                                 error_counter: o
                             })
@@ -68933,7 +68937,7 @@ function() {
                         var i = (0, e_._)(t, 2),
                             a = i[0],
                             o = i[1];
-                        F8("publish", function() {
+                        F6("publish", function() {
                             n(a, o)
                         })
                     },
@@ -68946,7 +68950,7 @@ function() {
                             u = a(o, ex((0, eS._)({}, null != s ? s : {}), {
                                 severity: "error"
                             }), l);
-                        F8("publish", function() {
+                        F6("publish", function() {
                             n(o, u)
                         })
                     },
@@ -68959,7 +68963,7 @@ function() {
                             u = a(o, ex((0, eS._)({}, null != s ? s : {}), {
                                 severity: "critical"
                             }), l);
-                        F8("publish", function() {
+                        F6("publish", function() {
                             n(o, u)
                         })
                     }
@@ -69002,7 +69006,7 @@ function() {
                     }
                 },
                 F7 = y$(F9.featureName),
-                Ue = F6(F9, {
+                Ue = F8(F9, {
                     publish: F7
                 }),
                 Ut = Ue.trackCounter,
@@ -69342,7 +69346,7 @@ function() {
                     }
                 },
                 Uk = y$(UP.featureName),
-                UR = F6(UP, {
+                UR = F8(UP, {
                     publish: Uk,
                     captureException: UT
                 }),
@@ -69997,13 +70001,13 @@ function() {
                 return !1
             }
 
-            function U8(e, t) {
+            function U6(e, t) {
                 return t.map(function(t) {
                     return null != t.path || (t.path = []), t.path.unshift(e), t
                 })
             }
 
-            function U6(e) {
+            function U8(e) {
                 return "string" == typeof e ? e : null == e ? void 0 : e.message
             }
 
@@ -70011,7 +70015,7 @@ function() {
                 var r, i, a, o, s, l, u, c, d, f, p, h = ex((0, eS._)({}, e), {
                     path: null != (r = e.path) ? r : []
                 });
-                return e.message || (h.message = null != (i = null != (a = null != (o = null != (s = U6(null == (c = e.inst) || null == (u = c._zod.def) || null == (l = u.error) ? void 0 : l.call(u, e))) ? s : U6(null == t || null == (d = t.error) ? void 0 : d.call(t, e))) ? o : U6(null == (f = n.customError) ? void 0 : f.call(n, e))) ? a : U6(null == (p = n.localeError) ? void 0 : p.call(n, e))) ? i : "Invalid input"), delete h.inst, delete h.continue, (null == t ? void 0 : t.reportInput) || delete h.input, h
+                return e.message || (h.message = null != (i = null != (a = null != (o = null != (s = U8(null == (c = e.inst) || null == (u = c._zod.def) || null == (l = u.error) ? void 0 : l.call(u, e))) ? s : U8(null == t || null == (d = t.error) ? void 0 : d.call(t, e))) ? o : U8(null == (f = n.customError) ? void 0 : f.call(n, e))) ? a : U8(null == (p = n.localeError) ? void 0 : p.call(n, e))) ? i : "Invalid input"), delete h.inst, delete h.continue, (null == t ? void 0 : t.reportInput) || delete h.input, h
             }
             var U7 = function(e, t) {
                     e.name = "$ZodError", Object.defineProperty(e, "_zod", {
@@ -70312,7 +70316,7 @@ function() {
             function Bf(e, t, n) {
                 if (e.issues.length) {
                     var r;
-                    (r = t.issues).push.apply(r, (0, eF._)(U8(n, e.issues)))
+                    (r = t.issues).push.apply(r, (0, eF._)(U6(n, e.issues)))
                 }
                 t.value[n] = e.value
             }
@@ -70346,7 +70350,7 @@ function() {
             function Bh(e, t, n, r) {
                 if (e.issues.length) {
                     var i;
-                    (i = t.issues).push.apply(i, (0, eF._)(U8(n, e.issues)))
+                    (i = t.issues).push.apply(i, (0, eF._)(U6(n, e.issues)))
                 }
                 void 0 === e.value ? n in r && (t.value[n] = void 0) : t.value[n] = e.value
             }
@@ -70812,9 +70816,9 @@ function() {
                 B3 = /^\.(?:(0+)(\*)?|(#+)|(0+)(#+))$/g,
                 B4 = /^(@+)?(\+|#+)?[rs]?$/g,
                 B5 = /(\*)(0+)|(#+)(0+)|(0+)/g,
-                B8 = /^(0+)$/;
+                B6 = /^(0+)$/;
 
-            function B6(e) {
+            function B8(e) {
                 var t = {};
                 return "r" === e[e.length - 1] ? t.roundingPriority = "morePrecision" : "s" === e[e.length - 1] && (t.roundingPriority = "lessPrecision"), e.replace(B4, function(e, n, r) {
                     return "string" != typeof r ? (t.minimumSignificantDigits = n.length, t.maximumSignificantDigits = n.length) : "+" === r ? t.minimumSignificantDigits = n.length : "#" === n[0] ? t.maximumSignificantDigits = n.length : (t.minimumSignificantDigits = n.length, t.maximumSignificantDigits = n.length + ("string" == typeof r ? r.length : 0)), ""
@@ -71866,7 +71870,7 @@ function() {
                                                         });
                                                         continue
                                                 }
-                                                if (B8.test(s.stem)) {
+                                                if (B6.test(s.stem)) {
                                                     t.minimumIntegerDigits = s.stem.length;
                                                     continue
                                                 }
@@ -71878,11 +71882,11 @@ function() {
                                                     var l = s.options[0];
                                                     "w" === l ? t = ex((0, eS._)({}, t), {
                                                         trailingZeroDisplay: "stripIfInteger"
-                                                    }) : l && (t = (0, eS._)({}, t, B6(l)));
+                                                    }) : l && (t = (0, eS._)({}, t, B8(l)));
                                                     continue
                                                 }
                                                 if (B4.test(s.stem)) {
-                                                    t = (0, eS._)({}, t, B6(s.stem));
+                                                    t = (0, eS._)({}, t, B8(s.stem));
                                                     continue
                                                 }
                                                 var u = B9(s.stem);
@@ -71895,7 +71899,7 @@ function() {
                                                             notation: "scientific"
                                                         }, e = e.slice(1)), t) {
                                                         var n = e.slice(0, 2);
-                                                        if ("+!" === n ? (t.signDisplay = "always", e = e.slice(2)) : "+?" === n && (t.signDisplay = "exceptZero", e = e.slice(2)), !B8.test(e)) throw Error("Malformed concise eng/scientific notation");
+                                                        if ("+!" === n ? (t.signDisplay = "always", e = e.slice(2)) : "+?" === n && (t.signDisplay = "exceptZero", e = e.slice(2)), !B6.test(e)) throw Error("Malformed concise eng/scientific notation");
                                                         t.minimumIntegerDigits = e.length
                                                     }
                                                     return t
@@ -73085,11 +73089,11 @@ function() {
                     return "".concat(n, "-").concat(null == r ? void 0 : r.toUpperCase())
                 };
             (0, eF._)(["ar", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt", "th", "tr", "vi"]).concat((0, eF._)(["ar-001", "de-de", "es-es", "fr-fr", "hi-in", "id-id", "it-it", "ja-jp", "ko-kr", "nl-nl", "pl-pl", "pt-br", "th-th", "tr-tr", "vi-vn"]));
-            var V8 = new Map([
+            var V6 = new Map([
                 ["zh_cjv", "zh_cn"]
             ]);
 
-            function V6() {
+            function V8() {
                 var e, t;
                 return null != (e = null != (t = function() {
                     if (!("u" < typeof document)) {
@@ -73102,7 +73106,7 @@ function() {
                     if ((0, tQ._)(t, HTMLMetaElement)) {
                         var n = t.dataset.languageCode;
                         if (n) {
-                            var r = null != (e = V8.get(n)) ? e : n;
+                            var r = null != (e = V6.get(n)) ? e : n;
                             if ((0, V2.arrayIncludes)(V3, r)) return r.replace("_", "-")
                         }
                     }
@@ -73110,7 +73114,7 @@ function() {
             }
 
             function V9(e) {
-                var t = null != e ? e : V6();
+                var t = null != e ? e : V8();
                 return (0, em.useMemo)(function() {
                     return {
                         dateTime: function(e, n) {
@@ -73405,7 +73409,7 @@ function() {
                             return qd(t)
                         }, [i]);
                     return (0, eh.jsx)(Vk, {
-                        locale: null != n ? n : V6(),
+                        locale: null != n ? n : V8(),
                         messages: a,
                         children: r
                     })
@@ -73596,7 +73600,7 @@ function() {
                         o = e.experienceName,
                         s = e.robuxTransfer,
                         l = fc().translate,
-                        u = e6().snackbarService,
+                        u = e8().snackbarService,
                         c = (0, br.useHistory)(),
                         d = hG.parentalConsents,
                         f = hG.parentConsentsLegallySensitiveContent,
@@ -73881,7 +73885,7 @@ function() {
                 },
                 qS = function(e) {
                     var t, n = e.child,
-                        r = e6().snackbarService,
+                        r = e8().snackbarService,
                         i = (0, tt.useTranslation)().translate,
                         a = Fu(null == n ? void 0 : n.userId),
                         o = a.allConsents,
@@ -74091,7 +74095,7 @@ function() {
                 }),
                 qO = function(e) {
                     return (0, em.useMemo)(function() {
-                        return f8({
+                        return f6({
                             targetId: String(e),
                             submitterId: ev.CurrentUser.userId,
                             abuseVector: "userprofile"
@@ -74197,7 +74201,7 @@ function() {
                         i = e.userName,
                         a = e.isTrusted,
                         o = (0, e_._)(mz(), 1)[0],
-                        s = e6().snackbarService,
+                        s = e8().snackbarService,
                         l = fc().translate,
                         u = qO(t.id),
                         c = (0, e_._)(ff(hG.friendManagement.cantBlockUser, hG.friendManagement.maxUsersBlocked), 2),
@@ -74232,7 +74236,7 @@ function() {
                                                                     displayName: r
                                                                 })), [3, 3];
                                                             case 2:
-                                                                return i.sent() === d6.UserBlockingLimitReached ? (_F.authModalShownSettingsPControlsFriendsCantBlock(n, t.id), f.open()) : s.warning(l(c4)), [3, 3];
+                                                                return i.sent() === d8.UserBlockingLimitReached ? (_F.authModalShownSettingsPControlsFriendsCantBlock(n, t.id), f.open()) : s.warning(l(c4)), [3, 3];
                                                             case 3:
                                                                 return [2]
                                                         }
@@ -74731,7 +74735,7 @@ function() {
                     }, v]
                 },
                 q$ = function(e) {
-                    var t = e6().snackbarService,
+                    var t = e8().snackbarService,
                         n = (0, tt.useTranslation)().translate,
                         r = qJ.isoStringToBirthdate(e.birthDate),
                         i = (0, e_._)(mW(), 1)[0],
@@ -74978,7 +74982,7 @@ function() {
                     })
                 },
                 q3 = function() {
-                    var e = e6().snackbarService,
+                    var e = e8().snackbarService,
                         t = (0, tt.useTranslation)().translate,
                         n = (0, br.useHistory)(),
                         r = (0, e_._)(mH(), 1)[0],
@@ -75004,8 +75008,8 @@ function() {
                 },
                 q4 = [pz.whoCanSeeMyOnlineStatus, pz.whoCanJoinMeInExperiences, pz.updateFriendsAboutMyActivity, pz.whoCanSeeMySocialNetworks, pz.whoCanSeeMyFriendsList, pz.whoCanSeeMyPastUsernames, pz.whoCanSeeMyAboutSection, pz.allowThirdPartyFriendAccess],
                 q5 = [pz.whoCanTradeWithMe, pz.whoCanSeeMyInventory, pz.tradeQualityFilter],
-                q8 = [pz.whoCanChatWithMeInExperiences, pz.whoCanWhisperChatWithMeInExperiences, pz.whoCanOneOnOnePartyWithMe, pz.whoCanGroupPartyWithMe, pz.whoCanPartyWithMe, pz.allowVoiceDataUsage, pz.allowCrossAgeGroupStudioCollaboration, pz.allowPresetChat],
-                q6 = function(e) {
+                q6 = [pz.whoCanChatWithMeInExperiences, pz.whoCanWhisperChatWithMeInExperiences, pz.whoCanOneOnOnePartyWithMe, pz.whoCanGroupPartyWithMe, pz.whoCanPartyWithMe, pz.allowVoiceDataUsage, pz.allowCrossAgeGroupStudioCollaboration, pz.allowPresetChat],
+                q8 = function(e) {
                     for (var t = arguments.length, n = Array(t > 1 ? t - 1 : 0), r = 1; r < t; r++) n[r - 1] = arguments[r];
                     return e.some(function(e) {
                         return n.some(function(t) {
@@ -75505,11 +75509,11 @@ function() {
                     leavingScreen: 195
                 };
 
-            function z8(e) {
+            function z6(e) {
                 return "".concat(Math.round(e), "ms")
             }
 
-            function z6(e) {
+            function z8(e) {
                 if (!e) return 0;
                 var t = e / 36;
                 return Math.round((4 + 15 * Math.pow(t, .25) + t / 5) * 10)
@@ -75728,7 +75732,7 @@ function() {
                                 clone: !1
                             })),
                             transitions: (w = void 0 === O ? {} : O, T = (0, q7.A)({}, z4, w.easing), A = (0, q7.A)({}, z5, w.duration), (0, q7.A)({
-                                getAutoHeightDuration: z6,
+                                getAutoHeightDuration: z8,
                                 create: function() {
                                     var e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : ["all"],
                                         t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
@@ -75739,7 +75743,7 @@ function() {
                                         o = t.delay,
                                         s = void 0 === o ? 0 : o;
                                     return (0, q9.A)(t, z3), (Array.isArray(e) ? e : [e]).map(function(e) {
-                                        return "".concat(e, " ").concat("string" == typeof r ? r : z8(r), " ").concat(a, " ").concat("string" == typeof s ? s : z8(s))
+                                        return "".concat(e, " ").concat("string" == typeof r ? r : z6(r), " ").concat(a, " ").concat("string" == typeof s ? s : z6(s))
                                     }).join(",")
                                 }
                             }, w, {
@@ -76400,8 +76404,8 @@ function() {
                             }
                         }),
                         e5 = zn(),
-                        e8 = e4["aria-label"],
-                        e6 = e4["aria-valuetext"],
+                        e6 = e4["aria-label"],
+                        e8 = e4["aria-valuetext"],
                         e9 = e4["aria-labelledby"],
                         e7 = e4.component,
                         te = e4.components,
@@ -76773,8 +76777,8 @@ function() {
                         t3 = null != (eQ = null != (eY = null == tE ? void 0 : tE.input) ? eY : tt.Input) ? eQ : "input",
                         t4 = null != (eX = null == tC ? void 0 : tC.root) ? eX : tr.root,
                         t5 = null != (eJ = null == tC ? void 0 : tC.rail) ? eJ : tr.rail,
-                        t8 = null != (eZ = null == tC ? void 0 : tC.track) ? eZ : tr.track,
-                        t6 = null != (e$ = null == tC ? void 0 : tC.thumb) ? e$ : tr.thumb,
+                        t6 = null != (eZ = null == tC ? void 0 : tC.track) ? eZ : tr.track,
+                        t8 = null != (e$ = null == tC ? void 0 : tC.thumb) ? e$ : tr.thumb,
                         t9 = null != (e0 = null == tC ? void 0 : tC.valueLabel) ? e0 : tr.valueLabel,
                         t7 = null != (e1 = null == tC ? void 0 : tC.mark) ? e1 : tr.mark,
                         ne = null != (e2 = null == tC ? void 0 : tC.markLabel) ? e2 : tr.markLabel,
@@ -76798,18 +76802,18 @@ function() {
                         }),
                         ni = zc({
                             elementType: tZ,
-                            externalSlotProps: t8,
+                            externalSlotProps: t6,
                             additionalProps: {
                                 style: (0, q7.A)({}, tO[tB].offset(tK), tO[tB].leap(tG))
                             },
-                            ownerState: (0, q7.A)({}, tD, null == t8 ? void 0 : t8.ownerState),
+                            ownerState: (0, q7.A)({}, tD, null == t6 ? void 0 : t6.ownerState),
                             className: tY.track
                         }),
                         na = zc({
                             elementType: t$,
                             getSlotProps: tj,
-                            externalSlotProps: t6,
-                            ownerState: (0, q7.A)({}, tD, null == t6 ? void 0 : t6.ownerState),
+                            externalSlotProps: t8,
+                            ownerState: (0, q7.A)({}, tD, null == t8 ? void 0 : t8.ownerState),
                             className: tY.thumb
                         }),
                         no = zc({
@@ -76880,10 +76884,10 @@ function() {
                                     style: (0, q7.A)({}, r, tQ(t), na.style),
                                     children: (0, eh.jsx)(t3, (0, q7.A)({
                                         "data-index": t,
-                                        "aria-label": tc ? tc(t) : e8,
+                                        "aria-label": tc ? tc(t) : e6,
                                         "aria-valuenow": tx(e),
                                         "aria-labelledby": e9,
-                                        "aria-valuetext": td ? td(tx(e), t) : e6,
+                                        "aria-valuetext": td ? td(tx(e), t) : e8,
                                         value: tW[t]
                                     }, nu))
                                 }))
@@ -76898,8 +76902,8 @@ function() {
                         o = fc().translate,
                         s = hG.allowedExperience,
                         l = hG.contentMaturity,
-                        u = e6().snackbarService,
-                        c = (0, e_._)(m8(), 1)[0],
+                        u = e8().snackbarService,
+                        c = (0, e_._)(m6(), 1)[0],
                         d = fi().data,
                         f = (0, e_._)(gt(r), 3),
                         p = f[0],
@@ -77040,7 +77044,7 @@ function() {
                         V = (0, e_._)(fd({
                             titleResourceId: l.contentRestricted,
                             translatedBody: B,
-                            actionButtonTextResourceId: c8,
+                            actionButtonTextResourceId: c6,
                             onHide: function() {
                                 C()
                             }
@@ -77353,8 +77357,8 @@ function() {
                     n = e.onUpdateSetting,
                     r = e.showTradeQualityFilter,
                     i = fc().translate,
-                    a = e6().snackbarService,
-                    o = (0, e_._)(m8(), 1)[0],
+                    a = e8().snackbarService,
+                    o = (0, e_._)(m6(), 1)[0],
                     s = (0, e_._)(gt(t), 1)[0],
                     l = fi().data,
                     u = (void 0 === r || r) && !!(null == l ? void 0 : l.displayTradeQualityFilter) && !!(null == l ? void 0 : l.isTradeQualityFilterInSettingsRolledOut) && !!(null == s ? void 0 : s[pz.tradeQualityFilter]),
@@ -77440,11 +77444,7 @@ function() {
                         }];
                         return pG(t, (null == s || null == (e = s[pz.tradeQualityFilter]) ? void 0 : e.options) || [])
                     }, [s]),
-                    p = (0, eh.jsxs)("span", {
-                        children: [i(h3.tradingAndInventoryDescription), (null == s ? void 0 : s[pz.whoCanTradeWithMe]) && (0, eh.jsxs)("span", {
-                            children: ["\xa0", i(h3.inheritedSettingsDescription)]
-                        })]
-                    });
+                    p = (null == s ? void 0 : s[pz.whoCanTradeWithMe]) ? i(h3.inheritedSettingsDescription) : void 0;
                 return (0, eh.jsx)(uH, {
                     description: p,
                     children: (0, eh.jsxs)(eg().Fragment, {
@@ -77575,7 +77575,7 @@ function() {
                     u = fc().translate,
                     c = fi().data,
                     d = null != (F = null == c ? void 0 : c.isSettingsHintTextEnabledForAllSettings) && F,
-                    f = e6().snackbarService,
+                    f = e8().snackbarService,
                     p = (0, e_._)(m7(), 1)[0],
                     h = (0, e_._)(xD(i), 5),
                     v = h[0],
@@ -77877,9 +77877,9 @@ function() {
             }
             var HI = function(e, t, n) {
                     var r, i, a, o, s = fc().translate,
-                        l = e6().snackbarService,
+                        l = e8().snackbarService,
                         u = hG.notifications,
-                        c = (0, e_._)(m8(), 2),
+                        c = (0, e_._)(m6(), 2),
                         d = c[0],
                         f = c[1].isLoading,
                         p = function(t, r) {
@@ -78123,9 +78123,9 @@ function() {
                     var t = e.child,
                         n = e.onUpdateSetting,
                         r = fc().translate,
-                        i = e6().snackbarService,
+                        i = e8().snackbarService,
                         a = (0, e_._)(gt(null == t ? void 0 : t.userId), 1)[0],
-                        o = (0, e_._)(m8(), 1)[0],
+                        o = (0, e_._)(m6(), 1)[0],
                         s = fi().data,
                         l = jc({
                             featureName: "PlatformChatUserMessagesAllowed"
@@ -78421,7 +78421,7 @@ function() {
                     var t, n, r, i, a, o, s, l, u, c = e.child,
                         d = e.onUpdateSetting,
                         f = (0, tt.useTranslation)().translate,
-                        p = e6().snackbarService,
+                        p = e8().snackbarService,
                         h = Hj().data,
                         v = fi().data,
                         m = fa().data,
@@ -78528,10 +78528,10 @@ function() {
                     })
                 },
                 HH = function() {
-                    var e = e6().snackbarService,
+                    var e = e8().snackbarService,
                         t = (0, tt.useTranslation)().translate,
                         n = h3.studioCollabTCAndVPCModal,
-                        r = (0, e_._)(m8(), 1)[0],
+                        r = (0, e_._)(m6(), 1)[0],
                         i = (0, e_._)(xD(), 1)[0],
                         a = function(n) {
                             var a = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1];
@@ -78618,12 +78618,12 @@ function() {
                     var t = e.child,
                         n = e.onUpdateSetting,
                         r = fc().translate,
-                        i = e6().snackbarService,
+                        i = e8().snackbarService,
                         a = dI(),
                         o = (0, e_._)(xD(null == t ? void 0 : t.userId), 5),
                         s = o[0],
                         l = o[4],
-                        u = (0, e_._)(m8(), 1)[0],
+                        u = (0, e_._)(m6(), 1)[0],
                         c = _7(),
                         d = c.handleAgeCheckUpsells,
                         f = c.errorModal,
@@ -78761,11 +78761,11 @@ function() {
                         i = fi().data,
                         a = (null == t ? void 0 : t.userId) ? t.shouldShowTFRestrictiveCommsCopy : null == i ? void 0 : i.shouldShowTFRestrictiveCommsCopy,
                         o = dI(),
-                        s = e6().snackbarService,
+                        s = e8().snackbarService,
                         l = (0, e_._)(xD(null == t ? void 0 : t.userId), 5),
                         u = l[0],
                         c = l[4],
-                        d = (0, e_._)(m8(), 1)[0],
+                        d = (0, e_._)(m6(), 1)[0],
                         f = _7(),
                         p = f.handleAgeCheckUpsells,
                         h = f.errorModal,
@@ -78918,7 +78918,7 @@ function() {
                             return pQ(pz.whoCanChatWithMeInExperiences, n, (null == u || null == (e = u[pz.whoCanChatWithMeInExperiences]) ? void 0 : e.options) || [], r, null == t ? void 0 : t.userId)
                         }, [u, r, null == t ? void 0 : t.userId]),
                         T = (0, em.useMemo)(function() {
-                            var e, n = v8();
+                            var e, n = v6();
                             return pQ(pz.whoCanWhisperChatWithMeInExperiences, n, (null == u || null == (e = u[pz.whoCanWhisperChatWithMeInExperiences]) ? void 0 : e.options) || [], r, null == t ? void 0 : t.userId)
                         }, [u, r, null == t ? void 0 : t.userId]),
                         A = HQ({
@@ -78981,7 +78981,7 @@ function() {
                 var t = e.child,
                     n = e.onUpdateSetting,
                     r = (0, tt.useTranslation)().translate,
-                    i = e6().snackbarService,
+                    i = e8().snackbarService,
                     a = fi().data,
                     o = (null == t ? void 0 : t.userId) ? t.shouldShowRestrictivePresetChatSetting : null == a ? void 0 : a.shouldShowRestrictivePresetChatSetting,
                     s = (0, e_._)(xD(null == t ? void 0 : t.userId), 5),
@@ -79067,7 +79067,7 @@ function() {
                     E = e.onUpdateSetting,
                     w = fc().translate,
                     T = fi().data,
-                    A = e6().snackbarService,
+                    A = e8().snackbarService,
                     P = dI(),
                     k = (null == C ? void 0 : C.userId) ? C.canSeeChatTerminology : null == T ? void 0 : T.canSeeChatTerminology,
                     R = (null == C ? void 0 : C.userId) ? C.shouldShowTFRestrictiveCommsCopy : null == T ? void 0 : T.shouldShowTFRestrictiveCommsCopy,
@@ -79077,7 +79077,7 @@ function() {
                     O = (null != (t = null == D || null == (o = D[pz.whoCanUsePartyChatWithMe]) || null == (a = o.options) ? void 0 : a.length) ? t : 0) > 1,
                     L = (null != (n = null == D || null == (l = D[pz.whoCanUsePartyVoiceWithMe]) || null == (s = l.options) ? void 0 : s.length) ? n : 0) > 1,
                     M = !!D && !O && !L,
-                    j = (0, e_._)(m8(), 1)[0],
+                    j = (0, e_._)(m6(), 1)[0],
                     F = _7(),
                     U = F.handleAgeCheckUpsells,
                     B = F.errorModal,
@@ -79206,7 +79206,7 @@ function() {
                         return ey(pz.whoCanUsePartyVoiceWithMe, e)
                     }, eb, N, null == es || null == (d = es.wordsOfConsent) ? void 0 : d.title),
                     eE = (0, em.useMemo)(function() {
-                        var e, t = v6();
+                        var e, t = v8();
                         return pQ(pz.whoCanPartyWithMe, t, (null == D || null == (e = D[pz.whoCanPartyWithMe]) ? void 0 : e.options) || [], w, null == C ? void 0 : C.userId)
                     }, [D, w, null == C ? void 0 : C.userId]),
                     ew = (0, em.useMemo)(function() {
@@ -79384,7 +79384,7 @@ function() {
                     var t = e.child,
                         n = e.onUpdateSetting,
                         r = (0, tt.useTranslation)().translate,
-                        i = e6().snackbarService,
+                        i = e8().snackbarService,
                         a = hG.spendControls,
                         o = mg(n ? void 0 : t.userId).data,
                         s = (0, e_._)(mW(), 2),
@@ -79527,9 +79527,9 @@ function() {
                         n = e.onUpdateSetting,
                         r = e.displayedSetting,
                         i = (0, tt.useTranslation)().translate,
-                        a = e6().snackbarService,
+                        a = e8().snackbarService,
                         o = mg(n ? void 0 : t.userId).data,
-                        s = (0, e_._)(m8(), 2),
+                        s = (0, e_._)(m6(), 2),
                         l = s[0],
                         u = s[1].status,
                         c = h0.spendControls.getSpendNotificationsOptions(u === ti.QueryStatus.pending),
@@ -79700,8 +79700,8 @@ function() {
                         })]
                     })
                 },
-                H8 = hG.robuxTransferApprovals,
-                H6 = (Y = {}, (0, eb._)(Y, pq.AlwaysAsk, H8.alwaysAskDescription), (0, eb._)(Y, pq.TrustedFriendsAutoApproved, H8.alwaysAllowForTrustedFriendsDescription), Y),
+                H6 = hG.robuxTransferApprovals,
+                H8 = (Y = {}, (0, eb._)(Y, pq.AlwaysAsk, H6.alwaysAskDescription), (0, eb._)(Y, pq.TrustedFriendsAutoApproved, H6.alwaysAllowForTrustedFriendsDescription), Y),
                 H9 = function(e) {
                     var t = e.storedValue,
                         n = e.options,
@@ -79724,22 +79724,22 @@ function() {
                         },
                         p = (0, em.useMemo)(function() {
                             return pG([{
-                                label: H8.alwaysAsk,
+                                label: H6.alwaysAsk,
                                 value: pq.AlwaysAsk,
                                 id: "robux-transfer-approval-always-ask",
                                 name: "robux-transfer-approval-always-ask"
                             }, {
-                                label: H8.alwaysAllowForTrustedFriends,
+                                label: H6.alwaysAllowForTrustedFriends,
                                 value: pq.TrustedFriendsAutoApproved,
                                 id: "robux-transfer-approval-trusted-friends",
                                 name: "robux-transfer-approval-trusted-friends"
                             }], null != n ? n : []).map(function(e) {
                                 return ex((0, eS._)({}, e), {
-                                    description: l(H6[e.value])
+                                    description: l(H8[e.value])
                                 })
                             })
                         }, [n, l]),
-                        h = l(H8.parentSideDescription);
+                        h = l(H6.parentSideDescription);
                     return void 0 !== r && r ? (0, eh.jsx)(uH, {
                         description: h,
                         children: (0, eh.jsx)(tn.Loading, {})
@@ -79775,7 +79775,7 @@ function() {
                 H7 = function(e) {
                     var t, n = e.child,
                         r = (0, tt.useTranslation)().translate,
-                        i = e6().snackbarService,
+                        i = e8().snackbarService,
                         a = (0, e_._)(xD(n.userId), 3),
                         o = a[0],
                         s = a[1],
@@ -79949,7 +79949,7 @@ function() {
                 Wn = function(e) {
                     var t = e.child,
                         n = (0, tt.useTranslation)().translate,
-                        r = e6().snackbarService,
+                        r = e8().snackbarService,
                         i = m_(t.userId),
                         a = i.data,
                         o = i.isLoading,
@@ -80101,7 +80101,7 @@ function() {
                     var t = e.child,
                         n = e.onUpdateSetting,
                         r = fc().translate,
-                        i = e6().snackbarService,
+                        i = e8().snackbarService,
                         a = (0, e_._)(xD(null == t ? void 0 : t.userId), 1)[0],
                         o = (0, e_._)(m7(), 1)[0],
                         s = Wa.filter(function(e) {
@@ -80185,8 +80185,8 @@ function() {
                     o = fc().translate,
                     s = fi().data,
                     l = (null == n ? void 0 : n.userId) ? n.shouldShowGenericShareActivityUpdatesCopy : null == s ? void 0 : s.shouldShowGenericShareActivityUpdatesCopy,
-                    u = e6().snackbarService,
-                    c = (0, e_._)(m8(), 1)[0],
+                    u = e8().snackbarService,
+                    c = (0, e_._)(m6(), 1)[0],
                     d = (0, e_._)(gt(a), 1)[0],
                     f = (0, e_._)(xD(a), 1)[0],
                     p = (0, em.useMemo)(function() {
@@ -80345,8 +80345,8 @@ function() {
                 var t = e.child,
                     n = e.onUpdateSetting,
                     r = fc().translate,
-                    i = e6().snackbarService,
-                    a = (0, e_._)(m8(), 1)[0],
+                    i = e8().snackbarService,
+                    a = (0, e_._)(m6(), 1)[0],
                     o = (0, e_._)(gt(null == t ? void 0 : t.userId), 1)[0],
                     s = jc({
                         featureName: "IsCoppaApplicable"
@@ -80438,7 +80438,7 @@ function() {
                         d = (0, e_._)(gt(r.userId), 1)[0],
                         f = (0, e_._)(xD(r.userId), 1)[0],
                         p = (null == u ? void 0 : u.visibilityAndPrivateServersPages) || {},
-                        h = q6(q4, d, f),
+                        h = q8(q4, d, f),
                         v = null == d ? void 0 : d[pz.privateServerPrivacy],
                         m = (0, em.useMemo)(function() {
                             var e = {};
@@ -80482,7 +80482,7 @@ function() {
                         h = e.onManageExperience,
                         v = hG.perExperienceScreentime,
                         m = (0, tt.useTranslation)().translate,
-                        g = e6().snackbarService,
+                        g = e8().snackbarService,
                         y = dI(),
                         b = (0, e_._)(mh(), 1)[0],
                         _ = mI({
@@ -80521,7 +80521,7 @@ function() {
                                                 experienceName: l.name
                                             })), [3, 4];
                                         case 3:
-                                            return t.sent() === d6.ExperienceBlockingLimitReached ? (_F.authModalShownSettingsPControlsBlockedExperiencesCantBlock(d, l.universeId, f), w.open()) : g.warning(m(c4)), [3, 4];
+                                            return t.sent() === d8.ExperienceBlockingLimitReached ? (_F.authModalShownSettingsPControlsBlockedExperiencesCantBlock(d, l.universeId, f), w.open()) : g.warning(m(c4)), [3, 4];
                                         case 4:
                                             return [2]
                                     }
@@ -81058,7 +81058,7 @@ function() {
                         r = e.onManageExperience,
                         i = (0, tt.useTranslation)().translate,
                         a = hG.approvedExperiences,
-                        o = e6().snackbarService,
+                        o = e8().snackbarService,
                         s = (0, e_._)(mh(), 1)[0],
                         l = (0, em.useCallback)(function() {
                             return e7(function() {
@@ -81187,7 +81187,7 @@ function() {
                     var t = e.child,
                         n = e.onUpdateSetting,
                         r = fc().translate,
-                        i = e6().snackbarService,
+                        i = e8().snackbarService,
                         a = dI(),
                         o = (0, e_._)(xD(null == t ? void 0 : t.userId), 5),
                         s = o[0],
@@ -81399,7 +81399,7 @@ function() {
                 WE = function(e) {
                     var t, n = e.child,
                         r = (0, ey.useTranslation)().translate,
-                        i = e6().snackbarService,
+                        i = e8().snackbarService,
                         a = fi().data,
                         o = null != (t = null == a ? void 0 : a.isSettingsHintTextEnabledForAllSettings) && t,
                         s = mQ(n.userId),
@@ -81488,13 +81488,13 @@ function() {
                 WT = function(e) {
                     var t, n = e.child,
                         r = (0, tt.useTranslation)().translate,
-                        i = e6().snackbarService,
+                        i = e8().snackbarService,
                         a = (0, e_._)(gt(n.userId, {
                             showErrorSnackbar: !1
                         }), 2),
                         o = a[0],
                         s = a[1],
-                        l = (0, e_._)(m8(), 1)[0];
+                        l = (0, e_._)(m6(), 1)[0];
                     return s === OD.rejected ? (0, eh.jsx)(qb, {
                         descriptionTranslationKey: c4
                     }) : s !== OD.pending || o ? (0, eh.jsx)(Ww, {
@@ -81805,7 +81805,7 @@ function() {
                 WI = function(e) {
                     var t = e.child,
                         n = (0, tt.useTranslation)().translate,
-                        r = e6().snackbarService,
+                        r = e8().snackbarService,
                         i = Number((0, br.useParams)().universeId),
                         a = F3(t),
                         o = a.games,
@@ -81845,7 +81845,7 @@ function() {
                                                 experienceName: c.name
                                             })), [3, 4];
                                         case 3:
-                                            if (i.sent() === d6.ExperienceBlockingLimitReached) return [2, Wk];
+                                            if (i.sent() === d8.ExperienceBlockingLimitReached) return [2, Wk];
                                             return r.warning(n(c4)), [3, 4];
                                         case 4:
                                             return [2, WP]
@@ -81869,7 +81869,7 @@ function() {
                         o = e.canRequestUnblock,
                         s = e.child,
                         l = e.onUnblockUser,
-                        u = e6().snackbarService,
+                        u = e8().snackbarService,
                         c = (0, tt.useTranslation)().translate,
                         d = dI(),
                         f = (0, e_._)(vU(), 2),
@@ -83292,7 +83292,7 @@ function() {
                 }
             });
             W5.hash = "db22b85cbd4980dd4e6fce372a1c03e2";
-            var W8 = function(e) {
+            var W6 = function(e) {
                     var t = e.setting,
                         n = e.userId,
                         r = (0, E0.useFragment)(W4, t),
@@ -83386,7 +83386,7 @@ function() {
                         })]
                     })
                 },
-                W6 = {
+                W8 = {
                     argumentDefinitions: [{
                         defaultValue: null,
                         kind: "LocalArgument",
@@ -83418,15 +83418,15 @@ function() {
                     type: "UserSetting",
                     abstractKey: "__isUserSetting"
                 };
-            W6.hash = "ef14fe14d5d9bb99c2d76048dfbe6e0e";
+            W8.hash = "ef14fe14d5d9bb99c2d76048dfbe6e0e";
             var W9 = function(e) {
                     return "BooleanSetting" === e
                 },
                 W7 = function(e) {
                     var t = e.setting,
                         n = e.userId,
-                        r = (0, E0.useFragment)(W6, t);
-                    return W9(r.__typename) ? "BooleanSetting" === r.__typename ? (0, eh.jsx)(W8, {
+                        r = (0, E0.useFragment)(W8, t);
+                    return W9(r.__typename) ? "BooleanSetting" === r.__typename ? (0, eh.jsx)(W6, {
                         setting: r,
                         userId: n
                     }) : (0, eh.jsxs)("p", {
@@ -83577,7 +83577,7 @@ function() {
                 Kc = function(e, t) {
                     var n = (0, E0.useRelayEnvironment)(),
                         r = (0, tt.useTranslation)().translate,
-                        i = e6().snackbarService,
+                        i = e8().snackbarService,
                         a = (0, e_._)(m7(), 1)[0],
                         o = (0, em.useRef)(Promise.resolve());
                     return (0, em.useCallback)(function(s) {
@@ -83884,7 +83884,7 @@ function() {
                     var A = (0, e_._)(Kb({
                             translatedTitle: r(c9.title),
                             translatedBody: r(c9.body),
-                            translatedActionButtonText: r(c8),
+                            translatedActionButtonText: r(c6),
                             translatedCloseLabel: _
                         }), 2),
                         P = A[0],
@@ -84090,9 +84090,9 @@ function() {
                         C = (0, em.useMemo)(function() {
                             return jD(v) && (!!(null == v ? void 0 : v[pz.allowEnableEmailNotifications]) || !!(null == y ? void 0 : y[pz.aggregatedDesktopNotifications]) || !!(null == v ? void 0 : v[pz.allowEnablePushNotifications]) || !!d.canParentManageChildsDoNotDisturb && !!(null == v ? void 0 : v[pz.doNotDisturb]))
                         }, [d, v, y]),
-                        E = d.canParentAccessChildBasicPrivacySettings && (q6(q4, v, y) || !!(null == v ? void 0 : v[pz.privateServerPrivacy])),
-                        w = d.canParentAccessChildBasicPrivacySettings && q6(q5, v),
-                        T = (d.canParentAccessChildBasicPrivacySettings || d.canParentViewChildCreatorCollaborationSettings || d.canParentManageChildsCommunicationSettings || d.canParentManageChildsInExperienceDirectChatSetting || d.canParentManageChildsPresetChatSetting) && q6(q8, v, y),
+                        E = d.canParentAccessChildBasicPrivacySettings && (q8(q4, v, y) || !!(null == v ? void 0 : v[pz.privateServerPrivacy])),
+                        w = d.canParentAccessChildBasicPrivacySettings && q8(q5, v),
+                        T = (d.canParentAccessChildBasicPrivacySettings || d.canParentViewChildCreatorCollaborationSettings || d.canParentManageChildsCommunicationSettings || d.canParentManageChildsInExperienceDirectChatSetting || d.canParentManageChildsPresetChatSetting) && q8(q6, v, y),
                         A = (0, em.useMemo)(function() {
                             return (null == v ? void 0 : v[pz.phoneNumberDiscoverability]) || (null == d ? void 0 : d.canParentViewChildDeviceContactAccessDisclaimer)
                         }, [d, v]),
@@ -84304,7 +84304,7 @@ function() {
                     }
                 },
                 KE = y$(KC.featureName),
-                Kw = F6(KC, {
+                Kw = F8(KC, {
                     publish: KE
                 }).trackCounter,
                 KT = "PageShown",
@@ -84316,7 +84316,7 @@ function() {
                 },
                 Kk = function() {
                     var e = (0, tt.useTranslation)().translate,
-                        t = e6().snackbarService;
+                        t = e8().snackbarService;
                     return function(n) {
                         return e7(function() {
                             var r, i, a, o, s;
@@ -85292,7 +85292,7 @@ function() {
                         }
                     })
                 },
-                K8 = function() {
+                K6 = function() {
                     var e, t = dI(),
                         n = Kk(),
                         r = (0, e_._)(gt(void 0, {
@@ -85346,7 +85346,7 @@ function() {
                         }
                     }) : (0, eh.jsx)(tn.Loading, {})
                 },
-                K6 = function(e, t, n, r) {
+                K8 = function(e, t, n, r) {
                     var i = (0, p$.userId)();
                     (0, em.useEffect)(function() {
                         if (r && t) return b9.screenViewed({
@@ -85372,11 +85372,11 @@ function() {
                                 exact: !0
                             })
                         });
-                    return K6("parental-controls", null == o ? void 0 : o.name, a, i), (0, eh.jsxs)(br.Switch, {
+                    return K8("parental-controls", null == o ? void 0 : o.name, a, i), (0, eh.jsxs)(br.Switch, {
                         children: [(null == t ? void 0 : t.canParentManageChildsScreentime) === !0 && (0, eh.jsx)(br.Route, {
                             exact: !0,
                             path: jW.screentimeManagementPage.path,
-                            children: (0, eh.jsx)(K8, {})
+                            children: (0, eh.jsx)(K6, {})
                         }), (null == t ? void 0 : t.canParentViewChildFriends) === !0 && (0, eh.jsx)(br.Route, {
                             exact: !0,
                             path: jW.friendManagementPage.path,
@@ -85478,7 +85478,7 @@ function() {
                 Gt = function() {
                     var e = (0, tt.useTranslation)().translate,
                         t = (0, br.useLocation)().pathname.replace(/\/$/, ""),
-                        n = e6().snackbarService;
+                        n = e8().snackbarService;
                     jg();
                     var r = mL(),
                         i = r.data,
@@ -85525,7 +85525,7 @@ function() {
                         }, [t, i]),
                         S = t === hQ,
                         x = !u && !c && (S ? l || !!i && (null == i ? void 0 : i.childrenInfoList.length) !== 1 : !l && !!_ && !!m);
-                    return K6("parental-controls", S ? hq.ParentalControlsEntrypoint : null == m ? void 0 : m.name, t, x), (0, em.useEffect)(function() {
+                    return K8("parental-controls", S ? hq.ParentalControlsEntrypoint : null == m ? void 0 : m.name, t, x), (0, em.useEffect)(function() {
                         _ && _U(t, _, v)
                     }, [t, _, v]), (0, em.useEffect)(function() {
                         d && !h && _B(t, null == p ? void 0 : p.parents, jG)
@@ -85551,10 +85551,10 @@ function() {
                 },
                 Gn = function() {
                     var e, t = (0, tt.useTranslation)().translate,
-                        n = e6().snackbarService,
+                        n = e8().snackbarService,
                         r = fa().data,
                         i = Hj().data,
-                        a = E6().data,
+                        a = E8().data,
                         o = (0, e_._)(HU(), 1)[0],
                         s = (0, eh.jsx)(Hw, {
                             label: t(h3.cameraInputLabel),
@@ -85618,7 +85618,7 @@ function() {
                 },
                 Gr = function() {
                     var e = (0, tt.useTranslation)().translate,
-                        t = e6().snackbarService,
+                        t = e8().snackbarService,
                         n = fi().data,
                         r = Hj(),
                         i = r.data,
@@ -85715,11 +85715,11 @@ function() {
                 },
                 Go = function() {
                     var e, t, n, r, i, a = (0, tt.useTranslation)().translate,
-                        o = e6().snackbarService,
+                        o = e8().snackbarService,
                         s = (0, e_._)(gt(), 1)[0],
                         l = dI(),
                         u = gH(hA.UpdateUserSetting, pz.dailyScreenTimeLimit),
-                        c = (0, e_._)(m8(), 1)[0],
+                        c = (0, e_._)(m6(), 1)[0],
                         d = jc({
                             featureName: "ShouldUserControlScreentimeLimit"
                         }).data,
@@ -86179,7 +86179,7 @@ function() {
                 },
                 Gw = function() {
                     var e, t, n = fc().translate,
-                        r = e6().snackbarService,
+                        r = e8().snackbarService,
                         i = hG.contentMaturity,
                         a = hG.parentalConsents,
                         o = (0, e_._)(xD(), 3),
@@ -86369,9 +86369,9 @@ function() {
                 GP = n.n(GA),
                 Gk = function() {
                     var e, t, n, r, i = (0, tt.useTranslation)().translate,
-                        a = e6().snackbarService,
+                        a = e8().snackbarService,
                         o = m5().data,
-                        s = (0, e_._)(m8(), 1)[0],
+                        s = (0, e_._)(m6(), 1)[0],
                         l = _3(),
                         u = Ct(),
                         c = (0, e_._)(ev.LegallySensitiveContentService.useLegallySensitiveContentAndActions("personalizedAdsSetting", "ads-personalization-setting"), 2),
@@ -86580,9 +86580,9 @@ function() {
                 },
                 GM = function() {
                     var e, t = (0, tt.useTranslation)().translate,
-                        n = e6().snackbarService,
+                        n = e8().snackbarService,
                         r = dI(),
-                        i = (0, e_._)(m8(), 1)[0],
+                        i = (0, e_._)(m6(), 1)[0],
                         a = m5().data,
                         o = (0, e_._)(gt(), 1)[0],
                         s = m4().data,
@@ -86757,7 +86757,7 @@ function() {
             }
             var GB = function() {
                     var e, t = (0, tt.useTranslation)().translate,
-                        n = e6().snackbarService,
+                        n = e8().snackbarService,
                         r = (0, br.useHistory)(),
                         i = fi().data,
                         a = (null == i ? void 0 : i.selfServeDataAccessEnabled) === !0 && (null == i ? void 0 : i.selfServeGroupSelectionEnabled) === !0,
@@ -87351,7 +87351,7 @@ function() {
                                 return e.path === o
                             })
                         }, [o]);
-                    K6("privacy", null == p ? void 0 : p.name, o, !!d);
+                    K8("privacy", null == p ? void 0 : p.name, o, !!d);
                     var h = p ? mu[p.name] : void 0,
                         v = (0, e_._)(ev.LegallySensitiveContentService.useLegallySensitiveContentAndActions(null != (t = null == h ? void 0 : h.consentName) ? t : "", null != (n = null == h ? void 0 : h.surfaceName) ? n : ""), 1)[0],
                         m = h ? null == v || null == (i = v.wordsOfConsent) ? void 0 : i.pageTitle : void 0,
@@ -87559,8 +87559,8 @@ function() {
             function G5(e) {
                 return e
             }
-            var G8 = "CurrencySubscription",
-                G6 = "Blackbird";
+            var G6 = "CurrencySubscription",
+                G8 = "Blackbird";
 
             function G9(e) {
                 var t;
@@ -88615,7 +88615,7 @@ function() {
                                     return t = void 0 === e ? {} : {
                                         referrerId: e
                                     }, [4, Qg.subscriptionsV2ListAvailableSubscriptionProducts((0, eS._)({
-                                        productType: G6
+                                        productType: G8
                                     }, t))];
                                 case 1:
                                     if (n = i.sent().productKeys, !(r = (0, e_._)(n, 1)[0])) return [2, null];
@@ -88795,7 +88795,7 @@ function() {
                     }),
                     themeSelected: y7(function(e, t) {
                         if (!e) {
-                            var n = g8,
+                            var n = g6,
                                 r = g9,
                                 i = {
                                     theme_key: t
@@ -88805,7 +88805,7 @@ function() {
                     }),
                     devicePreferencesExit: y7(function(e) {
                         if (!e) {
-                            var t = g6,
+                            var t = g8,
                                 n = g9,
                                 r = {};
                             vp.eventStreamService.sendEventWithTarget(t, n, r)
@@ -89347,14 +89347,14 @@ function() {
                     }
                 },
                 Q3 = y$(Q2.featureName),
-                Q4 = F6(Q2, {
+                Q4 = F8(Q2, {
                     publish: Q3,
                     captureException: UT,
                     featureName: Q2.featureName
                 }),
                 Q5 = Q4.trackCounter,
-                Q8 = Q4.trackError,
-                Q6 = "__rbxPaymentsFlowListenersAttached",
+                Q6 = Q4.trackError,
+                Q8 = "__rbxPaymentsFlowListenersAttached",
                 Q9 = function(e) {
                     var t = e.currentTarget;
                     return null != t && "innerText" in t && "string" == typeof t.innerText ? t.innerText : ""
@@ -89470,7 +89470,7 @@ function() {
                     }) : Ya.sendEventViaFetch(e, function(e) {
                         e || Yu("UserPaymentFlowEventFetchFailed", t, a, i, s)
                     }).catch(function(e) {
-                        Q8("UserPaymentFlowSendEventKeepaliveError", null, e)
+                        Q6("UserPaymentFlowSendEventKeepaliveError", null, e)
                     })
                 },
                 Yd = new(function() {
@@ -89487,7 +89487,7 @@ function() {
                                 }
                                 this.publishSharedFlowUuid()
                             } catch (e) {
-                                Q8("UserPaymentFlowStartFlowError", null, e)
+                                Q6("UserPaymentFlowStartFlowError", null, e)
                             }
                         }
                     }, {
@@ -89572,7 +89572,7 @@ function() {
                                 var d = e.reclassifyPlatformTriggeringContext({
                                     triggerContext: r
                                 });
-                                if (this.eventMetadata = (0, eS._)({}, this.eventMetadata, void 0 === l ? {} : l), !a && !o && !s) return void Q8("UserPaymentFlowWrongUsageOfMethod");
+                                if (this.eventMetadata = (0, eS._)({}, this.eventMetadata, void 0 === l ? {} : l), !a && !o && !s) return void Q6("UserPaymentFlowWrongUsageOfMethod");
                                 this.adoptSharedTriggerContext(), !this.triggerContext && (this.triggerContext = d, this.writePaymentFlowContextIntoCookie(), i && Q5("UserPaymentFlowMidPurchaseStepTriggeredWithoutCtx")), this.sendEvent({
                                     eventName: "UserPurchaseFlow",
                                     viewName: a,
@@ -89581,7 +89581,7 @@ function() {
                                     eventOnlyMetadata: u
                                 }, n), void 0 !== c && c && this.handleTerminalPage(n)
                             } catch (e) {
-                                Q8("UserPaymentFlowSendUserEventError", null, e)
+                                Q6("UserPaymentFlowSendUserEventError", null, e)
                             }
                         }
                     }, {
@@ -89605,7 +89605,7 @@ function() {
                                 var s = e.reclassifyPlatformTriggeringContext({
                                     triggerContext: r
                                 });
-                                if (!i && !a && !o) return void Q8("UserPaymentFlowWrongUsageOfMethod");
+                                if (!i && !a && !o) return void Q6("UserPaymentFlowWrongUsageOfMethod");
                                 this.adoptSharedTriggerContext(), this.triggerContext || (this.triggerContext = s, this.writePaymentFlowContextIntoCookie()), this.sendEvent({
                                     eventName: "UserPurchaseStatus",
                                     viewName: o,
@@ -89613,7 +89613,7 @@ function() {
                                     status: i
                                 }, n), e.isTerminalView(o) && this.handleTerminalPage(n)
                             } catch (e) {
-                                Q8("UserPaymentFlowSendStatusEventError", null, e)
+                                Q6("UserPaymentFlowSendStatusEventError", null, e)
                             }
                         }
                     }, {
@@ -89652,7 +89652,7 @@ function() {
                                 o = t.viewMessage,
                                 s = t.status,
                                 l = t.eventOnlyMetadata;
-                            if (this.adoptSharedFlowUuid(), !this.purchaseFlowUuid || !this.triggerContext) return void Q8("UserPaymentFlowSendEventWithoutUuidOrCtx");
+                            if (this.adoptSharedFlowUuid(), !this.purchaseFlowUuid || !this.triggerContext) return void Q6("UserPaymentFlowSendEventWithoutUuidOrCtx");
                             if (null != UE) {
                                 var u = e.getReferralUrl(),
                                     c = e.extractView(u),
@@ -89694,14 +89694,14 @@ function() {
                                 var i = Q1.loadFromCookie();
                                 i && (i.purchaseFlowUuid && (this.purchaseFlowUuid = i.purchaseFlowUuid), i.triggeringContext && (this.triggerContext = i.triggeringContext))
                             } catch (e) {
-                                Q8("UserPaymentFlowLoadPreExistingCtxError", null, e)
+                                Q6("UserPaymentFlowLoadPreExistingCtxError", null, e)
                             }
                         }
                     }, {
                         key: "handleTerminalPage",
                         value: function(e) {
                             if (this.purchaseFlowUuid) {
-                                if (!this.triggerContext) return void Q8("UserPaymentFlowFlowEndedWithoutTriggerContext");
+                                if (!this.triggerContext) return void Q6("UserPaymentFlowFlowEndedWithoutTriggerContext");
                                 Q1.stop(), this.sendStatusEvent({
                                     triggerContext: this.triggerContext,
                                     status: QK.PAYMENT_FLOW_ENDED
@@ -89769,7 +89769,7 @@ function() {
                         }
                     }]), e
                 }());
-            if (null != Uw && (null == UE || !0 !== Reflect.get(UE, Q6) && (Object.assign(UE, (0, eb._)({}, Q6, !0)), 1))) {
+            if (null != Uw && (null == UE || !0 !== Reflect.get(UE, Q8) && (Object.assign(UE, (0, eb._)({}, Q8, !0)), 1))) {
                 var Yf = function() {
                     Q7(Yd), (null == Uw ? void 0 : Uw.getElementById("display-price-container")) == null && Ye(Yd)
                 };
@@ -90401,7 +90401,7 @@ function() {
                         wasCreated: !1
                     }
                 };
-            ea = {}, (0, eb._)(ea, G6.toLowerCase(), G6), (0, eb._)(ea, "robloxplus", G6), (0, eb._)(ea, G8.toLowerCase(), G8), eo = {}, (0, eb._)(eo, Qt, "Weekly"), (0, eb._)(eo, Qn, "Monthly"), (0, eb._)(eo, Qr, "Yearly"), es = {}, (0, eb._)(es, Qt, "Label.DurationTitleWeekly"), (0, eb._)(es, Qn, "Label.DurationTitle"), (0, eb._)(es, Qr, "Label.DurationTitleYearly"), el = {}, (0, eb._)(el, Qt, {
+            ea = {}, (0, eb._)(ea, G8.toLowerCase(), G8), (0, eb._)(ea, "robloxplus", G8), (0, eb._)(ea, G6.toLowerCase(), G6), eo = {}, (0, eb._)(eo, Qt, "Weekly"), (0, eb._)(eo, Qn, "Monthly"), (0, eb._)(eo, Qr, "Yearly"), es = {}, (0, eb._)(es, Qt, "Label.DurationTitleWeekly"), (0, eb._)(es, Qn, "Label.DurationTitle"), (0, eb._)(es, Qr, "Label.DurationTitleYearly"), el = {}, (0, eb._)(el, Qt, {
                 singular: "Label.SubscriptionPeriodWeek",
                 plural: "Label.SubscriptionPeriodWeeks"
             }), (0, eb._)(el, Qn, {
@@ -90587,7 +90587,7 @@ function() {
                         x = S ? "/mobile-app-upgrades/buy" : "/upgrades/paymentmethods",
                         C = wU.UrlSearchParams.new((0, eS._)({
                             ctx: "subscription",
-                            type: t === G6 ? "RobloxPlus" : t,
+                            type: t === G8 ? "RobloxPlus" : t,
                             id: n
                         }, d ? {
                             paymentSessionId: d
@@ -90881,7 +90881,7 @@ function() {
                         o = e.isPlus,
                         s = e.isEligible,
                         l = (0, ey.useTranslation)().translate,
-                        u = (0, e_._)(m8(), 2),
+                        u = (0, e_._)(m6(), 2),
                         c = u[0],
                         d = u[1].isLoading,
                         f = (0, e_._)((0, em.useState)(null != (t = null == n ? void 0 : n.category) ? t : "dynamic"), 2),
@@ -91031,8 +91031,8 @@ function() {
                     isEligible: s
                 }) : null
             }
-            var Y8 = window.Roblox["core-scripts"]["color-mode"],
-                Y6 = {
+            var Y6 = window.Roblox["core-scripts"]["color-mode"],
+                Y8 = {
                     system: "Label.SystemTheme",
                     light: "Label.LightTheme",
                     dark: "Label.DarkTheme"
@@ -91042,13 +91042,13 @@ function() {
             function Y7(e) {
                 var t = e.disabled,
                     n = (0, ey.useTranslation)().translate,
-                    r = (0, e_._)((0, em.useState)((0, Y8.getColorMode)()), 2),
+                    r = (0, e_._)((0, em.useState)((0, Y6.getColorMode)()), 2),
                     i = r[0],
                     a = r[1],
                     o = (0, em.useMemo)(function() {
                         return (0, eh.jsx)(sQ, {
                             children: (0, eh.jsx)(sY, {
-                                children: Object.entries(Y6).map(function(e) {
+                                children: Object.entries(Y8).map(function(e) {
                                     var t = (0, e_._)(e, 2),
                                         r = t[0],
                                         i = t[1];
@@ -91062,7 +91062,7 @@ function() {
                     }, [n]);
                 return (0, em.useEffect)(function() {
                     var e = new MutationObserver(function() {
-                        a((0, Y8.getColorMode)())
+                        a((0, Y6.getColorMode)())
                     });
                     return e.observe(document.body, {
                             attributeFilter: ["class"]
@@ -91090,7 +91090,7 @@ function() {
                         isDisabled: t,
                         ariaLabelledBy: Y9,
                         onValueChange: function(e) {
-                            (0, V2.arrayIncludes)(Y8.colorModes, e) && ((0, Y8.setColorMode)(e), a((0, Y8.getColorMode)()))
+                            (0, V2.arrayIncludes)(Y6.colorModes, e) && ((0, Y6.setColorMode)(e), a((0, Y6.getColorMode)()))
                         },
                         children: o
                     })]
@@ -91133,13 +91133,13 @@ function() {
                     return (0, em.useEffect)(function() {
                         if (C9(s2.creatorCollaboration)) {
                             var e = mi[hB.StudioCollaboration].path;
-                            if (s3(e)) return void C8();
+                            if (s3(e)) return void C6();
                             if (null == t ? void 0 : t[pz.allowCrossAgeGroupStudioCollaboration]) {
                                 var r = new URL(fm(e));
                                 r.searchParams.set(s2.creatorCollaboration, ""), window.location.href = r.toString();
                                 return
                             }
-                            n || (!i && a ? o(yb) : i && s(yb), C8()), n || l || C8()
+                            n || (!i && a ? o(yb) : i && s(yb), C6()), n || l || C6()
                         }
                     }, [t, i, n, l]), (0, eh.jsx)(eg().Fragment, {})
                 },
@@ -91153,9 +91153,9 @@ function() {
                         o = e.handleIDVClick,
                         s = e.isLoading;
                     return (0, em.useEffect)(function() {
-                        C9(s2.ageVerification) && (!t && r ? i() : t && a(), C8())
+                        C9(s2.ageVerification) && (!t && r ? i() : t && a(), C6())
                     }, [t, r, s]), (0, em.useEffect)(function() {
-                        C9(s2.idVerification) && (n && o(), C8())
+                        C9(s2.idVerification) && (n && o(), C6())
                     }, [n, s]), null
                 },
                 Xr = function() {
@@ -91166,7 +91166,7 @@ function() {
                         i = n.isLoading,
                         a = n.isError;
                     return (0, em.useEffect)(function() {
-                        e.current || !C9(s2.addParent) || i || (e.current = !0, !a && (null == r ? void 0 : r.canAddParent) && t(), s9(s2.addParent), C8())
+                        e.current || !C9(s2.addParent) || i || (e.current = !0, !a && (null == r ? void 0 : r.canAddParent) && t(), s9(s2.addParent), C6())
                     }, [r, i, a, t]), (0, eh.jsx)(eg().Fragment, {})
                 },
                 Xi = function() {
@@ -91197,7 +91197,7 @@ function() {
                 },
                 Xc = function() {
                     var e, t = (0, tt.useTranslation)().translate,
-                        n = e6().snackbarService,
+                        n = e8().snackbarService,
                         r = fi(),
                         i = r.data,
                         a = r.status,
@@ -91208,7 +91208,7 @@ function() {
                         c = m4(),
                         d = c.data,
                         f = c.status,
-                        p = m6(),
+                        p = m8(),
                         h = p.data,
                         v = p.status,
                         m = p.refetch,
@@ -91340,7 +91340,7 @@ function() {
                                 })
                             })
                         }),
-                        M = (0, e_._)((0, em.useState)(s8()), 2),
+                        M = (0, e_._)((0, em.useState)(s6()), 2),
                         j = M[0],
                         F = M[1];
                     (0, em.useEffect)(function() {
@@ -91455,7 +91455,7 @@ function() {
                 },
                 Xd = function(e) {
                     var t = e.children,
-                        n = e6().snackbarService;
+                        n = e8().snackbarService;
                     return (0, eh.jsx)(W1.Provider, {
                         value: n,
                         children: t
@@ -91468,7 +91468,7 @@ function() {
                             function() {
                                 return b9.setEnabled(!1)
                             }
-                    }, []), (0, eh.jsx)(e8, {
+                    }, []), (0, eh.jsx)(e6, {
                         translatedCloseLabel: e(c5),
                         children: (0, eh.jsx)(Xd, {
                             children: (0, eh.jsx)(Xc, {})
@@ -91955,15 +91955,15 @@ function() {
                     var e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : window.location;
                     return new URLSearchParams(e.search).get(X2)
                 },
-                X8 = function() {
+                X6 = function() {
                     var e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : window.location,
                         t = new URLSearchParams(e.search).get("target");
                     if (t && X4.has(t)) return t
                 },
-                X6 = function(e) {
+                X8 = function(e) {
                     var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : window.location;
                     if ("expired" === e) return XH.expiredBody;
-                    switch (X8(t)) {
+                    switch (X6(t)) {
                         case X1.EmailPreferences:
                             return XH.emailPreferencesBody;
                         case X1.ViewActivity:
@@ -92125,7 +92125,7 @@ function() {
                         },
                         r = (0, e_._)(fd({
                             titleResourceId: XH.title,
-                            bodyResourceId: X6(t),
+                            bodyResourceId: X8(t),
                             actionButtonTextResourceId: XH.actionBtnText,
                             neutralButtonTextResourceId: XH.neutralBtnText,
                             size: "sm",
@@ -92208,4 +92208,4 @@ function() {
             })
         }()
 }(), window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected(document.currentScript && document.currentScript.getAttribute("data-bundlename") || "UserSettings");
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/userSettings-b80a6ceb3dc7c5a6.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/userSettings-0da070aeb1f6231f.js.map

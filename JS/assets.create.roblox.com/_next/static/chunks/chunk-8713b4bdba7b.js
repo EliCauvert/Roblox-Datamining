@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "deebe4d4-9ed5-e824-a584-210db9279e88")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "937aa0a7-77f3-2abd-7db0-6da8a0948d9d")
     } catch (e) {}
 }();
 (() => {
@@ -1228,14 +1228,11 @@
                         let a = c.response,
                             b = a ? await (async a => {
                                 try {
-                                    let b = await a.json();
-                                    if (b.errors.length > 0) {
-                                        let a = b.errors[0];
-                                        if (a) return {
-                                            code: a.code,
-                                            message: a.message
-                                        }
-                                    }
+                                    let [b] = (await a.json()).errors;
+                                    if (b) return {
+                                        code: b.code,
+                                        message: b.message
+                                    };
                                     return null
                                 } catch (a) {
                                     return null
@@ -3623,5 +3620,5 @@
     }]);
 })()
 
-//# debugId=deebe4d4-9ed5-e824-a584-210db9279e88
-//# sourceMappingURL=1v3-st7n1qolw.js.map
+//# debugId=937aa0a7-77f3-2abd-7db0-6da8a0948d9d
+//# sourceMappingURL=29-uay9a3v4fl.js.map

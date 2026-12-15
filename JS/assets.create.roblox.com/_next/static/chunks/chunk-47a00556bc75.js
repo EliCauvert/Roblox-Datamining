@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "ab7b47e9-f305-2fc8-9479-871ad793b6cd")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "1764fb4e-75a0-30c8-47c1-75ea396e550e")
     } catch (e) {}
 }();
 (() => {
@@ -441,11 +441,11 @@
                     target: o,
                     eventType: o,
                     localTime: new Date,
-                    context: String(a.eventType),
+                    context: a.eventType,
                     currentUrl: String(b),
                     additionalProperties: {
                         ...f,
-                        loggerVersion: "1.15.0",
+                        loggerVersion: "1.15.1",
                         viewportWidth: d,
                         viewportHeight: e
                     }
@@ -550,9 +550,9 @@
                 }, {}) : {}
             }
             initCacheFromCookies() {
-                let a = u.parseCookieValue();
-                if (void 0 !== a[this.productName]) return {
-                    ...a[this.productName],
+                let a = u.parseCookieValue()[this.productName];
+                if (void 0 !== a) return {
+                    ...a,
                     timestamp: Date.now()
                 }
             }
@@ -560,10 +560,10 @@
                 try {
                     let a = Date.now();
                     if (this.isSessionCached(a)) {
-                        if (this.isSessionActive(a)) return this.cache.lastActivity = a, this.cache.sessionId;
+                        if (this.cache && this.isSessionActive(a)) return this.cache.lastActivity = a, this.cache.sessionId;
                         return this.refreshSessionIdIfNeeded(a)
                     }
-                    if (this.cache = this.initCacheFromCookies(), !this.isSessionActive(a)) return this.refreshSessionId(a);
+                    if (this.cache = this.initCacheFromCookies(), !this.cache || !this.isSessionActive(a)) return this.refreshSessionId(a);
                     return this.cache.lastActivity = a, this.updateCookie(), this.cache.sessionId
                 } catch (a) {
                     return console.error("fail to get session_id"), ""
@@ -644,10 +644,10 @@
                 if (!this.isAutoCollectEnabled) {
                     let a;
                     this.isAutoCollectEnabled = !0, window.history.pushState = (a = window.history.pushState, function() {
-                        for (var b, c = arguments.length, d = Array(c), e = 0; e < c; e++) d[e] = arguments[e];
-                        let f, g = a.apply(this, d),
-                            h = (b = "pushState", "function" == typeof Event ? f = new Event(b) : (f = document.createEvent("Event")).initEvent(b, !0, !0), f);
-                        return window.dispatchEvent(h), g
+                        for (var b = arguments.length, c = Array(b), d = 0; d < b; d++) c[d] = arguments[d];
+                        let e = a.apply(this, c),
+                            f = new Event("pushState");
+                        return window.dispatchEvent(f), e
                     }), window.addEventListener("pushState", () => {
                         setTimeout(() => {
                             this.logPageLoadEvent()
@@ -703,6 +703,20 @@
                         break;
                     case "apivitals":
                         this.logApiVitalsEvent({
+                            eventName: a.eventName,
+                            parameters: a.parameters,
+                            tags: a.tags
+                        });
+                        break;
+                    case "formvitals":
+                        this.logFormVitalsEvent({
+                            eventName: a.eventName,
+                            parameters: a.parameters,
+                            tags: a.tags
+                        });
+                        break;
+                    case "error":
+                        this.logErrorEvent({
                             eventName: a.eventName,
                             parameters: a.parameters,
                             tags: a.tags
@@ -912,17 +926,19 @@
                 omitUrlQuery: i = !1
             }) {
                 let j;
-                (0, b._)(this, "eventLoggers", []), (0, b._)(this, "debugMode", !1), (0, b._)(this, "product", void 0), (0, b._)(this, "commonEventParameters", void 0), (0, b._)(this, "sessionProductGroup", void 0), (0, b._)(this, "sessionService", void 0), (0, b._)(this, "hostRoutedEventStreamLogger", void 0), (0, b._)(this, "disableSession", void 0), (0, b._)(this, "lastPageLoadUrl", void 0), (0, b._)(this, "referrer", void 0), (0, b._)(this, "omitUrlQuery", void 0), (0, b._)(this, "isAutoCollectEnabled", !1), (0, b._)(this, "events", (j = new Map, {
+                (0, b._)(this, "eventLoggers", []), (0, b._)(this, "debugMode", !1), (0, b._)(this, "product", void 0), (0, b._)(this, "commonEventParameters", void 0), (0, b._)(this, "sessionProductGroup", void 0), (0, b._)(this, "sessionService", void 0), (0, b._)(this, "hostRoutedEventStreamLogger", void 0), (0, b._)(this, "disableSession", void 0), (0, b._)(this, "lastPageLoadUrl", void 0), (0, b._)(this, "referrer", void 0), (0, b._)(this, "omitUrlQuery", void 0), (0, b._)(this, "isAutoCollectEnabled", !1), (0, b._)(this, "events", (j = {}, {
                     on(a, b) {
-                        j.has(a) ? j.get(a).push(b) : j.set(a, [b])
+                        let c = j[a];
+                        c ? c.push(b) : j[a] = [b]
                     },
                     off(a, b) {
-                        j.has(a) && j.set(a, (j.get(a) || []).filter(a => a !== b))
+                        let c = j[a];
+                        c && (j[a] = c.filter(a => a !== b))
                     },
                     emit(a, b) {
-                        for (var c = arguments.length, d = Array(c > 2 ? c - 2 : 0), e = 2; e < c; e++) d[e - 2] = arguments[e];
-                        (j.get(a) || []).forEach(a => {
-                            a(b, ...d)
+                        for (var c, d = arguments.length, e = Array(d > 2 ? d - 2 : 0), f = 2; f < d; f++) e[f - 2] = arguments[f];
+                        (null != (c = j[a]) ? c : []).forEach(a => {
+                            a(b, ...e)
                         })
                     }
                 })), (0, b._)(this, "pageSettledTracker", new s), (0, b._)(this, "onSessionRefresh", a => {
@@ -945,5 +961,5 @@
     }]);
 })()
 
-//# debugId=ab7b47e9-f305-2fc8-9479-871ad793b6cd
-//# sourceMappingURL=1svgruo0-5tp5.js.map
+//# debugId=1764fb4e-75a0-30c8-47c1-75ea396e550e
+//# sourceMappingURL=2x6taj-spv9k4.js.map

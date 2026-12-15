@@ -3,17 +3,18 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "2b408f8c-100f-3c81-f3c8-fe52748ef0db")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "5715d7aa-22e2-6cdf-94fd-2309b71c5373")
     } catch (e) {}
 }();
 (() => {
     "use strict";
     (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 261482, 858148, 966956, 719743, 477749, a => {
-        var b, c = a.i(910272),
-            d = a.i(776203),
-            e = a.i(415858),
-            f = function(a, b) {
-                return (f = Object.setPrototypeOf || ({
+        var b, c = a.i(463146),
+            d = a.i(910272),
+            e = a.i(776203),
+            f = a.i(415858),
+            g = function(a, b) {
+                return (g = Object.setPrototypeOf || ({
                     __proto__: []
                 }) instanceof Array && function(a, b) {
                     a.__proto__ = b
@@ -22,16 +23,16 @@
                 })(a, b)
             };
 
-        function g(a, b) {
+        function h(a, b) {
             if ("function" != typeof b && null !== b) throw TypeError("Class extends value " + String(b) + " is not a constructor or null");
 
             function c() {
                 this.constructor = a
             }
-            f(a, b), a.prototype = null === b ? Object.create(b) : (c.prototype = b.prototype, new c)
+            g(a, b), a.prototype = null === b ? Object.create(b) : (c.prototype = b.prototype, new c)
         }
 
-        function h(a, b, c, d) {
+        function i(a, b, c, d) {
             return new(c || (c = Promise))(function(e, f) {
                 function g(a) {
                     try {
@@ -59,7 +60,7 @@
             })
         }
 
-        function i(a, b) {
+        function j(a, b) {
             var c, d, e, f = {
                     label: 0,
                     sent: function() {
@@ -131,7 +132,7 @@
             }
         }
 
-        function j(a) {
+        function k(a) {
             if (void 0 !== a) return null === a ? null : {
                 label_id: a.labelId,
                 target_id: a.targetId,
@@ -145,52 +146,52 @@
             }
         }
 
-        function k(a) {
+        function l(a) {
             var b, c;
             return null == (b = a) ? b : {
-                virtualPurchasingProductId: (0, e.u)(b, "virtualPurchasingProductId") ? b.virtualPurchasingProductId : void 0,
-                virtualPurchasingProductType: (0, e.u)(b, "virtualPurchasingProductType") ? b.virtualPurchasingProductType : void 0,
-                virtualPurchasingProductTargetId: (0, e.u)(b, "virtualPurchasingProductTargetId") ? b.virtualPurchasingProductTargetId : void 0,
-                universalProductIdentifier: (0, e.u)(b, "universalProductIdentifier") ? null == (c = b.universalProductIdentifier) ? c : {
-                    namespace: (0, e.u)(c, "namespace") ? c.namespace : void 0,
-                    targetIdentifier: (0, e.u)(c, "targetIdentifier") ? c.targetIdentifier : void 0
+                virtualPurchasingProductId: (0, f.u)(b, "virtualPurchasingProductId") ? b.virtualPurchasingProductId : void 0,
+                virtualPurchasingProductType: (0, f.u)(b, "virtualPurchasingProductType") ? b.virtualPurchasingProductType : void 0,
+                virtualPurchasingProductTargetId: (0, f.u)(b, "virtualPurchasingProductTargetId") ? b.virtualPurchasingProductTargetId : void 0,
+                universalProductIdentifier: (0, f.u)(b, "universalProductIdentifier") ? null == (c = b.universalProductIdentifier) ? c : {
+                    namespace: (0, f.u)(c, "namespace") ? c.namespace : void 0,
+                    targetIdentifier: (0, f.u)(c, "targetIdentifier") ? c.targetIdentifier : void 0
                 } : void 0
             }
         }
         "function" == typeof SuppressedError && SuppressedError;
 
-        function l(a) {
+        function m(a) {
             var b, c, d;
             return null == (b = a) ? b : {
-                bonus: (0, e.u)(b, "bonus") ? k(b.bonus) : void 0,
-                gamePassPayload: (0, e.u)(b, "gamePassPayload") ? null == (c = b.gamePassPayload) ? c : {
-                    rootPlaceId: (0, e.u)(c, "rootPlaceId") ? c.rootPlaceId : void 0,
-                    gamePassDisplayName: (0, e.u)(c, "gamePassDisplayName") ? c.gamePassDisplayName : void 0,
-                    experienceDisplayName: (0, e.u)(c, "experienceDisplayName") ? c.experienceDisplayName : void 0,
-                    gamePassDisplayImageUrl: (0, e.u)(c, "gamePassDisplayImageUrl") ? c.gamePassDisplayImageUrl : void 0,
-                    experienceImageUrl: (0, e.u)(c, "experienceImageUrl") ? c.experienceImageUrl : void 0,
-                    experienceRatingText: (0, e.u)(c, "experienceRatingText") ? c.experienceRatingText : void 0
+                bonus: (0, f.u)(b, "bonus") ? l(b.bonus) : void 0,
+                gamePassPayload: (0, f.u)(b, "gamePassPayload") ? null == (c = b.gamePassPayload) ? c : {
+                    rootPlaceId: (0, f.u)(c, "rootPlaceId") ? c.rootPlaceId : void 0,
+                    gamePassDisplayName: (0, f.u)(c, "gamePassDisplayName") ? c.gamePassDisplayName : void 0,
+                    experienceDisplayName: (0, f.u)(c, "experienceDisplayName") ? c.experienceDisplayName : void 0,
+                    gamePassDisplayImageUrl: (0, f.u)(c, "gamePassDisplayImageUrl") ? c.gamePassDisplayImageUrl : void 0,
+                    experienceImageUrl: (0, f.u)(c, "experienceImageUrl") ? c.experienceImageUrl : void 0,
+                    experienceRatingText: (0, f.u)(c, "experienceRatingText") ? c.experienceRatingText : void 0
                 } : void 0,
-                avatarItemPayload: (0, e.u)(b, "avatarItemPayload") ? null == (d = b.avatarItemPayload) ? d : {
-                    assetId: (0, e.u)(d, "assetId") ? d.assetId : void 0,
-                    displayName: (0, e.u)(d, "displayName") ? d.displayName : void 0,
-                    thumbnailUrl: (0, e.u)(d, "thumbnailUrl") ? d.thumbnailUrl : void 0,
-                    hasThumbnailUrl: (0, e.u)(d, "hasThumbnailUrl") ? d.hasThumbnailUrl : void 0,
-                    creatorName: (0, e.u)(d, "creatorName") ? d.creatorName : void 0,
-                    hasCreatorName: (0, e.u)(d, "hasCreatorName") ? d.hasCreatorName : void 0,
-                    creatorIsVerified: (0, e.u)(d, "creatorIsVerified") ? d.creatorIsVerified : void 0,
-                    hasCreatorIsVerified: (0, e.u)(d, "hasCreatorIsVerified") ? d.hasCreatorIsVerified : void 0,
-                    backgroundImageUrl: (0, e.u)(d, "backgroundImageUrl") ? d.backgroundImageUrl : void 0,
-                    hasBackgroundImageUrl: (0, e.u)(d, "hasBackgroundImageUrl") ? d.hasBackgroundImageUrl : void 0,
-                    thumbnailAnimatedUrl: (0, e.u)(d, "thumbnailAnimatedUrl") ? d.thumbnailAnimatedUrl : void 0,
-                    hasThumbnailAnimatedUrl: (0, e.u)(d, "hasThumbnailAnimatedUrl") ? d.hasThumbnailAnimatedUrl : void 0
+                avatarItemPayload: (0, f.u)(b, "avatarItemPayload") ? null == (d = b.avatarItemPayload) ? d : {
+                    assetId: (0, f.u)(d, "assetId") ? d.assetId : void 0,
+                    displayName: (0, f.u)(d, "displayName") ? d.displayName : void 0,
+                    thumbnailUrl: (0, f.u)(d, "thumbnailUrl") ? d.thumbnailUrl : void 0,
+                    hasThumbnailUrl: (0, f.u)(d, "hasThumbnailUrl") ? d.hasThumbnailUrl : void 0,
+                    creatorName: (0, f.u)(d, "creatorName") ? d.creatorName : void 0,
+                    hasCreatorName: (0, f.u)(d, "hasCreatorName") ? d.hasCreatorName : void 0,
+                    creatorIsVerified: (0, f.u)(d, "creatorIsVerified") ? d.creatorIsVerified : void 0,
+                    hasCreatorIsVerified: (0, f.u)(d, "hasCreatorIsVerified") ? d.hasCreatorIsVerified : void 0,
+                    backgroundImageUrl: (0, f.u)(d, "backgroundImageUrl") ? d.backgroundImageUrl : void 0,
+                    hasBackgroundImageUrl: (0, f.u)(d, "hasBackgroundImageUrl") ? d.hasBackgroundImageUrl : void 0,
+                    thumbnailAnimatedUrl: (0, f.u)(d, "thumbnailAnimatedUrl") ? d.thumbnailAnimatedUrl : void 0,
+                    hasThumbnailAnimatedUrl: (0, f.u)(d, "hasThumbnailAnimatedUrl") ? d.hasThumbnailAnimatedUrl : void 0
                 } : void 0,
-                offeringType: (0, e.u)(b, "offeringType") ? b.offeringType : void 0,
-                expirationTimestampMs: (0, e.u)(b, "expirationTimestampMs") ? b.expirationTimestampMs : void 0
+                offeringType: (0, f.u)(b, "offeringType") ? b.offeringType : void 0,
+                expirationTimestampMs: (0, f.u)(b, "expirationTimestampMs") ? b.expirationTimestampMs : void 0
             }
         }
 
-        function m(a) {
+        function n(a) {
             if (void 0 !== a) return null === a ? null : {
                 productNamespace: a.productNamespace,
                 productId: a.productId,
@@ -198,33 +199,33 @@
             }
         }
 
-        function n(a) {
+        function o(a) {
             var b, c;
             return null == (b = a) ? b : {
-                key: (0, e.u)(b, "key") ? null == (c = b.key) ? c : {
-                    productNamespace: (0, e.u)(c, "productNamespace") ? c.productNamespace : void 0,
-                    productId: (0, e.u)(c, "productId") ? c.productId : void 0,
-                    bonusPoliciesName: (0, e.u)(c, "bonusPoliciesName") ? c.bonusPoliciesName : void 0,
-                    hasBonusPoliciesName: (0, e.u)(c, "hasBonusPoliciesName") ? c.hasBonusPoliciesName : void 0
+                key: (0, f.u)(b, "key") ? null == (c = b.key) ? c : {
+                    productNamespace: (0, f.u)(c, "productNamespace") ? c.productNamespace : void 0,
+                    productId: (0, f.u)(c, "productId") ? c.productId : void 0,
+                    bonusPoliciesName: (0, f.u)(c, "bonusPoliciesName") ? c.bonusPoliciesName : void 0,
+                    hasBonusPoliciesName: (0, f.u)(c, "hasBonusPoliciesName") ? c.hasBonusPoliciesName : void 0
                 } : void 0,
-                displayableBonuses: (0, e.u)(b, "displayableBonuses") ? null === b.displayableBonuses ? null : b.displayableBonuses.map(l) : void 0
+                displayableBonuses: (0, f.u)(b, "displayableBonuses") ? null === b.displayableBonuses ? null : b.displayableBonuses.map(m) : void 0
             }
         }
 
-        function o(a, b) {
+        function p(a, b) {
             return null == a ? a : {
-                selectedDisplayableBonuses: (0, e.u)(a, "selectedDisplayableBonuses") ? null === a.selectedDisplayableBonuses ? null : a.selectedDisplayableBonuses.map(l) : void 0
+                selectedDisplayableBonuses: (0, f.u)(a, "selectedDisplayableBonuses") ? null === a.selectedDisplayableBonuses ? null : a.selectedDisplayableBonuses.map(m) : void 0
             }
         }
-        var p = e._;
+        var q = f._;
 
-        function q() {
-            return null !== p && p.apply(this, arguments) || this
+        function r() {
+            return null !== q && q.apply(this, arguments) || this
         }
-        g(q, p), q.prototype.paymentsBonusModerationApplyBonusModerationDecisionRaw = function(a, b) {
-            return h(this, void 0, void 0, function() {
-                var c, d, f;
-                return i(this, function(g) {
+        h(r, q), r.prototype.paymentsBonusModerationApplyBonusModerationDecisionRaw = function(a, b) {
+            return i(this, void 0, void 0, function() {
+                var c, d, e;
+                return j(this, function(g) {
                     switch (g.label) {
                         case 0:
                             return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", void 0 !== a.robloxApiKey && null !== a.robloxApiKey && (d["Roblox-Api-Key"] = String(a.robloxApiKey)), [4, this.request({
@@ -244,7 +245,7 @@
                                         decider_type: a.deciderType,
                                         labels: a.labels,
                                         ticket_id: a.ticketId,
-                                        annotations: void 0 === a.annotations ? void 0 : null === a.annotations ? null : a.annotations.map(j),
+                                        annotations: void 0 === a.annotations ? void 0 : null === a.annotations ? null : a.annotations.map(k),
                                         raw_ls: a.rawLs,
                                         category: a.category,
                                         run_id: a.runId,
@@ -270,13 +271,13 @@
                                 }(a.paymentsBonusModerationApplyBonusModerationDecisionRequest)
                             }, b)];
                         case 1:
-                            return f = g.sent(), [2, new e.H(f)]
+                            return e = g.sent(), [2, new f.H(e)]
                     }
                 })
             })
-        }, q.prototype.paymentsBonusModerationApplyBonusModerationDecision = function() {
-            return h(this, arguments, void 0, function(a, b) {
-                return void 0 === a && (a = {}), i(this, function(c) {
+        }, r.prototype.paymentsBonusModerationApplyBonusModerationDecision = function() {
+            return i(this, arguments, void 0, function(a, b) {
+                return void 0 === a && (a = {}), j(this, function(c) {
                     switch (c.label) {
                         case 0:
                             return [4, this.paymentsBonusModerationApplyBonusModerationDecisionRaw(a, b)];
@@ -287,10 +288,10 @@
                     }
                 })
             })
-        }, q.prototype.paymentsBonusModerationFixBonusOptInStatusRaw = function(a, b) {
-            return h(this, void 0, void 0, function() {
-                var c, d, f;
-                return i(this, function(g) {
+        }, r.prototype.paymentsBonusModerationFixBonusOptInStatusRaw = function(a, b) {
+            return i(this, void 0, void 0, function() {
+                var c, d, e;
+                return j(this, function(g) {
                     switch (g.label) {
                         case 0:
                             return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", void 0 !== a.robloxApiKey && null !== a.robloxApiKey && (d["Roblox-Api-Key"] = String(a.robloxApiKey)), [4, this.request({
@@ -306,13 +307,13 @@
                                 }(a.paymentsBonusModerationFixBonusOptInStatusRequest)
                             }, b)];
                         case 1:
-                            return f = g.sent(), [2, new e.H(f)]
+                            return e = g.sent(), [2, new f.H(e)]
                     }
                 })
             })
-        }, q.prototype.paymentsBonusModerationFixBonusOptInStatus = function() {
-            return h(this, arguments, void 0, function(a, b) {
-                return void 0 === a && (a = {}), i(this, function(c) {
+        }, r.prototype.paymentsBonusModerationFixBonusOptInStatus = function() {
+            return i(this, arguments, void 0, function(a, b) {
+                return void 0 === a && (a = {}), j(this, function(c) {
                     switch (c.label) {
                         case 0:
                             return [4, this.paymentsBonusModerationFixBonusOptInStatusRaw(a, b)];
@@ -324,14 +325,14 @@
                 })
             })
         };
-        var r = function(a) {
+        var s = function(a) {
                 function b() {
                     return null !== a && a.apply(this, arguments) || this
                 }
-                return g(b, a), b.prototype.paymentsBonusServiceCreateOrUpdateBonusOptInStatusRaw = function(a, b) {
-                    return h(this, void 0, void 0, function() {
-                        var c, d, f;
-                        return i(this, function(g) {
+                return h(b, a), b.prototype.paymentsBonusServiceCreateOrUpdateBonusOptInStatusRaw = function(a, b) {
+                    return i(this, void 0, void 0, function() {
+                        var c, d, e;
+                        return j(this, function(g) {
                             switch (g.label) {
                                 case 0:
                                     return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
@@ -349,13 +350,13 @@
                                         }(a.paymentsBonusServiceCreateOrUpdateBonusOptInStatusRequest)
                                     }, b)];
                                 case 1:
-                                    return f = g.sent(), [2, new e.H(f)]
+                                    return e = g.sent(), [2, new f.H(e)]
                             }
                         })
                     })
                 }, b.prototype.paymentsBonusServiceCreateOrUpdateBonusOptInStatus = function() {
-                    return h(this, arguments, void 0, function(a, b) {
-                        return void 0 === a && (a = {}), i(this, function(c) {
+                    return i(this, arguments, void 0, function(a, b) {
+                        return void 0 === a && (a = {}), j(this, function(c) {
                             switch (c.label) {
                                 case 0:
                                     return [4, this.paymentsBonusServiceCreateOrUpdateBonusOptInStatusRaw(a, b)];
@@ -367,9 +368,9 @@
                         })
                     })
                 }, b.prototype.paymentsBonusServiceGetBonusOptInInfoRaw = function(a, b) {
-                    return h(this, void 0, void 0, function() {
-                        var c, d, f;
-                        return i(this, function(g) {
+                    return i(this, void 0, void 0, function() {
+                        var c, d, e;
+                        return j(this, function(g) {
                             switch (g.label) {
                                 case 0:
                                     return c = {}, void 0 !== a.productType && (c.productType = a.productType), void 0 !== a.productTargetId && (c.productTargetId = a.productTargetId), d = {}, [4, this.request({
@@ -380,20 +381,20 @@
                                         query: c
                                     }, b)];
                                 case 1:
-                                    return f = g.sent(), [2, new e.H(f, function(a) {
+                                    return e = g.sent(), [2, new f.H(e, function(a) {
                                         return null == a ? a : {
-                                            isBonusOptedIn: (0, e.u)(a, "isBonusOptedIn") ? a.isBonusOptedIn : void 0,
-                                            isEligible: (0, e.u)(a, "isEligible") ? a.isEligible : void 0,
-                                            moderationStatus: (0, e.u)(a, "moderationStatus") ? a.moderationStatus : void 0,
-                                            isBonusOptInVisible: (0, e.u)(a, "isBonusOptInVisible") ? a.isBonusOptInVisible : void 0
+                                            isBonusOptedIn: (0, f.u)(a, "isBonusOptedIn") ? a.isBonusOptedIn : void 0,
+                                            isEligible: (0, f.u)(a, "isEligible") ? a.isEligible : void 0,
+                                            moderationStatus: (0, f.u)(a, "moderationStatus") ? a.moderationStatus : void 0,
+                                            isBonusOptInVisible: (0, f.u)(a, "isBonusOptInVisible") ? a.isBonusOptInVisible : void 0
                                         }
                                     })]
                             }
                         })
                     })
                 }, b.prototype.paymentsBonusServiceGetBonusOptInInfo = function() {
-                    return h(this, arguments, void 0, function(a, b) {
-                        return void 0 === a && (a = {}), i(this, function(c) {
+                    return i(this, arguments, void 0, function(a, b) {
+                        return void 0 === a && (a = {}), j(this, function(c) {
                             switch (c.label) {
                                 case 0:
                                     return [4, this.paymentsBonusServiceGetBonusOptInInfoRaw(a, b)];
@@ -405,9 +406,9 @@
                         })
                     })
                 }, b.prototype.paymentsBonusServiceGetBonusSessionRaw = function(a, b) {
-                    return h(this, void 0, void 0, function() {
-                        var c, d, f;
-                        return i(this, function(g) {
+                    return i(this, void 0, void 0, function() {
+                        var c, d, e;
+                        return j(this, function(g) {
                             switch (g.label) {
                                 case 0:
                                     return c = {}, void 0 !== a.paymentSessionId && (c.paymentSessionId = a.paymentSessionId), d = {}, [4, this.request({
@@ -418,17 +419,17 @@
                                         query: c
                                     }, b)];
                                 case 1:
-                                    return f = g.sent(), [2, new e.H(f, function(a) {
+                                    return e = g.sent(), [2, new f.H(e, function(a) {
                                         return null == a ? a : {
-                                            selectedBonuses: (0, e.u)(a, "selectedBonuses") ? null === a.selectedBonuses ? null : a.selectedBonuses.map(k) : void 0
+                                            selectedBonuses: (0, f.u)(a, "selectedBonuses") ? null === a.selectedBonuses ? null : a.selectedBonuses.map(l) : void 0
                                         }
                                     })]
                             }
                         })
                     })
                 }, b.prototype.paymentsBonusServiceGetBonusSession = function() {
-                    return h(this, arguments, void 0, function(a, b) {
-                        return void 0 === a && (a = {}), i(this, function(c) {
+                    return i(this, arguments, void 0, function(a, b) {
+                        return void 0 === a && (a = {}), j(this, function(c) {
                             switch (c.label) {
                                 case 0:
                                     return [4, this.paymentsBonusServiceGetBonusSessionRaw(a, b)];
@@ -440,9 +441,9 @@
                         })
                     })
                 }, b.prototype.paymentsBonusServiceGetOrCreateBonusSessionRaw = function(a, b) {
-                    return h(this, void 0, void 0, function() {
-                        var c, d, f;
-                        return i(this, function(g) {
+                    return i(this, void 0, void 0, function() {
+                        var c, d, e;
+                        return j(this, function(g) {
                             switch (g.label) {
                                 case 0:
                                     return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
@@ -454,24 +455,24 @@
                                         body: function(a) {
                                             if (void 0 !== a) return null === a ? null : {
                                                 paymentSessionId: a.paymentSessionId,
-                                                productBonusKeys: void 0 === a.productBonusKeys ? void 0 : null === a.productBonusKeys ? null : a.productBonusKeys.map(m)
+                                                productBonusKeys: void 0 === a.productBonusKeys ? void 0 : null === a.productBonusKeys ? null : a.productBonusKeys.map(n)
                                             }
                                         }(a.paymentsBonusServiceGetOrCreateBonusSessionRequest)
                                     }, b)];
                                 case 1:
-                                    return f = g.sent(), [2, new e.H(f, function(a) {
+                                    return e = g.sent(), [2, new f.H(e, function(a) {
                                         return null == a ? a : {
-                                            selectedDisplayableBonuses: (0, e.u)(a, "selectedDisplayableBonuses") ? null === a.selectedDisplayableBonuses ? null : a.selectedDisplayableBonuses.map(l) : void 0,
-                                            created: (0, e.u)(a, "created") ? a.created : void 0,
-                                            productDisplayableBonuses: (0, e.u)(a, "productDisplayableBonuses") ? null === a.productDisplayableBonuses ? null : a.productDisplayableBonuses.map(n) : void 0
+                                            selectedDisplayableBonuses: (0, f.u)(a, "selectedDisplayableBonuses") ? null === a.selectedDisplayableBonuses ? null : a.selectedDisplayableBonuses.map(m) : void 0,
+                                            created: (0, f.u)(a, "created") ? a.created : void 0,
+                                            productDisplayableBonuses: (0, f.u)(a, "productDisplayableBonuses") ? null === a.productDisplayableBonuses ? null : a.productDisplayableBonuses.map(o) : void 0
                                         }
                                     })]
                             }
                         })
                     })
                 }, b.prototype.paymentsBonusServiceGetOrCreateBonusSession = function() {
-                    return h(this, arguments, void 0, function(a, b) {
-                        return void 0 === a && (a = {}), i(this, function(c) {
+                    return i(this, arguments, void 0, function(a, b) {
+                        return void 0 === a && (a = {}), j(this, function(c) {
                             switch (c.label) {
                                 case 0:
                                     return [4, this.paymentsBonusServiceGetOrCreateBonusSessionRaw(a, b)];
@@ -483,12 +484,12 @@
                         })
                     })
                 }, b.prototype.paymentsBonusServiceGetPaymentBonusByCheckoutSessionIdRaw = function(a, b) {
-                    return h(this, void 0, void 0, function() {
-                        var c, d, f;
-                        return i(this, function(g) {
+                    return i(this, void 0, void 0, function() {
+                        var c, d, e;
+                        return j(this, function(g) {
                             switch (g.label) {
                                 case 0:
-                                    if (null === a.checkoutSessionId || void 0 === a.checkoutSessionId) throw new e.w("checkoutSessionId", "Required parameter requestParameters.checkoutSessionId was null or undefined when calling paymentsBonusServiceGetPaymentBonusByCheckoutSessionId.");
+                                    if (null === a.checkoutSessionId || void 0 === a.checkoutSessionId) throw new f.w("checkoutSessionId", "Required parameter requestParameters.checkoutSessionId was null or undefined when calling paymentsBonusServiceGetPaymentBonusByCheckoutSessionId.");
                                     return c = {}, d = {}, [4, this.request({
                                         path: "/v1/checkout-session/{checkoutSessionId}/payment-bonus".replace("{".concat("checkoutSessionId", "}"), encodeURIComponent(String(a.checkoutSessionId))),
                                         schemaPath: "/v1/checkout-session/{checkoutSessionId}/payment-bonus",
@@ -497,15 +498,15 @@
                                         query: c
                                     }, b)];
                                 case 1:
-                                    return f = g.sent(), [2, new e.H(f, function(a) {
-                                        return o(a)
+                                    return e = g.sent(), [2, new f.H(e, function(a) {
+                                        return p(a)
                                     })]
                             }
                         })
                     })
                 }, b.prototype.paymentsBonusServiceGetPaymentBonusByCheckoutSessionId = function(a, b) {
-                    return h(this, void 0, void 0, function() {
-                        return i(this, function(c) {
+                    return i(this, void 0, void 0, function() {
+                        return j(this, function(c) {
                             switch (c.label) {
                                 case 0:
                                     return [4, this.paymentsBonusServiceGetPaymentBonusByCheckoutSessionIdRaw(a, b)];
@@ -517,12 +518,12 @@
                         })
                     })
                 }, b.prototype.paymentsBonusServiceGetPaymentBonusByPaymentSessionIdRaw = function(a, b) {
-                    return h(this, void 0, void 0, function() {
-                        var c, d, f;
-                        return i(this, function(g) {
+                    return i(this, void 0, void 0, function() {
+                        var c, d, e;
+                        return j(this, function(g) {
                             switch (g.label) {
                                 case 0:
-                                    if (null === a.paymentSessionId || void 0 === a.paymentSessionId) throw new e.w("paymentSessionId", "Required parameter requestParameters.paymentSessionId was null or undefined when calling paymentsBonusServiceGetPaymentBonusByPaymentSessionId.");
+                                    if (null === a.paymentSessionId || void 0 === a.paymentSessionId) throw new f.w("paymentSessionId", "Required parameter requestParameters.paymentSessionId was null or undefined when calling paymentsBonusServiceGetPaymentBonusByPaymentSessionId.");
                                     return c = {}, d = {}, [4, this.request({
                                         path: "/v1/payment-session/{paymentSessionId}/payment-bonus".replace("{".concat("paymentSessionId", "}"), encodeURIComponent(String(a.paymentSessionId))),
                                         schemaPath: "/v1/payment-session/{paymentSessionId}/payment-bonus",
@@ -531,15 +532,15 @@
                                         query: c
                                     }, b)];
                                 case 1:
-                                    return f = g.sent(), [2, new e.H(f, function(a) {
-                                        return o(a)
+                                    return e = g.sent(), [2, new f.H(e, function(a) {
+                                        return p(a)
                                     })]
                             }
                         })
                     })
                 }, b.prototype.paymentsBonusServiceGetPaymentBonusByPaymentSessionId = function(a, b) {
-                    return h(this, void 0, void 0, function() {
-                        return i(this, function(c) {
+                    return i(this, void 0, void 0, function() {
+                        return j(this, function(c) {
                             switch (c.label) {
                                 case 0:
                                     return [4, this.paymentsBonusServiceGetPaymentBonusByPaymentSessionIdRaw(a, b)];
@@ -551,9 +552,9 @@
                         })
                     })
                 }, b.prototype.paymentsBonusServiceHandleGameJoinEventRaw = function(a, b) {
-                    return h(this, void 0, void 0, function() {
-                        var c, d, f;
-                        return i(this, function(g) {
+                    return i(this, void 0, void 0, function() {
+                        var c, d, e;
+                        return j(this, function(g) {
                             switch (g.label) {
                                 case 0:
                                     return c = {}, (d = {})["Content-Type"] = "application/json-patch+json", [4, this.request({
@@ -572,13 +573,13 @@
                                         }(a.paymentsBonusServiceHandleGameJoinEventRequest)
                                     }, b)];
                                 case 1:
-                                    return f = g.sent(), [2, new e.H(f)]
+                                    return e = g.sent(), [2, new f.H(e)]
                             }
                         })
                     })
                 }, b.prototype.paymentsBonusServiceHandleGameJoinEvent = function() {
-                    return h(this, arguments, void 0, function(a, b) {
-                        return void 0 === a && (a = {}), i(this, function(c) {
+                    return i(this, arguments, void 0, function(a, b) {
+                        return void 0 === a && (a = {}), j(this, function(c) {
                             switch (c.label) {
                                 case 0:
                                     return [4, this.paymentsBonusServiceHandleGameJoinEventRaw(a, b)];
@@ -590,10 +591,10 @@
                         })
                     })
                 }, b
-            }(e._),
-            s = a.i(272593),
-            t = ((b = {})[b.Unspecified = 0] = "Unspecified", b[b.PendingReview = 1] = "PendingReview", b[b.Approved = 2] = "Approved", b[b.Rejected = 3] = "Rejected", b);
-        let u = new class {
+            }(f._),
+            t = a.i(272593),
+            u = ((b = {})[b.Unspecified = 0] = "Unspecified", b[b.PendingReview = 1] = "PendingReview", b[b.Approved = 2] = "Approved", b[b.Rejected = 3] = "Rejected", b);
+        let v = new class {
             getOptInStatus(a) {
                 return this.bonusItemApi.paymentsBonusServiceGetBonusOptInInfo(a)
             }
@@ -601,48 +602,48 @@
                 return this.bonusItemApi.paymentsBonusServiceCreateOrUpdateBonusOptInStatus(a)
             }
             constructor() {
-                (0, d._)(this, "bonusItemApi", void 0), this.bonusItemApi = new r((0, s.f)("payments-bonus-service", "bedev2"))
+                (0, e._)(this, "bonusItemApi", void 0), this.bonusItemApi = new s((0, t.f)("payments-bonus-service", "bedev2"))
             }
         };
-        a.s(["I", 0, 6, "T", 0, t, "U", 0, u], 858148);
-        let v = {
+        a.s(["I", 0, 6, "T", 0, u, "U", 0, v], 858148);
+        let w = {
             all: a => ["passes", a],
-            listAll: (a, b) => [...v.all(a), "listAll", b],
-            config: (a, b) => [...v.all(a), "config", b],
-            batchConfigs: (a, b) => [...v.all(a), "batchConfigs", [...b].sort((a, b) => a - b)],
-            create: a => [...v.all(a), "create"],
-            update: (a, b) => [...v.all(a), b, "update"],
-            batchUpdate: a => [...v.all(a), "batchUpdate"],
-            bonusOptIn: (a, b) => [...v.all(a), b, "bonusOptIn"],
+            listAll: (a, b) => [...w.all(a), "listAll", b],
+            config: (a, b) => [...w.all(a), "config", b],
+            batchConfigs: (a, b) => [...w.all(a), "batchConfigs", [...b].sort((a, b) => a - b)],
+            create: a => [...w.all(a), "create"],
+            update: (a, b) => [...w.all(a), b, "update"],
+            batchUpdate: a => [...w.all(a), "batchUpdate"],
+            bonusOptIn: (a, b) => [...w.all(a), b, "bonusOptIn"],
             metadata: () => ["passes", "metadata"]
         };
         a.s(["M", 0, 1, "c", 0, function(a, b) {
             let c = a.queryKey;
             return "passes" === c[0] && c[1] === b && "listAll" === c[2]
-        }, "e", 0, 1 / 0, "f", 0, v, "z", 0, function(a, b) {
+        }, "e", 0, 1 / 0, "f", 0, w, "z", 0, function(a, b) {
             let c = a.queryKey;
             return "passes" === c[0] && c[1] === b && "batchConfigs" === c[2] && Array.isArray(c[3])
         }], 966956), a.s(["M", 0, 1, "e", 0, 1 / 0], 719743), a.s(["f", 0, function(a) {
             var b;
             let {
-                universeId: d,
-                gamePassId: e
-            } = a, f = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-            return (0, c.f)({
-                queryKey: v.bonusOptIn(d, e),
-                queryFn: () => u.getOptInStatus({
-                    productTargetId: e,
+                universeId: e,
+                gamePassId: f
+            } = a, g = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+            return (0, d.f)({
+                queryKey: w.bonusOptIn(e, f),
+                queryFn: void 0 !== e && void 0 !== f ? () => v.getOptInStatus({
+                    productTargetId: f,
                     productType: 6
-                }),
+                }) : c.V,
                 staleTime: 1 / 0,
                 retry: 1,
-                ...f,
-                enabled: (null == (b = f.enabled) || b) && !!d && !!e
+                ...g,
+                enabled: (null == (b = g.enabled) || b) && !!e && !!f
             })
         }], 261482);
-        var w = a.i(128252);
+        var x = a.i(128252);
         a.s(["f", 0, function() {
-            let a = (0, w.useRouter)(),
+            let a = (0, x.useRouter)(),
                 b = a.query.passId;
             if (!a.isReady) return {
                 isLoading: !0,
@@ -4448,74 +4449,75 @@
             d = a.i(261482),
             e = a.i(477749),
             f = a.i(92653),
-            g = a.i(910272),
-            h = a.i(851130),
-            i = a.i(966956);
-        let j = (0, c.createContext)({
+            g = a.i(463146),
+            h = a.i(910272),
+            i = a.i(851130),
+            j = a.i(966956);
+        let k = (0, c.createContext)({
             passDetails: void 0,
             passPromotionsStatus: void 0,
             isPassLoading: !1,
             isPassDetailsRefetching: !1
         });
-        j.displayName = "Pass", a.s(["b", 0, function() {
-            return (0, c.useContext)(j)
+        k.displayName = "Pass", a.s(["b", 0, function() {
+            return (0, c.useContext)(k)
         }, "d", 0, function(a) {
             let {
-                children: k
+                children: l
             } = a, {
-                universeId: l
+                universeId: m
             } = (0, f.f)(), {
-                passId: m
-            } = (0, e.f)(), n = !!l && !!m, {
-                data: o,
-                isLoading: p,
-                isRefetching: q
+                passId: n
+            } = (0, e.f)(), o = !!m && !!n, {
+                data: p,
+                isLoading: q,
+                isRefetching: r
             } = function(a) {
                 var b;
                 let {
                     universeId: c,
                     gamePassId: d
                 } = a, e = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-                return (0, g.f)({
-                    queryKey: i.f.config(c, d),
-                    queryFn: a => {
+                return (0, h.f)({
+                    queryKey: j.f.config(c, d),
+                    queryFn: void 0 !== c && void 0 !== d ? a => {
                         let {
                             signal: b
                         } = a;
-                        return h.f.getGamePassConfig({
+                        return i.f.getGamePassConfig({
                             universeId: c,
                             gamePassId: d
                         }, {
                             signal: b
                         })
-                    },
-                    staleTime: i.e,
-                    retry: i.M,
+                    } : g.V,
+                    staleTime: j.e,
+                    retry: j.M,
                     ...e,
                     enabled: (null == (b = e.enabled) || b) && !!c && c > 0 && !!d
                 })
             }({
-                universeId: l,
-                gamePassId: m
+                universeId: m,
+                gamePassId: n
             }, {
-                enabled: n
+                enabled: o
             }), {
-                data: r,
-                isLoading: s
+                data: s,
+                isLoading: t
             } = (0, d.f)({
-                universeId: l,
-                gamePassId: m
+                universeId: m,
+                gamePassId: n
             }, {
-                enabled: n
-            }), t = p || s;
-            return (0, b.jsx)(j.Provider, {
+                enabled: o
+            }), u = q || t;
+            return (0, b.jsx)(k.Provider, {
                 value: (0, c.useMemo)(() => ({
-                    passDetails: o,
-                    passPromotionsStatus: r,
-                    isPassLoading: t,
-                    isPassDetailsRefetching: q
-                }), [o, r, t, q]),
-                children: k
+                    passDetails: p,
+                    passPromotionsStatus: s,
+                    isPassLoading: u,
+                    isPassDetailsRefetching: r
+                }), [p, s, u, r]),
+                children: l
             })
         }], 882221)
     }, 967775, 946897, a => {
@@ -4533,48 +4535,51 @@
             return (0, b.useContext)(c)
         }], 967775)
     }, 863755, 285040, 495011, a => {
-        var b = a.i(910272),
-            c = a.i(503725);
-        let d = {
+        var b = a.i(463146),
+            c = a.i(910272),
+            d = a.i(503725);
+        let e = {
             all: a => ["universes", a, "developerproducts"],
-            list: (a, b) => [...d.all(a), "list", b],
-            config: (a, b) => [...d.all(a), "config", b],
-            batchConfigs: (a, b) => [...d.all(a), "batchConfigs", [...b].sort((a, b) => a - b)],
-            create: a => [...d.all(a), "create"],
-            update: (a, b) => [...d.all(a), b, "update"],
-            batchUpdate: a => [...d.all(a), "batchUpdate"]
+            list: (a, b) => [...e.all(a), "list", b],
+            config: (a, b) => [...e.all(a), "config", b],
+            batchConfigs: (a, b) => [...e.all(a), "batchConfigs", [...b].sort((a, b) => a - b)],
+            create: a => [...e.all(a), "create"],
+            update: (a, b) => [...e.all(a), b, "update"],
+            batchUpdate: a => [...e.all(a), "batchUpdate"]
         };
         a.s(["$", 0, 400, "A", 0, function(a, b) {
             let c = a.queryKey;
             return "universes" === c[0] && c[1] === b && "developerproducts" === c[2] && "batchConfigs" === c[3] && Array.isArray(c[4])
-        }, "I", 0, d, "M", 0, 3, "e", 0, 6e5, "f", 0, 3e3, "g", 0, function(a, b) {
+        }, "I", 0, e, "M", 0, 3, "e", 0, 6e5, "f", 0, 3e3, "g", 0, function(a, b) {
             let c = a.queryKey;
             return "universes" === c[0] && c[1] === b && "developerproducts" === c[2] && "list" === c[3]
         }, "i", 0, 3e3], 285040), a.s(["f", 0, function(a) {
+            var f;
             let {
-                universeId: e,
-                productId: f
-            } = a, g = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-            return (0, b.f)({
-                queryKey: d.config(e, f),
-                queryFn: a => {
+                universeId: g,
+                productId: h
+            } = a, i = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+            return (0, c.f)({
+                queryKey: e.config(g, h),
+                queryFn: void 0 !== g && void 0 !== h ? a => {
                     let {
                         signal: b
                     } = a;
-                    return c.f.getDeveloperProductConfig({
-                        universeId: e,
-                        productId: f
+                    return d.f.getDeveloperProductConfig({
+                        universeId: g,
+                        productId: h
                     }, {
                         signal: b
                     })
-                },
+                } : b.V,
                 retry: 3,
-                ...g
+                ...i,
+                enabled: void 0 !== g && void 0 !== h && (null == (f = i.enabled) || f)
             })
         }], 863755);
-        var e = a.i(128252);
+        var f = a.i(128252);
         a.s(["f", 0, function() {
-            let a = (0, e.useRouter)(),
+            let a = (0, f.useRouter)(),
                 b = a.query.productId;
             if (!a.isReady) return {
                 isLoading: !0,
@@ -4891,5 +4896,5 @@
     }]);
 })()
 
-//# debugId=2b408f8c-100f-3c81-f3c8-fe52748ef0db
-//# sourceMappingURL=1qsbui2xzw492.js.map
+//# debugId=5715d7aa-22e2-6cdf-94fd-2309b71c5373
+//# sourceMappingURL=0zh7-x308n9k9.js.map

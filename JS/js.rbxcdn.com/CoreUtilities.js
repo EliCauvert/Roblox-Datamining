@@ -2,10 +2,10 @@
     try {
         var e = "u" > typeof window ? window : "u" > typeof global ? global : "u" > typeof globalThis ? globalThis : "u" > typeof self ? self : {};
         e.SENTRY_RELEASE = {
-            id: "8f4b8d862d54ef275efb16215e6fb0c897a0b63d"
+            id: "a244646d220948a0dd9eaf3c6aaba3c1a24b16f3"
         };
         var t = (new e.Error).stack;
-        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "59f6df16-6eeb-42b8-bd91-334999fc8ddc", e._sentryDebugIdIdentifier = "sentry-dbid-59f6df16-6eeb-42b8-bd91-334999fc8ddc")
+        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "d9479108-49cd-4e53-84a7-0759941ea8e0", e._sentryDebugIdIdentifier = "sentry-dbid-d9479108-49cd-4e53-84a7-0759941ea8e0")
     } catch (e) {}
 }(),
 function() {
@@ -6937,7 +6937,7 @@ function() {
                     return dW
                 },
                 exportPublicKeyAsSpki: function() {
-                    return dZ
+                    return dX
                 },
                 generateSigningKeyPairUnextractable: function() {
                     return dH
@@ -6949,7 +6949,7 @@ function() {
                     return dJ
                 },
                 sign: function() {
-                    return dK
+                    return dZ
                 },
                 stringToArrayBuffer: function() {
                     return dz
@@ -6958,7 +6958,7 @@ function() {
                     return d$
                 },
                 textEncode: function() {
-                    return dX
+                    return dK
                 }
             });
             var N = {};
@@ -8752,7 +8752,7 @@ function() {
                     "/asset/request-thumbnail-fix": "https://assetgame.".concat(tG, "/asset/request-thumbnail-fix")
                 },
                 tN = /^\/([A-Za-z]{2}(?:-[A-Za-z0-9]{2,3})?)(\/|$)/i,
-                tF = [".roblox.com", ".robloxlabs.com", ".roblox.qq.com"],
+                tF = [".roblox.com", ".robloxlabs.com", ".roblox.qq.com", ".robloxapp.vnggames.com"],
                 tD = document.querySelector('meta[name="locale-data"]'),
                 tj = null != (r$ = null == tD ? void 0 : tD.dataset.urlLocale) ? r$ : "",
                 tB = (null == tD ? void 0 : tD.dataset.overrideLanguageHeader) === "true",
@@ -19823,19 +19823,22 @@ function() {
                         })
                     })()
                 },
-                dK = function(e, t) {
+                dK = function(e) {
+                    return new TextEncoder().encode(e)
+                },
+                dZ = function(e, t) {
                     return el(function() {
                         return ep(this, function(n) {
                             switch (n.label) {
                                 case 0:
-                                    return [4, crypto.subtle.sign(dM, e, dz(t))];
+                                    return [4, crypto.subtle.sign(dM, e, dK(t))];
                                 case 1:
                                     return [2, dV(n.sent())]
                             }
                         })
                     })()
                 },
-                dZ = function(e) {
+                dX = function(e) {
                     return el(function() {
                         return ep(this, function(t) {
                             switch (t.label) {
@@ -19847,11 +19850,8 @@ function() {
                         })
                     })()
                 },
-                dX = function(e) {
-                    return new TextEncoder().encode(e)
-                },
                 d$ = function(e) {
-                    return dV(dX(e).buffer).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "")
+                    return dV(dK(e).buffer).replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "")
                 },
                 dJ = function(e) {
                     return el(function() {
@@ -19859,7 +19859,7 @@ function() {
                         return ep(this, function(n) {
                             switch (n.label) {
                                 case 0:
-                                    return t = dX(e), [4, crypto.subtle.digest(dM.hash.name, t)];
+                                    return t = dK(e), [4, crypto.subtle.digest(dM.hash.name, t)];
                                 case 1:
                                     return [2, dV(n.sent())]
                             }
@@ -19867,7 +19867,7 @@ function() {
                     })()
                 },
                 dQ = function(e) {
-                    var t = dX(e),
+                    var t = dK(e),
                         n = 0x811c9dc5,
                         r = !0,
                         a = !1,
@@ -20246,7 +20246,7 @@ function() {
                                 case 9:
                                     l = e.url, d = (null != (n = e.method) ? n : "").toUpperCase(), f = dx.parse(e.url).getOrThrow().path, h = [c, u, l, d].join("|"), p = ["", u, f, d].join("|"), v = "", m = "", b.label = 10;
                                 case 10:
-                                    return b.trys.push([10, 12, , 13]), [4, Promise.all([dK(fs.privateKey, h), dK(fs.privateKey, p)])];
+                                    return b.trys.push([10, 12, , 13]), [4, Promise.all([dZ(fs.privateKey, h), dZ(fs.privateKey, p)])];
                                 case 11:
                                     return v = (y = eD._.apply(void 0, [b.sent(), 2]))[0], m = y[1], [3, 13];
                                 case 12:
@@ -26431,7 +26431,7 @@ function() {
                     userDataStore: v6,
                     userDataStoreV2: v6
                 },
-                mt = ((EC = {}).GameDetails = "game_details", EC.Profile = "profile", EC.Home = "home", EC.Games = "games", EC.Avatar = "avatar", EC.Catalog = "catalog", EC.Friends = "friends", EC.ItemDetails = "item_details", EC.Navigation = "navigation", EC.PlaceId = "placeId", EC.UserId = "userId", EC.ShareLinks = "share_links", EC.Chat = "chat", EC.GiftCards = "gift_cards", EC.NotificationSettings = "notification_settings", EC.AccountInfo = "account_info", EC.PrivacySettings = "privacy_settings", EC.AppPermissionsSettings = "app_permissions_settings", EC.ScreentimeSubsettings = "screentime_subsettings", EC.BlockedExperiencesSubsettings = "blocked_experiences_subsettings", EC.BlockedUsersSubsettings = "blocked_users_subsettings", EC.ExperienceChatSubsettings = "experience_chat_subsettings", EC.PartySubsettings = "party_subsettings", EC.VoiceSubsettings = "voice_subsettings", EC.CommunicationSettings = "communication_settings", EC.CommunicationSubsettings = "communication_subsettings", EC.TradingInventorySubsettings = "trading_inventory_subsettings", EC.PrivateServerSubsettings = "private_server_subsettings", EC.FriendsContactsSubsettings = "friends_contacts_subsettings", EC.VisibilitySubsettings = "visibility_subsettings", EC.ParentalControls = "parental_controls", EC.SpendingSettings = "spending_settings", EC.RobuxSettings = "robux_settings", EC.Group = "group", EC.ExternalWebUrl = "external_web_link", EC.SecurityAlert = "security_alert", EC.Fae = "fae", EC.Messages = "messages", EC.BuyRobux = "buy_robux", EC.CurrencyTransfer = "currency_transfer", EC.ProfileCard = "profile_card", EC.AmpWizard = "amp_wizard", EC.SupportCenter = "support_center", EC.PlusUpsell = "plus_upsell", EC.PlusReferralDashboard = "plus_referral_dashboard", EC.PlusOnboarding = "plus_onboarding", EC.PlusSubscribe = "plus_subscribe", EC.PlusWebview = "plus_webview", EC.AcceptGift = "accept_gift", EC.Moments = "moments", EC.Campaign = "campaign", EC),
+                mt = ((EC = {}).GameDetails = "game_details", EC.Profile = "profile", EC.Home = "home", EC.Games = "games", EC.Avatar = "avatar", EC.Catalog = "catalog", EC.Friends = "friends", EC.ItemDetails = "item_details", EC.Navigation = "navigation", EC.PlaceId = "placeId", EC.UserId = "userId", EC.ShareLinks = "share_links", EC.Chat = "chat", EC.GiftCards = "gift_cards", EC.NotificationSettings = "notification_settings", EC.AccountInfo = "account_info", EC.PrivacySettings = "privacy_settings", EC.AppPermissionsSettings = "app_permissions_settings", EC.ScreentimeSubsettings = "screentime_subsettings", EC.BlockedExperiencesSubsettings = "blocked_experiences_subsettings", EC.BlockedUsersSubsettings = "blocked_users_subsettings", EC.ExperienceChatSubsettings = "experience_chat_subsettings", EC.PartySubsettings = "party_subsettings", EC.VoiceSubsettings = "voice_subsettings", EC.CommunicationSettings = "communication_settings", EC.CommunicationSubsettings = "communication_subsettings", EC.TradingInventorySubsettings = "trading_inventory_subsettings", EC.PrivateServerSubsettings = "private_server_subsettings", EC.FriendsContactsSubsettings = "friends_contacts_subsettings", EC.VisibilitySubsettings = "visibility_subsettings", EC.ParentalControls = "parental_controls", EC.SpendingSettings = "spending_settings", EC.RobuxSettings = "robux_settings", EC.Group = "group", EC.ExternalWebUrl = "external_web_link", EC.SecurityAlert = "security_alert", EC.Fae = "fae", EC.Messages = "messages", EC.BuyRobux = "buy_robux", EC.CurrencyTransfer = "currency_transfer", EC.ProfileCard = "profile_card", EC.AmpWizard = "amp_wizard", EC.SupportCenter = "support_center", EC.PlusUpsell = "plus_upsell", EC.PlusReferralDashboard = "plus_referral_dashboard", EC.PlusOnboarding = "plus_onboarding", EC.PlusSubscribe = "plus_subscribe", EC.PlusWebview = "plus_webview", EC.AcceptGift = "accept_gift", EC.Moments = "moments", EC.Campaign = "campaign", EC.Takeover = "takeover", EC),
                 mn = ((EO = {}).Asset = "Asset", EO.Bundle = "Bundle", EO.Look = "Look", EO),
                 mr = (ea(Is = {}, "Asset", "/catalog"), ea(Is, "Bundle", "/bundles"), ea(Is, "Look", "/looks"), Is),
                 ma = (ea(Ic = {}, "home", "/home"), ea(Ic, "games", "/games"), ea(Ic, "catalog", "/catalog"), ea(Ic, "friends", "/users/friends"), ea(Ic, "gift_cards", "/giftcards"), ea(Ic, "notification_settings", "/my/account#!/notifications"), ea(Ic, "account_info", "/my/account#!/info"), ea(Ic, "privacy_settings", "/my/account#!/privacy"), ea(Ic, "parental_controls", "/my/account#!/parental-controls"), ea(Ic, "spending_settings", "/my/account#!/billing"), ea(Ic, "robux_settings", "/my/account#!/robux"), ea(Ic, "app_permissions_settings", "/my/account#!/app-permissions"), ea(Ic, "screentime_subsettings", "/my/account#!/privacy/Screentime"), ea(Ic, "blocked_experiences_subsettings", "/my/account#!/privacy/ContentRestrictions/BlockedExperiences"), ea(Ic, "blocked_users_subsettings", "/my/account#!/privacy/BlockedUsers"), ea(Ic, "experience_chat_subsettings", "/my/account#!/privacy/Communication/ExperienceChat"), ea(Ic, "party_subsettings", "/my/account#!/privacy/Communication/Party"), ea(Ic, "voice_subsettings", "/my/account#!/privacy/Communication/Voice"), ea(Ic, "communication_settings", "/my/account#!/privacy/Communication"), ea(Ic, "communication_subsettings", "/my/account#!/privacy/Communication"), ea(Ic, "trading_inventory_subsettings", "/my/account#!/privacy/TradingAndInventory"), ea(Ic, "friends_contacts_subsettings", "/my/account#!/privacy/FriendsAndContacts"), ea(Ic, "private_server_subsettings", "/my/account#!/privacy/VisibilityAndPrivateServers/PrivateServerPrivacy"), ea(Ic, "visibility_subsettings", "/my/account#!/privacy/VisibilityAndPrivateServers/Visibility"), ea(Ic, "messages", "/my/messages/#!/inbox"), ea(Ic, "buy_robux", "/upgrades/robux"), ea(Ic, "plus_webview", "/plus"), Ic),
@@ -26452,7 +26452,8 @@ function() {
                     Avatar: "/my/avatar",
                     SecurityAlert: "/security-feedback",
                     SupportCenter: "/support-center",
-                    Plus: "/plus"
+                    Plus: "/plus",
+                    Spotlight: "/spotlight"
                 },
                 mo = function(e, t, n) {
                     return {
@@ -26481,7 +26482,7 @@ function() {
                 },
                 mc = ((EL = mc || {}).PROFILE_SHARE = "ProfileShare", EL.QR_CODE = "QrCode", EL),
                 ml = ((EG = ml || {}).AVATAR_ITEM_DETAILS = "AvatarItemDetails", EG.AVATAR_ITEM_AFFILIATE = "AvatarItemAffiliate", EG.CONTENT_POST = "ContentPost", EG.EXPERIENCE_INVITE = "ExperienceInvite", EG.EXPERIENCE_AFFILIATE = "ExperienceAffiliate", EG.FRIEND_INVITE = "FriendInvite", EG.NOTIFICATION_EXPERIENCE_INVITE = "NotificationExperienceInvite", EG.PROFILE = "Profile", EG.SCREENSHOT_INVITE = "ScreenshotInvite", EG.SERVER = "Server", EG.EXPERIENCE_DETAILS = "ExperienceDetails", EG.EXPERIENCE_EVENT = "ExperienceEvent", EG),
-                md = ((EU = md || {}).EXPERIENCE_V2 = "ExperienceV2", EU.USER_TRUSTED_CONNECTION = "UserTrustedConnection", EU.STUDIO_TRUSTED_CONNECTION = "StudioTrustedConnection", EU.MOMENTS = "Moments", EU.SCHOOL_INVITE = "SchoolInvite", EU.REFERRAL = "Referral", EU),
+                md = ((EU = md || {}).EXPERIENCE_V2 = "ExperienceV2", EU.USER_TRUSTED_CONNECTION = "UserTrustedConnection", EU.STUDIO_TRUSTED_CONNECTION = "StudioTrustedConnection", EU.MOMENTS = "Moments", EU.SCHOOL_INVITE = "SchoolInvite", EU.REFERRAL = "Referral", EU.LANDING_PAGE = "LandingPage", EU),
                 mf = ((EN = mf || {}).VALID = "Valid", EN.EXPIRED = "Expired", EN.INVITER_NOT_IN_EXPERIENCE = "InviterNotInExperience", EN),
                 mh = ((EF = mh || {}).VALID = "Valid", EF.EXPIRED = "Expired", EF.CONSUMED = "Consumed", EF.SENDER_BLOCKED_RECIPIENT = "SenderBlockedRecipient", EF.INVALID = "Invalid", EF),
                 mp = ((ED = mp || {}).VALID = "Valid", ED.SENDER_BLOCKED_RECIPIENT = "SenderBlockedRecipient", ED.INVALID = "Invalid", ED),
@@ -26578,20 +26579,24 @@ function() {
                             var p = r.code || "";
                             return e.resolveShareLinksV2(r.code).then(function(n) {
                                 return el(function() {
-                                    var a, i, o, u, s, c, l, d, f, h;
-                                    return ep(this, function(v) {
-                                        switch (v.label) {
+                                    var a, i, o, u, s, c, l, d, f, h, v, m, y, g;
+                                    return ep(this, function(b) {
+                                        switch (b.label) {
                                             case 0:
                                                 if ("Referral" === n.data.linkType) return i = mo(a = n.data.status, p, md.REFERRAL), e.sendEvent(i.type, i.context, i.params), "Valid" !== a && e.fireCounter("DeeplinkParserRobloxPlusReferralResolutionFailed"), o = n.data.targetId ? "&referrerId=".concat(n.data.targetId) : "", u = "Valid" === a ? "referralCode=".concat(p).concat(o) : "referralStatus=".concat(a), window.location.href = "".concat(mi.Plus, "?ctx=plus_referral&").concat(u), [2, !0];
+                                                if ("LandingPage" === n.data.linkType) {
+                                                    if (s = mo(n.data.status, p, md.LANDING_PAGE), e.sendEvent(s.type, s.context, s.params), l = "" !== (c = "string" == typeof n.data.targetId ? n.data.targetId.toLowerCase() : "") && "." !== c && ".." !== c && !/[/\\]/.test(c), "Valid" === n.data.status && l || e.fireCounter("DeeplinkParserLandingPageResolutionFailed"), !l) return [2, !1];
+                                                    return d = "Valid" === n.data.status ? "?referrerCode=".concat(p) : "", window.location.href = "".concat(mi.Spotlight, "/").concat(encodeURIComponent(c)).concat(d), [2, !0]
+                                                }
                                                 if ("Invalid" === n.data.status) return [2, !1];
-                                                if (s = mo(n.data.status, p, md.EXPERIENCE_V2), e.sendEvent(s.type, s.context, s.params), !("Experience" === n.data.linkType && n.data.targetId)) return [3, 2];
-                                                return c = n.data.customData || "{}", [4, mA(function() {
+                                                if (f = mo(n.data.status, p, md.EXPERIENCE_V2), e.sendEvent(f.type, f.context, f.params), !("Experience" === n.data.linkType && n.data.targetId)) return [3, 2];
+                                                return h = n.data.customData || "{}", [4, mA(function() {
                                                     return e.launchGame(mI(n.data.targetId, n.data.targetId, void 0, void 0, void 0, void 0, {
-                                                        launchData: c
+                                                        launchData: h
                                                     }), ms(n.data.targetId, p, n.data.status))
                                                 })];
                                             case 1:
-                                                return v.sent(), window.location.href = "".concat(mi.Games, "/").concat(n.data.targetId), [3, 3];
+                                                return b.sent(), window.location.href = "".concat(mi.Games, "/").concat(n.data.targetId), [3, 3];
                                             case 2:
                                                 if (("StudioEdit" === n.data.linkType || "StudioTeamTest" === n.data.linkType) && n.data.targetId) return [2, e.getUniverseIdFromPlaceId(n.data.targetId).then(function(t) {
                                                     var a = t.toString();
@@ -26610,13 +26615,13 @@ function() {
                                                 })];
                                                 if (("UserTrustedConnection" === n.data.linkType || "StudioTrustedConnection" === n.data.linkType) && n.data.targetId) {
                                                     if (!to(n.data.targetId)) return [2, !1];
-                                                    l = "UserTrustedConnection" === n.data.linkType ? md.USER_TRUSTED_CONNECTION : md.STUDIO_TRUSTED_CONNECTION, d = mo(n.data.status, p, l), e.sendEvent(d.type, d.context, d.params), l === md.USER_TRUSTED_CONNECTION && (window.location.href = t.url), window.location.href = "".concat(mi.Users, "/").concat(n.data.targetId).concat(mi.Profile, "?trustedFriendLinkCode=").concat(p)
-                                                } else if ("Moments" === n.data.linkType && n.data.targetId) f = mo(n.data.status, p, md.MOMENTS), e.sendEvent(f.type, f.context, f.params), window.location.href = t.url;
+                                                    v = "UserTrustedConnection" === n.data.linkType ? md.USER_TRUSTED_CONNECTION : md.STUDIO_TRUSTED_CONNECTION, m = mo(n.data.status, p, v), e.sendEvent(m.type, m.context, m.params), v === md.USER_TRUSTED_CONNECTION && (window.location.href = t.url), window.location.href = "".concat(mi.Users, "/").concat(n.data.targetId).concat(mi.Profile, "?trustedFriendLinkCode=").concat(p)
+                                                } else if ("Moments" === n.data.linkType && n.data.targetId) y = mo(n.data.status, p, md.MOMENTS), e.sendEvent(y.type, y.context, y.params), window.location.href = t.url;
                                                 else if ("SchoolInvite" === n.data.linkType) {
-                                                    if (h = mo(n.data.status, p, md.SCHOOL_INVITE), e.sendEvent(h.type, h.context, h.params), "Valid" !== n.data.status) return e.fireCounter("DeeplinkParserSchoolInviteResolutionFailed"), [2, !1];
+                                                    if (g = mo(n.data.status, p, md.SCHOOL_INVITE), e.sendEvent(g.type, g.context, g.params), "Valid" !== n.data.status) return e.fireCounter("DeeplinkParserSchoolInviteResolutionFailed"), [2, !1];
                                                     e.startDeepLinkFlow(t.url) || (window.location.href = t.url)
                                                 }
-                                                v.label = 3;
+                                                b.label = 3;
                                             case 3:
                                                 return [2, !0]
                                         }
@@ -26856,17 +26861,23 @@ function() {
                         var M = e.getDeviceMeta();
                         if ((null == M ? void 0 : M.isDesktop) && e.startDeepLinkFlow(t.url)) return Promise.resolve(!0);
                         s = t.url
+                    } else if (a === mt.Takeover) {
+                        if (r.page) {
+                            var z = e.getDeviceMeta();
+                            if ((null == z ? void 0 : z.isDesktop) && e.startDeepLinkFlow(t.url)) return Promise.resolve(!0);
+                            s = t.url
+                        }
                     } else if (a === mt.AmpWizard) s = t.url;
                     else if (a === mt.PlusUpsell) s = t.url;
                     else if (a === mt.PlusReferralDashboard) s = t.url;
                     else if (a === mt.PlusOnboarding) s = t.url;
                     else if (a === mt.PlusSubscribe) {
-                        var z = eW.new((0, eo._)("PlusReferralLandingSheet" === r.surface ? [
+                        var V = eW.new((0, eo._)("PlusReferralLandingSheet" === r.surface ? [
                             ["ctx", "plus_referral"]
                         ] : []).concat((0, eo._)(r.referrer_id ? [
                             ["referrerId", r.referrer_id]
                         ] : []))).toString();
-                        s = z ? "".concat(mi.Plus, "?").concat(z) : mi.Plus
+                        s = V ? "".concat(mi.Plus, "?").concat(V) : mi.Plus
                     }
                     return s ? window.location.href = s : e.fireCounter("DeeplinkParserNavigationFailed"), Promise.resolve(!!s)
                 },
@@ -27275,7 +27286,7 @@ function() {
                 m5 = function(e, t, n, r) {
                     u$(e, t, void 0, n, r)
                 },
-                m9 = function(e, t, n, r, a, i, o, u) {
+                m9 = function(e, t, n, r, a, i, o, u, s) {
                     return {
                         rootPlaceId: e,
                         placeId: t,
@@ -27284,7 +27295,8 @@ function() {
                         privateServerLinkCode: a,
                         referredByPlayerId: i,
                         joinData: o,
-                        isEarlyTesting: u
+                        isEarlyTesting: u,
+                        showedMaturityRating: s
                     }
                 },
                 m8 = function(e, t, n) {
@@ -27299,8 +27311,9 @@ function() {
                             c = e.joinData,
                             l = e.privateServerLinkCode,
                             d = e.referredByPlayerId,
-                            f = e.isEarlyTesting;
-                        return null == o ? void 0 : o === i && u ? (t.properties.gameInstanceId = u, m6(t), m5(t.gamePlayIntentEventCtx, i, a, n), r.joinGameInstance(o, u, !0, !0, a, t.gamePlayIntentEventCtx, d, null == c ? void 0 : c.getPlayOnWeb)) : i && s ? (t.properties.playerId = s, m6(t), m5(t.gamePlayIntentEventCtx, i, a, n), r.followPlayerIntoGame(s, a, t.gamePlayIntentEventCtx)) : l ? (m6(t), m5(t.gamePlayIntentEventCtx, o, a, n), r.joinPrivateGame(o, null, l, a, t.gamePlayIntentEventCtx, null == c ? void 0 : c.getPlayOnWeb)) : (m6(t), m5(t.gamePlayIntentEventCtx, o, a, n), r.joinMultiplayerGame(o, !0, !1, a, t.gamePlayIntentEventCtx, c, d, f))
+                            f = e.isEarlyTesting,
+                            h = e.showedMaturityRating;
+                        return null == o ? void 0 : o === i && u ? (t.properties.gameInstanceId = u, m6(t), m5(t.gamePlayIntentEventCtx, i, a, n), r.joinGameInstance(o, u, !0, !0, a, t.gamePlayIntentEventCtx, d, null == c ? void 0 : c.getPlayOnWeb, null == c ? void 0 : c.offersDownload)) : i && s ? (t.properties.playerId = s, m6(t), m5(t.gamePlayIntentEventCtx, i, a, n), r.followPlayerIntoGame(s, a, t.gamePlayIntentEventCtx)) : l ? (m6(t), m5(t.gamePlayIntentEventCtx, o, a, n), r.joinPrivateGame(o, null, l, a, t.gamePlayIntentEventCtx, null == c ? void 0 : c.getPlayOnWeb, null == c ? void 0 : c.offersDownload)) : (m6(t), m5(t.gamePlayIntentEventCtx, o, a, n), r.joinMultiplayerGame(o, !0, !1, a, t.gamePlayIntentEventCtx, c, d, f, h))
                     }
                 },
                 m7 = function(e, t, n) {
@@ -29903,7 +29916,7 @@ function() {
                                 case 2:
                                     if (su(n = s.sent())) return d5(n.left), [2, null];
                                     return [4, g7(function() {
-                                        return dZ(n.right.publicKey)
+                                        return dX(n.right.publicKey)
                                     }, function(e) {
                                         return e
                                     })()];
@@ -29911,7 +29924,7 @@ function() {
                                     if (su(r = s.sent())) return d5({
                                         message: "ExportClientKeyFailed"
                                     }), [2, null];
-                                    return a = Math.floor(Date.now() / 1e3), i = [r.right, a, t.right].join("|"), [4, dK(n.right.privateKey, i)];
+                                    return a = Math.floor(Date.now() / 1e3), i = [r.right, a, t.right].join("|"), [4, dZ(n.right.privateKey, i)];
                                 case 4:
                                     return o = s.sent(), u = {
                                         clientPublicKey: r.right,
@@ -30720,7 +30733,7 @@ function() {
                     requireWebgpuRenders: !0
                 },
                 _X = function(e, t) {
-                    return t.minDeviceMemoryGiB > 0 && (null != e ? e : 0) < t.minDeviceMemoryGiB
+                    return null != e && e < t.minDeviceMemoryGiB
                 },
                 _$ = function(e, t) {
                     var n = [];
@@ -34126,9 +34139,9 @@ function() {
                     isSupportedByGrasshopper: TC
                 }),
                 TL = "Generic Challenge:";
-            (Rc = Tg || (Tg = {})).assertEqual = function(e) {}, Rc.assertIs = function(e) {}, Rc.assertNever = function(e) {
+            (Rf = Tg || (Tg = {})).assertEqual = function(e) {}, Rf.assertIs = function(e) {}, Rf.assertNever = function(e) {
                 throw Error()
-            }, Rc.arrayToEnum = function(e) {
+            }, Rf.arrayToEnum = function(e) {
                 var t = {},
                     n = !0,
                     r = !1,
@@ -34148,8 +34161,8 @@ function() {
                     }
                 }
                 return t
-            }, Rc.getValidEnumValues = function(e) {
-                var t = Rc.objectKeys(e).filter(function(t) {
+            }, Rf.getValidEnumValues = function(e) {
+                var t = Rf.objectKeys(e).filter(function(t) {
                         return "number" != typeof e[e[t]]
                     }),
                     n = {},
@@ -34170,18 +34183,18 @@ function() {
                         if (a) throw i
                     }
                 }
-                return Rc.objectValues(n)
-            }, Rc.objectValues = function(e) {
-                return Rc.objectKeys(e).map(function(t) {
+                return Rf.objectValues(n)
+            }, Rf.objectValues = function(e) {
+                return Rf.objectKeys(e).map(function(t) {
                     return e[t]
                 })
-            }, Rc.objectKeys = "function" == typeof Object.keys ? function(e) {
+            }, Rf.objectKeys = "function" == typeof Object.keys ? function(e) {
                 return Object.keys(e)
             } : function(e) {
                 var t = [];
                 for (var n in e) Object.prototype.hasOwnProperty.call(e, n) && t.push(n);
                 return t
-            }, Rc.find = function(e, t) {
+            }, Rf.find = function(e, t) {
                 var n = !0,
                     r = !1,
                     a = void 0;
@@ -34199,16 +34212,16 @@ function() {
                         if (r) throw a
                     }
                 }
-            }, Rc.isInteger = "function" == typeof Number.isInteger ? function(e) {
+            }, Rf.isInteger = "function" == typeof Number.isInteger ? function(e) {
                 return Number.isInteger(e)
             } : function(e) {
                 return "number" == typeof e && Number.isFinite(e) && Math.floor(e) === e
-            }, Rc.joinValues = function(e) {
+            }, Rf.joinValues = function(e) {
                 var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : " | ";
                 return e.map(function(e) {
                     return "string" == typeof e ? "'".concat(e, "'") : e
                 }).join(t)
-            }, Rc.jsonStringifyReplacer = function(e, t) {
+            }, Rf.jsonStringifyReplacer = function(e, t) {
                 return "bigint" == (void 0 === t ? "undefined" : (0, eC._)(t)) ? t.toString() : t
             }, (Tb || (Tb = {})).mergeShapes = function(e, t) {
                 return ei({}, e, t)
@@ -34602,11 +34615,11 @@ function() {
                 TK = function(e) {
                     return "u" > typeof Promise && (0, er._)(e, Promise)
                 };
-            (Rl = Rf || (Rf = {})).errToObj = function(e) {
+            (Rh = Rv || (Rv = {})).errToObj = function(e) {
                 return "string" == typeof e ? {
                     message: e
                 } : e || {}
-            }, Rl.toString = function(e) {
+            }, Rh.toString = function(e) {
                 return "string" == typeof e ? e : null == e ? void 0 : e.message
             };
             var TZ = function() {
@@ -34870,7 +34883,7 @@ function() {
                         value: function(e) {
                             return new Ax({
                                 schema: this,
-                                typeName: Rp.ZodEffects,
+                                typeName: Ry.ZodEffects,
                                 effect: {
                                     type: "refinement",
                                     refinement: e
@@ -34922,7 +34935,7 @@ function() {
                         value: function(e) {
                             return new Ax(eN(ei({}, T$(this._def)), {
                                 schema: this,
-                                typeName: Rp.ZodEffects,
+                                typeName: Ry.ZodEffects,
                                 effect: {
                                     type: "transform",
                                     transform: e
@@ -34937,14 +34950,14 @@ function() {
                                 defaultValue: "function" == typeof e ? e : function() {
                                     return e
                                 },
-                                typeName: Rp.ZodDefault
+                                typeName: Ry.ZodDefault
                             }))
                         }
                     }, {
                         key: "brand",
                         value: function() {
                             return new AN(ei({
-                                typeName: Rp.ZodBranded,
+                                typeName: Ry.ZodBranded,
                                 type: this
                             }, T$(this._def)))
                         }
@@ -34956,7 +34969,7 @@ function() {
                                 catchValue: "function" == typeof e ? e : function() {
                                     return e
                                 },
-                                typeName: Rp.ZodCatch
+                                typeName: Ry.ZodCatch
                             }))
                         }
                     }, {
@@ -35070,7 +35083,7 @@ function() {
                                     code: TN.invalid_string,
                                     message: h.message
                                 }), n.dirty());
-                                else if ("emoji" === h.kind) Rh || (Rh = RegExp("^([\\u00A9\\u00AE\\u203C\\u2049\\u2122\\u2139\\u2194-\\u2199\\u21A9-\\u21AA\\u231A-\\u231B\\u2328\\u23CF\\u23E9-\\u23F3\\u23F8-\\u23FA\\u24C2\\u25AA-\\u25AB\\u25B6\\u25C0\\u25FB-\\u25FE\\u2600-\\u2604\\u260E\\u2611\\u2614-\\u2615\\u2618\\u261D\\u2620\\u2622-\\u2623\\u2626\\u262A\\u262E-\\u262F\\u2638-\\u263A\\u2640\\u2642\\u2648-\\u2653\\u265F-\\u2660\\u2663\\u2665-\\u2666\\u2668\\u267B\\u267E-\\u267F\\u2692-\\u2697\\u2699\\u269B-\\u269C\\u26A0-\\u26A1\\u26A7\\u26AA-\\u26AB\\u26B0-\\u26B1\\u26BD-\\u26BE\\u26C4-\\u26C5\\u26C8\\u26CE-\\u26CF\\u26D1\\u26D3-\\u26D4\\u26E9-\\u26EA\\u26F0-\\u26F5\\u26F7-\\u26FA\\u26FD\\u2702\\u2705\\u2708-\\u270D\\u270F\\u2712\\u2714\\u2716\\u271D\\u2721\\u2728\\u2733-\\u2734\\u2744\\u2747\\u274C\\u274E\\u2753-\\u2755\\u2757\\u2763-\\u2764\\u2795-\\u2797\\u27A1\\u27B0\\u27BF\\u2934-\\u2935\\u2B05-\\u2B07\\u2B1B-\\u2B1C\\u2B50\\u2B55\\u3030\\u303D\\u3297\\u3299\\u{1F004}\\u{1F02C}-\\u{1F02F}\\u{1F094}-\\u{1F09F}\\u{1F0AF}-\\u{1F0B0}\\u{1F0C0}\\u{1F0CF}-\\u{1F0D0}\\u{1F0F6}-\\u{1F0FF}\\u{1F170}-\\u{1F171}\\u{1F17E}-\\u{1F17F}\\u{1F18E}\\u{1F191}-\\u{1F19A}\\u{1F1AE}-\\u{1F1E5}\\u{1F201}-\\u{1F20F}\\u{1F21A}\\u{1F22F}\\u{1F232}-\\u{1F23A}\\u{1F23C}-\\u{1F23F}\\u{1F249}-\\u{1F25F}\\u{1F266}-\\u{1F321}\\u{1F324}-\\u{1F393}\\u{1F396}-\\u{1F397}\\u{1F399}-\\u{1F39B}\\u{1F39E}-\\u{1F3F0}\\u{1F3F3}-\\u{1F3F5}\\u{1F3F7}-\\u{1F3FA}\\u{1F400}-\\u{1F4FD}\\u{1F4FF}-\\u{1F53D}\\u{1F549}-\\u{1F54E}\\u{1F550}-\\u{1F567}\\u{1F56F}-\\u{1F570}\\u{1F573}-\\u{1F57A}\\u{1F587}\\u{1F58A}-\\u{1F58D}\\u{1F590}\\u{1F595}-\\u{1F596}\\u{1F5A4}-\\u{1F5A5}\\u{1F5A8}\\u{1F5B1}-\\u{1F5B2}\\u{1F5BC}\\u{1F5C2}-\\u{1F5C4}\\u{1F5D1}-\\u{1F5D3}\\u{1F5DC}-\\u{1F5DE}\\u{1F5E1}\\u{1F5E3}\\u{1F5E8}\\u{1F5EF}\\u{1F5F3}\\u{1F5FA}-\\u{1F64F}\\u{1F680}-\\u{1F6C5}\\u{1F6CB}-\\u{1F6D2}\\u{1F6D5}-\\u{1F6E5}\\u{1F6E9}\\u{1F6EB}-\\u{1F6F0}\\u{1F6F3}-\\u{1F6FF}\\u{1F7DA}-\\u{1F7FF}\\u{1F80C}-\\u{1F80F}\\u{1F848}-\\u{1F84F}\\u{1F85A}-\\u{1F85F}\\u{1F888}-\\u{1F88F}\\u{1F8AE}-\\u{1F8AF}\\u{1F8BC}-\\u{1F8BF}\\u{1F8C2}-\\u{1F8CF}\\u{1F8D9}-\\u{1F8FF}\\u{1F90C}-\\u{1F93A}\\u{1F93C}-\\u{1F945}\\u{1F947}-\\u{1F9FF}\\u{1FA58}-\\u{1FA5F}\\u{1FA6E}-\\u{1FAFF}\\u{1FC00}-\\u{1FFFD}]|[\\u0023\\u002A\\u0030-\\u0039\\u200D\\u20E3\\uFE0F\\u{1F1E6}-\\u{1F1FF}\\u{1F3FB}-\\u{1F3FF}\\u{1F9B0}-\\u{1F9B3}\\u{E0020}-\\u{E007F}])+$", "u")), Rh.test(e.data) || (o = this._getOrReturnCtx(e, o), Tj(o, {
+                                else if ("emoji" === h.kind) Rm || (Rm = RegExp("^([\\u00A9\\u00AE\\u203C\\u2049\\u2122\\u2139\\u2194-\\u2199\\u21A9-\\u21AA\\u231A-\\u231B\\u2328\\u23CF\\u23E9-\\u23F3\\u23F8-\\u23FA\\u24C2\\u25AA-\\u25AB\\u25B6\\u25C0\\u25FB-\\u25FE\\u2600-\\u2604\\u260E\\u2611\\u2614-\\u2615\\u2618\\u261D\\u2620\\u2622-\\u2623\\u2626\\u262A\\u262E-\\u262F\\u2638-\\u263A\\u2640\\u2642\\u2648-\\u2653\\u265F-\\u2660\\u2663\\u2665-\\u2666\\u2668\\u267B\\u267E-\\u267F\\u2692-\\u2697\\u2699\\u269B-\\u269C\\u26A0-\\u26A1\\u26A7\\u26AA-\\u26AB\\u26B0-\\u26B1\\u26BD-\\u26BE\\u26C4-\\u26C5\\u26C8\\u26CE-\\u26CF\\u26D1\\u26D3-\\u26D4\\u26E9-\\u26EA\\u26F0-\\u26F5\\u26F7-\\u26FA\\u26FD\\u2702\\u2705\\u2708-\\u270D\\u270F\\u2712\\u2714\\u2716\\u271D\\u2721\\u2728\\u2733-\\u2734\\u2744\\u2747\\u274C\\u274E\\u2753-\\u2755\\u2757\\u2763-\\u2764\\u2795-\\u2797\\u27A1\\u27B0\\u27BF\\u2934-\\u2935\\u2B05-\\u2B07\\u2B1B-\\u2B1C\\u2B50\\u2B55\\u3030\\u303D\\u3297\\u3299\\u{1F004}\\u{1F02C}-\\u{1F02F}\\u{1F094}-\\u{1F09F}\\u{1F0AF}-\\u{1F0B0}\\u{1F0C0}\\u{1F0CF}-\\u{1F0D0}\\u{1F0F6}-\\u{1F0FF}\\u{1F170}-\\u{1F171}\\u{1F17E}-\\u{1F17F}\\u{1F18E}\\u{1F191}-\\u{1F19A}\\u{1F1AE}-\\u{1F1E5}\\u{1F201}-\\u{1F20F}\\u{1F21A}\\u{1F22F}\\u{1F232}-\\u{1F23A}\\u{1F23C}-\\u{1F23F}\\u{1F249}-\\u{1F25F}\\u{1F266}-\\u{1F321}\\u{1F324}-\\u{1F393}\\u{1F396}-\\u{1F397}\\u{1F399}-\\u{1F39B}\\u{1F39E}-\\u{1F3F0}\\u{1F3F3}-\\u{1F3F5}\\u{1F3F7}-\\u{1F3FA}\\u{1F400}-\\u{1F4FD}\\u{1F4FF}-\\u{1F53D}\\u{1F549}-\\u{1F54E}\\u{1F550}-\\u{1F567}\\u{1F56F}-\\u{1F570}\\u{1F573}-\\u{1F57A}\\u{1F587}\\u{1F58A}-\\u{1F58D}\\u{1F590}\\u{1F595}-\\u{1F596}\\u{1F5A4}-\\u{1F5A5}\\u{1F5A8}\\u{1F5B1}-\\u{1F5B2}\\u{1F5BC}\\u{1F5C2}-\\u{1F5C4}\\u{1F5D1}-\\u{1F5D3}\\u{1F5DC}-\\u{1F5DE}\\u{1F5E1}\\u{1F5E3}\\u{1F5E8}\\u{1F5EF}\\u{1F5F3}\\u{1F5FA}-\\u{1F64F}\\u{1F680}-\\u{1F6C5}\\u{1F6CB}-\\u{1F6D2}\\u{1F6D5}-\\u{1F6E5}\\u{1F6E9}\\u{1F6EB}-\\u{1F6F0}\\u{1F6F3}-\\u{1F6FF}\\u{1F7DA}-\\u{1F7FF}\\u{1F80C}-\\u{1F80F}\\u{1F848}-\\u{1F84F}\\u{1F85A}-\\u{1F85F}\\u{1F888}-\\u{1F88F}\\u{1F8AE}-\\u{1F8AF}\\u{1F8BC}-\\u{1F8BF}\\u{1F8C2}-\\u{1F8CF}\\u{1F8D9}-\\u{1F8FF}\\u{1F90C}-\\u{1F93A}\\u{1F93C}-\\u{1F945}\\u{1F947}-\\u{1F9FF}\\u{1FA58}-\\u{1FA5F}\\u{1FA6E}-\\u{1FAFF}\\u{1FC00}-\\u{1FFFD}]|[\\u0023\\u002A\\u0030-\\u0039\\u200D\\u20E3\\uFE0F\\u{1F1E6}-\\u{1F1FF}\\u{1F3FB}-\\u{1F3FF}\\u{1F9B0}-\\u{1F9B3}\\u{E0020}-\\u{E007F}])+$", "u")), Rm.test(e.data) || (o = this._getOrReturnCtx(e, o), Tj(o, {
                                     validation: "emoji",
                                     code: TN.invalid_string,
                                     message: h.message
@@ -35205,7 +35218,7 @@ function() {
                         }, ei({
                             validation: t,
                             code: TN.invalid_string
-                        }, Rf.errToObj(n)))
+                        }, Rv.errToObj(n)))
                     }
                 }, {
                     key: "_addCheck",
@@ -35219,91 +35232,91 @@ function() {
                     value: function(e) {
                         return this._addCheck(ei({
                             kind: "email"
-                        }, Rf.errToObj(e)))
+                        }, Rv.errToObj(e)))
                     }
                 }, {
                     key: "url",
                     value: function(e) {
                         return this._addCheck(ei({
                             kind: "url"
-                        }, Rf.errToObj(e)))
+                        }, Rv.errToObj(e)))
                     }
                 }, {
                     key: "emoji",
                     value: function(e) {
                         return this._addCheck(ei({
                             kind: "emoji"
-                        }, Rf.errToObj(e)))
+                        }, Rv.errToObj(e)))
                     }
                 }, {
                     key: "uuid",
                     value: function(e) {
                         return this._addCheck(ei({
                             kind: "uuid"
-                        }, Rf.errToObj(e)))
+                        }, Rv.errToObj(e)))
                     }
                 }, {
                     key: "nanoid",
                     value: function(e) {
                         return this._addCheck(ei({
                             kind: "nanoid"
-                        }, Rf.errToObj(e)))
+                        }, Rv.errToObj(e)))
                     }
                 }, {
                     key: "cuid",
                     value: function(e) {
                         return this._addCheck(ei({
                             kind: "cuid"
-                        }, Rf.errToObj(e)))
+                        }, Rv.errToObj(e)))
                     }
                 }, {
                     key: "cuid2",
                     value: function(e) {
                         return this._addCheck(ei({
                             kind: "cuid2"
-                        }, Rf.errToObj(e)))
+                        }, Rv.errToObj(e)))
                     }
                 }, {
                     key: "ulid",
                     value: function(e) {
                         return this._addCheck(ei({
                             kind: "ulid"
-                        }, Rf.errToObj(e)))
+                        }, Rv.errToObj(e)))
                     }
                 }, {
                     key: "base64",
                     value: function(e) {
                         return this._addCheck(ei({
                             kind: "base64"
-                        }, Rf.errToObj(e)))
+                        }, Rv.errToObj(e)))
                     }
                 }, {
                     key: "base64url",
                     value: function(e) {
                         return this._addCheck(ei({
                             kind: "base64url"
-                        }, Rf.errToObj(e)))
+                        }, Rv.errToObj(e)))
                     }
                 }, {
                     key: "jwt",
                     value: function(e) {
                         return this._addCheck(ei({
                             kind: "jwt"
-                        }, Rf.errToObj(e)))
+                        }, Rv.errToObj(e)))
                     }
                 }, {
                     key: "ip",
                     value: function(e) {
                         return this._addCheck(ei({
                             kind: "ip"
-                        }, Rf.errToObj(e)))
+                        }, Rv.errToObj(e)))
                     }
                 }, {
                     key: "cidr",
                     value: function(e) {
                         return this._addCheck(ei({
                             kind: "cidr"
-                        }, Rf.errToObj(e)))
+                        }, Rv.errToObj(e)))
                     }
                 }, {
                     key: "datetime",
@@ -35320,7 +35333,7 @@ function() {
                             precision: void 0 === (null == e ? void 0 : e.precision) ? null : null == e ? void 0 : e.precision,
                             offset: null != (t = null == e ? void 0 : e.offset) && t,
                             local: null != (n = null == e ? void 0 : e.local) && n
-                        }, Rf.errToObj(null == e ? void 0 : e.message)))
+                        }, Rv.errToObj(null == e ? void 0 : e.message)))
                     }
                 }, {
                     key: "date",
@@ -35340,14 +35353,14 @@ function() {
                         }) : this._addCheck(ei({
                             kind: "time",
                             precision: void 0 === (null == e ? void 0 : e.precision) ? null : null == e ? void 0 : e.precision
-                        }, Rf.errToObj(null == e ? void 0 : e.message)))
+                        }, Rv.errToObj(null == e ? void 0 : e.message)))
                     }
                 }, {
                     key: "duration",
                     value: function(e) {
                         return this._addCheck(ei({
                             kind: "duration"
-                        }, Rf.errToObj(e)))
+                        }, Rv.errToObj(e)))
                     }
                 }, {
                     key: "regex",
@@ -35355,7 +35368,7 @@ function() {
                         return this._addCheck(ei({
                             kind: "regex",
                             regex: e
-                        }, Rf.errToObj(t)))
+                        }, Rv.errToObj(t)))
                     }
                 }, {
                     key: "includes",
@@ -35364,7 +35377,7 @@ function() {
                             kind: "includes",
                             value: e,
                             position: null == t ? void 0 : t.position
-                        }, Rf.errToObj(null == t ? void 0 : t.message)))
+                        }, Rv.errToObj(null == t ? void 0 : t.message)))
                     }
                 }, {
                     key: "startsWith",
@@ -35372,7 +35385,7 @@ function() {
                         return this._addCheck(ei({
                             kind: "startsWith",
                             value: e
-                        }, Rf.errToObj(t)))
+                        }, Rv.errToObj(t)))
                     }
                 }, {
                     key: "endsWith",
@@ -35380,7 +35393,7 @@ function() {
                         return this._addCheck(ei({
                             kind: "endsWith",
                             value: e
-                        }, Rf.errToObj(t)))
+                        }, Rv.errToObj(t)))
                     }
                 }, {
                     key: "min",
@@ -35388,7 +35401,7 @@ function() {
                         return this._addCheck(ei({
                             kind: "min",
                             value: e
-                        }, Rf.errToObj(t)))
+                        }, Rv.errToObj(t)))
                     }
                 }, {
                     key: "max",
@@ -35396,7 +35409,7 @@ function() {
                         return this._addCheck(ei({
                             kind: "max",
                             value: e
-                        }, Rf.errToObj(t)))
+                        }, Rv.errToObj(t)))
                     }
                 }, {
                     key: "length",
@@ -35404,12 +35417,12 @@ function() {
                         return this._addCheck(ei({
                             kind: "length",
                             value: e
-                        }, Rf.errToObj(t)))
+                        }, Rv.errToObj(t)))
                     }
                 }, {
                     key: "nonempty",
                     value: function(e) {
-                        return this.min(1, Rf.errToObj(e))
+                        return this.min(1, Rv.errToObj(e))
                     }
                 }, {
                     key: "trim",
@@ -35602,7 +35615,7 @@ function() {
                 var t;
                 return new Ai(ei({
                     checks: [],
-                    typeName: Rp.ZodString,
+                    typeName: Ry.ZodString,
                     coerce: null != (t = null == e ? void 0 : e.coerce) && t
                 }, T$(e)))
             };
@@ -35679,22 +35692,22 @@ function() {
                 }, {
                     key: "gte",
                     value: function(e, t) {
-                        return this.setLimit("min", e, !0, Rf.toString(t))
+                        return this.setLimit("min", e, !0, Rv.toString(t))
                     }
                 }, {
                     key: "gt",
                     value: function(e, t) {
-                        return this.setLimit("min", e, !1, Rf.toString(t))
+                        return this.setLimit("min", e, !1, Rv.toString(t))
                     }
                 }, {
                     key: "lte",
                     value: function(e, t) {
-                        return this.setLimit("max", e, !0, Rf.toString(t))
+                        return this.setLimit("max", e, !0, Rv.toString(t))
                     }
                 }, {
                     key: "lt",
                     value: function(e, t) {
-                        return this.setLimit("max", e, !1, Rf.toString(t))
+                        return this.setLimit("max", e, !1, Rv.toString(t))
                     }
                 }, {
                     key: "setLimit",
@@ -35704,7 +35717,7 @@ function() {
                                 kind: e,
                                 value: n,
                                 inclusive: r,
-                                message: Rf.toString(a)
+                                message: Rv.toString(a)
                             }])
                         }))
                     }
@@ -35720,7 +35733,7 @@ function() {
                     value: function(e) {
                         return this._addCheck({
                             kind: "int",
-                            message: Rf.toString(e)
+                            message: Rv.toString(e)
                         })
                     }
                 }, {
@@ -35730,7 +35743,7 @@ function() {
                             kind: "min",
                             value: 0,
                             inclusive: !1,
-                            message: Rf.toString(e)
+                            message: Rv.toString(e)
                         })
                     }
                 }, {
@@ -35740,7 +35753,7 @@ function() {
                             kind: "max",
                             value: 0,
                             inclusive: !1,
-                            message: Rf.toString(e)
+                            message: Rv.toString(e)
                         })
                     }
                 }, {
@@ -35750,7 +35763,7 @@ function() {
                             kind: "max",
                             value: 0,
                             inclusive: !0,
-                            message: Rf.toString(e)
+                            message: Rv.toString(e)
                         })
                     }
                 }, {
@@ -35760,7 +35773,7 @@ function() {
                             kind: "min",
                             value: 0,
                             inclusive: !0,
-                            message: Rf.toString(e)
+                            message: Rv.toString(e)
                         })
                     }
                 }, {
@@ -35769,7 +35782,7 @@ function() {
                         return this._addCheck({
                             kind: "multipleOf",
                             value: e,
-                            message: Rf.toString(t)
+                            message: Rv.toString(t)
                         })
                     }
                 }, {
@@ -35777,7 +35790,7 @@ function() {
                     value: function(e) {
                         return this._addCheck({
                             kind: "finite",
-                            message: Rf.toString(e)
+                            message: Rv.toString(e)
                         })
                     }
                 }, {
@@ -35787,12 +35800,12 @@ function() {
                             kind: "min",
                             inclusive: !0,
                             value: Number.MIN_SAFE_INTEGER,
-                            message: Rf.toString(e)
+                            message: Rv.toString(e)
                         })._addCheck({
                             kind: "max",
                             inclusive: !0,
                             value: Number.MAX_SAFE_INTEGER,
-                            message: Rf.toString(e)
+                            message: Rv.toString(e)
                         })
                     }
                 }, {
@@ -35878,7 +35891,7 @@ function() {
             Ao.create = function(e) {
                 return new Ao(ei({
                     checks: [],
-                    typeName: Rp.ZodNumber,
+                    typeName: Ry.ZodNumber,
                     coerce: (null == e ? void 0 : e.coerce) || !1
                 }, T$(e)))
             };
@@ -35948,22 +35961,22 @@ function() {
                 }, {
                     key: "gte",
                     value: function(e, t) {
-                        return this.setLimit("min", e, !0, Rf.toString(t))
+                        return this.setLimit("min", e, !0, Rv.toString(t))
                     }
                 }, {
                     key: "gt",
                     value: function(e, t) {
-                        return this.setLimit("min", e, !1, Rf.toString(t))
+                        return this.setLimit("min", e, !1, Rv.toString(t))
                     }
                 }, {
                     key: "lte",
                     value: function(e, t) {
-                        return this.setLimit("max", e, !0, Rf.toString(t))
+                        return this.setLimit("max", e, !0, Rv.toString(t))
                     }
                 }, {
                     key: "lt",
                     value: function(e, t) {
-                        return this.setLimit("max", e, !1, Rf.toString(t))
+                        return this.setLimit("max", e, !1, Rv.toString(t))
                     }
                 }, {
                     key: "setLimit",
@@ -35973,7 +35986,7 @@ function() {
                                 kind: e,
                                 value: n,
                                 inclusive: r,
-                                message: Rf.toString(a)
+                                message: Rv.toString(a)
                             }])
                         }))
                     }
@@ -35991,7 +36004,7 @@ function() {
                             kind: "min",
                             value: BigInt(0),
                             inclusive: !1,
-                            message: Rf.toString(e)
+                            message: Rv.toString(e)
                         })
                     }
                 }, {
@@ -36001,7 +36014,7 @@ function() {
                             kind: "max",
                             value: BigInt(0),
                             inclusive: !1,
-                            message: Rf.toString(e)
+                            message: Rv.toString(e)
                         })
                     }
                 }, {
@@ -36011,7 +36024,7 @@ function() {
                             kind: "max",
                             value: BigInt(0),
                             inclusive: !0,
-                            message: Rf.toString(e)
+                            message: Rv.toString(e)
                         })
                     }
                 }, {
@@ -36021,7 +36034,7 @@ function() {
                             kind: "min",
                             value: BigInt(0),
                             inclusive: !0,
-                            message: Rf.toString(e)
+                            message: Rv.toString(e)
                         })
                     }
                 }, {
@@ -36030,7 +36043,7 @@ function() {
                         return this._addCheck({
                             kind: "multipleOf",
                             value: e,
-                            message: Rf.toString(t)
+                            message: Rv.toString(t)
                         })
                     }
                 }, {
@@ -36085,7 +36098,7 @@ function() {
                 var t;
                 return new Au(ei({
                     checks: [],
-                    typeName: Rp.ZodBigInt,
+                    typeName: Ry.ZodBigInt,
                     coerce: null != (t = null == e ? void 0 : e.coerce) && t
                 }, T$(e)))
             };
@@ -36110,7 +36123,7 @@ function() {
             }(TJ);
             As.create = function(e) {
                 return new As(ei({
-                    typeName: Rp.ZodBoolean,
+                    typeName: Ry.ZodBoolean,
                     coerce: (null == e ? void 0 : e.coerce) || !1
                 }, T$(e)))
             };
@@ -36182,7 +36195,7 @@ function() {
                         return this._addCheck({
                             kind: "min",
                             value: e.getTime(),
-                            message: Rf.toString(t)
+                            message: Rv.toString(t)
                         })
                     }
                 }, {
@@ -36191,7 +36204,7 @@ function() {
                         return this._addCheck({
                             kind: "max",
                             value: e.getTime(),
-                            message: Rf.toString(t)
+                            message: Rv.toString(t)
                         })
                     }
                 }, {
@@ -36246,7 +36259,7 @@ function() {
                 return new Ac(ei({
                     checks: [],
                     coerce: (null == e ? void 0 : e.coerce) || !1,
-                    typeName: Rp.ZodDate
+                    typeName: Ry.ZodDate
                 }, T$(e)))
             };
             var Al = function(e) {
@@ -36270,7 +36283,7 @@ function() {
             }(TJ);
             Al.create = function(e) {
                 return new Al(ei({
-                    typeName: Rp.ZodSymbol
+                    typeName: Ry.ZodSymbol
                 }, T$(e)))
             };
             var Ad = function(e) {
@@ -36294,7 +36307,7 @@ function() {
             }(TJ);
             Ad.create = function(e) {
                 return new Ad(ei({
-                    typeName: Rp.ZodUndefined
+                    typeName: Ry.ZodUndefined
                 }, T$(e)))
             };
             var Af = function(e) {
@@ -36318,7 +36331,7 @@ function() {
             }(TJ);
             Af.create = function(e) {
                 return new Af(ei({
-                    typeName: Rp.ZodNull
+                    typeName: Ry.ZodNull
                 }, T$(e)))
             };
             var Ah = function(e) {
@@ -36335,7 +36348,7 @@ function() {
             }(TJ);
             Ah.create = function(e) {
                 return new Ah(ei({
-                    typeName: Rp.ZodAny
+                    typeName: Ry.ZodAny
                 }, T$(e)))
             };
             var Ap = function(e) {
@@ -36352,7 +36365,7 @@ function() {
             }(TJ);
             Ap.create = function(e) {
                 return new Ap(ei({
-                    typeName: Rp.ZodUnknown
+                    typeName: Ry.ZodUnknown
                 }, T$(e)))
             };
             var Av = function(e) {
@@ -36373,7 +36386,7 @@ function() {
             }(TJ);
             Av.create = function(e) {
                 return new Av(ei({
-                    typeName: Rp.ZodNever
+                    typeName: Ry.ZodNever
                 }, T$(e)))
             };
             var Am = function(e) {
@@ -36397,7 +36410,7 @@ function() {
             }(TJ);
             Am.create = function(e) {
                 return new Am(ei({
-                    typeName: Rp.ZodVoid
+                    typeName: Ry.ZodVoid
                 }, T$(e)))
             };
             var Ay = function(e) {
@@ -36464,7 +36477,7 @@ function() {
                         return new t(eN(ei({}, this._def), {
                             minLength: {
                                 value: e,
-                                message: Rf.toString(n)
+                                message: Rv.toString(n)
                             }
                         }))
                     }
@@ -36474,7 +36487,7 @@ function() {
                         return new t(eN(ei({}, this._def), {
                             maxLength: {
                                 value: e,
-                                message: Rf.toString(n)
+                                message: Rv.toString(n)
                             }
                         }))
                     }
@@ -36484,7 +36497,7 @@ function() {
                         return new t(eN(ei({}, this._def), {
                             exactLength: {
                                 value: e,
-                                message: Rf.toString(n)
+                                message: Rv.toString(n)
                             }
                         }))
                     }
@@ -36501,7 +36514,7 @@ function() {
                     minLength: null,
                     maxLength: null,
                     exactLength: null,
-                    typeName: Rp.ZodArray
+                    typeName: Ry.ZodArray
                 }, T$(t)))
             };
             var Ag = function(e) {
@@ -36678,13 +36691,13 @@ function() {
                     key: "strict",
                     value: function(e) {
                         var n = this;
-                        return Rf.errToObj, new t(ei(eN(ei({}, this._def), {
+                        return Rv.errToObj, new t(ei(eN(ei({}, this._def), {
                             unknownKeys: "strict"
                         }), void 0 !== e ? {
                             errorMap: function(t, r) {
                                 var a, i, o, u, s = null != (a = null == (o = (u = n._def).errorMap) ? void 0 : o.call(u, t, r).message) ? a : r.defaultError;
                                 return "unrecognized_keys" === t.code ? {
-                                    message: null != (i = Rf.errToObj(e).message) ? i : s
+                                    message: null != (i = Rv.errToObj(e).message) ? i : s
                                 } : {
                                     message: s
                                 }
@@ -36725,7 +36738,7 @@ function() {
                             shape: function() {
                                 return ei({}, n._def.shape(), e._def.shape())
                             },
-                            typeName: Rp.ZodObject
+                            typeName: Ry.ZodObject
                         })
                     }
                 }, {
@@ -36891,7 +36904,7 @@ function() {
                     },
                     unknownKeys: "strip",
                     catchall: Av.create(),
-                    typeName: Rp.ZodObject
+                    typeName: Ry.ZodObject
                 }, T$(t)))
             }, Ag.strictCreate = function(e, t) {
                 return new Ag(ei({
@@ -36900,14 +36913,14 @@ function() {
                     },
                     unknownKeys: "strict",
                     catchall: Av.create(),
-                    typeName: Rp.ZodObject
+                    typeName: Ry.ZodObject
                 }, T$(t)))
             }, Ag.lazycreate = function(e, t) {
                 return new Ag(ei({
                     shape: e,
                     unknownKeys: "strip",
                     catchall: Av.create(),
-                    typeName: Rp.ZodObject
+                    typeName: Ry.ZodObject
                 }, T$(t)))
             };
             var Ab = function(e) {
@@ -37035,7 +37048,7 @@ function() {
             Ab.create = function(e, t) {
                 return new Ab(ei({
                     options: e,
-                    typeName: Rp.ZodUnion
+                    typeName: Ry.ZodUnion
                 }, T$(t)))
             };
             var Aw = function(e) {
@@ -37146,7 +37159,7 @@ function() {
                 return new Aw(ei({
                     left: e,
                     right: t,
-                    typeName: Rp.ZodIntersection
+                    typeName: Ry.ZodIntersection
                 }, T$(n)))
             };
             var A_ = function(e) {
@@ -37207,7 +37220,7 @@ function() {
                 if (!Array.isArray(e)) throw Error("You must pass an array of schemas to z.tuple([ ... ])");
                 return new A_(ei({
                     items: e,
-                    typeName: Rp.ZodTuple,
+                    typeName: Ry.ZodTuple,
                     rest: null
                 }, T$(t)))
             };
@@ -37321,7 +37334,7 @@ function() {
                 return new AS(ei({
                     valueType: t,
                     keyType: e,
-                    typeName: Rp.ZodMap
+                    typeName: Ry.ZodMap
                 }, T$(n)))
             };
             var AE = function(e) {
@@ -37395,7 +37408,7 @@ function() {
                         return new t(eN(ei({}, this._def), {
                             minSize: {
                                 value: e,
-                                message: Rf.toString(n)
+                                message: Rv.toString(n)
                             }
                         }))
                     }
@@ -37405,7 +37418,7 @@ function() {
                         return new t(eN(ei({}, this._def), {
                             maxSize: {
                                 value: e,
-                                message: Rf.toString(n)
+                                message: Rv.toString(n)
                             }
                         }))
                     }
@@ -37426,7 +37439,7 @@ function() {
                     valueType: e,
                     minSize: null,
                     maxSize: null,
-                    typeName: Rp.ZodSet
+                    typeName: Ry.ZodSet
                 }, T$(t)))
             };
             var AI = function(e) {
@@ -37453,7 +37466,7 @@ function() {
             AI.create = function(e, t) {
                 return new AI(ei({
                     getter: e,
-                    typeName: Rp.ZodLazy
+                    typeName: Ry.ZodLazy
                 }, T$(t)))
             };
             var AP = function(e) {
@@ -37487,13 +37500,13 @@ function() {
             function AT(e, t) {
                 return new AA(ei({
                     values: e,
-                    typeName: Rp.ZodEnum
+                    typeName: Ry.ZodEnum
                 }, T$(t)))
             }
             AP.create = function(e, t) {
                 return new AP(ei({
                     value: e,
-                    typeName: Rp.ZodLiteral
+                    typeName: Ry.ZodLiteral
                 }, T$(t)))
             };
             var AA = function(e) {
@@ -37651,7 +37664,7 @@ function() {
             AR.create = function(e, t) {
                 return new AR(ei({
                     values: e,
-                    typeName: Rp.ZodNativeEnum
+                    typeName: Ry.ZodNativeEnum
                 }, T$(t)))
             };
             var Ak = function(e) {
@@ -37684,7 +37697,7 @@ function() {
             Ak.create = function(e, t) {
                 return new Ak(ei({
                     type: e,
-                    typeName: Rp.ZodPromise
+                    typeName: Ry.ZodPromise
                 }, T$(t)))
             };
             var Ax = function(e) {
@@ -37699,7 +37712,7 @@ function() {
                 }, {
                     key: "sourceType",
                     value: function() {
-                        return this._def.schema._def.typeName === Rp.ZodEffects ? this._def.schema.sourceType() : this._def.schema
+                        return this._def.schema._def.typeName === Ry.ZodEffects ? this._def.schema.sourceType() : this._def.schema
                     }
                 }, {
                     key: "_parse",
@@ -37811,7 +37824,7 @@ function() {
             Ax.create = function(e, t, n) {
                 return new Ax(ei({
                     schema: e,
-                    typeName: Rp.ZodEffects,
+                    typeName: Ry.ZodEffects,
                     effect: t
                 }, T$(n)))
             }, Ax.createWithPreprocess = function(e, t, n) {
@@ -37821,7 +37834,7 @@ function() {
                         type: "preprocess",
                         transform: e
                     },
-                    typeName: Rp.ZodEffects
+                    typeName: Ry.ZodEffects
                 }, T$(n)))
             };
             var AC = function(e) {
@@ -37843,7 +37856,7 @@ function() {
             AC.create = function(e, t) {
                 return new AC(ei({
                     innerType: e,
-                    typeName: Rp.ZodOptional
+                    typeName: Ry.ZodOptional
                 }, T$(t)))
             };
             var AO = function(e) {
@@ -37865,7 +37878,7 @@ function() {
             AO.create = function(e, t) {
                 return new AO(ei({
                     innerType: e,
-                    typeName: Rp.ZodNullable
+                    typeName: Ry.ZodNullable
                 }, T$(t)))
             };
             var AL = function(e) {
@@ -37893,7 +37906,7 @@ function() {
             AL.create = function(e, t) {
                 return new AL(ei({
                     innerType: e,
-                    typeName: Rp.ZodDefault,
+                    typeName: Ry.ZodDefault,
                     defaultValue: "function" == typeof t.default ? t.default : function() {
                         return t.default
                     }
@@ -37948,7 +37961,7 @@ function() {
             AG.create = function(e, t) {
                 return new AG(ei({
                     innerType: e,
-                    typeName: Rp.ZodCatch,
+                    typeName: Ry.ZodCatch,
                     catchValue: "function" == typeof t.catch ? t.catch : function() {
                         return t.catch
                     }
@@ -37978,7 +37991,7 @@ function() {
             }(TJ);
             AU.create = function(e) {
                 return new AU(ei({
-                    typeName: Rp.ZodNaN
+                    typeName: Ry.ZodNaN
                 }, T$(e)))
             };
             var AN = function(e) {
@@ -38052,7 +38065,7 @@ function() {
                             return new t({
                                 in: e,
                                 out: n,
-                                typeName: Rp.ZodPipeline
+                                typeName: Ry.ZodPipeline
                             })
                         }
                     }]), t
@@ -38082,9 +38095,9 @@ function() {
             AD.create = function(e, t) {
                 return new AD(ei({
                     innerType: e,
-                    typeName: Rp.ZodReadonly
+                    typeName: Ry.ZodReadonly
                 }, T$(t)))
-            }, Ag.lazycreate, (Rd = Rp || (Rp = {})).ZodString = "ZodString", Rd.ZodNumber = "ZodNumber", Rd.ZodNaN = "ZodNaN", Rd.ZodBigInt = "ZodBigInt", Rd.ZodBoolean = "ZodBoolean", Rd.ZodDate = "ZodDate", Rd.ZodSymbol = "ZodSymbol", Rd.ZodUndefined = "ZodUndefined", Rd.ZodNull = "ZodNull", Rd.ZodAny = "ZodAny", Rd.ZodUnknown = "ZodUnknown", Rd.ZodNever = "ZodNever", Rd.ZodVoid = "ZodVoid", Rd.ZodArray = "ZodArray", Rd.ZodObject = "ZodObject", Rd.ZodUnion = "ZodUnion", Rd.ZodDiscriminatedUnion = "ZodDiscriminatedUnion", Rd.ZodIntersection = "ZodIntersection", Rd.ZodTuple = "ZodTuple", Rd.ZodRecord = "ZodRecord", Rd.ZodMap = "ZodMap", Rd.ZodSet = "ZodSet", Rd.ZodFunction = "ZodFunction", Rd.ZodLazy = "ZodLazy", Rd.ZodLiteral = "ZodLiteral", Rd.ZodEnum = "ZodEnum", Rd.ZodEffects = "ZodEffects", Rd.ZodNativeEnum = "ZodNativeEnum", Rd.ZodOptional = "ZodOptional", Rd.ZodNullable = "ZodNullable", Rd.ZodDefault = "ZodDefault", Rd.ZodCatch = "ZodCatch", Rd.ZodPromise = "ZodPromise", Rd.ZodBranded = "ZodBranded", Rd.ZodPipeline = "ZodPipeline", Rd.ZodReadonly = "ZodReadonly";
+            }, Ag.lazycreate, (Rp = Ry || (Ry = {})).ZodString = "ZodString", Rp.ZodNumber = "ZodNumber", Rp.ZodNaN = "ZodNaN", Rp.ZodBigInt = "ZodBigInt", Rp.ZodBoolean = "ZodBoolean", Rp.ZodDate = "ZodDate", Rp.ZodSymbol = "ZodSymbol", Rp.ZodUndefined = "ZodUndefined", Rp.ZodNull = "ZodNull", Rp.ZodAny = "ZodAny", Rp.ZodUnknown = "ZodUnknown", Rp.ZodNever = "ZodNever", Rp.ZodVoid = "ZodVoid", Rp.ZodArray = "ZodArray", Rp.ZodObject = "ZodObject", Rp.ZodUnion = "ZodUnion", Rp.ZodDiscriminatedUnion = "ZodDiscriminatedUnion", Rp.ZodIntersection = "ZodIntersection", Rp.ZodTuple = "ZodTuple", Rp.ZodRecord = "ZodRecord", Rp.ZodMap = "ZodMap", Rp.ZodSet = "ZodSet", Rp.ZodFunction = "ZodFunction", Rp.ZodLazy = "ZodLazy", Rp.ZodLiteral = "ZodLiteral", Rp.ZodEnum = "ZodEnum", Rp.ZodEffects = "ZodEffects", Rp.ZodNativeEnum = "ZodNativeEnum", Rp.ZodOptional = "ZodOptional", Rp.ZodNullable = "ZodNullable", Rp.ZodDefault = "ZodDefault", Rp.ZodCatch = "ZodCatch", Rp.ZodPromise = "ZodPromise", Rp.ZodBranded = "ZodBranded", Rp.ZodPipeline = "ZodPipeline", Rp.ZodReadonly = "ZodReadonly";
             var Aj = Ai.create,
                 AB = As.create;
             Av.create;
@@ -38108,7 +38121,7 @@ function() {
                     scriptIdentifiers: Az(Aq(Aj())),
                     btid: Az(Aj())
                 }).and(AV),
-                AH = ((Rv = {})[PB.UNKNOWN] = AM({}), Rv[PB.CHEF] = AW, Rv),
+                AH = ((Rg = {})[PB.UNKNOWN] = AM({}), Rg[PB.CHEF] = AW, Rg),
                 AK = function(e, t, n) {
                     if ("" === e || "" === n || "" === t) return PQ;
                     var r = Ts.pipe(function(e) {
@@ -38491,116 +38504,130 @@ function() {
                         return null
                     }
                 },
-                A1 = function(e) {
-                    return e > 0 && e <= Number.MAX_SAFE_INTEGER ? ej(e.toString()) : null
+                A1 = function() {
+                    return "function" == typeof BigInt
                 },
                 A2 = function(e) {
-                    var t = AY(e);
-                    return null == t ? null : A1(t)
+                    return Number.isSafeInteger(e) && e > 0 ? ej(e.toString()) : null
                 },
                 A4 = function(e) {
-                    var t = A0(e);
-                    return null == t ? null : A1(t)
+                    return e > 0 && e <= Number.MAX_SAFE_INTEGER ? ej(e.toString()) : null
                 },
-                A3 = "blackbird",
+                A3 = function(e) {
+                    if (!A1()) return A2(e);
+                    var t = AY(e);
+                    return null == t ? null : A4(t)
+                },
                 A6 = function(e) {
-                    var t, n, r, a, i = null != (t = e.userid) ? t : e.user,
-                        o = null == i ? void 0 : null != (n = A4(i)) ? n : void 0;
-                    if ("string" == typeof o) return {
-                        isAuthenticated: !0,
-                        id: o,
-                        userName: null != (r = e.name) ? r : e.userName,
-                        displayName: null != (a = e.displayname) ? a : e.userDisplayName,
-                        isPremiumUser: "true" === e.ispremiumuser || "true" === e.userIsPremium,
-                        membership: e.membership === A3 || e.userMembership === A3 ? A3 : void 0,
-                        isVerified: "true" === e.hasverifiedbadge || "true" === e.userHasVerifiedBadge,
-                        isUnder13: "true" === e.isunder13 || "AgeUnder13" === e.userAgeBracket
+                    if (!A1()) {
+                        var t = e.trim(),
+                            n = /^\d+$/.test(t) ? to(t) : null;
+                        return null == n ? null : A2(n)
                     }
+                    var r = A0(e);
+                    return null == r ? null : A4(r)
                 },
-                A5 = function() {
-                    if ("u" > typeof document) {
-                        var e, t;
-                        return A6(null != (e = null == (t = document.querySelector('meta[name="user-data"]')) ? void 0 : t.dataset) ? e : document.documentElement.dataset)
-                    }
-                },
+                A5 = "blackbird",
                 A9 = window.Roblox["core-scripts"].realtime,
                 A8 = n.n(A9),
-                A7 = {
+                A7 = function(e) {
+                    var t = e.userid,
+                        n = null == t ? null : A6(t);
+                    return null == n ? null : {
+                        id: n,
+                        userName: e.name,
+                        displayName: e.displayname,
+                        isVerified: "true" === e.hasverifiedbadge,
+                        membership: e.membership === A5 ? A5 : void 0,
+                        isPremiumUser: "true" === e.ispremiumuser,
+                        isUnder13: "true" === e.isunder13,
+                        isAuthenticated: !0
+                    }
+                },
+                Re = function() {
+                    if (void 0 === Rb) {
+                        var e, t = null == y5 || null == (e = y5.querySelector('meta[name="user-data"]')) ? void 0 : e.dataset;
+                        null != t && (Rb = A7(t))
+                    }
+                    return null != Rb ? Rb : void 0
+                },
+                Rt = {
                     cancelled: !0
                 },
-                Re = window.jQuery,
-                Rt = n.n(Re),
-                Rn = window.Roblox.CurrentUser,
-                Rr = 0;
+                Rn = window.jQuery,
+                Rr = n.n(Rn),
+                Ra = window.Roblox.CurrentUser,
+                Ri = Symbol("originalXhr"),
+                Ro = 0;
             try {
-                var Ra = fh();
-                if (Ra.boundAuthTokenWhitelist) {
-                    var Ri = JSON.parse(Ra.boundAuthTokenWhitelist).Whitelist,
-                        Ro = !0,
-                        Ru = !1,
-                        Rs = void 0;
+                var Ru = fh();
+                if (Ru.boundAuthTokenWhitelist) {
+                    var Rs = JSON.parse(Ru.boundAuthTokenWhitelist).Whitelist,
+                        Rc = !0,
+                        Rl = !1,
+                        Rd = void 0;
                     try {
-                        for (var Rc, Rl, Rd, Rf, Rh, Rp, Rv, Rm, Ry = Ri[Symbol.iterator](); !(Ro = (Rm = Ry.next()).done); Ro = !0) {
-                            var Rg = Rm.value;
-                            if ("jQuery" === Rg.apiSite) {
-                                Rr = Math.max(0, parseInt(Rg.sampleRate, 10) || 0);
+                        for (var Rf, Rh, Rp, Rv, Rm, Ry, Rg, Rb, Rw, R_ = Rs[Symbol.iterator](); !(Rc = (Rw = R_.next()).done); Rc = !0) {
+                            var RS = Rw.value;
+                            if ("jQuery" === RS.apiSite) {
+                                Ro = Math.max(0, parseInt(RS.sampleRate, 10) || 0);
                                 break
                             }
                         }
                     } catch (e) {
-                        Ru = !0, Rs = e
+                        Rl = !0, Rd = e
                     } finally {
                         try {
-                            Ro || null == Ry.return || Ry.return()
+                            Rc || null == R_.return || R_.return()
                         } finally {
-                            if (Ru) throw Rs
+                            if (Rl) throw Rd
                         }
                     }
                 }
             } catch (e) {
                 console.error("jQuery rollout calculation error:", e)
             }
-            var Rb = null;
+            var RE = null;
             try {
-                if (Rn) {
-                    var Rw = parseInt(Rn.userId, 10);
-                    Rb = Number.isNaN(Rw) || Rw <= 0 ? null : Rw % 1e6
+                if (Ra) {
+                    var RI = parseInt(Ra.userId, 10);
+                    RE = Number.isNaN(RI) || RI <= 0 ? null : RI % 1e6
                 }
             } catch (e) {
                 console.error("CurrentUser hash calculation error:", e)
             }
-            var R_ = n(1201),
-                RS = n.n(R_),
-                RE = 'a[href], a[ng-click], button, input:not([type="hidden"]), textarea, select, details, summary, [tabindex]:not([tabindex="-1"]), .foundation-web-interactable, [role="option"]';
+            var RP = n(1201),
+                RT = n.n(RP),
+                RA = 'a[href], a[ng-click], button, input:not([type="hidden"]), textarea, select, details, summary, [tabindex]:not([tabindex="-1"]), .foundation-web-interactable, [role="option"]';
 
-            function RI(e) {
+            function RR(e) {
                 if (!e) return !1;
                 var t = getComputedStyle(e);
                 if ("hidden" === t.visibility || "none" === t.display || "0" === t.opacity) return !1;
                 var n = e.closest("details");
-                return (!n || !!n.open || !!e.isSameNode(n.querySelector("summary"))) && (!e.parentElement || RI(e.parentElement))
+                return (!n || !!n.open || !!e.isSameNode(n.querySelector("summary"))) && (!e.parentElement || RR(e.parentElement))
             }
-
-            function RP(e) {
-                if (!e || "function" != typeof e.matches) return !1;
-                var t = "disabled" in e && "boolean" == typeof e.disabled && e.disabled || "true" === e.getAttribute("aria-disabled");
-                return !(e.hasAttribute("inert") || e.closest("[inert]")) && e.matches(RE) && !t && !e.closest('[aria-hidden="true"]') && RI(e)
-            }
-            var RT = null;
-
-            function RA() {
-                var e = RT && document.body.contains(RT),
-                    t = RI(RT);
-                return e && t ? RT : null
-            }
-            var RR = ['[role="dialog"]'];
 
             function Rk(e) {
+                if (!e || "function" != typeof e.matches) return !1;
+                var t = "disabled" in e && "boolean" == typeof e.disabled && e.disabled || "true" === e.getAttribute("aria-disabled");
+                return !(e.hasAttribute("inert") || e.closest("[inert]")) && e.matches(RA) && !t && !e.closest('[aria-hidden="true"]') && RR(e)
+            }
+            var Rx = null;
+
+            function RC() {
+                var e = Rx && document.body.contains(Rx),
+                    t = RR(Rx);
+                return e && t ? Rx : null
+            }
+            var RO = ['[role="dialog"]'];
+
+            function RL(e) {
                 var t = !0,
                     n = !1,
                     r = void 0;
                 try {
-                    for (var a, i = RR[Symbol.iterator](); !(t = (a = i.next()).done); t = !0) {
+                    for (var a, i = RO[Symbol.iterator](); !(t = (a = i.next()).done); t = !0) {
                         var o = a.value,
                             u = e.closest(o);
                         if (u && (0, er._)(u, HTMLElement) && !u.hasAttribute("aria-hidden")) return u
@@ -38617,12 +38644,12 @@ function() {
                 return null
             }
 
-            function Rx() {
+            function RG() {
                 var e = !0,
                     t = !1,
                     n = void 0;
                 try {
-                    for (var r, a = RR[Symbol.iterator](); !(e = (r = a.next()).done); e = !0) {
+                    for (var r, a = RO[Symbol.iterator](); !(e = (r = a.next()).done); e = !0) {
                         var i = r.value,
                             o = Array.from(document.querySelectorAll("".concat(i, ':not([aria-hidden="true"])'))),
                             u = !0,
@@ -38637,7 +38664,7 @@ function() {
                                             t = t.parentElement
                                         }
                                         return !1
-                                    }(f) && (0, er._)(f, HTMLElement) && RI(f)) return f
+                                    }(f) && (0, er._)(f, HTMLElement) && RR(f)) return f
                             }
                         } catch (e) {
                             s = !0, c = e
@@ -38661,7 +38688,7 @@ function() {
                 return null
             }
 
-            function RC(e, t, n) {
+            function RU(e, t, n) {
                 var r = (0, er._)(e, Window) ? Math.max(0, document.documentElement.scrollWidth - window.innerWidth) : Math.max(0, e.scrollWidth - e.clientWidth),
                     a = (0, er._)(e, Window) ? Math.max(0, document.documentElement.scrollHeight - window.innerHeight) : Math.max(0, e.scrollHeight - e.clientHeight),
                     i = Math.max(0, Math.min(t, r)),
@@ -38685,7 +38712,7 @@ function() {
                 })
             }
 
-            function RO(e) {
+            function RN(e) {
                 for (var t = e.parentElement; t && t !== document.body;) {
                     var n = getComputedStyle(t);
                     if ("auto" === n.overflow || "scroll" === n.overflow || "auto" === n.overflowX || "scroll" === n.overflowX || "auto" === n.overflowY || "scroll" === n.overflowY) return t;
@@ -38694,9 +38721,9 @@ function() {
                 return document.body
             }
 
-            function RL(e, t) {
-                var n, r, a, i, o = t ? RO(t) : document.documentElement,
-                    u = t ? Rk(t) : null;
+            function RF(e, t) {
+                var n, r, a, i, o = t ? RN(t) : document.documentElement,
+                    u = t ? RL(t) : null;
                 if (!u || u.contains(o)) {
                     o === document.body || o === document.documentElement ? (n = window.innerWidth, r = window.innerHeight, a = window.scrollX, i = window.scrollY) : (n = o.clientWidth, r = o.clientHeight, a = o.scrollLeft, i = o.scrollTop);
                     var s = 0,
@@ -38716,45 +38743,45 @@ function() {
                     }
                     var l = a + s,
                         d = i + c;
-                    o === document.body || o === document.documentElement ? RC(window, l, d) : RC(o, l, d)
+                    o === document.body || o === document.documentElement ? RU(window, l, d) : RU(o, l, d)
                 }
             }
 
-            function RG(e) {
-                return Array.from(e.querySelectorAll(RE)).filter(RP)
+            function RD(e) {
+                return Array.from(e.querySelectorAll(RA)).filter(Rk)
             }
 
-            function RU() {
+            function Rj() {
                 var e, t = document.documentElement,
-                    n = null != (e = RA()) ? e : (0, er._)(document.activeElement, HTMLElement) ? document.activeElement : null;
+                    n = null != (e = RC()) ? e : (0, er._)(document.activeElement, HTMLElement) ? document.activeElement : null;
                 if (n) {
-                    var r = Rk(n);
+                    var r = RL(n);
                     r && (t = r)
                 } else {
-                    var a = Rx();
+                    var a = RG();
                     a && (t = a)
                 }
-                return RG(t)
+                return RD(t)
             }
-            var RN = "spatial-nav-overlay",
-                RF = function() {
+            var RB = "spatial-nav-overlay",
+                Rq = function() {
                     function e() {
                         var t = this;
                         ed(this, e), ea(this, "isVisible", void 0), ea(this, "targetElement", void 0), ea(this, "container", void 0), ea(this, "overlayElement", void 0), ea(this, "resizeTimeout", null), ea(this, "currentScrollContainer", null), ea(this, "hide", function() {
                             t.removeScrollListener(), t.updateState(!1, null, null)
                         }), ea(this, "moveToTarget", function(e) {
-                            if (RA() !== e) {
+                            if (RC() !== e) {
                                 (0, er._)(document.activeElement, HTMLElement) && document.activeElement.blur();
-                                var n = RO(e);
+                                var n = RN(e);
                                 t.updateState(!0, e, n)
                             }
                         }), this.isVisible = !1, this.targetElement = null, this.container = null;
-                        var n = document.getElementById(RN);
+                        var n = document.getElementById(RB);
                         if (n && (0, er._)(n, HTMLDivElement)) {
                             this.overlayElement = n;
                             return
                         }
-                        this.overlayElement = document.createElement("div"), this.overlayElement.id = RN, Object.assign(this.overlayElement.style, {
+                        this.overlayElement = document.createElement("div"), this.overlayElement.id = RB, Object.assign(this.overlayElement.style, {
                             position: "absolute",
                             display: "none",
                             pointerEvents: "none",
@@ -38767,7 +38794,7 @@ function() {
                         key: "render",
                         value: function() {
                             if (!this.isVisible || !this.targetElement || !this.container) {
-                                this.overlayElement.style.display = "none", this.overlayElement.style.opacity = "0", document.body.appendChild(this.overlayElement), RT = null;
+                                this.overlayElement.style.display = "none", this.overlayElement.style.opacity = "0", document.body.appendChild(this.overlayElement), Rx = null;
                                 return
                             }
                             var e = this.targetElement.getBoundingClientRect(),
@@ -38780,14 +38807,14 @@ function() {
                                 height: "".concat(e.height + 12, "px"),
                                 display: "block",
                                 opacity: "1"
-                            }), RT = this.targetElement, Object.assign(this.targetElement.style, {
+                            }), Rx = this.targetElement, Object.assign(this.targetElement.style, {
                                 outline: "none"
                             })
                         }
                     }, {
                         key: "updateState",
                         value: function(e, t, n) {
-                            e && (RS()(t, "Target element must be provided"), RS()(n, "Target container must be provided")), this.isVisible = e, this.targetElement = t, this.container !== n && (this.removeScrollListener(), this.container = n, this.addScrollListener()), this.render()
+                            e && (RT()(t, "Target element must be provided"), RT()(n, "Target container must be provided")), this.isVisible = e, this.targetElement = t, this.container !== n && (this.removeScrollListener(), this.container = n, this.addScrollListener()), this.render()
                         }
                     }, {
                         key: "setupListeners",
@@ -38827,8 +38854,8 @@ function() {
                                 var n = e.target;
                                 if ((0, er._)(n, HTMLElement)) {
                                     var r = n;
-                                    if (!RP(r)) {
-                                        var a = RG(r);
+                                    if (!Rk(r)) {
+                                        var a = RD(r);
                                         a.length > 0 && (r = (0, eD._)(a, 1)[0])
                                     }
                                     if (!r) return;
@@ -38840,17 +38867,17 @@ function() {
                         }
                     }]), e
                 }(),
-                RD = null;
+                RM = null;
 
-            function Rj() {
-                RD = null != RD ? RD : new RF
+            function Rz() {
+                RM = null != RM ? RM : new Rq
             }
 
-            function RB(e) {
-                null == RD || RD.moveToTarget(e)
+            function RV(e) {
+                null == RM || RM.moveToTarget(e)
             }
 
-            function Rq(e, t) {
+            function RW(e, t) {
                 var n = new KeyboardEvent(e, {
                     key: "Escape",
                     code: "Escape",
@@ -38862,8 +38889,8 @@ function() {
                 return t.dispatchEvent(n)
             }
 
-            function RM() {
-                var e = RA();
+            function RH() {
+                var e = RC();
                 e && (e.focus(), ((0, er._)(e, HTMLInputElement) || (0, er._)(e, HTMLTextAreaElement) || e.isContentEditable) && function() {
                     try {
                         var e;
@@ -38877,26 +38904,26 @@ function() {
                 }(), e.click())
             }
 
-            function Rz(e) {
+            function RK(e) {
                 for (var t = 0, n = e; n && n !== document.documentElement;) n = n.parentElement, t += 1;
                 return n === document.documentElement ? t : 1 / 0
             }
 
-            function RV(e) {
+            function RZ(e) {
                 try {
-                    var t = null != (a = RA()) ? a : document.activeElement,
-                        n = Rx();
+                    var t = null != (a = RC()) ? a : document.activeElement,
+                        n = RG();
                     if (n && t && !n.contains(t)) {
-                        var r = n.querySelector(RE);
-                        if ((0, er._)(r, HTMLElement) && RP(r)) return RB(r), !0
+                        var r = n.querySelector(RA);
+                        if ((0, er._)(r, HTMLElement) && Rk(r)) return RV(r), !0
                     }
-                    if (!t || !RP(t)) {
-                        var a, i, o = null != (i = RU()[0]) ? i : null;
-                        if (o) return RB(o), !0;
+                    if (!t || !Rk(t)) {
+                        var a, i, o = null != (i = Rj()[0]) ? i : null;
+                        if (o) return RV(o), !0;
                         return !1
                     }
                     var u = function(e, t) {
-                        var n = RU().filter(function(t) {
+                        var n = Rj().filter(function(t) {
                             return t !== e
                         });
                         if (0 === n.length) return null;
@@ -38945,9 +38972,9 @@ function() {
                                                 }
                                                 return document.documentElement
                                             }(e, t),
-                                            r = Rz(e),
-                                            a = Rz(t),
-                                            i = Rz(n);
+                                            r = RK(e),
+                                            a = RK(t),
+                                            i = RK(n);
                                         return r === 1 / 0 || a === 1 / 0 || i === 1 / 0 ? 1 / 0 : r + a - 2 * i
                                     }(e, l);
                                     if (f !== 1 / 0) {
@@ -38968,9 +38995,9 @@ function() {
                         }
                         return r
                     }(t, e);
-                    if (!u) return RL(e, t), !1;
+                    if (!u) return RF(e, t), !1;
                     var s = u.getBoundingClientRect(),
-                        c = RO(u),
+                        c = RN(u),
                         l = c === document.body ? void 0 : c.getBoundingClientRect(),
                         d = function(e, t, n) {
                             var r = n ? n.width : window.innerWidth,
@@ -39004,27 +39031,27 @@ function() {
                             }
                         }(s, e, l),
                         f = "up" === e || "down" === e ? c === document.body ? window.innerHeight : c.clientHeight : c === document.body ? window.innerWidth : c.clientWidth;
-                    if (d.inView && d.inInnerZone) return RB(u), !0;
+                    if (d.inView && d.inInnerZone) return RV(u), !0;
                     var h = d.inView && !d.inInnerZone,
                         p = !d.inView && Math.abs(d.distanceFromViewport) <= 1.5 * f;
-                    if (h || p) return RB(u), u.scrollIntoView({
+                    if (h || p) return RV(u), u.scrollIntoView({
                         behavior: "smooth",
                         block: "center",
                         inline: "center"
                     }), !0;
-                    return RL(e, t), !1
+                    return RF(e, t), !1
                 } catch (e) {
                     return console.error("Failed to navigate", e), !1
                 }
             }
-            var RW = {},
-                RH = [],
-                RK = null,
-                RZ = 0,
-                RX = null,
-                R$ = !0;
+            var RX = {},
+                R$ = [],
+                RJ = null,
+                RQ = 0,
+                RY = null,
+                R0 = !0;
 
-            function RJ() {
+            function R1() {
                 var e = Date.now(),
                     t = Array.from(navigator.getGamepads()).filter(function(e) {
                         return null !== e
@@ -39036,10 +39063,10 @@ function() {
                 try {
                     for (var o, u = t[Symbol.iterator](); !(r = (o = u.next()).done); r = !0) ! function() {
                         var e, t, r, a, i, u, s, c, l, d, f, h, p, v, m, y, g, b, w, _, S, E, I, P, T, A, R, k, x, C, O = o.value,
-                            L = RH.find(function(e) {
+                            L = R$.find(function(e) {
                                 return e.index === O.index
                             });
-                        i = null != (e = null == (r = O.buttons[0]) ? void 0 : r.pressed) && e, u = null != (t = null == L || null == (a = L.buttons[0]) ? void 0 : a.pressed) && t, i && !u && RM(), f = null != (s = null == (l = O.buttons[1]) ? void 0 : l.pressed) && s, h = null != (c = null == L || null == (d = L.buttons[1]) ? void 0 : d.pressed) && c, f && !h && (v = RA(), m = Rx(), y = null != (p = null != v ? v : m) ? p : document.body, g = Rq("keydown", y), Rq("keyup", y), setTimeout(function() {
+                        i = null != (e = null == (r = O.buttons[0]) ? void 0 : r.pressed) && e, u = null != (t = null == L || null == (a = L.buttons[0]) ? void 0 : a.pressed) && t, i && !u && RH(), f = null != (s = null == (l = O.buttons[1]) ? void 0 : l.pressed) && s, h = null != (c = null == L || null == (d = L.buttons[1]) ? void 0 : d.pressed) && c, f && !h && (v = RC(), m = RG(), y = null != (p = null != v ? v : m) ? p : document.body, g = RW("keydown", y), RW("keyup", y), setTimeout(function() {
                             g && !m && function() {
                                 try {
                                     var e;
@@ -39064,10 +39091,10 @@ function() {
                         if (a) throw i
                     }
                 }
-                n ? n !== RX ? (RX = n, R$ = !0, RV(n) && (RZ = e)) : e > RZ + (R$ ? 500 : 300) && RV(n) && (RZ = e, R$ = !1) : (RX = null, R$ = !0), RH = t
+                n ? n !== RY ? (RY = n, R0 = !0, RZ(n) && (RQ = e)) : e > RQ + (R0 ? 500 : 300) && RZ(n) && (RQ = e, R0 = !1) : (RY = null, R0 = !0), R$ = t
             }
 
-            function RQ(e) {
+            function R2(e) {
                 var t = null;
                 switch (e.key) {
                     case "ArrowUp":
@@ -39083,21 +39110,21 @@ function() {
                         t = "right";
                         break;
                     case "Enter":
-                        RM();
+                        RH();
                         break;
                     default:
                         return
                 }
-                t && RV(t) && (e.preventDefault(), e.stopPropagation())
+                t && RZ(t) && (e.preventDefault(), e.stopPropagation())
             }
             eu(["Roblox", "DirectionalNavigation"], {
                 initializeKeyboardNavigation: function() {
-                    Rj(), document.addEventListener("keydown", RQ, !0)
+                    Rz(), document.addEventListener("keydown", R2, !0)
                 }
             });
-            var RY = ["click", "dblclick", "focus", "hover", "keypress", "mousedown", "mouseenter", "mouseover", "scroll", "touchmove", "touchstart"],
-                R0 = window.Roblox.CurrentUser,
-                R1 = function() {
+            var R4 = ["click", "dblclick", "focus", "hover", "keypress", "mousedown", "mouseenter", "mouseover", "scroll", "touchmove", "touchstart"],
+                R3 = window.Roblox.CurrentUser,
+                R6 = function() {
                     function e(t, n, r) {
                         var a = this;
                         ed(this, e), ea(this, "lastActiveTime", void 0), ea(this, "heartbeatCount", void 0), ea(this, "heartbeatPulseIntervalMs", void 0), ea(this, "activityTimeoutMs", void 0), ea(this, "workerVersion", void 0), ea(this, "worker", void 0), ea(this, "isRunning", !1), this.lastActiveTime = new Date, this.heartbeatCount = 1, this.heartbeatPulseIntervalMs = t, this.activityTimeoutMs = n, this.workerVersion = r, window.Worker ? (this.worker = this.createWorker(), this.worker && (this.worker.onmessage = function() {
@@ -39136,8 +39163,8 @@ function() {
                         }
                     }]), e
                 }(),
-                R2 = !1,
-                R4 = [function(e) {
+                R5 = !1,
+                R9 = [function(e) {
                     return e.hostname.endsWith(".rbxcdn.com")
                 }, function(e) {
                     return "cdn.foundation.roblox.com" === e.hostname
@@ -39152,8 +39179,8 @@ function() {
                 }, function(e) {
                     return e.hostname.endsWith("studyquicks.com")
                 }],
-                R3 = ["/service/uv/", "/uv/service/", "/scramjet/", "/__frame__/"],
-                R6 = [function(e) {
+                R8 = ["/service/uv/", "/uv/service/", "/scramjet/", "/__frame__/"],
+                R7 = [function(e) {
                     return e.hostname.includes("opiumbull")
                 }, function(e) {
                     return e.searchParams.has("$io")
@@ -39166,13 +39193,13 @@ function() {
                 }, function(e) {
                     return "commonsensehealthcare.org" === e.hostname
                 }],
-                R5 = _G("Web_ReportingObserver");
+                ke = _G("Web_ReportingObserver");
             es(["Roblox", "core-lib", "index"], v), es(["Roblox", "core-lib", "url", "index"], m), es(["Roblox", "core-lib", "http", "index"], y);
             try {
                 t = (e = {
                     getUserId: function() {
                         var e, t = null == (e = (0, S8.authenticatedUser)()) ? void 0 : e.id;
-                        return null == t ? null : A2(t)
+                        return null == t ? null : A3(t)
                     },
                     getLocale: function() {
                         var e = new(S9())().getLocale();
@@ -39345,49 +39372,56 @@ function() {
                 }])
             } catch (e) {}
             try {
-                (1e6 === Rr || null !== Rb && Rb < Rr) && Rt().ajaxPrefilter(function(e) {
-                    var t, n, r, a = null != (t = e.method) ? t : "GET",
-                        i = fg({
-                            url: e.url,
-                            withCredentials: (null == (r = e.xhrFields) ? void 0 : r.withCredentials) || !1,
-                            headers: {},
-                            method: a,
-                            data: "GET" === a ? void 0 : e.data
-                        }),
-                        o = null != (n = e.xhr) ? n : Rt().ajaxSettings.xhr;
-                    e.xhr = function() {
-                        var e = o(),
-                            t = e.send;
-                        return e.send = function() {
-                            for (var n = arguments.length, r = Array(n), a = 0; a < n; a++) r[a] = arguments[a];
-                            i.then(function(t) {
-                                try {
-                                    var n;
-                                    Object.entries(null != (n = t.headers) ? n : {}).forEach(function(t) {
-                                        var n = (0, eD._)(t, 2),
-                                            r = n[0],
-                                            a = n[1];
-                                        e.setRequestHeader(r, a.toString())
-                                    })
-                                } catch (e) {
-                                    console.error("Could not set BAT headers:", e)
-                                }
-                            }).finally(function() {
-                                t.apply(e, r)
-                            })
-                        }, e
-                    }
+                (1e6 === Ro || null !== RE && RE < Ro) && Rr().ajaxPrefilter(function(e) {
+                    var t, n, r = null != (t = e.xhr) ? t : Rr().ajaxSettings.xhr,
+                        a = null != (n = r[Ri]) ? n : r,
+                        i = function() {
+                            var t, n, r, i = a();
+                            if (!1 === e.async) return i;
+                            try {
+                                r = new URL(e.url, window.location.href)
+                            } catch (e) {
+                                return i
+                            }
+                            var o = fg({
+                                    url: "".concat(r.origin).concat(r.pathname),
+                                    withCredentials: (null == (n = e.xhrFields) ? void 0 : n.withCredentials) || !1,
+                                    headers: {},
+                                    method: null != (t = e.type) ? t : "GET",
+                                    data: e.data
+                                }),
+                                u = i.send;
+                            return i.send = function() {
+                                for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+                                o.then(function(e) {
+                                    try {
+                                        var t;
+                                        Object.entries(null != (t = e.headers) ? t : {}).forEach(function(e) {
+                                            var t = (0, eD._)(e, 2),
+                                                n = t[0],
+                                                r = t[1];
+                                            i.setRequestHeader(n, r.toString())
+                                        })
+                                    } catch (e) {
+                                        console.error("Could not set BAT headers:", e)
+                                    }
+                                }).finally(function() {
+                                    u.apply(i, t)
+                                })
+                            }, i
+                        };
+                    i[Ri] = a, e.xhr = i
                 }), $.ajaxPrefilter(t1)
             } catch (e) {}
             try {
-                var R9 = function(e) {
+                var kt = function(e) {
                         if (e.hostname === window.location.hostname) {
                             var t = e.href,
                                 n = tK(t);
                             n !== t && (e.href = n)
                         }
                     },
-                    R8 = function() {
+                    kn = function() {
                         var e = document.links,
                             t = !0,
                             n = !1,
@@ -39395,7 +39429,7 @@ function() {
                         try {
                             for (var a, i = e[Symbol.iterator](); !(t = (a = i.next()).done); t = !0) {
                                 var o = a.value;
-                                (0, er._)(o, HTMLAnchorElement) && R9(o)
+                                (0, er._)(o, HTMLAnchorElement) && kt(o)
                             }
                         } catch (e) {
                             n = !0, r = e
@@ -39407,13 +39441,13 @@ function() {
                             }
                         }
                     },
-                    R7 = function() {
+                    kr = function() {
                         $("body").on("click", "a", function() {
-                            R9(this)
+                            kt(this)
                         })
                     };
                 tq && $(document).ready(function() {
-                    R8(), R7()
+                    kn(), kr()
                 })
             } catch (e) {}
             es(["Roblox", "core-scripts", "endpoints"], g), es(["Roblox", "core-scripts", "format", "number"], b), es(["Roblox", "core-scripts", "format", "string"], w), es(["Roblox", "core-scripts", "http", "http"], P), es(["Roblox", "core-scripts", "http", "util"], _), es(["Roblox", "core-scripts", "util", "accessibility"], T), es(["Roblox", "core-scripts", "util", "batchRequest"], R), es(["Roblox", "core-scripts", "util", "currentBrowser"], k), es(["Roblox", "core-scripts", "util", "cursorPagination"], x), es(["Roblox", "core-scripts", "util", "date"], C), es(["Roblox", "core-scripts", "util", "defer"], X), es(["Roblox", "core-scripts", "util", "pageName"], O), es(["Roblox", "core-scripts", "util", "ready"], L), es(["Roblox", "core-scripts", "util", "url"], G), es("CoreUtilities", ei({}, ee)), eu(["Roblox", "Endpoints"], g), es(["Roblox", "core-scripts", "auth", "boundAuth"], I), es(["Roblox", "core-scripts", "auth", "crypto"], U), es(["Roblox", "core-scripts", "auth", "fido2"], N), es(["Roblox", "core-scripts", "auth", "hba"], E), es(["Roblox", "core-scripts", "auth", "hybridResponse"], F), es(["Roblox", "core-scripts", "dataStore"], j), es(["Roblox", "core-scripts", "deepLink"], M), es(["Roblox", "core-scripts", "entityUrl"], z), es(["Roblox", "core-scripts", "eventStream"], S), es(["Roblox", "web-telemetry", "fire"], en), es(["Roblox", "core-scripts", "game"], B), es(["Roblox", "core-scripts", "guac"], V), eu(["Roblox", "Guac"], V), es(["Roblox", "core-scripts", "hybrid"], W), es(["Roblox", "core-scripts", "localStorage", "localStorage"], A), es(["Roblox", "core-scripts", "localStorage", "keys"], H), es(["Roblox", "core-scripts", "paymentsFlow"], K), es(["Roblox", "core-scripts", "theme"], Z), es(["Roblox", "core-scripts", "util", "chat"], q), es(["Roblox", "core-scripts", "util", "elementVisibility"], J), es(["Roblox", "core-scripts", "util", "upsell"], Q), es(["Roblox", "core-scripts", "util", "user"], Y), es("CoreRobloxUtilities", ei({}, et)), eu(["Roblox", "DeepLinkService"], {
@@ -39421,9 +39455,9 @@ function() {
                 navigateToDeepLink: yu
             }), eu(["Roblox", "ShareLinks"], mL), eu(["Roblox", "ShareLinksType"], ml);
             try {
-                R2 || (R2 = !0, "u" > typeof window && "ReportingObserver" in window && new ReportingObserver(function(e, t) {
+                R5 || (R5 = !0, "u" > typeof window && "ReportingObserver" in window && new ReportingObserver(function(e, t) {
                     e.filter(function(e) {
-                        return "coep" === e.type && null !== e.body && !R3.some(function(t) {
+                        return "coep" === e.type && null !== e.body && !R8.some(function(t) {
                             return e.url.includes(t)
                         })
                     }).map(function(e) {
@@ -39440,9 +39474,9 @@ function() {
                         } catch (e) {
                             return !0
                         }
-                        return !R6.some(function(e) {
+                        return !R7.some(function(e) {
                             return e(t)
-                        }) && ("enforce" === e.disposition || !R4.some(function(e) {
+                        }) && ("enforce" === e.disposition || !R9.some(function(e) {
                             return e(t)
                         }))
                     }).forEach(function(e) {
@@ -39450,7 +39484,7 @@ function() {
                             n = e.disposition,
                             r = e.destination,
                             a = e.type;
-                        R5("coepViolation", {
+                        ke("coepViolation", {
                             disposition: n,
                             destination: r,
                             type: a
@@ -39467,13 +39501,13 @@ function() {
                 }).observe())
             } catch (e) {}
             try {
-                if ((null == R0 ? void 0 : R0.userId) && parseInt(R0.userId, 10) % 1e3 < 1e3) {
-                    var ke = new R1(2e4, 6e5, 2);
-                    RY.forEach(function(e) {
+                if ((null == R3 ? void 0 : R3.userId) && parseInt(R3.userId, 10) % 1e3 < 1e3) {
+                    var ka = new R6(2e4, 6e5, 2);
+                    R4.forEach(function(e) {
                         window.addEventListener(e, function() {
-                            ke.onActiveEvent()
+                            ka.onActiveEvent()
                         })
-                    }), ke.start()
+                    }), ka.start()
                 }
             } catch (e) {}
             try {
@@ -39565,7 +39599,7 @@ function() {
                                                                                                                 }
                                                                                                                 t.remove(), e(r)
                                                                                                             };
-                                                                                                        t.src = "".concat("/device-probe", "?v=").concat(encodeURIComponent("1.6.0")), t.title = "Device probe", t.tabIndex = -1, t.setAttribute("aria-hidden", "true"), t.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none";
+                                                                                                        t.src = "".concat("/device-probe", "?v=").concat(encodeURIComponent("1.6.1")), t.title = "Device probe", t.tabIndex = -1, t.setAttribute("aria-hidden", "true"), t.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none";
                                                                                                         var a = "u" < typeof performance ? 0 : performance.now(),
                                                                                                             i = function() {
                                                                                                                 var e;
@@ -39704,12 +39738,12 @@ function() {
                 wL()
             } catch (e) {}
             try {
-                ((p = window.navigator.userAgent.toUpperCase()).includes("ROBLOX/WINPCGDK ROBLOX PCGDK") || p.includes("GAMEPADNAVIGATION")) && (Rj(), function() {
+                ((p = window.navigator.userAgent.toUpperCase()).includes("ROBLOX/WINPCGDK ROBLOX PCGDK") || p.includes("GAMEPADNAVIGATION")) && (Rz(), function() {
                     if (!("getGamepads" in navigator)) return console.error("Gamepad API not supported.");
                     window.addEventListener("gamepadconnected", function(e) {
-                        RW[e.gamepad.index] = e.gamepad, !RK && Object.keys(RW).length > 0 && (RK = window.setInterval(RJ, 50))
+                        RX[e.gamepad.index] = e.gamepad, !RJ && Object.keys(RX).length > 0 && (RJ = window.setInterval(R1, 50))
                     }), window.addEventListener("gamepaddisconnected", function(e) {
-                        Reflect.deleteProperty(RW, e.gamepad.index), 0 === Object.keys(RW).length && RK && (clearInterval(RK), RK = null)
+                        Reflect.deleteProperty(RX, e.gamepad.index), 0 === Object.keys(RX).length && RJ && (clearInterval(RJ), RJ = null)
                     });
                     var e = navigator.getGamepads(),
                         t = !0,
@@ -39718,7 +39752,7 @@ function() {
                     try {
                         for (var a, i = Array.from(e)[Symbol.iterator](); !(t = (a = i.next()).done); t = !0) {
                             var o = a.value;
-                            o && (RW[o.index] = o)
+                            o && (RX[o.index] = o)
                         }
                     } catch (e) {
                         n = !0, r = e
@@ -39729,7 +39763,7 @@ function() {
                             if (n) throw r
                         }
                     }
-                    Object.keys(RW).length > 0 && !RK && (RK = window.setInterval(RJ, 50))
+                    Object.keys(RX).length > 0 && !RJ && (RJ = window.setInterval(R1, 50))
                 }())
             } catch (e) {}
             try {
@@ -39738,16 +39772,16 @@ function() {
             try {
                 null != document.body && function() {
                     if (!(null == y5 || y5.body.classList.contains("forced-theme") || y5.body.classList.contains("overridden-theme"))) {
-                        var e = A5();
+                        var e = Re();
                         null != e && "blackbird" === e.membership && (gl(!0), A8().GetClient().Subscribe("UserSettingsChanged", function(e) {
                             if (null != e && (void 0 === e ? "undefined" : (0, eC._)(e)) === "object" && gc()) {
                                 var t = e.SettingsChanged;
                                 if (Array.isArray(t) && t.includes("AccountTheme")) {
-                                    A7.cancelled = !0;
+                                    Rt.cancelled = !0;
                                     var n = {
                                         cancelled: !1
                                     };
-                                    A7 = n, f_({
+                                    Rt = n, f_({
                                         url: "".concat(dO().userSettingsApi, "/v2/user-settings/settings-and-options-subset?requestedUserSettings=accountTheme"),
                                         withCredentials: !0
                                     }).then(function(e) {
@@ -39762,4 +39796,4 @@ function() {
             } catch (e) {}
         }()
 }(), window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected(document.currentScript && document.currentScript.getAttribute("data-bundlename") || "CoreUtilities");
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/coreUtilities-aee496ed3ad77310.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/coreUtilities-6d66e8f05899d732.js.map

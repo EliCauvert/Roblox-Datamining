@@ -2014,8 +2014,8 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
     "Label.ApprovalRequestPending": "Request pending",
     "Description.AskedParentsToChangeApprovalSetting": "You asked your parents to change this setting.",
     "Heading.TransferApprovals": "Transfer approvals",
-    "Label.ApprovalNeededForEveryone": "Approval needed for everyone",
-    "Label.NoApprovalNeededForTrustedFriends": "No approval needed for trusted friends",
+    "Label.ApprovalNeededForEveryone": "Always ask",
+    "Label.NoApprovalNeededForTrustedFriends": "Always allow for Trusted Friends",
     "Description.ParentApprovesEachTransfer": "Your parent approves each transfer",
     "Description.ParentApprovesEveryRobuxTransfer": "Your parent approves every Robux transfer",
     "Description.AskForParentPermission": "Ask for parent permission",
@@ -2078,12 +2078,14 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
     "Label.FriendsCountPillSingular": "{numberOfFriends} friend",
     "Label.PerTransferLimit": "Per transfer limit",
     "Description.FreeTransfersRemaining": "You have {count} free transfers remaining.",
+    "Label.AppHasAccessTo": "This app has access to:",
     "Label.YearsOldPlural": "{ageInYears, plural, =1 {# year old} other {# years old}}",
     "ScopeType.GroupAuditLog": "Community Audit Log",
     "ScopeType.GroupMembership": "Community Members",
     "ScopeType.GroupProfile": "Community Profile",
     "ScopeType.GroupRole": "Community Roles",
     "ScopeType.GroupSetting": "Community Settings",
-    "ScopeType.GroupSocialLink": "Community Social Links"
+    "ScopeType.GroupSocialLink": "Community Social Links",
+    "Description.ChildSide.RobuxTransferApprovals": "Your parent chooses which Robux transfers need their approval"
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.AccountSettings");

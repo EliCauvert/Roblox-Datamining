@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "49cd7f50-495f-4531-db6a-796e1778af35")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "02c1d372-91ed-e5b4-c8aa-6808d0fece77")
     } catch (e) {}
 }();
 (() => {
@@ -1381,7 +1381,7 @@
                         } else if ("u" > typeof document) {
                             let a = document.cookie.split("; ").find(a => a.trim().startsWith("RBXcb="));
                             if (a) {
-                                let b = a.substring(6),
+                                let b = a.slice(6),
                                     c = b;
                                 try {
                                     c = decodeURIComponent(b)
@@ -1437,7 +1437,7 @@
                     color: "secondary",
                     component: "span",
                     children: [P, (0, b.jsx)("img", {
-                        src: "".concat("https://assets.create.roblox.com/66166c1759d8a1d6ff5b2348215ec3a37d48444d/assets", "/navigation/privacy_icon.png"),
+                        src: "".concat("https://assets.create.roblox.com/7619059b94605ee42c06e53b911f4deed1d6d73e/assets", "/navigation/privacy_icon.png"),
                         alt: "",
                         style: {
                             marginLeft: "8px",
@@ -1495,5 +1495,5 @@
     }]);
 })()
 
-//# debugId=49cd7f50-495f-4531-db6a-796e1778af35
-//# sourceMappingURL=2pa7edo4cdymr.js.map
+//# debugId=02c1d372-91ed-e5b4-c8aa-6808d0fece77
+//# sourceMappingURL=2nrohu5f8hkg0.js.map

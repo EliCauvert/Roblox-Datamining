@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "84ebaf26-7c2d-cfbc-1ab9-15be2ddb8000")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "683abcb7-ca9c-6ae9-5f6d-a804569d804f")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, (() => {
@@ -733,8 +733,8 @@
                 }, o(E.PrivacyPolicy)), [o]), s = (0, c.useMemo)(() => {
                     let a = o(E.CookieBannerContent);
                     if (!a.includes(z)) return a;
-                    let b = a.split(z);
-                    return c.default.createElement(c.default.Fragment, null, b[0], r, b[1] || "")
+                    let [b, d] = a.split(z);
+                    return c.default.createElement(c.default.Fragment, null, c.default.createElement("span", null, b), r, c.default.createElement("span", null, d))
                 }, [o, r]);
                 return c.default.createElement(h.f, {
                     open: n,
@@ -742,9 +742,11 @@
                     anchor: "bottom",
                     variant: "temporary",
                     ModalProps: {
-                        BackdropProps: {
-                            classes: {
-                                root: p.backdrop
+                        slotProps: {
+                            backdrop: {
+                                classes: {
+                                    root: p.backdrop
+                                }
                             }
                         }
                     }
@@ -773,20 +775,21 @@
                     onClick: d,
                     fullWidth: q
                 }, o(E.AcceptAll))))))
-            },
-            H = "RBXcb",
-            I = {
+            };
+        var H = ((D = {}).RBXViralAcquisition = "RBXViralAcquisition", D.RBXSource = "RBXSource", D.GoogleAnalytics = "GoogleAnalytics", D);
+        let I = "RBXcb",
+            J = {
                 RBXViralAcquisition: !0,
                 RBXSource: !0,
                 GoogleAnalytics: !0
             },
-            J = (0, c.createContext)(null),
-            K = () => {
-                let a = (0, c.useContext)(J);
+            K = (0, c.createContext)(null),
+            L = () => {
+                let a = (0, c.useContext)(K);
                 if (!a) throw Error("useCookieConsentContext must be used within a CookieConsentProvider");
                 return a
             },
-            L = a => {
+            M = a => {
                 let b, c = Object.entries(a).map(a => {
                     let [b, c] = a;
                     return "".concat(b, "=").concat(c)
@@ -796,9 +799,9 @@
                     c || (0, x.T)(b)
                 });
                 let d = new Date;
-                d.setDate(d.getDate() + 180), document.cookie = "".concat(H, "=").concat(c, "; expires=").concat(d.toUTCString(), "; path=/; domain=").concat((b = window.location.hostname.split(".")).length <= 2 ? window.location.hostname : ".".concat(b.slice(1).join(".")))
+                d.setDate(d.getDate() + 180), document.cookie = "".concat(I, "=").concat(c, "; expires=").concat(d.toUTCString(), "; path=/; domain=").concat((b = window.location.hostname.split(".")).length <= 2 ? window.location.hostname : ".".concat(b.slice(1).join(".")))
             },
-            M = a => {
+            N = a => {
                 let {
                     cookieName: b,
                     description: d
@@ -811,7 +814,7 @@
                     color: "secondary"
                 }, d))
             },
-            N = (0, d.f)()(() => ({
+            O = (0, d.f)()(() => ({
                 accordionSummary: {
                     display: "flex",
                     alignItems: "center",
@@ -835,29 +838,28 @@
                     }
                 }
             })),
-            O = () => {
+            P = () => {
                 var a;
                 let {
                     translate: d
                 } = (0, b.A)(), {
                     cookiePolicy: e
-                } = K(), {
+                } = L(), {
                     classes: f
-                } = N();
+                } = O();
                 return e && (null == (a = e.EssentialCookieList) ? void 0 : a.length) ? c.default.createElement(m.f, {
                     className: f.accordion
                 }, c.default.createElement(n.f, {
                     className: f.accordionSummary
                 }, c.default.createElement(j.f, {
                     variant: "h6"
-                }, d(E.EssentialCookie))), c.default.createElement(o.f, null, e.EssentialCookieList.map(a => c.default.createElement(M, {
+                }, d(E.EssentialCookie))), c.default.createElement(o.f, null, e.EssentialCookieList.map(a => c.default.createElement(N, {
                     key: a.cookieName,
                     cookieName: a.cookieName,
                     description: d(a.description)
                 })))) : null
-            };
-        var P = ((D = {}).RBXViralAcquisition = "RBXViralAcquisition", D.RBXSource = "RBXSource", D.GoogleAnalytics = "GoogleAnalytics", D);
-        let Q = a => {
+            },
+            Q = a => {
                 let {
                     title: b,
                     content: d,
@@ -876,7 +878,7 @@
                 let {
                     translate: a
                 } = (0, b.A)(), d = a(E.GAReadMore);
-                if (!d.includes(A)) return c.default.createElement(c.default.Fragment, null, d);
+                if (!d.includes(A)) return c.default.createElement("span", null, d);
                 let [e, f] = d.split(A);
                 return c.default.createElement(j.f, {
                     variant: "body2"
@@ -930,7 +932,7 @@
                     setIsAnalyticsCookieAccepted: e
                 } = a, {
                     classes: f
-                } = N(), {
+                } = O(), {
                     translate: g
                 } = (0, b.A)();
                 return c.default.createElement(m.f, {
@@ -946,13 +948,13 @@
                     },
                     "aria-label": g(E.AnalyticsCookie),
                     size: "small"
-                })), c.default.createElement(o.f, null, c.default.createElement(M, {
-                    key: P.RBXViralAcquisition,
-                    cookieName: P.RBXViralAcquisition,
+                })), c.default.createElement(o.f, null, c.default.createElement(N, {
+                    key: H.RBXViralAcquisition,
+                    cookieName: H.RBXViralAcquisition,
                     description: g(E.RBXViralAcquisitionDescription)
-                }), c.default.createElement(M, {
-                    key: P.RBXSource,
-                    cookieName: P.RBXSource,
+                }), c.default.createElement(N, {
+                    key: H.RBXSource,
+                    cookieName: H.RBXSource,
                     description: g(E.RBXSourceDescription)
                 }), c.default.createElement(T, {
                     href: "https://marketingplatform.google.com/about/analytics/",
@@ -1048,7 +1050,7 @@
                     classes: m
                 } = V(), {
                     cookiePolicy: n
-                } = K();
+                } = L();
                 return n ? c.default.createElement(t.f, {
                     open: e,
                     onClose: f
@@ -1085,7 +1087,7 @@
                     className: m.accordionSection
                 }, (null == (d = n.EssentialCookieList) ? void 0 : d.length) > 0 && c.default.createElement("div", {
                     className: m.accordionContainer
-                }, c.default.createElement(O, null)), c.default.createElement("div", {
+                }, c.default.createElement(P, null)), c.default.createElement("div", {
                     className: m.accordionContainer
                 }, c.default.createElement(U, {
                     isAnalyticsCookieAccepted: h,
@@ -1110,7 +1112,7 @@
                     acceptAll: g,
                     declineAll: h,
                     hasAcceptedAnalyticsCookie: i
-                } = K(), [j, k] = (0, c.useState)(i), l = (0, c.useCallback)(() => {
+                } = L(), [j, k] = (0, c.useState)(i), l = (0, c.useCallback)(() => {
                     j ? g() : h(), e()
                 }, [g, h, j, e]);
                 return f ? c.default.createElement(W, {
@@ -1126,7 +1128,7 @@
                     acceptAll: a,
                     declineAll: b,
                     shouldShowBanner: d
-                } = K(), [e, f] = (0, c.useState)(!1), [g, h] = (0, c.useState)(!1);
+                } = L(), [e, f] = (0, c.useState)(!1), [g, h] = (0, c.useState)(!1);
                 (0, c.useEffect)(() => {
                     d && h(!0)
                 }, [d]);
@@ -1156,21 +1158,28 @@
                     onSave: m
                 }))
             }, ["Feature.Tracking", "CommonUI.Controls"]);
-        a.s(["a", 0, K, "b", 0, a => {
+        a.s(["a", 0, L, "b", 0, a => {
             let {
                 children: b,
                 robloxSiteDomain: d,
                 initialCookiePolicy: e,
                 initialPreferences: f,
                 forceShowBanner: g = !1
-            } = a, [h, i] = (0, c.useState)(e || null), [j, k] = (0, c.useState)(f || (() => {
-                if ("u" < typeof document) return I;
-                let a = document.cookie.split("; ").find(a => a.startsWith("".concat(H, "=")));
-                return a ? a.substring(H.length + 1).split("&").reduce((a, b) => {
-                    let [c, d] = b.split("=");
-                    return a[c] = "true" === d, a
-                }, {}) : I
-            })()), [l, m] = (0, c.useState)(!e), [n, o] = (0, c.useState)(null), p = (0, c.useMemo)(() => !!g || !!(null == h ? void 0 : h.ShouldDisplayCookieBannerV3) && !(!("u" < typeof document) && document.cookie.split("; ").some(a => a.startsWith("".concat(H, "=")))), [null == h ? void 0 : h.ShouldDisplayCookieBannerV3, g]);
+            } = a, [h, i] = (0, c.useState)(null != e ? e : null), [j, k] = (0, c.useState)(null != f ? f : (() => {
+                if ("u" < typeof document) return J;
+                let a = document.cookie.split("; ").find(a => a.startsWith("".concat(I, "=")));
+                if (!a) return J;
+                let b = new Map(a.slice(I.length + 1).split("&").map(a => {
+                    let [b, c] = a.split("=");
+                    return [b, "true" === c]
+                }));
+                return Object.values(H).reduce((a, c) => {
+                    var d;
+                    return a[c] = null != (d = b.get(c)) && d, a
+                }, {
+                    ...J
+                })
+            })()), [l, m] = (0, c.useState)(!e), [n, o] = (0, c.useState)(null), p = (0, c.useMemo)(() => !!g || !!(null == h ? void 0 : h.ShouldDisplayCookieBannerV3) && !(!("u" < typeof document) && document.cookie.split("; ").some(a => a.startsWith("".concat(I, "=")))), [null == h ? void 0 : h.ShouldDisplayCookieBannerV3, g]);
             (0, c.useEffect)(() => {
                 e || (async () => {
                     try {
@@ -1194,26 +1203,24 @@
                             ...c,
                             [a]: b
                         };
-                        return L(d), d
+                        return M(d), d
                     })
                 }, []),
                 r = (0, c.useCallback)(() => {
                     if (!h) return;
-                    let a = h.NonEssentialCookieList.reduce((a, b) => ({
-                        ...a,
-                        [b]: !0
-                    }), I);
-                    L(a), k(a)
+                    let a = h.NonEssentialCookieList.reduce((a, b) => (a[b] = !0, a), {
+                        ...J
+                    });
+                    M(a), k(a)
                 }, [h]),
                 s = (0, c.useCallback)(() => {
                     if (!h) return;
-                    let a = h.NonEssentialCookieList.reduce((a, b) => ({
-                        ...a,
-                        [b]: !1
-                    }), I);
-                    L(a), k(a)
+                    let a = h.NonEssentialCookieList.reduce((a, b) => (a[b] = !1, a), {
+                        ...J
+                    });
+                    M(a), k(a)
                 }, [h]),
-                t = (0, c.useMemo)(() => Object.values(j).some(a => !0 === a), [j]),
+                t = (0, c.useMemo)(() => Object.values(j).some(a => a), [j]),
                 u = (0, c.useMemo)(() => ({
                     cookiePolicy: h,
                     preferences: j,
@@ -1225,7 +1232,7 @@
                     hasAcceptedAnalyticsCookie: t,
                     shouldShowBanner: p
                 }), [h, j, l, n, r, s, q, t, p]);
-            return c.default.createElement(J.Provider, {
+            return c.default.createElement(K.Provider, {
                 value: u
             }, b)
         }, "n", 0, Y], 260241)
@@ -1234,5 +1241,5 @@
     b.exports = a.r(541366)
 }]);
 
-//# debugId=84ebaf26-7c2d-cfbc-1ab9-15be2ddb8000
-//# sourceMappingURL=0sph651ytqn-4.js.map
+//# debugId=683abcb7-ca9c-6ae9-5f6d-a804569d804f
+//# sourceMappingURL=356xqilv9bfc4.js.map
