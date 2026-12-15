@@ -8,7 +8,6 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local _ = require(BuildExperience.Chat.chatTypes)
 local _ = require(script.Parent.AnswerFormView)
-local FFlagBuildExperienceAnswerFormModule = require(BuildExperience.Flags.FFlagBuildExperienceAnswerForm)
 local FFlagBuildExperienceAnswerFormStableInputModule = require(BuildExperience.Flags.FFlagBuildExperienceAnswerFormStableInput)
 
 local function useStableCustomText(Current, UseSignalStateResult)
@@ -52,7 +51,7 @@ local function useStableCustomText(Current, UseSignalStateResult)
 end
 
 return function(Frame)
-	-- upvalues: ReactModule (copy), SignalsModule (copy), SignalsReactModule (copy), FFlagBuildExperienceAnswerFormModule (copy), FFlagBuildExperienceAnswerFormStableInputModule (copy), useStableCustomText (copy), FoundationModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy)
+	-- upvalues: ReactModule (copy), SignalsModule (copy), SignalsReactModule (copy), FFlagBuildExperienceAnswerFormStableInputModule (copy), useStableCustomText (copy), FoundationModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy)
 	local State = Frame.state
 	local Draft = if State then State.draft else nil
 	local UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
@@ -62,7 +61,7 @@ return function(Frame)
 			return if Draft then Draft.getText(p1) else nil
 		end)
 	end, { Draft })))
-	local UseStableCustomTextResult = if FFlagBuildExperienceAnswerFormModule and FFlagBuildExperienceAnswerFormStableInputModule then useStableCustomText(Draft, UseSignalStateResult) else nil
+	local UseStableCustomTextResult = if FFlagBuildExperienceAnswerFormStableInputModule then useStableCustomText(Draft, UseSignalStateResult) else nil
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseLocalizationResult = UseLocalizationFunction({
 		customOption = LocalizationStringsModule.ANSWER_FORM_CUSTOM_OPTION,
@@ -112,8 +111,9 @@ return function(Frame)
 		})
 	end
 	local Match: string = string.match(Text, "^%s*(.-)%s*$") or ""
-	local v1: boolean = typeof(SelectedOptionId) == "table" and #SelectedOptionId > 0
-	local IsSubmitting = State.isSubmitting or (IsIsReadOnly or (if IsCustom then Match == "" else not v1))
+	local HasSelectedOptionId: boolean = if typeof(SelectedOptionId) == "table" then #SelectedOptionId > 0 else SelectedOptionId ~= nil
+	local HasOnAnswerBackByToolCallIdEntry = Actions.onAnswerBackByToolCallId[State.toolCallId] ~= nil
+	local IsSubmitting = State.isSubmitting or (IsIsReadOnly or (if IsCustom then Match == "" else not HasSelectedOptionId))
 	
 	return {
 		LayoutOrder = Frame.LayoutOrder,
@@ -128,8 +128,10 @@ return function(Frame)
 		customLabel = UseLocalizationResult.customOption,
 		progressText = UseLocalizationResult.progress,
 		errorText = Frame.errorText,
-		showForward = IsMultiSelect or IsCustom,
+		showForward = IsMultiSelect or (IsCustom or HasOnAnswerBackByToolCallIdEntry and (HasSelectedOptionId and not State.isSubmitting)),
 		isForwardDisabled = IsSubmitting,
+		showBack = HasOnAnswerBackByToolCallIdEntry and State.questionIndex > 1,
+		isBackDisabled = State.isSubmitting or IsIsReadOnly,
 		footerInset = UseTokensResult.Padding.Small,
 		onCustomActivated = function()
 			-- upvalues: State (copy), IsIsReadOnly (copy), SetText (copy)
@@ -153,6 +155,18 @@ return function(Frame)
 			
 			if OnAnswerConfirmedByToolCallIdEntry ~= nil then
 				OnAnswerConfirmedByToolCallIdEntry()
+			end
+		end,
+		onBack = function()
+			-- upvalues: State (copy), IsIsReadOnly (copy), Actions (copy), UseSignalStateResult (copy), Match (copy), SetText (copy)
+			if State.isSubmitting or IsIsReadOnly then return end
+			local OnAnswerBackByToolCallIdEntry: () -> () = Actions.onAnswerBackByToolCallId[State.toolCallId]
+			
+			if OnAnswerBackByToolCallIdEntry ~= nil then
+				if UseSignalStateResult ~= nil and Match == "" then
+					SetText(nil)
+				end
+				OnAnswerBackByToolCallIdEntry()
 			end
 		end,
 		onStop = Frame.onStop

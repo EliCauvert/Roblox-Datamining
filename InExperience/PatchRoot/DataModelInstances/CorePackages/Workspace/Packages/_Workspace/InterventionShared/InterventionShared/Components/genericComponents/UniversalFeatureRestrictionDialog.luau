@@ -13,13 +13,12 @@ local GenericInterventionDialogModule = require(InterventionShared.Components.ge
 local _ = require(InterventionShared.Utils.Types)
 local UseParsedBadUtterancesModule = require(InterventionShared.Hooks.useParsedBadUtterances)
 local UseRestrictionEndDateInfoModule = require(InterventionShared.Hooks.useRestrictionEndDateInfo)
-local FFlagUFRAppealsAndModNoteFixModule = require(InterventionShared.Flags.FFlagUFRAppealsAndModNoteFix)
 local FFlagUFRFriendsChatIXPExposureModule = require(InterventionShared.Flags.FFlagUFRFriendsChatIXPExposure)
-local FFlagUFRImprovementsModule = require(InterventionShared.Flags.FFlagUFRImprovements)
 local FFlagUFRRunUnlessFeatureRestrictedModule = require(Parent.UniversalFeatureRestrictions.FFlagUFRRunUnlessFeatureRestricted)
+local FFlagUFRSupportDisclaimerVariantModule = require(InterventionShared.Flags.FFlagUFRSupportDisclaimerVariant)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FFlagUFRAppealsAndModNoteFixModule (copy), ConstantsModule (copy), DetermineUFRInterventionTypeModule (copy), UseParsedBadUtterancesModule (copy), UseRestrictionEndDateInfoModule (copy), DetermineAppealsStateModule (copy), UseEffectFunction (copy), FFlagUFRFriendsChatIXPExposureModule (copy), IXPService (copy), AppUserLayers (copy), FFlagUFRImprovementsModule (copy), FFlagUFRRunUnlessFeatureRestrictedModule (copy), UseRefFunction (copy), UseCallbackFunction (copy), ReactModule (copy), GenericInterventionDialogModule (copy)
+	-- upvalues: ConstantsModule (copy), DetermineUFRInterventionTypeModule (copy), UseParsedBadUtterancesModule (copy), UseRestrictionEndDateInfoModule (copy), DetermineAppealsStateModule (copy), UseEffectFunction (copy), FFlagUFRFriendsChatIXPExposureModule (copy), IXPService (copy), AppUserLayers (copy), FFlagUFRRunUnlessFeatureRestrictedModule (copy), UseRefFunction (copy), UseCallbackFunction (copy), ReactModule (copy), GenericInterventionDialogModule (copy), FFlagUFRSupportDisclaimerVariantModule (copy)
 	local ModerationDetail = p1.moderationDetail
 	local ConsequenceTransparencyMessage = ModerationDetail.consequenceTransparencyMessage
 	local InterventionId = ModerationDetail.interventionId
@@ -27,7 +26,7 @@ return ReactModule.memo(function(p1)
 	local BadUtterances = ModerationDetail.badUtterances
 	local LabelTranslationKey = ModerationDetail.labelTranslationKey
 	local Violation = ModerationDetail.violation
-	local MessageToUser = if FFlagUFRAppealsAndModNoteFixModule and p1.abuseVector ~= ConstantsModule.AbuseVectorType.RobloxExperienceKick then nil else ModerationDetail.messageToUser
+	local MessageToUser = if p1.abuseVector == ConstantsModule.AbuseVectorType.RobloxExperienceKick then ModerationDetail.messageToUser else nil
 	local DetermineUFRInterventionTypeModuleResult = DetermineUFRInterventionTypeModule(ModerationDetail.punishmentTypeDescription)
 	local UseParsedBadUtterancesModuleResult = UseParsedBadUtterancesModule(BadUtterances or {}, { labelTranslationKey = LabelTranslationKey })
 	local Joined = table.concat(UseParsedBadUtterancesModuleResult.textItems, "\n")
@@ -40,11 +39,11 @@ return ReactModule.memo(function(p1)
 		acknowledgeable = Acknowledgeable
 	})
 	UseEffectFunction(function()
-		-- upvalues: FFlagUFRFriendsChatIXPExposureModule (upval), p1 (copy), ConstantsModule (upval), IXPService (upval), AppUserLayers (upval), FFlagUFRImprovementsModule (upval)
+		-- upvalues: FFlagUFRFriendsChatIXPExposureModule (upval), p1 (copy), ConstantsModule (upval), IXPService (upval), AppUserLayers (upval)
 		if FFlagUFRFriendsChatIXPExposureModule and p1.abuseVector == ConstantsModule.AbuseVectorType.PartyChat and game:GetEngineFeature("EnableLogFlagLinkedUserLayerExposure") then
 			IXPService:LogFlagLinkedUserLayerExposure(AppUserLayers.FriendsChatRestrictionUserIDLayer)
 		end
-		if FFlagUFRImprovementsModule and p1.onShownCallback then
+		if p1.onShownCallback then
 			p1.onShownCallback()
 		end
 	end, {})
@@ -68,8 +67,8 @@ return ReactModule.memo(function(p1)
 	end
 	return ReactModule.createElement(GenericInterventionDialogModule, {
 		useDetailedLayout = true,
-		titleText = p1.titleOverride or (if FFlagUFRImprovementsModule then ModerationDetail.title or "" else "Chat suspended for 2 days"),
-		bodyText = p1.bodyOverride or (if FFlagUFRImprovementsModule then ModerationDetail.body or "" else "You can't use chat because one or more of your messages broke the rules. If you break the rules again, you could be banned."),
+		titleText = p1.titleOverride or (ModerationDetail.title or ""),
+		bodyText = p1.bodyOverride or (ModerationDetail.body or ""),
 		userNote = MessageToUser,
 		isAppealable = DetermineAppealsStateModuleResult.isAppealable,
 		evidence = Joined,
@@ -101,6 +100,7 @@ return ReactModule.memo(function(p1)
 		onAcknowledgementSuccess = p1.onAcknowledgementSuccess,
 		onAcknowledgementFailure = p1.onAcknowledgementFailure,
 		shouldOpenAppealsPortal = DetermineAppealsStateModuleResult.shouldOpenAppealsPortal,
+		disclaimerVariant = if FFlagUFRSupportDisclaimerVariantModule then p1.disclaimerVariant else nil,
 		violationUid = if Violation then Violation.uid else nil
 	})
 end)

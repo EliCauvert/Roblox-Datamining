@@ -28,6 +28,8 @@ local FFlagEnableMarketplacePurchaseDeepLinkAttribution = SharedFlagsModule.FFla
 local FFlagRefreshPriceOnRetryAfterUpsellModule = require(PurchasePrompt.Flags.FFlagRefreshPriceOnRetryAfterUpsell)
 local FFlagPurchasePromptFetchCartPricingForLooks = SharedFlagsModule.FFlagPurchasePromptFetchCartPricingForLooks
 local FFlagLuaAppsEnablePromptVIPServerPurchase = SharedFlagsModule.FFlagLuaAppsEnablePromptVIPServerPurchase
+local FFlagPurchasePromptHandleEngineGcsChallengesModule = require(PurchasePrompt.Flags.FFlagPurchasePromptHandleEngineGcsChallenges)
+local WithEngineGcsChallengeHandlingModule = if FFlagPurchasePromptHandleEngineGcsChallengesModule then require(PurchasePrompt.Utils.withEngineGcsChallengeHandling) else nil
 local Replaced = string.gsub(string.gsub(game:GetService("ContentProvider").BaseUrl:lower(), "/m.", "/www."), "http:", "https:")
 local _ = string.gsub(Replaced, "https://www", "https://api")
 local Replaced1 = string.gsub(Replaced, "https://www", "https://apis")
@@ -130,10 +132,11 @@ local function getPlayerOwns(Player, GamePassId, InfoType)
 end
 
 local function performPurchase(InfoType, ProductId, ExpectedPrice, RequestId, IsRobloxPurchase, CollectibleItemId, CollectibleProductId, IdempotencyKey, PurchaseAuthToken, TimedOptionsDays, PurchasePayload, PurchaseOptions)
-	-- upvalues: GetFFlagEnablePromptPurchaseRequestedV2Module (copy), GetFFlagEnablePromptPurchaseRequestedV2Take2Module (copy), FFlagAXSupportRentalPurchaseInUnifiedProductPurchaseFlow (copy), MarketplaceService (copy), EngineFeatureEnablePurchasePayload (copy), FFlagEnableMarketplacePurchaseDeepLinkAttribution (copy), IsGenericChallengeResponseModule (copy)
+	-- upvalues: FFlagEnableMarketplacePurchaseDeepLinkAttribution (copy), FFlagPurchasePromptHandleEngineGcsChallengesModule (copy), GetFFlagEnablePromptPurchaseRequestedV2Module (copy), GetFFlagEnablePromptPurchaseRequestedV2Take2Module (copy), FFlagAXSupportRentalPurchaseInUnifiedProductPurchaseFlow (copy), MarketplaceService (copy), EngineFeatureEnablePurchasePayload (copy), IsGenericChallengeResponseModule (copy)
+	local PurchaseOptions1 = if FFlagEnableMarketplacePurchaseDeepLinkAttribution or FFlagPurchasePromptHandleEngineGcsChallengesModule then PurchaseOptions else nil
 	local Success, Result = pcall(function()
-		-- upvalues: GetFFlagEnablePromptPurchaseRequestedV2Module (upval), GetFFlagEnablePromptPurchaseRequestedV2Take2Module (upval), FFlagAXSupportRentalPurchaseInUnifiedProductPurchaseFlow (upval), MarketplaceService (upval), InfoType (copy), ProductId (copy), ExpectedPrice (copy), RequestId (copy), IsRobloxPurchase (copy), CollectibleItemId (copy), CollectibleProductId (copy), IdempotencyKey (copy), PurchaseAuthToken (copy), TimedOptionsDays (copy), EngineFeatureEnablePurchasePayload (upval), PurchasePayload (copy), PurchaseOptions (copy), FFlagEnableMarketplacePurchaseDeepLinkAttribution (upval)
-		return if GetFFlagEnablePromptPurchaseRequestedV2Module() or GetFFlagEnablePromptPurchaseRequestedV2Take2Module() then if FFlagAXSupportRentalPurchaseInUnifiedProductPurchaseFlow then MarketplaceService:PerformPurchase(InfoType, ProductId, ExpectedPrice, RequestId, IsRobloxPurchase, CollectibleItemId, CollectibleProductId, IdempotencyKey, PurchaseAuthToken, TimedOptionsDays, if EngineFeatureEnablePurchasePayload then PurchasePayload else nil, PurchaseOptions) elseif EngineFeatureEnablePurchasePayload then MarketplaceService:PerformPurchase(InfoType, ProductId, ExpectedPrice, RequestId, IsRobloxPurchase, CollectibleItemId, CollectibleProductId, IdempotencyKey, PurchaseAuthToken, nil, PurchasePayload, if FFlagEnableMarketplacePurchaseDeepLinkAttribution then PurchaseOptions else nil) else MarketplaceService:PerformPurchase(InfoType, ProductId, ExpectedPrice, RequestId, IsRobloxPurchase, CollectibleItemId, CollectibleProductId, IdempotencyKey, PurchaseAuthToken, nil, nil, if FFlagEnableMarketplacePurchaseDeepLinkAttribution then PurchaseOptions else nil) else MarketplaceService:PerformPurchase(InfoType, ProductId, ExpectedPrice, RequestId, IsRobloxPurchase, CollectibleItemId, CollectibleProductId, IdempotencyKey)
+		-- upvalues: GetFFlagEnablePromptPurchaseRequestedV2Module (upval), GetFFlagEnablePromptPurchaseRequestedV2Take2Module (upval), FFlagAXSupportRentalPurchaseInUnifiedProductPurchaseFlow (upval), MarketplaceService (upval), InfoType (copy), ProductId (copy), ExpectedPrice (copy), RequestId (copy), IsRobloxPurchase (copy), CollectibleItemId (copy), CollectibleProductId (copy), IdempotencyKey (copy), PurchaseAuthToken (copy), TimedOptionsDays (copy), EngineFeatureEnablePurchasePayload (upval), PurchasePayload (copy), PurchaseOptions (copy), PurchaseOptions1 (copy)
+		return if GetFFlagEnablePromptPurchaseRequestedV2Module() or GetFFlagEnablePromptPurchaseRequestedV2Take2Module() then if FFlagAXSupportRentalPurchaseInUnifiedProductPurchaseFlow then MarketplaceService:PerformPurchase(InfoType, ProductId, ExpectedPrice, RequestId, IsRobloxPurchase, CollectibleItemId, CollectibleProductId, IdempotencyKey, PurchaseAuthToken, TimedOptionsDays, if EngineFeatureEnablePurchasePayload then PurchasePayload else nil, PurchaseOptions) elseif EngineFeatureEnablePurchasePayload then MarketplaceService:PerformPurchase(InfoType, ProductId, ExpectedPrice, RequestId, IsRobloxPurchase, CollectibleItemId, CollectibleProductId, IdempotencyKey, PurchaseAuthToken, nil, PurchasePayload, PurchaseOptions1) else MarketplaceService:PerformPurchase(InfoType, ProductId, ExpectedPrice, RequestId, IsRobloxPurchase, CollectibleItemId, CollectibleProductId, IdempotencyKey, PurchaseAuthToken, nil, nil, PurchaseOptions1) else MarketplaceService:PerformPurchase(InfoType, ProductId, ExpectedPrice, RequestId, IsRobloxPurchase, CollectibleItemId, CollectibleProductId, IdempotencyKey)
 	end)
 	
 	if Success then
@@ -166,6 +169,22 @@ local function performPurchaseV2(InfoType, ProductId, ExpectedPrice, RequestId, 
 	else
 		error((tostring(Result)))
 	end
+end
+
+local function performPurchaseWithGcs(p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12)
+	-- upvalues: WithEngineGcsChallengeHandlingModule (copy), performPurchase (copy)
+	return WithEngineGcsChallengeHandlingModule(p12, function(p13)
+		-- upvalues: performPurchase (upval), p1 (copy), p2 (copy), p3 (copy), p4 (copy), p5 (copy), p6 (copy), p7 (copy), p8 (copy), p9 (copy), p10 (copy), p11 (copy)
+		return performPurchase(p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p13)
+	end)
+end
+
+local function performPurchaseV2WithGcs(p1, p2, p3, p4, p5, CollectibleItemId, CollectibleProductId, IdempotencyKey, PurchaseAuthToken, CollectibleItemInstanceId, p6)
+	-- upvalues: WithEngineGcsChallengeHandlingModule (copy), performPurchaseV2 (copy)
+	return WithEngineGcsChallengeHandlingModule(p6, function(PurchaseOptions)
+		-- upvalues: performPurchaseV2 (upval), p1 (copy), p2 (copy), p3 (copy), p4 (copy), p5 (copy), CollectibleItemId (copy), CollectibleProductId (copy), IdempotencyKey (copy), PurchaseAuthToken (copy), CollectibleItemInstanceId (copy)
+		return performPurchaseV2(p1, p2, p3, p4, p5, CollectibleItemId, CollectibleProductId, IdempotencyKey, PurchaseAuthToken, CollectibleItemInstanceId, PurchaseOptions)
+	end)
 end
 
 local function performCreatorStorePurchase(ProductTargetId, AssetType)
@@ -652,13 +671,13 @@ end
 
 return {
 	new = function()
-		-- upvalues: PromiseModule (copy), getABTestGroup (copy), getProductInfo (copy), getPlayerOwns (copy), performPurchase (copy), performPurchaseV2 (copy), GetFFlagEnableCreatorStorePurchasingCutoverModule (copy), performCreatorStorePurchase (copy), loadAssetForEquip (copy), getAccountInfo (copy), getAssetInfo (copy), getBalanceInfo (copy), getBundleDetails (copy), getProductPurchasableDetails (copy), FFlagRefreshPriceOnRetryAfterUpsellModule (copy), getCatalogItemDetails (copy), getResellers (copy), getCreatorStoreProductInfo (copy), getSubscriptionPurchaseInfo (copy), performSubscriptionPurchase (copy), getPurchaseWarning (copy), postPurchaseWarningAcknowledge (copy), checkUserPurchaseSettings (copy), getVngShopUrl (copy), performDevProductEdpPurchase (copy), getExperienceProductInfo (copy), performExperiencePurchase (copy), getUniversePrivateServerSettings (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), performVIPServerPurchase (copy), updateVIPServer (copy), updateVIPServerPermissions (copy), searchUsers (copy), performLookPurchase (copy), getUnifiedPurchaseFlowUserEligibility (copy), FFlagPurchasePromptFetchCartPricingForLooks (copy), performLookPurchaseBulkPurchase (copy), FFlagEnableUnifiedPurchaseFlowForDevSubs (copy), performDeveloperSubscriptionRobuxPurchase (copy), getSubscriptionProductInfo (copy), FFlagUnifiedPurchaseSupportRefetchingLooksAfterUpsellModule (copy), GetLookDetailsV2ProductInfo (copy), postCartPricing (copy), postInGameItemCartPricing (copy)
+		-- upvalues: PromiseModule (copy), getABTestGroup (copy), getProductInfo (copy), getPlayerOwns (copy), FFlagPurchasePromptHandleEngineGcsChallengesModule (copy), performPurchaseWithGcs (copy), performPurchase (copy), performPurchaseV2WithGcs (copy), performPurchaseV2 (copy), GetFFlagEnableCreatorStorePurchasingCutoverModule (copy), performCreatorStorePurchase (copy), loadAssetForEquip (copy), getAccountInfo (copy), getAssetInfo (copy), getBalanceInfo (copy), getBundleDetails (copy), getProductPurchasableDetails (copy), FFlagRefreshPriceOnRetryAfterUpsellModule (copy), getCatalogItemDetails (copy), getResellers (copy), getCreatorStoreProductInfo (copy), getSubscriptionPurchaseInfo (copy), performSubscriptionPurchase (copy), getPurchaseWarning (copy), postPurchaseWarningAcknowledge (copy), checkUserPurchaseSettings (copy), getVngShopUrl (copy), performDevProductEdpPurchase (copy), getExperienceProductInfo (copy), performExperiencePurchase (copy), getUniversePrivateServerSettings (copy), FFlagLuaAppsEnablePromptVIPServerPurchase (copy), performVIPServerPurchase (copy), updateVIPServer (copy), updateVIPServerPermissions (copy), searchUsers (copy), performLookPurchase (copy), getUnifiedPurchaseFlowUserEligibility (copy), FFlagPurchasePromptFetchCartPricingForLooks (copy), performLookPurchaseBulkPurchase (copy), FFlagEnableUnifiedPurchaseFlowForDevSubs (copy), performDeveloperSubscriptionRobuxPurchase (copy), getSubscriptionProductInfo (copy), FFlagUnifiedPurchaseSupportRefetchingLooksAfterUpsellModule (copy), GetLookDetailsV2ProductInfo (copy), postCartPricing (copy), postInGameItemCartPricing (copy)
 		local config = {
 			getABTestGroup = PromiseModule.promisify(getABTestGroup),
 			getProductInfo = PromiseModule.promisify(getProductInfo),
 			getPlayerOwns = PromiseModule.promisify(getPlayerOwns),
-			performPurchase = PromiseModule.promisify(performPurchase),
-			performPurchaseV2 = PromiseModule.promisify(performPurchaseV2),
+			performPurchase = if FFlagPurchasePromptHandleEngineGcsChallengesModule then performPurchaseWithGcs else PromiseModule.promisify(performPurchase),
+			performPurchaseV2 = if FFlagPurchasePromptHandleEngineGcsChallengesModule then performPurchaseV2WithGcs else PromiseModule.promisify(performPurchaseV2),
 			performCreatorStorePurchase = if GetFFlagEnableCreatorStorePurchasingCutoverModule() then PromiseModule.promisify(performCreatorStorePurchase) else nil,
 			loadAssetForEquip = PromiseModule.promisify(loadAssetForEquip),
 			getAccountInfo = PromiseModule.promisify(getAccountInfo),

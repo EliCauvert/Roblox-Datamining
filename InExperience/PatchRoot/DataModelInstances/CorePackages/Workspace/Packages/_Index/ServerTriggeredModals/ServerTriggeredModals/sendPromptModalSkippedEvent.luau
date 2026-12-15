@@ -13,7 +13,7 @@ local config = {
 return function(CustomFields)
 	-- upvalues: TelemetryService (copy), config (copy)
 	TelemetryService:LogEvent(config, {
-		standardizedFields = { "addSessionInfo" },
+		standardizedFields = { Enum.TelemetryStandardizedField.AddSessionInfo },
 		customFields = CustomFields
 	})
 end

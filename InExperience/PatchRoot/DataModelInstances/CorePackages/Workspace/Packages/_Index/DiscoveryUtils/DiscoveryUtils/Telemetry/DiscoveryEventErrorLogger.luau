@@ -28,7 +28,7 @@ return {
 		end
 		TelemetryService:LogCounter(config1, { customFields = { errorType = ErrorType } }, 1)
 		TelemetryService:LogEvent(config, {
-			standardizedFields = if UpdateDiscoveryEventErrorDetailsLogging then { "addSessionInfo" } else nil,
+			standardizedFields = if UpdateDiscoveryEventErrorDetailsLogging then { Enum.TelemetryStandardizedField.AddSessionInfo } else nil,
 			customFields = CryoModule.Dictionary.join(p1 or {}, { errorType = ErrorType, errorMessage = ErrorMessage })
 		})
 	end

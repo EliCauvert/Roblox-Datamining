@@ -1,36 +1,38 @@
 ﻿local ExperienceService = game:GetService("ExperienceService")
 local Parent = script.Parent
 local _ = require(Parent.GameProtocolTypes)
+local RatingClaimTelemetryModule = require(Parent.RatingClaimTelemetry)
 local FFlagGameJoinRatingContextParams = require(Parent.Parent.SharedFlags).FFlagGameJoinRatingContextParams
 
 return {
-	LaunchExperience = function(_, p1, Source, Callback)
-		-- upvalues: FFlagGameJoinRatingContextParams (copy), ExperienceService (copy)
+	LaunchExperience = function(_, ReportResult, Source, Callback)
+		-- upvalues: FFlagGameJoinRatingContextParams (copy), RatingClaimTelemetryModule (copy), ExperienceService (copy)
 		if FFlagGameJoinRatingContextParams then
-			local Tbl = p1
+			local ReportResult1 = RatingClaimTelemetryModule.report(ReportResult, Source)
+			ReportResult = ReportResult1
 			
-			if type(Tbl.universeId) == "string" then
-				local Copy = table.clone(Tbl)
-				Copy.universeId = tonumber(Tbl.universeId)
-				p1 = Copy
+			if type(ReportResult1.universeId) == "string" then
+				local Copy = table.clone(ReportResult1)
+				Copy.universeId = tonumber(ReportResult1.universeId)
+				ReportResult = Copy
 			end
 		end
 		if Source == nil then
 			if Callback == nil then
-				ExperienceService:LaunchExperience(p1)
+				ExperienceService:LaunchExperience(ReportResult)
 				
 				return
 			else
-				ExperienceService:LaunchExperienceFromSourceWithCallback(p1, "", Callback)
+				ExperienceService:LaunchExperienceFromSourceWithCallback(ReportResult, "", Callback)
 				
 				return
 			end
 		elseif Callback == nil then
-			ExperienceService:LaunchExperienceFromSource(p1, Source)
+			ExperienceService:LaunchExperienceFromSource(ReportResult, Source)
 			
 			return
 		else
-			ExperienceService:LaunchExperienceFromSourceWithCallback(p1, Source, Callback)
+			ExperienceService:LaunchExperienceFromSourceWithCallback(ReportResult, Source, Callback)
 		end
 	end,
 	RegisterForExperienceJoin = function(_, Callback)

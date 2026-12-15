@@ -5,6 +5,7 @@ local GetConversationStoreModule = require(AppChat.Stores.GetConversationStore)
 local ReceivedConversationModule = require(AppChat.Conversations.Actions.ReceivedConversation)
 local EnumScreensModule = require(AppChat.EnumScreens)
 local ConversationRoduxSeedModule = require(AppChat.Utils.ConversationRoduxSeed)
+local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
 local IsFriendsPlaceholderConversationIdFunction = ConversationRoduxSeedModule.isFriendsPlaceholderConversationId
 local NormalizeStoreConversationForRoduxFunction = ConversationRoduxSeedModule.normalizeStoreConversationForRodux
 local RootedChatDetailsNavigationModule = {
@@ -31,7 +32,7 @@ local RootedChatDetailsNavigationModule = {
 }
 
 function RootedChatDetailsNavigationModule.tryNavigateToRootedChatDetails(p1, p2): boolean
-	-- upvalues: GetConversationStoreModule (copy), ReceivedConversationModule (copy), NormalizeStoreConversationForRoduxFunction (copy), IsFriendsPlaceholderConversationIdFunction (copy), ConversationChannelsModule (copy), RootedChatDetailsNavigationModule (copy)
+	-- upvalues: GetConversationStoreModule (copy), FFlagAppChatUseSignalsForConversationsModule (copy), ReceivedConversationModule (copy), NormalizeStoreConversationForRoduxFunction (copy), IsFriendsPlaceholderConversationIdFunction (copy), ConversationChannelsModule (copy), RootedChatDetailsNavigationModule (copy)
 	local ConversationId = p2 and p2.conversationId
 	
 	if not ConversationId or p2.rooted ~= true then
@@ -39,7 +40,7 @@ function RootedChatDetailsNavigationModule.tryNavigateToRootedChatDetails(p1, p2
 	end
 	local Conversation = GetConversationStoreModule(false).getConversation(ConversationId, false)
 	
-	if Conversation then
+	if not FFlagAppChatUseSignalsForConversationsModule and Conversation then
 		p1.dispatch(ReceivedConversationModule(NormalizeStoreConversationForRoduxFunction(Conversation)))
 	end
 	if Conversation == nil and not IsFriendsPlaceholderConversationIdFunction(ConversationId) or Conversation ~= nil and Conversation.source ~= ConversationChannelsModule.Source.Friends then

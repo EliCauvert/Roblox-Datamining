@@ -12,6 +12,8 @@ local UnavailablePromptModule = require(CoreScriptsPlayerFeedback.Components.Una
 local PlayerSupportUnavailablePromptModule = require(CoreScriptsPlayerFeedback.Components.PlayerSupportUnavailablePrompt)
 local PlayerSupportToastModule = require(CoreScriptsPlayerFeedback.Components.PlayerSupportToast)
 local FFlagPlayerSupportPromptEventIngestModule = require(CoreScriptsPlayerFeedback.Flags.FFlagPlayerSupportPromptEventIngest)
+local FFlagPlayerSupportAlwaysShareUserIdModule = require(CoreScriptsPlayerFeedback.Flags.FFlagPlayerSupportAlwaysShareUserId)
+local FFlagPlayerSupportAllowCreatorReplyModule = require(CoreScriptsPlayerFeedback.Flags.FFlagPlayerSupportAllowCreatorReply)
 local PlayerSupportPromptTelemetryModule = require(CoreScriptsPlayerFeedback.Telemetry.PlayerSupportPromptTelemetry)
 local ConstantsModule = require(CoreScriptsPlayerFeedback.constants)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
@@ -24,6 +26,19 @@ local config1 = {
 	TICKET_CREATION_TEXT_FILTER_ERROR = true,
 	TICKET_CREATION_GIBBERISH_ERROR = true
 }
+local config2 = {
+	UserIdAlwaysShared = false,
+	RepliesTurnedOffBySystem = false
+}
+local FFlagPlayerSupportAlwaysShareUserIdModule1 = FFlagPlayerSupportAlwaysShareUserIdModule or FFlagPlayerSupportAllowCreatorReplyModule
+
+local function _(p1)
+	return if type(p1) == "table" then {
+		UserIdAlwaysShared = p1.UserIdAlwaysShared == true,
+		RepliesTurnedOffBySystem = p1.RepliesTurnedOffBySystem == true
+	} else nil
+end
+
 local MemoResult = ReactModule.memo(function(p1)
 	-- upvalues: ReactModule (copy), CryoModule (copy), UnavailablePromptModule (copy), PlayerFeedbackPromptModule (copy), PromptConnectionsModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState({ promptType = nil, promptData = nil, promptQueue = {} })
@@ -118,7 +133,7 @@ local MemoResult = ReactModule.memo(function(p1)
 	})
 end)
 local MemoResult1 = ReactModule.memo(function(p1)
-	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), CryoModule (copy), FFlagPlayerSupportPromptEventIngestModule (copy), PlayerSupportPromptTelemetryModule (copy), ConstantsModule (copy), config (copy), UnavailablePromptModule (copy), PlayerSupportUnavailablePromptModule (copy), config1 (copy), PlayerSupportPromptModule (copy), PlayerFeedbackPromptModule (copy), PromptConnectionsModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), PlayerSupportToastModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), FFlagPlayerSupportAllowCreatorReplyModule (copy), FFlagPlayerSupportAlwaysShareUserIdModule1 (copy), config2 (copy), FFlagPlayerSupportAlwaysShareUserIdModule (copy), CryoModule (copy), FFlagPlayerSupportPromptEventIngestModule (copy), PlayerSupportPromptTelemetryModule (copy), ConstantsModule (copy), config (copy), UnavailablePromptModule (copy), PlayerSupportUnavailablePromptModule (copy), config1 (copy), PlayerSupportPromptModule (copy), PlayerFeedbackPromptModule (copy), PromptConnectionsModule (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), PlayerSupportToastModule (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		ToastSubmitted = "CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Toast.Submitted",
 		ToastFailed = "CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Toast.Failed"
@@ -128,13 +143,31 @@ local MemoResult1 = ReactModule.memo(function(p1)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState("")
 	local UseStateResult4, UseStateResult2_3 = ReactModule.useState("")
 	local UseStateResult5, UseStateResult2_4 = ReactModule.useState(false)
+	local v2 = nil
+	local Callback = nil
+	
+	if FFlagPlayerSupportAllowCreatorReplyModule then
+		v2, Callback = ReactModule.useState(true)
+	end
+	local v3 = nil
+	local Callback1 = nil
+	
+	if FFlagPlayerSupportAlwaysShareUserIdModule1 then
+		v3, Callback1 = ReactModule.useState(config2)
+	end
+	local UserIdAlwaysShared = FFlagPlayerSupportAlwaysShareUserIdModule and v3.UserIdAlwaysShared
+	local NoRepliesTurnedOffBySystem: boolean = FFlagPlayerSupportAllowCreatorReplyModule and not v3.RepliesTurnedOffBySystem
 	local PromptData = UseStateResult.promptData
 	local PromptType = UseStateResult.promptType
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2_2 (copy), UseStateResult2_3 (copy), UseStateResult2_4 (copy)
+		-- upvalues: UseStateResult2_2 (copy), UseStateResult2_3 (copy), UseStateResult2_4 (copy), FFlagPlayerSupportAllowCreatorReplyModule (upval), Callback (ref)
 		UseStateResult2_2("")
 		UseStateResult2_3("")
 		UseStateResult2_4(false)
+		
+		if FFlagPlayerSupportAllowCreatorReplyModule then
+			Callback(true)
+		end
 	end, {})
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2_1 (copy)
@@ -174,18 +207,26 @@ local MemoResult1 = ReactModule.memo(function(p1)
 			}
 		end)
 	end, {})
-	local UseResult4 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2 (copy), CryoModule (upval)
-		UseStateResult2(function(p2)
+	local UseResult4 = ReactModule.useCallback(function(p2)
+		-- upvalues: FFlagPlayerSupportAlwaysShareUserIdModule1 (upval), Callback1 (ref), UseStateResult2 (copy), CryoModule (upval)
+		local Config = if FFlagPlayerSupportAlwaysShareUserIdModule1 and type(p2) == "table" then {
+			UserIdAlwaysShared = p2.UserIdAlwaysShared == true,
+			RepliesTurnedOffBySystem = p2.RepliesTurnedOffBySystem == true
+		} else nil
+		
+		if Config then
+			Callback1(Config)
+		end
+		UseStateResult2(function(p3)
 			-- upvalues: CryoModule (upval)
-			return if p2.promptType == nil then {
+			return if p3.promptType == nil then {
 				promptType = "PromptPlayerSupport",
 				promptData = {},
 				promptQueue = {}
 			} else {
-				promptType = p2.promptType,
-				promptData = p2.promptData,
-				promptQueue = CryoModule.List.join(p2.promptQueue or {}, { { promptType = "PromptPlayerSupport", promptData = {} } })
+				promptType = p3.promptType,
+				promptData = p3.promptData,
+				promptQueue = CryoModule.List.join(p3.promptQueue or {}, { { promptType = "PromptPlayerSupport", promptData = {} } })
 			}
 		end)
 	end, {})
@@ -210,11 +251,11 @@ local MemoResult1 = ReactModule.memo(function(p1)
 		end)
 	end, {})
 	local UseResult6 = ReactModule.useCallback(function(Reason)
-		-- upvalues: FFlagPlayerSupportPromptEventIngestModule (upval), PlayerSupportPromptTelemetryModule (upval), UseStateResult4 (copy), ConstantsModule (upval), UseStateResult5 (copy), UseStateResult3 (copy), config (upval), UseResult (copy), UseStateResult2_1 (copy), UseLocalizationResult (copy), UseStateResult2 (copy), CryoModule (upval)
+		-- upvalues: FFlagPlayerSupportPromptEventIngestModule (upval), PlayerSupportPromptTelemetryModule (upval), UseStateResult4 (copy), UserIdAlwaysShared (copy), ConstantsModule (upval), UseStateResult5 (copy), UseStateResult3 (copy), config (upval), UseResult (copy), UseStateResult2_1 (copy), UseLocalizationResult (copy), UseStateResult2 (copy), CryoModule (upval)
 		if FFlagPlayerSupportPromptEventIngestModule then
 			PlayerSupportPromptTelemetryModule.logTicketResult(Reason, {
 				category = UseStateResult4,
-				shareUserId = ConstantsModule.PLAYER_SUPPORT_CATEGORIES_REQUIRING_USER_ID[UseStateResult4] == true or UseStateResult5,
+				shareUserId = if UserIdAlwaysShared then true else ConstantsModule.PLAYER_SUPPORT_CATEGORIES_REQUIRING_USER_ID[UseStateResult4] == true or UseStateResult5,
 				descriptionLength = #UseStateResult3
 			})
 		end
@@ -245,11 +286,8 @@ local MemoResult1 = ReactModule.memo(function(p1)
 			end)
 		end
 	end, if FFlagPlayerSupportPromptEventIngestModule then {
-		UseLocalizationResult,
-		UseResult,
-		UseStateResult4,
-		UseStateResult5,
-		UseStateResult3
+		UseLocalizationResult, UseResult, UseStateResult4, UseStateResult5,
+		UseStateResult3, UserIdAlwaysShared
 	} else { UseLocalizationResult, UseResult })
 	local Element = nil
 	
@@ -279,6 +317,9 @@ local MemoResult1 = ReactModule.memo(function(p1)
 				setCategory = UseStateResult2_3,
 				shareUserId = UseStateResult5,
 				setShareUserId = UseStateResult2_4,
+				userIdAlwaysShared = UserIdAlwaysShared,
+				allowCreatorReply = if NoRepliesTurnedOffBySystem then v2 else nil,
+				setAllowCreatorReply = if NoRepliesTurnedOffBySystem then Callback else nil,
 				onFormAbandoned = UseResult
 			})
 		elseif PromptType == "PromptFeedback" then

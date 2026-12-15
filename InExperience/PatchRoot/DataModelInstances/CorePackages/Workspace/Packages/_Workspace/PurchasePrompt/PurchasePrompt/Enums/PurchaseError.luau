@@ -3,12 +3,13 @@
 	"AlreadyOwn", "PremiumOnly", "Under13", "Limited", "Guest",
 	"ThirdPartyDisabled", "NotEnoughRobux", "NotEnoughRobuxXbox",
 	"NotEnoughRobuxNoUpsell", "TwoFactorNeeded", "TwoFactorNeededSettings",
-	"UnknownFailure", "UnknownFailureNoItemName", "PriceChanged",
-	"PurchaseDisabled", "InvalidFunds", "InvalidFundsUnknown", "AlreadySubscribed",
-	"SubscriptionExceededUserSpendLimit", "SubscriptionUnsupportedLocale",
-	"RestrictedUser", "SubscriptionPurchasePlatformNotSupported",
-	"SubscriptionInvalidSaleLocation", "SubscriptionNotForSale", "VpcRequired",
-	"ExceedParentalSpendLimit", "EconomicRestriction",
-	"PendingProductsLimitExceeded", "UnsupportedInStudio", "VIPServerUnavailable",
-	"VIPServerTooManyFreeServersOnGame", "VIPServerTooManyTotalActiveFreeServers"
+	"ChallengeCancelled", "UnknownFailure", "UnknownFailureNoItemName",
+	"PriceChanged", "PurchaseDisabled", "InvalidFunds", "InvalidFundsUnknown",
+	"AlreadySubscribed", "SubscriptionExceededUserSpendLimit",
+	"SubscriptionUnsupportedLocale", "RestrictedUser",
+	"SubscriptionPurchasePlatformNotSupported", "SubscriptionInvalidSaleLocation",
+	"SubscriptionNotForSale", "VpcRequired", "ExceedParentalSpendLimit",
+	"EconomicRestriction", "PendingProductsLimitExceeded", "UnsupportedInStudio",
+	"VIPServerUnavailable", "VIPServerTooManyFreeServersOnGame",
+	"VIPServerTooManyTotalActiveFreeServers"
 }))

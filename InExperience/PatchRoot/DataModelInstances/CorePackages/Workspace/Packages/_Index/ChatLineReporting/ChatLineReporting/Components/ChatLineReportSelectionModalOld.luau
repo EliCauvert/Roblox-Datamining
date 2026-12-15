@@ -10,7 +10,6 @@ local ChatLineReportInfoModule = require(ChatLineReporting.Components.ChatLineRe
 local ChatLineReportModalWindowModule = require(ChatLineReporting.Components.ChatLineReportModalWindow)
 local ChatLineReportSelectableLineModule = require(ChatLineReporting.Components.ChatLineReportSelectableLine)
 local IsSystemMessageModule = require(ChatLineReporting.Common.isSystemMessage)
-local FFlagChatLineSelectionModalCleanupSizeListenersModule = require(ChatLineReporting.Flags.FFlagChatLineSelectionModalCleanupSizeListeners)
 local ButtonType = UIBloxModule.App.Button.Enum.ButtonType
 local FoundationModule = require(Parent.Foundation)
 local Empty = FoundationModule.Empty
@@ -66,63 +65,37 @@ local function useAbsoluteSizeListener(Current, UseRefResult)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), createChildren (copy), CryoModule (copy), UseLayerCollectorFunction (copy), FFlagChatLineSelectionModalCleanupSizeListenersModule (copy), useAbsoluteSizeListener (copy), ChatLineReportModalWindowModule (copy), ButtonType (copy), ChatLineReportInfoModule (copy), Empty (copy), ScrollView (copy), ScrollBarVisibility (copy), RadioGroup (copy)
+	-- upvalues: ReactModule (copy), UseLocalizationFunction (copy), ConstantsModule (copy), createChildren (copy), CryoModule (copy), UseLayerCollectorFunction (copy), useAbsoluteSizeListener (copy), ChatLineReportModalWindowModule (copy), ButtonType (copy), ChatLineReportInfoModule (copy), Empty (copy), ScrollView (copy), ScrollBarVisibility (copy), RadioGroup (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
-	local UseRefResult = ReactModule.useRef(nil)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(0)
-	local UseRefResult1 = ReactModule.useRef(nil)
+	local UseRefResult = ReactModule.useRef(nil)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(0)
-	local UseRefResult2 = ReactModule.useRef(nil)
+	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseLocalizationResult = UseLocalizationFunction(ConstantsModule.ChatLineLocalizationKeys)
 	local Children, Children2 = createChildren(p1.messages, p1.setSelectedMessage, UseLocalizationResult, UseStateResult3)
 	local IsEmpty = CryoModule.isEmpty(Children)
 	local UseLayerCollectorResult = UseLayerCollectorFunction()
 	local AbsoluteSize = UseLayerCollectorResult.absoluteSize
-	local v1 = nil
-	local v2 = nil
-	
-	if FFlagChatLineSelectionModalCleanupSizeListenersModule then
-		v1 = useAbsoluteSizeListener(function(Frame)
-			-- upvalues: UseStateResult2_1 (copy)
-			UseStateResult2_1(Frame.AbsoluteSize.Y)
-		end)
-		v2 = useAbsoluteSizeListener(function(Frame)
-			-- upvalues: UseStateResult2_2 (copy)
-			UseStateResult2_2(Frame.AbsoluteSize.X)
-		end, UseRefResult1)
-	end
+	local UseAbsoluteSizeListenerResult = useAbsoluteSizeListener(function(Frame)
+		-- upvalues: UseStateResult2_1 (copy)
+		UseStateResult2_1(Frame.AbsoluteSize.Y)
+	end)
+	local UseAbsoluteSizeListenerResult1 = useAbsoluteSizeListener(function(Frame)
+		-- upvalues: UseStateResult2_2 (copy)
+		UseStateResult2_2(Frame.AbsoluteSize.X)
+	end, UseRefResult)
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagChatLineSelectionModalCleanupSizeListenersModule (upval), UseRefResult (copy), UseStateResult2_1 (copy)
-		if FFlagChatLineSelectionModalCleanupSizeListenersModule then return end
+		-- upvalues: UseRefResult (copy), UseRefResult1 (copy), ConstantsModule (upval)
 		if UseRefResult.current then
-			UseRefResult.current:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
-				-- upvalues: UseStateResult2_1 (upval), UseRefResult (upval)
-				UseStateResult2_1(UseRefResult.current.AbsoluteSize.Y)
-			end)
-		end
-	end, { UseRefResult.current, AbsoluteSize })
-	ReactModule.useEffect(function()
-		-- upvalues: FFlagChatLineSelectionModalCleanupSizeListenersModule (upval), UseRefResult1 (copy), UseStateResult2_2 (copy)
-		if FFlagChatLineSelectionModalCleanupSizeListenersModule then return end
-		if UseRefResult1.current then
-			UseRefResult1.current:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
-				-- upvalues: UseStateResult2_2 (upval), UseRefResult1 (upval)
-				UseStateResult2_2(UseRefResult1.current.AbsoluteSize.X)
-			end)
-		end
-	end, { UseRefResult1.current, AbsoluteSize })
-	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult1 (copy), UseRefResult2 (copy), ConstantsModule (upval)
-		if UseRefResult1.current then
-			local ScrollingFrame = UseRefResult1.current:FindFirstChildWhichIsA("ScrollingFrame", true)
+			local ScrollingFrame = UseRefResult.current:FindFirstChildWhichIsA("ScrollingFrame", true)
 			
 			if ScrollingFrame then
-				UseRefResult2.current = ScrollingFrame
-				UseRefResult2.current.CanvasPosition = Vector2.new(0, ConstantsModule.SelectionModalCanvasPositionTopPadding)
-				UseRefResult2.current.Selectable = false
+				UseRefResult1.current = ScrollingFrame
+				UseRefResult1.current.CanvasPosition = Vector2.new(0, ConstantsModule.SelectionModalCanvasPositionTopPadding)
+				UseRefResult1.current.Selectable = false
 			end
 		end
-	end, { UseRefResult1.current })
+	end, { UseRefResult.current })
 	
 	return ReactModule.createElement(ChatLineReportModalWindowModule, {
 		screenSize = Vector2.new(AbsoluteSize.X, AbsoluteSize.Y - UseLayerCollectorResult.insets.top),
@@ -157,7 +130,7 @@ return function(p1)
 				scrollBarVisibility = ScrollBarVisibility.Always,
 				ScrollingDirection = Enum.ScrollingDirection.Y
 			},
-			ref = if FFlagChatLineSelectionModalCleanupSizeListenersModule then v2 else UseRefResult1
+			ref = UseAbsoluteSizeListenerResult1
 		}, {
 			UIPadding = ReactModule.createElement("UIPadding", {
 				PaddingTop = UDim.new(0, 12),
@@ -172,7 +145,7 @@ return function(p1)
 						selected_chat_line_index = Children2[p2]
 					})
 				end,
-				ref = if FFlagChatLineSelectionModalCleanupSizeListenersModule then v1 else UseRefResult
+				ref = UseAbsoluteSizeListenerResult
 			}, Children)
 		})
 	})

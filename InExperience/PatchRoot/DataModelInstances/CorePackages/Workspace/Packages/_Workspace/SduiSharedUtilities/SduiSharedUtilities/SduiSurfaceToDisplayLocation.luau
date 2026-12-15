@@ -23,5 +23,6 @@
 	ExperienceDetailsPrompts = "DISPLAY_LOCATION_PROMPTS",
 	ProfilePlatform = "DISPLAY_LOCATION_PROMPTS",
 	Sandbox = "DISPLAY_LOCATION_SANDBOX",
-	NotificationStreamContentPage = "DISPLAY_LOCATION_NOTIFICATION_STREAM"
+	NotificationStreamContentPage = "DISPLAY_LOCATION_NOTIFICATION_STREAM",
+	UserProfile = "DISPLAY_LOCATION_USER_PROFILE"
 }

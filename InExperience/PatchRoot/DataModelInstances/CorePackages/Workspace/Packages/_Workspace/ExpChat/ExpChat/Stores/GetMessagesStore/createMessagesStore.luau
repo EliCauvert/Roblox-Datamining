@@ -61,7 +61,7 @@ function getChatTranslationEnabled()
 end
 
 return function(Callback)
-	-- upvalues: CreateSignalFunction (copy), FFlagExpChatMessagesStoreUseProxyModule (copy), CreateProxyFunction (copy), CreateComputedFunction (copy), Dictionary (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), FFlagExpChatMessagesStoreBatchModule (copy), SignalsExperimentalModule (copy), FFlagExpChatRenderHistoricalMessagesModule (copy), List (copy), ExpChatMessageHistoryExperimentation (copy), IsBorderlessBubbleChatEnabledModule (copy), GetServerTimeNowMillisModule (copy), FFlagExpChatEvictFloodcheckedFromWindowOrderModule (copy), FFlagExpChatMessagesStoreMemoryCleanupModule (copy), HttpService (copy), FFlagExpChatMessagesStoreKeepInByMessageIdModule (copy), FFlagExpChatMessageHistoryExperiment (copy), FFlagExpChatEnableV2ChatWindowModule (copy), Set (copy), SanitizeForRichTextModule (copy), GetFFlagExpChatSyntheticSystemMessageRichTextFunction (copy), GenerateRichSystemMessageTextFormatModule (copy), FFlagExpChatDictation (copy), ComputeNameColorFunction (copy), Players (copy), FFlagEnableInExpChatRewriteModule (copy), GetTextAndTranslationModule (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (copy), IsWhiteSpaceOnlyModule (copy), FFlagExpChatFixLocalUserVerifiedBadgeModule (copy), FFlagExpChatPresetChatEnabled (copy), FFlagExpChatUseChatConfigStore (copy), GetChatConfigurationStoreModule (copy), ExpChatSharedModule (copy), FFlagEnableInExpChatSummaryOnLuaModule (copy), FFlagExpChatDisableUniverseBubbleChat (copy), FFlagExpChatGlobalTabDefaultModule (copy), IsGlobalBubbleChatEnabledModule (copy), ShouldRenderTextChannelInDefaultWindowFunction (copy), GetTextChannelDisplayModeFunction (copy), GetFFlagExpChatTelemetryEventTriggerModule (copy), ExpChatPresetChatEmojiEffectExperimentation (copy), LogPresetChatEmojiEffectExposureModule (copy), FIntExpChatRandomCharChangeLowerBoundModule (copy), FIntExpChatRandomCharChangeUpperBoundModule (copy), ConfigModule (copy), FFlagExpChatClearHiddenMessagesPostAgeCheckModule (copy)
+	-- upvalues: CreateSignalFunction (copy), FFlagExpChatMessagesStoreUseProxyModule (copy), CreateProxyFunction (copy), CreateComputedFunction (copy), Dictionary (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (copy), FFlagExpChatMessagesStoreBatchModule (copy), SignalsExperimentalModule (copy), FFlagExpChatRenderHistoricalMessagesModule (copy), Players (copy), List (copy), ExpChatMessageHistoryExperimentation (copy), IsBorderlessBubbleChatEnabledModule (copy), GetServerTimeNowMillisModule (copy), FFlagExpChatEvictFloodcheckedFromWindowOrderModule (copy), FFlagExpChatMessagesStoreMemoryCleanupModule (copy), HttpService (copy), FFlagExpChatMessagesStoreKeepInByMessageIdModule (copy), FFlagExpChatMessageHistoryExperiment (copy), FFlagExpChatEnableV2ChatWindowModule (copy), Set (copy), SanitizeForRichTextModule (copy), GetFFlagExpChatSyntheticSystemMessageRichTextFunction (copy), GenerateRichSystemMessageTextFormatModule (copy), FFlagExpChatDictation (copy), ComputeNameColorFunction (copy), FFlagEnableInExpChatRewriteModule (copy), GetTextAndTranslationModule (copy), GetFFlagExpChatProtectedChatInternalAPIsFunction (copy), IsWhiteSpaceOnlyModule (copy), FFlagExpChatFixLocalUserVerifiedBadgeModule (copy), FFlagExpChatPresetChatEnabled (copy), FFlagExpChatUseChatConfigStore (copy), GetChatConfigurationStoreModule (copy), ExpChatSharedModule (copy), FFlagEnableInExpChatSummaryOnLuaModule (copy), FFlagExpChatDisableUniverseBubbleChat (copy), FFlagExpChatGlobalTabDefaultModule (copy), IsGlobalBubbleChatEnabledModule (copy), ShouldRenderTextChannelInDefaultWindowFunction (copy), GetTextChannelDisplayModeFunction (copy), GetFFlagExpChatTelemetryEventTriggerModule (copy), ExpChatPresetChatEmojiEffectExperimentation (copy), LogPresetChatEmojiEffectExposureModule (copy), FIntExpChatRandomCharChangeLowerBoundModule (copy), FIntExpChatRandomCharChangeUpperBoundModule (copy), ConfigModule (copy), FFlagExpChatClearHiddenMessagesPostAgeCheckModule (copy)
 	local config = {
 		canLocalUserChat = false,
 		isBubbleChatEnabled = false,
@@ -400,7 +400,7 @@ return function(Callback)
 	
 	local _ = function(p3)
 		-- upvalues: FFlagExpChatMessagesStoreUseProxyModule (upval), Proxy (copy), Signal (copy), IsBorderlessBubbleChatEnabledModule (upval), GetServerTimeNowMillisModule (upval), FFlagExpChatEvictFloodcheckedFromWindowOrderModule (upval), Signal2_2 (copy), List (upval), resolveChannelNameForMapOrder (copy), Signal2_3 (copy), Dictionary (upval), Signal2 (copy), FFlagExpChatMessagesStoreMemoryCleanupModule (upval), Proxy1 (copy), Signal2_1 (copy), FFlagExpChatRenderHistoricalMessagesModule (upval), writeByMessageId (copy), keepHistoricalFlag (copy), Signal3 (copy), config (copy), Signal10 (copy), HttpService (upval), Signal2_6 (copy), Signal2_7 (copy), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), Signal11 (copy), Signal4 (copy), FFlagExpChatMessagesStoreKeepInByMessageIdModule (upval), Signal9 (copy), t2 (copy), insertWindowMessageIdInOrder (copy), FFlagExpChatMessageHistoryExperiment (upval), capHistoricalPrefix (copy), FFlagExpChatEnableV2ChatWindowModule (upval), Signal14 (copy), Flag1 (ref), Callback2 (ref), Flag (ref), Callback1 (ref), FFlagExpChatMessagesStoreBatchModule (upval), SignalsExperimentalModule (upval)
-		local function v147()
+		local function v151()
 			-- upvalues: FFlagExpChatMessagesStoreUseProxyModule (upval), Proxy (upval), Signal (upval), IsBorderlessBubbleChatEnabledModule (upval), p3 (copy), GetServerTimeNowMillisModule (upval), FFlagExpChatEvictFloodcheckedFromWindowOrderModule (upval), Signal2_2 (upval), List (upval), resolveChannelNameForMapOrder (upval), Signal2_3 (upval), Dictionary (upval), Signal2 (upval), FFlagExpChatMessagesStoreMemoryCleanupModule (upval), Proxy1 (upval), Signal2_1 (upval), FFlagExpChatRenderHistoricalMessagesModule (upval), writeByMessageId (upval), keepHistoricalFlag (upval), Signal3 (upval), config (upval), Signal10 (upval), HttpService (upval), Signal2_6 (upval), Signal2_7 (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), Signal11 (upval), Signal4 (upval), FFlagExpChatMessagesStoreKeepInByMessageIdModule (upval), Signal9 (upval), t2 (upval), insertWindowMessageIdInOrder (upval), FFlagExpChatMessageHistoryExperiment (upval), capHistoricalPrefix (upval), FFlagExpChatEnableV2ChatWindowModule (upval), Signal14 (upval), Flag1 (upval), Callback2 (upval), Flag (upval), Callback1 (upval)
 			local v1 = if FFlagExpChatMessagesStoreUseProxyModule then Proxy else Signal(false)
 			
@@ -445,7 +445,7 @@ return function(Callback)
 					if p3.userId then
 						local UserId1 = p3.userId
 						
-						local function v156(p4)
+						local function v160(p4)
 							-- upvalues: FFlagExpChatMessagesStoreMemoryCleanupModule (upval), List (upval), p3 (upval)
 							if p4 then
 								local FilterResult = if FFlagExpChatMessagesStoreMemoryCleanupModule then List.filter(p4, function(MessageId): boolean
@@ -463,13 +463,13 @@ return function(Callback)
 						end
 						
 						if FFlagExpChatMessagesStoreUseProxyModule then
-							Proxy1[UserId1] = v156(Proxy1[UserId1])
+							Proxy1[UserId1] = v160(Proxy1[UserId1])
 							
 							return
 						end
 						Signal2_1(function(p4)
-							-- upvalues: v156 (copy), UserId1 (copy), Dictionary (upval)
-							local v4 = v156(p4[UserId1])
+							-- upvalues: v160 (copy), UserId1 (copy), Dictionary (upval)
+							local v4 = v160(p4[UserId1])
 							
 							return if v4 == nil then Dictionary.removeKey(p4, UserId1) else Dictionary.join(p4, { [UserId1] = v4 })
 						end)
@@ -484,7 +484,7 @@ return function(Callback)
 					if not FFlagExpChatMessagesStoreMemoryCleanupModule and p3.userId then
 						local UserId2 = p3.userId
 						
-						local function v158(List)
+						local function v162(List)
 							-- upvalues: p3 (upval), List (upval)
 							if not List then
 								return nil
@@ -501,13 +501,13 @@ return function(Callback)
 						end
 						
 						if FFlagExpChatMessagesStoreUseProxyModule then
-							Proxy1[UserId2] = v158(Proxy1[UserId2])
+							Proxy1[UserId2] = v162(Proxy1[UserId2])
 							
 							return
 						end
 						Signal2_1(function(p4)
-							-- upvalues: v158 (copy), UserId2 (copy), Dictionary (upval)
-							local v5 = v158(p4[UserId2])
+							-- upvalues: v162 (copy), UserId2 (copy), Dictionary (upval)
+							local v5 = v162(p4[UserId2])
 							
 							return if v5 == nil then Dictionary.removeKey(p4, UserId2) else Dictionary.join(p4, { [UserId2] = v5 })
 						end)
@@ -583,7 +583,7 @@ return function(Callback)
 							if v9.userId then
 								local UserId4 = v9.userId
 								
-								local function v173(p4)
+								local function v177(p4)
 									-- upvalues: FFlagExpChatMessagesStoreMemoryCleanupModule (upval), List (upval), MessageId1 (copy), Signal9 (upval), v9 (copy), Signal2_7 (upval), Dictionary (upval), Signal2_6 (upval)
 									if not p4 then
 										return nil
@@ -616,11 +616,11 @@ return function(Callback)
 								end
 								
 								if FFlagExpChatMessagesStoreUseProxyModule then
-									Proxy1[UserId4] = v173(Proxy1[UserId4])
+									Proxy1[UserId4] = v177(Proxy1[UserId4])
 								else
 									Signal2_1(function(p4)
-										-- upvalues: v173 (copy), UserId4 (copy), Dictionary (upval)
-										local v10 = v173(p4[UserId4])
+										-- upvalues: v177 (copy), UserId4 (copy), Dictionary (upval)
+										local v10 = v177(p4[UserId4])
 										
 										return if v10 == nil then Dictionary.removeKey(p4, UserId4) else Dictionary.join(p4, { [UserId4] = v10 })
 									end)
@@ -668,13 +668,13 @@ return function(Callback)
 				if JoinResult.userId then
 					local UserId = JoinResult.userId
 					
-					local function v151(p4)
+					local function v155(p4)
 						-- upvalues: FFlagExpChatMessagesStoreMemoryCleanupModule (upval), JoinResult (copy), List (upval)
-						local P51 = p4 or {}
+						local P52 = p4 or {}
 						local Flag = false
 						repeat
 							if FFlagExpChatMessagesStoreMemoryCleanupModule then
-								for _, value in ipairs(P51) do
+								for _, value in ipairs(P52) do
 									if value == JoinResult.messageId then
 										Flag = true
 										break
@@ -682,7 +682,7 @@ return function(Callback)
 								end
 								break
 							end
-							for _, value1 in ipairs(P51) do
+							for _, value1 in ipairs(P52) do
 								if value1.messageId == JoinResult.messageId then
 									Flag = true
 								else
@@ -691,15 +691,15 @@ return function(Callback)
 							end
 							break
 						until true
-						return if Flag then P51 else List.append(P51, if FFlagExpChatMessagesStoreMemoryCleanupModule then JoinResult.messageId else JoinResult)
+						return if Flag then P52 else List.append(P52, if FFlagExpChatMessagesStoreMemoryCleanupModule then JoinResult.messageId else JoinResult)
 					end
 					
 					if FFlagExpChatMessagesStoreUseProxyModule then
-						Proxy1[UserId] = v151(Proxy1[UserId])
+						Proxy1[UserId] = v155(Proxy1[UserId])
 					else
 						Signal2_1(function(p4)
-							-- upvalues: v151 (copy), UserId (copy), Dictionary (upval)
-							local v10 = v151(p4[UserId])
+							-- upvalues: v155 (copy), UserId (copy), Dictionary (upval)
+							local v10 = v155(p4[UserId])
 							
 							return if v10 == nil then Dictionary.removeKey(p4, UserId) else Dictionary.join(p4, { [UserId] = v10 })
 						end)
@@ -755,11 +755,11 @@ return function(Callback)
 		end
 		
 		if FFlagExpChatMessagesStoreBatchModule then
-			SignalsExperimentalModule.batch(v147)
+			SignalsExperimentalModule.batch(v151)
 			
 			return
 		else
-			v147()
+			v151()
 		end
 	end
 	
@@ -880,7 +880,7 @@ return function(Callback)
 			metadata = Metadata
 		}
 		
-		local function v205()
+		local function v209()
 			-- upvalues: FFlagExpChatMessagesStoreUseProxyModule (upval), Proxy (upval), Signal (upval), IsBorderlessBubbleChatEnabledModule (upval), config1 (copy), GetServerTimeNowMillisModule (upval), FFlagExpChatEvictFloodcheckedFromWindowOrderModule (upval), Signal2_2 (upval), List (upval), resolveChannelNameForMapOrder (upval), Signal2_3 (upval), Dictionary (upval), Signal2 (upval), FFlagExpChatMessagesStoreMemoryCleanupModule (upval), Proxy1 (upval), Signal2_1 (upval), FFlagExpChatRenderHistoricalMessagesModule (upval), writeByMessageId (upval), keepHistoricalFlag (upval), Signal3 (upval), config (upval), Signal10 (upval), HttpService (upval), Signal2_6 (upval), Signal2_7 (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), Signal11 (upval), Signal4 (upval), FFlagExpChatMessagesStoreKeepInByMessageIdModule (upval), Signal9 (upval), t2 (upval), insertWindowMessageIdInOrder (upval), FFlagExpChatMessageHistoryExperiment (upval), capHistoricalPrefix (upval), FFlagExpChatEnableV2ChatWindowModule (upval), Signal14 (upval), Flag1 (upval), Callback2 (upval), Flag (upval), Callback1 (upval)
 			local v1 = if FFlagExpChatMessagesStoreUseProxyModule then Proxy else Signal(false)
 			
@@ -925,7 +925,7 @@ return function(Callback)
 					if config1.userId then
 						local UserId1 = config1.userId
 						
-						local function v156(p9)
+						local function v160(p9)
 							-- upvalues: FFlagExpChatMessagesStoreMemoryCleanupModule (upval), List (upval), config1 (upval)
 							if p9 then
 								local FilterResult = if FFlagExpChatMessagesStoreMemoryCleanupModule then List.filter(p9, function(MessageId): boolean
@@ -943,13 +943,13 @@ return function(Callback)
 						end
 						
 						if FFlagExpChatMessagesStoreUseProxyModule then
-							Proxy1[UserId1] = v156(Proxy1[UserId1])
+							Proxy1[UserId1] = v160(Proxy1[UserId1])
 							
 							return
 						end
 						Signal2_1(function(p9)
-							-- upvalues: v156 (copy), UserId1 (copy), Dictionary (upval)
-							local v4 = v156(p9[UserId1])
+							-- upvalues: v160 (copy), UserId1 (copy), Dictionary (upval)
+							local v4 = v160(p9[UserId1])
 							
 							return if v4 == nil then Dictionary.removeKey(p9, UserId1) else Dictionary.join(p9, { [UserId1] = v4 })
 						end)
@@ -964,7 +964,7 @@ return function(Callback)
 					if not FFlagExpChatMessagesStoreMemoryCleanupModule and config1.userId then
 						local UserId2 = config1.userId
 						
-						local function v158(List)
+						local function v162(List)
 							-- upvalues: config1 (upval), List (upval)
 							if not List then
 								return nil
@@ -981,13 +981,13 @@ return function(Callback)
 						end
 						
 						if FFlagExpChatMessagesStoreUseProxyModule then
-							Proxy1[UserId2] = v158(Proxy1[UserId2])
+							Proxy1[UserId2] = v162(Proxy1[UserId2])
 							
 							return
 						end
 						Signal2_1(function(p9)
-							-- upvalues: v158 (copy), UserId2 (copy), Dictionary (upval)
-							local v5 = v158(p9[UserId2])
+							-- upvalues: v162 (copy), UserId2 (copy), Dictionary (upval)
+							local v5 = v162(p9[UserId2])
 							
 							return if v5 == nil then Dictionary.removeKey(p9, UserId2) else Dictionary.join(p9, { [UserId2] = v5 })
 						end)
@@ -1063,7 +1063,7 @@ return function(Callback)
 							if v9.userId then
 								local UserId4 = v9.userId
 								
-								local function v173(p9)
+								local function v177(p9)
 									-- upvalues: FFlagExpChatMessagesStoreMemoryCleanupModule (upval), List (upval), MessageId1 (copy), Signal9 (upval), v9 (copy), Signal2_7 (upval), Dictionary (upval), Signal2_6 (upval)
 									if not p9 then
 										return nil
@@ -1096,11 +1096,11 @@ return function(Callback)
 								end
 								
 								if FFlagExpChatMessagesStoreUseProxyModule then
-									Proxy1[UserId4] = v173(Proxy1[UserId4])
+									Proxy1[UserId4] = v177(Proxy1[UserId4])
 								else
 									Signal2_1(function(p9)
-										-- upvalues: v173 (copy), UserId4 (copy), Dictionary (upval)
-										local v10 = v173(p9[UserId4])
+										-- upvalues: v177 (copy), UserId4 (copy), Dictionary (upval)
+										local v10 = v177(p9[UserId4])
 										
 										return if v10 == nil then Dictionary.removeKey(p9, UserId4) else Dictionary.join(p9, { [UserId4] = v10 })
 									end)
@@ -1148,19 +1148,19 @@ return function(Callback)
 				if JoinResult.userId then
 					local UserId = JoinResult.userId
 					
-					local function v151(p9)
+					local function v155(p9)
 						-- upvalues: FFlagExpChatMessagesStoreMemoryCleanupModule (upval), JoinResult (copy), List (upval)
-						local P51 = p9 or {}
+						local P52 = p9 or {}
 						local Flag = false
 						if FFlagExpChatMessagesStoreMemoryCleanupModule then
-							for _, value in ipairs(P51) do
+							for _, value in ipairs(P52) do
 								if value == JoinResult.messageId then
 									Flag = true
 									break
 								end
 							end
 						end
-						for _, value1 in ipairs(P51) do
+						for _, value1 in ipairs(P52) do
 							if value1.messageId == JoinResult.messageId then
 								Flag = true
 							end
@@ -1168,11 +1168,11 @@ return function(Callback)
 					end
 					
 					if FFlagExpChatMessagesStoreUseProxyModule then
-						Proxy1[UserId] = v151(Proxy1[UserId])
+						Proxy1[UserId] = v155(Proxy1[UserId])
 					else
 						Signal2_1(function(p10)
-							-- upvalues: v151 (copy), UserId (copy), Dictionary (upval)
-							local v10 = v151(p10[UserId])
+							-- upvalues: v155 (copy), UserId (copy), Dictionary (upval)
+							local v10 = v155(p10[UserId])
 							
 							return if v10 == nil then Dictionary.removeKey(p10, UserId) else Dictionary.join(p10, { [UserId] = v10 })
 						end)
@@ -1228,11 +1228,11 @@ return function(Callback)
 		end
 		
 		if FFlagExpChatMessagesStoreBatchModule then
-			SignalsExperimentalModule.batch(v205)
+			SignalsExperimentalModule.batch(v209)
 			
 			return
 		else
-			v205()
+			v209()
 		end
 	end
 	
@@ -1318,7 +1318,7 @@ return function(Callback)
 			ExpChatMessageHistoryExperimentation.logExposure(Signal7(false))
 		end
 		if config1.isVisibleInChatWindow or config1.isVisibleInBubbleChat or HasProxyEntry then
-			local function v219()
+			local function v223()
 				-- upvalues: FFlagExpChatMessagesStoreUseProxyModule (upval), Proxy (upval), Signal (upval), IsBorderlessBubbleChatEnabledModule (upval), config1 (copy), GetServerTimeNowMillisModule (upval), FFlagExpChatEvictFloodcheckedFromWindowOrderModule (upval), Signal2_2 (upval), List (upval), resolveChannelNameForMapOrder (upval), Signal2_3 (upval), Dictionary (upval), Signal2 (upval), FFlagExpChatMessagesStoreMemoryCleanupModule (upval), Proxy1 (upval), Signal2_1 (upval), FFlagExpChatRenderHistoricalMessagesModule (upval), writeByMessageId (upval), keepHistoricalFlag (upval), Signal3 (upval), config (upval), Signal10 (upval), HttpService (upval), Signal2_6 (upval), Signal2_7 (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), Signal11 (upval), Signal4 (upval), FFlagExpChatMessagesStoreKeepInByMessageIdModule (upval), Signal9 (upval), t2 (upval), insertWindowMessageIdInOrder (upval), FFlagExpChatMessageHistoryExperiment (upval), capHistoricalPrefix (upval), FFlagExpChatEnableV2ChatWindowModule (upval), Signal14 (upval), Flag1 (upval), Callback2 (upval), Flag (upval), Callback1 (upval)
 				local v10 = if FFlagExpChatMessagesStoreUseProxyModule then Proxy else Signal(false)
 				
@@ -1363,7 +1363,7 @@ return function(Callback)
 						if config1.userId then
 							local UserId1 = config1.userId
 							
-							local function v156(p11)
+							local function v160(p11)
 								-- upvalues: FFlagExpChatMessagesStoreMemoryCleanupModule (upval), List (upval), config1 (upval)
 								if p11 then
 									local FilterResult = if FFlagExpChatMessagesStoreMemoryCleanupModule then List.filter(p11, function(MessageId): boolean
@@ -1381,13 +1381,13 @@ return function(Callback)
 							end
 							
 							if FFlagExpChatMessagesStoreUseProxyModule then
-								Proxy1[UserId1] = v156(Proxy1[UserId1])
+								Proxy1[UserId1] = v160(Proxy1[UserId1])
 								
 								return
 							end
 							Signal2_1(function(p11)
-								-- upvalues: v156 (copy), UserId1 (copy), Dictionary (upval)
-								local v13 = v156(p11[UserId1])
+								-- upvalues: v160 (copy), UserId1 (copy), Dictionary (upval)
+								local v13 = v160(p11[UserId1])
 								
 								return if v13 == nil then Dictionary.removeKey(p11, UserId1) else Dictionary.join(p11, { [UserId1] = v13 })
 							end)
@@ -1402,7 +1402,7 @@ return function(Callback)
 						if not FFlagExpChatMessagesStoreMemoryCleanupModule and config1.userId then
 							local UserId2 = config1.userId
 							
-							local function v158(List)
+							local function v162(List)
 								-- upvalues: config1 (upval), List (upval)
 								if not List then
 									return nil
@@ -1419,13 +1419,13 @@ return function(Callback)
 							end
 							
 							if FFlagExpChatMessagesStoreUseProxyModule then
-								Proxy1[UserId2] = v158(Proxy1[UserId2])
+								Proxy1[UserId2] = v162(Proxy1[UserId2])
 								
 								return
 							end
 							Signal2_1(function(p11)
-								-- upvalues: v158 (copy), UserId2 (copy), Dictionary (upval)
-								local v14 = v158(p11[UserId2])
+								-- upvalues: v162 (copy), UserId2 (copy), Dictionary (upval)
+								local v14 = v162(p11[UserId2])
 								
 								return if v14 == nil then Dictionary.removeKey(p11, UserId2) else Dictionary.join(p11, { [UserId2] = v14 })
 							end)
@@ -1501,7 +1501,7 @@ return function(Callback)
 								if v18.userId then
 									local UserId4 = v18.userId
 									
-									local function v173(p11)
+									local function v177(p11)
 										-- upvalues: FFlagExpChatMessagesStoreMemoryCleanupModule (upval), List (upval), MessageId1 (copy), Signal9 (upval), v18 (copy), Signal2_7 (upval), Dictionary (upval), Signal2_6 (upval)
 										if not p11 then
 											return nil
@@ -1534,11 +1534,11 @@ return function(Callback)
 									end
 									
 									if FFlagExpChatMessagesStoreUseProxyModule then
-										Proxy1[UserId4] = v173(Proxy1[UserId4])
+										Proxy1[UserId4] = v177(Proxy1[UserId4])
 									else
 										Signal2_1(function(p11)
-											-- upvalues: v173 (copy), UserId4 (copy), Dictionary (upval)
-											local v19 = v173(p11[UserId4])
+											-- upvalues: v177 (copy), UserId4 (copy), Dictionary (upval)
+											local v19 = v177(p11[UserId4])
 											
 											return if v19 == nil then Dictionary.removeKey(p11, UserId4) else Dictionary.join(p11, { [UserId4] = v19 })
 										end)
@@ -1586,19 +1586,19 @@ return function(Callback)
 					if JoinResult.userId then
 						local UserId = JoinResult.userId
 						
-						local function v151(p11)
+						local function v155(p11)
 							-- upvalues: FFlagExpChatMessagesStoreMemoryCleanupModule (upval), JoinResult (copy), List (upval)
-							local P51 = p11 or {}
+							local P52 = p11 or {}
 							local Flag = false
 							if FFlagExpChatMessagesStoreMemoryCleanupModule then
-								for _, value in ipairs(P51) do
+								for _, value in ipairs(P52) do
 									if value == JoinResult.messageId then
 										Flag = true
 										break
 									end
 								end
 							end
-							for _, value1 in ipairs(P51) do
+							for _, value1 in ipairs(P52) do
 								if value1.messageId == JoinResult.messageId then
 									Flag = true
 								end
@@ -1606,11 +1606,11 @@ return function(Callback)
 						end
 						
 						if FFlagExpChatMessagesStoreUseProxyModule then
-							Proxy1[UserId] = v151(Proxy1[UserId])
+							Proxy1[UserId] = v155(Proxy1[UserId])
 						else
 							Signal2_1(function(p12)
-								-- upvalues: v151 (copy), UserId (copy), Dictionary (upval)
-								local v19 = v151(p12[UserId])
+								-- upvalues: v155 (copy), UserId (copy), Dictionary (upval)
+								local v19 = v155(p12[UserId])
 								
 								return if v19 == nil then Dictionary.removeKey(p12, UserId) else Dictionary.join(p12, { [UserId] = v19 })
 							end)
@@ -1666,9 +1666,9 @@ return function(Callback)
 			end
 			
 			if FFlagExpChatMessagesStoreBatchModule then
-				SignalsExperimentalModule.batch(v219)
+				SignalsExperimentalModule.batch(v223)
 			else
-				v219()
+				v223()
 			end
 		end
 		if ExpChatPresetChatEmojiEffectExperimentation.isExperimentEnabled then
@@ -1696,7 +1696,7 @@ return function(Callback)
 			bubbleChatMessageProperties = p11.bubbleChatMessageProperties
 		}
 		
-		local function v221()
+		local function v225()
 			-- upvalues: FFlagExpChatMessagesStoreUseProxyModule (upval), Proxy (upval), Signal (upval), IsBorderlessBubbleChatEnabledModule (upval), config1 (copy), GetServerTimeNowMillisModule (upval), FFlagExpChatEvictFloodcheckedFromWindowOrderModule (upval), Signal2_2 (upval), List (upval), resolveChannelNameForMapOrder (upval), Signal2_3 (upval), Dictionary (upval), Signal2 (upval), FFlagExpChatMessagesStoreMemoryCleanupModule (upval), Proxy1 (upval), Signal2_1 (upval), FFlagExpChatRenderHistoricalMessagesModule (upval), writeByMessageId (upval), keepHistoricalFlag (upval), Signal3 (upval), config (upval), Signal10 (upval), HttpService (upval), Signal2_6 (upval), Signal2_7 (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), Signal11 (upval), Signal4 (upval), FFlagExpChatMessagesStoreKeepInByMessageIdModule (upval), Signal9 (upval), t2 (upval), insertWindowMessageIdInOrder (upval), FFlagExpChatMessageHistoryExperiment (upval), capHistoricalPrefix (upval), FFlagExpChatEnableV2ChatWindowModule (upval), Signal14 (upval), Flag1 (upval), Callback2 (upval), Flag (upval), Callback1 (upval)
 			local v19 = if FFlagExpChatMessagesStoreUseProxyModule then Proxy else Signal(false)
 			
@@ -1741,7 +1741,7 @@ return function(Callback)
 					if config1.userId then
 						local UserId1 = config1.userId
 						
-						local function v156(p12)
+						local function v160(p12)
 							-- upvalues: FFlagExpChatMessagesStoreMemoryCleanupModule (upval), List (upval), config1 (upval)
 							if p12 then
 								local FilterResult = if FFlagExpChatMessagesStoreMemoryCleanupModule then List.filter(p12, function(MessageId): boolean
@@ -1759,13 +1759,13 @@ return function(Callback)
 						end
 						
 						if FFlagExpChatMessagesStoreUseProxyModule then
-							Proxy1[UserId1] = v156(Proxy1[UserId1])
+							Proxy1[UserId1] = v160(Proxy1[UserId1])
 							
 							return
 						end
 						Signal2_1(function(p12)
-							-- upvalues: v156 (copy), UserId1 (copy), Dictionary (upval)
-							local v22 = v156(p12[UserId1])
+							-- upvalues: v160 (copy), UserId1 (copy), Dictionary (upval)
+							local v22 = v160(p12[UserId1])
 							
 							return if v22 == nil then Dictionary.removeKey(p12, UserId1) else Dictionary.join(p12, { [UserId1] = v22 })
 						end)
@@ -1780,7 +1780,7 @@ return function(Callback)
 					if not FFlagExpChatMessagesStoreMemoryCleanupModule and config1.userId then
 						local UserId2 = config1.userId
 						
-						local function v158(List)
+						local function v162(List)
 							-- upvalues: config1 (upval), List (upval)
 							if not List then
 								return nil
@@ -1797,13 +1797,13 @@ return function(Callback)
 						end
 						
 						if FFlagExpChatMessagesStoreUseProxyModule then
-							Proxy1[UserId2] = v158(Proxy1[UserId2])
+							Proxy1[UserId2] = v162(Proxy1[UserId2])
 							
 							return
 						end
 						Signal2_1(function(p12)
-							-- upvalues: v158 (copy), UserId2 (copy), Dictionary (upval)
-							local v23 = v158(p12[UserId2])
+							-- upvalues: v162 (copy), UserId2 (copy), Dictionary (upval)
+							local v23 = v162(p12[UserId2])
 							
 							return if v23 == nil then Dictionary.removeKey(p12, UserId2) else Dictionary.join(p12, { [UserId2] = v23 })
 						end)
@@ -1879,7 +1879,7 @@ return function(Callback)
 							if v27.userId then
 								local UserId4 = v27.userId
 								
-								local function v173(p12)
+								local function v177(p12)
 									-- upvalues: FFlagExpChatMessagesStoreMemoryCleanupModule (upval), List (upval), MessageId1 (copy), Signal9 (upval), v27 (copy), Signal2_7 (upval), Dictionary (upval), Signal2_6 (upval)
 									if not p12 then
 										return nil
@@ -1912,11 +1912,11 @@ return function(Callback)
 								end
 								
 								if FFlagExpChatMessagesStoreUseProxyModule then
-									Proxy1[UserId4] = v173(Proxy1[UserId4])
+									Proxy1[UserId4] = v177(Proxy1[UserId4])
 								else
 									Signal2_1(function(p12)
-										-- upvalues: v173 (copy), UserId4 (copy), Dictionary (upval)
-										local v28 = v173(p12[UserId4])
+										-- upvalues: v177 (copy), UserId4 (copy), Dictionary (upval)
+										local v28 = v177(p12[UserId4])
 										
 										return if v28 == nil then Dictionary.removeKey(p12, UserId4) else Dictionary.join(p12, { [UserId4] = v28 })
 									end)
@@ -1964,19 +1964,19 @@ return function(Callback)
 				if JoinResult.userId then
 					local UserId = JoinResult.userId
 					
-					local function v151(p12)
+					local function v155(p12)
 						-- upvalues: FFlagExpChatMessagesStoreMemoryCleanupModule (upval), JoinResult (copy), List (upval)
-						local P51 = p12 or {}
+						local P52 = p12 or {}
 						local Flag = false
 						if FFlagExpChatMessagesStoreMemoryCleanupModule then
-							for _, value in ipairs(P51) do
+							for _, value in ipairs(P52) do
 								if value == JoinResult.messageId then
 									Flag = true
 									break
 								end
 							end
 						end
-						for _, value1 in ipairs(P51) do
+						for _, value1 in ipairs(P52) do
 							if value1.messageId == JoinResult.messageId then
 								Flag = true
 							end
@@ -1984,11 +1984,11 @@ return function(Callback)
 					end
 					
 					if FFlagExpChatMessagesStoreUseProxyModule then
-						Proxy1[UserId] = v151(Proxy1[UserId])
+						Proxy1[UserId] = v155(Proxy1[UserId])
 					else
 						Signal2_1(function(p13)
-							-- upvalues: v151 (copy), UserId (copy), Dictionary (upval)
-							local v28 = v151(p13[UserId])
+							-- upvalues: v155 (copy), UserId (copy), Dictionary (upval)
+							local v28 = v155(p13[UserId])
 							
 							return if v28 == nil then Dictionary.removeKey(p13, UserId) else Dictionary.join(p13, { [UserId] = v28 })
 						end)
@@ -2044,9 +2044,9 @@ return function(Callback)
 		end
 		
 		if FFlagExpChatMessagesStoreBatchModule then
-			SignalsExperimentalModule.batch(v221)
+			SignalsExperimentalModule.batch(v225)
 		else
-			v221()
+			v225()
 		end
 		if ExpChatPresetChatEmojiEffectExperimentation.isExperimentEnabled then
 			LogPresetChatEmojiEffectExposureModule(config1)
@@ -2070,7 +2070,7 @@ return function(Callback)
 			textChatMessageInstance = if GetFFlagExpChatTelemetryEventTriggerModule() then TextChatMessage else nil
 		}
 		
-		local function v224()
+		local function v228()
 			-- upvalues: FFlagExpChatMessagesStoreUseProxyModule (upval), Proxy (upval), Signal (upval), IsBorderlessBubbleChatEnabledModule (upval), config1 (copy), GetServerTimeNowMillisModule (upval), FFlagExpChatEvictFloodcheckedFromWindowOrderModule (upval), Signal2_2 (upval), List (upval), resolveChannelNameForMapOrder (upval), Signal2_3 (upval), Dictionary (upval), Signal2 (upval), FFlagExpChatMessagesStoreMemoryCleanupModule (upval), Proxy1 (upval), Signal2_1 (upval), FFlagExpChatRenderHistoricalMessagesModule (upval), writeByMessageId (upval), keepHistoricalFlag (upval), Signal3 (upval), config (upval), Signal10 (upval), HttpService (upval), Signal2_6 (upval), Signal2_7 (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), Signal11 (upval), Signal4 (upval), FFlagExpChatMessagesStoreKeepInByMessageIdModule (upval), Signal9 (upval), t2 (upval), insertWindowMessageIdInOrder (upval), FFlagExpChatMessageHistoryExperiment (upval), capHistoricalPrefix (upval), FFlagExpChatEnableV2ChatWindowModule (upval), Signal14 (upval), Flag1 (upval), Callback2 (upval), Flag (upval), Callback1 (upval)
 			local v28 = if FFlagExpChatMessagesStoreUseProxyModule then Proxy else Signal(false)
 			
@@ -2115,7 +2115,7 @@ return function(Callback)
 					if config1.userId then
 						local UserId1 = config1.userId
 						
-						local function v156(p12)
+						local function v160(p12)
 							-- upvalues: FFlagExpChatMessagesStoreMemoryCleanupModule (upval), List (upval), config1 (upval)
 							if p12 then
 								local FilterResult = if FFlagExpChatMessagesStoreMemoryCleanupModule then List.filter(p12, function(MessageId): boolean
@@ -2133,13 +2133,13 @@ return function(Callback)
 						end
 						
 						if FFlagExpChatMessagesStoreUseProxyModule then
-							Proxy1[UserId1] = v156(Proxy1[UserId1])
+							Proxy1[UserId1] = v160(Proxy1[UserId1])
 							
 							return
 						end
 						Signal2_1(function(p12)
-							-- upvalues: v156 (copy), UserId1 (copy), Dictionary (upval)
-							local v31 = v156(p12[UserId1])
+							-- upvalues: v160 (copy), UserId1 (copy), Dictionary (upval)
+							local v31 = v160(p12[UserId1])
 							
 							return if v31 == nil then Dictionary.removeKey(p12, UserId1) else Dictionary.join(p12, { [UserId1] = v31 })
 						end)
@@ -2154,7 +2154,7 @@ return function(Callback)
 					if not FFlagExpChatMessagesStoreMemoryCleanupModule and config1.userId then
 						local UserId2 = config1.userId
 						
-						local function v158(List)
+						local function v162(List)
 							-- upvalues: config1 (upval), List (upval)
 							if not List then
 								return nil
@@ -2171,13 +2171,13 @@ return function(Callback)
 						end
 						
 						if FFlagExpChatMessagesStoreUseProxyModule then
-							Proxy1[UserId2] = v158(Proxy1[UserId2])
+							Proxy1[UserId2] = v162(Proxy1[UserId2])
 							
 							return
 						end
 						Signal2_1(function(p12)
-							-- upvalues: v158 (copy), UserId2 (copy), Dictionary (upval)
-							local v32 = v158(p12[UserId2])
+							-- upvalues: v162 (copy), UserId2 (copy), Dictionary (upval)
+							local v32 = v162(p12[UserId2])
 							
 							return if v32 == nil then Dictionary.removeKey(p12, UserId2) else Dictionary.join(p12, { [UserId2] = v32 })
 						end)
@@ -2253,7 +2253,7 @@ return function(Callback)
 							if v36.userId then
 								local UserId4 = v36.userId
 								
-								local function v173(p12)
+								local function v177(p12)
 									-- upvalues: FFlagExpChatMessagesStoreMemoryCleanupModule (upval), List (upval), MessageId1 (copy), Signal9 (upval), v36 (copy), Signal2_7 (upval), Dictionary (upval), Signal2_6 (upval)
 									if not p12 then
 										return nil
@@ -2286,11 +2286,11 @@ return function(Callback)
 								end
 								
 								if FFlagExpChatMessagesStoreUseProxyModule then
-									Proxy1[UserId4] = v173(Proxy1[UserId4])
+									Proxy1[UserId4] = v177(Proxy1[UserId4])
 								else
 									Signal2_1(function(p12)
-										-- upvalues: v173 (copy), UserId4 (copy), Dictionary (upval)
-										local v37 = v173(p12[UserId4])
+										-- upvalues: v177 (copy), UserId4 (copy), Dictionary (upval)
+										local v37 = v177(p12[UserId4])
 										
 										return if v37 == nil then Dictionary.removeKey(p12, UserId4) else Dictionary.join(p12, { [UserId4] = v37 })
 									end)
@@ -2338,19 +2338,19 @@ return function(Callback)
 				if JoinResult.userId then
 					local UserId = JoinResult.userId
 					
-					local function v151(p12)
+					local function v155(p12)
 						-- upvalues: FFlagExpChatMessagesStoreMemoryCleanupModule (upval), JoinResult (copy), List (upval)
-						local P51 = p12 or {}
+						local P52 = p12 or {}
 						local Flag = false
 						if FFlagExpChatMessagesStoreMemoryCleanupModule then
-							for _, value in ipairs(P51) do
+							for _, value in ipairs(P52) do
 								if value == JoinResult.messageId then
 									Flag = true
 									break
 								end
 							end
 						end
-						for _, value1 in ipairs(P51) do
+						for _, value1 in ipairs(P52) do
 							if value1.messageId == JoinResult.messageId then
 								Flag = true
 							end
@@ -2358,11 +2358,11 @@ return function(Callback)
 					end
 					
 					if FFlagExpChatMessagesStoreUseProxyModule then
-						Proxy1[UserId] = v151(Proxy1[UserId])
+						Proxy1[UserId] = v155(Proxy1[UserId])
 					else
 						Signal2_1(function(p13)
-							-- upvalues: v151 (copy), UserId (copy), Dictionary (upval)
-							local v37 = v151(p13[UserId])
+							-- upvalues: v155 (copy), UserId (copy), Dictionary (upval)
+							local v37 = v155(p13[UserId])
 							
 							return if v37 == nil then Dictionary.removeKey(p13, UserId) else Dictionary.join(p13, { [UserId] = v37 })
 						end)
@@ -2418,11 +2418,11 @@ return function(Callback)
 		end
 		
 		if FFlagExpChatMessagesStoreBatchModule then
-			SignalsExperimentalModule.batch(v224)
+			SignalsExperimentalModule.batch(v228)
 			
 			return
 		else
-			v224()
+			v228()
 		end
 	end
 	
@@ -2476,7 +2476,7 @@ return function(Callback)
 			partOrModel = p12.adornee
 		}
 		
-		local function v240()
+		local function v244()
 			-- upvalues: FFlagExpChatMessagesStoreUseProxyModule (upval), Proxy (upval), Signal (upval), IsBorderlessBubbleChatEnabledModule (upval), config1 (copy), GetServerTimeNowMillisModule (upval), FFlagExpChatEvictFloodcheckedFromWindowOrderModule (upval), Signal2_2 (upval), List (upval), resolveChannelNameForMapOrder (upval), Signal2_3 (upval), Dictionary (upval), Signal2 (upval), FFlagExpChatMessagesStoreMemoryCleanupModule (upval), Proxy1 (upval), Signal2_1 (upval), FFlagExpChatRenderHistoricalMessagesModule (upval), writeByMessageId (upval), keepHistoricalFlag (upval), Signal3 (upval), config (upval), Signal10 (upval), HttpService (upval), Signal2_6 (upval), Signal2_7 (upval), GetFFlagTextChatEnableUniverseChatTabsFunction (upval), Signal11 (upval), Signal4 (upval), FFlagExpChatMessagesStoreKeepInByMessageIdModule (upval), Signal9 (upval), t2 (upval), insertWindowMessageIdInOrder (upval), FFlagExpChatMessageHistoryExperiment (upval), capHistoricalPrefix (upval), FFlagExpChatEnableV2ChatWindowModule (upval), Signal14 (upval), Flag1 (upval), Callback2 (upval), Flag (upval), Callback1 (upval)
 			local v37 = if FFlagExpChatMessagesStoreUseProxyModule then Proxy else Signal(false)
 			
@@ -2521,7 +2521,7 @@ return function(Callback)
 					if config1.userId then
 						local UserId1 = config1.userId
 						
-						local function v156(p13)
+						local function v160(p13)
 							-- upvalues: FFlagExpChatMessagesStoreMemoryCleanupModule (upval), List (upval), config1 (upval)
 							if p13 then
 								local FilterResult = if FFlagExpChatMessagesStoreMemoryCleanupModule then List.filter(p13, function(MessageId): boolean
@@ -2539,13 +2539,13 @@ return function(Callback)
 						end
 						
 						if FFlagExpChatMessagesStoreUseProxyModule then
-							Proxy1[UserId1] = v156(Proxy1[UserId1])
+							Proxy1[UserId1] = v160(Proxy1[UserId1])
 							
 							return
 						end
 						Signal2_1(function(p13)
-							-- upvalues: v156 (copy), UserId1 (copy), Dictionary (upval)
-							local v40 = v156(p13[UserId1])
+							-- upvalues: v160 (copy), UserId1 (copy), Dictionary (upval)
+							local v40 = v160(p13[UserId1])
 							
 							return if v40 == nil then Dictionary.removeKey(p13, UserId1) else Dictionary.join(p13, { [UserId1] = v40 })
 						end)
@@ -2560,7 +2560,7 @@ return function(Callback)
 					if not FFlagExpChatMessagesStoreMemoryCleanupModule and config1.userId then
 						local UserId2 = config1.userId
 						
-						local function v158(List)
+						local function v162(List)
 							-- upvalues: config1 (upval), List (upval)
 							if not List then
 								return nil
@@ -2577,13 +2577,13 @@ return function(Callback)
 						end
 						
 						if FFlagExpChatMessagesStoreUseProxyModule then
-							Proxy1[UserId2] = v158(Proxy1[UserId2])
+							Proxy1[UserId2] = v162(Proxy1[UserId2])
 							
 							return
 						end
 						Signal2_1(function(p13)
-							-- upvalues: v158 (copy), UserId2 (copy), Dictionary (upval)
-							local v41 = v158(p13[UserId2])
+							-- upvalues: v162 (copy), UserId2 (copy), Dictionary (upval)
+							local v41 = v162(p13[UserId2])
 							
 							return if v41 == nil then Dictionary.removeKey(p13, UserId2) else Dictionary.join(p13, { [UserId2] = v41 })
 						end)
@@ -2659,7 +2659,7 @@ return function(Callback)
 							if v45.userId then
 								local UserId4 = v45.userId
 								
-								local function v173(p13)
+								local function v177(p13)
 									-- upvalues: FFlagExpChatMessagesStoreMemoryCleanupModule (upval), List (upval), MessageId1 (copy), Signal9 (upval), v45 (copy), Signal2_7 (upval), Dictionary (upval), Signal2_6 (upval)
 									if not p13 then
 										return nil
@@ -2692,11 +2692,11 @@ return function(Callback)
 								end
 								
 								if FFlagExpChatMessagesStoreUseProxyModule then
-									Proxy1[UserId4] = v173(Proxy1[UserId4])
+									Proxy1[UserId4] = v177(Proxy1[UserId4])
 								else
 									Signal2_1(function(p13)
-										-- upvalues: v173 (copy), UserId4 (copy), Dictionary (upval)
-										local v46 = v173(p13[UserId4])
+										-- upvalues: v177 (copy), UserId4 (copy), Dictionary (upval)
+										local v46 = v177(p13[UserId4])
 										
 										return if v46 == nil then Dictionary.removeKey(p13, UserId4) else Dictionary.join(p13, { [UserId4] = v46 })
 									end)
@@ -2744,19 +2744,19 @@ return function(Callback)
 				if JoinResult.userId then
 					local UserId = JoinResult.userId
 					
-					local function v151(p13)
+					local function v155(p13)
 						-- upvalues: FFlagExpChatMessagesStoreMemoryCleanupModule (upval), JoinResult (copy), List (upval)
-						local P51 = p13 or {}
+						local P52 = p13 or {}
 						local Flag = false
 						if FFlagExpChatMessagesStoreMemoryCleanupModule then
-							for _, value in ipairs(P51) do
+							for _, value in ipairs(P52) do
 								if value == JoinResult.messageId then
 									Flag = true
 									break
 								end
 							end
 						end
-						for _, value1 in ipairs(P51) do
+						for _, value1 in ipairs(P52) do
 							if value1.messageId == JoinResult.messageId then
 								Flag = true
 							end
@@ -2764,11 +2764,11 @@ return function(Callback)
 					end
 					
 					if FFlagExpChatMessagesStoreUseProxyModule then
-						Proxy1[UserId] = v151(Proxy1[UserId])
+						Proxy1[UserId] = v155(Proxy1[UserId])
 					else
 						Signal2_1(function(p14)
-							-- upvalues: v151 (copy), UserId (copy), Dictionary (upval)
-							local v46 = v151(p14[UserId])
+							-- upvalues: v155 (copy), UserId (copy), Dictionary (upval)
+							local v46 = v155(p14[UserId])
 							
 							return if v46 == nil then Dictionary.removeKey(p14, UserId) else Dictionary.join(p14, { [UserId] = v46 })
 						end)
@@ -2824,11 +2824,11 @@ return function(Callback)
 		end
 		
 		if FFlagExpChatMessagesStoreBatchModule then
-			SignalsExperimentalModule.batch(v240)
+			SignalsExperimentalModule.batch(v244)
 			
 			return
 		else
-			v240()
+			v244()
 		end
 	end
 	
@@ -2936,6 +2936,22 @@ return function(Callback)
 				return ProxyResult[p15]
 			end))
 		end) else nil,
+		getHistoricalWindowUnreadCount = if FFlagExpChatRenderHistoricalMessagesModule then CreateComputedFunction(function(p14): number
+			-- upvalues: FFlagExpChatMessagesStoreUseProxyModule (upval), Proxy (copy), Signal (copy), Players (upval), Signal3 (copy)
+			local ProxyResult = if FFlagExpChatMessagesStoreUseProxyModule then Proxy(p14) else Signal(p14)
+			local Text = if Players.LocalPlayer then tostring(Players.LocalPlayer.UserId) else nil
+			local Count = 0
+			
+			for _, value in Signal3(p14) do
+				local ProxyResultEntry = ProxyResult[value]
+				
+				if not ProxyResultEntry or not ProxyResultEntry.isHistorical then break end
+				if ProxyResultEntry.userId ~= Text then
+					Count += 1
+				end
+			end
+			return Count
+		end) else nil,
 		getMutedUserIds = Signal6,
 		getCanLocalUserChat = Signal7,
 		getIsBubbleChatEnabled = Signal8,
@@ -2944,15 +2960,15 @@ return function(Callback)
 		getMessage = function(Key)
 			-- upvalues: FFlagExpChatMessagesStoreUseProxyModule (upval), Proxy (copy), Signal (copy), t2 (copy), CreateComputedFunction (upval)
 			if FFlagExpChatMessagesStoreUseProxyModule then
-				return function(p14)
+				return function(p15)
 					-- upvalues: FFlagExpChatMessagesStoreUseProxyModule (upval), Proxy (upval), Signal (upval), Key (copy)
-					return (if FFlagExpChatMessagesStoreUseProxyModule then Proxy(p14) else Signal(p14))[Key]
+					return (if FFlagExpChatMessagesStoreUseProxyModule then Proxy(p15) else Signal(p15))[Key]
 				end
 			end
 			if not t2[Key] then
-				t2[Key] = CreateComputedFunction(function(p14)
+				t2[Key] = CreateComputedFunction(function(p15)
 					-- upvalues: Signal (upval), Key (copy)
-					local SignalResult = Signal(p14)
+					local SignalResult = Signal(p15)
 					
 					return if SignalResult and SignalResult[Key] then SignalResult[Key] else nil
 				end)
@@ -2960,9 +2976,9 @@ return function(Callback)
 			return t2[Key]
 		end,
 		getUserMessages = if FFlagExpChatMessagesStoreMemoryCleanupModule then nil else getUserMessages,
-		getUserBubbleMessages = function(p14)
+		getUserBubbleMessages = function(p15)
 			-- upvalues: getUserMessageCache (copy)
-			return getUserMessageCache(p14).bubbleMessages
+			return getUserMessageCache(p15).bubbleMessages
 		end,
 		getUserLastMessage = if FFlagExpChatMessagesStoreMemoryCleanupModule then nil else getUserLastMessage,
 		registerMessageComponent = function(Key)
@@ -2972,9 +2988,9 @@ return function(Callback)
 				t[Key] = { getter = Signal, setter = Signal2 }
 				local Signal1, Signal2_1 = CreateSignalFunction(0)
 				t1[Key] = { getter = Signal1, setter = Signal2_1 }
-				Signal2_9(function(p14)
+				Signal2_9(function(p15)
 					-- upvalues: List (upval), Key (copy)
-					return List.append(p14, Key)
+					return List.append(p15, Key)
 				end)
 			end
 			return t[Key].getter
@@ -2999,9 +3015,9 @@ return function(Callback)
 			if v46 then
 				local function doUnregister()
 					-- upvalues: Signal2_9 (upval), List (upval), Key (copy), Signal12 (upval), Signal13 (upval), Signal2_10 (upval), v46 (ref)
-					Signal2_9(function(p14)
+					Signal2_9(function(p15)
 						-- upvalues: List (upval), Key (upval)
-						return List.filter(p14, function(Key1): boolean
+						return List.filter(p15, function(Key1): boolean
 							-- upvalues: Key (upval)
 							return Key1 ~= Key
 						end)
@@ -3032,15 +3048,15 @@ return function(Callback)
 			end
 		end,
 		repopulateMessageComponents = Callback1,
-		getMessageComponentSignal = function(p14)
+		getMessageComponentSignal = function(p15)
 			-- upvalues: t (copy)
-			local Entry = t[p14]
+			local Entry = t[p15]
 			
 			return if Entry then Entry.getter else nil
 		end,
-		getLayoutOrderSignal = function(p14)
+		getLayoutOrderSignal = function(p15)
 			-- upvalues: t1 (copy)
-			local Entry = t1[p14]
+			local Entry = t1[p15]
 			
 			return if Entry then Entry.getter else nil
 		end,
@@ -3050,61 +3066,61 @@ return function(Callback)
 		setActiveChannelFilter = Signal2_11,
 		getActiveChannelFilter = Signal14,
 		setCanLocalUserChat = Signal2_5,
-		muteUser = function(p14)
+		muteUser = function(p15)
 			-- upvalues: Signal2_4 (copy), Set (upval)
-			Signal2_4(function(p15)
-				-- upvalues: Set (upval), p14 (copy)
-				return if p15 then Set.add(p15, p14) else {}
+			Signal2_4(function(p16)
+				-- upvalues: Set (upval), p15 (copy)
+				return if p16 then Set.add(p16, p15) else {}
 			end)
 		end,
-		unmuteUser = function(p14)
+		unmuteUser = function(p15)
 			-- upvalues: Signal2_4 (copy), Set (upval)
-			Signal2_4(function(p15)
-				-- upvalues: Set (upval), p14 (copy)
-				return if p15 then Set.subtract(p15, p14) else {}
+			Signal2_4(function(p16)
+				-- upvalues: Set (upval), p15 (copy)
+				return if p16 then Set.subtract(p16, p15) else {}
 			end)
 		end,
-		handlePlayerRemoved = function(p14)
+		handlePlayerRemoved = function(p15)
 			-- upvalues: FFlagExpChatMessagesStoreUseProxyModule (upval), Proxy1 (copy), Signal2_1 (copy), Dictionary (upval), FFlagExpChatMessagesStoreMemoryCleanupModule (upval), t3 (copy), Signal2_4 (copy), Set (upval), Signal1 (copy), Signal9 (copy), Signal2_7 (copy), Signal2_6 (copy), FFlagExpChatMessagesStoreBatchModule (upval), SignalsExperimentalModule (upval)
-			local Text = tostring(p14)
+			local Text = tostring(p15)
 			
 			local function doHandlePlayerRemoved()
 				-- upvalues: Text (copy), FFlagExpChatMessagesStoreUseProxyModule (upval), Proxy1 (upval), Signal2_1 (upval), Dictionary (upval), FFlagExpChatMessagesStoreMemoryCleanupModule (upval), t3 (upval), Signal2_4 (upval), Set (upval), Signal1 (upval), Signal9 (upval), Signal2_7 (upval), Signal2_6 (upval)
 				if FFlagExpChatMessagesStoreUseProxyModule then
 					Proxy1[Text] = nil
 				else
-					Signal2_1(function(p15)
+					Signal2_1(function(p16)
 						-- upvalues: Dictionary (upval), Text (copy)
-						return Dictionary.removeKey(p15, Text)
+						return Dictionary.removeKey(p16, Text)
 					end)
 				end
 				if FFlagExpChatMessagesStoreMemoryCleanupModule then
 					t3[Text] = nil
 				end
-				Signal2_4(function(p15)
+				Signal2_4(function(p16)
 					-- upvalues: Set (upval), Text (upval), FFlagExpChatMessagesStoreUseProxyModule (upval), Proxy1 (upval), Signal1 (upval), Signal9 (upval), Signal2_7 (upval), Dictionary (upval), Signal2_6 (upval)
-					if not p15 then
+					if not p16 then
 						return {}
 					end
-					local Inverted = not Set.has(p15, Text)
+					local Inverted = not Set.has(p16, Text)
 					
 					if #((if FFlagExpChatMessagesStoreUseProxyModule then Proxy1 else Signal1(false))[Text] or {}) == 0 and Inverted then
-						return p15
+						return p16
 					end
 					local SignalResult = Signal9(false)
 					
 					if SignalResult[Text] then
 						local SignalResultEntry = SignalResult[Text]
-						Signal2_7(function(p16)
+						Signal2_7(function(p17)
 							-- upvalues: Dictionary (upval), SignalResultEntry (copy)
-							return Dictionary.removeKey(p16, SignalResultEntry)
+							return Dictionary.removeKey(p17, SignalResultEntry)
 						end)
-						Signal2_6(function(p16)
+						Signal2_6(function(p17)
 							-- upvalues: Dictionary (upval), Text (upval)
-							return Dictionary.removeKey(p16, Text)
+							return Dictionary.removeKey(p17, Text)
 						end)
 					end
-					return Set.subtract(p15, Text)
+					return Set.subtract(p16, Text)
 				end)
 			end
 			
@@ -3116,47 +3132,47 @@ return function(Callback)
 			if FFlagExpChatMessagesStoreUseProxyModule then
 				Proxy1[Text] = nil
 			else
-				Signal2_1(function(p15)
+				Signal2_1(function(p16)
 					-- upvalues: Dictionary (upval), Text (copy)
-					return Dictionary.removeKey(p15, Text)
+					return Dictionary.removeKey(p16, Text)
 				end)
 			end
 			if FFlagExpChatMessagesStoreMemoryCleanupModule then
 				t3[Text] = nil
 			end
-			Signal2_4(function(p15)
+			Signal2_4(function(p16)
 				-- upvalues: Set (upval), Text (copy), FFlagExpChatMessagesStoreUseProxyModule (upval), Proxy1 (upval), Signal1 (upval), Signal9 (upval), Signal2_7 (upval), Dictionary (upval), Signal2_6 (upval)
-				if not p15 then
+				if not p16 then
 					return {}
 				end
-				local Inverted = not Set.has(p15, Text)
+				local Inverted = not Set.has(p16, Text)
 				
 				if #((if FFlagExpChatMessagesStoreUseProxyModule then Proxy1 else Signal1(false))[Text] or {}) == 0 and Inverted then
-					return p15
+					return p16
 				end
 				local SignalResult = Signal9(false)
 				
 				if SignalResult[Text] then
 					local SignalResultEntry = SignalResult[Text]
-					Signal2_7(function(p16)
+					Signal2_7(function(p17)
 						-- upvalues: Dictionary (upval), SignalResultEntry (copy)
-						return Dictionary.removeKey(p16, SignalResultEntry)
+						return Dictionary.removeKey(p17, SignalResultEntry)
 					end)
-					Signal2_6(function(p16)
+					Signal2_6(function(p17)
 						-- upvalues: Dictionary (upval), Text (upval)
-						return Dictionary.removeKey(p16, Text)
+						return Dictionary.removeKey(p17, Text)
 					end)
 				end
-				return Set.subtract(p15, Text)
+				return Set.subtract(p16, Text)
 			end)
 		end,
 		clearWindowMessages = function()
 			-- upvalues: forEachByMessageId (copy), Dictionary (upval), Signal2_2 (copy), Signal2_3 (copy), FFlagExpChatEnableV2ChatWindowModule (upval), Signal2_10 (copy), Total (ref), Total1 (ref), Signal12 (copy), t (copy), FFlagExpChatMessagesStoreBatchModule (upval), SignalsExperimentalModule (upval)
 			local function doClearWindowMessages()
 				-- upvalues: forEachByMessageId (upval), Dictionary (upval), Signal2_2 (upval), Signal2_3 (upval), FFlagExpChatEnableV2ChatWindowModule (upval), Signal2_10 (upval), Total (upval), Total1 (upval), Signal12 (upval), t (upval)
-				forEachByMessageId(function(_, p14)
+				forEachByMessageId(function(_, p15)
 					-- upvalues: Dictionary (upval)
-					return Dictionary.join(p14, { isVisibleInChatWindow = false })
+					return Dictionary.join(p15, { isVisibleInChatWindow = false })
 				end)
 				Signal2_2(function(_)
 					return {}
@@ -3192,9 +3208,9 @@ return function(Callback)
 			-- upvalues: forEachByMessageId (copy), rebuildMessageWithTranslation (copy), FFlagExpChatMessagesStoreBatchModule (upval), SignalsExperimentalModule (upval)
 			local function doToggleGlobalTranslation()
 				-- upvalues: forEachByMessageId (upval), rebuildMessageWithTranslation (upval), UseTranslation (copy)
-				forEachByMessageId(function(_, p14)
+				forEachByMessageId(function(_, p15)
 					-- upvalues: rebuildMessageWithTranslation (upval), UseTranslation (upval)
-					return (rebuildMessageWithTranslation(p14, UseTranslation))
+					return (rebuildMessageWithTranslation(p15, UseTranslation))
 				end)
 			end
 			
@@ -3203,17 +3219,17 @@ return function(Callback)
 				
 				return
 			else
-				forEachByMessageId(function(_, p14)
+				forEachByMessageId(function(_, p15)
 					-- upvalues: rebuildMessageWithTranslation (upval), UseTranslation (copy)
-					return (rebuildMessageWithTranslation(p14, UseTranslation))
+					return (rebuildMessageWithTranslation(p15, UseTranslation))
 				end)
 			end
 		end,
 		toggleMessageTranslation = function(UseTranslation, Key)
 			-- upvalues: rebuildMessageWithTranslation (copy), FFlagExpChatMessagesStoreUseProxyModule (upval), Proxy (copy), Signal2 (copy), Dictionary (upval)
-			local function v235(p14)
+			local function v239(p15)
 				-- upvalues: rebuildMessageWithTranslation (upval), UseTranslation (copy)
-				return (rebuildMessageWithTranslation(p14, UseTranslation))
+				return (rebuildMessageWithTranslation(p15, UseTranslation))
 			end
 			
 			if FFlagExpChatMessagesStoreUseProxyModule then
@@ -3229,14 +3245,14 @@ return function(Callback)
 					end
 				end
 			else
-				Signal2(function(p14)
-					-- upvalues: Key (copy), v235 (copy), Dictionary (upval)
-					if p14 and p14[Key] then
-						local v47 = v235(p14[Key])
+				Signal2(function(p15)
+					-- upvalues: Key (copy), v239 (copy), Dictionary (upval)
+					if p15 and p15[Key] then
+						local v47 = v239(p15[Key])
 						
-						return if v47 then Dictionary.join(p14, { [Key] = v47 }) else p14
+						return if v47 then Dictionary.join(p15, { [Key] = v47 }) else p15
 					else
-						return p14 or {}
+						return p15 or {}
 					end
 				end)
 			end
@@ -3247,9 +3263,9 @@ return function(Callback)
 		handleLegacyBubbleCreated = handleLegacyBubbleCreated,
 		handleLegacyBubbleTextUpdated = function(Key, Text)
 			-- upvalues: Dictionary (upval), FFlagExpChatMessagesStoreUseProxyModule (upval), Proxy (copy), Signal2 (copy)
-			local function v241(p14)
+			local function v245(p15)
 				-- upvalues: Dictionary (upval), Text (copy)
-				return Dictionary.join(p14, { text = Text })
+				return Dictionary.join(p15, { text = Text })
 			end
 			
 			if FFlagExpChatMessagesStoreUseProxyModule then
@@ -3265,14 +3281,14 @@ return function(Callback)
 					end
 				end
 			else
-				Signal2(function(p14)
-					-- upvalues: Key (copy), v241 (copy), Dictionary (upval)
-					if p14 and p14[Key] then
-						local v47 = v241(p14[Key])
+				Signal2(function(p15)
+					-- upvalues: Key (copy), v245 (copy), Dictionary (upval)
+					if p15 and p15[Key] then
+						local v47 = v245(p15[Key])
 						
-						return if v47 then Dictionary.join(p14, { [Key] = v47 }) else p14
+						return if v47 then Dictionary.join(p15, { [Key] = v47 }) else p15
 					else
-						return p14 or {}
+						return p15 or {}
 					end
 				end)
 			end
@@ -3281,27 +3297,27 @@ return function(Callback)
 		handleHiddenMessagesCleared = function()
 			-- upvalues: FFlagExpChatClearHiddenMessagesPostAgeCheckModule (upval), forEachByMessageId (copy), Dictionary (upval), FFlagExpChatMessagesStoreUseProxyModule (upval), Proxy (copy), Signal (copy), Signal2_2 (copy), List (upval), Signal2_3 (copy)
 			if FFlagExpChatClearHiddenMessagesPostAgeCheckModule then
-				forEachByMessageId(function(_, p14)
+				forEachByMessageId(function(_, p15)
 					-- upvalues: Dictionary (upval)
-					return if p14 and p14.isHiddenMessage then Dictionary.join(p14, { isVisibleInChatWindow = false }) else nil
+					return if p15 and p15.isHiddenMessage then Dictionary.join(p15, { isVisibleInChatWindow = false }) else nil
 				end)
 				
-				local function isNotHidden(p14): boolean
+				local function isNotHidden(p15): boolean
 					-- upvalues: FFlagExpChatMessagesStoreUseProxyModule (upval), Proxy (upval), Signal (upval)
-					local ProxyEntry = (if FFlagExpChatMessagesStoreUseProxyModule then Proxy else Signal(false))[p14]
+					local ProxyEntry = (if FFlagExpChatMessagesStoreUseProxyModule then Proxy else Signal(false))[p15]
 					
 					return ProxyEntry and not ProxyEntry.isHiddenMessage
 				end
 				
-				Signal2_2(function(p14)
+				Signal2_2(function(p15)
 					-- upvalues: List (upval), isNotHidden (copy)
-					return List.filter(p14, isNotHidden)
+					return List.filter(p15, isNotHidden)
 				end)
-				Signal2_3(function(p14)
+				Signal2_3(function(p15)
 					-- upvalues: Dictionary (upval), List (upval), isNotHidden (copy)
-					return Dictionary.map(p14, function(p15)
+					return Dictionary.map(p15, function(p16)
 						-- upvalues: List (upval), isNotHidden (upval)
-						return List.filter(p15, isNotHidden)
+						return List.filter(p16, isNotHidden)
 					end)
 				end)
 				

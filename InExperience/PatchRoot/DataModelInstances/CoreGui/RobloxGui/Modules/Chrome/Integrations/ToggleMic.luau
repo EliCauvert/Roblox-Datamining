@@ -114,7 +114,7 @@ end
 local FFlagHideMicWhileJoinVoiceShown = SharedFlagsModule.FFlagHideMicWhileJoinVoiceShown
 RegisterResult = ServiceModule:register({
 	id = "toggle_mic_mute",
-	label = if require(Chrome.Flags.FFlagChangeToggleMicText) then "CoreScripts.TopBar.Mic" else "CoreScripts.TopBar.ToggleMic",
+	label = "CoreScripts.TopBar.Mic",
 	sideSheetPlacement = SideSheetPlacement.Unibar,
 	sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then SideSheetOpenBehavior.CloseSheet else nil,
 	activated = Activated,
@@ -563,13 +563,13 @@ if MicConsumerRegistry then
 			local MicManager1 = Default:GetMicManager()
 			
 			if MicManager1 then
-				local v2 = false
+				local Inverted = false
 				
 				if MicManager1:GetConsumerCount() > 0 then
 					local MicManager2 = Default:GetMicManager()
-					v2 = not (v1 ~= nil and (MicManager2 ~= nil and (v1.availability:get() ~= ServiceModule.AvailabilitySignal.Unavailable and not MicManager2:HasConsumer("voice_chat"))))
+					Inverted = not (v1 ~= nil and (MicManager2 ~= nil and (v1.availability:get() ~= ServiceModule.AvailabilitySignal.Unavailable and not MicManager2:HasConsumer("voice_chat"))))
 				end
-				MicManager1:SetMicIndicatorReady(v2)
+				MicManager1:SetMicIndicatorReady(Inverted)
 			end
 		else
 			MicManager:SetMicIndicatorReady(MicManager:GetConsumerCount() > 0)

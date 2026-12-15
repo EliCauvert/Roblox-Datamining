@@ -15,6 +15,7 @@ local LuaAppGameImpressionsEventThrottlingHundredthsPercent = game:DefineFastInt
 local LuaAppGameImpressionsShadowThrottlingHundredthsPercent = game:DefineFastInt("LuaAppGameImpressionsShadowThrottlingHundredthsPercent", 10000)
 local FFlagLuaAppGameImpressionsAddUnifiedFields = require(Parent.SharedFlags).FFlagLuaAppGameImpressionsAddUnifiedFields
 local FFlagLuaAppSduiLandingPageEnabled = require(Parent.SharedFlags).FFlagLuaAppSduiLandingPageEnabled
+local FFlagLuaAppSduiFullTakeoverEnabled = require(Parent.SharedFlags).FFlagLuaAppSduiFullTakeoverEnabled
 local FFlagAppIaHomeCampaignSubTab = require(Parent.SharedFlags).FFlagAppIaHomeCampaignSubTab
 local FFlagBuildInspirationTab = require(Parent.SharedFlags).FFlagBuildInspirationTab
 local FFlagLuaAppAddAnalyticsDataToSeeAllImpressions = require(Parent.SharedFlags).FFlagLuaAppAddAnalyticsDataToSeeAllImpressions
@@ -189,6 +190,7 @@ local config = {
 	[AppPage.Games] = StrictInterfaceResult,
 	[AppPage.Campaign] = if FFlagAppIaHomeCampaignSubTab then StrictInterfaceResult else nil,
 	[AppPage.SduiLandingPage] = if FFlagLuaAppSduiLandingPageEnabled then StrictInterfaceResult else nil,
+	[AppPage.SduiFullTakeover] = if FFlagLuaAppSduiFullTakeoverEnabled then StrictInterfaceResult else nil,
 	[AppPage.UserLibrary] = if FFlagUserLibrary then StrictInterfaceResult5 else nil,
 	[AppPage.UserLibraryCollection] = if FFlagUserLibrary then StrictInterfaceResult5 else nil,
 	[AppPage.Build] = if FFlagBuildInspirationTab then StrictInterfaceResult else nil,
@@ -239,7 +241,10 @@ return function(p1, EventContext, CustomFields)
 	if FFlagLuaAppMigrateGameEventsTelemetryService then
 		TelemetryService:LogEvent(Config, {
 			eventContext = EventContext,
-			standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
+			standardizedFields = {
+				Enum.TelemetryStandardizedField.AddSessionInfo,
+				Enum.TelemetryStandardizedField.AddOsInfo
+			},
 			customFields = CustomFields,
 			legacyOverrideTargetForEventIngest = GetPlatformTargetFunction()
 		})
@@ -249,7 +254,10 @@ return function(p1, EventContext, CustomFields)
 	if FFlagLuaAppGameEventsTelemetryServiceShadowTraffic then
 		TelemetryService:LogEvent(Config1, {
 			eventContext = EventContext,
-			standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
+			standardizedFields = {
+				Enum.TelemetryStandardizedField.AddSessionInfo,
+				Enum.TelemetryStandardizedField.AddOsInfo
+			},
 			customFields = CustomFields,
 			legacyOverrideTargetForEventIngest = GetPlatformTargetFunction()
 		})

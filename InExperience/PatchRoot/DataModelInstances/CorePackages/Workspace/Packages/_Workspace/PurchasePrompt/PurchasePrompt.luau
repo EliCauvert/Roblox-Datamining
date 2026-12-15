@@ -27,7 +27,6 @@ local FFlagSkipBuyDelayForExperienceShopModule = require(v1.Flags.FFlagSkipBuyDe
 local _ = require(v1.types)
 local FFlagPurchasePromptSubtitleForTimedOptions = require(v1.Parent.SharedFlags).FFlagPurchasePromptSubtitleForTimedOptions
 local FFlagAXMISWithBlackbird = SharedFlagsModule.FFlagAXMISWithBlackbird
-local FFlagEnableInExperienceShop = SharedFlagsModule.FFlagEnableInExperienceShop
 local FFlagKeepSideSheetOpenBesideMenu = SharedFlagsModule.FFlagKeepSideSheetOpenBesideMenu
 local WindowStateModule = require(v1.Enums.WindowState)
 local PromptStateModule = require(v1.Enums.PromptState)
@@ -138,7 +137,7 @@ return {
 			subtitleView = if FFlagPurchasePromptSubtitleForTimedOptions then p1.subtitleView else nil
 		})
 	end,
-	launchRobuxPackagePurchase = if FFlagEnableInExperienceShop then require(v1.launchRobuxPackagePurchase) else nil,
+	launchRobuxPackagePurchase = require(v1.launchRobuxPackagePurchase),
 	["jest.config"] = script["jest.config"],
 	["jest.main.config"] = script["jest.main.config"],
 	["jest.mockDataModel.config"] = script["jest.mockDataModel.config"]

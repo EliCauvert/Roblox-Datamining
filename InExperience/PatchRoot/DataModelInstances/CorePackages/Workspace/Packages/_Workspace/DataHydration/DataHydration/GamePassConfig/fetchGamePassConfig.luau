@@ -1,5 +1,7 @@
 ﻿local DataHydration = script:FindFirstAncestor("DataHydration")
-local PromiseModule = require(DataHydration.Parent.Promise)
+local Parent = DataHydration.Parent
+local PromiseModule = require(Parent.Promise)
+local StatusCodes = require(Parent.Http).StatusCodes
 local CreatorApiHttpModule = require(DataHydration.creatorApiHttp)
 local _ = require(script.Parent.GamePassConfigTypes)
 local IncompleteListCodeModule = require(script.Parent.incompleteListCode)
@@ -139,6 +141,20 @@ return {
 		return CreatorApiHttpModule.multipart(CreatorApiHttpModule.mutatingNetwork(p9), "PATCH", ("%s/%d"):format(("%s/game-passes/v1/universes/%d/game-passes"):format(CreatorApiHttpModule.baseUrl(p9), p6), p7), { { name = "isArchived", value = tostring(p8) } }, "game-pass.set-archived", CreatorApiHttpModule.noContentDecoder(function()
 			return nil
 		end))
+	end,
+	removeFromInventory = function(GamePassId, p6)
+		-- upvalues: CreatorApiHttpModule (copy), StatusCodes (copy)
+		return CreatorApiHttpModule.json(CreatorApiHttpModule.mutatingNetwork(p6), "POST", ("%s/game-passes/v1/game-passes/%d:revokeOwnership"):format(CreatorApiHttpModule.baseUrl(p6), GamePassId), nil, "game-pass.remove-from-inventory", function(p7)
+			-- upvalues: StatusCodes (upval), GamePassId (copy), CreatorApiHttpModule (upval)
+			if p7.statusCode == StatusCodes.CONFLICT then
+				return { wasOwned = false, gamePassId = GamePassId }, nil, nil
+			else
+				return CreatorApiHttpModule.noContentDecoder(function()
+					-- upvalues: GamePassId (upval)
+					return { wasOwned = true, gamePassId = GamePassId }
+				end)(p7)
+			end
+		end)
 	end,
 	getSalesLimit = function(p6, p7)
 		-- upvalues: CreatorApiHttpModule (copy)

@@ -1,14 +1,11 @@
 ﻿local ContextActionService = game:GetService("ContextActionService")
 local CorePackages = game:GetService("CorePackages")
-local GuiService = game:GetService("GuiService")
 local RobloxGui = game:GetService("CoreGui"):WaitForChild("RobloxGui")
 local RoactModule = require(CorePackages.Packages.Roact)
 local PromiseModule = require(CorePackages.Packages.Promise)
 local CoreScriptsRootProvider = require(CorePackages.Workspace.Packages.CoreScriptsRoactCommon).CoreScriptsRootProvider
-local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
 local BlockingAnalyticsModule = require(script.Parent.Analytics.BlockingAnalytics)
 local BlockingModalScreenModule = require(script.Parent.Components.Blocking.BlockingModalScreen)
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListModule.Flags.FFlagAddNewPlayerListMobileFocusNav
 local BlockingContainer = nil
 
 local function _()
@@ -21,9 +18,9 @@ local function _()
 end
 
 return function(Player: Player, p1, Source, p2)
-	-- upvalues: PromiseModule (copy), BlockingAnalyticsModule (copy), BlockingContainer (ref), RoactModule (copy), ContextActionService (copy), FFlagAddNewPlayerListMobileFocusNav (copy), GuiService (copy), BlockingModalScreenModule (copy), CoreScriptsRootProvider (copy), RobloxGui (copy)
+	-- upvalues: PromiseModule (copy), BlockingAnalyticsModule (copy), BlockingContainer (ref), RoactModule (copy), ContextActionService (copy), BlockingModalScreenModule (copy), CoreScriptsRootProvider (copy), RobloxGui (copy)
 	return PromiseModule.new(function(Callback)
-		-- upvalues: p1 (copy), BlockingAnalyticsModule (upval), Player (copy), Source (copy), BlockingContainer (upval), RoactModule (upval), ContextActionService (upval), FFlagAddNewPlayerListMobileFocusNav (upval), p2 (copy), GuiService (upval), BlockingModalScreenModule (upval), CoreScriptsRootProvider (upval), RobloxGui (upval)
+		-- upvalues: p1 (copy), BlockingAnalyticsModule (upval), Player (copy), Source (copy), BlockingContainer (upval), RoactModule (upval), ContextActionService (upval), p2 (copy), BlockingModalScreenModule (upval), CoreScriptsRootProvider (upval), RobloxGui (upval)
 		local P1 = p1 or BlockingAnalyticsModule.new()
 		P1:action("SettingsHub", "blockUserButtonClick", { blockeeUserId = Player.UserId, source = Source })
 		
@@ -33,7 +30,7 @@ return function(Player: Player, p1, Source, p2)
 			ContextActionService:UnbindCoreAction("BlockingModalScreen")
 		end
 		local function CloseModal()
-			-- upvalues: BlockingContainer (upval), RoactModule (upval), ContextActionService (upval), Callback (copy), FFlagAddNewPlayerListMobileFocusNav (upval), p2 (upval), GuiService (upval)
+			-- upvalues: BlockingContainer (upval), RoactModule (upval), ContextActionService (upval), Callback (copy), p2 (upval)
 			if BlockingContainer ~= nil then
 				RoactModule.unmount(BlockingContainer)
 				BlockingContainer = nil
@@ -41,14 +38,8 @@ return function(Player: Player, p1, Source, p2)
 			end
 			Callback()
 			
-			if FFlagAddNewPlayerListMobileFocusNav then
-				if p2 and p2.onBlockingModalClose then
-					p2.onBlockingModalClose()
-					
-					return
-				end
-			elseif FFlagAddNewPlayerListMobileFocusNav then
-				GuiService.SelectedCoreObject = nil
+			if p2 and p2.onBlockingModalClose then
+				p2.onBlockingModalClose()
 			end
 		end
 		

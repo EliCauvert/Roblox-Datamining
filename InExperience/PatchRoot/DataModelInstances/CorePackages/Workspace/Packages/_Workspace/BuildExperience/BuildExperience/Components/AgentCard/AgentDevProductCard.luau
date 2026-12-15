@@ -18,7 +18,6 @@ local SummaryTextFunction = DevProductSummaryModule.summaryText
 local AgentCardActionsModule = require(script.Parent.AgentCardActions)
 local ChatCardPriorityModule = require(BuildExperience.Components.Chat.ChatCardEmphasis.ChatCardPriority)
 local UseChatCardEmphasisModule = require(BuildExperience.Components.Chat.ChatCardEmphasis.useChatCardEmphasis)
-local FFlagBuildExperienceChatCardEmphasisModule = require(BuildExperience.Flags.FFlagBuildExperienceChatCardEmphasis)
 local FFlagBuildExperienceMonetizationFailureCausesModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationFailureCauses)
 local FFlagBuildExperienceMonetizationCardFixesModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationCardFixes)
 local Button = FoundationModule.Button
@@ -36,7 +35,7 @@ if FFlagBuildExperienceMonetizationNativeUIModule then
 	AssetId = FoundationCloudAssetsModule.Assets["pictograms/robux"].assetId
 end
 return function(p1)
-	-- upvalues: ReactModule (copy), LocalizationRoactContext (copy), UseLocalizationFunction (copy), SummaryKeysFunction (copy), LocalizationStringsModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), FFlagBuildExperienceDevProductRecoveryModule (copy), FFlagBuildExperienceMonetizationFailureCausesModule (copy), FFlagBuildExperienceChatCardEmphasisModule (copy), UseChatCardEmphasisModule (copy), ChatCardPriorityModule (copy), Sheet (copy), Text (copy), View (copy), Image (copy), AssetId (ref), SummaryTextFunction (copy), Button (copy), InputSize (copy), ButtonVariant (copy), FillBehavior (copy), AgentCardActionsModule (copy), DevProductSummaryModule (copy), AgentCardModule (copy), CreateCardTitleFunction (copy), FFlagBuildExperienceMonetizationCardFixesModule (copy)
+	-- upvalues: ReactModule (copy), LocalizationRoactContext (copy), UseLocalizationFunction (copy), SummaryKeysFunction (copy), LocalizationStringsModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), FFlagBuildExperienceDevProductRecoveryModule (copy), FFlagBuildExperienceMonetizationFailureCausesModule (copy), UseChatCardEmphasisModule (copy), ChatCardPriorityModule (copy), Sheet (copy), Text (copy), View (copy), Image (copy), AssetId (ref), SummaryTextFunction (copy), Button (copy), InputSize (copy), ButtonVariant (copy), FillBehavior (copy), AgentCardActionsModule (copy), DevProductSummaryModule (copy), AgentCardModule (copy), CreateCardTitleFunction (copy), FFlagBuildExperienceMonetizationCardFixesModule (copy)
 	local UseContextResult = ReactModule.useContext(LocalizationRoactContext)
 	local UseLocalizationResult = UseLocalizationFunction({
 		title = SummaryKeysFunction(p1).title,
@@ -65,7 +64,7 @@ return function(p1)
 	local IsIsActionDisabled1: boolean = IsIsActionDisabled or IsIsReadOnly
 	local UseRefResult = if FFlagBuildExperienceDevProductRecoveryModule then ReactModule.useRef(false) else nil
 	local IsCreate: boolean = FFlagBuildExperienceMonetizationNativeUIModule and p1.action == "create"
-	local UseChatCardEmphasisModuleResult = if FFlagBuildExperienceChatCardEmphasisModule then UseChatCardEmphasisModule(if IsIsActionDisabled1 then nil else ChatCardPriorityModule.AgentProposal) else nil
+	local UseChatCardEmphasisModuleResult = UseChatCardEmphasisModule(if IsIsActionDisabled1 then nil else ChatCardPriorityModule.AgentProposal)
 	local IsOpen = false
 	local Callback = nil
 	local UseResult = nil

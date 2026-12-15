@@ -3,6 +3,8 @@ local Parent = AppChat.Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local OrderedMap = require(Parent.AppCommonLib).OrderedMap
+local SignalsModule = require(Parent.Signals)
+local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local UseCanAccessPartyModule = require(Parent.Squads.useCanAccessParty)
 local RoactRodux = require(Parent.RoactUtils).Hooks.RoactRodux
 local UseSelectorFunction = RoactRodux.useSelector
@@ -12,6 +14,11 @@ local _ = require(AppChat.Components.EventReceivers.PlatformChatConversationType
 local UseRealtimePlatformChatConversationModule = require(AppChat.Components.EventReceivers.useRealtimePlatformChatConversation)
 local GetDeepValueModule = require(AppChat.Utils.getDeepValue)
 local MessageModelModule = require(AppChat.Models.MessageModel)
+local IsUncommittedMessageModule = require(AppChat.MessageData.isUncommittedMessage)
+local MessageType = require(AppChat.MessageData.Enums).MessageType
+local _ = require(AppChat.MessageData.Types)
+local GetConversationMessageViewModelStoreModule = require(AppChat.Stores.GetConversationMessageViewModelStore)
+local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
 local FetchSmartSuggestionsModule = require(script.Parent.fetchSmartSuggestions)
 local UseStartPartySuggestionModule = require(script.Parent.useStartPartySuggestion)
 local CreateSmartSuggestionActionHandlerFunction = require(script.Parent.SmartSuggestionActionHandler).createSmartSuggestionActionHandler
@@ -63,16 +70,67 @@ local _ = function(p1, p2, p3): boolean
 	return Messages ~= nil and (Messages.values ~= nil and OrderedMap.Get(Messages, p3) ~= nil)
 end
 
+local _ = function(p1): boolean
+	-- upvalues: IsUncommittedMessageModule (copy)
+	return p1 ~= nil and not IsUncommittedMessageModule(p1)
+end
+
+local function getLatestUserMessageIdFromSignals(ConversationId, p1)
+	-- upvalues: GetConversationMessageViewModelStoreModule (copy), IsUncommittedMessageModule (copy), MessageType (copy)
+	if ConversationId == nil then
+		return nil
+	end
+	local ConversationMessageViewModelStoreModule = GetConversationMessageViewModelStoreModule(false)
+	local ConversationMessageStore = ConversationMessageViewModelStoreModule.conversationMessageStore
+	local Message = nil
+	
+	for _, value in ConversationMessageViewModelStoreModule.conversationMessageListStore.getOrderedIds(ConversationId, p1) do
+		Message = ConversationMessageStore.getMessage(value, p1)
+		
+		if Message ~= nil and (Message ~= nil and not IsUncommittedMessageModule(Message) and Message.type == MessageType.User) then
+			return Message.id
+		end
+	end
+	return nil
+end
+
+local _ = function(p2, p3): boolean
+	-- upvalues: GetConversationMessageViewModelStoreModule (copy), IsUncommittedMessageModule (copy)
+	local ConversationMessageViewModelStoreModule = GetConversationMessageViewModelStoreModule(false)
+	local v1 = false
+	
+	if ConversationMessageViewModelStoreModule.conversationMessageListStore.getIndex(p2, p3, false) ~= nil then
+		local Message = ConversationMessageViewModelStoreModule.conversationMessageStore.getMessage(p3, false)
+		v1 = Message ~= nil and not IsUncommittedMessageModule(Message)
+	end
+	return v1
+end
+
 return function(ConversationId, SendMessage, SendGameLinkChatMessage)
-	-- upvalues: UseCanAccessPartyModule (copy), UseStartPartySuggestionModule (copy), UseStoreFunction (copy), ReactModule (copy), getLatestUserMessageId (copy), UseSelectorFunction (copy), CreateSmartSuggestionActionHandlerFunction (copy), CryoModule (copy), SuggestionType (copy), FetchSmartSuggestionsModule (copy), ConstantsModule (copy), GetDeepValueModule (copy), OrderedMap (copy), UseRealtimePlatformChatConversationModule (copy)
+	-- upvalues: UseCanAccessPartyModule (copy), UseStartPartySuggestionModule (copy), FFlagAppChatUseSignalsForConversationsModule (copy), ReactModule (copy), SignalsModule (copy), getLatestUserMessageIdFromSignals (copy), UseSignalStateFunction (copy), UseStoreFunction (copy), getLatestUserMessageId (copy), UseSelectorFunction (copy), CreateSmartSuggestionActionHandlerFunction (copy), CryoModule (copy), SuggestionType (copy), FetchSmartSuggestionsModule (copy), ConstantsModule (copy), GetConversationMessageViewModelStoreModule (copy), IsUncommittedMessageModule (copy), GetDeepValueModule (copy), OrderedMap (copy), UseRealtimePlatformChatConversationModule (copy)
 	local UseStartPartySuggestionModuleResult = UseStartPartySuggestionModule(ConversationId, (UseCanAccessPartyModule()))
 	local CanStartParty = UseStartPartySuggestionModuleResult.canStartParty
 	local StartParty = UseStartPartySuggestionModuleResult.startParty
-	local UseStoreResult = UseStoreFunction()
-	local UseSelectorResult = UseSelectorFunction((ReactModule.useCallback(function(p1)
-		-- upvalues: getLatestUserMessageId (upval), ConversationId (copy)
-		return (getLatestUserMessageId(p1, ConversationId))
-	end, { ConversationId })))
+	local v1 = nil
+	local UseMemoResultResult = nil
+	
+	if FFlagAppChatUseSignalsForConversationsModule then
+		local UseMemoResult = ReactModule.useMemo(function()
+			-- upvalues: SignalsModule (upval), getLatestUserMessageIdFromSignals (upval), ConversationId (copy)
+			return SignalsModule.createComputed(function(p2)
+				-- upvalues: getLatestUserMessageIdFromSignals (upval), ConversationId (upval)
+				return (getLatestUserMessageIdFromSignals(ConversationId, p2))
+			end)
+		end, { ConversationId or false })
+		UseSignalStateFunction(UseMemoResult)
+		UseMemoResultResult = UseMemoResult(false)
+	else
+		v1 = UseStoreFunction()
+		UseMemoResultResult = UseSelectorFunction((ReactModule.useCallback(function(p2)
+			-- upvalues: getLatestUserMessageId (upval), ConversationId (copy)
+			return (getLatestUserMessageId(p2, ConversationId))
+		end, { ConversationId })))
+	end
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: CreateSmartSuggestionActionHandlerFunction (upval), SendMessage (copy), SendGameLinkChatMessage (copy), StartParty (copy)
 		return CreateSmartSuggestionActionHandlerFunction({
@@ -85,15 +143,15 @@ return function(ConversationId, SendMessage, SendGameLinkChatMessage)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: CryoModule (upval), UseStateResult (copy), SuggestionType (upval), CanStartParty (copy)
-		return CryoModule.List.filter(UseStateResult, function(p1)
+		return CryoModule.List.filter(UseStateResult, function(p2)
 			-- upvalues: SuggestionType (upval), CanStartParty (upval)
-			return p1.type ~= SuggestionType.StartParty or CanStartParty
+			return p2.type ~= SuggestionType.StartParty or CanStartParty
 		end)
 	end, { UseStateResult, CanStartParty })
 	local UseRefResult = ReactModule.useRef({
 		requestId = 0,
 		pendingRealtimeNotification = nil,
-		previousNewestUserMessageId = UseSelectorResult,
+		previousNewestUserMessageId = UseMemoResultResult,
 		newestMessageConversationId = ConversationId
 	})
 	local UseResult = ReactModule.useCallback(function()
@@ -128,50 +186,74 @@ return function(ConversationId, SendMessage, SendGameLinkChatMessage)
 			UseRefResult.current.pendingRealtimeNotification = nil
 		end
 	end, { ConversationId, UseResult })
-	local UseResult1 = ReactModule.useCallback(function(p1)
-		-- upvalues: ConstantsModule (upval), ConversationId (copy), UseStoreResult (copy), getLatestUserMessageId (upval), GetDeepValueModule (upval), OrderedMap (upval), UseRefResult (copy), UseResult (copy)
-		if p1.Type ~= ConstantsModule.PlatformChatConversation.Types.ConversationSuggestionsGenerated then return end
-		if ConversationId == nil or p1.ConversationId ~= ConversationId then return end
-		local State = UseStoreResult:getState()
+	local UseResult1 = ReactModule.useCallback(function(p2)
+		-- upvalues: ConstantsModule (upval), ConversationId (copy), FFlagAppChatUseSignalsForConversationsModule (upval), getLatestUserMessageIdFromSignals (upval), GetConversationMessageViewModelStoreModule (upval), IsUncommittedMessageModule (upval), v1 (ref), getLatestUserMessageId (upval), GetDeepValueModule (upval), OrderedMap (upval), UseRefResult (copy), UseResult (copy)
+		if p2.Type ~= ConstantsModule.PlatformChatConversation.Types.ConversationSuggestionsGenerated then return end
+		if ConversationId == nil or p2.ConversationId ~= ConversationId then return end
+		local HasGetResult: boolean? = nil
+		local LatestUserMessageIdFromSignals = nil
 		
-		if p1.MessageId ~= getLatestUserMessageId(State, ConversationId) then
-			local MessageId = p1.MessageId
-			local Messages = nil
+		if FFlagAppChatUseSignalsForConversationsModule then
+			LatestUserMessageIdFromSignals = getLatestUserMessageIdFromSignals(ConversationId, false)
 			
-			if ConversationId == nil then
-				Messages = nil
-			else
-				local DeepValueModule = GetDeepValueModule(State, `ChatAppReducer.Conversations.{ConversationId}`)
-				Messages = if DeepValueModule == nil or DeepValueModule.messages == nil then nil else DeepValueModule.messages
+			if p2.MessageId ~= LatestUserMessageIdFromSignals then
+				local MessageId = p2.MessageId
+				local ConversationMessageViewModelStoreModule = GetConversationMessageViewModelStoreModule(false)
+				HasGetResult = false
+				
+				if ConversationMessageViewModelStoreModule.conversationMessageListStore.getIndex(ConversationId, MessageId, false) ~= nil then
+					local Message = ConversationMessageViewModelStoreModule.conversationMessageStore.getMessage(MessageId, false)
+					HasGetResult = Message ~= nil and not IsUncommittedMessageModule(Message)
+				end
 			end
-			if Messages == nil or (Messages.values == nil or OrderedMap.Get(Messages, MessageId) == nil) then
+		else
+			local State = v1:getState()
+			LatestUserMessageIdFromSignals = getLatestUserMessageId(State, ConversationId)
+			
+			if p2.MessageId ~= LatestUserMessageIdFromSignals then
+				local MessageId = p2.MessageId
+				local Messages = nil
+				
+				if ConversationId == nil then
+					Messages = nil
+				else
+					local DeepValueModule = GetDeepValueModule(State, `ChatAppReducer.Conversations.{ConversationId}`)
+					Messages = if DeepValueModule == nil or DeepValueModule.messages == nil then nil else DeepValueModule.messages
+				end
+				HasGetResult = Messages ~= nil and (Messages.values ~= nil and OrderedMap.Get(Messages, MessageId) ~= nil)
+			end
+		end
+		if p2.MessageId == LatestUserMessageIdFromSignals then
+			if UseRefResult.current.newestMessageConversationId == ConversationId and UseRefResult.current.previousNewestUserMessageId == p2.MessageId then
+				UseResult()
+				
+				return
+			else
 				UseRefResult.current.pendingRealtimeNotification = {
 					conversationId = ConversationId,
-					messageId = p1.MessageId
+					messageId = p2.MessageId
 				}
 				
 				return
 			end
-			return
-		elseif UseRefResult.current.newestMessageConversationId == ConversationId and UseRefResult.current.previousNewestUserMessageId == p1.MessageId then
-			UseResult()
+		elseif not HasGetResult then
+			UseRefResult.current.pendingRealtimeNotification = {
+				conversationId = ConversationId,
+				messageId = p2.MessageId
+			}
 			
 			return
 		else
-			UseRefResult.current.pendingRealtimeNotification = {
-				conversationId = ConversationId,
-				messageId = p1.MessageId
-			}
 		end
-	end, { ConversationId, UseStoreResult, UseResult })
+	end, { ConversationId, v1, UseResult })
 	UseRealtimePlatformChatConversationModule(UseResult1, { UseResult1 })
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult (copy), UseSelectorResult (copy), ConversationId (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), UseResult (copy), UseStoreResult (copy), GetDeepValueModule (upval), OrderedMap (upval)
+		-- upvalues: UseRefResult (copy), UseMemoResultResult (ref), ConversationId (copy), UseStateResult2 (copy), UseStateResult2_1 (copy), UseResult (copy), FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationMessageViewModelStoreModule (upval), IsUncommittedMessageModule (upval), v1 (ref), GetDeepValueModule (upval), OrderedMap (upval)
 		local NewestMessageConversationId = UseRefResult.current.newestMessageConversationId
-		UseRefResult.current.previousNewestUserMessageId = UseSelectorResult
+		UseRefResult.current.previousNewestUserMessageId = UseMemoResultResult
 		UseRefResult.current.newestMessageConversationId = ConversationId
 		
-		if UseRefResult.current.previousNewestUserMessageId == UseSelectorResult then return end
+		if UseRefResult.current.previousNewestUserMessageId == UseMemoResultResult then return end
 		if NewestMessageConversationId ~= ConversationId then return end
 		local Current = UseRefResult.current
 		Current.requestId += 1
@@ -180,39 +262,47 @@ return function(ConversationId, SendMessage, SendGameLinkChatMessage)
 		local PendingRealtimeNotification = UseRefResult.current.pendingRealtimeNotification
 		
 		if PendingRealtimeNotification == nil or PendingRealtimeNotification.conversationId ~= ConversationId then return end
-		if PendingRealtimeNotification.messageId == UseSelectorResult then
+		if PendingRealtimeNotification.messageId == UseMemoResultResult then
 			UseRefResult.current.pendingRealtimeNotification = nil
 			UseResult()
 			
 			return
 		end
-		local State = UseStoreResult:getState()
-		local MessageId = PendingRealtimeNotification.messageId
-		local Messages = nil
-		
-		if ConversationId == nil then
-			Messages = nil
+		local HasGetResult = nil
+		if FFlagAppChatUseSignalsForConversationsModule then
+			local MessageId = PendingRealtimeNotification.messageId
+			local ConversationMessageViewModelStoreModule = GetConversationMessageViewModelStoreModule(false)
+			HasGetResult = false
+			
+			if ConversationMessageViewModelStoreModule.conversationMessageListStore.getIndex(ConversationId, MessageId, false) ~= nil then
+				local Message = ConversationMessageViewModelStoreModule.conversationMessageStore.getMessage(MessageId, false)
+				HasGetResult = Message ~= nil and not IsUncommittedMessageModule(Message)
+			end
 		else
-			local DeepValueModule = GetDeepValueModule(State, `ChatAppReducer.Conversations.{ConversationId}`)
-			Messages = if DeepValueModule == nil or DeepValueModule.messages == nil then nil else DeepValueModule.messages
+			local State = v1:getState()
+			local MessageId1 = PendingRealtimeNotification.messageId
+			local Messages = nil
+			
+			if ConversationId == nil then
+				Messages = nil
+			else
+				local DeepValueModule = GetDeepValueModule(State, `ChatAppReducer.Conversations.{ConversationId}`)
+				Messages = if DeepValueModule == nil or DeepValueModule.messages == nil then nil else DeepValueModule.messages
+			end
+			HasGetResult = Messages ~= nil and (Messages.values ~= nil and OrderedMap.Get(Messages, MessageId1) ~= nil)
 		end
-		if Messages ~= nil and (Messages.values ~= nil and OrderedMap.Get(Messages, MessageId) ~= nil) then
+		if HasGetResult then
 			UseRefResult.current.pendingRealtimeNotification = nil
 		end
-	end, {
-		UseSelectorResult,
-		ConversationId,
-		UseStoreResult,
-		UseResult
-	})
+	end, { UseMemoResultResult, ConversationId, v1, UseResult })
 	
 	return {
 		suggestions = UseMemoResult1,
 		areSuggestionsDismissed = UseStateResult1,
-		onActivated = ReactModule.useCallback(function(p1)
+		onActivated = ReactModule.useCallback(function(p2)
 			-- upvalues: UseStateResult2_1 (copy), UseMemoResult (copy), ConversationId (copy)
 			UseStateResult2_1(true)
-			local UseMemoResultResult = UseMemoResult(p1, ConversationId)
+			local UseMemoResultResult = UseMemoResult(p2, ConversationId)
 			
 			if typeof(UseMemoResultResult) == "table" and typeof(UseMemoResultResult.catch) == "function" then
 				UseMemoResultResult:catch(function()

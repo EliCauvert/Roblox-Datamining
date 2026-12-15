@@ -6,7 +6,6 @@
 	ReceivedChatResponse = require(script.ReceivedChatResponse),
 	getAllFriendsAsync = require(script.getAllFriendsAsync),
 	getLocalUserFriendsCount = require(script.getLocalUserFriendsCount),
-	getAllUserPresences = require(script.getAllUserPresences),
 	paginateAndRefreshConversations = require(script.paginateAndRefreshConversations),
 	DEPRECATED_getLocalUserConversations = require(script.DEPRECATED_getLocalUserConversations),
 	fetchChatMetadata = require(script.fetchChatMetadata),

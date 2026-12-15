@@ -20,14 +20,12 @@ local ChevronSmallDownButtonModule = require(script.Parent.ChevronSmallDownButto
 local GetTestIdFunction = require(Parent.RoactUtils).getTestId
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagLuaAppAddTestIdsForArrow = SharedFlagsModule.FFlagLuaAppAddTestIdsForArrow
-local FFlagEnableBlackbirdCheck = SharedFlagsModule.FFlagEnableBlackbirdCheck
 local FFlagHidePremiumIconography = SharedFlagsModule.FFlagHidePremiumIconography
 local FFlagEnableFlyoutUncheckedBadge = SharedFlagsModule.FFlagEnableFlyoutUncheckedBadge
-local FFlagEnableDrawerFocusNav = SharedFlagsModule.FFlagEnableDrawerFocusNav
 local FFlagFlyoutSidePanelUseProfileFrameThumbnail = SharedFlagsModule.FFlagFlyoutSidePanelUseProfileFrameThumbnail
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagEnableFlyoutUncheckedBadge (copy), UseLocalizationFunction (copy), UseAppPolicyFunction (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), ReactModule (copy), FlyoutAnalyticsModule (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), FFlagFlyoutSidePanelUseProfileFrameThumbnail (copy), FFlagEnableBlackbirdCheck (copy), FFlagHidePremiumIconography (copy), FoundationModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), GetTestIdFunction (copy), FFlagEnableDrawerFocusNav (copy), LoadableImage (copy), Text (copy), Icon (copy), BuilderIconsModule (copy), IconSize (copy), IconName (copy), Badge (copy), BadgeVariant (copy), ChevronSmallDownButtonModule (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagEnableFlyoutUncheckedBadge (copy), UseLocalizationFunction (copy), UseAppPolicyFunction (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), ReactModule (copy), FlyoutAnalyticsModule (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), FFlagFlyoutSidePanelUseProfileFrameThumbnail (copy), FFlagHidePremiumIconography (copy), FoundationModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), GetTestIdFunction (copy), LoadableImage (copy), Text (copy), Icon (copy), BuilderIconsModule (copy), IconSize (copy), IconName (copy), Badge (copy), BadgeVariant (copy), ChevronSmallDownButtonModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalizationResult = if FFlagEnableFlyoutUncheckedBadge then UseLocalizationFunction({ Unchecked = "CommonUI.Features.Label.Unchecked" }) else nil
 	local UseAppPolicyResult = if FFlagEnableFlyoutUncheckedBadge then UseAppPolicyFunction(function(p2)
@@ -47,7 +45,7 @@ return function(p1)
 		-- upvalues: LocalUserModel (copy)
 		return LocalUserModel and LocalUserModel.membership == Enum.MembershipType.Premium
 	end, { LocalUserModel })
-	local IsIsRobloxSubscriber: boolean = if FFlagEnableBlackbirdCheck then p1.isRobloxSubscriber == true else false
+	local IsIsRobloxSubscriber = p1.isRobloxSubscriber == true
 	local NoIsIsRobloxSubscriber: boolean = not FFlagHidePremiumIconography and (UseMemoResult and not IsIsRobloxSubscriber)
 	
 	return ReactModule.createElement(FoundationModule.View, {
@@ -80,9 +78,9 @@ return function(p1)
 			}),
 			[ReactModule.Tag] = if FFlagLuaAppAddTestIdsForArrow then GetTestIdFunction("core-ui-flyout-profile-card") else nil
 		}, {
-			UIPadding = if FFlagEnableDrawerFocusNav then ReactModule.createElement("UIPadding", {
+			UIPadding = ReactModule.createElement("UIPadding", {
 				PaddingRight = UDim.new(0, UseTokensResult.Padding.Small)
-			}) else nil,
+			}),
 			UIFlexItem = if FFlagEnableFlyoutUncheckedBadge then ReactModule.createElement("UIFlexItem", { FlexMode = Enum.UIFlexMode.Fill }) else nil,
 			UIListLayout = ReactModule.createElement("UIListLayout", {
 				FillDirection = Enum.FillDirection.Horizontal,

@@ -7,7 +7,11 @@ local SignalsModule = require(Parent.Signals)
 local SignalsExperimentalModule = require(Parent.SignalsExperimental)
 local _DateTime = require(Parent.Time).DateTime
 local FilterForLinksWithPolicyModule = require(AppChat.Components.ChatConversation.Utils.filterForLinksWithPolicy)
+local PartyMessageVisibilityModule = require(AppChat.Components.ChatConversation.PartyCards.partyMessageVisibility)
 local PopulateMessageWithStateModule = require(AppChat.Conversations.populateMessageWithState)
+local PartyStatesInChat = require(Parent.Squads).PartyStatesInChat
+local GetFFlagEnableSocialCardsFunction = require(Parent.SharedFlags).GetFFlagEnableSocialCards
+local FFlagAppChatFilterPartyMessagesModule = require(AppChat.Flags.FFlagAppChatFilterPartyMessages)
 local GetConversationMessageViewModelStoreModule = require(AppChat.Stores.GetConversationMessageViewModelStore)
 local _ = require(AppChat.MessageData.Types)
 local EnumsModule = require(AppChat.MessageData.Enums)
@@ -17,6 +21,7 @@ local FFlagAppChatIncrementalMessageItemListModule = require(AppChat.Flags.FFlag
 local FFlagAppChatParseMessageTimestampsOnceModule = require(AppChat.Flags.FFlagAppChatParseMessageTimestampsOnce)
 local FFlagAppChatFixMessageItemListStaleRefsModule = require(AppChat.Flags.FFlagAppChatFixMessageItemListStaleRefs)
 local FFlagAppChatMessageItemListCurrentOnSwitchModule = require(AppChat.Flags.FFlagAppChatMessageItemListCurrentOnSwitch)
+local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local MessageStatus = EnumsModule.MessageStatus
 local MessageType = EnumsModule.MessageType
@@ -63,7 +68,7 @@ local function buildLegacyRepliesTo(p1, p2)
 	if RepliesTo == nil then
 		return nil
 	end
-	local v1 = p2[RepliesTo.id]
+	local v1 = if p2 == nil then nil else p2[RepliesTo.id]
 	
 	if v1 == nil then
 		local config1 = {
@@ -152,11 +157,11 @@ local function buildLegacyRepliesTo(p1, p2)
 end
 
 local function toLegacyMessage(Message, p1)
-	-- upvalues: MessageType (copy), CryoModule (copy), FFlagAppChatParseMessageTimestampsOnceModule (copy), _DateTime (copy), MessageStatus (copy), buildLegacyRepliesTo (copy)
+	-- upvalues: MessageType (copy), CryoModule (copy), FFlagAppChatUseSignalsForConversationsModule (copy), FFlagAppChatParseMessageTimestampsOnceModule (copy), _DateTime (copy), MessageStatus (copy), buildLegacyRepliesTo (copy)
 	local System: string = if Message.type == MessageType.System then "System" else "PlainText"
 	local JoinFunction = CryoModule.Dictionary.join
 	local config = {
-		senderTargetId = tostring(Message.sender_user_id),
+		senderTargetId = if FFlagAppChatUseSignalsForConversationsModule and Message.sender_user_id == nil then nil else tostring(Message.sender_user_id),
 		senderType = Message.type,
 		messageType = Message.messageType or System
 	}
@@ -434,7 +439,8 @@ local function createIncrementalMessageItemList()
 end
 
 local function isSameItemListConversation(p11, p12): boolean
-	return if p11 == nil or p12 == nil then p11 == p12 else p11.id == p12.id and p11.fetchedOldestMessage == p12.fetchedOldestMessage and p11.conversationType == p12.conversationType
+	-- upvalues: FFlagAppChatUseSignalsForConversationsModule (copy)
+	return if p11 == nil or p12 == nil then p11 == p12 else p11.id == p12.id and (if FFlagAppChatUseSignalsForConversationsModule then p11.conversationType == p12.conversationType else p11.fetchedOldestMessage == p12.fetchedOldestMessage and p11.conversationType == p12.conversationType)
 end
 
 local function isSameUserIdSet(List, List1): boolean
@@ -510,7 +516,7 @@ end
 
 return {
 	useMessageItemList = function(ConversationId, Current, p11, Current1)
-		-- upvalues: ReactModule (copy), GetConversationMessageViewModelStoreModule (copy), FFlagAppChatFixMessageItemListStaleRefsModule (copy), useItemListInputs (copy), SignalsModule (copy), FFlagAppChatIncrementalMessageItemListModule (copy), createIncrementalMessageItemList (copy), buildMessageItemList (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatMessageTTIMilestonesModule (copy), AppChatPerfTrackerModule (copy), FFlagAppChatMessageItemListCurrentOnSwitchModule (copy), UseSignalStateFunction (copy)
+		-- upvalues: ReactModule (copy), GetConversationMessageViewModelStoreModule (copy), FFlagAppChatFixMessageItemListStaleRefsModule (copy), useItemListInputs (copy), SignalsModule (copy), FFlagAppChatIncrementalMessageItemListModule (copy), createIncrementalMessageItemList (copy), buildMessageItemList (copy), FFlagAppChatUseSignalsForConversationsModule (copy), FFlagAppChatFilterPartyMessagesModule (copy), GetFFlagEnableSocialCardsFunction (copy), PartyMessageVisibilityModule (copy), PartyStatesInChat (copy), CryoModule (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatMessageTTIMilestonesModule (copy), AppChatPerfTrackerModule (copy), FFlagAppChatMessageItemListCurrentOnSwitchModule (copy), UseSignalStateFunction (copy)
 		local UseMemoResult = ReactModule.useMemo(function()
 			-- upvalues: GetConversationMessageViewModelStoreModule (upval)
 			return GetConversationMessageViewModelStoreModule(false)
@@ -523,19 +529,30 @@ return {
 		UseRefResult1.current = Current
 		local UseItemListInputsResult = if FFlagAppChatFixMessageItemListStaleRefsModule then useItemListInputs(ConversationId, Current1, Current, UseMemoResult) else nil
 		local UseMemoResult1 = ReactModule.useMemo(function()
-			-- upvalues: ConversationId (copy), SignalsModule (upval), FFlagAppChatIncrementalMessageItemListModule (upval), createIncrementalMessageItemList (upval), buildMessageItemList (upval), ConversationMessageListStore (copy), ConversationMessageStore (copy), p11 (copy), UseRefResult (copy), UseRefResult1 (copy), FFlagAppChatFixMessageItemListStaleRefsModule (upval), UseItemListInputsResult (ref), FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), AppChatPerfTrackerModule (upval), UseMemoResult (copy)
+			-- upvalues: ConversationId (copy), SignalsModule (upval), FFlagAppChatIncrementalMessageItemListModule (upval), createIncrementalMessageItemList (upval), buildMessageItemList (upval), FFlagAppChatUseSignalsForConversationsModule (upval), ConversationMessageListStore (copy), ConversationMessageStore (copy), p11 (copy), FFlagAppChatFilterPartyMessagesModule (upval), GetFFlagEnableSocialCardsFunction (upval), PartyMessageVisibilityModule (upval), PartyStatesInChat (upval), UseRefResult (copy), UseRefResult1 (copy), FFlagAppChatFixMessageItemListStaleRefsModule (upval), UseItemListInputsResult (ref), CryoModule (upval), FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), AppChatPerfTrackerModule (upval), UseMemoResult (copy)
 			if ConversationId == nil then
 				return SignalsModule.createComputed(function()
 					return {}
 				end)
 			else
 				local IncrementalMessageItemList = if FFlagAppChatIncrementalMessageItemListModule then createIncrementalMessageItemList() else buildMessageItemList
+				local Computed = if FFlagAppChatUseSignalsForConversationsModule then SignalsModule.createComputed(function(p12): boolean
+					-- upvalues: ConversationMessageListStore (upval), ConversationId (upval)
+					local Metadata = ConversationMessageListStore.getMetadata(ConversationId, p12)
+					
+					return Metadata ~= nil and Metadata.fetchedOldest == true
+				end) else nil
 				
 				return SignalsModule.createComputed(function(p12)
-					-- upvalues: ConversationMessageListStore (upval), ConversationId (upval), ConversationMessageStore (upval), p11 (upval), UseRefResult (upval), UseRefResult1 (upval), FFlagAppChatFixMessageItemListStaleRefsModule (upval), UseItemListInputsResult (upval), FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), AppChatPerfTrackerModule (upval), IncrementalMessageItemList (copy), UseMemoResult (upval)
+					-- upvalues: ConversationMessageListStore (upval), ConversationId (upval), ConversationMessageStore (upval), p11 (upval), FFlagAppChatFilterPartyMessagesModule (upval), GetFFlagEnableSocialCardsFunction (upval), PartyMessageVisibilityModule (upval), PartyStatesInChat (upval), UseRefResult (upval), UseRefResult1 (upval), FFlagAppChatFixMessageItemListStaleRefsModule (upval), UseItemListInputsResult (upval), Computed (copy), CryoModule (upval), FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), AppChatPerfTrackerModule (upval), IncrementalMessageItemList (copy), UseMemoResult (upval)
 					local OrderedIds = ConversationMessageListStore.getOrderedIds(ConversationId, p12)
 					local MessagesResult = ConversationMessageStore.messages(p12)
 					local Text = tostring(p11 or "")
+					local v4 = nil
+					
+					if FFlagAppChatFilterPartyMessagesModule and GetFFlagEnableSocialCardsFunction() then
+						OrderedIds, v143 = PartyMessageVisibilityModule.filterPartyMessageIds(OrderedIds, MessagesResult, PartyStatesInChat.FFlagPartyStatesInChat)
+					end
 					local Current = UseRefResult.current
 					local Current1 = UseRefResult1.current
 					
@@ -548,6 +565,13 @@ return {
 					if Current == nil then
 						return {}
 					end
+					if Computed then
+						local ComputedResult = Computed(p12)
+						
+						if Current.fetchedOldestMessage ~= ComputedResult then
+							Current = CryoModule.Dictionary.join(Current, { fetchedOldestMessage = ComputedResult })
+						end
+					end
 					local IsActive = FFlagAppChatPerfTrackingModule and (FFlagAppChatMessageTTIMilestonesModule and AppChatPerfTrackerModule.isActive(AppChatPerfTrackerModule.Events.ChatConversationTTI, { conversationId = ConversationId }))
 					
 					if IsActive then
@@ -556,8 +580,8 @@ return {
 						AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.ChatConversationTTI, AppChatPerfTrackerModule.Milestone.DataProcessingStarted.Name, AppChatPerfTrackerModule.Milestone.DataProcessingStarted.Subphase.DataUpdate, config)
 					end
 					local IncrementalMessageItemListResult = IncrementalMessageItemList(OrderedIds, MessagesResult, function(p13)
-						-- upvalues: UseMemoResult (upval), ConversationId (upval), p12 (copy)
-						return UseMemoResult.getGroupedVariant(p13, ConversationId)(p12)
+						-- upvalues: FFlagAppChatFilterPartyMessagesModule (upval), v4 (ref), UseMemoResult (upval), ConversationId (upval), p12 (copy)
+						return if FFlagAppChatFilterPartyMessagesModule and v4 ~= nil and v4[p13] then nil else UseMemoResult.getGroupedVariant(p13, ConversationId)(p12)
 					end, Current, Current1, Text)
 					
 					if IsActive then
@@ -582,5 +606,6 @@ return {
 		end
 	end,
 	buildMessageItemList = buildMessageItemList,
-	createIncrementalMessageItemList = createIncrementalMessageItemList
+	createIncrementalMessageItemList = createIncrementalMessageItemList,
+	toLegacyMessage = toLegacyMessage
 }

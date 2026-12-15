@@ -1,1 +1,1 @@
-﻿return require(script.Parent.Parent.Parent.Parent._Index.Moments.Moments.Components.PostFeedback.PostStatusBadge.PostStatusBadgeContainer)
+﻿return require(script.Parent.Parent.Parent.Parent._Workspace.Moments.Moments.Components.PostFeedback.PostStatusBadge.PostStatusBadgeContainer)

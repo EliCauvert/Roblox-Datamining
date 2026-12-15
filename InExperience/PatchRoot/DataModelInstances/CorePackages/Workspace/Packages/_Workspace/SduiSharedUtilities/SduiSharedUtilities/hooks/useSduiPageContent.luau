@@ -6,16 +6,16 @@ local _ = require(Parent.AppCommonLib)
 local PageContentMode = AppPageShellModule.PageContentMode
 local PageContext = AppPageShellModule.PageContext
 local GetSduiComponentWrapperFunction = require(Parent.SduiCoreSystem).getSduiComponentWrapper
-local FFlagAppPageShellScrollToTopFocus = require(Parent.SharedFlags).FFlagAppPageShellScrollToTopFocus
 local FFlagSduiPageCanvasCollectionLayout = require(Parent.SharedFlags).FFlagSduiPageCanvasCollectionLayout
 local UseComponentConfigModule = require(SduiSharedUtilities.hooks.useComponentConfig)
 local UseComponentLifecycleTimingModule = require(SduiSharedUtilities.hooks.useComponentLifecycleTiming)
 local UseMissingRootWarningModule = require(SduiSharedUtilities.hooks.useMissingRootWarning)
 local FFlagDataHydrationAccountReset = require(Parent.SharedFlags).FFlagDataHydrationAccountReset
+local FFlagSduiPageListContent = require(Parent.SharedFlags).FFlagSduiPageListContent
 local _ = require(SduiSharedUtilities.SduiLoadTimer)
 
 local function SduiPageWholeContent(p1)
-	-- upvalues: ReactModule (copy), PageContext (copy), FFlagAppPageShellScrollToTopFocus (copy), FFlagSduiPageCanvasCollectionLayout (copy), GetSduiComponentWrapperFunction (copy)
+	-- upvalues: ReactModule (copy), PageContext (copy), FFlagSduiPageCanvasCollectionLayout (copy), GetSduiComponentWrapperFunction (copy)
 	local UseContextResult = ReactModule.useContext(PageContext)
 	local VerticalScrollingFrameRef = UseContextResult.verticalScrollingFrameRef
 	
@@ -25,27 +25,27 @@ local function SduiPageWholeContent(p1)
 		sduiContext = p1.sduiContext,
 		localAnalyticsData = p1.localAnalyticsData,
 		extraLocalProps = ReactModule.useMemo(function()
-			-- upvalues: VerticalScrollingFrameRef (copy), UseContextResult (copy), p1 (copy), FFlagAppPageShellScrollToTopFocus (upval), FFlagSduiPageCanvasCollectionLayout (upval)
+			-- upvalues: VerticalScrollingFrameRef (copy), UseContextResult (copy), p1 (copy), FFlagSduiPageCanvasCollectionLayout (upval)
 			return {
 				scrollToSelectionAnimationManagedByParent = true,
 				scrollingFrameRef = VerticalScrollingFrameRef,
 				verticalScrollingFrameRef = VerticalScrollingFrameRef,
 				scrollViewPositionChangedSignal = UseContextResult.scrollViewPositionChangedSignal,
 				refreshSignal = p1.refreshSignal,
-				defaultFocusRef = if FFlagAppPageShellScrollToTopFocus then p1.defaultFocusRef else nil,
+				defaultFocusRef = p1.defaultFocusRef,
 				disableCollectionLayoutStoreProvider = if FFlagSduiPageCanvasCollectionLayout then true else nil
 			}
 		end, {
 			UseContextResult,
 			p1.refreshSignal,
-			if FFlagAppPageShellScrollToTopFocus then p1.defaultFocusRef else nil,
+			p1.defaultFocusRef,
 			VerticalScrollingFrameRef
 		})
 	})
 end
 
 local function buildWholePageContent(Config, p1)
-	-- upvalues: ReactModule (copy), SduiPageWholeContent (copy), FFlagAppPageShellScrollToTopFocus (copy)
+	-- upvalues: ReactModule (copy), SduiPageWholeContent (copy)
 	return {
 		ReactModule.createElement(SduiPageWholeContent, {
 			config = Config,
@@ -53,13 +53,13 @@ local function buildWholePageContent(Config, p1)
 			localAnalyticsData = p1.localAnalyticsData,
 			debugName = p1.debugName,
 			refreshSignal = p1.refreshSignal,
-			defaultFocusRef = if FFlagAppPageShellScrollToTopFocus then p1.defaultFocusRef else nil
+			defaultFocusRef = p1.defaultFocusRef
 		})
 	}
 end
 
 return function(p1)
-	-- upvalues: UseComponentConfigModule (copy), FFlagDataHydrationAccountReset (copy), UseMissingRootWarningModule (copy), UseComponentLifecycleTimingModule (copy), PageContentMode (copy), ReactModule (copy), buildWholePageContent (copy)
+	-- upvalues: UseComponentConfigModule (copy), FFlagDataHydrationAccountReset (copy), UseMissingRootWarningModule (copy), UseComponentLifecycleTimingModule (copy), PageContentMode (copy), ReactModule (copy), buildWholePageContent (copy), FFlagSduiPageListContent (copy)
 	local UseComponentConfigModuleResult = UseComponentConfigModule(p1.configKey, p1.contentIdentifier)
 	
 	if FFlagDataHydrationAccountReset then
@@ -69,7 +69,7 @@ return function(p1)
 	local ContentMode = p1.contentMode or PageContentMode.Scroll
 	
 	return {
-		contentMode = ContentMode,
+		contentMode = if FFlagSduiPageListContent then PageContentMode.Scroll else ContentMode,
 		content = {
 			contentSlot = ReactModule.useMemo(function()
 				-- upvalues: UseComponentConfigModuleResult (copy), ContentMode (copy), PageContentMode (upval), buildWholePageContent (upval), p1 (copy)

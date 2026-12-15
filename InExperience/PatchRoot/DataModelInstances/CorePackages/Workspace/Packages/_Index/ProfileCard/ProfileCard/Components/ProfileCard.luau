@@ -20,12 +20,10 @@ local UseAppPolicyFunction = UniversalAppPolicyModule.useAppPolicy
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local FFlagEnableFlyoutUncheckedBadge = SharedFlagsModule.FFlagEnableFlyoutUncheckedBadge
-local FFlagEnableDrawerFocusNav = SharedFlagsModule.FFlagEnableDrawerFocusNav
 local FFlagHidePremiumIconography = SharedFlagsModule.FFlagHidePremiumIconography
-local FFlagEnableBlackbirdCheck = SharedFlagsModule.FFlagEnableBlackbirdCheck
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagEnableFlyoutUncheckedBadge (copy), UseLocalizationFunction (copy), UseAppPolicyFunction (copy), ReactModule (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), FFlagEnableBlackbirdCheck (copy), FFlagHidePremiumIconography (copy), FlyoutAccountSwitcherIXP (copy), LoadableImage (copy), View (copy), FFlagEnableDrawerFocusNav (copy), Text (copy), Icon (copy), BuilderIconsModule (copy), IconSize (copy), IconName (copy), Badge (copy), BadgeVariant (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagEnableFlyoutUncheckedBadge (copy), UseLocalizationFunction (copy), UseAppPolicyFunction (copy), ReactModule (copy), GetStandardSizeAvatarHeadShotRbxthumbFunction (copy), FFlagHidePremiumIconography (copy), FlyoutAccountSwitcherIXP (copy), LoadableImage (copy), View (copy), Text (copy), Icon (copy), BuilderIconsModule (copy), IconSize (copy), IconName (copy), Badge (copy), BadgeVariant (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalizationResult = if FFlagEnableFlyoutUncheckedBadge then UseLocalizationFunction({ Unchecked = "CommonUI.Features.Label.Unchecked" }) else nil
 	local UseAppPolicyResult = if FFlagEnableFlyoutUncheckedBadge then UseAppPolicyFunction(function(p2)
@@ -38,7 +36,7 @@ return ReactModule.memo(function(p1)
 	end, { LocalUserModel })
 	local Size1000 = if p1.isCompact then UseTokensResult.Size.Size_1000 else UseTokensResult.Size.Size_1600
 	local Name = LocalUserModel and LocalUserModel.name or ""
-	local IsIsRobloxSubscriber: boolean = if FFlagEnableBlackbirdCheck then p1.isRobloxSubscriber == true else false
+	local IsIsRobloxSubscriber = p1.isRobloxSubscriber == true
 	local NoIsIsRobloxSubscriber: boolean = not FFlagHidePremiumIconography and (UseMemoResult and not IsIsRobloxSubscriber)
 	local OnProfileActivatedFunction = p1.onProfileActivated
 	local UseResult = ReactModule.useCallback(function()
@@ -83,9 +81,9 @@ return ReactModule.memo(function(p1)
 			[ReactModule.Event.Activated] = if IsProfileHandleEnabled then nil else UseResult,
 			[ReactModule.Tag] = if p1.testId then `data-testid={p1.testId}` else nil
 		}, {
-			UIPadding = if FFlagEnableDrawerFocusNav then ReactModule.createElement("UIPadding", {
+			UIPadding = ReactModule.createElement("UIPadding", {
 				PaddingRight = UDim.new(0, UseTokensResult.Padding.Small)
-			}) else nil,
+			}),
 			UIFlexItem = if FFlagEnableFlyoutUncheckedBadge then ReactModule.createElement("UIFlexItem", { FlexMode = Enum.UIFlexMode.Fill }) else nil,
 			UIListLayout = ReactModule.createElement("UIListLayout", {
 				FillDirection = Enum.FillDirection.Horizontal,

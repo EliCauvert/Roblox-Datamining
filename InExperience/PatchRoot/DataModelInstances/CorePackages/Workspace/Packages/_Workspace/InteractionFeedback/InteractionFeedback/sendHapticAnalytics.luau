@@ -27,7 +27,10 @@ return function(CustomFields, EventContext)
 		throttlingPercentage = HapticTriggerAttemptThrottleHundredthsPercent,
 		lastUpdated = { 25, 10, 21 }
 	}
-	local StandardizedFields = { "addOSInfo", "addSessionInfo" }
+	local StandardizedFields = {
+		Enum.TelemetryStandardizedField.AddOsInfo,
+		Enum.TelemetryStandardizedField.AddSessionInfo
+	}
 	local HapticStrength: number = UserGameSettings.HapticStrength
 	CustomFields.hapticEnabledByUser = HapticStrength > 0
 	CustomFields.hapticStrength = HapticStrength

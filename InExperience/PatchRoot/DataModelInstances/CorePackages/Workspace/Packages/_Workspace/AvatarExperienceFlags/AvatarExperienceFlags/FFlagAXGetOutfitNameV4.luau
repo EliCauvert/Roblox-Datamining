@@ -1,0 +1,1 @@
+﻿return game:DefineFastFlag("AXGetOutfitNameV4", false)

@@ -1,0 +1,1 @@
+﻿return game:DefineFastInt("CapturesInExpScene3DSnapshotSaveTimeoutSeconds", 10)

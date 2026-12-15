@@ -805,10 +805,7 @@ function ExtendResult.reportUserInput(p1, Input_type)
 	if not game:GetFastFlag("DisableNonSchematizedInGameRobuxUpsellEvent") and p1.props.onAnalyticEvent then
 		Props.onAnalyticEvent("UserPurchaseFlow", RobuxUpsell)
 	end
-	Default:logRobloxTelemetryEvent(InGameRobuxUpsellEventModule, {
-		Default.StandardizedFields.addOsInfo,
-		Default.StandardizedFields.addSessionId
-	}, {
+	Default:logRobloxTelemetryEvent(InGameRobuxUpsellEventModule, { Enum.TelemetryStandardizedField.AddOsInfo }, {
 		universe_id = game.GameId,
 		price = Props.itemRobuxCost,
 		view_name = RobuxUpsell.view_name,

@@ -1,6 +1,5 @@
 ﻿local CorePackages = game:GetService("CorePackages")
 local GuiService = game:GetService("GuiService")
-local UserInputService = game:GetService("UserInputService")
 local LocalPlayer = game:GetService("Players").LocalPlayer
 local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
@@ -8,15 +7,12 @@ local ReactModule = require(CorePackages.Packages.React)
 local _ = require(CorePackages.Packages.Signals)
 local UIBloxModule = require(CorePackages.Packages.UIBlox)
 local OtterModule = require(CorePackages.Packages.Otter)
-local ReactFocusNavigationModule = require(CorePackages.Packages.ReactFocusNavigation)
 local _ = require(CorePackages.Workspace.Packages.LeaderboardStore)
 local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
 local EnabledFunction = require(CorePackages.Workspace.Packages.Chrome).Enabled
 local UseLayoutValuesFunction = PlayerListModule.Common.useLayoutValues
 local UsePlayerListFocusNavigationFunction = PlayerListModule.Hooks.usePlayerListFocusNavigation
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
-local UseFocusGuiObjectFunction = ReactFocusNavigationModule.useFocusGuiObject
-local UseFocusedGuiObjectFunction = ReactFocusNavigationModule.useFocusedGuiObject
 local IconButton = UIBloxModule.App.Button.IconButton
 local IconSize = UIBloxModule.App.ImageSet.Enum.IconSize
 local IconSize1 = UIBloxModule.App.ImageSet.getIconSize(IconSize.Small)
@@ -28,24 +24,19 @@ local PlayerDropDownModule = require(Parent.Presentation.PlayerDropDown)
 local FFlagPlayerListFixMobileScrollingModule = require(Parent1.Flags.FFlagPlayerListFixMobileScrolling)
 local FFlagPlayerListDropDownGuardMissingRelationshipModule = require(Parent1.Flags.FFlagPlayerListDropDownGuardMissingRelationship)
 local DisablePlayerListDisplayCloseBtn = game:DefineFastFlag("DisablePlayerListDisplayCloseBtn", false)
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListModule.Flags.FFlagAddNewPlayerListMobileFocusNav
 local FFlagPlayerListTwoTabsOnLegacy = PlayerListModule.Flags.FFlagPlayerListTwoTabsOnLegacy
 local LegacyTwoTabsBody = PlayerListModule.Presentation.LegacyTwoTabsBody
 local NoDisablePlayerListDisplayCloseBtn: boolean = EnabledFunction() and not DisablePlayerListDisplayCloseBtn
 local config = { dampingRatio = 1, frequency = 4 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseLayoutValuesFunction (copy), UseStyleFunction (copy), UseFocusGuiObjectFunction (copy), FFlagAddNewPlayerListMobileFocusNav (copy), UseFocusedGuiObjectFunction (copy), UsePlayerListFocusNavigationFunction (copy), ReactModule (copy), OtterModule (copy), config (copy), UserInputService (copy), GuiService (copy), LocalPlayer (copy), PlayerEntryContainerModule (copy), TitleBarContainerModule (copy), TeamListContainerModule (copy), FFlagPlayerListFixMobileScrollingModule (copy), FFlagPlayerListTwoTabsOnLegacy (copy), EnabledFunction (copy), LegacyTwoTabsBody (copy), PlayerDropDownModule (copy), FFlagPlayerListDropDownGuardMissingRelationshipModule (copy), NoDisablePlayerListDisplayCloseBtn (copy), IconSize1 (copy), IconButton (copy), IconSize (copy), Images (copy)
+	-- upvalues: UseLayoutValuesFunction (copy), UseStyleFunction (copy), UsePlayerListFocusNavigationFunction (copy), ReactModule (copy), OtterModule (copy), config (copy), GuiService (copy), LocalPlayer (copy), PlayerEntryContainerModule (copy), TitleBarContainerModule (copy), TeamListContainerModule (copy), FFlagPlayerListFixMobileScrollingModule (copy), FFlagPlayerListTwoTabsOnLegacy (copy), EnabledFunction (copy), LegacyTwoTabsBody (copy), PlayerDropDownModule (copy), FFlagPlayerListDropDownGuardMissingRelationshipModule (copy), NoDisablePlayerListDisplayCloseBtn (copy), IconSize1 (copy), IconButton (copy), IconSize (copy), Images (copy)
 	local UseLayoutValuesResult = UseLayoutValuesFunction()
 	local UseStyleResult = UseStyleFunction()
 	local ScaledPreferredTransparency = (UseLayoutValuesResult.OverrideBackgroundTransparency or 0) * UseStyleResult.Settings.PreferredTransparency
-	local UseFocusGuiObjectResult = UseFocusGuiObjectFunction()
-	local UseFocusedGuiObjectResult = if FFlagAddNewPlayerListMobileFocusNav then nil else UseFocusedGuiObjectFunction()
-	local UsePlayerListFocusNavigationResult = if FFlagAddNewPlayerListMobileFocusNav then UsePlayerListFocusNavigationFunction() else nil
+	local UsePlayerListFocusNavigationResult = UsePlayerListFocusNavigationFunction()
 	local UseRefResult = ReactModule.useRef(nil)
-	local UseRefResult1 = if FFlagAddNewPlayerListMobileFocusNav then nil else ReactModule.useRef(nil)
-	local UseRefResult2 = if FFlagAddNewPlayerListMobileFocusNav then nil else ReactModule.useRef(nil)
-	local UseRefResult3 = ReactModule.useRef(OtterModule.createSingleMotor(0))
+	local UseRefResult1 = ReactModule.useRef(OtterModule.createSingleMotor(0))
 	local UseStateResult, UseStateResult2 = ReactModule.useState(Vector2.new(0, 0))
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(100)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(0)
@@ -90,9 +81,9 @@ return ReactModule.memo(function(p1)
 		end
 	end, { p1.gameStatsCount, p1.isSmallTouchDevice, p1.teamList })
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult3 (copy), Binding2 (copy), UseStateResult2_3 (copy)
-		UseRefResult3.current:onStep(Binding2)
-		UseRefResult3.current:onComplete(function(p2)
+		-- upvalues: UseRefResult1 (copy), Binding2 (copy), UseStateResult2_3 (copy)
+		UseRefResult1.current:onStep(Binding2)
+		UseRefResult1.current:onComplete(function(p2)
 			-- upvalues: UseStateResult2_3 (upval)
 			if p2 == 0 then
 				UseStateResult2_3(true)
@@ -100,14 +91,14 @@ return ReactModule.memo(function(p1)
 		end)
 	end, { Binding2 })
 	ReactModule.useEffect(function()
-		-- upvalues: p1 (copy), UseStateResult2_3 (copy), UseRefResult3 (copy), OtterModule (upval), config (upval)
+		-- upvalues: p1 (copy), UseStateResult2_3 (copy), UseRefResult1 (copy), OtterModule (upval), config (upval)
 		if p1.isSmallTouchDevice then
 			UseStateResult2_3(not p1.isMinimized)
 			
 			return
 		end
-		if UseRefResult3.current then
-			UseRefResult3.current:setGoal(OtterModule.spring(if p1.isMinimized then 1 else 0, config))
+		if UseRefResult1.current then
+			UseRefResult1.current:setGoal(OtterModule.spring(if p1.isMinimized then 1 else 0, config))
 		end
 		if p1.isMinimized then
 			UseStateResult2_3(false)
@@ -115,7 +106,7 @@ return ReactModule.memo(function(p1)
 	end, {
 		p1.isSmallTouchDevice,
 		p1.isMinimized,
-		UseRefResult3.current
+		UseRefResult1.current
 	})
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult1 (copy), p1 (copy), UseLayoutValuesResult (copy), UseStateResult7 (copy), UseStateResult2_5 (copy)
@@ -160,93 +151,32 @@ return ReactModule.memo(function(p1)
 		p1.isSmallTouchDevice,
 		UseRefResult.current
 	})
-	
-	if not FFlagAddNewPlayerListMobileFocusNav then
-		ReactModule.useEffect(function()
-			-- upvalues: p1 (copy), UseRefResult (copy), UseFocusGuiObjectResult (copy), UserInputService (upval)
-			if p1.isVisible and UseRefResult.current then
-				if p1.isDirectionalPreferred and p1.isUsingGamepad then
-					UseFocusGuiObjectResult(nil)
-					UseFocusGuiObjectResult(UseRefResult.current)
-					UserInputService.OverrideMouseIconBehavior = Enum.OverrideMouseIconBehavior.ForceHide
-				end
-				if not p1.isSmallTouchDevice then
-					UseRefResult.current.SelectionGroup = true
-					UseRefResult.current.SelectionBehaviorUp = Enum.SelectionBehavior.Stop
-					UseRefResult.current.SelectionBehaviorDown = Enum.SelectionBehavior.Stop
-					UseRefResult.current.SelectionBehaviorLeft = Enum.SelectionBehavior.Stop
-					UseRefResult.current.SelectionBehaviorRight = Enum.SelectionBehavior.Stop
-				end
-			end
-		end, {
-			UseFocusGuiObjectResult, p1.isVisible, p1.isSmallTouchDevice,
-			p1.isDirectionalPreferred, p1.isUsingGamepad, UseRefResult.current
-		})
-		ReactModule.useEffect(function()
-			-- upvalues: p1 (copy), UseRefResult (copy), UserInputService (upval), UseFocusedGuiObjectResult (copy), UseFocusGuiObjectResult (copy)
-			if not p1.isVisible and UseRefResult.current then
-				if p1.isDirectionalPreferred and p1.isUsingGamepad then
-					UserInputService.OverrideMouseIconBehavior = Enum.OverrideMouseIconBehavior.None
-				end
-				if UseFocusedGuiObjectResult and UseFocusedGuiObjectResult:IsDescendantOf(UseRefResult.current) then
-					UseFocusGuiObjectResult(nil)
-				end
-				if not p1.isSmallTouchDevice then
-					UseRefResult.current.SelectionGroup = false
-				end
-			end
-		end, {
-			UseFocusedGuiObjectResult, UseFocusGuiObjectResult, p1.isVisible,
-			p1.isSmallTouchDevice, p1.isDirectionalPreferred, p1.isUsingGamepad,
-			UseRefResult.current
-		})
-		ReactModule.useEffect(function()
-			-- upvalues: p1 (copy), UseFocusedGuiObjectResult (copy), UseRefResult2 (copy), UseRefResult (copy), UseFocusGuiObjectResult (copy), UseRefResult1 (copy)
-			if p1.isVisible and not UseFocusedGuiObjectResult and UseRefResult2.current and UseRefResult.current then
-				local Child = UseRefResult.current:FindFirstChild("PlayerEntry_" .. UseRefResult2.current, true)
-				
-				if Child and Child:IsA("GuiObject") then
-					UseFocusGuiObjectResult(Child)
-				elseif UseRefResult1.current and UseRefResult1.current:IsDescendantOf(UseRefResult.current) then
-					UseFocusGuiObjectResult(UseRefResult1.current)
-				else
-					UseFocusGuiObjectResult(UseRefResult.current)
-				end
-				UseRefResult2.current = nil
-			end
-		end, {
-			UseFocusedGuiObjectResult, UseFocusGuiObjectResult, p1.isVisible,
-			UseRefResult1.current, UseRefResult2.current, UseRefResult.current
-		})
-	end
-	if FFlagAddNewPlayerListMobileFocusNav then
-		ReactModule.useEffect(function()
-			-- upvalues: p1 (copy), UsePlayerListFocusNavigationResult (copy)
-			if p1.isVisible and p1.isSmallTouchDevice and p1.isUsingGamepad and not p1.dropDownVisible then
-				UsePlayerListFocusNavigationResult.getFocus()
-			end
-		end, {
-			UsePlayerListFocusNavigationResult,
-			p1.isVisible,
-			p1.isSmallTouchDevice,
-			p1.isUsingGamepad,
-			p1.dropDownVisible
-		})
-		ReactModule.useEffect(function()
-			-- upvalues: p1 (copy), UseRefResult (copy), GuiService (upval), UsePlayerListFocusNavigationResult (copy)
-			if not p1.isVisible then
-				UsePlayerListFocusNavigationResult.cleanup(UseRefResult.current and (GuiService.SelectedCoreObject and GuiService.SelectedCoreObject:IsDescendantOf(UseRefResult.current)))
-			end
-		end, { UsePlayerListFocusNavigationResult, p1.isVisible })
-	end
-	local UseResult5 = if FFlagAddNewPlayerListMobileFocusNav then ReactModule.useCallback(function(_, p2, _)
+	ReactModule.useEffect(function()
+		-- upvalues: p1 (copy), UsePlayerListFocusNavigationResult (copy)
+		if p1.isVisible and p1.isSmallTouchDevice and p1.isUsingGamepad and not p1.dropDownVisible then
+			UsePlayerListFocusNavigationResult.getFocus()
+		end
+	end, {
+		UsePlayerListFocusNavigationResult,
+		p1.isVisible,
+		p1.isSmallTouchDevice,
+		p1.isUsingGamepad,
+		p1.dropDownVisible
+	})
+	ReactModule.useEffect(function()
+		-- upvalues: p1 (copy), UseRefResult (copy), GuiService (upval), UsePlayerListFocusNavigationResult (copy)
+		if not p1.isVisible then
+			UsePlayerListFocusNavigationResult.cleanup(UseRefResult.current and (GuiService.SelectedCoreObject and GuiService.SelectedCoreObject:IsDescendantOf(UseRefResult.current)))
+		end
+	end, { UsePlayerListFocusNavigationResult, p1.isVisible })
+	local UseResult5 = ReactModule.useCallback(function(_, p2, _)
 		-- upvalues: UsePlayerListFocusNavigationResult (copy)
 		UsePlayerListFocusNavigationResult.setTitlePlayerInstance(p2)
-	end, { UsePlayerListFocusNavigationResult }) else nil
-	local UseResult6 = if FFlagAddNewPlayerListMobileFocusNav then ReactModule.useCallback(function(_)
+	end, { UsePlayerListFocusNavigationResult })
+	local UseResult6 = ReactModule.useCallback(function(_)
 		-- upvalues: UsePlayerListFocusNavigationResult (copy)
 		UsePlayerListFocusNavigationResult.setTitlePlayerInstance(nil)
-	end, { UsePlayerListFocusNavigationResult }) else nil
+	end, { UsePlayerListFocusNavigationResult })
 	local config1 = {
 		UIListLayout = ReactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
@@ -271,9 +201,9 @@ return ReactModule.memo(function(p1)
 				friendStatus = Enum.FriendStatus.NotFriend
 			},
 			setDropDownPlayerDimensionY = UseStateResult2_4,
-			registerPlayerInstance = if FFlagAddNewPlayerListMobileFocusNav then UseResult5 else nil,
-			unregisterPlayerInstance = if FFlagAddNewPlayerListMobileFocusNav then UseResult6 else nil,
-			setSelectedPlayerId = if FFlagAddNewPlayerListMobileFocusNav then UsePlayerListFocusNavigationResult.setSelectedPlayerId else nil
+			registerPlayerInstance = UseResult5,
+			unregisterPlayerInstance = UseResult6,
+			setSelectedPlayerId = UsePlayerListFocusNavigationResult.setSelectedPlayerId
 		})
 		config1.BottomDiv = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 0.8,
@@ -294,20 +224,18 @@ return ReactModule.memo(function(p1)
 		})
 	end
 	if p1.teamListCount > 0 then
-		p1.teamList.iterateData(function(p2, TeamData)
-			-- upvalues: config1 (copy), ReactModule (upval), TeamListContainerModule (upval), p1 (copy), FFlagAddNewPlayerListMobileFocusNav (upval), UseStateResult2_4 (copy), UseRefResult1 (copy), UseRefResult2 (copy), UsePlayerListFocusNavigationResult (copy)
-			config1["TeamList_" .. tostring(p2)] = ReactModule.createElement(TeamListContainerModule, {
+		p1.teamList.iterateData(function(TeamId, TeamData)
+			-- upvalues: config1 (copy), ReactModule (upval), TeamListContainerModule (upval), p1 (copy), UseStateResult2_4 (copy), UsePlayerListFocusNavigationResult (copy)
+			config1["TeamList_" .. tostring(TeamId)] = ReactModule.createElement(TeamListContainerModule, {
 				entrySizeX = p1.entrySizeX,
-				teamId = if FFlagAddNewPlayerListMobileFocusNav then p2 else nil,
+				teamId = TeamId,
 				teamData = TeamData,
 				playerIconInfos = p1.playerIconInfo,
 				playerRelationships = p1.playerRelationship,
 				setDropDownPlayerDimensionY = UseStateResult2_4,
-				prevFocusedEntry = if FFlagAddNewPlayerListMobileFocusNav then nil else UseRefResult1,
-				destroyedFocusedPlayerId = if FFlagAddNewPlayerListMobileFocusNav then nil else UseRefResult2,
-				registerTeamInstance = if FFlagAddNewPlayerListMobileFocusNav then UsePlayerListFocusNavigationResult.registerTeamInstance else nil,
-				unregisterTeamInstance = if FFlagAddNewPlayerListMobileFocusNav then UsePlayerListFocusNavigationResult.unregisterTeamInstance else nil,
-				setSelectedPlayerId = if FFlagAddNewPlayerListMobileFocusNav then UsePlayerListFocusNavigationResult.setSelectedPlayerId else nil,
+				registerTeamInstance = UsePlayerListFocusNavigationResult.registerTeamInstance,
+				unregisterTeamInstance = UsePlayerListFocusNavigationResult.unregisterTeamInstance,
+				setSelectedPlayerId = UsePlayerListFocusNavigationResult.setSelectedPlayerId,
 				isSmallTouchDevice = p1.isSmallTouchDevice,
 				isDirectionalPreferred = p1.isDirectionalPreferred
 			})
@@ -331,12 +259,12 @@ return ReactModule.memo(function(p1)
 			ElasticBehavior = Enum.ElasticBehavior.Never,
 			Selectable = false,
 			ScrollingDirection = Enum.ScrollingDirection.Y,
-			SelectionGroup = if FFlagAddNewPlayerListMobileFocusNav then true else nil,
-			SelectionBehaviorUp = if FFlagAddNewPlayerListMobileFocusNav then Enum.SelectionBehavior.Stop else nil,
-			SelectionBehaviorDown = if FFlagAddNewPlayerListMobileFocusNav then Enum.SelectionBehavior.Stop else nil,
-			SelectionBehaviorLeft = if FFlagAddNewPlayerListMobileFocusNav then Enum.SelectionBehavior.Stop else nil,
-			SelectionBehaviorRight = if FFlagAddNewPlayerListMobileFocusNav then Enum.SelectionBehavior.Stop else nil,
-			ref = if FFlagAddNewPlayerListMobileFocusNav then UseRefResult else nil,
+			SelectionGroup = true,
+			SelectionBehaviorUp = Enum.SelectionBehavior.Stop,
+			SelectionBehaviorDown = Enum.SelectionBehavior.Stop,
+			SelectionBehaviorLeft = Enum.SelectionBehavior.Stop,
+			SelectionBehaviorRight = Enum.SelectionBehavior.Stop,
+			ref = UseRefResult,
 			[ReactModule.Change.CanvasPosition] = UseResult2,
 			[ReactModule.Change.AbsoluteSize] = UseResult1
 		}, config1)

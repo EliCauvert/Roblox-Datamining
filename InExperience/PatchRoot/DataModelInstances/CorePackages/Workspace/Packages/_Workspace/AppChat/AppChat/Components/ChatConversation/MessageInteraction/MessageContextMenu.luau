@@ -20,8 +20,6 @@ local UseDeviceTypeFunction = require(Parent.RobloxAppHooks).useDeviceType
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local GetReplyingToStoreModule = require(AppChat.Stores.GetReplyingToStore)
-local UseReplyingToMessageDispatchModule = require(AppChat.Components.ChatConversation.MessageInteraction.ReplyingContext.useReplyingToMessageDispatch)
-local FFlagAppChatSignalsReplyStoreModule = require(AppChat.Flags.FFlagAppChatSignalsReplyStore)
 local UseLayerCollectorFunction = UIBloxModule.Core.Layout.LayerCollector.useLayerCollector
 local UseAnalyticsModule = require(AppChat.Analytics.useAnalytics)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
@@ -43,10 +41,9 @@ if config.unitTestScreenSize ~= nil then
 	error("Default unit test screen size was not nil.")
 end
 function MessageContextMenu(p1)
-	-- upvalues: CryoModule (copy), config (copy), FFlagAppChatSignalsReplyStoreModule (copy), GetReplyingToStoreModule (copy), UseReplyingToMessageDispatchModule (copy), UseStyleFunction (copy), ReactModule (copy), Signal (copy), UseLayerCollectorFunction (copy), UseNavigationFunction (copy), UseDeviceTypeFunction (copy), UseAnalyticsModule (copy), UseLocalizationFunction (copy), PeekViewState (copy), EventNamesModule (copy), DeviceType (copy), Default (copy), GetFFlagAppChatEnableManualTranslationModule (copy), UseDispatchFunction (copy), AppChatNetworkingModule (copy), LoggerModule (copy), Images (copy), ContextualMenu (copy), MenuDirection (copy), PeekView (copy)
+	-- upvalues: CryoModule (copy), config (copy), GetReplyingToStoreModule (copy), UseStyleFunction (copy), ReactModule (copy), Signal (copy), UseLayerCollectorFunction (copy), UseNavigationFunction (copy), UseDeviceTypeFunction (copy), UseAnalyticsModule (copy), UseLocalizationFunction (copy), PeekViewState (copy), EventNamesModule (copy), DeviceType (copy), Default (copy), GetFFlagAppChatEnableManualTranslationModule (copy), UseDispatchFunction (copy), AppChatNetworkingModule (copy), LoggerModule (copy), Images (copy), ContextualMenu (copy), MenuDirection (copy), PeekView (copy)
 	local UnionResult = CryoModule.Dictionary.union(config, p1)
-	local ReplyingToStoreModule = if FFlagAppChatSignalsReplyStoreModule then GetReplyingToStoreModule(false) else nil
-	local UseReplyingToMessageDispatchModuleResult = UseReplyingToMessageDispatchModule()
+	local ReplyingToStoreModule = GetReplyingToStoreModule(false)
 	local Tokens = UseStyleFunction().Tokens
 	local UseRefResult = ReactModule.useRef(Signal.new())
 	local UnitTestScreenSize = UnionResult.unitTestScreenSize or UseLayerCollectorFunction().absoluteSize
@@ -121,20 +118,17 @@ function MessageContextMenu(p1)
 		end
 	end, { UseResult5, UseRefResult1.current, UseResult1 })
 	local UseResult7 = ReactModule.useCallback(function()
-		-- upvalues: UseResult (copy), EventNamesModule (upval), UseResult5 (copy), FFlagAppChatSignalsReplyStoreModule (upval), ReplyingToStoreModule (copy), UnionResult (copy), UseReplyingToMessageDispatchModuleResult (copy), UseResult1 (copy)
+		-- upvalues: UseResult (copy), EventNamesModule (upval), UseResult5 (copy), ReplyingToStoreModule (copy), UnionResult (copy), UseResult1 (copy)
 		UseResult(EventNamesModule.ChatMessageMenuReplyBtnActivated)
 		UseResult5()
-		
-		if FFlagAppChatSignalsReplyStoreModule and ReplyingToStoreModule then
-			ReplyingToStoreModule.setReplyingTo(UnionResult.message.id)
-		else
-			UseReplyingToMessageDispatchModuleResult(UnionResult.message)
-		end
+		ReplyingToStoreModule.setReplyingTo(UnionResult.message.id)
 		UseResult1()
 	end, {
-		UseResult, UseResult5,
-		if FFlagAppChatSignalsReplyStoreModule then ReplyingToStoreModule else nil,
-		UseReplyingToMessageDispatchModuleResult, UnionResult.message, UseResult1
+		UseResult,
+		UseResult5,
+		ReplyingToStoreModule,
+		UnionResult.message,
+		UseResult1
 	})
 	local UseResult8 = ReactModule.useCallback(function()
 		-- upvalues: UseResult (copy), EventNamesModule (upval), UseResult5 (copy), Default (upval), UnionResult (copy)
@@ -217,10 +211,10 @@ function MessageContextMenu(p1)
 		UseResult12, UnionResult.userOwnsMessage
 	})
 	local Offset = #UseMemoResult * 56
-	local _UDim = nil
 	local BorderCornerRadius = nil
 	local ScreenSize = nil
 	local _Vector2 = nil
+	local _UDim = nil
 	local _UDim1 = nil
 	
 	if UnitTestDeviceType == DeviceType.Desktop or UnitTestDeviceType == DeviceType.Tablet then

@@ -6,24 +6,38 @@ local SessionType = require(Parent.RobloxAppSessionization).SessionType
 local _ = require(Parent.RobloxAppEnums)
 local Url = require(Parent.Http).Url
 local _ = require(UserSignals.UserSignalTypes)
-local FFlagLuaAppAddSessionIdToUserSignals = require(Parent.SharedFlags).FFlagLuaAppAddSessionIdToUserSignals
+local PostSendUserSignalsModule = require(UserSignals.PostSendUserSignals)
+local SharedFlagsModule = require(Parent.SharedFlags)
+local FFlagLuaAppAddSessionIdToUserSignals = SharedFlagsModule.FFlagLuaAppAddSessionIdToUserSignals
+local FFlagLuaAppSupportInterestTagCatcher = SharedFlagsModule.FFlagLuaAppSupportInterestTagCatcher
 
 return function(Callback, SignalValue, SignalEntity, SignalValueType, SignalType)
-	-- upvalues: FFlagLuaAppAddSessionIdToUserSignals (copy), SessionService (copy), SessionType (copy), Url (copy), HttpService (copy)
-	local Metadata = if FFlagLuaAppAddSessionIdToUserSignals then SessionService:GetMetadata(SessionType.StructuralIdentifier.HomePageSessionInfo, SessionType.Metadata.HomePageSessionInfo.OmniSessionId) else nil
-	
-	return Callback(string.format("%suser-signal-http-gateway/v1/user-signal/ingest", Url.APIS_URL), "POST", {
-		postBody = HttpService:JSONEncode({
-			userSignalEvents = {
-				{
-					signalValue = SignalValue,
-					timestampMs = tostring(DateTime.now().UnixTimestampMillis),
-					signalValueType = SignalValueType,
-					signalEntity = SignalEntity,
-					signalType = SignalType,
-					omniSessionId = if FFlagLuaAppAddSessionIdToUserSignals then Metadata else nil
-				}
+	-- upvalues: FFlagLuaAppSupportInterestTagCatcher (copy), PostSendUserSignalsModule (copy), FFlagLuaAppAddSessionIdToUserSignals (copy), SessionService (copy), SessionType (copy), Url (copy), HttpService (copy)
+	if FFlagLuaAppSupportInterestTagCatcher then
+		return PostSendUserSignalsModule(Callback, {
+			{
+				signalValue = SignalValue,
+				signalEntity = SignalEntity,
+				signalValueType = SignalValueType,
+				signalType = SignalType
 			}
 		})
-	})
+	else
+		local Metadata = if FFlagLuaAppAddSessionIdToUserSignals then SessionService:GetMetadata(SessionType.StructuralIdentifier.HomePageSessionInfo, SessionType.Metadata.HomePageSessionInfo.OmniSessionId) else nil
+		
+		return Callback(string.format("%suser-signal-http-gateway/v1/user-signal/ingest", Url.APIS_URL), "POST", {
+			postBody = HttpService:JSONEncode({
+				userSignalEvents = {
+					{
+						signalValue = SignalValue,
+						timestampMs = tostring(DateTime.now().UnixTimestampMillis),
+						signalValueType = SignalValueType,
+						signalEntity = SignalEntity,
+						signalType = SignalType,
+						omniSessionId = if FFlagLuaAppAddSessionIdToUserSignals then Metadata else nil
+					}
+				}
+			})
+		})
+	end
 end

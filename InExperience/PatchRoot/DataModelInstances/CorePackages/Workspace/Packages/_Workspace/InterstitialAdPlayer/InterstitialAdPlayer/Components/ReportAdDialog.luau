@@ -12,6 +12,7 @@ local ColorMode = FoundationModule.Enums.ColorMode
 local InputSize = FoundationModule.Enums.InputSize
 local AppStyleProvider = UIBloxModule.App.Style.AppStyleProvider
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local FFlagLuaAppInterstitialAdPlayerR5Module = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlayerR5)
 local FFlagLuaAppStudioPrerollAdSimulationModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppStudioPrerollAdSimulation)
 local ReportCategories = {
 	{
@@ -21,7 +22,7 @@ local ReportCategories = {
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), View (copy), Button (copy), ButtonVariant (copy), InputSize (copy), AppStyleProvider (copy), ColorMode (copy), DefaultTwoStepReportFlowModule (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy), ReportCategories (copy)
+	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), View (copy), Button (copy), ButtonVariant (copy), InputSize (copy), AppStyleProvider (copy), ColorMode (copy), DefaultTwoStepReportFlowModule (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy), ReportCategories (copy), FFlagLuaAppInterstitialAdPlayerR5Module (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		IllegalContent = "CoreScripts.Ads.Label.IllegalContentReportingLink"
 	})
@@ -62,7 +63,8 @@ return function(p1)
 				completeTitle = "Feature.ReportAbuse.Title.SelectInSceneThankYou",
 				completeDescription = "Feature.ReportAbuse.Label.SelectInSceneComplete"
 			},
-			footerContent = if IllegalContentReportingUrl then UseResult else nil
+			footerContent = if IllegalContentReportingUrl then UseResult else nil,
+			isCentered = if FFlagLuaAppInterstitialAdPlayerR5Module then true else nil
 		})
 	})
 end

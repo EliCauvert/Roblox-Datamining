@@ -94,7 +94,10 @@ return function(p1, Trigger)
 		reportError = function(ErrorType, p2)
 			-- upvalues: p1 (copy), config2 (upval), Trigger (copy), config1 (upval), DashModule (upval), TutilsModule (upval)
 			p1:logRobloxTelemetryCounter(config2, 1, { errorType = ErrorType, trigger = Trigger })
-			p1:logRobloxTelemetryEvent(config1, { "addOSInfo", "addSessionId", "addSessionInfo" }, DashModule.assign({ errorType = ErrorType, trigger = Trigger }, p2 or {}))
+			p1:logRobloxTelemetryEvent(config1, {
+				Enum.TelemetryStandardizedField.AddOsInfo,
+				Enum.TelemetryStandardizedField.AddSessionInfo
+			}, DashModule.assign({ errorType = ErrorType, trigger = Trigger }, p2 or {}))
 			
 			if not _G.__TEST_SUITE_PACKAGE__ and not _G.__TESTEZ_RUNNING_TEST__ then
 				warn(`Bug reporter ui error: {Trigger} {ErrorType}\n{TutilsModule.toString(p2)}`)
@@ -102,7 +105,10 @@ return function(p1, Trigger)
 		end,
 		reportMilestone = function(Milestone, p2)
 			-- upvalues: p1 (copy), config (upval), DashModule (upval), Trigger (copy)
-			p1:logRobloxTelemetryEvent(config, { "addOSInfo", "addSessionId", "addSessionInfo" }, DashModule.assign({ trigger = Trigger, milestone = Milestone }, p2 or {}))
+			p1:logRobloxTelemetryEvent(config, {
+				Enum.TelemetryStandardizedField.AddOsInfo,
+				Enum.TelemetryStandardizedField.AddSessionInfo
+			}, DashModule.assign({ trigger = Trigger, milestone = Milestone }, p2 or {}))
 		end,
 		reportCounter = function(p2, p3)
 			-- upvalues: config3 (upval), MutedErrorFunction (upval), p1 (copy), DashModule (upval), Trigger (copy)

@@ -5,11 +5,10 @@ local ReactModule = require(Parent.React)
 local _ = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local View = require(Parent.Foundation).View
-local FFlagSideSheetFocusNav = require(Parent.SharedFlags).FFlagSideSheetFocusNav
 local FFlagKeepSideSheetOpenBesideMenu = require(InExperienceSideSheet.Flags).FFlagKeepSideSheetOpenBesideMenu
 
 return ReactModule.memo(function(p1)
-	-- upvalues: SignalsReactModule (copy), ReactModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), FFlagSideSheetFocusNav (copy), View (copy)
+	-- upvalues: SignalsReactModule (copy), ReactModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), View (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(p1.integrationsGetter)
 	
 	if #UseSignalStateResult == 0 then
@@ -22,7 +21,7 @@ return ReactModule.memo(function(p1)
 			layoutOrder = LayoutOrder,
 			placement = p1.placement,
 			sideSheetOpenBehavior = if FFlagKeepSideSheetOpenBesideMenu then value.integration.sideSheetOpenBehavior else nil,
-			firstIntegrationToFocusCallback = if FFlagSideSheetFocusNav and LayoutOrder == 1 then p1.firstIntegrationToFocusCallback else nil
+			firstIntegrationToFocusCallback = if LayoutOrder == 1 then p1.firstIntegrationToFocusCallback else nil
 		})
 	end
 	return ReactModule.createElement(View, {

@@ -4,6 +4,7 @@ return {
 	AppSquadEventReceiver = require(script.Components).AppSquadEventReceiver,
 	Enums = require(script.Enums),
 	Logger = require(script.Logger),
+	PartyStatesInChat = require(script.PartyStatesInChat),
 	QuickStartSquadInviteFriendsContainer = require(script.Components.SquadInviteFriends).QuickStartSquadInviteFriendsContainer,
 	ScheduledSquadSheet = require(script.Components.ScheduledSquads).ScheduledSquadSheet,
 	ScheduledSquadsListSheet = require(script.Components).ScheduledSquadsListSheet,

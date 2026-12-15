@@ -84,8 +84,17 @@ local function v38()
 	return ReactModule.createElement(SearchTopBarWrapper)
 end
 
+local function withLocator(p1, p2, LayoutOrder, Element)
+	-- upvalues: ReactModule (copy), FoundationModule (copy), DomLocatorsModule (copy)
+	return ReactModule.createElement(FoundationModule.View, {
+		tag = "row align-y-center size-0-full auto-x",
+		LayoutOrder = LayoutOrder,
+		testId = DomLocatorsModule.chatLandingTopBarIconButton(p2)
+	}, { [p1] = Element })
+end
+
 return function(p1)
-	-- upvalues: ConstantsModule (copy), GetTopBarStoreModule (copy), UseSignalStateFunction (copy), UseChatLandingVisibilityModule (copy), UseTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), UseDisplayOrderAboveFriendsChatModule (copy), FFlagAppChatSearchFadeMotionModule (copy), UseChatLandingSearchFadeModule (copy), ThemeBackgroundModule (copy), UseLocalizationFunction (copy), ReactModule (copy), ChatLandingSearchRowModule (copy), FFlagAppChatFoundationSearchInputModule (copy), v38 (copy), EnumScreensModule (copy), ChatLandingTelemetryEventsModule (copy), FlyoutLeftHeader (copy), FlyoutSidePanelIXP (copy), FFlagAppChatWideAlwaysVisibleSearchBoxModule (copy), FFlagEnableHeaderBarButtonsUpdate (copy), FoundationModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), StreamNotificationsBellIcon (copy), FFlagStreamNotificationBellEntryPoint (copy), AppPage (copy), FFlagAppChatLandingNotifBtnTelemetryModule (copy), SnoozeToastNotificationsButtonModule (copy), IconButton (copy), Images (copy), GetFFlagIsSquadEnabledFunction (copy), FFlagAppIaScrollAway (copy), GetScrollAwayHeaderPositionModule (copy), ChatTopBarBaseModule (copy)
+	-- upvalues: ConstantsModule (copy), GetTopBarStoreModule (copy), UseSignalStateFunction (copy), UseChatLandingVisibilityModule (copy), UseTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), UseDisplayOrderAboveFriendsChatModule (copy), FFlagAppChatSearchFadeMotionModule (copy), UseChatLandingSearchFadeModule (copy), ThemeBackgroundModule (copy), UseLocalizationFunction (copy), ReactModule (copy), ChatLandingSearchRowModule (copy), FFlagAppChatFoundationSearchInputModule (copy), v38 (copy), EnumScreensModule (copy), ChatLandingTelemetryEventsModule (copy), FlyoutLeftHeader (copy), FlyoutSidePanelIXP (copy), FFlagAppChatWideAlwaysVisibleSearchBoxModule (copy), FFlagEnableHeaderBarButtonsUpdate (copy), FoundationModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), StreamNotificationsBellIcon (copy), FFlagStreamNotificationBellEntryPoint (copy), AppPage (copy), FFlagAppChatLandingNotifBtnTelemetryModule (copy), SnoozeToastNotificationsButtonModule (copy), IconButton (copy), Images (copy), GetFFlagIsSquadEnabledFunction (copy), withLocator (copy), FFlagAppIaScrollAway (copy), GetScrollAwayHeaderPositionModule (copy), ChatTopBarBaseModule (copy)
 	local ScreenName = p1.screenName
 	local Navigation = p1.navigation
 	local IsInExperienceScreenProps = Navigation.getScreenProps("isInExperience", false)
@@ -145,90 +154,77 @@ return function(p1)
 	local TopBarShowSnoozeNotifications = UseChatLandingVisibilityModuleResult.topBarShowSnoozeNotifications
 	local NotificationCount = UseChatLandingVisibilityModuleResult.notificationCount
 	local UseResult6 = ReactModule.useCallback(function()
-		-- upvalues: RightHidden (copy), FFlagEnableHeaderBarButtonsUpdate (upval), ReactModule (upval), FoundationModule (upval), TopBarShowSearch (ref), FFlagDebugAppChatEnableDomLocatorsModule (upval), DomLocatorsModule (upval), UseResult2 (copy), TopBarShowCreateChatGroup (copy), UseResult3 (copy), TopBarShowNotifications (copy), StreamNotificationsBellIcon (upval), NotificationCount (copy), FFlagStreamNotificationBellEntryPoint (upval), AppPage (upval), FFlagAppChatLandingNotifBtnTelemetryModule (upval), UseResult4 (copy), UseDisplayOrderAboveFriendsChatModuleResult (copy), TopBarShowSnoozeNotifications (copy), SnoozeToastNotificationsButtonModule (upval), IconButtonWidth (copy), IconButton (upval), Images (upval), GetFFlagIsSquadEnabledFunction (upval), WideModeScreenProps (copy)
-		return if RightHidden then nil elseif FFlagEnableHeaderBarButtonsUpdate then ReactModule.createElement(FoundationModule.View, {
-			tag = "row align-x-right align-y-center gap-xsmall auto-xy"
-		}, {
-			filter = if TopBarShowSearch then ReactModule.createElement(FoundationModule.IconButton, {
-				isCircular = true,
-				LayoutOrder = 1,
-				size = FoundationModule.Enums.InputSize.Medium,
-				icon = FoundationModule.Enums.IconName.MagnifyingGlass,
-				testId = if FFlagDebugAppChatEnableDomLocatorsModule then DomLocatorsModule.chatLandingTopBarIconButton("search") else nil,
-				onActivated = UseResult2
-			}) else nil,
-			createNewChat = if TopBarShowCreateChatGroup then ReactModule.createElement(FoundationModule.IconButton, {
-				isCircular = true,
-				LayoutOrder = 2,
-				size = FoundationModule.Enums.InputSize.Medium,
-				icon = FoundationModule.Enums.IconName.PencilSquare,
-				testId = if FFlagDebugAppChatEnableDomLocatorsModule then DomLocatorsModule.chatLandingTopBarIconButton("createChat") else nil,
-				onActivated = UseResult3
-			}) else nil,
-			notifications = if TopBarShowNotifications then ReactModule.createElement(StreamNotificationsBellIcon, {
-				layoutOrder = 3,
-				notificationCount = NotificationCount,
-				entryPoint = if FFlagStreamNotificationBellEntryPoint then AppPage.Chat else nil,
-				onActivated = if FFlagAppChatLandingNotifBtnTelemetryModule then UseResult4 else nil,
-				testId = if FFlagDebugAppChatEnableDomLocatorsModule then DomLocatorsModule.chatLandingTopBarIconButton("notifications") else nil,
-				displayOrder = UseDisplayOrderAboveFriendsChatModuleResult
-			}) else nil,
-			snoozeChatNotifications = if TopBarShowSnoozeNotifications then ReactModule.createElement(SnoozeToastNotificationsButtonModule, {
-				layoutOrder = 4,
-				size = UDim2.new(0, IconButtonWidth, 1, 0)
-			}) else nil
-		}) else ReactModule.createElement(ReactModule.Fragment, nil, {
-			filter = TopBarShowSearch and (if FFlagDebugAppChatEnableDomLocatorsModule then ReactModule.createElement(FoundationModule.IconButton, {
-				isCircular = true,
-				LayoutOrder = 1,
-				size = FoundationModule.Enums.InputSize.Medium,
-				icon = FoundationModule.Enums.IconName.MagnifyingGlass,
-				testId = DomLocatorsModule.chatLandingTopBarIconButton("search"),
-				onActivated = UseResult2
-			}) else ReactModule.createElement(IconButton, {
+		-- upvalues: RightHidden (copy), FFlagEnableHeaderBarButtonsUpdate (upval), ReactModule (upval), FoundationModule (upval), TopBarShowSearch (ref), FFlagDebugAppChatEnableDomLocatorsModule (upval), DomLocatorsModule (upval), UseResult2 (copy), TopBarShowCreateChatGroup (copy), UseResult3 (copy), TopBarShowNotifications (copy), StreamNotificationsBellIcon (upval), NotificationCount (copy), FFlagStreamNotificationBellEntryPoint (upval), AppPage (upval), FFlagAppChatLandingNotifBtnTelemetryModule (upval), UseResult4 (copy), UseDisplayOrderAboveFriendsChatModuleResult (copy), TopBarShowSnoozeNotifications (copy), SnoozeToastNotificationsButtonModule (upval), IconButtonWidth (copy), IconButton (upval), Images (upval), GetFFlagIsSquadEnabledFunction (upval), WideModeScreenProps (copy), withLocator (upval)
+		if RightHidden then
+			return nil
+		elseif FFlagEnableHeaderBarButtonsUpdate then
+			return ReactModule.createElement(FoundationModule.View, {
+				tag = "row align-x-right align-y-center gap-xsmall auto-xy"
+			}, {
+				filter = if TopBarShowSearch then ReactModule.createElement(FoundationModule.IconButton, {
+					isCircular = true,
+					LayoutOrder = 1,
+					size = FoundationModule.Enums.InputSize.Medium,
+					icon = FoundationModule.Enums.IconName.MagnifyingGlass,
+					testId = if FFlagDebugAppChatEnableDomLocatorsModule then DomLocatorsModule.chatLandingTopBarIconButton("search") else nil,
+					onActivated = UseResult2
+				}) else nil,
+				createNewChat = if TopBarShowCreateChatGroup then ReactModule.createElement(FoundationModule.IconButton, {
+					isCircular = true,
+					LayoutOrder = 2,
+					size = FoundationModule.Enums.InputSize.Medium,
+					icon = FoundationModule.Enums.IconName.PencilSquare,
+					testId = if FFlagDebugAppChatEnableDomLocatorsModule then DomLocatorsModule.chatLandingTopBarIconButton("createChat") else nil,
+					onActivated = UseResult3
+				}) else nil,
+				notifications = if TopBarShowNotifications then ReactModule.createElement(StreamNotificationsBellIcon, {
+					layoutOrder = 3,
+					notificationCount = NotificationCount,
+					entryPoint = if FFlagStreamNotificationBellEntryPoint then AppPage.Chat else nil,
+					onActivated = if FFlagAppChatLandingNotifBtnTelemetryModule then UseResult4 else nil,
+					testId = if FFlagDebugAppChatEnableDomLocatorsModule then DomLocatorsModule.chatLandingTopBarIconButton("notifications") else nil,
+					displayOrder = UseDisplayOrderAboveFriendsChatModuleResult
+				}) else nil,
+				snoozeChatNotifications = if TopBarShowSnoozeNotifications then ReactModule.createElement(SnoozeToastNotificationsButtonModule, {
+					layoutOrder = 4,
+					size = UDim2.new(0, IconButtonWidth, 1, 0)
+				}) else nil
+			})
+		else
+			local Element = if TopBarShowSearch then ReactModule.createElement(IconButton, {
 				layoutOrder = 1,
 				size = UDim2.new(0, IconButtonWidth, 1, 0),
 				icon = Images["icons/common/search"],
 				onActivated = UseResult2
-			})),
-			createNewChat = TopBarShowCreateChatGroup and (if FFlagDebugAppChatEnableDomLocatorsModule then ReactModule.createElement(FoundationModule.IconButton, {
-				isCircular = true,
-				LayoutOrder = 2,
-				size = FoundationModule.Enums.InputSize.Medium,
-				icon = FoundationModule.Enums.IconName.PlusLarge,
-				testId = DomLocatorsModule.chatLandingTopBarIconButton("createChat"),
-				onActivated = UseResult3
-			}) else ReactModule.createElement(IconButton, {
+			}) else nil
+			local Element1 = if TopBarShowCreateChatGroup then ReactModule.createElement(IconButton, {
 				layoutOrder = 2,
 				size = UDim2.new(0, IconButtonWidth, 1, 0),
 				icon = if GetFFlagIsSquadEnabledFunction() then Images["icons/common/plus"] else Images["icons/actions/compose"],
 				onActivated = UseResult3
-			})),
-			notifications = TopBarShowNotifications and (if FFlagDebugAppChatEnableDomLocatorsModule then ReactModule.createElement(FoundationModule.View, {
-				tag = "row align-x-center align-y-center radius-circle",
-				Size = UDim2.new(0, IconButtonWidth, 0, IconButtonWidth),
-				testId = DomLocatorsModule.chatLandingTopBarIconButton("notifications")
-			}, {
-				BellIcon = ReactModule.createElement(StreamNotificationsBellIcon, {
-					notificationCount = NotificationCount,
-					compactWidth = not WideModeScreenProps,
-					entryPoint = if FFlagStreamNotificationBellEntryPoint then AppPage.Chat else nil,
-					onActivated = if FFlagAppChatLandingNotifBtnTelemetryModule then UseResult4 else nil,
-					displayOrder = UseDisplayOrderAboveFriendsChatModuleResult
-				})
-			}) else ReactModule.createElement(StreamNotificationsBellIcon, {
+			}) else nil
+			local Element2 = if TopBarShowNotifications then ReactModule.createElement(StreamNotificationsBellIcon, {
 				layoutOrder = 3,
 				notificationCount = NotificationCount,
 				compactWidth = not WideModeScreenProps,
 				entryPoint = if FFlagStreamNotificationBellEntryPoint then AppPage.Chat else nil,
 				onActivated = if FFlagAppChatLandingNotifBtnTelemetryModule then UseResult4 else nil,
 				displayOrder = UseDisplayOrderAboveFriendsChatModuleResult
-			})),
-			snoozeChatNotifications = if TopBarShowSnoozeNotifications then ReactModule.createElement(SnoozeToastNotificationsButtonModule, {
-				layoutOrder = 4,
-				size = UDim2.new(0, IconButtonWidth, 1, 0)
 			}) else nil
-		})
+			
+			return ReactModule.createElement(ReactModule.Fragment, nil, {
+				filter = if FFlagDebugAppChatEnableDomLocatorsModule then nil else Element,
+				filterLocator = if Element and FFlagDebugAppChatEnableDomLocatorsModule then withLocator("filter", "search", 1, Element) else nil,
+				createNewChat = if FFlagDebugAppChatEnableDomLocatorsModule then nil else Element1,
+				createNewChatLocator = if Element1 and FFlagDebugAppChatEnableDomLocatorsModule then withLocator("createNewChat", "createChat", 2, Element1) else nil,
+				notifications = if FFlagDebugAppChatEnableDomLocatorsModule then nil else Element2,
+				notificationsLocator = if Element2 and FFlagDebugAppChatEnableDomLocatorsModule then withLocator("notifications", "notifications", nil, Element2) else nil,
+				snoozeChatNotifications = if TopBarShowSnoozeNotifications then ReactModule.createElement(SnoozeToastNotificationsButtonModule, {
+					layoutOrder = 4,
+					size = UDim2.new(0, IconButtonWidth, 1, 0)
+				}) else nil
+			})
+		end
 	end, {
 		IconButtonWidth, NotificationCount, UseResult3, UseResult2,
 		if FFlagAppChatLandingNotifBtnTelemetryModule then UseResult4 else false,
@@ -238,7 +234,7 @@ return function(p1)
 	})
 	local NoIsInExperienceScreenProps: boolean = FlyoutSidePanelIXP.isFlyoutSidePanelEnabled() and not IsInExperienceScreenProps
 	
-	if FFlagAppChatSearchFadeMotionModule and UseChatLandingSearchFadeModuleResult and (FFlagAppChatFoundationSearchInputModule and not WideModeScreenProps) then
+	if FFlagAppChatSearchFadeMotionModule and (UseChatLandingSearchFadeModuleResult and FFlagAppChatFoundationSearchInputModule and not WideModeScreenProps) then
 		local FadeProgress = UseChatLandingSearchFadeModuleResult.fadeProgress
 		local TopBarHeightScreenProps = Navigation.getScreenProps("topBarHeight", 0)
 		local NoIsInExperienceScreenProps1: boolean = UseThemeBackgroundResult == nil and (FFlagAppIaScrollAway and not IsInExperienceScreenProps)

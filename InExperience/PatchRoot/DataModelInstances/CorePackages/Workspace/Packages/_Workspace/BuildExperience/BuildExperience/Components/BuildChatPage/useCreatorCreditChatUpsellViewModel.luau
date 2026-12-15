@@ -11,7 +11,6 @@ local CreatorCreditConfigModule = require(BuildExperience.CreatorCreditConfig)
 local UseOpenBuyRobuxWebViewModule = require(BuildExperience.Components.CreatorCreditSheet.useOpenBuyRobuxWebView)
 local UseRefreshCreatorCreditOnUnhideModule = require(BuildExperience.Components.CreatorCreditSheet.useRefreshCreatorCreditOnUnhide)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
-local FFlagBuildExperienceFreeLimitCardModule = require(BuildExperience.Flags.FFlagBuildExperienceFreeLimitCard)
 local FFlagBuildExperienceModelPickerModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPicker)
 local FFlagBuildExperienceAdsAndRobuxTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceAdsAndRobuxTelemetry)
 local CreatorCreditCardTelemetryModule = require(script.Parent.creatorCreditCardTelemetry)
@@ -29,7 +28,7 @@ local function getQuotaBlockReason(UseSignalStateResult)
 end
 
 return function(p1)
-	-- upvalues: CreatorCreditModule (copy), FFlagBuildExperienceModelPickerModule (copy), SignalsReactModule (copy), LocalUserIdStore (copy), ReactModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), NumberLocalization (copy), LocalizationService (copy), FFlagBuildExperienceFreeLimitCardModule (copy), GetBuildCreatorCreditRefreshStoreModule (copy), getQuotaBlockReason (copy), CreatorCreditConfigModule (copy), UseOpenBuyRobuxWebViewModule (copy), UseRefreshCreatorCreditOnUnhideModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), CreatorCreditCardTelemetryModule (copy)
+	-- upvalues: CreatorCreditModule (copy), FFlagBuildExperienceModelPickerModule (copy), SignalsReactModule (copy), LocalUserIdStore (copy), ReactModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), NumberLocalization (copy), LocalizationService (copy), GetBuildCreatorCreditRefreshStoreModule (copy), getQuotaBlockReason (copy), CreatorCreditConfigModule (copy), UseOpenBuyRobuxWebViewModule (copy), UseRefreshCreatorCreditOnUnhideModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), CreatorCreditCardTelemetryModule (copy)
 	local CreatorCreditStore = CreatorCreditModule.getCreatorCreditStore(false)
 	local UseSignalStateResult = if FFlagBuildExperienceModelPickerModule then SignalsReactModule.useSignalState(LocalUserIdStore.getCurrentUserId) else nil
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -64,9 +63,9 @@ return function(p1)
 		},
 		dailyLimitDescription = LocalizationStringsModule.CREATOR_CREDIT_DAILY_LIMIT_REACHED_DESCRIPTION,
 		dailyLimitTitle = LocalizationStringsModule.CREATOR_CREDIT_DAILY_LIMIT_REACHED_TITLE,
-		freeTrialDescription = if FFlagBuildExperienceFreeLimitCardModule then LocalizationStringsModule.CREATOR_CREDIT_FREE_LIMIT_REACHED_DESCRIPTION else LocalizationStringsModule.CREATOR_CREDIT_FREE_TRIAL_EXHAUSTED_DESCRIPTION,
-		freeTrialTitle = if FFlagBuildExperienceFreeLimitCardModule then LocalizationStringsModule.CREATOR_CREDIT_FREE_LIMIT_REACHED_TITLE else LocalizationStringsModule.CREATOR_CREDIT_FREE_TRIAL_EXHAUSTED_TITLE,
-		freeTrialAction = if FFlagBuildExperienceFreeLimitCardModule then LocalizationStringsModule.CREATOR_CREDIT_MANAGE_USAGE_BUTTON else LocalizationStringsModule.CREATOR_CREDIT_VIEW_USAGE_BUTTON,
+		freeTrialDescription = LocalizationStringsModule.CREATOR_CREDIT_FREE_LIMIT_REACHED_DESCRIPTION,
+		freeTrialTitle = LocalizationStringsModule.CREATOR_CREDIT_FREE_LIMIT_REACHED_TITLE,
+		freeTrialAction = LocalizationStringsModule.CREATOR_CREDIT_MANAGE_USAGE_BUTTON,
 		notNow = LocalizationStringsModule.CREATOR_CREDIT_NOT_NOW_BUTTON,
 		viewUsage = LocalizationStringsModule.CREATOR_CREDIT_VIEW_USAGE_BUTTON
 	})
@@ -195,7 +194,7 @@ return function(p1)
 	local ViewUsage = UseLocalizationResult.viewUsage
 	local UseCardBuyRobuxResult1 = if FFlagBuildExperienceAdsAndRobuxTelemetryModule and UseCardBuyRobuxResult ~= nil then UseCardBuyRobuxResult else UseOpenBuyRobuxWebViewModuleResult
 	local OnSecondaryAction = UseResult1
-	local ManageUsage = "buy_robux"
+	local PrimaryAction = "buy_robux"
 	local SecondaryAction = "view_usage"
 	
 	if UseStateResult1_1 == "FreeTrialExhausted" then
@@ -205,7 +204,7 @@ return function(p1)
 		ViewUsage = UseLocalizationResult.notNow
 		UseCardBuyRobuxResult1 = UseResult1
 		OnSecondaryAction = UseResult2
-		ManageUsage = if FFlagBuildExperienceFreeLimitCardModule then "manage_usage" else "view_usage"
+		PrimaryAction = "manage_usage"
 		SecondaryAction = "not_now"
 	elseif UseStateResult1_1 == "DailyLimitReached" then
 		BuyMoreTitle = UseLocalizationResult.dailyLimitTitle
@@ -214,7 +213,7 @@ return function(p1)
 		ViewUsage = UseLocalizationResult.notNow
 		UseCardBuyRobuxResult1 = UseResult1
 		OnSecondaryAction = UseResult2
-		ManageUsage = "adjust_limit"
+		PrimaryAction = "adjust_limit"
 		SecondaryAction = "not_now"
 	elseif UseStateResult1_1 == "InsufficientRobuxBalance" and Value ~= nil then
 		BuyMoreTitle = UseLocalizationResult.insufficientTitle
@@ -232,7 +231,7 @@ return function(p1)
 		isPromptFailure = UseStateResult1 ~= nil,
 		namedTier = NamedTier,
 		requiredRobux = Value,
-		primaryAction = ManageUsage,
+		primaryAction = PrimaryAction,
 		onPrimaryAction = UseCardBuyRobuxResult1,
 		secondaryAction = SecondaryAction,
 		onSecondaryAction = OnSecondaryAction

@@ -10,11 +10,15 @@ local CaptureTypeModule = require(Parent.Enums.CaptureType)
 local GetContentFromObjectFunction = CapturesCommonModule.Utils.getContentFromObject
 local GetCaptureSizeModule = require(Parent.Utils.getCaptureSize)
 local MediaPlayer = CapturesCommonModule.Components.MediaPlayer
+local Scene3DSnapshotLabelModule = require(Parent.Components.Common.Scene3DSnapshotLabel)
 local _ = require(Parent.Types)
+local UseHasScene3DSnapshotModule = require(Parent.Hooks.useHasScene3DSnapshot)
+local UseLoadedImageAspectRatioFunction = require(Parent.Hooks.useLoadedImageAspectRatio).useLoadedImageAspectRatio
 local FFlagUseMediaPlayerInCarousel = require(Parent1.SharedFlags).FFlagUseMediaPlayerInCarousel
 local FFlagUseRbxstorageInGalleryModule = require(Parent.Flags.FFlagUseRbxstorageInGallery)
 local FFlagCapturesCarouselMomentsButtonModule = require(Parent.Flags.FFlagCapturesCarouselMomentsButton)
 local FFlagEnableCapturesGalleryRetrievalCoreScriptModule = require(Parent.Flags.FFlagEnableCapturesGalleryRetrievalCoreScript)
+local FFlagCapturesGalleryScene3DSnapshotIndicatorModule = require(Parent.Flags.FFlagCapturesGalleryScene3DSnapshotIndicator)
 local MemoizeResult = MemoizeFunction(function(Vector, Vector1): Vector2
 	local XRatio = Vector.X / Vector.Y
 	local X = Vector1.X
@@ -49,7 +53,7 @@ local _ = function(Vector, Vector1): UDim2
 end
 
 return function(p1)
-	-- upvalues: UseStyleFunction (copy), ReactModule (copy), UseScreenSizeFunction (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureTypeModule (copy), GetCaptureSizeModule (copy), MemoizeResult (copy), UserGameSettings (copy), FFlagCapturesCarouselMomentsButtonModule (copy), FFlagUseMediaPlayerInCarousel (copy), GetContentFromObjectFunction (copy), getCapturesItemSize (copy), MediaPlayer (copy), FFlagUseRbxstorageInGalleryModule (copy), getDeleteTransitionTransparency (copy)
+	-- upvalues: UseStyleFunction (copy), ReactModule (copy), UseScreenSizeFunction (copy), FFlagEnableCapturesGalleryRetrievalCoreScriptModule (copy), CaptureTypeModule (copy), GetCaptureSizeModule (copy), MemoizeResult (copy), UserGameSettings (copy), FFlagCapturesCarouselMomentsButtonModule (copy), FFlagUseMediaPlayerInCarousel (copy), GetContentFromObjectFunction (copy), FFlagCapturesGalleryScene3DSnapshotIndicatorModule (copy), UseHasScene3DSnapshotModule (copy), UseLoadedImageAspectRatioFunction (copy), getCapturesItemSize (copy), MediaPlayer (copy), FFlagUseRbxstorageInGalleryModule (copy), getDeleteTransitionTransparency (copy), Scene3DSnapshotLabelModule (copy)
 	local UseStyleResult = UseStyleFunction()
 	local ItemSize = p1.itemSize
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
@@ -224,7 +228,9 @@ return function(p1)
 		end, { IsIsPlaybackPaused })
 	end
 	local ContentFromObject = if FFlagEnableCapturesGalleryRetrievalCoreScriptModule then GetContentFromObjectFunction(p1.capture) else p1.capture.contentId
+	local UseHasScene3DSnapshotModuleResult = if FFlagCapturesGalleryScene3DSnapshotIndicatorModule then UseHasScene3DSnapshotModule(p1.capture, p1.isSelected == true) else false
 	local Capture = if FFlagEnableCapturesGalleryRetrievalCoreScriptModule then p1.capture else p1.capture.videoCapture
+	local UseLoadedImageAspectRatioResult = if FFlagCapturesGalleryScene3DSnapshotIndicatorModule then UseLoadedImageAspectRatioFunction(FFlagEnableCapturesGalleryRetrievalCoreScriptModule and (UseHasScene3DSnapshotModuleResult and IsCaptureTypeMatch)) else nil
 	local CreateElementFunction = ReactModule.createElement
 	local v1 = "Frame"
 	local config = {
@@ -260,6 +266,7 @@ return function(p1)
 		CaptureImage = if IsCaptureTypeMatch then ReactModule.createElement("ImageLabel", {
 			BorderSizePixel = 0,
 			ZIndex = 1,
+			ref = if UseLoadedImageAspectRatioResult then UseLoadedImageAspectRatioResult.imageRef else nil,
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			BackgroundColor3 = UseStyleResult.Theme.BackgroundContrast.Color,
 			BackgroundTransparency = if FFlagEnableCapturesGalleryRetrievalCoreScriptModule then 0 else 1,
@@ -332,6 +339,25 @@ return function(p1)
 			Position = UDim2.fromScale(0.5, 0.5),
 			Size = UDim2.fromScale(1, 1)
 		}),
+		Scene3DSnapshotBounds = if FFlagCapturesGalleryScene3DSnapshotIndicatorModule and UseHasScene3DSnapshotModuleResult and IsCaptureTypeMatch then ReactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			ZIndex = 4,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Size = if p1.fadeOutBinding then p1.fadeOutBinding:map(getCapturesItemSize) else UDim2.fromScale(1, 1),
+			Visible = if p1.fadeOutBinding then p1.fadeOutBinding:map(function(p2: number): boolean
+				-- upvalues: UseStateResult (copy)
+				return UseStateResult ~= Vector2.new(0, 0) and p2 >= 1
+			end) else UseStateResult ~= Vector2.new(0, 0)
+		}, {
+			AspectRatio = if FFlagEnableCapturesGalleryRetrievalCoreScriptModule and UseScreenSizeResult.Y > 0 then ReactModule.createElement("UIAspectRatioConstraint", {
+				AspectRatio = if UseLoadedImageAspectRatioResult then UseLoadedImageAspectRatioResult.aspectRatio:map(function(p2)
+					-- upvalues: UseScreenSizeResult (copy)
+					return p2 or UseScreenSizeResult.X / UseScreenSizeResult.Y
+				end) else UseScreenSizeResult.X / UseScreenSizeResult.Y
+			}) else nil,
+			Scene3DSnapshotIndicator = ReactModule.createElement(Scene3DSnapshotLabelModule, {})
+		}) else nil,
 		FullScreenBackground = if FFlagUseMediaPlayerInCarousel and UseStateResult1 then ReactModule.createElement("Frame", {
 			BackgroundTransparency = 0,
 			BorderSizePixel = 0,

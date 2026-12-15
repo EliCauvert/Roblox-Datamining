@@ -13,6 +13,7 @@ local TeleportToPlaceModule = require(script.Parent.teleportToPlace)
 local Debug = CreatorAgentChatModule.debug
 local FFlagBuildExperienceLibrary = SharedFlagsModule.FFlagBuildExperienceLibrary
 local FFlagLuaAppPrivatePlaytestEarlyTesting = SharedFlagsModule.FFlagLuaAppPrivatePlaytestEarlyTesting
+local FFlagLuaAppPlayButtonShowedMaturityRating = SharedFlagsModule.FFlagLuaAppPlayButtonShowedMaturityRating
 local FFlagBuildModeLaunchKeepsWrittenPayloadModule = require(BuildExperiencePlaytestLaunch.Flags.FFlagBuildModeLaunchKeepsWrittenPayload)
 
 local function _(p1, p2): boolean
@@ -36,13 +37,15 @@ local _ = function(p1)
 end
 
 return function(PlaceId, Source, p1): string
-	-- upvalues: Debug (copy), TeamCreateUtilsModule (copy), FFlagLuaAppPrivatePlaytestEarlyTesting (copy), Players (copy), TeleportService (copy), BuildModeLaunchModule (copy), FFlagBuildModeLaunchKeepsWrittenPayloadModule (copy), TeleportToPlaceModule (copy), FFlagBuildExperienceLibrary (copy), PlaytestRejoinModule (copy), LeaveExperienceModule (copy), LaunchExperienceModule (copy)
+	-- upvalues: FFlagLuaAppPlayButtonShowedMaturityRating (copy), Debug (copy), TeamCreateUtilsModule (copy), FFlagLuaAppPrivatePlaytestEarlyTesting (copy), Players (copy), TeleportService (copy), BuildModeLaunchModule (copy), FFlagBuildModeLaunchKeepsWrittenPayloadModule (copy), TeleportToPlaceModule (copy), FFlagBuildExperienceLibrary (copy), PlaytestRejoinModule (copy), LeaveExperienceModule (copy), LaunchExperienceModule (copy)
 	local CurrentPlaceId = if p1 and p1.currentPlaceId ~= nil then p1.currentPlaceId else game.PlaceId
 	local IsTeamTest = if p1 then p1.isTeamTest else nil
 	local IsEarlyTesting = if p1 then p1.isEarlyTesting else nil
+	local ShowedMaturityRating = if FFlagLuaAppPlayButtonShowedMaturityRating and p1 then p1.showedMaturityRating else nil
 	Debug.log("info", "playtestExperience", {
 		isTeamTest = IsTeamTest,
 		isEarlyTesting = IsEarlyTesting,
+		showedMaturityRating = if FFlagLuaAppPlayButtonShowedMaturityRating then ShowedMaturityRating else nil,
 		placeId = PlaceId,
 		currentPlaceId = CurrentPlaceId,
 		source = Source
@@ -56,7 +59,7 @@ return function(PlaceId, Source, p1): string
 		if p1 and p1.onTeleportFailed then
 			local OnTeleportFailedFunction = p1.onTeleportFailed
 			
-			local function v24()
+			local function v26()
 				-- upvalues: Callback3 (ref), OnTeleportFailedFunction (copy)
 				if Callback3 then
 					Callback3()
@@ -67,9 +70,9 @@ return function(PlaceId, Source, p1): string
 			
 			local LocalPlayer = Players.LocalPlayer
 			local TeleportInitFailedConnection = TeleportService.TeleportInitFailed:Connect(function(Player)
-				-- upvalues: LocalPlayer (copy), v24 (copy)
+				-- upvalues: LocalPlayer (copy), v26 (copy)
 				if Player == LocalPlayer then
-					v24()
+					v26()
 				end
 			end)
 			
@@ -90,7 +93,7 @@ return function(PlaceId, Source, p1): string
 				if Callback3 then
 					Callback3 = PlaytestRejoinModule
 					Callback3 = Callback3.request
-					Callback3(PlaceId, Source, IsTeamTest, IsEarlyTesting)
+					Callback3(PlaceId, Source, IsTeamTest, IsEarlyTesting, if FFlagLuaAppPlayButtonShowedMaturityRating then ShowedMaturityRating else nil)
 					Callback3 = LeaveExperienceModule
 					Callback3()
 					break
@@ -99,13 +102,13 @@ return function(PlaceId, Source, p1): string
 			if IsViewer then
 				Callback3 = LeaveExperienceModule
 				Callback3(function()
-					-- upvalues: LaunchExperienceModule (upval), PlaceId (copy), Source (copy), IsTeamTest (copy), IsEarlyTesting (copy)
-					LaunchExperienceModule(PlaceId, Source, IsTeamTest, nil, IsEarlyTesting)
+					-- upvalues: LaunchExperienceModule (upval), PlaceId (copy), Source (copy), IsTeamTest (copy), IsEarlyTesting (copy), FFlagLuaAppPlayButtonShowedMaturityRating (upval), ShowedMaturityRating (copy)
+					LaunchExperienceModule(PlaceId, Source, IsTeamTest, nil, IsEarlyTesting, if FFlagLuaAppPlayButtonShowedMaturityRating then ShowedMaturityRating else nil)
 				end)
 				break
 			end
 			Callback3 = LaunchExperienceModule
-			Callback3(PlaceId, Source, IsTeamTest, nil, IsEarlyTesting)
+			Callback3(PlaceId, Source, IsTeamTest, nil, IsEarlyTesting, if FFlagLuaAppPlayButtonShowedMaturityRating then ShowedMaturityRating else nil)
 		until true
 		Callback3 = "experience_launch"
 		

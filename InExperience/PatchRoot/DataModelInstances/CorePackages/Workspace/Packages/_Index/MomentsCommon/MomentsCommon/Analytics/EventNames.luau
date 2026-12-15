@@ -116,6 +116,7 @@
 	MomentPostStatusCardShown = "MomentPostStatusCardShown",
 	MomentPostStatusCardShareTapped = "MomentPostStatusCardShareTapped",
 	MomentPostStatusCardDismissed = "MomentPostStatusCardDismissed",
+	MomentPostOutcomeShareResult = "MomentPostOutcomeShareResult",
 	MomentEngagementToastShown = "MomentEngagementToastShown",
 	MomentEngagementToastTapped = "MomentEngagementToastTapped",
 	MomentEngagementToastDismissed = "MomentEngagementToastDismissed",
@@ -151,5 +152,12 @@
 	DraftSaveFailedEvent = "DraftSaveFailedEvent",
 	MomentsReturnToGallery = "MomentsReturnToGallery",
 	DraftRestoreSucceededEvent = "DraftRestoreSucceededEvent",
-	DraftRestoreFailedEvent = "DraftRestoreFailedEvent"
+	DraftRestoreFailedEvent = "DraftRestoreFailedEvent",
+	SearchOpened = "SearchOpened",
+	SearchClosed = "SearchClosed",
+	SearchSubmitted = "SearchSubmitted",
+	SearchResultsReady = "SearchResultsReady",
+	SearchResultsFailed = "SearchResultsFailed",
+	SearchResultPressed = "SearchResultPressed",
+	SearchRecommendationPressed = "SearchRecommendationPressed"
 }

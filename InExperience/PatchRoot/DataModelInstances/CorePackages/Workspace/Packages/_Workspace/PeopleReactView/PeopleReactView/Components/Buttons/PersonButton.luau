@@ -1,9 +1,7 @@
 ﻿local Parent = script:FindFirstAncestor("PeopleReactView").Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local SignalsReactModule = require(Parent.SignalsReact)
 local SignalsModule = require(Parent.Signals)
-local PeopleServiceModule = require(Parent.PeopleService)
 local View = FoundationModule.View
 local Icon = FoundationModule.Icon
 local IconButton = FoundationModule.IconButton
@@ -13,8 +11,9 @@ local FillBehavior = FoundationModule.Enums.FillBehavior
 local IconSize = FoundationModule.Enums.IconSize
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseCursorFunction = FoundationModule.Hooks.useCursor
-local UseSignalStateFunction = SignalsReactModule.useSignalState
-local GetFFlagAddPeoplePageCardLayoutFunction = PeopleServiceModule.getService("Flags").GetFFlagAddPeoplePageCardLayout
+local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
+local GetFFlagAddPeoplePageCardLayoutFunction = require(Parent.PeopleService).getService("Flags").GetFFlagAddPeoplePageCardLayout
+local FFlagLuaAppAddTestIdsForArrow = require(Parent.SharedFlags).FFlagLuaAppAddTestIdsForArrow
 
 local function useIconName(Frame, p1, p2)
 	-- upvalues: ReactModule (copy)
@@ -95,7 +94,7 @@ local _ = function(Text, p1, p2, OnActivated, LayoutOrder)
 end
 
 return function(Frame: Frame)
-	-- upvalues: UseTokensFunction (copy), UseSignalStateFunction (copy), SignalsModule (copy), ReactModule (copy), UseCursorFunction (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy), View (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy), MemoizedIconElement (copy)
+	-- upvalues: UseTokensFunction (copy), UseSignalStateFunction (copy), SignalsModule (copy), ReactModule (copy), UseCursorFunction (copy), Button (copy), FillBehavior (copy), ButtonVariant (copy), View (copy), FFlagLuaAppAddTestIdsForArrow (copy), GetFFlagAddPeoplePageCardLayoutFunction (copy), MemoizedIconElement (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseSignalStateResult = UseSignalStateFunction(Frame.isDisabled or SignalsModule.createSignal(false))
 	local UseSignalStateResult1 = UseSignalStateFunction(type(Frame.text) == "function" and Frame.text or SignalsModule.createSignal(Frame.text))
@@ -104,6 +103,7 @@ return function(Frame: Frame)
 	local OnActivated = Frame.onActivated
 	
 	return ReactModule.createElement(View, {
+		testId = if FFlagLuaAppAddTestIdsForArrow then Frame.testId else nil,
 		tag = if GetFFlagAddPeoplePageCardLayoutFunction() then {
 			["radius-medium row align-y-center align-x-center"] = true,
 			["bg-action-standard"] = not Frame.text and not Frame.isBackgroundTransparent

@@ -14,14 +14,13 @@ local VersionHistoryUtilsModule = require(script.Parent.Parent.VersionHistoryUti
 local _ = require(script.Parent.LatestVersionCardView)
 local _ = require(BuildExperience.useGamePermissions)
 local FFlagBuildCheckGamePermissionsModule = require(BuildExperience.Flags.FFlagBuildCheckGamePermissions)
-local FFlagBuildExperienceClickEventIdsModule = require(BuildExperience.Flags.FFlagBuildExperienceClickEventIds)
 local FFlagBuildPublishSheetReturnOnBackModule = require(BuildExperience.Flags.FFlagBuildPublishSheetReturnOnBack)
 local DataStatus = DataHydrationModule.DataStatus
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseNavigationFunction = NavigationModule.useNavigation
 
 return function(p1)
-	-- upvalues: PlaceVersionHistoryModule (copy), ReactModule (copy), SignalsReactModule (copy), GetPlaytestLoadingStoreModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), UseNavigationFunction (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperienceClickEventIdsModule (copy), LaunchPlaytestWithLoadingStateModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), VersionHistoryUtilsModule (copy), DataStatus (copy), FFlagBuildCheckGamePermissionsModule (copy)
+	-- upvalues: PlaceVersionHistoryModule (copy), ReactModule (copy), SignalsReactModule (copy), GetPlaytestLoadingStoreModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), UseNavigationFunction (copy), SendBuildExperienceEventModule (copy), LaunchPlaytestWithLoadingStateModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), VersionHistoryUtilsModule (copy), DataStatus (copy), FFlagBuildCheckGamePermissionsModule (copy)
 	local PlaceVersionHistoryStore = PlaceVersionHistoryModule.getPlaceVersionHistoryStore()
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: PlaceVersionHistoryStore (copy), p1 (copy)
@@ -43,21 +42,21 @@ return function(p1)
 	})
 	local UseNavigationResult = UseNavigationFunction()
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: SendBuildExperienceEventModule (upval), p1 (copy), FFlagBuildExperienceClickEventIdsModule (upval), LaunchPlaytestWithLoadingStateModule (upval)
+		-- upvalues: SendBuildExperienceEventModule (upval), p1 (copy), LaunchPlaytestWithLoadingStateModule (upval)
 		SendBuildExperienceEventModule("PLAYTEST_CLICK", {
 			universeId = p1.universeId,
 			placeId = p1.placeId,
-			conversationId = if FFlagBuildExperienceClickEventIdsModule then p1.sessionId else nil
+			conversationId = p1.sessionId
 		}, { context = "LatestVersionCard" })
 		LaunchPlaytestWithLoadingStateModule(p1.placeId, "LatestVersionCard", true)
 	end, { p1.placeId, p1.universeId, p1.sessionId })
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: FFlagBuildPublishSheetReturnOnBackModule (upval), p1 (copy), SendBuildExperienceEventModule (upval), FFlagBuildExperienceClickEventIdsModule (upval), UseNavigationResult (copy)
+		-- upvalues: FFlagBuildPublishSheetReturnOnBackModule (upval), p1 (copy), SendBuildExperienceEventModule (upval), UseNavigationResult (copy)
 		if FFlagBuildPublishSheetReturnOnBackModule and p1.onOpenPublish ~= nil then
 			SendBuildExperienceEventModule("PUBLISH_CLICK", {
 				universeId = p1.universeId,
 				placeId = p1.placeId,
-				conversationId = if FFlagBuildExperienceClickEventIdsModule then p1.sessionId else nil
+				conversationId = p1.sessionId
 			}, { context = "LatestVersionCard" })
 			p1.onOpenPublish()
 			
@@ -67,7 +66,7 @@ return function(p1)
 		SendBuildExperienceEventModule("PUBLISH_CLICK", {
 			universeId = p1.universeId,
 			placeId = p1.placeId,
-			conversationId = if FFlagBuildExperienceClickEventIdsModule then p1.sessionId else nil
+			conversationId = p1.sessionId
 		}, { context = "LatestVersionCard" })
 		
 		if p1.onClose then

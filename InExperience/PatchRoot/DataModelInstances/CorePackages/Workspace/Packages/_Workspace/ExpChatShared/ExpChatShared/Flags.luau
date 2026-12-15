@@ -1,5 +1,4 @@
 ﻿return {
-	FFlagExpChatAddUserAsyncNilCheck = require(script.FFlagExpChatAddUserAsyncNilCheck),
 	FFlagExpChatDisableUniverseBubbleChat = require(script.FFlagExpChatDisableUniverseBubbleChat),
 	FFlagExpChatFixBackspaceNilTargetChannel = require(script.FFlagExpChatFixBackspaceNilTargetChannel),
 	FFlagExpChatPresetChatEnabled = require(script.FFlagExpChatPresetChatEnabled),
@@ -10,7 +9,6 @@
 	FFlagExpChatUseUpdatedUserCountStrings = require(script.FFlagExpChatUseUpdatedUserCountStrings),
 	GetFFlagExpChatSyntheticSystemMessageRichText = require(script.GetFFlagExpChatSyntheticSystemMessageRichText),
 	GetFFlagExpChatSuppressWelcomeMessageTabUnread = require(script.GetFFlagExpChatSuppressWelcomeMessageTabUnread),
-	GetFFlagExpChatUseIsDefaultTextChannel = require(script.GetFFlagExpChatUseIsDefaultTextChannel),
 	GetFFlagTextChatEnableUniverseChatTabs = require(script.GetFFlagTextChatEnableUniverseChatTabs),
 	getFFlagUseCharacterStore = require(script.getFFlagUseCharacterStore),
 	FIntPresetChatCooldownLuaMs = require(script.FIntPresetChatCooldownLuaMs)

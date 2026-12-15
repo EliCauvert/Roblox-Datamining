@@ -637,6 +637,47 @@ local function createBuildAppStorage(AppStorageService, HttpService)
 				return false
 			end
 		end,
+		getDictationU13PolicyShown = function(p1): boolean
+			-- upvalues: tryReadData (copy)
+			local _, TryReadDataResult2 = tryReadData()
+			local DictationU13PolicyShownByUserId = TryReadDataResult2.dictationU13PolicyShownByUserId
+			
+			return type(DictationU13PolicyShownByUserId) == "table" and DictationU13PolicyShownByUserId[p1] == true
+		end,
+		setDictationU13PolicyShown = function(Key)
+			-- upvalues: tryReadData (copy), HttpService (copy), AppStorageService (copy)
+			local function _(p1)
+				-- upvalues: Key (copy)
+				local Copy = if type(p1.dictationU13PolicyShownByUserId) == "table" then table.clone(p1.dictationU13PolicyShownByUserId) else {}
+				Copy[Key] = true
+				p1.dictationU13PolicyShownByUserId = Copy
+			end
+			
+			local TryReadDataResult, TryReadDataResult2 = tryReadData()
+			local v6 = nil
+			local TryReadDataResult1 = nil
+			
+			if TryReadDataResult then
+				v6 = true
+				TryReadDataResult1 = TryReadDataResult2
+			else
+				v6, TryReadDataResult1 = tryReadData()
+			end
+			if v6 then
+				local Copy = if type(TryReadDataResult1.dictationU13PolicyShownByUserId) == "table" then table.clone(TryReadDataResult1.dictationU13PolicyShownByUserId) else {}
+				Copy[Key] = true
+				TryReadDataResult1.dictationU13PolicyShownByUserId = Copy
+				local Success, Result = pcall(HttpService.JSONEncode, HttpService, TryReadDataResult1)
+				
+				return if Success and type(Result) == "string" then pcall(function()
+					-- upvalues: AppStorageService (upval), Result (copy)
+					AppStorageService:SetItem("BuildAppStorageKey", Result)
+					AppStorageService:Flush()
+				end) else false
+			else
+				return false
+			end
+		end,
 		getUnpublishedPlaytestModeTooltipDisplayCount = function(): number
 			-- upvalues: tryReadData (copy), v3 (ref)
 			local _, TryReadDataResult2 = tryReadData()
@@ -1125,6 +1166,8 @@ return {
 	setChatDraft = BuildAppStorage.setChatDraft,
 	getHadNoBuildAccess = BuildAppStorage.getHadNoBuildAccess,
 	setHadNoBuildAccess = BuildAppStorage.setHadNoBuildAccess,
+	getDictationU13PolicyShown = BuildAppStorage.getDictationU13PolicyShown,
+	setDictationU13PolicyShown = BuildAppStorage.setDictationU13PolicyShown,
 	getUnpublishedPlaytestModeTooltipDisplayCount = BuildAppStorage.getUnpublishedPlaytestModeTooltipDisplayCount,
 	incrementUnpublishedPlaytestModeTooltipDisplayCount = BuildAppStorage.incrementUnpublishedPlaytestModeTooltipDisplayCount,
 	wasPushNotificationsUpsellShownToday = BuildAppStorage.wasPushNotificationsUpsellShownToday,

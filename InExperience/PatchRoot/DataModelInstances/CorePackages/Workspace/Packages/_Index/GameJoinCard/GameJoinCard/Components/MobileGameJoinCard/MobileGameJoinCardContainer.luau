@@ -27,9 +27,6 @@ local RoactUtilsModule = require(Parent.RoactUtils)
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
 local UseNavigationFocusFunction = require(Parent.Navigation).useNavigationFocus
 local UsePlayerNameModule = require(GameJoinCard.Hooks.usePlayerName)
-local UseQueryFunction = require(Parent.ApolloClient).useQuery
-local ApolloLocalStateModule = require(Parent.ApolloLocalState)
-local Players = game:GetService("Players")
 local UserProfilesModule = require(Parent.UserProfiles)
 local SocialCommonModule = require(Parent.SocialCommon)
 local ChatEntryPointNames = SocialCommonModule.Enums.ChatEntryPointNames
@@ -40,15 +37,13 @@ local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagSocialCarouselUseProfileStore = SharedFlagsModule.FFlagSocialCarouselUseProfileStore
 local FFlagUserProfilePlatformProfile = SharedFlagsModule.FFlagUserProfilePlatformProfile
 local FFlagSocialCarouselBuildPresence = SharedFlagsModule.FFlagSocialCarouselBuildPresence
-local FFlagFriendSortedByPresenceSignalsImplementation = SharedFlagsModule.FFlagFriendSortedByPresenceSignalsImplementation
 local FFlagEnableSplitPane = SharedFlagsModule.FFlagEnableSplitPane
-local FFlagGameJoinCardAnalyticsCardId = SharedFlagsModule.FFlagGameJoinCardAnalyticsCardId
-local FFlagGameJoinCardSourceAttribution = SharedFlagsModule.FFlagGameJoinCardSourceAttribution
 local FFlagJoinabilityCTARefactor = SharedFlagsModule.FFlagJoinabilityCTARefactor
 local FFlagJoinUserCTAsIxpEnabled = SharedFlagsModule.FFlagJoinUserCTAsIxpEnabled
 local FStringJoinUserCTAsIxpLayer = SharedFlagsModule.FStringJoinUserCTAsIxpLayer
 local FFlagMobileGameJoinCardGamepadSupport = SharedFlagsModule.FFlagMobileGameJoinCardGamepadSupport
 local FFlagCoplayHistoryGameJoinCard = SharedFlagsModule.FFlagCoplayHistoryGameJoinCard
+local FFlagSocialPlayIarcRatingLogo = SharedFlagsModule.FFlagSocialPlayIarcRatingLogo
 local IXPServiceWrapper = if FFlagJoinUserCTAsIxpEnabled then require(Parent.IXPServiceWrapper).IXPServiceWrapper else nil
 local DataHydrationModule = require(Parent.DataHydration)
 local UserCtaAction = require(Parent.UserCtaCommon).Enums.UserCtaAction
@@ -100,57 +95,39 @@ local config = {
 local config1 = { skipFetch = true }
 
 return function()
-	-- upvalues: FFlagMobileGameJoinCardEDPFromTitleModule (copy), FFlagMobileGameJoinCardEDPFromThumbnailModule (copy), FFlagGameJoinCardChatEntryPointModule (copy), FFlagJoinabilityCTARefactor (copy), UseDispatchFunction (copy), UseNavigationFunction (copy), FFlagMobileGameJoinCardGamepadSupport (copy), UseNavigationFocusFunction (copy), FFlagGameJoinCardSourceAttribution (copy), ReactModule (copy), FFlagGameJoinCardAnalyticsCardId (copy), HttpService (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), AppGuiService (copy), AppSessionService (copy), UseAppPolicyFunction (copy), Players (copy), FFlagFriendSortedByPresenceSignalsImplementation (copy), SignalsModule (copy), GetResult1 (copy), FFlagProfileCTAHydratePresenceFromMetadataModule (copy), config1 (copy), SignalsReactModule (copy), UseQueryFunction (copy), ApolloLocalStateModule (copy), FFlagCoplayHistoryGameJoinCard (copy), PresenceTypes (copy), ResolveGameJoinCardUniverseModule (copy), FFlagJoinUserCTAsIxpEnabled (copy), IXPServiceWrapper (copy), FStringJoinUserCTAsIxpLayer (copy), UseGameJoinCardAnalyticsModule (copy), FFlagSocialCarouselBuildPresence (copy), UsePlayerNameModule (copy), FFlagSocialCarouselUseProfileStore (copy), GetResult (copy), UserProfilesModule (copy), FFlagUserProfilePlatformProfile (copy), UseExperienceDetailsModule (copy), UniverseSourceModule (copy), FFlagMobileGameJoinCardVideo (copy), UseExperienceBannerImageFunction (copy), FFlagMobileGameJoinCardThumbnailModule (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), GameJoinCardTelemetryModule (copy), UseAgeCheckCompletionLoggerFunction (copy), UseJoinUserInExperienceFunction (copy), config (copy), UseJoinCardBannerVideoIdModule (copy), UseJoinUserActionsModule (copy), UseLocalizationFunction (copy), ActionsModule (copy), FFlagMobileGameJoinCardServerChatWithNameModule (copy), UseLogActionsResolveTimeModule (copy), GameJoinCardSurface (copy), UseAgeCheckPressLoggerFunction (copy), DataStatus (copy), ContainsActionModule (copy), UserCtaAction (copy), GameJoinCardButtonAction (copy), GamePlayIntentFunction (copy), PeopleListInHomePage (copy), DependencyArrayFunction (copy), FFlagEnableSplitPane (copy), AppPage (copy), ViewProfileSourceValues (copy), SetGamePlaySessionFunction (copy), SessionType (copy), GameDetailReferralFunction (copy), OpenGameDetailsFunction (copy), ViewEDPsourceValues (copy), EnteredChatFromEntryPointFunction (copy), ChatEntryPointNames (copy), NotificationType (copy), MobileGameJoinCardModule (copy)
+	-- upvalues: FFlagMobileGameJoinCardEDPFromTitleModule (copy), FFlagMobileGameJoinCardEDPFromThumbnailModule (copy), FFlagGameJoinCardChatEntryPointModule (copy), FFlagJoinabilityCTARefactor (copy), UseDispatchFunction (copy), UseNavigationFunction (copy), FFlagMobileGameJoinCardGamepadSupport (copy), UseNavigationFocusFunction (copy), FFlagSocialPlayIarcRatingLogo (copy), ReactModule (copy), HttpService (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), AppGuiService (copy), AppSessionService (copy), UseAppPolicyFunction (copy), SignalsModule (copy), GetResult1 (copy), FFlagProfileCTAHydratePresenceFromMetadataModule (copy), config1 (copy), SignalsReactModule (copy), FFlagCoplayHistoryGameJoinCard (copy), PresenceTypes (copy), ResolveGameJoinCardUniverseModule (copy), FFlagJoinUserCTAsIxpEnabled (copy), IXPServiceWrapper (copy), FStringJoinUserCTAsIxpLayer (copy), UseGameJoinCardAnalyticsModule (copy), FFlagSocialCarouselBuildPresence (copy), UsePlayerNameModule (copy), FFlagSocialCarouselUseProfileStore (copy), GetResult (copy), UserProfilesModule (copy), FFlagUserProfilePlatformProfile (copy), UseExperienceDetailsModule (copy), UniverseSourceModule (copy), FFlagMobileGameJoinCardVideo (copy), UseExperienceBannerImageFunction (copy), FFlagMobileGameJoinCardThumbnailModule (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), GameJoinCardTelemetryModule (copy), UseAgeCheckCompletionLoggerFunction (copy), UseJoinUserInExperienceFunction (copy), config (copy), UseJoinCardBannerVideoIdModule (copy), UseJoinUserActionsModule (copy), UseLocalizationFunction (copy), ActionsModule (copy), FFlagMobileGameJoinCardServerChatWithNameModule (copy), UseLogActionsResolveTimeModule (copy), GameJoinCardSurface (copy), UseAgeCheckPressLoggerFunction (copy), DataStatus (copy), ContainsActionModule (copy), UserCtaAction (copy), GameJoinCardButtonAction (copy), GamePlayIntentFunction (copy), PeopleListInHomePage (copy), DependencyArrayFunction (copy), FFlagEnableSplitPane (copy), AppPage (copy), ViewProfileSourceValues (copy), SetGamePlaySessionFunction (copy), SessionType (copy), GameDetailReferralFunction (copy), OpenGameDetailsFunction (copy), ViewEDPsourceValues (copy), EnteredChatFromEntryPointFunction (copy), ChatEntryPointNames (copy), NotificationType (copy), MobileGameJoinCardModule (copy)
 	local UseDispatchResult = if FFlagMobileGameJoinCardEDPFromTitleModule or FFlagMobileGameJoinCardEDPFromThumbnailModule or FFlagGameJoinCardChatEntryPointModule or FFlagJoinabilityCTARefactor then UseDispatchFunction() else nil
 	local UseNavigationResult = UseNavigationFunction()
 	local UseNavigationFocusResult = if FFlagMobileGameJoinCardGamepadSupport then UseNavigationFocusFunction() else nil
 	local UserIdParam = UseNavigationResult.getParam("userId") or ""
+	local PresenceParam = if FFlagSocialPlayIarcRatingLogo then UseNavigationResult.getParam("presence") else nil
 	local HomepageCarouselAbsolutePositionParam = UseNavigationResult.getParam("homepageCarouselAbsolutePosition")
-	local JoinSourceParam = if FFlagGameJoinCardSourceAttribution then UseNavigationResult.getParam("joinSource") else nil
+	local JoinSourceParam = UseNavigationResult.getParam("joinSource")
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseNavigationResult (copy)
 		UseNavigationResult.goBack()
 	end, { UseNavigationResult })
-	local UseMemoResult = if FFlagGameJoinCardAnalyticsCardId then ReactModule.useMemo(function()
+	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: HttpService (upval)
 		return HttpService:GenerateGUID(false)
-	end, {}) else nil
+	end, {})
 	local UseRoactServiceResult = UseRoactServiceFunction(AppEventIngestService)
 	local UseRoactServiceResult1 = UseRoactServiceFunction(AppGuiService)
 	local UseRoactServiceResult2 = if FFlagMobileGameJoinCardEDPFromTitleModule or FFlagMobileGameJoinCardEDPFromThumbnailModule then UseRoactServiceFunction(AppSessionService) else nil
 	local UseAppPolicyResult = UseAppPolicyFunction(function(p1)
 		return p1.getCanUsePlatformChat()
 	end)
-	local Text = tostring(Players.LocalPlayer and Players.LocalPlayer.UserId or "")
 	local UseSignalStateResult = nil
+	UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+		-- upvalues: SignalsModule (upval), GetResult1 (upval), UserIdParam (copy), FFlagJoinabilityCTARefactor (upval), FFlagProfileCTAHydratePresenceFromMetadataModule (upval), config1 (upval)
+		return SignalsModule.createComputed(function(p1)
+			-- upvalues: GetResult1 (upval), UserIdParam (upval), FFlagJoinabilityCTARefactor (upval), FFlagProfileCTAHydratePresenceFromMetadataModule (upval), config1 (upval)
+			return GetResult1.GetPresenceByUserId(UserIdParam, if FFlagJoinabilityCTARefactor and FFlagProfileCTAHydratePresenceFromMetadataModule then config1 else nil).data(p1)
+		end)
+	end, { UserIdParam })))
 	
-	if FFlagFriendSortedByPresenceSignalsImplementation then
-		UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
-			-- upvalues: SignalsModule (upval), GetResult1 (upval), UserIdParam (copy), FFlagJoinabilityCTARefactor (upval), FFlagProfileCTAHydratePresenceFromMetadataModule (upval), config1 (upval)
-			return SignalsModule.createComputed(function(p1)
-				-- upvalues: GetResult1 (upval), UserIdParam (upval), FFlagJoinabilityCTARefactor (upval), FFlagProfileCTAHydratePresenceFromMetadataModule (upval), config1 (upval)
-				return GetResult1.GetPresenceByUserId(UserIdParam, if FFlagJoinabilityCTARefactor and FFlagProfileCTAHydratePresenceFromMetadataModule then config1 else nil).data(p1)
-			end)
-		end, { UserIdParam })))
-	else
-		local UseQueryResult = UseQueryFunction(ApolloLocalStateModule.queries.onlineFriendsByUserId, {
-			fetchPolicy = "cache-only",
-			variables = { sort = 1, userId = Text }
-		})
-		UseSignalStateResult = ReactModule.useMemo(function()
-			-- upvalues: UseQueryResult (copy), UserIdParam (copy)
-			local OnlineFriendsByUserId = UseQueryResult.data and UseQueryResult.data.onlineFriendsByUserId
-			
-			if not OnlineFriendsByUserId then
-				return nil
-			end
-			for _, value in OnlineFriendsByUserId do
-				if value.id == UserIdParam then
-					return value.presence
-				end
-			end
-			return nil
-		end, { UseQueryResult.data, UserIdParam })
+	if FFlagSocialPlayIarcRatingLogo then
+		UseSignalStateResult = UseSignalStateResult or PresenceParam
 	end
 	local UseStateResult, UseStateResult2 = ReactModule.useState(if FFlagCoplayHistoryGameJoinCard and UseSignalStateResult and tostring(UseSignalStateResult.universeId) ~= "" and UseSignalStateResult.userPresenceType == PresenceTypes.InGame then {
 		universeId = tostring(UseSignalStateResult.universeId),
@@ -183,7 +160,7 @@ return function()
 	end
 	local ExperienceName = UseStateResult.experienceName
 	ReactModule.useEffect(function()
-		-- upvalues: UserIdParam (copy), FFlagCoplayHistoryGameJoinCard (upval), UniverseId (ref), UseSignalStateResult (ref), FFlagJoinUserCTAsIxpEnabled (upval), IXPServiceWrapper (upval), FStringJoinUserCTAsIxpLayer (upval), UseGameJoinCardAnalyticsModule (upval), HomepageCarouselAbsolutePositionParam (copy), FFlagGameJoinCardAnalyticsCardId (upval), UseMemoResult (copy)
+		-- upvalues: UserIdParam (copy), FFlagCoplayHistoryGameJoinCard (upval), UniverseId (ref), UseSignalStateResult (ref), FFlagJoinUserCTAsIxpEnabled (upval), IXPServiceWrapper (upval), FStringJoinUserCTAsIxpLayer (upval), UseGameJoinCardAnalyticsModule (upval), HomepageCarouselAbsolutePositionParam (copy), UseMemoResult (copy)
 		if UserIdParam == "" then return end
 		local UniverseId1 = if FFlagCoplayHistoryGameJoinCard then if UniverseId == "" then nil else UniverseId elseif UseSignalStateResult and UseSignalStateResult.universeId ~= nil and tostring(UseSignalStateResult.universeId) ~= "" then tostring(UseSignalStateResult.universeId) else nil
 		
@@ -194,7 +171,7 @@ return function()
 			friendId = UserIdParam,
 			universeId = UniverseId1,
 			absolutePosition = HomepageCarouselAbsolutePositionParam,
-			joinGameCardId = if FFlagGameJoinCardAnalyticsCardId then UseMemoResult else nil
+			joinGameCardId = UseMemoResult
 		})
 	end, {})
 	local UsePlayerNameModuleResult = nil
@@ -226,7 +203,7 @@ return function()
 			return UseUserProfilesFetchResult.data and UserProfilesModule.Selectors.getCombinedNameFromId(UseUserProfilesFetchResult.data, UserIdParam) or ""
 		end, { UseUserProfilesFetchResult.data, UserIdParam })
 	end
-	local Text1 = if UseSignalStateResult and UseSignalStateResult.rootPlaceId ~= nil then tostring(UseSignalStateResult.rootPlaceId) else nil
+	local Text = if UseSignalStateResult and UseSignalStateResult.rootPlaceId ~= nil then tostring(UseSignalStateResult.rootPlaceId) else nil
 	local v1 = nil
 	
 	if FFlagCoplayHistoryGameJoinCard then
@@ -234,10 +211,10 @@ return function()
 		
 		if Coplay == UniverseSourceModule.Coplay then
 			ExperienceName = v1.name or ""
-			Text1 = v1.rootPlaceId
+			Text = v1.rootPlaceId
 		end
 	end
-	local UseExperienceBannerImageResult = UseExperienceBannerImageFunction(UniverseId, Text1)
+	local UseExperienceBannerImageResult = UseExperienceBannerImageFunction(UniverseId, Text)
 	local RbxThumb = if FFlagMobileGameJoinCardThumbnailModule and UniverseId ~= "" then GetRbxThumbFunction(ThumbnailType.GameIcon, UniverseId, ThumbnailSize.Medium) else nil
 	ReactModule.useEffect(function()
 		-- upvalues: UniverseId (ref), FFlagCoplayHistoryGameJoinCard (upval), v1 (ref), GameJoinCardTelemetryModule (upval), UseExperienceBannerImageResult (copy)
@@ -253,15 +230,15 @@ return function()
 		if FFlagCoplayHistoryGameJoinCard and v1 then v1.isLoading else nil
 	})
 	local UseJoinUserInExperienceResult = UseJoinUserInExperienceFunction(UserIdParam, {
-		isHomePageCarousel = not FFlagGameJoinCardSourceAttribution or JoinSourceParam == nil,
-		analyticProps = if FFlagGameJoinCardSourceAttribution then ReactModule.useMemo(function()
+		isHomePageCarousel = JoinSourceParam == nil,
+		analyticProps = ReactModule.useMemo(function()
 			-- upvalues: JoinSourceParam (copy)
 			return if JoinSourceParam == nil then nil else {
 				context = JoinSourceParam.surface,
 				subpage = JoinSourceParam.subpage
 			}
-		end, { JoinSourceParam }) else nil,
-		joinAttemptOrigin = if FFlagGameJoinCardSourceAttribution and JoinSourceParam ~= nil then JoinSourceParam.surface else nil,
+		end, { JoinSourceParam }),
+		joinAttemptOrigin = if JoinSourceParam == nil then nil else JoinSourceParam.surface,
 		presence = UseSignalStateResult or config,
 		onBeforeJoin = ReactModule.useCallback(function()
 			-- upvalues: FFlagJoinabilityCTARefactor (upval), UseNavigationResult (copy)
@@ -296,7 +273,7 @@ return function()
 		userId = UserIdParam,
 		universeId = UniverseId,
 		absolutePosition = HomepageCarouselAbsolutePositionParam,
-		joinGameCardId = if FFlagGameJoinCardAnalyticsCardId then UseMemoResult else nil,
+		joinGameCardId = UseMemoResult,
 		joinAgeCheckUpsellFlow = UseJoinUserInExperienceResult.joinAgeCheckUpsellFlow
 	})
 	local ContainsActionModuleResult = if FFlagJoinabilityCTARefactor then Ready == DataStatus.Ready and ContainsActionModule(v2, UserCtaAction.UnlockExperience) else UseJoinUserInExperienceResult.ageCheckRequired == true
@@ -309,13 +286,13 @@ return function()
 		end
 	end, { ContainsActionModuleResult, UniverseId })
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UserIdParam (copy), UseGameJoinCardAnalyticsModule (upval), GameJoinCardButtonAction (upval), UniverseId (ref), HomepageCarouselAbsolutePositionParam (copy), FFlagGameJoinCardAnalyticsCardId (upval), UseMemoResult (copy), UseSignalStateResult (ref), GamePlayIntentFunction (upval), UseRoactServiceResult (copy), PeopleListInHomePage (upval), HttpService (upval)
+		-- upvalues: UserIdParam (copy), UseGameJoinCardAnalyticsModule (upval), GameJoinCardButtonAction (upval), UniverseId (ref), HomepageCarouselAbsolutePositionParam (copy), UseMemoResult (copy), UseSignalStateResult (ref), GamePlayIntentFunction (upval), UseRoactServiceResult (copy), PeopleListInHomePage (upval), HttpService (upval)
 		if UserIdParam ~= "" then
 			UseGameJoinCardAnalyticsModule.logGameJoinCardButtonEvent(GameJoinCardButtonAction.JoinGame, {
 				friendId = UserIdParam,
 				universeId = if UniverseId == "" then nil else UniverseId,
 				absolutePosition = HomepageCarouselAbsolutePositionParam,
-				joinGameCardId = if FFlagGameJoinCardAnalyticsCardId then UseMemoResult else nil
+				joinGameCardId = UseMemoResult
 			})
 		end
 		if UserIdParam == "" or not UseSignalStateResult then return end
@@ -338,13 +315,13 @@ return function()
 		(if FFlagEnableSplitPane then UseNavigationResult.push else UseNavigationResult.navigate)(AppPage.ProfilePlatform, { detail = UserIdParam })
 	end, { UseNavigationResult, UserIdParam })
 	local UseResult3 = ReactModule.useCallback(function(UserTile)
-		-- upvalues: UserIdParam (copy), UniverseId (ref), HomepageCarouselAbsolutePositionParam (copy), FFlagGameJoinCardAnalyticsCardId (upval), UseMemoResult (copy), ViewProfileSourceValues (upval), UseGameJoinCardAnalyticsModule (upval), GameJoinCardButtonAction (upval), UseResult2 (copy)
+		-- upvalues: UserIdParam (copy), UniverseId (ref), HomepageCarouselAbsolutePositionParam (copy), UseMemoResult (copy), ViewProfileSourceValues (upval), UseGameJoinCardAnalyticsModule (upval), GameJoinCardButtonAction (upval), UseResult2 (copy)
 		if UserIdParam ~= "" then
 			local config = {
 				friendId = UserIdParam,
 				universeId = if UniverseId == "" then nil else UniverseId,
 				absolutePosition = HomepageCarouselAbsolutePositionParam,
-				joinGameCardId = if FFlagGameJoinCardAnalyticsCardId then UseMemoResult else nil
+				joinGameCardId = UseMemoResult
 			}
 			
 			if UserTile == ViewProfileSourceValues.UserTile then
@@ -356,8 +333,8 @@ return function()
 		UseResult2()
 	end, DependencyArrayFunction(UseResult2, UserIdParam, UniverseId, HomepageCarouselAbsolutePositionParam))
 	local UseResult4 = if FFlagMobileGameJoinCardEDPFromTitleModule or FFlagMobileGameJoinCardEDPFromThumbnailModule then ReactModule.useCallback(function()
-		-- upvalues: FFlagCoplayHistoryGameJoinCard (upval), Text1 (ref), UseSignalStateResult (ref), UniverseId (ref), HomepageCarouselAbsolutePositionParam (copy), UseRoactServiceResult2 (copy), SetGamePlaySessionFunction (upval), SessionType (upval), GameDetailReferralFunction (upval), UseRoactServiceResult (copy), UserIdParam (copy), UseDispatchResult (copy), OpenGameDetailsFunction (upval), UseNavigationResult (copy)
-		local Text1 = if FFlagCoplayHistoryGameJoinCard then Text1 else UseSignalStateResult and UseSignalStateResult.rootPlaceId
+		-- upvalues: FFlagCoplayHistoryGameJoinCard (upval), Text (ref), UseSignalStateResult (ref), UniverseId (ref), HomepageCarouselAbsolutePositionParam (copy), UseRoactServiceResult2 (copy), SetGamePlaySessionFunction (upval), SessionType (upval), GameDetailReferralFunction (upval), UseRoactServiceResult (copy), UserIdParam (copy), UseDispatchResult (copy), OpenGameDetailsFunction (upval), UseNavigationResult (copy)
+		local Text1 = if FFlagCoplayHistoryGameJoinCard then Text else UseSignalStateResult and UseSignalStateResult.rootPlaceId
 		local UniverseId1 = if Text1 == nil or tostring(Text1) == "" then UniverseId else tostring(Text1)
 		local HomepageCarouselAbsolutePositionParam1 = HomepageCarouselAbsolutePositionParam or 0
 		
@@ -379,16 +356,16 @@ return function()
 	end, {
 		UseDispatchResult, UseNavigationResult, UniverseId, UseSignalStateResult,
 		HomepageCarouselAbsolutePositionParam, UserIdParam, UseRoactServiceResult,
-		UseRoactServiceResult2, if FFlagCoplayHistoryGameJoinCard then Text1 else nil
+		UseRoactServiceResult2, if FFlagCoplayHistoryGameJoinCard then Text else nil
 	}) else nil
 	local UseResult5 = if FFlagMobileGameJoinCardEDPFromTitleModule or FFlagMobileGameJoinCardEDPFromThumbnailModule then ReactModule.useCallback(function(Thumbnail)
-		-- upvalues: UserIdParam (copy), UniverseId (ref), HomepageCarouselAbsolutePositionParam (copy), FFlagGameJoinCardAnalyticsCardId (upval), UseMemoResult (copy), ViewEDPsourceValues (upval), GameJoinCardButtonAction (upval), UseGameJoinCardAnalyticsModule (upval), UseResult4 (copy)
+		-- upvalues: UserIdParam (copy), UniverseId (ref), HomepageCarouselAbsolutePositionParam (copy), UseMemoResult (copy), ViewEDPsourceValues (upval), GameJoinCardButtonAction (upval), UseGameJoinCardAnalyticsModule (upval), UseResult4 (copy)
 		if UserIdParam ~= "" then
 			local config = {
 				friendId = UserIdParam,
 				universeId = if UniverseId == "" then nil else UniverseId,
 				absolutePosition = HomepageCarouselAbsolutePositionParam,
-				joinGameCardId = if FFlagGameJoinCardAnalyticsCardId then UseMemoResult else nil
+				joinGameCardId = UseMemoResult
 			}
 			local ViewExperienceDetailsFromThumbnail = if Thumbnail == ViewEDPsourceValues.Thumbnail then GameJoinCardButtonAction.ViewExperienceDetailsFromThumbnail elseif Thumbnail == ViewEDPsourceValues.Title then GameJoinCardButtonAction.ViewExperienceDetailsFromTitle else nil
 			
@@ -412,13 +389,13 @@ return function()
 		UseJoinUserInExperienceResult.joinExperience()
 	end, DependencyArrayFunction(UseResult1, UseJoinUserInExperienceResult))
 	local UseResult7 = ReactModule.useCallback(function()
-		-- upvalues: UserIdParam (copy), UseGameJoinCardAnalyticsModule (upval), GameJoinCardButtonAction (upval), UniverseId (ref), HomepageCarouselAbsolutePositionParam (copy), FFlagGameJoinCardAnalyticsCardId (upval), UseMemoResult (copy), FFlagGameJoinCardChatEntryPointModule (upval), UseDispatchResult (copy), EnteredChatFromEntryPointFunction (upval), ChatEntryPointNames (upval), UseRoactServiceResult1 (copy), NotificationType (upval)
+		-- upvalues: UserIdParam (copy), UseGameJoinCardAnalyticsModule (upval), GameJoinCardButtonAction (upval), UniverseId (ref), HomepageCarouselAbsolutePositionParam (copy), UseMemoResult (copy), FFlagGameJoinCardChatEntryPointModule (upval), UseDispatchResult (copy), EnteredChatFromEntryPointFunction (upval), ChatEntryPointNames (upval), UseRoactServiceResult1 (copy), NotificationType (upval)
 		if UserIdParam == "" then return end
 		UseGameJoinCardAnalyticsModule.logGameJoinCardButtonEvent(GameJoinCardButtonAction.Chat, {
 			friendId = UserIdParam,
 			universeId = if UniverseId == "" then nil else UniverseId,
 			absolutePosition = HomepageCarouselAbsolutePositionParam,
-			joinGameCardId = if FFlagGameJoinCardAnalyticsCardId then UseMemoResult else nil
+			joinGameCardId = UseMemoResult
 		})
 		
 		if FFlagGameJoinCardChatEntryPointModule then
@@ -440,11 +417,11 @@ return function()
 				telemetry = {
 					universeId = if UniverseId == "" then nil else UniverseId,
 					absolutePosition = HomepageCarouselAbsolutePositionParam,
-					joinGameCardId = if FFlagGameJoinCardAnalyticsCardId then UseMemoResult else nil
+					joinGameCardId = UseMemoResult
 				},
 				presence = {
 					placeId = if UseSignalStateResult and UseSignalStateResult.placeId ~= nil then tostring(UseSignalStateResult.placeId) else nil,
-					rootPlaceId = if FFlagCoplayHistoryGameJoinCard then if UseSignalStateResult and UseSignalStateResult.rootPlaceId ~= nil then tostring(UseSignalStateResult.rootPlaceId) else nil else Text1
+					rootPlaceId = if FFlagCoplayHistoryGameJoinCard then if UseSignalStateResult and UseSignalStateResult.rootPlaceId ~= nil then tostring(UseSignalStateResult.rootPlaceId) else nil else Text
 				},
 				experience = {
 					isLoading = UseJoinUserInExperienceResult.isLoading,

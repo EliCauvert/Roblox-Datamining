@@ -47,10 +47,10 @@ function ChannelBarApp.handleTabSelected(p1, p2, p3, ChannelName, p4)
 	-- upvalues: FFlagExpChatLogGlobalChatTabClickedModule (copy), Analytics (copy), FFlagGlobalTextChatAddPlaySessionFieldModule (copy)
 	if p4 == "UniverseChat" and FFlagExpChatLogGlobalChatTabClickedModule and ChannelName ~= p1.props.selectedTabName then
 		local Copy = table.clone(Analytics.DefaultStandardizedFields)
-		table.insert(Copy, "addPlaceInstanceId")
+		table.insert(Copy, Enum.TelemetryStandardizedField.AddPlaceInstanceId)
 		
 		if FFlagGlobalTextChatAddPlaySessionFieldModule then
-			table.insert(Copy, "addPlaySessionId")
+			table.insert(Copy, Enum.TelemetryStandardizedField.AddPlaySessionId)
 		end
 		Analytics:TelemetryLogEvent(Analytics.ExpChatGlobalChatTabClickedConfig, { channelName = ChannelName }, Copy)
 	end

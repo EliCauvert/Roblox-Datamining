@@ -37,7 +37,7 @@ return function()
 			local StartResult = StartResults[Key]
 			
 			if not StartResult then
-				Default:logRobloxTelemetryEvent(StopwatchTelemetryConfigModule, { Default.StandardizedFields.addOsInfo }, { count = 1, eventName = `FailedOn{p1}{Key}` })
+				Default:logRobloxTelemetryEvent(StopwatchTelemetryConfigModule, { Enum.TelemetryStandardizedField.AddOsInfo }, { count = 1, eventName = `FailedOn{p1}{Key}` })
 				
 				if EventRegisterModuleEntry.mode == EventModesModule.Strict then
 					error(`Cannot {p1} an event that has not been started: {Key}`)
@@ -63,7 +63,7 @@ return function()
 		local StartResult = StartResults[Key]
 		
 		if not StartResult then
-			Default:logRobloxTelemetryEvent(StopwatchTelemetryConfigModule, { Default.StandardizedFields.addOsInfo }, { count = 1, eventName = `FailedOn{v1}{Key}` })
+			Default:logRobloxTelemetryEvent(StopwatchTelemetryConfigModule, { Enum.TelemetryStandardizedField.AddOsInfo }, { count = 1, eventName = `FailedOn{v1}{Key}` })
 			
 			if EventRegisterModuleEntry.mode == EventModesModule.Strict then
 				error(`Cannot {v1} an event that has not been started: {Key}`)
@@ -88,7 +88,7 @@ return function()
 		local StartResult = StartResults[Key]
 		
 		if not StartResult then
-			Default:logRobloxTelemetryEvent(StopwatchTelemetryConfigModule, { Default.StandardizedFields.addOsInfo }, { count = 1, eventName = `FailedOn{v2}{Key}` })
+			Default:logRobloxTelemetryEvent(StopwatchTelemetryConfigModule, { Enum.TelemetryStandardizedField.AddOsInfo }, { count = 1, eventName = `FailedOn{v2}{Key}` })
 			
 			if EventRegisterModuleEntry.mode == EventModesModule.Strict then
 				error(`Cannot {v2} an event that has not been started: {Key}`)
@@ -112,7 +112,7 @@ return function()
 			local StartResult = TimersResult.start(HttpService:GenerateGUID(false), p1)
 			
 			if StartResults[Text] then
-				Default:logRobloxTelemetryEvent(StopwatchTelemetryConfigModule, { Default.StandardizedFields.addOsInfo }, { count = 1, eventName = `FailedOnStart{Text}` })
+				Default:logRobloxTelemetryEvent(StopwatchTelemetryConfigModule, { Enum.TelemetryStandardizedField.AddOsInfo }, { count = 1, eventName = `FailedOnStart{Text}` })
 				
 				if EventRegisterModuleEntry.mode == EventModesModule.Strict then
 					error("Cannot start event twice: " .. Text)

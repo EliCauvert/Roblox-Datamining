@@ -22,12 +22,11 @@ local UseGetConversationFromIdModule = require(AppChat.Hooks.useGetConversationF
 local UseRecordModalSequenceResponseForConversationModule = require(AppChat.Hooks.useRecordModalSequenceResponseForConversation)
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local UseIsChatUserMessagesEnabledModule = require(AppChat.Hooks.useIsChatUserMessagesEnabled)
-local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local FFlagAppChatUseUserProfileHydrationModule = require(AppChat.Flags.FFlagAppChatUseUserProfileHydration)
 local UseIsRobloxSubscriberFunction = UserProfilesModule.Hooks.useIsRobloxSubscriber
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseDispatchFunction (copy), UseGetOneToOneFriendIdFromConversationIdModule (copy), UseChatPagePaddingModule (copy), ReactModule (copy), UseIsChatUserMessagesEnabledModule (copy), UseIsRobloxSubscriberFunction (copy), FFlagEnableBlackbirdCheck (copy), FFlagAppChatUseUserProfileHydrationModule (copy), UseProfileNameModule (copy), UseUserProfilesFetchFunction (copy), UserProfilesModule (copy), UseRecordModalSequenceResponseForConversationModule (copy), UseGetConversationFromIdModule (copy), AppChatNetworkingModule (copy), UseIsGuiInChatVisibleModule (copy), UseSelectorFunction (copy), RoduxNetworkingModule (copy), APIFunction (copy), NewResult (copy), GetUsernameFromIdFunction (copy), GetCombinedNameFromIdFunction (copy), GetThumbnailsForUserIdsModule (copy), FoundationModule (copy), OsaContextCardOneToOneModule (copy), DataStatus (copy)
+	-- upvalues: UseDispatchFunction (copy), UseGetOneToOneFriendIdFromConversationIdModule (copy), UseChatPagePaddingModule (copy), ReactModule (copy), UseIsChatUserMessagesEnabledModule (copy), UseIsRobloxSubscriberFunction (copy), FFlagAppChatUseUserProfileHydrationModule (copy), UseProfileNameModule (copy), UseUserProfilesFetchFunction (copy), UserProfilesModule (copy), UseRecordModalSequenceResponseForConversationModule (copy), UseGetConversationFromIdModule (copy), AppChatNetworkingModule (copy), UseIsGuiInChatVisibleModule (copy), UseSelectorFunction (copy), RoduxNetworkingModule (copy), APIFunction (copy), NewResult (copy), GetUsernameFromIdFunction (copy), GetCombinedNameFromIdFunction (copy), GetThumbnailsForUserIdsModule (copy), FoundationModule (copy), OsaContextCardOneToOneModule (copy), DataStatus (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseGetOneToOneFriendIdFromConversationIdModuleResult = UseGetOneToOneFriendIdFromConversationIdModule(p1.conversationId) or ""
 	local UseChatPagePaddingModuleResult = UseChatPagePaddingModule()
@@ -42,7 +41,7 @@ return ReactModule.memo(function(p1)
 		UseChatPagePaddingModuleResult.right
 	})
 	local UseIsChatUserMessagesEnabledModuleResult = UseIsChatUserMessagesEnabledModule()
-	local UseIsRobloxSubscriberResult = UseIsRobloxSubscriberFunction(if FFlagEnableBlackbirdCheck and UseGetOneToOneFriendIdFromConversationIdModuleResult ~= "" then UseGetOneToOneFriendIdFromConversationIdModuleResult else nil)
+	local UseIsRobloxSubscriberResult = UseIsRobloxSubscriberFunction(if UseGetOneToOneFriendIdFromConversationIdModuleResult == "" then nil else UseGetOneToOneFriendIdFromConversationIdModuleResult)
 	local v1 = nil
 	local v2 = nil
 	
@@ -122,7 +121,7 @@ return ReactModule.memo(function(p1)
 			isChatUserMessagesEnabled = UseIsChatUserMessagesEnabledModuleResult,
 			ref = UseRefResult,
 			userId = UseGetOneToOneFriendIdFromConversationIdModuleResult,
-			isRobloxSubscriber = if FFlagEnableBlackbirdCheck then UseIsRobloxSubscriberResult else nil
+			isRobloxSubscriber = UseIsRobloxSubscriberResult
 		})
 	})
 end)

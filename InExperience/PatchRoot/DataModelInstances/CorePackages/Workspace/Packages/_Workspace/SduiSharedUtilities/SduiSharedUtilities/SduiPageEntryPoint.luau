@@ -31,15 +31,15 @@ local UseDataUpdatedTimestampModule = require(SduiSharedUtilities.hooks.useDataU
 local UiStatus = require(SduiSharedUtilities.SduiIntegrationTypes).UiStatus
 local SnackbarDEPRECATED = FoundationModule.Snackbar_DEPRECATED
 local FFlagLuaAppSduiPageEntryPointSnackbar = require(Parent.SharedFlags).FFlagLuaAppSduiPageEntryPointSnackbar
+local FFlagSduiPageEntrySnackbarStyleLink = require(Parent.SharedFlags).FFlagSduiPageEntrySnackbarStyleLink
 local FFlagSduiPageEntryUseSharedHooks = require(Parent.SharedFlags).FFlagSduiPageEntryUseSharedHooks
 local FFlagLuaAppMediaGalleryGamepadSupport = require(Parent.SharedFlags).FFlagLuaAppMediaGalleryGamepadSupport
-local FFlagSduiPageEntryPointResolvedSlot = require(Parent.SharedFlags).FFlagSduiPageEntryPointResolvedSlot
 local FFlagSduiVerticalFeedScrollTelemetry = require(Parent.SharedFlags).FFlagSduiVerticalFeedScrollTelemetry
 local FFlagSduiImageShare = require(Parent.SharedFlags).FFlagSduiImageShare
 local PageEntryImageShareModule = require(SduiSharedUtilities.ImageShare.PageEntryImageShare)
 
 local function SduiPageEntryPoint(p1, p2)
-	-- upvalues: UseTokensFunction (copy), UseDispatchFunction (copy), FFlagSduiPageEntryUseSharedHooks (copy), UseComponentConfigModule (copy), ReactModule (copy), GetSduiApiStoreModule (copy), SignalsReactModule (copy), UseUiStatusModule (copy), UiStatus (copy), FFlagSduiPageEntryPointResolvedSlot (copy), UseComponentLifecycleTimingModule (copy), UseLocalAnalyticsDataModule (copy), UseStatefulRefModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), ReactFocusNavigationModule (copy), UseCloseWithBackButtonFunction (copy), FFlagLuaAppSduiPageEntryPointSnackbar (copy), UsePageEntrySnackbarModule (copy), UseDataUpdatedTimestampModule (copy), UseCreateClientBindingSduiContextModule (copy), GetSduiComponentWrapperFunction (copy), FFlagLuaAppMediaGalleryGamepadSupport (copy), FFlagSduiVerticalFeedScrollTelemetry (copy), SduiPageNavigationHeaderModule (copy), CompositionTags (copy), NavButtonType (copy), FoundationModule (copy), Loading (copy), SduiPageErrorStateModule (copy), FFlagSduiImageShare (copy), PageEntryImageShareModule (copy), ReactRobloxModule (copy), SnackbarDEPRECATED (copy), CoreGui (copy)
+	-- upvalues: UseTokensFunction (copy), UseDispatchFunction (copy), FFlagSduiPageEntryUseSharedHooks (copy), UseComponentConfigModule (copy), ReactModule (copy), GetSduiApiStoreModule (copy), SignalsReactModule (copy), UseUiStatusModule (copy), UiStatus (copy), UseComponentLifecycleTimingModule (copy), UseLocalAnalyticsDataModule (copy), UseStatefulRefModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), ReactFocusNavigationModule (copy), UseCloseWithBackButtonFunction (copy), FFlagLuaAppSduiPageEntryPointSnackbar (copy), UsePageEntrySnackbarModule (copy), FFlagSduiPageEntrySnackbarStyleLink (copy), FoundationModule (copy), UseDataUpdatedTimestampModule (copy), UseCreateClientBindingSduiContextModule (copy), GetSduiComponentWrapperFunction (copy), FFlagLuaAppMediaGalleryGamepadSupport (copy), FFlagSduiVerticalFeedScrollTelemetry (copy), SduiPageNavigationHeaderModule (copy), CompositionTags (copy), NavButtonType (copy), Loading (copy), SduiPageErrorStateModule (copy), FFlagSduiImageShare (copy), PageEntryImageShareModule (copy), ReactRobloxModule (copy), SnackbarDEPRECATED (copy), CoreGui (copy)
 	local AppPage = p1.appPage
 	local ConfigKey = p1.configKey or AppPage
 	local SduiPageEntryPointName: string = `SduiPageEntryPoint-{ConfigKey}`
@@ -58,10 +58,10 @@ local function SduiPageEntryPoint(p1, p2)
 	local UseUiStatusModuleResult = UseUiStatusModule(ConfigKey)
 	local IsUseUiStatusModuleResultMatch = UseUiStatusModuleResult == UiStatus.Loading
 	local IsUseUiStatusModuleResultMatch1 = UseUiStatusModuleResult == UiStatus.Error
-	local NoIsUseUiStatusModuleResultMatch1: boolean = FFlagSduiPageEntryPointResolvedSlot and (p1.resolvedSlot ~= nil and (not IsUseUiStatusModuleResultMatch and not IsUseUiStatusModuleResultMatch1))
+	local NoIsUseUiStatusModuleResultMatch1: boolean = p1.resolvedSlot ~= nil and (not IsUseUiStatusModuleResultMatch and not IsUseUiStatusModuleResultMatch1)
 	
 	if FFlagSduiPageEntryUseSharedHooks then
-		UseComponentLifecycleTimingModule(PageTimer, typeof(UseComponentConfigModuleResult) == "table" or FFlagSduiPageEntryPointResolvedSlot and NoIsUseUiStatusModuleResultMatch1)
+		UseComponentLifecycleTimingModule(PageTimer, typeof(UseComponentConfigModuleResult) == "table" or NoIsUseUiStatusModuleResultMatch1)
 	else
 		ReactModule.useEffect(function()
 			-- upvalues: PageTimer (copy)
@@ -70,14 +70,14 @@ local function SduiPageEntryPoint(p1, p2)
 			end
 		end, { PageTimer })
 		ReactModule.useEffect(function()
-			-- upvalues: PageTimer (copy), UseComponentConfigModuleResult (ref), FFlagSduiPageEntryPointResolvedSlot (upval), NoIsUseUiStatusModuleResultMatch1 (copy)
-			if PageTimer and (UseComponentConfigModuleResult or FFlagSduiPageEntryPointResolvedSlot and NoIsUseUiStatusModuleResultMatch1) then
+			-- upvalues: PageTimer (copy), UseComponentConfigModuleResult (ref), NoIsUseUiStatusModuleResultMatch1 (copy)
+			if PageTimer and (UseComponentConfigModuleResult or NoIsUseUiStatusModuleResultMatch1) then
 				PageTimer.logComponentReady()
 			end
 		end, {
 			PageTimer,
 			UseComponentConfigModuleResult,
-			if FFlagSduiPageEntryPointResolvedSlot then NoIsUseUiStatusModuleResultMatch1 else nil
+			NoIsUseUiStatusModuleResultMatch1
 		})
 	end
 	local UseLocalAnalyticsDataModuleResult = if FFlagSduiPageEntryUseSharedHooks then UseLocalAnalyticsDataModule(ConfigKey, AppPage, p1.additionalAnalyticsData) else ReactModule.useMemo(function()
@@ -111,6 +111,7 @@ local function SduiPageEntryPoint(p1, p2)
 	local _, UseMostRecentOrDefaultFocusBehaviorResult2 = ReactFocusNavigationModule.useMostRecentOrDefaultFocusBehavior(UseStatefulRefModuleResult2)
 	local UseCloseWithBackButtonResult = UseCloseWithBackButtonFunction(UseMostRecentOrDefaultFocusBehaviorResult2, UseResult)
 	local UsePageEntrySnackbarModuleResult = if FFlagLuaAppSduiPageEntryPointSnackbar then UsePageEntrySnackbarModule(ConfigKey) else nil
+	local UseStyleSheetResult = if FFlagSduiPageEntrySnackbarStyleLink then FoundationModule.Hooks.useStyleSheet() else nil
 	local UseDataUpdatedTimestampModuleResult = UseDataUpdatedTimestampModule(ConfigKey, p1.identifier)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseCreateClientBindingSduiContextModuleResult = UseCreateClientBindingSduiContextModule(AppPage, UseStateResult, nil, UseDataUpdatedTimestampModuleResult, ConfigKey, nil, p1.routeName, p1.scrollAway, p1.videoPlaybackContext)
@@ -183,7 +184,7 @@ local function SduiPageEntryPoint(p1, p2)
 			ref = UseStateResult2
 		}, {
 			UIFlexItem = if HasScrollingFrameRef then nil else ReactModule.createElement("UIFlexItem", { FlexMode = Enum.UIFlexMode.Fill }),
-			Content = if NoUseStatefulRefModuleResult then nil elseif FFlagSduiPageEntryPointResolvedSlot and p1.resolvedSlot then p1.resolvedSlot else UseMemoResult
+			Content = if NoUseStatefulRefModuleResult then nil elseif p1.resolvedSlot then p1.resolvedSlot else UseMemoResult
 		}),
 		PageEntryImageShare = if FFlagSduiImageShare then ReactModule.createElement(PageEntryImageShareModule, { configKey = ConfigKey, appPage = AppPage }) else nil,
 		SnackbarPortal = if UsePageEntrySnackbarModuleResult and UsePageEntrySnackbarModuleResult.snackbarConfig then ReactRobloxModule.createPortal({
@@ -192,6 +193,7 @@ local function SduiPageEntryPoint(p1, p2)
 				DisplayOrder = p1.snackbarPortalLayoutOrder,
 				ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 			}, {
+				StyleLink = if FFlagSduiPageEntrySnackbarStyleLink then ReactModule.createElement("StyleLink", { StyleSheet = UseStyleSheetResult }) else nil,
 				Snackbar = ReactModule.createElement(SnackbarDEPRECATED, {
 					title = UsePageEntrySnackbarModuleResult.snackbarConfig.title,
 					icon = UsePageEntrySnackbarModuleResult.snackbarConfig.icon,

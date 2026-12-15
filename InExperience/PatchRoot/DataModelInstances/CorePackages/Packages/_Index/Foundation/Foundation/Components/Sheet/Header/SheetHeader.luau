@@ -4,12 +4,16 @@ local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local Sheet = script:FindFirstAncestor("Sheet")
 local SheetContextModule = require(Sheet.SheetContext)
 local SheetTypeModule = require(Sheet.SheetType)
+local ActionAffordanceModule = require(Foundation.Components.ActionAffordance)
+local ActionAffordanceActionModule = require(Foundation.Enums.ActionAffordanceAction)
+local ActionAffordanceVariantModule = require(Foundation.Enums.ActionAffordanceVariant)
 local CloseAffordanceModule = require(Foundation.Components.CloseAffordance)
 local CloseAffordanceVariantModule = require(Foundation.Enums.CloseAffordanceVariant)
+local FlagsModule = require(Foundation.Utility.Flags)
 local ViewModule = require(Foundation.Components.View)
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: UseTokensModule (copy), ReactModule (copy), SheetContextModule (copy), SheetTypeModule (copy), ViewModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy)
+	-- upvalues: UseTokensModule (copy), ReactModule (copy), SheetContextModule (copy), SheetTypeModule (copy), ViewModule (copy), FlagsModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseContextResult = ReactModule.useContext(SheetContextModule)
 	local InnerScrollY = UseContextResult.innerScrollY
@@ -46,7 +50,15 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				LayoutOrder = 1,
 				tag = "row items-center shrink gap-small size-full-0 auto-y"
 			}, p1.children),
-			CloseAffordance = if if p1.hasCloseAffordance == nil then not IsSheetTypeMatch else p1.hasCloseAffordance then ReactModule.createElement(CloseAffordanceModule, {
+			CloseAffordance = if if p1.hasCloseAffordance == nil then not IsSheetTypeMatch else p1.hasCloseAffordance then if FlagsModule.FoundationDeprecateCloseAffordance then ReactModule.createElement(ActionAffordanceModule, {
+				LayoutOrder = 2,
+				onActivated = CloseSheet,
+				action = ActionAffordanceActionModule.Dismiss,
+				ref = CloseAffordanceRef,
+				NextSelectionDown = ContentStartRef,
+				variant = if HasFullBleed then ActionAffordanceVariantModule.OverMedia else ActionAffordanceVariantModule.Utility,
+				testId = `{TestId}--header--close-affordance`
+			}) else ReactModule.createElement(CloseAffordanceModule, {
 				LayoutOrder = 2,
 				onActivated = CloseSheet,
 				ref = CloseAffordanceRef,

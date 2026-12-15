@@ -19,6 +19,8 @@ local GetConversationMessageListStoreModule = require(AppChat.Stores.GetConversa
 local FFlagAppChatCoalesceSendMessageWritesModule = require(AppChat.Flags.FFlagAppChatCoalesceSendMessageWrites)
 local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
 local FFlagAppChatMessageTTIMilestonesModule = require(AppChat.Flags.FFlagAppChatMessageTTIMilestones)
+local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
+local GetConversationStoreModule = if FFlagAppChatUseSignalsForConversationsModule then require(AppChat.Stores.GetConversationStore) else nil
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local Count = 0
 local NewResult = require(AppChat.Logger):new(script.Name)
@@ -43,9 +45,9 @@ function self.new(p1, ConversationId, ReplyingToMessage)
 end
 
 function self:onBeforeSendingMessage(p1)
-	-- upvalues: NewResult (copy), GetDeepValue2Module (copy), MessageModelModule (copy), Immutable (copy), Count (ref), _DateTime (copy), SendingMessageModule (copy)
+	-- upvalues: NewResult (copy), FFlagAppChatUseSignalsForConversationsModule (copy), GetConversationStoreModule (copy), GetDeepValue2Module (copy), MessageModelModule (copy), Immutable (copy), Count (ref), _DateTime (copy), SendingMessageModule (copy)
 	NewResult:trace("onBeforeSendingMessage conversationId: {} messageSendingId: {}, replyingToId: {}", self.conversationId, self.messageSendingId, if self.replyingToMessage then self.replyingToMessage.id else nil)
-	local DeepValue2Module = GetDeepValue2Module(p1:getState(), `ChatAppReducer.Conversations.{self.conversationId}`)
+	local Conversation = if FFlagAppChatUseSignalsForConversationsModule then GetConversationStoreModule(false).getConversation(self.conversationId, false) else GetDeepValue2Module(p1:getState(), `ChatAppReducer.Conversations.{self.conversationId}`)
 	Count += 1
 	local Sending = MessageModelModule.newSending(Immutable.JoinDictionaries({
 		id = self.messageSendingId,
@@ -53,7 +55,7 @@ function self:onBeforeSendingMessage(p1)
 		conversationId = self.conversationId,
 		repliesTo = self.replyingToMessage,
 		sent = _DateTime.now(),
-		moderationType = DeepValue2Module and DeepValue2Module.moderationType
+		moderationType = Conversation and Conversation.moderationType
 	}, self:sendingMessagePayload()))
 	self.sendingMessageStableKey = Sending.stableKey
 	assert(Sending, "Failed to create sending message placeholder")

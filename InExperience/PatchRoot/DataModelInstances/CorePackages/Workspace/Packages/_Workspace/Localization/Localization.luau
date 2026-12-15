@@ -11,5 +11,6 @@
 	withLocalization = require(script.withLocalization),
 	abbreviateCount = require(script.abbreviateCount),
 	Logger = require(script.Logger),
-	Hooks = require(script.Hooks)
+	Hooks = require(script.Hooks),
+	["jest.config"] = script["jest.config"]
 }

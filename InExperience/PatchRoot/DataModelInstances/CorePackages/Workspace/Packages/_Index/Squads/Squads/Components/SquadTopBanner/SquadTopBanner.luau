@@ -19,7 +19,7 @@ local SquadExternalContractContext = require(Parent.SquadsCore.SquadExternalCont
 local UseCurrentSquadParentChannelIdFunction = require(Parent.SquadsCore.Hooks).useCurrentSquadParentChannelId
 local UseTokensFunction = Foundation.Hooks.useTokens
 local View = Foundation.View
-local FFlagDebugAppChatEnableDomLocators = SharedFlags.FFlagDebugAppChatEnableDomLocators
+local FFlagDebugAppChatEnableDomLocators = SharedFlags.FFlagDebugAppChatEnableDomLocators or SharedFlags.FFlagLuaAppAddTestIdsForArrow
 local GetFFlagEnableCrossExpVoiceFunction = SharedFlags.GetFFlagEnableCrossExpVoice
 local UseLastActiveParticipant = if GetFFlagEnableCrossExpVoiceFunction() then require(Parent.CrossExperienceVoice).Hooks.useLastActiveParticipant else nil
 

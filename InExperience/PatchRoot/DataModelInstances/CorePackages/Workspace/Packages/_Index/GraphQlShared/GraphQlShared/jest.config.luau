@@ -1,7 +1,7 @@
 ﻿local JestConfigsModule = require(script.Parent.Parent.Dev.JestConfigs)
 
 return {
-	displayName = "GraphQlSharedJest3",
+	displayName = "GraphQlShared",
 	testMatch = { "**/*.test" },
 	setupFilesAfterEnv = {
 		JestConfigsModule.setupFiles.UIBloxInitializer,

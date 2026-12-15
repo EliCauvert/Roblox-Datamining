@@ -1,12 +1,9 @@
-﻿local FFlagUFRAppealsAndModNoteFixModule = require(script.Parent.Parent.Flags.FFlagUFRAppealsAndModNoteFix)
-
-return function(p1)
-	-- upvalues: FFlagUFRAppealsAndModNoteFixModule (copy)
+﻿return function(p1)
 	local _DateTime = if p1.beginDate and p1.beginDate ~= "" then DateTime.fromIsoDate(p1.beginDate) else nil
 	local _DateTime1 = if p1.endDate and p1.endDate ~= "" then DateTime.fromIsoDate(p1.endDate) else nil
 	
 	if _DateTime and _DateTime1 then
-		local IsUnixTimestampAbove = _DateTime1.UnixTimestamp - _DateTime.UnixTimestamp > 1800 or FFlagUFRAppealsAndModNoteFixModule and p1.acknowledgeable
+		local IsUnixTimestampAbove = _DateTime1.UnixTimestamp - _DateTime.UnixTimestamp > 1800 or p1.acknowledgeable
 		
 		return {
 			isAppealable = IsUnixTimestampAbove or p1.onAppeal ~= nil,

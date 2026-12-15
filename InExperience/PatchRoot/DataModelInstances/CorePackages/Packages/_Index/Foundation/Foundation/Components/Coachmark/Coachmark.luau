@@ -3,6 +3,9 @@ local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
 local ConstantsModule = require(Foundation.Constants)
+local ActionAffordanceModule = require(Foundation.Components.ActionAffordance)
+local ActionAffordanceActionModule = require(Foundation.Enums.ActionAffordanceAction)
+local ActionAffordanceVariantModule = require(Foundation.Enums.ActionAffordanceVariant)
 local ButtonModule = require(Foundation.Components.Button)
 local ButtonGroupModule = require(Foundation.Components.ButtonGroup)
 local CloseAffordanceModule = require(Foundation.Components.CloseAffordance)
@@ -40,15 +43,12 @@ local function _(Current, Total)
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseScaledValueModule (copy), FlagsModule (copy), ConstantsModule (copy), ReactModule (copy), LoggerModule (copy), InputSizeModule (copy), FillBehaviorModule (copy), DashModule (copy), ButtonModule (copy), PopoverModule (copy), WithCommonPropsModule (copy), RadiusModule (copy), PresentationContextModule (copy), config1 (copy), ViewModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), TextModule (copy), TranslatorModule (copy), ButtonGroupModule (copy), OrientationModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseScaledValueModule (copy), FlagsModule (copy), ConstantsModule (copy), ReactModule (copy), LoggerModule (copy), InputSizeModule (copy), FillBehaviorModule (copy), DashModule (copy), ButtonModule (copy), PopoverModule (copy), WithCommonPropsModule (copy), RadiusModule (copy), PresentationContextModule (copy), config1 (copy), ViewModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), TextModule (copy), TranslatorModule (copy), ButtonGroupModule (copy), OrientationModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseScaledValueModuleResult = UseScaledValueModule(if FlagsModule.FoundationEducationalTooltipRefresh then ConstantsModule.TOOLTIP_MAX_WIDTH else 320)
 	local UseScaledValueModuleResult1 = UseScaledValueModule(240)
-	local UseScaledValueModuleResult2 = if FlagsModule.FoundationEducationalTooltipMinMediaWidth then if WithDefaultsModuleResult.media then UseScaledValueModuleResult1 else UseTokensModuleResult.Size.Size_3000 else UseScaledValueModuleResult1
-	local Config = if FlagsModule.FoundationEducationalTooltipMinMediaWidth then nil elseif WithDefaultsModuleResult.onClose then {
-		MaxSize = Vector2.new(UseScaledValueModuleResult - UseTokensModuleResult.Size.Size_1200, 1e999)
-	} else nil
+	local UseScaledValueModuleResult2 = if WithDefaultsModuleResult.media then UseScaledValueModuleResult1 else UseTokensModuleResult.Size.Size_3000
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: WithDefaultsModuleResult (copy), FlagsModule (upval), LoggerModule (upval), InputSizeModule (upval), FillBehaviorModule (upval), DashModule (upval), ReactModule (upval), ButtonModule (upval)
 		local Elements = {}
@@ -78,7 +78,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		WithDefaultsModuleResult.actions,
 		WithDefaultsModuleResult.testId
 	})
-	local NoMedia = if FlagsModule.FoundationEducationalTooltipMinMediaWidth then WithDefaultsModuleResult.onClose and not WithDefaultsModuleResult.media else nil
+	local NoMedia: boolean = WithDefaultsModuleResult.onClose and not WithDefaultsModuleResult.media
 	local NoActions: boolean = if FlagsModule.FoundationEducationalTooltipBodyOnlyContentLayout and WithDefaultsModuleResult.title == "" then WithDefaultsModuleResult.text ~= nil and (WithDefaultsModuleResult.text ~= "" and (WithDefaultsModuleResult.media == nil and WithDefaultsModuleResult.steps == nil and (WithDefaultsModuleResult.actions == nil or #WithDefaultsModuleResult.actions == 0))) else false
 	
 	return ReactModule.createElement(PopoverModule.Root, {
@@ -109,7 +109,16 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			}
 		}, {
 			CloseAffordanceContainer = if WithDefaultsModuleResult.onClose then ReactModule.createElement("Folder", {}, {
-				CloseAffordance = ReactModule.createElement(CloseAffordanceModule, {
+				CloseAffordance = if FlagsModule.FoundationDeprecateCloseAffordance then ReactModule.createElement(ActionAffordanceModule, {
+					ZIndex = 2,
+					onActivated = WithDefaultsModuleResult.onClose,
+					action = ActionAffordanceActionModule.Dismiss,
+					size = InputSizeModule.Small,
+					variant = ActionAffordanceVariantModule.Utility,
+					Position = UDim2.new(1, -UseTokensModuleResult.Padding.Small, 0, UseTokensModuleResult.Padding.Small),
+					AnchorPoint = Vector2.new(1, 0),
+					testId = `{WithDefaultsModuleResult.testId}--close-affordance`
+				}) else ReactModule.createElement(CloseAffordanceModule, {
 					ZIndex = 2,
 					onActivated = WithDefaultsModuleResult.onClose,
 					size = InputSizeModule.Small,
@@ -122,17 +131,17 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			Media = if WithDefaultsModuleResult.media then ReactModule.createElement(ViewModule, { LayoutOrder = 1, tag = "size-full-0 auto-y" }, WithDefaultsModuleResult.media) else nil,
 			ContentSection = ReactModule.createElement(ViewModule, {
 				LayoutOrder = 2,
-				tag = if FlagsModule.FoundationEducationalTooltipMinMediaWidth then {
+				tag = {
 					[if FlagsModule.FoundationEducationalTooltipRefresh then "col auto-xy" else "col gap-xsmall auto-xy"] = not FlagsModule.FoundationEducationalTooltipBodyOnlyContentLayout or not NoActions,
 					["col align-y-center auto-xy"] = if FlagsModule.FoundationEducationalTooltipBodyOnlyContentLayout then NoActions else false,
 					[if FlagsModule.FoundationEducationalTooltipRefresh then "padding-medium" else "padding-x-medium padding-bottom-xsmall padding-top-medium"] = not NoMedia and not NoActions
-				} elseif FlagsModule.FoundationEducationalTooltipRefresh then "col auto-xy padding-medium" else "col gap-xsmall auto-xy padding-x-medium padding-bottom-xsmall padding-top-medium",
+				},
 				padding = if NoActions then {
 					top = UDim.new(0, UseTokensModuleResult.Padding.Small),
 					bottom = UDim.new(0, UseTokensModuleResult.Padding.Small),
 					left = UDim.new(0, UseTokensModuleResult.Padding.Medium),
 					right = UDim.new(0, if NoMedia then UseTokensModuleResult.Size.Size_1200 else UseTokensModuleResult.Padding.Medium)
-				} elseif FlagsModule.FoundationEducationalTooltipMinMediaWidth and NoMedia then {
+				} elseif NoMedia then {
 					top = UDim.new(0, UseTokensModuleResult.Padding.Medium),
 					bottom = UDim.new(0, if FlagsModule.FoundationEducationalTooltipRefresh then UseTokensModuleResult.Padding.Medium else UseTokensModuleResult.Padding.XSmall),
 					left = UDim.new(0, UseTokensModuleResult.Padding.Medium),
@@ -149,21 +158,19 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 						total = WithDefaultsModuleResult.steps.total
 					}),
 					tag = if FlagsModule.FoundationEducationalTooltipRefresh then "auto-xy text-caption-medium text-align-x-left text-truncate-end content-inverse-default" else "auto-xy text-label-small text-align-x-left text-truncate-end content-inverse-default",
-					sizeConstraint = if FlagsModule.FoundationEducationalTooltipMinMediaWidth then nil else Config,
 					testId = `{WithDefaultsModuleResult.testId}--step-indicator`
 				}) else nil,
 				Header = if WithDefaultsModuleResult.title == "" then nil else ReactModule.createElement(TextModule, {
 					LayoutOrder = 2,
 					tag = "auto-xy text-title-large text-align-x-left text-truncate-split content-inverse-emphasis",
 					Text = WithDefaultsModuleResult.title,
-					sizeConstraint = if FlagsModule.FoundationEducationalTooltipMinMediaWidth then nil else Config,
 					testId = `{WithDefaultsModuleResult.testId}--header`
 				}),
 				Text = if WithDefaultsModuleResult.text and WithDefaultsModuleResult.text ~= "" then ReactModule.createElement(TextModule, {
 					LayoutOrder = 3,
+					tag = "auto-xy text-body-medium text-wrap text-align-x-left content-inverse-default",
 					Text = WithDefaultsModuleResult.text,
-					tag = if FlagsModule.FoundationEducationalTooltipMinMediaWidth then "auto-xy text-body-medium text-wrap text-align-x-left content-inverse-default" else "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-inverse-default",
-					padding = if FlagsModule.FoundationEducationalTooltipRefresh then if FlagsModule.FoundationEducationalTooltipMinMediaWidth then if WithDefaultsModuleResult.title == "" then nil else { top = UDim.new(0, UseTokensModuleResult.Size.Size_100) } else { top = UDim.new(0, UseTokensModuleResult.Size.Size_100) } else nil,
+					padding = if FlagsModule.FoundationEducationalTooltipRefresh then if WithDefaultsModuleResult.title == "" then nil else { top = UDim.new(0, UseTokensModuleResult.Size.Size_100) } else nil,
 					testId = `{WithDefaultsModuleResult.testId}--text`
 				}) else nil
 			}),

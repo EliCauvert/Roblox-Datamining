@@ -10,14 +10,12 @@ local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local GetRbxthumbWithTypeSizeAndOptionsFunction = require(Parent.UserLib).Utils.getRbxthumbWithTypeSizeAndOptions
 local Constants = require(Parent.UserLib).Utils.Constants
 local RealtimeDeliveryModule = require(Parent.RealtimeDelivery)
-local NetworkingPresenceModule = require(SquadsCore.Http.NetworkingPresence)
 local ConstantsModule = require(SquadsCore.Common.Constants)
 local CryoModule = require(Parent.Cryo)
 local SquadRegroupExperimentation = require(Parent.SocialExperiments).SquadRegroupExperimentation
 local SquadExperienceInviteSourceModule = require(SquadsCore.Enums.SquadExperienceInviteSource)
 local SquadToastActionsAndStatesModule = require(SquadsCore.Enums.SquadToastActionsAndStates)
 local EventNamesModule = require(SquadsCore.Analytics.EventNames)
-local PresenceType = require(SquadsCore.Http.RoduxPresence).Enums.PresenceType
 local SquadRegroupEntryPointModule = require(SquadsCore.Enums.SquadRegroupEntryPoint)
 local SquadExternalContractContextModule = require(SquadsCore.Components.SquadExternalContractProvider.SquadExternalContractContext)
 local RegroupPromptNotificationStateModule = require(SquadsCore.Utils.RegroupPromptNotificationState)
@@ -28,18 +26,17 @@ local GetSquadExperienceInviteStoreModule = require(SquadsCore.Stores.GetSquadEx
 local GuiService = game:GetService("GuiService")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local SquadRegroupPromptDebounceTimeMs = game:DefineFastInt("SquadRegroupPromptDebounceTimeMs", 20000)
-local FFlagSquadsPresenceStoreMigrationModule = require(SquadsCore.Flags.FFlagSquadsPresenceStoreMigration)
 local FFlagUseSignalsForSquadExperienceInvite = require(Parent.SharedFlags).FFlagUseSignalsForSquadExperienceInvite
-local DataHydrationModule = if FFlagSquadsPresenceStoreMigrationModule then require(Parent.DataHydration) else nil
-local SignalsModule = if FFlagSquadsPresenceStoreMigrationModule then require(Parent.Signals) else nil
-local SignalsReactModule = if FFlagSquadsPresenceStoreMigrationModule then require(Parent.SignalsReact) else nil
-local GetResult = if FFlagSquadsPresenceStoreMigrationModule then DataHydrationModule.Presence.PresenceStore.get() else nil
-local NormalizePresenceRawData = if FFlagSquadsPresenceStoreMigrationModule then DataHydrationModule.Presence.normalizePresenceRawData else nil
-local PresenceType1 = if FFlagSquadsPresenceStoreMigrationModule then DataHydrationModule.Presence.PresenceEnums.PresenceType else nil
-local UseSignalState = if FFlagSquadsPresenceStoreMigrationModule then SignalsReactModule.useSignalState else nil
+local DataHydrationModule = require(Parent.DataHydration)
+local SignalsModule = require(Parent.Signals)
+local SignalsReactModule = require(Parent.SignalsReact)
+local GetResult = DataHydrationModule.Presence.PresenceStore.get()
+local NormalizePresenceRawDataFunction = DataHydrationModule.Presence.normalizePresenceRawData
+local PresenceType = DataHydrationModule.Presence.PresenceEnums.PresenceType
+local UseSignalStateFunction = SignalsReactModule.useSignalState
 
 return function(p1)
-	-- upvalues: ReactModule (copy), SquadExternalContractContextModule (copy), UseLocalizationFunction (copy), UseDispatchFunction (copy), UseLocalUserIdFunction (copy), CryoModule (copy), FFlagSquadsPresenceStoreMigrationModule (copy), SignalsModule (copy), GetResult (copy), UseSignalState (copy), NetworkingPresenceModule (copy), PresenceType (copy), LoggerModule (copy), SerializeTableModule (copy), FFlagUseSignalsForSquadExperienceInvite (copy), UseSelectorFunction (copy), SquadRegroupPromptDebounceTimeMs (copy), DashModule (copy), GetSquadExperienceInviteStoreModule (copy), PresenceType1 (copy), SquadRegroupExperimentation (copy), GuiService (copy), EventNamesModule (copy), RbxAnalyticsService (copy), SquadToastActionsAndStatesModule (copy), SquadRegroupEntryPointModule (copy), RegroupPromptNotificationStateModule (copy), SquadExperienceInviteSourceModule (copy), SetRegroupPromptShownModule (copy), RealtimeDeliveryModule (copy), ConstantsModule (copy), NormalizePresenceRawData (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy)
+	-- upvalues: ReactModule (copy), SquadExternalContractContextModule (copy), UseLocalizationFunction (copy), UseDispatchFunction (copy), UseLocalUserIdFunction (copy), CryoModule (copy), SignalsModule (copy), GetResult (copy), UseSignalStateFunction (copy), FFlagUseSignalsForSquadExperienceInvite (copy), UseSelectorFunction (copy), SquadRegroupPromptDebounceTimeMs (copy), DashModule (copy), GetSquadExperienceInviteStoreModule (copy), PresenceType (copy), SquadRegroupExperimentation (copy), GuiService (copy), EventNamesModule (copy), RbxAnalyticsService (copy), SquadToastActionsAndStatesModule (copy), SquadRegroupEntryPointModule (copy), RegroupPromptNotificationStateModule (copy), LoggerModule (copy), SerializeTableModule (copy), SquadExperienceInviteSourceModule (copy), SetRegroupPromptShownModule (copy), RealtimeDeliveryModule (copy), ConstantsModule (copy), NormalizePresenceRawDataFunction (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (copy), Constants (copy)
 	local UseContextResult = ReactModule.useContext(SquadExternalContractContextModule)
 	local UseLocalizationResult = UseLocalizationFunction({
 		RegroupPromptTitle = "Notifications.SquadRegroupPrompt.ToastLabel.ContinuePlayingTogether",
@@ -65,7 +62,7 @@ return function(p1)
 		end
 		return t
 	end, { p1.currentSquadMembers })
-	local UseMemoResult2 = if FFlagSquadsPresenceStoreMigrationModule then ReactModule.useMemo(function()
+	local UseSignalStateResult = UseSignalStateFunction((ReactModule.useMemo(function()
 		-- upvalues: SignalsModule (upval), UseMemoResult (copy), GetResult (upval)
 		return SignalsModule.createComputed(function(p2)
 			-- upvalues: UseMemoResult (upval), GetResult (upval)
@@ -77,40 +74,9 @@ return function(p1)
 			end
 			return DataResults
 		end)
-	end, { UseMemoResult }) else nil
-	local UseSignalStateResult = nil
-	local Callback = nil
-	
-	if FFlagSquadsPresenceStoreMigrationModule then
-		UseSignalStateResult = UseSignalState(UseMemoResult2)
-	else
-		UseSignalStateResult, Callback = ReactModule.useState({})
-	end
+	end, { UseMemoResult })))
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: FFlagSquadsPresenceStoreMigrationModule (upval), UseMemoResult (copy), GetResult (upval), UseDispatchResult (copy), NetworkingPresenceModule (upval), CryoModule (upval), PresenceType (upval), Callback (ref), LoggerModule (upval), SerializeTableModule (upval)
-		if not FFlagSquadsPresenceStoreMigrationModule then
-			UseDispatchResult(NetworkingPresenceModule.GetPresencesFromUserIds.API(UseMemoResult)):andThen(function(Result)
-				-- upvalues: CryoModule (upval), PresenceType (upval), Callback (upval)
-				local JoinResults = {}
-				
-				for _, value in pairs(Result and Result.responseBody and Result.responseBody.userPresences or {}) do
-					if value.userId and value.userPresenceType then
-						JoinResults[tostring(value.userId)] = CryoModule.Dictionary.join(value, {
-							userPresenceType = PresenceType.fromRawValue(value.userPresenceType)
-						})
-					end
-				end
-				Callback(function(p2)
-					-- upvalues: CryoModule (upval), JoinResults (copy)
-					return CryoModule.Dictionary.join(p2 or {}, JoinResults)
-				end)
-			end):catch(function(Err)
-				-- upvalues: LoggerModule (upval), SerializeTableModule (upval)
-				LoggerModule:warning("SquadRegroupPromptEventReceiver: initial presence fetch failed. err={}", SerializeTableModule(Err))
-			end)
-			
-			return
-		end
+		-- upvalues: UseMemoResult (copy), GetResult (upval)
 		for _, value in ipairs(UseMemoResult) do
 			GetResult.RefreshPresenceByUserId((tostring(value)))
 		end
@@ -137,13 +103,13 @@ return function(p1)
 	
 	if UseRefResult3.current == nil then
 		UseRefResult3.current = DashModule.debounce(function(List, InitiatorId, SquadId, Icon)
-			-- upvalues: UseRefResult1 (copy), UseRefResult (copy), FFlagUseSignalsForSquadExperienceInvite (upval), GetSquadExperienceInviteStoreModule (upval), UseRefResult2 (copy), FFlagSquadsPresenceStoreMigrationModule (upval), PresenceType1 (upval), PresenceType (upval), SquadRegroupExperimentation (upval), GuiService (upval), UseLocalizationResult (copy), UseContextResult (copy), EventNamesModule (upval), RbxAnalyticsService (upval), SquadToastActionsAndStatesModule (upval), SquadRegroupEntryPointModule (upval), RegroupPromptNotificationStateModule (upval), LoggerModule (upval), SerializeTableModule (upval), UseDispatchResult (copy), SquadExperienceInviteSourceModule (upval), SetRegroupPromptShownModule (upval)
+			-- upvalues: UseRefResult1 (copy), UseRefResult (copy), FFlagUseSignalsForSquadExperienceInvite (upval), GetSquadExperienceInviteStoreModule (upval), UseRefResult2 (copy), PresenceType (upval), SquadRegroupExperimentation (upval), GuiService (upval), UseLocalizationResult (copy), UseContextResult (copy), EventNamesModule (upval), RbxAnalyticsService (upval), SquadToastActionsAndStatesModule (upval), SquadRegroupEntryPointModule (upval), RegroupPromptNotificationStateModule (upval), LoggerModule (upval), SerializeTableModule (upval), UseDispatchResult (copy), SquadExperienceInviteSourceModule (upval), SetRegroupPromptShownModule (upval)
 			if not UseRefResult1.current or UseRefResult.current or (if FFlagUseSignalsForSquadExperienceInvite then GetSquadExperienceInviteStoreModule(false).getHasCurrentExperienceInvite(false) else UseRefResult2.current ~= nil) then return end
 			local Entry = List[tostring(InitiatorId)]
 			
 			if Entry == nil then return end
 			for _, value in pairs(List) do
-				if value and (value.userPresenceType == (if FFlagSquadsPresenceStoreMigrationModule then PresenceType1.Online else PresenceType.Online) or value.userPresenceType == (if FFlagSquadsPresenceStoreMigrationModule then PresenceType1.InGame else PresenceType.InGame) and (Entry.gameId ~= (if FFlagSquadsPresenceStoreMigrationModule then "" else nil) and (value.gameId ~= (if FFlagSquadsPresenceStoreMigrationModule then "" else nil) and Entry.gameId ~= value.gameId))) then
+				if value and (value.userPresenceType == PresenceType.Online or value.userPresenceType == PresenceType.InGame and (Entry.gameId ~= "" and (value.gameId ~= "" and Entry.gameId ~= value.gameId))) then
 					SquadRegroupExperimentation.logExposure()
 					
 					if not SquadRegroupExperimentation.getSquadRegroupEnabled() then break end
@@ -178,12 +144,12 @@ return function(p1)
 								Text = UseLocalizationResult.Join,
 								ButtonType = Enum.NotificationButtonType.Primary,
 								OnActivated = function()
-									-- upvalues: Entry (copy), UseContextResult (upval), LoggerModule (upval), FFlagSquadsPresenceStoreMigrationModule (upval), SerializeTableModule (upval), UseDispatchResult (upval), SquadExperienceInviteSourceModule (upval), EventNamesModule (upval), SquadId (copy), InitiatorId (copy), RbxAnalyticsService (upval), SquadToastActionsAndStatesModule (upval), SquadRegroupEntryPointModule (upval), RegroupPromptNotificationStateModule (upval), SendNotificationResult (ref), UseRefResult (upval)
+									-- upvalues: Entry (copy), UseContextResult (upval), LoggerModule (upval), SerializeTableModule (upval), UseDispatchResult (upval), SquadExperienceInviteSourceModule (upval), EventNamesModule (upval), SquadId (copy), InitiatorId (copy), RbxAnalyticsService (upval), SquadToastActionsAndStatesModule (upval), SquadRegroupEntryPointModule (upval), RegroupPromptNotificationStateModule (upval), SendNotificationResult (ref), UseRefResult (upval)
 									local RootPlaceId = Entry.rootPlaceId
 									
 									if UseContextResult.createExperienceInvite == nil then
 										LoggerModule:warning("SquadRegroupEventReceiver: Join clicked but createExperienceInvite was not supplied in the external contract")
-									elseif RootPlaceId == nil or FFlagSquadsPresenceStoreMigrationModule and RootPlaceId == "" then
+									elseif RootPlaceId == nil or RootPlaceId == "" then
 										LoggerModule:warning("SquadRegroupEventReceiver: Join clicked but rootPlaceId is missing from local presence. localPresence={}", SerializeTableModule(Entry))
 									else
 										UseDispatchResult(UseContextResult.createExperienceInvite(tostring(RootPlaceId), SquadExperienceInviteSourceModule.Regroup)):andThen(function(Result)
@@ -235,10 +201,8 @@ return function(p1)
 		end, SquadRegroupPromptDebounceTimeMsRatio, { leading = false, trailing = true })
 	end
 	RealtimeDeliveryModule.useRealtimeNamespace(ConstantsModule.PRESENCE_BULK_RTN_NAMESPACE, function(List)
-		-- upvalues: UseMemoResult1 (copy), FFlagSquadsPresenceStoreMigrationModule (upval), GetResult (upval), NormalizePresenceRawData (upval), PresenceType (upval), Callback (ref)
+		-- upvalues: UseMemoResult1 (copy), GetResult (upval), NormalizePresenceRawDataFunction (upval)
 		if type(List) ~= "table" then return end
-		local PresenceReports = nil
-		
 		for _, Player in ipairs(List) do
 			local UserId = Player and Player.UserId
 			
@@ -249,27 +213,10 @@ return function(p1)
 					local PresenceReport = Player and Player.PresenceReport
 					
 					if PresenceReport ~= nil then
-						if FFlagSquadsPresenceStoreMigrationModule then
-							GetResult.UpdateUserPresence(Text, NormalizePresenceRawData(PresenceReport), { isUpdatedRealtime = true })
-						else
-							PresenceReport.userPresenceType = PresenceType.fromRawValue(PresenceReport.userPresenceType)
-							PresenceReports = PresenceReports or {}
-							PresenceReports[Text] = PresenceReport
-						end
+						GetResult.UpdateUserPresence(Text, NormalizePresenceRawDataFunction(PresenceReport), { isUpdatedRealtime = true })
 					end
 				end
 			end
-		end
-		if not FFlagSquadsPresenceStoreMigrationModule and PresenceReports ~= nil then
-			Callback(function(p2)
-				-- upvalues: PresenceReports (ref)
-				local Copy = table.clone(p2 or {})
-				
-				for i, presenceReport in pairs(PresenceReports) do
-					Copy[i] = presenceReport
-				end
-				return Copy
-			end)
 		end
 	end, { UseDispatchResult, p1.currentSquadId, UseMemoResult1 })
 	RealtimeDeliveryModule.useRealtimeConnectionStateChanged(ConstantsModule.PRESENCE_BULK_RTN_NAMESPACE, function(ConnectionState, p2)
@@ -280,10 +227,10 @@ return function(p1)
 		end
 	end, { UseResult })
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult (copy), UseSignalStateResult (ref), Number (copy), FFlagSquadsPresenceStoreMigrationModule (upval), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), Constants (upval), UseRefResult3 (copy), p1 (copy)
+		-- upvalues: UseRefResult (copy), UseSignalStateResult (copy), Number (copy), GetRbxthumbWithTypeSizeAndOptionsFunction (upval), Constants (upval), UseRefResult3 (copy), p1 (copy)
 		if not UseRefResult.current then
 			local UseSignalStateResultEntry = UseSignalStateResult[tostring(Number)]
-			local UniverseId = (if FFlagSquadsPresenceStoreMigrationModule then UseSignalStateResultEntry and UseSignalStateResultEntry.universeId ~= "" and UseSignalStateResultEntry.universeId or UseSignalStateResultEntry and UseSignalStateResultEntry.gameId ~= "" and UseSignalStateResultEntry.gameId else UseSignalStateResultEntry and (UseSignalStateResultEntry.universeId or UseSignalStateResultEntry.gameId)) or nil
+			local UniverseId = UseSignalStateResultEntry and UseSignalStateResultEntry.universeId ~= "" and UseSignalStateResultEntry.universeId or (UseSignalStateResultEntry and UseSignalStateResultEntry.gameId ~= "" and UseSignalStateResultEntry.gameId or nil)
 			UseRefResult3.current(UseSignalStateResult, Number, p1.currentSquadId, if UniverseId == nil then nil else GetRbxthumbWithTypeSizeAndOptionsFunction(tostring(UniverseId), Constants.RbxthumbTypes.GameIcon, 128, false))
 		end
 	end, { UseSignalStateResult, Number, p1.currentSquadId })

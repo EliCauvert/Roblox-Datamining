@@ -40,6 +40,7 @@ return function(Callback)
 	
 	return {
 		hasIdentity = UseMemoResult.hasIdentity,
+		getMessageId = UseMessageRowContentsModuleResult.getMessageId,
 		getIdentity = UseMessageRowContentsModuleResult.getIdentity,
 		contents = UseMessageRowContentsModuleResult.contents,
 		deliveryState = UseMemoResult.deliveryState,

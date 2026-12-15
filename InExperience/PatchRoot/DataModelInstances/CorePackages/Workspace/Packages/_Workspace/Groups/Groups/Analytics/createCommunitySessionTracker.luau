@@ -27,10 +27,11 @@ return function(p1)
 	local Clock = p1.clock or defaultClock
 	local NewId = p1.newId or defaultNewId
 	local Scheduler = p1.scheduler or config
+	local OnSessionChangeFunction = p1.onSessionChange
 	
 	return {
 		start = function(p2)
-			-- upvalues: FireEventFunction (copy), EventNamesModule (upval), InputActivity (copy), Scheduler (copy), NewId (copy), Clock (copy), GetIsActiveFunction (copy), AppAttentionModule (upval)
+			-- upvalues: FireEventFunction (copy), EventNamesModule (upval), InputActivity (copy), Scheduler (copy), NewId (copy), OnSessionChangeFunction (copy), Clock (copy), GetIsActiveFunction (copy), AppAttentionModule (upval)
 			local SessionId = ""
 			local v1 = 0
 			local SequenceNumber = 0
@@ -98,9 +99,13 @@ return function(p1)
 			end
 			
 			local function beginSession()
-				-- upvalues: Flag (ref), SessionId (ref), NewId (upval), v1 (ref), Clock (upval), SequenceNumber (ref), InputActivity (upval), FireEventFunction (upval), EventNamesModule (upval), p2 (copy), DelayResult (ref), Scheduler (upval), scheduleHeartbeat (copy)
+				-- upvalues: Flag (ref), SessionId (ref), NewId (upval), OnSessionChangeFunction (upval), v1 (ref), Clock (upval), SequenceNumber (ref), InputActivity (upval), FireEventFunction (upval), EventNamesModule (upval), p2 (copy), DelayResult (ref), Scheduler (upval), scheduleHeartbeat (copy)
 				Flag = true
 				SessionId = NewId()
+				
+				if OnSessionChangeFunction then
+					OnSessionChangeFunction(SessionId)
+				end
 				v1 = Clock()
 				SequenceNumber = 0
 				InputActivity.reset()

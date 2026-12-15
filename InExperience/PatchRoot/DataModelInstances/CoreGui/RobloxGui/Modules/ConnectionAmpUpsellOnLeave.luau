@@ -55,7 +55,10 @@ local Config1 = if FFlagConnectionUpsellAnalytics then {
 	throttlingPercentage = game:DefineFastInt("ConnectionAmpGameJoinUpsellImpressionThrottleHundredthsPercent", 10000),
 	lastUpdated = { 2026, 5, 11 }
 } else nil
-local List = if FFlagConnectionUpsellAnalytics then { "addSessionInfo", "addSessionId", "addOSInfo" } else nil
+local List = if FFlagConnectionUpsellAnalytics then {
+	Enum.TelemetryStandardizedField.AddSessionInfo,
+	Enum.TelemetryStandardizedField.AddOsInfo
+} else nil
 local Config2 = if FFlagConnectionUpsellAnalytics then {
 	upsellName = "AgeCheckRequired",
 	playabilityStatus = "ContextualPlayabilityAgeCheckRequired",

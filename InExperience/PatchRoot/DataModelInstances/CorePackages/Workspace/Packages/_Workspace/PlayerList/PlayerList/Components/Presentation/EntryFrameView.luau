@@ -1,28 +1,22 @@
-﻿local Parent = script.Parent.Parent.Parent
-local Parent1 = Parent.Parent
-local ReactModule = require(Parent1.React)
-local CryoModule = require(Parent1.Cryo)
-local View = require(Parent1.Foundation).View
-local FFlagRemoveNewPlayerListOverlayModule = require(Parent.Flags.FFlagRemoveNewPlayerListOverlay)
+﻿local Parent = script.Parent.Parent.Parent.Parent
+local ReactModule = require(Parent.React)
+local CryoModule = require(Parent.Cryo)
+local View = require(Parent.Foundation).View
 
 local function EntryFrameView(p1)
-	-- upvalues: ReactModule (copy), View (copy), FFlagRemoveNewPlayerListOverlayModule (copy)
+	-- upvalues: ReactModule (copy), View (copy)
 	return ReactModule.createElement(View, {
+		BackgroundTransparency = 1,
+		AutoButtonColor = false,
+		Text = "",
+		AutoLocalize = false,
 		Size = p1.size,
-		BackgroundTransparency = if FFlagRemoveNewPlayerListOverlayModule then nil else 1,
-		AutoButtonColor = if FFlagRemoveNewPlayerListOverlayModule then nil else false,
-		backgroundStyle = if FFlagRemoveNewPlayerListOverlayModule then {
-			Color3 = p1.backgroundStyle.Color,
-			Transparency = p1.backgroundStyle.Transparency
-		} else nil,
-		Text = if FFlagRemoveNewPlayerListOverlayModule then nil else "",
-		AutoLocalize = if FFlagRemoveNewPlayerListOverlayModule then nil else false,
 		Selectable = not p1.isTeamFrame,
-		Active = if FFlagRemoveNewPlayerListOverlayModule then nil else not p1.isTeamFrame,
+		Active = not p1.isTeamFrame,
 		onActivated = p1.onActivated,
 		onStateChanged = p1.onStateChanged,
 		ref = p1.forwardRef
-	}, if FFlagRemoveNewPlayerListOverlayModule then p1.children else {
+	}, {
 		BackgroundFrame = ReactModule.createElement("Frame", {
 			ZIndex = 0,
 			BorderSizePixel = 0,

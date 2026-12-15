@@ -16,6 +16,15 @@ return {
 		context = Contexts.Captures,
 		eventType = EventTypes.ButtonClick
 	},
+	[EventNamesModule.CapturesCaptureCreated] = {
+		additionalInfo = { btn = EventNamesModule.CapturesCaptureCreated },
+		context = Contexts.Captures,
+		eventType = EventTypes.ButtonClick,
+		formatRulesForAdditionalInfo = {
+			captureType = DashModule.identity,
+			triggerSource = DashModule.identity
+		}
+	},
 	[EventNamesModule.CapturesCarouselClosed] = {
 		additionalInfo = { btn = EventNamesModule.CapturesCarouselClosed },
 		context = Contexts.Captures,

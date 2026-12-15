@@ -17,26 +17,39 @@ return function(p1)
 	T1.extensions = Tbl
 	table.freeze(T1)
 	local BuildResult = ParentModule.build(Tbl)
+	local Buffer = table.create(#Tbl)
+	
+	for _, value in Tbl do
+		local PrepareSource = value.prepareSource
+		
+		if PrepareSource ~= nil then
+			table.insert(Buffer, PrepareSource)
+		end
+	end
 	local config = {
 		parseOptions = T1,
-		parseDocument = function(p2)
-			-- upvalues: CommonMarkModule (upval), T1 (copy)
+		parseDocument = function(p2, p3)
+			-- upvalues: Buffer (copy), T1 (copy), CommonMarkModule (upval)
+			local P2 = p3 or {}
+			for _, value in Buffer do
+				p2 = value(p2, P2, T1)
+			end
 			return CommonMarkModule.parse(p2, T1)
 		end,
-		toRendererAst = function(ParseDocumentResult, p2)
+		toRendererAst = function(ParseDocumentResult, p4)
 			-- upvalues: BuildResult (copy)
-			return BuildResult.toRendererAst(ParseDocumentResult, p2)
+			return BuildResult.toRendererAst(ParseDocumentResult, p4)
 		end
 	}
 	
-	function config.parse(p2, ParseOptions)
+	function config.parse(p4, ParseOptions)
 		-- upvalues: config (copy)
-		return (config.toRendererAst(config.parseDocument(p2), ParseOptions))
+		return (config.toRendererAst(config.parseDocument(p4, ParseOptions), ParseOptions))
 	end
 	
-	function config.safeParse(p2, p3)
+	function config.safeParse(p4, p5)
 		-- upvalues: config (copy)
-		return if p3 == nil then pcall(config.parse, p2) else pcall(config.parse, p2, p3)
+		return if p5 == nil then pcall(config.parse, p4) else pcall(config.parse, p4, p5)
 	end
 	
 	return config

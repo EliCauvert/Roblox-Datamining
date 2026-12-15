@@ -10,7 +10,6 @@ local HeaderBarTitleLeftAlignedModule = require(AppChat.Components.ChatConversat
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagAppIaScrollAway = SharedFlagsModule.FFlagAppIaScrollAway
 local FFlagAlignSideSheetWindowCloseRight = SharedFlagsModule.FFlagAlignSideSheetWindowCloseRight
-local FFlagEnableHomeRobloxLogo = SharedFlagsModule.FFlagEnableHomeRobloxLogo
 local HeaderBar = UIBloxModule.App.Bar.HeaderBar
 local AppHeaderBarModule = require(Parent.AppHeaderBar)
 local FoundationModule = require(Parent.Foundation)
@@ -27,7 +26,7 @@ local function noOpt()
 end
 
 return function(p1)
-	-- upvalues: ThemeBackgroundModule (copy), FFlagAppIaScrollAway (copy), FlyoutSidePanelIXP (copy), FFlagAlignSideSheetWindowCloseRight (copy), AppHeaderBarModule (copy), WithLocalizationFunction (copy), CreateBackFuncModule (copy), FFlagAppChatDomLocatorFoundationMigrationModule (copy), ReactModule (copy), FoundationModule (copy), MakeRightAlignedCloseModule (copy), noOpt (copy), RoactModule (copy), FlyoutLeftHeader (ref), FFlagEnableHomeRobloxLogo (copy), HeaderBarTitleLeftAlignedModule (copy), AppNavBarModule (copy), VisibilityControl (copy), WithStyleFunction (copy), HeaderBar (copy)
+	-- upvalues: ThemeBackgroundModule (copy), FFlagAppIaScrollAway (copy), FlyoutSidePanelIXP (copy), FFlagAlignSideSheetWindowCloseRight (copy), AppHeaderBarModule (copy), WithLocalizationFunction (copy), CreateBackFuncModule (copy), FFlagAppChatDomLocatorFoundationMigrationModule (copy), ReactModule (copy), FoundationModule (copy), MakeRightAlignedCloseModule (copy), noOpt (copy), RoactModule (copy), FlyoutLeftHeader (ref), HeaderBarTitleLeftAlignedModule (copy), AppNavBarModule (copy), VisibilityControl (copy), WithStyleFunction (copy), HeaderBar (copy)
 	local UseThemeBackgroundResult = ThemeBackgroundModule.useThemeBackground()
 	local IsInExperienceScreenProps = if FFlagAppIaScrollAway or FlyoutSidePanelIXP.isFlyoutSidePanelEnabled() then p1.navigation.getScreenProps("isInExperience", false) else nil
 	local TopBarHeightScreenProps = p1.navigation.getScreenProps("topBarHeight", 0)
@@ -41,7 +40,7 @@ return function(p1)
 	return WithLocalizationFunction({
 		headerText = HeaderText.shouldLocalize and HeaderText.raw or nil
 	})(function(p2)
-		-- upvalues: HeaderText (copy), HasRenderCenter (copy), p1 (copy), CreateBackFuncModule (upval), NavigateToRootStackScreenProps (copy), MakeBackButtonFunction (copy), FFlagAppChatDomLocatorFoundationMigrationModule (upval), ReactModule (upval), FoundationModule (upval), FFlagAlignSideSheetWindowCloseRight (upval), WideModeScreenProps (copy), MakeRightAlignedCloseModule (upval), MakeCloseButtonFunction (copy), noOpt (upval), FlyoutSidePanelIXP (upval), IsInExperienceScreenProps (copy), RoactModule (upval), FlyoutLeftHeader (upval), FFlagEnableHomeRobloxLogo (upval), HeaderBarTitleLeftAlignedModule (upval), FFlagAppIaScrollAway (upval), AppNavBarModule (upval), VisibilityControl (upval), TopBarHeightScreenProps (copy), UseThemeBackgroundResult (copy), ThemeBackgroundModule (upval), WithStyleFunction (upval), HeaderBar (upval)
+		-- upvalues: HeaderText (copy), HasRenderCenter (copy), p1 (copy), CreateBackFuncModule (upval), NavigateToRootStackScreenProps (copy), MakeBackButtonFunction (copy), FFlagAppChatDomLocatorFoundationMigrationModule (upval), ReactModule (upval), FoundationModule (upval), FFlagAlignSideSheetWindowCloseRight (upval), WideModeScreenProps (copy), MakeRightAlignedCloseModule (upval), MakeCloseButtonFunction (copy), noOpt (upval), FlyoutSidePanelIXP (upval), IsInExperienceScreenProps (copy), RoactModule (upval), FlyoutLeftHeader (upval), HeaderBarTitleLeftAlignedModule (upval), FFlagAppIaScrollAway (upval), AppNavBarModule (upval), VisibilityControl (upval), TopBarHeightScreenProps (copy), UseThemeBackgroundResult (copy), ThemeBackgroundModule (upval), WithStyleFunction (upval), HeaderBar (upval)
 		local HeaderText1 = HeaderText.shouldLocalize and p2.headerText or HeaderText.raw
 		local RenderRight = nil
 		local RenderCenter = nil
@@ -66,13 +65,13 @@ return function(p1)
 				closeInputBar = p1.closeInputBar
 			})
 			
-			local function v37()
+			local function v36()
 				-- upvalues: BackFuncModule (copy)
 				BackFuncModule()
 			end
 			
 			if p1.backButtonEnabled then
-				NoOpt = MakeBackButtonFunction(v37)
+				NoOpt = MakeBackButtonFunction(v36)
 				
 				if FFlagAppChatDomLocatorFoundationMigrationModule and p1.backButtonTestId then
 					local Callback = NoOpt
@@ -83,21 +82,21 @@ return function(p1)
 					end
 				end
 			elseif p1.closeButtonEnabled and FFlagAlignSideSheetWindowCloseRight and not WideModeScreenProps then
-				RenderRight = MakeRightAlignedCloseModule(RenderRight, MakeCloseButtonFunction(v37))
+				RenderRight = MakeRightAlignedCloseModule(RenderRight, MakeCloseButtonFunction(v36))
 				NoOpt = noOpt
 			else
-				NoOpt = if p1.closeButtonEnabled then MakeCloseButtonFunction(v37) else noOpt
+				NoOpt = if p1.closeButtonEnabled then MakeCloseButtonFunction(v36) else noOpt
 			end
 		end
 		local NoHasRenderCenter: boolean = not p1.backButtonEnabled and not HasRenderCenter
 		
 		if FlyoutSidePanelIXP.isFlyoutSidePanelEnabled() and not IsInExperienceScreenProps and NoHasRenderCenter and not p1.conversationId then
 			NoOpt = function()
-				-- upvalues: RoactModule (upval), FlyoutLeftHeader (upval), HeaderText1 (ref), FFlagEnableHomeRobloxLogo (upval), FlyoutSidePanelIXP (upval)
+				-- upvalues: RoactModule (upval), FlyoutLeftHeader (upval), HeaderText1 (ref), FlyoutSidePanelIXP (upval)
 				return RoactModule.createElement(FlyoutLeftHeader, {
 					isRobloxLogoEnabled = false,
 					titleText = HeaderText1,
-					isFlyoutEntrypointEnabled = if FFlagEnableHomeRobloxLogo then FlyoutSidePanelIXP.isFlyoutSidePanelEnabled() else nil,
+					isFlyoutEntrypointEnabled = FlyoutSidePanelIXP.isFlyoutSidePanelEnabled(),
 					isAlternateEntryPointEnabled = FlyoutSidePanelIXP.isAlternateEntryPointEnabled()
 				})
 			end
@@ -105,7 +104,7 @@ return function(p1)
 		if p1.shouldBoldHeader and NoOpt == noOpt then
 			NoOpt = nil
 		end
-		local function v39()
+		local function v38()
 			-- upvalues: RoactModule (upval), HeaderBarTitleLeftAlignedModule (upval), NoOpt (ref), noOpt (upval), RenderRight (ref), HeaderText1 (ref), p1 (upval)
 			return RoactModule.createElement(HeaderBarTitleLeftAlignedModule, {
 				renderLeft = if NoOpt == noOpt then nil else NoOpt,
@@ -141,13 +140,13 @@ return function(p1)
 		}, {
 			BackgroundSlot = if UseThemeBackgroundResult then RoactModule.createElement(ThemeBackgroundModule.ThemeBackgroundHeaderSlot) else nil,
 			headerBar = WithStyleFunction(function(p3)
-				-- upvalues: RoactModule (upval), HeaderBar (upval), p1 (upval), NoHasRenderCenter1 (copy), HeaderText1 (ref), TopBarHeightScreenProps (upval), NoOpt (ref), v39 (copy), RenderCenter (ref), RenderRight (ref), _UDim (ref), _UDim1 (ref), UseThemeBackgroundResult (upval), FFlagAppIaScrollAway (upval), IsInExperienceScreenProps (upval)
+				-- upvalues: RoactModule (upval), HeaderBar (upval), p1 (upval), NoHasRenderCenter1 (copy), HeaderText1 (ref), TopBarHeightScreenProps (upval), NoOpt (ref), v38 (copy), RenderCenter (ref), RenderRight (ref), _UDim (ref), _UDim1 (ref), UseThemeBackgroundResult (upval), FFlagAppIaScrollAway (upval), IsInExperienceScreenProps (upval)
 				return RoactModule.createElement(HeaderBar, {
 					title = if p1.conversationId or NoHasRenderCenter1 then nil else HeaderText1,
 					barHeight = TopBarHeightScreenProps,
 					renderLeft = if p1.conversationId then nil else NoOpt,
 					isSecondary = p1.isSecondary,
-					renderCenter = if p1.conversationId then v39 else RenderCenter,
+					renderCenter = if p1.conversationId then v38 else RenderCenter,
 					renderRight = if p1.conversationId then nil else RenderRight,
 					paddingLeft = _UDim,
 					paddingRight = _UDim1,
@@ -165,13 +164,13 @@ return function(p1)
 		}, {
 			BackgroundSlot = if UseThemeBackgroundResult then RoactModule.createElement(ThemeBackgroundModule.ThemeBackgroundHeaderSlot) else nil,
 			headerBar = WithStyleFunction(function(p3)
-				-- upvalues: RoactModule (upval), HeaderBar (upval), p1 (upval), NoHasRenderCenter1 (copy), HeaderText1 (ref), TopBarHeightScreenProps (upval), NoHasRenderCenter (copy), NoOpt (ref), v39 (copy), RenderCenter (ref), RenderRight (ref), _UDim (ref), _UDim1 (ref), UseThemeBackgroundResult (upval), FFlagAppIaScrollAway (upval), IsInExperienceScreenProps (upval)
+				-- upvalues: RoactModule (upval), HeaderBar (upval), p1 (upval), NoHasRenderCenter1 (copy), HeaderText1 (ref), TopBarHeightScreenProps (upval), NoHasRenderCenter (copy), NoOpt (ref), v38 (copy), RenderCenter (ref), RenderRight (ref), _UDim (ref), _UDim1 (ref), UseThemeBackgroundResult (upval), FFlagAppIaScrollAway (upval), IsInExperienceScreenProps (upval)
 				return RoactModule.createElement(HeaderBar, {
 					title = if p1.conversationId or NoHasRenderCenter1 then nil else HeaderText1,
 					barHeight = TopBarHeightScreenProps,
 					renderLeft = if p1.conversationId then nil elseif NoHasRenderCenter then nil else NoOpt or nil,
 					isSecondary = p1.isSecondary,
-					renderCenter = if p1.conversationId then v39 else RenderCenter,
+					renderCenter = if p1.conversationId then v38 else RenderCenter,
 					renderRight = if p1.conversationId then nil else RenderRight,
 					paddingLeft = _UDim,
 					paddingRight = _UDim1,

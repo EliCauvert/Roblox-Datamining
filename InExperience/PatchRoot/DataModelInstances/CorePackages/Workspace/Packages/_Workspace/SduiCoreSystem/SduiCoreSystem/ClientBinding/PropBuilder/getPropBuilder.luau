@@ -18,10 +18,11 @@ local FFlagSduiMarketplaceCatalogCategorySupport = require(Parent.SharedFlags).F
 local FFlagSduiMarketplaceCatalogSortSupport = require(Parent.SharedFlags).FFlagSduiMarketplaceCatalogSortSupport
 local FFlagSduiCatalogItemCard = require(Parent.SharedFlags).FFlagSduiCatalogItemCard
 local FFlagSduiSheetComponent = require(Parent.SharedFlags).FFlagSduiSheetComponent
+local FFlagSduiTabs = require(Parent.SharedFlags).FFlagSduiTabs
 local FFlagSduiSystemBannerComponent = require(Parent.SharedFlags).FFlagSduiSystemBannerComponent
 local FFlagLuaAppSduiHomePageSupport = require(Parent.SharedFlags).FFlagLuaAppSduiHomePageSupport
 local FFlagSduiExperimentalComponent = require(Parent.SharedFlags).FFlagSduiExperimentalComponent
-local FFlagSduiListComponents = require(Parent.SharedFlags).FFlagSduiListComponents
+local FFlagSduiImageAspectRatioConfig = require(Parent.SharedFlags).FFlagSduiImageAspectRatioConfig
 
 local function _(p1, p2)
 	return function(p3, p4, p5, p6, p7, p8)
@@ -34,14 +35,14 @@ end
 
 local _ = function(p1, p2)
 	-- upvalues: BuildDefaultPropModule (copy), SduiParsersModule (copy), ProtoVariableMapperModule (copy)
-	local function v88(p3)
+	local function v97(p3)
 		-- upvalues: SduiParsersModule (upval), p1 (copy), ProtoVariableMapperModule (upval), p2 (copy)
 		return ProtoVariableMapperModule.mapProtoEngineEnumToLua(p3, p2, (SduiParsersModule.getEngineEnumParser(p1)))
 	end
 	
 	return function(p3, p4, p5, p6, p7, p8)
-		-- upvalues: BuildDefaultPropModule (copy), v88 (copy)
-		local v1, v2 = BuildDefaultPropModule(p3, p4, p5, p6, p7, p8, v88)
+		-- upvalues: BuildDefaultPropModule (copy), v97 (copy)
+		local v1, v2 = BuildDefaultPropModule(p3, p4, p5, p6, p7, p8, v97)
 		
 		return v1, v2
 	end
@@ -195,8 +196,11 @@ end
 config.ArrayOfPymkItemDataProp = ArrayOfPymkItemDataProp
 config.ActionProp = BuildActionPropModule
 config.TableProp = BuildTablePropModule
+config.AspectRatioProp = if FFlagSduiImageAspectRatioConfig then BuildTablePropModule else nil
 config.ContainerProp = BuildContainerPropModule
 config.ArrayOfMenuItemProp = BuildRepeatedPropModule
+config.ArrayOfTabItemDataProp = if FFlagSduiTabs then BuildRepeatedPropModule else nil
+config.TabItemData = if FFlagSduiTabs then BuildTablePropModule else nil
 config.MenuItemProp = BuildTablePropModule
 config.MenuItem = BuildTablePropModule
 config.GenericShareLinkData = BuildTablePropModule
@@ -234,14 +238,14 @@ config.AnalyticsDataField = BuildDefaultPropModule
 local AutomaticSize = Enum.AutomaticSize
 local v1 = "AUTOMATIC_SIZE_"
 
-local function v54(p1)
+local function v55(p1)
 	-- upvalues: SduiParsersModule (copy), AutomaticSize (copy), ProtoVariableMapperModule (copy), v1 (copy)
 	return ProtoVariableMapperModule.mapProtoEngineEnumToLua(p1, v1, (SduiParsersModule.getEngineEnumParser(AutomaticSize)))
 end
 
 function config.AutomaticSizeProp(p1, p2, p3, p4, p5, p6)
-	-- upvalues: BuildDefaultPropModule (copy), v54 (copy)
-	local v2, v3 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v54)
+	-- upvalues: BuildDefaultPropModule (copy), v55 (copy)
+	local v2, v3 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v55)
 	
 	return v2, v3
 end
@@ -249,14 +253,14 @@ end
 local TextTruncate = Enum.TextTruncate
 local v2 = "TEXT_TRUNCATE_"
 
-local function v57(p1)
+local function v58(p1)
 	-- upvalues: SduiParsersModule (copy), TextTruncate (copy), ProtoVariableMapperModule (copy), v2 (copy)
 	return ProtoVariableMapperModule.mapProtoEngineEnumToLua(p1, v2, (SduiParsersModule.getEngineEnumParser(TextTruncate)))
 end
 
 function config.TextTruncateProp(p1, p2, p3, p4, p5, p6)
-	-- upvalues: BuildDefaultPropModule (copy), v57 (copy)
-	local v3, v4 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v57)
+	-- upvalues: BuildDefaultPropModule (copy), v58 (copy)
+	local v3, v4 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v58)
 	
 	return v3, v4
 end
@@ -264,14 +268,14 @@ end
 local TextXAlignment = Enum.TextXAlignment
 local v3 = "TEXT_X_ALIGNMENT_"
 
-local function v60(p1)
+local function v61(p1)
 	-- upvalues: SduiParsersModule (copy), TextXAlignment (copy), ProtoVariableMapperModule (copy), v3 (copy)
 	return ProtoVariableMapperModule.mapProtoEngineEnumToLua(p1, v3, (SduiParsersModule.getEngineEnumParser(TextXAlignment)))
 end
 
 function config.TextXAlignmentProp(p1, p2, p3, p4, p5, p6)
-	-- upvalues: BuildDefaultPropModule (copy), v60 (copy)
-	local v4, v5 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v60)
+	-- upvalues: BuildDefaultPropModule (copy), v61 (copy)
+	local v4, v5 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v61)
 	
 	return v4, v5
 end
@@ -279,14 +283,14 @@ end
 local TextYAlignment = Enum.TextYAlignment
 local v4 = "TEXT_Y_ALIGNMENT_"
 
-local function v63(p1)
+local function v64(p1)
 	-- upvalues: SduiParsersModule (copy), TextYAlignment (copy), ProtoVariableMapperModule (copy), v4 (copy)
 	return ProtoVariableMapperModule.mapProtoEngineEnumToLua(p1, v4, (SduiParsersModule.getEngineEnumParser(TextYAlignment)))
 end
 
 function config.TextYAlignmentProp(p1, p2, p3, p4, p5, p6)
-	-- upvalues: BuildDefaultPropModule (copy), v63 (copy)
-	local v5, v6 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v63)
+	-- upvalues: BuildDefaultPropModule (copy), v64 (copy)
+	local v5, v6 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v64)
 	
 	return v5, v6
 end
@@ -294,14 +298,14 @@ end
 local UIFlexMode = Enum.UIFlexMode
 local v5 = "UI_FLEX_MODE_"
 
-local function v66(p1)
+local function v67(p1)
 	-- upvalues: SduiParsersModule (copy), UIFlexMode (copy), ProtoVariableMapperModule (copy), v5 (copy)
 	return ProtoVariableMapperModule.mapProtoEngineEnumToLua(p1, v5, (SduiParsersModule.getEngineEnumParser(UIFlexMode)))
 end
 
 function config.UIFlexModeProp(p1, p2, p3, p4, p5, p6)
-	-- upvalues: BuildDefaultPropModule (copy), v66 (copy)
-	local v6, v7 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v66)
+	-- upvalues: BuildDefaultPropModule (copy), v67 (copy)
+	local v6, v7 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v67)
 	
 	return v6, v7
 end
@@ -309,85 +313,124 @@ end
 local ScaleType = Enum.ScaleType
 local v6 = "SCALE_TYPE_"
 
-local function v69(p1)
+local function v70(p1)
 	-- upvalues: SduiParsersModule (copy), ScaleType (copy), ProtoVariableMapperModule (copy), v6 (copy)
 	return ProtoVariableMapperModule.mapProtoEngineEnumToLua(p1, v6, (SduiParsersModule.getEngineEnumParser(ScaleType)))
 end
 
 function config.ScaleTypeProp(p1, p2, p3, p4, p5, p6)
-	-- upvalues: BuildDefaultPropModule (copy), v69 (copy)
-	local v7, v8 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v69)
+	-- upvalues: BuildDefaultPropModule (copy), v70 (copy)
+	local v7, v8 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v70)
 	
 	return v7, v8
 end
 
-local ResamplerMode = Enum.ResamplerMode
-local v7 = "RESAMPLER_MODE_"
+if FFlagSduiImageAspectRatioConfig then
+	local DominantAxis = Enum.DominantAxis
+	local v7 = "DOMINANT_AXIS_"
+	
+	local function v73(p1)
+		-- upvalues: SduiParsersModule (copy), DominantAxis (copy), ProtoVariableMapperModule (copy), v7 (copy)
+		return ProtoVariableMapperModule.mapProtoEngineEnumToLua(p1, v7, (SduiParsersModule.getEngineEnumParser(DominantAxis)))
+	end
+	
+	local function DominantAxisProp(p1, p2, p3, p4, p5, p6)
+		-- upvalues: BuildDefaultPropModule (copy), v73 (copy)
+		local v8, v9 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v73)
+		
+		return v8, v9
+	end
+else
+	local DominantAxisProp: ((any, any, any, any, any, any) -> any)? = nil
+end
+config.DominantAxisProp = DominantAxisProp
 
-local function v72(p1)
-	-- upvalues: SduiParsersModule (copy), ResamplerMode (copy), ProtoVariableMapperModule (copy), v7 (copy)
-	return ProtoVariableMapperModule.mapProtoEngineEnumToLua(p1, v7, (SduiParsersModule.getEngineEnumParser(ResamplerMode)))
+if FFlagSduiImageAspectRatioConfig then
+	local AspectType = Enum.AspectType
+	local v8 = "ASPECT_TYPE_"
+	
+	local function v77(p1)
+		-- upvalues: SduiParsersModule (copy), AspectType (copy), ProtoVariableMapperModule (copy), v8 (copy)
+		return ProtoVariableMapperModule.mapProtoEngineEnumToLua(p1, v8, (SduiParsersModule.getEngineEnumParser(AspectType)))
+	end
+	
+	local function AspectTypeProp(p1, p2, p3, p4, p5, p6)
+		-- upvalues: BuildDefaultPropModule (copy), v77 (copy)
+		local v9, v10 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v77)
+		
+		return v9, v10
+	end
+else
+	local AspectTypeProp: ((any, any, any, any, any, any) -> any)? = nil
+end
+config.AspectTypeProp = AspectTypeProp
+local ResamplerMode = Enum.ResamplerMode
+local v9 = "RESAMPLER_MODE_"
+
+local function v81(p1)
+	-- upvalues: SduiParsersModule (copy), ResamplerMode (copy), ProtoVariableMapperModule (copy), v9 (copy)
+	return ProtoVariableMapperModule.mapProtoEngineEnumToLua(p1, v9, (SduiParsersModule.getEngineEnumParser(ResamplerMode)))
 end
 
 function config.ResamplerModeProp(p1, p2, p3, p4, p5, p6)
-	-- upvalues: BuildDefaultPropModule (copy), v72 (copy)
-	local v8, v9 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v72)
-	
-	return v8, v9
-end
-
-local SizeConstraint = Enum.SizeConstraint
-local v8 = "SIZE_CONSTRAINT_"
-
-local function v75(p1)
-	-- upvalues: SduiParsersModule (copy), SizeConstraint (copy), ProtoVariableMapperModule (copy), v8 (copy)
-	return ProtoVariableMapperModule.mapProtoEngineEnumToLua(p1, v8, (SduiParsersModule.getEngineEnumParser(SizeConstraint)))
-end
-
-function config.SizeConstraintProp(p1, p2, p3, p4, p5, p6)
-	-- upvalues: BuildDefaultPropModule (copy), v75 (copy)
-	local v9, v10 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v75)
-	
-	return v9, v10
-end
-
-local SelectionBehavior = Enum.SelectionBehavior
-local v9 = "SELECTION_BEHAVIOR_"
-
-local function v78(p1)
-	-- upvalues: SduiParsersModule (copy), SelectionBehavior (copy), ProtoVariableMapperModule (copy), v9 (copy)
-	return ProtoVariableMapperModule.mapProtoEngineEnumToLua(p1, v9, (SduiParsersModule.getEngineEnumParser(SelectionBehavior)))
-end
-
-function config.SelectionBehaviorProp(p1, p2, p3, p4, p5, p6)
-	-- upvalues: BuildDefaultPropModule (copy), v78 (copy)
-	local v10, v11 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v78)
+	-- upvalues: BuildDefaultPropModule (copy), v81 (copy)
+	local v10, v11 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v81)
 	
 	return v10, v11
 end
 
-local KeyCode = Enum.KeyCode
-local v10 = "KEY_CODE_"
+local SizeConstraint = Enum.SizeConstraint
+local v10 = "SIZE_CONSTRAINT_"
 
-local function v81(p1)
-	-- upvalues: SduiParsersModule (copy), KeyCode (copy), ProtoVariableMapperModule (copy), v10 (copy)
-	return ProtoVariableMapperModule.mapProtoEngineEnumToLua(p1, v10, (SduiParsersModule.getEngineEnumParser(KeyCode)))
+local function v84(p1)
+	-- upvalues: SduiParsersModule (copy), SizeConstraint (copy), ProtoVariableMapperModule (copy), v10 (copy)
+	return ProtoVariableMapperModule.mapProtoEngineEnumToLua(p1, v10, (SduiParsersModule.getEngineEnumParser(SizeConstraint)))
+end
+
+function config.SizeConstraintProp(p1, p2, p3, p4, p5, p6)
+	-- upvalues: BuildDefaultPropModule (copy), v84 (copy)
+	local v11, v12 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v84)
+	
+	return v11, v12
+end
+
+local SelectionBehavior = Enum.SelectionBehavior
+local v11 = "SELECTION_BEHAVIOR_"
+
+local function v87(p1)
+	-- upvalues: SduiParsersModule (copy), SelectionBehavior (copy), ProtoVariableMapperModule (copy), v11 (copy)
+	return ProtoVariableMapperModule.mapProtoEngineEnumToLua(p1, v11, (SduiParsersModule.getEngineEnumParser(SelectionBehavior)))
+end
+
+function config.SelectionBehaviorProp(p1, p2, p3, p4, p5, p6)
+	-- upvalues: BuildDefaultPropModule (copy), v87 (copy)
+	local v12, v13 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v87)
+	
+	return v12, v13
+end
+
+local KeyCode = Enum.KeyCode
+local v12 = "KEY_CODE_"
+
+local function v90(p1)
+	-- upvalues: SduiParsersModule (copy), KeyCode (copy), ProtoVariableMapperModule (copy), v12 (copy)
+	return ProtoVariableMapperModule.mapProtoEngineEnumToLua(p1, v12, (SduiParsersModule.getEngineEnumParser(KeyCode)))
 end
 
 function config.KeyCodeProp(p1, p2, p3, p4, p5, p6)
-	-- upvalues: BuildDefaultPropModule (copy), v81 (copy)
-	local v11, v12 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v81)
+	-- upvalues: BuildDefaultPropModule (copy), v90 (copy)
+	local v13, v14 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, v90)
 	
-	return v11, v12
+	return v13, v14
 end
 
 local ParseFocusNavActions = SduiClientBindingParsersModule.parseFocusNavActions
 
 function config.FocusNavActionsProp(p1, p2, p3, p4, p5, p6)
 	-- upvalues: BuildTablePropModule (copy), ParseFocusNavActions (copy)
-	local v11, v12 = BuildTablePropModule(p1, p2, p3, p4, p5, p6, ParseFocusNavActions)
+	local v13, v14 = BuildTablePropModule(p1, p2, p3, p4, p5, p6, ParseFocusNavActions)
 	
-	return v11, v12
+	return v13, v14
 end
 
 config.ColorStyleProp = BuildDefaultPropModule
@@ -395,32 +438,32 @@ local ParseUiScaledUDim2 = SduiClientBindingParsersModule.parseUiScaledUDim2
 
 function config.UiScaledUDim2Prop(p1, p2, p3, p4, p5, p6)
 	-- upvalues: BuildDefaultPropModule (copy), ParseUiScaledUDim2 (copy)
-	local v11, v12 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, ParseUiScaledUDim2)
+	local v13, v14 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, ParseUiScaledUDim2)
 	
-	return v11, v12
+	return v13, v14
 end
 
 local ParseUiScaledUDim = SduiClientBindingParsersModule.parseUiScaledUDim
 
 function config.UiScaledUDimProp(p1, p2, p3, p4, p5, p6)
 	-- upvalues: BuildDefaultPropModule (copy), ParseUiScaledUDim (copy)
-	local v11, v12 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, ParseUiScaledUDim)
+	local v13, v14 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, ParseUiScaledUDim)
 	
-	return v11, v12
+	return v13, v14
 end
 
 local ParseUiScaledNumber = SduiClientBindingParsersModule.parseUiScaledNumber
 
 function config.UiScaledFloatProp(p1, p2, p3, p4, p5, p6)
 	-- upvalues: BuildDefaultPropModule (copy), ParseUiScaledNumber (copy)
-	local v11, v12 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, ParseUiScaledNumber)
+	local v13, v14 = BuildDefaultPropModule(p1, p2, p3, p4, p5, p6, ParseUiScaledNumber)
 	
-	return v11, v12
+	return v13, v14
 end
 
 config.FillBehaviorProp = BuildDefaultPropModule
 config.InputSizeProp = BuildDefaultPropModule
-config.ListItemInputControlProp = if FFlagSduiListComponents then BuildTablePropModule else nil
+config.ListItemInputControlProp = BuildTablePropModule
 config.LaunchExperienceAction_ExperienceJoinData = BuildTablePropModule
 config.AvatarConfigProp = BuildTablePropModule
 config.ArrayOfAvatarProp = BuildRepeatedPropModule

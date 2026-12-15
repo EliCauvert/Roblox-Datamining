@@ -21,7 +21,8 @@ local config1 = {
 		create = LocalizationStringsModule.AGENT_GAME_PASS_CREATE,
 		update = LocalizationStringsModule.AGENT_GAME_PASS_UPDATE,
 		activate = LocalizationStringsModule.AGENT_GAME_PASS_ACTIVATE,
-		deactivate = LocalizationStringsModule.AGENT_GAME_PASS_DEACTIVATE
+		deactivate = LocalizationStringsModule.AGENT_GAME_PASS_DEACTIVATE,
+		removeFromInventory = LocalizationStringsModule.AGENT_GAME_PASS_REMOVE_FROM_INVENTORY
 	},
 	subscription = {
 		title = LocalizationStringsModule.AGENT_SUBSCRIPTION_TITLE,

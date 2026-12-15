@@ -14,6 +14,7 @@ local function constantSource(): number
 end
 
 return {
+	constantSource = constantSource,
 	useReactiveValue = function(Callback)
 		-- upvalues: ReactModule (copy), constantSource (copy), SignalsReactModule (copy)
 		return (SignalsReactModule.useSignalState((ReactModule.useCallback(function(Callback1: (any) -> ())

@@ -13,11 +13,15 @@ local config = {
 
 local function _logEventWithStandardizedFields(Config, p1)
 	-- upvalues: TelemetryServicePlaySessionInfoEnabledEngineFeature (copy), RbxAnalyticsService (copy), TelemetryService (copy)
-	local StandardizedFields = { "addPlaceId", "addUniverseId", "addSessionInfo" }
+	local StandardizedFields = {
+		Enum.TelemetryStandardizedField.AddPlaceId,
+		Enum.TelemetryStandardizedField.AddUniverseId,
+		Enum.TelemetryStandardizedField.AddSessionInfo
+	}
 	local P1 = p1 or {}
 	
 	if TelemetryServicePlaySessionInfoEnabledEngineFeature then
-		table.insert(StandardizedFields, "addPlaySessionId")
+		table.insert(StandardizedFields, Enum.TelemetryStandardizedField.AddPlaySessionId)
 	else
 		P1.playsessionid = RbxAnalyticsService:GetPlaySessionId()
 	end

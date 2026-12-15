@@ -10,7 +10,6 @@ local FFlagEnablePlatformProfileContextualMenuOption = SharedFlagsModule.FFlagEn
 local FFlagProfilePlatformEnableCurrencyTransfer = SharedFlagsModule.FFlagProfilePlatformEnableCurrencyTransfer
 local FFlagProfilePlatformEnableTradeItemsModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEnableTradeItems)
 local FFlagProfilePlatformAddTC = SharedFlagsModule.FFlagProfilePlatformAddTC
-local FFlagFixTFLinksVRGatingModule = require(ProfilePlatform.Flags.FFlagFixTFLinksVRGating)
 local FFlagProfilePlatformEnableUserFollowModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEnableUserFollow)
 local FFlagFriendsCallingClientGateDEV = SharedFlagsModule.FFlagFriendsCallingClientGate_DEV
 local FFlagJoinabilityCTARefactor = SharedFlagsModule.FFlagJoinabilityCTARefactor
@@ -61,11 +60,7 @@ if FFlagProfilePlatformAddTC then
 	table.insert(List, EnumsModule.ProfileActions.AddIncomingTrustedConnection)
 	table.insert(List, EnumsModule.ProfileActions.PendingTrustedConnection)
 end
-if FFlagFixTFLinksVRGatingModule then
-	if FFlagProfilePlatformAddTC then
-		table.insert(List, EnumsModule.ProfileActions.AddTrustedConnectionViaLink)
-	end
-else
+if FFlagProfilePlatformAddTC then
 	table.insert(List, EnumsModule.ProfileActions.AddTrustedConnectionViaLink)
 end
 table.insert(List, EnumsModule.ProfileActions.PendingIncomingTrustedConnection)

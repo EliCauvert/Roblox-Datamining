@@ -1,14 +1,11 @@
 ﻿local Parent = script:FindFirstAncestor("CollectionViews").Parent
 local DiscoveryTypesModule = require(Parent.DiscoveryTypes)
-local DiscoveryUtilsModule = require(Parent.DiscoveryUtils)
 local SharedFlagsModule = require(Parent.SharedFlags)
-local ApportioningDiagnosticTelemetry = DiscoveryUtilsModule.ApportioningDiagnosticTelemetry
-local DiscoveryEventErrorLogger = DiscoveryUtilsModule.DiscoveryEventErrorLogger
+local DiscoveryEventErrorLogger = require(Parent.DiscoveryUtils).DiscoveryEventErrorLogger
 local GameCollectionItemTypes = DiscoveryTypesModule.GameCollectionItemTypes
 local GameCollectionItemType = GameCollectionItemTypes.GameCollectionItemType
 local SpanForItemType = GameCollectionItemTypes.SpanForItemType
 local FFlagLuaAppEnableNxMRoduxApportioning = SharedFlagsModule.FFlagLuaAppEnableNxMRoduxApportioning
-local FFlagLuaAppEnableNxMApportioningExtraLogging = SharedFlagsModule.FFlagLuaAppEnableNxMApportioningExtraLogging
 local config = {
 	[GameCollectionItemType.TwoByOneTile] = { colSpan = 2, rowSpan = 1 }
 }
@@ -26,24 +23,24 @@ local function defaultGetSpanConfig(p1)
 end
 
 local function processOneGrid(p1, NextStartIndex, PendingSpanTiles, ItemsPerRow: number, MaxRows, Callback, p2)
-	-- upvalues: DiscoveryEventErrorLogger (copy), FFlagLuaAppEnableNxMRoduxApportioning (copy), FFlagLuaAppEnableNxMApportioningExtraLogging (copy), ApportioningDiagnosticTelemetry (copy), defaultGetSpanConfig (copy)
+	-- upvalues: DiscoveryEventErrorLogger (copy), FFlagLuaAppEnableNxMRoduxApportioning (copy), defaultGetSpanConfig (copy)
 	local ScaledMaxRows = MaxRows * ItemsPerRow
 	local List = {}
 	local List1 = {}
-	local NextScanPosition = 0
-	local NextAllowedRow = 1
+	local Count = 0
+	local v1 = 1
 	local t = {}
 	
-	local function nextFreePosition(NextScanPosition: number): number
+	local function nextFreePosition(Count: number): number
 		-- upvalues: ItemsPerRow (copy), t (copy)
 		repeat
-			local NewFloored = math.floor(NextScanPosition / ItemsPerRow) + 1
-			local Inverted: boolean = not t[NewFloored] or t[NewFloored][NextScanPosition % ItemsPerRow + 1] ~= -1
+			local NewFloored = math.floor(Count / ItemsPerRow) + 1
+			local Inverted: boolean = not t[NewFloored] or t[NewFloored][Count % ItemsPerRow + 1] ~= -1
 			if not Inverted then
-				NextScanPosition += 1
+				Count += 1
 			end
 		until Inverted
-		return NextScanPosition
+		return Count
 	end
 	
 	local function writeLayoutCell(NewFloored, Col, Index)
@@ -64,188 +61,63 @@ local function processOneGrid(p1, NextStartIndex, PendingSpanTiles, ItemsPerRow:
 		t[NewFloored][Col] = Index
 	end
 	
-	local function tryPlaceSpanTile(OriginalIndex, SpanConfig): boolean
-		-- upvalues: FFlagLuaAppEnableNxMRoduxApportioning (upval), p2 (copy), nextFreePosition (copy), NextScanPosition (ref), ItemsPerRow (copy), NextAllowedRow (ref), FFlagLuaAppEnableNxMApportioningExtraLogging (upval), ApportioningDiagnosticTelemetry (upval), MaxRows (copy), ScaledMaxRows (copy), p1 (copy), t (copy), writeLayoutCell (copy), List (copy)
+	local function tryPlaceSpanTile(Index, SpanConfig): boolean
+		-- upvalues: FFlagLuaAppEnableNxMRoduxApportioning (upval), p2 (copy), nextFreePosition (copy), Count (ref), ItemsPerRow (copy), v1 (ref), ScaledMaxRows (copy), MaxRows (copy), p1 (copy), t (copy), writeLayoutCell (copy), List (copy)
 		local ColSpan: number = SpanConfig.colSpan
 		local RowSpan = if FFlagLuaAppEnableNxMRoduxApportioning or p2 then SpanConfig.rowSpan else nil
 		local MinRowPadding: number = SpanConfig.minRowPadding
 		local AlignmentType = SpanConfig.alignmentType
-		local NextFreePositionResult = if FFlagLuaAppEnableNxMRoduxApportioning or p2 then nextFreePosition(NextScanPosition) else NextScanPosition
-		local NewFloored: number = if FFlagLuaAppEnableNxMRoduxApportioning or p2 then math.floor(NextFreePositionResult / ItemsPerRow) + 1 else math.ceil((NextScanPosition + 1) / ItemsPerRow)
+		local NextFreePositionResult = if FFlagLuaAppEnableNxMRoduxApportioning or p2 then nextFreePosition(Count) else Count
+		local NewFloored: number = if FFlagLuaAppEnableNxMRoduxApportioning or p2 then math.floor(NextFreePositionResult / ItemsPerRow) + 1 else math.ceil((Count + 1) / ItemsPerRow)
 		local NewNextFreePositionResult = NextFreePositionResult % ItemsPerRow + 1
 		
-		if NewFloored < NextAllowedRow then
-			if FFlagLuaAppEnableNxMApportioningExtraLogging then
-				ApportioningDiagnosticTelemetry.log("SpanDeferred", {
-					reason = "padding_constraint",
-					originalIndex = OriginalIndex,
-					colSpan = ColSpan,
-					rowSpan = RowSpan,
-					alignmentType = AlignmentType,
-					minRowPadding = MinRowPadding,
-					currentRow = NewFloored,
-					currentColumn = NewNextFreePositionResult,
-					nextAllowedRow = NextAllowedRow,
-					nextScanPosition = NextScanPosition,
-					itemsPerRow = ItemsPerRow,
-					maxRows = MaxRows,
-					nxmApportioningFlagValue = FFlagLuaAppEnableNxMRoduxApportioning
-				})
-			end
-			return false
-		elseif FFlagLuaAppEnableNxMRoduxApportioning or p2 or ScaledMaxRows >= NextScanPosition + ColSpan then
-			if AlignmentType == "LeftPin" and NewNextFreePositionResult ~= 1 then
-				if FFlagLuaAppEnableNxMApportioningExtraLogging then
-					ApportioningDiagnosticTelemetry.log("SpanDeferred", {
-						reason = "left_pin_misaligned",
-						originalIndex = OriginalIndex,
-						colSpan = ColSpan,
-						rowSpan = RowSpan,
-						alignmentType = AlignmentType,
-						currentRow = NewFloored,
-						currentColumn = NewNextFreePositionResult,
-						nextScanPosition = NextScanPosition,
-						itemsPerRow = ItemsPerRow,
-						maxRows = MaxRows,
-						nxmApportioningFlagValue = FFlagLuaAppEnableNxMRoduxApportioning
-					})
-				end
-				return false
-			elseif AlignmentType == "RightPin" and NewNextFreePositionResult + ColSpan - 1 ~= ItemsPerRow then
-				if FFlagLuaAppEnableNxMApportioningExtraLogging then
-					ApportioningDiagnosticTelemetry.log("SpanDeferred", {
-						reason = "right_pin_misaligned",
-						originalIndex = OriginalIndex,
-						colSpan = ColSpan,
-						rowSpan = RowSpan,
-						alignmentType = AlignmentType,
-						currentRow = NewFloored,
-						currentColumn = NewNextFreePositionResult,
-						nextScanPosition = NextScanPosition,
-						itemsPerRow = ItemsPerRow,
-						maxRows = MaxRows,
-						nxmApportioningFlagValue = FFlagLuaAppEnableNxMRoduxApportioning
-					})
-				end
-				return false
-			elseif ItemsPerRow < NewNextFreePositionResult + ColSpan - 1 then
-				if FFlagLuaAppEnableNxMApportioningExtraLogging then
-					ApportioningDiagnosticTelemetry.log("SpanDeferred", {
-						reason = "horizontal_wrap",
-						originalIndex = OriginalIndex,
-						colSpan = ColSpan,
-						rowSpan = RowSpan,
-						alignmentType = AlignmentType,
-						currentRow = NewFloored,
-						currentColumn = NewNextFreePositionResult,
-						nextScanPosition = NextScanPosition,
-						itemsPerRow = ItemsPerRow,
-						maxRows = MaxRows,
-						nxmApportioningFlagValue = FFlagLuaAppEnableNxMRoduxApportioning
-					})
-				end
-				return false
-			elseif (FFlagLuaAppEnableNxMRoduxApportioning or p2) and MaxRows < NewFloored + RowSpan - 1 then
-				if FFlagLuaAppEnableNxMApportioningExtraLogging then
-					ApportioningDiagnosticTelemetry.log("SpanDeferred", {
-						reason = "vertical_overflow",
-						originalIndex = OriginalIndex,
-						colSpan = ColSpan,
-						rowSpan = RowSpan,
-						alignmentType = AlignmentType,
-						currentRow = NewFloored,
-						currentColumn = NewNextFreePositionResult,
-						nextScanPosition = NextScanPosition,
-						itemsPerRow = ItemsPerRow,
-						maxRows = MaxRows,
-						nxmApportioningFlagValue = FFlagLuaAppEnableNxMRoduxApportioning
-					})
-				end
-				return false
-			elseif (FFlagLuaAppEnableNxMRoduxApportioning or p2) and (RowSpan > 1 and #p1 - OriginalIndex < NewNextFreePositionResult - 1) then
-				if FFlagLuaAppEnableNxMApportioningExtraLogging then
-					ApportioningDiagnosticTelemetry.log("SpanDeferred", {
-						reason = "insufficient_trailing_entries",
-						originalIndex = OriginalIndex,
-						colSpan = ColSpan,
-						rowSpan = RowSpan,
-						alignmentType = AlignmentType,
-						currentRow = NewFloored,
-						currentColumn = NewNextFreePositionResult,
-						allEntriesCount = #p1,
-						nextScanPosition = NextScanPosition,
-						itemsPerRow = ItemsPerRow,
-						maxRows = MaxRows,
-						nxmApportioningFlagValue = FFlagLuaAppEnableNxMRoduxApportioning
-					})
-				end
-				return false
-			else
-				if FFlagLuaAppEnableNxMRoduxApportioning or p2 then
-					for i = 0, RowSpan - 1 do
-						local NewNewFloored = nil
-						local NewNewNextFreePositionResult = nil
-						for i1 = 0, ColSpan - 1 do
-							NewNewFloored = NewFloored + i
-							NewNewNextFreePositionResult = NewNextFreePositionResult + i1
-							
-							if not t[NewNewFloored] or t[NewNewFloored][NewNewNextFreePositionResult] == nil then
-								continue
-							elseif FFlagLuaAppEnableNxMApportioningExtraLogging then
-								ApportioningDiagnosticTelemetry.log("SpanDeferred", {
-									reason = "span_cell_collision",
-									originalIndex = OriginalIndex,
-									colSpan = ColSpan,
-									rowSpan = RowSpan,
-									alignmentType = AlignmentType,
-									currentRow = NewFloored,
-									currentColumn = NewNextFreePositionResult,
-									collidingRow = NewNewFloored,
-									collidingCol = NewNewNextFreePositionResult,
-									collidingValue = t[NewNewFloored][NewNewNextFreePositionResult],
-									itemsPerRow = ItemsPerRow,
-									maxRows = MaxRows,
-									nxmApportioningFlagValue = FFlagLuaAppEnableNxMRoduxApportioning
-								})
-							end
-							return false
-						end
-					end
-				end
-				if FFlagLuaAppEnableNxMRoduxApportioning or p2 then
-					for i2 = 0, RowSpan - 1 do
-						for i3 = 0, ColSpan - 1 do
-							writeLayoutCell(NewFloored + i2, NewNextFreePositionResult + i3, -1)
-						end
-					end
-					writeLayoutCell(NewFloored, NewNextFreePositionResult, OriginalIndex)
-					NextScanPosition = NextFreePositionResult + ColSpan
-					NextAllowedRow = NewFloored + RowSpan - 1 + MinRowPadding
-				else
-					table.insert(List, OriginalIndex)
-					NextScanPosition += ColSpan
-					NextAllowedRow = NewFloored + MinRowPadding
-				end
-				return true
-			end
-		else
-			if FFlagLuaAppEnableNxMApportioningExtraLogging then
-				ApportioningDiagnosticTelemetry.log("SpanDeferred", {
-					reason = "totalcells_exceeded_legacy",
-					originalIndex = OriginalIndex,
-					colSpan = ColSpan,
-					rowSpan = RowSpan,
-					alignmentType = AlignmentType,
-					minRowPadding = MinRowPadding,
-					nextScanPosition = NextScanPosition,
-					totalCells = ScaledMaxRows,
-					itemsPerRow = ItemsPerRow,
-					maxRows = MaxRows,
-					nxmApportioningFlagValue = FFlagLuaAppEnableNxMRoduxApportioning
-				})
-			end
+		if NewFloored < v1 then
 			return false
 		end
+		if not FFlagLuaAppEnableNxMRoduxApportioning and not p2 and ScaledMaxRows < Count + ColSpan then
+			return false
+		end
+		if AlignmentType == "LeftPin" and NewNextFreePositionResult ~= 1 then
+			return false
+		end
+		if AlignmentType == "RightPin" and NewNextFreePositionResult + ColSpan - 1 ~= ItemsPerRow then
+			return false
+		end
+		if ItemsPerRow < NewNextFreePositionResult + ColSpan - 1 then
+			return false
+		end
+		if (FFlagLuaAppEnableNxMRoduxApportioning or p2) and MaxRows < NewFloored + RowSpan - 1 then
+			return false
+		end
+		if (FFlagLuaAppEnableNxMRoduxApportioning or p2) and (RowSpan > 1 and #p1 - Index < NewNextFreePositionResult - 1) then
+			return false
+		end
+		if FFlagLuaAppEnableNxMRoduxApportioning or p2 then
+			for i = 0, RowSpan - 1 do
+				for i1 = 0, ColSpan - 1 do
+					local NewNewFloored = NewFloored + i
+					
+					if t[NewNewFloored] and t[NewNewFloored][NewNextFreePositionResult + i1] ~= nil then
+						return false
+					end
+				end
+			end
+		end
+		if FFlagLuaAppEnableNxMRoduxApportioning or p2 then
+			for i2 = 0, RowSpan - 1 do
+				for i3 = 0, ColSpan - 1 do
+					writeLayoutCell(NewFloored + i2, NewNextFreePositionResult + i3, -1)
+				end
+			end
+			writeLayoutCell(NewFloored, NewNextFreePositionResult, Index)
+			Count = NextFreePositionResult + ColSpan
+			v1 = NewFloored + RowSpan - 1 + MinRowPadding
+		else
+			table.insert(List, Index)
+			Count += ColSpan
+			v1 = NewFloored + MinRowPadding
+		end
+		return true
 	end
 	
 	local function tryPlaceDeferredSpanTiles()
@@ -268,9 +140,9 @@ local function processOneGrid(p1, NextStartIndex, PendingSpanTiles, ItemsPerRow:
 	local NextStartIndex1: number = NextStartIndex
 	
 	for i = NextStartIndex, #p1 do
-		local v1 = p1[i]
+		local v2 = p1[i]
 		
-		if not v1 then
+		if not v2 then
 			DiscoveryEventErrorLogger.reportError("CalculateSpanAwareGrids_InvalidEntry", "calculateSpanAwareGrids called with an invalid entry", {
 				allEntriesCount = #p1,
 				indexInAllEntries = i,
@@ -279,22 +151,8 @@ local function processOneGrid(p1, NextStartIndex, PendingSpanTiles, ItemsPerRow:
 			NextStartIndex1 = i + 1
 			continue
 		end
-		if ScaledMaxRows <= NextScanPosition then
-			if not FFlagLuaAppEnableNxMApportioningExtraLogging then break end
-			ApportioningDiagnosticTelemetry.log("GridFull", {
-				nextScanPosition = NextScanPosition,
-				totalCells = ScaledMaxRows,
-				itemsPerRow = ItemsPerRow,
-				maxRows = MaxRows,
-				remainingEntries = #p1 - i + 1,
-				deferredCount = #List1,
-				stoppedAtIndex = i,
-				allEntriesCount = #p1,
-				nxmApportioningFlagValue = FFlagLuaAppEnableNxMRoduxApportioning
-			})
-			break
-		end
-		local DefaultGetSpanConfigResult = if Callback == nil then defaultGetSpanConfig(v1) else Callback(v1, i)
+		if ScaledMaxRows <= Count then break end
+		local DefaultGetSpanConfigResult = if Callback == nil then defaultGetSpanConfig(v2) else Callback(v2, i)
 		
 		if DefaultGetSpanConfigResult then
 			if #List1 > 0 then
@@ -305,14 +163,14 @@ local function processOneGrid(p1, NextStartIndex, PendingSpanTiles, ItemsPerRow:
 			NextStartIndex1 = i + 1
 		else
 			if FFlagLuaAppEnableNxMRoduxApportioning or p2 then
-				local NextFreePositionResult: number = nextFreePosition(NextScanPosition)
+				local NextFreePositionResult: number = nextFreePosition(Count)
 				
 				if ScaledMaxRows <= NextFreePositionResult then break end
 				writeLayoutCell(math.floor(NextFreePositionResult / ItemsPerRow) + 1, NextFreePositionResult % ItemsPerRow + 1, i)
-				NextScanPosition = NextFreePositionResult + 1
+				Count = NextFreePositionResult + 1
 			else
 				table.insert(List, i)
-				NextScanPosition += 1
+				Count += 1
 			end
 			tryPlaceDeferredSpanTiles()
 			NextStartIndex1 = i + 1

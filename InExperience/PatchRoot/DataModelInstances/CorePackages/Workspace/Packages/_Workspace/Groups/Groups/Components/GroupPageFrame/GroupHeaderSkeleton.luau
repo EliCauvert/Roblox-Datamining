@@ -8,7 +8,7 @@ local Skeleton = FoundationModule.Skeleton
 local Radius = FoundationModule.Enums.Radius
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
-return ReactModule.memo(function()
+return ReactModule.memo(function(p1)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), View (copy), ConstantsModule (copy), Skeleton (copy), Radius (copy)
 	local UseTokensResult = UseTokensFunction()
 	
@@ -19,7 +19,12 @@ return ReactModule.memo(function()
 		Body = ReactModule.createElement(View, {
 			tag = "col gap-large size-full-0 auto-y",
 			testId = "GroupPageFrame.HeaderSkeleton.Body",
-			padding = Vector2.new(UseTokensResult.Size.Size_800, UseTokensResult.Padding.Large),
+			padding = {
+				top = UDim.new(0, if p1.isBelowBack then UseTokensResult.Gap.Large else UseTokensResult.Size.Size_800),
+				bottom = UDim.new(0, UseTokensResult.Padding.Large),
+				left = UDim.new(0, UseTokensResult.Size.Size_800),
+				right = UDim.new(0, UseTokensResult.Size.Size_800)
+			},
 			sizeConstraint = {
 				MaxSize = Vector2.new(ConstantsModule.COMMUNITY_CONTENT_MAX_WIDTH + 2 * UseTokensResult.Size.Size_800, 1e999)
 			}

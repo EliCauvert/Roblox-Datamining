@@ -1,1 +1,1 @@
-﻿return (require(script.Parent.Parent.Parent.Parent._Index.Moments.Moments.Share.shareMomentFromDeepLink))
+﻿return (require(script.Parent.Parent.Parent.Parent._Workspace.Moments.Moments.Share.shareMomentFromDeepLink))

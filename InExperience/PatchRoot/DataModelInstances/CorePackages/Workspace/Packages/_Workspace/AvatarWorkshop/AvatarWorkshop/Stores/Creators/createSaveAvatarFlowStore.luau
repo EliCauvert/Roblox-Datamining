@@ -3,11 +3,12 @@ local CreateSignalFunction = require(AvatarWorkshop.Parent.Signals).createSignal
 local _ = require(AvatarWorkshop.Stores.AvatarStateTypes)
 local SaveAvatarFlowStepEnumModule = require(AvatarWorkshop.Enums.SaveAvatarFlowStepEnum)
 local SaveOutfitFailureEnumModule = require(AvatarWorkshop.Enums.SaveOutfitFailureEnum)
+local FFlagAXAvatarWorkshopPinningModule = require(AvatarWorkshop.Flags.FFlagAXAvatarWorkshopPinning)
 local _ = require(AvatarWorkshop.Stores.Creators.createWornOutfitStore)
 local _ = require(AvatarWorkshop.Stores.Creators.createOutfitSaverStore)
 
 return function(p1)
-	-- upvalues: CreateSignalFunction (copy), SaveOutfitFailureEnumModule (copy), SaveAvatarFlowStepEnumModule (copy)
+	-- upvalues: CreateSignalFunction (copy), SaveOutfitFailureEnumModule (copy), SaveAvatarFlowStepEnumModule (copy), FFlagAXAvatarWorkshopPinningModule (copy)
 	local Signal, Signal2 = CreateSignalFunction(nil)
 	local Signal1, Signal2_1 = CreateSignalFunction(nil)
 	local Signal3, Signal2_2 = CreateSignalFunction(nil)
@@ -59,7 +60,7 @@ return function(p1)
 	end
 	
 	local function save()
-		-- upvalues: v1 (ref), Count (ref), Signal2_3 (copy), Signal2_4 (copy), Signal2 (copy), SaveAvatarFlowStepEnumModule (upval), p1 (copy), v2 (ref), OnSaved (ref), Flag (ref), Flag1 (ref), Signal2_1 (copy), Signal2_2 (copy), Signal2_5 (copy), SaveOutfitFailureEnumModule (upval)
+		-- upvalues: v1 (ref), Count (ref), Signal2_3 (copy), Signal2_4 (copy), Signal2 (copy), SaveAvatarFlowStepEnumModule (upval), p1 (copy), v2 (ref), OnSaved (ref), Flag (ref), Flag1 (ref), Signal2_1 (copy), Signal2_2 (copy), FFlagAXAvatarWorkshopPinningModule (upval), Signal2_5 (copy), SaveOutfitFailureEnumModule (upval)
 		local v3 = v1
 		
 		if v3 ~= nil then
@@ -68,10 +69,10 @@ return function(p1)
 			Signal2_4(false)
 			Signal2(SaveAvatarFlowStepEnumModule.Saving)
 			p1.outfitSaverStore.saveAvatarAsOutfit(v3, v2):andThen(function(Result)
-				-- upvalues: Count (upval), Count1 (copy), OnSaved (upval), v2 (upval), v1 (upval), Flag (upval), Flag1 (upval), Signal2 (upval), Signal2_1 (upval), Signal2_2 (upval), Signal2_3 (upval), Signal2_4 (upval), Signal2_5 (upval), SaveOutfitFailureEnumModule (upval), SaveAvatarFlowStepEnumModule (upval)
+				-- upvalues: Count (upval), Count1 (copy), OnSaved (upval), v2 (upval), v1 (upval), Flag (upval), Flag1 (upval), Signal2 (upval), Signal2_1 (upval), Signal2_2 (upval), Signal2_3 (upval), Signal2_4 (upval), FFlagAXAvatarWorkshopPinningModule (upval), Signal2_5 (upval), SaveOutfitFailureEnumModule (upval), SaveAvatarFlowStepEnumModule (upval)
 				if Count ~= Count1 then return end
 				if Result.success then
-					local Callback: () -> () = OnSaved
+					local Callback: (any) -> () = OnSaved
 					local Name: string = v2
 					Count += 1
 					v1 = nil
@@ -84,12 +85,20 @@ return function(p1)
 					Signal2_2(nil)
 					Signal2_3(nil)
 					Signal2_4(false)
-					Signal2_5({ name = Name })
 					
+					if not FFlagAXAvatarWorkshopPinningModule or Callback == nil or Result.outfitId ~= nil then
+						Signal2_5({ name = Name })
+					end
 					if Callback then
-						Callback()
-						
-						return
+						if FFlagAXAvatarWorkshopPinningModule then
+							Callback(Result.outfitId)
+							
+							return
+						else
+							Callback()
+							
+							return
+						end
 					end
 				else
 					local Failure = Result.failure or SaveOutfitFailureEnumModule.Other

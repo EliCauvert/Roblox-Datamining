@@ -10,7 +10,6 @@ local EnrichMissingUsernamesFunction = require(script.Parent.inExpChatMessagesLo
 local ChannelTabDisplayLabel = ExpChatSharedModule.ChannelTabDisplayLabel
 local GetChannelTabsStoreFunction = ExpChatModule.Stores.GetChannelTabsStore
 local FFlagExpChatUseChannelTabsStore = SharedFlagsModule.FFlagExpChatUseChannelTabsStore
-local FFlagExpChatUseSharedChannelTabDisplayLabel = SharedFlagsModule.FFlagExpChatUseSharedChannelTabDisplayLabel
 local NewLocalization = Localization.new(game:GetService("LocalizationService").RobloxLocaleId)
 
 local function getLocalizedChannelTabLabels()
@@ -29,7 +28,7 @@ end
 return {
 	type = "groupedListItem",
 	fetch = function(_)
-		-- upvalues: ExpChatSharedModule (copy), PromiseModule (copy), ExpChatMessageHelpersModule (copy), NewLocalization (copy), FFlagExpChatUseSharedChannelTabDisplayLabel (copy), ChannelTabDisplayLabel (copy), EnrichMissingUsernamesFunction (copy), GetChannelTabsStoreFunction (copy), getLocalizedChannelTabLabels (copy), FFlagExpChatUseChannelTabsStore (copy), Players (copy)
+		-- upvalues: ExpChatSharedModule (copy), PromiseModule (copy), ExpChatMessageHelpersModule (copy), NewLocalization (copy), ChannelTabDisplayLabel (copy), EnrichMissingUsernamesFunction (copy), GetChannelTabsStoreFunction (copy), getLocalizedChannelTabLabels (copy), FFlagExpChatUseChannelTabsStore (copy), Players (copy)
 		local Store = ExpChatSharedModule.context.store
 		
 		if not Store then
@@ -44,38 +43,32 @@ return {
 		local ByMessageId = MessagesStore.getByMessageId(false) or {}
 		local WindowMessagesInOrder = MessagesStore.getWindowMessagesInOrder(false) or {}
 		local WindowMessagesInOrderByTabId = MessagesStore.getWindowMessagesInOrderByTabId(false) or {}
-		local Translator = ExpChatSharedModule.context.translator
 		
 		if ExpChatMessageHelpersModule.areChannelTabsEnabled() then
 			local AllTextChannels = State.TextChannels and State.TextChannels.allTextChannels or {}
 			local AllChannelTabs = GetChannelTabsStoreFunction(false).getChannelTabsState(false).allChannelTabs
-			local LocalizedChannelTabLabels = if FFlagExpChatUseSharedChannelTabDisplayLabel then getLocalizedChannelTabLabels() else nil
+			local LocalizedChannelTabLabels = getLocalizedChannelTabLabels()
 			local t = {}
 			local List2 = {}
 			
-			for Id, value2 in pairs(WindowMessagesInOrderByTabId) do
-				local CollectItemsResult = ExpChatMessageHelpersModule.collectItems(ByMessageId, value2)
+			for Id, value1 in pairs(WindowMessagesInOrderByTabId) do
+				local CollectItemsResult = ExpChatMessageHelpersModule.collectItems(ByMessageId, value1)
 				
 				if #CollectItemsResult > 0 then
-					local LocalizeStringResult = nil
-					if FFlagExpChatUseSharedChannelTabDisplayLabel then
-						local Type = nil
-						if FFlagExpChatUseChannelTabsStore then
-							local AllChannelTab = AllChannelTabs[Id]
-							Type = if AllChannelTab then AllChannelTab.type else nil
-						else
-							local AllChannelTabs1 = State.ChannelTabs and State.ChannelTabs.allChannelTabs
-							local AllChannelTab = AllChannelTabs1 and AllChannelTabs1[Id]
-							Type = if AllChannelTab then AllChannelTab.Type else nil
-						end
-						LocalizeStringResult = if Type then ChannelTabDisplayLabel.getDisplayLabel(Type, Id, AllTextChannels[Id], Players.LocalPlayer, LocalizedChannelTabLabels) else Id
+					local Type = nil
+					if FFlagExpChatUseChannelTabsStore then
+						local AllChannelTab = AllChannelTabs[Id]
+						Type = if AllChannelTab then AllChannelTab.type else nil
 					else
-						LocalizeStringResult = ExpChatMessageHelpersModule.localizeString(Translator, ExpChatMessageHelpersModule.formatChannelLabel(Id, AllTextChannels[Id]))
+						local AllChannelTabs1 = State.ChannelTabs and State.ChannelTabs.allChannelTabs
+						local AllChannelTab = AllChannelTabs1 and AllChannelTabs1[Id]
+						Type = if AllChannelTab then AllChannelTab.Type else nil
 					end
+					local DisplayLabel = if Type then ChannelTabDisplayLabel.getDisplayLabel(Type, Id, AllTextChannels[Id], Players.LocalPlayer, LocalizedChannelTabLabels) else Id
 					table.insert(List2, Id)
 					t[Id] = {
 						id = Id,
-						label = LocalizeStringResult,
+						label = DisplayLabel,
 						items = CollectItemsResult
 					}
 				end
@@ -89,8 +82,8 @@ return {
 			end)
 			local List = {}
 			
-			for _, value1 in ipairs(List2) do
-				table.insert(List, t[value1])
+			for _, value2 in ipairs(List2) do
+				table.insert(List, t[value2])
 			end
 			return EnrichMissingUsernamesFunction(List)
 		else
@@ -115,7 +108,7 @@ return {
 			if #CollectItemsResult > 0 then
 				table.insert(List3, {
 					id = ExpChatMessageHelpersModule.CHANNEL_GENERAL,
-					label = NewLocalization:Format(if FFlagExpChatUseSharedChannelTabDisplayLabel then ChannelTabDisplayLabel.LocalizationKeys.yourServer else "CoreScripts.TextChat.ChannelTabs.Here"),
+					label = NewLocalization:Format(ChannelTabDisplayLabel.LocalizationKeys.yourServer),
 					items = CollectItemsResult
 				})
 			end

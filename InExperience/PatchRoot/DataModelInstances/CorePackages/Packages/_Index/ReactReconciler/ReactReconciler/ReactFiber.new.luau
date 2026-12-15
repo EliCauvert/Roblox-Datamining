@@ -458,9 +458,9 @@ return {
 		return (createFiber(HostRoot, nil, nil, Bits))
 	end,
 	createFiberFromTypeAndProps = createFiberFromTypeAndProps,
-	createFiberFromElement = function(p1, p2, p3)
-		-- upvalues: DEV (copy), createFiberFromTypeAndProps (copy)
-		local FiberFromTypeAndProps = createFiberFromTypeAndProps(p1.type, p1.key, p1.props, if DEV then p1._owner else nil, p2, p3)
+	createFiberFromElement = function(p1, p2, p3, p4)
+		-- upvalues: DEV (copy), ReactFeatureFlags (copy), createFiberFromTypeAndProps (copy)
+		local FiberFromTypeAndProps = createFiberFromTypeAndProps(p1.type, if ReactFeatureFlags.fixStableKeyMutation and p4 ~= nil then p4 else p1.key, p1.props, if DEV then p1._owner else nil, p2, p3)
 		
 		if DEV then
 			FiberFromTypeAndProps._debugSource = p1._source
@@ -492,9 +492,9 @@ return {
 		-- upvalues: createFiber (copy), DehydratedFragment (copy), NoMode (copy)
 		return (createFiber(DehydratedFragment, nil, nil, NoMode, nil, nil, StateNode))
 	end,
-	createFiberFromPortal = function(p1, Mode, p2)
-		-- upvalues: createFiber (copy), HostPortal (copy)
-		return (createFiber(HostPortal, if p1.children == nil then {} else p1.children, p1.key, Mode, nil, nil, {
+	createFiberFromPortal = function(p1, Mode, p2, p3)
+		-- upvalues: ReactFeatureFlags (copy), createFiber (copy), HostPortal (copy)
+		return (createFiber(HostPortal, if p1.children == nil then {} else p1.children, if ReactFeatureFlags.fixStableKeyMutation and p3 ~= nil then p3 else p1.key, Mode, nil, nil, {
 			pendingChildren = nil,
 			containerInfo = p1.containerInfo,
 			implementation = p1.implementation

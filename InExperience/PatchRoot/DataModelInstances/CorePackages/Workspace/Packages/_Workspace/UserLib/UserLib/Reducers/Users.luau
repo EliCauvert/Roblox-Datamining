@@ -1,6 +1,5 @@
 ﻿local UserLib = script:FindFirstAncestor("UserLib")
-local Parent = UserLib.Parent
-local Immutable = require(Parent.AppCommonLib).Immutable
+local Immutable = require(UserLib.Parent.AppCommonLib).Immutable
 local AddUser = require(UserLib.Actions).AddUser
 local AddUsers = require(UserLib.Actions).AddUsers
 local ReceivedUserPresence = require(UserLib.Actions).ReceivedUserPresence
@@ -10,10 +9,9 @@ local SetUserMembershipType = require(UserLib.Actions).SetUserMembershipType
 local SetUserHasRobloxSubscription = require(UserLib.Actions).SetUserHasRobloxSubscription
 local SetUserPresence = require(UserLib.Actions).SetUserPresence
 local ReceivedDisplayName = require(UserLib.Actions).ReceivedDisplayName
-local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 
 return function(p1, p2)
-	-- upvalues: AddUser (copy), Immutable (copy), AddUsers (copy), SetUserIsFriend (copy), SetUserPresence (copy), ReceivedUserPresence (copy), SetUserMembershipType (copy), FFlagEnableBlackbirdCheck (copy), SetUserHasRobloxSubscription (copy), RemoveUser (copy), ReceivedDisplayName (copy)
+	-- upvalues: AddUser (copy), Immutable (copy), AddUsers (copy), SetUserIsFriend (copy), SetUserPresence (copy), ReceivedUserPresence (copy), SetUserMembershipType (copy), SetUserHasRobloxSubscription (copy), RemoveUser (copy), ReceivedDisplayName (copy)
 	local P0 = p1 or {}
 	assert(P0, "")
 	
@@ -91,7 +89,7 @@ return function(p1, p2)
 				
 				return P0
 			end
-		elseif FFlagEnableBlackbirdCheck and p2.type == SetUserHasRobloxSubscription.name then
+		elseif p2.type == SetUserHasRobloxSubscription.name then
 			local Entry = P0[p2.userId]
 			
 			if Entry then

@@ -3,7 +3,9 @@ local _ = require(v1.friendsMenuModalType)
 
 return {
 	["jest.config"] = script["jest.config"],
+	EmptyFriendsList = require(script.Components.EmptyFriendsList),
 	FriendsListContext = require(script.Context.FriendsListContext),
+	FriendsListMsg = require(v1.Components.FriendsListMsg),
 	FriendsMenuContextWrapper = require(script.Context.FriendsMenuContextWrapper),
 	FriendsMenuFriendsList = require(v1.Components.FriendsMenuFriendsList),
 	FriendsMenuSearch = require(script.Components.FriendsMenuSearch),

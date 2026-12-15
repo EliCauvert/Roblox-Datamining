@@ -1,11 +1,9 @@
 ﻿local Parent = script.Parent
 local CreateLazyComponentFunction = require(Parent.RoactUtils).Components.createLazyComponent
 local SharedFlagsModule = require(Parent.SharedFlags)
-local FFlagEnableHomeRobloxLogo = SharedFlagsModule.FFlagEnableHomeRobloxLogo
-local FFlagEnableFlyoutNavRailBumperNavigation = SharedFlagsModule.FFlagEnableFlyoutNavRailBumperNavigation
-local FFlagFlyoutUseOpenHook = SharedFlagsModule.FFlagFlyoutUseOpenHook
 local FFlagSendLogOutClickTelemetry = SharedFlagsModule.FFlagSendLogOutClickTelemetry
 local FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled = SharedFlagsModule.FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled
+local FFlagRenameMessagesToInboxIxpEnabled = SharedFlagsModule.FFlagRenameMessagesToInboxIxpEnabled
 local FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore = SharedFlagsModule.FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore
 
 return {
@@ -17,16 +15,16 @@ return {
 			return require(script.Components.FlyoutProfileCard)
 		end),
 		FlyoutLeftHeader = require(script.Components.FlyoutLeftHeader),
-		FlyoutStatusListener = if FFlagEnableHomeRobloxLogo then nil else require(script.Components.FlyoutStatusListener),
 		FlyoutHamburgerButton = require(script.Components.FlyoutHamburgerButton)
 	},
 	Utils = {
 		shouldShowLeftHeader = require(script.Utils.shouldShowLeftHeader),
 		sendMoreLegacyAndFlyoutItemClickEvent = if FFlagSendLogOutClickTelemetry then require(script.Analytics.FlyoutAnalytics).sendMoreLegacyAndFlyoutItemClickEvent else nil,
-		logCTAChangeMorePageFlyoutButtonTextExposure = if FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled then require(script.Utils.logCTAChangeMorePageFlyoutButtonTextExposure) else nil
+		logCTAChangeMorePageFlyoutButtonTextExposure = if FFlagCTAChangeMorePageFlyoutButtonTextIxpEnabled then require(script.Utils.logCTAChangeMorePageFlyoutButtonTextExposure) else nil,
+		logRenameMessagesToInboxExposure = if FFlagRenameMessagesToInboxIxpEnabled then require(script.Utils.logRenameMessagesToInboxExposure) else nil
 	},
 	Hooks = {
-		useOpenFlyoutSidePanel = if FFlagEnableFlyoutNavRailBumperNavigation or FFlagFlyoutUseOpenHook then require(script.Hooks.useOpenFlyoutSidePanel) else nil,
+		useOpenFlyoutSidePanel = require(script.Hooks.useOpenFlyoutSidePanel),
 		useFriendRequestsBadgeCount = if FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore then require(script.Hooks.useFriendRequestsBadgeCount) else nil
 	},
 	FlyoutScrollAwayControl = require(script.FlyoutScrollAwayControl),

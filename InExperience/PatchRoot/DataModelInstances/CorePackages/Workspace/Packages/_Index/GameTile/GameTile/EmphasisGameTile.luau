@@ -17,6 +17,7 @@ local GetTileBadgeByPositionConfigFromEntryModule = require(GameTile.getTileBadg
 local Parent = GameTile.Parent
 local GameCollectionItemTypes = require(Parent.DiscoveryTypes).GameCollectionItemTypes
 local ReactModule = require(Parent.React)
+local ResponsiveModule = require(Parent.Responsive)
 local RoactUtilsModule = require(Parent.RoactUtils)
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
@@ -32,14 +33,22 @@ local IsVRAppBuildFunction = require(Parent.AppCommonLib).IsVRAppBuild
 local SponsoredGamesRecordClickFunction = require(Parent.DiscoveryAnalytics).Requests.sponsoredGamesRecordClick
 local UseTagAsViewportAutoplayCandidateFunction = require(Parent.VideoUtils).useTagAsViewportAutoplayCandidate
 local GameTileThumbnailBadgesModule = require(GameTile.Overlays.GameTileThumbnailBadges)
+local GameTileIarcRatingIconModule = require(GameTile.Overlays.GameTileIarcRatingIcon)
+local ResolveIarcRatingIconModule = require(GameTile.Overlays.resolveIarcRatingIcon)
+local FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon = require(Parent.SharedFlags).FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon
+local EmphasisTileIarcFullIconHeight = game:DefineFastInt("EmphasisTileIarcFullIconHeight", 68)
+local EmphasisTileIarcMinimizedIconHeight = game:DefineFastInt("EmphasisTileIarcMinimizedIconHeight", 40)
+local EmphasisTileIarcMobileFullIconHeight = game:DefineFastInt("EmphasisTileIarcMobileFullIconHeight", 52)
+local EmphasisTileIarcMobileMinimizedIconHeight = game:DefineFastInt("EmphasisTileIarcMobileMinimizedIconHeight", 34)
 local FFlagLuaAppTileVideoCandidateOnly = require(Parent.SharedFlags).FFlagLuaAppTileVideoCandidateOnly
 local FFlagLuaAppHomeThumbnailPrefetch = require(Parent.SharedFlags).FFlagLuaAppHomeThumbnailPrefetch
 local ResolveGameTileThumbnailUriModule = if FFlagLuaAppHomeThumbnailPrefetch then require(GameTile.resolveGameTileThumbnailUri) else nil
 
 return function(p1)
-	-- upvalues: UseDesignTokensFunction (copy), UseTokensFunction (copy), UseSelectorFunction (copy), GameInfosReducer (copy), GameHydrationReactModule (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), UseDispatchFunction (copy), ReactModule (copy), ApiFetchGameDetails (copy), GetGameTileLayoutDataModule (copy), FFlagLuaAppHomeThumbnailPrefetch (copy), ResolveGameTileThumbnailUriModule (copy), ItemLayoutDataParsingUtilsModule (copy), FormatExperienceThumbnailModule (copy), GameTileViewConfigModule (copy), IsVRAppBuildFunction (copy), UseIsHoveredTileModule (copy), HoverTileCoordinatorModule (copy), GameCollectionItemTypes (copy), SponsoredGamesRecordClickFunction (copy), AppExperienceActionRowModule (copy), GridTileTextFooterModule (copy), CreatorNameMetadataModule (copy), GameStatsModule (copy), GameTileConstantsModule (copy), ImpressionsTagUtility (copy), UseTagAsViewportAutoplayCandidateFunction (copy), FFlagLuaAppTileVideoCandidateOnly (copy), GetTileBadgeByPositionConfigFromEntryModule (copy), GameTileThumbnailBadgesModule (copy), GameTileViewModule (copy), UserGameSettings (copy)
+	-- upvalues: UseDesignTokensFunction (copy), UseTokensFunction (copy), FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon (copy), ResponsiveModule (copy), UseSelectorFunction (copy), GameInfosReducer (copy), GameHydrationReactModule (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), UseDispatchFunction (copy), ReactModule (copy), ApiFetchGameDetails (copy), GetGameTileLayoutDataModule (copy), FFlagLuaAppHomeThumbnailPrefetch (copy), ResolveGameTileThumbnailUriModule (copy), ItemLayoutDataParsingUtilsModule (copy), FormatExperienceThumbnailModule (copy), GameTileViewConfigModule (copy), IsVRAppBuildFunction (copy), UseIsHoveredTileModule (copy), HoverTileCoordinatorModule (copy), GameCollectionItemTypes (copy), SponsoredGamesRecordClickFunction (copy), AppExperienceActionRowModule (copy), GridTileTextFooterModule (copy), CreatorNameMetadataModule (copy), GameStatsModule (copy), GameTileConstantsModule (copy), ImpressionsTagUtility (copy), UseTagAsViewportAutoplayCandidateFunction (copy), FFlagLuaAppTileVideoCandidateOnly (copy), GetTileBadgeByPositionConfigFromEntryModule (copy), GameTileThumbnailBadgesModule (copy), ResolveIarcRatingIconModule (copy), EmphasisTileIarcMobileFullIconHeight (copy), EmphasisTileIarcFullIconHeight (copy), EmphasisTileIarcMobileMinimizedIconHeight (copy), EmphasisTileIarcMinimizedIconHeight (copy), GameTileIarcRatingIconModule (copy), GameTileViewModule (copy), UserGameSettings (copy)
 	local UseDesignTokensResult = UseDesignTokensFunction()
 	local UseTokensResult = UseTokensFunction()
+	local UseBreakpointXOrSmallerResult = if FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon then ResponsiveModule.useBreakpointXOrSmaller(ResponsiveModule.Keys.Small) else false
 	local UniverseId = p1.entry.universeId
 	local UseSelectorResult = UseSelectorFunction(function(p2)
 		-- upvalues: GameInfosReducer (upval), UniverseId (copy)
@@ -260,6 +269,23 @@ return function(p1)
 		Element = ReactModule.createElement(GameTileThumbnailBadgesModule, {
 			tileBadgesByPosition = TileBadgeByPositionConfigFromEntryModule
 		})
+	end
+	if FFlagLuaAppNonSduiEmphasisTileIarcRatingIcon and (not ShowDescription and ResolveIarcRatingIconModule(UseGameInfoResult) ~= nil) then
+		if TileBadgeByPositionConfigFromEntryModule and p1.entry.badgePosition == GameTileConstantsModule.TileBadgePositionValues.ImageBottomRight then
+			Element = nil
+		end
+		local Scale = UseTokensResult.Config.UI.Scale
+		local Element1 = ReactModule.createElement(GameTileIarcRatingIconModule, {
+			gameInfo = UseGameInfoResult,
+			fullIconHeight = (if UseBreakpointXOrSmallerResult then EmphasisTileIarcMobileFullIconHeight else EmphasisTileIarcFullIconHeight) * Scale,
+			minimizedIconHeight = (if UseBreakpointXOrSmallerResult then EmphasisTileIarcMobileMinimizedIconHeight else EmphasisTileIarcMinimizedIconHeight) * Scale
+		})
+		
+		if Element then
+			Element = ReactModule.createElement(ReactModule.Fragment, nil, { TileBadges = Element, IarcRatingIcon = Element1 })
+		else
+			Element = Element1
+		end
 	end
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,

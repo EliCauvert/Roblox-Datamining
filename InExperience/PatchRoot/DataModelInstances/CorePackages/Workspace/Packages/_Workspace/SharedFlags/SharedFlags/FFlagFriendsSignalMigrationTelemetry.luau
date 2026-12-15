@@ -1,3 +1,1 @@
-﻿local FFlagFriendSortedByPresenceSignalsImplementationModule = require(script.Parent.FFlagFriendSortedByPresenceSignalsImplementation)
-
-return game:DefineFastFlag("FriendsSignalMigrationTelemetry_v1", false) and FFlagFriendSortedByPresenceSignalsImplementationModule
+﻿return game:DefineFastFlag("FriendsSignalMigrationTelemetry_v1", false)

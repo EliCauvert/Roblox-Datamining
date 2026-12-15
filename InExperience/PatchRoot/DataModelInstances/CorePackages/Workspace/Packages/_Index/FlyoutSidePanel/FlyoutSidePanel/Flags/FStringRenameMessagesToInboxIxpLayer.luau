@@ -1,0 +1,1 @@
+﻿return game:DefineFastString("RenameMessagesToInboxIxpLayer", "User.Communication.Inbox")

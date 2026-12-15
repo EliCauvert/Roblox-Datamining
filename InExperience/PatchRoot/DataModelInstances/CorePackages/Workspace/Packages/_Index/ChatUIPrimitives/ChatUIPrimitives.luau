@@ -29,13 +29,11 @@ return {
 		TextChannelWindowPerfTracker = require(script.Telemetry.TextChannelWindowPerfTracker)
 	},
 	Flags = {
-		FFlagExpChatAddressFrame0Flash = require(script.Flags.FFlagExpChatAddressFrame0Flash),
 		FFlagExpChatExpressionPillSelectableOnCooldown = require(script.Flags.FFlagExpChatExpressionPillSelectableOnCooldown),
-		FFlagExpChatExpressionTrayReducedMotion = require(script.Flags.FFlagExpChatExpressionTrayReducedMotion),
 		FFlagExpChatHidePlaceholderUnderOverlay = require(script.Flags.FFlagExpChatHidePlaceholderUnderOverlay),
 		FFlagExpChatMessageListScrollParity = require(script.Flags.FFlagExpChatMessageListScrollParity),
 		FFlagExpChatMessageListFinishIntervals = require(script.Flags.FFlagExpChatMessageListFinishIntervals),
-		FFlagExpChatPerfTrackerTabName = require(script.Flags.FFlagExpChatPerfTrackerTabName),
+		FFlagExpChatMessageListInlineMetrics = require(script.Flags.FFlagExpChatMessageListInlineMetrics),
 		FFlagTCWTranslationSupport = require(script.Flags.FFlagTCWTranslationSupport)
 	}
 }

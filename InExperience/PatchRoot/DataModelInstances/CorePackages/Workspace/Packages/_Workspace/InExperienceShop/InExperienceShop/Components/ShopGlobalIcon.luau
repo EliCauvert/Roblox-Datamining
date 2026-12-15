@@ -264,8 +264,7 @@ return function(p1)
 				local LoggingProtocolModule = require(Parent.LoggingProtocol)
 				LoggingProtocolModule.default:logRobloxTelemetryEvent(require(InExperienceShop.Events.ShopIconClickEvent), {
 					LoggingProtocolModule.StandardizedFields.addPlaceId,
-					LoggingProtocolModule.StandardizedFields.addUniverseId,
-					LoggingProtocolModule.StandardizedFields.addSessionId
+					LoggingProtocolModule.StandardizedFields.addUniverseId
 				}, {})
 			end
 			if p1.onActivated then

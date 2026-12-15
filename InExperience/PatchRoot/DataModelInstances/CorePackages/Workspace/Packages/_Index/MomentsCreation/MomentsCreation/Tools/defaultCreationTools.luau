@@ -2,19 +2,22 @@
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local StickerToolModule = require(MomentsCreation.Tools.stickerTool)
 local VoiceToolModule = require(MomentsCreation.Tools.voiceTool)
-local GetFFlagMomentsStickerButtonFunction = require(MomentsCreation.Parent.MomentsCommon).Flags.GetFFlagMomentsStickerButton
 local GetFFlagMomentsTTSAudioOverlayModule = require(MomentsCreation.Flags.GetFFlagMomentsTTSAudioOverlay)
-local List = {
+local FFlagMomentsReframeToolModule = require(MomentsCreation.Flags.FFlagMomentsReframeTool)
+local DefaultCreationToolsModule = {
 	require(MomentsCreation.Tools.trimTool),
 	require(MomentsCreation.Tools.musicTool),
 	require(MomentsCreation.Tools.textTool),
 	(require(MomentsCreation.Tools.generateTextTool))
 }
 
-if GetFFlagMomentsStickerButtonFunction() then
-	table.insert(List, StickerToolModule)
+if require(MomentsCreation.Parent.MomentsCommon).Flags.GetFFlagMomentsStickerButton() then
+	table.insert(DefaultCreationToolsModule, StickerToolModule)
 end
 if GetFFlagMomentsTTSAudioOverlayModule and game:GetEngineFeature("TextToSpeechPlatformPreview") then
-	table.insert(List, VoiceToolModule)
+	table.insert(DefaultCreationToolsModule, VoiceToolModule)
 end
-return List
+if FFlagMomentsReframeToolModule then
+	table.insert(DefaultCreationToolsModule, require(MomentsCreation.Tools.reframeTool))
+end
+return DefaultCreationToolsModule

@@ -18,14 +18,18 @@ return function(p1)
 	local CustomFields = nil
 	if TelemetryServicePlaySessionInfoEnabledEngineFeature then
 		StandardizedFields = {
-			"addPlaceId",
-			"addUniverseId",
-			"addPlaySessionId",
-			"addSessionInfo"
+			Enum.TelemetryStandardizedField.AddPlaceId,
+			Enum.TelemetryStandardizedField.AddUniverseId,
+			Enum.TelemetryStandardizedField.AddPlaySessionId,
+			Enum.TelemetryStandardizedField.AddSessionInfo
 		}
 		CustomFields = { is_toggle_open = tostring(p1) }
 	else
-		StandardizedFields = { "addPlaceId", "addUniverseId", "addSessionInfo" }
+		StandardizedFields = {
+			Enum.TelemetryStandardizedField.AddPlaceId,
+			Enum.TelemetryStandardizedField.AddUniverseId,
+			Enum.TelemetryStandardizedField.AddSessionInfo
+		}
 		CustomFields = {
 			is_toggle_open = tostring(p1),
 			playsessionid = RbxAnalyticsService:GetPlaySessionId()

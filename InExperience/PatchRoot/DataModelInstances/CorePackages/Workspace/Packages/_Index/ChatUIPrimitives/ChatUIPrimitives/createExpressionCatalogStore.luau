@@ -1,13 +1,10 @@
 ﻿local ChatUIPrimitives = script:FindFirstAncestor("ChatUIPrimitives")
-local FFlagExpChatUseExpressionCatalogNormalizerModule = require(ChatUIPrimitives.Flags.FFlagExpChatUseExpressionCatalogNormalizer)
 local NormalizeExpressionCatalogModule = require(ChatUIPrimitives.PresetChat.normalizeExpressionCatalog)
-local NormalizePresetCatalogModule = require(ChatUIPrimitives.PresetChat.normalizePresetCatalog)
-local PresetCatalogToExpressionCatalogModule = require(ChatUIPrimitives.PresetChat.presetCatalogToExpressionCatalog)
 local _ = require(ChatUIPrimitives.UniversalMessage.Types)
 local CreateSignalFunction = require(ChatUIPrimitives.Parent.Signals).createSignal
 
 return function(Callback)
-	-- upvalues: CreateSignalFunction (copy), FFlagExpChatUseExpressionCatalogNormalizerModule (copy), NormalizeExpressionCatalogModule (copy), NormalizePresetCatalogModule (copy), PresetCatalogToExpressionCatalogModule (copy)
+	-- upvalues: CreateSignalFunction (copy), NormalizeExpressionCatalogModule (copy)
 	local GameSettings = UserSettings().GameSettings
 	local Disabled, Disabled2 = CreateSignalFunction("disabled")
 	local Signal, Signal2 = CreateSignalFunction({})
@@ -17,37 +14,23 @@ return function(Callback)
 	local Count1 = 0
 	
 	local function refresh()
-		-- upvalues: Count1 (ref), Signal2_1 (copy), Callback (copy), FFlagExpChatUseExpressionCatalogNormalizerModule (upval), NormalizeExpressionCatalogModule (upval), Disabled2 (copy), Signal2 (copy), NormalizePresetCatalogModule (upval), PresetCatalogToExpressionCatalogModule (upval)
+		-- upvalues: Count1 (ref), Signal2_1 (copy), Callback (copy), NormalizeExpressionCatalogModule (upval), Disabled2 (copy), Signal2 (copy)
 		Count1 += 1
 		local Count: number = Count1
 		Signal2_1(true)
 		task.spawn(function()
-			-- upvalues: Callback (upval), Count (copy), Count1 (upval), Signal2_1 (upval), FFlagExpChatUseExpressionCatalogNormalizerModule (upval), NormalizeExpressionCatalogModule (upval), Disabled2 (upval), Signal2 (upval), NormalizePresetCatalogModule (upval), PresetCatalogToExpressionCatalogModule (upval)
+			-- upvalues: Callback (upval), Count (copy), Count1 (upval), Signal2_1 (upval), NormalizeExpressionCatalogModule (upval), Disabled2 (upval), Signal2 (upval)
 			local v1 = Callback()
 			
 			if Count ~= Count1 then return end
 			Signal2_1(false)
+			local v2 = if v1 == nil then nil else NormalizeExpressionCatalogModule(v1)
 			
-			if FFlagExpChatUseExpressionCatalogNormalizerModule then
-				local v2 = if v1 == nil then nil else NormalizeExpressionCatalogModule(v1)
+			if v2 ~= nil then
+				Disabled2(v2.status)
+				Signal2(v2.categoryGroups)
 				
-				if v2 ~= nil then
-					Disabled2(v2.status)
-					Signal2(v2.categoryGroups)
-					
-					return
-				end
 				return
-			else
-				local v3 = if v1 == nil then nil else NormalizePresetCatalogModule(v1)
-				
-				if v3 ~= nil then
-					local v4 = PresetCatalogToExpressionCatalogModule(v3)
-					Disabled2(v4.status)
-					Signal2(v4.categoryGroups)
-					
-					return
-				end
 			end
 		end)
 	end
@@ -57,7 +40,7 @@ return function(Callback)
 		getCategoryGroups = Signal,
 		getIsLoading = Signal1,
 		acquire = function()
-			-- upvalues: Count (ref), Count1 (ref), Signal2_1 (copy), Callback (copy), FFlagExpChatUseExpressionCatalogNormalizerModule (upval), NormalizeExpressionCatalogModule (upval), Disabled2 (copy), Signal2 (copy), NormalizePresetCatalogModule (upval), PresetCatalogToExpressionCatalogModule (upval), List (copy), GameSettings (copy), refresh (copy)
+			-- upvalues: Count (ref), Count1 (ref), Signal2_1 (copy), Callback (copy), NormalizeExpressionCatalogModule (upval), Disabled2 (copy), Signal2 (copy), List (copy), GameSettings (copy), refresh (copy)
 			Count += 1
 			
 			if Count == 1 then
@@ -65,32 +48,18 @@ return function(Callback)
 				local Count2: number = Count1
 				Signal2_1(true)
 				task.spawn(function()
-					-- upvalues: Callback (upval), Count2 (copy), Count1 (upval), Signal2_1 (upval), FFlagExpChatUseExpressionCatalogNormalizerModule (upval), NormalizeExpressionCatalogModule (upval), Disabled2 (upval), Signal2 (upval), NormalizePresetCatalogModule (upval), PresetCatalogToExpressionCatalogModule (upval)
+					-- upvalues: Callback (upval), Count2 (copy), Count1 (upval), Signal2_1 (upval), NormalizeExpressionCatalogModule (upval), Disabled2 (upval), Signal2 (upval)
 					local v1 = Callback()
 					
 					if Count2 ~= Count1 then return end
 					Signal2_1(false)
+					local v2 = if v1 == nil then nil else NormalizeExpressionCatalogModule(v1)
 					
-					if FFlagExpChatUseExpressionCatalogNormalizerModule then
-						local v2 = if v1 == nil then nil else NormalizeExpressionCatalogModule(v1)
+					if v2 ~= nil then
+						Disabled2(v2.status)
+						Signal2(v2.categoryGroups)
 						
-						if v2 ~= nil then
-							Disabled2(v2.status)
-							Signal2(v2.categoryGroups)
-							
-							return
-						end
 						return
-					else
-						local v3 = if v1 == nil then nil else NormalizePresetCatalogModule(v1)
-						
-						if v3 ~= nil then
-							local v4 = PresetCatalogToExpressionCatalogModule(v3)
-							Disabled2(v4.status)
-							Signal2(v4.categoryGroups)
-							
-							return
-						end
 					end
 				end)
 				table.insert(List, GameSettings:GetPropertyChangedSignal("ChatTranslationLocale"):Connect(refresh))

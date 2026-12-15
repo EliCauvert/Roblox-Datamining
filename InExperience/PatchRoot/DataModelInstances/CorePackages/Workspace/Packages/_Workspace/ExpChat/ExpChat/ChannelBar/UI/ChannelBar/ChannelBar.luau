@@ -20,14 +20,13 @@ local v1 = require(ExpChat.Stores.GetFocusNavigationStore)(false)
 local FFlagExpChatUseChannelTabsStore = require(Parent.SharedFlags).FFlagExpChatUseChannelTabsStore
 local FFlagExpChatTabShortcutNav = require(Parent.SharedFlags).FFlagExpChatTabShortcutNav
 local ExpChatPerfTracker = require(Parent.ChatUIPrimitives).Telemetry.ExpChatPerfTracker
-local FFlagExpChatPerfTrackerTabName = require(Parent.ChatUIPrimitives).Flags.FFlagExpChatPerfTrackerTabName
 local FFlagExpChatStickyTabs = require(Parent.SharedFlags).FFlagExpChatStickyTabs
 local FFlagExpChatStickyTabsLogExposureModule = require(ExpChat.Flags.FFlagExpChatStickyTabsLogExposure)
 local GetChatLayoutStoreModule = require(ExpChat.Stores.GetChatLayoutStore)
 local FFlagExpChatMemoizeChannelBarModule = require(ExpChat.Flags.FFlagExpChatMemoizeChannelBar)
 local ChannelTabModule = require(script.Parent.Parent.ChannelTab)
 local LogStickyTabsExposureModule = require(ExpChat.StickyTabs.logStickyTabsExposure)
-local JoinResult = CryoModule.List.join(Analytics.DefaultStandardizedFields, { "addPlaceInstanceId" }, if require(ExpChat.Flags.FFlagGlobalTextChatAddPlaySessionField) then { "addPlaySessionId" } else {})
+local JoinResult = CryoModule.List.join(Analytics.DefaultStandardizedFields, { Enum.TelemetryStandardizedField.AddPlaceInstanceId }, if require(ExpChat.Flags.FFlagGlobalTextChatAddPlaySessionField) then { Enum.TelemetryStandardizedField.AddPlaySessionId } else {})
 local IconsNavigationCycleDown = Images["icons/navigation/cycleDown"]
 local _Color3 = Color3.fromRGB(255, 255, 255)
 local _Color3_1 = Color3.fromRGB(100, 100, 100)
@@ -51,7 +50,7 @@ local function setTransparency(p1, TransparencyValue)
 end
 
 return function(p1)
-	-- upvalues: ConfigModule (copy), ReactModule (copy), SignalsReactModule (copy), GetChatLayoutStoreModule (copy), v1 (copy), ReactFocusNavigationModule (copy), UseSelectionCursorFunction (copy), CursorKind (copy), FFlagExpChatTabShortcutNav (copy), FFlagExpChatMemoizeChannelBarModule (copy), setTransparency (copy), UserInputService (copy), CreateEffectFunction (copy), FFlagExpChatUseChannelTabsStore (copy), ExpChatTabNavFocusPollDelayFrames (copy), RunService (copy), ExpChatTabNavFocusPollFrames (copy), ExpChatPerfTracker (copy), FFlagExpChatPerfTrackerTabName (copy), Analytics (copy), JoinResult (copy), FFlagExpChatStickyTabs (copy), FFlagExpChatStickyTabsLogExposureModule (copy), LogStickyTabsExposureModule (copy), ChannelTabModule (copy), TextChatService (copy), UseInterpolatedClientSettingsModule (copy), _Color3_1 (copy), ImageSetLabel (copy), IconsNavigationCycleDown (copy), _Color3 (copy)
+	-- upvalues: ConfigModule (copy), ReactModule (copy), SignalsReactModule (copy), GetChatLayoutStoreModule (copy), v1 (copy), ReactFocusNavigationModule (copy), UseSelectionCursorFunction (copy), CursorKind (copy), FFlagExpChatTabShortcutNav (copy), FFlagExpChatMemoizeChannelBarModule (copy), setTransparency (copy), UserInputService (copy), CreateEffectFunction (copy), FFlagExpChatUseChannelTabsStore (copy), ExpChatTabNavFocusPollDelayFrames (copy), RunService (copy), ExpChatTabNavFocusPollFrames (copy), ExpChatPerfTracker (copy), Analytics (copy), JoinResult (copy), FFlagExpChatStickyTabs (copy), FFlagExpChatStickyTabsLogExposureModule (copy), LogStickyTabsExposureModule (copy), ChannelTabModule (copy), TextChatService (copy), UseInterpolatedClientSettingsModule (copy), _Color3_1 (copy), ImageSetLabel (copy), IconsNavigationCycleDown (copy), _Color3 (copy)
 	local Count = 0
 	
 	for _ in pairs(p1.allChannelTabs) do
@@ -74,7 +73,7 @@ return function(p1)
 	local v3 = nil
 	
 	if FFlagExpChatTabShortcutNav then
-		v2, v54 = ReactModule.useState(nil)
+		v2, v53 = ReactModule.useState(nil)
 	end
 	local UseRefResult1 = if FFlagExpChatTabShortcutNav then ReactModule.useRef({}) else nil
 	local v4 = nil
@@ -210,7 +209,7 @@ return function(p1)
 	end, { Floored, p1.allChannelTabs })
 	
 	local function handleTabSelected(Name)
-		-- upvalues: p1 (copy), FFlagExpChatUseChannelTabsStore (upval), Floored (copy), ExpChatPerfTracker (upval), FFlagExpChatPerfTrackerTabName (upval), UseSignalStateResult1 (copy), UseRefResult (copy), UseFocusGuiObjectResult (copy), Analytics (upval), JoinResult (upval), FFlagExpChatStickyTabs (upval), FFlagExpChatStickyTabsLogExposureModule (upval), LogStickyTabsExposureModule (upval), UseStateResult2_1 (copy)
+		-- upvalues: p1 (copy), FFlagExpChatUseChannelTabsStore (upval), Floored (copy), ExpChatPerfTracker (upval), UseSignalStateResult1 (copy), UseRefResult (copy), UseFocusGuiObjectResult (copy), Analytics (upval), JoinResult (upval), FFlagExpChatStickyTabs (upval), FFlagExpChatStickyTabsLogExposureModule (upval), LogStickyTabsExposureModule (upval), UseStateResult2_1 (copy)
 		local AllChannelTab = p1.allChannelTabs[Name]
 		
 		if AllChannelTab == nil then return end
@@ -218,7 +217,7 @@ return function(p1)
 		local IsTabIndexBelow = TabIndex <= Floored
 		local Type = if FFlagExpChatUseChannelTabsStore then AllChannelTab.type else AllChannelTab.Type
 		ExpChatPerfTracker.cancelAll()
-		ExpChatPerfTracker.start(ExpChatPerfTracker.Events.ChatWindowTabSwitchTTI, { tabId = Name }, if FFlagExpChatPerfTrackerTabName then { tabName = Name } else nil)
+		ExpChatPerfTracker.start(ExpChatPerfTracker.Events.ChatWindowTabSwitchTTI, { tabId = Name }, { tabName = Name })
 		
 		if not IsTabIndexBelow and UseSignalStateResult1 and UseRefResult.current then
 			UseFocusGuiObjectResult(UseRefResult.current)

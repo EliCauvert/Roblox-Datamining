@@ -1,6 +1,7 @@
 ﻿local Reactions = script:FindFirstAncestor("Reactions")
 local ReactionTriggerModule = require(Reactions.Enums.ReactionTrigger)
 local ThumbsUp = require(Reactions.Enums.ReactionType).ThumbsUp
+local ReactionTriggerDefaultReaction = game:DefineFastFlag("ReactionTriggerDefaultReaction", false)
 
 local function _(List)
 	for i, value in List do
@@ -12,8 +13,9 @@ local function _(List)
 end
 
 return function(State, ButtonTap, p1, p2)
-	-- upvalues: ThumbsUp (copy), ReactionTriggerModule (copy)
+	-- upvalues: ReactionTriggerDefaultReaction (copy), ThumbsUp (copy), ReactionTriggerModule (copy)
 	local IsAllowMultiple: boolean = p2 ~= nil and p2.allowMultiple == true
+	local DefaultReaction = if ReactionTriggerDefaultReaction and p2 ~= nil and p2.defaultReaction ~= nil then p2.defaultReaction else ThumbsUp
 	local Removed = nil
 	
 	if IsAllowMultiple then
@@ -28,7 +30,7 @@ return function(State, ButtonTap, p1, p2)
 			end
 		end
 	end
-	local P3 = (if ButtonTap == ReactionTriggerModule.PickerSelect then p1 else ButtonTap == ReactionTriggerModule.ButtonTap and p1 or Removed) or ThumbsUp
+	local P3 = (if ButtonTap == ReactionTriggerModule.PickerSelect then p1 else ButtonTap == ReactionTriggerModule.ButtonTap and p1 or Removed) or DefaultReaction
 	local IsSelectedReaction = State.selectedReactions[P3] == true
 	
 	if IsSelectedReaction and ButtonTap == ReactionTriggerModule.DoubleTap then

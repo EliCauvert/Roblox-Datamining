@@ -330,11 +330,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				if not UseRefResult2.current then
 					UseRefResult2.current = true
 					
-					if FlagsModule.FoundationNumberInputScrubCallbackProps and WithDefaultsModuleResult.onScrubStarted then
+					if WithDefaultsModuleResult.onScrubStarted then
 						WithDefaultsModuleResult.onScrubStarted()
 					end
 				end
-			elseif FlagsModule.FoundationNumberInputScrubCallbackProps and WithDefaultsModuleResult.onScrubStarted and not UseRefResult2.current then
+			elseif WithDefaultsModuleResult.onScrubStarted and not UseRefResult2.current then
 				WithDefaultsModuleResult.onScrubStarted()
 				UseRefResult2.current = true
 			end
@@ -344,105 +344,54 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		UseResult5,
 		WithDefaultsModuleResult.step,
 		UseResult3,
-		if FlagsModule.FoundationNumberInputScrubCallbackProps then WithDefaultsModuleResult.onScrubStarted else nil,
+		WithDefaultsModuleResult.onScrubStarted,
 		Entry
 	})
 	local UseResult12 = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult1 (copy), FlagsModule (upval), WithDefaultsModuleResult (copy), UseRefResult2 (copy)
+		-- upvalues: UseRefResult1 (copy), WithDefaultsModuleResult (copy), UseRefResult2 (copy)
 		if UseRefResult1.current then
 			UseRefResult1.current = nil
 			
-			if FlagsModule.FoundationNumberInputScrubCallbackProps and WithDefaultsModuleResult.onScrubEnded and UseRefResult2.current then
+			if WithDefaultsModuleResult.onScrubEnded and UseRefResult2.current then
 				WithDefaultsModuleResult.onScrubEnded()
 			end
 		end
 		UseRefResult2.current = false
-	end, {
-		if FlagsModule.FoundationNumberInputScrubCallbackProps then WithDefaultsModuleResult.onScrubEnded else nil
-	})
-	local v1 = nil
-	local Transparency = nil
-	local Transparency1 = nil
-	
-	if FlagsModule.FoundationFixColorOnScrubbableNumberInput then
-		local FgStyle = UseTextInputVariantsModuleResult.container.fgStyle
-		local BgStyle = UseTextInputVariantsModuleResult.container.bgStyle
-		v1 = if BgStyle and BgStyle.Color3 then BgStyle.Color3 else UseTokensModuleResult.Color.Shift.Shift_100.Color3
-		Transparency = if FgStyle and FgStyle.Transparency then FgStyle.Transparency else UseTokensModuleResult.Color.None.Transparency
-		Transparency1 = if BgStyle and BgStyle.Transparency then BgStyle.Transparency else UseTokensModuleResult.Color.None.Transparency
-	else
-		Transparency = UseTokensModuleResult.Color.Shift.Shift_300.Transparency
-		Transparency1 = UseTokensModuleResult.Color.Shift.Shift_100.Transparency
-	end
+	end, { WithDefaultsModuleResult.onScrubEnded })
+	local FgStyle = UseTextInputVariantsModuleResult.container.fgStyle
+	local BgStyle = UseTextInputVariantsModuleResult.container.bgStyle
+	local BgStyleColor3 = if BgStyle and BgStyle.Color3 then BgStyle.Color3 else UseTokensModuleResult.Color.Shift.Shift_100.Color3
+	local Transparency = if FgStyle and FgStyle.Transparency then FgStyle.Transparency else UseTokensModuleResult.Color.None.Transparency
+	local Transparency1 = if BgStyle and BgStyle.Transparency then BgStyle.Transparency else UseTokensModuleResult.Color.None.Transparency
 	local IsMagnitudeBelow: boolean = math.abs(WithDefaultsModuleResult.maximum) < 1e999 and math.abs(WithDefaultsModuleResult.minimum) < 1e999
-	local UseMemoResult8 = nil
-	local UseMemoResult7 = nil
-	
-	if FlagsModule.FoundationNumberInputScrubbingUsesOffset then
-		UseMemoResult8 = ReactModule.useMemo(function(): NumberSequence
-			-- upvalues: Transparency (ref), Transparency1 (ref)
-			return NumberSequence.new({
-				NumberSequenceKeypoint.new(0, Transparency),
-				NumberSequenceKeypoint.new(0.499, Transparency),
-				NumberSequenceKeypoint.new(0.5, Transparency1),
-				NumberSequenceKeypoint.new(1, Transparency1)
-			})
-		end, { Transparency, Transparency1 })
-		UseMemoResult7 = ReactModule.useMemo(function()
-			-- upvalues: MapBindableModule (upval), WithDefaultsModuleResult (copy), IsMagnitudeBelow (copy), UseResult1 (copy)
-			return MapBindableModule(WithDefaultsModuleResult.value, function(p2): Vector2
-				-- upvalues: IsMagnitudeBelow (upval), UseResult1 (upval), WithDefaultsModuleResult (upval)
-				local MinimumRatio = 0
-				
-				if p2 and IsMagnitudeBelow then
-					local UseResultResult = UseResult1(p2)
-					MinimumRatio = if WithDefaultsModuleResult.maximum == WithDefaultsModuleResult.minimum then 1 else (UseResultResult - WithDefaultsModuleResult.minimum) / (WithDefaultsModuleResult.maximum - WithDefaultsModuleResult.minimum)
-				end
-				return if MinimumRatio <= 0 then Vector2.new(-1, 0) elseif MinimumRatio >= 1 then Vector2.new(1, 0) else Vector2.new(MinimumRatio - 0.5, 0)
-			end)
-		end, {
-			WithDefaultsModuleResult.value,
-			UseResult1,
-			WithDefaultsModuleResult.maximum,
-			WithDefaultsModuleResult.minimum,
-			IsMagnitudeBelow
+	local UseMemoResult7 = ReactModule.useMemo(function(): NumberSequence
+		-- upvalues: Transparency (copy), Transparency1 (copy)
+		return NumberSequence.new({
+			NumberSequenceKeypoint.new(0, Transparency),
+			NumberSequenceKeypoint.new(0.499, Transparency),
+			NumberSequenceKeypoint.new(0.5, Transparency1),
+			NumberSequenceKeypoint.new(1, Transparency1)
 		})
-	else
-		UseMemoResult8 = ReactModule.useMemo(function()
-			-- upvalues: MapBindableModule (upval), WithDefaultsModuleResult (copy), UseResult1 (copy), Transparency1 (ref), Transparency (ref)
-			return MapBindableModule(WithDefaultsModuleResult.value, function(p2): NumberSequence
-				-- upvalues: WithDefaultsModuleResult (upval), UseResult1 (upval), Transparency1 (upval), Transparency (upval)
-				local MinimumRatio = 0
-				
-				if p2 and WithDefaultsModuleResult.maximum and WithDefaultsModuleResult.minimum then
-					local UseResultResult = UseResult1(p2)
-					MinimumRatio = if WithDefaultsModuleResult.maximum == WithDefaultsModuleResult.minimum then 1 else (UseResultResult - WithDefaultsModuleResult.minimum) / (WithDefaultsModuleResult.maximum - WithDefaultsModuleResult.minimum)
-				end
-				if MinimumRatio == 0 then
-					return NumberSequence.new(Transparency1)
-				end
-				if MinimumRatio == 1 then
-					return NumberSequence.new(Transparency)
-				end
-				if MinimumRatio <= 0 and MinimumRatio >= 1 then
-					return NumberSequence.new(Transparency1)
-				end
-				local List = {
-					NumberSequenceKeypoint.new(0, Transparency),
-					NumberSequenceKeypoint.new(MinimumRatio, Transparency),
-					NumberSequenceKeypoint.new(math.min(MinimumRatio + 0.001, 1), Transparency1)
-				}
-				
-				if MinimumRatio < 0.999 then
-					table.insert(List, NumberSequenceKeypoint.new(1, Transparency1))
-				end
-				return NumberSequence.new(List)
-			end)
-		end, {
-			Transparency, Transparency1, WithDefaultsModuleResult.value, UseResult1,
-			WithDefaultsModuleResult.maximum, WithDefaultsModuleResult.minimum
-		})
-	end
+	end, { Transparency, Transparency1 })
+	local UseMemoResult8 = ReactModule.useMemo(function()
+		-- upvalues: MapBindableModule (upval), WithDefaultsModuleResult (copy), IsMagnitudeBelow (copy), UseResult1 (copy)
+		return MapBindableModule(WithDefaultsModuleResult.value, function(p2): Vector2
+			-- upvalues: IsMagnitudeBelow (upval), UseResult1 (upval), WithDefaultsModuleResult (upval)
+			local MinimumRatio = 0
+			
+			if p2 and IsMagnitudeBelow then
+				local UseResultResult = UseResult1(p2)
+				MinimumRatio = if WithDefaultsModuleResult.maximum == WithDefaultsModuleResult.minimum then 1 else (UseResultResult - WithDefaultsModuleResult.minimum) / (WithDefaultsModuleResult.maximum - WithDefaultsModuleResult.minimum)
+			end
+			return if MinimumRatio <= 0 then Vector2.new(-1, 0) elseif MinimumRatio >= 1 then Vector2.new(1, 0) else Vector2.new(MinimumRatio - 0.5, 0)
+		end)
+	end, {
+		WithDefaultsModuleResult.value,
+		UseResult1,
+		WithDefaultsModuleResult.maximum,
+		WithDefaultsModuleResult.minimum,
+		IsMagnitudeBelow
+	})
 	ReactModule.useEffect(function()
 		-- upvalues: UseResult (copy), ReactIsModule (upval), WithDefaultsModuleResult (copy), UseBindingResult2 (copy), UseResult3 (copy)
 		if not UseResult() and not ReactIsModule.isBinding(WithDefaultsModuleResult.value) then
@@ -466,7 +415,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		hint = WithDefaultsModuleResult.hint,
 		textBoxRef = UseComposedRefResult,
 		input = function(Ref)
-			-- upvalues: IsNotControlsVariantMatch (copy), Element (copy), ReactModule (upval), InternalTextInputModule (upval), WithDefaultsModuleResult (copy), JoinBindablesModule (upval), UseBindingResult (copy), UseResult (copy), UseResult3 (copy), HasError (copy), UseTextInputVariantsModuleResult (copy), UseTextSizeModuleResult (copy), p1 (copy), UseResult7 (copy), UseResult6 (copy), UseResult4 (copy), IsNotOnMatch (copy), UseResult10 (copy), UseResult11 (copy), UseResult12 (copy), FlagsModule (upval), IsMagnitudeBelow (copy), v1 (ref), UseMemoResult8 (ref), UseMemoResult7 (ref), UseTokensModuleResult (copy), ViewModule (upval), IconModule (upval), IsNotPrefixMatch (copy), TextModule (upval), UseMemoResult4 (copy), UseMemoResult5 (copy), Width (copy), UseMemoResult6 (copy), SmallDelta (copy)
+			-- upvalues: IsNotControlsVariantMatch (copy), Element (copy), ReactModule (upval), InternalTextInputModule (upval), WithDefaultsModuleResult (copy), JoinBindablesModule (upval), UseBindingResult (copy), UseResult (copy), UseResult3 (copy), HasError (copy), UseTextInputVariantsModuleResult (copy), UseTextSizeModuleResult (copy), p1 (copy), UseResult7 (copy), UseResult6 (copy), UseResult4 (copy), IsNotOnMatch (copy), UseResult10 (copy), UseResult11 (copy), UseResult12 (copy), IsMagnitudeBelow (copy), BgStyleColor3 (copy), UseMemoResult7 (copy), UseMemoResult8 (copy), ViewModule (upval), IconModule (upval), IsNotPrefixMatch (copy), TextModule (upval), UseMemoResult4 (copy), UseMemoResult5 (copy), Width (copy), UseMemoResult6 (copy), SmallDelta (copy)
 			local Element1 = IsNotControlsVariantMatch and Element
 			
 			return ReactModule.createElement(ViewModule, {
@@ -510,14 +459,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 						onDragEnded = if IsNotOnMatch then UseResult12 else nil,
 						onReturnPressed = WithDefaultsModuleResult.onReturnPressed,
 						ref = Ref,
-						backgroundGradient = if FlagsModule.FoundationNumberInputScrubbingUsesOffset then if IsNotOnMatch and IsMagnitudeBelow then ReactModule.createElement("UIGradient", {
-							Color = ColorSequence.new(v1),
-							Transparency = UseMemoResult8,
-							Offset = UseMemoResult7
-						}) else nil elseif IsNotOnMatch and UseMemoResult8 then ReactModule.createElement("UIGradient", {
-							Rotation = 0,
-							Color = if FlagsModule.FoundationFixColorOnScrubbableNumberInput then ColorSequence.new(v1) else ColorSequence.new(UseTokensModuleResult.Color.Shift.Shift_300.Color3),
-							Transparency = UseMemoResult8
+						backgroundGradient = if IsNotOnMatch and IsMagnitudeBelow then ReactModule.createElement("UIGradient", {
+							Color = ColorSequence.new(BgStyleColor3),
+							Transparency = UseMemoResult7,
+							Offset = UseMemoResult8
 						}) else nil,
 						trailingElement = if WithDefaultsModuleResult.trailingIcon then ReactModule.createElement(ViewModule, { tag = "row align-y-center size-0-full auto-x" }, ReactModule.createElement(IconModule, {
 							name = WithDefaultsModuleResult.trailingIcon,

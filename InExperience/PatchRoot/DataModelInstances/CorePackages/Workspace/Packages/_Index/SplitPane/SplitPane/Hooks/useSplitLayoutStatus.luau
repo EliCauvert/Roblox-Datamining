@@ -140,6 +140,7 @@ return function(Entry, p1: number)
 		supportPaneMode = UseSignalStateResult2,
 		isRootAppStack = IsRouteNameMatch,
 		isSplitEnabled = SplitEligibilityModule1,
+		isBreakpointEnabled = UseSignalStateResult,
 		wasSplitPaneAvailable = UseSignalStateResult1
 	}
 end

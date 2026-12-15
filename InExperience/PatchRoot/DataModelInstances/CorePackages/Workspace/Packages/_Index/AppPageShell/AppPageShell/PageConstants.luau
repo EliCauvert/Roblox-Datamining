@@ -1,1 +1,1 @@
-﻿return { PageContentMode = { Scroll = "Scroll" } }
+﻿return { PageContentMode = { Scroll = "Scroll", List = "List" } }

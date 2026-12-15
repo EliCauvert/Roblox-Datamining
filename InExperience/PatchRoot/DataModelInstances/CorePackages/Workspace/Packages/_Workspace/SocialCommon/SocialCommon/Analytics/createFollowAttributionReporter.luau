@@ -12,7 +12,10 @@ return function(Callback)
 		-- upvalues: Callback (copy), config (upval)
 		Callback(config, {
 			eventContext = "SocialFollow",
-			standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
+			standardizedFields = {
+				Enum.TelemetryStandardizedField.AddSessionInfo,
+				Enum.TelemetryStandardizedField.AddOsInfo
+			},
 			customFields = { surface = p1.surface, source = p1.source or p1.surface }
 		})
 	end

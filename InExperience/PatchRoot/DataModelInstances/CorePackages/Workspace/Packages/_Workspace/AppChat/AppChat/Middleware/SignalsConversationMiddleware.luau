@@ -3,16 +3,19 @@ local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local CryoModule = require(Parent.Cryo)
+local SharedFlagsModule = require(Parent.SharedFlags)
 local SignalsExperimentalModule = require(Parent.SignalsExperimental)
 local ConstantsModule = require(AppChat.Constants)
+local IsUncommittedMessageModule = require(AppChat.MessageData.isUncommittedMessage)
 local ConversationChannelsModule = require(AppChat.Models.ConversationChannels)
 local ConversationModule = require(AppChat.Models.Conversation)
 local GetConversationMessageViewModelStoreModule = require(AppChat.Stores.GetConversationMessageViewModelStore)
 local GetConversationListStoreModule = require(AppChat.Stores.GetConversationListStore)
 local GetConversationStoreModule = require(AppChat.Stores.GetConversationStore)
 local GetConversationSearchDataHydrationModule = require(AppChat.Stores.GetConversationSearchDataHydration)
+local GetMessageReactionsStoreModule = require(AppChat.Stores.GetMessageReactionsStore)
+local GetMessageReactionsViewModelStoreModule = require(AppChat.Stores.GetMessageReactionsViewModelStore)
 local SearchIntroducedConversationIdsModule = require(AppChat.Stores.searchIntroducedConversationIds)
-local NetworkingBlockingModule = require(AppChat.Http.NetworkingBlocking)
 local NetworkingChatModule = require(AppChat.Http.NetworkingChat)
 local GetMessageSentUnixSecondsModule = require(AppChat.Utils.getMessageSentUnixSeconds)
 local GetUnixTimestampMillisModule = require(AppChat.Utils.getUnixTimestampMillis)
@@ -21,22 +24,50 @@ local _ = require(AppChat.AppChatData.Types)
 local FindNewestPreviewableMessageModule = require(AppChat.AppChatData.Conversations.findNewestPreviewableMessage)
 local HasPreviewableMessageNewerThanModule = require(AppChat.AppChatData.Conversations.hasPreviewableMessageNewerThan)
 local ShouldMarkUnreadModule = require(AppChat.AppChatData.Unread.shouldMarkUnread)
-local ChangedParticipantsModule = require(AppChat.Conversations.Actions.ChangedParticipants)
-local ConversationModerationTypeChangedModule = require(AppChat.Conversations.Actions.ConversationModerationTypeChanged)
-local FriendConversationCreatedModule = require(AppChat.Conversations.Actions.FriendConversationCreated)
-local FriendshipDestroyedModule = require(AppChat.Actions.FriendshipDestroyed)
-local ReceivedChannelsMigrationConflictModule = require(AppChat.Conversations.Actions.ReceivedChannelsMigrationConflict)
-local ReceivedConversationModule = require(AppChat.Conversations.Actions.ReceivedConversation)
-local ReceivedPageConversationsModule = require(AppChat.Conversations.Actions.ReceivedPageConversations)
-local RemovedConversationModule = require(AppChat.Conversations.Actions.RemovedConversation)
-local RenamedGroupConversationModule = require(AppChat.Conversations.Actions.RenamedGroupConversation)
-local RequestPageConversationsModule = require(AppChat.Conversations.Actions.RequestPageConversations)
-local ReceivedMessages = require(AppChat.Conversations).Actions.ReceivedMessages
-local SetUserTypingModule = require(AppChat.Conversations.Actions.SetUserTyping)
+local ReconciledPushHistoryModule = require(AppChat.Conversations.Actions.ReconciledPushHistory)
 local FFlagAppChatConversationLoadRetryModule = require(AppChat.Flags.FFlagAppChatConversationLoadRetry)
 local FFlagAppChatAnyServerSideConversationSearchModule = require(AppChat.Flags.FFlagAppChatAnyServerSideConversationSearch)
 local AppChatBatchConversationPageUpsert = game:DefineFastFlag("AppChatBatchConversationPageUpsert", false)
 local FFlagAppChatDerivedConversationLatestActivityModule = require(AppChat.Flags.FFlagAppChatDerivedConversationLatestActivity)
+local FFlagAppChatRefreshHistoryOnPush = require(Parent.SharedFlags).FFlagAppChatRefreshHistoryOnPush
+local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
+local FFlagAppChatUseSignalsForConversationsAsyncModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversationsAsync)
+local FFlagAppChatUseSignalsForParticipantMetadataModule = require(AppChat.Flags.FFlagAppChatUseSignalsForParticipantMetadata)
+local FFlagAppChatEnableReactions = SharedFlagsModule.FFlagAppChatEnableReactions
+local GetFFlagAppChatPCMFixBlockingFunction = SharedFlagsModule.getFFlagAppChatPCMFixBlocking
+
+local function _(p1): boolean
+	if typeof(p1) == "string" and p1 ~= "" then
+		local Number: number? = tonumber(p1)
+		
+		return Number == nil or Number > 0
+	else
+		return false
+	end
+end
+
+local function clearUserScopedFields(p1)
+	-- upvalues: FFlagAppChatUseSignalsForParticipantMetadataModule (copy), FFlagAppChatUseSignalsForConversationsAsyncModule (copy), FFlagAppChatUseSignalsForConversationsModule (copy), GetConversationMessageViewModelStoreModule (copy), FFlagAppChatEnableReactions (copy), GetMessageReactionsStoreModule (copy), GetMessageReactionsViewModelStoreModule (copy)
+	if FFlagAppChatUseSignalsForParticipantMetadataModule then
+		p1.clearParticipantMetadata()
+	end
+	if FFlagAppChatUseSignalsForConversationsAsyncModule or FFlagAppChatUseSignalsForConversationsModule then
+		p1.resetListStatus()
+	end
+	if FFlagAppChatUseSignalsForConversationsModule then
+		p1.clearConversations(true)
+		local ConversationMessageViewModelStoreModule = GetConversationMessageViewModelStoreModule(false)
+		ConversationMessageViewModelStoreModule.conversationMessageStore.clear()
+		ConversationMessageViewModelStoreModule.conversationMessageListStore.clear()
+		ConversationMessageViewModelStoreModule.evictAll()
+		
+		if FFlagAppChatEnableReactions then
+			GetMessageReactionsStoreModule(false).clear()
+			GetMessageReactionsViewModelStoreModule(false).evictAll()
+		end
+	end
+end
+
 local config = {
 	[ConstantsModule.OptInVariant.OsaContextCard] = {
 		field = "osaAcknowledgementStatus",
@@ -48,21 +79,37 @@ local config = {
 	}
 }
 
+local function clearUsersTypingIfNeeded(p1, ConversationId)
+	if ConversationId == nil then return end
+	local Conversation = p1.getConversation(ConversationId, false)
+	
+	if Conversation ~= nil and next(Conversation.usersTyping or {}) ~= nil then
+		p1.setUsersTyping(ConversationId, {})
+	end
+end
+
 local function upsertConversationResponse(p1, Conversation)
-	-- upvalues: ConversationChannelsModule (copy), FFlagAppChatAnyServerSideConversationSearchModule (copy), SignalsExperimentalModule (copy), SearchIntroducedConversationIdsModule (copy)
+	-- upvalues: ConversationChannelsModule (copy), FFlagAppChatAnyServerSideConversationSearchModule (copy), SignalsExperimentalModule (copy), FFlagAppChatUseSignalsForConversationsModule (copy), clearUsersTypingIfNeeded (copy), SearchIntroducedConversationIdsModule (copy)
 	if Conversation == nil or Conversation.status == "failed" then return end
 	local FromChannelsApiResult = ConversationChannelsModule.fromChannelsApi(Conversation)
 	
 	if FFlagAppChatAnyServerSideConversationSearchModule then
 		SignalsExperimentalModule.batch(function()
-			-- upvalues: p1 (copy), FromChannelsApiResult (copy), SearchIntroducedConversationIdsModule (upval)
+			-- upvalues: p1 (copy), FromChannelsApiResult (copy), FFlagAppChatUseSignalsForConversationsModule (upval), clearUsersTypingIfNeeded (upval), SearchIntroducedConversationIdsModule (upval)
 			p1.upsertConversation(FromChannelsApiResult)
+			
+			if FFlagAppChatUseSignalsForConversationsModule then
+				clearUsersTypingIfNeeded(p1, FromChannelsApiResult.id)
+			end
 			SearchIntroducedConversationIdsModule.remove(FromChannelsApiResult.id)
 		end)
 		
 		return
-	else
-		p1.upsertConversation(FromChannelsApiResult)
+	end
+	p1.upsertConversation(FromChannelsApiResult)
+	
+	if FFlagAppChatUseSignalsForConversationsModule then
+		clearUsersTypingIfNeeded(p1, FromChannelsApiResult.id)
 	end
 end
 
@@ -84,7 +131,7 @@ local function upsertConversationResponses(p1, ResponseBody)
 	end
 end
 
-local function _(p2, p3, p4)
+local _ = function(p2, p3, p4)
 	-- upvalues: CryoModule (copy)
 	if p3 == nil then return end
 	local Conversation = p2.getConversation(p3, false)
@@ -97,16 +144,28 @@ local function _(p2, p3, p4)
 end
 
 local function getNewestMessageUnixSeconds(p2)
-	-- upvalues: GetConversationMessageViewModelStoreModule (copy), GetMessageSentUnixSecondsModule (copy)
+	-- upvalues: GetConversationMessageViewModelStoreModule (copy), FFlagAppChatUseSignalsForConversationsModule (copy), IsUncommittedMessageModule (copy), GetMessageSentUnixSecondsModule (copy)
 	if p2 == nil then
 		return 0
-	else
-		local ConversationMessageViewModelStoreModule = GetConversationMessageViewModelStoreModule(false)
-		local OrderedId = ConversationMessageViewModelStoreModule.conversationMessageListStore.getOrderedIds(p2, false)[1]
+	end
+	local ConversationMessageViewModelStoreModule = GetConversationMessageViewModelStoreModule(false)
+	local OrderedIds = ConversationMessageViewModelStoreModule.conversationMessageListStore.getOrderedIds(p2, false)
+	
+	if not FFlagAppChatUseSignalsForConversationsModule then
+		local OrderedId = OrderedIds[1]
 		local Message = OrderedId and ConversationMessageViewModelStoreModule.conversationMessageStore.getMessage(OrderedId, false)
 		
 		return Message and GetMessageSentUnixSecondsModule(Message) or 0
 	end
+	local Message = nil
+	for _, orderedId in OrderedIds do
+		Message = ConversationMessageViewModelStoreModule.conversationMessageStore.getMessage(orderedId, false)
+		
+		if Message ~= nil and not IsUncommittedMessageModule(Message) then
+			return GetMessageSentUnixSecondsModule(Message) or 0
+		end
+	end
+	return 0
 end
 
 local function shouldMarkConversationUnreadFromMessages(ConversationId, Messages)
@@ -114,21 +173,21 @@ local function shouldMarkConversationUnreadFromMessages(ConversationId, Messages
 	return Messages ~= nil and ShouldMarkUnreadModule(Messages, getNewestMessageUnixSeconds(ConversationId), (tostring(Players.LocalPlayer.UserId)))
 end
 
-local _ = function(p2)
+local _ = function(p3)
 	-- upvalues: GetConversationMessageViewModelStoreModule (copy), GetMessageSentUnixSecondsModule (copy)
-	if p2.previewMessageId == nil then
+	if p3.previewMessageId == nil then
 		return 0
 	else
-		local Message = GetConversationMessageViewModelStoreModule(false).conversationMessageStore.getMessage(p2.previewMessageId, false)
+		local Message = GetConversationMessageViewModelStoreModule(false).conversationMessageStore.getMessage(p3.previewMessageId, false)
 		
 		return Message and GetMessageSentUnixSecondsModule(Message) or 0
 	end
 end
 
-local function updateConversationLastUpdatedFromMessages(p2, ConversationId, Messages, ShouldMarkConversationUnread)
+local function updateConversationLastUpdatedFromMessages(p3, ConversationId, Messages, ShouldMarkConversationUnread)
 	-- upvalues: FindNewestPreviewableMessageModule (copy), GetConversationMessageViewModelStoreModule (copy), GetMessageSentUnixSecondsModule (copy), GetUnixTimestampSecondsModule (copy), FFlagAppChatAnyServerSideConversationSearchModule (copy), SearchIntroducedConversationIdsModule (copy), CryoModule (copy)
 	if ConversationId == nil or Messages == nil then return end
-	local Conversation = p2.getConversation(ConversationId, false)
+	local Conversation = p3.getConversation(ConversationId, false)
 	
 	if Conversation == nil then return end
 	local v1 = nil
@@ -157,10 +216,10 @@ local function updateConversationLastUpdatedFromMessages(p2, ConversationId, Mes
 			config.hasUnreadMessages = true
 		end
 		if ConversationId == nil then return end
-		local Conversation1 = p2.getConversation(ConversationId, false)
+		local Conversation1 = p3.getConversation(ConversationId, false)
 		
 		if Conversation1 ~= nil then
-			p2.upsertConversation(CryoModule.Dictionary.join(Conversation1, config), false)
+			p3.upsertConversation(CryoModule.Dictionary.join(Conversation1, config), false)
 			
 			return
 		end
@@ -169,17 +228,17 @@ local function updateConversationLastUpdatedFromMessages(p2, ConversationId, Mes
 		local config = { hasUnreadMessages = true }
 		
 		if ConversationId == nil then return end
-		local Conversation2 = p2.getConversation(ConversationId, false)
+		local Conversation2 = p3.getConversation(ConversationId, false)
 		
 		if Conversation2 == nil then return end
-		p2.upsertConversation(CryoModule.Dictionary.join(Conversation2, config), false)
+		p3.upsertConversation(CryoModule.Dictionary.join(Conversation2, config), false)
 	end
 end
 
-local function updateConversationFromMessages(p2, ConversationId, Messages, ShouldMarkConversationUnread)
+local function updateConversationFromMessages(p3, ConversationId, Messages, ShouldMarkConversationUnread)
 	-- upvalues: FFlagAppChatAnyServerSideConversationSearchModule (copy), SearchIntroducedConversationIdsModule (copy), HasPreviewableMessageNewerThanModule (copy), GetUnixTimestampMillisModule (copy), CryoModule (copy)
 	if ConversationId == nil or Messages == nil then return end
-	local Conversation = p2.getConversation(ConversationId, false)
+	local Conversation = p3.getConversation(ConversationId, false)
 	
 	if Conversation == nil then return end
 	local Flag = false
@@ -195,15 +254,15 @@ local function updateConversationFromMessages(p2, ConversationId, Messages, Shou
 	end
 	if Flag or ShouldMarkConversationUnread then
 		if ConversationId == nil then return end
-		local Conversation1 = p2.getConversation(ConversationId, false)
+		local Conversation1 = p3.getConversation(ConversationId, false)
 		
 		if Conversation1 == nil then return end
-		p2.upsertConversation(CryoModule.Dictionary.join(Conversation1, t), false)
+		p3.upsertConversation(CryoModule.Dictionary.join(Conversation1, t), false)
 	end
 end
 
-local _ = function(p2): boolean
-	local QueryArgs = if p2 == nil then nil else p2.queryArgs
+local _ = function(p3): boolean
+	local QueryArgs = if p3 == nil then nil else p3.queryArgs
 	
 	if type(QueryArgs) ~= "table" then
 		return true
@@ -216,12 +275,12 @@ local _ = function(p2): boolean
 	end
 end
 
-local _ = function(p2, p3)
+local _ = function(p3, p4)
 	-- upvalues: FFlagAppChatConversationLoadRetryModule (copy), CryoModule (copy)
 	if not FFlagAppChatConversationLoadRetryModule then return end
-	p3.error = CryoModule.None
-	p3.isFetchingNextPage = false
-	local QueryArgs = if p2 == nil then nil else p2.queryArgs
+	p4.error = CryoModule.None
+	p4.isFetchingNextPage = false
+	local QueryArgs = if p3 == nil then nil else p3.queryArgs
 	local IsPageNumberMatch = nil
 	
 	if type(QueryArgs) == "table" then
@@ -235,15 +294,15 @@ local _ = function(p2, p3)
 		IsPageNumberMatch = true
 	end
 	if IsPageNumberMatch then
-		p3.hasFetchedInitialPage = true
+		p4.hasFetchedInitialPage = true
 	end
 end
 
-local _ = function(p2, p3)
+local _ = function(p3, p4)
 	-- upvalues: FFlagAppChatConversationLoadRetryModule (copy)
 	if not FFlagAppChatConversationLoadRetryModule then return end
-	p3.isFetchingNextPage = false
-	local QueryArgs = if p2 == nil then nil else p2.queryArgs
+	p4.isFetchingNextPage = false
+	local QueryArgs = if p3 == nil then nil else p3.queryArgs
 	local IsPageNumberMatch = nil
 	
 	if type(QueryArgs) == "table" then
@@ -257,17 +316,17 @@ local _ = function(p2, p3)
 		IsPageNumberMatch = true
 	end
 	if IsPageNumberMatch then
-		p3.error = p2 == nil or p2.error == nil or p2.error
+		p4.error = p3 == nil or p3.error == nil or p3.error
 	end
 end
 
-local function handleGetUserConversationsFailed(p2, p3)
+local function handleGetUserConversationsFailed(p3, p4)
 	-- upvalues: FFlagAppChatConversationLoadRetryModule (copy)
 	local config = { isFetchingConversations = false }
 	
 	if FFlagAppChatConversationLoadRetryModule then
 		config.isFetchingNextPage = false
-		local QueryArgs = if p2 == nil then nil else p2.queryArgs
+		local QueryArgs = if p3 == nil then nil else p3.queryArgs
 		local IsPageNumberMatch = nil
 		
 		if type(QueryArgs) == "table" then
@@ -281,40 +340,85 @@ local function handleGetUserConversationsFailed(p2, p3)
 			IsPageNumberMatch = true
 		end
 		if IsPageNumberMatch then
-			config.error = p2 == nil or p2.error == nil or p2.error
+			config.error = p3 == nil or p3.error == nil or p3.error
 		end
 	end
-	p3.setListStatus(config)
+	p4.setListStatus(config)
 end
 
-local function handleGetConversationDetailsSucceeded(p2, p3)
+local function handleGetConversationDetailsSucceeded(p3, p4)
 	-- upvalues: upsertConversationResponses (copy)
-	upsertConversationResponses(p3, p2.responseBody)
+	upsertConversationResponses(p4, p3.responseBody)
+end
+
+local function clearConversationMessageAndReactionStores(FriendConversationId)
+	-- upvalues: GetConversationMessageViewModelStoreModule (copy), FFlagAppChatEnableReactions (copy), GetMessageReactionsStoreModule (copy), GetMessageReactionsViewModelStoreModule (copy)
+	local ConversationMessageViewModelStoreModule = GetConversationMessageViewModelStoreModule(false)
+	local OrderedIds = ConversationMessageViewModelStoreModule.conversationMessageListStore.getOrderedIds(FriendConversationId, false)
+	
+	for _, orderedId in OrderedIds do
+		ConversationMessageViewModelStoreModule.conversationMessageStore.removeMessage(orderedId)
+	end
+	if FFlagAppChatEnableReactions then
+		GetMessageReactionsStoreModule(false).evictMessageReactions(OrderedIds)
+		GetMessageReactionsViewModelStoreModule(false).evictMessages(OrderedIds)
+	end
+	ConversationMessageViewModelStoreModule.evictConversation(FriendConversationId)
+	ConversationMessageViewModelStoreModule.conversationMessageListStore.clearConversation(FriendConversationId)
+end
+
+local function handleGetOlderMessagesSucceeded(p3, p4)
+	-- upvalues: clearUsersTypingIfNeeded (copy)
+	local ConversationId = p3.queryArgs and p3.queryArgs.conversation_id
+	
+	if p3.responseBody ~= nil then
+		clearUsersTypingIfNeeded(p4, ConversationId)
+	end
+end
+
+local function handleReconciledPushHistory(p3, p4)
+	-- upvalues: AppChat (copy), GetConversationMessageViewModelStoreModule (copy), CryoModule (copy)
+	local Conversation = p4.getConversation(p3.conversationId, false)
+	
+	if not Conversation then return end
+	local GetPushHistoryPreviewUpdateModule = require(AppChat.Utils.getPushHistoryPreviewUpdate)
+	local Message = Conversation.previewMessageId and GetConversationMessageViewModelStoreModule(false).conversationMessageStore.getMessage(Conversation.previewMessageId, false)
+	local PushHistoryPreviewUpdateModule = GetPushHistoryPreviewUpdateModule(p3.messages, if Message then Message.created_at else nil, Conversation.lastUpdated)
+	
+	if PushHistoryPreviewUpdateModule then
+		local ConversationId = p3.conversationId
+		
+		if ConversationId == nil then return end
+		local Conversation1 = p4.getConversation(ConversationId, false)
+		
+		if Conversation1 == nil then return end
+		p4.upsertConversation(CryoModule.Dictionary.join(Conversation1, PushHistoryPreviewUpdateModule), false)
+	end
 end
 
 local config1 = {
-	[AppChatNetworkingModule.rodux.CreateConversation.Succeeded.name] = function(p2, p3)
+	[AppChatNetworkingModule.rodux.CreateConversation.Succeeded.name] = function(p3, p4)
 		-- upvalues: upsertConversationResponse (copy), FFlagAppChatAnyServerSideConversationSearchModule (copy), GetConversationSearchDataHydrationModule (copy)
-		local ResponseBody = p2.responseBody
-		upsertConversationResponse(p3, ResponseBody and (ResponseBody.conversations and ResponseBody.conversations[1]))
+		local ResponseBody = p3.responseBody
+		upsertConversationResponse(p4, ResponseBody and (ResponseBody.conversations and ResponseBody.conversations[1]))
 		
 		if FFlagAppChatAnyServerSideConversationSearchModule then
 			GetConversationSearchDataHydrationModule(false).invalidate()
 		end
 	end,
-	[AppChatNetworkingModule.rodux.DuplicateConversation.Succeeded.name] = function(p2, p3)
+	[AppChatNetworkingModule.rodux.DuplicateConversation.Succeeded.name] = function(p3, p4)
 		-- upvalues: upsertConversationResponse (copy), FFlagAppChatAnyServerSideConversationSearchModule (copy), GetConversationSearchDataHydrationModule (copy)
-		local ResponseBody = p2.responseBody
-		upsertConversationResponse(p3, ResponseBody and (ResponseBody.conversations and ResponseBody.conversations[1]))
+		local ResponseBody = p3.responseBody
+		upsertConversationResponse(p4, ResponseBody and (ResponseBody.conversations and ResponseBody.conversations[1]))
 		
 		if FFlagAppChatAnyServerSideConversationSearchModule then
 			GetConversationSearchDataHydrationModule(false).invalidate()
 		end
 	end,
-	[AppChatNetworkingModule.rodux.GetUserConversations.Succeeded.name] = function(p2, p3)
+	[AppChatNetworkingModule.rodux.GetUserConversations.Succeeded.name] = function(p3, p4)
 		-- upvalues: upsertConversationResponses (copy), FFlagAppChatConversationLoadRetryModule (copy), CryoModule (copy)
-		upsertConversationResponses(p3, p2.responseBody)
-		local NextCursor = p2.responseBody and p2.responseBody.next_cursor
+		upsertConversationResponses(p4, p3.responseBody)
+		local NextCursor = p3.responseBody and p3.responseBody.next_cursor
 		local config = { isFetchingConversations = false }
 		
 		if NextCursor == nil or NextCursor == "" then
@@ -323,7 +427,7 @@ local config1 = {
 		if FFlagAppChatConversationLoadRetryModule then
 			config.error = CryoModule.None
 			config.isFetchingNextPage = false
-			local QueryArgs = if p2 == nil then nil else p2.queryArgs
+			local QueryArgs = if p3 == nil then nil else p3.queryArgs
 			local IsPageNumberMatch = nil
 			
 			if type(QueryArgs) == "table" then
@@ -340,14 +444,14 @@ local config1 = {
 				config.hasFetchedInitialPage = true
 			end
 		end
-		p3.setListStatus(config)
+		p4.setListStatus(config)
 	end,
 	[AppChatNetworkingModule.rodux.GetUserConversations.Failed.name] = handleGetUserConversationsFailed,
 	[AppChatNetworkingModule.rodux.GetConversationDetails.Succeeded.name] = handleGetConversationDetailsSucceeded,
 	[AppChatNetworkingModule.rodux.MultiGetConversationDetails.Succeeded.name] = handleGetConversationDetailsSucceeded,
-	[AppChatNetworkingModule.rodux.MarkConversation.Succeeded.name] = function(p2, p3)
+	[AppChatNetworkingModule.rodux.MarkConversation.Succeeded.name] = function(p3, p4)
 		-- upvalues: CryoModule (copy)
-		local ConversationIds = p2.postBody and p2.postBody.conversation_ids
+		local ConversationIds = p3.postBody and p3.postBody.conversation_ids
 		
 		if ConversationIds == nil then return end
 		for _, conversationId in ConversationIds do
@@ -356,16 +460,16 @@ local config1 = {
 			local Conversation = nil
 			
 			if not v1 then
-				Conversation = p3.getConversation(conversationId, false)
+				Conversation = p4.getConversation(conversationId, false)
 				v1 = Conversation == nil
 			end
 			if not v1 then
-				p3.upsertConversation(CryoModule.Dictionary.join(Conversation, config), false)
+				p4.upsertConversation(CryoModule.Dictionary.join(Conversation, config), false)
 			end
 		end
 	end,
-	[AppChatNetworkingModule.rodux.GetConversationsParticipantsMetadata.Succeeded.name] = function(p4, p5)
-		local ResponseBody = p4.responseBody
+	[AppChatNetworkingModule.rodux.GetConversationsParticipantsMetadata.Succeeded.name] = function(p5, p6)
+		local ResponseBody = p5.responseBody
 		
 		if ResponseBody == nil or ResponseBody.conversation_participants_metadata == nil then return end
 		for i, value in ResponseBody.conversation_participants_metadata do
@@ -379,12 +483,12 @@ local config1 = {
 					isInvited = value1.is_invited
 				}
 			end
-			p5.setParticipantMetadata(i, t)
+			p6.setParticipantMetadata(i, t)
 		end
 	end,
-	[AppChatNetworkingModule.rodux.RecordModalSequenceResponse.Succeeded.name] = function(p6, p7)
+	[AppChatNetworkingModule.rodux.RecordModalSequenceResponse.Succeeded.name] = function(p7, p8)
 		-- upvalues: ConstantsModule (copy), config (copy), ConversationChannelsModule (copy), CryoModule (copy)
-		local PostBody = p6.postBody
+		local PostBody = p7.postBody
 		
 		if PostBody == nil or PostBody.action_type ~= ConstantsModule.ModalAction.Accept then return end
 		local Entry = config[PostBody.modal_variant]
@@ -394,28 +498,28 @@ local config1 = {
 		local config1 = { [Entry.field] = Entry.value }
 		
 		if ConversationId == nil then return end
-		local Conversation = p7.getConversation(ConversationId, false)
+		local Conversation = p8.getConversation(ConversationId, false)
 		
 		if Conversation ~= nil then
-			p7.upsertConversation(CryoModule.Dictionary.join(Conversation, config1), false)
+			p8.upsertConversation(CryoModule.Dictionary.join(Conversation, config1), false)
 			
 			return
 		end
 	end,
-	[NetworkingChatModule.GetUserConversations.Succeeded.name] = function(p6, p7)
+	[NetworkingChatModule.GetUserConversations.Succeeded.name] = function(p7, p8)
 		-- upvalues: ConversationModule (copy), FFlagAppChatConversationLoadRetryModule (copy), CryoModule (copy)
-		local ResponseBody = p6.responseBody
+		local ResponseBody = p7.responseBody
 		
 		if ResponseBody == nil then return end
 		for _, value in ipairs(ResponseBody) do
-			p7.upsertConversation(ConversationModule.fromWeb(value))
+			p8.upsertConversation(ConversationModule.fromWeb(value))
 		end
 		local config = { isFetchingConversations = false }
 		
 		if FFlagAppChatConversationLoadRetryModule then
 			config.error = CryoModule.None
 			config.isFetchingNextPage = false
-			local QueryArgs = if p6 == nil then nil else p6.queryArgs
+			local QueryArgs = if p7 == nil then nil else p7.queryArgs
 			local IsPageNumberMatch = nil
 			
 			if type(QueryArgs) == "table" then
@@ -432,164 +536,221 @@ local config1 = {
 				config.hasFetchedInitialPage = true
 			end
 		end
-		p7.setListStatus(config)
-		local PageSize = p6.queryArgs and p6.queryArgs.pageSize
+		p8.setListStatus(config)
+		local PageSize = p7.queryArgs and p7.queryArgs.pageSize
 		
 		if PageSize ~= nil and #ResponseBody < PageSize then
-			p7.setListStatus({ oldestConversationIsFetched = true })
+			p8.setListStatus({ oldestConversationIsFetched = true })
 		end
 	end,
 	[NetworkingChatModule.GetUserConversations.Failed.name] = handleGetUserConversationsFailed,
-	[NetworkingBlockingModule.BlockUserById.Succeeded.name] = function(p8, p9)
-		-- upvalues: ConversationChannelsModule (copy)
-		local Users = p8.namedIds and p8.namedIds.users
+	[require(AppChat.Http.NetworkingBlocking).BlockUserById.Succeeded.name] = function(p9, p10)
+		-- upvalues: FFlagAppChatUseSignalsForConversationsModule (copy), GetFFlagAppChatPCMFixBlockingFunction (copy), ConversationChannelsModule (copy), clearConversationMessageAndReactionStores (copy)
+		if FFlagAppChatUseSignalsForConversationsModule and not GetFFlagAppChatPCMFixBlockingFunction() then return end
+		local Users = p9.namedIds and p9.namedIds.users
 		
 		if Users == nil then return end
 		local Text = tostring(Users)
 		
-		for _, value in p9.getConversations(false) do
+		for _, value in p10.getConversations(false) do
 			local Participants = value.participants or {}
 			
 			if value.type == ConversationChannelsModule.Type.OneToOne and table.find(Participants, Text) then
-				p9.removeConversation(value.id)
+				p10.removeConversation(value.id, FFlagAppChatUseSignalsForConversationsModule)
+				
+				if FFlagAppChatUseSignalsForConversationsModule then
+					clearConversationMessageAndReactionStores(value.id)
+				end
 			end
 		end
-		p9.removeConversation(ConversationChannelsModule.getFriendConversationId({ Text }))
+		local FriendConversationId = ConversationChannelsModule.getFriendConversationId({ Text })
+		p10.removeConversation(FriendConversationId, FFlagAppChatUseSignalsForConversationsModule)
+		
+		if FFlagAppChatUseSignalsForConversationsModule then
+			clearConversationMessageAndReactionStores(FriendConversationId)
+		end
 	end,
-	[ReceivedConversationModule.name] = function(p10, p11)
-		p11.upsertConversation(p10.conversation)
+	[require(AppChat.Conversations.Actions.ReceivedConversation).name] = function(p11, p12)
+		p12.upsertConversation(p11.conversation)
 	end,
-	[ReceivedMessages.name] = function(p10, p11)
-		-- upvalues: FFlagAppChatDerivedConversationLatestActivityModule (copy), updateConversationFromMessages (copy), updateConversationLastUpdatedFromMessages (copy)
+	[require(AppChat.Conversations).Actions.ReceivedMessages.name] = function(p11, p12)
+		-- upvalues: FFlagAppChatDerivedConversationLatestActivityModule (copy), updateConversationFromMessages (copy), updateConversationLastUpdatedFromMessages (copy), FFlagAppChatUseSignalsForConversationsModule (copy), clearUsersTypingIfNeeded (copy)
 		if FFlagAppChatDerivedConversationLatestActivityModule then
-			updateConversationFromMessages(p11, p10.conversationId, p10.messages, p10.shouldMarkConversationUnread)
-			
-			return
+			updateConversationFromMessages(p12, p11.conversationId, p11.messages, p11.shouldMarkConversationUnread)
 		else
-			updateConversationLastUpdatedFromMessages(p11, p10.conversationId, p10.messages, p10.shouldMarkConversationUnread)
+			updateConversationLastUpdatedFromMessages(p12, p11.conversationId, p11.messages, p11.shouldMarkConversationUnread)
+		end
+		if FFlagAppChatUseSignalsForConversationsModule then
+			clearUsersTypingIfNeeded(p12, p11.conversationId)
 		end
 	end,
-	[RemovedConversationModule.name] = function(p10, p11)
-		if p10.conversationId then
-			p11.removeConversation(p10.conversationId)
+	[require(AppChat.Conversations.Actions.RemovedConversation).name] = function(p11, p12)
+		-- upvalues: FFlagAppChatUseSignalsForConversationsModule (copy)
+		if p11.conversationId then
+			p12.removeConversation(p11.conversationId, FFlagAppChatUseSignalsForConversationsModule)
 		end
 	end,
-	[RenamedGroupConversationModule.name] = function(p10, p11)
+	[require(AppChat.Conversations.Actions.RenamedGroupConversation).name] = function(p11, p12)
 		-- upvalues: CryoModule (copy)
-		local ConversationId = p10.conversationId
+		local ConversationId = p11.conversationId
 		local config = {
-			lastUpdated = p10.lastUpdated,
-			title = p10.title,
-			isDefaultTitle = p10.isDefaultTitle
+			lastUpdated = p11.lastUpdated,
+			title = p11.title,
+			isDefaultTitle = p11.isDefaultTitle
 		}
 		
 		if ConversationId == nil then return end
-		local Conversation = p11.getConversation(ConversationId, false)
+		local Conversation = p12.getConversation(ConversationId, false)
 		
 		if Conversation ~= nil then
-			p11.upsertConversation(CryoModule.Dictionary.join(Conversation, config), false)
+			p12.upsertConversation(CryoModule.Dictionary.join(Conversation, config), false)
 			
 			return
 		end
 	end,
-	[ChangedParticipantsModule.name] = function(p10, p11)
+	[require(AppChat.Conversations.Actions.ChangedParticipants).name] = function(p11, p12)
 		-- upvalues: CryoModule (copy)
-		local ConversationId = p10.conversationId
+		local ConversationId = p11.conversationId
 		local config = {
-			participants = p10.participants,
-			lastUpdated = p10.lastUpdated,
-			title = p10.title
+			participants = p11.participants,
+			lastUpdated = p11.lastUpdated,
+			title = p11.title
 		}
 		
 		if ConversationId == nil then return end
-		local Conversation = p11.getConversation(ConversationId, false)
+		local Conversation = p12.getConversation(ConversationId, false)
 		
 		if Conversation ~= nil then
-			p11.upsertConversation(CryoModule.Dictionary.join(Conversation, config), false)
+			p12.upsertConversation(CryoModule.Dictionary.join(Conversation, config), false)
 			
 			return
 		end
 	end,
-	[SetUserTypingModule.name] = function(p10, p11)
-		local Conversation = p10.conversationId and p11.getConversation(p10.conversationId, false)
+	[require(AppChat.Conversations.Actions.SetUserTyping).name] = function(p11, p12)
+		local Conversation = p11.conversationId and p12.getConversation(p11.conversationId, false)
 		
 		if Conversation ~= nil then
 			local Copy = table.clone(Conversation.usersTyping or {})
-			Copy[p10.userId] = p10.value
-			p11.setUsersTyping(p10.conversationId, Copy)
+			Copy[p11.userId] = p11.value
+			p12.setUsersTyping(p11.conversationId, Copy)
 			
 			return
 		end
 	end,
-	[ConversationModerationTypeChangedModule.name] = function(p10, p11)
+	[require(AppChat.Conversations.Actions.ConversationModerationTypeChanged).name] = function(p11, p12)
 		-- upvalues: CryoModule (copy)
-		local ConversationId = p10.conversationId
-		local config = { moderationType = p10.moderationType }
+		local ConversationId = p11.conversationId
+		local config = { moderationType = p11.moderationType }
 		
 		if ConversationId == nil then return end
-		local Conversation = p11.getConversation(ConversationId, false)
+		local Conversation = p12.getConversation(ConversationId, false)
 		
 		if Conversation ~= nil then
-			p11.upsertConversation(CryoModule.Dictionary.join(Conversation, config), false)
+			p12.upsertConversation(CryoModule.Dictionary.join(Conversation, config), false)
 			
 			return
 		end
 	end,
-	[FriendConversationCreatedModule.name] = function(p10, p11)
+	[require(AppChat.Conversations.Actions.FriendConversationCreated).name] = function(p11, p12)
 		-- upvalues: FFlagAppChatAnyServerSideConversationSearchModule (copy), GetConversationSearchDataHydrationModule (copy)
-		if p10.oldFriendConversationId then
-			p11.removeConversation(p10.oldFriendConversationId)
+		if p11.oldFriendConversationId then
+			p12.removeConversation(p11.oldFriendConversationId)
 		end
 		if FFlagAppChatAnyServerSideConversationSearchModule then
 			GetConversationSearchDataHydrationModule(false).invalidate()
 		end
 	end,
-	[FriendshipDestroyedModule.name] = function(p10, p11)
+	[require(AppChat.Actions.FriendshipDestroyed).name] = function(p11, p12)
 		-- upvalues: ConversationChannelsModule (copy)
-		local UserId2 = if p10.userId1 == "localUserId" then if p10.userId2 == "localUserId" then nil else p10.userId2 else p10.userId1
+		local UserId2 = if p11.userId1 == "localUserId" then if p11.userId2 == "localUserId" then nil else p11.userId2 else p11.userId1
 		
 		if UserId2 ~= nil then
-			p11.removeConversation(ConversationChannelsModule.getFriendConversationId({ UserId2 }))
+			p12.removeConversation(ConversationChannelsModule.getFriendConversationId({ UserId2 }))
 			
 			return
 		end
 	end,
-	[RequestPageConversationsModule.name] = function(_, p10)
-		p10.setListStatus({ isFetchingConversations = true })
+	[require(AppChat.Conversations.Actions.RequestPageConversations).name] = function(_, p11)
+		p11.setListStatus({ isFetchingConversations = true })
 	end,
-	[ReceivedPageConversationsModule.name] = function(_, p10)
-		p10.setListStatus({ isFetchingConversations = false })
+	[require(AppChat.Conversations.Actions.ReceivedPageConversations).name] = function(_, p11)
+		p11.setListStatus({ isFetchingConversations = false })
 	end,
-	[AppChatNetworkingModule.rodux.GetNewerMessages.Succeeded.name] = function(p10, p11)
-		-- upvalues: FFlagAppChatDerivedConversationLatestActivityModule (copy), updateConversationFromMessages (copy), shouldMarkConversationUnreadFromMessages (copy), updateConversationLastUpdatedFromMessages (copy)
-		local ConversationId = p10.queryArgs and p10.queryArgs.conversation_id
-		local ResponseBody = p10.responseBody
+	[AppChatNetworkingModule.rodux.GetNewerMessages.Succeeded.name] = function(p11, p12)
+		-- upvalues: FFlagAppChatDerivedConversationLatestActivityModule (copy), updateConversationFromMessages (copy), shouldMarkConversationUnreadFromMessages (copy), updateConversationLastUpdatedFromMessages (copy), FFlagAppChatUseSignalsForConversationsModule (copy), clearUsersTypingIfNeeded (copy)
+		local ConversationId = p11.queryArgs and p11.queryArgs.conversation_id
+		local ResponseBody = p11.responseBody
 		local Messages = ResponseBody and ResponseBody.messages
 		
 		if FFlagAppChatDerivedConversationLatestActivityModule then
-			updateConversationFromMessages(p11, ConversationId, Messages, shouldMarkConversationUnreadFromMessages(ConversationId, Messages))
-			
-			return
+			updateConversationFromMessages(p12, ConversationId, Messages, shouldMarkConversationUnreadFromMessages(ConversationId, Messages))
 		else
-			updateConversationLastUpdatedFromMessages(p11, ConversationId, Messages, shouldMarkConversationUnreadFromMessages(ConversationId, Messages))
+			updateConversationLastUpdatedFromMessages(p12, ConversationId, Messages, shouldMarkConversationUnreadFromMessages(ConversationId, Messages))
+		end
+		if FFlagAppChatUseSignalsForConversationsModule and ResponseBody ~= nil then
+			clearUsersTypingIfNeeded(p12, ConversationId)
 		end
 	end,
-	[ReceivedChannelsMigrationConflictModule.name] = function(_, p10)
+	[require(AppChat.Conversations.Actions.ReceivedChannelsMigrationConflict).name] = function(_, p11)
 		-- upvalues: GetConversationListStoreModule (copy)
-		p10.clear()
+		p11.clear()
 		GetConversationListStoreModule(false).setLatestMessagesFetching(false)
 	end
 }
 
+if FFlagAppChatUseSignalsForConversationsModule then
+	config1[AppChatNetworkingModule.rodux.GetOlderMessages.Succeeded.name] = handleGetOlderMessagesSucceeded
+end
+if FFlagAppChatRefreshHistoryOnPush and not FFlagAppChatDerivedConversationLatestActivityModule then
+	config1[ReconciledPushHistoryModule.name] = handleReconciledPushHistory
+end
 return function(Callback, _)
-	-- upvalues: config1 (copy), GetConversationStoreModule (copy)
-	return function(p10)
-		-- upvalues: Callback (copy), config1 (upval), GetConversationStoreModule (upval)
-		local CallbackResult = Callback(p10)
-		local Entry: (any, any) -> () = config1[p10.type]
+	-- upvalues: FFlagAppChatUseSignalsForParticipantMetadataModule (copy), FFlagAppChatUseSignalsForConversationsAsyncModule (copy), FFlagAppChatUseSignalsForConversationsModule (copy), clearUserScopedFields (copy), GetConversationStoreModule (copy), config1 (copy)
+	local UserId = nil
+	local Flag = false
+	
+	return function(p11)
+		-- upvalues: Callback (copy), FFlagAppChatUseSignalsForParticipantMetadataModule (upval), FFlagAppChatUseSignalsForConversationsAsyncModule (upval), FFlagAppChatUseSignalsForConversationsModule (upval), Flag (ref), UserId (ref), clearUserScopedFields (upval), GetConversationStoreModule (upval), config1 (upval)
+		local CallbackResult = Callback(p11)
+		
+		if FFlagAppChatUseSignalsForParticipantMetadataModule or FFlagAppChatUseSignalsForConversationsAsyncModule or FFlagAppChatUseSignalsForConversationsModule then
+			if p11.type == "ClearUserSpecificData" then
+				Flag = true
+				UserId = nil
+				clearUserScopedFields(GetConversationStoreModule(false))
+				
+				return CallbackResult
+			end
+			if p11.type == "SetLocalUserId" then
+				local UserId1 = p11.userId
+				
+				if Flag or UserId ~= nil and UserId1 ~= UserId then
+					clearUserScopedFields(GetConversationStoreModule(false))
+				end
+				local v2 = nil
+				if typeof(UserId1) == "string" and UserId1 ~= "" then
+					local Number: number? = tonumber(UserId1)
+					v2 = Number == nil or Number > 0
+				else
+					v2 = false
+				end
+				if v2 then
+					UserId = UserId1
+					Flag = false
+					
+					return CallbackResult
+				end
+				if UserId ~= nil then
+					UserId = nil
+					Flag = true
+				end
+				return CallbackResult
+			end
+		end
+		local Entry: (any, any) -> () = config1[p11.type]
 		
 		if Entry then
-			Entry(p10, GetConversationStoreModule(false))
+			Entry(p11, GetConversationStoreModule(false))
 		end
 		return CallbackResult
 	end

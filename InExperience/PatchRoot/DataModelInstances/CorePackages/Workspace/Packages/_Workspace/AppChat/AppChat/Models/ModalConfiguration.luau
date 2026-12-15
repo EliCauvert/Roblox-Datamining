@@ -1,6 +1,5 @@
 ﻿local _ = require(script:FindFirstAncestor("AppChat").Parent.AppChatNetworking)
-
-return {
+local ModalConfigurationModule = {
 	default = {
 		modal_variant = "none",
 		modal_layout = {
@@ -10,3 +9,11 @@ return {
 		}
 	}
 }
+local ModalLayout = ModalConfigurationModule.default.modal_layout
+ModalConfigurationModule.defaultChatLandingModal = { modal_variant = "none", modal_layout = ModalLayout }
+ModalConfigurationModule.defaultConversationTopModal = { modal_variant = "none", modal_layout = ModalLayout }
+ModalConfigurationModule.defaultConversationOverlay = { modal_variant = "none", modal_layout = ModalLayout }
+ModalConfigurationModule.defaultConversationBottomModal = { modal_variant = "none", modal_layout = ModalLayout }
+ModalConfigurationModule.defaultPendingStateModal = { modal_variant = "none", modal_layout = ModalLayout }
+
+return ModalConfigurationModule

@@ -3,22 +3,17 @@ local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local VerifiedBadgeModule = require(Parent.VerifiedBadges.VerifiedBadge)
-local FFlagUnifyVerifiedBadgeComponent = require(Parent.SharedFlags).FFlagUnifyVerifiedBadgeComponent
 local _ = require(BuildExperience.Chat.chatTypes)
-local Icon = FoundationModule.Icon
 local Image = FoundationModule.Image
 local Text = FoundationModule.Text
 local View = FoundationModule.View
-local IconName = FoundationModule.Enums.IconName
-local IconSize = FoundationModule.Enums.IconSize
-local IconVariant = FoundationModule.Enums.IconVariant
 
 local function _(p1)
 	return p1.gameIcon or `rbxthumb://type=GameIcon&id={p1.universeId}&w=150&h=150`
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), View (copy), Image (copy), Text (copy), FFlagUnifyVerifiedBadgeComponent (copy), VerifiedBadgeModule (copy), Icon (copy), IconName (copy), IconSize (copy), IconVariant (copy)
+	-- upvalues: ReactModule (copy), View (copy), Image (copy), Text (copy), VerifiedBadgeModule (copy)
 	local TestId = p1.testId or "publish-experience-title"
 	local Target = p1.target
 	
@@ -46,31 +41,10 @@ return function(p1)
 			}, {
 				CreatorName = ReactModule.createElement(Text, {
 					LayoutOrder = 1,
-					Text = Target.creatorName or "",
-					tag = {
-						["text-body-medium text-align-x-left content-default"] = true,
-						["shrink auto-xy text-wrap"] = FFlagUnifyVerifiedBadgeComponent,
-						["fill auto-y text-wrap"] = not FFlagUnifyVerifiedBadgeComponent
-					}
+					tag = "shrink auto-xy text-body-medium text-wrap text-align-x-left content-default",
+					Text = Target.creatorName or ""
 				}),
-				VerifiedBadge = if p1.isCreatorVerified == true then if FFlagUnifyVerifiedBadgeComponent then ReactModule.createElement(VerifiedBadgeModule, { LayoutOrder = 2, testId = `{TestId}-verified-badge` }) else ReactModule.createElement(View, {
-					LayoutOrder = 2,
-					tag = "size-400-400",
-					testId = `{TestId}-verified-badge`
-				}, {
-					Backplate = ReactModule.createElement(Icon, {
-						tag = "content-system-emphasis",
-						ZIndex = 1,
-						name = IconName.VerifiedBackplate,
-						size = IconSize.Small
-					}),
-					Check = ReactModule.createElement(Icon, {
-						ZIndex = 2,
-						name = IconName.VerifiedCheck,
-						size = IconSize.Small,
-						variant = IconVariant.Regular
-					})
-				}) else nil
+				VerifiedBadge = if p1.isCreatorVerified == true then ReactModule.createElement(VerifiedBadgeModule, { LayoutOrder = 2, testId = `{TestId}-verified-badge` }) else nil
 			})
 		})
 	})

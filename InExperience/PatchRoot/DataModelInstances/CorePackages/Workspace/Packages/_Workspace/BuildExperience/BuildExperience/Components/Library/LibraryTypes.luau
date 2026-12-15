@@ -7,6 +7,9 @@ return {
 	toResourceUri = function(Text): string
 		return "rbx-dm:" .. Text
 	end,
+	isResourceUri = function(Text: string): boolean
+		return string.sub(Text, 1, 7) == "rbx-dm:"
+	end,
 	toResourceAttachment = function(ChatResource)
 		return {
 			type = "resource_link",

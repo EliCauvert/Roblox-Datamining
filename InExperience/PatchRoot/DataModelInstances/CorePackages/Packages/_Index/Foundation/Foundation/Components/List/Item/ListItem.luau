@@ -5,9 +5,9 @@ local ReactModule = require(Parent.React)
 local Components = Foundation.Components
 local CheckboxModule = require(Components.Checkbox)
 local DividerModule = require(Components.Divider)
-local FlagsModule = require(Foundation.Utility.Flags)
 local IconModule = require(Components.Icon)
 local InputSizeModule = require(Foundation.Enums.InputSize)
+local LineClampModule = require(Foundation.Enums.LineClamp)
 local ListItemInputTypeModule = require(Foundation.Enums.ListItemInputType)
 local RadioGroupModule = require(Components.RadioGroup)
 local TextModule = require(Components.Text)
@@ -31,30 +31,25 @@ local config = {
 local t = {}
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), t (copy), FlagsModule (copy), DevAssertModule (copy), UseListModule (copy), InputSizeModule (copy), UseTokensModule (copy), UseListItemVariantsModule (copy), UseListAccessoryVariantsModule (copy), config (copy), ReactModule (copy), ListItemInputTypeModule (copy), ViewModule (copy), ListAccessoryModule (copy), TextModule (copy), EscapeRichTextModule (copy), IconModule (copy), BuilderIconsModule (copy), RadioGroupModule (copy), CheckboxModule (copy), ToggleModule (copy), DividerModule (copy)
+	-- upvalues: WithDefaultsModule (copy), t (copy), DevAssertModule (copy), UseListModule (copy), InputSizeModule (copy), UseTokensModule (copy), LineClampModule (copy), UseListItemVariantsModule (copy), UseListAccessoryVariantsModule (copy), config (copy), ReactModule (copy), ListItemInputTypeModule (copy), ViewModule (copy), ListAccessoryModule (copy), TextModule (copy), EscapeRichTextModule (copy), IconModule (copy), BuilderIconsModule (copy), RadioGroupModule (copy), CheckboxModule (copy), ToggleModule (copy), DividerModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, t)
-	
-	if FlagsModule.FoundationListItemDecoupledInput then
-		local HasOnActivated: boolean = typeof(WithDefaultsModuleResult.input) == "table" and WithDefaultsModuleResult.input.onActivated ~= nil
-		DevAssertModule(not (WithDefaultsModuleResult.onActivated ~= nil and HasOnActivated), "ListItem: set `onActivated` on the item or on `input`, not both.")
-	end
+	local HasOnActivated: boolean = typeof(WithDefaultsModuleResult.input) == "table" and WithDefaultsModuleResult.input.onActivated ~= nil
+	DevAssertModule(not (WithDefaultsModuleResult.onActivated ~= nil and HasOnActivated), "ListItem: set `onActivated` on the item or on `input`, not both.")
 	local UseListModuleResult = UseListModule()
 	local Size = UseListModuleResult.size or InputSizeModule.Medium
 	local UseTokensModuleResult = UseTokensModule()
-	local UseListItemVariantsModuleResult = UseListItemVariantsModule(UseTokensModuleResult, Size)
+	local UseListItemVariantsModuleResult = UseListItemVariantsModule(UseTokensModuleResult, Size, WithDefaultsModuleResult.lineClamp ~= nil and WithDefaultsModuleResult.lineClamp.description == LineClampModule.OneLine)
 	local Icon = UseListAccessoryVariantsModule(UseTokensModuleResult, Size, "Icon")
 	local Entry = config[Size]
-	local HasOnActivated: boolean = typeof(WithDefaultsModuleResult.onActivated) == "table" and WithDefaultsModuleResult.onActivated.onActivated ~= nil
+	local HasOnActivated1: boolean = typeof(WithDefaultsModuleResult.onActivated) == "table" and WithDefaultsModuleResult.onActivated.onActivated ~= nil
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: HasOnActivated (copy), WithDefaultsModuleResult (copy)
-		return if HasOnActivated then WithDefaultsModuleResult.onActivated.onActivated elseif WithDefaultsModuleResult.onActivated == nil then nil else WithDefaultsModuleResult.onActivated
-	end, { WithDefaultsModuleResult.onActivated, HasOnActivated })
+		-- upvalues: HasOnActivated1 (copy), WithDefaultsModuleResult (copy)
+		return if HasOnActivated1 then WithDefaultsModuleResult.onActivated.onActivated elseif WithDefaultsModuleResult.onActivated == nil then nil else WithDefaultsModuleResult.onActivated
+	end, { WithDefaultsModuleResult.onActivated, HasOnActivated1 })
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: FlagsModule (upval), WithDefaultsModuleResult (copy), HasOnActivated (copy), ListItemInputTypeModule (upval)
-		if not FlagsModule.FoundationListItemDecoupledInput then
-			return nil
-		elseif WithDefaultsModuleResult.input == nil then
-			if HasOnActivated then
+		-- upvalues: WithDefaultsModuleResult (copy), HasOnActivated1 (copy), ListItemInputTypeModule (upval)
+		if WithDefaultsModuleResult.input == nil then
+			if HasOnActivated1 then
 				local OnActivated = WithDefaultsModuleResult.onActivated
 				
 				return {
@@ -78,34 +73,26 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	end, {
 		WithDefaultsModuleResult.onActivated,
 		WithDefaultsModuleResult.input,
-		HasOnActivated
+		HasOnActivated1
 	})
 	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: HasOnActivated (copy), WithDefaultsModuleResult (copy)
-		return if HasOnActivated then WithDefaultsModuleResult.onActivated.inputType else nil
-	end, { WithDefaultsModuleResult.onActivated, HasOnActivated })
-	local UseMemoResult3 = ReactModule.useMemo(function()
-		-- upvalues: HasOnActivated (copy), WithDefaultsModuleResult (copy)
-		return if HasOnActivated then WithDefaultsModuleResult.onActivated.isChecked else nil
-	end, { WithDefaultsModuleResult.onActivated, HasOnActivated })
-	local UseMemoResult4 = ReactModule.useMemo(function()
 		-- upvalues: WithDefaultsModuleResult (copy)
 		return if typeof(WithDefaultsModuleResult.title) == "string" then WithDefaultsModuleResult.title elseif typeof(WithDefaultsModuleResult.title) == "table" then WithDefaultsModuleResult.title.title else nil
 	end, { WithDefaultsModuleResult.title })
-	local UseMemoResult5 = ReactModule.useMemo(function()
+	local UseMemoResult3 = ReactModule.useMemo(function()
 		-- upvalues: WithDefaultsModuleResult (copy)
 		return if typeof(WithDefaultsModuleResult.title) == "table" then if WithDefaultsModuleResult.title.title == nil then nil else WithDefaultsModuleResult.title.metadata else nil
 	end, { WithDefaultsModuleResult.title })
-	local UseMemoResult6 = ReactModule.useMemo(function(): string
-		-- upvalues: UseMemoResult4 (copy)
-		return UseMemoResult4 and string.gsub(UseMemoResult4, "%s+", "-") or ""
-	end, { UseMemoResult4 })
-	WithDefaultsModuleResult.testId = if WithDefaultsModuleResult.testId then WithDefaultsModuleResult.testId else `{UseListModuleResult.testId}--item-{UseMemoResult6}`
-	local Type = if FlagsModule.FoundationListItemDecoupledInput then if UseMemoResult1 then UseMemoResult1.type else nil else UseMemoResult2
-	local IsChecked = if FlagsModule.FoundationListItemDecoupledInput then if UseMemoResult1 then UseMemoResult1.isChecked else nil else UseMemoResult3
+	local UseMemoResult4 = ReactModule.useMemo(function(): string
+		-- upvalues: UseMemoResult2 (copy)
+		return UseMemoResult2 and string.gsub(UseMemoResult2, "%s+", "-") or ""
+	end, { UseMemoResult2 })
+	WithDefaultsModuleResult.testId = if WithDefaultsModuleResult.testId then WithDefaultsModuleResult.testId else `{UseListModuleResult.testId}--item-{UseMemoResult4}`
+	local Type = if UseMemoResult1 then UseMemoResult1.type else nil
+	local IsChecked = if UseMemoResult1 then UseMemoResult1.isChecked else nil
 	local UseResult = ReactModule.useCallback(function(p2)
-		-- upvalues: FlagsModule (upval), UseMemoResult1 (copy), UseMemoResult (copy)
-		if FlagsModule.FoundationListItemDecoupledInput and UseMemoResult1 and UseMemoResult1.onActivated then
+		-- upvalues: UseMemoResult1 (copy), UseMemoResult (copy)
+		if UseMemoResult1 and UseMemoResult1.onActivated then
 			UseMemoResult1.onActivated(p2)
 			
 			return
@@ -162,20 +149,20 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 								[Entry] = true
 							}
 						}, {
-							TitleContainer = if UseMemoResult4 then ReactModule.createElement(ViewModule, {
+							TitleContainer = if UseMemoResult2 then ReactModule.createElement(ViewModule, {
 								LayoutOrder = 0,
 								tag = { ["col auto-xy"] = true, ["gap-xsmall"] = false }
 							}, {
-								Title = if UseMemoResult4 then ReactModule.createElement(TextModule, {
+								Title = if UseMemoResult2 then ReactModule.createElement(TextModule, {
 									RichText = true,
 									LayoutOrder = 0,
-									Text = EscapeRichTextModule(UseMemoResult4),
+									Text = EscapeRichTextModule(UseMemoResult2),
 									tag = UseListItemVariantsModuleResult.title.tag
 								}) else nil,
-								Metadata = if UseMemoResult5 then ReactModule.createElement(TextModule, {
+								Metadata = if UseMemoResult3 then ReactModule.createElement(TextModule, {
 									RichText = true,
 									LayoutOrder = 1,
-									Text = UseMemoResult5,
+									Text = UseMemoResult3,
 									tag = UseListItemVariantsModuleResult.metadata.tag
 								}) else nil
 							}) else nil,
@@ -183,6 +170,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 								RichText = true,
 								LayoutOrder = 1,
 								Text = WithDefaultsModuleResult.description,
+								testId = `{WithDefaultsModuleResult.testId}--description`,
 								tag = UseListItemVariantsModuleResult.description.tag
 							})
 						}),
@@ -190,11 +178,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 							tag = "align-x-center align-y-center auto-xy",
 							LayoutOrder = 2
 						}, WithDefaultsModuleResult.trailing) else nil,
-						ActivatedIconContainer = if if FlagsModule.FoundationListItemDecoupledInput then UseMemoResult1 ~= nil and UseMemoResult1.type ~= ListItemInputTypeModule.None else WithDefaultsModuleResult.onActivated ~= nil then ReactModule.createElement(ViewModule, {
+						ActivatedIconContainer = if UseMemoResult1 ~= nil and UseMemoResult1.type ~= ListItemInputTypeModule.None then ReactModule.createElement(ViewModule, {
 							tag = "align-x-center align-y-center auto-xy",
 							LayoutOrder = 3
 						}, {
-							ActivatedIcon = if Type == nil or FlagsModule.FoundationListItemDecoupledInput and Type == ListItemInputTypeModule.Chevron then ReactModule.createElement(IconModule, {
+							ActivatedIcon = if Type == nil or Type == ListItemInputTypeModule.Chevron then ReactModule.createElement(IconModule, {
 								name = BuilderIconsModule.Icon.ChevronLargeRight,
 								size = UseListItemVariantsModuleResult.icon.size,
 								testId = `{WithDefaultsModuleResult.testId}--activated-icon`

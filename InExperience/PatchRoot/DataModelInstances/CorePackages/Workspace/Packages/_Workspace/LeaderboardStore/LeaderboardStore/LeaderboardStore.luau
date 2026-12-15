@@ -7,7 +7,6 @@ local SortTableByValueFunction = CoreScriptsRoactCommonModule.Utilities.sortTabl
 local CreatePlayerStoreModule = require(script.Parent.createPlayerStore)
 local CreateTeamStoreModule = require(script.Parent.createTeamStore)
 local _ = require(script.Parent.LeaderboardStoreTypes)
-local FilterNewPlayerListValueStat = game:DefineFastFlag("FilterNewPlayerListValueStat", false)
 local LeaderboardStore = {}
 LeaderboardStore.__index = LeaderboardStore
 
@@ -259,7 +258,7 @@ function LeaderboardStore:_updateGameStatOrder(p3, p4)
 end
 
 function LeaderboardStore:_updateServerAddOrder()
-	-- upvalues: RobloxReplicatedStorage (copy), SignalsModule (copy), FilterNewPlayerListValueStat (copy)
+	-- upvalues: RobloxReplicatedStorage (copy), SignalsModule (copy)
 	local LeaderstatsOrderAttribute = {}
 	LeaderstatsOrderAttribute = RobloxReplicatedStorage:GetAttribute("LeaderstatsOrder") or {}
 	RobloxReplicatedStorage:GetAttributeChangedSignal("LeaderstatsOrder"):Connect(function()
@@ -305,11 +304,11 @@ function LeaderboardStore:_updateServerAddOrder()
 		childAdded(child)
 	end
 	self._serverAddOrderEffectCleanup = SignalsModule.createEffect(function(p3)
-		-- upvalues: self (copy), FilterNewPlayerListValueStat (upval)
+		-- upvalues: self (copy)
 		local Flag = false
 		
 		for i, value in pairs((self._getServerAddOrder(p3))) do
-			if (not FilterNewPlayerListValueStat or value ~= 0) and (self._gameStatMetadata[i] and self._gameStatMetadata[i].hasPriority ~= true) then
+			if self._gameStatMetadata[i] and self._gameStatMetadata[i].hasPriority ~= true then
 				self._gameStatMetadata[i].priority = value * -1
 				Flag = true
 			end

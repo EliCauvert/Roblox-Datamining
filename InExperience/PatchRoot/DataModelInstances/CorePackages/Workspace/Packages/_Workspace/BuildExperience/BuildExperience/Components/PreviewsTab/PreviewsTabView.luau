@@ -6,7 +6,9 @@ local LuaSocialLibrariesDepsModule = require(Parent.LuaSocialLibrariesDeps)
 local ReactModule = require(Parent.React)
 local BuildEmptyStateModule = require(BuildExperience.Components.BuildEmptyState.BuildEmptyState)
 local ExperienceResultsLoadingSkeletonModule = require(BuildExperience.Components.MyCreationsTab.ExperienceResultsLoadingSkeleton)
+local FFlagBuildExperienceUnreadDotPolishModule = require(BuildExperience.Flags.FFlagBuildExperienceUnreadDotPolish)
 local FFlagBuildExperienceUnreadServiceModule = require(BuildExperience.Flags.FFlagBuildExperienceUnreadService)
+local AttentionDotSlotModule = if FFlagBuildExperienceUnreadDotPolishModule then require(BuildExperience.Components.AttentionDotSlot.AttentionDotSlot) else nil
 local List = FoundationModule.List
 local StatusIndicator = FoundationModule.StatusIndicator
 local View = FoundationModule.View
@@ -17,7 +19,7 @@ local StatusIndicatorShape = FoundationModule.Enums.StatusIndicatorShape
 local StatusIndicatorVariant = FoundationModule.Enums.StatusIndicatorVariant
 
 return function(Frame)
-	-- upvalues: DataStatus (copy), FFlagBuildExperienceUnreadServiceModule (copy), ReactModule (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), StatusIndicatorShape (copy), List (copy), ExperienceResultsLoadingSkeletonModule (copy), RefreshScrollingFrame (copy), View (copy), BuildEmptyStateModule (copy), InputSize (copy)
+	-- upvalues: DataStatus (copy), FFlagBuildExperienceUnreadServiceModule (copy), FFlagBuildExperienceUnreadDotPolishModule (copy), ReactModule (copy), AttentionDotSlotModule (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), StatusIndicatorShape (copy), List (copy), ExperienceResultsLoadingSkeletonModule (copy), RefreshScrollingFrame (copy), View (copy), BuildEmptyStateModule (copy), InputSize (copy)
 	local IsListStatusMatch: boolean = #Frame.rows == 0 and Frame.listStatus == DataStatus.Ready
 	local Elements = {}
 	
@@ -28,7 +30,7 @@ return function(Frame)
 				leading = { iconName = row.gameIcon },
 				title = row.title,
 				description = row.description,
-				trailing = if FFlagBuildExperienceUnreadServiceModule and row.hasUnseenAttention then ReactModule.createElement(StatusIndicator, {
+				trailing = if FFlagBuildExperienceUnreadServiceModule and row.hasUnseenAttention then if FFlagBuildExperienceUnreadDotPolishModule then ReactModule.createElement(AttentionDotSlotModule, { testId = `PreviewsTab.AttentionDot.{row.universeId}` }) else ReactModule.createElement(StatusIndicator, {
 					variant = StatusIndicatorVariant.Emphasis,
 					shape = StatusIndicatorShape.Circle,
 					testId = `PreviewsTab.AttentionDot.{row.universeId}`

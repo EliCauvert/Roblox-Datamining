@@ -16,6 +16,7 @@ local _ = require(InterstitialAdPlayer.PlusUpsell)
 local ReportAdDialogModule = require(InterstitialAdPlayer.Components.ReportAdDialog)
 local ReportAdErrorBoundaryModule = require(InterstitialAdPlayer.Components.ReportAdErrorBoundary)
 local WhyThisAdDialogModule = require(InterstitialAdPlayer.Components.WhyThisAdDialog)
+local _ = require(InterstitialAdPlayer.types)
 local FFlagLuaAppInterstitialAdPlusUpsellModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlusUpsell)
 local Badge = FoundationModule.Badge
 local IconButton = FoundationModule.IconButton
@@ -38,6 +39,7 @@ local UseMostRecentOrDefaultFocusBehaviorFunction = ReactFocusNavigationModule.u
 local FFlagLuaAppInterstitialAdBadgeAfterFontsModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdBadgeAfterFonts)
 local FFlagLuaAppInterstitialAdEndCardModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdEndCard)
 local FFlagLuaAppInterstitialAdPlayerR1Module = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlayerR1)
+local FFlagLuaAppInterstitialAdPlayerR5Module = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlayerR5)
 local FFlagLuaAppInterstitialAdVideoUsage = VideoPlayerModule.FFlagLuaAppInterstitialAdVideoUsage
 local FFlagLuaAppStudioPrerollAdSimulationModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppStudioPrerollAdSimulation)
 local _Vector2 = Vector2.new(320, 320)
@@ -58,7 +60,7 @@ local function _(): boolean
 end
 
 local function InfoPanel(p1)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), ResponsiveModule (copy), ReactModule (copy), View (copy), FFlagLuaAppInterstitialAdBadgeAfterFontsModule (copy), Badge (copy), BadgeVariant (copy), BadgeShape (copy), IconButton (copy), InputSize (copy), AdMenuModule (copy), PopoverSide (copy), PopoverAlign (copy), Menu (copy), SelectionGroup (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), OverMediaControlsModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), ResponsiveModule (copy), ReactModule (copy), View (copy), FFlagLuaAppInterstitialAdPlayerR5Module (copy), FFlagLuaAppInterstitialAdBadgeAfterFontsModule (copy), Badge (copy), BadgeVariant (copy), BadgeShape (copy), IconButton (copy), InputSize (copy), AdMenuModule (copy), PopoverSide (copy), PopoverAlign (copy), Menu (copy), SelectionGroup (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), OverMediaControlsModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local View1 = p1.view
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -125,7 +127,10 @@ local function InfoPanel(p1)
 			Padding = UDim.new(0, UseTokensResult.Gap.Small)
 		}
 	}, {
-		Scrim = ReactModule.createElement("UIGradient", { Rotation = 90, Transparency = NumberSequence.new(1, 0.1) }),
+		Scrim = ReactModule.createElement("UIGradient", {
+			Rotation = 90,
+			Transparency = if FFlagLuaAppInterstitialAdPlayerR5Module then NumberSequence.new(1, 0.2) else NumberSequence.new(1, 0.1)
+		}),
 		Top = ReactModule.createElement(View, {
 			LayoutOrder = 1,
 			tag = "row align-y-bottom gap-large size-full-0 auto-y"
@@ -252,7 +257,7 @@ local function ReportAdFocusRoot(p1)
 end
 
 return function(p1)
-	-- upvalues: UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), UseMostRecentOrDefaultFocusBehaviorFunction (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), ResponsiveModule (copy), UseLocalizationFunction (copy), ReactModule (copy), View (copy), SelectionGroup (copy), StateLayerAffordance (copy), PlaybackToggleIndicatorModule (copy), OverMediaControlsModule (copy), Ease (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), Ease1 (copy), InfoPanel (copy), AdMenuModule (copy), _Vector2 (copy), BackgroundStyle (copy), InterstitialAd (copy), EndCardModule (copy), WhyThisAdDialogModule (copy), ReportAdErrorBoundaryModule (copy), ReportAdFocusRoot (copy), ReportAdDialogModule (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy)
+	-- upvalues: UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), FFlagLuaAppInterstitialAdEndCardModule (copy), UseMostRecentOrDefaultFocusBehaviorFunction (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), ResponsiveModule (copy), UseLocalizationFunction (copy), ReactModule (copy), View (copy), SelectionGroup (copy), StateLayerAffordance (copy), PlaybackToggleIndicatorModule (copy), FFlagLuaAppInterstitialAdPlayerR5Module (copy), OverMediaControlsModule (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), Ease (copy), Ease1 (copy), InfoPanel (copy), AdMenuModule (copy), _Vector2 (copy), BackgroundStyle (copy), InterstitialAd (copy), EndCardModule (copy), WhyThisAdDialogModule (copy), ReportAdErrorBoundaryModule (copy), ReportAdFocusRoot (copy), ReportAdDialogModule (copy), FFlagLuaAppStudioPrerollAdSimulationModule (copy)
 	local View1 = p1.view
 	local Video = p1.video
 	local UseMostRecentOrDefaultFocusBehaviorResult, UseMostRecentOrDefaultFocusBehaviorResult2 = UseMostRecentOrDefaultFocusBehaviorFunction((UseFocusRootFunction({
@@ -293,26 +298,29 @@ return function(p1)
 		}),
 		PlaybackToggle = ReactModule.createElement(PlaybackToggleIndicatorModule, {
 			isPlaying = not View1.userPaused,
-			toggleCount = View1.toggleCount
+			toggleCount = View1.toggleCount,
+			startPauseButtonShows = if FFlagLuaAppInterstitialAdPlayerR5Module then View1.showsPauseButton == true else nil
 		}),
-		JoiningServer = ReactModule.createElement(OverMediaControlsModule.Fade, {
+		PauseButton = if FFlagLuaAppInterstitialAdPlayerR5Module then ReactModule.createElement(View, {
+			tag = "position-center-center anchor-center-center auto-xy",
+			ZIndex = 2,
+			Visible = View1.showsPauseButton == true
+		}, {
+			Pause = ReactModule.createElement(OverMediaControlsModule.PauseButton, { fade = p1.pauseButtonFade })
+		}) else nil,
+		JoiningServer = if FFlagLuaAppInterstitialAdPlayerR1Module then nil else ReactModule.createElement(OverMediaControlsModule.Fade, {
 			tag = "position-top-center anchor-top-center size-full-0 auto-y",
 			visible = View1.showsJoiningServer,
 			ease = Ease
 		}, {
 			JoiningServer = ReactModule.createElement(OverMediaControlsModule.JoiningServer)
 		}),
-		TopLeft = if FFlagLuaAppInterstitialAdPlayerR1Module then ReactModule.createElement(View, {
-			tag = "position-top-left anchor-top-left auto-xy",
-			ZIndex = 3
+		TopLeft = if FFlagLuaAppInterstitialAdPlayerR1Module then ReactModule.createElement(OverMediaControlsModule.Fade, {
+			tag = "position-top-left anchor-top-left auto-xy padding-xlarge",
+			visible = View1.showsBackButton == true,
+			ease = Ease1
 		}, {
-			Fade = ReactModule.createElement(OverMediaControlsModule.Fade, {
-				tag = "auto-xy padding-xlarge",
-				visible = View1.showsBackButton == true,
-				ease = Ease1
-			}, {
-				Back = ReactModule.createElement(OverMediaControlsModule.BackButton, { onActivated = p1.onBack })
-			})
+			Back = ReactModule.createElement(OverMediaControlsModule.BackButton, { onActivated = p1.onBack })
 		}) else ReactModule.createElement(OverMediaControlsModule.Fade, {
 			tag = "position-top-left anchor-top-left auto-xy padding-xlarge",
 			visible = View1.userPaused and View1.isActive,
@@ -392,7 +400,11 @@ return function(p1)
 		}, {
 			Card = ReactModule.createElement(EndCardModule, {
 				advertiserName = p1.advertiserName,
+				title = p1.endCardTitle,
+				displayUrl = p1.displayUrl,
 				advertiserLogo = p1.advertiserLogo,
+				image = p1.endCardImage,
+				onImage = p1.onEndCardImage,
 				ctaButtonType = p1.ctaButtonType,
 				hasClickThrough = View1.hasClickThrough,
 				universeId = if FFlagLuaAppInterstitialAdPlayerR1Module then nil else p1.universeId,
@@ -406,7 +418,11 @@ return function(p1)
 				isCovered = if FFlagLuaAppInterstitialAdPlayerR1Module then View1.overlay ~= nil and View1.overlay ~= "Browser" else nil,
 				onToggleMenu = if FFlagLuaAppInterstitialAdPlayerR1Module then p1.onToggleMenu else nil,
 				onOpenOverlay = if FFlagLuaAppInterstitialAdPlayerR1Module then p1.onOpenOverlay else nil,
-				onCloseOverlay = if FFlagLuaAppInterstitialAdPlayerR1Module then p1.onCloseOverlay else nil
+				onCloseOverlay = if FFlagLuaAppInterstitialAdPlayerR1Module then p1.onCloseOverlay else nil,
+				onGoAdFree = if FFlagLuaAppInterstitialAdPlayerR1Module and FFlagLuaAppInterstitialAdPlusUpsellModule and View1.offersPlusUpsell and IsNotUsePreferredInputResultMatch and p1.onOpenPlusUpsell then function()
+					-- upvalues: p1 (copy)
+					p1.onOpenPlusUpsell("end_card")
+				end else nil
 			})
 		}) else nil,
 		WhyThisAd = if View1.overlay == "WhyThisAd" then ReactModule.createElement(WhyThisAdDialogModule, {

@@ -1,5 +1,8 @@
 ﻿local TelemetryService = game:GetService("TelemetryService")
-local StandardizedFields = { "addOSInfo", "addSessionInfo", "addSessionId" }
+local StandardizedFields = {
+	Enum.TelemetryStandardizedField.AddOsInfo,
+	Enum.TelemetryStandardizedField.AddSessionInfo
+}
 local config = {
 	eventName = "TwoByOneTileActivated",
 	description = "Counter for TwoByOneTileActivated events.",

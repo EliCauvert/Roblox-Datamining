@@ -1,7 +1,6 @@
 ﻿local Parent = script:FindFirstAncestor("DiscoveryTypes").Parent
 local FFlagLuaAppHeaderButtonText = require(Parent.SharedFlags).FFlagLuaAppHeaderButtonText
 local FFlagLuaAppRfySignalApportioningIxp = require(Parent.SharedFlags).FFlagLuaAppRfySignalApportioningIxp
-local FFlagLuaAppEnableReportExperience = require(Parent.SharedFlags).FFlagLuaAppEnableReportExperience
 local FFlagLuaAppUsePrevalidatedVideoGamePlayability = require(Parent.SharedFlags).FFlagLuaAppUsePrevalidatedVideoGamePlayability
 local FFlagLuaAppRfyRevealRows = require(Parent.SharedFlags).FFlagLuaAppRfyRevealRows
 local FFlagLuaAppSortHeaderAnchorTag = require(Parent.SharedFlags).FFlagLuaAppSortHeaderAnchorTag
@@ -47,7 +46,7 @@ return {
 		InitialFeedVisibleRows = if FFlagLuaAppRfyRevealRows then "initialFeedVisibleRows" else nil,
 		VisibleRowsPerReveal = if FFlagLuaAppRfyRevealRows then "visibleRowsPerReveal" else nil,
 		EnableReportAd = "enableReportAd",
-		EnableReportExperience = if FFlagLuaAppEnableReportExperience then "enableReportExperience" else nil,
+		EnableReportExperience = "enableReportExperience",
 		IsSponsoredRatingFooterAllowed = "isSponsoredRatingFooterAllowed",
 		AmpUpsellFeatureName = "ampUpsellFeatureName",
 		AmpUpsellNamespace = "ampUpsellNamespace",

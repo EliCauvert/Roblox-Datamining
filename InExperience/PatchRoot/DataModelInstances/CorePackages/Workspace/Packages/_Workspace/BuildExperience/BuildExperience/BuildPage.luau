@@ -50,7 +50,9 @@ local UseSessionSummaryModule = require(script.Parent.Chat.useSessionSummary)
 local UseScrollPerformanceTrackerModule = require(script.Parent.Telemetry.useScrollPerformanceTracker)
 local SnapPoints = { 0.5, 1 }
 local FFlagBuildAdUpsellModule = require(script.Parent.Flags.FFlagBuildAdUpsell)
+local FFlagBuildExperienceSuggestedContentRatingModule = require(script.Parent.Flags.FFlagBuildExperienceSuggestedContentRating)
 local FFlagBuildInspirationTabModule = require(script.Parent.Flags.FFlagBuildInspirationTab)
+local FFlagBuildChatCardCarouselModule = require(script.Parent.Flags.FFlagBuildChatCardCarousel)
 local FFlagEnableBuildAdPromotionModule = require(script.Parent.Flags.FFlagEnableBuildAdPromotion)
 local _ = require(script.Parent.Stores.GetBuildOverflowMenuStore.createBuildOverflowMenuStore)
 local GetBuildExperienceRefreshStoreModule = require(script.Parent.Stores.GetBuildExperienceRefreshStore)
@@ -65,8 +67,11 @@ local FFlagBuildPublishNavigationSheetModule = require(script.Parent.Flags.FFlag
 local FFlagBuildPublishSheetReturnOnBackModule = require(script.Parent.Flags.FFlagBuildPublishSheetReturnOnBack)
 local FFlagBuildExperiencePrivateInvitesModule = require(script.Parent.Flags.FFlagBuildExperiencePrivateInvites)
 local FFlagBuildExperienceEventContextTelemetryModule = require(script.Parent.Flags.FFlagBuildExperienceEventContextTelemetry)
+local FFlagBuildExperienceFTUXLandingCardModule = require(script.Parent.Flags.FFlagBuildExperienceFTUXLandingCard)
+local GetBuildUserHistoryStoreModule = require(script.Parent.Stores.GetBuildUserHistoryStore)
 local FFlagBuildExperienceMyCreationsLongPressMenuModule = require(script.Parent.Flags.FFlagBuildExperienceMyCreationsLongPressMenu)
 local FFlagBuildExperiencePreviewsTabModule = require(script.Parent.Flags.FFlagBuildExperiencePreviewsTab)
+local FFlagBuildExperienceStepListModule = require(script.Parent.Flags.FFlagBuildExperienceStepList)
 local FFlagBuildUpdatedSearchUXForGAModule = require(script.Parent.Flags.FFlagBuildUpdatedSearchUXForGA)
 local GetBuildHomeTabStoreModule = if FFlagBuildExperiencePreviewsTabModule then require(script.Parent.Stores.GetBuildHomeTabStore) else nil
 local UseThemeBackgroundFunction = require(Parent.ThemeBackground).useThemeBackground
@@ -86,6 +91,7 @@ local FFlagBuildExperiencePageImpressionsModule = require(script.Parent.Flags.FF
 local UseBuildPageImpressionModule = require(BuildExperience.Telemetry.useBuildPageImpression)
 local GetCreatorCreditUsageImpressionParametersModule = require(BuildExperience.Telemetry.getCreatorCreditUsageImpressionParameters)
 local FFlagBuildExperienceAdsAndRobuxTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceAdsAndRobuxTelemetry)
+local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
 local GetAdsCampaignDeepLinkStoreModule = require(BuildExperience.Stores.GetAdsCampaignDeepLinkStore)
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
 local FFlagBuildAdUpsellModule1 = FFlagBuildAdUpsellModule or FFlagBuildExperienceMonetizationNativeUIModule
@@ -97,6 +103,11 @@ local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
 local FFlagBuildComingSoonModule = require(script.Parent.Flags.FFlagBuildComingSoon)
 local PublishSheetControllerModule = if FFlagBuildPublishNavigationSheetModule then require(script.Parent.Components.PublishSheet.PublishSheetController) else nil
 local UseTTINavigationTrackingFunction = require(Parent.TTINavigationTracking).useTTINavigationTracking
+
+if require(BuildExperience.Flags.FFlagBuildExperienceUnreadMetrics) then
+	require(BuildExperience.Telemetry.registerUnreadStoreReporter)()
+end
+local FFlagBuildExperienceStepListModule1 = CreatorAgentChatModule.FFlagBuildExperienceGameListLiveHeader and FFlagBuildExperienceStepListModule
 local config = {
 	BuildSearch = "BuildSearch",
 	BuildAgents = "BuildAgents",
@@ -249,7 +260,7 @@ local function BuildMonetizationScreen(p2)
 end
 
 local function BuildHomeScreen(p2)
-	-- upvalues: UseBuildPageLayoutModule (copy), UseNavigationFocusFunction (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), useOpenBuildChat (copy), FFlagBuildExperienceEventContextTelemetryModule (copy), FFlagBuildExperienceMyCreationsLongPressMenuModule (copy), useHomeConfigurationPages (copy), UseThemeBackgroundFunction (copy), ReactModule (copy), FFlagBuildAdUpsellModule (copy), GetAdsCampaignDeepLinkStoreModule (copy), SendBuildExperienceEventModule (copy), ResumeBuildChatModule (copy), GetSearchQueryStoreModule (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), FFlagBuildExperiencePreviewsTabModule (copy), GetBuildHomeTabStoreModule (copy), FFlagBuildExperienceHomeTelemetryModule (copy), config (copy), FFlagBuildInspirationTabModule (copy), BUILDHOMETAB (copy), MyCreationsTabModule (copy), FullscreenPageWithSafeArea (copy), View (copy), BuildPageHeaderModule (copy), BuildHomeTabsContainerModule (copy), FFlagBuildPublishNavigationSheetModule (copy), PublishSheetControllerModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy)
+	-- upvalues: UseBuildPageLayoutModule (copy), UseNavigationFocusFunction (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), useOpenBuildChat (copy), FFlagBuildExperienceEventContextTelemetryModule (copy), FFlagBuildExperienceMyCreationsLongPressMenuModule (copy), useHomeConfigurationPages (copy), UseThemeBackgroundFunction (copy), FFlagBuildExperienceFTUXLandingCardModule (copy), ReactModule (copy), GetBuildUserHistoryStoreModule (copy), FFlagBuildAdUpsellModule (copy), GetAdsCampaignDeepLinkStoreModule (copy), SendBuildExperienceEventModule (copy), ResumeBuildChatModule (copy), GetSearchQueryStoreModule (copy), FFlagBuildUpdatedSearchUXForGAModule (copy), FFlagBuildExperienceStepListModule1 (copy), FFlagBuildExperiencePreviewsTabModule (copy), GetBuildHomeTabStoreModule (copy), FFlagBuildExperienceHomeTelemetryModule (copy), config (copy), FFlagBuildInspirationTabModule (copy), BUILDHOMETAB (copy), MyCreationsTabModule (copy), FullscreenPageWithSafeArea (copy), View (copy), BuildPageHeaderModule (copy), BuildHomeTabsContainerModule (copy), FFlagBuildPublishNavigationSheetModule (copy), PublishSheetControllerModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy)
 	local ScreenProps = p2.screenProps or {}
 	local Navigation = p2.navigation
 	local UseBuildPageLayoutModuleResult = UseBuildPageLayoutModule()
@@ -262,6 +273,13 @@ local function BuildHomeScreen(p2)
 	local UseHomeConfigurationPagesResult = if FFlagBuildExperienceMyCreationsLongPressMenuModule then useHomeConfigurationPages(Navigation) else nil
 	local PublishSheetTarget = if UseHomeConfigurationPagesResult == nil then nil else UseHomeConfigurationPagesResult.publishSheetTarget
 	local HasUseThemeBackgroundResult = UseThemeBackgroundFunction() ~= nil
+	
+	if FFlagBuildExperienceFTUXLandingCardModule then
+		ReactModule.useEffect(function()
+			-- upvalues: GetBuildUserHistoryStoreModule (upval)
+			GetBuildUserHistoryStoreModule().refresh()
+		end, {})
+	end
 	ReactModule.useEffect(function()
 		-- upvalues: FFlagBuildAdUpsellModule (upval), GetAdsCampaignDeepLinkStoreModule (upval), ScreenProps (copy), SendBuildExperienceEventModule (upval), ResumeBuildChatModule (upval), FallbackExperienceName (copy), FFlagBuildExperienceEventContextTelemetryModule (upval), UseOpenBuildChatResult (copy)
 		if FFlagBuildAdUpsellModule then
@@ -300,7 +318,7 @@ local function BuildHomeScreen(p2)
 		FallbackExperienceName
 	})
 	local SearchQueryStore = ScreenProps.searchQueryStore or GetSearchQueryStoreModule()
-	local IsGames = if FFlagBuildUpdatedSearchUXForGAModule and FFlagBuildExperiencePreviewsTabModule then GetBuildHomeTabStoreModule().useTab() == "Games" else nil
+	local IsGames = if (FFlagBuildUpdatedSearchUXForGAModule or FFlagBuildExperienceStepListModule1) and FFlagBuildExperiencePreviewsTabModule then GetBuildHomeTabStoreModule().useTab() == "Games" else nil
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: SearchQueryStore (copy), FFlagBuildExperienceHomeTelemetryModule (upval), SendBuildExperienceEventModule (upval), FFlagBuildUpdatedSearchUXForGAModule (upval), Navigation (copy), config (upval)
 		if FFlagBuildExperienceHomeTelemetryModule then
@@ -328,7 +346,7 @@ local function BuildHomeScreen(p2)
 		configurationStore = ScreenProps.configurationStore,
 		searchStore = ScreenProps.searchStore,
 		searchQueryStore = ScreenProps.searchQueryStore,
-		isActiveTab = if FFlagBuildUpdatedSearchUXForGAModule and FFlagBuildExperiencePreviewsTabModule then IsGames else nil,
+		isActiveTab = IsGames,
 		isFocused = UseNavigationFocusResult,
 		autoOpenNewGame = ScreenProps.universeId == nil and ScreenProps.sessionId == nil and IsUseTabResultMatch,
 		onOpenChat = UseOpenBuildChatResult,
@@ -607,13 +625,13 @@ local List = {
 	{
 		[config.BuildChat] = {
 			screen = function(p2)
-				-- upvalues: BuildNavigationParamsModule (copy), FFlagBuildExperienceAnalytics (copy), GetBuildExperienceRefreshStoreModule (copy), UseBuildPageLayoutModule (copy), FFlagBuildAdUpsellModule1 (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), UseNavigationFocusFunction (copy), UseOnScreenKeyboardVisibleModule (copy), ReactModule (copy), FFlagBuildExperienceModelPickerModule (copy), SignalsReactModule (copy), LocalUserIdStore (copy), PrepareBuildModelSelectionTargetModule (copy), GetBuildModelSelectionStoreModule (copy), FFlagBuildWithGroupsModule (copy), FFlagBuildExperiencePreviewsTabModule (copy), GetBuildHomeTabStoreModule (copy), FFlagBuildPublishNavigationSheetModule (copy), BuildOverflowMenuScreensModule (copy), FFlagBuildExperienceLibrary (copy), OpenLibraryModule (copy), FFlagBuildExperiencePrivateInvitesModule (copy), config (copy), FFlagEnableBuildAdPromotionModule (copy), BuildChatPageModule (copy), FullscreenPageWithSafeArea (copy), PrivateInvitesPickerHostModule (copy), PublishSheetControllerModule (copy)
+				-- upvalues: BuildNavigationParamsModule (copy), FFlagBuildExperienceAnalytics (copy), GetBuildExperienceRefreshStoreModule (copy), UseBuildPageLayoutModule (copy), FFlagBuildAdUpsellModule1 (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy), FFlagBuildChatCardCarouselModule (copy), UseNavigationFocusFunction (copy), UseOnScreenKeyboardVisibleModule (copy), ReactModule (copy), FFlagBuildExperienceModelPickerModule (copy), SignalsReactModule (copy), LocalUserIdStore (copy), PrepareBuildModelSelectionTargetModule (copy), GetBuildModelSelectionStoreModule (copy), FFlagBuildWithGroupsModule (copy), FFlagBuildExperiencePreviewsTabModule (copy), GetBuildHomeTabStoreModule (copy), FFlagBuildPublishNavigationSheetModule (copy), BuildOverflowMenuScreensModule (copy), FFlagBuildExperienceLibrary (copy), OpenLibraryModule (copy), FFlagBuildExperiencePrivateInvitesModule (copy), config (copy), FFlagEnableBuildAdPromotionModule (copy), BuildChatPageModule (copy), FullscreenPageWithSafeArea (copy), PrivateInvitesPickerHostModule (copy), PublishSheetControllerModule (copy)
 				local Navigation = p2.navigation
 				local Target = BuildNavigationParamsModule.getTarget(Navigation)
 				local InitialPrompt = if FFlagBuildExperienceAnalytics then BuildNavigationParamsModule.getInitialPrompt(Navigation) else nil
 				local BuildExperienceRefreshStoreModule = GetBuildExperienceRefreshStoreModule()
 				local UseBuildPageLayoutModuleResult = UseBuildPageLayoutModule()
-				local NoFFlagBuildPublishSheetReturnOnBackModule = not FFlagBuildAdUpsellModule1 and not FFlagBuildExperienceAdsAndRobuxTelemetryModule and not FFlagBuildPublishSheetReturnOnBackModule or UseNavigationFocusFunction()
+				local NoFFlagBuildChatCardCarouselModule = not FFlagBuildAdUpsellModule1 and not FFlagBuildExperienceAdsAndRobuxTelemetryModule and not FFlagBuildPublishSheetReturnOnBackModule and not FFlagBuildExperienceComposerDictationModule and not FFlagBuildExperienceSuggestedContentRatingModule and not FFlagBuildChatCardCarouselModule or UseNavigationFocusFunction()
 				local UseOnScreenKeyboardVisibleModuleResult = UseOnScreenKeyboardVisibleModule()
 				local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 				local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
@@ -749,8 +767,11 @@ local List = {
 					onOpenInvitePicker = UseResult3,
 					onOpenInviteManagement = UseResult5,
 					onNavigateToResolvedTarget = UseResult12,
-					isFocused = if FFlagBuildAdUpsellModule1 then NoFFlagBuildPublishSheetReturnOnBackModule else nil,
-					isFocusedForCardTelemetry = if FFlagBuildExperienceAdsAndRobuxTelemetryModule then NoFFlagBuildPublishSheetReturnOnBackModule else nil
+					isFocused = if FFlagBuildAdUpsellModule1 then NoFFlagBuildChatCardCarouselModule else nil,
+					isFocusedForCardTelemetry = if FFlagBuildExperienceAdsAndRobuxTelemetryModule then NoFFlagBuildChatCardCarouselModule else nil,
+					isDictationSurfaceVisible = if FFlagBuildExperienceComposerDictationModule then NoFFlagBuildChatCardCarouselModule else nil,
+					isFocusedForRatingDots = if FFlagBuildExperienceSuggestedContentRatingModule then NoFFlagBuildChatCardCarouselModule else nil,
+					isFocusedForCarousel = if FFlagBuildChatCardCarouselModule then NoFFlagBuildChatCardCarouselModule else nil
 				})
 				local UniverseId = if Target == nil then nil else Target.universeId
 				
@@ -771,7 +792,7 @@ local List = {
 						target = Target,
 						onClose = UseResult1,
 						navigateToSubPage = UseResult10,
-						isCovered = if FFlagBuildPublishSheetReturnOnBackModule then not NoFFlagBuildPublishSheetReturnOnBackModule else nil
+						isCovered = if FFlagBuildPublishSheetReturnOnBackModule then not NoFFlagBuildChatCardCarouselModule else nil
 					}) else nil
 				})
 			end

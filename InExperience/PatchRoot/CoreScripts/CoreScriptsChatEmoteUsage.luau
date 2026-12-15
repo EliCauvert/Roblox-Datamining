@@ -151,6 +151,7 @@ LocalPlayer.Chatted:Connect(function(Text: string, _)
 			
 			if HumanoidDescription then
 				local Number: number? = tonumber(Lowered)
+				local EmoteFromName = nil
 				
 				if Number then
 					local v3 = nil
@@ -161,10 +162,11 @@ LocalPlayer.Chatted:Connect(function(Text: string, _)
 							break
 						end
 					end
-					v2 = if v3 then getEmoteFromEquippedEmote(HumanoidDescription, v3) else nil
+					EmoteFromName = if v3 then getEmoteFromEquippedEmote(HumanoidDescription, v3) else nil
 				else
-					v2 = getEmoteFromName(HumanoidDescription, Lowered)
+					EmoteFromName = getEmoteFromName(HumanoidDescription, Lowered)
 				end
+				v2 = EmoteFromName
 			end
 		end
 		if v2 then

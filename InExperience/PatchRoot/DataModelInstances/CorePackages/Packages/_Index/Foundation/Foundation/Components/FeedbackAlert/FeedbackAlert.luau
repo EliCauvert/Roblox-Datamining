@@ -2,6 +2,9 @@
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactUtilsModule = require(Parent.ReactUtils)
+local ActionAffordanceModule = require(Foundation.Components.ActionAffordance)
+local ActionAffordanceActionModule = require(Foundation.Enums.ActionAffordanceAction)
+local ActionAffordanceVariantModule = require(Foundation.Enums.ActionAffordanceVariant)
 local AlertActionsModule = require(Foundation.Components.AlertActions)
 local AlertConstantsModule = require(Foundation.Components.AlertActions.AlertConstants)
 local _ = require(Foundation.Enums.AlertSeverity)
@@ -9,6 +12,7 @@ local BuilderIconsModule = require(Parent.BuilderIcons)
 local CloseAffordanceModule = require(Foundation.Components.CloseAffordance)
 local CloseAffordanceVariantModule = require(Foundation.Enums.CloseAffordanceVariant)
 local ControlStateModule = require(Foundation.Enums.ControlState)
+local FlagsModule = require(Foundation.Utility.Flags)
 local IconModule = require(Foundation.Components.Icon)
 local IconSizeModule = require(Foundation.Enums.IconSize)
 local InputSizeModule = require(Foundation.Enums.InputSize)
@@ -25,7 +29,7 @@ local UseFeedbackAlertVariantsModule = require(script.Parent.useFeedbackAlertVar
 local config = { testId = "--foundation-feedback-alert" }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseFeedbackAlertVariantsModule (copy), ReactUtilsModule (copy), EscapeRichTextModule (copy), ReactModule (copy), ControlStateModule (copy), ViewModule (copy), WithCommonPropsModule (copy), IconModule (copy), AlertConstantsModule (copy), IconSizeModule (copy), IconVariant (copy), TextModule (copy), StateLayerAffordanceModule (copy), CloseAffordanceModule (copy), InputSizeModule (copy), CloseAffordanceVariantModule (copy), AlertActionsModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseFeedbackAlertVariantsModule (copy), ReactUtilsModule (copy), EscapeRichTextModule (copy), ReactModule (copy), ControlStateModule (copy), ViewModule (copy), WithCommonPropsModule (copy), IconModule (copy), AlertConstantsModule (copy), IconSizeModule (copy), IconVariant (copy), TextModule (copy), StateLayerAffordanceModule (copy), FlagsModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), InputSizeModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), AlertActionsModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseFeedbackAlertVariantsModuleResult = UseFeedbackAlertVariantsModule(UseTokensModule(), WithDefaultsModuleResult.severity)
 	local UseComposedRefResult = ReactUtilsModule.useComposedRef(p2)
@@ -89,7 +93,14 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 					testId = `{WithDefaultsModuleResult.testId}--link`
 				}) else nil
 			}),
-			Close = if WithDefaultsModuleResult.onClose == nil then nil else ReactModule.createElement(CloseAffordanceModule, {
+			Close = if WithDefaultsModuleResult.onClose == nil then nil elseif FlagsModule.FoundationDeprecateCloseAffordance then ReactModule.createElement(ActionAffordanceModule, {
+				LayoutOrder = 3,
+				onActivated = WithDefaultsModuleResult.onClose,
+				action = ActionAffordanceActionModule.Dismiss,
+				size = InputSizeModule.XSmall,
+				variant = ActionAffordanceVariantModule.Utility,
+				testId = `{WithDefaultsModuleResult.testId}--close`
+			}) else ReactModule.createElement(CloseAffordanceModule, {
 				LayoutOrder = 3,
 				onActivated = WithDefaultsModuleResult.onClose,
 				size = InputSizeModule.XSmall,

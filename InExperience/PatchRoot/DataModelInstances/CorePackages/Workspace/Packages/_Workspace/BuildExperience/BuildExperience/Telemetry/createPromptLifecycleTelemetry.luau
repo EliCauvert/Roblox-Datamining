@@ -1,11 +1,15 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local FFlagBuildExperiencePromptIsInExperienceTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperiencePromptIsInExperienceTelemetry)
+local FFlagBuildChatPromptAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatPromptAttachmentTelemetry)
+local AttachmentTelemetryModule = require(BuildExperience.Telemetry.attachmentTelemetry)
+local _ = require(BuildExperience.Telemetry.getAttachmentEventParameters)
+local GetPromptStartParametersModule = require(BuildExperience.Telemetry.getPromptStartParameters)
 local ChatConstantsModule = require(BuildExperience.Chat.chatConstants)
 local ReportPromptFirstResponseLatencyModule = require(BuildExperience.Telemetry.reportPromptFirstResponseLatency)
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
 
-return function(Callback)
-	-- upvalues: FFlagBuildExperiencePromptIsInExperienceTelemetryModule (copy), SendBuildExperienceEventModule (copy), ChatConstantsModule (copy), ReportPromptFirstResponseLatencyModule (copy)
+return function(Callback, p1)
+	-- upvalues: FFlagBuildExperiencePromptIsInExperienceTelemetryModule (copy), SendBuildExperienceEventModule (copy), ChatConstantsModule (copy), FFlagBuildChatPromptAttachmentTelemetryModule (copy), GetPromptStartParametersModule (copy), AttachmentTelemetryModule (copy), ReportPromptFirstResponseLatencyModule (copy)
 	local ClockTime = nil
 	local ClockTime1 = nil
 	local v1 = nil
@@ -22,8 +26,8 @@ return function(Callback)
 		end
 	end
 	
-	local _ = function(p1): number
-		return if p1 == nil then 0 else math.max(0, (math.round((os.clock() - p1) * 1000)))
+	local _ = function(p2): number
+		return if p2 == nil then 0 else math.max(0, (math.round((os.clock() - p2) * 1000)))
 	end
 	
 	local function getLifecycleParameters()
@@ -78,40 +82,45 @@ return function(Callback)
 	
 	return {
 		start = function()
-			-- upvalues: ClockTime (ref), Flag1 (ref), ClockTime1 (ref), SendBuildExperienceEventModule (upval), Callback (copy), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), ChatConstantsModule (upval), DelayedThread (ref), IsWaitingOnUser (ref), scheduleStallCheck (copy), reportStall (copy)
-			if ClockTime == nil and not Flag1 then
-				ClockTime = os.clock()
-				ClockTime1 = ClockTime
+			-- upvalues: ClockTime (ref), Flag1 (ref), ClockTime1 (ref), FFlagBuildChatPromptAttachmentTelemetryModule (upval), Callback (copy), p1 (copy), SendBuildExperienceEventModule (upval), GetPromptStartParametersModule (upval), AttachmentTelemetryModule (upval), FFlagBuildExperiencePromptIsInExperienceTelemetryModule (upval), ChatConstantsModule (upval), DelayedThread (ref), IsWaitingOnUser (ref), scheduleStallCheck (copy), reportStall (copy)
+			if ClockTime ~= nil or Flag1 then return end
+			ClockTime = os.clock()
+			ClockTime1 = ClockTime
+			
+			if FFlagBuildChatPromptAttachmentTelemetryModule then
+				local CallbackResult = Callback()
+				local P0 = p1 or {}
+				SendBuildExperienceEventModule("SEND_PROMPT_START", CallbackResult, GetPromptStartParametersModule(P0, true))
+				AttachmentTelemetryModule.get().logSent(CallbackResult, P0)
+			else
 				SendBuildExperienceEventModule("SEND_PROMPT_START", Callback(), if FFlagBuildExperiencePromptIsInExperienceTelemetryModule then {
 					isInExperience = if game.GameId == 0 then "false" else "true"
 				} else nil)
-				DelayedThread = task.delay(ChatConstantsModule.PROMPT_STALL_SECONDS, function()
-					-- upvalues: DelayedThread (upval), Flag1 (upval), IsWaitingOnUser (upval), ClockTime1 (upval), ChatConstantsModule (upval), scheduleStallCheck (upval), reportStall (upval)
-					DelayedThread = nil
-					
-					if Flag1 or IsWaitingOnUser or ClockTime1 == nil then return end
-					local PROMPTSTALLSECONDS = ChatConstantsModule.PROMPT_STALL_SECONDS
-					local PROMPTSTALLSECONDSDelta = PROMPTSTALLSECONDS - (os.clock() - ClockTime1)
-					
-					if PROMPTSTALLSECONDSDelta > 0 then
-						scheduleStallCheck(PROMPTSTALLSECONDSDelta)
-						
-						return
-					else
-						reportStall(PROMPTSTALLSECONDS)
-					end
-				end)
-				
-				return
 			end
+			DelayedThread = task.delay(ChatConstantsModule.PROMPT_STALL_SECONDS, function()
+				-- upvalues: DelayedThread (upval), Flag1 (upval), IsWaitingOnUser (upval), ClockTime1 (upval), ChatConstantsModule (upval), scheduleStallCheck (upval), reportStall (upval)
+				DelayedThread = nil
+				
+				if Flag1 or IsWaitingOnUser or ClockTime1 == nil then return end
+				local PROMPTSTALLSECONDS = ChatConstantsModule.PROMPT_STALL_SECONDS
+				local PROMPTSTALLSECONDSDelta = PROMPTSTALLSECONDS - (os.clock() - ClockTime1)
+				
+				if PROMPTSTALLSECONDSDelta > 0 then
+					scheduleStallCheck(PROMPTSTALLSECONDSDelta)
+					
+					return
+				else
+					reportStall(PROMPTSTALLSECONDS)
+				end
+			end)
 		end,
-		markActivity = function(p1)
+		markActivity = function(p2)
 			-- upvalues: ClockTime (ref), Flag1 (ref), ClockTime1 (ref), IsWaitingOnUser (ref), v1 (ref), ReportPromptFirstResponseLatencyModule (upval), Flag (ref), DelayedThread (ref), ChatConstantsModule (upval), scheduleStallCheck (copy), reportStall (copy)
 			if ClockTime == nil or Flag1 then return end
 			ClockTime1 = os.clock()
-			IsWaitingOnUser = p1.isWaitingOnUser
+			IsWaitingOnUser = p2.isWaitingOnUser
 			
-			if p1.hasResponse and v1 == nil then
+			if p2.hasResponse and v1 == nil then
 				local ClockTime2 = ClockTime
 				local Largest: number = if ClockTime2 == nil then 0 else math.max(0, (math.round((os.clock() - ClockTime2) * 1000)))
 				v1 = Largest

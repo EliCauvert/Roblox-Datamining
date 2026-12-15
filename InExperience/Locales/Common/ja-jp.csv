@@ -77,6 +77,7 @@ Amp.Upsell.Title.RequestSent,リクエストを送信しました
 Authentication.AccountSwitch.Action.SwitchAccount,アカウントを切り替える
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,クイックログイン
+Authentication.CrossDevice.Label.InvalidLocationError,ログインしようとしているデバイスとあなたの場所が一致しませんでした。同じネットワーク上でもう一度お試しください。
 Authentication.Login.Action.DownloadNow,今すぐダウンロード
 Authentication.Login.Action.Leave,
 Authentication.Login.Action.QuickSignIn,クイックサインイン
@@ -202,6 +203,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,頭のケージが�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,修正されたアウターケージの頂点の{irrelevant_percent}%がアクセサリを覆っていません。アクセサリの形状に合うようにケージを調整してください。
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,{cage_name}のUV値が正しくありません。不適切なUVが{incorrect_uv_count}個（未参照{unreferenced_vertex_count}個、テンプレート非対応{non_template_uv_count}個、重複マッピング{duplicate_mapping_count}個）あり、テンプレートの頂点と不一致のものが{unmatched_template_count}個あります。
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,{partName}には、退化した三角形が{degenerate_triangle_percent}%含まれています。
+Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,「動く頭」に、表情の品質に関する問題があります。画面上の左目（視覚化プラグインでは頭部の左側にある赤い点）の閉じ具合：{left_eye_close}、画面上の右目（視覚化プラグインでは頭部の右側にある青い点）の閉じ具合：{right_eye_close}、口の開き具合（視覚化プラグインでは緑色の点）：{mouth_open}、喜びの表情：{is_happy}、悲しみの表情：{is_sad}。スコアは高いほど良く、スコアが{threshold}以下の場合、アップロードは失敗します。目が完全に閉じている場合は「目の閉じ具合」が1.00、目が動かない場合は0になります。スコアがマイナスである場合、表情が間違った方向に動いたか、動きすぎたことを意味します。たとえば、目が大きく開いた、または上まぶたが下まぶたを大きく超えた場合などです。スコアが-1.00である場合、ニュートラルなポーズでその目または口の上部と下部の点が同じ高さにあるため、測定できる開口部がないことも考えられます。
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,予期しないジョイント構成です。ジョイント総数：{joint_number}、左手のジョイント：{left_hand_joint_number}、右手のジョイント：{right_hand_joint_number}。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,{partName}には、合計{num_disconnected_components}個のコンポーネントのうち、{num_small_volume_islands}個の小さく分離したメッシュアイランドがあります。浮遊ジオメトリを削除してください。
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,{partName}には、非多様体ジオメトリが含まれています。平面でない面、自己交差するサーフェス、または3つ以上の面で共有されているエッジがないか確認してください。
@@ -210,7 +212,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,メッシュの頂�
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,{measureName}の検証データは、入力データが不完全または無効であったため、計算できませんでした。これはアップロードを妨げるものではありません。
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,テクスチャ{textureName}の複雑度が低くなっています。テクスチャのディテールやバリエーションが不足している可能性があります。
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,テクスチャ{textureName}の解像度が低くなっています（{texture_width}x{texture_height}）。より高解像度のテクスチャの使用を検討してください。
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,{partName}には{intersecting_tri_face_percent}%の自己交差面があり、これは許容される{threshold}%を超えています。
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,{partName}には{intersecting_tri_face_percent}%の自己交差面があり、これは許容される{threshold}%を超えています。視覚化プラグインは、これらの面を赤で囲みます。表面が自身を貫通しなくなるように、これらの頂点を移動してください。ケージの場合、通常はケージが折り重なっている部分です。
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,"{partName}には、[0,1]の境界外のUV頂点が{uv_outside_bound_vert_percent}%含まれています。"
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,{partName}には{similar_vertex_percent}%の近接頂点があり、これは許容される{threshold}%を超えています。
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,「{PartName}」のアクセサリアタッチメント「{AttachmentName}」は、メッシュの表面の近くに配置する必要があります。現在の位置[{CurrentPosition}]は有効な領域外です。[{ClosestValidPosition}]に近づけてください。
@@ -344,11 +346,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,{lowerPart}は{upperPart
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,アップロード時、FaceControlsのInternalOverrideFACSDataプロパティは空にする必要があります。
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,ベースの顔に必須の目の機能がありません。ベースの顔に目を追加してから、もう一度お試しください。
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,ベースの顔に必須の口がありません。ベースの顔に口を追加してから、もう一度お試しください。
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,喜びの表情を検出できません。投影された口のメッシュが期待どおりに変形するように、口のケージまたは喜びの表情のFACS（表情コーディングシステム）を調整してください。
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,喜びの表情を検出できません。投影された口のメッシュが期待どおりに変形するように、口のケージ（視覚化プラグインで緑色の点）または喜びの表情のFACS（表情コーディングシステム）を調整してください。
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,画面上の左目（視覚化プラグインで頭部の左側にある赤い点）が十分に閉じません。右目のFACS（表情コーディングシステム）操作と対応するケージを確認してください。
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,口を開けた表情を検出できません。投影された口のメッシュが期待どおりに変形するように、口のケージまたは口を開けた表情のFACS（表情コーディングシステム）を調整してください。
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,口を開けた表情を検出できません。投影された口のメッシュが期待どおりに変形するように、口のケージ（視覚化プラグインで緑色の点）または口を開けた表情のFACS（表情コーディングシステム）を調整してください。
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,画面上の右目（視覚化プラグインで頭部の右側にある青い点）が十分に閉じません。左目のFACS（表情コーディングシステム）操作と対応するケージを確認してください。
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,悲しみの表情を検出できません。投影された口のメッシュが期待どおりに変形するように、口のケージまたは悲しみの表情のFACS（表情コーディングシステム）を調整してください。
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,悲しみの表情を検出できません。投影された口のメッシュが期待どおりに変形するように、口のケージ（視覚化プラグインで緑色の点）または悲しい表情のFACS（表情コーディングシステム）を調整してください。
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,頭部を{modPercent}%に拡大するFACS（表情コーディングシステム）が検出されましたが、頭部の変更は表情アニメーションに関するマーケットプレイスのポリシーに違反します。
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,「動く頭」には最大{maxFacsJointCount}個のFACS（表情コーディングシステム）ジョイントを含めることができますが、この頭には{actualJointCount}個含まれています。FACSジョイントの数を減らしてから、もう一度お試しください。
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,頭部を{modPercent}%に縮小するFACS（表情コーディングシステム）が検出されましたが、頭部の変更は表情アニメーションに関するマーケットプレイスのポリシーに違反します。
@@ -404,13 +406,13 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,「{fullName}」で見
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,{instanceName}のカラーマップの不透明ピクセルが、アセットタイプ{assetTypeName}に対する制限されたUV領域[{minBound}]および[{maxBound}]内で検出されました。
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,{instanceName}のカラーマップの不透明領域は、アセットタイプ{assetTypeName}に対する許容UV領域[{minBound}]および[{maxBound}]内にありません。
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,以下のインスタンスに無効なマテリアルがあります：{InstanceNameList}。次のマテリアルのみが許可されています：{AllowedMaterials}。
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,身体ケージが身体メッシュと交差しています。身体ケージの頂点の{negtiveSDFPercent}%が身体メッシュ内にあります。
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,ボディケージがボディメッシュと交差しています。ボディケージの頂点の{negtiveSDFPercent}%がボディメッシュ内にあります。メッシュのすぐ外側にくるまで、これらのケージ頂点を外側に移動してください。筋肉などの多く追加されたディテールも移動してください。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,ケージが頭部メッシュから離れすぎています。頭部ケージとメッシュの間の最大距離は{max_sdf}であり、許容されるしきい値{max_sdf_threshold}を超えています。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,頭部ケージが頭部メッシュと交差しています。頭部ケージの頂点の {negtiveSDFPercent}%が頭部メッシュ内にあります。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,頭部ケージが頭部メッシュから離れすぎています。頭部ケージとメッシュの間の最大距離は{max_sdf}であり、許容されるしきい値{max_sdf_threshold}を超えています。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,アウターケージがレンダリングメッシュと交差しています。アウターケージの頂点の{negtiveSDFPercent}%がレンダリングメッシュの内側にあります。
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,アウターケージがレンダリングメッシュから離れすぎています。アウターケージとメッシュの間の最大距離は{max_sdf}であり、許容されるしきい値{max_sdf_threshold}を超えています。
-Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,修正されたアウターケージの頂点の{outer_cage_face_irrelevant_percent}%がアクセサリに対応していません。アウターケージは必要な場合にのみ動かすようにしてください。
+Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,修正されたアウターケージの頂点の{outer_cage_face_irrelevant_percent}%がアクセサリを覆っていません。アウターケージは必要な場合にのみ動かすようにしてください。これを修正するには、アクセサリから離れているアウターケージの頂点を、内側のケージとまったく同じ位置に戻してください。通常、アクセサリ自体を変更する必要はありません。視覚化プラグインは、アクセサリを覆っていないケージの面を赤で囲みます。
 Common.UGCValidation.ErrorLabel.MeasureCageUV,{cage_name}のケージに、正しくないかテンプレートに属さないUV値が{incorrect_uv_count}個あります。ケージのUVを修正してください。
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,アクセサリのメッシュの頂点の{mesh_outside_outer_cage_percent}%が、アウターケージの外側にあります。アクセサリのより多くの部分がケージの間に配置されるように調整してください。
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,{meshName}のサイズが、許可されている最大バウンディングサイズを超えています。タイプ{assetTypeName}の最大サイズは、[{maxSizeX}、{maxSizeY}、{maxSizeZ}]です。
@@ -440,7 +442,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,{assetName}はワー�
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,{ClassName}「{InstancePath}」に無効なプロパティがあります：{ProblematicProperties}。表示されているバイト数の上限を超えています（上限が0の場合、そのプロパティは空である必要があります）。それ以外のプロパティにはNaN/Inf値が含まれているか、デフォルトのサイズ上限を超えています。
 Common.UGCValidation.ErrorLabel.PropertyNotFound,プロパティ「{PropertyName}」が「{InstancePath}」に見つかりませんでした。
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,「{InstancePath}」のプロパティ「{PropertyName}」が無効です。{ComparisonMethod} {ExpectedValue}の値である必要があります。
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,レンダリングされたアニメーションに、必須の表情（目を閉じた表情、口を開けた表情、喜びの表情、悲しみの表情）の一部または全部がありません。
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,レンダリングされたアニメーションに、必須の表情（目を閉じた表情、口を開けた表情、喜びの表情、悲しみの表情）の一部または全部がありません。視覚化プラグインでは、画面上の左目と右目が赤色と青色の点で、口が緑色の点で示されます。
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,「{PartName}」のリグアタッチメント「{AttachmentName}」は、このボディパーツの隣接パーツに接続するジョイント境界の近くに配置する必要があります。現在の位置[{CurrentPosition}]は接続面から離れすぎています。[{ClosestValidPosition}]に近づけてください。
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,SurfaceAppearance「{FullName}」のテクスチャ「{FieldName}」を読み込めませんでした。テクスチャが存在することを確認してから、もう一度お試しください。
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,SurfaceAppearance（{FullName}）のAlphaModeが無効です。Enum.AlphaMode.Overlayである必要があります。
@@ -567,12 +569,12 @@ CommonUI.Features.Label.ControllerBar.ToPlaySuffix,プレイ
 CommonUI.Features.Label.CreateGames,制作
 CommonUI.Features.Label.DevSubs,サブスクリプション
 CommonUI.Features.Label.Friends,友達
-CommonUI.Features.Label.Game,バーチャル空間
 CommonUI.Features.Label.Games,ゲーム
 CommonUI.Features.Label.GiftCards,ギフトカードを購入
 CommonUI.Features.Label.Groups,コミュニティ
 CommonUI.Features.Label.HelpAndSafety,ヘルプと安全
 CommonUI.Features.Label.Home,ホーム
+CommonUI.Features.Label.Inbox,受信トレイ
 CommonUI.Features.Label.Inventory,持ち物
 CommonUI.Features.Label.InviteConnections,つながっている人を招待
 CommonUI.Features.Label.Learn,学ぶ
@@ -587,7 +589,6 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,コードを引き換える
 CommonUI.Features.Label.ReportLogs,報告ログ
 CommonUI.Features.Label.ReportLogsSentenceCase,
-CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,送信済み
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,規約
@@ -595,7 +596,7 @@ CommonUI.Features.Label.TermsOfUse,利用規約
 CommonUI.Features.Label.TheHunt,Robloxイベント
 CommonUI.Features.Label.Trades,取引
 CommonUI.Features.Label.Unchecked,未チェック
-CommonUI.Features.Label.X,
+CommonUI.Features.Label.X,Roblox Plus
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,接続先
 CommonUI.Features.NavBar.Build,ビルド
@@ -659,8 +660,12 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,あと少しで報酬がも�
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,これはテスト広告です。あなたのバーチャル空間内は条件を満たしていないため、実際の広告は表示されません。
 CoreScripts.Ads.Label.SkipAd,広告をスキップ
 CoreScripts.Ads.Label.SkipIn,スキップまで{RBX_NUMBER}
+CoreScripts.Ads.Label.SkipToGameIn,ゲームを読み込み中（あと{RBX_NUMBER}）
 CoreScripts.Ads.Label.SponsoredAds,スポンサー提供
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,スポンサーつきバーチャル空間はクリエーターによって支払われます。EUユーザーの場合、デバイスの種類、場所、人口統計学的属性などの情報に基づいて表示されるかもしれません。EU圏以外では、その他の追加情報に基づいて広告が表示されるかもしれません。
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,ここにビデオ広告が再生されます
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,この広告の背後でゲームが読み込まれます。広告終了後に参加時のモーメントが開始されることを確認してください
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderToggle,プレイヤーエミュレーターでこれをオンまたはオフに切り替えられます。
 CoreScripts.Ads.Label.Teleporting,テレポート中...
 CoreScripts.Ads.Label.WhyThisAd,この広告が表示される理由
 CoreScripts.AssetPreviewView.Action.ResetView,表示をリセット
@@ -857,6 +862,7 @@ CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Hint.Under13,児童のプ�
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.OkayButton,
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Title,フィードバックは利用できません
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Add,
+CoreScripts.FeedbackPrompt.PlayerSupportPrompt.AllowCreatorReply.Label,クリエーターが返信できるようにする
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.BackButton,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Cancel,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Captures.Add,切り抜きを追加
@@ -921,11 +927,11 @@ CoreScripts.InGameMenu.Cancel,
 CoreScripts.InGameMenu.ConfirmLeaveGame,退出しますか？
 CoreScripts.InGameMenu.ControllerBar.Back,
 CoreScripts.InGameMenu.ControllerBar.Cancel,
-CoreScripts.InGameMenu.ControllerBar.CloseMoreMenu,「その他のメニュー」を閉じる
+CoreScripts.InGameMenu.ControllerBar.CloseMoreMenu,「その他」メニューを閉じる
 CoreScripts.InGameMenu.ControllerBar.Leave,
 CoreScripts.InGameMenu.ControllerBar.OpenMoreMenu,「その他のメニュー」を開く
 CoreScripts.InGameMenu.ControllerBar.Respawn,リスポーン
-CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,キャラクターをリスポーンする
+CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,キャラクターをリスポーン
 CoreScripts.InGameMenu.Controls.AccessoriesTitle,アクセサリー
 CoreScripts.InGameMenu.Controls.BackExitLabel,戻る / 退出
 CoreScripts.InGameMenu.Controls.BackGamepad,
@@ -1031,7 +1037,7 @@ CoreScripts.InGameMenu.GameSettings.DeveloperConsole,開発者コンソール
 CoreScripts.InGameMenu.GameSettings.DisplayHeader,ディスプレイとグラフィック
 CoreScripts.InGameMenu.GameSettings.Friend,
 CoreScripts.InGameMenu.GameSettings.FullScreen,
-CoreScripts.InGameMenu.GameSettings.GiveFeedback,
+CoreScripts.InGameMenu.GameSettings.GiveFeedback,ご意見・ご感想を送る
 CoreScripts.InGameMenu.GameSettings.GiveTranslationFeedback,
 CoreScripts.InGameMenu.GameSettings.GraphicsTitle,グラフィック
 CoreScripts.InGameMenu.GameSettings.Haptics,振動
@@ -1049,7 +1055,7 @@ CoreScripts.InGameMenu.GameSettings.ReadOnlyView,読み取り専用ビュー
 CoreScripts.InGameMenu.GameSettings.ReadOnlyViewDescription,これは、あなたのクリエーターとしての役割権限に基づく、チャットの表示です。
 CoreScripts.InGameMenu.GameSettings.ReduceMotionDescription,モーション効果を停止または減らす
 CoreScripts.InGameMenu.GameSettings.ReduceMotionLabel,モーション効果を減らす
-CoreScripts.InGameMenu.GameSettings.RequestSent,
+CoreScripts.InGameMenu.GameSettings.RequestSent,リクエスト送信済み
 CoreScripts.InGameMenu.GameSettings.RestartPending,保留中を再開
 CoreScripts.InGameMenu.GameSettings.SafetyBubbleModeAnyone,全員
 CoreScripts.InGameMenu.GameSettings.SafetyBubbleModeDescription,フェードアウトしないで近づける人を設定
@@ -1103,7 +1109,7 @@ CoreScripts.InGameMenu.PageTitle.JoinOrInviteFriends,参加または友達を招
 CoreScripts.InGameMenu.PageTitle.Players,人
 CoreScripts.InGameMenu.PageTitle.Report,報告する
 CoreScripts.InGameMenu.PageTitle.VRComfortSettings,VR酔い防止設定
-CoreScripts.InGameMenu.PeoplePage.SwitchServer,サーバー切り替え
+CoreScripts.InGameMenu.PeoplePage.SwitchServer,サーバーを切り替え
 CoreScripts.InGameMenu.Prompt.BackToHome,はい、ホーム画面に戻ります
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,ゲームから退出しますか？
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,キャラクターをリスポーンしてよろしいですか？
@@ -1112,10 +1118,10 @@ CoreScripts.InGameMenu.Prompt.LeaveGameBodyText,バーチャル空間から退�
 CoreScripts.InGameMenu.Prompt.LeaveGameTitle,このバーチャル空間から退出しますか？
 CoreScripts.InGameMenu.Prompt.ResumeGame,再開
 CoreScripts.InGameMenu.Prompt.VRFTUXLeaveGameBodyText,バーチャル空間から退出しますか？「もっと」からチュートリアルにまたアクセスできます。
-CoreScripts.InGameMenu.QuickActions.MuteSelf,自分をミュート
+CoreScripts.InGameMenu.QuickActions.MuteSelf,自分のマイクをミュート
 CoreScripts.InGameMenu.QuickActions.Report,
 CoreScripts.InGameMenu.QuickActions.Respawn,
-CoreScripts.InGameMenu.QuickActions.UnmuteSelf,自分をミュートを解除
+CoreScripts.InGameMenu.QuickActions.UnmuteSelf,自分のマイクをミュート解除
 CoreScripts.InGameMenu.Report.AbuseBullying,いじめ
 CoreScripts.InGameMenu.Report.AbuseDating,デートの誘い
 CoreScripts.InGameMenu.Report.AbuseDetailsPlaceHolder,何が良くなかったかを分かるように説明してください。
@@ -1133,7 +1139,7 @@ CoreScripts.InGameMenu.Report.Category.Description.Experience,このバーチャ
 CoreScripts.InGameMenu.Report.Category.Description.Other,「この人は悪い内容がついたシャツを着て、つきまとってきます」など。
 CoreScripts.InGameMenu.Report.Category.Description.Text,この人はテキストチャットで意地悪な言葉を入力してきました。
 CoreScripts.InGameMenu.Report.Category.Description.Voice,この人は絶叫していました。
-CoreScripts.InGameMenu.Report.Category.Header.Experience,
+CoreScripts.InGameMenu.Report.Category.Header.Experience,バーチャル空間
 CoreScripts.InGameMenu.Report.Category.Header.Other,
 CoreScripts.InGameMenu.Report.Category.Header.Text,テキストチャット
 CoreScripts.InGameMenu.Report.Category.Header.Voice,ボイスチャット
@@ -1360,7 +1366,7 @@ CoreScripts.TopBar.DynamicAvatarMissingErrorBody,アバター › カスタマ�
 CoreScripts.TopBar.DynamicAvatarMissingErrorHeader,動く頭を装備してウインクしよう！
 CoreScripts.TopBar.Emotes,リアクション
 CoreScripts.TopBar.GameNamePlaceHolder,
-CoreScripts.TopBar.HideChat,チャットを隠す
+CoreScripts.TopBar.HideChat,チャットを非表示
 CoreScripts.TopBar.Inventory,持ち物リスト
 CoreScripts.TopBar.JoinVoice,ボイスチャット開始
 CoreScripts.TopBar.Label.UILessHintDescription,ESCキーを押してRobloxメニューを開く
@@ -1383,7 +1389,6 @@ CoreScripts.TopBar.RobloxPermissionErrorHeader,カメラへのアクセスを許
 CoreScripts.TopBar.SelfViewLabel,セルフビュー
 CoreScripts.TopBar.ShowChat,チャットを表示
 CoreScripts.TopBar.Title.ExperienceControls,バーチャル空間操作
-CoreScripts.TopBar.ToggleMic,自分を消音/消音解除
 CoreScripts.TopBar.Traversal.BackButtonDefault,以前のバーチャル空間
 CoreScripts.TopBar.Traversal.History,履歴
 CoreScripts.VRFTUX.Action.Next,
@@ -1417,13 +1422,13 @@ CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.ContinueToPlay,プ�
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.CrossGame,テレポート
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Curation,Robloxの注目事項
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Friends,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,ホーム以外
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeNonRecommendation,ホーム（その他）
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.HomeRecommendation,ホームでのおすすめ
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Moments,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Others,
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.PortalAds,ポータル広告
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.Search,
-CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SearchAds,広告をサーチ
+CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SearchAds,検索広告
 CreatorDashboard.Analytics.Label.Dimension.AcquisitionSource.SponsoredAds,スポンサー広告
 CreatorDashboard.Analytics.Overview.Description.D1Retention,翌日に戻ってくる新規プレイヤーの数。
 CreatorDashboard.Analytics.Overview.Description.D7Retention,1週間後に戻ってくる新規プレイヤーの数。
@@ -1530,7 +1535,6 @@ Feature.AgeVerificationUpsell.Modal.ContentText,"このバーチャル空間に�
 Feature.AgeVerificationUpsell.Modal.Title,
 Feature.AgeVerificationUpsell.Title.AgeSettingsRedirect,設定で年齢確認を受ける
 Feature.AppealsPortal.Action.OK,
-Feature.AppealsPortal.Label.ReportAndAppeals,違反と異議申し立て
 Feature.Avatar.Action.AddNewMakeupLook,新しいルックを追加
 Feature.Avatar.Action.Cancel,
 Feature.Avatar.Action.CancelSelection,選択をキャンセル
@@ -1807,6 +1811,7 @@ Feature.Avatar.Label.HeadSize,頭のサイズ
 Feature.Avatar.Label.Heads,
 Feature.Avatar.Label.Idle,待機
 Feature.Avatar.Label.IdleAnimations,待機アニメ
+Feature.Avatar.Label.InspiredByRecentPurchases,最近の購入に基づくおすすめアイテム
 Feature.Avatar.Label.Jacket,ジャケット
 Feature.Avatar.Label.Jackets,
 Feature.Avatar.Label.Jump,
@@ -1992,7 +1997,10 @@ Feature.Avatar.Message.LCSortUnequipBody,アイテムの装備を外しますか
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,レイヤードメイクアイテムが装備されていません。アイテムを装備して編集しましょう。
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,調整を適用していません。終了しますか？
 Feature.Avatar.Message.LeavingComposerWithoutSave,終了すると変更内容は保存されません。
+Feature.Avatar.Message.LookApiAvatarHashModerated,このファッションは内容規制されました。
 Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,選択できるリアクションと背景はそれぞれ1つだけです。
+Feature.Avatar.Message.LookApiInvalidOutfit,この衣装はモーメントにアップロードできません。
+Feature.Avatar.Message.LookApiInvalidOwnership,この衣装の中のアイテムの中に、所有していないものがあります。
 Feature.Avatar.Message.LookApiItemNotPubliclyVisible,アバターアイテムのうち1点以上が公開されていません。
 Feature.Avatar.Message.LookApiPlusIneligibleBackground,選択した背景を使用するには、Roblox Plusが必要です。
 Feature.Avatar.Message.LookApiUnownedBackground,選択した背景を所有していません。
@@ -2134,16 +2142,29 @@ Feature.AvatarSwitcher.Message.SelectAvatar,アバターを選ぶ
 Feature.AvatarSwitcher.Message.SwitchingDeferred,このアバターは次のリスポーン後、またはバーチャル空間に参加したときに表示されます。アバターの切り替えはいつでもできます。
 Feature.AvatarSwitcher.Message.UnknownSupport,アバターの切り替えはできますが、このバーチャル空間では正しく表示されない場合があります。
 Feature.AvatarSwitcher.Message.Unsupported,このバーチャル空間はカスタムアバターを使用しているため、Robloxアバターに対応していません。
+Feature.AvatarWorkshop.Action.AddAvatar,アバターを追加
 Feature.AvatarWorkshop.Action.EditAvatar,アバターを編集
 Feature.AvatarWorkshop.Action.TryAgain,もう一度試す
 Feature.AvatarWorkshop.Description.AddAvatar,このアバターをあなたのアバターに追加しますか？
+Feature.AvatarWorkshop.Description.AddAvatarFirst,このルックはまだあなたのアバターに含まれていません。新しいアバターとして追加してください。その後、{gameName}にピン留めできます。
+Feature.AvatarWorkshop.Description.PinAvatarToGame,{gameName}に参加するたびに、このアバターが使用されます。プロフィールアバターは変わりません。
 Feature.AvatarWorkshop.Heading.AddAvatar,アバターを追加しますか？
+Feature.AvatarWorkshop.Heading.AddAvatarFirst,まずこのアバターを追加してください
 Feature.AvatarWorkshop.Heading.Customize,カスタマイズ
+Feature.AvatarWorkshop.Heading.PinAvatarToGame,アバターを{gameName}にピン留め
 Feature.AvatarWorkshop.Heading.YourAvatars,マイアバター
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
+Feature.AvatarWorkshop.Message.AvatarAdded,{avatarName}が追加されました
+Feature.AvatarWorkshop.Message.AvatarMayLookDifferent,ゲーム内では、アバターの外観が異なる場合があります。
+Feature.AvatarWorkshop.Message.AvatarPinned,{avatarName}が{gameName}にピン留めされました
+Feature.AvatarWorkshop.Message.AvatarUnpinned,{avatarName}のピン留めが{gameName}から外されました
+Feature.AvatarWorkshop.Message.CannotShowAvatarParts,このゲームでは、このアバターの一部を表示できません。
 Feature.AvatarWorkshop.Message.LoadItemsError,アイテムの読み込み中に問題が発生しました。
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,これ以上のアイテムを読み込めませんでした。
 Feature.AvatarWorkshop.Message.NoItemsOwned,ここにはまだ所有するアイテムがありません。
+Feature.AvatarWorkshop.Message.PinAvatarError,不明なエラーが発生しました。アバターはピン留めされていません。
+Feature.AvatarWorkshop.Message.UnpinAvatarError,不明なエラーが発生しました。アバターのピン留めは外されていません。
+Feature.AvatarWorkshop.Message.UsesPresetAvatars,このゲームではプリセットアバターが使用されています
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,外部ブラウザを開いて、簡単な自撮り写真を撮り、人間であることを確認してください。
@@ -2172,6 +2193,7 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,買う
 Feature.Build.Action.BuyRobux,Robuxを買う
 Feature.Build.Action.Cancel,
+Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,テキストをコピー
 Feature.Build.Action.Create,広告を作成
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2196,11 +2218,15 @@ Feature.Build.Action.NotifyMe,通知する
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,設定を開く
 Feature.Build.Action.Options,オプション
+Feature.Build.Action.Photos,写真
 Feature.Build.Action.Play,
 Feature.Build.Action.Playtest,プレイテスト
 Feature.Build.Action.Preview,
 Feature.Build.Action.Publish,公開する
 Feature.Build.Action.PublishLatest,最新のものを公開
+Feature.Build.Action.QueueEdit,
+Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueSendNow,今すぐ送信
 Feature.Build.Action.Reject,却下
 Feature.Build.Action.Restore,復元
 Feature.Build.Action.Resume,再開する
@@ -2296,6 +2322,7 @@ Feature.Build.Content.NewGame,新規のゲーム
 Feature.Build.CreateDeveloperProductDraft,ゲームの開発者製品を作成するのを手伝ってください。
 Feature.Build.CreatePassDraft,ゲームのパスを作成するのを手伝ってください。
 Feature.Build.CreateSubscriptionDraft,ゲームの定期購入を作成するのを手伝ってください。
+Feature.Build.Description.AcceptSuggestedRating,ゲームのレーティングを更新するには承認してください。承認しない場合、「コンテンツが異なる場合があります」のままになります。
 Feature.Build.Description.ActivateDeveloperProduct,開発者製品（{PRODUCT_ID}）を購入できるようにします。
 Feature.Build.Description.ActivateGamePass,ゲームパス（{PRODUCT_ID}）を購入できるようにします。
 Feature.Build.Description.ActivateSubscription,定期購入（{PRODUCT_ID}）を購入できるようにします。
@@ -2342,14 +2369,14 @@ Feature.Build.Description.MakeAudienceAvail,このオーディエンスが利用
 Feature.Build.Description.ManageAppearance,他のユーザーへのゲームの表示のされ方を管理しましょう。
 Feature.Build.Description.ManageDeveloperProduct,開発者製品を管理します。
 Feature.Build.Description.ManagedPricingAcknowledgement,管理価格設定では、地域ごとに異なる価格が自動的に設定されます。
-Feature.Build.Description.ManagedPricingCurrentProducts,現在のすべての製品に管理価格設定を使用する
+Feature.Build.Description.ManagedPricingCurrentProducts,現在のすべての製品に管理価格設定を使用します。
 Feature.Build.Description.ManagedPricingUnavailable,このゲームでは管理価格設定を利用できません。
 Feature.Build.Description.NoEligibleManagedPricingProducts,まだこの機能を使える製品がありません
 Feature.Build.Description.NoMonetizationDeveloperProducts,開発者製品は、プレイヤーがゲーム内で繰り返し購入できるアイテムです
-Feature.Build.Description.NoMonetizationPasses,パスを使用すると、ゲーム内でプレイヤーに1回限りのロック解除を提供できます
+Feature.Build.Description.NoMonetizationPasses,パスは、ゲーム内でプレイヤーに特別な特典を提供します。
 Feature.Build.Description.NoMonetizationProducts,Robuxを獲得するために、販売したいアイテムについて説明してください。
-Feature.Build.Description.NoMonetizationSubscriptions,ゲーム内の定期購入を使用すると、月額料金でユーザーに継続的な特典を提供できます
-Feature.Build.Description.PlayAfterPublish,このバーチャル空間を公開した後、誰がプレイできるかを選択します。
+Feature.Build.Description.NoMonetizationSubscriptions,定期購入は、ゲーム内で毎月プレイヤーに特典を提供します。
+Feature.Build.Description.PlayAfterPublish,ゲームの公開後に誰がプレイできるかを選択します。
 Feature.Build.Description.PlaytestLatest,最新バージョンのプレイテスト中です。みんなにプレイしてもらう準備ができたら公開してください。
 Feature.Build.Description.PlaytestLocked,プレイテストは、最初のゲームを制作した後に開始可能です。
 Feature.Build.Description.PlaytesterAccess,友達を早期テスターとして招待するか、ゲームのオーディエンス設定を変更して、より多くの人にプレイしてもらいましょう。
@@ -2362,11 +2389,13 @@ Feature.Build.Description.RatingAgreement,公開することで、このコン�
 Feature.Build.Description.RequiredRobuxForAdvanced,Advanced（アドバンスド）モデルで作成を続けるには、少なくとも{ROBUX} Robuxが必要です。デフォルトに戻すか、無料使用量がリセットされるまでお待ちください。
 Feature.Build.Description.RequiredRobuxForDefault,作成を続けるには、少なくとも{ROBUX} Robuxが必要です。または、無料使用量がリセットされるまでお待ちください。
 Feature.Build.Description.RestoreLatest,このバージョンが、公開済みの最新バージョンになります。
+Feature.Build.Description.RestoreVersionConfirmation,ゲームが{CREATED_DATE}に作成された{VERSION}に戻ります。いつでも別のバージョンに切り替えられます。
 Feature.Build.Description.RevertToVersion,この変更内容を元に戻すと、ゲームは{VERSION}に戻ります。
 Feature.Build.Description.ShareLatest,最新バージョンの変更内容を共有しましょう。
-Feature.Build.Description.ShopButton,ゲームにショップボタンを表示します
+Feature.Build.Description.ShopButton,ゲームにショップボタンを表示します。
 Feature.Build.Description.ShortAdCampaign,ゲームに対する人々の反応を簡単に確認する方法です。
 Feature.Build.Description.StopBuild,ビルドはまだ機能しています。今停止すると、再度リクエストを送信する必要があります。
+Feature.Build.Description.SuggestedRatingContent,ゲームを公開する際、レーティングが必要な場合は推奨レーティングが表示されます。また、レーティングに関する質問にご自身で回答することもできます。
 Feature.Build.Description.UpdateDeveloperProduct,開発者製品{PRODUCT_ID}を更新してください。
 Feature.Build.Description.UpdateGamePass,{PRODUCT_ID}のゲームパスを更新します。
 Feature.Build.Description.UpdateSubscription,{PRODUCT_ID}の定期購入を更新します。
@@ -2399,8 +2428,9 @@ Feature.Build.Header.AllVersions,すべてのバージョン
 Feature.Build.Header.Answers,回答
 Feature.Build.Header.ContentMaturity,コンテンツ成熟度
 Feature.Build.Header.CustomAnswer,カスタムの回答
-Feature.Build.Header.GameConfiguration,販売と広告
+Feature.Build.Header.GameConfiguration,販売
 Feature.Build.Header.GameDetails,ゲームの詳細
+Feature.Build.Header.MoreSettings,
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,過去の広告
 Feature.Build.Header.UpdateDetails,アップデート内容
@@ -2459,6 +2489,7 @@ Feature.Build.Label.GroupGames,グループゲーム
 Feature.Build.Label.Groups,グループ
 Feature.Build.Label.Hi,こんにちは
 Feature.Build.Label.IconThumbnails,アイコンとサムネイル
+Feature.Build.Label.ImageNumber,画像{number}
 Feature.Build.Label.Images2D,2D画像
 Feature.Build.Label.InProgress,進行中
 Feature.Build.Label.InputNeeded,入力が必要です
@@ -2467,6 +2498,7 @@ Feature.Build.Label.InternalSpec,内部仕様
 Feature.Build.Label.InternalTesting,内部テスト
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,限定
+Feature.Build.Label.Listening,聞き取り中…
 Feature.Build.Label.Live,公開済み
 Feature.Build.Label.Loading,読み込み中...
 Feature.Build.Label.ManagedPricing,管理価格設定
@@ -2496,6 +2528,8 @@ Feature.Build.Label.Private,
 Feature.Build.Label.Public,
 Feature.Build.Label.PubliclyUnavailable,公開不可
 Feature.Build.Label.Published,
+Feature.Build.Label.QueueCount,キューに{count}件
+Feature.Build.Label.QueuePaused,一時停止中
 Feature.Build.Label.Ready,準備完了
 Feature.Build.Label.RegionalPricing,地域別価格設定
 Feature.Build.Label.ResetsDaily,毎日リセット
@@ -2621,11 +2655,13 @@ Feature.Build.Message.AccountRequirements,アカウントがビルドを使用�
 Feature.Build.Message.AccountTooNew,お持ちのアカウントは公開するには新しすぎます。2日目になってからもう一度お試しください。
 Feature.Build.Message.AdCampaignCreateFailed,キャンペーンを作成できませんでした。もう一度お試しください。
 Feature.Build.Message.AdPerformanceLoadFailed,広告の結果を読み込めませんでした。後ほどもう一度ご確認ください。
+Feature.Build.Message.AdsDataDelayed,データは最大48時間遅れで反映される場合があります。
 Feature.Build.Message.AdsStatsEmpty,広告を実施して、より多くの人にゲームを見つけてもらいましょう。
 Feature.Build.Message.AdsStatsEmptyFree,無料の広告を実施して、より多くの人にゲームを見つけてもらいましょう。
 Feature.Build.Message.AllFriendsAdded,すべての友達を早期テスターとして招待しました。
 Feature.Build.Message.AnswerBuildQuestion,以下のビルドの質問に答えてください。
 Feature.Build.Message.AssetDetailsUnavailable,詳細を読み込めませんでした
+Feature.Build.Message.AttachmentsLoadFailed,一部のファイルを読み込めませんでした。
 Feature.Build.Message.AudienceIneligible,このオーディエンスの対象外
 Feature.Build.Message.BuildAccountBlocked,現在、お持ちのアカウントではビルドを利用できません。
 Feature.Build.Message.BuildBusy,ビルドがビジー状態です。しばらくしてからもう一度お試しください。
@@ -2646,8 +2682,11 @@ Feature.Build.Message.ExpandAudience,クリエーターハブでオーディエ�
 Feature.Build.Message.ExperiencesLoadFailed,バーチャル空間を読み込めませんでした
 Feature.Build.Message.FailedTitle,{TITLE}に失敗しました
 Feature.Build.Message.FailedWithTitle,{TITLE}を実行できませんでした
+Feature.Build.Message.FilePickerGenericError,
 Feature.Build.Message.FileTypesNotSupported,一部のファイルは追加されません。別のファイル形式をお試しください。
 Feature.Build.Message.FilesExceedSizeLimit,1つ以上のファイルが上限（{size}）を超えています。
+Feature.Build.Message.FilesTrunatedSingular,1つのファイルを追加しました。残りのファイルは次のメッセージで追加してください。
+Feature.Build.Message.FilesTruncated,{count}個のファイルを追加しました。残りのファイルは次のメッセージで追加してください。
 Feature.Build.Message.FinishedTitle,{TITLE}が完了しました
 Feature.Build.Message.FriendsLoadFailed,友達を読み込めませんでした。もう一度お試しください。
 Feature.Build.Message.GameNotCreated,ゲームは作成されませんでした。もう一度お試しください。
@@ -2655,13 +2694,21 @@ Feature.Build.Message.GamePublishFailed,ゲームを公開できませんでし�
 Feature.Build.Message.GameShared,ゲームをシェアしました
 Feature.Build.Message.GameSharedWith,{DISPLAY_NAME}さんとゲームをシェアしました
 Feature.Build.Message.HiDisplayName,こんにちは、{DISPLAY_NAME}さん
+Feature.Build.Message.ImageModRejected,一部の画像は当社のルールに違反しているため、追加されません。
 Feature.Build.Message.ImageUploadFailed,画像をアップロードできませんでした。もう一度お試しください。
+Feature.Build.Message.ImageUploadFailedClickRetry,一部の画像をアップロードできませんでした。クリックしてもう一度お試しください。
+Feature.Build.Message.ImageUploadFailedTapRetry,一部の画像をアップロードできませんでした。タップしてもう一度お試しください。
+Feature.Build.Message.ImagesTrunatedSingular,1つの画像を追加しました。残りのファイルは次のメッセージで追加してください。
+Feature.Build.Message.ImagesTruncated,{count}枚の画像を追加しました。残りの画像は次のメッセージで追加してください。
 Feature.Build.Message.InvalidMessage,メッセージに問題が発生しました。編集してから、もう一度お試しください。
 Feature.Build.Message.InvitesLoadFailed,招待を読み込めませんでした
 Feature.Build.Message.LimitBelowSpend,今日すでに{ALREADY_SPENT} Robuxを使用しました。それ以上の限度額を設定してください。
 Feature.Build.Message.LinkCopied,リンクをクリップボードにコピーしました。
 Feature.Build.Message.LoadingVersions,バージョン履歴を読み込み中...
-Feature.Build.Message.MakeGamesByChatting,ゲームのアイデアをお持ちですか？もうすぐ、チャットするだけでそれを実現できるようになります。
+Feature.Build.Message.MakeGamesByChatting,次のお気に入りゲームは、あなたが作るゲームかもしれません。
+Feature.Build.Message.MakeTheGame,ずっとプレイしたかったゲームを作ろう。
+Feature.Build.Message.MaxFiles,ファイルは{limit}件まで追加できます。さらに追加するには、1つ削除してください。
+Feature.Build.Message.MaxImages,画像は{limit}枚まで追加できます。さらに追加するには、1つ削除してください。
 Feature.Build.Message.NoAssetsFound,ここにはまだアセットがありません。
 Feature.Build.Message.NoCapturesAvailable,まだ切り抜きはありません
 Feature.Build.Message.NoDescriptionProvided,詳細がありません。
@@ -2679,6 +2726,7 @@ Feature.Build.Message.PublishExpandAudience,公開してオーディエンスを
 Feature.Build.Message.PublishNotReverted,公開は元に戻りませんでした。もう一度お試しください。
 Feature.Build.Message.PublishPromotionUpsell,ゲームの公開、おめでとうございます！より多くの人に見つけてもらうために、無料広告を{promotionCount}回ご利用いただけます。
 Feature.Build.Message.PublishPromotionUpsellSingular,ゲームの公開、おめでとうございます！より多くの人に見つけてもらうために、無料広告を1回ご利用いただけます。
+Feature.Build.Message.PublishedSuggestedRatingComing,ゲームが公開されました。レーティングの変更が必要な場合はお知らせします。
 Feature.Build.Message.QuestionnaireNeeded,このゲームはビルド外で編集されました。公開するには、コンテンツに関する質問フォームに回答してください。
 Feature.Build.Message.ReadyToPlay,あなたのゲームをRobloxでプレイするための準備完了です！
 Feature.Build.Message.ResetHours,{HOURS}時間後にリセット
@@ -2693,6 +2741,9 @@ Feature.Build.Message.ShareLinkFailed,共有リンクを作成できませんで
 Feature.Build.Message.SignedOut,ログアウトしました。ログインしてもう一度お試しください。
 Feature.Build.Message.StepForMinutesSeconds,{TITLE}：{MINUTES}分{REM_SECONDS}秒
 Feature.Build.Message.StepForSeconds,{TITLE}：{SECONDS}秒
+Feature.Build.Message.SuggestedRatingFailed,ゲームのレーティングを更新できませんでした。もう一度お試しください。
+Feature.Build.Message.SuggestedRatingNotAllowed,このゲームのレーティングを変更する権限がありません。
+Feature.Build.Message.SuggestedRatingOutOfDate,推奨レーティングが古くなっています。ゲームで最新のレーティングを確認してください。
 Feature.Build.Message.TasksCompleted,{NUM_COMPLETED_TASKS}のタスクが完了しました
 Feature.Build.Message.ThinkingSeconds,思考時間{SECONDS}秒
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,このゲームをプレイするには、クリエーターと信頼できる友達になりましょう。
@@ -2700,6 +2751,7 @@ Feature.Build.Message.TryAgain,やり直してください。
 Feature.Build.Message.TurnToPortrait,ゲームの作業を続けるには、デバイスをポートレートモードにしてください。
 Feature.Build.Message.UpdateSettingsToPlaytest,このゲームをプレイするには、ゲームプレビュー設定を更新してください。
 Feature.Build.Message.VersionHistoryLoad,バージョン履歴を読み込めませんでした。
+Feature.Build.Message.Welcome,ビルドへようこそ
 Feature.Build.Message.WhatToCreate,今日は何を制作したいですか？
 Feature.Build.Message.WorkedMinutesSeconds,作業時間{MINUTES}分{REM_SECONDS}秒
 Feature.Build.Message.WorkedSeconds,作業時間{SECONDS}秒
@@ -2765,10 +2817,13 @@ Feature.Build.Title.PromoteGameFreePlural,{promotionCount}回の無料広告を�
 Feature.Build.Title.PromoteGameFreeSingular,無料の広告を受け取りました
 Feature.Build.Title.PromoteGamePaid,さらに多くのプレイヤーが待っています
 Feature.Build.Title.PushNotifications,プッシュ通知
+Feature.Build.Title.QueueTasks,タスク
+Feature.Build.Title.RestoreVersionConfirmation,{VERSION}に復元しますか？
 Feature.Build.Title.RevertLastChange,最終変更を元に戻しますか？
 Feature.Build.Title.StopBuild,このリクエストを停止しますか？
 Feature.Build.Title.Subscription,定期購入
-Feature.Build.Title.Tasks,タスク
+Feature.Build.Title.SuggestedRating,推奨レーティング：{displayName}
+Feature.Build.Title.Tasks,
 Feature.Build.Title.TurnActivity,アクティビティ
 Feature.Build.Title.UseYourAdCredits,広告クレジットを使用
 Feature.Build.Title.VersionHistory,バージョン履歴
@@ -2859,7 +2914,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,
 Feature.Catalog.Action.DescribeAvatar,アバターの説明をしてください（任意）
 Feature.Catalog.Action.Favorite,
-Feature.Catalog.Action.Favorites.BrowseMarketplace,マーケットプレイスを閲覧
+Feature.Catalog.Action.Favorites.BrowseMarketplace,マーケットプレイスで買い物
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,アイテムオプション
 Feature.Catalog.Action.LoadMore,さらに読み込む
@@ -3399,7 +3454,7 @@ Feature.CloudClient.Description.RobloxRealityOffer,{productName}を使うと、�
 Feature.CloudClient.Description.RobloxRealityPreview,Restyleは初期プレビュー版です。実際のゲームとは異なる可能性があります。
 Feature.CloudClient.Description.RobloxRealityPreviewV2,{productName}は初期プレビュー版です。実際のゲームとは異なる可能性があります。
 Feature.CloudClient.Heading.CloudPlayOffer,Cloud Playを使ってプレイ
-Feature.CloudClient.Heading.GalleryUnavailableCloudPlay,ギャラリーは、現時点ではCloud Playで利用できません。
+Feature.CloudClient.Heading.GalleryUnavailableCloudPlay,ギャラリーは、現時点ではCloud Playでは利用できません。
 Feature.CloudClient.Heading.GalleryUnavailableRobloxReality,ギャラリーは、現時点ではRestyleで利用できません。
 Feature.CloudClient.Heading.GalleryUnavailableRobloxRealityV2,ギャラリーはまだ{productName}で利用できません。
 Feature.CloudClient.Heading.RobloxRealityOffer,{productName}でゲームを試してみよう
@@ -3481,6 +3536,7 @@ Feature.Durables.PartiallyExpiredItems.BodyText,この保存されたアバタ�
 Feature.Durables.PartiallyExpiredItems.TitleText,アイテムの有効期限が切れました
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days}日間（購入後から開始）
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,EU・デジタルサービス法に基づく違法コンテンツを報告するにはこちらへ。 https://www.roblox.com/illegal-content-reporting
+Feature.EditUserBio.Label.Title,プロフィールを編集
 Feature.EmptyStatePage.Message.NoInternet,インターネット接続がありません
 Feature.EnhancedVideo.Label.Ad,
 Feature.ExperienceDetails.Action.ExitFullScreen,全画面表示を終了
@@ -3577,7 +3633,7 @@ Feature.Friends.Action.AccountDeleted,アカウントが削除されました
 Feature.Friends.Action.Add,
 Feature.Friends.Action.Block,ブロックする
 Feature.Friends.Action.Close,
-Feature.Friends.Action.EditProfile,プロフィールを編集
+Feature.Friends.Action.EditProfile,
 Feature.Friends.Action.FindFriends,
 Feature.Friends.Action.FriendAdded,
 Feature.Friends.Action.FriendRemoved,友達が削除されました
@@ -3956,7 +4012,6 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,テキストチャ�
 Feature.InExperienceIntervention.Description.CannotSend1Min,1分間、テキストチャットでメッセージを送信できなくなります。
 Feature.InExperienceIntervention.Description.CannotSendDays,テキストチャットで{number}日間メッセージを送信できません。
 Feature.InExperienceIntervention.Description.CannotSendHours,テキストチャットで{number}時間メッセージを送信できません。
-Feature.InExperienceIntervention.Description.CantUsePartyChat,現在、メッセージを送信できません。ルール違反をした場合、アカウントへにアクセスできなくなる場合があります。
 Feature.InExperienceIntervention.Description.ChatDisabled,Robloxのコミュニティ基準への違反が繰り返しあったため、チャットのメッセージ送信機能を一時的に無効にしました。
 Feature.InExperienceIntervention.Description.ChatIncludes,あなたのテキストチャットに含まれているもの:
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,{number}日間のチャット使用停止が解除されました。再び規則に違反した場合、アカウント停止になる可能性があります。
@@ -3971,7 +4026,6 @@ Feature.InExperienceIntervention.Description.KeepWordsKindCommunitySafe,思い�
 Feature.InExperienceIntervention.Description.LoseAccess,次に同じことが起きた場合、お持ちのアカウントにアクセスできなくなる可能性があります。
 Feature.InExperienceIntervention.Description.MayLoseAccess,次にルール違反があった場合、お持ちのアカウントにアクセスできなくなる可能性があります。
 Feature.InExperienceIntervention.Description.Mistake,審査ミスがありましたか？
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,Roblox上では、個人情報の共有は許可されていません。再度、ルールを破るとチャットの使用が停止されることがあります。
 Feature.InExperienceIntervention.Description.StartNewGameToTurnOnVoiceChat,ボイスチャットをオンにするには、新しいゲームを開始してください。
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,再度ルールを破るとテキストチャットが使用停止になる場合があります。
 Feature.InExperienceIntervention.Heading.CannotChat,{number} 分間チャットを送信できません
@@ -3984,8 +4038,6 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,再びチャッ�
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,チャットが{number}時間使用停止されました
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,チャットが{number}分間使用停止されました
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,チャットが{number}日間使用停止されました
-Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,個人情報を共有しないでください
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,チャットが {remainingTime} 、使用停止されました
 Feature.InExperienceIntervention.Heading.TakeALook,確認します
 Feature.InExperienceIntervention.Heading.TextChatSuspension,チャットの利用停止
 Feature.InExperienceIntervention.Heading.VoiceTypingMayBeTurnedOff,ルールに違反すると、音声入力がオフになる場合があります
@@ -4075,6 +4127,7 @@ Feature.Moments.Action.KeepEditing,編集を続ける
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,
 Feature.Moments.Action.Minimize,最小化
+Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,
 Feature.Moments.Action.Post,
@@ -4087,6 +4140,7 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,
 Feature.Moments.Action.ShowMore,
+Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,ビデオをトリミング
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4124,7 +4178,6 @@ Feature.Moments.Description.NoMusicResults,音楽が見つかりません
 Feature.Moments.Description.NonInfiniteScrollEndBody,フィードを一時停止しました。引き続き視聴するかどうかを決定できます。
 Feature.Moments.Description.NothingHereYet,まだ何もありません...
 Feature.Moments.Description.PublishMoment,モーメントの説明をしてください
-Feature.Moments.Description.StayFriendly,フレンドリーな雰囲気を保ちましょう
 Feature.Moments.Description.TimeLimitReachedBody,視聴時間の上限は年齢に応じて決まります。モーメントは明日また見られます。
 Feature.Moments.Description.TooManyUploads,本日アップロードしたビデオの数が多すぎます。明日もう一度お試しください。
 Feature.Moments.Disclaimer.EveryoneMoments,モーメント内の全員が、公開されているものを閲覧できます
@@ -4184,8 +4237,6 @@ Feature.Moments.Label.HowToUseCaptureTitle,切り抜きの使い方
 Feature.Moments.Label.LinkCopied,リンクをコピーしました
 Feature.Moments.Label.LinkCopyFailed,リンクをコピーできませんでした。
 Feature.Moments.Label.ModeratedRodeoBody,このモーメントは、コミュニティ基準に違反しているため削除されました。モーメントを表示し続けるには、ルールを理解し従っていることを確認してください。
-Feature.Moments.Label.MomentDeletedBody,
-Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,問題が発生しました。
 Feature.Moments.Label.MomentFailedToPostTitle,モーメントを投稿できませんでした
 Feature.Moments.Label.MomentNoLongerAvailable,このモーメントはもう利用できません。
@@ -4200,8 +4251,13 @@ Feature.Moments.Label.MomentsOffTitle,モーメントはオフになっていま
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,コメントはまだありません
 Feature.Moments.Label.NonInfiniteScrollEndTitle,他にも視聴可能なモーメントがあります
+Feature.Moments.Label.NotInterested.Boring,つまらない
+Feature.Moments.Label.NotInterested.Irrelevant,興味のある内容と無関係
+Feature.Moments.Label.NotInterested.Misleading,誤解を招く内容
+Feature.Moments.Label.NotInterested.Offensive,不快な内容
+Feature.Moments.Label.NotInterested.Other,
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,写真
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,モーメントが削除されました
 Feature.Moments.Label.PostFeedbackModeratedBadge,
 Feature.Moments.Label.PostFeedbackPostingBadge,投稿中...
@@ -4221,7 +4277,7 @@ Feature.Moments.Label.RobloxPartnerContent,Roblox提携コンテンツ
 Feature.Moments.Label.RodeoPublishingTitle,モーメントを公開中
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,Roblox上のモーメント
-Feature.Moments.Label.StayFriendlyModeration,
+Feature.Moments.Label.StayFriendlyModeration,フレンドリーな雰囲気を保ちましょう
 Feature.Moments.Label.TextGenerateInProgressBody,オーバーレイを手動で編集する前に、AIがテキストを生成するのをお待ちください。
 Feature.Moments.Label.TextGenerateInProgressTitle,生成中
 Feature.Moments.Label.TextGenerateOverrideBody,生成により、現在のテキストオーバーレイおよび詳細が置き換えられます。
@@ -4252,7 +4308,28 @@ Feature.Moments.Label.VoicePlaceholder,ボイスオーバーで読み上げた�
 Feature.Moments.Label.VoiceTimeoutBody,ボイスオーバーの生成がタイムアウトしました。
 Feature.Moments.Label.VoiceTooManyNumbersError,スクリプトに含まれる桁数が多すぎます
 Feature.Moments.Label.WriteComment,コメントを書く
+Feature.Moments.Placeholder.NotInterested.TellUsMore,ここにメッセージを入力
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Badge.Label,3D
+Feature.Moments.Reframe.Distance.Close,近接
+Feature.Moments.Reframe.Distance.Far,遠隔
+Feature.Moments.Reframe.Editor.DiscardBody,カメラの変更内容が失われます。
+Feature.Moments.Reframe.Editor.DiscardTitle,再フレームを終了しますか？
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,方向を逆転
+Feature.Moments.Reframe.Editor.Section.Adjust,
+Feature.Moments.Reframe.Editor.Section.Camera,カメラを選択
+Feature.Moments.Reframe.Editor.Section.Distance,距離
+Feature.Moments.Reframe.Editor.Section.Frame,トリミング
+Feature.Moments.Reframe.Editor.Title,再フレーム
+Feature.Moments.Reframe.Preset.Above,上から
+Feature.Moments.Reframe.Preset.Action,複数アングルを自動切りかえ
+Feature.Moments.Reframe.Preset.Drone,ドローン
+Feature.Moments.Reframe.Preset.Follow,後ろから
+Feature.Moments.Reframe.Preset.Front,前から
+Feature.Moments.Reframe.Preset.Orbit,周囲を回転
+Feature.Moments.Reframe.Preset.YourCamera,ご利用のカメラ
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,コメント
 Feature.Moments.Title.CommentsWithCappedCount,{count}件以上のコメント
 Feature.Moments.Title.CommentsWithCount,{count}件のコメント
@@ -4269,9 +4346,10 @@ Feature.Moments.Title.GenerateTextFeedbackReason,何が問題でしたか？
 Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,モーメント作成を退出しますか？
 Feature.Moments.Title.MomentRemoved,
+Feature.Moments.Title.NotInterested,興味がない理由を教えてください
+Feature.Moments.Title.NotInterested.TellUsMore,理由を詳しく教えてください
 Feature.Moments.Title.ReportPost,投稿の規約違反を報告
 Feature.Moments.Title.UnfollowConfirmationDialog,@{username}さんのフォローを解除しますか？
-Feature.Moments.Tooltip.Creation,バーチャル空間内の全員があなたのモーメントを見ることができます。
 Feature.Moments.Tooltip.PostInsightsBody,視聴回数、視聴時間、モーメントに対するオーディエンスの反応を確認できます。
 Feature.Moments.Tooltip.PostInsightsTitle,モーメントのインサイトはこちら
 Feature.Moments.Tooltip.ShareFirstMomentBody,切り抜きからモーメントを作成します
@@ -4378,16 +4456,21 @@ Feature.PlayerSearchResults.Label.ThisIsYou,これがあなたです
 Feature.PlayerSearchResults.Label.You,あなた
 Feature.PlayerSearchResults.Label.YouAreFollowing,フォローしています
 Feature.PlayerSearchResults.Label.YouAreFriends,友達になりました
+Feature.PrivateServers.Action.AddAndInvite,追加して招待
 Feature.PrivateServers.Action.CreatePrivateServer,プライベートサーバーを作成
 Feature.PrivateServers.Action.FreeWithBlackbird,Plusで無料
 Feature.PrivateServers.Action.Generate,生成
+Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,{username}さんはまだサーバーのメンバー一覧に登録されていないため、一緒にプレイできません。メンバーに追加すると、一覧から削除するまでいつでも参加できるようになります。
+Feature.PrivateServers.Description.AnyFriendCanJoin,友達なら誰でも、招待なしでいつでも参加できます。サーバー設定の「友達の参加を許可」と同じ設定です。
 Feature.PrivateServers.Description.FriendsAllowed,友達リストにいる人は誰でも招待なしで参加できます
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studioは、プライベートサーバーの購入には対応していません。
 Feature.PrivateServers.Description.VipServersNotSupported,このゲームはプライベートサーバーに対応していません。
 Feature.PrivateServers.Heading.ConfigurePrivateServer,プライベートサーバーの設定
+Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,{player}さんをプライベートサーバーに追加しますか？
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,このリンクを持っている人は誰でも参加できます
 Feature.PrivateServers.Label.FriendsAllowed,許可された友達
 Feature.PrivateServers.Label.InThisServer,このサーバー上
+Feature.PrivateServers.Label.LetAllFriendsJoin,すべての友達の参加を許可
 Feature.PrivateServers.Label.OwnersServer,{displayName}のサーバー
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,プライベートサーバーリンクを生成する
 Feature.PrivateServers.Label.PrivateServerLink,プライベートサーバーリンク
@@ -4444,6 +4527,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,名前を更新しました。
+Feature.Profile.Heading.Bio,
 Feature.Profile.Heading.DisplayName,表示名
 Feature.Profile.Heading.DisplayNameUpdated,表示名が更新されました
 Feature.Profile.Heading.EditAgedUpDisplayName,名前を編集
@@ -4455,6 +4539,7 @@ Feature.Profile.Heading.ProfileQRCode,
 Feature.Profile.Heading.Statistics,
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,ユーザネームが更新されました
+Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,{name}について
 Feature.Profile.Label.AboutPlaceholder,発言してください...
 Feature.Profile.Label.AddFriend,
@@ -4474,7 +4559,8 @@ Feature.Profile.Label.DisplayNameFailed,表示名は保存できません。も�
 Feature.Profile.Label.DisplayNameModalCaption,表示名は7日に1回しか変更できません。
 Feature.Profile.Label.DisplayNameTooShort,表示名は少なくとも3文字以上にしてください。
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,Roblox管理者
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,管理者
 Feature.Profile.Label.InsigniaVerified,認証済み
 Feature.Profile.Label.IsMakingGameIn,さんがでゲームを制作中です
 Feature.Profile.Label.IsMakingGameInBuild,さんがビルドでゲームを制作中です
@@ -4664,7 +4750,6 @@ Feature.RobloxSubscription.Label.BlackbirdPriceTag,{price}/{periodType}
 Feature.RobloxSubscription.Label.BlackbirdTr,Robuxを無料で送信
 Feature.RobloxSubscription.Label.BlackbirdUpsellBanner,Roblox Plusで{discountPercentage}%オフに
 Feature.RobloxSubscription.Label.BlackbirdVTDiscountFirst,ゲーム内アイテム、アバターなどが{discountPercent}%オフ
-Feature.RobloxSubscription.Label.BlackbirdVTDiscountSecond,{periodIndex}{periodType}より後は、これらのアイテムが{discountPercent}%オフ
 Feature.RobloxSubscription.Label.FreeTrialDisclosureShort,「続ける」をクリックすると、{linkStart}Roblox定期購入規約{linkEnd}に同意したものとみなされます。
 Feature.RobloxSubscription.Label.FreeTrialDisclosureV2,「無料で試す」をクリックすると、{linkStart}Roblox定期購入規約{linkEnd}に同意したものとみなされます。無料トライアルは1か月で終了し、以降は毎月自動的に課金されますが、キャンセルはいつでも可能です。
 Feature.RobloxSubscription.Label.FreeTrialDisclosureV3,「無料で試す」をクリックすると、{linkStart}Roblox定期購入規約{linkEnd}に同意したものとみなされます。無料トライアルは{trialDuration}{trialPeriodLabel}で終了し、以降は{billingPeriodLabel}ごとに自動的に課金されますが、キャンセルはいつでも可能です。
@@ -4700,14 +4785,14 @@ Feature.SettingsHub.Action.CaptureScene,場面を切り抜き
 Feature.SettingsHub.Action.ConnectVoiceChat,ボイスチャットに接続
 Feature.SettingsHub.Action.InviteFriend,招待
 Feature.SettingsHub.Action.InviteFriendsBack,
-Feature.SettingsHub.Action.MuteAll,すべて消音
+Feature.SettingsHub.Action.MuteAll,全員をミュート
 Feature.SettingsHub.Action.NotNow,
 Feature.SettingsHub.Action.Ok,
 Feature.SettingsHub.Action.OpenSettings,
 Feature.SettingsHub.Action.Report.Done,
 Feature.SettingsHub.Action.TurnOn,
 Feature.SettingsHub.Action.Unblock,ブロック解除
-Feature.SettingsHub.Action.UnmuteAll,すべて消音解除
+Feature.SettingsHub.Action.UnmuteAll,全員をミュート解除
 Feature.SettingsHub.Chat.ChatLanguageSelectionLabel,チャット翻訳の言語
 Feature.SettingsHub.Chat.TranslationSetting,チャットの自動翻訳
 Feature.SettingsHub.Chat.TranslationToggleSetting,未翻訳のメッセージを表示するオプション
@@ -5081,7 +5166,7 @@ Feature.Toast.VoteError.NotSaved,投票は保存されませんでした
 Feature.Toast.VoteError.PlayGame,評価する前に、このバーチャル空間に行くことが必須です。
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogBody.Suspended,当社のコミュニティ基準に繰り返し違反したため、現在、年齢チェックを利用できません。制限が解除された後、もう一度お試しください。
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogTitle.Suspended,年齢チェックの利用停止
-Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,ボイス
+Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,
 Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice,
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Banned,度重なるルール違反または重大なルール違反により、このゲームへのアクセスが停止されました。
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Suspended,あなたの言動にルール違反があったため、このゲームをプレイすることはできません。
@@ -5092,6 +5177,13 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,Robloxにより、このゲームの利用が{number}時間停止されました
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,Robloxにより、このゲームの利用が1分間停止されました
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,Robloxにより、このゲームの利用が{number}分間停止されました
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,ボイスチャットにルール違反がありました。複数の違反があった場合、ボイスチャットを利用できなくなる可能性があります。
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,ボイスチャットにルール違反がありました。ルールが守られない場合、ボイスチャットの利用が一時停止となる可能性があります。
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,ボイスチャットにルール違反がありました。次に同じことが起きた場合、より長い期間にわたり利用停止となる可能性があります。
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,当社のルールを必ずお守りください
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,ボイスチャットに関する警告
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,ボイスチャットが1分間、利用停止となりました
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,ボイスチャットが{number}分間、利用停止となりました
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,あなたの言動に当社のコミュニティルール違反があったため、この機能を利用することはできません。
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,当社のコミュニティルールへの違反を繰り返す場合、この機能の使用が一時停止される可能性があります。
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,あなたの言動に当社のコミュニティルール違反があったため、この機能を利用することはできません。再び規則に違反した場合、アカウント停止になる可能性があります。
@@ -5099,6 +5191,8 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,{abuseVector}へ
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,{abuseVector}を利用できなくなる可能性があります
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,{abuseVector}の利用が1分間停止されました
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,{abuseVector}の利用が{number}分間停止されました
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,誤りがありましたか？{startLink}異議申し立てを送信{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,誤りがありましたか？{startLink}フィードバックを送信{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,コピーしました
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,メッセージを共有
 Feature.UniversalShareSheet.Response.NotSharedMessage,メッセージを送信できません
@@ -5244,7 +5338,9 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,あと1回無料で送信できます。Robuxを送信するには、年齢チェックまたは保護者の同意が必要です。一度送信すると、キャンセルできません。
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,Robuxを送信するには年齢チェックが必要です。一度送信すると、キャンセルすることはできません。
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,あと{numFreeTransfersRemaining}回無料で送信できます。Robuxを送信するには、年齢チェックまたは保護者の同意が必要です。一度送信すると、キャンセルできません。
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,現在、@{username}さんはRobuxを受け取れません。
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,あと{numFreeTransfersRemaining}回、無料で送金できます。Robuxは手数料なしで即座に送信されます。
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,あと1回、無料で送金できます。Robuxは手数料なしで即座に送信されます。
@@ -5524,6 +5620,7 @@ InGame.ConnectionError.RemoteAttestationGeneralFailure,Robloxはアプリの整�
 InGame.ConnectionError.RemoteAttestationOSOutOfDate,このゲームには最新のAndroidがインストールされている必要があります。お使いのオペレーティングシステムが最新であることを確認してください。
 InGame.ConnectionError.RemoteAttestationTimeout,ネットワークの問題により、Robloxはアプリの整合性を確認できませんでした。再接続してください。
 InGame.ConnectionError.RemoteAttestationUnsupported,このゲームでは、追加のハードウェアセキュリティ要件が有効になっています。対応しているデバイスでRobloxを実行してください。
+InGame.ConnectionError.ServerOutOfMemory,バーチャル空間への接続が切断されました。サーバーのメモリが不足し、シャットダウンされました。
 InGame.ConnectionError.ServerShutdown,サーバーがシャットダウンされたため、バーチャル空間への接続が切断されました。
 InGame.ConnectionError.TeleportErrors,予期しないエラーのためテレポートできませんでした。もう一度、テレポートしてみてください。
 InGame.ConnectionError.TeleportFailure,

@@ -1,4 +1,6 @@
-﻿local SignalsModule = require(script:FindFirstAncestor("BuildExperience").Parent.Signals)
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local SignalsModule = require(BuildExperience.Parent.Signals)
+local FFlagBuildExperienceLibraryPolish1204Module = require(BuildExperience.Flags.FFlagBuildExperienceLibraryPolish1204)
 local BuildExperienceLibraryImageClasses = game:DefineFastString("BuildExperienceLibraryImageClasses", "Decal,Texture,ImageLabel,ImageButton")
 local BuildExperienceLibrarySoundClasses = game:DefineFastString("BuildExperienceLibrarySoundClasses", "Sound")
 local BuildExperienceLibraryRoots = game:DefineFastString("BuildExperienceLibraryRoots", "Workspace,ReplicatedStorage,ReplicatedFirst,Lighting,SoundService,StarterGui,StarterPack,StarterPlayer")
@@ -14,6 +16,18 @@ local config = {
 }
 local config1 = { Sound = "SoundId", AudioPlayer = "Asset" }
 local config2 = { Model = 1, Image = 2, Sound = 3 }
+local config3 = { ["6372755229"] = true }
+
+local function _(Text: string): boolean
+	-- upvalues: config3 (copy)
+	if string.sub(Text, 1, 11) == "rbxasset://" then
+		return true
+	else
+		local Match: string = string.match(Text, "^rbxassetid://(%d+)$") or string.match(Text, "[?&][iI][dD]=(%d+)")
+		
+		return Match ~= nil and config3[Match] == true
+	end
+end
 
 local function parseList(Text: string)
 	local List = {}
@@ -29,7 +43,7 @@ local function parseList(Text: string)
 end
 
 return function(p1)
-	-- upvalues: parseList (copy), BuildExperienceLibraryImageClasses (copy), BuildExperienceLibrarySoundClasses (copy), BuildExperienceLibraryRoots (copy), SignalsModule (copy), config (copy), config1 (copy), BuildExperienceLibraryDescriptionAttribute (copy), config2 (copy)
+	-- upvalues: parseList (copy), BuildExperienceLibraryImageClasses (copy), BuildExperienceLibrarySoundClasses (copy), BuildExperienceLibraryRoots (copy), SignalsModule (copy), config (copy), config1 (copy), FFlagBuildExperienceLibraryPolish1204Module (copy), config3 (copy), BuildExperienceLibraryDescriptionAttribute (copy), config2 (copy)
 	local P0 = p1 or game
 	local ParseListResult = parseList(BuildExperienceLibraryImageClasses)
 	local ParseListResult1 = parseList(BuildExperienceLibrarySoundClasses)
@@ -73,7 +87,7 @@ return function(p1)
 	
 	return {
 		refresh = function()
-			-- upvalues: Ancestor (ref), self (copy), Count (ref), ParseListResult2 (copy), P0 (copy), ParseListResult (copy), config (upval), ParseListResult1 (copy), config1 (upval), BuildExperienceLibraryDescriptionAttribute (upval), config2 (upval), sameItems (copy), Signal (copy), t (ref), Signal2 (copy)
+			-- upvalues: Ancestor (ref), self (copy), Count (ref), ParseListResult2 (copy), P0 (copy), ParseListResult (copy), config (upval), ParseListResult1 (copy), config1 (upval), FFlagBuildExperienceLibraryPolish1204Module (upval), config3 (upval), BuildExperienceLibraryDescriptionAttribute (upval), config2 (upval), sameItems (copy), Signal (copy), t (ref), Signal2 (copy)
 			local List = {}
 			local t1 = {}
 			Ancestor = nil
@@ -147,9 +161,19 @@ return function(p1)
 							Kind = "Sound"
 							Entry = Entry1
 						end
-						local ChildEntry = if Entry == nil then nil else Child[Entry]
+						local Text = if Entry == nil then nil else Child[Entry]
 						
-						if ChildEntry == "" then continue end
+						if Text == "" then continue end
+						if FFlagBuildExperienceLibraryPolish1204Module and Text ~= nil then
+							local v3 = nil
+							if string.sub(Text, 1, 11) == "rbxasset://" then
+								v3 = true
+							else
+								local Match: string = string.match(Text, "^rbxassetid://(%d+)$") or string.match(Text, "[?&][iI][dD]=(%d+)")
+								v3 = Match ~= nil and config3[Match] == true
+							end
+							if v3 then continue end
+						end
 						local Attribute = Child:GetAttribute(BuildExperienceLibraryDescriptionAttribute)
 						local t2 = {}
 						
@@ -166,8 +190,8 @@ return function(p1)
 						t2.folderId = parentFolderId(Child, Result, RootName, Kind)
 						t2.rootName = RootName
 						t2.description = if type(Attribute) == "string" and Attribute ~= "" then Attribute else nil
-						t2.image = if Kind == "Image" then ChildEntry else nil
-						t2.soundId = if Kind == "Sound" then ChildEntry else nil
+						t2.image = if Kind == "Image" then Text else nil
+						t2.soundId = if Kind == "Sound" then Text else nil
 						t2.model = if Kind == "Model" then Child else nil
 						table.insert(List, t2)
 					end

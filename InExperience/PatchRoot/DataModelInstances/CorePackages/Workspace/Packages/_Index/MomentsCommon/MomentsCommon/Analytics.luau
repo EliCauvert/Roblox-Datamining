@@ -35,6 +35,9 @@ return {
 	reportMomentsPostInsightsRequestLatency = ReportMomentsRealtimeEventModule.reportMomentsPostInsightsRequestLatency,
 	reportMomentsTimeLimitShown = ReportMomentsRealtimeEventModule.reportMomentsTimeLimitShown,
 	reportMomentsEngagementToastShown = ReportMomentsRealtimeEventModule.reportMomentsEngagementToastShown,
+	reportMomentsSearchAction = ReportMomentsRealtimeEventModule.reportMomentsSearchAction,
+	reportMomentsSearchResults = ReportMomentsRealtimeEventModule.reportMomentsSearchResults,
+	reportMomentsSearchLatency = ReportMomentsRealtimeEventModule.reportMomentsSearchLatency,
 	reportMomentsComments = ReportMomentsCommentsRealtimeModule.reportMomentsComments,
 	reportMomentsCommentAction = ReportMomentsCommentsRealtimeModule.reportMomentsCommentAction
 }

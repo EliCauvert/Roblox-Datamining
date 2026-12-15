@@ -13,7 +13,7 @@ local MomentsFunnelStep = SocialLuaAnalyticsModule.Telemetry.new({
 	backendsList = {
 		{
 			type = "EventIngest",
-			standardizedFields = { "addSessionInfo", "addSessionId" },
+			standardizedFields = { Enum.TelemetryStandardizedField.AddSessionInfo },
 			format = function(p1, _)
 				-- upvalues: CryoModule (copy)
 				return CryoModule.Dictionary.join(p1.customFields or {}, {

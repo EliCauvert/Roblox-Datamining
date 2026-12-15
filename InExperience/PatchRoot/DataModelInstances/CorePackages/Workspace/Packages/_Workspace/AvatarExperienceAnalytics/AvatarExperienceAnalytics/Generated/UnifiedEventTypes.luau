@@ -356,7 +356,8 @@ local PassthroughSurfaces = {
 	[UnifiedEventEnumsModule.MarketplaceUnifiedSurface.SHOP_AVATAR_MOMENT] = true,
 	[UnifiedEventEnumsModule.MarketplaceUnifiedSurface.IN_EXPERIENCE_NOTIFICATIONS] = true,
 	[UnifiedEventEnumsModule.MarketplaceUnifiedSurface.USER_LIBRARY] = true,
-	[UnifiedEventEnumsModule.MarketplaceUnifiedSurface.INVENTORY_SEARCH_LANDING_PAGE] = true
+	[UnifiedEventEnumsModule.MarketplaceUnifiedSurface.INVENTORY_SEARCH_LANDING_PAGE] = true,
+	[UnifiedEventEnumsModule.MarketplaceUnifiedSurface.FAVORITES_SAVED_PAGE] = true
 }
 table.freeze(PassthroughSurfaces)
 

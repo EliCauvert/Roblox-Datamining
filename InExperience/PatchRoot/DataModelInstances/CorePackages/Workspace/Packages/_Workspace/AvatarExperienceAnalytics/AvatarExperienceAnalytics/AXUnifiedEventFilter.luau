@@ -10,6 +10,7 @@ local SendAXCounterV2Module = require(script.Parent.sendAXCounterV2)
 local FFlagAXUnifiedImpressionsOnThumbnail = require(Parent.AvatarExperienceFlags).FFlagAXUnifiedImpressionsOnThumbnail
 local FFlagAXFixHomeAvatarsUnifiedPurchase = require(Parent.SharedFlags).FFlagAXFixHomeAvatarsUnifiedPurchase
 local FFlagAXEnableUnifiedLoggingAvatarMoment = require(Parent.SharedFlags).FFlagAXEnableUnifiedLoggingAvatarMoment
+local FFlagUserLibrary = require(Parent.SharedFlags).FFlagUserLibrary
 local FFlagAXUnifiedEventCounters = require(Parent.AvatarExperienceFlags).FFlagAXUnifiedEventCounters
 local AXSendPurchaseAttempt = game:DefineFastFlag("AXSendPurchaseAttempt", false)
 local AXUnifiedFilterWidgetLoadedAndUIImpression = game:DefineFastFlag("AXUnifiedFilterWidgetLoadedAndUIImpression", false)
@@ -79,10 +80,10 @@ function AXUnifiedEventFilterModule.hasRequestIdForWidgetLog(p1): boolean
 end
 
 function AXUnifiedEventFilterModule.hasValidSizeAndPosition(p1): boolean
-	-- upvalues: FFlagAXFixHomeAvatarsUnifiedPurchase (copy), MarketplaceUnifiedAction (copy), UnifiedLoggingSurface (copy), FFlagAXEnableUnifiedLoggingAvatarMoment (copy)
+	-- upvalues: FFlagAXFixHomeAvatarsUnifiedPurchase (copy), MarketplaceUnifiedAction (copy), UnifiedLoggingSurface (copy), FFlagUserLibrary (copy), FFlagAXEnableUnifiedLoggingAvatarMoment (copy)
 	local Action = p1.action
 	
-	if FFlagAXFixHomeAvatarsUnifiedPurchase and Action == MarketplaceUnifiedAction.PURCHASE_SUCCESS and (p1.surface == UnifiedLoggingSurface.DISCOVERY_HOMEPAGE or p1.surface == UnifiedLoggingSurface.DISCOVERY_SEARCH_RESULTS) then
+	if FFlagAXFixHomeAvatarsUnifiedPurchase and Action == MarketplaceUnifiedAction.PURCHASE_SUCCESS and (p1.surface == UnifiedLoggingSurface.DISCOVERY_HOMEPAGE or p1.surface == UnifiedLoggingSurface.DISCOVERY_SEARCH_RESULTS or FFlagUserLibrary and p1.surface == UnifiedLoggingSurface.USER_LIBRARY) then
 		return true
 	elseif FFlagAXEnableUnifiedLoggingAvatarMoment and Action == MarketplaceUnifiedAction.PURCHASE_SUCCESS and p1.surface == UnifiedLoggingSurface.SHOP_AVATAR_MOMENT then
 		return true

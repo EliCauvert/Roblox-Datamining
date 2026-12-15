@@ -28,7 +28,8 @@ local AppFocusRoot = FocusNavigationUtilsModule.AppFocusRoot
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
 local FFlagDisableBlockAndReport = SharedFlagsModule.FFlagDisableBlockAndReport
 local FFlagKeepSideSheetOpenBesideMenu = SharedFlagsModule.FFlagKeepSideSheetOpenBesideMenu
-local FFlagAppChatMigrateFriendshipStatusesModule = require(AppChat.Flags.FFlagAppChatMigrateFriendshipStatuses)
+local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
+local UseConversationSelectorModule = if FFlagAppChatUseSignalsForConversationsModule then require(AppChat.Hooks.useConversationSelector) else nil
 local MemoFunction = ReactModule.memo
 local GenericDialogTypeModule = require(script.Parent.Parent.Dialogs.GenericDialogType)
 local ParticipantDialogModule = require(script.Parent.ParticipantDialog)
@@ -59,8 +60,13 @@ local config1 = {
 	onDismiss = function() end
 }
 
+local function selectIsGroupConversation(p1): boolean
+	-- upvalues: ConversationModule (copy)
+	return p1 ~= nil and p1.conversationType == ConversationModule.Type.MULTI_USER_CONVERSATION
+end
+
 function ParticipantDialogContainer(p1)
-	-- upvalues: CryoModule (copy), config1 (copy), ReactModule (copy), BackHandlerContextModule (copy), UseNavigationFunction (copy), UseDispatchFunction (copy), UseAppPolicyModule (copy), UseSelectorFunction (copy), ConversationModule (copy), FFlagAppChatMigrateFriendshipStatusesModule (copy), UseGetFriendshipStatusFunction (copy), config (copy), NetworkingFriendsModule (copy), UseLocalizationFunction (copy), UseIsExternalNavigationAvailableModule (copy), EnumScreensModule (copy), UseTrustedFriendActionModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), UseDisplayOrderAboveFriendsChatModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), LoggerModule (copy), GenericDialogTypeModule (copy), RoactChatAnalyticsModule (copy), NotificationModalsManagerModule (copy), Sources (copy), EnteredChatFromEntryPointFunction (copy), ChatEntryPointNames (copy), CreateConversationModule (copy), ParseCreateConversationErrorsModule (copy), FFlagDisableBlockAndReport (copy), AppFocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), PlayerContextualMenuWrapperModule (copy), FocusNavigableSurfaceWrapper (copy), ParticipantDialogModule (copy)
+	-- upvalues: CryoModule (copy), config1 (copy), ReactModule (copy), BackHandlerContextModule (copy), UseNavigationFunction (copy), UseDispatchFunction (copy), UseAppPolicyModule (copy), FFlagAppChatUseSignalsForConversationsModule (copy), UseConversationSelectorModule (copy), selectIsGroupConversation (copy), UseSelectorFunction (copy), ConversationModule (copy), UseGetFriendshipStatusFunction (copy), config (copy), UseLocalizationFunction (copy), UseIsExternalNavigationAvailableModule (copy), EnumScreensModule (copy), UseTrustedFriendActionModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), UseDisplayOrderAboveFriendsChatModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), LoggerModule (copy), GenericDialogTypeModule (copy), RoactChatAnalyticsModule (copy), NetworkingFriendsModule (copy), NotificationModalsManagerModule (copy), Sources (copy), EnteredChatFromEntryPointFunction (copy), ChatEntryPointNames (copy), CreateConversationModule (copy), ParseCreateConversationErrorsModule (copy), FFlagDisableBlockAndReport (copy), AppFocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy), PlayerContextualMenuWrapperModule (copy), FocusNavigableSurfaceWrapper (copy), ParticipantDialogModule (copy)
 	local JoinResult = CryoModule.Dictionary.join(config1, p1)
 	local UseContextResult = ReactModule.useContext(BackHandlerContextModule)
 	local UseRefResult = ReactModule.useRef(JoinResult.onDismiss)
@@ -78,37 +84,15 @@ function ParticipantDialogContainer(p1)
 	local UseAppPolicyModuleResult = UseAppPolicyModule(function(p2)
 		return p2.getChatViewProfileOption()
 	end)
-	local UseSelectorResult = UseSelectorFunction(function(p2): boolean
+	local UseConversationSelectorModuleResult = if FFlagAppChatUseSignalsForConversationsModule then UseConversationSelectorModule(JoinResult.conversationId, selectIsGroupConversation) else UseSelectorFunction(function(p2): boolean
 		-- upvalues: JoinResult (copy), ConversationModule (upval)
 		local Conversations = p2.ChatAppReducer and p2.ChatAppReducer.Conversations
 		local Conversation = Conversations and Conversations[JoinResult.conversationId]
 		
 		return Conversation and Conversation.conversationType == ConversationModule.Type.MULTI_USER_CONVERSATION
 	end)
-	local IsUseGetFriendshipStatusResultMatch = nil
-	
-	if FFlagAppChatMigrateFriendshipStatusesModule then
-		IsUseGetFriendshipStatusResultMatch = UseGetFriendshipStatusFunction(JoinResult.participantId, if UseSelectorResult then nil else config) == Enum.FriendStatus.Friend
-	else
-		IsUseGetFriendshipStatusResultMatch = UseSelectorFunction(function(p2): boolean
-			-- upvalues: JoinResult (copy)
-			local Friends = p2.ChatAppReducer and p2.ChatAppReducer.Friends
-			local FriendshipStatus = Friends and Friends.friendshipStatus
-			
-			return FriendshipStatus and FriendshipStatus[JoinResult.participantId] == Enum.FriendStatus.Friend
-		end)
-		ReactModule.useEffect(function()
-			-- upvalues: UseSelectorResult (copy), UseDispatchResult (copy), NetworkingFriendsModule (upval), JoinResult (copy)
-			if UseSelectorResult then
-				UseDispatchResult(NetworkingFriendsModule.GetExtendedFriendshipStatus.API({ targetUserId = JoinResult.participantId }))
-			end
-		end, {
-			JoinResult.participantId,
-			UseDispatchResult,
-			UseSelectorResult
-		})
-	end
-	local ShowChatButton: boolean = if UseSelectorResult and IsUseGetFriendshipStatusResultMatch then true else false
+	local IsUseGetFriendshipStatusResultMatch = UseGetFriendshipStatusFunction(JoinResult.participantId, if UseConversationSelectorModuleResult then nil else config) == Enum.FriendStatus.Friend
+	local ShowChatButton: boolean = if UseConversationSelectorModuleResult and IsUseGetFriendshipStatusResultMatch then true else false
 	local UseLocalizationResult = UseLocalizationFunction({
 		chatUnavailableWithUser = "Feature.Chat.Message.ChatUnavailableWithUser",
 		networkErrorText = "Feature.Toast.NetworkingError.SomethingIsWrong",

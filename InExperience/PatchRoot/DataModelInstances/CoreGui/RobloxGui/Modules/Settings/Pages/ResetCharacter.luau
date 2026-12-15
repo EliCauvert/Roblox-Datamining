@@ -29,7 +29,6 @@ local NoFFlagResponsiveUnitsDeprecateTenFoot: boolean = require(RobloxGui.Module
 local FFlagEnableConsoleExpControls = SharedFlagsModule.FFlagEnableConsoleExpControls
 local FFlagChromeShortcutRemoveLeaveOnRespawnPage = SharedFlagsModule.FFlagChromeShortcutRemoveLeaveOnRespawnPage
 local FFlagRespawnActionChromeShortcutTelemetryModule = require(RobloxGui.Modules.Chrome.Flags.FFlagRespawnActionChromeShortcutTelemetry)
-local FFlagConfirmationButtonsUseGreyButtonsModule = require(RobloxGui.Modules.Settings.Flags.FFlagConfirmationButtonsUseGreyButtons)
 local ConstantsModule1 = require(RobloxGui.Modules:WaitForChild("InGameMenu"):WaitForChild("Resources"):WaitForChild("Constants"))
 local NewResult = ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui)
 local FoundationProvider = FoundationModule.FoundationProvider
@@ -40,7 +39,7 @@ local Text = FoundationModule.Text
 local View = FoundationModule.View
 
 local function ResetCharacterButtonsContainer(p1)
-	-- upvalues: ReactModule (copy), UseLastInputFunction (copy), UseFocusGuiObjectFunction (copy), UseLocalizationFunction (copy), ConstantsModule1 (copy), Input (copy), UtilityModule (copy), View (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (copy), Text (copy), Button (copy), InputSize (copy), FFlagConfirmationButtonsUseGreyButtonsModule (copy), ButtonVariant (copy)
+	-- upvalues: ReactModule (copy), UseLastInputFunction (copy), UseFocusGuiObjectFunction (copy), UseLocalizationFunction (copy), ConstantsModule1 (copy), Input (copy), UtilityModule (copy), View (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (copy), Text (copy), Button (copy), InputSize (copy), ButtonVariant (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseLastInputResult = UseLastInputFunction()
 	local UseFocusGuiObjectResult = UseFocusGuiObjectFunction()
@@ -83,7 +82,7 @@ local function ResetCharacterButtonsContainer(p1)
 				LayoutOrder = 1,
 				text = UseLocalizationResult.ResetCharacter,
 				size = InputSize.Large,
-				variant = if FFlagConfirmationButtonsUseGreyButtonsModule then ButtonVariant.Standard else ButtonVariant.SoftEmphasis,
+				variant = ButtonVariant.SoftEmphasis,
 				width = UDim.new(0, if NoFFlagResponsiveUnitsDeprecateTenFoot then 300 else 200),
 				ref = UseRefResult,
 				onActivated = p1.onResetFunction
@@ -149,7 +148,7 @@ v1 = (function()
 	NewPage.ShouldShowBottomBar = false
 	NewPage.ShouldShowHubBar = false
 	
-	local function v45(p1)
+	local function v44(p1)
 		-- upvalues: Players (upval), ConstantsModule1 (upval), FFlagRespawnActionChromeShortcutTelemetryModule (upval), CryoModule (upval), RbxAnalyticsService (upval)
 		local LocalPlayer = Players.LocalPlayer
 		
@@ -179,11 +178,11 @@ v1 = (function()
 	NewPage.ResetBindable = true
 	
 	local function OnResetFunction(p1)
-		-- upvalues: AvatarEditorService (upval), NewPage (copy), v45 (copy)
+		-- upvalues: AvatarEditorService (upval), NewPage (copy), v44 (copy)
 		AvatarEditorService:BustAvatarFetchCache()
 		
 		if NewPage.ResetBindable == true then
-			v45(p1)
+			v44(p1)
 		elseif NewPage.ResetBindable then
 			NewPage.ResetBindable:Fire()
 		end

@@ -21,7 +21,10 @@ return {
 					backends = { "RobloxTelemetryCounter" },
 					lastUpdated = { 26, 11, 13 }
 				}, {
-					standardizedFields = { "addOSInfo", "addSessionInfo", "addSessionId" },
+					standardizedFields = {
+						Enum.TelemetryStandardizedField.AddOsInfo,
+						Enum.TelemetryStandardizedField.AddSessionInfo
+					},
 					customFields = CustomFields
 				})
 			end
@@ -41,7 +44,10 @@ return {
 				backends = { "RobloxTelemetryCounter" },
 				lastUpdated = { 26, 11, 13 }
 			}, {
-				standardizedFields = { "addOSInfo", "addSessionInfo", "addSessionId" },
+				standardizedFields = {
+					Enum.TelemetryStandardizedField.AddOsInfo,
+					Enum.TelemetryStandardizedField.AddSessionInfo
+				},
 				customFields = CustomFields
 			})
 		end

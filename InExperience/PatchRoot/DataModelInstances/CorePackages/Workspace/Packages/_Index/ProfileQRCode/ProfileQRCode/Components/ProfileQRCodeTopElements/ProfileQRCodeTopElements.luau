@@ -22,7 +22,6 @@ local SignalREventsModule = require(ProfileQRCode.Common.SignalREvents)
 local GetFStringProfileQRCodeFriendRequestAlertsExperimentKeyModule = require(ProfileQRCode.Flags.getFStringProfileQRCodeFriendRequestAlertsExperimentKey)
 local GetFStringProfileQRCodeFriendRequestAlertsLayerModule = require(ProfileQRCode.Flags.getFStringProfileQRCodeFriendRequestAlertsLayer)
 local FFlagQRCodeFriendRequestNotificationV2Module = require(ProfileQRCode.Flags.FFlagQRCodeFriendRequestNotificationV2)
-local FFlagQRCodeHideBannerForTrustedFriendRequestModule = require(ProfileQRCode.Flags.FFlagQRCodeHideBannerForTrustedFriendRequest)
 local IconsActionsFriendsFriendAdd = Images["icons/actions/friends/friendAdd"]
 
 return (RoactAppExperimentModule.connectUserLayer({ GetFStringProfileQRCodeFriendRequestAlertsLayerModule() }, function(p1, _)
@@ -31,28 +30,28 @@ return (RoactAppExperimentModule.connectUserLayer({ GetFStringProfileQRCodeFrien
 		profileQRCodeFriendRequestAlertsEnabled = (p1[GetFStringProfileQRCodeFriendRequestAlertsLayerModule()] or {})[GetFStringProfileQRCodeFriendRequestAlertsExperimentKeyModule()]
 	}
 end, false)(function(p1)
-	-- upvalues: UseLocalizationFunction (copy), TextKeysModule (copy), UseAnalyticsModule (copy), ReactModule (copy), FFlagQRCodeFriendRequestNotificationV2Module (copy), IXPService (copy), GetFStringProfileQRCodeFriendRequestAlertsLayerModule (copy), CryoModule (copy), UseLocalUserIdFunction (copy), UseGetUsersInfoUrlModule (copy), UseAcceptFriendUrlModule (copy), FFlagQRCodeHideBannerForTrustedFriendRequestModule (copy), SignalREventsModule (copy), FriendsNetworkingModule (copy), ProfileQRCodeTopBarModule (copy), Toast (copy), IconsActionsFriendsFriendAdd (copy), QRCodeFriendRequestNotificationModule (copy), EventNamesModule (copy), FriendAcceptedSnackbarModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), TextKeysModule (copy), UseAnalyticsModule (copy), ReactModule (copy), FFlagQRCodeFriendRequestNotificationV2Module (copy), IXPService (copy), GetFStringProfileQRCodeFriendRequestAlertsLayerModule (copy), CryoModule (copy), UseLocalUserIdFunction (copy), UseGetUsersInfoUrlModule (copy), UseAcceptFriendUrlModule (copy), SignalREventsModule (copy), FriendsNetworkingModule (copy), ProfileQRCodeTopBarModule (copy), Toast (copy), IconsActionsFriendsFriendAdd (copy), QRCodeFriendRequestNotificationModule (copy), EventNamesModule (copy), FriendAcceptedSnackbarModule (copy)
 	local UseLocalizationResult = UseLocalizationFunction({ friendAdded = TextKeysModule.FriendAdded })
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
 	local ProfileQRCodeFriendRequestAlertsEnabled = p1.profileQRCodeFriendRequestAlertsEnabled
 	local RobloxEventReceiver = p1.robloxEventReceiver
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local AcceptedFriendUserId = nil
-	local Callback1 = nil
-	local NewFriendIsTrusted = nil
 	local Callback2 = nil
+	local NewFriendIsTrusted = nil
+	local Callback1 = nil
 	local v1 = nil
 	local Callback = nil
 	local UseResult = nil
 	
 	if FFlagQRCodeFriendRequestNotificationV2Module then
-		AcceptedFriendUserId, Callback1 = ReactModule.useState("")
-		NewFriendIsTrusted, Callback2 = ReactModule.useState(false)
+		AcceptedFriendUserId, Callback2 = ReactModule.useState("")
+		NewFriendIsTrusted, Callback1 = ReactModule.useState(false)
 		v1, Callback = ReactModule.useState(false)
 		UseResult = ReactModule.useCallback(function()
-			-- upvalues: Callback (ref), Callback2 (ref)
+			-- upvalues: Callback (ref), Callback1 (ref)
 			Callback(false)
-			Callback2(false)
+			Callback1(false)
 		end, {})
 	end
 	local UseReducerResult, UseReducerResult2 = ReactModule.useReducer(function(p2, p3)
@@ -79,8 +78,8 @@ end, false)(function(p1)
 	end else nil
 	
 	local function friendshipNotificationReceived(p2)
-		-- upvalues: FFlagQRCodeHideBannerForTrustedFriendRequestModule (upval), SignalREventsModule (upval), FriendsNetworkingModule (upval), UseLocalUserIdResult (copy), UseGetUsersInfoUrlModuleResult (copy), UseReducerResult2 (copy), FFlagQRCodeFriendRequestNotificationV2Module (upval), v2 (ref), Callback1 (ref), Callback (ref), Callback2 (ref)
-		if FFlagQRCodeHideBannerForTrustedFriendRequestModule and p2.Type == SignalREventsModule.FriendshipRequested and p2.EventArgs.TrustedFriendSource == "QrCrossAge" then return end
+		-- upvalues: SignalREventsModule (upval), FriendsNetworkingModule (upval), UseLocalUserIdResult (copy), UseGetUsersInfoUrlModuleResult (copy), UseReducerResult2 (copy), FFlagQRCodeFriendRequestNotificationV2Module (upval), v2 (ref), Callback2 (ref), Callback (ref), Callback1 (ref)
+		if p2.Type == SignalREventsModule.FriendshipRequested and p2.EventArgs.TrustedFriendSource == "QrCrossAge" then return end
 		if p2.Type == SignalREventsModule.FriendshipRequested and p2.EventArgs.SourceType == FriendsNetworkingModule.Enums.FriendshipOriginSourceType.QrCode.rawValue() then
 			local Text = tostring(p2.EventArgs.UserId1)
 			
@@ -103,10 +102,10 @@ end, false)(function(p1)
 					Text = v2
 					Text = Text(p2.EventArgs)
 					UseGetUsersInfoUrlModuleResult(Text):andThen(function()
-						-- upvalues: Callback1 (upval), Text (copy), Callback (upval), Callback2 (upval), p2 (copy)
-						Callback1(Text)
+						-- upvalues: Callback2 (upval), Text (copy), Callback (upval), Callback1 (upval), p2 (copy)
+						Callback2(Text)
 						Callback(true)
-						Callback2(p2.EventArgs.IsTrustedFriend)
+						Callback1(p2.EventArgs.IsTrustedFriend)
 					end)
 				end
 			end

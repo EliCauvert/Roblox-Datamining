@@ -28,6 +28,16 @@ return {
 		end
 		return v1
 	end,
+	getMaxHistorySequenceIdFromMap = function(List)
+		local v2 = nil
+		
+		for i in List do
+			if typeof(i) == "number" and (v2 == nil or v2 < i) then
+				v2 = i
+			end
+		end
+		return v2
+	end,
 	getSessionLoadHistory = function(p3)
 		local History = if p3 == nil then nil else p3.history
 		
@@ -37,6 +47,21 @@ return {
 		local NextHistoryPageToken = if p3 == nil then nil else p3.nextHistoryPageToken
 		
 		return if typeof(NextHistoryPageToken) == "string" and NextHistoryPageToken ~= "" then NextHistoryPageToken else nil
+	end,
+	getSessionSyncEvents = function(p3)
+		local Events = if p3 == nil then nil else p3.events
+		
+		return if typeof(Events) == "table" then Events else {}
+	end,
+	getSessionSyncNextPageToken = function(p3)
+		local NextPageToken = if p3 == nil then nil else p3.nextPageToken
+		
+		return if typeof(NextPageToken) == "string" and NextPageToken ~= "" then NextPageToken else nil
+	end,
+	getSessionSyncMaxSequenceId = function(p3)
+		local MaxSequenceId = if p3 == nil then nil else p3.maxSequenceId
+		
+		return if typeof(MaxSequenceId) == "number" then MaxSequenceId else nil
 	end,
 	collectSequenceIds = function(List)
 		local t = {}

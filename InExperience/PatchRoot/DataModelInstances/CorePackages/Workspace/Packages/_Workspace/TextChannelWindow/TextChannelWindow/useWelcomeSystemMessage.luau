@@ -5,7 +5,6 @@ local MessageModule = require(script.Parent.Message)
 local MessageWriterContextModule = require(script.Parent.MessageWriterContext)
 local GetWhisperChannelOtherDisplayNameModule = require(script.Parent.getWhisperChannelOtherDisplayName)
 local UseInExperienceLocalizationFunction = require(Parent.ChatUIPrimitives).Hooks.useInExperienceLocalization
-local FFlagExpChatTextChannelWindowWelcomeAndSummaryModule = require(script.Parent.Flags.FFlagExpChatTextChannelWindowWelcomeAndSummary)
 local self = setmetatable({}, { __mode = "k" })
 
 local function _(p1): boolean
@@ -13,12 +12,11 @@ local function _(p1): boolean
 end
 
 return function(p1, p2)
-	-- upvalues: MessageWriterContextModule (copy), UseInExperienceLocalizationFunction (copy), ReactModule (copy), FFlagExpChatTextChannelWindowWelcomeAndSummaryModule (copy), self (copy), GetWhisperChannelOtherDisplayNameModule (copy), MessageModule (copy), Players (copy)
+	-- upvalues: MessageWriterContextModule (copy), UseInExperienceLocalizationFunction (copy), ReactModule (copy), self (copy), GetWhisperChannelOtherDisplayNameModule (copy), MessageModule (copy), Players (copy)
 	local UseMessageWriterResult = MessageWriterContextModule.useMessageWriter()
 	local UseInExperienceLocalizationResult = UseInExperienceLocalizationFunction()
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagExpChatTextChannelWindowWelcomeAndSummaryModule (upval), UseMessageWriterResult (copy), p1 (copy), self (upval), GetWhisperChannelOtherDisplayNameModule (upval), p2 (copy), UseInExperienceLocalizationResult (copy), MessageModule (upval), Players (upval)
-		if not FFlagExpChatTextChannelWindowWelcomeAndSummaryModule then return end
+		-- upvalues: UseMessageWriterResult (copy), p1 (copy), self (upval), GetWhisperChannelOtherDisplayNameModule (upval), p2 (copy), UseInExperienceLocalizationResult (copy), MessageModule (upval), Players (upval)
 		if not UseMessageWriterResult or p1 == nil then return end
 		if string.find(p1.Name, "^RBXWhisper") == nil or self[p1] then return end
 		local function trySend(): boolean

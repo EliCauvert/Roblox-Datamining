@@ -5,7 +5,6 @@ local FoundationModule = require(Parent.Foundation)
 local Icon = FoundationModule.Icon
 local IconSize = FoundationModule.Enums.IconSize
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local UseSetDrawerVisibleFunction = require(Parent.Drawer).Hooks.useSetDrawerVisible
 local FlyoutAlternateEntryPointModule = require(script.Parent.FlyoutAlternateEntryPoint)
 local CoreGui = game:GetService("CoreGui")
 local UserInputService = game:GetService("UserInputService")
@@ -15,8 +14,6 @@ local TooltipOrientation = UIBloxModule.App.Dialog.Enum.TooltipOrientation
 local FlyoutTooltipManagerModule = require(script.Parent.Parent.FlyoutTooltipManager)
 local FlyoutAnalyticsModule = require(script.Parent.Parent.Analytics.FlyoutAnalytics)
 local UseOpenFlyoutSidePanelModule = require(script.Parent.Parent.Hooks.useOpenFlyoutSidePanel)
-local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
-local AppEventIngestService = require(Parent.RoactServiceTags).AppEventIngestService
 local RoactUtilsModule = require(Parent.RoactUtils)
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 local GetTestIdFunction = RoactUtilsModule.getTestId
@@ -24,7 +21,6 @@ local StatusIndicator = FoundationModule.StatusIndicator
 local StatusIndicatorVariant = FoundationModule.Enums.StatusIndicatorVariant
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local FFlagLuaAppFixNotificationBadgeCountsSync = require(Parent.SharedFlags).FFlagLuaAppFixNotificationBadgeCountsSync
-local FFlagFlyoutUseOpenHook = require(Parent.SharedFlags).FFlagFlyoutUseOpenHook
 local FFlagLuaAppAddTestIdsForArrow = require(Parent.SharedFlags).FFlagLuaAppAddTestIdsForArrow
 local FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore = require(Parent.SharedFlags).FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore
 local UseFriendRequestsBadgeCountModule = if FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore then require(script.Parent.Parent.Hooks.useFriendRequestsBadgeCount) else nil
@@ -60,7 +56,7 @@ local function getTotalNotificationCount(p1, Amount: number, Amount1: number, Am
 end
 
 return function(p1)
-	-- upvalues: UseSelectorFunction (copy), FFlagLuaAppFixNotificationBadgeCountsSync (copy), FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore (copy), UseFriendRequestsBadgeCountModule (copy), getTotalNotificationCount (copy), UseTokensFunction (copy), FFlagFlyoutUseOpenHook (copy), UseOpenFlyoutSidePanelModule (copy), UseSetDrawerVisibleFunction (copy), UseRoactServiceFunction (copy), AppEventIngestService (copy), ReactModule (copy), FlyoutAnalyticsModule (copy), FlyoutTooltipManagerModule (copy), UseLocalizationFunction (copy), CoreGui (copy), TooltipOrientation (copy), UserInputService (copy), FFlagLuaAppAddTestIdsForArrow (copy), GetTestIdFunction (copy), FoundationModule (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), FlyoutAlternateEntryPointModule (copy), Icon (copy), BuilderIconsModule (copy), IconSize (copy), WithTooltipFunction (copy)
+	-- upvalues: UseSelectorFunction (copy), FFlagLuaAppFixNotificationBadgeCountsSync (copy), FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore (copy), UseFriendRequestsBadgeCountModule (copy), getTotalNotificationCount (copy), UseTokensFunction (copy), UseOpenFlyoutSidePanelModule (copy), ReactModule (copy), FlyoutTooltipManagerModule (copy), UseLocalizationFunction (copy), CoreGui (copy), TooltipOrientation (copy), FlyoutAnalyticsModule (copy), UserInputService (copy), FFlagLuaAppAddTestIdsForArrow (copy), GetTestIdFunction (copy), FoundationModule (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), FlyoutAlternateEntryPointModule (copy), Icon (copy), BuilderIconsModule (copy), IconSize (copy), WithTooltipFunction (copy)
 	local UseSelectorResult = UseSelectorFunction(function(p2)
 		return p2.NotificationBadgeCounts or {}
 	end)
@@ -80,20 +76,7 @@ return function(p1)
 		return FFlagLuaAppFixNotificationBadgeCountsSync and (p2.SocialTab and p2.SocialTab.UnreadConversationCount) or 0
 	end), if FFlagLuaAppFriendRequestBadgeUseFriendsRequestsStore then UseFriendRequestsBadgeCountModule(if FFlagLuaAppFixNotificationBadgeCountsSync then UseSelectorResult1 else UseSelectorResult.MorePageFriends or 0) else nil)
 	local UseTokensResult = UseTokensFunction()
-	local UseOpenFlyoutSidePanelModuleResult = nil
-	
-	if FFlagFlyoutUseOpenHook then
-		UseOpenFlyoutSidePanelModuleResult = UseOpenFlyoutSidePanelModule(p1.titleText)
-	else
-		local UseSetDrawerVisibleResult = UseSetDrawerVisibleFunction()
-		local UseRoactServiceResult = UseRoactServiceFunction(AppEventIngestService)
-		UseOpenFlyoutSidePanelModuleResult = ReactModule.useCallback(function()
-			-- upvalues: FlyoutAnalyticsModule (upval), UseRoactServiceResult (copy), p1 (copy), UseSetDrawerVisibleResult (copy), FlyoutTooltipManagerModule (upval)
-			FlyoutAnalyticsModule.sendPageLoadEvent(UseRoactServiceResult, p1.titleText)
-			UseSetDrawerVisibleResult(true)
-			FlyoutTooltipManagerModule:flyoutSidePanelOpened()
-		end, {})
-	end
+	local UseOpenFlyoutSidePanelModuleResult = UseOpenFlyoutSidePanelModule(p1.titleText)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(FlyoutTooltipManagerModule:isTooltipActive())
 	local UseLocalizationResult = UseLocalizationFunction({
 		body = "Feature.FlyoutSidePanel.Label.TooltipBody",

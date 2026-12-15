@@ -1,3 +1,0 @@
-﻿local FFlagAXBackgroundCycloramaRenderingModule = require(script.Parent.FFlagAXBackgroundCycloramaRendering)
-
-return game:DefineFastFlag("AXBackgroundDisableFogWhileActive", false) and FFlagAXBackgroundCycloramaRenderingModule

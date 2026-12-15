@@ -6,9 +6,13 @@ local MessageSortPredicateModule = require(AppChat.Components.ChatConversation.U
 local FilterForLinksWithPolicyModule = require(AppChat.Components.ChatConversation.Utils.filterForLinksWithPolicy)
 local PopulateMessageWithStateModule = require(AppChat.Conversations.populateMessageWithState)
 local _ = require(Parent.AppChatNetworking)
+local PartyMessageVisibilityModule = require(AppChat.Components.ChatConversation.PartyCards.partyMessageVisibility)
+local PartyStatesInChat = require(Parent.Squads).PartyStatesInChat
+local GetFFlagEnableSocialCardsFunction = require(Parent.SharedFlags).GetFFlagEnableSocialCards
+local FFlagAppChatFilterPartyMessagesModule = require(AppChat.Flags.FFlagAppChatFilterPartyMessages)
 
 return function(p1, p2)
-	-- upvalues: GetDeepValueModule (copy), CryoModule (copy), MessageSortPredicateModule (copy), FilterForLinksWithPolicyModule (copy), PopulateMessageWithStateModule (copy)
+	-- upvalues: GetDeepValueModule (copy), CryoModule (copy), MessageSortPredicateModule (copy), FFlagAppChatFilterPartyMessagesModule (copy), GetFFlagEnableSocialCardsFunction (copy), PartyMessageVisibilityModule (copy), PartyStatesInChat (copy), FilterForLinksWithPolicyModule (copy), PopulateMessageWithStateModule (copy)
 	local Conversation = p1.conversation
 	
 	if not Conversation then
@@ -44,6 +48,10 @@ return function(p1, p2)
 	end
 	local Values = if SendingMessages then GetDeepValueModule(SendingMessages, "values") else {}
 	local SortResult = CryoModule.List.sort(CryoModule.Dictionary.values((CryoModule.Dictionary.join(GetDeepValueModule(Messages, "values"), Values))), MessageSortPredicateModule)
+	
+	if FFlagAppChatFilterPartyMessagesModule and GetFFlagEnableSocialCardsFunction() then
+		SortResult = PartyMessageVisibilityModule.filterPartyMessages(SortResult, PartyStatesInChat.FFlagPartyStatesInChat)
+	end
 	local List = {}
 	
 	for i, value in SortResult do

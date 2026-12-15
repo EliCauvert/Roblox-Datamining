@@ -26,5 +26,5 @@ return function(p1, Category, ExtraMessage, Tbl)
 		warn(`DiscoveryWarning: [{Category}] {ExtraMessage}`)
 	end
 	p1:logRobloxTelemetryCounter(config1, 1, { category = Category })
-	p1:logRobloxTelemetryEvent(config, { p1.StandardizedFields.addOsInfo }, Copy)
+	p1:logRobloxTelemetryEvent(config, { Enum.TelemetryStandardizedField.AddOsInfo }, Copy)
 end

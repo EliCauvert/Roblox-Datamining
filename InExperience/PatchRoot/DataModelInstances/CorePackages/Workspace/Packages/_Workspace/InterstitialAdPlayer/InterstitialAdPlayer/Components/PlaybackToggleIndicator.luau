@@ -1,24 +1,38 @@
-﻿local Parent = script:FindFirstAncestor("InterstitialAdPlayer").Parent
+﻿local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
+local Parent = InterstitialAdPlayer.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
+local FFlagLuaAppInterstitialAdPlayerR5Module = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlayerR5)
 local Icon = FoundationModule.Icon
 local View = FoundationModule.View
 local IconSize = FoundationModule.Enums.IconSize
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UsePreferencesFunction = FoundationModule.Hooks.usePreferences
+local XOffset: number = if FFlagLuaAppInterstitialAdPlayerR5Module then 48 else 64
+local Transparency = if FFlagLuaAppInterstitialAdPlayerR5Module then 0.25 else nil
 local config = { frequency = 4, dampingRatio = 1 }
 local config1 = { duration = 0.15, easingStyle = Enum.EasingStyle.Quad }
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UsePreferencesFunction (copy), ReactModule (copy), ReactOtterModule (copy), config (copy), config1 (copy), View (copy), Icon (copy), IconSize (copy)
+	-- upvalues: UseTokensFunction (copy), UsePreferencesFunction (copy), ReactModule (copy), ReactOtterModule (copy), FFlagLuaAppInterstitialAdPlayerR5Module (copy), config (copy), config1 (copy), View (copy), XOffset (copy), Transparency (copy), Icon (copy), IconSize (copy)
 	local UseTokensResult = UseTokensFunction()
 	local ReducedMotion = UsePreferencesFunction().reducedMotion
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(0)
+	local UseRefResult = if FFlagLuaAppInterstitialAdPlayerR5Module then ReactModule.useRef(p1.startPauseButtonShows) else nil
+	
+	if UseRefResult then
+		UseRefResult.current = p1.startPauseButtonShows
+	end
 	ReactModule.useEffect(function()
-		-- upvalues: p1 (copy), UseStateResult2 (copy), ReducedMotion (copy), ReactOtterModule (upval), config (upval), UseAnimatedBindingResult2 (copy), config1 (upval)
+		-- upvalues: p1 (copy), UseRefResult (copy), UseStateResult2 (copy), ReducedMotion (copy), ReactOtterModule (upval), config (upval), UseAnimatedBindingResult2 (copy), config1 (upval)
 		if p1.toggleCount == 0 then return end
+		if UseRefResult and UseRefResult.current then
+			UseStateResult2(false)
+			
+			return
+		end
 		UseStateResult2(true)
 		UseAnimatedBindingResult2(if ReducedMotion then ReactOtterModule.instant(1) else ReactOtterModule.spring(1, config))
 		local DelayedThread = task.delay(0.8, function()
@@ -40,20 +54,25 @@ return function(p1)
 	return if UseStateResult then ReactModule.createElement(View, {
 		tag = "position-center-center anchor-center-center",
 		ZIndex = 3,
-		Size = UDim2.fromOffset(64, 64),
+		testId = if FFlagLuaAppInterstitialAdPlayerR5Module then "interstitial-ad-player--playback-toggle" else nil,
+		Size = UDim2.fromOffset(XOffset, XOffset),
 		scale = UseAnimatedBindingResult:map(function(p2: number): number
 			return p2 * 0.25 + 0.75
 		end)
 	}, {
 		Circle = ReactModule.createElement(View, {
-			tag = "row align-x-center align-y-center size-full radius-circle clip bg-over-media-0",
+			tag = if FFlagLuaAppInterstitialAdPlayerR5Module then "row align-x-center align-y-center size-full radius-circle clip" else "row align-x-center align-y-center size-full radius-circle clip bg-over-media-0",
+			backgroundStyle = if FFlagLuaAppInterstitialAdPlayerR5Module then {
+				Color3 = UseTokensResult.Color.OverMedia.OverMedia_0.Color3,
+				Transparency = Transparency
+			} else nil,
 			GroupTransparency = UseAnimatedBindingResult:map(function(p2: number): number
 				return 1 - p2
 			end)
 		}, {
 			Glyph = ReactModule.createElement(Icon, {
 				name = if p1.isPlaying then "pause-large" else "play-large",
-				size = IconSize.Large,
+				size = if FFlagLuaAppInterstitialAdPlayerR5Module then IconSize.XLarge else IconSize.Large,
 				style = UseTokensResult.Color.Content.Emphasis
 			})
 		})

@@ -20,10 +20,9 @@ local UseCombinedUserNameModule = require(ProfileQRCode.Utils.useCombinedUserNam
 local UseAnalyticsModule = require(ProfileQRCode.Analytics.useAnalytics)
 local EventNamesModule = require(ProfileQRCode.Analytics.EventNames)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
-local FFlagProfileQrCodeDeprecateUserReduxModule = require(ProfileQRCode.Flags.FFlagProfileQrCodeDeprecateUserRedux)
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), UseStyleFunction (copy), UseLocalUserInfoModule (copy), UseCombinedUserNameModule (copy), FFlagProfileQrCodeDeprecateUserReduxModule (copy), UseAnalyticsModule (copy), ReactModule (copy), EventNamesModule (copy), View (copy), UserTile (copy), LayoutMode (copy), FoundationModule (copy), StyledTextLabel (copy), Button (copy), ButtonVariant (copy), InputSize (copy), FillBehavior (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), UseStyleFunction (copy), UseLocalUserInfoModule (copy), UseCombinedUserNameModule (copy), UseAnalyticsModule (copy), ReactModule (copy), EventNamesModule (copy), View (copy), UserTile (copy), LayoutMode (copy), FoundationModule (copy), StyledTextLabel (copy), Button (copy), ButtonVariant (copy), InputSize (copy), FillBehavior (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
 		accept = "CommonUI.Controls.Action.Accept",
@@ -33,7 +32,7 @@ return function(p1)
 	local UseStyleResult = UseStyleFunction()
 	local UseLocalUserInfoModuleResult = UseLocalUserInfoModule(p1.userId)
 	local UseCombinedUserNameModuleResult = UseCombinedUserNameModule(p1.userId)
-	local DisplayName = if UseCombinedUserNameModuleResult == "" then UseLocalUserInfoModuleResult and (UseLocalUserInfoModuleResult.displayName or UseLocalUserInfoModuleResult.username) or "" else UseCombinedUserNameModuleResult .. " @" .. (UseLocalUserInfoModuleResult.username or (if FFlagProfileQrCodeDeprecateUserReduxModule then "" else nil))
+	local DisplayName = if UseCombinedUserNameModuleResult == "" then UseLocalUserInfoModuleResult and (UseLocalUserInfoModuleResult.displayName or UseLocalUserInfoModuleResult.username) or "" else UseCombinedUserNameModuleResult .. " @" .. (UseLocalUserInfoModuleResult.username or "")
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	ReactModule.useEffect(function()

@@ -5,9 +5,8 @@ local UnifiedPurchaseTelemetryModule = require(PurchasePrompt.Events.UnifiedPurc
 function sendUnifiedPurchaseEventLog(p1)
 	-- upvalues: Default (copy), UnifiedPurchaseTelemetryModule (copy)
 	Default:logRobloxTelemetryEvent(UnifiedPurchaseTelemetryModule.UnifiedProductPurchaseFlowEvent, {
-		Default.StandardizedFields.addOsInfo,
-		Default.StandardizedFields.addSessionId,
-		"addSessionInfo"
+		Enum.TelemetryStandardizedField.AddOsInfo,
+		Enum.TelemetryStandardizedField.AddSessionInfo
 	}, p1)
 end
 

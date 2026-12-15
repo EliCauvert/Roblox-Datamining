@@ -1,1 +1,1 @@
-﻿return require(script.Parent.Parent.Parent.Parent._Index.Moments.Moments.Stores.GetDeletedMomentsStore)
+﻿return require(script.Parent.Parent.Parent.Parent._Workspace.Moments.Moments.Stores.GetDeletedMomentsStore)

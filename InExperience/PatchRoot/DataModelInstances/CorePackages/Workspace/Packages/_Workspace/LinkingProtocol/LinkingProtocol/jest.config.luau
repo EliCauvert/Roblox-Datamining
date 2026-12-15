@@ -1,7 +1,7 @@
 ﻿local JestConfigsModule = require(script.Parent.Parent.Dev.JestConfigs)
 
 return {
-	displayName = "LinkingProtocolJest3",
+	displayName = "LinkingProtocol",
 	testMatch = { "**/*.test" },
 	setupFilesAfterEnv = {
 		JestConfigsModule.setupFiles.UIBloxInitializer,

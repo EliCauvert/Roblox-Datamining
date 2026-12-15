@@ -1,13 +1,9 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
-local Parent = AppChat.Parent
-local NetworkingPresenceModule = require(AppChat.Http.NetworkingPresence)
-local Llama = require(Parent.LuaSocialLibrariesDeps).llama
+﻿local Parent = script:FindFirstAncestor("AppChat").Parent
 local UserModel = require(Parent.UserLib).Models.UserModel
 local AddUsersFunction = require(Parent.UserLib).Actions.AddUsers
-local FFlagAppChatPresenceStoreMigrationModule = require(AppChat.Flags.FFlagAppChatPresenceStoreMigration)
 
 local function extractConversationsAndUsers(List, Users)
-	-- upvalues: UserModel (copy), Llama (copy)
+	-- upvalues: UserModel (copy)
 	local Ids = {}
 	local FromDataTableResults = {}
 	
@@ -51,21 +47,18 @@ local function extractConversationsAndUsers(List, Users)
 			end
 		end
 	end
-	return Ids, FromDataTableResults, (Llama.Dictionary.keys(FromDataTableResults))
+	return Ids, FromDataTableResults
 end
 
 return function(p1)
-	-- upvalues: extractConversationsAndUsers (copy), AddUsersFunction (copy), FFlagAppChatPresenceStoreMigrationModule (copy), NetworkingPresenceModule (copy)
+	-- upvalues: extractConversationsAndUsers (copy), AddUsersFunction (copy)
 	return function(p2)
-		-- upvalues: p1 (copy), extractConversationsAndUsers (upval), AddUsersFunction (upval), FFlagAppChatPresenceStoreMigrationModule (upval), NetworkingPresenceModule (upval)
-		if not p1 then return end
-		local _, ExtractConversationsAndUsersResult2, ExtractConversationsAndUsersResult3 = extractConversationsAndUsers(p1, p2:getState().Users or {})
-		p2:dispatch(AddUsersFunction(ExtractConversationsAndUsersResult2))
-		
-		if not FFlagAppChatPresenceStoreMigrationModule then
-			p2:dispatch(NetworkingPresenceModule.GetPresencesFromUserIds.API(ExtractConversationsAndUsersResult3)):catch(function(Err)
-				warn("NetworkingPresence failure in processConversations, Status: " .. tostring(Err))
-			end)
+		-- upvalues: p1 (copy), extractConversationsAndUsers (upval), AddUsersFunction (upval)
+		if p1 then
+			local _, ExtractConversationsAndUsersResult2 = extractConversationsAndUsers(p1, p2:getState().Users or {})
+			p2:dispatch(AddUsersFunction(ExtractConversationsAndUsersResult2))
+			
+			return
 		end
 	end
 end

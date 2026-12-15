@@ -26,9 +26,10 @@ local FFlagShowSwitchServerButton = SharedFlagsModule.FFlagShowSwitchServerButto
 local FFlagSideSheetOpenPeoplePage = SharedFlagsModule.FFlagSideSheetOpenPeoplePage
 local FFlagPeopleListButtonOverflowModule = require(Parent.Flags.FFlagPeopleListButtonOverflow)
 local GetFFlagAddPeoplePageCardLayoutFunction = PeopleServiceModule.getService("Flags").GetFFlagAddPeoplePageCardLayout
+local IsSideSheetEnabledModule1 = require(Parent.Flags.FFlagPeopleTabSkipSwitchServerInSideSheet) and IsSideSheetEnabledModule
 
 return function(p1)
-	-- upvalues: GetFFlagAddPeoplePageCardLayoutFunction (copy), UseGetPeopleServiceModule (copy), ReactModule (copy), PeopleServiceModule (copy), UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), FFlagPeopleListButtonOverflowModule (copy), UsePeopleWindowWidthModule (copy), IsPeoplePageCompactModule (copy), GameSettings (copy), UseScrollingFrameStoreModule (copy), PeopleCardsModule (copy), FFlagSideSheetOpenPeoplePage (copy), PeopleListModule (copy), FFlagShowSwitchServerButton (copy), View (copy), IsSideSheetEnabledModule (copy), MenuButtonsWrapperModule (copy), CoreButtonRowModule (copy), ConstantsModule (copy), SwitchServerTelemetry (copy), TitleBarModule (copy), SwitchServerConfirmation (copy), PeoplePageLayoutContextModule (copy)
+	-- upvalues: GetFFlagAddPeoplePageCardLayoutFunction (copy), UseGetPeopleServiceModule (copy), ReactModule (copy), PeopleServiceModule (copy), UseDeviceOrientationFunction (copy), RobloxAppEnumsModule (copy), FFlagPeopleListButtonOverflowModule (copy), UsePeopleWindowWidthModule (copy), IsPeoplePageCompactModule (copy), GameSettings (copy), UseScrollingFrameStoreModule (copy), PeopleCardsModule (copy), FFlagSideSheetOpenPeoplePage (copy), PeopleListModule (copy), FFlagShowSwitchServerButton (copy), IsSideSheetEnabledModule1 (copy), View (copy), IsSideSheetEnabledModule (copy), MenuButtonsWrapperModule (copy), CoreButtonRowModule (copy), ConstantsModule (copy), SwitchServerTelemetry (copy), TitleBarModule (copy), SwitchServerConfirmation (copy), PeoplePageLayoutContextModule (copy)
 	local PeopleAnalyticsManager = if GetFFlagAddPeoplePageCardLayoutFunction() then UseGetPeopleServiceModule("PeopleAnalyticsManager") else nil
 	local PeopleBlockingModalManager = nil
 	PeopleBlockingModalManager = if GetFFlagAddPeoplePageCardLayoutFunction() then UseGetPeopleServiceModule("PeopleBlockingModalManager") else ReactModule.useMemo(function()
@@ -90,7 +91,7 @@ return function(p1)
 	local v2 = nil
 	local Callback1 = nil
 	
-	if FFlagShowSwitchServerButton then
+	if FFlagShowSwitchServerButton and not IsSideSheetEnabledModule1 then
 		v2, Callback1 = ReactModule.useState(false)
 	end
 	local Element1 = ReactModule.createElement(View, {
@@ -110,7 +111,7 @@ return function(p1)
 			CoreButtonRow = ReactModule.createElement(CoreButtonRowModule, {
 				chromeEnabled = p1.chromeEnabled,
 				LayoutOrder = if GetFFlagAddPeoplePageCardLayoutFunction() then 1 else nil,
-				buttonActivatedTable = if FFlagShowSwitchServerButton then {
+				buttonActivatedTable = if FFlagShowSwitchServerButton and not IsSideSheetEnabledModule1 then {
 					[ConstantsModule.PEOPLEPAGE.BUTTON_ACTIVATED_TABLE_KEYS.SWITCH_SERVER] = function()
 						-- upvalues: SwitchServerTelemetry (upval), Callback1 (ref)
 						SwitchServerTelemetry.sendSwitchServerButtonActions({ event_type = "click" })
@@ -124,7 +125,7 @@ return function(p1)
 			scrollingFrameStore = if p1.scrollingFrame then UseScrollingFrameStoreModuleResult else nil
 		}) else nil,
 		BlockingModalManager = ReactModule.createElement(UseMemoResult),
-		SwitchServerConfirmation = if FFlagShowSwitchServerButton and v2 then ReactModule.createElement(SwitchServerConfirmation, { setSwitchServerConfirmationOpen = Callback1 }) else nil
+		SwitchServerConfirmation = if FFlagShowSwitchServerButton and (not IsSideSheetEnabledModule1 and v2) then ReactModule.createElement(SwitchServerConfirmation, { setSwitchServerConfirmationOpen = Callback1 }) else nil
 	})
 	
 	return if FFlagPeopleListButtonOverflowModule then ReactModule.createElement(PeoplePageLayoutContextModule.Provider, { value = UseMemoResult1 }, { Page = Element1 }) else Element1

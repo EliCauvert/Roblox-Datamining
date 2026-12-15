@@ -5,7 +5,6 @@
 	SduiAttributionRow = require(script.Components.SduiAttributionRow),
 	SduiActionBar = require(script.Components.SduiActionBar),
 	SduiDetailsPageImageHeader = require(script.Components.SduiDetailsPageImageHeader),
-	SduiChip = require(script.Components.SduiChip),
 	SduiDualActionChip = require(script.Components.SduiDualActionChip),
 	SduiExpandableText = require(script.Components.SduiExpandableText),
 	SduiInfoTable = require(script.Components.SduiInfoTable),
@@ -34,6 +33,5 @@
 	getSduiContentReactionVerticalRegistry = require(script.Actions.getSduiContentReactionVerticalRegistry),
 	registerSharedUiComponents = require(script.Components.registerSharedUiComponents),
 	useCollectionAnalyticsContext = require(script.Components.useCollectionAnalyticsContext),
-	SduiFeedContext = require(script.Components.SduiFeedContext),
 	reportPromptDismiss = require(script.Actions.reportPromptDismiss)
 }

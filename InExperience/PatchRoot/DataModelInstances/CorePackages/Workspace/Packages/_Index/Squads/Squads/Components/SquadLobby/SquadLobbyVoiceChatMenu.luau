@@ -12,12 +12,10 @@ local CryoModule = require(Parent.Cryo)
 local Flags = Squads.Flags
 local ContextualSlider = UIBloxModule.App.Slider.ContextualSlider
 local CrossExperienceVoiceManager = CrossExperienceVoiceModule.CrossExperienceVoiceManager
-local PresenceType = DependenciesModule.RoduxPresence.Enums.PresenceType
 local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local Images = UIBloxModule.App.ImageSet.Images
 local UseEnableAudioFocusToggleFunction = CrossExperienceVoiceModule.Hooks.useEnableAudioFocusToggle
 local UseIsVoiceFocusedFunction = CrossExperienceVoiceModule.Hooks.useIsVoiceFocused
-local UseSelectorFunction = DependenciesModule.Hooks.useSelector
 local UseTokensFunction = Foundation.Hooks.useTokens
 local UseLocalizationFunction = DependenciesModule.Hooks.useLocalization
 local SquadExternalContractContext = require(Parent.SquadsCore.SquadExternalContractProvider).SquadExternalContractContext
@@ -25,9 +23,8 @@ local UseCurrentSquadParentChannelIdFunction = require(Parent.SquadsCore.Hooks).
 local FFlagSquadVoiceMenuFoundationRefactorModule = require(Flags.FFlagSquadVoiceMenuFoundationRefactor)
 local FFlagSquadsEnableFoundationTestIdsModule = require(Flags.FFlagSquadsEnableFoundationTestIds)
 local FFlagEnablePartyVoiceChangersInLua = require(Parent.SharedFlags).FFlagEnablePartyVoiceChangersInLua
-local FFlagSquadsPresenceStoreMigration = require(Parent.SquadsCore.Flags).FFlagSquadsPresenceStoreMigration
-local UseGetPresenceByUserId = if FFlagSquadsPresenceStoreMigration then require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId else nil
-local PresenceType1 = if FFlagSquadsPresenceStoreMigration then require(Parent.DataHydration).Presence.PresenceEnums.PresenceType else nil
+local UseGetPresenceByUserIdFunction = require(Parent.FriendsCommon).Hooks.useGetPresenceByUserId
+local PresenceType = require(Parent.DataHydration).Presence.PresenceEnums.PresenceType
 local ComponentAssetsCircle24Stroke1 = Images["component_assets/circle_24_stroke_1"]
 local ComponentAssetsCircle16 = Images["component_assets/circle_16"]
 local config = {
@@ -36,7 +33,7 @@ local config = {
 	openSquadVoiceChangers = function() end
 }
 
-local function v26(Frame: Frame)
+local function v23(Frame: Frame)
 	-- upvalues: UseTokensFunction (copy), React (copy), Foundation (copy), FFlagSquadVoiceMenuFoundationRefactorModule (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), ContextualSlider (copy)
 	local UseTokensResult = UseTokensFunction()
 	
@@ -92,7 +89,7 @@ local function v26(Frame: Frame)
 	})
 end
 
-local function v27(Frame: Frame)
+local function v24(Frame: Frame)
 	-- upvalues: UseTokensFunction (copy), React (copy), Foundation (copy), FFlagSquadVoiceMenuFoundationRefactorModule (copy), ImageSetLabel (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), ComponentAssetsCircle24Stroke1 (copy), ComponentAssetsCircle16 (copy)
 	local UseTokensResult = UseTokensFunction()
 	local EmphasisColor3 = UseTokensResult.Color.Content.Emphasis.Color3
@@ -181,27 +178,24 @@ local function v27(Frame: Frame)
 end
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), UseLocalUserIdFunction (copy), UseIsVoiceFocusedFunction (copy), UseEnableAudioFocusToggleFunction (copy), React (copy), SquadExternalContractContext (copy), FFlagSquadsPresenceStoreMigration (copy), UseGetPresenceByUserId (copy), UseSelectorFunction (copy), PresenceType1 (copy), PresenceType (copy), UseCurrentSquadParentChannelIdFunction (copy), CrossExperienceVoiceManager (copy), PartyVoiceVolumeEngineFeature (copy), GameSettings (copy), UseLocalizationFunction (copy), Foundation (copy), FFlagSquadVoiceMenuFoundationRefactorModule (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), v26 (copy), v27 (copy), Images (copy), FFlagEnablePartyVoiceChangersInLua (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), UseLocalUserIdFunction (copy), UseIsVoiceFocusedFunction (copy), UseEnableAudioFocusToggleFunction (copy), React (copy), SquadExternalContractContext (copy), UseGetPresenceByUserIdFunction (copy), PresenceType (copy), UseCurrentSquadParentChannelIdFunction (copy), CrossExperienceVoiceManager (copy), PartyVoiceVolumeEngineFeature (copy), GameSettings (copy), UseLocalizationFunction (copy), Foundation (copy), FFlagSquadVoiceMenuFoundationRefactorModule (copy), FFlagSquadsEnableFoundationTestIdsModule (copy), v23 (copy), v24 (copy), Images (copy), FFlagEnablePartyVoiceChangersInLua (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseIsVoiceFocusedResult = UseIsVoiceFocusedFunction()
 	local UseEnableAudioFocusToggleResult = UseEnableAudioFocusToggleFunction()
-	local UseResult = React.useCallback(function(p2)
-		-- upvalues: UseLocalUserIdResult (copy)
-		return p2.Squad.Presence.byUserId[tostring(UseLocalUserIdResult)]
-	end, { UseLocalUserIdResult })
-	local UseGetPresenceByUserIdResult = if FFlagSquadsPresenceStoreMigration then UseGetPresenceByUserId((tostring(UseLocalUserIdResult))) else UseSelectorFunction(UseResult)
+	local UseContextResult = React.useContext(SquadExternalContractContext)
+	local UseGetPresenceByUserIdResult = UseGetPresenceByUserIdFunction((tostring(UseLocalUserIdResult)))
 	local UseMemoResult = React.useMemo(function(): boolean
-		-- upvalues: UseGetPresenceByUserIdResult (copy), FFlagSquadsPresenceStoreMigration (upval), PresenceType1 (upval), PresenceType (upval)
-		return UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.userPresenceType == (if FFlagSquadsPresenceStoreMigration then PresenceType1.InGame else PresenceType.InGame)
+		-- upvalues: UseGetPresenceByUserIdResult (copy), PresenceType (upval)
+		return UseGetPresenceByUserIdResult and UseGetPresenceByUserIdResult.userPresenceType == PresenceType.InGame
 	end, { UseGetPresenceByUserIdResult })
 	local UseMemoResult1 = React.useMemo(function()
 		-- upvalues: UseGetPresenceByUserIdResult (copy), UseMemoResult (copy)
 		return if UseGetPresenceByUserIdResult and UseMemoResult then UseGetPresenceByUserIdResult.lastLocation else nil
 	end, { UseGetPresenceByUserIdResult, UseMemoResult })
-	local UseParentChannelTitleSelectorResult = React.useContext(SquadExternalContractContext).useParentChannelTitleSelector(UseCurrentSquadParentChannelIdFunction() or "")
-	local UseResult1 = React.useCallback(function()
+	local UseParentChannelTitleSelectorResult = UseContextResult.useParentChannelTitleSelector(UseCurrentSquadParentChannelIdFunction() or "")
+	local UseResult = React.useCallback(function()
 		-- upvalues: CrossExperienceVoiceManager (upval)
 		CrossExperienceVoiceManager.default:toggleAudioFocus()
 	end, {})
@@ -219,18 +213,18 @@ return function(p1)
 	})
 	local PartyLabelText = if UseMemoResult2_1 then UseLocalizationResult.partyLabelText else UseLocalizationResult.partyVolumeLabelText
 	local ExperienceLabelText = if PartyVoiceVolumeEngineFeature then UseLocalizationResult.experienceLabelText else UseLocalizationResult.volumeLabelText
-	local UseResult11 = React.useCallback(function()
-		-- upvalues: UseIsVoiceFocusedResult (copy), UseResult1 (copy)
+	local UseResult1 = React.useCallback(function()
+		-- upvalues: UseIsVoiceFocusedResult (copy), UseResult (copy)
 		if not UseIsVoiceFocusedResult then
-			UseResult1()
+			UseResult()
 		end
-	end, { UseIsVoiceFocusedResult, UseResult1 })
+	end, { UseIsVoiceFocusedResult, UseResult })
 	local UseResult2 = React.useCallback(function()
-		-- upvalues: UseIsVoiceFocusedResult (copy), UseResult1 (copy)
+		-- upvalues: UseIsVoiceFocusedResult (copy), UseResult (copy)
 		if UseIsVoiceFocusedResult then
-			UseResult1()
+			UseResult()
 		end
-	end, { UseIsVoiceFocusedResult, UseResult1 })
+	end, { UseIsVoiceFocusedResult, UseResult })
 	local UseResult3 = React.useCallback(function()
 		-- upvalues: JoinResult (copy)
 		if JoinResult.openSquadVoiceChangers then
@@ -283,7 +277,7 @@ return function(p1)
 				Text = UseLocalizationResult.volumeLabelText,
 				testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-voice-chat-menu--volume-label" else nil
 			}),
-			PartySliderGroup = PartyVoiceVolumeEngineFeature and React.createElement(v26, {
+			PartySliderGroup = PartyVoiceVolumeEngineFeature and React.createElement(v23, {
 				LayoutOrder = 2,
 				labelText = PartyLabelText,
 				sliderValue = UseStateResult,
@@ -294,7 +288,7 @@ return function(p1)
 					UseStateResult2(PartyVoiceVolume)
 				end
 			}),
-			ExperienceSliderGroup = UseMemoResult2 and React.createElement(v26, {
+			ExperienceSliderGroup = UseMemoResult2 and React.createElement(v23, {
 				LayoutOrder = 3,
 				labelText = ExperienceLabelText,
 				sliderValue = UseStateResult1,
@@ -346,15 +340,15 @@ return function(p1)
 				Text = UseLocalizationResult.voiceChatsLabelText,
 				testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-voice-chat-menu--voice-chats-label" else nil
 			}),
-			PartySelector = React.createElement(v27, {
+			PartySelector = React.createElement(v24, {
 				LayoutOrder = 2,
 				icon = Images["icons/menu/platformChatOff"],
 				labelText = UseParentChannelTitleSelectorResult or "",
 				isSelected = UseIsVoiceFocusedResult,
-				onActivated = UseResult11,
+				onActivated = UseResult1,
 				testId = if FFlagSquadsEnableFoundationTestIdsModule then "--social-squad-voice-chat-menu--party-voice-selector" else nil
 			}),
-			ExperienceSelector = React.createElement(v27, {
+			ExperienceSelector = React.createElement(v24, {
 				LayoutOrder = 3,
 				icon = Images["icons/menu/publicChatOff"],
 				labelText = UseMemoResult1 or "",

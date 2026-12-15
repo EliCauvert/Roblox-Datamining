@@ -34,7 +34,6 @@ local _Color3 = Color3.new(1, 1, 1)
 local FFlagProfileQRCodeFixFocusNavigationModule = require(ProfileQRCode.Flags.FFlagProfileQRCodeFixFocusNavigation)
 local FFlagProfileQRCodeGamepadBackFixModule = require(ProfileQRCode.Flags.FFlagProfileQRCodeGamepadBackFix)
 local FFlagQRCodeCopyUpdates = require(Parent.SharedFlags).FFlagQRCodeCopyUpdates
-local FFlagQRCodePageVisualRefresh = require(Parent.SharedFlags).FFlagQRCodePageVisualRefresh
 local FStringCanAccessTrustedContactsAmpFeature = require(Parent.SharedFlags).FStringCanAccessTrustedContactsAmpFeature
 local FFlagTCPolicyCheckRedirect = require(Parent.SharedFlags).FFlagTCPolicyCheckRedirect
 local FStringIsUserInTcEligibleCountryAmpFeature = require(Parent.SharedFlags).FStringIsUserInTcEligibleCountryAmpFeature
@@ -43,7 +42,7 @@ local AmpApiProvider = require(Parent.AmpUpsell).AmpApiProvider
 local AmpEnums = require(Parent.AmpUpsell).AmpEnums
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), UseAppPolicyFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), FFlagProfileQRCodeFixFocusNavigationModule (copy), UseIsWideModeFunction (copy), UseStyleFunction (copy), UseLastInputModeFunction (copy), UseFocusGuiObjectFunction (copy), FFlagProfileQRCodeGamepadBackFixModule (copy), UseCloseWithBackButtonFunction (copy), UseProfileShareLinkFunction (copy), Contexts (copy), ProfileSharePolicyEnum (copy), Images (copy), FFlagQRCodeCopyUpdates (copy), FFlagTCPolicyCheckRedirect (copy), FStringIsUserInTcEligibleCountryAmpFeature (copy), FStringCanAccessTrustedContactsAmpFeature (copy), AmpApiProvider (copy), FStringCanAccessTrustedContactsAmpNameSpace (copy), AmpEnums (copy), FFlagQRCodePageVisualRefresh (copy), FoundationModule (copy), ProfileQRCodeTopElementsModule (copy), VerticalScrollView (copy), _Color3 (copy), QRCodeViewModule (copy), StyledTextLabel (copy), InputLabel (copy), InputLabelSize (copy), Button (copy), ButtonType (copy), StandardButtonSize (copy)
+	-- upvalues: UseDispatchFunction (copy), UseAppPolicyFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), ReactModule (copy), AppPage (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), FFlagProfileQRCodeFixFocusNavigationModule (copy), UseIsWideModeFunction (copy), UseStyleFunction (copy), UseLastInputModeFunction (copy), UseFocusGuiObjectFunction (copy), FFlagProfileQRCodeGamepadBackFixModule (copy), UseCloseWithBackButtonFunction (copy), UseProfileShareLinkFunction (copy), Contexts (copy), ProfileSharePolicyEnum (copy), Images (copy), FFlagQRCodeCopyUpdates (copy), FFlagTCPolicyCheckRedirect (copy), FStringIsUserInTcEligibleCountryAmpFeature (copy), FStringCanAccessTrustedContactsAmpFeature (copy), AmpApiProvider (copy), FStringCanAccessTrustedContactsAmpNameSpace (copy), AmpEnums (copy), FoundationModule (copy), ProfileQRCodeTopElementsModule (copy), VerticalScrollView (copy), _Color3 (copy), QRCodeViewModule (copy), StyledTextLabel (copy), InputLabel (copy), InputLabelSize (copy), Button (copy), ButtonType (copy), StandardButtonSize (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseAppPolicyResult = UseAppPolicyFunction(function(p2)
 		return p2.getWebViewSupport()
@@ -116,7 +115,7 @@ return function(p1)
 		Size = UDim2.fromScale(1, 1),
 		ref = UseCloseWithBackButtonResult
 	}, {
-		WidePanel = if FFlagQRCodePageVisualRefresh and UseIsWideModeResult then ReactModule.createElement(FoundationModule.View, {
+		WidePanel = if UseIsWideModeResult then ReactModule.createElement(FoundationModule.View, {
 			tag = "bg-over-media-100",
 			ZIndex = 0,
 			Size = UDim2.fromScale(0.6, 1)
@@ -136,7 +135,7 @@ return function(p1)
 			GradientBackground = ReactModule.createElement("Frame", {
 				AutomaticSize = Enum.AutomaticSize.Y,
 				BackgroundColor3 = _Color3,
-				BackgroundTransparency = if UseIsWideModeResult and not FFlagQRCodePageVisualRefresh then 0.7 else 1,
+				BackgroundTransparency = 1,
 				Position = UDim2.fromScale(0, 0),
 				Size = if UseIsWideModeResult then UDim2.fromScale(0.6, 1) else UDim2.fromScale(1, 1),
 				BorderSizePixel = 0,

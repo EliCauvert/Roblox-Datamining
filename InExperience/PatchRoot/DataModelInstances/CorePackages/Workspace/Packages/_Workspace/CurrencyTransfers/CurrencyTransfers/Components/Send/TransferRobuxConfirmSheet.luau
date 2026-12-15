@@ -1,5 +1,6 @@
 ﻿local CurrencyTransfers = script:FindFirstAncestor("CurrencyTransfers")
 local Parent = CurrencyTransfers.Parent
+local LocalizationService = game:GetService("LocalizationService")
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -23,10 +24,13 @@ local SetTransferPromptStateModule = require(CurrencyTransfers.Actions.Send.setT
 local ProcessTransferModule = require(CurrencyTransfers.Actions.Send.processTransfer)
 local PromptStateModule = require(CurrencyTransfers.Enums.PromptState)
 local TransferOriginationModule = require(CurrencyTransfers.Enums.TransferOrigination)
+local TransferBenefitSourceModule = require(CurrencyTransfers.Enums.TransferBenefitSource)
 local CurrencyTransferTelemetryModule = require(CurrencyTransfers.Events.CurrencyTransferTelemetry)
 local RobuxTransferFlowEventNameModule = require(CurrencyTransfers.Enums.RobuxTransferFlowEventName)
 local LogCurrencyTransferCounterModule = require(CurrencyTransfers.Utils.logCurrencyTransferCounter)
 local LogRobuxTransferFlowEventModule = require(CurrencyTransfers.Utils.logRobuxTransferFlowEvent)
+local FormatNumberModule = require(CurrencyTransfers.Utils.formatNumber)
+local FFlagShowRemainingTransfersForNonPlusModule = require(CurrencyTransfers.Flags.FFlagShowRemainingTransfersForNonPlus)
 local GetFFlagCurrencyTransferFlowUIImprovementFixModule = require(CurrencyTransfers.Flags.GetFFlagCurrencyTransferFlowUIImprovementFix)
 local GetFIntCurrencyTransferDeveloperCommissionRateModule = require(CurrencyTransfers.Flags.GetFIntCurrencyTransferDeveloperCommissionRate)
 local GetFIntCurrencyTransferPlatformFeeRateModule = require(CurrencyTransfers.Flags.GetFIntCurrencyTransferPlatformFeeRate)
@@ -34,7 +38,7 @@ local GetFFlagCurrencyTransferFocusNavigationModule = require(CurrencyTransfers.
 local UseTransferSheetFocusModule = require(CurrencyTransfers.Hooks.useTransferSheetFocus)
 
 return function(_)
-	-- upvalues: UseLocalizationFunction (copy), TransferLocalizationKeysModule (copy), UseTransferStoreModule (copy), ReactModule (copy), LogCurrencyTransferCounterModule (copy), CurrencyTransferTelemetryModule (copy), SharedFlagsModule (copy), LogRobuxTransferFlowEventModule (copy), RobuxTransferFlowEventNameModule (copy), SignalsReactModule (copy), TransferOriginationModule (copy), GetFFlagCurrencyTransferFocusNavigationModule (copy), UseTransferSheetFocusModule (copy), GetFFlagCurrencyTransferFlowUIImprovementFixModule (copy), GetFIntCurrencyTransferDeveloperCommissionRateModule (copy), GetFIntCurrencyTransferPlatformFeeRateModule (copy), Sheet (copy), TransferRobuxHeaderModule (copy), View (copy), TransferProfileThumbnailModule (copy), Text (copy), GetIconRichTextFunction (copy), Enums (copy), IconVariant (copy), RobuxTextModule (copy), Button (copy), SetTransferPromptStateModule (copy), PromptStateModule (copy), ProcessTransferModule (copy), ButtonVariant (copy), FillBehavior (copy), FoundationModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), TransferLocalizationKeysModule (copy), UseTransferStoreModule (copy), ReactModule (copy), LogCurrencyTransferCounterModule (copy), CurrencyTransferTelemetryModule (copy), SharedFlagsModule (copy), LogRobuxTransferFlowEventModule (copy), RobuxTransferFlowEventNameModule (copy), SignalsReactModule (copy), TransferOriginationModule (copy), FFlagShowRemainingTransfersForNonPlusModule (copy), TransferBenefitSourceModule (copy), FormatNumberModule (copy), LocalizationService (copy), GetFFlagCurrencyTransferFocusNavigationModule (copy), UseTransferSheetFocusModule (copy), GetFFlagCurrencyTransferFlowUIImprovementFixModule (copy), GetFIntCurrencyTransferDeveloperCommissionRateModule (copy), GetFIntCurrencyTransferPlatformFeeRateModule (copy), Sheet (copy), TransferRobuxHeaderModule (copy), View (copy), TransferProfileThumbnailModule (copy), Text (copy), GetIconRichTextFunction (copy), Enums (copy), IconVariant (copy), RobuxTextModule (copy), Button (copy), SetTransferPromptStateModule (copy), PromptStateModule (copy), ProcessTransferModule (copy), ButtonVariant (copy), FillBehavior (copy), FoundationModule (copy)
 	local UseLocalizationResult = UseLocalizationFunction(TransferLocalizationKeysModule.Presets.TransferRobuxConfirmSheet)
 	local UseTransferStoreModuleResult = UseTransferStoreModule()
 	ReactModule.useEffect(function()
@@ -51,6 +55,17 @@ return function(_)
 	local UserRelationshipDetail = UseTransferStoreModuleResult.getUserRelationshipDetail(false)
 	local Recipient = UseTransferStoreModuleResult.getRecipient(false)
 	local IsTransferOriginationMatch = UseTransferStoreModuleResult.getTransferOrigination(false) == TransferOriginationModule.InExperience
+	local UseSignalStateResult2 = if FFlagShowRemainingTransfersForNonPlusModule then SignalsReactModule.useSignalState(UseTransferStoreModuleResult.getTransferBenefitSource) else nil
+	local UseSignalStateResult3 = if FFlagShowRemainingTransfersForNonPlusModule then SignalsReactModule.useSignalState(UseTransferStoreModuleResult.getNumFreeTransfersRemaining) else nil
+	local HasUseSignalStateResult: boolean = FFlagShowRemainingTransfersForNonPlusModule and (IsTransferOriginationMatch and (UseSignalStateResult2 == TransferBenefitSourceModule.Free and UseSignalStateResult3 ~= nil))
+	local FormatNumberModuleResult = if HasUseSignalStateResult and UseSignalStateResult3 ~= 1 then FormatNumberModule(LocalizationService.RobloxLocaleId, UseSignalStateResult3) else nil
+	local UseLocalizationResult1 = UseLocalizationFunction({
+		AgeEstimationFreeTransfersRemaining = if HasUseSignalStateResult and FormatNumberModuleResult ~= nil and UseSignalStateResult3 ~= 1 then {
+			"Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining",
+			numFreeTransfersRemaining = FormatNumberModuleResult
+		} else nil,
+		AgeEstimationFreeTransfersRemainingSingular = if HasUseSignalStateResult and UseSignalStateResult3 == 1 then "Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular" else nil
+	})
 	local TriggerOnClose = UseTransferStoreModuleResult.triggerOnClose
 	local Ref = nil
 	local Ref1 = nil
@@ -268,7 +283,7 @@ return function(_)
 				Disclaimer = ReactModule.createElement(FoundationModule.Text, {
 					tag = "wrap size-full-0 auto-y text-caption-small text-wrap text-align-x-left",
 					LayoutOrder = 2,
-					Text = UseLocalizationResult.AgeEstimationDisclaimer
+					Text = if HasUseSignalStateResult then if UseSignalStateResult3 == 1 then UseLocalizationResult1.AgeEstimationFreeTransfersRemainingSingular else UseLocalizationResult1.AgeEstimationFreeTransfersRemaining else UseLocalizationResult.AgeEstimationDisclaimer
 				})
 			})
 		})

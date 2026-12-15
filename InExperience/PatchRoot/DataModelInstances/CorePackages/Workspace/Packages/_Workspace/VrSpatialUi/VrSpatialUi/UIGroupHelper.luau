@@ -8,7 +8,6 @@ local _ = require(VrSpatialUi.DragBar)
 local UIGroupStateModule = require(VrSpatialUi.UIGroupState)
 local PanelManagedAnimatableModule = require(VrSpatialUi.PanelManagedAnimatable)
 local FFlagEnableSpatialUIBottomBarFixPlaceFilterModule = require(VrSpatialUi.Flags.FFlagEnableSpatialUIBottomBarFixPlaceFilter)
-local FFlagSpatialUIHiddenPanelRaycastFixModule = require(VrSpatialUi.Flags.FFlagSpatialUIHiddenPanelRaycastFix)
 local InExperienceUIVRIXP = require(Parent.SharedExperimentDefinition).InExperienceUIVRIXP
 local SpatialUIEnableCameraCacheFix = game:DefineFastFlag("SpatialUIEnableCameraCacheFix", false)
 local Radians = math.rad((game:DefineFastInt("SpatialUIRepositionDeviationAngle", 10)))
@@ -163,7 +162,7 @@ function UIGroupHelper:applyGroupPanelsEnabled(UIGroupTypeForPanel, p1, p2)
 end
 
 function UIGroupHelper:updateAllElements(p1, p2)
-	-- upvalues: UIGroupStateModule (copy), ConstantsModule (copy), FFlagSpatialUIHiddenPanelRaycastFixModule (copy), FFlagEnableSpatialUIBottomBarFixPlaceFilterModule (copy), PanelManagedAnimatableModule (copy)
+	-- upvalues: UIGroupStateModule (copy), ConstantsModule (copy), FFlagEnableSpatialUIBottomBarFixPlaceFilterModule (copy), PanelManagedAnimatableModule (copy)
 	local IsTopBarVisible = self:isTopBarVisible()
 	
 	if IsTopBarVisible then
@@ -176,7 +175,7 @@ function UIGroupHelper:updateAllElements(p1, p2)
 	end
 	self:updateAllDragBar(p1, p2)
 	visitAllPanels(p1, function(BottomBar, p3)
-		-- upvalues: ConstantsModule (upval), IsTopBarVisible (copy), FFlagSpatialUIHiddenPanelRaycastFixModule (upval), self (copy), p1 (copy), FFlagEnableSpatialUIBottomBarFixPlaceFilterModule (upval), UIGroupStateModule (upval), PanelManagedAnimatableModule (upval)
+		-- upvalues: ConstantsModule (upval), IsTopBarVisible (copy), self (copy), p1 (copy), FFlagEnableSpatialUIBottomBarFixPlaceFilterModule (upval), UIGroupStateModule (upval), PanelManagedAnimatableModule (upval)
 		local IsBottomBarMatch = BottomBar == ConstantsModule.PanelType.BottomBar
 		
 		if not IsTopBarVisible then
@@ -207,7 +206,7 @@ function UIGroupHelper:updateAllElements(p1, p2)
 				setPanelParent(p3, nil)
 			end
 			return
-		elseif FFlagSpatialUIHiddenPanelRaycastFixModule and not self:isGroupVisibleForPanel(BottomBar, p1) then
+		elseif not self:isGroupVisibleForPanel(BottomBar, p1) then
 			setPanelVisibleState(p3, BottomBar, false)
 			
 			return
@@ -224,24 +223,20 @@ function UIGroupHelper:updateAllElements(p1, p2)
 end
 
 function UIGroupHelper:connectPanelVisibility(p1, p2, p3, p4)
-	-- upvalues: FFlagSpatialUIHiddenPanelRaycastFixModule (copy)
 	if isTempPanel(p1) then return end
 	self:disconnectPanelVisibility(p1, p3, p4)
 	local UIGroupTypeForPanel = getUIGroupTypeForPanel(p3, p1)
 	
-	if not UIGroupTypeForPanel then return end
-	self.uiGroupVisibilityMap[UIGroupTypeForPanel] = connect(p2, function()
-		-- upvalues: self (copy), p1 (copy), p3 (copy), p4 (copy), FFlagSpatialUIHiddenPanelRaycastFixModule (upval), UIGroupTypeForPanel (copy)
-		self:updateDragBar(p1, p3, p4)
-		
-		if FFlagSpatialUIHiddenPanelRaycastFixModule then
+	if UIGroupTypeForPanel then
+		self.uiGroupVisibilityMap[UIGroupTypeForPanel] = connect(p2, function()
+			-- upvalues: self (copy), p1 (copy), p3 (copy), p4 (copy), UIGroupTypeForPanel (copy)
+			self:updateDragBar(p1, p3, p4)
 			self:applyGroupPanelsEnabled(UIGroupTypeForPanel, p3)
-		end
-	end)
-	self:updateDragBar(p1, p3, p4)
-	
-	if FFlagSpatialUIHiddenPanelRaycastFixModule then
+		end)
+		self:updateDragBar(p1, p3, p4)
 		self:applyGroupPanelsEnabled(UIGroupTypeForPanel, p3, true)
+		
+		return
 	end
 end
 

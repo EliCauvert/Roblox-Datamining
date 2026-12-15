@@ -55,6 +55,9 @@ local ShouldShowU13ChatOptInForConversationModule = require(AppChat.Utils.should
 local FFlagAppChatEnableU13ChatOptIn = require(Parent.SharedFlags).FFlagAppChatEnableU13ChatOptIn
 local FFlagFriendsChatEnableConversationConsent = require(Parent.SharedFlags).FFlagFriendsChatEnableConversationConsent
 local FFlagAppChatUseUserProfileHydrationModule = require(AppChat.Flags.FFlagAppChatUseUserProfileHydration)
+local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
+local FFlagAppChatUseSignalsForParticipantMetadataModule = require(AppChat.Flags.FFlagAppChatUseSignalsForParticipantMetadata)
+local UseParticipantMetadataModule = if FFlagAppChatUseSignalsForParticipantMetadataModule then require(AppChat.Hooks.useParticipantMetadata) else nil
 local UseProfileNameModule = require(AppChat.Hooks.useProfileName)
 local DataStatus = require(Parent.DataHydration).DataStatus
 local AppChatGroupOsaViewDetailsUrl = game:DefineFastString("AppChatGroupOsaViewDetailsUrl", "https://en.help.roblox.com/hc/en-us/articles/360000432483-Party-chat-In-App")
@@ -82,7 +85,7 @@ local function _(p1, p2)
 end
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config1 (copy), FFlagAppChatEnableU13ChatOptIn (copy), OsaContextCard (copy), UseDispatchFunction (copy), UseStoreFunction (copy), UseLocalUserIdFunction (copy), UseTokensFunction (copy), UseAppPolicyModule (copy), ReactModule (copy), IsPlaceIdAbove (copy), LinkBehavior (copy), UseEffectFunction (copy), UseTelemetryModule (copy), AppTelemetryLayerModule (copy), ConversationListOverlayTelemetryModule (copy), SquadExternalContractContext (copy), UseGetConversationFromIdModule (copy), config (copy), ShouldShowU13ChatOptInForConversationModule (copy), ConstantsModule (copy), FFlagFriendsChatEnableConversationConsent (copy), APIFunction (copy), NewResult (copy), GetConversationStoreModule (copy), ReceivedConversationModule (copy), ConversationRoduxSeedModule (copy), UseSelectorFunction (copy), GetDeepValue2Module (copy), AppChatNetworkingModule (copy), FFlagAppChatUseUserProfileHydrationModule (copy), UseProfileNameModule (copy), UseUserProfilesFetchFunction (copy), UserProfilesModule (copy), _DateTime (copy), DataStatus (copy), GetCombinedNameFromIdFunction (copy), ConversationModule (copy), UseLocalizationFunction (copy), AppChatGroupOsaViewDetailsUrl (copy), UserRow (copy), FoundationModule (copy), BadgeVariant (copy), ModalTelemetryModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), UseDefaultFocusBehaviorFunction (copy), UseLastInputFunction (copy), ResponsiveModule (copy), SquadPromptType (copy), UseRecordModalSequenceResponseForConversationModule (copy), Accept (copy), ConversationListOverlay (copy), APIFunction1 (copy), Skeleton (copy), Radius (copy), Dialog (copy), Renderer (copy), Orientation (copy), ButtonVariant (copy)
+	-- upvalues: CryoModule (copy), config1 (copy), FFlagAppChatEnableU13ChatOptIn (copy), OsaContextCard (copy), UseDispatchFunction (copy), UseStoreFunction (copy), UseLocalUserIdFunction (copy), UseTokensFunction (copy), UseAppPolicyModule (copy), ReactModule (copy), IsPlaceIdAbove (copy), LinkBehavior (copy), UseEffectFunction (copy), UseTelemetryModule (copy), AppTelemetryLayerModule (copy), ConversationListOverlayTelemetryModule (copy), SquadExternalContractContext (copy), UseGetConversationFromIdModule (copy), config (copy), ShouldShowU13ChatOptInForConversationModule (copy), ConstantsModule (copy), FFlagFriendsChatEnableConversationConsent (copy), APIFunction (copy), NewResult (copy), FFlagAppChatUseSignalsForConversationsModule (copy), GetConversationStoreModule (copy), ReceivedConversationModule (copy), ConversationRoduxSeedModule (copy), FFlagAppChatUseSignalsForParticipantMetadataModule (copy), UseParticipantMetadataModule (copy), UseSelectorFunction (copy), GetDeepValue2Module (copy), AppChatNetworkingModule (copy), FFlagAppChatUseUserProfileHydrationModule (copy), UseProfileNameModule (copy), UseUserProfilesFetchFunction (copy), UserProfilesModule (copy), _DateTime (copy), DataStatus (copy), GetCombinedNameFromIdFunction (copy), ConversationModule (copy), UseLocalizationFunction (copy), AppChatGroupOsaViewDetailsUrl (copy), UserRow (copy), FoundationModule (copy), BadgeVariant (copy), ModalTelemetryModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), UseDefaultFocusBehaviorFunction (copy), UseLastInputFunction (copy), ResponsiveModule (copy), SquadPromptType (copy), UseRecordModalSequenceResponseForConversationModule (copy), Accept (copy), ConversationListOverlay (copy), APIFunction1 (copy), Skeleton (copy), Radius (copy), Dialog (copy), Renderer (copy), Orientation (copy), ButtonVariant (copy)
 	local UnionResult = CryoModule.Dictionary.union(config1, p1)
 	local ModalVariant = if FFlagAppChatEnableU13ChatOptIn then UnionResult.modalVariant else OsaContextCard
 	local UseDispatchResult = UseDispatchFunction()
@@ -129,19 +132,10 @@ return function(p1)
 	
 	if FFlagAppChatEnableU13ChatOptIn then
 		local ModalVariant1 = ModalVariant
-		
-		if ModalVariant1 then
-			ModalVariant = ModalVariant1
-		elseif ShouldShowU13ChatOptInForConversationModule(UseGetConversationFromIdModuleResult1) then
-			ModalVariant = ConstantsModule
-			ModalVariant = ModalVariant.OptInVariant
-			ModalVariant = ModalVariant.ChatOptInInfoCard
-		else
-			ModalVariant = OsaContextCard
-		end
+		ModalVariant = if ModalVariant1 then ModalVariant1 elseif ShouldShowU13ChatOptInForConversationModule(UseGetConversationFromIdModuleResult1) then ConstantsModule.OptInVariant.ChatOptInInfoCard else OsaContextCard
 	end
 	UseEffectFunction(function()
-		-- upvalues: UnionResult (copy), UseGetConversationFromIdModuleResult (copy), FFlagFriendsChatEnableConversationConsent (upval), UseDispatchResult (copy), APIFunction (upval), NewResult (upval), GetConversationStoreModule (upval), ReceivedConversationModule (upval), ConversationRoduxSeedModule (upval)
+		-- upvalues: UnionResult (copy), UseGetConversationFromIdModuleResult (copy), FFlagFriendsChatEnableConversationConsent (upval), UseDispatchResult (copy), APIFunction (upval), NewResult (upval), FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), ReceivedConversationModule (upval), ConversationRoduxSeedModule (upval)
 		if not UnionResult.conversationId or UseGetConversationFromIdModuleResult then return end
 		if not FFlagFriendsChatEnableConversationConsent then
 			UseDispatchResult(APIFunction(UnionResult.conversationId)):catch(function(Err)
@@ -152,14 +146,18 @@ return function(p1)
 			
 			return
 		end
-		local Conversation = GetConversationStoreModule(false).getConversation(UnionResult.conversationId, false)
+		local Conversation = nil
 		
-		if Conversation then
-			UseDispatchResult(ReceivedConversationModule(ConversationRoduxSeedModule.normalizeStoreConversationForRodux(Conversation)))
+		if not FFlagAppChatUseSignalsForConversationsModule then
+			Conversation = GetConversationStoreModule(false).getConversation(UnionResult.conversationId, false)
+			
+			if Conversation then
+				UseDispatchResult(ReceivedConversationModule(ConversationRoduxSeedModule.normalizeStoreConversationForRodux(Conversation)))
+			end
 		end
 		if not ConversationRoduxSeedModule.isFriendsPlaceholderConversationId(UnionResult.conversationId) then
 			UseDispatchResult(APIFunction(UnionResult.conversationId)):catch(function(Err)
-				-- upvalues: NewResult (upval), Conversation (copy), UnionResult (upval)
+				-- upvalues: NewResult (upval), Conversation (ref), UnionResult (upval)
 				NewResult:warning("Error fetching conversation in GroupOSADialog: " .. tostring(Err))
 				
 				if Conversation == nil then
@@ -173,9 +171,9 @@ return function(p1)
 		UseGetConversationFromIdModuleResult,
 		UnionResult.onClose
 	})
-	local UseSelectorResult = nil
+	local UseParticipantMetadataModuleResult = nil
 	local Source = UseGetConversationFromIdModuleResult1.source
-	UseSelectorResult = UseSelectorFunction(function(p2)
+	UseParticipantMetadataModuleResult = if FFlagAppChatUseSignalsForParticipantMetadataModule then UseParticipantMetadataModule(UnionResult.conversationId) else UseSelectorFunction(function(p2)
 		-- upvalues: GetDeepValue2Module (upval), UnionResult (copy)
 		return GetDeepValue2Module(p2, `ChatAppReducer.ParticipantMetadata.{UnionResult.conversationId or ""}`)
 	end)
@@ -191,17 +189,17 @@ return function(p1)
 		end
 	end, { UseDispatchResult, UnionResult.conversationId, Source })
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: UseSelectorResult (ref)
-		if not UseSelectorResult then
+		-- upvalues: UseParticipantMetadataModuleResult (ref)
+		if not UseParticipantMetadataModuleResult then
 			return nil
 		end
-		for i, value in UseSelectorResult do
+		for i, value in UseParticipantMetadataModuleResult do
 			if value.isInviter then
 				return i
 			end
 		end
 		return nil
-	end, { UseSelectorResult })
+	end, { UseParticipantMetadataModuleResult })
 	local v1 = nil
 	local v2 = nil
 	
@@ -266,14 +264,14 @@ return function(p1)
 		}
 	})
 	local UseMemoResult4 = ReactModule.useMemo(function()
-		-- upvalues: UseMemoResult2 (copy), UseSelectorResult (ref), NewResult (upval), ReactModule (upval), UserRow (upval), UnionResult (copy), FoundationModule (upval), UseLocalizationResult (copy), BadgeVariant (upval)
+		-- upvalues: UseMemoResult2 (copy), UseParticipantMetadataModuleResult (ref), NewResult (upval), ReactModule (upval), UserRow (upval), UnionResult (copy), FoundationModule (upval), UseLocalizationResult (copy), BadgeVariant (upval)
 		local Elements = {}
 		
 		for LayoutOrder, value in UseMemoResult2 do
 			local Text = tostring(value)
-			local UseSelectorResultEntry = UseSelectorResult and UseSelectorResult[Text]
+			local UseParticipantMetadataModuleResultEntry = UseParticipantMetadataModuleResult and UseParticipantMetadataModuleResult[Text]
 			
-			if not UseSelectorResultEntry then
+			if not UseParticipantMetadataModuleResultEntry then
 				NewResult:debug("Metadata not found for participant: " .. Text)
 			end
 			Elements["Participant_" .. Text] = ReactModule.createElement(FoundationModule.View, { tag = "size-full-0 auto-y", LayoutOrder = LayoutOrder }, {
@@ -286,7 +284,7 @@ return function(p1)
 						UnionResult.onViewUserProfile(Text, {})
 					end
 				}),
-				Badge = UseSelectorResultEntry and UseSelectorResultEntry.isBlocked and ReactModule.createElement(FoundationModule.View, {
+				Badge = UseParticipantMetadataModuleResultEntry and UseParticipantMetadataModuleResultEntry.isBlocked and ReactModule.createElement(FoundationModule.View, {
 					tag = "position-center-right anchor-center-right auto-xy",
 					ZIndex = 2
 				}, {
@@ -300,7 +298,7 @@ return function(p1)
 		return Elements
 	end, {
 		UseMemoResult2,
-		UseSelectorResult,
+		UseParticipantMetadataModuleResult,
 		UseLocalizationResult.blockedText,
 		UnionResult.onViewUserProfile,
 		UnionResult.onClose
@@ -427,8 +425,8 @@ return function(p1)
 		UseTelemetryModuleResult, UnionResult.impressionId, UseStateResult,
 		UseLocalUserIdResult
 	})
-	local NoUseSelectorResult: boolean = UseGetConversationFromIdModuleResult1.source == "channels" and UseSelectorResult == nil
-	local NoUseGetConversationFromIdModuleResult = not UseGetConversationFromIdModuleResult or (NoUseSelectorResult or UseMemoResult1 ~= nil and NoCombinedName)
+	local NoUseParticipantMetadataModuleResult: boolean = UseGetConversationFromIdModuleResult1.source == "channels" and UseParticipantMetadataModuleResult == nil
+	local NoUseGetConversationFromIdModuleResult = not UseGetConversationFromIdModuleResult or (NoUseParticipantMetadataModuleResult or UseMemoResult1 ~= nil and NoCombinedName)
 	local InviterTitleText = if UseMemoResult3 then if IsConversationTypeMatch then UseLocalizationResult.inviterTitleText else UseLocalizationResult.inviterTitleTextOneToOne else UseLocalizationResult.titleText
 	local UseMemoResult5 = ReactModule.useMemo(function()
 		-- upvalues: ReactModule (upval), FoundationModule (upval), Skeleton (upval), UseTokensResult (copy), Radius (upval)

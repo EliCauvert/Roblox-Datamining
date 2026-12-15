@@ -5,6 +5,7 @@ return {
 	mockDataModel = true,
 	setupFilesAfterEnv = {
 		JestConfigsModule.setupFiles.ErrorLogHandler,
+		JestConfigsModule.setupFiles.UIBloxInitializer,
 		JestConfigsModule.setupFiles.createPromiseRejectionHandler(),
 		JestConfigsModule.setupFiles.RetryTimes
 	}

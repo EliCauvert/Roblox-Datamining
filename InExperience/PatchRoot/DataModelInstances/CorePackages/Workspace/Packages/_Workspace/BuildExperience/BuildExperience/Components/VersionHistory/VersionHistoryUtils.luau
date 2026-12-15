@@ -1,4 +1,8 @@
-﻿local PlaceVersionHistoryModule = require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.PlaceVersionHistory)
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
+local PlaceVersionHistoryModule = require(Parent.DataHydration.PlaceVersionHistory)
+local _ = require(Parent.RobloxAppLocales)
+local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local VersionHistoryConstantsModule = require(script.Parent.VersionHistoryConstants)
 local PublishStatus = PlaceVersionHistoryModule.PublishStatus
 local SaveType = PlaceVersionHistoryModule.SaveType
@@ -8,6 +12,15 @@ local function _(p1)
 end
 
 return {
+	formatDate = function(p1, p2)
+		local _DateTime = DateTime.fromIsoDate(p1)
+		
+		return if _DateTime == nil then "" else _DateTime:FormatUniversalTime("MMM D", p2)
+	end,
+	formatVersionNumber = function(p1: number, p2)
+		-- upvalues: LocalizationStringsModule (copy)
+		return p2:Format(if p1 < 10 then LocalizationStringsModule.VERSION_HISTORY_VERSION_PADDED else LocalizationStringsModule.VERSION_HISTORY_VERSION_COMPACT, { VERSION_NUMBER = p1 })
+	end,
 	getBadgeKind = function(p1)
 		-- upvalues: PublishStatus (copy), SaveType (copy)
 		return if p1.publishStatus == PublishStatus.Live then "published" elseif p1.publishStatus == PublishStatus.PreviouslyPublished then "previouslyPublished" elseif p1.parentAssetVersionId == nil then if p1.saveType == SaveType.AutoSave then "autosaved" else nil else "restored"

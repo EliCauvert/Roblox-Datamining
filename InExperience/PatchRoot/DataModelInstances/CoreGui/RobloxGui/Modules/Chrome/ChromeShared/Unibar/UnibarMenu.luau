@@ -38,6 +38,8 @@ local Stores = require(CorePackages.Workspace.Packages.CoreGuiCommon).Stores
 local CreateEffectFunction = require(CorePackages.Packages.Signals).createEffect
 local ConstantsModule1 = require(ChromeShared.Parent.Integrations.Party.Constants)
 local IsConnectUnibarEnabledModule = require(ChromeShared.Parent.Integrations.Connect.isConnectUnibarEnabled)
+local FFlagUnibarCapturesToggleModule = require(ChromeShared.Parent.Flags.FFlagUnibarCapturesToggle)
+local IsPioneerLaunchFunction = require(CorePackages.Workspace.Packages.PioneerUtils).isPioneerLaunch
 local GamepadConnectorModule = if FFlagEnableConsoleExpControls then require(ChromeShared.Parent.Parent.TopBar.Components.GamepadConnector) else nil
 local IsInExperienceUIVREnabled = require(CorePackages.Workspace.Packages.SharedExperimentDefinition).isInExperienceUIVREnabled
 local Panel3DInSpatialUI = nil
@@ -52,7 +54,7 @@ if IsInExperienceUIVREnabled then
 end
 if not GetFFlagChromeCentralizedConfigurationFunction() then
 	function configureUnibar()
-		-- upvalues: BuildMenuOrderModule (copy), GetFFlagDebugEnableUnibarDummyIntegrationsFunction (copy), IsConnectUnibarEnabledModule (copy), ConstantsModule1 (copy), FFlagAppNavMyStatsTab (copy), IsInExperienceUIVREnabled (copy), IsSpatialFunction (copy), ServiceModule (copy)
+		-- upvalues: BuildMenuOrderModule (copy), GetFFlagDebugEnableUnibarDummyIntegrationsFunction (copy), IsConnectUnibarEnabledModule (copy), ConstantsModule1 (copy), FFlagAppNavMyStatsTab (copy), FFlagUnibarCapturesToggleModule (copy), IsInExperienceUIVREnabled (copy), IsSpatialFunction (copy), IsPioneerLaunchFunction (copy), ServiceModule (copy)
 		local MenuOrderModule = BuildMenuOrderModule()
 		local List = { "nine_dot", "chat", "toggle_mic_mute" }
 		table.insert(List, 3, "join_voice")
@@ -71,6 +73,13 @@ if not GetFFlagChromeCentralizedConfigurationFunction() then
 		end
 		if FFlagAppNavMyStatsTab then
 			table.insert(List, "assistant_build")
+		end
+		if FFlagUnibarCapturesToggleModule and (not IsInExperienceUIVREnabled or not IsSpatialFunction()) and not IsPioneerLaunchFunction() then
+			local FoundIndex1: number? = table.find(List, "toggle_mic_mute")
+			
+			if FoundIndex1 then
+				table.insert(List, FoundIndex1 + 1, "captures_unibar_toggle")
+			end
 		end
 		if IsInExperienceUIVREnabled and IsSpatialFunction() then
 			ServiceModule:configureMenu({ { "vr_toggle_button", "vr_safety_bubble" }, List })

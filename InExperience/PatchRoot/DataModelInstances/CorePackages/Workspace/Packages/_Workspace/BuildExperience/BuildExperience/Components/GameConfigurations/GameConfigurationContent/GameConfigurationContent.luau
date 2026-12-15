@@ -30,6 +30,7 @@ local FFlagBuildExperiencePrivateInvitesModule = require(BuildExperience.Flags.F
 local FFlagBuildExperienceMonetizationNativeUIModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationNativeUI)
 local FFlagBuildCheckGamePermissionsModule = require(BuildExperience.Flags.FFlagBuildCheckGamePermissions)
 local FFlagBuildExperienceConfigurationRowTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceConfigurationRowTelemetry)
+local FFlagBuildExperienceUpdateVerbiageModule = require(BuildExperience.Flags.FFlagBuildExperienceUpdateVerbiage)
 local SendConfigurationRowClickModule = require(BuildExperience.Telemetry.sendConfigurationRowClick)
 local Text = FoundationModule.Text
 local View = FoundationModule.View
@@ -39,7 +40,7 @@ local PrivacyType = UniverseConfigurationModule.PrivacyType
 local Signal = SignalsModule.createSignal(nil)
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), LocalizationModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), UseOpenWebViewFunction (copy), UseArchiveGameFlowModule (copy), FFlagBuildExperiencePrivateInvitesModule (copy), UseExperienceShareFlowModule (copy), UniverseConfigurationModule (copy), ExperienceGuidelinesModule (copy), SignalsReactModule (copy), Signal (copy), GameConfigurationLabelsModule (copy), PrivacyType (copy), UniverseActivationModule (copy), ContentMaturityUtilsModule (copy), GameConfigurationActionsModule (copy), RefreshPublishEligibilityModule (copy), CaptureServiceStartUploadCoreScriptBypassEngineFeature (copy), IconName (copy), GetPrivatePlaytestersStoreFunction (copy), SignalsModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), FFlagBuildExperienceConfigurationRowTelemetryModule (copy), SendConfigurationRowClickModule (copy), View (copy), GameConfigurationListModule (copy), BuildMaturityBannerModule (copy), Text (copy), ArchiveGameDialogModule (copy), ExperienceShareOverlaysModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), LocalizationModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), UseOpenWebViewFunction (copy), UseArchiveGameFlowModule (copy), FFlagBuildExperiencePrivateInvitesModule (copy), UseExperienceShareFlowModule (copy), UniverseConfigurationModule (copy), ExperienceGuidelinesModule (copy), SignalsReactModule (copy), Signal (copy), GameConfigurationLabelsModule (copy), PrivacyType (copy), UniverseActivationModule (copy), ContentMaturityUtilsModule (copy), GameConfigurationActionsModule (copy), RefreshPublishEligibilityModule (copy), CaptureServiceStartUploadCoreScriptBypassEngineFeature (copy), IconName (copy), GetPrivatePlaytestersStoreFunction (copy), SignalsModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), FFlagBuildExperienceConfigurationRowTelemetryModule (copy), SendConfigurationRowClickModule (copy), View (copy), GameConfigurationListModule (copy), BuildMaturityBannerModule (copy), FFlagBuildExperienceUpdateVerbiageModule (copy), Text (copy), ArchiveGameDialogModule (copy), ExperienceShareOverlaysModule (copy)
 	local TestId = p1.testId or "game-configuration-content"
 	local UseLocalizationResult = UseLocalizationFunction({
 		access = LocalizationStringsModule.GAME_CONFIGURATION_ACCESS,
@@ -58,6 +59,7 @@ return function(p1)
 		gameDetailsBody = LocalizationStringsModule.GAME_CONFIGURATION_GAME_DETAILS_BODY,
 		iconAndThumbnails = LocalizationStringsModule.GAME_CONFIGURATION_ICON_AND_THUMBNAILS,
 		loading = LocalizationStringsModule.GAME_CONFIGURATION_LOADING,
+		moreSettings = LocalizationStringsModule.GAME_CONFIGURATION_MORE_SETTINGS,
 		privateAudience = LocalizationStringsModule.GAME_CONFIGURATION_AUDIENCE_PRIVATE,
 		privateInvitesRowDescription = LocalizationStringsModule.PRIVATE_INVITES_ROW_DESCRIPTION,
 		privateInvitesRowLoadError = LocalizationStringsModule.PRIVATE_INVITES_ROW_LOAD_ERROR,
@@ -335,7 +337,7 @@ return function(p1)
 		}) else nil,
 		CreatorHub = ReactModule.createElement(GameConfigurationListModule, {
 			layoutOrder = if FFlagBuildExperienceMonetizationNativeUIModule then 4 else 3,
-			title = CreatorHub,
+			title = if FFlagBuildExperienceUpdateVerbiageModule then UseLocalizationResult.moreSettings else CreatorHub,
 			rows = UseMemoResult4,
 			onRowActivated = UseResult2,
 			testId = `{TestId}-creator-hub`

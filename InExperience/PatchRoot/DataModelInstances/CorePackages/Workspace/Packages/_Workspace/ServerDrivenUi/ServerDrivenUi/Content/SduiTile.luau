@@ -10,7 +10,8 @@ local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
 local CryoModule = require(Parent.Cryo)
 local ImageSetLabel = require(Parent.UIBlox).Core.ImageSet.ImageSetLabel
 local TextSizeModule = require(Parent.TextSize)
-local _ = require(Parent.SduiCoreSystem)
+local SignalsReactModule = require(Parent.SignalsReact)
+local GetSduiComponentWrapperFunction = require(Parent.SduiCoreSystem).getSduiComponentWrapper
 local HoldDetector = require(Parent.HoldToPlay).HoldDetector
 local SduiDefaultTileImageModule = require(script.Parent.SduiDefaultTileImage)
 local UseTileHoldActionModule = require(script.Parent.useTileHoldAction)
@@ -19,10 +20,10 @@ local FFlagSduiGameTileEnableHoverInVR = require(Parent.SharedFlags).FFlagSduiGa
 local FFlagLuaAppHomePageFirstImageLoadObserver = require(Parent.SharedFlags).FFlagLuaAppHomePageFirstImageLoadObserver
 local FFlagSduiTileThumbnailPadding = require(Parent.SharedFlags).FFlagSduiTileThumbnailPadding
 local FFlagLuaAppSduiGameTileFeedback = require(Parent.SharedFlags).FFlagLuaAppSduiGameTileFeedback
+local FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay = require(Parent.SharedFlags).FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay
 local SduiTileInsetImageModule = require(script.Parent.SduiTileInsetImage)
 local t = {}
-
-local function _(Text: string): boolean
+local IsRobloxContentUrl = if require(Parent.SharedFlags).FFlagSduiPreloadImageClientHint then require(Parent.SduiSharedUtilities).isRobloxContentUrl else function(Text: string): boolean
 	return string.match(Text, "^rbxthumb://") ~= nil or string.match(Text, "^rbxasset") ~= nil
 end
 
@@ -61,8 +62,23 @@ local function maybeLayoutForButton(p1, RightContent, Small, Offset: number, p2)
 	}
 end
 
+local function DirectionalFocusThumbnailOverlay(p1)
+	-- upvalues: SignalsReactModule (copy), GetInputModeStoreFunction (copy), ResponsiveModule (copy), ReactModule (copy), GetSduiComponentWrapperFunction (copy)
+	return if SignalsReactModule.useSignalState(GetInputModeStoreFunction(false).getLastInputType) == ResponsiveModule.Input.Directional then ReactModule.createElement("Frame", {
+		BackgroundTransparency = 1,
+		ZIndex = 2,
+		Size = UDim2.fromScale(1, 1)
+	}, {
+		Content = ReactModule.createElement(GetSduiComponentWrapperFunction(p1.componentConfig), {
+			debugName = "SduiTile.FocusThumbnailOverlay",
+			componentConfig = p1.componentConfig,
+			sduiContext = p1.sduiContext
+		})
+	}) else nil
+end
+
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), ContentProvider (copy), TextSizeModule (copy), UseTokensFunction (copy), FFlagSduiGameTileEnableHoverInVR (copy), GetInputModeStoreFunction (copy), ResponsiveModule (copy), UseTileHoldActionModule (copy), FFlagLuaAppSduiGameTileFeedback (copy), FFlagSduiTileDisableLegacyHover (copy), SduiTileInsetImageModule (copy), FFlagSduiTileThumbnailPadding (copy), FFlagLuaAppHomePageFirstImageLoadObserver (copy), ImageSetLabel (copy), SduiDefaultTileImageModule (copy), maybeLayoutForButton (copy), NormalizeFontFaceFunction (copy), CryoModule (copy), t (copy), HoldDetector (copy)
+	-- upvalues: ReactModule (copy), IsRobloxContentUrl (copy), ContentProvider (copy), TextSizeModule (copy), UseTokensFunction (copy), FFlagSduiGameTileEnableHoverInVR (copy), GetInputModeStoreFunction (copy), ResponsiveModule (copy), FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay (copy), UseTileHoldActionModule (copy), FFlagLuaAppSduiGameTileFeedback (copy), FFlagSduiTileDisableLegacyHover (copy), SduiTileInsetImageModule (copy), FFlagSduiTileThumbnailPadding (copy), FFlagLuaAppHomePageFirstImageLoadObserver (copy), ImageSetLabel (copy), SduiDefaultTileImageModule (copy), GetSduiComponentWrapperFunction (copy), DirectionalFocusThumbnailOverlay (copy), maybeLayoutForButton (copy), NormalizeFontFaceFunction (copy), CryoModule (copy), t (copy), HoldDetector (copy)
 	local LayoutOrder = p1.layoutOrder
 	local AnchorPoint = p1.anchorPoint
 	local AutomaticSize = p1.automaticSize
@@ -72,10 +88,10 @@ return ReactModule.memo(function(p1)
 	local BackgroundColor3 = p1.backgroundColor3
 	local SelectionOrder = p1.selectionOrder
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: p1 (copy), ContentProvider (upval)
-		local Image: string = p1.image
+		-- upvalues: p1 (copy), IsRobloxContentUrl (upval), ContentProvider (upval)
+		local Image = p1.image
 		
-		if Image and (string.match(Image, "^rbxthumb://") ~= nil or string.match(Image, "^rbxasset") ~= nil) then
+		if Image and IsRobloxContentUrl(Image) then
 			task.spawn(function()
 				-- upvalues: ContentProvider (upval), Image (copy)
 				ContentProvider:PreloadAsync({ Image })
@@ -93,8 +109,8 @@ return ReactModule.memo(function(p1)
 	local HasCtaButtonComponent = p1.ctaButtonComponent ~= nil
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local IsContained = p1.isContained
-	local BackgroundStyle = nil
 	local BackgroundStyleColor3 = nil
+	local BackgroundStyle = nil
 	
 	if p1.backgroundStyle == nil then
 		BackgroundStyle = UseTokensResult.Color.Surface.Surface_100
@@ -134,8 +150,23 @@ return ReactModule.memo(function(p1)
 			p1.setCustomConditionState("hovered", false)
 		end
 	end, { p1.onMouseLeave, p1.setCustomConditionState })
+	local IsSelected = nil
+	local Callback = nil
+	local NoIsSelected: boolean? = nil
+	
+	if FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay then
+		IsSelected, Callback = ReactModule.useState(false)
+		NoIsSelected = p1.isSelected == nil
+		
+		if p1.isSelected ~= nil then
+			IsSelected = p1.isSelected
+		end
+	end
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: p1 (copy)
+		-- upvalues: FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay (upval), Callback (ref), NoIsSelected (ref), p1 (copy)
+		if FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay and Callback and NoIsSelected then
+			Callback(true)
+		end
 		if p1.onSelectionGained then
 			p1.onSelectionGained()
 			
@@ -144,9 +175,17 @@ return ReactModule.memo(function(p1)
 		if p1.setCustomConditionState then
 			p1.setCustomConditionState("selected", true)
 		end
-	end, { p1.onSelectionGained, p1.setCustomConditionState })
+	end, {
+		p1.onSelectionGained,
+		p1.setCustomConditionState,
+		if FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay then Callback else nil,
+		if FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay then NoIsSelected else nil
+	})
 	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: p1 (copy)
+		-- upvalues: FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay (upval), Callback (ref), p1 (copy)
+		if FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay and Callback then
+			Callback(false)
+		end
 		if p1.onSelectionLost then
 			p1.onSelectionLost()
 			
@@ -155,7 +194,11 @@ return ReactModule.memo(function(p1)
 		if p1.setCustomConditionState then
 			p1.setCustomConditionState("selected", false)
 		end
-	end, { p1.onSelectionLost, p1.setCustomConditionState })
+	end, {
+		p1.onSelectionLost,
+		p1.setCustomConditionState,
+		if FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay then Callback else nil
+	})
 	local UseTileHoldActionModuleResult = UseTileHoldActionModule(p1.holdActionConfig, p1.setGuiObject, p1.onActivated)
 	local UseResult4 = nil
 	local UseResult5 = nil
@@ -293,6 +336,21 @@ return ReactModule.memo(function(p1)
 				Size = UDim2.new(1, 0, 1, if IsContained then CornerRadius else 0)
 			}, {
 				UICorner = ReactModule.createElement("UICorner", { CornerRadius = UDim.new(0, CornerRadius) })
+			}) else nil,
+			HoverThumbnailOverlay = if FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay and UseStateResult3 and not p1.isDisabled and p1.hoverThumbnailOverlayComponent then ReactModule.createElement("Frame", {
+				BackgroundTransparency = 1,
+				ZIndex = 2,
+				Size = UDim2.fromScale(1, 1)
+			}, {
+				Content = ReactModule.createElement(GetSduiComponentWrapperFunction(p1.hoverThumbnailOverlayComponent), {
+					debugName = "SduiTile.HoverThumbnailOverlay",
+					componentConfig = p1.hoverThumbnailOverlayComponent,
+					sduiContext = p1.sduiContext
+				})
+			}) else nil,
+			FocusThumbnailOverlay = if FFlagLuaAppSduiTileHoverAndFocusThumbnailOverlay and IsSelected and (not UseStateResult3 and not p1.isDisabled and p1.focusThumbnailOverlayComponent) then ReactModule.createElement(DirectionalFocusThumbnailOverlay, {
+				componentConfig = p1.focusThumbnailOverlayComponent,
+				sduiContext = p1.sduiContext
 			}) else nil
 		}),
 		BottomContent = ReactModule.createElement("Frame", {

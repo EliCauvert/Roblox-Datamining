@@ -100,7 +100,7 @@ return function(p1)
 			})
 		}),
 		CapturesSection = if p1.captureSection then ReactModule.createElement(View, { tag = "size-full-0 auto-y", LayoutOrder = 3 }, { Content = p1.captureSection }) else nil,
-		ShareCheckboxRow = ReactModule.createElement(View, {
+		ShareCheckboxRow = if p1.hideShareUserId then nil else ReactModule.createElement(View, {
 			tag = "col gap-xsmall size-full-0 auto-y",
 			LayoutOrder = if p1.captureSection then 4 else 3
 		}, {
@@ -124,6 +124,17 @@ return function(p1)
 					Text = Labels.ShareUserIdHint
 				})
 			})
-		})
+		}),
+		AllowCreatorReplyRow = if p1.setAllowCreatorReply then ReactModule.createElement(View, {
+			tag = "size-full-0 auto-y",
+			LayoutOrder = if p1.captureSection then 5 else 4
+		}, {
+			Checkbox = ReactModule.createElement(Checkbox, {
+				label = Labels.AllowCreatorReplyLabel or "",
+				isChecked = p1.allowCreatorReply ~= false,
+				onActivated = p1.setAllowCreatorReply,
+				size = InputSize.Medium
+			})
+		}) else nil
 	})
 end

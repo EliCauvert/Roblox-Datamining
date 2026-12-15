@@ -1,6 +1,7 @@
 ﻿local UserList = script:FindFirstAncestor("UserList")
 local Parent = UserList.Parent
 local ReactModule = require(Parent.React)
+local FFlagUserRowCtaAnalytics = require(Parent.SharedFlags).FFlagUserRowCtaAnalytics
 local FriendsCommonModule = require(Parent.FriendsCommon)
 local DataHydrationModule = require(Parent.DataHydration)
 local EnumsModule = require(UserList.Common.Enums)
@@ -13,7 +14,7 @@ local ComposeCtaRowModule = require(script.Parent.composeCtaRow)
 local FFlagUserListCanonicalCtaAnalyticsModule = require(UserList.Flags.FFlagUserListCanonicalCtaAnalytics)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseProfileCtaModule (copy), UseGetPresenceByUserIdFunction (copy), InGame (copy), ReactModule (copy), UseCtaForRowModule (copy), FFlagUserListCanonicalCtaAnalyticsModule (copy), EnumsModule (copy), ComposeCtaRowModule (copy)
+	-- upvalues: UseProfileCtaModule (copy), UseGetPresenceByUserIdFunction (copy), InGame (copy), ReactModule (copy), UseCtaForRowModule (copy), FFlagUserListCanonicalCtaAnalyticsModule (copy), EnumsModule (copy), ComposeCtaRowModule (copy), FFlagUserRowCtaAnalytics (copy)
 	local Id = p1.entity.id
 	local CtaConfig = p1.ctaConfig
 	local Join = CtaConfig.join
@@ -44,6 +45,7 @@ return ReactModule.memo(function(p1)
 		IsLoading = false
 	end
 	return ComposeCtaRowModule(p1, CtaConfig, UseGetPresenceByUserIdResult, {
+		isSelfProfileCta = if FFlagUserRowCtaAnalytics then UseCtaForRowModuleResult.isSelfProfileCta else nil,
 		primaryCta = PrimaryCta,
 		secondaryCta = UseCtaForRowModuleResult.secondaryCta,
 		isLoading = IsLoading

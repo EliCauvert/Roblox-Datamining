@@ -31,7 +31,6 @@ local FFlagChromeShortcutRemoveRespawnOnLeavePage = SharedFlagsModule.FFlagChrom
 local IsPioneerLaunchFunction = require(CorePackages.Workspace.Packages.PioneerUtils).isPioneerLaunch
 local PioneerLeaveReason = require(CorePackages.Workspace.Packages.PioneerUtils).PioneerLeaveReason
 local FFlagPioneerLeaveLogsOut = SharedFlagsModule.FFlagPioneerLeaveLogsOut
-local FFlagConfirmationButtonsUseGreyButtonsModule = require(RobloxGui.Modules.Settings.Flags.FFlagConfirmationButtonsUseGreyButtons)
 local FFlagLeaveGameButtonKeepsFocusWhileLeavingModule = require(RobloxGui.Modules.Settings.Flags.FFlagLeaveGameButtonKeepsFocusWhileLeaving)
 local ConstantsModule1 = require(RobloxGui.Modules:WaitForChild("InGameMenu"):WaitForChild("Resources"):WaitForChild("Constants"))
 local InExperienceSideSheetModule = require(CorePackages.Workspace.Packages.InExperienceSideSheet)
@@ -46,7 +45,7 @@ local Text = FoundationModule.Text
 local View = FoundationModule.View
 
 local function LeaveButtonsContainer(p1)
-	-- upvalues: ReactModule (copy), FFlagLeaveGameButtonKeepsFocusWhileLeavingModule (copy), UseLastInputFunction (copy), UseFocusGuiObjectFunction (copy), UseLocalizationFunction (copy), IsPioneerLaunchFunction (copy), FFlagPioneerLeaveLogsOut (copy), LocalizationKeys (copy), FFlagPioneerLogoutButtonLabel (copy), ConstantsModule1 (copy), Input (copy), LeaveGameModule (copy), PioneerLeaveReason (copy), UtilityModule (copy), View (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (copy), Text (copy), Button (copy), InputSize (copy), FFlagConfirmationButtonsUseGreyButtonsModule (copy), ButtonVariant (copy)
+	-- upvalues: ReactModule (copy), FFlagLeaveGameButtonKeepsFocusWhileLeavingModule (copy), UseLastInputFunction (copy), UseFocusGuiObjectFunction (copy), UseLocalizationFunction (copy), IsPioneerLaunchFunction (copy), FFlagPioneerLeaveLogsOut (copy), LocalizationKeys (copy), FFlagPioneerLogoutButtonLabel (copy), ConstantsModule1 (copy), Input (copy), LeaveGameModule (copy), PioneerLeaveReason (copy), UtilityModule (copy), View (copy), NoFFlagResponsiveUnitsDeprecateTenFoot (copy), Text (copy), Button (copy), InputSize (copy), ButtonVariant (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local v2 = nil
 	local Callback = nil
@@ -133,7 +132,7 @@ local function LeaveButtonsContainer(p1)
 				LayoutOrder = 1,
 				text = LeaveGame,
 				size = InputSize.Large,
-				variant = if FFlagConfirmationButtonsUseGreyButtonsModule then ButtonVariant.Standard else ButtonVariant.SoftEmphasis,
+				variant = ButtonVariant.SoftEmphasis,
 				width = UDim.new(0, if NoFFlagResponsiveUnitsDeprecateTenFoot then 300 else 200),
 				ref = UseRefResult,
 				onActivated = ReactModule.useCallback(function()

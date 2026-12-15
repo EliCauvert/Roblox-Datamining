@@ -21,9 +21,10 @@ local HoldToPlayLauncher = require(Parent.DiscoveryAnalytics).Constants.Context.
 local _ = require(Parent.SduiCoreSystem)
 local SduiFocusNavActionsModule = require(ServerDrivenUi.FocusNavigation.SduiFocusNavActions)
 local UseSduiReportExperienceLaunchedFunction = require(Parent.SduiSharedContent).useSduiReportExperienceLaunched
+local FFlagLuaAppSduiGameTileLaunchData = require(Parent.SharedFlags).FFlagLuaAppSduiGameTileLaunchData
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), UseButtonHoldFunction (copy), Constants (copy), ButtonHoldStateEnum (copy), AppShortcutBarContext (copy), GuiService (copy), GetInputModeStoreFunction (copy), ResponsiveModule (copy), FocusNavigationEventNameEnum (copy), UsePlayButtonStateFunction (copy), UseOnPlayButtonCallbackFunction (copy), HoldToPlayLauncher (copy), UseSduiReportExperienceLaunchedFunction (copy), SetGamePlaySessionFunction (copy), SessionType (copy), PlayButtonStates (copy), SduiFocusNavActionsModule (copy)
+	-- upvalues: ReactModule (copy), UseButtonHoldFunction (copy), Constants (copy), ButtonHoldStateEnum (copy), AppShortcutBarContext (copy), GuiService (copy), GetInputModeStoreFunction (copy), ResponsiveModule (copy), FocusNavigationEventNameEnum (copy), UsePlayButtonStateFunction (copy), UseOnPlayButtonCallbackFunction (copy), HoldToPlayLauncher (copy), FFlagLuaAppSduiGameTileLaunchData (copy), UseSduiReportExperienceLaunchedFunction (copy), SetGamePlaySessionFunction (copy), SessionType (copy), PlayButtonStates (copy), SduiFocusNavActionsModule (copy)
 	local Dependencies = p1.sduiContext.dependencies
 	local Networking = Dependencies.networking
 	local SessionService = Dependencies.sessionService
@@ -73,8 +74,8 @@ return ReactModule.memo(function(p1)
 		UseDispatchButtonHoldEndedResult
 	})
 	local UsePlayButtonStateResult = UsePlayButtonStateFunction(Networking, p1.universeId)
-	local UseOnPlayButtonCallbackResult = UseOnPlayButtonCallbackFunction(p1.universeId, nil, HoldToPlayLauncher, nil, nil)
-	local UseSduiReportExperienceLaunchedResult = UseSduiReportExperienceLaunchedFunction(p1.sduiContext, p1.analyticsContext, p1.universeId, p1.placeId)
+	local UseOnPlayButtonCallbackResult = UseOnPlayButtonCallbackFunction(p1.universeId, nil, HoldToPlayLauncher, nil, nil, if FFlagLuaAppSduiGameTileLaunchData then p1.experienceJoinData else nil, if FFlagLuaAppSduiGameTileLaunchData then p1.placeIdOverride else nil)
+	local UseSduiReportExperienceLaunchedResult = UseSduiReportExperienceLaunchedFunction(p1.sduiContext, p1.analyticsContext, p1.universeId, if FFlagLuaAppSduiGameTileLaunchData and p1.placeIdOverride then p1.placeIdOverride else p1.placeId, if FFlagLuaAppSduiGameTileLaunchData and p1.placeIdOverride then p1.placeId else nil, nil, if FFlagLuaAppSduiGameTileLaunchData and p1.experienceJoinData then p1.experienceJoinData.launchData else nil)
 	ReactModule.useEffect(function()
 		-- upvalues: IsHoldStateMatch1 (copy), UsePlayButtonStateResult (copy), SetGamePlaySessionFunction (upval), SessionService (copy), SessionType (upval), UseOnPlayButtonCallbackResult (copy), UseSduiReportExperienceLaunchedResult (copy), UseButtonHoldResult (copy), PlayButtonStates (upval)
 		if IsHoldStateMatch1 then

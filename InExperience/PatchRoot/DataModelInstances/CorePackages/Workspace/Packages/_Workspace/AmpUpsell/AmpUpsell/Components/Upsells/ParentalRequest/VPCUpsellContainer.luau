@@ -31,10 +31,9 @@ local AppLinking = require(Parent.RoactServiceTags).AppLinking
 local GetFFlagEnableExternalBrowserForVPCPrivacyPolicyModule = require(AmpUpsell.Flags.GetFFlagEnableExternalBrowserForVPCPrivacyPolicy)
 local RoactNetworking = require(Parent.RoactServiceTags).RoactNetworking
 local FFlagLuaAppOdpRequestSentToast = require(Parent.SharedFlags).FFlagLuaAppOdpRequestSentToast
-local FFlagLuaAppAmpWizardSendAnalyticsSessionId = require(Parent.SharedFlags).FFlagLuaAppAmpWizardSendAnalyticsSessionId
 
 return function(p1)
-	-- upvalues: VPCApiProviderModule (copy), AmpApiProviderModule (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), GetFFlagEnableExternalBrowserForVPCPrivacyPolicyModule (copy), UseAppPolicyFunction (copy), AppLinking (copy), ReactModule (copy), ActionTypeEnum (copy), VPCStepEnum (copy), UseLocalizationFunction (copy), VpcUpsellGatherEmailStrings (copy), UseNavigationFunction (copy), ArgCheckModule (copy), GetFStringPrivacyPolicyLinkModule (copy), AppScreensModule (copy), IsStringEmailFunction (copy), FFlagLuaAppOdpRequestSentToast (copy), AccessResponseEnum (copy), FFlagLuaAppAmpWizardSendAnalyticsSessionId (copy), GetRetryBehaviorFromErrorCodeAndRetryNumFunction (copy), VPCRetryBehaviorEnum (copy), AuthMsgShownFunction (copy), VpcEventConstants (copy), VPCConfirmationScreenModule (copy), VpcConfirmationScreenStrings (copy), AuthButtonClickFunction (copy), VPCNewParentUpsellModule (copy), AuthFormInteractionFunction (copy), VPCErrorScreenModule (copy)
+	-- upvalues: VPCApiProviderModule (copy), AmpApiProviderModule (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), GetFFlagEnableExternalBrowserForVPCPrivacyPolicyModule (copy), UseAppPolicyFunction (copy), AppLinking (copy), ReactModule (copy), ActionTypeEnum (copy), VPCStepEnum (copy), UseLocalizationFunction (copy), VpcUpsellGatherEmailStrings (copy), UseNavigationFunction (copy), ArgCheckModule (copy), GetFStringPrivacyPolicyLinkModule (copy), AppScreensModule (copy), IsStringEmailFunction (copy), FFlagLuaAppOdpRequestSentToast (copy), AccessResponseEnum (copy), GetRetryBehaviorFromErrorCodeAndRetryNumFunction (copy), VPCRetryBehaviorEnum (copy), AuthMsgShownFunction (copy), VpcEventConstants (copy), VPCConfirmationScreenModule (copy), VpcConfirmationScreenStrings (copy), AuthButtonClickFunction (copy), VPCNewParentUpsellModule (copy), AuthFormInteractionFunction (copy), VPCErrorScreenModule (copy)
 	local OnCancelFunction = p1.onCancel
 	local OnSuccessFunction = p1.onSuccess
 	local VpcApiProvider = if p1.vpcApiProvider then p1.vpcApiProvider else VPCApiProviderModule
@@ -186,43 +185,39 @@ return function(p1)
 			getIsChildSubjectToParentalControls()
 		end
 	end, { UseStateResult7 })
-	local UseRefResult = if FFlagLuaAppAmpWizardSendAnalyticsSessionId then ReactModule.useRef(nil) else nil
-	local UseRefResult1 = if FFlagLuaAppAmpWizardSendAnalyticsSessionId then ReactModule.useRef(false) else nil
-	
-	if FFlagLuaAppAmpWizardSendAnalyticsSessionId then
-		ReactModule.useEffect(function()
-			-- upvalues: VpcEntryAnalytics (copy), UseRefResult (copy), UseStateResult (copy), VPCStepEnum (upval), UseRefResult1 (copy), GetRetryBehaviorFromErrorCodeAndRetryNumFunction (upval), Unknown (copy), UseStateResult7 (copy), VPCRetryBehaviorEnum (upval)
-			if VpcEntryAnalytics == nil or UseRefResult == nil or UseRefResult.current == UseStateResult then return end
-			UseRefResult.current = UseStateResult
+	local UseRefResult = ReactModule.useRef(nil)
+	local UseRefResult1 = ReactModule.useRef(false)
+	ReactModule.useEffect(function()
+		-- upvalues: VpcEntryAnalytics (copy), UseRefResult (copy), UseStateResult (copy), VPCStepEnum (upval), UseRefResult1 (copy), GetRetryBehaviorFromErrorCodeAndRetryNumFunction (upval), Unknown (copy), UseStateResult7 (copy), VPCRetryBehaviorEnum (upval)
+		if VpcEntryAnalytics == nil or UseRefResult.current == UseStateResult then return end
+		UseRefResult.current = UseStateResult
+		
+		if UseStateResult == VPCStepEnum.NewParentCollectEmail then
+			UseRefResult1.current = false
+			VpcEntryAnalytics.remoteEmailShown()
 			
-			if UseStateResult == VPCStepEnum.NewParentCollectEmail then
-				if UseRefResult1 then
-					UseRefResult1.current = false
-				end
-				VpcEntryAnalytics.remoteEmailShown()
-				
-				return
-			elseif UseStateResult == VPCStepEnum.RequestSent then
+			return
+		end
+		if UseStateResult == VPCStepEnum.RequestSent then
+			VpcEntryAnalytics.remoteRequestSent()
+			
+			return
+		end
+		if UseStateResult == VPCStepEnum.Error then
+			if GetRetryBehaviorFromErrorCodeAndRetryNumFunction(Unknown, UseStateResult7) == VPCRetryBehaviorEnum.Success then
 				VpcEntryAnalytics.remoteRequestSent()
 				
 				return
-			else
-				if UseStateResult == VPCStepEnum.Error then
-					if GetRetryBehaviorFromErrorCodeAndRetryNumFunction(Unknown, UseStateResult7) == VPCRetryBehaviorEnum.Success then
-						VpcEntryAnalytics.remoteRequestSent()
-						
-						return
-					end
-					VpcEntryAnalytics.remoteRequestError(Unknown)
-				end
 			end
-		end, {
-			UseStateResult,
-			Unknown,
-			UseStateResult7,
-			VpcEntryAnalytics
-		})
-	end
+			VpcEntryAnalytics.remoteRequestError(Unknown)
+		end
+	end, {
+		UseStateResult,
+		Unknown,
+		UseStateResult7,
+		VpcEntryAnalytics
+	})
+	
 	if UseStateResult == VPCStepEnum.RequestSent then
 		AuthMsgShownFunction(EntryPointEventCtx, "", VpcEventConstants.confirmationPageLoadField, "")
 		
@@ -273,7 +268,7 @@ return function(p1)
 				-- upvalues: AuthFormInteractionFunction (upval), EntryPointEventCtx (copy), VpcEventConstants (upval), VpcEntryAnalytics (copy), UseRefResult1 (copy), handleEmailInput (copy)
 				AuthFormInteractionFunction(EntryPointEventCtx, VpcEventConstants.collectEmailPageInteractFormField)
 				
-				if VpcEntryAnalytics and UseRefResult1 and not UseRefResult1.current and p2 ~= "" then
+				if VpcEntryAnalytics and not UseRefResult1.current and p2 ~= "" then
 					UseRefResult1.current = true
 					VpcEntryAnalytics.remoteEmailEntered()
 				end

@@ -3,6 +3,7 @@ local Players = game:GetService("Players")
 local GuiService = game:GetService("GuiService")
 local HttpService = game:GetService("HttpService")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
+local RunService = game:GetService("RunService")
 local ThirdPartyUserService = game:GetService("ThirdPartyUserService")
 local TouchEnabled = UserInputService.TouchEnabled
 local Parent = script.Parent
@@ -43,9 +44,6 @@ local FFlagNotificationDeeplinkTapListenersEnabled = NotificationsCommonModule.F
 local DeeplinkTapListeners = if FFlagNotificationDeeplinkTapListenersEnabled then NotificationsCommonModule.DeeplinkTapListeners else nil
 local SpringAnimatedItem = UIBloxModule.Utility.SpringAnimatedItem
 local IconsNavigationClose = UIBloxModule.App.ImageSet.Images["icons/navigation/close"]
-local GetFFlagEnableChatNewMessageFunction = SharedFlagsModule.GetFFlagEnableChatNewMessage
-local ClientToastNotificationsEnabledEngineFeature = game:GetEngineFeature("ClientToastNotificationsEnabled")
-local EnableClientToastNotificationsReducedMotion = game:DefineFastFlag("EnableClientToastNotificationsReducedMotion", false)
 local EnableNotificationsToastTTLFix = game:DefineFastFlag("EnableNotificationsToastTTLFix", false)
 local Default = require(Parent.ToastNotificationSnoozeManager).default
 local GetFStringPCGDKFilteredNotificationTypesFunction = SharedFlagsModule.GetFStringPCGDKFilteredNotificationTypes
@@ -57,6 +55,7 @@ end
 
 local GetFFlagFilterSecurityAlertsVRToastEnabledFunction = SharedFlagsModule.GetFFlagFilterSecurityAlertsVRToastEnabled
 local FFlagPioneerHideOtherGameInvites = SharedFlagsModule.FFlagPioneerHideOtherGameInvites
+local FFlagPioneerHideOtherGameInvites1 = SharedFlagsModule.FFlagPioneerHideOnlinePresenceToast and FFlagPioneerHideOtherGameInvites
 
 local _ = function()
 	-- upvalues: Parent1 (copy)
@@ -116,7 +115,7 @@ local IsToastToRightFunction = ToastNotificationHelperModule.isToastToRight
 local CalculateTimeRemainingFunction = ToastNotificationHelperModule.calculateTimeRemaining
 
 return function(p1)
-	-- upvalues: TypeModule (copy), ToastNotificationHelperModule (copy), ConstantsModule (copy), ToastNotificationProtocol (copy), ReactModule (copy), UserGameSettings (copy), GetNotificationSizeFunction (copy), GetDeviceOrientationFunction (copy), FFlagFriendshipNotifsUseSendrExperiment (copy), CalculateToastPositionFunction (copy), IsToastToRightFunction (copy), FFlagPioneerHideOtherGameInvites (copy), UseIsSpatialFunction (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), UserInputService (copy), UseKeyCodeHoldModule (copy), UseStyleFunction (copy), Players (copy), LoggerModule (copy), AnalyticsServiceModule (copy), ToastNotificationSessionizationHelperModule (copy), CryoModule (copy), Default (copy), Flag (ref), v1 (ref), v2 (ref), IXPServiceWrapper (copy), FriendshipNotifsUseSendrLayerName (copy), FRRToastPositionVariantKey (copy), EnableNotificationsToastTTLFix (copy), ClientToastNotificationsEnabledEngineFeature (copy), GuiService (copy), FFlagNotificationDeeplinkTapListenersEnabled (copy), DeeplinkTapListeners (copy), JoinExperienceFunction (copy), HttpService (copy), CalculateTimeRemainingFunction (copy), LifecycleEventsModule (copy), GetFStringPCGDKFilteredNotificationTypesFunction (copy), ThirdPartyUserService (copy), EnableDisplayLoggingForToastsFix (copy), MarshalNotificationDataFunction (copy), IsTenFootInterfaceFunction (copy), GetFFlagFilterSecurityAlertsVRToastEnabledFunction (copy), GetFFlagEnableChatNewMessageFunction (copy), Parent1 (copy), findShareLink (copy), SpringOptions (copy), ReactOtterModule (copy), IsVRAppBuildFunction (copy), TouchEnabled (copy), ImageSetLabel (copy), IconsNavigationClose (copy), SpringAnimatedItem (copy), SwipeDetectionWrapperModule (copy), ClientNotificationWrapperModule (copy), EnableClientToastNotificationsReducedMotion (copy), NotificationCardProviderModule (copy), NotificationCardModule (copy), ToastVRWrapperModule (copy), ToastNotificationSnoozeMenuModule (copy), DeeplinkConfirmationModal (copy)
+	-- upvalues: TypeModule (copy), ToastNotificationHelperModule (copy), ConstantsModule (copy), ToastNotificationProtocol (copy), ReactModule (copy), UserGameSettings (copy), GetNotificationSizeFunction (copy), GetDeviceOrientationFunction (copy), FFlagFriendshipNotifsUseSendrExperiment (copy), CalculateToastPositionFunction (copy), IsToastToRightFunction (copy), FFlagPioneerHideOtherGameInvites (copy), UseIsSpatialFunction (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), UserInputService (copy), UseKeyCodeHoldModule (copy), UseStyleFunction (copy), Players (copy), LoggerModule (copy), AnalyticsServiceModule (copy), ToastNotificationSessionizationHelperModule (copy), CryoModule (copy), Default (copy), Flag (ref), v1 (ref), v2 (ref), IXPServiceWrapper (copy), FriendshipNotifsUseSendrLayerName (copy), FRRToastPositionVariantKey (copy), EnableNotificationsToastTTLFix (copy), GuiService (copy), FFlagNotificationDeeplinkTapListenersEnabled (copy), DeeplinkTapListeners (copy), JoinExperienceFunction (copy), HttpService (copy), CalculateTimeRemainingFunction (copy), LifecycleEventsModule (copy), GetFStringPCGDKFilteredNotificationTypesFunction (copy), ThirdPartyUserService (copy), EnableDisplayLoggingForToastsFix (copy), MarshalNotificationDataFunction (copy), IsTenFootInterfaceFunction (copy), GetFFlagFilterSecurityAlertsVRToastEnabledFunction (copy), RunService (copy), FFlagPioneerHideOtherGameInvites1 (copy), Parent1 (copy), findShareLink (copy), SpringOptions (copy), ReactOtterModule (copy), IsVRAppBuildFunction (copy), TouchEnabled (copy), ImageSetLabel (copy), IconsNavigationClose (copy), SpringAnimatedItem (copy), SwipeDetectionWrapperModule (copy), ClientNotificationWrapperModule (copy), NotificationCardProviderModule (copy), NotificationCardModule (copy), ToastVRWrapperModule (copy), ToastNotificationSnoozeMenuModule (copy), DeeplinkConfirmationModal (copy)
 	local IsRenderLocationMatch = p1.renderLocation == TypeModule.RenderLocationEnum.CoreScript
 	local IsDesktopDevice = ToastNotificationHelperModule.isDesktopDevice()
 	local Experience = if IsRenderLocationMatch then ConstantsModule.CardTopMargin.Experience else ConstantsModule.CardTopMargin.App
@@ -313,10 +312,10 @@ return function(p1)
 	
 	local UseResult1 = nil
 	UseResult1 = if EnableNotificationsToastTTLFix then function(NotificationId, Delay, p2)
-		-- upvalues: UseResult (copy), UseRefResult (copy), v122 (copy), TypeModule (upval), UserId (copy), ClientToastNotificationsEnabledEngineFeature (upval), GuiService (upval), Default1 (copy), UseStateResult2_6 (copy), UseStateResult2_8 (copy)
+		-- upvalues: UseResult (copy), UseRefResult (copy), v122 (copy), TypeModule (upval), UserId (copy), GuiService (upval), Default1 (copy), UseStateResult2_6 (copy), UseStateResult2_8 (copy)
 		UseResult()
 		UseStateResult2_8((task.delay(Delay, function()
-			-- upvalues: UseRefResult (upval), UseResult (upval), v122 (upval), TypeModule (upval), UserId (upval), p2 (copy), ClientToastNotificationsEnabledEngineFeature (upval), GuiService (upval), NotificationId (copy), Default1 (upval), UseStateResult2_6 (upval)
+			-- upvalues: UseRefResult (upval), UseResult (upval), v122 (upval), TypeModule (upval), UserId (upval), p2 (copy), GuiService (upval), NotificationId (copy), Default1 (upval), UseStateResult2_6 (upval)
 			if UseRefResult.current then
 				UseResult()
 				
@@ -324,7 +323,7 @@ return function(p1)
 			end
 			v122(TypeModule.ToastNotificationActionsEnum.Ignored, UserId, p2)
 			
-			if ClientToastNotificationsEnabledEngineFeature and p2 and p2.luaNotifInfo then
+			if p2 and p2.luaNotifInfo then
 				GuiService:DismissNotification(NotificationId)
 				
 				return
@@ -335,14 +334,14 @@ return function(p1)
 			end
 		end)))
 	end else ReactModule.useCallback(function(NotificationId, Delay, p2)
-		-- upvalues: UseResult (copy), UseStateResult14 (copy), v122 (copy), TypeModule (upval), UserId (copy), ClientToastNotificationsEnabledEngineFeature (upval), GuiService (upval), Default1 (copy), UseStateResult2_6 (copy), UseStateResult2_8 (copy)
+		-- upvalues: UseResult (copy), UseStateResult14 (copy), v122 (copy), TypeModule (upval), UserId (copy), GuiService (upval), Default1 (copy), UseStateResult2_6 (copy), UseStateResult2_8 (copy)
 		UseResult()
 		UseStateResult2_8((task.delay(Delay, function()
-			-- upvalues: UseStateResult14 (upval), v122 (upval), TypeModule (upval), UserId (upval), p2 (copy), ClientToastNotificationsEnabledEngineFeature (upval), GuiService (upval), NotificationId (copy), Default1 (upval), UseStateResult2_6 (upval), UseResult (upval)
+			-- upvalues: UseStateResult14 (upval), v122 (upval), TypeModule (upval), UserId (upval), p2 (copy), GuiService (upval), NotificationId (copy), Default1 (upval), UseStateResult2_6 (upval), UseResult (upval)
 			if not UseStateResult14 then
 				v122(TypeModule.ToastNotificationActionsEnum.Ignored, UserId, p2)
 				
-				if ClientToastNotificationsEnabledEngineFeature and p2 and p2.luaNotifInfo then
+				if p2 and p2.luaNotifInfo then
 					GuiService:DismissNotification(NotificationId)
 					
 					return
@@ -354,9 +353,9 @@ return function(p1)
 		end)))
 	end, { UseStateResult14 })
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult6 (copy), UseStateResult7 (copy), ClientToastNotificationsEnabledEngineFeature (upval), GuiService (upval), Default1 (copy), UseStateResult2_6 (copy), UseResult (copy)
+		-- upvalues: UseStateResult6 (copy), UseStateResult7 (copy), GuiService (upval), Default1 (copy), UseStateResult2_6 (copy), UseResult (copy)
 		if UseStateResult6 and UseStateResult7 and UseStateResult7.id == UseStateResult6.id then
-			if ClientToastNotificationsEnabledEngineFeature and UseStateResult6.luaNotifInfo then
+			if UseStateResult6.luaNotifInfo then
 				GuiService:DismissNotification(UseStateResult6.id)
 				
 				return
@@ -557,7 +556,7 @@ return function(p1)
 	})
 	
 	local function v137(p3, p4)
-		-- upvalues: GetFStringPCGDKFilteredNotificationTypesFunction (upval), ThirdPartyUserService (upval), Default1 (copy), TypeModule (upval), EnableDisplayLoggingForToastsFix (upval), Default (upval), v122 (copy), UserId (copy), UseStateResult2_5 (copy), ConstantsModule (upval), UseResult1 (ref), UseResult6 (copy), ClientToastNotificationsEnabledEngineFeature (upval), GuiService (upval), UseStateResult2_9 (copy)
+		-- upvalues: GetFStringPCGDKFilteredNotificationTypesFunction (upval), ThirdPartyUserService (upval), Default1 (copy), TypeModule (upval), EnableDisplayLoggingForToastsFix (upval), Default (upval), v122 (copy), UserId (copy), UseStateResult2_5 (copy), ConstantsModule (upval), UseResult1 (ref), UseResult6 (copy), GuiService (upval), UseStateResult2_9 (copy)
 		p3.displayTimestamp = DateTime.now().UnixTimestampMillis
 		
 		if GetFStringPCGDKFilteredNotificationTypesFunction()[p3.notificationType] and (ThirdPartyUserService and (ThirdPartyUserService:IsChatRestrictionSupported() and ThirdPartyUserService.FriendCommunicationRestrictionStatus ~= Enum.ChatRestrictionStatus.NotRestricted)) then
@@ -594,7 +593,7 @@ return function(p1)
 		if p4 == "display" then
 			UseResult6(p3)
 		end
-		if ClientToastNotificationsEnabledEngineFeature and p3 and p3.luaNotifInfo then
+		if p3 and p3.luaNotifInfo then
 			GuiService:OnNotificationDisplayed(p3.id)
 		end
 		UseStateResult2_9(nil)
@@ -626,10 +625,15 @@ return function(p1)
 	end
 	
 	local UseResult8 = ReactModule.useCallback(function(Current)
-		-- upvalues: IsTenFootInterfaceFunction (upval), TypeModule (upval), GetFFlagFilterSecurityAlertsVRToastEnabledFunction (upval), UseIsSpatialResult (copy), GetFFlagEnableChatNewMessageFunction (upval), Default1 (copy), FFlagPioneerHideOtherGameInvites (upval), UseRefResult3 (copy), UseRefResult1 (copy), Parent1 (upval), UseRefResult2 (copy), findShareLink (upval), v139 (copy), MarshalNotificationDataFunction (upval), UseStateResult2_6 (copy), LifecycleEventsModule (upval)
+		-- upvalues: IsTenFootInterfaceFunction (upval), TypeModule (upval), GetFFlagFilterSecurityAlertsVRToastEnabledFunction (upval), UseIsSpatialResult (copy), RunService (upval), Default1 (copy), FFlagPioneerHideOtherGameInvites1 (upval), Parent1 (upval), FFlagPioneerHideOtherGameInvites (upval), UseRefResult3 (copy), UseRefResult1 (copy), UseRefResult2 (copy), findShareLink (upval), v139 (copy), MarshalNotificationDataFunction (upval), UseStateResult2_6 (copy), LifecycleEventsModule (upval)
 		if IsTenFootInterfaceFunction() and Current and Current.notificationType ~= nil and Current.notificationType ~= TypeModule.NotificationTypeEnum.ClientNotification then return end
 		if GetFFlagFilterSecurityAlertsVRToastEnabledFunction() and UseIsSpatialResult and Current and Current.notificationType ~= nil and Current.notificationType == TypeModule.NotificationTypeEnum.SecurityAlert then return end
-		if Current and Current.notificationType == TypeModule.NotificationTypeEnum.ChatNewMessage and not GetFFlagEnableChatNewMessageFunction() and Current.content and Current.content.id then
+		if Current and Current.notificationType == TypeModule.NotificationTypeEnum.ChatNewMessage and RunService:IsStudio() and Current.content and Current.content.id ~= nil then
+			Default1:dismissNotification(Current.content.id)
+			
+			return
+		end
+		if FFlagPioneerHideOtherGameInvites1 and Current and Current.content and Current.content.id ~= nil and ((Current.notificationType or Current.content.notificationType) == TypeModule.NotificationTypeEnum.PresenceOnlineToast and require(Parent1.PioneerInviteFilter).isActive()) then
 			Default1:dismissNotification(Current.content.id)
 			
 			return
@@ -899,7 +903,7 @@ return function(p1)
 		})
 	})
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: ReactModule (upval), SpringAnimatedItem (upval), UseStateResult1 (copy), UseStateResult5_1 (copy), UseStateResult6 (copy), v122 (copy), TypeModule (upval), UserId (copy), UseStateResult2_14 (copy), UseStateResult8 (copy), SpringOptions (upval), IsVRAppBuild (copy), UseStateResult5 (copy), UseStateResult2_5 (copy), UseResult4 (copy), SwipeDetectionWrapperModule (upval), UseResult2 (copy), UseStateResult2_15 (copy), ClientToastNotificationsEnabledEngineFeature (upval), ClientNotificationWrapperModule (upval), UseStateResult2_16 (copy), EnableClientToastNotificationsReducedMotion (upval), UseAnimatedBindingResult (copy), UseStateResult5_2 (copy), TextButton (copy), NotificationCardProviderModule (upval), UseStateResult11 (copy), UseResult7 (copy), NotificationCardModule (upval), UseStateResult15_1 (copy), UseStateResult19 (ref), IsUsePreferredInputResultMatch (copy), HoldProgress (copy)
+		-- upvalues: ReactModule (upval), SpringAnimatedItem (upval), UseStateResult1 (copy), UseStateResult5_1 (copy), UseStateResult6 (copy), v122 (copy), TypeModule (upval), UserId (copy), UseStateResult2_14 (copy), UseStateResult8 (copy), SpringOptions (upval), IsVRAppBuild (copy), UseStateResult5 (copy), UseStateResult2_5 (copy), UseResult4 (copy), SwipeDetectionWrapperModule (upval), UseResult2 (copy), UseStateResult2_15 (copy), ClientNotificationWrapperModule (upval), UseStateResult2_16 (copy), UseStateResult5_2 (copy), TextButton (copy), NotificationCardProviderModule (upval), UseStateResult11 (copy), UseResult7 (copy), UseAnimatedBindingResult (copy), NotificationCardModule (upval), UseStateResult15_1 (copy), UseStateResult19 (ref), IsUsePreferredInputResultMatch (copy), HoldProgress (copy)
 		return ReactModule.createElement(SpringAnimatedItem.AnimatedFrame, {
 			regularProps = {
 				ClipsDescendants = false,
@@ -948,12 +952,11 @@ return function(p1)
 					end
 				end
 			}, {
-				NotificationProvider = if ClientToastNotificationsEnabledEngineFeature and UseStateResult6 and UseStateResult6.luaNotifInfo and UseStateResult6.id then ReactModule.createElement(ClientNotificationWrapperModule, {
+				NotificationProvider = if UseStateResult6 and UseStateResult6.luaNotifInfo and UseStateResult6.id then ReactModule.createElement(ClientNotificationWrapperModule, {
 					notificationInfo = UseStateResult6.luaNotifInfo,
 					notificationId = UseStateResult6.id,
 					onPause = UseStateResult2_16,
 					onHover = UseStateResult2_14,
-					transparency = if EnableClientToastNotificationsReducedMotion then UseAnimatedBindingResult else nil,
 					width = UseStateResult1.X
 				}, {
 					ToastCloseButton = if UseStateResult5_2 then TextButton else nil

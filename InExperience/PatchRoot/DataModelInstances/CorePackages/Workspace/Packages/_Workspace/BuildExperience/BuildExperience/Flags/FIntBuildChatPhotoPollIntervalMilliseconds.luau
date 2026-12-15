@@ -1,0 +1,1 @@
+﻿return game:DefineFastInt("BuildChatPhotoPollIntervalMilliseconds", 2000)

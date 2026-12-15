@@ -1,0 +1,1 @@
+﻿return game:DefineFastFlag("DictationStreamingAudio", false) and game:GetEngineFeature("SpeechToTextEnableStreaming")

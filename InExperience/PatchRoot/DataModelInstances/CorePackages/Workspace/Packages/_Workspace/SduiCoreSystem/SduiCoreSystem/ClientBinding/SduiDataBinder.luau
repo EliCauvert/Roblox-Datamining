@@ -29,6 +29,7 @@ local FFlagSduiLeaderboardComponent = SharedFlagsModule.FFlagSduiLeaderboardComp
 local FFlagSduiCapabilityBindings = SharedFlagsModule.FFlagSduiCapabilityBindings
 local FFlagSduiSupportRatingNoPercent = SharedFlagsModule.FFlagSduiSupportRatingNoPercent
 local FFlagSduiAddMarketplaceItemFavoriteHydrationModule = require(SduiCoreSystem.FFlagSduiAddMarketplaceItemFavoriteHydration)
+local FFlagSduiUniverseOnlyFetchFetchableFields = SharedFlagsModule.FFlagSduiUniverseOnlyFetchFetchableFields
 local FFlagSduiBuyRobuxHydration = SharedFlagsModule.FFlagSduiBuyRobuxHydration
 local FFlagSduiToggleGamePassVote = SharedFlagsModule.FFlagSduiToggleGamePassVote
 local FFlagEnableGroupSidebarSdui = SharedFlagsModule.FFlagEnableGroupSidebarSdui
@@ -454,7 +455,7 @@ local config1 = {
 	badge = getDataHydrationField,
 	creator = getDataHydrationField,
 	universe = function(p7, Entry, p8, p9, p10)
-		-- upvalues: getUniverseIcon (copy), DataHydrationModule (copy), getUniverseVoteRatingText (copy), FFlagSduiSupportRatingNoPercent (copy), getDataHydrationField (copy), TryGetPathFromDataModule (copy), calculateDerivedFieldValue (copy), DataStatus (copy)
+		-- upvalues: getUniverseIcon (copy), DataHydrationModule (copy), getUniverseVoteRatingText (copy), FFlagSduiSupportRatingNoPercent (copy), getDataHydrationField (copy), TryGetPathFromDataModule (copy), calculateDerivedFieldValue (copy), FFlagSduiUniverseOnlyFetchFetchableFields (copy), DataStatus (copy)
 		if #Entry == 2 then
 			if Entry[2] == "icon" then
 				return getUniverseIcon(p8, p9)
@@ -499,7 +500,10 @@ local config1 = {
 		end
 		if Flag then
 			return v1, StatusResult
-		elseif GameInfo2 then
+		end
+		local NoFetchableFields = if FFlagSduiUniverseOnlyFetchFetchableFields then not GameInfoStore.fetchableFields or GameInfoStore.fetchableFields[Entry[2]] == true else nil
+		
+		if GameInfo2 and (not FFlagSduiUniverseOnlyFetchFetchableFields or FFlagSduiUniverseOnlyFetchFetchableFields and (DataResult == nil or NoFetchableFields)) then
 			GameInfoStore.getAndFetchGameInfo(p8)
 			
 			return nil, DataStatus.NotReady

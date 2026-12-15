@@ -1,0 +1,1 @@
+﻿return game:DefineFastFlag("PresenceStoreKeepLastKnownPresence", false) and require(script.Parent.FFlagPresenceStoreRefetchOnClear)

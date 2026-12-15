@@ -9,5 +9,6 @@ return {
 	useAppPolicy = require(script.useAppPolicy),
 	Enum = {
 		CrossPlayCapabilities = require(script.Enum.CrossPlayCapabilities)
-	}
+	},
+	["jest.config"] = script["jest.config"]
 }

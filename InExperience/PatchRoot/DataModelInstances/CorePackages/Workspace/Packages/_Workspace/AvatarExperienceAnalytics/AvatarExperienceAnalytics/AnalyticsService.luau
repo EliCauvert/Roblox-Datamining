@@ -28,14 +28,14 @@ return {
 				throttlingPercentage = 10000,
 				eventName = EventName,
 				backends = { Default.TelemetryBackends.EventIngest }
-			}, { "addSessionId", "addSessionInfo" }, p2, p1)
+			}, { Enum.TelemetryStandardizedField.AddSessionInfo }, p2, p1)
 			
 			if AXSendSessionForEvents then
 				Default:logRobloxTelemetryEvent({
 					eventName = "sessionIdDebugEvent",
 					throttlingPercentage = 10000,
 					backends = { Default.TelemetryBackends.EventIngest }
-				}, { "addSessionInfo" }, {
+				}, { Enum.TelemetryStandardizedField.AddSessionInfo }, {
 					testEventName = EventName,
 					sessionTagL2a = SessionService:GetSessionTag("level2a")
 				}, p1)

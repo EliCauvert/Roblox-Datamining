@@ -13,12 +13,13 @@ local SendUnifiedPurchaseEventLogModule = require(Parent.Utils.sendUnifiedPurcha
 local UnifiedPurchaseEventNameEnumModule = require(Parent.Enums.UnifiedPurchaseEventNameEnum)
 local GetFeatureKeyForSurfaceModule = require(Parent.Utils.getFeatureKeyForSurface)
 local FFlagRefetchBothOfferKeysAfterPurchaseModule = require(Parent.Flags.FFlagRefetchBothOfferKeysAfterPurchase)
+local FFlagCompletePurchaseLogProductUniverseIdModule = require(Parent.Flags.FFlagCompletePurchaseLogProductUniverseId)
 local InExperienceOffersModule = require(Parent.Parent.InExperienceOffers)
 
 return function(p1)
-	-- upvalues: ThunkModule (copy), Workspace (copy), PurchaseCompleteRecievedModule (copy), InExperienceOffersModule (copy), FFlagRefetchBothOfferKeysAfterPurchaseModule (copy), GetFeatureKeyForSurfaceModule (copy), LogUnifiedPurchaseTelemetryCounterModule (copy), UnifiedPurchaseTelemetryModule (copy), SendUnifiedPurchaseEventLogModule (copy), UnifiedPurchaseEventNameEnumModule (copy), FFlagSkipCompletionModalForMarketplace (copy), SetPromptStateModule (copy), PromptStateModule (copy), CompleteRequestModule (copy)
+	-- upvalues: ThunkModule (copy), Workspace (copy), PurchaseCompleteRecievedModule (copy), InExperienceOffersModule (copy), FFlagRefetchBothOfferKeysAfterPurchaseModule (copy), GetFeatureKeyForSurfaceModule (copy), LogUnifiedPurchaseTelemetryCounterModule (copy), UnifiedPurchaseTelemetryModule (copy), SendUnifiedPurchaseEventLogModule (copy), UnifiedPurchaseEventNameEnumModule (copy), FFlagCompletePurchaseLogProductUniverseIdModule (copy), FFlagSkipCompletionModalForMarketplace (copy), SetPromptStateModule (copy), PromptStateModule (copy), CompleteRequestModule (copy)
 	return ThunkModule.new(script.Name, {}, function(p2, _)
-		-- upvalues: Workspace (upval), PurchaseCompleteRecievedModule (upval), InExperienceOffersModule (upval), FFlagRefetchBothOfferKeysAfterPurchaseModule (upval), GetFeatureKeyForSurfaceModule (upval), p1 (copy), LogUnifiedPurchaseTelemetryCounterModule (upval), UnifiedPurchaseTelemetryModule (upval), SendUnifiedPurchaseEventLogModule (upval), UnifiedPurchaseEventNameEnumModule (upval), FFlagSkipCompletionModalForMarketplace (upval), SetPromptStateModule (upval), PromptStateModule (upval), CompleteRequestModule (upval)
+		-- upvalues: Workspace (upval), PurchaseCompleteRecievedModule (upval), InExperienceOffersModule (upval), FFlagRefetchBothOfferKeysAfterPurchaseModule (upval), GetFeatureKeyForSurfaceModule (upval), p1 (copy), LogUnifiedPurchaseTelemetryCounterModule (upval), UnifiedPurchaseTelemetryModule (upval), SendUnifiedPurchaseEventLogModule (upval), UnifiedPurchaseEventNameEnumModule (upval), FFlagCompletePurchaseLogProductUniverseIdModule (upval), FFlagSkipCompletionModalForMarketplace (upval), SetPromptStateModule (upval), PromptStateModule (upval), CompleteRequestModule (upval)
 		local DistributedGameTimeDelta = Workspace.DistributedGameTime - p2:getState().purchasingStartTime
 		p2:dispatch(PurchaseCompleteRecievedModule())
 		p2:flush()
@@ -71,7 +72,8 @@ return function(p1)
 					robux_price = PurchaseAnalyticsMetadata1.price,
 					surface = PurchaseAnalyticsMetadata1.surface,
 					user_roblox_balance = PurchaseAnalyticsMetadata1.userRobuxBalance,
-					salelocation_universeid = PurchaseAnalyticsMetadata1.saleLocationUniverseId
+					salelocation_universeid = PurchaseAnalyticsMetadata1.saleLocationUniverseId,
+					product_universeid = if FFlagCompletePurchaseLogProductUniverseIdModule then PurchaseAnalyticsMetadata1.productUniverseId else nil
 				})
 			end
 		end

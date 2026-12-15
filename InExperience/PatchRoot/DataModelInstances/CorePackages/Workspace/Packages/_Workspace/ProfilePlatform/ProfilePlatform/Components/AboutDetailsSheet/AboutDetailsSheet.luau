@@ -31,6 +31,7 @@ local FFlagSignalsNavP3Dispatch = SharedFlagsModule.FFlagSignalsNavP3Dispatch
 local FFlagProfileAboutDetailsUseSheet = SharedFlagsModule.FFlagProfileAboutDetailsUseSheet
 local FFlagEnableSplitPane = SharedFlagsModule.FFlagEnableSplitPane
 local FFlagEnableGroupHeader = SharedFlagsModule.FFlagEnableGroupHeader
+local FFlagTrustedFriendStarEnabled = SharedFlagsModule.FFlagTrustedFriendStarEnabled
 local SplitPaneStore = if FFlagEnableSplitPane then require(Parent.SplitPane).SplitPaneStore else nil
 local UseSignalState = if FFlagEnableSplitPane then require(Parent.SignalsReact).useSignalState else nil
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
@@ -143,7 +144,7 @@ local function AboutDetailsSheetLegacy(_)
 end
 
 local function AboutDetailsSheetFoundation(_)
-	-- upvalues: UseDispatchFunction (copy), FFlagEnableSplitPane (copy), UseSignalState (copy), SplitPaneStore (copy), ReactModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), FFlagEnableGroupHeader (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), UseNavigationPropsFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), View (copy), OverlayProvider (copy), Sheet (copy), SnapPoints (copy), Text (copy)
+	-- upvalues: UseDispatchFunction (copy), FFlagEnableSplitPane (copy), UseSignalState (copy), SplitPaneStore (copy), ReactModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), FFlagEnableGroupHeader (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), UseNavigationPropsFunction (copy), UseLocalizationFunction (copy), TextKeysModule (copy), View (copy), OverlayProvider (copy), FFlagTrustedFriendStarEnabled (copy), Sheet (copy), SnapPoints (copy), Text (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseSignalStateResult = if FFlagEnableSplitPane then UseSignalState(SplitPaneStore.getStore().getIsSplitEnabled) else false
 	local UseResult = ReactModule.useCallback(function()
@@ -201,7 +202,10 @@ local function AboutDetailsSheetFoundation(_)
 		HasUseStateResult = true
 	end
 	return ReactModule.createElement(View, { ref = UseStateResult2, Size = UDim2.fromScale(1, 1) }, {
-		Overlay = HasUseStateResult and ReactModule.createElement(OverlayProvider, { gui = Gui }, {
+		Overlay = HasUseStateResult and ReactModule.createElement(OverlayProvider, {
+			gui = Gui,
+			DisplayOrder = if FFlagTrustedFriendStarEnabled and Gui == nil then 2147483646 else nil
+		}, {
 			AboutSheet = ReactModule.createElement(Sheet.Root, {
 				isOpen = true,
 				preferCenterSheet = true,

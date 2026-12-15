@@ -20,7 +20,6 @@ local FFlagConsoleChatUseChromeFocusUtils = SharedFlagsModule.FFlagConsoleChatUs
 local FFlagChromeShortcutChatOpenKeyboard = SharedFlagsModule.FFlagChromeShortcutChatOpenKeyboard
 local FFlagAddSwitchTabHintsToIEM = SharedFlagsModule.FFlagAddSwitchTabHintsToIEM
 local IsSideSheetEnabledModule = require(CorePackages.Workspace.Packages.InExperienceSideSheetUtils.isSideSheetEnabled)
-local FFlagSideSheetFocusNav = SharedFlagsModule.FFlagSideSheetFocusNav
 local Flags = Chrome.Flags
 local FFlagRespawnChromeShortcutTelemetryModule = require(Flags.FFlagRespawnChromeShortcutTelemetry)
 local FFlagLeaveActionChromeShortcutTelemetryModule = require(Flags.FFlagLeaveActionChromeShortcutTelemetry)
@@ -171,7 +170,7 @@ local function activateBack()
 end
 
 function registerShortcuts()
-	-- upvalues: ServiceModule (copy), config (copy), config1 (copy), FFlagChromeShortcutAddRespawnLeaveToIEM (copy), FFlagChromeShortcutChatOpenKeyboard (copy), FFlagEnableConsoleExpControls (copy), ChatSelectorModule (copy), FFlagConsoleChatUseChromeFocusUtils (copy), FocusNavigationStore (copy), FocusUtils (copy), GameSettings (copy), FocusSelectExpChatModule (copy), RobloxGui (copy), IsSideSheetEnabledModule (copy), FFlagSideSheetFocusNav (copy), GetSideSheetVisibilityFunction (copy), ToggleSideSheetFunction (copy), activateBack (copy), FFlagRemoveLeaveShortcutFromLeaveConfirm (copy), FFlagRemoveRespawnShortcutFromRespawnConfirmation (copy), GuiService (copy), GamepadService (copy)
+	-- upvalues: ServiceModule (copy), config (copy), config1 (copy), FFlagChromeShortcutAddRespawnLeaveToIEM (copy), FFlagChromeShortcutChatOpenKeyboard (copy), FFlagEnableConsoleExpControls (copy), ChatSelectorModule (copy), FFlagConsoleChatUseChromeFocusUtils (copy), FocusNavigationStore (copy), FocusUtils (copy), GameSettings (copy), FocusSelectExpChatModule (copy), RobloxGui (copy), IsSideSheetEnabledModule (copy), GetSideSheetVisibilityFunction (copy), ToggleSideSheetFunction (copy), activateBack (copy), FFlagRemoveLeaveShortcutFromLeaveConfirm (copy), FFlagRemoveRespawnShortcutFromRespawnConfirmation (copy), GuiService (copy), GamepadService (copy)
 	ServiceModule:registerShortcut({
 		id = "leave",
 		label = "CoreScripts.TopBar.Leave",
@@ -256,7 +255,7 @@ function registerShortcuts()
 		actionName = "UnibarGamepadMenu",
 		keyCode = Enum.KeyCode.ButtonR2,
 		activated = function()
-			-- upvalues: RobloxGui (upval), FFlagConsoleChatUseChromeFocusUtils (upval), FocusNavigationStore (upval), IsSideSheetEnabledModule (upval), FFlagSideSheetFocusNav (upval), GetSideSheetVisibilityFunction (upval), ToggleSideSheetFunction (upval)
+			-- upvalues: RobloxGui (upval), FFlagConsoleChatUseChromeFocusUtils (upval), FocusNavigationStore (upval), IsSideSheetEnabledModule (upval), GetSideSheetVisibilityFunction (upval), ToggleSideSheetFunction (upval)
 			local SettingsHubModule = require(RobloxGui.Modules.Settings.SettingsHub)
 			
 			if SettingsHubModule:GetVisibility() then
@@ -267,7 +266,7 @@ function registerShortcuts()
 			if FFlagConsoleChatUseChromeFocusUtils and FocusNavigationStore.getChatInputBarFocused(false) then
 				FocusNavigationStore.unfocusChatInputBar()
 			end
-			if not IsSideSheetEnabledModule or not FFlagSideSheetFocusNav then
+			if not IsSideSheetEnabledModule then
 				SettingsHubModule:SetVisibility(true)
 			elseif not GetSideSheetVisibilityFunction() then
 				ToggleSideSheetFunction(true)

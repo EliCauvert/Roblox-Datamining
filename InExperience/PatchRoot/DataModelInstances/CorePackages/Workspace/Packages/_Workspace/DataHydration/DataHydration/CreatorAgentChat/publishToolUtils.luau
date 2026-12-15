@@ -1,20 +1,26 @@
 ﻿local HttpService = game:GetService("HttpService")
 local DebugModule = require(script.Parent.debug)
 local _ = require(script.Parent.types)
-local list = {
+local FFlagBuildExperienceSavePlaceToolModule = require(script.Parent.FFlagBuildExperienceSavePlaceTool)
+local List = {
 	"studio_save_and_publish",
 	"cas_save_and_publish",
 	"save_and_publish"
 }
+
+if FFlagBuildExperienceSavePlaceToolModule then
+	table.insert(List, "save_place")
+end
 local t = {}
 
-for _, value in list do
+for _, value in List do
 	t[string.lower((string.gsub(value, "[_%-%s]", "")))] = true
 end
 local config = {
 	save_and_publish = true,
 	cas_save_and_publish = true,
-	studio_save_and_publish = true
+	studio_save_and_publish = true,
+	save_place = if FFlagBuildExperienceSavePlaceToolModule then true else nil
 }
 
 local function _(Text: string): string
@@ -149,45 +155,83 @@ local _ = function(Text: string)
 	return if Match == nil then nil else tonumber(Match)
 end
 
+local list = { "version", "versionNumber", "publishedVersionNumber" }
+local config1 = { failed = true, failure = true, error = true }
+
 local _ = function(p3)
 	-- upvalues: HttpService (copy)
 	local Success, Result = pcall(HttpService.JSONDecode, HttpService, p3)
 	
-	return if Success and typeof(Result) == "table" and (Result.type == "text" and typeof(Result.text) == "string") then Result else nil
+	return if Success and typeof(Result) == "table" then Result else nil
 end
 
-local function getToolCallPublishedVersionNumber(p3, p4)
-	-- upvalues: HttpService (copy)
-	local Content = p3.content
-	
+local function readVersionField(Content)
+	-- upvalues: config1 (copy), list (copy)
 	if typeof(Content) ~= "table" then
 		return nil
 	end
+	if typeof(Content.status) == "string" and config1[string.lower(Content.status)] then
+		return nil
+	end
 	local Number = nil
-	for _, value in Content do
-		local Text = if typeof(value.content) == "table" then value.content.text else value.text
+	for _, value in list do
+		local ContentEntry = Content[value]
+		Number = if typeof(ContentEntry) == "number" or typeof(ContentEntry) == "string" then tonumber(ContentEntry) else nil
 		
-		if typeof(Text) == "string" then
-			local Success, Result = pcall(HttpService.JSONDecode, HttpService, Text)
-			local Result1 = if Success and typeof(Result) == "table" and (Result.type == "text" and typeof(Result.text) == "string") then Result else nil
-			local Text1 = if Result1 == nil then if p4 then Text else nil else Result1.text
-			local NoText = Text1 == nil
-			
-			if not NoText then
-				local Match: string? = string.match(Text1, "^%s*Saved as version%s+(%d+)%s*%.?%s*$")
-				Number = if Match == nil then nil else tonumber(Match)
-				NoText = Number == nil
-			end
-			if not NoText then
-				return Number
-			end
+		if Number ~= nil and Number >= 1 and Number % 1 == 0 then
+			return Number
 		end
 	end
 	return nil
 end
 
+local function getValuePublishedVersionNumber(RawOutput, p3)
+	-- upvalues: readVersionField (copy), HttpService (copy)
+	if typeof(RawOutput) == "table" then
+		return (readVersionField(RawOutput))
+	elseif typeof(RawOutput) ~= "string" then
+		return nil
+	else
+		local Success, Result = pcall(HttpService.JSONDecode, HttpService, RawOutput)
+		local Result1 = if Success and typeof(Result) == "table" then Result else nil
+		local VersionField = readVersionField(Result1)
+		
+		if VersionField ~= nil then
+			return VersionField
+		end
+		local IsString: boolean = Result1 ~= nil and (Result1.type == "text" and typeof(Result1.text) == "string")
+		local Text = if IsString then Result1.text elseif p3 then RawOutput else nil
+		
+		if Text == nil then
+			return nil
+		else
+			local Match: string? = string.match(Text, "^%s*Saved as version%s+(%d+)%s*%.?%s*$")
+			
+			return if Match == nil then nil else tonumber(Match)
+		end
+	end
+end
+
+local function getToolCallPublishedVersionNumber(p3, p4)
+	-- upvalues: getValuePublishedVersionNumber (copy), readVersionField (copy)
+	local Content = p3.content
+	
+	if typeof(Content) == "table" then
+		local ValuePublishedVersionNumber = nil
+		for _, value in Content do
+			local Content1 = if typeof(value.content) == "table" then value.content else value
+			ValuePublishedVersionNumber = getValuePublishedVersionNumber(Content1.text, p4) or readVersionField(Content1)
+			
+			if ValuePublishedVersionNumber ~= nil then
+				return ValuePublishedVersionNumber
+			end
+		end
+	end
+	return (getValuePublishedVersionNumber(p3.rawOutput, p4))
+end
+
 return {
-	PUBLISH_PLACE_TOOL_IDENTIFIERS = list,
+	PUBLISH_PLACE_TOOL_IDENTIFIERS = List,
 	includesPublishPlaceTool = function(p5): boolean
 		-- upvalues: toolCallMatchesPublishPlace (copy)
 		for _, toolCall in p5.toolCalls do

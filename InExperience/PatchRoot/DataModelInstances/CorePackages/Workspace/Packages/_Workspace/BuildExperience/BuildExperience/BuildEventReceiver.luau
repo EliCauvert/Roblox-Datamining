@@ -5,6 +5,7 @@ local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local ReactModule = require(Parent.React)
 local RealtimeDeliveryModule = require(Parent.RealtimeDelivery)
+local ToastNotificationModule = require(Parent.ToastNotification)
 local ToastNotificationsProtocolModule = require(Parent.ToastNotificationsProtocol)
 local GetCreatorAgentResumeStoreModule = require(BuildExperience.Stores.GetCreatorAgentResumeStore)
 local GetPlayButtonStoreModule = require(BuildExperience.Stores.GetPlayButtonStore)
@@ -16,8 +17,10 @@ local FFlagBuildExperienceHomeTelemetryModule = require(BuildExperience.Flags.FF
 local FFlagBuildAdUpsell = require(Parent.SharedFlags).FFlagBuildAdUpsell
 local FFlagConnectionRelaunchBuildPlaytest = require(Parent.SharedFlags).FFlagConnectionRelaunchBuildPlaytest
 local PlaytestRejoinModule = if require(Parent.SharedFlags).FFlagBuildExperienceLibrary or FFlagConnectionRelaunchBuildPlaytest then require(Parent.BuildExperiencePlaytestLaunch.PlaytestRejoin) else nil
+local FFlagBuildExperienceLibraryAppTheme = require(Parent.SharedFlags).FFlagBuildExperienceLibraryAppTheme
+local UseReportAppThemeToBuildLaunchModule = if FFlagBuildExperienceLibraryAppTheme then require(BuildExperience.utils.useReportAppThemeToBuildLaunch) else nil
 local ResumeNotification = require(Parent.DataHydration.CreatorAgentChat).ResumeNotification
-local LifecycleEvents = require(Parent.ToastNotification).LifecycleEvents
+local LifecycleEvents = ToastNotificationModule.LifecycleEvents
 local Default = ToastNotificationsProtocolModule.ToastNotificationProtocol.default
 local ToastNotificationProtocolConstants = ToastNotificationsProtocolModule.ToastNotificationProtocolConstants
 
@@ -112,7 +115,7 @@ local function routeToBuildChat(p1, IsIsInExperience, IsIsBuildModeActive)
 end
 
 return function(p1)
-	-- upvalues: GetCreatorAgentResumeStoreModule (copy), ReactModule (copy), RealtimeDeliveryModule (copy), NotificationService (copy), PlaytestRejoinModule (copy), FFlagBuildAdUpsell (copy), AdsCampaignNotificationModule (copy), LifecycleEvents (copy), OpenDeepLinkModule (copy), Default (copy), ResumeNotification (copy), MessageBusService (copy), ToastNotificationProtocolConstants (copy), decodeActionParams (copy), routeToBuildChat (copy)
+	-- upvalues: GetCreatorAgentResumeStoreModule (copy), ReactModule (copy), RealtimeDeliveryModule (copy), NotificationService (copy), FFlagBuildExperienceLibraryAppTheme (copy), UseReportAppThemeToBuildLaunchModule (copy), PlaytestRejoinModule (copy), FFlagBuildAdUpsell (copy), AdsCampaignNotificationModule (copy), LifecycleEvents (copy), OpenDeepLinkModule (copy), Default (copy), ResumeNotification (copy), MessageBusService (copy), ToastNotificationProtocolConstants (copy), decodeActionParams (copy), routeToBuildChat (copy)
 	local CreatorAgentResumeStoreModule = GetCreatorAgentResumeStoreModule()
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), RealtimeDeliveryModule (upval), NotificationService (upval)
@@ -120,6 +123,10 @@ return function(p1)
 	end, { p1.RobloxEventReceiver })
 	local IsIsInExperience = p1.isInExperience == true
 	local IsIsBuildModeActive = p1.isBuildModeActive == true
+	
+	if FFlagBuildExperienceLibraryAppTheme then
+		UseReportAppThemeToBuildLaunchModule(not IsIsInExperience)
+	end
 	ReactModule.useEffect(function()
 		-- upvalues: PlaytestRejoinModule (upval), IsIsInExperience (copy)
 		return if PlaytestRejoinModule == nil or IsIsInExperience then nil else PlaytestRejoinModule.listen()

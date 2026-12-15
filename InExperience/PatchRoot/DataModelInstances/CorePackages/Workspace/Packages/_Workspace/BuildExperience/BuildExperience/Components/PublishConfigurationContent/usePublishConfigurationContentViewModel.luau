@@ -16,11 +16,12 @@ local RefreshPublishEligibilityModule = require(BuildExperience.utils.refreshPub
 local UseGamePermissionsModule = require(BuildExperience.useGamePermissions)
 local FFlagBuildCheckGamePermissionsModule = require(BuildExperience.Flags.FFlagBuildCheckGamePermissions)
 local FFlagBuildExperienceConfigurationRowTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceConfigurationRowTelemetry)
+local FFlagBuildExperienceSuggestedContentRatingModule = require(BuildExperience.Flags.FFlagBuildExperienceSuggestedContentRating)
 local SendConfigurationRowClickModule = require(BuildExperience.Telemetry.sendConfigurationRowClick)
 local FFlagMyStatsMediaSelector = SharedFlagsModule.FFlagMyStatsMediaSelector
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), UseOpenWebViewFunction (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), ExperienceGuidelinesModule (copy), ReactModule (copy), SignalsReactModule (copy), UniverseActivationModule (copy), ContentMaturityUtilsModule (copy), GameConfigurationLabelsModule (copy), GameConfigurationActionsModule (copy), RefreshPublishEligibilityModule (copy), FFlagBuildExperienceConfigurationRowTelemetryModule (copy), SendConfigurationRowClickModule (copy), FFlagMyStatsMediaSelector (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), UseOpenWebViewFunction (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), ExperienceGuidelinesModule (copy), ReactModule (copy), SignalsReactModule (copy), UniverseActivationModule (copy), ContentMaturityUtilsModule (copy), GameConfigurationLabelsModule (copy), GameConfigurationActionsModule (copy), RefreshPublishEligibilityModule (copy), FFlagBuildExperienceConfigurationRowTelemetryModule (copy), SendConfigurationRowClickModule (copy), FFlagMyStatsMediaSelector (copy), FFlagBuildExperienceSuggestedContentRatingModule (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		creatorHub = LocalizationStringsModule.GAME_CONFIGURATION_CREATOR_HUB,
 		loading = LocalizationStringsModule.GAME_CONFIGURATION_LOADING,
@@ -81,6 +82,7 @@ return function(p1)
 		onRowActivated = if FFlagBuildExperienceConfigurationRowTelemetryModule then UseResult1 else nil,
 		isEditDisabled = FFlagBuildCheckGamePermissionsModule and not UseGamePermissionsModuleResult.canEdit,
 		isIconAndThumbnailsDisabled = FFlagBuildCheckGamePermissionsModule and (not FFlagMyStatsMediaSelector and not UseGamePermissionsModuleResult.canViewOnCreatorHub),
+		suggestedRatingUniverseId = if FFlagBuildExperienceSuggestedContentRatingModule and p1.universeId > 0 then p1.universeId else nil,
 		layoutOrder = p1.layoutOrder,
 		testId = p1.testId
 	}

@@ -1,6 +1,5 @@
 ﻿local GenericAbuseReporting = script:FindFirstAncestor("GenericAbuseReporting")
 local Parent = GenericAbuseReporting.Parent
-local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
 local RoactNetworking = require(Parent.RoactServiceTags).RoactNetworking
 local UseRoactServiceFunction = require(Parent.RobloxAppHooks).useRoactService
@@ -9,7 +8,6 @@ local AbuseVectorModule = require(GenericAbuseReporting.Enums.AbuseVector)
 local AnalyticsServiceModule = require(GenericAbuseReporting.BeduiV2.Analytics.analyticsService)
 local FetchConfigWithAttributesModule = require(GenericAbuseReporting.BeduiV2.Hooks.AbuseSheetFlow.fetchConfigWithAttributes)
 local _ = require(GenericAbuseReporting.BeduiV2.Hooks.AbuseSheetFlow.inExperienceConfig)
-local FFlagAbuseReportImproveErrorEventsModule = require(GenericAbuseReporting.Flags.FFlagAbuseReportImproveErrorEvents)
 local FormatErrorDetailForAnalyticsFunction = AnalyticsServiceModule.formatErrorDetailForAnalytics
 local GetNewRunIdFunction = require(GenericAbuseReporting.BeduiV2.Hooks.AbuseSheetFlow.reducer).getNewRunId
 local SendAnalyticsEventFunction = AnalyticsServiceModule.sendAnalyticsEvent
@@ -36,7 +34,7 @@ local v1 = nil
 return {
 	CONFIG_CACHE_TTL_MS = 1800000,
 	useDynamicInExpConfig = function(p1, p2)
-		-- upvalues: UseRoactServiceFunction (copy), RoactNetworking (copy), getCacheKey (copy), InExperience (copy), ReactModule (copy), v1 (ref), SendAnalyticsEventFunction (copy), TelemetryEventType (copy), FetchConfigWithAttributesModule (copy), GetNewRunIdFunction (copy), FFlagAbuseReportImproveErrorEventsModule (copy), FormatErrorDetailForAnalyticsFunction (copy), DashModule (copy)
+		-- upvalues: UseRoactServiceFunction (copy), RoactNetworking (copy), getCacheKey (copy), InExperience (copy), ReactModule (copy), v1 (ref), SendAnalyticsEventFunction (copy), TelemetryEventType (copy), FetchConfigWithAttributesModule (copy), GetNewRunIdFunction (copy), FormatErrorDetailForAnalyticsFunction (copy)
 		local UseRoactServiceResult = UseRoactServiceFunction(RoactNetworking)
 		local CacheKey = getCacheKey(InExperience, p2)
 		local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
@@ -44,7 +42,7 @@ return {
 		local UseRefResult = ReactModule.useRef(0)
 		local Data = if UseStateResult and UseStateResult.key ~= CacheKey then nil elseif UseStateResult then UseStateResult.data else nil
 		ReactModule.useEffect(function()
-			-- upvalues: p1 (copy), UseStateResult2 (copy), p2 (copy), v1 (upval), CacheKey (copy), UseStateResult2_1 (copy), SendAnalyticsEventFunction (upval), InExperience (upval), TelemetryEventType (upval), UseRefResult (copy), FetchConfigWithAttributesModule (upval), UseRoactServiceResult (copy), GetNewRunIdFunction (upval), FFlagAbuseReportImproveErrorEventsModule (upval), FormatErrorDetailForAnalyticsFunction (upval), DashModule (upval)
+			-- upvalues: p1 (copy), UseStateResult2 (copy), p2 (copy), v1 (upval), CacheKey (copy), UseStateResult2_1 (copy), SendAnalyticsEventFunction (upval), InExperience (upval), TelemetryEventType (upval), UseRefResult (copy), FetchConfigWithAttributesModule (upval), UseRoactServiceResult (copy), GetNewRunIdFunction (upval), FormatErrorDetailForAnalyticsFunction (upval)
 			if not p1 then
 				UseStateResult2(nil)
 				
@@ -104,7 +102,7 @@ return {
 						return
 					end
 				end):catch(function(Err)
-					-- upvalues: UseRefResult (upval), NewCurrent (copy), UseStateResult2_1 (upval), SendAnalyticsEventFunction (upval), InExperience (upval), ExperienceTargetId (copy), GetNewRunIdFunction (upval), TelemetryEventType (upval), FFlagAbuseReportImproveErrorEventsModule (upval), FormatErrorDetailForAnalyticsFunction (upval), DashModule (upval)
+					-- upvalues: UseRefResult (upval), NewCurrent (copy), UseStateResult2_1 (upval), SendAnalyticsEventFunction (upval), InExperience (upval), ExperienceTargetId (copy), GetNewRunIdFunction (upval), TelemetryEventType (upval), FormatErrorDetailForAnalyticsFunction (upval)
 					if UseRefResult.current == NewCurrent then
 						warn("Failed to fetch Dynamic Report V2 config:", Err)
 						UseStateResult2_1(true)
@@ -116,9 +114,7 @@ return {
 							path = {}
 						}, {
 							sub_event_type = TelemetryEventType.Error,
-							error_detail = if FFlagAbuseReportImproveErrorEventsModule then FormatErrorDetailForAnalyticsFunction("Failed to fetch config", Err) else {
-								error_message = "Failed to fetch config: " .. string.sub(DashModule.pretty(Err, { depth = 2 }), 1, 256)
-							}
+							error_detail = FormatErrorDetailForAnalyticsFunction("Failed to fetch config", Err)
 						})
 						
 						return

@@ -59,6 +59,10 @@ return function(GroupId, Tbl, p1, EnterFrom)
 		scrollPosition = Signal6,
 		setScrollPosition = Signal2_5,
 		revealTarget = Signal8,
+		reveal = function(p2)
+			-- upvalues: Signal2_7 (copy)
+			Signal2_7(p2)
+		end,
 		clearReveal = function()
 			-- upvalues: Signal2_7 (copy)
 			Signal2_7(nil)

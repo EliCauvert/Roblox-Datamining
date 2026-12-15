@@ -4,8 +4,10 @@ local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local FFlagBuildExperienceModelPickerModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPicker)
+local FFlagBuildExperiencePromptQueueModule = require(BuildExperience.Flags.FFlagBuildExperiencePromptQueue)
 local FFlagBuildExperienceGateSendDuringResponseModule = require(BuildExperience.Flags.FFlagBuildExperienceGateSendDuringResponse)
 local FFlagBuildExperienceFTUXChipSendGuidanceModule = require(BuildExperience.Flags.FFlagBuildExperienceFTUXChipSendGuidance)
+local FFlagBuildExperienceComposerFtuxDictationLayoutModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerFtuxDictationLayout)
 local StopAssistantResponseDialogModule = require(script.Parent.StopAssistantResponseDialog)
 local IconButton = FoundationModule.IconButton
 local View = FoundationModule.View
@@ -17,8 +19,8 @@ local function constantSource(): number
 	return 0
 end
 
-return function(Frame)
-	-- upvalues: ReactModule (copy), constantSource (copy), SignalsReactModule (copy), FFlagBuildExperienceModelPickerModule (copy), FFlagBuildExperienceGateSendDuringResponseModule (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), View (copy), StopAssistantResponseDialogModule (copy)
+return function(Frame: Frame)
+	-- upvalues: ReactModule (copy), constantSource (copy), SignalsReactModule (copy), FFlagBuildExperiencePromptQueueModule (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), FFlagBuildExperienceModelPickerModule (copy), FFlagBuildExperienceGateSendDuringResponseModule (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), View (copy), FFlagBuildExperienceComposerFtuxDictationLayoutModule (copy), StopAssistantResponseDialogModule (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useCallback(function(Callback: (any) -> ())
 		-- upvalues: Frame (copy), constantSource (upval)
 		if Frame.getIsComposerEmpty ~= nil then
@@ -29,10 +31,12 @@ return function(Frame)
 		end
 		return Frame.isComposerEmpty == true
 	end, { Frame.getIsComposerEmpty, Frame.isComposerEmpty })))
-	local IsNotCanSendWhileResponding: boolean = Frame.canStopAssistantResponse ~= false and Frame.canSendWhileResponding ~= true
-	local IsNotCanSendWhileResponding1: boolean = if Frame.isAssistantResponding then IsNotCanSendWhileResponding else FFlagBuildExperienceModelPickerModule and (Frame.canStopAssistantResponse == true and IsNotCanSendWhileResponding)
-	local IsNotIsAssistantResponding: boolean = Frame.isAssistantResponding ~= true or Frame.canSendWhileResponding == true
-	local NoIsNotIsAssistantResponding: boolean = not IsNotCanSendWhileResponding1 and (FFlagBuildExperienceGateSendDuringResponseModule and not IsNotIsAssistantResponding or (UseSignalStateResult and Frame.hasAttachments ~= true or (Frame.isSendDisabled == true or FFlagBuildExperienceFTUXChipSendGuidanceModule and Frame.isFtuxSendGated == true)))
+	local IsQueuesWhileResponding: boolean = FFlagBuildExperiencePromptQueueModule and Frame.queuesWhileResponding == true
+	local NoUseSignalStateResult: boolean = IsQueuesWhileResponding and (Frame.isAssistantResponding == true and (Frame.isSendDisabled ~= true and (not (FFlagBuildExperienceFTUXChipSendGuidanceModule and Frame.isFtuxSendGated == true) and (not UseSignalStateResult or Frame.hasAttachments == true))))
+	local NoNoUseSignalStateResult: boolean = Frame.canStopAssistantResponse ~= false and (Frame.canSendWhileResponding ~= true and not NoUseSignalStateResult)
+	local NoNoUseSignalStateResult1: boolean = if Frame.isAssistantResponding then NoNoUseSignalStateResult else FFlagBuildExperienceModelPickerModule and (Frame.canStopAssistantResponse == true and NoNoUseSignalStateResult)
+	local IsNotIsAssistantResponding: boolean = Frame.isAssistantResponding ~= true or (Frame.canSendWhileResponding == true or IsQueuesWhileResponding)
+	local NoIsNotIsAssistantResponding: boolean = not NoNoUseSignalStateResult1 and (FFlagBuildExperienceGateSendDuringResponseModule and not IsNotIsAssistantResponding or (UseSignalStateResult and Frame.hasAttachments ~= true or (Frame.isSendDisabled == true or FFlagBuildExperienceFTUXChipSendGuidanceModule and Frame.isFtuxSendGated == true)))
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseStateResult2 (copy)
@@ -44,21 +48,21 @@ return function(Frame)
 		Frame.onStop()
 	end, { Frame.onStop })
 	ReactModule.useEffect(function()
-		-- upvalues: IsNotCanSendWhileResponding1 (copy), UseStateResult2 (copy)
-		if not IsNotCanSendWhileResponding1 then
+		-- upvalues: NoNoUseSignalStateResult1 (copy), UseStateResult2 (copy)
+		if not NoNoUseSignalStateResult1 then
 			UseStateResult2(false)
 		end
-	end, { IsNotCanSendWhileResponding1 })
+	end, { NoNoUseSignalStateResult1 })
 	local Element = ReactModule.createElement(IconButton, {
 		isCircular = true,
 		LayoutOrder = Frame.LayoutOrder,
-		icon = if IsNotCanSendWhileResponding1 then IconName.StopSmall else IconName.ArrowWideShortUp,
+		icon = if NoNoUseSignalStateResult1 then IconName.StopSmall else IconName.ArrowWideShortUp,
 		size = InputSize.Small,
-		variant = if IsNotCanSendWhileResponding1 then ButtonVariant.Standard elseif FFlagBuildExperienceFTUXChipSendGuidanceModule and Frame.isFtuxSendGated == true then ButtonVariant.Standard elseif UseSignalStateResult and Frame.hasAttachments ~= true then ButtonVariant.Standard else ButtonVariant.Emphasis,
-		isDisabled = NoIsNotIsAssistantResponding or IsNotCanSendWhileResponding1 and Frame.isStopDisabled == true,
+		variant = if NoNoUseSignalStateResult1 then ButtonVariant.Standard elseif FFlagBuildExperienceFTUXChipSendGuidanceModule and Frame.isFtuxSendGated == true then ButtonVariant.Standard elseif UseSignalStateResult and Frame.hasAttachments ~= true then ButtonVariant.Standard else ButtonVariant.Emphasis,
+		isDisabled = NoIsNotIsAssistantResponding or NoNoUseSignalStateResult1 and Frame.isStopDisabled == true,
 		onActivated = function()
-			-- upvalues: IsNotCanSendWhileResponding1 (copy), UseStateResult2 (copy), Frame (copy)
-			if IsNotCanSendWhileResponding1 then
+			-- upvalues: NoNoUseSignalStateResult1 (copy), UseStateResult2 (copy), Frame (copy)
+			if NoNoUseSignalStateResult1 then
 				UseStateResult2(true)
 				
 				return
@@ -68,16 +72,17 @@ return function(Frame)
 		end
 	})
 	
-	if FFlagBuildExperienceFTUXChipSendGuidanceModule and Frame.isFtuxSendGated == true and not IsNotCanSendWhileResponding1 then
+	if FFlagBuildExperienceFTUXChipSendGuidanceModule and Frame.isFtuxSendGated == true and not NoNoUseSignalStateResult1 then
 		Element = ReactModule.createElement(View, {
 			tag = "auto-xy radius-circle",
 			testId = "ChatActionsRow.FtuxSend",
+			LayoutOrder = if FFlagBuildExperienceComposerFtuxDictationLayoutModule then Frame.LayoutOrder else nil,
 			onActivated = Frame.onSend,
 			selection = { Selectable = true }
 		}, { Button = Element })
 	end
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		Action = Element,
-		StopDialog = if UseStateResult and IsNotCanSendWhileResponding1 then ReactModule.createElement(StopAssistantResponseDialogModule, { onCancel = UseResult, onConfirm = UseResult1 }) else nil
+		StopDialog = if UseStateResult and NoNoUseSignalStateResult1 then ReactModule.createElement(StopAssistantResponseDialogModule, { onCancel = UseResult, onConfirm = UseResult1 }) else nil
 	})
 end

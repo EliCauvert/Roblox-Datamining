@@ -11,9 +11,10 @@ local VerticalScrollView = UIBloxModule.App.Container.VerticalScrollView
 local Checkbox = FoundationModule.Checkbox
 local _ = require(script.Parent.BugReporterTypes)
 local FFlagInAppBugReporterReportMenuEntry = require(Parent.SharedFlags).FFlagInAppBugReporterReportMenuEntry
+local FFlagBugReporterInExpShowBeforeScreenshotModule = require(script.Parent.Flags.FFlagBugReporterInExpShowBeforeScreenshot)
 
 return function(p1)
-	-- upvalues: ReactModule (copy), PartialPageModal (copy), ButtonType (copy), VerticalScrollView (copy), FFlagInAppBugReporterReportMenuEntry (copy), Checkbox (copy), NormalizeFontFaceFunction (copy)
+	-- upvalues: ReactModule (copy), PartialPageModal (copy), ButtonType (copy), VerticalScrollView (copy), FFlagBugReporterInExpShowBeforeScreenshotModule (copy), FFlagInAppBugReporterReportMenuEntry (copy), Checkbox (copy), NormalizeFontFaceFunction (copy)
 	local LocalizedStrings = p1.localizedStrings
 	local LocalizedDeviceSummary = p1.localizedDeviceSummary
 	local ScreenSize = p1.screenSize
@@ -111,6 +112,7 @@ return function(p1)
 				Screenshot = ReactModule.createElement("ImageLabel", {
 					BackgroundTransparency = 0,
 					LayoutOrder = 1,
+					BackgroundColor3 = if FFlagBugReporterInExpShowBeforeScreenshotModule then DesignTokens.Color.Surface.Surface_200.Color3 else nil,
 					Size = UDim2.new(1, 0, 0, config.screenShotHeight),
 					Image = ScreenshotContentId,
 					ScaleType = Enum.ScaleType.Tile,

@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("ExpChatReportHistoricalRenders", false) and game:GetEngineFeature("EnableTextChannelHistoryReplay")
+﻿return game:GetEngineFeature("EnableTextChannelHistoryReplay")

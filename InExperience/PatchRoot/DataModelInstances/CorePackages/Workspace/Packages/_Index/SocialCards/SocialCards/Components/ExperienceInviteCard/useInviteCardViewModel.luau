@@ -1,15 +1,20 @@
 ﻿local Parent = script.Parent
-local Parent1 = Parent:FindFirstAncestor("SocialCards").Parent
+local SocialCards = Parent:FindFirstAncestor("SocialCards")
+local Parent1 = SocialCards.Parent
 local ReactModule = require(Parent1.React)
 local SignalsModule = require(Parent1.Signals)
 local SignalsReactModule = require(Parent1.SignalsReact)
+local DataHydrationUtilsModule = require(Parent1.DataHydration.DataHydrationUtils)
 local GameGetGameInfoStoreModule = require(Parent1.DataHydration.GameGetGameInfoStore)
 local GameGetPlayabilityStoreModule = require(Parent1.DataHydration.GameGetPlayabilityStore)
+local LocalizationModule = require(Parent1.Localization)
 local TrimFunction = require(Parent1.LuauPolyfill).String.trim
+local FFlagExperienceInviteCardFollowInviterModule = require(SocialCards.Flags.FFlagExperienceInviteCardFollowInviter)
+local WithFollowInviterParamsModule = require(Parent.withFollowInviterParams)
 local JoinInviteModule = require(Parent.joinInvite)
 local ResolveInviteLinkModule = require(Parent.resolveInviteLink)
 local InviteCardStatus = require(Parent.InviteTypes).InviteCardStatus
-local UseLocalizationFunction = require(Parent1.Localization).Hooks.useLocalization
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseSignalBindingFunction = SignalsReactModule.useSignalBinding
 local UseSignalStateFunction = SignalsReactModule.useSignalState
 
@@ -101,7 +106,7 @@ local function createGetters(Callback)
 end
 
 return function(Callback, ConversationId)
-	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), createGetters (copy), SignalsModule (copy), InviteCardStatus (copy), UseSignalStateFunction (copy), UseSignalBindingFunction (copy), JoinInviteModule (copy), ResolveInviteLinkModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), ReactModule (copy), createGetters (copy), SignalsModule (copy), InviteCardStatus (copy), UseSignalStateFunction (copy), UseSignalBindingFunction (copy), FFlagExperienceInviteCardFollowInviterModule (copy), DataHydrationUtilsModule (copy), WithFollowInviterParamsModule (copy), JoinInviteModule (copy), ResolveInviteLinkModule (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		unavailable = "Feature.Chat.Label.Unavailable",
 		join = "Common.VisitGame.Label.Play"
@@ -136,7 +141,7 @@ return function(Callback, ConversationId)
 	local UseSignalBindingResult1 = UseSignalBindingFunction(UseMemoResult1.title)
 	local UseSignalBindingResult2 = UseSignalBindingFunction(UseMemoResult1.description)
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseMemoResult (copy), UseRefResult (copy), Callback (copy), ConversationId (copy), JoinInviteModule (upval), ResolveInviteLinkModule (upval)
+		-- upvalues: UseMemoResult (copy), UseRefResult (copy), Callback (copy), ConversationId (copy), FFlagExperienceInviteCardFollowInviterModule (upval), DataHydrationUtilsModule (upval), WithFollowInviterParamsModule (upval), JoinInviteModule (upval), ResolveInviteLinkModule (upval)
 		local RootPlaceId = UseMemoResult.experience(false).rootPlaceId
 		
 		if RootPlaceId == nil or UseRefResult.current then return end
@@ -147,21 +152,41 @@ return function(Callback, ConversationId)
 			conversationId = ConversationId
 		}
 		
-		if CallbackResult.shareLinkId == nil then
-			JoinInviteModule({ placeId = RootPlaceId }, config)
-			
-			return
-		else
+		local function _(p1)
+			-- upvalues: FFlagExperienceInviteCardFollowInviterModule (upval), DataHydrationUtilsModule (upval), WithFollowInviterParamsModule (upval), CallbackResult (copy), JoinInviteModule (upval), config (copy)
+			if FFlagExperienceInviteCardFollowInviterModule then
+				local LocalPlayerUserId = DataHydrationUtilsModule.getLocalPlayerUserId()
+				p1 = WithFollowInviterParamsModule(p1, CallbackResult.actorId, if LocalPlayerUserId then tostring(LocalPlayerUserId) else nil)
+			end
+			JoinInviteModule(p1, config)
+		end
+		
+		if CallbackResult.shareLinkId ~= nil then
 			UseRefResult.current = true
 			ResolveInviteLinkModule(CallbackResult.shareLinkId, {
 				universeId = CallbackResult.universeId,
 				rootPlaceId = RootPlaceId
 			}):andThen(function(Result)
-				-- upvalues: UseRefResult (upval), JoinInviteModule (upval), RootPlaceId (copy), config (copy)
+				-- upvalues: UseRefResult (upval), RootPlaceId (copy), FFlagExperienceInviteCardFollowInviterModule (upval), DataHydrationUtilsModule (upval), WithFollowInviterParamsModule (upval), CallbackResult (copy), JoinInviteModule (upval), config (copy)
 				UseRefResult.current = false
-				JoinInviteModule(Result or { placeId = RootPlaceId }, config)
+				local Result1 = Result or { placeId = RootPlaceId }
+				
+				if FFlagExperienceInviteCardFollowInviterModule then
+					local LocalPlayerUserId = DataHydrationUtilsModule.getLocalPlayerUserId()
+					Result1 = WithFollowInviterParamsModule(Result1, CallbackResult.actorId, if LocalPlayerUserId then tostring(LocalPlayerUserId) else nil)
+				end
+				JoinInviteModule(Result1, config)
 			end)
+			
+			return
 		end
+		local config1 = { placeId = RootPlaceId }
+		
+		if FFlagExperienceInviteCardFollowInviterModule then
+			local LocalPlayerUserId = DataHydrationUtilsModule.getLocalPlayerUserId()
+			config1 = WithFollowInviterParamsModule(config1, CallbackResult.actorId, if LocalPlayerUserId then tostring(LocalPlayerUserId) else nil)
+		end
+		JoinInviteModule(config1, config)
 	end, { Callback, UseMemoResult, ConversationId })
 	
 	return {

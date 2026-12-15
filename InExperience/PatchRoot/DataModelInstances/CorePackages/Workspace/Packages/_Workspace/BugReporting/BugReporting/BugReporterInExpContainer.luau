@@ -10,7 +10,9 @@ local BugReporterModalContainerModule = require(script.Parent.BugReporterModalCo
 local BugReporterCounterName = require(script.Parent.BugReporterTypes).BugReporterCounterName
 local PostBugReportApiModule = require(script.Parent.api.postBugReportApi)
 local SharedConstantsModule = require(script.Parent.SharedConstants)
+local FFlagBugReporterInExpShowBeforeScreenshotModule = require(script.Parent.Flags.FFlagBugReporterInExpShowBeforeScreenshot)
 local DependenciesModule = require(script.Parent.dependencies)
+local BugReportOmitDeviceLogUserId = game:DefineFastFlag("BugReportOmitDeviceLogUserId", false)
 local GuiService = DependenciesModule.guiService
 local RunService = DependenciesModule.runService
 local UserInputService = DependenciesModule.userInputService
@@ -25,10 +27,10 @@ local function _(p1, UserId)
 end
 
 local _ = function(p1, UserId, p2, p3)
-	-- upvalues: ReportDeviceLogsFunction (copy), MutedErrorFunction (copy)
+	-- upvalues: BugReportOmitDeviceLogUserId (copy), ReportDeviceLogsFunction (copy), MutedErrorFunction (copy)
 	local Success, Result = pcall(function()
-		-- upvalues: ReportDeviceLogsFunction (upval), p1 (copy), UserId (copy), p2 (copy), p3 (copy)
-		return ReportDeviceLogsFunction(p1, UserId, p2, p3).url
+		-- upvalues: BugReportOmitDeviceLogUserId (upval), ReportDeviceLogsFunction (upval), p1 (copy), UserId (copy), p2 (copy), p3 (copy)
+		return (if BugReportOmitDeviceLogUserId then ReportDeviceLogsFunction(p1, UserId, p2, p3, { omitUserId = true }) else ReportDeviceLogsFunction(p1, UserId, p2, p3)).url
 	end)
 	
 	if not Success then
@@ -38,17 +40,16 @@ local _ = function(p1, UserId, p2, p3)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), DependenciesModule (copy), AppCommonLibModule (copy), BugReporterCounterName (copy), ScreenshotManager (copy), SharedConstantsModule (copy), ReportDeviceLogsFunction (copy), MutedErrorFunction (copy), PostBugReportApiModule (copy), DashModule (copy), BugReporterInExpBackdropModule (copy), BugReporterModalContainerModule (copy), GuiService (copy), RunService (copy), UserInputService (copy)
+	-- upvalues: ReactModule (copy), DependenciesModule (copy), AppCommonLibModule (copy), BugReporterCounterName (copy), ScreenshotManager (copy), SharedConstantsModule (copy), FFlagBugReporterInExpShowBeforeScreenshotModule (copy), RunService (copy), BugReportOmitDeviceLogUserId (copy), ReportDeviceLogsFunction (copy), MutedErrorFunction (copy), PostBugReportApiModule (copy), DashModule (copy), BugReporterInExpBackdropModule (copy), BugReporterModalContainerModule (copy), GuiService (copy), UserInputService (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local OnCloseFunction = p1.onClose
 	ReactModule.useEffect(function()
-		-- upvalues: DependenciesModule (upval), AppCommonLibModule (upval), BugReporterCounterName (upval), ScreenshotManager (upval), UseStateResult2 (copy), SharedConstantsModule (upval), OnCloseFunction (copy)
+		-- upvalues: DependenciesModule (upval), AppCommonLibModule (upval), BugReporterCounterName (upval), ScreenshotManager (upval), UseStateResult2 (copy), SharedConstantsModule (upval), OnCloseFunction (copy), FFlagBugReporterInExpShowBeforeScreenshotModule (upval), RunService (upval)
 		local ReportMenu = DependenciesModule.makeLogger(DependenciesModule.loggingProtocol, "reportMenu")
 		local NewResult = AppCommonLibModule.Signal.new()
 		local Flag = true
 		ReportMenu.reportCounter(BugReporterCounterName.ReportInitiated)
-		
-		if not ScreenshotManager:TakeScreenshotWithCallback(function(ScreenshotRemoteId)
+		local TakeScreenshotWithResult = ScreenshotManager:TakeScreenshotWithCallback(function(ScreenshotRemoteId)
 			-- upvalues: ReportMenu (copy), BugReporterCounterName (upval), NewResult (copy)
 			ReportMenu.reportCounter(BugReporterCounterName.ScreenshotUploaded, { screenshotRemoteId = ScreenshotRemoteId })
 			NewResult:fire(ScreenshotRemoteId)
@@ -63,17 +64,48 @@ return function(p1)
 					onScreenshotUploaded = NewResult
 				})
 			end
-		end, SharedConstantsModule.SCREENSHOT_BUCKET) then
+		end, SharedConstantsModule.SCREENSHOT_BUCKET)
+		
+		if not TakeScreenshotWithResult then
 			OnCloseFunction()
 		end
+		local Connection = nil
+		
+		if FFlagBugReporterInExpShowBeforeScreenshotModule and TakeScreenshotWithResult then
+			local Count = 2
+			Connection = RunService.Heartbeat:Connect(function()
+				-- upvalues: Count (ref), Connection (ref), Flag (ref), UseStateResult2 (upval), ReportMenu (copy), NewResult (copy)
+				Count -= 1
+				
+				if Count > 0 then return end
+				if Connection then
+					Connection:Disconnect()
+					Connection = nil
+				end
+				if Flag then
+					UseStateResult2(function(p2)
+						-- upvalues: ReportMenu (upval), NewResult (upval)
+						return p2 or {
+							screenshotLocalId = "",
+							logger = ReportMenu,
+							onScreenshotUploaded = NewResult
+						}
+					end)
+				end
+			end)
+		end
 		return function()
-			-- upvalues: Flag (ref)
+			-- upvalues: Flag (ref), Connection (ref)
 			Flag = false
+			
+			if Connection then
+				Connection:Disconnect()
+			end
 		end
 	end, {})
 	local OnReportCompleteFunction = p1.onReportComplete
 	local UseResult = ReactModule.useCallback(function(p2, p3)
-		-- upvalues: DependenciesModule (upval), ReportDeviceLogsFunction (upval), MutedErrorFunction (upval), BugReporterCounterName (upval), PostBugReportApiModule (upval), DashModule (upval), OnReportCompleteFunction (copy)
+		-- upvalues: DependenciesModule (upval), BugReportOmitDeviceLogUserId (upval), ReportDeviceLogsFunction (upval), MutedErrorFunction (upval), BugReporterCounterName (upval), PostBugReportApiModule (upval), DashModule (upval), OnReportCompleteFunction (copy)
 		local LocalPlayer = DependenciesModule.localPlayer
 		local UserId = LocalPlayer and LocalPlayer.UserId or 0
 		local DisplayName = LocalPlayer and LocalPlayer.DisplayName or ""
@@ -86,8 +118,8 @@ return function(p1)
 		end)
 		local Result1 = Success and Result
 		local Success1, Result2 = pcall(function()
-			-- upvalues: ReportDeviceLogsFunction (upval), LogReporterService (copy), UserId (copy), PlaceId (copy), Result1 (copy)
-			return ReportDeviceLogsFunction(LogReporterService, UserId, PlaceId, Result1).url
+			-- upvalues: BugReportOmitDeviceLogUserId (upval), ReportDeviceLogsFunction (upval), LogReporterService (copy), UserId (copy), PlaceId (copy), Result1 (copy)
+			return (if BugReportOmitDeviceLogUserId then ReportDeviceLogsFunction(LogReporterService, UserId, PlaceId, Result1, { omitUserId = true }) else ReportDeviceLogsFunction(LogReporterService, UserId, PlaceId, Result1)).url
 		end)
 		
 		if not Success1 then

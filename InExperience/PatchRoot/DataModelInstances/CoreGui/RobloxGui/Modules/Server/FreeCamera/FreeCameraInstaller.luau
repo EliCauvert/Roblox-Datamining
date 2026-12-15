@@ -35,12 +35,7 @@ return function()
 		Freecam.ResetOnSpawn = false
 		local FreecamScript = Instance.new("LocalScript")
 		FreecamScript.Name = "FreecamScript"
-		
-		if ServerUtilModule.getFFlagServerCoreScriptSourceCode() then
-			FreecamScript.Source = ServerUtilModule.getSourceForServerScript(Child)
-		else
-			FreecamScript.Source = Child.Source
-		end
+		FreecamScript.Source = ServerUtilModule.getSourceForServerScript(Child)
 		FreecamScript.Parent = Freecam
 		Freecam.Parent = PlayerGui
 	end

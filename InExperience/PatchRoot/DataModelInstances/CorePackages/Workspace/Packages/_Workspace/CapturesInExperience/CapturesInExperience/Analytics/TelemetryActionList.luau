@@ -19,6 +19,21 @@ return {
 			{ type = SupportedTelemetryBackends.RobloxTelemetryCounter }
 		}
 	},
+	[EventNamesModule.CapturesCaptureCreated] = {
+		backendsList = {
+			{
+				type = SupportedTelemetryBackends.RobloxTelemetryCounter,
+				dynamicCustomFields = {
+					captureType = function(p1)
+						return p1
+					end,
+					triggerSource = function(p1)
+						return p1
+					end
+				}
+			}
+		}
+	},
 	[EventNamesModule.CapturesCarouselOpened] = {
 		backendsList = {
 			{ type = SupportedTelemetryBackends.RobloxTelemetryCounter }

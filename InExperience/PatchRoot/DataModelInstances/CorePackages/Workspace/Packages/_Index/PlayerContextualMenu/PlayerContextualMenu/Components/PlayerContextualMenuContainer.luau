@@ -20,9 +20,14 @@ local DashModule = require(Parent.Dash)
 local SetGamePlaySessionFunction = RobloxAppSessionizationModule.SetGamePlaySession
 local SessionType = RobloxAppSessionizationModule.SessionType
 local NewResult = require(Parent.Loggers).Logger:new(script.Name)
-local GetFFlagAppChatPCMFixBlockingFunction = require(Parent.SharedFlags).getFFlagAppChatPCMFixBlocking
+local SharedFlagsModule = require(Parent.SharedFlags)
+local GetFFlagAppChatPCMFixBlockingFunction = SharedFlagsModule.getFFlagAppChatPCMFixBlocking
+local FFlagSocialPlayIarcRatingLogo = SharedFlagsModule.FFlagSocialPlayIarcRatingLogo
+local FFlagExperienceGuidelinesRatingDisplayStoreModule = require(Parent.DataHydration.FFlagExperienceGuidelinesRatingDisplayStore)
 local RecommendationContextType = require(Parent.FriendsRodux).config({ keyPath = "PlayerContextualMenu.Friends" }).Enums.RecommendationContextType
-local UseRecommendationContextualInfoDisplayFunction = require(Parent.SocialCommon).Hooks.useRecommendationContextualInfoDisplay
+local SocialCommonModule = require(Parent.SocialCommon)
+local UseRecommendationContextualInfoDisplayFunction = SocialCommonModule.Hooks.useRecommendationContextualInfoDisplay
+local UseGetFullRatingIcon = if FFlagSocialPlayIarcRatingLogo and FFlagExperienceGuidelinesRatingDisplayStoreModule then SocialCommonModule.Hooks.useGetFullRatingIcon else nil
 local _ = require(script.Parent.Types)
 local GetPresenceIconModule = require(script.Parent.getPresenceIcon)
 local GetPresenceTextModule = require(script.Parent.getPresenceText)
@@ -35,7 +40,6 @@ local AnalyticsModule = require(PlayerContextualMenu.Analytics)
 local SetupFireEventFunction = AnalyticsModule.setupFireEvent
 local EventNames = AnalyticsModule.EventNames
 local AnalyticsService = AnalyticsModule.AnalyticsService
-local FriendsModule = require(PlayerContextualMenu.Http.Friends)
 local BlockingModule = require(PlayerContextualMenu.Http.Blocking)
 local PlayerContextualMenuComponentModule = require(PlayerContextualMenu.Components.PlayerContextualMenuComponent)
 local UseHttpRequestModule = require(script.Parent.HttpRequest.useHttpRequest)
@@ -54,7 +58,6 @@ end
 local PlayerContextualMenuVendorImagePath = game:DefineFastString("PlayerContextualMenuVendorImagePath", "rbxasset://textures/ui/Shell/Icons/PlatformLogo.png")
 local FFlagUserBlockingApiPlayerContextMenuEnabledModule = require(PlayerContextualMenu.Flags.FFlagUserBlockingApiPlayerContextMenuEnabled)
 local FFlagSkipBlockModal = require(Parent.SharedFlags).FFlagSkipBlockModal
-local FFlagMigrateFriendshipStatusesRemainingActions = require(Parent.SharedFlags).FFlagMigrateFriendshipStatusesRemainingActions
 local PlatformFriendsService = if game:GetEngineFeature("PlatformFriendsService") and game:GetEngineFeature("PlatformFriendsProfile") then game:GetService("PlatformFriendsService") else nil
 
 local function NO_OPT_CALLBACK() end
@@ -97,7 +100,7 @@ local config1 = {
 }
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config (copy), RoactRodux (copy), RobloxAppHooksModule (copy), NavigationModule (copy), AppSessionService (copy), UseLocalizationFunction (copy), config1 (copy), ToastRoduxModule (copy), ReactModule (copy), SetupFireEventFunction (copy), AnalyticsService (copy), UseHttpRequestModule (copy), Url (copy), GetFFlagAppChatPCMFixBlockingFunction (copy), FFlagUserBlockingApiPlayerContextMenuEnabledModule (copy), BlockingModule (copy), NewResult (copy), UseDesignTokensFunction (copy), UserProfilesModule (copy), PlatformFriendsService (copy), RecommendationContextType (copy), GetPresenceIconModule (copy), GetPresenceTextModule (copy), UseRecommendationContextualInfoDisplayFunction (copy), EventNames (copy), SetGamePlaySessionFunction (copy), SessionType (copy), DiscoveryAnalyticsModule (copy), GetCurrentRouteStateFunction (copy), AppPage (copy), Button (copy), ButtonType (copy), launchGameWithAnalytics (copy), FFlagUserProfileConsoleUseNewReportFlowModule (copy), Callback (ref), AbuseVectorModule (ref), CloseCentralOverlayFunction (ref), FFlagSkipBlockModal (copy), FFlagMigrateFriendshipStatusesRemainingActions (copy), GetResult (copy), FriendsModule (copy), Images (copy), PlayerContextualMenuVendorImagePath (copy), NO_OPT_CALLBACK (copy), DashModule (copy), PlayerContextualMenuComponentModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), RoactRodux (copy), RobloxAppHooksModule (copy), NavigationModule (copy), AppSessionService (copy), UseLocalizationFunction (copy), config1 (copy), ToastRoduxModule (copy), ReactModule (copy), SetupFireEventFunction (copy), AnalyticsService (copy), UseHttpRequestModule (copy), Url (copy), GetFFlagAppChatPCMFixBlockingFunction (copy), FFlagUserBlockingApiPlayerContextMenuEnabledModule (copy), BlockingModule (copy), NewResult (copy), UseDesignTokensFunction (copy), UserProfilesModule (copy), PlatformFriendsService (copy), RecommendationContextType (copy), GetPresenceIconModule (copy), GetPresenceTextModule (copy), UseRecommendationContextualInfoDisplayFunction (copy), FFlagSocialPlayIarcRatingLogo (copy), UseGetFullRatingIcon (copy), EventNames (copy), SetGamePlaySessionFunction (copy), SessionType (copy), DiscoveryAnalyticsModule (copy), GetCurrentRouteStateFunction (copy), AppPage (copy), Button (copy), ButtonType (copy), launchGameWithAnalytics (copy), FFlagUserProfileConsoleUseNewReportFlowModule (copy), Callback (ref), AbuseVectorModule (ref), CloseCentralOverlayFunction (ref), FFlagSkipBlockModal (copy), GetResult (copy), Images (copy), PlayerContextualMenuVendorImagePath (copy), NO_OPT_CALLBACK (copy), DashModule (copy), PlayerContextualMenuComponentModule (copy)
 	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local UseDispatchResult = RoactRodux.useDispatch()
 	local UseLocalUserIdResult = RobloxAppHooksModule.useLocalUserId()
@@ -202,6 +205,20 @@ return function(p1)
 		})
 		PresenceTextModule = UseRecommendationContextualInfoDisplayResult.text
 		PresenceIconModule = UseRecommendationContextualInfoDisplayResult.icon
+	end
+	local IarcRatingIcon = nil
+	local IarcRatingIconAspectRatio = nil
+	
+	if FFlagSocialPlayIarcRatingLogo then
+		local IsInGame: boolean = UnionResult.subjectPresence ~= nil and UnionResult.subjectPresence.status == "InGame"
+		
+		if UseGetFullRatingIcon ~= nil then
+			IarcRatingIcon, IarcRatingIconAspectRatio = UseGetFullRatingIcon(if IsInGame and UnionResult.subjectPresence then UnionResult.subjectPresence.locationUniverseId else nil)
+		end
+		if not IsInGame then
+			IarcRatingIcon = nil
+			IarcRatingIconAspectRatio = nil
+		end
 	end
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseMemoResult (copy), EventNames (upval), UnionResult (copy), UseDispatchResult (copy), UseRoactServiceResult (copy), SetGamePlaySessionFunction (upval), SessionType (upval), DiscoveryAnalyticsModule (upval), AnalyticsService (upval), GetCurrentRouteStateFunction (upval), UseNavigationResult (copy), AppPage (upval)
@@ -382,12 +399,9 @@ return function(p1)
 		UnionResult.subjectUserId
 	})
 	local UseResult6 = ReactModule.useCallback(function()
-		-- upvalues: UseMemoResult (copy), EventNames (upval), UnionResult (copy), FFlagMigrateFriendshipStatusesRemainingActions (upval), GetResult (upval), UseDispatchResult (copy), FriendsModule (upval), UseLocalUserIdResult (copy), ToastRoduxModule (upval), UseLocalizationResult (copy), config2 (copy)
-		UseMemoResult(EventNames.Unfriend, { profileUserId = UnionResult.subjectUserId });
-		(if FFlagMigrateFriendshipStatusesRemainingActions then GetResult.Unfriend(UnionResult.subjectUserId) else UseDispatchResult(FriendsModule.UnfriendTargetUserId.API({
-			targetUserId = UnionResult.subjectUserId,
-			currentUserId = UseLocalUserIdResult
-		}))):andThen(function()
+		-- upvalues: UseMemoResult (copy), EventNames (upval), UnionResult (copy), GetResult (upval), UseDispatchResult (copy), ToastRoduxModule (upval), UseLocalizationResult (copy), config2 (copy)
+		UseMemoResult(EventNames.Unfriend, { profileUserId = UnionResult.subjectUserId })
+		GetResult.Unfriend(UnionResult.subjectUserId):andThen(function()
 			-- upvalues: UseDispatchResult (upval), ToastRoduxModule (upval), UseLocalizationResult (upval), UnionResult (upval)
 			UseDispatchResult(ToastRoduxModule.Actions.SetCurrentToastMessage({
 				isLocalized = true,
@@ -407,18 +421,11 @@ return function(p1)
 		UnionResult.closeCentralOverlayThunk
 	})
 	local UseResult7 = ReactModule.useCallback(function()
-		-- upvalues: UseMemoResult (copy), EventNames (upval), UnionResult (copy), RecommendationContextType (upval), FFlagMigrateFriendshipStatusesRemainingActions (upval), GetResult (upval), UseDispatchResult (copy), FriendsModule (upval), UseLocalUserIdResult (copy), ToastRoduxModule (upval), UseLocalizationResult (copy), config2 (copy)
+		-- upvalues: UseMemoResult (copy), EventNames (upval), UnionResult (copy), RecommendationContextType (upval), GetResult (upval), UseDispatchResult (copy), ToastRoduxModule (upval), UseLocalizationResult (copy), config2 (copy)
 		UseMemoResult(EventNames.RequestFriendship, { profileUserId = UnionResult.subjectUserId })
 		local ContactId = UnionResult.contactId
 		local ContactId1 = UnionResult.recommendationContext == RecommendationContextType.Contacts and ContactId;
-		(if FFlagMigrateFriendshipStatusesRemainingActions then if ContactId1 then GetResult.RequestFriendship(ContactId, UnionResult.friendshipOriginSourceType, { isContact = true }) else GetResult.RequestFriendship(UnionResult.subjectUserId, UnionResult.friendshipOriginSourceType) else UseDispatchResult(if ContactId1 then FriendsModule.RequestFriendshipFromContactId.API({
-			contactId = ContactId,
-			currentUserId = UseLocalUserIdResult
-		}) else FriendsModule.RequestFriendshipFromUserId.API({
-			targetUserId = UnionResult.subjectUserId,
-			currentUserId = UseLocalUserIdResult,
-			friendshipOriginSourceType = UnionResult.friendshipOriginSourceType
-		}))):andThen(function()
+		(if ContactId1 then GetResult.RequestFriendship(ContactId, UnionResult.friendshipOriginSourceType, { isContact = true }) else GetResult.RequestFriendship(UnionResult.subjectUserId, UnionResult.friendshipOriginSourceType)):andThen(function()
 			-- upvalues: UseDispatchResult (upval), ToastRoduxModule (upval), UseLocalizationResult (upval), UnionResult (upval)
 			UseDispatchResult(ToastRoduxModule.Actions.SetCurrentToastMessage({
 				isLocalized = true,
@@ -437,12 +444,9 @@ return function(p1)
 		UnionResult.friendshipOriginSourceType
 	})
 	local UseResult8 = ReactModule.useCallback(function()
-		-- upvalues: UseMemoResult (copy), EventNames (upval), UnionResult (copy), FFlagMigrateFriendshipStatusesRemainingActions (upval), GetResult (upval), UseDispatchResult (copy), FriendsModule (upval), UseLocalUserIdResult (copy), ToastRoduxModule (upval), UseLocalizationResult (copy), config2 (copy)
-		UseMemoResult(EventNames.AcceptFriendRequest, { profileUserId = UnionResult.subjectUserId });
-		(if FFlagMigrateFriendshipStatusesRemainingActions then GetResult.AcceptFriendRequest(UnionResult.subjectUserId) else UseDispatchResult(FriendsModule.AcceptFriendRequestFromUserId.API({
-			targetUserId = UnionResult.subjectUserId,
-			currentUserId = UseLocalUserIdResult
-		}))):andThen(function()
+		-- upvalues: UseMemoResult (copy), EventNames (upval), UnionResult (copy), GetResult (upval), UseDispatchResult (copy), ToastRoduxModule (upval), UseLocalizationResult (copy), config2 (copy)
+		UseMemoResult(EventNames.AcceptFriendRequest, { profileUserId = UnionResult.subjectUserId })
+		GetResult.AcceptFriendRequest(UnionResult.subjectUserId):andThen(function()
 			-- upvalues: UseDispatchResult (upval), ToastRoduxModule (upval), UseLocalizationResult (upval), UnionResult (upval)
 			UseDispatchResult(ToastRoduxModule.Actions.SetCurrentToastMessage({
 				isLocalized = true,
@@ -462,12 +466,9 @@ return function(p1)
 		UnionResult.subjectUserId
 	})
 	local UseResult9 = ReactModule.useCallback(function()
-		-- upvalues: UseMemoResult (copy), EventNames (upval), UnionResult (copy), FFlagMigrateFriendshipStatusesRemainingActions (upval), GetResult (upval), UseDispatchResult (copy), FriendsModule (upval), UseLocalUserIdResult (copy), ToastRoduxModule (upval), UseLocalizationResult (copy), config2 (copy)
-		UseMemoResult(EventNames.IgnoreFriendRequest, { profileUserId = UnionResult.subjectUserId });
-		(if FFlagMigrateFriendshipStatusesRemainingActions then GetResult.DeclineFriendRequest(UnionResult.subjectUserId) else UseDispatchResult(FriendsModule.DeclineFriendRequestFromUserId.API({
-			targetUserId = UnionResult.subjectUserId,
-			currentUserId = UseLocalUserIdResult
-		}))):andThen(function()
+		-- upvalues: UseMemoResult (copy), EventNames (upval), UnionResult (copy), GetResult (upval), UseDispatchResult (copy), ToastRoduxModule (upval), UseLocalizationResult (copy), config2 (copy)
+		UseMemoResult(EventNames.IgnoreFriendRequest, { profileUserId = UnionResult.subjectUserId })
+		GetResult.DeclineFriendRequest(UnionResult.subjectUserId):andThen(function()
 			-- upvalues: UseDispatchResult (upval), ToastRoduxModule (upval), UseLocalizationResult (upval), UnionResult (upval)
 			UseDispatchResult(ToastRoduxModule.Actions.SetCurrentToastMessage({
 				isLocalized = true,
@@ -493,7 +494,7 @@ return function(p1)
 	
 	return ReactModule.createElement(PlayerContextualMenuComponentModule, {
 		headerProps = ReactModule.useMemo(function()
-			-- upvalues: ContactName (ref), UseUserProfilesFetchResult (copy), UnionResult (copy), RecommendationContextType (upval), UsernameFromId (ref), PlatformNameFromId (ref), IsNotPlatformNameFromIdMatch (copy), PlayerContextualMenuVendorImagePath (upval), PresenceTextModule (ref), PresenceIconModule (ref), PresenceIconModule2 (ref), Join (copy), UseResult1 (copy), UseMemoResult1 (copy)
+			-- upvalues: ContactName (ref), UseUserProfilesFetchResult (copy), UnionResult (copy), RecommendationContextType (upval), UsernameFromId (ref), PlatformNameFromId (ref), IsNotPlatformNameFromIdMatch (copy), PlayerContextualMenuVendorImagePath (upval), PresenceTextModule (ref), PresenceIconModule (ref), PresenceIconModule2 (ref), Join (copy), UseResult1 (copy), UseMemoResult1 (copy), IarcRatingIcon (ref), IarcRatingIconAspectRatio (ref)
 			return {
 				displayNameItem = {
 					icon = nil,
@@ -520,13 +521,15 @@ return function(p1)
 				contextIconTransparency = if PresenceIconModule2 then PresenceIconModule2.Transparency else nil,
 				joinEventText = Join,
 				joinEventOnActivated = UseResult1,
-				renderJoinEventButton = UseMemoResult1
+				renderJoinEventButton = UseMemoResult1,
+				iarcRatingIcon = IarcRatingIcon,
+				iarcRatingIconAspectRatio = IarcRatingIconAspectRatio
 			}
 		end, {
 			UseUserProfilesFetchResult, ContactName, UsernameFromId, PlatformNameFromId,
 			IsNotPlatformNameFromIdMatch, PresenceIconModule, PresenceTextModule,
 			PresenceIconModule2, UseMemoResult1, Join, UseResult1,
-			UnionResult.recommendationContext
+			UnionResult.recommendationContext, IarcRatingIcon, IarcRatingIconAspectRatio
 		}),
 		buttonProps = ReactModule.useMemo(function()
 			-- upvalues: Images (upval), UseLocalizationResult (copy), UseResult2 (copy), PlayerContextualMenuVendorImagePath (upval), UseResult3 (copy), UseResult4 (copy), UseSelectorResult (ref), UseResult5 (copy), UseResult6 (copy), UseResult7 (copy), NO_OPT_CALLBACK (upval), UseResult8 (copy), UseResult9 (copy), UseSelectorResult1 (copy), UnionResult (copy), GetFFlagAppChatPCMFixBlockingFunction (upval), CryoModule (upval), PlatformFriendsService (upval), PlatformProfileIdFromId (ref), DashModule (upval)

@@ -1,26 +1,37 @@
 ﻿local Groups = script:FindFirstAncestor("Groups")
 local Parent = Groups.Parent
 local DataHydrationModule = require(Parent.DataHydration)
+local DisplayModule = require(Parent.Display)
 local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
+local FoundationModule = require(Parent.Foundation)
 local NavigationModule = require(Parent.Navigation)
 local PromiseModule = require(Parent.Promise)
 local ReactModule = require(Parent.React)
+local ResponsiveModule = require(Parent.Responsive)
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
 local SignalsModule = require(Parent.Signals)
+local SignalsReactModule = require(Parent.SignalsReact)
 local FFlagDataHydrationStaleTime = require(Parent.SharedFlags).FFlagDataHydrationStaleTime
 local FFlagGroupCommunitySessionTelemetry = require(Parent.SharedFlags).FFlagGroupCommunitySessionTelemetry
+local FFlagEnableGroupHeader = require(Parent.SharedFlags).FFlagEnableGroupHeader
+local FFlagSduiGroupTelemetryHandlers = require(Parent.SharedFlags).FFlagSduiGroupTelemetryHandlers
 local ConstantsModule = require(Groups.Common.constants)
 local SidebarChangeCountsModule = require(Groups.Common.sidebarChangeCounts)
 local GetGroupSduiPageConfigModule = require(Groups.Common.getGroupSduiPageConfig)
 local RefreshSduiPageModule = require(Groups.Common.refreshSduiPage)
 local FetchSduiPageOnMountModule = require(Groups.Common.fetchSduiPageOnMount)
+local GetHeaderEntryIdentifierModule = require(Groups.Common.getHeaderEntryIdentifier)
 local _ = require(Groups.Common.Types)
 local UseGroupsWrapperContextModule = require(Groups.Contexts.useGroupsWrapperContext)
 local _ = require(script.Parent.GroupPageFrameView)
 local UseCommunitySessionModule = if FFlagGroupCommunitySessionTelemetry then require(Groups.Hooks.useCommunitySession) else nil
+local Computed = SignalsModule.createComputed(function(p1)
+	-- upvalues: DisplayModule (copy)
+	return DisplayModule.GetDisplayStore(p1).getDeviceSafePadding(p1).top
+end)
 
 return function(p1)
-	-- upvalues: UseGroupsWrapperContextModule (copy), ReactModule (copy), GetGroupSduiPageConfigModule (copy), SduiSharedUtilitiesModule (copy), FFlagDataHydrationStaleTime (copy), FetchSduiPageOnMountModule (copy), ConstantsModule (copy), RefreshSduiPageModule (copy), PromiseModule (copy), SidebarChangeCountsModule (copy), SignalsModule (copy), DataHydrationModule (copy), FFlagGroupCommunitySessionTelemetry (copy), UseCommunitySessionModule (copy), NavigationModule (copy), FocusNavigationUtilsModule (copy)
+	-- upvalues: UseGroupsWrapperContextModule (copy), ReactModule (copy), GetGroupSduiPageConfigModule (copy), SduiSharedUtilitiesModule (copy), FFlagDataHydrationStaleTime (copy), FetchSduiPageOnMountModule (copy), ConstantsModule (copy), RefreshSduiPageModule (copy), PromiseModule (copy), SidebarChangeCountsModule (copy), SignalsModule (copy), DataHydrationModule (copy), FFlagGroupCommunitySessionTelemetry (copy), UseCommunitySessionModule (copy), FoundationModule (copy), SignalsReactModule (copy), Computed (copy), ResponsiveModule (copy), FFlagSduiGroupTelemetryHandlers (copy), FFlagEnableGroupHeader (copy), GetHeaderEntryIdentifierModule (copy), NavigationModule (copy), FocusNavigationUtilsModule (copy), DisplayModule (copy)
 	local UseGroupsWrapperContextModuleResult = UseGroupsWrapperContextModule()
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: GetGroupSduiPageConfigModule (upval), UseGroupsWrapperContextModuleResult (copy), p1 (copy)
@@ -85,30 +96,51 @@ return function(p1)
 			UseResult()
 		end
 	end, { UseMemoResult, UseResult })
+	local UseCommunitySessionModuleResult = if FFlagGroupCommunitySessionTelemetry then UseCommunitySessionModule({
+		groupId = if p1.locationTab == ConstantsModule.OVERVIEW_LOCATION_TAB then p1.groupId else nil,
+		source = p1.enterFrom,
+		locationTab = p1.locationTab
+	}) else nil
+	local UseTokensResult = FoundationModule.Hooks.useTokens()
+	local IsIncludeNavigationHeaderBar = p1.includeNavigationHeaderBar == true
+	local UseSignalStateResult = SignalsReactModule.useSignalState(Computed)
+	local NewUseSignalStateResult = if IsIncludeNavigationHeaderBar then UseSignalStateResult + UseTokensResult.Size.Size_1400 else 0
+	local UsePreferredInputResult = ResponsiveModule.usePreferredInput()
+	local SessionId = nil
 	
-	if FFlagGroupCommunitySessionTelemetry then
-		UseCommunitySessionModule({
-			groupId = if p1.locationTab == ConstantsModule.OVERVIEW_LOCATION_TAB then p1.groupId else nil,
-			source = p1.enterFrom
-		})
+	if FFlagSduiGroupTelemetryHandlers then
+		local UseMemoResult2 = ReactModule.useMemo(function()
+			return game:GetService("HttpService"):GenerateGUID(false)
+		end, { p1.groupId })
+		SessionId = UseCommunitySessionModuleResult or UseMemoResult2
 	end
 	local UseRefResult = ReactModule.useRef(nil)
-	local UseMemoResult2 = ReactModule.useMemo(function()
-		-- upvalues: UseRefResult (copy), UseResult2 (copy), p1 (copy), UseResult (copy), UseResult1 (copy)
+	local UseMemoResult3 = ReactModule.useMemo(function()
+		-- upvalues: UseRefResult (copy), UseResult2 (copy), p1 (copy), SessionId (ref), UseResult (copy), UseResult1 (copy), NewUseSignalStateResult (copy)
 		return {
 			scrollingFrameRef = UseRefResult,
 			retryFailedHeader = UseResult2,
 			onCloseActivated = p1.onCloseActivated,
 			enterFrom = p1.enterFrom,
 			locationTab = p1.locationTab,
+			sessionId = SessionId,
 			refreshHeader = UseResult,
-			waitForMembershipRefresh = UseResult1
+			waitForMembershipRefresh = UseResult1,
+			topOverlayHeight = NewUseSignalStateResult
 		}
 	end, {
-		p1.enterFrom, p1.locationTab, p1.onCloseActivated, UseResult2, UseResult,
-		UseResult1
+		NewUseSignalStateResult, p1.enterFrom, p1.locationTab, SessionId,
+		p1.onCloseActivated, UseResult2, UseResult, UseResult1
 	})
 	local ConfigKey = if UseMemoResult then UseMemoResult.configKey else nil
+	local UseMemoResult4 = if FFlagEnableGroupHeader then ReactModule.useMemo(function()
+		-- upvalues: SignalsModule (upval), ConfigKey (copy), GetHeaderEntryIdentifierModule (upval)
+		return SignalsModule.createComputed(function(p2)
+			-- upvalues: ConfigKey (upval), GetHeaderEntryIdentifierModule (upval)
+			return if ConfigKey then GetHeaderEntryIdentifierModule(ConfigKey, p2) else nil
+		end)
+	end, { ConfigKey }) else nil
+	local UseSignalStateResult1 = if UseMemoResult4 then SignalsReactModule.useSignalState(UseMemoResult4) else nil
 	local UsePageEntrySnackbarResult = SduiSharedUtilitiesModule.usePageEntrySnackbar(ConfigKey or "")
 	ReactModule.useEffect(function()
 		-- upvalues: ConfigKey (copy), SduiSharedUtilitiesModule (upval)
@@ -119,12 +151,16 @@ return function(p1)
 	local UseEarlyIsFocusedResult = NavigationModule.useEarlyIsFocused()
 	
 	return {
-		frameContext = UseMemoResult2,
+		frameContext = UseMemoResult3,
 		view = {
 			headerConfigKey = ConfigKey,
+			headerIdentifier = UseSignalStateResult1,
 			headerLoadTimer = UseMemoResult1,
-			title = p1.title,
-			includeNavigationHeaderBar = p1.includeNavigationHeaderBar == true,
+			includeNavigationHeaderBar = IsIncludeNavigationHeaderBar,
+			screenTopOffset = if IsIncludeNavigationHeaderBar and DisplayModule.shouldUseDeviceSafeInsets then UseSignalStateResult else 0,
+			statusBarHeight = UseSignalStateResult,
+			topOverlayHeight = NewUseSignalStateResult,
+			showsBackButton = IsIncludeNavigationHeaderBar and UsePreferredInputResult ~= ResponsiveModule.Input.Directional,
 			onCloseActivated = p1.onCloseActivated,
 			scrollingFrameRef = UseRefResult,
 			scrollingEnabled = FocusNavigationUtilsModule.useLastInputMode() == "Cursor",

@@ -15,8 +15,12 @@
 			PresetAutocomplete = "preset_autocomplete"
 		},
 		ExtendedStandardizedFields = {
-			"addOSInfo", "addSessionInfo", "addUniverseId", "addPlaceId",
-			"addPlaceInstanceId", "addPlaySessionId"
+			Enum.TelemetryStandardizedField.AddOsInfo,
+			Enum.TelemetryStandardizedField.AddSessionInfo,
+			Enum.TelemetryStandardizedField.AddUniverseId,
+			Enum.TelemetryStandardizedField.AddPlaceId,
+			Enum.TelemetryStandardizedField.AddPlaceInstanceId,
+			Enum.TelemetryStandardizedField.AddPlaySessionId
 		}
 	}
 }

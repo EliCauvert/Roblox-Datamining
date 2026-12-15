@@ -1,13 +1,10 @@
 ﻿local HttpService = game:GetService("HttpService")
 local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
-local AppCommonLibModule = require(Parent.AppCommonLib)
-local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local AppNavBarModule = require(Parent.AppNavBar)
 local VisibilityControl = AppNavBarModule.VisibilityControl
 local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
-local ComponentsModule = require(Parent.FriendsLanding.Components)
 local ReactModule = require(Parent.React)
 local RoactRoduxModule = require(Parent.RoactRodux)
 local SharedFlagsModule = require(Parent.SharedFlags)
@@ -19,7 +16,6 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local UseNavigationFunction = require(Parent.Navigation).useNavigation
 local UsePreviousFunction = require(Parent.RoactUtils).Hooks.usePrevious
-local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local ChatLoadingContainerModule = require(script.Parent.ChatLoading.ChatLoadingContainer)
 local ChatLandingTelemetryEventsModule = require(script.Parent.ChatLandingTelemetryEvents)
@@ -44,10 +40,7 @@ local ParseCreateConversationErrorsModule = require(AppChat.Conversations.Thunks
 local RoactPaginator = require(AppChat.SocialLibraries).RoactPaginator
 local UseAnalyticsModule = require(AppChat.Analytics.useAnalytics)
 local UseChatPlacementContextFunction = require(AppChat.Contexts.ChatPlacementContext).useChatPlacementContext
-local UseGetConversationsModule = require(AppChat.Hooks.useGetConversations)
-local UseAreConversationsFetchingModule = require(AppChat.Hooks.useAreConversationsFetching)
 local UseChatIsVisibleModule = require(AppChat.Hooks.useChatIsVisible)
-local UseHasConversationsModule = require(AppChat.Hooks.useHasConversations)
 local UseAppChatIsWideModeModule = require(AppChat.Hooks.useAppChatIsWideMode)
 local UseIsAppLoadedModule = require(AppChat.Hooks.useIsAppLoaded)
 local UseIsChatEnabledModule = require(AppChat.Hooks.useIsChatEnabled)
@@ -55,12 +48,10 @@ local UseChatSettingsRetrievalStatusModule = require(AppChat.Hooks.useChatSettin
 local UseIsExternalNavigationAvailableModule = require(AppChat.Hooks.useIsExternalNavigationAvailable)
 local UseIsGroupChatEnabledModule = require(AppChat.Hooks.useIsGroupChatEnabled)
 local UseIsInExperienceModule = require(AppChat.Hooks.useIsInExperience)
-local UseIsOldestConversationFetchedModule = require(AppChat.Hooks.useIsOldestConversationFetched)
 local UseIsUserPendingModule = require(AppChat.Hooks.useIsUserPending)
 local UseIsChatEnabledFromReasonModule = require(AppChat.Hooks.useIsChatEnabledFromReason)
 local UseAnalyticsModule1 = require(AppChat.Analytics.useAnalytics)
 local UseTelemetryModule = require(AppChat.Telemetry.useTelemetry)
-local GetConversationIdsModule = require(AppChat.Utils.getConversationIds)
 local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
 local FFlagAppChatMessageTTIMilestonesModule = require(AppChat.Flags.FFlagAppChatMessageTTIMilestones)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
@@ -70,11 +61,11 @@ local FFlagAppChatSearchSendPlacementModule = require(AppChat.Flags.FFlagAppChat
 local FFlagAppChatSkipSearchWhenChatDisabledModule = require(AppChat.Flags.FFlagAppChatSkipSearchWhenChatDisabled)
 local UseCallbackFunction = ReactModule.useCallback
 local UseEffectFunction = ReactModule.useEffect
-local IsVRAppBuildFunction = AppCommonLibModule.IsVRAppBuild
+local IsVRAppBuildFunction = require(Parent.AppCommonLib).IsVRAppBuild
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local UseTextSizeOffsetFunction = UIBloxModule.Core.Style.useTextSizeOffset
-local NoFriendsView = ComponentsModule.NoFriendsView
+local NoFriendsView = require(Parent.FriendsLanding.Components).NoFriendsView
 local FFlagAppIaScrollAway = SharedFlagsModule.FFlagAppIaScrollAway
 local FFlagEnableScrollAwayContentScrollableFix = SharedFlagsModule.FFlagEnableScrollAwayContentScrollableFix
 local FFlagSignalsNavP3hMisc = SharedFlagsModule.FFlagSignalsNavP3hMisc
@@ -93,8 +84,6 @@ local FFlagAppChatSearchSessionTelemetryModule = require(AppChat.Flags.FFlagAppC
 local FFlagAppChatVisibleIsInConversationModule = require(AppChat.Flags.FFlagAppChatVisibleIsInConversation)
 local GetIsInConversationForTelemetryModule = require(script.Parent.Utils.getIsInConversationForTelemetry)
 local FFlagAppChatConversationLoadRetryModule = require(AppChat.Flags.FFlagAppChatConversationLoadRetry)
-local RoduxNetworkingModule = require(AppChat.Http.RoduxNetworking)
-local ShouldReadConversationListFromSignalsStore = require(AppChat.Flags.SignalsMigrationConfig).shouldReadConversationListFromSignalsStore
 local Text = if game.PlaceId > 0 then tostring(game.PlaceId) else nil
 local Text1 = if game.GameId > 0 then tostring(game.GameId) else nil
 local config = {
@@ -103,38 +92,16 @@ local config = {
 	navigateToSquadLobby = function() end
 }
 
-local function _(List, p1): boolean
-	if #List ~= #p1 then
-		return false
-	end
-	for i, value in List do
-		if value ~= p1[i] then
-			return false
-		end
-	end
-	return true
-end
-
-local _ = function(p2, NumElementsRendered)
+local function _(p1, NumElementsRendered)
 	-- upvalues: AppChatPerfTrackerModule (copy)
-	if p2 and AppChatPerfTrackerModule.isActive(AppChatPerfTrackerModule.Events.ChatLandingTTI) then
+	if p1 and AppChatPerfTrackerModule.isActive(AppChatPerfTrackerModule.Events.ChatLandingTTI) then
 		AppChatPerfTrackerModule.finish(AppChatPerfTrackerModule.Events.ChatLandingTTI, { numElementsRendered = NumElementsRendered })
 	end
 end
 
-local _ = function(p2)
-	-- upvalues: HttpService (copy)
-	local Success, Result = pcall(function()
-		-- upvalues: HttpService (upval), p2 (copy)
-		return HttpService:JSONEncode(p2)
-	end)
-	
-	return if Success then Result else "[]"
-end
-
-function ChatLandingContainer(p2)
-	-- upvalues: CryoModule (copy), config (copy), UseAnalyticsModule (copy), UseChatPlacementContextFunction (copy), UseDispatchFunction (copy), UseIsChatEnabledModule (copy), UseIsGroupChatEnabledModule (copy), UseIsChatEnabledFromReasonModule (copy), UseIsInExperienceModule (copy), UseAppChatIsWideModeModule (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatMessageTTIMilestonesModule (copy), AppChatPerfTrackerModule (copy), UseIsAppLoadedModule (copy), UseAreConversationsFetchingModule (copy), UseHasConversationsModule (copy), UseIsOldestConversationFetchedModule (copy), UseLocalUserIdFunction (copy), UseNavigationFunction (copy), UseThemeBackgroundFunction (copy), UseStyleFunction (copy), UseTextSizeOffsetFunction (copy), UseAnalyticsModule1 (copy), FFlagAppChatConsoleFocusFixesModule (copy), UseTokensFunction (copy), UseGetConversationsModule (copy), ShouldReadConversationListFromSignalsStore (copy), UseConversationListModule (copy), FFlagAppChatConversationLoadRetryModule (copy), UseSelectorFunction (copy), AppChatNetworkingModule (copy), RoduxNetworkingModule (copy), FFlagAppChatServerSideConversationSearchModule (copy), FFlagAppChatSkipSearchWhenChatDisabledModule (copy), UseConversationSearchListPropsModule (copy), FFlagAppChatSearchSendPlacementModule (copy), FFlagAppChatSearchSessionTelemetryModule (copy), UseChatSearchSessionModule (copy), UseEffectFunction (copy), GetConversationIdsModule (copy), NewResult (copy), HttpService (copy), UsePreviousFunction (copy), FetchConversationsByPageModule (copy), ReactModule (copy), GetOtherParticipantsModule (copy), UseIsUserPendingModule (copy), ConversationChannelsModule (copy), GetConversationTitleModule (copy), UseTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), ChatLandingTelemetryStateModule (copy), UseEffectOnMountFunction (copy), ChatLandingTelemetryEventsModule (copy), UseLocalizationFunction (copy), UseCallbackFunction (copy), PartyPageCarouselExperimentation (copy), EventNamesModule (copy), Text (copy), Text1 (copy), EnumScreensModule (copy), CreateConversationModule (copy), ParseCreateConversationErrorsModule (copy), CreateConversationErrorModule (copy), UseChatSettingsRetrievalStatusModule (copy), UseIsExternalNavigationAvailableModule (copy), FFlagAppIaScrollAway (copy), AppNavBarModule (copy), UseCanAccessPartyModule (copy), SquadQuickStartExperimentation (copy), ChatLoadingContainerModule (copy), FoundationModule (copy), NoFriendsView (copy), EmptyStateTypeModule (copy), AppPage (copy), NoConversationsLandingModule (copy), ConversationListWithTopBarModule (copy), FFlagEnableScrollAwayContentScrollableFix (copy), VisibilityControl (copy), GetFFlagChatTabHideGroupsLinkOnVRModule (copy), IsVRAppBuildFunction (copy), GetTopBarStoreModule (copy), ConversationGroupsEntryContainerModule (copy), UseChatIsVisibleModule (copy), FFlagAppChatVisibleIsInConversationModule (copy), GetIsInConversationForTelemetryModule (copy), FFlagSignalsNavDeferProjection (copy), UseSignalsEffect (copy), IsChatVisible (copy), FFlagSignalsNavP3hMisc (copy)
-	local JoinResult = CryoModule.Dictionary.join(config, p2)
+function ChatLandingContainer(p1)
+	-- upvalues: CryoModule (copy), config (copy), UseAnalyticsModule (copy), UseChatPlacementContextFunction (copy), UseDispatchFunction (copy), UseIsChatEnabledModule (copy), UseIsGroupChatEnabledModule (copy), UseIsChatEnabledFromReasonModule (copy), UseIsInExperienceModule (copy), UseAppChatIsWideModeModule (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatMessageTTIMilestonesModule (copy), AppChatPerfTrackerModule (copy), UseIsAppLoadedModule (copy), UseLocalUserIdFunction (copy), UseNavigationFunction (copy), UseThemeBackgroundFunction (copy), UseStyleFunction (copy), UseTextSizeOffsetFunction (copy), UseAnalyticsModule1 (copy), FFlagAppChatConsoleFocusFixesModule (copy), UseTokensFunction (copy), UseConversationListModule (copy), FFlagAppChatConversationLoadRetryModule (copy), FFlagAppChatServerSideConversationSearchModule (copy), FFlagAppChatSkipSearchWhenChatDisabledModule (copy), UseConversationSearchListPropsModule (copy), FFlagAppChatSearchSendPlacementModule (copy), FFlagAppChatSearchSessionTelemetryModule (copy), UseChatSearchSessionModule (copy), UsePreviousFunction (copy), UseEffectFunction (copy), NewResult (copy), FetchConversationsByPageModule (copy), ReactModule (copy), GetOtherParticipantsModule (copy), UseIsUserPendingModule (copy), ConversationChannelsModule (copy), GetConversationTitleModule (copy), UseTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), ChatLandingTelemetryStateModule (copy), UseEffectOnMountFunction (copy), ChatLandingTelemetryEventsModule (copy), UseLocalizationFunction (copy), UseCallbackFunction (copy), PartyPageCarouselExperimentation (copy), HttpService (copy), EventNamesModule (copy), Text (copy), Text1 (copy), EnumScreensModule (copy), CreateConversationModule (copy), ParseCreateConversationErrorsModule (copy), CreateConversationErrorModule (copy), UseChatSettingsRetrievalStatusModule (copy), UseIsExternalNavigationAvailableModule (copy), FFlagAppIaScrollAway (copy), AppNavBarModule (copy), UseCanAccessPartyModule (copy), SquadQuickStartExperimentation (copy), ChatLoadingContainerModule (copy), FoundationModule (copy), NoFriendsView (copy), EmptyStateTypeModule (copy), AppPage (copy), NoConversationsLandingModule (copy), ConversationListWithTopBarModule (copy), FFlagEnableScrollAwayContentScrollableFix (copy), VisibilityControl (copy), GetFFlagChatTabHideGroupsLinkOnVRModule (copy), IsVRAppBuildFunction (copy), GetTopBarStoreModule (copy), ConversationGroupsEntryContainerModule (copy), UseChatIsVisibleModule (copy), FFlagAppChatVisibleIsInConversationModule (copy), GetIsInConversationForTelemetryModule (copy), FFlagSignalsNavDeferProjection (copy), UseSignalsEffect (copy), IsChatVisible (copy), FFlagSignalsNavP3hMisc (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
 	local UseChatPlacementContextResult = UseChatPlacementContextFunction()
 	local UseDispatchResult = UseDispatchFunction()
@@ -150,9 +117,6 @@ function ChatLandingContainer(p2)
 		AppChatPerfTrackerModule.Hooks.useTTIRenderAndMountedTracking(AppChatPerfTrackerModule.getEventName(AppChatPerfTrackerModule.Events.ChatLandingTTI) or "")
 	end
 	local UseIsAppLoadedModuleResult = UseIsAppLoadedModule()
-	local UseAreConversationsFetchingModuleResult = UseAreConversationsFetchingModule()
-	local UseHasConversationsModuleResult = UseHasConversationsModule()
-	local UseIsOldestConversationFetchedModuleResult = UseIsOldestConversationFetchedModule()
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseNavigationResult = UseNavigationFunction()
 	local HasUseThemeBackgroundResult = UseThemeBackgroundFunction() ~= nil
@@ -162,37 +126,21 @@ function ChatLandingContainer(p2)
 	local UseTokensResult = if FFlagAppChatConsoleFocusFixesModule then UseTokensFunction() else nil
 	local NewSize = if FFlagAppChatConsoleFocusFixesModule then UseTokensResult.Size.Size_1600 + 2 * UseTextSizeOffsetResult else 64 + 2 * UseTextSizeOffsetResult
 	local NavigateToLuaAppPagesScreenProps = UseNavigationResult.getScreenProps("navigateToLuaAppPages", {})
-	local UseGetConversationsModuleResult = UseGetConversationsModule()
-	local Items = {}
-	local ListStatus = {}
-	
-	if ShouldReadConversationListFromSignalsStore then
-		local UseConversationListModuleResult = UseConversationListModule(true)
-		Items = UseConversationListModuleResult.items
-		ListStatus = UseConversationListModuleResult.listStatus
-	end
-	local Items1 = if ShouldReadConversationListFromSignalsStore then Items else UseGetConversationsModuleResult
-	local IsIsFetchingConversations = if ShouldReadConversationListFromSignalsStore then ListStatus.isFetchingConversations == true else UseAreConversationsFetchingModuleResult
-	local UseHasConversationsModuleResult1 = if ShouldReadConversationListFromSignalsStore then #Items > 0 else UseHasConversationsModuleResult
-	local IsOldestConversationIsFetched = if ShouldReadConversationListFromSignalsStore then ListStatus.oldestConversationIsFetched == true else UseIsOldestConversationFetchedModuleResult
-	local IsFetchingMatch = false
-	local IsFailedMatch = false
+	local UseConversationListModuleResult = UseConversationListModule(true)
+	local Items = UseConversationListModuleResult.items
+	local ListStatus = UseConversationListModuleResult.listStatus
+	local IsIsFetchingConversations = ListStatus.isFetchingConversations == true
+	local v1 = #Items > 0
+	local IsOldestConversationIsFetched = ListStatus.oldestConversationIsFetched == true
+	local v2 = false
+	local v3 = false
 	
 	if FFlagAppChatConversationLoadRetryModule then
-		if ShouldReadConversationListFromSignalsStore then
-			local IsIsFetchingNextPage = ListStatus.isFetchingNextPage == true
-			IsFetchingMatch = ListStatus.isFetchingConversations == true and not IsIsFetchingNextPage
-			IsFailedMatch = ListStatus.error ~= nil and (ListStatus.hasFetchedInitialPage ~= true and not IsFetchingMatch)
-		else
-			local UseSelectorResult = UseSelectorFunction(function(p3)
-				-- upvalues: AppChatNetworkingModule (upval)
-				return AppChatNetworkingModule.rodux.GetUserConversations.getStatus(p3)
-			end)
-			IsFetchingMatch = UseSelectorResult == RoduxNetworkingModule.Enum.NetworkStatus.Fetching
-			IsFailedMatch = UseSelectorResult == RoduxNetworkingModule.Enum.NetworkStatus.Failed
-		end
+		local IsIsFetchingNextPage = ListStatus.isFetchingNextPage == true
+		v2 = ListStatus.isFetchingConversations == true and not IsIsFetchingNextPage
+		v3 = ListStatus.error ~= nil and (ListStatus.hasFetchedInitialPage ~= true and not v2)
 	end
-	local v1 = false
+	local v4 = false
 	local t = {}
 	
 	if FFlagAppChatServerSideConversationSearchModule then
@@ -201,7 +149,7 @@ function ChatLandingContainer(p2)
 		if FFlagAppChatSkipSearchWhenChatDisabledModule then
 			IsIsShowingFilterBox = IsIsShowingFilterBox and UseIsChatEnabledModuleResult
 		end
-		v1, t = UseConversationSearchListPropsModule(JoinResult.filterText, IsIsShowingFilterBox, UseLocalUserIdResult, UseIsGroupChatEnabledModuleResult, JoinResult.navigateToConversation, if FFlagAppChatSearchSendPlacementModule then UseChatPlacementContextResult.chatPlacement else nil)
+		v4, t = UseConversationSearchListPropsModule(JoinResult.filterText, IsIsShowingFilterBox, UseLocalUserIdResult, UseIsGroupChatEnabledModuleResult, JoinResult.navigateToConversation, if FFlagAppChatSearchSendPlacementModule then UseChatPlacementContextResult.chatPlacement else nil)
 	end
 	if FFlagAppChatSearchSessionTelemetryModule then
 		local HasS = JoinResult.isShowingFilterBox == true and (JoinResult.filterText ~= nil and JoinResult.filterText:match("%S") ~= nil)
@@ -210,41 +158,6 @@ function ChatLandingContainer(p2)
 			HasS = HasS and UseIsChatEnabledModuleResult
 		end
 		UseChatSearchSessionModule(HasS, FFlagAppChatServerSideConversationSearchModule)
-	end
-	if ShouldReadConversationListFromSignalsStore then
-		UseEffectFunction(function()
-			-- upvalues: UseGetConversationsModuleResult (copy), Items (ref), GetConversationIdsModule (upval), NewResult (upval), HttpService (upval)
-			if #UseGetConversationsModuleResult == 0 and #Items == 0 then return end
-			local ConversationIdsModule = GetConversationIdsModule(UseGetConversationsModuleResult)
-			local ConversationIdsModule1 = GetConversationIdsModule(Items)
-			local Flag = nil
-			
-			if #ConversationIdsModule == #ConversationIdsModule1 then
-				Flag = true
-				
-				for i, value in ConversationIdsModule do
-					if value ~= ConversationIdsModule1[i] then
-						Flag = false
-						break
-					end
-				end
-			else
-				Flag = false
-			end
-			if not Flag then
-				local v2 = "Conversation list parity mismatch. Rodux ids: {}, Signals ids: {}"
-				local Success, Result = pcall(function()
-					-- upvalues: HttpService (upval), ConversationIdsModule (copy)
-					return HttpService:JSONEncode(ConversationIdsModule)
-				end)
-				local Result1 = if Success then Result else "[]"
-				local Success1, Result2 = pcall(function()
-					-- upvalues: HttpService (upval), ConversationIdsModule1 (copy)
-					return HttpService:JSONEncode(ConversationIdsModule1)
-				end)
-				NewResult:warning(v2, Result1, if Success1 then Result2 else "[]")
-			end
-		end, { UseGetConversationsModuleResult, Items })
 	end
 	local UsePreviousResult = UsePreviousFunction(UseIsChatEnabledModuleResult)
 	UseEffectFunction(function()
@@ -261,15 +174,15 @@ function ChatLandingContainer(p2)
 		UsePreviousResult
 	})
 	local UseMemoResult, UseMemoResult2, UseMemoResult3 = ReactModule.useMemo(function()
-		-- upvalues: Items1 (copy), ShouldReadConversationListFromSignalsStore (upval), CryoModule (upval), GetOtherParticipantsModule (upval), UseLocalUserIdResult (copy), UseIsUserPendingModule (upval), ConversationChannelsModule (upval), GetConversationTitleModule (upval), UseIsGroupChatEnabledModuleResult (copy)
+		-- upvalues: Items (copy), CryoModule (upval), GetOtherParticipantsModule (upval), UseLocalUserIdResult (copy), UseIsUserPendingModule (upval), ConversationChannelsModule (upval), GetConversationTitleModule (upval), UseIsGroupChatEnabledModuleResult (copy)
 		local Count = 0
 		local Count1 = 0
 		local JoinResults = {}
 		
-		for _, value in Items1 do
-			local JoinResult = if ShouldReadConversationListFromSignalsStore and value.otherParticipants == nil then CryoModule.Dictionary.join(value, {
-				otherParticipants = GetOtherParticipantsModule(value, UseLocalUserIdResult)
-			}) else value
+		for _, item in Items do
+			local JoinResult = if item.otherParticipants == nil then CryoModule.Dictionary.join(item, {
+				otherParticipants = GetOtherParticipantsModule(item, UseLocalUserIdResult)
+			}) else item
 			
 			if UseIsUserPendingModule(JoinResult) then
 				Count += 1
@@ -285,28 +198,25 @@ function ChatLandingContainer(p2)
 		end
 		return JoinResults, Count, Count1
 	end, {
-		Items1,
+		Items,
 		UseIsGroupChatEnabledModuleResult,
-		if ShouldReadConversationListFromSignalsStore then UseLocalUserIdResult else nil
+		UseLocalUserIdResult
 	})
 	local UseTelemetryModuleResult = UseTelemetryModule(ChatLandingTelemetryLayerModule.Context)
-	local EmitFunction = UseTelemetryModuleResult.emit
+	local UseRefResult = ReactModule.useRef(UseTelemetryModuleResult.emit)
+	UseRefResult.current = UseTelemetryModuleResult.emit
 	
-	if ShouldReadConversationListFromSignalsStore then
-		local UseRefResult1 = ReactModule.useRef(UseTelemetryModuleResult.emit)
-		UseRefResult1.current = UseTelemetryModuleResult.emit
-		
-		EmitFunction = function(...)
-			-- upvalues: UseRefResult1 (copy)
-			UseRefResult1.current(...)
-		end
+	local function v120(...)
+		-- upvalues: UseRefResult (copy)
+		UseRefResult.current(...)
 	end
+	
 	local UseSetStateResult = ChatLandingTelemetryStateModule.useSetState()
 	UseEffectFunction(function()
 		-- upvalues: UseSetStateResult (copy), CryoModule (upval), UseMemoResult (copy), UseMemoResult2 (copy), UseMemoResult3 (copy)
-		UseSetStateResult(function(p3)
+		UseSetStateResult(function(p2)
 			-- upvalues: CryoModule (upval), UseMemoResult (upval), UseMemoResult2 (upval), UseMemoResult3 (upval)
-			return CryoModule.Dictionary.join(p3, {
+			return CryoModule.Dictionary.join(p2, {
 				chatLandingListCount = #UseMemoResult,
 				pendingConversationCount = UseMemoResult2,
 				unfilteredConversationCount = UseMemoResult3
@@ -347,10 +257,10 @@ function ChatLandingContainer(p2)
 		Text,
 		Text1
 	})
-	local UseCallbackResult1 = UseCallbackFunction(function(p3)
+	local UseCallbackResult1 = UseCallbackFunction(function(p2)
 		-- upvalues: PartyPageCarouselExperimentation (upval), UseDispatchResult (copy), CreateConversationModule (upval), UseAnalyticsModuleResult1 (copy), FFlagAppChatPerfTrackingModule (upval), AppChatPerfTrackerModule (upval), UseNavigationResult (copy), EnumScreensModule (upval), ParseCreateConversationErrorsModule (upval), UseLocalizationResult (copy), EventNamesModule (upval), CreateConversationErrorModule (upval)
 		if PartyPageCarouselExperimentation.getPartyPageCarouselEnabled() then
-			UseDispatchResult(CreateConversationModule("one_to_one", { p3 }, UseAnalyticsModuleResult1, "navigateToConversationFromSocialCarousel")):andThen(function(Result)
+			UseDispatchResult(CreateConversationModule("one_to_one", { p2 }, UseAnalyticsModuleResult1, "navigateToConversationFromSocialCarousel")):andThen(function(Result)
 				-- upvalues: FFlagAppChatPerfTrackingModule (upval), AppChatPerfTrackerModule (upval), UseNavigationResult (upval), EnumScreensModule (upval)
 				if FFlagAppChatPerfTrackingModule then
 					AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.ChatConversationTTI, { conversationId = Result.id })
@@ -381,7 +291,7 @@ function ChatLandingContainer(p2)
 		UseAnalyticsModuleResult1
 	})
 	local IsEmpty = CryoModule.isEmpty(UseMemoResult)
-	local IsNotDone = UseChatSettingsRetrievalStatusModule() ~= "Done" or (IsEmpty and IsIsFetchingConversations or IsEmpty and UseHasConversationsModuleResult1)
+	local IsNotDone: boolean = UseChatSettingsRetrievalStatusModule() ~= "Done" or (IsEmpty and IsIsFetchingConversations or IsEmpty and v1)
 	local Flag = false
 	local Flag1 = false
 	local Flag2 = false
@@ -395,8 +305,8 @@ function ChatLandingContainer(p2)
 	local UseCanAccessPartyModuleResult1 = SquadQuickStartExperimentation.getPartyQuickStartChangesEnabled() and UseCanAccessPartyModuleResult
 	local IsNotDone1 = IsNotDone
 	
-	if FFlagAppChatConversationLoadRetryModule and (UseIsChatEnabledModuleResult and not v1 and IsEmpty) then
-		IsNotDone1 = IsNotDone1 or IsFetchingMatch
+	if FFlagAppChatConversationLoadRetryModule and UseIsChatEnabledModuleResult and not v4 and IsEmpty then
+		IsNotDone1 = IsNotDone1 or v2
 	end
 	local Element = nil
 	if IsNotDone1 then
@@ -409,7 +319,7 @@ function ChatLandingContainer(p2)
 			pageBackgroundTransparency = if HasUseThemeBackgroundResult then 1 else nil
 		})
 		Flag = true
-	elseif FFlagAppChatConversationLoadRetryModule and UseIsChatEnabledModuleResult and (not v1 and IsEmpty and UseIsAppLoadedModuleResult and not IsIsFetchingConversations and IsFailedMatch) then
+	elseif FFlagAppChatConversationLoadRetryModule and UseIsChatEnabledModuleResult and not v4 and IsEmpty and UseIsAppLoadedModuleResult and not IsIsFetchingConversations and v3 then
 		Element = ReactModule.createElement(FoundationModule.Empty, {
 			text = UseLocalizationResult.conversationLoadError,
 			button = {
@@ -418,7 +328,7 @@ function ChatLandingContainer(p2)
 			}
 		})
 		Flag = true
-	elseif UseIsChatEnabledModuleResult and (v1 or not IsEmpty or not UseIsAppLoadedModuleResult or IsIsFetchingConversations) then
+	elseif UseIsChatEnabledModuleResult and (v4 or not IsEmpty or not UseIsAppLoadedModuleResult or IsIsFetchingConversations) then
 		Flag = true
 		Flag1 = true
 		Flag2 = true
@@ -473,22 +383,22 @@ function ChatLandingContainer(p2)
 			thirdPartyPrivacySettingsEnabled = ThirdPartyPrivacySettingsEnabled,
 			canNavigateToPrivacySettings = UseIsExternalNavigationAvailableModuleResult[EnumScreensModule.PrivacySettings],
 			canNavigateToAddFriends = UseIsExternalNavigationAvailableModuleResult[EnumScreensModule.AddFriends],
-			onCallToAction = function(p3)
+			onCallToAction = function(p2)
 				-- upvalues: JoinResult (copy), UseTelemetryModuleResult (copy), ChatLandingTelemetryEventsModule (upval), NavigateToLuaAppPagesScreenProps (copy), AppPage (upval)
-				if p3 == "privacy" then
+				if p2 == "privacy" then
 					JoinResult.navigateToPrivacy()
 					
 					return
 				end
-				if p3 == "friends" then
+				if p2 == "friends" then
 					UseTelemetryModuleResult.emit(ChatLandingTelemetryEventsModule.ChatAddFriendsBtnClicked, {})
 					NavigateToLuaAppPagesScreenProps[AppPage.CoHubAddConnections]()
 				end
 			end,
-			fireRenderEvent = function(p3)
+			fireRenderEvent = function(p2)
 				-- upvalues: EmptyStateTypeModule (upval), UseTelemetryModuleResult (copy), ChatLandingTelemetryEventsModule (upval)
 				UseTelemetryModuleResult.emit(ChatLandingTelemetryEventsModule.ChatEmptyStateScreenRendered, {
-					emptyStateType = if p3 == "friends" then EmptyStateTypeModule.NoFriendsView elseif p3 == "privacy" then EmptyStateTypeModule.ChatSettingsDisabledView elseif p3 == "regional" then EmptyStateTypeModule.ChatUnavailableRegionView else EmptyStateTypeModule.EmptyConversationList
+					emptyStateType = if p2 == "friends" then EmptyStateTypeModule.NoFriendsView elseif p2 == "privacy" then EmptyStateTypeModule.ChatSettingsDisabledView elseif p2 == "regional" then EmptyStateTypeModule.ChatUnavailableRegionView else EmptyStateTypeModule.EmptyConversationList
 				})
 			end
 		})
@@ -524,9 +434,9 @@ function ChatLandingContainer(p2)
 	}) else Element
 	local UseChatIsVisibleModuleResult = UseChatIsVisibleModule()
 	ReactModule.useEffect(function()
-		-- upvalues: UseChatIsVisibleModuleResult (copy), EmitFunction (ref), ChatLandingTelemetryEventsModule (upval), UseIsChatEnabledModuleResult (copy), IsNotDone (copy), FFlagAppChatVisibleIsInConversationModule (upval), GetIsInConversationForTelemetryModule (upval), UseNavigationResult (copy)
+		-- upvalues: UseChatIsVisibleModuleResult (copy), v120 (copy), ChatLandingTelemetryEventsModule (upval), UseIsChatEnabledModuleResult (copy), IsNotDone (copy), FFlagAppChatVisibleIsInConversationModule (upval), GetIsInConversationForTelemetryModule (upval), UseNavigationResult (copy)
 		if UseChatIsVisibleModuleResult then
-			EmitFunction(ChatLandingTelemetryEventsModule.AppChatVisible, {
+			v120(ChatLandingTelemetryEventsModule.AppChatVisible, {
 				isChatEnabled = UseIsChatEnabledModuleResult,
 				isChatLoading = IsNotDone,
 				isInConversation = if FFlagAppChatVisibleIsInConversationModule then GetIsInConversationForTelemetryModule(UseNavigationResult) else nil
@@ -560,15 +470,15 @@ function ChatLandingContainer(p2)
 				isInteractive = not IsNotDone1 and UseIsChatEnabledModuleResult,
 				numElementsRendered = #UseMemoResult
 			}
-			local UseRefResult3 = ReactModule.useRef(Current)
+			local UseRefResult2 = ReactModule.useRef(Current)
 			
 			if UseChatIsVisibleModuleResult then
-				UseRefResult3.current = Current
+				UseRefResult2.current = Current
 			end
-			UseSignalsEffect(IsChatVisible, function(p3)
-				-- upvalues: UseRefResult3 (copy), AppChatPerfTrackerModule (upval)
-				if p3 then
-					local Current = UseRefResult3.current
+			UseSignalsEffect(IsChatVisible, function(p2)
+				-- upvalues: UseRefResult2 (copy), AppChatPerfTrackerModule (upval)
+				if p2 then
+					local Current = UseRefResult2.current
 					local NumElementsRendered = Current.numElementsRendered
 					
 					if Current.isInteractive and AppChatPerfTrackerModule.isActive(AppChatPerfTrackerModule.Events.ChatLandingTTI) then
@@ -578,23 +488,23 @@ function ChatLandingContainer(p2)
 			end)
 		end
 	end
-	local UseRefResult = ReactModule.useRef({
+	local UseRefResult1 = ReactModule.useRef({
 		isChatEnabled = UseIsChatEnabledModuleResult,
 		isChatLoading = IsNotDone
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult (copy), UseIsChatEnabledModuleResult (copy), IsNotDone (copy)
-		UseRefResult.current = {
+		-- upvalues: UseRefResult1 (copy), UseIsChatEnabledModuleResult (copy), IsNotDone (copy)
+		UseRefResult1.current = {
 			isChatEnabled = UseIsChatEnabledModuleResult,
 			isChatLoading = IsNotDone
 		}
 	end, { UseIsChatEnabledModuleResult, IsNotDone })
 	UseEffectFunction(function()
-		-- upvalues: UseChatIsVisibleModuleResult (copy), EmitFunction (ref), ChatLandingTelemetryEventsModule (upval), UseRefResult (copy)
+		-- upvalues: UseChatIsVisibleModuleResult (copy), v120 (copy), ChatLandingTelemetryEventsModule (upval), UseRefResult1 (copy)
 		return function()
-			-- upvalues: UseChatIsVisibleModuleResult (upval), EmitFunction (upval), ChatLandingTelemetryEventsModule (upval), UseRefResult (upval)
+			-- upvalues: UseChatIsVisibleModuleResult (upval), v120 (upval), ChatLandingTelemetryEventsModule (upval), UseRefResult1 (upval)
 			if UseChatIsVisibleModuleResult then
-				EmitFunction(ChatLandingTelemetryEventsModule.AppChatClosed, UseRefResult.current)
+				v120(ChatLandingTelemetryEventsModule.AppChatClosed, UseRefResult1.current)
 			end
 		end
 	end, { UseChatIsVisibleModuleResult })
@@ -602,50 +512,50 @@ function ChatLandingContainer(p2)
 	if not FFlagSignalsNavP3hMisc then
 		return Element1
 	end
-	local UseRefResult2 = ReactModule.useRef(nil)
+	local UseRefResult3 = ReactModule.useRef(nil)
 	
-	if UseChatIsVisibleModuleResult or UseRefResult2.current == nil then
-		UseRefResult2.current = Element1
+	if UseChatIsVisibleModuleResult or UseRefResult3.current == nil then
+		UseRefResult3.current = Element1
 	end
-	return UseRefResult2.current
+	return UseRefResult3.current
 end
 
 local function paginatorParameters()
 	return { pageSize = 30 }
 end
 
-local v2 = ComposeFunction(RoactRoduxModule.connect(nil, MapDispatchToPropsModule), RoactPaginator.connect(paginatorParameters))(ChatLandingContainer)
-local v3 = ComposeFunction(RoactRoduxModule.connect(nil, MapDispatchToPropsModule), RoactPaginator.connect(paginatorParameters))(function(p3)
+local v5 = ComposeFunction(RoactRoduxModule.connect(nil, MapDispatchToPropsModule), RoactPaginator.connect(paginatorParameters))(ChatLandingContainer)
+local v6 = ComposeFunction(RoactRoduxModule.connect(nil, MapDispatchToPropsModule), RoactPaginator.connect(paginatorParameters))(function(p2)
 	-- upvalues: RoactPaginator (copy), ReactModule (copy)
-	local v4 = p3[RoactPaginator.loadNext]
-	local v5 = p3[RoactPaginator.loadPrevious]
-	local OnPaginatorReadyFunction = p3.onPaginatorReady
+	local v7 = p2[RoactPaginator.loadNext]
+	local v8 = p2[RoactPaginator.loadPrevious]
+	local OnPaginatorReadyFunction = p2.onPaginatorReady
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: OnPaginatorReadyFunction (copy), RoactPaginator (upval), v4 (copy), v5 (copy)
+		-- upvalues: OnPaginatorReadyFunction (copy), RoactPaginator (upval), v7 (copy), v8 (copy)
 		OnPaginatorReadyFunction({
-			[RoactPaginator.loadNext] = v4,
-			[RoactPaginator.loadPrevious] = v5
+			[RoactPaginator.loadNext] = v7,
+			[RoactPaginator.loadPrevious] = v8
 		})
-	end, { v4, v5, OnPaginatorReadyFunction })
+	end, { v7, v8, OnPaginatorReadyFunction })
 	
 	return nil
 end)
-local v4 = RoactRoduxModule.connect(nil, MapDispatchToPropsModule)(ChatLandingContainer)
+local v7 = RoactRoduxModule.connect(nil, MapDispatchToPropsModule)(ChatLandingContainer)
 
-local function ChatLandingContainerWithRetry(p3)
-	-- upvalues: ReactModule (copy), UseCallbackFunction (copy), RoactPaginator (copy), v3 (copy), v4 (copy), CryoModule (copy)
+local function ChatLandingContainerWithRetry(p2)
+	-- upvalues: ReactModule (copy), UseCallbackFunction (copy), RoactPaginator (copy), v6 (copy), v7 (copy), CryoModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
 	local UseRefResult = ReactModule.useRef({})
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
-		Paginator = ReactModule.createElement(v3, {
+		Paginator = ReactModule.createElement(v6, {
 			key = UseStateResult,
 			onPaginatorReady = UseCallbackFunction(function(Current)
 				-- upvalues: UseRefResult (copy)
 				UseRefResult.current = Current
 			end, {})
 		}),
-		Landing = ReactModule.createElement(v4, CryoModule.Dictionary.join(p3, {
+		Landing = ReactModule.createElement(v7, CryoModule.Dictionary.join(p2, {
 			[RoactPaginator.loadNext] = UseCallbackFunction(function(...)
 				-- upvalues: UseRefResult (copy), RoactPaginator (upval)
 				local CurrentEntry = UseRefResult.current[RoactPaginator.loadNext]
@@ -660,12 +570,12 @@ local function ChatLandingContainerWithRetry(p3)
 			end, {}),
 			onRetryConversations = UseCallbackFunction(function()
 				-- upvalues: UseStateResult2 (copy)
-				UseStateResult2(function(p4: number): number
-					return p4 + 1
+				UseStateResult2(function(p3: number): number
+					return p3 + 1
 				end)
 			end, {})
 		}))
 	})
 end
 
-return if FFlagAppChatConversationLoadRetryModule then ChatLandingContainerWithRetry else v2
+return if FFlagAppChatConversationLoadRetryModule then ChatLandingContainerWithRetry else v5

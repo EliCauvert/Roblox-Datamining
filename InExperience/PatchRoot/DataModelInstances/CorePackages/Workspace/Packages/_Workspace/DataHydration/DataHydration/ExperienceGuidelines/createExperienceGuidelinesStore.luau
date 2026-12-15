@@ -45,6 +45,7 @@ return function(p1)
 		getAndFetchRatingDisplay = if FFlagExperienceGuidelinesRatingDisplayStoreModule then RatingDisplayResolverModule.getAndFetchRatingDisplay else nil,
 		getAndFetchRatingDisplays = if FFlagExperienceGuidelinesRatingDisplayStoreModule then RatingDisplayResolverModule.getAndFetchRatingDisplays else nil,
 		fetchRatingDisplay = if FFlagExperienceGuidelinesRatingDisplayStoreModule then RatingDisplayResolverModule.fetchRatingDisplay else nil,
+		getRatingDisplayAccountResetGeneration = if FFlagExperienceGuidelinesRatingDisplayStoreModule then RatingDisplayResolverModule.getAccountResetGeneration else nil,
 		clear = if FFlagExperienceGuidelinesRatingDisplayStoreModule then function()
 			-- upvalues: SingleEntityResolverModule (copy), RatingDisplayResolverModule (copy)
 			SingleEntityResolverModule.clear()

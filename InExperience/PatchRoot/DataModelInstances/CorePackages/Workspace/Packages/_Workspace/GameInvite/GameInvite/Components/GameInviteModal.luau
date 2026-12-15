@@ -33,6 +33,8 @@ local IsInExperienceUIVREnabled = require(Parent.SharedExperimentDefinition).isI
 local FFlagEnableInExperienceUIPCVRFix = SharedFlagsModule.FFlagEnableInExperienceUIPCVRFix
 local FFlagKeepSideSheetOpenBesideMenu = SharedFlagsModule.FFlagKeepSideSheetOpenBesideMenu
 local UseInviteFriendsAreaBesideSideSheetModule = require(GameInvite.utils.useInviteFriendsAreaBesideSideSheet)
+local FFlagGameInviteInExpGamepadNavigationModule = require(GameInvite.Flags.FFlagGameInviteInExpGamepadNavigation)
+local GameInviteCoreScriptsFocusRootModule = if FFlagGameInviteInExpGamepadNavigationModule then require(Components.GameInviteCoreScriptsFocusRoot) else nil
 local ResponsiveModule = nil
 local UIManager = nil
 local PanelType = nil
@@ -55,8 +57,13 @@ local CustomEventHandlers = {
 	}
 }
 
+local function _(p1, ModalWindowContainer)
+	-- upvalues: FFlagGameInviteInExpGamepadNavigationModule (copy), ReactModule (copy), GameInviteCoreScriptsFocusRootModule (copy)
+	return if FFlagGameInviteInExpGamepadNavigationModule and p1 then ReactModule.createElement(GameInviteCoreScriptsFocusRootModule, nil, { ModalWindowContainer = ModalWindowContainer }) else ModalWindowContainer
+end
+
 return function(p1)
-	-- upvalues: ReactModule (copy), RunService (copy), GameInviteConstantsModule (copy), UseDispatchFunction (copy), FFlagKeepSideSheetOpenBesideMenu (copy), UseInviteFriendsAreaBesideSideSheetModule (copy), IsInExperienceUIVREnabled (copy), ResponsiveModule (ref), FFlagEnableInExperienceUIPCVRFix (copy), Callback (ref), FFlagUseSignalsForGameInvitesStatus (copy), GetGameInvitesStatusStore (copy), ResetUserInviteStatusModule (copy), GameInviteModalManagerModule (copy), GuiService (copy), PromiseModule (copy), RobloxReplicatedStorage (copy), GetGameNameAndDescriptionFunction (copy), NetworkImpl (copy), Parent (copy), GameInviteModalWindowModule (copy), GameInviteContentWrapperModule (copy), GetFFlagEnableGameInviteModalVRSupportFunction (copy), VRReadyWrapper (copy), VRConstants (copy), GameInviteModalLayoutProviderModule (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigableSurfaceIdentifierEnum (copy), CustomEventHandlers (copy), UIManager (ref), PanelType (ref), ReactRobloxModule (copy)
+	-- upvalues: ReactModule (copy), RunService (copy), GameInviteConstantsModule (copy), UseDispatchFunction (copy), FFlagKeepSideSheetOpenBesideMenu (copy), UseInviteFriendsAreaBesideSideSheetModule (copy), IsInExperienceUIVREnabled (copy), ResponsiveModule (ref), FFlagEnableInExperienceUIPCVRFix (copy), Callback (ref), FFlagUseSignalsForGameInvitesStatus (copy), GetGameInvitesStatusStore (copy), ResetUserInviteStatusModule (copy), GameInviteModalManagerModule (copy), GuiService (copy), PromiseModule (copy), RobloxReplicatedStorage (copy), GetGameNameAndDescriptionFunction (copy), NetworkImpl (copy), Parent (copy), FFlagGameInviteInExpGamepadNavigationModule (copy), GameInviteModalWindowModule (copy), GameInviteContentWrapperModule (copy), GetFFlagEnableGameInviteModalVRSupportFunction (copy), VRReadyWrapper (copy), VRConstants (copy), GameInviteModalLayoutProviderModule (copy), FocusNavigableSurfaceWrapper (copy), FocusNavigableSurfaceIdentifierEnum (copy), CustomEventHandlers (copy), UIManager (ref), PanelType (ref), ReactRobloxModule (copy), GameInviteCoreScriptsFocusRootModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState({})
@@ -157,7 +164,7 @@ return function(p1)
 			gameDetails = UseStateResult4,
 			isLoading = UseStateResult1,
 			isCoreScript = IsRenderLocationMatch,
-			disableSelectionParentManagement = IsRenderLocationMatch1,
+			disableSelectionParentManagement = IsRenderLocationMatch1 or FFlagGameInviteInExpGamepadNavigationModule,
 			hideCloseButton = UseStateResult3.hideCloseButton
 		})
 	})
@@ -191,6 +198,18 @@ return function(p1)
 		})
 	elseif IsInExperienceUIVREnabled and UseIsSpatialResult then
 		local PanelSizeInPixel = if FFlagEnableInExperienceUIPCVRFix then UIManager.getInstance():getPanelSizeInPixel(PanelType.MoreMenu) else nil
+		local Element1 = ReactModule.createElement(GameInviteModalWindowModule, {
+			isSpatialPanel = if FFlagKeepSideSheetOpenBesideMenu then true else nil
+		}, {
+			GameInviteModalContentWrapper = ReactModule.createElement(GameInviteContentWrapperModule, {
+				options = UseStateResult3,
+				serverType = UseStateResult5,
+				gameDetails = UseStateResult4,
+				isLoading = UseStateResult1,
+				isCoreScript = IsRenderLocationMatch,
+				disableSelectionParentManagement = if FFlagGameInviteInExpGamepadNavigationModule then true else nil
+			})
+		})
 		
 		return ReactRobloxModule.createPortal({
 			FoundationStyleLink = if FFlagEnableInExperienceUIPCVRFix then ReactModule.createElement("StyleLink", { StyleSheet = StyleSheet }) else nil,
@@ -198,17 +217,7 @@ return function(p1)
 				isCoreScript = IsRenderLocationMatch,
 				screenSizeOverride = if FFlagEnableInExperienceUIPCVRFix then PanelSizeInPixel else nil
 			}, {
-				ModalWindowContainer = ReactModule.createElement(GameInviteModalWindowModule, {
-					isSpatialPanel = if FFlagKeepSideSheetOpenBesideMenu then true else nil
-				}, {
-					GameInviteModalContentWrapper = ReactModule.createElement(GameInviteContentWrapperModule, {
-						options = UseStateResult3,
-						serverType = UseStateResult5,
-						gameDetails = UseStateResult4,
-						isLoading = UseStateResult1,
-						isCoreScript = IsRenderLocationMatch
-					})
-				})
+				ModalWindowContainer = if FFlagGameInviteInExpGamepadNavigationModule and IsRenderLocationMatch then ReactModule.createElement(GameInviteCoreScriptsFocusRootModule, nil, { ModalWindowContainer = Element1 }) else Element1
 			})
 		}, (UIManager.getInstance():getPanelObject(PanelType.MoreMenu)))
 	else
@@ -225,7 +234,7 @@ return function(p1)
 					isIsolated = true,
 					surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
 					customEventHandlers = CustomEventHandlers
-				}, { ModalWindowContainer = Element }) else Element
+				}, { ModalWindowContainer = Element }) elseif FFlagGameInviteInExpGamepadNavigationModule and IsRenderLocationMatch then ReactModule.createElement(GameInviteCoreScriptsFocusRootModule, nil, { ModalWindowContainer = Element }) else Element
 			})
 		})
 	end

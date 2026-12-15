@@ -4,6 +4,7 @@ return {
 	displayName = "SduiSharedUtilities",
 	testMatch = { "**/*.test" },
 	testPathIgnorePatterns = {
+		"SduiImagePreload.test",
 		"SduiPageAnalytics.test",
 		"createSduiApiStore.test",
 		"captureScreenshotToShareableFileAsync.test"

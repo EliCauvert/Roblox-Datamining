@@ -22,7 +22,10 @@ return function(p1, CustomFields, EventContext)
 	-- upvalues: TelemetryService (copy), config (copy), GetPlatformTargetFunction (copy)
 	TelemetryService:LogEvent(config[p1], {
 		eventContext = EventContext,
-		standardizedFields = { "addSessionInfo", "addSessionId", "addOSInfo" },
+		standardizedFields = {
+			Enum.TelemetryStandardizedField.AddSessionInfo,
+			Enum.TelemetryStandardizedField.AddOsInfo
+		},
 		customFields = CustomFields,
 		legacyOverrideTargetForEventIngest = GetPlatformTargetFunction()
 	})

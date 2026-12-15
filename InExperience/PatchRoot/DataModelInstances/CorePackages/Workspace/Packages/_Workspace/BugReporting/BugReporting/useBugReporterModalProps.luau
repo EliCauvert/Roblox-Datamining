@@ -16,6 +16,7 @@ local _ = require(script.Parent.BugReporterModal)
 local BugReporterCounterName = require(script.Parent.BugReporterTypes).BugReporterCounterName
 local SharedConstantsModule = require(script.Parent.SharedConstants)
 local FFlagInAppBugReporterReportMenuEntry = require(Parent.SharedFlags).FFlagInAppBugReporterReportMenuEntry
+local FFlagBugReporterInExpShowBeforeScreenshotModule = require(script.Parent.Flags.FFlagBugReporterInExpShowBeforeScreenshot)
 local config = {
 	[InfoNames.APP_VERSION] = "Feature.InAppBugReporting.Message.AppVersion",
 	[InfoNames.DEVICE_NAME] = "Feature.InAppBugReporting.Message.DeviceName",
@@ -74,18 +75,16 @@ local _ = function(p1): number
 end
 
 return function(p1)
-	-- upvalues: UseNavigationFunction (copy), UseDispatchFunction (copy), UseStyleFunction (copy), UseCurrentCameraFunction (copy), ReactModule (copy), FFlagInAppBugReporterReportMenuEntry (copy), GetCurrentRouteStateFunction (copy), SystemInfoProtocol (copy), UsePropertyFunction (copy), makeDeviceLocalizationKeys (copy), SharedConstantsModule (copy), UseLocalizationFunction (copy), DashModule (copy), RobloxLocaleIdKey (copy), BugReporterCounterName (copy)
+	-- upvalues: UseNavigationFunction (copy), UseDispatchFunction (copy), UseStyleFunction (copy), UseCurrentCameraFunction (copy), FFlagBugReporterInExpShowBeforeScreenshotModule (copy), UsePropertyFunction (copy), ReactModule (copy), FFlagInAppBugReporterReportMenuEntry (copy), GetCurrentRouteStateFunction (copy), SystemInfoProtocol (copy), makeDeviceLocalizationKeys (copy), SharedConstantsModule (copy), UseLocalizationFunction (copy), DashModule (copy), RobloxLocaleIdKey (copy), BugReporterCounterName (copy)
 	local UseNavigationResult = UseNavigationFunction()
 	local UseDispatchResult = UseDispatchFunction()
 	local Tokens = UseStyleFunction().Tokens
 	local UseCurrentCameraResult = UseCurrentCameraFunction()
+	local ViewportSize = if FFlagBugReporterInExpShowBeforeScreenshotModule then UsePropertyFunction(UseCurrentCameraResult, "ViewportSize") else UseCurrentCameraResult.ViewportSize
 	local UseMemoResult = ReactModule.useMemo(function(): Vector2
-		-- upvalues: UseCurrentCameraResult (copy)
-		return Vector2.new(math.floor(UseCurrentCameraResult.ViewportSize.X or 0.5), (math.floor(UseCurrentCameraResult.ViewportSize.Y or 0.5)))
-	end, {
-		UseCurrentCameraResult.ViewportSize.X,
-		UseCurrentCameraResult.ViewportSize.Y
-	})
+		-- upvalues: ViewportSize (copy)
+		return Vector2.new(math.floor(ViewportSize.X or 0.5), (math.floor(ViewportSize.Y or 0.5)))
+	end, { ViewportSize.X, ViewportSize.Y })
 	local UseStateResult, UseStateResult2 = ReactModule.useState("")
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(true)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(0)
@@ -184,6 +183,9 @@ return function(p1)
 		local _ = UseMemoResult5.commentEmptyError
 		CanSubmit = Flag
 	end
+	if FFlagBugReporterInExpShowBeforeScreenshotModule and (FFlagInAppBugReporterReportMenuEntry and UseStateResult1 and UseStateResult == "") then
+		CanSubmit = false
+	end
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy), BugReporterCounterName (upval), UseMemoResult2 (copy)
 		p1.logger.reportCounter(BugReporterCounterName.ReportOpened)
@@ -279,7 +281,7 @@ return function(p1)
 	end, { p1.onScreenshotUploaded })
 	
 	return DashModule.assign(ReactModule.useMemo(function()
-		-- upvalues: UseMemoResult (copy), UseMemoResult1 (copy), UseMemoResult3 (copy), Joined (copy), p1 (copy), UseStateResult1 (copy), UseStateResult2_1 (copy), OnScreenKeyboardSize (copy), UseStateResult3 (copy), UseResult4 (copy), UseStateResult4 (copy), UseStateResult5 (copy), UseResult3 (copy), CanSubmit (copy), UseResult1 (copy), UseResult (copy), UseResult2 (copy)
+		-- upvalues: UseMemoResult (copy), UseMemoResult1 (copy), UseMemoResult3 (copy), Joined (copy), p1 (copy), UseStateResult1 (copy), UseStateResult2_1 (copy), OnScreenKeyboardSize (copy), UseStateResult3 (copy), UseResult4 (copy), UseStateResult4 (copy), UseStateResult5 (copy), UseResult3 (copy), CanSubmit (ref), UseResult1 (copy), UseResult (copy), UseResult2 (copy)
 		return {
 			screenSize = UseMemoResult,
 			bottomInset = UseMemoResult1,

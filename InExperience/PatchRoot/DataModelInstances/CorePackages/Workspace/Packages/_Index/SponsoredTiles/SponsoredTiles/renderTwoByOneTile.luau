@@ -7,11 +7,10 @@ local TwoByOneTileModule = require(SponsoredTiles.TwoByOneTile)
 local GetTileBadgeByPositionConfigFromEntryFunction = GameTileModule.getTileBadgeByPositionConfigFromEntry
 local ResolveWideAssetIdFunction = GameTileModule.resolveWideAssetId
 local _ = require(Parent.VideoUtils)
-local FFlagLuaAppEnableReportExperience = require(Parent.SharedFlags).FFlagLuaAppEnableReportExperience
 local FFlagLuaAppSponsoredTileFootnoteText = require(Parent.SharedFlags).FFlagLuaAppSponsoredTileFootnoteText
 local FFlagLuaAppEnableFlexibleFeatureTileVariants = require(Parent.SharedFlags).FFlagLuaAppEnableFlexibleFeatureTileVariants
 local MemoResult = ReactModule.memo(function(p1)
-	-- upvalues: ReactModule (copy), GetTileBadgeByPositionConfigFromEntryFunction (copy), TwoByOneTileModule (copy), FFlagLuaAppEnableFlexibleFeatureTileVariants (copy), FFlagLuaAppSponsoredTileFootnoteText (copy), FFlagLuaAppEnableReportExperience (copy), ResolveWideAssetIdFunction (copy)
+	-- upvalues: ReactModule (copy), GetTileBadgeByPositionConfigFromEntryFunction (copy), TwoByOneTileModule (copy), FFlagLuaAppEnableFlexibleFeatureTileVariants (copy), FFlagLuaAppSponsoredTileFootnoteText (copy), ResolveWideAssetIdFunction (copy)
 	local Negated = -((p1.maxItemIndex or 0) + 1)
 	
 	return ReactModule.createElement(TwoByOneTileModule, {
@@ -45,7 +44,7 @@ local MemoResult = ReactModule.memo(function(p1)
 		reportExperienceLaunched = p1.reportExperienceLaunched,
 		enableSponsoredFeedback = p1.enableSponsoredFeedback,
 		enableReportAd = p1.enableReportAd,
-		enableReportExperience = if FFlagLuaAppEnableReportExperience then p1.enableReportExperience else nil,
+		enableReportExperience = p1.enableReportExperience,
 		enableExplicitFeedback = p1.enableExplicitFeedback,
 		placeIdOverride = p1.item.placeIdOverride,
 		launchDataOverride = p1.item.launchDataOverride,

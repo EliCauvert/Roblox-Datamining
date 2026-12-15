@@ -21,6 +21,10 @@ local AppPage = require(Parent.RobloxAppEnums).AppPage
 local NavigateBackFunction = require(Parent.NavigationRodux).Thunks.NavigateBack
 local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
 local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
+local FFlagAppChatUseSignalsForModalsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForModals)
+local GetModalsStoreModule = if FFlagAppChatUseSignalsForModalsModule then require(AppChat.Stores.GetModalsStore) else nil
+local ModalConfigurationModule = require(AppChat.Models.ModalConfiguration)
+local UseConversationModalModule = if FFlagAppChatUseSignalsForModalsModule then require(AppChat.Hooks.useConversationModal) else nil
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
 local RefreshAllUnfilteredThreadsDetailsModule = require(AppChat.Conversations.Thunks.refreshAllUnfilteredThreadsDetails)
 local UnfilteredThreadsAMPFeatureNameModule = require(AppChat.Components.UnfilteredThreadsAMPFeatureName)
@@ -39,23 +43,23 @@ local config2 = {
 }
 
 function PendingStateModalContainer(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseLocalUserIdFunction (copy), UseAnalyticsModule (copy), UseContextFunction (copy), LuaAppNavigationContextModule (copy), UseNavigationFunction (copy), UseDispatchFunction (copy), UseSelectorFunction (copy), GetDeepValue2Module (copy), config2 (copy), config1 (copy), UseEffectOnMountFunction (copy), UseEffectFunction (copy), AppChatNetworkingModule (copy), UseCallbackFunction (copy), AppPage (copy), UnfilteredThreadsAMPFeatureNameModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), AccessResponseEnum (copy), RefreshAllUnfilteredThreadsDetailsModule (copy), NavigateDownFunction (copy), ReactModule (copy), ConversationModalModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseLocalUserIdFunction (copy), UseAnalyticsModule (copy), UseContextFunction (copy), LuaAppNavigationContextModule (copy), UseNavigationFunction (copy), UseDispatchFunction (copy), FFlagAppChatUseSignalsForModalsModule (copy), UseConversationModalModule (copy), GetModalsStoreModule (copy), ModalConfigurationModule (copy), UseSelectorFunction (copy), GetDeepValue2Module (copy), config2 (copy), config1 (copy), UseEffectOnMountFunction (copy), UseEffectFunction (copy), AppChatNetworkingModule (copy), UseCallbackFunction (copy), AppPage (copy), UnfilteredThreadsAMPFeatureNameModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), AccessResponseEnum (copy), RefreshAllUnfilteredThreadsDetailsModule (copy), NavigateDownFunction (copy), ReactModule (copy), ConversationModalModule (copy)
 	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
 	local UseContextResult = UseContextFunction(LuaAppNavigationContextModule)
 	local UseNavigationResult = UseNavigationFunction()
 	local UseDispatchResult = UseDispatchFunction()
-	local UseSelectorResult = UseSelectorFunction(function(p2)
+	local UseConversationModalModuleResult = if FFlagAppChatUseSignalsForModalsModule then UseConversationModalModule(GetModalsStoreModule(false).getPendingStateModals, UnionResult.conversationId) or ModalConfigurationModule.defaultPendingStateModal else UseSelectorFunction(function(p2)
 		-- upvalues: GetDeepValue2Module (upval), UnionResult (copy)
 		return GetDeepValue2Module(p2, `ChatAppReducer.Modals.pendingStateModals.{UnionResult.conversationId}`)
 	end) or {}
-	local ModalVariant = UseSelectorResult.modal_variant
-	local ModalLayoutId = GetDeepValue2Module(UseSelectorResult, "modal_layout.id")
-	local ModalLayoutSeenRecordAction = GetDeepValue2Module(UseSelectorResult, "modal_layout.seen_record_action")
+	local ModalVariant = UseConversationModalModuleResult.modal_variant
+	local ModalLayoutId = GetDeepValue2Module(UseConversationModalModuleResult, "modal_layout.id")
+	local ModalLayoutSeenRecordAction = GetDeepValue2Module(UseConversationModalModuleResult, "modal_layout.seen_record_action")
 	local Entry = config2[ModalVariant]
 	local Entry1 = config1[ModalVariant]
-	local ModalLayoutButtons = GetDeepValue2Module(UseSelectorResult, "modal_layout.buttons")
+	local ModalLayoutButtons = GetDeepValue2Module(UseConversationModalModuleResult, "modal_layout.buttons")
 	local ModalLayoutButton = ModalLayoutButtons and ModalLayoutButtons[1]
 	local ModalLayoutButton1 = ModalLayoutButtons and ModalLayoutButtons[2]
 	UseEffectOnMountFunction(function()
@@ -166,7 +170,7 @@ function PendingStateModalContainer(p1)
 	
 	if Entry1 then
 		return ReactModule.createElement(ConversationModalModule, {
-			bodyText = GetDeepValue2Module(UseSelectorResult, "modal_layout.body.text"),
+			bodyText = GetDeepValue2Module(UseConversationModalModuleResult, "modal_layout.body.text"),
 			acceptText = if ModalLayoutButton1 and Entry2 then ModalLayoutButton1.text else nil,
 			denyText = if ModalLayoutButton then ModalLayoutButton.text else nil,
 			layoutOrder = UnionResult.layoutOrder,

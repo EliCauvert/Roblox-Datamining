@@ -19,9 +19,10 @@ local FFlagVoiceVolumeControlsPerUserPlayerGridMenu = FlagsService.FFlagVoiceVol
 local FFlagPeoplePageDismissCardMenuOnScrollOutOfView = FlagsService.FFlagPeoplePageDismissCardMenuOnScrollOutOfView
 local FFlagVoiceChatVolumePerUserDisableInteractionWhenMutedModule = require(PeopleReactView.Flags.FFlagVoiceChatVolumePerUserDisableInteractionWhenMuted)
 local FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry = FlagsService.FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry
+local FFlagPeoplePageCardsCloseMenuOnLeaveModule = require(PeopleReactView.Flags.FFlagPeoplePageCardsCloseMenuOnLeave)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseLocalizationFunction (copy), ConstantsModule (copy), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (copy), UseGetPeopleServiceModule (copy), PersonButtonConfigsModule (copy), SignalsReactModule (copy), FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (copy), ReactModule (copy), FFlagPeoplePageDismissCardMenuOnScrollOutOfView (copy), UseDismissWhenOutOfViewModule (copy), IconName (copy), PersonButtonModule (copy), View (copy), CardMenuWithVoiceVolumeModule (copy), FFlagVoiceChatVolumePerUserDisableInteractionWhenMutedModule (copy), Menu (copy), InputSize (copy)
+	-- upvalues: UseLocalizationFunction (copy), ConstantsModule (copy), FFlagVoiceVolumeControlsPerUserPlayerGridMenu (copy), UseGetPeopleServiceModule (copy), PersonButtonConfigsModule (copy), SignalsReactModule (copy), FFlagVoiceVolumeControlsEnablePerUserVolumeInteractionTelemetry (copy), ReactModule (copy), FFlagPeoplePageDismissCardMenuOnScrollOutOfView (copy), UseDismissWhenOutOfViewModule (copy), FFlagPeoplePageCardsCloseMenuOnLeaveModule (copy), IconName (copy), PersonButtonModule (copy), View (copy), CardMenuWithVoiceVolumeModule (copy), FFlagVoiceChatVolumePerUserDisableInteractionWhenMutedModule (copy), Menu (copy), InputSize (copy)
 	local UseLocalizationResult = UseLocalizationFunction({
 		unblock = ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.LOCALIZED_STRINGS.UNBLOCK,
 		block = ConstantsModule.PEOPLEPAGE.PERSON_BUTTONS.LOCALIZED_STRINGS.BLOCK,
@@ -71,6 +72,14 @@ return ReactModule.memo(function(p1)
 	if FFlagPeoplePageDismissCardMenuOnScrollOutOfView then
 		UseRefResult = ReactModule.useRef(nil)
 		UseDismissWhenOutOfViewModule(UseStateResult, UseResult1, UseRefResult)
+	end
+	if FFlagPeoplePageCardsCloseMenuOnLeaveModule then
+		ReactModule.useLayoutEffect(function()
+			-- upvalues: UseStateResult (copy), UseResult1 (copy)
+			if UseStateResult then
+				UseResult1()
+			end
+		end, { p1.person.UserId })
 	end
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: PersonButtonConfigsModuleResult (copy), Constants (copy)

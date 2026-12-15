@@ -3,14 +3,16 @@ local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ChatActionsModule = require(BuildExperience.Components.Chat.ChatActions)
-local FFlagBuildExperienceAnswerFormModule = require(BuildExperience.Flags.FFlagBuildExperienceAnswerForm)
-local AnswerFormContainerModule = if FFlagBuildExperienceAnswerFormModule then require(BuildExperience.Components.AnswerForm.AnswerFormContainer) else nil
+local FFlagBuildExperiencePromptQueueModule = require(BuildExperience.Flags.FFlagBuildExperiencePromptQueue)
+local AnswerFormContainerModule = require(BuildExperience.Components.AnswerForm.AnswerFormContainer)
 local _ = require(BuildExperience.Components.Chat.ChatComposer)
-local _ = require(BuildExperience.Components.Library.LibraryTypes)
+local ChatTypesModule = require(BuildExperience.Chat.chatTypes)
+local LibraryTypesModule = require(BuildExperience.Components.Library.LibraryTypes)
 local ModelViewportModule = require(BuildExperience.Components.Library.ModelViewport)
 local LibraryAudioPlayerContainerModule = require(BuildExperience.Components.Library.LibraryAudioPlayer.LibraryAudioPlayerContainer)
 local UseHardwareInsetsModule = require(BuildExperience.Components.ChatSheet.useHardwareInsets)
 local FFlagBuildExperienceLibrary = require(Parent.SharedFlags).FFlagBuildExperienceLibrary
+local FFlagBuildLibraryAttachPhotosAndFilesModule = require(BuildExperience.Flags.FFlagBuildLibraryAttachPhotosAndFiles)
 local Image = FoundationModule.Image
 local Skeleton = FoundationModule.Skeleton
 local ScrollView = FoundationModule.ScrollView
@@ -18,21 +20,16 @@ local Text = FoundationModule.Text
 local View = FoundationModule.View
 local Radius = FoundationModule.Enums.Radius
 
+local function isRemovableOnDetail(p1): boolean
+	-- upvalues: LibraryTypesModule (copy), ChatTypesModule (copy)
+	return not LibraryTypesModule.isResourceUri(ChatTypesModule.getResourceAttachmentUri(p1))
+end
+
 return function(p1)
-	-- upvalues: UseHardwareInsetsModule (copy), FFlagBuildExperienceAnswerFormModule (copy), FoundationModule (copy), ReactModule (copy), FFlagBuildExperienceLibrary (copy), View (copy), ModelViewportModule (copy), Text (copy), Image (copy), ScrollView (copy), LibraryAudioPlayerContainerModule (copy), Skeleton (copy), Radius (copy), AnswerFormContainerModule (copy), ChatActionsModule (copy)
+	-- upvalues: UseHardwareInsetsModule (copy), FoundationModule (copy), ReactModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), isRemovableOnDetail (copy), FFlagBuildExperiencePromptQueueModule (copy), View (copy), ModelViewportModule (copy), Text (copy), Image (copy), ScrollView (copy), LibraryAudioPlayerContainerModule (copy), Skeleton (copy), Radius (copy), AnswerFormContainerModule (copy), ChatActionsModule (copy)
 	local Bottom: number = UseHardwareInsetsModule().bottom
-	local UseScaledValueResult = nil
-	local Callback = nil
-	local UseBindingResult = nil
-	
-	if FFlagBuildExperienceAnswerFormModule then
-		UseScaledValueResult = FoundationModule.Hooks.useScaledValue(400)
-		UseBindingResult, Callback = ReactModule.useBinding(0)
-	else
-		UseScaledValueResult = nil
-		UseBindingResult = nil
-		Callback = nil
-	end
+	local UseScaledValueResult = FoundationModule.Hooks.useScaledValue(400)
+	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseResult = ReactModule.useCallback(function(Frame)
 		-- upvalues: UseStateResult2 (copy)
@@ -46,21 +43,27 @@ return function(p1)
 		Copy.allowsTypingWhileResponding = true
 		
 		if FFlagBuildExperienceLibrary then
-			Copy.onRemoveResourceAttachment = nil
+			if FFlagBuildLibraryAttachPhotosAndFilesModule then
+				Copy.isResourceAttachmentRemovable = isRemovableOnDetail
+			else
+				Copy.onRemoveResourceAttachment = nil
+			end
 		end
 		local OnSendFunction = Copy.onSend
 		
 		function Copy.onSend()
-			-- upvalues: OnSendFunction (copy), UseRefResult (copy)
+			-- upvalues: OnSendFunction (copy), Copy (copy), FFlagBuildExperiencePromptQueueModule (upval), UseRefResult (copy)
 			local OnSendResult = OnSendFunction()
+			local PromptQueue = Copy.promptQueue
+			local WasLastSendQueuedResult = FFlagBuildExperiencePromptQueueModule and (PromptQueue ~= nil and (PromptQueue.wasLastSendQueued ~= nil and PromptQueue.wasLastSendQueued()))
 			
-			if OnSendResult and UseRefResult.current ~= nil then
+			if OnSendResult and not WasLastSendQueuedResult and UseRefResult.current ~= nil then
 				UseRefResult.current.releaseFocus()
 			end
 			return OnSendResult
 		end
 	end
-	local HasAnswerForm: boolean = FFlagBuildExperienceAnswerFormModule and (p1.isActive ~= false and (Copy ~= nil and Copy.answerForm ~= nil))
+	local HasAnswerForm: boolean = p1.isActive ~= false and (Copy ~= nil and Copy.answerForm ~= nil)
 	local LiveModel = p1.liveModel
 	local ModelName = if LiveModel == nil then p1.modelName or "" else LiveModel.displayName
 	
@@ -152,12 +155,12 @@ return function(p1)
 			tag = "shrink size-full-0 padding-x-medium",
 			testId = "Library.Preview.AnswerFormScroll",
 			Size = UseBindingResult:map(function(p2: number): UDim2
-				-- upvalues: UseScaledValueResult (ref)
+				-- upvalues: UseScaledValueResult (copy)
 				return UDim2.new(1, 0, 0, (math.min(p2, UseScaledValueResult)))
 			end),
 			onAbsoluteCanvasSizeChanged = function(ScrollFrame)
-				-- upvalues: Callback (ref)
-				Callback(ScrollFrame.AbsoluteCanvasSize.Y)
+				-- upvalues: UseBindingResult2 (copy)
+				UseBindingResult2(ScrollFrame.AbsoluteCanvasSize.Y)
 			end,
 			scroll = {
 				AutomaticCanvasSize = Enum.AutomaticSize.Y,

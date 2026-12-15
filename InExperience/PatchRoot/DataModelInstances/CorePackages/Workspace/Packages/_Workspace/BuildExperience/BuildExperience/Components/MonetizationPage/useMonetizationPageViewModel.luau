@@ -7,6 +7,7 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local _ = require(BuildExperience.Components.Chat.ChatComposer)
 local _ = require(BuildExperience.Components.Chat.ChatActions)
 local _ = require(BuildExperience.Chat.chatTypes)
+local LimitComposerTextModule = require(BuildExperience.Chat.limitComposerText)
 local UseOnScreenKeyboardHeightModule = require(BuildExperience.utils.useOnScreenKeyboardHeight)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local GetBuildPromptDraftStoreModule = require(BuildExperience.Stores.GetBuildPromptDraftStore)
@@ -16,6 +17,9 @@ local FFlagBuildExperienceMonetizationNativeUIModule = require(BuildExperience.F
 local FFlagBuildExperienceMonetizationMultiKindModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationMultiKind)
 local FFlagBuildExperienceDeveloperProductContextModule = require(BuildExperience.Flags.FFlagBuildExperienceDeveloperProductContext)
 local FFlagBuildExperienceSingleLineComposerModule = require(BuildExperience.Flags.FFlagBuildExperienceSingleLineComposer)
+local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
+local UseDictationTelemetryGranularityModule = require(BuildExperience.Components.Chat.useDictationTelemetryGranularity)
+local FFlagBuildChatLimitAndroidComposerTextModule = require(BuildExperience.Flags.FFlagBuildChatLimitAndroidComposerText)
 local FFlagBuildCheckGamePermissionsModule = require(BuildExperience.Flags.FFlagBuildCheckGamePermissions)
 local FFlagBuildExperienceMonetizationProductEditingModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationProductEditing)
 local FFlagBuildExperienceMonetizationManageKindsModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationManageKinds)
@@ -881,7 +885,7 @@ local function useMonetizationLocalization()
 end
 
 return function(p3)
-	-- upvalues: useMonetizationLocalization (copy), t (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), FFlagBuildExperienceMonetizationProductEditingModule (copy), ReactModule (copy), config1 (copy), useOptionsState (copy), FFlagBuildExperienceMonetizationMultiKindModule (copy), noop (copy), applyProductOverrides (copy), config (copy), useManageProductState (copy), SendBuildExperienceEventModule (copy), clearReadBackOverrides (copy), FFlagBuildExperienceMonetizationManageKindsModule (copy), GetProductKindCapabilitiesModule (copy), FFlagBuildExperienceMonetizationKindRegionalPricingModule (copy), FormatErrorModule (copy), resolveProductEditSubmit (copy), validateProductEdit (copy), applyProductEditResult (copy), FFlagBuildCheckGamePermissionsModule (copy), FFlagBuildExperienceDeveloperProductContextModule (copy), UseOnScreenKeyboardHeightModule (copy), GetBuildPromptDraftStoreModule (copy), productResourceUrl (copy), FFlagBuildExperienceDeveloperProductContextModule1 (copy), FFlagBuildExperienceSingleLineComposerModule (copy), getRegionalPricingViewState (copy), getKindEditState (copy)
+	-- upvalues: useMonetizationLocalization (copy), t (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), FFlagBuildExperienceMonetizationProductEditingModule (copy), ReactModule (copy), config1 (copy), useOptionsState (copy), FFlagBuildExperienceMonetizationMultiKindModule (copy), noop (copy), applyProductOverrides (copy), config (copy), useManageProductState (copy), SendBuildExperienceEventModule (copy), clearReadBackOverrides (copy), FFlagBuildExperienceMonetizationManageKindsModule (copy), GetProductKindCapabilitiesModule (copy), FFlagBuildExperienceMonetizationKindRegionalPricingModule (copy), FormatErrorModule (copy), resolveProductEditSubmit (copy), validateProductEdit (copy), applyProductEditResult (copy), FFlagBuildCheckGamePermissionsModule (copy), FFlagBuildExperienceDeveloperProductContextModule (copy), UseOnScreenKeyboardHeightModule (copy), GetBuildPromptDraftStoreModule (copy), productResourceUrl (copy), FFlagBuildExperienceComposerDictationModule (copy), UseDictationTelemetryGranularityModule (copy), FFlagBuildExperienceDeveloperProductContextModule1 (copy), FFlagBuildChatLimitAndroidComposerTextModule (copy), LimitComposerTextModule (copy), FFlagBuildExperienceSingleLineComposerModule (copy), getRegionalPricingViewState (copy), getKindEditState (copy)
 	local UseMonetizationLocalizationResult = useMonetizationLocalization()
 	local Products = p3.products or t
 	local InitialMode = if FFlagBuildExperienceMonetizationNativeUIModule or p3.initialMode ~= "options" then p3.initialMode else nil
@@ -1579,19 +1583,26 @@ return function(p3)
 			UseBindingResult, OnComposerActivated, UseStateResult, p3.sessionId,
 			p3.universeId, ApplyProductOverridesResult, UseBindingResult2
 		})
+		local UseDictationTelemetryGranularityModuleResult = if FFlagBuildExperienceComposerDictationModule then UseDictationTelemetryGranularityModule(p3.universeId, p3.placeId, p3.sessionId) else nil
 		ChatActions = if UseStateResult == "detail" and ApplyProductOverridesResult ~= nil and ((ApplyProductOverridesResult ~= nil and (if ApplyProductOverridesResult.productKind == nil then ApplyProductOverridesResult.canManage ~= false else ApplyProductOverridesResult.productKind == "DeveloperProduct" and ApplyProductOverridesResult.canManage ~= false) or FFlagBuildExperienceDeveloperProductContextModule1 and (ApplyProductOverridesResult ~= nil and (ApplyProductOverridesResult.productKind == "GamePass" or ApplyProductOverridesResult.productKind == "Subscription"))) and p3.universeId ~= nil) then {
 			isAssistantResponding = false,
 			canSendWhileResponding = false,
 			allowImageAttachments = false,
 			tracksExternalText = true,
 			composerText = UseBindingResult,
-			onComposerChanged = UseBindingResult2,
+			onComposerChanged = if FFlagBuildChatLimitAndroidComposerTextModule then function(p4)
+				-- upvalues: UseBindingResult2 (copy), LimitComposerTextModule (upval)
+				UseBindingResult2(LimitComposerTextModule(p4))
+			end else UseBindingResult2,
 			placeholder = UseMonetizationLocalizationResult.composerPlaceholder,
 			textBoxRef = UseRefResult2,
 			isSingleLine = if FFlagBuildExperienceSingleLineComposerModule then true else nil,
 			onSend = UseResult11,
 			onStop = function() end,
-			isReadOnly = not IsCanEditOnBuild
+			isReadOnly = not IsCanEditOnBuild,
+			dictationSurface = if FFlagBuildExperienceComposerDictationModule then "monetization_detail" else nil,
+			getDictationTelemetryGranularity = UseDictationTelemetryGranularityModuleResult,
+			isDictationSurfaceVisible = p3.isDictationSurfaceVisible
 		} else nil
 	end
 	local UseResult12 = ReactModule.useCallback(function()

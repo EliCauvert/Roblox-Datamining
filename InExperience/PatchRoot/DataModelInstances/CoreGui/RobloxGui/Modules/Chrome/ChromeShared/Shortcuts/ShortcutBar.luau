@@ -18,12 +18,11 @@ local FFlagEnableConsoleExpControls = SharedFlagsModule.FFlagEnableConsoleExpCon
 local IsSpatialFunction = require(CorePackages.Workspace.Packages.AppCommonLib).isSpatial
 local FFlagGamepadIconSupportCheck = SharedFlagsModule.FFlagGamepadIconSupportCheck
 local IsSideSheetEnabledModule = require(CorePackages.Workspace.Packages.InExperienceSideSheetUtils.isSideSheetEnabled)
-local FFlagSideSheetFocusNav = SharedFlagsModule.FFlagSideSheetFocusNav
 local FFlagEnableDrawerAnimatingHook = SharedFlagsModule.FFlagEnableDrawerAnimatingHook
 local GetSideSheetVisibilityFunction = require(CorePackages.Workspace.Packages.InExperienceSideSheet).getSideSheetVisibility
 
 function ChromeShortcutBar(_)
-	-- upvalues: ReactModule (copy), UseTokensFunction (copy), UseObservableValueModule (copy), ViewportUtilModule (copy), FFlagGamepadIconSupportCheck (copy), GamepadConnectorModule (copy), ServiceModule (copy), UserInputService (copy), IsSpatialFunction (copy), FFlagEnableConsoleExpControls (copy), IsSideSheetEnabledModule (copy), FFlagSideSheetFocusNav (copy), FFlagEnableDrawerAnimatingHook (copy), GetSideSheetVisibilityFunction (copy), UseDrawerAnimatingFunction (copy), ReactRobloxModule (copy), ConstantsModule (copy), ShortcutBar (copy), CoreGui (copy)
+	-- upvalues: ReactModule (copy), UseTokensFunction (copy), UseObservableValueModule (copy), ViewportUtilModule (copy), FFlagGamepadIconSupportCheck (copy), GamepadConnectorModule (copy), ServiceModule (copy), UserInputService (copy), IsSpatialFunction (copy), FFlagEnableConsoleExpControls (copy), IsSideSheetEnabledModule (copy), FFlagEnableDrawerAnimatingHook (copy), GetSideSheetVisibilityFunction (copy), UseDrawerAnimatingFunction (copy), ReactRobloxModule (copy), ConstantsModule (copy), ShortcutBar (copy), CoreGui (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState({})
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState({})
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(false)
@@ -96,7 +95,7 @@ function ChromeShortcutBar(_)
 		end
 	end, {})
 	
-	if IsSideSheetEnabledModule and FFlagSideSheetFocusNav and FFlagEnableDrawerAnimatingHook then
+	if IsSideSheetEnabledModule and FFlagEnableDrawerAnimatingHook then
 		local SideSheetVisibility = GetSideSheetVisibilityFunction(false)
 		local UseDrawerAnimatingResult = UseDrawerAnimatingFunction()
 		ReactModule.useEffect(function()

@@ -1,6 +1,8 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
+local FFlagBuildFTUXChipFullBleedModule = require(BuildExperience.Flags.FFlagBuildFTUXChipFullBleed)
 local Chip = FoundationModule.Chip
 local ChipSize = FoundationModule.Enums.ChipSize
 local Radius = FoundationModule.Enums.Radius
@@ -39,8 +41,27 @@ local function AnimatedChipSlot(p1)
 	})
 end
 
+local function createEdgeFade(p1, XOffset)
+	-- upvalues: ReactModule (copy), View (copy)
+	local IsLeft = p1 == "Left"
+	
+	return ReactModule.createElement(View, {
+		ZIndex = 2,
+		tag = "bg-surface-0",
+		AnchorPoint = Vector2.new(if IsLeft then 0 else 1, 0),
+		Position = UDim2.fromScale(if IsLeft then 0 else 1, 0),
+		Size = UDim2.new(0, XOffset, 1, 0),
+		testId = `PromptChipGroup.EdgeFade{p1}`
+	}, {
+		Gradient = ReactModule.createElement("UIGradient", {
+			Rotation = if IsLeft then 180 else 0,
+			Transparency = NumberSequence.new(1, 0)
+		})
+	})
+end
+
 return function(p1)
-	-- upvalues: ReactModule (copy), AnimatedChipSlot (copy), Skeleton (copy), Radius (copy), View (copy), ScrollView (copy), Visibility (copy)
+	-- upvalues: ReactModule (copy), AnimatedChipSlot (copy), Skeleton (copy), Radius (copy), FFlagBuildFTUXChipFullBleedModule (copy), ScrollView (copy), Visibility (copy), View (copy), createEdgeFade (copy)
 	local Elements = {}
 	
 	for Index, chip in p1.chips do
@@ -59,25 +80,45 @@ return function(p1)
 			testId = `PromptChipGroup.Skeleton{i}`
 		})
 	end
+	local EdgeMargin = if FFlagBuildFTUXChipFullBleedModule then p1.edgeMargin else nil
+	
+	if EdgeMargin ~= nil then
+		Elements.CanvasPadding = ReactModule.createElement("UIPadding", {
+			PaddingLeft = UDim.new(0, EdgeMargin),
+			PaddingRight = UDim.new(0, EdgeMargin)
+		})
+	end
+	local Element = ReactModule.createElement(ScrollView, {
+		tag = "size-full-0 auto-y",
+		testId = if p1.skeletonCount > 0 then "PromptChipGroup.Skeletons" else nil,
+		layout = {
+			FillDirection = Enum.FillDirection.Horizontal,
+			Padding = UDim.new(0, p1.tokens.Padding.Small)
+		},
+		scroll = {
+			AutomaticSize = Enum.AutomaticSize.Y,
+			AutomaticCanvasSize = Enum.AutomaticSize.X,
+			CanvasSize = UDim2.fromScale(0, 1),
+			ScrollingDirection = Enum.ScrollingDirection.X,
+			scrollBarVisibility = Visibility.None
+		}
+	}, Elements)
+	
 	return ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y",
 		testId = "PromptChipGroup.Chips",
 		ref = p1.chipGroupRef
 	}, {
-		Scroll = ReactModule.createElement(ScrollView, {
-			tag = "size-full-0 auto-y",
-			testId = if p1.skeletonCount > 0 then "PromptChipGroup.Skeletons" else nil,
-			layout = {
-				FillDirection = Enum.FillDirection.Horizontal,
-				Padding = UDim.new(0, p1.tokens.Padding.Small)
-			},
-			scroll = {
-				AutomaticSize = Enum.AutomaticSize.Y,
-				AutomaticCanvasSize = Enum.AutomaticSize.X,
-				CanvasSize = UDim2.fromScale(0, 1),
-				ScrollingDirection = Enum.ScrollingDirection.X,
-				scrollBarVisibility = Visibility.None
-			}
-		}, Elements)
+		Scroll = if FFlagBuildFTUXChipFullBleedModule and EdgeMargin ~= nil then nil else Element,
+		Bleed = if EdgeMargin == nil then nil else ReactModule.createElement(View, {
+			tag = "auto-y",
+			testId = "PromptChipGroup.Bleed",
+			Position = UDim2.fromOffset(-EdgeMargin, 0),
+			Size = UDim2.new(1, 2 * EdgeMargin, 0, 0)
+		}, {
+			Scroll = Element,
+			EdgeFadeLeft = createEdgeFade("Left", EdgeMargin),
+			EdgeFadeRight = createEdgeFade("Right", EdgeMargin)
+		})
 	})
 end

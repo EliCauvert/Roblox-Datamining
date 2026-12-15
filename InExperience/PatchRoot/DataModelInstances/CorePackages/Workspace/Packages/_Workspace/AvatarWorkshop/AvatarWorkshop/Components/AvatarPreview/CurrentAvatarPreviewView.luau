@@ -2,16 +2,21 @@
 local Parent = AvatarWorkshop.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
+local FFlagAvatarWorkshopPreviewCategoryFocusModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewCategoryFocus)
 local InGameAvatarPreviewContainerModule = require(AvatarWorkshop.Components.InGameAvatarPreview.InGameAvatarPreviewContainer)
 local _ = require(AvatarWorkshop.Stores.AvatarStateTypes)
+local _ = require(AvatarWorkshop.Constants.InventoryPagesData)
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FoundationModule (copy), InGameAvatarPreviewContainerModule (copy)
+	-- upvalues: ReactModule (copy), FoundationModule (copy), InGameAvatarPreviewContainerModule (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy)
 	return ReactModule.createElement(FoundationModule.View, {
 		tag = "size-full-full",
 		testId = "avatar-workshop-avatar-preview"
 	}, {
-		Preview = if p1.avatarState then ReactModule.createElement(InGameAvatarPreviewContainerModule, { avatarState = p1.avatarState }) elseif p1.loadFailed then ReactModule.createElement(FoundationModule.View, {
+		Preview = if p1.avatarState then ReactModule.createElement(InGameAvatarPreviewContainerModule, {
+			avatarState = p1.avatarState,
+			pageData = if FFlagAvatarWorkshopPreviewCategoryFocusModule then p1.pageData else nil
+		}) elseif p1.loadFailed then ReactModule.createElement(FoundationModule.View, {
 			tag = "size-full padding-large",
 			testId = "avatar-workshop-avatar-preview-error"
 		}, {

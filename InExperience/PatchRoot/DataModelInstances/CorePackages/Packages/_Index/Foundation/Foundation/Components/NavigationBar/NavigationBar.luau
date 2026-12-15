@@ -2,24 +2,32 @@
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
+local AffixedEdgeModule = require(Foundation.Enums.AffixedEdge)
+local AffixedPortalModule = require(Foundation.Providers.Spatial.AffixedPortal)
 local DividerModule = require(Foundation.Components.Divider)
+local FlagsModule = require(Foundation.Utility.Flags)
 local NavigationBarActiveIndicatorModule = require(script.Parent.NavigationBarActiveIndicator)
 local NavigationBarTabModule = require(script.Parent.NavigationBarTab)
+local OrientationModule = require(Foundation.Enums.Orientation)
+local SpatialLayerModule = require(Foundation.Enums.SpatialLayer)
 local StateLayerAffordanceModule = require(Foundation.Enums.StateLayerAffordance)
 local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
+local SpatialSpecModule = require(Foundation.Providers.Spatial.spatialSpec)
+local UseNavigationBarVariantsModule = require(script.Parent.useNavigationBarVariants)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local Width = require(Foundation.Utility.Responsive.BreakpointConfig).widths[require(Foundation.Enums.Breakpoint).Small]
 local config = {
 	isDocked = true,
 	hasLabels = true,
-	testId = "--foundation-navigation-bar"
+	testId = "--foundation-navigation-bar",
+	spatialLayer = SpatialLayerModule.Affixed,
+	orientation = OrientationModule.Horizontal
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), DashModule (copy), UseTokensModule (copy), NavigationBarActiveIndicatorModule (copy), NavigationBarTabModule (copy), ViewModule (copy), WithCommonPropsModule (copy), Width (copy), StateLayerAffordanceModule (copy), DividerModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), DashModule (copy), UseTokensModule (copy), UseNavigationBarVariantsModule (copy), OrientationModule (copy), NavigationBarActiveIndicatorModule (copy), NavigationBarTabModule (copy), ViewModule (copy), StateLayerAffordanceModule (copy), WithCommonPropsModule (copy), DividerModule (copy), FlagsModule (copy), AffixedPortalModule (copy), AffixedEdgeModule (copy), SpatialSpecModule (copy), SpatialLayerModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(WithDefaultsModuleResult.defaultActiveItemId or DashModule.get(WithDefaultsModuleResult.items, { 1, "id" }))
 	local UseStateResult1 = if WithDefaultsModuleResult.activeItemId == nil then UseStateResult else WithDefaultsModuleResult.activeItemId
@@ -32,7 +40,12 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		end
 	end, { WithDefaultsModuleResult.onActivated })
 	local UseTokensModuleResult = UseTokensModule()
-	local NoIsDocked = not WithDefaultsModuleResult.isDocked
+	local Size200: number = UseTokensModuleResult.Size.Size_200
+	local Orientation = WithDefaultsModuleResult.orientation
+	local UseNavigationBarVariantsModuleResult = UseNavigationBarVariantsModule(UseTokensModuleResult, Orientation, WithDefaultsModuleResult.isDocked, WithDefaultsModuleResult.hasLabels)
+	local IsOrientationMatch = Orientation == OrientationModule.Vertical
+	local NoIsDocked: boolean = not WithDefaultsModuleResult.isDocked or IsOrientationMatch
+	local NoIsOrientationMatch: boolean = WithDefaultsModuleResult.hasLabels and not IsOrientationMatch
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseRefResult2 = ReactModule.useRef({})
@@ -54,64 +67,78 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			return p2.id == UseStateResult1
 		end),
 		isCapsule = NoIsDocked,
+		orientation = Orientation,
 		containerRef = if NoIsDocked then UseRefResult1 else Ref or UseRefResult,
 		tabRefs = UseMemoResult,
 		items = WithDefaultsModuleResult.items,
-		hasLabels = WithDefaultsModuleResult.hasLabels,
+		hasLabels = NoIsOrientationMatch,
 		testId = `{WithDefaultsModuleResult.testId}--active-indicator`
 	})
 	local MapResult = DashModule.map(WithDefaultsModuleResult.items, function(Item, LayoutOrder)
-		-- upvalues: ReactModule (upval), NavigationBarTabModule (upval), UseStateResult1 (copy), WithDefaultsModuleResult (copy), NoIsDocked (copy), UseResult (copy), UseMemoResult (copy)
+		-- upvalues: ReactModule (upval), NavigationBarTabModule (upval), UseStateResult1 (copy), NoIsOrientationMatch (copy), NoIsDocked (copy), Orientation (copy), UseResult (copy), UseMemoResult (copy), WithDefaultsModuleResult (copy)
 		return ReactModule.createElement(NavigationBarTabModule, {
 			key = tostring(Item.id),
 			item = Item,
 			isActive = Item.id == UseStateResult1,
-			hasLabel = WithDefaultsModuleResult.hasLabels,
+			hasLabel = NoIsOrientationMatch,
 			isCapsule = NoIsDocked,
+			orientation = Orientation,
 			onActivated = UseResult,
 			LayoutOrder = LayoutOrder,
 			ref = UseMemoResult[Item.id],
 			testId = `{WithDefaultsModuleResult.testId}--item-{Item.id}`
 		})
 	end)
+	local Element1 = nil
 	
-	return if NoIsDocked then ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, { tag = "size-full-0 auto-y margin-x-small", ref = Ref }), {
-		Capsule = ReactModule.createElement(ViewModule, {
-			tag = "position-top-center anchor-top-center size-full-0 auto-y padding-x-medium padding-y-xsmall stroke-standard stroke-default radius-circle bg-over-media-100",
-			sizeConstraint = { MaxSize = Vector2.new(Width, 1e999) },
+	if NoIsDocked then
+		local CountItems = #WithDefaultsModuleResult.items
+		local NewCountItems = CountItems * (UseTokensModuleResult.Size.Size_2400 - 2 * Size200) + math.max(CountItems - 1, 0) * UseTokensModuleResult.Size.Size_150 + UseTokensModuleResult.Padding.Medium * 2
+		Element1 = ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
+			tag = UseNavigationBarVariantsModuleResult.container.tag,
+			ref = Ref
+		}), {
+			[Orientation] = ReactModule.createElement(ViewModule, {
+				tag = UseNavigationBarVariantsModuleResult.capsule.tag,
+				sizeConstraint = if IsOrientationMatch then nil else { MaxSize = Vector2.new(NewCountItems, 1e999) },
+				onActivated = DashModule.noop,
+				stateLayer = { affordance = StateLayerAffordanceModule.None },
+				selection = { Selectable = false },
+				testId = `{WithDefaultsModuleResult.testId}--capsule`
+			}, {
+				ActiveIndicator = Element,
+				Tabs = ReactModule.createElement(ViewModule, {
+					ZIndex = 2,
+					tag = UseNavigationBarVariantsModuleResult.tabs.tag,
+					layout = UseNavigationBarVariantsModuleResult.tabs.layout,
+					ref = UseRefResult1,
+					testId = `{WithDefaultsModuleResult.testId}--tabs`
+				}, MapResult)
+			})
+		})
+	else
+		Element1 = ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
+			tag = UseNavigationBarVariantsModuleResult.container.tag,
+			backgroundStyle = UseNavigationBarVariantsModuleResult.container.backgroundStyle,
 			onActivated = DashModule.noop,
 			stateLayer = { affordance = StateLayerAffordanceModule.None },
 			selection = { Selectable = false },
-			testId = `{WithDefaultsModuleResult.testId}--capsule`
-		}, {
+			ref = Ref or UseRefResult
+		}), {
 			ActiveIndicator = Element,
+			Divider = ReactModule.createElement(DividerModule, { testId = `{WithDefaultsModuleResult.testId}--divider` }),
 			Tabs = ReactModule.createElement(ViewModule, {
-				tag = "size-full-0 auto-y",
 				ZIndex = 2,
-				layout = {
-					FillDirection = Enum.FillDirection.Horizontal,
-					Padding = UDim.new(0, UseTokensModuleResult.Size.Size_150),
-					SortOrder = Enum.SortOrder.LayoutOrder
-				},
-				ref = UseRefResult1,
+				tag = UseNavigationBarVariantsModuleResult.tabs.tag,
+				sizeConstraint = UseNavigationBarVariantsModuleResult.tabs.sizeConstraint,
 				testId = `{WithDefaultsModuleResult.testId}--tabs`
 			}, MapResult)
 		})
-	}) else ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
-		tag = "size-full-0 auto-y",
-		backgroundStyle = UseTokensModuleResult.Color.Common.NavigationBar,
-		onActivated = DashModule.noop,
-		stateLayer = { affordance = StateLayerAffordanceModule.None },
-		selection = { Selectable = false },
-		ref = Ref or UseRefResult
-	}), {
-		ActiveIndicator = Element,
-		Divider = ReactModule.createElement(DividerModule, { testId = `{WithDefaultsModuleResult.testId}--divider` }),
-		Tabs = ReactModule.createElement(ViewModule, {
-			tag = "row gap-small position-top-center anchor-top-center size-full-0 auto-y margin-x-small",
-			ZIndex = 2,
-			sizeConstraint = { MaxSize = Vector2.new(Width, 1e999) },
-			testId = `{WithDefaultsModuleResult.testId}--tabs`
-		}, MapResult)
-	})
+	end
+	return if FlagsModule.FoundationSpatialModelV2 then ReactModule.createElement(AffixedPortalModule, {
+		edge = if IsOrientationMatch then AffixedEdgeModule.End else AffixedEdgeModule.Bottom,
+		order = SpatialSpecModule.AFFIXED_ORDER.Chrome,
+		isAffixed = WithDefaultsModuleResult.spatialLayer == SpatialLayerModule.Affixed,
+		testId = WithDefaultsModuleResult.testId
+	}, Element1) else Element1
 end))

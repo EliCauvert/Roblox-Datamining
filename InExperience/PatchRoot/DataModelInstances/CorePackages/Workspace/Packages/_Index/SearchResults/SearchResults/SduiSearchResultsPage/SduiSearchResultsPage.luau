@@ -12,7 +12,6 @@ local GetSduiApiStoreFunction = SduiSharedUtilitiesModule.getSduiApiStore
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local CompositionTags = require(Parent.AppComposition).CompositionTags
 local _ = require(Parent.VideoUtils)
-local FFlagSduiPageEntryPointResolvedSlot = require(Parent.SharedFlags).FFlagSduiPageEntryPointResolvedSlot
 local FFlagSduiSearchGuidedPills = require(Parent.SharedFlags).FFlagSduiSearchGuidedPills
 local FFlagSduiReleaseSearchResultsPageState = require(Parent.SharedFlags).FFlagSduiReleaseSearchResultsPageState
 local FFlagLuaAppSduiSearchResultsVideoPreview = require(Parent.SharedFlags).FFlagLuaAppSduiSearchResultsVideoPreview
@@ -25,7 +24,7 @@ local SearchPage = AppPage.SearchPage
 local IconsStatusOofXlarge = Images["icons/status/oof_xlarge"]
 
 return ReactModule.memo(function(p1)
-	-- upvalues: GetSearchResultsPageConfigKeyModule (copy), ReactModule (copy), SduiLoadTimer (copy), SearchPage (copy), FetchSearchResultsPageIfNeededModule (copy), FFlagSduiSearchGuidedPills (copy), GetSduiClientPageScopeFunction (copy), FFlagSduiReleaseSearchResultsPageState (copy), SduiSearchGuidedPillScopeModule (copy), GetSduiApiStoreFunction (copy), SearchGuidedPillRequestModule (copy), UseIsSearchResultsPageEmptyModule (copy), UseLocalizationFunction (copy), SduiPageEntryPoint (copy), CompositionTags (copy), FFlagSduiPageEntryPointResolvedSlot (copy), EmptyState (copy), IconsStatusOofXlarge (copy), FFlagLuaAppSduiSearchResultsVideoPreview (copy)
+	-- upvalues: GetSearchResultsPageConfigKeyModule (copy), ReactModule (copy), SduiLoadTimer (copy), SearchPage (copy), FetchSearchResultsPageIfNeededModule (copy), FFlagSduiSearchGuidedPills (copy), GetSduiClientPageScopeFunction (copy), FFlagSduiReleaseSearchResultsPageState (copy), SduiSearchGuidedPillScopeModule (copy), GetSduiApiStoreFunction (copy), SearchGuidedPillRequestModule (copy), UseIsSearchResultsPageEmptyModule (copy), UseLocalizationFunction (copy), SduiPageEntryPoint (copy), CompositionTags (copy), EmptyState (copy), IconsStatusOofXlarge (copy), FFlagLuaAppSduiSearchResultsVideoPreview (copy)
 	local SearchKeyword = p1.searchKeyword
 	local SearchUuid = p1.searchUuid
 	local GlobalSessionId = p1.globalSessionId
@@ -98,7 +97,7 @@ return ReactModule.memo(function(p1)
 		refresh = UseResult,
 		contentTag = CompositionTags.ContentRegion.Body,
 		pageTopPadding = if UseIsSearchResultsPageEmptyModuleResult then nil else PageTopPadding,
-		resolvedSlot = if FFlagSduiPageEntryPointResolvedSlot and UseIsSearchResultsPageEmptyModuleResult then ReactModule.createElement(EmptyState, {
+		resolvedSlot = if UseIsSearchResultsPageEmptyModuleResult then ReactModule.createElement(EmptyState, {
 			icon = IconsStatusOofXlarge,
 			text = UseLocalizationResult.noResultsFound
 		}) else nil,

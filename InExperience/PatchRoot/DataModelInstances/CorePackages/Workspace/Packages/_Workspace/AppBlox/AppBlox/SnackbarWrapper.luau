@@ -5,12 +5,13 @@ local RoactUtilsModule = require(Parent.RoactUtils)
 local UseDeviceInsetsFunction = require(Parent.Responsive).useDeviceInsets
 local ShouldUseDeviceSafeInsets = require(Parent.Display).shouldUseDeviceSafeInsets
 local FFlagFixOverlayTopInsetForDeviceSafeInsets = require(Parent.SharedFlags).FFlagFixOverlayTopInsetForDeviceSafeInsets
+local FFlagTrustedFriendStarEnabled = require(Parent.SharedFlags).FFlagTrustedFriendStarEnabled
 local SnackbarDEPRECATED = FoundationModule.Snackbar_DEPRECATED
 local UseScaledValueFunction = FoundationModule.Hooks.useScaledValue
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: ReactModule (copy), UseSelectorFunction (copy), FFlagFixOverlayTopInsetForDeviceSafeInsets (copy), UseDeviceInsetsFunction (copy), ShouldUseDeviceSafeInsets (copy), UseScaledValueFunction (copy), SnackbarDEPRECATED (copy)
+	-- upvalues: ReactModule (copy), FFlagTrustedFriendStarEnabled (copy), UseSelectorFunction (copy), FFlagFixOverlayTopInsetForDeviceSafeInsets (copy), UseDeviceInsetsFunction (copy), ShouldUseDeviceSafeInsets (copy), UseScaledValueFunction (copy), SnackbarDEPRECATED (copy)
 	ReactModule.useEffect(function()
 		-- upvalues: Frame (copy)
 		local DelayedThread = if Frame.autoDismissDelaySeconds then task.delay(Frame.autoDismissDelaySeconds, Frame.closeSnackbar) else nil
@@ -23,12 +24,13 @@ return ReactModule.memo(function(Frame)
 			end
 		end
 	end, { Frame.closeSnackbar, Frame.autoDismissDelaySeconds })
-	local UseResult = ReactModule.useCallback(function(_, SwipeDirection)
-		-- upvalues: Frame (copy)
-		if SwipeDirection == Enum.SwipeDirection.Up then
+	local DismissSwipeDirection = if FFlagTrustedFriendStarEnabled then Frame.dismissSwipeDirection else nil
+	local UseResult = ReactModule.useCallback(function(_, p1)
+		-- upvalues: DismissSwipeDirection (copy), Frame (copy)
+		if p1 == (DismissSwipeDirection or Enum.SwipeDirection.Up) then
 			Frame.closeSnackbar()
 		end
-	end, { Frame.closeSnackbar })
+	end, { Frame.closeSnackbar, DismissSwipeDirection })
 	local Config = if Frame.buttonText and Frame.onButtonActivated then {
 		text = Frame.buttonText,
 		onActivated = Frame.onButtonActivated

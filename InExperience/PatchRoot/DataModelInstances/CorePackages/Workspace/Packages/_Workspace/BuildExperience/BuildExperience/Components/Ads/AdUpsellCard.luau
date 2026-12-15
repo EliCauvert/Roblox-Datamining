@@ -6,7 +6,6 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local FFlagBuildAgentAdCampaignCardModule = require(BuildExperience.Flags.FFlagBuildAgentAdCampaignCard)
 local FFlagBuildAgentAdCampaignRefreshEligibilityModule = require(BuildExperience.Flags.FFlagBuildAgentAdCampaignRefreshEligibility)
-local FFlagBuildExperienceChatCardEmphasisModule = require(BuildExperience.Flags.FFlagBuildExperienceChatCardEmphasis)
 local FFlagBuildCheckGamePermissionsModule = require(BuildExperience.Flags.FFlagBuildCheckGamePermissions)
 local ChatCardPriorityModule = require(BuildExperience.Components.Chat.ChatCardEmphasis.ChatCardPriority)
 local UseChatCardEmphasisModule = require(BuildExperience.Components.Chat.ChatCardEmphasis.useChatCardEmphasis)
@@ -20,7 +19,7 @@ local IconName = FoundationModule.Enums.IconName
 local InputSize = FoundationModule.Enums.InputSize
 
 return function(Frame)
-	-- upvalues: FoundationModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildAgentAdCampaignCardModule (copy), FFlagBuildAgentAdCampaignRefreshEligibilityModule (copy), FFlagBuildExperienceChatCardEmphasisModule (copy), UseChatCardEmphasisModule (copy), ChatCardPriorityModule (copy), ReactModule (copy), View (copy), Icon (copy), IconName (copy), Text (copy), Button (copy), InputSize (copy), ButtonVariant (copy), FillBehavior (copy), FFlagBuildCheckGamePermissionsModule (copy)
+	-- upvalues: FoundationModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildAgentAdCampaignCardModule (copy), FFlagBuildAgentAdCampaignRefreshEligibilityModule (copy), UseChatCardEmphasisModule (copy), ChatCardPriorityModule (copy), ReactModule (copy), View (copy), Icon (copy), IconName (copy), Text (copy), Button (copy), InputSize (copy), ButtonVariant (copy), FillBehavior (copy), FFlagBuildCheckGamePermissionsModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseLocalizationResult = UseLocalizationFunction({
 		title = LocalizationStringsModule.AD_UPSELL_CARD_TITLE,
@@ -55,8 +54,9 @@ return function(Frame)
 			Description = UseLocalizationResult.noFreeDescription
 		end
 	end
+	local Create = UseLocalizationResult.create
 	local DontShowAgain = UseLocalizationResult.dontShowAgain
-	local UseChatCardEmphasisModuleResult = if FFlagBuildExperienceChatCardEmphasisModule then UseChatCardEmphasisModule(ChatCardPriorityModule.AdUpsell, Frame.emphasisOrder) else nil
+	local UseChatCardEmphasisModuleResult = UseChatCardEmphasisModule(ChatCardPriorityModule.AdUpsell, Frame.emphasisOrder)
 	
 	return ReactModule.createElement(View, {
 		tag = "col gap-large size-full-0 auto-y padding-large stroke-standard stroke-default radius-large",
@@ -103,7 +103,7 @@ return function(Frame)
 			Create = ReactModule.createElement(Button, {
 				LayoutOrder = 1,
 				testId = "AdUpsellCard.Create",
-				text = UseLocalizationResult.create,
+				text = Create,
 				size = InputSize.Small,
 				variant = if UseChatCardEmphasisModuleResult == true then ButtonVariant.Emphasis else ButtonVariant.SoftEmphasis,
 				fillBehavior = FillBehavior.Fill,

@@ -57,7 +57,6 @@ local FFlagSideSheetFullWidthScrollView = FlagsModule.FFlagSideSheetFullWidthScr
 local FFlagMoveTraversalButtonToSideSheet = SharedFlagsModule.FFlagMoveTraversalButtonToSideSheet
 local FFlagSideSheetUnifiedMenuOrder = SharedFlagsModule.FFlagSideSheetUnifiedMenuOrder
 local FFlagEnableSideSheetWidgets = SharedFlagsModule.FFlagEnableSideSheetWidgets
-local FFlagSideSheetFocusNav = SharedFlagsModule.FFlagSideSheetFocusNav
 local FFlagEnableWhatsNew = SharedFlagsModule.FFlagEnableWhatsNew
 local FFlagUseAnimateScrollViewToSelectionHelper = SharedFlagsModule.FFlagUseAnimateScrollViewToSelectionHelper
 local FFlagShowSwitchServerButton = SharedFlagsModule.FFlagShowSwitchServerButton
@@ -120,11 +119,11 @@ local function getScrollableContentBottomWidgetIntegrations(p1)
 	return GetIntegrationsStoreModule(p1).getScrollableContentBottomWidgetIntegrations(p1)
 end
 
-local UseFocusGuiObject = if FFlagSideSheetFocusNav then require(Parent.ReactFocusNavigation).useFocusGuiObject else nil
+local UseFocusGuiObjectFunction = require(Parent.ReactFocusNavigation).useFocusGuiObject
 local Root = nil
 
 local function SideSheetContent(p1)
-	-- upvalues: UseScaledValueFunction (copy), UseStyleSheetFunction (copy), FFlagSideSheetFullWidthScrollView (copy), FFlagMoveTraversalButtonToSideSheet (copy), UseTokensFunction (copy), UseBackgroundStyleModule (copy), SignalsReactModule (copy), getDeviceSafePadding (copy), UseDrawerShouldMountFunction (copy), FFlagSideSheetOpenPeoplePage (copy), FFlagKeepSideSheetOpenBesideMenu (copy), GetSideSheetVisibilityModule (copy), GetIsPeoplePageOpenModule (copy), GetDidSideSheetOpenWithPeoplePageModule (copy), GetHasRoomForPeoplePageModule (copy), getIsMenuShownBesideSideSheet (copy), getIsWindowShownBesideSideSheet (copy), getScrollableContentTopWidgetIntegrations (copy), FFlagEnableSideSheetWidgets1 (copy), ReactModule (copy), SidesheetAnalyticsModule (copy), FFlagSideSheetFocusNav (copy), IsNotFIntSideSheetLoadBehaviorMatch (copy), UseFocusGuiObject (ref), UseLastInputModeFunction (copy), FFlagSideSheetOpenPeoplePageRestoreChat (copy), UsePreferredInputFunction (copy), SignalsModule (copy), GuiService (copy), NextWrappedIntegerFunction (copy), ResponsiveModule (copy), MouseIconOverrideService (copy), FFlagShowSwitchServerButton (copy), IsPioneerLaunchFunction (copy), GetSwitchServerStoreFunction (copy), SwitchServerTelemetry (copy), ContextActionService (copy), list (copy), ToggleSideSheetModule (copy), FFlagUseAnimateScrollViewToSelectionHelper (copy), UseSideSheetFocusNavScrollViewAnimationModule (copy), ConstantsModule (copy), GetSideSheetConfigStoreModule (copy), ClosePeoplePageOpenedWithSideSheetModule (copy), InExperienceSideSheet (copy), RegisterInGameMenuPeoplePageActionsModule (copy), AnalyticsConstantsModule (copy), UserProfileRowModule (copy), config (copy), ExperienceDetailsRowModule (copy), FFlagSideSheetUnifiedMenuOrder (copy), View (copy), Divider (copy), SideSheetWidgetListModule (copy), ChromeModule (copy), VerticalListModule (copy), getAboveFoldIntegrations (copy), getBelowFoldIntegrations (copy), getScrollableContentBottomWidgetIntegrations (copy), ScrollView (copy), FooterModule (copy), FFlagEnableWhatsNew (copy), WhatsNewAnchor (copy), DrawerContainer (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy)
+	-- upvalues: UseScaledValueFunction (copy), UseStyleSheetFunction (copy), FFlagSideSheetFullWidthScrollView (copy), FFlagMoveTraversalButtonToSideSheet (copy), UseTokensFunction (copy), UseBackgroundStyleModule (copy), SignalsReactModule (copy), getDeviceSafePadding (copy), UseDrawerShouldMountFunction (copy), FFlagSideSheetOpenPeoplePage (copy), FFlagKeepSideSheetOpenBesideMenu (copy), GetSideSheetVisibilityModule (copy), GetIsPeoplePageOpenModule (copy), GetDidSideSheetOpenWithPeoplePageModule (copy), GetHasRoomForPeoplePageModule (copy), getIsMenuShownBesideSideSheet (copy), getIsWindowShownBesideSideSheet (copy), getScrollableContentTopWidgetIntegrations (copy), FFlagEnableSideSheetWidgets1 (copy), ReactModule (copy), SidesheetAnalyticsModule (copy), IsNotFIntSideSheetLoadBehaviorMatch (copy), UseFocusGuiObjectFunction (copy), UseLastInputModeFunction (copy), FFlagSideSheetOpenPeoplePageRestoreChat (copy), UsePreferredInputFunction (copy), SignalsModule (copy), GuiService (copy), NextWrappedIntegerFunction (copy), ResponsiveModule (copy), MouseIconOverrideService (copy), FFlagShowSwitchServerButton (copy), IsPioneerLaunchFunction (copy), GetSwitchServerStoreFunction (copy), SwitchServerTelemetry (copy), ContextActionService (copy), list (copy), ToggleSideSheetModule (copy), FFlagUseAnimateScrollViewToSelectionHelper (copy), UseSideSheetFocusNavScrollViewAnimationModule (copy), ConstantsModule (copy), GetSideSheetConfigStoreModule (copy), ClosePeoplePageOpenedWithSideSheetModule (copy), InExperienceSideSheet (copy), RegisterInGameMenuPeoplePageActionsModule (copy), AnalyticsConstantsModule (copy), UserProfileRowModule (copy), config (copy), ExperienceDetailsRowModule (copy), FFlagSideSheetUnifiedMenuOrder (copy), View (copy), Divider (copy), SideSheetWidgetListModule (copy), ChromeModule (copy), VerticalListModule (copy), getAboveFoldIntegrations (copy), getBelowFoldIntegrations (copy), getScrollableContentBottomWidgetIntegrations (copy), ScrollView (copy), FooterModule (copy), FFlagEnableWhatsNew (copy), WhatsNewAnchor (copy), DrawerContainer (copy), FocusRoot (copy), FocusNavigableSurfaceIdentifierEnum (copy)
 	local UseScaledValueResult = UseScaledValueFunction(320)
 	local UseStyleSheetResult = UseStyleSheetFunction()
 	local UseTokensResult = if FFlagSideSheetFullWidthScrollView or FFlagMoveTraversalButtonToSideSheet then UseTokensFunction() else nil
@@ -149,23 +148,16 @@ local function SideSheetContent(p1)
 		-- upvalues: SidesheetAnalyticsModule (upval)
 		SidesheetAnalyticsModule.logSidesheetClosed(p2.source)
 	end, {})
-	local UseRefResult = nil
-	local UseFocusGuiObjectResult = nil
-	local UseLastInputModeResult = nil
-	local UseResult1 = nil
-	
-	if FFlagSideSheetFocusNav then
-		UseRefResult = ReactModule.useRef((not IsNotFIntSideSheetLoadBehaviorMatch or not GetSideSheetVisibilityModule(false)) and nil)
-		UseFocusGuiObjectResult = UseFocusGuiObject()
-		UseLastInputModeResult = UseLastInputModeFunction()
-		UseResult1 = ReactModule.useCallback(function(p2)
-			-- upvalues: UseLastInputModeResult (ref), UseRefResult (ref), UseFocusGuiObjectResult (ref)
-			if UseLastInputModeResult == "Focus" and UseRefResult and UseRefResult.current == false then
-				UseRefResult.current = true
-				UseFocusGuiObjectResult(p2)
-			end
-		end, { UseFocusGuiObjectResult, UseLastInputModeResult })
-	end
+	local UseRefResult = ReactModule.useRef((not IsNotFIntSideSheetLoadBehaviorMatch or not GetSideSheetVisibilityModule(false)) and nil)
+	local UseFocusGuiObjectResult = UseFocusGuiObjectFunction()
+	local UseLastInputModeResult = UseLastInputModeFunction()
+	local UseResult1 = ReactModule.useCallback(function(p2)
+		-- upvalues: UseLastInputModeResult (copy), UseRefResult (copy), UseFocusGuiObjectResult (copy)
+		if UseLastInputModeResult == "Focus" and UseRefResult.current == false then
+			UseRefResult.current = true
+			UseFocusGuiObjectResult(p2)
+		end
+	end, { UseFocusGuiObjectResult, UseLastInputModeResult })
 	local UseRefResult1 = ReactModule.useRef(false)
 	local UseRefResult2 = if FFlagSideSheetOpenPeoplePageRestoreChat then ReactModule.useRef(nil) else nil
 	local UseRefResult3 = if FFlagSideSheetOpenPeoplePageRestoreChat then ReactModule.useRef(false) else nil
@@ -276,9 +268,9 @@ local function SideSheetContent(p1)
 		if FFlagSideSheetOpenPeoplePageRestoreChat then p1.ChatSelector else nil
 	})
 	ReactModule.useEffect(function()
-		-- upvalues: SignalsModule (upval), GetSideSheetVisibilityModule (upval), FFlagSideSheetOpenPeoplePageRestoreChat (upval), p1 (copy), UseRefResult1 (copy), UsePreferredInputResult (copy), ResponsiveModule (upval), UseRefResult5 (copy), MouseIconOverrideService (upval), FFlagSideSheetFocusNav (upval), IsNotFIntSideSheetLoadBehaviorMatch (upval), UseRefResult (ref), FFlagShowSwitchServerButton (upval), IsPioneerLaunchFunction (upval), GetSwitchServerStoreFunction (upval), UseRefResult6 (copy), SwitchServerTelemetry (upval)
+		-- upvalues: SignalsModule (upval), GetSideSheetVisibilityModule (upval), FFlagSideSheetOpenPeoplePageRestoreChat (upval), p1 (copy), UseRefResult1 (copy), UsePreferredInputResult (copy), ResponsiveModule (upval), UseRefResult5 (copy), MouseIconOverrideService (upval), IsNotFIntSideSheetLoadBehaviorMatch (upval), UseRefResult (copy), FFlagShowSwitchServerButton (upval), IsPioneerLaunchFunction (upval), GetSwitchServerStoreFunction (upval), UseRefResult6 (copy), SwitchServerTelemetry (upval)
 		local Effect = SignalsModule.createEffect(function(p2)
-			-- upvalues: GetSideSheetVisibilityModule (upval), FFlagSideSheetOpenPeoplePageRestoreChat (upval), p1 (upval), UseRefResult1 (upval), UsePreferredInputResult (upval), ResponsiveModule (upval), UseRefResult5 (upval), MouseIconOverrideService (upval), FFlagSideSheetFocusNav (upval), IsNotFIntSideSheetLoadBehaviorMatch (upval), UseRefResult (upval), FFlagShowSwitchServerButton (upval), IsPioneerLaunchFunction (upval), GetSwitchServerStoreFunction (upval), UseRefResult6 (upval), SwitchServerTelemetry (upval)
+			-- upvalues: GetSideSheetVisibilityModule (upval), FFlagSideSheetOpenPeoplePageRestoreChat (upval), p1 (upval), UseRefResult1 (upval), UsePreferredInputResult (upval), ResponsiveModule (upval), UseRefResult5 (upval), MouseIconOverrideService (upval), IsNotFIntSideSheetLoadBehaviorMatch (upval), UseRefResult (upval), FFlagShowSwitchServerButton (upval), IsPioneerLaunchFunction (upval), GetSwitchServerStoreFunction (upval), UseRefResult6 (upval), SwitchServerTelemetry (upval)
 			local SideSheetVisibilityModule = GetSideSheetVisibilityModule(p2)
 			
 			if not FFlagSideSheetOpenPeoplePageRestoreChat and p1.ChatSelector then
@@ -299,14 +291,12 @@ local function SideSheetContent(p1)
 					UseRefResult5.current = false
 				end
 			end
-			if FFlagSideSheetFocusNav then
-				if SideSheetVisibilityModule then
-					if not IsNotFIntSideSheetLoadBehaviorMatch or not UseRefResult.current then
-						UseRefResult.current = false
-					end
-				else
-					UseRefResult.current = nil
+			if SideSheetVisibilityModule then
+				if not IsNotFIntSideSheetLoadBehaviorMatch or not UseRefResult.current then
+					UseRefResult.current = false
 				end
+			else
+				UseRefResult.current = nil
 			end
 			if SideSheetVisibilityModule and (FFlagShowSwitchServerButton or IsPioneerLaunchFunction()) and (GetSwitchServerStoreFunction(p2).shouldEnableSwitchServer(p2) and not UseRefResult6.current) then
 				UseRefResult6.current = true
@@ -329,40 +319,37 @@ local function SideSheetContent(p1)
 			end
 		end
 	end, { p1.ChatSelector, UsePreferredInputResult })
-	
-	if FFlagSideSheetFocusNav then
-		ReactModule.useEffect(function()
-			-- upvalues: ContextActionService (upval), UseRefResult (ref), list (upval), GetSideSheetVisibilityModule (upval), FFlagSideSheetOpenPeoplePage (upval), FFlagKeepSideSheetOpenBesideMenu (upval), ToggleSideSheetModule (upval)
-			ContextActionService:BindCoreAction("SideSheetBlockInputAction", function(_, UserInputState, _)
-				-- upvalues: UseRefResult (upval)
-				return if UserInputState == Enum.UserInputState.Begin then if UseRefResult.current == nil then Enum.ContextActionResult.Pass else Enum.ContextActionResult.Sink else Enum.ContextActionResult.Pass
-			end, false, unpack(list))
-			ContextActionService:BindCoreAction("SideSheetSinkR2Action", function(_, _, _)
-				-- upvalues: GetSideSheetVisibilityModule (upval)
-				return if GetSideSheetVisibilityModule() then Enum.ContextActionResult.Sink else Enum.ContextActionResult.Pass
-			end, false, Enum.KeyCode.ButtonR2)
-			ContextActionService:BindCoreAction("SideSheetCloseAction", function(_, UserInputState, _)
-				-- upvalues: FFlagSideSheetOpenPeoplePage (upval), FFlagKeepSideSheetOpenBesideMenu (upval), GetSideSheetVisibilityModule (upval), ToggleSideSheetModule (upval)
-				if (FFlagSideSheetOpenPeoplePage or FFlagKeepSideSheetOpenBesideMenu) and UserInputState ~= Enum.UserInputState.Begin then
-					return Enum.ContextActionResult.Pass
-				elseif GetSideSheetVisibilityModule() then
-					ToggleSideSheetModule(false)
-					
-					return Enum.ContextActionResult.Sink
-				else
-					return Enum.ContextActionResult.Pass
-				end
-			end, false, Enum.KeyCode.ButtonB, Enum.KeyCode.ButtonStart)
-			
-			return function()
-				-- upvalues: ContextActionService (upval)
-				ContextActionService:UnbindCoreAction("SideSheetBlockInputAction")
-				ContextActionService:UnbindCoreAction("SideSheetSinkR2Action")
-				ContextActionService:UnbindCoreAction("SideSheetCloseAction")
+	ReactModule.useEffect(function()
+		-- upvalues: ContextActionService (upval), UseRefResult (copy), list (upval), GetSideSheetVisibilityModule (upval), FFlagSideSheetOpenPeoplePage (upval), FFlagKeepSideSheetOpenBesideMenu (upval), ToggleSideSheetModule (upval)
+		ContextActionService:BindCoreAction("SideSheetBlockInputAction", function(_, UserInputState, _)
+			-- upvalues: UseRefResult (upval)
+			return if UserInputState == Enum.UserInputState.Begin then if UseRefResult.current == nil then Enum.ContextActionResult.Pass else Enum.ContextActionResult.Sink else Enum.ContextActionResult.Pass
+		end, false, unpack(list))
+		ContextActionService:BindCoreAction("SideSheetSinkR2Action", function(_, _, _)
+			-- upvalues: GetSideSheetVisibilityModule (upval)
+			return if GetSideSheetVisibilityModule() then Enum.ContextActionResult.Sink else Enum.ContextActionResult.Pass
+		end, false, Enum.KeyCode.ButtonR2)
+		ContextActionService:BindCoreAction("SideSheetCloseAction", function(_, UserInputState, _)
+			-- upvalues: FFlagSideSheetOpenPeoplePage (upval), FFlagKeepSideSheetOpenBesideMenu (upval), GetSideSheetVisibilityModule (upval), ToggleSideSheetModule (upval)
+			if (FFlagSideSheetOpenPeoplePage or FFlagKeepSideSheetOpenBesideMenu) and UserInputState ~= Enum.UserInputState.Begin then
+				return Enum.ContextActionResult.Pass
+			elseif GetSideSheetVisibilityModule() then
+				ToggleSideSheetModule(false)
+				
+				return Enum.ContextActionResult.Sink
+			else
+				return Enum.ContextActionResult.Pass
 			end
-		end, {})
-	end
-	local UseSideSheetFocusNavScrollViewAnimationModuleResult = if FFlagSideSheetFocusNav and FFlagUseAnimateScrollViewToSelectionHelper then UseSideSheetFocusNavScrollViewAnimationModule() else nil
+		end, false, Enum.KeyCode.ButtonB, Enum.KeyCode.ButtonStart)
+		
+		return function()
+			-- upvalues: ContextActionService (upval)
+			ContextActionService:UnbindCoreAction("SideSheetBlockInputAction")
+			ContextActionService:UnbindCoreAction("SideSheetSinkR2Action")
+			ContextActionService:UnbindCoreAction("SideSheetCloseAction")
+		end
+	end, {})
+	local UseSideSheetFocusNavScrollViewAnimationModuleResult = if FFlagUseAnimateScrollViewToSelectionHelper then UseSideSheetFocusNavScrollViewAnimationModule() else nil
 	local Largest = if FFlagKeepSideSheetOpenBesideMenu then math.max(0, UseSignalStateResult.left - ConstantsModule.MenuScreenMargin) else UseSignalStateResult.left
 	local Top = UseSignalStateResult.top
 	local Bottom = UseSignalStateResult.bottom
@@ -427,8 +414,8 @@ local function SideSheetContent(p1)
 				FillDirection = Enum.FillDirection.Vertical,
 				SortOrder = Enum.SortOrder.LayoutOrder
 			},
-			selection = if FFlagSideSheetFocusNav then { Selectable = false } else nil,
-			scrollingFrameRef = if FFlagSideSheetFocusNav and FFlagUseAnimateScrollViewToSelectionHelper then UseSideSheetFocusNavScrollViewAnimationModuleResult else nil
+			selection = { Selectable = false },
+			scrollingFrameRef = if FFlagUseAnimateScrollViewToSelectionHelper then UseSideSheetFocusNavScrollViewAnimationModuleResult else nil
 		}, {
 			Padding = if FFlagSideSheetFullWidthScrollView then ReactModule.createElement("UIPadding", {
 				PaddingLeft = UDim.new(0, UseTokensResult.Padding.XLarge),
@@ -455,12 +442,12 @@ local function SideSheetContent(p1)
 				integrationsGetter = getScrollableContentTopWidgetIntegrations,
 				layoutOrder = config.TopWidgets,
 				placement = ChromeModule.Enums.SideSheetPlacement.ScrollableContentTop,
-				firstIntegrationToFocusCallback = if FFlagSideSheetFocusNav and v1 then UseResult1 else nil
+				firstIntegrationToFocusCallback = if v1 then UseResult1 else nil
 			}) else nil,
 			AboveFoldList = ReactModule.createElement(VerticalListModule, {
 				layoutOrder = config.PrimaryList,
 				integrationsGetter = getAboveFoldIntegrations,
-				firstIntegrationToFocusCallback = if FFlagSideSheetFocusNav and not v1 and not FFlagSideSheetUnifiedMenuOrder then UseResult1 else nil,
+				firstIntegrationToFocusCallback = if v1 or FFlagSideSheetUnifiedMenuOrder then nil else UseResult1,
 				allowRightFocusEscape = AllowRightFocusEscape
 			}),
 			FoldDivider = if FFlagSideSheetUnifiedMenuOrder then nil else ReactModule.createElement(View, {
@@ -470,7 +457,7 @@ local function SideSheetContent(p1)
 			BelowFoldList = ReactModule.createElement(VerticalListModule, {
 				layoutOrder = config.SecondaryList,
 				integrationsGetter = getBelowFoldIntegrations,
-				firstIntegrationToFocusCallback = if FFlagSideSheetUnifiedMenuOrder and FFlagSideSheetFocusNav and not v1 then UseResult1 else nil,
+				firstIntegrationToFocusCallback = if FFlagSideSheetUnifiedMenuOrder and not v1 then UseResult1 else nil,
 				allowRightFocusEscape = AllowRightFocusEscape
 			}),
 			BottomWidgets = if FFlagEnableSideSheetWidgets1 then ReactModule.createElement(SideSheetWidgetListModule, {
@@ -497,11 +484,11 @@ local function SideSheetContent(p1)
 		scrimIsModal = not FFlagSideSheetOpenPeoplePage and not FFlagKeepSideSheetOpenBesideMenu or not UseSignalStateResult2_1
 	}, {
 		FoundationStyleLink = ReactModule.createElement("StyleLink", { StyleSheet = UseStyleSheetResult }),
-		if FFlagSideSheetFocusNav then ReactModule.createElement(FocusRoot, {
+		ReactModule.createElement(FocusRoot, {
 			isIsolated = true,
 			surfaceIdentifier = FocusNavigableSurfaceIdentifierEnum.PopUp,
 			frameProps = if AllowRightFocusEscape then { SelectionBehaviorRight = Enum.SelectionBehavior.Escape } else nil
-		}, { Content = Element }) else Element
+		}, { Content = Element })
 	})
 end
 

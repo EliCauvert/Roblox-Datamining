@@ -515,8 +515,8 @@ local function evaluateCondition(p9, Condition, p10, p11, p12)
 			-- upvalues: resolveBindingPathValue (upval), p9 (copy), SplitDottedPathModuleResult4 (copy), p10 (copy), p12 (copy), p11 (copy)
 			return resolveBindingPathValue(p9, SplitDottedPathModuleResult4, p10, p12, nil, true, p11)
 		end)
-		local v3 = nil
 		local Ready = nil
+		local v3 = nil
 		
 		if Success4 then
 			v3 = Result8

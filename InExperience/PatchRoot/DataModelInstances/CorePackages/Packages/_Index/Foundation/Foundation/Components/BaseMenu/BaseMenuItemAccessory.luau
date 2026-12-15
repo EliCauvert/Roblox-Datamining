@@ -4,10 +4,10 @@ local AvatarModule = require(Foundation.Components.Avatar)
 local BadgeModule = require(Foundation.Components.Badge)
 local IconModule = require(Foundation.Components.Icon)
 local ImageModule = require(Foundation.Components.Image)
+local StatusIndicatorModule = require(Foundation.Components.StatusIndicator)
 local TextModule = require(Foundation.Components.Text)
 local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
-local FlagsModule = require(Foundation.Utility.Flags)
 local IconMigrationUtilsModule = require(Foundation.Utility.iconMigrationUtils)
 local IsBuilderOrMigratedIconFunction = IconMigrationUtilsModule.isBuilderOrMigratedIcon
 local NormalizeIconNameFunction = IconMigrationUtilsModule.normalizeIconName
@@ -21,7 +21,7 @@ local config = {
 }
 
 return function(Frame: Frame)
-	-- upvalues: AccessoryTypeModule (copy), ReactModule (copy), ViewModule (copy), PresentationContextModule (copy), config (copy), AvatarModule (copy), TextModule (copy), BadgeModule (copy), FlagsModule (copy), IsBuilderOrMigratedIconFunction (copy), ImageModule (copy), NormalizeIconNameFunction (copy), IconModule (copy)
+	-- upvalues: AccessoryTypeModule (copy), ReactModule (copy), ViewModule (copy), PresentationContextModule (copy), config (copy), AvatarModule (copy), TextModule (copy), BadgeModule (copy), StatusIndicatorModule (copy), IsBuilderOrMigratedIconFunction (copy), ImageModule (copy), NormalizeIconNameFunction (copy), IconModule (copy)
 	local Accessory = Frame.accessory
 	
 	if Accessory == nil then
@@ -43,7 +43,7 @@ return function(Frame: Frame)
 				})
 			})
 		})
-	elseif Accessory.type == "Hint" then
+	elseif Accessory.type == AccessoryTypeModule.Hint then
 		return ReactModule.createElement(ViewModule, {
 			tag = "row align-y-center auto-xy padding-x-xsmall radius-small bg-shift-200",
 			LayoutOrder = Frame.LayoutOrder,
@@ -54,7 +54,7 @@ return function(Frame: Frame)
 				Text = Accessory.text
 			})
 		})
-	elseif Accessory.type == "Badge" then
+	elseif Accessory.type == AccessoryTypeModule.Badge then
 		return ReactModule.createElement(BadgeModule, {
 			LayoutOrder = Frame.LayoutOrder,
 			text = Accessory.text,
@@ -62,7 +62,35 @@ return function(Frame: Frame)
 			variant = Accessory.variant,
 			testId = Frame.testId
 		})
-	elseif FlagsModule.FoundationBaseMenuAccessorySizing and not IsBuilderOrMigratedIconFunction(Accessory.iconName) then
+	elseif Accessory.type == AccessoryTypeModule.StatusIndicator then
+		return ReactModule.createElement(StatusIndicatorModule, if Accessory.value then {
+			value = Accessory.value,
+			variant = Accessory.variant,
+			max = Accessory.max,
+			LayoutOrder = Frame.LayoutOrder,
+			testId = Frame.testId
+		} else {
+			variant = Accessory.variant,
+			shape = Accessory.shape,
+			LayoutOrder = Frame.LayoutOrder,
+			testId = Frame.testId
+		})
+	elseif IsBuilderOrMigratedIconFunction(Accessory.iconName) then
+		local NormalizeIconNameResult = NormalizeIconNameFunction(Accessory.iconName)
+		
+		return ReactModule.createElement(ViewModule, {
+			LayoutOrder = Frame.LayoutOrder,
+			tag = CenterName,
+			testId = Frame.testId
+		}, {
+			Icon = ReactModule.createElement(IconModule, {
+				name = NormalizeIconNameResult.name,
+				variant = NormalizeIconNameResult.variant or Accessory.iconVariant,
+				style = Frame.iconVariant.style,
+				size = Frame.iconVariant.size
+			})
+		})
+	else
 		return ReactModule.createElement(ViewModule, {
 			LayoutOrder = Frame.LayoutOrder,
 			tag = CenterName,
@@ -73,21 +101,6 @@ return function(Frame: Frame)
 				Image = Accessory.iconName,
 				ScaleType = Enum.ScaleType.Crop,
 				testId = `{Frame.testId}--media`
-			})
-		})
-	else
-		local NormalizeIconNameResult = if FlagsModule.FoundationBaseMenuAccessorySizing then NormalizeIconNameFunction(Accessory.iconName) else nil
-		
-		return ReactModule.createElement(ViewModule, {
-			LayoutOrder = Frame.LayoutOrder,
-			tag = CenterName,
-			testId = Frame.testId
-		}, {
-			Icon = ReactModule.createElement(IconModule, {
-				name = if FlagsModule.FoundationBaseMenuAccessorySizing then NormalizeIconNameResult.name else Accessory.iconName,
-				variant = FlagsModule.FoundationBaseMenuAccessorySizing and NormalizeIconNameResult.variant or Accessory.iconVariant,
-				style = Frame.iconVariant.style,
-				size = Frame.iconVariant.size
 			})
 		})
 	end

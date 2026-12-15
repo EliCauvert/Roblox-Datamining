@@ -9,15 +9,14 @@ local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispa
 local ChatModerationStatusRefreshCoordinatorModule = require(AppChat.Stores.ChatModerationStatusRefreshCoordinator)
 local GetResponseBodyModule = require(AppChat.Stores.Ingestion.getResponseBody)
 local SerializeChatTimeoutRangeModule = require(AppChat.Utils.serializeChatTimeoutRange)
-local FFlagAppChatReactiveFeatureRestrictions = require(Parent.SharedFlags).FFlagAppChatReactiveFeatureRestrictions
 local NewResult = require(AppChat.Logger):new(script.Name)
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), ReactModule (copy), FFlagAppChatReactiveFeatureRestrictions (copy), ChatModerationStatusRefreshCoordinatorModule (copy), AppChatNetworkingModule (copy), GetResponseBodyModule (copy), SerializeChatTimeoutRangeModule (copy), ShowFeatureRestrictionModule (copy), AbuseVectorModule (copy), PartyChatTimeoutReceivedSignal (copy), NewResult (copy)
+	-- upvalues: UseDispatchFunction (copy), ReactModule (copy), ChatModerationStatusRefreshCoordinatorModule (copy), AppChatNetworkingModule (copy), GetResponseBodyModule (copy), SerializeChatTimeoutRangeModule (copy), ShowFeatureRestrictionModule (copy), AbuseVectorModule (copy), PartyChatTimeoutReceivedSignal (copy), NewResult (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagAppChatReactiveFeatureRestrictions (upval), p1 (copy), ChatModerationStatusRefreshCoordinatorModule (upval), UseDispatchResult (copy), AppChatNetworkingModule (upval), GetResponseBodyModule (upval), SerializeChatTimeoutRangeModule (upval), ShowFeatureRestrictionModule (upval), AbuseVectorModule (upval), PartyChatTimeoutReceivedSignal (upval), NewResult (upval)
-		if FFlagAppChatReactiveFeatureRestrictions and p1 then
+		-- upvalues: p1 (copy), ChatModerationStatusRefreshCoordinatorModule (upval), UseDispatchResult (copy), AppChatNetworkingModule (upval), GetResponseBodyModule (upval), SerializeChatTimeoutRangeModule (upval), ShowFeatureRestrictionModule (upval), AbuseVectorModule (upval), PartyChatTimeoutReceivedSignal (upval), NewResult (upval)
+		if p1 then
 			local Flag = false
 			local Owner = ChatModerationStatusRefreshCoordinatorModule.createOwner()
 			local EnqueueResult = ChatModerationStatusRefreshCoordinatorModule.enqueue(Owner, function()

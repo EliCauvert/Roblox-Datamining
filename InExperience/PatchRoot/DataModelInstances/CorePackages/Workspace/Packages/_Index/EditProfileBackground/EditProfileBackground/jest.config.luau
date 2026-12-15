@@ -6,7 +6,9 @@ return {
 	testPathIgnorePatterns = {
 		"AvatarModelPrefetch.test",
 		"DisplayBackground.test",
-		"EditProfileBackgroundPage.test"
+		"DisplayBackgroundSeamlessOnly.test",
+		"EditProfileBackgroundPage.test",
+		"StandInAvatar.test"
 	},
 	setupFilesAfterEnv = {
 		JestConfigsModule.setupFiles.LogHandler,

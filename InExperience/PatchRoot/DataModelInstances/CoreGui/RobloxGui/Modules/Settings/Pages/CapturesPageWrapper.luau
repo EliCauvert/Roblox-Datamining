@@ -5,9 +5,7 @@ local RobloxTranslatorModule = require(CorePackages.Workspace.Packages.RobloxTra
 local Localization = require(CorePackages.Workspace.Packages.InExperienceLocales).Localization
 local LocalizationProvider = require(CorePackages.Workspace.Packages.Localization).LocalizationProvider
 local SettingsPageFactoryModule = require(Modules.Settings.SettingsPageFactory)
-local EnabledResult = require(CorePackages.Workspace.Packages.Chrome).Enabled()
 local BuilderIconsModule = require(CorePackages.Packages.BuilderIcons)
-local Uiblox = BuilderIconsModule.Migration.uiblox
 local FoundationModule = require(CorePackages.Packages.Foundation)
 local ReactModule = require(CorePackages.Packages.React)
 local ReactRobloxModule = require(CorePackages.Packages.ReactRoblox)
@@ -15,23 +13,17 @@ local UtilsModule = require(Modules.Settings.Integrations.Utils)
 local GalleryUnavailableModule = require(Modules.Settings.Components.GalleryUnavailable)
 local CloudPlayTelemetry = require(CorePackages.Workspace.Packages.InExperienceCloudPlay).CloudPlayTelemetry
 local GetFFlagFixIGMTabTransitionsModule = require(script.Parent.Parent.Flags.GetFFlagFixIGMTabTransitions)
-local FFlagIGMChangeCapturesToGalleryModule = require(script.Parent.Parent.Flags.FFlagIGMChangeCapturesToGallery)
 local IsSideSheetEnabledModule = require(CorePackages.Workspace.Packages.InExperienceSideSheetUtils.isSideSheetEnabled)
 local NewPage = SettingsPageFactoryModule:CreateNewPage()
 NewPage.TabHeader.Name = "CapturesTab"
-local Config = if require(script.Parent.Parent.Flags.FFlagIGMChangeGalleryHeaderIcon) then {
+local config = {
 	name = "image",
 	variant = FoundationModule.Enums.IconVariant.Regular
-} elseif EnabledResult then Uiblox["icons/controls/cameraOff"] else Uiblox["icons/controls/screenshot"]
-NewPage.TabHeader.TabLabel.Icon.Text = Config.name
-NewPage.TabHeader.TabLabel.Icon.FontFace = BuilderIconsModule.Font[Config.variant]
+}
+NewPage.TabHeader.TabLabel.Icon.Text = config.name
+NewPage.TabHeader.TabLabel.Icon.FontFace = BuilderIconsModule.Font[config.variant]
 NewPage.TabHeader.TabLabel.Title.AutoLocalize = false
-
-if FFlagIGMChangeCapturesToGalleryModule then
-	NewPage.TabHeader.TabLabel.Title.Text = RobloxTranslatorModule:FormatByKey("Feature.Captures.Title.Gallery")
-else
-	NewPage.TabHeader.TabLabel.Title.Text = RobloxTranslatorModule:FormatByKey("Feature.SettingsHub.Label.Captures")
-end
+NewPage.TabHeader.TabLabel.Title.Text = RobloxTranslatorModule:FormatByKey("Feature.Captures.Title.Gallery")
 NewPage.PageListLayout.Parent = nil
 NewPage.ShouldShowBottomBar = not IsSideSheetEnabledModule
 NewPage.ShouldShowHubBar = true

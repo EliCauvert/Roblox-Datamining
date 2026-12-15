@@ -5,6 +5,12 @@ local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local UseChatPlaytestFooterModule = require(BuildExperience.Chat.useChatPlaytestFooter)
 local UseChatSessionCoreModule = require(BuildExperience.Chat.useChatSessionCore)
+local UseDictationTelemetryGranularityModule = require(BuildExperience.Components.Chat.useDictationTelemetryGranularity)
+local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
+local FFlagBuildChatAttachmentTelemetryModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTelemetry)
+local FFlagBuildChatAttachPhotosModule = require(BuildExperience.Flags.FFlagBuildChatAttachPhotos)
+local FFlagBuildChatAttachTextFilesModule = require(BuildExperience.Flags.FFlagBuildChatAttachTextFiles)
+local FFlagBuildLibraryAttachPhotosAndFilesModule = require(BuildExperience.Flags.FFlagBuildLibraryAttachPhotosAndFiles)
 local _ = require(BuildExperience.Components.ChatSheet.ChatSheetView)
 local _ = require(BuildExperience.Components.ChatSheet.useChatSheetViewModel)
 local GetAssistantBuildStoreModule = require(BuildExperience.Stores.GetAssistantBuildStore)
@@ -12,19 +18,21 @@ local GetCreatorAgentResumeStoreModule = require(BuildExperience.Stores.GetCreat
 local GetLibraryStoreModule = require(BuildExperience.Stores.GetLibraryStore)
 local GetCurrentExperienceProjectModule = require(BuildExperience.utils.getCurrentExperienceProject)
 local UseLibraryChatComposerModule = require(script.Parent.useLibraryChatComposer)
+local FFlagBuildExperiencePromptQueueModule = require(BuildExperience.Flags.FFlagBuildExperiencePromptQueue)
+local _ = require(BuildExperience.PromptQueue.PromptQueueUiTypes)
 local ChatTypesModule = require(BuildExperience.Chat.chatTypes)
-local FFlagBuildExperienceAnswerFormModule = require(BuildExperience.Flags.FFlagBuildExperienceAnswerForm)
 local FFlagBuildCheckGamePermissionsModule = require(BuildExperience.Flags.FFlagBuildCheckGamePermissions)
 local UseGamePermissionsModule = require(BuildExperience.useGamePermissions)
 local FFlagBuildExperienceModelPickerModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPicker)
 local UseBuildModelSelectionModule = require(BuildExperience.Chat.useBuildModelSelection)
 local _ = require(BuildExperience.Components.ModelPicker.ModelPickerTypes)
 local UseChatSheetFundingRecoveryModule = require(BuildExperience.Components.ChatSheet.useChatSheetFundingRecovery)
+local UsePromptQueueModule = if FFlagBuildExperiencePromptQueueModule then require(BuildExperience.PromptQueue.usePromptQueue) else nil
 
 local function noop() end
 
 return function(p1)
-	-- upvalues: noop (copy), SignalsReactModule (copy), GetAssistantBuildStoreModule (copy), GetCreatorAgentResumeStoreModule (copy), GetCurrentExperienceProjectModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), UseChatSessionCoreModule (copy), GetLibraryStoreModule (copy), UseChatPlaytestFooterModule (copy), FFlagBuildExperienceModelPickerModule (copy), UseBuildModelSelectionModule (copy), UseLibraryChatComposerModule (copy), ReactModule (copy), ChatTypesModule (copy), UseChatSheetFundingRecoveryModule (copy), FoundationModule (copy), FFlagBuildExperienceAnswerFormModule (copy)
+	-- upvalues: noop (copy), SignalsReactModule (copy), GetAssistantBuildStoreModule (copy), GetCreatorAgentResumeStoreModule (copy), GetCurrentExperienceProjectModule (copy), FFlagBuildCheckGamePermissionsModule (copy), UseGamePermissionsModule (copy), UseChatSessionCoreModule (copy), GetLibraryStoreModule (copy), FFlagBuildExperiencePromptQueueModule (copy), UsePromptQueueModule (copy), UseChatPlaytestFooterModule (copy), FFlagBuildExperienceModelPickerModule (copy), UseBuildModelSelectionModule (copy), UseLibraryChatComposerModule (copy), ReactModule (copy), ChatTypesModule (copy), UseChatSheetFundingRecoveryModule (copy), FFlagBuildExperienceComposerDictationModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), UseDictationTelemetryGranularityModule (copy), FoundationModule (copy), FFlagBuildLibraryAttachPhotosAndFilesModule (copy), FFlagBuildChatAttachTextFilesModule (copy), FFlagBuildChatAttachPhotosModule (copy)
 	local OnClose = p1.onClose or noop
 	local NoIsOpen = p1.isOpen == nil or p1.isOpen
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetAssistantBuildStoreModule().getIsDisabled)
@@ -49,11 +57,21 @@ return function(p1)
 		sessionId = p1.sessionId,
 		hydrateHistoryWhen = NoIsOpen,
 		sendMessageWhen = not NoCanEditOnBuild,
-		onPromptFailure = GetLibraryStoreModule().reportPromptFailure
+		onPromptFailure = GetLibraryStoreModule().reportPromptFailure,
+		enablesPromptQueue = if FFlagBuildExperiencePromptQueueModule then true else nil
 	})
+	local PromptQueue = nil
+	
+	if FFlagBuildExperiencePromptQueueModule then
+		local UseIsOpenResult = GetLibraryStoreModule().useIsOpen()
+		PromptQueue = UsePromptQueueModule(UseChatSessionCoreModuleResult, {
+			universeId = UniverseId,
+			isVisible = NoIsOpen or UseIsOpenResult
+		})
+	end
 	local ChatSheetPlaytestCta = UseChatPlaytestFooterModule(UseChatSessionCoreModuleResult, "ChatSheetPlaytestCta")
 	local UseBuildModelSelectionModuleResult = if FFlagBuildExperienceModelPickerModule then UseBuildModelSelectionModule(UniverseId, p1.modelSelectionDraftId, p1.modelPicker, UseChatSessionCoreModuleResult.modelSessionModels, UseChatSessionCoreModuleResult.hasPreparedModelSession, UseChatSessionCoreModuleResult.internalTesting) else nil
-	local UseLibraryChatComposerModuleResult = UseLibraryChatComposerModule(UseChatSessionCoreModuleResult, NoIsOpen, NoCanEditOnBuild, UseBuildModelSelectionModuleResult)
+	local UseLibraryChatComposerModuleResult = UseLibraryChatComposerModule(UseChatSessionCoreModuleResult, NoIsOpen, NoCanEditOnBuild, UseBuildModelSelectionModuleResult, PromptQueue)
 	ReactModule.useEffect(function()
 		-- upvalues: NoIsOpen (copy), UseSignalStateResult (copy), OnClose (copy)
 		if NoIsOpen and UseSignalStateResult then
@@ -81,9 +99,11 @@ return function(p1)
 	})
 	local ComposerResourceAttachments = UseChatSessionCoreModuleResult.composerResourceAttachments
 	local RemoveComposerResourceAttachmentAtIndexFunction = UseChatSessionCoreModuleResult.removeComposerResourceAttachmentAtIndex
-	local SendMessageFunction = UseChatSessionCoreModuleResult.sendMessage
+	local SendMessage = if PromptQueue == nil then UseChatSessionCoreModuleResult.sendMessage else PromptQueue.onSend
 	
 	return {
+		dictationSurface = if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then "library_sheet" else nil,
+		getDictationTelemetryGranularity = if FFlagBuildExperienceComposerDictationModule or FFlagBuildChatAttachmentTelemetryModule then UseDictationTelemetryGranularityModule(UniverseId, p1.placeId or CurrentExperienceProjectModule.placeId, UseChatSessionCoreModuleResult.currentSessionId or p1.sessionId) else nil,
 		isOpen = NoIsOpen,
 		creatorCreditRecovery = if FFlagBuildExperienceModelPickerModule then UseChatSheetFundingRecoveryModule(UseChatSessionCoreModuleResult, UseBuildModelSelectionModuleResult, UniverseId, p1.placeId or CurrentExperienceProjectModule.placeId, p1.sessionId, NoIsOpen) else nil,
 		onClose = OnClose,
@@ -92,8 +112,8 @@ return function(p1)
 		defaultSnapPointIndex = p1.defaultSnapPointIndex,
 		messages = UseChatSessionCoreModuleResult.messages,
 		localToolActions = UseChatSessionCoreModuleResult.localToolActions,
-		answerForm = if FFlagBuildExperienceAnswerFormModule then UseChatSessionCoreModuleResult.answerForm else nil,
-		onSubmitAnswerText = if FFlagBuildExperienceAnswerFormModule then UseChatSessionCoreModuleResult.submitAnswerText else nil,
+		answerForm = UseChatSessionCoreModuleResult.answerForm,
+		onSubmitAnswerText = UseChatSessionCoreModuleResult.submitAnswerText,
 		clockBinding = UseChatSessionCoreModuleResult.clockBinding,
 		onPlaytest = ChatSheetPlaytestCta.onPlaytest,
 		isPlaytestLoading = ChatSheetPlaytestCta.isPlaytestLoading,
@@ -108,6 +128,8 @@ return function(p1)
 		onComposerImagesChanged = UseChatSessionCoreModuleResult.setComposerImages,
 		onRetryComposerImage = UseChatSessionCoreModuleResult.retryComposerImage,
 		composerResourceAttachments = UseChatSessionCoreModuleResult.composerResourceAttachments,
+		onAddComposerPickedTextFiles = if FFlagBuildLibraryAttachPhotosAndFilesModule and FFlagBuildChatAttachTextFilesModule then UseChatSessionCoreModuleResult.addComposerPickedTextFiles else nil,
+		onAddComposerPickedImages = if FFlagBuildLibraryAttachPhotosAndFilesModule and FFlagBuildChatAttachPhotosModule then UseChatSessionCoreModuleResult.addComposerPickedImages else nil,
 		onRemoveComposerResourceAttachment = ReactModule.useCallback(function(p2)
 			-- upvalues: ComposerResourceAttachments (copy), RemoveComposerResourceAttachmentAtIndexFunction (copy), GetLibraryStoreModule (upval), ChatTypesModule (upval)
 			local ComposerResourceAttachment = ComposerResourceAttachments[p2]
@@ -138,24 +160,26 @@ return function(p1)
 		isAssistantResponding = UseChatSessionCoreModuleResult.isAssistantResponding,
 		canStopAssistantResponse = UseChatSessionCoreModuleResult.canStopAssistantResponse,
 		canSendWhileResponding = UseChatSessionCoreModuleResult.canSendWhileResponding,
+		promptQueue = PromptQueue,
 		allowsComposerTypingWhileResponding = true,
 		isChatReadOnly = NoCanEditOnBuild,
 		chatPermissions = ChatPermissions,
 		reservesHandleSpace = true,
 		onSend = ReactModule.useCallback(function(p2)
-			-- upvalues: ComposerResourceAttachments (copy), ChatTypesModule (upval), SendMessageFunction (copy), GetLibraryStoreModule (upval)
+			-- upvalues: ComposerResourceAttachments (copy), ChatTypesModule (upval), SendMessage (copy), PromptQueue (ref), GetLibraryStoreModule (upval)
 			local List = {}
 			
 			for _, composerResourceAttachment in ComposerResourceAttachments do
 				table.insert(List, ChatTypesModule.getResourceAttachmentUri(composerResourceAttachment))
 			end
-			local SendMessageResult = SendMessageFunction(p2)
+			local SendMessageResult = SendMessage(p2)
+			local WasLastSendQueuedResult = PromptQueue ~= nil and (PromptQueue.wasLastSendQueued ~= nil and PromptQueue.wasLastSendQueued())
 			
-			if SendMessageResult and #List > 0 then
+			if SendMessageResult and not WasLastSendQueuedResult and #List > 0 then
 				GetLibraryStoreModule().reportChipEvent("Sent", List)
 			end
 			return SendMessageResult
-		end, { ComposerResourceAttachments, SendMessageFunction }),
+		end, { ComposerResourceAttachments, SendMessage, PromptQueue }),
 		onStop = UseChatSessionCoreModuleResult.stopAssistantResponse,
 		onOpenChat = noop
 	}

@@ -1,18 +1,16 @@
 ﻿local CorePackages = game:GetService("CorePackages")
 local Parent = script.Parent.Parent.Parent
 local ReactModule = require(CorePackages.Packages.React)
-local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
 local _ = require(CorePackages.Workspace.Packages.LeaderboardStore)
-local UseLayoutValuesFunction = PlayerListModule.Common.useLayoutValues
+local UseLayoutValuesFunction = require(CorePackages.Workspace.Packages.PlayerList).Common.useLayoutValues
 local UseStyleFunction = require(CorePackages.Packages.UIBlox).Core.Style.useStyle
 local PlayerEntryContainerModule = require(Parent.Components.Container.PlayerEntryContainer)
 local TeamEntryContainerModule = require(Parent.Components.Container.TeamEntryContainer)
 local FFlagReplacePlayerIconRoduxWithSignal = require(CorePackages.Workspace.Packages.SharedFlags).FFlagReplacePlayerIconRoduxWithSignal
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListModule.Flags.FFlagAddNewPlayerListMobileFocusNav
 local PlayerIconInfoStore = require(CorePackages.Workspace.Packages.PlayerIconInfoStore).PlayerIconInfoStore
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseLayoutValuesFunction (copy), UseStyleFunction (copy), ReactModule (copy), TeamEntryContainerModule (copy), FFlagReplacePlayerIconRoduxWithSignal (copy), PlayerIconInfoStore (copy), PlayerEntryContainerModule (copy), FFlagAddNewPlayerListMobileFocusNav (copy)
+	-- upvalues: UseLayoutValuesFunction (copy), UseStyleFunction (copy), ReactModule (copy), TeamEntryContainerModule (copy), FFlagReplacePlayerIconRoduxWithSignal (copy), PlayerIconInfoStore (copy), PlayerEntryContainerModule (copy)
 	local UseLayoutValuesResult = UseLayoutValuesFunction()
 	local UseStyleResult = UseStyleFunction()
 	local Frames = {
@@ -49,7 +47,7 @@ return ReactModule.memo(function(p1)
 			})
 		end
 		p1.teamData.players.iterateData(function(Player: Player, p2)
-			-- upvalues: Count (ref), FFlagReplacePlayerIconRoduxWithSignal (upval), PlayerIconInfoStore (upval), p1 (copy), Frames (copy), ReactModule (upval), PlayerEntryContainerModule (upval), UseLayoutValuesResult (copy), FFlagAddNewPlayerListMobileFocusNav (upval), UseStyleResult (copy)
+			-- upvalues: Count (ref), FFlagReplacePlayerIconRoduxWithSignal (upval), PlayerIconInfoStore (upval), p1 (copy), Frames (copy), ReactModule (upval), PlayerEntryContainerModule (upval), UseLayoutValuesResult (copy), UseStyleResult (copy)
 			Count += 1
 			local PlayerIconInfo = if FFlagReplacePlayerIconRoduxWithSignal then PlayerIconInfoStore.getPlayerIconInfoReactive(Player.UserId)(false) else p1.playerIconInfos[p2]
 			local PlayerRelationship = p1.playerRelationships[p2]
@@ -63,11 +61,9 @@ return ReactModule.memo(function(p1)
 				playerIconInfo = PlayerIconInfo,
 				playerRelationship = PlayerRelationship,
 				setDropDownPlayerDimensionY = p1.setDropDownPlayerDimensionY,
-				prevFocusedEntry = p1.prevFocusedEntry,
-				destroyedFocusedPlayerId = p1.destroyedFocusedPlayerId,
-				registerPlayerInstance = if FFlagAddNewPlayerListMobileFocusNav then p1.registerPlayerInstance else nil,
-				unregisterPlayerInstance = if FFlagAddNewPlayerListMobileFocusNav then p1.unregisterPlayerInstance else nil,
-				setSelectedPlayerId = if FFlagAddNewPlayerListMobileFocusNav then p1.setSelectedPlayerId else nil
+				registerPlayerInstance = p1.registerPlayerInstance,
+				unregisterPlayerInstance = p1.unregisterPlayerInstance,
+				setSelectedPlayerId = p1.setSelectedPlayerId
 			})
 			
 			if p1.isSmallTouchDevice then

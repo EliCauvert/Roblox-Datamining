@@ -5,11 +5,9 @@ local RoactModule = require(CorePackages.Packages.Roact)
 local CryoModule = require(CorePackages.Packages.Cryo)
 local RoactRoduxModule = require(CorePackages.Packages.RoactRodux)
 local Skeleton = require(CorePackages.Packages.Foundation).Skeleton
-local PlayerListModule = require(CorePackages.Workspace.Packages.PlayerList)
 local AssetCardModule = require(Parent.Components.AssetCard)
 local InspectAndBuyContextModule = require(Parent.Components.InspectAndBuyContext)
 local SetAssetFromBundleInfoModule = require(Parent.Actions.SetAssetFromBundleInfo)
-local FFlagAddNewPlayerListMobileFocusNav = PlayerListModule.Flags.FFlagAddNewPlayerListMobileFocusNav
 local AssetList = RoactModule.PureComponent:extend("AssetList")
 
 function AssetList.calculateCanvasSize(p1, MaxAssetCardsPerRow, Count, AssetCardSizeY: number)
@@ -22,18 +20,18 @@ function AssetList.calculateCanvasSize(p1, MaxAssetCardsPerRow, Count, AssetCard
 end
 
 function AssetList.init(p1)
-	-- upvalues: RoactModule (copy), FFlagAddNewPlayerListMobileFocusNav (copy)
+	-- upvalues: RoactModule (copy)
 	local View = p1.props.views[p1.props.view]
 	p1.gridFrameRef = RoactModule.createRef()
 	p1.state = {
+		assetCardsLoaded = false,
 		assetCardSizeX = View.AssetCardMaxSizeX,
-		assetCardSizeY = View.AssetCardMaxSizeY,
-		assetCardsLoaded = not FFlagAddNewPlayerListMobileFocusNav and nil
+		assetCardSizeY = View.AssetCardMaxSizeY
 	}
 end
 
 function AssetList.render(p1)
-	-- upvalues: RoactModule (copy), AssetCardModule (copy), Skeleton (copy), FFlagAddNewPlayerListMobileFocusNav (copy)
+	-- upvalues: RoactModule (copy), AssetCardModule (copy), Skeleton (copy)
 	local View = p1.props.views[p1.props.view]
 	local MaxAssetCardsPerRow = View.MaxAssetCardsPerRow
 	local AssetCardSizeX = p1.state.assetCardSizeX
@@ -58,7 +56,7 @@ function AssetList.render(p1)
 		for i = 1, 30 do
 			Elements[i] = RoactModule.createElement(Skeleton, { Size = UDim2.new(1, 0, 0, AssetCardSizeX) })
 		end
-	elseif FFlagAddNewPlayerListMobileFocusNav then
+	else
 		p1:setState({ assetCardsLoaded = true })
 	end
 	p1:calculateCanvasSize(MaxAssetCardsPerRow, Count, AssetCardSizeY)
@@ -113,11 +111,11 @@ function AssetList.updateAssetsFromBundles(p2)
 end
 
 function AssetList.didUpdate(p3, p4)
-	-- upvalues: FFlagAddNewPlayerListMobileFocusNav (copy), GuiService (copy)
+	-- upvalues: GuiService (copy)
 	if p3.props.view ~= p4.view then
 		p3:resize()
 	end
-	if p3.mounted and p3.props.gamepadEnabled and not p3.props.detailsInformation.viewingDetails and p3.props.visible and (not FFlagAddNewPlayerListMobileFocusNav or p3.state.assetCardsLoaded) then
+	if p3.mounted and p3.props.gamepadEnabled and not p3.props.detailsInformation.viewingDetails and p3.props.visible and p3.state.assetCardsLoaded then
 		GuiService.SelectedCoreObject = p3.gridFrameRef.current:FindFirstChildWhichIsA("GuiObject")
 	end
 	if p3.props.assetBundles ~= p4.assetBundles or p3.props.bundles ~= p4.bundles then

@@ -42,6 +42,9 @@ local AppChatFAEBannerModule = require(AppChat.Components.FaeBanner.AppChatFAEBa
 local FIntAppChatModalSeenImpressionDelayMsModule = require(AppChat.Flags.FIntAppChatModalSeenImpressionDelayMs)
 local FFlagAppChatLandingModalTelemetryModule = require(AppChat.Flags.FFlagAppChatLandingModalTelemetry)
 local FFlagDebugAppChatFaeModule = require(AppChat.Flags.FFlagDebugAppChatFae)
+local FFlagAppChatUseSignalsForModalsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForModals)
+local GetModalsStoreModule = if FFlagAppChatUseSignalsForModalsModule then require(AppChat.Stores.GetModalsStore) else nil
+local UseSignalState = if FFlagAppChatUseSignalsForModalsModule then require(Parent.SignalsReact).useSignalState else nil
 local FStringCanAccessTrustedContactsAmpFeature = require(Parent.SharedFlags).FStringCanAccessTrustedContactsAmpFeature
 local FStringCanAccessTrustedContactsAmpNameSpace = require(Parent.SharedFlags).FStringCanAccessTrustedContactsAmpNameSpace
 local FFlagDebugAEGIS1AppChatBannerModule = require(AppChat.Flags.FFlagDebugAEGIS1AppChatBanner)
@@ -61,24 +64,24 @@ local config1 = {
 }
 
 return ReactModule.memo(function(_)
-	-- upvalues: UseDispatchFunction (copy), UseAnalyticsModule (copy), UseContextFunction (copy), LuaAppNavigationContextModule (copy), UseNavigationFunction (copy), UseStateFunction (copy), UseIsInExperienceModule (copy), UseSelectorFunction (copy), ModalConfigurationModule (copy), GetDeepValue2Module (copy), config1 (copy), config (copy), ChatLandingModalVariant (copy), UseTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), UseEffectOnMountFunction (copy), FFlagAppChatLandingModalTelemetryModule (copy), ChatLandingTelemetryEventsModule (copy), UseEffectFunction (copy), ChatLandingModalTelemetryModule (copy), UseCallbackFunction (copy), AppPage (copy), UnfilteredThreadsAMPFeatureNameModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), AccessResponseEnum (copy), RefreshAllUnfilteredThreadsDetailsModule (copy), NavigateDownFunction (copy), HttpService (copy), FStringCanAccessTrustedContactsAmpFeature (copy), FStringCanAccessTrustedContactsAmpNameSpace (copy), ModalTelemetryModule (copy), FFlagDebugAppChatFaeModule (copy), FFlagDebugAEGIS1AppChatBannerModule (copy), OpenTcLearnMoreLinkModule (copy), AppChatNetworkingModule (copy), CryoModule (copy), ReactModule (copy), UseRefFunction (copy), UseIsGuiInChatVisibleModule (copy), UseRecordModalSeenWithDelayModule (copy), FIntAppChatModalSeenImpressionDelayMsModule (copy), FFlagTestDeviceForFAEUpsell (copy), DeviceMeetsRequirementsForFAEFunction (copy), AppChatFAEBannerModule (copy), ChatLandingModalModule (copy), ButtonEnum (copy), GetAgeVerifiedChangedSignalFunction (copy)
+	-- upvalues: UseDispatchFunction (copy), UseAnalyticsModule (copy), UseContextFunction (copy), LuaAppNavigationContextModule (copy), UseNavigationFunction (copy), UseStateFunction (copy), UseIsInExperienceModule (copy), FFlagAppChatUseSignalsForModalsModule (copy), UseSignalState (copy), GetModalsStoreModule (copy), ModalConfigurationModule (copy), UseSelectorFunction (copy), GetDeepValue2Module (copy), config1 (copy), config (copy), ChatLandingModalVariant (copy), UseTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), UseEffectOnMountFunction (copy), FFlagAppChatLandingModalTelemetryModule (copy), ChatLandingTelemetryEventsModule (copy), UseEffectFunction (copy), ChatLandingModalTelemetryModule (copy), UseCallbackFunction (copy), AppPage (copy), UnfilteredThreadsAMPFeatureNameModule (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateBackFunction (copy), AccessResponseEnum (copy), RefreshAllUnfilteredThreadsDetailsModule (copy), NavigateDownFunction (copy), HttpService (copy), FStringCanAccessTrustedContactsAmpFeature (copy), FStringCanAccessTrustedContactsAmpNameSpace (copy), ModalTelemetryModule (copy), FFlagDebugAppChatFaeModule (copy), FFlagDebugAEGIS1AppChatBannerModule (copy), OpenTcLearnMoreLinkModule (copy), AppChatNetworkingModule (copy), CryoModule (copy), ReactModule (copy), UseRefFunction (copy), UseIsGuiInChatVisibleModule (copy), UseRecordModalSeenWithDelayModule (copy), FIntAppChatModalSeenImpressionDelayMsModule (copy), FFlagTestDeviceForFAEUpsell (copy), DeviceMeetsRequirementsForFAEFunction (copy), AppChatFAEBannerModule (copy), ChatLandingModalModule (copy), ButtonEnum (copy), GetAgeVerifiedChangedSignalFunction (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
 	local UseContextResult = UseContextFunction(LuaAppNavigationContextModule)
 	local UseNavigationResult = UseNavigationFunction()
 	local UseStateResult, UseStateResult2 = UseStateFunction({})
 	local UseIsInExperienceModuleResult = UseIsInExperienceModule()
-	local UseSelectorResult = UseSelectorFunction(function(p1)
+	local UseSignalStateResult = if FFlagAppChatUseSignalsForModalsModule then UseSignalState(GetModalsStoreModule(false).getChatLandingModal) or ModalConfigurationModule.defaultChatLandingModal else UseSelectorFunction(function(p1)
 		-- upvalues: ModalConfigurationModule (upval), GetDeepValue2Module (upval)
 		local Default = ModalConfigurationModule.default
 		
 		return GetDeepValue2Module(p1, "ChatAppReducer.Modals.chatLandingModal") or Default
 	end)
-	local ModalVariant = UseSelectorResult.modal_variant
-	local ModalLayoutId = GetDeepValue2Module(UseSelectorResult, "modal_layout.id")
-	local ModalLayoutSeenRecordAction = GetDeepValue2Module(UseSelectorResult, "modal_layout.seen_record_action")
-	local ModalLayoutDismissedRecordAction = GetDeepValue2Module(UseSelectorResult, "modal_layout.dismissed_record_action")
-	local ModalLayoutButtons = GetDeepValue2Module(UseSelectorResult, "modal_layout.buttons")
+	local ModalVariant = UseSignalStateResult.modal_variant
+	local ModalLayoutId = GetDeepValue2Module(UseSignalStateResult, "modal_layout.id")
+	local ModalLayoutSeenRecordAction = GetDeepValue2Module(UseSignalStateResult, "modal_layout.seen_record_action")
+	local ModalLayoutDismissedRecordAction = GetDeepValue2Module(UseSignalStateResult, "modal_layout.dismissed_record_action")
+	local ModalLayoutButtons = GetDeepValue2Module(UseSignalStateResult, "modal_layout.buttons")
 	local ModalLayoutButton = ModalLayoutButtons and ModalLayoutButtons[1]
 	local Entry = config1[ModalVariant]
 	local Inverted: boolean = if config[ModalVariant] then not UseStateResult[ModalVariant] else ModalVariant == ChatLandingModalVariant.ChatLandingAgeVerifiedCommsUpsellModal and not UseStateResult[ModalVariant]
@@ -276,7 +279,7 @@ return ReactModule.memo(function(_)
 		})
 		Entry1(...)
 	end, { Entry1, UseTelemetryModuleResult, ModalVariant })
-	local AdditionalContent = UseSelectorResult and UseSelectorResult.modal_layout and UseSelectorResult.modal_layout.body and UseSelectorResult.modal_layout.body.additional_content or {}
+	local AdditionalContent = UseSignalStateResult and UseSignalStateResult.modal_layout and UseSignalStateResult.modal_layout.body and UseSignalStateResult.modal_layout.body.additional_content or {}
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: CryoModule (upval), AdditionalContent (copy), AppChatNetworkingModule (upval), UseCallbackResult5 (copy)
 		return CryoModule.List.map(AdditionalContent, function(p1)
@@ -324,12 +327,12 @@ return ReactModule.memo(function(_)
 	end
 	if Inverted then
 		return if ModalVariant == ChatLandingModalVariant.ChatLandingAgeVerifiedCommsUpsellModal then ReactModule.createElement(AppChatFAEBannerModule, {
-			modalConfiguration = UseSelectorResult,
+			modalConfiguration = UseSignalStateResult,
 			onDismiss = UseCallbackResult4
 		}) else ReactModule.createElement(ChatLandingModalModule, {
-			titleLabelText = GetDeepValue2Module(UseSelectorResult, "modal_layout.label.text"),
-			titleText = GetDeepValue2Module(UseSelectorResult, "modal_layout.header.text"),
-			bodyText = GetDeepValue2Module(UseSelectorResult, "modal_layout.body.text"),
+			titleLabelText = GetDeepValue2Module(UseSignalStateResult, "modal_layout.label.text"),
+			titleText = GetDeepValue2Module(UseSignalStateResult, "modal_layout.header.text"),
+			bodyText = GetDeepValue2Module(UseSignalStateResult, "modal_layout.body.text"),
 			additionalContent = UseMemoResult,
 			actionText = ModalLayoutButton and ModalLayoutButton.text,
 			buttonType = if ModalVariant == "fully_eligible_ftux" then ButtonEnum.ButtonType.Secondary else ButtonEnum.ButtonType.PrimarySystem,

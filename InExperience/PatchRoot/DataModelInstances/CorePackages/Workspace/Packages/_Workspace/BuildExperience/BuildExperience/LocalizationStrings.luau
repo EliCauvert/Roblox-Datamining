@@ -1,8 +1,9 @@
 ﻿local LocalizationService = game:GetService("LocalizationService")
 local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
 local FFlagBuildExperienceMonetizationNativeUIModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationNativeUI)
-local FFlagBuildExperienceToolLocalizationModule = require(BuildExperience.Flags.FFlagBuildExperienceToolLocalization)
-local SharedFlagsModule = require(BuildExperience.Parent.SharedFlags)
+local SharedFlagsModule = require(Parent.SharedFlags)
+local FFlagBuildExperienceSavePlaceTool = require(Parent.DataHydration.CreatorAgentChat).FFlagBuildExperienceSavePlaceTool
 local FFlagEnableShareSheet = SharedFlagsModule.FFlagEnableShareSheet
 local FFlagEnableTeamTestLua = SharedFlagsModule.FFlagEnableTeamTestLua
 
@@ -172,39 +173,37 @@ config.search_client_datamodel = {
 	failed = "Feature.Build.Label.ToolClientDMFailed",
 	running = "Feature.Build.Label.ToolClientDMRunning"
 }
+config.ask_analytics_agent = {
+	completed = "Feature.Build.Label.ToolAnalyticsDone",
+	failed = "Feature.Build.Label.ToolAnalyticsFailed",
+	running = "Feature.Build.Label.ToolAnalyticsRunning"
+}
+config.check_ad_campaign_eligibility = {
+	completed = "Feature.Build.Label.ToolAdEligibilityDone",
+	failed = "Feature.Build.Label.ToolAdEligibilityFailed",
+	running = "Feature.Build.Label.ToolAdEligibilityRunning"
+}
+config.compile_luau = {
+	completed = "Feature.Build.Label.ToolCompileDone",
+	failed = "Feature.Build.Label.ToolCompileFailed",
+	running = "Feature.Build.Label.ToolCompileRunning"
+}
+config.verify_luau = {
+	completed = "Feature.Build.Label.ToolVerifyDone",
+	failed = "Feature.Build.Label.ToolVerifyFailed",
+	running = "Feature.Build.Label.ToolVerifyRunning"
+}
+config.lookup_engine_api_docs = {
+	completed = "Feature.Build.Label.ToolApiDocsDone",
+	failed = "Feature.Build.Label.ToolApiDocsFailed",
+	running = "Feature.Build.Label.ToolApiDocsRunning"
+}
+config.restore_version = {
+	completed = "Feature.Build.Label.ToolRestoreVersionDone",
+	failed = "Feature.Build.Label.ToolRestoreVersionFailed",
+	running = "Feature.Build.Label.ToolRestoreVersionRunning"
+}
 
-if FFlagBuildExperienceToolLocalizationModule then
-	config.ask_analytics_agent = {
-		completed = "Feature.Build.Label.ToolAnalyticsDone",
-		failed = "Feature.Build.Label.ToolAnalyticsFailed",
-		running = "Feature.Build.Label.ToolAnalyticsRunning"
-	}
-	config.check_ad_campaign_eligibility = {
-		completed = "Feature.Build.Label.ToolAdEligibilityDone",
-		failed = "Feature.Build.Label.ToolAdEligibilityFailed",
-		running = "Feature.Build.Label.ToolAdEligibilityRunning"
-	}
-	config.compile_luau = {
-		completed = "Feature.Build.Label.ToolCompileDone",
-		failed = "Feature.Build.Label.ToolCompileFailed",
-		running = "Feature.Build.Label.ToolCompileRunning"
-	}
-	config.verify_luau = {
-		completed = "Feature.Build.Label.ToolVerifyDone",
-		failed = "Feature.Build.Label.ToolVerifyFailed",
-		running = "Feature.Build.Label.ToolVerifyRunning"
-	}
-	config.lookup_engine_api_docs = {
-		completed = "Feature.Build.Label.ToolApiDocsDone",
-		failed = "Feature.Build.Label.ToolApiDocsFailed",
-		running = "Feature.Build.Label.ToolApiDocsRunning"
-	}
-	config.restore_version = {
-		completed = "Feature.Build.Label.ToolRestoreVersionDone",
-		failed = "Feature.Build.Label.ToolRestoreVersionFailed",
-		running = "Feature.Build.Label.ToolRestoreVersionRunning"
-	}
-end
 return {
 	AD_UPSELL_CARD_CREATE = "Feature.Build.Action.Create",
 	AD_UPSELL_CARD_DESC = "Feature.Build.Description.BoostAudienceForPlays",
@@ -236,6 +235,7 @@ return {
 	AGENT_GAME_PASS_ACTIVATE = "Feature.Build.Description.ActivateGamePass",
 	AGENT_GAME_PASS_CREATE = "Feature.Build.Description.CreateGamePass",
 	AGENT_GAME_PASS_DEACTIVATE = "Feature.Build.Description.DeactivateGamePass",
+	AGENT_GAME_PASS_REMOVE_FROM_INVENTORY = "Feature.Build.Description.RemoveGamePassFromInventory",
 	AGENT_GAME_PASS_TITLE = "Feature.Build.Title.GamePass",
 	AGENT_GAME_PASS_UPDATE = "Feature.Build.Description.UpdateGamePass",
 	AGENT_MONETIZATION_CREATE_TITLE = "Feature.Build.Label.MonetizationCreateTitle",
@@ -294,6 +294,13 @@ return {
 	BUILD_HOME_TAB_INSPIRATION = "Feature.Build.Label.InspirationTab",
 	BUILD_SEARCH_PLACEHOLDER = "Feature.Build.Label.SearchGames",
 	BUILD_SUBLINE = "Feature.Build.Message.WhatToCreate",
+	BUILD_NEW_USER_SUBLINE = "Feature.Build.Message.MakeTheGame",
+	BUILD_NEW_USER_TITLE = "Feature.Build.Message.Welcome",
+	FTUX_HINT_GENRE = "Feature.Build.Message.FtuxHintGenre",
+	FTUX_HINT_ART_STYLE = "Feature.Build.Message.FtuxHintArtStyle",
+	FTUX_HINT_WORLD = "Feature.Build.Message.FtuxHintWorld",
+	FTUX_HINT_CORE_LOOP = "Feature.Build.Message.FtuxHintCoreLoop",
+	FTUX_HINT_SEND = "Feature.Build.Message.FtuxHintSend",
 	BUILD_MENU_AUDIENCE = "Feature.Build.Title.Audience",
 	BUILD_MENU_BACK_TO_BUILD = "Feature.Build.Label.BackToBuild",
 	BUILD_MENU_GET_USERS = "Feature.Build.Title.GetUsers",
@@ -396,9 +403,17 @@ return {
 	CHAT_ASSISTANT_TAKING_LONGER = "Feature.Build.Message.BuildTakingLonger",
 	CHAT_ATTACHMENT_MENU_CAPTURES = "Feature.Captures.Title.Captures",
 	CHAT_ATTACHMENT_MENU_FILES = "Feature.Build.Action.Files",
+	CHAT_ATTACHMENT_MENU_PHOTOS = "Feature.Build.Action.Photos",
 	CHAT_ATTACHMENT_MAX_FILES = "Feature.Build.Message.MaxFiles",
+	CHAT_ATTACHMENT_MAX_IMAGES = "Feature.Build.Message.MaxImages",
+	CHAT_ATTACHMENT_FILES_TRUNCATED = "Feature.Build.Message.FilesTruncated",
+	CHAT_ATTACHMENT_IMAGES_TRUNCATED = "Feature.Build.Message.ImagesTruncated",
+	CHAT_ATTACHMENT_FILES_TRUNCATED_SINGULAR = "Feature.Build.Message.FilesTrunatedSingular",
+	CHAT_ATTACHMENT_IMAGES_TRUNCATED_SINGULAR = "Feature.Build.Message.ImagesTrunatedSingular",
+	CHAT_ATTACHMENT_PICK_FAILED = "Feature.Build.Message.FilePickerGenericError",
 	CHAT_ATTACHMENT_FILE_TYPES_NOT_SUPPORTED = "Feature.Build.Message.FileTypesNotSupported",
 	CHAT_ATTACHMENT_FILES_EXCEED_SIZE_LIMIT = "Feature.Build.Message.FilesExceedSizeLimit",
+	CHAT_ATTACHMENT_IMAGE_NUMBER = "Feature.Build.Label.ImageNumber",
 	CHAT_ATTACHMENTS_LOAD_FAILED = "Feature.Build.Message.AttachmentsLoadFailed",
 	FILE_SIZE_KB = "Feature.Build.Label.FileSizeKb",
 	FILE_SIZE_MB = "Feature.Build.Label.FileSizeMb",
@@ -409,7 +424,12 @@ return {
 	CHAT_COMPOSER_ATTACHMENT_COUNT_SINGULAR = "Feature.Build.Label.AttachmentCountSingular",
 	CHAT_COMPOSER_PLACEHOLDER = "Feature.Build.Label.DescribeIdea",
 	CHAT_COMPOSER_PLACEHOLDER_ALT = "Feature.Build.Label.DescribeIdeaOrPick",
+	CHAT_COMPOSER_DICTATION_LISTENING = "Feature.Build.Label.Listening",
 	CHAT_COPY_TEXT = "Feature.Build.Action.CopyText",
+	CHAT_DICTATION_FAILED = "CoreScripts.TextChat.ChatWindow.TranscriptionFailed",
+	CHAT_DICTATION_LANGUAGE_UNSUPPORTED = "CoreScripts.TextChat.ChatWindow.TranscriptionLanguageUnsupported",
+	CHAT_DICTATION_NO_MIC_ACCESS = "CoreScripts.TextChat.ChatWindow.TranscriptionNoMicAccessToastBodyAlternate",
+	CHAT_DICTATION_U13_BODY = "CoreScripts.TextChat.ChatWindow.TranscriptionU13MicAccessToastBody",
 	CHAT_CAPTURE_GALLERY_ADD = "Feature.Build.Action.Add",
 	CHAT_CAPTURE_GALLERY_EMPTY = "Feature.Build.Message.NoCapturesAvailable",
 	CHAT_CAPTURE_GALLERY_EMPTY_DESCRIPTION = "Feature.Build.Description.CaptureWhilePlaytesting",
@@ -433,6 +453,9 @@ return {
 	CHAT_ERROR_OUT_OF_CREDITS = "Feature.Build.Message.OutOfBuildUsage",
 	CHAT_ERROR_UNAUTHORIZED = "Feature.Build.Message.SignedOut",
 	CHAT_ERROR_UPSTREAM_UNAVAILABLE = "Feature.Build.Message.BuildTemporarilyDown",
+	CHAT_IMAGE_MOD_REJECTED = "Feature.Build.Message.ImageModRejected",
+	CHAT_IMAGE_UPLOAD_FAILED_CLICK_RETRY = "Feature.Build.Message.ImageUploadFailedClickRetry",
+	CHAT_IMAGE_UPLOAD_FAILED_TAP_RETRY = "Feature.Build.Message.ImageUploadFailedTapRetry",
 	CHAT_MISSING_PROJECT = "Feature.Build.Message.CreateGameToUseBuild",
 	CHAT_NOTIFICATION_DISABLED_DESCRIPTION = "Feature.Build.Description.EnableBuildNotifs",
 	CHAT_NOTIFICATION_PROMPT_DESCRIPTION = "Feature.Build.Description.BuildReplyNotif",
@@ -445,6 +468,14 @@ return {
 	CHAT_PLAYTEST = "Feature.Build.Action.Playtest",
 	CHAT_POLICY_REJECTION = "Feature.Build.Message.SafetyPolicy",
 	CHAT_PORTRAIT_REQUIRED = "Feature.Build.Message.TurnToPortrait",
+	PROMPT_QUEUE_TASKS = "Feature.Build.Title.QueueTasks",
+	PROMPT_QUEUE_TASKS_PAUSED = "Feature.Build.Title.QueueTasksPaused",
+	PROMPT_QUEUE_COUNT = "Feature.Build.Label.QueueCount",
+	PROMPT_QUEUE_RESUME = "Feature.Build.Action.QueueResume",
+	PROMPT_QUEUE_PAUSED = "Feature.Build.Label.QueuePaused",
+	PROMPT_QUEUE_SEND_NOW = "Feature.Build.Action.QueueSendNow",
+	PROMPT_QUEUE_EDIT = "Feature.Build.Action.QueueEdit",
+	PROMPT_QUEUE_REMOVE = "Feature.Build.Action.QueueRemove",
 	CHAT_QUESTION_COMPOSER_ANSWER = "Feature.Build.Message.AnswerBuildQuestion",
 	CHAT_QUESTION_MULTIPLE = "Feature.Build.Title.BuildQuestions",
 	CHAT_QUESTION_SINGLE = "Feature.Build.Title.BuildQuestion",
@@ -494,6 +525,7 @@ return {
 	GAME_CONFIGURATION_CREATOR_HUB_DESCRIPTION = "Feature.Build.Description.HubSettings",
 	GAME_CONFIGURATION_GAME_CONFIGURATION = "Feature.Build.Header.GameConfiguration",
 	GAME_CONFIGURATION_GAME_CONFIGURATION_BODY = "Feature.Build.Description.GameConfiguration",
+	GAME_CONFIGURATION_MORE_SETTINGS = "Feature.Build.Header.MoreSettings",
 	GAME_CONFIGURATION_GAME_DETAILS = "Feature.Build.Header.GameDetails",
 	GAME_CONFIGURATION_GAME_DETAILS_BODY = "Feature.Build.Description.ManageAppearance",
 	GAME_CONFIGURATION_ICON_AND_THUMBNAILS = "Feature.Build.Label.IconThumbnails",
@@ -580,6 +612,14 @@ return {
 	PUBLISH_CONTENT_BODY = "Feature.Build.Description.RatingAgreement",
 	PUBLISH_CONTENT_MATURITY = "Feature.Build.Header.ContentMaturity",
 	PUBLISH_CONTENT_TITLE = "Feature.Build.Title.Content",
+	PUBLISH_SUGGESTED_RATING_ACCEPT = "CommonUI.Controls.Action.Accept",
+	PUBLISH_SUGGESTED_RATING_BODY = "Feature.Build.Description.AcceptSuggestedRating",
+	PUBLISH_SUGGESTED_RATING_COMING = "Feature.Build.Message.PublishedSuggestedRatingComing",
+	PUBLISH_SUGGESTED_RATING_CONTENT_BODY = "Feature.Build.Description.SuggestedRatingContent",
+	PUBLISH_SUGGESTED_RATING_ERROR = "Feature.Build.Message.SuggestedRatingFailed",
+	PUBLISH_SUGGESTED_RATING_FORBIDDEN = "Feature.Build.Message.SuggestedRatingNotAllowed",
+	PUBLISH_SUGGESTED_RATING_STALE = "Feature.Build.Message.SuggestedRatingOutOfDate",
+	PUBLISH_SUGGESTED_RATING_TITLE = "Feature.Build.Title.SuggestedRating",
 	PUBLISH_VERSION_INFORMATION_BODY = "Feature.Build.Description.ShareLatest",
 	PUBLISH_VERSION_INFORMATION_TITLE = "Feature.Build.Header.UpdateDetails",
 	PUBLISH_VERSION_TITLE_DESCRIPTION = "Feature.Build.Label.UpdateTitleDesc",
@@ -616,6 +656,7 @@ return {
 	VERSION_HISTORY_AUTOSAVED = "Feature.Build.Label.Autosaved",
 	VERSION_HISTORY_ALL_VERSIONS = "Feature.Build.Header.AllVersions",
 	VERSION_HISTORY_CANCEL = "Feature.Build.Action.Cancel",
+	VERSION_HISTORY_CONTINUE = "Feature.Build.Action.Continue",
 	VERSION_HISTORY_CREATED_DATE = "Feature.Build.Label.CreatedDate",
 	VERSION_HISTORY_EMPTY = "Feature.Build.Message.NoVersionHistory",
 	VERSION_HISTORY_FALLBACK_DESCRIPTION = "Feature.Build.Message.NoDescriptionProvided",
@@ -627,6 +668,8 @@ return {
 	VERSION_HISTORY_RESTORED_BADGE = "Feature.Build.Label.RestoredVersion",
 	VERSION_HISTORY_RESTORE = "Feature.Build.Action.Restore",
 	VERSION_HISTORY_RESTORE_FAILED = "Feature.Build.Message.RestoreVersionFailed",
+	VERSION_HISTORY_RESTORE_DIALOG_DESCRIPTION = "Feature.Build.Description.RestoreVersionConfirmation",
+	VERSION_HISTORY_RESTORE_DIALOG_TITLE = "Feature.Build.Title.RestoreVersionConfirmation",
 	VERSION_HISTORY_TITLE = "Feature.Build.Title.VersionInfo",
 	LIVE_VERSION_CARD_CREATED_DATE = "Feature.Build.Label.CreatedDate",
 	LIVE_VERSION_CARD_FALLBACK_DESCRIPTION = "Feature.Build.Message.NoDescriptionProvided",
@@ -735,13 +778,13 @@ return {
 	formatGameSharedWithTarget = formatGameSharedWithTarget,
 	formatShareExperience = formatShareExperience,
 	getChatToolActivityLocalizationKey = function(p1, p2)
-		-- upvalues: config (copy)
+		-- upvalues: FFlagBuildExperienceSavePlaceTool (copy), config (copy)
 		if p1 == nil then
 			return nil
 		else
-			local Entry = config[p1]
+			local SaveAndPublish = if FFlagBuildExperienceSavePlaceTool and p1 == "save_place" then config.save_and_publish else config[p1]
 			
-			return if Entry == nil then nil elseif p2 == "completed" then Entry.completed elseif p2 == "failed" then Entry.failed else Entry.running
+			return if SaveAndPublish == nil then nil elseif p2 == "completed" then SaveAndPublish.completed elseif p2 == "failed" then SaveAndPublish.failed else SaveAndPublish.running
 		end
 	end,
 	formatAdCampaignSheetDate = formatAdCampaignSheetDate,

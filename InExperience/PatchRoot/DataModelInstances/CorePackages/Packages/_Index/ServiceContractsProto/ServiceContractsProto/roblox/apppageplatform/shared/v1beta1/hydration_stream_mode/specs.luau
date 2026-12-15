@@ -1,0 +1,7 @@
+﻿return {
+	messages = {},
+	enums = {
+		HydrationStreamMode = "HYDRATION_STREAM_MODE_INVALID=0,HYDRATION_STREAM_MODE_SINGLE=1,HYDRATION_STREAM_MODE_STRUCTURE_THEN_HYDRATION=2,HYDRATION_STREAM_MODE_ABOVE_FOLD=3"
+	},
+	exports = { "HydrationStreamMode" }
+}

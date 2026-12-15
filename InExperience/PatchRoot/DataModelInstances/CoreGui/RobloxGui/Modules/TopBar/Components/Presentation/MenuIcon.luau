@@ -10,6 +10,7 @@ local FFlagReduceTopBarInsetsWhileHidden = SharedFlagsModule.FFlagReduceTopBarIn
 local FFlagShowUnibarOnVirtualCursor = SharedFlagsModule.FFlagShowUnibarOnVirtualCursor
 local FFlagAddUILessMode = SharedFlagsModule.FFlagAddUILessMode
 local FIntAddUILessModeVariant = SharedFlagsModule.FIntAddUILessModeVariant
+local FFlagLuaAppAddTestIdsForArrow = SharedFlagsModule.FFlagLuaAppAddTestIdsForArrow
 local _ = require(CorePackages.Packages.Signals)
 local DisplayModule = require(CorePackages.Workspace.Packages.Display)
 local RoactModule = require(CorePackages.Packages.Roact)
@@ -346,13 +347,13 @@ function MenuIcon.willUnmount(p1)
 end
 
 function MenuIcon.render(p1)
-	-- upvalues: IsInExperienceUIVREnabled (copy), VRService (copy), ConstantsModule1 (copy), FFlagReduceTopBarInsetsWhileHidden (copy), FFlagEnableConsoleExpControls (copy), EnabledFunction (copy), GamepadConnectorModule (copy), FFlagAddUILessMode (copy), FIntAddUILessModeVariant (copy), RoactModule (copy), IconButtonModule (copy), IsNewTiltIconEnabledModule (copy), Images (copy), FFlagTopBarSignalizeMenuOpen (copy), EnabledResult (copy), GamepadService (copy), ExternalEventConnection (copy), VRHub (copy), BadgeOver12Module (copy), RobloxTranslatorModule (copy), HotkeyCodes (copy), EnableReferralRewardTooltip (copy), CoreGui (copy), TooltipOrientation (copy), ServiceModule (copy), ConstantsModule (copy)
+	-- upvalues: IsInExperienceUIVREnabled (copy), VRService (copy), ConstantsModule1 (copy), FFlagReduceTopBarInsetsWhileHidden (copy), FFlagEnableConsoleExpControls (copy), EnabledFunction (copy), GamepadConnectorModule (copy), FFlagAddUILessMode (copy), FIntAddUILessModeVariant (copy), RoactModule (copy), IconButtonModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), IsNewTiltIconEnabledModule (copy), Images (copy), FFlagTopBarSignalizeMenuOpen (copy), EnabledResult (copy), GamepadService (copy), ExternalEventConnection (copy), VRHub (copy), BadgeOver12Module (copy), RobloxTranslatorModule (copy), HotkeyCodes (copy), EnableReferralRewardTooltip (copy), CoreGui (copy), TooltipOrientation (copy), ServiceModule (copy), ConstantsModule (copy)
 	local NoVREnabled = nil
 	NoVREnabled = if IsInExperienceUIVREnabled then true else not VRService.VREnabled or p1.state.vrShowMenuIcon
 	local ScaledTopBarButtonHeight = ConstantsModule1.TopBarButtonHeight * p1.state.UiScale
 	local ScaledMENUICONSIZE = ConstantsModule1.MENU_ICON_SIZE * p1.state.UiScale
 	
-	local function v77(Frame: Frame)
+	local function v78(Frame: Frame)
 		-- upvalues: FFlagReduceTopBarInsetsWhileHidden (upval), p1 (copy), FFlagEnableConsoleExpControls (upval), EnabledFunction (upval), GamepadConnectorModule (upval), ConstantsModule1 (upval), FFlagAddUILessMode (upval), FIntAddUILessModeVariant (upval)
 		if Frame then
 			if FFlagReduceTopBarInsetsWhileHidden then
@@ -380,6 +381,7 @@ function MenuIcon.render(p1)
 	end
 	
 	local Element = RoactModule.createElement(IconButtonModule, {
+		testId = if FFlagLuaAppAddTestIdsForArrow then "core-ui-topbar-menu-icon" else nil,
 		icon = if IsNewTiltIconEnabledModule() then Images["icons/logo/block"] else "rbxasset://textures/ui/TopBar/coloredlogo.png",
 		iconSize = if FFlagTopBarSignalizeMenuOpen then ScaledMENUICONSIZE * (if p1.state.tiltMenuOpen then ConstantsModule1.MenuIconOpenScale else 1) else ScaledMENUICONSIZE * (p1.props.iconScale or 1),
 		useIconScaleAnimation = IsNewTiltIconEnabledModule(),
@@ -410,8 +412,8 @@ function MenuIcon.render(p1)
 			BackgroundTransparency = 1,
 			Size = UDim2.new(0, ScaledTopBarButtonHeight, 1, 0),
 			LayoutOrder = p1.props.layoutOrder,
-			[RoactModule.Change.AbsoluteSize] = v77,
-			[RoactModule.Change.AbsolutePosition] = v77
+			[RoactModule.Change.AbsoluteSize] = v78,
+			[RoactModule.Change.AbsolutePosition] = v78
 		}, {
 			BadgeOver12 = Element2,
 			Background = Element,
@@ -444,10 +446,10 @@ function MenuIcon.render(p1)
 		config1.active = true
 	end
 	return p1:renderWithTooltipCompat(config, config1, function(Callback)
-		-- upvalues: v77 (copy), EnabledFunction (upval), FFlagEnableConsoleExpControls (upval), p1 (copy), ServiceModule (upval), ConstantsModule (upval), RoactModule (upval), IconButtonModule (upval), IsNewTiltIconEnabledModule (upval), Images (upval), FFlagTopBarSignalizeMenuOpen (upval), ScaledMENUICONSIZE (copy), ConstantsModule1 (upval), EnabledResult (upval), FFlagAddUILessMode (upval), FIntAddUILessModeVariant (upval), NoVREnabled (ref), ScaledTopBarButtonHeight (copy), Element2 (copy), Element (copy), Element1 (copy)
-		local function v84(Frame)
-			-- upvalues: v77 (upval), Callback (copy)
-			v77(Frame)
+		-- upvalues: v78 (copy), EnabledFunction (upval), FFlagEnableConsoleExpControls (upval), p1 (copy), ServiceModule (upval), ConstantsModule (upval), RoactModule (upval), IconButtonModule (upval), FFlagLuaAppAddTestIdsForArrow (upval), IsNewTiltIconEnabledModule (upval), Images (upval), FFlagTopBarSignalizeMenuOpen (upval), ScaledMENUICONSIZE (copy), ConstantsModule1 (upval), EnabledResult (upval), FFlagAddUILessMode (upval), FIntAddUILessModeVariant (upval), NoVREnabled (ref), ScaledTopBarButtonHeight (copy), Element2 (copy), Element (copy), Element1 (copy)
+		local function v85(Frame)
+			-- upvalues: v78 (upval), Callback (copy)
+			v78(Frame)
 			Callback(Frame)
 		end
 		
@@ -457,6 +459,7 @@ function MenuIcon.render(p1)
 			local GetResultEntry = ServiceModule:menuList():get()[1]
 			local Text = if GetResultEntry then ConstantsModule.ICON_NAME_PREFIX .. GetResultEntry.id else nil
 			Element3 = RoactModule.createElement(IconButtonModule, {
+				testId = if FFlagLuaAppAddTestIdsForArrow then "core-ui-topbar-menu-icon" else nil,
 				icon = if IsNewTiltIconEnabledModule() then Images["icons/logo/block"] else "rbxasset://textures/ui/TopBar/coloredlogo.png",
 				iconSize = if FFlagTopBarSignalizeMenuOpen then ScaledMENUICONSIZE * (if p1.state.tiltMenuOpen then ConstantsModule1.MenuIconOpenScale else 1) else ScaledMENUICONSIZE * (p1.props.iconScale or 1),
 				useIconScaleAnimation = IsNewTiltIconEnabledModule(),
@@ -484,11 +487,11 @@ function MenuIcon.render(p1)
 			SelectionBehaviorLeft = if EnabledFunction() and FFlagEnableConsoleExpControls then Enum.SelectionBehavior.Stop else nil,
 			SelectionBehaviorUp = if EnabledFunction() and FFlagEnableConsoleExpControls then Enum.SelectionBehavior.Stop else nil,
 			SelectionBehaviorDown = if EnabledFunction() and FFlagEnableConsoleExpControls then Enum.SelectionBehavior.Stop else nil,
-			[RoactModule.Change.AbsoluteSize] = v84,
-			[RoactModule.Change.AbsolutePosition] = v84
+			[RoactModule.Change.AbsoluteSize] = v85,
+			[RoactModule.Change.AbsolutePosition] = v85
 		}, {
 			BadgeOver12 = Element2,
-			Background = if EnabledFunction() and FFlagEnableConsoleExpControls and p1.props.unibarMenuRef and p1.props.unibarMenuRef.current then nil else Element,
+			Background = if EnabledFunction() and (FFlagEnableConsoleExpControls and p1.props.unibarMenuRef and p1.props.unibarMenuRef.current) then nil else Element,
 			IconHitArea = if EnabledFunction() and FFlagEnableConsoleExpControls then Element3 else nil,
 			ShowTopBarListener = Element1
 		})

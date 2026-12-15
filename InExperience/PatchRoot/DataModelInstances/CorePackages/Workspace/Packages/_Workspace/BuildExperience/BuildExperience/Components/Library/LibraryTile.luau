@@ -5,6 +5,7 @@ local ReactModule = require(Parent.React)
 local _ = require(script.Parent.LibraryTypes)
 local ModelViewportModule = require(BuildExperience.Components.Library.ModelViewport)
 local FFlagBuildExperienceLibraryTilePlaybackModule = require(BuildExperience.Flags.FFlagBuildExperienceLibraryTilePlayback)
+local FFlagBuildExperienceLibraryFolderIconModule = require(BuildExperience.Flags.FFlagBuildExperienceLibraryFolderIcon)
 local Image = FoundationModule.Image
 local Icon = FoundationModule.Icon
 local IconButton = FoundationModule.IconButton
@@ -16,15 +17,16 @@ local IconSize = FoundationModule.Enums.IconSize
 local InputSize = FoundationModule.Enums.InputSize
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: FoundationModule (copy), IconName (copy), ReactModule (copy), Image (copy), ModelViewportModule (copy), Icon (copy), IconSize (copy), View (copy), FFlagBuildExperienceLibraryTilePlaybackModule (copy), IconButton (copy), InputSize (copy), ButtonVariant (copy), Text (copy)
+	-- upvalues: FoundationModule (copy), FFlagBuildExperienceLibraryFolderIconModule (copy), IconName (copy), ReactModule (copy), Image (copy), ModelViewportModule (copy), Icon (copy), IconSize (copy), View (copy), FFlagBuildExperienceLibraryTilePlaybackModule (copy), IconButton (copy), InputSize (copy), ButtonVariant (copy), Text (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseScaledValueResult = FoundationModule.Hooks.useScaledValue(136)
 	local UseScaledValueResult1 = FoundationModule.Hooks.useScaledValue(168)
 	local HasOnActivated = Frame.onActivated ~= nil
 	local TileKey = Frame.tileKey or (Frame.itemId or Frame.displayName)
-	local NoFolderPreview: boolean = Frame.isFolder and Frame.folderPreview == nil
-	local Model = if Frame.folderPreview == nil then Frame.model else Frame.folderPreview.model
-	local Thumbnail = if Frame.folderPreview == nil then Frame.thumbnail else Frame.folderPreview.image
+	local FolderPreview = if FFlagBuildExperienceLibraryFolderIconModule and Frame.isFolder then nil else Frame.folderPreview
+	local NoFolderPreview: boolean = Frame.isFolder and FolderPreview == nil
+	local Model = if FolderPreview == nil then Frame.model else FolderPreview.model
+	local Thumbnail = if FolderPreview == nil then Frame.thumbnail else FolderPreview.image
 	local Folder = if NoFolderPreview then IconName.Folder elseif Frame.itemKind == "Sound" then IconName.Speaker elseif Frame.itemKind == "Image" then IconName.Image else IconName.TwoStackedSquares
 	local Element = if Frame.itemKind == "Image" and Thumbnail ~= nil then ReactModule.createElement(Image, {
 		tag = "size-full",

@@ -114,14 +114,14 @@ end
 
 return function(ConversationMessageStore, ConversationMessageListStore)
 	-- upvalues: SignalsModule (copy), MessageType (copy), FFlagAppChatGroupedVariantNeighbourIdsModule (copy), computeGroupedVariant (copy), GroupedMessageVariant (copy)
-	local t = {}
+	local Tbl = {}
 	
 	return {
 		conversationMessageStore = ConversationMessageStore,
 		conversationMessageListStore = ConversationMessageListStore,
 		getGroupedVariant = function(Key, Key1)
-			-- upvalues: t (copy), SignalsModule (upval), ConversationMessageStore (copy), MessageType (upval), FFlagAppChatGroupedVariantNeighbourIdsModule (upval), ConversationMessageListStore (copy), computeGroupedVariant (upval), GroupedMessageVariant (upval)
-			local Entry = t[Key1]
+			-- upvalues: Tbl (copy), SignalsModule (upval), ConversationMessageStore (copy), MessageType (upval), FFlagAppChatGroupedVariantNeighbourIdsModule (upval), ConversationMessageListStore (copy), computeGroupedVariant (upval), GroupedMessageVariant (upval)
+			local Entry = Tbl[Key1]
 			
 			if Entry then
 				local Entry1 = Entry[Key]
@@ -131,7 +131,7 @@ return function(ConversationMessageStore, ConversationMessageListStore)
 				end
 			else
 				Entry = {}
-				t[Key1] = Entry
+				Tbl[Key1] = Entry
 			end
 			local Computed = SignalsModule.createComputed(function(p1)
 				-- upvalues: ConversationMessageStore (upval), Key (copy), MessageType (upval), FFlagAppChatGroupedVariantNeighbourIdsModule (upval), ConversationMessageListStore (upval), Key1 (copy), computeGroupedVariant (upval), GroupedMessageVariant (upval)
@@ -160,8 +160,12 @@ return function(ConversationMessageStore, ConversationMessageListStore)
 			return Computed
 		end,
 		evictConversation = function(Key)
-			-- upvalues: t (copy)
-			t[Key] = nil
+			-- upvalues: Tbl (copy)
+			Tbl[Key] = nil
+		end,
+		evictAll = function()
+			-- upvalues: Tbl (copy)
+			table.clear(Tbl)
 		end
 	}
 end

@@ -6,8 +6,6 @@ local InterventionAnalytics = require(Parent.InterventionShared).InterventionAna
 local InterventionTreatmentShownSignal = require(Parent.InterventionShared).Signals.interventionTreatmentShownSignal
 local PartyChatTimeoutReceivedSignal = require(Parent.InterventionShared).Signals.partyChatTimeoutReceivedSignal
 local ShowFeatureRestrictionFromRealtimeModule = require(Parent.UniversalFeatureRestrictions.showFeatureRestrictionFromRealtime)
-local FFlagAppChatReactiveFeatureRestrictions = require(Parent.SharedFlags).FFlagAppChatReactiveFeatureRestrictions
-local FFlagAppChatUniversalFeatureRestriction = require(Parent.SharedFlags).FFlagAppChatUniversalFeatureRestriction
 local _ = require(InExperienceIntervention.Utils.Types)
 
 local function onPartyChatNudgeUFRAppeal() end
@@ -29,31 +27,20 @@ return {
 		return p1.type == Constants.NotificationDialogType.Nudge and p1.modalType == Constants.NotificationModalType.Dialog and p1.abuseVector == Constants.AbuseVectorType.PartyChat
 	end,
 	shouldTriggerBehavioralTreatment = function(p1): boolean
-		-- upvalues: FFlagAppChatReactiveFeatureRestrictions (copy), Constants (copy)
-		return FFlagAppChatReactiveFeatureRestrictions and (p1.type == Constants.NotificationDialogType.Nudge and (p1.modalType == Constants.NotificationModalType.Dialog and p1.abuseVector == Constants.AbuseVectorType.PartyChat) and p1.acknowledgeable == true)
+		-- upvalues: Constants (copy)
+		return p1.type == Constants.NotificationDialogType.Nudge and (p1.modalType == Constants.NotificationModalType.Dialog and p1.abuseVector == Constants.AbuseVectorType.PartyChat) and p1.acknowledgeable == true
 	end,
 	shouldTriggerEventReceived = function(p1): boolean
 		-- upvalues: Constants (copy)
 		return p1.type == Constants.NotificationDialogType.Nudge and p1.modalType == Constants.NotificationModalType.Dialog and p1.abuseVector == Constants.AbuseVectorType.PartyChat
 	end,
-	onTriggerVisualTreatment = function(Callback: (any) -> (), Detail)
-		-- upvalues: FFlagAppChatUniversalFeatureRestriction (copy), ShowFeatureRestrictionFromRealtimeModule (copy), AbuseVectorModule (copy), onPartyChatNudgeUFRAppeal (copy), onPartyChatNudgeUFRShown (copy), FFlagAppChatReactiveFeatureRestrictions (copy), onPartyChatNudgeAcknowledgementSuccess (copy), Constants (copy)
-		if FFlagAppChatUniversalFeatureRestriction then
-			ShowFeatureRestrictionFromRealtimeModule(AbuseVectorModule.PartyChat, Detail, {
-				onAppeal = onPartyChatNudgeUFRAppeal,
-				onShown = onPartyChatNudgeUFRShown,
-				onAcknowledgementSuccess = if FFlagAppChatReactiveFeatureRestrictions then onPartyChatNudgeAcknowledgementSuccess else nil
-			})
-			
-			return
-		else
-			Callback({
-				isShown = true,
-				type = Constants.UIStateActions.ToggleNotificationDialog,
-				treatmentType = Constants.TreatmentType.PartyChatNudgeDialog,
-				detail = Detail
-			})
-		end
+	onTriggerVisualTreatment = function(_, p1)
+		-- upvalues: ShowFeatureRestrictionFromRealtimeModule (copy), AbuseVectorModule (copy), onPartyChatNudgeUFRAppeal (copy), onPartyChatNudgeUFRShown (copy), onPartyChatNudgeAcknowledgementSuccess (copy)
+		ShowFeatureRestrictionFromRealtimeModule(AbuseVectorModule.PartyChat, p1, {
+			onAppeal = onPartyChatNudgeUFRAppeal,
+			onShown = onPartyChatNudgeUFRShown,
+			onAcknowledgementSuccess = onPartyChatNudgeAcknowledgementSuccess
+		})
 	end,
 	onTriggerBehavioralTreatment = function(_)
 		-- upvalues: PartyChatTimeoutReceivedSignal (copy)

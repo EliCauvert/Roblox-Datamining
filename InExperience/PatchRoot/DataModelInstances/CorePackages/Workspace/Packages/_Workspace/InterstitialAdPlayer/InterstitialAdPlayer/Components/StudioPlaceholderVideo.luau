@@ -1,19 +1,28 @@
-﻿local Parent = script:FindFirstAncestor("InterstitialAdPlayer").Parent
+﻿local InterstitialAdPlayer = script:FindFirstAncestor("InterstitialAdPlayer")
+local Parent = InterstitialAdPlayer.Parent
 local VideoPlayerModule = require(Parent.VideoPlayer)
 local FoundationModule = require(Parent.Foundation)
+local LocalizationModule = require(Parent.Localization)
 local ReactModule = require(Parent.React)
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local UseTokensFunction = FoundationModule.Hooks.useTokens
+local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local FFlagLuaAppLocalizeStudioPrerollAdModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppLocalizeStudioPrerollAd)
 
 return {
 	create = function(Signal, p1: number)
-		-- upvalues: UseTokensFunction (copy), ReactModule (copy), VideoPlayerModule (copy), View (copy), Text (copy)
+		-- upvalues: UseTokensFunction (copy), FFlagLuaAppLocalizeStudioPrerollAdModule (copy), UseLocalizationFunction (copy), ReactModule (copy), VideoPlayerModule (copy), View (copy), Text (copy)
 		local Rounded = math.round(p1 * 1000)
 		
 		return function(Current)
-			-- upvalues: UseTokensFunction (upval), ReactModule (upval), VideoPlayerModule (upval), Rounded (copy), Signal (copy), p1 (copy), View (upval), Text (upval)
+			-- upvalues: UseTokensFunction (upval), FFlagLuaAppLocalizeStudioPrerollAdModule (upval), UseLocalizationFunction (upval), ReactModule (upval), VideoPlayerModule (upval), Rounded (copy), Signal (copy), p1 (copy), View (upval), Text (upval)
 			local UseTokensResult = UseTokensFunction()
+			local UseLocalizationResult = if FFlagLuaAppLocalizeStudioPrerollAdModule then UseLocalizationFunction({
+				Top = "CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder",
+				Middle = "CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint",
+				Bottom = "CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderToggle"
+			}) else nil
 			local UseRefResult = ReactModule.useRef(Current)
 			UseRefResult.current = Current
 			local UseRefResult1 = ReactModule.useRef(0)
@@ -90,18 +99,18 @@ return {
 				}, {
 					TopLabel = ReactModule.createElement(Text, {
 						LayoutOrder = 1,
-						Text = "A video ad would play here",
-						tag = "size-full-0 auto-y text-heading-medium text-wrap text-align-x-center content-emphasis"
+						tag = "size-full-0 auto-y text-heading-medium text-wrap text-align-x-center content-emphasis",
+						Text = if FFlagLuaAppLocalizeStudioPrerollAdModule then UseLocalizationResult.Top else "A video ad would play here"
 					}),
 					MiddleLabel = ReactModule.createElement(Text, {
 						LayoutOrder = 2,
-						Text = "Your game loads behind this ad. Make sure join-time moments start after the ad ends",
-						tag = "size-full-0 auto-y text-body-large text-wrap text-align-x-center content-default"
+						tag = "size-full-0 auto-y text-body-large text-wrap text-align-x-center content-default",
+						Text = if FFlagLuaAppLocalizeStudioPrerollAdModule then UseLocalizationResult.Middle else "Your game loads behind this ad. Make sure join-time moments start after the ad ends"
 					}),
 					BottomLabel = ReactModule.createElement(Text, {
 						LayoutOrder = 3,
-						Text = "Turn this on or off in Player Emulator.",
-						tag = "size-full-0 auto-y text-body-large text-wrap text-align-x-center content-default"
+						tag = "size-full-0 auto-y text-body-large text-wrap text-align-x-center content-default",
+						Text = if FFlagLuaAppLocalizeStudioPrerollAdModule then UseLocalizationResult.Bottom else "Turn this on or off in Player Emulator."
 					})
 				})
 			})

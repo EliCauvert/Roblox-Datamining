@@ -6,7 +6,6 @@ local ProfileInsightsModelModule = require(script.Parent.ProfileInsightsModel)
 local HttpService = game:GetService("HttpService")
 local ProfileInsightsStoreHttpTimeout = game:DefineFastInt("ProfileInsightsStoreHttpTimeout", 1500)
 local FFlagAddFriendsPageTrustedFriendRequestSection = require(Parent.SharedFlags).FFlagAddFriendsPageTrustedFriendRequestSection
-local FFlagProfileInsightsSkipFetchNoCacheEntry = require(Parent.SharedFlags).FFlagProfileInsightsSkipFetchNoCacheEntry
 local FFlagUserSearchClassmatesInsight = require(Parent.SharedFlags).FFlagUserSearchClassmatesInsight
 local UrlBuilderModule = require(Parent.UrlBuilder)
 local Url = UrlBuilderModule.UrlBuilder.new({
@@ -38,7 +37,7 @@ local function makeHttpCall(UserIds, Count, RankingStrategy, Callback)
 		local v2 = false
 		
 		if p2 and p2.Body then
-			v2, v12 = pcall(function()
+			v2, v11 = pcall(function()
 				-- upvalues: HttpService (upval), p2 (copy)
 				return HttpService:JSONDecode(p2.Body)
 			end)
@@ -52,7 +51,7 @@ local function _(Status, Data)
 end
 
 return CreateComputedFunction(function(_)
-	-- upvalues: ProfileInsightsModelModule (copy), CreateSignalFunction (copy), FFlagProfileInsightsSkipFetchNoCacheEntry (copy), FFlagAddFriendsPageTrustedFriendRequestSection (copy), makeHttpCall (copy), HttpService (copy)
+	-- upvalues: ProfileInsightsModelModule (copy), CreateSignalFunction (copy), FFlagAddFriendsPageTrustedFriendRequestSection (copy), makeHttpCall (copy), HttpService (copy)
 	local ProfileInsightsSignalLists = {}
 	local ProfileInsightsSignalLists1 = {}
 	local ProfileInsightsSignalList = ProfileInsightsModelModule.createProfileInsightsSignalList()
@@ -89,7 +88,7 @@ return CreateComputedFunction(function(_)
 	
 	return {
 		getProfileInsightsByUserId = function(p1)
-			-- upvalues: CreateSignalFunction (upval), FFlagProfileInsightsSkipFetchNoCacheEntry (upval), FFlagAddFriendsPageTrustedFriendRequestSection (upval), ProfileInsightsSignalLists (copy), ProfileInsightsSignalList (copy), ProfileInsightsModelModule (upval), makeHttpCall (upval)
+			-- upvalues: CreateSignalFunction (upval), FFlagAddFriendsPageTrustedFriendRequestSection (upval), ProfileInsightsSignalLists (copy), ProfileInsightsSignalList (copy), ProfileInsightsModelModule (upval), makeHttpCall (upval)
 			local UserIds = p1.userIds
 			local Count = p1.count
 			local RankingStrategy = p1.rankingStrategy
@@ -99,7 +98,7 @@ return CreateComputedFunction(function(_)
 			end
 			local Text = table.concat(UserIds, ",") .. tostring(Count) .. tostring(RankingStrategy)
 			
-			if FFlagProfileInsightsSkipFetchNoCacheEntry and FFlagAddFriendsPageTrustedFriendRequestSection and p1.skipFetch and not ProfileInsightsSignalLists[Text] then
+			if FFlagAddFriendsPageTrustedFriendRequestSection and p1.skipFetch and not ProfileInsightsSignalLists[Text] then
 				return CreateSignalFunction({ status = "success", data = ProfileInsightsSignalList })
 			end
 			if ProfileInsightsSignalLists[Text] and not p1.forceFetch then

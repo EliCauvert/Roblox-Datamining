@@ -109,6 +109,8 @@ end
 local FFlagConnectionParentalApprovalLeaveOnly = require(CorePackages.Workspace.Packages.SharedFlags).FFlagConnectionParentalApprovalLeaveOnly
 local FFlagConnectionUpsellAnalytics = require(CorePackages.Workspace.Packages.SharedFlags).FFlagConnectionUpsellAnalytics
 local FFlagPioneerDeferPlayabilityDenialsToJoin = require(CorePackages.Workspace.Packages.SharedFlags).FFlagPioneerDeferPlayabilityDenialsToJoin
+local FFlagPioneerLeaveLogsOut = require(CorePackages.Workspace.Packages.SharedFlags).FFlagPioneerLeaveLogsOut
+local IsPioneerLaunch = game:DefineFastFlag("PioneerDisconnectReturnsToSignIn", false) and (FFlagPioneerLeaveLogsOut and IsPioneerLaunchFunction())
 local ExperienceService = if FFlagPioneerDeferPlayabilityDenialsToJoin then require(CorePackages.Workspace.Packages.ExperienceService).ExperienceService else nil
 local FFlagErrorPromptUseLeaveGameHelper1 = FFlagErrorPromptUseLeaveGameHelper or IsPioneerLaunchFunction()
 local LeaveGameModule = if FFlagErrorPromptUseLeaveGameHelper1 then require(RobloxGui.Modules.Settings.leaveGame) else nil
@@ -184,7 +186,7 @@ if ConnectionEnableAutoReconnect then
 end
 local NONE = config3.NONE
 local OK = Enum.ConnectionError.OK
-local config4 = {
+local config5 = {
 	[config3.RECONNECT_PLACELAUNCH] = "Join Error",
 	[config3.RECONNECT_DISABLED_PLACELAUNCH] = "Join Error",
 	[config3.RECONNECT_DISCONNECT] = "Disconnected",
@@ -200,9 +202,9 @@ local config4 = {
 }
 
 if ConnectionEnableAutoReconnect then
-	config4[config3.AUTO_RECONNECTING] = "Disconnected"
+	config5[config3.AUTO_RECONNECTING] = "Disconnected"
 end
-local config1 = {
+local config6 = {
 	[config3.RECONNECT_PLACELAUNCH] = "InGame.ConnectionError.Title.JoinError",
 	[config3.RECONNECT_DISABLED_PLACELAUNCH] = "InGame.ConnectionError.Title.JoinError",
 	[config3.RECONNECT_DISCONNECT] = "InGame.ConnectionError.Title.Disconnected",
@@ -218,7 +220,7 @@ local config1 = {
 }
 
 if ConnectionEnableAutoReconnect then
-	config1[config3.AUTO_RECONNECTING] = "InGame.ConnectionError.Title.Disconnected"
+	config6[config3.AUTO_RECONNECTING] = "InGame.ConnectionError.Title.Disconnected"
 end
 local v4 = CreateFunction("Frame")({
 	Name = "promptOverlay",
@@ -292,7 +294,7 @@ end
 local Flag1 = nil
 
 local function Callback1()
-	-- upvalues: NONE (ref), config3 (copy), TelemetryService (copy), config (copy), RbxAnalyticsService (copy), Default (ref), FFlagConnectionRelaunchBuildPlaytest (copy), PlaytestReconnectModule (ref), TeleportService (copy), FFlagCoreScriptShowTeleportPromptModule (copy), RefactorReconnectUnblockTeleport (copy), GuiService (copy)
+	-- upvalues: NONE (ref), config3 (copy), TelemetryService (copy), config (copy), IsPioneerLaunch (copy), Flag1 (ref), RbxAnalyticsService (copy), Default (ref), FFlagConnectionRelaunchBuildPlaytest (copy), PlaytestReconnectModule (ref), TeleportService (copy), FFlagCoreScriptShowTeleportPromptModule (copy), RefactorReconnectUnblockTeleport (copy), GuiService (copy)
 	local _ = tick()
 	
 	if NONE == config3.IS_RECONNECTING then
@@ -302,6 +304,7 @@ local function Callback1()
 		
 		return
 	end
+	if IsPioneerLaunch and Flag1 then return end
 	TelemetryService:LogCounter(config, { customFields = { selectedItem = "ReconnectInitiated" } }, 1)
 	RbxAnalyticsService:ReportCounter("ReconnectPrompt-ReconnectActivated")
 	NONE = config3.IS_RECONNECTING
@@ -329,7 +332,7 @@ local function Callback1()
 	end
 end
 
-local function v94()
+local function v107()
 	-- upvalues: NONE (ref), config3 (copy), TelemetryService (copy), config (copy), FFlagPioneerDeferPlayabilityDenialsToJoin (copy), IsPioneerLaunchFunction (copy), Flag1 (ref), ExperienceService (copy), PioneerUtilsModule (copy), Default (ref), GuiService (copy), TeleportService (copy)
 	if NONE == config3.IS_RECONNECTING then
 		TelemetryService:LogCounter(config, {
@@ -366,27 +369,6 @@ local function v94()
 	end
 end
 
-local function Callback2()
-	-- upvalues: TelemetryService (copy), config (copy), FFlagErrorPromptUseLeaveGameHelper1 (copy), LeaveGameModule (ref), IsPioneerLaunchFunction (copy), Players (copy), GuiService (copy), RunService (copy)
-	TelemetryService:LogCounter(config, { customFields = { selectedItem = "LeaveInitiated" } }, 1)
-	
-	if FFlagErrorPromptUseLeaveGameHelper1 then
-		LeaveGameModule(false, {
-			inhibitAppRating = true,
-			telemetryContext = "ErrorPrompt",
-			shouldNativeExit = IsPioneerLaunchFunction(),
-			skipSessionTelemetry = Players.LocalPlayer == nil
-		})
-		
-		return
-	else
-		GuiService.SelectedCoreObject = nil
-		RunService.RenderStepped:wait()
-		RunService.RenderStepped:wait()
-		game:Shutdown()
-	end
-end
-
 local function returnToPioneerSignIn()
 	-- upvalues: Flag1 (ref), TelemetryService (copy), config (copy), LeaveGameModule (ref), PioneerUtilsModule (copy), Players (copy)
 	if not Flag1 then
@@ -406,12 +388,38 @@ local function returnToPioneerSignIn()
 	end
 end
 
+local function Callback2()
+	-- upvalues: IsPioneerLaunch (copy), returnToPioneerSignIn (copy), TelemetryService (copy), config (copy), FFlagErrorPromptUseLeaveGameHelper1 (copy), LeaveGameModule (ref), IsPioneerLaunchFunction (copy), Players (copy), GuiService (copy), RunService (copy)
+	if IsPioneerLaunch then
+		returnToPioneerSignIn()
+		
+		return
+	end
+	TelemetryService:LogCounter(config, { customFields = { selectedItem = "LeaveInitiated" } }, 1)
+	
+	if FFlagErrorPromptUseLeaveGameHelper1 then
+		LeaveGameModule(false, {
+			inhibitAppRating = true,
+			telemetryContext = "ErrorPrompt",
+			shouldNativeExit = IsPioneerLaunchFunction(),
+			skipSessionTelemetry = Players.LocalPlayer == nil
+		})
+		
+		return
+	else
+		GuiService.SelectedCoreObject = nil
+		RunService.RenderStepped:wait()
+		RunService.RenderStepped:wait()
+		game:Shutdown()
+	end
+end
+
 local function Callback3()
 	-- upvalues: GuiService (copy)
 	GuiService:ClearError()
 end
 
-local config6 = {
+local config7 = {
 	active = false,
 	attempt = 0,
 	pendingThread = nil,
@@ -436,20 +444,20 @@ local _ = function(p1, p2)
 end
 
 local function renderAutoReconnectPrompt()
-	-- upvalues: Default (ref), NONE (ref), config3 (copy), config6 (copy), translateString (copy), GetFFlagDisplayChannelNameOnErrorPromptModule (copy)
+	-- upvalues: Default (ref), NONE (ref), config3 (copy), config7 (copy), translateString (copy), GetFFlagDisplayChannelNameOnErrorPromptModule (copy)
 	if not Default then return end
 	if NONE ~= config3.AUTO_RECONNECTING and NONE ~= config3.IS_RECONNECTING then return end
-	local Largest: number = if NONE == config3.IS_RECONNECTING then -1 else math.max(0, (math.ceil(config6.nextAttemptAt - tick())))
+	local Largest: number = if NONE == config3.IS_RECONNECTING then -1 else math.max(0, (math.ceil(config7.nextAttemptAt - tick())))
 	
-	if Largest == config6.lastRemaining then return end
-	config6.lastRemaining = Largest
-	local Attempt = config6.attempt
+	if Largest == config7.lastRemaining then return end
+	config7.lastRemaining = Largest
+	local Attempt = config7.attempt
 	local InGameConnectionErrorReconnectingAttempt = if Largest <= 0 then translateString("InGame.ConnectionError.ReconnectingAttempt", { RBX_ATTEMPT = Attempt }) elseif Largest == 1 then translateString("InGame.ConnectionError.ReconnectingAttemptInSecond", { RBX_ATTEMPT = Attempt }) else translateString("InGame.ConnectionError.ReconnectingAttemptInSeconds", { RBX_ATTEMPT = Attempt, RBX_SECONDS = Largest })
-	local Text = if config6.baseMessage and config6.baseMessage ~= "" then config6.baseMessage .. "\n" .. InGameConnectionErrorReconnectingAttempt else InGameConnectionErrorReconnectingAttempt
+	local Text = if config7.baseMessage and config7.baseMessage ~= "" then config7.baseMessage .. "\n" .. InGameConnectionErrorReconnectingAttempt else InGameConnectionErrorReconnectingAttempt
 	
-	if Text == config6.lastRenderedText then return end
-	config6.lastRenderedText = Text
-	local ErrorCode = config6.errorCode
+	if Text == config7.lastRenderedText then return end
+	config7.lastRenderedText = Text
+	local ErrorCode = config7.errorCode
 	
 	if not Default then return end
 	if GetFFlagDisplayChannelNameOnErrorPromptModule() then
@@ -462,15 +470,15 @@ local function renderAutoReconnectPrompt()
 end
 
 local _ = function()
-	-- upvalues: config6 (copy), renderAutoReconnectPrompt (copy)
-	if not config6.tickerThread then
-		config6.tickerThread = task.spawn(function()
-			-- upvalues: config6 (upval), renderAutoReconnectPrompt (upval)
-			while config6.active do
+	-- upvalues: config7 (copy), renderAutoReconnectPrompt (copy)
+	if not config7.tickerThread then
+		config7.tickerThread = task.spawn(function()
+			-- upvalues: config7 (upval), renderAutoReconnectPrompt (upval)
+			while config7.active do
 				task.wait(0.25)
 				renderAutoReconnectPrompt()
 			end
-			config6.tickerThread = nil
+			config7.tickerThread = nil
 		end)
 		
 		return
@@ -478,22 +486,22 @@ local _ = function()
 end
 
 local _ = function()
-	-- upvalues: config6 (copy)
-	config6.active = false
-	config6.attempt = 0
-	config6.nextAttemptAt = 0
-	config6.errorCode = nil
-	config6.baseMessage = nil
-	config6.lastRenderedText = nil
-	config6.lastRemaining = nil
+	-- upvalues: config7 (copy)
+	config7.active = false
+	config7.attempt = 0
+	config7.nextAttemptAt = 0
+	config7.errorCode = nil
+	config7.baseMessage = nil
+	config7.lastRenderedText = nil
+	config7.lastRemaining = nil
 	
-	if config6.pendingThread then
-		task.cancel(config6.pendingThread)
-		config6.pendingThread = nil
+	if config7.pendingThread then
+		task.cancel(config7.pendingThread)
+		config7.pendingThread = nil
 	end
-	if config6.tickerThread then
-		task.cancel(config6.tickerThread)
-		config6.tickerThread = nil
+	if config7.tickerThread then
+		task.cancel(config7.tickerThread)
+		config7.tickerThread = nil
 	end
 end
 
@@ -502,11 +510,12 @@ local _ = function(p1: number): string
 end
 
 local function fireAutoReconnect()
-	-- upvalues: config6 (copy), NONE (ref), config3 (copy), TelemetryService (copy), config (copy), renderAutoReconnectPrompt (copy), Default (ref), TeleportService (copy), FFlagCoreScriptShowTeleportPromptModule (copy), RefactorReconnectUnblockTeleport (copy), GuiService (copy)
-	config6.pendingThread = nil
+	-- upvalues: config7 (copy), NONE (ref), config3 (copy), IsPioneerLaunch (copy), Flag1 (ref), TelemetryService (copy), config (copy), renderAutoReconnectPrompt (copy), Default (ref), TeleportService (copy), FFlagCoreScriptShowTeleportPromptModule (copy), RefactorReconnectUnblockTeleport (copy), GuiService (copy)
+	config7.pendingThread = nil
 	
 	if NONE == config3.IS_RECONNECTING then return end
-	local Attempt: number = config6.attempt
+	if IsPioneerLaunch and Flag1 then return end
+	local Attempt: number = config7.attempt
 	TelemetryService:LogCounter(config, {
 		customFields = {
 			selectedItem = "AutoReconnectAttempt",
@@ -532,43 +541,43 @@ local function fireAutoReconnect()
 end
 
 local function scheduleAutoReconnect()
-	-- upvalues: config6 (copy), ConnectionAutoReconnectFirstDelayMs (copy), ConnectionAutoReconnectBaseDelayMs (copy), ConnectionAutoReconnectMaxDelayMs (copy), ConnectionAutoReconnectJitterMs (copy), _Random (ref), TelemetryService (copy), config (copy), renderAutoReconnectPrompt (copy), fireAutoReconnect (copy)
-	config6.active = true
+	-- upvalues: config7 (copy), ConnectionAutoReconnectFirstDelayMs (copy), ConnectionAutoReconnectBaseDelayMs (copy), ConnectionAutoReconnectMaxDelayMs (copy), ConnectionAutoReconnectJitterMs (copy), _Random (ref), TelemetryService (copy), config (copy), renderAutoReconnectPrompt (copy), fireAutoReconnect (copy)
+	config7.active = true
 	
-	if config6.pendingThread then
-		task.cancel(config6.pendingThread)
-		config6.pendingThread = nil
+	if config7.pendingThread then
+		task.cancel(config7.pendingThread)
+		config7.pendingThread = nil
 	end
-	config6.attempt += 1
-	local Attempt: number = config6.attempt
+	config7.attempt += 1
+	local Attempt: number = config7.attempt
 	local ConnectionAutoReconnectFirstDelayMs1 = if Attempt <= 1 then ConnectionAutoReconnectFirstDelayMs elseif Attempt == 2 then ConnectionAutoReconnectBaseDelayMs else math.min(ConnectionAutoReconnectBaseDelayMs * 2 ^ (Attempt - 2), ConnectionAutoReconnectMaxDelayMs)
 	
 	if ConnectionAutoReconnectJitterMs > 0 then
 		ConnectionAutoReconnectFirstDelayMs1 += _Random:NextInteger(0, ConnectionAutoReconnectJitterMs)
 	end
 	local Delay = ConnectionAutoReconnectFirstDelayMs1 / 1000
-	config6.nextAttemptAt = tick() + Delay
-	config6.lastRenderedText = nil
-	config6.lastRemaining = nil
+	config7.nextAttemptAt = tick() + Delay
+	config7.lastRenderedText = nil
+	config7.lastRemaining = nil
 	TelemetryService:LogCounter(config, {
 		customFields = { selectedItem = "AutoReconnectScheduled" }
 	}, 1)
 	
-	if not config6.tickerThread then
-		config6.tickerThread = task.spawn(function()
-			-- upvalues: config6 (upval), renderAutoReconnectPrompt (upval)
-			while config6.active do
+	if not config7.tickerThread then
+		config7.tickerThread = task.spawn(function()
+			-- upvalues: config7 (upval), renderAutoReconnectPrompt (upval)
+			while config7.active do
 				task.wait(0.25)
 				renderAutoReconnectPrompt()
 			end
-			config6.tickerThread = nil
+			config7.tickerThread = nil
 		end)
 	end
-	config6.pendingThread = task.delay(Delay, fireAutoReconnect)
+	config7.pendingThread = task.delay(Delay, fireAutoReconnect)
 end
 
 local function autoReconnectNowFunction()
-	-- upvalues: NONE (ref), config3 (copy), TelemetryService (copy), config (copy), config6 (copy), fireAutoReconnect (copy)
+	-- upvalues: NONE (ref), config3 (copy), TelemetryService (copy), config (copy), IsPioneerLaunch (copy), Flag1 (ref), config7 (copy), fireAutoReconnect (copy)
 	if NONE == config3.IS_RECONNECTING then
 		TelemetryService:LogCounter(config, {
 			customFields = { selectedItem = "UserClickWhileReconnecting" }
@@ -576,40 +585,41 @@ local function autoReconnectNowFunction()
 		
 		return
 	end
+	if IsPioneerLaunch and Flag1 then return end
 	TelemetryService:LogCounter(config, {
 		customFields = { selectedItem = "AutoReconnectManualNow" }
 	}, 1)
 	
-	if config6.pendingThread then
-		task.cancel(config6.pendingThread)
-		config6.pendingThread = nil
+	if config7.pendingThread then
+		task.cancel(config7.pendingThread)
+		config7.pendingThread = nil
 	end
 	fireAutoReconnect()
 end
 
 local function Callback4()
-	-- upvalues: TelemetryService (copy), config (copy), config6 (copy), Callback2 (copy)
+	-- upvalues: TelemetryService (copy), config (copy), config7 (copy), Callback2 (copy)
 	TelemetryService:LogCounter(config, { customFields = { selectedItem = "AutoReconnectLeave" } }, 1)
-	config6.active = false
-	config6.attempt = 0
-	config6.nextAttemptAt = 0
-	config6.errorCode = nil
-	config6.baseMessage = nil
-	config6.lastRenderedText = nil
-	config6.lastRemaining = nil
+	config7.active = false
+	config7.attempt = 0
+	config7.nextAttemptAt = 0
+	config7.errorCode = nil
+	config7.baseMessage = nil
+	config7.lastRenderedText = nil
+	config7.lastRemaining = nil
 	
-	if config6.pendingThread then
-		task.cancel(config6.pendingThread)
-		config6.pendingThread = nil
+	if config7.pendingThread then
+		task.cancel(config7.pendingThread)
+		config7.pendingThread = nil
 	end
-	if config6.tickerThread then
-		task.cancel(config6.tickerThread)
-		config6.tickerThread = nil
+	if config7.tickerThread then
+		task.cancel(config7.tickerThread)
+		config7.tickerThread = nil
 	end
 	Callback2()
 end
 
-local config7 = {
+local config8 = {
 	[Enum.ConnectionError.IPRecentlyConnected] = true,
 	[Enum.ConnectionError.ConnectionBanned] = true,
 	[Enum.ConnectionError.InvalidPassword] = true,
@@ -645,32 +655,32 @@ local config7 = {
 }
 
 if CoreGuiOverflowDetectionEngineFeature then
-	config7[Enum.ConnectionError.DisconnectClientFailure] = true
+	config8[Enum.ConnectionError.DisconnectClientFailure] = true
 end
 if ShowScreentimeLockoutKickMessage then
-	config7[Enum.ConnectionError.ScreentimeLockoutKick] = true
+	config8[Enum.ConnectionError.ScreentimeLockoutKick] = true
 end
 if AddPlacelaunchDeviceBlock2 then
-	config7[Enum.ConnectionError.PlacelaunchDeviceBlock] = true
+	config8[Enum.ConnectionError.PlacelaunchDeviceBlock] = true
 end
 if AddContextualPlayabilityConnectionErrors then
-	config7[Enum.ConnectionError.PlacelaunchAgeVerificationRequired] = true
-	config7[Enum.ConnectionError.PlacelaunchParentalApprovalRequired] = true
-	config7[Enum.ConnectionError.PlacelaunchCoreGated] = true
+	config8[Enum.ConnectionError.PlacelaunchAgeVerificationRequired] = true
+	config8[Enum.ConnectionError.PlacelaunchParentalApprovalRequired] = true
+	config8[Enum.ConnectionError.PlacelaunchCoreGated] = true
 end
 if AddVipOwnerNotPresentConnectionError and not VipOwnerNotPresentEnableReconnect then
-	config7[Enum.ConnectionError.PlacelaunchVipOwnerNotPresent] = true
+	config8[Enum.ConnectionError.PlacelaunchVipOwnerNotPresent] = true
 end
 local PlacelaunchCollaborationCoreGated = if PlacelaunchCollaborationCoreGatedConnectionErrorEngineFeature then Enum.ConnectionError.PlacelaunchCollaborationCoreGated else nil
 
 if PlacelaunchCollaborationCoreGated then
-	config7[PlacelaunchCollaborationCoreGated] = true
+	config8[PlacelaunchCollaborationCoreGated] = true
 end
 if RAKickLogic2 and Flag then
-	config7[Enum.ConnectionError.DisconnectRemoteAttestationUnsupported] = true
-	config7[Enum.ConnectionError.DisconnectRemoteAttestationGeneralFailure] = true
-	config7[Enum.ConnectionError.DisconnectRemoteAttestationOSOutOfDate] = true
-	config7[Enum.ConnectionError.DisconnectRemoteAttestationBootValidationFailure] = true
+	config8[Enum.ConnectionError.DisconnectRemoteAttestationUnsupported] = true
+	config8[Enum.ConnectionError.DisconnectRemoteAttestationGeneralFailure] = true
+	config8[Enum.ConnectionError.DisconnectRemoteAttestationOSOutOfDate] = true
+	config8[Enum.ConnectionError.DisconnectRemoteAttestationBootValidationFailure] = true
 end
 local t = {}
 
@@ -700,7 +710,7 @@ local config2 = {
 			LocalizationKey = "InGame.CommonUI.Button.Retry",
 			LayoutOrder = 2,
 			Primary = true,
-			Callback = if FFlagPioneerDeferPlayabilityDenialsToJoin and IsPioneerLaunchFunction() then v94 else Callback1
+			Callback = if FFlagPioneerDeferPlayabilityDenialsToJoin and IsPioneerLaunchFunction() then v107 else Callback1
 		},
 		{
 			Text = "Cancel",
@@ -811,7 +821,7 @@ local config2 = {
 			Primary = true,
 			Text = ConnectionAmpUpsellOnLeaveModule.PrimaryButtonText,
 			LocalizationKey = ConnectionAmpUpsellOnLeaveModule.PrimaryButtonLocalizationKey,
-			Callback = ConnectionAmpUpsellOnLeaveModule.createAgeCheckCallback(config, v94, 9)
+			Callback = ConnectionAmpUpsellOnLeaveModule.createAgeCheckCallback(config, v107, 9)
 		}
 	},
 	[config3.RECONNECT_PARENT_APPROVAL_REQUIRED] = {
@@ -826,7 +836,7 @@ local config2 = {
 			Primary = true,
 			Text = ConnectionAmpUpsellOnLeaveModule.PrimaryButtonText,
 			LocalizationKey = ConnectionAmpUpsellOnLeaveModule.PrimaryButtonLocalizationKey,
-			Callback = ConnectionAmpUpsellOnLeaveModule.createParentalApprovalCallback(config, v94, 9)
+			Callback = ConnectionAmpUpsellOnLeaveModule.createParentalApprovalCallback(config, v107, 9)
 		}
 	}
 }
@@ -876,16 +886,16 @@ if ConnectionEnableAutoReconnect then
 	}
 end
 if IsPioneerLaunchFunction() then
-	for _, value in pairs(config2) do
-		for _, value1 in ipairs(value) do
+	for _, value2 in pairs(config2) do
+		for _, value1 in ipairs(value2) do
 			if value1.Callback == Callback2 or value1.Callback == Callback4 then
-				value1.Text = "Quit"
-				value1.LocalizationKey = "Feature.SettingsHub.Label.QuitButton"
+				value1.Text = if IsPioneerLaunch then "Back" else "Quit"
+				value1.LocalizationKey = if IsPioneerLaunch then "CommonUI.Controls.Action.Back" else "Feature.SettingsHub.Label.QuitButton"
 			end
 		end
 	end
 end
-local config5 = {
+local config1 = {
 	[config3.NONE] = function()
 		-- upvalues: RunService (copy), v4 (copy)
 		RunService:SetRobloxGuiFocused(false)
@@ -953,11 +963,11 @@ local config5 = {
 		v4.Transparency = 0.3
 	end
 }
-local Entry = config5[config3.RECONNECT_PLACELAUNCH]
-config5[config3.RECONNECT_AGE_CHECK_REQUIRED] = Entry
-config5[config3.RECONNECT_PARENT_APPROVAL_REQUIRED] = Entry
+local Entry = config1[config3.RECONNECT_PLACELAUNCH]
+config1[config3.RECONNECT_AGE_CHECK_REQUIRED] = Entry
+config1[config3.RECONNECT_PARENT_APPROVAL_REQUIRED] = Entry
 
-config5[config3.RECONNECT_COLLABORATION_CORE_GATED] = function()
+config1[config3.RECONNECT_COLLABORATION_CORE_GATED] = function()
 	-- upvalues: RunService (copy), v4 (copy)
 	RunService:SetRobloxGuiFocused(false)
 	v4.Active = true
@@ -965,10 +975,10 @@ config5[config3.RECONNECT_COLLABORATION_CORE_GATED] = function()
 end
 
 if ConnectionEnableAutoReconnect then
-	config5[config3.AUTO_RECONNECTING] = config5[config3.RECONNECT_DISCONNECT]
+	config1[config3.AUTO_RECONNECTING] = config1[config3.RECONNECT_DISCONNECT]
 end
 local function onEnter(AUTORECONNECTING, IsPlacelaunchErrorsMatch)
-	-- upvalues: Default (ref), DebugEnableErrorStringTesting (copy), ErrorPromptModule (copy), v4 (copy), X (ref), Y (ref), config5 (copy), config4 (copy), config1 (copy), config2 (copy), FFlagPioneerDeferPlayabilityDenialsToJoin (copy), Callback2 (copy), returnToPioneerSignIn (copy)
+	-- upvalues: Default (ref), DebugEnableErrorStringTesting (copy), ErrorPromptModule (copy), v4 (copy), X (ref), Y (ref), config1 (copy), config5 (copy), config6 (copy), config2 (copy), FFlagPioneerDeferPlayabilityDenialsToJoin (copy), Callback2 (copy), returnToPioneerSignIn (copy)
 	if not Default then
 		Default = ErrorPromptModule.new("Default", {
 			MenuIsOpenKey = "ConnectionErrorPrompt",
@@ -977,10 +987,10 @@ local function onEnter(AUTORECONNECTING, IsPlacelaunchErrorsMatch)
 		Default:setParent(v4)
 		Default:resizeWidthAndHeight(X, Y)
 	end
-	if config5[AUTORECONNECTING] then
-		config5[AUTORECONNECTING]()
+	if config1[AUTORECONNECTING] then
+		config1[AUTORECONNECTING]()
 	end
-	Default:setErrorTitle(config4[AUTORECONNECTING], config1[AUTORECONNECTING])
+	Default:setErrorTitle(config5[AUTORECONNECTING], config6[AUTORECONNECTING])
 	local Entry = config2[AUTORECONNECTING]
 	
 	if FFlagPioneerDeferPlayabilityDenialsToJoin and IsPlacelaunchErrorsMatch and Entry then
@@ -1007,7 +1017,7 @@ local _ = function(ISRECONNECTING)
 end
 
 local function stateTransit(ConnectionError, ConnectionError1, NONE)
-	-- upvalues: config3 (copy), ReconnectDisabledFFlag (copy), CurrentTime (ref), NewCurrentTime (ref), v2 (copy), OK (ref), config7 (copy), TelemetryService (copy), config (copy), RbxAnalyticsService (copy), FFlagConnectionRelaunchBuildPlaytest (copy), PlaytestReconnectModule (ref), ConnectionEnableAutoReconnect (copy), t (ref), ConnectionAmpUpsellOnLeaveModule (copy), FFlagConnectionUpsellAnalytics (copy), PlacelaunchCollaborationCoreGated (copy), PotentialClientTimeoutSeconds (copy), config6 (copy), ConnectionAutoReconnectMaxDurationSeconds (copy)
+	-- upvalues: config3 (copy), ReconnectDisabledFFlag (copy), CurrentTime (ref), NewCurrentTime (ref), v2 (copy), OK (ref), config8 (copy), TelemetryService (copy), config (copy), RbxAnalyticsService (copy), FFlagConnectionRelaunchBuildPlaytest (copy), PlaytestReconnectModule (ref), ConnectionEnableAutoReconnect (copy), t (ref), ConnectionAmpUpsellOnLeaveModule (copy), FFlagConnectionUpsellAnalytics (copy), PlacelaunchCollaborationCoreGated (copy), PotentialClientTimeoutSeconds (copy), config7 (copy), ConnectionAutoReconnectMaxDurationSeconds (copy)
 	if ConnectionError1 == Enum.ConnectionError.OK then
 		return config3.NONE
 	end
@@ -1025,7 +1035,7 @@ local function stateTransit(ConnectionError, ConnectionError1, NONE)
 			NewCurrentTime = tick() + v2
 			OK = Enum.ConnectionError.ConnectErrors
 			
-			if config7[ConnectionError1] then
+			if config8[ConnectionError1] then
 				return config3.RECONNECT_DISABLED_CONNECT_FAILURE
 			else
 				TelemetryService:LogCounter(config, { customFields = { selectedItem = "ConnectError" } }, 1)
@@ -1039,7 +1049,7 @@ local function stateTransit(ConnectionError, ConnectionError1, NONE)
 			
 			if ConnectionError1 == Enum.ConnectionError.DisconnectOutOfMemoryKeepPlayingLeave then
 				return config3.OUT_OF_MEMORY_KEEPPLAYING_LEAVE
-			elseif config7[ConnectionError1] then
+			elseif config8[ConnectionError1] then
 				return config3.RECONNECT_DISABLED_DISCONNECT
 			else
 				TelemetryService:LogCounter(config, { customFields = { selectedItem = "Disconnected" } }, 1)
@@ -1078,7 +1088,7 @@ local function stateTransit(ConnectionError, ConnectionError1, NONE)
 					}, 1)
 					
 					return config3.RECONNECT_COLLABORATION_CORE_GATED
-				elseif config7[ConnectionError1] then
+				elseif config8[ConnectionError1] then
 					return config3.RECONNECT_DISABLED_PLACELAUNCH
 				else
 					TelemetryService:LogCounter(config, { customFields = { selectedItem = "PlaceLaunchError" } }, 1)
@@ -1116,7 +1126,7 @@ local function stateTransit(ConnectionError, ConnectionError1, NONE)
 					customFields = { selectedItem = "DisconnectReconnectFailed" }
 				}, 1)
 				
-				if ConnectionEnableAutoReconnect and config6.active then
+				if ConnectionEnableAutoReconnect and config7.active then
 					if ConnectionAutoReconnectMaxDurationSeconds <= 0 or tick() <= CurrentTime + ConnectionAutoReconnectMaxDurationSeconds then
 						return config3.AUTO_RECONNECTING
 					end
@@ -1134,7 +1144,7 @@ local function stateTransit(ConnectionError, ConnectionError1, NONE)
 			end
 		end
 	end
-	return if ConnectionEnableAutoReconnect and NONE == config3.AUTO_RECONNECTING then if ReconnectDisabledFFlag then config3.RECONNECT_DISABLED elseif ConnectionError == Enum.ConnectionError.DisconnectErrors and config7[ConnectionError1] then config3.RECONNECT_DISABLED_DISCONNECT else NONE else NONE
+	return if ConnectionEnableAutoReconnect and NONE == config3.AUTO_RECONNECTING then if ReconnectDisabledFFlag then config3.RECONNECT_DISABLED elseif ConnectionError == Enum.ConnectionError.DisconnectErrors and config8[ConnectionError1] then config3.RECONNECT_DISABLED_DISCONNECT else NONE else NONE
 end
 
 local function getCreatorBanString(p1)
@@ -1185,7 +1195,7 @@ local function getCreatorBanString(p1)
 end
 
 local RemoveRefToMissingLocInConnection = game:DefineFastFlag("RemoveRefToMissingLocInConnection", false)
-local config8 = {
+local config4 = {
 	[Enum.ConnectionError.ConnectErrors] = "InGame.ConnectionError.ConnectErrors",
 	[Enum.ConnectionError.AlreadyConnected] = "InGame.ConnectionError.ConnectionFailedWaitAndTry",
 	[Enum.ConnectionError.NoFreeIncomingConnections] = "InGame.ConnectionError.ConnectionFailedWaitAndTry",
@@ -1271,42 +1281,42 @@ local config8 = {
 }
 
 if ShowScreentimeLockoutKickMessage then
-	config8[Enum.ConnectionError.ScreentimeLockoutKick] = "Feature.Screentime.Content.ScreentimeLimitDialog"
+	config4[Enum.ConnectionError.ScreentimeLockoutKick] = "Feature.Screentime.Content.ScreentimeLimitDialog"
 end
 if AddPlacelaunchDeviceBlock2 then
-	config8[Enum.ConnectionError.PlacelaunchDeviceBlock] = "InGame.ConnectionError.PlacelaunchDeviceBlock"
+	config4[Enum.ConnectionError.PlacelaunchDeviceBlock] = "InGame.ConnectionError.PlacelaunchDeviceBlock"
 end
 if AddContextualPlayabilityConnectionErrors then
-	config8[Enum.ConnectionError.PlacelaunchAgeVerificationRequired] = "InGame.ConnectionError.Description.AgeCheckRequired"
-	config8[Enum.ConnectionError.PlacelaunchParentalApprovalRequired] = "InGame.ConnectionError.Description.ParentalApprovalRequired"
-	config8[Enum.ConnectionError.PlacelaunchCoreGated] = "InGame.ConnectionError.Description.LockedByAge"
+	config4[Enum.ConnectionError.PlacelaunchAgeVerificationRequired] = "InGame.ConnectionError.Description.AgeCheckRequired"
+	config4[Enum.ConnectionError.PlacelaunchParentalApprovalRequired] = "InGame.ConnectionError.Description.ParentalApprovalRequired"
+	config4[Enum.ConnectionError.PlacelaunchCoreGated] = "InGame.ConnectionError.Description.LockedByAge"
 end
 if AddVipOwnerNotPresentConnectionError then
-	config8[Enum.ConnectionError.PlacelaunchVipOwnerNotPresent] = "InGame.ConnectionError.Description.VipOwnerNotPresent"
+	config4[Enum.ConnectionError.PlacelaunchVipOwnerNotPresent] = "InGame.ConnectionError.Description.VipOwnerNotPresent"
 end
 if PlacelaunchCollaborationCoreGated then
-	config8[PlacelaunchCollaborationCoreGated] = "InGame.ConnectionError.Description.CollaborationRequiresTrustedFriends"
+	config4[PlacelaunchCollaborationCoreGated] = "InGame.ConnectionError.Description.CollaborationRequiresTrustedFriends"
 end
 if AddServerOutOfMemoryConnectionError and ConnectionErrorServerOutOfMemoryEngineFeature then
-	config8[Enum.ConnectionError.ServerOutOfMemory] = "InGame.ConnectionError.ServerOutOfMemory"
+	config4[Enum.ConnectionError.ServerOutOfMemory] = "InGame.ConnectionError.ServerOutOfMemory"
 end
 if RAKickLogic2 and Flag then
-	config8[Enum.ConnectionError.DisconnectRemoteAttestationTimeout] = "InGame.ConnectionError.RemoteAttestationTimeout"
-	config8[Enum.ConnectionError.DisconnectRemoteAttestationUnsupported] = "InGame.ConnectionError.RemoteAttestationUnsupported"
-	config8[Enum.ConnectionError.DisconnectRemoteAttestationGeneralFailure] = "InGame.ConnectionError.RemoteAttestationGeneralFailure"
-	config8[Enum.ConnectionError.DisconnectRemoteAttestationOSOutOfDate] = "InGame.ConnectionError.RemoteAttestationOSOutOfDate"
-	config8[Enum.ConnectionError.DisconnectRemoteAttestationBootValidationFailure] = "InGame.ConnectionError.RemoteAttestationBootValidationFailure"
+	config4[Enum.ConnectionError.DisconnectRemoteAttestationTimeout] = "InGame.ConnectionError.RemoteAttestationTimeout"
+	config4[Enum.ConnectionError.DisconnectRemoteAttestationUnsupported] = "InGame.ConnectionError.RemoteAttestationUnsupported"
+	config4[Enum.ConnectionError.DisconnectRemoteAttestationGeneralFailure] = "InGame.ConnectionError.RemoteAttestationGeneralFailure"
+	config4[Enum.ConnectionError.DisconnectRemoteAttestationOSOutOfDate] = "InGame.ConnectionError.RemoteAttestationOSOutOfDate"
+	config4[Enum.ConnectionError.DisconnectRemoteAttestationBootValidationFailure] = "InGame.ConnectionError.RemoteAttestationBootValidationFailure"
 end
 if RbxTransportHandleUniqueErrors and RbxTransportUniqueConnectionErrorsEngineFeature then
-	config8[Enum.ConnectionError.DisconnectTransportIoError] = "InGame.ConnectionError.DisconnectTryAgain"
-	config8[Enum.ConnectionError.DisconnectTransportIoInternetError] = "InGame.ConnectionError.DisconnectConnectionLost"
-	config8[Enum.ConnectionError.DisconnectTransportProtocolError] = "InGame.ConnectionError.DisconnectTryAgain"
-	config8[Enum.ConnectionError.DisconnectTransportNgtcp2Error] = "InGame.ConnectionError.DisconnectTryAgain"
-	config8[Enum.ConnectionError.DisconnectTransportQuicError] = "InGame.ConnectionError.DisconnectTryAgain"
-	config8[Enum.ConnectionError.DisconnectTransportRnaError] = "InGame.ConnectionError.DisconnectTryAgain"
+	config4[Enum.ConnectionError.DisconnectTransportIoError] = "InGame.ConnectionError.DisconnectTryAgain"
+	config4[Enum.ConnectionError.DisconnectTransportIoInternetError] = "InGame.ConnectionError.DisconnectConnectionLost"
+	config4[Enum.ConnectionError.DisconnectTransportProtocolError] = "InGame.ConnectionError.DisconnectTryAgain"
+	config4[Enum.ConnectionError.DisconnectTransportNgtcp2Error] = "InGame.ConnectionError.DisconnectTryAgain"
+	config4[Enum.ConnectionError.DisconnectTransportQuicError] = "InGame.ConnectionError.DisconnectTryAgain"
+	config4[Enum.ConnectionError.DisconnectTransportRnaError] = "InGame.ConnectionError.DisconnectTryAgain"
 end
 local function getErrorString(Text: string, ConnectionError, p1)
-	-- upvalues: translateString (copy), MaxKickMessageLength (copy), config8 (copy), MutedErrorFunction (copy), ShouldMuteUnlocalizedError (copy)
+	-- upvalues: translateString (copy), MaxKickMessageLength (copy), config4 (copy), MutedErrorFunction (copy), ShouldMuteUnlocalizedError (copy)
 	if ConnectionError == Enum.ConnectionError.OK then
 		return ""
 	end
@@ -1321,7 +1331,7 @@ local function getErrorString(Text: string, ConnectionError, p1)
 		
 		return if InGameConnectionErrorDisconnectLuaKickWithMessage == "" then Text else InGameConnectionErrorDisconnectLuaKickWithMessage
 	end
-	local Entry = config8[ConnectionError]
+	local Entry = config4[ConnectionError]
 	
 	if not Entry then
 		MutedErrorFunction("Cannot find localization key for " .. tostring(ConnectionError))
@@ -1333,7 +1343,7 @@ local function getErrorString(Text: string, ConnectionError, p1)
 end
 
 local function updateErrorPrompt(ErrorMessage, ConnectionError, ConnectionError1)
-	-- upvalues: GuiService (copy), BuildRobloxExperienceKickContentModule (copy), translateString (copy), ShowFeatureRestrictionDirectModule (copy), Callback2 (copy), TelemetryService (copy), config (copy), stateTransit (copy), NONE (ref), config3 (copy), Default (ref), onEnter (copy), FFlagPioneerDeferPlayabilityDenialsToJoin (copy), IsPioneerLaunchFunction (copy), ConnectionEnableAutoReconnect (copy), scheduleAutoReconnect (copy), config6 (copy), getCreatorBanString (copy), getErrorString (copy), Result1_1 (copy), renderAutoReconnectPrompt (copy), GetFFlagDisplayChannelNameOnErrorPromptModule (copy)
+	-- upvalues: GuiService (copy), BuildRobloxExperienceKickContentModule (copy), translateString (copy), ShowFeatureRestrictionDirectModule (copy), Callback2 (copy), TelemetryService (copy), config (copy), stateTransit (copy), NONE (ref), config3 (copy), Default (ref), onEnter (copy), FFlagPioneerDeferPlayabilityDenialsToJoin (copy), IsPioneerLaunchFunction (copy), ConnectionEnableAutoReconnect (copy), scheduleAutoReconnect (copy), config7 (copy), getCreatorBanString (copy), getErrorString (copy), Result1_1 (copy), renderAutoReconnectPrompt (copy), GetFFlagDisplayChannelNameOnErrorPromptModule (copy)
 	if ConnectionError == Enum.ConnectionError.DisconnectLuaKick then
 		local ErrorDetails = GuiService:GetErrorDetails()
 		
@@ -1362,21 +1372,21 @@ local function updateErrorPrompt(ErrorMessage, ConnectionError, ConnectionError1
 			if StateTransitResult == config3.AUTO_RECONNECTING then
 				scheduleAutoReconnect()
 			else
-				config6.active = false
-				config6.attempt = 0
-				config6.nextAttemptAt = 0
-				config6.errorCode = nil
-				config6.baseMessage = nil
-				config6.lastRenderedText = nil
-				config6.lastRemaining = nil
+				config7.active = false
+				config7.attempt = 0
+				config7.nextAttemptAt = 0
+				config7.errorCode = nil
+				config7.baseMessage = nil
+				config7.lastRenderedText = nil
+				config7.lastRemaining = nil
 				
-				if config6.pendingThread then
-					task.cancel(config6.pendingThread)
-					config6.pendingThread = nil
+				if config7.pendingThread then
+					task.cancel(config7.pendingThread)
+					config7.pendingThread = nil
 				end
-				if config6.tickerThread then
-					task.cancel(config6.tickerThread)
-					config6.tickerThread = nil
+				if config7.tickerThread then
+					task.cancel(config7.tickerThread)
+					config7.tickerThread = nil
 				end
 			end
 		end
@@ -1398,9 +1408,9 @@ local function updateErrorPrompt(ErrorMessage, ConnectionError, ConnectionError1
 		CreatorBanString = Result1_1
 	end
 	if ConnectionEnableAutoReconnect and NONE == config3.AUTO_RECONNECTING then
-		if config6.baseMessage == nil then
-			config6.baseMessage = CreatorBanString
-			config6.errorCode = ConnectionError
+		if config7.baseMessage == nil then
+			config7.baseMessage = CreatorBanString
+			config7.errorCode = ConnectionError
 		end
 		renderAutoReconnectPrompt()
 		
@@ -1436,27 +1446,27 @@ updateErrorPrompt(GuiService:GetErrorMessage(), GuiService:GetErrorCode(), (GuiS
 GuiService.ErrorMessageChanged:connect(onErrorMessageChanged)
 
 if DebugEnableErrorStringTesting then
-	for i, value2 in pairs((require(RobloxGui.Modules.ErrorTestSets))) do
-		for _, value3 in pairs(value2) do
+	for i, value in pairs((require(RobloxGui.Modules.ErrorTestSets))) do
+		for _, value3 in pairs(value) do
 			updateErrorPrompt("Should show localized strings, please file a jira ticket for missing translation.", value3, i)
 			wait(2)
 			
 			if ConnectionEnableAutoReconnect then
-				config6.active = false
-				config6.attempt = 0
-				config6.nextAttemptAt = 0
-				config6.errorCode = nil
-				config6.baseMessage = nil
-				config6.lastRenderedText = nil
-				config6.lastRemaining = nil
+				config7.active = false
+				config7.attempt = 0
+				config7.nextAttemptAt = 0
+				config7.errorCode = nil
+				config7.baseMessage = nil
+				config7.lastRenderedText = nil
+				config7.lastRemaining = nil
 				
-				if config6.pendingThread then
-					task.cancel(config6.pendingThread)
-					config6.pendingThread = nil
+				if config7.pendingThread then
+					task.cancel(config7.pendingThread)
+					config7.pendingThread = nil
 				end
-				if config6.tickerThread then
-					task.cancel(config6.tickerThread)
-					config6.tickerThread = nil
+				if config7.tickerThread then
+					task.cancel(config7.tickerThread)
+					config7.tickerThread = nil
 				end
 			end
 			NONE = config3.NONE

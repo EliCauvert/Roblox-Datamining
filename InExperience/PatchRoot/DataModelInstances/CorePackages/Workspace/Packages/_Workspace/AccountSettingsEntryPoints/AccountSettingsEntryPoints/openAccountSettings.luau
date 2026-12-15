@@ -5,9 +5,11 @@ local AppCommonLibModule = require(Parent1.AppCommonLib)
 local IsTenFootInterface = AppCommonLibModule.isTenFootInterface
 local IsVRAppBuild = AppCommonLibModule.IsVRAppBuild
 local GetFFlagAccountSettingsEntryPointsXRLeaveConfirmation = require(Parent1.SharedFlags).GetFFlagAccountSettingsEntryPointsXRLeaveConfirmation
+local FFlagAccountSettingsEntryPointsOpenedCounterModule = require(Parent.Flags.FFlagAccountSettingsEntryPointsOpenedCounter)
 local AccountSettingsPageModule = require(Parent.AccountSettingsPage)
 local LeaveRobloxConfirmationModule = require(Parent.LeaveRobloxConfirmation)
 local WebViewWindowModule = require(Parent.WebViewWindow)
+local LogOpenedModule = require(Parent.logOpened)
 
 local function supportsWebViews()
 	-- upvalues: Parent1 (copy)
@@ -47,13 +49,16 @@ local function openExternalUrl(p1)
 end
 
 return function(p1, p2, p3)
-	-- upvalues: ArgCheckModule (copy), getPresentation (copy), Parent (copy), openExternalUrl (copy), GetFFlagAccountSettingsEntryPointsXRLeaveConfirmation (copy), AccountSettingsPageModule (copy), LeaveRobloxConfirmationModule (copy), WebViewWindowModule (copy), isInApp (copy)
+	-- upvalues: ArgCheckModule (copy), getPresentation (copy), FFlagAccountSettingsEntryPointsOpenedCounterModule (copy), LogOpenedModule (copy), Parent (copy), openExternalUrl (copy), GetFFlagAccountSettingsEntryPointsXRLeaveConfirmation (copy), AccountSettingsPageModule (copy), LeaveRobloxConfirmationModule (copy), WebViewWindowModule (copy), isInApp (copy)
 	ArgCheckModule.isType(p2, "table", "openAccountSettings options")
 	local T = if type(p2) == "table" then p2 else {}
 	ArgCheckModule.isNonEmptyString(T.surfaceKey, "options.surfaceKey")
 	local OnClosedFunction: () -> () = T.onClosed
 	local Presentation = getPresentation(p3)
 	
+	if FFlagAccountSettingsEntryPointsOpenedCounterModule then
+		(p3 and p3.logOpened or LogOpenedModule)(p1, T.surfaceKey, Presentation)
+	end
 	if Presentation == "QrCode" then
 		(p3 and p3.showQrCode or require(Parent.QrCodePresenter).show)(p1, OnClosedFunction)
 		

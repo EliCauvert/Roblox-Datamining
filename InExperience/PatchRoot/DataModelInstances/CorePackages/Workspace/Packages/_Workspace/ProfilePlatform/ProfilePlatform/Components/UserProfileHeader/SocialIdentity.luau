@@ -26,37 +26,35 @@ local UseProfileAnalyticsContextModule = require(ProfilePlatform.Contexts.usePro
 local Default = require(Parent.ExternalContentSharingProtocol).ExternalContentSharingProtocol.default
 local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCurrentToastMessage
 local TextKeysModule = require(ProfilePlatform.Common.TextKeys)
-local FFlagProfilePlatformEnableClickToCopyUsernameModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEnableClickToCopyUsername)
 local FFlagEnableFontStylisticAlternativesOnSocialScreens = require(Parent.SharedFlags).FFlagEnableFontStylisticAlternativesOnSocialScreens
 local GetFFlagLuaAppEnableOpenTypeSupportFunction = require(Parent.SharedFlags).GetFFlagLuaAppEnableOpenTypeSupport
-local FFlagEnableBlackbirdCheck = require(Parent.SharedFlags).FFlagEnableBlackbirdCheck
 local FFlagHidePremiumIconography = require(Parent.SharedFlags).FFlagHidePremiumIconography
 local FFlagDisableCopyUsernameOnConsole = require(Parent.SharedFlags).FFlagDisableCopyUsernameOnConsole
 local ResponsiveModule = require(Parent.Responsive)
 local GetBuilderIconForCurrentPlatformFunction = FoundationModule.Utility.getBuilderIconForCurrentPlatform
 local FFlagProfilePlatformTruncateLongCustomFriendNamesModule = require(ProfilePlatform.Flags.FFlagProfilePlatformTruncateLongCustomFriendNames)
-local IconsActionsEditCopy = if FFlagProfilePlatformEnableClickToCopyUsernameModule then Images["icons/actions/edit/copy"] else nil
+local IconsActionsEditCopy = Images["icons/actions/edit/copy"]
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), GetBuilderIconForCurrentPlatformFunction (copy), Images (copy), FFlagProfilePlatformEnableClickToCopyUsernameModule (copy), UseDispatchFunction (copy), UseProfileAnalyticsContextModule (copy), FFlagDisableCopyUsernameOnConsole (copy), ResponsiveModule (copy), FFlagHidePremiumIconography (copy), FFlagEnableBlackbirdCheck (copy), VerifiedBadgesModule (copy), UseLocalizationFunction (copy), TextKeysModule (copy), Default (copy), Contexts (copy), EventNamesModule (copy), SetCurrentToastMessageFunction (copy), IconsActionsEditCopy (copy), HorizontalPageMargin (copy), FFlagProfilePlatformTruncateLongCustomFriendNamesModule (copy), View (copy), IconButton (copy), IconSize (copy), Tooltip (copy), TooltipOrientation (copy), Text (copy), FoundationModule (copy), FFlagEnableFontStylisticAlternativesOnSocialScreens (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), OpenTypeSupport (copy), StateLayerAffordance (copy), Icon (copy), IconSize1 (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), GetBuilderIconForCurrentPlatformFunction (copy), Images (copy), UseDispatchFunction (copy), UseProfileAnalyticsContextModule (copy), FFlagDisableCopyUsernameOnConsole (copy), ResponsiveModule (copy), FFlagHidePremiumIconography (copy), VerifiedBadgesModule (copy), UseLocalizationFunction (copy), TextKeysModule (copy), Default (copy), Contexts (copy), EventNamesModule (copy), SetCurrentToastMessageFunction (copy), IconsActionsEditCopy (copy), HorizontalPageMargin (copy), FFlagProfilePlatformTruncateLongCustomFriendNamesModule (copy), View (copy), IconButton (copy), IconSize (copy), Tooltip (copy), TooltipOrientation (copy), Text (copy), FoundationModule (copy), FFlagEnableFontStylisticAlternativesOnSocialScreens (copy), GetFFlagLuaAppEnableOpenTypeSupportFunction (copy), OpenTypeSupport (copy), StateLayerAffordance (copy), Icon (copy), IconSize1 (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: GetBuilderIconForCurrentPlatformFunction (upval)
 		return GetBuilderIconForCurrentPlatformFunction()
 	end, {})
 	local IconsActionsEditEditOnSmall = if p1.isEdited then Images["icons/actions/edit/editOn_small"] else Images["icons/actions/edit/edit_small"]
-	local UseDispatchResult = if FFlagProfilePlatformEnableClickToCopyUsernameModule then UseDispatchFunction() else nil
-	local UseProfileAnalyticsContextModuleResult = if FFlagProfilePlatformEnableClickToCopyUsernameModule then UseProfileAnalyticsContextModule() else nil
+	local UseDispatchResult = UseDispatchFunction()
+	local UseProfileAnalyticsContextModuleResult = UseProfileAnalyticsContextModule()
 	local IsUsePreferredInputResultMatch: boolean = if FFlagDisableCopyUsernameOnConsole then ResponsiveModule.usePreferredInput() == ResponsiveModule.Input.Directional else false
-	local Text1 = (p1.primaryName .. (if FFlagHidePremiumIconography then "" elseif p1.isPremium and (not FFlagEnableBlackbirdCheck or p1.isRobloxSubscriber ~= true) then VerifiedBadgesModule.emoji.premium else "")) .. (if p1.isVerified then VerifiedBadgesModule.emoji.verified else "")
+	local Text1 = (p1.primaryName .. (if FFlagHidePremiumIconography then "" elseif p1.isPremium and p1.isRobloxSubscriber ~= true then VerifiedBadgesModule.emoji.premium else "")) .. (if p1.isVerified then VerifiedBadgesModule.emoji.verified else "")
 	local Text2: string = `@{p1.username}`
 	local UseLocalizationResult = UseLocalizationFunction({
 		tooltipTitle = if p1.isLocalUser then nil else TextKeysModule.AliasTooltipHeader,
 		tooltipBody = if p1.isLocalUser then TextKeysModule.DisplayNameTooltipBody else TextKeysModule.AliasTooltipBody,
-		usernameCopied = if FFlagProfilePlatformEnableClickToCopyUsernameModule then TextKeysModule.UsernameCopied else nil,
+		usernameCopied = TextKeysModule.UsernameCopied,
 		trustedLabel = TextKeysModule.TrustedLabel
 	})
-	local UseResult = if FFlagProfilePlatformEnableClickToCopyUsernameModule then ReactModule.useCallback(function()
+	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: Default (upval), Contexts (upval), p1 (copy), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval), UseDispatchResult (copy), SetCurrentToastMessageFunction (upval), UseLocalizationResult (copy), IconsActionsEditCopy (upval)
 		Default:setClipboardText({ context = Contexts.ProfileCard, text = p1.username })
 		UseProfileAnalyticsContextModuleResult.fireAnalyticsEvent(EventNamesModule.UsernameCopied)
@@ -69,7 +67,7 @@ return function(p1)
 		p1.username,
 		UseProfileAnalyticsContextModuleResult,
 		UseLocalizationResult.usernameCopied
-	}) else nil
+	})
 	local Text3: string = if p1.isTrustedConnection then ` • {UseLocalizationResult.trustedLabel}` else ""
 	local UseResult1 = ReactModule.useCallback(function()
 		-- upvalues: p1 (copy)
@@ -123,7 +121,7 @@ return function(p1)
 					Text = Text1,
 					fontStyle = UseTokensResult.Typography.HeadingSmall
 				}),
-				SubscriptionBadge = if FFlagEnableBlackbirdCheck and p1.isRobloxSubscriber == true then ReactModule.createElement(View, { tag = "auto-xy padding-top-xxsmall", LayoutOrder = 4 }, {
+				SubscriptionBadge = if p1.isRobloxSubscriber == true then ReactModule.createElement(View, { tag = "auto-xy padding-top-xxsmall", LayoutOrder = 4 }, {
 					Icon = ReactModule.createElement(FoundationModule.Icon, {
 						name = FoundationModule.Enums.IconName.RobloxPlus,
 						size = FoundationModule.Enums.IconSize.Small
@@ -173,7 +171,7 @@ return function(p1)
 					Text = Text1,
 					fontStyle = UseTokensResult.Typography.HeadingSmall
 				}),
-				SubscriptionBadge = if FFlagEnableBlackbirdCheck and p1.isRobloxSubscriber == true then ReactModule.createElement("Frame", {
+				SubscriptionBadge = if p1.isRobloxSubscriber == true then ReactModule.createElement("Frame", {
 					BackgroundTransparency = 1,
 					LayoutOrder = 4,
 					AutomaticSize = Enum.AutomaticSize.XY
@@ -197,7 +195,7 @@ return function(p1)
 			fontStyle = UseTokensResult.Typography.CaptionMedium,
 			OpenTypeFeatures = if FFlagEnableFontStylisticAlternativesOnSocialScreens then nil elseif GetFFlagLuaAppEnableOpenTypeSupportFunction() then OpenTypeSupport:getUserNameStylisticAlternative() else nil,
 			onActivated = if IsUsePreferredInputResultMatch then nil else UseResult,
-			stateLayer = if IsUsePreferredInputResultMatch then nil elseif FFlagProfilePlatformEnableClickToCopyUsernameModule then { affordance = StateLayerAffordance.None } else nil
+			stateLayer = if IsUsePreferredInputResultMatch then nil else { affordance = StateLayerAffordance.None }
 		}),
 		PlatformName = if p1.platformName then ReactModule.createElement(View, {
 			tag = "row align-y-center gap-xsmall auto-xy",

@@ -29,6 +29,7 @@ local _ = require(Foundation.Providers.Style.Tokens)
 local CalculateInputSliderValueModule = require(script.Parent.calculateInputSliderValue)
 local FormatInputSliderValueModule = require(script.Parent.formatInputSliderValue)
 local SnapInputSliderValueModule = require(script.Parent.snapInputSliderValue)
+local UseInputSliderCaptureModule = require(script.Parent.useInputSliderCapture)
 local UseInputSliderFillModule = require(script.Parent.useInputSliderFill)
 local UseInputSliderVariantsModule = require(script.Parent.useInputSliderVariants)
 local UseTypedValueStepsModule = require(script.Parent.useTypedValueSteps)
@@ -105,7 +106,7 @@ local _ = function(p1: number)
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), config1 (copy), UseTokensModule (copy), UsePluginModule (copy), UseLastInputModeModule (copy), DevAssertModule (copy), ReactModule (copy), ControlStateModule (copy), GetBindableValueModule (copy), CalculateInputSliderValueModule (copy), OnChangeCallbackReasonModule (copy), FormatInputSliderValueModule (copy), SnapInputSliderValueModule (copy), FlagsModule (copy), UseTypedValueStepsModule (copy), UseSliderDirectionalInputModule (copy), InputModeModule (copy), UseInputSliderVariantsModule (copy), UseInputSliderFillModule (copy), MapBindableModule (copy), InputVariantModule (copy), GetStateLayerStyleModule (copy), UseStyleTagsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), config (copy), StateLayerAffordanceModule (copy), InputLabelModule (copy), InputLabelSizeModule (copy), ScrubDragDetector (copy), DashModule (copy), TextModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config1 (copy), UseTokensModule (copy), UsePluginModule (copy), UseLastInputModeModule (copy), DevAssertModule (copy), ReactModule (copy), FlagsModule (copy), ControlStateModule (copy), GetBindableValueModule (copy), CalculateInputSliderValueModule (copy), OnChangeCallbackReasonModule (copy), FormatInputSliderValueModule (copy), SnapInputSliderValueModule (copy), UseTypedValueStepsModule (copy), UseInputSliderCaptureModule (copy), UseSliderDirectionalInputModule (copy), InputModeModule (copy), UseInputSliderVariantsModule (copy), UseInputSliderFillModule (copy), MapBindableModule (copy), InputVariantModule (copy), GetStateLayerStyleModule (copy), UseStyleTagsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), config (copy), StateLayerAffordanceModule (copy), InputLabelModule (copy), InputLabelSizeModule (copy), ScrubDragDetector (copy), DashModule (copy), TextModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config1)
 	local UseTokensModuleResult = UseTokensModule()
 	local UsePluginModuleResult = UsePluginModule()
@@ -129,17 +130,21 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseRefResult2 = ReactModule.useRef(false)
-	local UseRefResult3 = ReactModule.useRef(0)
+	local UseRefResult3 = if FlagsModule.FoundationSliderSharedCapture then nil else ReactModule.useRef(0)
 	local UseRefResult4 = ReactModule.useRef(false)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(false)
-	local UseStateResult4, UseStateResult2_3 = ReactModule.useState(false)
+	local IsCaptured = false
+	local Callback = nil
+	
+	if not FlagsModule.FoundationSliderSharedCapture then
+		IsCaptured, Callback = ReactModule.useState(false)
+	end
+	local UseStateResult4, UseStateResult2_3 = ReactModule.useState(ControlStateModule.Initialize)
 	local UseStateResult5, UseStateResult2_4 = ReactModule.useState(ControlStateModule.Initialize)
-	local UseStateResult6, UseStateResult2_5 = ReactModule.useState(ControlStateModule.Initialize)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding("")
-	local IsUseStateResultMatch: boolean = UseStateResult5 == ControlStateModule.Selected or UseStateResult5 == ControlStateModule.SelectedPressed
-	local UseStateResult7 = UseStateResult or (UseStateResult1 or UseStateResult4)
+	local IsUseStateResultMatch = if FlagsModule.FoundationSliderSharedCapture then nil else UseStateResult4 == ControlStateModule.Selected or UseStateResult4 == ControlStateModule.SelectedPressed
 	local UseResult = ReactModule.useCallback(function(): number
 		-- upvalues: GetBindableValueModule (upval), WithDefaultsModuleResult (copy), Range (copy)
 		return (math.clamp(GetBindableValueModule(WithDefaultsModuleResult.value), Range.Min, Range.Max))
@@ -304,22 +309,36 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			changeValue = UseResult1
 		})
 	end
-	local UseResult11 = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult3 (copy), UseResult (copy), UseStateResult2_3 (copy)
+	local UseInputSliderCaptureModuleResult = if FlagsModule.FoundationSliderSharedCapture then UseInputSliderCaptureModule({
+		getValue = UseResult,
+		changeValue = UseResult1,
+		range = Range,
+		step = Step1,
+		isDisabled = IsDisabled,
+		isFocused = UseStateResult,
+		lastInputMode = UseLastInputModeModuleResult
+	}) else nil
+	
+	if FlagsModule.FoundationSliderSharedCapture then
+		IsCaptured = UseInputSliderCaptureModuleResult.isCaptured
+	end
+	local UseStateResult6 = UseStateResult or (UseStateResult1 or IsCaptured)
+	local StartCapture = if FlagsModule.FoundationSliderSharedCapture then UseInputSliderCaptureModuleResult.startCapture else ReactModule.useCallback(function()
+		-- upvalues: UseRefResult3 (copy), UseResult (copy), Callback (ref)
 		UseRefResult3.current = UseResult()
-		UseStateResult2_3(true)
+		Callback(true)
 	end, { UseResult })
-	local UseResult12 = ReactModule.useCallback(function()
-		-- upvalues: UseStateResult2_3 (copy)
-		UseStateResult2_3(false)
+	local CommitCapture = if FlagsModule.FoundationSliderSharedCapture then UseInputSliderCaptureModuleResult.commitCapture else ReactModule.useCallback(function()
+		-- upvalues: Callback (ref)
+		Callback(false)
 	end, {})
-	local UseResult13 = ReactModule.useCallback(function()
-		-- upvalues: UseResult1 (copy), UseRefResult3 (copy), OnChangeCallbackReasonModule (upval), UseStateResult2_3 (copy)
+	local UseResult11 = if FlagsModule.FoundationSliderSharedCapture then nil else ReactModule.useCallback(function()
+		-- upvalues: UseResult1 (copy), UseRefResult3 (copy), OnChangeCallbackReasonModule (upval), Callback (ref)
 		UseResult1(UseRefResult3.current, OnChangeCallbackReasonModule.Keyboard)
-		UseStateResult2_3(false)
+		Callback(false)
 	end, { UseResult1 })
-	UseSliderDirectionalInputModule(UseStateResult4 and not IsDisabled, Step1 or 1, Range, false, (ReactModule.useMemo(function()
-		-- upvalues: UseResult (copy), Step1 (copy), Range (copy), UseResult1 (copy), OnChangeCallbackReasonModule (upval), UseResult13 (copy)
+	local UseMemoResult = if FlagsModule.FoundationSliderSharedCapture then nil else ReactModule.useMemo(function()
+		-- upvalues: UseResult (copy), Step1 (copy), Range (copy), UseResult1 (copy), OnChangeCallbackReasonModule (upval), UseResult11 (copy)
 		return {
 			getValue = UseResult,
 			onStep = function(p2: number)
@@ -330,35 +349,39 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				end
 				UseResult1(p2, OnChangeCallbackReasonModule.Keyboard)
 			end,
-			onExit = UseResult13
+			onExit = UseResult11
 		}
 	end, {
 		UseResult,
 		UseResult1,
-		UseResult13,
+		UseResult11,
 		Step1,
 		Range
-	})))
-	ReactModule.useEffect(function()
-		-- upvalues: UseLastInputModeModuleResult (copy), InputModeModule (upval), UseStateResult4 (copy), IsUseStateResultMatch (copy), UseStateResult (copy), UseStateResult2_3 (copy)
-		local IsNotUseLastInputModeModuleResultMatch: boolean = UseLastInputModeModuleResult ~= nil and UseLastInputModeModuleResult ~= InputModeModule.Directional
-		
-		if UseStateResult4 and (not IsUseStateResultMatch or UseStateResult or IsNotUseLastInputModeModuleResultMatch) then
-			UseStateResult2_3(false)
-		end
-	end, {
-		UseStateResult4,
-		IsUseStateResultMatch,
-		UseStateResult,
-		UseLastInputModeModuleResult
 	})
-	local UseResult14 = ReactModule.useCallback(function(_, Input)
-		-- upvalues: UseStateResult4 (copy), UseResult12 (copy), UseResult2 (copy), UseResult11 (copy)
+	
+	if not FlagsModule.FoundationSliderSharedCapture then
+		UseSliderDirectionalInputModule(IsCaptured and not IsDisabled, Step1 or 1, Range, false, UseMemoResult)
+		ReactModule.useEffect(function()
+			-- upvalues: UseLastInputModeModuleResult (copy), InputModeModule (upval), IsCaptured (ref), IsUseStateResultMatch (copy), UseStateResult (copy), Callback (ref)
+			local IsNotUseLastInputModeModuleResultMatch: boolean = UseLastInputModeModuleResult ~= nil and UseLastInputModeModuleResult ~= InputModeModule.Directional
+			
+			if IsCaptured and (not IsUseStateResultMatch or UseStateResult or IsNotUseLastInputModeModuleResultMatch) then
+				Callback(false)
+			end
+		end, {
+			IsCaptured,
+			IsUseStateResultMatch,
+			UseStateResult,
+			UseLastInputModeModuleResult
+		})
+	end
+	local UseResult12 = ReactModule.useCallback(function(_, Input)
+		-- upvalues: IsCaptured (ref), CommitCapture (copy), UseResult2 (copy), StartCapture (copy)
 		local IsKeyCodeMatch: boolean = Input.KeyCode == Enum.KeyCode.Return or Input.KeyCode == Enum.KeyCode.KeypadEnter
 		
 		if not IsKeyCodeMatch and Input.KeyCode ~= Enum.KeyCode.ButtonA then return end
-		if UseStateResult4 then
-			UseResult12()
+		if IsCaptured then
+			CommitCapture()
 			
 			return
 		end
@@ -367,18 +390,20 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			
 			return
 		else
-			UseResult11()
+			StartCapture()
 		end
-	end, { UseStateResult4, UseResult12, UseResult2, UseResult11 })
+	end, { IsCaptured, CommitCapture, UseResult2, StartCapture })
 	ReactModule.useEffect(function()
-		-- upvalues: IsDisabled (copy), UseStateResult2_3 (copy), UseResult10 (copy), UseResult6 (copy)
+		-- upvalues: IsDisabled (copy), FlagsModule (upval), Callback (ref), UseResult10 (copy), UseResult6 (copy)
 		if IsDisabled then
-			UseStateResult2_3(false)
+			if not FlagsModule.FoundationSliderSharedCapture then
+				Callback(false)
+			end
 			UseResult10()
 			UseResult6()
 		end
 	end, { IsDisabled, UseResult6 })
-	local UseStateResult1_1 = not IsDisabled and (not UseStateResult and (UseStateResult1 or (UseStateResult5 == ControlStateModule.Hover or UseStateResult5 == ControlStateModule.Pressed or (UseStateResult6 == ControlStateModule.Hover or UseStateResult6 == ControlStateModule.Pressed))))
+	local UseStateResult1_1 = not IsDisabled and (not UseStateResult and (UseStateResult1 or (UseStateResult4 == ControlStateModule.Hover or UseStateResult4 == ControlStateModule.Pressed or (UseStateResult5 == ControlStateModule.Hover or UseStateResult5 == ControlStateModule.Pressed))))
 	ReactModule.useEffect(function()
 		-- upvalues: UsePluginModuleResult (copy), UseStateResult1_1 (copy)
 		if UsePluginModuleResult == nil or not UseStateResult1_1 then return end
@@ -391,9 +416,9 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			Mouse.Icon = Icon
 		end
 	end, { UsePluginModuleResult, UseStateResult1_1 })
-	local UseInputSliderVariantsModuleResult = UseInputSliderVariantsModule(UseTokensModuleResult, UseStateResult7, IsDisabled, WithDefaultsModuleResult.variant, UseStateResult1_1 or UseStateResult4)
+	local UseInputSliderVariantsModuleResult = UseInputSliderVariantsModule(UseTokensModuleResult, UseStateResult6, IsDisabled, WithDefaultsModuleResult.variant, UseStateResult1_1 or IsCaptured)
 	local UseInputSliderFillModuleResult = UseInputSliderFillModule(WithDefaultsModuleResult.value, Range, UseInputSliderVariantsModuleResult.fill.filledStyle, UseInputSliderVariantsModuleResult.fill.unfilledStyle, UseRefResult4)
-	local UseMemoResult = ReactModule.useMemo(function()
+	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: UseStateResult (copy), UseBindingResult (copy), MapBindableModule (upval), WithDefaultsModuleResult (copy), FormatInputSliderValueModule (upval), Range (copy)
 		return if UseStateResult then UseBindingResult else MapBindableModule(WithDefaultsModuleResult.value, function(Value: number)
 			-- upvalues: FormatInputSliderValueModule (upval), Range (upval)
@@ -408,13 +433,13 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local IsVariantMatch: boolean = FlagsModule.FoundationInputSliderVariant and WithDefaultsModuleResult.variant == InputVariantModule.Utility
 	local BackgroundStyle = nil
 	
-	if IsDisabled or UseStateResult or (UseStateResult4 or IsVariantMatch) then
+	if IsDisabled or UseStateResult or (IsCaptured or IsVariantMatch) then
 		BackgroundStyle = nil
 	elseif UseStateResult1 then
 		BackgroundStyle = GetStateLayerStyleModule(UseTokensModuleResult, nil, ControlStateModule.Pressed)
 	else
-		local IsUseStateResultMatch1: boolean = UseStateResult5 == ControlStateModule.Hover or UseStateResult5 == ControlStateModule.Pressed
-		BackgroundStyle = if IsUseStateResultMatch1 then GetStateLayerStyleModule(UseTokensModuleResult, nil, UseStateResult5) else nil
+		local IsUseStateResultMatch1: boolean = UseStateResult4 == ControlStateModule.Hover or UseStateResult4 == ControlStateModule.Pressed
+		BackgroundStyle = if IsUseStateResultMatch1 then GetStateLayerStyleModule(UseTokensModuleResult, nil, UseStateResult4) else nil
 	end
 	local config2 = {
 		isPresent = UseStateResult1 or (UseStateResult3 or UseLastInputModeModuleResult ~= InputModeModule.Directional),
@@ -427,13 +452,13 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
 		Size = UDim2.new(WithDefaultsModuleResult.width or UDim.new(1, 0), UDim.new()),
 		tag = UseInputSliderVariantsModuleResult.container.tag,
-		selectionGroup = if UseStateResult4 then config else nil,
+		selectionGroup = if IsCaptured then config else nil,
 		ref = Ref
 	}), {
 		Label = if WithDefaultsModuleResult.label and WithDefaultsModuleResult.label ~= "" then ReactModule.createElement(ViewModule, {
 			tag = "auto-xy",
 			LayoutOrder = 1,
-			onStateChanged = UseStateResult2_5,
+			onStateChanged = UseStateResult2_4,
 			stateLayer = { affordance = StateLayerAffordanceModule.None },
 			selection = { Selectable = false },
 			isDisabled = IsDisabled,
@@ -455,9 +480,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			stateLayer = { affordance = StateLayerAffordanceModule.None },
 			backgroundStyle = UseInputSliderVariantsModuleResult.field.backgroundStyle,
 			cursor = UseInputSliderVariantsModuleResult.field.cursor,
-			onStateChanged = UseStateResult2_4,
-			onActivated = UseResult14,
+			onStateChanged = UseStateResult2_3,
+			onActivated = UseResult12,
 			isDisabled = IsDisabled,
+			ref = if FlagsModule.FoundationSliderSharedCapture then UseInputSliderCaptureModuleResult.fieldRef else nil,
 			testId = `{WithDefaultsModuleResult.testId}--field`
 		}, {
 			Fill = ReactModule.createElement("UIGradient", {
@@ -480,7 +506,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 				ZIndex = 3
 			}, {
 				Value = ReactModule.createElement("TextBox", {
-					Text = UseMemoResult,
+					Text = UseMemoResult1,
 					ClearTextOnFocus = false,
 					TextEditable = not IsDisabled,
 					Interactable = UseStateResult,

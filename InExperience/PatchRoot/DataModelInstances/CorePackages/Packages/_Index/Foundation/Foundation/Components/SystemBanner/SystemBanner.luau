@@ -2,6 +2,9 @@
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactUtilsModule = require(Parent.ReactUtils)
+local ActionAffordanceModule = require(Foundation.Components.ActionAffordance)
+local ActionAffordanceActionModule = require(Foundation.Enums.ActionAffordanceAction)
+local ActionAffordanceVariantModule = require(Foundation.Enums.ActionAffordanceVariant)
 local AlertActionsModule = require(Foundation.Components.AlertActions)
 local AlertConstantsModule = require(Foundation.Components.AlertActions.AlertConstants)
 local _ = require(Foundation.Enums.AlertSeverity)
@@ -11,6 +14,7 @@ local BuilderIconsModule = require(Parent.BuilderIcons)
 local _ = require(Foundation.Enums.ButtonVariant)
 local CloseAffordanceModule = require(Foundation.Components.CloseAffordance)
 local CloseAffordanceVariantModule = require(Foundation.Enums.CloseAffordanceVariant)
+local FlagsModule = require(Foundation.Utility.Flags)
 local IconModule = require(Foundation.Components.Icon)
 local IconSizeModule = require(Foundation.Enums.IconSize)
 local IconVariant = BuilderIconsModule.IconVariant
@@ -35,7 +39,7 @@ local config1 = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), config1 (copy), UseSystemBannerVariantsModule (copy), ReactModule (copy), ReactUtilsModule (copy), UseBreakpointModule (copy), BreakpointModule (copy), AlertActionsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), PresentationContextModule (copy), IconModule (copy), SEVERITYTOICON (copy), IconSizeModule (copy), IconVariant (copy), TextModule (copy), CloseAffordanceModule (copy), InputSizeModule (copy), CloseAffordanceVariantModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), config1 (copy), UseSystemBannerVariantsModule (copy), ReactModule (copy), ReactUtilsModule (copy), UseBreakpointModule (copy), BreakpointModule (copy), AlertActionsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), PresentationContextModule (copy), IconModule (copy), SEVERITYTOICON (copy), IconSizeModule (copy), IconVariant (copy), TextModule (copy), FlagsModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), InputSizeModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseSystemBannerVariantsModuleResult = UseSystemBannerVariantsModule(UseTokensModuleResult, config1[WithDefaultsModuleResult.variant] or WithDefaultsModuleResult.variant, WithDefaultsModuleResult.severity)
@@ -115,7 +119,14 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 			})
 		}),
 		Actions = if IsUseBreakpointModuleResultMatch then nil else UseMemoResult,
-		Close = if WithDefaultsModuleResult.onClose == nil then nil else ReactModule.createElement(CloseAffordanceModule, {
+		Close = if WithDefaultsModuleResult.onClose == nil then nil elseif FlagsModule.FoundationDeprecateCloseAffordance then ReactModule.createElement(ActionAffordanceModule, {
+			LayoutOrder = 4,
+			onActivated = WithDefaultsModuleResult.onClose,
+			action = ActionAffordanceActionModule.Dismiss,
+			size = InputSizeModule.Small,
+			variant = ActionAffordanceVariantModule.Utility,
+			testId = `{WithDefaultsModuleResult.testId}--close`
+		}) else ReactModule.createElement(CloseAffordanceModule, {
 			LayoutOrder = 4,
 			onActivated = WithDefaultsModuleResult.onClose,
 			size = InputSizeModule.Small,

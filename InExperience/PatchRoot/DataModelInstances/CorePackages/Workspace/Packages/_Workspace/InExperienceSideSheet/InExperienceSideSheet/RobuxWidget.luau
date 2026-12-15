@@ -5,7 +5,6 @@ local _ = require(Parent.Chrome)
 local View = require(Parent.Foundation).View
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local RobuxPill = require(Parent.RobuxPill).RobuxPill
-local FFlagSideSheetFocusNav = require(Parent.SharedFlags).FFlagSideSheetFocusNav
 local AnalyticsConstantsModule = require(InExperienceSideSheet.Analytics.AnalyticsConstants)
 local SidesheetAnalyticsModule = require(InExperienceSideSheet.Analytics.SidesheetAnalytics)
 local UseRobuxBalanceModule = require(InExperienceSideSheet.Hooks.useRobuxBalance)
@@ -17,14 +16,7 @@ local FFlagKeepSideSheetOpenBesideMenu = require(InExperienceSideSheet.Flags).FF
 local FFlagSideSheetOpenPeoplePage = require(InExperienceSideSheet.Flags).FFlagSideSheetOpenPeoplePage
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseRobuxBalanceModule (copy), UseLocalizationFunction (copy), FFlagKeepSideSheetOpenBesideMenu (copy), ReactModule (copy), SideSheetBesideMenuPolicyModule (copy), GetSideSheetConfigStoreModule (copy), RegisterInGameMenuPeoplePageActionsModule (copy), FFlagSideSheetOpenPeoplePage (copy), ToggleSideSheetModule (copy), SidesheetAnalyticsModule (copy), AnalyticsConstantsModule (copy), FFlagSideSheetFocusNav (copy), View (copy), RobuxPill (copy)
-	local UseResult = if FFlagSideSheetFocusNav then ReactModule.useCallback(function(p2)
-		-- upvalues: p1 (copy)
-		if p2 and p1.firstIntegrationToFocusCallback then
-			p1.firstIntegrationToFocusCallback(p2)
-		end
-	end, { p1.firstIntegrationToFocusCallback }) else nil
-	
+	-- upvalues: UseRobuxBalanceModule (copy), UseLocalizationFunction (copy), FFlagKeepSideSheetOpenBesideMenu (copy), ReactModule (copy), SideSheetBesideMenuPolicyModule (copy), GetSideSheetConfigStoreModule (copy), RegisterInGameMenuPeoplePageActionsModule (copy), FFlagSideSheetOpenPeoplePage (copy), ToggleSideSheetModule (copy), SidesheetAnalyticsModule (copy), AnalyticsConstantsModule (copy), View (copy), RobuxPill (copy)
 	return ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y padding-bottom-medium",
 		LayoutOrder = p1.layoutOrder or 1
@@ -60,7 +52,12 @@ return ReactModule.memo(function(p1)
 				end
 				RegisterInGameMenuPeoplePageActionsModule.closeMenuShownBesideSideSheet()
 			end, if FFlagKeepSideSheetOpenBesideMenu then { p1.onBuyActivated, p1.sideSheetOpenBehavior } else { p1.onBuyActivated }),
-			ref = if FFlagSideSheetFocusNav then UseResult else nil
+			ref = ReactModule.useCallback(function(p2)
+				-- upvalues: p1 (copy)
+				if p2 and p1.firstIntegrationToFocusCallback then
+					p1.firstIntegrationToFocusCallback(p2)
+				end
+			end, { p1.firstIntegrationToFocusCallback })
 		})
 	})
 end)

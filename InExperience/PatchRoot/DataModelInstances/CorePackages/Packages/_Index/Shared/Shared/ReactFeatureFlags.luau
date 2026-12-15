@@ -47,5 +47,6 @@ return {
 	enableReentrantSafeSignals = SafeFlagsModule.createGetFFlag("ReactReentrantSafeSignals", false)(),
 	keepSyncQueueOnError = SafeFlagsModule.createGetFFlag("ReactKeepSyncQueueOnError", false)(),
 	fixGetInstanceFromNode = SafeFlagsModule.createGetFFlag("ReactFixGetInstanceFromNode", false)(),
-	fixEagerReducerError = SafeFlagsModule.createGetFFlag("ReactFixEagerReducerError", false)()
+	fixEagerReducerError = SafeFlagsModule.createGetFFlag("ReactFixEagerReducerError", false)(),
+	fixStableKeyMutation = SafeFlagsModule.createGetFFlag("ReactFixStableKeyMutation", false)()
 }

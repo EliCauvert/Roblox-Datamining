@@ -1,11 +1,14 @@
-﻿local _ = require(script.Parent.types)
+﻿local Parent = script:FindFirstAncestor("DataHydration").Parent
+local _ = require(script.Parent.types)
 local MonetizationClientToolModule = require(script.Parent.monetizationClientTool)
 local FFlagCreatorAgentChatMonetizationOneConsentModule = require(script.Parent.FFlagCreatorAgentChatMonetizationOneConsent)
+local FFlagBuildExperienceRemoveDevProductPriceCap = require(Parent.SharedFlags).FFlagBuildExperienceRemoveDevProductPriceCap
+local FFlagBuildExperienceGamePassRemoveFromInventory = require(Parent.SharedFlags).FFlagBuildExperienceGamePassRemoveFromInventory
 local StudioManageDevProductToolModule = require(script.Parent.StudioManageDevProductTool)
 local StudioManageGamePassToolModule = require(script.Parent.StudioManageGamePassTool)
 local TOOLNAME = StudioManageDevProductToolModule.TOOL_NAME
 local MAXIMUMSAFEINTEGER = MonetizationClientToolModule.MAXIMUM_SAFE_INTEGER
-local Text = "Per-kind ranges are checked on the client: developerProduct " .. (if require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags).FFlagBuildExperienceRemoveDevProductPriceCap then "at least 1" else "1 through 100") .. ", gamePass 1 through 999,999,999, subscription at least 49."
+local Text = "Per-kind ranges are checked on the client: developerProduct " .. (if FFlagBuildExperienceRemoveDevProductPriceCap then "at least 1" else "1 through 100") .. ", gamePass 1 through 999,999,999, subscription at least 49."
 local config = {
 	developerproduct = "developerProduct",
 	gamepass = "gamePass",
@@ -43,7 +46,7 @@ local function describeKindError(p1): string
 end
 
 local function findCrossKindError(p1, Kind)
-	-- upvalues: config2 (copy), config1 (copy)
+	-- upvalues: config2 (copy), config1 (copy), FFlagBuildExperienceGamePassRemoveFromInventory (copy)
 	for _, value in config2[Kind] do
 		if p1[value] ~= nil then
 			local Entry = config1[Kind]
@@ -51,7 +54,7 @@ local function findCrossKindError(p1, Kind)
 			return if string.sub(value, -2) == "Id" then ("%s does not apply to kind=%s. Use %s."):format(value, Kind, Entry) else ("%s does not apply to kind=%s."):format(value, Kind)
 		end
 	end
-	return if Kind == "subscription" or typeof(p1.action) ~= "string" or string.lower(p1.action) ~= "delete" then nil else "delete is only supported for kind=subscription."
+	return if Kind == "subscription" or typeof(p1.action) ~= "string" or string.lower(p1.action) ~= "delete" then if FFlagBuildExperienceGamePassRemoveFromInventory and Kind ~= "gamePass" and typeof(p1.action) == "string" and string.lower(p1.action) == "removefrominventory" then "removeFromInventory is only supported for kind=gamePass." else nil else "delete is only supported for kind=subscription."
 end
 
 local config3 = {
@@ -82,7 +85,7 @@ return {
 	KINDS = { "developerProduct", "gamePass", "subscription" },
 	resolveKind = resolveKind,
 	createLocalToolDefinition = function(List)
-		-- upvalues: MAXIMUMSAFEINTEGER (copy), Text (copy), FFlagCreatorAgentChatMonetizationOneConsentModule (copy)
+		-- upvalues: FFlagBuildExperienceGamePassRemoveFromInventory (copy), MAXIMUMSAFEINTEGER (copy), Text (copy), FFlagCreatorAgentChatMonetizationOneConsentModule (copy)
 		local t = {}
 		
 		for _, value in List do
@@ -99,6 +102,9 @@ return {
 		
 		if t.subscription then
 			table.insert(List1, "delete")
+		end
+		if FFlagBuildExperienceGamePassRemoveFromInventory and t.gamePass then
+			table.insert(List1, "removeFromInventory")
 		end
 		return {
 			name = "manage_monetization",

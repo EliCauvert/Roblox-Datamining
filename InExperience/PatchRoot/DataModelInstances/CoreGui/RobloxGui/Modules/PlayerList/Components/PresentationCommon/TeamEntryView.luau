@@ -13,20 +13,19 @@ local UseStyleFunction = require(CorePackages.Packages.UIBlox).Core.Style.useSty
 local EntryFrameView = PlayerListModule.Presentation.EntryFrameView
 local StatEntryContainerModule = require(Parent.Parent.Components.Container.StatEntryContainer)
 local FFlagFontFacePlayerList = require(CorePackages.Workspace.Packages.SharedFlags).FFlagFontFacePlayerList
-local FFlagEnableMobilePlayerListOnConsole = PlayerListModule.Flags.FFlagEnableMobilePlayerListOnConsole
 local FFlagPlayerListContrastingTeamText = PlayerListModule.Flags.FFlagPlayerListContrastingTeamText
 local GetContrastingContentStyleFunction = PlayerListModule.Common.getContrastingContentStyle
 local CellExtenderModule = require(Parent.Presentation.CellExtender)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseLayoutValuesFunction (copy), UseStyleFunction (copy), FFlagFontFacePlayerList (copy), FFlagPlayerListContrastingTeamText (copy), UseTokensFunction (copy), FFlagEnableMobilePlayerListOnConsole (copy), NormalizeFontFaceFunction (copy), EnabledFunction (copy), GetContrastingContentStyleFunction (copy), ReactModule (copy), SignalsReactModule (copy), StatEntryContainerModule (copy), EntryFrameView (copy), CellExtenderModule (copy)
+	-- upvalues: UseLayoutValuesFunction (copy), UseStyleFunction (copy), FFlagFontFacePlayerList (copy), FFlagPlayerListContrastingTeamText (copy), UseTokensFunction (copy), NormalizeFontFaceFunction (copy), EnabledFunction (copy), GetContrastingContentStyleFunction (copy), ReactModule (copy), SignalsReactModule (copy), StatEntryContainerModule (copy), EntryFrameView (copy), CellExtenderModule (copy)
 	local UseLayoutValuesResult = UseLayoutValuesFunction()
 	local UseStyleResult = UseStyleFunction()
 	local UseTokensResult = if FFlagFontFacePlayerList or FFlagPlayerListContrastingTeamText then UseTokensFunction() else nil
 	local IsSmallTouchDevice = p1.isSmallTouchDevice or false
 	local IsDirectionalPreferred = p1.isDirectionalPreferred or false
 	local TextEmphasis = UseStyleResult.Theme.TextEmphasis
-	local TeamNameTextSize = if FFlagEnableMobilePlayerListOnConsole then UseLayoutValuesResult.TeamNameTextSize else UseStyleResult.Font.CaptionHeader.RelativeSize * UseStyleResult.Font.BaseSize
+	local TeamNameTextSize = UseLayoutValuesResult.TeamNameTextSize
 	local NormalizeFontFaceResult = if FFlagFontFacePlayerList then NormalizeFontFaceFunction(UseTokensResult.Typography.CaptionLarge.Font) else UseStyleResult.Font.CaptionHeader.Font
 	
 	if IsDirectionalPreferred then
@@ -102,13 +101,13 @@ return ReactModule.memo(function(p1)
 			})
 		}
 		
-		for StatName1, value1 in UseSignalStateResult do
-			if MaxLeaderstats >= value1.order(false) then
-				config["GameStat_" .. StatName1] = ReactModule.createElement(StatEntryContainerModule, {
+		for StatName, value in UseSignalStateResult do
+			if MaxLeaderstats >= value.order(false) then
+				config["GameStat_" .. StatName] = ReactModule.createElement(StatEntryContainerModule, {
 					isTeamEntry = true,
 					showStatTitle = false,
-					statName = StatName1,
-					stat = p1.teamStats.getData(StatName1, false),
+					statName = StatName,
+					stat = p1.teamStats.getData(StatName, false),
 					textStyle = TextEmphasis
 				})
 			end
@@ -172,14 +171,14 @@ return ReactModule.memo(function(p1)
 			})
 		}
 		
-		for StatName, value in UseSignalStateResult do
-			if MaxLeaderstats >= value.order(false) then
-				config1["GameStat_" .. StatName] = ReactModule.createElement(StatEntryContainerModule, {
+		for StatName1, value1 in UseSignalStateResult do
+			if MaxLeaderstats >= value1.order(false) then
+				config1["GameStat_" .. StatName1] = ReactModule.createElement(StatEntryContainerModule, {
 					isTeamEntry = true,
 					showStatTitle = false,
 					doubleOverlay = false,
-					statName = StatName,
-					stat = p1.teamStats.getData(StatName, false),
+					statName = StatName1,
+					stat = p1.teamStats.getData(StatName1, false),
 					backgroundStyle = UseMemoResult,
 					overlayStyle = OverlayStyle,
 					textStyle = TextEmphasis

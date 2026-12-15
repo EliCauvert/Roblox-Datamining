@@ -35,7 +35,7 @@ return {
 				components = joinSet(p1.componentTypes),
 				actions = joinSet(p1.actionTypes)
 			},
-			standardizedFields = { "addOSInfo" }
+			standardizedFields = { Enum.TelemetryStandardizedField.AddOsInfo }
 		})
 	end,
 	sendParamUsageEvent = function(p1)
@@ -47,7 +47,7 @@ return {
 				props = joinSet(p1.props),
 				actionParams = joinSet(p1.actionParams)
 			},
-			standardizedFields = { "addOSInfo" }
+			standardizedFields = { Enum.TelemetryStandardizedField.AddOsInfo }
 		})
 	end
 }

@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("EditProfileAlignBioTranslationKeys", false)
+﻿return game:DefineFastFlag("EditProfileAlignBioTranslationKeys2", false)

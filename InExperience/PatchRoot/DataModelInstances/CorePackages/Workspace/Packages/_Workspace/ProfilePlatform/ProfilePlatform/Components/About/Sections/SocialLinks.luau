@@ -2,9 +2,10 @@
 local Parent = ProfilePlatform.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
-local LocalizationModule = require(Parent.Localization)
 local TextKeysModule = require(ProfilePlatform.Common.TextKeys)
-local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local FFlagProfileAboutDetailsUseSheet = require(Parent.SharedFlags).FFlagProfileAboutDetailsUseSheet
+local FFlagTrustedFriendStarEnabled = require(Parent.SharedFlags).FFlagTrustedFriendStarEnabled
+local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local View = FoundationModule.View
 local Text = FoundationModule.Text
 local Button = FoundationModule.Button
@@ -26,7 +27,8 @@ local list = {
 }
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), TextKeysModule (copy), list (copy), ReactModule (copy), Button (copy), config (copy), InputSize (copy), ButtonVariant (copy), View (copy), Text (copy)
+	-- upvalues: FFlagTrustedFriendStarEnabled (copy), FFlagProfileAboutDetailsUseSheet (copy), UseLocalizationFunction (copy), TextKeysModule (copy), list (copy), ReactModule (copy), Button (copy), config (copy), InputSize (copy), ButtonVariant (copy), View (copy), Text (copy)
+	local TextTitleMedium: string = if FFlagTrustedFriendStarEnabled and FFlagProfileAboutDetailsUseSheet and p1.isUserProfile then "text-title-medium" else "text-heading-small"
 	local UseLocalizationResult = UseLocalizationFunction({
 		socialLinks = TextKeysModule.SocialLinks,
 		noSocialLink = TextKeysModule.NoSocialLink
@@ -57,7 +59,7 @@ return function(p1)
 	}, {
 		SocialLinksTitle = ReactModule.createElement(Text, {
 			LayoutOrder = 1,
-			tag = "auto-y size-full-0 text-align-x-left text-heading-small",
+			tag = `size-full-0 auto-y text-align-x-left {TextTitleMedium}`,
 			Text = UseLocalizationResult.socialLinks
 		}),
 		LinksContainer = if p1.socialLinks then ReactModule.createElement(View, {

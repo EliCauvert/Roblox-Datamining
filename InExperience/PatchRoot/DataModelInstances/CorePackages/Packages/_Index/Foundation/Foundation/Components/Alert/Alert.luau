@@ -2,6 +2,9 @@
 local Parent = Foundation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
+local ActionAffordanceModule = require(Foundation.Components.ActionAffordance)
+local ActionAffordanceActionModule = require(Foundation.Enums.ActionAffordanceAction)
+local ActionAffordanceVariantModule = require(Foundation.Enums.ActionAffordanceVariant)
 local AlertConstantsModule = require(Foundation.Components.AlertActions.AlertConstants)
 local AlertSeverityModule = require(Foundation.Enums.AlertSeverity)
 local AlertVariantModule = require(Foundation.Enums.AlertVariant)
@@ -74,7 +77,7 @@ local function WrappingRichText(Frame)
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p3, Ref)
-	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), config1 (copy), ReactModule (copy), Width (copy), UseAlertVariantsModule (copy), ButtonVariantModule (copy), AlertConstantsModule (copy), IconVariant (copy), AlertSeverityModule (copy), IsBuilderIconModule (copy), IconModule (copy), IconSizeModule (copy), ViewModule (copy), WrappingRichText (copy), TextModule (copy), FlagsModule (copy), LinkModule (copy), TextOverflowModule (copy), EscapeRichTextModule (copy), StateLayerAffordanceModule (copy), ButtonGroupModule (copy), InputSizeModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), WithCommonPropsModule (copy), AlertVariantModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), config1 (copy), ReactModule (copy), Width (copy), UseAlertVariantsModule (copy), ButtonVariantModule (copy), AlertConstantsModule (copy), IconVariant (copy), AlertSeverityModule (copy), IsBuilderIconModule (copy), IconModule (copy), IconSizeModule (copy), ViewModule (copy), WrappingRichText (copy), TextModule (copy), FlagsModule (copy), LinkModule (copy), TextOverflowModule (copy), EscapeRichTextModule (copy), StateLayerAffordanceModule (copy), ButtonGroupModule (copy), InputSizeModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), WithCommonPropsModule (copy), AlertVariantModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule(p3, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local Entry = config1[WithDefaultsModuleResult.variant] or WithDefaultsModuleResult.variant
@@ -223,7 +226,14 @@ return ReactModule.memo(ReactModule.forwardRef(function(p3, Ref)
 		testId = `{WithDefaultsModuleResult.testId}--actions`,
 		onAbsoluteSizeChanged = UseResult2
 	}) else nil
-	local Element3 = if WithDefaultsModuleResult.onClose then ReactModule.createElement(CloseAffordanceModule, {
+	local Element3 = if WithDefaultsModuleResult.onClose then if FlagsModule.FoundationDeprecateCloseAffordance then ReactModule.createElement(ActionAffordanceModule, {
+		LayoutOrder = 4,
+		onActivated = WithDefaultsModuleResult.onClose,
+		action = ActionAffordanceActionModule.Dismiss,
+		size = InputSizeModule.Small,
+		variant = ActionAffordanceVariantModule.Utility,
+		testId = `{WithDefaultsModuleResult.testId}--close`
+	}) else ReactModule.createElement(CloseAffordanceModule, {
 		LayoutOrder = 4,
 		onActivated = WithDefaultsModuleResult.onClose,
 		size = InputSizeModule.Small,

@@ -34,6 +34,7 @@ return ReactModule.memo(function(p1)
 	local UseStateResult4, UseStateResult2_3 = ReactModule.useState(Vector2.new(0, 0))
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
+	local UseRefResult2 = ReactModule.useRef({})
 	local IsFocus = UseLastInputModeFunction() == "Focus"
 	local UseFocusGuiObjectResult = ReactFocusNavigationModule.useFocusGuiObject()
 	ReactModule.useEffect(function()
@@ -73,6 +74,22 @@ return ReactModule.memo(function(p1)
 			p1.onDropdownOpened(UseStateResult)
 		end
 	end, { UseStateResult, p1.onDropdownOpened })
+	ReactModule.useLayoutEffect(function()
+		-- upvalues: UseStateResult (copy), p1 (copy), IsFocus (copy), UseFocusGuiObjectResult (copy), UseRefResult2 (copy)
+		if not UseStateResult or p1.focusValueOnOpen ~= true or not IsFocus or UseFocusGuiObjectResult == nil then return end
+		local CurrentEntry = if p1.value == nil then nil else UseRefResult2.current[p1.value]
+		
+		if CurrentEntry == nil and p1.value == nil then
+			local CellData = p1.cellDatas[1]
+			CurrentEntry = if CellData == nil then nil else UseRefResult2.current[CellData.value]
+		end
+		if CurrentEntry ~= nil then
+			UseFocusGuiObjectResult(CurrentEntry)
+		end
+	end, {
+		UseStateResult, p1.focusValueOnOpen, p1.value, p1.cellDatas, IsFocus,
+		UseFocusGuiObjectResult
+	})
 	
 	return ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y",
@@ -96,14 +113,15 @@ return ReactModule.memo(function(p1)
 					isDropdownError = p1.errorState,
 					backgroundColorToken = p1.backgroundColorToken,
 					height = p1.dropdownHeight,
-					fixSizeToParent = p1.fixSizeToParent
+					fixSizeToParent = p1.fixSizeToParent,
+					chevronInset = p1.chevronInset
 				})
 			})),
 			Content = ReactModule.createElement(Popover.Content, {
 				hasArrow = false,
 				align = PopoverAlign.Center,
 				side = PopoverSide.Bottom,
-				selection = { Selectable = true }
+				selection = { Selectable = p1.focusValueOnOpen ~= true }
 			}, {
 				DropdownPopup = ReactModule.createElement(View, { tag = "auto-xy" }, {
 					AppFocusRoot = ReactModule.createElement(AppFocusRoot, {
@@ -132,7 +150,7 @@ return ReactModule.memo(function(p1)
 								end,
 								ref = UseRefResult1
 							}, (ReactModule.useMemo(function()
-								-- upvalues: p1 (copy), UseResult (copy), ReactModule (upval), View (upval), UseStateResult1 (copy), Text (upval)
+								-- upvalues: p1 (copy), UseResult (copy), ReactModule (upval), View (upval), UseRefResult2 (copy), UseStateResult1 (copy), Text (upval)
 								local Elements = {}
 								
 								for _, cellData in ipairs(p1.cellDatas) do
@@ -141,6 +159,10 @@ return ReactModule.memo(function(p1)
 											-- upvalues: p1 (upval), cellData (copy), UseResult (upval)
 											p1.onChange(cellData.value)
 											UseResult()
+										end,
+										ref = function(p2)
+											-- upvalues: UseRefResult2 (upval), cellData (copy)
+											UseRefResult2.current[cellData.value] = p2
 										end,
 										selection = { Selectable = true },
 										tag = {

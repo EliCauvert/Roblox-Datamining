@@ -1,12 +1,15 @@
 ﻿local TelemetryService = game:GetService("TelemetryService")
 local StandardizedFields = {
-	"addPlaceId",
-	"addUniverseId",
-	"addSessionId",
-	"addOSInfo",
-	"addSessionInfo"
+	Enum.TelemetryStandardizedField.AddPlaceId,
+	Enum.TelemetryStandardizedField.AddUniverseId,
+	Enum.TelemetryStandardizedField.AddOsInfo,
+	Enum.TelemetryStandardizedField.AddSessionInfo
 }
-local StandardizedFields1 = { "addPlaceId", "addUniverseId", "addOSInfo" }
+local StandardizedFields1 = {
+	Enum.TelemetryStandardizedField.AddPlaceId,
+	Enum.TelemetryStandardizedField.AddUniverseId,
+	Enum.TelemetryStandardizedField.AddOsInfo
+}
 local config = {
 	eventName = "InExperienceClickoutToggled",
 	description = "        This is fired when the in-experience clickout webview is opened or closed.\n\t\thttps://github.rbx.com/Roblox/proto-schemas/pull/9488\n    ",

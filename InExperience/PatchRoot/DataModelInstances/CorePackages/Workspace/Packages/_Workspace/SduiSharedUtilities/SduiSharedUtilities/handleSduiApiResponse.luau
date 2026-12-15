@@ -21,6 +21,7 @@ local FFlagSduiAllowNoConfigsBuilt = require(Parent.SharedFlags).FFlagSduiAllowN
 local FFlagSduiAlwaysCacheWithIdentifier = require(Parent.SharedFlags).FFlagSduiAlwaysCacheWithIdentifier
 local FFlagLuaAppEnableSduiHomePage = require(Parent.SharedFlags).FFlagLuaAppEnableSduiHomePage
 local FFlagSduiStreamingRefreshReplacesInputData = require(Parent.SharedFlags).FFlagSduiStreamingRefreshReplacesInputData
+local FFlagSduiPreloadImageClientHint = require(Parent.SharedFlags).FFlagSduiPreloadImageClientHint
 local FFlagSduiFreshInputDataSignalOnRebuild = require(Parent.SharedFlags).FFlagSduiFreshInputDataSignalOnRebuild
 local FFlagSduiSharedLocalizedLiterals = require(Parent.SharedFlags).FFlagSduiSharedLocalizedLiterals
 local FFlagLuaAppSduiHomePageSupport = require(Parent.SharedFlags).FFlagLuaAppSduiHomePageSupport
@@ -52,7 +53,7 @@ local function getLocalizedLiteral(p2)
 end
 
 return function(p2)
-	-- upvalues: FFlagSduiAllowNoConfigsBuilt (copy), FFlagLuaAppEnableSduiHomePage (copy), FFlagSduiStreamingRefreshReplacesInputData (copy), SduiRequestStatus (copy), SduiLogger (copy), SduiErrors (copy), GetSduiDataBinderFunction (copy), FFlagSduiErrorPaths (copy), GetSduiTemplateStoreModule (copy), RecordTemplateUsage (copy), SduiUsageRecorder (copy), SduiProtobufResponseHelpersModule (copy), FFlagSduiSharedLocalizedLiterals (copy), AddSduiErrorContextFieldsFunction (copy), FFlagSduiAlwaysCacheWithIdentifier (copy), SduiInputDataMergeModule (copy), FFlagSduiFreshInputDataSignalOnRebuild (copy), SignalsModule (copy), CreateBuilderConfigFunction (copy), getLocalizedLiteral (copy), GetSduiClientBindingBuilderFunction (copy), FFlagLuaAppSduiHomePageSupport (copy), CryoModule (copy), ProcessClientHintsModule (copy)
+	-- upvalues: FFlagSduiAllowNoConfigsBuilt (copy), FFlagLuaAppEnableSduiHomePage (copy), FFlagSduiStreamingRefreshReplacesInputData (copy), SduiRequestStatus (copy), SduiLogger (copy), SduiErrors (copy), GetSduiDataBinderFunction (copy), FFlagSduiErrorPaths (copy), GetSduiTemplateStoreModule (copy), RecordTemplateUsage (copy), SduiUsageRecorder (copy), SduiProtobufResponseHelpersModule (copy), FFlagSduiSharedLocalizedLiterals (copy), AddSduiErrorContextFieldsFunction (copy), FFlagSduiPreloadImageClientHint (copy), FFlagSduiAlwaysCacheWithIdentifier (copy), SduiInputDataMergeModule (copy), FFlagSduiFreshInputDataSignalOnRebuild (copy), SignalsModule (copy), CreateBuilderConfigFunction (copy), getLocalizedLiteral (copy), GetSduiClientBindingBuilderFunction (copy), FFlagLuaAppSduiHomePageSupport (copy), CryoModule (copy), ProcessClientHintsModule (copy)
 	local Response = p2.response
 	local DecodeResponseFunction = p2.decodeResponse
 	local ParsePageEntriesFromResponseFunction = p2.parsePageEntriesFromResponse
@@ -185,6 +186,7 @@ return function(p2)
 	
 	local t1 = {}
 	local v2 = nil
+	local T = if FFlagSduiPreloadImageClientHint and not PaginateResponse then {} else nil
 	local v3 = #ParsePageEntriesFromResponseResult > 1
 	for _, value in ParsePageEntriesFromResponseResult do
 		local Identifier = value.identifier
@@ -268,6 +270,10 @@ return function(p2)
 						category = value.category,
 						surfacing = value.surfacing
 					}
+					
+					if T then
+						table.insert(T, Result3)
+					end
 				else
 					local config = { name = RobloxComponentType, message = `{Result3}` }
 					
@@ -314,7 +320,7 @@ return function(p2)
 			t1[Text].nextPagePostBody = if NextPagePostBody then NextPagePostBody else CryoModule.None
 		end
 	end
-	if FFlagSduiFreshInputDataSignalOnRebuild and SetInputDataSignalsForRequestFunction and v2 then
+	if FFlagSduiFreshInputDataSignalOnRebuild and (SetInputDataSignalsForRequestFunction and v2) then
 		for i, value1 in v2 do
 			SetInputDataSignalsForRequestFunction(ConfigCacheKey, i, value1)
 		end
@@ -355,11 +361,14 @@ return function(p2)
 	
 	LoadTimer.logSduiClientHintsBegin()
 	local Success4, Result4 = pcall(function()
-		-- upvalues: ProcessClientHintsModule (upval), ParsePageEntriesFromResponseResult (copy), getTemplateForRobloxComponent (copy), getKnownTemplates (copy)
+		-- upvalues: ProcessClientHintsModule (upval), ParsePageEntriesFromResponseResult (copy), getTemplateForRobloxComponent (copy), getKnownTemplates (copy), T (copy), ConfigCacheKey (copy), SurfaceKey (copy)
 		ProcessClientHintsModule({
 			pageEntries = ParsePageEntriesFromResponseResult,
 			getTemplateForRobloxComponent = getTemplateForRobloxComponent,
-			getKnownTemplates = getKnownTemplates
+			getKnownTemplates = getKnownTemplates,
+			builtConfigs = if T and #T > 0 then T else nil,
+			configKey = ConfigCacheKey,
+			surfaceKey = SurfaceKey
 		})
 	end)
 	LoadTimer.logSduiClientHintsEnd()

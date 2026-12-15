@@ -23,7 +23,8 @@
 	Enums = {
 		Counter = require(script.Enums.Counter),
 		Stat = require(script.Enums.Stat),
-		SearchLandingPageWidgetEnum = require(script.Enums.SearchLandingPageWidgetEnum)
+		SearchLandingPageWidgetEnum = require(script.Enums.SearchLandingPageWidgetEnum),
+		InventorySearchEntryPointEnum = require(script.Enums.InventorySearchEntryPointEnum)
 	},
 	Flags = {
 		GetFFlagAXRecentlyViewedCounters = require(script.Flags.GetFFlagAXRecentlyViewedCounters)

@@ -7,7 +7,6 @@ local PlaceVersionHistoryModule = require(Parent.DataHydration.PlaceVersionHisto
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local TimeModule = require(Parent.Time)
-local FFlagBuildExperienceClickEventIdsModule = require(BuildExperience.Flags.FFlagBuildExperienceClickEventIds)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local LaunchExperienceModule = require(Parent.BuildExperiencePlaytestLaunch.launchExperience)
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
@@ -18,7 +17,7 @@ local UseAbbreviatedNumberLocalizationFunction = LocalizationModule.Hooks.useAbb
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 
 return function(p1)
-	-- upvalues: PlaceVersionHistoryModule (copy), ReactModule (copy), SignalsReactModule (copy), GameGetGameInfoStoreModule (copy), GameGetVotesStoreModule (copy), VersionHistoryUtilsModule (copy), UseLocalizationFunction (copy), DateHelper (copy), LocalizationStringsModule (copy), UseAbbreviatedNumberLocalizationFunction (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperienceClickEventIdsModule (copy), LaunchExperienceModule (copy)
+	-- upvalues: PlaceVersionHistoryModule (copy), ReactModule (copy), SignalsReactModule (copy), GameGetGameInfoStoreModule (copy), GameGetVotesStoreModule (copy), VersionHistoryUtilsModule (copy), UseLocalizationFunction (copy), DateHelper (copy), LocalizationStringsModule (copy), UseAbbreviatedNumberLocalizationFunction (copy), SendBuildExperienceEventModule (copy), LaunchExperienceModule (copy)
 	local PlaceVersionHistoryStore = PlaceVersionHistoryModule.getPlaceVersionHistoryStore()
 	local UseSignalStateResult = SignalsReactModule.useSignalState(ReactModule.useMemo(function()
 		-- upvalues: PlaceVersionHistoryStore (copy), p1 (copy)
@@ -60,7 +59,7 @@ return function(p1)
 	local v3 = ""
 	
 	if PlaceVersion then
-		v1, v2, v27 = VersionHistoryUtilsModule.getCreatedDateParts(PlaceVersion.createdTime)
+		v1, v2, v26 = VersionHistoryUtilsModule.getCreatedDateParts(PlaceVersion.createdTime)
 	end
 	local UseLocalizationResult = UseLocalizationFunction({
 		createdDate = {
@@ -90,11 +89,11 @@ return function(p1)
 	local UseAbbreviatedNumberLocalizationResult = UseAbbreviatedNumberLocalizationFunction(if UseSignalStateResult3 then UseSignalStateResult3.upVotes else nil)
 	local UseAbbreviatedNumberLocalizationResult1 = UseAbbreviatedNumberLocalizationFunction(if UseSignalStateResult1 then UseSignalStateResult1.totalVisits else nil)
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: SendBuildExperienceEventModule (upval), p1 (copy), FFlagBuildExperienceClickEventIdsModule (upval), LaunchExperienceModule (upval)
+		-- upvalues: SendBuildExperienceEventModule (upval), p1 (copy), LaunchExperienceModule (upval)
 		SendBuildExperienceEventModule("PLAYTEST_CLICK", {
 			universeId = p1.universeId,
 			placeId = p1.placeId,
-			conversationId = if FFlagBuildExperienceClickEventIdsModule then p1.sessionId else nil
+			conversationId = p1.sessionId
 		}, { context = "LiveVersionCard" })
 		LaunchExperienceModule(p1.placeId, "LiveVersionCard")
 		

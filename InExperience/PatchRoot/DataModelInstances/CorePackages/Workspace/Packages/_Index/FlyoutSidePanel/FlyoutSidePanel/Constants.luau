@@ -1,8 +1,5 @@
 ﻿local Parent = script:FindFirstAncestor("FlyoutSidePanel").Parent
 local FlyoutSidePanelIXP = require(Parent.SharedExperimentDefinition).FlyoutSidePanelIXP
-local FFlagEnableChartsInFlyout = require(Parent.SharedFlags).FFlagEnableChartsInFlyout
-local FFlagUserLibrary = require(Parent.SharedFlags).FFlagUserLibrary
-local FFlagFlyoutAddAdjustScreenModule = require(script.Parent.Flags.FFlagFlyoutAddAdjustScreen)
 
 return {
 	FLYOUT_SIDE_PANEL_WIDTH = 351,
@@ -15,12 +12,11 @@ return {
 	MAX_SHOWN_STATUS_INDICATOR_COUNT = 99,
 	FLYOUT_DEFAULT_POLICY = {
 		MyLibrary = {
-			if FFlagUserLibrary then "UserLibrary" else "Favorites", "ContinuePlaying",
-			if FFlagEnableChartsInFlyout and FlyoutSidePanelIXP.isChartsInFlyoutEnabled() then "Charts" else nil,
+			if require(Parent.SharedFlags).FFlagUserLibrary then "UserLibrary" else "Favorites",
+			"ContinuePlaying",
+			if require(Parent.SharedFlags).FFlagEnableChartsInFlyout and FlyoutSidePanelIXP.isChartsInFlyoutEnabled() then "Charts" else nil,
 			"Connections", "Communities", "Inventory", "Trades", "Messages", "Blackbird",
-			"Premium", "GiftCards", "Redeem", "Settings",
-			if FFlagFlyoutAddAdjustScreenModule then "AdjustScreen" else nil,
-			"HelpAndSafety"
+			"Premium", "GiftCards", "Redeem", "Settings", "AdjustScreen", "HelpAndSafety"
 		},
 		AdditionalNavigation = { "Events", "Moments", "Learn", "CreateGames" }
 	}

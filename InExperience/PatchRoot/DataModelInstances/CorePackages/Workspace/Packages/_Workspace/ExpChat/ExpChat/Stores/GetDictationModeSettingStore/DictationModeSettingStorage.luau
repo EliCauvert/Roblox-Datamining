@@ -1,5 +1,5 @@
 ﻿local ExpChat = script:FindFirstAncestor("ExpChat")
-local PerUserAppStorageModule = require(ExpChat.Utils.perUserAppStorage)
+local PerUserAppStorageModule = require(ExpChat.Parent.ExpChatShared.perUserAppStorage)
 local DictationModeModule = require(ExpChat.ChatInput.UI.ChatInputBar.Dictation.DictationMode)
 
 return {

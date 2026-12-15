@@ -1,7 +1,10 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ChatAttachmentTileStatusModule = require(script.Parent.ChatAttachmentTileStatus)
+local _ = require(BuildExperience.Chat.chatTypes)
+local FFlagBuildChatAttachmentTileShiftBackgroundModule = require(BuildExperience.Flags.FFlagBuildChatAttachmentTileShiftBackground)
 local FoundationProvider = FoundationModule.FoundationProvider
 local Icon = FoundationModule.Icon
 local IconButton = FoundationModule.IconButton
@@ -70,7 +73,7 @@ local function PendingOverlay(p1)
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ChatAttachmentTileStatusModule (copy), ReactModule (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), View (copy), PendingOverlay (copy), ColorModeScope (copy), ColorMode (copy)
+	-- upvalues: UseTokensFunction (copy), ChatAttachmentTileStatusModule (copy), ReactModule (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), View (copy), FFlagBuildChatAttachmentTileShiftBackgroundModule (copy), PendingOverlay (copy), ColorModeScope (copy), ColorMode (copy)
 	local UseTokensResult = UseTokensFunction()
 	
 	if p1.aspectRatio <= 0 or p1.aspectRatio >= 1e999 then
@@ -96,9 +99,13 @@ return function(p1)
 	})
 	
 	return ReactModule.createElement(View, {
-		tag = "radius-medium clip bg-surface-100",
 		LayoutOrder = Tile.LayoutOrder,
 		Size = UDim2.fromOffset(math.round(Size2000 * p1.aspectRatio / 2) * 2, Size2000),
+		tag = {
+			["radius-medium clip"] = true,
+			["bg-shift-100"] = FFlagBuildChatAttachmentTileShiftBackgroundModule,
+			["bg-surface-100"] = not FFlagBuildChatAttachmentTileShiftBackgroundModule
+		},
 		testId = TestId
 	}, {
 		Content = ReactModule.createElement(ReactModule.Fragment, nil, p1.children),

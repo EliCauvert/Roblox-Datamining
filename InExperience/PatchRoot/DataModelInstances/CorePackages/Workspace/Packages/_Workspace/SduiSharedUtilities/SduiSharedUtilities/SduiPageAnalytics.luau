@@ -1,5 +1,7 @@
 ﻿local TelemetryService = game:GetService("TelemetryService")
-local _ = require(script:FindFirstAncestor("SduiSharedUtilities").SduiIntegrationTypes)
+local SduiSharedUtilities = script:FindFirstAncestor("SduiSharedUtilities")
+local _ = require(SduiSharedUtilities.ImageShare.ImageShareError)
+local _ = require(SduiSharedUtilities.SduiIntegrationTypes)
 local config = {
 	eventName = "Sdui_PageLoadTimer",
 	description = "Duration for sdui page loading, network requests",
@@ -65,13 +67,20 @@ local config8 = {
 	backends = { "RobloxTelemetryCounter" },
 	lastUpdated = { 26, 10, 6 }
 }
+local config9 = {
+	eventName = "Sdui_ImageShareFunnel",
+	description = "One row per step of an SDUI image share, joined on shareFlowId",
+	throttlingPercentage = 10000,
+	backends = { "EventIngest" },
+	lastUpdated = { 26, 12, 9 }
+}
 
 return {
 	sendLoadTimerEvent = function(CustomFields)
 		-- upvalues: TelemetryService (copy), config (copy)
 		TelemetryService:LogEvent(config, {
 			customFields = CustomFields,
-			standardizedFields = { "addOSInfo" }
+			standardizedFields = { Enum.TelemetryStandardizedField.AddOsInfo }
 		})
 	end,
 	sendPageStatusEvent = function(PageKey, p1, p2)
@@ -100,7 +109,7 @@ return {
 		-- upvalues: TelemetryService (copy), config1 (copy)
 		TelemetryService:LogEvent(config1, {
 			customFields = { surfaceKey = SurfaceKey },
-			standardizedFields = { "addOSInfo" }
+			standardizedFields = { Enum.TelemetryStandardizedField.AddOsInfo }
 		})
 	end,
 	sendRequestOutcomeCounter = function(PageKey, Endpoint, Outcome, p1, HttpError)
@@ -133,14 +142,24 @@ return {
 				status = if p1 == "Ready" or p1 == "NotReady" or p1 == "Failed" then p1 else "unknown",
 				inFlight = tostring(p2)
 			},
-			standardizedFields = { "addOSInfo" }
+			standardizedFields = { Enum.TelemetryStandardizedField.AddOsInfo }
 		})
 	end,
 	sendStaleResponseDiscarded = function(Surface, Mode, Stage)
 		-- upvalues: TelemetryService (copy), config8 (copy)
 		TelemetryService:LogCounter(config8, {
 			customFields = { surface = Surface, mode = Mode, stage = Stage },
-			standardizedFields = { "addOSInfo" }
+			standardizedFields = { Enum.TelemetryStandardizedField.AddOsInfo }
+		})
+	end,
+	sendImageShareFunnelEvent = function(CustomFields)
+		-- upvalues: TelemetryService (copy), config9 (copy)
+		TelemetryService:LogEvent(config9, {
+			customFields = CustomFields,
+			standardizedFields = {
+				Enum.TelemetryStandardizedField.AddOsInfo,
+				Enum.TelemetryStandardizedField.AddSessionInfo
+			}
 		})
 	end
 }

@@ -6,12 +6,14 @@ local ViewRecyclerModule = require(Parent.ViewRecycler)
 local SignalsReactModule = require(Parent.SignalsReact)
 local SignalsModule = require(Parent.Signals)
 local SizingModule = require(script.Parent.Parent.Sizing)
+local DisplayModule = require(script.Parent.Display)
 local BubbleItemFrameModule = require(script.Parent.Bubble.BubbleItemFrame)
 local MessageBubbleItemModule = require(script.Parent.Bubble.MessageBubbleItem)
 local DiscussionItemFrameModule = require(script.Parent.Discussion.DiscussionItemFrame)
 local MessageDiscussionItemModule = require(script.Parent.Discussion.MessageDiscussionItem)
 local InlineItemFrameModule = require(script.Parent.Inline.InlineItemFrame)
 local MessageInlineItemModule = require(script.Parent.Inline.MessageInlineItem)
+local SystemInlineItemModule = require(script.Parent.Inline.SystemInlineItem)
 local SystemItemModule = require(script.Parent.SystemItem)
 local TimestampItemModule = require(script.Parent.TimestampItem)
 local GroupMessagesModule = require(script.Parent.groupMessages)
@@ -22,6 +24,7 @@ local UseKeepEndOnResizeModule = require(script.Parent.useKeepEndOnResize)
 local UseMessageListLayoutModule = require(script.Parent.useMessageListLayout)
 local UsePropSignalModule = require(ChatUIPrimitives.Hooks.usePropSignal)
 local FFlagExpChatMessageListScrollParityModule = require(ChatUIPrimitives.Flags.FFlagExpChatMessageListScrollParity)
+local FFlagExpChatMessageListInlineMetricsModule = require(ChatUIPrimitives.Flags.FFlagExpChatMessageListInlineMetrics)
 local FIntExpChatMessageListOverscanRowsModule = require(ChatUIPrimitives.Flags.FIntExpChatMessageListOverscanRows)
 local _ = require(script.Parent.Parent.Types)
 local CreateResult = ViewRecyclerModule.ChatPreset.create()
@@ -67,6 +70,7 @@ local RecyclableView1 = ViewRecyclerModule.createRecyclableView(function()
 		testId = "message-list-end-spacer"
 	})
 end, config)
+local SystemInlineItemModule1 = if FFlagExpChatMessageListInlineMetricsModule then SystemInlineItemModule else SystemItemModule
 local config3 = {
 	inline = {
 		message = ViewRecyclerModule.createRecyclableView(function(p1)
@@ -82,9 +86,9 @@ local config3 = {
 			})
 		end, config),
 		system = ViewRecyclerModule.createRecyclableView(function(p1)
-			-- upvalues: ReactModule (copy), InlineItemFrameModule (copy), SystemItemModule (copy)
+			-- upvalues: ReactModule (copy), InlineItemFrameModule (copy), SystemInlineItemModule1 (copy)
 			return ReactModule.createElement(InlineItemFrameModule, {}, {
-				Item = ReactModule.createElement(SystemItemModule, { itemSignal = p1.itemSignal })
+				Item = ReactModule.createElement(SystemInlineItemModule1, { itemSignal = p1.itemSignal })
 			})
 		end, config),
 		header = RecyclableView
@@ -130,7 +134,7 @@ local config3 = {
 }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), SignalsModule (copy), ProjectMessageEnvelopeModule (copy), UsePropSignalModule (copy), GroupMessagesModule (copy), SignalsReactModule (copy), config3 (copy), SizingModule (copy), UseMessageListLayoutModule (copy), IsScrollInputModule (copy), config1 (copy), config2 (copy), getRowKey (copy), FFlagExpChatMessageListScrollParityModule (copy), UseKeepEndOnResizeModule (copy), CreateResult (copy), ViewRecyclerModule (copy), FIntExpChatMessageListOverscanRowsModule (copy), EndReachedThreshold (copy)
+	-- upvalues: ReactModule (copy), SignalsModule (copy), ProjectMessageEnvelopeModule (copy), UsePropSignalModule (copy), FFlagExpChatMessageListInlineMetricsModule (copy), DisplayModule (copy), GroupMessagesModule (copy), SignalsReactModule (copy), config3 (copy), SizingModule (copy), UseMessageListLayoutModule (copy), IsScrollInputModule (copy), config1 (copy), config2 (copy), getRowKey (copy), FFlagExpChatMessageListScrollParityModule (copy), UseKeepEndOnResizeModule (copy), CreateResult (copy), ViewRecyclerModule (copy), FIntExpChatMessageListOverscanRowsModule (copy), EndReachedThreshold (copy)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: SignalsModule (upval), p1 (copy), ProjectMessageEnvelopeModule (upval)
 		local t = {}
@@ -157,7 +161,8 @@ return function(p1)
 	local UsePropSignalModuleResult = UsePropSignalModule(p1.maxGroupSize)
 	local UsePropSignalModuleResult1 = UsePropSignalModule(p1.maxGroupGapMs)
 	local UsePropSignalModuleResult2 = UsePropSignalModule(p1.groupingEnabled)
-	local IsNotDiscussion = p1.displayMode ~= "discussion"
+	local Mode = if FFlagExpChatMessageListInlineMetricsModule then DisplayModule.getMode(p1.display, p1.displayMode) else p1.displayMode
+	local IsNotDiscussion = Mode ~= "discussion"
 	local UseSignalStateResult = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
 		-- upvalues: SignalsModule (upval), UseMemoResult (copy), UsePropSignalModuleResult2 (copy), GroupMessagesModule (upval), UsePropSignalModuleResult (copy), UsePropSignalModuleResult1 (copy), IsNotDiscussion (copy)
 		local t = {}
@@ -178,11 +183,11 @@ return function(p1)
 		IsNotDiscussion
 	})))
 	local UseResult = ReactModule.useCallback(function(p2)
-		-- upvalues: config3 (upval), p1 (copy)
-		local Entry = config3[p1.displayMode]
+		-- upvalues: Mode (copy), config3 (upval)
+		local Entry = if Mode == "inline" or Mode == "bubble" or Mode == "discussion" then config3[Mode] else nil
 		
 		if Entry == nil then
-			error("Invalid display mode: " .. p1.displayMode)
+			error("Invalid display mode: " .. tostring(Mode))
 		end
 		local Entry1 = Entry[p2.kind]
 		
@@ -190,10 +195,10 @@ return function(p1)
 			error("Invalid row kind: " .. p2.kind)
 		end
 		return Entry1
-	end, { p1.displayMode })
+	end, { Mode })
 	local UseMeasuredResult = SizingModule.useMeasured()
 	local UseResolvedSizingResult = SizingModule.useResolvedSizing(if UseMeasuredResult then UseMeasuredResult.density else "regular", if UseMeasuredResult then UseMeasuredResult.widthUnits else 1)
-	local UseMessageListLayoutModuleResult = UseMessageListLayoutModule(if p1.displayMode == "discussion" then UseResolvedSizingResult.discussion.estimatedRowHeight else nil)
+	local UseMessageListLayoutModuleResult = UseMessageListLayoutModule(if Mode == "discussion" then UseResolvedSizingResult.discussion.estimatedRowHeight else nil)
 	local ScrollBarThickness = UseResolvedSizingResult.list.scrollBarThickness
 	local ScrollBarInset = UseResolvedSizingResult.list.scrollBarInset
 	local ScrollBarColor = UseResolvedSizingResult.list.scrollBarColor
@@ -231,7 +236,7 @@ return function(p1)
 		ScrollBarColor
 	})
 	local HasHeader = p1.header ~= nil
-	local IsBubble: boolean = p1.displayMode == "bubble" or p1.displayMode == "discussion"
+	local IsBubble: boolean = Mode == "bubble" or Mode == "discussion"
 	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: UseSignalStateResult (copy), HasHeader (copy), IsBubble (copy), config1 (upval), config2 (upval), getRowKey (upval)
 		local Copy = if HasHeader or IsBubble then table.clone(UseSignalStateResult) else UseSignalStateResult

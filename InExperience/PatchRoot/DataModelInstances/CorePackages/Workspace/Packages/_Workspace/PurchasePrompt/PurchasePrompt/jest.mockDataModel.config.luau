@@ -7,7 +7,8 @@ return {
 		"**/launchRobuxPackagePurchase.test",
 		"**/NativePurchaseFinishedConnector.test",
 		"**/NativePurchaseFinishedConnectorFlagOff.test",
-		"**/Network.getPlayerOwns.test",
+		"**/Network.getPlayerOwns.test", "**/Network.engineGcsChallengeHandling.test",
+		"**/Network.engineGcsChallengeHandlingRentalAndDeepLinkOff.test",
 		"**/ProductPurchaseContainerGameplayPaused.test",
 		"**/ProductPurchaseContainerDidMount.test"
 	},

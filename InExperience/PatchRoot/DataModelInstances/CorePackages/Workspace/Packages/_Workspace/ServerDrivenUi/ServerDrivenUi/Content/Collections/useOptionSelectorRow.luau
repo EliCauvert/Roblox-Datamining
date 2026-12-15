@@ -7,6 +7,7 @@ local SduiComponentType = SduiCoreSystemModule.SduiComponentType
 local SduiErrorType = SduiCoreSystemModule.SduiErrors.SduiErrorType
 local SduiVariableItemWidthCarouselModule = require(ServerDrivenUi.Content.Collections.SduiVariableItemWidthCarousel)
 local FFlagSduiOptionSelectorFeed = require(Parent.SharedFlags).FFlagSduiOptionSelectorFeed
+local FFlagSduiOptionSelectorRowSkipLoadingImpressions = require(Parent.SharedFlags).FFlagSduiOptionSelectorRowSkipLoadingImpressions
 local FFlagSduiOptionImpressionsEventName = require(Parent.SharedFlags).FFlagSduiOptionImpressionsEventName
 local FFlagSduiOptionSelectorHeaderComponent = require(Parent.SharedFlags).FFlagSduiOptionSelectorHeaderComponent
 local FFlagSduiSearchGuidedPills = require(Parent.SharedFlags).FFlagSduiSearchGuidedPills
@@ -15,7 +16,7 @@ local FFlagSduiOptionSelectorAnchorTag = require(Parent.SharedFlags).FFlagSduiOp
 local FFlagSduiOptionSelectorSkipSelectedRefresh = require(Parent.SharedFlags).FFlagSduiOptionSelectorSkipSelectedRefresh
 
 return function(p1, p2)
-	-- upvalues: ReactModule (copy), FFlagSduiOptionSelectorFeed (copy), SduiErrorType (copy), SduiComponentType (copy), FFlagSduiOptionSelectorSkipSelectedRefresh (copy), FFlagSduiChartsSortDetailGenreFilter (copy), FFlagSduiSearchGuidedPills (copy), FFlagSduiOptionSelectorAnchorTag (copy), CryoModule (copy), SduiVariableItemWidthCarouselModule (copy), FFlagSduiOptionImpressionsEventName (copy), FFlagSduiOptionSelectorHeaderComponent (copy)
+	-- upvalues: ReactModule (copy), FFlagSduiOptionSelectorFeed (copy), SduiErrorType (copy), SduiComponentType (copy), FFlagSduiOptionSelectorSkipSelectedRefresh (copy), FFlagSduiChartsSortDetailGenreFilter (copy), FFlagSduiSearchGuidedPills (copy), FFlagSduiOptionSelectorAnchorTag (copy), CryoModule (copy), SduiVariableItemWidthCarouselModule (copy), FFlagSduiOptionImpressionsEventName (copy), FFlagSduiOptionSelectorRowSkipLoadingImpressions (copy), FFlagSduiOptionSelectorHeaderComponent (copy)
 	local SduiContext = p1.sduiContext
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local PendingOption = (if FFlagSduiOptionSelectorFeed and p2 then p2.pendingOption else nil) or (UseStateResult or p1.selectedOption)
@@ -132,6 +133,7 @@ return function(p1, p2)
 		layoutOrder = FFlagSduiOptionSelectorFeed and p1.layoutOrder or 1,
 		impressionEventName = if FFlagSduiOptionImpressionsEventName then p1.optionImpressionEventName else nil,
 		skipItemImpressionsLog = if FFlagSduiOptionImpressionsEventName then p1.skipOptionItemImpressionsLog else nil,
+		disableImpressionsDetector = if FFlagSduiOptionSelectorFeed and FFlagSduiOptionSelectorRowSkipLoadingImpressions and p2 then p2.pendingOption ~= nil else nil,
 		scrollViewPositionChangedSignal = p1.scrollViewPositionChangedSignal,
 		verticalScrollingFrameRef = p1.verticalScrollingFrameRef,
 		selectionOrderBase = p1.selectionOrderBase,

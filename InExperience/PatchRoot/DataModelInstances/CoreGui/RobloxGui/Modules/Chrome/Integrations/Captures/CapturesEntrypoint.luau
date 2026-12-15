@@ -12,6 +12,7 @@ local FFlagUseUIOverlayForCloudPlay = SharedFlagsModule.FFlagUseUIOverlayForClou
 local FFlagAllowGrayUnsupportedFeatures = SharedFlagsModule.FFlagAllowGrayUnsupportedFeatures
 local InExperienceCloudPlayModule = require(CorePackages.Workspace.Packages.InExperienceCloudPlay)
 local FFlagKeepSideSheetOpenBesideMenu = SharedFlagsModule.FFlagKeepSideSheetOpenBesideMenu
+local FFlagUnibarCapturesToggleModule = require(Chrome.Flags.FFlagUnibarCapturesToggle)
 local ChromeModule = require(CorePackages.Workspace.Packages.Chrome)
 local SideSheetOpenBehavior = ChromeModule.Enums.SideSheetOpenBehavior
 local SideSheetPlacement = ChromeModule.Enums.SideSheetPlacement
@@ -57,5 +58,31 @@ if FFlagEnableConsoleExpControls and not IsCloudClient then
 	if not (if ReadResult then CapturesPolicy.Mapper(ReadResult).eligibleForCapturesFeature() else false) then
 		RegisterResult.availability:forceUnavailable()
 	end
+end
+if FFlagUnibarCapturesToggleModule then
+	local Availability = RegisterResult.availability
+	local RegisterResult1 = ServiceModule:register({
+		id = "captures_unibar_toggle",
+		label = "Feature.SettingsHub.Label.Captures",
+		initialAvailability = Availability:get(),
+		sideSheetPlacement = SideSheetPlacement.None,
+		activated = function(_)
+			-- upvalues: CapturesAppModule (copy)
+			CapturesAppModule.onToggleActivationFromChrome()
+		end,
+		disabledActivated = if IsCloudClient then showUnsupportedSnackbar else nil,
+		isActivated = NewResult,
+		isDisabled = if IsCloudClient then true else nil,
+		components = {
+			Icon = function(_)
+				-- upvalues: CommonIconModule (copy), NewResult (copy)
+				return CommonIconModule("PhotoCamera", nil, NewResult)
+			end
+		}
+	})
+	Availability:connect(function()
+		-- upvalues: RegisterResult1 (copy), Availability (copy)
+		RegisterResult1.availability:set(Availability:get())
+	end)
 end
 return RegisterResult

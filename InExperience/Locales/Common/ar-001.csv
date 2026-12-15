@@ -60,6 +60,7 @@ Amp.Upsell.Title.RequestSent,تم إرسال الطلب
 Authentication.AccountSwitch.Action.SwitchAccount,تبديل الحسابات
 Authentication.AccountSwitch.Header.SwitchAccountSentenceCase,
 Authentication.CrossDevice.Heading.QuickLogin,تسجيل دخول سريع
+Authentication.CrossDevice.Label.InvalidLocationError,لم نتمكن من مطابقة موقعك مع الجهاز الذي يحاول تسجيل الدخول. الرجاء المحاولة مرة أخرى على الشبكة ذاتها.
 Authentication.Login.Action.DownloadNow,تنزيل الآن
 Authentication.Login.Action.Leave,مغادرة
 Authentication.Login.Action.QuickSignIn,
@@ -185,6 +186,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_CageMeshDistanceHead,لا يتبع قف�
 Common.UGCValidation.ErrorLabel.AQSWarn_CageRelevancy,ما نسبته {irrelevant_percent}% من رؤوس القفص الخارجي المعدلة لا تغطي الإكسسوار. يُرجى ضبط القفص ليتناسب بشكل أفضل مع شكل الإكسسوار.
 Common.UGCValidation.ErrorLabel.AQSWarn_CageUV,يحتوي {cage_name} على قيم إحداثيات UV غير صحيحة. توجد {incorrect_uv_count} من إحداثيات UV غير صحيحة ({unreferenced_vertex_count} بدون مرجع، و{non_template_uv_count} لا تتبع القالب، و{duplicate_mapping_count} من التعيينات المكررة)، بالإضافة إلى {unmatched_template_count} من رؤوس القوالب غير المطابقة.
 Common.UGCValidation.ErrorLabel.AQSWarn_DegenTriangles,يحتوي الجزء {partName} على نسبة {degenerate_triangle_percent}% من المثلثات الملتوية.
+Common.UGCValidation.ErrorLabel.AQSWarn_DynamicHead,توجد مشكلات في جودة تعبيرات الرأس الديناميكي. إغلاق العين اليسرى على الشاشة (النقاط الحمراء على الجانب الأيسر من الرأس في مكون التصور الإضافي): {left_eye_close}، إغلاق العين اليمنى على الشاشة (النقاط الزرقاء على الجانب الأيمن من الرأس في مكون التصور الإضافي): {right_eye_close}، فتح الفم (النقاط الخضراء في مكون التصور الإضافي): {mouth_open}، السعادة: {is_happy}، الحزن: {is_sad}. كلما ارتفعت النتيجة كان ذلك أفضل، وتؤدي النتيجة {threshold} أو أقل إلى فشل الرفع. تكون قيمة إغلاق العين 1.00 عندما تنغلق العين تمامًا، و0 عندما لا تتحرك. تعني النتيجة السالبة أن التعبير تحرك في الاتجاه الخاطئ أو أكثر من اللازم، مثل أن تنفتح العين أكثر، أو يتجاوز الجفن العلوي الجفن السفلي بمسافة كبيرة. قد تعني النتيجة -1.00 أيضًا أن النقاط العلوية والسفلية لتلك العين أو للفم تقع على الارتفاع نفسه في الوضعية المحايدة، فلا توجد فتحة يمكن قياسها.
 Common.UGCValidation.ErrorLabel.AQSWarn_JointNumber,تهيئة مفاصل غير متوقعة. إجمالي المفاصل: {joint_number}، مفاصل اليد اليسرى: {left_hand_joint_number}، مفاصل اليد اليمنى: {right_hand_joint_number}.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshIslandVolume,يحتوي الجزء {partName} على {num_small_volume_islands} من الجزر الصغيرة المنفصلة من أصل mesh من إجمالي {num_disconnected_components} من المكونات. يرجى إزالة الأشكال الهندسية العائمة.
 Common.UGCValidation.ErrorLabel.AQSWarn_MeshManifold,يحتوي الجزء {partName} على أشكال هندسية غير متشعبة. يُرجى التحقق من وجود أوجه غير مستوية أو أسطح تتقاطع مع نفسها أو حواف مشتركة بين أكثر من وجهين.
@@ -193,7 +195,7 @@ Common.UGCValidation.ErrorLabel.AQSWarn_MeshOutsideOuterCage,تقع ما نسب�
 Common.UGCValidation.ErrorLabel.AQSWarn_MissingData,تعذر احتساب بيانات التحقق لـ {measureName} لأن بيانات الإدخال غير مكتملة أو غير صالحة. هذا لا يمنع عملية الرفع.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureComplexity,تتميز الهيئة {textureName} بانخفاض تعقيدها. قد تفتقر الهيئة إلى التفاصيل أو التباين الكافيين.
 Common.UGCValidation.ErrorLabel.AQSWarn_TextureResolution,تتميز الهيئة {textureName} بدقة منخفضة تبلغ {texture_width}x{texture_height}. يُرجى استخدام هيئة ذات دقة أعلى.
-Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,يحتوي الجزء {partName} على نسبة {intersecting_tri_face_percent}% من الأوجه المتقاطعة ذاتيًا، وهو ما يتجاوز النسبة المسموح بها البالغة {threshold}%.
+Common.UGCValidation.ErrorLabel.AQSWarn_TriangleIntersection,يحتوي الجزء {partName} على نسبة {intersecting_tri_face_percent}% من الأوجه المتقاطعة ذاتيًا، وهو ما يتجاوز النسبة المسموح بها البالغة {threshold}%. يحدد مكون التصور الإضافي هذه الأوجه بخط أحمر. حرّك رؤوسها حتى لا يخترق السطح نفسه. في القفص، يكون ذلك عادةً موضعًا ينطوي فيه القفص على نفسه.
 Common.UGCValidation.ErrorLabel.AQSWarn_UVBound,يحتوي الجزء {partName} على نسبة {uv_outside_bound_vert_percent} % من رؤوس إحداثيات UV خارج الحدود [0،1].
 Common.UGCValidation.ErrorLabel.AQSWarn_VertexSimilarity,يحتوي الجزء {partName} على نسبة {similar_vertex_percent}% من الرؤوس المتطابقة، وهو ما يتجاوز النسبة المسموح بها البالغة {threshold}%.
 Common.UGCValidation.ErrorLabel.AccessoryAttachmentOutOfBounds,"يجب وضع نقطة اتصال الإكسسوار ""{AttachmentName}"" في الجزء ""{PartName}"" بالقرب من سطح mesh. الموضع الحالي [{CurrentPosition}] خارج النطاق الصالح. انقله ليكون أقرب إلى [{ClosestValidPosition}]."
@@ -327,11 +329,11 @@ Common.UGCValidation.ErrorLabel.Extents_PartAboveParent,لا يمكن لـ {lowe
 Common.UGCValidation.ErrorLabel.FaceControlsOverrideFACSNotEmpty,يجب أن تكون خاصية InternalOverrideFACSData في FaceControls فارغة عند الرفع.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_EyesMissing,يفتقر الوجه الأساسي إلى ملامح العين المطلوبة. يُرجى إضافة عينين إلى الوجه الأساسي والمحاولة مرة أخرى.
 Common.UGCValidation.ErrorLabel.FacialFeaturePresence_MouthMissing,يفتقر الوجه الأساسي إلى الفم المطلوب. يرجى إضافة فم إلى الوجه الأساسي والمحاولة مرة أخرى.
-Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,تعذّر رصد تعبير السعادة. قم بضبط غلاف الفم أو نظام تعبير السعادة حتى يتشكل مجسم الفم المسقط كما هو متوقع.
+Common.UGCValidation.ErrorLabel.FacsDeformation_HappyNotShown,تعذّر رصد تعبير السعادة. اضبط قفص الفم (النقاط الخضراء في مكون التصور الإضافي) أو عناصر تحكم FACS لتعبير السعادة حتى يتشكل mesh الفم المُسقَط كما هو متوقع.
 Common.UGCValidation.ErrorLabel.FacsDeformation_LeftEyeNotClose,لا تُغلق العين اليسرى على الشاشة (النقاط الحمراء على الجانب الأيسر من الرأس في مكون التصور الإضافي) بما فيه الكفاية. تحقق من عناصر تحكم نظام FACS للعين اليمنى والقفص المقابل.
-Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,تعذّر رصد تعبير فتح الفم. قم بضبط غلاف الفم أو نظام تعبير فتح الفم حتى يتشكل مجسم الفم المسقط كما هو متوقع.
+Common.UGCValidation.ErrorLabel.FacsDeformation_MouthNotOpen,تعذّر رصد تعبير فتح الفم. اضبط قفص الفم (النقاط الخضراء في مكون التصور الإضافي) أو عناصر تحكم FACS لتعبير فتح الفم حتى يتشكل mesh الفم المُسقَط كما هو متوقع.
 Common.UGCValidation.ErrorLabel.FacsDeformation_RightEyeNotClose,لا تُغلق العين اليمنى على الشاشة (النقاط الزرقاء على الجانب الأيمن من الرأس في مكون التصور الإضافي) بما فيه الكفاية. تحقق من عناصر تحكم نظام FACS للعين اليسرى والقفص المقابل.
-Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,تعذّر رصد تعبير الحزن. قم بضبط غلاف الفم أو نظام تعبير الحزن حتى يتشكل مجسم الفم المسقط كما هو متوقع.
+Common.UGCValidation.ErrorLabel.FacsDeformation_SadNotShown,تعذّر رصد تعبير الحزن. اضبط قفص الفم (النقاط الخضراء في مكون التصور الإضافي) أو عناصر تحكم FACS لتعبير الحزن حتى يتشكل mesh الفم المُسقَط كما هو متوقع.
 Common.UGCValidation.ErrorLabel.FacsExpandsHead,تم اكتشاف أن نظام FACS قام بتوسيع حجم رأسك إلى {modPercent}%، لكن تعديل الرأس مخالف لسياسة المتجر المتعلقة بحركات الوجه.
 Common.UGCValidation.ErrorLabel.FacsJointCountBounded,يمكن أن تحتوي الرؤوس الديناميكية على {maxFacsJointCount} من مفاصل نظام FACS كحد أقصى، لكن هذا الرأس يحتوي على {actualJointCount}. يُرجى تقليل عدد مفاصل نظام FACS والمحاولة مرة أخرى.
 Common.UGCValidation.ErrorLabel.FacsShrinksHead,تم اكتشاف أن نظام FACS قام بتقليص حجم رأسك إلى {modPercent}%، لكن تغيير الرأس مخالف لسياسة المتجر المتعلقة بحركات الوجه.
@@ -387,13 +389,13 @@ Common.UGCValidation.ErrorLabel.MakeupDecal_TextureTooBig,"دقة الهيئة {
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneExcludeViolation,تم العثور على وحدات بكسل غير شفافة في ColorMap للحالة {instanceName} ضمن منطقة UV مقيدة بين [{minBound}] و[{maxBound}] لنوع الأصل {assetTypeName}.
 Common.UGCValidation.ErrorLabel.MakeupDecal_UVZoneIncludeViolation,لا تقع المنطقة المعتمة في ColorMap للحالة {instanceName} ضمن منطقة UV المسموح بها بين [{minBound}] و[{maxBound}] لنوع الأصل {assetTypeName}.
 Common.UGCValidation.ErrorLabel.MaterialNotAllowed,الحالات التالية تحتوي على مادة غير صالحة: {InstanceNameList}. المواد المسموح بها فقط هي: {AllowedMaterials}.
-Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,يتقاطع قفص الجسم مع mesh الجسم. {negtiveSDFPercent}% من قمم قفص الجسم تقع داخل mesh الجسم.
+Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageInsideMesh,يتقاطع قفص الجسم مع mesh الجسم. {negtiveSDFPercent}% من قمم قفص الجسم تقع داخل mesh الجسم. حرّك رؤوس القفص هذه إلى الخارج حتى تستقر خارج mesh مباشرةً، بما في ذلك فوق التفاصيل المضافة مثل العضلات.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceAvatar_CageTooFar,قفص الرأس بعيد جدًا عن mesh الرأس. يبلغ الحد الأقصى للمسافة بين قفص الرأس و {max_sdf}، وهو أعلى من الحد المسموح به {max_sdf_threshold}
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageInsideMesh,يتقاطع قفص الرأس مع mesh الرأس. {negtiveSDFPercent}% من قمم قفص الرأس تقع داخل mesh الرأس.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistanceHead_CageTooFar,قفص الرأس بعيد جدًا عن mesh الرأس. يبلغ الحد الأقصى للمسافة بين قفص الرأس وmesh {max_sdf}، وهو أعلى من الحد المسموح به {max_sdf_threshold}
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageInsideMesh,يتقاطع القفص الخارجي مع mesh العرض. {negtiveSDFPercent}% من قمم القفص الخارجي تقع داخل mesh العرض.
 Common.UGCValidation.ErrorLabel.MeasureCageMeshDistance_CageTooFar,القفص الخارجي بعيد جدًا عن mesh العرض. يبلغ الحد الأقصى للمسافة بين القفص الخارجي وmesh {max_sdf}، وهو أعلى من الحد المسموح به {max_sdf_threshold}
-Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,{outer_cage_face_irrelevant_percent}% من رؤوس القفص الخارجي المُعدَّلة لا تغطي الإكسسوار. تأكد من تحريك القفص الخارجي فقط عند الحاجة.
+Common.UGCValidation.ErrorLabel.MeasureCageRelevancy,{outer_cage_face_irrelevant_percent}% من رؤوس القفص الخارجي المعدَّلة لا تغطي الإكسسوار. تأكد من تحريك القفص الخارجي فقط عند الحاجة. لإصلاح ذلك، أعِد رؤوس القفص الخارجي البعيدة عن الإكسسوار إلى المواضع نفسها تمامًا التي تشغلها رؤوس القفص الداخلي. عادةً لا تحتاج إلى تغيير الإكسسوار نفسه. يحدد مكون التصور الإضافي أوجه القفص التي لا تغطي الإكسسوار بخط أحمر.
 Common.UGCValidation.ErrorLabel.MeasureCageUV,توجد {incorrect_uv_count} قيم UV في القفص {cage_name} غير صحيحة أو لا تنتمي إلى القالب. يرجى تصحيح قيم UV للقفص.
 Common.UGCValidation.ErrorLabel.MeasureMeshOutsideOuterCage,{mesh_outside_outer_cage_percent}% من قمم mesh الخاصة بالإكسسوار تقع خارج قفصه الخارجي. قم بإجراء تعديلات لوضع جزء أكبر من الإكسسوار بين الأقفاص.
 Common.UGCValidation.ErrorLabel.MeshGeometry_ExceedsBounds,حجم {meshName} أكبر من الحد الأقصى المسموح به لحجم الإطار المحيط. الحد الأقصى للحجم للنوع {assetTypeName} هو [{maxSizeX}، {maxSizeY}، {maxSizeZ}].
@@ -423,7 +425,7 @@ Common.UGCValidation.ErrorLabel.Pose_PointingAlongZVector,يشير {assetName} �
 Common.UGCValidation.ErrorLabel.PropertiesNotSensible,"يحتوي {ClassName} ""{InstancePath}"" على خصائص غير صالحة: {ProblematicProperties}. لقد تم تجاوز حد البايت المحدد (الحد 0 يعني أن الخاصية يجب أن تكون فارغة)، أو أن إحدى الخصائص تحتوي على قيم NaN/Inf أو تجاوزت الحد الافتراضي للحجم."
 Common.UGCValidation.ErrorLabel.PropertyNotFound,"لم يتم العثور على الخاصية ""{PropertyName}"" في ""{InstancePath}""."
 Common.UGCValidation.ErrorLabel.PropertyValueInvalid,"الخاصية ""{PropertyName}"" في ""{InstancePath}"" غير صالحة. المتوقع أن تكون {ComparisonMethod} {ExpectedValue}."
-Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,تفتقر الرسوم المتحركة التي تم تقديمها إلى تعبير واحد أو أكثر من تعابير الوجه المطلوبة (إغلاق العين، فتح الفم، السعادة، الحزن).
+Common.UGCValidation.ErrorLabel.RenderedAnimation_RequiredExpressionsMissing,تفتقر الرسوم المتحركة التي تم تقديمها إلى تعبير واحد أو أكثر من تعابير الوجه المطلوبة (إغلاق العين، فتح الفم، السعادة، الحزن). في مكون التصور الإضافي، تحدد النقاط الحمراء والزرقاء العين اليسرى واليمنى على الشاشة، وتحدد النقاط الخضراء الفم.
 Common.UGCValidation.ErrorLabel.RigAttachmentOutOfBounds,"يجب وضع نقطة اتصال rig ""{AttachmentName}"" في الجزء ""{PartName}"" بالقرب من حدود المفصل حيث يتصل جزء الجسد هذا بجزء مجاور. الموضع الحالي [{CurrentPosition}] بعيد جدًا عن مستوى الاتصال. انقله ليكون أقرب إلى [{ClosestValidPosition}]."
 Common.UGCValidation.ErrorLabel.SAOpacity_FailedToLoadTexture,"تعذَّر تحميل الهيئة ""{FieldName}"" لـ SurfaceAppearance ""{FullName}"". تأكد من وجود الهيئة ثم حاول مرة أخرى."
 Common.UGCValidation.ErrorLabel.SAOpacity_InvalidAlphaMode,خاصية AlphaMode لـ SurfaceAppearance ({FullName}) غير صالحة. يجب أن تكون Enum.AlphaMode.Overlay.
@@ -550,12 +552,12 @@ CommonUI.Features.Label.ControllerBar.ToPlaySuffix,للعب
 CommonUI.Features.Label.CreateGames,
 CommonUI.Features.Label.DevSubs,اشتراكات
 CommonUI.Features.Label.Friends,الأصدقاء
-CommonUI.Features.Label.Game,الخبرات
 CommonUI.Features.Label.Games,الألعاب
 CommonUI.Features.Label.GiftCards,شراء بطاقات الهدايا
 CommonUI.Features.Label.Groups,المجتمعات
 CommonUI.Features.Label.HelpAndSafety,المساعدة والأمان
 CommonUI.Features.Label.Home,الصفحة الرئيسية
+CommonUI.Features.Label.Inbox,صندوق الوارد
 CommonUI.Features.Label.Inventory,مقتنيات
 CommonUI.Features.Label.InviteConnections,إرسال دعوة إلى جهات الاتصال
 CommonUI.Features.Label.Learn,التعلُّم
@@ -570,7 +572,6 @@ CommonUI.Features.Label.RM,
 CommonUI.Features.Label.Redeem,تحصيل الأكواد
 CommonUI.Features.Label.ReportLogs,سجلات التقرير
 CommonUI.Features.Label.ReportLogsSentenceCase,الإبلاغ عن السجلات
-CommonUI.Features.Label.RobloxPlus,Roblox Plus
 CommonUI.Features.Label.Sent,تم الإرسال
 CommonUI.Features.Label.Settings,
 CommonUI.Features.Label.Terms,الشروط
@@ -578,7 +579,7 @@ CommonUI.Features.Label.TermsOfUse,شروط الاستخدام
 CommonUI.Features.Label.TheHunt,أحداث Roblox
 CommonUI.Features.Label.Trades,مهن
 CommonUI.Features.Label.Unchecked,لم يتم التحقُّق
-CommonUI.Features.Label.X,
+CommonUI.Features.Label.X,Roblox Plus
 CommonUI.Features.Label.sGroups,
 CommonUI.Features.Labels.ConnectTo,الاتصال بـ
 CommonUI.Features.NavBar.Build,بناء
@@ -642,8 +643,12 @@ CoreScripts.Ads.Label.RewardedVideoExitConfirmation,لقد أوشكت على ا�
 CoreScripts.Ads.Label.RewardedVideoIneligibleDisclaimer,هذا إعلان تجريبي. لن يتم عرض الإعلانات الحقيقية لأن تجربتك غير مؤهلة.
 CoreScripts.Ads.Label.SkipAd,تخطي الإعلان
 CoreScripts.Ads.Label.SkipIn,التخطي خلال {RBX_NUMBER}
+CoreScripts.Ads.Label.SkipToGameIn,جارٍ تحميل اللعبة {RBX_NUMBER}
 CoreScripts.Ads.Label.SponsoredAds,ممولة
 CoreScripts.Ads.Label.SponsoredAdsDisclosureStatic,التجارب التي تم رعايتها مدفوعة من قبل المصممين. بالنسبة للمستخدمي في الاتحاد الأوروبي، قد يتم عرضهم لك على أساس معلومات عامة مثل نوع جهازك وموقعك الجغرافي. أما خارج الاتحاد الأوروبي، فقد يتم عرض الإعلانات استنادًا إلى معلومات إضافية.
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholder,سيتم تشغيل إعلان فيديو هنا
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderHint,يتم تحميل لعبتك خلف هذا الإعلان. تأكد من أن ما يحدث عند الانضمام يبدأ بعد انتهاء الإعلان
+CoreScripts.Ads.Label.StudioInterstitialAdPlaceholderToggle,فعّل هذا الخيار أو أوقفه من لوحة Player Emulator.
 CoreScripts.Ads.Label.Teleporting,انتقال فوري...
 CoreScripts.Ads.Label.WhyThisAd,لماذا هذا الإعلان؟
 CoreScripts.AssetPreviewView.Action.ResetView,إعادة تعيين العرض
@@ -840,6 +845,7 @@ CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Hint.Under13,لحماية 
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.OkayButton,
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Title,الملاحظات غير متاحة
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Add,
+CoreScripts.FeedbackPrompt.PlayerSupportPrompt.AllowCreatorReply.Label,السماح للمصمّم بالرد
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.BackButton,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Cancel,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Captures.Add,إضافة لقطات
@@ -904,11 +910,11 @@ CoreScripts.InGameMenu.Cancel,
 CoreScripts.InGameMenu.ConfirmLeaveGame,هل تريد حقًّا المغادرة؟
 CoreScripts.InGameMenu.ControllerBar.Back,
 CoreScripts.InGameMenu.ControllerBar.Cancel,
-CoreScripts.InGameMenu.ControllerBar.CloseMoreMenu,إغلاق قائمة المزيد
+CoreScripts.InGameMenu.ControllerBar.CloseMoreMenu,"إغلاق قائمة ""المزيد"""
 CoreScripts.InGameMenu.ControllerBar.Leave,
 CoreScripts.InGameMenu.ControllerBar.OpenMoreMenu,فتح قائمة المزيد
 CoreScripts.InGameMenu.ControllerBar.Respawn,Respawn
-CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,استرجاع الشخصية
+CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,إعادة ظهور الشخصية
 CoreScripts.InGameMenu.Controls.AccessoriesTitle,الإكسسوارات
 CoreScripts.InGameMenu.Controls.BackExitLabel,العودة / الخروج
 CoreScripts.InGameMenu.Controls.BackGamepad,الرجوع
@@ -977,7 +983,7 @@ CoreScripts.InGameMenu.EducationalPopup.MenuIconTooltip,هل تبحث عن ال�
 CoreScripts.InGameMenu.EducationalPopup.UINavigation.Description,تسمح بعض التجارب بوضع التنقل في واجهة المستخدم الذي يمكّن مربع الاختيار أو المؤشر الافتراضي للتفاعل مع واجهة المستخدم ضمن التجربة.
 CoreScripts.InGameMenu.EducationalPopup.UINavigation.Title,كيفية تبديل وضع التنقل في واجهة المستخدم
 CoreScripts.InGameMenu.ExitModal.ActionExit,إغلاق Roblox
-CoreScripts.InGameMenu.ExitModal.ActionHome,العودة إلى الصفحة الرئيسية
+CoreScripts.InGameMenu.ExitModal.ActionHome,الرجوع إلى الرئيسية
 CoreScripts.InGameMenu.ExitModal.BodyTextClickHome,انقر على أيقونة الصفحة الرئيسية
 CoreScripts.InGameMenu.ExitModal.BodyTextOpenMenu,فتح قائمة Roblox
 CoreScripts.InGameMenu.ExitModal.OptionDontShow,لا تعرض مرة أخرى
@@ -1087,10 +1093,10 @@ CoreScripts.InGameMenu.PageTitle.Players,الأشخاص
 CoreScripts.InGameMenu.PageTitle.Report,إبلاغ
 CoreScripts.InGameMenu.PageTitle.VRComfortSettings,إعدادات الراحة
 CoreScripts.InGameMenu.PeoplePage.SwitchServer,تبديل الخادم
-CoreScripts.InGameMenu.Prompt.BackToHome,نعم، اذهب إلى الصفحة الرئيسية
+CoreScripts.InGameMenu.Prompt.BackToHome,نعم، العودة إلى الرئيسية
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,هل أنت متأكد من أنك تريد الخروج من اللعبة؟
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,هل أنت متأكد من رغبتك في استرجاع حياة شخصيتك؟
-CoreScripts.InGameMenu.Prompt.LeaveGame,نعم، غادر
+CoreScripts.InGameMenu.Prompt.LeaveGame,نعم، الخروج
 CoreScripts.InGameMenu.Prompt.LeaveGameBodyText,إذا غادرت التجربة، قد تفقد بعض مراحل التقدم التي لم يتم حفظها.
 CoreScripts.InGameMenu.Prompt.LeaveGameTitle,مغادرة هذه التجربة؟
 CoreScripts.InGameMenu.Prompt.ResumeGame,إستئناف
@@ -1149,10 +1155,10 @@ CoreScripts.InGameMenu.Report.Title.Other,الإبلاغ عن شيء آخر
 CoreScripts.InGameMenu.Report.Title.TextChat,الإبلاغ عن دردشة نصية
 CoreScripts.InGameMenu.Report.Title.VoiceChat,الإبلاغ عن دردشة صوتية
 CoreScripts.InGameMenu.Report.WillReviewBody,سيعيد المشرفون النظر في البلاغ واتخاذ القرار المناسب.
-CoreScripts.InGameMenu.RespawnCharacter,استرجاع حياة الشخصية
+CoreScripts.InGameMenu.RespawnCharacter,
 CoreScripts.InGameMenu.RespawnCharacterDialogBody,سيتم استرجاع حياة شخصيتك في موقع الاسترجاع.
 CoreScripts.InGameMenu.RespawnCharacterDialogConfirm,استرجاع
-CoreScripts.InGameMenu.RespawnCharacterDialogTitle,استرجاع حياة الشخصية؟
+CoreScripts.InGameMenu.RespawnCharacterDialogTitle,هل تريد إعادة ظهور الشخصية؟
 CoreScripts.InGameMenu.SwitchServer.ConfirmBody,أنت على وشك الخروج من هذا الخادم والتبديل إلى خادم آخر.
 CoreScripts.InGameMenu.SwitchServer.ConfirmHeader,هل تريد الخروج؟
 CoreScripts.InGameMenu.Traversal.HistoryDescription,انضم إلى الألعاب التي قمت بزيارتها سابقًا
@@ -1355,16 +1361,15 @@ CoreScripts.TopBar.MoreMenu,قائمة المزيد
 CoreScripts.TopBar.Music,الموسيقى
 CoreScripts.TopBar.MusicLoading,لا يوجد ملف صوتي قيد التشغيل
 CoreScripts.TopBar.MusicNotVerified,لم يتم التحقق من الملف الصوتي قيد التشغيل
-CoreScripts.TopBar.Respawn,Respawn الشخصية
+CoreScripts.TopBar.Respawn,
 CoreScripts.TopBar.RobloxMenu,
 CoreScripts.TopBar.RobloxMenuReferralRewardTooltip,ادعُ الأصدقاء واحصل على {referralRewardName}
 CoreScripts.TopBar.RobloxPermissionErrorBody,إعدادات Roblox > الخصوصية > الميكروفون ومدخل الكاميرا
 CoreScripts.TopBar.RobloxPermissionErrorBodyTwo,إعدادات Roblox › الخصوصية ومدى حساسية المحتوى › التواصل › إدخال الكاميرا
 CoreScripts.TopBar.RobloxPermissionErrorHeader,السماح باستخدام للكاميرا
 CoreScripts.TopBar.SelfViewLabel,عرض ذاتي
-CoreScripts.TopBar.ShowChat,عرض الدردشة
+CoreScripts.TopBar.ShowChat,إظهار الدردشة
 CoreScripts.TopBar.Title.ExperienceControls,ضوابط التجربة
-CoreScripts.TopBar.ToggleMic,كتم/إلغاء كتم صوتي
 CoreScripts.TopBar.Traversal.BackButtonDefault,التجربة السابقة
 CoreScripts.TopBar.Traversal.History,السجل
 CoreScripts.VRFTUX.Action.Next,
@@ -1466,7 +1471,6 @@ Feature.AgeVerificationUpsell.Modal.ContentText,"تحقق من عمرك للدخ
 Feature.AgeVerificationUpsell.Modal.Title,مطلوب التحقق من العمر
 Feature.AgeVerificationUpsell.Title.AgeSettingsRedirect,تحقّق من عمرك في الإعدادات
 Feature.AppealsPortal.Action.OK,
-Feature.AppealsPortal.Label.ReportAndAppeals,الانتهاكات والاستئنافات
 Feature.Avatar.Action.AddNewMakeupLook,إضافة إطلالة جديدة
 Feature.Avatar.Action.Cancel,
 Feature.Avatar.Action.CancelSelection,التراجع عن التحديد
@@ -1743,6 +1747,7 @@ Feature.Avatar.Label.HeadSize,حجم الرأس
 Feature.Avatar.Label.Heads,رؤوس
 Feature.Avatar.Label.Idle,سكون
 Feature.Avatar.Label.IdleAnimations,هيئة سكون
+Feature.Avatar.Label.InspiredByRecentPurchases,مستوحاة من مشترياتك الأخيرة
 Feature.Avatar.Label.Jacket,جاكيت
 Feature.Avatar.Label.Jackets,
 Feature.Avatar.Label.Jump,
@@ -1928,7 +1933,10 @@ Feature.Avatar.Message.LCSortUnequipBody,هل تريد عدم تجهيز هذا 
 Feature.Avatar.Message.LayeredMakeupSortNoEquipped,لا توجد عناصر مكياج ذات طبقات مُجهّزة. جهّز عنصرًا للتحرير.
 Feature.Avatar.Message.LeaveAccessoryAdjustmentWarning,لم تطبق أي تعديلات. هل أنت متأكد من أنك تريد المغادرة؟
 Feature.Avatar.Message.LeavingComposerWithoutSave,في حالة الخروج، لن يتم حفظ التغييرات التي أجريتها.
+Feature.Avatar.Message.LookApiAvatarHashModerated,تم الإشراف على هذا الزيّ.
 Feature.Avatar.Message.LookApiInvalidEmoteOrBackground,يمكنك تحديد Emote واحدة وخلفية واحدة فقط.
+Feature.Avatar.Message.LookApiInvalidOutfit,لا يمكن رفع هذا الزيّ إلى اللحظات.
+Feature.Avatar.Message.LookApiInvalidOwnership,لا تملك كل العناصر الموجودة في هذا الزيّ.
 Feature.Avatar.Message.LookApiItemNotPubliclyVisible,عنصر أو أكثر في أفاتارك غير متاح للعامة.
 Feature.Avatar.Message.LookApiPlusIneligibleBackground,يتطلب استخدام الخلفية التي حددتها الاشتراك في Roblox Plus.
 Feature.Avatar.Message.LookApiUnownedBackground,لا تملك الخلفية التي حددتها.
@@ -2034,6 +2042,7 @@ Feature.Avatar.Title.SelectSet,تحديد المجموعة
 Feature.Avatar.Title.SingleDeleteOutfit,"هل تريد حذف ""{outfitName}""؟"
 Feature.Avatar.Title.TrendingItemWidget,عناصر دارجة
 Feature.Avatar.Title.TrendingLooksWidget,الأنماط الرائجة
+Feature.Avatar.Title.TrendingSearchWidget,المواضيع الرائجة
 Feature.Avatar.Title.UnsavedChanges,التغييرات غير محفوظة
 Feature.Avatar.Title.UpdateMakeupLook,هل تريد تحديث هذه الإطلالة؟
 Feature.Avatar.Title.YourTryOns,تجريباتك
@@ -2070,16 +2079,29 @@ Feature.AvatarSwitcher.Message.SelectAvatar,حدّد أفاتارًا
 Feature.AvatarSwitcher.Message.SwitchingDeferred,سترى هذه الصورة الرمزية بعد إعادة الظهور التالية، أو عند الانضمام إلى تجربة. يمكنك التبديل إلى صورة رمزية مختلفة في أي وقت.
 Feature.AvatarSwitcher.Message.UnknownSupport,لا يزال بإمكانك تبديل الأفاتار، لكن قد لا يظهر بشكل صحيح في هذه التجربة.
 Feature.AvatarSwitcher.Message.Unsupported,تستخدم هذه التجربة أفاتارًا مخصصًا ولا تدعم أفاتارات منصة Roblox.
+Feature.AvatarWorkshop.Action.AddAvatar,إضافة أفاتار
 Feature.AvatarWorkshop.Action.EditAvatar,تحرير الأفاتار
 Feature.AvatarWorkshop.Action.TryAgain,
 Feature.AvatarWorkshop.Description.AddAvatar,هل تريد إضافة هذا الأفاتار إلى أفاتاراتك؟
+Feature.AvatarWorkshop.Description.AddAvatarFirst,هذا المظهر غير موجود في أفاتاراتك بعد. أضفه كأفاتار جديد. بعد ذلك يمكنك تثبيته في {gameName}.
+Feature.AvatarWorkshop.Description.PinAvatarToGame,ستستخدم هذا الأفاتار في كل مرة تنضم فيها إلى {gameName}، ولن يتغير أفاتار ملفك الشخصي.
 Feature.AvatarWorkshop.Heading.AddAvatar,إضافة الأفاتار؟
+Feature.AvatarWorkshop.Heading.AddAvatarFirst,أضف هذا الأفاتار أولًا
 Feature.AvatarWorkshop.Heading.Customize,
+Feature.AvatarWorkshop.Heading.PinAvatarToGame,تثبيت الأفاتار في {gameName}
 Feature.AvatarWorkshop.Heading.YourAvatars,أفاتاراتك
 Feature.AvatarWorkshop.Label.DefaultAvatarName,
+Feature.AvatarWorkshop.Message.AvatarAdded,تمت إضافة {avatarName}
+Feature.AvatarWorkshop.Message.AvatarMayLookDifferent,قد يبدو الأفاتار الخاص بك مختلفًا داخل اللعبة.
+Feature.AvatarWorkshop.Message.AvatarPinned,تم تثبيت {avatarName} في {gameName}
+Feature.AvatarWorkshop.Message.AvatarUnpinned,تم إلغاء تثبيت {avatarName} من {gameName}
+Feature.AvatarWorkshop.Message.CannotShowAvatarParts,لا يمكن لهذه اللعبة عرض أجزاء من هذا الأفاتار.
 Feature.AvatarWorkshop.Message.LoadItemsError,حدث خطأ ما أثناء تحميل عناصرك.
 Feature.AvatarWorkshop.Message.LoadMoreItemsError,تعذَّر تحميل المزيد من العناصر.
 Feature.AvatarWorkshop.Message.NoItemsOwned,لا تملك أي عناصر هنا حتى الآن.
+Feature.AvatarWorkshop.Message.PinAvatarError,حدث خطأ غير معروف، ولم يتم تثبيت الأفاتار.
+Feature.AvatarWorkshop.Message.UnpinAvatarError,حدث خطأ غير معروف، ولم يتم إلغاء تثبيت الأفاتار.
+Feature.AvatarWorkshop.Message.UsesPresetAvatars,تستخدم هذه اللعبة أفاتارات مُعدة مسبقًا
 Feature.BiometricChallenge.Action.Cancel,
 Feature.BiometricChallenge.Action.Continue,
 Feature.BiometricChallenge.Content.LivenessHostedPrompt,افتح متصفح الويب الخارجي والتقط صورة سيلفي سريعة لتأكيد أنك لست روبوتًا.
@@ -2108,6 +2130,7 @@ Feature.Build.Action.Build,
 Feature.Build.Action.Buy,شراء
 Feature.Build.Action.BuyRobux,شراء عملات Robux
 Feature.Build.Action.Cancel,
+Feature.Build.Action.Continue,
 Feature.Build.Action.CopyText,نسخ النص
 Feature.Build.Action.Create,إنشاء إعلان
 Feature.Build.Action.CreateDeveloperProduct,
@@ -2132,11 +2155,15 @@ Feature.Build.Action.NotifyMe,قم بإشعاري
 Feature.Build.Action.OK,
 Feature.Build.Action.OpenSettings,فتح الإعدادات
 Feature.Build.Action.Options,الخيارات
+Feature.Build.Action.Photos,الصور
 Feature.Build.Action.Play,
 Feature.Build.Action.Playtest,اختبار اللعب
 Feature.Build.Action.Preview,
 Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,نشر الإصدار الأحدث
+Feature.Build.Action.QueueEdit,
+Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueSendNow,الإرسال الآن
 Feature.Build.Action.Reject,رفض
 Feature.Build.Action.Restore,استعادة
 Feature.Build.Action.Resume,استئناف
@@ -2232,6 +2259,7 @@ Feature.Build.Content.NewGame,لعبة جديدة
 Feature.Build.CreateDeveloperProductDraft,ساعدني في إنشاء منتج مطور للعبتي.
 Feature.Build.CreatePassDraft,ساعدني في إنشاء تذكرة للعبتي.
 Feature.Build.CreateSubscriptionDraft,ساعدني في إنشاء اشتراك للعبتي.
+Feature.Build.Description.AcceptSuggestedRating,"اقبله لتحديث تصنيف لعبتك. وإذا لم تقبله، فسيبقى التصنيف ""قد يختلف المحتوى""."
 Feature.Build.Description.ActivateDeveloperProduct,إتاحة منتج المطوّر {PRODUCT_ID} للشراء.
 Feature.Build.Description.ActivateGamePass,إتاحة تذكرة اللعبة {PRODUCT_ID} للشراء.
 Feature.Build.Description.ActivateSubscription,إتاحة الاشتراك {PRODUCT_ID} للشراء.
@@ -2278,14 +2306,14 @@ Feature.Build.Description.MakeAudienceAvail,انشر تجربتك لتكون م�
 Feature.Build.Description.ManageAppearance,يمكنك إدارة كيفية ظهور لعبتك للآخرين.
 Feature.Build.Description.ManageDeveloperProduct,إدارة منتج المطوّر.
 Feature.Build.Description.ManagedPricingAcknowledgement,يحدّد التسعير المُدار تلقائيًا سعرًا مختلفًا لكل منطقة.
-Feature.Build.Description.ManagedPricingCurrentProducts,استخدام التسعير المُدار لجميع المنتجات الحالية
+Feature.Build.Description.ManagedPricingCurrentProducts,استخدام التسعير المُدار لجميع المنتجات الحالية.
 Feature.Build.Description.ManagedPricingUnavailable,التسعير المُدار غير متاح لهذه اللعبة.
 Feature.Build.Description.NoEligibleManagedPricingProducts,لا توجد منتجات يمكنها استخدام هذه الميزة حتى الآن
 Feature.Build.Description.NoMonetizationDeveloperProducts,منتجات المطوّر هي عناصر يمكن للاعبين شراؤها مرارًا وتكرارًا في لعبتك
-Feature.Build.Description.NoMonetizationPasses,تتيح لك التذاكر تقديم ميزة تُفتح لمرة واحدة للاعبين في لعبتك
+Feature.Build.Description.NoMonetizationPasses,تمنح التذاكر الأشخاص مزايا خاصة في لعبتك.
 Feature.Build.Description.NoMonetizationProducts,صِف عنصرًا تريد بيعه لبدء ربح عملات Robux.
-Feature.Build.Description.NoMonetizationSubscriptions,تتيح لك الاشتراكات داخل الألعاب تقديم مزايا متكررة للمستخدمين مقابل رسوم شهرية
-Feature.Build.Description.PlayAfterPublish,اختر من يمكنه اللعب بعد نشر هذه التجربة.
+Feature.Build.Description.NoMonetizationSubscriptions,تمنح الاشتراكات الأشخاص مزايا في لعبتك كل شهر.
+Feature.Build.Description.PlayAfterPublish,اختر من يمكنه تشغيل لعبتك بعد نشرها.
 Feature.Build.Description.PlaytestLatest,أنت تختبر اللعب على أحدث إصدار لديك. انشره عندما تكون جاهزًا ليلعبه الآخرون.
 Feature.Build.Description.PlaytestLocked,يمكنك بدء اختبار اللعب بعد إنشاء لعبتك الأولى.
 Feature.Build.Description.PlaytesterAccess,يمكنك دعوة الأصدقاء كمختبري لعب مبكرين أو تغيير إعدادات جمهور لعبتك للسماح لمزيد من الأشخاص باللعب.
@@ -2298,11 +2326,13 @@ Feature.Build.Description.RatingAgreement,من خلال النشر، فإنك ت
 Feature.Build.Description.RequiredRobuxForAdvanced,تحتاج إلى {ROBUX} من عملات Robux على الأقل لمواصلة الإنشاء باستخدام النموذج المتقدم. يمكنك أيضًا الرجوع إلى الوضع الافتراضي أو الانتظار حتى تتم إعادة تعيين استخدامك المجاني.
 Feature.Build.Description.RequiredRobuxForDefault,تحتاج إلى {ROBUX} من عملات Robux على الأقل لمواصلة الإنشاء، أو الانتظار حتى إعادة تعيين استخدامك المجاني.
 Feature.Build.Description.RestoreLatest,سيصبح هذا الإصدار أحدث إصدار منشور لك.
+Feature.Build.Description.RestoreVersionConfirmation,ستعود لعبتك إلى الإصدار {VERSION} بتاريخ {CREATED_DATE}. يمكنك التبديل إلى أي إصدار آخر في أي وقت.
 Feature.Build.Description.RevertToVersion,إذا تراجعت عن هذا التغيير، فستعود لعبتك إلى {VERSION}.
 Feature.Build.Description.ShareLatest,شارك التغييرات التي أُجريت على أحدث إصدار لديك.
-Feature.Build.Description.ShopButton,إظهار زر المتجر في لعبتك
+Feature.Build.Description.ShopButton,إظهار زر المتجر في لعبتك.
 Feature.Build.Description.ShortAdCampaign,طريقة سريعة لمعرفة رأي الأشخاص في لعبتك.
 Feature.Build.Description.StopBuild,لا تزال ميزة Build تعمل. إذا أوقفتها الآن، فستحتاج إلى إرسال طلبك مرة أخرى.
+Feature.Build.Description.SuggestedRatingContent,عند النشر، سنقترح عليك تصنيفًا إذا كانت لعبتك تحتاج إلى ذلك. يمكنك أيضًا الإجابة عن أسئلة التصنيف بنفسك.
 Feature.Build.Description.UpdateDeveloperProduct,تحديث منتج المطوّر {PRODUCT_ID}.
 Feature.Build.Description.UpdateGamePass,تحديث تذكرة اللعبة {PRODUCT_ID}.
 Feature.Build.Description.UpdateSubscription,تحديث الاشتراك {PRODUCT_ID}.
@@ -2335,8 +2365,9 @@ Feature.Build.Header.AllVersions,جميع الإصدارات
 Feature.Build.Header.Answers,الإجابات
 Feature.Build.Header.ContentMaturity,حساسية المحتوى
 Feature.Build.Header.CustomAnswer,إجابة مخصصة
-Feature.Build.Header.GameConfiguration,المبيعات والإعلانات
+Feature.Build.Header.GameConfiguration,المبيعات
 Feature.Build.Header.GameDetails,تفاصيل اللعبة
+Feature.Build.Header.MoreSettings,المزيد من الإعدادات
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,الإعلانات السابقة
 Feature.Build.Header.UpdateDetails,تحديث التفاصيل
@@ -2395,6 +2426,7 @@ Feature.Build.Label.GroupGames,ألعاب المجموعات
 Feature.Build.Label.Groups,المجموعات
 Feature.Build.Label.Hi,مرحبًا
 Feature.Build.Label.IconThumbnails,الأيقونة والصور المصغرة
+Feature.Build.Label.ImageNumber,الصورة {number}
 Feature.Build.Label.Images2D,صور 2D
 Feature.Build.Label.InProgress,قيد التقدم
 Feature.Build.Label.InputNeeded,الإدخال مطلوب
@@ -2403,6 +2435,7 @@ Feature.Build.Label.InternalSpec,مواصفات داخلية
 Feature.Build.Label.InternalTesting,اختبار داخلي
 Feature.Build.Label.InviteCount,{COUNT}/{MAX_INVITES}
 Feature.Build.Label.Limited,محدودة
+Feature.Build.Label.Listening,جارٍ الاستماع...
 Feature.Build.Label.Live,منشورة
 Feature.Build.Label.Loading,
 Feature.Build.Label.ManagedPricing,التسعير المُدار
@@ -2432,6 +2465,8 @@ Feature.Build.Label.Private,خاص
 Feature.Build.Label.Public,عامّ
 Feature.Build.Label.PubliclyUnavailable,غير متاحة علنًا
 Feature.Build.Label.Published,منشور
+Feature.Build.Label.QueueCount,{count} في الرتل
+Feature.Build.Label.QueuePaused,متوقف مؤقتًا
 Feature.Build.Label.Ready,جاهزة
 Feature.Build.Label.RegionalPricing,التسعير الإقليمي
 Feature.Build.Label.ResetsDaily,تتم إعادة التعيين يوميًا
@@ -2444,7 +2479,7 @@ Feature.Build.Label.Search,بحث
 Feature.Build.Label.SearchGames,البحث في الألعاب
 Feature.Build.Label.SearchTasks,البحث في المهام
 Feature.Build.Label.SelectOption,حدّد خيارًا
-Feature.Build.Label.SharedWithMe,تمت مشاركتها معي
+Feature.Build.Label.SharedWithMe,تمت مشاركتها معك
 Feature.Build.Label.ShopButton,زر المتجر
 Feature.Build.Label.ShopUi,
 Feature.Build.Label.Sounds,الأصوات
@@ -2557,6 +2592,7 @@ Feature.Build.Message.AccountRequirements,لا يفي حسابك بمتطلبا�
 Feature.Build.Message.AccountTooNew,حسابك جديد جدًا بحيث لا يمكن النشر. حاول مرة أخرى بعد يومين من إنشائه.
 Feature.Build.Message.AdCampaignCreateFailed,تعذّر علينا إنشاء حملتك. حاول مرة أخرى.
 Feature.Build.Message.AdPerformanceLoadFailed,تعذّر تحميل نتائج إعلانك. تحقّق مرة أخرى لاحقًا.
+Feature.Build.Message.AdsDataDelayed,قد يتأخر ظهور البيانات حتى 48 ساعة.
 Feature.Build.Message.AdsStatsEmpty,اعرض إعلانًا ليتمكن المزيد من الأشخاص من العثور على لعبتك.
 Feature.Build.Message.AdsStatsEmptyFree,اعرض إعلانًا مجانيًا ليتمكن المزيد من الأشخاص من العثور على لعبتك.
 Feature.Build.Message.AllFriendsAdded,لقد دعوت جميع أصدقائك كمختبري لعب مبكرين.
@@ -2583,23 +2619,38 @@ Feature.Build.Message.ExpandAudience,يمكنك توسيع نطاق أهلية �
 Feature.Build.Message.ExperiencesLoadFailed,تعذَّر تحميل التجارب
 Feature.Build.Message.FailedTitle,تعذَّرت عملية {TITLE}
 Feature.Build.Message.FailedWithTitle,تعذّر: {TITLE}
+Feature.Build.Message.FilePickerGenericError,حدث خطأ ما. حاول مرة أخرى.
 Feature.Build.Message.FileTypesNotSupported,لا يمكن إضافة بعض الملفات. جرّب نوع ملف مختلفًا.
 Feature.Build.Message.FilesExceedSizeLimit,حجم ملف أو أكثر يتجاوز الحد المسموح به ({size}).
+Feature.Build.Message.FilesTrunatedSingular,أضفنا ملفًا واحدًا. أضف الباقي في رسالتك التالية.
+Feature.Build.Message.FilesTruncated,أضفنا {count} من الملفات. أضف الباقي في رسالتك التالية.
 Feature.Build.Message.FinishedTitle,انتهت عملية {TITLE}
 Feature.Build.Message.FriendsLoadFailed,تعذَّر تحميل الأصدقاء. حاول مرة أخرى.
+Feature.Build.Message.FtuxHintArtStyle,كيف تريد أن يبدو شكلها؟
+Feature.Build.Message.FtuxHintCoreLoop,ماذا يفعل اللاعبون؟
+Feature.Build.Message.FtuxHintGenre,ما نوع اللعبة التي تريد إنشاءها؟
+Feature.Build.Message.FtuxHintSend,أضف المزيد من التفاصيل، أو أرسلها عندما تكون جاهزًا.
+Feature.Build.Message.FtuxHintWorld,أين تدور أحداثها؟
 Feature.Build.Message.GameNotCreated,لم يتم إنشاء لعبتك. حاوِل مرة أخرى.
 Feature.Build.Message.GamePublishFailed,تعذَّر نشر لعبتك. حاول مرة أخرى.
 Feature.Build.Message.GameShared,تمت مشاركة اللعبة
 Feature.Build.Message.GameSharedWith,تمت مشاركة اللعبة مع {DISPLAY_NAME}
 Feature.Build.Message.HiDisplayName,مرحبًا، {DISPLAY_NAME}
+Feature.Build.Message.ImageModRejected,بعض الصور تخالف قواعدنا ولا يمكن إضافتها.
 Feature.Build.Message.ImageUploadFailed,تعذَّر رفع صورك. حاول مرة أخرى.
+Feature.Build.Message.ImageUploadFailedClickRetry,تعذَّر رفع بعض الصور. اضغط لإعادة المحاولة.
+Feature.Build.Message.ImageUploadFailedTapRetry,
+Feature.Build.Message.ImagesTrunatedSingular,أضفنا صورة واحدة. أضف الباقي في رسالتك التالية.
+Feature.Build.Message.ImagesTruncated,أضفنا {count} من الصور. أضف الباقي في رسالتك التالية.
 Feature.Build.Message.InvalidMessage,حدث خطأ ما في رسالتك. يُرجى تعديلها والمحاولة مرة أخرى.
 Feature.Build.Message.InvitesLoadFailed,تعذَّر تحميل الدعوات
 Feature.Build.Message.LimitBelowSpend,لقد أنفقت بالفعل {ALREADY_SPENT} من عملات Robux اليوم. عيّن حدًا لا يقل عن هذا المبلغ.
 Feature.Build.Message.LinkCopied,تم نسخ الرابط إلى الحافظة.
 Feature.Build.Message.LoadingVersions,جارٍ تحميل سجل الإصدارات...
-Feature.Build.Message.MakeGamesByChatting,لديك فكرة لعبة؟ قريبًا ستتمكن من تحويلها إلى واقع بمجرد الدردشة.
+Feature.Build.Message.MakeGamesByChatting,قد تكون لعبتك المفضلة التالية لعبةً تصنعها بنفسك.
+Feature.Build.Message.MakeTheGame,اصنع اللعبة التي طالما أردت لعبها.
 Feature.Build.Message.MaxFiles,يمكنك إضافة {limit} من الملفات كحد أقصى. أزِل ملفًا لإضافة المزيد.
+Feature.Build.Message.MaxImages,يمكنك إضافة {limit} من الصور كحد أقصى. أزِل صورة لإضافة المزيد.
 Feature.Build.Message.NoAssetsFound,لا توجد أصول هنا حتى الآن.
 Feature.Build.Message.NoCapturesAvailable,لا توجد لقطات حتى الآن
 Feature.Build.Message.NoDescriptionProvided,لم يتم تقديم وصف.
@@ -2617,6 +2668,7 @@ Feature.Build.Message.PublishExpandAudience,يمكنك النشر لتوسيع �
 Feature.Build.Message.PublishNotReverted,لم يتم التراجع عن عملية النشر. حاوِل مرة أخرى.
 Feature.Build.Message.PublishPromotionUpsell,تهانينا على نشر لعبتك! لديك {promotionCount} من الإعلانات المجانية لمساعدة المزيد من الأشخاص في العثور عليها.
 Feature.Build.Message.PublishPromotionUpsellSingular,تهانينا على نشر لعبتك! لديك 1 إعلان مجاني لمساعدة المزيد من الأشخاص في العثور عليها.
+Feature.Build.Message.PublishedSuggestedRatingComing,تم نشر اللعبة. سنُعلمك إذا تطلّب الأمر تغيير تصنيف لعبتك.
 Feature.Build.Message.QuestionnaireNeeded,تم تحرير هذه اللعبة خارج ميزة Build. أكمل استبيان المحتوى للنشر.
 Feature.Build.Message.ReadyToPlay,لعبتك جاهزة للتشغيل على منصّة Roblox!
 Feature.Build.Message.ResetHours,ستتم إعادة التعيين خلال {HOURS} من الساعات
@@ -2631,6 +2683,9 @@ Feature.Build.Message.ShareLinkFailed,تعذَّر إنشاء رابط المش�
 Feature.Build.Message.SignedOut,لقد تم تسجيل خروجك. سجّل الدخول وحاول مرة أخرى.
 Feature.Build.Message.StepForMinutesSeconds,{TITLE} لمدة {MINUTES} من الدقائق و{REM_SECONDS} من الثواني
 Feature.Build.Message.StepForSeconds,{TITLE} لمدة {SECONDS} من الثواني
+Feature.Build.Message.SuggestedRatingFailed,تعذَّر تحديث تصنيف لعبتك. حاول مرة أخرى.
+Feature.Build.Message.SuggestedRatingNotAllowed,ليس لديك إذن بتغيير تصنيف هذه اللعبة.
+Feature.Build.Message.SuggestedRatingOutOfDate,التصنيف المقترح لم يعد محدَّثًا. تحقَّق من لعبتك لمعرفة أحدث تصنيف.
 Feature.Build.Message.TasksCompleted,تم إكمال {NUM_COMPLETED_TASKS} من المهام
 Feature.Build.Message.ThinkingSeconds,استغرق التفكير {SECONDS} من الثواني
 Feature.Build.Message.TrustedFriendsRequiredForPlaytest,كن صديقًا موثوقًا به لهذا المصمم لتتمكن من تشغيل لعبته.
@@ -2638,6 +2693,7 @@ Feature.Build.Message.TryAgain,حاول مرة أخرى.
 Feature.Build.Message.TurnToPortrait,حوّل جهازك إلى الوضع العمودي لمواصلة العمل على لعبتك.
 Feature.Build.Message.UpdateSettingsToPlaytest,لتشغيل هذه اللعبة، حدِّث إعدادات معاينة اللعبة لديك.
 Feature.Build.Message.VersionHistoryLoad,تعذَّر تحميل سجل الإصدارات.
+Feature.Build.Message.Welcome,مرحبًا بك في ميزة Build
 Feature.Build.Message.WhatToCreate,ما الذي تريد إنشاؤه اليوم؟
 Feature.Build.Message.WorkedMinutesSeconds,استغرق العمل {MINUTES} من الدقائق و{REM_SECONDS} من الثواني
 Feature.Build.Message.WorkedSeconds,استغرق العمل {SECONDS} من الثواني
@@ -2703,10 +2759,14 @@ Feature.Build.Title.PromoteGameFreePlural,لقد حصلت على {promotionCount
 Feature.Build.Title.PromoteGameFreeSingular,لقد حصلت على إعلان مجاني
 Feature.Build.Title.PromoteGamePaid,المزيد من اللاعبين في انتظارك
 Feature.Build.Title.PushNotifications,الإشعارات الفورية
+Feature.Build.Title.QueueTasks,المهام
+Feature.Build.Title.QueueTasksPaused,المهام (متوقفة مؤقتًا)
+Feature.Build.Title.RestoreVersionConfirmation,هل تريد استعادة الإصدار {VERSION}؟
 Feature.Build.Title.RevertLastChange,هل تريد التراجع عن آخر تغيير؟
 Feature.Build.Title.StopBuild,هل تريد إيقاف هذا الطلب؟
 Feature.Build.Title.Subscription,الاشتراك
-Feature.Build.Title.Tasks,المهام
+Feature.Build.Title.SuggestedRating,التصنيف المقترح: {displayName}
+Feature.Build.Title.Tasks,
 Feature.Build.Title.TurnActivity,النشاط
 Feature.Build.Title.UseYourAdCredits,استخدِم أرصدتك الإعلانية
 Feature.Build.Title.VersionHistory,سجل الإصدارات
@@ -2797,7 +2857,7 @@ Feature.Catalog.Action.Delete,
 Feature.Catalog.Action.DeleteAvatar,حذف الأفاتار
 Feature.Catalog.Action.DescribeAvatar,وصف أفاتارك (اختياري)
 Feature.Catalog.Action.Favorite,
-Feature.Catalog.Action.Favorites.BrowseMarketplace,استعراض المتجر
+Feature.Catalog.Action.Favorites.BrowseMarketplace,تسوّق في المتجر
 Feature.Catalog.Action.GoBack,
 Feature.Catalog.Action.ItemOptions,خيارات العنصر
 Feature.Catalog.Action.LoadMore,تحميل المزيد
@@ -3419,6 +3479,7 @@ Feature.Durables.PartiallyExpiredItems.BodyText,انتهت صلاحية بعض �
 Feature.Durables.PartiallyExpiredItems.TitleText,انتهت صلاحية العناصر
 Feature.Durables.UnifiedBuyModal.Subtitle.TimedOptionText,{days} من الأيام (تبدأ بعد الشراء)
 Feature.DynamicUI.Translation.Reporting.IllegalContentEUBody,للإبلاغ عن محتوى غير قانوني كما حدده قانون الخدمات الرقمية الأوروبي، يرجى زيارة الموقع التالي: https://www.roblox.com/illegal-content-reporting
+Feature.EditUserBio.Label.Title,تحرير السيرة الذاتية
 Feature.EmptyStatePage.Message.NoInternet,لا يوجد اتصال بالإنترنت
 Feature.EnhancedVideo.Label.Ad,إعلان
 Feature.ExperienceDetails.Action.ExitFullScreen,الخروج من وضع ملء الشاشة
@@ -3894,7 +3955,6 @@ Feature.InExperienceIntervention.Description.CannotSend1Hour,لن تتمكن م�
 Feature.InExperienceIntervention.Description.CannotSend1Min,لن تتمكن من إرسال رسائل في دردشة نصية لمدة دقيقة واحدة.
 Feature.InExperienceIntervention.Description.CannotSendDays,لا يمكنك إرسال رسائل في دردشة نصية لمدة {number} من الأيام.
 Feature.InExperienceIntervention.Description.CannotSendHours,لن تتمكن من إرسال رسائل في دردشة نصية لمدة {number} من الساعات.
-Feature.InExperienceIntervention.Description.CantUsePartyChat,لا يمكنك إرسال رسائل في الوقت الحالي. وإذا خالفت القواعد مرة أخرى، فقد تفقد إمكانية الوصول إلى حسابك.
 Feature.InExperienceIntervention.Description.ChatDisabled,بسبب الانتهاكات المتكررة لمعايير مجتمع Roblox، عطلنا مؤقتًا قدرتك على إرسال الرسائل في الدردشة.
 Feature.InExperienceIntervention.Description.ChatIncludes,تتضمن الدردشة النصية ما يلي:
 Feature.InExperienceIntervention.Description.ChatSuspension.Day.Expired,انتهى تعليق استخدامك لخاصية الدردشة لمدة {number} من الأيام. وإذا خالفت القواعد مرة أخرى، فقد يتم حظرك.
@@ -3909,7 +3969,6 @@ Feature.InExperienceIntervention.Description.KeepWordsKindCommunitySafe,احرص
 Feature.InExperienceIntervention.Description.LoseAccess,إذا تكرر هذا الخطأ مرة أخرى، فقد يتم إيقاف حسابك.
 Feature.InExperienceIntervention.Description.MayLoseAccess,إذا خالفت القواعد مرة أخرى، فقد يتم إيقاف حسابك.
 Feature.InExperienceIntervention.Description.Mistake,هل ارتكبنا أي خطأ؟
-Feature.InExperienceIntervention.Description.PartyChatMayBeSuspended,لا يُسمح بمشاركة المعلومات الشخصية على Roblox. قد يتم إيقاف استخدامك لخاصية الدردشة مؤقتًا إذا خالفت القواعد مرة أخرى.
 Feature.InExperienceIntervention.Description.StartNewGameToTurnOnVoiceChat,ابدأ لعبة جديدة لتشغيل المحادثة الصوتية.
 Feature.InExperienceIntervention.Description.TextChatMayBeSuspended,قد يتم إيقاف استخدامك لخاصية الدردشة النصية إذا خالفت القواعد مرة أخرى.
 Feature.InExperienceIntervention.Heading.CannotChat,لا يمكنك إرسال رسائل الدردشة لمدة {number} من الدقائق
@@ -3922,8 +3981,6 @@ Feature.InExperienceIntervention.Heading.ChatSuspension.Expired,يمكنك اس�
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiHour,تم تعليق استخدامك لخاصية الدردشة لمدة {number} من الساعات
 Feature.InExperienceIntervention.Heading.ChatSuspension.MultiMinute,
 Feature.InExperienceIntervention.Heading.ChatSuspension.Plural,تم تعليق استخدامك لخاصية الدردشة لمدة {number} من الأيام
-Feature.InExperienceIntervention.Heading.DontSharePersonalInformation,لا تشارك معلوماتك الشخصية
-Feature.InExperienceIntervention.Heading.PartyChatSuspended,تم إيقاف خاصية الدردشة لمدة {remainingTime}
 Feature.InExperienceIntervention.Heading.TakeALook,سننظر في الأمر
 Feature.InExperienceIntervention.Heading.TextChatSuspension,تعليق الدردشة النصية
 Feature.InExperienceIntervention.Heading.VoiceTypingMayBeTurnedOff,قد يتم إيقاف تشغيل خاصية الكتابة الصوتية إذا خالفت القواعد
@@ -4013,6 +4070,7 @@ Feature.Moments.Action.KeepEditing,متابعة التحرير
 Feature.Moments.Action.Leave,
 Feature.Moments.Action.LoadMore,
 Feature.Moments.Action.Minimize,تصغير
+Feature.Moments.Action.NotInterested,
 Feature.Moments.Action.Ok,
 Feature.Moments.Action.Play,
 Feature.Moments.Action.Post,
@@ -4025,6 +4083,7 @@ Feature.Moments.Action.Save,
 Feature.Moments.Action.SaveVoiceover,
 Feature.Moments.Action.ShowDetails,
 Feature.Moments.Action.ShowMore,اعرض المزيد
+Feature.Moments.Action.Submit,
 Feature.Moments.Action.TrimVideo,قص الفيديو
 Feature.Moments.Action.TryAgain,
 Feature.Moments.Action.View,
@@ -4062,7 +4121,6 @@ Feature.Moments.Description.NoMusicResults,لم يتم العثور على أي 
 Feature.Moments.Description.NonInfiniteScrollEndBody,لقد أوقفنا موجزك مؤقتًا. يمكنك تحديد ما إذا كنت ترغب في مواصلة المشاهدة.
 Feature.Moments.Description.NothingHereYet,لا يوجد شيء هنا حتى الآن...
 Feature.Moments.Description.PublishMoment,صِف لحظتك
-Feature.Moments.Description.StayFriendly,لنحافظ على أجواء ودّية
 Feature.Moments.Description.TimeLimitReachedBody,"تستند الحدود إلى العمر. شاهد ميزة ""اللحظات"" غدًا."
 Feature.Moments.Description.TooManyUploads,لقد رفعت عددًا كبيرًا من مقاطع الفيديو اليوم. حاول مرة أخرى غدًا.
 Feature.Moments.Disclaimer.EveryoneMoments,يمكن للجميع في اللحظات عرض ما يتم نشره
@@ -4122,8 +4180,6 @@ Feature.Moments.Label.HowToUseCaptureTitle,كيفية استخدام اللقط�
 Feature.Moments.Label.LinkCopied,تم نسخ الرابط
 Feature.Moments.Label.LinkCopyFailed,تعذّر نسخ الرابط.
 Feature.Moments.Label.ModeratedRodeoBody,أزلنا هذه اللحظة لأنها تنتهك معايير مجتمعنا. ولضمان استمرار ظهور لحظاتك، احرص على معرفة القواعد واتباعها.
-Feature.Moments.Label.MomentDeletedBody,
-Feature.Moments.Label.MomentDeletedTitle,
 Feature.Moments.Label.MomentFailedToPostBody,حدث خطأ ما.
 Feature.Moments.Label.MomentFailedToPostTitle,تعذَّر نشر اللحظة
 Feature.Moments.Label.MomentNoLongerAvailable,لم تعد هذه اللحظة متاحة.
@@ -4138,8 +4194,13 @@ Feature.Moments.Label.MomentsOffTitle,"تم إيقاف تشغيل ميزة ""ا�
 Feature.Moments.Label.Music,
 Feature.Moments.Label.NoCommentsYet,لا توجد أي تعليقات حتى الآن
 Feature.Moments.Label.NonInfiniteScrollEndTitle,هناك المزيد من اللحظات لمشاهدتها
+Feature.Moments.Label.NotInterested.Boring,مملة
+Feature.Moments.Label.NotInterested.Irrelevant,غير ذات صلة
+Feature.Moments.Label.NotInterested.Misleading,مضللة
+Feature.Moments.Label.NotInterested.Offensive,مسيئة
+Feature.Moments.Label.NotInterested.Other,
 Feature.Moments.Label.Overview,
-Feature.Moments.Label.Photos,الصور
+Feature.Moments.Label.Photos,
 Feature.Moments.Label.PostDeleted,تم حذف اللحظة
 Feature.Moments.Label.PostFeedbackModeratedBadge,تم الإشراف عليها
 Feature.Moments.Label.PostFeedbackPostingBadge,جارٍ النشر…
@@ -4159,7 +4220,7 @@ Feature.Moments.Label.RobloxPartnerContent,محتوى شريك Roblox
 Feature.Moments.Label.RodeoPublishingTitle,نشر لحظتك
 Feature.Moments.Label.Search,
 Feature.Moments.Label.ShareLinkTitle,لحظات على منصّة Roblox
-Feature.Moments.Label.StayFriendlyModeration,
+Feature.Moments.Label.StayFriendlyModeration,لنحافظ على أجواء ودّية
 Feature.Moments.Label.TextGenerateInProgressBody,يُرجى الانتظار حتى يتم إنشاء النص بواسطة الذكاء الاصطناعي قبل تحرير التراكب يدويًا.
 Feature.Moments.Label.TextGenerateInProgressTitle,جارٍ الإنشاء
 Feature.Moments.Label.TextGenerateOverrideBody,سيحل الإنشاء محل تراكب النص والوصف الحاليين.
@@ -4190,7 +4251,28 @@ Feature.Moments.Label.VoicePlaceholder,اكتب ما تريد أن يقوله ت
 Feature.Moments.Label.VoiceTimeoutBody,انتهت المدة لإنشاء التعليق الصوتي.
 Feature.Moments.Label.VoiceTooManyNumbersError,يحتوي النص البرمجي على عدد كبير جدًا من الأرقام
 Feature.Moments.Label.WriteComment,اكتب تعليقًا
+Feature.Moments.Placeholder.NotInterested.TellUsMore,اكتب رسالتك هنا
 Feature.Moments.PostInsights.Stats,
+Feature.Moments.Reframe.Badge.Label,ثلاثي الأبعاد
+Feature.Moments.Reframe.Distance.Close,قريب
+Feature.Moments.Reframe.Distance.Far,بعيد
+Feature.Moments.Reframe.Editor.DiscardBody,ستفقد التغييرات التي أجريتها على الكاميرا.
+Feature.Moments.Reframe.Editor.DiscardTitle,هل تريد الخروج من إعادة التأطير؟
+Feature.Moments.Reframe.Editor.Reset,
+Feature.Moments.Reframe.Editor.ReverseDirection,عكس الاتجاه
+Feature.Moments.Reframe.Editor.Section.Adjust,ضبط الكاميرا
+Feature.Moments.Reframe.Editor.Section.Camera,اختر كاميرا
+Feature.Moments.Reframe.Editor.Section.Distance,المسافة
+Feature.Moments.Reframe.Editor.Section.Frame,اقتصاص
+Feature.Moments.Reframe.Editor.Title,إعادة التأطير
+Feature.Moments.Reframe.Preset.Above,من الأعلى
+Feature.Moments.Reframe.Preset.Action,لقطة أكشن
+Feature.Moments.Reframe.Preset.Drone,درون
+Feature.Moments.Reframe.Preset.Follow,تتبُّع
+Feature.Moments.Reframe.Preset.Front,من الأمام
+Feature.Moments.Reframe.Preset.Orbit,دوران
+Feature.Moments.Reframe.Preset.YourCamera,كاميرتك
+Feature.Moments.Reframe.Tool.Cta,
 Feature.Moments.Title.Comments,التعليقات
 Feature.Moments.Title.CommentsWithCappedCount,{count} فأكثر من التعليقات
 Feature.Moments.Title.CommentsWithCount,{count} من التعليقات
@@ -4207,9 +4289,10 @@ Feature.Moments.Title.GenerateTextFeedbackReason,ما الخطأ الذي حدث
 Feature.Moments.Title.GenerateTextOptions,
 Feature.Moments.Title.LeaveMomentCreation,هل تريد الخروج من إنشاء اللحظة؟
 Feature.Moments.Title.MomentRemoved,تمت إزالة اللحظة
+Feature.Moments.Title.NotInterested,ما سبب عدم اهتمامك؟
+Feature.Moments.Title.NotInterested.TellUsMore,أخبرنا بمزيد من التفاصيل عن السبب
 Feature.Moments.Title.ReportPost,الإبلاغ عن المنشور
 Feature.Moments.Title.UnfollowConfirmationDialog,هل تريد إلغاء متابعة @{username}؟
-Feature.Moments.Tooltip.Creation,يمكن للجميع في التجربة عرض لحظاتك.
 Feature.Moments.Tooltip.PostInsightsBody,تحقق من المشاهدات وزمن المشاهدة ومدى تفاعل جمهورك مع اللحظة.
 Feature.Moments.Tooltip.PostInsightsTitle,المعلومات التفصيلية عن لحظتك أصبحت متاحة هنا
 Feature.Moments.Tooltip.ShareFirstMomentBody,أنشِئ لحظة من لقطاتك
@@ -4317,16 +4400,21 @@ Feature.PlayerSearchResults.Label.ThisIsYou,هذا أنت
 Feature.PlayerSearchResults.Label.You,أنت
 Feature.PlayerSearchResults.Label.YouAreFollowing,
 Feature.PlayerSearchResults.Label.YouAreFriends,صرت صديقًا
+Feature.PrivateServers.Action.AddAndInvite,إضافة ودعوة
 Feature.PrivateServers.Action.CreatePrivateServer,إنشاء خادم خاص
 Feature.PrivateServers.Action.FreeWithBlackbird,مجانًا مع Plus
 Feature.PrivateServers.Action.Generate,
+Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,{username} ليس ضمن قائمة أعضاء خادمك بعد، لذا لا يمكنه الانضمام إليك. إذا أضفته، فسيتمكن من الانضمام في أي وقت حتى تزيله.
+Feature.PrivateServers.Description.AnyFriendCanJoin,"يمكن لأي صديق الانضمام في أي وقت دون الحاجة إلى دعوة. يعمل هذا الخيار بنفس طريقة خيار ""السماح للأصدقاء"" في إعدادات الخادم."
 Feature.PrivateServers.Description.FriendsAllowed,يمكن لأي شخص في قائمة أصدقائك الانضمام دون دعوة
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,عمليات شراء الخوادم الخاصة غير مدعومة في Studio.
 Feature.PrivateServers.Description.VipServersNotSupported,لا تدعم هذه اللعبة الخوادم الخاصة.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,تهيئة الخادم الخاص
+Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,هل تريد إضافة {player} إلى خادمك الخاص؟
 Feature.PrivateServers.Label.AnyoneWithThisLinkCanJoin,يمكن لأي شخص أن ينضم بهذا الرابط
 Feature.PrivateServers.Label.FriendsAllowed,السماح للأصدقاء
 Feature.PrivateServers.Label.InThisServer,في هذا الخادم
+Feature.PrivateServers.Label.LetAllFriendsJoin,السماح لجميع الأصدقاء بالانضمام
 Feature.PrivateServers.Label.OwnersServer,خادم {displayName}
 Feature.PrivateServers.Label.PrivateServerGenerateLinkPlaceholder,إنشاء رابط خادم خاص
 Feature.PrivateServers.Label.PrivateServerLink,رابط الخادم الخاص
@@ -4383,6 +4471,7 @@ Feature.Profile.Header.Inventory,
 Feature.Profile.Header.Store,
 Feature.Profile.Heading.AgedUpDisplayName,
 Feature.Profile.Heading.AgedUpDisplayNameUpdated,تم تحديث الاسم.
+Feature.Profile.Heading.Bio,السيرة الذاتية
 Feature.Profile.Heading.DisplayName,اسم العرض
 Feature.Profile.Heading.DisplayNameUpdated,تم تحديث اسم العرض
 Feature.Profile.Heading.EditAgedUpDisplayName,تحرير الاسم
@@ -4394,6 +4483,7 @@ Feature.Profile.Heading.ProfileQRCode,مشاركة رمز QR
 Feature.Profile.Heading.Statistics,
 Feature.Profile.Heading.Username,
 Feature.Profile.Heading.UsernameUpdated,تم تحديث اسم المستخدم
+Feature.Profile.Label.About,
 Feature.Profile.Label.AboutDetailsHeading,نبذة عن {name}
 Feature.Profile.Label.AboutPlaceholder,
 Feature.Profile.Label.AddFriend,
@@ -4413,7 +4503,8 @@ Feature.Profile.Label.DisplayNameFailed,لا يمكن حفظ اسم العرض. 
 Feature.Profile.Label.DisplayNameModalCaption,يمكنك تغيير اسم العرض مرة واحدة فقط كل 7 أيام.
 Feature.Profile.Label.DisplayNameTooShort,
 Feature.Profile.Label.EditBackground,
-Feature.Profile.Label.InsigniaRobloxAdmin,مشرف Roblox
+Feature.Profile.Label.InsigniaPlus,Plus
+Feature.Profile.Label.InsigniaRobloxAdmin,المشرف
 Feature.Profile.Label.InsigniaVerified,تم التحقُّق
 Feature.Profile.Label.IsMakingGameIn,يُصمّم لعبة في
 Feature.Profile.Label.IsMakingGameInBuild,يُصمّم لعبة في ميزة Build
@@ -4603,7 +4694,6 @@ Feature.RobloxSubscription.Label.BlackbirdPriceTag,{price}/{periodType}
 Feature.RobloxSubscription.Label.BlackbirdTr,إرسال عملات Robux مجانًا
 Feature.RobloxSubscription.Label.BlackbirdUpsellBanner,احصل على خصم بنسبة {discountPercentage} % مع Roblox Plus
 Feature.RobloxSubscription.Label.BlackbirdVTDiscountFirst,خصم بنسبة {discountPercent}% على العناصر داخل اللعبة والأفاتارات والمزيد
-Feature.RobloxSubscription.Label.BlackbirdVTDiscountSecond,خصم بنسبة {discountPercent}% على هذه العناصر بعد {periodIndex} {periodType}
 Feature.RobloxSubscription.Label.FreeTrialDisclosureShort,"بالضغط على ""متابعة""، فإنك توافق على {linkStart}شروط الاشتراك في منصّة Roblox{linkEnd}."
 Feature.RobloxSubscription.Label.FreeTrialDisclosureV2,"بالضغط على ""جرب مجانًا""، فإنك توافق على {linkStart}شروط الاشتراك في Roblox.{linkEnd} ستنتهي الفترة التجريبية المجانية بعد شهر واحد وسيتم تحصيل الرسوم منك تلقائيًا كل شهر ويمكنك الإلغاء في أي وقت."
 Feature.RobloxSubscription.Label.FreeTrialDisclosureV3,"بالضغط على ""جرِّب مجانًا""، فإنك توافق على {linkStart}شروط الاشتراك في منصّة Roblox.{linkEnd} ستنتهي الفترة التجريبية المجانية بعد {trialDuration} {trialPeriodLabel} وسيتم تحصيل الرسوم منك تلقائيًا كل {billingPeriodLabel} ويمكنك الإلغاء في أي وقت."
@@ -4638,14 +4728,14 @@ Feature.SettingsHub.Action.CaptureScene,أضف لقطة عن المشهد
 Feature.SettingsHub.Action.ConnectVoiceChat,التواصل عبر المحادثة الصوتية
 Feature.SettingsHub.Action.InviteFriend,
 Feature.SettingsHub.Action.InviteFriendsBack,
-Feature.SettingsHub.Action.MuteAll,كتم الجميع
+Feature.SettingsHub.Action.MuteAll,كتم صوت الكل
 Feature.SettingsHub.Action.NotNow,
 Feature.SettingsHub.Action.Ok,
 Feature.SettingsHub.Action.OpenSettings,
 Feature.SettingsHub.Action.Report.Done,
 Feature.SettingsHub.Action.TurnOn,
 Feature.SettingsHub.Action.Unblock,
-Feature.SettingsHub.Action.UnmuteAll,إلغاء كتم الجميع
+Feature.SettingsHub.Action.UnmuteAll,إلغاء كتم صوت الكل
 Feature.SettingsHub.Chat.ChatLanguageSelectionLabel,لغة ترجمة الدردشة
 Feature.SettingsHub.Chat.TranslationSetting,ترجمة تلقائية للدردشة
 Feature.SettingsHub.Chat.TranslationToggleSetting,خيار لعرض الرسالة غير المترجمة
@@ -4693,7 +4783,7 @@ Feature.SettingsHub.Label.ChooseOne,اختر واحدة
 Feature.SettingsHub.Label.Connected,
 Feature.SettingsHub.Label.DefaultInviteMessage,هل تريد دعوة {DisplayName} للانضمام إليك؟
 Feature.SettingsHub.Label.Disconnected,
-Feature.SettingsHub.Label.DontLeaveButton,عدم المغادرة
+Feature.SettingsHub.Label.DontLeaveButton,
 Feature.SettingsHub.Label.FriendsListLoadErrorMessage,تعذر تحميل الأصدقاء. حاول مرة أخرى لاحقًا.
 Feature.SettingsHub.Label.GameInviteError,تعذر إرسال الدعوة إلى التجربة. الرجاء المحاولة لاحقاً.
 Feature.SettingsHub.Label.Hide,
@@ -4976,7 +5066,7 @@ Feature.Squads.Label.UnmuteMic,إلغاء كتم صوت الميكروفون
 Feature.Squads.Label.UpcomingParties,الحفلات القادمة
 Feature.Squads.Label.UserDropdownMenuVoiceErrorUserIneligible,لا يمكن لهذا الشخص الوصول إلى المحادثة الصوتية حاليًا
 Feature.Squads.Label.UsersParty,فرقة {displayName}
-Feature.Squads.Label.ViewChat,
+Feature.Squads.Label.ViewChat,عرض الدردشة
 Feature.Squads.Label.ViewParty,عرض الفرقة
 Feature.Squads.Label.VoiceChats,الدردشات الصوتية
 Feature.Squads.Label.VoiceErrorGeneral,أنت غير متصل بالصوت
@@ -5020,7 +5110,7 @@ Feature.Toast.VoteError.PlayGame,يتعين عليك زيارة هذه التج�
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogBody.Suspended,لا يمكنك التحقق من عمرك الآن لأنك انتهكت معايير مجتمعنا بشكلٍ متكرر. يمكنك إعادة المحاولة بعد انتهاء فترة التقييد.
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogTitle.Suspended,تم تعليق عمليات تقدير العمر
 Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,
-Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice,
+Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice,محادثة صوتية
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Banned,لقد تم حظرك من لعب هذه اللعبة بسبب الانتهاك المتكرر أو الجسيم للقواعد.
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Suspended,لا يمكنك لعب هذه اللعبة لأن سلوكك انتهك القواعد.
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Banned,تم حظرك من هذه اللعبة من قِبل منصة Roblox
@@ -5030,6 +5120,13 @@ Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspende
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Hours,تم تعليق وصولك إلى هذه اللعبة من قِبل منصة Roblox لمدة {number} من الساعات
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minute,تم تعليق وصولك إلى هذه اللعبة من قِبل منصة Roblox لمدة دقيقة واحدة
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Suspended.Minutes,تم تعليق وصولك إلى هذه اللعبة من قِبل منصة Roblox لمدة {number} من الدقائق
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.RememberRules,انتهكت محادثتك الصوتية القواعد. قد تفقد إمكانية الوصول إلى المحادثة الصوتية في حال تعدّدت الانتهاكات.
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Nudge.Warning,انتهكت محادثتك الصوتية القواعد. إذا لم تتبِّع القواعد، فقد يتم تعليق استخدامك لخاصية المحادثة الصوتية.
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogBody.Suspended,انتهكت محادثتك الصوتية القواعد. إذا تكرر ذلك، فقد يتم تعليق استخدامك لخاصية المحادثة الصوتية لمدة أطول.
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.RememberRules,تذكّر اتّباع قواعدنا
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Nudge.Warning,تحذير بشأن المحادثة الصوتية
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minute,تم تعليق استخدامك لخاصية المحادثة الصوتية لمدة دقيقة واحدة
+Feature.UniversalFeatureRestrictions.AbuseVector.Voice.DialogTitle.Suspended.Minutes,تم تعليق استخدامك لخاصية المحادثة الصوتية لمدة {number} من الدقائق
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Banned,لا يمكنك استخدام هذه الميزة لأن سلوكك انتهك قواعد مجتمعنا.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Nudge,قد يتم تعليق استخدامك لهذه الميزة إذا واصلت انتهاك قواعد مجتمعنا.
 Feature.UniversalFeatureRestrictions.Generic.DialogBody.Suspended,لا يمكنك استخدام هذه الميزة لأن سلوكك انتهك قواعد مجتمعنا. وإذا خالفت القواعد مرة أخرى، فقد يتم حظرك.
@@ -5037,6 +5134,8 @@ Feature.UniversalFeatureRestrictions.Generic.DialogTitle.Banned,تم حظرك م
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Nudge,قد تفقد الوصول إلى {abuseVector}
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minute,تم تعليق {abuseVector} لمدة دقيقة واحدة
 Feature.UniversalFeatureRestrictions.Generic.DialogTitleV2.Suspended.Minutes,تم تعليق {abuseVector} لمدة {number} من الدقائق
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendAppeal,هل ارتكبنا أي خطأ؟ {startLink}أرسِل استئنافًا{endLink}
+Feature.UniversalFeatureRestrictions.Generic.Disclaimer.SendFeedback,هل ارتكبنا أي خطأ؟ {startLink}أرسِل ملاحظاتك{endLink}
 Feature.UniversalShareSheet.Action.CopiedLink,تم النسخ
 Feature.UniversalShareSheet.InputPlaceholder.ShareMessage,مشاركة رسالة
 Feature.UniversalShareSheet.Response.NotSharedMessage,تعذّر إرسال الرسالة
@@ -5055,7 +5154,7 @@ Feature.VerificationUpsell.Action.ChangePhoneNumber,تغيير رقم الهات
 Feature.VerificationUpsell.Action.CodeResent,تم إرسال الرمز
 Feature.VerificationUpsell.Action.ConfirmLeave,تأكيد المغادرة
 Feature.VerificationUpsell.Action.Continue,
-Feature.VerificationUpsell.Action.DontLeave,
+Feature.VerificationUpsell.Action.DontLeave,عدم المغادرة
 Feature.VerificationUpsell.Action.EditPhoneNumber,تحرير رقم الهاتف
 Feature.VerificationUpsell.Action.EnableVoice,تمكين المحادثة الصوتية
 Feature.VerificationUpsell.Action.Logout,تسجيل الخروج على أي حال
@@ -5182,7 +5281,9 @@ Features.Transfers.RobuxTransfer.Action.Edit,
 Features.Transfers.RobuxTransfer.Action.Next,
 Features.Transfers.RobuxTransfer.Action.Send,
 Features.Transfers.RobuxTransfer.Action.TryAgain,
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationFreeRemainingSingular,يتبقى لديك تحويل مجاني واحد. تحتاج إلى التحقق من عمرك أو الحصول على موافقة الوالدين لإرسال عملات Robux. وبمجرد الإرسال، لا يمكنك التراجع.
 Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransfer,تحتاج إلى التحقق من عمرك أو الحصول على موافقة الوالدين لإرسال عملات Robux. وبمجرد الإرسال، لا يمكنك التراجع.
+Features.Transfers.RobuxTransfer.Disclaimer.AgeEstimationTransferFreeRemaining,تتبقى لديك {numFreeTransfersRemaining} من التحويلات المجانية. تحتاج إلى التحقق من عمرك أو الحصول على موافقة الوالدين لإرسال عملات Robux. وبمجرد الإرسال، لا يمكنك التراجع.
 Features.Transfers.RobuxTransfer.Error.ReceiverNotAllowed,لا يمكن للمستخدم @{username} تلقي عملات Robux في الوقت الحالي.
 Features.Transfers.RobuxTransfer.FreeTransfersRemaining,لديك {numFreeTransfersRemaining} من عمليات التحويل المجانية المتبقية. يتم إرسال عملات Robux فورًا دون أي رسوم.
 Features.Transfers.RobuxTransfer.FreeTransfersRemainingSingular,لديك عملية تحويل مجانية واحدة متبقية. يتم إرسال عملات Robux فورًا دون أي رسوم.
@@ -5462,6 +5563,7 @@ InGame.ConnectionError.RemoteAttestationGeneralFailure,لم تتمكن منصّ�
 InGame.ConnectionError.RemoteAttestationOSOutOfDate,تتطلب هذه اللعبة تثبيتًا محدثًا لنظام Android. يُرجى التأكد من تحديث نظام التشغيل.
 InGame.ConnectionError.RemoteAttestationTimeout,لم تتمكن منصّة Roblox من التحقق من سلامة التطبيق بسبب مشكلة في الشبكة. يُرجى إعادة الاتصال.
 InGame.ConnectionError.RemoteAttestationUnsupported,تم تمكين متطلبات أمان المكونات الإضافية في هذه اللعبة. يُرجى تشغيل Roblox على جهاز مدعوم.
+InGame.ConnectionError.ServerOutOfMemory,تم قطع الاتصال بالتجربة. نفدت ذاكرة الخادم فتوقف عن العمل.
 InGame.ConnectionError.ServerShutdown,تم قطع الاتصال بالتجربة. تم إغلاق الخادم.
 InGame.ConnectionError.TeleportErrors,تعذّر الانتقال الفوري بسبب خطأ غير متوقع. الرجاء محاولة الانتقال مجددًا.
 InGame.ConnectionError.TeleportFailure,

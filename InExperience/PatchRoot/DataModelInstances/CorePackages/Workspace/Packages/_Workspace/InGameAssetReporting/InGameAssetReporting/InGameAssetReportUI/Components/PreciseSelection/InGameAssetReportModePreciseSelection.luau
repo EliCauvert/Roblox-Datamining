@@ -23,11 +23,10 @@ local BuildReportModule = require(InGameAssetReporting.Utility.buildReport)
 local InGameAssetReportAnalyticsModule = require(InGameAssetReporting.InGameAssetReportUI.Resources.InGameAssetReportAnalytics)
 local GetHighlightModeVariantModule = require(InGameAssetReporting.Utility.getHighlightModeVariant)
 local PreciseSelectionBugfixesEnabled = game:DefineFastFlag("PreciseSelectionBugfixesEnabled", false)
-local FFlagPrefillPreciseSelectionChoices = require(Parent.SharedFlags).FFlagPrefillPreciseSelectionChoices
 local Text = string.gsub(string.gsub(string.gsub(game:GetService("ContentProvider").BaseUrl:lower(), "/m.", "/www."), "http:", "https:"), "https://www", "https://apis") .. "rights-management-api/rights/v1/snapshots"
 
 return function(p1)
-	-- upvalues: ReactModule (copy), AnalyticsReducerModule (copy), ConstantsModule (copy), SetTimeoutFunction (copy), ClearTimeoutFunction (copy), PreciseSelectionBugfixesEnabled (copy), ScreenshotManager (copy), SceneAnalysisModule (copy), InGameAssetReportAnalyticsModule (copy), ExperienceStateCaptureService (copy), UserInputService (copy), HttpService (copy), Text (copy), GetHighlightModeVariantModule (copy), BuildReportModule (copy), Players (copy), WithLocalizationFunction (copy), ReportPreciseSelectionPortraitHeaderFooterModule (copy), ReportPreciseSelectionLandscapeHeaderModule (copy), InGameAssetReportSubmitDialogModule (copy), FFlagPrefillPreciseSelectionChoices (copy), InGameAssetReportCompleteModalModule (copy), InGameAssetReportIPInfringementModalModule (copy), InGameAssetIPInfringementErrorModalModule (copy)
+	-- upvalues: ReactModule (copy), AnalyticsReducerModule (copy), ConstantsModule (copy), SetTimeoutFunction (copy), ClearTimeoutFunction (copy), PreciseSelectionBugfixesEnabled (copy), ScreenshotManager (copy), SceneAnalysisModule (copy), InGameAssetReportAnalyticsModule (copy), ExperienceStateCaptureService (copy), UserInputService (copy), HttpService (copy), Text (copy), GetHighlightModeVariantModule (copy), BuildReportModule (copy), Players (copy), WithLocalizationFunction (copy), ReportPreciseSelectionPortraitHeaderFooterModule (copy), ReportPreciseSelectionLandscapeHeaderModule (copy), InGameAssetReportSubmitDialogModule (copy), InGameAssetReportCompleteModalModule (copy), InGameAssetReportIPInfringementModalModule (copy), InGameAssetIPInfringementErrorModalModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(false)
@@ -324,7 +323,7 @@ return function(p1)
 		coachmarkTitle = "Feature.ReportAbuse.Label.CantSelectTitle",
 		coachmarkText = "Feature.ReportAbuse.Label.CantSelectSubtitle"
 	})(function(p3)
-		-- upvalues: ReactModule (upval), UseResult7 (copy), IsSmallPortraitMode (copy), ReportPreciseSelectionPortraitHeaderFooterModule (upval), UseResult3 (copy), ReportPreciseSelectionLandscapeHeaderModule (upval), UseResult2 (copy), UseStateResult10 (copy), UseResult (copy), UseStateResult (copy), InGameAssetReportSubmitDialogModule (upval), ViewportSize (copy), UseResult4 (copy), UseResult5 (copy), UseReducerResult2 (copy), FFlagPrefillPreciseSelectionChoices (upval), UseStateResult5 (copy), UseStateResult1 (copy), InGameAssetReportCompleteModalModule (upval), UseResult6 (copy), UseStateResult3 (copy), InGameAssetReportIPInfringementModalModule (upval), UseStateResult12 (copy), UseStateResult13 (copy), InGameAssetIPInfringementErrorModalModule (upval), UseResult8 (copy), UseResult9 (copy), UseStateResult14 (copy)
+		-- upvalues: ReactModule (upval), UseResult7 (copy), IsSmallPortraitMode (copy), ReportPreciseSelectionPortraitHeaderFooterModule (upval), UseResult3 (copy), ReportPreciseSelectionLandscapeHeaderModule (upval), UseResult2 (copy), UseStateResult10 (copy), UseResult (copy), UseStateResult (copy), InGameAssetReportSubmitDialogModule (upval), ViewportSize (copy), UseResult4 (copy), UseResult5 (copy), UseReducerResult2 (copy), UseStateResult5 (copy), UseStateResult1 (copy), InGameAssetReportCompleteModalModule (upval), UseResult6 (copy), UseStateResult3 (copy), InGameAssetReportIPInfringementModalModule (upval), UseStateResult12 (copy), UseStateResult13 (copy), InGameAssetIPInfringementErrorModalModule (upval), UseResult8 (copy), UseResult9 (copy), UseStateResult14 (copy)
 		return ReactModule.createElement("Frame", {
 			Size = UDim2.new(1, 0, 1, 0),
 			BackgroundTransparency = 1,
@@ -377,7 +376,7 @@ return function(p1)
 				onSubmit = UseResult4,
 				onBack = UseResult5,
 				analyticsDispatch = UseReducerResult2,
-				extractionResult = if FFlagPrefillPreciseSelectionChoices then UseStateResult5 else nil
+				extractionResult = UseStateResult5
 			}) else nil,
 			ReportCompleteModal = if UseStateResult1 then ReactModule.createElement(InGameAssetReportCompleteModalModule, { screenSize = ViewportSize, onClose = UseResult6 }) else nil,
 			IPInfringementModal = if UseStateResult3 then ReactModule.createElement(InGameAssetReportIPInfringementModalModule, {

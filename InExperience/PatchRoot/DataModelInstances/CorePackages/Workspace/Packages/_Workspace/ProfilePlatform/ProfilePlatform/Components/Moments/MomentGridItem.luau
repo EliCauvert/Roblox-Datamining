@@ -11,7 +11,7 @@ local UseSceneOutfitMediaItemModule = require(script.Parent.useSceneOutfitMediaI
 local SceneOutfitPosterModule = require(script.Parent.SceneOutfitPoster)
 local MomentEngagementCountModule = require(script.Parent.MomentEngagementCount)
 local FFlagProfileMomentSceneOutfitPoster = require(Parent.SharedFlags).FFlagProfileMomentSceneOutfitPoster
-local FFlagMomentsPostFeedback = require(Parent.SharedFlags).FFlagMomentsPostFeedback
+local FFlagMomentsPostFeedbackProfilePill = require(Parent.SharedFlags).FFlagMomentsPostFeedbackProfilePill
 local PostStatusBadgeModule = require(Parent.Moments.PostStatusBadge)
 local View = FoundationModule.View
 local ControlState = FoundationModule.Enums.ControlState
@@ -28,7 +28,7 @@ local GradientBackdrop = MomentsCommonModule.Components.GradientBackdrop
 local ThumbUp = BuilderIconsModule.Icon.ThumbUp
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseSignalStateFunction (copy), GetMomentsCapabilitiesFunction (copy), ReactModule (copy), MakeProfileTileFieldsModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), ToMediaItemModule (copy), FFlagProfileMomentSceneOutfitPoster (copy), UseSceneOutfitMediaItemModule (copy), ControlState (copy), View (copy), StateLayerAffordance (copy), MomentMediaTile (copy), SceneOutfitPosterModule (copy), GradientBackdrop (copy), MomentEngagementCountModule (copy), ThumbUp (copy), FFlagMomentsPostFeedback (copy), PostStatusBadgeModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseSignalStateFunction (copy), GetMomentsCapabilitiesFunction (copy), ReactModule (copy), MakeProfileTileFieldsModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), ToMediaItemModule (copy), FFlagProfileMomentSceneOutfitPoster (copy), UseSceneOutfitMediaItemModule (copy), ControlState (copy), View (copy), StateLayerAffordance (copy), MomentMediaTile (copy), SceneOutfitPosterModule (copy), GradientBackdrop (copy), MomentEngagementCountModule (copy), ThumbUp (copy), FFlagMomentsPostFeedbackProfilePill (copy), PostStatusBadgeModule (copy)
 	local Moment = p1.moment
 	local OnHoverChangedFunction = p1.onHoverChanged
 	local UseTokensResult = UseTokensFunction()
@@ -88,6 +88,6 @@ return function(p1)
 				count = Moment.metadata.likeCount
 			})
 		}) else nil,
-		StatusBadge = if FFlagMomentsPostFeedback then ReactModule.createElement(PostStatusBadgeModule, { ZIndex = 5, momentId = Moment.momentId }) else nil
+		StatusBadge = if FFlagMomentsPostFeedbackProfilePill then ReactModule.createElement(PostStatusBadgeModule, { ZIndex = 5, momentId = Moment.momentId }) else nil
 	})
 end

@@ -2,6 +2,7 @@
 local Parent = BuildExperience.Parent
 local _ = require(Parent.DataHydration)
 local FoundationModule = require(Parent.Foundation)
+local NavigationModule = require(Parent.Navigation)
 local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
@@ -21,6 +22,7 @@ local FFlagBuildPublishNavigationSheetModule = require(BuildExperience.Flags.FFl
 local FFlagBuildExperiencePageImpressionsModule = require(BuildExperience.Flags.FFlagBuildExperiencePageImpressions)
 local UseBuildPageImpressionModule = require(BuildExperience.Telemetry.useBuildPageImpression)
 local BuildNavigationParamsModule = require(BuildExperience.utils.BuildNavigationParams)
+local UseNavigationFocusFunction = NavigationModule.useNavigationFocus
 local GameInfoUtilsModule = require(BuildExperience.utils.GameInfoUtils)
 local _ = require(BuildExperience.Stores.GetBuildOverflowMenuStore.createBuildOverflowMenuStore)
 local UseBuildPageLayoutModule = require(BuildExperience.utils.useBuildPageLayout)
@@ -29,6 +31,7 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local FFlagBuildExperienceMonetizationNativeUIModule = require(BuildExperience.Flags.FFlagBuildExperienceMonetizationNativeUI)
 local FFlagBuildExperienceEventContextTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceEventContextTelemetry)
 local FFlagBuildExperienceChatOpenIdModule = require(BuildExperience.Flags.FFlagBuildExperienceChatOpenId)
+local FFlagBuildExperienceComposerDictationModule = require(BuildExperience.Flags.FFlagBuildExperienceComposerDictation)
 local Screens = {
 	BuildPublish = "BuildPublish",
 	BuildSettings = "BuildSettings",
@@ -311,7 +314,7 @@ return {
 		return ConfigurationScreen(p1, "settings", "BuildPage.settings.Page")
 	end,
 	BuildMonetizationScreen = function(p1)
-		-- upvalues: normalizeTarget (copy), BuildNavigationParamsModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), FFlagBuildPublishNavigationSheetModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), ReactModule (copy), MonetizationPageContainerModule (copy), BuildSheetPage (copy), BuildFullscreenPage (copy)
+		-- upvalues: normalizeTarget (copy), BuildNavigationParamsModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), FFlagBuildPublishNavigationSheetModule (copy), FFlagBuildExperienceMonetizationNativeUIModule (copy), FFlagBuildExperienceComposerDictationModule (copy), UseNavigationFocusFunction (copy), ReactModule (copy), MonetizationPageContainerModule (copy), BuildSheetPage (copy), BuildFullscreenPage (copy)
 		local Navigation = p1.navigation
 		local ScreenProps = p1.screenProps or {}
 		local NormalizeTargetResult = normalizeTarget(BuildNavigationParamsModule.getTarget(Navigation) or ScreenProps.target)
@@ -324,6 +327,7 @@ return {
 		local Element = ReactModule.createElement(MonetizationPageContainerModule, {
 			onClose = OnClose1,
 			onComposerActivated = (if FFlagBuildExperienceMonetizationNativeUIModule and ScreenProps.onClose == nil then p1.onComposerActivated else ScreenProps.onClose) or OnClose1,
+			isDictationSurfaceVisible = if FFlagBuildExperienceComposerDictationModule then UseNavigationFocusFunction() else nil,
 			placeId = if NormalizeTargetResult == nil then nil else NormalizeTargetResult.placeId,
 			sessionId = if NormalizeTargetResult == nil then nil else NormalizeTargetResult.sessionId,
 			universeId = if NormalizeTargetResult == nil then nil else NormalizeTargetResult.universeId

@@ -1,1 +1,0 @@
-﻿return game:DefineFastFlag("AddNewPlayerListMobileFocusNav2", false)

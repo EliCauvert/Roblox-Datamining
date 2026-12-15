@@ -91,10 +91,10 @@ function AnalyticsModule:TelemetryLogEvent(Config, CustomFields, StandardizedFie
 end
 
 AnalyticsModule.DefaultStandardizedFields = {
-	"addOSInfo",
-	"addSessionInfo",
-	"addUniverseId",
-	"addPlaceId"
+	Enum.TelemetryStandardizedField.AddOsInfo,
+	Enum.TelemetryStandardizedField.AddSessionInfo,
+	Enum.TelemetryStandardizedField.AddUniverseId,
+	Enum.TelemetryStandardizedField.AddPlaceId
 }
 
 function AnalyticsModule.reportTextChatCommandClientSent(p1, CommandName)

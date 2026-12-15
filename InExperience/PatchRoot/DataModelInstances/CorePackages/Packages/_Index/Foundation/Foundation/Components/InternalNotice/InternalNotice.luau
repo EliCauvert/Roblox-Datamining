@@ -1,5 +1,8 @@
 ﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
+local ActionAffordanceModule = require(Foundation.Components.ActionAffordance)
+local ActionAffordanceActionModule = require(Foundation.Enums.ActionAffordanceAction)
+local ActionAffordanceVariantModule = require(Foundation.Enums.ActionAffordanceVariant)
 local CloseAffordanceModule = require(Foundation.Components.CloseAffordance)
 local CloseAffordanceVariantModule = require(Foundation.Enums.CloseAffordanceVariant)
 local FlagsModule = require(Foundation.Utility.Flags)
@@ -18,7 +21,7 @@ local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: UseTokensModule (copy), ReactModule (copy), UseInternalNoticeLayoutModule (copy), UseInternalNoticeVariantsPropsModule (copy), IconModule (copy), ViewModule (copy), TextModule (copy), FlagsModule (copy), LinkModule (copy), TextOverflowModule (copy), EscapeRichTextModule (copy), StateLayerAffordanceModule (copy), CloseAffordanceModule (copy), InputSizeModule (copy), CloseAffordanceVariantModule (copy), WithCommonPropsModule (copy)
+	-- upvalues: UseTokensModule (copy), ReactModule (copy), UseInternalNoticeLayoutModule (copy), UseInternalNoticeVariantsPropsModule (copy), IconModule (copy), ViewModule (copy), TextModule (copy), FlagsModule (copy), LinkModule (copy), TextOverflowModule (copy), EscapeRichTextModule (copy), StateLayerAffordanceModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), InputSizeModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), WithCommonPropsModule (copy)
 	local TestId = p1.testId or "--foundation-internal-notice"
 	local Size600 = UseTokensModule().Size.Size_600
 	local _UDim2 = UDim2.fromOffset(0, Size600)
@@ -82,7 +85,14 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		LayoutOrder = 3,
 		Size = _UDim2
 	}, {
-		Close = ReactModule.createElement(CloseAffordanceModule, {
+		Close = if FlagsModule.FoundationDeprecateCloseAffordance then ReactModule.createElement(ActionAffordanceModule, {
+			LayoutOrder = 1,
+			onActivated = p1.onClose,
+			action = ActionAffordanceActionModule.Dismiss,
+			size = InputSizeModule.Small,
+			variant = ActionAffordanceVariantModule.UtilityCompact,
+			testId = `{TestId}--close`
+		}) else ReactModule.createElement(CloseAffordanceModule, {
 			hasPadding = false,
 			LayoutOrder = 1,
 			onActivated = p1.onClose,

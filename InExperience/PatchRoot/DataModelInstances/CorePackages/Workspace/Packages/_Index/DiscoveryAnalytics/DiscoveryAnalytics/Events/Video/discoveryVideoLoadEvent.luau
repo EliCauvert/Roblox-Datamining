@@ -74,7 +74,7 @@ return function(p1, p2)
 		end
 	end
 	LoggingProtocolModule.default:logRobloxTelemetryEvent(config1, {
-		"addSessionInfo",
-		LoggingProtocolModule.StandardizedFields.addOsInfo
+		Enum.TelemetryStandardizedField.AddSessionInfo,
+		Enum.TelemetryStandardizedField.AddOsInfo
 	}, p2, p1)
 end

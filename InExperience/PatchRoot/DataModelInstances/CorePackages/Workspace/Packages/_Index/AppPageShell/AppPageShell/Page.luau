@@ -2,9 +2,9 @@
 local Parent = AppPageShell.Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
+local SignalsReactModule = require(Parent.SignalsReact)
 local View = require(Parent.Foundation).View
 local UseDeviceInsetsFunction = require(Parent.Responsive).useDeviceInsets
-local PageConstantsModule = require(AppPageShell.PageConstants)
 local PageContextModule = require(AppPageShell.PageContext)
 local PageStickyHeaderModule = require(AppPageShell.PageStickyHeader)
 local _ = require(AppPageShell.PageTypes)
@@ -15,10 +15,11 @@ local CreatePageScrollStoreModule = require(AppPageShell.createPageScrollStore)
 local ResolveCompositionTagsModule = require(AppPageShell.resolveCompositionTags)
 local ComputeStickyOffsetModule = require(AppPageShell.computeStickyOffset)
 local SharedFlagsModule = require(Parent.SharedFlags)
-local FFlagSduiFeedScrollBarFixes = SharedFlagsModule.FFlagSduiFeedScrollBarFixes
 local FFlagAppPageShellScrollTelemetry = SharedFlagsModule.FFlagAppPageShellScrollTelemetry
+local FFlagSduiPageListContent = SharedFlagsModule.FFlagSduiPageListContent
+local PageContentMode = require(AppPageShell.PageConstants).PageContentMode
 local Frozen = table.freeze({
-	contentMode = PageConstantsModule.PageContentMode.Scroll,
+	contentMode = PageContentMode.Scroll,
 	content = table.freeze({})
 })
 
@@ -27,7 +28,7 @@ local function _(p1, p2)
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: Frozen (copy), FFlagSduiFeedScrollBarFixes (copy), UseDeviceInsetsFunction (copy), ReactModule (copy), ComputeStickyOffsetModule (copy), CreatePageScrollStoreModule (copy), FFlagAppPageShellScrollTelemetry (copy), CreateFeedContextAdapterModule (copy), SignalsModule (copy), ResolveCompositionTagsModule (copy), PageWholeContentModule (copy), PullToRefreshSpinnerModule (copy), PageContextModule (copy), View (copy), PageStickyHeaderModule (copy)
+	-- upvalues: Frozen (copy), UseDeviceInsetsFunction (copy), ReactModule (copy), ComputeStickyOffsetModule (copy), CreatePageScrollStoreModule (copy), FFlagAppPageShellScrollTelemetry (copy), FFlagSduiPageListContent (copy), PageContentMode (copy), SignalsModule (copy), SignalsReactModule (copy), CreateFeedContextAdapterModule (copy), ResolveCompositionTagsModule (copy), AppPageShell (copy), PageWholeContentModule (copy), PullToRefreshSpinnerModule (copy), PageContextModule (copy), View (copy), PageStickyHeaderModule (copy)
 	local ContentConfig = p1.contentConfig or Frozen
 	local ContentMode = ContentConfig.contentMode
 	local OnScrollToEnd = p1.onScrollToEnd
@@ -39,17 +40,14 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local ScrollAwayHeight = if Chrome then Chrome.scrollAwayHeight or Chrome.height else 0
 	local LiveHeightBinding = if Chrome then Chrome.liveHeightBinding else nil
 	local UseMemoResult = nil
-	
-	if FFlagSduiFeedScrollBarFixes then
-		local Top = UseDeviceInsetsFunction().top
-		UseMemoResult = ReactModule.useMemo(function()
-			-- upvalues: LiveHeightBinding (copy), Height (copy), ComputeStickyOffsetModule (upval), ScrollAwayHeight (copy), Top (copy)
-			return if LiveHeightBinding == nil or Height <= 0 then nil else LiveHeightBinding:map(function(p2): number
-				-- upvalues: ComputeStickyOffsetModule (upval), ScrollAwayHeight (upval), Top (upval), Height (upval)
-				return (math.clamp(-ComputeStickyOffsetModule(p2, ScrollAwayHeight, Top), 0, Height))
-			end)
-		end, { LiveHeightBinding, Height, ScrollAwayHeight, Top })
-	end
+	local Top = UseDeviceInsetsFunction().top
+	UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: LiveHeightBinding (copy), Height (copy), ComputeStickyOffsetModule (upval), ScrollAwayHeight (copy), Top (copy)
+		return if LiveHeightBinding == nil or Height <= 0 then nil else LiveHeightBinding:map(function(p2): number
+			-- upvalues: ComputeStickyOffsetModule (upval), ScrollAwayHeight (upval), Top (upval), Height (upval)
+			return (math.clamp(-ComputeStickyOffsetModule(p2, ScrollAwayHeight, Top), 0, Height))
+		end)
+	end, { LiveHeightBinding, Height, ScrollAwayHeight, Top })
 	local UseRefResult = ReactModule.useRef(OnScrollToEnd)
 	UseRefResult.current = OnScrollToEnd
 	local ScrollPerformanceIntervalName = p1.scrollPerformanceIntervalName
@@ -58,6 +56,20 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		return CreatePageScrollStoreModule(if FFlagAppPageShellScrollTelemetry then ScrollPerformanceIntervalName else nil)
 	end, {})
 	local UseRefResult1 = ReactModule.useRef(nil)
+	local OnRefresh = p1.onRefresh
+	local HasOnRefresh = OnRefresh ~= nil
+	
+	if FFlagSduiPageListContent then
+		local HasOnRefresh1 = OnRefresh ~= nil
+		local IsContentModeMatch = ContentMode == PageContentMode.List
+		HasOnRefresh = SignalsReactModule.useSignalState((ReactModule.useMemo(function()
+			-- upvalues: SignalsModule (upval), HasOnRefresh1 (copy), IsContentModeMatch (copy), UseMemoResult1 (copy)
+			return SignalsModule.createComputed(function(p2): boolean
+				-- upvalues: HasOnRefresh1 (upval), IsContentModeMatch (upval), UseMemoResult1 (upval)
+				return HasOnRefresh1 and (not IsContentModeMatch or UseMemoResult1.getScrollingFrame(p2) ~= nil)
+			end)
+		end, { UseMemoResult1, HasOnRefresh1, IsContentModeMatch })))
+	end
 	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: CreateFeedContextAdapterModule (upval), UseMemoResult1 (copy), UseRefResult1 (copy)
 		return CreateFeedContextAdapterModule(UseMemoResult1, UseRefResult1)
@@ -83,83 +95,102 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		end)
 	end, { UseMemoResult1 })
 	local UseMemoResult3 = ReactModule.useMemo(function()
+		-- upvalues: Height (copy), UseMemoResult (ref)
+		return if Height <= 0 then nil elseif UseMemoResult == nil then table.freeze({ top = UDim.new(0, Height) }) else table.freeze({
+			top = UseMemoResult:map(function(p2): UDim
+				-- upvalues: Height (upval)
+				return UDim.new(0, Height - p2)
+			end)
+		})
+	end, { Height, UseMemoResult })
+	local UseMemoResult4 = ReactModule.useMemo(function()
+		-- upvalues: UseMemoResult2 (copy), UseMemoResult1 (copy), ContentMode (copy)
+		return {
+			scrollViewPositionChangedSignal = UseMemoResult2.scrollViewPositionChangedSignal,
+			verticalScrollingFrameRef = UseMemoResult2.verticalScrollingFrameRef,
+			scrollStore = UseMemoResult1,
+			contentMode = ContentMode
+		}
+	end, { UseMemoResult1, UseMemoResult2, ContentMode })
+	local UseMemoResult5 = ReactModule.useMemo(function()
 		-- upvalues: ResolveCompositionTagsModule (upval), Composition (copy)
 		return ResolveCompositionTagsModule(Composition)
 	end, { Composition })
-	local Element = ReactModule.createElement(PageWholeContentModule, {
-		layoutOrder = 3,
-		zIndex = 1,
-		scrollStore = UseMemoResult1,
-		scrollingFrameRef = UseRefResult1,
-		slots = ContentConfig.content.contentSlot,
-		contentTopPadding = p1.contentTopPadding,
-		contentBottomPadding = p1.contentBottomPadding,
-		chromeDisplacement = if FFlagSduiFeedScrollBarFixes then UseMemoResult else nil,
-		tag = UseMemoResult3.body,
-		containerTag = if FFlagSduiFeedScrollBarFixes then nil else "fill size-full-0",
-		size = if FFlagSduiFeedScrollBarFixes then UDim2.new(1, 0, 0, 0) else nil,
-		flexMode = if FFlagSduiFeedScrollBarFixes then Enum.UIFlexMode.Fill else nil
-	})
-	local OnRefresh = p1.onRefresh
-	local Element1 = if OnRefresh == nil then nil else ReactModule.createElement(PullToRefreshSpinnerModule, {
+	local Element1 = nil
+	
+	if FFlagSduiPageListContent and ContentMode == PageContentMode.List then
+		local Content = ContentConfig.content
+		Element1 = ReactModule.createElement(require(AppPageShell.PageListContent), {
+			layoutOrder = 3,
+			zIndex = 1,
+			scrollStore = UseMemoResult1,
+			scrollingFrameRef = UseRefResult1,
+			items = Content.items,
+			itemSpacing = Content.itemSpacing,
+			sidecarSlot = Content.sidecarSlot,
+			contentTopPadding = p1.contentTopPadding,
+			contentBottomPadding = p1.contentBottomPadding,
+			chromeDisplacement = UseMemoResult,
+			tag = UseMemoResult5.body,
+			size = UDim2.new(1, 0, 0, 0),
+			flexMode = Enum.UIFlexMode.Fill
+		})
+		
+		if Content.wrapper ~= nil then
+			Element1 = ReactModule.createElement(Content.wrapper, nil, Element1)
+		end
+	else
+		Element1 = ReactModule.createElement(PageWholeContentModule, {
+			layoutOrder = 3,
+			zIndex = 1,
+			scrollStore = UseMemoResult1,
+			scrollingFrameRef = UseRefResult1,
+			slots = ContentConfig.content.contentSlot,
+			contentTopPadding = p1.contentTopPadding,
+			contentBottomPadding = p1.contentBottomPadding,
+			chromeDisplacement = UseMemoResult,
+			tag = UseMemoResult5.body,
+			size = UDim2.new(1, 0, 0, 0),
+			flexMode = Enum.UIFlexMode.Fill
+		})
+	end
+	local Element2 = if HasOnRefresh then ReactModule.createElement(PullToRefreshSpinnerModule, {
 		LayoutOrder = 2,
 		onRefresh = OnRefresh,
 		scrollingFrameRef = UseRefResult1,
 		appEventName = p1.appEventName
-	})
+	}) else nil
 	local CreateElementFunction2 = ReactModule.createElement
 	local Provider = PageContextModule.Provider
-	local config = {
-		value = ReactModule.useMemo(function()
-			-- upvalues: UseMemoResult2 (copy), UseMemoResult1 (copy), ContentMode (copy)
-			return {
-				scrollViewPositionChangedSignal = UseMemoResult2.scrollViewPositionChangedSignal,
-				verticalScrollingFrameRef = UseMemoResult2.verticalScrollingFrameRef,
-				scrollStore = UseMemoResult1,
-				contentMode = ContentMode
-			}
-		end, { UseMemoResult1, UseMemoResult2, ContentMode })
-	}
+	local config = { value = UseMemoResult4 }
 	local t = {}
 	local CreateElementFunction1 = ReactModule.createElement
-	local config1 = {
-		tag = "col size-full",
-		padding = ReactModule.useMemo(function()
-			-- upvalues: Height (copy), FFlagSduiFeedScrollBarFixes (upval), UseMemoResult (ref)
-			return if Height <= 0 then nil elseif FFlagSduiFeedScrollBarFixes and UseMemoResult ~= nil then table.freeze({
-				top = UseMemoResult:map(function(p2): UDim
-					-- upvalues: Height (upval)
-					return UDim.new(0, Height - p2)
-				end)
-			}) else table.freeze({ top = UDim.new(0, Height) })
-		end, { Height, UseMemoResult })
-	}
+	local config1 = { tag = "col size-full", padding = UseMemoResult3 }
 	local t1 = {}
 	local CreateElementFunction = ReactModule.createElement
-	local Root = UseMemoResult3.root
+	local Root = UseMemoResult5.root
 	local config2 = {
 		tag = if Root then `col size-full {Root}` else "col size-full",
 		ref = Ref
 	}
 	local t2 = {}
-	local Element2 = nil
+	local Element = nil
 	
 	if StickyHeaderSlot ~= nil and next(StickyHeaderSlot) ~= nil then
-		local Header = UseMemoResult3.header
-		Element2 = ReactModule.createElement(PageStickyHeaderModule, {
+		local Header = UseMemoResult5.header
+		Element = ReactModule.createElement(PageStickyHeaderModule, {
 			slots = StickyHeaderSlot,
 			chromeHeight = ScrollAwayHeight,
-			liveChromeHeightBinding = if FFlagSduiFeedScrollBarFixes then nil else LiveHeightBinding,
 			backgroundStyle = p1.stickyBackgroundStyle,
 			tag = if Header then `col size-full-0 auto-y {Header}` else "col size-full-0 auto-y",
 			topPadding = p1.stickyTopPadding
 		})
 	else
-		Element2 = nil
+		Element = nil
 	end
-	t2.Sticky = Element2
-	t2.Refresh = Element1
-	t2.Content = Element
+	t2.Sticky = Element
+	t2.Refresh = Element2
+	t2.Content = Element1
 	t1.Root = CreateElementFunction(View, config2, t2)
 	t.ChromeInset = CreateElementFunction1(View, config1, t1)
 	
