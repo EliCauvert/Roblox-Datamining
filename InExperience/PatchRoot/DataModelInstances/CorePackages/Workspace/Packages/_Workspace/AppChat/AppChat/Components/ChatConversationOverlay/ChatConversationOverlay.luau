@@ -3,7 +3,6 @@ local Parent = AppChat.Parent
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local ReactModule = require(Parent.React)
 local InteractionFeedbackModule = require(Parent.InteractionFeedback)
-local UseSelectorFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useSelector
 local UseLocalUserIdFunction = require(Parent.RobloxAppHooks).useLocalUserId
 local AnalyticsProviderModule = require(AppChat.LegacyAnalytics.AnalyticsProvider)
 local AppTelemetryLayerModule = require(AppChat.Telemetry.Layers.AppTelemetryLayer)
@@ -14,18 +13,17 @@ local SignalsReactModule = require(Parent.SignalsReact)
 local GetChatEntryConfigStoreFunction = require(Parent.SocialCommon).Stores.GetChatEntryConfigStore
 local ChatConversationOverlayViewModule = require(script.Parent.ChatConversationOverlayView)
 local UseKeyboardInsetFunction = require(script.Parent.useKeyboardInset).useKeyboardInset
+local UseTopInsetFunction = require(script.Parent.useTopInset).useTopInset
 local UseChatConversationOverlayViewModelModule = require(script.Parent.useChatConversationOverlayViewModel)
 
 return function(p1)
-	-- upvalues: UseLocalUserIdFunction (copy), UseRobloxLocaleModule (copy), RbxAnalyticsService (copy), UseChatConversationOverlayViewModelModule (copy), UseKeyboardInsetFunction (copy), UseSelectorFunction (copy), ReactModule (copy), SignalsReactModule (copy), GetChatEntryConfigStoreFunction (copy), ChatPlacementContextModule (copy), ChatConversationOverlayViewModule (copy), InteractionFeedbackModule (copy), HapticFeedbackConfig (copy), AnalyticsProviderModule (copy), AppTelemetryLayerModule (copy)
+	-- upvalues: UseLocalUserIdFunction (copy), UseRobloxLocaleModule (copy), RbxAnalyticsService (copy), UseChatConversationOverlayViewModelModule (copy), UseKeyboardInsetFunction (copy), UseTopInsetFunction (copy), ReactModule (copy), SignalsReactModule (copy), GetChatEntryConfigStoreFunction (copy), ChatPlacementContextModule (copy), ChatConversationOverlayViewModule (copy), InteractionFeedbackModule (copy), HapticFeedbackConfig (copy), AnalyticsProviderModule (copy), AppTelemetryLayerModule (copy)
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseRobloxLocaleModuleResult = UseRobloxLocaleModule()
 	local PlaySessionId = RbxAnalyticsService:GetPlaySessionId()
 	local UseChatConversationOverlayViewModelModuleResult = UseChatConversationOverlayViewModelModule({ userId = p1.userId, onClose = p1.onClose })
 	local UseKeyboardInsetResult = UseKeyboardInsetFunction()
-	local UseSelectorResult = UseSelectorFunction(function(p2)
-		return if p2.GlobalGuiInset then p2.GlobalGuiInset.top else 0
-	end)
+	local UseTopInsetResult = UseTopInsetFunction()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(GetChatEntryConfigStoreFunction().getAllowPinChat)
 	local OnCollapseFunction = p1.onCollapse
@@ -78,7 +76,7 @@ return function(p1)
 					displayOrder = p1.displayOrder,
 					keyboardInset = UseKeyboardInsetResult.keyboardInset,
 					screenSize = UseKeyboardInsetResult.screenSize,
-					topInset = UseSelectorResult,
+					topInset = UseTopInsetResult,
 					dragInputTarget = UseStateResult,
 					onDragInputTarget = UseStateResult2,
 					openViewProfile = p1.onClose
