@@ -2,10 +2,10 @@
     try {
         var e = "u" > typeof window ? window : "u" > typeof global ? global : "u" > typeof globalThis ? globalThis : "u" > typeof self ? self : {};
         e.SENTRY_RELEASE = {
-            id: "4415cd90ac8826d87b7b3781280b3c75cd37791a"
+            id: "3d702414866676d96cf449ded9208e279b8ed64d"
         };
         var t = (new e.Error).stack;
-        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "c06ccf57-00a1-40e3-ad6d-7bbb69ba46b1", e._sentryDebugIdIdentifier = "sentry-dbid-c06ccf57-00a1-40e3-ad6d-7bbb69ba46b1")
+        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "cdd3f87a-8ae4-4167-99a0-a2153de99aec", e._sentryDebugIdIdentifier = "sentry-dbid-cdd3f87a-8ae4-4167-99a0-a2153de99aec")
     } catch (e) {}
 }(),
 function() {
@@ -188,7 +188,7 @@ function() {
             }
         }
     }
-    var v = window.CoreUtilities,
+    var v = window.Roblox["core-scripts"].http.http,
         y = window.Roblox["core-scripts"].environmentUrls,
         p = i.n(y),
         m = {
@@ -261,36 +261,46 @@ function() {
         }()
     }
 
-    function S(e) {
+    function S(e, t) {
+        try {
+            t()
+        } catch (t) {
+            try {
+                console.error("@rbx/observability-framework: ".concat(e, " threw"), t)
+            } catch (e) {}
+        }
+    }
+
+    function D(e) {
         return e && "u" > typeof Symbol && e.constructor === Symbol ? "symbol" : typeof e
     }
 
-    function D() {
+    function E() {
         return null != t || (t = "".concat(p().apiGatewayUrl.replace(/\/$/, ""), "/experience-signals-ingest/public")), t
     }
     var T = function() {},
-        E = function(e, t) {
+        x = function(e, t) {
             return e << 3 | t
         },
-        A = E(1, 2),
-        O = E(2, 2),
-        R = E(5, 2),
-        L = E(6, 2),
-        x = E(8, 2),
-        P = E(1, 2),
-        B = E(2, 1),
-        _ = E(3, 0),
-        C = E(5, 2);
-    E(1, 2), E(2, 1), E(3, 0), E(4, 2), E(5, 2), E(6, 0), E(8, 2);
-    var V = E(4, 0),
-        k = E(6, 2),
-        j = E(7, 2);
-    E(1, 0), E(2, 2);
-    var U = E(1, 2),
-        N = E(2, 2),
-        M = E(1, 2);
-    E(1, 2), E(2, 2), E(1, 2);
-    var H = new TextEncoder,
+        A = x(1, 2),
+        O = x(2, 2),
+        R = x(5, 2),
+        L = x(6, 2),
+        P = x(8, 2),
+        _ = x(1, 2),
+        C = x(2, 1),
+        B = x(3, 0),
+        V = x(5, 2);
+    x(1, 2), x(2, 1), x(3, 0), x(4, 2), x(5, 2), x(6, 0), x(8, 2);
+    var k = x(4, 0),
+        j = x(6, 2),
+        U = x(7, 2);
+    x(1, 0), x(2, 2);
+    var N = x(1, 2),
+        M = x(2, 2),
+        H = x(1, 2);
+    x(1, 2), x(2, 2), x(1, 2);
+    var F = new TextEncoder,
         Y = function() {
             var e;
 
@@ -301,14 +311,21 @@ function() {
             return e = [{
                     key: "writeVarint",
                     value: function(e) {
-                        var t = (void 0 === e ? "undefined" : S(e)) === "bigint" ? e : BigInt(Math.trunc(e));
-                        for (t < BigInt(0) && (t += BigInt(1) << BigInt(64)); t > BigInt(127);) this.buf.push(128 | Number(t & BigInt(127))), t >>= BigInt(7);
-                        this.buf.push(Number(t))
+                        if ("number" == typeof e && Number.isInteger(t = Math.trunc(e)) && t >= -0x8000000000000000 && t < 0xffffffffffffffff) return void this.writeNumberVarint(Math.trunc(e));
+                        var t, r = (void 0 === e ? "undefined" : D(e)) === "bigint" ? e : BigInt(Math.trunc(e));
+                        for (r < BigInt(0) && (r += BigInt(1) << BigInt(64)); r > BigInt(127);) this.buf.push(128 | Number(r & BigInt(127))), r >>= BigInt(7);
+                        this.buf.push(Number(r))
+                    }
+                }, {
+                    key: "writeNumberVarint",
+                    value: function(e) {
+                        for (var t = (e % 0x100000000 + 0x100000000) % 0x100000000, r = (Math.floor(e / 0x100000000) + 0x100000000) % 0x100000000; r > 0 || t > 127;) this.buf.push(127 & t | 128), t = (t >>> 7 | r << 25) >>> 0, r >>>= 7;
+                        this.buf.push(t)
                     }
                 }, {
                     key: "writeString",
                     value: function(e) {
-                        var t = H.encode(e);
+                        var t = F.encode(e);
                         this.writeVarint(t.length);
                         var r = !0,
                             n = !1,
@@ -371,14 +388,14 @@ function() {
                 }(t.prototype, e), t
         }();
 
-    function F(e, t, r) {
+    function G(e, t, r) {
         var n = new Y;
-        return n.writeVarint(E(1, 2)), n.writeString(e), n.writeVarint(t), r(n), n.toBytes()
+        return n.writeVarint(x(1, 2)), n.writeString(e), n.writeVarint(t), r(n), n.toBytes()
     }
 
-    function G(e) {
+    function q(e) {
         var t = new Y;
-        if (t.writeVarint(P), t.writeString(e.name), t.writeVarint(B), t.writeDouble(e.value), t.writeVarint(_), t.writeVarint(e.timestampMs), e.attributes && Object.keys(e.attributes).length > 0) {
+        if (t.writeVarint(_), t.writeString(e.name), t.writeVarint(C), t.writeDouble(e.value), t.writeVarint(B), t.writeVarint(e.timestampMs), e.attributes && Object.keys(e.attributes).length > 0) {
             var r = function(e) {
                 var t = new Y,
                     r = !0,
@@ -390,39 +407,39 @@ function() {
                             r = e[0],
                             n = e[1];
                         if ("string" == typeof n) {
-                            var i = F(r, E(2, 2), function(e) {
+                            var i = G(r, x(2, 2), function(e) {
                                 e.writeString(n)
                             });
                             t.writeVarint(R), t.writeBytes(i)
                         } else if ("boolean" == typeof n) {
-                            var a = F(r, E(2, 0), function(e) {
+                            var a = G(r, x(2, 0), function(e) {
                                 e.writeVarint(+!!n)
                             });
                             t.writeVarint(L), t.writeBytes(a)
-                        } else if ((void 0 === n ? "undefined" : S(n)) === "bigint") {
-                            var l = F(r, E(2, 0), function(e) {
+                        } else if ((void 0 === n ? "undefined" : D(n)) === "bigint") {
+                            var l = G(r, x(2, 0), function(e) {
                                 e.writeVarint(n)
                             });
                             t.writeVarint(O), t.writeBytes(l)
                         } else if ("number" == typeof n)
                             if (Number.isFinite(n))
                                 if (Number.isInteger(n) && n >= -0x80000000 && n <= 0x7fffffff) {
-                                    var c = F(r, E(2, 0), function(e) {
+                                    var c = G(r, x(2, 0), function(e) {
                                         e.writeVarint(n)
                                     });
                                     t.writeVarint(A), t.writeBytes(c)
-                                } else if (Number.isInteger(n)) {
-                            var u = F(r, E(2, 0), function(e) {
-                                e.writeVarint(BigInt(n))
+                                } else if (Number.isInteger(n) && n >= -0x8000000000000000 && n < 0x8000000000000000) {
+                            var u = G(r, x(2, 0), function(e) {
+                                e.writeVarint(n)
                             });
                             t.writeVarint(O), t.writeBytes(u)
                         } else {
-                            var s = F(r, E(2, 1), function(e) {
+                            var s = G(r, x(2, 1), function(e) {
                                 e.writeDouble(n)
                             });
-                            t.writeVarint(x), t.writeBytes(s)
+                            t.writeVarint(P), t.writeBytes(s)
                         } else {
-                            var f = F(r, E(2, 2), function(e) {
+                            var f = G(r, x(2, 2), function(e) {
                                 e.writeString(String(n))
                             });
                             t.writeVarint(R), t.writeBytes(f)
@@ -439,21 +456,21 @@ function() {
                 }
                 return t.toBytes()
             }(e.attributes);
-            t.writeVarint(C), t.writeBytes(r)
+            t.writeVarint(V), t.writeBytes(r)
         }
         return t.toBytes()
     }
 
-    function q(e, t, r) {
+    function z(e, t, r) {
         var n = new Y;
-        n.writeVarint(V), n.writeVarint(r);
+        n.writeVarint(k), n.writeVarint(r);
         var i = !0,
             o = !1,
             a = void 0;
         try {
             for (var l, c = e[Symbol.iterator](); !(i = (l = c.next()).done); i = !0) {
                 var u = l.value;
-                n.writeVarint(k), n.writeBytes(u)
+                n.writeVarint(j), n.writeBytes(u)
             }
         } catch (e) {
             o = !0, a = e
@@ -470,7 +487,7 @@ function() {
         try {
             for (var v, y = t[Symbol.iterator](); !(s = (v = y.next()).done); s = !0) {
                 var p = v.value;
-                n.writeVarint(j), n.writeBytes(p)
+                n.writeVarint(U), n.writeBytes(p)
             }
         } catch (e) {
             f = !0, d = e
@@ -484,102 +501,111 @@ function() {
         return n.toBytes()
     }
 
-    function z(e) {
+    function $(e) {
         var t = new Y;
-        t.writeVarint(U), t.writeString("eventstream.enginetelemetry.EngineTelemetryBatchEvent"), t.writeVarint(N), t.writeBytes(e);
+        t.writeVarint(N), t.writeString("eventstream.enginetelemetry.EngineTelemetryBatchEvent"), t.writeVarint(M), t.writeBytes(e);
         var r = t.toBytes(),
             n = new Y;
-        return n.writeVarint(M), n.writeBytes(r), n.toBytes()
+        return n.writeVarint(H), n.writeBytes(r), n.toBytes()
     }
-    var $ = /^[a-zA-Z_][a-zA-Z0-9_]*$/;
+    var Z = /^[a-zA-Z_][a-zA-Z0-9_]*$/;
 
-    function Z(e) {
-        return $.test(e)
+    function K(e) {
+        return Z.test(e)
     }
-    var K = [],
-        W = !1,
-        J = !1;
+    var W = [],
+        J = !1,
+        Q = !1;
 
-    function Q(e, t) {
-        var r, n, i = e.map(function(e) {
-                return {
-                    name: e.name,
-                    value: e.value,
-                    timestampMs: e.timestampMs,
-                    attributes: e.attributes
-                }
-            }),
-            o = BigInt(Date.now());
-        !0 === t || J || "u" > typeof document && "hidden" === document.visibilityState ? (r = z(q(i.map(G), [], o)).buffer, fetch("".concat(D()).concat("/v1/events/single"), {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/x-protobuf"
-            },
-            body: r,
-            credentials: "include",
-            keepalive: !0
-        }).catch(T)) : (n = z(q(i.map(G), [], o)), c(function() {
-            var e, t, r, i, o, a, l, c, u, s, f, v, y;
-            return d(this, function(d) {
-                switch (d.label) {
-                    case 0:
-                        if ("u" < typeof CompressionStream) return [2, {
-                            body: n.buffer,
-                            compressed: !1
-                        }];
-                        return (t = (e = new CompressionStream("gzip")).writable.getWriter()).write(n).catch(T), t.close().catch(T), r = [], [4, (i = e.readable.getReader()).read()];
-                    case 1:
-                        o = d.sent(), d.label = 2;
-                    case 2:
-                        if (o.done) return [3, 4];
-                        return r.push(o.value), [4, i.read()];
-                    case 3:
-                        return o = d.sent(), [3, 2];
-                    case 4:
-                        a = new Uint8Array(r.reduce(function(e, t) {
-                            return e + t.length
-                        }, 0)), l = 0, c = !0, u = !1, s = void 0;
-                        try {
-                            for (f = r[Symbol.iterator](); !(c = (v = f.next()).done); c = !0) y = v.value, a.set(y, l), l += y.length
-                        } catch (e) {
-                            u = !0, s = e
-                        } finally {
-                            try {
-                                c || null == f.return || f.return()
-                            } finally {
-                                if (u) throw s
-                            }
+    function X(e, t, r) {
+        try {
+            ! function(e, t) {
+                var r, n, i = e.map(function(e) {
+                        return {
+                            name: e.name,
+                            value: e.value,
+                            timestampMs: e.timestampMs,
+                            attributes: e.attributes
                         }
-                        return [2, {
-                            body: a.buffer,
-                            compressed: !0
-                        }]
-                }
-            })
-        })()).then(function(e) {
-            var t = e.body,
-                r = e.compressed,
-                n = {
-                    "Content-Type": "application/x-protobuf"
-                };
-            return r && (n["Content-Encoding"] = "gzip"), fetch("".concat(D()).concat("/v1/events/single"), {
-                method: "POST",
-                headers: n,
-                body: t,
-                credentials: "include",
-                keepalive: !0
-            })
-        }).catch(T)
+                    }),
+                    o = Date.now();
+                !0 === t || Q || "u" > typeof document && "hidden" === document.visibilityState ? (r = $(z(i.map(q), [], o)).buffer, fetch("".concat(E()).concat("/v1/events/single"), {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-protobuf"
+                    },
+                    body: r,
+                    credentials: "include",
+                    keepalive: !0
+                }).catch(T)) : (n = $(z(i.map(q), [], o)), c(function() {
+                    var e, t, r, i, o, a, l, c, u, s, f, v, y;
+                    return d(this, function(d) {
+                        switch (d.label) {
+                            case 0:
+                                if ("u" < typeof CompressionStream) return [2, {
+                                    body: n.buffer,
+                                    compressed: !1
+                                }];
+                                return (t = (e = new CompressionStream("gzip")).writable.getWriter()).write(n).catch(T), t.close().catch(T), r = [], [4, (i = e.readable.getReader()).read()];
+                            case 1:
+                                o = d.sent(), d.label = 2;
+                            case 2:
+                                if (o.done) return [3, 4];
+                                return r.push(o.value), [4, i.read()];
+                            case 3:
+                                return o = d.sent(), [3, 2];
+                            case 4:
+                                a = new Uint8Array(r.reduce(function(e, t) {
+                                    return e + t.length
+                                }, 0)), l = 0, c = !0, u = !1, s = void 0;
+                                try {
+                                    for (f = r[Symbol.iterator](); !(c = (v = f.next()).done); c = !0) y = v.value, a.set(y, l), l += y.length
+                                } catch (e) {
+                                    u = !0, s = e
+                                } finally {
+                                    try {
+                                        c || null == f.return || f.return()
+                                    } finally {
+                                        if (u) throw s
+                                    }
+                                }
+                                return [2, {
+                                    body: a.buffer,
+                                    compressed: !0
+                                }]
+                        }
+                    })
+                })()).then(function(e) {
+                    var t = e.body,
+                        r = e.compressed,
+                        n = {
+                            "Content-Type": "application/x-protobuf"
+                        };
+                    return r && (n["Content-Encoding"] = "gzip"), fetch("".concat(E()).concat("/v1/events/single"), {
+                        method: "POST",
+                        headers: n,
+                        body: t,
+                        credentials: "include",
+                        keepalive: !0
+                    })
+                }).catch(T)
+            }(e, r)
+        } catch (e) {
+            t(e)
+        }
     }
 
-    function X() {
+    function ee() {
         var e = !0,
             t = !1,
             r = void 0;
         try {
-            for (var n, i = K[Symbol.iterator](); !(e = (n = i.next()).done); e = !0) {
-                var o = n.value.splice(0);
-                0 !== o.length && Q(o, !0)
+            for (var n, i = W[Symbol.iterator](); !(e = (n = i.next()).done); e = !0) {
+                var o = n.value,
+                    a = o.items,
+                    l = o.onFlushError,
+                    c = a.splice(0);
+                0 !== c.length && X(c, l, !0)
             }
         } catch (e) {
             t = !0, r = e
@@ -591,7 +617,7 @@ function() {
             }
         }
     }
-    var ee = function(e) {
+    var et = function(e) {
         var t = e.publish,
             r = e.captureException,
             n = e.featureName;
@@ -600,8 +626,10 @@ function() {
             if (null != i) {
                 var o = h(i, Error) ? i.name || "Error" : "UnknownError",
                     a = n ? "".concat(n, "_").concat(e) : e;
-                return null == r || r(i, {
-                    error_counter: a
+                return S("captureException", function() {
+                    null == r || r(i, {
+                        error_counter: a
+                    })
                 }), f(s({}, t), {
                     errorType: o
                 })
@@ -611,8 +639,12 @@ function() {
         return {
             trackCounter: function() {
                 for (var e = arguments.length, r = Array(e), n = 0; n < e; n++) r[n] = arguments[n];
-                var i = I(r, 2);
-                t(i[0], i[1])
+                var i = I(r, 2),
+                    o = i[0],
+                    a = i[1];
+                S("publish", function() {
+                    t(o, a)
+                })
             },
             trackError: function() {
                 for (var e = arguments.length, r = Array(e), n = 0; n < e; n++) r[n] = arguments[n];
@@ -623,7 +655,9 @@ function() {
                     u = i(a, f(s({}, null != l ? l : {}), {
                         severity: "error"
                     }), c);
-                t(a, u)
+                S("publish", function() {
+                    t(a, u)
+                })
             },
             trackCriticalError: function() {
                 for (var e = arguments.length, r = Array(e), n = 0; n < e; n++) r[n] = arguments[n];
@@ -634,7 +668,9 @@ function() {
                     u = i(a, f(s({}, null != l ? l : {}), {
                         severity: "critical"
                     }), c);
-                t(a, u)
+                S("publish", function() {
+                    t(a, u)
+                })
             }
         }
     }({
@@ -645,20 +681,29 @@ function() {
             function i(e, t) {
                 console.error(e, t)
             }
-            if (!Z(e)) return i('@rbx/web-telemetry: invalid featureName "'.concat(e, '"'), {
+            if (!K(e)) return i('@rbx/web-telemetry: invalid featureName "'.concat(e, '"'), {
                     name: e
                 }),
                 function() {};
-            var o = [];
-            return K.push(o), W || ("u" > typeof document && document.addEventListener("visibilitychange", function() {
-                    "hidden" === document.visibilityState && X()
+
+            function o(t) {
+                i("@rbx/web-telemetry: failed to send counters: ".concat(String(t)), {
+                    name: e
+                })
+            }
+            var a = [];
+            return W.push({
+                    items: a,
+                    onFlushError: o
+                }), J || ("u" > typeof document && document.addEventListener("visibilitychange", function() {
+                    "hidden" === document.visibilityState && ee()
                 }), "u" > typeof window && window.addEventListener("beforeunload", function() {
-                    J = !0, X()
-                }), W = !0),
-                function(a, l, c) {
-                    var u = "".concat(e, "_").concat(a);
+                    Q = !0, ee()
+                }), J = !0),
+                function(l, c, u) {
+                    var s = "".concat(e, "_").concat(l);
                     if (! function(e, t) {
-                            if (!Z(e)) return !1;
+                            if (!K(e)) return !1;
                             if (t) {
                                 var r = !0,
                                     n = !1,
@@ -666,7 +711,7 @@ function() {
                                 try {
                                     for (var o, a = Object.keys(t)[Symbol.iterator](); !(r = (o = a.next()).done); r = !0) {
                                         var l = o.value;
-                                        if (!Z(l)) return !1
+                                        if (!K(l)) return !1
                                     }
                                 } catch (e) {
                                     n = !0, i = e
@@ -679,23 +724,23 @@ function() {
                                 }
                             }
                             return !0
-                        }(u, l)) return void i("@rbx/web-telemetry: invalid event name or attribute key", {
-                        name: a,
-                        attributes: l
+                        }(s, c)) return void i("@rbx/web-telemetry: invalid event name or attribute key", {
+                        name: l,
+                        attributes: c
                     });
-                    var s = null != c ? c : 1;
-                    if (!Number.isFinite(s)) return void i("@rbx/web-telemetry: value must be a finite number", {
-                        name: a,
-                        attributes: l
+                    var f = null != u ? u : 1;
+                    if (!Number.isFinite(f)) return void i("@rbx/web-telemetry: value must be a finite number", {
+                        name: l,
+                        attributes: c
                     });
-                    var f = l && Object.keys(l).length > 0 ? l : void 0;
-                    o.push({
-                        name: u,
-                        attributes: f,
-                        value: s,
-                        timestampMs: BigInt(Date.now())
-                    }), o.length >= r ? (void 0 !== t && (clearTimeout(t), t = void 0), Q(o.splice(0, r))) : void 0 === t && (t = setTimeout(function() {
-                        for (t = void 0; o.length > 0;) Q(o.splice(0, r))
+                    var d = c && Object.keys(c).length > 0 ? c : void 0;
+                    a.push({
+                        name: s,
+                        attributes: d,
+                        value: f,
+                        timestampMs: Date.now()
+                    }), a.length >= r ? (void 0 !== t && (clearTimeout(t), t = void 0), X(a.splice(0, r), o)) : void 0 === t && (t = setTimeout(function() {
+                        for (t = void 0; a.length > 0;) X(a.splice(0, r), o)
                     }, n))
                 }
         }("Catalog"),
@@ -706,69 +751,69 @@ function() {
             } : void 0)
         }
     });
-    ee.trackCounter;
-    var et = ee.trackError;
-    ee.trackCriticalError;
-    var er = window.CoreRobloxUtilities,
-        en = function(e, t) {
+    et.trackCounter;
+    var er = et.trackError;
+    et.trackCriticalError;
+    var en = window.CoreRobloxUtilities,
+        ei = function(e, t) {
             return "ITEM_DETAILS_HYDRATION_".concat(t.toUpperCase(), "_").concat(e)
         },
-        ei = function(e) {
+        eo = function(e) {
             return "ITEM_DETAILS_HYDRATION_".concat(e.toUpperCase(), "_TRACKING")
         },
-        eo = function(e) {
-            var t = [];
-            return er.localStorageService.setLocalStorage(ei(e), t), t
-        },
         ea = function(e) {
+            var t = [];
+            return en.localStorageService.setLocalStorage(eo(e), t), t
+        },
+        el = function(e) {
             try {
-                return er.localStorageService.getLocalStorage(ei(e))
+                return en.localStorageService.getLocalStorage(eo(e))
             } catch (e) {
                 return
             }
-        },
-        el = function(e, t) {
-            var r = ea(e);
-            null == r && (r = eo(e)), r.push(t), er.localStorageService.setLocalStorage(ei(e), r)
         },
         ec = function(e, t) {
+            var r = el(e);
+            null == r && (r = ea(e)), r.push(t), en.localStorageService.setLocalStorage(eo(e), r)
+        },
+        eu = function(e, t) {
             try {
-                return er.localStorageService.getLocalStorage(en(e, t))
+                return en.localStorageService.getLocalStorage(ei(e, t))
             } catch (e) {
                 return
             }
         },
-        eu = function(e, t, r) {
+        es = function(e, t, r) {
             if (!r) {
                 var n = {};
-                n.status = b.DETAILS_LOADING, n.lastModifiedTimestamp = Date.now(), er.localStorageService.setLocalStorage(en(e, t), n), el(t, e)
+                n.status = b.DETAILS_LOADING, n.lastModifiedTimestamp = Date.now(), en.localStorageService.setLocalStorage(ei(e, t), n), ec(t, e)
             }
         },
-        es = function(e, t, r, n) {
+        ef = function(e, t, r, n) {
             if (!n) {
                 var i = {};
-                i.status = b.DETAILS_HYDRATED, i.details = r, i.lastModifiedTimestamp = Date.now(), er.localStorageService.setLocalStorage(en(e, t), i), el(t, e)
+                i.status = b.DETAILS_HYDRATED, i.details = r, i.lastModifiedTimestamp = Date.now(), en.localStorageService.setLocalStorage(ei(e, t), i), ec(t, e)
             }
         },
-        ef = function(e) {
-            var t = ea(e),
+        ed = function(e) {
+            var t = el(e),
                 r = [];
             null != t && t.forEach(function(t) {
-                var n = ec(t, e);
-                (null == n ? void 0 : n.lastModifiedTimestamp) === void 0 || Date.now() - (null == n ? void 0 : n.lastModifiedTimestamp) > 1e4 ? er.localStorageService.removeLocalStorage(en(t, e)) : r.push(t)
-            }), er.localStorageService.setLocalStorage(ei(e), r)
+                var n = eu(t, e);
+                (null == n ? void 0 : n.lastModifiedTimestamp) === void 0 || Date.now() - (null == n ? void 0 : n.lastModifiedTimestamp) > 1e4 ? en.localStorageService.removeLocalStorage(ei(t, e)) : r.push(t)
+            }), en.localStorageService.setLocalStorage(eo(e), r)
         },
-        ed = function() {
-            ef("asset"), ef("bundle")
+        ev = function() {
+            ed("asset"), ed("bundle")
         },
-        ev = function(e) {
+        ey = function(e) {
             return new Promise(function(t) {
                 return setTimeout(function() {
                     return t(void 0)
                 }, e)
             })
         },
-        ey = function(e, t) {
+        ep = function(e, t) {
             if (!(e.itemRestrictions.includes("Limited") || e.itemRestrictions.includes("LimitedUnique"))) {
                 if (e.collectibleItemId && t) {
                     if (e.itemRestrictions.includes("Collectible")) {
@@ -778,10 +823,10 @@ function() {
                 return 1
             }
         },
-        ep = function(e, t) {
+        em = function(e, t) {
             if (void 0 !== e) return t ? e - t.totalDiscountAmount : e
         },
-        em = function(e, t) {
+        eb = function(e, t) {
             if (!e.isOffSale && !(e.itemRestrictions.includes("Limited") || e.itemRestrictions.includes("LimitedUnique"))) {
                 if (e.collectibleItemId && t) {
                     if (e.itemRestrictions.includes("Collectible")) {
@@ -794,57 +839,57 @@ function() {
                     if ("ExperiencesDevApiOnly" === t.saleLocationType) return;
                     return t.price
                 }
-                return ep(e.price, e.discountInformation)
-            }
-        },
-        eb = function(e, t) {
-            var r, n;
-            return {
-                purchasable: (r = e, n = t, !(r.isOffSale || (r.itemRestrictions.includes("Limited") || r.itemRestrictions.includes("LimitedUnique")) && !0 !== r.hasResellers || r.collectibleItemId && n && (void 0 === n || 0 === n.unitsAvailableForConsumption && !1 === n.hasResellers && r.itemRestrictions.includes("Collectible") || !(void 0 !== r.collectibleItemId && r.itemRestrictions.includes("Collectible") && !0 === n.hasResellers && (0 === n.unitsAvailableForConsumption || n.lowestResalePrice && 0 !== n.lowestResalePrice && n.lowestResalePrice < n.price || "ExperiencesDevApiOnly" === n.saleLocationType)) && "ExperiencesDevApiOnly" === n.saleLocationType)) && !r.isOffSale),
-                ownershipLimit: ey(e, t),
-                purchasePrice: em(e, t),
-                purchaseFromReseller: !!(e.itemRestrictions.includes("Limited") || e.itemRestrictions.includes("LimitedUnique")) || !!e.collectibleItemId && !!t && void 0 !== e.collectibleItemId && e.itemRestrictions.includes("Collectible") && !0 === t.hasResellers && (0 === t.unitsAvailableForConsumption || 0 !== t.lowestResalePrice && t.lowestResalePrice && t.lowestResalePrice < t.price || "ExperiencesDevApiOnly" === t.saleLocationType)
+                return em(e.price, e.discountInformation)
             }
         },
         eh = function(e, t) {
+            var r, n;
+            return {
+                purchasable: (r = e, n = t, !(r.isOffSale || (r.itemRestrictions.includes("Limited") || r.itemRestrictions.includes("LimitedUnique")) && !0 !== r.hasResellers || r.collectibleItemId && n && (void 0 === n || 0 === n.unitsAvailableForConsumption && !1 === n.hasResellers && r.itemRestrictions.includes("Collectible") || !(void 0 !== r.collectibleItemId && r.itemRestrictions.includes("Collectible") && !0 === n.hasResellers && (0 === n.unitsAvailableForConsumption || n.lowestResalePrice && 0 !== n.lowestResalePrice && n.lowestResalePrice < n.price || "ExperiencesDevApiOnly" === n.saleLocationType)) && "ExperiencesDevApiOnly" === n.saleLocationType)) && !r.isOffSale),
+                ownershipLimit: ep(e, t),
+                purchasePrice: eb(e, t),
+                purchaseFromReseller: !!(e.itemRestrictions.includes("Limited") || e.itemRestrictions.includes("LimitedUnique")) || !!e.collectibleItemId && !!t && void 0 !== e.collectibleItemId && e.itemRestrictions.includes("Collectible") && !0 === t.hasResellers && (0 === t.unitsAvailableForConsumption || 0 !== t.lowestResalePrice && t.lowestResalePrice && t.lowestResalePrice < t.price || "ExperiencesDevApiOnly" === t.saleLocationType)
+            }
+        },
+        ew = function(e, t) {
             return c(function() {
                 var r;
                 return d(this, function(n) {
                     switch (n.label) {
                         case 0:
-                            if (n.trys.push([0, 2, , 3]), t <= 0 || e.length <= 0) return t <= 0 && e.length > 0 && et("ItemDetailsHydrationExhausted"), [2, void 0];
-                            return r = [], [4, Promise.resolve(v.httpService.post(m.postItemDetails, {
+                            if (n.trys.push([0, 2, , 3]), t <= 0 || e.length <= 0) return t <= 0 && e.length > 0 && er("ItemDetailsHydrationExhausted"), [2, void 0];
+                            return r = [], [4, Promise.resolve((0, v.post)(m.postItemDetails, {
                                 items: e
                             }))];
                         case 1:
                             if (n.sent().data.data.forEach(function(e) {
                                     r.push(f(s({}, e), {
-                                        purchaseInfo: void 0 === e.collectibleItemId ? eb(e, void 0) : void 0,
+                                        purchaseInfo: void 0 === e.collectibleItemId ? eh(e, void 0) : void 0,
                                         timedOptions: void 0
                                     }))
                                 }), r.length === e.length) return [2, r];
                             return [3, 3];
                         case 2:
-                            return n.sent(), [2, eh(e, t - 1)];
+                            return n.sent(), [2, ew(e, t - 1)];
                         case 3:
-                            return [2, eh(e, t - 1)]
+                            return [2, ew(e, t - 1)]
                     }
                 })
             })()
         },
-        ew = function(e, t) {
+        eg = function(e, t) {
             return c(function() {
                 var r, n, i;
                 return d(this, function(o) {
                     switch (o.label) {
                         case 0:
                             if (r = [], n = [], e.forEach(function(e) {
-                                    var t = ec(e.id, e.itemType);
+                                    var t = eu(e.id, e.itemType);
                                     void 0 !== t && t.status === b.DETAILS_HYDRATED ? r.push(t.details) : n.push(e)
                                 }), !(n.length > 0 && t > 0)) return [3, 3];
-                            return [4, ev(500)];
+                            return [4, ey(500)];
                         case 1:
-                            return o.sent(), [4, ew(n, t - 1)];
+                            return o.sent(), [4, eg(n, t - 1)];
                         case 2:
                             return (i = o.sent()).hydratedItemDetails = r.concat(i.hydratedItemDetails), [2, i];
                         case 3:
@@ -856,7 +901,7 @@ function() {
                 })
             })()
         },
-        eg = function(e, t, r) {
+        eI = function(e, t, r) {
             return c(function() {
                 var n, i, o;
                 return d(this, function(a) {
@@ -868,14 +913,14 @@ function() {
                                             return e.collectibleItemId === n
                                         });
                                     if (o) {
-                                        var a = ec(o.id, o.itemType);
+                                        var a = eu(o.id, o.itemType);
                                         a && void 0 === a.details.collectibleItemDetails && i.push(n)
                                     }
                                 }, i = []; o < t.length; o++) n(o);
                             if (!(i.length > 0 && r > 0)) return [3, 3];
-                            return [4, ev(500)];
+                            return [4, ey(500)];
                         case 1:
-                            return a.sent(), [4, eg(e, i, r - 1)];
+                            return a.sent(), [4, eI(e, i, r - 1)];
                         case 2:
                             a.sent(), a.label = 3;
                         case 3:
@@ -891,29 +936,29 @@ function() {
                 return d(this, function(d) {
                     switch (d.label) {
                         case 0:
-                            if (n = null != t && t, ed(), i = [], o = [], a = [], e.forEach(function(e) {
-                                    var t = ec(e.id, e.itemType);
-                                    null == t ? (o.push(e), eu(e.id, e.itemType, n)) : t.status === b.DETAILS_LOADING || t.status === b.DETAILS_NOT_HYDRATED ? Date.now() - t.lastModifiedTimestamp > 1e3 ? (o.push(e), eu(e.id, e.itemType, n)) : a.push(e) : Date.now() - t.lastModifiedTimestamp > 1e4 ? (o.push(e), eu(e.id, e.itemType, n)) : i.push(t.details)
+                            if (n = null != t && t, ev(), i = [], o = [], a = [], e.forEach(function(e) {
+                                    var t = eu(e.id, e.itemType);
+                                    null == t ? (o.push(e), es(e.id, e.itemType, n)) : t.status === b.DETAILS_LOADING || t.status === b.DETAILS_NOT_HYDRATED ? Date.now() - t.lastModifiedTimestamp > 1e3 ? (o.push(e), es(e.id, e.itemType, n)) : a.push(e) : Date.now() - t.lastModifiedTimestamp > 1e4 ? (o.push(e), es(e.id, e.itemType, n)) : i.push(t.details)
                                 }), !(o.length > 0)) return [3, 2];
-                            return [4, Promise.resolve(eh(o, 3))];
+                            return [4, Promise.resolve(ew(o, 3))];
                         case 1:
                             void 0 !== (l = d.sent()) && l.forEach(function(e) {
-                                es(e.id, e.itemType, e, n), i.push(e)
+                                ef(e.id, e.itemType, e, n), i.push(e)
                             }), d.label = 2;
                         case 2:
-                            return [4, ew(a, 3)];
+                            return [4, eg(a, 3)];
                         case 3:
                             if ((c = d.sent()).hydratedItemDetails.forEach(function(e) {
                                     i.push(e)
                                 }), !(c.nonHydratedItemDetails.length > 0)) return [3, 5];
-                            return [4, Promise.resolve(eh(a, 3))];
+                            return [4, Promise.resolve(ew(a, 3))];
                         case 4:
                             void 0 !== (u = d.sent()) && u.forEach(function(e) {
-                                es(e.id, e.itemType, e, n), i.push(e)
+                                ef(e.id, e.itemType, e, n), i.push(e)
                             }), d.label = 5;
                         case 5:
                             if (y = [], p = [], i.forEach(function(e) {
-                                    var t = ec(e.id, e.itemType),
+                                    var t = eu(e.id, e.itemType),
                                         r = null == t ? void 0 : t.details;
                                     if ((null == r ? void 0 : r.collectibleItemId) && void 0 === r.collectibleItemDetails)
                                         if (r.collectibleItemDetailsLoading) p.push(r.collectibleItemId);
@@ -921,7 +966,7 @@ function() {
                                             var i = f(s({}, r), {
                                                 collectibleItemDetailsLoading: !0
                                             });
-                                            es(i.id, i.itemType, i, n), y.push(r.collectibleItemId)
+                                            ef(i.id, i.itemType, i, n), y.push(r.collectibleItemId)
                                         }
                                 }), !(y.length > 0 && r)) return [3, 7];
                             return h = function(e) {
@@ -929,17 +974,17 @@ function() {
                                     r = i.find(function(e) {
                                         return e.collectibleItemId === t.collectibleItemId
                                     });
-                                void 0 !== r && (t.purchaseInfo = eb(r, t), r.collectibleItemDetails = t, es(r.id, r.itemType, r, n))
-                            }, [4, Promise.resolve(v.httpService.post(m.postCollectibleItemDetails, {
+                                void 0 !== r && (t.purchaseInfo = eh(r, t), r.collectibleItemDetails = t, ef(r.id, r.itemType, r, n))
+                            }, [4, Promise.resolve((0, v.post)(m.postCollectibleItemDetails, {
                                 itemIds: y
                             }))];
                         case 6:
                             for (g = 0, w = d.sent(); g < w.data.length; g++) h(g);
                             d.label = 7;
                         case 7:
-                            return [4, eg(i, p, 5)];
+                            return [4, eI(i, p, 5)];
                         case 8:
-                            for (d.sent(), I = 0; I < i.length; I++)(D = ec((S = i[I]).id, S.itemType)) && (S.collectibleItemDetails = D.details.collectibleItemDetails);
+                            for (d.sent(), I = 0; I < i.length; I++)(D = eu((S = i[I]).id, S.itemType)) && (S.collectibleItemDetails = D.details.collectibleItemDetails);
                             return [2, i]
                     }
                 })
@@ -947,4 +992,4 @@ function() {
         }
     }
 }(), window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected(document.currentScript && document.currentScript.getAttribute("data-bundlename") || "ItemDetailsHydrationService");
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/itemDetailsHydrationService-d9ff9e22af796307.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/itemDetailsHydrationService-34e7475d4104d353.js.map

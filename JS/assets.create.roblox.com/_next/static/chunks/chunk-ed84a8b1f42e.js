@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "6e31fd1a-cbe6-dfc3-d7e9-6c56d9f42a21")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "17d190fe-e243-4505-fe2b-6d8e4774a465")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, (() => {
@@ -938,45 +938,46 @@
     }, 198528, a => {
         var b = a.i(643766),
             c = a.i(128252);
-        a.s(["U", 0, (a, d) => {
-            let e = (0, c.useRouter)(),
-                f = e.query;
+        let d = (a, b) => Array.from(new Set([...Object.keys(a), ...Object.keys(b)])).every(c => ((a, b) => {
+            if (null == a && null == b) return !0;
+            if (null == a || null == b) return !1;
+            let c = Array.isArray(a) ? a : [a],
+                d = Array.isArray(b) ? b : [b];
+            return c.length === d.length && c.every((a, b) => a === d[b])
+        })(a[c], b[c]));
+        a.s(["U", 0, (a, e) => {
+            let f = (0, c.useRouter)(),
+                g = f.query;
             return [(0, b.useMemo)(() => {
-                let b = null != f ? f : {},
+                let b = null != g ? g : {},
                     c = {};
                 for (let d of a) c[d] = b[d];
                 return c
-            }, [a, f]), (0, b.useCallback)(function(b) {
+            }, [a, g]), (0, b.useCallback)(function(b) {
                 var c;
-                let f = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {
+                let g = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {
                         skipHistory: !1
                     },
-                    g = null != (c = e.query) ? c : {},
-                    h = {
-                        ...g
+                    h = null != (c = f.query) ? c : {},
+                    i = {
+                        ...h
                     };
                 a.forEach(a => {
                     if (!Object.hasOwn(b, a)) return;
                     let c = b[a];
-                    null == c ? delete h[a] : Array.isArray(c) ? h[a] = c.map(a => a.toString()) : h[a] = c.toString()
-                }), Array.from(new Set([...Object.keys(g), ...Object.keys(h)])).every(a => ((a, b) => {
-                    if (null == a && null == b) return !0;
-                    if (null == a || null == b) return !1;
-                    let c = Array.isArray(a) ? a : [a],
-                        d = Array.isArray(b) ? b : [b];
-                    return c.length === d.length && c.every((a, b) => a === d[b])
-                })(g[a], h[a])) || (f.skipHistory ? e.replace({
-                    pathname: e.pathname,
-                    query: h
-                }) : e.push({
-                    pathname: e.pathname,
-                    query: h
-                }, void 0, d))
-            }, [e, a, d])]
+                    null == c ? delete i[a] : Array.isArray(c) ? i[a] = c.map(a => a.toString()) : i[a] = c.toString()
+                }), d(h, i) || (g.skipHistory ? f.replace({
+                    pathname: f.pathname,
+                    query: i
+                }) : f.push({
+                    pathname: f.pathname,
+                    query: i
+                }, void 0, e))
+            }, [f, a, e])]
         }, "j", 0, a => {
             let b = Array.isArray(a) ? a[0] : a;
             return "" === b || null == b ? void 0 : b
-        }])
+        }, "k", 0, d])
     }, 780880, a => {
         var b = a.i(198528);
         a.s(["f", () => b.U])
@@ -1501,5 +1502,5 @@
     }
 }]);
 
-//# debugId=6e31fd1a-cbe6-dfc3-d7e9-6c56d9f42a21
-//# sourceMappingURL=1iskcqbymiqk8.js.map
+//# debugId=17d190fe-e243-4505-fe2b-6d8e4774a465
+//# sourceMappingURL=3_170v3tsylz7.js.map

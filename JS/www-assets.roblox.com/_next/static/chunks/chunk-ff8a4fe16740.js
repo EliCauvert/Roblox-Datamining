@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "e1c1e15e-2315-6504-ac18-fffc7a5c07d3")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "753382f5-bf83-a41b-1565-46a6a8f2f49a")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 361185, e => {
@@ -129,7 +129,7 @@
 }, 302575, e => {
     "use strict";
     var s = e.i(809804),
-        a = e.i(396672),
+        a = e.i(353296),
         t = e.i(361185),
         i = e.i(116163),
         l = e.i(564035);
@@ -142,12 +142,12 @@
         },
         r = e.i(202503).ThumbnailAvatarsSize.size352;
     var c = e.i(371847),
-        d = e.i(245837),
-        u = e.i(341332);
+        u = e.i(245837),
+        d = e.i(341332);
     let h = function() {
             let {
                 operatingSystem: e
-            } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {}, s = (0, u.getDeviceMeta)(), a = "u" < typeof navigator ? "" : navigator.userAgent, t = null != e ? "ios" === e : s?.isIosDevice ?? /iPad|iPhone|iPod/.test(a), i = null != e ? "android" === e : s?.isAndroidDevice ?? a.toLowerCase().includes("android"), l = t ? d.default.iosAppStoreLink : i ? d.default.googlePlayStoreLink : d.default.appProtocolUrl, n = d.default.appProtocolUrl, r = (0, c.useCallback)(() => {
+            } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {}, s = (0, d.getDeviceMeta)(), a = "u" < typeof navigator ? "" : navigator.userAgent, t = null != e ? "ios" === e : s?.isIosDevice ?? /iPad|iPhone|iPod/.test(a), i = null != e ? "android" === e : s?.isAndroidDevice ?? a.toLowerCase().includes("android"), l = t ? u.default.iosAppStoreLink : i ? u.default.googlePlayStoreLink : u.default.appProtocolUrl, n = u.default.appProtocolUrl, r = (0, c.useCallback)(() => {
                 setTimeout(() => {
                     document.hasFocus() && (window.location.href = l)
                 }, 500)
@@ -161,11 +161,11 @@
         o = function(e) {
             let {
                 user: c,
-                ...d
-            } = e, u = (0, t.useTranslations)("Feature.Avatar"), {
+                ...u
+            } = e, d = (0, t.useTranslations)("Feature.Avatar"), {
                 protocolUrl: o,
                 launchApp: m
-            } = h(d);
+            } = h(u);
             return (0, s.jsxs)("div", {
                 className: "height-[calc(100vh-40px)] width-full flex flex-col landscape:flex-row",
                 style: {
@@ -193,10 +193,10 @@
                         className: "height-full width-full bg-surface-200 flex flex-col items-center padding-top-[82px] text-align-x-center",
                         children: [(0, s.jsx)("h1", {
                             className: "margin-none text-heading-large content-emphasis",
-                            children: u("Heading.AvatarPageTitle")
+                            children: d("Heading.AvatarPageTitle")
                         }), (0, s.jsx)("p", {
                             className: "margin-none max-width-[300px] text-body-medium content-muted",
-                            children: u("Description.AvatarEditorUpsell")
+                            children: d("Description.AvatarEditorUpsell")
                         }), (0, s.jsx)(a.Button, {
                             as: "a",
                             href: o,
@@ -204,7 +204,7 @@
                             variant: "Standard",
                             className: "margin-top-small min-width-[180px] stroke-standard stroke-emphasis bg-transparent",
                             onClick: m,
-                            children: u("Action.OpenRobloxApp")
+                            children: d("Action.OpenRobloxApp")
                         })]
                     })
                 })]
@@ -223,8 +223,8 @@
 }, 510833, e => {
     e.v(s => Promise.all(["static/chunks/0otet6zo9suth.js"].map(s => e.l(s))).then(() => s(965437)))
 }, 297950, e => {
-    e.v(s => Promise.all(["static/chunks/0dmsbcfpmm9dd.js", "static/chunks/0.i_soj33je94.js", "static/chunks/0l0dlf-tun81r.js", "static/chunks/10jz538af0qhx.js", "static/chunks/07hcpjp_5vjdk.js", "static/chunks/032xv47vqn8id.js", "static/chunks/0~k5xic4o8c49.js", "static/chunks/05kh8a.wb5lyq.js", "static/chunks/05lcbl-dr44c9.js", "static/chunks/0k2uh6~-5d97q.js", "static/chunks/13vs1zmiave2t.css", "static/chunks/10xecnm1g-ejt.css", "static/chunks/17di6ynr7odew.css", "static/chunks/03m76afmx1fc7.css", "static/chunks/0du_iq4pu.e_n.css"].map(s => e.l(s))).then(() => s(490091)))
+    e.v(s => Promise.all(["static/chunks/0.i_soj33je94.js", "static/chunks/0~ynnhsctoiz-.js", "static/chunks/10jz538af0qhx.js", "static/chunks/05xl8_38oe.1-.js", "static/chunks/0di1nyyvi4_-v.js", "static/chunks/0pvh.6sfu2vrj.js", "static/chunks/15g4p8--xvhvo.js", "static/chunks/11lbrblpn5~_e.js", "static/chunks/0izsl9igdkveu.js", "static/chunks/13vs1zmiave2t.css", "static/chunks/10xecnm1g-ejt.css", "static/chunks/0m2n~tygd5wvo.css", "static/chunks/03m76afmx1fc7.css", "static/chunks/0~1q4t-.z714z.css"].map(s => e.l(s))).then(() => s(490091)))
 }]);
 
-//# debugId=e1c1e15e-2315-6504-ac18-fffc7a5c07d3
-//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/186u3u85eypuj.js.map
+//# debugId=753382f5-bf83-a41b-1565-46a6a8f2f49a
+//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/104yrquiil_me.js.map

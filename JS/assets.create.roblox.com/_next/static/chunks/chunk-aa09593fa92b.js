@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "ad39df54-22a4-b55f-4926-709e0fb6fed2")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "f0f1c622-447d-3e44-e33d-b43636522ea4")
     } catch (e) {}
 }();
 (() => {
@@ -2180,6 +2180,7 @@
                 },
                 getDevexUrl: () => "/dashboard/devex",
                 getBillingStatementUrl: a => "/dashboard/summary/".concat(a),
+                getGroupPayoutsUrl: () => "/dashboard/group/payouts",
                 getServiceActivityUrl: () => "/dashboard/billing",
                 getMonetizationOverviewUrl: a => "/dashboard/creations/experiences/".concat(a, "/monetization/overview"),
                 getMonetizationDeveloperProductsUrl: a => "/dashboard/creations/experiences/".concat(a, "/monetization/developer-products"),
@@ -2415,5 +2416,5 @@
     }]);
 })()
 
-//# debugId=ad39df54-22a4-b55f-4926-709e0fb6fed2
-//# sourceMappingURL=2li0pic9hamb0.js.map
+//# debugId=f0f1c622-447d-3e44-e33d-b43636522ea4
+//# sourceMappingURL=3t3y_4h_qrse8.js.map

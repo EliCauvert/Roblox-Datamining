@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "e6c32d28-92fb-69cc-89e7-5469bb2fd959")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "c903b25a-85c6-9373-cee9-b8f7817291f8")
     } catch (e) {}
 }();
 (() => {
@@ -1029,7 +1029,7 @@
                 }
             }])
     }, 418162, a => {
-        var b = a.i(834675),
+        var b = a.i(906768),
             c = a.i(195520),
             d = a.i(671376),
             e = a.i(759283),
@@ -1237,6 +1237,10 @@
                     asset: d.f.TextDocument,
                     apiType: c.b.NUMBER_0
                 },
+                [d.f.Voice]: {
+                    asset: d.f.Voice,
+                    apiType: c.b.NUMBER_0
+                },
                 [d.f.AssetPermissionRequests]: {
                     asset: d.f.AssetPermissionRequests,
                     apiType: c.b.NUMBER_0
@@ -1343,7 +1347,7 @@
         }, "l", 0, (a, c) => null == a || a.status === b.Y.Active && !m(a, c), "n", 0, k, "q", 0, function(a, b) {
             let c = a.toLowerCase(),
                 d = l.has(c) ? "".concat(c, "accessory") : c;
-            return "".concat("".concat("https://assets.create.roblox.com/d2abbac2a2dc814a9cd01018fbf602e9e6fcae42/assets", "/unifiedFeeSystem"), "/").concat(b ? "".concat(d, ".svg") : "".concat(d, "_black.svg"))
+            return "".concat("".concat("https://assets.create.roblox.com/5d4c762ad872bdd563bae7c6c01d4c4a8b314d49/assets", "/unifiedFeeSystem"), "/").concat(b ? "".concat(d, ".svg") : "".concat(d, "_black.svg"))
         }, "u", 0, (a, b) => a ? {
             startTime: null != a.startTime ? new Date(Math.max(a.startTime.getTime(), b.getTime())) : null,
             endTime: a.endTime
@@ -1550,5 +1554,5 @@
     }]);
 })()
 
-//# debugId=e6c32d28-92fb-69cc-89e7-5469bb2fd959
-//# sourceMappingURL=3r_za8aaute15.js.map
+//# debugId=c903b25a-85c6-9373-cee9-b8f7817291f8
+//# sourceMappingURL=1d-h0r_lq9lh6.js.map

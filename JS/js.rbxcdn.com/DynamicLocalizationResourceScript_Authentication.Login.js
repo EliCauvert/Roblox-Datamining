@@ -231,6 +231,9 @@ Roblox.LangDynamic["Authentication.Login"] = {
     "Authentication.Login.Header.SignInToAddProvider": "Sign in to add {provider}",
     "Header.SignInToAddProvider": "Sign in to add {provider}",
     "Action.ViewMoreOptions": "View more options",
-    "Heading.MoreOptionsToSignIn": "More options to sign in"
+    "Heading.MoreOptionsToSignIn": "More options to sign in",
+    "Header.AccountLinked": "Account linked",
+    "Label.SsoAccountLinkedTo": "Account linked to {provider}: {username}",
+    "Description.SsoOtherAccountsStillActive": "Other accounts connected to this email are still active. To use them, sign in the same way you always do."
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Authentication.Login");

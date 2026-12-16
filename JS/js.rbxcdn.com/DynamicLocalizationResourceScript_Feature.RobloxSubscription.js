@@ -290,6 +290,8 @@ Roblox.LangDynamic["Feature.RobloxSubscription"] = {
     "Description.PlusDaysRestartBody": "Close and reopen Roblox to see Plus Days. If you still don't see it, update the app.",
     "Description.PlusDaysItemBody": "Free for Plus subscribers. Tap to redeem.",
     "Description.PlusDaysItemClaimedBody": "Redeemed. Tap to equip item.",
-    "Description.PlusDaysItemTitle": "Today's Plus Days item"
+    "Description.PlusDaysItemTitle": "Today's Plus Days item",
+    "Description.Benefit.SpawnEffects": "Spawn effects",
+    "Description.Benefit.SpawnEffectsSubtitle": "Stand out every time you arrive in a game"
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.RobloxSubscription");

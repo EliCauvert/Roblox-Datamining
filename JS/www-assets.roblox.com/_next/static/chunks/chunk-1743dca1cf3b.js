@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "7c593d82-fce7-3a9d-acc3-7e94497c324c")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "34df7db8-3ea8-2d35-aa74-2650937d3ddb")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 596391, (e, t, n) => {
@@ -3305,7 +3305,7 @@
     var eN = e.i(473897),
         eC = e.i(358239),
         eO = e.i(673518),
-        eR = e.i(126392);
+        eR = e.i(347330);
 
     function eP(e) {
         return document.getElementById("rbx-sentry-config")?.getAttribute(e) ?? void 0
@@ -3323,7 +3323,7 @@
         requestCountryCode: (r = eP("data-request-country-code") ?? "", (0, eN.downcast)(/^[A-Za-z]{2}$/.test(r) ? r.toUpperCase() : ""))
     };
     (0, h.setUser)({
-        id: ((0, eR.getCurrentUser)()?.id ?? -1).toString()
+        id: (0, eR.getCurrentUser)()?.id ?? "-1"
     }), ! function(e) {
         let {
             appName: t,
@@ -3342,7 +3342,7 @@
                     traceSamplerRegexSettings: c,
                     tracingResources: d
                 } = e,
-                f = (t = g.default.env.SENTRY_DSN, n = g.default.env.ROBLOX_ENVIRONMENT ?? g.default.env.NEXT_PUBLIC_SENTRY_ENVIRONMENT ?? "production", r = g.default.env.SENTRY_RELEASE ?? "www-nextjs@master-69b960d7af52fdbe50fc503fd3a88214dfd34edb" ?? "unknown", a = ex(g.default.env.SENTRY_SERVER_SAMPLE_RATE), i = ex(g.default.env.SENTRY_SERVER_TRACES_SAMPLE_RATE), o = !!t && "false" !== g.default.env.SENTRY_ENABLED && "false" !== g.default.env.NEXT_PUBLIC_SENTRY_ENABLED, {
+                f = (t = g.default.env.SENTRY_DSN, n = g.default.env.ROBLOX_ENVIRONMENT ?? g.default.env.NEXT_PUBLIC_SENTRY_ENVIRONMENT ?? "production", r = g.default.env.SENTRY_RELEASE ?? "www-nextjs@master-5aba0f09fef392f658ad7ce1c77e783d0b7d4cc6" ?? "unknown", a = ex(g.default.env.SENTRY_SERVER_SAMPLE_RATE), i = ex(g.default.env.SENTRY_SERVER_TRACES_SAMPLE_RATE), o = !!t && "false" !== g.default.env.SENTRY_ENABLED && "false" !== g.default.env.NEXT_PUBLIC_SENTRY_ENABLED, {
                     dsn: t ?? void 0,
                     environment: n,
                     release: r,
@@ -19886,5 +19886,5 @@
     }), Object.assign(n.default, n), t.exports = n.default)
 }]);
 
-//# debugId=7c593d82-fce7-3a9d-acc3-7e94497c324c
-//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/15.xkvgwen27r.js.map
+//# debugId=34df7db8-3ea8-2d35-aa74-2650937d3ddb
+//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/12--f56a2hsfk.js.map

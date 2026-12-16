@@ -57,10 +57,6 @@
     letter-spacing: var(--typography-label-large-letter-spacing) !important
 }
 
-.content-\[var\(--inverse-surface-0\)\] {
-    color: var(--inverse-surface-0)
-}
-
 .opacity-\[0\.5\] {
     opacity: .5
 }

@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "76c98dec-e447-be8c-bffd-110efcf311d8")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "81a48e05-9cfa-c674-6a19-aa6c06c2c131")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 587347, (r, e, g) => {
@@ -3991,7 +3991,7 @@
                 let g = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "",
                     a = [];
                 for (let i of Object.keys(e)) {
-                    let n = e[i];
+                    let n = Object.getOwnPropertyDescriptor(e, i)?.value;
                     if (null != n && "object" == typeof n && !Array.isArray(n)) {
                         let e = g ? `${g}.${i}` : i;
                         a.push(e), a.push(...r(n, e))
@@ -4014,5 +4014,5 @@
     }], 431545)
 }]);
 
-//# debugId=76c98dec-e447-be8c-bffd-110efcf311d8
-//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/06akoun-g-gjc.js.map
+//# debugId=81a48e05-9cfa-c674-6a19-aa6c06c2c131
+//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0-f7utg02t1og.js.map

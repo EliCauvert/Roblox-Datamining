@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "70473ce6-18c3-da93-7000-91d7ec8e2048")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "93777943-260e-5db8-08df-e97155cf3b7e")
     } catch (e) {}
 }();
 (() => {
@@ -1463,8 +1463,13 @@
                 namespace: "avatar-marketplace",
                 name: "enableAvatarAnalyticsCreatedTimeSort",
                 defaultValue: !1
+            }),
+            k = (0, b.f)({
+                namespace: "avatar-marketplace",
+                name: "isAvatarBackgroundPreviewEnabled",
+                defaultValue: !1
             });
-        a.s(["C", 0, e, "D", 0, f, "T", 0, h, "W", 0, d, "Z", 0, c, "b", 0, j, "n", 0, g, "y", 0, i])
+        a.s(["C", 0, e, "D", 0, f, "M", 0, k, "T", 0, h, "W", 0, d, "Z", 0, c, "b", 0, j, "n", 0, g, "y", 0, i])
     }, 134731, a => {
         var b = a.i(366157);
         let c = (0, b.f)({
@@ -1527,25 +1532,30 @@
             }),
             g = (0, b.f)({
                 namespace: "creator-creations",
-                name: "isMomentsUploadLanguageSelectEnabled",
+                name: "isVoiceAssetEnabled",
                 defaultValue: !1
             }),
             h = (0, b.f)({
                 namespace: "creator-creations",
-                name: "isMomentsFeedIdEnabled",
+                name: "isMomentsUploadLanguageSelectEnabled",
                 defaultValue: !1
             }),
             i = (0, b.f)({
                 namespace: "creator-creations",
-                name: "isMomentsShareLinkEnabled",
+                name: "isMomentsFeedIdEnabled",
                 defaultValue: !1
             }),
             j = (0, b.f)({
                 namespace: "creator-creations",
+                name: "isMomentsShareLinkEnabled",
+                defaultValue: !1
+            }),
+            k = (0, b.f)({
+                namespace: "creator-creations",
                 name: "isMomentsModeratedTabEnabled",
                 defaultValue: !1
             });
-        a.s(["G", 0, e, "M", 0, g, "h", 0, h, "p", 0, f, "q", 0, j, "s", 0, i, "t", 0, d, "x", 0, c])
+        a.s(["G", 0, e, "M", 0, h, "d", 0, g, "h", 0, i, "p", 0, f, "q", 0, k, "s", 0, j, "t", 0, d, "x", 0, c])
     }, 203450, a => {
         var b = a.i(785517),
             c = a.i(643766),
@@ -1816,7 +1826,7 @@
     }, 899441, a => {
         var b, c, d = a.i(792429),
             e = a.i(272593),
-            f = ((b = {}).Animation = "Animation", b.Audio = "Audio", b.Decal = "Decal", b.Image = "Image", b.Mesh = "Mesh", b.MeshPart = "MeshPart", b.Model = "Model", b.Plugin = "Plugin", b.TextDocument = "TextDocument", b.Video = "Video", b),
+            f = ((b = {}).Animation = "Animation", b.Audio = "Audio", b.Decal = "Decal", b.Image = "Image", b.Mesh = "Mesh", b.MeshPart = "MeshPart", b.Model = "Model", b.Plugin = "Plugin", b.TextDocument = "TextDocument", b.Video = "Video", b.Voice = "Voice", b),
             g = ((c = {}).Group = "groups", c.User = "users", c);
         let h = new d.a((0, e.f)("creator-inventory-api", "bedev2"));
         a.s(["G", 0, f, "Z", 0, (a, b, c) => (null == b.isArchived && null == b.orderBy ? h : h.withPreMiddleware(async a => {
@@ -2119,14 +2129,15 @@
                 }
             },
             q = [g.G.Model, g.G.Plugin, g.G.Audio, g.G.Decal, g.G.Image, g.G.Video, g.G.Mesh, g.G.MeshPart, g.G.Animation],
-            r = [...q, g.G.TextDocument],
+            r = [...q, g.G.TextDocument, g.G.Voice],
             s = new Set([g.G.Audio, g.G.Decal, g.G.MeshPart, g.G.TextDocument, g.G.Video]),
             t = new Set([...s, g.G.Image]),
             u = new Set(r),
             v = new Set([g.G.TextDocument]),
-            w = new Set(["All", h.f.Created, h.f.Purchased, h.f.Shared]),
-            x = new Set([i.f.Animation, i.f.Audio, i.f.Decal, i.f.Image, i.f.Mesh, i.f.MeshPart, i.f.Model, i.f.Plugin, i.f.Video]),
-            y = {
+            w = new Set([g.G.Voice]),
+            x = new Set(["All", h.f.Created, h.f.Purchased, h.f.Shared]),
+            y = new Set([i.f.Animation, i.f.Audio, i.f.Decal, i.f.Image, i.f.Mesh, i.f.MeshPart, i.f.Model, i.f.Plugin, i.f.Video]),
+            z = {
                 [g.G.Animation]: i.f.Animation,
                 [g.G.Audio]: i.f.Audio,
                 [g.G.Decal]: i.f.Decal,
@@ -2136,9 +2147,10 @@
                 [g.G.Model]: i.f.Model,
                 [g.G.Plugin]: i.f.Plugin,
                 [g.G.TextDocument]: i.f.TextDocument,
-                [g.G.Video]: i.f.Video
+                [g.G.Video]: i.f.Video,
+                [g.G.Voice]: i.f.Voice
             },
-            z = {
+            A = {
                 [g.G.Animation]: "Label.Animations",
                 [g.G.Audio]: "Label.Audios",
                 [g.G.Decal]: "Label.Decals",
@@ -2148,9 +2160,10 @@
                 [g.G.Model]: "Label.ModelsAndPackages",
                 [g.G.Plugin]: "Label.Plugins",
                 [g.G.TextDocument]: "Label.Text",
-                [g.G.Video]: "Label.Videos"
+                [g.G.Video]: "Label.Videos",
+                [g.G.Voice]: "Label.Voices"
             },
-            A = {
+            B = {
                 [g.G.Animation]: "Label.Animation",
                 [g.G.Audio]: "Label.Audio",
                 [g.G.Decal]: "Label.Decal",
@@ -2160,9 +2173,10 @@
                 [g.G.Model]: "Label.Model",
                 [g.G.Plugin]: "Label.Plugin",
                 [g.G.TextDocument]: "Label.Text",
-                [g.G.Video]: "Label.Video"
+                [g.G.Video]: "Label.Video",
+                [g.G.Voice]: "Label.Voice"
             },
-            B = {
+            C = {
                 [g.G.Animation]: f.s.Animation,
                 [g.G.Audio]: f.s.Audio,
                 [g.G.Decal]: f.s.Decal,
@@ -2172,9 +2186,10 @@
                 [g.G.Model]: f.s.Model,
                 [g.G.Plugin]: f.s.Plugin,
                 [g.G.TextDocument]: f.s.TextDocument,
-                [g.G.Video]: f.s.Video
+                [g.G.Video]: f.s.Video,
+                [g.G.Voice]: "Voice"
             },
-            C = {
+            D = {
                 3: g.G.Audio,
                 10: g.G.Model,
                 13: g.G.Decal,
@@ -2183,6 +2198,7 @@
                 40: g.G.MeshPart,
                 62: g.G.Video,
                 93: g.G.TextDocument,
+                98: g.G.Voice,
                 ANIMATION: g.G.Animation,
                 AUDIO: g.G.Audio,
                 DECAL: g.G.Decal,
@@ -2192,22 +2208,23 @@
                 MODEL: g.G.Model,
                 PLUGIN: g.G.Plugin,
                 TEXTDOCUMENT: g.G.TextDocument,
-                VIDEO: g.G.Video
+                VIDEO: g.G.Video,
+                VOICE: g.G.Voice
             },
-            D = {
+            E = {
                 createdDetails: h.f.Created,
                 purchasedDetails: h.f.Purchased,
                 sharedDetails: h.f.Shared
             },
-            E = a => !0 === a ? r : q,
-            F = a => null != a && t.has(a),
-            G = a => {
+            F = (a, b) => !0 === a && !0 === b ? r : !0 !== a && !0 !== b ? q : [...q, ...!0 === a ? [g.G.TextDocument] : [], ...!0 === b ? [g.G.Voice] : []],
+            G = a => null != a && t.has(a),
+            H = a => {
                 if (null == a) return;
                 let b = a instanceof Date ? a : new Date(a);
                 return Number.isNaN(b.getTime()) ? void 0 : b
             },
-            H = /^[1-9]\d*$/;
-        a.s(["$", 0, a => "All" === a, "A", 0, a => null != a && w.has(a), "B", 0, A, "C", 0, z, "D", 0, a => a !== g.G.TextDocument, "G", 0, k, "L", 0, a => {
+            I = /^[1-9]\d*$/;
+        a.s(["$", 0, a => "All" === a, "A", 0, a => null != a && x.has(a), "B", 0, B, "C", 0, A, "D", 0, a => a !== g.G.TextDocument && a !== g.G.Voice, "G", 0, k, "L", 0, a => {
             let {
                 defaultSource: b,
                 query: c,
@@ -2217,7 +2234,7 @@
             return c.trim().length > 0 || d || e !== b
         }, "N", 0, (a, b, c) => ({
             ...0 === b.length ? {} : {
-                assetTypes: b.map(a => B[a])
+                assetTypes: b.map(a => C[a])
             },
             ...a.type === g.c.Group ? {
                 groupIds: [a.id]
@@ -2227,10 +2244,10 @@
             ..."All" === c ? {} : {
                 sources: [c]
             }
-        }), "O", 0, E, "P", 0, F, "Q", 0, a => a.sources.includes(h.f.Created), "X", 0, (a, b) => a.filter(a => b ? "Archived" === a.state : "Archived" !== a.state), "Z", 0, "created_desc", "_", 0, a => a !== g.G.TextDocument, "a", 0, a => a ? "All" : h.f.Created, "b", 0, (a, b, c) => {
+        }), "O", 0, F, "P", 0, G, "Q", 0, a => a.sources.includes(h.f.Created), "X", 0, (a, b) => a.filter(a => b ? "Archived" === a.state : "Archived" !== a.state), "Z", 0, "created_desc", "_", 0, a => a !== g.G.TextDocument && a !== g.G.Voice, "a", 0, a => a ? "All" : h.f.Created, "b", 0, (a, b, c) => {
             let d = new Set(a.map(a => a.assetId));
             return [...a, ...[...b.values()].filter(a => null != a.assetType && (0 === c.length || c.includes(a.assetType)) && !d.has(a.assetId))]
-        }, "c", 0, (a, b) => a === i.f.TextDocument ? !0 === b : x.has(a), "d", 0, j, "e", 0, a => null != a && s.has(a), "g", 0, m, "h", 0, (a, b) => null != a && !!u.has(a) && (!v.has(a) || !0 === b), "i", 0, a => {
+        }, "c", 0, (a, b, c) => a === i.f.TextDocument ? !0 === b : a === i.f.Voice ? !0 === c : y.has(a), "d", 0, j, "e", 0, a => null != a && s.has(a), "g", 0, m, "h", 0, (a, b, c) => null != a && !!u.has(a) && (v.has(a) ? !0 === b : !w.has(a) || !0 === c), "i", 0, a => {
             var b, c, d, e, g, h, i, j, k, l, m;
             let n, o, p = null == (d = a.assetItem) ? void 0 : d.asset;
             if (null == p) return;
@@ -2243,9 +2260,9 @@
                 id: null != (c = a.path) ? c : q.toString(),
                 assetId: q,
                 assetType: (a => {
-                    if (null != a) return C[a.toString().toUpperCase()]
+                    if (null != a) return D[a.toString().toUpperCase()]
                 })(p.assetType),
-                created: G(p.createTime),
+                created: H(p.createTime),
                 creatorName: null == s || 0 === s.length ? void 0 : s,
                 isPackage: (null == (k = a.assetItem) ? void 0 : k.isPackage) === !0,
                 moderationState: t === f.N.Approved || t === f.N.Rejected || t === f.N.Reviewing ? t : void 0,
@@ -2254,22 +2271,22 @@
                     Object.entries(a).forEach(a => {
                         let [b, c] = a;
                         if (null == c) return;
-                        let d = D[b];
+                        let d = E[b];
                         null != d && n.add(d)
                     })
                 }), [...n]),
                 state: p.state === f.A.Active || p.state === f.A.Archived ? p.state : void 0,
-                updated: G(p.updateTime),
-                revisionId: null != (o = p.revisionId) && H.test(o) ? Number(o) : void 0,
+                updated: H(p.updateTime),
+                revisionId: null != (o = p.revisionId) && I.test(o) ? Number(o) : void 0,
                 versionStatus: p.versionStatus === f.e.Draft || p.versionStatus === f.e.Published ? p.versionStatus : void 0
             }
-        }, "j", 0, (a, b) => a === p[b].ascending ? "ascending" : a === p[b].descending ? "descending" : "none", "k", 0, a => "grid" === a || "list" === a, "n", 0, a => n.some(b => b === a), "o", 0, (a, b) => b || F(1 === a.length ? a[0] : void 0), "p", 0, l, "v", 0, (a, b) => b.trim().length > 0 ? void 0 : o[a], "w", 0, (a, b) => null != b ? {
+        }, "j", 0, (a, b) => a === p[b].ascending ? "ascending" : a === p[b].descending ? "descending" : "none", "k", 0, a => "grid" === a || "list" === a, "n", 0, a => n.some(b => b === a), "o", 0, (a, b) => b || G(1 === a.length ? a[0] : void 0), "p", 0, l, "v", 0, (a, b) => b.trim().length > 0 ? void 0 : o[a], "w", 0, (a, b) => null != b ? {
             type: g.c.Group,
             id: b
         } : null != a ? {
             type: g.c.User,
             id: a
-        } : void 0, "x", 0, (a, b) => [a, ...E(b).filter(b => b !== a)], "y", 0, a => y[a], "z", 0, (a, b) => a === p[b].descending ? p[b].ascending : p[b].descending])
+        } : void 0, "x", 0, (a, b, c) => [a, ...F(b, c).filter(b => b !== a)], "y", 0, a => z[a], "z", 0, (a, b) => a === p[b].descending ? p[b].ascending : p[b].descending])
     }, 725509, a => {
         var b = a.i(643766),
             c = a.i(79187),
@@ -2357,6 +2374,8 @@
                 unavailableDescription: j("Try again in a moment.", "Guidance shown when the Development Items inventory cannot be loaded.", (0, f.Q)("Description.DevelopmentItems.InventoryUnavailable", g.f.Creations)),
                 unavailable: j("Inventory is unavailable", "Heading shown when the Development Items inventory cannot be loaded.", (0, f.Q)("Heading.DevelopmentItems.InventoryUnavailable", g.f.Creations)),
                 viewSelector: j("Choose grid or list view", "Accessible label for the Development Items view selector.", (0, f.Q)("Label.DevelopmentItems.ViewSelector", g.f.Creations)),
+                voice: j("Voice", "Singular asset type for a Voice in Development Items and experience permissions.", (0, f.Q)("Label.Voice", g.f.AssetTypes)),
+                voices: j("Voices", "Plural label for Voice assets in Development Items.", (0, f.Q)("Label.Voices", g.f.AssetTypes)),
                 uploadedByMe: j("Uploaded", "Source filter option for Development Items uploaded by the current creator.", (0, f.Q)("Label.DevelopmentItems.UploadedByMe", g.f.Creations)),
                 version: j("Version", "Development Items table column showing the latest version of an asset and whether it is a draft.", (0, f.Q)("Label.DevelopmentItems.Version", g.f.Creations)),
                 versionNumber: o,
@@ -2545,7 +2564,7 @@
         var b = a.i(785517),
             c = a.i(643766),
             d = a.i(79187),
-            e = a.i(218701),
+            e = a.i(532362),
             f = a.i(47277),
             g = a.i(870999),
             h = a.i(67243),
@@ -3162,5 +3181,5 @@
     }]);
 })()
 
-//# debugId=70473ce6-18c3-da93-7000-91d7ec8e2048
-//# sourceMappingURL=1bf2u6vo40avk.js.map
+//# debugId=93777943-260e-5db8-08df-e97155cf3b7e
+//# sourceMappingURL=1gx38fc134t1z.js.map

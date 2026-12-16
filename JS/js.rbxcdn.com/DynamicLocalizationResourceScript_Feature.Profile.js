@@ -211,6 +211,10 @@ Roblox.LangDynamic["Feature.Profile"] = {
     "Title.DoMoreWithFriends": "Do more with friends",
     "Action.AddFriends": "Add friends",
     "Action.ViewMarketplace": "View marketplace",
-    "Label.InsigniaPlus": "Plus"
+    "Label.InsigniaPlus": "Plus",
+    "Label.CommunityMemberCountSingular": "{count} Member",
+    "Label.CommunityMemberCountPlural": "{count} Members",
+    "Label.CommunityFollowerCountSingular": "{count} Follower",
+    "Label.CommunityFollowerCountPlural": "{count} Followers"
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.Profile");

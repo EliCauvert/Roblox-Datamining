@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "5715d7aa-22e2-6cdf-94fd-2309b71c5373")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "510270f4-0dca-99ab-2a0f-51bac13d43aa")
     } catch (e) {}
 }();
 (() => {
@@ -4148,7 +4148,7 @@
             d = a.i(643766),
             e = a.i(128252),
             f = a.i(228096),
-            g = a.i(218701),
+            g = a.i(532362),
             h = a.i(814975),
             i = a.i(968284),
             j = a.i(773057),
@@ -4322,8 +4322,10 @@
                                     },
                                     enableComments: null != (i = b.enableComments) && i,
                                     isCopyingAllowed: null != (n = b.isCopyingAllowed) && n,
+                                    isModerated: b.isModerated,
                                     isVersioningEnabled: null != (q = b.isVersioningEnabled) && q,
-                                    description: b.description
+                                    description: b.description,
+                                    reviewStatus: b.reviewStatus
                                 },
                                 j = (0, p.e)(A, a, e);
                             w(j.details), y(j.expiresAt)
@@ -4896,5 +4898,5 @@
     }]);
 })()
 
-//# debugId=5715d7aa-22e2-6cdf-94fd-2309b71c5373
-//# sourceMappingURL=0zh7-x308n9k9.js.map
+//# debugId=510270f4-0dca-99ab-2a0f-51bac13d43aa
+//# sourceMappingURL=38g8-yjfj62jn.js.map

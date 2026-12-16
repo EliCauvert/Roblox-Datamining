@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "1f0dbad0-7d3d-3c3d-fa45-db506ae0fe6c")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "8b9c49ee-b3af-dadc-4ef0-57859a7eb1c4")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 798731, 372617, a => {
@@ -2591,7 +2591,7 @@
         aQ = a.i(307640),
         aR = a.i(220100),
         aS = a.i(252842),
-        aT = a.i(218701);
+        aT = a.i(532362);
 
     function aU(a, b) {
         (null == b || b > a.length) && (b = a.length);
@@ -5836,10 +5836,10 @@
         }
         static async getDataset(a) {
             let c;
-            if ("titles" === b.default.env.recommendedSearchType) c = dM("https://assets.create.roblox.com/d2abbac2a2dc814a9cd01018fbf602e9e6fcae42", "data", "searchRecommendations", "titles", "".concat(a.toLocaleLowerCase(), ".json"));
+            if ("titles" === b.default.env.recommendedSearchType) c = dM("https://assets.create.roblox.com/5d4c762ad872bdd563bae7c6c01d4c4a8b314d49", "data", "searchRecommendations", "titles", "".concat(a.toLocaleLowerCase(), ".json"));
             else {
                 if (!dO()) return [];
-                c = dM("https://assets.create.roblox.com/d2abbac2a2dc814a9cd01018fbf602e9e6fcae42", "data", "searchRecommendations", "scoredTitles", "".concat(a.toLocaleLowerCase(), ".json"))
+                c = dM("https://assets.create.roblox.com/5d4c762ad872bdd563bae7c6c01d4c4a8b314d49", "data", "searchRecommendations", "scoredTitles", "".concat(a.toLocaleLowerCase(), ".json"))
             }
             let d = await fetch(c),
                 e = await d.json();
@@ -9911,5 +9911,5 @@
     }, "l", 0, fC], 798731)
 }]);
 
-//# debugId=1f0dbad0-7d3d-3c3d-fa45-db506ae0fe6c
-//# sourceMappingURL=24du_ma931bnv.js.map
+//# debugId=8b9c49ee-b3af-dadc-4ef0-57859a7eb1c4
+//# sourceMappingURL=13x8a295q82ul.js.map

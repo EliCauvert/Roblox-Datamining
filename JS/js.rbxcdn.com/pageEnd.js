@@ -1,5 +1,5 @@
-; // bundle: pageEnd___55df25a0e56e3f3d00a11e21eae89f34_m
-; // files: ~/Generated/js/Roblox_TranslationResources_Common_PresenceResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Authentication_LoginResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Authentication_OneTimePasscodeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_CommonUI_ControlsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Authentication_CaptchaResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_CommonUI_MessagesResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ForceAuthenticatorResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ForceTwoStepVerificationResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ProofOfWorkChallengeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ReauthenticationResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_RostileChallengeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_SecurityQuestionsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_PrivateAccessTokenChallengeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_DeviceIntegrityChallengeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_VerificationUpsellResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_AccountSettingsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Authentication_AccountSwitchResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_RecommendationsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ProfileBadgesResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_PlacesListResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_CommonUI_FeaturesResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Common_AlertsAndOptionsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Common_VisitGameResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_DownloadLandingResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ShopDialogResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Purchasing_RedeemGameCardResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_NotApprovedResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Authentication_PasskeyResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_TrackingResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_AccountSecurityPromptResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_IdVerificationResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_AgeVerificationUpsellResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ParentsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_FriendsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Verification_IdentityResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Common_AssetTypesResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Purchasing_PurchaseDialogResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_TradesResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_PlayerSearchResultsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ReportAbuseResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Notifications_NotificationStreamResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_PremiumResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_CatalogResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ItemResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ItemModelResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ChatResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_AppealsPortalResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_GameLaunchGuestModeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_CommonUI_UserAgreementsResources_en_us_standard.js
+; // bundle: pageEnd___57e46f6f473b0a0c50171549c686b140_m
+; // files: ~/Generated/js/Roblox_TranslationResources_Common_PresenceResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Authentication_LoginResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Authentication_OneTimePasscodeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_CommonUI_ControlsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Authentication_CaptchaResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_CommonUI_MessagesResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ForceAuthenticatorResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ForceTwoStepVerificationResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ProofOfWorkChallengeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ReauthenticationResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_RostileChallengeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_SecurityQuestionsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_PrivateAccessTokenChallengeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_DeviceIntegrityChallengeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_VerificationUpsellResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_AccountSettingsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Authentication_AccountSwitchResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_CommonUI_FeaturesResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_RecommendationsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ProfileBadgesResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_PlacesListResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Common_AlertsAndOptionsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Common_VisitGameResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_DownloadLandingResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ShopDialogResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Purchasing_RedeemGameCardResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_NotApprovedResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Authentication_PasskeyResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_TrackingResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_AccountSecurityPromptResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_IdVerificationResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_AgeVerificationUpsellResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ParentsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_FriendsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Verification_IdentityResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Common_AssetTypesResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Purchasing_PurchaseDialogResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_TradesResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_PlayerSearchResultsResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ReportAbuseResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Notifications_NotificationStreamResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_PremiumResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_CatalogResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ItemResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ItemModelResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_ChatResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_AppealsPortalResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_Feature_GameLaunchGuestModeResources_en_us_standard.js, ~/Generated/js/Roblox_TranslationResources_CommonUI_UserAgreementsResources_en_us_standard.js
 
 ; // ~/Generated/js/Roblox_TranslationResources_Common_PresenceResources_en_us_standard.js
 var Roblox = Roblox || {};
@@ -22,7 +22,7 @@ Roblox.Lang['Authentication.Login'] = {
     "Action.AnotherLoggedInDevice": "Another Logged In Device",
     "Action.Cancel": "Cancel",
     "Action.Continue": "Continue",
-    "Action.CreateANewAccount": "Create A New Account",
+    "Action.CreateANewAccount": "Create new account",
     "Action.DeviceCode": "Quick Log In",
     "Action.DownloadNow": "Download Now",
     "Action.EmailMeALoginCode": "Email Me a Login Code",
@@ -743,74 +743,6 @@ Roblox.Lang['Authentication.AccountSwitch'] = {
 };
 Roblox.Lang['AccountSwitchResources'] = Roblox.Lang['Authentication.AccountSwitch'];
 
-; // ~/Generated/js/Roblox_TranslationResources_Feature_RecommendationsResources_en_us_standard.js
-var Roblox = Roblox || {};
-Roblox.Lang = Roblox.Lang || {};
-Roblox.Lang['Feature.Recommendations'] = {
-    "Action.Add": "Add to Cart",
-    "Action.Buy": "Buy",
-    "Action.Get": "Get",
-    "Action.Remove": "Remove from Cart",
-    "Action.SeeAll": "See All",
-    "Action.SeeMore": "See More",
-    "Heading.MoreByUsers": "More By {username}",
-    "Heading.RecommendationsTitle": "Recommendations",
-    "Heading.Recommended": "Recommended {recommendedItem}",
-    "Heading.RecommendedItems": "Recommended items",
-    "Heading.RecommendedTitle": "Recommended",
-    "Label.Amazon": "Amazon",
-    "Label.AppleOnly": "Apple Only",
-    "Label.AvatarItemsForYou": "Avatar Items For You",
-    "Label.ByCreator": "{styleBegin}By{styleEnd}{creator}",
-    "Label.ByCreatorLink": "By {linkStart}{creator}{linkEnd}",
-    "Label.Card.PriceWas": "Was",
-    "Label.Card.Remaining": "Remaining:",
-    "Label.Free": "Free",
-    "Label.GoogleOnly": "Google Only",
-    "Label.New": "New",
-    "Label.OffSale": "Off sale",
-    "Label.Sale": "Sale",
-    "Label.Xbox": "Xbox"
-};
-Roblox.Lang['RecommendationsResources'] = Roblox.Lang['Feature.Recommendations'];
-
-; // ~/Generated/js/Roblox_TranslationResources_Feature_ProfileBadgesResources_en_us_standard.js
-var Roblox = Roblox || {};
-Roblox.Lang = Roblox.Lang || {};
-Roblox.Lang['Feature.ProfileBadges'] = {
-    "action.close": "Close",
-    "Creator.PremiumBadgeIconAccessibilityText": "Premium Badge Icon",
-    "Creator.VerifiedBadgeIconAccessibilityText": "Verified Badge Icon",
-    "DisplayNameChangeWithVerifiedBadge": "Important: This change will result in the loss of your verified badge.\n\nYour display name can only be changed once every 7 days.",
-    "GroupNameChangeWithVerifiedBadge": "the verified badge will be removed.",
-    "Heading.PlayerAssetsBadges": "Badges",
-    "Heading.RobloxBadge": "Roblox Badges",
-    "ThisActionWillRemoveTheVerifiedBadge": "The verified badge will be removed.",
-    "TwoSVWithVerifiedBadge": "Disabling 2-Step Verification will result in the loss of your verified badge and make your account less secure. Are you sure you want to proceed?",
-    "UsernameChangeWithVerifiedBadge": "Important: This change will result in the loss of your verified badge.\n\nYour original account creation date will carry over to your new username.",
-    "VerifiedBadgeInfo": "This badge verifies that the holder is a notable and authentic creator, brand, or public figure.",
-    "VerifiedBadgeInfoLink": "Learn More",
-    "VerifiedBadgeInfoTitle": "Verified Badge"
-};
-Roblox.Lang['ProfileBadgesResources'] = Roblox.Lang['Feature.ProfileBadges'];
-
-; // ~/Generated/js/Roblox_TranslationResources_Feature_PlacesListResources_en_us_standard.js
-var Roblox = Roblox || {};
-Roblox.Lang = Roblox.Lang || {};
-Roblox.Lang['Feature.PlacesList'] = {
-    "Action.JoinGame": "Join",
-    "Action.SeeAll": "See All",
-    "Action.ViewDetails": "View Details",
-    "Label.ContextMenuTitle": "Experience",
-    "Label.CreatorBy": "By {creatorLink}",
-    "Label.GenreExplorerName": "Categories",
-    "Label.NoGames": "No experiences found",
-    "Label.PlacesListName": "Experiences",
-    "Label.PlayingPhrase": "{playerCount} Active",
-    "Label.RatingPercentage": "{percentRating}% Rating"
-};
-Roblox.Lang['PlacesListResources'] = Roblox.Lang['Feature.PlacesList'];
-
 ; // ~/Generated/js/Roblox_TranslationResources_CommonUI_FeaturesResources_en_us_standard.js
 var Roblox = Roblox || {};
 Roblox.Lang = Roblox.Lang || {};
@@ -911,6 +843,74 @@ Roblox.Lang['CommonUI.Features'] = {
     "Lable.sBuyRobux": "Buy Robux"
 };
 Roblox.Lang['FeaturesResources'] = Roblox.Lang['CommonUI.Features'];
+
+; // ~/Generated/js/Roblox_TranslationResources_Feature_RecommendationsResources_en_us_standard.js
+var Roblox = Roblox || {};
+Roblox.Lang = Roblox.Lang || {};
+Roblox.Lang['Feature.Recommendations'] = {
+    "Action.Add": "Add to Cart",
+    "Action.Buy": "Buy",
+    "Action.Get": "Get",
+    "Action.Remove": "Remove from Cart",
+    "Action.SeeAll": "See All",
+    "Action.SeeMore": "See More",
+    "Heading.MoreByUsers": "More By {username}",
+    "Heading.RecommendationsTitle": "Recommendations",
+    "Heading.Recommended": "Recommended {recommendedItem}",
+    "Heading.RecommendedItems": "Recommended items",
+    "Heading.RecommendedTitle": "Recommended",
+    "Label.Amazon": "Amazon",
+    "Label.AppleOnly": "Apple Only",
+    "Label.AvatarItemsForYou": "Avatar Items For You",
+    "Label.ByCreator": "{styleBegin}By{styleEnd}{creator}",
+    "Label.ByCreatorLink": "By {linkStart}{creator}{linkEnd}",
+    "Label.Card.PriceWas": "Was",
+    "Label.Card.Remaining": "Remaining:",
+    "Label.Free": "Free",
+    "Label.GoogleOnly": "Google Only",
+    "Label.New": "New",
+    "Label.OffSale": "Off sale",
+    "Label.Sale": "Sale",
+    "Label.Xbox": "Xbox"
+};
+Roblox.Lang['RecommendationsResources'] = Roblox.Lang['Feature.Recommendations'];
+
+; // ~/Generated/js/Roblox_TranslationResources_Feature_ProfileBadgesResources_en_us_standard.js
+var Roblox = Roblox || {};
+Roblox.Lang = Roblox.Lang || {};
+Roblox.Lang['Feature.ProfileBadges'] = {
+    "action.close": "Close",
+    "Creator.PremiumBadgeIconAccessibilityText": "Premium Badge Icon",
+    "Creator.VerifiedBadgeIconAccessibilityText": "Verified Badge Icon",
+    "DisplayNameChangeWithVerifiedBadge": "Important: This change will result in the loss of your verified badge.\n\nYour display name can only be changed once every 7 days.",
+    "GroupNameChangeWithVerifiedBadge": "the verified badge will be removed.",
+    "Heading.PlayerAssetsBadges": "Badges",
+    "Heading.RobloxBadge": "Roblox Badges",
+    "ThisActionWillRemoveTheVerifiedBadge": "The verified badge will be removed.",
+    "TwoSVWithVerifiedBadge": "Disabling 2-Step Verification will result in the loss of your verified badge and make your account less secure. Are you sure you want to proceed?",
+    "UsernameChangeWithVerifiedBadge": "Important: This change will result in the loss of your verified badge.\n\nYour original account creation date will carry over to your new username.",
+    "VerifiedBadgeInfo": "This badge verifies that the holder is a notable and authentic creator, brand, or public figure.",
+    "VerifiedBadgeInfoLink": "Learn More",
+    "VerifiedBadgeInfoTitle": "Verified Badge"
+};
+Roblox.Lang['ProfileBadgesResources'] = Roblox.Lang['Feature.ProfileBadges'];
+
+; // ~/Generated/js/Roblox_TranslationResources_Feature_PlacesListResources_en_us_standard.js
+var Roblox = Roblox || {};
+Roblox.Lang = Roblox.Lang || {};
+Roblox.Lang['Feature.PlacesList'] = {
+    "Action.JoinGame": "Join",
+    "Action.SeeAll": "See All",
+    "Action.ViewDetails": "View Details",
+    "Label.ContextMenuTitle": "Experience",
+    "Label.CreatorBy": "By {creatorLink}",
+    "Label.GenreExplorerName": "Categories",
+    "Label.NoGames": "No experiences found",
+    "Label.PlacesListName": "Experiences",
+    "Label.PlayingPhrase": "{playerCount} Active",
+    "Label.RatingPercentage": "{percentRating}% Rating"
+};
+Roblox.Lang['PlacesListResources'] = Roblox.Lang['Feature.PlacesList'];
 
 ; // ~/Generated/js/Roblox_TranslationResources_Common_AlertsAndOptionsResources_en_us_standard.js
 var Roblox = Roblox || {};

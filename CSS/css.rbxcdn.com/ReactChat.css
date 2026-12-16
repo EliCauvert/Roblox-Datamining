@@ -162,12 +162,25 @@ button.game-play-button-unplayable {
     right: var(--margin-small)
 }
 
+.margin-bottom-\[var\(--gap-xxsmall\)\] {
+    margin-bottom: var(--gap-xxsmall)
+}
+
 .gap-\[var\(--size-150\)\] {
     gap: var(--size-150)
 }
 
+.gap-x-\[var\(--size-150\)\] {
+    column-gap: var(--size-150)
+}
+
 .scroll {
     overflow: auto
+}
+
+.\!size-\[75\%\] {
+    width: 75% !important;
+    height: 75% !important
 }
 
 .size-\[6px\] {
@@ -207,6 +220,10 @@ button.game-play-button-unplayable {
 
 .height-\[180px\] {
     height: 180px
+}
+
+.height-\[1lh\] {
+    height: 1lh
 }
 
 .height-\[360px\] {
@@ -271,16 +288,46 @@ button.game-play-button-unplayable {
     width: fit-content
 }
 
+.padding-x-\[var\(--size-250\)\] {
+    padding-left: var(--size-250);
+    padding-right: var(--size-250)
+}
+
+.padding-x-\[var\(--size-350\)\] {
+    padding-left: var(--size-350);
+    padding-right: var(--size-350)
+}
+
+.padding-left-\[var\(--size-500\)\] {
+    padding-left: var(--size-500)
+}
+
+.padding-left-\[var\(--size-600\)\] {
+    padding-left: var(--size-600)
+}
+
+.padding-left-\[var\(--size-700\)\] {
+    padding-left: var(--size-700)
+}
+
+.padding-left-\[var\(--size-800\)\] {
+    padding-left: var(--size-800)
+}
+
+.padding-right-\[var\(--size-250\)\] {
+    padding-right: var(--size-250)
+}
+
+.padding-right-\[var\(--size-350\)\] {
+    padding-right: var(--size-350)
+}
+
 .content-\[var\(--dark-mode-content-emphasis\)\] {
     color: var(--dark-mode-content-emphasis)
 }
 
 .content-\[var\(--inverse-content-emphasis\)\] {
     color: var(--inverse-content-emphasis)
-}
-
-.content-\[var\(--inverse-surface-0\)\] {
-    color: var(--inverse-surface-0)
 }
 
 .content-\[var\(--light-mode-content-emphasis\)\] {
@@ -319,6 +366,10 @@ button.game-play-button-unplayable {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M10 2C10.5523 2 11 2.44772 11 3V5H21V3C21 2.44772 21.4477 2 22 2C22.5523 2 23 2.44772 23 3V5H25C27.2091 5 29 6.79086 29 9V10H3V9C3 6.79086 4.79086 5 7 5H9V3C9 2.44772 9.44772 2 10 2Z' fill='black'/%3E %3Cpath d='M3 12H29V24.8769C29 26.7124 27.7417 28.2788 25.919 28.4948C23.795 28.7465 20.5312 29 16 29C11.4688 29 8.20501 28.7465 6.08097 28.4948C4.25826 28.2788 3 26.7124 3 24.8769V12ZM10 16C9.44772 16 9 16.4477 9 17C9 17.5523 9.44772 18 10 18C10.5523 18 11 17.5523 11 17C11 16.4477 10.5523 16 10 16ZM15 17C15 17.5523 15.4477 18 16 18C16.5523 18 17 17.5523 17 17C17 16.4477 16.5523 16 16 16C15.4477 16 15 16.4477 15 17ZM15 23C15 23.5523 15.4477 24 16 24C16.5523 24 17 23.5523 17 23C17 22.4477 16.5523 22 16 22C15.4477 22 15 22.4477 15 23ZM22 22C21.4477 22 21 22.4477 21 23C21 23.5523 21.4477 24 22 24C22.5523 24 23 23.5523 23 23C23 22.4477 22.5523 22 22 22ZM21 17C21 17.5523 21.4477 18 22 18C22.5523 18 23 17.5523 23 17C23 16.4477 22.5523 16 22 16C21.4477 16 21 16.4477 21 17ZM9 23C9 23.5523 9.44772 24 10 24C10.5523 24 11 23.5523 11 23C11 22.4477 10.5523 22 10 22C9.44772 22 9 22.4477 9 23Z' fill='black'/%3E%3C/svg%3E")
 }
 
+.icon-regular-check {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M23.7071 10.2929C24.0976 10.6834 24.0976 11.3166 23.7071 11.7071L13.7071 21.7071C13.3166 22.0976 12.6834 22.0976 12.2929 21.7071L8.29289 17.7071C7.90237 17.3166 7.90237 16.6834 8.29289 16.2929C8.68342 15.9024 9.31658 15.9024 9.70711 16.2929L13 19.5858L22.2929 10.2929C22.6834 9.90237 23.3166 9.90237 23.7071 10.2929Z' fill='black'/%3E%3C/svg%3E")
+}
+
 .icon-filled-check {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M24.0607 9.93934C23.4749 9.35355 22.5251 9.35355 21.9393 9.93934L13 18.8787L10.0607 15.9393C9.47487 15.3536 8.52513 15.3536 7.93934 15.9393C7.35355 16.5251 7.35355 17.4749 7.93934 18.0607L11.9393 22.0607C12.5251 22.6464 13.4749 22.6464 14.0607 22.0607L24.0607 12.0607C24.6464 11.4749 24.6464 10.5251 24.0607 9.93934Z' fill='black'/%3E%3C/svg%3E")
 }
@@ -333,6 +384,10 @@ button.game-play-button-unplayable {
 
 .icon-regular-chevron-large-right {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M22.7071 16.7071C23.0976 16.3166 23.0976 15.6834 22.7071 15.2929L12.7071 5.29289C12.3166 4.90237 11.6834 4.90237 11.2929 5.29289C10.9024 5.68342 10.9024 6.31658 11.2929 6.70711L20.5858 16L11.2929 25.2929C10.9024 25.6834 10.9024 26.3166 11.2929 26.7071C11.6834 27.0976 12.3166 27.0976 12.7071 26.7071L22.7071 16.7071Z' fill='black'/%3E%3C/svg%3E")
+}
+
+.icon-regular-chevron-small-right {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M20.7071 16.7071C21.0976 16.3166 21.0976 15.6834 20.7071 15.2929L14.7071 9.29289C14.3166 8.90237 13.6834 8.90237 13.2929 9.29289C12.9024 9.68342 12.9024 10.3166 13.2929 10.7071L18.5858 16L13.2929 21.2929C12.9024 21.6834 12.9024 22.3166 13.2929 22.7071C13.6834 23.0976 14.3166 23.0976 14.7071 22.7071L20.7071 16.7071Z' fill='black'/%3E%3C/svg%3E")
 }
 
 .icon-regular-circle-i {
@@ -369,6 +424,10 @@ button.game-play-button-unplayable {
 
 .icon-regular-pencil-square {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M16 2.99997C16.5523 2.99997 17 3.44768 17 3.99997C17 4.55223 16.5523 4.99997 16 4.99997H5V27H27V16C27 15.4477 27.4477 15 28 15L28.1025 15.0049C28.6067 15.0562 29 15.4823 29 16V27C29 28.1045 28.1045 29 27 29H5C3.89545 29 3.00003 28.1045 3 27V4.99997C3 3.8954 3.89543 2.99997 5 2.99997H16Z' fill='black'/%3E %3Cpath d='M23.9463 2.56442C24.7152 1.80799 25.9459 1.79769 26.7275 2.54099L29.3984 5.08102C30.2056 5.84903 30.23 7.12905 29.4521 7.92673L17.4746 20.2011C16.9214 20.7138 16.1925 20.9999 15.4346 21H13C11.8957 20.9999 11.0003 20.1042 11 19V16.5576C11.0001 15.8038 11.2842 15.0795 11.792 14.5273L23.9463 2.56442ZM13.2988 15.8447C13.1079 16.0326 13.0001 16.2897 13 16.5576V19H15.4346C15.704 18.9999 15.9632 18.891 16.1514 18.6982L25.1045 9.51852L22.4385 6.85251L13.2988 15.8447ZM23.8643 5.45016L26.501 8.08688L28.0205 6.53024L25.3496 3.9902L23.8643 5.45016Z' fill='black'/%3E%3C/svg%3E")
+}
+
+.icon-filled-person {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M11.7142 2.56785C12.0165 1.43977 13.176 0.770309 14.3041 1.07258L20.4318 2.7145C21.5599 3.01678 22.2294 4.17631 21.9271 5.3044L20.2852 11.4321C19.9829 12.5602 18.8234 13.2297 17.6953 12.9274L11.5676 11.2855C10.4395 10.9832 9.77001 9.82369 10.0723 8.6956L11.7142 2.56785Z' fill='black'/%3E %3Cpath d='M6.83768 18.9378C7.33735 16.6394 9.37144 15 11.7236 15H20.2758C22.628 15 24.6621 16.6394 25.1617 18.9379L26.8927 26.9004C26.9975 27.3824 26.9375 28.0411 26.4234 28.5242C25.4616 29.4282 22.8109 31 15.9997 31C9.18851 31 6.53782 29.4282 5.57598 28.5242C5.06195 28.0411 5.00192 27.3824 5.1067 26.9004L6.83768 18.9378Z' fill='black'/%3E%3C/svg%3E")
 }
 
 .icon-filled-person-play {
@@ -416,7 +475,7 @@ button.game-play-button-unplayable {
 }
 
 .icon-filled-three-dots-horizontal {
-    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M7.12628 14.2752C7.3432 13.7045 7.96224 13.3794 8.56475 13.5409L10.6067 14.0887L10.7249 14.1258C11.2575 14.3283 11.5757 14.8807 11.4847 15.4432L11.4593 15.5643L10.9114 17.6063C10.75 18.2088 10.1597 18.5818 9.55694 18.4842L9.43585 18.4588L7.39385 17.911C6.75109 17.7388 6.36909 17.0782 6.54131 16.4354L7.08917 14.3934L7.12628 14.2752ZM14.1263 14.2752C14.3432 13.7045 14.9622 13.3794 15.5648 13.5409L17.6067 14.0887L17.7249 14.1258C18.2575 14.3283 18.5757 14.8807 18.4847 15.4432L18.4593 15.5643L17.9114 17.6063C17.75 18.2088 17.1597 18.5818 16.5569 18.4842L16.4358 18.4588L14.3939 17.911C13.7511 17.7388 13.3691 17.0782 13.5413 16.4354L14.0892 14.3934L14.1263 14.2752ZM21.1263 14.2752C21.3432 13.7045 21.9622 13.3794 22.5648 13.5409L24.6067 14.0887L24.7249 14.1258C25.2575 14.3283 25.5757 14.8807 25.4847 15.4432L25.4593 15.5643L24.9114 17.6063C24.75 18.2088 24.1597 18.5818 23.5569 18.4842L23.4358 18.4588L21.3939 17.911C20.7511 17.7388 20.3691 17.0782 20.5413 16.4354L21.0892 14.3934L21.1263 14.2752Z' fill='black'/%3E%3C/svg%3E")
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M7.12628 14.2757C7.3432 13.705 7.96224 13.3799 8.56475 13.5414L10.6067 14.0892L10.7249 14.1263C11.2575 14.3288 11.5757 14.8812 11.4847 15.4437L11.4593 15.5648L10.9114 17.6068C10.75 18.2093 10.1597 18.5823 9.55694 18.4847L9.43585 18.4593L7.39385 17.9115C6.75109 17.7392 6.36909 17.0786 6.54131 16.4359L7.08917 14.3939L7.12628 14.2757ZM14.1263 14.2757C14.3432 13.705 14.9622 13.3799 15.5648 13.5414L17.6067 14.0892L17.7249 14.1263C18.2575 14.3288 18.5757 14.8812 18.4847 15.4437L18.4593 15.5648L17.9114 17.6068C17.75 18.2093 17.1597 18.5823 16.5569 18.4847L16.4358 18.4593L14.3939 17.9115C13.7511 17.7392 13.3691 17.0786 13.5413 16.4359L14.0892 14.3939L14.1263 14.2757ZM21.1263 14.2757C21.3432 13.705 21.9622 13.3799 22.5648 13.5414L24.6067 14.0892L24.7249 14.1263C25.2575 14.3288 25.5757 14.8812 25.4847 15.4437L25.4593 15.5648L24.9114 17.6068C24.75 18.2093 24.1597 18.5823 23.5569 18.4847L23.4358 18.4593L21.3939 17.9115C20.7511 17.7392 20.3691 17.0786 20.5413 16.4359L21.0892 14.3939L21.1263 14.2757Z' fill='black'/%3E%3C/svg%3E")
 }
 
 .icon-filled-thumb-up {
@@ -457,6 +516,34 @@ button.game-play-button-unplayable {
 
 .\[--icon-size-small\:1em\] {
     --icon-size-small: 1em
+}
+
+.\[box-sizing\:border-box\] {
+    box-sizing: border-box
+}
+
+.\[margin-block\:var\(--padding-small\)\] {
+    margin-block: var(--padding-small)
+}
+
+.\[margin-block\:var\(--padding-xsmall\)\] {
+    margin-block: var(--padding-xsmall)
+}
+
+.\[margin-inline\:calc\(var\(--padding-small\)\*-1\)\] {
+    margin-inline: calc(var(--padding-small)*-1)
+}
+
+.\[margin-inline\:calc\(var\(--padding-xsmall\)\*-1\)\] {
+    margin-inline: calc(var(--padding-xsmall)*-1)
+}
+
+.\[object-fit\:cover\] {
+    object-fit: cover
+}
+
+.\[overflow\:hidden\] {
+    overflow: hidden
 }
 
 .react-chat-root,
@@ -1196,9 +1283,21 @@ button.game-play-button-unplayable {
     background-color: var(--color-shift-100)
 }
 
+.focus-visible\:stroke-system-alert:focus-visible {
+    border-color: var(--color-system-alert)
+}
+
+.focus-visible\:stroke-system-emphasis:focus-visible {
+    border-color: var(--color-system-emphasis)
+}
+
 .focus-visible\:outline-focus:focus-visible {
     outline: var(--stroke-thicker)solid var(--color-selection-start);
     outline-offset: var(--stroke-thicker)
+}
+
+.focus-visible\:outline-none:focus-visible {
+    outline: var(--stroke-none)solid var(--color-none)
 }
 
 .focus-visible\:hover\:outline-none:hover:focus-visible {
@@ -1251,6 +1350,10 @@ button.game-play-button-unplayable {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M23.5 14.5C24.3284 14.5 25 15.1716 25 16C25 16.8284 24.3284 17.5 23.5 17.5C13.0512 17.5 19.8215 17.5 8.5 17.5C7.67157 17.5 7 16.8284 7 16C7 15.1716 7.67157 14.5 8.5 14.5C19.1461 14.5 11.9213 14.5 23.5 14.5Z' fill='black'/%3E%3C/svg%3E")
 }
 
+.group\/interactable[data-highlighted] .group-data-\[highlighted\]\/interactable\:bg-\[var\(--color-state-hover\)\] {
+    background-color: var(--color-state-hover)
+}
+
 .\[\&\:\:after\]\:absolute:after {
     position: absolute
 }
@@ -1289,4 +1392,12 @@ button.game-play-button-unplayable {
 
 .\[\&_a\]\:\[font-weight\:700\] a {
     font-weight: 700
+}
+
+.foundation-web-menu-section+.\[\.foundation-web-menu-section\+\&\]\:\[margin-block-start\:calc\(var\(--padding-small\)\*2\)\] {
+    margin-top: calc(var(--padding-small)*2)
+}
+
+.foundation-web-menu-section+.\[\.foundation-web-menu-section\+\&\]\:\[margin-block-start\:calc\(var\(--padding-xsmall\)\*2\)\] {
+    margin-top: calc(var(--padding-xsmall)*2)
 }
