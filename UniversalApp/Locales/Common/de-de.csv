@@ -2959,6 +2959,7 @@ Feature.Build.Message.FilesTrunatedSingular,Wir haben 1 Datei hinzugefügt. Fü
 Feature.Build.Message.FilesTruncated,Wir haben {count} Dateien hinzugefügt. Füge die restlichen in deiner nächsten Nachricht hinzu.
 Feature.Build.Message.FinishedTitle,{TITLE} abgeschlossen
 Feature.Build.Message.FriendsLoadFailed,Freunde konnten nicht geladen werden. Bitte versuche es erneut.
+Feature.Build.Message.FtuxHintSend,"Füge weitere Details hinzu oder sende deine Idee ab, wenn du bereit bist."
 Feature.Build.Message.GameNotCreated,Dein Spiel wurde nicht erstellt. Bitte versuche es erneut.
 Feature.Build.Message.GamePublishFailed,Dein Spiel konnten nicht veröffentlicht werden. Bitte versuche es erneut.
 Feature.Build.Message.GameShared,Spiel wurde geteilt
@@ -3088,6 +3089,7 @@ Feature.Build.Title.PromoteGameFreeSingular,Du hast eine kostenlose Werbeanzeige
 Feature.Build.Title.PromoteGamePaid,Weitere Spieler warten auf dich
 Feature.Build.Title.PushNotifications,Push-Benachrichtigungen
 Feature.Build.Title.QueueTasks,Aufgaben
+Feature.Build.Title.QueueTasksPaused,Aufgaben (pausiert)
 Feature.Build.Title.RestoreVersionConfirmation,{VERSION} wiederherstellen?
 Feature.Build.Title.RevertLastChange,Letzte Änderung rückgängig machen?
 Feature.Build.Title.StopBuild,Diese Anfrage abbrechen?

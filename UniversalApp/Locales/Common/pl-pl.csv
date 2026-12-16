@@ -2504,6 +2504,9 @@ Feature.Build.Action.Playtest,Playtest
 Feature.Build.Action.Preview,
 Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Opublikuj najnowsze
+Feature.Build.Action.QueueEdit,
+Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueSendNow,Wyślij teraz
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,
 Feature.Build.Action.Resume,Wznów
@@ -2805,6 +2808,8 @@ Feature.Build.Label.Private,Prywatny
 Feature.Build.Label.Public,Publiczny
 Feature.Build.Label.PubliclyUnavailable,Niedostępna publicznie
 Feature.Build.Label.Published,
+Feature.Build.Label.QueueCount,{count} w kolejce
+Feature.Build.Label.QueuePaused,Wstrzymano
 Feature.Build.Label.Ready,
 Feature.Build.Label.RegionalPricing,Ceny regionalne
 Feature.Build.Label.ResetsDaily,Resetuje się codziennie
@@ -2964,6 +2969,7 @@ Feature.Build.Message.FilesTrunatedSingular,Dodaliśmy 1 plik. Pozostałe pliki 
 Feature.Build.Message.FilesTruncated,Dodaliśmy pliki ({count}). Pozostałe dodaj w kolejnej wiadomości.
 Feature.Build.Message.FinishedTitle,{TITLE} – ukończono
 Feature.Build.Message.FriendsLoadFailed,Nie udało się wczytać znajomych. Spróbuj ponownie.
+Feature.Build.Message.FtuxHintSend,"Dodaj więcej szczegółów lub wyślij, gdy zechcesz."
 Feature.Build.Message.GameNotCreated,Twoja gra nie została utworzona. Spróbuj ponownie.
 Feature.Build.Message.GamePublishFailed,Nie udało się opublikować Twojej gry. Spróbuj ponownie.
 Feature.Build.Message.GameShared,Gra udostępniona
@@ -3092,12 +3098,14 @@ Feature.Build.Title.PromoteGameFreePlural,Masz bezpłatne reklamy ({promotionCou
 Feature.Build.Title.PromoteGameFreeSingular,Masz bezpłatną reklamę
 Feature.Build.Title.PromoteGamePaid,Czeka na Ciebie więcej graczy
 Feature.Build.Title.PushNotifications,Powiadomienia push
+Feature.Build.Title.QueueTasks,Zadania
+Feature.Build.Title.QueueTasksPaused,Zadania (wstrzymane)
 Feature.Build.Title.RestoreVersionConfirmation,Przywrócić {VERSION}?
 Feature.Build.Title.RevertLastChange,Cofnąć ostatnią zmianę?
 Feature.Build.Title.StopBuild,Zatrzymać tę prośbę?
 Feature.Build.Title.Subscription,Subskrypcja
 Feature.Build.Title.SuggestedRating,Proponowana klasyfikacja: {displayName}
-Feature.Build.Title.Tasks,Zadania
+Feature.Build.Title.Tasks,
 Feature.Build.Title.TurnActivity,Aktywność
 Feature.Build.Title.UseYourAdCredits,Wykorzystaj swoje środki na reklamę
 Feature.Build.Title.VersionHistory,Historia wersji
@@ -4934,6 +4942,7 @@ Feature.NotApproved.Label.AbuseType.BlockedContent,Zablokowana zawartość
 Feature.NotApproved.Label.AbuseType.Bullying.Kids,Dręczenie
 Feature.NotApproved.Label.AbuseType.Bullying.Note.Kids,"W Twojej aktywności znaleźliśmy słowa, które mogą sprawiać przykrość."
 Feature.NotApproved.Label.AbuseType.Chargeback,Obciążenie zwrotne
+Feature.NotApproved.Label.AbuseType.CheatAndExploits.V2,
 Feature.NotApproved.Label.AbuseType.CheatandExploits,Oszukiwanie w grze i wykorzystywanie luk
 Feature.NotApproved.Label.AbuseType.ChildEndangerment,Zagrożenie dla dzieci
 Feature.NotApproved.Label.AbuseType.ChildEndangerment.V2,Wykorzystywanie dzieci

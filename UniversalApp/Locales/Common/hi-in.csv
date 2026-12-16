@@ -2950,6 +2950,7 @@ Feature.Build.Message.FilesTrunatedSingular,हमने 1 फ़ाइल ज�
 Feature.Build.Message.FilesTruncated,हमने {count} फ़ाइलें जोड़ दी हैं. बाकी फ़ाइलें अपने अगले मैसेज में जोड़ें.
 Feature.Build.Message.FinishedTitle,{TITLE} पूरा हो गया
 Feature.Build.Message.FriendsLoadFailed,फ़्रेंड्स लोड नहीं हो सके. फिर से कोशिश करें.
+Feature.Build.Message.FtuxHintSend,"ज़्यादा जानकारी जोड़ें या जब आप तैयार हों, तो उसे भेजें."
 Feature.Build.Message.GameNotCreated,आपका गेम क्रिएट नहीं हुआ. फिर से कोशिश करें.
 Feature.Build.Message.GamePublishFailed,आपका गेम पब्लिश नहीं किया जा सका. फिर से कोशिश करें.
 Feature.Build.Message.GameShared,गेम शेयर किया गया
@@ -3079,6 +3080,7 @@ Feature.Build.Title.PromoteGameFreeSingular,आपको एक फ़्री 
 Feature.Build.Title.PromoteGamePaid,और प्लेयर्स इंतज़ार कर रहे हैं
 Feature.Build.Title.PushNotifications,पुश नोटिफ़िकेशंस
 Feature.Build.Title.QueueTasks,टास्क
+Feature.Build.Title.QueueTasksPaused,टास्क (रोके गए)
 Feature.Build.Title.RestoreVersionConfirmation,{VERSION} को रिस्टोर करना है?
 Feature.Build.Title.RevertLastChange,पिछला बदलाव वापस लेना है?
 Feature.Build.Title.StopBuild,इस रिक्वेस्ट को रोकना है?

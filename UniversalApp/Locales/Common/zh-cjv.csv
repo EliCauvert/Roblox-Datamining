@@ -5389,6 +5389,10 @@ Feature.Profile.Label.AgedUpDisplayNameModalCaption,"您的名称每 7 天只能
 "
 Feature.Profile.Label.AgedUpDisplayNameTooShort,名称应至少包含 3 个字符。
 Feature.Profile.Label.Cancel,
+Feature.Profile.Label.CommunityFollowerCountPlural,
+Feature.Profile.Label.CommunityFollowerCountSingular,
+Feature.Profile.Label.CommunityMemberCountPlural,
+Feature.Profile.Label.CommunityMemberCountSingular,
 Feature.Profile.Label.CustomName,自定义名称
 Feature.Profile.Label.CustomizeName,
 Feature.Profile.Label.CustomizeNamePlaceholder,

@@ -1,5 +1,5 @@
 ﻿local _ = require(script.Parent.Parent.Parent.Parent.Parent.proto)
-local Specs = script.specs
+local UiComponentSchema = script.Parent.Parent.Parent.Parent.Parent.specs.apppageplatform.shared.v1beta1.ui_component_schema
 
 return (require(script.Parent.Parent.Parent.Parent.Parent.proto.messageRuntime).module({}, require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry), {
 	actions = require(script.Parent.actions),
@@ -12,6 +12,6 @@ return (require(script.Parent.Parent.Parent.Parent.Parent.proto.messageRuntime).
 	prop_types = require(script.Parent.prop_types),
 	prop_types_engine = require(script.Parent.prop_types_engine)
 }, "roblox.apppageplatform.shared.v1beta1.", function()
-	-- upvalues: Specs (copy)
-	return require(Specs)
+	-- upvalues: UiComponentSchema (copy)
+	return require(UiComponentSchema)
 end))

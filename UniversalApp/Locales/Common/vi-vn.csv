@@ -2969,6 +2969,7 @@ Feature.Build.Message.FilesTrunatedSingular,Đã thêm 1 tệp. Hãy thêm nhữ
 Feature.Build.Message.FilesTruncated,Chúng tôi đã thêm {count} tệp. Hãy thêm những tệp còn lại trong tin nhắn tiếp theo của bạn.
 Feature.Build.Message.FinishedTitle,Đã hoàn tất {TITLE}
 Feature.Build.Message.FriendsLoadFailed,Không tải được danh sách bạn bè. Vui lòng thử lại.
+Feature.Build.Message.FtuxHintSend,Hãy bổ sung chi tiết hoặc gửi đi khi bạn đã sẵn sàng nhé.
 Feature.Build.Message.GameNotCreated,Không tạo được trò chơi của bạn. Vui lòng thử lại.
 Feature.Build.Message.GamePublishFailed,Trò chơi của bạn chưa thể đăng. Vui lòng thử lại.
 Feature.Build.Message.GameShared,Đã chia sẻ trò chơi
@@ -3098,6 +3099,7 @@ Feature.Build.Title.PromoteGameFreeSingular,Bạn có một quảng cáo miễn 
 Feature.Build.Title.PromoteGamePaid,Nhiều người chơi khác đang chờ bạn
 Feature.Build.Title.PushNotifications,Thông báo đẩy
 Feature.Build.Title.QueueTasks,Nhiệm vụ
+Feature.Build.Title.QueueTasksPaused,Nhiệm vụ (đã tạm dừng)
 Feature.Build.Title.RestoreVersionConfirmation,Chuyển về phiên bản {VERSION}?
 Feature.Build.Title.RevertLastChange,Khôi phục về bản thay đổi gần nhất?
 Feature.Build.Title.StopBuild,Dừng yêu cầu này?

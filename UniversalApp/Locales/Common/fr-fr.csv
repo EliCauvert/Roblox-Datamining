@@ -2969,6 +2969,7 @@ Feature.Build.Message.FilesTrunatedSingular,Nous avons ajouté 1 fichier. Ajout
 Feature.Build.Message.FilesTruncated,Nous avons ajouté {count} fichiers. Ajoute le reste dans ton prochain message.
 Feature.Build.Message.FinishedTitle,Fin de l'action : {TITLE}
 Feature.Build.Message.FriendsLoadFailed,Impossible de charger les amis. Réessaye.
+Feature.Build.Message.FtuxHintSend,Ajoute plus de détails ou envoie les informations si tout est bon pour toi.
 Feature.Build.Message.GameNotCreated,Ton jeu n'a pas été créé. Réessaie.
 Feature.Build.Message.GamePublishFailed,Tes modifications n'ont pas pu être publiées. Réessaye.
 Feature.Build.Message.GameShared,Jeu partagé
@@ -3098,6 +3099,7 @@ Feature.Build.Title.PromoteGameFreeSingular,Tu as droit à une annonce gratuite
 Feature.Build.Title.PromoteGamePaid,D'autres joueurs t'attendent
 Feature.Build.Title.PushNotifications,Notifications push
 Feature.Build.Title.QueueTasks,Tâches
+Feature.Build.Title.QueueTasksPaused,Tâches (suspendues)
 Feature.Build.Title.RestoreVersionConfirmation,Restaurer la {VERSION} ?
 Feature.Build.Title.RevertLastChange,Annuler la dernière modification ?
 Feature.Build.Title.StopBuild,Arrêter cette demande ?
@@ -4940,6 +4942,7 @@ Feature.NotApproved.Label.AbuseType.BlockedContent,BlockedContent
 Feature.NotApproved.Label.AbuseType.Bullying.Kids,Harcèlement
 Feature.NotApproved.Label.AbuseType.Bullying.Note.Kids,Des propos blessants ont été identifiés dans ton activité.
 Feature.NotApproved.Label.AbuseType.Chargeback,Refacturation
+Feature.NotApproved.Label.AbuseType.CheatAndExploits.V2,
 Feature.NotApproved.Label.AbuseType.CheatandExploits,Triche et exploitation
 Feature.NotApproved.Label.AbuseType.ChildEndangerment,Mise en danger d'enfant
 Feature.NotApproved.Label.AbuseType.ChildEndangerment.V2,Exploitation des enfants

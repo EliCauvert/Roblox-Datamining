@@ -2506,6 +2506,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Publikasikan yang terbaru
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,
 Feature.Build.Action.QueueSendNow,Kirim sekarang
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,Pulihkan
@@ -2969,6 +2970,7 @@ Feature.Build.Message.FilesTrunatedSingular,Kami menambahkan 1 file. Tambahkan s
 Feature.Build.Message.FilesTruncated,Kami menambahkan {count} file. Tambahkan sisanya di pesanmu berikutnya.
 Feature.Build.Message.FinishedTitle,{TITLE} Selesai
 Feature.Build.Message.FriendsLoadFailed,Tidak dapat me-load teman. Coba lagi.
+Feature.Build.Message.FtuxHintSend,"Tambahkan detail lebih lanjut, atau kirimkan saat kamu sudah siap."
 Feature.Build.Message.GameNotCreated,Game-mu gagal dibuat. Coba lagi.
 Feature.Build.Message.GamePublishFailed,Game-mu tidak dapat dipublikasikan. Coba lagi.
 Feature.Build.Message.GameShared,Game telah dibagikan
@@ -3098,6 +3100,7 @@ Feature.Build.Title.PromoteGameFreeSingular,Kamu mendapatkan iklan gratis
 Feature.Build.Title.PromoteGamePaid,Lebih banyak pemain menanti
 Feature.Build.Title.PushNotifications,Notifikasi Push
 Feature.Build.Title.QueueTasks,Tugas
+Feature.Build.Title.QueueTasksPaused,Tugas (dijeda)
 Feature.Build.Title.RestoreVersionConfirmation,Pulihkan {VERSION}?
 Feature.Build.Title.RevertLastChange,Batalkan perubahan terakhir?
 Feature.Build.Title.StopBuild,Hentikan permintaan ini?

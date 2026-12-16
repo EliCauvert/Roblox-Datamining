@@ -2425,7 +2425,7 @@ Feature.Avatar.Title.SelectSet,Select set
 Feature.Avatar.Title.SingleDeleteOutfit,"Delete ""{outfitName}""?"
 Feature.Avatar.Title.TrendingItemWidget,Trending Items
 Feature.Avatar.Title.TrendingLooksWidget,Trending Styles
-Feature.Avatar.Title.TrendingSearchWidget,Popular Topics
+Feature.Avatar.Title.TrendingSearchWidget,This Week's Vibes
 Feature.Avatar.Title.UnsavedChanges,Unsaved Changes
 Feature.Avatar.Title.UpdateMakeupLook,Update this look?
 Feature.Avatar.Title.YourTryOns,Your Try-Ons
@@ -5399,6 +5399,10 @@ Feature.Profile.Label.AgedUpDisplayNameModalCaption,"Your name can only be chang
 "
 Feature.Profile.Label.AgedUpDisplayNameTooShort,Name should be at least 3 characters.
 Feature.Profile.Label.Cancel,
+Feature.Profile.Label.CommunityFollowerCountPlural,{count} Followers
+Feature.Profile.Label.CommunityFollowerCountSingular,{count} Follower
+Feature.Profile.Label.CommunityMemberCountPlural,{count} Members
+Feature.Profile.Label.CommunityMemberCountSingular,{count} Member
 Feature.Profile.Label.CustomName,Custom Name
 Feature.Profile.Label.CustomizeName,Customize name
 Feature.Profile.Label.CustomizeNamePlaceholder,

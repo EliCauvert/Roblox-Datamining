@@ -310,7 +310,7 @@ Authentication.Login.Action.ConnectionError.RetryWait,Tekrar Deneme Bekleme Sür
 Authentication.Login.Action.Continue,Devam Et
 Authentication.Login.Action.ContinueSetup,Kuruluma devam et
 Authentication.Login.Action.ContinueWithProvider,{provider} ile devam et
-Authentication.Login.Action.CreateANewAccount,
+Authentication.Login.Action.CreateANewAccount,Yeni hesap oluştur
 Authentication.Login.Action.DownloadNow,Şimdi İndir
 Authentication.Login.Action.EmailACode,E-postayla bir kod gönder
 Authentication.Login.Action.EmailMeCode,Bana e-postayla bir kod gönder
@@ -2460,6 +2460,9 @@ Feature.Build.Action.Playtest,Oynanış testi
 Feature.Build.Action.Preview,
 Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,En sonuncuyu yayınla
+Feature.Build.Action.QueueEdit,
+Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueSendNow,Şimdi gönder
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,Geri Yükle
 Feature.Build.Action.Resume,Sürdür
@@ -2761,6 +2764,8 @@ Feature.Build.Label.Private,
 Feature.Build.Label.Public,Herkese Açık
 Feature.Build.Label.PubliclyUnavailable,Herkese açık değil
 Feature.Build.Label.Published,
+Feature.Build.Label.QueueCount,{count} istem kuyrukta
+Feature.Build.Label.QueuePaused,Duraklatıldı
 Feature.Build.Label.Ready,Hazır
 Feature.Build.Label.RegionalPricing,Bölgesel fiyatlandırma
 Feature.Build.Label.ResetsDaily,Her gün sıfırlanır
@@ -2920,6 +2925,7 @@ Feature.Build.Message.FilesTrunatedSingular,1 dosya ekledik. Geri kalanını bir
 Feature.Build.Message.FilesTruncated,{count} dosya ekledik. Geri kalanını bir sonraki mesajında ekle.
 Feature.Build.Message.FinishedTitle,{TITLE} tamamlandı
 Feature.Build.Message.FriendsLoadFailed,Arkadaşlar yüklenemedi. Tekrar dene.
+Feature.Build.Message.FtuxHintSend,Daha fazla ayrıntı ekle veya hazır olduğunda gönder.
 Feature.Build.Message.GameNotCreated,Oyunun oluşturulmadı. Tekrar dene.
 Feature.Build.Message.GamePublishFailed,Oyunun yayınlanamadı. Tekrar dene.
 Feature.Build.Message.GameShared,Oyun paylaşıldı
@@ -3048,12 +3054,14 @@ Feature.Build.Title.PromoteGameFreePlural,{promotionCount} ücretsiz reklamın v
 Feature.Build.Title.PromoteGameFreeSingular,Ücretsiz bir reklamın var
 Feature.Build.Title.PromoteGamePaid,Daha fazla oyuncu seni bekliyor
 Feature.Build.Title.PushNotifications,Anlık bildirimler
+Feature.Build.Title.QueueTasks,Görevler
+Feature.Build.Title.QueueTasksPaused,Görevler (duraklatıldı)
 Feature.Build.Title.RestoreVersionConfirmation,{VERSION} geri yüklensin mi?
 Feature.Build.Title.RevertLastChange,Son değişiklik geri alınsın mı?
 Feature.Build.Title.StopBuild,Bu talep durdurulsun mu?
 Feature.Build.Title.Subscription,Abonelik
 Feature.Build.Title.SuggestedRating,Önerilen yaş sınırlaması: {displayName}
-Feature.Build.Title.Tasks,Görevler
+Feature.Build.Title.Tasks,
 Feature.Build.Title.TurnActivity,Etkinlik
 Feature.Build.Title.UseYourAdCredits,Reklam kredilerini kullan
 Feature.Build.Title.VersionHistory,Sürüm geçmişi
@@ -4890,6 +4898,7 @@ Feature.NotApproved.Label.AbuseType.BlockedContent,Engellenen İçerik
 Feature.NotApproved.Label.AbuseType.Bullying.Kids,Zorbalık
 Feature.NotApproved.Label.AbuseType.Bullying.Note.Kids,Etkinliğinde incitici sözler bulduk.
 Feature.NotApproved.Label.AbuseType.Chargeback,Ters İbraz
+Feature.NotApproved.Label.AbuseType.CheatAndExploits.V2,
 Feature.NotApproved.Label.AbuseType.CheatandExploits,Hile ve İstismar
 Feature.NotApproved.Label.AbuseType.ChildEndangerment,Çocuğun Tehlikeye Atılması
 Feature.NotApproved.Label.AbuseType.ChildEndangerment.V2,Çocuk İstismarı

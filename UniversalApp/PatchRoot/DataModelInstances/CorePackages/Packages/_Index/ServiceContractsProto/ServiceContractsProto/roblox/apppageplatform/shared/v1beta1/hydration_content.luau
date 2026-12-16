@@ -1,5 +1,5 @@
 ﻿local _ = require(script.Parent.Parent.Parent.Parent.Parent.proto)
-local Specs = script.specs
+local HydrationContent = script.Parent.Parent.Parent.Parent.Parent.specs.apppageplatform.shared.v1beta1.hydration_content
 
 return (require(script.Parent.Parent.Parent.Parent.Parent.proto.messageRuntime).module({}, require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry), {
 	badge_data = require(script.Parent.badge_data),
@@ -40,6 +40,6 @@ return (require(script.Parent.Parent.Parent.Parent.Parent.proto.messageRuntime).
 	user_library_saved_state_data = require(script.Parent.user_library_saved_state_data),
 	vote_data = require(script.Parent.vote_data)
 }, "roblox.apppageplatform.shared.v1beta1.", function()
-	-- upvalues: Specs (copy)
-	return require(Specs)
+	-- upvalues: HydrationContent (copy)
+	return require(HydrationContent)
 end))

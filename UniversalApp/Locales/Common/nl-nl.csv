@@ -2400,7 +2400,7 @@ Feature.Avatar.Title.SelectSet,Set selecteren
 Feature.Avatar.Title.SingleDeleteOutfit,'{outfitName}' verwijderen?
 Feature.Avatar.Title.TrendingItemWidget,Populaire items
 Feature.Avatar.Title.TrendingLooksWidget,Populaire stijlen
-Feature.Avatar.Title.TrendingSearchWidget,Populaire onderwerpen
+Feature.Avatar.Title.TrendingSearchWidget,De vibes van deze week
 Feature.Avatar.Title.UnsavedChanges,Niet-opgeslagen wijzigingen
 Feature.Avatar.Title.UpdateMakeupLook,Deze look bijwerken?
 Feature.Avatar.Title.YourTryOns,Je try-ons
@@ -2489,6 +2489,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Nieuwste publiceren
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,Hervatten
 Feature.Build.Action.QueueSendNow,Nu verzenden
 Feature.Build.Action.Reject,Afwijzen
 Feature.Build.Action.Restore,Herstellen
@@ -2952,7 +2953,11 @@ Feature.Build.Message.FilesTrunatedSingular,We hebben 1 bestand toegevoegd. Voeg
 Feature.Build.Message.FilesTruncated,We hebben {count} bestanden toegevoegd. Voeg de rest toe in je volgende bericht.
 Feature.Build.Message.FinishedTitle,{TITLE} voltooid
 Feature.Build.Message.FriendsLoadFailed,Kan je vrienden niet laden. Probeer het nog een keer.
+Feature.Build.Message.FtuxHintArtStyle,Hoe moet het eruitzien?
+Feature.Build.Message.FtuxHintCoreLoop,Wat doen spelers?
+Feature.Build.Message.FtuxHintGenre,Wat voor soort game wil je maken?
 Feature.Build.Message.FtuxHintSend,Voeg meer details toe of verstuur je idee wanneer je er klaar voor bent.
+Feature.Build.Message.FtuxHintWorld,Waar speelt het zich af?
 Feature.Build.Message.GameNotCreated,Je spel is niet gemaakt. Probeer het nog een keer.
 Feature.Build.Message.GamePublishFailed,Je spel kon niet worden gepubliceerd. Probeer het nog een keer.
 Feature.Build.Message.GameShared,Spel gedeeld

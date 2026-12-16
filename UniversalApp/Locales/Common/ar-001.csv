@@ -2443,6 +2443,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,نشر الإصدار الأحدث
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,إعادة التشغيل
 Feature.Build.Action.QueueSendNow,الإرسال الآن
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,استعادة

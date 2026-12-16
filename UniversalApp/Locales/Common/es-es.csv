@@ -2970,6 +2970,7 @@ Feature.Build.Message.FilesTrunatedSingular,Añadimos 1 archivo. Agrega los dem
 Feature.Build.Message.FilesTruncated,Agregamos {count} archivos. Agrega los demás en tu próximo mensaje.
 Feature.Build.Message.FinishedTitle,Finalizado {TITLE}
 Feature.Build.Message.FriendsLoadFailed,No se pudieron cargar las amistades. Inténtalo de nuevo.
+Feature.Build.Message.FtuxHintSend,Agrega más detalles o envíalo cuando tengas todo listo.
 Feature.Build.Message.GameNotCreated,Tu juego no fue creado. Inténtalo de nuevo.
 Feature.Build.Message.GamePublishFailed,No pudimos publicar tu juego. Inténtalo de nuevo.
 Feature.Build.Message.GameShared,Se compartió el juego
@@ -3099,6 +3100,7 @@ Feature.Build.Title.PromoteGameFreeSingular,Tienes un anuncio gratuito
 Feature.Build.Title.PromoteGamePaid,Hay más jugadores esperando
 Feature.Build.Title.PushNotifications,Notificaciones push
 Feature.Build.Title.QueueTasks,Tareas
+Feature.Build.Title.QueueTasksPaused,Tareas (en pausa)
 Feature.Build.Title.RestoreVersionConfirmation,¿Restaurar {VERSION}?
 Feature.Build.Title.RevertLastChange,¿Deshacer el último cambio?
 Feature.Build.Title.StopBuild,¿Quieres detener esta solicitud?

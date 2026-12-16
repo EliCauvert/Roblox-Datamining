@@ -1,5 +1,5 @@
 ﻿local _ = require(script.Parent.Parent.Parent.Parent.Parent.proto)
-local Specs = script.specs
+local BadgesSeeAll = script.Parent.Parent.Parent.Parent.Parent.specs.apppageplatform.badges.v1beta1.badges_see_all
 
 return (require(script.Parent.Parent.Parent.Parent.Parent.proto.messageRuntime).module({}, require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry), {
 	client_capabilities = require(script.Parent.Parent.Parent.shared.v1beta1.client_capabilities),
@@ -8,6 +8,6 @@ return (require(script.Parent.Parent.Parent.Parent.Parent.proto.messageRuntime).
 	page_entry = require(script.Parent.Parent.Parent.shared.v1beta1.page_entry),
 	page_entry_content = require(script.Parent.Parent.Parent.shared.v1beta1.page_entry_content)
 }, "roblox.apppageplatform.badges.v1beta1.", function()
-	-- upvalues: Specs (copy)
-	return require(Specs)
+	-- upvalues: BadgesSeeAll (copy)
+	return require(BadgesSeeAll)
 end))

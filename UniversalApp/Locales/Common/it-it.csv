@@ -2488,6 +2488,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Pubblica l'ultima
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,Riavvia
 Feature.Build.Action.QueueSendNow,Invia ora
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,
@@ -2951,6 +2952,7 @@ Feature.Build.Message.FilesTrunatedSingular,Abbiamo aggiunto 1 file. Includi gli
 Feature.Build.Message.FilesTruncated,Abbiamo aggiunto {count} file. Aggiungi gli altri nel tuo prossimo messaggio.
 Feature.Build.Message.FinishedTitle,{TITLE} terminato
 Feature.Build.Message.FriendsLoadFailed,Impossibile caricare gli amici. Riprova.
+Feature.Build.Message.FtuxHintSend,Aggiungi altri dettagli o invia quando è tutto pronto.
 Feature.Build.Message.GameNotCreated,Il tuo gioco non è stato creato. Riprova.
 Feature.Build.Message.GamePublishFailed,Non è stato possibile pubblicare il gioco. Riprova.
 Feature.Build.Message.GameShared,Gioco condiviso
@@ -3080,6 +3082,7 @@ Feature.Build.Title.PromoteGameFreeSingular,Hai un annuncio gratuito
 Feature.Build.Title.PromoteGamePaid,Altri giocatori ti aspettano
 Feature.Build.Title.PushNotifications,Notifiche push
 Feature.Build.Title.QueueTasks,Attività
+Feature.Build.Title.QueueTasksPaused,Attività (in pausa)
 Feature.Build.Title.RestoreVersionConfirmation,Ripristinare versione {VERSION}?
 Feature.Build.Title.RevertLastChange,Vuoi annullare l'ultima modifica?
 Feature.Build.Title.StopBuild,Vuoi interrompere questa richiesta?

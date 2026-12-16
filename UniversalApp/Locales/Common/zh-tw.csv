@@ -2968,6 +2968,7 @@ Feature.Build.Message.FilesTrunatedSingular,我們已新增 1 個檔案。請在
 Feature.Build.Message.FilesTruncated,我們已新增 {count} 個檔案。請在下一則訊息中新增其餘檔案。
 Feature.Build.Message.FinishedTitle,{TITLE}完成
 Feature.Build.Message.FriendsLoadFailed,無法載入好友，請再試一次。
+Feature.Build.Message.FtuxHintSend,新增更多詳細資訊，或在準備好後再傳送。
 Feature.Build.Message.GameNotCreated,無法建立遊戲，請再試一次。
 Feature.Build.Message.GamePublishFailed,無法發佈遊戲，請再試一次。
 Feature.Build.Message.GameShared,已分享遊戲
@@ -3097,6 +3098,7 @@ Feature.Build.Title.PromoteGameFreeSingular,你獲得了一則免費廣告
 Feature.Build.Title.PromoteGamePaid,更多玩家正在等著你
 Feature.Build.Title.PushNotifications,推播通知
 Feature.Build.Title.QueueTasks,任務
+Feature.Build.Title.QueueTasksPaused,任務（已暫停）
 Feature.Build.Title.RestoreVersionConfirmation,要還原 {VERSION} 嗎？
 Feature.Build.Title.RevertLastChange,是否要復原上次的變更？
 Feature.Build.Title.StopBuild,要停止這項請求嗎？

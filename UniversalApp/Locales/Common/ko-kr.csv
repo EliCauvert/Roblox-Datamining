@@ -2507,10 +2507,11 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,최신 게시
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,다시 시작
 Feature.Build.Action.QueueSendNow,지금 보내기
 Feature.Build.Action.Reject,거절
 Feature.Build.Action.Restore,복원
-Feature.Build.Action.Resume,다시 시작
+Feature.Build.Action.Resume,
 Feature.Build.Action.Retry,
 Feature.Build.Action.Revert,실행 취소
 Feature.Build.Action.Save,
@@ -2970,6 +2971,7 @@ Feature.Build.Message.FilesTrunatedSingular,파일 1개가 추가되었습니다
 Feature.Build.Message.FilesTruncated,파일 {count}개를 추가했습니다. 다음 메시지에 나머지 파일을 추가하세요.
 Feature.Build.Message.FinishedTitle,{TITLE} 완료
 Feature.Build.Message.FriendsLoadFailed,친구를 불러오지 못했습니다. 다시 시도해 보세요.
+Feature.Build.Message.FtuxHintSend,"자세한 내용을 더 추가하거나, 준비가 되면 전송하세요."
 Feature.Build.Message.GameNotCreated,게임이 만들어지지 않았습니다. 다시 시도하세요.
 Feature.Build.Message.GamePublishFailed,게임을 게시하지 못했습니다. 다시 시도하세요.
 Feature.Build.Message.GameShared,게임 공유됨
@@ -3099,6 +3101,7 @@ Feature.Build.Title.PromoteGameFreeSingular,무료 광고를 이용할 수 있�
 Feature.Build.Title.PromoteGamePaid,더 많은 플레이어가 기다리고 있어요
 Feature.Build.Title.PushNotifications,푸시 알림
 Feature.Build.Title.QueueTasks,작업
+Feature.Build.Title.QueueTasksPaused,작업(일시 중지됨)
 Feature.Build.Title.RestoreVersionConfirmation,{VERSION} 버전을 복원하시겠어요?
 Feature.Build.Title.RevertLastChange,마지막 변경 사항을 실행 취소하시겠어요?
 Feature.Build.Title.StopBuild,이 요청을 중단하시겠어요?
