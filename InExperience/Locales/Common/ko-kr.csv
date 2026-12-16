@@ -1190,10 +1190,14 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,설명
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
+CoreScripts.PublishAssetPrompt.Description.CreationError,오류로 인해 작품을 생성할 수 없습니다. 오류 보고가 이 체험의 개발자에게 전송되었습니다.
+CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,구매 기간이 만료되었습니다. 다시 시도하세요.
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,이 체험이 내 아바타 아이템을 규정 준수 확인을 위해 제출하고 내 작품에 업로드하는 데 동의합니다.
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,이 체험이 내 감정 표현을 규정 준수 확인을 제출하고 내 작품에 업로드하는 데 동의합니다.
 CoreScripts.PublishAssetPrompt.DisclaimerImage,이 체험이 내 이미지를 규정 준수 팀에 제출하고 내 작품에 업로드하는 데 동의합니다. 이미지 개인정보 설정이 '공개 사용'으로 설정됩니다. 모든 크리에이터가 아무 게임에서나 사용할 수 있습니다.
 CoreScripts.PublishAssetPrompt.DisclaimerModel,"만들어진 아이템은 검토를 거치게 되며, 커뮤니티 규정을 준수하지 않아서 거부된 아이템에 대해서는 환불을 받지 못할 수 있습니다."
+CoreScripts.PublishAssetPrompt.Heading.CreationError,
+CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,생성 시간 초과
 CoreScripts.PublishAssetPrompt.InvalidDescription,유효하지 않은 설명
 CoreScripts.PublishAssetPrompt.InvalidName,유효하지 않은 이름
 CoreScripts.PublishAssetPrompt.Name,이름
@@ -2225,10 +2229,11 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,최신 게시
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,다시 시작
 Feature.Build.Action.QueueSendNow,지금 보내기
 Feature.Build.Action.Reject,거절
 Feature.Build.Action.Restore,복원
-Feature.Build.Action.Resume,다시 시작
+Feature.Build.Action.Resume,
 Feature.Build.Action.Retry,
 Feature.Build.Action.Revert,실행 취소
 Feature.Build.Action.Save,
@@ -2688,6 +2693,7 @@ Feature.Build.Message.FilesTrunatedSingular,파일 1개가 추가되었습니다
 Feature.Build.Message.FilesTruncated,파일 {count}개를 추가했습니다. 다음 메시지에 나머지 파일을 추가하세요.
 Feature.Build.Message.FinishedTitle,{TITLE} 완료
 Feature.Build.Message.FriendsLoadFailed,친구를 불러오지 못했습니다. 다시 시도해 보세요.
+Feature.Build.Message.FtuxHintSend,"자세한 내용을 더 추가하거나, 준비가 되면 전송하세요."
 Feature.Build.Message.GameNotCreated,게임이 만들어지지 않았습니다. 다시 시도하세요.
 Feature.Build.Message.GamePublishFailed,게임을 게시하지 못했습니다. 다시 시도하세요.
 Feature.Build.Message.GameShared,게임 공유됨
@@ -2817,6 +2823,7 @@ Feature.Build.Title.PromoteGameFreeSingular,무료 광고를 이용할 수 있�
 Feature.Build.Title.PromoteGamePaid,더 많은 플레이어가 기다리고 있어요
 Feature.Build.Title.PushNotifications,푸시 알림
 Feature.Build.Title.QueueTasks,작업
+Feature.Build.Title.QueueTasksPaused,작업(일시 중지됨)
 Feature.Build.Title.RestoreVersionConfirmation,{VERSION} 버전을 복원하시겠어요?
 Feature.Build.Title.RevertLastChange,마지막 변경 사항을 실행 취소하시겠어요?
 Feature.Build.Title.StopBuild,이 요청을 중단하시겠어요?
@@ -4629,7 +4636,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,강조 표시 모드를 사용해 신고
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,오류: 최대 5개의 동그라미만 가능
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,전체 체험을 신고하려면 '다음'을 선택하세요.
+Feature.ReportAbuse.Label.CantSelectSubtitle,전체 체험을 신고하려면 '계속'을 선택하세요.
 Feature.ReportAbuse.Label.CantSelectTitle,원하는 부분을 강조 표시할 수 없나요?
 Feature.ReportAbuse.Label.CategoryBullyingV2,"따돌림, 괴롭힘, 차별"
 Feature.ReportAbuse.Label.CategoryContent,"부적절한 콘텐츠: 플레이스, 이미지, 모델"
@@ -5207,7 +5214,7 @@ Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,이 게임에서는 더 이상 무료 비공개 서버를 추가할 수 없습니다.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,더 이상 무료 비공개 서버를 활성화할 수 없습니다. 먼저 다른 서버를 비활성화하세요.
 Feature.VerificationUpsell.Action.AddPhone,휴대폰 번호 추가
-Feature.VerificationUpsell.Action.AddPhoneNumber,
+Feature.VerificationUpsell.Action.AddPhoneNumber,전화번호 추가
 Feature.VerificationUpsell.Action.AddPhoneVoice,음성 채팅을 위해 휴대폰 번호 추가
 Feature.VerificationUpsell.Action.ChangePhoneNumber,휴대폰 번호 변경
 Feature.VerificationUpsell.Action.CodeResent,코드 전송 완료

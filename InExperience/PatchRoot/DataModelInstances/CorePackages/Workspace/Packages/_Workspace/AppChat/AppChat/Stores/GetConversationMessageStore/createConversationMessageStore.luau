@@ -3,7 +3,6 @@ local Parent = AppChat.Parent
 local CryoModule = require(Parent.Cryo)
 local CreateProxyFunction = require(Parent.SignalsExperimental).createProxy
 local _ = require(AppChat.MessageData.Types)
-local SignalsMigrationConfigModule = require(AppChat.Flags.SignalsMigrationConfig)
 local FFlagAppChatParseMessageTimestampsOnceModule = require(AppChat.Flags.FFlagAppChatParseMessageTimestampsOnce)
 local ParseIsoDateUnixMillisModule = require(AppChat.Utils.parseIsoDateUnixMillis)
 
@@ -41,7 +40,7 @@ local function withCreatedAtUnixMillis(JoinResult, p1)
 end
 
 return function()
-	-- upvalues: CreateProxyFunction (copy), SignalsMigrationConfigModule (copy), keepSendingMessageStableKey (copy), FFlagAppChatParseMessageTimestampsOnceModule (copy), withCreatedAtUnixMillis (copy), CryoModule (copy)
+	-- upvalues: CreateProxyFunction (copy), keepSendingMessageStableKey (copy), FFlagAppChatParseMessageTimestampsOnceModule (copy), withCreatedAtUnixMillis (copy), CryoModule (copy)
 	local Proxy = CreateProxyFunction({})
 	
 	return {
@@ -51,15 +50,14 @@ return function()
 			return Proxy(p2)[p1]
 		end,
 		upsertMessages = function(List)
-			-- upvalues: SignalsMigrationConfigModule (upval), keepSendingMessageStableKey (upval), Proxy (copy), FFlagAppChatParseMessageTimestampsOnceModule (upval), withCreatedAtUnixMillis (upval)
+			-- upvalues: keepSendingMessageStableKey (upval), Proxy (copy), FFlagAppChatParseMessageTimestampsOnceModule (upval), withCreatedAtUnixMillis (upval)
 			for i, value in List do
-				if SignalsMigrationConfigModule.shouldUseViewRecyclerMessageList then
-					value = keepSendingMessageStableKey(Proxy[i], value)
-				end
+				local KeepSendingMessageStableKeyResult = keepSendingMessageStableKey(Proxy[i], value)
+				
 				if FFlagAppChatParseMessageTimestampsOnceModule then
-					value = withCreatedAtUnixMillis(value, Proxy[i])
+					KeepSendingMessageStableKeyResult = withCreatedAtUnixMillis(KeepSendingMessageStableKeyResult, Proxy[i])
 				end
-				Proxy[i] = value
+				Proxy[i] = KeepSendingMessageStableKeyResult
 			end
 		end,
 		updateMessage = function(Key, p1)

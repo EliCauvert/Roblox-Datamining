@@ -25,15 +25,6 @@ local ContextActionService = game:GetService("ContextActionService")
 local LocalizationService = game:GetService("LocalizationService")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local _ = require(script.Parent.Types)
-local _ = require(ProgressLoading.RatingDisplay.RatingDisplayTypes)
-
-local function _(p1)
-	local Current = if p1 then p1.current else nil
-	
-	if Current then
-		Current.controller.abort()
-	end
-end
 
 return function(p1)
 	-- upvalues: v1 (copy), UseExperienceLoadingLifecycleModule (copy), FFlagLoadingScreenRatingBadge (copy), UseDeferredLoadingLifecycleModule (copy), UserGameSettings (copy), ReactModule (copy), FFlagTiltLoadingScreenConsoleHints (copy), UsePreferredInputFunction (copy), ResponsiveModule (copy), GetBuilderIconForKeycodeFunction (copy), UseDeviceInsetsFunction (copy), InExperienceLocalesModule (copy), LocalizationService (copy), FFlagTiltLoadingScreenDismissOnLoaded (copy), IsPioneerLaunchFunction (copy), ContextActionService (copy), FFlagTiltLoadingScreenDelayCancelButtonModule (copy), FIntTiltLoadingScreenCancelButtonDelaySecondsModule (copy), FFlagIncreaseLoadingScreenOrder (copy), ConstantsModule (copy), FoundationModule (copy), LocalizationModule (copy), TiltLoadingScreenContentModule (copy), FFlagTiltLoadingScreenEnterExitHold (copy)
@@ -46,11 +37,6 @@ return function(p1)
 	local ReducedMotion = UserGameSettings.ReducedMotion
 	local UseRefResult = ReactModule.useRef(p1.onCancel)
 	UseRefResult.current = if HasDeferredJoin then UseDeferredLoadingLifecycleModuleResult2 else p1.onCancel
-	local UseRefResult1 = if FFlagLoadingScreenRatingBadge then ReactModule.useRef(p1.ratingDisplay) else nil
-	
-	if UseRefResult1 then
-		UseRefResult1.current = p1.ratingDisplay
-	end
 	local UsePreferredInputResult = if FFlagTiltLoadingScreenConsoleHints then UsePreferredInputFunction() else nil
 	local IsUsePreferredInputResultMatch: boolean = FFlagTiltLoadingScreenConsoleHints and UsePreferredInputResult == ResponsiveModule.Input.Directional
 	local BuilderIconForKeycode = if IsUsePreferredInputResultMatch then GetBuilderIconForKeycodeFunction(Enum.KeyCode.ButtonB) else nil
@@ -61,13 +47,13 @@ return function(p1)
 	end, {})
 	local NoFFlagTiltLoadingScreenDismissOnLoaded = not FFlagTiltLoadingScreenDismissOnLoaded or UseExperienceLoadingLifecycleModuleResult.isVisible
 	ReactModule.useEffect(function()
-		-- upvalues: NoFFlagTiltLoadingScreenDismissOnLoaded (ref), IsPioneerLaunchFunction (upval), p1 (copy), ContextActionService (upval), FFlagLoadingScreenRatingBadge (upval), UseRefResult1 (copy), UseRefResult (copy)
+		-- upvalues: NoFFlagTiltLoadingScreenDismissOnLoaded (ref), IsPioneerLaunchFunction (upval), p1 (copy), ContextActionService (upval), UseRefResult (copy)
 		if not NoFFlagTiltLoadingScreenDismissOnLoaded then return end
 		if IsPioneerLaunchFunction() then return end
 		local ContextActionService1 = p1.contextActionService or ContextActionService
 		local Flag = false
 		ContextActionService1:BindCoreAction("CancelGameLoad", function(_, UserInputState)
-			-- upvalues: Flag (ref), FFlagLoadingScreenRatingBadge (upval), UseRefResult1 (upval), UseRefResult (upval)
+			-- upvalues: Flag (ref), UseRefResult (upval)
 			if UserInputState == Enum.UserInputState.Begin then
 				Flag = true
 				
@@ -76,13 +62,6 @@ return function(p1)
 			if UserInputState == Enum.UserInputState.End and Flag then
 				Flag = false
 				
-				if FFlagLoadingScreenRatingBadge then
-					local Current = if UseRefResult1 then UseRefResult1.current else nil
-					
-					if Current then
-						Current.controller.abort()
-					end
-				end
 				if UseRefResult.current then
 					UseRefResult.current(false, true)
 				end
@@ -117,14 +96,7 @@ return function(p1)
 		return { reducedMotion = ReducedMotion }
 	end, { ReducedMotion })
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: FFlagLoadingScreenRatingBadge (upval), UseRefResult1 (copy), UseRefResult (copy)
-		if FFlagLoadingScreenRatingBadge then
-			local Current = if UseRefResult1 then UseRefResult1.current else nil
-			
-			if Current then
-				Current.controller.abort()
-			end
-		end
+		-- upvalues: UseRefResult (copy)
 		if UseRefResult.current then
 			UseRefResult.current(true)
 		end

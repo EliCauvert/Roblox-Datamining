@@ -2,8 +2,6 @@
 local _ = require(Parent.AvatarExperienceModel)
 local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
 local _ = require(Parent.UnifiedEventEnums)
-local FFlagAXDeferWidgetLoadedUntilMarketplaceEntered = AvatarExperienceFlagsModule.FFlagAXDeferWidgetLoadedUntilMarketplaceEntered
-local FFlagAXLimitWidgetLoadedItemCount = AvatarExperienceFlagsModule.FFlagAXLimitWidgetLoadedItemCount
 local FIntAXWidgetLoadedItemCountLimit = AvatarExperienceFlagsModule.FIntAXWidgetLoadedItemCountLimit
 local FFlagAXUnifiedEventCounters = AvatarExperienceFlagsModule.FFlagAXUnifiedEventCounters
 local UnifiedEventLogEnumsModule = require(script.Parent.UnifiedEventLogEnums)
@@ -12,18 +10,16 @@ local GetUnifiedDeferredEventStoreModule = require(script.Parent.Store.getUnifie
 local WIDGETLOADED = UnifiedEventLogEnumsModule.MarketplaceUnifiedAction.WIDGET_LOADED
 
 local function logWidgetLoaded(List, RequestId, Callback)
-	-- upvalues: FFlagAXDeferWidgetLoadedUntilMarketplaceEntered (copy), GetUnifiedDeferredEventStoreModule (copy), WIDGETLOADED (copy), logWidgetLoaded (copy), FFlagAXUnifiedEventCounters (copy), FFlagAXLimitWidgetLoadedItemCount (copy), FIntAXWidgetLoadedItemCountLimit (copy), SendUnifiedEventLogModule (copy), UnifiedEventLogEnumsModule (copy)
-	if FFlagAXDeferWidgetLoadedUntilMarketplaceEntered then
-		local UnifiedDeferredEventStoreModule = GetUnifiedDeferredEventStoreModule(false)
+	-- upvalues: GetUnifiedDeferredEventStoreModule (copy), WIDGETLOADED (copy), logWidgetLoaded (copy), FFlagAXUnifiedEventCounters (copy), FIntAXWidgetLoadedItemCountLimit (copy), SendUnifiedEventLogModule (copy), UnifiedEventLogEnumsModule (copy)
+	local UnifiedDeferredEventStoreModule = GetUnifiedDeferredEventStoreModule(false)
+	
+	if not UnifiedDeferredEventStoreModule.isEntered(false) then
+		UnifiedDeferredEventStoreModule.enqueue(WIDGETLOADED, function()
+			-- upvalues: logWidgetLoaded (upval), List (copy), RequestId (copy), FFlagAXUnifiedEventCounters (upval), Callback (copy)
+			logWidgetLoaded(List, RequestId, if FFlagAXUnifiedEventCounters then Callback else nil)
+		end)
 		
-		if not UnifiedDeferredEventStoreModule.isEntered(false) then
-			UnifiedDeferredEventStoreModule.enqueue(WIDGETLOADED, function()
-				-- upvalues: logWidgetLoaded (upval), List (copy), RequestId (copy), FFlagAXUnifiedEventCounters (upval), Callback (copy)
-				logWidgetLoaded(List, RequestId, if FFlagAXUnifiedEventCounters then Callback else nil)
-			end)
-			
-			return
-		end
+		return
 	end
 	local CallbackResult = if FFlagAXUnifiedEventCounters and Callback ~= nil then Callback() else nil
 	for GridPositionRow, value in List do
@@ -33,7 +29,7 @@ local function logWidgetLoaded(List, RequestId, Callback)
 		
 		if value.content then
 			for _, value1 in value.content do
-				if FFlagAXLimitWidgetLoadedItemCount and FIntAXWidgetLoadedItemCountLimit <= #List3 then break end
+				if FIntAXWidgetLoadedItemCountLimit <= #List3 then break end
 				if value1.type == "Asset" then
 					table.insert(List1, value1.id)
 				elseif value1.type == "Bundle" then

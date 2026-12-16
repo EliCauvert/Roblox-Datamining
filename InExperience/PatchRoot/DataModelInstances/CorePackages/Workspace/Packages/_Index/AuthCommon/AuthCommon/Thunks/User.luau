@@ -4,12 +4,16 @@ local Players = game:GetService("Players")
 local HttpService = game:GetService("HttpService")
 local AuthLocalStorageKeysModule = require(AuthCommon.Enums.AuthLocalStorageKeys)
 local Logger = require(AuthCommon.Parent.Loggers).Logger
+local FFlagUserNormalizeMissingCountryCodeModule = require(AuthCommon.Flags.FFlagUserNormalizeMissingCountryCode)
 local HasRobloxSubscriptionStorageKeyEngineFeature = game:GetEngineFeature("HasRobloxSubscriptionStorageKey")
 local UserModule = {}
 UserModule.__index = UserModule
 
-function UserModule.new(UserId, Username, Number, IsAgeBracketMatch, CountryCode, DisplayName, IsHasRobloxSubscription)
-	-- upvalues: UserModule (copy)
+function UserModule.new(UserId, Username, Number, IsAgeBracketMatch, CountryCode: string, DisplayName, IsHasRobloxSubscription)
+	-- upvalues: FFlagUserNormalizeMissingCountryCodeModule (copy), UserModule (copy)
+	if FFlagUserNormalizeMissingCountryCodeModule and CountryCode == nil then
+		CountryCode = ""
+	end
 	local config = {
 		userId = UserId,
 		username = Username,
@@ -35,7 +39,7 @@ function UserModule:fromUserInfoRequest()
 end
 
 function UserModule.fromLocalStorage()
-	-- upvalues: HasRobloxSubscriptionStorageKeyEngineFeature (copy), AppStorageService (copy), AuthLocalStorageKeysModule (copy), Logger (copy), UserModule (copy)
+	-- upvalues: HasRobloxSubscriptionStorageKeyEngineFeature (copy), AppStorageService (copy), AuthLocalStorageKeysModule (copy), Logger (copy), FFlagUserNormalizeMissingCountryCodeModule (copy), UserModule (copy)
 	local IsTrue: boolean? = nil
 	
 	if HasRobloxSubscriptionStorageKeyEngineFeature then
@@ -50,7 +54,13 @@ function UserModule.fromLocalStorage()
 			Logger:warning("Failed to read HasRobloxSubscription from local storage: {}", (tostring(Result)))
 		end
 	end
-	return UserModule.new(tonumber(AppStorageService:GetItem(AuthLocalStorageKeysModule.UserId)) or -1, AppStorageService:GetItem(AuthLocalStorageKeysModule.Username), tonumber(AppStorageService:GetItem(AuthLocalStorageKeysModule.Membership)) or 0, AppStorageService:GetItem(AuthLocalStorageKeysModule.IsUnder13) == "true", AppStorageService:GetItem(AuthLocalStorageKeysModule.CountryCode) or nil, AppStorageService:GetItem(AuthLocalStorageKeysModule.DisplayName) or nil, IsTrue)
+	local Item = AppStorageService:GetItem(AuthLocalStorageKeysModule.CountryCode) or nil
+	
+	if FFlagUserNormalizeMissingCountryCodeModule and Item == "nil" then
+		Item = ""
+		AppStorageService:SetItem(AuthLocalStorageKeysModule.CountryCode, "")
+	end
+	return UserModule.new(tonumber(AppStorageService:GetItem(AuthLocalStorageKeysModule.UserId)) or -1, AppStorageService:GetItem(AuthLocalStorageKeysModule.Username), tonumber(AppStorageService:GetItem(AuthLocalStorageKeysModule.Membership)) or 0, AppStorageService:GetItem(AuthLocalStorageKeysModule.IsUnder13) == "true", Item, AppStorageService:GetItem(AuthLocalStorageKeysModule.DisplayName) or nil, IsTrue)
 end
 
 function UserModule.clearLocalStorage()
@@ -87,14 +97,19 @@ function UserModule:setToLocalPlayer()
 end
 
 function UserModule:setToLocalStorage()
-	-- upvalues: AppStorageService (copy), AuthLocalStorageKeysModule (copy), HasRobloxSubscriptionStorageKeyEngineFeature (copy), Logger (copy)
+	-- upvalues: AppStorageService (copy), AuthLocalStorageKeysModule (copy), FFlagUserNormalizeMissingCountryCodeModule (copy), HasRobloxSubscriptionStorageKeyEngineFeature (copy), Logger (copy)
 	AppStorageService:SetItem(AuthLocalStorageKeysModule.UserId, (tostring(self.userId)))
 	AppStorageService:SetItem(AuthLocalStorageKeysModule.Username, self.username)
 	AppStorageService:SetItem(AuthLocalStorageKeysModule.Membership, (tostring(self.membershipType)))
 	AppStorageService:SetItem(AuthLocalStorageKeysModule.IsUnder13, (tostring(self.isUnder13)))
-	AppStorageService:SetItem(AuthLocalStorageKeysModule.DisplayName, (tostring(self.displayName)))
-	AppStorageService:SetItem(AuthLocalStorageKeysModule.CountryCode, (tostring(self.countryCode)))
 	
+	if FFlagUserNormalizeMissingCountryCodeModule then
+		AppStorageService:SetItem(AuthLocalStorageKeysModule.DisplayName, self.displayName or "")
+		AppStorageService:SetItem(AuthLocalStorageKeysModule.CountryCode, self.countryCode or "")
+	else
+		AppStorageService:SetItem(AuthLocalStorageKeysModule.DisplayName, (tostring(self.displayName)))
+		AppStorageService:SetItem(AuthLocalStorageKeysModule.CountryCode, (tostring(self.countryCode)))
+	end
 	if HasRobloxSubscriptionStorageKeyEngineFeature then
 		local Success, Result = pcall(function()
 			-- upvalues: AppStorageService (upval), AuthLocalStorageKeysModule (upval), self (copy)

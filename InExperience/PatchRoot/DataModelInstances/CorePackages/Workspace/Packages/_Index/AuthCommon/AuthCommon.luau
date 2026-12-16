@@ -20,6 +20,8 @@ return {
 	Stores = require(script.Stores),
 	DesignTokenMappers = require(script.DesignTokenMappers),
 	Flags = {
-		FFlagEnableCrossDeviceApproverDialog = require(script.Flags.FFlagEnableCrossDeviceApproverDialog)
+		FFlagEnableCrossDeviceApproverDialog = require(script.Flags.FFlagEnableCrossDeviceApproverDialog),
+		FFlagCrossDeviceLoginRejectEmptyResponse = require(script.Flags.FFlagCrossDeviceLoginRejectEmptyResponse),
+		FFlagEnableDeferredSignupAccountCreation = require(script.Flags.FFlagEnableDeferredSignupAccountCreation)
 	}
 }

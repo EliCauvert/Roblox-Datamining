@@ -1174,10 +1174,14 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,描述
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
+CoreScripts.PublishAssetPrompt.Description.CreationError,由于发生错误，你的作品未能创建。已向此体验的开发者发送报告。
+CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,你的购买时限已过。请重试。
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,我同意，此体验将提交我的虚拟形象道具至审核团队，并上传至我的作品。
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,我同意，此体验将提交我的表情动作至审核团队，并上传至我的作品。
 CoreScripts.PublishAssetPrompt.DisclaimerImage,我同意此体验将我的图片提交审核，并上传至“我的作品”。图片的隐私设置将设为“开放使用”。任何创作者或游戏都可以使用该图片。
 CoreScripts.PublishAssetPrompt.DisclaimerModel,创作的道具需通过审阅，如果道具因不符合社区准则而被拒，你可能无法获得退款。
+CoreScripts.PublishAssetPrompt.Heading.CreationError,出错了
+CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,创建超时
 CoreScripts.PublishAssetPrompt.InvalidDescription,无效描述
 CoreScripts.PublishAssetPrompt.InvalidName,无效名称
 CoreScripts.PublishAssetPrompt.Name,名称
@@ -2779,7 +2783,7 @@ Feature.Build.Title.FreeUsageReached,已达到免费 Build 使用额度上限
 Feature.Build.Title.FriendsOnlyPlay,只有好友可以游玩
 Feature.Build.Title.GameCreationDone,游戏创建已完成
 Feature.Build.Title.GamePass,游戏通行证
-Feature.Build.Title.GenericError,出错了
+Feature.Build.Title.GenericError,
 Feature.Build.Title.GetUsers,广告
 Feature.Build.Title.InsufficientRobuxForModel,你的 Robux 不足
 Feature.Build.Title.ManagedPricingAcknowledgement,是否开启托管定价？

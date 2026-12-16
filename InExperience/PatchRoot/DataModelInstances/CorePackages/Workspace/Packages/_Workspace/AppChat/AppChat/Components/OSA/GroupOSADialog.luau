@@ -53,7 +53,6 @@ local SquadExternalContractContext = require(Parent.SquadsCore.SquadExternalCont
 local SquadPromptType = require(Parent.SquadsCore.Enums).SquadPromptType
 local ShouldShowU13ChatOptInForConversationModule = require(AppChat.Utils.shouldShowU13ChatOptInForConversation)
 local FFlagAppChatEnableU13ChatOptIn = require(Parent.SharedFlags).FFlagAppChatEnableU13ChatOptIn
-local FFlagFriendsChatEnableConversationConsent = require(Parent.SharedFlags).FFlagFriendsChatEnableConversationConsent
 local FFlagAppChatUseUserProfileHydrationModule = require(AppChat.Flags.FFlagAppChatUseUserProfileHydration)
 local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
 local FFlagAppChatUseSignalsForParticipantMetadataModule = require(AppChat.Flags.FFlagAppChatUseSignalsForParticipantMetadata)
@@ -85,7 +84,7 @@ local function _(p1, p2)
 end
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config1 (copy), FFlagAppChatEnableU13ChatOptIn (copy), OsaContextCard (copy), UseDispatchFunction (copy), UseStoreFunction (copy), UseLocalUserIdFunction (copy), UseTokensFunction (copy), UseAppPolicyModule (copy), ReactModule (copy), IsPlaceIdAbove (copy), LinkBehavior (copy), UseEffectFunction (copy), UseTelemetryModule (copy), AppTelemetryLayerModule (copy), ConversationListOverlayTelemetryModule (copy), SquadExternalContractContext (copy), UseGetConversationFromIdModule (copy), config (copy), ShouldShowU13ChatOptInForConversationModule (copy), ConstantsModule (copy), FFlagFriendsChatEnableConversationConsent (copy), APIFunction (copy), NewResult (copy), FFlagAppChatUseSignalsForConversationsModule (copy), GetConversationStoreModule (copy), ReceivedConversationModule (copy), ConversationRoduxSeedModule (copy), FFlagAppChatUseSignalsForParticipantMetadataModule (copy), UseParticipantMetadataModule (copy), UseSelectorFunction (copy), GetDeepValue2Module (copy), AppChatNetworkingModule (copy), FFlagAppChatUseUserProfileHydrationModule (copy), UseProfileNameModule (copy), UseUserProfilesFetchFunction (copy), UserProfilesModule (copy), _DateTime (copy), DataStatus (copy), GetCombinedNameFromIdFunction (copy), ConversationModule (copy), UseLocalizationFunction (copy), AppChatGroupOsaViewDetailsUrl (copy), UserRow (copy), FoundationModule (copy), BadgeVariant (copy), ModalTelemetryModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), UseDefaultFocusBehaviorFunction (copy), UseLastInputFunction (copy), ResponsiveModule (copy), SquadPromptType (copy), UseRecordModalSequenceResponseForConversationModule (copy), Accept (copy), ConversationListOverlay (copy), APIFunction1 (copy), Skeleton (copy), Radius (copy), Dialog (copy), Renderer (copy), Orientation (copy), ButtonVariant (copy)
+	-- upvalues: CryoModule (copy), config1 (copy), FFlagAppChatEnableU13ChatOptIn (copy), OsaContextCard (copy), UseDispatchFunction (copy), UseStoreFunction (copy), UseLocalUserIdFunction (copy), UseTokensFunction (copy), UseAppPolicyModule (copy), ReactModule (copy), IsPlaceIdAbove (copy), LinkBehavior (copy), UseEffectFunction (copy), UseTelemetryModule (copy), AppTelemetryLayerModule (copy), ConversationListOverlayTelemetryModule (copy), SquadExternalContractContext (copy), UseGetConversationFromIdModule (copy), config (copy), ShouldShowU13ChatOptInForConversationModule (copy), ConstantsModule (copy), FFlagAppChatUseSignalsForConversationsModule (copy), GetConversationStoreModule (copy), ReceivedConversationModule (copy), ConversationRoduxSeedModule (copy), APIFunction (copy), NewResult (copy), FFlagAppChatUseSignalsForParticipantMetadataModule (copy), UseParticipantMetadataModule (copy), UseSelectorFunction (copy), GetDeepValue2Module (copy), AppChatNetworkingModule (copy), FFlagAppChatUseUserProfileHydrationModule (copy), UseProfileNameModule (copy), UseUserProfilesFetchFunction (copy), UserProfilesModule (copy), _DateTime (copy), DataStatus (copy), GetCombinedNameFromIdFunction (copy), ConversationModule (copy), UseLocalizationFunction (copy), AppChatGroupOsaViewDetailsUrl (copy), UserRow (copy), FoundationModule (copy), BadgeVariant (copy), ModalTelemetryModule (copy), FocusNavigationEventNameEnum (copy), InputHandlersModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), EventMap (copy), UseDefaultFocusBehaviorFunction (copy), UseLastInputFunction (copy), ResponsiveModule (copy), SquadPromptType (copy), UseRecordModalSequenceResponseForConversationModule (copy), Accept (copy), ConversationListOverlay (copy), APIFunction1 (copy), Skeleton (copy), Radius (copy), Dialog (copy), Renderer (copy), Orientation (copy), ButtonVariant (copy)
 	local UnionResult = CryoModule.Dictionary.union(config1, p1)
 	local ModalVariant = if FFlagAppChatEnableU13ChatOptIn then UnionResult.modalVariant else OsaContextCard
 	local UseDispatchResult = UseDispatchFunction()
@@ -135,17 +134,8 @@ return function(p1)
 		ModalVariant = if ModalVariant1 then ModalVariant1 elseif ShouldShowU13ChatOptInForConversationModule(UseGetConversationFromIdModuleResult1) then ConstantsModule.OptInVariant.ChatOptInInfoCard else OsaContextCard
 	end
 	UseEffectFunction(function()
-		-- upvalues: UnionResult (copy), UseGetConversationFromIdModuleResult (copy), FFlagFriendsChatEnableConversationConsent (upval), UseDispatchResult (copy), APIFunction (upval), NewResult (upval), FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), ReceivedConversationModule (upval), ConversationRoduxSeedModule (upval)
+		-- upvalues: UnionResult (copy), UseGetConversationFromIdModuleResult (copy), FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), UseDispatchResult (copy), ReceivedConversationModule (upval), ConversationRoduxSeedModule (upval), APIFunction (upval), NewResult (upval)
 		if not UnionResult.conversationId or UseGetConversationFromIdModuleResult then return end
-		if not FFlagFriendsChatEnableConversationConsent then
-			UseDispatchResult(APIFunction(UnionResult.conversationId)):catch(function(Err)
-				-- upvalues: NewResult (upval), UnionResult (upval)
-				NewResult:warning("Error fetching conversation in GroupOSADialog: " .. tostring(Err))
-				UnionResult.onClose()
-			end)
-			
-			return
-		end
 		local Conversation = nil
 		
 		if not FFlagAppChatUseSignalsForConversationsModule then

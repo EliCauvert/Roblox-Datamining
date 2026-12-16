@@ -47,7 +47,6 @@ local GetFFlagIsSquadEnabledFunction = SharedFlagsModule.GetFFlagIsSquadEnabled
 local FFlagAppIaScrollAway = SharedFlagsModule.FFlagAppIaScrollAway
 local FFlagAppIaScrollAwayFixSocial = SharedFlagsModule.FFlagAppIaScrollAwayFixSocial
 local FFlagEnablePartyVoiceChangersInLua = SharedFlagsModule.FFlagEnablePartyVoiceChangersInLua
-local FFlagAppChatDisableAbsorbInputSelectableModule = require(AppChat.Flags.FFlagAppChatDisableAbsorbInputSelectable)
 local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 
@@ -394,6 +393,6 @@ if FFlagEnablePartyVoiceChangersInLua then
 	})
 end
 return RoactNavigationModule.createRobloxStackNavigator(List, {
-	defaultNavigationOptions = if FFlagAppChatDisableAbsorbInputSelectableModule then { absorbInputSelectable = false } else nil,
+	defaultNavigationOptions = { absorbInputSelectable = false },
 	mode = RoactNavigationModule.StackPresentationStyle.Overlay
 })

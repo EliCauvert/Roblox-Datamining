@@ -9,7 +9,6 @@ local ChatDetailsScreenModule = require(AppChat.Components.ChatDetails.ChatDetai
 local SquadInviteFriendsScreenModule = require(AppChat.Components.Squads.SquadInviteFriendsScreen)
 local SquadLobbyScreenModule = require(AppChat.Components.Squads.SquadLobbyScreen)
 local GetFFlagIsSquadEnabledFunction = require(Parent.SharedFlags).GetFFlagIsSquadEnabled
-local FFlagAppChatDisableAbsorbInputSelectableModule = require(AppChat.Flags.FFlagAppChatDisableAbsorbInputSelectable)
 
 local function instantTransitionConfig()
 	return {
@@ -18,7 +17,7 @@ local function instantTransitionConfig()
 end
 
 return function(p1, p2)
-	-- upvalues: EnumScreensModule (copy), ChatConversationScreenModule (copy), CryoModule (copy), AutoFocusNavigationModule (copy), ChatDetailsScreenModule (copy), GetFFlagIsSquadEnabledFunction (copy), SquadLobbyScreenModule (copy), SquadInviteFriendsScreenModule (copy), FFlagAppChatDisableAbsorbInputSelectableModule (copy), RoactNavigationModule (copy), instantTransitionConfig (copy)
+	-- upvalues: EnumScreensModule (copy), ChatConversationScreenModule (copy), CryoModule (copy), AutoFocusNavigationModule (copy), ChatDetailsScreenModule (copy), GetFFlagIsSquadEnabledFunction (copy), SquadLobbyScreenModule (copy), SquadInviteFriendsScreenModule (copy), RoactNavigationModule (copy), instantTransitionConfig (copy)
 	local List = {
 		{
 			[EnumScreensModule.ChatConversation] = {
@@ -53,13 +52,8 @@ return function(p1, p2)
 			}
 		})
 	end
-	local DefaultNavigationOptions = { tabBarVisible = true }
-	
-	if FFlagAppChatDisableAbsorbInputSelectableModule then
-		DefaultNavigationOptions.absorbInputSelectable = false
-	end
 	return RoactNavigationModule.createRobloxStackNavigator(List, {
-		defaultNavigationOptions = DefaultNavigationOptions,
+		defaultNavigationOptions = { tabBarVisible = true, absorbInputSelectable = false },
 		transitionConfig = if p2 then instantTransitionConfig else nil
 	})
 end

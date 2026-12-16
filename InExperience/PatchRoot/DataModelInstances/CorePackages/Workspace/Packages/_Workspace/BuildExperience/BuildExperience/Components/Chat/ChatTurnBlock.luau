@@ -11,6 +11,8 @@ local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local ChatPermissionsContextModule = require(BuildExperience.Chat.ChatPermissionsContext)
 local ChatScrollAnchorContextModule = require(BuildExperience.Chat.ChatScrollAnchorContext)
 local FFlagBuildCheckGamePermissionsModule = require(BuildExperience.Flags.FFlagBuildCheckGamePermissions)
+local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
+local MarkdownMessageView = if FFlagBuildExperienceUseBuildUIModule then require(Parent.BuildUI).ChatUI.MarkdownMessageView else nil
 local ChatCardEmphasisPositionProviderModule = require(script.Parent.ChatCardEmphasis.ChatCardEmphasisPositionProvider)
 local _ = require(BuildExperience.Chat.chatTypes)
 local AnswersCardContainerModule = require(script.Parent.AnswersCardContainer)
@@ -143,7 +145,7 @@ local function PlanProposalSection(Frame: Frame)
 end
 
 local function AgentMessageSegment(Frame: Frame)
-	-- upvalues: useReactiveValue (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), LocalizationRoactContext (copy), FoundationModule (copy), GetMarkdownRendererPropsModule (copy), View (copy), Icon (copy), IconName (copy), IconVariant (copy), IconSize (copy), Text (copy), MarkdownViewer (copy), FFlagBuildExperienceMarkdownCommonMarkProfileModule (copy)
+	-- upvalues: useReactiveValue (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), LocalizationRoactContext (copy), FoundationModule (copy), GetMarkdownRendererPropsModule (copy), View (copy), Icon (copy), IconName (copy), IconVariant (copy), IconSize (copy), Text (copy), FFlagBuildExperienceUseBuildUIModule (copy), MarkdownMessageView (copy), MarkdownViewer (copy), FFlagBuildExperienceMarkdownCommonMarkProfileModule (copy)
 	local UseReactiveValueResult = useReactiveValue(Frame.segment.text)
 	local UseLocalizationResult = UseLocalizationFunction({
 		assistantResponseFailed = LocalizationStringsModule.CHAT_ASSISTANT_RESPONSE_FAILED,
@@ -182,6 +184,12 @@ local function AgentMessageSegment(Frame: Frame)
 			tag = "fill text-body-medium text-wrap text-align-x-left content-emphasis",
 			Text = AssistantResponseFailed
 		})
+	}) elseif FFlagBuildExperienceUseBuildUIModule then ReactModule.createElement(MarkdownMessageView, {
+		LayoutOrder = Frame.LayoutOrder,
+		markdown = AssistantResponseFailed,
+		bodyColorStyle = Frame.markdownTextStyle,
+		MarkdownViewerComponent = MarkdownViewer,
+		parserProfile = if FFlagBuildExperienceMarkdownCommonMarkProfileModule then "CommonMark" else nil
 	}) else ReactModule.createElement(MarkdownViewer, {
 		Markdown = AssistantResponseFailed,
 		WrapperProps = {
@@ -417,14 +425,14 @@ local function useStepListState(List, WasDone)
 		end
 	end
 	local UseReactiveValueResult = useReactiveValue(if HeaderSegment == nil then t1 else HeaderSegment.activityItems)
-	local V116 = v1 or StepSentencesModule.hasSteps(UseReactiveValueResult)
+	local V118 = v1 or StepSentencesModule.hasSteps(UseReactiveValueResult)
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: V116 (copy), UseStateResult2_1 (copy)
-		if V116 then
+		-- upvalues: V118 (copy), UseStateResult2_1 (copy)
+		if V118 then
 			UseStateResult2_1(true)
 		end
 		return nil
-	end, { V116 })
+	end, { V118 })
 	local UseReactiveValueResult1 = useReactiveValue(HeaderSegment ~= nil and (HeaderSegment.isLoading or false))
 	local LoadingRowId: string? = nil
 	

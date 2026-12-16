@@ -9,7 +9,6 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local GetPeriodTypeDisplayLabelModule = require(RobloxSubscriptionPurchaseApp.Utils.getPeriodTypeDisplayLabel)
 local IsSupportedTrialPeriodTypeModule = require(RobloxSubscriptionPurchaseApp.Utils.isSupportedTrialPeriodType)
 local FFlagRobloxPlusDynamicFreeTrialLengthModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagRobloxPlusDynamicFreeTrialLength)
-local FFlagEnablePlusReferralLegalDisclosureModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagEnablePlusReferralLegalDisclosure)
 local FFlagLegalDisclosureKeepPunctuationWithLinkModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagLegalDisclosureKeepPunctuationWithLink)
 local FFlagSubscriptionSheetCampaignLocalizations = require(Parent.SharedFlags).FFlagSubscriptionSheetCampaignLocalizations
 local RobloxSubscriptionTermsOfUseLink = game:DefineFastString("RobloxSubscriptionTermsOfUseLink", "https://en.help.roblox.com/hc/articles/46804865425300")
@@ -84,7 +83,7 @@ local function fillDisclosureTemplate(Text: string, CtaText): string
 end
 
 return function(p1)
-	-- upvalues: FoundationModule (copy), FFlagRobloxPlusDynamicFreeTrialLengthModule (copy), IsSupportedTrialPeriodTypeModule (copy), GetPeriodTypeDisplayLabelModule (copy), UseLocalizationFunction (copy), RobloxSubscriptionTermsOfUseLink (copy), FFlagEnablePlusReferralLegalDisclosureModule (copy), PlusReferralProgramTermsURL2 (copy), ReactModule (copy), LinkBehavior (copy), FFlagSubscriptionSheetCampaignLocalizations (copy), fillDisclosureTemplate (copy), Renderer (copy), decodeInlineRichTextEntities (copy), FFlagLegalDisclosureKeepPunctuationWithLinkModule (copy), replaceQuotesOutsideTags (copy)
+	-- upvalues: FoundationModule (copy), FFlagRobloxPlusDynamicFreeTrialLengthModule (copy), IsSupportedTrialPeriodTypeModule (copy), GetPeriodTypeDisplayLabelModule (copy), UseLocalizationFunction (copy), RobloxSubscriptionTermsOfUseLink (copy), PlusReferralProgramTermsURL2 (copy), ReactModule (copy), LinkBehavior (copy), FFlagSubscriptionSheetCampaignLocalizations (copy), fillDisclosureTemplate (copy), Renderer (copy), decodeInlineRichTextEntities (copy), FFlagLegalDisclosureKeepPunctuationWithLinkModule (copy), replaceQuotesOutsideTags (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local TrialDuration = p1.trialDuration or 1
 	local IsSupportedTrialPeriodTypeModule1 = FFlagRobloxPlusDynamicFreeTrialLengthModule and (p1.isFreeTrial == true and (p1.trialDuration ~= nil and IsSupportedTrialPeriodTypeModule(p1.trialPeriodType)))
@@ -121,12 +120,12 @@ return function(p1)
 			linkStart = "<a href=\"" .. RobloxSubscriptionTermsOfUseLink .. "\">",
 			linkEnd = "</a>"
 		},
-		referralTermsAgreement = if FFlagEnablePlusReferralLegalDisclosureModule then {
+		referralTermsAgreement = {
 			"Feature.RobloxSubscription.Description.ReferralRecipientLegalDisclosurePurchase",
 			referralTermsUrl = PlusReferralProgramTermsURL2,
 			termsUrl = RobloxSubscriptionTermsOfUseLink,
 			ctaText = if p1.ctaText and p1.ctaText ~= "" then p1.ctaText else UseLocalizationResult.subscribe
-		} else nil
+		}
 	})
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: LinkBehavior (upval)
@@ -139,7 +138,7 @@ return function(p1)
 	end, {})
 	local CreateElementFunction = ReactModule.createElement
 	local t = {}
-	local DecodeInlineRichTextEntitiesResult = decodeInlineRichTextEntities(((if FFlagSubscriptionSheetCampaignLocalizations and p1.textTemplate then fillDisclosureTemplate(p1.textTemplate, if p1.ctaText and p1.ctaText ~= "" then p1.ctaText else UseLocalizationResult.subscribe) elseif FFlagEnablePlusReferralLegalDisclosureModule and p1.isReferral then UseLocalizationResult1.referralTermsAgreement elseif p1.shortenFreeTrialTerms then UseLocalizationResult1.shortFreeTrialTermsAgreement elseif IsSupportedTrialPeriodTypeModule1 then UseLocalizationResult1.freeTrialTermsAgreementV3 elseif p1.isFreeTrial then UseLocalizationResult1.freeTrialTermsAgreement else UseLocalizationResult1.termsAgreement):gsub("\\u{(%x+)}", function(p2): string
+	local DecodeInlineRichTextEntitiesResult = decodeInlineRichTextEntities(((if FFlagSubscriptionSheetCampaignLocalizations and p1.textTemplate then fillDisclosureTemplate(p1.textTemplate, if p1.ctaText and p1.ctaText ~= "" then p1.ctaText else UseLocalizationResult.subscribe) elseif p1.isReferral then UseLocalizationResult1.referralTermsAgreement elseif p1.shortenFreeTrialTerms then UseLocalizationResult1.shortFreeTrialTermsAgreement elseif IsSupportedTrialPeriodTypeModule1 then UseLocalizationResult1.freeTrialTermsAgreementV3 elseif p1.isFreeTrial then UseLocalizationResult1.freeTrialTermsAgreement else UseLocalizationResult1.termsAgreement):gsub("\\u{(%x+)}", function(p2): string
 		local Number: number? = tonumber(p2, 16)
 		
 		return if Number == nil or Number < 0 or Number > 1114111 then "" else utf8.char(Number)

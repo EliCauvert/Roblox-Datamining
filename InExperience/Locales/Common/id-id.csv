@@ -1191,10 +1191,14 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,Deskripsi
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
+CoreScripts.PublishAssetPrompt.Description.CreationError,Kreasimu tidak bisa dibuat karena terjadi kesalahan. Laporan sudah dikirim ke developer pengalaman virtual ini.
+CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,Batas waktu pembelianmu sudah habis. Coba lagi.
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,Saya setuju bahwa pengalaman virtual ini akan mengirim item avatar saya ke moderasi lalu di-upload ke Kreasi Saya.
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,Saya setuju bahwa pengalaman virtual ini akan mengirim emote saya ke moderasi lalu di-upload ke Kreasi Saya.
 CoreScripts.PublishAssetPrompt.DisclaimerImage,"Saya setuju bahwa pengalaman virtual ini akan mengirim gambar saya untuk dimoderasi dan di-upload ke Kreasi Saya. Privasi gambar akan diatur ke ""Terbuka"". Semua kreator atau game dapat menggunakannya."
 CoreScripts.PublishAssetPrompt.DisclaimerModel,Item yang dibuat akan di-review dan kamu mungkin tidak menerima pengembalian dana untuk item yang ditolak karena tidak mematuhi Standar Komunitas.
+CoreScripts.PublishAssetPrompt.Heading.CreationError,Terjadi Kesalahan
+CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,Waktu Pembuatan Habis
 CoreScripts.PublishAssetPrompt.InvalidDescription,Deskripsi Tidak Valid
 CoreScripts.PublishAssetPrompt.InvalidName,Nama Tidak Valid
 CoreScripts.PublishAssetPrompt.Name,Nama
@@ -2226,6 +2230,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Publikasikan yang terbaru
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,Mulai Ulang
 Feature.Build.Action.QueueSendNow,Kirim sekarang
 Feature.Build.Action.Reject,Tolak
 Feature.Build.Action.Restore,Pulihkan
@@ -2689,6 +2694,7 @@ Feature.Build.Message.FilesTrunatedSingular,Kami menambahkan 1 file. Tambahkan s
 Feature.Build.Message.FilesTruncated,Kami menambahkan {count} file. Tambahkan sisanya di pesanmu berikutnya.
 Feature.Build.Message.FinishedTitle,{TITLE} Selesai
 Feature.Build.Message.FriendsLoadFailed,Tidak dapat me-load teman. Coba lagi.
+Feature.Build.Message.FtuxHintSend,"Tambahkan detail lebih lanjut, atau kirimkan saat kamu sudah siap."
 Feature.Build.Message.GameNotCreated,Game-mu gagal dibuat. Coba lagi.
 Feature.Build.Message.GamePublishFailed,Game-mu tidak dapat dipublikasikan. Coba lagi.
 Feature.Build.Message.GameShared,Game telah dibagikan
@@ -2818,6 +2824,7 @@ Feature.Build.Title.PromoteGameFreeSingular,Kamu mendapatkan iklan gratis
 Feature.Build.Title.PromoteGamePaid,Lebih banyak pemain menanti
 Feature.Build.Title.PushNotifications,Notifikasi Push
 Feature.Build.Title.QueueTasks,Tugas
+Feature.Build.Title.QueueTasksPaused,Tugas (dijeda)
 Feature.Build.Title.RestoreVersionConfirmation,Pulihkan {VERSION}?
 Feature.Build.Title.RevertLastChange,Batalkan perubahan terakhir?
 Feature.Build.Title.StopBuild,Hentikan permintaan ini?
@@ -4626,7 +4633,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,Laporkan menggunakan mode sorotan
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,Eror: Maksimal 5 lingkaran
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,"Pilih ""Berikutnya"" untuk melaporkan seluruh pengalaman virtual."
+Feature.ReportAbuse.Label.CantSelectSubtitle,"Pilih ""Lanjutkan"" untuk melaporkan seluruh pengalaman virtual."
 Feature.ReportAbuse.Label.CantSelectTitle,Tidak bisa menyorot sesuatu?
 Feature.ReportAbuse.Label.CategoryBullyingV2,"Perundungan, Pelecehan, Diskriminasi"
 Feature.ReportAbuse.Label.CategoryContent,"Konten Tidak Pantas (Tempat, Gambar, Model)"
@@ -5204,7 +5211,7 @@ Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Jumlah server privat gratis di game ini sudah mencapai maksimum.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Jumlah server privat gratis sudah mencapai maksimum. Nonaktifkan beberapa server lainnya terlebih dahulu.
 Feature.VerificationUpsell.Action.AddPhone,Tambahkan Nomor Ponsel
-Feature.VerificationUpsell.Action.AddPhoneNumber,
+Feature.VerificationUpsell.Action.AddPhoneNumber,Tambahkan nomor ponsel
 Feature.VerificationUpsell.Action.AddPhoneVoice,Tambahkan Ponsel untuk Chat Suara
 Feature.VerificationUpsell.Action.ChangePhoneNumber,Ganti Nomor Telepon
 Feature.VerificationUpsell.Action.CodeResent,Kode Terkirim
@@ -5519,7 +5526,7 @@ InGame.ConnectionError.Action.Continue,
 InGame.ConnectionError.Action.JoinNewServer,Bergabung ke server baru
 InGame.ConnectionError.Action.JoinTheLine,Bergabung ke antrean
 InGame.ConnectionError.Action.Ok,
-InGame.ConnectionError.Action.Restart,Mulai Ulang
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Action.ViewCollaborators,Lihat kolaborator
 InGame.ConnectionError.AndroidAnticheatKick,Roblox mendeteksi file tidak lengkap atau rusak. Uninstall dan instal ulang Roblox dari toko aplikasi resmi.
 InGame.ConnectionError.AndroidEmulatorKick,"Kami tidak mengizinkan pemakaian emulator untuk akun tanpa akses edit tempat. Jika kamu tidak memakai emulator, hubungi dukungan pelanggan dengan menyebutkan kode kesalahan ini."

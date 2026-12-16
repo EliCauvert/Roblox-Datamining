@@ -10,10 +10,12 @@ local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
 local UseStyleFunction = UIBloxModule.Core.Style.useStyle
 local Button = UIBloxModule.App.Button.Button
 local ButtonType = UIBloxModule.App.Button.Enum.ButtonType
+local EngineStateTrackerModule = require(Parent.Utils.EngineStateTracker)
 local EventNamesModule = require(Parent.Analytics.EventNames)
+local FFlagCapturesInExpLoadUIOnFirstUseModule = require(Parent.Flags.FFlagCapturesInExpLoadUIOnFirstUse)
 
 return function(p1)
-	-- upvalues: UseAnalyticsModule (copy), UseStyleFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), EventNamesModule (copy), CoreGui (copy), NormalizeFontFaceFunction (copy), Button (copy), ButtonType (copy)
+	-- upvalues: UseAnalyticsModule (copy), UseStyleFunction (copy), UseLocalizationFunction (copy), ReactModule (copy), FFlagCapturesInExpLoadUIOnFirstUseModule (copy), EngineStateTrackerModule (copy), EventNamesModule (copy), CoreGui (copy), NormalizeFontFaceFunction (copy), Button (copy), ButtonType (copy)
 	local UseAnalyticsModuleResult = UseAnalyticsModule()
 	local UseStyleResult = UseStyleFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -22,7 +24,7 @@ return function(p1)
 		startRecording = "Feature.Captures.Control.StartRecordingVideo",
 		stopRecording = "Feature.Captures.Control.StopRecordingVideo"
 	})
-	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
+	local UseStateResult, UseStateResult2 = ReactModule.useState(if FFlagCapturesInExpLoadUIOnFirstUseModule then EngineStateTrackerModule.getIsLegacyVideoRecording() else false)
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult2 (copy)
 		local VideoRecordingChangeRequestConnection = nil

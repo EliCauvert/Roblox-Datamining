@@ -57,8 +57,10 @@ return {
 		Announcements = "Announcements",
 		GroupForumsDiscovery = "ForumsDiscovery",
 		SeededPymk = "DynamicPymk",
+		Collections = "Collections",
 		ViewMore = "ViewMore",
 		PlayerBadges = "PlayerBadges",
+		Communities = "Communities",
 		ProfileCompletion = if FFlagEnableProfileCompletion then "ProfileCompletion" else "",
 		Moments = if FFlagProfilePlatformEnableMomentsModule then "UserMoments" else ""
 	},

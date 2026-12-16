@@ -1174,10 +1174,14 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,Descrizione
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
+CoreScripts.PublishAssetPrompt.Description.CreationError,La tua creazione non può essere realizzata a causa di un errore. È stata inviata una segnalazione allo sviluppatore di questa esperienza.
+CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,La finestra di acquisto è scaduta. Riprova.
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,Accetto che questa esperienza invierà il mio articolo avatar alla moderazione e caricherà alle Mie Creazioni.
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,Sono d'accordo che questa esperienza sottoporrà il mio asset 3D alla moderazione e caricare su My Creations.
 CoreScripts.PublishAssetPrompt.DisclaimerImage,"Accetto che questa esperienza invierà la mia immagine 3D al processo di moderazione e la caricherà nella sezione Le mie creazioni. La privacy dell'immagine sarà impostata su ""Uso aperto"". Qualsiasi creatore o gioco può utilizzarla."
 CoreScripts.PublishAssetPrompt.DisclaimerModel,Gli articoli creati verranno esaminati e potresti non ricevere un rimborso per gli articoli rifiutati che non sono conformi alle Norme comunitarie.
+CoreScripts.PublishAssetPrompt.Heading.CreationError,Si è verificato un errore
+CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,Tempo per la creazione scaduto
 CoreScripts.PublishAssetPrompt.InvalidDescription,Descrizione non valida
 CoreScripts.PublishAssetPrompt.InvalidName,Nome invalido
 CoreScripts.PublishAssetPrompt.Name,Nome
@@ -2207,6 +2211,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Pubblica l'ultima
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,Riavvia
 Feature.Build.Action.QueueSendNow,Invia ora
 Feature.Build.Action.Reject,Rifiuta
 Feature.Build.Action.Restore,
@@ -2670,6 +2675,7 @@ Feature.Build.Message.FilesTrunatedSingular,Abbiamo aggiunto 1 file. Includi gli
 Feature.Build.Message.FilesTruncated,Abbiamo aggiunto {count} file. Aggiungi gli altri nel tuo prossimo messaggio.
 Feature.Build.Message.FinishedTitle,{TITLE} terminato
 Feature.Build.Message.FriendsLoadFailed,Impossibile caricare gli amici. Riprova.
+Feature.Build.Message.FtuxHintSend,Aggiungi altri dettagli o invia quando è tutto pronto.
 Feature.Build.Message.GameNotCreated,Il tuo gioco non è stato creato. Riprova.
 Feature.Build.Message.GamePublishFailed,Non è stato possibile pubblicare il gioco. Riprova.
 Feature.Build.Message.GameShared,Gioco condiviso
@@ -2777,7 +2783,7 @@ Feature.Build.Title.FreeUsageReached,Limite di utilizzo gratuito di Build raggiu
 Feature.Build.Title.FriendsOnlyPlay,Solo gli amici possono giocare
 Feature.Build.Title.GameCreationDone,Creazione del gioco completata
 Feature.Build.Title.GamePass,Pass di gioco
-Feature.Build.Title.GenericError,Si è verificato un errore
+Feature.Build.Title.GenericError,
 Feature.Build.Title.GetUsers,Annunci
 Feature.Build.Title.InsufficientRobuxForModel,Non hai abbastanza Robux
 Feature.Build.Title.ManagedPricingAcknowledgement,Attivare i prezzi gestiti?
@@ -2799,6 +2805,7 @@ Feature.Build.Title.PromoteGameFreeSingular,Hai un annuncio gratuito
 Feature.Build.Title.PromoteGamePaid,Altri giocatori ti aspettano
 Feature.Build.Title.PushNotifications,Notifiche push
 Feature.Build.Title.QueueTasks,Attività
+Feature.Build.Title.QueueTasksPaused,Attività (in pausa)
 Feature.Build.Title.RestoreVersionConfirmation,Ripristinare versione {VERSION}?
 Feature.Build.Title.RevertLastChange,Vuoi annullare l'ultima modifica?
 Feature.Build.Title.StopBuild,Vuoi interrompere questa richiesta?
@@ -4609,7 +4616,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,Segnala utilizzando la modalità di evidenziazione
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,Errore: Massimo 5 cerchi
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,"Seleziona ""Avanti"" per segnalare l'intera esperienza."
+Feature.ReportAbuse.Label.CantSelectSubtitle,"Seleziona ""Continua"" per segnalare l'intera esperienza."
 Feature.ReportAbuse.Label.CantSelectTitle,Non riesci a evidenziare qualcosa?
 Feature.ReportAbuse.Label.CategoryBullyingV2,"Bullismo, molestie, discriminazione"
 Feature.ReportAbuse.Label.CategoryContent,"Contenuto inappropriato: località, immagine, modello"

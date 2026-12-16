@@ -1,4 +1,6 @@
 ﻿local HttpService = game:GetService("HttpService")
+local FFlagCreatorAgentChatPerfOptModule = require(script.Parent.FFlagCreatorAgentChatPerfOpt)
+local FindFirstOpenToolCallModule = if FFlagCreatorAgentChatPerfOptModule then require(script.Parent.findFirstOpenToolCall) else nil
 local _ = require(script.Parent.types)
 
 local function _(Text: string, Lowered): boolean
@@ -50,25 +52,38 @@ local function hasPersistedToolResult(ToolCall): boolean
 end
 
 local function findRequestInTurnState(p1, Lowered, p2)
-	-- upvalues: hasPersistedToolResult (copy), toolCallLooksLikeRequest (copy)
-	local List = {}
-	
-	for toolCall in p1.toolCalls do
-		table.insert(List, toolCall)
-	end
-	table.sort(List)
-	local ToolCall = nil
-	
-	for _, value in List do
-		if not p2 or not p2[value] then
-			ToolCall = p1.toolCalls[value]
-			
-			if (ToolCall.status == nil or ToolCall.status == "pending" or ToolCall.status == "in_progress") and not hasPersistedToolResult(ToolCall) and toolCallLooksLikeRequest(ToolCall, Lowered) then
-				return value, ToolCall.rawInput, ToolCall.turnId, ToolCall.referenceId
+	-- upvalues: FFlagCreatorAgentChatPerfOptModule (copy), FindFirstOpenToolCallModule (copy), toolCallLooksLikeRequest (copy), hasPersistedToolResult (copy)
+	if FFlagCreatorAgentChatPerfOptModule then
+		local FirstOpenToolCallModule, FirstOpenToolCallModule2 = FindFirstOpenToolCallModule(p1, p2, function(p3): boolean
+			-- upvalues: toolCallLooksLikeRequest (upval), Lowered (copy), hasPersistedToolResult (upval)
+			return if p3.status == nil or p3.status == "pending" then toolCallLooksLikeRequest(p3, Lowered) and not hasPersistedToolResult(p3) else p3.status == "in_progress" and (toolCallLooksLikeRequest(p3, Lowered) and not hasPersistedToolResult(p3))
+		end)
+		
+		if FirstOpenToolCallModule == nil or FirstOpenToolCallModule2 == nil then
+			return nil, nil, nil, nil
+		else
+			return FirstOpenToolCallModule, FirstOpenToolCallModule2.rawInput, FirstOpenToolCallModule2.turnId, FirstOpenToolCallModule2.referenceId
+		end
+	else
+		local List = {}
+		
+		for toolCall in p1.toolCalls do
+			table.insert(List, toolCall)
+		end
+		table.sort(List)
+		local ToolCall = nil
+		
+		for _, value in List do
+			if not p2 or not p2[value] then
+				ToolCall = p1.toolCalls[value]
+				
+				if (ToolCall.status == nil or ToolCall.status == "pending" or ToolCall.status == "in_progress") and not hasPersistedToolResult(ToolCall) and toolCallLooksLikeRequest(ToolCall, Lowered) then
+					return value, ToolCall.rawInput, ToolCall.turnId, ToolCall.referenceId
+				end
 			end
 		end
+		return nil, nil, nil, nil
 	end
-	return nil, nil, nil, nil
 end
 
 local _ = function(p3)
@@ -130,11 +145,11 @@ return {
 		end
 		return nil
 	end,
-	createRequestFinder = function(p5)
+	createRequestFinder = function(Lowered)
 		-- upvalues: findRequestInTurnState (copy)
-		return function(p6, p7)
-			-- upvalues: findRequestInTurnState (upval), p5 (copy)
-			return findRequestInTurnState(p6, p5, p7)
+		return function(p5, p6)
+			-- upvalues: findRequestInTurnState (upval), Lowered (copy)
+			return findRequestInTurnState(p5, Lowered, p6)
 		end
 	end,
 	formatResultContent = function(p5)

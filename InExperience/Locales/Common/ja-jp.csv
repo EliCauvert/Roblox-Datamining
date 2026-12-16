@@ -1191,10 +1191,14 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
+CoreScripts.PublishAssetPrompt.Description.CreationError,エラーにより、作品を作成できませんでした。このバーチャル空間の開発者にレポートを送信しました。
+CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,購入ウィンドウの有効期限が切れました。もう一度お試しください。
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,このバーチャル空間が私のアバターアイテムを内容規制に送信し、自分の作品ページにアップロードすることに同意します。
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,このバーチャル空間が私のリアクションを内容規制に送信、自分の作品ページにアップロードすることに同意します。
 CoreScripts.PublishAssetPrompt.DisclaimerImage,私は、このバーチャル空間が私の画像を内容審査に送信し、「自分の作品」ページにアップロードすることに同意します。画像のプライバシーは「使用を開放」に設定されます。すべてのクリエーターおよびゲームがこの画像を使用できます。
 CoreScripts.PublishAssetPrompt.DisclaimerModel,作成されたアイテムは内容審査を受けます。コミュニティ基準に準拠していないため承認されなかったアイテムの払い戻しは受けられない場合があります。
+CoreScripts.PublishAssetPrompt.Heading.CreationError,問題が発生しました
+CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,作成がタイムアウトしました
 CoreScripts.PublishAssetPrompt.InvalidDescription,概要が無効です
 CoreScripts.PublishAssetPrompt.InvalidName,名前が無効です
 CoreScripts.PublishAssetPrompt.Name,名前
@@ -2689,6 +2693,7 @@ Feature.Build.Message.FilesTrunatedSingular,1つのファイルを追加しま�
 Feature.Build.Message.FilesTruncated,{count}個のファイルを追加しました。残りのファイルは次のメッセージで追加してください。
 Feature.Build.Message.FinishedTitle,{TITLE}が完了しました
 Feature.Build.Message.FriendsLoadFailed,友達を読み込めませんでした。もう一度お試しください。
+Feature.Build.Message.FtuxHintSend,詳細を追加するか、準備ができたら送信してください。
 Feature.Build.Message.GameNotCreated,ゲームは作成されませんでした。もう一度お試しください。
 Feature.Build.Message.GamePublishFailed,ゲームを公開できませんでした。もう一度お試しください。
 Feature.Build.Message.GameShared,ゲームをシェアしました
@@ -2818,6 +2823,7 @@ Feature.Build.Title.PromoteGameFreeSingular,無料の広告を受け取りまし
 Feature.Build.Title.PromoteGamePaid,さらに多くのプレイヤーが待っています
 Feature.Build.Title.PushNotifications,プッシュ通知
 Feature.Build.Title.QueueTasks,タスク
+Feature.Build.Title.QueueTasksPaused,タスク（一時停止中）
 Feature.Build.Title.RestoreVersionConfirmation,{VERSION}に復元しますか？
 Feature.Build.Title.RevertLastChange,最終変更を元に戻しますか？
 Feature.Build.Title.StopBuild,このリクエストを停止しますか？

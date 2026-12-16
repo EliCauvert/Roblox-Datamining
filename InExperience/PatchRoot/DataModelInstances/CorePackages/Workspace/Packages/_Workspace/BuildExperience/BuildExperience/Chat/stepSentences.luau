@@ -1,6 +1,7 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local FFlagBuildExperienceTurnWorkTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceTurnWorkTelemetry)
 local FFlagBuildExperienceStepTimerServerTimeModule = require(BuildExperience.Flags.FFlagBuildExperienceStepTimerServerTime)
+local FFlagBuildExperienceChatPerfOptModule = require(BuildExperience.Flags.FFlagBuildExperienceChatPerfOpt)
 local _ = require(script.Parent.chatTypes)
 local ThoughtHeadingModule = require(script.Parent.thoughtHeading)
 
@@ -192,11 +193,21 @@ return {
 		return NormalizeResult ~= "" and NormalizeResult == normalize(p8)
 	end,
 	buildStepRows = buildStepRows,
-	hasSteps = function(p7): boolean
-		-- upvalues: buildStepRows (copy)
-		return #buildStepRows(p7, function(): string
-			return ""
-		end, false) > 0
+	hasSteps = function(List): boolean
+		-- upvalues: FFlagBuildExperienceChatPerfOptModule (copy), ThoughtHeadingModule (copy), buildStepRows (copy)
+		if not FFlagBuildExperienceChatPerfOptModule then
+			return #buildStepRows(List, function(): string
+				return ""
+			end, false) > 0
+		end
+		for _, value in List do
+			if value.kind == "tool_call" then
+				return true
+			elseif value.kind == "thought" and ThoughtHeadingModule.splitThought(value.text).title ~= nil then
+				return true
+			end
+		end
+		return false
 	end,
 	isActiveCall = function(p7): boolean
 		return p7.kind == "tool_call" and (p7.status == "pending" or (p7.status == "in_progress" or p7.status == nil))

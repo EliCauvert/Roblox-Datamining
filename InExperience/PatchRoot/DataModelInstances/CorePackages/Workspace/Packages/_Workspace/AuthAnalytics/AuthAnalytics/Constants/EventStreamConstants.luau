@@ -257,7 +257,8 @@
 		DesktopSignupDialog = "desktopSignupDialog",
 		CrossDeviceMagicSignInCard = "crossDeviceMagicSignInCard",
 		AccountUpgradeOAuthDialog = "accountUpgradeOAuthDialog",
-		AccountUpgradeOAuthFullPage = "accountUpgradeOAuthFullPage"
+		AccountUpgradeOAuthFullPage = "accountUpgradeOAuthFullPage",
+		DeferredSignup = "deferredSignup"
 	},
 	AuthEventName = {
 		AuthButtonShown = "authButtonShown",

@@ -17,7 +17,7 @@ local SetFormFactorFunction = FormFactorModule.Actions.SetFormFactor
 local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local AppChatEntryPointModule = require(AppChat.AppChatEntryPoint)
 local ChatEventReceiverModule = require(AppChat.Components.EventReceivers.ChatEventReceiver)
-local ChatExternalEventReceiverModule = require(AppChat.App.Components.ChatExternalEventReceiver)
+local ChatExternalEventReceiver2Module = require(AppChat.App.Components.ChatExternalEventReceiver2)
 local ChatPlacementContextModule = require(AppChat.Contexts.ChatPlacementContext)
 local _ = require(AppChat.App.InExperienceAppChatModal)
 local UseParentContainerExtentsModule = require(AppChat.Contexts.ParentContainer.useParentContainerExtents)
@@ -58,7 +58,7 @@ local _ = function()
 end
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), UseContextFunction (copy), ParentContainerContextModule (copy), UseStateFunction (copy), UseExternalNavigationByScreenModule (copy), UseMemoFunction (copy), Signal (copy), RobloxEventReceiver (copy), NotificationService (copy), ReactModule (copy), ResponsiveModule (copy), FIntAppChatWideBreakpointMinWidthModule (copy), FIntAppChatWideBreakpointMinHeightModule (copy), FFlagAppChatInExpSelectChatMembersMobileHeightModule (copy), UseAppChatIsWideModeModule (copy), AppChat (copy), UseRefFunction (copy), UseParentContainerExtentsModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), UseIsChatBesideSideSheetModule (copy), UseEffectFunction (copy), UseSignalStateFunction (copy), GetRootedNavigationStoreModule (copy), PartyPageCarouselExperimentation (copy), SetFormFactorFunction (copy), FormFactorModule (copy), UseCallbackFunction (copy), AppChatInExperienceMountMinLoadingTimeMs (copy), AppChatEntryPointModule (copy), LocalPlayer (copy), ChatPlacementContextModule (copy), Loading (copy), IconSize (copy), IconButton (copy), IconName (copy), ButtonSize (copy), ButtonVariant (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), ChatEventReceiverModule (copy), ChatExternalEventReceiverModule (copy), ContainerModule (copy), FFlagSquadAppChatRTNFix (copy), SquadAppChatEventReceiver (copy)
+	-- upvalues: UseDispatchFunction (copy), UseContextFunction (copy), ParentContainerContextModule (copy), UseStateFunction (copy), UseExternalNavigationByScreenModule (copy), UseMemoFunction (copy), Signal (copy), RobloxEventReceiver (copy), NotificationService (copy), ReactModule (copy), ResponsiveModule (copy), FIntAppChatWideBreakpointMinWidthModule (copy), FIntAppChatWideBreakpointMinHeightModule (copy), FFlagAppChatInExpSelectChatMembersMobileHeightModule (copy), UseAppChatIsWideModeModule (copy), AppChat (copy), UseRefFunction (copy), UseParentContainerExtentsModule (copy), FFlagKeepSideSheetOpenBesideMenu (copy), UseIsChatBesideSideSheetModule (copy), UseEffectFunction (copy), UseSignalStateFunction (copy), GetRootedNavigationStoreModule (copy), PartyPageCarouselExperimentation (copy), SetFormFactorFunction (copy), FormFactorModule (copy), UseCallbackFunction (copy), AppChatInExperienceMountMinLoadingTimeMs (copy), AppChatEntryPointModule (copy), LocalPlayer (copy), ChatPlacementContextModule (copy), Loading (copy), IconSize (copy), IconButton (copy), IconName (copy), ButtonSize (copy), ButtonVariant (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), DomLocatorsModule (copy), ChatEventReceiverModule (copy), ChatExternalEventReceiver2Module (copy), ContainerModule (copy), FFlagSquadAppChatRTNFix (copy), SquadAppChatEventReceiver (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local HideParentContainerFunction = UseContextFunction(ParentContainerContextModule).hideParentContainer
 	local UseStateResult, UseStateResult2 = UseStateFunction(0)
@@ -223,7 +223,7 @@ return function(p1)
 			rnBypassActionSignal = UseMemoResult,
 			activeConversationId = tostring(UseStateResult)
 		}),
-		ChatExternalEventReceiver = ReactModule.createElement(ChatExternalEventReceiverModule, {
+		ChatExternalEventReceiver = ReactModule.createElement(ChatExternalEventReceiver2Module, {
 			robloxEventReceiver = UseMemoResult1,
 			localUserId = if LocalPlayer then LocalPlayer.UserId else nil
 		}),

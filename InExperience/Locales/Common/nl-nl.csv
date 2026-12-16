@@ -1175,10 +1175,14 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,Beschrijving
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
+CoreScripts.PublishAssetPrompt.Description.CreationError,Je creatie kon niet worden aangemaakt vanwege een fout. Er is een melding verzonden naar de ontwikkelaar van deze ervaring.
+CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,Je aankoopvenster is verlopen. Probeer het opnieuw.
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,Ik ga ermee akkoord dat deze ervaring mijn avataritem ter moderatie indient en uploadt naar Mijn creaties.
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,Ik ga ermee akkoord dat deze ervaring mijn emote ter moderatie indient en uploadt naar Mijn creaties.
 CoreScripts.PublishAssetPrompt.DisclaimerImage,Ik ga ermee akkoord dat deze ervaring mijn afbeelding ter moderatie indient en uploadt naar Mijn creaties. De privacy van de afbeelding wordt ingesteld op 'Open gebruik'. Elke creator of game kan het gebruiken.
 CoreScripts.PublishAssetPrompt.DisclaimerModel,Gemaakte items worden beoordeeld en je wordt mogelijk niet terugbetaald als afgewezen items niet voldoen aan de Communityrichtlijnen.
+CoreScripts.PublishAssetPrompt.Heading.CreationError,
+CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,Tijdslimiet creatie bereikt
 CoreScripts.PublishAssetPrompt.InvalidDescription,Ongeldige beschrijving
 CoreScripts.PublishAssetPrompt.InvalidName,Ongeldige naam
 CoreScripts.PublishAssetPrompt.Name,Naam
@@ -2088,7 +2092,7 @@ Feature.Avatar.Title.SelectSet,Set selecteren
 Feature.Avatar.Title.SingleDeleteOutfit,'{outfitName}' verwijderen?
 Feature.Avatar.Title.TrendingItemWidget,Populaire items
 Feature.Avatar.Title.TrendingLooksWidget,Populaire stijlen
-Feature.Avatar.Title.TrendingSearchWidget,Populaire onderwerpen
+Feature.Avatar.Title.TrendingSearchWidget,De vibes van deze week
 Feature.Avatar.Title.UnsavedChanges,Niet-opgeslagen wijzigingen
 Feature.Avatar.Title.UpdateMakeupLook,Deze look bijwerken?
 Feature.Avatar.Title.YourTryOns,Je try-ons
@@ -2209,6 +2213,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Nieuwste publiceren
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,
 Feature.Build.Action.QueueSendNow,Nu verzenden
 Feature.Build.Action.Reject,Afwijzen
 Feature.Build.Action.Restore,Herstellen
@@ -2672,7 +2677,11 @@ Feature.Build.Message.FilesTrunatedSingular,We hebben 1 bestand toegevoegd. Voeg
 Feature.Build.Message.FilesTruncated,We hebben {count} bestanden toegevoegd. Voeg de rest toe in je volgende bericht.
 Feature.Build.Message.FinishedTitle,{TITLE} voltooid
 Feature.Build.Message.FriendsLoadFailed,Kan je vrienden niet laden. Probeer het nog een keer.
+Feature.Build.Message.FtuxHintArtStyle,Hoe moet het eruitzien?
+Feature.Build.Message.FtuxHintCoreLoop,Wat doen spelers?
+Feature.Build.Message.FtuxHintGenre,Wat voor soort game wil je maken?
 Feature.Build.Message.FtuxHintSend,Voeg meer details toe of verstuur je idee wanneer je er klaar voor bent.
+Feature.Build.Message.FtuxHintWorld,Waar speelt het zich af?
 Feature.Build.Message.GameNotCreated,Je spel is niet gemaakt. Probeer het nog een keer.
 Feature.Build.Message.GamePublishFailed,Je spel kon niet worden gepubliceerd. Probeer het nog een keer.
 Feature.Build.Message.GameShared,Spel gedeeld
@@ -4613,7 +4622,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,Melden met de markeermodus
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,Fout: maximaal 5 cirkels
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,Selecteer 'Volgende' om de hele ervaring te melden.
+Feature.ReportAbuse.Label.CantSelectSubtitle,Selecteer 'Doorgaan' om de hele ervaring te melden.
 Feature.ReportAbuse.Label.CantSelectTitle,Kun je iets niet markeren?
 Feature.ReportAbuse.Label.CategoryBullyingV2,"Pesten, intimidatie, discriminatie"
 Feature.ReportAbuse.Label.CategoryContent,"Ongepaste content: Plaats, afbeelding, model"

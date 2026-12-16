@@ -1,7 +1,6 @@
 ﻿local RobloxSubscriptionPurchaseApp = script:FindFirstAncestor("RobloxSubscriptionPurchaseApp")
 local HttpService = game:GetService("HttpService")
 local RobloxSubscriptionStoreModule = require(RobloxSubscriptionPurchaseApp.Store.RobloxSubscriptionStore)
-local FFlagEnablePlusReferralTelemetryModule = require(RobloxSubscriptionPurchaseApp.Flags.FFlagEnablePlusReferralTelemetry)
 local Parent = RobloxSubscriptionPurchaseApp.Parent
 local FFlagEnablePlusReferralEntrypointTelemetry = require(Parent.SharedFlags).FFlagEnablePlusReferralEntrypointTelemetry
 local IsRobloxSubscriptionProductFreeTrialModule = require(RobloxSubscriptionPurchaseApp.Utils.isRobloxSubscriptionProductFreeTrial)
@@ -11,7 +10,7 @@ local FFlagTTOnboardingSheetModule = require(RobloxSubscriptionPurchaseApp.Flags
 local FFlagPlusMembershipConfigChangeCheck = require(Parent.SharedFlags).FFlagPlusMembershipConfigChangeCheck
 
 return function(Event_name)
-	-- upvalues: RobloxSubscriptionStoreModule (copy), FFlagTTOnboardingSheetModule (copy), IsRobloxSubscriptionProductFreeTrialModule (copy), FFlagEnablePlusReferralTelemetryModule (copy), FFlagEnablePlusReferralEntrypointTelemetry (copy), RobloxPlusSheetKindModule (copy), HttpService (copy), FFlagPlusMembershipConfigChangeCheck (copy)
+	-- upvalues: RobloxSubscriptionStoreModule (copy), FFlagTTOnboardingSheetModule (copy), IsRobloxSubscriptionProductFreeTrialModule (copy), FFlagEnablePlusReferralEntrypointTelemetry (copy), RobloxPlusSheetKindModule (copy), HttpService (copy), FFlagPlusMembershipConfigChangeCheck (copy)
 	local GetResult = RobloxSubscriptionStoreModule.get()
 	local EntryContext = GetResult.getEntryContext()
 	local RobloxSubscriptionProduct = GetResult.getRobloxSubscriptionProduct()
@@ -59,12 +58,10 @@ return function(Event_name)
 	if UniverseId ~= nil then
 		config.universe_id = UniverseId
 	end
-	if FFlagEnablePlusReferralTelemetryModule then
-		local ReferrerId: number = GetResult.getReferrerId()
-		
-		if ReferrerId and ReferrerId > 0 then
-			config.referrer_id = tostring(ReferrerId)
-		end
+	local ReferrerId: number = GetResult.getReferrerId()
+	
+	if ReferrerId and ReferrerId > 0 then
+		config.referrer_id = tostring(ReferrerId)
 	end
 	if FFlagEnablePlusReferralEntrypointTelemetry and EntryContext.entrypoint then
 		config.entrypoint = EntryContext.entrypoint

@@ -1174,10 +1174,14 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,คำอธิบาย
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
+CoreScripts.PublishAssetPrompt.Description.CreationError,ไม่สามารถสร้างผลงานของคุณได้เนื่องจากข้อผิดพลาด ส่งรายงานไปให้นักพัฒนาประสบการณ์นี้แล้ว
+CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,ช่วงเวลาการสั่งซื้อของคุณหมดอายุแล้ว โปรดลองอีกครั้ง
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,ฉันยอมรับว่าประสบการณ์นี้จะส่งไอเท็มสำหรับอวาตาร์ของฉันไปยังทีมกลั่นกรองและอัปโหลดไปยังงานสร้างสรรค์ของฉัน
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,ฉันยอมรับว่าประสบการณ์นี้จะส่งท่าทางของฉันไปยังทีมกลั่นกรองและอัปโหลดไปยังงานสร้างสรรค์ของฉัน
 CoreScripts.PublishAssetPrompt.DisclaimerImage,"ฉันยอมรับว่าประสบการณ์นี้จะส่งภาพของฉันไปยังทีมกลั่นกรองและอัปโหลดไปยังงานสร้างสรรค์ของฉัน โดยความเป็นส่วนตัวของภาพจะถูกตั้งค่าเป็น ""การใช้งานแบบเปิด"" ครีเอเตอร์หรือเกมใดๆ จึงสามารถนำไปใช้ได้"
 CoreScripts.PublishAssetPrompt.DisclaimerModel,เราจะตรวจสอบไอเท็มที่สร้าง คุณอาจไม่ได้รับเงินคืนสำหรับไอเท็มที่ถูกปฏิเสธเนื่องจากไม่เป็นไปตามมาตรฐานชุมชน
+CoreScripts.PublishAssetPrompt.Heading.CreationError,
+CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,หมดเวลาสร้างสรรค์
 CoreScripts.PublishAssetPrompt.InvalidDescription,คำอธิบายไม่ถูกต้อง
 CoreScripts.PublishAssetPrompt.InvalidName,ชื่อไม่ถูกต้อง
 CoreScripts.PublishAssetPrompt.Name,ชื่อ
@@ -2672,6 +2676,7 @@ Feature.Build.Message.FilesTrunatedSingular,เราเพิ่มไว้แ
 Feature.Build.Message.FilesTruncated,เราเพิ่มไว้แล้ว {count} ไฟล์ โปรดเพิ่มไฟล์ที่เหลือในข้อความถัดไป
 Feature.Build.Message.FinishedTitle,{TITLE}เสร็จแล้ว
 Feature.Build.Message.FriendsLoadFailed,ไม่สามารถโหลดเพื่อนได้ โปรดลองอีกครั้ง
+Feature.Build.Message.FtuxHintSend,เพิ่มรายละเอียดอีก หรือพร้อมเมื่อไรก็ส่งได้เลย
 Feature.Build.Message.GameNotCreated,สร้างเกมของคุณไม่สำเร็จ โปรดลองอีกครั้ง
 Feature.Build.Message.GamePublishFailed,ไม่สามารถเผยแพร่เกมของคุณได้ โปรดลองอีกครั้ง
 Feature.Build.Message.GameShared,แชร์เกมแล้ว
@@ -2801,6 +2806,7 @@ Feature.Build.Title.PromoteGameFreeSingular,คุณได้รับสิท
 Feature.Build.Title.PromoteGamePaid,มีผู้เล่นอีกมากมายรออยู่
 Feature.Build.Title.PushNotifications,การแจ้งเตือนแบบพุช
 Feature.Build.Title.QueueTasks,งาน
+Feature.Build.Title.QueueTasksPaused,งาน (หยุดชั่วคราวแล้ว)
 Feature.Build.Title.RestoreVersionConfirmation,ต้องการกู้คืน {VERSION} หรือไม่?
 Feature.Build.Title.RevertLastChange,เลิกทำการเปลี่ยนแปลงล่าสุดไหม?
 Feature.Build.Title.StopBuild,หยุดคำขอนี้ใช่ไหม?

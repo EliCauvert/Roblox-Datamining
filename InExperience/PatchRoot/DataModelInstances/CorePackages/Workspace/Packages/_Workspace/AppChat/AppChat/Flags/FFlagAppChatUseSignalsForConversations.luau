@@ -1,3 +1,1 @@
-﻿local FFlagAppChatReadMessageListFromSignalsStoreModule = require(script.Parent.FFlagAppChatReadMessageListFromSignalsStore)
-
-return game:DefineFastFlag("AppChatUseSignalsForConversations5", false) and FFlagAppChatReadMessageListFromSignalsStoreModule
+﻿return game:DefineFastFlag("AppChatUseSignalsForConversations5", false)

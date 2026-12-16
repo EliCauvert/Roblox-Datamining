@@ -229,7 +229,7 @@ return {
 		-- upvalues: GetPriceStatusInShopFunction (copy), PriceStatus (copy)
 		return (if GetPriceStatusInShopFunction(p14) == PriceStatus.PurchaseFromResale then p14.collectibleItemDetails and p14.collectibleItemDetails.lowestResalePrice else p14.priceInRobux) or 0
 	end,
-	buildPurchaseRequest = function(List, p14)
+	buildPurchaseRequest = function(List)
 		-- upvalues: GetPriceStatusInShopFunction (copy), PriceStatus (copy), EnumsModule (copy)
 		local config = {
 			totalPrice = 0,
@@ -238,7 +238,7 @@ return {
 			purchasedWearIds = {},
 			purchasedItemIds = {},
 			purchasedBundleIds = {},
-			purchasedItems = if p14 then {} else nil
+			purchasedItems = {}
 		}
 		local t = {}
 		
@@ -262,15 +262,13 @@ return {
 					config.totalPrice += LowestResalePrice
 					config.count += 1
 					table.insert(config.purchasedItemIds, Id)
+					table.insert(config.purchasedItems, {
+						itemId = Id,
+						itemType = value.itemType,
+						itemSubType = tonumber(value.itemSubType),
+						priceInRobux = LowestResalePrice
+					})
 					
-					if config.purchasedItems then
-						table.insert(config.purchasedItems, {
-							itemId = Id,
-							itemType = value.itemType,
-							itemSubType = tonumber(value.itemSubType),
-							priceInRobux = LowestResalePrice
-						})
-					end
 					if value.itemType == EnumsModule.ItemTypes.Bundle then
 						table.insert(config.purchasedBundleIds, Id)
 					end
@@ -291,9 +289,9 @@ return {
 		-- upvalues: GetPriceStatusInShopFunction (copy), PriceStatus (copy)
 		table.sort(List, function(A, B): boolean
 			-- upvalues: GetPriceStatusInShopFunction (upval), PriceStatus (upval)
-			local function _(p15): number
+			local function _(p14): number
 				-- upvalues: GetPriceStatusInShopFunction (upval), PriceStatus (upval)
-				local PriceStatusInShop = GetPriceStatusInShopFunction(p15)
+				local PriceStatusInShop = GetPriceStatusInShopFunction(p14)
 				local IsPriceStatusInShopMatch: boolean = PriceStatusInShop == PriceStatus.Free or (PriceStatusInShop == PriceStatus.PurchaseFromRoblox or PriceStatusInShop == PriceStatus.PurchaseFromResale)
 				
 				return if IsPriceStatusInShopMatch then 0 elseif PriceStatusInShop == PriceStatus.Owned or PriceStatusInShop == PriceStatus.QuantityLimitReached then 1 else 2
@@ -310,9 +308,9 @@ return {
 		
 		return List
 	end,
-	getPriceStatus = function(p15)
+	getPriceStatus = function(p14)
 		-- upvalues: GetPriceStatusInShopFunction (copy)
-		return GetPriceStatusInShopFunction(p15)
+		return GetPriceStatusInShopFunction(p14)
 	end,
 	PriceStatusEnum = PriceStatus
 }

@@ -4,10 +4,12 @@ local FoundationModule = require(Parent.Foundation)
 local MarkdownModule = require(Parent.Markdown)
 local ReactModule = require(Parent.React)
 local ChatScrollAnchorContextModule = require(BuildExperience.Chat.ChatScrollAnchorContext)
+local FFlagBuildExperienceStepBodyMediumTextModule = require(BuildExperience.Flags.FFlagBuildExperienceStepBodyMediumText)
 local FFlagBuildExperienceStepTextAnimationModule = require(BuildExperience.Flags.FFlagBuildExperienceStepTextAnimation)
 local FFlagBuildExperienceTurnWorkTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceTurnWorkTelemetry)
 local TurnWorkTelemetryContextModule = require(BuildExperience.Chat.TurnWorkTelemetryContext)
 local FFlagBuildExperienceChatAccordionScrollAnchorModule = require(BuildExperience.Flags.FFlagBuildExperienceChatAccordionScrollAnchor)
+local FFlagBuildExperienceChatPerfOptModule = require(BuildExperience.Flags.FFlagBuildExperienceChatPerfOpt)
 local HeightRevealModule = if FFlagBuildExperienceStepTextAnimationModule then require(script.Parent.HeightReveal) else nil
 local EscapeRichTextModule = require(BuildExperience.utils.escapeRichText)
 local GetMarkdownRendererPropsModule = require(BuildExperience.utils.getMarkdownRendererProps)
@@ -49,7 +51,7 @@ local function getBodyText(Body, Answers)
 end
 
 local function createBody(p1, p2)
-	-- upvalues: ReactModule (copy), View (copy), Text (copy), MarkdownViewer (copy)
+	-- upvalues: ReactModule (copy), View (copy), Text (copy), FFlagBuildExperienceStepBodyMediumTextModule (copy), MarkdownViewer (copy)
 	return ReactModule.createElement(View, {
 		LayoutOrder = 2,
 		tag = "row gap-small size-full-0 auto-y padding-y-xxsmall"
@@ -70,10 +72,10 @@ local function createBody(p1, p2)
 		Content = ReactModule.createElement(View, { LayoutOrder = 2, tag = "col gap-small fill auto-y" }, {
 			Text = if p1.bodyText == nil then nil else ReactModule.createElement(Text, {
 				LayoutOrder = 1,
-				tag = "size-full-0 auto-y text-body-small text-wrap text-align-x-left content-muted",
 				RichText = p1.hasAnswers,
 				Text = p1.bodyText,
-				testId = if p2 then nil else "StepActivityRow.Body"
+				testId = if p2 then nil else "StepActivityRow.Body",
+				tag = if FFlagBuildExperienceStepBodyMediumTextModule then "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-muted" else "size-full-0 auto-y text-body-small text-wrap text-align-x-left content-muted"
 			}),
 			Markdown = if p1.markdown == nil then nil else ReactModule.createElement(MarkdownViewer, {
 				Markdown = p1.markdown,
@@ -88,8 +90,8 @@ local function createBody(p1, p2)
 	})
 end
 
-return function(Frame)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), getBodyText (copy), GetMarkdownRendererPropsModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule (copy), TurnWorkTelemetryContextModule (copy), EscapeRichTextModule (copy), FFlagBuildExperienceStepTextAnimationModule (copy), createBody (copy), View (copy), StateLayerAffordance (copy), Icon (copy), IconName (copy), IconSize (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), Text (copy), HeightRevealModule (copy)
+local function StepActivityRow(Frame)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), getBodyText (copy), GetMarkdownRendererPropsModule (copy), FFlagBuildExperienceChatPerfOptModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule (copy), TurnWorkTelemetryContextModule (copy), EscapeRichTextModule (copy), FFlagBuildExperienceStepTextAnimationModule (copy), createBody (copy), View (copy), StateLayerAffordance (copy), Icon (copy), IconName (copy), IconSize (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), Text (copy), HeightRevealModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseBindingResult = ReactModule.useBinding(0)
 	local Size500 = UseTokensResult.Size.Size_500
@@ -104,6 +106,8 @@ return function(Frame)
 	end, { UseTokensResult })
 	local IsIsExpanded = Frame.isExpanded == true
 	local OnToggleFunction = Frame.onToggle
+	local RowId = if FFlagBuildExperienceChatPerfOptModule then Frame.rowId else nil
+	local OnToggleRow = if FFlagBuildExperienceChatPerfOptModule then Frame.onToggleRow else nil
 	local UseRefResult = if FFlagBuildExperienceChatAccordionScrollAnchorModule then ReactModule.useRef(nil) else nil
 	local UseContextResult = if FFlagBuildExperienceChatAccordionScrollAnchorModule then ReactModule.useContext(ChatScrollAnchorContextModule) else nil
 	local UseContextResult1 = if FFlagBuildExperienceTurnWorkTelemetryModule then ReactModule.useContext(TurnWorkTelemetryContextModule) else nil
@@ -128,17 +132,25 @@ return function(Frame)
 		end, { UseContextResult1, HasBodyText1 })
 	end
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: FFlagBuildExperienceChatAccordionScrollAnchorModule (upval), UseContextResult (copy), UseRefResult (copy), UseContextResult1 (copy), Index (copy), IsIsExpanded (copy), OnToggleFunction (copy)
+		-- upvalues: FFlagBuildExperienceChatAccordionScrollAnchorModule (upval), UseContextResult (copy), UseRefResult (copy), UseContextResult1 (copy), Index (copy), IsIsExpanded (copy), FFlagBuildExperienceChatPerfOptModule (upval), OnToggleRow (copy), RowId (copy), OnToggleFunction (copy)
 		if FFlagBuildExperienceChatAccordionScrollAnchorModule and UseContextResult ~= nil and UseRefResult ~= nil then
 			UseContextResult(UseRefResult.current)
 		end
 		if UseContextResult1 ~= nil then
 			UseContextResult1.recordStepToggle(Index, not IsIsExpanded)
 		end
+		if FFlagBuildExperienceChatPerfOptModule and OnToggleRow ~= nil and RowId ~= nil then
+			OnToggleRow(RowId, not IsIsExpanded)
+			
+			return
+		end
 		if OnToggleFunction ~= nil then
 			OnToggleFunction()
 		end
-	end, if FFlagBuildExperienceTurnWorkTelemetryModule then {
+	end, if FFlagBuildExperienceChatPerfOptModule then {
+		UseContextResult, OnToggleFunction, OnToggleRow, RowId, UseContextResult1,
+		Index, IsIsExpanded
+	} elseif FFlagBuildExperienceTurnWorkTelemetryModule then {
 		UseContextResult,
 		OnToggleFunction,
 		UseContextResult1,
@@ -249,3 +261,5 @@ return function(Frame)
 		})
 	})
 end
+
+return if FFlagBuildExperienceChatPerfOptModule then ReactModule.memo(StepActivityRow) else StepActivityRow

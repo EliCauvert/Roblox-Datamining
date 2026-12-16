@@ -15,6 +15,7 @@ local ImageSetLabel = UIBloxModule.Core.ImageSet.ImageSetLabel
 local Default = require(Parent.LoggingProtocol).default
 local UserInputService = game:GetService("UserInputService")
 local Players = game:GetService("Players")
+local ChatInputBar = require(AppChat.Constants).ChatInputBar
 local WithChatPagePaddingModule = require(AppChat.Contexts.ChatPagePadding.withChatPagePadding)
 local WithSelectionCursorProviderFunction = UIBloxModule.App.SelectionImage.withSelectionCursorProvider
 local CursorKind = UIBloxModule.App.SelectionImage.CursorKind
@@ -37,7 +38,6 @@ ChatInputBarDeprecated.defaultProps = {
 	sendButtonContainerSize = 45,
 	LayoutOrder = 0,
 	maxKeystrokeDataLength = 200,
-	messageListRef = nil,
 	isDisabled = false,
 	disabledEndTimestampDisplay = nil,
 	moreMenuEnabled = false,
@@ -57,7 +57,7 @@ ChatInputBarDeprecated.defaultProps = {
 }
 
 function ChatInputBarDeprecated.init(p1)
-	-- upvalues: RoactModule (copy), UserInputService (copy), GetTextSizeFunction (copy), GetAppFeaturePoliciesFunction (copy), GetFIntAppChatBehaviorCollectionEnabledPercentageModule (copy), Players (copy), IsMessageValidModule (copy), IsKeyCodePressedModule (copy), AppChatUseTextBoxTextOnSend (copy), Text (copy), SendButtonClickActionResultModule (copy), FFlagAppChatOnConsoles (copy), IsTenFootInterfaceFunction (copy)
+	-- upvalues: RoactModule (copy), UserInputService (copy), GetTextSizeFunction (copy), ChatInputBar (copy), GetAppFeaturePoliciesFunction (copy), GetFIntAppChatBehaviorCollectionEnabledPercentageModule (copy), Players (copy), IsMessageValidModule (copy), IsKeyCodePressedModule (copy), AppChatUseTextBoxTextOnSend (copy), Text (copy), SendButtonClickActionResultModule (copy), FFlagAppChatOnConsoles (copy), IsTenFootInterfaceFunction (copy)
 	p1.isMounted = false
 	p1.state = {
 		showSendChat = false,
@@ -66,7 +66,6 @@ function ChatInputBarDeprecated.init(p1)
 		inputText = p1.props.initialInputText
 	}
 	p1.inputBoxRef = p1.props.inputBoxRef or RoactModule.createRef()
-	p1.messageListRef = p1.props.messageListRef
 	p1.inputBoxFocusLossKeyCodeRef = RoactModule.createRef()
 	p1.inputBoxFocusLossKeyCodeRef.current = Enum.KeyCode.None
 	p1.inputBarRef = p1.props.inputBarRef or RoactModule.createRef()
@@ -75,8 +74,8 @@ function ChatInputBarDeprecated.init(p1)
 	p1.textChangedFallback = p1.props.textChangedFallback or not UserInputService.KeyboardEnabled
 	
 	function p1.heightOfFourLines(p2, p3, X)
-		-- upvalues: GetTextSizeFunction (upval)
-		return GetTextSizeFunction("A\nB\nC\nD", p3, p2, Vector2.new(X, 10000)).Y
+		-- upvalues: GetTextSizeFunction (upval), ChatInputBar (upval)
+		return GetTextSizeFunction("A\nB\nC\nD", p3, p2, Vector2.new(X, ChatInputBar.TEXT_MEASUREMENT_LIMIT)).Y
 	end
 	
 	function p1.isMoreMenuEnabled()
@@ -85,8 +84,8 @@ function ChatInputBarDeprecated.init(p1)
 	end
 	
 	function p1.calculateInputBoxHeight(InputText, BodyLargeFont, ScaledBaseSize, X): number
-		-- upvalues: GetTextSizeFunction (upval), p1 (copy)
-		local Y: number = GetTextSizeFunction(InputText, ScaledBaseSize, BodyLargeFont, Vector2.new(X, 10000)).Y
+		-- upvalues: GetTextSizeFunction (upval), ChatInputBar (upval), p1 (copy)
+		local Y: number = GetTextSizeFunction(InputText, ScaledBaseSize, BodyLargeFont, Vector2.new(X, ChatInputBar.TEXT_MEASUREMENT_LIMIT)).Y
 		local HeightOfFourLinesResult: number = p1.heightOfFourLines(BodyLargeFont, ScaledBaseSize, X)
 		local NewScaledBaseSize: number = if p1.isMoreMenuEnabled() then ScaledBaseSize + math.min(Y, HeightOfFourLinesResult) else ScaledBaseSize + math.min(Y, HeightOfFourLinesResult) + 16
 		
@@ -184,11 +183,6 @@ function ChatInputBarDeprecated.init(p1)
 				end
 				None = SendButtonClickActionResultModule.WillSend
 			end
-			local ListRef = p1.messageListRef and (p1.messageListRef.current and p1.messageListRef.current._listRef)
-			
-			if ListRef then
-				ListRef:scrollToOffset({ offset = 0 })
-			end
 		else
 			None = if IsMessageValidModule1 then SendButtonClickActionResultModule.MessageInvalid else SendButtonClickActionResultModule.ButtonInactive
 		end
@@ -244,13 +238,13 @@ function ChatInputBarDeprecated.render(p1)
 end
 
 function ChatInputBarDeprecated.renderContent(p1, IsDisabled)
-	-- upvalues: WithStyleFunction (copy), WithChatPagePaddingModule (copy), WithSelectionCursorProviderFunction (copy), FFlagAppChatOnConsoles (copy), IsVRAppBuildFunction (copy), IsTenFootInterfaceFunction (copy), RoactModule (copy), ImageSetLabel (copy), Images (copy), Interactable (copy), CursorKind (copy), ChatInputBoxDisabledModule (copy), CallbackInputBox (copy), IconSize (copy)
+	-- upvalues: WithStyleFunction (copy), WithChatPagePaddingModule (copy), WithSelectionCursorProviderFunction (copy), FFlagAppChatOnConsoles (copy), IsVRAppBuildFunction (copy), IsTenFootInterfaceFunction (copy), ChatInputBar (copy), RoactModule (copy), ImageSetLabel (copy), Images (copy), Interactable (copy), CursorKind (copy), ChatInputBoxDisabledModule (copy), CallbackInputBox (copy), IconSize (copy)
 	return WithStyleFunction(function(p2)
-		-- upvalues: WithChatPagePaddingModule (upval), WithSelectionCursorProviderFunction (upval), FFlagAppChatOnConsoles (upval), IsVRAppBuildFunction (upval), IsTenFootInterfaceFunction (upval), p1 (copy), IsDisabled (copy), RoactModule (upval), ImageSetLabel (upval), Images (upval), Interactable (upval), CursorKind (upval), ChatInputBoxDisabledModule (upval), CallbackInputBox (upval), IconSize (upval)
+		-- upvalues: WithChatPagePaddingModule (upval), WithSelectionCursorProviderFunction (upval), FFlagAppChatOnConsoles (upval), IsVRAppBuildFunction (upval), IsTenFootInterfaceFunction (upval), p1 (copy), ChatInputBar (upval), IsDisabled (copy), RoactModule (upval), ImageSetLabel (upval), Images (upval), Interactable (upval), CursorKind (upval), ChatInputBoxDisabledModule (upval), CallbackInputBox (upval), IconSize (upval)
 		return WithChatPagePaddingModule(function(p3)
-			-- upvalues: WithSelectionCursorProviderFunction (upval), p2 (copy), FFlagAppChatOnConsoles (upval), IsVRAppBuildFunction (upval), IsTenFootInterfaceFunction (upval), p1 (upval), IsDisabled (upval), RoactModule (upval), ImageSetLabel (upval), Images (upval), Interactable (upval), CursorKind (upval), ChatInputBoxDisabledModule (upval), CallbackInputBox (upval), IconSize (upval)
+			-- upvalues: WithSelectionCursorProviderFunction (upval), p2 (copy), FFlagAppChatOnConsoles (upval), IsVRAppBuildFunction (upval), IsTenFootInterfaceFunction (upval), p1 (upval), ChatInputBar (upval), IsDisabled (upval), RoactModule (upval), ImageSetLabel (upval), Images (upval), Interactable (upval), CursorKind (upval), ChatInputBoxDisabledModule (upval), CallbackInputBox (upval), IconSize (upval)
 			return WithSelectionCursorProviderFunction(function(Callback)
-				-- upvalues: p2 (upval), FFlagAppChatOnConsoles (upval), IsVRAppBuildFunction (upval), IsTenFootInterfaceFunction (upval), p1 (upval), p3 (copy), IsDisabled (upval), RoactModule (upval), ImageSetLabel (upval), Images (upval), Interactable (upval), CursorKind (upval), ChatInputBoxDisabledModule (upval), CallbackInputBox (upval), WithSelectionCursorProviderFunction (upval), IconSize (upval)
+				-- upvalues: p2 (upval), FFlagAppChatOnConsoles (upval), IsVRAppBuildFunction (upval), IsTenFootInterfaceFunction (upval), p1 (upval), p3 (copy), ChatInputBar (upval), IsDisabled (upval), RoactModule (upval), ImageSetLabel (upval), Images (upval), Interactable (upval), CursorKind (upval), ChatInputBoxDisabledModule (upval), CallbackInputBox (upval), WithSelectionCursorProviderFunction (upval), IconSize (upval)
 				local _Font = p2.Font
 				local BodyLargeFont = p2.Tokens.Typography.BodyLarge.Font
 				local ScaledBaseSize = _Font.BaseSize * _Font.Body.RelativeSize
@@ -260,7 +254,7 @@ function ChatInputBarDeprecated.renderContent(p1, IsDisabled)
 				if FrameHeight == 0 then
 					FrameHeight = p1.calculateInputBoxHeight(p1.state.inputText, BodyLargeFont, ScaledBaseSize, p1.state.chatBarWidth)
 				end
-				local _UDim: UDim = if IsDisabled then UDim.new(0, p3.right) else UDim.new(0, (math.max(p3.right - 6, 0)))
+				local _UDim: UDim = if IsDisabled then UDim.new(0, p3.right) else UDim.new(0, (math.max(p3.right - ChatInputBar.SEND_ICON_INSET, 0)))
 				
 				return RoactModule.createElement("Frame", {
 					BorderSizePixel = 0,

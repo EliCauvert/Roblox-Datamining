@@ -100,7 +100,6 @@ local BuildEligibilityDialogModule = require(script.Parent.Components.BuildEligi
 local UseBuildPageEligibilityModule = require(script.Parent.useBuildPageEligibility)
 local BuildComingSoonViewModule = require(script.Parent.Components.BuildComingSoon.BuildComingSoonView)
 local UniversalAppPolicyModule = require(Parent.UniversalAppPolicy)
-local FFlagBuildComingSoonModule = require(script.Parent.Flags.FFlagBuildComingSoon)
 local PublishSheetControllerModule = if FFlagBuildPublishNavigationSheetModule then require(script.Parent.Components.PublishSheet.PublishSheetController) else nil
 local UseTTINavigationTrackingFunction = require(Parent.TTINavigationTracking).useTTINavigationTracking
 
@@ -399,13 +398,6 @@ local function BuildHomeScreen(p2)
 	})
 end
 
-local function BuildHomeOrComingSoonScreen(p2)
-	-- upvalues: UniversalAppPolicyModule (copy), ReactModule (copy), BuildComingSoonViewModule (copy), BuildHomeScreen (copy)
-	return if UniversalAppPolicyModule.useAppPolicy(function(p3)
-		return p3.getCanViewBuildComingSoon()
-	end) then ReactModule.createElement(BuildComingSoonViewModule) else ReactModule.createElement(BuildHomeScreen, p2)
-end
-
 local function BuildSearchResults(p2)
 	-- upvalues: ReactModule (copy), SearchEmptyStateModule (copy), ExperienceResultsListModule (copy)
 	local UseDraftQueryResult = p2.searchQueryStore.useDraftQuery()
@@ -619,7 +611,12 @@ end
 local List = {
 	{
 		[config.BuildHome] = {
-			screen = if FFlagBuildComingSoonModule then BuildHomeOrComingSoonScreen else BuildHomeScreen
+			screen = function(p2)
+				-- upvalues: UniversalAppPolicyModule (copy), ReactModule (copy), BuildComingSoonViewModule (copy), BuildHomeScreen (copy)
+				return if UniversalAppPolicyModule.useAppPolicy(function(p3)
+					return p3.getCanViewBuildComingSoon()
+				end) then ReactModule.createElement(BuildComingSoonViewModule) else ReactModule.createElement(BuildHomeScreen, p2)
+			end
 		}
 	},
 	{

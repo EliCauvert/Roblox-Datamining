@@ -53,6 +53,7 @@ local HoverTileCoordinator = GameTileModule.HoverTileCoordinator
 local TileVideoBlockingConfig = GameTileModule.TileVideoBlockingConfig
 local GetAvailableGameTileOverflowMenuItemsFunction = GameTileModule.getAvailableGameTileOverflowMenuItems
 local SpanTileOverflowMenuModule = require(SponsoredTiles.SpanTileOverflowMenu.SpanTileOverflowMenu)
+local OneByTwoTileLayoutModule = require(SponsoredTiles.OneByTwoTileLayout)
 local AppBloxModule = require(Parent.AppBlox)
 local GetOverflowMenuSignalStoreFunction = AppBloxModule.getOverflowMenuSignalStore
 local UseOverflowMenuOpenFunction = AppBloxModule.useOverflowMenuOpen
@@ -73,19 +74,24 @@ local FFlagLuaAppAllowNoCtaGameOneByTwoTiles = SharedFlagsModule.FFlagLuaAppAllo
 local FFlagLuaAppSponsoredTileFootnoteText = SharedFlagsModule.FFlagLuaAppSponsoredTileFootnoteText
 local FFlagLuaAppSponsoredTileBadgeContentPaddingModule = require(SponsoredTiles.Flags.FFlagLuaAppSponsoredTileBadgeContentPadding)
 local FFlagLuaAppAdClickoutEventModule = require(SponsoredTiles.Flags.FFlagLuaAppAdClickoutEvent)
-local LuaAppOneByTwoTileLogoWidthPercentLandscapeRatio = game:DefineFastInt("LuaAppOneByTwoTileLogoWidthPercentLandscape", 40) / 100
-local LuaAppOneByTwoTileLogoWidthPercentSquareRatio = game:DefineFastInt("LuaAppOneByTwoTileLogoWidthPercentSquare", 25) / 100
+local FFlagLuaAppSpanTileLayoutSplitModule = require(SponsoredTiles.Flags.FFlagLuaAppSpanTileLayoutSplit)
+local FIntLuaAppOneByTwoTileLogoWidthPercentSquareModule: number = require(SponsoredTiles.Flags.FIntLuaAppOneByTwoTileLogoWidthPercentSquare)
+local FIntLuaAppOneByTwoTileGradientBottomTransparencyPercentModule: number = require(SponsoredTiles.Flags.FIntLuaAppOneByTwoTileGradientBottomTransparencyPercent)
+local FIntLuaAppOneByTwoTileGradientTopTransparencyPercentModule: number = require(SponsoredTiles.Flags.FIntLuaAppOneByTwoTileGradientTopTransparencyPercent)
+local FIntLuaAppOneByTwoTileGradientBottomHeightPercentModule: number = require(SponsoredTiles.Flags.FIntLuaAppOneByTwoTileGradientBottomHeightPercent)
+local FIntLuaAppOneByTwoTileLogoWidthPercentLandscapeModuleRatio = require(SponsoredTiles.Flags.FIntLuaAppOneByTwoTileLogoWidthPercentLandscape) / 100
+local FIntLuaAppOneByTwoTileLogoWidthPercentSquareModuleRatio = FIntLuaAppOneByTwoTileLogoWidthPercentSquareModule / 100
 local TileLongPress: string = if FFlagLuaAppFeatureTileHapticsFix then "TileLongPress" else "OneByTwoTileLongPress"
-local LuaAppOneByTwoTileGradientBottomTransparencyPercentRatio = game:DefineFastInt("LuaAppOneByTwoTileGradientBottomTransparencyPercent", 25) / 100
-local LuaAppOneByTwoTileGradientTopTransparencyPercentRatio = game:DefineFastInt("LuaAppOneByTwoTileGradientTopTransparencyPercent", 100) / 100
-local LuaAppOneByTwoTileGradientBottomHeightPercentRatio = game:DefineFastInt("LuaAppOneByTwoTileGradientBottomHeightPercent", 50) / 100
+local FIntLuaAppOneByTwoTileGradientBottomTransparencyPercentModuleRatio = FIntLuaAppOneByTwoTileGradientBottomTransparencyPercentModule / 100
+local FIntLuaAppOneByTwoTileGradientTopTransparencyPercentModuleRatio = FIntLuaAppOneByTwoTileGradientTopTransparencyPercentModule / 100
+local FIntLuaAppOneByTwoTileGradientBottomHeightPercentModuleRatio = FIntLuaAppOneByTwoTileGradientBottomHeightPercentModule / 100
 
 local function _(p1, p2)
 	return if p1 == nil or p1 == "" then if p2 == nil or p2 == "" then nil else p2 else p1
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseTokensFunction (copy), ResponsiveModule (copy), ReactModule (copy), UseIsHoveredTileFunction (copy), OmniRecommendationsContentType (copy), GameHydrationReactModule (copy), UseOverflowMenuOpenFunction (copy), UseTriggerFeedbackFunction (copy), DiscoveryEventErrorLogger (copy), GameCollectionItemTypes (copy), FFlagLuaAppEnableOneByTwoTileFunnelTelemetry (copy), OneByTwoTileTelemetry (copy), FFlagLuaAppVideoAutoplayOneByTwoConcurrentPlayback (copy), FFlagLuaAppOneByTwoHoverIdleAutoplay (copy), VideoPlaybackCoordinator (copy), AdsViewportAutoplayCandidateTagModule (copy), UseTagAsAdsViewportAutoplayCandidateModule (copy), UseTagAsViewportAutoplayCandidateFunction (copy), UseTagAsSponsoredAdViewabilityCandidateFunction (copy), GetAvailableGameTileOverflowMenuItemsFunction (copy), FFlagLuaAppSduiSponsoredOneByTwoTile (copy), TileLongPress (copy), GetOverflowMenuSignalStoreFunction (copy), VideoLoadingState (copy), FFlagLuaAppSuppressVideoDetectorDuringScroll (copy), FFlagLuaAppSuppressOneByTwoVideoDetectorDuringScroll (copy), UseCanDevicePlayVideoPreviewFunction (copy), TileVideoBlockingConfig (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), AppSessionService (copy), UseNavigationFunction (copy), UseLocalizationFunction (copy), FFlagLuaAppAllowNoCtaGameOneByTwoTiles (copy), DiscoveryAnalyticsModule (copy), SponsoredGamesRecordClickFunction (copy), SetGamePlaySessionFunction (copy), SessionType (copy), HoverTileCoordinator (copy), VideoEndReason (copy), AppPage (copy), FFlagLuaAppAdClickoutEventModule (copy), SponsoredTilesTelemetryModule (copy), FFlagLuaAppAdClickoutDeeplink (copy), OpenAdClickoutUrlModule (copy), ImpressionsTagUtility (copy), UseValidTileBadgesFunction (copy), LuaAppOneByTwoTileLogoWidthPercentLandscapeRatio (copy), LuaAppOneByTwoTileLogoWidthPercentSquareRatio (copy), ButtonSize (copy), FFlagLuaAppSponsoredTileFootnoteText (copy), VideoDisplay (copy), LuaAppOneByTwoTileGradientTopTransparencyPercentRatio (copy), LuaAppOneByTwoTileGradientBottomHeightPercentRatio (copy), LuaAppOneByTwoTileGradientBottomTransparencyPercentRatio (copy), GameTileThumbnailBadges (copy), FFlagLuaAppSponsoredTileBadgeContentPaddingModule (copy), Image (copy), SpanTileOverflowMenuModule (copy), NormalizeFontFaceFunction (copy), PlayButton (copy), SponsoredFootnoteLabelModule (copy), FFlagLuaAppGameTileSelectionVideoPlayback (copy), GetPlaybackDetectionMethodFunction (copy), VideoPlaybackDetector (copy), VideoPlaybackDetectionMethod (copy), FIntLuaAppGameTileVideoDwellTimeInSec (copy), FIntLuaAppGameTileVideoVisiblePercent (copy)
+	-- upvalues: UseTokensFunction (copy), ResponsiveModule (copy), ReactModule (copy), UseIsHoveredTileFunction (copy), OmniRecommendationsContentType (copy), GameHydrationReactModule (copy), UseOverflowMenuOpenFunction (copy), UseTriggerFeedbackFunction (copy), DiscoveryEventErrorLogger (copy), GameCollectionItemTypes (copy), FFlagLuaAppEnableOneByTwoTileFunnelTelemetry (copy), OneByTwoTileTelemetry (copy), FFlagLuaAppVideoAutoplayOneByTwoConcurrentPlayback (copy), FFlagLuaAppOneByTwoHoverIdleAutoplay (copy), VideoPlaybackCoordinator (copy), AdsViewportAutoplayCandidateTagModule (copy), UseTagAsAdsViewportAutoplayCandidateModule (copy), UseTagAsViewportAutoplayCandidateFunction (copy), UseTagAsSponsoredAdViewabilityCandidateFunction (copy), GetAvailableGameTileOverflowMenuItemsFunction (copy), FFlagLuaAppSduiSponsoredOneByTwoTile (copy), TileLongPress (copy), GetOverflowMenuSignalStoreFunction (copy), VideoLoadingState (copy), FFlagLuaAppSuppressVideoDetectorDuringScroll (copy), FFlagLuaAppSuppressOneByTwoVideoDetectorDuringScroll (copy), UseCanDevicePlayVideoPreviewFunction (copy), TileVideoBlockingConfig (copy), UseRoactServiceFunction (copy), RoactNetworking (copy), AppSessionService (copy), UseNavigationFunction (copy), UseLocalizationFunction (copy), FFlagLuaAppAllowNoCtaGameOneByTwoTiles (copy), DiscoveryAnalyticsModule (copy), SponsoredGamesRecordClickFunction (copy), SetGamePlaySessionFunction (copy), SessionType (copy), HoverTileCoordinator (copy), VideoEndReason (copy), AppPage (copy), FFlagLuaAppAdClickoutEventModule (copy), SponsoredTilesTelemetryModule (copy), FFlagLuaAppAdClickoutDeeplink (copy), OpenAdClickoutUrlModule (copy), ImpressionsTagUtility (copy), UseValidTileBadgesFunction (copy), FIntLuaAppOneByTwoTileLogoWidthPercentLandscapeModuleRatio (copy), FIntLuaAppOneByTwoTileLogoWidthPercentSquareModuleRatio (copy), ButtonSize (copy), FFlagLuaAppSponsoredTileFootnoteText (copy), FFlagLuaAppSpanTileLayoutSplitModule (copy), VideoDisplay (copy), NormalizeFontFaceFunction (copy), PlayButton (copy), SponsoredFootnoteLabelModule (copy), SpanTileOverflowMenuModule (copy), OneByTwoTileLayoutModule (copy), FIntLuaAppOneByTwoTileGradientTopTransparencyPercentModuleRatio (copy), FIntLuaAppOneByTwoTileGradientBottomHeightPercentModuleRatio (copy), FIntLuaAppOneByTwoTileGradientBottomTransparencyPercentModuleRatio (copy), GameTileThumbnailBadges (copy), FFlagLuaAppSponsoredTileBadgeContentPaddingModule (copy), Image (copy), FFlagLuaAppGameTileSelectionVideoPlayback (copy), GetPlaybackDetectionMethodFunction (copy), VideoPlaybackDetector (copy), VideoPlaybackDetectionMethod (copy), FIntLuaAppGameTileVideoDwellTimeInSec (copy), FIntLuaAppGameTileVideoVisiblePercent (copy)
 	local UseTokensResult = UseTokensFunction()
 	local IsUseResponsiveResultMatch = ResponsiveModule.useResponsive({ ResponsiveModule.BreakpointConfig.sizes.Small }) == ResponsiveModule.Keys.Small
 	local UseRefResult = ReactModule.useRef(nil)
@@ -513,13 +519,13 @@ return ReactModule.memo(function(p1)
 	local UseValidTileBadgesResult = UseValidTileBadgesFunction(p1.universeId or "", p1.topicId, p1.badgeOverride)
 	local Number: number? = tonumber(p1.logoAspectRatio)
 	local Number1: number = if Number and Number > 0 then Number else 1
-	local LuaAppOneByTwoTileLogoWidthPercentLandscapeRatio1 = if Number1 == 3 then LuaAppOneByTwoTileLogoWidthPercentLandscapeRatio else LuaAppOneByTwoTileLogoWidthPercentSquareRatio
-	local Size500 = nil
-	local XXSmall = nil
+	local FIntLuaAppOneByTwoTileLogoWidthPercentLandscapeModuleRatio1 = if Number1 == 3 then FIntLuaAppOneByTwoTileLogoWidthPercentLandscapeModuleRatio else FIntLuaAppOneByTwoTileLogoWidthPercentSquareModuleRatio
 	local Medium = nil
+	local Size500 = nil
 	local TitleLarge = nil
 	local BodySmall = nil
 	local Size600 = nil
+	local XXSmall = nil
 	local Small = nil
 	local Size800 = nil
 	local TitleSmall = nil
@@ -549,7 +555,111 @@ return ReactModule.memo(function(p1)
 	local PlaybackDetectionMethod = if FFlagLuaAppOneByTwoHoverIdleAutoplay or FFlagLuaAppGameTileSelectionVideoPlayback then GetPlaybackDetectionMethodFunction(UsePreferredInputResult, IsNotUseLastInputResultMatch) else nil
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
-		Tile = ReactModule.createElement("Frame", {
+		Tile = if FFlagLuaAppSpanTileLayoutSplitModule then ReactModule.createElement(OneByTwoTileLayoutModule, {
+			rootSize = if FFlagLuaAppSduiSponsoredOneByTwoTile then p1.rootSize else nil,
+			size = p1.size,
+			layoutOrder = p1.index,
+			zIndex = p1.zIndex,
+			selectionOrder = p1.SelectionOrder,
+			rootRef = UseRefResult1,
+			tileRef = UseRefResult,
+			onActivated = UseResult11,
+			onTouchLongPress = UseResult3,
+			onSelectionGained = UseResult1,
+			onSelectionLost = UseResult2,
+			onGuiStateChanged = UseResult,
+			media = ReactModule.createElement(VideoDisplay, {
+				muted = true,
+				ZIndex = 0,
+				video = `rbxassetid://{p1.primaryVideoAssetId}`,
+				thumbnail = `rbxassetid://{p1.primaryImageAssetId}`,
+				shouldStartPlayback = UseStateResult5,
+				loadImmediately = UseStateResult6 and UseStateResult4 ~= VideoLoadingState.Failed,
+				looped = not FFlagLuaAppOneByTwoHoverIdleAutoplay or (not IsUserIntentWithSelectiveAutoplay1 or UseIsHoveredTileResult),
+				Size = UDim2.fromScale(1, 1),
+				ScaleType = Enum.ScaleType.Crop,
+				cornerRadius = UseTokensResult.Radius.Medium,
+				onVideoLoaded = UseResult4,
+				onLoadingStateChanged = OnLoadingStateChanged,
+				onVideoEnded = if FFlagLuaAppOneByTwoHoverIdleAutoplay and IsUserIntentWithSelectiveAutoplay1 then UseResult6 else nil,
+				onVideoLooped = UseResult5,
+				onVideoProgressChanged = UseResult7,
+				videoPlaybackStateRef = if IsNotAdIdMatch then UseRefResult3 else nil
+			}),
+			tileBadges = UseValidTileBadgesResult,
+			logoImageAssetId = p1.logoImageAssetId,
+			logoAspectRatio = p1.logoAspectRatio,
+			headline = Headline,
+			subtitle = Subtitle,
+			cta = if IsContentTypeMatch then if IsNotCtaTextMatch then ReactModule.createElement("TextButton", {
+				LayoutOrder = 2,
+				Size = UDim2.fromOffset(0, Size800),
+				AutomaticSize = Enum.AutomaticSize.X,
+				BackgroundColor3 = UseTokensResult.Color.Extended.White.White_20.Color3,
+				BackgroundTransparency = UseTokensResult.Color.Extended.White.White_20.Transparency,
+				BorderSizePixel = 0,
+				Text = CtaText,
+				TextColor3 = UseTokensResult.LightMode.ActionOverMedia.Foreground.Color3,
+				FontFace = NormalizeFontFaceFunction(TitleSmall.Font),
+				TextSize = TitleSmall.FontSize,
+				[ReactModule.Event.Activated] = UseResult13
+			}, {
+				UICorner = ReactModule.createElement("UICorner", {
+					CornerRadius = UDim.new(0, UseTokensResult.Radius.Medium)
+				}),
+				UIPadding = ReactModule.createElement("UIPadding", {
+					PaddingLeft = UDim.new(0, UseTokensResult.Padding.Large),
+					PaddingRight = UDim.new(0, UseTokensResult.Padding.Large)
+				})
+			}) else nil elseif FFlagLuaAppAllowNoCtaGameOneByTwoTiles and CtaText == "" then nil elseif p1.universeId then ReactModule.createElement(PlayButton, {
+				LayoutOrder = 2,
+				launchSource = "OneByTwoTile",
+				hidePlayableIcon = true,
+				preferSecondaryPlayButton = true,
+				universeId = p1.universeId,
+				placeId = if p1.placeIdOverride then p1.placeIdOverride else p1.placeId,
+				referralSource = p1.referralSource,
+				eventContext = LaunchExperienceEventContext,
+				playableText = CtaText,
+				buttonSize = Small,
+				onActivated = UseResult12,
+				reportExperienceLaunched = UseResult10,
+				experienceJoinData = {
+					launchData = p1.launchDataOverride,
+					tileType = GameCollectionItemTypes.GameCollectionItemType.OneByTwoTile,
+					nativeAdData = p1.adId
+				}
+			}) else nil,
+			footnote = if IsNotFootnoteTextMatch then ReactModule.createElement(SponsoredFootnoteLabelModule, {
+				layoutOrder = 3,
+				text = p1.footnoteText,
+				textXAlignment = Enum.TextXAlignment.Left,
+				textColor = UseTokensResult.DarkMode.Content.Default.Color3
+			}) else nil,
+			overflowMenu = if FFlagLuaAppSduiSponsoredOneByTwoTile and p1.renderOverflowMenu then p1.renderOverflowMenu({
+				isHovered = UseIsHoveredTileResult,
+				isSelected = UseStateResult,
+				menuKey = HoverKey,
+				parentRef = UseRefResult
+			}) else ReactModule.createElement(SpanTileOverflowMenuModule, {
+				zIndex = 4,
+				hoverKey = HoverKey,
+				parentRef = UseRefResult,
+				universeId = p1.universeId,
+				placeId = p1.placeId,
+				adId = p1.adId,
+				payerName = p1.payerName,
+				sponsoredUserCohort = p1.sponsoredUserCohort,
+				appPage = p1.appPage,
+				topicId = p1.topicId,
+				isSponsored = IsNotAdIdMatch,
+				contentType = p1.contentType,
+				setGameHidden = if FFlagLuaAppSduiSponsoredOneByTwoTile then p1.setGameHidden or function() end else p1.setGameHidden,
+				isHovered = UseIsHoveredTileResult,
+				isSelected = UseStateResult,
+				availableMenuItems = UseMemoResult2
+			})
+		}) else ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			Size = if FFlagLuaAppSduiSponsoredOneByTwoTile then p1.rootSize else nil,
@@ -608,9 +718,9 @@ return ReactModule.memo(function(p1)
 					UIGradientBottom = ReactModule.createElement("UIGradient", {
 						Rotation = 90,
 						Transparency = NumberSequence.new({
-							NumberSequenceKeypoint.new(0, LuaAppOneByTwoTileGradientTopTransparencyPercentRatio),
-							NumberSequenceKeypoint.new(1 - LuaAppOneByTwoTileGradientBottomHeightPercentRatio, LuaAppOneByTwoTileGradientTopTransparencyPercentRatio),
-							NumberSequenceKeypoint.new(1, LuaAppOneByTwoTileGradientBottomTransparencyPercentRatio)
+							NumberSequenceKeypoint.new(0, FIntLuaAppOneByTwoTileGradientTopTransparencyPercentModuleRatio),
+							NumberSequenceKeypoint.new(1 - FIntLuaAppOneByTwoTileGradientBottomHeightPercentModuleRatio, FIntLuaAppOneByTwoTileGradientTopTransparencyPercentModuleRatio),
+							NumberSequenceKeypoint.new(1, FIntLuaAppOneByTwoTileGradientBottomTransparencyPercentModuleRatio)
 						})
 					})
 				}),
@@ -629,7 +739,7 @@ return ReactModule.memo(function(p1)
 					ZIndex = 2,
 					Image = `rbxassetid://{p1.logoImageAssetId}`,
 					Position = UDim2.new(1, -UseTokensResult.Padding.Medium, 0, UseTokensResult.Padding.Medium),
-					Size = UDim2.new(LuaAppOneByTwoTileLogoWidthPercentLandscapeRatio1, 0, 1, 0),
+					Size = UDim2.new(FIntLuaAppOneByTwoTileLogoWidthPercentLandscapeModuleRatio1, 0, 1, 0),
 					aspectRatio = Number1
 				}) else nil,
 				OverflowMenu = if FFlagLuaAppSduiSponsoredOneByTwoTile and p1.renderOverflowMenu then p1.renderOverflowMenu({

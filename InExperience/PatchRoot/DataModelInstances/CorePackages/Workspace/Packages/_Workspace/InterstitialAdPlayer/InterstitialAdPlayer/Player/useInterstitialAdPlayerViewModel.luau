@@ -86,16 +86,16 @@ return function(p1)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
 	local UseBindingResult1, UseBindingResult2_1 = ReactModule.useBinding(0)
 	local v1 = nil
-	local Callback1 = nil
-	
-	if FFlagLuaAppInterstitialAdPlayerR5Module then
-		v1, Callback1 = ReactModule.useBinding(0)
-	end
-	local v2 = nil
 	local Callback = nil
 	
+	if FFlagLuaAppInterstitialAdPlayerR5Module then
+		v1, Callback = ReactModule.useBinding(0)
+	end
+	local v2 = nil
+	local Callback1 = nil
+	
 	if FFlagLuaAppInterstitialAdEndCardModule then
-		v2, Callback = ReactModule.useBinding(0)
+		v2, Callback1 = ReactModule.useBinding(0)
 	end
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(1.7777777777777777)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(nil)
@@ -103,7 +103,7 @@ return function(p1)
 	local UseRefResult4 = if FFlagLuaAppInterstitialAdPlusUpsellModule then ReactModule.useRef(false) else nil
 	local InterstitialAdPlayerTelemetry = if FFlagLuaAppInterstitialAdPlayerEventsModule then Environment.interstitialAdPlayerTelemetry else nil
 	local UseResult = ReactModule.useCallback(function(List)
-		-- upvalues: FFlagLuaAppInterstitialAdPlayerEventsModule (upval), InterstitialAdPlayerTelemetry (copy), Config (copy), Host (copy), Environment (copy), Current (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (upval), UseRefResult3 (copy), UseBindingResult2 (copy), UseBindingResult2_1 (copy), FFlagLuaAppInterstitialAdPlayerR5Module (upval), Callback1 (ref), FFlagLuaAppInterstitialAdEndCardModule (upval), Callback (ref), UseStateResult2 (copy), sameView (upval)
+		-- upvalues: FFlagLuaAppInterstitialAdPlayerEventsModule (upval), InterstitialAdPlayerTelemetry (copy), Config (copy), Host (copy), Environment (copy), Current (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (upval), UseRefResult3 (copy), UseBindingResult2 (copy), UseBindingResult2_1 (copy), FFlagLuaAppInterstitialAdPlayerR5Module (upval), Callback (ref), FFlagLuaAppInterstitialAdEndCardModule (upval), Callback1 (ref), UseStateResult2 (copy), sameView (upval)
 		for _, value in List do
 			if value.kind == "Measure" then
 				if FFlagLuaAppInterstitialAdPlayerEventsModule and InterstitialAdPlayerTelemetry and value.event.name == "ImmersiveAdVideoProgress" and value.event.fields.video_progress == 0 then
@@ -142,10 +142,10 @@ return function(p1)
 		UseBindingResult2_1(Current:enterFadeProgress())
 		
 		if FFlagLuaAppInterstitialAdPlayerR5Module then
-			Callback1(Current:pauseButtonFade())
+			Callback(Current:pauseButtonFade())
 		end
 		if FFlagLuaAppInterstitialAdEndCardModule then
-			Callback(Current:endCardTime())
+			Callback1(Current:endCardTime())
 		end
 		local ViewResult = Current:view()
 		UseStateResult2(function(p2)
@@ -679,6 +679,10 @@ return function(p1)
 			end
 			if OpenPlusUpsellFunction == nil or not Current:canOpenOverlay("PlusUpsell") then return end
 			UseResult(Current:openOverlay("PlusUpsell"))
+			
+			if Environment.ensureLocalPlayer then
+				Environment.ensureLocalPlayer(Host.userId)
+			end
 			local OpenPlusUpsellResult = OpenPlusUpsellFunction(Host.experience.universeId, p2, {
 				onClosed = function(p3)
 					-- upvalues: UseRefResult3 (copy), UseResult (upval), Current (upval), FFlagLuaAppInterstitialAdPlayerR1Module (upval)

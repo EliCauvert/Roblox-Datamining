@@ -6,6 +6,7 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local PublishBottomSheetModule = require(script.Parent.PublishBottomSheet)
 local GameInfoUtilsModule = require(BuildExperience.utils.GameInfoUtils)
+local FFlagBuildPublishSheetDismissOnPublishModule = require(BuildExperience.Flags.FFlagBuildPublishSheetDismissOnPublish)
 
 local function getEnrichedTarget(EnrichedTarget, GameInfo, Loading)
 	-- upvalues: GameInfoUtilsModule (copy)
@@ -25,7 +26,7 @@ local function getEnrichedTarget(EnrichedTarget, GameInfo, Loading)
 end
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), getEnrichedTarget (copy), ReactModule (copy), PublishBottomSheetModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), getEnrichedTarget (copy), ReactModule (copy), PublishBottomSheetModule (copy), FFlagBuildPublishSheetDismissOnPublishModule (copy)
 	return ReactModule.createElement(PublishBottomSheetModule, {
 		isOpen = p1.isOpen,
 		target = getEnrichedTarget(p1.target, p1.gameInfo, UseLocalizationFunction({ loading = LocalizationStringsModule.BUILD_MENU_LOADING }).loading),
@@ -35,6 +36,7 @@ return function(p1)
 		onOpenVersionTitleDescriptionPage = p1.onOpenVersionTitleDescriptionPage,
 		onOpenVersionHistory = p1.onOpenVersionHistory,
 		showPreviewButton = p1.showPreviewButton,
+		onPublished = if FFlagBuildPublishSheetDismissOnPublishModule then p1.onPublished else nil,
 		testId = p1.testId
 	})
 end

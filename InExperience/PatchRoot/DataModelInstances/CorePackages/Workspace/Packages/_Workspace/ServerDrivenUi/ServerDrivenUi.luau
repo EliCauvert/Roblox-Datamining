@@ -9,7 +9,6 @@ return {
 	SduiV2OmniFeedConstants = require(script.Migration.SduiV2OmniFeedConstants),
 	SduiSeeAllGrid = require(script.Migration.SduiSeeAllGrid),
 	AddSduiRootConfig = require(script.Rodux.AddSduiRootConfig),
-	RemoveSduiRootConfig = require(script.Rodux.RemoveSduiRootConfig),
 	SduiConfigReducer = require(script.Rodux.SduiConfigReducer),
 	useSduiContext = require(script.System.useSduiContext),
 	isSduiGameOmniFeedItem = require(script.Migration.isSduiGameOmniFeedItem),

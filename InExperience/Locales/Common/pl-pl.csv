@@ -862,6 +862,7 @@ CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Hint.Under13,"Aby chronić
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.OkayButton,
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Title,Opinia niedostępna
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Add,
+CoreScripts.FeedbackPrompt.PlayerSupportPrompt.AllowCreatorReply.Label,Zezwalaj twórcy na odpowiadanie
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.BackButton,Wstecz
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Cancel,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Captures.Add,Dodaj przechwycone elementy
@@ -930,7 +931,7 @@ CoreScripts.InGameMenu.ControllerBar.CloseMoreMenu,Zamknij menu Więcej
 CoreScripts.InGameMenu.ControllerBar.Leave,
 CoreScripts.InGameMenu.ControllerBar.OpenMoreMenu,Otwórz menu Więcej
 CoreScripts.InGameMenu.ControllerBar.Respawn,Odrodzenie
-CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,Odrodź postać
+CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,Odrodzenie postaci
 CoreScripts.InGameMenu.Controls.AccessoriesTitle,Akcesoria
 CoreScripts.InGameMenu.Controls.BackExitLabel,Powrót / wyjście
 CoreScripts.InGameMenu.Controls.BackGamepad,
@@ -1190,10 +1191,14 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,Opis
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
+CoreScripts.PublishAssetPrompt.Description.CreationError,Nie udało się utworzyć Twojego projektu z powodu błędu. Zgłoszenie zostało wysłane do twórcy tego projektu.
+CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,Okienko zakupu wygasło. Spróbuj ponownie.
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,Wyrażam zgodę na przesłanie przez ten projekt przedmiotu mojego awatara do celów moderacji i przesłanie go do moich dzieł.
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,Wyrażam zgodę na przesłanie przez ten projekt mojej emotki do celów moderacji i przesłanie jej do moich dzieł.
 CoreScripts.PublishAssetPrompt.DisclaimerImage,Wyrażam zgodę na przesłanie przez ten projekt mojego obrazu do celów moderacji i przesłanie go do moich dzieł. Poziom prywatności obrazu zostanie ustawiony na „Otwarte użytkowanie”. Może z niego korzystać każdy twórca lub każda gra.
 CoreScripts.PublishAssetPrompt.DisclaimerModel,"Utworzone przedmioty zostaną sprawdzone i możesz nie otrzymać zwrotu za odrzucone przedmioty, które nie są zgodne ze Standardami Społeczności."
+CoreScripts.PublishAssetPrompt.Heading.CreationError,
+CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,Upłynął limit czasu na utworzenie
 CoreScripts.PublishAssetPrompt.InvalidDescription,Nieprawidłowy opis
 CoreScripts.PublishAssetPrompt.InvalidName,Nieprawidłowa nazwa
 CoreScripts.PublishAssetPrompt.Name,Nazwa
@@ -2223,6 +2228,9 @@ Feature.Build.Action.Playtest,Playtest
 Feature.Build.Action.Preview,
 Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Opublikuj najnowsze
+Feature.Build.Action.QueueEdit,
+Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueSendNow,Wyślij teraz
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,
 Feature.Build.Action.Resume,
@@ -2524,6 +2532,8 @@ Feature.Build.Label.Private,Prywatny
 Feature.Build.Label.Public,Publiczny
 Feature.Build.Label.PubliclyUnavailable,Niedostępna publicznie
 Feature.Build.Label.Published,
+Feature.Build.Label.QueueCount,{count} w kolejce
+Feature.Build.Label.QueuePaused,Wstrzymano
 Feature.Build.Label.Ready,
 Feature.Build.Label.RegionalPricing,Ceny regionalne
 Feature.Build.Label.ResetsDaily,Resetuje się codziennie
@@ -2683,6 +2693,7 @@ Feature.Build.Message.FilesTrunatedSingular,Dodaliśmy 1 plik. Pozostałe pliki 
 Feature.Build.Message.FilesTruncated,Dodaliśmy pliki ({count}). Pozostałe dodaj w kolejnej wiadomości.
 Feature.Build.Message.FinishedTitle,{TITLE} – ukończono
 Feature.Build.Message.FriendsLoadFailed,Nie udało się wczytać znajomych. Spróbuj ponownie.
+Feature.Build.Message.FtuxHintSend,"Dodaj więcej szczegółów lub wyślij, gdy zechcesz."
 Feature.Build.Message.GameNotCreated,Twoja gra nie została utworzona. Spróbuj ponownie.
 Feature.Build.Message.GamePublishFailed,Nie udało się opublikować Twojej gry. Spróbuj ponownie.
 Feature.Build.Message.GameShared,Gra udostępniona
@@ -2811,12 +2822,14 @@ Feature.Build.Title.PromoteGameFreePlural,Masz bezpłatne reklamy ({promotionCou
 Feature.Build.Title.PromoteGameFreeSingular,Masz bezpłatną reklamę
 Feature.Build.Title.PromoteGamePaid,Czeka na Ciebie więcej graczy
 Feature.Build.Title.PushNotifications,Powiadomienia push
+Feature.Build.Title.QueueTasks,Zadania
+Feature.Build.Title.QueueTasksPaused,Zadania (wstrzymane)
 Feature.Build.Title.RestoreVersionConfirmation,Przywrócić {VERSION}?
 Feature.Build.Title.RevertLastChange,Cofnąć ostatnią zmianę?
 Feature.Build.Title.StopBuild,Zatrzymać tę prośbę?
 Feature.Build.Title.Subscription,Subskrypcja
 Feature.Build.Title.SuggestedRating,Proponowana klasyfikacja: {displayName}
-Feature.Build.Title.Tasks,Zadania
+Feature.Build.Title.Tasks,
 Feature.Build.Title.TurnActivity,Aktywność
 Feature.Build.Title.UseYourAdCredits,Wykorzystaj swoje środki na reklamę
 Feature.Build.Title.VersionHistory,Historia wersji
@@ -4834,7 +4847,7 @@ Feature.SettingsHub.Label.ChooseOne,
 Feature.SettingsHub.Label.Connected,Połączono
 Feature.SettingsHub.Label.DefaultInviteMessage,"Czy chcesz zaprosić użytkownika {DisplayName}, aby do ciebie dołączył?"
 Feature.SettingsHub.Label.Disconnected,Rozłączono
-Feature.SettingsHub.Label.DontLeaveButton,
+Feature.SettingsHub.Label.DontLeaveButton,Nie wychodź
 Feature.SettingsHub.Label.FriendsListLoadErrorMessage,Nie można wczytać. Spróbuj ponownie później.
 Feature.SettingsHub.Label.GameInviteError,Nie można wysłać zaproszenia do projektu. Spróbuj ponownie później.
 Feature.SettingsHub.Label.Hide,
@@ -5160,8 +5173,8 @@ Feature.Toast.VoteError.NotSaved,Głos nie został zapisany
 Feature.Toast.VoteError.PlayGame,"Aby ocenić ten projekt, najpierw go odwiedź."
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogBody.Suspended,"W tej chwili nie możesz zweryfikować swojego wieku, ponieważ wielokrotnie naruszyłeś(-aś) nasze Standardy społeczności. Możesz spróbować ponownie, gdy ograniczenie przestanie obowiązywać."
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogTitle.Suspended,Weryfikacja wieku zawieszona
-Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,Głos
-Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice,głos
+Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,
+Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice,czat głosowy
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Banned,Zbanowano Cię w tej grze z powodu powtarzających się lub poważnych naruszeń naszych zasad.
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Suspended,"Nie możesz grać w tę grę, ponieważ Twoje zachowanie naruszyło zasady."
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Banned,Roblox zbanował Cię w tej grze
@@ -5205,7 +5218,7 @@ Feature.VerificationUpsell.Action.ChangePhoneNumber,Zmień numer telefonu
 Feature.VerificationUpsell.Action.CodeResent,Wysłano kod
 Feature.VerificationUpsell.Action.ConfirmLeave,Potwierdź wyjście
 Feature.VerificationUpsell.Action.Continue,
-Feature.VerificationUpsell.Action.DontLeave,Nie wychodź
+Feature.VerificationUpsell.Action.DontLeave,
 Feature.VerificationUpsell.Action.EditPhoneNumber,Edytuj numer telefonu
 Feature.VerificationUpsell.Action.EnableVoice,Włącz czat głosowy
 Feature.VerificationUpsell.Action.Logout,Wyloguj mimo to

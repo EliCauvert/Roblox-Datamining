@@ -1191,10 +1191,14 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,Mô Tả
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
+CoreScripts.PublishAssetPrompt.Description.CreationError,Đã xảy ra lỗi nên bạn không tạo được sản phẩm sáng tạo. Báo cáo đã được gửi đến nhà phát triển của trải nghiệm này.
+CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,Thời gian mua hàng đã hết. Vui lòng thử lại.
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,"Tôi đồng ý rằng trải nghiệm này sẽ gửi bộ phận của avatar để kiểm duyệt, rồi tải lên mục Sản Phẩm sáng tạo của tôi."
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,Tôi đồng ý rằng trải nghiệm này sẽ gửi biểu cảm của tôi đi kiểm duyệt và tải lên Sản phẩm sáng tạo của tôi.
 CoreScripts.PublishAssetPrompt.DisclaimerImage,"Tôi đồng ý rằng trải nghiệm này sẽ gửi hình ảnh của tôi đến bộ phận kiểm duyệt rồi tải lên mục Sản phẩm sáng tạo của tôi. Quyền riêng tư đối với hình ảnh sẽ được đặt thành ""Sử dụng rộng rãi"". Bất kỳ nhà sáng tạo hay trò chơi nào cũng có thể sử dụng hình ảnh này."
 CoreScripts.PublishAssetPrompt.DisclaimerModel,Các vật phẩm đã tạo sẽ được xem xét và bạn có thể không được hoàn tiền cho các vật phẩm bị từ chối do không tuân thủ Tiêu Chuẩn Cộng Đồng.
+CoreScripts.PublishAssetPrompt.Heading.CreationError,Đã xảy ra lỗi
+CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,Đã hết thời gian tạo
 CoreScripts.PublishAssetPrompt.InvalidDescription,Mô tả Không Hợp Lệ
 CoreScripts.PublishAssetPrompt.InvalidName,Tên Không Hợp Lệ
 CoreScripts.PublishAssetPrompt.Name,Tên
@@ -2689,6 +2693,7 @@ Feature.Build.Message.FilesTrunatedSingular,Đã thêm 1 tệp. Hãy thêm nhữ
 Feature.Build.Message.FilesTruncated,Chúng tôi đã thêm {count} tệp. Hãy thêm những tệp còn lại trong tin nhắn tiếp theo của bạn.
 Feature.Build.Message.FinishedTitle,Đã hoàn tất {TITLE}
 Feature.Build.Message.FriendsLoadFailed,Không tải được danh sách bạn bè. Vui lòng thử lại.
+Feature.Build.Message.FtuxHintSend,Hãy bổ sung chi tiết hoặc gửi đi khi bạn đã sẵn sàng nhé.
 Feature.Build.Message.GameNotCreated,Không tạo được trò chơi của bạn. Vui lòng thử lại.
 Feature.Build.Message.GamePublishFailed,Trò chơi của bạn chưa thể đăng. Vui lòng thử lại.
 Feature.Build.Message.GameShared,Đã chia sẻ trò chơi
@@ -2796,7 +2801,7 @@ Feature.Build.Title.FreeUsageReached,Đã hết lượt sử dụng Build miễn
 Feature.Build.Title.FriendsOnlyPlay,Chỉ bạn bè mới có thể chơi
 Feature.Build.Title.GameCreationDone,Đã tạo xong trò chơi
 Feature.Build.Title.GamePass,Vé trò chơi
-Feature.Build.Title.GenericError,Đã xảy ra lỗi
+Feature.Build.Title.GenericError,
 Feature.Build.Title.GetUsers,Quảng cáo
 Feature.Build.Title.InsufficientRobuxForModel,Bạn không có đủ Robux
 Feature.Build.Title.ManagedPricingAcknowledgement,Mở chế độ Giá được quản lý?
@@ -2818,6 +2823,7 @@ Feature.Build.Title.PromoteGameFreeSingular,Bạn có một quảng cáo miễn 
 Feature.Build.Title.PromoteGamePaid,Nhiều người chơi khác đang chờ bạn
 Feature.Build.Title.PushNotifications,Thông báo đẩy
 Feature.Build.Title.QueueTasks,Nhiệm vụ
+Feature.Build.Title.QueueTasksPaused,Nhiệm vụ (đã tạm dừng)
 Feature.Build.Title.RestoreVersionConfirmation,Chuyển về phiên bản {VERSION}?
 Feature.Build.Title.RevertLastChange,Khôi phục về bản thay đổi gần nhất?
 Feature.Build.Title.StopBuild,Dừng yêu cầu này?
@@ -5206,7 +5212,7 @@ Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Bạn không thể tạo thêm máy chủ riêng miễn phí trong trò chơi này.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Số lượng máy chủ riêng tư miễn phí có thể hoạt động cùng lúc đã đạt mức tối đa. Vui lòng tắt máy chủ khác trước.
 Feature.VerificationUpsell.Action.AddPhone,Thêm Điện Thoại
-Feature.VerificationUpsell.Action.AddPhoneNumber,Thêm Số Điện Thoại
+Feature.VerificationUpsell.Action.AddPhoneNumber,Thêm số điện thoại
 Feature.VerificationUpsell.Action.AddPhoneVoice,Thêm số điện thoại vào Cuộc nói chuyện
 Feature.VerificationUpsell.Action.ChangePhoneNumber,Đổi Số Điện Thoại
 Feature.VerificationUpsell.Action.CodeResent,Đã Gửi Mã

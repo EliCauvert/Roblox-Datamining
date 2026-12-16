@@ -9,12 +9,12 @@ local ReadingMessagesIsEnabledModule = require(script.Parent.Utils.readingMessag
 local ChatConversationContainerModule = require(script.Parent.ChatConversationContainer)
 local LoggerModule = require(script.Parent.Logger)
 local FFlagAppChatMomentShareCardNavigation = require(Parent.SharedFlags).FFlagAppChatMomentShareCardNavigation
+local FFlagAppChatResolveShareLinkV2Module = require(AppChat.Flags.FFlagAppChatResolveShareLinkV2)
 local FFlagAppChatIxpScreenExposureModule = require(AppChat.Flags.FFlagAppChatIxpScreenExposure)
 local FFlagAppChatIxpParallelScreenLayersModule = require(AppChat.Flags.FFlagAppChatIxpParallelScreenLayers)
 local FStringAppChatConversationComposerIxpLayerModule = require(AppChat.Flags.FStringAppChatConversationComposerIxpLayer)
 local FStringAppChatConversationPerformanceIxpLayerModule = require(AppChat.Flags.FStringAppChatConversationPerformanceIxpLayer)
 local FStringAppChatConversationMessagesIxpLayerModule = require(AppChat.Flags.FStringAppChatConversationMessagesIxpLayer)
-local FFlagAppChatMomentShareCardModule = require(AppChat.Flags.FFlagAppChatMomentShareCard)
 local IXPNavigationUtilsModule = require(AppChat.Utils.IXPNavigationUtils)
 local GetTopBarStoreModule = require(AppChat.Stores.GetTopBarStore)
 local FFlagAppChatFixBackButtonOnRotationModule = require(AppChat.Flags.FFlagAppChatFixBackButtonOnRotation)
@@ -308,7 +308,7 @@ function ChatConversationScreen.didUpdate(p1, p2)
 end
 
 function ChatConversationScreen.render(p1)
-	-- upvalues: ArgCheckModule (copy), FFlagAppChatMomentShareCardModule (copy), FFlagAppChatMomentShareCardNavigation (copy), RoactModule (copy), RoactNavigationModule (copy), ChatConversationContainerModule (copy)
+	-- upvalues: ArgCheckModule (copy), FFlagAppChatResolveShareLinkV2Module (copy), FFlagAppChatMomentShareCardNavigation (copy), RoactModule (copy), RoactNavigationModule (copy), ChatConversationContainerModule (copy)
 	local NavigationInChatConversationScreen = ArgCheckModule.isNotNil(p1.props.navigation, "navigation in ChatConversationScreen")
 	local ConversationIdParam = NavigationInChatConversationScreen.getParam("conversationId", nil)
 	
@@ -317,7 +317,7 @@ function ChatConversationScreen.render(p1)
 			topBarHeight = NavigationInChatConversationScreen.getScreenProps("topBarHeight", 0),
 			wideMode = NavigationInChatConversationScreen.getScreenProps("wideMode", false),
 			openGameDetailsPage = p1.openGameDetailsPage,
-			openMomentsDeepLink = if FFlagAppChatMomentShareCardModule and FFlagAppChatMomentShareCardNavigation then p1.getOpenMomentsImmersive() else nil,
+			openMomentsDeepLink = if FFlagAppChatResolveShareLinkV2Module and FFlagAppChatMomentShareCardNavigation then p1.getOpenMomentsImmersive() else nil,
 			getReadingMessagesIsEnabled = p1.getReadingMessagesIsEnabled,
 			conversationId = ConversationIdParam and tostring(ConversationIdParam) or nil,
 			inputBoxRef = p1.inputBoxRef,

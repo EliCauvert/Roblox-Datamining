@@ -6,6 +6,8 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local Default = require(Parent.ExternalContentSharingProtocol).ExternalContentSharingProtocol.default
 local _ = require(BuildExperience.Chat.chatTypes)
 local FFlagBuildChatCompactMessageAttachmentsModule = require(BuildExperience.Flags.FFlagBuildChatCompactMessageAttachments)
+local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
+local UserMessageBubble = if FFlagBuildExperienceUseBuildUIModule then require(Parent.BuildUI).ChatUI.UserMessageBubble else nil
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local EscapeRichTextModule = require(BuildExperience.utils.escapeRichText)
 local ChatImagePreviewListModule = require(script.Parent.ChatImagePreviewList)
@@ -32,7 +34,7 @@ local function _(p1)
 	end, { p1 })
 end
 
-local function UserMessageBubble(Frame)
+local function UserMessageBubble1(Frame)
 	-- upvalues: UseTokensFunction (copy), ReactModule (copy), EscapeRichTextModule (copy), Text (copy), config (copy)
 	local MessageText = Frame.messageText
 	
@@ -52,7 +54,7 @@ local function UserMessageBubble(Frame)
 end
 
 local function CopyableUserMessageBubble(Frame)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), UseTriggerFeedbackFunction (copy), IconName (copy), Menu (copy), PopoverAlign (copy), Default (copy), PopoverSide (copy), InputSize (copy), UserMessageBubble (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), ReactModule (copy), UseTriggerFeedbackFunction (copy), IconName (copy), Menu (copy), PopoverAlign (copy), Default (copy), PopoverSide (copy), InputSize (copy), UserMessageBubble1 (copy)
 	local UseLocalizationResult = UseLocalizationFunction({ copyText = LocalizationStringsModule.CHAT_COPY_TEXT })
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseTriggerFeedbackResult = UseTriggerFeedbackFunction()
@@ -82,7 +84,7 @@ local function CopyableUserMessageBubble(Frame)
 		side = PopoverSide.Bottom,
 		size = InputSize.Medium
 	}, {
-		Bubble = ReactModule.createElement(UserMessageBubble, {
+		Bubble = ReactModule.createElement(UserMessageBubble1, {
 			LayoutOrder = 1,
 			testId = "ChatUserMessage.Bubble",
 			messageText = Frame.messageText,
@@ -95,45 +97,96 @@ local function CopyableUserMessageBubble(Frame)
 	})
 end
 
-return ReactModule.memo(function(Frame)
-	-- upvalues: ReactModule (copy), View (copy), FFlagBuildChatCompactMessageAttachmentsModule (copy), ChatMessageAttachmentListModule (copy), ChatResourceAttachmentListModule (copy), ChatImagePreviewListModule (copy), CopyableUserMessageBubble (copy)
-	local Text = Frame.message.text
+local function BuildUIChatUserMessage(Frame)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), UseTriggerFeedbackFunction (copy), ReactModule (copy), Default (copy), FFlagBuildChatCompactMessageAttachmentsModule (copy), ChatMessageAttachmentListModule (copy), ChatResourceAttachmentListModule (copy), ChatImagePreviewListModule (copy), UserMessageBubble (copy)
+	local UseLocalizationResult = UseLocalizationFunction({ copyText = LocalizationStringsModule.CHAT_COPY_TEXT })
+	local UseTriggerFeedbackResult = UseTriggerFeedbackFunction()
 	local ResourceAttachments = Frame.message.resourceAttachments or {}
 	local v1: boolean = Frame.message.images ~= nil and #Frame.message.images > 0
 	local v2 = #ResourceAttachments > 0
 	
-	return ReactModule.createElement(View, {
-		tag = "row gap-small size-full-0 auto-y",
-		LayoutOrder = Frame.LayoutOrder
-	}, {
-		Spacer = ReactModule.createElement(View, { LayoutOrder = 1, tag = "fill" }),
-		Message = ReactModule.createElement(View, {
-			LayoutOrder = 2,
-			Size = UDim2.new(0.78, 0, 0, 0),
-			tag = if FFlagBuildChatCompactMessageAttachmentsModule then "col align-x-right gap-small auto-y" else "col align-x-right gap-xsmall auto-y"
-		}, {
-			Attachments = if FFlagBuildChatCompactMessageAttachmentsModule and (v1 or v2) then ReactModule.createElement(ChatMessageAttachmentListModule, {
+	return ReactModule.createElement(UserMessageBubble, {
+		bubbleTestId = "ChatUserMessage.Bubble",
+		message = Frame.message,
+		LayoutOrder = Frame.LayoutOrder,
+		copyLabel = UseLocalizationResult.copyText,
+		onCopyText = ReactModule.useCallback(function(Text)
+			-- upvalues: Default (upval)
+			Default:setClipboardText({ context = "Build-UserMessage", text = Text })
+		end, {}),
+		onSecondaryActivated = ReactModule.useCallback(function()
+			-- upvalues: UseTriggerFeedbackResult (copy)
+			UseTriggerFeedbackResult("Default", "SecondaryActivated")
+		end, { UseTriggerFeedbackResult }),
+		renderAttachments = ReactModule.useCallback(function()
+			-- upvalues: FFlagBuildChatCompactMessageAttachmentsModule (upval), v1 (copy), v2 (copy), ReactModule (upval), ChatMessageAttachmentListModule (upval), Frame (copy), ResourceAttachments (copy), ChatResourceAttachmentListModule (upval), ChatImagePreviewListModule (upval)
+			return if FFlagBuildChatCompactMessageAttachmentsModule then if v1 or v2 then ReactModule.createElement(ChatMessageAttachmentListModule, {
 				LayoutOrder = 1,
 				testId = "ChatUserMessage.Attachments",
 				images = Frame.message.images or {},
 				resourceAttachments = ResourceAttachments
-			}) else nil,
-			ResourceAttachments = if FFlagBuildChatCompactMessageAttachmentsModule or not v2 then nil else ReactModule.createElement(ChatResourceAttachmentListModule, {
-				alignRight = true,
-				LayoutOrder = 1,
-				testId = "ChatUserMessage.ResourceAttachments",
-				attachments = ResourceAttachments
-			}),
-			Images = if FFlagBuildChatCompactMessageAttachmentsModule or not v1 then nil else ReactModule.createElement(ChatImagePreviewListModule, {
-				alignRight = true,
-				testId = "ChatUserMessage.Images",
-				LayoutOrder = if v2 then 2 else 1,
-				images = Frame.message.images
-			}),
-			Bubble = if Text == "" then nil else ReactModule.createElement(CopyableUserMessageBubble, {
-				LayoutOrder = if FFlagBuildChatCompactMessageAttachmentsModule then 2 elseif v2 and v1 then 3 else 2,
-				messageText = Text
+			}) else nil elseif v1 or v2 then ReactModule.createElement(ReactModule.Fragment, nil, {
+				ResourceAttachments = if v2 then ReactModule.createElement(ChatResourceAttachmentListModule, {
+					alignRight = true,
+					LayoutOrder = 1,
+					testId = "ChatUserMessage.ResourceAttachments",
+					attachments = ResourceAttachments
+				}) else nil,
+				Images = if v1 then ReactModule.createElement(ChatImagePreviewListModule, {
+					alignRight = true,
+					testId = "ChatUserMessage.Images",
+					LayoutOrder = if v2 then 2 else 1,
+					images = Frame.message.images
+				}) else nil
+			}) else nil
+		end, { v1, v2, Frame.message.images, ResourceAttachments }),
+		gapTag = if FFlagBuildChatCompactMessageAttachmentsModule then "col align-x-right gap-small auto-y" else "col align-x-right gap-xsmall auto-y"
+	})
+end
+
+return ReactModule.memo(function(Frame)
+	-- upvalues: FFlagBuildExperienceUseBuildUIModule (copy), ReactModule (copy), BuildUIChatUserMessage (copy), View (copy), FFlagBuildChatCompactMessageAttachmentsModule (copy), ChatMessageAttachmentListModule (copy), ChatResourceAttachmentListModule (copy), ChatImagePreviewListModule (copy), CopyableUserMessageBubble (copy)
+	if FFlagBuildExperienceUseBuildUIModule then
+		return ReactModule.createElement(BuildUIChatUserMessage, Frame)
+	else
+		local Text = Frame.message.text
+		local ResourceAttachments = Frame.message.resourceAttachments or {}
+		local v1: boolean = Frame.message.images ~= nil and #Frame.message.images > 0
+		local v2 = #ResourceAttachments > 0
+		
+		return ReactModule.createElement(View, {
+			tag = "row gap-small size-full-0 auto-y",
+			LayoutOrder = Frame.LayoutOrder
+		}, {
+			Spacer = ReactModule.createElement(View, { LayoutOrder = 1, tag = "fill" }),
+			Message = ReactModule.createElement(View, {
+				LayoutOrder = 2,
+				Size = UDim2.new(0.78, 0, 0, 0),
+				tag = if FFlagBuildChatCompactMessageAttachmentsModule then "col align-x-right gap-small auto-y" else "col align-x-right gap-xsmall auto-y"
+			}, {
+				Attachments = if FFlagBuildChatCompactMessageAttachmentsModule and (v1 or v2) then ReactModule.createElement(ChatMessageAttachmentListModule, {
+					LayoutOrder = 1,
+					testId = "ChatUserMessage.Attachments",
+					images = Frame.message.images or {},
+					resourceAttachments = ResourceAttachments
+				}) else nil,
+				ResourceAttachments = if FFlagBuildChatCompactMessageAttachmentsModule or not v2 then nil else ReactModule.createElement(ChatResourceAttachmentListModule, {
+					alignRight = true,
+					LayoutOrder = 1,
+					testId = "ChatUserMessage.ResourceAttachments",
+					attachments = ResourceAttachments
+				}),
+				Images = if FFlagBuildChatCompactMessageAttachmentsModule or not v1 then nil else ReactModule.createElement(ChatImagePreviewListModule, {
+					alignRight = true,
+					testId = "ChatUserMessage.Images",
+					LayoutOrder = if v2 then 2 else 1,
+					images = Frame.message.images
+				}),
+				Bubble = if Text == "" then nil else ReactModule.createElement(CopyableUserMessageBubble, {
+					LayoutOrder = if FFlagBuildChatCompactMessageAttachmentsModule then 2 elseif v2 and v1 then 3 else 2,
+					messageText = Text
+				})
 			})
 		})
-	})
+	end
 end)

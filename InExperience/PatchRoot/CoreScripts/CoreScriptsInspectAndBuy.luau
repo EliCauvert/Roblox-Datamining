@@ -4,7 +4,8 @@ local RobloxGui = game:GetService("CoreGui").RobloxGui
 local CoreGuiCommonModule = require(CorePackages.Workspace.Packages.CoreGuiCommon)
 local InspectAndBuy = RobloxGui.Modules.InspectAndBuy
 local RoactModule = require(CorePackages.Packages.Roact)
-local InspectAndBuyModule = require(InspectAndBuy.Components.InspectAndBuy)
+local FFlagInspectAndBuyLoadOnFirstInspectModule = require(InspectAndBuy.Flags.FFlagInspectAndBuyLoadOnFirstInspect)
+local InspectAndBuyModule = if FFlagInspectAndBuyLoadOnFirstInspectModule then nil else require(InspectAndBuy.Components.InspectAndBuy)
 local InspectAndBuy1 = nil
 local RenderWithCoreScriptsStyleProviderModule = require(RobloxGui.Modules.Common.renderWithCoreScriptsStyleProvider)
 local FFlagAXEnableNewInspectAndBuyContainerModule = require(InspectAndBuy.Flags.FFlagAXEnableNewInspectAndBuyContainer)
@@ -23,10 +24,13 @@ if IsInExperienceUIVREnabled then
 	PanelType = VrSpatialUiModule.Constants.PanelType
 end
 local function mount(HumanoidDescription, PlayerName, PlayerId, Ctx)
-	-- upvalues: InspectAndBuy1 (ref), RoactModule (copy), RenderWithCoreScriptsStyleProviderModule (copy), InspectAndBuyModule (copy), FFlagAXEnableNewInspectAndBuyContainerModule (copy), InspectAndBuyFixStyleLink (copy), IsInExperienceUIVREnabled (copy), IsSpatialFunction (ref), UIManager (ref), PanelType (ref), RobloxGui (copy), GuiService (copy), FFlagTopBarSignalizeMenuOpen (copy), CoreGuiCommonModule (copy), TopBarModule (copy)
+	-- upvalues: InspectAndBuy1 (ref), RoactModule (copy), FFlagInspectAndBuyLoadOnFirstInspectModule (copy), InspectAndBuyModule (ref), InspectAndBuy (copy), RenderWithCoreScriptsStyleProviderModule (copy), FFlagAXEnableNewInspectAndBuyContainerModule (copy), InspectAndBuyFixStyleLink (copy), IsInExperienceUIVREnabled (copy), IsSpatialFunction (ref), UIManager (ref), PanelType (ref), RobloxGui (copy), GuiService (copy), FFlagTopBarSignalizeMenuOpen (copy), CoreGuiCommonModule (copy), TopBarModule (copy)
 	if InspectAndBuy1 then
 		RoactModule.unmount(InspectAndBuy1)
 		InspectAndBuy1 = nil
+	end
+	if FFlagInspectAndBuyLoadOnFirstInspectModule and InspectAndBuyModule == nil then
+		InspectAndBuyModule = require(InspectAndBuy.Components.InspectAndBuy)
 	end
 	local Element = if FFlagAXEnableNewInspectAndBuyContainerModule then RoactModule.createElement(InspectAndBuyModule, {
 		humanoidDescription = HumanoidDescription,

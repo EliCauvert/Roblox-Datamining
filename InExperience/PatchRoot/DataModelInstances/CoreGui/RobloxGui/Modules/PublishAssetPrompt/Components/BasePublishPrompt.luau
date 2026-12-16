@@ -63,6 +63,7 @@ BasePublishPrompt.validateProps = TModule.strictInterface({
 	guid = TModule.any,
 	scopes = TModule.any,
 	errorMessage = TModule.optional(TModule.string),
+	isTimeout = TModule.optional(TModule.boolean),
 	promptVisible = TModule.optional(TModule.boolean),
 	closePrompt = TModule.callback,
 	SetPromptVisibility = TModule.callback
@@ -341,7 +342,8 @@ function BasePublishPrompt.renderAlertLocalized(p1, p2)
 			}) else nil,
 			ValidationErrorAlert = if p1.props.errorMessage then RoactModule.createElement(ValidationErrorModalModule, {
 				screenSize = p1.props.screenSize,
-				closePrompt = p1.closePrompt
+				closePrompt = p1.closePrompt,
+				isTimeout = p1.props.isTimeout
 			}) else nil,
 			PreviewFrame = p1.props.showingPreviewView and RoactModule.createElement("Frame", {
 				Size = UDim2.new(1, 0, 1, 0),
@@ -404,6 +406,7 @@ local function mapStateToProps(p1)
 		guid = p1.promptRequest.promptInfo.guid,
 		scopes = p1.promptRequest.promptInfo.scopes,
 		errorMessage = p1.promptRequest.promptInfo.errorMessage,
+		isTimeout = p1.promptRequest.promptInfo.isTimeout,
 		promptVisible = p1.promptRequest.promptInfo.promptVisible
 	}
 end
@@ -427,6 +430,7 @@ local function mapSignalsToProps(p1, p2)
 		guid = p1.getGuid(p2),
 		scopes = p1.getScopes(p2),
 		errorMessage = p1.getErrorMessage(p2),
+		isTimeout = p1.getIsTimeout(p2),
 		promptVisible = p1.getPromptVisible(p2),
 		closePrompt = p1.closeOpenPrompt,
 		SetPromptVisibility = p1.setPromptVisibility

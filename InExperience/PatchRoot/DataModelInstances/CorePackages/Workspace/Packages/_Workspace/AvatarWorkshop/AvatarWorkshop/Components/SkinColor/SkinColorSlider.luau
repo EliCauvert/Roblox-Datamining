@@ -1,8 +1,11 @@
-﻿local Parent = script:FindFirstAncestor("AvatarWorkshop").Parent
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+local Parent = AvatarWorkshop.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local SkinColorSliderUtilsModule = require(script.Parent.SkinColorSliderUtils)
-local GetGuiInputPositionModule = require(script.Parent.getGuiInputPosition)
+local FFlagAvatarWorkshopBuildPageModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopBuildPage)
+local GetGuiInputPositionModule = require(AvatarWorkshop.Utils.getGuiInputPosition)
+local UseDisableChromeWindowDragModule = require(AvatarWorkshop.Hooks.useDisableChromeWindowDrag)
 local View = FoundationModule.View
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local StateLayerAffordance = FoundationModule.Enums.StateLayerAffordance
@@ -12,10 +15,14 @@ local ColorSequence1 = ColorSequence.new({
 })
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), ColorSequence1 (copy), ReactModule (copy), SkinColorSliderUtilsModule (copy), GetGuiInputPositionModule (copy), View (copy), StateLayerAffordance (copy)
+	-- upvalues: UseTokensFunction (copy), ColorSequence1 (copy), ReactModule (copy), FFlagAvatarWorkshopBuildPageModule (copy), UseDisableChromeWindowDragModule (copy), SkinColorSliderUtilsModule (copy), GetGuiInputPositionModule (copy), View (copy), StateLayerAffordance (copy)
 	local UseTokensResult = UseTokensFunction()
 	local ColorSequence2 = Frame.colorSequence or ColorSequence1
 	local UseRefResult = ReactModule.useRef(nil)
+	
+	if FFlagAvatarWorkshopBuildPageModule then
+		UseDisableChromeWindowDragModule(UseRefResult)
+	end
 	local UseRefResult1 = ReactModule.useRef(Frame.value)
 	UseRefResult1.current = Frame.value
 	local ClampedValue = math.clamp(Frame.value, 0, 1)

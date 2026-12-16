@@ -22,14 +22,9 @@ local RepliedToMarkerModule = require(script.Parent.Bubble.RepliedToMarker)
 local ToMessageGroupShapeModule = require(script.Parent.Grouping.toMessageGroupShape)
 local IsAssetCardClassificationModule = require(AppChat.Components.ChatConversation.ShareLinkComponents.isAssetCardClassification)
 local GetShareLinkV2StoreModule = require(AppChat.Stores.GetShareLinkV2Store)
-local FFlagAppChatShareLinkV2FallbacksModule = require(AppChat.Flags.FFlagAppChatShareLinkV2Fallbacks)
 local FFlagAppChatFullPlaintextBeforeGameCardsModule = require(AppChat.Flags.FFlagAppChatFullPlaintextBeforeGameCards)
 local FFlagAppChatIntrinsicAssetCardHeightModule = require(AppChat.Flags.FFlagAppChatIntrinsicAssetCardHeight)
 local FFlagAppChatResolveShareLinkV2Module = require(AppChat.Flags.FFlagAppChatResolveShareLinkV2)
-local FFlagAppChatPlusReferralAssetCardModule = require(AppChat.Flags.FFlagAppChatPlusReferralAssetCard)
-local FFlagAppChatMomentAssetCardModule = require(AppChat.Flags.FFlagAppChatMomentAssetCard)
-local FFlagAppChatGameAssetCardModule = require(AppChat.Flags.FFlagAppChatGameAssetCard)
-local FFlagAppChatGenericShareLinkCardModule = require(AppChat.Flags.FFlagAppChatGenericShareLinkCard)
 local BUBBLEPADDING = ChatMessageContainerConstantsModule.BUBBLE_PADDING
 local TEXTBUBBLEXPADDING = ChatMessageContainerConstantsModule.TEXT_BUBBLE_X_PADDING
 local TEXTBUBBLEXWIDEADDITIONALPADDING = ChatMessageContainerConstantsModule.TEXT_BUBBLE_X_WIDE_ADDITIONAL_PADDING
@@ -55,7 +50,7 @@ local config = {
 local Signal = SignalsModule.createSignal(nil)
 
 local function useRendersAssetCardView(ShareLink)
-	-- upvalues: FFlagAppChatResolveShareLinkV2Module (copy), GetShareLinkV2StoreModule (copy), ReactModule (copy), SignalsReactModule (copy), Signal (copy), FFlagAppChatGameAssetCardModule (copy), IsAssetCardClassificationModule (copy)
+	-- upvalues: FFlagAppChatResolveShareLinkV2Module (copy), GetShareLinkV2StoreModule (copy), ReactModule (copy), SignalsReactModule (copy), Signal (copy), IsAssetCardClassificationModule (copy)
 	local LinkId = if FFlagAppChatResolveShareLinkV2Module and ShareLink and ShareLink.version == 2 then ShareLink.linkId else nil
 	local ShareLinkV2StoreModule = GetShareLinkV2StoreModule(false)
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -64,7 +59,7 @@ local function useRendersAssetCardView(ShareLink)
 	end, { ShareLinkV2StoreModule, LinkId or "" })
 	local UseSignalStateResult = SignalsReactModule.useSignalState(if UseMemoResult then UseMemoResult.data else Signal)
 	
-	return if LinkId == nil then FFlagAppChatGameAssetCardModule else IsAssetCardClassificationModule(UseSignalStateResult)
+	return LinkId == nil or IsAssetCardClassificationModule(UseSignalStateResult)
 end
 
 local function renderAssetCardViewRow(Frame, Card)
@@ -88,36 +83,28 @@ local function renderAssetCardViewRow(Frame, Card)
 end
 
 return function(p1)
-	-- upvalues: CryoModule (copy), config (copy), ShareLinkContainerModule (copy), PlaceIdContainerModule (copy), GameCardContainerModule (copy), UseScaledValueFunction (copy), ConstantsModule (copy), FFlagAppChatShareLinkV2FallbacksModule (copy), UseShareLinkV2PresentationModule (copy), FFlagAppChatPlusReferralAssetCardModule (copy), FFlagAppChatMomentAssetCardModule (copy), FFlagAppChatGameAssetCardModule (copy), FFlagAppChatGenericShareLinkCardModule (copy), useRendersAssetCardView (copy), ReactModule (copy), ToMessageGroupShapeModule (copy), ShareLinkV2PresentationModule (copy), FFlagAppChatFullPlaintextBeforeGameCardsModule (copy), TEXTBUBBLEXPADDING (copy), BUBBLEPADDING (copy), TEXTBUBBLEXWIDEADDITIONALPADDING (copy), GetTextSizeFunction (copy), RoactModule (copy), PlainTextModule (copy), renderAssetCardViewRow (copy), ChatBubbleContainerModule (copy), FFlagAppChatIntrinsicAssetCardHeightModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), ShareLinkContainerModule (copy), PlaceIdContainerModule (copy), GameCardContainerModule (copy), UseScaledValueFunction (copy), ConstantsModule (copy), UseShareLinkV2PresentationModule (copy), useRendersAssetCardView (copy), ReactModule (copy), ToMessageGroupShapeModule (copy), ShareLinkV2PresentationModule (copy), FFlagAppChatFullPlaintextBeforeGameCardsModule (copy), TEXTBUBBLEXPADDING (copy), BUBBLEPADDING (copy), TEXTBUBBLEXWIDEADDITIONALPADDING (copy), GetTextSizeFunction (copy), RoactModule (copy), PlainTextModule (copy), renderAssetCardViewRow (copy), ChatBubbleContainerModule (copy), FFlagAppChatIntrinsicAssetCardHeightModule (copy)
 	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local UnionResult1 = CryoModule.Dictionary.union(config.additionalProps, UnionResult.additionalProps)
 	local ShareLinkContainerModule1 = if UnionResult1.shareLink then ShareLinkContainerModule else UnionResult1.placeId and PlaceIdContainerModule or GameCardContainerModule
 	local IsPending = UnionResult.isPending
 	local UseScaledValueResult = UseScaledValueFunction(ConstantsModule.GameCard.THUMBNAIL_WIDTH)
 	local UseScaledValueResult1 = UseScaledValueFunction(ConstantsModule.GameCard.THUMBNAIL_HEIGHT + ConstantsModule.GameCard.FOOTER_HEIGHT)
-	local Fallback = nil
+	local ShareLink = UnionResult1.shareLink
+	local UseShareLinkV2PresentationModuleResult = UseShareLinkV2PresentationModule(if ShareLink and ShareLink.version == 2 then ShareLink.linkId else nil)
+	local UseRendersAssetCardViewResult = useRendersAssetCardView(UnionResult1.shareLink)
+	local UseMemoResult = ReactModule.useMemo(function()
+		-- upvalues: ToMessageGroupShapeModule (upval), UnionResult (copy)
+		return ToMessageGroupShapeModule(UnionResult.hasTail, UnionResult.isLastMessageInMessageGroup, UnionResult.isRepliedTo, UnionResult.isIncoming)
+	end, {
+		UnionResult.hasTail,
+		UnionResult.isLastMessageInMessageGroup,
+		UnionResult.isRepliedTo,
+		UnionResult.isIncoming
+	})
 	
-	if FFlagAppChatShareLinkV2FallbacksModule then
-		local ShareLink = UnionResult1.shareLink
-		Fallback = UseShareLinkV2PresentationModule(if ShareLink and ShareLink.version == 2 then ShareLink.linkId else nil)
-	end
-	local v1 = false
-	local UseMemoResult = nil
-	
-	if FFlagAppChatPlusReferralAssetCardModule or FFlagAppChatMomentAssetCardModule or FFlagAppChatGameAssetCardModule or FFlagAppChatGenericShareLinkCardModule then
-		v1 = useRendersAssetCardView(UnionResult1.shareLink)
-		UseMemoResult = ReactModule.useMemo(function()
-			-- upvalues: ToMessageGroupShapeModule (upval), UnionResult (copy)
-			return ToMessageGroupShapeModule(UnionResult.hasTail, UnionResult.isLastMessageInMessageGroup, UnionResult.isRepliedTo, UnionResult.isIncoming)
-		end, {
-			UnionResult.hasTail,
-			UnionResult.isLastMessageInMessageGroup,
-			UnionResult.isRepliedTo,
-			UnionResult.isIncoming
-		})
-	end
-	if Fallback == ShareLinkV2PresentationModule.Fallback then
-		local Url = UnionResult1.shareLink.url
+	if UseShareLinkV2PresentationModuleResult == ShareLinkV2PresentationModule.Fallback then
+		local Url = ShareLink.url
 		
 		return if FFlagAppChatFullPlaintextBeforeGameCardsModule or Url == nil then nil else RoactModule.createElement(PlainTextModule, {
 			text = Url,
@@ -143,7 +130,7 @@ return function(p1)
 		UnionResult1.isPending = UnionResult.isPending
 		UnionResult1.isRepliedTo = UnionResult.isRepliedTo
 		
-		return if v1 then renderAssetCardViewRow(UnionResult, RoactModule.createElement(ShareLinkContainerModule1, CryoModule.Dictionary.join(UnionResult1, {
+		return if UseRendersAssetCardViewResult then renderAssetCardViewRow(UnionResult, RoactModule.createElement(ShareLinkContainerModule1, CryoModule.Dictionary.join(UnionResult1, {
 			groupShape = UseMemoResult,
 			mediaRef = UnionResult.bubbleRef
 		}))) else RoactModule.createElement(ChatBubbleContainerModule, {

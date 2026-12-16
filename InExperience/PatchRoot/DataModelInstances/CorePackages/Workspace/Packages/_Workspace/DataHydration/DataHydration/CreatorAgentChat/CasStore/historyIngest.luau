@@ -1,5 +1,6 @@
 ﻿local AcpProtocolModule = require(script.Parent.Parent.Acp.AcpProtocol)
 local _ = require(script.Parent.Parent.createTurnHandle)
+local FFlagCreatorAgentChatPerfOptModule = require(script.Parent.Parent.FFlagCreatorAgentChatPerfOpt)
 local _ = require(script.Parent.Parent.types)
 local config = {
 	agent_message = true,
@@ -23,20 +24,33 @@ local _ = function(p1): boolean
 end
 
 local function orderHistoryItems(List)
+	-- upvalues: FFlagCreatorAgentChatPerfOptModule (copy)
 	local List1 = {}
+	local Flag = true
+	local v1 = nil
 	
 	for OriginalIndex, Update in List do
 		local SequenceId = Update.sequenceId
+		local SequenceId1 = if typeof(SequenceId) == "number" then SequenceId else nil
+		
+		if FFlagCreatorAgentChatPerfOptModule and Flag then
+			if SequenceId1 == nil or v1 ~= nil and v1 >= SequenceId1 then
+				Flag = false
+			else
+				v1 = SequenceId1
+			end
+		end
 		table.insert(List1, {
 			update = Update,
 			originalIndex = OriginalIndex,
-			sequenceId = if typeof(SequenceId) == "number" then SequenceId else nil
+			sequenceId = SequenceId1
 		})
 	end
-	table.sort(List1, function(A, B): boolean
-		return if A.sequenceId == nil or B.sequenceId == nil then A.originalIndex < B.originalIndex else A.sequenceId < B.sequenceId
-	end)
-	
+	if not FFlagCreatorAgentChatPerfOptModule or not Flag then
+		table.sort(List1, function(A, B): boolean
+			return if A.sequenceId == nil or B.sequenceId == nil then A.originalIndex < B.originalIndex else A.sequenceId < B.sequenceId
+		end)
+	end
 	return List1
 end
 

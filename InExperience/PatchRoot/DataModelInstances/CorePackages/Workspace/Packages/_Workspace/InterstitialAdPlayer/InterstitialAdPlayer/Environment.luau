@@ -288,6 +288,19 @@ function EnvironmentModule.default()
 			return PlusUpsellModule.open(PlusUpsellDepsResult, p1, p2, p3)
 		end else nil,
 		countPlusUpsell = if FFlagLuaAppInterstitialAdPlusUpsellModule then PlusUpsellDepsResult.count else nil,
+		ensureLocalPlayer = if FFlagLuaAppInterstitialAdPlusUpsellModule then function(UserId: number)
+			local Players = game:GetService("Players")
+			
+			if UserId > 0 and Players.LocalPlayer == nil then
+				pcall(function()
+					-- upvalues: Players (copy), UserId (copy)
+					local LocalPlayer = Players:CreateLocalPlayer()
+					Players:SetLocalPlayerInfo(UserId, LocalPlayer.Name, LocalPlayer.DisplayName, LocalPlayer.MembershipType, LocalPlayer:GetUnder13())
+				end)
+				
+				return
+			end
+		end else nil,
 		gameName = if FFlagLuaAppInterstitialAdEndCardModule then function(AssetId)
 			local Success, Result = pcall(function()
 				-- upvalues: AssetId (copy)

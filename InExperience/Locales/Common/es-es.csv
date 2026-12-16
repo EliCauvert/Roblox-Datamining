@@ -1192,10 +1192,14 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,Descripción
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
+CoreScripts.PublishAssetPrompt.Description.CreationError,Tu creación no se pudo crear debido a un error. Se envió una denuncia al desarrollador de esta experiencia.
+CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,Tu ventana de compra venció. Inténtalo de nuevo.
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,Estoy de acuerdo en que esta experiencia enviará mi objeto de avatar a moderación y lo cargará a Mis creaciones.
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,Estoy de acuerdo en que esta experiencia enviará mi emote a moderación y lo cargará a Mis creaciones.
 CoreScripts.PublishAssetPrompt.DisclaimerImage,Estoy de acuerdo en que esta experiencia enviará mi imagen a moderación y la cargará en Mis creaciones. La privacidad de la imagen se establecerá en “Uso abierto”. Cualquier creador o juego puede usarla.
 CoreScripts.PublishAssetPrompt.DisclaimerModel,Los objetos creados se revisarán y no podrás recibir un reembolso por objetos rechazados que no cumplan con las Normas de la comunidad.
+CoreScripts.PublishAssetPrompt.Heading.CreationError,
+CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,Se agotó el tiempo de creación
 CoreScripts.PublishAssetPrompt.InvalidDescription,Descripción no válida
 CoreScripts.PublishAssetPrompt.InvalidName,Nombre no válido
 CoreScripts.PublishAssetPrompt.Name,Nombre
@@ -2690,6 +2694,7 @@ Feature.Build.Message.FilesTrunatedSingular,Añadimos 1 archivo. Agrega los dem
 Feature.Build.Message.FilesTruncated,Agregamos {count} archivos. Agrega los demás en tu próximo mensaje.
 Feature.Build.Message.FinishedTitle,Finalizado {TITLE}
 Feature.Build.Message.FriendsLoadFailed,No se pudieron cargar las amistades. Inténtalo de nuevo.
+Feature.Build.Message.FtuxHintSend,Agrega más detalles o envíalo cuando tengas todo listo.
 Feature.Build.Message.GameNotCreated,Tu juego no fue creado. Inténtalo de nuevo.
 Feature.Build.Message.GamePublishFailed,No pudimos publicar tu juego. Inténtalo de nuevo.
 Feature.Build.Message.GameShared,Se compartió el juego
@@ -2819,6 +2824,7 @@ Feature.Build.Title.PromoteGameFreeSingular,Tienes un anuncio gratuito
 Feature.Build.Title.PromoteGamePaid,Hay más jugadores esperando
 Feature.Build.Title.PushNotifications,Notificaciones push
 Feature.Build.Title.QueueTasks,Tareas
+Feature.Build.Title.QueueTasksPaused,Tareas (en pausa)
 Feature.Build.Title.RestoreVersionConfirmation,¿Restaurar {VERSION}?
 Feature.Build.Title.RevertLastChange,¿Deshacer el último cambio?
 Feature.Build.Title.StopBuild,¿Quieres detener esta solicitud?

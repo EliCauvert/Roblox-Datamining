@@ -1174,10 +1174,14 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,विवरण
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
+CoreScripts.PublishAssetPrompt.Description.CreationError,किसी गड़बड़ी की वजह से आपका क्रिएशन नहीं बन सका. इस एक्सपीरिएंस के डेवलपर को रिपोर्ट भेज दी गई है.
+CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,आपकी खरीदारी की समयसीमा खत्म हो गई है. कृपया दोबारा कोशिश करें.
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,मैं इस बात से सहमत हूँ कि यह एक्सपीरिएंस मेरे अवतार आइटम को मॉडरेशन में सबमिट करेगा और उसे 'मेरे क्रिएशन' पर अपलोड करेगा.
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,मैं इस बात से सहमत हूँ कि यह एक्सपीरिएंस मेरे emote को मॉडरेशन में सबमिट करेगा और उसे 'मेरे क्रिएशन' पर अपलोड करेगा.
 CoreScripts.PublishAssetPrompt.DisclaimerImage,"मैं इससे सहमत हूँ कि यह एक्सपीरिएंस मेरी इमेज को मॉडरेशन के लिए सबमिट करेगा और उसे 'मेरे क्रिएशन' में अपलोड करेगा. इमेज की प्राइवेसी को ""ओपन यूज़"" पर सेट किया जाएगा. कोई भी क्रिएटर या गेम इसका इस्तेमाल कर सकता है."
 CoreScripts.PublishAssetPrompt.DisclaimerModel,"क्रिएट किए गए आइटम रिव्यू किए जाएँगे. हो सकता है कि आपको नामंज़ूर किए गए उन आइटम का रिफ़ंड न मिले, जो कम्यूनिटी स्टैंडर्ड का पालन नहीं करते हैं."
+CoreScripts.PublishAssetPrompt.Heading.CreationError,कोई गड़बड़ी हुई
+CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,क्रिएशन का टाइम आउट हो गया
 CoreScripts.PublishAssetPrompt.InvalidDescription,विवरण अमान्य है
 CoreScripts.PublishAssetPrompt.InvalidName,अमान्य नाम
 CoreScripts.PublishAssetPrompt.Name,नाम
@@ -2671,6 +2675,7 @@ Feature.Build.Message.FilesTrunatedSingular,हमने 1 फ़ाइल ज�
 Feature.Build.Message.FilesTruncated,हमने {count} फ़ाइलें जोड़ दी हैं. बाकी फ़ाइलें अपने अगले मैसेज में जोड़ें.
 Feature.Build.Message.FinishedTitle,{TITLE} पूरा हो गया
 Feature.Build.Message.FriendsLoadFailed,फ़्रेंड्स लोड नहीं हो सके. फिर से कोशिश करें.
+Feature.Build.Message.FtuxHintSend,"ज़्यादा जानकारी जोड़ें या जब आप तैयार हों, तो उसे भेजें."
 Feature.Build.Message.GameNotCreated,आपका गेम क्रिएट नहीं हुआ. फिर से कोशिश करें.
 Feature.Build.Message.GamePublishFailed,आपका गेम पब्लिश नहीं किया जा सका. फिर से कोशिश करें.
 Feature.Build.Message.GameShared,गेम शेयर किया गया
@@ -2800,6 +2805,7 @@ Feature.Build.Title.PromoteGameFreeSingular,आपको एक फ़्री 
 Feature.Build.Title.PromoteGamePaid,और प्लेयर्स इंतज़ार कर रहे हैं
 Feature.Build.Title.PushNotifications,पुश नोटिफ़िकेशंस
 Feature.Build.Title.QueueTasks,टास्क
+Feature.Build.Title.QueueTasksPaused,टास्क (रोके गए)
 Feature.Build.Title.RestoreVersionConfirmation,{VERSION} को रिस्टोर करना है?
 Feature.Build.Title.RevertLastChange,पिछला बदलाव वापस लेना है?
 Feature.Build.Title.StopBuild,इस रिक्वेस्ट को रोकना है?
@@ -4425,7 +4431,7 @@ Feature.Parents.Message.ConflictingPendingConsent,"आपने पहले ह
 Feature.Parents.Message.EmailIneligible,"यह ईमेल योग्य नहीं है. Roblox पर पेरेंट की परमिशन की रिक्वेस्ट करने के लिए, कोई दूसरा ईमेल इस्तेमाल करें."
 Feature.Parents.Message.InvalidEmail,ईमेल पता अमान्य है
 Feature.Parents.Message.RequestCreatedEmailNotSent,"Roblox अकाउंट लिंक करने के बाद, आपके पेरेंट को यह रिक्वेस्ट पेरेंटल कंट्रोल्स में दिखेगी."
-Feature.Parents.Message.SomethingWentWrong,कोई गड़बड़ी हुई
+Feature.Parents.Message.SomethingWentWrong,
 Feature.Parents.Message.TooManyAttemptAskParent,"बहुत सारी कोशिशें की गईं. अगर आपने पहले ही परमिशन की रिक्वेस्ट की है, तो अपने पेरेंट से कहें कि वे अपना ईमेल चेक करें."
 Feature.Parents.Message.TooManyAttempts,इससे ज़्यादा बार कोशिश नहीं कर सकते. बाद में फिर से कोशिश करें.
 Feature.Parents.Title.EnterParentEmailV2,पेरेंट का ईमेल डालें

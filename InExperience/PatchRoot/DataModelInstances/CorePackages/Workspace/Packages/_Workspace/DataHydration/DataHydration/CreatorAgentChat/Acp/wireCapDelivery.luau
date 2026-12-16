@@ -4,6 +4,7 @@ local AcpProtocolModule = require(script.Parent.AcpProtocol)
 local DebugModule = require(script.Parent.Parent.debug)
 local ParseFrameModule = require(script.Parent.parseFrame)
 local FFlagBuildExperiencePromptQueueModule = require(script.Parent.Parent.FFlagBuildExperiencePromptQueue)
+local FFlagCreatorAgentChatPerfOptModule = require(script.Parent.Parent.FFlagCreatorAgentChatPerfOpt)
 local _ = require(script.Parent.Parent.types)
 local NewResult = nil
 local Count = 0
@@ -127,80 +128,97 @@ local function onSignalRConnectionState(p2, SequenceNumber, p3)
 end
 
 local function onCapEvent(p2, p3, DetailType)
-	-- upvalues: FramesReceivedCount (ref), DebugModule (copy), AcpProtocolModule (copy), summarizeDetail (copy), extractRawFrame (copy), ParseFrameModule (copy), describeParsedFrame (copy)
+	-- upvalues: FramesReceivedCount (ref), FFlagCreatorAgentChatPerfOptModule (copy), DebugModule (copy), extractRawFrame (copy), ParseFrameModule (copy), AcpProtocolModule (copy), summarizeDetail (copy), describeParsedFrame (copy)
 	FramesReceivedCount += 1
 	local MessageIndex: number = FramesReceivedCount
-	DebugModule.log("info", "CAP RTN message received", {
-		namespace = AcpProtocolModule.CapRtnNamespace,
-		messageIndex = MessageIndex,
-		sequenceNumber = if typeof(p3) == "table" then p3.sequence_number else nil,
-		summary = summarizeDetail(p3, DetailType)
-	})
-	local ExtractRawFrameResult: string = extractRawFrame(p3)
 	
-	if ExtractRawFrameResult == nil then
-		DebugModule.log("warn", "CAP RTN message has no parseable frame field", {
-			hint = "Expected string body or table key frame|payload|message|data|body",
-			namespace = AcpProtocolModule.CapRtnNamespace,
-			messageIndex = MessageIndex,
-			summary = summarizeDetail(p3, DetailType)
-		})
+	if FFlagCreatorAgentChatPerfOptModule and not DebugModule.isEnabled() then
+		local ExtractRawFrameResult1 = extractRawFrame(p3)
 		
-		return
-	end
-	DebugModule.log("info", "CAP RTN raw frame", {
-		namespace = AcpProtocolModule.CapRtnNamespace,
-		messageIndex = MessageIndex,
-		length = #ExtractRawFrameResult,
-		preview = if #ExtractRawFrameResult <= 4000 then ExtractRawFrameResult else string.sub(ExtractRawFrameResult, 1, 4000) .. "…"
-	})
-	local ParseFrameModuleResult = ParseFrameModule(ExtractRawFrameResult)
-	
-	if ParseFrameModuleResult == nil then
-		DebugModule.log("warn", "CAP frame dropped (parseFrame returned nil)", {
-			hint = "Expected JSON-RPC notification or response",
-			messageIndex = MessageIndex,
-			preview = if #ExtractRawFrameResult <= 4000 then ExtractRawFrameResult else string.sub(ExtractRawFrameResult, 1, 4000) .. "…"
-		})
+		if ExtractRawFrameResult1 == nil then return end
+		local ParseFrameModuleResult = ParseFrameModule(ExtractRawFrameResult1)
 		
-		return
-	end
-	local DescribeParsedFrameResult = describeParsedFrame(ParseFrameModuleResult)
-	DebugModule.log("info", "CAP frame ingested", {
-		messageIndex = MessageIndex,
-		parsed = DescribeParsedFrameResult
-	})
-	p2.ingestFrame(ParseFrameModuleResult, {
-		sequenceNumber = if typeof(p3) == "table" then p3.sequence_number else nil
-	})
-	
-	if ParseFrameModuleResult.kind == "response" then
-		DebugModule.log("info", "CAP response ingested", {
-			messageIndex = MessageIndex,
-			parsed = DescribeParsedFrameResult
-		})
-		
-		return
-	end
-	local SessionId = DescribeParsedFrameResult.sessionId
-	
-	local function logTurnSnapshot(Message)
-		-- upvalues: SessionId (copy), p2 (copy), DebugModule (upval), MessageIndex (copy)
-		if typeof(SessionId) ~= "string" then return end
-		local ActiveTurnHandle = p2.getActiveTurnHandle(SessionId)
-		
-		if ActiveTurnHandle ~= nil then
-			DebugModule.log("info", Message, {
-				messageIndex = MessageIndex,
-				turn = DebugModule.formatTurnState(ActiveTurnHandle.state(false))
+		if ParseFrameModuleResult ~= nil then
+			p2.ingestFrame(ParseFrameModuleResult, {
+				sequenceNumber = if typeof(p3) == "table" then p3.sequence_number else nil
 			})
 			
 			return
 		end
-	end
-	
-	if DescribeParsedFrameResult.sessionUpdate == "agent_message_chunk" or DescribeParsedFrameResult.sessionUpdate == "state_change" then
-		logTurnSnapshot(`CAP turn state after {DescribeParsedFrameResult.sessionUpdate}`)
+		return
+	else
+		DebugModule.log("info", "CAP RTN message received", {
+			namespace = AcpProtocolModule.CapRtnNamespace,
+			messageIndex = MessageIndex,
+			sequenceNumber = if typeof(p3) == "table" then p3.sequence_number else nil,
+			summary = summarizeDetail(p3, DetailType)
+		})
+		local ExtractRawFrameResult: string = extractRawFrame(p3)
+		
+		if ExtractRawFrameResult == nil then
+			DebugModule.log("warn", "CAP RTN message has no parseable frame field", {
+				hint = "Expected string body or table key frame|payload|message|data|body",
+				namespace = AcpProtocolModule.CapRtnNamespace,
+				messageIndex = MessageIndex,
+				summary = summarizeDetail(p3, DetailType)
+			})
+			
+			return
+		end
+		DebugModule.log("info", "CAP RTN raw frame", {
+			namespace = AcpProtocolModule.CapRtnNamespace,
+			messageIndex = MessageIndex,
+			length = #ExtractRawFrameResult,
+			preview = if #ExtractRawFrameResult <= 4000 then ExtractRawFrameResult else string.sub(ExtractRawFrameResult, 1, 4000) .. "…"
+		})
+		local ParseFrameModuleResult = ParseFrameModule(ExtractRawFrameResult)
+		
+		if ParseFrameModuleResult == nil then
+			DebugModule.log("warn", "CAP frame dropped (parseFrame returned nil)", {
+				hint = "Expected JSON-RPC notification or response",
+				messageIndex = MessageIndex,
+				preview = if #ExtractRawFrameResult <= 4000 then ExtractRawFrameResult else string.sub(ExtractRawFrameResult, 1, 4000) .. "…"
+			})
+			
+			return
+		end
+		local DescribeParsedFrameResult = describeParsedFrame(ParseFrameModuleResult)
+		DebugModule.log("info", "CAP frame ingested", {
+			messageIndex = MessageIndex,
+			parsed = DescribeParsedFrameResult
+		})
+		p2.ingestFrame(ParseFrameModuleResult, {
+			sequenceNumber = if typeof(p3) == "table" then p3.sequence_number else nil
+		})
+		
+		if ParseFrameModuleResult.kind == "response" then
+			DebugModule.log("info", "CAP response ingested", {
+				messageIndex = MessageIndex,
+				parsed = DescribeParsedFrameResult
+			})
+			
+			return
+		end
+		local SessionId = DescribeParsedFrameResult.sessionId
+		
+		local function logTurnSnapshot(Message)
+			-- upvalues: SessionId (copy), p2 (copy), DebugModule (upval), MessageIndex (copy)
+			if typeof(SessionId) ~= "string" then return end
+			local ActiveTurnHandle = p2.getActiveTurnHandle(SessionId)
+			
+			if ActiveTurnHandle ~= nil then
+				DebugModule.log("info", Message, {
+					messageIndex = MessageIndex,
+					turn = DebugModule.formatTurnState(ActiveTurnHandle.state(false))
+				})
+				
+				return
+			end
+		end
+		
+		if DescribeParsedFrameResult.sessionUpdate == "agent_message_chunk" or DescribeParsedFrameResult.sessionUpdate == "state_change" then
+			logTurnSnapshot(`CAP turn state after {DescribeParsedFrameResult.sessionUpdate}`)
+		end
 	end
 end
 

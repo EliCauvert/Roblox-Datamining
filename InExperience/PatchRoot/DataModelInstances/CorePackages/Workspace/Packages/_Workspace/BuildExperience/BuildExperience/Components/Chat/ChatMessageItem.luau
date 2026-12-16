@@ -3,10 +3,23 @@ local ReactModule = require(BuildExperience.Parent.React)
 local ChatTypesModule = require(BuildExperience.Chat.chatTypes)
 local AdCampaignEligibilityToolModule = require(BuildExperience.Chat.adCampaignEligibilityTool)
 local FFlagBuildAgentAdCampaignCardModule = require(BuildExperience.Flags.FFlagBuildAgentAdCampaignCard)
+local FFlagBuildExperienceChatPerfOptModule = require(BuildExperience.Flags.FFlagBuildExperienceChatPerfOpt)
 local ChatTurnBlockModule = require(script.Parent.ChatTurnBlock)
 local ChatUserMessageModule = require(script.Parent.ChatUserMessage)
 
 local function areUserImagesEqual(Images, Images1): boolean
+	-- upvalues: FFlagBuildExperienceChatPerfOptModule (copy)
+	if FFlagBuildExperienceChatPerfOptModule then
+		if Images == Images1 then
+			return true
+		end
+		if Images == nil then
+			return Images1 == nil or #Images1 == 0
+		end
+		if Images1 == nil then
+			return #Images == 0
+		end
+	end
 	local Images2 = Images or {}
 	local Images1_1 = Images1 or {}
 	
@@ -24,7 +37,18 @@ local function areUserImagesEqual(Images, Images1): boolean
 end
 
 local function areResourceAttachmentsEqual(ResourceAttachments, ResourceAttachments1): boolean
-	-- upvalues: ChatTypesModule (copy)
+	-- upvalues: FFlagBuildExperienceChatPerfOptModule (copy), ChatTypesModule (copy)
+	if FFlagBuildExperienceChatPerfOptModule then
+		if ResourceAttachments == ResourceAttachments1 then
+			return true
+		end
+		if ResourceAttachments == nil then
+			return ResourceAttachments1 == nil or #ResourceAttachments1 == 0
+		end
+		if ResourceAttachments1 == nil then
+			return #ResourceAttachments == 0
+		end
+	end
 	local ResourceAttachments2 = ResourceAttachments or {}
 	local ResourceAttachments1_1 = ResourceAttachments1 or {}
 	

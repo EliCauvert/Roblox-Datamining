@@ -6,12 +6,11 @@ local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local GetMomentDetailsStoreModule = require(AppChat.Stores.GetMomentDetailsStore)
 local MomentDetailsStatusModule = require(script.Parent.MomentDetailsStatus)
-local FFlagAppChatMomentShareCardEdgeCasesModule = require(AppChat.Flags.FFlagAppChatMomentShareCardEdgeCases)
 local MomentStatus = MomentsTypesModule.Enums.MomentStatus
 local config = { metadata = {} }
 
 return function(p1, p2)
-	-- upvalues: GetMomentDetailsStoreModule (copy), ReactModule (copy), SignalsReactModule (copy), config (copy), DataHydrationModule (copy), MomentDetailsStatusModule (copy), FFlagAppChatMomentShareCardEdgeCasesModule (copy), MomentStatus (copy)
+	-- upvalues: GetMomentDetailsStoreModule (copy), ReactModule (copy), SignalsReactModule (copy), config (copy), DataHydrationModule (copy), MomentDetailsStatusModule (copy), MomentStatus (copy)
 	local MomentDetailsStoreModule = GetMomentDetailsStoreModule(false)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: MomentDetailsStoreModule (copy), p1 (copy), p2 (copy)
@@ -33,8 +32,8 @@ return function(p1, p2)
 	local Status = UseSignalStateResult2.status
 	
 	return ReactModule.useMemo(function()
-		-- upvalues: UseSignalStateResult (copy), UseSignalStateResult1 (copy), DataHydrationModule (upval), MomentDetailsStatusModule (upval), FFlagAppChatMomentShareCardEdgeCasesModule (upval), IsModerated (copy), Status (copy), MomentStatus (upval), CreatorId (copy), Description (copy), UniverseId (copy), ExperienceName (copy), LikeCount (copy), AssetId (copy), CaptureType (copy), AssetAccessContext (copy)
-		return if UseSignalStateResult == nil then if UseSignalStateResult1 == DataHydrationModule.DataStatus.Failed then { status = MomentDetailsStatusModule.Error } else { status = MomentDetailsStatusModule.Loading } elseif FFlagAppChatMomentShareCardEdgeCasesModule and (IsModerated == true or Status == MomentStatus.Deleted) then { status = MomentDetailsStatusModule.Unavailable } else {
+		-- upvalues: UseSignalStateResult (copy), UseSignalStateResult1 (copy), DataHydrationModule (upval), MomentDetailsStatusModule (upval), IsModerated (copy), Status (copy), MomentStatus (upval), CreatorId (copy), Description (copy), UniverseId (copy), ExperienceName (copy), LikeCount (copy), AssetId (copy), CaptureType (copy), AssetAccessContext (copy)
+		return if UseSignalStateResult == nil then if UseSignalStateResult1 == DataHydrationModule.DataStatus.Failed then { status = MomentDetailsStatusModule.Error } else { status = MomentDetailsStatusModule.Loading } elseif IsModerated == true or Status == MomentStatus.Deleted then { status = MomentDetailsStatusModule.Unavailable } else {
 			status = MomentDetailsStatusModule.Ready,
 			creatorId = CreatorId,
 			description = Description,

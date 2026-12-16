@@ -1174,10 +1174,14 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,الوصف
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
+CoreScripts.PublishAssetPrompt.Description.CreationError,تعذَّر إنشاء منتجك بسبب خطأ. تم إرسال تقرير إلى مطوِّر هذه التجربة.
+CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,انتهت مهلة الشراء. حاول مرة أخرى.
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,"أوافق على أن هذه التجربة سوف ترسل أفاتاري إلى قسم الإشراف ثم تحميله إلى ""تصاميمي""."
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,
 CoreScripts.PublishAssetPrompt.DisclaimerImage,"أوافق على أن هذه التجربة سترسل صورتي إلى قسم الإشراف وسترفعها إلى ""منتجاتي"". سيتم إعداد خصوصية الصورة إلى ""استخدام مفتوح"". ويمكن لأي مصمم أو لعبة استخدامها."
 CoreScripts.PublishAssetPrompt.DisclaimerModel,ستتم مراجعة العناصر التي تم إنشاؤها وقد لا نعيد لك المبلغ المدفوع مقابل العناصر التي يتم رفضها بسبب عدم توافقها مع معايير المجتمع.
+CoreScripts.PublishAssetPrompt.Heading.CreationError,
+CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,انتهت مهلة إنشاء المنتج
 CoreScripts.PublishAssetPrompt.InvalidDescription,وصف غير صالح
 CoreScripts.PublishAssetPrompt.InvalidName,اسم غير صالح
 CoreScripts.PublishAssetPrompt.Name,الاسم
@@ -2163,6 +2167,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,نشر الإصدار الأحدث
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,إعادة التشغيل
 Feature.Build.Action.QueueSendNow,الإرسال الآن
 Feature.Build.Action.Reject,رفض
 Feature.Build.Action.Restore,استعادة

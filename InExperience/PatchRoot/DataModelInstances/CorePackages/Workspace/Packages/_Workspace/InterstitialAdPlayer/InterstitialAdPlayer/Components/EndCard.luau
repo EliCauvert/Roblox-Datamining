@@ -9,6 +9,7 @@ local AdMenuModule = require(InterstitialAdPlayer.Components.AdMenu)
 local OverMediaControlsModule = require(InterstitialAdPlayer.Components.OverMediaControls)
 local _ = require(InterstitialAdPlayer.types)
 local FFlagLuaAppInterstitialAdCreativeFieldsModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdCreativeFields)
+local FFlagLuaAppInterstitialAdEndCardDesignReviewModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdEndCardDesignReview)
 local FFlagLuaAppInterstitialAdEndCardImageModule = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdEndCardImage)
 local FFlagLuaAppInterstitialAdPlayerR1Module = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlayerR1)
 local FFlagLuaAppInterstitialAdPlayerR5Module = require(InterstitialAdPlayer.Flags.FFlagLuaAppInterstitialAdPlayerR5)
@@ -24,13 +25,16 @@ local View = FoundationModule.View
 local BadgeShape = FoundationModule.Enums.BadgeShape
 local BadgeVariant = FoundationModule.Enums.BadgeVariant
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
+local IconPosition = FoundationModule.Enums.IconPosition
 local IconSize = FoundationModule.Enums.IconSize
+local IconVariant = FoundationModule.Enums.IconVariant
 local PopoverAlign = FoundationModule.Enums.PopoverAlign
 local PopoverSide = FoundationModule.Enums.PopoverSide
 local InputSize = FoundationModule.Enums.InputSize
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
 local UseFocusRootFunction = FocusNavigationUtilsModule.useFocusRoot
 local UseLocalizationFunction = LocalizationModule.Hooks.useLocalization
+local Transparency: number = if FFlagLuaAppInterstitialAdEndCardDesignReviewModule then 0.1 else 0.25
 
 local function fadeIn(Time, ReducedMotion, p1)
 	-- upvalues: TweenService (copy)
@@ -93,7 +97,7 @@ local function BackgroundImage(p1)
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), OverMediaControlsModule (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), UsePreferencesFunction (copy), fadeIn (copy), ReactModule (copy), FFlagLuaAppInterstitialAdCreativeFieldsModule (copy), View (copy), Text (copy), FFlagLuaAppInterstitialAdEndCardImageModule (copy), BackgroundImage (copy), Image (copy), Button (copy), ButtonVariant (copy), InputSize (copy), AdMenuModule (copy), PopoverSide (copy), PopoverAlign (copy), FFlagLuaAppInterstitialAdPlayerR5Module (copy), Icon (copy), IconSize (copy), Badge (copy), BadgeVariant (copy), BadgeShape (copy)
+	-- upvalues: UseTokensFunction (copy), UseLocalizationFunction (copy), FFlagLuaAppInterstitialAdPlayerR1Module (copy), OverMediaControlsModule (copy), FFlagLuaAppInterstitialAdPlusUpsellModule (copy), UseFocusRootFunction (copy), FocusNavigableSurfaceIdentifierEnum (copy), UsePreferencesFunction (copy), fadeIn (copy), ReactModule (copy), FFlagLuaAppInterstitialAdCreativeFieldsModule (copy), View (copy), Text (copy), Transparency (copy), FFlagLuaAppInterstitialAdEndCardImageModule (copy), BackgroundImage (copy), Image (copy), Button (copy), ButtonVariant (copy), InputSize (copy), AdMenuModule (copy), PopoverSide (copy), PopoverAlign (copy), FFlagLuaAppInterstitialAdEndCardDesignReviewModule (copy), Badge (copy), IconPosition (copy), IconVariant (copy), BadgeVariant (copy), BadgeShape (copy), FFlagLuaAppInterstitialAdPlayerR5Module (copy), Icon (copy), IconSize (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseLocalizationResult = UseLocalizationFunction({
 		Ad = "Feature.NativeAds.Label.Ad",
@@ -140,8 +144,8 @@ return function(p1)
 		tag = "size-full",
 		ZIndex = 3,
 		backgroundStyle = {
-			Transparency = 0.25,
-			Color3 = UseTokensResult.Color.Common.Backdrop.Color3
+			Color3 = UseTokensResult.Color.Common.Backdrop.Color3,
+			Transparency = Transparency
 		},
 		ref = UseFocusRootResult
 	}, {
@@ -219,7 +223,23 @@ return function(p1)
 					end
 				end else nil
 			}, {
-				Badge = ReactModule.createElement(View, {
+				Badge = if FFlagLuaAppInterstitialAdEndCardDesignReviewModule then ReactModule.createElement(View, {
+					testId = "interstitial-ad-player--end-card-ad-badge",
+					tag = "auto-xy radius-small",
+					onActivated = p1.onToggleMenu
+				}, {
+					Badge = ReactModule.createElement(Badge, {
+						testId = "interstitial-ad-player--end-card-ad-badge-label",
+						text = UseLocalizationResult.Ad,
+						icon = {
+							name = "circle-i",
+							position = IconPosition.Right,
+							variant = IconVariant.Regular
+						},
+						variant = BadgeVariant.Standard,
+						shape = BadgeShape.Box
+					})
+				}) else ReactModule.createElement(View, {
 					testId = "interstitial-ad-player--end-card-ad-badge",
 					tag = if FFlagLuaAppInterstitialAdPlayerR5Module then "row align-y-center gap-xsmall auto-xy padding-x-small padding-y-xxsmall radius-small bg-shift-200" else "row align-y-center gap-xsmall auto-xy padding-x-small padding-y-xxsmall radius-small bg-over-media-0",
 					onActivated = p1.onToggleMenu

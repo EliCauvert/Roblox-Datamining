@@ -24,7 +24,17 @@ local ChatWindowModule = require(ExpChat.ChatWindow)
 local ChannelBarModule = require(ExpChat.ChannelBar)
 local ConfigModule = require(ExpChat.Config)
 local EnableChatButtonModule = require(ExpChat.EnableChatButton)
-local FriendsChatMainModule = require(Parent.FriendsChat.FriendsChatMain)
+local ExpChatLoadFriendsChatOnFirstShow = game:DefineFastFlag("ExpChatLoadFriendsChatOnFirstShow", false)
+local FriendsChatMainModule = if ExpChatLoadFriendsChatOnFirstShow then nil else require(Parent.FriendsChat.FriendsChatMain)
+
+local function _()
+	-- upvalues: ExpChatLoadFriendsChatOnFirstShow (copy), FriendsChatMainModule (ref), Parent (copy)
+	if ExpChatLoadFriendsChatOnFirstShow and FriendsChatMainModule == nil then
+		FriendsChatMainModule = require(Parent.FriendsChat.FriendsChatMain)
+	end
+	return FriendsChatMainModule
+end
+
 local ChatPlatformProviderModule = require(ExpChat.ChatPlatform.ChatPlatformProvider)
 local FriendsChatDependencyBridgeModule = require(ExpChat.FriendsChatDependencyBridge)
 local GetFriendsChatRealtimeStoreModule = require(Parent.FriendsChat.GetFriendsChatRealtimeStore)
@@ -550,7 +560,7 @@ function AppLayout.didUpdate(p1, DefaultProps, p2)
 end
 
 function AppLayout.render(p1)
-	-- upvalues: FocusNavigationExperimentModule (copy), GetFFlagExpChatTriggerWindowStatusEventModule (copy), FFlagExpChatWindowStatusEventFixesModule (copy), FFlagExpChatUseChatConfigStore (copy), ClientSettingsUtilityModule (copy), ShowChatEnabledUIModule (copy), IsInExperienceUIVREnabled (copy), GetFFlagExpChatConditionallyMountAppLayoutModule (copy), Config (copy), ConfigModule (copy), IsChatRegionLockedModule (copy), ExpChatPresetButtonOldInputBarV2 (copy), FFlagExpChatPresetChatEnabled (copy), FFlagExpChatPresetButtonGlobalTabFixModule (copy), FFlagExpChatUniverseChatPresetEnabledModule (copy), RoactModule (copy), FFlagDebugFriendsChatModule (copy), FFlagExpChatTabShortcutNav (copy), FFlagExpChatGenericChatFocusModule (copy), FFlagExpChatEnableV2ChatWindowModule (copy), FFlagExpChatKeepV2PoolMountedModule (copy), ChatWindowModule (copy), FFlagExpChatPresetChatSendEnabled (copy), PresetChatGateModule (copy), ConstantsModule (copy), PresetChatTrayModule (copy), FFlagExpChatNewInputBarModule (copy), PresetChatInputRow (copy), ManuallyInvokeAmpUpsellFunction (copy), ChatInputModule (copy), FriendsChatDependencyBridgeModule (copy), FriendsChatMainModule (copy), EnableChatButtonModule (copy), ExpChatPresetChatFixesEnabled (copy), PresetChatButtonModule (copy), FFlagExpChatCenterMobilePresetButtonModule (copy), FFlagExpChatPresetFullWidthButtonFixesModule (copy), PresetChatFlyOutModule (copy), ExpChatPresetFixChatHotkey (copy), ChannelBarModule (copy), SpatialUIModule (copy), ChatPlatformProviderModule (copy), ReactFocusNavigationModule (copy), SelectionCursorProvider (copy), CursorProvider (copy), WithSelectionCursorProviderFunction (copy), CursorKind (copy)
+	-- upvalues: FocusNavigationExperimentModule (copy), GetFFlagExpChatTriggerWindowStatusEventModule (copy), FFlagExpChatWindowStatusEventFixesModule (copy), FFlagExpChatUseChatConfigStore (copy), ClientSettingsUtilityModule (copy), ShowChatEnabledUIModule (copy), IsInExperienceUIVREnabled (copy), GetFFlagExpChatConditionallyMountAppLayoutModule (copy), Config (copy), ConfigModule (copy), IsChatRegionLockedModule (copy), ExpChatPresetButtonOldInputBarV2 (copy), FFlagExpChatPresetChatEnabled (copy), FFlagExpChatPresetButtonGlobalTabFixModule (copy), FFlagExpChatUniverseChatPresetEnabledModule (copy), RoactModule (copy), FFlagDebugFriendsChatModule (copy), FFlagExpChatTabShortcutNav (copy), FFlagExpChatGenericChatFocusModule (copy), FFlagExpChatEnableV2ChatWindowModule (copy), FFlagExpChatKeepV2PoolMountedModule (copy), ChatWindowModule (copy), FFlagExpChatPresetChatSendEnabled (copy), PresetChatGateModule (copy), ConstantsModule (copy), PresetChatTrayModule (copy), FFlagExpChatNewInputBarModule (copy), PresetChatInputRow (copy), ManuallyInvokeAmpUpsellFunction (copy), ChatInputModule (copy), FriendsChatDependencyBridgeModule (copy), ExpChatLoadFriendsChatOnFirstShow (copy), FriendsChatMainModule (ref), Parent (copy), EnableChatButtonModule (copy), ExpChatPresetChatFixesEnabled (copy), PresetChatButtonModule (copy), FFlagExpChatCenterMobilePresetButtonModule (copy), FFlagExpChatPresetFullWidthButtonFixesModule (copy), PresetChatFlyOutModule (copy), ExpChatPresetFixChatHotkey (copy), ChannelBarModule (copy), SpatialUIModule (copy), ChatPlatformProviderModule (copy), ReactFocusNavigationModule (copy), SelectionCursorProvider (copy), CursorProvider (copy), WithSelectionCursorProviderFunction (copy), CursorKind (copy)
 	if FocusNavigationExperimentModule.isBackupExposureLoggingEnabled and p1.isChatSurfaceVisibleForStatusTracking() then
 		FocusNavigationExperimentModule.logExposure()
 	end
@@ -587,9 +597,9 @@ function AppLayout.render(p1)
 		IsPresetFlyOutAvailable = ExpChatPresetButtonOldInputBarV2 and (FFlagExpChatPresetChatEnabled and p1.state.isPresetChatAvailable == true)
 		NoShowChatEnabledUIModuleResult = FFlagExpChatPresetChatEnabled and (HasTargetTextChannel and (not IsAgeVerificationRequired and not ShowChatEnabledUIModuleResult))
 	end
-	local function v130(SelectionImageObject)
-		-- upvalues: RoactModule (upval), p1 (copy), IsInExperienceUIVREnabled (upval), WITHCHANNELCHATINPUTBAR (ref), ConfigModule (upval), ChatWindowSettings (copy), FFlagExpChatPresetChatEnabled (upval), FFlagDebugFriendsChatModule (upval), FFlagExpChatTabShortcutNav (upval), FFlagExpChatGenericChatFocusModule (upval), BackgroundColor (copy), BackgroundTransparency (copy), RenderingFriends (copy), IsExperienceChatRendered (copy), GetFFlagExpChatConditionallyMountAppLayoutModule (upval), FFlagExpChatEnableV2ChatWindowModule (upval), FFlagExpChatKeepV2PoolMountedModule (upval), ChatWindowModule (upval), FFlagExpChatPresetChatSendEnabled (upval), PresetChatGateModule (upval), ConstantsModule (upval), PresetChatTrayModule (upval), FFlagExpChatNewInputBarModule (upval), IsPresetFlyOutAvailable (ref), PresetChatInputRow (upval), ShowChatEnabledUIModuleResult (ref), IsAgeVerificationRequired (copy), ManuallyInvokeAmpUpsellFunction (upval), FFlagExpChatPresetButtonGlobalTabFixModule (upval), HasTargetTextChannel (copy), ChatInputModule (upval), FriendsChatDependencyBridgeModule (upval), FriendsChatMainModule (upval), EnableChatButtonModule (upval), NoShowChatEnabledUIModuleResult (ref), ExpChatPresetChatFixesEnabled (upval), PresetChatButtonModule (upval), FFlagExpChatCenterMobilePresetButtonModule (upval), FFlagExpChatPresetFullWidthButtonFixesModule (upval), PresetChatFlyOutModule (upval), ExpChatPresetFixChatHotkey (upval), ChannelBarModule (upval), SpatialUIModule (upval), ChatPlatformProviderModule (upval)
-		local CreateElementFunction = RoactModule.createElement
+	local function v132(SelectionImageObject)
+		-- upvalues: RoactModule (upval), p1 (copy), IsInExperienceUIVREnabled (upval), WITHCHANNELCHATINPUTBAR (ref), ConfigModule (upval), ChatWindowSettings (copy), FFlagExpChatPresetChatEnabled (upval), FFlagDebugFriendsChatModule (upval), FFlagExpChatTabShortcutNav (upval), FFlagExpChatGenericChatFocusModule (upval), BackgroundColor (copy), BackgroundTransparency (copy), RenderingFriends (copy), IsExperienceChatRendered (copy), GetFFlagExpChatConditionallyMountAppLayoutModule (upval), FFlagExpChatEnableV2ChatWindowModule (upval), FFlagExpChatKeepV2PoolMountedModule (upval), ChatWindowModule (upval), FFlagExpChatPresetChatSendEnabled (upval), PresetChatGateModule (upval), ConstantsModule (upval), PresetChatTrayModule (upval), FFlagExpChatNewInputBarModule (upval), IsPresetFlyOutAvailable (ref), PresetChatInputRow (upval), ShowChatEnabledUIModuleResult (ref), IsAgeVerificationRequired (copy), ManuallyInvokeAmpUpsellFunction (upval), FFlagExpChatPresetButtonGlobalTabFixModule (upval), HasTargetTextChannel (copy), ChatInputModule (upval), FriendsChatDependencyBridgeModule (upval), ExpChatLoadFriendsChatOnFirstShow (upval), FriendsChatMainModule (upval), Parent (upval), EnableChatButtonModule (upval), NoShowChatEnabledUIModuleResult (ref), ExpChatPresetChatFixesEnabled (upval), PresetChatButtonModule (upval), FFlagExpChatCenterMobilePresetButtonModule (upval), FFlagExpChatPresetFullWidthButtonFixesModule (upval), PresetChatFlyOutModule (upval), ExpChatPresetFixChatHotkey (upval), ChannelBarModule (upval), SpatialUIModule (upval), ChatPlatformProviderModule (upval)
+		local CreateElementFunction3 = RoactModule.createElement
 		local v1 = "Frame"
 		local config = {
 			AnchorPoint = p1.props.chatLayoutAlignment.AnchorPoint,
@@ -734,40 +744,60 @@ function AppLayout.render(p1)
 				chatWindowSettings = ChatWindowSettings,
 				isChannelBarVisible = p1.props.isChannelBarVisible,
 				isSpatialUIEnabled = p1.props.isSpatialUIEnabled
-			}) else nil,
-			friendsChat = if RenderingFriends and p1.props.isChatWindowVisible then RoactModule.createElement(FriendsChatDependencyBridgeModule, {}, {
-				friendsChatMain = RoactModule.createElement(FriendsChatMainModule, {
-					parentLayoutOrder = 2,
-					chatWindowSettings = ChatWindowSettings,
-					transparencyValue = p1.transparencyValue,
-					textTransparency = p1.textTransparencyValue,
-					isSpatialUIEnabled = p1.props.isSpatialUIEnabled,
-					isChannelBarVisible = p1.props.isChannelBarVisible,
-					onHovered = p1.props.onHovered,
-					onUnhovered = p1.props.onUnhovered,
-					onAbsoluteSizeChanged = p1.onAbsoluteSizeChanged,
-					onAbsolutePositionChanged = p1.onAbsolutePositionChanged
-				})
-			}) else nil,
-			enableChatButton = if IsExperienceChatRendered and not FFlagExpChatNewInputBarModule and not IsPresetFlyOutAvailable and IsAgeVerificationRequired then RoactModule.createElement(EnableChatButtonModule, {
-				LayoutOrder = 3,
-				chatWindowSettings = ChatWindowSettings,
-				transparencyValue = p1.transparencyValue,
-				addTopPadding = p1.props.isChatWindowVisible,
-				onHovered = p1.props.onHovered,
-				onUnhovered = p1.props.onUnhovered,
-				isSpatialUIEnabled = p1.props.isSpatialUIEnabled,
-				visible = p1.props.isChatWindowVisible or p1.props.isChatInputBarVisible,
-				onActivated = function()
-					-- upvalues: ManuallyInvokeAmpUpsellFunction (upval)
-					ManuallyInvokeAmpUpsellFunction("InExperienceTextChatUpsell")
-				end
 			}) else nil
 		}
+		local FriendsChat = nil
+		
+		if RenderingFriends and p1.props.isChatWindowVisible then
+			local CreateElementFunction = RoactModule.createElement
+			local t = {}
+			local t1 = {}
+			local CreateElementFunction2 = RoactModule.createElement
+			local FriendsChatMainModule1 = nil
+			
+			if ExpChatLoadFriendsChatOnFirstShow then
+				if ExpChatLoadFriendsChatOnFirstShow and FriendsChatMainModule == nil then
+					FriendsChatMainModule = require(Parent.FriendsChat.FriendsChatMain)
+				end
+				FriendsChatMainModule1 = FriendsChatMainModule
+			else
+				FriendsChatMainModule1 = FriendsChatMainModule
+			end
+			t1.friendsChatMain = CreateElementFunction2(FriendsChatMainModule1, {
+				parentLayoutOrder = 2,
+				chatWindowSettings = ChatWindowSettings,
+				transparencyValue = p1.transparencyValue,
+				textTransparency = p1.textTransparencyValue,
+				isSpatialUIEnabled = p1.props.isSpatialUIEnabled,
+				isChannelBarVisible = p1.props.isChannelBarVisible,
+				onHovered = p1.props.onHovered,
+				onUnhovered = p1.props.onUnhovered,
+				onAbsoluteSizeChanged = p1.onAbsoluteSizeChanged,
+				onAbsolutePositionChanged = p1.onAbsolutePositionChanged
+			})
+			FriendsChat = CreateElementFunction(FriendsChatDependencyBridgeModule, t, t1)
+		else
+			FriendsChat = nil
+		end
+		config1.friendsChat = FriendsChat
+		config1.enableChatButton = if IsExperienceChatRendered and not FFlagExpChatNewInputBarModule and not IsPresetFlyOutAvailable and IsAgeVerificationRequired then RoactModule.createElement(EnableChatButtonModule, {
+			LayoutOrder = 3,
+			chatWindowSettings = ChatWindowSettings,
+			transparencyValue = p1.transparencyValue,
+			addTopPadding = p1.props.isChatWindowVisible,
+			onHovered = p1.props.onHovered,
+			onUnhovered = p1.props.onUnhovered,
+			isSpatialUIEnabled = p1.props.isSpatialUIEnabled,
+			visible = p1.props.isChatWindowVisible or p1.props.isChatInputBarVisible,
+			onActivated = function()
+				-- upvalues: ManuallyInvokeAmpUpsellFunction (upval)
+				ManuallyInvokeAmpUpsellFunction("InExperienceTextChatUpsell")
+			end
+		}) else nil
 		local ChatInputRow = nil
 		
 		if IsExperienceChatRendered and FFlagExpChatNewInputBarModule then
-			local CreateElementFunction1 = RoactModule.createElement
+			local CreateElementFunction4 = RoactModule.createElement
 			local v2 = "Frame"
 			local config2 = {
 				AutomaticSize = Enum.AutomaticSize.Y,
@@ -817,10 +847,10 @@ function AppLayout.render(p1)
 					})
 				}) else nil
 			}
-			local FillArea = nil
+			local Element = nil
 			
 			if ExpChatPresetFixChatHotkey or not NoShowChatEnabledUIModuleResult then
-				local CreateElementFunction2 = RoactModule.createElement
+				local CreateElementFunction1 = RoactModule.createElement
 				local v3 = "Frame"
 				local config4 = {
 					BackgroundTransparency = 1,
@@ -837,7 +867,7 @@ function AppLayout.render(p1)
 				end
 				config4.Size = _UDim2
 				config4.Visible = if ExpChatPresetFixChatHotkey then not NoShowChatEnabledUIModuleResult else nil
-				FillArea = CreateElementFunction2(v3, config4, {
+				Element = CreateElementFunction1(v3, config4, {
 					enableChatButton = if IsAgeVerificationRequired then RoactModule.createElement(EnableChatButtonModule, {
 						chatWindowSettings = ChatWindowSettings,
 						transparencyValue = p1.transparencyValue,
@@ -869,10 +899,10 @@ function AppLayout.render(p1)
 					}) else nil
 				})
 			else
-				FillArea = nil
+				Element = nil
 			end
-			config3.fillArea = FillArea
-			ChatInputRow = CreateElementFunction1(v2, config2, config3)
+			config3.fillArea = Element
+			ChatInputRow = CreateElementFunction4(v2, config2, config3)
 		else
 			ChatInputRow = nil
 		end
@@ -912,7 +942,9 @@ function AppLayout.render(p1)
 		return RoactModule.createElement(SpatialUIModule.Provider, {
 			value = { isSpatialUIEnabled = p1.props.isSpatialUIEnabled }
 		}, {
-			appLayout = RoactModule.createElement(ChatPlatformProviderModule, {}, { appLayout = CreateElementFunction(v1, config, config1) })
+			appLayout = RoactModule.createElement(ChatPlatformProviderModule, {}, {
+				appLayout = CreateElementFunction3(v1, config, config1)
+			})
 		})
 	end
 	
@@ -920,8 +952,8 @@ function AppLayout.render(p1)
 		CursorProvider = RoactModule.createElement(SelectionCursorProvider, {}, {
 			NewCursorProvider = RoactModule.createElement(CursorProvider, {}, {
 				WithSelectionCursorProviderFunction(function(Callback)
-					-- upvalues: v130 (copy), CursorKind (upval)
-					return v130(Callback(CursorKind.Invisible))
+					-- upvalues: v132 (copy), CursorKind (upval)
+					return v132(Callback(CursorKind.Invisible))
 				end)
 			})
 		})

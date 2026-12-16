@@ -4,7 +4,6 @@ local _ = require(BuildExperience.Components.ModelPicker.ModelPickerTypes)
 local FFlagBuildExperienceModelPickerModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPicker)
 local FFlagBuildExperiencePromptQueueModule = require(BuildExperience.Flags.FFlagBuildExperiencePromptQueue)
 local FFlagBuildExperienceModelPickerChipShrinkModule = require(BuildExperience.Flags.FFlagBuildExperienceModelPickerChipShrink)
-local FFlagBuildExperienceSingleLineComposerModule = require(BuildExperience.Flags.FFlagBuildExperienceSingleLineComposer)
 local FFlagBuildExperienceLibrary = require(Parent.SharedFlags).FFlagBuildExperienceLibrary
 local FFlagBuildExperienceInGameShellComposer = require(Parent.SharedFlags).FFlagBuildExperienceInGameShellComposer
 local FFlagBuildExperienceFTUXChipSendGuidanceModule = require(BuildExperience.Flags.FFlagBuildExperienceFTUXChipSendGuidance)
@@ -131,7 +130,7 @@ end
 local Callback = if FFlagBuildExperienceComposerFtuxDictationLayoutModule then useTrailingRef else useNoTrailingRef
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), Callback (copy), SignalsModule (copy), FFlagBuildExperienceComposerDictationModule (copy), UseComposerDictationStateModule (copy), FFlagBuildExperienceComposerDictationRecordingRowModule (copy), FFlagBuildExperiencePromptQueueModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildExperienceModelPickerModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), FFlagBuildChatAttachmentMenuModule (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), SplitPastedTextModule (copy), UseReleaseFocusOnDownSwipeModule (copy), FFlagBuildExperienceSingleLineComposerModule (copy), FFlagBuildExperienceModelPickerChipShrinkModule (copy), View (copy), ChatAttachmentMenuContainerModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), ModelPickerContainerModule (copy), FFlagBuildExperienceInGameShellComposer (copy), IsDictationSupportedModule (copy), ChatComposerDictationButtonModule (copy), ChatActionsRowModule (copy), attachFtuxTooltip (copy), Composer (copy), FFlagBuildChatAttachmentsInComposerModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), Callback (copy), SignalsModule (copy), FFlagBuildExperienceComposerDictationModule (copy), UseComposerDictationStateModule (copy), FFlagBuildExperienceComposerDictationRecordingRowModule (copy), FFlagBuildExperiencePromptQueueModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildExperienceModelPickerModule (copy), FFlagBuildChatPasteAsAttachmentModule (copy), FFlagBuildChatAttachmentMenuModule (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (copy), SplitPastedTextModule (copy), UseReleaseFocusOnDownSwipeModule (copy), FFlagBuildExperienceModelPickerChipShrinkModule (copy), View (copy), ChatAttachmentMenuContainerModule (copy), FFlagBuildChatAttachmentTelemetryModule (copy), IconButton (copy), IconName (copy), InputSize (copy), ButtonVariant (copy), ModelPickerContainerModule (copy), FFlagBuildExperienceInGameShellComposer (copy), IsDictationSupportedModule (copy), ChatComposerDictationButtonModule (copy), ChatActionsRowModule (copy), attachFtuxTooltip (copy), Composer (copy), FFlagBuildChatAttachmentsInComposerModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseRefResult = ReactModule.useRef(nil)
 	local CallbackResult = Callback()
@@ -155,7 +154,7 @@ return function(Frame)
 	local UseResult = nil
 	local v3 = false
 	
-	local function v67(_) end
+	local function v66(_) end
 	
 	if FFlagBuildExperienceComposerDictationRecordingRowModule then
 		v1, UseStateResult2 = ReactModule.useState(false)
@@ -166,7 +165,7 @@ return function(Frame)
 			UseStateResult2(p1)
 			UseStateResult2_1(if p1 then p2 else nil)
 		end, {})
-		v3, v67 = ReactModule.useState(false)
+		v3, v66 = ReactModule.useState(false)
 	end
 	local Telemetry = if UseComposerDictationStateModuleResult == nil then nil else UseComposerDictationStateModuleResult.telemetry
 	local IsQueuesWhileResponding: boolean = FFlagBuildExperiencePromptQueueModule and Frame.queuesWhileResponding == true
@@ -195,14 +194,14 @@ return function(Frame)
 	local HasOnOpenCaptureGallery: boolean = if FFlagBuildChatAttachmentMenuModule then #Frame.attachmentMenuItems > 0 else Frame.isAttachmentSupported and Frame.onOpenCaptureGallery ~= nil
 	local IsOpen = false
 	
-	local function v86(_) end
+	local function v84(_) end
 	
 	if FFlagBuildExperienceFTUXChipSendGuidanceModule then
-		IsOpen, v86 = ReactModule.useState(false)
+		IsOpen, v84 = ReactModule.useState(false)
 		ReactModule.useEffect(function()
-			-- upvalues: Frame (copy), v86 (ref)
+			-- upvalues: Frame (copy), v84 (ref)
 			if Frame.isFtuxSendGated ~= true then
-				v86(false)
+				v84(false)
 			end
 		end, { Frame.isFtuxSendGated })
 	end
@@ -252,11 +251,11 @@ return function(Frame)
 		table.insert(List, Frame.text)
 	end
 	local UseResult2 = ReactModule.useCallback(function()
-		-- upvalues: Flag1 (copy), FFlagBuildExperienceComposerDictationModule (upval), IsBusy (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (upval), Frame (copy), IsIsReadOnly (copy), FFlagBuildExperienceModelPickerModule (upval), HasComposerErrorText (copy), HasSendableAttachments (copy), v86 (ref), Telemetry (copy), UseMemoResult (copy)
+		-- upvalues: Flag1 (copy), FFlagBuildExperienceComposerDictationModule (upval), IsBusy (copy), FFlagBuildExperienceFTUXChipSendGuidanceModule (upval), Frame (copy), IsIsReadOnly (copy), FFlagBuildExperienceModelPickerModule (upval), HasComposerErrorText (copy), HasSendableAttachments (copy), v84 (ref), Telemetry (copy), UseMemoResult (copy)
 		if Flag1 or FFlagBuildExperienceComposerDictationModule and IsBusy then return end
 		if not FFlagBuildExperienceFTUXChipSendGuidanceModule or Frame.isFtuxSendGated ~= true then
 			if FFlagBuildExperienceFTUXChipSendGuidanceModule then
-				v86(false)
+				v84(false)
 			end
 			local Value = if FFlagBuildExperienceComposerDictationModule then Frame.text:getValue() else ""
 			
@@ -268,15 +267,15 @@ return function(Frame)
 			end
 			return
 		elseif not IsIsReadOnly and (FFlagBuildExperienceModelPickerModule or not HasComposerErrorText) and (Frame.isSendBlocked ~= true and (string.gsub(Frame.text:getValue(), "^%s*(.-)%s*$", "%1") ~= "" or HasSendableAttachments)) then
-			v86(true)
+			v84(true)
 		end
 	end, List)
 	
 	if FFlagBuildExperienceComposerDictationRecordingRowModule then
 		ReactModule.useEffect(function()
-			-- upvalues: v3 (ref), IsBusy (copy), v67 (ref), Flag1 (copy), HasComposerErrorText (copy), Frame (copy), IsIsReadOnly (copy), FFlagBuildExperienceModelPickerModule (upval), UseResult2 (copy)
+			-- upvalues: v3 (ref), IsBusy (copy), v66 (ref), Flag1 (copy), HasComposerErrorText (copy), Frame (copy), IsIsReadOnly (copy), FFlagBuildExperienceModelPickerModule (upval), UseResult2 (copy)
 			if v3 and not IsBusy then
-				v67(false)
+				v66(false)
 				local IsSendBlocked = Frame.isSendBlocked
 				
 				if not Flag1 and (not (if FFlagBuildExperienceModelPickerModule then IsSendBlocked == true else HasComposerErrorText or IsSendBlocked == true) and not IsIsReadOnly) then
@@ -327,7 +326,7 @@ return function(Frame)
 		end, { IsTracksExternalText, Frame.text, UseMemoResult })
 	end
 	UseReleaseFocusOnDownSwipeModule(UseRefResult, Frame.textBoxRef)
-	local IsNotIsSingleLine = if FFlagBuildExperienceSingleLineComposerModule then FFlagBuildExperienceModelPickerModule and Frame.isSingleLine ~= true else FFlagBuildExperienceModelPickerModule
+	local IsNotIsSingleLine: boolean = FFlagBuildExperienceModelPickerModule and Frame.isSingleLine ~= true
 	local Size100 = UseTokensResult.Size.Size_100
 	local RowAlignYCenterGapSmallShrinkAutoXy = "auto-xy"
 	local LayoutOrder: number? = nil
@@ -401,12 +400,12 @@ return function(Frame)
 		}
 	}
 	local t = {}
-	local Element2 = nil
+	local Element1 = nil
 	
 	if FFlagBuildExperienceInGameShellComposer and Frame.onSelectionActivated ~= nil and not v1 then
 		local TextBoxRef = Frame.textBoxRef
 		local OnSelectionActivated = Frame.onSelectionActivated
-		Element2 = ReactModule.createElement(IconButton, {
+		Element1 = ReactModule.createElement(IconButton, {
 			LayoutOrder = 1,
 			isCircular = true,
 			testId = "ChatComposer.Select",
@@ -423,15 +422,15 @@ return function(Frame)
 			variant = ButtonVariant.Utility
 		})
 	else
-		Element2 = nil
+		Element1 = nil
 	end
-	t.Select = Element2
-	local Element1 = nil
+	t.Select = Element1
+	local Element2 = nil
 	
 	if FFlagBuildExperienceInGameShellComposer and Frame.onCaptureActivated ~= nil and not v1 then
 		local TextBoxRef1 = Frame.textBoxRef
 		local OnCaptureActivatedFunction = Frame.onCaptureActivated
-		Element1 = ReactModule.createElement(IconButton, {
+		Element2 = ReactModule.createElement(IconButton, {
 			LayoutOrder = 2,
 			isCircular = true,
 			testId = "ChatComposer.Capture",
@@ -448,9 +447,9 @@ return function(Frame)
 			variant = ButtonVariant.Utility
 		})
 	else
-		Element1 = nil
+		Element2 = nil
 	end
-	t.Capture = Element1
+	t.Capture = Element2
 	local Element = nil
 	
 	if IsDictationSupportedModule1 then
@@ -474,19 +473,19 @@ return function(Frame)
 			onTranscript = if Dictation == nil then nil else Dictation.onTranscript,
 			onRecordingRowChanged = UseResult,
 			onSendRequested = if FFlagBuildExperienceComposerDictationRecordingRowModule then function()
-				-- upvalues: v67 (ref)
-				v67(true)
+				-- upvalues: v66 (ref)
+				v66(true)
 			end else nil
 		}
-		local IsSendDisabled = nil
+		local Flag1_1 = nil
 		
 		if FFlagBuildExperienceComposerDictationRecordingRowModule then
 			local IsSendBlocked = Frame.isSendBlocked
-			IsSendDisabled = Flag1 or ((if FFlagBuildExperienceModelPickerModule then IsSendBlocked == true else HasComposerErrorText or IsSendBlocked == true) or IsIsReadOnly)
+			Flag1_1 = Flag1 or ((if FFlagBuildExperienceModelPickerModule then IsSendBlocked == true else HasComposerErrorText or IsSendBlocked == true) or IsIsReadOnly)
 		else
-			IsSendDisabled = nil
+			Flag1_1 = nil
 		end
-		config.isSendDisabled = IsSendDisabled
+		config.isSendDisabled = Flag1_1
 		config.fillsRow = if FFlagBuildExperienceComposerDictationRecordingRowModule then IsNotIsSingleLine and not NoInverted else nil
 		Element = CreateElementFunction(ChatComposerDictationButtonModule, config)
 	else
@@ -517,8 +516,8 @@ return function(Frame)
 			layoutOrder = LayoutOrder1,
 			isOpen = IsOpen,
 			onClose = function()
-				-- upvalues: v86 (ref)
-				v86(false)
+				-- upvalues: v84 (ref)
+				v84(false)
 			end
 		})
 	end

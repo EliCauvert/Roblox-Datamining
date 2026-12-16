@@ -5,6 +5,8 @@ local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
+local PartyStatesInChat = require(Parent.Squads).PartyStatesInChat
+local UseCurrentSquadParentChannelIdFunction = require(Parent.SquadsCore.Hooks).useCurrentSquadParentChannelId
 local UseChatPagePaddingModule = require(AppChat.Contexts.ChatPagePadding.useChatPagePadding)
 local ChatPlacementContextModule = require(AppChat.Contexts.ChatPlacementContext)
 local UseThemeBackgroundFunction = require(Parent.ThemeBackground).useThemeBackground
@@ -20,13 +22,25 @@ local UseGetOneToOneFriendIdFromConversationIdModule = require(AppChat.Hooks.use
 local UseActivationOnFocusFunction = require(Parent.FocusNavigationUtils).useActivationOnFocus
 local UseConversationRowActivationModule = require(script.Parent.useConversationRowActivation)
 local NormalizeConversationForTelemetryModule = require(script.Parent.normalizeConversationForTelemetry)
+local ResolvePartyRowStateModule = require(script.Parent.resolvePartyRowState)
+local UseIsChatListFocusedModule = require(script.Parent.useIsChatListFocused)
+local UsePartyRowStringsModule = require(script.Parent.usePartyRowStrings)
+local v1 = nil
 
-local function _(p1, p2, Enabled)
+local function _()
+	-- upvalues: v1 (ref), ReactModule (copy)
+	local V22 = v1 or ReactModule.createBinding("")
+	v1 = V22
+	
+	return V22
+end
+
+local _ = function(p1, p2, Enabled)
 	return Enabled == true and (p1 and p2)
 end
 
 return function(p1)
-	-- upvalues: GetConversationStoreModule (copy), GetConversationViewModelStoreModule (copy), ReactModule (copy), SignalsModule (copy), SignalsReactModule (copy), UseChatPagePaddingModule (copy), ChatPlacementContextModule (copy), UseThemeBackgroundFunction (copy), UseTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), UseRelativeTimestampBindingModule (copy), UseLocalizationFunction (copy), UseGetOneToOneFriendIdFromConversationIdModule (copy), UseIsRobloxSubscriberFunction (copy), UseConversationRowActivationModule (copy), FFlagAppChatUseActivationOnFocus (copy), UseActivationOnFocusFunction (copy), ConversationFocusActivationDelaySecondsModule (copy), ReactFocusNavigationModule (copy), NormalizeConversationForTelemetryModule (copy)
+	-- upvalues: GetConversationStoreModule (copy), GetConversationViewModelStoreModule (copy), ReactModule (copy), SignalsModule (copy), SignalsReactModule (copy), UseChatPagePaddingModule (copy), ChatPlacementContextModule (copy), UseThemeBackgroundFunction (copy), UseTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), UseRelativeTimestampBindingModule (copy), UseLocalizationFunction (copy), UseGetOneToOneFriendIdFromConversationIdModule (copy), UseIsRobloxSubscriberFunction (copy), UseConversationRowActivationModule (copy), PartyStatesInChat (copy), UseCurrentSquadParentChannelIdFunction (copy), UsePartyRowStringsModule (copy), ResolvePartyRowStateModule (copy), v1 (ref), UseIsChatListFocusedModule (copy), FFlagAppChatUseActivationOnFocus (copy), UseActivationOnFocusFunction (copy), ConversationFocusActivationDelaySecondsModule (copy), ReactFocusNavigationModule (copy), NormalizeConversationForTelemetryModule (copy)
 	local ConversationStoreModule = GetConversationStoreModule(false)
 	local ConversationViewModelStoreModule = GetConversationViewModelStoreModule(false)
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -88,7 +102,40 @@ return function(p1)
 	local NoUseSignalStateResult5_1 = not UseSignalStateResult5_1
 	local NoUseSignalStateResult3: boolean = HasUseSignalStateResult and (UseSignalStateResult4 and not UseSignalStateResult3)
 	local PendingSubtitleText = if HasUseSignalStateResult and UseSignalStateResult3 then UseLocalizationResult.pendingSubtitleText elseif HasUseSignalStateResult then UseSignalStateResult2 else ""
+	local FFlagPartyStatesInChat = PartyStatesInChat.FFlagPartyStatesInChat
+	local FFlagPartyStatesInChatIxpEnabled = PartyStatesInChat.FFlagPartyStatesInChatIxpEnabled
+	local UseCurrentSquadParentChannelIdResult = if FFlagPartyStatesInChat then UseCurrentSquadParentChannelIdFunction() else nil
+	local UsePartyRowStringsModuleResult = if FFlagPartyStatesInChat then UsePartyRowStringsModule() else nil
+	local ResolvePartyRowStateResult = if FFlagPartyStatesInChat or FFlagPartyStatesInChatIxpEnabled then ResolvePartyRowStateModule.resolvePartyRowState({
+		hasConversation = HasUseSignalStateResult,
+		isSquadEnabled = p1.isSquadEnabled == true,
+		hasPartyAccess = SignalsReactModule.useSignalState(ConversationViewModelStoreModule.getHasPartyAccess(p1.conversationId)) == true,
+		hasGroupUp = UseSignalStateResult5 == true,
+		isInParty = UseCurrentSquadParentChannelIdResult ~= nil and UseCurrentSquadParentChannelIdResult == p1.conversationId,
+		isPreviewPartyMessage = SignalsReactModule.useSignalState(ConversationViewModelStoreModule.getIsPreviewPartyMessage(p1.conversationId)) == true,
+		isPreviewPartyEnded = SignalsReactModule.useSignalState(ConversationViewModelStoreModule.getIsPreviewPartyEnded(p1.conversationId)) == true
+	}) else nil
+	local TimestampText = UseRelativeTimestampBindingModuleResult
+	local PartyRowSubtitle = if FFlagPartyStatesInChat and UsePartyRowStringsModuleResult ~= nil then ResolvePartyRowStateModule.getPartyRowSubtitle(ResolvePartyRowStateResult, UsePartyRowStringsModuleResult) else nil
+	
+	if PartyRowSubtitle ~= nil and not UseSignalStateResult3 then
+		PendingSubtitleText = PartyRowSubtitle
+		
+		if ResolvePartyRowStateModule.shouldHideTimestamp(ResolvePartyRowStateResult) then
+			TimestampText = v1 or ReactModule.createBinding("")
+			v1 = TimestampText
+		end
+		if ResolvePartyRowStateModule.shouldShowViewButton(ResolvePartyRowStateResult) then
+			UseSignalStateResult5_1 = true
+			NoUseSignalStateResult5_1 = false
+		end
+	end
 	local UseRefResult = ReactModule.useRef(nil)
+	
+	if FFlagPartyStatesInChatIxpEnabled then
+		local UseIsChatListFocusedModuleResult = UseIsChatListFocusedModule()
+		PartyStatesInChat.useLogExposure(ResolvePartyRowStateResult ~= nil and (not UseSignalStateResult3 and UseIsChatListFocusedModuleResult), UseRefResult)
+	end
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: UseConversationRowActivationModuleResult (copy)
 		UseConversationRowActivationModuleResult.onActivated()
@@ -151,7 +198,7 @@ return function(p1)
 		entryHeight = p1.entryHeight or 64,
 		pagePaddingLeft = UseChatPagePaddingModuleResult.left,
 		pagePaddingRight = UseChatPagePaddingModuleResult.right,
-		timestampText = UseRelativeTimestampBindingModuleResult,
+		timestampText = TimestampText,
 		subtitleText = PendingSubtitleText,
 		showSubscriptionBadge = UseIsRobloxSubscriberResult,
 		showSquadButton = UseSignalStateResult5_1,

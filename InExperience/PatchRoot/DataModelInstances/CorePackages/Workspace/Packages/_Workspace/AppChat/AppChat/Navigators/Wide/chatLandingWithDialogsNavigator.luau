@@ -11,7 +11,6 @@ local LeaveGroupDialogScreenModule = require(ChatDetails.LeaveGroupDialog.LeaveG
 local ParticipantDialogScreenDeprecatedModule = require(ChatDetails.ParticipantDialog.ParticipantDialogScreenDeprecated)
 local RemoveUserDialogScreenModule = require(ChatDetails.RemoveUserDialog.RemoveUserDialogScreen)
 local AbuseReportScreenModule = require(AppChat.Components.ChatAbuseReport.AbuseReportScreen)
-local FFlagAppChatDisableAbsorbInputSelectableModule = require(AppChat.Flags.FFlagAppChatDisableAbsorbInputSelectable)
 local MessageContextMenuScreenModule = require(AppChat.Components.ChatConversation.MessageInteraction.MessageContextMenuScreen)
 local SquadVoiceChangerOverlayModule = require(Parent.Squads.SquadVoiceChangerOverlay)
 local FocusNavigableSurfaceIdentifierEnum = require(Parent.FocusNavigationUtils).FocusNavigableSurfaceIdentifierEnum
@@ -153,6 +152,6 @@ if FFlagEnablePartyVoiceChangersInLua then
 	})
 end
 return RoactNavigationModule.createRobloxStackNavigator(List, {
-	defaultNavigationOptions = if FFlagAppChatDisableAbsorbInputSelectableModule then { absorbInputSelectable = false } else nil,
+	defaultNavigationOptions = { absorbInputSelectable = false },
 	mode = RoactNavigationModule.StackPresentationStyle.Overlay
 })

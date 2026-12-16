@@ -1,1 +1,5 @@
-﻿return require(script:FindFirstAncestor("BuildExperience").Parent.React).createContext(nil)
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
+local ReactModule = require(Parent.React)
+
+return if require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI) then require(Parent.BuildUI).ChatUI.ChatScrollAnchorContext else ReactModule.createContext(nil)

@@ -88,6 +88,5 @@
 	NotificationsModal = "NotificationsModal",
 	SystemTrayModal = "SystemTrayModal",
 	WhyThisAdModal = "WhyThisAdModal",
-	PinExperienceResultSnackbar = "PinExperienceResultSnackbar",
-	ChatConversation = "ChatConversation"
+	PinExperienceResultSnackbar = "PinExperienceResultSnackbar"
 }

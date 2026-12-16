@@ -3,7 +3,6 @@ local Parent = AppChat.Parent
 local AddMessageModule = require(script.Parent.Parent.Parent.Utils.addMessage)
 local ConstantsModule = require(script.Parent.Constants)
 local FFlagAppChatFullPlaintextBeforeGameCardsModule = require(AppChat.Flags.FFlagAppChatFullPlaintextBeforeGameCards)
-local FFlagAppChatShareLinkV2FallbacksModule = require(AppChat.Flags.FFlagAppChatShareLinkV2Fallbacks)
 local UrlMatchingModule = require(Parent.UrlMatching)
 local CryoModule = require(Parent.Cryo)
 local Text = require(Parent.AppCommonLib).Text
@@ -35,36 +34,33 @@ local function _(p1, Text)
 end
 
 return function(Text1: string)
-	-- upvalues: NewResult (copy), FFlagAppChatShareLinkV2FallbacksModule (copy), CryoModule (copy), FFlagAppChatFullPlaintextBeforeGameCardsModule (copy), AddMessageModule (copy), Text (copy)
+	-- upvalues: NewResult (copy), CryoModule (copy), FFlagAppChatFullPlaintextBeforeGameCardsModule (copy), AddMessageModule (copy), Text (copy)
 	local List = {}
-	local ProcessResult = NewResult:process(Text1)
+	local FilterMapResult = CryoModule.List.filterMap(NewResult:process(Text1), function(p1)
+		-- upvalues: CryoModule (upval), Text1 (copy)
+		local Result = p1.result
+		
+		return if Result == nil then nil elseif Result.shareLink and Result.shareLink.version == 2 then CryoModule.Dictionary.join(p1, {
+			result = CryoModule.Dictionary.join(Result, {
+				shareLink = CryoModule.Dictionary.join(Result.shareLink, { url = Text1:sub(p1.startIndex, p1.endIndex) })
+			})
+		}) else p1
+	end)
 	
-	if FFlagAppChatShareLinkV2FallbacksModule then
-		ProcessResult = CryoModule.List.filterMap(ProcessResult, function(p1)
-			-- upvalues: CryoModule (upval), Text1 (copy)
-			local Result = p1.result
-			
-			return if Result == nil then nil elseif Result.shareLink and Result.shareLink.version == 2 then CryoModule.Dictionary.join(p1, {
-				result = CryoModule.Dictionary.join(Result, {
-					shareLink = CryoModule.Dictionary.join(Result.shareLink, { url = Text1:sub(p1.startIndex, p1.endIndex) })
-				})
-			}) else p1
-		end)
-	end
 	if FFlagAppChatFullPlaintextBeforeGameCardsModule then
 		List = AddMessageModule(List, Text1)
 		
-		for _, value in ProcessResult do
+		for _, value in FilterMapResult do
 			table.insert(List, value.result)
 		end
 		return List
 	else
-		if ProcessResult == nil or #ProcessResult == 0 then
+		if FilterMapResult == nil or #FilterMapResult == 0 then
 			return AddMessageModule(List, Text1)
 		end
 		local NewEndIndex = 1
 		
-		for _, value1 in ProcessResult do
+		for _, value1 in FilterMapResult do
 			List = AddMessageModule(List, Text.Trim(Text1:sub(NewEndIndex, value1.startIndex - 1)))
 			table.insert(List, value1.result)
 			NewEndIndex = value1.endIndex + 1

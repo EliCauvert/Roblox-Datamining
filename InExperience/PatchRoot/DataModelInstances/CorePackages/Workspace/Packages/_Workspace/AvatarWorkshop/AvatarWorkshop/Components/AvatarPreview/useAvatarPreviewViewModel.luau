@@ -3,6 +3,7 @@ local Parent = AvatarWorkshop.Parent
 local ModelViewportModule = require(Parent.ModelViewport)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
+local FFlagAvatarWorkshopPreviewDynamicHeadMoodModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewDynamicHeadMood)
 local FFlagAvatarWorkshopPreviewAnimationsModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewAnimations)
 local FFlagAvatarWorkshopPreviewCategoryFocusModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewCategoryFocus)
 local FFlagAvatarWorkshopPreviewPanZoomModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewPanZoom)
@@ -72,7 +73,7 @@ local config2 = {
 }
 
 return function(Frame)
-	-- upvalues: ReactModule (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy), UseAvatarPreviewFocusModule (copy), AvatarPreviewConstantsModule (copy), Transition (copy), config (copy), ModelViewportModule (copy), FFlagAvatarWorkshopPreviewPanZoomModule (copy), config2 (copy), config1 (copy), FFlagAvatarWorkshopPreviewAnimationsModule (copy), SignalsReactModule (copy), GetUiStateStoreModule (copy), CreateAvatarModelPoolModule (copy), CreatePreviewAnimationPlayerModule (copy), AvatarPreviewUtilsModule (copy), getFilteredState (copy), t (copy)
+	-- upvalues: ReactModule (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy), UseAvatarPreviewFocusModule (copy), AvatarPreviewConstantsModule (copy), Transition (copy), config (copy), ModelViewportModule (copy), FFlagAvatarWorkshopPreviewPanZoomModule (copy), config2 (copy), config1 (copy), FFlagAvatarWorkshopPreviewAnimationsModule (copy), SignalsReactModule (copy), GetUiStateStoreModule (copy), CreateAvatarModelPoolModule (copy), CreatePreviewAnimationPlayerModule (copy), AvatarPreviewUtilsModule (copy), getFilteredState (copy), FFlagAvatarWorkshopPreviewDynamicHeadMoodModule (copy), t (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local IsFollowsCategory: boolean = FFlagAvatarWorkshopPreviewCategoryFocusModule and Frame.followsCategory == true
 	local v1 = nil
@@ -120,7 +121,7 @@ return function(Frame)
 		UseRefResult3 = ReactModule.useRef(nil)
 	end
 	ReactModule.useEffect(function()
-		-- upvalues: CreateAvatarModelPoolModule (upval), IsPlaysPreviewAnimations (copy), CreatePreviewAnimationPlayerModule (upval), AvatarPreviewUtilsModule (upval), UseStateResult2_1 (copy), getFilteredState (upval), SceneRefs (copy), RefitFunction (copy), UseStateResult2 (copy), v2 (ref), UseRefResult1 (copy), Callback (ref), FFlagAvatarWorkshopPreviewAnimationsModule (upval), UseRefResult2 (copy), UseRefResult3 (ref), UseRefResult (copy)
+		-- upvalues: CreateAvatarModelPoolModule (upval), IsPlaysPreviewAnimations (copy), CreatePreviewAnimationPlayerModule (upval), AvatarPreviewUtilsModule (upval), UseStateResult2_1 (copy), getFilteredState (upval), SceneRefs (copy), RefitFunction (copy), UseStateResult2 (copy), v2 (ref), FFlagAvatarWorkshopPreviewDynamicHeadMoodModule (upval), UseRefResult1 (copy), Callback (ref), FFlagAvatarWorkshopPreviewAnimationsModule (upval), UseRefResult2 (copy), UseRefResult3 (ref), UseRefResult (copy)
 		local AvatarModelPoolModule = CreateAvatarModelPoolModule()
 		local PreviewAnimationPlayerModule = if IsPlaysPreviewAnimations then CreatePreviewAnimationPlayerModule() else nil
 		local v3 = nil
@@ -146,7 +147,7 @@ return function(Frame)
 		end
 		
 		local function runBuilds()
-			-- upvalues: Flag (ref), v3 (ref), Flag1 (ref), v8 (ref), getFilteredState (upval), v4 (ref), AvatarPreviewUtilsModule (upval), UseStateResult2_1 (upval), SceneRefs (upval), AvatarModelPoolModule (copy), showSpinner (copy), v5 (ref), RefitFunction (upval), UseStateResult2 (upval), PreviewAnimationPlayerModule (copy), v2 (upval), Current (ref), UseRefResult1 (upval), Callback (upval), v6 (ref), v7 (ref), FFlagAvatarWorkshopPreviewAnimationsModule (upval), UseRefResult2 (upval)
+			-- upvalues: Flag (ref), v3 (ref), Flag1 (ref), v8 (ref), getFilteredState (upval), v4 (ref), AvatarPreviewUtilsModule (upval), UseStateResult2_1 (upval), SceneRefs (upval), AvatarModelPoolModule (copy), showSpinner (copy), v5 (ref), RefitFunction (upval), UseStateResult2 (upval), PreviewAnimationPlayerModule (copy), v2 (upval), Current (ref), FFlagAvatarWorkshopPreviewDynamicHeadMoodModule (upval), UseRefResult1 (upval), Callback (upval), v6 (ref), v7 (ref), FFlagAvatarWorkshopPreviewAnimationsModule (upval), UseRefResult2 (upval)
 			Flag = true
 			while v3 and not Flag1 do
 				local v9 = v3
@@ -192,6 +193,13 @@ return function(Frame)
 							warn("AvatarPreview failed to play the idle animation:", Result2)
 						end
 					end
+					if FFlagAvatarWorkshopPreviewDynamicHeadMoodModule then
+						local Success2, Result3 = pcall(AvatarPreviewUtilsModule.playMoodAnimation, Result1)
+						
+						if not Success2 then
+							warn("AvatarPreview failed to play the mood animation:", Result3)
+						end
+					end
 					v4 = v10
 					
 					if UseRefResult1 and Callback and UseRefResult1.current and v10 then
@@ -212,13 +220,13 @@ return function(Frame)
 						local CurrentFunction = UseRefResult2.current
 						
 						if CurrentFunction then
-							local Success2, Result3 = pcall(function()
+							local Success3, Result4 = pcall(function()
 								-- upvalues: CurrentFunction (copy), v9 (copy)
 								CurrentFunction(v9.avatarState)
 							end)
 							
-							if not Success2 then
-								warn("AvatarPreview onBuildFailed threw:", Result3)
+							if not Success3 then
+								warn("AvatarPreview onBuildFailed threw:", Result4)
 							end
 						end
 					end
@@ -262,9 +270,9 @@ return function(Frame)
 						local Success, Result = pcall(getFilteredState, p2)
 						
 						if not Success or Flag1 or v3 ~= p2 then return end
-						local V61 = v8 or v4
+						local V62 = v8 or v4
 						
-						if V61 == nil or (V61.rigType ~= Result.rigType or AvatarPreviewUtilsModule.needsClusterComposition(Result, V61.humanoidDescription)) then
+						if V62 == nil or (V62.rigType ~= Result.rigType or AvatarPreviewUtilsModule.needsClusterComposition(Result, V62.humanoidDescription)) then
 							UseStateResult2_1(true)
 						end
 					end)

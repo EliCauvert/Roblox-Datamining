@@ -6,8 +6,5 @@ return {
 	Components = require(script.Components),
 	Enums = require(script.Enums),
 	Utils = require(script.Utils),
-	Hooks = require(script.Hooks),
-	Stores = {
-		GetChatEntryConfigStore = require(script.Stores.GetChatEntryConfigStore)
-	}
+	Hooks = require(script.Hooks)
 }

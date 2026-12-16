@@ -24,34 +24,12 @@ local GetShortcutBarStatusStore = if FFlagEnableStickyShortcutBarOnAllPlatforms 
 local PartyPageCarouselExperimentation = require(Parent.SocialExperiments).PartyPageCarouselExperimentation
 local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
 local FFlagAppChatKeepConversationListScrollOnVRModule = require(AppChat.Flags.FFlagAppChatKeepConversationListScrollOnVR)
-local FFlagAppChatUseViewRecyclerConversationListModule = require(AppChat.Flags.FFlagAppChatUseViewRecyclerConversationList)
 local ConversationListWithTopBar = RoactModule.PureComponent:extend("ConversationListWithTopBar")
-local ConversationListModule = require(script.Parent.ConversationList)
 local SearchLoadingModule = require(script.Parent.SearchLoading)
 local SearchNoResultsModule = require(script.Parent.SearchNoResults)
-local Flag = false
-local v1 = nil
-
-local function _()
-	-- upvalues: Flag (ref), v1 (ref)
-	if Flag then
-		return v1
-	end
-	Flag = true
-	local Success, Result = pcall(function()
-		return require(script.Parent.ConversationListViewRecycler)
-	end)
-	
-	if Success then
-		v1 = Result
-	end
-	return v1
-end
-
 ConversationListWithTopBar.defaultProps = {
 	filterText = nil,
 	isDebugEnabled = false,
-	topBarHeight = 0,
 	entryHeight = 64,
 	canAccessParty = false,
 	isPartyQuickStartEnabled = false,
@@ -179,16 +157,21 @@ function ConversationListWithTopBar.init(p1)
 end
 
 function ConversationListWithTopBar.render(p1)
-	-- upvalues: WithAnalyticsModule (copy), WithTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), FFlagEnableStickyShortcutBarOnAllPlatforms (copy), PartyPageCarouselExperimentation (copy), FFlagAppChatConsoleFocusFixesModule (copy), FFlagAppIaScrollAway (copy), FFlagAppChatUseViewRecyclerConversationListModule (copy), ConversationListModule (copy), Flag (ref), v1 (ref), RoactModule (copy), SearchLoadingModule (copy), SearchNoResultsModule (copy)
+	-- upvalues: WithAnalyticsModule (copy), WithTelemetryModule (copy), ChatLandingTelemetryLayerModule (copy), FFlagEnableStickyShortcutBarOnAllPlatforms (copy), RoactModule (copy), PartyPageCarouselExperimentation (copy), FFlagAppChatConsoleFocusFixesModule (copy), FFlagAppIaScrollAway (copy), SearchLoadingModule (copy), SearchNoResultsModule (copy)
 	return WithAnalyticsModule(function(p2)
-		-- upvalues: WithTelemetryModule (upval), ChatLandingTelemetryLayerModule (upval), p1 (copy), FFlagEnableStickyShortcutBarOnAllPlatforms (upval), PartyPageCarouselExperimentation (upval), FFlagAppChatConsoleFocusFixesModule (upval), FFlagAppIaScrollAway (upval), FFlagAppChatUseViewRecyclerConversationListModule (upval), ConversationListModule (upval), Flag (upval), v1 (upval), RoactModule (upval), SearchLoadingModule (upval), SearchNoResultsModule (upval)
+		-- upvalues: WithTelemetryModule (upval), ChatLandingTelemetryLayerModule (upval), p1 (copy), FFlagEnableStickyShortcutBarOnAllPlatforms (upval), RoactModule (upval), PartyPageCarouselExperimentation (upval), FFlagAppChatConsoleFocusFixesModule (upval), FFlagAppIaScrollAway (upval), SearchLoadingModule (upval), SearchNoResultsModule (upval)
 		return WithTelemetryModule(ChatLandingTelemetryLayerModule.Context)(function(p3)
-			-- upvalues: p1 (upval), FFlagEnableStickyShortcutBarOnAllPlatforms (upval), p2 (copy), PartyPageCarouselExperimentation (upval), FFlagAppChatConsoleFocusFixesModule (upval), FFlagAppIaScrollAway (upval), FFlagAppChatUseViewRecyclerConversationListModule (upval), ConversationListModule (upval), Flag (upval), v1 (upval), RoactModule (upval), SearchLoadingModule (upval), SearchNoResultsModule (upval)
+			-- upvalues: p1 (upval), FFlagEnableStickyShortcutBarOnAllPlatforms (upval), RoactModule (upval), p2 (copy), PartyPageCarouselExperimentation (upval), FFlagAppChatConsoleFocusFixesModule (upval), FFlagAppIaScrollAway (upval), SearchLoadingModule (upval), SearchNoResultsModule (upval)
 			local IsShortcutBarVisible = if FFlagEnableStickyShortcutBarOnAllPlatforms then p1.props.isShortcutBarVisible else false
+			local CreateElementFunction = RoactModule.createElement
+			local ConversationListViewRecyclerModule = require(script.Parent.ConversationListViewRecycler)
 			local config = {
 				Size = UDim2.fromScale(1, 1),
 				itemList = p1.props.filterText and p1.props.filterText:match("%S") and p1.state.filteredItemList or p1.props.itemList,
 				loadNext = p1.loadNext(p2),
+				isLoadingNext = p1.props.conversationsIsFetching,
+				isLoadingPrevious = p1.props.conversationsIsFetching,
+				oldestConversationIsFetched = p1.props.oldestConversationIsFetched,
 				isDebugEnabled = p1.props.isDebugEnabled,
 				isWideMode = p1.props.isWideMode,
 				filterText = p1.props.filterText,
@@ -199,14 +182,9 @@ function ConversationListWithTopBar.render(p1)
 				localUserId = p1.props.localUserId,
 				navigateToConversationFromUserId = if PartyPageCarouselExperimentation.getPartyPageCarouselEnabled() then p1.props.navigateToConversationFromUserId else nil,
 				navigateToQuickStartSquadInviteFriends = if PartyPageCarouselExperimentation.getPartyPageCarouselEnabled() then p1.props.navigateToQuickStartSquadInviteFriends else nil,
-				shouldShowPhoneVerificationUpsell = p1.props.shouldShowPhoneVerificationUpsell,
-				shouldShowUnfilteredAccessFtux = p1.props.shouldShowUnfilteredAccessFtux,
-				shouldShowPartyUpsellFtux = p1.props.shouldShowPartyUpsellFtux,
-				dismissUnfilteredThreadsFtux = p1.props.dismissUnfilteredThreadsFtux,
 				showGroupsLink = p1.props.showGroupsLink,
 				listRef = if FFlagAppChatConsoleFocusFixesModule then p1.props.listRef else nil,
 				canvasTopPadding = if FFlagAppIaScrollAway then p1.props.canvasTopPadding else nil,
-				pageBackgroundTransparency = p1.props.pageBackgroundTransparency,
 				canvasBottomPadding = if FFlagAppChatConsoleFocusFixesModule and not p1.props.isInExperience and (not FFlagEnableStickyShortcutBarOnAllPlatforms or not IsShortcutBarVisible) then p1.props.deviceSafePadding.bottom else nil,
 				scrollEnabled = if FFlagAppChatConsoleFocusFixesModule then p1.props.scrollEnabled else nil,
 				fireConversationImpressionEvent = p1.fireConversationImpressionEvent(p3),
@@ -215,33 +193,6 @@ function ConversationListWithTopBar.render(p1)
 				canAccessParty = p1.props.canAccessParty
 			}
 			
-			if FFlagAppChatUseViewRecyclerConversationListModule then
-				config.isLoadingNext = p1.props.conversationsIsFetching
-				config.isLoadingPrevious = p1.props.conversationsIsFetching
-				config.oldestConversationIsFetched = p1.props.oldestConversationIsFetched
-			end
-			local ConversationListModule1 = ConversationListModule
-			
-			if FFlagAppChatUseViewRecyclerConversationListModule then
-				local v2 = nil
-				if Flag then
-					v2 = v1
-				else
-					Flag = true
-					local Success, Result = pcall(function()
-						return require(script.Parent.ConversationListViewRecycler)
-					end)
-					
-					if Success then
-						v1 = Result
-					end
-					v2 = v1
-				end
-				if not v2 then
-					v2 = ConversationListModule
-				end
-				ConversationListModule1 = v2
-			end
 			return RoactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				Size = if FFlagAppChatConsoleFocusFixesModule and not p1.props.isInExperience and (not FFlagEnableStickyShortcutBarOnAllPlatforms or not IsShortcutBarVisible) then UDim2.new(1, 0, 1, p1.props.deviceSafePadding.bottom) else UDim2.new(1, 0, 1, 0)
@@ -249,7 +200,7 @@ function ConversationListWithTopBar.render(p1)
 				conversationList = if p1.props.isSearchActive and p1.props.isSearchAwaitingResults and #p1.props.itemList == 0 then RoactModule.createElement(SearchLoadingModule, {
 					entryHeight = p1.props.entryHeight,
 					topPadding = p1.props.canvasTopPadding
-				}) elseif p1.props.isSearchActive and not p1.props.isSearchAwaitingResults and #p1.props.itemList == 0 and p1.props.oldestConversationIsFetched then RoactModule.createElement(SearchNoResultsModule, { topPadding = p1.props.canvasTopPadding }) else RoactModule.createElement(ConversationListModule1, config)
+				}) elseif p1.props.isSearchActive and not p1.props.isSearchAwaitingResults and #p1.props.itemList == 0 and p1.props.oldestConversationIsFetched then RoactModule.createElement(SearchNoResultsModule, { topPadding = p1.props.canvasTopPadding }) else CreateElementFunction(ConversationListViewRecyclerModule, config)
 			})
 		end)
 	end)

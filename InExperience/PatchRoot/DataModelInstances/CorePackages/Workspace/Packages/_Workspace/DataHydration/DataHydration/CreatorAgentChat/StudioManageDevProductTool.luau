@@ -1,6 +1,8 @@
 ﻿local HttpService = game:GetService("HttpService")
 local FFlagBuildExperienceRemoveDevProductPriceCap = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags).FFlagBuildExperienceRemoveDevProductPriceCap
 local _ = require(script.Parent.types)
+local FFlagCreatorAgentChatPerfOptModule = require(script.Parent.FFlagCreatorAgentChatPerfOpt)
+local FindFirstOpenToolCallModule = if FFlagCreatorAgentChatPerfOptModule then require(script.Parent.findFirstOpenToolCall) else nil
 local FFlagCreatorAgentChatMonetizationToolHelpersModule = require(script.Parent.FFlagCreatorAgentChatMonetizationToolHelpers)
 local MonetizationClientToolModule = if FFlagCreatorAgentChatMonetizationToolHelpersModule then require(script.Parent.monetizationClientTool) else nil
 local config = {
@@ -104,28 +106,41 @@ return {
 	},
 	toolCallLooksLikeRequest = toolCallLooksLikeRequest,
 	findManageDevProductRequestInTurnState = function(p1, p2)
-		-- upvalues: FFlagCreatorAgentChatMonetizationToolHelpersModule (copy), MonetizationClientToolModule (copy), hasPersistedToolResult (copy), toolCallLooksLikeRequest (copy)
+		-- upvalues: FFlagCreatorAgentChatMonetizationToolHelpersModule (copy), MonetizationClientToolModule (copy), FFlagCreatorAgentChatPerfOptModule (copy), FindFirstOpenToolCallModule (copy), toolCallLooksLikeRequest (copy), hasPersistedToolResult (copy)
 		if FFlagCreatorAgentChatMonetizationToolHelpersModule then
 			return MonetizationClientToolModule.findRequestInTurnState(p1, "manage_developer_product", p2)
 		end
-		local List = {}
-		
-		for toolCall in p1.toolCalls do
-			table.insert(List, toolCall)
-		end
-		table.sort(List)
-		local ToolCall = nil
-		
-		for _, value in List do
-			if not p2 or not p2[value] then
-				ToolCall = p1.toolCalls[value]
-				
-				if (ToolCall.status == nil or ToolCall.status == "pending" or ToolCall.status == "in_progress") and not hasPersistedToolResult(ToolCall) and toolCallLooksLikeRequest(ToolCall) then
-					return value, ToolCall.rawInput, ToolCall.turnId, ToolCall.referenceId
+		if FFlagCreatorAgentChatPerfOptModule then
+			local FirstOpenToolCallModule, FirstOpenToolCallModule2 = FindFirstOpenToolCallModule(p1, p2, function(p3): boolean
+				-- upvalues: toolCallLooksLikeRequest (upval), hasPersistedToolResult (upval)
+				return if p3.status == nil or p3.status == "pending" then toolCallLooksLikeRequest(p3) and not hasPersistedToolResult(p3) else p3.status == "in_progress" and (toolCallLooksLikeRequest(p3) and not hasPersistedToolResult(p3))
+			end)
+			
+			if FirstOpenToolCallModule == nil or FirstOpenToolCallModule2 == nil then
+				return nil, nil, nil, nil
+			else
+				return FirstOpenToolCallModule, FirstOpenToolCallModule2.rawInput, FirstOpenToolCallModule2.turnId, FirstOpenToolCallModule2.referenceId
+			end
+		else
+			local List = {}
+			
+			for toolCall in p1.toolCalls do
+				table.insert(List, toolCall)
+			end
+			table.sort(List)
+			local ToolCall = nil
+			
+			for _, value in List do
+				if not p2 or not p2[value] then
+					ToolCall = p1.toolCalls[value]
+					
+					if (ToolCall.status == nil or ToolCall.status == "pending" or ToolCall.status == "in_progress") and not hasPersistedToolResult(ToolCall) and toolCallLooksLikeRequest(ToolCall) then
+						return value, ToolCall.rawInput, ToolCall.turnId, ToolCall.referenceId
+					end
 				end
 			end
+			return nil, nil, nil, nil
 		end
-		return nil, nil, nil, nil
 	end,
 	parseManageDevProductInput = function(p3)
 		-- upvalues: config (copy), FFlagBuildExperienceRemoveDevProductPriceCap (copy)

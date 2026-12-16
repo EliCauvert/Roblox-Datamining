@@ -6,7 +6,9 @@ local PublishBottomSheetContainerModule = require(script.Parent.PublishBottomShe
 local VersionHistoryContainerModule = require(BuildExperience.Components.VersionHistory.VersionHistoryContainer)
 local GameInfoUtilsModule = require(BuildExperience.utils.GameInfoUtils)
 local FFlagBuildExperiencePageImpressionsModule = require(BuildExperience.Flags.FFlagBuildExperiencePageImpressions)
+local FFlagBuildPublishSheetDismissOnPublishModule = require(BuildExperience.Flags.FFlagBuildPublishSheetDismissOnPublish)
 local FFlagBuildPublishSheetReturnOnBackModule = require(BuildExperience.Flags.FFlagBuildPublishSheetReturnOnBack)
+local UsePublishConfirmationModule = if FFlagBuildPublishSheetDismissOnPublishModule then require(script.Parent.usePublishConfirmation) else nil
 local UseBuildPageImpressionModule = require(BuildExperience.Telemetry.useBuildPageImpression)
 local Screens = require(BuildExperience.Components.BuildPillMenu.BuildOverflowMenuScreens).Screens
 
@@ -16,7 +18,7 @@ local function _(p1, p2)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), GameInfoUtilsModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), Screens (copy), PublishBottomSheetContainerModule (copy), VersionHistoryContainerModule (copy)
+	-- upvalues: ReactModule (copy), GameInfoUtilsModule (copy), FFlagBuildExperiencePageImpressionsModule (copy), UseBuildPageImpressionModule (copy), FFlagBuildPublishSheetReturnOnBackModule (copy), Screens (copy), FFlagBuildPublishSheetDismissOnPublishModule (copy), UsePublishConfirmationModule (copy), PublishBottomSheetContainerModule (copy), VersionHistoryContainerModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local NavigateToSubPageFunction = p1.navigateToSubPage
 	local OnCloseFunction = p1.onClose
@@ -93,10 +95,15 @@ return function(p1)
 		UseStateResult2(false)
 	end, {})
 	local NoUseStateResult = if FFlagBuildPublishSheetReturnOnBackModule then p1.isOpen and (not p1.isCovered and not UseStateResult) else p1.isOpen
+	local UsePublishConfirmationModuleResult = if FFlagBuildPublishSheetDismissOnPublishModule then UsePublishConfirmationModule({
+		target = UseMemoResult,
+		isOpen = p1.isOpen,
+		onClose = OnCloseFunction
+	}) else nil
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
-		PublishSheet = if NoUseStateResult then ReactModule.createElement(PublishBottomSheetContainerModule, {
-			isOpen = true,
+		PublishSheet = if if FFlagBuildPublishSheetDismissOnPublishModule then NoUseStateResult or UsePublishConfirmationModuleResult ~= nil and (UsePublishConfirmationModuleResult.isDismissed and (not p1.isCovered and not UseStateResult)) else NoUseStateResult then ReactModule.createElement(PublishBottomSheetContainerModule, {
+			isOpen = not FFlagBuildPublishSheetDismissOnPublishModule or p1.isOpen,
 			target = UseMemoResult,
 			gameInfo = UseGameInfoResult,
 			onClose = OnCloseFunction,
@@ -104,7 +111,8 @@ return function(p1)
 			onOpenMediaSelectionPage = UseResult1,
 			onOpenVersionTitleDescriptionPage = UseResult2,
 			onOpenVersionHistory = UseResult3,
-			showPreviewButton = p1.showPreviewButton
+			showPreviewButton = p1.showPreviewButton,
+			onPublished = if FFlagBuildPublishSheetDismissOnPublishModule and UsePublishConfirmationModuleResult ~= nil then UsePublishConfirmationModuleResult.onPublished else nil
 		}) else nil,
 		VersionHistory = if UseStateResult and Number ~= nil then ReactModule.createElement(VersionHistoryContainerModule, {
 			isOpen = true,
@@ -114,6 +122,7 @@ return function(p1)
 			sessionId = Target.sessionId,
 			onClose = UseResult4,
 			onOpenPublish = if FFlagBuildPublishSheetReturnOnBackModule then UseResult4 else nil
-		}) else nil
+		}) else nil,
+		PublishConfirmation = if FFlagBuildPublishSheetDismissOnPublishModule and UsePublishConfirmationModuleResult ~= nil then UsePublishConfirmationModuleResult.element else nil
 	})
 end

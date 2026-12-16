@@ -26,7 +26,6 @@ local GetConversationMessageViewModelStoreModule = require(AppChat.Stores.GetCon
 local GetMessageReactionsStoreModule = require(AppChat.Stores.GetMessageReactionsStore)
 local GetMessageReactionsViewModelStoreModule = require(AppChat.Stores.GetMessageReactionsViewModelStore)
 local ParseIsoDateUnixMillisModule = require(AppChat.Utils.parseIsoDateUnixMillis)
-local FFlagAppChatIncrementalPaginationProjectionModule = require(AppChat.Flags.FFlagAppChatIncrementalPaginationProjection)
 local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
 local GetConversationStoreModule = if FFlagAppChatUseSignalsForConversationsModule then require(AppChat.Stores.GetConversationStore) else nil
 local FFlagAppChatEnableReactions = SharedFlagsModule.FFlagAppChatEnableReactions
@@ -189,16 +188,12 @@ local function ingestConversationsFromResponse(ResponseBody, _)
 end
 
 local function handleTranslateUserMessageSucceeded(p4, p5)
-	-- upvalues: FFlagAppChatIncrementalPaginationProjectionModule (copy)
 	local PostBody = p4.postBody
 	local ResponseBody = p4.responseBody
 	
 	if PostBody and PostBody.conversation_id and PostBody.message_id and ResponseBody then
 		p5.conversationMessageStore.updateMessage(PostBody.message_id, { content_to_display = ResponseBody.content_to_display })
-		
-		if FFlagAppChatIncrementalPaginationProjectionModule then
-			p5.conversationMessageListStore.publishMessageUpdates(PostBody.conversation_id, { PostBody.message_id })
-		end
+		p5.conversationMessageListStore.publishMessageUpdates(PostBody.conversation_id, { PostBody.message_id })
 	end
 end
 
@@ -250,25 +245,25 @@ local config = {
 		end
 	end,
 	[MessageModerated.name] = function(p4, p5)
-		-- upvalues: MessageStatus (copy), FFlagAppChatIncrementalPaginationProjectionModule (copy)
+		-- upvalues: MessageStatus (copy)
 		local MessageId = p4.messageId
 		
 		if MessageId then
 			p5.conversationMessageStore.updateMessage(MessageId, { status = MessageStatus.Moderated })
 			
-			if FFlagAppChatIncrementalPaginationProjectionModule and p4.conversationId then
+			if p4.conversationId then
 				p5.conversationMessageListStore.publishMessageUpdates(p4.conversationId, { MessageId })
 			end
 		end
 	end,
 	[MessageFailedToSend.name] = function(p4, p5)
-		-- upvalues: MessageStatus (copy), FFlagAppChatIncrementalPaginationProjectionModule (copy)
+		-- upvalues: MessageStatus (copy)
 		local MessageId = p4.messageId
 		
 		if MessageId then
 			p5.conversationMessageStore.updateMessage(MessageId, { status = MessageStatus.Failed })
 			
-			if FFlagAppChatIncrementalPaginationProjectionModule and p4.conversationId then
+			if p4.conversationId then
 				p5.conversationMessageListStore.publishMessageUpdates(p4.conversationId, { MessageId })
 			end
 		end

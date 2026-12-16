@@ -9,7 +9,6 @@ local MarketplaceUnifiedAction = require(Parent.AvatarExperienceAnalytics).Unifi
 local EnumsModule = require(ProfilePlatform.Common.Enums)
 local SendProfilePurchaseEventsModule = require(ProfilePlatform.Analytics.sendProfilePurchaseEvents)
 local FFlagProfileInspectAndBuyRefreshBalanceAfterPurchaseModule = require(ProfilePlatform.Flags.FFlagProfileInspectAndBuyRefreshBalanceAfterPurchase)
-local FFlagProfileUnifiedPurchaseLoggingModule = require(ProfilePlatform.Flags.FFlagProfileUnifiedPurchaseLogging)
 
 local function buildEquippableAssets(PurchasedWearIds, OwnedAssetIds, WearTypeMap)
 	local List = {}
@@ -89,15 +88,12 @@ local function buildPurchasedItems(LineItems, PurchasedItems)
 end
 
 return function(p1)
-	-- upvalues: parseLineItems (copy), FFlagProfileUnifiedPurchaseLoggingModule (copy), SendProfilePurchaseEventsModule (copy), MarketplaceUnifiedAction (copy), buildPurchasedItems (copy), PurchaseDetailsStore (copy), BundleOwnershipStore (copy), buildEquippableAssets (copy), FFlagProfileInspectAndBuyRefreshBalanceAfterPurchaseModule (copy), SetCurrentToastMessageFunction (copy)
+	-- upvalues: parseLineItems (copy), SendProfilePurchaseEventsModule (copy), MarketplaceUnifiedAction (copy), buildPurchasedItems (copy), PurchaseDetailsStore (copy), BundleOwnershipStore (copy), buildEquippableAssets (copy), FFlagProfileInspectAndBuyRefreshBalanceAfterPurchaseModule (copy), SetCurrentToastMessageFunction (copy)
 	local ResponseBody = p1.result and p1.result.responseBody
 	local FulfillmentGroups = ResponseBody and ResponseBody.fulfillmentGroups
 	local LineItems = FulfillmentGroups and FulfillmentGroups[1] and FulfillmentGroups[1].lineItems or {}
 	local ParseLineItemsResult, ParseLineItemsResult2, ParseLineItemsResult3 = parseLineItems(LineItems)
-	
-	if FFlagProfileUnifiedPurchaseLoggingModule then
-		SendProfilePurchaseEventsModule(MarketplaceUnifiedAction.PURCHASE_SUCCESS, buildPurchasedItems(LineItems, p1.purchasedItems), p1.profileWrapperContext.profileType)
-	end
+	SendProfilePurchaseEventsModule(MarketplaceUnifiedAction.PURCHASE_SUCCESS, buildPurchasedItems(LineItems, p1.purchasedItems), p1.profileWrapperContext.profileType)
 	PurchaseDetailsStore.markItemsOwned(ParseLineItemsResult)
 	
 	if #ParseLineItemsResult2 > 0 then

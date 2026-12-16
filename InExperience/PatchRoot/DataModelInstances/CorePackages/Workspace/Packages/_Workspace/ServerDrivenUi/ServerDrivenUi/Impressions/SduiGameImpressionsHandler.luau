@@ -7,7 +7,6 @@ local SduiCoreSystemModule = require(Parent.SduiCoreSystem)
 local SduiErrors = SduiCoreSystemModule.SduiErrors
 local SduiParseHelpers = SduiCoreSystemModule.SduiParseHelpers
 local SduiParsers = SduiCoreSystemModule.SduiParsers
-local FFlagSduiSearchResultsPageEnabled = require(Parent.SharedFlags).FFlagSduiSearchResultsPageEnabled
 local FFlagSduiFixSearchTelemetry = require(Parent.SharedFlags).FFlagSduiFixSearchTelemetry
 local FFlagLuaAppSponsoredGamePreviewVideo = require(Parent.SharedFlags).FFlagLuaAppSponsoredGamePreviewVideo
 local FFlagLuaAppSduiPassSortSubId = require(Parent.SharedFlags).FFlagLuaAppSduiPassSortSubId
@@ -29,7 +28,7 @@ FilterAndStringifyAnalyticsDataModule = if FFlagSduiForwardAnalyticsDataToGameCl
 end
 
 return function(p1, Entry, p2, p3, p4)
-	-- upvalues: SduiErrors (copy), FFlagSduiFixSearchTelemetry (copy), t (copy), CryoModule (copy), FilterAndStringifyAnalyticsDataModule (ref), SduiParsers (copy), FFlagLuaAppSponsoredGamePreviewVideo (copy), AppPage (copy), FFlagSduiSearchResultsPageEnabled (copy), SendGameImpressions (copy), SduiParseHelpers (copy), FFlagLuaAppSduiPassSortSubId (copy)
+	-- upvalues: SduiErrors (copy), FFlagSduiFixSearchTelemetry (copy), t (copy), CryoModule (copy), FilterAndStringifyAnalyticsDataModule (ref), SduiParsers (copy), FFlagLuaAppSponsoredGamePreviewVideo (copy), AppPage (copy), SendGameImpressions (copy), SduiParseHelpers (copy), FFlagLuaAppSduiPassSortSubId (copy)
 	if not p3 then
 		p1.dependencies.logger.reportError(SduiErrors.SduiErrorType.FailedToLogGameImpressions, {
 			name = "SduiGameImpressionsHandler",
@@ -70,8 +69,8 @@ return function(p1, Entry, p2, p3, p4)
 	if p1.appPage == AppPage.SearchPage then
 		SendGameImpressions.sendFromSearch(p1.dependencies.eventIngest, p1.dependencies.appAnalytics, Entry, JoinResults, p1.appPage, {
 			searchUuid = p3.searchUuid,
-			emphasisFlag = if FFlagSduiSearchResultsPageEnabled and p3.hasEmphasizedTile then 1 else 0,
-			seeAllFlag = FFlagSduiSearchResultsPageEnabled and tonumber(p3.seeAllFlag) or 0,
+			emphasisFlag = if p3.hasEmphasizedTile then 1 else 0,
+			seeAllFlag = tonumber(p3.seeAllFlag) or 0,
 			sortPos = p3.collectionPosition,
 			gameSetTypeId = tostring(p3.collectionId)
 		}, p3.itemsPerRow, p4, p3.isWideTiles or false, ItemComponentType)

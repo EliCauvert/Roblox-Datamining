@@ -1116,10 +1116,14 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,Beschreibung
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
+CoreScripts.PublishAssetPrompt.Description.CreationError,Deine Kreation konnte aufgrund eines Fehlers nicht erstellt werden. Es wurde eine Fehlermeldung an den Entwickler dieser Experience gesendet.
+CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,Dein Zeitfenster für den Kauf ist abgelaufen. Bitte versuche es erneut.
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,"Ich bin damit einverstanden, dass die Experience meiner Avatarartikel zur Moderation einreicht und zu meinen Kreationen hochlädt."
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,"Ich bin damit einverstanden, dass die Experience mein Emote zur Moderation einreicht und zu meinen Kreationen hochlädt."
 CoreScripts.PublishAssetPrompt.DisclaimerImage,"Ich bin damit einverstanden, dass die Experience mein Bild zur Moderation einreicht und zu meinen Kreationen hochlädt. Der Datenschutz für Bilder wird auf “Freie Benutzung” eingestellt. Jeder Creator und jedes Spiel kann es verwenden."
 CoreScripts.PublishAssetPrompt.DisclaimerModel,"Erstellte Artikel werden überprüft und du erhältst möglicherweise keine Rückerstattung für abgelehnte Artikel, die nicht den Community-Regeln entsprechen."
+CoreScripts.PublishAssetPrompt.Heading.CreationError,
+CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,Zeitüberschreitung bei der Kreation
 CoreScripts.PublishAssetPrompt.InvalidDescription,Ungültige Beschreibung
 CoreScripts.PublishAssetPrompt.InvalidName,Ungültiger Name
 CoreScripts.PublishAssetPrompt.Name,Name
@@ -2614,6 +2618,7 @@ Feature.Build.Message.FilesTrunatedSingular,Wir haben 1 Datei hinzugefügt. Fü
 Feature.Build.Message.FilesTruncated,Wir haben {count} Dateien hinzugefügt. Füge die restlichen in deiner nächsten Nachricht hinzu.
 Feature.Build.Message.FinishedTitle,{TITLE} abgeschlossen
 Feature.Build.Message.FriendsLoadFailed,Freunde konnten nicht geladen werden. Bitte versuche es erneut.
+Feature.Build.Message.FtuxHintSend,"Füge weitere Details hinzu oder sende deine Idee ab, wenn du bereit bist."
 Feature.Build.Message.GameNotCreated,Dein Spiel wurde nicht erstellt. Bitte versuche es erneut.
 Feature.Build.Message.GamePublishFailed,Dein Spiel konnten nicht veröffentlicht werden. Bitte versuche es erneut.
 Feature.Build.Message.GameShared,Spiel wurde geteilt
@@ -2743,6 +2748,7 @@ Feature.Build.Title.PromoteGameFreeSingular,Du hast eine kostenlose Werbeanzeige
 Feature.Build.Title.PromoteGamePaid,Weitere Spieler warten auf dich
 Feature.Build.Title.PushNotifications,Push-Benachrichtigungen
 Feature.Build.Title.QueueTasks,Aufgaben
+Feature.Build.Title.QueueTasksPaused,Aufgaben (pausiert)
 Feature.Build.Title.RestoreVersionConfirmation,{VERSION} wiederherstellen?
 Feature.Build.Title.RevertLastChange,Letzte Änderung rückgängig machen?
 Feature.Build.Title.StopBuild,Diese Anfrage abbrechen?
@@ -5128,7 +5134,7 @@ Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Du kannst keine zusätzlichen kostenlosen privaten Server für dieses Spiel haben.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Du kannst keine zusätzlichen aktiven kostenlosen privaten Server haben. Bitte deaktiviere erst einige deiner anderen Server.
 Feature.VerificationUpsell.Action.AddPhone,Handy hinzufügen
-Feature.VerificationUpsell.Action.AddPhoneNumber,Handynummer hinzufügen
+Feature.VerificationUpsell.Action.AddPhoneNumber,Telefonnummer hinzufügen
 Feature.VerificationUpsell.Action.AddPhoneVoice,Telefon für Sprachchat hinzufügen
 Feature.VerificationUpsell.Action.ChangePhoneNumber,Handynummer entfernen
 Feature.VerificationUpsell.Action.CodeResent,Code gesendet

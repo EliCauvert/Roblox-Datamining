@@ -1,5 +1,5 @@
 ﻿local _ = require(script.Parent.Parent.Parent.Parent.Parent.proto)
-local Specs = script.specs
+local CatalogSortPropTypes = script.Parent.Parent.Parent.Parent.Parent.specs.apppageplatform.shared.v1beta1.catalog_sort_prop_types
 
 return (require(script.Parent.Parent.Parent.Parent.Parent.proto.messageRuntime).module({}, require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry), {
 	background_layer = require(script.Parent.background_layer),
@@ -8,6 +8,6 @@ return (require(script.Parent.Parent.Parent.Parent.Parent.proto.messageRuntime).
 	prop_condition = require(script.Parent.prop_condition),
 	prop_types = require(script.Parent.prop_types)
 }, "roblox.apppageplatform.shared.v1beta1.", function()
-	-- upvalues: Specs (copy)
-	return require(Specs)
+	-- upvalues: CatalogSortPropTypes (copy)
+	return require(CatalogSortPropTypes)
 end))

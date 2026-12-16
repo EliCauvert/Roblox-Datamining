@@ -1190,10 +1190,14 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,說明
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
+CoreScripts.PublishAssetPrompt.Description.CreationError,發生錯誤，無法建立你的創作。已將報告傳送給這項體驗的開發者。
+CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,購買視窗已逾時。請再試一次。
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,我同意此體驗會將我的虛擬人偶道具送進審查過程並上傳到我的作品。
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,我同意此體驗會將我的動作送進審查過程並上傳到我的作品。
 CoreScripts.PublishAssetPrompt.DisclaimerImage,我同意這項體驗提交我的圖片以供審查，並上傳至「我的創作」。圖片隱私權將設為「開放使用」。任何創作者或遊戲都能使用。
 CoreScripts.PublishAssetPrompt.DisclaimerModel,建立的道具會經過審核，如果您的道具因不符合社群標準而被拒絕，您不會收到退款。
+CoreScripts.PublishAssetPrompt.Heading.CreationError,
+CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,建立逾時
 CoreScripts.PublishAssetPrompt.InvalidDescription,無效說明
 CoreScripts.PublishAssetPrompt.InvalidName,無效名稱
 CoreScripts.PublishAssetPrompt.Name,名稱
@@ -2688,6 +2692,7 @@ Feature.Build.Message.FilesTrunatedSingular,我們已新增 1 個檔案。請在
 Feature.Build.Message.FilesTruncated,我們已新增 {count} 個檔案。請在下一則訊息中新增其餘檔案。
 Feature.Build.Message.FinishedTitle,{TITLE}完成
 Feature.Build.Message.FriendsLoadFailed,無法載入好友，請再試一次。
+Feature.Build.Message.FtuxHintSend,新增更多詳細資訊，或在準備好後再傳送。
 Feature.Build.Message.GameNotCreated,無法建立遊戲，請再試一次。
 Feature.Build.Message.GamePublishFailed,無法發佈遊戲，請再試一次。
 Feature.Build.Message.GameShared,已分享遊戲
@@ -2817,6 +2822,7 @@ Feature.Build.Title.PromoteGameFreeSingular,你獲得了一則免費廣告
 Feature.Build.Title.PromoteGamePaid,更多玩家正在等著你
 Feature.Build.Title.PushNotifications,推播通知
 Feature.Build.Title.QueueTasks,任務
+Feature.Build.Title.QueueTasksPaused,任務（已暫停）
 Feature.Build.Title.RestoreVersionConfirmation,要還原 {VERSION} 嗎？
 Feature.Build.Title.RevertLastChange,是否要復原上次的變更？
 Feature.Build.Title.StopBuild,要停止這項請求嗎？
@@ -5205,7 +5211,7 @@ Feature.UserLibrary.Label.Library,收藏庫
 Feature.VIPServer.Message.TooManyFreeServersOnGame,無法在此遊戲擁有更多免費私人伺服器。
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,無法啟用更多免費私人伺服器，請先停用其他伺服器。
 Feature.VerificationUpsell.Action.AddPhone,新增手機號碼
-Feature.VerificationUpsell.Action.AddPhoneNumber,
+Feature.VerificationUpsell.Action.AddPhoneNumber,新增電話號碼
 Feature.VerificationUpsell.Action.AddPhoneVoice,新增手機號碼以使用語音聊天
 Feature.VerificationUpsell.Action.ChangePhoneNumber,變更手機號碼
 Feature.VerificationUpsell.Action.CodeResent,驗證碼已傳送

@@ -16,9 +16,10 @@ local UseCallbackFunction = ReactModule.useCallback
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local UseEventConnectionFunction = ReactUtilsModule.useEventConnection
 local UseSelectorFunction = RoactUtilsModule.Hooks.RoactRodux.useSelector
+local FFlagCapturesInExpLoadUIOnFirstUseModule = require(Parent.Flags.FFlagCapturesInExpLoadUIOnFirstUse)
 
 return function()
-	-- upvalues: UseDispatchFunction (copy), FFlagKeepSideSheetOpenBesideMenu (copy), ReactModule (copy), GetSideSheetVisibilityModule (copy), SignalsModule (copy), UseSelectorFunction (copy), ConstantsModule (copy), UseCallbackFunction (copy), MakeVideoCaptureStartFailedHandlerModule (copy), UseEventConnectionFunction (copy), CaptureService (copy), MakeVideoCaptureFailedHandlerModule (copy), CaptureControlsViewModule (copy), ToastContainerModule (copy)
+	-- upvalues: UseDispatchFunction (copy), FFlagKeepSideSheetOpenBesideMenu (copy), ReactModule (copy), GetSideSheetVisibilityModule (copy), SignalsModule (copy), UseSelectorFunction (copy), ConstantsModule (copy), FFlagCapturesInExpLoadUIOnFirstUseModule (copy), UseCallbackFunction (copy), MakeVideoCaptureStartFailedHandlerModule (copy), UseEventConnectionFunction (copy), CaptureService (copy), MakeVideoCaptureFailedHandlerModule (copy), CaptureControlsViewModule (copy), ToastContainerModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local IsHidden = false
 	
@@ -44,9 +45,11 @@ return function()
 		-- upvalues: ConstantsModule (upval)
 		return p1[ConstantsModule.RoduxKey].IsCapturesCoreGuiEnabled
 	end)
-	UseEventConnectionFunction(CaptureService.UserVideoCaptureStartFailed, (UseCallbackFunction(MakeVideoCaptureStartFailedHandlerModule(UseDispatchResult), {})))
-	UseEventConnectionFunction(CaptureService.UserVideoCaptureFailed, (UseCallbackFunction(MakeVideoCaptureFailedHandlerModule(UseDispatchResult), {})))
 	
+	if not FFlagCapturesInExpLoadUIOnFirstUseModule then
+		UseEventConnectionFunction(CaptureService.UserVideoCaptureStartFailed, (UseCallbackFunction(MakeVideoCaptureStartFailedHandlerModule(UseDispatchResult), {})))
+		UseEventConnectionFunction(CaptureService.UserVideoCaptureFailed, (UseCallbackFunction(MakeVideoCaptureFailedHandlerModule(UseDispatchResult), {})))
+	end
 	return ReactModule.createElement(ReactModule.Fragment, {}, {
 		CaptureControlsView = if UseSelectorResult1 then ReactModule.createElement(CaptureControlsViewModule, if FFlagKeepSideSheetOpenBesideMenu then { isHidden = IsHidden } else nil) else nil,
 		ToastsFrame = if UseSelectorResult then nil else ReactModule.createElement("Frame", {

@@ -11,10 +11,12 @@ local _ = require(Chrome.ChromeShared.Service.WindowSizeSignal)
 local ConstantsModule = require(Chrome.ChromeShared.Unibar.Constants)
 local InExperienceSideSheetModule = require(CorePackages.Workspace.Packages.InExperienceSideSheet)
 local FFlagKeepSideSheetOpenBesideMenu = InExperienceSideSheetModule.Flags.FFlagKeepSideSheetOpenBesideMenu
-local ShopContainer = require(CorePackages.Workspace.Packages.InExperienceShop).ShopContainer
+local InExperienceShopModule = require(CorePackages.Workspace.Packages.InExperienceShop)
+local ShopContainer = InExperienceShopModule.ShopContainer
+local FFlagShopWindowLoadOnFirstOpen = InExperienceShopModule.FFlagShopWindowLoadOnFirstOpen
 
 return function(p1)
-	-- upvalues: ReactModule (copy), GuiService (copy), FFlagKeepSideSheetOpenBesideMenu (copy), InExperienceSideSheetModule (copy), UseEventConnectionFunction (copy), ViewportUtilModule (copy), SignalsModule (copy), CloseWindowBesideSideSheetModule (copy), ConstantsModule (copy), ServiceModule (copy), ShopContainer (copy)
+	-- upvalues: ReactModule (copy), GuiService (copy), FFlagKeepSideSheetOpenBesideMenu (copy), InExperienceSideSheetModule (copy), UseEventConnectionFunction (copy), ViewportUtilModule (copy), SignalsModule (copy), CloseWindowBesideSideSheetModule (copy), ConstantsModule (copy), ServiceModule (copy), FFlagShopWindowLoadOnFirstOpen (copy), InExperienceShopModule (copy), ShopContainer (copy)
 	local WindowSize = p1.windowSize
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseResult = ReactModule.useCallback(function(Vector)
@@ -68,7 +70,7 @@ return function(p1)
 		end
 	end, { UseResult })
 	
-	return ReactModule.createElement(ShopContainer, {
+	return ReactModule.createElement(if FFlagShopWindowLoadOnFirstOpen then InExperienceShopModule.getShopContainer() else ShopContainer, {
 		fullScreen = UseStateResult,
 		toggleWindow = ReactModule.useCallback(function()
 			-- upvalues: FFlagKeepSideSheetOpenBesideMenu (upval), CloseWindowBesideSideSheetModule (upval), ConstantsModule (upval), ServiceModule (upval)

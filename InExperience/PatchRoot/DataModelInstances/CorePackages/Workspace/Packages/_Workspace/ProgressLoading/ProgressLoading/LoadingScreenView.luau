@@ -898,7 +898,6 @@ end
 function LoadingScreenView.renderRatingBadge(p1)
 	-- upvalues: ReactModule (copy), RatingBadgeSlotModule (copy)
 	return if p1.props.ratingDisplay then ReactModule.createElement(RatingBadgeSlotModule, {
-		variant = "Card",
 		ratingDisplay = p1.props.ratingDisplay,
 		AnchorPoint = if p1.isQueueTreatmentEnabled then Vector2.new(0.5, 1) else nil,
 		Position = if p1.isQueueTreatmentEnabled then UDim2.fromScale(0.5, 0.8) else nil,

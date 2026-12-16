@@ -1,4 +1,5 @@
 ﻿local HttpService = game:GetService("HttpService")
+local FFlagCreatorAgentChatPerfOptModule = require(script.Parent.FFlagCreatorAgentChatPerfOpt)
 local TypesModule = require(script.Parent.types)
 local SubagentTaskStatus = TypesModule.SubagentTaskStatus
 local SubagentTaskCategory = TypesModule.SubagentTaskCategory
@@ -393,7 +394,10 @@ return {
 		return (toTaskState(t, t1))
 	end,
 	fromTurnState = function(p4)
-		-- upvalues: orderedManageTasksToolCalls (copy), appendTasksFromMaybeJson (copy), applyTasks (copy), toTaskState (copy)
+		-- upvalues: FFlagCreatorAgentChatPerfOptModule (copy), orderedManageTasksToolCalls (copy), appendTasksFromMaybeJson (copy), applyTasks (copy), toTaskState (copy)
+		if FFlagCreatorAgentChatPerfOptModule and next(p4.toolCalls) == nil then
+			return nil
+		end
 		local t = {}
 		local t2 = {}
 		

@@ -12,11 +12,16 @@ local UseDynamicSizeMarginModule = require(ProfilePlatform.Hooks.useDynamicSizeM
 local UseProfileJsonComponentModule = require(ProfilePlatform.Hooks.useProfileJsonComponent)
 local ProfileTemplateSectionsModule = require(script.Parent.profileTemplateSections)
 local UseSectionTemplateModule = require(script.Parent.useSectionTemplate)
+local _ = require(script.Parent.Types)
 local SduiFeatureEntryPoint = SduiSharedUtilitiesModule.SduiFeatureEntryPoint
 local View = FoundationModule.View
 
+local function useInputDataAsIs(p1)
+	return p1
+end
+
 return ReactModule.memo(function(p1)
-	-- upvalues: ProfileTemplateSectionsModule (copy), UseProfileJsonComponentModule (copy), ReactModule (copy), UseProfileWrapperContextModule (copy), UseSectionTemplateModule (copy), UseProfileAnalyticsContextModule (copy), UseDynamicSizeMarginModule (copy), View (copy), CollectionLayoutStoreProvider (copy), SduiFeatureEntryPoint (copy), AppPage (copy)
+	-- upvalues: ProfileTemplateSectionsModule (copy), UseProfileJsonComponentModule (copy), ReactModule (copy), UseProfileWrapperContextModule (copy), useInputDataAsIs (copy), UseSectionTemplateModule (copy), UseProfileAnalyticsContextModule (copy), UseDynamicSizeMarginModule (copy), View (copy), CollectionLayoutStoreProvider (copy), SduiFeatureEntryPoint (copy), AppPage (copy)
 	local ProfileTemplateSectionsModuleEntry = ProfileTemplateSectionsModule[p1.section]
 	local UseProfileJsonComponentModuleResult = UseProfileJsonComponentModule(p1.section)
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -37,10 +42,11 @@ return ReactModule.memo(function(p1)
 		UseMemoResult,
 		ProfileId
 	})
+	local InputData = (ProfileTemplateSectionsModuleEntry.useInputData or useInputDataAsIs)(UseMemoResult)
 	local UseSectionTemplateModuleResult, UseSectionTemplateModuleResult2 = UseSectionTemplateModule({
 		section = p1.section,
 		robloxComponentType = ProfileTemplateSectionsModuleEntry.robloxComponentType,
-		inputData = UseMemoResult
+		inputData = InputData
 	})
 	local UseProfileAnalyticsContextModuleResult = UseProfileAnalyticsContextModule()
 	local UseDynamicSizeMarginModuleResult, UseDynamicSizeMarginModuleResult2 = UseDynamicSizeMarginModule()
@@ -61,7 +67,7 @@ return ReactModule.memo(function(p1)
 		UseProfileAnalyticsContextModuleResult.scrollViewPositionChangedSignal
 	})
 	
-	return if UseMemoResult and UseSectionTemplateModuleResult then ReactModule.createElement(View, {
+	return if InputData and UseSectionTemplateModuleResult then ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y",
 		LayoutOrder = p1.layoutOrder,
 		padding = {

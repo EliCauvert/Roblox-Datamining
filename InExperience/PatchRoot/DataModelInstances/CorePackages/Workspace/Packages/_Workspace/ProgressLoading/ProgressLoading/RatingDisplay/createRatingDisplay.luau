@@ -2,11 +2,11 @@
 local Parent = ProgressLoading.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
+local _ = require(Parent.Foundation)
 local SignalsModule = require(Parent.Signals)
 local ConstantsModule = require(ProgressLoading.Constants)
 local FIntGameJoinRatingPresentTimeoutMsModule = require(ProgressLoading.Flags.FIntGameJoinRatingPresentTimeoutMs)
 local LoadingScreenTelemetryModule = require(ProgressLoading.LoadingScreenTelemetry)
-local _ = require(script.Parent.RatingBadgeView)
 local RatingDisplayOverlayModule = require(script.Parent.RatingDisplayOverlay)
 local _ = require(script.Parent.RatingDisplayTypes)
 local CoreGui = game:GetService("CoreGui")
@@ -72,7 +72,7 @@ return function(p1, p2)
 		-- upvalues: Signal2 (copy)
 		Signal2(Vector.X <= 600 or Vector.Y <= 600)
 	end)
-	local Card, Card2 = SignalsModule.createSignal("Card")
+	local Signal1, Signal2_1 = SignalsModule.createSignal(nil)
 	local t = {}
 	local Keys = {}
 	local Effect: (() -> ())? = nil
@@ -80,17 +80,17 @@ return function(p1, p2)
 	local Flag1 = false
 	local v1 = nil
 	local Tbl = {}
-	local Signal1, Signal2_1 = SignalsModule.createSignal(false)
+	local Signal3, Signal2_2 = SignalsModule.createSignal(false)
 	local Holder = nil
 	local Callback: (() -> ())? = nil
 	local DelayedThread = nil
-	local Signal3, Signal2_2 = SignalsModule.createSignal(0)
+	local Signal4, Signal2_3 = SignalsModule.createSignal(0)
 	local Flag2 = false
 	local Count = 0
 	local Flag3 = false
 	
 	local function placeHolder()
-		-- upvalues: Holder (ref), Flag (ref), v1 (ref), RatingDisplay (copy), Signal1 (copy)
+		-- upvalues: Holder (ref), Flag (ref), v1 (ref), RatingDisplay (copy), Signal3 (copy)
 		local Holder1 = Holder
 		
 		if Flag or not Holder1 then return end
@@ -103,7 +103,7 @@ return function(p1, p2)
 			local NewPosition = config.position - RatingDisplay.AbsolutePosition + config.size / 2
 			Holder1.Position = UDim2.fromOffset(NewPosition.X, NewPosition.Y)
 		end
-		Holder1.Visible = v1 ~= nil or Signal1(false)
+		Holder1.Visible = v1 ~= nil or Signal3(false)
 	end
 	
 	local function _()
@@ -121,21 +121,21 @@ return function(p1, p2)
 	end
 	
 	local function mountOverlay()
-		-- upvalues: Flag1 (ref), Flag (ref), Callback (ref), Controller (copy), Signal2_2 (copy), ReactRobloxModule (upval), RatingDisplay (copy), ReactModule (upval), RatingDisplayOverlayModule (upval), Card (copy), Signal (copy), Signal1 (copy), Signal3 (copy), setHolder (copy), DelayedThread (ref), FIntGameJoinRatingPresentTimeoutMsModule (upval), LoadingScreenTelemetryModule (upval)
+		-- upvalues: Flag1 (ref), Flag (ref), Callback (ref), Controller (copy), Signal2_3 (copy), ReactRobloxModule (upval), RatingDisplay (copy), ReactModule (upval), RatingDisplayOverlayModule (upval), Signal1 (copy), Signal (copy), Signal3 (copy), Signal4 (copy), setHolder (copy), DelayedThread (ref), FIntGameJoinRatingPresentTimeoutMsModule (upval), LoadingScreenTelemetryModule (upval)
 		Flag1 = false
 		
 		if not Flag and not Callback then
 			local Phase = Controller.getPhase(false)
 			
 			if Phase == "WaitingForPresentation" or Phase == "Displaying" then
-				Signal2_2(0)
+				Signal2_3(0)
 				local Root = ReactRobloxModule.createRoot(RatingDisplay)
 				Root:render(ReactModule.createElement(RatingDisplayOverlayModule, {
 					controller = Controller,
-					getVariant = Card,
+					getBackdropOverlay = Signal1,
 					getCompact = Signal,
-					getCarried = Signal1,
-					getFade = Signal3,
+					getCarried = Signal3,
+					getFade = Signal4,
 					holderRef = setHolder
 				}))
 				
@@ -192,19 +192,19 @@ return function(p1, p2)
 	end
 	
 	local _ = function(): boolean
-		-- upvalues: Callback (ref), Flag3 (ref), Signal1 (copy), Controller (copy)
-		return Callback ~= nil and (if Flag3 then Controller.getPhase(false) == "Complete" else Signal1(false) and Controller.getPhase(false) == "Complete")
+		-- upvalues: Callback (ref), Flag3 (ref), Signal3 (copy), Controller (copy)
+		return Callback ~= nil and (if Flag3 then Controller.getPhase(false) == "Complete" else Signal3(false) and Controller.getPhase(false) == "Complete")
 	end
 	
 	local _ = function()
-		-- upvalues: Flag2 (ref), Count (ref), P7 (copy), ConstantsModule (upval), Signal2_2 (copy), Flag (ref), DelayedThread (ref), Callback (ref), ObserveAbsoluteSizeResult (copy), RatingDisplay (copy)
+		-- upvalues: Flag2 (ref), Count (ref), P7 (copy), ConstantsModule (upval), Signal2_3 (copy), Flag (ref), DelayedThread (ref), Callback (ref), ObserveAbsoluteSizeResult (copy), RatingDisplay (copy)
 		if not Flag2 then
 			Flag2 = true
 			local Count1 = Count
 			P7.animate(ConstantsModule.LOADING_SCREEN_FADE_OUT_SECONDS, function(p3: number)
-				-- upvalues: Count1 (copy), Count (upval), Signal2_2 (upval), Flag2 (upval), Flag (upval), DelayedThread (upval), Callback (upval), ObserveAbsoluteSizeResult (upval), RatingDisplay (upval)
+				-- upvalues: Count1 (copy), Count (upval), Signal2_3 (upval), Flag2 (upval), Flag (upval), DelayedThread (upval), Callback (upval), ObserveAbsoluteSizeResult (upval), RatingDisplay (upval)
 				if Count1 ~= Count then return end
-				Signal2_2(p3)
+				Signal2_3(p3)
 				
 				if p3 < 1 then return end
 				Flag2 = false
@@ -245,11 +245,11 @@ return function(p1, p2)
 	end
 	
 	local Effect1 = SignalsModule.createEffect(function(p3)
-		-- upvalues: Controller (copy), Callback (ref), Flag1 (ref), P7 (copy), mountOverlay (copy), Flag3 (ref), Signal1 (copy), Flag2 (ref), Count (ref), ConstantsModule (upval), Signal2_2 (copy), Flag (ref), DelayedThread (ref), ObserveAbsoluteSizeResult (copy), RatingDisplay (copy), v1 (ref)
+		-- upvalues: Controller (copy), Callback (ref), Flag1 (ref), P7 (copy), mountOverlay (copy), Flag3 (ref), Signal3 (copy), Flag2 (ref), Count (ref), ConstantsModule (upval), Signal2_3 (copy), Flag (ref), DelayedThread (ref), ObserveAbsoluteSizeResult (copy), RatingDisplay (copy), v1 (ref)
 		local Phase = Controller.getPhase(p3)
 		
 		if Phase ~= "WaitingForPresentation" and Phase ~= "Displaying" then
-			if Callback == nil or not (if Flag3 then Controller.getPhase(false) == "Complete" else Signal1(false) and Controller.getPhase(false) == "Complete") then
+			if Callback == nil or not (if Flag3 then Controller.getPhase(false) == "Complete" else Signal3(false) and Controller.getPhase(false) == "Complete") then
 				if Phase ~= "Complete" or not v1 then
 					if DelayedThread then
 						task.cancel(DelayedThread)
@@ -267,9 +267,9 @@ return function(p1, p2)
 				Flag2 = true
 				local Count1: number = Count
 				P7.animate(ConstantsModule.LOADING_SCREEN_FADE_OUT_SECONDS, function(p4: number)
-					-- upvalues: Count1 (copy), Count (upval), Signal2_2 (upval), Flag2 (upval), Flag (upval), DelayedThread (upval), Callback (upval), ObserveAbsoluteSizeResult (upval), RatingDisplay (upval)
+					-- upvalues: Count1 (copy), Count (upval), Signal2_3 (upval), Flag2 (upval), Flag (upval), DelayedThread (upval), Callback (upval), ObserveAbsoluteSizeResult (upval), RatingDisplay (upval)
 					if Count1 ~= Count then return end
-					Signal2_2(p4)
+					Signal2_3(p4)
 					
 					if p4 < 1 then return end
 					Flag2 = false
@@ -318,7 +318,7 @@ return function(p1, p2)
 	end)
 	
 	local function flushPending()
-		-- upvalues: Effect (ref), Keys (ref), Flag (ref), Flag3 (ref), Callback (ref), Signal1 (copy), Controller (copy), Flag2 (ref), Count (ref), P7 (copy), ConstantsModule (upval), Signal2_2 (copy), DelayedThread (ref), ObserveAbsoluteSizeResult (copy), RatingDisplay (copy)
+		-- upvalues: Effect (ref), Keys (ref), Flag (ref), Flag3 (ref), Callback (ref), Signal3 (copy), Controller (copy), Flag2 (ref), Count (ref), P7 (copy), ConstantsModule (upval), Signal2_3 (copy), DelayedThread (ref), ObserveAbsoluteSizeResult (copy), RatingDisplay (copy)
 		if Effect then
 			Effect()
 			Effect = nil
@@ -332,14 +332,14 @@ return function(p1, p2)
 		if #Keys1 > 0 and not Flag then
 			Flag3 = true
 			
-			if Callback ~= nil and (if Flag3 then Controller.getPhase(false) == "Complete" else Signal1(false) and Controller.getPhase(false) == "Complete") then
+			if Callback ~= nil and (if Flag3 then Controller.getPhase(false) == "Complete" else Signal3(false) and Controller.getPhase(false) == "Complete") then
 				if Flag2 then return end
 				Flag2 = true
 				local Count1 = Count
 				P7.animate(ConstantsModule.LOADING_SCREEN_FADE_OUT_SECONDS, function(p3: number)
-					-- upvalues: Count1 (copy), Count (upval), Signal2_2 (upval), Flag2 (upval), Flag (upval), DelayedThread (upval), Callback (upval), ObserveAbsoluteSizeResult (upval), RatingDisplay (upval)
+					-- upvalues: Count1 (copy), Count (upval), Signal2_3 (upval), Flag2 (upval), Flag (upval), DelayedThread (upval), Callback (upval), ObserveAbsoluteSizeResult (upval), RatingDisplay (upval)
 					if Count1 ~= Count then return end
-					Signal2_2(p3)
+					Signal2_3(p3)
 					
 					if p3 < 1 then return end
 					Flag2 = false
@@ -402,20 +402,20 @@ return function(p1, p2)
 			end
 		end,
 		registerSlot = function(p3)
-			-- upvalues: Tbl (copy), v1 (ref), Controller (copy), Signal2_1 (copy), Card2 (copy), placeHolder (copy)
+			-- upvalues: Tbl (copy), v1 (ref), Controller (copy), Signal2_2 (copy), Signal2_1 (copy), placeHolder (copy)
 			for _, Connection in Tbl do
 				Connection:Disconnect()
 			end
 			table.clear(Tbl)
 			
 			if v1 and not p3 and Controller.getRemainingMs() > 0 then
-				Signal2_1(true)
+				Signal2_2(true)
 			end
 			v1 = p3
 			
 			if p3 then
-				Signal2_1(false)
-				Card2(p3.variant)
+				Signal2_2(false)
+				Signal2_1(p3.backdropOverlay)
 				
 				for _, PropertyName in { "AbsolutePosition", "AbsoluteSize" } do
 					table.insert(Tbl, p3.instance:GetPropertyChangedSignal(PropertyName):Connect(placeHolder))
@@ -425,7 +425,7 @@ return function(p1, p2)
 		end,
 		getCompact = Signal,
 		destroy = function()
-			-- upvalues: Flag (ref), Tbl (copy), flushPending (copy), Effect1 (copy), Flag2 (ref), Callback (ref), Flag3 (ref), Signal1 (copy), Controller (copy), Count (ref), P7 (copy), ConstantsModule (upval), Signal2_2 (copy), DelayedThread (ref), ObserveAbsoluteSizeResult (copy), RatingDisplay (copy)
+			-- upvalues: Flag (ref), Tbl (copy), flushPending (copy), Effect1 (copy), Flag2 (ref), Callback (ref), Flag3 (ref), Signal3 (copy), Controller (copy), Count (ref), P7 (copy), ConstantsModule (upval), Signal2_3 (copy), DelayedThread (ref), ObserveAbsoluteSizeResult (copy), RatingDisplay (copy)
 			if Flag then return end
 			Flag = true
 			
@@ -436,7 +436,7 @@ return function(p1, p2)
 			flushPending()
 			Effect1()
 			
-			if not Flag2 and (Callback == nil or not (if Flag3 then Controller.getPhase(false) == "Complete" else Signal1(false) and Controller.getPhase(false) == "Complete")) then
+			if not Flag2 and (Callback == nil or not (if Flag3 then Controller.getPhase(false) == "Complete" else Signal3(false) and Controller.getPhase(false) == "Complete")) then
 				if DelayedThread then
 					task.cancel(DelayedThread)
 					DelayedThread = nil
@@ -456,9 +456,9 @@ return function(p1, p2)
 				Flag2 = true
 				local Count1: number = Count
 				P7.animate(ConstantsModule.LOADING_SCREEN_FADE_OUT_SECONDS, function(p4: number)
-					-- upvalues: Count1 (copy), Count (upval), Signal2_2 (upval), Flag2 (upval), Flag (upval), DelayedThread (upval), Callback (upval), ObserveAbsoluteSizeResult (upval), RatingDisplay (upval)
+					-- upvalues: Count1 (copy), Count (upval), Signal2_3 (upval), Flag2 (upval), Flag (upval), DelayedThread (upval), Callback (upval), ObserveAbsoluteSizeResult (upval), RatingDisplay (upval)
 					if Count1 ~= Count then return end
-					Signal2_2(p4)
+					Signal2_3(p4)
 					
 					if p4 < 1 then return end
 					Flag2 = false

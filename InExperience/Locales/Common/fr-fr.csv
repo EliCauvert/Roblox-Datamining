@@ -1191,10 +1191,14 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,Description
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
+CoreScripts.PublishAssetPrompt.Description.CreationError,Une erreur a empêché la création de ton contenu. Un rapport a été envoyé au développeur de cette expérience.
+CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,Le délai pour effectuer ton achat a expiré. Réessaie.
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,J'accepte que cette expérience soumette mon item d'avatar à la modération et l'importe dans Mes Créations.
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,J'accepte que cette expérience soumette mon emote à la modération et l'importe dans Mes Créations.
 CoreScripts.PublishAssetPrompt.DisclaimerImage,J'accepte que cette expérience soumette mon image à la modération et l'importe dans Mes créations. La confidentialité de l'image sera définie sur « Utilisation libre ». Tous les créateurs et tous les jeux pourront l'utiliser.
 CoreScripts.PublishAssetPrompt.DisclaimerModel,Les articles créés seront examinés et tu ne pourras pas recevoir de remboursement pour les articles rejetés qui ne respectent pas les normes de la communauté.
+CoreScripts.PublishAssetPrompt.Heading.CreationError,
+CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,Délai de création dépassé
 CoreScripts.PublishAssetPrompt.InvalidDescription,Description non valide
 CoreScripts.PublishAssetPrompt.InvalidName,Nom non valide
 CoreScripts.PublishAssetPrompt.Name,Nom
@@ -1366,7 +1370,7 @@ CoreScripts.TopBar.DynamicAvatarMissingErrorBody,Avatar › Personnaliser › T�
 CoreScripts.TopBar.DynamicAvatarMissingErrorHeader,Équipe-toi d'une tête dynamique pour faire un clin d'œil !
 CoreScripts.TopBar.Emotes,Emotes
 CoreScripts.TopBar.GameNamePlaceHolder,
-CoreScripts.TopBar.HideChat,Masquer chat
+CoreScripts.TopBar.HideChat,Masquer le chat
 CoreScripts.TopBar.Inventory,
 CoreScripts.TopBar.JoinVoice,Accéder au chat vocal
 CoreScripts.TopBar.Label.UILessHintDescription,Appuyez sur ESC pour ouvrir le menu Roblox
@@ -1380,14 +1384,14 @@ CoreScripts.TopBar.MoreMenu,Plus dans menu
 CoreScripts.TopBar.Music,Musique
 CoreScripts.TopBar.MusicLoading,Aucun audio en cours de lecture
 CoreScripts.TopBar.MusicNotVerified,La lecture audio n'est pas vérifiée
-CoreScripts.TopBar.Respawn,Reproduction du personnage
+CoreScripts.TopBar.Respawn,
 CoreScripts.TopBar.RobloxMenu,
 CoreScripts.TopBar.RobloxMenuReferralRewardTooltip,Inviter des amis pour {referralRewardName}
 CoreScripts.TopBar.RobloxPermissionErrorBody,Paramètres Roblox › Confidentialité › Entrée microphone et caméra
 CoreScripts.TopBar.RobloxPermissionErrorBodyTwo,Paramètres Roblox › Confidentialité et maturité du contenu › Communication › Entrée de la caméra
 CoreScripts.TopBar.RobloxPermissionErrorHeader,Autoriser l'accès à la caméra
 CoreScripts.TopBar.SelfViewLabel,Vue de soi
-CoreScripts.TopBar.ShowChat,Afficher chat
+CoreScripts.TopBar.ShowChat,Afficher le chat
 CoreScripts.TopBar.Title.ExperienceControls,Contrôles d'Expérience
 CoreScripts.TopBar.Traversal.BackButtonDefault,Expérience précédente
 CoreScripts.TopBar.Traversal.History,Historique
@@ -2689,6 +2693,7 @@ Feature.Build.Message.FilesTrunatedSingular,Nous avons ajouté 1 fichier. Ajout
 Feature.Build.Message.FilesTruncated,Nous avons ajouté {count} fichiers. Ajoute le reste dans ton prochain message.
 Feature.Build.Message.FinishedTitle,Fin de l'action : {TITLE}
 Feature.Build.Message.FriendsLoadFailed,Impossible de charger les amis. Réessaye.
+Feature.Build.Message.FtuxHintSend,Ajoute plus de détails ou envoie les informations si tout est bon pour toi.
 Feature.Build.Message.GameNotCreated,Ton jeu n'a pas été créé. Réessaie.
 Feature.Build.Message.GamePublishFailed,Tes modifications n'ont pas pu être publiées. Réessaye.
 Feature.Build.Message.GameShared,Jeu partagé
@@ -2818,6 +2823,7 @@ Feature.Build.Title.PromoteGameFreeSingular,Tu as droit à une annonce gratuite
 Feature.Build.Title.PromoteGamePaid,D'autres joueurs t'attendent
 Feature.Build.Title.PushNotifications,Notifications push
 Feature.Build.Title.QueueTasks,Tâches
+Feature.Build.Title.QueueTasksPaused,Tâches (suspendues)
 Feature.Build.Title.RestoreVersionConfirmation,Restaurer la {VERSION} ?
 Feature.Build.Title.RevertLastChange,Annuler la dernière modification ?
 Feature.Build.Title.StopBuild,Arrêter cette demande ?

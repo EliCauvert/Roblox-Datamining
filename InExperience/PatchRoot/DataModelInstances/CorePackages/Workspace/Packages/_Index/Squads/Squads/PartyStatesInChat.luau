@@ -37,14 +37,15 @@ local PartyStatesInChatModule = {
 	end
 }
 
-function PartyStatesInChatModule.useLogExposure(Enabled)
+function PartyStatesInChatModule.useLogExposure(Enabled, p1)
 	-- upvalues: ReactModule (copy), Flag (ref), Callback1 (ref), PartyStatesInChatModule (copy)
 	local UseRefResult = ReactModule.useRef(nil)
+	local P1 = p1 or UseRefResult
 	local IsEnabled = Enabled ~= false
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult (copy), IsEnabled (copy), Flag (upval), Callback1 (upval), PartyStatesInChatModule (upval)
+		-- upvalues: P1 (copy), IsEnabled (copy), Flag (upval), Callback1 (upval), PartyStatesInChatModule (upval)
 		local v2 = nil
-		local Current = UseRefResult.current
+		local Current = P1.current
 		
 		if IsEnabled and Current ~= nil and not Flag then
 			v2 = Callback1(Current, PartyStatesInChatModule.logExposure)
@@ -52,7 +53,7 @@ function PartyStatesInChatModule.useLogExposure(Enabled)
 		return v2
 	end, { IsEnabled })
 	
-	return UseRefResult
+	return P1
 end
 
 function PartyStatesInChatModule._setExposureLoggerForTesting(p1)

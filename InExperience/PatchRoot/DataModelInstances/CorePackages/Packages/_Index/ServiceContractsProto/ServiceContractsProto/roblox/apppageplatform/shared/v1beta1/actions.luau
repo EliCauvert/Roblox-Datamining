@@ -1,5 +1,5 @@
 ﻿local _ = require(script.Parent.Parent.Parent.Parent.Parent.proto)
-local Specs = script.specs
+local Actions = script.Parent.Parent.Parent.Parent.Parent.specs.apppageplatform.shared.v1beta1.actions
 
 return (require(script.Parent.Parent.Parent.Parent.Parent.proto.messageRuntime).module({}, require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry), {
 	experimental_prop_types = require(script.Parent.experimental_prop_types),
@@ -8,6 +8,6 @@ return (require(script.Parent.Parent.Parent.Parent.Parent.proto.messageRuntime).
 	prop_types_engine = require(script.Parent.prop_types_engine),
 	share_link_data = require(script.Parent.share_link_data)
 }, "roblox.apppageplatform.shared.v1beta1.", function()
-	-- upvalues: Specs (copy)
-	return require(Specs)
+	-- upvalues: Actions (copy)
+	return require(Actions)
 end))

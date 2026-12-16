@@ -10,12 +10,10 @@ local ReportAvatarEventCounterV1Module = require(script.Parent.reportAvatarEvent
 local ConstantsModule = require(script.Parent.Constants)
 local UnifiedEventLogEnumsModule = require(AvatarExperienceAnalytics.UnifiedEventLogEnums)
 local _ = require(script.Parent.Generated.UnifiedEventTypes)
-local AvatarExperienceFlagsModule = require(Parent.AvatarExperienceFlags)
-local FFlagAXFixSearchPurchaseSurface = AvatarExperienceFlagsModule.FFlagAXFixSearchPurchaseSurface
-local FFlagAXUnifiedEventStrictPayloads = AvatarExperienceFlagsModule.FFlagAXUnifiedEventStrictPayloads
+local FFlagAXUnifiedEventStrictPayloads = require(Parent.AvatarExperienceFlags).FFlagAXUnifiedEventStrictPayloads
 
 return function(List, p1, p2)
-	-- upvalues: UnifiedSelectionListStoreModule (copy), UnifiedEventLogConstantsModule (copy), UnifiedEventLoggingUtilsModule (copy), CryoModule (copy), FFlagAXUnifiedEventStrictPayloads (copy), FFlagAXFixSearchPurchaseSurface (copy), UnifiedEventLogEnumsModule (copy), ReportAvatarEventCounterV1Module (copy), ConstantsModule (copy), SendUnifiedEventLogModule (copy)
+	-- upvalues: UnifiedSelectionListStoreModule (copy), UnifiedEventLogConstantsModule (copy), UnifiedEventLoggingUtilsModule (copy), CryoModule (copy), FFlagAXUnifiedEventStrictPayloads (copy), UnifiedEventLogEnumsModule (copy), ReportAvatarEventCounterV1Module (copy), ConstantsModule (copy), SendUnifiedEventLogModule (copy)
 	local SelectionList = UnifiedSelectionListStoreModule.getSelectionList()
 	local Text = UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. "itemId"
 	local Text1 = UnifiedEventLogConstantsModule.ATTRIBUTE_PREFIX .. "itemType"
@@ -33,7 +31,7 @@ return function(List, p1, p2)
 		local FieldsToSendFromInstanceAttributes = UnifiedEventLoggingUtilsModule.getFieldsToSendFromInstanceAttributes(v1)
 		local JoinResult = CryoModule.Dictionary.join(FieldsToSendFromInstanceAttributes, value)
 		local JoinResult1 = CryoModule.Dictionary.join(JoinResult, {
-			surface = if FFlagAXUnifiedEventStrictPayloads and FFlagAXFixSearchPurchaseSurface and FieldsToSendFromInstanceAttributes.surface ~= nil then FieldsToSendFromInstanceAttributes.surface elseif FFlagAXFixSearchPurchaseSurface and JoinResult.surface ~= nil then JoinResult.surface else p1
+			surface = if FFlagAXUnifiedEventStrictPayloads and FieldsToSendFromInstanceAttributes.surface ~= nil then FieldsToSendFromInstanceAttributes.surface elseif JoinResult.surface == nil then p1 else JoinResult.surface
 		})
 		
 		if FFlagAXUnifiedEventStrictPayloads then

@@ -13,11 +13,10 @@ local LocalizationService = game:GetService("LocalizationService")
 local function OverlayBadge(p1)
 	-- upvalues: UseRatingBadgeViewModelModule (copy), SignalsReactModule (copy), ReactModule (copy), FoundationModule (copy), RatingBadgeViewModule (copy)
 	local UseRatingBadgeViewModelModuleResult = UseRatingBadgeViewModelModule(p1.controller)
-	local UseSignalStateResult = SignalsReactModule.useSignalState(p1.getVariant)
+	local UseSignalStateResult = SignalsReactModule.useSignalState(p1.getBackdropOverlay)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(p1.getCompact)
 	local UseSignalStateResult2 = SignalsReactModule.useSignalState(p1.getCarried)
 	local UseSignalBindingResult = SignalsReactModule.useSignalBinding(p1.getFade)
-	local Card = if UseSignalStateResult2 then "Card" else UseSignalStateResult
 	
 	return ReactModule.createElement(FoundationModule.View, { tag = "size-full-full padding-bottom-large" }, {
 		Holder = ReactModule.createElement(FoundationModule.View, {
@@ -32,7 +31,7 @@ local function OverlayBadge(p1)
 			ref = p1.holderRef
 		}, {
 			Badge = if UseRatingBadgeViewModelModuleResult.content then ReactModule.createElement(RatingBadgeViewModule, {
-				variant = Card,
+				backdropOverlay = UseSignalStateResult,
 				compact = UseSignalStateResult1,
 				content = UseRatingBadgeViewModelModuleResult.content,
 				fade = UseSignalBindingResult,

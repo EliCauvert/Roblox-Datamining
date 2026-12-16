@@ -862,6 +862,7 @@ CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Hint.Under13,Genç oyuncul
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.OkayButton,
 CoreScripts.FeedbackPrompt.FeedbackPrompt.Unavailable.Title,Geri Bildirim Gönderilemiyor
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Add,
+CoreScripts.FeedbackPrompt.PlayerSupportPrompt.AllowCreatorReply.Label,Yaratıcının yanıtlamasına izin ver
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.BackButton,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Cancel,
 CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Captures.Add,Yakalananları ekle
@@ -914,7 +915,7 @@ CoreScripts.FeedbackPrompt.PlayerSupportPrompt.Unavailable.Under13.Title,Özelli
 CoreScripts.InGameMenu.Action.DontLeaveGame,Ayrılma
 CoreScripts.InGameMenu.Action.DontRespawnCharacter,Yeniden Doğma
 CoreScripts.InGameMenu.Actions.AcceptFriend,Arkadaşlık İsteğini Kabul Et
-CoreScripts.InGameMenu.Actions.AddFriend,
+CoreScripts.InGameMenu.Actions.AddFriend,Arkadaş ekle
 CoreScripts.InGameMenu.Actions.BlockPlayer,Oyuncuyu Engelle
 CoreScripts.InGameMenu.Actions.CancelFriend,Arkadaşlık İsteğini İptal Et
 CoreScripts.InGameMenu.Actions.Continue,
@@ -926,11 +927,11 @@ CoreScripts.InGameMenu.Cancel,
 CoreScripts.InGameMenu.ConfirmLeaveGame,Ayrılmak istediğine emin misin?
 CoreScripts.InGameMenu.ControllerBar.Back,
 CoreScripts.InGameMenu.ControllerBar.Cancel,
-CoreScripts.InGameMenu.ControllerBar.CloseMoreMenu,Daha Fazla Menüsünü Kapat
+CoreScripts.InGameMenu.ControllerBar.CloseMoreMenu,Daha Fazla menüsünü kapat
 CoreScripts.InGameMenu.ControllerBar.Leave,
 CoreScripts.InGameMenu.ControllerBar.OpenMoreMenu,Daha Fazla Menüsünü Aç
 CoreScripts.InGameMenu.ControllerBar.Respawn,
-CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,Karakteri Sıfırla
+CoreScripts.InGameMenu.ControllerBar.RespawnCharacter,Karakteri sıfırla
 CoreScripts.InGameMenu.Controls.AccessoriesTitle,Aksesuarlar
 CoreScripts.InGameMenu.Controls.BackExitLabel,Geri/Çık
 CoreScripts.InGameMenu.Controls.BackGamepad,
@@ -968,13 +969,13 @@ CoreScripts.InGameMenu.Controls.MoveForward,İleri git
 CoreScripts.InGameMenu.Controls.MoveGamepad,Hareket Et
 CoreScripts.InGameMenu.Controls.MoveLeft,Sola git
 CoreScripts.InGameMenu.Controls.MoveRight,Sağa git
-CoreScripts.InGameMenu.Controls.NextTab,Sonraki Sekme
+CoreScripts.InGameMenu.Controls.NextTab,Sonraki sekme
 CoreScripts.InGameMenu.Controls.PerformanceStats,Perf. istatistikleri
 CoreScripts.InGameMenu.Controls.Playerlist,Liderlik Tablosu
 CoreScripts.InGameMenu.Controls.Playerlist.Friends,
 CoreScripts.InGameMenu.Controls.Playerlist.Global,Global
 CoreScripts.InGameMenu.Controls.Playerlist.Here,Burada
-CoreScripts.InGameMenu.Controls.PreviousTab,Önceki Sekme
+CoreScripts.InGameMenu.Controls.PreviousTab,Önceki sekme
 CoreScripts.InGameMenu.Controls.RecordVideo,Video kaydet
 CoreScripts.InGameMenu.Controls.ResetCameraLabel,Kamerayı Hareket Ettir/Sıfırla
 CoreScripts.InGameMenu.Controls.RightArrow,Sağ ok
@@ -999,7 +1000,7 @@ CoreScripts.InGameMenu.EducationalPopup.MenuIconTooltip,Daha fazla deneyim mi ar
 CoreScripts.InGameMenu.EducationalPopup.UINavigation.Description,"Bazı deneyimler, deneyim içi Kullanıcı Arayüzü ile etkileşmeni mümkün kılan bir seçim kutusuna veya sanal imlece sahip olan Kullanıcı Arayüzü Gezinme Moduna izin verir."
 CoreScripts.InGameMenu.EducationalPopup.UINavigation.Title,Kullanıcı Arayüzü Gezinme Moduna nasıl geçiş yapılır
 CoreScripts.InGameMenu.ExitModal.ActionExit,Roblox'u Kapat
-CoreScripts.InGameMenu.ExitModal.ActionHome,Ana Sayfaya Dön
+CoreScripts.InGameMenu.ExitModal.ActionHome,Ana sayfaya dön
 CoreScripts.InGameMenu.ExitModal.BodyTextClickHome,Ana Sayfa simgesine tıkla
 CoreScripts.InGameMenu.ExitModal.BodyTextOpenMenu,Roblox menüsünü aç
 CoreScripts.InGameMenu.ExitModal.OptionDontShow,Tekrar Gösterme
@@ -1036,7 +1037,7 @@ CoreScripts.InGameMenu.GameSettings.DeveloperConsole,Geliştirici Konsolu
 CoreScripts.InGameMenu.GameSettings.DisplayHeader,Ekran ve Grafikler
 CoreScripts.InGameMenu.GameSettings.Friend,Arkadaş
 CoreScripts.InGameMenu.GameSettings.FullScreen,
-CoreScripts.InGameMenu.GameSettings.GiveFeedback,
+CoreScripts.InGameMenu.GameSettings.GiveFeedback,Geri bildirim gönder
 CoreScripts.InGameMenu.GameSettings.GiveTranslationFeedback,
 CoreScripts.InGameMenu.GameSettings.GraphicsTitle,GRAFİKLER
 CoreScripts.InGameMenu.GameSettings.Haptics,Titreşim Ayarı
@@ -1054,7 +1055,7 @@ CoreScripts.InGameMenu.GameSettings.ReadOnlyView,Salt Okunur Görünüm
 CoreScripts.InGameMenu.GameSettings.ReadOnlyViewDescription,"Bu, rol izinlerine göre yaratıcı olarak sohbet görünümündür."
 CoreScripts.InGameMenu.GameSettings.ReduceMotionDescription,Hareket efektlerini durdur veya azalt
 CoreScripts.InGameMenu.GameSettings.ReduceMotionLabel,Hareketi Azalt
-CoreScripts.InGameMenu.GameSettings.RequestSent,İstek gönderildi
+CoreScripts.InGameMenu.GameSettings.RequestSent,
 CoreScripts.InGameMenu.GameSettings.RestartPending,Yeniden başlatma bekleniyor
 CoreScripts.InGameMenu.GameSettings.SafetyBubbleModeAnyone,Herkes
 CoreScripts.InGameMenu.GameSettings.SafetyBubbleModeDescription,Kimin avatarı ortadan kaybolmadan sana yaklaşabileceğine karar ver
@@ -1109,18 +1110,18 @@ CoreScripts.InGameMenu.PageTitle.Players,Kişiler
 CoreScripts.InGameMenu.PageTitle.Report,Bildir
 CoreScripts.InGameMenu.PageTitle.VRComfortSettings,Konfor Ayarları
 CoreScripts.InGameMenu.PeoplePage.SwitchServer,Sunucu değiştir
-CoreScripts.InGameMenu.Prompt.BackToHome,"Evet, Ana Sayfaya Git"
+CoreScripts.InGameMenu.Prompt.BackToHome,"Evet, ana sayfaya git"
 CoreScripts.InGameMenu.Prompt.ConfirmLeaveGame,Oyundan ayrılmak istediğine emin misin?
 CoreScripts.InGameMenu.Prompt.ConfirmRespawnCharacter,Karakterinin yeniden doğmasını istediğine emin misin?
-CoreScripts.InGameMenu.Prompt.LeaveGame,"Evet, Ayrıl"
+CoreScripts.InGameMenu.Prompt.LeaveGame,"Evet, ayrıl"
 CoreScripts.InGameMenu.Prompt.LeaveGameBodyText,Deneyimden ayrılırsan kaydedilmemiş ilerlemeyi kaybedebilirsin.
 CoreScripts.InGameMenu.Prompt.LeaveGameTitle,Bu deneyimden ayrılmak ister misin?
 CoreScripts.InGameMenu.Prompt.ResumeGame,Oyuna Dön
 CoreScripts.InGameMenu.Prompt.VRFTUXLeaveGameBodyText,"Bu deneyimden ayrılmak istediğine emin misin? Eğitime ""Daha Fazla"" kısmından tekrar ulaşabilirsin."
-CoreScripts.InGameMenu.QuickActions.MuteSelf,Kendini Sessize Al
+CoreScripts.InGameMenu.QuickActions.MuteSelf,Kendini sessize al
 CoreScripts.InGameMenu.QuickActions.Report,
 CoreScripts.InGameMenu.QuickActions.Respawn,
-CoreScripts.InGameMenu.QuickActions.UnmuteSelf,Kendi Sesini Aç
+CoreScripts.InGameMenu.QuickActions.UnmuteSelf,Kendi sesini aç
 CoreScripts.InGameMenu.Report.AbuseBullying,Zorbalık
 CoreScripts.InGameMenu.Report.AbuseDating,Flört Etme
 CoreScripts.InGameMenu.Report.AbuseDetailsPlaceHolder,"Kendi sözlerinle, neyin yanlış gittiğini anlamamıza yardım et."
@@ -1190,10 +1191,14 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,Açıklama
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
+CoreScripts.PublishAssetPrompt.Description.CreationError,Bir hata nedeniyle oluşturma işlemin tamamlanamadı. Bu deneyimin geliştiricisine bir rapor gönderildi.
+CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,Satın alma pencerenin süresi doldu. Lütfen tekrar dene.
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,"Bu deneyimin, avatar öğemi denetlemeye göndereceğini ve Yaratımlarım sayfasına yükleyeceğini kabul ediyorum."
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,"Bu deneyimin, ifademi denetlemeye göndereceğini ve Yaratımlarım sayfasına yükleyeceğini kabul ediyorum."
 CoreScripts.PublishAssetPrompt.DisclaimerImage,"Bu deneyimle görselimin denetime gideceğini ve Yaratımlarım sayfasına yükleneceğini kabul ediyorum. Görselin gizlilik derecesi ""Açık Kullanım"" olarak ayarlanacaktır. Görsel tüm yaratıcılar ve oyunlar tarafından kullanılabilir."
 CoreScripts.PublishAssetPrompt.DisclaimerModel,Oluşturulan öğeler incelenecek ve Topluluk Standartlarına uymayan reddedilmiş öğeler için iade alamayabilirsin.
+CoreScripts.PublishAssetPrompt.Heading.CreationError,
+CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,Yaratım Zaman Aşımına Uğradı
 CoreScripts.PublishAssetPrompt.InvalidDescription,Geçersiz Açıklama
 CoreScripts.PublishAssetPrompt.InvalidName,Geçersiz Ad
 CoreScripts.PublishAssetPrompt.Name,Ad
@@ -1469,7 +1474,7 @@ Feature.AddFriends.Action.FriendAdded,Arkadaş Eklendi
 Feature.AddFriends.Action.IgnoreFriendRequest,Arkadaşlık isteğini yok say
 Feature.AddFriends.Action.IgnoreTrustedFriendRequest,Güvenilir arkadaş olarak ekleme talebini yok say
 Feature.AddFriends.Action.RequestIgnored,İstek Yok Sayıldı
-Feature.AddFriends.Heading.AddFriends,Arkadaş ekle
+Feature.AddFriends.Heading.AddFriends,
 Feature.AddFriends.Label.AddFriendsTooltip,Roblox'u birlikte keşfedebilmen için arkadaşlarını bul.
 Feature.AddFriends.Label.AgedUpSearchForFriendsPrompt,Kullanıcı adlarını veya adlarını arayarak Roblox'taki kişileri bul.
 Feature.AddFriends.Label.ConnectWithContacts,Rehberindeki kişileri davet et veya hâlihazırda Roblox'ta olan arkadaşlarınla bağlantı kur!
@@ -2179,6 +2184,9 @@ Feature.Build.Action.Playtest,Oynanış testi
 Feature.Build.Action.Preview,
 Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,En sonuncuyu yayınla
+Feature.Build.Action.QueueEdit,
+Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueSendNow,Şimdi gönder
 Feature.Build.Action.Reject,Reddet
 Feature.Build.Action.Restore,Geri Yükle
 Feature.Build.Action.Resume,Sürdür
@@ -2480,6 +2488,8 @@ Feature.Build.Label.Private,
 Feature.Build.Label.Public,Herkese Açık
 Feature.Build.Label.PubliclyUnavailable,Herkese açık değil
 Feature.Build.Label.Published,
+Feature.Build.Label.QueueCount,{count} istem kuyrukta
+Feature.Build.Label.QueuePaused,Duraklatıldı
 Feature.Build.Label.Ready,Hazır
 Feature.Build.Label.RegionalPricing,Bölgesel fiyatlandırma
 Feature.Build.Label.ResetsDaily,Her gün sıfırlanır
@@ -2639,6 +2649,7 @@ Feature.Build.Message.FilesTrunatedSingular,1 dosya ekledik. Geri kalanını bir
 Feature.Build.Message.FilesTruncated,{count} dosya ekledik. Geri kalanını bir sonraki mesajında ekle.
 Feature.Build.Message.FinishedTitle,{TITLE} tamamlandı
 Feature.Build.Message.FriendsLoadFailed,Arkadaşlar yüklenemedi. Tekrar dene.
+Feature.Build.Message.FtuxHintSend,Daha fazla ayrıntı ekle veya hazır olduğunda gönder.
 Feature.Build.Message.GameNotCreated,Oyunun oluşturulmadı. Tekrar dene.
 Feature.Build.Message.GamePublishFailed,Oyunun yayınlanamadı. Tekrar dene.
 Feature.Build.Message.GameShared,Oyun paylaşıldı
@@ -2767,12 +2778,14 @@ Feature.Build.Title.PromoteGameFreePlural,{promotionCount} ücretsiz reklamın v
 Feature.Build.Title.PromoteGameFreeSingular,Ücretsiz bir reklamın var
 Feature.Build.Title.PromoteGamePaid,Daha fazla oyuncu seni bekliyor
 Feature.Build.Title.PushNotifications,Anlık bildirimler
+Feature.Build.Title.QueueTasks,Görevler
+Feature.Build.Title.QueueTasksPaused,Görevler (duraklatıldı)
 Feature.Build.Title.RestoreVersionConfirmation,{VERSION} geri yüklensin mi?
 Feature.Build.Title.RevertLastChange,Son değişiklik geri alınsın mı?
 Feature.Build.Title.StopBuild,Bu talep durdurulsun mu?
 Feature.Build.Title.Subscription,Abonelik
 Feature.Build.Title.SuggestedRating,Önerilen yaş sınırlaması: {displayName}
-Feature.Build.Title.Tasks,Görevler
+Feature.Build.Title.Tasks,
 Feature.Build.Title.TurnActivity,Etkinlik
 Feature.Build.Title.UseYourAdCredits,Reklam kredilerini kullan
 Feature.Build.Title.VersionHistory,Sürüm geçmişi
@@ -3741,7 +3754,7 @@ Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,{selectedCount} arkadaş s
 Feature.GameBadges.Label.Experience,
 Feature.GameDetails.Action.Continue,
 Feature.GameDetails.Action.GameDetails,
-Feature.GameDetails.Action.GiveFeedback,Geri bildirim gönder
+Feature.GameDetails.Action.GiveFeedback,
 Feature.GameDetails.Action.NotInterested,İlgilenmiyorum
 Feature.GameDetails.Action.PauseVideo,Videoyu Duraklat
 Feature.GameDetails.Action.PlayVideo,Videoyu Oynat
@@ -4732,17 +4745,17 @@ Feature.SettingsHub.Action.Block,
 Feature.SettingsHub.Action.Cancel,
 Feature.SettingsHub.Action.CancelSearch,
 Feature.SettingsHub.Action.CaptureScene,Sahneyi Yakala
-Feature.SettingsHub.Action.ConnectVoiceChat,Sesli Sohbete Bağlan
+Feature.SettingsHub.Action.ConnectVoiceChat,Sesli sohbete bağlan
 Feature.SettingsHub.Action.InviteFriend,
 Feature.SettingsHub.Action.InviteFriendsBack,
-Feature.SettingsHub.Action.MuteAll,Tümünü Sessize Al
+Feature.SettingsHub.Action.MuteAll,Tümünü sessize al
 Feature.SettingsHub.Action.NotNow,
 Feature.SettingsHub.Action.Ok,
 Feature.SettingsHub.Action.OpenSettings,Ayarları Aç
 Feature.SettingsHub.Action.Report.Done,
 Feature.SettingsHub.Action.TurnOn,
 Feature.SettingsHub.Action.Unblock,Engeli Kaldır
-Feature.SettingsHub.Action.UnmuteAll,Tümünün Sesini Aç
+Feature.SettingsHub.Action.UnmuteAll,Tümünün sesini aç
 Feature.SettingsHub.Chat.ChatLanguageSelectionLabel,Sohbet Çeviri Dili
 Feature.SettingsHub.Chat.TranslationSetting,Otomatik Sohbet Çevirisi
 Feature.SettingsHub.Chat.TranslationToggleSetting,Çevrilmemiş Mesajı Görüntüleme Seçeneği
@@ -5117,7 +5130,7 @@ Feature.Toast.VoteError.PlayGame,Değerlendirmeden önce bu deneyimi ziyaret etm
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogBody.Suspended,Topluluk Standartlarımızı defalarca ihlal ettiğin için şu anda yaşını kontrol edemezsin. Kısıtlama sona erdikten sonra tekrar deneyebilirsin.
 Feature.UniversalFeatureRestrictions.AbuseVector.AgeVerification.DialogTitle.Suspended,Yaş kontrolleri askıya alındı
 Feature.UniversalFeatureRestrictions.AbuseVector.LabelName.Voice,
-Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice,ses
+Feature.UniversalFeatureRestrictions.AbuseVector.Lowercase.LabelName.Voice,sesli sohbet
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Banned,Tekrarlanan veya ciddi kural ihlali nedeniyle bu oyunu oynaman yasaklandı.
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogBody.Suspended,Davranışın kuralları ihlal ettiği için bu oyunu oynayamazsın.
 Feature.UniversalFeatureRestrictions.AbuseVector.RobloxKick.DialogTitle.Banned,Roblox bu oyuna erişimini yasakladı
@@ -5155,7 +5168,7 @@ Feature.UserLibrary.Label.Library,
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Bu oyunda daha fazla ücretsiz özel sunucuya sahip olamazsın.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Daha fazla etkin ücretsiz özel sunucuya sahip olamazsın. Lütfen önce diğer birkaç sunucuyu devre dışı bırak.
 Feature.VerificationUpsell.Action.AddPhone,Telefon Ekle
-Feature.VerificationUpsell.Action.AddPhoneNumber,Telefon Numarası Ekle
+Feature.VerificationUpsell.Action.AddPhoneNumber,Telefon numarası ekle
 Feature.VerificationUpsell.Action.AddPhoneVoice,Sesli Sohbet için Telefon ekle
 Feature.VerificationUpsell.Action.ChangePhoneNumber,Telefon Numarasını Değiştir
 Feature.VerificationUpsell.Action.CodeResent,Kod Gönderildi

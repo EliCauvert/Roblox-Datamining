@@ -1,4 +1,6 @@
-﻿local _ = require(script:FindFirstAncestor("AvatarWorkshop").Stores.AvatarStateTypes)
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+local FFlagAvatarWorkshopPreviewDynamicHeadMoodModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewDynamicHeadMood)
+local _ = require(AvatarWorkshop.Stores.AvatarStateTypes)
 
 local function getLayeredClothingKey(Humanoid: Humanoid): string
 	local List = {}
@@ -44,7 +46,9 @@ return {
 			return nil
 		end
 	end,
+	MOOD_TRACK_NAME = "AvatarPreviewMood",
 	playIdleAnimation = function(Object)
+		-- upvalues: FFlagAvatarWorkshopPreviewDynamicHeadMoodModule (copy)
 		local Humanoid = Object:FindFirstChildOfClass("Humanoid")
 		local Animator = Humanoid and Humanoid:FindFirstChildOfClass("Animator")
 		
@@ -52,10 +56,12 @@ return {
 			return nil
 		end
 		for _, playingAnimationTrack in Animator:GetPlayingAnimationTracks() do
-			playingAnimationTrack:Stop(0)
-			
-			if playingAnimationTrack.Name == "AvatarPreviewIdle" then
-				playingAnimationTrack:Destroy()
+			if not FFlagAvatarWorkshopPreviewDynamicHeadMoodModule or playingAnimationTrack.Name ~= "AvatarPreviewMood" then
+				playingAnimationTrack:Stop(0)
+				
+				if playingAnimationTrack.Name == "AvatarPreviewIdle" then
+					playingAnimationTrack:Destroy()
+				end
 			end
 		end
 		local Animate = Object:FindFirstChild("Animate")
@@ -69,6 +75,43 @@ return {
 			AvatarPreviewIdle:Play()
 			
 			return AvatarPreviewIdle
+		else
+			return nil
+		end
+	end,
+	playMoodAnimation = function(Object)
+		local Humanoid = Object:FindFirstChildOfClass("Humanoid")
+		local Animator = Humanoid and Humanoid:FindFirstChildOfClass("Animator")
+		
+		if not Humanoid or not Animator then
+			return nil
+		end
+		for _, playingAnimationTrack in Animator:GetPlayingAnimationTracks() do
+			if playingAnimationTrack.Name == "AvatarPreviewMood" then
+				playingAnimationTrack:Stop(0)
+				playingAnimationTrack:Destroy()
+			end
+		end
+		if Humanoid.RigType ~= Enum.HumanoidRigType.R15 then
+			return nil
+		end
+		local Head = Object:FindFirstChild("Head")
+		
+		if not Head or not Head:FindFirstChildOfClass("FaceControls") then
+			return nil
+		end
+		local Animate = Object:FindFirstChild("Animate")
+		local Mood = Animate and Animate:FindFirstChild("mood")
+		local Animation = Mood and Mood:FindFirstChildOfClass("Animation")
+		
+		if Animation then
+			local AvatarPreviewMood = Animator:LoadAnimation(Animation)
+			AvatarPreviewMood.Name = "AvatarPreviewMood"
+			AvatarPreviewMood.Priority = Enum.AnimationPriority.Idle
+			AvatarPreviewMood.Looped = true
+			AvatarPreviewMood:Play()
+			
+			return AvatarPreviewMood
 		else
 			return nil
 		end

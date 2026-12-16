@@ -1192,10 +1192,14 @@ CoreScripts.PremiumModal.Title.Error,
 CoreScripts.PublishAssetPrompt.AssetDescriptionPlaceholder,Description
 CoreScripts.PublishAssetPrompt.Cancel,
 CoreScripts.PublishAssetPrompt.Description,
+CoreScripts.PublishAssetPrompt.Description.CreationError,Your creation could not be created due to an error. A report has been sent to the developer of this experience.
+CoreScripts.PublishAssetPrompt.Description.PurchaseWindowExpired,Your purchase window expired. Please try again.
 CoreScripts.PublishAssetPrompt.DisclaimerAvatar,I agree that this experience will submit my avatar item to moderation and upload to My Creations.
 CoreScripts.PublishAssetPrompt.DisclaimerEmote,I agree that this experience will submit my emote to moderation and upload to My Creations.
 CoreScripts.PublishAssetPrompt.DisclaimerImage,"I agree that this experience will submit my image to moderation and upload to My Creations. The image privacy will be set to ""Open Use"". Any creator or game can use it."
 CoreScripts.PublishAssetPrompt.DisclaimerModel,Created items will be reviewed and you may not receive a refund for rejected items that do not comply with Community Standards.
+CoreScripts.PublishAssetPrompt.Heading.CreationError,
+CoreScripts.PublishAssetPrompt.Heading.CreationTimeout,Creation Timed Out
 CoreScripts.PublishAssetPrompt.InvalidDescription,Invalid Description
 CoreScripts.PublishAssetPrompt.InvalidName,Invalid Name
 CoreScripts.PublishAssetPrompt.Name,Name
@@ -2106,7 +2110,7 @@ Feature.Avatar.Title.SelectSet,Select set
 Feature.Avatar.Title.SingleDeleteOutfit,"Delete ""{outfitName}""?"
 Feature.Avatar.Title.TrendingItemWidget,Trending Items
 Feature.Avatar.Title.TrendingLooksWidget,Trending Styles
-Feature.Avatar.Title.TrendingSearchWidget,Popular Topics
+Feature.Avatar.Title.TrendingSearchWidget,This Week's Vibes
 Feature.Avatar.Title.UnsavedChanges,Unsaved Changes
 Feature.Avatar.Title.UpdateMakeupLook,Update this look?
 Feature.Avatar.Title.YourTryOns,Your Try-Ons
@@ -4560,6 +4564,10 @@ Feature.Profile.Label.AgedUpDisplayNameModalCaption,"Your name can only be chang
 "
 Feature.Profile.Label.AgedUpDisplayNameTooShort,Name should be at least 3 characters.
 Feature.Profile.Label.Cancel,
+Feature.Profile.Label.CommunityFollowerCountPlural,{count} Followers
+Feature.Profile.Label.CommunityFollowerCountSingular,{count} Follower
+Feature.Profile.Label.CommunityMemberCountPlural,{count} Members
+Feature.Profile.Label.CommunityMemberCountSingular,{count} Member
 Feature.Profile.Label.CustomName,Custom Name
 Feature.Profile.Label.CustomizeName,Customize name
 Feature.Profile.Label.CustomizeNamePlaceholder,

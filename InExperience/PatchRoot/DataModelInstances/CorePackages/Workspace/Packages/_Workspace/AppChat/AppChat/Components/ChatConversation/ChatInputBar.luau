@@ -15,13 +15,14 @@ local FocusNavigationEventNameEnum = require(Parent.FocusNavigationUtils).FocusN
 local CallbackInputBox = require(AppChat.SocialLibraries).Components.CallbackInputBox
 local ChatInputBoxDisabledModule = require(script.Parent.ChatInputBoxDisabled)
 local IsMessageValidModule = require(script.Parent.isMessageValid)
+local GetChatInputBarDiameterModule = require(script.Parent.Utils.getChatInputBarDiameter)
 local UseKeystrokeCollectionModule = require(script.Parent.Hooks.useKeystrokeCollection)
 local UseInputConnectionsModule = require(script.Parent.Hooks.useInputConnections)
 local UseChatPagePaddingModule = require(AppChat.Contexts.ChatPagePadding.useChatPagePadding)
 local UseIsSpatialFunction = require(Parent.Responsive).useIsSpatial
 local SendButtonClickActionResultModule = require(AppChat.Analytics.Enums.SendButtonClickActionResult)
-local _ = require(AppChat.types)
 local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
+local FFlagAppChatScrollToLatestMotionModule = require(AppChat.Flags.FFlagAppChatScrollToLatestMotion)
 local UseChatWideModeFocusModule = require(AppChat.Contexts.ChatWideModeFocus.useChatWideModeFocus)
 local config = {
 	initialInputText = "",
@@ -31,7 +32,6 @@ local config = {
 	inputBoxRef = nil,
 	LayoutOrder = 0,
 	maxKeystrokeDataLength = 200,
-	messageListRef = nil,
 	isDisabled = false,
 	disabledEndTimestampDisplay = nil,
 	textChangedFallback = false,
@@ -47,37 +47,36 @@ local config = {
 	onTextChanged = function(_) end,
 	eventLoggingFunc = Default.logRobloxTelemetryEvent
 }
+local TEXTMEASUREMENTLIMIT = require(AppChat.Constants).ChatInputBar.TEXT_MEASUREMENT_LIMIT
 
 local function _(p1: number, p2, p3, p4)
-	-- upvalues: GetTextSizeFunction (copy)
-	return GetTextSizeFunction(string.rep("A\n", p1 - 1), p3, p2, Vector2.new(p4 or 10000, 10000)).Y
+	-- upvalues: TEXTMEASUREMENTLIMIT (copy), GetTextSizeFunction (copy)
+	return GetTextSizeFunction(string.rep("A\n", p1 - 1), p3, p2, (Vector2.new(p4 or TEXTMEASUREMENTLIMIT, TEXTMEASUREMENTLIMIT))).Y
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), ReactFocusNavigationModule (copy), FocusNavigationEventNameEnum (copy), UserInputService (copy), UseChatPagePaddingModule (copy), FFlagAppChatConsoleFocusFixesModule (copy), UseChatWideModeFocusModule (copy), FoundationModule (copy), UseStyleFunction (copy), GetTextSizeFunction (copy), UseKeystrokeCollectionModule (copy), IsMessageValidModule (copy), Text (copy), SendButtonClickActionResultModule (copy), IsKeyCodePressedModule (copy), UseInputConnectionsModule (copy), UseIsSpatialFunction (copy), ChatInputBoxDisabledModule (copy), CallbackInputBox (copy), BuilderIconsModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), ReactFocusNavigationModule (copy), FocusNavigationEventNameEnum (copy), UserInputService (copy), UseChatPagePaddingModule (copy), FFlagAppChatConsoleFocusFixesModule (copy), UseChatWideModeFocusModule (copy), FoundationModule (copy), UseStyleFunction (copy), TEXTMEASUREMENTLIMIT (copy), GetTextSizeFunction (copy), FFlagAppChatScrollToLatestMotionModule (copy), GetChatInputBarDiameterModule (copy), UseKeystrokeCollectionModule (copy), IsMessageValidModule (copy), Text (copy), SendButtonClickActionResultModule (copy), IsKeyCodePressedModule (copy), UseInputConnectionsModule (copy), UseIsSpatialFunction (copy), ChatInputBoxDisabledModule (copy), CallbackInputBox (copy), BuilderIconsModule (copy)
 	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(0)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(false)
-	local InputBoxRef = if UnionResult.inputBoxRef then UnionResult.inputBoxRef else ReactModule.useRef(nil)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
-	
-	if UnionResult.inputBarRef then
-		UseRefResult = UnionResult.inputBarRef
-	end
-	local UseRefResult2 = ReactModule.useRef(Enum.KeyCode.None)
+	local UseRefResult2 = ReactModule.useRef(nil)
+	local InputBoxRef = UnionResult.inputBoxRef or UseRefResult
+	local InputBarRef = UnionResult.inputBarRef or UseRefResult1
+	local UseRefResult3 = ReactModule.useRef(Enum.KeyCode.None)
 	local Bubble = ReactFocusNavigationModule.useEventHandler(FocusNavigationEventNameEnum.NavigateBack, function(p2)
-		-- upvalues: UseRefResult2 (copy)
-		if p2.eventData and UseRefResult2.current == p2.eventData.KeyCode then
+		-- upvalues: UseRefResult3 (copy)
+		if p2.eventData and UseRefResult3.current == p2.eventData.KeyCode then
 			p2:cancel()
-			UseRefResult2.current = Enum.KeyCode.None
+			UseRefResult3.current = Enum.KeyCode.None
 		end
-	end, "Bubble", UseRefResult)
-	local UseRefResult3 = ReactModule.useRef(UnionResult.initialInputText or "")
+	end, "Bubble", InputBarRef)
+	local UseRefResult31 = ReactModule.useRef(UnionResult.initialInputText or "")
 	local UseRefResult4 = ReactModule.useRef(false)
 	local UseRefResult5 = ReactModule.useRef(UnionResult.textChangedFallback or not UserInputService.KeyboardEnabled)
-	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(UseRefResult3.current ~= "")
+	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(UseRefResult31.current ~= "")
 	UseChatPagePaddingModule()
 	local UseChatWideModeFocusModuleResult = if FFlagAppChatConsoleFocusFixesModule then UseChatWideModeFocusModule() else nil
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
@@ -85,25 +84,25 @@ return ReactModule.memo(function(p1)
 	local BodyLargeFont = UseTokensResult.Typography.BodyLarge.Font
 	local ScaledBaseSize = UseStyleResult.Font.BaseSize * UseStyleResult.Font.Body.RelativeSize
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: BodyLargeFont (copy), ScaledBaseSize (copy), UseStateResult (copy), GetTextSizeFunction (upval)
-		return GetTextSizeFunction(string.rep("A\n", 3), ScaledBaseSize, BodyLargeFont, Vector2.new(UseStateResult or 10000, 10000)).Y
+		-- upvalues: BodyLargeFont (copy), ScaledBaseSize (copy), UseStateResult (copy), TEXTMEASUREMENTLIMIT (upval), GetTextSizeFunction (upval)
+		return GetTextSizeFunction(string.rep("A\n", 3), ScaledBaseSize, BodyLargeFont, (Vector2.new(UseStateResult or TEXTMEASUREMENTLIMIT, TEXTMEASUREMENTLIMIT))).Y
 	end, { BodyLargeFont, ScaledBaseSize, UseStateResult })
-	local UseMemoResult1: number = ReactModule.useMemo(function()
-		-- upvalues: BodyLargeFont (copy), ScaledBaseSize (copy), GetTextSizeFunction (upval)
-		return GetTextSizeFunction(string.rep("A\n", 0), ScaledBaseSize, BodyLargeFont, Vector2.new(10000, 10000)).Y
+	local ChatInputBarDiameterModule = if FFlagAppChatScrollToLatestMotionModule then GetChatInputBarDiameterModule(BodyLargeFont, ScaledBaseSize) else ReactModule.useMemo(function()
+		-- upvalues: ScaledBaseSize (copy), BodyLargeFont (copy), TEXTMEASUREMENTLIMIT (upval), GetTextSizeFunction (upval)
+		return ScaledBaseSize + GetTextSizeFunction(string.rep("A\n", 0), ScaledBaseSize, BodyLargeFont, (Vector2.new(TEXTMEASUREMENTLIMIT, TEXTMEASUREMENTLIMIT))).Y
 	end, { BodyLargeFont, ScaledBaseSize })
 	local UseKeystrokeCollectionModuleResult = UseKeystrokeCollectionModule({
 		eventLoggingFunc = UnionResult.eventLoggingFunc,
 		maxKeystrokeDataLength = UnionResult.maxKeystrokeDataLength
 	})
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult3 (copy), IsMessageValidModule (upval), UnionResult (copy)
-		return UseRefResult3.current and IsMessageValidModule(UseRefResult3.current, UnionResult.maxCharacterLength)
+		-- upvalues: UseRefResult31 (copy), IsMessageValidModule (upval), UnionResult (copy)
+		return UseRefResult31.current and IsMessageValidModule(UseRefResult31.current, UnionResult.maxCharacterLength)
 	end, { UnionResult.maxCharacterLength })
 	local UseContextResult = ReactModule.useContext(ReactFocusNavigationModule.FocusNavigationContext)
 	local UseResult1 = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult3 (copy), InputBoxRef (ref), Text (upval), SendButtonClickActionResultModule (upval), UseResult (copy), IsMessageValidModule (upval), UnionResult (copy), UseContextResult (copy), UseRefResult1 (copy), UseRefResult (ref), UseBindingResult2 (copy), UseKeystrokeCollectionModuleResult (copy)
-		local TrimResult = Text.Trim(if InputBoxRef.current then InputBoxRef.current.Text or "" else UseRefResult3.current)
+		-- upvalues: UseRefResult31 (copy), InputBoxRef (copy), Text (upval), SendButtonClickActionResultModule (upval), UseResult (copy), IsMessageValidModule (upval), UnionResult (copy), UseContextResult (copy), UseRefResult2 (copy), InputBarRef (copy), UseBindingResult2 (copy), UseKeystrokeCollectionModuleResult (copy)
+		local TrimResult = Text.Trim(if InputBoxRef.current then InputBoxRef.current.Text or "" else UseRefResult31.current)
 		local _ = SendButtonClickActionResultModule.None
 		local MessageInvalid = nil
 		
@@ -111,10 +110,10 @@ return ReactModule.memo(function(p1)
 			if InputBoxRef.current then
 				InputBoxRef.current.Text = ""
 			end
-			if UseContextResult and UseContextResult.focusedGuiObject:getValue() == UseRefResult1.current then
-				UseContextResult:focusGuiObject(UseRefResult.current, false)
+			if UseContextResult and UseContextResult.focusedGuiObject:getValue() == UseRefResult2.current then
+				UseContextResult:focusGuiObject(InputBarRef.current, false)
 			end
-			UseRefResult3.current = ""
+			UseRefResult31.current = ""
 			UseBindingResult2(false)
 			
 			if TrimResult == "/shrug" then
@@ -123,11 +122,6 @@ return ReactModule.memo(function(p1)
 				UnionResult.onSendChat(TrimResult)
 			end
 			MessageInvalid = SendButtonClickActionResultModule.WillSend
-			local ListRef = UnionResult.messageListRef and (UnionResult.messageListRef.current and UnionResult.messageListRef.current._listRef)
-			
-			if ListRef then
-				ListRef:scrollToOffset({ offset = 0 })
-			end
 		else
 			MessageInvalid = if UseResult() then SendButtonClickActionResultModule.MessageInvalid else SendButtonClickActionResultModule.ButtonInactive
 		end
@@ -165,8 +159,8 @@ return ReactModule.memo(function(p1)
 		onFocusLost = UnionResult.onFocusLost
 	})
 	local UseResult2 = ReactModule.useCallback(function(p2, X)
-		-- upvalues: GetTextSizeFunction (upval), ScaledBaseSize (copy), UseTokensResult (copy), UseMemoResult (copy), UnionResult (copy)
-		local NewScaledBaseSize = ScaledBaseSize + math.min(GetTextSizeFunction(p2, ScaledBaseSize, UseTokensResult.Typography.BodyLarge.Font, Vector2.new(X, 10000)).Y, UseMemoResult)
+		-- upvalues: TEXTMEASUREMENTLIMIT (upval), GetTextSizeFunction (upval), ScaledBaseSize (copy), UseTokensResult (copy), UseMemoResult (copy), UnionResult (copy)
+		local NewScaledBaseSize = ScaledBaseSize + math.min(GetTextSizeFunction(p2, ScaledBaseSize, UseTokensResult.Typography.BodyLarge.Font, (Vector2.new(X, TEXTMEASUREMENTLIMIT))).Y, UseMemoResult)
 		
 		if UnionResult.onHeightChanged then
 			UnionResult.onHeightChanged(NewScaledBaseSize)
@@ -180,9 +174,9 @@ return ReactModule.memo(function(p1)
 		ScaledBaseSize
 	})
 	local UseResult3 = ReactModule.useCallback(function(Current)
-		-- upvalues: UseRefResult4 (copy), UseRefResult3 (copy), UseBindingResult2 (copy), UseStateResult2_2 (copy), UseResult (copy), UseKeystrokeCollectionModuleResult (copy), UseRefResult5 (copy), UseResult2 (copy), UseStateResult (copy), UseStateResult2_1 (copy), UnionResult (copy)
+		-- upvalues: UseRefResult4 (copy), UseRefResult31 (copy), UseBindingResult2 (copy), UseStateResult2_2 (copy), UseResult (copy), UseKeystrokeCollectionModuleResult (copy), UseRefResult5 (copy), UseResult2 (copy), UseStateResult (copy), UseStateResult2_1 (copy), UnionResult (copy)
 		if not UseRefResult4.current then return end
-		UseRefResult3.current = Current
+		UseRefResult31.current = Current
 		UseBindingResult2(Current ~= "")
 		UseStateResult2_2(UseResult())
 		
@@ -201,13 +195,13 @@ return ReactModule.memo(function(p1)
 		UseStateResult
 	})
 	local UseResult4 = ReactModule.useCallback(function(Frame: Frame)
-		-- upvalues: UseResult2 (copy), UseRefResult3 (copy), UseStateResult2 (copy), UseStateResult2_1 (copy)
-		local UseResultResult = UseResult2(UseRefResult3.current, Frame.AbsoluteSize.X)
+		-- upvalues: UseResult2 (copy), UseRefResult31 (copy), UseStateResult2 (copy), UseStateResult2_1 (copy)
+		local UseResultResult = UseResult2(UseRefResult31.current, Frame.AbsoluteSize.X)
 		UseStateResult2(Frame.AbsoluteSize.X)
 		UseStateResult2_1(UseResultResult)
 	end, { UseResult2 })
 	local UseResult5 = ReactModule.useCallback(function()
-		-- upvalues: InputBoxRef (ref)
+		-- upvalues: InputBoxRef (copy)
 		if InputBoxRef.current then
 			InputBoxRef.current:CaptureFocus()
 		end
@@ -226,14 +220,14 @@ return ReactModule.memo(function(p1)
 		end
 	end, { UnionResult.onHeightChanged })
 	ReactModule.useEffect(function()
-		-- upvalues: InputBoxRef (ref), UseRefResult2 (copy)
+		-- upvalues: InputBoxRef (copy), UseRefResult3 (copy)
 		local Connection = nil
 		
 		if InputBoxRef and InputBoxRef.current then
 			InputBoxRef.current.Selectable = false
 			Connection = InputBoxRef.current.FocusLost:Connect(function(_, CauseInput)
-				-- upvalues: UseRefResult2 (upval)
-				UseRefResult2.current = if CauseInput then CauseInput.KeyCode else Enum.KeyCode.None
+				-- upvalues: UseRefResult3 (upval)
+				UseRefResult3.current = if CauseInput then CauseInput.KeyCode else Enum.KeyCode.None
 			end)
 		end
 		return function()
@@ -245,8 +239,7 @@ return ReactModule.memo(function(p1)
 	end, {})
 	local MoreMenuEnabled = UnionResult.moreMenuEnabled
 	local UseIsSpatialResult = UseIsSpatialFunction()
-	local YOffset = if UseStateResult1 == 0 then UseResult2(UseRefResult3.current, UseStateResult) else UseStateResult1
-	local XOffset = ScaledBaseSize + UseMemoResult1
+	local YOffset = if UseStateResult1 == 0 then UseResult2(UseRefResult31.current, UseStateResult) else UseStateResult1
 	local IsDisabled = UnionResult.isDisabled
 	
 	return ReactModule.createElement(FoundationModule.View, {
@@ -267,13 +260,16 @@ return ReactModule.memo(function(p1)
 			},
 			onActivated = UseResult5,
 			ref = Bubble,
-			cornerRadius = UDim.new(0, XOffset / 2),
+			cornerRadius = UDim.new(0, ChatInputBarDiameterModule / 2),
 			selection = {
 				Selectable = true,
-				NextSelectionRight = UseRefResult1,
+				NextSelectionRight = UseRefResult2,
 				NextSelectionLeft = if FFlagAppChatConsoleFocusFixesModule and UseChatWideModeFocusModuleResult then UseChatWideModeFocusModuleResult.conversationListRef else nil
 			},
-			cursor = { offset = 0, radius = UDim.new(0, XOffset / 2) }
+			cursor = {
+				offset = 0,
+				radius = UDim.new(0, ChatInputBarDiameterModule / 2)
+			}
 		}, {
 			inputBoxWrapper = ReactModule.createElement(FoundationModule.View, {
 				tag = "size-0-full fill padding-left-large",
@@ -319,7 +315,7 @@ return ReactModule.memo(function(p1)
 			}, {
 				sendButtonWrapper = ReactModule.createElement(FoundationModule.View, {
 					tag = "col flex-around padding-small",
-					Size = UDim2.new(0, XOffset, 0, XOffset)
+					Size = UDim2.new(0, ChatInputBarDiameterModule, 0, ChatInputBarDiameterModule)
 				}, {
 					sendButton = ReactModule.createElement(FoundationModule.View, {
 						tag = {
@@ -327,15 +323,15 @@ return ReactModule.memo(function(p1)
 							["bg-action-emphasis"] = UseStateResult3,
 							["bg-action-standard"] = not UseStateResult3
 						},
-						Size = UDim2.new(0, XOffset - UseTokensResult.Padding.Small, 0, XOffset - UseTokensResult.Padding.Small),
+						Size = UDim2.new(0, ChatInputBarDiameterModule - UseTokensResult.Padding.Small, 0, ChatInputBarDiameterModule - UseTokensResult.Padding.Small),
 						isDisabled = not UseStateResult3,
 						onActivated = UseResult1,
-						selection = { Selectable = true, NextSelectionLeft = UseRefResult },
+						selection = { Selectable = true, NextSelectionLeft = InputBarRef },
 						cursor = {
-							radius = UDim.new(0, XOffset / 2),
+							radius = UDim.new(0, ChatInputBarDiameterModule / 2),
 							offset = UseTokensResult.Padding.Small / 2
 						},
-						ref = UseRefResult1
+						ref = UseRefResult2
 					}, {
 						sendButtonIcon = ReactModule.createElement(FoundationModule.Icon, {
 							style = UseTokensResult.Color.ActionEmphasis.Foreground,

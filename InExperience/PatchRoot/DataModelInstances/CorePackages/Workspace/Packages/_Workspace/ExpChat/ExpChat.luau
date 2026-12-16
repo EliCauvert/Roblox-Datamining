@@ -19,5 +19,6 @@ return {
 	ExpChatPerfTracker = require(Parent.ChatUIPrimitives).Telemetry.ExpChatPerfTracker,
 	["jest.config"] = script["jest.config"],
 	["jest.bench.config"] = script["jest.bench.config"],
+	["jest.profile.config"] = script["jest.profile.config"],
 	["mockDataModel-jest.config"] = script["mockDataModel-jest.config"]
 }

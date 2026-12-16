@@ -14,6 +14,7 @@ local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
 local FFlagMomentsCreatorFollowPreferenceModule = require(Moments.Flags.FFlagMomentsCreatorFollowPreference)
 local FFlagMomentsAvatarRecommendationActions = SharedFlagsModule.FFlagMomentsAvatarRecommendationActions
+local FFlagMomentsRecommendationFeedTypeModule = require(Moments.Flags.FFlagMomentsRecommendationFeedType)
 local FFlagMomentsSurfaceEngagementTelemetryModule = require(Moments.Flags.FFlagMomentsSurfaceEngagementTelemetry)
 local FFlagMomentsCommentLevelEventsModule = require(Moments.Flags.FFlagMomentsCommentLevelEvents)
 local FFlagMomentsNotInterestedModule = require(Moments.Flags.FFlagMomentsNotInterested)
@@ -51,7 +52,7 @@ local function _(p1, p2)
 end
 
 return function(p1)
-	-- upvalues: FFlagMomentsSurfaceEngagementTelemetryModule (copy), RecommendationFeedTypeModule (copy), FFlagMomentsCommentLevelEventsModule (copy), EmitFeedCommentImpressionModule (copy), EmitFeedCommentActionModule (copy), EmitRecommendationImpressionModule (copy), config (copy), config1 (copy), config3 (copy), Analytics (copy), EmitRecommendationActionModule (copy), FFlagMomentsComments (copy), FFlagMomentsAvatarRecommendationActions (copy), FFlagMomentsNotInterestedModule (copy), FFlagMomentsCreatorFollowPreferenceModule (copy), EmitRecommendationPreferenceModule (copy), ConstantsModule (copy), config2 (copy)
+	-- upvalues: FFlagMomentsSurfaceEngagementTelemetryModule (copy), RecommendationFeedTypeModule (copy), FFlagMomentsCommentLevelEventsModule (copy), EmitFeedCommentImpressionModule (copy), EmitFeedCommentActionModule (copy), EmitRecommendationImpressionModule (copy), config (copy), config1 (copy), config3 (copy), Analytics (copy), EmitRecommendationActionModule (copy), FFlagMomentsComments (copy), FFlagMomentsAvatarRecommendationActions (copy), FFlagMomentsNotInterestedModule (copy), FFlagMomentsCreatorFollowPreferenceModule (copy), EmitRecommendationPreferenceModule (copy), ConstantsModule (copy), config2 (copy), FFlagMomentsRecommendationFeedTypeModule (copy)
 	local GetMomentsSessionIdFunction = p1.getMomentsSessionId
 	local SignalTracker = p1.signalTracker
 	local FeedType = p1.feedType
@@ -128,18 +129,19 @@ return function(p1)
 			end
 		end,
 		logPreference = if FFlagMomentsCreatorFollowPreferenceModule then function(p2, p3)
-			-- upvalues: HasForSurfaceResult (copy), EmitRecommendationPreferenceModule (upval), ConstantsModule (upval), config2 (upval), SignalTracker (copy)
-			if HasForSurfaceResult then return end
+			-- upvalues: EmitRecommendationPreferenceModule (upval), ConstantsModule (upval), config2 (upval), FFlagMomentsRecommendationFeedTypeModule (upval), HasForSurfaceResult (copy), FeedType (copy), SignalTracker (copy)
+			local ItemId = p3.itemId
 			EmitRecommendationPreferenceModule({
 				targetType = ConstantsModule.RecommendationPreferenceTargetType.User,
 				targetId = p3.targetId,
 				preferenceType = config2[p2],
 				tracingId = p3.tracingId or "",
-				itemId = p3.itemId
+				itemId = ItemId,
+				feedType = if FFlagMomentsRecommendationFeedTypeModule or HasForSurfaceResult then FeedType else nil
 			})
 			
-			if SignalTracker and p3.itemId ~= nil and p3.itemId ~= "" then
-				SignalTracker:recordSignal(p3.itemId, p2)
+			if SignalTracker and not HasForSurfaceResult and ItemId ~= nil and ItemId ~= "" then
+				SignalTracker:recordSignal(ItemId, p2)
 			end
 		end else nil,
 		logCommentImpression = LogCommentImpression,
