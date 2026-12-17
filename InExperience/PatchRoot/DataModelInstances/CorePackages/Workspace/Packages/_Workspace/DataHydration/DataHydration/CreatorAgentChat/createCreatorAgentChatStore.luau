@@ -9,6 +9,8 @@ local FFlagBuildExperiencePromptQueueModule = require(script.Parent.FFlagBuildEx
 local FFlagBuildExperienceGameListLiveHeaderModule = require(script.Parent.FFlagBuildExperienceGameListLiveHeader)
 local FFlagBuildAgentAdCampaignToolCallStatusFallback = require(Parent.SharedFlags).FFlagBuildAgentAdCampaignToolCallStatusFallback
 local DecodeAdCampaignToolCallStatusResultModule = if FFlagBuildAgentAdCampaignToolCallStatusFallback then require(script.Parent.decodeAdCampaignToolCallStatusResult) else nil
+local FFlagBuildMegaCookBonus = require(Parent.SharedFlags).FFlagBuildMegaCookBonus
+local DecodePromoActiveResultModule = if FFlagBuildMegaCookBonus then require(script.Parent.decodePromoActiveResult) else nil
 local AcpProtocolModule = require(script.Parent.Acp.AcpProtocol)
 local ClassifyRequestFailureModule = require(script.Parent.classifyRequestFailure)
 local HistoryIngestModule = require(script.Parent.CasStore.historyIngest)
@@ -76,7 +78,7 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: WithCsrfRetryModule (copy), HttpClientModule (copy), AcpProtocolModule (copy), config (copy), FFlagDataHydrationAccountReset (copy), SignalsUtilsModule (copy), RpcDecoderModule (copy), FFlagBuildExperienceChatOpenId (copy), SignalsModule (copy), OnTerminalModule (copy), appendSessionListEntries (copy), FFlagBuildExperiencePromptQueueModule (copy), getNoRtnConnectionState (copy), noopSetRtnConnectionState (copy), FFlagBuildAgentAdCampaignCardModule (copy), DecodeAdCampaignToolCallStatusResultModule (copy), CreateTurnHandleModule (copy), ExperimentOverrideModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), ClassifyRequestFailureModule (copy), GetFundingErrorModule (copy), HistoryIngestModule (copy), FFlagBuildExperienceGameListLiveHeaderModule (copy), SessionRegistryModule (copy), ConstantsModule (copy), IngestFrameHandlerModule (copy), FFlagBuildAgentAdCampaignToolCallStatusFallback (copy)
+	-- upvalues: WithCsrfRetryModule (copy), HttpClientModule (copy), AcpProtocolModule (copy), config (copy), FFlagDataHydrationAccountReset (copy), SignalsUtilsModule (copy), RpcDecoderModule (copy), DecodePromoActiveResultModule (copy), FFlagBuildExperienceChatOpenId (copy), SignalsModule (copy), OnTerminalModule (copy), appendSessionListEntries (copy), FFlagBuildExperiencePromptQueueModule (copy), getNoRtnConnectionState (copy), noopSetRtnConnectionState (copy), FFlagBuildAgentAdCampaignCardModule (copy), DecodeAdCampaignToolCallStatusResultModule (copy), CreateTurnHandleModule (copy), ExperimentOverrideModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), ClassifyRequestFailureModule (copy), GetFundingErrorModule (copy), HistoryIngestModule (copy), FFlagBuildExperienceGameListLiveHeaderModule (copy), SessionRegistryModule (copy), ConstantsModule (copy), IngestFrameHandlerModule (copy), FFlagBuildMegaCookBonus (copy), FFlagBuildAgentAdCampaignToolCallStatusFallback (copy)
 	local P7 = p1 or {}
 	local Network = P7.network or WithCsrfRetryModule(HttpClientModule.createRequestInternalNetwork())
 	local BaseUrl = P7.baseUrl or AcpProtocolModule.acpUrl()
@@ -237,6 +239,18 @@ return function(p1)
 			universeId = p2.universeId,
 			event = p2.event
 		})
+	end
+	
+	local function promoActive()
+		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval), DecodePromoActiveResultModule (upval)
+		return rpcCallSync(AcpProtocolModule.Methods.PromoActive, {}, DecodePromoActiveResultModule)
+	end
+	
+	local function promoDismiss(p2)
+		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(typeof(p2.promoId) == "string" and p2.promoId ~= "", "promoId is required")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.PromoDismiss, { promoId = p2.promoId })
 	end
 	
 	local function sessionNew(p2)
@@ -654,7 +668,7 @@ return function(p1)
 				local v4 = nil
 				
 				if FFlagDataHydrationAccountReset then
-					v3, v146 = GetFundingErrorModule(RpcCallResult.state(false))
+					v3, v150 = GetFundingErrorModule(RpcCallResult.state(false))
 				end
 				ActiveBySessionEntry.fail(p3, p4, ClassifyRequestFailureModuleResult, v3, v4)
 				
@@ -727,6 +741,8 @@ return function(p1)
 		unreadSummary = unreadSummary,
 		unreadList = unreadList,
 		unreadAck = unreadAck,
+		promoActive = if FFlagBuildMegaCookBonus then promoActive else nil,
+		promoDismiss = if FFlagBuildMegaCookBonus then promoDismiss else nil,
 		sessionNew = sessionNew,
 		sessionList = sessionList,
 		getSessionListStore = function()

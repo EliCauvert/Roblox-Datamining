@@ -2,6 +2,8 @@
 local Parent = AvatarWorkshop.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
+local UseDialogGamepadFocusModule = require(AvatarWorkshop.Hooks.useDialogGamepadFocus)
+local FFlagAvatarWorkshopGamepadSupportModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopGamepadSupport)
 local AvatarPreviewContainerModule = require(AvatarWorkshop.Components.AvatarPreview.AvatarPreviewContainer)
 local _ = require(AvatarWorkshop.Components.AvatarPreview.useAvatarPreviewViewModel)
 local Dialog = FoundationModule.Dialog
@@ -11,11 +13,12 @@ local DialogSize = FoundationModule.Enums.DialogSize
 local Orientation = FoundationModule.Enums.Orientation
 
 return function(p1)
-	-- upvalues: ReactModule (copy), View (copy), FoundationModule (copy), AvatarPreviewContainerModule (copy), Orientation (copy), ButtonVariant (copy), Dialog (copy), DialogSize (copy)
+	-- upvalues: ReactModule (copy), View (copy), FoundationModule (copy), AvatarPreviewContainerModule (copy), Orientation (copy), ButtonVariant (copy), FFlagAvatarWorkshopGamepadSupportModule (copy), UseDialogGamepadFocusModule (copy), Dialog (copy), DialogSize (copy)
 	return ReactModule.createElement(Dialog.Root, {
 		disablePortal = false,
 		hasBackdrop = true,
 		testId = "avatar-workshop-add-avatar-dialog",
+		ref = if FFlagAvatarWorkshopGamepadSupportModule then UseDialogGamepadFocusModule(p1.onCancel) else nil,
 		size = DialogSize.Small,
 		onClose = p1.onCancel
 	}, {

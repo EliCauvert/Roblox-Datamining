@@ -7,8 +7,6 @@ local FFlagAppChatEnableReactions = require(Parent.SharedFlags).FFlagAppChatEnab
 local ConstantsModule = require(AppChat.Constants)
 local ReportToDiagByCountryCodeModule = require(AppChat.Utils.reportToDiagByCountryCode)
 local NewResult = require(AppChat.Logger):new(script.Name)
-local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
-local FFlagAppChatMessageTTIMilestonesModule = require(AppChat.Flags.FFlagAppChatMessageTTIMilestones)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local GetMessageReactionsStoreModule = require(AppChat.Stores.GetMessageReactionsStore)
 local SearchIntroducedConversationIdsModule = require(AppChat.Stores.searchIntroducedConversationIds)
@@ -21,11 +19,11 @@ local function _(p1)
 end
 
 return function(ConversationId, p1, p2)
-	-- upvalues: NewResult (copy), FFlagAppChatUseSignalsForConversationsModule (copy), GetConversationStoreModule (copy), SearchIntroducedConversationIdsModule (copy), AppChatNetworkingModule (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatMessageTTIMilestonesModule (copy), AppChatPerfTrackerModule (copy), FFlagDisableLegacyReportToDiagModule (copy), ReportToDiagByCountryCodeModule (copy), ConstantsModule (copy), FFlagAppChatEnableReactions (copy), GetMessageReactionsStoreModule (copy), PromiseModule (copy)
+	-- upvalues: NewResult (copy), FFlagAppChatUseSignalsForConversationsModule (copy), GetConversationStoreModule (copy), SearchIntroducedConversationIdsModule (copy), AppChatNetworkingModule (copy), AppChatPerfTrackerModule (copy), FFlagDisableLegacyReportToDiagModule (copy), ReportToDiagByCountryCodeModule (copy), ConstantsModule (copy), FFlagAppChatEnableReactions (copy), GetMessageReactionsStoreModule (copy), PromiseModule (copy)
 	NewResult:info("Getting new messages for {}", ConversationId)
 	
 	return function(p3)
-		-- upvalues: FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), ConversationId (copy), SearchIntroducedConversationIdsModule (upval), AppChatNetworkingModule (upval), NewResult (upval), FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), p1 (copy), AppChatPerfTrackerModule (upval), FFlagDisableLegacyReportToDiagModule (upval), p2 (copy), ReportToDiagByCountryCodeModule (upval), ConstantsModule (upval), FFlagAppChatEnableReactions (upval), GetMessageReactionsStoreModule (upval), PromiseModule (upval)
+		-- upvalues: FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), ConversationId (copy), SearchIntroducedConversationIdsModule (upval), AppChatNetworkingModule (upval), NewResult (upval), p1 (copy), AppChatPerfTrackerModule (upval), FFlagDisableLegacyReportToDiagModule (upval), p2 (copy), ReportToDiagByCountryCodeModule (upval), ConstantsModule (upval), FFlagAppChatEnableReactions (upval), GetMessageReactionsStoreModule (upval), PromiseModule (upval)
 		local List = {}
 		
 		if not (if FFlagAppChatUseSignalsForConversationsModule then GetConversationStoreModule(false).getConversation(ConversationId, false) else p3:getState().ChatAppReducer.Conversations[ConversationId]) or FFlagAppChatUseSignalsForConversationsModule and SearchIntroducedConversationIdsModule.has(ConversationId) then
@@ -34,7 +32,7 @@ return function(ConversationId, p1, p2)
 				NewResult:error(`AppChatNetworking failure in GetConversationDetails: {tostring(Err)}`)
 			end))
 		end
-		local NoP2: boolean = FFlagAppChatPerfTrackingModule and (FFlagAppChatMessageTTIMilestonesModule and not p1)
+		local NoP2 = not p1
 		
 		if NoP2 then
 			local config = { conversationId = ConversationId }

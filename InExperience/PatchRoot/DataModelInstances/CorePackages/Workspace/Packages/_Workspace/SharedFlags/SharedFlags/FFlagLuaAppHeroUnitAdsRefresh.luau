@@ -1,0 +1,3 @@
+﻿local FFlagLuaAppSduiGameTileFeedbackModule = require(script.Parent.FFlagLuaAppSduiGameTileFeedback)
+
+return game:DefineFastFlag("LuaAppHeroUnitAdsRefresh", false) and FFlagLuaAppSduiGameTileFeedbackModule

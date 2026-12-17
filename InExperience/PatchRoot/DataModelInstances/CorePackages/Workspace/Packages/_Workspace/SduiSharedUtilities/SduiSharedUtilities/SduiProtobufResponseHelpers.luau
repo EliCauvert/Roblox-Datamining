@@ -6,6 +6,7 @@ local _ = require(SduiSharedUtilities.SduiIntegrationTypes)
 local FFlagSduiHydrationDataCamelCasePropertyKeys = require(Parent.SharedFlags).FFlagSduiHydrationDataCamelCasePropertyKeys
 local FFlagSduiPageListContent = require(Parent.SharedFlags).FFlagSduiPageListContent
 local FFlagSduiSandboxContentInputData = require(Parent.SharedFlags).FFlagSduiSandboxContentInputData
+local FFlagSduiPreserveIarcRatingListsModule = require(script.Parent.Flags.FFlagSduiPreserveIarcRatingLists)
 
 local function decodeProto(p1, p2)
 	return p1.decode(if typeof(p2) == "string" then buffer.fromstring(p2) else p2)
@@ -169,24 +170,34 @@ return {
 		return List
 	end,
 	parseHydrationDataFromResponse = function(p5)
-		-- upvalues: FFlagSduiHydrationDataCamelCasePropertyKeys (copy), GetProtoVariableMapperFunction (copy)
+		-- upvalues: FFlagSduiPreserveIarcRatingListsModule (copy), FFlagSduiHydrationDataCamelCasePropertyKeys (copy), GetProtoVariableMapperFunction (copy)
 		local HydrationData = p5.hydration_data
 		
 		if HydrationData then
-			for _, value in HydrationData do
+			for i, value in HydrationData do
 				for _, value1 in value do
+					if FFlagSduiPreserveIarcRatingListsModule and i == "universe" then
+						if value1.rating_descriptors and #value1.rating_descriptors == 0 then
+							value1.rating_descriptors = nil
+						end
+						if value1.interactive_elements and #value1.interactive_elements == 0 then
+							value1.interactive_elements = nil
+						end
+						value1.ratingDescriptors = value1.rating_descriptors
+						value1.interactiveElements = value1.interactive_elements
+					end
 					if FFlagSduiHydrationDataCamelCasePropertyKeys then
 						local t = {}
 						
-						for i, value2 in value1 do
-							t[GetProtoVariableMapperFunction().mapPropName(i)] = value2
+						for i1, value2 in value1 do
+							t[GetProtoVariableMapperFunction().mapPropName(i1)] = value2
 						end
-						for i1, value3 in t do
-							value1[i1] = value3
+						for i2, value3 in t do
+							value1[i2] = value3
 						end
 					else
-						for i2, value4 in value1 do
-							value1[GetProtoVariableMapperFunction().mapPropName(i2)] = value4
+						for i3, value4 in value1 do
+							value1[GetProtoVariableMapperFunction().mapPropName(i3)] = value4
 						end
 					end
 				end
@@ -194,13 +205,13 @@ return {
 			local ProtoVariableMapper = GetProtoVariableMapperFunction()
 			local t = {}
 			
-			for i3, value5 in HydrationData do
+			for i4, value5 in HydrationData do
 				if value5 then
-					t[ProtoVariableMapper.mapPropName(i3)] = value5
+					t[ProtoVariableMapper.mapPropName(i4)] = value5
 				end
 			end
-			for i4, value6 in t do
-				HydrationData[i4] = value6
+			for i5, value6 in t do
+				HydrationData[i5] = value6
 			end
 		end
 		return HydrationData

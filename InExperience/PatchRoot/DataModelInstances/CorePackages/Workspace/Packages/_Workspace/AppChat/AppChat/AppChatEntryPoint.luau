@@ -10,22 +10,15 @@ local GetRoactChatStackNavigatorModule = require(AppChat.getRoactChatStackNaviga
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseHeaderBarHeightFunction = FoundationModule.Hooks.useHeaderBarHeight
-local RootNavigatorModule = nil
-local RootNavigatorModule1 = nil
-local Inverted = not require(AppChat.Flags.getFFlagAppChatRemoveDynamicRequires)()
 local UsePageSideMarginFunction = require(Parent.CollectionViews).usePageSideMargin
-
-if not Inverted then
-	RootNavigatorModule = require(AppChat.Navigators.Compact.rootNavigator)
-	RootNavigatorModule1 = require(AppChat.Navigators.Wide.rootNavigator)
-end
+local RootNavigatorModule = require(AppChat.Navigators.Compact.rootNavigator)
+local RootNavigatorModule1 = require(AppChat.Navigators.Wide.rootNavigator)
 local AnalyticsProviderModule = require(AppChat.LegacyAnalytics.AnalyticsProvider)
 local ChatPlacementContextModule = require(AppChat.Contexts.ChatPlacementContext)
 local LuaAppNavigationContextProviderModule = require(AppChat.LuaAppNavigationContextProvider)
 local SetTabBarVisibleFunction = require(Parent.AppTabBarRodux).Actions.SetTabBarVisible
 local RoactChatAnalyticsProviderModule = require(AppChat.Analytics.RoactChatAnalyticsProvider)
 local AppTelemetryLayerModule = require(AppChat.Telemetry.Layers.AppTelemetryLayer)
-local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local ReactModule = require(Parent.React)
 local RoactNavigationModule = require(Parent.RoactNavigation)
@@ -114,16 +107,11 @@ local function useReactivePaneRestore(JoinResult)
 end
 
 function AppChatEntryPoint(p1)
-	-- upvalues: CryoModule (copy), config (copy), ChatPlacementContextModule (copy), UsePartyChatReactiveFeatureRestrictionModule (copy), UseTokensFunction (copy), Inverted (copy), RootNavigatorModule (ref), AppChat (copy), RootNavigatorModule1 (ref), UseSelectorFunction (copy), UseCallbackFunction (copy), UseSignalStateFunction (copy), GetLastEntryPointStoreModule (copy), UseDispatchFunction (copy), UseEffectFunction (copy), AppChatNetworkingModule (copy), LoggerModule (copy), UseChatIsVisibleModule (copy), FFlagAppChatReactivePaneLayoutOnRotation (copy), FFlagKeepSideSheetOpenBesideMenu (copy), useReactivePaneRestore (copy), ReactModule (copy), RoactNavigationModule (copy), GetRoactChatStackNavigatorModule (copy), UseRefFunction (copy), GetOverlayStoreModule (copy), EnumScreensModule (copy), CreateConversationModule (copy), FetchLatestConversationDetailsModule (copy), GetFFlagIsSquadEnabledFunction (copy), FFlagAppChatShowOSAOnPageEntry (copy), NavigateWithOsaGateModule (copy), RootedChatDetailsNavigationModule (copy), FFlagAppChatRefreshHistoryOnPush (copy), PreparePushHistoryRefreshModule (copy), FFlagAppChatPerfTrackingModule (copy), AppChatPerfTrackerModule (copy), EnteredChatFromEntryPointModule (copy), NavigateIntoChatModule (copy), UseCurrentSquadParentChannelIdFunction (copy), GetFFlagEnableCrossExpVoiceFunction (copy), UseIsVoiceConnectedFunction (copy), UsePageSideMarginFunction (copy), FFlagLuaAppCompositionAppChat (copy), FFlagAppChatFoundationHeaderBarModule (copy), UseHeaderBarHeightFunction (copy), UseStyleFunction (copy), SetTabBarVisibleFunction (copy), UserInputService (copy), NAVBARWITHFACEPILESIZE (copy), FFlagEnableHeaderBarButtonsUpdate (copy), FFlagChatPushUpsellPromptsEnabled (copy), LuaAppNavigationContextProviderModule (copy), InteractionFeedbackModule (copy), HapticFeedbackConfig (copy), LayerCollectorProvider (copy), UseRobloxLocaleModule (copy), RbxAnalyticsService (copy), AnalyticsProviderModule (copy), AppTelemetryLayerModule (copy), GetFFlagFixChatsBottomInsetBackgroundColorModule (copy), RoactChatAnalyticsProviderModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), ChatPlacementContextModule (copy), UsePartyChatReactiveFeatureRestrictionModule (copy), UseTokensFunction (copy), UseSelectorFunction (copy), UseCallbackFunction (copy), UseSignalStateFunction (copy), GetLastEntryPointStoreModule (copy), UseDispatchFunction (copy), UseEffectFunction (copy), AppChatNetworkingModule (copy), LoggerModule (copy), UseChatIsVisibleModule (copy), FFlagAppChatReactivePaneLayoutOnRotation (copy), FFlagKeepSideSheetOpenBesideMenu (copy), useReactivePaneRestore (copy), ReactModule (copy), RoactNavigationModule (copy), GetRoactChatStackNavigatorModule (copy), RootNavigatorModule1 (copy), RootNavigatorModule (copy), UseRefFunction (copy), GetOverlayStoreModule (copy), EnumScreensModule (copy), CreateConversationModule (copy), FetchLatestConversationDetailsModule (copy), GetFFlagIsSquadEnabledFunction (copy), FFlagAppChatShowOSAOnPageEntry (copy), NavigateWithOsaGateModule (copy), RootedChatDetailsNavigationModule (copy), FFlagAppChatRefreshHistoryOnPush (copy), PreparePushHistoryRefreshModule (copy), AppChatPerfTrackerModule (copy), EnteredChatFromEntryPointModule (copy), NavigateIntoChatModule (copy), UseCurrentSquadParentChannelIdFunction (copy), GetFFlagEnableCrossExpVoiceFunction (copy), UseIsVoiceConnectedFunction (copy), UsePageSideMarginFunction (copy), FFlagLuaAppCompositionAppChat (copy), FFlagAppChatFoundationHeaderBarModule (copy), UseHeaderBarHeightFunction (copy), UseStyleFunction (copy), SetTabBarVisibleFunction (copy), UserInputService (copy), NAVBARWITHFACEPILESIZE (copy), FFlagEnableHeaderBarButtonsUpdate (copy), FFlagChatPushUpsellPromptsEnabled (copy), LuaAppNavigationContextProviderModule (copy), InteractionFeedbackModule (copy), HapticFeedbackConfig (copy), LayerCollectorProvider (copy), UseRobloxLocaleModule (copy), RbxAnalyticsService (copy), AnalyticsProviderModule (copy), AppTelemetryLayerModule (copy), GetFFlagFixChatsBottomInsetBackgroundColorModule (copy), RoactChatAnalyticsProviderModule (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local IsPlacementInExperience = ChatPlacementContextModule.isPlacementInExperience(JoinResult.chatPlacement)
 	UsePartyChatReactiveFeatureRestrictionModule(JoinResult.isVisible and not IsPlacementInExperience)
 	local UseTokensResult = UseTokensFunction()
-	
-	if Inverted then
-		RootNavigatorModule = require(AppChat.Navigators.Compact.rootNavigator)
-		RootNavigatorModule1 = require(AppChat.Navigators.Wide.rootNavigator)
-	end
 	local UseSelectorResult = UseSelectorFunction(UseCallbackFunction(function(p2)
 		return p2.LocalUserId
 	end, {})) or JoinResult.localUserId
@@ -243,7 +231,7 @@ function AppChatEntryPoint(p1)
 		return UseDispatchResult(FetchLatestConversationDetailsModule(p2))
 	end, { UseDispatchResult })
 	local UseCallbackResult5 = UseCallbackFunction(function(Callback)
-		-- upvalues: UseRefResult3 (copy), JoinResult (copy), GetFFlagIsSquadEnabledFunction (upval), CryoModule (upval), FFlagAppChatShowOSAOnPageEntry (upval), NavigateWithOsaGateModule (upval), UseDispatchResult (copy), UseCallbackResult2 (copy), EnumScreensModule (upval), RootedChatDetailsNavigationModule (upval), UseCallbackResult4 (copy), RoactNavigationModule (upval), FFlagAppChatRefreshHistoryOnPush (upval), PreparePushHistoryRefreshModule (upval), FFlagAppChatPerfTrackingModule (upval), AppChatPerfTrackerModule (upval), UseCallbackResult1 (copy), LoggerModule (upval), UseCallbackResult3 (copy)
+		-- upvalues: UseRefResult3 (copy), JoinResult (copy), GetFFlagIsSquadEnabledFunction (upval), CryoModule (upval), FFlagAppChatShowOSAOnPageEntry (upval), NavigateWithOsaGateModule (upval), UseDispatchResult (copy), UseCallbackResult2 (copy), EnumScreensModule (upval), RootedChatDetailsNavigationModule (upval), UseCallbackResult4 (copy), RoactNavigationModule (upval), FFlagAppChatRefreshHistoryOnPush (upval), PreparePushHistoryRefreshModule (upval), AppChatPerfTrackerModule (upval), UseCallbackResult1 (copy), LoggerModule (upval), UseCallbackResult3 (copy)
 		UseRefResult3.current = Callback
 		
 		if not JoinResult.updateExternalNavigationForScreen then
@@ -294,7 +282,7 @@ function AppChatEntryPoint(p1)
 			end
 		end, EnumScreensModule.ChatDetails)
 		UpdateExternalNavigationForScreenFunction(function(p2)
-			-- upvalues: FFlagAppChatRefreshHistoryOnPush (upval), UseDispatchResult (upval), PreparePushHistoryRefreshModule (upval), FFlagAppChatShowOSAOnPageEntry (upval), NavigateWithOsaGateModule (upval), FFlagAppChatPerfTrackingModule (upval), AppChatPerfTrackerModule (upval), Callback (copy), UseCallbackResult1 (upval), UseCallbackResult4 (upval), LoggerModule (upval), UseCallbackResult3 (upval)
+			-- upvalues: FFlagAppChatRefreshHistoryOnPush (upval), UseDispatchResult (upval), PreparePushHistoryRefreshModule (upval), FFlagAppChatShowOSAOnPageEntry (upval), NavigateWithOsaGateModule (upval), AppChatPerfTrackerModule (upval), Callback (copy), UseCallbackResult1 (upval), UseCallbackResult4 (upval), LoggerModule (upval), UseCallbackResult3 (upval)
 			local ConversationId = p2 and p2.conversationId
 			
 			if ConversationId then
@@ -306,48 +294,40 @@ function AppChatEntryPoint(p1)
 						dispatch = UseDispatchResult,
 						afterAcceptedWithDetails = if FFlagAppChatRefreshHistoryOnPush then UseDispatchResultResult else nil,
 						onAccepted = function()
-							-- upvalues: FFlagAppChatPerfTrackingModule (upval), AppChatPerfTrackerModule (upval), ConversationId (copy), Callback (upval), UseCallbackResult1 (upval)
-							if FFlagAppChatPerfTrackingModule then
-								AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.ChatConversationTTI, { conversationId = ConversationId })
-							end
+							-- upvalues: AppChatPerfTrackerModule (upval), ConversationId (copy), Callback (upval), UseCallbackResult1 (upval)
+							AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.ChatConversationTTI, { conversationId = ConversationId })
 							Callback(UseCallbackResult1(ConversationId))
 						end
 					})
 					
 					return
-				end
-				if FFlagAppChatPerfTrackingModule then
+				else
 					AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.ChatConversationTTI, { conversationId = ConversationId })
-				end
-				UseCallbackResult4(ConversationId):andThen(function(Result)
-					-- upvalues: LoggerModule (upval), ConversationId (copy), Callback (upval), UseCallbackResult1 (upval), FFlagAppChatRefreshHistoryOnPush (upval), UseDispatchResultResult (copy)
-					LoggerModule:info("Successfully fetched conversation details for conversationId {} for external navigation", ConversationId)
-					Callback(UseCallbackResult1(ConversationId))
-					
-					if FFlagAppChatRefreshHistoryOnPush and UseDispatchResultResult and Result then
-						UseDispatchResultResult()
-					end
-				end):catch(function(Err)
-					-- upvalues: LoggerModule (upval), FFlagAppChatPerfTrackingModule (upval), AppChatPerfTrackerModule (upval), ConversationId (copy)
-					LoggerModule:warning("Error in fetchLatestConversationDetails request before navigate to conversation. error: {}", (tostring(Err)))
-					
-					if FFlagAppChatPerfTrackingModule then
+					UseCallbackResult4(ConversationId):andThen(function(Result)
+						-- upvalues: LoggerModule (upval), ConversationId (copy), Callback (upval), UseCallbackResult1 (upval), FFlagAppChatRefreshHistoryOnPush (upval), UseDispatchResultResult (copy)
+						LoggerModule:info("Successfully fetched conversation details for conversationId {} for external navigation", ConversationId)
+						Callback(UseCallbackResult1(ConversationId))
+						
+						if FFlagAppChatRefreshHistoryOnPush and UseDispatchResultResult and Result then
+							UseDispatchResultResult()
+						end
+					end):catch(function(Err)
+						-- upvalues: LoggerModule (upval), AppChatPerfTrackerModule (upval), ConversationId (copy)
+						LoggerModule:warning("Error in fetchLatestConversationDetails request before navigate to conversation. error: {}", (tostring(Err)))
 						AppChatPerfTrackerModule.cancel(AppChatPerfTrackerModule.Events.ChatConversationTTI, { conversationId = ConversationId })
-					end
-				end)
-				
-				return
+					end)
+					
+					return
+				end
 			else
 				local UserId = p2 and p2.userId
 				
 				if UserId then
 					spawn(function()
-						-- upvalues: UseCallbackResult3 (upval), UserId (copy), FFlagAppChatPerfTrackingModule (upval), AppChatPerfTrackerModule (upval), LoggerModule (upval), FFlagAppChatShowOSAOnPageEntry (upval), NavigateWithOsaGateModule (upval), UseDispatchResult (upval), Callback (upval), UseCallbackResult1 (upval)
+						-- upvalues: UseCallbackResult3 (upval), UserId (copy), AppChatPerfTrackerModule (upval), LoggerModule (upval), FFlagAppChatShowOSAOnPageEntry (upval), NavigateWithOsaGateModule (upval), UseDispatchResult (upval), Callback (upval), UseCallbackResult1 (upval)
 						UseCallbackResult3(UserId):andThen(function(Result)
-							-- upvalues: FFlagAppChatPerfTrackingModule (upval), AppChatPerfTrackerModule (upval), LoggerModule (upval), UserId (upval), FFlagAppChatShowOSAOnPageEntry (upval), NavigateWithOsaGateModule (upval), UseDispatchResult (upval), Callback (upval), UseCallbackResult1 (upval)
-							if FFlagAppChatPerfTrackingModule then
-								AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.ChatConversationTTI, { conversationId = Result.id })
-							end
+							-- upvalues: AppChatPerfTrackerModule (upval), LoggerModule (upval), UserId (upval), FFlagAppChatShowOSAOnPageEntry (upval), NavigateWithOsaGateModule (upval), UseDispatchResult (upval), Callback (upval), UseCallbackResult1 (upval)
+							AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.ChatConversationTTI, { conversationId = Result.id })
 							LoggerModule:info("Successfully fetched conversation details for userId {} for external navigation", UserId)
 							
 							if FFlagAppChatShowOSAOnPageEntry then
@@ -606,21 +586,19 @@ function AppChatEntryPoint(p1)
 			}) else nil
 		})
 	})
-	
-	if FFlagAppChatPerfTrackingModule then
-		UseEffectFunction(function()
-			-- upvalues: AppChatPerfTrackerModule (upval), JoinResult (copy), UseSignalStateResult (copy), UseSelectorResult2 (copy)
-			AppChatPerfTrackerModule.setSharedContext({
-				placement = JoinResult.chatPlacement,
-				entryPoint = UseSignalStateResult,
-				hasActiveParty = UseSelectorResult2 ~= nil
-			})
-		end, {
-			JoinResult.chatPlacement,
-			UseSignalStateResult,
-			UseSelectorResult2
+	UseEffectFunction(function()
+		-- upvalues: AppChatPerfTrackerModule (upval), JoinResult (copy), UseSignalStateResult (copy), UseSelectorResult2 (copy)
+		AppChatPerfTrackerModule.setSharedContext({
+			placement = JoinResult.chatPlacement,
+			entryPoint = UseSignalStateResult,
+			hasActiveParty = UseSelectorResult2 ~= nil
 		})
-	end
+	end, {
+		JoinResult.chatPlacement,
+		UseSignalStateResult,
+		UseSelectorResult2
+	})
+	
 	return ReactModule.createElement(RoactChatAnalyticsProviderModule, { entryPoint = UseSignalStateResult }, { Element1 })
 end
 

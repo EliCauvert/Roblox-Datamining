@@ -1,5 +1,6 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local MusicPickerModule = require(Parent.MusicPicker)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -14,8 +15,8 @@ local _ = require(MomentsCreation.Types.Music)
 local _ = require(Parent.MomentsTypes)
 local FireAnalyticsEventModule = require(MomentsCreation.Analytics.fireAnalyticsEvent)
 local MakeCreationEventFieldsModule = require(MomentsCreation.Analytics.makeCreationEventFields)
-local FFlagMomentsCreationMusicPickerTabsModule = require(MomentsCreation.Flags.FFlagMomentsCreationMusicPickerTabs)
-local FFlagMomentsAudioSaveButton = MomentsCommonModule.Flags.FFlagMomentsAudioSaveButton
+local FFlagMomentsCreationMusicPickerTabs = SharedFlagsModule.FFlagMomentsCreationMusicPickerTabs
+local FFlagMomentsAudioSaveButton = SharedFlagsModule.FFlagMomentsAudioSaveButton
 local EventNames = MomentsCommonModule.Analytics.EventNames
 local SessionManager = MomentsCommonModule.Analytics.SessionManager
 local FunnelEventNames = MomentsCommonModule.Analytics.FunnelEventNames
@@ -108,7 +109,7 @@ local _ = function()
 end
 
 return function(p1)
-	-- upvalues: UseCreationFlowStringsModule (copy), GetMusicStoreModule (copy), UseDeviceInsetsFunction (copy), useStoreContent (copy), UseMemoFunction (copy), BuilderIconsModule (copy), UseStateFunction (copy), UseEffectFunction (copy), SignalsModule (copy), UseAudioPlaybackModule (copy), UseCallbackFunction (copy), MakeCreationEventFieldsModule (copy), FFlagMomentsAvatarTelemetryParity (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), EventNames (copy), FFlagMomentsAudioSaveButton (copy), ReactModule (copy), MusicEditorModule (copy), MusicPickerContext (copy), MusicPicker (copy), FFlagMomentsCreationMusicPickerTabsModule (copy)
+	-- upvalues: UseCreationFlowStringsModule (copy), GetMusicStoreModule (copy), UseDeviceInsetsFunction (copy), useStoreContent (copy), UseMemoFunction (copy), BuilderIconsModule (copy), UseStateFunction (copy), UseEffectFunction (copy), SignalsModule (copy), UseAudioPlaybackModule (copy), UseCallbackFunction (copy), MakeCreationEventFieldsModule (copy), FFlagMomentsAvatarTelemetryParity (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), EventNames (copy), FFlagMomentsAudioSaveButton (copy), ReactModule (copy), MusicEditorModule (copy), MusicPickerContext (copy), MusicPicker (copy), FFlagMomentsCreationMusicPickerTabs (copy)
 	local Controller = p1.controller
 	local Playback = Controller.preview.playback
 	local UseCreationFlowStringsModuleResult = UseCreationFlowStringsModule()
@@ -297,7 +298,7 @@ return function(p1)
 			source = "moments",
 			titleText = UseCreationFlowStringsModuleResult.EditingCtaMusic,
 			searchPlaceholder = UseCreationFlowStringsModuleResult.GeneralSearchPlaceholder,
-			showTabs = FFlagMomentsCreationMusicPickerTabsModule and FFlagMomentsAudioSaveButton,
+			showTabs = FFlagMomentsCreationMusicPickerTabs and FFlagMomentsAudioSaveButton,
 			tabs = UseMemoResult1,
 			searchContent = UseStoreContentResult,
 			onQueryChanged = UseCallbackResult7,

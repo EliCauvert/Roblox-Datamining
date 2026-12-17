@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("AvatarWorkshopBuildPage", false)
+﻿return game:DefineFastFlag("AvatarWorkshopBuildPage3", false)

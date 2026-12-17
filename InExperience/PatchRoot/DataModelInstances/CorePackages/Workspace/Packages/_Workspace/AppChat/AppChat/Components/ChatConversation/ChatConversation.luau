@@ -29,7 +29,6 @@ local KeyboardOffsetEventHandlerModule = require(script.Parent.KeyboardOffsetEve
 local GlobalLongPressSignalModule = require(script.Parent.Utils.GlobalLongPressSignal)
 local GetChatInputBarDiameterModule = require(script.Parent.Utils.getChatInputBarDiameter)
 local ScrollToLatestButtonModule = require(script.Parent.ScrollToLatest.ScrollToLatestButton)
-local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
 local FFlagAppChatScrollToLatestModule = require(AppChat.Flags.FFlagAppChatScrollToLatest)
 local FFlagAppChatScrollToLatestMotionModule = require(AppChat.Flags.FFlagAppChatScrollToLatestMotion)
 local GetReplyingToStoreModule = require(AppChat.Stores.GetReplyingToStore)
@@ -46,8 +45,6 @@ local ChatConversationTelemetryEventsModule = require(script.Parent.ChatConversa
 local ChatConversationTelemetryLayerModule = require(AppChat.Telemetry.Layers.ChatConversationTelemetryLayer)
 local AppChatNewChatInputBarIxpEnabled = game:DefineFastFlag("AppChatNewChatInputBarIxpEnabled", false)
 local AppChatNewChatInputBarIxpLayer = game:DefineFastString("AppChatNewChatInputBarIxpLayer", "")
-local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
-local FFlagAppChatMessageTTIMilestonesModule = require(AppChat.Flags.FFlagAppChatMessageTTIMilestones)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local ConversationTopModalContainerModule = require(script.Parent.ConversationTopModalContainer)
 local ConversationBottomModalContainerModule = require(script.Parent.ConversationModal.ConversationBottomModalContainer)
@@ -101,7 +98,7 @@ ChatConversation.defaultProps = {
 }
 
 function ChatConversation.init(p1)
-	-- upvalues: RoactModule (copy), FFlagAppChatEnableReactions (copy), UserInputService (copy), MemoizeFunction (copy), NewResult (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatMessageTTIMilestonesModule (copy), AppChatPerfTrackerModule (copy), StatusCodes (copy), SendMessageErrorModule (copy), ChatConversationTelemetryEventsModule (copy), _DateTime (copy), ConversationExitTypeModule (copy), GetReplyingToStoreModule (copy), GlobalLongPressSignalModule (copy), FocusNavigationService (copy), CoreGui (copy)
+	-- upvalues: RoactModule (copy), FFlagAppChatEnableReactions (copy), UserInputService (copy), MemoizeFunction (copy), NewResult (copy), AppChatPerfTrackerModule (copy), StatusCodes (copy), SendMessageErrorModule (copy), ChatConversationTelemetryEventsModule (copy), _DateTime (copy), ConversationExitTypeModule (copy), GetReplyingToStoreModule (copy), GlobalLongPressSignalModule (copy), FocusNavigationService (copy), CoreGui (copy)
 	p1.state = {
 		inputBarHeight = 0,
 		keyboardOffset = 0,
@@ -223,9 +220,9 @@ function ChatConversation.init(p1)
 	end
 	
 	p1.onSendChat = MemoizeFunction(function(Callback1, p2, Callback3, p3, p4, Callback, Callback2, p5)
-		-- upvalues: NewResult (upval), FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), AppChatPerfTrackerModule (upval), p1 (copy), StatusCodes (upval), SendMessageErrorModule (upval), ChatConversationTelemetryEventsModule (upval), _DateTime (upval)
+		-- upvalues: NewResult (upval), AppChatPerfTrackerModule (upval), p1 (copy), StatusCodes (upval), SendMessageErrorModule (upval), ChatConversationTelemetryEventsModule (upval), _DateTime (upval)
 		return function(p6)
-			-- upvalues: p4 (copy), NewResult (upval), p2 (ref), Callback (copy), p3 (copy), Callback2 (copy), FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), AppChatPerfTrackerModule (upval), p1 (upval), Callback1 (copy), StatusCodes (upval), Callback3 (copy), SendMessageErrorModule (upval), p5 (copy), ChatConversationTelemetryEventsModule (upval), _DateTime (upval)
+			-- upvalues: p4 (copy), NewResult (upval), p2 (ref), Callback (copy), p3 (copy), Callback2 (copy), AppChatPerfTrackerModule (upval), p1 (upval), Callback1 (copy), StatusCodes (upval), Callback3 (copy), SendMessageErrorModule (upval), p5 (copy), ChatConversationTelemetryEventsModule (upval), _DateTime (upval)
 			if p4 and p4.source == "friends" then
 				NewResult:info("Creating a conversation for friend conversation {} via onSendChat", p2)
 				local v1, v2 = Callback(p2, p3):await()
@@ -240,15 +237,7 @@ function ChatConversation.init(p1)
 				Callback2(v2.id)
 			end
 			NewResult:info("Sending message '{}' to conversationId {} via onSendChat", p6, p2)
-			
-			if FFlagAppChatPerfTrackingModule then
-				if FFlagAppChatMessageTTIMilestonesModule then
-					AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.MessageSendTTI, { conversationId = tostring(p2) })
-				else
-					AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.MessageSendToPendingRender, { conversationId = tostring(p2) })
-					AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.MessageSendToFinalRender, { conversationId = tostring(p2) })
-				end
-			end
+			AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.MessageSendTTI, { conversationId = tostring(p2) })
 			local CallbackResult = Callback1(p2, p6, if p1.props.replyingToMessageId then { id = p1.props.replyingToMessageId } else nil)
 			
 			if CallbackResult then
@@ -344,18 +333,16 @@ function ChatConversation.init(p1)
 		return p1.props.moreMenuEnabled
 	end
 	
-	p1.reportInputBarReady = if FFlagAppChatPerfTrackingModule then function(p2: number)
+	function p1.reportInputBarReady(InputBarHeight: number)
 		-- upvalues: p1 (copy)
-		if p1.props.onChatInputBarReady and p1.props.shouldShowChatInputBar and p2 > 0 then
+		if p1.props.onChatInputBarReady and p1.props.shouldShowChatInputBar and InputBarHeight > 0 then
 			p1.props.onChatInputBarReady()
 		end
-	end else nil
+	end
 	
 	function p1.onHeightChanged(Frame: Frame)
-		-- upvalues: FFlagAppChatPerfTrackingModule (upval), p1 (copy)
-		if FFlagAppChatPerfTrackingModule then
-			p1.reportInputBarReady(Frame.AbsoluteSize.Y)
-		end
+		-- upvalues: p1 (copy)
+		p1.reportInputBarReady(Frame.AbsoluteSize.Y)
 		p1:setState(function(p2, _)
 			-- upvalues: Frame (copy)
 			return if Frame.AbsoluteSize.Y == p2.inputBarHeight then {} else { inputBarHeight = Frame.AbsoluteSize.Y }
@@ -420,11 +407,11 @@ function ChatConversation.init(p1)
 end
 
 function ChatConversation.didMount(p1)
-	-- upvalues: FFlagAppChatConsoleFocusFixesModule (copy), FocusBehaviorsModule (copy), AppChatNewChatInputBarIxpEnabled (copy), IXPService (copy), AppChatNewChatInputBarIxpLayer (copy), FFlagAppChatEnableReactions (copy), GetEmojiSetsStoreModule (copy)
+	-- upvalues: FocusBehaviorsModule (copy), AppChatNewChatInputBarIxpEnabled (copy), IXPService (copy), AppChatNewChatInputBarIxpLayer (copy), FFlagAppChatEnableReactions (copy), GetEmojiSetsStoreModule (copy)
 	p1.isMounted = true
 	p1.markAsRead(p1.props.markConversationAsRead, p1.props.conversationId)()
 	local Value = p1.inputBarRef:getValue()
-	p1.focusNavigationService:registerFocusBehavior(p1.conversationViewRef:getValue(), if FFlagAppChatConsoleFocusFixesModule then FocusBehaviorsModule.default(Value) else FocusBehaviorsModule.mostRecentOrDefault(Value))
+	p1.focusNavigationService:registerFocusBehavior(p1.conversationViewRef:getValue(), FocusBehaviorsModule.default(Value))
 	
 	if not p1.props.wideMode and p1.focusNavigationService.focusedGuiObject:getValue() ~= nil then
 		p1.focusNavigationService:focusGuiObject(Value)
@@ -449,13 +436,13 @@ function ChatConversation.willUpdate(p1, p2, _)
 end
 
 function ChatConversation.didUpdate(p1, DefaultProps)
-	-- upvalues: FFlagAppChatConsoleFocusFixesModule (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatScrollToLatestModule (copy), RoactModule (copy), FFlagAppChatEnableReactions (copy), GetEmojiSetsStoreModule (copy), GetMessageReactionsSheetStoreModule (copy)
+	-- upvalues: FFlagAppChatScrollToLatestModule (copy), RoactModule (copy), FFlagAppChatEnableReactions (copy), GetEmojiSetsStoreModule (copy), GetMessageReactionsSheetStoreModule (copy)
 	if p1.props.wideMode and p1.props.navigation.getParam("navigatedWithFocus") then
 		local Value = p1.inputBarRef:getValue()
 		p1.props.navigation.setParams({ navigatedWithFocus = false })
 		p1.focusNavigationService:focusGuiObject(Value)
 	end
-	if FFlagAppChatConsoleFocusFixesModule and DefaultProps.conversationId == p1.props.conversationId then
+	if DefaultProps.conversationId == p1.props.conversationId then
 		local ReplyingToMessageId = DefaultProps.replyingToMessageId
 		local ReplyingToMessageId1 = p1.props.replyingToMessageId
 		
@@ -468,9 +455,8 @@ function ChatConversation.didUpdate(p1, DefaultProps)
 		end
 	end
 	if DefaultProps.conversationId ~= p1.props.conversationId then
-		if FFlagAppChatPerfTrackingModule then
-			p1.reportInputBarReady(p1.state.inputBarHeight)
-		end
+		p1.reportInputBarReady(p1.state.inputBarHeight)
+		
 		if p1.inputBoxRef:getValue() then
 			p1.inputBoxRef:getValue().Text = ""
 			p1.inputBoxRef:getValue():ReleaseFocus()
@@ -491,7 +477,7 @@ function ChatConversation.didUpdate(p1, DefaultProps)
 			GetMessageReactionsSheetStoreModule(false).closeSheet()
 		end
 	end
-	if FFlagAppChatPerfTrackingModule and DefaultProps.shouldShowChatInputBar ~= p1.props.shouldShowChatInputBar then
+	if DefaultProps.shouldShowChatInputBar ~= p1.props.shouldShowChatInputBar then
 		p1.reportInputBarReady(p1.state.inputBarHeight)
 	end
 end

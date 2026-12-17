@@ -46,7 +46,7 @@ return {
 		for _, item in p2.items do
 			local DataResult = if item.item_type == EnumsModule.ItemTypes.Bundle then MarketplaceBundleStore.getMarketplaceBundleInfo(item.item_id).data(false) else MarketplaceAssetStore.getMarketplaceAssetInfo(item.item_id).data(false)
 			
-			if not DataResult or not DataResult.name then
+			if not DataResult or not DataResult.name or not DataResult.itemRestrictions then
 				table.insert(Items, { id = tonumber(item.item_id), itemType = item.item_type })
 			end
 		end

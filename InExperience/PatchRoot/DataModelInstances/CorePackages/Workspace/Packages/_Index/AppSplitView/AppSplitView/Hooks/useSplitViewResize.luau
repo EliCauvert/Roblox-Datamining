@@ -87,10 +87,14 @@ return function(Current)
 			return UseBindingResult1:map(UseResult2)
 		end, { UseResult2 }),
 		onSupportAbsoluteSizeChanged = ReactModule.useCallback(function(Frame)
-			-- upvalues: UseRefResult (copy), UseBindingResult2_1 (copy)
-			local X = Frame.AbsoluteSize.X
-			UseRefResult.current = X
-			UseBindingResult2_1(X)
+			-- upvalues: FFlagSplitPaneKeepRootStackMounted (upval), UseRefResult1 (copy), UseRefResult (copy), UseBindingResult2_1 (copy)
+			if not FFlagSplitPaneKeepRootStackMounted or UseRefResult1.current.supportWidth ~= 0 then
+				local X = Frame.AbsoluteSize.X
+				UseRefResult.current = X
+				UseBindingResult2_1(X)
+				
+				return
+			end
 		end, {}),
 		onResizerDrag = ReactModule.useCallback(function(p1)
 			-- upvalues: UseStateResult2 (copy), UseRefResult1 (copy), EnumsModule (upval), UseBindingResult2 (copy), UseRefResult (copy)

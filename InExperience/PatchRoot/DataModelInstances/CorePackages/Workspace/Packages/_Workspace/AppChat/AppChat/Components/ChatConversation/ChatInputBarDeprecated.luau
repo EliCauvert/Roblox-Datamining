@@ -28,7 +28,6 @@ local GetAppFeaturePoliciesFunction = require(Parent.UniversalAppPolicy).getAppF
 local IsVRAppBuildFunction = require(Parent.AppCommonLib).IsVRAppBuild
 local GetFIntAppChatBehaviorCollectionEnabledPercentageModule = require(AppChat.Flags.getFIntAppChatBehaviorCollectionEnabledPercentage)
 local FFlagAppChatOnConsoles = require(Parent.SharedFlags).FFlagAppChatOnConsoles
-local AppChatUseTextBoxTextOnSend = game:DefineFastFlag("AppChatUseTextBoxTextOnSend", false)
 local ChatInputBarDeprecated = RoactModule.PureComponent:extend("ChatInputBarDeprecated")
 local KeystrokeEventModule = require(AppChat.Analytics.KeystrokeEvent)
 ChatInputBarDeprecated.defaultProps = {
@@ -57,7 +56,7 @@ ChatInputBarDeprecated.defaultProps = {
 }
 
 function ChatInputBarDeprecated.init(p1)
-	-- upvalues: RoactModule (copy), UserInputService (copy), GetTextSizeFunction (copy), ChatInputBar (copy), GetAppFeaturePoliciesFunction (copy), GetFIntAppChatBehaviorCollectionEnabledPercentageModule (copy), Players (copy), IsMessageValidModule (copy), IsKeyCodePressedModule (copy), AppChatUseTextBoxTextOnSend (copy), Text (copy), SendButtonClickActionResultModule (copy), FFlagAppChatOnConsoles (copy), IsTenFootInterfaceFunction (copy)
+	-- upvalues: RoactModule (copy), UserInputService (copy), GetTextSizeFunction (copy), ChatInputBar (copy), GetAppFeaturePoliciesFunction (copy), GetFIntAppChatBehaviorCollectionEnabledPercentageModule (copy), Players (copy), IsMessageValidModule (copy), IsKeyCodePressedModule (copy), Text (copy), SendButtonClickActionResultModule (copy), FFlagAppChatOnConsoles (copy), IsTenFootInterfaceFunction (copy)
 	p1.isMounted = false
 	p1.state = {
 		showSendChat = false,
@@ -156,9 +155,9 @@ function ChatInputBarDeprecated.init(p1)
 	end
 	
 	function p1.onSendActivated()
-		-- upvalues: AppChatUseTextBoxTextOnSend (upval), p1 (copy), IsMessageValidModule (upval), Text (upval), SendButtonClickActionResultModule (upval), FFlagAppChatOnConsoles (upval), IsTenFootInterfaceFunction (upval)
-		local Text1 = if AppChatUseTextBoxTextOnSend then if p1.inputBoxRef.current then p1.inputBoxRef.current.Text else "" else p1.state.inputText
-		local IsMessageValidModule1 = if AppChatUseTextBoxTextOnSend then Text1 and IsMessageValidModule(Text1, p1.props.maxCharacterLength) else p1.state.showSendChat
+		-- upvalues: p1 (copy), IsMessageValidModule (upval), Text (upval), SendButtonClickActionResultModule (upval), FFlagAppChatOnConsoles (upval), IsTenFootInterfaceFunction (upval)
+		local Text1 = if p1.inputBoxRef.current then p1.inputBoxRef.current.Text else ""
+		local IsMessageValidModule1 = Text1 and IsMessageValidModule(Text1, p1.props.maxCharacterLength)
 		local TrimResult = Text.Trim(Text1)
 		local None = SendButtonClickActionResultModule.None
 		

@@ -2066,6 +2066,7 @@ Feature.Avatar.Title.SelectSet,Set seç
 Feature.Avatar.Title.SingleDeleteOutfit,"""{outfitName}"" silinsin mi?"
 Feature.Avatar.Title.TrendingItemWidget,Popüler Öğeler
 Feature.Avatar.Title.TrendingLooksWidget,Popüler Tarzlar
+Feature.Avatar.Title.TrendingSearchWidget,Bu Haftanın Hissiyatı
 Feature.Avatar.Title.UnsavedChanges,Kaydedilmemiş Değişiklikler
 Feature.Avatar.Title.UpdateMakeupLook,Bu görünüm güncellensin mi?
 Feature.Avatar.Title.YourTryOns,Üstünde Denediklerin
@@ -2186,6 +2187,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,En sonuncuyu yayınla
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,Yeniden Başlat
 Feature.Build.Action.QueueSendNow,Şimdi gönder
 Feature.Build.Action.Reject,Reddet
 Feature.Build.Action.Restore,Geri Yükle
@@ -2649,7 +2651,11 @@ Feature.Build.Message.FilesTrunatedSingular,1 dosya ekledik. Geri kalanını bir
 Feature.Build.Message.FilesTruncated,{count} dosya ekledik. Geri kalanını bir sonraki mesajında ekle.
 Feature.Build.Message.FinishedTitle,{TITLE} tamamlandı
 Feature.Build.Message.FriendsLoadFailed,Arkadaşlar yüklenemedi. Tekrar dene.
+Feature.Build.Message.FtuxHintArtStyle,Nasıl görünmeli?
+Feature.Build.Message.FtuxHintCoreLoop,Oyuncular ne yapıyor?
+Feature.Build.Message.FtuxHintGenre,Ne tür bir oyun yapmak istiyorsun?
 Feature.Build.Message.FtuxHintSend,Daha fazla ayrıntı ekle veya hazır olduğunda gönder.
+Feature.Build.Message.FtuxHintWorld,Nerede geçiyor?
 Feature.Build.Message.GameNotCreated,Oyunun oluşturulmadı. Tekrar dene.
 Feature.Build.Message.GamePublishFailed,Oyunun yayınlanamadı. Tekrar dene.
 Feature.Build.Message.GameShared,Oyun paylaşıldı
@@ -3660,7 +3666,6 @@ Feature.Friends.Label.ConnectedOneYear,1 yıldır arkadaşlar
 Feature.Friends.Label.ConnectionRequest,Arkadaşlık isteği
 Feature.Friends.Label.ContactsCaption,"Senin ve arkadaşlarının birbirinizi Roblox'ta bulmanıza yardımcı olmak için Roblox, rehberini düzenli olarak senkronize eder ve hangi kullanıcılarla eşleştiğini kaydeder. Bunu hesap ayarlarından istediğin zaman değiştirebilirsin."
 Feature.Friends.Label.FewestInteractions,En Az Etkileşim
-Feature.Friends.Label.FindFriendsHintBody,Hâlihazırda tanıdığın arkadaşlarınla bağlantı kur veya yeni arkadaşlar keşfet.
 Feature.Friends.Label.Followed,Takip Edilen
 Feature.Friends.Label.Follower,Takipçi
 Feature.Friends.Label.Followers,Takipçiler
@@ -3749,6 +3754,8 @@ Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} artık güvenilir
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Güvenilir arkadaş kaldırıldı
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Güvenilir arkadaş olma talebi gönderildi
 Feature.FriendsActivityFeed.Label.ViewRecentActivity,Son Etkinlikleri Görüntüle
+Feature.FriendsCalling.Label.SomethingWentWrong,
+Feature.FriendsCalling.Label.YourCallEnded,Aramanız sona erdi
 Feature.FriendsMenu.Label.SelectedFriendsCount,{numerator}/{denominator} arkadaş seçildi
 Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,{selectedCount} arkadaş seçildi
 Feature.GameBadges.Label.Experience,
@@ -4427,6 +4434,7 @@ Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} hen�
 Feature.PrivateServers.Description.AnyFriendCanJoin,"Arkadaşların davet edilmeden de istedikleri zaman katılabilir. Bunun işleyişi, sunucu ayarlarındaki ""İzin verilen arkadaşlar"" ile aynıdır."
 Feature.PrivateServers.Description.FriendsAllowed,Arkadaş listendeki herkes davet edilmeden katılabilir
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Özel sunucu satın alma işlemleri Studio'da desteklenmiyor.
+Feature.PrivateServers.Description.PurchaseRenewalTerms,"""{ctaText}"" düğmesine tıklayarak {linkStart}Kullanım Koşulları{linkEnd}'nı kabul etmiş olursun. Her ay senden otomatik olarak ücret alınır ve dilediğin zaman iptal edebilirsin."
 Feature.PrivateServers.Description.VipServersNotSupported,"Bu oyun, özel sunucuları desteklemiyor."
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Özel Sunucuyu Yapılandır
 Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,{player} özel sunucuna eklensin mi?
@@ -4514,6 +4522,10 @@ Feature.Profile.Label.AgedUpDisplayNameModalCaption,"Adın yalnızca 7 günde bi
 "
 Feature.Profile.Label.AgedUpDisplayNameTooShort,Ad en az 3 karakterden oluşmalı.
 Feature.Profile.Label.Cancel,
+Feature.Profile.Label.CommunityFollowerCountPlural,{count} Takipçi
+Feature.Profile.Label.CommunityFollowerCountSingular,
+Feature.Profile.Label.CommunityMemberCountPlural,{count} Üye
+Feature.Profile.Label.CommunityMemberCountSingular,
 Feature.Profile.Label.CustomName,Özel Ad
 Feature.Profile.Label.CustomizeName,Adı özelleştir
 Feature.Profile.Label.CustomizeNamePlaceholder,
@@ -4590,7 +4602,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,Vurgula modunu kullanarak raporla
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,Hata: Maksimum 5 daire
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,"Deneyimin tamamını raporlamak için ""Sonraki"" seçeneğini kullanabilirsin."
+Feature.ReportAbuse.Label.CantSelectSubtitle,"Deneyimin tamamını raporlamak için ""Devam"" seçeneğini kullanabilirsin."
 Feature.ReportAbuse.Label.CantSelectTitle,Seçim/vurgulama yapamıyor musun?
 Feature.ReportAbuse.Label.CategoryBullyingV2,"Zorbalık, Taciz, Ayrımcılık"
 Feature.ReportAbuse.Label.CategoryContent,"Uygunsuz İçerik - Dünya, Görüntü, Model"
@@ -4959,7 +4971,6 @@ Feature.SocialShare.Label.Copied,Kopyalandı
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,Tanıdığın kişilerle paylaşmak için bağlantıyı kopyala
 Feature.SocialShare.Label.ShareServerLink,Davet Bağlantısını Paylaş
 Feature.SocialShare.ShareWithPeopleYouKnow,Tanıdığın kişilerle paylaş
-Feature.SocialTab.Label.AddFriendHintBody,Roblox'u eğlenceli kılan şey arkadaşlardır!
 Feature.SocialTab.Label.CreateAndExploreGroups,Topluluklar oluştur ve keşfet
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,
@@ -5170,8 +5181,8 @@ Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Daha fazla etkin ücrets
 Feature.VerificationUpsell.Action.AddPhone,Telefon Ekle
 Feature.VerificationUpsell.Action.AddPhoneNumber,Telefon numarası ekle
 Feature.VerificationUpsell.Action.AddPhoneVoice,Sesli Sohbet için Telefon ekle
-Feature.VerificationUpsell.Action.ChangePhoneNumber,Telefon Numarasını Değiştir
-Feature.VerificationUpsell.Action.CodeResent,Kod Gönderildi
+Feature.VerificationUpsell.Action.ChangePhoneNumber,Telefon numarasını değiştir
+Feature.VerificationUpsell.Action.CodeResent,Kod gönderildi
 Feature.VerificationUpsell.Action.ConfirmLeave,Ayrılmayı onayla
 Feature.VerificationUpsell.Action.Continue,
 Feature.VerificationUpsell.Action.DontLeave,
@@ -5184,7 +5195,7 @@ Feature.VerificationUpsell.Action.NotNow.2,
 Feature.VerificationUpsell.Action.Ok,
 Feature.VerificationUpsell.Action.Privacy,
 Feature.VerificationUpsell.Action.PrivacyPolicy,
-Feature.VerificationUpsell.Action.ResendCode,Kodu Tekrar Gönder
+Feature.VerificationUpsell.Action.ResendCode,Kodu tekrar gönder
 Feature.VerificationUpsell.Action.ReturnWithVoice,Sesli Sohbet etkin şekilde dön
 Feature.VerificationUpsell.Action.SMSTerms,SMS Koşulları
 Feature.VerificationUpsell.Action.TermsOfUse,
@@ -5207,7 +5218,7 @@ Feature.VerificationUpsell.Heading.DontLoseAccess,Hesabına erişimi kaybetme
 Feature.VerificationUpsell.Heading.PhoneNumberVerified,Telefon numarası doğrulandı!
 Feature.VerificationUpsell.Heading.TryVoiceChat,Sesli sohbeti dene
 Feature.VerificationUpsell.Heading.UnlockVoiceChat,Sesli Sohbetin Kilidini Aç
-Feature.VerificationUpsell.Heading.VerificationCode,Doğrulama Kodu
+Feature.VerificationUpsell.Heading.VerificationCode,Doğrulama kodu
 Feature.VerificationUpsell.Heading.VerifiedSuccessfully.V2,Başarıyla doğrulandı!
 Feature.VerificationUpsell.Heading.VerifyYourPhone,Telefonunu Doğrula
 Feature.VerificationUpsell.Heading.VoiceChatEnabledMobile,Sesli Sohbet etkinleştirildi! Şimdi bir deneyimde dene.
@@ -5483,7 +5494,7 @@ InGame.ConnectionError.Action.Continue,
 InGame.ConnectionError.Action.JoinNewServer,Yeni sunucuya katıl
 InGame.ConnectionError.Action.JoinTheLine,Sıraya katıl
 InGame.ConnectionError.Action.Ok,
-InGame.ConnectionError.Action.Restart,Yeniden Başlat
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Action.ViewCollaborators,İş birlikçileri görüntüle
 InGame.ConnectionError.AndroidAnticheatKick,Roblox eksik veya bozuk dosyalar olduğunu tespit etti. Lütfen Roblox uygulamasını kaldırıp resmî bir uygulama mağazasından yeniden yükle.
 InGame.ConnectionError.AndroidEmulatorKick,Dünya düzenleme erişimi olmayan hesaplar için emülatörlere izin vermiyoruz. Bir emülatör kullanmıyorsan bunu bize bildirmek için bu hata koduyla müşteri desteğine ulaş.

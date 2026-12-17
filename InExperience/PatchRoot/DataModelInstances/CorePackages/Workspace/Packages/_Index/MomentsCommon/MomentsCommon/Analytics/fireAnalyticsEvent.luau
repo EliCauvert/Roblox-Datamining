@@ -1,5 +1,6 @@
 ﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local CryoModule = require(Parent.Cryo)
 local SocialLuaAnalyticsModule = require(Parent.SocialLuaAnalytics)
 local EventNamesModule = require(MomentsCommon.Analytics.EventNames)
@@ -9,7 +10,6 @@ local FunnelEventActionListModule = require(MomentsCommon.Analytics.FunnelEventA
 local FunnelEventNamesModule = require(MomentsCommon.Analytics.FunnelEventNames)
 local SessionManagerModule = require(MomentsCommon.Analytics.SessionManager)
 local FireFunnelAnalyticsEventModule = require(MomentsCommon.Analytics.fireFunnelAnalyticsEvent)
-local GetFFlagMomentsCreationSaveDraftModule = require(MomentsCommon.Flags.GetFFlagMomentsCreationSaveDraft)
 local FFlagMomentsAvatarTelemetryParity = require(Parent.SharedFlags).FFlagMomentsAvatarTelemetryParity
 local MomentsAnalyticsEvent = SocialLuaAnalyticsModule.Telemetry.new({
 	name = "MomentsAnalyticsEvent",
@@ -34,13 +34,13 @@ local MomentsAnalyticsEvent = SocialLuaAnalyticsModule.Telemetry.new({
 })
 
 return function(EventName, AdditionalInfo, SessionId)
-	-- upvalues: TelemetryEmitterModule (copy), MomentsAnalyticsEvent (copy), FunnelEventActionListModule (copy), FFlagMomentsAvatarTelemetryParity (copy), FunnelEventNamesModule (copy), SessionManagerModule (copy), GetFFlagMomentsCreationSaveDraftModule (copy), EventNamesModule (copy), FireFunnelAnalyticsEventModule (copy)
+	-- upvalues: TelemetryEmitterModule (copy), MomentsAnalyticsEvent (copy), FunnelEventActionListModule (copy), FFlagMomentsAvatarTelemetryParity (copy), FunnelEventNamesModule (copy), SessionManagerModule (copy), SharedFlagsModule (copy), EventNamesModule (copy), FireFunnelAnalyticsEventModule (copy)
 	TelemetryEmitterModule.emit(MomentsAnalyticsEvent, { eventName = EventName, additionalInfo = AdditionalInfo })
 	local FunnelEventActionListModuleEntry = FunnelEventActionListModule[EventName]
 	
 	if FunnelEventActionListModuleEntry ~= nil then
 		for _, value in FunnelEventActionListModuleEntry do
-			if (not FFlagMomentsAvatarTelemetryParity or SessionId == nil or value.funnelType ~= FunnelEventNamesModule.FunnelTypes.CreationFlow or SessionManagerModule.getSessionId(value.funnelType) == SessionId) and (not GetFFlagMomentsCreationSaveDraftModule() or not value.onlyIfSessionOpen or SessionManagerModule.getSessionId(value.funnelType) ~= nil) then
+			if (not FFlagMomentsAvatarTelemetryParity or SessionId == nil or value.funnelType ~= FunnelEventNamesModule.FunnelTypes.CreationFlow or SessionManagerModule.getSessionId(value.funnelType) == SessionId) and (not SharedFlagsModule.FFlagMomentsCreationSaveDraft or not value.onlyIfSessionOpen or SessionManagerModule.getSessionId(value.funnelType) ~= nil) then
 				local SessionId1 = SessionManagerModule.getSessionId(value.funnelType) or SessionManagerModule.startSession(value.funnelType)
 				
 				if value.endSession then

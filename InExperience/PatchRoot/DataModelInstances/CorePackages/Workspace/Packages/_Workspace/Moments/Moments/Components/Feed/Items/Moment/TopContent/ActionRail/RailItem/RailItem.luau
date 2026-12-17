@@ -1,10 +1,11 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local ReactModule = require(Parent.React)
 local ReactUtilsModule = require(Parent.ReactUtils)
 local FoundationModule = require(Parent.Foundation)
 local GetColorStyleWithTransparencyModule = require(Moments.Utils.getColorStyleWithTransparency)
-local FFlagMomentsActionRailSpacingModule = require(Moments.Flags.FFlagMomentsActionRailSpacing)
+local FFlagMomentsActionRailSpacing = SharedFlagsModule.FFlagMomentsActionRailSpacing
 local Icon = FoundationModule.Icon
 local Text = FoundationModule.Text
 local View = FoundationModule.View
@@ -22,7 +23,7 @@ local function formatCount(p1: number, IsCountIsCapped): string
 end
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: ReactUtilsModule (copy), UseTokensFunction (copy), GetColorStyleWithTransparencyModule (copy), FFlagMomentsActionRailSpacingModule (copy), ReactModule (copy), View (copy), Icon (copy), IconSize (copy), Text (copy), formatCount (copy)
+	-- upvalues: ReactUtilsModule (copy), UseTokensFunction (copy), GetColorStyleWithTransparencyModule (copy), FFlagMomentsActionRailSpacing (copy), ReactModule (copy), View (copy), Icon (copy), IconSize (copy), Text (copy), formatCount (copy)
 	local Count = Frame.count
 	local NextOrder = ReactUtilsModule.createNextOrder()
 	local UseTokensResult = UseTokensFunction()
@@ -33,7 +34,7 @@ return ReactModule.memo(function(Frame)
 	
 	return ReactModule.createElement(View, {
 		LayoutOrder = Frame.LayoutOrder,
-		tag = if FFlagMomentsActionRailSpacingModule then "col align-x-center align-y-center gap-small size-1200-1200 auto-xy radius-medium" else "col align-x-center align-y-center gap-xsmall size-1200-1200 radius-medium",
+		tag = if FFlagMomentsActionRailSpacing then "col align-x-center align-y-center gap-small size-1200-1200 auto-xy radius-medium" else "col align-x-center align-y-center gap-xsmall size-1200-1200 radius-medium",
 		isDisabled = Frame.isDisabled,
 		onActivated = Frame.onActivated,
 		ref = Frame.nativeRef,

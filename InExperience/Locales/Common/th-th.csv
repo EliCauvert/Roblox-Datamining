@@ -2093,6 +2093,7 @@ Feature.Avatar.Title.SelectSet,เลือกเซ็ต
 Feature.Avatar.Title.SingleDeleteOutfit,"ลบ ""{outfitName}"" ใช่ไหม?"
 Feature.Avatar.Title.TrendingItemWidget,ไอเท็มที่กำลังนิยม
 Feature.Avatar.Title.TrendingLooksWidget,สไตล์ที่กำลังนิยม
+Feature.Avatar.Title.TrendingSearchWidget,บรรยากาศประจำสัปดาห์นี้
 Feature.Avatar.Title.UnsavedChanges,การเปลี่ยนแปลงที่ยังไม่ได้บันทึก
 Feature.Avatar.Title.UpdateMakeupLook,อัปเดตลุคนี้ใช่ไหม?
 Feature.Avatar.Title.YourTryOns,ไอเท็มที่คุณลองสวม
@@ -2213,6 +2214,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,เผยแพร่เวอร์ชันล่าสุด
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,รีสตาร์ท
 Feature.Build.Action.QueueSendNow,ส่งเลย
 Feature.Build.Action.Reject,ปฏิเสธ
 Feature.Build.Action.Restore,กู้คืน
@@ -2676,7 +2678,11 @@ Feature.Build.Message.FilesTrunatedSingular,เราเพิ่มไว้แ
 Feature.Build.Message.FilesTruncated,เราเพิ่มไว้แล้ว {count} ไฟล์ โปรดเพิ่มไฟล์ที่เหลือในข้อความถัดไป
 Feature.Build.Message.FinishedTitle,{TITLE}เสร็จแล้ว
 Feature.Build.Message.FriendsLoadFailed,ไม่สามารถโหลดเพื่อนได้ โปรดลองอีกครั้ง
+Feature.Build.Message.FtuxHintArtStyle,สไตล์ภาพของเกมควรเป็นอย่างไร?
+Feature.Build.Message.FtuxHintCoreLoop,ผู้เล่นจะได้ทำอะไรบ้าง?
+Feature.Build.Message.FtuxHintGenre,คุณต้องการสร้างสรรค์เกมประเภทไหน?
 Feature.Build.Message.FtuxHintSend,เพิ่มรายละเอียดอีก หรือพร้อมเมื่อไรก็ส่งได้เลย
+Feature.Build.Message.FtuxHintWorld,เกมนี้จะมีฉากอยู่ที่ไหน?
 Feature.Build.Message.GameNotCreated,สร้างเกมของคุณไม่สำเร็จ โปรดลองอีกครั้ง
 Feature.Build.Message.GamePublishFailed,ไม่สามารถเผยแพร่เกมของคุณได้ โปรดลองอีกครั้ง
 Feature.Build.Message.GameShared,แชร์เกมแล้ว
@@ -3687,7 +3693,6 @@ Feature.Friends.Label.ConnectedOneYear,เป็นเพื่อนกัน�
 Feature.Friends.Label.ConnectionRequest,ขอเป็นเพื่อน
 Feature.Friends.Label.ContactsCaption,เพื่อช่วยให้คุณและเพื่อนของคุณสามารถหากันเจอบน Roblox ได้ Roblox จะซิงค์รายชื่อผู้ติดต่อของคุณอย่างสม่ำเสมอ และหากพบผู้ติดต่อของคุณที่ตรงกับผู้ใช้ Roblox ก็จะทำการจัดเก็บไว้ คุณสามารถเปลี่ยนการตั้งค่านี้ได้ทุกเมื่อในการตั้งค่าบัญชี
 Feature.Friends.Label.FewestInteractions,มีการโต้ตอบน้อยที่สุด
-Feature.Friends.Label.FindFriendsHintBody,เชื่อมต่อกับเพื่อนที่คุณรู้จักอยู่แล้วหรือหาเพื่อนใหม่ๆ
 Feature.Friends.Label.Followed,ติดตามแล้ว
 Feature.Friends.Label.Follower,ผู้ติดตาม
 Feature.Friends.Label.Followers,
@@ -3776,6 +3781,8 @@ Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} เป็นเ�
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,ลบเพื่อนที่เชื่อได้แล้ว
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,ส่งคำขอเป็นเพื่อนที่เชื่อได้แล้ว
 Feature.FriendsActivityFeed.Label.ViewRecentActivity,ดูกิจกรรมล่าสุด
+Feature.FriendsCalling.Label.SomethingWentWrong,
+Feature.FriendsCalling.Label.YourCallEnded,การโทรสิ้นสุดแล้ว
 Feature.FriendsMenu.Label.SelectedFriendsCount,เลือกเพื่อนแล้ว {numerator} จาก {denominator} คน
 Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,เลือกเพื่อนแล้ว {selectedCount} คน
 Feature.GameBadges.Label.Experience,
@@ -4454,6 +4461,7 @@ Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,{username} ย�
 Feature.PrivateServers.Description.AnyFriendCanJoin,"เพื่อนทุกคนเข้าร่วมได้ทุกเมื่อโดยไม่ต้องมีคำเชิญ เช่นเดียวกับการเปิด ""อนุญาตให้เพื่อนเข้าร่วม"" ในการตั้งค่าเซิร์ฟเวอร์"
 Feature.PrivateServers.Description.FriendsAllowed,ทุกคนในรายชื่อเพื่อนของคุณสามารถเข้าร่วมได้โดยไม่ต้องมีคำเชิญ
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studio ไม่รองรับการซื้อเซิร์ฟเวอร์ส่วนตัว
+Feature.PrivateServers.Description.PurchaseRenewalTerms,"การคลิก ""{ctaText}"" จะถือว่าคุณยอมรับ{linkStart}ข้อกำหนดการใช้งาน{linkEnd} จะมีการเรียกเก็บเงินจากคุณโดยอัตโนมัติทุกเดือน ซึ่งยกเลิกได้ทุกเมื่อ"
 Feature.PrivateServers.Description.VipServersNotSupported,เกมนี้ไม่รองรับเซิร์ฟเวอร์ส่วนตัว
 Feature.PrivateServers.Heading.ConfigurePrivateServer,กำหนดค่าเซิร์ฟเวอร์ส่วนตัว
 Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,เพิ่ม {player} ในเซิร์ฟเวอร์ส่วนตัวของคุณไหม?
@@ -4541,6 +4549,10 @@ Feature.Profile.Label.AgedUpDisplayNameModalCaption,"คุณสามารถ
 "
 Feature.Profile.Label.AgedUpDisplayNameTooShort,
 Feature.Profile.Label.Cancel,
+Feature.Profile.Label.CommunityFollowerCountPlural,ผู้ติดตาม {count} ราย
+Feature.Profile.Label.CommunityFollowerCountSingular,
+Feature.Profile.Label.CommunityMemberCountPlural,สมาชิก {count} ราย
+Feature.Profile.Label.CommunityMemberCountSingular,
 Feature.Profile.Label.CustomName,ชื่อที่กำหนดเอง
 Feature.Profile.Label.CustomizeName,กำหนดชื่อด้วยตัวเอง
 Feature.Profile.Label.CustomizeNamePlaceholder,
@@ -4617,7 +4629,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,รายงานด้วยการใช้โหมดไฮไลต์
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,ข้อผิดพลาด: สูงสุด 5 วงกลม
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,"เลือก ""ถัดไป"" เพื่อรายงานทั้งประสบการณ์"
+Feature.ReportAbuse.Label.CantSelectSubtitle,"เลือก ""ดำเนินการต่อ"" เพื่อรายงานทั้งประสบการณ์"
 Feature.ReportAbuse.Label.CantSelectTitle,ไม่สามารถไฮไลท์ได้ใช่ไหม?
 Feature.ReportAbuse.Label.CategoryBullyingV2,การกลั่นแกล้ง การล่วงละเมิด การเลือกปฏิบัติ
 Feature.ReportAbuse.Label.CategoryContent,เนื้อหาที่ไม่เหมาะสม - สถานที่ ภาพ โมเดล
@@ -4986,7 +4998,6 @@ Feature.SocialShare.Label.Copied,คัดลอกแล้ว
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,คัดลอกลิงก์เพื่อแชร์กับคนที่คุณรู้จัก
 Feature.SocialShare.Label.ShareServerLink,แชร์ลิงก์คำเชิญ
 Feature.SocialShare.ShareWithPeopleYouKnow,แชร์กับคนที่คุณรู้จัก
-Feature.SocialTab.Label.AddFriendHintBody,เพื่อนทำให้ Roblox สนุกยิ่งขึ้น!
 Feature.SocialTab.Label.CreateAndExploreGroups,สร้างและสำรวจชุมชน
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,
@@ -5510,7 +5521,7 @@ InGame.ConnectionError.Action.Continue,
 InGame.ConnectionError.Action.JoinNewServer,เข้าร่วมเซิร์ฟเวอร์ใหม่
 InGame.ConnectionError.Action.JoinTheLine,เข้าคิว
 InGame.ConnectionError.Action.Ok,
-InGame.ConnectionError.Action.Restart,รีสตาร์ท
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Action.ViewCollaborators,ดูผู้ร่วมงาน
 InGame.ConnectionError.AndroidAnticheatKick,Roblox ได้ตรวจพบไฟล์ที่หายไปหรือเสียหาย โปรดถอนการติดตั้งและติดตั้ง Roblox ใหม่จาก App Store อย่างเป็นทางการ
 InGame.ConnectionError.AndroidEmulatorKick,เราไม่อนุญาตให้บัญชีที่ไม่มีสิทธิเข้าถึงการแก้ไขสถานที่ใช้โปรแกรมจำลอง หากคุณไม่ได้ใช้โปรแกรมจำลอง โปรดติดต่อฝ่ายบริการช่วยเหลือลูกค้าโดยแจ้งรหัสข้อผิดพลาดนี้เพื่อแจ้งให้เราทราบ

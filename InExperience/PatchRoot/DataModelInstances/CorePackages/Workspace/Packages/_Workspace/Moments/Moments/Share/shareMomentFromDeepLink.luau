@@ -1,14 +1,15 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local MomentsTypesModule = require(Parent.MomentsTypes)
 local CopyMomentShareLinkModule = require(script.Parent.copyMomentShareLink)
 local FetchMomentsByIdsModule = require(Moments.Stores.GetMomentsStore.fetchMomentsByIds)
 local GetShareCountsStoreModule = require(Moments.Stores.GetShareCountsStore)
 local GetToastStoreModule = require(Moments.Stores.GetToastStore)
 local GetLocalUserIdModule = require(Moments.Utils.getLocalUserId)
-local FFlagMomentsLinkCopiedOnceModule = require(Moments.Flags.FFlagMomentsLinkCopiedOnce)
-local FFlagMomentsLinkCopiedOnlyWhenCopiedModule = require(Moments.Flags.FFlagMomentsLinkCopiedOnlyWhenCopied)
-local FFlagMomentsPostOutcomeShareAnalyticsModule = require(Moments.Flags.FFlagMomentsPostOutcomeShareAnalytics)
+local FFlagMomentsLinkCopiedOnce = SharedFlagsModule.FFlagMomentsLinkCopiedOnce
+local FFlagMomentsLinkCopiedOnlyWhenCopied = SharedFlagsModule.FFlagMomentsLinkCopiedOnlyWhenCopied
+local FFlagMomentsPostOutcomeShareAnalytics = SharedFlagsModule.FFlagMomentsPostOutcomeShareAnalytics
 local MomentStatus = MomentsTypesModule.Enums.MomentStatus
 local ShareLinkTargetIdType = MomentsTypesModule.Enums.ShareLinkTargetIdType
 local config = {
@@ -101,9 +102,9 @@ local function dismissMomentsTabLinkCopied()
 end
 
 return function(p1)
-	-- upvalues: config (copy), FFlagMomentsPostOutcomeShareAnalyticsModule (copy), logShareResult (copy), findShareableMomentWithReason (copy), findShareableMoment (copy), CopyMomentShareLinkModule (copy), GetShareCountsStoreModule (copy), FFlagMomentsLinkCopiedOnlyWhenCopiedModule (copy), FFlagMomentsLinkCopiedOnceModule (copy), dismissMomentsTabLinkCopied (copy)
+	-- upvalues: config (copy), FFlagMomentsPostOutcomeShareAnalytics (copy), logShareResult (copy), findShareableMomentWithReason (copy), findShareableMoment (copy), CopyMomentShareLinkModule (copy), GetShareCountsStoreModule (copy), FFlagMomentsLinkCopiedOnlyWhenCopied (copy), FFlagMomentsLinkCopiedOnce (copy), dismissMomentsTabLinkCopied (copy)
 	task.spawn(function()
-		-- upvalues: p1 (copy), config (upval), FFlagMomentsPostOutcomeShareAnalyticsModule (upval), logShareResult (upval), findShareableMomentWithReason (upval), findShareableMoment (upval), CopyMomentShareLinkModule (upval), GetShareCountsStoreModule (upval), FFlagMomentsLinkCopiedOnlyWhenCopiedModule (upval), FFlagMomentsLinkCopiedOnceModule (upval), dismissMomentsTabLinkCopied (upval)
+		-- upvalues: p1 (copy), config (upval), FFlagMomentsPostOutcomeShareAnalytics (upval), logShareResult (upval), findShareableMomentWithReason (upval), findShareableMoment (upval), CopyMomentShareLinkModule (upval), GetShareCountsStoreModule (upval), FFlagMomentsLinkCopiedOnlyWhenCopied (upval), FFlagMomentsLinkCopiedOnce (upval), dismissMomentsTabLinkCopied (upval)
 		local function _()
 			-- upvalues: p1 (upval)
 			p1.showAppToast(p1.localize("Feature.Moments.Label.LinkCopyFailed"), false)
@@ -114,7 +115,7 @@ return function(p1)
 		if FeedItemId == nil or FeedItemId == "" then
 			p1.showAppToast(p1.localize(config.linkCopyFailed), false)
 			
-			if FFlagMomentsPostOutcomeShareAnalyticsModule then
+			if FFlagMomentsPostOutcomeShareAnalytics then
 				logShareResult(p1, "Failed", "missing_feed_item_id")
 			end
 			return
@@ -123,15 +124,15 @@ return function(p1)
 			local v2 = nil
 			local ShareableMomentWithReason = nil
 			
-			if FFlagMomentsPostOutcomeShareAnalyticsModule then
-				ShareableMomentWithReason, v33 = findShareableMomentWithReason(Lowered)
+			if FFlagMomentsPostOutcomeShareAnalytics then
+				ShareableMomentWithReason, v34 = findShareableMomentWithReason(Lowered)
 			else
 				ShareableMomentWithReason = findShareableMoment(Lowered)
 			end
 			if ShareableMomentWithReason == nil then
 				p1.showAppToast(p1.localize(config.linkCopyFailed), false)
 				
-				if FFlagMomentsPostOutcomeShareAnalyticsModule then
+				if FFlagMomentsPostOutcomeShareAnalytics then
 					logShareResult(p1, if v2 == "signed_out" or v2 == "moment_fetch_failed" then "Failed" else "NotShareable", v2)
 				end
 				return
@@ -146,20 +147,20 @@ return function(p1)
 				if CopyMomentShareLinkModuleResult == "Failed" then
 					p1.showAppToast(p1.localize(config.linkCopyFailed), false)
 					
-					if FFlagMomentsPostOutcomeShareAnalyticsModule then
+					if FFlagMomentsPostOutcomeShareAnalytics then
 						logShareResult(p1, "Failed", "share_link_failed", Lowered, ShareableMomentWithReason.momentId)
 					end
 					return
 				else
 					GetShareCountsStoreModule(false).markShared(ShareableMomentWithReason.momentId)
 					
-					if not FFlagMomentsLinkCopiedOnlyWhenCopiedModule or CopyMomentShareLinkModuleResult == "Copied" then
-						if FFlagMomentsLinkCopiedOnceModule then
+					if not FFlagMomentsLinkCopiedOnlyWhenCopied or CopyMomentShareLinkModuleResult == "Copied" then
+						if FFlagMomentsLinkCopiedOnce then
 							dismissMomentsTabLinkCopied()
 						end
-						p1.showAppToast(p1.localize("Feature.Moments.Label.LinkCopied"), FFlagMomentsLinkCopiedOnceModule)
+						p1.showAppToast(p1.localize("Feature.Moments.Label.LinkCopied"), FFlagMomentsLinkCopiedOnce)
 					end
-					if FFlagMomentsPostOutcomeShareAnalyticsModule then
+					if FFlagMomentsPostOutcomeShareAnalytics then
 						logShareResult(p1, if CopyMomentShareLinkModuleResult == "Copied" then "CopyRequested" else "ShareSheetRequested", nil, Lowered, ShareableMomentWithReason.momentId)
 					end
 				end

@@ -1,5 +1,6 @@
 ﻿local Foundation = script:FindFirstAncestor("Foundation")
 local InputSizeModule = require(Foundation.Enums.InputSize)
+local FlagsModule = require(Foundation.Utility.Flags)
 local VariantsContextModule = require(Foundation.Providers.Style.VariantsContext)
 local ComposeStyleVariantModule = require(Foundation.Utility.composeStyleVariant)
 local _ = require(Foundation.Providers.Style.Tokens)
@@ -7,10 +8,14 @@ local _ = require(Foundation.Components.Types)
 local IconSizeModule = require(Foundation.Enums.IconSize)
 
 local function variantsMap(p1)
-	-- upvalues: InputSizeModule (copy), IconSizeModule (copy)
+	-- upvalues: FlagsModule (copy), InputSizeModule (copy), IconSizeModule (copy)
 	return {
 		common = {
 			container = { tag = "" },
+			descriptionContainer = if FlagsModule.FoundationBaseMenuItemDescription then { tag = "size-full-0 auto-xy" } else nil,
+			textStack = if FlagsModule.FoundationBaseMenuItemDescription then { tag = "col flex-x-fill fill auto-xy" } else nil,
+			description = if FlagsModule.FoundationBaseMenuItemDescription then { tag = "auto-y text-wrap text-align-x-left content-muted" } else nil,
+			descriptionCheck = if FlagsModule.FoundationBaseMenuItemDescription then { tag = "content-emphasis" } else nil,
 			icon = {
 				tag = "radius-small content-emphasis",
 				style = p1.Color.Content.Emphasis
@@ -36,6 +41,15 @@ local function variantsMap(p1)
 					paddingLeftWithoutCheck = p1.Padding.Small,
 					paddingRight = p1.Padding.Small
 				},
+				descriptionContainer = if FlagsModule.FoundationBaseMenuItemDescription then {
+					tag = "radius-small",
+					paddingY = p1.Padding.XSmall,
+					minHeight = p1.Size.Size_600,
+					slotHeight = p1.Size.Size_400
+				} else nil,
+				textStack = if FlagsModule.FoundationBaseMenuItemDescription then { tag = "gap-xxsmall" } else nil,
+				description = if FlagsModule.FoundationBaseMenuItemDescription then { tag = "text-body-small" } else nil,
+				descriptionCheck = if FlagsModule.FoundationBaseMenuItemDescription then { tag = "size-500-400" } else nil,
 				wrapper = { gap = p1.Size.Size_150 },
 				icon = { tag = "size-400", size = IconSizeModule.XSmall },
 				text = { tag = "text-body-small" },
@@ -54,6 +68,15 @@ local function variantsMap(p1)
 					paddingLeftWithoutCheck = p1.Padding.Small,
 					paddingRight = p1.Padding.Small
 				},
+				descriptionContainer = if FlagsModule.FoundationBaseMenuItemDescription then {
+					tag = "radius-small",
+					paddingY = p1.Size.Size_150,
+					minHeight = p1.Size.Size_800,
+					slotHeight = p1.Size.Size_500
+				} else nil,
+				textStack = if FlagsModule.FoundationBaseMenuItemDescription then { tag = "gap-xxsmall" } else nil,
+				description = if FlagsModule.FoundationBaseMenuItemDescription then { tag = "text-body-small" } else nil,
+				descriptionCheck = if FlagsModule.FoundationBaseMenuItemDescription then { tag = "size-600-500" } else nil,
 				wrapper = { gap = p1.Size.Size_150 },
 				icon = { tag = "size-500", size = IconSizeModule.Small },
 				text = { tag = "text-body-small" },
@@ -72,6 +95,15 @@ local function variantsMap(p1)
 					paddingLeftWithoutCheck = p1.Size.Size_250,
 					paddingRight = p1.Size.Size_250
 				},
+				descriptionContainer = if FlagsModule.FoundationBaseMenuItemDescription then {
+					tag = "radius-medium",
+					paddingY = p1.Size.Size_250,
+					minHeight = p1.Size.Size_1000,
+					slotHeight = p1.Size.Size_500
+				} else nil,
+				textStack = if FlagsModule.FoundationBaseMenuItemDescription then { tag = "gap-xsmall" } else nil,
+				description = if FlagsModule.FoundationBaseMenuItemDescription then { tag = "text-body-small" } else nil,
+				descriptionCheck = if FlagsModule.FoundationBaseMenuItemDescription then { tag = "size-700-500" } else nil,
 				wrapper = { gap = p1.Size.Size_150 },
 				icon = { tag = "size-500", size = IconSizeModule.Medium },
 				text = { tag = "text-body-medium" },
@@ -90,6 +122,15 @@ local function variantsMap(p1)
 					paddingLeftWithoutCheck = p1.Size.Size_350,
 					paddingRight = p1.Size.Size_350
 				},
+				descriptionContainer = if FlagsModule.FoundationBaseMenuItemDescription then {
+					tag = "radius-medium",
+					paddingY = p1.Padding.Medium,
+					minHeight = p1.Size.Size_1200,
+					slotHeight = p1.Size.Size_600
+				} else nil,
+				textStack = if FlagsModule.FoundationBaseMenuItemDescription then { tag = "gap-xsmall" } else nil,
+				description = if FlagsModule.FoundationBaseMenuItemDescription then { tag = "text-body-medium" } else nil,
+				descriptionCheck = if FlagsModule.FoundationBaseMenuItemDescription then { tag = "size-800-600" } else nil,
 				wrapper = { gap = p1.Padding.Small },
 				icon = { tag = "size-600", size = IconSizeModule.Large },
 				text = { tag = "text-body-large" },

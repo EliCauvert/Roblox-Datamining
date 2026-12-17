@@ -28,17 +28,15 @@ local GetFFlagEnableCrossExpVoiceFunction = SharedFlagsModule.GetFFlagEnableCros
 local GetFFlagIsSquadEnabledFunction = SharedFlagsModule.GetFFlagIsSquadEnabled
 local FFlagEnablePartyVoiceChangersInLua = SharedFlagsModule.FFlagEnablePartyVoiceChangersInLua
 local ChatLandingStackNavigatorModule = require(script.Parent.chatLandingStackNavigator)
-local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
 local ChatLandingStackNavigatorConnector = RoactModule.Component:extend("ChatLandingStackNavigatorConnector")
 ChatLandingStackNavigatorConnector.router = ChatLandingStackNavigatorModule.router
 
 function ChatLandingStackNavigatorConnector.render(p1)
-	-- upvalues: RoactModule (copy), FFlagAppChatConsoleFocusFixesModule (copy), ChatLandingStackNavigatorModule (copy)
+	-- upvalues: RoactModule (copy), ChatLandingStackNavigatorModule (copy)
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
-		Size = UDim2.new(1, 0, 1, 0),
-		ClipsDescendants = not FFlagAppChatConsoleFocusFixesModule or nil
+		Size = UDim2.new(1, 0, 1, 0)
 	}, {
 		ChatLandingStackNavigator = RoactModule.createElement(ChatLandingStackNavigatorModule, p1.props)
 	})

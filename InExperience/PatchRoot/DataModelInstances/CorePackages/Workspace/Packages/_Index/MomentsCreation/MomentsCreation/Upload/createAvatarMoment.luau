@@ -9,7 +9,7 @@ local MakeCreationEventFieldsModule = require(MomentsCreation.Analytics.makeCrea
 local CreateAvatarMomentLookModule = require(MomentsCreation.Requests.createAvatarMomentLook)
 local MakePostMetadataModule = require(MomentsCreation.Utils.makePostMetadata)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
-local FFlagMomentsAvatarPostEmoteNameModule = require(MomentsCreation.Flags.FFlagMomentsAvatarPostEmoteName)
+local FFlagMomentsAvatarPostEmoteName = require(Parent.SharedFlags).FFlagMomentsAvatarPostEmoteName
 local FFlagMomentsAvatarLookPublishErrors = require(Parent.SharedFlags).FFlagMomentsAvatarLookPublishErrors
 local FFlagMomentsAvatarTelemetryParity = require(Parent.SharedFlags).FFlagMomentsAvatarTelemetryParity
 local GetAvatarLookPublishErrorMessageKeyModule = require(MomentsCreation.Upload.getAvatarLookPublishErrorMessageKey)
@@ -41,7 +41,7 @@ local function fireAvatarMomentFailure(p1, Url, CreationSessionId)
 end
 
 local function postAvatarMoment(p2, OutfitId, Edits, Description, CreationSessionId, CommentsEnabled, p3): boolean
-	-- upvalues: MakePostMetadataModule (copy), FFlagMomentsAvatarPostEmoteNameModule (copy), FFlagMomentsAvatarTelemetryParity (copy), fireAvatarMomentFailure (copy), FireAnalyticsEventModule (copy), EventNames (copy), MomentsCommonModule (copy), MakeCreationEventFieldsModule (copy)
+	-- upvalues: MakePostMetadataModule (copy), FFlagMomentsAvatarPostEmoteName (copy), FFlagMomentsAvatarTelemetryParity (copy), fireAvatarMomentFailure (copy), FireAnalyticsEventModule (copy), EventNames (copy), MomentsCommonModule (copy), MakeCreationEventFieldsModule (copy)
 	local PostMetadataModule = MakePostMetadataModule({
 		description = Description,
 		edits = Edits,
@@ -52,7 +52,7 @@ local function postAvatarMoment(p2, OutfitId, Edits, Description, CreationSessio
 			avatar = {
 				outfitId = OutfitId,
 				cameraData = p2.AvatarPost.cameraData,
-				emoteName = if FFlagMomentsAvatarPostEmoteNameModule then p2.SceneSpec.args.emote else nil
+				emoteName = if FFlagMomentsAvatarPostEmoteName then p2.SceneSpec.args.emote else nil
 			}
 		}
 	}

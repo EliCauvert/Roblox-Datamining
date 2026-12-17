@@ -7,13 +7,18 @@ local Icon = FoundationModule.Icon
 local IconSize = FoundationModule.Enums.IconSize
 local StatusIndicator = FoundationModule.StatusIndicator
 local StatusIndicatorVariant = FoundationModule.Enums.StatusIndicatorVariant
+local Badge = FoundationModule.Badge
+local BadgeVariant = FoundationModule.Enums.BadgeVariant
+local BadgeShape = FoundationModule.Enums.BadgeShape
+local BadgeSize = FoundationModule.Enums.BadgeSize
 local ConstantsModule = require(script.Parent.Parent.Constants)
 local FFlagFlyoutUseFoundationPrimaryNavItemModule = require(script.Parent.Parent.Flags.FFlagFlyoutUseFoundationPrimaryNavItem)
 local GetTestId = if FFlagFlyoutUseFoundationPrimaryNavItemModule then nil else require(Parent.RoactUtils).getTestId
 local FFlagLuaAppAddTestIdsForArrow = require(Parent.SharedFlags).FFlagLuaAppAddTestIdsForArrow
+local FFlagFlyoutItemNewBadgeModule = require(script.Parent.Parent.Flags.FFlagFlyoutItemNewBadge)
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), FoundationModule (copy), Icon (copy), IconSize (copy), Text (copy), FFlagFlyoutUseFoundationPrimaryNavItemModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), GetTestId (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), ConstantsModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), FoundationModule (copy), Icon (copy), IconSize (copy), Text (copy), FFlagFlyoutUseFoundationPrimaryNavItemModule (copy), FFlagLuaAppAddTestIdsForArrow (copy), GetTestId (copy), StatusIndicator (copy), StatusIndicatorVariant (copy), ConstantsModule (copy), FFlagFlyoutItemNewBadgeModule (copy), Badge (copy), BadgeVariant (copy), BadgeShape (copy), BadgeSize (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Element = if p1.icon then ReactModule.createElement(FoundationModule.View, { tag = "auto-xy padding-small", LayoutOrder = 1 }, {
 		Icon = ReactModule.createElement(Icon, {
@@ -58,6 +63,15 @@ return function(p1)
 			value = p1.notificationCount,
 			variant = StatusIndicatorVariant.Emphasis,
 			max = ConstantsModule.MAX_SHOWN_STATUS_INDICATOR_COUNT
+		}) else nil,
+		Badge = if FFlagFlyoutItemNewBadgeModule and p1.badgeText then ReactModule.createElement(Badge, {
+			AnchorPoint = Vector2.new(1, 0.5),
+			Position = UDim2.new(1, -UseTokensResult.Gap.Medium, 0.5, 0),
+			text = p1.badgeText,
+			variant = BadgeVariant.Emphasis,
+			shape = BadgeShape.Pill,
+			size = BadgeSize.Small,
+			testId = if FFlagLuaAppAddTestIdsForArrow and p1.testId then `--core-ui-flyout-nav-item-{p0.testId}-new-badge` else nil
 		}) else nil
 	})
 end

@@ -3,20 +3,17 @@ local Parent = AppChat.Parent
 local _ = require(Parent.Signals)
 local _ = require(Parent.SocialCommon)
 local CreateSessionScopedSignalFunction = require(Parent.SignalsUtils).createSessionScopedSignal
-local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
 local TrackChatLandingModule = require(AppChat.Telemetry.trackChatLanding)
 
 return function()
-	-- upvalues: CreateSessionScopedSignalFunction (copy), FFlagAppChatPerfTrackingModule (copy), TrackChatLandingModule (copy)
+	-- upvalues: CreateSessionScopedSignalFunction (copy), TrackChatLandingModule (copy)
 	local NotSet, NotSet2 = CreateSessionScopedSignalFunction("NotSet")
 	
 	return {
 		getLastEntryPoint = NotSet,
 		enteredChatFromEntryPoint = function(p1)
-			-- upvalues: FFlagAppChatPerfTrackingModule (upval), TrackChatLandingModule (upval), NotSet2 (copy)
-			if FFlagAppChatPerfTrackingModule then
-				TrackChatLandingModule(p1)
-			end
+			-- upvalues: TrackChatLandingModule (upval), NotSet2 (copy)
+			TrackChatLandingModule(p1)
 			NotSet2(p1 or "NotSet")
 		end,
 		reset = function()

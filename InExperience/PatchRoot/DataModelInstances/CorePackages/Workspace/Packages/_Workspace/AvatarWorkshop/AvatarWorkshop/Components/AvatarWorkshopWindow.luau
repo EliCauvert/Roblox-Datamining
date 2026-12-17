@@ -5,6 +5,8 @@ local UseTokensFunction = require(Parent.Foundation).Hooks.useTokens
 local RoactNavigationModule = require(Parent.RoactNavigation)
 local _ = require(Parent.Signals)
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
+local ReactFocusNavigationModule = require(Parent.ReactFocusNavigation)
+local FocusNavigationUtilsModule = require(Parent.FocusNavigationUtils)
 local FFlagAvatarWorkshopSwitchToR15PromptModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopSwitchToR15Prompt)
 local AvatarWorkshopPolicyProviderModule = require(AvatarWorkshop.Components.AvatarWorkshopPolicyProvider)
 local WorkshopWindowContextModule = require(AvatarWorkshop.Contexts.WorkshopWindowContext)
@@ -14,10 +16,12 @@ local GetAvatarStateStoreModule = require(AvatarWorkshop.Stores.Getters.getAvata
 local GetUiStateStoreModule = require(AvatarWorkshop.Stores.Getters.getUiStateStore)
 local _ = require(AvatarWorkshop.Stores.Creators.createUiStateStore)
 local RespawnAvatarModule = require(AvatarWorkshop.Utils.respawnAvatar)
+local FFlagAvatarWorkshopGamepadSupportModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopGamepadSupport)
 local AppContainer = RoactNavigationModule.createAppContainer((require(AvatarWorkshop.Navigation.Navigators.WorkshopNavigator)))
+local NewResult = if FFlagAvatarWorkshopGamepadSupportModule then ReactFocusNavigationModule.FocusNavigationService.new(ReactFocusNavigationModule.EngineInterface.CoreGui) else nil
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseSignalStateFunction (copy), GetAvatarStateStoreModule (copy), GetUiStateStoreModule (copy), FFlagAvatarWorkshopSwitchToR15PromptModule (copy), ReactModule (copy), RespawnAvatarModule (copy), AvatarWorkshopPolicyProviderModule (copy), WorkshopWindowContextModule (copy), AppContainer (copy), RespawnDialogContainerModule (copy), SwitchToR15DialogContainerModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseSignalStateFunction (copy), GetAvatarStateStoreModule (copy), GetUiStateStoreModule (copy), FFlagAvatarWorkshopSwitchToR15PromptModule (copy), ReactModule (copy), RespawnAvatarModule (copy), AvatarWorkshopPolicyProviderModule (copy), WorkshopWindowContextModule (copy), AppContainer (copy), RespawnDialogContainerModule (copy), SwitchToR15DialogContainerModule (copy), FFlagAvatarWorkshopGamepadSupportModule (copy), ReactFocusNavigationModule (copy), NewResult (copy), FocusNavigationUtilsModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UseSignalStateResult = UseSignalStateFunction(GetAvatarStateStoreModule)
 	local UseSignalStateResult1 = UseSignalStateFunction(GetUiStateStoreModule)
@@ -66,8 +70,7 @@ return function(p1)
 			end
 		end
 	end, { RespawnBehaviorChangedEvent, GetRespawnBehaviourFunction })
-	
-	return ReactModule.createElement("Frame", {
+	local Frame = ReactModule.createElement("Frame", {
 		Active = true,
 		Size = UDim2.fromScale(1, 1),
 		BackgroundColor3 = UseTokensResult.Color.Surface.Surface_100.Color3,
@@ -102,4 +105,8 @@ return function(p1)
 			SwitchToR15Dialog = if FFlagAvatarWorkshopSwitchToR15PromptModule and UseSignalStateResult3 then ReactModule.createElement(SwitchToR15DialogContainerModule) else nil
 		}))
 	})
+	
+	return if FFlagAvatarWorkshopGamepadSupportModule then ReactModule.createElement(ReactFocusNavigationModule.FocusNavigationContext.Provider, { value = NewResult }, {
+		Registry = ReactModule.createElement(FocusNavigationUtilsModule.FocusNavigableSurfaceRegistry.Provider, nil, Frame)
+	}) else Frame
 end

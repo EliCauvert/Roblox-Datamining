@@ -21,7 +21,6 @@ local UseInputConnectionsModule = require(script.Parent.Hooks.useInputConnection
 local UseChatPagePaddingModule = require(AppChat.Contexts.ChatPagePadding.useChatPagePadding)
 local UseIsSpatialFunction = require(Parent.Responsive).useIsSpatial
 local SendButtonClickActionResultModule = require(AppChat.Analytics.Enums.SendButtonClickActionResult)
-local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
 local FFlagAppChatScrollToLatestMotionModule = require(AppChat.Flags.FFlagAppChatScrollToLatestMotion)
 local UseChatWideModeFocusModule = require(AppChat.Contexts.ChatWideModeFocus.useChatWideModeFocus)
 local config = {
@@ -55,7 +54,7 @@ local function _(p1: number, p2, p3, p4)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), ReactFocusNavigationModule (copy), FocusNavigationEventNameEnum (copy), UserInputService (copy), UseChatPagePaddingModule (copy), FFlagAppChatConsoleFocusFixesModule (copy), UseChatWideModeFocusModule (copy), FoundationModule (copy), UseStyleFunction (copy), TEXTMEASUREMENTLIMIT (copy), GetTextSizeFunction (copy), FFlagAppChatScrollToLatestMotionModule (copy), GetChatInputBarDiameterModule (copy), UseKeystrokeCollectionModule (copy), IsMessageValidModule (copy), Text (copy), SendButtonClickActionResultModule (copy), IsKeyCodePressedModule (copy), UseInputConnectionsModule (copy), UseIsSpatialFunction (copy), ChatInputBoxDisabledModule (copy), CallbackInputBox (copy), BuilderIconsModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), ReactModule (copy), ReactFocusNavigationModule (copy), FocusNavigationEventNameEnum (copy), UserInputService (copy), UseChatPagePaddingModule (copy), UseChatWideModeFocusModule (copy), FoundationModule (copy), UseStyleFunction (copy), TEXTMEASUREMENTLIMIT (copy), GetTextSizeFunction (copy), FFlagAppChatScrollToLatestMotionModule (copy), GetChatInputBarDiameterModule (copy), UseKeystrokeCollectionModule (copy), IsMessageValidModule (copy), Text (copy), SendButtonClickActionResultModule (copy), IsKeyCodePressedModule (copy), UseInputConnectionsModule (copy), UseIsSpatialFunction (copy), ChatInputBoxDisabledModule (copy), CallbackInputBox (copy), BuilderIconsModule (copy)
 	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(0)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(0)
@@ -78,7 +77,7 @@ return ReactModule.memo(function(p1)
 	local UseRefResult5 = ReactModule.useRef(UnionResult.textChangedFallback or not UserInputService.KeyboardEnabled)
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(UseRefResult31.current ~= "")
 	UseChatPagePaddingModule()
-	local UseChatWideModeFocusModuleResult = if FFlagAppChatConsoleFocusFixesModule then UseChatWideModeFocusModule() else nil
+	local UseChatWideModeFocusModuleResult = UseChatWideModeFocusModule()
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseStyleResult = UseStyleFunction()
 	local BodyLargeFont = UseTokensResult.Typography.BodyLarge.Font
@@ -264,7 +263,7 @@ return ReactModule.memo(function(p1)
 			selection = {
 				Selectable = true,
 				NextSelectionRight = UseRefResult2,
-				NextSelectionLeft = if FFlagAppChatConsoleFocusFixesModule and UseChatWideModeFocusModuleResult then UseChatWideModeFocusModuleResult.conversationListRef else nil
+				NextSelectionLeft = if UseChatWideModeFocusModuleResult then UseChatWideModeFocusModuleResult.conversationListRef else nil
 			},
 			cursor = {
 				offset = 0,

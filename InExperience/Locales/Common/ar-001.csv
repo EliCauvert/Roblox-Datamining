@@ -2046,7 +2046,7 @@ Feature.Avatar.Title.SelectSet,تحديد المجموعة
 Feature.Avatar.Title.SingleDeleteOutfit,"هل تريد حذف ""{outfitName}""؟"
 Feature.Avatar.Title.TrendingItemWidget,عناصر دارجة
 Feature.Avatar.Title.TrendingLooksWidget,الأنماط الرائجة
-Feature.Avatar.Title.TrendingSearchWidget,المواضيع الرائجة
+Feature.Avatar.Title.TrendingSearchWidget,أجواء هذا الأسبوع
 Feature.Avatar.Title.UnsavedChanges,التغييرات غير محفوظة
 Feature.Avatar.Title.UpdateMakeupLook,هل تريد تحديث هذه الإطلالة؟
 Feature.Avatar.Title.YourTryOns,تجريباتك
@@ -3646,7 +3646,6 @@ Feature.Friends.Label.ConnectedOneYear,أصدقاء منذ سنة واحدة
 Feature.Friends.Label.ConnectionRequest,طلب صداقة
 Feature.Friends.Label.ContactsCaption,لمساعدتك وأصدقائك في العثور على بعضكم على Roblox، سيقوم Roblox بمزامنة جهات اتصالك بانتظام وتخزين المستخدمين الذين تتطابق معهم. يمكنك تغيير هذا الخيار متى ما شئت في إعدادات الحساب.
 Feature.Friends.Label.FewestInteractions,تفاعلات أقلّ
-Feature.Friends.Label.FindFriendsHintBody,اتصل بالأصدقاء الذين تعرفهم بالفعل أو اكتشف أصدقاء جدد.
 Feature.Friends.Label.Followed,تمت المتابعة
 Feature.Friends.Label.Follower,متابع
 Feature.Friends.Label.Followers,المتابعون لي
@@ -4576,7 +4575,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,الإبلاغ عن إساءة الاس�
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,الإبلاغ باستخدام وضع التحديد
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,خطأ: الحد الأقصى 5 دوائر
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,"حدد ""التالي"" للإبلاغ عن التجربة بأكملها."
+Feature.ReportAbuse.Label.CantSelectSubtitle,"حدد ""متابعة"" للإبلاغ عن التجربة بأكملها."
 Feature.ReportAbuse.Label.CantSelectTitle,هل لا يمكنك تحديد شيء معين؟
 Feature.ReportAbuse.Label.CategoryBullyingV2,تنمر وتحرش وتمييز
 Feature.ReportAbuse.Label.CategoryContent,محتوى غير لائق - مكان، صورة، نموذج
@@ -4944,7 +4943,6 @@ Feature.SocialShare.Label.Copied,تم نسخه
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,نسخ الرابط لمشاركته مع من تعرفهم
 Feature.SocialShare.Label.ShareServerLink,مشاركة رابط الدعوة
 Feature.SocialShare.ShareWithPeopleYouKnow,المشاركة مع الناس الذين تعرفهم
-Feature.SocialTab.Label.AddFriendHintBody,Roblox ممتع أكثر مع الأصدقاء!
 Feature.SocialTab.Label.CreateAndExploreGroups,إنشاء المجتمعات واستكشافها
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,تفضيل

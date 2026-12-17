@@ -2,6 +2,7 @@
 local Parent = ProfilePlatform.Parent
 local CollectionLayoutStoreProvider = require(Parent.CollectionViews).CollectionLayoutStoreProvider
 local FoundationModule = require(Parent.Foundation)
+local IXPServiceWrapper = require(Parent.IXPServiceWrapper).IXPServiceWrapper
 local ReactModule = require(Parent.React)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
 local SduiSharedUtilitiesModule = require(Parent.SduiSharedUtilities)
@@ -21,7 +22,7 @@ local function useInputDataAsIs(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: ProfileTemplateSectionsModule (copy), UseProfileJsonComponentModule (copy), ReactModule (copy), UseProfileWrapperContextModule (copy), useInputDataAsIs (copy), UseSectionTemplateModule (copy), UseProfileAnalyticsContextModule (copy), UseDynamicSizeMarginModule (copy), View (copy), CollectionLayoutStoreProvider (copy), SduiFeatureEntryPoint (copy), AppPage (copy)
+	-- upvalues: ProfileTemplateSectionsModule (copy), UseProfileJsonComponentModule (copy), ReactModule (copy), UseProfileWrapperContextModule (copy), useInputDataAsIs (copy), UseSectionTemplateModule (copy), IXPServiceWrapper (copy), UseProfileAnalyticsContextModule (copy), UseDynamicSizeMarginModule (copy), View (copy), CollectionLayoutStoreProvider (copy), SduiFeatureEntryPoint (copy), AppPage (copy)
 	local ProfileTemplateSectionsModuleEntry = ProfileTemplateSectionsModule[p1.section]
 	local UseProfileJsonComponentModuleResult = UseProfileJsonComponentModule(p1.section)
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -48,6 +49,16 @@ return ReactModule.memo(function(p1)
 		robloxComponentType = ProfileTemplateSectionsModuleEntry.robloxComponentType,
 		inputData = InputData
 	})
+	local HasUseSectionTemplateModuleResult: boolean = InputData ~= nil and UseSectionTemplateModuleResult ~= nil
+	ReactModule.useEffect(function()
+		-- upvalues: HasUseSectionTemplateModuleResult (copy), ProfileTemplateSectionsModuleEntry (copy), IXPServiceWrapper (upval)
+		if HasUseSectionTemplateModuleResult and ProfileTemplateSectionsModuleEntry.ixpLayer then
+			IXPServiceWrapper:LogFlagLinkedUserLayerExposure(ProfileTemplateSectionsModuleEntry.ixpLayer)
+		end
+	end, {
+		ProfileTemplateSectionsModuleEntry,
+		HasUseSectionTemplateModuleResult
+	})
 	local UseProfileAnalyticsContextModuleResult = UseProfileAnalyticsContextModule()
 	local UseDynamicSizeMarginModuleResult, UseDynamicSizeMarginModuleResult2 = UseDynamicSizeMarginModule()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
@@ -70,6 +81,7 @@ return ReactModule.memo(function(p1)
 	return if InputData and UseSectionTemplateModuleResult then ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y",
 		LayoutOrder = p1.layoutOrder,
+		ZIndex = p1.zIndex,
 		padding = {
 			left = UDim.new(0, UseDynamicSizeMarginModuleResult),
 			right = UDim.new(0, UseDynamicSizeMarginModuleResult)

@@ -1,6 +1,6 @@
-﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
-local FFlagMomentsReframeToolModule = require(MomentsCreation.Flags.FFlagMomentsReframeTool)
-local FFlagMomentsTextOverlayDragToDeleteRefinementModule = require(MomentsCreation.Flags.FFlagMomentsTextOverlayDragToDeleteRefinement)
+﻿local SharedFlagsModule = require(script:FindFirstAncestor("MomentsCreation").Parent.SharedFlags)
+local FFlagMomentsReframeTool = SharedFlagsModule.FFlagMomentsReframeTool
+local FFlagMomentsTextOverlayDragToDeleteRefinement = SharedFlagsModule.FFlagMomentsTextOverlayDragToDeleteRefinement
 local CreationFlowStringsModule = {
 	CommunityStandardsText = "Feature.Moments.Description.CommunityStandards",
 	CreationTooltip = "Feature.Moments.Disclaimer.EveryoneMoments",
@@ -42,10 +42,10 @@ local CreationFlowStringsModule = {
 	StayFriendlyModeration = "Feature.Moments.Label.StayFriendlyModeration"
 }
 
-if FFlagMomentsTextOverlayDragToDeleteRefinementModule then
+if FFlagMomentsTextOverlayDragToDeleteRefinement then
 	CreationFlowStringsModule.TextOverlayDragHereToDelete = "Feature.Moments.Label.DragHereToDelete"
 end
-if FFlagMomentsReframeToolModule then
+if FFlagMomentsReframeTool then
 	CreationFlowStringsModule.ReframeBadgeLabel = "Feature.Moments.Reframe.Badge.Label"
 	CreationFlowStringsModule.ReframeTitle = "Feature.Moments.Reframe.Editor.Title"
 	CreationFlowStringsModule.ReframeCropHeading = "Feature.Moments.Reframe.Editor.Section.Frame"

@@ -1,11 +1,10 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
-local Parent = Moments.Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local _ = require(Parent.MomentsTypes)
-local FFlagMomentsFeedHeartReactionsModule = require(Moments.Flags.FFlagMomentsFeedHeartReactions)
+local FFlagMomentsFeedHeartReactions = require(Parent.SharedFlags).FFlagMomentsFeedHeartReactions
 local ReactionType = require(Parent.MomentsCommon).Enums.ReactionType
 local MomentsUpdateReactionTrayOrder = game:DefineFastFlag("MomentsUpdateReactionTrayOrder", false)
 local config = {
-	[ReactionType.ThumbsUp] = not FFlagMomentsFeedHeartReactionsModule,
+	[ReactionType.ThumbsUp] = not FFlagMomentsFeedHeartReactions,
 	[ReactionType.Heart] = true,
 	[ReactionType.LaughJoy] = true,
 	[ReactionType.Wow] = true,
@@ -19,7 +18,7 @@ local ThumbsUps = {
 }
 local ThumbsUps1 = ThumbsUps
 
-if FFlagMomentsFeedHeartReactionsModule then
+if FFlagMomentsFeedHeartReactions then
 	local List = {}
 	
 	for _, thumbsUp in ThumbsUps do
@@ -37,7 +36,7 @@ end
 
 return {
 	reactionTypesFromEmojis = function(List)
-		-- upvalues: config (copy), MomentsUpdateReactionTrayOrder (copy), ThumbsUps1 (ref), FFlagMomentsFeedHeartReactionsModule (copy), ReactionType (copy)
+		-- upvalues: config (copy), MomentsUpdateReactionTrayOrder (copy), ThumbsUps1 (ref), FFlagMomentsFeedHeartReactions (copy), ReactionType (copy)
 		local List1 = {}
 		local t = {}
 		
@@ -58,7 +57,7 @@ return {
 					table.insert(List1, value1)
 				end
 			end
-		elseif FFlagMomentsFeedHeartReactionsModule and t[ReactionType.Heart] and List1[1] ~= ReactionType.Heart then
+		elseif FFlagMomentsFeedHeartReactions and t[ReactionType.Heart] and List1[1] ~= ReactionType.Heart then
 			local Hearts = { ReactionType.Heart }
 			
 			for _, value2 in List1 do

@@ -3692,7 +3692,6 @@ Feature.Friends.Label.ConnectedOneYear,Al 1 jaar bevriend
 Feature.Friends.Label.ConnectionRequest,Vriendschapsverzoek
 Feature.Friends.Label.ContactsCaption,"Om jou en je vrienden te helpen elkaar te vinden op Roblox, synchroniseert Roblox regelmatig je contactpersonen en slaat het de gebruikers met wie je matcht op. Je kunt dit op elk moment wijzigen via je accountinstellingen."
 Feature.Friends.Label.FewestInteractions,Minst interacties
-Feature.Friends.Label.FindFriendsHintBody,Maak contact met vrienden die je al kent of ontdek nieuwe vrienden.
 Feature.Friends.Label.Followed,Gevolgd
 Feature.Friends.Label.Follower,Volger
 Feature.Friends.Label.Followers,Volgers
@@ -3781,6 +3780,8 @@ Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} is nu een vertrou
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Vertrouwde vriend verwijderd
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,
 Feature.FriendsActivityFeed.Label.ViewRecentActivity,Recente activiteit bekijken
+Feature.FriendsCalling.Label.SomethingWentWrong,
+Feature.FriendsCalling.Label.YourCallEnded,Je gesprek is beëindigd
 Feature.FriendsMenu.Label.SelectedFriendsCount,{numerator}/{denominator} vrienden geselecteerd
 Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,{selectedCount} vrienden geselecteerd
 Feature.GameBadges.Label.Experience,
@@ -4459,6 +4460,7 @@ Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} staa
 Feature.PrivateServers.Description.AnyFriendCanJoin,Elke vriend kan op elk moment deelnemen zonder uitnodiging. Dit werkt hetzelfde als Vrienden toestaan in je serverinstellingen.
 Feature.PrivateServers.Description.FriendsAllowed,Iedereen op je vriendenlijst kan deelnemen zonder uitnodiging
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Aankopen van privéservers worden niet ondersteund in Studio.
+Feature.PrivateServers.Description.PurchaseRenewalTerms,"Door op '{ctaText}' te klikken, ga je akkoord met de {linkStart}Gebruiksvoorwaarden{linkEnd}. Er worden elke maand automatisch kosten in rekening gebracht en je kunt op elk moment opzeggen."
 Feature.PrivateServers.Description.VipServersNotSupported,Deze game ondersteunt geen privéservers.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Privéserver configureren
 Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,{player} toevoegen aan je privéserver?
@@ -4546,6 +4548,10 @@ Feature.Profile.Label.AgedUpDisplayNameModalCaption,"Je naam kan slechts één k
 "
 Feature.Profile.Label.AgedUpDisplayNameTooShort,Naam moet ten minste 3 tekens bevatten.
 Feature.Profile.Label.Cancel,
+Feature.Profile.Label.CommunityFollowerCountPlural,{count} volgers
+Feature.Profile.Label.CommunityFollowerCountSingular,{count} volger
+Feature.Profile.Label.CommunityMemberCountPlural,{count} leden
+Feature.Profile.Label.CommunityMemberCountSingular,{count} lid
 Feature.Profile.Label.CustomName,Aangepaste naam
 Feature.Profile.Label.CustomizeName,Naam aanpassen
 Feature.Profile.Label.CustomizeNamePlaceholder,
@@ -4991,7 +4997,6 @@ Feature.SocialShare.Label.Copied,Gekopieerd
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,Kopieer de link om te delen met personen die je kent
 Feature.SocialShare.Label.ShareServerLink,Uitnodigingslink delen
 Feature.SocialShare.ShareWithPeopleYouKnow,Delen met personen die je kent
-Feature.SocialTab.Label.AddFriendHintBody,Vrienden maken Roblox leuk!
 Feature.SocialTab.Label.CreateAndExploreGroups,Creëer en ontdek community's
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,

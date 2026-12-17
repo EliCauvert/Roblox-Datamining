@@ -2102,7 +2102,7 @@ Feature.Avatar.Title.SelectSet,选择集合
 Feature.Avatar.Title.SingleDeleteOutfit,要删除“{outfitName}”吗？
 Feature.Avatar.Title.TrendingItemWidget,热门道具
 Feature.Avatar.Title.TrendingLooksWidget,热门造型
-Feature.Avatar.Title.TrendingSearchWidget,热门话题
+Feature.Avatar.Title.TrendingSearchWidget,本周人气精选
 Feature.Avatar.Title.UnsavedChanges,未保存的更改
 Feature.Avatar.Title.UpdateMakeupLook,要更新这个造型吗？
 Feature.Avatar.Title.YourTryOns,你的试穿
@@ -2223,7 +2223,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,发布最新版本
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
-Feature.Build.Action.QueueResume,
+Feature.Build.Action.QueueResume,重启
 Feature.Build.Action.QueueSendNow,立即发送
 Feature.Build.Action.Reject,拒绝
 Feature.Build.Action.Restore,恢复
@@ -2238,12 +2238,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,分享链接
 Feature.Build.Action.ShowMore,查看更多
+Feature.Build.Action.StartCreating,
 Feature.Build.Action.Stats,统计数据
 Feature.Build.Action.Stop,停止
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,更新评级
 Feature.Build.Action.UpdateWithChanges,应用更改
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,
 Feature.Build.Action.ViewUsage,查看使用额度
 Feature.Build.Analytics.Action.AddFunnelTracking,添加漏斗跟踪
 Feature.Build.Analytics.AnalyzeChatPrompt,分析过去 {days} 天我的“{analyzeName}”指标。为什么这个指标很重要？我该如何改进？
@@ -2379,6 +2381,7 @@ Feature.Build.Description.PlaytestLatest,你正在对最新版本进行游戏测
 Feature.Build.Description.PlaytestLocked,创建你的第一款游戏后，你就可以开始游戏测试。
 Feature.Build.Description.PlaytesterAccess,邀请好友成为初期测试玩家，或更改游戏的受众设置，允许更多人游玩。
 Feature.Build.Description.PricingRules,设置定价规则
+Feature.Build.Description.PromoSheetBody,
 Feature.Build.Description.PromoteGameFree,只需轻点一下，即可让你的游戏面向更多玩家展示。
 Feature.Build.Description.PromoteGamePaid,创建广告，让你的游戏面向数百万玩家展示。
 Feature.Build.Description.PromoteGameWithAdCampaign,投放为期 {durationDays} 天的广告，让更多人找到你的游戏。
@@ -2432,6 +2435,7 @@ Feature.Build.Header.MoreSettings,更多设置
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,过去的广告
 Feature.Build.Header.UpdateDetails,更新详情
+Feature.Build.Heading.PromoSheetTitle,
 Feature.Build.Label.Access,访问权限
 Feature.Build.Label.AdClicks,广告点击次数
 Feature.Build.Label.AdViews,广告观看次数
@@ -2523,6 +2527,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,定价
 Feature.Build.Label.PricingOptions,定价选项
 Feature.Build.Label.Private,私人
+Feature.Build.Label.PromoEndsDate,
 Feature.Build.Label.Public,公开
 Feature.Build.Label.PubliclyUnavailable,不公开
 Feature.Build.Label.Published,
@@ -2687,11 +2692,11 @@ Feature.Build.Message.FilesTrunatedSingular,我们添加了 1 个文件。请在
 Feature.Build.Message.FilesTruncated,我们添加了 {count} 个文件。请在下一条信息中添加其余文件。
 Feature.Build.Message.FinishedTitle,{TITLE}已完成
 Feature.Build.Message.FriendsLoadFailed,无法加载好友。请重试。
-Feature.Build.Message.FtuxHintArtStyle,
-Feature.Build.Message.FtuxHintCoreLoop,
-Feature.Build.Message.FtuxHintGenre,
+Feature.Build.Message.FtuxHintArtStyle,游戏的美术风格应该是什么样子？
+Feature.Build.Message.FtuxHintCoreLoop,玩家要做些什么？
+Feature.Build.Message.FtuxHintGenre,你想制作哪种类型的游戏？
 Feature.Build.Message.FtuxHintSend,添加更多详细信息，或在准备就绪后发送。
-Feature.Build.Message.FtuxHintWorld,
+Feature.Build.Message.FtuxHintWorld,游戏发生在什么地方？
 Feature.Build.Message.GameNotCreated,你的游戏未创建。请重试。
 Feature.Build.Message.GamePublishFailed,你的游戏无法发布。请重试。
 Feature.Build.Message.GameShared,游戏已分享
@@ -3700,7 +3705,6 @@ Feature.Friends.Label.ConnectedOneYear,已成为好友 1 年
 Feature.Friends.Label.ConnectionRequest,好友邀请
 Feature.Friends.Label.ContactsCaption,为了帮助你和好友在 Roblox 上找到对方。Roblox 将定期同步你的联系人信息并存储相应的 Roblox 用户。你可以随时在设置页面修改此设置。
 Feature.Friends.Label.FewestInteractions,最少互动
-Feature.Friends.Label.FindFriendsHintBody,与你已经认识的朋友联系，或者发现更多新朋友。
 Feature.Friends.Label.Followed,已关注
 Feature.Friends.Label.Follower,粉丝
 Feature.Friends.Label.Followers,
@@ -3789,6 +3793,8 @@ Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name}现已成为你的
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,信赖的好友已移除
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,“信赖的好友”请求已发送
 Feature.FriendsActivityFeed.Label.ViewRecentActivity,查看近期活动
+Feature.FriendsCalling.Label.SomethingWentWrong,
+Feature.FriendsCalling.Label.YourCallEnded,你的通话已结束
 Feature.FriendsMenu.Label.SelectedFriendsCount,已选择 {numerator}/{denominator} 位好友
 Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,已选择 {selectedCount} 位好友
 Feature.GameBadges.Label.Experience,
@@ -4466,6 +4472,7 @@ Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,{username} 尚�
 Feature.PrivateServers.Description.AnyFriendCanJoin,任何好友都可以随时加入，无需邀请。此功能与服务器设置中“允许好友加入”的运作方式相同。
 Feature.PrivateServers.Description.FriendsAllowed,你的好友列表中的任何人都无需邀请即可加入
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studio 中不支持购买私人服务器。
+Feature.PrivateServers.Description.PurchaseRenewalTerms,点按“{ctaText}”，即表示你同意{linkStart}使用条款{linkEnd}。系统将自动按月向你收取费用，你可以随时取消。
 Feature.PrivateServers.Description.VipServersNotSupported,此游戏不支持私人服务器。
 Feature.PrivateServers.Heading.ConfigurePrivateServer,配置私人服务器
 Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,要将 {player} 添加到你的私人服务器吗？
@@ -4553,10 +4560,10 @@ Feature.Profile.Label.AgedUpDisplayNameModalCaption,"您的名称每 7 天只能
 "
 Feature.Profile.Label.AgedUpDisplayNameTooShort,名称应至少包含 3 个字符。
 Feature.Profile.Label.Cancel,
-Feature.Profile.Label.CommunityFollowerCountPlural,
+Feature.Profile.Label.CommunityFollowerCountPlural,{count} 名粉丝
 Feature.Profile.Label.CommunityFollowerCountSingular,
-Feature.Profile.Label.CommunityMemberCountPlural,
-Feature.Profile.Label.CommunityMemberCountSingular,
+Feature.Profile.Label.CommunityMemberCountPlural, {count} 名成员
+Feature.Profile.Label.CommunityMemberCountSingular,{count} 名成员
 Feature.Profile.Label.CustomName,自定义名称
 Feature.Profile.Label.CustomizeName,
 Feature.Profile.Label.CustomizeNamePlaceholder,
@@ -4637,7 +4644,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,报告滥用行为
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,使用高亮模式举报
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,错误：最多 5 个圆圈
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,选择“下一步”报告整个体验。
+Feature.ReportAbuse.Label.CantSelectSubtitle,选择“继续”报告整个体验。
 Feature.ReportAbuse.Label.CantSelectTitle,某些内容无法突出显示？
 Feature.ReportAbuse.Label.CategoryBullyingV2,欺凌、骚扰、歧视
 Feature.ReportAbuse.Label.CategoryContent,内容不当 - 游戏场景、图像、模型
@@ -5006,7 +5013,6 @@ Feature.SocialShare.Label.Copied,已复制
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,复制链接以分享给你认识的人
 Feature.SocialShare.Label.ShareServerLink,分享邀请链接
 Feature.SocialShare.ShareWithPeopleYouKnow,分享给你认识的人
-Feature.SocialTab.Label.AddFriendHintBody,好友可让罗布乐思更加有趣！
 Feature.SocialTab.Label.CreateAndExploreGroups,创建和探索社区
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,
@@ -5531,7 +5537,7 @@ InGame.ConnectionError.Action.Continue,
 InGame.ConnectionError.Action.JoinNewServer,加入新服务器
 InGame.ConnectionError.Action.JoinTheLine,加入队列
 InGame.ConnectionError.Action.Ok,
-InGame.ConnectionError.Action.Restart,重启
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Action.ViewCollaborators,查看合作人
 InGame.ConnectionError.AndroidAnticheatKick,Roblox 已检测到丢失或损坏的文件。请从官方应用商店卸载并重新安装 Roblex。
 InGame.ConnectionError.AndroidEmulatorKick,我们不允许没有场景编辑权限的帐户使用模拟器。如果你没有使用模拟器，请联系客服，告知此错误代码。

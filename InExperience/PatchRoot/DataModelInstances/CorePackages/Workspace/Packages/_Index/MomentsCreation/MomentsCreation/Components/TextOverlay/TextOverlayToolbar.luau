@@ -1,5 +1,6 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
@@ -10,7 +11,7 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local EventNames = MomentsCommonModule.Analytics.EventNames
 local FireAnalyticsEventModule = require(MomentsCreation.Analytics.fireAnalyticsEvent)
 local MakeCreationEventFieldsModule = require(MomentsCreation.Analytics.makeCreationEventFields)
-local FFlagMomentsTextOverlayV2Redesign = MomentsCommonModule.Flags.FFlagMomentsTextOverlayV2Redesign
+local FFlagMomentsTextOverlayV2Redesign = SharedFlagsModule.FFlagMomentsTextOverlayV2Redesign
 local TextAlignmentButtonModule = require(MomentsCreation.Components.TextOverlay.TextAlignmentButton)
 local TextColorButtonModule = require(MomentsCreation.Components.TextOverlay.TextColorButton)
 local TextColorSwatchRowModule = require(MomentsCreation.Components.TextOverlay.TextColorSwatchRow)

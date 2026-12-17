@@ -1,5 +1,4 @@
-﻿local AppChat = script:FindFirstAncestor("AppChat")
-local Parent = AppChat.Parent
+﻿local Parent = script:FindFirstAncestor("AppChat").Parent
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local ChatBubbleEnumModule = require(script.Parent.ChatBubbleEnum)
@@ -11,7 +10,6 @@ local FocusedBubbleContextModule = require(script.Parent.FocusedBubbleContext)
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseCursorFunction = FoundationModule.Hooks.useCursor
-local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
 local FFlagAppChatEnableReactions = require(Parent.SharedFlags).FFlagAppChatEnableReactions
 local BUBBLEVARIANTS = ChatBubbleEnumModule.BUBBLE_VARIANTS
 local config = {
@@ -28,10 +26,10 @@ local config = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), UseCursorFunction (copy), FFlagAppChatConsoleFocusFixesModule (copy), FoundationModule (copy), UseStyleFunction (copy), UseSelectedThemeFunction (copy), ReactModule (copy), FFlagAppChatEnableReactions (copy), FocusedBubbleContextModule (copy), BUBBLEVARIANTS (copy), ChatBubbleEnumModule (copy), ChatBubbleGroupableModule (copy), RepliedToMarkerModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseTokensFunction (copy), UseCursorFunction (copy), UseStyleFunction (copy), UseSelectedThemeFunction (copy), ReactModule (copy), FFlagAppChatEnableReactions (copy), FocusedBubbleContextModule (copy), BUBBLEVARIANTS (copy), FoundationModule (copy), ChatBubbleEnumModule (copy), ChatBubbleGroupableModule (copy), RepliedToMarkerModule (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local UseTokensResult = UseTokensFunction()
-	local UseCursorResult = UseCursorFunction(if FFlagAppChatConsoleFocusFixesModule then { radius = UDim.new(0, UseTokensResult.Size.Size_500) } else FoundationModule.Enums.CursorType.RoundedSlot)
+	local UseCursorResult = UseCursorFunction({ radius = UDim.new(0, UseTokensResult.Size.Size_500) })
 	local UseStyleResult = UseStyleFunction()
 	local Children = JoinResult.children or {}
 	local IsIncoming = JoinResult.isIncoming
@@ -99,7 +97,7 @@ return ReactModule.memo(function(p1)
 		BackgroundTransparency = 1,
 		LayoutOrder = JoinResult.LayoutOrder,
 		selection = {
-			Selectable = not FFlagAppChatConsoleFocusFixesModule or not JoinResult.isRepliedTo,
+			Selectable = not JoinResult.isRepliedTo,
 			SelectionImageObject = UseCursorResult
 		},
 		layout = {
@@ -107,7 +105,7 @@ return ReactModule.memo(function(p1)
 			HorizontalAlignment = IsIncoming and Enum.HorizontalAlignment.Left or Enum.HorizontalAlignment.Right,
 			Padding = UDim.new(0, ChatBubbleEnumModule.REPLIED_TO_MARKER_GAP)
 		},
-		ref = if FFlagAppChatConsoleFocusFixesModule then JoinResult.bubbleRef else nil
+		ref = JoinResult.bubbleRef
 	}
 	local t = {}
 	local CreateElementFunction = ReactModule.createElement

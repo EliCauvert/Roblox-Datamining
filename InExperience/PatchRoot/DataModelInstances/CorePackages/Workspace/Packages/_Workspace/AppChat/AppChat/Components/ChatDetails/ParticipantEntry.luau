@@ -1,6 +1,6 @@
 ﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
-local FFlagAppChatUseProfileFrameThumbnailModule = require(AppChat.Flags.FFlagAppChatUseProfileFrameThumbnail)
+local GetFFlagProfileFrameThumbnailEnabledFunction = require(Parent.SharedFlags).GetFFlagProfileFrameThumbnailEnabled
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
@@ -12,7 +12,7 @@ local Repeated = string.rep("W", 20)
 local config = { showDivider = true }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: CryoModule (copy), config (copy), UseUserDataModule (copy), UseTokensFunction (copy), UseIsRobloxSubscriberFunction (copy), ReactModule (copy), GetTextSizeFunction (copy), Repeated (copy), FoundationModule (copy), FFlagAppChatUseProfileFrameThumbnailModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), UseUserDataModule (copy), UseTokensFunction (copy), UseIsRobloxSubscriberFunction (copy), ReactModule (copy), GetTextSizeFunction (copy), Repeated (copy), FoundationModule (copy), GetFFlagProfileFrameThumbnailEnabledFunction (copy)
 	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local UseUserDataModuleResult = UseUserDataModule(UnionResult.userId)
 	local UseTokensResult = UseTokensFunction()
@@ -47,7 +47,7 @@ return ReactModule.memo(function(p1)
 			userPresence = UseUserDataModuleResult.presence,
 			size = FoundationModule.Enums.InputSize.Medium,
 			backgroundStyle = UseTokensResult.Color.Shift.Shift_300,
-			includeProfileFrame = FFlagAppChatUseProfileFrameThumbnailModule
+			includeProfileFrame = GetFFlagProfileFrameThumbnailEnabledFunction()
 		}),
 		UserInfo = ReactModule.createElement(FoundationModule.View, { tag = "col fill auto-y clip", LayoutOrder = 2 }, {
 			UserDataSkeleton = ReactModule.createElement(FoundationModule.Skeleton, {

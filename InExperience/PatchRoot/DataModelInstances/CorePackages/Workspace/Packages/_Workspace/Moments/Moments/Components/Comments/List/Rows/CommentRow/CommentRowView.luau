@@ -1,12 +1,13 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local ReactUtilsModule = require(Parent.ReactUtils)
-local FFlagMomentsCommentRowRedesignModule = require(Moments.Flags.FFlagMomentsCommentRowRedesign)
-local FFlagMomentsCommentRowTrailingReactionModule = require(Moments.Flags.FFlagMomentsCommentRowTrailingReaction)
-local FFlagMomentsCommentsAttachSheetScrollerModule = require(Moments.Flags.FFlagMomentsCommentsAttachSheetScroller)
-local FFlagMomentsEngagementToastsModule = require(Moments.Flags.FFlagMomentsEngagementToasts)
+local FFlagMomentsCommentRowRedesign = SharedFlagsModule.FFlagMomentsCommentRowRedesign
+local FFlagMomentsCommentRowTrailingReaction = SharedFlagsModule.FFlagMomentsCommentRowTrailingReaction
+local FFlagMomentsCommentsAttachSheetScroller = SharedFlagsModule.FFlagMomentsCommentsAttachSheetScroller
+local FFlagMomentsEngagementToasts = SharedFlagsModule.FFlagMomentsEngagementToasts
 local ImageWithSkeletonModule = require(Moments.Components.ImageWithSkeleton)
 local CommentActionsMenuModule = require(script.Parent.CommentActionsMenu)
 local CommentDeleteConfirmationDialogModule = require(script.Parent.CommentDeleteConfirmationDialog)
@@ -25,7 +26,7 @@ local UseTokensFunction = FoundationModule.Hooks.useTokens
 local function noop() end
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), CommentTranslationToggleModule (copy), FFlagMomentsCommentRowRedesignModule (copy), UseComposedRefFunction (copy), FFlagMomentsEngagementToastsModule (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), GetLineHeightsModule (copy), FFlagMomentsCommentRowTrailingReactionModule (copy), FFlagMomentsCommentsAttachSheetScrollerModule (copy), FoundationModule (copy), CommentRowHighlightModule (copy), noop (copy), StateLayerAffordance (copy), ImageWithSkeletonModule (copy), Radius (copy), CommentReactionButtonModule (copy), CommentActionsMenuModule (copy), CommentDeleteConfirmationDialogModule (copy)
+	-- upvalues: UseTokensFunction (copy), ReactModule (copy), CommentTranslationToggleModule (copy), FFlagMomentsCommentRowRedesign (copy), UseComposedRefFunction (copy), FFlagMomentsEngagementToasts (copy), GetRbxThumbFunction (copy), ThumbnailType (copy), ThumbnailSize (copy), GetLineHeightsModule (copy), FFlagMomentsCommentRowTrailingReaction (copy), FFlagMomentsCommentsAttachSheetScroller (copy), FoundationModule (copy), CommentRowHighlightModule (copy), noop (copy), StateLayerAffordance (copy), ImageWithSkeletonModule (copy), Radius (copy), CommentReactionButtonModule (copy), CommentActionsMenuModule (copy), CommentDeleteConfirmationDialogModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local ActionsMenu = Frame.actionsMenu
 	local DeleteConfirmation = Frame.deleteConfirmation
@@ -34,7 +35,7 @@ return function(Frame)
 		commentId = Frame.commentId,
 		isShowingTranslation = TranslationToggle.isShowingTranslation,
 		onToggle = TranslationToggle.onToggle,
-		LayoutOrder = if FFlagMomentsCommentRowRedesignModule then 3 else 5
+		LayoutOrder = if FFlagMomentsCommentRowRedesign then 3 else 5
 	})
 	local HasAnchorRef: boolean = ActionsMenu ~= nil and ActionsMenu.anchorRef ~= nil
 	local NoHasAnchorRef: boolean = ActionsMenu ~= nil and not HasAnchorRef
@@ -45,14 +46,14 @@ return function(Frame)
 		return { current = UseStateResult }
 	end, { UseStateResult })
 	local Active = if ActionsMenu == nil or not HasAnchorRef then nil elseif ActionsMenu.isOpen then "Active" elseif Frame.isLongPressCharging then "Charging" else "Idle"
-	local IsIsPinned: boolean = FFlagMomentsEngagementToastsModule and Frame.isPinned == true
+	local IsIsPinned: boolean = FFlagMomentsEngagementToasts and Frame.isPinned == true
 	
 	if IsIsPinned and Active == nil then
 		Active = "Idle"
 	end
 	local RbxThumb = if Frame.avatarUserId == nil then nil else GetRbxThumbFunction(ThumbnailType.AvatarHeadShot, Frame.avatarUserId, ThumbnailSize.Medium)
-	local LineHeightsModule = GetLineHeightsModule(if FFlagMomentsCommentRowRedesignModule then UseTokensResult.Typography.TitleMedium else UseTokensResult.Typography.TitleSmall)
-	local NoHasAnchorRef1: boolean = FFlagMomentsCommentRowTrailingReactionModule and (NoHasAnchorRef or Frame.showReactionControl == true)
+	local LineHeightsModule = GetLineHeightsModule(if FFlagMomentsCommentRowRedesign then UseTokensResult.Typography.TitleMedium else UseTokensResult.Typography.TitleSmall)
+	local NoHasAnchorRef1: boolean = FFlagMomentsCommentRowTrailingReaction and (NoHasAnchorRef or Frame.showReactionControl == true)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(0)
 	local UseResult = ReactModule.useCallback(function(Frame)
 		-- upvalues: UseStateResult2_1 (copy)
@@ -60,10 +61,10 @@ return function(Frame)
 	end, {})
 	local Size: UDim2? = nil
 	
-	if FFlagMomentsCommentsAttachSheetScrollerModule then
-		local NewMedium = (if FFlagMomentsCommentRowRedesignModule then UseTokensResult.Size.Size_800 else UseTokensResult.Size.Size_700) + UseTokensResult.Gap.Medium
+	if FFlagMomentsCommentsAttachSheetScroller then
+		local NewMedium = (if FFlagMomentsCommentRowRedesign then UseTokensResult.Size.Size_800 else UseTokensResult.Size.Size_700) + UseTokensResult.Gap.Medium
 		
-		if FFlagMomentsCommentRowTrailingReactionModule then
+		if FFlagMomentsCommentRowTrailingReaction then
 			if NoHasAnchorRef1 then
 				NewMedium += UseStateResult1 + UseTokensResult.Gap.Medium
 			end
@@ -86,7 +87,7 @@ return function(Frame)
 		Content = ReactModule.createElement(FoundationModule.View, {
 			tag = {
 				["row gap-medium size-full-0 auto-y padding-x-small padding-top-small"] = true,
-				["padding-bottom-small"] = FFlagMomentsCommentRowRedesignModule or not Frame.showReactionControl
+				["padding-bottom-small"] = FFlagMomentsCommentRowRedesign or not Frame.showReactionControl
 			},
 			ref = UseComposedRefResult,
 			onActivated = if Frame.isGestureSurfaceActive then noop else nil,
@@ -98,8 +99,8 @@ return function(Frame)
 			Avatar = ReactModule.createElement(FoundationModule.View, {
 				LayoutOrder = 1,
 				tag = {
-					["size-800-800"] = FFlagMomentsCommentRowRedesignModule,
-					["size-700-700"] = not FFlagMomentsCommentRowRedesignModule
+					["size-800-800"] = FFlagMomentsCommentRowRedesign,
+					["size-700-700"] = not FFlagMomentsCommentRowRedesign
 				},
 				testId = if Frame.avatarUserId == nil then `moments-comment-avatar-fallback-{Frame.commentId}` else `moments-comment-avatar-{Frame.commentId}`
 			}, {
@@ -114,9 +115,9 @@ return function(Frame)
 				LayoutOrder = 2,
 				tag = {
 					["col auto-y"] = true,
-					fill = not FFlagMomentsCommentsAttachSheetScrollerModule,
-					["gap-xsmall"] = FFlagMomentsCommentRowRedesignModule,
-					["gap-small"] = not FFlagMomentsCommentRowRedesignModule
+					fill = not FFlagMomentsCommentsAttachSheetScroller,
+					["gap-xsmall"] = FFlagMomentsCommentRowRedesign,
+					["gap-small"] = not FFlagMomentsCommentRowRedesign
 				},
 				Size = Size,
 				testId = `moments-comment-content-{Frame.commentId}`
@@ -125,8 +126,8 @@ return function(Frame)
 					LayoutOrder = 1,
 					tag = {
 						["col size-full-0 auto-y"] = true,
-						["gap-xxsmall"] = FFlagMomentsCommentRowRedesignModule,
-						["gap-xsmall"] = not FFlagMomentsCommentRowRedesignModule
+						["gap-xxsmall"] = FFlagMomentsCommentRowRedesign,
+						["gap-xsmall"] = not FFlagMomentsCommentRowRedesign
 					},
 					testId = `moments-comment-main-content-{Frame.commentId}`
 				}, {
@@ -149,32 +150,32 @@ return function(Frame)
 							LayoutOrder = 1,
 							tag = {
 								["shrink auto-xy text-truncate-end"] = true,
-								["text-title-medium content-emphasis"] = FFlagMomentsCommentRowRedesignModule,
-								["text-title-small content-default"] = not FFlagMomentsCommentRowRedesignModule
+								["text-title-medium content-emphasis"] = FFlagMomentsCommentRowRedesign,
+								["text-title-small content-default"] = not FFlagMomentsCommentRowRedesign
 							},
 							Text = Frame.authorLabel,
 							testId = `moments-comment-author-{Frame.commentId}`
 						}),
-						Separator = if FFlagMomentsCommentRowRedesignModule or Frame.metadataLabel == nil then nil else ReactModule.createElement(FoundationModule.Text, {
+						Separator = if FFlagMomentsCommentRowRedesign or Frame.metadataLabel == nil then nil else ReactModule.createElement(FoundationModule.Text, {
 							tag = "auto-xy text-body-small content-muted",
 							LayoutOrder = 2,
 							Text = "·"
 						}),
-						Timestamp = if FFlagMomentsCommentRowRedesignModule then nil else ReactModule.createElement(FoundationModule.Text, {
+						Timestamp = if FFlagMomentsCommentRowRedesign then nil else ReactModule.createElement(FoundationModule.Text, {
 							tag = "auto-xy text-body-small text-truncate-end content-muted",
 							LayoutOrder = 3,
 							Text = Frame.metadataLabel or "",
 							testId = `moments-comment-timestamp-{Frame.commentId}`
 						}),
-						HeaderAction = if FFlagMomentsCommentRowRedesignModule or Frame.headerAction == nil then nil else ReactModule.createElement(FoundationModule.View, { tag = "auto-xy", LayoutOrder = 4 }, { Action = Frame.headerAction }),
-						TranslationToggle = if FFlagMomentsCommentRowRedesignModule then nil else Element
+						HeaderAction = if FFlagMomentsCommentRowRedesign or Frame.headerAction == nil then nil else ReactModule.createElement(FoundationModule.View, { tag = "auto-xy", LayoutOrder = 4 }, { Action = Frame.headerAction }),
+						TranslationToggle = if FFlagMomentsCommentRowRedesign then nil else Element
 					}),
 					Body = ReactModule.createElement(FoundationModule.Text, {
 						tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left",
 						LayoutOrder = 2,
 						Text = Frame.bodyText or Frame.text,
 						RichText = Frame.bodyText ~= nil,
-						textStyle = Frame.bodyTextStyle or (if FFlagMomentsCommentRowRedesignModule then UseTokensResult.Color.Content.Default else UseTokensResult.Color.Content.Emphasis),
+						textStyle = Frame.bodyTextStyle or (if FFlagMomentsCommentRowRedesign then UseTokensResult.Color.Content.Default else UseTokensResult.Color.Content.Emphasis),
 						ref = Frame.bodyRef,
 						onAbsoluteSizeChanged = Frame.onBodyAbsoluteSizeChanged,
 						testId = `moments-comment-body-{Frame.commentId}`
@@ -188,7 +189,7 @@ return function(Frame)
 						testId = `moments-comment-body-measure-{Frame.commentId}`
 					})
 				}),
-				Reaction = if FFlagMomentsCommentRowRedesignModule or not Frame.showReactionControl then nil else ReactModule.createElement(CommentReactionButtonModule, {
+				Reaction = if FFlagMomentsCommentRowRedesign or not Frame.showReactionControl then nil else ReactModule.createElement(CommentReactionButtonModule, {
 					LayoutOrder = 2,
 					commentId = Frame.commentId,
 					isReactionSelected = Frame.isReactionSelected == true,
@@ -197,12 +198,12 @@ return function(Frame)
 					isReactionCountHidden = Frame.isReactionCountHidden,
 					onReactionActivated = Frame.onReactionActivated or noop
 				}),
-				Footer = if FFlagMomentsCommentRowRedesignModule and (Frame.metadataLabel ~= nil or Frame.headerAction ~= nil or Frame.showReactionControl or TranslationToggle ~= nil) then ReactModule.createElement(FoundationModule.View, {
+				Footer = if FFlagMomentsCommentRowRedesign and (Frame.metadataLabel ~= nil or Frame.headerAction ~= nil or Frame.showReactionControl or TranslationToggle ~= nil) then ReactModule.createElement(FoundationModule.View, {
 					LayoutOrder = 2,
 					tag = {
 						["row align-y-center gap-small"] = true,
-						["size-full-0 auto-y"] = not FFlagMomentsCommentRowTrailingReactionModule,
-						["size-full-600"] = FFlagMomentsCommentRowTrailingReactionModule
+						["size-full-0 auto-y"] = not FFlagMomentsCommentRowTrailingReaction,
+						["size-full-600"] = FFlagMomentsCommentRowTrailingReaction
 					},
 					testId = `moments-comment-footer-{Frame.commentId}`
 				}, {
@@ -223,7 +224,7 @@ return function(Frame)
 						HeaderAction = if Frame.headerAction == nil then nil else ReactModule.createElement(FoundationModule.View, { tag = "auto-xy", LayoutOrder = 2 }, { Action = Frame.headerAction }),
 						TranslationToggle = Element
 					}),
-					Reaction = if FFlagMomentsCommentRowTrailingReactionModule or not Frame.showReactionControl then nil else ReactModule.createElement(CommentReactionButtonModule, {
+					Reaction = if FFlagMomentsCommentRowTrailingReaction or not Frame.showReactionControl then nil else ReactModule.createElement(CommentReactionButtonModule, {
 						LayoutOrder = 2,
 						commentId = Frame.commentId,
 						isReactionSelected = Frame.isReactionSelected == true,
@@ -234,7 +235,7 @@ return function(Frame)
 					})
 				}) else nil
 			}),
-			ActionsMenu = if FFlagMomentsCommentRowTrailingReactionModule or ActionsMenu == nil or HasAnchorRef then nil else ReactModule.createElement(CommentActionsMenuModule, {
+			ActionsMenu = if FFlagMomentsCommentRowTrailingReaction or ActionsMenu == nil or HasAnchorRef then nil else ReactModule.createElement(CommentActionsMenuModule, {
 				LayoutOrder = 3,
 				commentId = Frame.commentId,
 				items = ActionsMenu.items,
@@ -245,7 +246,7 @@ return function(Frame)
 			Trailing = if NoHasAnchorRef1 then ReactModule.createElement(FoundationModule.View, {
 				tag = "col align-x-right self-stretch auto-x",
 				LayoutOrder = 3,
-				onAbsoluteSizeChanged = if FFlagMomentsCommentsAttachSheetScrollerModule then UseResult else nil,
+				onAbsoluteSizeChanged = if FFlagMomentsCommentsAttachSheetScroller then UseResult else nil,
 				testId = `moments-comment-trailing-{Frame.commentId}`
 			}, {
 				ActionsMenu = if ActionsMenu == nil or HasAnchorRef then nil else ReactModule.createElement(CommentActionsMenuModule, {

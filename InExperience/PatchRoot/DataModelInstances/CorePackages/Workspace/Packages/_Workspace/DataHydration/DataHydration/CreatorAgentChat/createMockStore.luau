@@ -1,7 +1,9 @@
 ﻿local HttpService = game:GetService("HttpService")
 local AcpProtocolModule = require(script.Parent.Acp.AcpProtocol)
 local _ = require(script.Parent.types)
-local FFlagDataHydrationAccountReset = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags).FFlagDataHydrationAccountReset
+local SharedFlagsModule = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags)
+local FFlagDataHydrationAccountReset = SharedFlagsModule.FFlagDataHydrationAccountReset
+local FFlagBuildMegaCookBonus = SharedFlagsModule.FFlagBuildMegaCookBonus
 local CreateCreatorAgentChatStoreModule = require(script.Parent.createCreatorAgentChatStore)
 local FFlagBuildExperiencePromptQueueModule = require(script.Parent.FFlagBuildExperiencePromptQueue)
 local _ = require(script.Parent.Queue.mockQueueServerTypes)
@@ -51,7 +53,7 @@ local function httpStatusForCode(Code): number
 end
 
 return function(p1)
-	-- upvalues: AcpProtocolModule (copy), streamWords (copy), FFlagBuildExperiencePromptQueueModule (copy), FFlagDataHydrationAccountReset (copy), jsonError (copy), httpStatusForCode (copy), jsonOk (copy), HttpService (copy), CreateCreatorAgentChatStoreModule (copy)
+	-- upvalues: FFlagBuildMegaCookBonus (copy), AcpProtocolModule (copy), streamWords (copy), FFlagBuildExperiencePromptQueueModule (copy), FFlagDataHydrationAccountReset (copy), jsonError (copy), httpStatusForCode (copy), jsonOk (copy), HttpService (copy), CreateCreatorAgentChatStoreModule (copy)
 	local P8 = p1 or {}
 	local ChunkDelay = P8.chunkDelay or 0.04
 	local t = {}
@@ -59,6 +61,7 @@ return function(p1)
 	local t1 = {}
 	local Copy = table.clone(P8.initialUnreadGames or {})
 	local Copy1 = table.clone(P8.initialUnreadPlaytests or {})
+	local Copy2 = if FFlagBuildMegaCookBonus and P8.activePromo then table.clone(P8.activePromo) else nil
 	
 	if P8.initialSessions then
 		for _, initialSession in P8.initialSessions do
@@ -840,6 +843,27 @@ return function(p1)
 		end
 	}
 	
+	if FFlagBuildMegaCookBonus then
+		config[AcpProtocolModule.Methods.PromoActive] = function()
+			-- upvalues: P8 (copy), AcpProtocolModule (upval), Copy2 (copy)
+			if P8.failPromoActive then
+				return nil, {
+					message = "Method not found",
+					code = AcpProtocolModule.ErrorCodes.MethodNotFound
+				}
+			else
+				return { promo = if Copy2 then table.clone(Copy2) else nil }, nil
+			end
+		end
+		
+		config[AcpProtocolModule.Methods.PromoDismiss] = function(p10)
+			-- upvalues: Copy2 (copy)
+			if Copy2 ~= nil and Copy2.promoId == p10.promoId then
+				Copy2.seen = true
+			end
+			return {}, nil
+		end
+	end
 	local function dispatch(p10)
 		-- upvalues: AcpProtocolModule (upval), t (copy), jsonError (upval), httpStatusForCode (upval), FFlagBuildExperiencePromptQueueModule (upval), P8 (copy), runResponder (copy), FFlagDataHydrationAccountReset (upval), jsonOk (upval), config (copy)
 		if p10.method == AcpProtocolModule.Methods.SessionPrompt then

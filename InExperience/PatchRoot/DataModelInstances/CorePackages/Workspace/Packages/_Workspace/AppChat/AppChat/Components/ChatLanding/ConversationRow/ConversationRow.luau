@@ -5,9 +5,7 @@ local FoundationModule = require(Parent.Foundation)
 local DomLocatorsModule = require(AppChat.Utils.DomLocators)
 local SquadsModule = require(Parent.Squads)
 local FFlagDebugAppChatEnableDomLocatorsModule = require(AppChat.Flags.FFlagDebugAppChatEnableDomLocators)
-local FFlagAppChatExtendConversationListRowDividersModule = require(AppChat.Flags.FFlagAppChatExtendConversationListRowDividers)
 local FFlagAppChatRemoveConversationListDividerModule = require(AppChat.Flags.FFlagAppChatRemoveConversationListDivider)
-local FFlagAppChatTimestampInSubtitleConversationRowModule = require(AppChat.Flags.FFlagAppChatTimestampInSubtitleConversationRow)
 local ConversationFacePileModule = require(AppChat.Components.Cells.ConversationFacePile)
 local ConversationRowSubtitleModule = require(script.Parent.ConversationRowSubtitle)
 local UseConversationRowPresentationModule = require(script.Parent.useConversationRowPresentation)
@@ -17,7 +15,7 @@ local SquadJoinButton = SquadsModule.SquadJoinButton
 local MemoResult = ReactModule.memo(ConversationFacePileModule)
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Callback)
-	-- upvalues: UseConversationRowPresentationModule (copy), FoundationModule (copy), ReactModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), FFlagAppChatExtendConversationListRowDividersModule (copy), MemoResult (copy), FFlagAppChatTimestampInSubtitleConversationRowModule (copy), ConversationRowSubtitleModule (copy), SquadComponentAccessWrapper (copy), SquadJoinButton (copy), SquadButtonSourceEnum (copy), DomLocatorsModule (copy), FFlagAppChatRemoveConversationListDividerModule (copy)
+	-- upvalues: UseConversationRowPresentationModule (copy), FoundationModule (copy), ReactModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), MemoResult (copy), ConversationRowSubtitleModule (copy), SquadComponentAccessWrapper (copy), SquadJoinButton (copy), SquadButtonSourceEnum (copy), DomLocatorsModule (copy), FFlagAppChatRemoveConversationListDividerModule (copy)
 	local UseConversationRowPresentationModuleResult = UseConversationRowPresentationModule({
 		conversationId = p1.conversationId,
 		entryHeight = p1.entryHeight,
@@ -46,7 +44,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Callback)
 	end, { Callback, RowRef })
 	
 	if UseConversationRowPresentationModuleResult.hasConversation then
-		local _UDim = UDim.new(0, UseConversationRowPresentationModuleResult.pagePaddingRight)
 		local ShowBackground = UseConversationRowPresentationModuleResult.showBackground
 		
 		return ReactModule.createElement(FoundationModule.View, {
@@ -57,7 +54,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Callback)
 		}, {
 			cell = ReactModule.createElement(FoundationModule.View, {
 				Name = "cell",
-				Size = if FFlagAppChatExtendConversationListRowDividersModule then nil else UDim2.fromScale(1, 1),
 				tag = { ["size-full"] = true, ["bg-surface-0"] = ShowBackground },
 				backgroundStyle = if ShowBackground then nil else UseTokensResult.Color.None,
 				selection = { Selectable = true },
@@ -72,10 +68,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Callback)
 				}) else nil,
 				content = ReactModule.createElement(FoundationModule.View, {
 					tag = "row align-y-center gap-small size-full",
-					Size = if FFlagAppChatExtendConversationListRowDividersModule then nil else UDim2.fromScale(1, 1),
 					padding = {
-						left = UDim.new(0, UseConversationRowPresentationModuleResult.pagePaddingLeft),
-						right = if FFlagAppChatExtendConversationListRowDividersModule then nil else _UDim
+						left = UDim.new(0, UseConversationRowPresentationModuleResult.pagePaddingLeft)
 					}
 				}, {
 					avatar = ReactModule.createElement(FoundationModule.View, { tag = "size-1000-1000", LayoutOrder = 0 }, {
@@ -96,7 +90,9 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Callback)
 							tag = "row align-y-center fill gap-small size-full-0 clip",
 							Name = "mainContent",
 							LayoutOrder = 1,
-							padding = if FFlagAppChatExtendConversationListRowDividersModule then { right = _UDim } else nil
+							padding = {
+								right = UDim.new(0, UseConversationRowPresentationModuleResult.pagePaddingRight)
+							}
 						}, {
 							info = ReactModule.createElement(FoundationModule.View, {
 								tag = "col align-y-center fill gap-xxsmall size-0-full clip",
@@ -126,16 +122,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Callback)
 										})
 									})
 								}),
-								subtitle = if FFlagAppChatTimestampInSubtitleConversationRowModule then nil else ReactModule.createElement(FoundationModule.Text, {
-									tag = "size-full-0 auto-y text-body-small text-align-x-left text-truncate-end content-default",
-									LayoutOrder = 2,
-									Text = UseConversationRowPresentationModuleResult.subtitleText
-								}),
-								subtitleRow = if FFlagAppChatTimestampInSubtitleConversationRowModule then ReactModule.createElement(ConversationRowSubtitleModule, {
+								subtitleRow = ReactModule.createElement(ConversationRowSubtitleModule, {
 									LayoutOrder = 2,
 									subtitleText = UseConversationRowPresentationModuleResult.subtitleText,
 									timestampText = UseConversationRowPresentationModuleResult.timestampText
-								}) else nil
+								})
 							}),
 							rightContent = ReactModule.createElement(FoundationModule.View, {
 								tag = "row align-y-center size-0-full auto-x",
@@ -169,12 +160,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Callback)
 									LayoutOrder = 1,
 									Visible = UseConversationRowPresentationModuleResult.showTimestamp
 								}, {
-									timestamp = if FFlagAppChatTimestampInSubtitleConversationRowModule then nil else ReactModule.createElement(FoundationModule.Text, {
-										tag = "auto-xy text-body-small content-default",
-										Name = "timeStamp",
-										LayoutOrder = 1,
-										Text = UseConversationRowPresentationModuleResult.timestampText
-									}),
 									unreadDot = ReactModule.createElement(FoundationModule.View, {
 										tag = "size-200-200 radius-circle bg-action-emphasis",
 										Name = "unreadDot",

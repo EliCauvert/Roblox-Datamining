@@ -1,5 +1,6 @@
 ﻿local SharedFlagsModule = require(script:FindFirstAncestor("DataHydration").Parent.SharedFlags)
 local TypesModule = require(script.types)
+local FFlagBuildMegaCookBonus = SharedFlagsModule.FFlagBuildMegaCookBonus
 local FFlagBuildExperienceManageGamePass = SharedFlagsModule.FFlagBuildExperienceManageGamePass
 local FFlagBuildExperienceManageSubscription = SharedFlagsModule.FFlagBuildExperienceManageSubscription
 local FFlagBuildExperienceManageMonetizationTool = SharedFlagsModule.FFlagBuildExperienceManageMonetizationTool
@@ -20,6 +21,9 @@ return {
 		require(script.unreadStoreTelemetry).setReporter(p1)
 	end,
 	createUnreadStore = require(script.createUnreadStore),
+	getPromoStore = if FFlagBuildMegaCookBonus then require(script.getPromoStore) else nil,
+	createPromoStore = if FFlagBuildMegaCookBonus then require(script.createPromoStore) else nil,
+	promoTiming = if FFlagBuildMegaCookBonus then require(script.promoTiming) else nil,
 	createCreatorAgentChatStore = require(script.createCreatorAgentChatStore),
 	createMockStore = require(script.createMockStore),
 	TurnStateReducer = require(script.turnState),

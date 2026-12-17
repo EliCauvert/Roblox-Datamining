@@ -9,11 +9,10 @@ local Skeleton = FoundationModule.Skeleton
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local UseFoundationPresenceModule = require(AppChat.Hooks.useFoundationPresence)
-local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
 local FFlagAppChatDiscloseUpdateSecondVersion = require(Parent.SharedFlags).FFlagAppChatDiscloseUpdateSecondVersion
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: UseTokensFunction (copy), UseFoundationPresenceModule (copy), UseLocalizationFunction (copy), FFlagAppChatDiscloseUpdateSecondVersion (copy), UniversalAppPolicyModule (copy), ReactModule (copy), FoundationModule (copy), Skeleton (copy), UserTile (copy), LayoutMode (copy), FFlagAppChatConsoleFocusFixesModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseFoundationPresenceModule (copy), UseLocalizationFunction (copy), FFlagAppChatDiscloseUpdateSecondVersion (copy), UniversalAppPolicyModule (copy), ReactModule (copy), FoundationModule (copy), Skeleton (copy), UserTile (copy), LayoutMode (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Size = UseTokensResult.Size
 	local UseFoundationPresenceModuleResult = UseFoundationPresenceModule(p1.userId)
@@ -57,12 +56,12 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			}) else ReactModule.createElement(FoundationModule.View, { tag = "size-1200-1200", LayoutOrder = 1 }, {
 				ReactModule.createElement(UserTile, {
 					dontTruncateTitle = true,
+					selectable = false,
 					userId = tostring(p1.userId),
 					layoutMode = LayoutMode.compact,
 					userPresenceType = UseFoundationPresenceModuleResult.presence,
 					onActivated = p1.onAvatarActivated,
-					isRobloxSubscriber = p1.isRobloxSubscriber,
-					selectable = not FFlagAppChatConsoleFocusFixesModule and nil
+					isRobloxSubscriber = p1.isRobloxSubscriber
 				})
 			}),
 			AvatarTextContainer = ReactModule.createElement(FoundationModule.View, {

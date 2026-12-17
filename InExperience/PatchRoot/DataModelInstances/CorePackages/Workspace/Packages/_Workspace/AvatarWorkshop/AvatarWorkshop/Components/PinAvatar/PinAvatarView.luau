@@ -3,6 +3,8 @@ local Parent = AvatarWorkshop.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local AddAvatarFirstDialogModule = require(AvatarWorkshop.Components.AddAvatarFirstDialog.AddAvatarFirstDialog)
+local FFlagAvatarWorkshopGamepadSupportModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopGamepadSupport)
+local UseDialogGamepadFocusModule = require(AvatarWorkshop.Hooks.useDialogGamepadFocus)
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local Dialog = FoundationModule.Dialog
 local DialogSize = FoundationModule.Enums.DialogSize
@@ -12,14 +14,15 @@ local InputSize = FoundationModule.Enums.InputSize
 local Orientation = FoundationModule.Enums.Orientation
 
 local function ConfirmDialog(p1)
-	-- upvalues: Orientation (copy), ButtonVariant (copy), ReactModule (copy), Dialog (copy), DialogSize (copy)
+	-- upvalues: FFlagAvatarWorkshopGamepadSupportModule (copy), UseDialogGamepadFocusModule (copy), Orientation (copy), ButtonVariant (copy), ReactModule (copy), Dialog (copy), DialogSize (copy)
 	local OnCancel = p1.onCancel
 	
 	return ReactModule.createElement(Dialog.Root, {
 		disablePortal = false,
 		hasBackdrop = true,
 		size = DialogSize.Small,
-		onClose = OnCancel
+		onClose = OnCancel,
+		ref = if FFlagAvatarWorkshopGamepadSupportModule then UseDialogGamepadFocusModule(OnCancel) else nil
 	}, {
 		DialogTitle = ReactModule.createElement(Dialog.Title, { text = p1.confirmTitle }),
 		DialogContent = ReactModule.createElement(Dialog.Content, nil, {

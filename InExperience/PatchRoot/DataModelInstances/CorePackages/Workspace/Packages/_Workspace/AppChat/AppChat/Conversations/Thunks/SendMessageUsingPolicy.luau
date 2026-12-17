@@ -6,8 +6,6 @@ local ConstantsModule = require(AppChat.Constants)
 local PromiseModule = require(Parent.Promise)
 local StatusCodes = require(Parent.Http).StatusCodes
 local ResponseStatus = require(Parent.AppChatNetworking).Constants.ResponseStatus
-local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
-local FFlagAppChatMessageTTIMilestonesModule = require(AppChat.Flags.FFlagAppChatMessageTTIMilestones)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local NewResult = require(AppChat.Logger):new(script.Name)
 
@@ -28,19 +26,17 @@ local function invokeSendMessage(p1, p2)
 end
 
 return function(p1, _)
-	-- upvalues: FFlagDisableLegacyReportToDiagModule (copy), RequestTimeDiag (copy), ConstantsModule (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatMessageTTIMilestonesModule (copy), AppChatPerfTrackerModule (copy), invokeSendMessage (copy), StatusCodes (copy), ResponseStatus (copy), PromiseModule (copy)
+	-- upvalues: FFlagDisableLegacyReportToDiagModule (copy), RequestTimeDiag (copy), ConstantsModule (copy), AppChatPerfTrackerModule (copy), invokeSendMessage (copy), StatusCodes (copy), ResponseStatus (copy), PromiseModule (copy)
 	local NewResult = if FFlagDisableLegacyReportToDiagModule then nil else RequestTimeDiag:new(ConstantsModule.PerformanceMeasurement.LUA_CHAT_SEND_MESSAGE)
 	
 	return function(p2)
-		-- upvalues: p1 (copy), FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), AppChatPerfTrackerModule (upval), invokeSendMessage (upval), NewResult (copy), StatusCodes (upval), ResponseStatus (upval), PromiseModule (upval)
+		-- upvalues: p1 (copy), AppChatPerfTrackerModule (upval), invokeSendMessage (upval), NewResult (copy), StatusCodes (upval), ResponseStatus (upval), PromiseModule (upval)
 		p1:onBeforeSendingMessage(p2)
+		local config = { conversationId = p1.conversationId }
+		AppChatPerfTrackerModule.trackMilestone(AppChatPerfTrackerModule.Events.MessageSendTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name, config)
+		AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.MessageSendTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Subphase.NetworkFetch, config)
+		AppChatPerfTrackerModule.trackRequest(AppChatPerfTrackerModule.Events.MessageSendTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name, "SendChatTextMessage", config)
 		
-		if FFlagAppChatPerfTrackingModule and FFlagAppChatMessageTTIMilestonesModule then
-			local config = { conversationId = p1.conversationId }
-			AppChatPerfTrackerModule.trackMilestone(AppChatPerfTrackerModule.Events.MessageSendTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name, config)
-			AppChatPerfTrackerModule.trackSubphase(AppChatPerfTrackerModule.Events.MessageSendTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Subphase.NetworkFetch, config)
-			AppChatPerfTrackerModule.trackRequest(AppChatPerfTrackerModule.Events.MessageSendTTI, AppChatPerfTrackerModule.Milestone.PrimaryDataStarted.Name, "SendChatTextMessage", config)
-		end
 		return invokeSendMessage(p1, p2):andThen(function(Result)
 			-- upvalues: NewResult (upval), StatusCodes (upval), ResponseStatus (upval), PromiseModule (upval)
 			if NewResult then

@@ -1,7 +1,6 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local ReactModule = require(BuildExperience.Parent.React)
 local _ = require(BuildExperience.Chat.chatTypes)
-local FFlagBuildExperienceChatPerfOptModule = require(BuildExperience.Flags.FFlagBuildExperienceChatPerfOpt)
 local FFlagBuildExperienceOptimisticAnsweredQuestionStepModule = require(BuildExperience.Flags.FFlagBuildExperienceOptimisticAnsweredQuestionStep)
 local UseStepRowsFunction = require(script.Parent.useStepRows).useStepRows
 
@@ -11,7 +10,7 @@ local function _(p1): boolean
 end
 
 return function(p1)
-	-- upvalues: UseStepRowsFunction (copy), ReactModule (copy), FFlagBuildExperienceOptimisticAnsweredQuestionStepModule (copy), FFlagBuildExperienceChatPerfOptModule (copy)
+	-- upvalues: UseStepRowsFunction (copy), ReactModule (copy), FFlagBuildExperienceOptimisticAnsweredQuestionStepModule (copy)
 	local UseStepRowsResult = UseStepRowsFunction(p1.segment)
 	local CountUseStepRowsResult = #UseStepRowsResult
 	local OnRowCountFunction = p1.onRowCount
@@ -55,7 +54,6 @@ return function(p1)
 		local IsTextMatch = if OpenRow == nil then Text == AutoOpenRowId else OpenRow
 		table.insert(Rows, {
 			key = value.key,
-			rowId = if FFlagBuildExperienceChatPerfOptModule then Text else nil,
 			index = StartIndex + i1,
 			title = value.title,
 			body = value.body,
@@ -65,13 +63,12 @@ return function(p1)
 			isFailed = value.isFailed == true,
 			isLast = p1.isLastList and i1 == CountUseStepRowsResult,
 			isExpanded = IsTextMatch,
-			onToggle = if FFlagBuildExperienceChatPerfOptModule then nil else function()
+			onToggle = function()
 				-- upvalues: OnToggleRowFunction (copy), Text (copy), IsTextMatch (copy)
 				if OnToggleRowFunction ~= nil then
 					OnToggleRowFunction(Text, not IsTextMatch)
 				end
-			end,
-			onToggleRow = if FFlagBuildExperienceChatPerfOptModule then OnToggleRowFunction else nil
+			end
 		})
 	end
 	return { rows = Rows }

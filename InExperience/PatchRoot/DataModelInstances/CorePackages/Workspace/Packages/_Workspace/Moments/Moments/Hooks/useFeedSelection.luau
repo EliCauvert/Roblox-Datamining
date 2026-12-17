@@ -1,5 +1,6 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local ReactModule = require(Parent.React)
 local _ = require(Moments.Components.Feed.FeedTypes)
 local CreateMockFeedSourceModule = require(Moments.Components.Feed.Sources.createMockFeedSource)
@@ -8,22 +9,21 @@ local MomentsFeedTypeModule = require(Moments.Enums.MomentsFeedType)
 local NavigationDestinationTypeModule = require(Moments.Enums.NavigationDestinationType)
 local CreateFollowingFeedSourceModule = require(Moments.Stores.GetMomentsStore.createFollowingFeedSource)
 local IsStudioModule = require(Parent.MomentsCommon.isStudio)
-local GetFFlagArgusStudioMockFeedModule = require(Moments.Flags.GetFFlagArgusStudioMockFeed)
-local FFlagMomentsNavigationEventModule = require(Moments.Flags.FFlagMomentsNavigationEvent)
-local FFlagMomentsRecommendationFeedTypeModule = require(Moments.Flags.FFlagMomentsRecommendationFeedType)
+local FFlagMomentsNavigationEvent = SharedFlagsModule.FFlagMomentsNavigationEvent
+local FFlagMomentsRecommendationFeedType = SharedFlagsModule.FFlagMomentsRecommendationFeedType
 
 local function _(Trending)
-	-- upvalues: FFlagMomentsNavigationEventModule (copy), MomentsFeedTypeModule (copy), NavigationDestinationTypeModule (copy)
-	return if FFlagMomentsNavigationEventModule and Trending == MomentsFeedTypeModule.Trending then NavigationDestinationTypeModule.Trending else nil
+	-- upvalues: FFlagMomentsNavigationEvent (copy), MomentsFeedTypeModule (copy), NavigationDestinationTypeModule (copy)
+	return if FFlagMomentsNavigationEvent and Trending == MomentsFeedTypeModule.Trending then NavigationDestinationTypeModule.Trending else nil
 end
 
 local _ = function()
-	-- upvalues: IsStudioModule (copy), GetFFlagArgusStudioMockFeedModule (copy), CreateMockFeedSourceModule (copy), CreateFollowingFeedSourceModule (copy)
-	return if IsStudioModule() and GetFFlagArgusStudioMockFeedModule() then CreateMockFeedSourceModule() else CreateFollowingFeedSourceModule()
+	-- upvalues: IsStudioModule (copy), SharedFlagsModule (copy), CreateMockFeedSourceModule (copy), CreateFollowingFeedSourceModule (copy)
+	return if IsStudioModule() and SharedFlagsModule.FFlagArgusStudioMockFeed then CreateMockFeedSourceModule() else CreateFollowingFeedSourceModule()
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), MomentsFeedTypeModule (copy), FFlagMomentsNavigationEventModule (copy), NavigationDestinationTypeModule (copy), IsStudioModule (copy), GetFFlagArgusStudioMockFeedModule (copy), CreateMockFeedSourceModule (copy), CreateFollowingFeedSourceModule (copy), FFlagMomentsRecommendationFeedTypeModule (copy), FollowingFeedStateModule (copy)
+	-- upvalues: ReactModule (copy), MomentsFeedTypeModule (copy), FFlagMomentsNavigationEvent (copy), NavigationDestinationTypeModule (copy), IsStudioModule (copy), SharedFlagsModule (copy), CreateMockFeedSourceModule (copy), CreateFollowingFeedSourceModule (copy), FFlagMomentsRecommendationFeedType (copy), FollowingFeedStateModule (copy)
 	local RefreshFeedFunction = p1.refreshFeed
 	local FlushViewFunction = p1.flushView
 	local UseStateResult, UseStateResult2 = ReactModule.useState(MomentsFeedTypeModule.Trending)
@@ -34,13 +34,13 @@ return function(p1)
 		return UseRefResult.current
 	end, {})
 	local UseResult1 = ReactModule.useCallback(function(Current)
-		-- upvalues: UseRefResult (copy), RefreshFeedFunction (copy), FFlagMomentsNavigationEventModule (upval), MomentsFeedTypeModule (upval), NavigationDestinationTypeModule (upval), FlushViewFunction (copy), UseStateResult2 (copy)
+		-- upvalues: UseRefResult (copy), RefreshFeedFunction (copy), FFlagMomentsNavigationEvent (upval), MomentsFeedTypeModule (upval), NavigationDestinationTypeModule (upval), FlushViewFunction (copy), UseStateResult2 (copy)
 		if UseRefResult.current == Current then
-			RefreshFeedFunction(if FFlagMomentsNavigationEventModule and Current == MomentsFeedTypeModule.Trending then NavigationDestinationTypeModule.Trending else nil)
+			RefreshFeedFunction(if FFlagMomentsNavigationEvent and Current == MomentsFeedTypeModule.Trending then NavigationDestinationTypeModule.Trending else nil)
 			
 			return
 		else
-			FlushViewFunction(if FFlagMomentsNavigationEventModule and Current == MomentsFeedTypeModule.Trending then NavigationDestinationTypeModule.Trending else nil)
+			FlushViewFunction(if FFlagMomentsNavigationEvent and Current == MomentsFeedTypeModule.Trending then NavigationDestinationTypeModule.Trending else nil)
 			UseRefResult.current = Current
 			UseStateResult2(Current)
 		end
@@ -48,11 +48,11 @@ return function(p1)
 	local IsUseStateResultMatch = UseStateResult == MomentsFeedTypeModule.Following
 	
 	if IsUseStateResultMatch and UseRefResult1.current == nil then
-		UseRefResult1.current = if IsStudioModule() and GetFFlagArgusStudioMockFeedModule() then CreateMockFeedSourceModule() else CreateFollowingFeedSourceModule()
+		UseRefResult1.current = if IsStudioModule() and SharedFlagsModule.FFlagArgusStudioMockFeed then CreateMockFeedSourceModule() else CreateFollowingFeedSourceModule()
 	end
 	local Current = UseRefResult1.current
 	local Current1 = if IsUseStateResultMatch and Current ~= nil then Current else p1.trendingSource
-	local FollowingTelemetry = if FFlagMomentsRecommendationFeedTypeModule and IsUseStateResultMatch then p1.followingTelemetry elseif IsUseStateResultMatch then nil else p1.trendingTelemetry
+	local FollowingTelemetry = if FFlagMomentsRecommendationFeedType and IsUseStateResultMatch then p1.followingTelemetry elseif IsUseStateResultMatch then nil else p1.trendingTelemetry
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: IsUseStateResultMatch (copy), UseResult1 (copy), MomentsFeedTypeModule (upval), ReactModule (upval), FollowingFeedStateModule (upval)
 		if IsUseStateResultMatch then

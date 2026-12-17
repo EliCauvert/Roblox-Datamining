@@ -22,13 +22,13 @@ local _ = require(Moments.Stores.GetToastStore.createToastStore)
 local ConstantsModule = require(Moments.Constants)
 local MomentLayoutModule = require(Moments.Components.Feed.Items.Moment.momentLayout)
 local UseScreenBottomInsetModule = require(Moments.Hooks.useScreenBottomInset)
-local FFlagMomentsEngagementToastsModule = require(Moments.Flags.FFlagMomentsEngagementToasts)
-local FFlagMomentsEngagementToastSwipeModule = require(Moments.Flags.FFlagMomentsEngagementToastSwipe)
-local FFlagMomentsToastOverlayAboveSheetsModule = require(Moments.Flags.FFlagMomentsToastOverlayAboveSheets)
+local FFlagMomentsEngagementToasts = SharedFlagsModule.FFlagMomentsEngagementToasts
+local FFlagMomentsEngagementToastSwipe = SharedFlagsModule.FFlagMomentsEngagementToastSwipe
+local FFlagMomentsToastOverlayAboveSheets = SharedFlagsModule.FFlagMomentsToastOverlayAboveSheets
 local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
 local FFlagMomentsPostFeedbackPostingSnackbar = SharedFlagsModule.FFlagMomentsPostFeedbackPostingSnackbar
-local GetExperienceDetailsSheetStoreModule = if FFlagMomentsToastOverlayAboveSheetsModule then require(Moments.ExperienceDetailsSheet.Sheet.getExperienceDetailsSheetStore) else nil
-local GetCommentsSheetStoreModule = if FFlagMomentsToastOverlayAboveSheetsModule and FFlagMomentsComments then require(Moments.Components.Comments.Sheet.getCommentsSheetStore) else nil
+local GetExperienceDetailsSheetStoreModule = if FFlagMomentsToastOverlayAboveSheets then require(Moments.ExperienceDetailsSheet.Sheet.getExperienceDetailsSheetStore) else nil
+local GetCommentsSheetStoreModule = if FFlagMomentsToastOverlayAboveSheets and FFlagMomentsComments then require(Moments.Components.Comments.Sheet.getCommentsSheetStore) else nil
 
 local function ToastItem(p1)
 	-- upvalues: ReactModule (copy), SnackbarDEPRECATED (copy), ThumbnailToastModule (copy), Toast (copy)
@@ -150,7 +150,7 @@ local function TopToastStack(p2)
 end
 
 local function PlacedToastStacks(p2)
-	-- upvalues: UseDeviceInsetsFunction (copy), UseTokensFunction (copy), ReactModule (copy), ToastItem (copy), FFlagMomentsToastOverlayAboveSheetsModule (copy), TopToastStack (copy), View (copy), ConstantsModule (copy), BottomToastStack (copy), BelowHeaderToastStack (copy)
+	-- upvalues: UseDeviceInsetsFunction (copy), UseTokensFunction (copy), ReactModule (copy), ToastItem (copy), FFlagMomentsToastOverlayAboveSheets (copy), TopToastStack (copy), View (copy), ConstantsModule (copy), BottomToastStack (copy), BelowHeaderToastStack (copy)
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
 	local UseTokensResult = UseTokensFunction()
 	local Children = {}
@@ -179,7 +179,7 @@ local function PlacedToastStacks(p2)
 		end
 	end
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
-		Top = if FFlagMomentsToastOverlayAboveSheetsModule then if Flag then ReactModule.createElement(TopToastStack, { children = Children, isTopShell = p2.isTopShell }) else nil else ReactModule.createElement(View, {
+		Top = if FFlagMomentsToastOverlayAboveSheets then if Flag then ReactModule.createElement(TopToastStack, { children = Children, isTopShell = p2.isTopShell }) else nil else ReactModule.createElement(View, {
 			tag = "col gap-small position-top-center anchor-top-center auto-xy",
 			ZIndex = ConstantsModule.ZIndex.Toasts,
 			padding = {
@@ -322,7 +322,7 @@ local function SwipeToastLayer(p4)
 end
 
 local function SwipeToastOverlay(p5)
-	-- upvalues: ReactModule (copy), PlacedToastStacks (copy), FFlagMomentsToastOverlayAboveSheetsModule (copy), SwipeToastLayer (copy)
+	-- upvalues: ReactModule (copy), PlacedToastStacks (copy), FFlagMomentsToastOverlayAboveSheets (copy), SwipeToastLayer (copy)
 	local Toasts = {}
 	local Entries = {}
 	
@@ -334,7 +334,7 @@ local function SwipeToastOverlay(p5)
 			toasts = Toasts,
 			onDismiss = p5.onDismiss,
 			toastWidth = p5.toastWidth,
-			isTopShell = if FFlagMomentsToastOverlayAboveSheetsModule then p5.isTopShell else nil
+			isTopShell = if FFlagMomentsToastOverlayAboveSheets then p5.isTopShell else nil
 		}) else nil,
 		SwipeLayer = ReactModule.createElement(SwipeToastLayer, {
 			entries = Entries,
@@ -345,7 +345,7 @@ local function SwipeToastOverlay(p5)
 end
 
 return function(p6)
-	-- upvalues: GetToastStoreModule (copy), SignalsReactModule (copy), UseDeviceInsetsFunction (copy), UseScreenSizeFunction (copy), UseTokensFunction (copy), ReactModule (copy), FFlagMomentsEngagementToastsModule (copy), FFlagMomentsEngagementToastSwipeModule (copy), SwipeToastOverlay (copy), FFlagMomentsToastOverlayAboveSheetsModule (copy), FFlagMomentsPostFeedbackPostingSnackbar (copy), PlacedToastStacks (copy), ToastItem (copy), TopToastStack (copy), View (copy), ConstantsModule (copy)
+	-- upvalues: GetToastStoreModule (copy), SignalsReactModule (copy), UseDeviceInsetsFunction (copy), UseScreenSizeFunction (copy), UseTokensFunction (copy), ReactModule (copy), FFlagMomentsEngagementToasts (copy), FFlagMomentsEngagementToastSwipe (copy), SwipeToastOverlay (copy), FFlagMomentsToastOverlayAboveSheets (copy), FFlagMomentsPostFeedbackPostingSnackbar (copy), PlacedToastStacks (copy), ToastItem (copy), TopToastStack (copy), View (copy), ConstantsModule (copy)
 	local ToastStoreModule = GetToastStoreModule(false)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(ToastStoreModule.getToasts)
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
@@ -356,12 +356,12 @@ return function(p6)
 		ToastStoreModule.dismissToast(p7)
 	end, { ToastStoreModule.dismissToast })
 	
-	if FFlagMomentsEngagementToastsModule and FFlagMomentsEngagementToastSwipeModule then
+	if FFlagMomentsEngagementToasts and FFlagMomentsEngagementToastSwipe then
 		return ReactModule.createElement(SwipeToastOverlay, {
 			toasts = UseSignalStateResult,
 			onDismiss = UseResult,
 			toastWidth = UDim.new(0, (math.min(400, UseScreenSizeResult.X - 40))),
-			isTopShell = if FFlagMomentsToastOverlayAboveSheetsModule and p6 ~= nil then p6.isTopShell else nil
+			isTopShell = if FFlagMomentsToastOverlayAboveSheets and p6 ~= nil then p6.isTopShell else nil
 		})
 	end
 	if #UseSignalStateResult == 0 then
@@ -369,12 +369,12 @@ return function(p6)
 	end
 	local _UDim = UDim.new(0, (math.min(400, UseScreenSizeResult.X - 40)))
 	
-	if FFlagMomentsPostFeedbackPostingSnackbar or FFlagMomentsEngagementToastsModule then
+	if FFlagMomentsPostFeedbackPostingSnackbar or FFlagMomentsEngagementToasts then
 		return ReactModule.createElement(PlacedToastStacks, {
 			toasts = UseSignalStateResult,
 			onDismiss = UseResult,
 			toastWidth = _UDim,
-			isTopShell = if FFlagMomentsToastOverlayAboveSheetsModule and p6 ~= nil then p6.isTopShell else nil
+			isTopShell = if FFlagMomentsToastOverlayAboveSheets and p6 ~= nil then p6.isTopShell else nil
 		})
 	end
 	local Children = {}
@@ -382,7 +382,7 @@ return function(p6)
 	for _, Entry in UseSignalStateResult do
 		Children["Toast_" .. tostring(Entry.id)] = ReactModule.createElement(ToastItem, { entry = Entry, onDismiss = UseResult, toastWidth = _UDim })
 	end
-	return if FFlagMomentsToastOverlayAboveSheetsModule then ReactModule.createElement(TopToastStack, {
+	return if FFlagMomentsToastOverlayAboveSheets then ReactModule.createElement(TopToastStack, {
 		children = Children,
 		isTopShell = if p6 == nil then nil else p6.isTopShell
 	}) else ReactModule.createElement(View, {

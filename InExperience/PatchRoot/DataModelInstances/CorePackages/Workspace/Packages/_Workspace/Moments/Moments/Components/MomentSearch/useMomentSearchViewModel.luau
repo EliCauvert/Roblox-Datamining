@@ -1,5 +1,6 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local LocalizationService = game:GetService("LocalizationService")
 local AppCompositionModule = require(Parent.AppComposition)
 local FoundationModule = require(Parent.Foundation)
@@ -17,9 +18,9 @@ local _ = require(script.Parent.MomentSearchTileView)
 local _ = require(Moments.Components.Feed.FeedTypes)
 local CreateSnapshotFeedSourceModule = require(Moments.Components.Feed.Sources.createSnapshotFeedSource)
 local ToMediaItemModule = require(Moments.Components.Feed.Media.toMediaItem)
-local FFlagMomentsContextualMenuFocusNavigationModule = require(Moments.Flags.FFlagMomentsContextualMenuFocusNavigation)
-local FFlagMomentsSearchInterfaceModule = require(Moments.Flags.FFlagMomentsSearchInterface)
-local GetCommentsSheetStoreModule = if FFlagMomentsSearchInterfaceModule then require(Moments.Components.Comments.Sheet.getCommentsSheetStore) else nil
+local FFlagMomentsContextualMenuFocusNavigation = SharedFlagsModule.FFlagMomentsContextualMenuFocusNavigation
+local FFlagMomentsSearchInterface = SharedFlagsModule.FFlagMomentsSearchInterface
+local GetCommentsSheetStoreModule = if FFlagMomentsSearchInterface then require(Moments.Components.Comments.Sheet.getCommentsSheetStore) else nil
 local UseSignalStateFunction = SignalsReactModule.useSignalState
 local GetMomentsCapabilitiesFunction = MomentsCommonModule.Stores.GetMomentsCapabilities
 local FireAnalyticsEventFunction = MomentsCommonModule.Analytics.fireAnalyticsEvent
@@ -45,7 +46,7 @@ local function initialState()
 end
 
 return function(p1, Telemetry)
-	-- upvalues: FoundationModule (copy), LocalizationModule (copy), config (copy), ReactModule (copy), MomentsCommonModule (copy), UseFormFactorFunction (copy), FFlagMomentsSearchInterfaceModule (copy), UseCompositionLayoutFunction (copy), GetMomentsCapabilitiesFunction (copy), UseSignalStateFunction (copy), initialState (copy), FormFactor (copy), FireAnalyticsEventFunction (copy), EventNames (copy), ReportMomentsSearchActionFunction (copy), ReportMomentsSearchResultsFunction (copy), ReportMomentsSearchLatencyFunction (copy), ToMediaItemModule (copy), LocalizationService (copy), CreateSnapshotFeedSourceModule (copy), FFlagMomentsContextualMenuFocusNavigationModule (copy), FocusNavigationUtilsModule (copy), GetCommentsSheetStoreModule (copy), UseEventCallbackFunction (copy), MomentSearchBackHandlerModule (copy), InputHandlersModule (copy)
+	-- upvalues: FoundationModule (copy), LocalizationModule (copy), config (copy), ReactModule (copy), MomentsCommonModule (copy), UseFormFactorFunction (copy), FFlagMomentsSearchInterface (copy), UseCompositionLayoutFunction (copy), GetMomentsCapabilitiesFunction (copy), UseSignalStateFunction (copy), initialState (copy), FormFactor (copy), FireAnalyticsEventFunction (copy), EventNames (copy), ReportMomentsSearchActionFunction (copy), ReportMomentsSearchResultsFunction (copy), ReportMomentsSearchLatencyFunction (copy), ToMediaItemModule (copy), LocalizationService (copy), CreateSnapshotFeedSourceModule (copy), FFlagMomentsContextualMenuFocusNavigation (copy), FocusNavigationUtilsModule (copy), GetCommentsSheetStoreModule (copy), UseEventCallbackFunction (copy), MomentSearchBackHandlerModule (copy), InputHandlersModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseLocalizationResult = LocalizationModule.Hooks.useLocalization(config)
 	local UseContextResult = ReactModule.useContext(LocalizationModule.LocalizationRoactContext)
@@ -64,7 +65,7 @@ return function(p1, Telemetry)
 	local UseDeviceInsetsResult = MomentsCommonModule.Hooks.useDeviceInsets()
 	local UseStatusBarHeightResult = MomentsCommonModule.Hooks.useStatusBarHeight()
 	local UseFormFactorResult = UseFormFactorFunction()
-	local Margin = if FFlagMomentsSearchInterfaceModule then UseCompositionLayoutFunction().margin else 0
+	local Margin = if FFlagMomentsSearchInterface then UseCompositionLayoutFunction().margin else 0
 	local MomentsCapabilities = GetMomentsCapabilitiesFunction(false)
 	local UseSignalStateResult = UseSignalStateFunction(MomentsCapabilities.getIsInfiniteScrollEnabled)
 	local UseSignalStateResult1 = UseSignalStateFunction(MomentsCapabilities.getMaxMomentsBeforeEndState)
@@ -92,8 +93,8 @@ return function(p1, Telemetry)
 	end
 	
 	local _ = function(p2, p3)
-		-- upvalues: FFlagMomentsSearchInterfaceModule (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval)
-		if not FFlagMomentsSearchInterfaceModule then return end
+		-- upvalues: FFlagMomentsSearchInterface (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval)
+		if not FFlagMomentsSearchInterface then return end
 		local Current = UseRefResult6.current
 		
 		if Current ~= nil then
@@ -105,16 +106,16 @@ return function(p1, Telemetry)
 	end
 	
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult2 (copy), FFlagMomentsSearchInterfaceModule (upval), UseRefResult6 (copy), UseRefResult7 (copy), EventNames (upval), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), p1 (copy), UseRefResult4 (copy), UseRefResult1 (copy)
+		-- upvalues: UseRefResult2 (copy), FFlagMomentsSearchInterface (upval), UseRefResult6 (copy), UseRefResult7 (copy), EventNames (upval), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), p1 (copy), UseRefResult4 (copy), UseRefResult1 (copy)
 		UseRefResult2.current = true
 		
-		if FFlagMomentsSearchInterfaceModule then
+		if FFlagMomentsSearchInterface then
 			UseRefResult6.current = game:GetService("HttpService"):GenerateGUID(false)
 			UseRefResult7.current = false
 			local SearchOpened = EventNames.SearchOpened
 			local t = {}
 			
-			if FFlagMomentsSearchInterfaceModule then
+			if FFlagMomentsSearchInterface then
 				local Current = UseRefResult6.current
 				
 				if Current ~= nil then
@@ -159,7 +160,7 @@ return function(p1, Telemetry)
 	end, { p1.provider })
 	
 	local function request(Query, Cursor)
-		-- upvalues: UseRefResult (copy), UseRefResult1 (copy), UseStateResult2 (copy), FFlagMomentsSearchInterfaceModule (upval), p1 (copy), UseRefResult2 (copy), EventNames (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchResultsFunction (upval), ReportMomentsSearchLatencyFunction (upval)
+		-- upvalues: UseRefResult (copy), UseRefResult1 (copy), UseStateResult2 (copy), FFlagMomentsSearchInterface (upval), p1 (copy), UseRefResult2 (copy), EventNames (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchResultsFunction (upval), ReportMomentsSearchLatencyFunction (upval)
 		if UseRefResult.current.status ~= "loading" then
 			local Current = UseRefResult.current
 			local Current1 = UseRefResult1.current
@@ -172,8 +173,8 @@ return function(p1, Telemetry)
 			UseRefResult.current = Current2
 			UseStateResult2(Current2)
 			task.spawn(function()
-				-- upvalues: FFlagMomentsSearchInterfaceModule (upval), Cursor (copy), p1 (upval), Query (copy), UseRefResult2 (upval), UseRefResult1 (upval), Current1 (copy), EventNames (upval), Current (copy), UseRefResult6 (upval), FireAnalyticsEventFunction (upval), ReportMomentsSearchResultsFunction (upval), ReportMomentsSearchLatencyFunction (upval), UseRefResult (upval), UseStateResult2 (upval)
-				local ClockTime: number = if FFlagMomentsSearchInterfaceModule and Cursor ~= nil then 0 else os.clock()
+				-- upvalues: FFlagMomentsSearchInterface (upval), Cursor (copy), p1 (upval), Query (copy), UseRefResult2 (upval), UseRefResult1 (upval), Current1 (copy), EventNames (upval), Current (copy), UseRefResult6 (upval), FireAnalyticsEventFunction (upval), ReportMomentsSearchResultsFunction (upval), ReportMomentsSearchLatencyFunction (upval), UseRefResult (upval), UseStateResult2 (upval)
+				local ClockTime: number = if FFlagMomentsSearchInterface and Cursor ~= nil then 0 else os.clock()
 				local Success, Result = pcall(p1.provider.searchAsync, Query, Cursor)
 				
 				if not UseRefResult2.current or UseRefResult1.current ~= Current1 then return end
@@ -196,7 +197,7 @@ return function(p1, Telemetry)
 					if Cursor ~= nil and #T == CountT and NextCursor == Cursor then
 						NextCursor = nil
 					end
-					if FFlagMomentsSearchInterfaceModule and Cursor == nil then
+					if FFlagMomentsSearchInterface and Cursor == nil then
 						local Empty: string = if #T == 0 then "empty" else "ready"
 						local SearchResultsReady = EventNames.SearchResultsReady
 						local config = {
@@ -205,7 +206,7 @@ return function(p1, Telemetry)
 							status = Empty
 						}
 						
-						if FFlagMomentsSearchInterfaceModule then
+						if FFlagMomentsSearchInterface then
 							local Current5 = UseRefResult6.current
 							
 							if Current5 ~= nil then
@@ -227,11 +228,11 @@ return function(p1, Telemetry)
 					
 					return
 				else
-					if FFlagMomentsSearchInterfaceModule and Cursor == nil then
+					if FFlagMomentsSearchInterface and Cursor == nil then
 						local SearchResultsFailed = EventNames.SearchResultsFailed
 						local config = { hadPreviousResults = tostring(#Current.ids > 0) }
 						
-						if FFlagMomentsSearchInterfaceModule then
+						if FFlagMomentsSearchInterface then
 							local Current3 = UseRefResult6.current
 							
 							if Current3 ~= nil then
@@ -258,7 +259,7 @@ return function(p1, Telemetry)
 	end
 	
 	local function submit(Current)
-		-- upvalues: UseRefResult1 (copy), UseRefResult3 (copy), UseStateResult2_2 (copy), UseRefResult (copy), UseStateResult2 (copy), UseRefResult4 (copy), UseRefResult5 (copy), UseStateResult2_1 (copy), FFlagMomentsSearchInterfaceModule (upval), UseRefResult7 (copy), EventNames (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), request (copy)
+		-- upvalues: UseRefResult1 (copy), UseRefResult3 (copy), UseStateResult2_2 (copy), UseRefResult (copy), UseStateResult2 (copy), UseRefResult4 (copy), UseRefResult5 (copy), UseStateResult2_1 (copy), FFlagMomentsSearchInterface (upval), UseRefResult7 (copy), EventNames (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), request (copy)
 		UseRefResult1.current += 1
 		UseRefResult3.current = Current
 		UseStateResult2_2(Current)
@@ -277,12 +278,12 @@ return function(p1, Telemetry)
 		if SS ~= "" then
 			UseStateResult2_1(true)
 			
-			if FFlagMomentsSearchInterfaceModule then
+			if FFlagMomentsSearchInterface then
 				UseRefResult7.current = true
 				local SearchSubmitted = EventNames.SearchSubmitted
 				local config = { queryLength = tostring(#SS) }
 				
-				if FFlagMomentsSearchInterfaceModule then
+				if FFlagMomentsSearchInterface then
 					local Current2 = UseRefResult6.current
 					
 					if Current2 ~= nil then
@@ -316,9 +317,9 @@ return function(p1, Telemetry)
 	end
 	
 	local function onChanged(Current)
-		-- upvalues: UseRefResult3 (copy), FFlagMomentsSearchInterfaceModule (upval), clearToLanding (copy), UseRefResult1 (copy), UseStateResult2_2 (copy), UseRefResult (copy), UseStateResult2 (copy)
+		-- upvalues: UseRefResult3 (copy), FFlagMomentsSearchInterface (upval), clearToLanding (copy), UseRefResult1 (copy), UseStateResult2_2 (copy), UseRefResult (copy), UseStateResult2 (copy)
 		if Current == UseRefResult3.current then return end
-		if FFlagMomentsSearchInterfaceModule and Current:match("^%s*$") ~= nil and UseRefResult3.current:match("^%s*$") == nil then
+		if FFlagMomentsSearchInterface and Current:match("^%s*$") ~= nil and UseRefResult3.current:match("^%s*$") == nil then
 			clearToLanding()
 			
 			return
@@ -356,7 +357,7 @@ return function(p1, Telemetry)
 		end
 	end
 	
-	if FFlagMomentsSearchInterfaceModule then
+	if FFlagMomentsSearchInterface then
 		ReactModule.useEffect(function()
 			-- upvalues: UseSignalStateResult (copy), UseStateResult (copy), UseRefResult2 (copy), UseRefResult5 (copy), UseRefResult (copy), request (copy)
 			if not UseSignalStateResult or UseStateResult.status ~= "ready" or UseStateResult.cursor == nil then return end
@@ -387,7 +388,7 @@ return function(p1, Telemetry)
 		})
 	end
 	local function makeTiles(Tbl, p2, Recommendation)
-		-- upvalues: p1 (copy), ToMediaItemModule (upval), LocalizationModule (upval), LocalizationService (upval), UseRefResult4 (copy), FFlagMomentsSearchInterfaceModule (upval), UseRefResult (copy), EventNames (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), UseStateResult2_4 (copy)
+		-- upvalues: p1 (copy), ToMediaItemModule (upval), LocalizationModule (upval), LocalizationService (upval), UseRefResult4 (copy), FFlagMomentsSearchInterface (upval), UseRefResult (copy), EventNames (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), UseStateResult2_4 (copy)
 		local List = {}
 		
 		for i, Id in Tbl do
@@ -408,14 +409,14 @@ return function(p1, Telemetry)
 					universeId = Moment.metadata.universeId,
 					reactionText = if ReactionCount == nil then nil else LocalizationModule.abbreviateCount(ReactionCount, LocalizationService.RobloxLocaleId),
 					onActivated = function()
-						-- upvalues: UseRefResult4 (upval), p1 (upval), Id (copy), FFlagMomentsSearchInterfaceModule (upval), Recommendation (copy), i (copy), UseRefResult (upval), EventNames (upval), UseRefResult6 (upval), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), UseStateResult2_4 (upval), Tbl (copy)
+						-- upvalues: UseRefResult4 (upval), p1 (upval), Id (copy), FFlagMomentsSearchInterface (upval), Recommendation (copy), i (copy), UseRefResult (upval), EventNames (upval), UseRefResult6 (upval), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), UseStateResult2_4 (upval), Tbl (copy)
 						if UseRefResult4.current then
 							UseRefResult4.current.releaseFocus()
 						end
 						local Moment = p1.provider.getMoment(Id)
 						
 						if Moment == nil then return end
-						if FFlagMomentsSearchInterfaceModule and Recommendation ~= nil then
+						if FFlagMomentsSearchInterface and Recommendation ~= nil then
 							local FeedItemId = Moment.recommendationMetadata.feedItemId
 							local config = { momentId = Id, itemPosition = tostring(i) }
 							
@@ -426,7 +427,7 @@ return function(p1, Telemetry)
 								config.queryLength = tostring(#UseRefResult.current.query)
 								local SearchResultPressed = EventNames.SearchResultPressed
 								
-								if FFlagMomentsSearchInterfaceModule then
+								if FFlagMomentsSearchInterface then
 									local Current = UseRefResult6.current
 									
 									if Current ~= nil then
@@ -438,7 +439,7 @@ return function(p1, Telemetry)
 							else
 								local SearchRecommendationPressed = EventNames.SearchRecommendationPressed
 								
-								if FFlagMomentsSearchInterfaceModule then
+								if FFlagMomentsSearchInterface then
 									local Current = UseRefResult6.current
 									
 									if Current ~= nil then
@@ -511,7 +512,7 @@ return function(p1, Telemetry)
 	end, { UseStateResult5, UseMemoResult, UseStateResult2_4 })
 	
 	local function onNavigateBack()
-		-- upvalues: UseStateResult5 (copy), UseStateResult2_4 (copy), UseRefResult (copy), UseRefResult3 (copy), clearToLanding (copy), FFlagMomentsSearchInterfaceModule (upval), EventNames (upval), UseRefResult7 (copy), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), p1 (copy)
+		-- upvalues: UseStateResult5 (copy), UseStateResult2_4 (copy), UseRefResult (copy), UseRefResult3 (copy), clearToLanding (copy), FFlagMomentsSearchInterface (upval), EventNames (upval), UseRefResult7 (copy), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), p1 (copy)
 		if UseStateResult5 ~= nil then
 			UseStateResult2_4(nil)
 			
@@ -522,14 +523,14 @@ return function(p1, Telemetry)
 			
 			return
 		end
-		if FFlagMomentsSearchInterfaceModule then
+		if FFlagMomentsSearchInterface then
 			local SearchClosed = EventNames.SearchClosed
 			local config = {
 				closeReason = "back",
 				hadQuery = tostring(UseRefResult7.current)
 			}
 			
-			if FFlagMomentsSearchInterfaceModule then
+			if FFlagMomentsSearchInterface then
 				local Current = UseRefResult6.current
 				
 				if Current ~= nil then
@@ -546,7 +547,7 @@ return function(p1, Telemetry)
 	local Largest = math.max(0, (UseStateResult4 - (ClampedValue - 1) * 2) / ClampedValue)
 	local IsFocusable: boolean? = nil
 	
-	if FFlagMomentsContextualMenuFocusNavigationModule or FFlagMomentsSearchInterfaceModule then
+	if FFlagMomentsContextualMenuFocusNavigation or FFlagMomentsSearchInterface then
 		local UseRegistryEntryFunction = FocusNavigationUtilsModule.FocusNavigableSurfaceRegistry.useRegistryEntry
 		local UseRegistryEntryResult = UseRegistryEntryFunction(FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum.ContextualMenu)
 		local UseRegistryEntryResult1 = UseRegistryEntryFunction(FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum.PopUp)
@@ -593,10 +594,10 @@ return function(p1, Telemetry)
 		scrollRef = UseRefResult5,
 		status = UseStateResult.status,
 		showLanding = UseStateResult.status == "idle" and UseStateResult3:match("^%s*$") ~= nil,
-		recommendations = makeTiles(UseStateResult6, false, if FFlagMomentsSearchInterfaceModule then "recommendation" else nil),
-		results = makeTiles(UseStateResult.ids, UseSignalStateResult2, if FFlagMomentsSearchInterfaceModule then "result" else nil),
+		recommendations = makeTiles(UseStateResult6, false, if FFlagMomentsSearchInterface then "recommendation" else nil),
+		results = makeTiles(UseStateResult.ids, UseSignalStateResult2, if FFlagMomentsSearchInterface then "result" else nil),
 		hasMore = UseStateResult.cursor ~= nil,
-		showLoadMore = if FFlagMomentsSearchInterfaceModule then UseStateResult.cursor ~= nil and not UseSignalStateResult else UseStateResult.cursor ~= nil,
+		showLoadMore = if FFlagMomentsSearchInterface then UseStateResult.cursor ~= nil and not UseSignalStateResult else UseStateResult.cursor ~= nil,
 		onMore = onMore,
 		onRetry = function()
 			-- upvalues: UseRefResult (copy), request (copy)
@@ -616,8 +617,8 @@ return function(p1, Telemetry)
 		onLayoutChanged = onLayoutOrScrollChanged,
 		padding = p1.padding or (if Popover == "popover" then {} else {
 			top = UDim.new(0, UseStatusBarHeightResult),
-			left = UDim.new(0, if FFlagMomentsSearchInterfaceModule then math.max(UseDeviceInsetsResult.left, Margin) else UseDeviceInsetsResult.left),
-			right = UDim.new(0, if FFlagMomentsSearchInterfaceModule then math.max(UseDeviceInsetsResult.right, Margin) else UseDeviceInsetsResult.right)
+			left = UDim.new(0, if FFlagMomentsSearchInterface then math.max(UseDeviceInsetsResult.left, Margin) else UseDeviceInsetsResult.left),
+			right = UDim.new(0, if FFlagMomentsSearchInterface then math.max(UseDeviceInsetsResult.right, Margin) else UseDeviceInsetsResult.right)
 		}),
 		gap = UDim.new(0, UseTokensResult.Gap.Small),
 		labels = {
@@ -644,13 +645,13 @@ return function(p1, Telemetry)
 			}
 		},
 		onOpenRecommendations = function()
-			-- upvalues: UseStateResult6 (copy), p1 (copy), FFlagMomentsSearchInterfaceModule (upval), EventNames (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), UseStateResult2_4 (copy)
+			-- upvalues: UseStateResult6 (copy), p1 (copy), FFlagMomentsSearchInterface (upval), EventNames (upval), UseRefResult6 (copy), FireAnalyticsEventFunction (upval), ReportMomentsSearchActionFunction (upval), UseStateResult2_4 (copy)
 			local Moment = nil
 			for i, Id in UseStateResult6 do
 				Moment = p1.provider.getMoment(Id)
 				
 				if Moment ~= nil then
-					if FFlagMomentsSearchInterfaceModule then
+					if FFlagMomentsSearchInterface then
 						local config = { momentId = Id, itemPosition = tostring(i) }
 						local FeedItemId = Moment.recommendationMetadata.feedItemId
 						
@@ -659,7 +660,7 @@ return function(p1, Telemetry)
 						end
 						local SearchRecommendationPressed = EventNames.SearchRecommendationPressed
 						
-						if FFlagMomentsSearchInterfaceModule then
+						if FFlagMomentsSearchInterface then
 							local Current = UseRefResult6.current
 							
 							if Current ~= nil then

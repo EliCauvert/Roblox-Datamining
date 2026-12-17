@@ -29,8 +29,6 @@ local UseIsGroupChatEnabledModule = require(AppChat.Hooks.useIsGroupChatEnabled)
 local UseIsInExperienceModule = require(AppChat.Hooks.useIsInExperience)
 local EnumScreensModule = require(AppChat.EnumScreens)
 local GetNewMessagesFunction = require(AppChat.Components.ChatConversation.Messages).Thunks.getNewMessages
-local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
-local FFlagAppChatMessageTTIMilestonesModule = require(AppChat.Flags.FFlagAppChatMessageTTIMilestones)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local PaginateAndRefreshConversationsModule = require(AppChat.Conversations.Thunks.paginateAndRefreshConversations)
 local FetchChatMetadataModule = require(AppChat.Conversations.Thunks.fetchChatMetadata)
@@ -67,7 +65,7 @@ end
 local config = { handlesAppShellNotifications = true }
 
 function ChatEventReceiver2(p1)
-	-- upvalues: UseEffectFunction (copy), AppChatRealtimeChatEventReceiver2 (copy), UseSignalStateFunction (copy), GetAppLoadedStoreModule (copy), FFlagAppChatUseSignalsForConversationsModule (copy), UseSelectorFunction (copy), CryoModule (copy), UseLocalUserIdFunction (copy), UseIsChatEnabledModule (copy), UseIsGroupChatEnabledModule (copy), UseIsInExperienceModule (copy), UseDispatchFunction (copy), ChangedParticipantsModule (copy), FetchChatMetadataModule (copy), FetchLatestConversationDetailsModule (copy), GetAllFriendsAsyncModule (copy), GetNewMessagesFunction (copy), FFlagAppChatPerfTrackingModule (copy), FFlagAppChatMessageTTIMilestonesModule (copy), AppChatPerfTrackerModule (copy), ReceivedUserTypingModule (copy), PaginateAndRefreshConversationsModule (copy), RemovedConversationModule (copy), RenamedGroupConversationModule (copy), config (copy), UseRefFunction (copy), UseLocalizationFunction (copy), UseCallbackFunction (copy), RoactNavigationModule (copy), EnumScreensModule (copy), FormFactor (copy), UseGetConversationFromIdModule (copy), RealtimeDeliveryModule (copy), FriendshipDestroyedModule (copy), ConversationModule (copy), DependencyArrayFunction (copy), CommunicationChannelsTypesModule (copy), GetConversationStoreModule (copy), ConversationChannelsModule (copy), FriendConversationCreatedModule (copy), FFlagAppChatEnableReactions (copy), HandleMessageUpdatedModule (copy), UseMemoFunction (copy), GetFFlagDebugUnfilteredThreadsFunction (copy), chunkAndLogString (copy), SearchIntroducedConversationIdsModule (copy), MultiGetConversationDetailsModule (copy), AppChatNetworkingModule (copy), RefreshConversationUnfilteredThreadsDetailsModule (copy), UseChatTrustedConnectionsEventsModule (copy)
+	-- upvalues: UseEffectFunction (copy), AppChatRealtimeChatEventReceiver2 (copy), UseSignalStateFunction (copy), GetAppLoadedStoreModule (copy), FFlagAppChatUseSignalsForConversationsModule (copy), UseSelectorFunction (copy), CryoModule (copy), UseLocalUserIdFunction (copy), UseIsChatEnabledModule (copy), UseIsGroupChatEnabledModule (copy), UseIsInExperienceModule (copy), UseDispatchFunction (copy), ChangedParticipantsModule (copy), FetchChatMetadataModule (copy), FetchLatestConversationDetailsModule (copy), GetAllFriendsAsyncModule (copy), GetNewMessagesFunction (copy), AppChatPerfTrackerModule (copy), ReceivedUserTypingModule (copy), PaginateAndRefreshConversationsModule (copy), RemovedConversationModule (copy), RenamedGroupConversationModule (copy), config (copy), UseRefFunction (copy), UseLocalizationFunction (copy), UseCallbackFunction (copy), RoactNavigationModule (copy), EnumScreensModule (copy), FormFactor (copy), UseGetConversationFromIdModule (copy), RealtimeDeliveryModule (copy), FriendshipDestroyedModule (copy), ConversationModule (copy), DependencyArrayFunction (copy), CommunicationChannelsTypesModule (copy), GetConversationStoreModule (copy), ConversationChannelsModule (copy), FriendConversationCreatedModule (copy), FFlagAppChatEnableReactions (copy), HandleMessageUpdatedModule (copy), UseMemoFunction (copy), GetFFlagDebugUnfilteredThreadsFunction (copy), chunkAndLogString (copy), SearchIntroducedConversationIdsModule (copy), MultiGetConversationDetailsModule (copy), AppChatNetworkingModule (copy), RefreshConversationUnfilteredThreadsDetailsModule (copy), UseChatTrustedConnectionsEventsModule (copy)
 	UseEffectFunction(function()
 		-- upvalues: AppChatRealtimeChatEventReceiver2 (upval)
 		AppChatRealtimeChatEventReceiver2:info("ChatEventReceiver2 mounted")
@@ -92,63 +90,54 @@ function ChatEventReceiver2(p1)
 	local UseIsInExperienceModuleResult = UseIsInExperienceModule()
 	local UseDispatchResult = UseDispatchFunction()
 	
-	local function v54(p2, p3, p4, p5)
+	local function v52(p2, p3, p4, p5)
 		-- upvalues: UseDispatchResult (copy), ChangedParticipantsModule (upval)
 		UseDispatchResult(ChangedParticipantsModule(p2, p3, p4, p5))
 	end
 	
-	local function v55()
+	local function v53()
 		-- upvalues: UseDispatchResult (copy), FetchChatMetadataModule (upval)
 		return UseDispatchResult(FetchChatMetadataModule())
 	end
 	
-	local function v56(p2)
+	local function v54(p2)
 		-- upvalues: UseDispatchResult (copy), FetchLatestConversationDetailsModule (upval)
 		return UseDispatchResult(FetchLatestConversationDetailsModule(p2))
 	end
 	
-	local function v57()
+	local function v55()
 		-- upvalues: UseDispatchResult (copy), GetAllFriendsAsyncModule (upval)
 		UseDispatchResult(GetAllFriendsAsyncModule())
 	end
 	
-	local function v58(p2, p3, p4)
+	local function v56(p2, p3, p4)
 		-- upvalues: UseDispatchResult (copy), GetNewMessagesFunction (upval)
 		return UseDispatchResult(GetNewMessagesFunction(p2, p3, p4))
 	end
 	
-	local function restartMessageReceiveTracking(ChannelId)
-		-- upvalues: FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), AppChatPerfTrackerModule (upval)
-		if not FFlagAppChatPerfTrackingModule then return end
-		local config = { conversationId = tostring(ChannelId) }
-		
-		if FFlagAppChatMessageTTIMilestonesModule then
-			AppChatPerfTrackerModule.cancel(AppChatPerfTrackerModule.Events.MessageReceiveTTI, config)
-			AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.MessageReceiveTTI, config)
-			
-			return
-		else
-			AppChatPerfTrackerModule.cancel(AppChatPerfTrackerModule.Events.MessageReceiveToRender, config)
-			AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.MessageReceiveToRender, config)
-		end
+	local function _(p2)
+		-- upvalues: AppChatPerfTrackerModule (upval)
+		local config = { conversationId = tostring(p2) }
+		AppChatPerfTrackerModule.cancel(AppChatPerfTrackerModule.Events.MessageReceiveTTI, config)
+		AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.MessageReceiveTTI, config)
 	end
 	
-	local function v60(p2, p3)
+	local function v58(p2, p3)
 		-- upvalues: UseDispatchResult (copy), ReceivedUserTypingModule (upval)
 		UseDispatchResult(ReceivedUserTypingModule(p2, p3))
 	end
 	
-	local function v61()
+	local function v59()
 		-- upvalues: UseDispatchResult (copy), PaginateAndRefreshConversationsModule (upval)
 		UseDispatchResult(PaginateAndRefreshConversationsModule())
 	end
 	
-	local function v62(p2)
+	local function v60(p2)
 		-- upvalues: UseDispatchResult (copy), RemovedConversationModule (upval)
 		UseDispatchResult(RemovedConversationModule(p2))
 	end
 	
-	local function v63(p2, p3, p4, p5)
+	local function v61(p2, p3, p4, p5)
 		-- upvalues: UseDispatchResult (copy), RenamedGroupConversationModule (upval)
 		UseDispatchResult(RenamedGroupConversationModule(p2, p3, p4, p5))
 	end
@@ -243,7 +232,7 @@ function ChatEventReceiver2(p1)
 				}))
 			end
 		end
-	end, DependencyArrayFunction(UseDispatchResult, v61, UseLocalUserIdResult, UseSelectorResult1, UseGetConversationFromIdModuleResult, JoinResult.rnBypassActionSignal))
+	end, DependencyArrayFunction(UseDispatchResult, v59, UseLocalUserIdResult, UseSelectorResult1, UseGetConversationFromIdModuleResult, JoinResult.rnBypassActionSignal))
 	local UseCallbackResult2 = UseCallbackFunction(function()
 		-- upvalues: UseSignalStateResult (copy), UseDispatchResult (copy), FetchChatMetadataModule (upval), AppChatRealtimeChatEventReceiver2 (upval), PaginateAndRefreshConversationsModule (upval), GetAllFriendsAsyncModule (upval)
 		if UseSignalStateResult then
@@ -263,7 +252,7 @@ function ChatEventReceiver2(p1)
 				end
 			end)
 		end
-	end, { UseSignalStateResult, v61, v57, v55 })
+	end, { UseSignalStateResult, v59, v55, v53 })
 	RealtimeDeliveryModule.useRealtimeConnectionStateChanged("CommunicationChannels", function(ConnectionState, p2)
 		-- upvalues: AppChatRealtimeChatEventReceiver2 (upval), UseCallbackResult1 (copy), UseSignalStateResult (copy), UseCallbackResult2 (copy)
 		AppChatRealtimeChatEventReceiver2:info("CommunicationChannels connection state transitioned to {}", (tostring(ConnectionState)))
@@ -280,7 +269,7 @@ function ChatEventReceiver2(p1)
 		end
 	end, DependencyArrayFunction(UseCallbackResult2, UseSignalStateResult, UseCallbackResult1))
 	RealtimeDeliveryModule.useRealtimeNamespace("CommunicationChannels", function(p2)
-		-- upvalues: CommunicationChannelsTypesModule (upval), AppChatRealtimeChatEventReceiver2 (upval), UseCallbackResult (copy), UseDispatchResult (copy), RemovedConversationModule (upval), JoinResult (copy), UseSelectorResult1 (copy), FormFactor (upval), EnumScreensModule (upval), RoactNavigationModule (upval), UseLocalUserIdResult (copy), RemovedFromConversationToastTitle (copy), FetchLatestConversationDetailsModule (upval), RenamedGroupConversationModule (upval), ChangedParticipantsModule (upval), FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), IsEmpty (copy), ConversationChannelsModule (upval), FriendConversationCreatedModule (upval), FFlagAppChatPerfTrackingModule (upval), restartMessageReceiveTracking (copy), GetNewMessagesFunction (upval), FFlagAppChatEnableReactions (upval), UseIsInExperienceModuleResult (copy), HandleMessageUpdatedModule (upval), ReceivedUserTypingModule (upval)
+		-- upvalues: CommunicationChannelsTypesModule (upval), AppChatRealtimeChatEventReceiver2 (upval), UseCallbackResult (copy), UseDispatchResult (copy), RemovedConversationModule (upval), JoinResult (copy), UseSelectorResult1 (copy), FormFactor (upval), EnumScreensModule (upval), RoactNavigationModule (upval), UseLocalUserIdResult (copy), RemovedFromConversationToastTitle (copy), FetchLatestConversationDetailsModule (upval), RenamedGroupConversationModule (upval), ChangedParticipantsModule (upval), FFlagAppChatUseSignalsForConversationsModule (upval), GetConversationStoreModule (upval), IsEmpty (copy), ConversationChannelsModule (upval), FriendConversationCreatedModule (upval), AppChatPerfTrackerModule (upval), GetNewMessagesFunction (upval), FFlagAppChatEnableReactions (upval), UseIsInExperienceModuleResult (copy), HandleMessageUpdatedModule (upval), ReceivedUserTypingModule (upval)
 		if p2.ChannelVertical ~= "PlatformChat" then return end
 		if not table.find(CommunicationChannelsTypesModule.ChannelTypeAllowlist, p2.ChannelType) then return end
 		AppChatRealtimeChatEventReceiver2:info("Received CommunicationChannels notification: {}", p2.Type)
@@ -334,20 +323,17 @@ function ChatEventReceiver2(p1)
 			end
 			if p2.Type ~= "AddedToChannel" and p2.Type ~= "ChannelCreated" and p2.Type ~= "ChannelMarkedRead" and (p2.Type ~= "ChannelMetadataUpdated" or ChannelId == nil) and p2.Type ~= "ChannelUnarchived" then
 				if p2.Type == "MessageCreated" or p2.Type == "SystemMessageCreated" then
-					if not FFlagAppChatPerfTrackingModule then
-						local _ = UseDispatchResult(GetNewMessagesFunction(ChannelId, p2.Actor.Id == tostring(UseLocalUserIdResult), (tick())))
-						
-						return
-					end
 					local IsIdMatch = p2.Actor.Id == tostring(UseLocalUserIdResult)
 					
 					if not IsIdMatch and JoinResult.activeConversationId and tostring(JoinResult.activeConversationId) == ChannelId then
-						restartMessageReceiveTracking(ChannelId)
+						local config = { conversationId = tostring(ChannelId) }
+						AppChatPerfTrackerModule.cancel(AppChatPerfTrackerModule.Events.MessageReceiveTTI, config)
+						AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.MessageReceiveTTI, config)
 					end
 					local _ = UseDispatchResult(GetNewMessagesFunction(ChannelId, IsIdMatch, (tick())))
 					
 					return
-				elseif FFlagAppChatEnableReactions and not UseIsInExperienceModuleResult and p2.Type == "MessageUpdated" then
+				elseif FFlagAppChatEnableReactions and (not UseIsInExperienceModuleResult and p2.Type == "MessageUpdated") then
 					HandleMessageUpdatedModule(p2)
 					
 					return
@@ -391,7 +377,7 @@ function ChatEventReceiver2(p1)
 				return
 			end
 		end
-	end, DependencyArrayFunction(UseLocalUserIdResult, UseCallbackResult, v62, JoinResult.activeConversationId, JoinResult.rnBypassActionSignal, RemovedFromConversationToastTitle, v56, v63, v54, IsEmpty, v58, v60, UseIsInExperienceModuleResult))
+	end, DependencyArrayFunction(UseLocalUserIdResult, UseCallbackResult, v60, JoinResult.activeConversationId, JoinResult.rnBypassActionSignal, RemovedFromConversationToastTitle, v54, v61, v52, IsEmpty, v56, v58, UseIsInExperienceModuleResult))
 	local UseMemoResult = UseMemoFunction(function()
 		-- upvalues: FFlagAppChatUseSignalsForConversationsModule (upval), UseSelectorResult (ref), CryoModule (upval)
 		return if FFlagAppChatUseSignalsForConversationsModule or not UseSelectorResult then {} else CryoModule.List.filterMap(CryoModule.Dictionary.values(UseSelectorResult), function(p2)

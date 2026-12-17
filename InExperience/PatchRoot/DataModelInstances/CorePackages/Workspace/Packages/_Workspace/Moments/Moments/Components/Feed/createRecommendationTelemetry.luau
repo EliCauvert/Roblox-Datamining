@@ -12,14 +12,14 @@ local _ = require(Moments.SignalTracker)
 local _ = require(script.Parent.FeedTypes)
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
-local FFlagMomentsCreatorFollowPreferenceModule = require(Moments.Flags.FFlagMomentsCreatorFollowPreference)
+local FFlagMomentsCreatorFollowPreference = SharedFlagsModule.FFlagMomentsCreatorFollowPreference
 local FFlagMomentsAvatarRecommendationActions = SharedFlagsModule.FFlagMomentsAvatarRecommendationActions
-local FFlagMomentsRecommendationFeedTypeModule = require(Moments.Flags.FFlagMomentsRecommendationFeedType)
-local FFlagMomentsSurfaceEngagementTelemetryModule = require(Moments.Flags.FFlagMomentsSurfaceEngagementTelemetry)
-local FFlagMomentsCommentLevelEventsModule = require(Moments.Flags.FFlagMomentsCommentLevelEvents)
-local FFlagMomentsNotInterestedModule = require(Moments.Flags.FFlagMomentsNotInterested)
-local EmitFeedCommentImpressionModule = if FFlagMomentsCommentLevelEventsModule then require(Moments.Analytics.emitFeedCommentImpression) else nil
-local EmitFeedCommentActionModule = if FFlagMomentsCommentLevelEventsModule then require(Moments.Analytics.emitFeedCommentAction) else nil
+local FFlagMomentsSurfaceEngagementTelemetry = SharedFlagsModule.FFlagMomentsSurfaceEngagementTelemetry
+local FFlagMomentsCommentLevelEvents = SharedFlagsModule.FFlagMomentsCommentLevelEvents
+local FFlagMomentsNotInterested = SharedFlagsModule.FFlagMomentsNotInterested
+local FFlagMomentsRecommendationFeedType = SharedFlagsModule.FFlagMomentsRecommendationFeedType
+local EmitFeedCommentImpressionModule = if FFlagMomentsCommentLevelEvents then require(Moments.Analytics.emitFeedCommentImpression) else nil
+local EmitFeedCommentActionModule = if FFlagMomentsCommentLevelEvents then require(Moments.Analytics.emitFeedCommentAction) else nil
 local config = {
 	AddReaction = ConstantsModule.RecommendationActionType.AddReaction,
 	RemoveReaction = ConstantsModule.RecommendationActionType.RemoveReaction,
@@ -32,7 +32,7 @@ local config = {
 	AvatarOutfitTryOn = if FFlagMomentsAvatarRecommendationActions then ConstantsModule.RecommendationActionType.AvatarOutfitTryOn else nil,
 	AvatarOutfitBuyScreenOpen = if FFlagMomentsAvatarRecommendationActions then ConstantsModule.RecommendationActionType.AvatarOutfitBuyScreenOpen else nil,
 	Purchase = if FFlagMomentsAvatarRecommendationActions then ConstantsModule.RecommendationActionType.Purchase else nil,
-	NotInterested = if FFlagMomentsNotInterestedModule then ConstantsModule.RecommendationActionType.NotInterested else nil
+	NotInterested = if FFlagMomentsNotInterested then ConstantsModule.RecommendationActionType.NotInterested else nil
 }
 local config1 = { AddFollow = true, RemoveFollow = true }
 local config2 = {
@@ -52,15 +52,15 @@ local function _(p1, p2)
 end
 
 return function(p1)
-	-- upvalues: FFlagMomentsSurfaceEngagementTelemetryModule (copy), RecommendationFeedTypeModule (copy), FFlagMomentsCommentLevelEventsModule (copy), EmitFeedCommentImpressionModule (copy), EmitFeedCommentActionModule (copy), EmitRecommendationImpressionModule (copy), config (copy), config1 (copy), config3 (copy), Analytics (copy), EmitRecommendationActionModule (copy), FFlagMomentsComments (copy), FFlagMomentsAvatarRecommendationActions (copy), FFlagMomentsNotInterestedModule (copy), FFlagMomentsCreatorFollowPreferenceModule (copy), EmitRecommendationPreferenceModule (copy), ConstantsModule (copy), config2 (copy), FFlagMomentsRecommendationFeedTypeModule (copy)
+	-- upvalues: FFlagMomentsSurfaceEngagementTelemetry (copy), RecommendationFeedTypeModule (copy), FFlagMomentsCommentLevelEvents (copy), EmitFeedCommentImpressionModule (copy), EmitFeedCommentActionModule (copy), EmitRecommendationImpressionModule (copy), config (copy), config1 (copy), config3 (copy), Analytics (copy), EmitRecommendationActionModule (copy), FFlagMomentsComments (copy), FFlagMomentsAvatarRecommendationActions (copy), FFlagMomentsNotInterested (copy), FFlagMomentsCreatorFollowPreference (copy), EmitRecommendationPreferenceModule (copy), ConstantsModule (copy), config2 (copy), FFlagMomentsRecommendationFeedType (copy)
 	local GetMomentsSessionIdFunction = p1.getMomentsSessionId
 	local SignalTracker = p1.signalTracker
 	local FeedType = p1.feedType
-	local HasForSurfaceResult: boolean = FFlagMomentsSurfaceEngagementTelemetryModule and RecommendationFeedTypeModule.forSurface(FeedType) ~= nil
+	local HasForSurfaceResult: boolean = FFlagMomentsSurfaceEngagementTelemetry and RecommendationFeedTypeModule.forSurface(FeedType) ~= nil
 	local LogCommentImpression: ((any) -> ())? = nil
 	local LogCommentAction: ((any) -> ())? = nil
 	
-	if FFlagMomentsCommentLevelEventsModule and FeedType ~= "profile" and FeedType ~= "search" then
+	if FFlagMomentsCommentLevelEvents and FeedType ~= "profile" and FeedType ~= "search" then
 		LogCommentImpression = function(p2)
 			-- upvalues: EmitFeedCommentImpressionModule (upval), FeedType (copy)
 			EmitFeedCommentImpressionModule(p2, FeedType)
@@ -89,7 +89,7 @@ return function(p1)
 			end
 		end,
 		logAction = function(p2, p3, p4)
-			-- upvalues: config (upval), SignalTracker (copy), config1 (upval), config3 (upval), HasForSurfaceResult (copy), Analytics (upval), EmitRecommendationActionModule (upval), FFlagMomentsComments (upval), GetMomentsSessionIdFunction (copy), FFlagMomentsAvatarRecommendationActions (upval), FFlagMomentsNotInterestedModule (upval), FeedType (copy)
+			-- upvalues: config (upval), SignalTracker (copy), config1 (upval), config3 (upval), HasForSurfaceResult (copy), Analytics (upval), EmitRecommendationActionModule (upval), FFlagMomentsComments (upval), GetMomentsSessionIdFunction (copy), FFlagMomentsAvatarRecommendationActions (upval), FFlagMomentsNotInterested (upval), FeedType (copy)
 			local Entry = config[p2]
 			
 			if Entry == nil then
@@ -117,8 +117,8 @@ return function(p1)
 					avatarOutfitTryOnDurationSeconds = if FFlagMomentsAvatarRecommendationActions then p4.avatarOutfitTryOnDurationSeconds else nil,
 					avatarOutfitBuyScreenOpenDurationSeconds = if FFlagMomentsAvatarRecommendationActions then p4.avatarOutfitBuyScreenOpenDurationSeconds else nil,
 					robuxSpent = if FFlagMomentsAvatarRecommendationActions then p4.robuxSpent else nil,
-					notInterestedCategory = if FFlagMomentsNotInterestedModule then p4.notInterestedCategory else nil,
-					notInterestedComment = if FFlagMomentsNotInterestedModule then p4.notInterestedComment else nil,
+					notInterestedCategory = if FFlagMomentsNotInterested then p4.notInterestedCategory else nil,
+					notInterestedComment = if FFlagMomentsNotInterested then p4.notInterestedComment else nil,
 					feedType = FeedType
 				})
 				
@@ -128,8 +128,8 @@ return function(p1)
 				return EmitRecommendationActionModuleResult
 			end
 		end,
-		logPreference = if FFlagMomentsCreatorFollowPreferenceModule then function(p2, p3)
-			-- upvalues: EmitRecommendationPreferenceModule (upval), ConstantsModule (upval), config2 (upval), FFlagMomentsRecommendationFeedTypeModule (upval), HasForSurfaceResult (copy), FeedType (copy), SignalTracker (copy)
+		logPreference = if FFlagMomentsCreatorFollowPreference then function(p2, p3)
+			-- upvalues: EmitRecommendationPreferenceModule (upval), ConstantsModule (upval), config2 (upval), FFlagMomentsRecommendationFeedType (upval), HasForSurfaceResult (copy), FeedType (copy), SignalTracker (copy)
 			local ItemId = p3.itemId
 			EmitRecommendationPreferenceModule({
 				targetType = ConstantsModule.RecommendationPreferenceTargetType.User,
@@ -137,7 +137,7 @@ return function(p1)
 				preferenceType = config2[p2],
 				tracingId = p3.tracingId or "",
 				itemId = ItemId,
-				feedType = if FFlagMomentsRecommendationFeedTypeModule or HasForSurfaceResult then FeedType else nil
+				feedType = if FFlagMomentsRecommendationFeedType or HasForSurfaceResult then FeedType else nil
 			})
 			
 			if SignalTracker and not HasForSurfaceResult and ItemId ~= nil and ItemId ~= "" then

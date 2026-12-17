@@ -41,7 +41,6 @@ local FFlagAgeCheckJoinIntentUnmutes = require(Parent1.SharedFlags).FFlagAgeChec
 local FFlagHideMicWhileJoinVoiceShown = require(Parent1.SharedFlags).FFlagHideMicWhileJoinVoiceShown
 local ConsoleVoiceIXPLayerName = game:DefineFastString("ConsoleVoiceIXPLayerName", "User.Communication.ConsoleVoice")
 local ConsoleVoiceEnabledIXPLayerValue = game:DefineFastString("ConsoleVoiceEnabledIXPLayerValue", "ConsoleVoiceEnabled")
-local SendVoiceCapturedDuringVideoCaptureEvent = game:DefineFastFlag("SendVoiceCapturedDuringVideoCaptureEvent", false)
 game:DefineFastInt("VoiceRewarmReArmCount", 0)
 
 local function _(Object)
@@ -82,7 +81,7 @@ local EnableMutedByLocalUserEngineFeature = game:GetEngineFeature("EnableMutedBy
 local VoiceChatMuteAllSyncMutedPlayers = game:DefineFastFlag("VoiceChatMuteAllSyncMutedPlayers", false)
 local RbxAnalyticsServiceExposePlaySessionIdEngineFeature = game:GetEngineFeature("RbxAnalyticsServiceExposePlaySessionId")
 local GetFFlagEnableVoiceChatMuteForVideoCapturesFunction = require(Parent1.SharedFlags).GetFFlagEnableVoiceChatMuteForVideoCaptures
-local FFlagEnableVoiceChatMuteForVideoCaptures = SendVoiceCapturedDuringVideoCaptureEvent and GetFFlagEnableVoiceChatMuteForVideoCapturesFunction()
+local FFlagEnableVoiceChatMuteForVideoCaptures = GetFFlagEnableVoiceChatMuteForVideoCapturesFunction()
 local GetFFlagDebugVoiceChatMicPermissionCliBypassModule = require(Flags.GetFFlagDebugVoiceChatMicPermissionCliBypass)
 local GetFFlagEnableVoiceSignalFunction = require(Parent1.SharedFlags).GetFFlagEnableVoiceSignal
 local GetFFlagEnableInExpPhoneVoiceUpsellEntrypointsFunction = require(Parent1.SharedFlags).GetFFlagEnableInExpPhoneVoiceUpsellEntrypoints

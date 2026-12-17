@@ -52,7 +52,8 @@ function PopoverManager:openAtAsync(Tbl, p4, p5, p6, Enabled, p7)
 		TargetWidgetUri = Tbl.targetWidgetUri,
 		TargetAnchorPoint = Tbl.targetAnchorPoint,
 		SubjectAnchorPoint = Tbl.subjectAnchorPoint,
-		Offset = Tbl.offset
+		Offset = Tbl.offset,
+		UseAvailableScreenGeometry = if FlagsModule.FoundationPopoverUseAvailableScreenGeometry then true else nil
 	})
 	local v2: Vector2? = nil
 	
@@ -95,7 +96,7 @@ function PopoverManager:openAtAsync(Tbl, p4, p5, p6, Enabled, p7)
 				end
 			end,
 			updateAsync = function(Tbl)
-				-- upvalues: AcquirePanelAsyncResult (copy), Generation (copy), Copy (ref), StudioUriModule (upval), Count (ref), self (copy)
+				-- upvalues: AcquirePanelAsyncResult (copy), Generation (copy), Copy (ref), StudioUriModule (upval), Count (ref), self (copy), FlagsModule (upval)
 				if AcquirePanelAsyncResult.generation ~= Generation or not AcquirePanelAsyncResult.open then return end
 				if Copy and StudioUriModule.equals(Copy.targetWidgetUri, Tbl.targetWidgetUri) and Copy.targetAnchorPoint == Tbl.targetAnchorPoint and Copy.subjectAnchorPoint == Tbl.subjectAnchorPoint and Copy.offset == Tbl.offset then return end
 				local Copy1 = table.clone(Tbl)
@@ -106,7 +107,8 @@ function PopoverManager:openAtAsync(Tbl, p4, p5, p6, Enabled, p7)
 					TargetWidgetUri = Copy1.targetWidgetUri,
 					TargetAnchorPoint = Copy1.targetAnchorPoint,
 					SubjectAnchorPoint = Copy1.subjectAnchorPoint,
-					Offset = Copy1.offset
+					Offset = Copy1.offset,
+					UseAvailableScreenGeometry = if FlagsModule.FoundationPopoverUseAvailableScreenGeometry then true else nil
 				})
 				
 				if Count == Count1 then
@@ -133,13 +135,14 @@ function PopoverManager:openAtAsync(Tbl, p4, p5, p6, Enabled, p7)
 		end
 		
 		Close = function(p8)
-			-- upvalues: AcquirePanelAsyncResult (copy), Generation1 (copy), self (copy)
+			-- upvalues: AcquirePanelAsyncResult (copy), Generation1 (copy), self (copy), FlagsModule (upval)
 			if AcquirePanelAsyncResult.generation == Generation1 and AcquirePanelAsyncResult.open and AcquirePanelAsyncResult.uri then
 				self._panels:SetAttachmentAsync(AcquirePanelAsyncResult.uri, {
 					TargetWidgetUri = p8.targetWidgetUri,
 					TargetAnchorPoint = p8.targetAnchorPoint,
 					SubjectAnchorPoint = p8.subjectAnchorPoint,
-					Offset = p8.offset
+					Offset = p8.offset,
+					UseAvailableScreenGeometry = if FlagsModule.FoundationPopoverUseAvailableScreenGeometry then true else nil
 				})
 				
 				return

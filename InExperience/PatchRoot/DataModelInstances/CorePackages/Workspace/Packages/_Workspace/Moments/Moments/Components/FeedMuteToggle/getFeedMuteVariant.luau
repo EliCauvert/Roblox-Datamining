@@ -1,9 +1,9 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
-local FFlagEnableArgus = require(Moments.Parent.SharedFlags).FFlagEnableArgus
-local FStringMomentsFeedMuteVariantModule = require(Moments.Flags.FStringMomentsFeedMuteVariant)
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
+local FFlagEnableArgus = require(Parent.SharedFlags).FFlagEnableArgus
+local FStringMomentsFeedMuteVariant = require(Parent.SharedFlags).FStringMomentsFeedMuteVariant
 local config = { PlayButton = "PlayButton", UnderMore = "UnderMore" }
 
 return function()
-	-- upvalues: FFlagEnableArgus (copy), config (copy), FStringMomentsFeedMuteVariantModule (copy)
-	return if FFlagEnableArgus then config[FStringMomentsFeedMuteVariantModule] else nil
+	-- upvalues: FFlagEnableArgus (copy), config (copy), FStringMomentsFeedMuteVariant (copy)
+	return if FFlagEnableArgus then config[FStringMomentsFeedMuteVariant] else nil
 end

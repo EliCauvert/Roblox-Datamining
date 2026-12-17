@@ -7,7 +7,7 @@ local InputHandlersModule = require(Parent.InputHandlers)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
 local _ = require(Parent.ReactFocusNavigation)
-local FFlagMomentsUseSharedReactionsModule = require(Moments.Flags.FFlagMomentsUseSharedReactions)
+local FFlagMomentsUseSharedReactions = require(Parent.SharedFlags).FFlagMomentsUseSharedReactions
 local HeaderBar = FoundationModule.HeaderBar
 local Icon = FoundationModule.Icon
 local ScrollView = FoundationModule.ScrollView
@@ -22,7 +22,7 @@ local FocusRoot = FocusNavigationUtilsModule.FocusRoot
 local FocusNavigableSurfaceIdentifierEnum = FocusNavigationUtilsModule.FocusNavigableSurfaceIdentifierEnum
 local FocusNavigationEventNameEnum = FocusNavigationUtilsModule.FocusNavigationEventNameEnum
 local MomentMediaTile = MomentsCommonModule.Media.MomentMediaTile
-local ReactionModule = if FFlagMomentsUseSharedReactionsModule then require(Parent.Reactions.Reaction) else MomentsCommonModule.Components.Reaction
+local ReactionModule = if FFlagMomentsUseSharedReactions then require(Parent.Reactions.Reaction) else MomentsCommonModule.Components.Reaction
 local ReactionAssets = MomentsCommonModule.Components.ReactionAssets
 local ReactionSize = MomentsCommonModule.Enums.ReactionSize
 local FormFactor = MomentsCommonModule.Enums.FormFactor
@@ -249,9 +249,9 @@ local function OverviewSection(Frame)
 end
 
 local function EngagementSection(Frame)
-	-- upvalues: UseTokensFunction (copy), FFlagMomentsUseSharedReactionsModule (copy), ReactionAssets (copy), ReactionSize (copy), ReactModule (copy), View (copy), ReactionModule (copy), Text (copy), SectionHeading (copy), Metric (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagMomentsUseSharedReactions (copy), ReactionAssets (copy), ReactionSize (copy), ReactModule (copy), View (copy), ReactionModule (copy), Text (copy), SectionHeading (copy), Metric (copy)
 	local UseTokensResult = UseTokensFunction()
-	local Size600 = if FFlagMomentsUseSharedReactionsModule then UseTokensResult.Size.Size_600 else assert(ReactionAssets.getSizePixels(ReactionSize.Small), "expected a pixel size for Small reactions")
+	local Size600 = if FFlagMomentsUseSharedReactions then UseTokensResult.Size.Size_600 else assert(ReactionAssets.getSizePixels(ReactionSize.Small), "expected a pixel size for Small reactions")
 	local Elements = {}
 	
 	for LayoutOrder, reactionCount in Frame.viewProps.reactionCounts do

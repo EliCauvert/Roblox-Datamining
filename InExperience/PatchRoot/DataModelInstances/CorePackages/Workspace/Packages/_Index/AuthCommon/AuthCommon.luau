@@ -1,4 +1,5 @@
 ﻿local _ = require(script.Utils.getPasskeyAssertion)
+local _ = require(script.Components.SwitchAccountGuardContext)
 
 return {
 	["jest.config"] = script["jest.config"],

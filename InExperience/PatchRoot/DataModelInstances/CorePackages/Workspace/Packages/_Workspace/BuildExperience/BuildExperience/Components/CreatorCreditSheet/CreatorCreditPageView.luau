@@ -7,6 +7,8 @@ local ReactModule = require(Parent.React)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local FFlagBuildExperienceFreeTrialResetPeriodModule = require(BuildExperience.Flags.FFlagBuildExperienceFreeTrialResetPeriod)
+local FFlagBuildMegaCookBonus = require(Parent.SharedFlags).FFlagBuildMegaCookBonus
+local BonusUsageBarModule = if FFlagBuildMegaCookBonus then require(BuildExperience.Components.BuildPromo.BonusUsageBar) else nil
 local Button = FoundationModule.Button
 local Icon = FoundationModule.Icon
 local Progress = FoundationModule.Progress
@@ -32,7 +34,7 @@ local _ = function(Value: number)
 end
 
 local function FreeUsageCard(Frame)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildExperienceFreeTrialResetPeriodModule (copy), ReactModule (copy), View (copy), Text (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildExperienceFreeTrialResetPeriodModule (copy), FFlagBuildMegaCookBonus (copy), ReactModule (copy), View (copy), Text (copy), BonusUsageBarModule (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy)
 	local PctUsed: number = Frame.pctUsed
 	local PctUsed1 = if PctUsed < 0 then 0 elseif PctUsed > 100 then 100 else PctUsed
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -61,6 +63,8 @@ local function FreeUsageCard(Frame)
 		local Caption = UseLocalizationResult.caption
 		ResetHours = if math.floor(PctUsed1 + 0.5) > 0 and Frame.resetHours ~= nil then UseLocalizationResult.resetHours else Caption
 	end
+	local IsShowPromoBar: boolean = FFlagBuildMegaCookBonus and Frame.showPromoBar == true
+	
 	return ReactModule.createElement(View, {
 		tag = "col gap-small size-full-0 auto-y padding-large radius-large bg-shift-100",
 		testId = "creator-credit-page-free-usage-card",
@@ -78,7 +82,11 @@ local function FreeUsageCard(Frame)
 			testId = "creator-credit-page-free-usage-value",
 			Text = PercentUsed
 		}),
-		Bar = ReactModule.createElement(Progress, {
+		Bar = if IsShowPromoBar then ReactModule.createElement(BonusUsageBarModule, {
+			LayoutOrder = 3,
+			testId = "creator-credit-page-daily-progress",
+			pctUsed = PctUsed1
+		}) else ReactModule.createElement(Progress, {
 			LayoutOrder = 3,
 			testId = "creator-credit-page-daily-progress",
 			shape = ProgressShape.Bar,
@@ -283,7 +291,8 @@ return function(p1)
 			LayoutOrder = 1,
 			pctUsed = p1.dailyPctUsed,
 			resetHours = p1.resetHours,
-			resetPeriod = p1.resetPeriod
+			resetPeriod = p1.resetPeriod,
+			showPromoBar = p1.showPromoBar
 		}),
 		AdditionalUsage = ReactModule.createElement(AdditionalUsageCard, {
 			LayoutOrder = 2,

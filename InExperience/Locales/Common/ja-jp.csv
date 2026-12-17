@@ -2110,6 +2110,7 @@ Feature.Avatar.Title.SelectSet,セットを選択
 Feature.Avatar.Title.SingleDeleteOutfit,「{outfitName}」を削除しますか？
 Feature.Avatar.Title.TrendingItemWidget,人気急上昇アイテム
 Feature.Avatar.Title.TrendingLooksWidget,人気のスタイル
+Feature.Avatar.Title.TrendingSearchWidget,今週のバイブス
 Feature.Avatar.Title.UnsavedChanges,未保存の変更内容
 Feature.Avatar.Title.UpdateMakeupLook,このルックを更新しますか？
 Feature.Avatar.Title.YourTryOns,あなたの試着
@@ -2230,6 +2231,7 @@ Feature.Build.Action.Publish,公開する
 Feature.Build.Action.PublishLatest,最新のものを公開
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,
 Feature.Build.Action.QueueSendNow,今すぐ送信
 Feature.Build.Action.Reject,却下
 Feature.Build.Action.Restore,復元
@@ -2693,7 +2695,11 @@ Feature.Build.Message.FilesTrunatedSingular,1つのファイルを追加しま�
 Feature.Build.Message.FilesTruncated,{count}個のファイルを追加しました。残りのファイルは次のメッセージで追加してください。
 Feature.Build.Message.FinishedTitle,{TITLE}が完了しました
 Feature.Build.Message.FriendsLoadFailed,友達を読み込めませんでした。もう一度お試しください。
+Feature.Build.Message.FtuxHintArtStyle,どのような見た目にしますか？
+Feature.Build.Message.FtuxHintCoreLoop,プレイヤーは何をしますか？
+Feature.Build.Message.FtuxHintGenre,どのようなゲームを作りたいですか？
 Feature.Build.Message.FtuxHintSend,詳細を追加するか、準備ができたら送信してください。
+Feature.Build.Message.FtuxHintWorld,舞台はどこですか？
 Feature.Build.Message.GameNotCreated,ゲームは作成されませんでした。もう一度お試しください。
 Feature.Build.Message.GamePublishFailed,ゲームを公開できませんでした。もう一度お試しください。
 Feature.Build.Message.GameShared,ゲームをシェアしました
@@ -3704,7 +3710,6 @@ Feature.Friends.Label.ConnectedOneYear,友達歴：1年
 Feature.Friends.Label.ConnectionRequest,友達リクエスト
 Feature.Friends.Label.ContactsCaption,Roblox上で友達同士がお互いを見つけられるように、Robloxはあなたの連絡先を定期的に同期し、対象となるユーザーを保存します。これは、アカウント設定でいつでも変更できます。
 Feature.Friends.Label.FewestInteractions,やりとりが少なかった友達
-Feature.Friends.Label.FindFriendsHintBody,すでに知っている友達とつながったり、新しい友達を見つけたりしましょう。
 Feature.Friends.Label.Followed,フォロー中
 Feature.Friends.Label.Follower,フォロワー
 Feature.Friends.Label.Followers,
@@ -3793,6 +3798,8 @@ Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name}さんが信頼す
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,信頼する友達が削除されました
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,信頼する友達リクエストが送信されました
 Feature.FriendsActivityFeed.Label.ViewRecentActivity,最近のアクティビティを表示
+Feature.FriendsCalling.Label.SomethingWentWrong,
+Feature.FriendsCalling.Label.YourCallEnded,通話が終了しました
 Feature.FriendsMenu.Label.SelectedFriendsCount,選択済みの友達（ {numerator}/{denominator} ）
 Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,選択済みの友達（{selectedCount}人）
 Feature.GameBadges.Label.Experience,
@@ -4470,6 +4477,7 @@ Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,{username}さん
 Feature.PrivateServers.Description.AnyFriendCanJoin,友達なら誰でも、招待なしでいつでも参加できます。サーバー設定の「友達の参加を許可」と同じ設定です。
 Feature.PrivateServers.Description.FriendsAllowed,友達リストにいる人は誰でも招待なしで参加できます
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studioは、プライベートサーバーの購入には対応していません。
+Feature.PrivateServers.Description.PurchaseRenewalTerms,「{ctaText}」をクリックすると、{linkStart}利用規約{linkEnd}に同意したものとみなされます。毎月自動的に料金が課金され、いつでもキャンセルできます。
 Feature.PrivateServers.Description.VipServersNotSupported,このゲームはプライベートサーバーに対応していません。
 Feature.PrivateServers.Heading.ConfigurePrivateServer,プライベートサーバーの設定
 Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,{player}さんをプライベートサーバーに追加しますか？
@@ -4557,6 +4565,10 @@ Feature.Profile.Label.AgedUpDisplayNameModalCaption,"名前は7日に1回しか�
 "
 Feature.Profile.Label.AgedUpDisplayNameTooShort,
 Feature.Profile.Label.Cancel,
+Feature.Profile.Label.CommunityFollowerCountPlural,フォロワー{count}人
+Feature.Profile.Label.CommunityFollowerCountSingular,
+Feature.Profile.Label.CommunityMemberCountPlural,メンバー{count}人
+Feature.Profile.Label.CommunityMemberCountSingular,
 Feature.Profile.Label.CustomName,カスタム名
 Feature.Profile.Label.CustomizeName,名前をカスタマイズ
 Feature.Profile.Label.CustomizeNamePlaceholder,
@@ -4633,7 +4645,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,ハイライトモードを使用して報告
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,エラー: 使用可能な円は最大5つ
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,「次へ」を選択して、バーチャル空間全体を報告してください。
+Feature.ReportAbuse.Label.CantSelectSubtitle,「続ける」を選択して、バーチャル空間全体を報告してください。
 Feature.ReportAbuse.Label.CantSelectTitle,ハイライトできないものがありますか？
 Feature.ReportAbuse.Label.CategoryBullyingV2,いじめ、嫌がらせ、差別
 Feature.ReportAbuse.Label.CategoryContent,不適切なコンテンツ - プレース、画像、モデル
@@ -5002,7 +5014,6 @@ Feature.SocialShare.Label.Copied,コピー済み
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,リンクをコピーして知り合いと共有
 Feature.SocialShare.Label.ShareServerLink,招待リンクをシェアする
 Feature.SocialShare.ShareWithPeopleYouKnow,知り合いと共有する
-Feature.SocialTab.Label.AddFriendHintBody,友達とロブロックスを楽しみましょう！
 Feature.SocialTab.Label.CreateAndExploreGroups,コミュニティを作って活用
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,お気に入り登録

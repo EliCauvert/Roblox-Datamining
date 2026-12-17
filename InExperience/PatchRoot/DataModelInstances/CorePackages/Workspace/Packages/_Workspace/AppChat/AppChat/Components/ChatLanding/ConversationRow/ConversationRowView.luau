@@ -7,10 +7,8 @@ local SignalsReactModule = require(Parent.SignalsReact)
 local DomLocatorsModule = require(AppChat.Utils.DomLocators)
 local SquadsModule = require(Parent.Squads)
 local FFlagDebugAppChatEnableDomLocatorsModule = require(AppChat.Flags.FFlagDebugAppChatEnableDomLocators)
-local FFlagAppChatExtendConversationListRowDividersModule = require(AppChat.Flags.FFlagAppChatExtendConversationListRowDividers)
 local FFlagAppChatRemoveConversationListDividerModule = require(AppChat.Flags.FFlagAppChatRemoveConversationListDivider)
 local FFlagAppChatUseBindingConversationFacePileModule = require(AppChat.Flags.FFlagAppChatUseBindingConversationFacePile)
-local FFlagAppChatTimestampInSubtitleConversationRowModule = require(AppChat.Flags.FFlagAppChatTimestampInSubtitleConversationRow)
 local ConversationFacePileModule = require(AppChat.Components.Cells.ConversationFacePile)
 local ConversationFacePileBindingModule = require(script.Parent.ConversationFacePileBinding)
 local ConversationRowSubtitleModule = require(script.Parent.ConversationRowSubtitle)
@@ -83,9 +81,8 @@ local function SquadButtonHost(p1)
 end
 
 return ReactModule.memo(function(p1)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), FFlagAppChatExtendConversationListRowDividersModule (copy), FFlagAppChatUseBindingConversationFacePileModule (copy), ConversationFacePileBindingModule (copy), LegacyConversationFacePileHost (copy), SubscriptionBadge (copy), LegacySubscriptionBadgeHost (copy), FFlagAppChatTimestampInSubtitleConversationRowModule (copy), ConversationRowSubtitleModule (copy), SquadButtonHost (copy), FFlagAppChatRemoveConversationListDividerModule (copy)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), FFlagDebugAppChatEnableDomLocatorsModule (copy), FFlagAppChatUseBindingConversationFacePileModule (copy), ConversationFacePileBindingModule (copy), LegacyConversationFacePileHost (copy), SubscriptionBadge (copy), LegacySubscriptionBadgeHost (copy), ConversationRowSubtitleModule (copy), SquadButtonHost (copy), FFlagAppChatRemoveConversationListDividerModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
-	local _UDim = UDim.new(0, p1.pagePaddingRight)
 	local IsShowBackground = p1.showBackground ~= false
 	
 	return ReactModule.createElement(FoundationModule.View, {
@@ -113,10 +110,7 @@ return ReactModule.memo(function(p1)
 			}) else nil,
 			content = ReactModule.createElement(FoundationModule.View, {
 				tag = "row align-y-center gap-small size-full",
-				padding = {
-					left = UDim.new(0, p1.pagePaddingLeft),
-					right = if FFlagAppChatExtendConversationListRowDividersModule then nil else _UDim
-				}
+				padding = { left = UDim.new(0, p1.pagePaddingLeft) }
 			}, {
 				avatar = ReactModule.createElement(FoundationModule.View, { tag = "size-1000-1000", LayoutOrder = 0 }, {
 					facePile = if FFlagAppChatUseBindingConversationFacePileModule then ReactModule.createElement(ConversationFacePileBindingModule, { itemSignal = p1.itemSignal }) else ReactModule.createElement(LegacyConversationFacePileHost, {
@@ -133,7 +127,7 @@ return ReactModule.memo(function(p1)
 						tag = "row align-y-center fill gap-small size-full-0 clip",
 						Name = "mainContent",
 						LayoutOrder = 1,
-						padding = if FFlagAppChatExtendConversationListRowDividersModule then { right = _UDim } else nil
+						padding = { right = UDim.new(0, p1.pagePaddingRight) }
 					}, {
 						info = ReactModule.createElement(FoundationModule.View, {
 							tag = "col align-y-center fill gap-xxsmall size-0-full clip",
@@ -152,16 +146,11 @@ return ReactModule.memo(function(p1)
 								}),
 								subscriptionBadge = if FFlagAppChatUseBindingConversationFacePileModule then ReactModule.createElement(SubscriptionBadge, { visible = p1.showSubscriptionBadge }) else ReactModule.createElement(LegacySubscriptionBadgeHost, { itemSignal = p1.itemSignal })
 							}),
-							subtitle = if FFlagAppChatTimestampInSubtitleConversationRowModule then nil else ReactModule.createElement(FoundationModule.Text, {
-								tag = "size-full-0 auto-y text-body-small text-align-x-left text-truncate-end content-default",
-								LayoutOrder = 2,
-								Text = p1.subtitleText
-							}),
-							subtitleRow = if FFlagAppChatTimestampInSubtitleConversationRowModule then ReactModule.createElement(ConversationRowSubtitleModule, {
+							subtitleRow = ReactModule.createElement(ConversationRowSubtitleModule, {
 								LayoutOrder = 2,
 								subtitleText = p1.subtitleText,
 								timestampText = p1.timestampText
-							}) else nil
+							})
 						}),
 						rightContent = ReactModule.createElement(FoundationModule.View, {
 							tag = "row align-y-center size-0-full auto-x",
@@ -179,13 +168,6 @@ return ReactModule.memo(function(p1)
 								LayoutOrder = 1,
 								Visible = p1.showTimestamp
 							}, {
-								timestamp = if FFlagAppChatTimestampInSubtitleConversationRowModule then nil else ReactModule.createElement(FoundationModule.Text, {
-									tag = "auto-xy text-body-small content-default",
-									Name = "timeStamp",
-									LayoutOrder = 1,
-									testId = "conversation-row-timestamp",
-									Text = p1.timestampText
-								}),
 								unreadDot = ReactModule.createElement(FoundationModule.View, {
 									tag = "size-200-200 radius-circle bg-action-emphasis",
 									Name = "unreadDot",

@@ -1,7 +1,10 @@
-﻿local ContextActionService = game:GetService("ContextActionService")
+﻿local CoreGui = game:GetService("CoreGui")
+local ContextActionService = game:GetService("ContextActionService")
 local UserInputService = game:GetService("UserInputService")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
-local DevConsoleMasterModule = require(game:GetService("CoreGui").RobloxGui.Modules.DevConsoleMaster)
+local FFlagDevConsoleLoadOnFirstUseModule = require(CoreGui.RobloxGui.Modules.Flags.FFlagDevConsoleLoadOnFirstUse)
+local DevConsoleMasterModule = if FFlagDevConsoleLoadOnFirstUseModule then nil else require(CoreGui.RobloxGui.Modules.DevConsoleMaster)
+local DevConsoleLauncherModule = if FFlagDevConsoleLoadOnFirstUseModule then require(CoreGui.RobloxGui.Modules.DevConsole.DevConsoleLauncher) else nil
 local Parent = script.Parent.Parent
 local OpenSystemMenuModule = require(Parent.Thunks.OpenSystemMenu)
 local CloseMenuModule = require(Parent.Thunks.CloseMenu)
@@ -13,7 +16,7 @@ local PagesModule = require(Parent.Components.Pages)
 local ConstantsModule = require(Parent.Resources.Constants)
 
 return function(p1)
-	-- upvalues: PagesModule (copy), SetCurrentPageModule (copy), ConstantsModule (copy), OpenSystemMenuModule (copy), CloseMenuModule (copy), ContextActionService (copy), DevConsoleMasterModule (copy), UserInputService (copy), UserGameSettings (copy), SetRespawningModule (copy), NavigateBackModule (copy), SetCurrentZoneModule (copy)
+	-- upvalues: PagesModule (copy), SetCurrentPageModule (copy), ConstantsModule (copy), OpenSystemMenuModule (copy), CloseMenuModule (copy), ContextActionService (copy), FFlagDevConsoleLoadOnFirstUseModule (copy), DevConsoleLauncherModule (copy), DevConsoleMasterModule (copy), UserInputService (copy), UserGameSettings (copy), SetRespawningModule (copy), NavigateBackModule (copy), SetCurrentZoneModule (copy)
 	ContextActionService:BindCoreAction("ToggleInGameMenu", function(_, UserInputState, _)
 		-- upvalues: p1 (copy), PagesModule (upval), SetCurrentPageModule (upval), ConstantsModule (upval), OpenSystemMenuModule (upval), CloseMenuModule (upval)
 		if UserInputState ~= Enum.UserInputState.Begin then return end
@@ -40,12 +43,15 @@ return function(p1)
 		end
 	end, false, Enum.KeyCode.Escape)
 	ContextActionService:BindCoreAction("ToggleDeveloperConsole", function(p2, UserInputState)
-		-- upvalues: DevConsoleMasterModule (upval)
+		-- upvalues: FFlagDevConsoleLoadOnFirstUseModule (upval), DevConsoleLauncherModule (upval), DevConsoleMasterModule (upval)
 		if p2 ~= "ToggleDeveloperConsole" then return end
-		if UserInputState == Enum.UserInputState.Begin then
-			DevConsoleMasterModule:ToggleVisibility()
+		if UserInputState ~= Enum.UserInputState.Begin then return end
+		if FFlagDevConsoleLoadOnFirstUseModule then
+			DevConsoleLauncherModule:ToggleVisibility()
 			
 			return
+		else
+			DevConsoleMasterModule:ToggleVisibility()
 		end
 	end, false, Enum.KeyCode.F9)
 	ContextActionService:BindCoreAction("TogglePerformanceStats", function(p2, UserInputState)
@@ -92,16 +98,20 @@ return function(p1)
 		end
 	end, false, Enum.KeyCode.R, Enum.KeyCode.ButtonY)
 	ContextActionService:BindCoreAction("NavigateBack", function(_, UserInputState, _)
-		-- upvalues: p1 (copy), PagesModule (upval), DevConsoleMasterModule (upval), CloseMenuModule (upval), NavigateBackModule (upval)
+		-- upvalues: p1 (copy), PagesModule (upval), FFlagDevConsoleLoadOnFirstUseModule (upval), DevConsoleLauncherModule (upval), DevConsoleMasterModule (upval), CloseMenuModule (upval), NavigateBackModule (upval)
 		local State = p1:getState()
 		local ParentPage = PagesModule.pagesByKey[State.menuPage].parentPage
-		local Visibility = DevConsoleMasterModule:GetVisibility()
+		local Visibility = if FFlagDevConsoleLoadOnFirstUseModule then DevConsoleLauncherModule:GetVisibility() else DevConsoleMasterModule:GetVisibility()
 		
 		if UserInputState ~= Enum.UserInputState.End or not State.isMenuOpen and not Visibility then
 			return Enum.ContextActionResult.Pass
 		end
 		if Visibility then
-			DevConsoleMasterModule:SetVisibility(false)
+			if FFlagDevConsoleLoadOnFirstUseModule then
+				DevConsoleLauncherModule:SetVisibility(false)
+			else
+				DevConsoleMasterModule:SetVisibility(false)
+			end
 		elseif ParentPage == nil and not State.respawn.dialogOpen then
 			p1:dispatch(CloseMenuModule)
 		else

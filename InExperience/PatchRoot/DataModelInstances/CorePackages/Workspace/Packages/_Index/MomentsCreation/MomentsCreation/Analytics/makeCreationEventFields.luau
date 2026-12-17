@@ -1,10 +1,10 @@
 ﻿local Parent = script:FindFirstAncestor("MomentsCreation").Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local _ = require(Parent.MomentsTypes)
 local EventNames = MomentsCommonModule.Analytics.EventNames
 local FunnelEventNames = MomentsCommonModule.Analytics.FunnelEventNames
 local SessionManager = MomentsCommonModule.Analytics.SessionManager
-local GetFFlagEnableMomentTextGenerationFunction = MomentsCommonModule.Flags.GetFFlagEnableMomentTextGeneration
 local FFlagMomentsAvatarTelemetryParity = require(Parent.SharedFlags).FFlagMomentsAvatarTelemetryParity
 local CreationFlowSteps = FunnelEventNames.CreationFlowSteps
 local config = {
@@ -166,8 +166,8 @@ return {
 		}
 	end,
 	makeGeneratedTextOutcomeFields = function(p1, p2, p3, p4)
-		-- upvalues: GetFFlagEnableMomentTextGenerationFunction (copy)
-		return if GetFFlagEnableMomentTextGenerationFunction() then {
+		-- upvalues: SharedFlagsModule (copy)
+		return if SharedFlagsModule.FFlagEnableMomentTextGeneration then {
 			generatedDescriptionOutcome = if p1 == nil then "none" elseif p2 == p1 then "verbatim" elseif p2 == nil or p2 == "" then "discarded" else "edited",
 			generatedSummaryOutcome = if p3 == nil then "none" elseif p4 == p3 then "verbatim" elseif p4 == nil or p4 == "" then "discarded" else "edited"
 		} else {}

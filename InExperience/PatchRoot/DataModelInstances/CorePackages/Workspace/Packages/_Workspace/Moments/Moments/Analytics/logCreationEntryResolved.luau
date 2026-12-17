@@ -1,5 +1,6 @@
-﻿local MomentsCommonModule = require(script:FindFirstAncestor("Moments").Parent.MomentsCommon)
-local FFlagMomentsCreationGalleryExitAnalytics = MomentsCommonModule.Flags.FFlagMomentsCreationGalleryExitAnalytics
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
+local MomentsCommonModule = require(Parent.MomentsCommon)
+local FFlagMomentsCreationGalleryExitAnalytics = require(Parent.SharedFlags).FFlagMomentsCreationGalleryExitAnalytics
 local Analytics = MomentsCommonModule.Analytics
 local Outcome = {
 	GalleryOpened = "gallery_opened",

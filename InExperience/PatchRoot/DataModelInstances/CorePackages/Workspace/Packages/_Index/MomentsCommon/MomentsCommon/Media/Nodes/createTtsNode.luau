@@ -3,7 +3,7 @@ local HttpService = game:GetService("HttpService")
 local _ = require(MomentsCommon.Media.MediaTypes)
 local _ = require(MomentsCommon.Media.mediaNodeRegistry)
 local AudioDuckingFastIntsModule = require(MomentsCommon.Media.audioDuckingFastInts)
-local FFlagMomentsVideoPermissionContextFixModule = require(MomentsCommon.Flags.FFlagMomentsVideoPermissionContextFix)
+local FFlagMomentsVideoPermissionContextFix = require(MomentsCommon.Parent.SharedFlags).FFlagMomentsVideoPermissionContextFix
 
 local function toAssetUri(Text: string, AssetAccessContext, p1): string
 	-- upvalues: HttpService (copy)
@@ -28,7 +28,7 @@ end
 return {
 	kind = "tts",
 	create = function(p1, p2)
-		-- upvalues: AudioDuckingFastIntsModule (copy), toAssetUri (copy), FFlagMomentsVideoPermissionContextFixModule (copy), defaultLoadSpeech (copy)
+		-- upvalues: AudioDuckingFastIntsModule (copy), toAssetUri (copy), FFlagMomentsVideoPermissionContextFix (copy), defaultLoadSpeech (copy)
 		local Parent = p1.parent
 		assert(Parent ~= nil, "createTtsNode: spec.parent (the item media folder) is required")
 		local AssetId = p1.assetId
@@ -37,7 +37,7 @@ return {
 		local config = { endTime = nil, startTime = StartTime }
 		local Volume = p1.volume or AudioDuckingFastIntsModule.getTtsVolume()
 		local Content = if AssetId == nil then nil else Content.fromUri((toAssetUri(AssetId, AssetAccessContext)))
-		local Content1 = if FFlagMomentsVideoPermissionContextFixModule and game.GameId == 0 and AssetId ~= nil then Content.fromUri((toAssetUri(AssetId, AssetAccessContext, true))) else Content
+		local Content1 = if FFlagMomentsVideoPermissionContextFix and game.GameId == 0 and AssetId ~= nil then Content.fromUri((toAssetUri(AssetId, AssetAccessContext, true))) else Content
 		local Sound = nil
 		
 		if Content1 ~= nil then

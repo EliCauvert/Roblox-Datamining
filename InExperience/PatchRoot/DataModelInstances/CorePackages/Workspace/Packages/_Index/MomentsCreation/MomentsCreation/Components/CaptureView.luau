@@ -1,5 +1,6 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local RunService = game:GetService("RunService")
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
@@ -15,13 +16,12 @@ local ConstantsModule = require(MomentsCreation.Constants)
 local GetCaptureContentModule = require(MomentsCreation.Capture.getCaptureContent)
 local GetCaptureVideoContentModule = require(MomentsCreation.Capture.getCaptureVideoContent)
 local UseCreationMusicSyncModule = require(MomentsCreation.Hooks.useCreationMusicSync)
-local GetFFlagMomentsTTSAudioOverlayModule = require(MomentsCreation.Flags.GetFFlagMomentsTTSAudioOverlay)
 local GetTtsDuckScalarModule = require(MomentsCreation.Audio.getTtsDuckScalar)
 local FadeVolumeModule = require(MomentsCreation.Audio.fadeVolume)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 
 local function VideoPreviewSurface(p1)
-	-- upvalues: ReactModule (copy), SignalsModule (copy), UseCreationMusicSyncModule (copy), GetFFlagMomentsTTSAudioOverlayModule (copy), FadeVolumeModule (copy), GetTtsDuckScalarModule (copy), GetCaptureVideoContentModule (copy), RunService (copy), View (copy), GetFitSizeFunction (copy), GetCropSizeFunction (copy)
+	-- upvalues: ReactModule (copy), SignalsModule (copy), UseCreationMusicSyncModule (copy), SharedFlagsModule (copy), FadeVolumeModule (copy), GetTtsDuckScalarModule (copy), GetCaptureVideoContentModule (copy), RunService (copy), View (copy), GetFitSizeFunction (copy), GetCropSizeFunction (copy)
 	local Preview = p1.preview
 	local Capture = p1.capture
 	local TimeLength = p1.timeLength
@@ -52,11 +52,11 @@ local function VideoPreviewSurface(p1)
 		end
 	end, { Audio.timeline.seek, Music })
 	ReactModule.useEffect(function()
-		-- upvalues: UseRefResult (copy), GetFFlagMomentsTTSAudioOverlayModule (upval), Music (copy), UserMuted (copy), FadeVolumeModule (upval), IsDucking (copy), GetTtsDuckScalarModule (upval)
+		-- upvalues: UseRefResult (copy), SharedFlagsModule (upval), Music (copy), UserMuted (copy), FadeVolumeModule (upval), IsDucking (copy), GetTtsDuckScalarModule (upval)
 		local Current = UseRefResult.current
 		
 		if Current == nil then return end
-		if not GetFFlagMomentsTTSAudioOverlayModule then
+		if not SharedFlagsModule.FFlagMomentsTTSAudioOverlay then
 			Current.Volume = if Music == nil and not UserMuted then 1 else 0
 			
 			return

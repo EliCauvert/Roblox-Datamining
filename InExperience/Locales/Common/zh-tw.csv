@@ -2109,6 +2109,7 @@ Feature.Avatar.Title.SelectSet,選擇組合
 Feature.Avatar.Title.SingleDeleteOutfit,要刪除「{outfitName}」嗎？
 Feature.Avatar.Title.TrendingItemWidget,熱門項目
 Feature.Avatar.Title.TrendingLooksWidget,熱門造型
+Feature.Avatar.Title.TrendingSearchWidget,本週氛圍
 Feature.Avatar.Title.UnsavedChanges,變更尚未儲存
 Feature.Avatar.Title.UpdateMakeupLook,要更新此造型嗎？
 Feature.Avatar.Title.YourTryOns,您的試穿
@@ -2229,6 +2230,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,發佈最新版本
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,重新啟動
 Feature.Build.Action.QueueSendNow,立即傳送
 Feature.Build.Action.Reject,拒絕
 Feature.Build.Action.Restore,復原
@@ -3703,7 +3705,6 @@ Feature.Friends.Label.ConnectedOneYear,已成為好友 1 年
 Feature.Friends.Label.ConnectionRequest,好友邀請
 Feature.Friends.Label.ContactsCaption,為了幫助您和好友在 Roblox 找到彼此，Roblox 將會定期同步您的聯絡人並儲存對應到的 Roblox 使用者。您可以隨時在設定頁面管理此設定。
 Feature.Friends.Label.FewestInteractions,互動最少
-Feature.Friends.Label.FindFriendsHintBody,尋找您認識的好友或結交新的朋友。
 Feature.Friends.Label.Followed,已追蹤
 Feature.Friends.Label.Follower,追蹤者
 Feature.Friends.Label.Followers,
@@ -4633,7 +4634,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,使用醒目模式回報
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,錯誤：最多 5 個圓圈
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,選擇「下一步」來檢舉整個體驗。
+Feature.ReportAbuse.Label.CantSelectSubtitle,選擇「繼續」來檢舉整個體驗。
 Feature.ReportAbuse.Label.CantSelectTitle,無法醒目顯示某項物品嗎？
 Feature.ReportAbuse.Label.CategoryBullyingV2,霸凌、騷擾、歧視
 Feature.ReportAbuse.Label.CategoryContent,內容不當：地點、圖像、模型
@@ -5002,7 +5003,6 @@ Feature.SocialShare.Label.Copied,已複製
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,複製連結以便與認識的人分享
 Feature.SocialShare.Label.ShareServerLink,分享邀請連結
 Feature.SocialShare.ShareWithPeopleYouKnow,與認識的人分享
-Feature.SocialTab.Label.AddFriendHintBody,Roblox 跟朋友玩才好玩！
 Feature.SocialTab.Label.CreateAndExploreGroups,建立和探索社群
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,
@@ -5526,7 +5526,7 @@ InGame.ConnectionError.Action.Continue,
 InGame.ConnectionError.Action.JoinNewServer,加入新伺服器
 InGame.ConnectionError.Action.JoinTheLine,加入佇列
 InGame.ConnectionError.Action.Ok,
-InGame.ConnectionError.Action.Restart,重新啟動
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Action.ViewCollaborators,檢視合夥人
 InGame.ConnectionError.AndroidAnticheatKick,Roblox 偵測到遺失或損毀的檔案。請先解除安裝，再從官方 App Store 中重新安裝 Roblox。
 InGame.ConnectionError.AndroidEmulatorKick,我們不允許沒有地點編輯權限的帳號使用模擬器。如未使用模擬器，請聯絡客服人員，並提供此錯誤代碼。

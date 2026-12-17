@@ -1,14 +1,14 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local MessageBusService = game:GetService("MessageBusService")
-local FFlagMomentsPostOutcomeShareAnalyticsModule = require(Moments.Flags.FFlagMomentsPostOutcomeShareAnalytics)
+local FFlagMomentsPostOutcomeShareAnalytics = require(Moments.Parent.SharedFlags).FFlagMomentsPostOutcomeShareAnalytics
 local ToastNotificationsMessageId = MessageBusService:GetMessageId("ToastNotifications", "MomentPostOutcomeShare")
 
 return function(p1)
-	-- upvalues: FFlagMomentsPostOutcomeShareAnalyticsModule (copy), Moments (copy), MessageBusService (copy), ToastNotificationsMessageId (copy)
+	-- upvalues: FFlagMomentsPostOutcomeShareAnalytics (copy), Moments (copy), MessageBusService (copy), ToastNotificationsMessageId (copy)
 	local v1 = nil
 	local Callback = nil
 	
-	if FFlagMomentsPostOutcomeShareAnalyticsModule then
+	if FFlagMomentsPostOutcomeShareAnalytics then
 		local t = {}
 		v1 = t
 		local SendrPostOutcomeToastModule = require(Moments.Components.PostFeedback.PostOutcome.sendrPostOutcomeToast)
@@ -25,12 +25,12 @@ return function(p1)
 		end)
 	end
 	local SubscribeResult = MessageBusService:Subscribe(ToastNotificationsMessageId, function(p2)
-		-- upvalues: p1 (copy), FFlagMomentsPostOutcomeShareAnalyticsModule (upval), v1 (ref)
+		-- upvalues: p1 (copy), FFlagMomentsPostOutcomeShareAnalytics (upval), v1 (ref)
 		if p1.shouldIgnore ~= nil and p1.shouldIgnore() then return end
 		local FeedItemId = if type(p2) == "table" then p2.feedItemId else nil
 		local ShareMomentFromDeepLinkModule: (any) -> () = require(script.Parent.shareMomentFromDeepLink)
 		
-		if FFlagMomentsPostOutcomeShareAnalyticsModule then
+		if FFlagMomentsPostOutcomeShareAnalytics then
 			local v2 = if v1 == nil or type(FeedItemId) ~= "string" then nil else v1[string.lower(FeedItemId)]
 			ShareMomentFromDeepLinkModule({
 				surface = "toast",
@@ -53,10 +53,10 @@ return function(p1)
 	end, false, false)
 	
 	return function()
-		-- upvalues: SubscribeResult (copy), FFlagMomentsPostOutcomeShareAnalyticsModule (upval), Callback (ref)
+		-- upvalues: SubscribeResult (copy), FFlagMomentsPostOutcomeShareAnalytics (upval), Callback (ref)
 		SubscribeResult:Disconnect()
 		
-		if FFlagMomentsPostOutcomeShareAnalyticsModule and Callback ~= nil then
+		if FFlagMomentsPostOutcomeShareAnalytics and Callback ~= nil then
 			Callback()
 		end
 	end

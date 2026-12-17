@@ -1,9 +1,10 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
-local FFlagMomentsCommentsRevealAfterMeasureModule = require(Moments.Flags.FFlagMomentsCommentsRevealAfterMeasure)
-local FFlagMomentsCommentsAttachSheetScrollerModule = require(Moments.Flags.FFlagMomentsCommentsAttachSheetScroller)
+local FFlagMomentsCommentsRevealAfterMeasure = SharedFlagsModule.FFlagMomentsCommentsRevealAfterMeasure
+local FFlagMomentsCommentsAttachSheetScroller = SharedFlagsModule.FFlagMomentsCommentsAttachSheetScroller
 local CommentsListContainerModule = require(Moments.Components.Comments.List.CommentsList.CommentsListContainer)
 local CommentsPanelStateViewModule = require(script.Parent.Parent.CommentsPanelStateView)
 local CommentsReadOnlyNoticeViewModule = require(script.Parent.Parent.CommentsReadOnlyNoticeView)
@@ -11,11 +12,11 @@ local _ = require(script.Parent.Parent.getCommentsPanelState)
 local ScrollingFrameCoverModule = require(script.Parent.ScrollingFrameCover)
 
 return function(p1)
-	-- upvalues: FFlagMomentsCommentsAttachSheetScrollerModule (copy), ReactModule (copy), CommentsListContainerModule (copy), FFlagMomentsCommentsRevealAfterMeasureModule (copy), CommentsPanelStateViewModule (copy), ScrollingFrameCoverModule (copy), FoundationModule (copy), CommentsReadOnlyNoticeViewModule (copy)
+	-- upvalues: FFlagMomentsCommentsAttachSheetScroller (copy), ReactModule (copy), CommentsListContainerModule (copy), FFlagMomentsCommentsRevealAfterMeasure (copy), CommentsPanelStateViewModule (copy), ScrollingFrameCoverModule (copy), FoundationModule (copy), CommentsReadOnlyNoticeViewModule (copy)
 	local FeedItemId = p1.feedItemId
 	local HasFeedItemId: boolean = p1.contentState == "list" and FeedItemId ~= nil
 	local IsLoading = p1.contentState == "loading"
-	local HasFeedItemId1: boolean = FFlagMomentsCommentsAttachSheetScrollerModule and HasFeedItemId
+	local HasFeedItemId1: boolean = FFlagMomentsCommentsAttachSheetScroller and HasFeedItemId
 	local NoHasFeedItemId1: boolean = HasFeedItemId and not HasFeedItemId1
 	local ListName = "Content"
 	local Element = nil
@@ -26,8 +27,8 @@ return function(p1)
 			feedItemId = FeedItemId,
 			sessionId = p1.sessionId,
 			isReadOnly = p1.isReadOnly,
-			scrollingFrame = if FFlagMomentsCommentsAttachSheetScrollerModule then p1.scrollingFrame else nil,
-			onRevealed = if FFlagMomentsCommentsRevealAfterMeasureModule then p1.onListRevealed else nil,
+			scrollingFrame = if FFlagMomentsCommentsAttachSheetScroller then p1.scrollingFrame else nil,
+			onRevealed = if FFlagMomentsCommentsRevealAfterMeasure then p1.onListRevealed else nil,
 			actionsFrame = p1.actionsFrame
 		})
 	else
@@ -39,7 +40,7 @@ return function(p1)
 	end
 	local Element1 = nil
 	
-	if FFlagMomentsCommentsRevealAfterMeasureModule and HasFeedItemId1 and not p1.isListRevealed then
+	if FFlagMomentsCommentsRevealAfterMeasure and HasFeedItemId1 and not p1.isListRevealed then
 		if p1.scrollingFrame ~= nil then
 			Element1 = ReactModule.createElement(ScrollingFrameCoverModule, {
 				testId = "moments-comments-panel-reveal-placeholders",
@@ -51,7 +52,7 @@ return function(p1)
 				})
 			})
 		end
-	elseif FFlagMomentsCommentsRevealAfterMeasureModule and HasFeedItemId and not p1.isListRevealed then
+	elseif FFlagMomentsCommentsRevealAfterMeasure and HasFeedItemId and not p1.isListRevealed then
 		Element1 = ReactModule.createElement(FoundationModule.View, {
 			ZIndex = 2,
 			tag = "size-full bg-surface-100",

@@ -5,6 +5,7 @@ local AppCompositionModule = require(Parent.AppComposition)
 local SignalsModule = require(Parent.Signals)
 local DisplayModule = require(Parent.Display)
 local FFlagFixSplitPaneGamepadLayoutJitter = require(Parent.SharedFlags).FFlagFixSplitPaneGamepadLayoutJitter
+local FFlagSplitPaneKeepRootStackMounted = require(Parent.SharedFlags).FFlagSplitPaneKeepRootStackMounted
 local PaneResizerModule = require(AppSplitView.Components.PaneResizer)
 local UseSplitViewResizeModule = require(AppSplitView.Hooks.useSplitViewResize)
 local EnumsModule = require(AppSplitView.Common.Enums)
@@ -39,7 +40,7 @@ end)
 local BackgroundStyle = { Transparency = 1 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: SignalsReactModule (copy), Computed (copy), Computed1 (copy), EnumsModule (copy), UseSplitViewResizeModule (copy), ReactModule (copy), CompositionTags (copy), FFlagFixSplitPaneGamepadLayoutJitter (copy), CompositionStyleSheet (copy), View (copy), BackgroundStyle (copy), PaneResizerModule (copy)
+	-- upvalues: SignalsReactModule (copy), Computed (copy), Computed1 (copy), EnumsModule (copy), FFlagSplitPaneKeepRootStackMounted (copy), UseSplitViewResizeModule (copy), ReactModule (copy), CompositionTags (copy), FFlagFixSplitPaneGamepadLayoutJitter (copy), CompositionStyleSheet (copy), View (copy), BackgroundStyle (copy), PaneResizerModule (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(Computed)
 	local UseSignalStateResult1 = SignalsReactModule.useSignalState(Computed1)
 	local UseSignalStateResult2 = if p1.navigationPane then if p1.navigationPane.width == nil then UseSignalStateResult else p1.navigationPane.width else 0
@@ -52,13 +53,18 @@ return ReactModule.memo(function(p1)
 	local NoIsSupportPaneModeMatch = not IsSupportPaneModeMatch
 	local NoIsSupportPaneModeMatch2: boolean = p1.supportPane ~= nil and (not IsSupportPaneModeMatch3 and (not IsSupportPaneModeMatch1 and not IsSupportPaneModeMatch2))
 	local HasOnSupportPaneWidthChanged: boolean = NoIsSupportPaneModeMatch2 and (p1.supportPane ~= nil and (p1.supportPane.resizable == EnumsModule.PaneResizable.Horizontal and p1.onSupportPaneWidthChanged ~= nil))
-	local UseSplitViewResizeModuleResult = UseSplitViewResizeModule({
+	local config = {
 		navWidth = UseSignalStateResult2,
 		supportWidth = UseSignalStateResult3,
 		variant = p1.variant or EnumsModule.SplitVariant.SplitRight,
 		hasWidthOverride = p1.supportPane ~= nil and p1.supportPane.width ~= nil,
 		onSupportPaneWidthChanged = p1.onSupportPaneWidthChanged
-	})
+	}
+	
+	if FFlagSplitPaneKeepRootStackMounted and IsSupportPaneModeMatch1 then
+		config.supportWidth = 0
+	end
+	local UseSplitViewResizeModuleResult = UseSplitViewResizeModule(config)
 	local UseResult = ReactModule.useCallback(function(p2)
 		-- upvalues: IsSupportPaneModeMatch3 (copy), UseSplitViewResizeModuleResult (copy), p1 (copy)
 		if not IsSupportPaneModeMatch3 then
@@ -88,7 +94,7 @@ return ReactModule.memo(function(p1)
 		end
 	end
 	local IsSupportResizerAbovePane = p1.supportResizerAbovePane == true
-	local ZIndex: number = if IsSupportPaneModeMatch then 4 elseif NoIsSupportPaneModeMatch2 and (not HasOnSupportPaneWidthChanged and not IsSupportResizerAbovePane) then 3 else 1
+	local ZIndex: number = if IsSupportPaneModeMatch then 4 elseif NoIsSupportPaneModeMatch2 and not HasOnSupportPaneWidthChanged and not IsSupportResizerAbovePane then 3 else 1
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
 		CompositionStyleSheet = ReactModule.createElement(CompositionStyleSheet),

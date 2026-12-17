@@ -11,7 +11,7 @@ local SignalsReactModule = require(Parent.SignalsReact)
 local UIBloxModule = require(Parent.UIBlox)
 local UserProfileModule = require(Parent.DataHydration.UserProfile)
 local MomentsGetMomentsCommentsStoreModule = require(Parent.DataHydration.MomentsGetMomentsCommentsStore)
-local FFlagMomentsEngagementToastsModule = require(Moments.Flags.FFlagMomentsEngagementToasts)
+local FFlagMomentsEngagementToasts = require(Parent.SharedFlags).FFlagMomentsEngagementToasts
 local GetCommentReactionsStoreModule = require(Moments.Stores.GetCommentReactionsStore)
 local UseMomentGesturesModule = require(Moments.Components.Feed.Items.Moment.Reactions.useMomentGestures)
 local UsePreferredInputModule = require(Moments.Hooks.usePreferredInput)
@@ -60,7 +60,7 @@ local _ = function(p1, EmoteId)
 end
 
 return function(p2)
-	-- upvalues: ReactModule (copy), MomentsGetMomentsCommentsStoreModule (copy), SignalsReactModule (copy), UserProfileModule (copy), config (copy), UseLocalizationFunction (copy), UseCommentTimestampModule (copy), GetCommentReactionsStoreModule (copy), SignalsModule (copy), LocalizationModule (copy), LocalizationService (copy), GetMomentsCapabilitiesFunction (copy), UsePreferredInputModule (copy), FeedbackManagerInjectionContext (copy), UseCommentActionsMenuModule (copy), UseCommentBodyClampModule (copy), UseCommentBodyToggleModule (copy), UseCommentBodyPressFeedbackModule (copy), UseCommentBodyTranslationFadeModule (copy), UseMomentGesturesModule (copy), CommentLongPressTimingModule (copy), FFlagMomentsEngagementToastsModule (copy)
+	-- upvalues: ReactModule (copy), MomentsGetMomentsCommentsStoreModule (copy), SignalsReactModule (copy), UserProfileModule (copy), config (copy), UseLocalizationFunction (copy), UseCommentTimestampModule (copy), GetCommentReactionsStoreModule (copy), SignalsModule (copy), LocalizationModule (copy), LocalizationService (copy), GetMomentsCapabilitiesFunction (copy), UsePreferredInputModule (copy), FeedbackManagerInjectionContext (copy), UseCommentActionsMenuModule (copy), UseCommentBodyClampModule (copy), UseCommentBodyToggleModule (copy), UseCommentBodyPressFeedbackModule (copy), UseCommentBodyTranslationFadeModule (copy), UseMomentGesturesModule (copy), CommentLongPressTimingModule (copy), FFlagMomentsEngagementToasts (copy)
 	local UseSignalStateResult = SignalsReactModule.useSignalState(ReactModule.useMemo(function()
 		-- upvalues: MomentsGetMomentsCommentsStoreModule (upval), p2 (copy)
 		return MomentsGetMomentsCommentsStoreModule(false).getCachedComment(p2.commentId)
@@ -263,7 +263,7 @@ return function(p2)
 			isShowingTranslation = TranslationState == "Translated",
 			onToggle = OnToggleTranslation
 		},
-		isPinned = if FFlagMomentsEngagementToastsModule then p2.isPinned else nil,
+		isPinned = if FFlagMomentsEngagementToasts then p2.isPinned else nil,
 		isLongPressCharging = UseStateResult == p2.commentId and V70,
 		isGestureSurfaceActive = NoIsEmoteIdMatch1,
 		onContentStateChanged = UseCommentBodyPressFeedbackModuleResult.onStateChanged

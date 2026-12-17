@@ -1,67 +1,65 @@
-﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
-local Parent = MomentsCommon.Parent
+﻿local Parent = script:FindFirstAncestor("MomentsCommon").Parent
 local SharedFlagsModule = require(Parent.SharedFlags)
 local FFlagMomentsComments = SharedFlagsModule.FFlagMomentsComments
 local FFlagMomentsCommentsIxpEnabled = SharedFlagsModule.FFlagMomentsCommentsIxpEnabled
 local FFlagAXAvatarMomentsCreation = SharedFlagsModule.FFlagAXAvatarMomentsCreation
-local FFlagDebugForceEnableMomentsModule = require(MomentsCommon.Flags.FFlagDebugForceEnableMoments)
-local FFlagMomentsParentTimeLimitModule = require(MomentsCommon.Flags.FFlagMomentsParentTimeLimit)
-local GetFIntMomentsNonInfiniteScrollLimitModule = require(MomentsCommon.Flags.GetFIntMomentsNonInfiniteScrollLimit)
+local FFlagDebugForceEnableMoments = SharedFlagsModule.FFlagDebugForceEnableMoments
+local FFlagMomentsParentTimeLimit = SharedFlagsModule.FFlagMomentsParentTimeLimit
 local CreateComputedFunction = require(Parent.Signals).createComputed
 local GetAppPolicyStoreFunction = require(Parent.UniversalAppPolicy).GetAppPolicyStore
 
 return function()
-	-- upvalues: GetFIntMomentsNonInfiniteScrollLimitModule (copy), CreateComputedFunction (copy), FFlagDebugForceEnableMomentsModule (copy), GetAppPolicyStoreFunction (copy), FFlagAXAvatarMomentsCreation (copy), FFlagMomentsComments (copy), FFlagMomentsCommentsIxpEnabled (copy), FFlagMomentsParentTimeLimitModule (copy), MomentsCommon (copy)
-	local Largest = math.max(1, GetFIntMomentsNonInfiniteScrollLimitModule())
+	-- upvalues: SharedFlagsModule (copy), CreateComputedFunction (copy), FFlagDebugForceEnableMoments (copy), GetAppPolicyStoreFunction (copy), FFlagAXAvatarMomentsCreation (copy), FFlagMomentsComments (copy), FFlagMomentsCommentsIxpEnabled (copy), FFlagMomentsParentTimeLimit (copy)
+	local Largest = math.max(1, SharedFlagsModule.FIntMomentsNonInfiniteScrollLimit)
 	
 	local function _(Value)
-		-- upvalues: CreateComputedFunction (upval), FFlagDebugForceEnableMomentsModule (upval), GetAppPolicyStoreFunction (upval)
+		-- upvalues: CreateComputedFunction (upval), FFlagDebugForceEnableMoments (upval), GetAppPolicyStoreFunction (upval)
 		return CreateComputedFunction(function(p1): boolean
-			-- upvalues: FFlagDebugForceEnableMomentsModule (upval), GetAppPolicyStoreFunction (upval), Value (copy)
-			return if FFlagDebugForceEnableMomentsModule then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value) ~= nil
+			-- upvalues: FFlagDebugForceEnableMoments (upval), GetAppPolicyStoreFunction (upval), Value (copy)
+			return if FFlagDebugForceEnableMoments then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value) ~= nil
 		end)
 	end
 	
 	local Value = "moments_access"
 	local Computed = CreateComputedFunction(function(p1): boolean
-		-- upvalues: FFlagDebugForceEnableMomentsModule (upval), GetAppPolicyStoreFunction (upval), Value (copy)
-		return if FFlagDebugForceEnableMomentsModule then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value) ~= nil
+		-- upvalues: FFlagDebugForceEnableMoments (upval), GetAppPolicyStoreFunction (upval), Value (copy)
+		return if FFlagDebugForceEnableMoments then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value) ~= nil
 	end)
 	local Value1 = "influencer_content"
 	local Computed1 = CreateComputedFunction(function(p1): boolean
-		-- upvalues: FFlagDebugForceEnableMomentsModule (upval), GetAppPolicyStoreFunction (upval), Value1 (copy)
-		return if FFlagDebugForceEnableMomentsModule then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value1) ~= nil
+		-- upvalues: FFlagDebugForceEnableMoments (upval), GetAppPolicyStoreFunction (upval), Value1 (copy)
+		return if FFlagDebugForceEnableMoments then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value1) ~= nil
 	end)
 	local Value2 = "moments_creation"
 	local Computed2 = CreateComputedFunction(function(p1): boolean
-		-- upvalues: FFlagDebugForceEnableMomentsModule (upval), GetAppPolicyStoreFunction (upval), Value2 (copy)
-		return if FFlagDebugForceEnableMomentsModule then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value2) ~= nil
+		-- upvalues: FFlagDebugForceEnableMoments (upval), GetAppPolicyStoreFunction (upval), Value2 (copy)
+		return if FFlagDebugForceEnableMoments then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value2) ~= nil
 	end)
 	local Computed3 = nil
 	
 	if FFlagAXAvatarMomentsCreation then
 		local Value3 = "avatar_creation"
 		Computed3 = CreateComputedFunction(function(p1): boolean
-			-- upvalues: FFlagDebugForceEnableMomentsModule (upval), GetAppPolicyStoreFunction (upval), Value3 (copy)
-			return if FFlagDebugForceEnableMomentsModule then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value3) ~= nil
+			-- upvalues: FFlagDebugForceEnableMoments (upval), GetAppPolicyStoreFunction (upval), Value3 (copy)
+			return if FFlagDebugForceEnableMoments then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value3) ~= nil
 		end)
 	else
 		Computed3 = nil
 	end
 	local Value4 = "auto_play"
 	local Computed4 = CreateComputedFunction(function(p1): boolean
-		-- upvalues: FFlagDebugForceEnableMomentsModule (upval), GetAppPolicyStoreFunction (upval), Value4 (copy)
-		return if FFlagDebugForceEnableMomentsModule then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value4) ~= nil
+		-- upvalues: FFlagDebugForceEnableMoments (upval), GetAppPolicyStoreFunction (upval), Value4 (copy)
+		return if FFlagDebugForceEnableMoments then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value4) ~= nil
 	end)
 	local Value5 = "engagement_metrics"
 	local Computed5 = CreateComputedFunction(function(p1): boolean
-		-- upvalues: FFlagDebugForceEnableMomentsModule (upval), GetAppPolicyStoreFunction (upval), Value5 (copy)
-		return if FFlagDebugForceEnableMomentsModule then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value5) ~= nil
+		-- upvalues: FFlagDebugForceEnableMoments (upval), GetAppPolicyStoreFunction (upval), Value5 (copy)
+		return if FFlagDebugForceEnableMoments then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value5) ~= nil
 	end)
 	local Value6 = "moments_react"
 	local Computed6 = CreateComputedFunction(function(p1): boolean
-		-- upvalues: FFlagDebugForceEnableMomentsModule (upval), GetAppPolicyStoreFunction (upval), Value6 (copy)
-		return if FFlagDebugForceEnableMomentsModule then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value6) ~= nil
+		-- upvalues: FFlagDebugForceEnableMoments (upval), GetAppPolicyStoreFunction (upval), Value6 (copy)
+		return if FFlagDebugForceEnableMoments then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value6) ~= nil
 	end)
 	local FFlagMomentsComments1 = FFlagMomentsComments or FFlagMomentsCommentsIxpEnabled
 	local Computed7 = nil
@@ -69,8 +67,8 @@ return function()
 	if FFlagMomentsComments1 then
 		local Value7 = "comments_read"
 		Computed7 = CreateComputedFunction(function(p1): boolean
-			-- upvalues: FFlagDebugForceEnableMomentsModule (upval), GetAppPolicyStoreFunction (upval), Value7 (copy)
-			return if FFlagDebugForceEnableMomentsModule then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value7) ~= nil
+			-- upvalues: FFlagDebugForceEnableMoments (upval), GetAppPolicyStoreFunction (upval), Value7 (copy)
+			return if FFlagDebugForceEnableMoments then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value7) ~= nil
 		end)
 	else
 		Computed7 = nil
@@ -79,8 +77,8 @@ return function()
 	if FFlagMomentsComments1 then
 		local Value8 = "comments_write"
 		Computed8 = CreateComputedFunction(function(p1): boolean
-			-- upvalues: FFlagDebugForceEnableMomentsModule (upval), GetAppPolicyStoreFunction (upval), Value8 (copy)
-			return if FFlagDebugForceEnableMomentsModule then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value8) ~= nil
+			-- upvalues: FFlagDebugForceEnableMoments (upval), GetAppPolicyStoreFunction (upval), Value8 (copy)
+			return if FFlagDebugForceEnableMoments then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value8) ~= nil
 		end)
 	else
 		Computed8 = nil
@@ -89,8 +87,8 @@ return function()
 	if FFlagMomentsComments1 then
 		local Value9 = "comments_react"
 		Computed9 = CreateComputedFunction(function(p1): boolean
-			-- upvalues: FFlagDebugForceEnableMomentsModule (upval), GetAppPolicyStoreFunction (upval), Value9 (copy)
-			return if FFlagDebugForceEnableMomentsModule then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value9) ~= nil
+			-- upvalues: FFlagDebugForceEnableMoments (upval), GetAppPolicyStoreFunction (upval), Value9 (copy)
+			return if FFlagDebugForceEnableMoments then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), Value9) ~= nil
 		end)
 	else
 		Computed9 = nil
@@ -111,8 +109,8 @@ return function()
 			return GetAppPolicyStoreFunction(false).getAppPolicy(p1).getShowInContextPersonalizedRecommendationsMomentsFeed()
 		end),
 		getIsInfiniteScrollEnabled = CreateComputedFunction(function(p1): boolean
-			-- upvalues: FFlagDebugForceEnableMomentsModule (upval), GetAppPolicyStoreFunction (upval)
-			if FFlagDebugForceEnableMomentsModule then
+			-- upvalues: FFlagDebugForceEnableMoments (upval), GetAppPolicyStoreFunction (upval)
+			if FFlagDebugForceEnableMoments then
 				return true
 			else
 				local MomentsFeatureList = GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList()
@@ -124,9 +122,9 @@ return function()
 			-- upvalues: Largest (copy)
 			return Largest
 		end),
-		getHasDailyLimit = if FFlagMomentsParentTimeLimitModule then CreateComputedFunction(function(p1): boolean
-			-- upvalues: MomentsCommon (upval), GetAppPolicyStoreFunction (upval)
-			return if require(MomentsCommon.Flags.FFlagDebugForceMomentsDailyLimit) then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), "moments_daily_limit") ~= nil
+		getHasDailyLimit = if FFlagMomentsParentTimeLimit then CreateComputedFunction(function(p1): boolean
+			-- upvalues: SharedFlagsModule (upval), GetAppPolicyStoreFunction (upval)
+			return if SharedFlagsModule.FFlagDebugForceMomentsDailyLimit then true else table.find(GetAppPolicyStoreFunction(false).getAppPolicy(p1).getMomentsFeatureList(), "moments_daily_limit") ~= nil
 		end) else nil
 	}
 end

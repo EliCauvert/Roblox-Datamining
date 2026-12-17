@@ -1,6 +1,6 @@
 ﻿local AppChat = script:FindFirstAncestor("AppChat")
 local Parent = AppChat.Parent
-local FFlagAppChatUseProfileFrameThumbnailModule = require(AppChat.Flags.FFlagAppChatUseProfileFrameThumbnail)
+local GetFFlagProfileFrameThumbnailEnabledFunction = require(Parent.SharedFlags).GetFFlagProfileFrameThumbnailEnabled
 local ReactModule = require(Parent.React)
 local CryoModule = require(Parent.Cryo)
 local FoundationModule = require(Parent.Foundation)
@@ -16,7 +16,7 @@ local config = {
 }
 
 function ReplyComposeBar(p1)
-	-- upvalues: CryoModule (copy), config (copy), FoundationModule (copy), UseFoundationPresenceModule (copy), ReactModule (copy), FFlagAppChatUseProfileFrameThumbnailModule (copy), ReplyComposeBarTextModule (copy), BuilderIconsModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), FoundationModule (copy), UseFoundationPresenceModule (copy), ReactModule (copy), GetFFlagProfileFrameThumbnailEnabledFunction (copy), ReplyComposeBarTextModule (copy), BuilderIconsModule (copy)
 	local UnionResult = CryoModule.Dictionary.union(config, p1)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseFoundationPresenceModuleResult = UseFoundationPresenceModule(UnionResult.replyingToUserId)
@@ -31,7 +31,7 @@ function ReplyComposeBar(p1)
 			userPresence = UseFoundationPresenceModuleResult.presence,
 			backgroundStyle = UseTokensResult.Color.Surface.Surface_200,
 			size = FoundationModule.Enums.InputSize.Medium,
-			includeProfileFrame = FFlagAppChatUseProfileFrameThumbnailModule
+			includeProfileFrame = GetFFlagProfileFrameThumbnailEnabledFunction()
 		}) or nil,
 		Text = ReactModule.createElement(ReplyComposeBarTextModule, {
 			layoutOrder = 2,

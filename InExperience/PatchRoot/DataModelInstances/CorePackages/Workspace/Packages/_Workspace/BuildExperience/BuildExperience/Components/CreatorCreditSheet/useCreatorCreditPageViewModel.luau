@@ -15,6 +15,8 @@ local FFlagBuildExperienceModelPickerModule = require(BuildExperience.Flags.FFla
 local FFlagBuildExperienceAdsAndRobuxTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceAdsAndRobuxTelemetry)
 local GetBuildCreatorCreditRefreshStoreModule = require(BuildExperience.Stores.GetBuildCreatorCreditRefreshStore)
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
+local FFlagBuildMegaCookBonus = require(Parent.SharedFlags).FFlagBuildMegaCookBonus
+local UseActivePromoModule = if FFlagBuildMegaCookBonus then require(BuildExperience.Components.BuildPromo.useActivePromo) else nil
 local DataStatus = DataHydrationModule.DataStatus
 
 local function _(): string
@@ -66,7 +68,7 @@ local _ = function(p1, p2)
 end
 
 return function()
-	-- upvalues: CreatorCreditModule (copy), ReactModule (copy), SignalsReactModule (copy), DataStatus (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), SendBuildExperienceEventModule (copy), addSaveFailureParameters (copy), getLimitParameters (copy), FFlagBuildExperienceModelPickerModule (copy), GetBuildCreatorCreditRefreshStoreModule (copy), UseOpenBuyRobuxWebViewModule (copy), HttpService (copy), UseRefreshCreatorCreditOnUnhideModule (copy), GetHoursUntilResetModule (copy), CreatorCreditConfigModule (copy)
+	-- upvalues: CreatorCreditModule (copy), ReactModule (copy), SignalsReactModule (copy), DataStatus (copy), FFlagBuildMegaCookBonus (copy), UseActivePromoModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), SendBuildExperienceEventModule (copy), addSaveFailureParameters (copy), getLimitParameters (copy), FFlagBuildExperienceModelPickerModule (copy), GetBuildCreatorCreditRefreshStoreModule (copy), UseOpenBuyRobuxWebViewModule (copy), HttpService (copy), UseRefreshCreatorCreditOnUnhideModule (copy), GetHoursUntilResetModule (copy), CreatorCreditConfigModule (copy)
 	local CreatorCreditStore = CreatorCreditModule.getCreatorCreditStore(false)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: CreatorCreditStore (copy)
@@ -85,6 +87,7 @@ return function()
 	local DailyLimit = if UseSignalStateResult1_1 and UseSignalStateResult1_1.dailyLimitSet then UseSignalStateResult1_1.dailyLimit else nil
 	local HasUseSignalStateResult = UseSignalStateResult1_1 ~= nil
 	local HasUseSignalStateResult1: boolean = UseSignalStateResult2 == DataStatus.Ready and UseSignalStateResult1 ~= nil
+	local HasPromo = if FFlagBuildMegaCookBonus then UseActivePromoModule().promo ~= nil else nil
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState(false)
@@ -251,7 +254,8 @@ return function()
 			showBuyRobux = UseSignalStateResult ~= nil and (UseSignalStateResult.freeTrialRemaining <= 0 and UseSignalStateResult.robuxBalance < CreatorCreditConfigModule.FIntMinimumUsableRobuxBalance),
 			onToggleAdditional = UseResult2,
 			onOpenLimitSheet = UseResult3,
-			onOpenBuyRobux = if FFlagBuildExperienceAdsAndRobuxTelemetryModule and UseResult7 ~= nil then UseResult7 else UseOpenBuyRobuxWebViewModuleResult
+			onOpenBuyRobux = if FFlagBuildExperienceAdsAndRobuxTelemetryModule and UseResult7 ~= nil then UseResult7 else UseOpenBuyRobuxWebViewModuleResult,
+			showPromoBar = HasPromo
 		},
 		limitSheetProps = {
 			isOpen = UseStateResult,

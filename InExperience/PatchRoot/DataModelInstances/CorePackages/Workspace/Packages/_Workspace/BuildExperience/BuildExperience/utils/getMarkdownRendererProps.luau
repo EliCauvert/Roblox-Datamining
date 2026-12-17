@@ -1,7 +1,6 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
 local Parent = BuildExperience.Parent
 local _ = require(Parent.Foundation)
-local FFlagBuildExperienceChatPerfOptModule = require(BuildExperience.Flags.FFlagBuildExperienceChatPerfOpt)
 local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
 local GetMarkdownRendererProps = if FFlagBuildExperienceUseBuildUIModule then require(Parent.BuildUI).ChatUI.getMarkdownRendererProps else nil
 local _Font = Font.new("rbxasset://fonts/families/BuilderMono.json", Enum.FontWeight.Regular)
@@ -54,30 +53,17 @@ local _ = function(p1)
 	return p1
 end
 
-local self = if FFlagBuildExperienceChatPerfOptModule then setmetatable({}, { __mode = "k" }) else nil
-
-return function(Key, Key1)
-	-- upvalues: FFlagBuildExperienceChatPerfOptModule (copy), self (copy), FFlagBuildExperienceUseBuildUIModule (copy), GetMarkdownRendererProps (copy), typographyToTextStyles (copy), _Font (copy)
-	if FFlagBuildExperienceChatPerfOptModule and self ~= nil then
-		local SelfEntry = self[Key]
-		
-		if SelfEntry ~= nil then
-			local SelfEntry1 = SelfEntry[Key1]
-			
-			if SelfEntry1 ~= nil then
-				return SelfEntry1
-			end
-		end
-	end
-	local config = nil
+return function(p1, p2)
+	-- upvalues: FFlagBuildExperienceUseBuildUIModule (copy), GetMarkdownRendererProps (copy), typographyToTextStyles (copy), _Font (copy)
 	if FFlagBuildExperienceUseBuildUIModule and GetMarkdownRendererProps ~= nil then
-		config = GetMarkdownRendererProps(Key, Key1)
+		return (GetMarkdownRendererProps(p1, p2))
 	else
-		local Typography = Key.Typography
-		local Content = Key.Color.Content
-		local Surface = Key.DarkMode.Surface
-		config = {
-			textStyles = typographyToTextStyles(Typography.BodyMedium, Key1),
+		local Typography = p1.Typography
+		local Content = p1.Color.Content
+		local Surface = p1.DarkMode.Surface
+		
+		return {
+			textStyles = typographyToTextStyles(Typography.BodyMedium, p2),
 			headerStyles = {
 				typographyToTextStyles(Typography.HeadingLarge, Content.Emphasis),
 				typographyToTextStyles(Typography.HeadingMedium, Content.Emphasis),
@@ -99,18 +85,8 @@ return function(Key, Key1)
 			},
 			linkStyles = { linkColor = `#{Content.Link.Color3:ToHex()}` },
 			imageStyles = {
-				size = UDim2.fromOffset(Key.Size.Size_400, Key.Size.Size_400)
+				size = UDim2.fromOffset(p1.Size.Size_400, p1.Size.Size_400)
 			}
 		}
 	end
-	if FFlagBuildExperienceChatPerfOptModule and self ~= nil then
-		local SelfEntry = self[Key]
-		
-		if SelfEntry == nil then
-			SelfEntry = setmetatable({}, { __mode = "k" })
-			self[Key] = SelfEntry
-		end
-		SelfEntry[Key1] = config
-	end
-	return config
 end

@@ -450,6 +450,10 @@ return function(p1)
 			-- upvalues: p1 (copy)
 			return p1.EnforceAgeRestrictedLogin or false
 		end,
+		getShouldCopyUrlsBeHidden = function()
+			-- upvalues: p1 (copy)
+			return p1.shouldCopyUrlsBeHidden or false
+		end,
 		getUrlAuthRoutes = function()
 			-- upvalues: p1 (copy)
 			local Routes = p1.Routes or {}

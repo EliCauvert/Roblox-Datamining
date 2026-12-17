@@ -11,14 +11,14 @@ local FFlagMomentsCommentsIxpEnabled = SharedFlagsModule.FFlagMomentsCommentsIxp
 local UseVerticalPagerFunction = require(Moments.Components.VerticalPager).useVerticalPager
 local UsePagerItemFunction = require(Moments.Components.VerticalPager).usePagerItem
 local UseFeedOptionalFunction = require(Moments.Components.Feed.FeedContext).useFeedOptional
-local FStringMomentsCommentsIxpLayerModule = require(Moments.Flags.FStringMomentsCommentsIxpLayer)
-local FFlagMomentsCommentsCountAnalyticsModule = require(Moments.Flags.FFlagMomentsCommentsCountAnalytics)
+local FStringMomentsCommentsIxpLayer = SharedFlagsModule.FStringMomentsCommentsIxpLayer
+local FFlagMomentsCommentsCountAnalytics = SharedFlagsModule.FFlagMomentsCommentsCountAnalytics
 local MakeCommentCountFieldsModule = require(Moments.Analytics.makeCommentCountFields)
 local MomentImpressionMemoryModule = require(Moments.Components.Feed.Items.Moment.MomentImpressionMemory)
-local FFlagMomentsFixOverlayRemountImpressionsModule = require(Moments.Flags.FFlagMomentsFixOverlayRemountImpressions)
+local FFlagMomentsFixOverlayRemountImpressions = SharedFlagsModule.FFlagMomentsFixOverlayRemountImpressions
 
 return function(p1)
-	-- upvalues: UseVerticalPagerFunction (copy), UsePagerItemFunction (copy), UseFeedOptionalFunction (copy), ReactModule (copy), SignalsModule (copy), SignalsReactModule (copy), FFlagMomentsFixOverlayRemountImpressionsModule (copy), MomentImpressionMemoryModule (copy), FFlagMomentsComments (copy), FFlagMomentsCommentsCountAnalyticsModule (copy), MakeCommentCountFieldsModule (copy), MomentsGetMomentsCommentsStoreModule (copy), MomentsCommonModule (copy), FFlagMomentsCommentsIxpEnabled (copy), FStringMomentsCommentsIxpLayerModule (copy)
+	-- upvalues: UseVerticalPagerFunction (copy), UsePagerItemFunction (copy), UseFeedOptionalFunction (copy), ReactModule (copy), SignalsModule (copy), SignalsReactModule (copy), FFlagMomentsFixOverlayRemountImpressions (copy), MomentImpressionMemoryModule (copy), FFlagMomentsComments (copy), FFlagMomentsCommentsCountAnalytics (copy), MakeCommentCountFieldsModule (copy), MomentsGetMomentsCommentsStoreModule (copy), MomentsCommonModule (copy), FFlagMomentsCommentsIxpEnabled (copy), FStringMomentsCommentsIxpLayer (copy)
 	local UseVerticalPagerResult = UseVerticalPagerFunction()
 	local UsePagerItemResult = UsePagerItemFunction()
 	local UseFeedOptionalResult = UseFeedOptionalFunction()
@@ -31,9 +31,9 @@ return function(p1)
 		end)
 	end, { UseVerticalPagerResult, Item })))
 	local IsActiveFeed = p1 and (UseSignalStateResult and (UseFeedOptionalResult ~= nil and UseFeedOptionalResult.isActiveFeed))
-	local CommentAction = if FFlagMomentsFixOverlayRemountImpressionsModule then MomentImpressionMemoryModule.useImpressionRef("commentAction") else ReactModule.useRef(false)
+	local CommentAction = if FFlagMomentsFixOverlayRemountImpressions then MomentImpressionMemoryModule.useImpressionRef("commentAction") else ReactModule.useRef(false)
 	ReactModule.useEffect(function()
-		-- upvalues: CommentAction (copy), IsActiveFeed (copy), Item (copy), FFlagMomentsComments (upval), FFlagMomentsCommentsCountAnalyticsModule (upval), MakeCommentCountFieldsModule (upval), MomentsGetMomentsCommentsStoreModule (upval), MomentsCommonModule (upval), FFlagMomentsCommentsIxpEnabled (upval), FStringMomentsCommentsIxpLayerModule (upval)
+		-- upvalues: CommentAction (copy), IsActiveFeed (copy), Item (copy), FFlagMomentsComments (upval), FFlagMomentsCommentsCountAnalytics (upval), MakeCommentCountFieldsModule (upval), MomentsGetMomentsCommentsStoreModule (upval), MomentsCommonModule (upval), FFlagMomentsCommentsIxpEnabled (upval), FStringMomentsCommentsIxpLayer (upval)
 		local Current = CommentAction.current
 		CommentAction.current = IsActiveFeed
 		
@@ -42,12 +42,12 @@ return function(p1)
 		local FeedItemId = if RecommendationMetadata == nil then nil else RecommendationMetadata.feedItemId
 		
 		if FFlagMomentsComments and FeedItemId ~= nil and FeedItemId ~= "" then
-			local CommentCountFieldsModule = if FFlagMomentsCommentsCountAnalyticsModule then MakeCommentCountFieldsModule(MomentsGetMomentsCommentsStoreModule(false).getCachedMomentComments(FeedItemId).data(false)) else {}
+			local CommentCountFieldsModule = if FFlagMomentsCommentsCountAnalytics then MakeCommentCountFieldsModule(MomentsGetMomentsCommentsStoreModule(false).getCachedMomentComments(FeedItemId).data(false)) else {}
 			CommentCountFieldsModule.feedItemId = FeedItemId
 			MomentsCommonModule.Analytics.fireAnalyticsEvent(MomentsCommonModule.Analytics.EventNames.MomentCommentActionButtonImpression, CommentCountFieldsModule)
 		end
 		if FFlagMomentsCommentsIxpEnabled then
-			MomentsCommonModule.Utils.logMomentsLayerExposure(FStringMomentsCommentsIxpLayerModule)
+			MomentsCommonModule.Utils.logMomentsLayerExposure(FStringMomentsCommentsIxpLayer)
 		end
 	end, { IsActiveFeed, Item })
 end

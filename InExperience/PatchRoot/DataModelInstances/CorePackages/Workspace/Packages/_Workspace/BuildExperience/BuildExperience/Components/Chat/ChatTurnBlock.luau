@@ -36,7 +36,6 @@ local FFlagBuildExperienceChatAccordionScrollAnchorModule = require(BuildExperie
 local FFlagBuildExperienceManageDevProductModule = require(BuildExperience.Flags.FFlagBuildExperienceManageDevProduct)
 local FFlagBuildAgentAdCampaignCardModule = require(BuildExperience.Flags.FFlagBuildAgentAdCampaignCard)
 local FFlagBuildAgentAdCampaignRefreshEligibilityModule = require(BuildExperience.Flags.FFlagBuildAgentAdCampaignRefreshEligibility)
-local FFlagBuildExperiencePlaytestCardPublishCtaModule = require(BuildExperience.Flags.FFlagBuildExperiencePlaytestCardPublishCta)
 local FFlagBuildExperienceAdsAndRobuxTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceAdsAndRobuxTelemetry)
 local SendBuildExperienceEventModule = require(BuildExperience.Telemetry.sendBuildExperienceEvent)
 local ReportTurnActivityGapModule = require(BuildExperience.Telemetry.reportTurnActivityGap)
@@ -47,7 +46,7 @@ local AgentDevProductCardModule = if FFlagBuildExperienceManageDevProductModule 
 local AgentTurnFeedbackModule = require(script.Parent.AgentTurnFeedback)
 local ChatUserMessageModule = require(script.Parent.ChatUserMessage)
 local PlaytestCompletedCardModule = require(script.Parent.PlaytestCompletedCard)
-local UseIsPlaceVersionLiveModule = if FFlagBuildExperiencePlaytestCardPublishCtaModule then require(script.Parent.useIsPlaceVersionLive) else nil
+local UseIsPlaceVersionLiveModule = require(script.Parent.useIsPlaceVersionLive)
 local AdUpsellCardModule = if FFlagBuildAgentAdCampaignCardModule then require(BuildExperience.Components.Ads.AdUpsellCard) else nil
 local AdCampaignIsActiveCardModule = if FFlagBuildAgentAdCampaignCardModule then require(BuildExperience.Components.Ads.AdCampaignIsActiveCard) else nil
 local UseAgentAdCampaignTurnCardsModule = if FFlagBuildAgentAdCampaignCardModule then require(script.Parent.useAgentAdCampaignTurnCards) else nil
@@ -425,14 +424,14 @@ local function useStepListState(List, WasDone)
 		end
 	end
 	local UseReactiveValueResult = useReactiveValue(if HeaderSegment == nil then t1 else HeaderSegment.activityItems)
-	local V118 = v1 or StepSentencesModule.hasSteps(UseReactiveValueResult)
+	local V117 = v1 or StepSentencesModule.hasSteps(UseReactiveValueResult)
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: V118 (copy), UseStateResult2_1 (copy)
-		if V118 then
+		-- upvalues: V117 (copy), UseStateResult2_1 (copy)
+		if V117 then
 			UseStateResult2_1(true)
 		end
 		return nil
-	end, { V118 })
+	end, { V117 })
 	local UseReactiveValueResult1 = useReactiveValue(HeaderSegment ~= nil and (HeaderSegment.isLoading or false))
 	local LoadingRowId: string? = nil
 	
@@ -664,7 +663,7 @@ local function TurnWorkSegment(Frame)
 end
 
 return ReactModule.memo(function(Frame: Frame)
-	-- upvalues: ReactModule (copy), TurnProjectionModule (copy), ReportTurnActivityGapModule (copy), useReactiveValue (copy), t (copy), FFlagBuildAgentAdCampaignCardModule (copy), UseAgentAdCampaignTurnCardsModule (copy), config (copy), FoundationModule (copy), FFlagBuildCheckGamePermissionsModule (copy), ChatPermissionsContextModule (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule1 (copy), UseTurnWorkTelemetryModule (copy), renderWorkSegment (copy), TurnWorkSegment (copy), FFlagBuildExperiencePlaytestCardPublishCtaModule (copy), PlaytestCardSection (copy), PlaytestCompletedCardModule (copy), FFlagBuildAgentAdCampaignRefreshEligibilityModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), AdCampaignIsActiveCardModule (copy), AdUpsellCardModule (copy), ChatCardEmphasisPositionProviderModule (copy), View (copy), AgentTurnFeedbackModule (copy), TurnWorkTelemetryContextModule (copy)
+	-- upvalues: ReactModule (copy), TurnProjectionModule (copy), ReportTurnActivityGapModule (copy), useReactiveValue (copy), t (copy), FFlagBuildAgentAdCampaignCardModule (copy), UseAgentAdCampaignTurnCardsModule (copy), config (copy), FoundationModule (copy), FFlagBuildCheckGamePermissionsModule (copy), ChatPermissionsContextModule (copy), SendBuildExperienceEventModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule1 (copy), UseTurnWorkTelemetryModule (copy), renderWorkSegment (copy), TurnWorkSegment (copy), PlaytestCardSection (copy), FFlagBuildAgentAdCampaignRefreshEligibilityModule (copy), FFlagBuildExperienceAdsAndRobuxTelemetryModule (copy), AdCampaignIsActiveCardModule (copy), AdUpsellCardModule (copy), ChatCardEmphasisPositionProviderModule (copy), View (copy), AgentTurnFeedbackModule (copy), TurnWorkTelemetryContextModule (copy)
 	local Turn = Frame.turn
 	local TurnState = Turn.turnState
 	local TurnKey = Turn.turnKey
@@ -814,7 +813,7 @@ return ReactModule.memo(function(Frame: Frame)
 				localToolActions = LocalToolActions
 			})
 		elseif Segment.kind == "playtest_cta" and OnPlaytestFunction ~= nil then
-			Element = if FFlagBuildExperiencePlaytestCardPublishCtaModule then ReactModule.createElement(PlaytestCardSection, {
+			Element = ReactModule.createElement(PlaytestCardSection, {
 				LayoutOrder = LayoutOrder,
 				onPlaytest = UseResult,
 				onPublish = Frame.onPublish,
@@ -823,11 +822,6 @@ return ReactModule.memo(function(Frame: Frame)
 				isPublishDisabled = NoCanPublish,
 				placeId = UseReactiveValueResult.placeId,
 				publishedVersionNumber = UseReactiveValueResult.publishedVersionNumber
-			}) else ReactModule.createElement(PlaytestCompletedCardModule, {
-				LayoutOrder = LayoutOrder,
-				onPlaytest = UseResult,
-				isLoading = Frame.isPlaytestLoading,
-				isPlaytestDisabled = NoCanEdit
 			})
 		elseif Segment.kind == "agent_ad_campaign_card" and FFlagBuildAgentAdCampaignCardModule then
 			local UseAgentAdCampaignTurnCardsModuleResultEntry = UseAgentAdCampaignTurnCardsModuleResult[Segment.toolCallId]

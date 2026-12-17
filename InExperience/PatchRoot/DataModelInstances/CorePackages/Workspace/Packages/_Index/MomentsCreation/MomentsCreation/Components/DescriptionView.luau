@@ -27,10 +27,9 @@ local EventNames = MomentsCommonModule.Analytics.EventNames
 local SessionManager = MomentsCommonModule.Analytics.SessionManager
 local FunnelEventNames = MomentsCommonModule.Analytics.FunnelEventNames
 local FFlagMomentsAvatarTelemetryParity = require(Parent.SharedFlags).FFlagMomentsAvatarTelemetryParity
-local FFlagMomentTextGenerationFilteredSignal = MomentsCommonModule.Flags.FFlagMomentTextGenerationFilteredSignal
-local GetFFlagMomentsUseUploadPostAsyncFunction = MomentsCommonModule.Flags.GetFFlagMomentsUseUploadPostAsync
+local FFlagMomentTextGenerationFilteredSignal = SharedFlagsModule.FFlagMomentTextGenerationFilteredSignal
 local FFlagMomentsRenderCreatePostStatus = SharedFlagsModule.FFlagMomentsRenderCreatePostStatus
-local FFlagMomentsCommentsCreatorControlModule = require(MomentsCreation.Flags.FFlagMomentsCommentsCreatorControl)
+local FFlagMomentsCommentsCreatorControl = SharedFlagsModule.FFlagMomentsCommentsCreatorControl
 
 local function AllowCommentsToggle(p1)
 	-- upvalues: UseCreationFlowStringsModule (copy), GetCreationFlowStoreModule (copy), UseSignalStateFunction (copy), UseCallbackFunction (copy), FFlagMomentsComments (copy), FFlagMomentsAvatarTelemetryParity (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), EventNames (copy), CryoModule (copy), MakeCreationEventFieldsModule (copy), ReactModule (copy), Toggle (copy), InputPlacement (copy), InputSize (copy)
@@ -56,7 +55,7 @@ local function AllowCommentsToggle(p1)
 end
 
 return function(p1)
-	-- upvalues: UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseCreationFlowStringsModule (copy), GetCreationFlowStoreModule (copy), ReactModule (copy), UseSignalStateFunction (copy), FFlagMomentsCommentsCreatorControlModule (copy), GetFFlagMomentsUseUploadPostAsyncFunction (copy), UseCallbackFunction (copy), FFlagMomentsAvatarTelemetryParity (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), EventNames (copy), CryoModule (copy), MakeCreationEventFieldsModule (copy), View (copy), ConstantsModule (copy), AllowCommentsToggle (copy), FFlagMomentTextGenerationFilteredSignal (copy), GeneratedTextFeedbackContainerModule (copy), Button (copy), FoundationModule (copy), FFlagMomentsRenderCreatePostStatus (copy), InputSize (copy), ButtonVariant (copy), Text (copy)
+	-- upvalues: UseDeviceInsetsFunction (copy), UseTokensFunction (copy), UseCreationFlowStringsModule (copy), GetCreationFlowStoreModule (copy), ReactModule (copy), UseSignalStateFunction (copy), FFlagMomentsCommentsCreatorControl (copy), SharedFlagsModule (copy), UseCallbackFunction (copy), FFlagMomentsAvatarTelemetryParity (copy), SessionManager (copy), FunnelEventNames (copy), FireAnalyticsEventModule (copy), EventNames (copy), CryoModule (copy), MakeCreationEventFieldsModule (copy), View (copy), ConstantsModule (copy), AllowCommentsToggle (copy), FFlagMomentTextGenerationFilteredSignal (copy), GeneratedTextFeedbackContainerModule (copy), Button (copy), FoundationModule (copy), FFlagMomentsRenderCreatePostStatus (copy), InputSize (copy), ButtonVariant (copy), Text (copy)
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
 	local UseTokensResult = UseTokensFunction()
 	local UseCreationFlowStringsModuleResult = UseCreationFlowStringsModule()
@@ -72,7 +71,7 @@ return function(p1)
 			Current.Text = UseSignalStateResult
 		end
 	end, { UseSignalStateResult })
-	local FFlagMomentsUseUploadPostAsync = FFlagMomentsCommentsCreatorControlModule and GetFFlagMomentsUseUploadPostAsyncFunction()
+	local FFlagMomentsUseUploadPostAsync = FFlagMomentsCommentsCreatorControl and SharedFlagsModule.FFlagMomentsUseUploadPostAsync
 	
 	return ReactModule.createElement(View, {
 		tag = "align-x-center size-full-0 auto-y",

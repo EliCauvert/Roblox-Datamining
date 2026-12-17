@@ -1,6 +1,5 @@
 ﻿local _ = require(script.Parent.types)
 local FFlagBuildExperienceThoughtStatusModule = require(script.Parent.FFlagBuildExperienceThoughtStatus)
-local FFlagCreatorAgentChatPerfOptModule = require(script.Parent.FFlagCreatorAgentChatPerfOpt)
 
 local function _(p1)
 	local SequenceNumber = if p1 == nil then nil else p1.sequenceNumber
@@ -277,7 +276,7 @@ local function flushPendingAgentMessageToActivity(EmptyTurnState)
 end
 
 local function flushPendingAgentMessageToAssistant(EmptyTurnState)
-	-- upvalues: FFlagCreatorAgentChatPerfOptModule (copy), messageMapToText (copy), appendMessageContent (copy)
+	-- upvalues: appendMessageContent (copy), messageMapToText (copy)
 	local PendingAgentMessageId = EmptyTurnState.pendingAgentMessageId
 	
 	if PendingAgentMessageId == nil then
@@ -287,57 +286,18 @@ local function flushPendingAgentMessageToAssistant(EmptyTurnState)
 		
 		return
 	end
-	if FFlagCreatorAgentChatPerfOptModule then
-		local PendingAgentMessageContent = EmptyTurnState.pendingAgentMessageContent
-		
-		if #PendingAgentMessageContent > 0 then
-			local Copy = table.clone(EmptyTurnState.assistantMessages)
-			local Tbl = Copy[PendingAgentMessageId]
-			local T = if Tbl == nil then {} else table.clone(Tbl)
-			for _, value in PendingAgentMessageContent do
-				table.insert(T, value)
-			end
-			Copy[PendingAgentMessageId] = T
-			local AssistantMessageOrder1 = EmptyTurnState.assistantMessageOrder
-			local AssistantMessageOrder2 = nil
-			
-			for _, value1 in AssistantMessageOrder1 do
-				if value1 == PendingAgentMessageId then
-					AssistantMessageOrder2 = AssistantMessageOrder1
-					EmptyTurnState.assistantMessages = Copy
-					EmptyTurnState.assistantMessageOrder = AssistantMessageOrder2
-					EmptyTurnState.assistantText = messageMapToText(Copy, AssistantMessageOrder2)
-				else
-					continue
-				end
-			end
-			local List = {}
-			
-			for _, value2 in AssistantMessageOrder1 do
-				table.insert(List, value2)
-			end
-			table.insert(List, PendingAgentMessageId)
-			AssistantMessageOrder2 = List
-		end
-		EmptyTurnState.pendingAgentMessageId = nil
-		EmptyTurnState.pendingAgentMessageContent = {}
-		EmptyTurnState.pendingAgentMessageSequenceIndex = nil
-		
-		return
-	else
-		local AssistantMessages = EmptyTurnState.assistantMessages
-		local AssistantMessageOrder = EmptyTurnState.assistantMessageOrder
-		
-		for _, value3 in EmptyTurnState.pendingAgentMessageContent do
-			AssistantMessages, AssistantMessageOrder = appendMessageContent(AssistantMessages, AssistantMessageOrder, PendingAgentMessageId, value3)
-		end
-		EmptyTurnState.assistantMessages = AssistantMessages
-		EmptyTurnState.assistantMessageOrder = AssistantMessageOrder
-		EmptyTurnState.assistantText = messageMapToText(AssistantMessages, AssistantMessageOrder)
-		EmptyTurnState.pendingAgentMessageId = nil
-		EmptyTurnState.pendingAgentMessageContent = {}
-		EmptyTurnState.pendingAgentMessageSequenceIndex = nil
+	local AssistantMessages = EmptyTurnState.assistantMessages
+	local AssistantMessageOrder = EmptyTurnState.assistantMessageOrder
+	
+	for _, value in EmptyTurnState.pendingAgentMessageContent do
+		AssistantMessages, AssistantMessageOrder = appendMessageContent(AssistantMessages, AssistantMessageOrder, PendingAgentMessageId, value)
 	end
+	EmptyTurnState.assistantMessages = AssistantMessages
+	EmptyTurnState.assistantMessageOrder = AssistantMessageOrder
+	EmptyTurnState.assistantText = messageMapToText(AssistantMessages, AssistantMessageOrder)
+	EmptyTurnState.pendingAgentMessageId = nil
+	EmptyTurnState.pendingAgentMessageContent = {}
+	EmptyTurnState.pendingAgentMessageSequenceIndex = nil
 end
 
 local _ = function(p5)

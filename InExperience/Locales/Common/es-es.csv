@@ -2111,6 +2111,7 @@ Feature.Avatar.Title.SelectSet,Elegir conjunto
 Feature.Avatar.Title.SingleDeleteOutfit,¿Quieres eliminar {outfitName}?
 Feature.Avatar.Title.TrendingItemWidget,Objetos populares
 Feature.Avatar.Title.TrendingLooksWidget,Estilos en tendencia
+Feature.Avatar.Title.TrendingSearchWidget,Las vibras de esta semana
 Feature.Avatar.Title.UnsavedChanges,Cambios sin guardar
 Feature.Avatar.Title.UpdateMakeupLook,¿Quieres cambiar de estilo?
 Feature.Avatar.Title.YourTryOns,Tus accesorios de prueba
@@ -3705,7 +3706,6 @@ Feature.Friends.Label.ConnectedOneYear,Amistades por 1 año
 Feature.Friends.Label.ConnectionRequest,Solicitud de conexión
 Feature.Friends.Label.ContactsCaption,Roblox sincroniza regularmente tus contactos para ayudarte a ti y a tus amistades a encontrarse en Roblox. Roblox sincronizará regularmente tus contactos y almacenará con qué usuarios coincides. Puedes cambiar esta función en cualquier momento en Configuración de la cuenta.
 Feature.Friends.Label.FewestInteractions,Menor número de interacciones
-Feature.Friends.Label.FindFriendsHintBody,Conecta con personas que ya conoces o encuentra nuevas.
 Feature.Friends.Label.Followed,Siguiendo
 Feature.Friends.Label.Follower,Seguidor(a)
 Feature.Friends.Label.Followers,Seguidores
@@ -5004,7 +5004,6 @@ Feature.SocialShare.Label.Copied,Copiado
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,Copiar enlace para compartir con personas que conoces
 Feature.SocialShare.Label.ShareServerLink,Compartir enlace de invitación
 Feature.SocialShare.ShareWithPeopleYouKnow,Comparte con gente que conoces
-Feature.SocialTab.Label.AddFriendHintBody,¡Roblox es más divertido con amigos!
 Feature.SocialTab.Label.CreateAndExploreGroups,Crear y explorar comunidades
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,

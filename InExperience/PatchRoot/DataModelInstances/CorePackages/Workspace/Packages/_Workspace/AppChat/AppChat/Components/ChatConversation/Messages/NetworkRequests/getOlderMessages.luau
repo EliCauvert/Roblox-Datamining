@@ -2,17 +2,15 @@
 local Parent = AppChat.Parent
 local AppChatNetworkingModule = require(Parent.AppChatNetworking)
 local FFlagAppChatEnableReactions = require(Parent.SharedFlags).FFlagAppChatEnableReactions
-local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
-local FFlagAppChatMessageTTIMilestonesModule = require(AppChat.Flags.FFlagAppChatMessageTTIMilestones)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local GetConversationMessageViewModelStoreModule = require(AppChat.Stores.GetConversationMessageViewModelStore)
 local GetMessageReactionsStoreModule = require(AppChat.Stores.GetMessageReactionsStore)
 
 return function(ConversationId, _, p1)
-	-- upvalues: FFlagAppChatPerfTrackingModule (copy), FFlagAppChatMessageTTIMilestonesModule (copy), AppChatPerfTrackerModule (copy), GetConversationMessageViewModelStoreModule (copy), AppChatNetworkingModule (copy), FFlagAppChatEnableReactions (copy), GetMessageReactionsStoreModule (copy)
+	-- upvalues: AppChatPerfTrackerModule (copy), GetConversationMessageViewModelStoreModule (copy), AppChatNetworkingModule (copy), FFlagAppChatEnableReactions (copy), GetMessageReactionsStoreModule (copy)
 	return function(p2)
-		-- upvalues: FFlagAppChatPerfTrackingModule (upval), FFlagAppChatMessageTTIMilestonesModule (upval), p1 (copy), ConversationId (copy), AppChatPerfTrackerModule (upval), GetConversationMessageViewModelStoreModule (upval), AppChatNetworkingModule (upval), FFlagAppChatEnableReactions (upval), GetMessageReactionsStoreModule (upval)
-		local v1: boolean = FFlagAppChatPerfTrackingModule and (FFlagAppChatMessageTTIMilestonesModule and p1 == nil)
+		-- upvalues: p1 (copy), ConversationId (copy), AppChatPerfTrackerModule (upval), GetConversationMessageViewModelStoreModule (upval), AppChatNetworkingModule (upval), FFlagAppChatEnableReactions (upval), GetMessageReactionsStoreModule (upval)
+		local v1 = p1 == nil
 		
 		if v1 then
 			local config = { conversationId = ConversationId }

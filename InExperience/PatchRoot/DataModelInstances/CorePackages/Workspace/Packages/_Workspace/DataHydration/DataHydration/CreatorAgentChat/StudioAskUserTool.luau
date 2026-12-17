@@ -1,6 +1,4 @@
-﻿local FFlagCreatorAgentChatPerfOptModule = require(script.Parent.FFlagCreatorAgentChatPerfOpt)
-local FindFirstOpenToolCallModule = if FFlagCreatorAgentChatPerfOptModule then require(script.Parent.findFirstOpenToolCall) else nil
-local _ = require(script.Parent.types)
+﻿local _ = require(script.Parent.types)
 local HttpService = game:GetService("HttpService")
 local config = {
 	single_select = "single_select",
@@ -320,213 +318,62 @@ return {
 		return true
 	end,
 	extractQuestionsFromToolCall = function(p5)
-		-- upvalues: FFlagCreatorAgentChatPerfOptModule (copy), toAnswerQuestions (copy)
-		if FFlagCreatorAgentChatPerfOptModule then
-			local Kind: string = p5.kind
-			local IsAskUser = nil
-			repeat
-				if typeof(Kind) ~= "string" or string.lower(Kind) ~= "ask_user" then
-					local Title: string = p5.title
-					
-					if typeof(Title) ~= "string" or string.lower(Title) ~= "ask_user" then
-						local RawInput = p5.rawInput
-						
-						if typeof(RawInput) == "table" then
-							local Name: string = RawInput.name
-							IsAskUser = typeof(Name) == "string" and string.lower(Name) == "ask_user"
-							
-							if IsAskUser then break end
-							local ToolName: string = RawInput.toolName
-							IsAskUser = typeof(ToolName) == "string" and string.lower(ToolName) == "ask_user"
-							break
-						end
-						IsAskUser = false
-					end
-				end
-				IsAskUser = true
-				break
-			until true
-			return if IsAskUser then toAnswerQuestions(p5.rawInput) else nil
-		else
-			local AnswerQuestions = toAnswerQuestions(p5.rawInput)
-			
-			if AnswerQuestions == nil then
-				return nil
-			end
-			local Kind1: string = p5.kind
-			local IsAskUser = nil
-			repeat
-				if typeof(Kind1) ~= "string" or string.lower(Kind1) ~= "ask_user" then
-					local Title: string = p5.title
-					
-					if typeof(Title) ~= "string" or string.lower(Title) ~= "ask_user" then
-						local RawInput = p5.rawInput
-						
-						if typeof(RawInput) == "table" then
-							local Name: string = RawInput.name
-							IsAskUser = typeof(Name) == "string" and string.lower(Name) == "ask_user"
-							
-							if IsAskUser then break end
-							local ToolName: string = RawInput.toolName
-							IsAskUser = typeof(ToolName) == "string" and string.lower(ToolName) == "ask_user"
-							break
-						end
-						IsAskUser = false
-					end
-				end
-				IsAskUser = true
-				break
-			until true
-			return if IsAskUser then AnswerQuestions else nil
+		-- upvalues: toAnswerQuestions (copy)
+		local AnswerQuestions = toAnswerQuestions(p5.rawInput)
+		
+		if AnswerQuestions == nil then
+			return nil
 		end
+		local Kind: string = p5.kind
+		local IsAskUser = nil
+		repeat
+			if typeof(Kind) ~= "string" or string.lower(Kind) ~= "ask_user" then
+				local Title: string = p5.title
+				
+				if typeof(Title) ~= "string" or string.lower(Title) ~= "ask_user" then
+					local RawInput = p5.rawInput
+					
+					if typeof(RawInput) == "table" then
+						local Name: string = RawInput.name
+						IsAskUser = typeof(Name) == "string" and string.lower(Name) == "ask_user"
+						
+						if IsAskUser then break end
+						local ToolName: string = RawInput.toolName
+						IsAskUser = typeof(ToolName) == "string" and string.lower(ToolName) == "ask_user"
+						break
+					end
+					IsAskUser = false
+				end
+			end
+			IsAskUser = true
+			break
+		until true
+		return if IsAskUser then AnswerQuestions else nil
 	end,
 	findQuestionsInTurnState = function(p5, p6)
-		-- upvalues: FFlagCreatorAgentChatPerfOptModule (copy), FindFirstOpenToolCallModule (copy), getPersistedToolResultText (copy), toAnswerQuestions (copy)
-		if FFlagCreatorAgentChatPerfOptModule then
-			local FirstOpenToolCallModule, FirstOpenToolCallModule2 = FindFirstOpenToolCallModule(p5, p6, function(p7): boolean
-				-- upvalues: getPersistedToolResultText (upval), toAnswerQuestions (upval)
-				local Kind: string = p7.kind
-				local IsAskUser = nil
-				repeat
-					if typeof(Kind) ~= "string" or string.lower(Kind) ~= "ask_user" then
-						local Title: string = p7.title
-						
-						if typeof(Title) ~= "string" or string.lower(Title) ~= "ask_user" then
-							local RawInput = p7.rawInput
-							
-							if typeof(RawInput) == "table" then
-								local Name: string = RawInput.name
-								IsAskUser = typeof(Name) == "string" and string.lower(Name) == "ask_user"
-								
-								if IsAskUser then break end
-								local ToolName: string = RawInput.toolName
-								IsAskUser = typeof(ToolName) == "string" and string.lower(ToolName) == "ask_user"
-								break
-							end
-							IsAskUser = false
-						end
-					end
-					IsAskUser = true
-					break
-				until true
-				return IsAskUser and (getPersistedToolResultText(p7) == nil and toAnswerQuestions(p7.rawInput) ~= nil)
-			end)
-			
-			if FirstOpenToolCallModule ~= nil and FirstOpenToolCallModule2 ~= nil then
-				local AnswerQuestions = toAnswerQuestions(FirstOpenToolCallModule2.rawInput)
-				
-				if AnswerQuestions ~= nil then
-					return AnswerQuestions, FirstOpenToolCallModule, FirstOpenToolCallModule2.rawInput, FirstOpenToolCallModule2.turnId, FirstOpenToolCallModule2.referenceId
-				end
-			end
-			return nil, nil, nil, nil, nil
-		else
-			local List = {}
-			
-			for toolCall in p5.toolCalls do
-				table.insert(List, toolCall)
-			end
-			table.sort(List)
-			local AnswerQuestions1 = nil
-			local ToolCall = nil
-			
-			for _, value in List do
-				local IsCompleted = p6 and p6[value]
-				
-				if not IsCompleted then
-					ToolCall = p5.toolCalls[value]
-					IsCompleted = ToolCall.status == "completed" or ToolCall.status == "failed" or ToolCall.status == "cancelled" or getPersistedToolResultText(ToolCall) ~= nil
-				end
-				if not IsCompleted then
-					if FFlagCreatorAgentChatPerfOptModule then
-						local Kind: string = ToolCall.kind
-						local IsAskUser: boolean = typeof(Kind) == "string" and string.lower(Kind) == "ask_user"
-						
-						if not IsAskUser then
-							local Title: string = ToolCall.title
-							IsAskUser = typeof(Title) == "string" and string.lower(Title) == "ask_user"
-						end
-						local IsAskUser1 = nil
-						if IsAskUser then
-							IsAskUser1 = true
-						else
-							local RawInput = ToolCall.rawInput
-							
-							if typeof(RawInput) == "table" then
-								local Name: string = RawInput.name
-								IsAskUser1 = typeof(Name) == "string" and string.lower(Name) == "ask_user"
-								
-								if not IsAskUser1 then
-									local ToolName: string = RawInput.toolName
-									IsAskUser1 = typeof(ToolName) == "string" and string.lower(ToolName) == "ask_user"
-								end
-							else
-								IsAskUser1 = false
-							end
-						end
-						AnswerQuestions1 = if IsAskUser1 then toAnswerQuestions(ToolCall.rawInput) else nil
-					else
-						local AnswerQuestions = toAnswerQuestions(ToolCall.rawInput)
-						
-						if AnswerQuestions == nil then
-							AnswerQuestions1 = nil
-						else
-							local Kind: string = ToolCall.kind
-							local IsAskUser2: boolean = typeof(Kind) == "string" and string.lower(Kind) == "ask_user"
-							
-							if not IsAskUser2 then
-								local Title: string = ToolCall.title
-								IsAskUser2 = typeof(Title) == "string" and string.lower(Title) == "ask_user"
-							end
-							local IsAskUser3 = nil
-							if IsAskUser2 then
-								IsAskUser3 = true
-							else
-								local RawInput = ToolCall.rawInput
-								
-								if typeof(RawInput) == "table" then
-									local Name: string = RawInput.name
-									IsAskUser3 = typeof(Name) == "string" and string.lower(Name) == "ask_user"
-									
-									if not IsAskUser3 then
-										local ToolName: string = RawInput.toolName
-										IsAskUser3 = typeof(ToolName) == "string" and string.lower(ToolName) == "ask_user"
-									end
-								else
-									IsAskUser3 = false
-								end
-							end
-							AnswerQuestions1 = if IsAskUser3 then AnswerQuestions else nil
-						end
-					end
-					if AnswerQuestions1 ~= nil then
-						return AnswerQuestions1, value, ToolCall.rawInput, ToolCall.turnId, ToolCall.referenceId
-					end
-				end
-			end
-			return nil, nil, nil, nil, nil
-		end
-	end,
-	formatToolResultText = formatToolResultText,
-	formatToolResultContent = function(p7)
-		-- upvalues: formatToolResultText (copy)
-		return { text = formatToolResultText(p7) }
-	end,
-	getAnsweredPromptsFromTurnState = function(p7)
-		-- upvalues: FFlagCreatorAgentChatPerfOptModule (copy), toAnswerQuestions (copy), getPersistedToolResultText (copy), getAnswersByQuestionId (copy), getPromptFromToolResult (copy), getToolCallOrder (copy)
+		-- upvalues: getPersistedToolResultText (copy), toAnswerQuestions (copy)
 		local List = {}
-		local List1 = {}
 		
-		for toolCall in p7.toolCalls do
-			table.insert(List1, toolCall)
+		for toolCall in p5.toolCalls do
+			table.insert(List, toolCall)
 		end
-		table.sort(List1)
+		table.sort(List)
+		local v2 = nil
+		local ToolCall = nil
 		
-		for _, ToolCallId in List1 do
-			local ToolCall = p7.toolCalls[ToolCallId]
+		for _, value in List do
+			local IsCompleted = p6 and p6[value]
 			
-			if FFlagCreatorAgentChatPerfOptModule then
-				if ToolCall.content ~= nil then
+			if not IsCompleted then
+				ToolCall = p5.toolCalls[value]
+				IsCompleted = ToolCall.status == "completed" or ToolCall.status == "failed" or ToolCall.status == "cancelled" or getPersistedToolResultText(ToolCall) ~= nil
+			end
+			if not IsCompleted then
+				local AnswerQuestions = toAnswerQuestions(ToolCall.rawInput)
+				
+				if AnswerQuestions == nil then
+					v2 = nil
+				else
 					local Kind: string = ToolCall.kind
 					local IsAskUser: boolean = typeof(Kind) == "string" and string.lower(Kind) == "ask_user"
 					
@@ -552,81 +399,71 @@ return {
 							IsAskUser1 = false
 						end
 					end
-					if not IsAskUser1 then
-						continue
-					end
-				else
-					continue
+					v2 = if IsAskUser1 then AnswerQuestions else nil
+				end
+				if v2 ~= nil then
+					return v2, value, ToolCall.rawInput, ToolCall.turnId, ToolCall.referenceId
 				end
 			end
-			local AnswerQuestions1 = nil
-			if FFlagCreatorAgentChatPerfOptModule then
+		end
+		return nil, nil, nil, nil, nil
+	end,
+	formatToolResultText = formatToolResultText,
+	formatToolResultContent = function(p7)
+		-- upvalues: formatToolResultText (copy)
+		return { text = formatToolResultText(p7) }
+	end,
+	getAnsweredPromptsFromTurnState = function(p7)
+		-- upvalues: toAnswerQuestions (copy), getPersistedToolResultText (copy), getAnswersByQuestionId (copy), getPromptFromToolResult (copy), getToolCallOrder (copy)
+		local List = {}
+		local List1 = {}
+		
+		for toolCall in p7.toolCalls do
+			table.insert(List1, toolCall)
+		end
+		table.sort(List1)
+		
+		for _, ToolCallId in List1 do
+			local ToolCall = p7.toolCalls[ToolCallId]
+			local AnswerQuestions = toAnswerQuestions(ToolCall.rawInput)
+			local v3 = nil
+			
+			if AnswerQuestions == nil then
+				v3 = nil
+			else
 				local Kind: string = ToolCall.kind
-				local IsAskUser2: boolean = typeof(Kind) == "string" and string.lower(Kind) == "ask_user"
+				local IsAskUser: boolean = typeof(Kind) == "string" and string.lower(Kind) == "ask_user"
 				
-				if not IsAskUser2 then
+				if not IsAskUser then
 					local Title: string = ToolCall.title
-					IsAskUser2 = typeof(Title) == "string" and string.lower(Title) == "ask_user"
+					IsAskUser = typeof(Title) == "string" and string.lower(Title) == "ask_user"
 				end
-				local IsAskUser5 = nil
-				if IsAskUser2 then
-					IsAskUser5 = true
+				local IsAskUser1 = nil
+				if IsAskUser then
+					IsAskUser1 = true
 				else
 					local RawInput = ToolCall.rawInput
 					
 					if typeof(RawInput) == "table" then
 						local Name: string = RawInput.name
-						IsAskUser5 = typeof(Name) == "string" and string.lower(Name) == "ask_user"
+						IsAskUser1 = typeof(Name) == "string" and string.lower(Name) == "ask_user"
 						
-						if not IsAskUser5 then
+						if not IsAskUser1 then
 							local ToolName: string = RawInput.toolName
-							IsAskUser5 = typeof(ToolName) == "string" and string.lower(ToolName) == "ask_user"
+							IsAskUser1 = typeof(ToolName) == "string" and string.lower(ToolName) == "ask_user"
 						end
 					else
-						IsAskUser5 = false
+						IsAskUser1 = false
 					end
 				end
-				AnswerQuestions1 = if IsAskUser5 then toAnswerQuestions(ToolCall.rawInput) else nil
-			else
-				local AnswerQuestions = toAnswerQuestions(ToolCall.rawInput)
-				
-				if AnswerQuestions == nil then
-					AnswerQuestions1 = nil
-				else
-					local Kind: string = ToolCall.kind
-					local IsAskUser3: boolean = typeof(Kind) == "string" and string.lower(Kind) == "ask_user"
-					
-					if not IsAskUser3 then
-						local Title: string = ToolCall.title
-						IsAskUser3 = typeof(Title) == "string" and string.lower(Title) == "ask_user"
-					end
-					local IsAskUser4 = nil
-					if IsAskUser3 then
-						IsAskUser4 = true
-					else
-						local RawInput = ToolCall.rawInput
-						
-						if typeof(RawInput) == "table" then
-							local Name: string = RawInput.name
-							IsAskUser4 = typeof(Name) == "string" and string.lower(Name) == "ask_user"
-							
-							if not IsAskUser4 then
-								local ToolName: string = RawInput.toolName
-								IsAskUser4 = typeof(ToolName) == "string" and string.lower(ToolName) == "ask_user"
-							end
-						else
-							IsAskUser4 = false
-						end
-					end
-					AnswerQuestions1 = if IsAskUser4 then AnswerQuestions else nil
-				end
+				v3 = if IsAskUser1 then AnswerQuestions else nil
 			end
 			local PersistedToolResultText = getPersistedToolResultText(ToolCall)
 			
-			if AnswerQuestions1 ~= nil and PersistedToolResultText ~= nil then
+			if v3 ~= nil and PersistedToolResultText ~= nil then
 				local AnswersByQuestionId = getAnswersByQuestionId(PersistedToolResultText)
 				
-				for _, value in AnswerQuestions1 do
+				for _, value in v3 do
 					local PromptFromToolResult = getPromptFromToolResult(value, AnswersByQuestionId[value.id], ToolCallId, (getToolCallOrder(p7, ToolCallId)))
 					
 					if PromptFromToolResult ~= nil then

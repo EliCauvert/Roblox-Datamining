@@ -9,9 +9,7 @@ local EnumScreensModule = require(AppChat.EnumScreens)
 local SystemMenuTopBarModule = require(AppChat.Components.TopBar.SystemMenuTopBar)
 local ConfigureTopBarWithNavigationOptionsModule = require(AppChat.configureTopBarWithNavigationOptions)
 local IsolatedAutoFocusNavigationModule = require(AppChat.Navigators.isolatedAutoFocusNavigation)
-local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
-local FFlagFixPaginatedChatMembersCutoffModule = require(AppChat.Flags.FFlagFixPaginatedChatMembersCutoff)
 
 local function getActiveRouteName(Navigation)
 	local State = Navigation and Navigation.state
@@ -33,16 +31,13 @@ local function getActiveRouteName(Navigation)
 end
 
 local function _(p1)
-	-- upvalues: ResponsiveModule (copy), FFlagAppChatPerfTrackingModule (copy), AppChatPerfTrackerModule (copy), getActiveRouteName (copy), EnumScreensModule (copy), ReactModule (copy), SystemMenuTopBarModule (copy), ConfigureTopBarWithNavigationOptionsModule (copy), FoundationModule (copy)
+	-- upvalues: ResponsiveModule (copy), AppChatPerfTrackerModule (copy), getActiveRouteName (copy), EnumScreensModule (copy), ReactModule (copy), SystemMenuTopBarModule (copy), ConfigureTopBarWithNavigationOptionsModule (copy), FoundationModule (copy)
 	return function(p2)
-		-- upvalues: ResponsiveModule (upval), FFlagAppChatPerfTrackingModule (upval), AppChatPerfTrackerModule (upval), getActiveRouteName (upval), EnumScreensModule (upval), ReactModule (upval), SystemMenuTopBarModule (upval), ConfigureTopBarWithNavigationOptionsModule (upval), FoundationModule (upval), p1 (copy)
+		-- upvalues: ResponsiveModule (upval), AppChatPerfTrackerModule (upval), getActiveRouteName (upval), EnumScreensModule (upval), ReactModule (upval), SystemMenuTopBarModule (upval), ConfigureTopBarWithNavigationOptionsModule (upval), FoundationModule (upval), p1 (copy)
 		local UseBreakpointYOrSmallerResult = ResponsiveModule.useBreakpointYOrSmaller(ResponsiveModule.Keys.Small)
 		local _UDim2 = UDim2.new(1, if ResponsiveModule.useBreakpointXOrSmaller(ResponsiveModule.Keys.Small) then -24 else -360, 1, if UseBreakpointYOrSmallerResult then -24 else -72)
 		local Element = nil
-		
-		if FFlagAppChatPerfTrackingModule then
-			AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.TopBarRenderInterval)
-		end
+		AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.TopBarRenderInterval)
 		local ScreenName = getActiveRouteName(p2.navigation)
 		
 		if ScreenName == EnumScreensModule.CreateNewChat or ScreenName == EnumScreensModule.EditChatMembers or ScreenName == EnumScreensModule.QuickStartSquadInviteFriends then
@@ -66,24 +61,18 @@ local function _(p1)
 end
 
 return function(p1)
-	-- upvalues: RoactNavigationModule (copy), FFlagFixPaginatedChatMembersCutoffModule (copy), ReactModule (copy), IsolatedAutoFocusNavigationModule (copy), ResponsiveModule (copy), FFlagAppChatPerfTrackingModule (copy), AppChatPerfTrackerModule (copy), getActiveRouteName (copy), EnumScreensModule (copy), SystemMenuTopBarModule (copy), ConfigureTopBarWithNavigationOptionsModule (copy), FoundationModule (copy), FocusNavigableSurfaceIdentifierEnum (copy)
+	-- upvalues: RoactNavigationModule (copy), ReactModule (copy), IsolatedAutoFocusNavigationModule (copy), ResponsiveModule (copy), AppChatPerfTrackerModule (copy), getActiveRouteName (copy), EnumScreensModule (copy), SystemMenuTopBarModule (copy), ConfigureTopBarWithNavigationOptionsModule (copy), FoundationModule (copy), FocusNavigableSurfaceIdentifierEnum (copy)
 	local RobloxStackNavigator = RoactNavigationModule.createRobloxStackNavigator(p1, {
-		defaultNavigationOptions = {
-			isDialog = true,
-			absorbInputSelectable = not FFlagFixPaginatedChatMembersCutoffModule and nil
-		}
+		defaultNavigationOptions = { isDialog = true, absorbInputSelectable = false }
 	})
 	local OverlayNavigatorConnector = ReactModule.PureComponent:extend("OverlayNavigatorConnector")
 	OverlayNavigatorConnector.router = RobloxStackNavigator.router
 	local IsolatedAutoFocusNavigationModuleResult = IsolatedAutoFocusNavigationModule(function(p2)
-		-- upvalues: ResponsiveModule (upval), FFlagAppChatPerfTrackingModule (upval), AppChatPerfTrackerModule (upval), getActiveRouteName (upval), EnumScreensModule (upval), ReactModule (upval), SystemMenuTopBarModule (upval), ConfigureTopBarWithNavigationOptionsModule (upval), FoundationModule (upval), RobloxStackNavigator (copy)
+		-- upvalues: ResponsiveModule (upval), AppChatPerfTrackerModule (upval), getActiveRouteName (upval), EnumScreensModule (upval), ReactModule (upval), SystemMenuTopBarModule (upval), ConfigureTopBarWithNavigationOptionsModule (upval), FoundationModule (upval), RobloxStackNavigator (copy)
 		local UseBreakpointYOrSmallerResult = ResponsiveModule.useBreakpointYOrSmaller(ResponsiveModule.Keys.Small)
 		local _UDim2 = UDim2.new(1, if ResponsiveModule.useBreakpointXOrSmaller(ResponsiveModule.Keys.Small) then -24 else -360, 1, if UseBreakpointYOrSmallerResult then -24 else -72)
 		local Element = nil
-		
-		if FFlagAppChatPerfTrackingModule then
-			AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.TopBarRenderInterval)
-		end
+		AppChatPerfTrackerModule.start(AppChatPerfTrackerModule.Events.TopBarRenderInterval)
 		local ScreenName = getActiveRouteName(p2.navigation)
 		
 		if ScreenName == EnumScreensModule.CreateNewChat or ScreenName == EnumScreensModule.EditChatMembers or ScreenName == EnumScreensModule.QuickStartSquadInviteFriends then

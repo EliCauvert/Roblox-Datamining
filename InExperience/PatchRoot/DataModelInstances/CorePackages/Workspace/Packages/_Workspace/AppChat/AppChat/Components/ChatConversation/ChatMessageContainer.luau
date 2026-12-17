@@ -40,9 +40,7 @@ local MessageFtuxTooltipDismissSignal = MessageFtuxTooltipModule.MessageFtuxTool
 local SwipeDirectionModule = require(AppChat.Enums.SwipeDirection)
 local GetFFlagDebugAppChatModule = require(AppChat.Flags.getFFlagDebugAppChat)
 local GetReplyingToStoreModule = require(AppChat.Stores.GetReplyingToStore)
-local FFlagAppChatMessageModelOnDemandModule = require(AppChat.Flags.FFlagAppChatMessageModelOnDemand)
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
-local UseTelemetryModule = require(AppChat.Telemetry.useTelemetry)
 local CreateTelemetryEmitterModule = require(AppChat.Telemetry.createTelemetryEmitter)
 local UseTriggerFeedbackFunction = require(Parent.InteractionFeedback).useTriggerFeedback
 local HapticFeedbackContext = require(AppChat.Utils.HapticFeedback).HapticFeedbackContext
@@ -52,8 +50,6 @@ local UserTile = require(Parent.UserTile).UserTile
 local LayoutMode = require(Parent.UserTile).LayoutMode
 local UserPresence = require(Parent.Foundation).Enums.UserPresence
 local FFlagAppChatEnableMessageContextMenuModule = require(AppChat.Flags.FFlagAppChatEnableMessageContextMenu)
-local FFlagAppChatConsoleFocusFixesModule = require(AppChat.Flags.FFlagAppChatConsoleFocusFixes)
-local FFlagAppChatAlignAvatarToMessageGroupBottomModule = require(AppChat.Flags.FFlagAppChatAlignAvatarToMessageGroupBottom)
 local UseDescendantSelectedFunction = require(script.Parent.Hooks.useDescendantSelected).useDescendantSelected
 local FFlagAppChatDisableLandingPadWhileDescendantSelectedModule = require(AppChat.Flags.FFlagAppChatDisableLandingPadWhileDescendantSelected)
 local UseSubtreeSelectionModule = if FFlagAppChatDisableLandingPadWhileDescendantSelectedModule then require(script.Parent.Hooks.useSubtreeSelection) else nil
@@ -108,7 +104,7 @@ local config = {
 local TextButton: string = if GetFFlagDebugAppChatModule() then "TextButton" else "Frame"
 
 function ChatMessageContainer(p1)
-	-- upvalues: CryoModule (copy), config (copy), MessageModelModule (copy), FFlagAppChatEnableReactions (copy), UseIsInExperienceModule (copy), UseMessageHasReactionsModule (copy), ReactModule (copy), FFlagAppChatConsoleFocusFixesModule (copy), UseStyleFunction (copy), UseChatPagePaddingModule (copy), FoundationModule (copy), AppChatUseSymmetricSwipe (copy), SwipeDirectionModule (copy), _UDim2 (copy), _UDim2_1 (copy), AppChatReplyIconSwipeOffset (copy), _Vector2 (copy), _Vector2_1 (copy), FFlagAppChatMessageModelOnDemandModule (copy), ChatConversationTelemetryLayerModule (copy), CreateTelemetryEmitterModule (copy), UseTelemetryModule (copy), UseTriggerFeedbackFunction (copy), HapticFeedbackContext (copy), HapticFeedbackType (copy), GetMessageReactionPickerStoreModule (copy), FFlagAppChatDisableLandingPadWhileDescendantSelectedModule (copy), UseSubtreeSelectionModule (copy), UseDescendantSelectedFunction (copy), ReactFocusNavigationModule (copy), GlobalLongPressSignalModule (copy), MessageFtuxTooltipDismissSignal (copy), MessageFtuxTooltipVariant (copy), ChatConversationTelemetryEventsModule (copy), UseNavigationFunction (copy), UseGetConversationFromIdModule (copy), GetReplyingToStoreModule (copy), UseLocalUserIdFunction (copy), UseSwipeGestureModule (copy), EnumScreensModule (copy), SetTimeoutFunction (copy), AppChatMessageLongPressDistanceThreshold (copy), UserInputService (copy), FFlagAppChatEnableMessageContextMenuModule (copy), ReactionTelemetryConstantsModule (copy), ChatMessageContainerConstantsModule (copy), OptionsEnumModule (copy), ConversationModule (copy), GetReplyLabelDescriptorModule (copy), FFlagAppChatUseUserProfileHydrationModule (copy), UseProfileNamesModule (copy), UserProfilesModule (copy), GetCombinedNameFromProfileNamesModule (copy), DataStatus (copy), UseLocalizationFunction (copy), GetTextSizeFunction (copy), GetFFlagDebugAppChatModule (copy), OptionsModule (copy), FFlagAppChatAlignAvatarToMessageGroupBottomModule (copy), UserTile (copy), LayoutMode (copy), UserPresence (copy), NormalizeFontFaceFunction (copy), Skeleton (copy), MessageFtuxTooltip (copy), MessageReactionChipModule (copy), AppChatEnableRepliesUIIxpEnabled2 (copy), IXPService (copy), AppChatEnableRepliesUIIxpLayer1 (copy), TextButton (copy), SystemMessageModule (copy), NoticeTextModule (copy)
+	-- upvalues: CryoModule (copy), config (copy), MessageModelModule (copy), FFlagAppChatEnableReactions (copy), UseIsInExperienceModule (copy), UseMessageHasReactionsModule (copy), ReactModule (copy), UseStyleFunction (copy), UseChatPagePaddingModule (copy), FoundationModule (copy), AppChatUseSymmetricSwipe (copy), SwipeDirectionModule (copy), _UDim2 (copy), _UDim2_1 (copy), AppChatReplyIconSwipeOffset (copy), _Vector2 (copy), _Vector2_1 (copy), ChatConversationTelemetryLayerModule (copy), CreateTelemetryEmitterModule (copy), UseTriggerFeedbackFunction (copy), HapticFeedbackContext (copy), HapticFeedbackType (copy), GetMessageReactionPickerStoreModule (copy), FFlagAppChatDisableLandingPadWhileDescendantSelectedModule (copy), UseSubtreeSelectionModule (copy), UseDescendantSelectedFunction (copy), ReactFocusNavigationModule (copy), GlobalLongPressSignalModule (copy), MessageFtuxTooltipDismissSignal (copy), MessageFtuxTooltipVariant (copy), ChatConversationTelemetryEventsModule (copy), UseNavigationFunction (copy), UseGetConversationFromIdModule (copy), GetReplyingToStoreModule (copy), UseLocalUserIdFunction (copy), UseSwipeGestureModule (copy), EnumScreensModule (copy), SetTimeoutFunction (copy), AppChatMessageLongPressDistanceThreshold (copy), UserInputService (copy), FFlagAppChatEnableMessageContextMenuModule (copy), ReactionTelemetryConstantsModule (copy), ChatMessageContainerConstantsModule (copy), OptionsEnumModule (copy), ConversationModule (copy), GetReplyLabelDescriptorModule (copy), FFlagAppChatUseUserProfileHydrationModule (copy), UseProfileNamesModule (copy), UserProfilesModule (copy), GetCombinedNameFromProfileNamesModule (copy), DataStatus (copy), UseLocalizationFunction (copy), GetTextSizeFunction (copy), GetFFlagDebugAppChatModule (copy), OptionsModule (copy), UserTile (copy), LayoutMode (copy), UserPresence (copy), NormalizeFontFaceFunction (copy), Skeleton (copy), MessageFtuxTooltip (copy), MessageReactionChipModule (copy), AppChatEnableRepliesUIIxpEnabled2 (copy), IXPService (copy), AppChatEnableRepliesUIIxpLayer1 (copy), TextButton (copy), SystemMessageModule (copy), NoticeTextModule (copy)
 	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local IsVisibilityMatch: boolean = if JoinResult.visibility then JoinResult.visibility == MessageModelModule.VisibilityTypes.Hidden else false
 	local Inverted: boolean = if FFlagAppChatEnableReactions then not UseIsInExperienceModule() else false
@@ -120,8 +116,8 @@ function ChatMessageContainer(p1)
 		end
 	end, {
 		JoinResult.senderUserId,
-		if FFlagAppChatConsoleFocusFixesModule then JoinResult.openViewProfile else nil,
-		if FFlagAppChatConsoleFocusFixesModule then JoinResult.viewProfileOnAvatarPressed else nil
+		JoinResult.openViewProfile,
+		JoinResult.viewProfileOnAvatarPressed
 	})
 	local UseStyleResult = UseStyleFunction()
 	local ShouldShowName = JoinResult.shouldShowName
@@ -159,17 +155,11 @@ function ChatMessageContainer(p1)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)
 	local UseRefResult2 = ReactModule.useRef(Vector2.zero)
-	local UseMemoResult3 = nil
-	
-	if FFlagAppChatMessageModelOnDemandModule then
-		local UseContextResult = ReactModule.useContext(ChatConversationTelemetryLayerModule.Context)
-		UseMemoResult3 = ReactModule.useMemo(function()
-			-- upvalues: CreateTelemetryEmitterModule (upval), UseContextResult (copy)
-			return CreateTelemetryEmitterModule(UseContextResult)
-		end, { UseContextResult })
-	else
-		UseMemoResult3 = UseTelemetryModule(ChatConversationTelemetryLayerModule.Context)
-	end
+	local UseContextResult = ReactModule.useContext(ChatConversationTelemetryLayerModule.Context)
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: CreateTelemetryEmitterModule (upval), UseContextResult (copy)
+		return CreateTelemetryEmitterModule(UseContextResult)
+	end, { UseContextResult })
 	local UseTriggerFeedbackResult = UseTriggerFeedbackFunction()
 	local UseRefResult3 = nil
 	local Callback = nil
@@ -241,33 +231,27 @@ function ChatMessageContainer(p1)
 	UseStateResult3, UseStateResult2_2 = ReactModule.useState(false)
 	local UseStateResult4, UseStateResult2_3 = ReactModule.useState(false)
 	local UseStateResult5, UseStateResult2_4 = ReactModule.useState(false)
-	local IsNotNone: boolean? = nil
+	local IsNotNone = nil
 	local IsDescendant = false
-	local v1 = nil
+	local UseSubtreeSelectionModuleResult2 = nil
 	
-	if FFlagAppChatConsoleFocusFixesModule then
-		if FFlagAppChatDisableLandingPadWhileDescendantSelectedModule then
-			local UseSubtreeSelectionModuleResult
-			UseSubtreeSelectionModuleResult, v133 = UseSubtreeSelectionModule()
-			IsNotNone = UseSubtreeSelectionModuleResult ~= "none"
-			IsDescendant = UseSubtreeSelectionModuleResult == "descendant"
-		else
-			IsNotNone, v133 = UseDescendantSelectedFunction()
+	if FFlagAppChatDisableLandingPadWhileDescendantSelectedModule then
+		local UseSubtreeSelectionModuleResult
+		UseSubtreeSelectionModuleResult, UseSubtreeSelectionModuleResult2 = UseSubtreeSelectionModule()
+		IsNotNone = UseSubtreeSelectionModuleResult ~= "none"
+		IsDescendant = UseSubtreeSelectionModuleResult == "descendant"
+	else
+		IsNotNone, UseSubtreeSelectionModuleResult2 = UseDescendantSelectedFunction()
+	end
+	local UseFocusGuiObjectResult = ReactFocusNavigationModule.useFocusGuiObject()
+	local UseResult4 = ReactModule.useCallback(function()
+		-- upvalues: UseRefResult1 (copy), UseFocusGuiObjectResult (copy)
+		local Current = UseRefResult1.current
+		
+		if Current then
+			UseFocusGuiObjectResult(Current)
 		end
-	end
-	local UseResult4 = nil
-	
-	if FFlagAppChatConsoleFocusFixesModule then
-		local UseFocusGuiObjectResult = ReactFocusNavigationModule.useFocusGuiObject()
-		UseResult4 = ReactModule.useCallback(function()
-			-- upvalues: UseRefResult1 (copy), UseFocusGuiObjectResult (copy)
-			local Current = UseRefResult1.current
-			
-			if Current then
-				UseFocusGuiObjectResult(Current)
-			end
-		end, { UseRefResult1, UseFocusGuiObjectResult })
-	end
+	end, { UseRefResult1, UseFocusGuiObjectResult })
 	ReactModule.useEffect(function()
 		-- upvalues: GlobalLongPressSignalModule (upval), UseStateResult2_4 (copy)
 		local DismissedConnection = GlobalLongPressSignalModule.dismissed:connect(function()
@@ -294,13 +278,10 @@ function ChatMessageContainer(p1)
 		JoinResult.conversationId, JoinResult.senderUserId, JoinResult.messageId,
 		JoinResult.sent, JoinResult.content, JoinResult.visibility
 	})
-	UseMemoResult5 = if FFlagAppChatConsoleFocusFixesModule then ReactModule.useMemo(function()
+	UseMemoResult5 = ReactModule.useMemo(function()
 		-- upvalues: IsVisibilityMatch (copy), UseStateResult4 (copy), IsNotNone (ref)
 		return not IsVisibilityMatch and (UseStateResult4 or IsNotNone)
-	end, { UseStateResult4, IsVisibilityMatch, IsNotNone }) else ReactModule.useMemo(function()
-		-- upvalues: IsVisibilityMatch (copy), UseStateResult4 (copy)
-		return not IsVisibilityMatch and UseStateResult4
-	end, { UseStateResult4, IsVisibilityMatch })
+	end, { UseStateResult4, IsVisibilityMatch, IsNotNone })
 	ReactModule.useEffect(function()
 		-- upvalues: UseMemoResult5 (ref), JoinResult (copy), MessageFtuxTooltipDismissSignal (upval), MessageFtuxTooltipVariant (upval)
 		if UseMemoResult5 and JoinResult.isLastIncomingChatMessage then
@@ -308,9 +289,9 @@ function ChatMessageContainer(p1)
 		end
 	end, { UseMemoResult5, JoinResult.isLastIncomingChatMessage })
 	local UseResult5 = ReactModule.useCallback(function()
-		-- upvalues: UseMemoResult3 (ref), ChatConversationTelemetryEventsModule (upval), UseMemoResult4 (copy)
-		UseMemoResult3.emit(ChatConversationTelemetryEventsModule.ConversationMessageReplyIconImpression, UseMemoResult4)
-	end, { UseMemoResult3, UseMemoResult4 })
+		-- upvalues: UseMemoResult1 (copy), ChatConversationTelemetryEventsModule (upval), UseMemoResult4 (copy)
+		UseMemoResult1.emit(ChatConversationTelemetryEventsModule.ConversationMessageReplyIconImpression, UseMemoResult4)
+	end, { UseMemoResult1, UseMemoResult4 })
 	UseNavigationResult = UseNavigationFunction()
 	UseGetConversationFromIdModuleResult = UseGetConversationFromIdModule(JoinResult.conversationId)
 	local ReplyingToStoreModule = GetReplyingToStoreModule(false)
@@ -323,15 +304,15 @@ function ChatMessageContainer(p1)
 			end
 		end, { IsVisibilityMatch, UseTriggerFeedbackResult }),
 		onSwipeComplete = ReactModule.useCallback(function()
-			-- upvalues: UseRefResult5 (ref), UseMemoResult3 (ref), ChatConversationTelemetryEventsModule (upval), UseMemoResult4 (copy), IsVisibilityMatch (copy), ReplyingToStoreModule (copy), JoinResult (copy)
+			-- upvalues: UseRefResult5 (ref), UseMemoResult1 (copy), ChatConversationTelemetryEventsModule (upval), UseMemoResult4 (copy), IsVisibilityMatch (copy), ReplyingToStoreModule (copy), JoinResult (copy)
 			if UseRefResult5 and UseRefResult5.current then return end
-			UseMemoResult3.emit(ChatConversationTelemetryEventsModule.ConversationMessageSwiped, UseMemoResult4)
+			UseMemoResult1.emit(ChatConversationTelemetryEventsModule.ConversationMessageSwiped, UseMemoResult4)
 			
 			if not IsVisibilityMatch then
 				ReplyingToStoreModule.setReplyingTo(JoinResult.messageId)
 			end
 		end, {
-			UseMemoResult3,
+			UseMemoResult1,
 			UseMemoResult4,
 			IsVisibilityMatch,
 			ReplyingToStoreModule,
@@ -367,7 +348,7 @@ function ChatMessageContainer(p1)
 		end, p3)
 	end, { UseResult1 })
 	UseResult1 = ReactModule.useCallback(function(Activated, Input, MessageContextMenu)
-		-- upvalues: JoinResult (copy), UserInputService (upval), ReactModule (upval), UseStateResult2_3 (copy), UseMemoResult3 (ref), ChatConversationTelemetryEventsModule (upval), UseMemoResult4 (copy), IsVisibilityMatch (copy), UseStateResult2_4 (copy), FFlagAppChatEnableReactions (upval), Inverted (copy), FFlagAppChatEnableMessageContextMenuModule (upval), UseResult6 (copy), Callback (ref), ReactionTelemetryConstantsModule (upval), UseResult7 (copy), ChatMessageContainerConstantsModule (upval), UseStateResult5 (copy), GlobalLongPressSignalModule (upval), OptionsEnumModule (upval), UseTriggerFeedbackResult (copy), HapticFeedbackContext (upval), HapticFeedbackType (upval), ReplyingToStoreModule (copy)
+		-- upvalues: JoinResult (copy), UserInputService (upval), ReactModule (upval), UseStateResult2_3 (copy), UseMemoResult1 (copy), ChatConversationTelemetryEventsModule (upval), UseMemoResult4 (copy), IsVisibilityMatch (copy), UseStateResult2_4 (copy), FFlagAppChatEnableReactions (upval), Inverted (copy), FFlagAppChatEnableMessageContextMenuModule (upval), UseResult6 (copy), Callback (ref), ReactionTelemetryConstantsModule (upval), UseResult7 (copy), ChatMessageContainerConstantsModule (upval), UseStateResult5 (copy), GlobalLongPressSignalModule (upval), OptionsEnumModule (upval), UseTriggerFeedbackResult (copy), HapticFeedbackContext (upval), HapticFeedbackType (upval), ReplyingToStoreModule (copy)
 		if JoinResult.isPending then return end
 		if UserInputService.MouseEnabled then
 			if Activated == ReactModule.Event.MouseEnter then
@@ -382,7 +363,7 @@ function ChatMessageContainer(p1)
 		end
 		if UserInputService.GamepadEnabled or UserInputService.TouchEnabled or JoinResult.unitTestTouchEnabled then
 			if Activated == ReactModule.Event.TouchLongPress then
-				UseMemoResult3.emit(ChatConversationTelemetryEventsModule.ConversationMessageLongPressed, UseMemoResult4)
+				UseMemoResult1.emit(ChatConversationTelemetryEventsModule.ConversationMessageLongPressed, UseMemoResult4)
 				
 				if not IsVisibilityMatch then
 					UseStateResult2_4(true)
@@ -398,7 +379,7 @@ function ChatMessageContainer(p1)
 				end
 			end
 			if Activated == ReactModule.Event.InputBegan and Input then
-				UseMemoResult3.emit(ChatConversationTelemetryEventsModule.ConversationMessagePressed, UseMemoResult4)
+				UseMemoResult1.emit(ChatConversationTelemetryEventsModule.ConversationMessagePressed, UseMemoResult4)
 				
 				if not IsVisibilityMatch and not UseStateResult5 then
 					GlobalLongPressSignalModule.dismiss()
@@ -414,7 +395,7 @@ function ChatMessageContainer(p1)
 			
 			if MessageContextMenu == OptionsEnumModule.MessageContextMenu then
 				if ChatConversationTelemetryEventsModule.ConversationMessageOpenMenuIconClicked then
-					UseMemoResult3.emit(ChatConversationTelemetryEventsModule.ConversationMessageOpenMenuIconClicked, UseMemoResult4)
+					UseMemoResult1.emit(ChatConversationTelemetryEventsModule.ConversationMessageOpenMenuIconClicked, UseMemoResult4)
 				end
 				UseResult6()
 			end
@@ -422,7 +403,7 @@ function ChatMessageContainer(p1)
 				Callback(ReactionTelemetryConstantsModule.OpenSource.ReactionButton)
 			end
 			if MessageContextMenu == OptionsEnumModule.Reply then
-				UseMemoResult3.emit(ChatConversationTelemetryEventsModule.ConversationMessageReplyIconClicked, UseMemoResult4)
+				UseMemoResult1.emit(ChatConversationTelemetryEventsModule.ConversationMessageReplyIconClicked, UseMemoResult4)
 				UseTriggerFeedbackResult(HapticFeedbackContext.Default, HapticFeedbackType.Press)
 				ReplyingToStoreModule.setReplyingTo(JoinResult.messageId)
 			end
@@ -430,11 +411,9 @@ function ChatMessageContainer(p1)
 	end, {
 		JoinResult.isPending, JoinResult.unitTestTouchEnabled,
 		UserInputService.MouseEnabled, UserInputService.TouchEnabled, UseResult7,
-		UseStateResult2_3, UseStateResult2_4, UseStateResult2_2, UseMemoResult3,
+		UseStateResult2_3, UseStateResult2_4, UseStateResult2_2, UseMemoResult1,
 		UseResult6, UseTriggerFeedbackResult, IsVisibilityMatch, ReplyingToStoreModule,
-		JoinResult.messageId,
-		if FFlagAppChatMessageModelOnDemandModule then UseMemoResult4 else nil,
-		if FFlagAppChatMessageModelOnDemandModule then JoinResult.closeKeyboard else nil,
+		JoinResult.messageId, UseMemoResult4, JoinResult.closeKeyboard,
 		if FFlagAppChatEnableReactions then Callback else nil,
 		if FFlagAppChatEnableReactions then Inverted else nil
 	})
@@ -500,10 +479,10 @@ function ChatMessageContainer(p1)
 		table.insert(UserIds, JoinResult.repliesTo.senderTargetId)
 	end
 	local UseUserProfilesFetchResult = nil
-	local v2 = nil
+	local v1 = nil
 	
 	if FFlagAppChatUseUserProfileHydrationModule then
-		v2 = UseProfileNamesModule(UserIds)
+		v1 = UseProfileNamesModule(UserIds)
 	else
 		UseUserProfilesFetchResult = UserProfilesModule.Hooks.useUserProfilesFetch({
 			userIds = UserIds,
@@ -514,9 +493,9 @@ function ChatMessageContainer(p1)
 	local DisplayName = nil
 	
 	if FFlagAppChatUseUserProfileHydrationModule then
-		local CombinedNameFromProfileNamesModule = GetCombinedNameFromProfileNamesModule(v2, JoinResult.senderUserId)
-		local CombinedNameFromProfileNamesModule1 = if SenderTargetId then GetCombinedNameFromProfileNamesModule(v2, JoinResult.repliesTo.senderTargetId) else nil
-		Flag = v2 ~= nil and (v2.status ~= DataStatus.Ready and (CombinedNameFromProfileNamesModule == nil or SenderTargetId and CombinedNameFromProfileNamesModule1 == nil))
+		local CombinedNameFromProfileNamesModule = GetCombinedNameFromProfileNamesModule(v1, JoinResult.senderUserId)
+		local CombinedNameFromProfileNamesModule1 = if SenderTargetId then GetCombinedNameFromProfileNamesModule(v1, JoinResult.repliesTo.senderTargetId) else nil
+		Flag = v1 ~= nil and (v1.status ~= DataStatus.Ready and (CombinedNameFromProfileNamesModule == nil or SenderTargetId and CombinedNameFromProfileNamesModule1 == nil))
 		DisplayName = if Flag then nil elseif SenderTargetId then getDisplayNameText(CombinedNameFromProfileNamesModule or JoinResult.unknownUserKey, CombinedNameFromProfileNamesModule1 or JoinResult.unknownUserKey) else CombinedNameFromProfileNamesModule or JoinResult.unknownUserKey
 	elseif UseUserProfilesFetchResult.data then
 		Flag = false
@@ -554,7 +533,7 @@ function ChatMessageContainer(p1)
 	end, { UseStateResult2 })
 	local UseStateResult1 = UseStateResult or (JoinResult.moderated or (JoinResult.filteredForReceivers or IsVisibilityMatch))
 	local MessageId = if UseStateResult then JoinResult.messageId elseif IsVisibilityMatch then JoinResult.messageHiddenNoticeText else JoinResult.moderated and JoinResult.messageModeratedNoticeText or JoinResult.messageDefaultNoticeText
-	local UseMemoResult1 = ReactModule.useMemo(function()
+	local UseMemoResult2 = ReactModule.useMemo(function()
 		-- upvalues: ReactModule (upval), FoundationModule (upval), UseTokensResult (copy), JoinResult (copy)
 		return ReactModule.createElement(FoundationModule.Icon, {
 			name = FoundationModule.Enums.IconName.TriangleExclamation,
@@ -563,8 +542,8 @@ function ChatMessageContainer(p1)
 			LayoutOrder = if JoinResult.isIncoming then 0 else 3
 		})
 	end, { UseTokensResult, UseStyleResult, JoinResult.isIncoming })
-	local UseMemoResult2 = nil
-	UseMemoResult2 = if JoinResult.failed or JoinResult.moderated then UseMemoResult1 elseif UseMemoResult5 then ReactModule.createElement(OptionsModule, {
+	local UseMemoResult3 = nil
+	UseMemoResult3 = if JoinResult.failed or JoinResult.moderated then UseMemoResult2 elseif UseMemoResult5 then ReactModule.createElement(OptionsModule, {
 		LayoutOrder = if JoinResult.isIncoming then 2 else 1,
 		isIncoming = JoinResult.isIncoming,
 		handleEvent = UseResult1,
@@ -589,7 +568,7 @@ function ChatMessageContainer(p1)
 	end) else nil
 	
 	local function renderMessage()
-		-- upvalues: ReactModule (upval), MapResult1 (copy), UseResult10 (ref), UseResult11 (ref), NewMessageTypePaddingOffset (ref), JoinResult (copy), Left (copy), NewLeft (copy), UseChatPagePaddingModuleResult (copy), Left1 (copy), FoundationModule (upval), FFlagAppChatAlignAvatarToMessageGroupBottomModule (upval), Inverted (copy), UseMessageHasReactionsModuleResult (copy), UseTokensResult (copy), UserTile (upval), LayoutMode (upval), UserPresence (upval), UseResult (copy), FFlagAppChatEnableReactions (upval), ShouldShowName (copy), ChatMessageContainerConstantsModule (upval), IsIncoming (copy), SenderTargetId (copy), Flag (ref), NormalizeFontFaceFunction (upval), UseResult2 (copy), DisplayName1 (ref), UseStyleResult (copy), Skeleton (upval), FFlagAppChatConsoleFocusFixesModule (upval), IsVisibilityMatch (copy), IsDescendant (ref), v1 (ref), UseResult4 (ref), Y (ref), UseResult8 (ref), UseResult9 (ref), UseResult12 (ref), UseResult13 (ref), UseRefResult3 (ref), HasY (copy), UseStateResult3 (ref), UseMemoResult2 (ref), UseRefResult1 (copy), UseRefResult (copy), MessageFtuxTooltip (upval), MessageFtuxTooltipVariant (upval), MessageReactionChipModule (upval), UseMemoResult (copy), MapResult2 (copy), MapResult (copy)
+		-- upvalues: ReactModule (upval), MapResult1 (copy), UseResult10 (ref), UseResult11 (ref), NewMessageTypePaddingOffset (ref), JoinResult (copy), Left (copy), NewLeft (copy), UseChatPagePaddingModuleResult (copy), Left1 (copy), FoundationModule (upval), Inverted (copy), UseMessageHasReactionsModuleResult (copy), UseTokensResult (copy), UserTile (upval), LayoutMode (upval), UserPresence (upval), UseResult (copy), FFlagAppChatEnableReactions (upval), ShouldShowName (copy), ChatMessageContainerConstantsModule (upval), IsIncoming (copy), SenderTargetId (copy), Flag (ref), NormalizeFontFaceFunction (upval), UseResult2 (copy), DisplayName1 (ref), UseStyleResult (copy), Skeleton (upval), IsVisibilityMatch (copy), IsDescendant (ref), UseSubtreeSelectionModuleResult2 (ref), UseResult4 (copy), Y (ref), UseResult8 (ref), UseResult9 (ref), UseResult12 (ref), UseResult13 (ref), UseRefResult3 (ref), HasY (copy), UseStateResult3 (ref), UseMemoResult3 (ref), UseRefResult1 (copy), UseRefResult (copy), MessageFtuxTooltip (upval), MessageFtuxTooltipVariant (upval), MessageReactionChipModule (upval), UseMemoResult (copy), MapResult2 (copy), MapResult (copy)
 		local Frame = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
@@ -614,7 +593,7 @@ function ChatMessageContainer(p1)
 				tag = {
 					["col auto-x size-0-full"] = true,
 					["align-y-top"] = false,
-					["align-y-bottom"] = FFlagAppChatAlignAvatarToMessageGroupBottomModule
+					["align-y-bottom"] = true
 				},
 				padding = if Inverted and UseMessageHasReactionsModuleResult then { bottom = UDim.new(0, UseTokensResult.Size.Size_600) } else nil
 			}, {
@@ -681,10 +660,10 @@ function ChatMessageContainer(p1)
 					BorderSizePixel = 0,
 					LayoutOrder = 2,
 					AutomaticSize = Enum.AutomaticSize.Y,
-					Size = if FFlagAppChatConsoleFocusFixesModule then UDim2.new(1, 0, 0, 0) else UDim2.new(1, JoinResult.isIncoming and -NewLeft or 0, 0, 0),
-					Selectable = if FFlagAppChatConsoleFocusFixesModule then not IsVisibilityMatch and not IsDescendant else nil,
-					ref = if FFlagAppChatConsoleFocusFixesModule then v1 else nil,
-					[ReactModule.Event.SelectionGained] = if FFlagAppChatConsoleFocusFixesModule then UseResult4 else nil
+					Size = UDim2.new(1, 0, 0, 0),
+					Selectable = not IsVisibilityMatch and not IsDescendant,
+					ref = UseSubtreeSelectionModuleResult2,
+					[ReactModule.Event.SelectionGained] = UseResult4
 				}, {
 					Layout = ReactModule.createElement("UIListLayout", {
 						SortOrder = Enum.SortOrder.LayoutOrder,
@@ -705,8 +684,8 @@ function ChatMessageContainer(p1)
 						Visible = if FFlagAppChatEnableReactions then not HasY else nil
 					}, {
 						isPressed = UseStateResult3,
-						Icons = UseMemoResult2,
-						bubbleRef = if FFlagAppChatConsoleFocusFixesModule then UseRefResult1 else nil,
+						Icons = UseMemoResult3,
+						bubbleRef = UseRefResult1,
 						ref = UseRefResult
 					}),
 					MessageFtuxTooltip = if JoinResult.isLastIncomingChatMessage and not IsVisibilityMatch then ReactModule.createElement(MessageFtuxTooltip, {

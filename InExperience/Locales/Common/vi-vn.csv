@@ -2110,6 +2110,7 @@ Feature.Avatar.Title.SelectSet,Chọn bộ
 Feature.Avatar.Title.SingleDeleteOutfit,"Xóa ""{outfitName}""?"
 Feature.Avatar.Title.TrendingItemWidget,Vật Phẩm Thịnh Hành
 Feature.Avatar.Title.TrendingLooksWidget,Phong cách thịnh hành
+Feature.Avatar.Title.TrendingSearchWidget,Bầu Không Khí Tuần Này
 Feature.Avatar.Title.UnsavedChanges,Các Thay Đổi Chưa Lưu
 Feature.Avatar.Title.UpdateMakeupLook,Bạn muốn cập nhật kiểu trang điểm này?
 Feature.Avatar.Title.YourTryOns,Đồ Mặc Thử Của Bạn
@@ -2230,6 +2231,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Đăng bản mới nhất
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,Khởi động lại
 Feature.Build.Action.QueueSendNow,Gửi ngay
 Feature.Build.Action.Reject,Từ chối
 Feature.Build.Action.Restore,Khôi phục
@@ -3704,7 +3706,6 @@ Feature.Friends.Label.ConnectedOneYear,Là bạn bè được 1 năm
 Feature.Friends.Label.ConnectionRequest,Yêu cầu kết bạn
 Feature.Friends.Label.ContactsCaption,"Để giúp bạn và bạn bè tìm thấy nhau trên Roblox, Roblox sẽ thường xuyên đồng bộ hóa danh bạ của bạn và lưu những người chơi tương thích với bạn. Bạn có thể thay đổi điều này bất kỳ lúc nào trong cài đặt tài khoản."
 Feature.Friends.Label.FewestInteractions,Ít Tương Tác Nhất
-Feature.Friends.Label.FindFriendsHintBody,Kết nối với bạn bè mà bạn biết hoặc khám phá những bạn mới.
 Feature.Friends.Label.Followed,Đã theo dõi
 Feature.Friends.Label.Follower,Người Theo Dõi
 Feature.Friends.Label.Followers,
@@ -4634,7 +4635,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,Báo cáo bằng chế độ tô sáng
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,Lỗi: Tối đa 5 vòng tròn
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,"Hãy chọn ""Tiếp theo"" để báo cáo toàn bộ trải nghiệm."
+Feature.ReportAbuse.Label.CantSelectSubtitle,"Hãy chọn ""Tiếp tục"" để báo cáo toàn bộ trải nghiệm."
 Feature.ReportAbuse.Label.CantSelectTitle,Không thể tô sáng đối tượng?
 Feature.ReportAbuse.Label.CategoryBullyingV2,"Bắt Nạt, Quấy Rối, Phân Biệt Đối Xử"
 Feature.ReportAbuse.Label.CategoryContent,"Nội Dung Không Phù Hợp - Địa Điểm, Hình Ảnh, Mô Hình"
@@ -5003,7 +5004,6 @@ Feature.SocialShare.Label.Copied,Đã Sao Chép
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,Sao chép liên kết để chia sẻ với những người bạn biết
 Feature.SocialShare.Label.ShareServerLink,Chia Sẻ Liên Kết Mời
 Feature.SocialShare.ShareWithPeopleYouKnow,Chia sẻ với những người bạn biết
-Feature.SocialTab.Label.AddFriendHintBody,Có bạn thì chơi Roblox mới vui!
 Feature.SocialTab.Label.CreateAndExploreGroups,Tạo và khám phá các cộng đồng
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,Yêu thích
@@ -5527,7 +5527,7 @@ InGame.ConnectionError.Action.Continue,
 InGame.ConnectionError.Action.JoinNewServer,Tham gia máy chủ mới
 InGame.ConnectionError.Action.JoinTheLine,Tham gia hàng đợi
 InGame.ConnectionError.Action.Ok,
-InGame.ConnectionError.Action.Restart,Khởi động lại
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Action.ViewCollaborators,Xem người cộng tác
 InGame.ConnectionError.AndroidAnticheatKick,"Roblox phát hiện có tệp bị thiếu hoặc hỏng. Vui lòng gỡ cài đặt, sau đó cài đặt lại Roblox từ một cửa hàng ứng dụng chính thức."
 InGame.ConnectionError.AndroidEmulatorKick,"Chúng tôi không cho phép các tài khoản không có quyền chỉnh sửa địa điểm sử dụng trình giả lập. Nếu bạn không sử dụng trình giả lập, vui lòng liên hệ với bộ phận chăm sóc khách hàng kèm theo mã lỗi này để thông báo cho chúng tôi."

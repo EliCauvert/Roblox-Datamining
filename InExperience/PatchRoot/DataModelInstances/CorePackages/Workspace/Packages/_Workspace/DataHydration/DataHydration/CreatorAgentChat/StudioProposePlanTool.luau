@@ -1,6 +1,4 @@
 ﻿local HttpService = game:GetService("HttpService")
-local FFlagCreatorAgentChatPerfOptModule = require(script.Parent.FFlagCreatorAgentChatPerfOpt)
-local FindFirstOpenToolCallModule = if FFlagCreatorAgentChatPerfOptModule then require(script.Parent.findFirstOpenToolCall) else nil
 local _ = require(script.Parent.types)
 local config = { present_plan = true, propose_plan = true }
 
@@ -173,77 +171,37 @@ return {
 	end,
 	extractPlanFromToolCall = extractPlanFromToolCall,
 	findPlanInTurnState = function(p2, p3)
-		-- upvalues: FFlagCreatorAgentChatPerfOptModule (copy), FindFirstOpenToolCallModule (copy), config (copy), getRawInputContent (copy), getPersistedToolResultText (copy), extractPlanFromToolCall (copy)
-		if FFlagCreatorAgentChatPerfOptModule then
-			local FirstOpenToolCallModule, FirstOpenToolCallModule2 = FindFirstOpenToolCallModule(p2, p3, function(p4): boolean
-				-- upvalues: config (upval), getRawInputContent (upval), getPersistedToolResultText (upval)
-				local Kind: string = p4.kind
-				local Flag = nil
-				repeat
-					if typeof(Kind) ~= "string" or config[string.lower(Kind)] ~= true then
-						local Title: string = p4.title
-						
-						if typeof(Title) ~= "string" or config[string.lower(Title)] ~= true then
-							local RawInput = p4.rawInput
-							
-							if typeof(RawInput) == "table" then
-								local Name: string = RawInput.name
-								Flag = typeof(Name) == "string" and config[string.lower(Name)] == true
-								
-								if Flag then break end
-								local ToolName: string = RawInput.toolName
-								Flag = typeof(ToolName) == "string" and config[string.lower(ToolName)] == true
-								break
-							end
-							Flag = false
-						end
-					end
-					Flag = true
-					break
-				until true
-				return Flag and (getRawInputContent(p4.rawInput) ~= nil and getPersistedToolResultText(p4) == nil)
-			end)
-			
-			if FirstOpenToolCallModule ~= nil and FirstOpenToolCallModule2 ~= nil then
-				local ExtractPlanFromToolCallResult = extractPlanFromToolCall(FirstOpenToolCallModule2)
-				
-				if ExtractPlanFromToolCallResult ~= nil then
-					return ExtractPlanFromToolCallResult, FirstOpenToolCallModule, FirstOpenToolCallModule2.rawInput, FirstOpenToolCallModule2.turnId, FirstOpenToolCallModule2.referenceId
-				end
-			end
-			return nil, nil, nil, nil, nil
-		else
-			local List = {}
-			
-			for toolCall in p2.toolCalls do
-				table.insert(List, toolCall)
-			end
-			table.sort(List)
-			local ToolCall = nil
-			local ExtractPlanFromToolCallResult = nil
-			
-			for _, value in List do
-				local IsCompleted = p3 and p3[value]
-				
-				if not IsCompleted then
-					ToolCall = p2.toolCalls[value]
-					IsCompleted = ToolCall.status == "completed" or ToolCall.status == "failed" or ToolCall.status == "cancelled" or getPersistedToolResultText(ToolCall) ~= nil
-				end
-				local NoExtractPlanFromToolCallResult: boolean = IsCompleted
-				
-				if not NoExtractPlanFromToolCallResult then
-					ExtractPlanFromToolCallResult = extractPlanFromToolCall(ToolCall)
-					NoExtractPlanFromToolCallResult = ExtractPlanFromToolCallResult == nil
-				end
-				if not NoExtractPlanFromToolCallResult then
-					return ExtractPlanFromToolCallResult, value, ToolCall.rawInput, ToolCall.turnId, ToolCall.referenceId
-				end
-			end
-			return nil, nil, nil, nil, nil
+		-- upvalues: getPersistedToolResultText (copy), extractPlanFromToolCall (copy)
+		local List = {}
+		
+		for toolCall in p2.toolCalls do
+			table.insert(List, toolCall)
 		end
+		table.sort(List)
+		local ToolCall = nil
+		local ExtractPlanFromToolCallResult = nil
+		
+		for _, value in List do
+			local IsCompleted = p3 and p3[value]
+			
+			if not IsCompleted then
+				ToolCall = p2.toolCalls[value]
+				IsCompleted = ToolCall.status == "completed" or ToolCall.status == "failed" or ToolCall.status == "cancelled" or getPersistedToolResultText(ToolCall) ~= nil
+			end
+			local NoExtractPlanFromToolCallResult: boolean = IsCompleted
+			
+			if not NoExtractPlanFromToolCallResult then
+				ExtractPlanFromToolCallResult = extractPlanFromToolCall(ToolCall)
+				NoExtractPlanFromToolCallResult = ExtractPlanFromToolCallResult == nil
+			end
+			if not NoExtractPlanFromToolCallResult then
+				return ExtractPlanFromToolCallResult, value, ToolCall.rawInput, ToolCall.turnId, ToolCall.referenceId
+			end
+		end
+		return nil, nil, nil, nil, nil
 	end,
 	getCompletedPlansFromTurnState = function(p4)
-		-- upvalues: FFlagCreatorAgentChatPerfOptModule (copy), config (copy), extractPlanFromToolCall (copy), getPersistedToolResultText (copy), HttpService (copy), getToolCallOrder (copy)
+		-- upvalues: extractPlanFromToolCall (copy), getPersistedToolResultText (copy), HttpService (copy), getToolCallOrder (copy)
 		local List = {}
 		local List1 = {}
 		
@@ -254,41 +212,6 @@ return {
 		
 		for _, ToolCallId in List1 do
 			local ToolCall = p4.toolCalls[ToolCallId]
-			
-			if FFlagCreatorAgentChatPerfOptModule then
-				if ToolCall.content ~= nil then
-					local Kind: string = ToolCall.kind
-					local IsEntry: boolean = typeof(Kind) == "string" and config[string.lower(Kind)] == true
-					
-					if not IsEntry then
-						local Title: string = ToolCall.title
-						IsEntry = typeof(Title) == "string" and config[string.lower(Title)] == true
-					end
-					local Flag = nil
-					if IsEntry then
-						Flag = true
-					else
-						local RawInput = ToolCall.rawInput
-						
-						if typeof(RawInput) == "table" then
-							local Name: string = RawInput.name
-							Flag = typeof(Name) == "string" and config[string.lower(Name)] == true
-							
-							if not Flag then
-								local ToolName: string = RawInput.toolName
-								Flag = typeof(ToolName) == "string" and config[string.lower(ToolName)] == true
-							end
-						else
-							Flag = false
-						end
-					end
-					if not Flag then
-						continue
-					end
-				else
-					continue
-				end
-			end
 			local ExtractPlanFromToolCallResult = extractPlanFromToolCall(ToolCall)
 			local PersistedToolResultText = getPersistedToolResultText(ToolCall)
 			local Result1 = nil

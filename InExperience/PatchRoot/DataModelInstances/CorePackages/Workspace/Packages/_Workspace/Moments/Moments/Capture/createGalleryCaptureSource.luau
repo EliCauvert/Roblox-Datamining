@@ -1,9 +1,8 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
-local Parent = Moments.Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
 local SharedFlagsModule = require(Parent.SharedFlags)
 local SignalsModule = require(Parent.Signals)
-local FFlagMomentsCreationEntryOutcomeModule = require(Moments.Flags.FFlagMomentsCreationEntryOutcome)
-local FFlagMomentsCreationGalleryExitAnalytics = require(Parent.MomentsCommon).Flags.FFlagMomentsCreationGalleryExitAnalytics
+local FFlagMomentsCreationEntryOutcome = SharedFlagsModule.FFlagMomentsCreationEntryOutcome
+local FFlagMomentsCreationGalleryExitAnalytics = SharedFlagsModule.FFlagMomentsCreationGalleryExitAnalytics
 local FFlagMyStatsMediaSelector = SharedFlagsModule.FFlagMyStatsMediaSelector
 
 local function _(Sound: Sound): boolean
@@ -11,7 +10,7 @@ local function _(Sound: Sound): boolean
 end
 
 return function(p1, Callback, p2)
-	-- upvalues: SignalsModule (copy), FFlagMomentsCreationGalleryExitAnalytics (copy), FFlagMyStatsMediaSelector (copy), FFlagMomentsCreationEntryOutcomeModule (copy)
+	-- upvalues: SignalsModule (copy), FFlagMomentsCreationGalleryExitAnalytics (copy), FFlagMyStatsMediaSelector (copy), FFlagMomentsCreationEntryOutcome (copy)
 	local P1 = p1 or game:GetService("CaptureService")
 	local P2 = p2 or {}
 	local Signal, Signal2 = SignalsModule.createSignal({})
@@ -42,9 +41,9 @@ return function(p1, Callback, p2)
 	end
 	
 	local function _()
-		-- upvalues: P1 (copy), FFlagMyStatsMediaSelector (upval), P2 (copy), Pages (ref), Signal2_1 (copy), Callback (copy), FFlagMomentsCreationEntryOutcomeModule (upval), appendCurrentPage (copy), Signal (copy), FFlagMomentsCreationGalleryExitAnalytics (upval), Callback2 (ref)
+		-- upvalues: P1 (copy), FFlagMyStatsMediaSelector (upval), P2 (copy), Pages (ref), Signal2_1 (copy), Callback (copy), FFlagMomentsCreationEntryOutcome (upval), appendCurrentPage (copy), Signal (copy), FFlagMomentsCreationGalleryExitAnalytics (upval), Callback2 (ref)
 		task.spawn(function()
-			-- upvalues: P1 (upval), FFlagMyStatsMediaSelector (upval), P2 (upval), Pages (upval), Signal2_1 (upval), Callback (upval), FFlagMomentsCreationEntryOutcomeModule (upval), appendCurrentPage (upval), Signal (upval), FFlagMomentsCreationGalleryExitAnalytics (upval), Callback2 (upval)
+			-- upvalues: P1 (upval), FFlagMyStatsMediaSelector (upval), P2 (upval), Pages (upval), Signal2_1 (upval), Callback (upval), FFlagMomentsCreationEntryOutcome (upval), appendCurrentPage (upval), Signal (upval), FFlagMomentsCreationGalleryExitAnalytics (upval), Callback2 (upval)
 			local Success, Result = pcall(function()
 				-- upvalues: P1 (upval), FFlagMyStatsMediaSelector (upval), P2 (upval), Pages (upval)
 				local CapturesFromGalleryAsync, CapturesFromGalleryAsync2 = P1:ReadCapturesFromGalleryAsync(if FFlagMyStatsMediaSelector then P2 else {}, true)
@@ -65,7 +64,7 @@ return function(p1, Callback, p2)
 				Signal2_1(true)
 				
 				if Callback ~= nil then
-					Callback({}, false, if FFlagMomentsCreationEntryOutcomeModule then if Success and Result == Enum.ReadCapturesFromGalleryResult.NeedPermission then "permission_denied" else "read_error" else nil)
+					Callback({}, false, if FFlagMomentsCreationEntryOutcome then if Success and Result == Enum.ReadCapturesFromGalleryResult.NeedPermission then "permission_denied" else "read_error" else nil)
 				end
 			end
 		end)
@@ -91,7 +90,7 @@ return function(p1, Callback, p2)
 	end
 	
 	task.spawn(function()
-		-- upvalues: P1 (copy), FFlagMyStatsMediaSelector (upval), P2 (copy), Pages (ref), Signal2_1 (copy), Callback (copy), FFlagMomentsCreationEntryOutcomeModule (upval), appendCurrentPage (copy), Signal (copy), FFlagMomentsCreationGalleryExitAnalytics (upval), Callback2 (ref)
+		-- upvalues: P1 (copy), FFlagMyStatsMediaSelector (upval), P2 (copy), Pages (ref), Signal2_1 (copy), Callback (copy), FFlagMomentsCreationEntryOutcome (upval), appendCurrentPage (copy), Signal (copy), FFlagMomentsCreationGalleryExitAnalytics (upval), Callback2 (ref)
 		local Success, Result = pcall(function()
 			-- upvalues: P1 (upval), FFlagMyStatsMediaSelector (upval), P2 (upval), Pages (upval)
 			local CapturesFromGalleryAsync, CapturesFromGalleryAsync2 = P1:ReadCapturesFromGalleryAsync(if FFlagMyStatsMediaSelector then P2 else {}, true)
@@ -112,7 +111,7 @@ return function(p1, Callback, p2)
 			Signal2_1(true)
 			
 			if Callback ~= nil then
-				Callback({}, false, if FFlagMomentsCreationEntryOutcomeModule then if Success and Result == Enum.ReadCapturesFromGalleryResult.NeedPermission then "permission_denied" else "read_error" else nil)
+				Callback({}, false, if FFlagMomentsCreationEntryOutcome then if Success and Result == Enum.ReadCapturesFromGalleryResult.NeedPermission then "permission_denied" else "read_error" else nil)
 			end
 		end
 	end)

@@ -3,6 +3,7 @@ local Parent = Groups.Parent
 local DashModule = require(Parent.Dash)
 local _ = require(Parent.SocialLuaAnalytics)
 local FFlagEnableGroupMembersSduiPage = require(Parent.SharedFlags).FFlagEnableGroupMembersSduiPage
+local FFlagEnableGroupRolesListSheet = require(Parent.SharedFlags).FFlagEnableGroupRolesListSheet
 local GroupsRoutesModule = require(Groups.Navigation.GroupsRoutes)
 local EventNamesModule = require(script.Parent.EventNames)
 local Frozen = table.freeze({
@@ -246,6 +247,12 @@ EventStreamActionListModule[EventNamesModule.GroupHeaderMembersClicked] = if FFl
 	context = "groupHomepage",
 	eventType = "groupPageClickEvent",
 	additionalInfo = { clickTargetType = "membersList" },
+	formatRulesForAdditionalInfo = Frozen
+} else nil
+EventStreamActionListModule[EventNamesModule.GroupHeaderRankClicked] = if FFlagEnableGroupRolesListSheet then {
+	context = "groupHomepage",
+	eventType = "groupPageClickEvent",
+	additionalInfo = { clickTargetType = "rank" },
 	formatRulesForAdditionalInfo = Frozen
 } else nil
 

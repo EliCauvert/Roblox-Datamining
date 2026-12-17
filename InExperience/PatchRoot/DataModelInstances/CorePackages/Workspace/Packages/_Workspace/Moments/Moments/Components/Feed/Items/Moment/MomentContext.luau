@@ -1,9 +1,9 @@
 ﻿local Parent = script:FindFirstAncestor("Moments").Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local ReactModule = require(Parent.React)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactOtterModule = require(Parent.ReactOtter)
 local SignalsModule = require(Parent.Signals)
-local GetFFlagMomentsRenderPostAssetsModule = require(Parent.MomentsCommon.GetFFlagMomentsRenderPostAssets)
 local CreateMomentStoreModule = require(script.Parent.createMomentStore)
 local MediaPreloadProvider = MomentsCommonModule.Media.MediaPreloadProvider
 local config = { duration = 0.08, easingStyle = Enum.EasingStyle.Quad }
@@ -12,13 +12,13 @@ local Context = ReactModule.createContext(nil)
 return table.freeze({
 	Context = Context,
 	Provider = function(p1)
-		-- upvalues: ReactModule (copy), CreateMomentStoreModule (copy), GetFFlagMomentsRenderPostAssetsModule (copy), MediaPreloadProvider (copy), SignalsModule (copy), ReactOtterModule (copy), config (copy), Context (copy)
+		-- upvalues: ReactModule (copy), CreateMomentStoreModule (copy), SharedFlagsModule (copy), MediaPreloadProvider (copy), SignalsModule (copy), ReactOtterModule (copy), config (copy), Context (copy)
 		local Data = p1.data
 		local UseMemoResult = ReactModule.useMemo(function()
 			-- upvalues: CreateMomentStoreModule (upval), Data (copy)
 			return CreateMomentStoreModule(Data)
 		end, {
-			if GetFFlagMomentsRenderPostAssetsModule() then p1.dataVersion or false else nil
+			if SharedFlagsModule.FFlagMomentsRenderPostAssets then p1.dataVersion or false else nil
 		})
 		local UseMediaControllerProviderResult = MediaPreloadProvider.useMediaControllerProvider()
 		local UseStateResult, UseStateResult2 = ReactModule.useState(nil)

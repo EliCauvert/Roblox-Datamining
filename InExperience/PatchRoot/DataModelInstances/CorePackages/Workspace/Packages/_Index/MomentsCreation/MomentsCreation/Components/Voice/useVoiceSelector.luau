@@ -1,5 +1,6 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
@@ -13,14 +14,14 @@ local CreateTTSAudioManagerModule = require(MomentsCreation.Audio.createTTSAudio
 local DialogTypeModule = require(MomentsCreation.Enums.DialogType)
 local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local EventNames = MomentsCommonModule.Analytics.EventNames
-local FStringMomentsTTSPreviewTextModule = require(MomentsCreation.Flags.FStringMomentsTTSPreviewText)
+local FStringMomentsTTSPreviewText = SharedFlagsModule.FStringMomentsTTSPreviewText
 
 local function _(Text: string): string
 	return (Text:gsub("^%s*(.-)%s*$", "%1"))
 end
 
 return function(p1)
-	-- upvalues: CreateTTSAudioManagerModule (copy), ReactModule (copy), UseMemoFunction (copy), SignalsModule (copy), UseEffectFunction (copy), UseCallbackFunction (copy), FireAnalyticsEventModule (copy), EventNames (copy), MakeCreationEventFieldsModule (copy), FStringMomentsTTSPreviewTextModule (copy), DialogTypeModule (copy), VoiceCatalogModule (copy)
+	-- upvalues: CreateTTSAudioManagerModule (copy), ReactModule (copy), UseMemoFunction (copy), SignalsModule (copy), UseEffectFunction (copy), UseCallbackFunction (copy), FireAnalyticsEventModule (copy), EventNames (copy), MakeCreationEventFieldsModule (copy), FStringMomentsTTSPreviewText (copy), DialogTypeModule (copy), VoiceCatalogModule (copy)
 	local Controller = p1.controller
 	local Playback = Controller.preview.playback
 	local TtsAudio = Controller.ttsAudio
@@ -87,12 +88,12 @@ return function(p1)
 		end
 	end, {})
 	local UseCallbackResult = UseCallbackFunction(function(LoadedVoiceId)
-		-- upvalues: FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval), Text (copy), FStringMomentsTTSPreviewTextModule (upval), TtsAudio (copy), UseRefResult (copy), CreatePreviewAudio (copy), UseRefResult1 (copy), SignalsModule (upval), UseRefResult2 (copy), UseMemoResult (copy)
+		-- upvalues: FireAnalyticsEventModule (upval), EventNames (upval), MakeCreationEventFieldsModule (upval), Text (copy), FStringMomentsTTSPreviewText (upval), TtsAudio (copy), UseRefResult (copy), CreatePreviewAudio (copy), UseRefResult1 (copy), SignalsModule (upval), UseRefResult2 (copy), UseMemoResult (copy)
 		FireAnalyticsEventModule(EventNames.EditingFlowVoicePreviewPlayed, MakeCreationEventFieldsModule.makeVoiceEventFields({ voice_id = tostring(LoadedVoiceId) }))
 		local SS = Text:gsub("^%s*(.-)%s*$", "%1")
 		
 		if SS == "" then
-			SS = FStringMomentsTTSPreviewTextModule
+			SS = FStringMomentsTTSPreviewText
 		end
 		TtsAudio.pause()
 		local Current = UseRefResult.current

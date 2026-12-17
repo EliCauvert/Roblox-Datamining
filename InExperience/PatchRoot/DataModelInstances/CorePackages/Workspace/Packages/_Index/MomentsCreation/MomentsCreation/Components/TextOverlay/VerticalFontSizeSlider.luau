@@ -1,5 +1,6 @@
 ﻿local MomentsCreation = script:FindFirstAncestor("MomentsCreation")
 local Parent = MomentsCreation.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local GuiService = game:GetService("GuiService")
 local DashModule = require(Parent.Dash)
 local FoundationModule = require(Parent.Foundation)
@@ -18,8 +19,8 @@ local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local EventNames = MomentsCommonModule.Analytics.EventNames
 local FireAnalyticsEventModule = require(MomentsCreation.Analytics.fireAnalyticsEvent)
 local MakeCreationEventFieldsModule = require(MomentsCreation.Analytics.makeCreationEventFields)
-local FFlagMomentsTextOverlayV2Redesign = MomentsCommonModule.Flags.FFlagMomentsTextOverlayV2Redesign
-local FFlagMomentsTextOverlayFontSliderTouchAreaModule = require(MomentsCreation.Flags.FFlagMomentsTextOverlayFontSliderTouchArea)
+local FFlagMomentsTextOverlayV2Redesign = SharedFlagsModule.FFlagMomentsTextOverlayV2Redesign
+local FFlagMomentsTextOverlayFontSliderTouchArea = SharedFlagsModule.FFlagMomentsTextOverlayFontSliderTouchArea
 local FontSizeTouchAreaModule = require(MomentsCreation.Components.TextOverlay.FontSizeTouchArea)
 local ComputeRotatedTrackFractionModule = require(MomentsCreation.Utils.computeRotatedTrackFraction)
 local ConstantsModule = require(MomentsCreation.Constants)
@@ -36,7 +37,7 @@ local function toGuiInputPosition(p1, Current)
 end
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), UseDeviceInsetsFunction (copy), UseMemoFunction (copy), SignalsModule (copy), ConstantsModule (copy), UseSignalStateFunction (copy), UseCallbackFunction (copy), DashModule (copy), FFlagMomentsTextOverlayV2Redesign (copy), FireAnalyticsEventModule (copy), EventNames (copy), MakeCreationEventFieldsModule (copy), FFlagMomentsTextOverlayFontSliderTouchAreaModule (copy), UseRefFunction (copy), ComputeRotatedTrackFractionModule (copy), toGuiInputPosition (copy), MinFontSize (copy), TreatmentMaxFontSize (copy), ReactModule (copy), View (copy), Slider (copy), Knob (copy), FoundationModule (copy), FontSizeTouchAreaModule (copy)
+	-- upvalues: UseTokensFunction (copy), UseDeviceInsetsFunction (copy), UseMemoFunction (copy), SignalsModule (copy), ConstantsModule (copy), UseSignalStateFunction (copy), UseCallbackFunction (copy), DashModule (copy), FFlagMomentsTextOverlayV2Redesign (copy), FireAnalyticsEventModule (copy), EventNames (copy), MakeCreationEventFieldsModule (copy), FFlagMomentsTextOverlayFontSliderTouchArea (copy), UseRefFunction (copy), ComputeRotatedTrackFractionModule (copy), toGuiInputPosition (copy), MinFontSize (copy), TreatmentMaxFontSize (copy), ReactModule (copy), View (copy), Slider (copy), Knob (copy), FoundationModule (copy), FontSizeTouchAreaModule (copy)
 	local Controller = p1.controller
 	local UseTokensResult = UseTokensFunction()
 	local UseDeviceInsetsResult = UseDeviceInsetsFunction()
@@ -77,7 +78,7 @@ return function(p1)
 	local OnDragStarted = nil
 	local OnDrag = nil
 	
-	if FFlagMomentsTextOverlayFontSliderTouchAreaModule then
+	if FFlagMomentsTextOverlayFontSliderTouchArea then
 		local UseRefResult = UseRefFunction(nil)
 		TouchAreaRef = UseRefResult
 		local UseCallbackResult2 = UseCallbackFunction(function(p2)
@@ -107,9 +108,9 @@ return function(p1)
 		ZIndex = 10,
 		tag = {
 			["anchor-center-center"] = true,
-			["auto-xy"] = not FFlagMomentsTextOverlayFontSliderTouchAreaModule
+			["auto-xy"] = not FFlagMomentsTextOverlayFontSliderTouchArea
 		},
-		Size = if FFlagMomentsTextOverlayFontSliderTouchAreaModule then UDim2.fromOffset(ClampedValue, 48) else nil,
+		Size = if FFlagMomentsTextOverlayFontSliderTouchArea then UDim2.fromOffset(ClampedValue, 48) else nil,
 		Position = UDim2.new(1, -(math.max(UseDeviceInsetsResult.right, UseTokensResult.Padding.XLarge) + UseTokensResult.Padding.Medium), 0.5, 0)
 	}, {
 		Slider = ReactModule.createElement(Slider, {
@@ -123,10 +124,10 @@ return function(p1)
 			value = math.clamp(UseSignalStateResult, MinFontSize, TreatmentMaxFontSize),
 			variant = FoundationModule.Enums.SliderVariant.Standard,
 			width = UDim.new(0, ClampedValue),
-			AnchorPoint = if FFlagMomentsTextOverlayFontSliderTouchAreaModule then Vector2.new(0.5, 0.5) else nil,
-			Position = if FFlagMomentsTextOverlayFontSliderTouchAreaModule then UDim2.fromScale(0.5, 0.5) else nil
+			AnchorPoint = if FFlagMomentsTextOverlayFontSliderTouchArea then Vector2.new(0.5, 0.5) else nil,
+			Position = if FFlagMomentsTextOverlayFontSliderTouchArea then UDim2.fromScale(0.5, 0.5) else nil
 		}),
-		TouchArea = if FFlagMomentsTextOverlayFontSliderTouchAreaModule then ReactModule.createElement(FontSizeTouchAreaModule, {
+		TouchArea = if FFlagMomentsTextOverlayFontSliderTouchArea then ReactModule.createElement(FontSizeTouchAreaModule, {
 			ZIndex = 2,
 			touchAreaRef = TouchAreaRef,
 			onDragStarted = OnDragStarted,

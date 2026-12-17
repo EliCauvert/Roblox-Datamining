@@ -2110,6 +2110,7 @@ Feature.Avatar.Title.SelectSet,Wybierz zestaw
 Feature.Avatar.Title.SingleDeleteOutfit,Usunąć „{outfitName}”?
 Feature.Avatar.Title.TrendingItemWidget,Popularne przedmioty
 Feature.Avatar.Title.TrendingLooksWidget,Popularne style
+Feature.Avatar.Title.TrendingSearchWidget,Klimat tego tygodnia
 Feature.Avatar.Title.UnsavedChanges,Niezapisane zmiany
 Feature.Avatar.Title.UpdateMakeupLook,Zaktualizować ten wygląd?
 Feature.Avatar.Title.YourTryOns,Przymierzone
@@ -2230,6 +2231,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Opublikuj najnowsze
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,Uruchom ponownie
 Feature.Build.Action.QueueSendNow,Wyślij teraz
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,
@@ -3704,7 +3706,6 @@ Feature.Friends.Label.ConnectedOneYear,Znajomi od 1 roku
 Feature.Friends.Label.ConnectionRequest,Prośba o dodanie do znajomych
 Feature.Friends.Label.ContactsCaption,"Aby pomóc tobie i twoim znajomym odnaleźć się na platformie Roblox, twoje kontakty będą regularnie synchronizowane i przechowywane wraz z wyszukanymi dzięki nim użytkownikami. Możesz to zmienić w każdej chwili w ustawieniach konta."
 Feature.Friends.Label.FewestInteractions,Najmniej interakcji
-Feature.Friends.Label.FindFriendsHintBody,Połącz się ze swoimi znajomymi lub nawiąż nowe znajomości.
 Feature.Friends.Label.Followed,Obserwujesz
 Feature.Friends.Label.Follower,Obserwujący
 Feature.Friends.Label.Followers,
@@ -4634,7 +4635,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,Zgłaszanie naruszeń
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,"Zgłoś, używając trybu zaznaczania"
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,Błąd: maksymalnie 5 zakreśleń
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,"Wybierz „Dalej”, aby zgłosić cały projekt."
+Feature.ReportAbuse.Label.CantSelectSubtitle,"Wybierz „Kontynuuj”, aby zgłosić cały projekt."
 Feature.ReportAbuse.Label.CantSelectTitle,Nie możesz zaznaczyć konkretnego elementu?
 Feature.ReportAbuse.Label.CategoryBullyingV2,"Gnębienie, nękanie, dyskryminacja"
 Feature.ReportAbuse.Label.CategoryContent,"Nieodpowiednie treści – miejsce, zdjęcie, model"
@@ -5003,7 +5004,6 @@ Feature.SocialShare.Label.Copied,Skopiowano
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,"Skopiuj link, aby udostępnić znajomym"
 Feature.SocialShare.Label.ShareServerLink,Udostępnij link z zaproszeniem
 Feature.SocialShare.ShareWithPeopleYouKnow,
-Feature.SocialTab.Label.AddFriendHintBody,Zabawa na platformie Roblox jest lepsza ze znajomymi!
 Feature.SocialTab.Label.CreateAndExploreGroups,Twórz i eksploruj społeczności
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,
@@ -5527,7 +5527,7 @@ InGame.ConnectionError.Action.Continue,
 InGame.ConnectionError.Action.JoinNewServer,Dołącz do nowego serwera
 InGame.ConnectionError.Action.JoinTheLine,Dołącz do kolejki
 InGame.ConnectionError.Action.Ok,
-InGame.ConnectionError.Action.Restart,Uruchom ponownie
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Action.ViewCollaborators,Wyświetl współpracowników
 InGame.ConnectionError.AndroidAnticheatKick,Roblox wykrył brakujące lub uszkodzone pliki. Odinstaluj Robloxa i zainstaluj go ponownie z oficjalnego sklepu z aplikacjami.
 InGame.ConnectionError.AndroidEmulatorKick,"Nie zezwalamy na używanie emulatorów w przypadku kont, które nie mają dostępu do edycji miejsc. Jeśli nie korzystasz z emulatora, skontaktuj się z działem wsparcia klientów, podając ten kod błędu, aby nas o tym poinformować."

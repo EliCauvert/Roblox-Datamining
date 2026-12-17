@@ -2246,12 +2246,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,Share link
 Feature.Build.Action.ShowMore,View more
+Feature.Build.Action.StartCreating,Start creating
 Feature.Build.Action.Stats,Stats
 Feature.Build.Action.Stop,Stop
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,Update rating
 Feature.Build.Action.UpdateWithChanges,Update with changes
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,View boost
 Feature.Build.Action.ViewUsage,View usage
 Feature.Build.Analytics.Action.AddFunnelTracking,Add funnel tracking
 Feature.Build.Analytics.AnalyzeChatPrompt,Analyze my {analyzeName} for the past {days} days. Why does this metric matter and how can I improve it?
@@ -2387,6 +2389,7 @@ Feature.Build.Description.PlaytestLatest,You're playtesting your latest version.
 Feature.Build.Description.PlaytestLocked,You can start playtesting after you create your first game.
 Feature.Build.Description.PlaytesterAccess,Invite friends as early testers or change your game's Audience setting to let more people play.
 Feature.Build.Description.PricingRules,Set pricing rules
+Feature.Build.Description.PromoSheetBody,We added extra usage to your account so you can try Build. Make the most of it before it's gone.
 Feature.Build.Description.PromoteGameFree,Get your game in front of more players in one tap.
 Feature.Build.Description.PromoteGamePaid,Create an ad to get your game in front of millions of players.
 Feature.Build.Description.PromoteGameWithAdCampaign,Run a {durationDays}-day ad so more people can find your game.
@@ -2440,6 +2443,7 @@ Feature.Build.Header.MoreSettings,More Settings
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Past ads
 Feature.Build.Header.UpdateDetails,Update details
+Feature.Build.Heading.PromoSheetTitle,You got a holiday boost!
 Feature.Build.Label.Access,Access
 Feature.Build.Label.AdClicks,Ad clicks
 Feature.Build.Label.AdViews,Ad views
@@ -2531,6 +2535,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,Pricing
 Feature.Build.Label.PricingOptions,Pricing options
 Feature.Build.Label.Private,Private
+Feature.Build.Label.PromoEndsDate,Ends {date}
 Feature.Build.Label.Public,Public
 Feature.Build.Label.PubliclyUnavailable,Publicly unavailable
 Feature.Build.Label.Published,
@@ -3710,7 +3715,6 @@ Feature.Friends.Label.ConnectedOneYear,Friends for 1 year
 Feature.Friends.Label.ConnectionRequest,Friend request
 Feature.Friends.Label.ContactsCaption,"To help you and your friends find each other on Roblox, Roblox will regularly sync your contacts and store which users you match with. You can change this any time in account settings."
 Feature.Friends.Label.FewestInteractions,Fewest Interactions
-Feature.Friends.Label.FindFriendsHintBody,Connect with friends you already know or discover new ones.
 Feature.Friends.Label.Followed,Followed
 Feature.Friends.Label.Follower,Follower
 Feature.Friends.Label.Followers,Followers
@@ -3799,6 +3803,8 @@ Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} is a trusted frie
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Trusted friend removed
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Trusted friend request sent
 Feature.FriendsActivityFeed.Label.ViewRecentActivity,View Recent Activity
+Feature.FriendsCalling.Label.SomethingWentWrong,
+Feature.FriendsCalling.Label.YourCallEnded,Your call ended
 Feature.FriendsMenu.Label.SelectedFriendsCount,{numerator}/{denominator} friends selected
 Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,{selectedCount} friends selected
 Feature.GameBadges.Label.Experience,
@@ -4477,6 +4483,7 @@ Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} isn'
 Feature.PrivateServers.Description.AnyFriendCanJoin,Any friend can join at any time without an invite. This works the same as Friends allowed in your server settings.
 Feature.PrivateServers.Description.FriendsAllowed,Anyone on your friends list can join without an invite
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Private server purchases are not supported in Studio.
+Feature.PrivateServers.Description.PurchaseRenewalTerms,"By clicking ""{ctaText}"", you agree to the {linkStart}Terms of Use{linkEnd}. You will be automatically charged each month and can cancel at any time."
 Feature.PrivateServers.Description.VipServersNotSupported,This game doesn't support private servers.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Configure Private Server
 Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,Add {player} to your private server?
@@ -5017,7 +5024,6 @@ Feature.SocialShare.Label.Copied,Copied
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,Copy link to share with people you know
 Feature.SocialShare.Label.ShareServerLink,Share Invite Link
 Feature.SocialShare.ShareWithPeopleYouKnow,Share with people you know
-Feature.SocialTab.Label.AddFriendHintBody,Friends make Roblox fun!
 Feature.SocialTab.Label.CreateAndExploreGroups,Create and explore communities
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,
@@ -5229,8 +5235,8 @@ Feature.VIPServer.Message.TooManyTotalActiveFreeServers,You cannot have more act
 Feature.VerificationUpsell.Action.AddPhone,Add Phone
 Feature.VerificationUpsell.Action.AddPhoneNumber,Add phone number
 Feature.VerificationUpsell.Action.AddPhoneVoice,Add Phone for Voice Chat
-Feature.VerificationUpsell.Action.ChangePhoneNumber,Change Phone Number
-Feature.VerificationUpsell.Action.CodeResent,Code Sent
+Feature.VerificationUpsell.Action.ChangePhoneNumber,Change phone number
+Feature.VerificationUpsell.Action.CodeResent,Code sent
 Feature.VerificationUpsell.Action.ConfirmLeave,Confirm leave
 Feature.VerificationUpsell.Action.Continue,
 Feature.VerificationUpsell.Action.DontLeave,
@@ -5243,7 +5249,7 @@ Feature.VerificationUpsell.Action.NotNow.2,
 Feature.VerificationUpsell.Action.Ok,
 Feature.VerificationUpsell.Action.Privacy,
 Feature.VerificationUpsell.Action.PrivacyPolicy,
-Feature.VerificationUpsell.Action.ResendCode,Resend Code
+Feature.VerificationUpsell.Action.ResendCode,Resend code
 Feature.VerificationUpsell.Action.ReturnWithVoice,Return with Voice Chat enabled
 Feature.VerificationUpsell.Action.SMSTerms,SMS Terms
 Feature.VerificationUpsell.Action.TermsOfUse,
@@ -5266,7 +5272,7 @@ Feature.VerificationUpsell.Heading.DontLoseAccess,Don't lose access to your acco
 Feature.VerificationUpsell.Heading.PhoneNumberVerified,Phone number verified!
 Feature.VerificationUpsell.Heading.TryVoiceChat,Try Voice Chat
 Feature.VerificationUpsell.Heading.UnlockVoiceChat,Unlock Voice Chat
-Feature.VerificationUpsell.Heading.VerificationCode,Verification Code
+Feature.VerificationUpsell.Heading.VerificationCode,Verification code
 Feature.VerificationUpsell.Heading.VerifiedSuccessfully.V2,Verified successfully!
 Feature.VerificationUpsell.Heading.VerifyYourPhone,Verify Your Phone
 Feature.VerificationUpsell.Heading.VoiceChatEnabledMobile,Voice Chat enabled! Try now in an experience.

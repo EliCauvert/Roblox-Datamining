@@ -2092,6 +2092,7 @@ Feature.Avatar.Title.SelectSet,सेट चुनें
 Feature.Avatar.Title.SingleDeleteOutfit,"""{outfitName}"" को डिलीट करना है?"
 Feature.Avatar.Title.TrendingItemWidget,ट्रेंडिंग आइटम
 Feature.Avatar.Title.TrendingLooksWidget,ट्रेंडिंग स्टाइल
+Feature.Avatar.Title.TrendingSearchWidget,इस हफ़्ते की वाइब्स
 Feature.Avatar.Title.UnsavedChanges,बदलाव सेव नहीं किए गए हैं
 Feature.Avatar.Title.UpdateMakeupLook,इस लुक को अपडेट करना है?
 Feature.Avatar.Title.YourTryOns,आपके ट्राइ-ऑन
@@ -2212,6 +2213,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,सबसे नया पब्लिश करें
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,रीस्टार्ट करें
 Feature.Build.Action.QueueSendNow,अभी भेजें
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,रीस्टोर करें
@@ -3686,7 +3688,6 @@ Feature.Friends.Label.ConnectedOneYear,1 साल से दोस्त है
 Feature.Friends.Label.ConnectionRequest,फ़्रेंड रिक्वेस्ट
 Feature.Friends.Label.ContactsCaption,"Roblox पर आप और आपके फ़्रेंड्स एक-दूसरे को खोज सकें, इसके लिए Roblox नियमित रूप से आपके कॉन्टैक्ट्स को सिंक करेगा. साथ ही, उन यूज़र्स को स्टोर करेगा, जिनसे आप मैच करते हैं. इस सेटिंग को किसी भी समय अकाउंट सेटिंग में बदला जा सकता है."
 Feature.Friends.Label.FewestInteractions,सबसे कम इंटरैक्शन
-Feature.Friends.Label.FindFriendsHintBody,"उन फ़्रेंड्स से जुड़ें, जिनसे आप पहले से जानते हैं या नए फ़्रेंड्स खोजें"
 Feature.Friends.Label.Followed,फ़ॉलो किया गया
 Feature.Friends.Label.Follower,फ़ॉलोअर
 Feature.Friends.Label.Followers,फ़ॉलोअर्स
@@ -4616,7 +4617,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,हाइलाइट मोड का इस्तेमाल करके रिपोर्ट करें
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,गड़बड़ी: मैक्सिमम 5 सर्कल
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,"पूरे एक्सपीरिएंस की रिपोर्ट करने के लिए ""अगला"" चुनें."
+Feature.ReportAbuse.Label.CantSelectSubtitle,"पूरे एक्सपीरिएंस की रिपोर्ट करने के लिए ""जारी रखें"" चुनें."
 Feature.ReportAbuse.Label.CantSelectTitle,कुछ भी हाइलाइट नहीं कर पा रहे?
 Feature.ReportAbuse.Label.CategoryBullyingV2,"धमकाना, उत्पीड़न, भेदभाव"
 Feature.ReportAbuse.Label.CategoryContent,"अनुचित कॉन्टेंट - प्लेस, फ़ोटो, मॉडल"
@@ -4985,7 +4986,6 @@ Feature.SocialShare.Label.Copied,कॉपी किया गया
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,"ऐसे लोगों से शेयर करने के लिए लिंक कॉपी करें, जिनसे आप परिचित हैं"
 Feature.SocialShare.Label.ShareServerLink,इनवाइट का लिंक शेयर करें
 Feature.SocialShare.ShareWithPeopleYouKnow,"ऐसे लोगों से शेयर करें, जिनसे आप परिचित हैं"
-Feature.SocialTab.Label.AddFriendHintBody,फ़्रेंड्स Roblox को मज़ेदार बनाते हैं!
 Feature.SocialTab.Label.CreateAndExploreGroups,कम्यूनिटी बनाएँ और एक्सप्लोर करें
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,
@@ -5509,7 +5509,7 @@ InGame.ConnectionError.Action.Continue,
 InGame.ConnectionError.Action.JoinNewServer,नया सर्वर जॉइन करें
 InGame.ConnectionError.Action.JoinTheLine,लाइन जॉइन करें
 InGame.ConnectionError.Action.Ok,
-InGame.ConnectionError.Action.Restart,रीस्टार्ट करें
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Action.ViewCollaborators,कोलैबरेटर्स देखें
 InGame.ConnectionError.AndroidAnticheatKick,Roblox को खोई हुई या करप्ट फ़ाइलों का पता चला है. इसे अनइंस्टॉल करें और किसी आधिकारिक ऐप स्टोर से Roblox को फिर से इंस्टॉल करें.
 InGame.ConnectionError.AndroidEmulatorKick,"हम बिना प्लेस एडिट ऐक्सेस वाले अकाउंट के एम्युलेटर्स को अनुमति नहीं देते. एम्युलेटर का इस्तेमाल नहीं करने पर, हमें बताने के लिए गड़बड़ी के इस कोड के साथ कस्टमर सपोर्ट से संपर्क करें."

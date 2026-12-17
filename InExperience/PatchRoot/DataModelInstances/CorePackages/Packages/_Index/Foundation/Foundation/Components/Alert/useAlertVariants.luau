@@ -3,6 +3,7 @@ local _ = require(Foundation.Components.Types)
 local AlertSeverityModule = require(Foundation.Enums.AlertSeverity)
 local AlertVariantModule = require(Foundation.Enums.AlertVariant)
 local ColorModeModule = require(Foundation.Enums.ColorMode)
+local FlagsModule = require(Foundation.Utility.Flags)
 local ComposeStyleVariantModule = require(Foundation.Utility.composeStyleVariant)
 local _ = require(Foundation.Providers.Style.Tokens)
 local VariantsContextModule = require(Foundation.Providers.Style.VariantsContext)
@@ -18,11 +19,32 @@ local function createSeverityVariant(Alert, Transparency, Style, Emphasis)
 end
 
 local function variantsFactory(p1)
-	-- upvalues: AlertSeverityModule (copy), createSeverityVariant (copy), AlertVariantModule (copy)
+	-- upvalues: FlagsModule (copy), AlertSeverityModule (copy), createSeverityVariant (copy), AlertVariantModule (copy)
 	local Size500 = p1.Size.Size_500
+	local RowAlignYTopGapMediumSizeFull0AutoYPaddingXLargePaddingYSmall: string = if FlagsModule.FoundationAlertVerticalPadding then "row align-y-top gap-medium size-full-0 auto-y padding-x-large padding-y-small" else "row align-y-top gap-medium size-full-0 auto-y padding-x-large padding-y-medium"
 	local Link = {
 		tag = "text-body-medium text-wrap text-align-x-left content-emphasis",
-		padding = { top = UDim.new(0, p1.Size.Size_150 + 1) }
+		padding = {
+			top = UDim.new(0, if FlagsModule.FoundationAlertVerticalPadding then p1.Size.Size_150 else p1.Size.Size_150 + 1)
+		}
+	}
+	local Common = {
+		main = {
+			tag = RowAlignYTopGapMediumSizeFull0AutoYPaddingXLargePaddingYSmall
+		},
+		stack = { tag = "col fill gap-small auto-y" },
+		iconFrame = { Size = UDim2.fromOffset(Size500, Size500) },
+		message = Link,
+		link = Link,
+		border = { Size = UDim2.new(1, 0, 0, p1.Stroke.Standard) }
+	}
+	local Variants = {
+		[AlertVariantModule.Feedback] = {
+			container = {
+				tag = `radius-medium {RowAlignYTopGapMediumSizeFull0AutoYPaddingXLargePaddingYSmall}`
+			}
+		},
+		[AlertVariantModule.System] = { container = { tag = "col size-full-0 auto-y" } }
 	}
 	local config = { container = { tag = "stroke-standard stroke-emphasis" } }
 	local Strokes = {
@@ -44,30 +66,14 @@ local function variantsFactory(p1)
 	}
 	
 	return {
-		common = {
-			main = {
-				tag = "row align-y-top gap-medium size-full-0 auto-y padding-x-large padding-y-medium"
-			},
-			stack = { tag = "col fill gap-small auto-y" },
-			iconFrame = { Size = UDim2.fromOffset(Size500, Size500) },
-			message = Link,
-			link = Link,
-			border = { Size = UDim2.new(1, 0, 0, p1.Stroke.Standard) }
-		},
+		common = Common,
 		severity = {
 			[AlertSeverityModule.Info] = createSeverityVariant(p1.Color.System.Neutral, 0.9, p1.Color.System.Emphasis, p1.Color.Stroke.Emphasis),
 			[AlertSeverityModule.Success] = createSeverityVariant(p1.Color.System.Success, 0.9, p1.Color.System.Success, p1.Color.Stroke.Emphasis),
 			[AlertSeverityModule.Warning] = createSeverityVariant(p1.Color.System.Warning, 0.84, p1.Color.System.Warning, p1.Color.System.Warning),
 			[AlertSeverityModule.Error] = createSeverityVariant(p1.Color.System.Alert, 0.84, p1.Color.System.Alert, p1.Color.System.Alert)
 		},
-		variants = {
-			[AlertVariantModule.Feedback] = {
-				container = {
-					tag = "radius-medium row align-y-top gap-medium size-full-0 auto-y padding-x-large padding-y-medium"
-				}
-			},
-			[AlertVariantModule.System] = { container = { tag = "col size-full-0 auto-y" } }
-		},
+		variants = Variants,
 		strokes = Strokes,
 		backplates = {
 			[AlertSeverityModule.Info] = { iconBackplate = IconBackplate },

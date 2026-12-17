@@ -2,7 +2,6 @@
 local Parent = AppChat.Parent
 local FFlagAppChatFoundationHeaderBarModule = require(AppChat.Flags.FFlagAppChatFoundationHeaderBar)
 local FFlagAppChatFoundationHeaderBarPageMarginInsetModule = require(AppChat.Flags.FFlagAppChatFoundationHeaderBarPageMarginInset)
-local FFlagAppChatPerfTrackingModule = require(AppChat.Flags.FFlagAppChatPerfTracking)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local CreateBackFuncModule = require(script.Parent.createBackFunc)
 local MakeRightAlignedCloseModule = require(script.Parent.makeRightAlignedClose)
@@ -67,12 +66,10 @@ local function resolveSideRenderers(p1, p2)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), FFlagAppChatPerfTrackingModule (copy), AppChatPerfTrackerModule (copy), GetTopBarStoreModule (copy), UseSignalStateFunction (copy), FFlagAppIaScrollAway (copy), FFlagAlignSideSheetWindowCloseRight (copy), AppHeaderBarModule (copy), UseLocalizationFunction (copy), UseStyleFunction (copy), UseTokensFunction (copy), resolveSideRenderers (copy), noOp (copy), CreateBackFuncModule (copy), AppNavBarModule (copy), VisibilityControl (copy), ThemeBackgroundModule (copy), FFlagAppChatFoundationHeaderBarModule (copy), createFoundationTitle (copy), HeaderBar1 (copy), FFlagAppChatFoundationHeaderBarPageMarginInsetModule (copy), SpatialLayer (copy), FoundationModule (copy), HeaderBar (copy)
+	-- upvalues: ReactModule (copy), AppChatPerfTrackerModule (copy), GetTopBarStoreModule (copy), UseSignalStateFunction (copy), FFlagAppIaScrollAway (copy), FFlagAlignSideSheetWindowCloseRight (copy), AppHeaderBarModule (copy), UseLocalizationFunction (copy), UseStyleFunction (copy), UseTokensFunction (copy), resolveSideRenderers (copy), noOp (copy), CreateBackFuncModule (copy), AppNavBarModule (copy), VisibilityControl (copy), ThemeBackgroundModule (copy), FFlagAppChatFoundationHeaderBarModule (copy), createFoundationTitle (copy), HeaderBar1 (copy), FFlagAppChatFoundationHeaderBarPageMarginInsetModule (copy), SpatialLayer (copy), FoundationModule (copy), HeaderBar (copy)
 	ReactModule.useEffect(function()
-		-- upvalues: FFlagAppChatPerfTrackingModule (upval), AppChatPerfTrackerModule (upval)
-		if FFlagAppChatPerfTrackingModule then
-			AppChatPerfTrackerModule.finish(AppChatPerfTrackerModule.Events.TopBarRenderInterval)
-		end
+		-- upvalues: AppChatPerfTrackerModule (upval)
+		AppChatPerfTrackerModule.finish(AppChatPerfTrackerModule.Events.TopBarRenderInterval)
 	end, {})
 	local Navigation = p1.navigation
 	local UseSignalStateResult = UseSignalStateFunction((GetTopBarStoreModule(false).getScreenTopBar(p1.screenName)))

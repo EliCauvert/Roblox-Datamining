@@ -1,5 +1,6 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -10,17 +11,17 @@ local FeedContextModule = require(Moments.Components.Feed.FeedContext)
 local UseJoinExperienceModule = require(script.Parent.useJoinExperience)
 local UseJoinCtaImpressionModule = require(script.Parent.useJoinCtaImpression)
 local GetMomentsPreferencesStoreModule = require(Moments.Stores.GetMomentsPreferencesStore)
-local FFlagMomentsFixRecommendationImpressionLifecycleModule = require(Moments.Flags.FFlagMomentsFixRecommendationImpressionLifecycle)
+local FFlagMomentsFixRecommendationImpressionLifecycle = SharedFlagsModule.FFlagMomentsFixRecommendationImpressionLifecycle
 local NavigationDestinationTypeModule = require(Moments.Enums.NavigationDestinationType)
-local FFlagMomentsNavigationEventModule = require(Moments.Flags.FFlagMomentsNavigationEvent)
-local FFlagMomentsPlayEventModule = require(Moments.Flags.FFlagMomentsPlayEvent)
+local FFlagMomentsNavigationEvent = SharedFlagsModule.FFlagMomentsNavigationEvent
+local FFlagMomentsPlayEvent = SharedFlagsModule.FFlagMomentsPlayEvent
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseJoinExperienceModule (copy), UseSignalStateFunction (copy), GetMomentsPreferencesStoreModule (copy), UseJoinCtaImpressionModule (copy), FFlagMomentsFixRecommendationImpressionLifecycleModule (copy), FeedContextModule (copy), ReactModule (copy), Button (copy), FoundationModule (copy), FFlagMomentsNavigationEventModule (copy), NavigationDestinationTypeModule (copy), FFlagMomentsPlayEventModule (copy)
+	-- upvalues: UseJoinExperienceModule (copy), UseSignalStateFunction (copy), GetMomentsPreferencesStoreModule (copy), UseJoinCtaImpressionModule (copy), FFlagMomentsFixRecommendationImpressionLifecycle (copy), FeedContextModule (copy), ReactModule (copy), Button (copy), FoundationModule (copy), FFlagMomentsNavigationEvent (copy), NavigationDestinationTypeModule (copy), FFlagMomentsPlayEvent (copy)
 	local UseJoinExperienceModuleResult = UseJoinExperienceModule()
 	local UseSignalStateResult = UseSignalStateFunction(GetMomentsPreferencesStoreModule(false).getIsTeleporting)
 	UseJoinCtaImpressionModule(Frame.isDisabled == true, Frame.reportsImpression == true)
-	local UseFeedOptionalResult = if FFlagMomentsFixRecommendationImpressionLifecycleModule then FeedContextModule.useFeedOptional() else nil
+	local UseFeedOptionalResult = if FFlagMomentsFixRecommendationImpressionLifecycle then FeedContextModule.useFeedOptional() else nil
 	local Context = Frame.context
 	
 	return ReactModule.createElement(Button, {
@@ -31,9 +32,9 @@ return ReactModule.memo(function(Frame)
 		isDisabled = Frame.isDisabled == true or UseSignalStateResult,
 		testId = Frame.testId,
 		onActivated = function()
-			-- upvalues: FFlagMomentsFixRecommendationImpressionLifecycleModule (upval), UseFeedOptionalResult (ref), FFlagMomentsNavigationEventModule (upval), NavigationDestinationTypeModule (upval), UseJoinExperienceModuleResult (copy), Context (copy), FFlagMomentsPlayEventModule (upval)
-			local FlushViewResult = if FFlagMomentsFixRecommendationImpressionLifecycleModule and UseFeedOptionalResult ~= nil then UseFeedOptionalResult.flushView(if FFlagMomentsNavigationEventModule then NavigationDestinationTypeModule.ExperienceJoin else nil) else nil
-			UseJoinExperienceModuleResult(Context, nil, if FFlagMomentsPlayEventModule then FlushViewResult else nil)
+			-- upvalues: FFlagMomentsFixRecommendationImpressionLifecycle (upval), UseFeedOptionalResult (ref), FFlagMomentsNavigationEvent (upval), NavigationDestinationTypeModule (upval), UseJoinExperienceModuleResult (copy), Context (copy), FFlagMomentsPlayEvent (upval)
+			local FlushViewResult = if FFlagMomentsFixRecommendationImpressionLifecycle and UseFeedOptionalResult ~= nil then UseFeedOptionalResult.flushView(if FFlagMomentsNavigationEvent then NavigationDestinationTypeModule.ExperienceJoin else nil) else nil
+			UseJoinExperienceModuleResult(Context, nil, if FFlagMomentsPlayEvent then FlushViewResult else nil)
 		end
 	})
 end)

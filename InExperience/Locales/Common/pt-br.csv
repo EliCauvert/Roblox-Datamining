@@ -2110,6 +2110,7 @@ Feature.Avatar.Title.SelectSet,Selecionar conjunto
 Feature.Avatar.Title.SingleDeleteOutfit,Excluir “{outfitName}”?
 Feature.Avatar.Title.TrendingItemWidget,Itens em destaque
 Feature.Avatar.Title.TrendingLooksWidget,Estilos em destaque
+Feature.Avatar.Title.TrendingSearchWidget,Vibes desta semana
 Feature.Avatar.Title.UnsavedChanges,Alterações não salvas
 Feature.Avatar.Title.UpdateMakeupLook,Atualizar este visual?
 Feature.Avatar.Title.YourTryOns,Suas combinações
@@ -2230,6 +2231,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Publicar mais recente
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,Reiniciar
 Feature.Build.Action.QueueSendNow,Enviar agora
 Feature.Build.Action.Reject,Rejeitar
 Feature.Build.Action.Restore,Restaurar
@@ -3704,7 +3706,6 @@ Feature.Friends.Label.ConnectedOneYear,Amizade de 1 ano
 Feature.Friends.Label.ConnectionRequest,Solicitação de conexão
 Feature.Friends.Label.ContactsCaption,"Para ajudar você e seus amigos a se encontrarem, a Roblox sincronizará regularmente os seus contatos e armazenará os usuários com quem você se corresponde. Você pode alterar isto a qualquer momento nas configurações da conta."
 Feature.Friends.Label.FewestInteractions,Menos interações
-Feature.Friends.Label.FindFriendsHintBody,Conecte-se com amizades que você já conhece ou faça novas amizades.
 Feature.Friends.Label.Followed,Seguido
 Feature.Friends.Label.Follower,Seguidor(a)
 Feature.Friends.Label.Followers,Seguidores
@@ -4633,7 +4634,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,Denunciar usando o modo de destaque
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,Erro: Máximo de 5 círculos
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,"Selecione ""Avançar"" para denunciar toda a experiência."
+Feature.ReportAbuse.Label.CantSelectSubtitle,"Selecione ""Continuar"" para denunciar a experiência inteira."
 Feature.ReportAbuse.Label.CantSelectTitle,Não consegue destacar algo?
 Feature.ReportAbuse.Label.CategoryBullyingV2,"Bullying, assédio, discriminação"
 Feature.ReportAbuse.Label.CategoryContent,"Conteúdo inapropriado - Lugar, imagem, modelo"
@@ -5002,7 +5003,6 @@ Feature.SocialShare.Label.Copied,Copiado
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,Copie o link para compartilhar com pessoas que você conhece
 Feature.SocialShare.Label.ShareServerLink,Compartilhar link de convite
 Feature.SocialShare.ShareWithPeopleYouKnow,Compartilhar com pessoas que você conhece
-Feature.SocialTab.Label.AddFriendHintBody,Amizades deixam a Roblox mais divertida!
 Feature.SocialTab.Label.CreateAndExploreGroups,Criar e explorar comunidades
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,Favoritar
@@ -5526,7 +5526,7 @@ InGame.ConnectionError.Action.Continue,
 InGame.ConnectionError.Action.JoinNewServer,Entrar num novo servidor
 InGame.ConnectionError.Action.JoinTheLine,Entrar na fila
 InGame.ConnectionError.Action.Ok,
-InGame.ConnectionError.Action.Restart,Reiniciar
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Action.ViewCollaborators,Ver colaboradores
 InGame.ConnectionError.AndroidAnticheatKick,A Roblox detectou arquivos ausentes ou corrompidos. Desinstale e reinstale o aplicativo Roblox de uma loja oficial de aplicativos.
 InGame.ConnectionError.AndroidEmulatorKick,"Nós não permitimos emuladores para contas sem o acesso à edição de locais. Se você não estiver usando um emulador, entre em contato com o suporte ao cliente com este código de erro para nos informar."

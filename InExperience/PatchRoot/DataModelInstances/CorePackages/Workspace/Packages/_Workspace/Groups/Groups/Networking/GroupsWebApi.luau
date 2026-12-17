@@ -301,5 +301,9 @@ return {
 			Formatted ..= "&cursor=" .. HttpService:UrlEncode(Input)
 		end
 		return fetchGet(Text1, Formatted)
+	end,
+	GetGroupUserRoles = function(Text, Text1)
+		-- upvalues: GROUPSURL (copy), fetchGet (copy)
+		return fetchGet("GetGroupUserRoles_" .. Text .. "_" .. Text1, (string.format("%sv2/groups/%s/users?userIds=%s", GROUPSURL, Text, Text1)))
 	end
 }

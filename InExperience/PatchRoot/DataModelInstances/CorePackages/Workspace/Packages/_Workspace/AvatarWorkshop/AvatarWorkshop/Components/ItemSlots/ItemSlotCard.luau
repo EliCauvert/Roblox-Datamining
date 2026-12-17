@@ -1,11 +1,13 @@
-﻿local ReactModule = require(script:FindFirstAncestor("AvatarWorkshop").Parent.React)
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+local ReactModule = require(AvatarWorkshop.Parent.React)
 local ItemSlotCardBaseModule = require(script.Parent.ItemSlotCardBase)
 local AssetSlotModule = require(script.Parent.AssetSlot)
 local BodySlotModule = require(script.Parent.BodySlot)
 local SkinColorSlotModule = require(script.Parent.SkinColorSlot)
+local FFlagAvatarWorkshopSlotsHeadShapeModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopSlotsHeadShape)
 
 return function(Frame)
-	-- upvalues: ReactModule (copy), AssetSlotModule (copy), BodySlotModule (copy), SkinColorSlotModule (copy), ItemSlotCardBaseModule (copy)
+	-- upvalues: ReactModule (copy), AssetSlotModule (copy), FFlagAvatarWorkshopSlotsHeadShapeModule (copy), BodySlotModule (copy), SkinColorSlotModule (copy), ItemSlotCardBaseModule (copy)
 	local Element = nil
 	local NoAssetId = false
 	
@@ -13,7 +15,8 @@ return function(Frame)
 		local SlotContent = Frame.slotContent
 		Element = ReactModule.createElement(AssetSlotModule, {
 			assetId = SlotContent.assetId,
-			placeholderIcon = SlotContent.placeholderIcon
+			placeholderIcon = SlotContent.placeholderIcon,
+			headShape = if FFlagAvatarWorkshopSlotsHeadShapeModule then SlotContent.headShape else nil
 		})
 		NoAssetId = SlotContent.assetId == nil
 	elseif Frame.slotType == "Body" then
@@ -24,7 +27,8 @@ return function(Frame)
 			rightArm = SlotContent.rightArm,
 			leftArm = SlotContent.leftArm,
 			rightLeg = SlotContent.rightLeg,
-			leftLeg = SlotContent.leftLeg
+			leftLeg = SlotContent.leftLeg,
+			headShape = if FFlagAvatarWorkshopSlotsHeadShapeModule then SlotContent.headShape else nil
 		})
 	elseif Frame.slotType == "SkinColor" then
 		Element = ReactModule.createElement(SkinColorSlotModule, { skinColors = Frame.slotContent.skinColors })

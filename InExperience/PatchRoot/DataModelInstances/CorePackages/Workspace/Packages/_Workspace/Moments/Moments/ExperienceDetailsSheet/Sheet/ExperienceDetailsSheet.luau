@@ -1,5 +1,6 @@
 ﻿local Moments = script:FindFirstAncestor("Moments")
 local Parent = Moments.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
@@ -7,23 +8,23 @@ local InExperienceDetailsPromptContainerModule = require(Parent.InExperienceDeta
 local GetExperienceDetailsSheetStoreModule = require(script.Parent.getExperienceDetailsSheetStore)
 local UseHideTabBarWhileOpenModule = require(script.Parent.useHideTabBarWhileOpen)
 local UseJoinExperienceModule = require(Moments.ExperienceDetailsSheet.Join.useJoinExperience)
-local FFlagMomentsFixRecommendationImpressionLifecycleModule = require(Moments.Flags.FFlagMomentsFixRecommendationImpressionLifecycle)
-local FFlagMomentsTabsBehindModalScrimModule = require(Moments.Flags.FFlagMomentsTabsBehindModalScrim)
-local FFlagMomentsNavigationEventModule = require(Moments.Flags.FFlagMomentsNavigationEvent)
-local FFlagMomentsPlayEventModule = require(Moments.Flags.FFlagMomentsPlayEvent)
+local FFlagMomentsFixRecommendationImpressionLifecycle = SharedFlagsModule.FFlagMomentsFixRecommendationImpressionLifecycle
+local FFlagMomentsTabsBehindModalScrim = SharedFlagsModule.FFlagMomentsTabsBehindModalScrim
+local FFlagMomentsNavigationEvent = SharedFlagsModule.FFlagMomentsNavigationEvent
+local FFlagMomentsPlayEvent = SharedFlagsModule.FFlagMomentsPlayEvent
 local NavigationDestinationTypeModule = require(Moments.Enums.NavigationDestinationType)
 local Analytics = MomentsCommonModule.Analytics
 local EventNames = Analytics.EventNames
 local FireAnalyticsEventFunction = Analytics.fireAnalyticsEvent
 
 return ReactModule.memo(function()
-	-- upvalues: GetExperienceDetailsSheetStoreModule (copy), UseSignalStateFunction (copy), UseJoinExperienceModule (copy), FFlagMomentsTabsBehindModalScrimModule (copy), UseHideTabBarWhileOpenModule (copy), ReactModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), Analytics (copy), FFlagMomentsFixRecommendationImpressionLifecycleModule (copy), FFlagMomentsNavigationEventModule (copy), NavigationDestinationTypeModule (copy), FFlagMomentsPlayEventModule (copy), InExperienceDetailsPromptContainerModule (copy)
+	-- upvalues: GetExperienceDetailsSheetStoreModule (copy), UseSignalStateFunction (copy), UseJoinExperienceModule (copy), FFlagMomentsTabsBehindModalScrim (copy), UseHideTabBarWhileOpenModule (copy), ReactModule (copy), FireAnalyticsEventFunction (copy), EventNames (copy), Analytics (copy), FFlagMomentsFixRecommendationImpressionLifecycle (copy), FFlagMomentsNavigationEvent (copy), NavigationDestinationTypeModule (copy), FFlagMomentsPlayEvent (copy), InExperienceDetailsPromptContainerModule (copy)
 	local ExperienceDetailsSheetStoreModule = GetExperienceDetailsSheetStoreModule(false)
 	local UseSignalStateResult = UseSignalStateFunction(ExperienceDetailsSheetStoreModule.getIsOpen)
 	local UseSignalStateResult1 = UseSignalStateFunction(ExperienceDetailsSheetStoreModule.getContext)
 	local UseJoinExperienceModuleResult = UseJoinExperienceModule()
 	
-	if not FFlagMomentsTabsBehindModalScrimModule then
+	if not FFlagMomentsTabsBehindModalScrim then
 		UseHideTabBarWhileOpenModule(UseSignalStateResult)
 	end
 	ReactModule.useEffect(function()
@@ -43,10 +44,10 @@ return ReactModule.memo(function()
 		end
 	end, { UseSignalStateResult, UseSignalStateResult1 })
 	local UseResult = ReactModule.useCallback(function(p1)
-		-- upvalues: UseSignalStateResult1 (copy), FFlagMomentsFixRecommendationImpressionLifecycleModule (upval), FFlagMomentsNavigationEventModule (upval), NavigationDestinationTypeModule (upval), UseJoinExperienceModuleResult (copy), FFlagMomentsPlayEventModule (upval), ExperienceDetailsSheetStoreModule (copy)
+		-- upvalues: UseSignalStateResult1 (copy), FFlagMomentsFixRecommendationImpressionLifecycle (upval), FFlagMomentsNavigationEvent (upval), NavigationDestinationTypeModule (upval), UseJoinExperienceModuleResult (copy), FFlagMomentsPlayEvent (upval), ExperienceDetailsSheetStoreModule (copy)
 		if UseSignalStateResult1 then
-			local OnBeforeJoinResult = if FFlagMomentsFixRecommendationImpressionLifecycleModule and UseSignalStateResult1.onBeforeJoin ~= nil then UseSignalStateResult1.onBeforeJoin(if FFlagMomentsNavigationEventModule then NavigationDestinationTypeModule.ExperienceJoin else nil) else nil
-			UseJoinExperienceModuleResult(UseSignalStateResult1, p1, if FFlagMomentsPlayEventModule then OnBeforeJoinResult else nil)
+			local OnBeforeJoinResult = if FFlagMomentsFixRecommendationImpressionLifecycle and UseSignalStateResult1.onBeforeJoin ~= nil then UseSignalStateResult1.onBeforeJoin(if FFlagMomentsNavigationEvent then NavigationDestinationTypeModule.ExperienceJoin else nil) else nil
+			UseJoinExperienceModuleResult(UseSignalStateResult1, p1, if FFlagMomentsPlayEvent then OnBeforeJoinResult else nil)
 		end
 		ExperienceDetailsSheetStoreModule.close()
 	end, {

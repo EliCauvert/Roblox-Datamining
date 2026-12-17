@@ -1,13 +1,14 @@
 ﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local _ = require(MomentsCommon.Media.MediaTypes)
 local _ = require(MomentsCommon.Media.mediaNodeRegistry)
 local GetFitSizeModule = require(MomentsCommon.Utils.getFitSize)
-local FFlagMomentsPreloadVideoPlayerInstanceModule = require(MomentsCommon.Flags.FFlagMomentsPreloadVideoPlayerInstance)
-local FFlagMomentsVideoPermissionContextFixModule = require(MomentsCommon.Flags.FFlagMomentsVideoPermissionContextFix)
-local FFlagMomentsVideoLoadAsyncLoadingFixModule = require(MomentsCommon.Flags.FFlagMomentsVideoLoadAsyncLoadingFix)
+local FFlagMomentsPreloadVideoPlayerInstance = SharedFlagsModule.FFlagMomentsPreloadVideoPlayerInstance
+local FFlagMomentsVideoPermissionContextFix = SharedFlagsModule.FFlagMomentsVideoPermissionContextFix
+local FFlagMomentsVideoLoadAsyncLoadingFix = SharedFlagsModule.FFlagMomentsVideoLoadAsyncLoadingFix
 local FFlagMomentsOptimisticProfilePending = require(Parent.SharedFlags).FFlagMomentsOptimisticProfilePending
 local UseSignalStateFunction = require(Parent.SignalsReact).useSignalState
 local CreateSignalFunction = SignalsModule.createSignal
@@ -72,10 +73,10 @@ end
 return {
 	kind = "video",
 	create = function(p1, p2)
-		-- upvalues: FFlagMomentsVideoPermissionContextFixModule (copy), CreateSignalFunction (copy), defaultObserveLoaded (copy), CreateComputedFunction (copy), FFlagMomentsPreloadVideoPlayerInstanceModule (copy), FFlagMomentsVideoLoadAsyncLoadingFixModule (copy), FFlagMomentsOptimisticProfilePending (copy), ReactModule (copy), VideoSurface (copy)
+		-- upvalues: FFlagMomentsVideoPermissionContextFix (copy), CreateSignalFunction (copy), defaultObserveLoaded (copy), CreateComputedFunction (copy), FFlagMomentsPreloadVideoPlayerInstance (copy), FFlagMomentsVideoLoadAsyncLoadingFix (copy), FFlagMomentsOptimisticProfilePending (copy), ReactModule (copy), VideoSurface (copy)
 		local Id = p1.id
 		local Content = p1.content
-		local PreloadContent = FFlagMomentsVideoPermissionContextFixModule and p1.preloadContent or Content
+		local PreloadContent = FFlagMomentsVideoPermissionContextFix and p1.preloadContent or Content
 		local Signal, Signal2 = CreateSignalFunction(p1.region)
 		local Parent = p1.parent
 		local ZIndex = p1.zIndex or 0
@@ -216,10 +217,10 @@ return {
 		end
 		
 		local function startPlayerPlaybackIfReady()
-			-- upvalues: Object (ref), Flag5 (ref), Signal4 (copy), Flag (ref), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Flag4 (ref), Signal5 (copy), Signal2_3 (copy), RenderSteppedConnection (ref), RunService (copy), onStep (copy)
+			-- upvalues: Object (ref), Flag5 (ref), Signal4 (copy), Flag (ref), FFlagMomentsPreloadVideoPlayerInstance (upval), Flag4 (ref), Signal5 (copy), Signal2_3 (copy), RenderSteppedConnection (ref), RunService (copy), onStep (copy)
 			local Object1 = Object
 			
-			if not Flag5 or Signal4(false) or not Flag or Object1 == nil or FFlagMomentsPreloadVideoPlayerInstanceModule and not Flag4 and not Signal5(false) then return end
+			if not Flag5 or Signal4(false) or not Flag or Object1 == nil or FFlagMomentsPreloadVideoPlayerInstance and not Flag4 and not Signal5(false) then return end
 			Object1:Play()
 			Signal2_3(true)
 			
@@ -231,14 +232,14 @@ return {
 		end
 		
 		local _ = function()
-			-- upvalues: Content (copy), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Signal (copy), Parent (copy), Object (ref)
+			-- upvalues: Content (copy), FFlagMomentsPreloadVideoPlayerInstance (upval), Signal (copy), Parent (copy), Object (ref)
 			local VideoPlayer = Instance.new("VideoPlayer")
 			VideoPlayer.Name = "VideoPlayer"
 			VideoPlayer.Looping = false
 			VideoPlayer.InternalVideoUsage = Enum.InternalVideoUsage.WatchPage
 			VideoPlayer.VideoContent = Content
 			
-			if FFlagMomentsPreloadVideoPlayerInstanceModule then
+			if FFlagMomentsPreloadVideoPlayerInstance then
 				local SignalResult = Signal(false)
 				VideoPlayer.TimePosition = if SignalResult == nil then 0 else SignalResult.startTime
 			end
@@ -249,7 +250,7 @@ return {
 		end
 		
 		local function runLoad(p3, p4, p5)
-			-- upvalues: Flag8 (ref), Object (ref), Flag (ref), LoadVideo (copy), Signal2_5 (copy), Flag4 (ref), Signal2_4 (copy), startPlayerPlaybackIfReady (copy), FFlagMomentsVideoLoadAsyncLoadingFixModule (upval), Flag1 (ref), Flag2 (ref), Flag7 (ref), runLoad (copy)
+			-- upvalues: Flag8 (ref), Object (ref), Flag (ref), LoadVideo (copy), Signal2_5 (copy), Flag4 (ref), Signal2_4 (copy), startPlayerPlaybackIfReady (copy), FFlagMomentsVideoLoadAsyncLoadingFix (upval), Flag1 (ref), Flag2 (ref), Flag7 (ref), runLoad (copy)
 			if Flag8 or Object ~= p3 or not Flag then return end
 			local Success, Result = pcall(LoadVideo, p3)
 			
@@ -267,7 +268,7 @@ return {
 				
 				return
 			end
-			if not FFlagMomentsVideoLoadAsyncLoadingFixModule or Result ~= Enum.AssetFetchStatus.Loading or p5 then
+			if not FFlagMomentsVideoLoadAsyncLoadingFix or Result ~= Enum.AssetFetchStatus.Loading or p5 then
 				Signal2_5(`video load failed: {Result.Name}`)
 				
 				return
@@ -284,12 +285,12 @@ return {
 		end
 		
 		local function startLoadIfReady()
-			-- upvalues: Object (ref), v1 (ref), Flag8 (ref), Flag (ref), Flag3 (ref), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Flag1 (ref), Flag2 (ref), Flag6 (ref), v3 (ref), startLoadIfReady (copy), Flag4 (ref), runLoad (copy)
+			-- upvalues: Object (ref), v1 (ref), Flag8 (ref), Flag (ref), Flag3 (ref), FFlagMomentsPreloadVideoPlayerInstance (upval), Flag1 (ref), Flag2 (ref), Flag6 (ref), v3 (ref), startLoadIfReady (copy), Flag4 (ref), runLoad (copy)
 			local Object1 = Object
 			local v4 = v1
 			
 			if Flag8 or not Flag or Flag3 or Object1 == nil or v4 == nil then return end
-			if not FFlagMomentsPreloadVideoPlayerInstanceModule or not Flag1 or Flag2 or Flag6 then
+			if not FFlagMomentsPreloadVideoPlayerInstance or not Flag1 or Flag2 or Flag6 then
 				v3 = nil
 				Flag3 = true
 				Flag4 = false
@@ -324,10 +325,10 @@ return {
 				return { PreloadContent }
 			end,
 			download = function()
-				-- upvalues: Count (ref), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Object (ref), Content (copy), Signal (copy), Parent (copy), Flag1 (ref), ContentProvider (copy), Flag8 (ref), Flag2 (ref), FFlagMomentsVideoLoadAsyncLoadingFixModule (upval), Flag7 (ref), v1 (ref), Flag (ref), runLoad (copy), FFlagMomentsOptimisticProfilePending (upval), PreloadContent (ref), Signal2_1 (copy), startLoadIfReady (copy)
+				-- upvalues: Count (ref), FFlagMomentsPreloadVideoPlayerInstance (upval), Object (ref), Content (copy), Signal (copy), Parent (copy), Flag1 (ref), ContentProvider (copy), Flag8 (ref), Flag2 (ref), FFlagMomentsVideoLoadAsyncLoadingFix (upval), Flag7 (ref), v1 (ref), Flag (ref), runLoad (copy), FFlagMomentsOptimisticProfilePending (upval), PreloadContent (ref), Signal2_1 (copy), startLoadIfReady (copy)
 				local Count1 = Count
 				
-				if FFlagMomentsPreloadVideoPlayerInstanceModule then
+				if FFlagMomentsPreloadVideoPlayerInstance then
 					local VideoPlayer = Object
 					
 					if not VideoPlayer then
@@ -337,7 +338,7 @@ return {
 						VideoPlayer.InternalVideoUsage = Enum.InternalVideoUsage.WatchPage
 						VideoPlayer.VideoContent = Content
 						
-						if FFlagMomentsPreloadVideoPlayerInstanceModule then
+						if FFlagMomentsPreloadVideoPlayerInstance then
 							local SignalResult = Signal(false)
 							VideoPlayer.TimePosition = if SignalResult == nil then 0 else SignalResult.startTime
 						end
@@ -353,7 +354,7 @@ return {
 					if Flag8 or Count1 ~= Count or Object ~= VideoPlayer then return end
 					Flag2 = true
 					
-					if FFlagMomentsVideoLoadAsyncLoadingFixModule and Flag7 then
+					if FFlagMomentsVideoLoadAsyncLoadingFix and Flag7 then
 						Flag7 = false
 						local v4 = v1
 						
@@ -372,7 +373,7 @@ return {
 				end
 			end,
 			decode = function()
-				-- upvalues: Flag8 (ref), Flag (ref), Signal2_5 (copy), Object (ref), Content (copy), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Signal (copy), Parent (copy), ObserveLoaded (copy), v1 (ref), Signal2_4 (copy), ConnectResult (ref), startPlayerPlaybackIfReady (copy), Signal2_6 (copy), List (copy), Signal2_7 (copy), Signal8 (copy), v2 (ref), Surface (ref), Object1 (ref), startLoadIfReady (copy), Signal2_2 (copy)
+				-- upvalues: Flag8 (ref), Flag (ref), Signal2_5 (copy), Object (ref), Content (copy), FFlagMomentsPreloadVideoPlayerInstance (upval), Signal (copy), Parent (copy), ObserveLoaded (copy), v1 (ref), Signal2_4 (copy), ConnectResult (ref), startPlayerPlaybackIfReady (copy), Signal2_6 (copy), List (copy), Signal2_7 (copy), Signal8 (copy), v2 (ref), Surface (ref), Object1 (ref), startLoadIfReady (copy), Signal2_2 (copy)
 				if Flag8 or Flag then return end
 				Signal2_5(nil)
 				local VideoPlayer = Object
@@ -384,7 +385,7 @@ return {
 					VideoPlayer.InternalVideoUsage = Enum.InternalVideoUsage.WatchPage
 					VideoPlayer.VideoContent = Content
 					
-					if FFlagMomentsPreloadVideoPlayerInstanceModule then
+					if FFlagMomentsPreloadVideoPlayerInstance then
 						local SignalResult = Signal(false)
 						VideoPlayer.TimePosition = if SignalResult == nil then 0 else SignalResult.startTime
 					end
@@ -452,7 +453,7 @@ return {
 				Signal2_2(true)
 			end,
 			releaseDecoder = function()
-				-- upvalues: Object (ref), Flag (ref), v3 (ref), Flag7 (ref), Flag5 (ref), RenderSteppedConnection (ref), Signal2_3 (copy), Object1 (ref), ConnectResult (ref), v1 (ref), List (copy), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Flag1 (ref), Flag2 (ref), Flag3 (ref), Flag4 (ref), Signal2_2 (copy), Signal2_4 (copy), Signal2_5 (copy), Signal2_8 (copy)
+				-- upvalues: Object (ref), Flag (ref), v3 (ref), Flag7 (ref), Flag5 (ref), RenderSteppedConnection (ref), Signal2_3 (copy), Object1 (ref), ConnectResult (ref), v1 (ref), List (copy), FFlagMomentsPreloadVideoPlayerInstance (upval), Flag1 (ref), Flag2 (ref), Flag3 (ref), Flag4 (ref), Signal2_2 (copy), Signal2_4 (copy), Signal2_5 (copy), Signal2_8 (copy)
 				local Object2 = Object
 				
 				if not Object2 or not Flag then return end
@@ -482,7 +483,7 @@ return {
 				end
 				table.clear(List)
 				
-				if not FFlagMomentsPreloadVideoPlayerInstanceModule or (not Flag1 or (Flag2 or Flag3)) then
+				if not FFlagMomentsPreloadVideoPlayerInstance or (not Flag1 or (Flag2 or Flag3)) then
 					Object = nil
 					Object2:Destroy()
 				end
@@ -514,7 +515,7 @@ return {
 				})
 			end,
 			play = function()
-				-- upvalues: Object (ref), Flag (ref), Signal (copy), Signal2_8 (copy), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Flag5 (ref), startPlayerPlaybackIfReady (copy), Signal2_3 (copy), RenderSteppedConnection (ref), RunService (copy), onStep (copy)
+				-- upvalues: Object (ref), Flag (ref), Signal (copy), Signal2_8 (copy), FFlagMomentsPreloadVideoPlayerInstance (upval), Flag5 (ref), startPlayerPlaybackIfReady (copy), Signal2_3 (copy), RenderSteppedConnection (ref), RunService (copy), onStep (copy)
 				local Object1 = Object
 				
 				if not Object1 or not Flag then return end
@@ -522,7 +523,7 @@ return {
 				Object1.TimePosition = if SignalResult == nil then 0 else SignalResult.startTime
 				Signal2_8(0)
 				
-				if FFlagMomentsPreloadVideoPlayerInstanceModule then
+				if FFlagMomentsPreloadVideoPlayerInstance then
 					Flag5 = true
 					startPlayerPlaybackIfReady()
 					
@@ -538,14 +539,14 @@ return {
 				end
 			end,
 			pause = function()
-				-- upvalues: Object (ref), FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Flag5 (ref), Flag (ref), Signal4 (copy), Signal2_3 (copy), RenderSteppedConnection (ref)
+				-- upvalues: Object (ref), FFlagMomentsPreloadVideoPlayerInstance (upval), Flag5 (ref), Flag (ref), Signal4 (copy), Signal2_3 (copy), RenderSteppedConnection (ref)
 				local Object1 = Object
 				
-				if FFlagMomentsPreloadVideoPlayerInstanceModule then
+				if FFlagMomentsPreloadVideoPlayerInstance then
 					Flag5 = false
 				end
 				if not Object1 or not Flag then return end
-				if FFlagMomentsPreloadVideoPlayerInstanceModule then
+				if FFlagMomentsPreloadVideoPlayerInstance then
 					if Signal4(false) then
 						Object1:Pause()
 					end
@@ -643,8 +644,8 @@ return {
 			getDuration = Computed1,
 			getPosition = Signal9,
 			isPlaybackReady = function()
-				-- upvalues: FFlagMomentsPreloadVideoPlayerInstanceModule (upval), Signal5 (copy)
-				return not FFlagMomentsPreloadVideoPlayerInstanceModule or Signal5(false)
+				-- upvalues: FFlagMomentsPreloadVideoPlayerInstance (upval), Signal5 (copy)
+				return not FFlagMomentsPreloadVideoPlayerInstance or Signal5(false)
 			end,
 			setSurface = function(Value)
 				-- upvalues: Surface (ref), Object1 (ref), Object (ref), Flag (ref)

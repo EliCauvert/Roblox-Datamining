@@ -8,7 +8,7 @@ local _ = require(MomentsCreation.Types.CreationFlowTypes)
 local CreateEditSessionModule = require(MomentsCreation.Stores.createEditSession)
 local TextOverlayControlsModule = require(MomentsCreation.Components.TextOverlay.TextOverlayControls)
 local TextOverlayLayerModule = require(MomentsCreation.Components.TextOverlay.TextOverlayLayer)
-local FFlagMomentsTextOverlayOnPhotosModule = require(MomentsCreation.Flags.FFlagMomentsTextOverlayOnPhotos)
+local FFlagMomentsTextOverlayOnPhotos = require(Parent.SharedFlags).FFlagMomentsTextOverlayOnPhotos
 local FFlagMomentsCreateAvatarPosts = require(Parent.SharedFlags).FFlagMomentsCreateAvatarPosts
 local EventNames = require(Parent.MomentsCommon).Analytics.EventNames
 
@@ -25,7 +25,7 @@ return {
 		commitAnalyticsEvent = EventNames.EditingFlowTextOverlayDoneButtonPressed,
 		cancelAnalyticsEvent = EventNames.EditingFlowTextOverlayBackButtonPressed
 	},
-	supportedCaptureTypes = if FFlagMomentsTextOverlayOnPhotosModule then { Enum.CaptureType.Video, Enum.CaptureType.Screenshot } else { Enum.CaptureType.Video },
+	supportedCaptureTypes = if FFlagMomentsTextOverlayOnPhotos then { Enum.CaptureType.Video, Enum.CaptureType.Screenshot } else { Enum.CaptureType.Video },
 	supportedMomentTypes = if FFlagMomentsCreateAvatarPosts then { MomentTypeModule.Avatar } else nil,
 	createSession = function()
 		-- upvalues: CreateEditSessionModule (copy)

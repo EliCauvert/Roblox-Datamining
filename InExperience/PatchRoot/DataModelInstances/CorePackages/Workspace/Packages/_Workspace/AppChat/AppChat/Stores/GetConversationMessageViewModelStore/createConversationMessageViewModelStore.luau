@@ -2,8 +2,6 @@
 local SignalsModule = require(AppChat.Parent.Signals)
 local _ = require(AppChat.MessageData.Types)
 local EnumsModule = require(AppChat.MessageData.Enums)
-local FFlagAppChatParseMessageTimestampsOnceModule = require(AppChat.Flags.FFlagAppChatParseMessageTimestampsOnce)
-local FFlagAppChatGroupedVariantNeighbourIdsModule = require(AppChat.Flags.FFlagAppChatGroupedVariantNeighbourIds)
 local ParseIsoDateUnixMillisModule = require(AppChat.Utils.parseIsoDateUnixMillis)
 local _ = require(script.Parent.Parent.GetConversationMessageStore.createConversationMessageStore)
 local _ = require(script.Parent.Parent.GetConversationMessageListStore.createConversationMessageListStore)
@@ -18,16 +16,6 @@ local function _(p1): boolean
 end
 
 local _ = function(p1)
-	if p1 == nil then
-		return nil
-	else
-		local _DateTime = DateTime.fromIsoDate(p1)
-		
-		return if _DateTime then _DateTime.UnixTimestamp else nil
-	end
-end
-
-local _ = function(p1)
 	-- upvalues: ParseIsoDateUnixMillisModule (copy)
 	local CreatedAtUnixMillis = p1.createdAtUnixMillis
 	
@@ -37,47 +25,24 @@ local _ = function(p1)
 	return if CreatedAtUnixMillis == nil then nil else math.floor(CreatedAtUnixMillis / 1000)
 end
 
-local function timeDiffExceedsThreshold(p1, p2): boolean
-	-- upvalues: FFlagAppChatParseMessageTimestampsOnceModule (copy), ParseIsoDateUnixMillisModule (copy)
+local _ = function(p1, p2): boolean
+	-- upvalues: ParseIsoDateUnixMillisModule (copy)
 	if p1 == nil or p2 == nil then
 		return false
 	end
-	local Floored = nil
-	if FFlagAppChatParseMessageTimestampsOnceModule then
-		local CreatedAtUnixMillis = p1.createdAtUnixMillis
-		
-		if CreatedAtUnixMillis == nil then
-			CreatedAtUnixMillis = ParseIsoDateUnixMillisModule(p1.created_at)
-		end
-		Floored = if CreatedAtUnixMillis == nil then nil else math.floor(CreatedAtUnixMillis / 1000)
-	else
-		local CreatedAt = p1.created_at
-		
-		if CreatedAt == nil then
-			Floored = nil
-		else
-			local _DateTime = DateTime.fromIsoDate(CreatedAt)
-			Floored = if _DateTime then _DateTime.UnixTimestamp else nil
-		end
+	local CreatedAtUnixMillis = p1.createdAtUnixMillis
+	
+	if CreatedAtUnixMillis == nil then
+		CreatedAtUnixMillis = ParseIsoDateUnixMillisModule(p1.created_at)
 	end
-	local Floored1 = nil
-	if FFlagAppChatParseMessageTimestampsOnceModule then
-		local CreatedAtUnixMillis = p2.createdAtUnixMillis
-		
-		if CreatedAtUnixMillis == nil then
-			CreatedAtUnixMillis = ParseIsoDateUnixMillisModule(p2.created_at)
-		end
-		Floored1 = if CreatedAtUnixMillis == nil then nil else math.floor(CreatedAtUnixMillis / 1000)
-	else
-		local CreatedAt = p2.created_at
-		
-		if CreatedAt == nil then
-			Floored1 = nil
-		else
-			local _DateTime = DateTime.fromIsoDate(CreatedAt)
-			Floored1 = if _DateTime then _DateTime.UnixTimestamp else nil
-		end
+	local Floored = if CreatedAtUnixMillis == nil then nil else math.floor(CreatedAtUnixMillis / 1000)
+	local CreatedAtUnixMillis1 = p2.createdAtUnixMillis
+	
+	if CreatedAtUnixMillis1 == nil then
+		CreatedAtUnixMillis1 = ParseIsoDateUnixMillisModule(p2.created_at)
 	end
+	local Floored1 = if CreatedAtUnixMillis1 == nil then nil else math.floor(CreatedAtUnixMillis1 / 1000)
+	
 	return Floored ~= nil and Floored1 ~= nil and math.abs(Floored - Floored1) > 300
 end
 
@@ -96,8 +61,55 @@ local _ = function(p1): boolean
 end
 
 local function canGroupWithAdjacent(p1, p2): boolean
-	-- upvalues: MessageType (copy), MessageVisibility (copy), MessageStatus (copy), timeDiffExceedsThreshold (copy)
-	return p2 ~= nil and (p2 ~= nil and p2.type == MessageType.User and (p2.sender_user_id == p1.sender_user_id and (not (p1 ~= nil and p1.visibility == MessageVisibility.Hidden) and (not (p2 ~= nil and p2.visibility == MessageVisibility.Hidden) and (not (p1 ~= nil and p1.status == MessageStatus.Moderated) and (not (p2 ~= nil and p2.status == MessageStatus.Moderated) and not timeDiffExceedsThreshold(p2, p1)))))))
+	-- upvalues: MessageType (copy), MessageVisibility (copy), MessageStatus (copy), ParseIsoDateUnixMillisModule (copy)
+	local Inverted = false
+	
+	if p2 ~= nil then
+		Inverted = p2 ~= nil and p2.type == MessageType.User
+		
+		if Inverted then
+			Inverted = false
+			
+			if p2.sender_user_id == p1.sender_user_id then
+				Inverted = not (p1 ~= nil and p1.visibility == MessageVisibility.Hidden)
+				
+				if Inverted then
+					Inverted = not (p2 ~= nil and p2.visibility == MessageVisibility.Hidden)
+					
+					if Inverted then
+						Inverted = not (p1 ~= nil and p1.status == MessageStatus.Moderated)
+						
+						if Inverted then
+							Inverted = not (p2 ~= nil and p2.status == MessageStatus.Moderated)
+							
+							if Inverted then
+								local IsMagnitudeAbove = nil
+								if p2 == nil or p1 == nil then
+									IsMagnitudeAbove = false
+								else
+									local CreatedAtUnixMillis = p2.createdAtUnixMillis
+									
+									if CreatedAtUnixMillis == nil then
+										CreatedAtUnixMillis = ParseIsoDateUnixMillisModule(p2.created_at)
+									end
+									local Floored = if CreatedAtUnixMillis == nil then nil else math.floor(CreatedAtUnixMillis / 1000)
+									local CreatedAtUnixMillis1 = p1.createdAtUnixMillis
+									
+									if CreatedAtUnixMillis1 == nil then
+										CreatedAtUnixMillis1 = ParseIsoDateUnixMillisModule(p1.created_at)
+									end
+									local Floored1 = if CreatedAtUnixMillis1 == nil then nil else math.floor(CreatedAtUnixMillis1 / 1000)
+									IsMagnitudeAbove = Floored ~= nil and Floored1 ~= nil and math.abs(Floored - Floored1) > 300
+								end
+								Inverted = not IsMagnitudeAbove
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+	return Inverted
 end
 
 local function computeGroupedVariant(p1, p2, p3)
@@ -113,14 +125,14 @@ local function computeGroupedVariant(p1, p2, p3)
 end
 
 return function(ConversationMessageStore, ConversationMessageListStore)
-	-- upvalues: SignalsModule (copy), MessageType (copy), FFlagAppChatGroupedVariantNeighbourIdsModule (copy), computeGroupedVariant (copy), GroupedMessageVariant (copy)
+	-- upvalues: SignalsModule (copy), MessageType (copy), computeGroupedVariant (copy)
 	local Tbl = {}
 	
 	return {
 		conversationMessageStore = ConversationMessageStore,
 		conversationMessageListStore = ConversationMessageListStore,
 		getGroupedVariant = function(Key, Key1)
-			-- upvalues: Tbl (copy), SignalsModule (upval), ConversationMessageStore (copy), MessageType (upval), FFlagAppChatGroupedVariantNeighbourIdsModule (upval), ConversationMessageListStore (copy), computeGroupedVariant (upval), GroupedMessageVariant (upval)
+			-- upvalues: Tbl (copy), SignalsModule (upval), ConversationMessageStore (copy), MessageType (upval), ConversationMessageListStore (copy), computeGroupedVariant (upval)
 			local Entry = Tbl[Key1]
 			
 			if Entry then
@@ -134,25 +146,18 @@ return function(ConversationMessageStore, ConversationMessageListStore)
 				Tbl[Key1] = Entry
 			end
 			local Computed = SignalsModule.createComputed(function(p1)
-				-- upvalues: ConversationMessageStore (upval), Key (copy), MessageType (upval), FFlagAppChatGroupedVariantNeighbourIdsModule (upval), ConversationMessageListStore (upval), Key1 (copy), computeGroupedVariant (upval), GroupedMessageVariant (upval)
+				-- upvalues: ConversationMessageStore (upval), Key (copy), MessageType (upval), ConversationMessageListStore (upval), Key1 (copy), computeGroupedVariant (upval)
 				local MessagesResult = ConversationMessageStore.messages(p1)
 				local MessagesResultEntry = MessagesResult[Key]
 				
 				if MessagesResultEntry == nil then
 					return nil
-				elseif MessagesResultEntry == nil or MessagesResultEntry.type ~= MessageType.User then
-					return nil
-				elseif FFlagAppChatGroupedVariantNeighbourIdsModule then
+				elseif MessagesResultEntry ~= nil and MessagesResultEntry.type == MessageType.User then
 					local NeighbourIds = ConversationMessageListStore.getNeighbourIds(Key1, Key, p1)
 					
 					return (computeGroupedVariant(MessagesResultEntry, if NeighbourIds.prevId == nil then nil else MessagesResult[NeighbourIds.prevId], if NeighbourIds.nextId == nil then nil else MessagesResult[NeighbourIds.nextId]))
-				elseif ConversationMessageListStore.getIndex(Key1, Key, p1) == nil then
-					return GroupedMessageVariant.Single
 				else
-					local PrevId = ConversationMessageListStore.getPrevId(Key1, Key, p1)
-					local NextId = ConversationMessageListStore.getNextId(Key1, Key, p1)
-					
-					return (computeGroupedVariant(MessagesResultEntry, if PrevId == nil then nil else MessagesResult[PrevId], if NextId == nil then nil else MessagesResult[NextId]))
+					return nil
 				end
 			end)
 			Entry[Key] = Computed

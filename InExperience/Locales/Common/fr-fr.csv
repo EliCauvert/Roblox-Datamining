@@ -2110,6 +2110,7 @@ Feature.Avatar.Title.SelectSet,Sélectionner un ensemble
 Feature.Avatar.Title.SingleDeleteOutfit,Supprimer « {outfitName} » ?
 Feature.Avatar.Title.TrendingItemWidget,Items tendance
 Feature.Avatar.Title.TrendingLooksWidget,Styles tendance
+Feature.Avatar.Title.TrendingSearchWidget,Les ambiances de cette semaine
 Feature.Avatar.Title.UnsavedChanges,Changements non sauvegardés
 Feature.Avatar.Title.UpdateMakeupLook,Mettre à jour ce look ?
 Feature.Avatar.Title.YourTryOns,Tes essais
@@ -2230,6 +2231,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Publier la dernière version
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,Redémarrer
 Feature.Build.Action.QueueSendNow,Envoyer maintenant
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,Restaurer
@@ -3704,7 +3706,6 @@ Feature.Friends.Label.ConnectedOneYear,Amis depuis 1 an
 Feature.Friends.Label.ConnectionRequest,Demande d'amitié
 Feature.Friends.Label.ContactsCaption,"Pour t'aider, toi et tes amis, à te retrouver sur Roblox, Roblox synchronisera régulièrement tes contacts et stockera les utilisateurs avec lesquels tu t'associes. Tu peux changer cela à tout moment dans les paramètres du compte."
 Feature.Friends.Label.FewestInteractions,Moins d'interactions
-Feature.Friends.Label.FindFriendsHintBody,Connecte-toi avec tes amis que tu connais déjà ou découvre-en de nouveaux.
 Feature.Friends.Label.Followed,Suivi
 Feature.Friends.Label.Follower,Follower
 Feature.Friends.Label.Followers,Abonnés
@@ -4634,7 +4635,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,Signaler un comportement abusif
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,Signaler en utilisant le mode surbrillance
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,Erreur: Maximum 5 cercles
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,Sélectionne « Suivant » pour signaler l'ensemble de l'expérience.
+Feature.ReportAbuse.Label.CantSelectSubtitle,Sélectionne « Continuer » pour envoyer un signalement concernant l'ensemble de l'expérience.
 Feature.ReportAbuse.Label.CantSelectTitle,La surbrillance ne fonctionne pas ?
 Feature.ReportAbuse.Label.CategoryBullyingV2,"Intimidation, harcèlement, Discrimination"
 Feature.ReportAbuse.Label.CategoryContent,"Contenu inapproprié - emplacement, image ou modèle"
@@ -5003,7 +5004,6 @@ Feature.SocialShare.Label.Copied,Copié
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,Copier le lien pour partager avec les personnes que tu connais
 Feature.SocialShare.Label.ShareServerLink,Partager le lien d'invitation
 Feature.SocialShare.ShareWithPeopleYouKnow,Partager avec des personnes que tu connais
-Feature.SocialTab.Label.AddFriendHintBody,Les amis rendent Roblox amusant !
 Feature.SocialTab.Label.CreateAndExploreGroups,Créer et découvrir des communautés
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,Ajouter aux favoris
@@ -5527,7 +5527,7 @@ InGame.ConnectionError.Action.Continue,
 InGame.ConnectionError.Action.JoinNewServer,Rejoins un nouveau serveur
 InGame.ConnectionError.Action.JoinTheLine,Rejoins la file d'attente
 InGame.ConnectionError.Action.Ok,
-InGame.ConnectionError.Action.Restart,Redémarrer
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Action.ViewCollaborators,Afficher les collaborateurs
 InGame.ConnectionError.AndroidAnticheatKick,Roblox a détecté des fichiers manquants ou corrompus. Désinstaller et réinstaller Roblox depuis un magasin d'applications officiel.
 InGame.ConnectionError.AndroidEmulatorKick,"Nous n'autorisons pas les émulateurs pour les comptes qui n'ont pas d'accès à l'édition des lieux. Si tu n'utilises pas d'émulateur, contacte le service clientèle avec ce code d'erreur pour nous en informer."

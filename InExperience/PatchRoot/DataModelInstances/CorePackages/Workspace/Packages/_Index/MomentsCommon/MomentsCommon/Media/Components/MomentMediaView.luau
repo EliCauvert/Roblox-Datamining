@@ -1,5 +1,6 @@
 ﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local SignalsReactModule = require(Parent.SignalsReact)
@@ -9,7 +10,7 @@ local MediaSurfaceContextModule = require(MomentsCommon.Media.Components.MediaSu
 local UseMomentMediaControllerModule = require(MomentsCommon.Media.Components.useMomentMediaController)
 local UseHasPresentedFrameModule = require(MomentsCommon.Media.useHasPresentedFrame)
 local GetSmartFillScaleTypeModule = require(MomentsCommon.Utils.getSmartFillScaleType)
-local FFlagMomentsSmartVideoFillModule = require(MomentsCommon.Flags.FFlagMomentsSmartVideoFill)
+local FFlagMomentsSmartVideoFill = SharedFlagsModule.FFlagMomentsSmartVideoFill
 local Skeleton = FoundationModule.Skeleton
 local View = FoundationModule.View
 local UseSignalStateFunction = SignalsReactModule.useSignalState
@@ -17,7 +18,7 @@ local UseSignalBindingFunction = SignalsReactModule.useSignalBinding
 local Frozen = table.freeze({})
 
 return function(Frame)
-	-- upvalues: UseMomentMediaControllerModule (copy), ReactModule (copy), SignalsModule (copy), MediaSurfaceContextModule (copy), FFlagMomentsSmartVideoFillModule (copy), GetSmartFillScaleTypeModule (copy), UseSignalBindingFunction (copy), UseSignalStateFunction (copy), UseHasPresentedFrameModule (copy), Frozen (copy), View (copy), Skeleton (copy), FoundationModule (copy)
+	-- upvalues: UseMomentMediaControllerModule (copy), ReactModule (copy), SignalsModule (copy), MediaSurfaceContextModule (copy), FFlagMomentsSmartVideoFill (copy), GetSmartFillScaleTypeModule (copy), UseSignalBindingFunction (copy), UseSignalStateFunction (copy), UseHasPresentedFrameModule (copy), Frozen (copy), View (copy), Skeleton (copy), FoundationModule (copy)
 	local UseMomentMediaControllerModuleResult = UseMomentMediaControllerModule(Frame.momentId)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: SignalsModule (upval)
@@ -36,7 +37,7 @@ return function(Frame)
 		UseMemoResult1.set(Frame.AbsoluteSize)
 	end, { UseMemoResult1 })
 	
-	if FFlagMomentsSmartVideoFillModule then
+	if FFlagMomentsSmartVideoFill then
 		local Callback = GetScaleType
 		GetScaleType = ReactModule.useMemo(function()
 			-- upvalues: SignalsModule (upval), Callback (copy), UseMomentMediaControllerModuleResult (copy), GetSmartFillScaleTypeModule (upval), UseMemoResult1 (copy)

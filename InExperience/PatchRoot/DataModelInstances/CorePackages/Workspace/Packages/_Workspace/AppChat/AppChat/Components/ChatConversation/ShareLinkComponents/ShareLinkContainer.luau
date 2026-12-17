@@ -20,7 +20,6 @@ local UseEffectFunction = ReactModule.useEffect
 local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
 local GetShareLinkStoreModule = require(AppChat.Stores.GetShareLinkStore)
 local GetShareLinkV2StoreModule = require(AppChat.Stores.GetShareLinkV2Store)
-local FFlagAppChatResolveShareLinkV2Module = require(AppChat.Flags.FFlagAppChatResolveShareLinkV2)
 local FFlagAppChatGenericShareLinkCardModule = require(AppChat.Flags.FFlagAppChatGenericShareLinkCard)
 local Frozen = table.freeze({
 	direction = MessageGroupShapeModule.Direction.Incoming,
@@ -120,6 +119,6 @@ local function ShareLinkV2Container(p1)
 end
 
 return function(p1)
-	-- upvalues: FFlagAppChatResolveShareLinkV2Module (copy), ReactModule (copy), ShareLinkV2Container (copy), ShareLinkV1Container (copy)
-	return if FFlagAppChatResolveShareLinkV2Module and p1.shareLink.version == 2 then ReactModule.createElement(ShareLinkV2Container, p1) else ReactModule.createElement(ShareLinkV1Container, p1)
+	-- upvalues: ReactModule (copy), ShareLinkV2Container (copy), ShareLinkV1Container (copy)
+	return if p1.shareLink.version == 2 then ReactModule.createElement(ShareLinkV2Container, p1) else ReactModule.createElement(ShareLinkV1Container, p1)
 end

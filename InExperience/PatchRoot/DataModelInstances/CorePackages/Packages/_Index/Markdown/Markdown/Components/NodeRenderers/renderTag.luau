@@ -6,6 +6,7 @@ local FoundationModule = require(Parent.Foundation)
 local DashModule = require(Parent.Dash)
 local Flags = require(Parent.MarkdownCore).Flags
 local ImageElement = require(Parent.InlineLayout).Components.InlineLayoutElements.ImageElement
+local InteractionsModule = require(Markdown.Utils.interactions)
 local JoinTagsModule = require(Markdown.Utils.joinTags)
 local MergeContextsModule = require(Markdown.Utils.mergeContexts)
 local NodeTypeModule = require(Markdown.Enums.NodeType)
@@ -41,7 +42,7 @@ local config = {
 local RecycledElementsModule = require(script.Parent.recycledElements)
 
 return function(p1, p2)
-	-- upvalues: RecycledElementsModule (copy), ImageElement (copy), ReactModule (copy), JoinTagsModule (copy), FoundationModule (copy), MergeContextsModule (copy), Flags (copy), DashModule (copy), NodeTypeModule (copy), config (copy)
+	-- upvalues: RecycledElementsModule (copy), ImageElement (copy), ReactModule (copy), JoinTagsModule (copy), FoundationModule (copy), InteractionsModule (copy), MergeContextsModule (copy), Flags (copy), DashModule (copy), NodeTypeModule (copy), config (copy)
 	if p1.text == "img" then
 		local Size = p2.imageStyles.size
 		local Width = if p1.attributes and p1.attributes.width then p1.attributes.width else Size.Width.Offset
@@ -79,10 +80,7 @@ return function(p1, p2)
 				LayoutOrder = p1.index,
 				text = p1.attributes.text,
 				icon = p1.attributes.icon,
-				onActivated = function()
-					-- upvalues: p2 (copy), p1 (copy)
-					p2.linkCallback(p1.attributes.url)
-				end
+				onActivated = InteractionsModule.spanProps(p2, p1, { url = p1.attributes.url }).onActivated
 			})
 		else
 			warn("Button tag misses required text and url attributes")
@@ -100,7 +98,7 @@ return function(p1, p2)
 	else
 		local Href = p1.attributes and p1.attributes.href
 		
-		if p1.text == "a" and Href and p2.renderers and p2.renderers.LINK then
+		if p1.text == "a" and (Href and (p2.renderers and p2.renderers.LINK)) then
 			return p2.renderers.LINK(DashModule.join(p1, {
 				attributes = DashModule.join(p1.attributes, { url = Href })
 			}), p2)

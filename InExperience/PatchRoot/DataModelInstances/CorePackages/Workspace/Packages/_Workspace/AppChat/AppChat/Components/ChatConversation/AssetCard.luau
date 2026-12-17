@@ -24,7 +24,6 @@ local IsAssetCardClassificationModule = require(AppChat.Components.ChatConversat
 local GetShareLinkV2StoreModule = require(AppChat.Stores.GetShareLinkV2Store)
 local FFlagAppChatFullPlaintextBeforeGameCardsModule = require(AppChat.Flags.FFlagAppChatFullPlaintextBeforeGameCards)
 local FFlagAppChatIntrinsicAssetCardHeightModule = require(AppChat.Flags.FFlagAppChatIntrinsicAssetCardHeight)
-local FFlagAppChatResolveShareLinkV2Module = require(AppChat.Flags.FFlagAppChatResolveShareLinkV2)
 local BUBBLEPADDING = ChatMessageContainerConstantsModule.BUBBLE_PADDING
 local TEXTBUBBLEXPADDING = ChatMessageContainerConstantsModule.TEXT_BUBBLE_X_PADDING
 local TEXTBUBBLEXWIDEADDITIONALPADDING = ChatMessageContainerConstantsModule.TEXT_BUBBLE_X_WIDE_ADDITIONAL_PADDING
@@ -50,8 +49,8 @@ local config = {
 local Signal = SignalsModule.createSignal(nil)
 
 local function useRendersAssetCardView(ShareLink)
-	-- upvalues: FFlagAppChatResolveShareLinkV2Module (copy), GetShareLinkV2StoreModule (copy), ReactModule (copy), SignalsReactModule (copy), Signal (copy), IsAssetCardClassificationModule (copy)
-	local LinkId = if FFlagAppChatResolveShareLinkV2Module and ShareLink and ShareLink.version == 2 then ShareLink.linkId else nil
+	-- upvalues: GetShareLinkV2StoreModule (copy), ReactModule (copy), SignalsReactModule (copy), Signal (copy), IsAssetCardClassificationModule (copy)
+	local LinkId = if ShareLink and ShareLink.version == 2 then ShareLink.linkId else nil
 	local ShareLinkV2StoreModule = GetShareLinkV2StoreModule(false)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: LinkId (copy), ShareLinkV2StoreModule (copy)

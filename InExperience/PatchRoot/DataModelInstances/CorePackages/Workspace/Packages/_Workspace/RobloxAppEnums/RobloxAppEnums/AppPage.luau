@@ -171,6 +171,7 @@
 	AboutDetailsSheet = "AboutDetailsSheet",
 	GroupHeaderAboutDetailsSheet = "GroupHeaderAboutDetailsSheet",
 	GroupMembersSheet = "GroupMembersSheet",
+	GroupRolesSheet = "GroupRolesSheet",
 	ProfileMomentsFeed = "ProfileMomentsFeed",
 	BadgesSeeAll = "BadgesSeeAll",
 	BadgeDetails = "BadgeDetails",

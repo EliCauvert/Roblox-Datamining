@@ -2035,6 +2035,7 @@ Feature.Avatar.Title.SelectSet,Set auswählen
 Feature.Avatar.Title.SingleDeleteOutfit,Möchtest du „{outfitName}“ löschen?
 Feature.Avatar.Title.TrendingItemWidget,Populäre Artikel
 Feature.Avatar.Title.TrendingLooksWidget,Beliebte Styles
+Feature.Avatar.Title.TrendingSearchWidget,Die Vibes dieser Woche
 Feature.Avatar.Title.UnsavedChanges,Ungespeicherte Änderungen
 Feature.Avatar.Title.UpdateMakeupLook,Möchtest du diesen Look aktualisieren?
 Feature.Avatar.Title.YourTryOns,Deine Try-Ons
@@ -2155,6 +2156,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Neueste Version veröffentlichen
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,Neu starten
 Feature.Build.Action.QueueSendNow,Jetzt senden
 Feature.Build.Action.Reject,Ablehnen
 Feature.Build.Action.Restore,Wiederherstellen
@@ -2618,7 +2620,11 @@ Feature.Build.Message.FilesTrunatedSingular,Wir haben 1 Datei hinzugefügt. Fü
 Feature.Build.Message.FilesTruncated,Wir haben {count} Dateien hinzugefügt. Füge die restlichen in deiner nächsten Nachricht hinzu.
 Feature.Build.Message.FinishedTitle,{TITLE} abgeschlossen
 Feature.Build.Message.FriendsLoadFailed,Freunde konnten nicht geladen werden. Bitte versuche es erneut.
+Feature.Build.Message.FtuxHintArtStyle,Wie soll es aussehen?
+Feature.Build.Message.FtuxHintCoreLoop,Was sollen die Spieler im Spiel tun?
+Feature.Build.Message.FtuxHintGenre,Welche Art von Spiel möchtest du erstellen?
 Feature.Build.Message.FtuxHintSend,"Füge weitere Details hinzu oder sende deine Idee ab, wenn du bereit bist."
+Feature.Build.Message.FtuxHintWorld,Wo soll das Spiel stattfinden?
 Feature.Build.Message.GameNotCreated,Dein Spiel wurde nicht erstellt. Bitte versuche es erneut.
 Feature.Build.Message.GamePublishFailed,Dein Spiel konnten nicht veröffentlicht werden. Bitte versuche es erneut.
 Feature.Build.Message.GameShared,Spiel wurde geteilt
@@ -3629,7 +3635,6 @@ Feature.Friends.Label.ConnectedOneYear,Seit 1 Jahr befreundet
 Feature.Friends.Label.ConnectionRequest,Freundschaftsanfrage
 Feature.Friends.Label.ContactsCaption,"Um dir und deinen Freunden zu helfen, euch gegenseitig auf Roblox zu finden, wird Roblox deine Kontakte regelmäßig synchronisieren und Benutzer speichern, mit denen es Übereinstimmungen gibt. Du kannst dies jederzeit in den Kontoeinstellungen ändern."
 Feature.Friends.Label.FewestInteractions,Wenigste Interaktionen
-Feature.Friends.Label.FindFriendsHintBody,"Verbinde dich mit Freunden, die du bereits kennst, oder schließe neue Freundschaften."
 Feature.Friends.Label.Followed,Gefolgt
 Feature.Friends.Label.Follower,Follower
 Feature.Friends.Label.Followers,
@@ -3718,6 +3723,8 @@ Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,{name} ist jetzt ein ver
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,Vertrauter Freund entfernt
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,Anfrage zum Hinzufügen als vertrauter Freund gesendet
 Feature.FriendsActivityFeed.Label.ViewRecentActivity,Kürzliche Aktivität anzeigen
+Feature.FriendsCalling.Label.SomethingWentWrong,
+Feature.FriendsCalling.Label.YourCallEnded,Dein Anruf wurde beendet
 Feature.FriendsMenu.Label.SelectedFriendsCount,{numerator}/{denominator} Freunde ausgewählt
 Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,{selectedCount} Freunde ausgewählt
 Feature.GameBadges.Label.Experience,
@@ -4396,6 +4403,7 @@ Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} steh
 Feature.PrivateServers.Description.AnyFriendCanJoin,Alle Freunde können jederzeit ohne Einladung mitmachen. Dies funktioniert genauso wie die Option “Freunde erlaubt” in deinen Servereinstellungen.
 Feature.PrivateServers.Description.FriendsAllowed,Jede Person auf deiner Freundschaftsliste kann ohne Einladung mitmachen
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Käufe von privaten Servern werden in Studio nicht unterstützt.
+Feature.PrivateServers.Description.PurchaseRenewalTerms,"Indem du auf ""{ctaText}"" klickst, stimmst du den {linkStart}Nutzungsbedingungen{linkEnd} zu. Dir wird jeden Monat automatisch eine Gebühr berechnet und du kannst jederzeit kündigen."
 Feature.PrivateServers.Description.VipServersNotSupported,Dieses Spiel unterstützt keine privaten Server.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Privaten Server konfigurieren
 Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,Möchtest du {player} zu deinem privaten Server hinzufügen?
@@ -4481,6 +4489,10 @@ Feature.Profile.Label.AgedUpDisplayNameFriendsCaption,"Dies ist der primäre öf
 Feature.Profile.Label.AgedUpDisplayNameModalCaption,Dein Name kann nur alle 7 Tage geändert werden.
 Feature.Profile.Label.AgedUpDisplayNameTooShort,Name muss mindestens 3 Zeichen lang sein.
 Feature.Profile.Label.Cancel,
+Feature.Profile.Label.CommunityFollowerCountPlural,{count} Follower
+Feature.Profile.Label.CommunityFollowerCountSingular,
+Feature.Profile.Label.CommunityMemberCountPlural,{count} Mitglieder
+Feature.Profile.Label.CommunityMemberCountSingular,{count} Mitglied
 Feature.Profile.Label.CustomName,Benutzerdefinierter Name
 Feature.Profile.Label.CustomizeName,Namen anpassen
 Feature.Profile.Label.CustomizeNamePlaceholder,
@@ -4925,7 +4937,6 @@ Feature.SocialShare.Label.Copied,Kopiert
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,"Link kopieren, um ihn mit Personen zu teilen, die du kennst"
 Feature.SocialShare.Label.ShareServerLink,Einladungslink teilen
 Feature.SocialShare.ShareWithPeopleYouKnow,"Mit Leuten teilen, die du kennst"
-Feature.SocialTab.Label.AddFriendHintBody,Mit Freunden macht Roblox extra Spaß!
 Feature.SocialTab.Label.CreateAndExploreGroups,Erstelle und entdecke Communitys
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,Zu Favoriten
@@ -5449,7 +5460,7 @@ InGame.ConnectionError.Action.Continue,
 InGame.ConnectionError.Action.JoinNewServer,Neuem Server beitreten
 InGame.ConnectionError.Action.JoinTheLine,Warteschlange beitreten
 InGame.ConnectionError.Action.Ok,
-InGame.ConnectionError.Action.Restart,Neu starten
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Action.ViewCollaborators,Mitwirkende anzeigen
 InGame.ConnectionError.AndroidAnticheatKick,Roblox hat fehlende oder beschädigte Dateien erkannt. Deinstalliere und installiere Roblox erneut aus einem offiziellen App-Store.
 InGame.ConnectionError.AndroidEmulatorKick,"Die Verwendung von Emulatoren ist für Konten ohne Bearbeitungszugriff auf Orte nicht erlaubt. Wenn du keinen Emulator verwendest, wende dich bitte mit diesem Fehlercode an den Support, um uns darüber zu informieren."

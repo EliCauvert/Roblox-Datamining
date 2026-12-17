@@ -30,7 +30,6 @@ local FriendsChatConversationTelemetryProvidersModule = require(script.Parent.Te
 local ExpChatPerfTracker = require(Parent.ChatUIPrimitives).Telemetry.ExpChatPerfTracker
 local FFlagFriendsChatConversationListFocusNav = require(Parent.SharedFlags).FFlagFriendsChatConversationListFocusNav
 local FFlagFriendsChatFocusInputOnConversationActivatedModule = require(script.Parent.Flags.FFlagFriendsChatFocusInputOnConversationActivated)
-local FFlagFriendsChatIxpScreenExposureModule = require(script.Parent.Flags.FFlagFriendsChatIxpScreenExposure)
 local FFlagFriendsChatIxpParallelScreenLayersModule = require(script.Parent.Flags.FFlagFriendsChatIxpParallelScreenLayers)
 local FStringFriendsChatLandingConversationRowsIxpLayerModule = require(script.Parent.Flags.FStringFriendsChatLandingConversationRowsIxpLayer)
 local FStringFriendsChatLandingConversationListIxpLayerModule = require(script.Parent.Flags.FStringFriendsChatLandingConversationListIxpLayer)
@@ -52,7 +51,7 @@ local List1 = if FFlagFriendsChatIxpParallelScreenLayersModule then {
 } else {}
 
 local function FriendsChatMainContent(p1)
-	-- upvalues: UseFriendsChatVisibilityTelemetryModule (copy), UseChatWindowSettingsModule (copy), ReactModule (copy), GetFriendsChatNavigationStoreModule (copy), GetFriendsChatRealtimeStoreModule (copy), FFlagFriendsChatConversationListFocusNav (copy), ReactFocusNavigationModule (copy), UsePartyChatReactiveFeatureRestrictionModule (copy), ExpChatPerfTracker (copy), FriendsChatTabNameModule (copy), SignalsReactModule (copy), FFlagFriendsChatIxpScreenExposureModule (copy), Exposure1 (copy), Exposure (copy), FFlagFriendsChatIxpParallelScreenLayersModule (copy), List1 (copy), List (copy), Players (copy), Localization (copy), LocalizationService (copy), FFlagFriendsChatFocusInputOnConversationActivatedModule (copy), ChatSessionRefCountModule (copy), InExperienceAppChatModalModule (copy), EnumScreensModule (copy), SocialCommonModule (copy), FriendsChatLandingTelemetryProvidersModule (copy), ConversationListModule (copy), FriendsChatConversationTelemetryProvidersModule (copy), FriendsChatConversationWindowModule (copy), LocalizationProvider (copy), FoundationModule (copy)
+	-- upvalues: UseFriendsChatVisibilityTelemetryModule (copy), UseChatWindowSettingsModule (copy), ReactModule (copy), GetFriendsChatNavigationStoreModule (copy), GetFriendsChatRealtimeStoreModule (copy), FFlagFriendsChatConversationListFocusNav (copy), ReactFocusNavigationModule (copy), UsePartyChatReactiveFeatureRestrictionModule (copy), ExpChatPerfTracker (copy), FriendsChatTabNameModule (copy), SignalsReactModule (copy), Exposure1 (copy), Exposure (copy), FFlagFriendsChatIxpParallelScreenLayersModule (copy), List1 (copy), List (copy), Players (copy), Localization (copy), LocalizationService (copy), FFlagFriendsChatFocusInputOnConversationActivatedModule (copy), ChatSessionRefCountModule (copy), InExperienceAppChatModalModule (copy), EnumScreensModule (copy), SocialCommonModule (copy), FriendsChatLandingTelemetryProvidersModule (copy), ConversationListModule (copy), FriendsChatConversationTelemetryProvidersModule (copy), FriendsChatConversationWindowModule (copy), LocalizationProvider (copy), FoundationModule (copy)
 	UseFriendsChatVisibilityTelemetryModule()
 	local UseChatWindowSettingsModuleResult = UseChatWindowSettingsModule()
 	local UseMemoResult = ReactModule.useMemo(function()
@@ -84,20 +83,17 @@ local function FriendsChatMainContent(p1)
 		ExpChatPerfTracker.finish(ExpChatPerfTracker.Events.ChatWindowTabSwitchTTI, { tabId = FriendsChatTabNameModule }, { tabName = FriendsChatTabNameModule })
 	end, {})
 	local UseSignalStateResult = SignalsReactModule.useSignalState(FriendsChatNavigationStoreModule.getEffectiveConversationId)
+	local HasUseSignalStateResult = UseSignalStateResult ~= nil
+	local UseRefResult = ReactModule.useRef(nil)
 	
-	if FFlagFriendsChatIxpScreenExposureModule then
-		local HasUseSignalStateResult = UseSignalStateResult ~= nil
-		local UseRefResult = ReactModule.useRef(nil)
+	if UseRefResult.current ~= HasUseSignalStateResult then
+		UseRefResult.current = HasUseSignalStateResult
+		pcall(if HasUseSignalStateResult then Exposure1 else Exposure)
 		
-		if UseRefResult.current ~= HasUseSignalStateResult then
-			UseRefResult.current = HasUseSignalStateResult
-			pcall(if HasUseSignalStateResult then Exposure1 else Exposure)
-			
-			if FFlagFriendsChatIxpParallelScreenLayersModule then
-				local List2 = if HasUseSignalStateResult then List1 else List
-				for _, value in List2 do
-					pcall(value)
-				end
+		if FFlagFriendsChatIxpParallelScreenLayersModule then
+			local List2 = if HasUseSignalStateResult then List1 else List
+			for _, value in List2 do
+				pcall(value)
 			end
 		end
 	end

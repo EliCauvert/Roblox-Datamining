@@ -8,23 +8,19 @@ local CryoModule = require(Parent.Cryo)
 local ReadingMessagesIsEnabledModule = require(script.Parent.Utils.readingMessagesIsEnabled)
 local ChatConversationContainerModule = require(script.Parent.ChatConversationContainer)
 local LoggerModule = require(script.Parent.Logger)
-local FFlagAppChatMomentShareCardNavigation = require(Parent.SharedFlags).FFlagAppChatMomentShareCardNavigation
-local FFlagAppChatResolveShareLinkV2Module = require(AppChat.Flags.FFlagAppChatResolveShareLinkV2)
 local FFlagAppChatIxpScreenExposureModule = require(AppChat.Flags.FFlagAppChatIxpScreenExposure)
-local FFlagAppChatIxpParallelScreenLayersModule = require(AppChat.Flags.FFlagAppChatIxpParallelScreenLayers)
 local FStringAppChatConversationComposerIxpLayerModule = require(AppChat.Flags.FStringAppChatConversationComposerIxpLayer)
 local FStringAppChatConversationPerformanceIxpLayerModule = require(AppChat.Flags.FStringAppChatConversationPerformanceIxpLayer)
 local FStringAppChatConversationMessagesIxpLayerModule = require(AppChat.Flags.FStringAppChatConversationMessagesIxpLayer)
 local IXPNavigationUtilsModule = require(AppChat.Utils.IXPNavigationUtils)
 local GetTopBarStoreModule = require(AppChat.Stores.GetTopBarStore)
-local FFlagAppChatFixBackButtonOnRotationModule = require(AppChat.Flags.FFlagAppChatFixBackButtonOnRotation)
 local CanPopParentStackModule = require(AppChat.Utils.canPopParentStack)
 
 local function _(p1)
-	-- upvalues: FFlagAppChatFixBackButtonOnRotationModule (copy), CanPopParentStackModule (copy)
+	-- upvalues: CanPopParentStackModule (copy)
 	local WideModeScreenProps = p1.getScreenProps("wideMode", false)
 	
-	if FFlagAppChatFixBackButtonOnRotationModule and CanPopParentStackModule(p1) then
+	if CanPopParentStackModule(p1) then
 		return true, false
 	else
 		return not WideModeScreenProps, WideModeScreenProps
@@ -35,34 +31,34 @@ local ChatConversationScreen = RoactModule.PureComponent:extend("ChatConversatio
 ChatConversationScreen.defaultProps = { navigation = nil }
 
 function ChatConversationScreen.navigationOptions(p1)
-	-- upvalues: FFlagAppChatFixBackButtonOnRotationModule (copy), CanPopParentStackModule (copy)
+	-- upvalues: CanPopParentStackModule (copy)
 	local Navigation = p1.navigation
 	local WideModeScreenProps = Navigation.getScreenProps("wideMode", false)
+	local BackButtonEnabled = nil
 	local IsRoot = nil
-	local NoWideModeScreenProps = nil
 	
-	if FFlagAppChatFixBackButtonOnRotationModule and CanPopParentStackModule(Navigation) then
-		NoWideModeScreenProps = true
+	if CanPopParentStackModule(Navigation) then
+		BackButtonEnabled = true
 		IsRoot = false
 	else
-		NoWideModeScreenProps = not WideModeScreenProps
+		BackButtonEnabled = not WideModeScreenProps
 		IsRoot = WideModeScreenProps
 	end
 	return {
 		tabBarVisible = false,
 		lockIconEnabled = true,
 		absorbInput = false,
-		backButtonEnabled = NoWideModeScreenProps,
+		backButtonEnabled = BackButtonEnabled,
 		isRoot = IsRoot
 	}
 end
 
 function ChatConversationScreen.init(p1)
-	-- upvalues: FFlagAppChatIxpScreenExposureModule (copy), IXPNavigationUtilsModule (copy), FFlagAppChatIxpParallelScreenLayersModule (copy), FStringAppChatConversationComposerIxpLayerModule (copy), FStringAppChatConversationPerformanceIxpLayerModule (copy), FStringAppChatConversationMessagesIxpLayerModule (copy), RoactModule (copy), LoggerModule (copy), EnumScreensModule (copy), FFlagAppChatFixBackButtonOnRotationModule (copy), CanPopParentStackModule (copy), GetTopBarStoreModule (copy), CryoModule (copy), ReadingMessagesIsEnabledModule (copy)
+	-- upvalues: FFlagAppChatIxpScreenExposureModule (copy), IXPNavigationUtilsModule (copy), FStringAppChatConversationComposerIxpLayerModule (copy), FStringAppChatConversationPerformanceIxpLayerModule (copy), FStringAppChatConversationMessagesIxpLayerModule (copy), RoactModule (copy), LoggerModule (copy), EnumScreensModule (copy), CanPopParentStackModule (copy), GetTopBarStoreModule (copy), CryoModule (copy), ReadingMessagesIsEnabledModule (copy)
 	p1.ixpSubscription = if FFlagAppChatIxpScreenExposureModule then IXPNavigationUtilsModule.registerExposureOnFocus(p1.props.navigation, "Party.ConversationPage") else nil
-	p1.composerIxpSubscription = if FFlagAppChatIxpScreenExposureModule and FFlagAppChatIxpParallelScreenLayersModule then IXPNavigationUtilsModule.registerExposureOnFocus(p1.props.navigation, FStringAppChatConversationComposerIxpLayerModule) else nil
-	p1.performanceIxpSubscription = if FFlagAppChatIxpScreenExposureModule and FFlagAppChatIxpParallelScreenLayersModule then IXPNavigationUtilsModule.registerExposureOnFocus(p1.props.navigation, FStringAppChatConversationPerformanceIxpLayerModule) else nil
-	p1.messagesIxpSubscription = if FFlagAppChatIxpScreenExposureModule and FFlagAppChatIxpParallelScreenLayersModule then IXPNavigationUtilsModule.registerExposureOnFocus(p1.props.navigation, FStringAppChatConversationMessagesIxpLayerModule) else nil
+	p1.composerIxpSubscription = if FFlagAppChatIxpScreenExposureModule then IXPNavigationUtilsModule.registerExposureOnFocus(p1.props.navigation, FStringAppChatConversationComposerIxpLayerModule) else nil
+	p1.performanceIxpSubscription = if FFlagAppChatIxpScreenExposureModule then IXPNavigationUtilsModule.registerExposureOnFocus(p1.props.navigation, FStringAppChatConversationPerformanceIxpLayerModule) else nil
+	p1.messagesIxpSubscription = if FFlagAppChatIxpScreenExposureModule then IXPNavigationUtilsModule.registerExposureOnFocus(p1.props.navigation, FStringAppChatConversationMessagesIxpLayerModule) else nil
 	p1.toastProps = nil
 	p1.inputBoxRef = RoactModule.createRef()
 	p1.lastHeaderText = nil
@@ -91,45 +87,45 @@ function ChatConversationScreen.init(p1)
 	
 	local WideModeScreenProps = Navigation.getScreenProps("wideMode", false)
 	local WideModeScreenProps1 = Navigation.getScreenProps("wideMode", false)
-	local NoWideModeScreenProps1 = nil
+	local BackButtonEnabled = nil
 	local IsRoot = nil
 	
-	if FFlagAppChatFixBackButtonOnRotationModule and CanPopParentStackModule(Navigation) then
-		NoWideModeScreenProps1 = true
+	if CanPopParentStackModule(Navigation) then
+		BackButtonEnabled = true
 		IsRoot = false
 	else
-		NoWideModeScreenProps1 = not WideModeScreenProps1
+		BackButtonEnabled = not WideModeScreenProps1
 		IsRoot = WideModeScreenProps1
 	end
 	GetTopBarStoreModule(false).setScreenTopBar(EnumScreensModule.ChatConversation, {
 		navigateToChatDetails = p1.navigateToChatDetails,
 		conversationId = ConversationIdParam,
-		backButtonEnabled = NoWideModeScreenProps1,
+		backButtonEnabled = BackButtonEnabled,
 		isRoot = IsRoot,
 		leftPaddingOverride = if WideModeScreenProps then Navigation.getScreenProps("appChatInnerPadding", 12) else Navigation.getScreenProps("appChatOuterPadding", 12),
 		rightPaddingOverride = Navigation.getScreenProps("appChatOuterPadding", 12)
 	})
 	
 	function p1.writeScreenTopBar()
-		-- upvalues: p1 (copy), FFlagAppChatFixBackButtonOnRotationModule (upval), CanPopParentStackModule (upval), GetTopBarStoreModule (upval), EnumScreensModule (upval)
+		-- upvalues: p1 (copy), CanPopParentStackModule (upval), GetTopBarStoreModule (upval), EnumScreensModule (upval)
 		local ConversationIdParam = if p1.props.navigation.getParam then p1.props.navigation.getParam("conversationId", nil) else nil
 		local WideModeScreenProps = p1.props.navigation.getScreenProps("wideMode", false)
 		local Navigation = p1.props.navigation
 		local WideModeScreenProps1 = Navigation.getScreenProps("wideMode", false)
-		local NoWideModeScreenProps1 = nil
+		local BackButtonEnabled = nil
 		local IsRoot = nil
 		
-		if FFlagAppChatFixBackButtonOnRotationModule and CanPopParentStackModule(Navigation) then
-			NoWideModeScreenProps1 = true
+		if CanPopParentStackModule(Navigation) then
+			BackButtonEnabled = true
 			IsRoot = false
 		else
-			NoWideModeScreenProps1 = not WideModeScreenProps1
+			BackButtonEnabled = not WideModeScreenProps1
 			IsRoot = WideModeScreenProps1
 		end
 		local config = {
 			navigateToChatDetails = p1.navigateToChatDetails,
 			conversationId = ConversationIdParam,
-			backButtonEnabled = NoWideModeScreenProps1,
+			backButtonEnabled = BackButtonEnabled,
 			isRoot = IsRoot,
 			leftPaddingOverride = if WideModeScreenProps then p1.props.navigation.getScreenProps("appChatInnerPadding", 12) else p1.props.navigation.getScreenProps("appChatOuterPadding", 12),
 			rightPaddingOverride = p1.props.navigation.getScreenProps("appChatOuterPadding", 12)
@@ -308,7 +304,7 @@ function ChatConversationScreen.didUpdate(p1, p2)
 end
 
 function ChatConversationScreen.render(p1)
-	-- upvalues: ArgCheckModule (copy), FFlagAppChatResolveShareLinkV2Module (copy), FFlagAppChatMomentShareCardNavigation (copy), RoactModule (copy), RoactNavigationModule (copy), ChatConversationContainerModule (copy)
+	-- upvalues: ArgCheckModule (copy), RoactModule (copy), RoactNavigationModule (copy), ChatConversationContainerModule (copy)
 	local NavigationInChatConversationScreen = ArgCheckModule.isNotNil(p1.props.navigation, "navigation in ChatConversationScreen")
 	local ConversationIdParam = NavigationInChatConversationScreen.getParam("conversationId", nil)
 	
@@ -317,7 +313,7 @@ function ChatConversationScreen.render(p1)
 			topBarHeight = NavigationInChatConversationScreen.getScreenProps("topBarHeight", 0),
 			wideMode = NavigationInChatConversationScreen.getScreenProps("wideMode", false),
 			openGameDetailsPage = p1.openGameDetailsPage,
-			openMomentsDeepLink = if FFlagAppChatResolveShareLinkV2Module and FFlagAppChatMomentShareCardNavigation then p1.getOpenMomentsImmersive() else nil,
+			openMomentsDeepLink = p1.getOpenMomentsImmersive(),
 			getReadingMessagesIsEnabled = p1.getReadingMessagesIsEnabled,
 			conversationId = ConversationIdParam and tostring(ConversationIdParam) or nil,
 			inputBoxRef = p1.inputBoxRef,

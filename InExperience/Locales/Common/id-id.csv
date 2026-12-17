@@ -2110,6 +2110,7 @@ Feature.Avatar.Title.SelectSet,Pilih set
 Feature.Avatar.Title.SingleDeleteOutfit,"Hapus ""{outfitName}""?"
 Feature.Avatar.Title.TrendingItemWidget,Item sedang Tren
 Feature.Avatar.Title.TrendingLooksWidget,Gaya yang Sedang Tren
+Feature.Avatar.Title.TrendingSearchWidget,Nuansa Minggu Ini
 Feature.Avatar.Title.UnsavedChanges,Perubahan Tidak Tersimpan
 Feature.Avatar.Title.UpdateMakeupLook,Update tampilan ini?
 Feature.Avatar.Title.YourTryOns,Item yang Kamu Coba
@@ -3703,7 +3704,6 @@ Feature.Friends.Label.ConnectedOneYear,Berteman selama 1 tahun
 Feature.Friends.Label.ConnectionRequest,Permintaan pertemanan
 Feature.Friends.Label.ContactsCaption,"Untuk membantu kamu dan temanmu bertemu satu sama lain di Roblox, Roblox akan secara berkala menyinkronkan kontakmu dan menyimpan pengguna yang juga merupakan kontakmu. Kamu dapat mengubah ini kapan saja di pengaturan akun."
 Feature.Friends.Label.FewestInteractions,Interaksi Paling Jarang
-Feature.Friends.Label.FindFriendsHintBody,Terhubung dengan teman kamu atau berteman dengan orang baru di Roblox.
 Feature.Friends.Label.Followed,Diikuti
 Feature.Friends.Label.Follower,Pengikut
 Feature.Friends.Label.Followers,
@@ -5002,7 +5002,6 @@ Feature.SocialShare.Label.Copied,Disalin
 Feature.SocialShare.Label.CopyLinkToShareWithPeople,Salin link untuk dibagikan kepada orang yang kamu kenal
 Feature.SocialShare.Label.ShareServerLink,Bagikan Tautan Undangan
 Feature.SocialShare.ShareWithPeopleYouKnow,Bagikan kepada orang yang kamu kenal
-Feature.SocialTab.Label.AddFriendHintBody,Teman bikin Roblox jadi seru!
 Feature.SocialTab.Label.CreateAndExploreGroups,Buat dan jelajahi komunitas
 Feature.SocialTab.Label.Groups,
 Feature.SongDetails.Action.Favorite,Favoritkan

@@ -1,4 +1,5 @@
-﻿local GuiService = game:GetService("GuiService")
+﻿local CoreGui = game:GetService("CoreGui")
+local GuiService = game:GetService("GuiService")
 local CorePackages = game:GetService("CorePackages")
 local UserGameSettings = UserSettings():GetService("UserGameSettings")
 local OnScreenProfilerEnabledPropertyChangedSignal = UserGameSettings:GetPropertyChangedSignal("OnScreenProfilerEnabled")
@@ -13,7 +14,9 @@ local NormalizeFontFaceFunction = FoundationModule.Utility.normalizeFontFace
 local FFlagCoreUiMigrateUIBloxToFoundation = require(CorePackages.Workspace.Packages.SharedFlags).FFlagCoreUiMigrateUIBloxToFoundation
 local WithCursorMigration = if FFlagCoreUiMigrateUIBloxToFoundation then FoundationModule.UNSTABLE.withCursorMigration else UIBlox.App.SelectionImage.withSelectionCursorProvider
 local CursorType = if FFlagCoreUiMigrateUIBloxToFoundation then FoundationModule.Enums.CursorType else UIBlox.App.SelectionImage.CursorKind
-local DevConsoleMasterModule = require(game:GetService("CoreGui").RobloxGui.Modules.DevConsoleMaster)
+local FFlagDevConsoleLoadOnFirstUseModule = require(CoreGui.RobloxGui.Modules.Flags.FFlagDevConsoleLoadOnFirstUse)
+local DevConsoleMasterModule = if FFlagDevConsoleLoadOnFirstUseModule then nil else require(CoreGui.RobloxGui.Modules.DevConsoleMaster)
+local DevConsoleLauncherModule = if FFlagDevConsoleLoadOnFirstUseModule then require(CoreGui.RobloxGui.Modules.DevConsole.DevConsoleLauncher) else nil
 local Parent = script.Parent.Parent.Parent
 local DividerModule = require(Parent.Components.Divider)
 local ExternalEventConnectionModule = require(Parent.Utility.ExternalEventConnection)
@@ -55,7 +58,7 @@ if not GetFFlagIGMGamepadSelectionHistoryModule() then
 	end
 end
 function AdvancedPage.renderWithSelectionCursor(p1, Callback)
-	-- upvalues: WithFoundationOrUIBloxStyleFunction (copy), Roact (copy), PageModule (copy), GetFFlagIGMGamepadSelectionHistoryModule (copy), FocusHandlerModule (copy), ConstantsModule (copy), GuiService (copy), CategoryHeaderModule (copy), ToggleEntryModule (copy), UserGameSettings (copy), SendAnalyticsModule (copy), WithLocalizationModule (copy), NormalizeFontFaceFunction (copy), CursorType (copy), DevConsoleMasterModule (copy), DividerModule (copy), VersionReporterModule (copy), ExternalEventConnectionModule (copy), OnScreenProfilerEnabledPropertyChangedSignal (copy)
+	-- upvalues: WithFoundationOrUIBloxStyleFunction (copy), Roact (copy), PageModule (copy), GetFFlagIGMGamepadSelectionHistoryModule (copy), FocusHandlerModule (copy), ConstantsModule (copy), GuiService (copy), CategoryHeaderModule (copy), ToggleEntryModule (copy), UserGameSettings (copy), SendAnalyticsModule (copy), WithLocalizationModule (copy), NormalizeFontFaceFunction (copy), CursorType (copy), FFlagDevConsoleLoadOnFirstUseModule (copy), DevConsoleLauncherModule (copy), DevConsoleMasterModule (copy), DividerModule (copy), VersionReporterModule (copy), ExternalEventConnectionModule (copy), OnScreenProfilerEnabledPropertyChangedSignal (copy)
 	return WithFoundationOrUIBloxStyleFunction(function(Tokens)
 		return {
 			Tokens = Tokens,
@@ -74,7 +77,7 @@ function AdvancedPage.renderWithSelectionCursor(p1, Callback)
 			}
 		}
 	end, function(p2)
-		-- upvalues: Roact (upval), PageModule (upval), p1 (copy), GetFFlagIGMGamepadSelectionHistoryModule (upval), FocusHandlerModule (upval), ConstantsModule (upval), GuiService (upval), CategoryHeaderModule (upval), ToggleEntryModule (upval), UserGameSettings (upval), SendAnalyticsModule (upval), WithLocalizationModule (upval), NormalizeFontFaceFunction (upval), Callback (copy), CursorType (upval), DevConsoleMasterModule (upval), DividerModule (upval), VersionReporterModule (upval), ExternalEventConnectionModule (upval), OnScreenProfilerEnabledPropertyChangedSignal (upval)
+		-- upvalues: Roact (upval), PageModule (upval), p1 (copy), GetFFlagIGMGamepadSelectionHistoryModule (upval), FocusHandlerModule (upval), ConstantsModule (upval), GuiService (upval), CategoryHeaderModule (upval), ToggleEntryModule (upval), UserGameSettings (upval), SendAnalyticsModule (upval), WithLocalizationModule (upval), NormalizeFontFaceFunction (upval), Callback (copy), CursorType (upval), FFlagDevConsoleLoadOnFirstUseModule (upval), DevConsoleLauncherModule (upval), DevConsoleMasterModule (upval), DividerModule (upval), VersionReporterModule (upval), ExternalEventConnectionModule (upval), OnScreenProfilerEnabledPropertyChangedSignal (upval)
 		return Roact.createElement(PageModule, {
 			zIndex = 2,
 			pageTitle = p1.props.pageTitle,
@@ -124,7 +127,7 @@ function AdvancedPage.renderWithSelectionCursor(p1, Callback)
 			DeveloperConsole = WithLocalizationModule({
 				text = "CoreScripts.InGameMenu.GameSettings.DeveloperConsole"
 			})(function(p3)
-				-- upvalues: Roact (upval), p2 (copy), NormalizeFontFaceFunction (upval), Callback (upval), CursorType (upval), DevConsoleMasterModule (upval), p1 (upval)
+				-- upvalues: Roact (upval), p2 (copy), NormalizeFontFaceFunction (upval), Callback (upval), CursorType (upval), FFlagDevConsoleLoadOnFirstUseModule (upval), DevConsoleLauncherModule (upval), DevConsoleMasterModule (upval), p1 (upval)
 				return Roact.createElement("TextButton", {
 					BackgroundTransparency = 1,
 					Size = UDim2.new(1, 0, 0, 54),
@@ -136,8 +139,12 @@ function AdvancedPage.renderWithSelectionCursor(p1, Callback)
 					LayoutOrder = 4,
 					SelectionImageObject = Callback(CursorType.Square),
 					[Roact.Event.Activated] = function()
-						-- upvalues: DevConsoleMasterModule (upval), p1 (upval)
-						DevConsoleMasterModule:SetVisibility(true)
+						-- upvalues: FFlagDevConsoleLoadOnFirstUseModule (upval), DevConsoleLauncherModule (upval), DevConsoleMasterModule (upval), p1 (upval)
+						if FFlagDevConsoleLoadOnFirstUseModule then
+							DevConsoleLauncherModule:SetVisibility(true)
+						else
+							DevConsoleMasterModule:SetVisibility(true)
+						end
 						p1.props.closeMenu()
 					end
 				}, {

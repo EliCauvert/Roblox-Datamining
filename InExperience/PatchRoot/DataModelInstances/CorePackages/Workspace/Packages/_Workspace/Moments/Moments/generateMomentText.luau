@@ -1,11 +1,8 @@
-﻿local Moments = script:FindFirstAncestor("Moments")
-local Parent = Moments.Parent
+﻿local Parent = script:FindFirstAncestor("Moments").Parent
+local SharedFlagsModule = require(Parent.SharedFlags)
 local PromiseModule = require(Parent.Promise)
-local MomentsCommonModule = require(Parent.MomentsCommon)
 local IsStudioModule = require(Parent.MomentsCommon.isStudio)
-local GetFFlagEnableMomentTextGenerationFunction = MomentsCommonModule.Flags.GetFFlagEnableMomentTextGeneration
-local GetFFlagMomentTextGenerationDisableCacheModule = require(Moments.Flags.GetFFlagMomentTextGenerationDisableCache)
-local FFlagMomentTextGenerationFilteredSignal = MomentsCommonModule.Flags.FFlagMomentTextGenerationFilteredSignal
+local FFlagMomentTextGenerationFilteredSignal = SharedFlagsModule.FFlagMomentTextGenerationFilteredSignal
 local NewResults = {}
 
 local function log(Template: string, ...)
@@ -48,13 +45,13 @@ local _ = function(p1)
 end
 
 local function runGeneration(Capture, ToneName, Tone, p1)
-	-- upvalues: PromiseModule (copy), log (copy), IsStudioModule (copy), FFlagMomentTextGenerationFilteredSignal (copy), GetFFlagEnableMomentTextGenerationFunction (copy)
+	-- upvalues: PromiseModule (copy), log (copy), IsStudioModule (copy), FFlagMomentTextGenerationFilteredSignal (copy), SharedFlagsModule (copy)
 	local CaptureService = p1.captureService or game:GetService("CaptureService")
 	local PollIntervalSeconds = p1.pollIntervalSeconds or 1
 	local MaxPollAttempts = p1.maxPollAttempts or 30
 	
 	return PromiseModule.new(function(Callback1, _, Callback: (any) -> ())
-		-- upvalues: Tone (copy), CaptureService (copy), Capture (copy), log (upval), ToneName (copy), IsStudioModule (upval), MaxPollAttempts (copy), PollIntervalSeconds (copy), FFlagMomentTextGenerationFilteredSignal (upval), GetFFlagEnableMomentTextGenerationFunction (upval)
+		-- upvalues: Tone (copy), CaptureService (copy), Capture (copy), log (upval), ToneName (copy), IsStudioModule (upval), MaxPollAttempts (copy), PollIntervalSeconds (copy), FFlagMomentTextGenerationFilteredSignal (upval), SharedFlagsModule (upval)
 		local SpawnedThread = task.spawn(function()
 			-- upvalues: Tone (upval), CaptureService (upval), Capture (upval), log (upval), ToneName (upval), IsStudioModule (upval), Callback1 (copy), MaxPollAttempts (upval), PollIntervalSeconds (upval), FFlagMomentTextGenerationFilteredSignal (upval)
 			local Success, Result, Result3 = pcall(function()
@@ -140,7 +137,7 @@ local function runGeneration(Capture, ToneName, Tone, p1)
 			end
 		end)
 		
-		if GetFFlagEnableMomentTextGenerationFunction() then
+		if SharedFlagsModule.FFlagEnableMomentTextGeneration then
 			Callback(function()
 				-- upvalues: log (upval), ToneName (upval), SpawnedThread (copy)
 				log("generation cancelled for %s", ToneName)
@@ -151,7 +148,7 @@ local function runGeneration(Capture, ToneName, Tone, p1)
 end
 
 return function(Capture, Tone, p2)
-	-- upvalues: IsStudioModule (copy), PromiseModule (copy), captureKey (copy), GetFFlagMomentTextGenerationDisableCacheModule (copy), runGeneration (copy), NewResults (copy), log (copy), FFlagMomentTextGenerationFilteredSignal (copy), GetFFlagEnableMomentTextGenerationFunction (copy)
+	-- upvalues: IsStudioModule (copy), PromiseModule (copy), captureKey (copy), SharedFlagsModule (copy), runGeneration (copy), NewResults (copy), log (copy), FFlagMomentTextGenerationFilteredSignal (copy)
 	local P9 = p2 or {}
 	
 	if not (P9.isEngineEnabled or function()
@@ -168,7 +165,7 @@ return function(Capture, Tone, p2)
 	if Tone ~= nil and Tone ~= "" then
 		CaptureKeyResult = `{CaptureKeyResult}|tone:{Tone}`
 	end
-	if GetFFlagMomentTextGenerationDisableCacheModule() then
+	if SharedFlagsModule.FFlagMomentTextGenerationDisableCache then
 		return runGeneration(Capture, CaptureKeyResult, Tone, P9)
 	end
 	if NewResults[CaptureKeyResult] ~= nil then
@@ -179,7 +176,7 @@ return function(Capture, Tone, p2)
 	local PollIntervalSeconds = P9.pollIntervalSeconds or 1
 	local MaxPollAttempts = P9.maxPollAttempts or 30
 	local NewPromise = PromiseModule.new(function(Callback1, _, Callback: (any) -> ())
-		-- upvalues: Tone (copy), CaptureService (copy), Capture (copy), log (upval), ToneName (copy), IsStudioModule (upval), MaxPollAttempts (copy), PollIntervalSeconds (copy), FFlagMomentTextGenerationFilteredSignal (upval), GetFFlagEnableMomentTextGenerationFunction (upval)
+		-- upvalues: Tone (copy), CaptureService (copy), Capture (copy), log (upval), ToneName (copy), IsStudioModule (upval), MaxPollAttempts (copy), PollIntervalSeconds (copy), FFlagMomentTextGenerationFilteredSignal (upval), SharedFlagsModule (upval)
 		local SpawnedThread = task.spawn(function()
 			-- upvalues: Tone (upval), CaptureService (upval), Capture (upval), log (upval), ToneName (upval), IsStudioModule (upval), Callback1 (copy), MaxPollAttempts (upval), PollIntervalSeconds (upval), FFlagMomentTextGenerationFilteredSignal (upval)
 			local Success, Result, Result3 = pcall(function()
@@ -265,7 +262,7 @@ return function(Capture, Tone, p2)
 			end
 		end)
 		
-		if GetFFlagEnableMomentTextGenerationFunction() then
+		if SharedFlagsModule.FFlagEnableMomentTextGeneration then
 			Callback(function()
 				-- upvalues: log (upval), ToneName (upval), SpawnedThread (copy)
 				log("generation cancelled for %s", ToneName)
@@ -284,7 +281,7 @@ return function(Capture, Tone, p2)
 		NewResults[CaptureKeyResult] = nil
 	end)
 	
-	if GetFFlagEnableMomentTextGenerationFunction() then
+	if SharedFlagsModule.FFlagEnableMomentTextGeneration then
 		NewPromise:finally(function(Cancelled)
 			-- upvalues: PromiseModule (upval), NewResults (upval), CaptureKeyResult (ref)
 			if Cancelled == PromiseModule.Status.Cancelled then

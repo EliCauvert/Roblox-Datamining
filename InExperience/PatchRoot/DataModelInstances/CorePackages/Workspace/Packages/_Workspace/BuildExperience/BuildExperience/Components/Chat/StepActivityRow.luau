@@ -5,11 +5,11 @@ local MarkdownModule = require(Parent.Markdown)
 local ReactModule = require(Parent.React)
 local ChatScrollAnchorContextModule = require(BuildExperience.Chat.ChatScrollAnchorContext)
 local FFlagBuildExperienceStepBodyMediumTextModule = require(BuildExperience.Flags.FFlagBuildExperienceStepBodyMediumText)
+local FFlagBuildExperienceStepChevronSizeModule = require(BuildExperience.Flags.FFlagBuildExperienceStepChevronSize)
 local FFlagBuildExperienceStepTextAnimationModule = require(BuildExperience.Flags.FFlagBuildExperienceStepTextAnimation)
 local FFlagBuildExperienceTurnWorkTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceTurnWorkTelemetry)
 local TurnWorkTelemetryContextModule = require(BuildExperience.Chat.TurnWorkTelemetryContext)
 local FFlagBuildExperienceChatAccordionScrollAnchorModule = require(BuildExperience.Flags.FFlagBuildExperienceChatAccordionScrollAnchor)
-local FFlagBuildExperienceChatPerfOptModule = require(BuildExperience.Flags.FFlagBuildExperienceChatPerfOpt)
 local HeightRevealModule = if FFlagBuildExperienceStepTextAnimationModule then require(script.Parent.HeightReveal) else nil
 local EscapeRichTextModule = require(BuildExperience.utils.escapeRichText)
 local GetMarkdownRendererPropsModule = require(BuildExperience.utils.getMarkdownRendererProps)
@@ -90,8 +90,8 @@ local function createBody(p1, p2)
 	})
 end
 
-local function StepActivityRow(Frame)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), getBodyText (copy), GetMarkdownRendererPropsModule (copy), FFlagBuildExperienceChatPerfOptModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule (copy), TurnWorkTelemetryContextModule (copy), EscapeRichTextModule (copy), FFlagBuildExperienceStepTextAnimationModule (copy), createBody (copy), View (copy), StateLayerAffordance (copy), Icon (copy), IconName (copy), IconSize (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), Text (copy), HeightRevealModule (copy)
+return function(Frame)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), getBodyText (copy), GetMarkdownRendererPropsModule (copy), FFlagBuildExperienceChatAccordionScrollAnchorModule (copy), ChatScrollAnchorContextModule (copy), FFlagBuildExperienceTurnWorkTelemetryModule (copy), TurnWorkTelemetryContextModule (copy), EscapeRichTextModule (copy), FFlagBuildExperienceStepTextAnimationModule (copy), createBody (copy), View (copy), StateLayerAffordance (copy), Icon (copy), IconName (copy), IconSize (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), Text (copy), FFlagBuildExperienceStepChevronSizeModule (copy), HeightRevealModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseBindingResult = ReactModule.useBinding(0)
 	local Size500 = UseTokensResult.Size.Size_500
@@ -106,8 +106,6 @@ local function StepActivityRow(Frame)
 	end, { UseTokensResult })
 	local IsIsExpanded = Frame.isExpanded == true
 	local OnToggleFunction = Frame.onToggle
-	local RowId = if FFlagBuildExperienceChatPerfOptModule then Frame.rowId else nil
-	local OnToggleRow = if FFlagBuildExperienceChatPerfOptModule then Frame.onToggleRow else nil
 	local UseRefResult = if FFlagBuildExperienceChatAccordionScrollAnchorModule then ReactModule.useRef(nil) else nil
 	local UseContextResult = if FFlagBuildExperienceChatAccordionScrollAnchorModule then ReactModule.useContext(ChatScrollAnchorContextModule) else nil
 	local UseContextResult1 = if FFlagBuildExperienceTurnWorkTelemetryModule then ReactModule.useContext(TurnWorkTelemetryContextModule) else nil
@@ -132,25 +130,17 @@ local function StepActivityRow(Frame)
 		end, { UseContextResult1, HasBodyText1 })
 	end
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: FFlagBuildExperienceChatAccordionScrollAnchorModule (upval), UseContextResult (copy), UseRefResult (copy), UseContextResult1 (copy), Index (copy), IsIsExpanded (copy), FFlagBuildExperienceChatPerfOptModule (upval), OnToggleRow (copy), RowId (copy), OnToggleFunction (copy)
+		-- upvalues: FFlagBuildExperienceChatAccordionScrollAnchorModule (upval), UseContextResult (copy), UseRefResult (copy), UseContextResult1 (copy), Index (copy), IsIsExpanded (copy), OnToggleFunction (copy)
 		if FFlagBuildExperienceChatAccordionScrollAnchorModule and UseContextResult ~= nil and UseRefResult ~= nil then
 			UseContextResult(UseRefResult.current)
 		end
 		if UseContextResult1 ~= nil then
 			UseContextResult1.recordStepToggle(Index, not IsIsExpanded)
 		end
-		if FFlagBuildExperienceChatPerfOptModule and OnToggleRow ~= nil and RowId ~= nil then
-			OnToggleRow(RowId, not IsIsExpanded)
-			
-			return
-		end
 		if OnToggleFunction ~= nil then
 			OnToggleFunction()
 		end
-	end, if FFlagBuildExperienceChatPerfOptModule then {
-		UseContextResult, OnToggleFunction, OnToggleRow, RowId, UseContextResult1,
-		Index, IsIsExpanded
-	} elseif FFlagBuildExperienceTurnWorkTelemetryModule then {
+	end, if FFlagBuildExperienceTurnWorkTelemetryModule then {
 		UseContextResult,
 		OnToggleFunction,
 		UseContextResult1,
@@ -222,14 +212,14 @@ local function StepActivityRow(Frame)
 			}),
 			Chevron = if HasBodyText then ReactModule.createElement(View, {
 				LayoutOrder = 3,
-				Size = UDim2.fromOffset(UseTokensResult.Size.Size_300, Size500)
+				Size = UDim2.fromOffset(if FFlagBuildExperienceStepChevronSizeModule then Size500 else UseTokensResult.Size.Size_300, Size500)
 			}, {
 				Icon = ReactModule.createElement(Icon, {
 					testId = "StepActivityRow.Chevron",
 					AnchorPoint = Vector2.new(0.5, 0.5),
 					Position = UDim2.fromScale(0.5, 0.5),
 					name = if IsIsExpanded then IconName.ChevronSmallUp else IconName.ChevronSmallDown,
-					size = IconSize.XSmall,
+					size = if FFlagBuildExperienceStepChevronSizeModule then IconSize.Medium else IconSize.XSmall,
 					style = UseTokensResult.Color.Content.Muted
 				}),
 				HitArea = ReactModule.createElement(View, {
@@ -261,5 +251,3 @@ local function StepActivityRow(Frame)
 		})
 	})
 end
-
-return if FFlagBuildExperienceChatPerfOptModule then ReactModule.memo(StepActivityRow) else StepActivityRow
