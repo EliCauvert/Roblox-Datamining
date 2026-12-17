@@ -2263,6 +2263,9 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,liczba aktywnych użytkowni
 Feature.Build.Analytics.AnalyzeName.PayerConversion,współczynnik konwersji użytkowników płacących
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,współczynnik rozgrywek
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,łączny czas gry
+Feature.Build.Analytics.CompactDurationMinutes,{minutes} min
+Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes} min {seconds} s
+Feature.Build.Analytics.CompactDurationSeconds,{seconds} s
 Feature.Build.Analytics.Description.Arppu,"Średni przychód na płacącego użytkownika to całkowita liczba uzyskanych Robuxów podzielona przez liczbę płacących graczy. Pokazuje, ile średnio wydaje każdy nabywca."
 Feature.Build.Analytics.Description.D1Retention,"Retencja 1. dnia określa, ilu graczy, którzy zagrali po raz pierwszy, wraca dzień później. Jest to wczesny sygnał tego, jak bardzo Twój projekt jest atrakcyjny."
 Feature.Build.Analytics.Description.DailyActiveUsers,"Liczba aktywnych użytkowników dziennie to liczba unikalnych graczy, którzy uruchomili Twój projekt każdego dnia. Monitoruj ten wskaźnik, aby sprawdzać, ile osób wraca, i dostrzegać wzrosty lub spadki."
@@ -2389,7 +2392,7 @@ Feature.Build.Description.PlaytestLatest,"Testujesz swoją najnowszą wersję. O
 Feature.Build.Description.PlaytestLocked,Możesz rozpocząć testowanie rozgrywki po utworzeniu swojej pierwszej gry.
 Feature.Build.Description.PlaytesterAccess,"Zaproś znajomych jako testerów wczesnej wersji lub zmień w swojej grze ustawienie Odbiorcy, aby umożliwić grę większej liczbie osób."
 Feature.Build.Description.PricingRules,Ustaw zasady dotyczące cen
-Feature.Build.Description.PromoSheetBody,"Wybraliśmy kilku twórców, którzy otrzymają dodatkowy limit korzystania z Build. Jesteś wśród nich! Wykorzystaj go, zanim wygaśnie."
+Feature.Build.Description.PromoSheetBody2,"Święta to czas tworzenia. Zwiększyliśmy limit użycia na twoim koncie, więc stwórz coś fajnego w Build, zanim bonus wygaśnie."
 Feature.Build.Description.PromoUsageTooltipBody,"Dodatkowe wykorzystanie na święta. Użyj go przed {date}, zanim się skończy."
 Feature.Build.Description.PromoUsageTooltipBodyNoDate,"Dodatkowy limit na święta. Wykorzystaj go, zanim zniknie."
 Feature.Build.Description.PromoteGameFree,Zaprezentuj swoją grę większej liczbie graczy jednym kliknięciem.

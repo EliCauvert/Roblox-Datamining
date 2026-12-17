@@ -2244,6 +2244,9 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,utenti giornalieri attivi
 Feature.Build.Analytics.AnalyzeName.PayerConversion,tasso di conversione dei paganti
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,tasso di completamento (playthrough)
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,tempo di gioco totale
+Feature.Build.Analytics.CompactDurationMinutes,{minutes} m
+Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes}m {seconds}s
+Feature.Build.Analytics.CompactDurationSeconds,{seconds} s
 Feature.Build.Analytics.Description.Arppu,Il ricavo medio per utente pagante divide il totale di Robux guadagnati per il numero di giocatori paganti. Mostra quanto spende in media ogni acquirente.
 Feature.Build.Analytics.Description.D1Retention,La ritenzione del giorno 1 misura quanti giocatori che giocano per la prima volta tornano un giorno dopo. È un primo segnale di quanto sia coinvolgente la tua esperienza.
 Feature.Build.Analytics.Description.DailyActiveUsers,Gli utenti attivi giornalieri contano i giocatori distinti che hanno avviato la tua esperienza ogni giorno. Monitorali per vedere quante persone continuano a tornare e per individuare crescite o cali.
@@ -2370,7 +2373,7 @@ Feature.Build.Description.PlaytestLatest,Stai testando la tua ultima versione. P
 Feature.Build.Description.PlaytestLocked,Puoi iniziare il playtest dopo aver creato il tuo primo gioco.
 Feature.Build.Description.PlaytesterAccess,Invita amici come early tester o modifica l'impostazione Pubblico del tuo gioco per consentire a più persone di giocare.
 Feature.Build.Description.PricingRules,Imposta regole di prezzo
-Feature.Build.Description.PromoSheetBody,"Abbiamo selezionato alcuni creatori per ottenere utilizzi extra di Build, e tu sei uno di loro. Approfittane finché è disponibile."
+Feature.Build.Description.PromoSheetBody2,"È la stagione della creazione. Abbiamo aggiunto utilizzi extra al tuo account, quindi crea qualcosa di divertente in Build prima che scada."
 Feature.Build.Description.PromoUsageTooltipBody,Utilizzo extra per le festività. Usalo prima che scada il {date}.
 Feature.Build.Description.PromoUsageTooltipBodyNoDate,Utilizzo extra per le festività. Usalo prima che finisca.
 Feature.Build.Description.PromoteGameFree,Fai conoscere il tuo gioco a più giocatori con un solo tocco.
@@ -4220,7 +4223,7 @@ Feature.Moments.Label.DeleteMomentTitle,Eliminare il Momento?
 Feature.Moments.Label.DeleteVoiceoverBody,Questa operazione cancella il testo e la voce fuori campo. Puoi ricominciare in qualsiasi momento.
 Feature.Moments.Label.DeleteVoiceoverTitle,Eliminare la voce fuori campo?
 Feature.Moments.Label.DragHereToDelete,Trascina qui per eliminare
-Feature.Moments.Label.DurationSeconds,{seconds} s
+Feature.Moments.Label.DurationSeconds,
 Feature.Moments.Label.Engagement,Coinvolgimento
 Feature.Moments.Label.Error,
 Feature.Moments.Label.ExceedsCharacterLimit,Supera il limite di caratteri

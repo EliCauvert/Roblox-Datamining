@@ -2263,6 +2263,9 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,người dùng hoạt độ
 Feature.Build.Analytics.AnalyzeName.PayerConversion,tỷ lệ chuyển đổi người trả phí
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,tỷ lệ hoàn thành lượt chơi
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,tổng thời gian chơi
+Feature.Build.Analytics.CompactDurationMinutes,{minutes} phút
+Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes} phút {seconds} giây
+Feature.Build.Analytics.CompactDurationSeconds,{seconds} giây
 Feature.Build.Analytics.Description.Arppu,Doanh thu trung bình trên mỗi người dùng trả phí bằng tổng số Robux kiếm được chia cho số người chơi nạp tiền. Chỉ số này cho biết mức chi tiêu trung bình của mỗi người mua.
 Feature.Build.Analytics.Description.D1Retention,Tỷ lệ giữ chân ngày 1 đo lường số lượng người chơi lần đầu quay lại sau 1 ngày. Đây là tín hiệu sớm cho thấy mức độ lôi cuốn của trải nghiệm.
 Feature.Build.Analytics.Description.DailyActiveUsers,"Số người dùng hoạt động hằng ngày là số người chơi riêng biệt đã mở trải nghiệm của bạn mỗi ngày. Hãy theo dõi chỉ số này để biết có bao nhiêu người tiếp tục quay lại, cũng như để nhận biết sự gia tăng hay sụt giảm."
@@ -2389,7 +2392,7 @@ Feature.Build.Description.PlaytestLatest,Bạn đang chơi thử phiên bản m�
 Feature.Build.Description.PlaytestLocked,Bạn có thể bắt đầu chơi thử sau khi tạo trò chơi đầu tiên.
 Feature.Build.Description.PlaytesterAccess,Hãy mời bạn bè tham gia thử nghiệm sớm hoặc thay đổi cài đặt Đối tượng của trò chơi để cho phép nhiều người vào chơi hơn.
 Feature.Build.Description.PricingRules,Thiết lập quy tắc định giá
-Feature.Build.Description.PromoSheetBody,Bạn là một trong số ít nhà sáng tạo được chúng tôi chọn để tặng thêm lượt sử dụng Build. Hãy tận dụng trước khi ưu đãi kết thúc.
+Feature.Build.Description.PromoSheetBody2,Mùa sáng tạo đã đến. Chúng tôi đã tặng thêm lượt sử dụng cho tài khoản của bạn. Hãy tạo điều gì đó thú vị trong Build trước khi ưu đãi kết thúc.
 Feature.Build.Description.PromoUsageTooltipBody,Thêm lượt sử dụng dịp lễ. Hãy dùng trước khi hết hạn vào {date}.
 Feature.Build.Description.PromoUsageTooltipBodyNoDate,Thêm lượt sử dụng cho dịp lễ. Hãy dùng trước khi hết hạn.
 Feature.Build.Description.PromoteGameFree,Giúp trò chơi của bạn tiếp cận nhiều người chơi hơn chỉ với một thao tác nhấn.
@@ -4233,7 +4236,7 @@ Feature.Moments.Label.DeleteMomentTitle,Xóa Khoảnh khắc?
 Feature.Moments.Label.DeleteVoiceoverBody,Thao tác này sẽ xóa văn bản và phần thuyết minh hiện tại. Bạn có thể làm lại từ đầu bất cứ lúc nào.
 Feature.Moments.Label.DeleteVoiceoverTitle,Xóa lời thuyết minh?
 Feature.Moments.Label.DragHereToDelete,Kéo vào đây để xóa
-Feature.Moments.Label.DurationSeconds,{seconds} giây
+Feature.Moments.Label.DurationSeconds,
 Feature.Moments.Label.Engagement,Mức độ tương tác
 Feature.Moments.Label.Error,Đã xảy ra sự cố. Vui lòng thử lại.
 Feature.Moments.Label.ExceedsCharacterLimit,Vượt giới hạn ký tự

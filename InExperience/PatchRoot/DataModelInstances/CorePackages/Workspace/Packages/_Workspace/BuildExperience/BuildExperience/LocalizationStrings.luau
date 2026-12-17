@@ -335,7 +335,7 @@ return {
 	CREATOR_CREDIT_FREE_USAGE_CAPTION_WEEKLY = "Feature.Build.Label.ResetsWeekly",
 	CREATOR_CREDIT_FREE_USAGE_CAPTION_MONTHLY = "Feature.Build.Label.ResetsMonthly",
 	PROMO_SHEET_TITLE = "Feature.Build.Heading.PromoSheetTitle",
-	PROMO_SHEET_BODY = "Feature.Build.Description.PromoSheetBody",
+	PROMO_SHEET_BODY = "Feature.Build.Description.PromoSheetBody2",
 	PROMO_SHEET_CTA = "Feature.Build.Action.StartCreating",
 	PROMO_SHEET_VIEW_BOOST = "Feature.Build.Action.ViewBoost",
 	PROMO_SHEET_ENDS_ON = "Feature.Build.Label.PromoEndsDate",

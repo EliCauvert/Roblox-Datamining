@@ -2245,6 +2245,9 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,हर दिन के ऐ
 Feature.Build.Analytics.AnalyzeName.PayerConversion,पेयर कन्वर्ज़न रेट
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,प्ले-थ्रू रेट
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,कुल प्लेटाइम
+Feature.Build.Analytics.CompactDurationMinutes,{minutes} मि.
+Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes} मि. {seconds} से.
+Feature.Build.Analytics.CompactDurationSeconds,{seconds} से.
 Feature.Build.Analytics.Description.Arppu,"पेमेंट करने वाले हर यूज़र की औसत कमाई का मतलब है, कमाए गए कुल Robux को पेमेंट करने वाले प्लेयर्स की संख्या से विभाजित करना. इससे पता चलता है कि हर खरीदार औसतन कितना खर्च करता है."
 Feature.Build.Analytics.Description.D1Retention,पहले दिन के रिटेंशन से यह पता चलता है कि पहली बार खेलने वाले कितने प्लेयर्स अगले दिन वापस आते हैं. यह इस बात का शुरुआती संकेत है कि आपका एक्सपीरिएंस लोगों को कितना आकर्षित करता है.
 Feature.Build.Analytics.Description.DailyActiveUsers,"रोज़ के ऐक्टिव यूज़र्स उन अलग-अलग प्लेयर्स की संख्या दिखाता है, जिन्होंने हर दिन आपका एक्सपीरिएंस लॉन्च किया. इस पर नज़र रखकर देखें कि कितने लोग वापस आते हैं और इससे प्लेयर्स की संख्या बढ़ने या घटने का पता लगता है."
@@ -2371,7 +2374,7 @@ Feature.Build.Description.PlaytestLatest,"आपके द्वारा अप
 Feature.Build.Description.PlaytestLocked,"अपना पहला गेम क्रिएट करने के बाद, प्लेटेस्टिंग शुरू की जा सकती है."
 Feature.Build.Description.PlaytesterAccess,फ़्रेंड्स को अर्ली टेस्टर के रूप में इनवाइट करें या अपने गेम की ऑडियंस सेटिंग बदलकर ज़्यादा लोगों को अपना गेम खेलने दें.
 Feature.Build.Description.PricingRules,कीमत तय करने के नियम सेट करें
-Feature.Build.Description.PromoSheetBody,"हमने कुछ क्रिएटर्स को Build का अतिरिक्त इस्तेमाल मुफ़्त में देने के लिए चुना है, और आप उनमें से एक हैं। मौका खत्म होने से पहले इसका पूरा फ़ायदा उठाएँ।"
+Feature.Build.Description.PromoSheetBody2,यह कुछ नया बनाने का मौसम है। हमने आपके अकाउंट में अतिरिक्त उपयोग जोड़ दिया है। इसके खत्म होने से पहले Build में कुछ मज़ेदार बनाएं।
 Feature.Build.Description.PromoUsageTooltipBody,छुट्टियों के लिए अतिरिक्त उपयोग। {date} को खत्म होने से पहले इसका इस्तेमाल करें।
 Feature.Build.Description.PromoUsageTooltipBodyNoDate,छुट्टियों के लिए अतिरिक्त उपयोग। इसे खत्म होने से पहले इस्तेमाल करें।
 Feature.Build.Description.PromoteGameFree,बस एक टैप में अपने गेम को ज़्यादा प्लेयर्स की नज़रों में लाएँ.

@@ -2263,6 +2263,9 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,daily active users
 Feature.Build.Analytics.AnalyzeName.PayerConversion,payer conversion rate
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,playthrough rate
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,total playtime
+Feature.Build.Analytics.CompactDurationMinutes,{minutes}m
+Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes}m {seconds}s
+Feature.Build.Analytics.CompactDurationSeconds,{seconds}s
 Feature.Build.Analytics.Description.Arppu,Average revenue per paying user divides total Robux earned by the number of paying players. It shows how much each buyer spends on average.
 Feature.Build.Analytics.Description.D1Retention,Day-1 retention measures how many first-time players come back one day later. It's an early signal of how sticky your experience is.
 Feature.Build.Analytics.Description.DailyActiveUsers,Daily active users counts the distinct players who launched your experience each day. Track it to see how many people keep coming back and to spot growth or drop-off.
@@ -2389,7 +2392,7 @@ Feature.Build.Description.PlaytestLatest,You're playtesting your latest version.
 Feature.Build.Description.PlaytestLocked,You can start playtesting after you create your first game.
 Feature.Build.Description.PlaytesterAccess,Invite friends as early testers or change your game's Audience setting to let more people play.
 Feature.Build.Description.PricingRules,Set pricing rules
-Feature.Build.Description.PromoSheetBody,"’Tis the season for creating. We added extra usage to your account, so go make something fun in Build before it’s gone."
+Feature.Build.Description.PromoSheetBody2,"’Tis the season for creating. We added extra usage to your account, so go make something fun in Build before it’s gone."
 Feature.Build.Description.PromoUsageTooltipBody,Extra usage for the holidays. Use it before it's gone on {date}.
 Feature.Build.Description.PromoUsageTooltipBodyNoDate,Extra usage for the holidays. Use it before it's gone.
 Feature.Build.Description.PromoteGameFree,Get your game in front of more players in one tap.

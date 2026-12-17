@@ -7,11 +7,12 @@ local ScreensModule = require(AvatarWorkshop.Navigation.Screens)
 local UseContinueActionModule = require(AvatarWorkshop.Hooks.useContinueAction)
 local UseNavigationModule = require(AvatarWorkshop.Hooks.useNavigation)
 local ActionBarModule = require(script.Parent.ActionBar)
+local FFlagAvatarWorkshopGamepadSupportModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopGamepadSupport)
 local FFlagAXAvatarWorkshopPinningModule = require(AvatarWorkshop.Flags.FFlagAXAvatarWorkshopPinning)
 local PinAvatarContainerModule = require(AvatarWorkshop.Components.PinAvatar.PinAvatarContainer)
 
 return function()
-	-- upvalues: UseNavigationModule (copy), UseContinueActionModule (copy), UseLocalizationFunction (copy), ReactModule (copy), ScreensModule (copy), ActionBarModule (copy), FoundationModule (copy), FFlagAXAvatarWorkshopPinningModule (copy), PinAvatarContainerModule (copy)
+	-- upvalues: UseNavigationModule (copy), UseContinueActionModule (copy), UseLocalizationFunction (copy), ReactModule (copy), ScreensModule (copy), ActionBarModule (copy), FoundationModule (copy), FFlagAvatarWorkshopGamepadSupportModule (copy), FFlagAXAvatarWorkshopPinningModule (copy), PinAvatarContainerModule (copy)
 	local UseNavigationModuleResult = UseNavigationModule()
 	local UseContinueActionModuleResult = UseContinueActionModule()
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -26,7 +27,8 @@ return function()
 				testId = "avatar-workshop-continue-button",
 				text = UseLocalizationResult["continue"],
 				onActivated = UseContinueActionModuleResult,
-				variant = FoundationModule.Enums.ButtonVariant.Emphasis
+				variant = FoundationModule.Enums.ButtonVariant.Emphasis,
+				keyCode = if FFlagAvatarWorkshopGamepadSupportModule then Enum.KeyCode.ButtonX else nil
 			},
 			{
 				key = "EditAvatarButton",
@@ -36,7 +38,8 @@ return function()
 					-- upvalues: UseNavigationModuleResult (copy), ScreensModule (upval)
 					UseNavigationModuleResult.navigate(ScreensModule.Workshop.Customize)
 				end, { UseNavigationModuleResult }),
-				variant = FoundationModule.Enums.ButtonVariant.Standard
+				variant = FoundationModule.Enums.ButtonVariant.Standard,
+				keyCode = if FFlagAvatarWorkshopGamepadSupportModule then Enum.KeyCode.ButtonY else nil
 			}
 		},
 		trailing = if FFlagAXAvatarWorkshopPinningModule then ReactModule.createElement(PinAvatarContainerModule) else nil

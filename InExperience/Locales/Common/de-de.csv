@@ -2188,6 +2188,9 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,täglich aktive Benutzer
 Feature.Build.Analytics.AnalyzeName.PayerConversion,Prozentsatz der Umwandlung in zahlende Benutzer
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,Durchspielrate
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,Gesamtspielzeit
+Feature.Build.Analytics.CompactDurationMinutes,{minutes} Min.
+Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes} Min. {seconds} Sek.
+Feature.Build.Analytics.CompactDurationSeconds,{seconds} Sek.
 Feature.Build.Analytics.Description.Arppu,"Der durchschnittliche Umsatz pro zahlendem Benutzer ergibt sich aus dem gesamten verdienten Robux geteilt durch die Anzahl der zahlenden Spieler. Dieser Wert zeigt, wie viel jeder Käufer im Durchschnitt ausgibt."
 Feature.Build.Analytics.Description.D1Retention,"Die Beibehaltung am ersten Tag misst, wie viele Erstspieler einen Tag später zurückkehren. Dies ist ein erstes Signal dafür, wie ansprechend deine Experience ist."
 Feature.Build.Analytics.Description.DailyActiveUsers,"""Täglich aktive Benutzer"" zählt die einzelnen Spieler, die deine Experience an einem Tag gestartet haben. Verfolge diese Metrik, um zu sehen, wie viele Personen immer wieder zurückkommen, und um Wachstum oder Rückgang zu erkennen."
@@ -2314,7 +2317,7 @@ Feature.Build.Description.PlaytestLatest,"Du testest gerade die neueste Version.
 Feature.Build.Description.PlaytestLocked,"Du kannst mit dem Spieltest beginnen, nachdem du dein erstes Spiel erstellt hast."
 Feature.Build.Description.PlaytesterAccess,"Lade Freunde als Vorabtester ein oder ändere die Zielgruppeneinstellung deines Spiels, damit mehr Personen spielen können."
 Feature.Build.Description.PricingRules,Preisgestaltungsregeln festlegen
-Feature.Build.Description.PromoSheetBody,"Wir haben einige Creator ausgewählt, die Build noch mehr nutzen können – und du bist dabei. Nutze die Gelegenheit, bevor sie vorbei ist."
+Feature.Build.Description.PromoSheetBody2,"Es ist die Zeit zum Erschaffen. Wir haben deinem Konto zusätzliche Nutzungsmöglichkeiten hinzugefügt, also mach etwas Lustiges in Build, bevor es weg ist."
 Feature.Build.Description.PromoUsageTooltipBody,"Zusätzliche Nutzung für die Feiertage. Verwende es, bevor es am {date} abläuft."
 Feature.Build.Description.PromoUsageTooltipBodyNoDate,"Zusätzliche Nutzung für die Feiertage. Verwende es, bevor es weg ist."
 Feature.Build.Description.PromoteGameFree,Präsentiere dein Spiel mit nur einem Fingertipp mehr Spielern.
@@ -4164,7 +4167,7 @@ Feature.Moments.Label.DeleteMomentTitle,Moment löschen?
 Feature.Moments.Label.DeleteVoiceoverBody,Dadurch werden dein Text und dein Voiceover gelöscht. Du kannst jederzeit von vorne anfangen.
 Feature.Moments.Label.DeleteVoiceoverTitle,Voiceover löschen?
 Feature.Moments.Label.DragHereToDelete,Zum Löschen hierher ziehen
-Feature.Moments.Label.DurationSeconds,{seconds} Sek.
+Feature.Moments.Label.DurationSeconds,
 Feature.Moments.Label.Engagement,Engagement
 Feature.Moments.Label.Error,
 Feature.Moments.Label.ExceedsCharacterLimit,Zeichenlimit überschritten

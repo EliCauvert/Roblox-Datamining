@@ -2219,6 +2219,9 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,günlük aktif kullanıcıl
 Feature.Build.Analytics.AnalyzeName.PayerConversion,ödeme yapan kişi dönüştürme oranı
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,oynama oranı
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,toplam oynama süresi
+Feature.Build.Analytics.CompactDurationMinutes,{minutes} dk.
+Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes} dk. {seconds} sn.
+Feature.Build.Analytics.CompactDurationSeconds,{seconds} sn.
 Feature.Build.Analytics.Description.Arppu,"Ödeme yapan kullanıcı başına ortalama gelir, kazanılan toplam Robux'un ödeme yapan oyuncu sayısına bölünmesiyle elde edilir. Her alıcının ortalama ne kadar harcadığını gösterir."
 Feature.Build.Analytics.Description.D1Retention,"1. gün deneyimde tutma, ilk kez oynayan kaç oyuncunun bir gün sonra geri döndüğünü ölçer. Deneyiminin ne kadar ilgi çekici olduğuna dair erken bir işarettir."
 Feature.Build.Analytics.Description.DailyActiveUsers,"Günlük aktif kullanıcılar, her gün deneyimini başlatan farklı oyuncuların sayısıdır. Kaç kişinin tekrar tekrar döndüğünü görmek ve artış veya düşüşü tespit etmek için bunu takip et."
@@ -2345,7 +2348,7 @@ Feature.Build.Description.PlaytestLatest,Son versiyonunda oynanış testi yapıy
 Feature.Build.Description.PlaytestLocked,İlk oyununu oluşturduktan sonra oynanış testine başlayabilirsin.
 Feature.Build.Description.PlaytesterAccess,Arkadaşlarını erken test kullanıcısı olmaya davet et veya daha fazla insanın oynamasına izin vermek için oyununun Kitle ayarını değiştir.
 Feature.Build.Description.PricingRules,Fiyatlandırma kurallarını belirle
-Feature.Build.Description.PromoSheetBody,Ek Build kullanım hakkı vermek için birkaç içerik üretici seçtik. Sen de onlardan birisin. Süresi dolmadan bu fırsatı değerlendir.
+Feature.Build.Description.PromoSheetBody2,Bu sezon yaratıcılığını konuştur. Hesabına ekstra kullanım hakkı ekledik. Bu hak tükenmeden Build'de eğlenceli bir şeyler oluştur.
 Feature.Build.Description.PromoUsageTooltipBody,Tatiller için ekstra kullanım. {date} tarihinde sona ermeden önce kullanın.
 Feature.Build.Description.PromoUsageTooltipBodyNoDate,Tatiller için ekstra kullanım. Tükenmeden kullanın.
 Feature.Build.Description.PromoteGameFree,Tek dokunuşla oyununu daha fazla oyuncunun karşısına çıkar.
@@ -4195,7 +4198,7 @@ Feature.Moments.Label.DeleteMomentTitle,An silinsin mi?
 Feature.Moments.Label.DeleteVoiceoverBody,"Bu, işlem metnini ve seslendirmeni siler. İstediğin zaman baştan başlayabilirsin."
 Feature.Moments.Label.DeleteVoiceoverTitle,Seslendirme silinsin mi?
 Feature.Moments.Label.DragHereToDelete,Silmek için buraya sürükle
-Feature.Moments.Label.DurationSeconds,{seconds} sn.
+Feature.Moments.Label.DurationSeconds,
 Feature.Moments.Label.Engagement,Etkileşim
 Feature.Moments.Label.Error,
 Feature.Moments.Label.ExceedsCharacterLimit,Karakter sınırını aşıyor
