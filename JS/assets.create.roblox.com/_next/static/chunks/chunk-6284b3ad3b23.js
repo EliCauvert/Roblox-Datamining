@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "c903b25a-85c6-9373-cee9-b8f7817291f8")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "f771e8cb-e711-cde2-b2b2-e0a9495f7e73")
     } catch (e) {}
 }();
 (() => {
@@ -1266,8 +1266,7 @@
                         return g.i.Unknown
                 }
             },
-            l = new Set([d.f.TShirt, d.f.Pants, d.f.Shirt].map(a => a.toLowerCase())),
-            m = (a, c) => {
+            l = (a, c) => {
                 if (null == a) return !1;
                 let d = a.status !== b.Y.Active && a.status !== b.Y.Accepted,
                     e = null != a.endTime && a.endTime.getTime() <= c.getTime();
@@ -1344,14 +1343,10 @@
         }, "k", 0, a => {
             var b, d;
             return null != (b = null == (d = i[a]) ? void 0 : d.apiType) ? b : c.b.NUMBER_0
-        }, "l", 0, (a, c) => null == a || a.status === b.Y.Active && !m(a, c), "n", 0, k, "q", 0, function(a, b) {
-            let c = a.toLowerCase(),
-                d = l.has(c) ? "".concat(c, "accessory") : c;
-            return "".concat("".concat("https://assets.create.roblox.com/5d4c762ad872bdd563bae7c6c01d4c4a8b314d49/assets", "/unifiedFeeSystem"), "/").concat(b ? "".concat(d, ".svg") : "".concat(d, "_black.svg"))
-        }, "u", 0, (a, b) => a ? {
+        }, "l", 0, (a, c) => null == a || a.status === b.Y.Active && !l(a, c), "n", 0, k, "u", 0, (a, b) => a ? {
             startTime: null != a.startTime ? new Date(Math.max(a.startTime.getTime(), b.getTime())) : null,
             endTime: a.endTime
-        } : void 0, "v", 0, a => (null == a ? void 0 : a.revenueTargetsCount) != null && null != a.maxRevenueTargets && a.revenueTargetsCount >= a.maxRevenueTargets, "y", 0, m, "z", 0, a => {
+        } : void 0, "v", 0, a => (null == a ? void 0 : a.revenueTargetsCount) != null && null != a.maxRevenueTargets && a.revenueTargetsCount >= a.maxRevenueTargets, "y", 0, l, "z", 0, a => {
             var b, c;
             let d = null != (b = null == a ? void 0 : a.endTime) ? b : null;
             if (null != d) return {
@@ -1554,5 +1549,5 @@
     }]);
 })()
 
-//# debugId=c903b25a-85c6-9373-cee9-b8f7817291f8
-//# sourceMappingURL=1d-h0r_lq9lh6.js.map
+//# debugId=f771e8cb-e711-cde2-b2b2-e0a9495f7e73
+//# sourceMappingURL=1_pb3yr_vtcza.js.map

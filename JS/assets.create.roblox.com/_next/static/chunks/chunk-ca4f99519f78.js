@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "8dfb244d-cbf2-762a-e086-b6e0dfbc4db9")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "65cc2cb5-8d16-2e80-cdd4-2fcd504a1636")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 877629, a => {
@@ -1889,6 +1889,11 @@
         Clear: "CREATOR_WALLET_SANCTIONS_SCREENING_STATUS_CLEAR",
         Blocked: "CREATOR_WALLET_SANCTIONS_SCREENING_STATUS_BLOCKED",
         Expired: "CREATOR_WALLET_SANCTIONS_SCREENING_STATUS_EXPIRED"
+    }, "B", 0, {
+        Invalid: "DATE_UNAVAILABLE_REASON_INVALID",
+        BelowMinimum: "DATE_UNAVAILABLE_REASON_BELOW_MINIMUM",
+        PayoutsPaused: "DATE_UNAVAILABLE_REASON_PAYOUTS_PAUSED",
+        NotEarnEligible: "DATE_UNAVAILABLE_REASON_NOT_EARN_ELIGIBLE"
     }, "D", 0, {
         Invalid: "AGE_GROUP_INVALID",
         NotVerified: "AGE_GROUP_NOT_VERIFIED",
@@ -1901,6 +1906,14 @@
         Under18: "BIRTHDATE_REQUIREMENT_STATUS_UNDER_18",
         EligibleEditable: "BIRTHDATE_REQUIREMENT_STATUS_ELIGIBLE_EDITABLE",
         EligibleLocked: "BIRTHDATE_REQUIREMENT_STATUS_ELIGIBLE_LOCKED"
+    }, "G", 0, {
+        Invalid: "ESTIMATE_UNAVAILABLE_REASON_INVALID",
+        EarningsUnavailable: "ESTIMATE_UNAVAILABLE_REASON_EARNINGS_UNAVAILABLE"
+    }, "H", 0, {
+        Invalid: "RFI_STATUS_INVALID",
+        ActionRequired: "RFI_STATUS_ACTION_REQUIRED",
+        Answered: "RFI_STATUS_ANSWERED",
+        Closed: "RFI_STATUS_CLOSED"
     }, "N", 0, E, "P", 0, {
         Invalid: "KYC_PREREQUISITE_INVALID",
         GroupWallet: "KYC_PREREQUISITE_GROUP_WALLET",
@@ -1919,6 +1932,10 @@
         NotRestricted: "CREATOR_TAX_RESTRICTION_STATE_NOT_RESTRICTED",
         PaymentPaused: "CREATOR_TAX_RESTRICTION_STATE_PAYMENT_PAUSED",
         PaymentBlocked: "CREATOR_TAX_RESTRICTION_STATE_PAYMENT_BLOCKED"
+    }, "d", 0, {
+        Invalid: "RFI_TYPE_INVALID",
+        Kyc: "RFI_TYPE_KYC",
+        Transaction: "RFI_TYPE_TRANSACTION"
     }, "g", 0, {
         Invalid: "CURRENCY_INVALID",
         Aed: "CURRENCY_AED",
@@ -2090,5 +2107,5 @@
     }])
 }]);
 
-//# debugId=8dfb244d-cbf2-762a-e086-b6e0dfbc4db9
-//# sourceMappingURL=2fn53u3-3o3w3.js.map
+//# debugId=65cc2cb5-8d16-2e80-cdd4-2fcd504a1636
+//# sourceMappingURL=1twbddsupfbpi.js.map

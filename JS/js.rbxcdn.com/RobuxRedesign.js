@@ -2,10 +2,10 @@
     try {
         var e = "u" > typeof window ? window : "u" > typeof global ? global : "u" > typeof globalThis ? globalThis : "u" > typeof self ? self : {};
         e.SENTRY_RELEASE = {
-            id: "3d702414866676d96cf449ded9208e279b8ed64d"
+            id: "be211bd430888814d9906fd14f5de14a1280cee2"
         };
         var t = (new e.Error).stack;
-        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "6a5cc898-4452-43e9-ad25-4397e427b4c8", e._sentryDebugIdIdentifier = "sentry-dbid-6a5cc898-4452-43e9-ad25-4397e427b4c8")
+        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "8b39181e-9c3b-404e-8186-5275bb6c6d54", e._sentryDebugIdIdentifier = "sentry-dbid-8b39181e-9c3b-404e-8186-5275bb6c6d54")
     } catch (e) {}
 }(),
 function() {
@@ -32186,4 +32186,4 @@ function() {
             })
         }()
 }(), window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected(document.currentScript && document.currentScript.getAttribute("data-bundlename") || "RobuxRedesign");
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/robuxRedesign-ba94eddf900834a3.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/robuxRedesign-1ba2ee3bcedadfa6.js.map

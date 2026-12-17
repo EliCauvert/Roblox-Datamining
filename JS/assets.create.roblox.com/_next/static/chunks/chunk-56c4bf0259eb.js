@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "22ca4aa4-f31e-e02d-dccf-61e4beabf0ed")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "cee5bb78-929c-8ef0-5661-d82d8a4bdc98")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 602635, a => {
@@ -7705,20 +7705,25 @@
                 })(), {
                     data: g,
                     isError: h
-                } = (() => {
+                } = (a => {
                     let {
-                        target: a,
-                        robloxEnvironment: b
-                    } = bv(), d = (0, c.useMemo)(() => new bm.J(new aY.x({
-                        basePath: bV("locale", a, b),
+                        enabled: b
+                    } = a, {
+                        target: d,
+                        robloxEnvironment: e
+                    } = bv(), f = (0, c.useMemo)(() => new bm.J(new aY.x({
+                        basePath: bV("locale", d, e),
                         credentials: "include",
                         enableMrRouter: !0
-                    })), [b, a]);
+                    })), [e, d]);
                     return (0, aT.f)({
                         queryKey: ["locale", "supportedLocalesForCreators"],
-                        queryFn: () => d.v1LocalesUserLocalizationLocusSupportedLocalesGet()
+                        queryFn: () => f.v1LocalesUserLocalizationLocusSupportedLocalesGet(),
+                        enabled: b
                     })
-                })();
+                })({
+                    enabled: f
+                });
                 return (0, c.useMemo)(() => {
                     let c = ["Documentation", "Assistant"].includes(a) ? b.creatorSettings : d.accountSettings,
                         i = fC.path;
@@ -9428,5 +9433,5 @@
     }, "y", 0, cd])
 }]);
 
-//# debugId=22ca4aa4-f31e-e02d-dccf-61e4beabf0ed
-//# sourceMappingURL=1qicfn436g3-7.js.map
+//# debugId=cee5bb78-929c-8ef0-5661-d82d8a4bdc98
+//# sourceMappingURL=3ee6hlb0hvyd8.js.map

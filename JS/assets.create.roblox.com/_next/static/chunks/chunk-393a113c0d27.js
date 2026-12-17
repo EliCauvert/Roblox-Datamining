@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "91f2f0be-41bc-ce86-09ae-e56a720bf050")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "0d3c02a5-471c-ac78-08ce-697463d03616")
     } catch (e) {}
 }();
 (() => {
@@ -258,60 +258,70 @@
             }),
             I = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isMetricVariantChartStateEnabled",
+                name: "isEhdTabEnabled",
                 defaultValue: !1
             }),
             J = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isExperimentSegmentationEnabled",
+                name: "isMetricVariantChartStateEnabled",
                 defaultValue: !1
             }),
             K = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "deferAnalyticsDataUntilVisible",
+                name: "isExperimentSegmentationEnabled",
                 defaultValue: !1
             }),
             L = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isExperimentSampleSizeEnabled",
+                name: "deferAnalyticsDataUntilVisible",
                 defaultValue: !1
             }),
             M = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isExperimentMetricsV2Enabled",
+                name: "isExperimentSampleSizeEnabled",
                 defaultValue: !1
             }),
             N = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isExperimentLiftChartEnabled",
+                name: "isExperimentMetricsV2Enabled",
                 defaultValue: !1
             }),
             O = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isExperimentSignificanceCaasEnabled",
+                name: "isExperimentLiftChartEnabled",
                 defaultValue: !1
             }),
             P = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isClientSessionDetailsV2Enabled",
+                name: "isExperimentSignificanceCaasEnabled",
                 defaultValue: !1
             }),
             Q = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isObservabilityDataCapturesEnabled",
+                name: "isClientSessionDetailsV2Enabled",
                 defaultValue: !1
             }),
             R = (0, b.f)({
                 namespace: "creator-analytics",
-                name: "isRaqiv2RequestQueryEnabled",
+                name: "isObservabilityDataCapturesEnabled",
                 defaultValue: !1
             }),
             S = (0, b.f)({
                 namespace: "creator-analytics",
+                name: "isRaqiv2RequestQueryEnabled",
+                defaultValue: !1
+            }),
+            T = (0, b.f)({
+                namespace: "creator-analytics",
+                name: "isAnalyticsDomainQueryMigrationEnabled",
+                defaultValue: !1
+            }),
+            U = (0, b.f)({
+                namespace: "creator-analytics",
                 name: "isAnalyticsAlertCurrentValueQueryMigrationEnabled",
                 defaultValue: !1
             });
-        a.s(["C", 0, N, "D", 0, v, "E", 0, J, "G", 0, e, "H", 0, h, "I", 0, c, "J", 0, u, "L", 0, x, "P", 0, Q, "R", 0, M, "S", 0, n, "T", 0, d, "U", 0, m, "V", 0, y, "W", 0, A, "X", 0, q, "Y", 0, R, "Z", 0, K, "_", 0, E, "a", 0, t, "b", 0, C, "c", 0, w, "d", 0, L, "e", 0, p, "f", 0, l, "g", 0, z, "i", 0, G, "j", 0, k, "k", 0, H, "l", 0, I, "m", 0, i, "n", 0, g, "o", 0, s, "p", 0, o, "q", 0, j, "r", 0, F, "s", 0, f, "u", 0, S, "v", 0, r, "w", 0, B, "x", 0, O, "y", 0, D, "z", 0, P])
+        a.s(["C", 0, O, "D", 0, v, "E", 0, K, "F", 0, T, "G", 0, e, "H", 0, h, "I", 0, c, "J", 0, u, "L", 0, x, "P", 0, R, "R", 0, N, "S", 0, n, "T", 0, d, "U", 0, m, "V", 0, y, "W", 0, A, "X", 0, q, "Y", 0, S, "Z", 0, L, "_", 0, E, "a", 0, t, "b", 0, C, "c", 0, w, "d", 0, M, "e", 0, p, "f", 0, l, "g", 0, z, "i", 0, G, "j", 0, I, "k", 0, H, "l", 0, k, "m", 0, i, "n", 0, J, "o", 0, s, "p", 0, o, "q", 0, j, "r", 0, F, "s", 0, f, "t", 0, g, "u", 0, U, "v", 0, r, "w", 0, B, "x", 0, P, "y", 0, D, "z", 0, Q])
     }, 97782, a => {
         var b = a.i(730530),
             c = a.i(881670);
@@ -1432,7 +1442,7 @@
                     color: "secondary",
                     component: "span",
                     children: [P, (0, b.jsx)("img", {
-                        src: "".concat("https://assets.create.roblox.com/5d4c762ad872bdd563bae7c6c01d4c4a8b314d49/assets", "/navigation/privacy_icon.png"),
+                        src: "".concat("https://assets.create.roblox.com/49d0d8e808ef43302b082062f30289cb82f2ab3c/assets", "/navigation/privacy_icon.webp"),
                         alt: "",
                         style: {
                             marginLeft: "8px",
@@ -1490,5 +1500,5 @@
     }]);
 })()
 
-//# debugId=91f2f0be-41bc-ce86-09ae-e56a720bf050
-//# sourceMappingURL=41x86ndku00em.js.map
+//# debugId=0d3c02a5-471c-ac78-08ce-697463d03616
+//# sourceMappingURL=36hgndcf-uaxb.js.map

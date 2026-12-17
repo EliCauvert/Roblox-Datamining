@@ -2,10 +2,10 @@
     try {
         var e = "u" > typeof window ? window : "u" > typeof global ? global : "u" > typeof globalThis ? globalThis : "u" > typeof self ? self : {};
         e.SENTRY_RELEASE = {
-            id: "cce2e410bf6932b6024db86d3586b5e426ada5b1"
+            id: "8940f6df406f6b8a2073a67ca36a9fe7ea825651"
         };
         var t = (new e.Error).stack;
-        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "853fbb66-aabe-4d53-af9d-3789882a14a9", e._sentryDebugIdIdentifier = "sentry-dbid-853fbb66-aabe-4d53-af9d-3789882a14a9")
+        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "a5555410-8059-401d-afc5-981b4349dbc8", e._sentryDebugIdIdentifier = "sentry-dbid-a5555410-8059-401d-afc5-981b4349dbc8")
     } catch (e) {}
 }(),
 function() {
@@ -64835,17 +64835,17 @@ function() {
                             size: "Medium",
                             variant: "Indeterminate"
                         })
-                    }) : r && (null == t ? void 0 : t.notificationSettingsRedesignEnabled) ? (0, eh.jsx)(IA, {}) : (Jw(), (0, eh.jsx)("div", {
+                    }) : r && (null == t ? void 0 : t.notificationSettingsRedesignEnabled) ? (0, eh.jsx)(IA, {}) : (JP(), (0, eh.jsx)("div", {
                         id: Ik
                     }))
                 },
                 IN = function() {
-                    return JC(), (0, eh.jsx)("div", {
+                    return JT(), (0, eh.jsx)("div", {
                         id: IR
                     })
                 },
                 IO = function() {
-                    return Jx(), (0, eh.jsx)("div", {
+                    return Jw(), (0, eh.jsx)("div", {
                         id: IP
                     })
                 },
@@ -67042,7 +67042,7 @@ function() {
                     })
                 },
                 jR = function() {
-                    return JE(), (0, eh.jsx)("div", {
+                    return JA(), (0, eh.jsx)("div", {
                         id: II
                     })
                 },
@@ -92195,7 +92195,7 @@ function() {
                     }
                     if (X6.test(t.pathname)) {
                         var a = n.get("target");
-                        return "viewActivity" === a ? "weeklyDigestViewActivity" : "emailPreferences" === a ? "weeklyDigestUnsubscribe" : "unknown"
+                        return "viewActivity" === a ? "weeklyDigestViewActivity" : "emailPreferences" === a ? "weeklyDigestUnsubscribe" : "viewProfile" === a ? "trustedConnectionCreatedViewProfile" : "unknown"
                     }
                     return X9.test(t.pathname) ? "LinkToChild" === n.get("requestType") ? "vpcLink" : "vpcLinkAndConsent" : "unknown"
                 },
@@ -92240,7 +92240,7 @@ function() {
                     })()
                 },
                 Jt = ((V = Jt || {}).UserLoggedIn = "UserLoggedIn", V.WrongUserLoggedIn = "WrongUserLoggedIn", V.TokenInvalid = "TokenInvalid", V),
-                Jn = ((q = Jn || {}).EmailPreferences = "emailPreferences", q.ViewActivity = "viewActivity", q),
+                Jn = ((q = Jn || {}).EmailPreferences = "emailPreferences", q.ViewActivity = "viewActivity", q.ViewProfile = "viewProfile", q),
                 Jr = "magicLinkToken",
                 Ji = /\/LinkedChildDetails-(\d+)(?:\/|$)/,
                 Ja = new Set(Object.values(Jn)),
@@ -92261,6 +92261,7 @@ function() {
                             return X1.emailPreferencesBody;
                         case Jn.ViewActivity:
                             return X1.viewActivityBody;
+                        case Jn.ViewProfile:
                         default:
                             return X1.continueBody
                     }
@@ -92273,43 +92274,58 @@ function() {
                         return Number.isSafeInteger(n) ? n : void 0
                     }
                 },
-                Jc = function(e) {
+                Jc = function() {
+                    var e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : window.location,
+                        t = new URLSearchParams(e.search).get("childUserId");
+                    if (t && /^\d+$/.test(t)) {
+                        var n = Number(t);
+                        return Number.isSafeInteger(n) ? n : void 0
+                    }
+                },
+                Jd = function() {
+                    var e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : window.location;
+                    if (Js(e) === Jn.ViewProfile) {
+                        var t = Jc(e);
+                        return void 0 === t ? void 0 : fh(t)
+                    }
+                },
+                Jf = function(e) {
                     var t = new URLSearchParams(e.search);
                     t.delete(Jr);
                     var n = t.toString();
                     return "".concat(e.pathname).concat(n ? "?".concat(n) : "").concat(e.hash)
                 },
-                Jd = function(e) {
+                Jp = function(e) {
                     var t = new URLSearchParams(e.search);
                     t.delete(Jr);
                     var n = t.toString();
                     return "".concat(e.pathname).concat(n ? "?".concat(n) : "")
                 },
-                Jf = function(e) {
+                Jh = function(e) {
                     var t, n, r = Jo(e);
                     if (r) {
-                        var i = new URLSearchParams((n = {}, (0, eb._)(n, Jr, r), (0, eb._)(n, "returnUrl", Jd(e)), n));
+                        var i = new URLSearchParams((n = {}, (0, eb._)(n, Jr, r), (0, eb._)(n, "returnUrl", Jp(e)), n));
                         return "".concat(fI, "?").concat(i.toString()).concat(null != (t = e.hash) ? t : "")
                     }
                 },
-                Jp = function(e) {
+                Jv = function(e) {
                     var t, n = new URLSearchParams({
-                        returnUrl: Jd(e)
+                        returnUrl: Jp(e)
                     });
                     return "".concat(fI, "?").concat(n.toString()).concat(null != (t = e.hash) ? t : "")
                 },
-                Jh = function() {
+                Jm = function() {
                     if (tr.authenticatedUser.isAuthenticated) return !0;
                     var e, t = null == (e = window.Roblox) ? void 0 : e.CurrentUser;
                     if (null == t ? void 0 : t.isAuthenticated) return !0;
                     var n = (null != t ? t : {}).userId;
                     return null != n && "0" !== n
                 },
-                Jv = function() {
+                Jg = function() {
                     var e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : window.location;
-                    window.history.replaceState(null, "", Jc(e))
+                    window.history.replaceState(null, "", Jf(e))
                 },
-                Jm = function(e, t, n) {
+                Jy = function(e, t, n) {
                     return Je({
                         token: e,
                         tokenType: X2.VpcMagicLink,
@@ -92318,24 +92334,24 @@ function() {
                         result: t
                     })
                 },
-                Jg = function() {
+                Jb = function() {
                     var e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : window.location;
                     return e7(function() {
-                        var t, n, r, i;
-                        return (0, te._)(this, function(a) {
-                            var o, s;
-                            switch (a.label) {
+                        var t, n, r, i, a;
+                        return (0, te._)(this, function(o) {
+                            var s, l;
+                            switch (o.label) {
                                 case 0:
                                     if (!(t = Jo(e))) return [2, X0.RenderApp];
-                                    return [4, Jm(t, X4.Opened, e)];
+                                    return [4, Jy(t, X4.Opened, e)];
                                 case 1:
-                                    if (a.sent(), !Jh()) {
-                                        if (n = Jf(e)) return window.location.href = n, [2, X0.RedirectedToLogin];
+                                    if (o.sent(), !Jm()) {
+                                        if (n = Jh(e)) return window.location.href = n, [2, X0.RedirectedToLogin];
                                         return [2, X0.RenderApp]
                                     }
-                                    a.label = 2;
+                                    o.label = 2;
                                 case 2:
-                                    return a.trys.push([2, 4, , 5]), [4, (o = t, e7(function() {
+                                    return o.trys.push([2, 4, , 5]), [4, (s = t, e7(function() {
                                         return (0, te._)(this, function(e) {
                                             switch (e.label) {
                                                 case 0:
@@ -92343,7 +92359,7 @@ function() {
                                                         url: fD,
                                                         withCredentials: !0
                                                     }, {
-                                                        token: o
+                                                        token: s
                                                     })];
                                                 case 1:
                                                     return [2, e.sent().data.status]
@@ -92351,10 +92367,10 @@ function() {
                                         })
                                     })())];
                                 case 3:
-                                    return r = a.sent(), [3, 5];
+                                    return r = o.sent(), [3, 5];
                                 case 4:
                                 case 7:
-                                    return a.sent(), Jv(e), [2, X0.RenderApp];
+                                    return o.sent(), Jg(e), [2, X0.RenderApp];
                                 case 5:
                                     switch (r) {
                                         case Jt.UserLoggedIn:
@@ -92366,14 +92382,14 @@ function() {
                                     }
                                     return [3, 16];
                                 case 6:
-                                    return [4, Jm(t, X4.Success, e)];
+                                    return [4, Jy(t, X4.Success, e)];
                                 case 8:
                                     return [2, X0.ShowSwitchAccountModal];
                                 case 9:
-                                    if (void 0 === (i = Ju(e))) return [3, 15];
-                                    a.label = 10;
+                                    if (void 0 === (a = null != (i = Ju(e)) ? i : Jc(e))) return [3, 15];
+                                    o.label = 10;
                                 case 10:
-                                    return a.trys.push([10, 14, , 15]), [4, (s = i, e7(function() {
+                                    return o.trys.push([10, 14, , 15]), [4, (l = a, e7(function() {
                                         return (0, te._)(this, function(e) {
                                             switch (e.label) {
                                                 case 0:
@@ -92383,38 +92399,38 @@ function() {
                                                     })];
                                                 case 1:
                                                     return [2, e.sent().data.childrenInfoList.some(function(e) {
-                                                        return e.userId === s
+                                                        return e.userId === l
                                                     })]
                                             }
                                         })
                                     })())];
                                 case 11:
-                                    if (!a.sent()) return [3, 13];
-                                    return [4, Jm(t, X4.ExpiredAlreadyLoggedIn, e)];
+                                    if (!o.sent()) return [3, 13];
+                                    return [4, Jy(t, X4.ExpiredAlreadyLoggedIn, e)];
                                 case 12:
-                                    return a.sent(), Jv(e), [2, X0.RenderApp];
+                                    return o.sent(), Jg(e), [2, X0.RenderApp];
                                 case 13:
                                     return [3, 15];
                                 case 14:
-                                    return a.sent(), [3, 15];
+                                    return o.sent(), [3, 15];
                                 case 15:
-                                    return Jm(t, X4.Expired, e), [2, X0.ShowExpiredSwitchAccountModal];
+                                    return Jy(t, X4.Expired, e), [2, X0.ShowExpiredSwitchAccountModal];
                                 case 16:
-                                    return Jv(e), [2, X0.RenderApp];
+                                    return Jg(e), [2, X0.RenderApp];
                                 case 17:
                                     return [2]
                             }
                         })
                     })()
                 },
-                Jy = function(e) {
+                JS = function(e) {
                     var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : window.location;
-                    return "expired" === e ? Jp(t) : Jf(t)
+                    return "expired" === e ? Jv(t) : Jh(t)
                 },
-                Jb = function(e) {
+                J_ = function(e) {
                     var t = e.variant,
                         n = function() {
-                            window.location.replace(Jc(window.location))
+                            window.location.replace(Jf(window.location))
                         },
                         r = (0, eS._)(fd({
                             titleResourceId: X1.title,
@@ -92425,7 +92441,7 @@ function() {
                             closeable: !1,
                             shouldCloseModalOnActionButton: !1,
                             onAction: function() {
-                                var e = Jy(t, window.location);
+                                var e = JS(t, window.location);
                                 e ? e7(function() {
                                     var e, t, n, r;
                                     return (0, te._)(this, function(i) {
@@ -92462,43 +92478,47 @@ function() {
                     }, [a]), i
                 };
             "u" > typeof window && !window.ResizeObserver && (window.ResizeObserver = X$);
-            var JS = function(e) {
+            var Jx = function(e) {
                     (0, tt.renderWithErrorBoundary)((0, eh.jsx)(XN, {
                         children: e
                     }), document.getElementById("react-user-account-base"))
                 },
-                J_ = function() {
-                    Jo() ? Jg().then(function(e) {
-                        if (e !== X0.RedirectedToLogin) {
-                            if (e === X0.ShowSwitchAccountModal) return void JS((0, eh.jsx)(Jb, {
-                                variant: "valid"
-                            }));
-                            if (e === X0.ShowExpiredSwitchAccountModal) return void JS((0, eh.jsx)(Jb, {
-                                variant: "expired"
-                            }));
-                            JS((0, eh.jsx)(XC, {}))
-                        }
-                    }).catch(function() {
-                        JS((0, eh.jsx)(XC, {}))
-                    }) : JS((0, eh.jsx)(XC, {}))
-                },
-                Jx = function() {
-                    document.getElementById(IP) ? ev.SecurityTab.renderComponent(IP) : window.requestAnimationFrame(Jx)
-                },
                 JC = function() {
-                    document.getElementById(IR) ? ev.PaymentSetting.renderComponent(IR) : window.requestAnimationFrame(JC)
+                    var e = Jd();
+                    e ? window.location.replace(e) : Jx((0, eh.jsx)(XC, {}))
                 },
                 JE = function() {
-                    document.getElementById(II) ? ev.SubscriptionManagement.renderComponent(II) : window.requestAnimationFrame(JE)
+                    Jo() ? Jb().then(function(e) {
+                        if (e !== X0.RedirectedToLogin) {
+                            if (e === X0.ShowSwitchAccountModal) return void Jx((0, eh.jsx)(J_, {
+                                variant: "valid"
+                            }));
+                            if (e === X0.ShowExpiredSwitchAccountModal) return void Jx((0, eh.jsx)(J_, {
+                                variant: "expired"
+                            }));
+                            JC()
+                        }
+                    }).catch(function() {
+                        JC()
+                    }) : JC()
                 },
                 Jw = function() {
-                    var e = document.getElementById(Ik);
-                    e ? ev.NotificationPreferencesService.renderNotificationPreferences(e) : window.requestAnimationFrame(Jw)
+                    document.getElementById(IP) ? ev.SecurityTab.renderComponent(IP) : window.requestAnimationFrame(Jw)
                 },
-                JT = window.Roblox["core-scripts"].util.ready;
-            n.n(JT)()(function() {
-                J_()
+                JT = function() {
+                    document.getElementById(IR) ? ev.PaymentSetting.renderComponent(IR) : window.requestAnimationFrame(JT)
+                },
+                JA = function() {
+                    document.getElementById(II) ? ev.SubscriptionManagement.renderComponent(II) : window.requestAnimationFrame(JA)
+                },
+                JP = function() {
+                    var e = document.getElementById(Ik);
+                    e ? ev.NotificationPreferencesService.renderNotificationPreferences(e) : window.requestAnimationFrame(JP)
+                },
+                Jk = window.Roblox["core-scripts"].util.ready;
+            n.n(Jk)()(function() {
+                JE()
             })
         }()
 }(), window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected(document.currentScript && document.currentScript.getAttribute("data-bundlename") || "UserSettings");
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/userSettings-acab4cf77788ff4d.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/userSettings-205df244230984f7.js.map

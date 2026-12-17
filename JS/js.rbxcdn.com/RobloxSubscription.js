@@ -2,10 +2,10 @@
     try {
         var e = "u" > typeof window ? window : "u" > typeof global ? global : "u" > typeof globalThis ? globalThis : "u" > typeof self ? self : {};
         e.SENTRY_RELEASE = {
-            id: "3d702414866676d96cf449ded9208e279b8ed64d"
+            id: "be211bd430888814d9906fd14f5de14a1280cee2"
         };
         var t = (new e.Error).stack;
-        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "31485d41-8245-49c0-954f-8c8e7f326c95", e._sentryDebugIdIdentifier = "sentry-dbid-31485d41-8245-49c0-954f-8c8e7f326c95")
+        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "b997967f-01c5-49b9-9afe-e3c0bb068c78", e._sentryDebugIdIdentifier = "sentry-dbid-b997967f-01c5-49b9-9afe-e3c0bb068c78")
     } catch (e) {}
 }(),
 function() {
@@ -7258,6 +7258,13 @@ function() {
                                 discountPercent: f(o)
                             }) : s("Description.Benefit.DiscountBaseExpandedTitle"),
                             expandedSecondary: s("Description.Benefit.DiscountBaseExpandedBody")
+                        }), p.push({
+                            id: "spawnEffects",
+                            iconName: "icon-regular-person-standing-in-ellipse",
+                            primary: s("Description.Benefit.SpawnEffects"),
+                            secondary: s("Description.Benefit.SpawnEffectsSubtitle"),
+                            expandedPrimary: s("Description.Benefit.SpawnEffects"),
+                            expandedSecondary: s("Description.Benefit.SpawnEffectsSubtitle")
                         }), r.isAiBackgroundEnabled && p.push({
                             id: "avatarBackground",
                             iconName: "icon-regular-image-person",
@@ -21312,6 +21319,9 @@ function() {
                     })
                 },
                 go = {
+                    spawnEffects: {
+                        appDeepLink: "roblox://navigation/avatar?customizetab=animations"
+                    },
                     avatarBackground: {
                         appDeepLink: "roblox://navigation/avatar?customizetab=backgrounds"
                     },
@@ -24470,4 +24480,4 @@ function() {
             })
         }()
 }(), window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected(document.currentScript && document.currentScript.getAttribute("data-bundlename") || "RobloxSubscription");
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/robloxSubscription-66a3788fdd3f9420.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/robloxSubscription-625b61a9e5d08f92.js.map

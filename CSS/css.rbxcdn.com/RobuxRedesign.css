@@ -1701,45 +1701,6 @@
     color: var(--color-extended-white-100)
 }
 
-@keyframes robux-hydration-bar-in {
-    to {
-        opacity: 1
-    }
-}
-
-@keyframes robux-hydration-bar-slide {
-    0% {
-        transform: translate(-120%)
-    }
-
-    to {
-        transform: translate(350%)
-    }
-}
-
-#robux-hydration-bar {
-    z-index: 2000;
-    pointer-events: none;
-    background: var(--color-action-emphasis-background, #335fff);
-    opacity: 0;
-    height: 4px;
-    animation: .2s .3s forwards robux-hydration-bar-in;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    overflow: hidden
-}
-
-#robux-hydration-bar:before {
-    content: "";
-    background: rgba(255, 255, 255, .45);
-    width: 35%;
-    height: 100%;
-    animation: 1.1s ease-in-out infinite robux-hydration-bar-slide;
-    display: block
-}
-
 @keyframes robux-early-click-spin {
     to {
         transform: rotate(360deg)

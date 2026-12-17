@@ -3,10 +3,10 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "2d86c59c-f8d0-47ef-e33d-83f33fd34962")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "2e337a0e-8eb1-b90f-5685-9fa0d91e05cb")
     } catch (e) {}
 }();
-(globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 605050, 396875, a => {
+(globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 396875, a => {
     "use strict";
     var b = a.i(415858),
         c = function(a, b) {
@@ -1205,10 +1205,8 @@
         Ages18Plus: "Ages18Plus",
         PersonalUse: "PersonalUse",
         Private: "Private"
-    }], 396875);
-    let w = new v((0, a.i(272593).f)("core-content", "bedev2"));
-    a.s(["f", 0, w], 605050)
+    }])
 }]);
 
-//# debugId=2d86c59c-f8d0-47ef-e33d-83f33fd34962
-//# sourceMappingURL=3d-w_53h_i4hm.js.map
+//# debugId=2e337a0e-8eb1-b90f-5685-9fa0d91e05cb
+//# sourceMappingURL=39wx3m131yr31.js.map

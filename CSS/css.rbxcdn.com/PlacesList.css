@@ -8395,6 +8395,10 @@ body {
     top: var(--size-50)
 }
 
+.margin-bottom-\[var\(--gap-xxsmall\)\] {
+    margin-bottom: var(--gap-xxsmall)
+}
+
 .margin-top-\[1px\] {
     margin-top: 1px
 }
@@ -8411,8 +8415,17 @@ body {
     gap: var(--size-150)
 }
 
+.gap-x-\[var\(--size-150\)\] {
+    column-gap: var(--size-150)
+}
+
 .scroll {
     overflow: auto
+}
+
+.\!size-\[75\%\] {
+    width: 75% !important;
+    height: 75% !important
 }
 
 .size-\[1em\] {
@@ -8448,6 +8461,10 @@ body {
 .size-\[var\(--icon-size-xxlarge\)\] {
     width: var(--icon-size-xxlarge);
     height: var(--icon-size-xxlarge)
+}
+
+.height-\[1lh\] {
+    height: 1lh
 }
 
 .height-\[90vh\] {
@@ -8500,8 +8517,34 @@ body {
     width: fit-content
 }
 
+.padding-x-\[var\(--size-250\)\] {
+    padding-left: var(--size-250);
+    padding-right: var(--size-250)
+}
+
+.padding-x-\[var\(--size-350\)\] {
+    padding-left: var(--size-350);
+    padding-right: var(--size-350)
+}
+
 .padding-left-\[var\(--size-150\)\] {
     padding-left: var(--size-150)
+}
+
+.padding-left-\[var\(--size-500\)\] {
+    padding-left: var(--size-500)
+}
+
+.padding-left-\[var\(--size-600\)\] {
+    padding-left: var(--size-600)
+}
+
+.padding-left-\[var\(--size-700\)\] {
+    padding-left: var(--size-700)
+}
+
+.padding-left-\[var\(--size-800\)\] {
+    padding-left: var(--size-800)
 }
 
 .padding-right-\[var\(--size-1100\)\] {
@@ -8514,6 +8557,10 @@ body {
 
 .padding-right-\[var\(--size-250\)\] {
     padding-right: var(--size-250)
+}
+
+.padding-right-\[var\(--size-350\)\] {
+    padding-right: var(--size-350)
 }
 
 .\!capitalize {
@@ -8534,10 +8581,6 @@ body {
 
 .content-\[var\(--inverse-content-emphasis\)\] {
     color: var(--inverse-content-emphasis)
-}
-
-.content-\[var\(--inverse-surface-0\)\] {
-    color: var(--inverse-surface-0)
 }
 
 .content-\[var\(--light-mode-content-emphasis\)\] {
@@ -8614,6 +8657,10 @@ body {
 
 .icon-regular-calendar-star {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M17.9468 14.9209C17.8372 14.6099 17.5812 14.3729 17.2626 14.2876C16.944 14.2022 16.6038 14.2794 16.3533 14.4939L14.7856 15.8365L12.7222 15.8878C12.3925 15.896 12.088 16.0662 11.9084 16.3429C11.7287 16.6195 11.6971 16.9668 11.8237 17.2714L12.616 19.1773L12.0272 21.1555C11.9331 21.4716 12.001 21.8138 12.2085 22.0701C12.4161 22.3264 12.7367 22.4639 13.0654 22.4376L15.1229 22.273L16.8224 23.4443C17.0939 23.6315 17.4403 23.6727 17.7482 23.5545C18.0561 23.4363 18.286 23.1739 18.3625 22.8531L18.8417 20.8454L20.4809 19.5911C20.7428 19.3907 20.8891 19.074 20.8718 18.7446C20.8546 18.4152 20.676 18.1156 20.3946 17.9436L18.6333 16.8675L17.9468 14.9209ZM15.8164 17.5869L16.5459 16.9621L16.8654 17.868C16.9419 18.0849 17.0908 18.2688 17.2871 18.3887L18.1067 18.8895L17.3439 19.4732C17.1612 19.613 17.0324 19.8115 16.979 20.0352L16.756 20.9695L15.9651 20.4244C15.7757 20.2939 15.5471 20.2326 15.3178 20.251L14.3604 20.3276L14.6344 19.407C14.7 19.1865 14.6876 18.9502 14.5993 18.7378L14.2306 17.8509L15.1908 17.827C15.4207 17.8213 15.6417 17.7365 15.8164 17.5869Z' fill='black'/%3E %3Cpath d='M11 3C11 2.44772 10.5523 2 10 2C9.44772 2 9 2.44772 9 3V5H7C4.79086 5 3 6.79086 3 9V24.8769C3 26.7124 4.25826 28.2788 6.08097 28.4948C8.20501 28.7465 11.4688 29 16 29C20.5312 29 23.795 28.7465 25.919 28.4948C27.7417 28.2788 29 26.7124 29 24.8769V9C29 6.79086 27.2091 5 25 5H23V3C23 2.44772 22.5523 2 22 2C21.4477 2 21 2.44772 21 3V5H11V3ZM25 7C26.1046 7 27 7.89543 27 9V10H5V9C5 7.89543 5.89543 7 7 7H25ZM27 24.8769C27 25.8059 26.3971 26.4242 25.6837 26.5087C23.6416 26.7507 20.4566 27 16 27C11.5434 27 8.35835 26.7507 6.31635 26.5087C5.60295 26.4242 5 25.8059 5 24.8769V12H27V24.8769Z' fill='black'/%3E%3C/svg%3E")
+}
+
+.icon-regular-check {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M23.7071 10.2929C24.0976 10.6834 24.0976 11.3166 23.7071 11.7071L13.7071 21.7071C13.3166 22.0976 12.6834 22.0976 12.2929 21.7071L8.29289 17.7071C7.90237 17.3166 7.90237 16.6834 8.29289 16.2929C8.68342 15.9024 9.31658 15.9024 9.70711 16.2929L13 19.5858L22.2929 10.2929C22.6834 9.90237 23.3166 9.90237 23.7071 10.2929Z' fill='black'/%3E%3C/svg%3E")
 }
 
 .icon-filled-check {
@@ -8718,6 +8765,10 @@ body {
 
 .icon-regular-pencil-square {
     --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M16 2.99997C16.5523 2.99997 17 3.44768 17 3.99997C17 4.55223 16.5523 4.99997 16 4.99997H5V27H27V16C27 15.4477 27.4477 15 28 15L28.1025 15.0049C28.6067 15.0562 29 15.4823 29 16V27C29 28.1045 28.1045 29 27 29H5C3.89545 29 3.00003 28.1045 3 27V4.99997C3 3.8954 3.89543 2.99997 5 2.99997H16Z' fill='black'/%3E %3Cpath d='M23.9463 2.56442C24.7152 1.80799 25.9459 1.79769 26.7275 2.54099L29.3984 5.08102C30.2056 5.84903 30.23 7.12905 29.4521 7.92673L17.4746 20.2011C16.9214 20.7138 16.1925 20.9999 15.4346 21H13C11.8957 20.9999 11.0003 20.1042 11 19V16.5576C11.0001 15.8038 11.2842 15.0795 11.792 14.5273L23.9463 2.56442ZM13.2988 15.8447C13.1079 16.0326 13.0001 16.2897 13 16.5576V19H15.4346C15.704 18.9999 15.9632 18.891 16.1514 18.6982L25.1045 9.51852L22.4385 6.85251L13.2988 15.8447ZM23.8643 5.45016L26.501 8.08688L28.0205 6.53024L25.3496 3.9902L23.8643 5.45016Z' fill='black'/%3E%3C/svg%3E")
+}
+
+.icon-filled-person {
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M11.7142 2.56785C12.0165 1.43977 13.176 0.770309 14.3041 1.07258L20.4318 2.7145C21.5599 3.01678 22.2294 4.17631 21.9271 5.3044L20.2852 11.4321C19.9829 12.5602 18.8234 13.2297 17.6953 12.9274L11.5676 11.2855C10.4395 10.9832 9.77001 9.82369 10.0723 8.6956L11.7142 2.56785Z' fill='black'/%3E %3Cpath d='M6.83768 18.9378C7.33735 16.6394 9.37144 15 11.7236 15H20.2758C22.628 15 24.6621 16.6394 25.1617 18.9379L26.8927 26.9004C26.9975 27.3824 26.9375 28.0411 26.4234 28.5242C25.4616 29.4282 22.8109 31 15.9997 31C9.18851 31 6.53782 29.4282 5.57598 28.5242C5.06195 28.0411 5.00192 27.3824 5.1067 26.9004L6.83768 18.9378Z' fill='black'/%3E%3C/svg%3E")
 }
 
 .icon-filled-person-play {
@@ -8929,6 +8980,22 @@ body {
     justify-content: center
 }
 
+.\[margin-block\:var\(--padding-small\)\] {
+    margin-block: var(--padding-small)
+}
+
+.\[margin-block\:var\(--padding-xsmall\)\] {
+    margin-block: var(--padding-xsmall)
+}
+
+.\[margin-inline\:calc\(var\(--padding-small\)\*-1\)\] {
+    margin-inline: calc(var(--padding-small)*-1)
+}
+
+.\[margin-inline\:calc\(var\(--padding-xsmall\)\*-1\)\] {
+    margin-inline: calc(var(--padding-xsmall)*-1)
+}
+
 .\[object-fit\:cover\] {
     object-fit: cover
 }
@@ -8955,6 +9022,10 @@ body {
 
 .\[overflow-x\:hidden\] {
     overflow-x: hidden
+}
+
+.\[overflow\:hidden\] {
+    overflow: hidden
 }
 
 .\[padding\:0\] {
@@ -9081,9 +9152,21 @@ body {
     opacity: 1
 }
 
+.focus-visible\:stroke-system-alert:focus-visible {
+    border-color: var(--color-system-alert)
+}
+
+.focus-visible\:stroke-system-emphasis:focus-visible {
+    border-color: var(--color-system-emphasis)
+}
+
 .focus-visible\:outline-focus:focus-visible {
     outline: var(--stroke-thicker)solid var(--color-selection-start);
     outline-offset: var(--stroke-thicker)
+}
+
+.focus-visible\:outline-none:focus-visible {
+    outline: var(--stroke-none)solid var(--color-none)
 }
 
 .focus-visible\:\[outline-color\:var\(--color-system-emphasis\)\]:focus-visible {
@@ -9178,6 +9261,10 @@ body {
 .group\/toggle[data-state=unchecked] .group-data-\[state\=unchecked\]\/toggle\:size-0 {
     width: var(--size-0);
     height: var(--size-0)
+}
+
+.group\/interactable[data-highlighted] .group-data-\[highlighted\]\/interactable\:bg-\[var\(--color-state-hover\)\] {
+    background-color: var(--color-state-hover)
 }
 
 .group\/toggle[data-state=checked] .group-data-\[state\=checked\]\/toggle\:opacity-\[1\] {
@@ -9347,6 +9434,14 @@ body {
 
 .\[\&_a\]\:\[font-weight\:700\] a {
     font-weight: 700
+}
+
+.foundation-web-menu-section+.\[\.foundation-web-menu-section\+\&\]\:\[margin-block-start\:calc\(var\(--padding-small\)\*2\)\] {
+    margin-top: calc(var(--padding-small)*2)
+}
+
+.foundation-web-menu-section+.\[\.foundation-web-menu-section\+\&\]\:\[margin-block-start\:calc\(var\(--padding-xsmall\)\*2\)\] {
+    margin-top: calc(var(--padding-xsmall)*2)
 }
 
 @media (pointer:coarse) and (not (any-pointer:fine)) {

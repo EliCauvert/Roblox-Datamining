@@ -292,6 +292,7 @@ Roblox.LangDynamic["Feature.RobloxSubscription"] = {
     "Description.PlusDaysItemClaimedBody": "Redeemed. Tap to equip item.",
     "Description.PlusDaysItemTitle": "Today's Plus Days item",
     "Description.Benefit.SpawnEffects": "Spawn effects",
-    "Description.Benefit.SpawnEffectsSubtitle": "Stand out every time you arrive in a game"
+    "Description.Benefit.SpawnEffectsSubtitle": "Stand out every time you arrive in a game",
+    "Description.Benefit.SpawnEffectsAppTheme": "Customize spawn effects and app theme"
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.RobloxSubscription");
