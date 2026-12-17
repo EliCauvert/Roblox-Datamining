@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "bb9bbe5a-a0db-2862-2729-a88d7aed0f0b")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "247db122-e83d-4c9e-8b46-513281a3b07d")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 28199, (r, t, e) => {
@@ -1421,38 +1421,40 @@
             production: "roblox.com"
         } [a];
     r.s(["defaultRootDomain", 0, h, "resolveDomain", 0, r => (0, t.arrayIncludes)(f, r) ? r : h], 577896)
-}, 519003, 815079, r => {
+}, 519003, 725397, 815079, r => {
     "use strict";
     var t = r.i(357355),
-        e = r.i(577896),
-        n = r.i(587541),
-        o = r.i(152972);
-    let i = (r, t) => n.Url.parse(`https://${r}.${t}`).getOrThrow(),
-        s = n.Url.parseWithOptions("https://apis.rbxcdn.com", {
+        e = r.i(577896);
+    let n = () => (0, e.resolveDomain)(t.document?.documentElement.dataset.domain);
+    r.s(["getPageDomain", 0, n], 725397);
+    var o = r.i(587541),
+        i = r.i(152972);
+    let s = (r, t) => o.Url.parse(`https://${r}.${t}`).getOrThrow(),
+        a = o.Url.parseWithOptions("https://apis.rbxcdn.com", {
             domainAllowlist: ["apis.rbxcdn.com"]
         }).getOrThrow(),
-        a = new Map,
-        u = r => {
-            let t = a.get(r);
+        u = new Map,
+        f = r => {
+            let t = u.get(r);
             if (void 0 === t) {
                 let e;
-                e = i("apis", r), t = {
+                e = s("apis", r), t = {
                     rootDomain: r,
-                    wwwRoblox: i("www", r),
+                    wwwRoblox: s("www", r),
                     apiGateway: e,
-                    apiGatewayCdn: "production" === o.robloxEnv ? s : e,
-                    metricsApi: i("metrics", r),
-                    authApi: i("auth", r),
-                    localeApi: i("locale", r),
-                    eventStreamApi: i("ecsv2", r)
-                }, a.set(r, t)
+                    apiGatewayCdn: "production" === i.robloxEnv ? a : e,
+                    metricsApi: s("metrics", r),
+                    authApi: s("auth", r),
+                    localeApi: s("locale", r),
+                    eventStreamApi: s("ecsv2", r)
+                }, u.set(r, t)
             }
             return t
         };
-    u(e.defaultRootDomain);
-    let f = i("create", e.defaultRootDomain);
-    n.Url.parse("https://corp.roblox.com").getOrThrow(), r.s(["baseUrlsForDomain", 0, u, "createRoblox", 0, f], 815079), r.s(["getPageBaseUrls", 0, () => u((0, e.resolveDomain)(t.document?.documentElement.dataset.domain))], 519003)
+    f(e.defaultRootDomain);
+    let h = s("create", e.defaultRootDomain);
+    o.Url.parse("https://corp.roblox.com").getOrThrow(), r.s(["baseUrlsForDomain", 0, f, "createRoblox", 0, h], 815079), r.s(["getPageBaseUrls", 0, () => f(n())], 519003)
 }]);
 
-//# debugId=bb9bbe5a-a0db-2862-2729-a88d7aed0f0b
-//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0hj53m_.iw~sx.js.map
+//# debugId=247db122-e83d-4c9e-8b46-513281a3b07d
+//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0ni.jr_bls7fk.js.map

@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "768659f0-c91e-1e2a-1d1b-23822ae26571")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "52900cb3-f5f6-2d2d-a54e-6004a30a19d4")
     } catch (e) {}
 }();
 (() => {
@@ -2204,12 +2204,13 @@
             },
             F = (a, b) => !0 === a && !0 === b ? r : !0 !== a && !0 !== b ? q : [...q, ...!0 === a ? [g.G.TextDocument] : [], ...!0 === b ? [g.G.Voice] : []],
             G = a => null != a && t.has(a),
-            H = a => {
+            H = a => a.sources.includes(h.f.Created),
+            I = a => {
                 if (null == a) return;
                 let b = a instanceof Date ? a : new Date(a);
                 return Number.isNaN(b.getTime()) ? void 0 : b
             },
-            I = /^[1-9]\d*$/;
+            J = /^[1-9]\d*$/;
         a.s(["$", 0, a => "All" === a, "A", 0, a => null != a && x.has(a), "B", 0, B, "C", 0, A, "D", 0, a => a !== g.G.TextDocument && a !== g.G.Voice, "G", 0, k, "L", 0, a => {
             let {
                 defaultSource: b,
@@ -2231,7 +2232,7 @@
             ...null == d ? {} : {
                 isArchived: d
             }
-        }), "O", 0, F, "P", 0, G, "Q", 0, a => a.sources.includes(h.f.Created), "X", 0, (a, b) => a.filter(a => b ? "Archived" === a.state : "Archived" !== a.state), "Z", 0, "created_desc", "_", 0, a => a !== g.G.TextDocument && a !== g.G.Voice, "a", 0, a => a ? "All" : h.f.Created, "b", 0, (a, b, c) => {
+        }), "O", 0, F, "P", 0, G, "Q", 0, H, "X", 0, (a, b) => a.filter(a => b ? "Archived" === a.state : "Archived" !== a.state), "Z", 0, "created_desc", "_", 0, a => a !== g.G.TextDocument && a !== g.G.Voice, "a", 0, a => a ? "All" : h.f.Created, "b", 0, (a, b, c) => {
             let d = new Set(a.map(a => a.assetId));
             return [...a, ...[...b.values()].filter(a => null != a.assetType && (0 === c.length || c.includes(a.assetType)) && !d.has(a.assetId))]
         }, "c", 0, (a, b, c) => a === i.f.TextDocument ? !0 === b : a === i.f.Voice ? !0 === c : y.has(a), "d", 0, j, "e", 0, a => null != a && s.has(a), "g", 0, m, "h", 0, (a, b, c) => null != a && !!u.has(a) && (v.has(a) ? !0 === b : !w.has(a) || !0 === c), "i", 0, a => {
@@ -2249,7 +2250,7 @@
                 assetType: (a => {
                     if (null != a) return D[a.toString().toUpperCase()]
                 })(p.assetType),
-                created: H(p.createTime),
+                created: I(p.createTime),
                 creatorName: null == s || 0 === s.length ? void 0 : s,
                 isPackage: (null == (k = a.assetItem) ? void 0 : k.isPackage) === !0,
                 moderationState: t === f.N.Approved || t === f.N.Rejected || t === f.N.Reviewing ? t : void 0,
@@ -2263,11 +2264,11 @@
                     })
                 }), [...n]),
                 state: p.state === f.A.Active || p.state === f.A.Archived ? p.state : void 0,
-                updated: H(p.updateTime),
-                revisionId: null != (o = p.revisionId) && I.test(o) ? Number(o) : void 0,
+                updated: I(p.updateTime),
+                revisionId: null != (o = p.revisionId) && J.test(o) ? Number(o) : void 0,
                 versionStatus: p.versionStatus === f.e.Draft || p.versionStatus === f.e.Published ? p.versionStatus : void 0
             }
-        }, "j", 0, (a, b) => a === p[b].ascending ? "ascending" : a === p[b].descending ? "descending" : "none", "k", 0, a => "grid" === a || "list" === a, "n", 0, a => n.some(b => b === a), "o", 0, (a, b) => b || G(1 === a.length ? a[0] : void 0), "p", 0, l, "v", 0, (a, b) => b.trim().length > 0 ? void 0 : o[a], "w", 0, (a, b) => null != b ? {
+        }, "j", 0, (a, b) => a === p[b].ascending ? "ascending" : a === p[b].descending ? "descending" : "none", "k", 0, a => "grid" === a || "list" === a, "m", 0, a => a.assetType === g.G.Voice && a.sources.includes(h.f.Shared) && !H(a), "n", 0, a => n.some(b => b === a), "o", 0, (a, b) => b || G(1 === a.length ? a[0] : void 0), "p", 0, l, "v", 0, (a, b) => b.trim().length > 0 ? void 0 : o[a], "w", 0, (a, b) => null != b ? {
             type: g.c.Group,
             id: b
         } : null != a ? {
@@ -3168,5 +3169,5 @@
     }]);
 })()
 
-//# debugId=768659f0-c91e-1e2a-1d1b-23822ae26571
-//# sourceMappingURL=13x82iceo6nhj.js.map
+//# debugId=52900cb3-f5f6-2d2d-a54e-6004a30a19d4
+//# sourceMappingURL=0av3nb61iu28u.js.map

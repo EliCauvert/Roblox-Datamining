@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "d1ef1028-6bc8-e60f-4775-815633e2a5f0")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "aedceaf6-1295-b7ae-051e-a1b25c18f8ff")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 384778, e => {
@@ -1008,28 +1008,6 @@
         STUDIO: 2,
         DIAGNOSTIC: 3
     }], 778579)
-}, 309937, e => {
-    "use strict";
-    var t = e.i(357355),
-        i = e.i(792519),
-        a = e.i(347330),
-        s = e.i(813608);
-    e.s(["authenticatedUser", 0, () => {
-        let e = (0, a.getCurrentUser)();
-        return null == e ? null : {
-            isAuthenticated: !0,
-            id: (0, i.userIdToNumber)(e.id),
-            name: e.userName ?? null,
-            displayName: e.displayName ?? null,
-            created: t.document?.documentElement.dataset[s.userDataAttrs.created] ?? null,
-            isUnder13: e.isUnder13,
-            isPremiumUser: e.isPremiumUser,
-            hasVerifiedBadge: e.isVerified
-        }
-    }, "isAuthenticated", 0, () => null != (0, a.getCurrentUser)(), "isBlackbirdUser", 0, () => (0, a.getCurrentUser)()?.membership === "blackbird", "isUnder13", 0, () => (0, a.getCurrentUser)()?.isUnder13 ?? !1, "userId", 0, () => {
-        let e = (0, a.getCurrentUser)();
-        return null == e ? null : (0, i.userIdToNumber)(e.id)
-    }])
 }, 371078, e => {
     "use strict";
     var t = e.i(519003);
@@ -1057,6 +1035,28 @@
             "/asset/request-thumbnail-fix": `https://assetgame.${i}/asset/request-thumbnail-fix`
         })[a.toLowerCase()];
         return void 0 === s && (s = `${window.location.protocol}//${window.location.hostname}${a}`), s
+    }])
+}, 309937, e => {
+    "use strict";
+    var t = e.i(357355),
+        i = e.i(792519),
+        a = e.i(347330),
+        s = e.i(813608);
+    e.s(["authenticatedUser", 0, () => {
+        let e = (0, a.getCurrentUser)();
+        return null == e ? null : {
+            isAuthenticated: !0,
+            id: (0, i.userIdToNumber)(e.id),
+            name: e.userName ?? null,
+            displayName: e.displayName ?? null,
+            created: t.document?.documentElement.dataset[s.userDataAttrs.created] ?? null,
+            isUnder13: e.isUnder13,
+            isPremiumUser: e.isPremiumUser,
+            hasVerifiedBadge: e.isVerified
+        }
+    }, "isAuthenticated", 0, () => null != (0, a.getCurrentUser)(), "isBlackbirdUser", 0, () => (0, a.getCurrentUser)()?.membership === "blackbird", "isUnder13", 0, () => (0, a.getCurrentUser)()?.isUnder13 ?? !1, "userId", 0, () => {
+        let e = (0, a.getCurrentUser)();
+        return null == e ? null : (0, i.userIdToNumber)(e.id)
     }])
 }, 423517, 257771, e => {
     "use strict";
@@ -1154,5 +1154,5 @@
     }], 266712)
 }]);
 
-//# debugId=d1ef1028-6bc8-e60f-4775-815633e2a5f0
-//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0evupj9meb-o7.js.map
+//# debugId=aedceaf6-1295-b7ae-051e-a1b25c18f8ff
+//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/144qvvlngbyh2.js.map

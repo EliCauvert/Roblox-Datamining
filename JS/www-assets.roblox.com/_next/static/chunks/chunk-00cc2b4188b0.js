@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "273ad57e-b778-e213-7be8-79ba8682be99")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "96bdcfc2-bec2-8ac8-b24d-43dea09c06b3")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 935027, e => {
@@ -11,10 +11,10 @@
     var t = e.i(809804),
         a = e.i(371847),
         s = e.i(865581),
-        n = e.i(357355),
-        l = e.i(713639),
-        r = e.i(801827),
-        u = e.i(116163);
+        l = e.i(357355),
+        n = e.i(713639),
+        u = e.i(801827),
+        r = e.i(116163);
     let i = (0, s.default)(() => (e.A(231660).then(e => {
             let {
                 prefetchPrivateMessagesStartupRequests: t
@@ -32,24 +32,24 @@
             let {
                 inboxHeading: t,
                 controlHeading: s
-            } = e, l = (0, a.use)(t);
+            } = e, n = (0, a.use)(t);
             return (0, a.useEffect)(() => {
-                null != l && null != n.document && (n.document.title = `${l} - Roblox`)
-            }, [l]), l ?? s
+                null != n && null != l.document && (l.document.title = `${n} - Roblox`)
+            }, [n]), n ?? s
         };
     e.s(["default", 0, function(e) {
         let {
             inboxHeading: s
-        } = e, n = (0, r.useTranslationsInternal)(), d = (0, l.useFormatter)(), o = (0, a.useMemo)(() => (e, t, a) => {
+        } = e, l = (0, u.useTranslationsInternal)(), o = (0, n.useFormatter)(), d = (0, a.useMemo)(() => (e, t, a) => {
             let s = e.replaceAll(".", ":"),
-                l = c.find(e => n.has(`${e}.${s}`));
-            return l ? n(`${l}.${s}`) : a ?? ""
-        }, [n]), h = (0, a.useCallback)(e => {
+                n = c.find(e => l.has(`${e}.${s}`));
+            return n ? l(`${n}.${s}`) : a ?? ""
+        }, [l]), h = (0, a.useCallback)(e => {
             let {
                 userId: a,
                 altName: s
             } = e;
-            return (0, t.jsx)(u.Thumbnail2d, {
+            return (0, t.jsx)(r.Thumbnail2d, {
                 targetId: a,
                 type: "AvatarHeadShot",
                 altName: s
@@ -57,31 +57,31 @@
         }, []), g = (0, a.useMemo)(() => e => {
             let t = new Date(e);
             if (Number.isNaN(t.getTime())) return "";
-            let a = t.getFullYear() === new Date().getFullYear() ? d.dateTime(t, {
+            let a = t.getFullYear() === new Date().getFullYear() ? o.dateTime(t, {
                 month: "short",
                 day: "numeric"
-            }) : d.dateTime(t, {
+            }) : o.dateTime(t, {
                 year: "numeric",
                 month: "numeric",
                 day: "numeric"
             });
-            return `${a} | ${d.dateTime(t,{hour:"numeric",minute:"numeric"})}`
-        }, [d]), f = (0, a.useMemo)(() => e => {
+            return `${a} | ${o.dateTime(t,{hour:"numeric",minute:"numeric"})}`
+        }, [o]), f = (0, a.useMemo)(() => e => {
             let t = new Date(e);
-            return Number.isNaN(t.getTime()) ? "" : d.dateTime(t, {
+            return Number.isNaN(t.getTime()) ? "" : o.dateTime(t, {
                 dateStyle: "full"
             })
-        }, [d]);
+        }, [o]);
         return (0, t.jsx)(i, {
-            translate: o,
+            translate: d,
             renderThumbnail: h,
             formatListDate: g,
             formatDetailDate: f,
             heading: (0, t.jsx)(a.Suspense, {
-                fallback: o("Heading.Message"),
+                fallback: d("Heading.Message"),
                 children: (0, t.jsx)(m, {
                     inboxHeading: s,
-                    controlHeading: o("Heading.Message")
+                    controlHeading: d("Heading.Message")
                 })
             })
         })
@@ -89,8 +89,8 @@
 }, 231660, e => {
     e.v(t => Promise.all(["static/chunks/0yslyddjb4pf~.js", "static/chunks/0w_67x6lu0try.js"].map(t => e.l(t))).then(() => t(56965)))
 }, 482195, e => {
-    e.v(t => Promise.all(["static/chunks/05-93.26nbtt7.js", "static/chunks/0w_67x6lu0try.js", "static/chunks/0r60a2~_n_.nf.js", "static/chunks/0.dfs.yhrg8ps.js", "static/chunks/0ak4u_.7q-nex.css"].map(t => e.l(t))).then(() => t(325952)))
+    e.v(t => Promise.all(["static/chunks/05-93.26nbtt7.js", "static/chunks/0w_67x6lu0try.js", "static/chunks/0hv9dm30j35f5.js", "static/chunks/0qlm4k_.k5ej9.js", "static/chunks/0cup3otw7fe0~.css"].map(t => e.l(t))).then(() => t(325952)))
 }]);
 
-//# debugId=273ad57e-b778-e213-7be8-79ba8682be99
-//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0gm68425je57s.js.map
+//# debugId=96bdcfc2-bec2-8ac8-b24d-43dea09c06b3
+//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0b7.lw8i8t~.m.js.map

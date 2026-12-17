@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "0f809a05-045a-aaad-4647-57143f005461")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "7fd207c6-a82c-aa84-8469-00b6338d2c39")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, 603134, e => {
@@ -610,8 +610,8 @@
         E = "AcceptTrustedFriendViaLinkWithVpcRecipient",
         B = "AcceptTrustedFriendWithVpcRecipient",
         X = "AcceptTrustedFriendViaLink",
-        G = "AcceptTrustedFriend",
-        W = "PendingTrustedConnection",
+        W = "AcceptTrustedFriend",
+        G = "PendingTrustedConnection",
         R = "PendingIncomingTrustedConnection",
         F = {
             connectedOneYear: "Label.ConnectedOneYear",
@@ -644,11 +644,11 @@
             [x]: Y,
             [S]: T,
             [I]: T,
-            [W]: T,
+            [G]: T,
             [E]: L,
             [B]: L,
             [X]: L,
-            [G]: L,
+            [W]: L,
             [R]: L
         },
         P = "trustedFriendsOk",
@@ -713,7 +713,7 @@
                 },
                 handler: z
             },
-            [G]: {
+            [W]: {
                 primary: {
                     textKey: "Action.Accept"
                 },
@@ -732,7 +732,7 @@
                 },
                 handler: M
             },
-            [W]: {
+            [G]: {
                 primary: {
                     textKey: "Action.Add",
                     isDisabled: !0
@@ -1328,8 +1328,8 @@
         eE = e.i(778579),
         eB = e.i(817396),
         eX = e.i(82927),
-        eG = e.i(347330);
-    let eW = {
+        eW = e.i(347330);
+    let eG = {
             subscribe: (e, t, n) => {
                 let a, r = !0;
                 return (0, b.getRealtimeClient)().then(l => {
@@ -1559,7 +1559,7 @@
         getReportAbuseConfig: () => eU("report-abuse-ui"),
         callGuacBehaviour: eU,
         getDeviceMeta: () => (0, eI.getDeviceMeta)(),
-        getCurrentUserId: () => String((0, eG.getCurrentUser)()?.id ?? ""),
+        getCurrentUserId: () => String((0, eW.getCurrentUser)()?.id ?? ""),
         hashStringWithSha256: e => (0, eC.hashStringWithSha256)(e),
         TrustedFriendsModal: e => {
             let {
@@ -1613,7 +1613,7 @@
                 return
             }
             if (!e.value.layers[eO]?.experimentName) return;
-            let t = (0, eG.getCurrentUser)()?.id;
+            let t = (0, eW.getCurrentUser)()?.id;
             (0, eQ.sendEvent)(eD.EXPOSED_EVENT_NAME, eD.EXPERIMENTATION_TARGET_NAME, (0, eM.buildLayerExposureEvent)(e.value, eO, null == t ? 0 : (0, eH.userIdToNumber)(t), (0, e_.getBrowserTrackerId)() || "0"))
         }, e0 = "Website.Navigation", e2 = o.looseObject({
             layers: o.record(o.string(), o.looseObject({
@@ -1631,7 +1631,7 @@
                         credentials: "include"
                     }).getOrThrow();
                     if (!e.layers[e0]?.experimentName) return;
-                    let t = (0, eG.getCurrentUser)()?.id;
+                    let t = (0, eW.getCurrentUser)()?.id;
                     (0, eQ.sendEvent)(eD.EXPOSED_EVENT_NAME, eD.EXPERIMENTATION_TARGET_NAME, (0, eM.buildLayerExposureEvent)(e, e0, null == t ? 0 : (0, eH.userIdToNumber)(t), (0, e_.getBrowserTrackerId)() || "0"))
                 } catch {
                     e5 = !1
@@ -1656,7 +1656,7 @@
                 return
             }
             if (!e.value.layers[e3]?.experimentName) return;
-            let t = (0, eG.getCurrentUser)()?.id;
+            let t = (0, eW.getCurrentUser)()?.id;
             (0, eQ.sendEvent)(eD.EXPOSED_EVENT_NAME, eD.EXPERIMENTATION_TARGET_NAME, (0, eM.buildLayerExposureEvent)(e.value, e3, null == t ? 0 : (0, eH.userIdToNumber)(t), (0, e_.getBrowserTrackerId)() || "0"))
         }, e7 = "Website.TopSearchResultsPage.Exposure", e6 = o.looseObject({
             layers: o.record(o.string(), o.looseObject({
@@ -1678,7 +1678,7 @@
             }
             let t = e.value.layers[e7]?.parameters;
             if (null == t || !("shouldShowTopResults" in t)) return;
-            let n = (0, eG.getCurrentUser)()?.id;
+            let n = (0, eW.getCurrentUser)()?.id;
             (0, eQ.sendEvent)(eD.EXPOSED_EVENT_NAME, eD.EXPERIMENTATION_TARGET_NAME, (0, eM.buildLayerExposureEvent)(e.value, e7, null == n ? 0 : (0, eH.userIdToNumber)(n), (0, e_.getBrowserTrackerId)() || "0"))
         }, tn = o.object({
             plusIdentityBadgeEnabled: o.optional(o.boolean())
@@ -1845,9 +1845,9 @@
                 unreadNotifications: t
             } = e;
             return t
-        }).getOrThrow(), tG = () => c.postUntyped(tB("/v2/stream-notifications/clear-unread"), {}, {
+        }).getOrThrow(), tW = () => c.postUntyped(tB("/v2/stream-notifications/clear-unread"), {}, {
             credentials: "include"
-        }).map(() => void 0).getOrThrow(), tW = (e, t) => {
+        }).map(() => void 0).getOrThrow(), tG = (e, t) => {
             let n, a = !0,
                 r = () => {
                     t()
@@ -1872,19 +1872,6 @@
         }).data, tT = e => tF(e.id)?.displayName ?? e.displayName ?? "", tL = e => tF(e.id)?.hasVerifiedBadge ?? e.hasVerifiedBadge, tj = o.object({
             access: o.string()
         }), tY = o.object({
-            eligibility: o.union([o.string(), o.number()])
-        }), tk = new Map([
-            ["Invalid", "Invalid"],
-            ["Eligible", "Eligible"],
-            ["Ineligible", "Ineligible"],
-            [0, "Invalid"],
-            [1, "Eligible"],
-            [2, "Ineligible"]
-        ]), tP = o.object({
-            referrals: o.array(o.object({
-                senderUserId: o.union([o.number(), o.string()])
-            }))
-        }), tU = o.object({
             prefix: o.string(),
             algorithmName: o.string(),
             entries: o.array(o.object({
@@ -1896,7 +1883,7 @@
                 searchQuery: o.string(),
                 trendingSearchStartDateTime: o.nullable(o.string())
             }))
-        }), tJ = o.object({
+        }), tk = o.object({
             Args: o.object({
                 Prefix: o.string(),
                 Limit: o.number(),
@@ -1906,10 +1893,10 @@
                 Query: o.string(),
                 Score: o.number()
             }))
-        }), tz = new AbortController, tD = () => (tz.abort(), (tz = new AbortController).signal), tM = e => c.get((0, g.getPageBaseUrls)().apiGateway.withPath(`/games-autocomplete/v1/get-suggestion/${encodeURIComponent(e.toLowerCase())}`), tU, {
+        }), tP = new AbortController, tU = () => (tP.abort(), (tP = new AbortController).signal), tJ = e => c.get((0, g.getPageBaseUrls)().apiGateway.withPath(`/games-autocomplete/v1/get-suggestion/${encodeURIComponent(e.toLowerCase())}`), tY, {
             credentials: "include",
-            signal: tD()
-        }).getOrThrow(), t_ = (e, t, n, a, r) => {
+            signal: tU()
+        }).getOrThrow(), tz = (e, t, n, a, r) => {
             var l;
             let i, s;
             return c.get((r ? (0, g.getPageBaseUrls)().apiGateway : (0, g.getPageBaseUrls)().apiGatewayCdn).withPath("/autocomplete-avatar/v2/suggest").withSearchParams({
@@ -1917,9 +1904,9 @@
                 limit: String(n),
                 lang: t,
                 q: a
-            }), tJ, {
+            }), tk, {
                 credentials: "include",
-                signal: (l = tD(), i = new AbortController, s = setTimeout(() => {
+                signal: (l = tU(), i = new AbortController, s = setTimeout(() => {
                     i.abort(new DOMException("The request timed out.", "TimeoutError"))
                 }, 5e3), l.addEventListener("abort", () => {
                     clearTimeout(s), i.abort(l.reason)
@@ -1927,7 +1914,7 @@
                     once: !0
                 }), i.signal)
             }).getOrThrow()
-        }, tH = e => e instanceof u.AbortError && "Abort" === e.cause.code, tQ = e => {
+        }, tD = e => e instanceof u.AbortError && "Abort" === e.cause.code, tM = e => {
             let {
                 universeId: t,
                 onLoad: n
@@ -1940,7 +1927,7 @@
                 containerClassName: "thumbnail-icon",
                 onLoad: n
             })
-        }, tO = e => {
+        }, t_ = e => {
             let {
                 userId: t,
                 altName: n,
@@ -1953,7 +1940,7 @@
                 containerClassName: r,
                 includeProfileFrame: !0
             })
-        }, tK = () => {
+        }, tH = () => {
             let {
                 data: e = !1
             } = (0, s.useQuery)(ta);
@@ -1967,15 +1954,14 @@
             ageBadgeControl: o,
             showUncheckedBadge: u,
             pageName: d,
-            isReferralRolloutEnabled: m,
-            isTopNavDownloadEnabled: b,
-            isTopSearchResultsEnabled: h,
-            serverHints: A
+            isTopNavDownloadEnabled: m,
+            isTopSearchResultsEnabled: b,
+            serverHints: h
         } = e;
         return (0, a.jsx)(tl, {
             user: t,
             location: n,
-            serverHints: A,
+            serverHints: h,
             ageBadgeControl: o,
             showUncheckedBadge: u,
             getIntAuthCompliancePolicy: ts,
@@ -1989,95 +1975,49 @@
             getUserCurrency: tb,
             getCreditBalanceForNavigation: tf,
             getRobuxBadge: ty,
-            isTopNavDownloadEnabled: () => b,
-            getIsTopSearchResultsEnabled: () => h,
+            isTopNavDownloadEnabled: () => m,
+            getIsTopSearchResultsEnabled: () => b,
             logTopSearchResultsExposure: tt,
             logout: tv,
             getAccountSwitcherEnabled: tV,
             getLogoutPromptsServiceEnabled: tx,
             shouldShowLegacyEmailUpsell: tE,
             getNotificationUnreadCount: tX,
-            clearNotificationUnread: tG,
-            subscribeRealTime: tW,
-            AvatarHeadshot: tO,
+            clearNotificationUnread: tW,
+            subscribeRealTime: tG,
+            AvatarHeadshot: t_,
             useLiveUserNameForDisplay: tT,
             useHasVerifiedBadge: tL,
             useStreamedValue: l.use,
-            useIsPlusBadgeEnabled: tK,
-            isReferralRolloutEnabled: m,
-            usePlusStatus: e => ((e, t, n, a) => {
-                let r = e && !t,
-                    {
-                        data: l,
-                        isPending: i
-                    } = (0, s.useQuery)({
-                        queryKey: ["plus-referrals", "viewer-subscription"],
-                        enabled: r,
-                        queryFn: () => c.get((0, g.getPageBaseUrls)().apiGateway.withPath("/access-management/v1/upsell-feature-access").withSearchParams({
-                            featureName: "IsRobloxPlusSubscribed",
-                            namespace: "subscriptions/PlusSubscription"
-                        }), tj, {
-                            credentials: "include"
-                        }).map(e => {
-                            let {
-                                access: t
-                            } = e;
-                            return "Granted" === t
-                        }).getOrThrow(),
-                        staleTime: 1 / 0
-                    }),
-                    o = t || !0 === l,
-                    u = r && i,
-                    {
-                        data: d
-                    } = (0, s.useQuery)({
-                        queryKey: ["plus-referrals", "sender-eligibility"],
-                        enabled: n && o,
-                        queryFn: async () => {
-                            let e = await a;
-                            return null != e ? tk.get(e) : c.get((0, g.getPageBaseUrls)().apiGateway.withPath("/subscriptions/v2/referral-eligibility"), tY, {
-                                credentials: "include"
-                            }).map(e => {
-                                let {
-                                    eligibility: t
-                                } = e;
-                                return tk.get(t)
-                            }).getOrThrow()
-                        },
-                        staleTime: 1 / 0
-                    }),
-                    {
-                        data: m
-                    } = (0, s.useQuery)({
-                        queryKey: ["plus-referrals", "pending-referrer"],
-                        enabled: n && e && !u && !o,
-                        queryFn: () => c.get((0, g.getPageBaseUrls)().apiGateway.withPath("/subscriptions/v2/referrals").withSearchParams({
-                            Status: "1",
-                            PageSize: "5"
-                        }), tP, {
-                            credentials: "include"
-                        }).map(e => {
-                            let {
-                                referrals: t
-                            } = e, n = t.at(0);
-                            return void 0 === n ? null : String(n.senderUserId)
-                        }).getOrNull(),
-                        staleTime: 1 / 0
-                    });
-                return {
-                    isPlusSubscriber: o,
-                    isPlusStatusLoading: u,
-                    senderEligibility: d,
-                    pendingReferrerId: m ?? void 0
-                }
-            })(null != t, r, e, A.plusReferralEligibilityStream),
-            getGamesAutocompleteSuggestions: tM,
-            getAvatarAutocompleteSuggestions: t_,
-            isSearchRequestCancelled: tH,
+            useIsPlusBadgeEnabled: tH,
+            useIsPlusSubscriber: () => ((e, t) => {
+                let {
+                    data: n
+                } = (0, s.useQuery)({
+                    queryKey: ["plus-referrals", "viewer-subscription"],
+                    enabled: e && !t,
+                    queryFn: () => c.get((0, g.getPageBaseUrls)().apiGateway.withPath("/access-management/v1/upsell-feature-access").withSearchParams({
+                        featureName: "IsRobloxPlusSubscribed",
+                        namespace: "subscriptions/PlusSubscription"
+                    }), tj, {
+                        credentials: "include"
+                    }).map(e => {
+                        let {
+                            access: t
+                        } = e;
+                        return "Granted" === t
+                    }).getOrThrow(),
+                    staleTime: 1 / 0
+                });
+                return t || !0 === n
+            })(null != t, r),
+            getGamesAutocompleteSuggestions: tJ,
+            getAvatarAutocompleteSuggestions: tz,
+            isSearchRequestCancelled: tD,
             getInternalPageName: () => d,
             getLocale: p.getLocale,
-            GameIconThumbnail: tQ,
-            notificationStreamTransport: eW,
+            GameIconThumbnail: tM,
+            notificationStreamTransport: eG,
             notificationStreamHost: eJ,
             captureNotificationStreamError: (e, t) => {
                 (0, i.captureException)(e, t)
@@ -2318,7 +2258,7 @@
             userId: u,
             osName: d,
             isInApp: b
-        } = e, [f, Z] = (0, n.useState)(null), [x, X] = (0, n.useState)(!1), [G, W] = (0, n.useState)(!1), R = (0, n.useRef)(null), F = (0, n.useRef)(null);
+        } = e, [f, Z] = (0, n.useState)(null), [x, X] = (0, n.useState)(!1), [W, G] = (0, n.useState)(!1), R = (0, n.useRef)(null), F = (0, n.useRef)(null);
         (0, n.useEffect)(() => {
             let e, t, n, r, l = (C?.(), e = (0, g.createAppShellTracker)(p.observabilityRegistry, (0, m.createFireTelemetryCounter)(p.observabilityRegistry.featureName), "nextjs"), t = {
                     onClick: t => {
@@ -2430,7 +2370,7 @@
                         }), console.error(e), X(!0)
                     },
                     onGuestLaunch: () => {
-                        W(!0)
+                        G(!0)
                     },
                     ...b ? {
                         launchInApp: V
@@ -2468,9 +2408,9 @@
                 unmount: () => {
                     X(!1)
                 }
-            }) : null, G ? (0, t.jsx)(E, {
+            }) : null, W ? (0, t.jsx)(E, {
                 unmount: () => {
-                    W(!1)
+                    G(!1)
                 }
             }) : null]
         })
@@ -2701,7 +2641,7 @@
         E = e.i(559659),
         B = e.i(358239);
     let X = (0, E.createFireTelemetryHistogram)("WWW_PageTelemetry", {}),
-        G = {
+        W = {
             ServerList: .001,
             Home: .003,
             Profile: .003,
@@ -2769,7 +2709,7 @@
             SduiLandingPage_survival: 1,
             SduiLandingPage_the_hunt_roblox_20: 1
         },
-        W = /[^A-Za-z0-9_]/g,
+        G = /[^A-Za-z0-9_]/g,
         R = {
             ttfb: "TTFB",
             fcp: "FCP",
@@ -2857,8 +2797,8 @@
                                 }).catch(() => {}),
                                 function(e, t, n) {
                                     if (!e) return;
-                                    let a = (void 0 === t || "" === t ? "Unknown" : t).replace(W, "_");
-                                    if (Math.random() >= (G[a] ?? .05)) return;
+                                    let a = (void 0 === t || "" === t ? "Unknown" : t).replace(G, "_");
+                                    if (Math.random() >= (W[a] ?? .05)) return;
                                     let {
                                         appType: r,
                                         browser: l,
@@ -3068,5 +3008,5 @@
     }], 180158)
 }]);
 
-//# debugId=0f809a05-045a-aaad-4647-57143f005461
-//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/0qlp-xqmr01.w.js.map
+//# debugId=7fd207c6-a82c-aa84-8469-00b6338d2c39
+//# sourceMappingURL=https://internal-assets.rbxcdn.com/_next/static/chunks/02royymsaeuea.js.map
