@@ -2527,12 +2527,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,Partager le lien
 Feature.Build.Action.ShowMore,Voir plus
+Feature.Build.Action.StartCreating,Commencer à créer
 Feature.Build.Action.Stats,Stats
 Feature.Build.Action.Stop,Arrêter
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,Mettre à jour la classification
 Feature.Build.Action.UpdateWithChanges,Mettre à jour avec les modifications
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,Voir le boost
 Feature.Build.Action.ViewUsage,Voir l'utilisation
 Feature.Build.Analytics.Action.AddFunnelTracking,Ajouter le suivi des entonnoirs
 Feature.Build.Analytics.AnalyzeChatPrompt,Analyse ma métrique {analyzeName} sur les  derniers {days} jours. Pourquoi est-elle importante et comment puis-je l'améliorer ?
@@ -2668,6 +2670,9 @@ Feature.Build.Description.PlaytestLatest,Tu es en train de tester la dernière v
 Feature.Build.Description.PlaytestLocked,Crée ton premier jeu pour commencer à le tester.
 Feature.Build.Description.PlaytesterAccess,Invite des amis à tester ton jeu en avant-première ou modifie son paramètre Audience pour permettre à davantage de personnes d'y jouer.
 Feature.Build.Description.PricingRules,Définir les règles de tarification
+Feature.Build.Description.PromoSheetBody,"Nous avons sélectionné quelques créateurs pour leur offrir une utilisation supplémentaire de Build, et vous en faites partie. Profitez-en avant la fin de l’offre."
+Feature.Build.Description.PromoUsageTooltipBody,Utilisation supplémentaire pour les fêtes. Utilisez-le avant qu'il ne disparaisse le {date}.
+Feature.Build.Description.PromoUsageTooltipBodyNoDate,Utilisation supplémentaire pour les fêtes. Utilisez-le avant qu'il ne disparaisse.
 Feature.Build.Description.PromoteGameFree,Permets à davantage de joueurs de découvrir ton jeu en un seul geste.
 Feature.Build.Description.PromoteGamePaid,Crée une annonce pour permettre à des millions de joueurs de découvrir ton jeu.
 Feature.Build.Description.PromoteGameWithAdCampaign,Diffuse une annonce pendant {durationDays} jour(s) pour faire découvrir ton jeu à davantage de personnes.
@@ -2721,6 +2726,8 @@ Feature.Build.Header.MoreSettings,Autres paramètres
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Annonces passées
 Feature.Build.Header.UpdateDetails,Modifier les détails
+Feature.Build.Heading.PromoSheetTitle,Vous avez un boost de vacances !
+Feature.Build.Heading.PromoUsageTooltipTitle,Boost des fêtes
 Feature.Build.Label.Access,Accès
 Feature.Build.Label.AdClicks,Clics sur l'annonce
 Feature.Build.Label.AdViews,Vues de l'annonce
@@ -2812,6 +2819,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,Tarification
 Feature.Build.Label.PricingOptions,Options de tarification
 Feature.Build.Label.Private,Privé
+Feature.Build.Label.PromoEndsDate,Se termine le {date}
 Feature.Build.Label.Public,Public
 Feature.Build.Label.PubliclyUnavailable,Non disponible au public
 Feature.Build.Label.Published,
@@ -5994,7 +6002,15 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 
 Feature.UniversalShareSheet.Response.SharedMessage,Le message a bien été envoyé
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Les messages ont bien été envoyés
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} autres
+Feature.UserLibrary.Action.RemoveFromSaved,Retirer des Enregistrements
+Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Label.MostSaved,Les plus enregistrés
+Feature.UserLibrary.Label.Saved,Enregistré
+Feature.UserLibrary.Label.Saves,Enregistrements
+Feature.UserLibrary.Message.AddedToSaved,Ajouté aux enregistrements
+Feature.UserLibrary.Message.RemovedFromSaved,Retiré des enregistrements
+Feature.UserLibrary.Message.SavePillTooltip,Enregistre-le pour l'ajouter à ta Bibliothèque
 Feature.UserLibrary.Response.RefreshFailed,Actualisation impossible
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Tu ne peux pas avoir davantage de serveurs privés gratuits pour ce jeu.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Tu ne peux pas avoir plus de serveurs privés gratuits actifs. Essaie de désactiver d'autres serveurs d'abord.

@@ -2509,12 +2509,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,Deellink
 Feature.Build.Action.ShowMore,Meer bekijken
+Feature.Build.Action.StartCreating,Begin met maken
 Feature.Build.Action.Stats,Statistieken
 Feature.Build.Action.Stop,Stop
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,Classificatie bijwerken
 Feature.Build.Action.UpdateWithChanges,Wijzigingen doorvoeren
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,Boost bekijken
 Feature.Build.Action.ViewUsage,Tegoed bekijken
 Feature.Build.Analytics.Action.AddFunnelTracking,Funneltracking toevoegen
 Feature.Build.Analytics.AnalyzeChatPrompt,Analyseer mijn {analyzeName} voor de afgelopen {days} dagen. Waarom is deze statistiek belangrijk en hoe kan ik deze verbeteren?
@@ -2650,6 +2652,9 @@ Feature.Build.Description.PlaytestLatest,Je bent je nieuwste versie aan het test
 Feature.Build.Description.PlaytestLocked,Je kunt beginnen met playtesten nadat je je eerste spel hebt gemaakt.
 Feature.Build.Description.PlaytesterAccess,Nodig vrienden uit als vroege testers of wijzig de instelling Doelgroep van je spel om meer mensen te laten spelen.
 Feature.Build.Description.PricingRules,Prijsregels instellen
+Feature.Build.Description.PromoSheetBody,"We hebben een paar makers uitgekozen die Build extra mogen gebruiken, en jij bent er een van. Haal er alles uit voordat het voorbij is."
+Feature.Build.Description.PromoUsageTooltipBody,Extra gebruik voor de feestdagen. Gebruik het voordat het op {date} is afgelopen.
+Feature.Build.Description.PromoUsageTooltipBodyNoDate,Extra gebruik voor de feestdagen. Gebruik het voordat het weg is.
 Feature.Build.Description.PromoteGameFree,Breng je spel met één tik onder de aandacht van meer spelers.
 Feature.Build.Description.PromoteGamePaid,Maak een advertentie om je spel onder de aandacht te brengen van miljoenen spelers.
 Feature.Build.Description.PromoteGameWithAdCampaign,"Plaats een advertentie die {durationDays} dagen loopt, zodat meer mensen je game kunnen vinden."
@@ -2703,6 +2708,8 @@ Feature.Build.Header.MoreSettings,Meer instellingen
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Afgelopen advertenties
 Feature.Build.Header.UpdateDetails,Details bijwerken
+Feature.Build.Heading.PromoSheetTitle,Je hebt een vakantieboost!
+Feature.Build.Heading.PromoUsageTooltipTitle,Feestdagenboost
 Feature.Build.Label.Access,Toegang
 Feature.Build.Label.AdClicks,Advertentieklikken
 Feature.Build.Label.AdViews,Advertentieweergaven
@@ -2794,6 +2801,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,Prijzen
 Feature.Build.Label.PricingOptions,Prijsopties
 Feature.Build.Label.Private,Privé
+Feature.Build.Label.PromoEndsDate,Eindigt op {date}
 Feature.Build.Label.Public,Openbaar
 Feature.Build.Label.PubliclyUnavailable,Niet openbaar beschikbaar
 Feature.Build.Label.Published,
@@ -5987,7 +5995,15 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 an
 Feature.UniversalShareSheet.Response.SharedMessage,Bericht is verzonden
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Berichten zijn verzonden
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} anderen
+Feature.UserLibrary.Action.RemoveFromSaved,Verwijderen uit Opgeslagen items
+Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Label.MostSaved,Meest opgeslagen
+Feature.UserLibrary.Label.Saved,Opgeslagen items
+Feature.UserLibrary.Label.Saves,Keer opgeslagen
+Feature.UserLibrary.Message.AddedToSaved,Toegevoegd aan Opgeslagen
+Feature.UserLibrary.Message.RemovedFromSaved,Verwijderd uit Opgeslagen items
+Feature.UserLibrary.Message.SavePillTooltip,Sla dit op om het in je bibliotheek te vinden
 Feature.UserLibrary.Response.RefreshFailed,Kon niet vernieuwen
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Je kunt niet nog meer gratis privéservers hebben voor deze game.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Je kunt niet meer actieve gratis privéservers hebben. Deactiveer eerst een aantal andere servers.

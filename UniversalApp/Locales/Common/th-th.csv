@@ -2510,12 +2510,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,แชร์ลิงก์
 Feature.Build.Action.ShowMore,ดูเพิ่มเติม
+Feature.Build.Action.StartCreating,เริ่มสร้าง
 Feature.Build.Action.Stats,สถิติ
 Feature.Build.Action.Stop,หยุด
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,อัปเดตระดับความเหมาะสม
 Feature.Build.Action.UpdateWithChanges,อัปเดตตามการเปลี่ยนแปลง
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,ดูบูสต์
 Feature.Build.Action.ViewUsage,ดูการใช้งาน
 Feature.Build.Analytics.Action.AddFunnelTracking,เพิ่มการติดตามช่องทางของผู้เล่น
 Feature.Build.Analytics.AnalyzeChatPrompt,วิเคราะห์{analyzeName}ของฉันในช่วง {days} วันที่ผ่านมาให้หน่อย ทำไมตัวชี้วัดนี้จึงสำคัญ และฉันจะนำไปปรับปรุงอย่างไรดี?
@@ -2651,6 +2653,9 @@ Feature.Build.Description.PlaytestLatest,คุณกำลังทดลอง
 Feature.Build.Description.PlaytestLocked,คุณสามารถเริ่มทดลองเล่นได้หลังจากที่สร้างเกมแรกของคุณ
 Feature.Build.Description.PlaytesterAccess,เชิญเพื่อนเป็นผู้ทดลองเล่นระยะแรก หรือเปลี่ยนการตั้งค่ากลุ่มเป้าหมายของเกมเพื่อให้ผู้ใช้มาเล่นมากขึ้น
 Feature.Build.Description.PricingRules,ตั้งกฎการตั้งราคา
+Feature.Build.Description.PromoSheetBody,เราเลือกผู้สร้างบางคนเพื่อรับสิทธิ์ใช้งาน Build เพิ่มเติม และคุณเป็นหนึ่งในนั้น. ใช้ประโยชน์จากมันให้มากที่สุดก่อนที่มันจะหายไป
+Feature.Build.Description.PromoUsageTooltipBody,สิทธิ์ใช้งานเพิ่มเติมสำหรับช่วงวันหยุด ใช้ก่อนหมดเขตวันที่ {date}
+Feature.Build.Description.PromoUsageTooltipBodyNoDate,การใช้งานเพิ่มเติมในช่วงวันหยุด ใช้ก่อนที่มันจะหมดลง
 Feature.Build.Description.PromoteGameFree,นำเสนอเกมของคุณให้ผู้เล่นเห็นมากขึ้นได้ในคลิกเดียว
 Feature.Build.Description.PromoteGamePaid,สร้างโฆษณาเพื่อเปิดโอกาสให้ผู้เล่นนับล้านคนเห็นเกมของคุณ
 Feature.Build.Description.PromoteGameWithAdCampaign,ลงโฆษณา {durationDays} วันเพื่อให้ผู้ใช้พบเกมของคุณมากขึ้น
@@ -2704,6 +2709,8 @@ Feature.Build.Header.MoreSettings,การตั้งค่าเพิ่ม�
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,โฆษณาที่ผ่านมา
 Feature.Build.Header.UpdateDetails,อัปเดตรายละเอียด
+Feature.Build.Heading.PromoSheetTitle,คุณได้รับบูสต์วันหยุด!
+Feature.Build.Heading.PromoUsageTooltipTitle,บูสต์วันหยุด
 Feature.Build.Label.Access,การเข้าถึง
 Feature.Build.Label.AdClicks,จำนวนการคลิกโฆษณา
 Feature.Build.Label.AdViews,จำนวนการดูโฆษณา
@@ -2795,6 +2802,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,การตั้งราคา
 Feature.Build.Label.PricingOptions,ตัวเลือกการตั้งราคา
 Feature.Build.Label.Private,ส่วนตัว
+Feature.Build.Label.PromoEndsDate,สิ้นสุด {date}
 Feature.Build.Label.Public,สาธารณะ
 Feature.Build.Label.PubliclyUnavailable,ไม่สามารถเข้าถึงได้แบบสาธารณะ
 Feature.Build.Label.Published,
@@ -5988,7 +5996,15 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + อ�
 Feature.UniversalShareSheet.Response.SharedMessage,ส่งข้อความแล้ว
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + อีก {N} คน
+Feature.UserLibrary.Action.RemoveFromSaved,ลบออกจากรายการที่บันทึกไว้
+Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,ไลบรารี
+Feature.UserLibrary.Label.MostSaved,มีผู้บันทึกมากที่สุด
+Feature.UserLibrary.Label.Saved,บันทึกไว้
+Feature.UserLibrary.Label.Saves,รายการที่บันทึกไว้
+Feature.UserLibrary.Message.AddedToSaved,เพิ่มไปยังรายการที่บันทึกไว้แล้ว
+Feature.UserLibrary.Message.RemovedFromSaved,ลบออกจากรายการที่บันทึกไว้แล้ว
+Feature.UserLibrary.Message.SavePillTooltip,บันทึกไอเท็มนี้ไว้เพื่อให้ค้นหาเจอในไลบรารีของคุณ
 Feature.UserLibrary.Response.RefreshFailed,รีเฟรชไม่ได้
 Feature.VIPServer.Message.TooManyFreeServersOnGame,คุณไม่สามารถเพิ่มเซิร์ฟเวอร์ส่วนตัวฟรีในเกมนี้ได้อีก
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,คุณไม่สามารถเพิ่มเซิร์ฟเวอร์ส่วนตัวฟรีที่เปิดใช้งานอยู่ได้อีก โปรดปิดใช้งานบางเซิร์ฟเวอร์ก่อน

@@ -2513,6 +2513,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Publicar la más reciente
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,Reiniciar
 Feature.Build.Action.QueueSendNow,Enviar ahora
 Feature.Build.Action.Reject,Rechazar
 Feature.Build.Action.Restore,Restaurar
@@ -2527,12 +2528,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,Compartir enlace
 Feature.Build.Action.ShowMore,Ver más
+Feature.Build.Action.StartCreating,Empezar a crear
 Feature.Build.Action.Stats,Estadísticas
 Feature.Build.Action.Stop,Detener
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,Actualizar la clasificación
 Feature.Build.Action.UpdateWithChanges,Actualización con cambios
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,Ver impulso
 Feature.Build.Action.ViewUsage,Ver uso
 Feature.Build.Analytics.Action.AddFunnelTracking,Añadir seguimiento del embudo
 Feature.Build.Analytics.AnalyzeChatPrompt,Analiza mi {analyzeName} de los últimos {days} días. ¿Por qué es importante esta métrica y cómo puedo mejorarla?
@@ -2668,6 +2671,9 @@ Feature.Build.Description.PlaytestLatest,Estás probando tu última versión. Pu
 Feature.Build.Description.PlaytestLocked,Puedes comenzar la prueba de juego después de crear tu primer juego.
 Feature.Build.Description.PlaytesterAccess,Invita a amistades como evaluadores o cambia la configuración de público de tu juego para permitir que más personas jueguen.
 Feature.Build.Description.PricingRules,Establecer reglas de precios
+Feature.Build.Description.PromoSheetBody,"Elegimos a algunos creadores para que reciban uso adicional de Build, y tú eres uno de ellos. Aprovéchalo antes de que se acabe."
+Feature.Build.Description.PromoUsageTooltipBody,Uso adicional por las fiestas. Aprovéchalo antes de que caduque el {date}.
+Feature.Build.Description.PromoUsageTooltipBodyNoDate,Uso adicional para las fiestas. Úsalo antes de que se acabe.
 Feature.Build.Description.PromoteGameFree,Muestra tu juego a más jugadores con un solo toque.
 Feature.Build.Description.PromoteGamePaid,Crea un anuncio para mostrar tu juego a millones de jugadores.
 Feature.Build.Description.PromoteGameWithAdCampaign,Publica un anuncio de {durationDays} días para que más personas puedan encontrar tu juego.
@@ -2721,6 +2727,8 @@ Feature.Build.Header.MoreSettings,Más ajustes
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Anuncios anteriores
 Feature.Build.Header.UpdateDetails,Actualizar detalles
+Feature.Build.Heading.PromoSheetTitle,¡Has conseguido un impulso navideño!
+Feature.Build.Heading.PromoUsageTooltipTitle,Impulso navideño
 Feature.Build.Label.Access,Acceso
 Feature.Build.Label.AdClicks,Clics en anuncios
 Feature.Build.Label.AdViews,Vistas del anuncio
@@ -2812,6 +2820,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,
 Feature.Build.Label.PricingOptions,Opciones de precios
 Feature.Build.Label.Private,Privada
+Feature.Build.Label.PromoEndsDate,Termina el {date}
 Feature.Build.Label.Public,Público
 Feature.Build.Label.PubliclyUnavailable,No disponible públicamente
 Feature.Build.Label.Published,
@@ -5994,7 +6003,15 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 m
 Feature.UniversalShareSheet.Response.SharedMessage,El mensaje se envió
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Los mensajes se enviaron
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} más
+Feature.UserLibrary.Action.RemoveFromSaved,Eliminar de Guardados
+Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Label.MostSaved,Más guardados
+Feature.UserLibrary.Label.Saved,Guardado
+Feature.UserLibrary.Label.Saves,Guardados
+Feature.UserLibrary.Message.AddedToSaved,Agregado a Guardados
+Feature.UserLibrary.Message.RemovedFromSaved,Eliminado de Guardados
+Feature.UserLibrary.Message.SavePillTooltip,Guarda esto para encontrarlo en tu Biblioteca
 Feature.UserLibrary.Response.RefreshFailed,No se pudo actualizar
 Feature.VIPServer.Message.TooManyFreeServersOnGame,No puedes tener más servidores privados gratuitos en este juego.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,"No puedes tener más servidores privados gratuitos. Primero, tendrás que desactivar algunos."
@@ -6311,7 +6328,7 @@ InGame.CommonUI.Button.Retry,
 InGame.CommonUI.Label.FAQWebviewTitle,Preguntas frecuentes de voz
 InGame.ConnectionError.Action.JoinNewServer,Unirse a un nuevo servidor
 InGame.ConnectionError.Action.JoinTheLine,Unirse a la fila
-InGame.ConnectionError.Action.Restart,Reiniciar
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Description.DontWantToWait,¿No quieres esperar?
 InGame.ConnectionError.Description.FriendsServerIsFullJoiningNewServer,El servidor de tu amigo está lleno. Uniéndose a un nuevo servidor.
 InGame.ConnectionError.Description.FriendsServerIsFullWaitingToJoin,El servidor de tu amigo está lleno. En espera para unirse.

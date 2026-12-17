@@ -2527,12 +2527,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,Compartilhar link
 Feature.Build.Action.ShowMore,Ver mais
+Feature.Build.Action.StartCreating,Comece a criar
 Feature.Build.Action.Stats,Estatísticas
 Feature.Build.Action.Stop,Parar
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,Atualizar classificação
 Feature.Build.Action.UpdateWithChanges,Atualizar com alterações
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,Ver impulso
 Feature.Build.Action.ViewUsage,Ver uso
 Feature.Build.Analytics.Action.AddFunnelTracking,Adicionar rastreamento de funil
 Feature.Build.Analytics.AnalyzeChatPrompt,Analise {analyzeName} nos últimos {days} dias. Por que essa métrica é importante e como posso melhorá-la?
@@ -2668,6 +2670,9 @@ Feature.Build.Description.PlaytestLatest,Você está testando sua versão mais r
 Feature.Build.Description.PlaytestLocked,Você pode começar o teste de jogo depois de criar seu primeiro jogo.
 Feature.Build.Description.PlaytesterAccess,Convide amizades para serem os primeiros a testar o jogo ou altere a configuração de público do seu jogo para permitir que mais pessoas joguem.
 Feature.Build.Description.PricingRules,Definir regras de preços
+Feature.Build.Description.PromoSheetBody,"Selecionamos alguns criadores para receber uso extra do Build, e você é um deles. Aproveite antes que acabe."
+Feature.Build.Description.PromoUsageTooltipBody,Uso extra para as festas. Aproveite antes que expire em {date}.
+Feature.Build.Description.PromoUsageTooltipBodyNoDate,Uso extra para as festas. Use antes que acabe.
 Feature.Build.Description.PromoteGameFree,Coloque seu jogo em destaque para mais jogadores com apenas um toque.
 Feature.Build.Description.PromoteGamePaid,Crie um anúncio para colocar seu jogo em destaque para milhões de jogadores.
 Feature.Build.Description.PromoteGameWithAdCampaign,Publique um anúncio de {durationDays} dias para que mais pessoas possam encontrar seu jogo.
@@ -2721,6 +2726,8 @@ Feature.Build.Header.MoreSettings,Mais configurações
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Anúncios anteriores
 Feature.Build.Header.UpdateDetails,Atualizar detalhes
+Feature.Build.Heading.PromoSheetTitle,Você ganhou um impulso de férias!
+Feature.Build.Heading.PromoUsageTooltipTitle,Impulso de férias
 Feature.Build.Label.Access,Acesso
 Feature.Build.Label.AdClicks,Cliques no anúncio
 Feature.Build.Label.AdViews,Visualizações de anúncios
@@ -2812,6 +2819,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,Preços
 Feature.Build.Label.PricingOptions,Opções de preços
 Feature.Build.Label.Private,Privada
+Feature.Build.Label.PromoEndsDate,Termina em {date}
 Feature.Build.Label.Public,Pública
 Feature.Build.Label.PubliclyUnavailable,Indisponível para o público
 Feature.Build.Label.Published,Publicada
@@ -5993,7 +6001,15 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 ou
 Feature.UniversalShareSheet.Response.SharedMessage,A mensagem foi enviada
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,As mensagens foram enviadas
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} outras pessoas
+Feature.UserLibrary.Action.RemoveFromSaved,Remover dos itens salvos
+Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Label.MostSaved,Mais salvos
+Feature.UserLibrary.Label.Saved,Salvo
+Feature.UserLibrary.Label.Saves,Salvamentos
+Feature.UserLibrary.Message.AddedToSaved,Adicionado aos itens salvos
+Feature.UserLibrary.Message.RemovedFromSaved,Removido dos itens salvos
+Feature.UserLibrary.Message.SavePillTooltip,Salve esse item para encontrá-lo na sua Biblioteca
 Feature.UserLibrary.Response.RefreshFailed,Não foi possível atualizar
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Você não pode ter mais servidores privados gratuitos neste jogo.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,"Você não pode ter mais servidores gratuitos ativos. Primeiro, desative alguns dos outros servidores."

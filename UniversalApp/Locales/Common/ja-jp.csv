@@ -2527,12 +2527,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,シェア
 Feature.Build.Action.ShareLink,リンクを共有
 Feature.Build.Action.ShowMore,
+Feature.Build.Action.StartCreating,制作を始める
 Feature.Build.Action.Stats,統計
 Feature.Build.Action.Stop,停止
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,レーティングを更新
 Feature.Build.Action.UpdateWithChanges,変更を反映して更新
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,ブーストを表示
 Feature.Build.Action.ViewUsage,使用量を表示
 Feature.Build.Analytics.Action.AddFunnelTracking,ファネルトラッキングを追加
 Feature.Build.Analytics.AnalyzeChatPrompt,過去{days}日間の{analyzeName}に関する解析を行ってください。また、この指標が重要な理由と改善方法を教えてください。
@@ -2668,6 +2670,9 @@ Feature.Build.Description.PlaytestLatest,最新バージョンのプレイテス
 Feature.Build.Description.PlaytestLocked,プレイテストは、最初のゲームを制作した後に開始可能です。
 Feature.Build.Description.PlaytesterAccess,友達を早期テスターとして招待するか、ゲームのオーディエンス設定を変更して、より多くの人にプレイしてもらいましょう。
 Feature.Build.Description.PricingRules,価格設定ルールを設定
+Feature.Build.Description.PromoSheetBody,一部のクリエイターにBuildの追加利用枠をプレゼント。あなたもその一人に選ばれました。期間が終わる前に、ぜひご活用ください。
+Feature.Build.Description.PromoUsageTooltipBody,ホリデー期間の追加使用。{date}までに使い切ってください。
+Feature.Build.Description.PromoUsageTooltipBodyNoDate,ホリデーシーズン限定の追加利用枠です。期限が切れる前にご利用ください。
 Feature.Build.Description.PromoteGameFree,ワンタップで、より多くのプレイヤーにゲームをアピールしましょう。
 Feature.Build.Description.PromoteGamePaid,広告を作成して、数百万人のプレイヤーにゲームをアピールしましょう。
 Feature.Build.Description.PromoteGameWithAdCampaign,{durationDays}日間の広告を実施して、より多くの人にゲームを見つけてもらいましょう。
@@ -2721,6 +2726,8 @@ Feature.Build.Header.MoreSettings,その他の設定
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,過去の広告
 Feature.Build.Header.UpdateDetails,アップデート内容
+Feature.Build.Heading.PromoSheetTitle,ホリデーボーナスを獲得！
+Feature.Build.Heading.PromoUsageTooltipTitle,ホリデーブースト
 Feature.Build.Label.Access,アクセス
 Feature.Build.Label.AdClicks,広告クリック数
 Feature.Build.Label.AdViews,広告表示回数
@@ -2812,6 +2819,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,価格設定
 Feature.Build.Label.PricingOptions,価格設定オプション
 Feature.Build.Label.Private,
+Feature.Build.Label.PromoEndsDate,終了日：{date}
 Feature.Build.Label.Public,
 Feature.Build.Label.PubliclyUnavailable,公開不可
 Feature.Build.Label.Published,
@@ -6003,7 +6011,15 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + そ�
 Feature.UniversalShareSheet.Response.SharedMessage,メッセージが送信されました
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + その他{N}件
+Feature.UserLibrary.Action.RemoveFromSaved,保存済みから削除
+Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Label.MostSaved,最も多く保存されたもの順
+Feature.UserLibrary.Label.Saved,保存済み
+Feature.UserLibrary.Label.Saves,保存数
+Feature.UserLibrary.Message.AddedToSaved,保存済みに加えました
+Feature.UserLibrary.Message.RemovedFromSaved,保存済みから削除しました
+Feature.UserLibrary.Message.SavePillTooltip,これを保存すると、ライブラリで確認できます
 Feature.UserLibrary.Response.RefreshFailed,更新できませんでした
 Feature.VIPServer.Message.TooManyFreeServersOnGame,このゲーム上では、これ以上は無料のプライベートサーバーを持つことができません。
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,これ以上、無料プライベートサーバーを持つことはできません。まず、他のサーバーを無効化してください。

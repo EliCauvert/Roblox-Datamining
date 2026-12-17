@@ -2527,12 +2527,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,Bagikan link
 Feature.Build.Action.ShowMore,Lebih banyak
+Feature.Build.Action.StartCreating,Mulai membuat
 Feature.Build.Action.Stats,Statistik
 Feature.Build.Action.Stop,Berhenti
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,Perbarui rating
 Feature.Build.Action.UpdateWithChanges,Perbarui dengan perubahan
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,Lihat peningkatan
 Feature.Build.Action.ViewUsage,Lihat penggunaan
 Feature.Build.Analytics.Action.AddFunnelTracking,Tambahkan pelacakan funnel
 Feature.Build.Analytics.AnalyzeChatPrompt,Analisis {analyzeName} saya selama {days} hari terakhir. Mengapa metrik ini penting dan bagaimana cara meningkatkannya?
@@ -2668,6 +2670,9 @@ Feature.Build.Description.PlaytestLatest,Kamu sedang melakukan playtest pada ver
 Feature.Build.Description.PlaytestLocked,Kamu dapat memulai playtest setelah membuat game pertamamu.
 Feature.Build.Description.PlaytesterAccess,Undang teman sebagai penguji tahap awal atau ubah pengaturan Audiens game-mu agar lebih banyak pengguna dapat memainkannya.
 Feature.Build.Description.PricingRules,Tetapkan aturan harga
+Feature.Build.Description.PromoSheetBody,"Kami memilih beberapa kreator untuk mendapatkan kuota penggunaan Build tambahan, dan kamu salah satunya. Manfaatkan sebaik mungkin sebelum hangus."
+Feature.Build.Description.PromoUsageTooltipBody,Penggunaan ekstra untuk hari libur. Gunakan sebelum habis pada {date}.
+Feature.Build.Description.PromoUsageTooltipBodyNoDate,Penggunaan ekstra untuk hari libur. Gunakan sebelum habis.
 Feature.Build.Description.PromoteGameFree,Tampilkan game-mu kepada lebih banyak pemain dengan sekali ketuk.
 Feature.Build.Description.PromoteGamePaid,Buat iklan untuk menampilkan game-mu kepada jutaan pemain.
 Feature.Build.Description.PromoteGameWithAdCampaign,Tayangkan iklan selama {durationDays} hari agar lebih banyak pengguna bisa menemukan game-mu.
@@ -2721,6 +2726,8 @@ Feature.Build.Header.MoreSettings,Pengaturan Lainnya
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Iklan sebelumnya
 Feature.Build.Header.UpdateDetails,Perbarui detail
+Feature.Build.Heading.PromoSheetTitle,Kamu dapat bonus liburan!
+Feature.Build.Heading.PromoUsageTooltipTitle,Bonus liburan
 Feature.Build.Label.Access,Akses
 Feature.Build.Label.AdClicks,Klik iklan
 Feature.Build.Label.AdViews,Tayangan iklan
@@ -2812,6 +2819,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,
 Feature.Build.Label.PricingOptions,Opsi harga
 Feature.Build.Label.Private,Privat
+Feature.Build.Label.PromoEndsDate,Berakhir {date}
 Feature.Build.Label.Public,Publik
 Feature.Build.Label.PubliclyUnavailable,Tidak tersedia untuk umum
 Feature.Build.Label.Published,
@@ -5992,7 +6000,15 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 la
 Feature.UniversalShareSheet.Response.SharedMessage,Pesan terkirim
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,Beberapa pesan terkirim
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} lainnya
+Feature.UserLibrary.Action.RemoveFromSaved,Hapus dari Tersimpan
+Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Label.MostSaved,Paling Banyak Disimpan
+Feature.UserLibrary.Label.Saved,Tersimpan
+Feature.UserLibrary.Label.Saves,Jumlah pengguna yang menyimpan
+Feature.UserLibrary.Message.AddedToSaved,Ditambahkan ke Tersimpan
+Feature.UserLibrary.Message.RemovedFromSaved,Dihapus dari Tersimpan
+Feature.UserLibrary.Message.SavePillTooltip,Simpan item ini agar kamu dapat menemukannya di Perpustakaanmu
 Feature.UserLibrary.Response.RefreshFailed,Tidak dapat me-refresh
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Jumlah server privat gratis di game ini sudah mencapai maksimum.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Jumlah server privat gratis sudah mencapai maksimum. Nonaktifkan beberapa server lainnya terlebih dahulu.

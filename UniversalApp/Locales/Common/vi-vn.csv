@@ -2527,12 +2527,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,Chia sẻ
 Feature.Build.Action.ShareLink,Chia sẻ đường liên kết
 Feature.Build.Action.ShowMore,Xem thêm
+Feature.Build.Action.StartCreating,Bắt đầu sáng tạo
 Feature.Build.Action.Stats,Số liệu
 Feature.Build.Action.Stop,Dừng
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,Cập nhật mức phân loại
 Feature.Build.Action.UpdateWithChanges,Cập nhật các thay đổi
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,Xem tăng cường
 Feature.Build.Action.ViewUsage,Xem mức sử dụng
 Feature.Build.Analytics.Action.AddFunnelTracking,Thêm tính năng theo dõi phễu
 Feature.Build.Analytics.AnalyzeChatPrompt,Phân tích {analyzeName} của tôi trong {days} ngày qua. Tại sao chỉ số này lại quan trọng và làm thế nào để cải thiện chỉ số này?
@@ -2668,6 +2670,9 @@ Feature.Build.Description.PlaytestLatest,Bạn đang chơi thử phiên bản m�
 Feature.Build.Description.PlaytestLocked,Bạn có thể bắt đầu chơi thử sau khi tạo trò chơi đầu tiên.
 Feature.Build.Description.PlaytesterAccess,Hãy mời bạn bè tham gia thử nghiệm sớm hoặc thay đổi cài đặt Đối tượng của trò chơi để cho phép nhiều người vào chơi hơn.
 Feature.Build.Description.PricingRules,Thiết lập quy tắc định giá
+Feature.Build.Description.PromoSheetBody,Bạn là một trong số ít nhà sáng tạo được chúng tôi chọn để tặng thêm lượt sử dụng Build. Hãy tận dụng trước khi ưu đãi kết thúc.
+Feature.Build.Description.PromoUsageTooltipBody,Thêm lượt sử dụng dịp lễ. Hãy dùng trước khi hết hạn vào {date}.
+Feature.Build.Description.PromoUsageTooltipBodyNoDate,Thêm lượt sử dụng cho dịp lễ. Hãy dùng trước khi hết hạn.
 Feature.Build.Description.PromoteGameFree,Giúp trò chơi của bạn tiếp cận nhiều người chơi hơn chỉ với một thao tác nhấn.
 Feature.Build.Description.PromoteGamePaid,Tạo quảng cáo để giúp trò chơi của bạn tiếp cận hàng triệu người chơi.
 Feature.Build.Description.PromoteGameWithAdCampaign,Chạy quảng cáo trong {durationDays} ngày để nhiều người có thể tìm thấy trò chơi của bạn hơn.
@@ -2721,6 +2726,8 @@ Feature.Build.Header.MoreSettings,Cài đặt khác
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Quảng cáo trước đây
 Feature.Build.Header.UpdateDetails,Chi tiết bản cập nhật
+Feature.Build.Heading.PromoSheetTitle,Bạn nhận được một phần thưởng ngày lễ!
+Feature.Build.Heading.PromoUsageTooltipTitle,Tăng cường ngày lễ
 Feature.Build.Label.Access,Quyền truy cập
 Feature.Build.Label.AdClicks,Lượt nhấp vào quảng cáo
 Feature.Build.Label.AdViews,Lượt xem quảng cáo
@@ -2812,6 +2819,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,Định giá
 Feature.Build.Label.PricingOptions,Tùy chọn định giá
 Feature.Build.Label.Private,
+Feature.Build.Label.PromoEndsDate,Kết thúc {date}
 Feature.Build.Label.Public,Công khai
 Feature.Build.Label.PubliclyUnavailable,Chưa phát hành công khai
 Feature.Build.Label.Published,
@@ -5994,7 +6002,15 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 ng
 Feature.UniversalShareSheet.Response.SharedMessage,Tin nhắn đã được gửi
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} người khác
+Feature.UserLibrary.Action.RemoveFromSaved,Xóa khỏi mục Đã lưu
+Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Label.MostSaved,Được lưu nhiều nhất
+Feature.UserLibrary.Label.Saved,Đã lưu
+Feature.UserLibrary.Label.Saves,Số lượt lưu
+Feature.UserLibrary.Message.AddedToSaved,Đã thêm vào mục Đã lưu
+Feature.UserLibrary.Message.RemovedFromSaved,Đã xóa khỏi mục Đã lưu
+Feature.UserLibrary.Message.SavePillTooltip,Lưu mục này để tìm lại trong Thư viện
 Feature.UserLibrary.Response.RefreshFailed,Không thể làm mới
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Bạn không thể tạo thêm máy chủ riêng miễn phí trong trò chơi này.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Số lượng máy chủ riêng tư miễn phí có thể hoạt động cùng lúc đã đạt mức tối đa. Vui lòng tắt máy chủ khác trước.

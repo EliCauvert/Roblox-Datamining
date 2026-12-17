@@ -2463,12 +2463,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,مشاركة الرابط
 Feature.Build.Action.ShowMore,
+Feature.Build.Action.StartCreating,ابدأ في الإنشاء
 Feature.Build.Action.Stats,الإحصائيات
 Feature.Build.Action.Stop,إيقاف
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,تحديث التصنيف
 Feature.Build.Action.UpdateWithChanges,التحديث بالتغييرات
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,عرض التعزيز
 Feature.Build.Action.ViewUsage,عرض الاستخدام
 Feature.Build.Analytics.Action.AddFunnelTracking,إضافة تتبّع مسارات التحويل
 Feature.Build.Analytics.AnalyzeChatPrompt,تحليل {analyzeName} خلال {days} من الأيام الماضية. ما سبب أهمية هذا المقياس وكيف يمكنني تحسينه؟
@@ -2604,6 +2606,9 @@ Feature.Build.Description.PlaytestLatest,أنت تختبر اللعب على أ�
 Feature.Build.Description.PlaytestLocked,يمكنك بدء اختبار اللعب بعد إنشاء لعبتك الأولى.
 Feature.Build.Description.PlaytesterAccess,يمكنك دعوة الأصدقاء كمختبري لعب مبكرين أو تغيير إعدادات جمهور لعبتك للسماح لمزيد من الأشخاص باللعب.
 Feature.Build.Description.PricingRules,إعداد قواعد التسعير
+Feature.Build.Description.PromoSheetBody,اخترنا بعض المبدعين للحصول على استخدام إضافي لـ Build، وأنت من بينهم. استفد منه قدر الإمكان قبل انتهاء العرض.
+Feature.Build.Description.PromoUsageTooltipBody,استخدام إضافي خلال العطلات. استخدمه قبل أن ينتهي في {date}.
+Feature.Build.Description.PromoUsageTooltipBodyNoDate,استخدام إضافي خلال العطلات. استخدمه قبل أن ينتهي.
 Feature.Build.Description.PromoteGameFree,اعرض لعبتك أمام عدد أكبر من اللاعبين بضغطة واحدة.
 Feature.Build.Description.PromoteGamePaid,أنشئ إعلانًا لعرض لعبتك أمام الملايين من اللاعبين.
 Feature.Build.Description.PromoteGameWithAdCampaign,اعرض إعلانًا لمدة {durationDays} من الأيام ليتمكن المزيد من الأشخاص من العثور على لعبتك.
@@ -2657,6 +2662,8 @@ Feature.Build.Header.MoreSettings,المزيد من الإعدادات
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,الإعلانات السابقة
 Feature.Build.Header.UpdateDetails,تحديث التفاصيل
+Feature.Build.Heading.PromoSheetTitle,حصلت على تعزيز للعطلات!
+Feature.Build.Heading.PromoUsageTooltipTitle,تعزيز العطلات
 Feature.Build.Label.Access,الوصول
 Feature.Build.Label.AdClicks,عدد مرات الضغط على الإعلان
 Feature.Build.Label.AdViews,عدد مرات عرض الإعلان
@@ -2748,6 +2755,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,التسعير
 Feature.Build.Label.PricingOptions,خيارات التسعير
 Feature.Build.Label.Private,خاص
+Feature.Build.Label.PromoEndsDate,ينتهي في {date}
 Feature.Build.Label.Public,عامّ
 Feature.Build.Label.PubliclyUnavailable,غير متاحة علنًا
 Feature.Build.Label.Published,
@@ -4028,6 +4036,8 @@ Feature.FriendsActivityFeed.Timestamp.OneHourAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneMinuteAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneWeekAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.WeeksAbbreviatedPlural,
+Feature.FriendsCalling.Label.SomethingWentWrong,
+Feature.FriendsCalling.Label.YourCallEnded,انتهت مكالمتك
 Feature.FriendsMenu.Label.SelectedFriendsCount,تم تحديد {numerator}/{denominator} من الأصدقاء
 Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,تم تحديد {selectedCount} من الأصدقاء
 Feature.GameBadges.Label.Experience,
@@ -5241,6 +5251,7 @@ Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,{username} لي�
 Feature.PrivateServers.Description.AnyFriendCanJoin,"يمكن لأي صديق الانضمام في أي وقت دون الحاجة إلى دعوة. يعمل هذا الخيار بنفس طريقة خيار ""السماح للأصدقاء"" في إعدادات الخادم."
 Feature.PrivateServers.Description.FriendsAllowed,يمكن لأي شخص في قائمة أصدقائك الانضمام دون دعوة
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,عمليات شراء الخوادم الخاصة غير مدعومة في Studio.
+Feature.PrivateServers.Description.PurchaseRenewalTerms,"بالضغط على ""{ctaText}""، فإنك توافق على {linkStart}شروط الاستخدام{linkEnd}. سيتم تحصيل الرسوم منك تلقائيًا كل شهر، ويمكنك الإلغاء في أي وقت."
 Feature.PrivateServers.Description.VipServersNotSupported,لا تدعم هذه اللعبة الخوادم الخاصة.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,تهيئة الخادم الخاص
 Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,هل تريد إضافة {player} إلى خادمك الخاص؟
@@ -5329,6 +5340,10 @@ Feature.Profile.Label.AgedUpDisplayNameModalCaption,"يمكنك تغيير اس�
 "
 Feature.Profile.Label.AgedUpDisplayNameTooShort,لا بد أن يكون اسم العرض 3 أحرف على الأقل.
 Feature.Profile.Label.Cancel,
+Feature.Profile.Label.CommunityFollowerCountPlural,{count} من المتابعين
+Feature.Profile.Label.CommunityFollowerCountSingular,{count} متابع
+Feature.Profile.Label.CommunityMemberCountPlural,{count} من الأعضاء
+Feature.Profile.Label.CommunityMemberCountSingular,{count} عضو
 Feature.Profile.Label.CustomName,اسم مخصص
 Feature.Profile.Label.CustomizeName,تخصيص الاسم
 Feature.Profile.Label.CustomizeNamePlaceholder,
@@ -5602,7 +5617,7 @@ Feature.Schools.Heading.EnterUniversityEmail,
 Feature.Schools.Heading.InviteYourClassmates,ادعُ زملاءك في الفصل الدراسي
 Feature.Schools.Heading.InviteYourFriends,ادعُ أصدقاءك
 Feature.Schools.Heading.JoinClassmates,
-Feature.Schools.Heading.MembersWithCount,{count} من الأعضاء
+Feature.Schools.Heading.MembersWithCount,
 Feature.Schools.Heading.RemoveYourSchool,إزالة مدرستك
 Feature.Schools.Heading.SchoolIsLive,صفحة مدرستك أصبحت مفتوحة الآن
 Feature.Schools.Heading.SchoolUnavailable,مدرستك غير متاحة
@@ -5933,7 +5948,15 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + شخ
 Feature.UniversalShareSheet.Response.SharedMessage,تم إرسال الرسالة
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,تم إرسال الرسائل
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} من الأشخاص الآخرين
+Feature.UserLibrary.Action.RemoveFromSaved,إزالة من المحفوظات
+Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Label.MostSaved,الأكثر حفظًا
+Feature.UserLibrary.Label.Saved,المحفوظات
+Feature.UserLibrary.Label.Saves,مرات الحفظ
+Feature.UserLibrary.Message.AddedToSaved,تمت الإضافة إلى المحفوظات
+Feature.UserLibrary.Message.RemovedFromSaved,تمت الإزالة من المحفوظات
+Feature.UserLibrary.Message.SavePillTooltip,احفظه لتجده في المكتبة
 Feature.UserLibrary.Response.RefreshFailed,تعذّر التحديث
 Feature.VIPServer.Message.TooManyFreeServersOnGame,لا يمكنك امتلاك المزيد من الخوادم الخاصة المجانية في هذه اللعبة.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,لا يمكنك الحصول على خوادم خاصة نشطة مجانية أكثر مما لديك. يرجى إلغاء تنشيط بعض الخوادم الأخرى أولاً.
@@ -5942,7 +5965,7 @@ Feature.VerificationUpsell.Action.AddPhoneVoice,إضافة هاتف للمحاد
 Feature.VerificationUpsell.Action.ChangeEmail,
 Feature.VerificationUpsell.Action.ChangeNumber,تغيير الرقم
 Feature.VerificationUpsell.Action.ChangePhoneNumber,تغيير رقم الهاتف
-Feature.VerificationUpsell.Action.CodeResent,تم إرسال الرمز
+Feature.VerificationUpsell.Action.CodeResent,
 Feature.VerificationUpsell.Action.Continue,
 Feature.VerificationUpsell.Action.ContinueLogOut,الاستمرار لتسجيل الخروج
 Feature.VerificationUpsell.Action.Edit,
@@ -5985,7 +6008,7 @@ Feature.VerificationUpsell.Heading.AddEmail,أولاً، تحقق من حساب�
 Feature.VerificationUpsell.Heading.FinishAccountSetup,إتمام إعداد الحساب
 Feature.VerificationUpsell.Heading.PhoneNumberVerified,تم التحقق من رقم الهاتف!
 Feature.VerificationUpsell.Heading.TryVoiceChat,تجربة المحادثة الصوتية
-Feature.VerificationUpsell.Heading.VerificationCode,رمز التحقق
+Feature.VerificationUpsell.Heading.VerificationCode,
 Feature.VerificationUpsell.Heading.VerifiedSuccessfully.V2,تم التحقق بنجاح!
 Feature.VerificationUpsell.Heading.VerifyEmail,انظر في بريدك الإلكتروني
 Feature.VerificationUpsell.Heading.VerifyOnLogout,لا تفقد الوصول للحساب!

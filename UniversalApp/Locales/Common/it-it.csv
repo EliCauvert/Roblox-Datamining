@@ -2509,12 +2509,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,Condividi link
 Feature.Build.Action.ShowMore,
+Feature.Build.Action.StartCreating,Inizia a creare
 Feature.Build.Action.Stats,Statistiche
 Feature.Build.Action.Stop,Interrompi
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,Aggiorna classificazione
 Feature.Build.Action.UpdateWithChanges,Aggiorna con modifiche
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,Visualizza potenziamento
 Feature.Build.Action.ViewUsage,Visualizza utilizzo
 Feature.Build.Analytics.Action.AddFunnelTracking,Aggiungi monitoraggio del funnel
 Feature.Build.Analytics.AnalyzeChatPrompt,"Analizza il dato ""{analyzeName}"" degli ultimi {days} giorni. Perché questa metrica è importante e come posso migliorarla?"
@@ -2650,6 +2652,9 @@ Feature.Build.Description.PlaytestLatest,Stai testando la tua ultima versione. P
 Feature.Build.Description.PlaytestLocked,Puoi iniziare il playtest dopo aver creato il tuo primo gioco.
 Feature.Build.Description.PlaytesterAccess,Invita amici come early tester o modifica l'impostazione Pubblico del tuo gioco per consentire a più persone di giocare.
 Feature.Build.Description.PricingRules,Imposta regole di prezzo
+Feature.Build.Description.PromoSheetBody,"Abbiamo selezionato alcuni creatori per ottenere utilizzi extra di Build, e tu sei uno di loro. Approfittane finché è disponibile."
+Feature.Build.Description.PromoUsageTooltipBody,Utilizzo extra per le festività. Usalo prima che scada il {date}.
+Feature.Build.Description.PromoUsageTooltipBodyNoDate,Utilizzo extra per le festività. Usalo prima che finisca.
 Feature.Build.Description.PromoteGameFree,Fai conoscere il tuo gioco a più giocatori con un solo tocco.
 Feature.Build.Description.PromoteGamePaid,Crea un annuncio per far conoscere il tuo gioco a milioni di giocatori.
 Feature.Build.Description.PromoteGameWithAdCampaign,Pubblica un annuncio di {durationDays} giorni in modo che più persone possano trovare il tuo gioco.
@@ -2703,6 +2708,8 @@ Feature.Build.Header.MoreSettings,Altre impostazioni
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Annunci passati
 Feature.Build.Header.UpdateDetails,Aggiorna i dettagli
+Feature.Build.Heading.PromoSheetTitle,Hai ricevuto un bonus festivo!
+Feature.Build.Heading.PromoUsageTooltipTitle,Bonus festivo
 Feature.Build.Label.Access,
 Feature.Build.Label.AdClicks,Clic sugli annunci
 Feature.Build.Label.AdViews,Visualizzazioni degli annunci
@@ -2794,6 +2801,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,
 Feature.Build.Label.PricingOptions,Opzioni di prezzo
 Feature.Build.Label.Private,Privata
+Feature.Build.Label.PromoEndsDate,Termina il {date}
 Feature.Build.Label.Public,
 Feature.Build.Label.PubliclyUnavailable,Non disponibile pubblicamente
 Feature.Build.Label.Published,Pubblicata
@@ -5985,7 +5993,15 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 al
 Feature.UniversalShareSheet.Response.SharedMessage,Il messaggio è stato inviato
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,I messaggi sono stati inviati
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + altri {N}
+Feature.UserLibrary.Action.RemoveFromSaved,Rimuovi dai Salvati
+Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Label.MostSaved,I più salvati
+Feature.UserLibrary.Label.Saved,Salvato
+Feature.UserLibrary.Label.Saves,Salvataggi
+Feature.UserLibrary.Message.AddedToSaved,Aggiunto ai Salvati
+Feature.UserLibrary.Message.RemovedFromSaved,Rimosso dai Salvati
+Feature.UserLibrary.Message.SavePillTooltip,Salvalo per ritrovarlo nella Libreria
 Feature.UserLibrary.Response.RefreshFailed,Impossibile aggiornare
 Feature.VIPServer.Message.TooManyFreeServersOnGame,Non puoi avere più server privati gratuiti su questo gioco.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Non puoi avere più server attivi privati gratuiti. Prima disattiva alcuni dei server.

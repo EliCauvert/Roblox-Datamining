@@ -2508,12 +2508,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,लिंक शेयर करें
 Feature.Build.Action.ShowMore,और देखें
+Feature.Build.Action.StartCreating,बनाना शुरू करें
 Feature.Build.Action.Stats,आँकड़े
 Feature.Build.Action.Stop,रोकें
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,रेटिंग अपडेट करें
 Feature.Build.Action.UpdateWithChanges,बदलावों के साथ अपडेट करें
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,बूस्ट देखें
 Feature.Build.Action.ViewUsage,इस्तेमाल देखें
 Feature.Build.Analytics.Action.AddFunnelTracking,फ़नल ट्रैकिंग जोड़ें
 Feature.Build.Analytics.AnalyzeChatPrompt,पिछले {days} दिनों के लिए मेरे {analyzeName} की एनालिसिस करो. यह मेट्रिक क्यों ज़रूरी है और मैं इसे बेहतर कैसे बनाऊँ?
@@ -2649,6 +2651,9 @@ Feature.Build.Description.PlaytestLatest,"आपके द्वारा अप
 Feature.Build.Description.PlaytestLocked,"अपना पहला गेम क्रिएट करने के बाद, प्लेटेस्टिंग शुरू की जा सकती है."
 Feature.Build.Description.PlaytesterAccess,फ़्रेंड्स को अर्ली टेस्टर के रूप में इनवाइट करें या अपने गेम की ऑडियंस सेटिंग बदलकर ज़्यादा लोगों को अपना गेम खेलने दें.
 Feature.Build.Description.PricingRules,कीमत तय करने के नियम सेट करें
+Feature.Build.Description.PromoSheetBody,"हमने कुछ क्रिएटर्स को Build का अतिरिक्त इस्तेमाल मुफ़्त में देने के लिए चुना है, और आप उनमें से एक हैं। मौका खत्म होने से पहले इसका पूरा फ़ायदा उठाएँ।"
+Feature.Build.Description.PromoUsageTooltipBody,छुट्टियों के लिए अतिरिक्त उपयोग। {date} को खत्म होने से पहले इसका इस्तेमाल करें।
+Feature.Build.Description.PromoUsageTooltipBodyNoDate,छुट्टियों के लिए अतिरिक्त उपयोग। इसे खत्म होने से पहले इस्तेमाल करें।
 Feature.Build.Description.PromoteGameFree,बस एक टैप में अपने गेम को ज़्यादा प्लेयर्स की नज़रों में लाएँ.
 Feature.Build.Description.PromoteGamePaid,"अपना गेम लाखों प्लेयर्स की नज़रों में लाने के लिए, एक ऐड क्रिएट करें."
 Feature.Build.Description.PromoteGameWithAdCampaign,"{durationDays} दिन का ऐड चलाएँ, ताकि ज़्यादा लोग आपका गेम खोज सकें."
@@ -2702,6 +2707,8 @@ Feature.Build.Header.MoreSettings,ज़्यादा सेटिंग्स
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,पिछले ऐड्स
 Feature.Build.Header.UpdateDetails,जानकारी अपडेट करें
+Feature.Build.Heading.PromoSheetTitle,आपको छुट्टियों का बोनस मिला है!
+Feature.Build.Heading.PromoUsageTooltipTitle,छुट्टियों का बूस्ट
 Feature.Build.Label.Access,ऐक्सेस
 Feature.Build.Label.AdClicks,ऐड पर क्लिक्स
 Feature.Build.Label.AdViews,ऐड पर व्यूज़
@@ -2793,6 +2800,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,
 Feature.Build.Label.PricingOptions,कीमत के विकल्प
 Feature.Build.Label.Private,प्राइवेट
+Feature.Build.Label.PromoEndsDate,{date} को समाप्त
 Feature.Build.Label.Public,पब्लिक
 Feature.Build.Label.PubliclyUnavailable,सभी के लिए उपलब्ध नहीं है
 Feature.Build.Label.Published,
@@ -5974,7 +5982,15 @@ Feature.UniversalShareSheet.Response.SharedCustomMessage,{CUSTOM_MESSAGE} + 1 �
 Feature.UniversalShareSheet.Response.SharedMessage,मैसेज भेजा गया
 Feature.UniversalShareSheet.Response.SharedMultipleMessages,मैसेज भेजे गए
 Feature.UniversalShareSheet.SharedCustomMultipleMessages,{CUSTOM_MESSAGE} + {N} अन्य
+Feature.UserLibrary.Action.RemoveFromSaved,सेव किए गए आइटम से हटाएँ
+Feature.UserLibrary.Action.Save,
 Feature.UserLibrary.Label.Library,
+Feature.UserLibrary.Label.MostSaved,सबसे ज़्यादा सेव किए गए
+Feature.UserLibrary.Label.Saved,सेव किया गया
+Feature.UserLibrary.Label.Saves,सेव करने वाले यूज़र्स
+Feature.UserLibrary.Message.AddedToSaved,सेव किए गए आइटम में जोड़ा गया
+Feature.UserLibrary.Message.RemovedFromSaved,सेव किए गए आइटम से हटाया गया
+Feature.UserLibrary.Message.SavePillTooltip,"इसे सेव करें, ताकि इसे अपनी लाइब्रेरी में ढूँढा जा सके"
 Feature.UserLibrary.Response.RefreshFailed,रीफ़्रेश नहीं किया जा सका
 Feature.VIPServer.Message.TooManyFreeServersOnGame,आपको इस गेम पर और फ़्री प्राइवेट सर्वर नहीं मिल सकते.
 Feature.VIPServer.Message.TooManyTotalActiveFreeServers,आपके पास ज़्यादा ऐक्टिव फ़्री प्राइवेट सर्वर नहीं हो सकते. पहले कुछ और सर्वर डीऐक्टिवेट करें.
