@@ -7,6 +7,8 @@ local ViewRecyclerModule = require(Parent.ViewRecycler)
 local EnumMessageTypesModule = require(AppChat.Components.ChatConversation.EnumMessageTypes)
 local IsScrolledAwayFromLatestModule = require(AppChat.Components.ChatConversation.ScrollToLatest.isScrolledAwayFromLatest)
 local GetConversationMessageViewModelStoreModule = require(AppChat.Stores.GetConversationMessageViewModelStore)
+local UsePartyExposureAnchorIdsModule = require(AppChat.Components.ChatConversation.PartyCards.usePartyExposureAnchorIds)
+local IsPartyExposureAnchorEnabledModule = require(AppChat.Components.ChatConversation.PartyCards.isPartyExposureAnchorEnabled)
 local ListItemsModule = require(script.Parent.ListItems)
 local _ = require(script.Parent.MessageListContext)
 local MessageRowTypesModule = require(script.Parent.MessageRowTypes)
@@ -121,7 +123,7 @@ local function useStableRowCallbacks(UseRefResult, HasOpenMomentsDeepLink)
 end
 
 return function(Current)
-	-- upvalues: ReactModule (copy), ListItemsModule (copy), EnumMessageTypesModule (copy), AppChatPerfTrackerModule (copy), SignalsModule (copy), GetConversationMessageViewModelStoreModule (copy), SignalsReactModule (copy), FFlagAppChatRefreshHistoryOnPush (copy), FIntAppChatMessageInitialFetchMinMessagesModule (copy), FIntAppChatInitialMessageFetchLimitModule (copy), UseViewportResizeCompensationModule (copy), CreateScrollIntervalTrackerModule (copy), IsScrolledAwayFromLatestModule (copy), FFlagAppChatScrollToLatestModule (copy), ViewRecyclerModule (copy), UseInitialScrollAlignmentModule (copy), UseDelayedScrollToStartModule (copy), UseMessageListLayoutModule (copy), FFlagAppChatMessageListV2ShowBeforeMeasuredModule (copy), StartReachedThreshold (copy), MessageRowTypesModule (copy), FIntAppChatMessageListV2OverscanRowsModule (copy), useStableRowCallbacks (copy), noop (copy)
+	-- upvalues: ReactModule (copy), ListItemsModule (copy), EnumMessageTypesModule (copy), AppChatPerfTrackerModule (copy), SignalsModule (copy), GetConversationMessageViewModelStoreModule (copy), SignalsReactModule (copy), FFlagAppChatRefreshHistoryOnPush (copy), FIntAppChatMessageInitialFetchMinMessagesModule (copy), FIntAppChatInitialMessageFetchLimitModule (copy), UseViewportResizeCompensationModule (copy), CreateScrollIntervalTrackerModule (copy), IsScrolledAwayFromLatestModule (copy), FFlagAppChatScrollToLatestModule (copy), ViewRecyclerModule (copy), UseInitialScrollAlignmentModule (copy), UseDelayedScrollToStartModule (copy), UseMessageListLayoutModule (copy), FFlagAppChatMessageListV2ShowBeforeMeasuredModule (copy), StartReachedThreshold (copy), MessageRowTypesModule (copy), FIntAppChatMessageListV2OverscanRowsModule (copy), useStableRowCallbacks (copy), IsPartyExposureAnchorEnabledModule (copy), UsePartyExposureAnchorIdsModule (copy), noop (copy)
 	local UseRefResult = ReactModule.useRef(Current)
 	UseRefResult.current = Current
 	local ConversationId = Current.conversationId
@@ -477,10 +479,11 @@ return function(Current)
 		UseResult, UseViewportResizeCompensationModuleResult
 	})
 	local UseStableRowCallbacksResult = useStableRowCallbacks(UseRefResult, Current.openMomentsDeepLink ~= nil)
+	local UsePartyExposureAnchorIdsModuleResult = if IsPartyExposureAnchorEnabledModule() then UsePartyExposureAnchorIdsModule(ConversationId) else nil
 	
 	return {
 		contextValue = ReactModule.useMemo(function()
-			-- upvalues: ConversationId (copy), UseStateResult3 (copy), Current (copy), Current1 (copy), UseStableRowCallbacksResult (copy), noop (upval)
+			-- upvalues: ConversationId (copy), UseStateResult3 (copy), Current (copy), Current1 (copy), UseStableRowCallbacksResult (copy), noop (upval), UsePartyExposureAnchorIdsModuleResult (copy)
 			return {
 				conversationId = ConversationId,
 				width = UseStateResult3,
@@ -498,7 +501,8 @@ return function(Current)
 				messageDefaultNoticeText = Current.messageDefaultNoticeText,
 				messageModeratedNoticeText = Current.messageModeratedNoticeText,
 				messageHiddenNoticeText = Current.messageHiddenNoticeText,
-				unknownUserText = Current.unknownUserText
+				unknownUserText = Current.unknownUserText,
+				partyExposureAnchorIds = UsePartyExposureAnchorIdsModuleResult
 			}
 		end, {
 			ConversationId, UseStateResult3, Current1, Current.wideMode,
@@ -509,7 +513,8 @@ return function(Current)
 			UseStableRowCallbacksResult.openMomentsDeepLink,
 			UseStableRowCallbacksResult.openViewProfile, Current.invalidMessageTypeText,
 			Current.messageDefaultNoticeText, Current.messageModeratedNoticeText,
-			Current.messageHiddenNoticeText, Current.unknownUserText
+			Current.messageHiddenNoticeText, Current.unknownUserText,
+			UsePartyExposureAnchorIdsModuleResult
 		}),
 		listProps = UseMemoResult1,
 		isLoading = IsIsInitialMessageLoading,

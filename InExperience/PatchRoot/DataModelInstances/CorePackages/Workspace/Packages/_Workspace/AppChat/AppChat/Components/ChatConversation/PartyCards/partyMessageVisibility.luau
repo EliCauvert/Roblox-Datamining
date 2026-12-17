@@ -58,45 +58,57 @@ end
 
 local Frozen = table.freeze({})
 
+local function filterPartyMessageIds(List, p2, p3)
+	-- upvalues: CryoModule (copy), getHiddenPartyMessageIds (copy), Frozen (copy)
+	local HiddenPartyMessageIds = getHiddenPartyMessageIds(CryoModule.List.filterMap(List, function(p4)
+		-- upvalues: p2 (copy)
+		return p2[p4]
+	end), p3)
+	
+	if next(HiddenPartyMessageIds) == nil then
+		return List, Frozen
+	end
+	local List1 = {}
+	local t = {}
+	
+	for i, value in List do
+		if not HiddenPartyMessageIds[value] then
+			table.insert(List1, value)
+			continue
+		end
+		for _, value1 in { List[i - 1], List[i + 1] } do
+			if not HiddenPartyMessageIds[value1] then
+				t[value1] = true
+			end
+		end
+	end
+	return List1, t
+end
+
 return {
 	getPartyMessage = getPartyMessage,
-	isPartyMessageHidden = function(p2, p3, p4)
-		return p2 ~= nil and (if p2.kind == "ended" then not p3 else p3 and p4)
+	isPartyMessageHidden = function(p4, p5, p6)
+		return p4 ~= nil and (if p4.kind == "ended" then not p5 else p5 and p6)
 	end,
 	getHiddenPartyMessageIds = getHiddenPartyMessageIds,
-	filterPartyMessages = function(p2, p3)
+	filterPartyMessages = function(p4, p5)
 		-- upvalues: getHiddenPartyMessageIds (copy), CryoModule (copy)
-		local HiddenPartyMessageIds = getHiddenPartyMessageIds(p2, p3)
+		local HiddenPartyMessageIds = getHiddenPartyMessageIds(p4, p5)
 		
-		return if next(HiddenPartyMessageIds) == nil then p2 else CryoModule.List.filter(p2, function(p4): boolean
+		return if next(HiddenPartyMessageIds) == nil then p4 else CryoModule.List.filter(p4, function(p6): boolean
 			-- upvalues: HiddenPartyMessageIds (copy)
-			return not HiddenPartyMessageIds[p4.id]
+			return not HiddenPartyMessageIds[p6.id]
 		end)
 	end,
-	filterPartyMessageIds = function(List, p2, p3)
-		-- upvalues: CryoModule (copy), getHiddenPartyMessageIds (copy), Frozen (copy)
-		local HiddenPartyMessageIds = getHiddenPartyMessageIds(CryoModule.List.filterMap(List, function(p4)
-			-- upvalues: p2 (copy)
-			return p2[p4]
-		end), p3)
-		
-		if next(HiddenPartyMessageIds) == nil then
-			return List, Frozen
+	filterPartyMessageIds = filterPartyMessageIds,
+	getExposureAnchorIds = function(p4, p5, p6)
+		-- upvalues: Frozen (copy), filterPartyMessageIds (copy)
+		if p6 then
+			return Frozen
+		else
+			local _, FilterPartyMessageIdsResult2 = filterPartyMessageIds(p4, p5, p6)
+			
+			return FilterPartyMessageIdsResult2
 		end
-		local List1 = {}
-		local t = {}
-		
-		for i, value in List do
-			if not HiddenPartyMessageIds[value] then
-				table.insert(List1, value)
-				continue
-			end
-			for _, value1 in { List[i - 1], List[i + 1] } do
-				if not HiddenPartyMessageIds[value1] then
-					t[value1] = true
-				end
-			end
-		end
-		return List1, t
 	end
 }

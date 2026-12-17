@@ -8,6 +8,7 @@ local ResponsiveModule = require(Parent.Responsive)
 local RobloxAppEnumsModule = require(Parent.RobloxAppEnums)
 local RobloxAppHooksModule = require(Parent.RobloxAppHooks)
 local FriendsCallingExternalContextModule = require(FriendsCalling.Contexts.FriendsCallingExternalContext)
+local FFlagFriendsCallingCallVolumeSliderFollowsEngineModule = require(FriendsCalling.Flags.FFlagFriendsCallingCallVolumeSliderFollowsEngine)
 local FFlagFriendsCallingDebugTraceLuaModule = require(FriendsCalling.Flags.FFlagFriendsCallingDebugTraceLua)
 local GetFriendsCallingStoreModule = require(FriendsCalling.Stores.GetFriendsCallingStore)
 local LogFriendsCallingTelemetryModule = require(FriendsCalling.Telemetry.logFriendsCallingTelemetry)
@@ -54,12 +55,18 @@ local function _(Muted)
 end
 
 local function toggleConversationAudio(p1)
-	-- upvalues: FriendsCallingService (copy)
-	FriendsCallingService:SetVolume(if p1 then 0 else 0.5)
+	-- upvalues: FFlagFriendsCallingCallVolumeSliderFollowsEngineModule (copy), GetFriendsCallingStoreModule (copy), FriendsCallingService (copy)
+	if FFlagFriendsCallingCallVolumeSliderFollowsEngineModule then
+		GetFriendsCallingStoreModule(false).setVolume(if p1 then 0 else 0.5)
+		
+		return
+	else
+		FriendsCallingService:SetVolume(if p1 then 0 else 0.5)
+	end
 end
 
 return function(p1)
-	-- upvalues: UseCallPipViewModelModule (copy), UseTokensFunction (copy), UseDeviceInsetsFunction (copy), UseDeviceOrientationFunction (copy), DeviceOrientationMode (copy), ReactModule (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), LogFriendsCallingTelemetryModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FriendsCallingTelemetryEventModule (copy), FriendsCallingTelemetryEventTypeModule (copy), FriendsCallingService (copy), FriendsCallingExternalContextModule (copy), FriendsCallingParticipantStatus (copy), GetFriendsCallingStoreModule (copy), toggleConversationAudio (copy), FloatingWindowModule (copy), ResolveCardLayoutModule (copy), ExpandedCallOverlayModule (copy), CollapsedCallOverlayModule (copy), renderStashedContent (copy), _UDim2_1 (copy), _UDim2 (copy)
+	-- upvalues: UseCallPipViewModelModule (copy), UseTokensFunction (copy), UseDeviceInsetsFunction (copy), UseDeviceOrientationFunction (copy), DeviceOrientationMode (copy), ReactModule (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), LogFriendsCallingTelemetryModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FriendsCallingTelemetryEventModule (copy), FriendsCallingTelemetryEventTypeModule (copy), FriendsCallingService (copy), FriendsCallingExternalContextModule (copy), FriendsCallingParticipantStatus (copy), GetFriendsCallingStoreModule (copy), toggleConversationAudio (copy), FFlagFriendsCallingCallVolumeSliderFollowsEngineModule (copy), FloatingWindowModule (copy), ResolveCardLayoutModule (copy), ExpandedCallOverlayModule (copy), CollapsedCallOverlayModule (copy), renderStashedContent (copy), _UDim2_1 (copy), _UDim2 (copy)
 	local Host = p1.host
 	local UseCallPipViewModelModuleResult = UseCallPipViewModelModule(p1.call)
 	local IsExpanded = UseCallPipViewModelModuleResult.isExpanded
@@ -126,9 +133,16 @@ return function(p1)
 		FriendsCallingService:SetMuted(Muted)
 	end, { CallId, TryMuteExperienceVoiceFunction })
 	local UseResult4 = if FFlagFriendsCallingDebugTraceLuaModule then ReactModule.useCallback(function(Muted)
-		-- upvalues: LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), CallId (copy), FriendsCallingService (upval)
+		-- upvalues: LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), CallId (copy), FFlagFriendsCallingCallVolumeSliderFollowsEngineModule (upval), GetFriendsCallingStoreModule (upval), FriendsCallingService (upval)
 		LogFriendsCallingTelemetryModule(FriendsCallingTelemetrySurfaceModule.CallPip, FriendsCallingTelemetryEventModule.UserSetVolume, FriendsCallingTelemetryEventTypeModule.UserAction, CallId, { muted = Muted, volume = if Muted then 0 else 0.5 })
-		FriendsCallingService:SetVolume(if Muted then 0 else 0.5)
+		
+		if FFlagFriendsCallingCallVolumeSliderFollowsEngineModule then
+			GetFriendsCallingStoreModule(false).setVolume(if Muted then 0 else 0.5)
+			
+			return
+		else
+			FriendsCallingService:SetVolume(if Muted then 0 else 0.5)
+		end
 	end, { CallId }) else toggleConversationAudio
 	local Volume = p1.call.volume
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)

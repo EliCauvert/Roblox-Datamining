@@ -5,9 +5,10 @@ local RoactNavigationModule = require(Parent.RoactNavigation)
 local TrustedFriendsModalNavigatorModule = require(script.Parent.TrustedFriendsModalNavigator)
 local UseExternalNavigationSetUpModule = require(script.Parent.useExternalNavigationSetUp)
 local _ = require(TrustedContacts.Common.Types)
+local FFlagProfilePlatformCTASnackbar = require(Parent.SharedFlags).FFlagProfilePlatformCTASnackbar
 
 local function TrustedFriendsModalEntry(p1)
-	-- upvalues: ReactModule (copy), RoactNavigationModule (copy), TrustedFriendsModalNavigatorModule (copy), UseExternalNavigationSetUpModule (copy)
+	-- upvalues: ReactModule (copy), RoactNavigationModule (copy), TrustedFriendsModalNavigatorModule (copy), UseExternalNavigationSetUpModule (copy), FFlagProfilePlatformCTASnackbar (copy)
 	local Navigation = p1.navigation
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: RoactNavigationModule (upval), TrustedFriendsModalNavigatorModule (upval)
@@ -30,7 +31,11 @@ local function TrustedFriendsModalEntry(p1)
 				tokens = PropsParam.tokens,
 				sentFromQrCode = PropsParam.sentFromQrCode
 			},
-			externalNavigation = UseExternalNavigationSetUpModule({ navigation = Navigation, onClosed = PropsParam.onClosed })
+			externalNavigation = UseExternalNavigationSetUpModule({
+				navigation = Navigation,
+				onClosed = PropsParam.onClosed,
+				showToast = if FFlagProfilePlatformCTASnackbar then PropsParam.showToast else nil
+			})
 		}
 	})
 end

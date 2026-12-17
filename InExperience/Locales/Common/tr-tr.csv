@@ -2202,12 +2202,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,Bağlantıyı paylaş
 Feature.Build.Action.ShowMore,Daha fazlasını görüntüle
+Feature.Build.Action.StartCreating,Oluşturmaya başla
 Feature.Build.Action.Stats,İstatistikler
 Feature.Build.Action.Stop,Durdur
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,Derecelendirmeyi güncelle
 Feature.Build.Action.UpdateWithChanges,Değişikliklerle güncelle
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,Artışı görüntüle
 Feature.Build.Action.ViewUsage,Kullanımı görüntüle
 Feature.Build.Analytics.Action.AddFunnelTracking,Dönüşüm hunisi takibi ekle
 Feature.Build.Analytics.AnalyzeChatPrompt,Son {days} gün {analyzeName} için değerimi analiz et. Bu metriğin önemi nedir ve onu nasıl iyileştirebilirim?
@@ -2343,6 +2345,9 @@ Feature.Build.Description.PlaytestLatest,Son versiyonunda oynanış testi yapıy
 Feature.Build.Description.PlaytestLocked,İlk oyununu oluşturduktan sonra oynanış testine başlayabilirsin.
 Feature.Build.Description.PlaytesterAccess,Arkadaşlarını erken test kullanıcısı olmaya davet et veya daha fazla insanın oynamasına izin vermek için oyununun Kitle ayarını değiştir.
 Feature.Build.Description.PricingRules,Fiyatlandırma kurallarını belirle
+Feature.Build.Description.PromoSheetBody,Ek Build kullanım hakkı vermek için birkaç içerik üretici seçtik. Sen de onlardan birisin. Süresi dolmadan bu fırsatı değerlendir.
+Feature.Build.Description.PromoUsageTooltipBody,Tatiller için ekstra kullanım. {date} tarihinde sona ermeden önce kullanın.
+Feature.Build.Description.PromoUsageTooltipBodyNoDate,Tatiller için ekstra kullanım. Tükenmeden kullanın.
 Feature.Build.Description.PromoteGameFree,Tek dokunuşla oyununu daha fazla oyuncunun karşısına çıkar.
 Feature.Build.Description.PromoteGamePaid,Oyununu milyonlarca oyuncunun karşısına çıkarmak için bir reklam oluştur.
 Feature.Build.Description.PromoteGameWithAdCampaign,Daha fazla insanın oyununu bulabilmesi için {durationDays} günlük bir reklam yayınla.
@@ -2396,6 +2401,8 @@ Feature.Build.Header.MoreSettings,Daha fazla ayar
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Geçmiş reklamlar
 Feature.Build.Header.UpdateDetails,Güncelleme ayrıntıları
+Feature.Build.Heading.PromoSheetTitle,Tatil takviyesi kazandınız!
+Feature.Build.Heading.PromoUsageTooltipTitle,Tatil takviyesi
 Feature.Build.Label.Access,Erişim
 Feature.Build.Label.AdClicks,Reklam tıklamaları
 Feature.Build.Label.AdViews,Reklam görüntülemeleri
@@ -2487,6 +2494,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,Fiyatlandırma
 Feature.Build.Label.PricingOptions,Fiyatlandırma seçenekleri
 Feature.Build.Label.Private,
+Feature.Build.Label.PromoEndsDate,{date} tarihinde sona erer
 Feature.Build.Label.Public,Herkese Açık
 Feature.Build.Label.PubliclyUnavailable,Herkese açık değil
 Feature.Build.Label.Published,

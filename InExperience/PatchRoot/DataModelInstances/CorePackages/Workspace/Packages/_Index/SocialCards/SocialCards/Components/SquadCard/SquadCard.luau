@@ -16,13 +16,15 @@ local SquadViewFlags = SquadExternalContractProviderModule.SquadViewFlags
 local ClearIntervalFunction = LuauPolyfillModule.clearInterval
 local SetIntervalFunction = LuauPolyfillModule.setInterval
 local PartyStatesInChatModule = require(Parent.Squads.PartyStatesInChat)
+local ConstantsModule = require(SocialCards.Components.SquadCard.Constants)
 local IsOneToOnePartyModule = require(SocialCards.Components.SquadCard.isOneToOneParty)
+local PartyEndedCardModule = require(SocialCards.Components.SquadCard.PartyEndedCard)
 local PartyLiveCardModule = require(SocialCards.Components.SquadCard.PartyLiveCard)
 local SquadStartedCardModule = require(SocialCards.Components.SquadCard.SquadStartedCard)
 local SquadEndedCardModule = require(SocialCards.Components.SquadCard.SquadEndedCard)
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), UseLocalUserIdFunction (copy), ReactModule (copy), SquadExternalContractContext (copy), UseCurrentSquadSelectorFunction (copy), CryoModule (copy), UseNavigationFocusFunction (copy), PartyStatesInChatModule (copy), SquadViewFlags (copy), NetworkingSquads (copy), HttpModule (copy), SetIntervalFunction (copy), ClearIntervalFunction (copy), IsOneToOnePartyModule (copy), PartyLiveCardModule (copy), SquadStartedCardModule (copy), SquadEndedCardModule (copy), FoundationModule (copy)
+	-- upvalues: UseDispatchFunction (copy), UseLocalUserIdFunction (copy), ReactModule (copy), SquadExternalContractContext (copy), UseCurrentSquadSelectorFunction (copy), CryoModule (copy), UseNavigationFocusFunction (copy), PartyStatesInChatModule (copy), SquadViewFlags (copy), NetworkingSquads (copy), HttpModule (copy), SetIntervalFunction (copy), ClearIntervalFunction (copy), IsOneToOnePartyModule (copy), PartyLiveCardModule (copy), SquadStartedCardModule (copy), PartyEndedCardModule (copy), SquadEndedCardModule (copy), FoundationModule (copy), ConstantsModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseLocalUserIdResult = UseLocalUserIdFunction()
 	local UseContextResult = ReactModule.useContext(SquadExternalContractContext)
@@ -118,10 +120,10 @@ return function(p1)
 	
 	return ReactModule.createElement(FoundationModule.View, {
 		AutomaticSize = Enum.AutomaticSize.Y,
-		Size = UDim2.new(0, 280, 0, 0),
+		Size = UDim2.new(0, ConstantsModule.CARD_WIDTH, 0, 0),
 		ref = UseLogExposureResult
 	}, (ReactModule.useMemo(function()
-		-- upvalues: UseStateResult (copy), FFlagPartyStatesInChat (copy), ReactModule (upval), PartyLiveCardModule (upval), p1 (copy), UseStateResult1 (copy), IsOneToOnePartyModule1 (copy), UseLocalUserIdResult (copy), SquadStartedCardModule (upval), SquadEndedCardModule (upval)
+		-- upvalues: UseStateResult (copy), FFlagPartyStatesInChat (copy), ReactModule (upval), PartyLiveCardModule (upval), p1 (copy), UseStateResult1 (copy), IsOneToOnePartyModule1 (copy), UseLocalUserIdResult (copy), SquadStartedCardModule (upval), PartyEndedCardModule (upval), SquadEndedCardModule (upval)
 		return if UseStateResult and FFlagPartyStatesInChat then ReactModule.createElement(PartyLiveCardModule, {
 			conversationId = p1.conversation_id,
 			participantUserIds = UseStateResult1,
@@ -132,13 +134,19 @@ return function(p1)
 			conversationId = p1.conversation_id,
 			participantUserIds = UseStateResult1,
 			squadLocation = p1.moduleLocation
+		}) elseif FFlagPartyStatesInChat then ReactModule.createElement(PartyEndedCardModule, {
+			participantUserIds = nil,
+			conversationId = p1.conversation_id,
+			startedByUserId = p1.created_by_user_id,
+			squadLocation = p1.moduleLocation
 		}) else ReactModule.createElement(SquadEndedCardModule, {
 			conversationId = p1.conversation_id,
 			squadLocation = p1.moduleLocation
 		})
 	end, {
 		UseStateResult, IsOneToOnePartyModule1, FFlagPartyStatesInChat,
-		UseLocalUserIdResult, UseStateResult1, p1.conversation_id, p1.group_up_id,
+		UseLocalUserIdResult, UseStateResult1, p1.conversation_id,
+		if FFlagPartyStatesInChat then p1.created_by_user_id else nil, p1.group_up_id,
 		p1.moduleLocation
 	})))
 end

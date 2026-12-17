@@ -2245,12 +2245,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,分享連結
 Feature.Build.Action.ShowMore,
+Feature.Build.Action.StartCreating,開始創作
 Feature.Build.Action.Stats,統計資料
 Feature.Build.Action.Stop,停止
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,更新分級
 Feature.Build.Action.UpdateWithChanges,更新變更
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,查看加成
 Feature.Build.Action.ViewUsage,查看使用量
 Feature.Build.Analytics.Action.AddFunnelTracking,新增漏斗追蹤
 Feature.Build.Analytics.AnalyzeChatPrompt,分析我過去 {days} 天的{analyzeName}。為何這項指標很重要，以及我該如何改善？
@@ -2386,6 +2388,9 @@ Feature.Build.Description.PlaytestLatest,你正在試玩最新版本。要開放
 Feature.Build.Description.PlaytestLocked,建立第一個遊戲後，即可開始進行遊戲測試。
 Feature.Build.Description.PlaytesterAccess,邀請好友成為搶先遊玩的測試員，或變更遊戲的受眾設定，讓更多人遊玩。
 Feature.Build.Description.PricingRules,設定定價規則
+Feature.Build.Description.PromoSheetBody,我們挑選了幾位創作者，贈送額外的 Build 使用額度，你就是其中之一。趁額度到期前好好運用吧。
+Feature.Build.Description.PromoUsageTooltipBody,假期加碼使用額度，請在 {date} 到期前使用。
+Feature.Build.Description.PromoUsageTooltipBodyNoDate,佳節加贈使用額度，請在到期前使用。
 Feature.Build.Description.PromoteGameFree,輕觸一下，即可讓你的遊戲觸及更多玩家。
 Feature.Build.Description.PromoteGamePaid,建立廣告，讓你的遊戲觸及數百萬玩家。
 Feature.Build.Description.PromoteGameWithAdCampaign,投放為期 {durationDays} 天的廣告，提高遊戲曝光度。
@@ -2439,6 +2444,8 @@ Feature.Build.Header.MoreSettings,更多設定
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,過往的廣告
 Feature.Build.Header.UpdateDetails,更新詳細資訊
+Feature.Build.Heading.PromoSheetTitle,你獲得了假日加成！
+Feature.Build.Heading.PromoUsageTooltipTitle,假日加成
 Feature.Build.Label.Access,存取權
 Feature.Build.Label.AdClicks,廣告點擊次數
 Feature.Build.Label.AdViews,廣告觀看次數
@@ -2530,6 +2537,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,
 Feature.Build.Label.PricingOptions,定價選項
 Feature.Build.Label.Private,私人
+Feature.Build.Label.PromoEndsDate,結束於 {date}
 Feature.Build.Label.Public,公開
 Feature.Build.Label.PubliclyUnavailable,尚未開放大眾遊玩
 Feature.Build.Label.Published,

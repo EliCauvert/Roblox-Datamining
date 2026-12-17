@@ -7,7 +7,9 @@ local LoggerModule = require(Parent.Squads.Logger)
 local SquadButtonSourceEnum = require(Parent.Squads.Enums).SquadButtonSourceEnum
 local SquadComponentAccessWrapperModule = require(Parent.Squads.SquadComponentAccessWrapper)
 local SquadJoinButtonModule = require(Parent.Squads.SquadJoinButton)
-local PartyFacePileModule = require(script.Parent.PartyFacePile)
+local AvatarGroupType = FoundationModule.Enums.AvatarGroupType
+local AvatarIconGroup = FoundationModule.AvatarIconGroup
+local AvatarIconSize = FoundationModule.Enums.AvatarIconSize
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 local t = {}
 
@@ -32,7 +34,7 @@ local function formatOrFallback(UseContextResult, Key, p1, p2)
 end
 
 return function(p1)
-	-- upvalues: UseNavigationFunction (copy), UseTokensFunction (copy), ReactModule (copy), LocalizationRoactContext (copy), formatOrFallback (copy), FoundationModule (copy), PartyFacePileModule (copy), SquadComponentAccessWrapperModule (copy), SquadJoinButtonModule (copy), SquadButtonSourceEnum (copy)
+	-- upvalues: UseNavigationFunction (copy), UseTokensFunction (copy), ReactModule (copy), LocalizationRoactContext (copy), formatOrFallback (copy), FoundationModule (copy), AvatarIconGroup (copy), AvatarIconSize (copy), AvatarGroupType (copy), SquadComponentAccessWrapperModule (copy), SquadJoinButtonModule (copy), SquadButtonSourceEnum (copy)
 	local UseNavigationResult = UseNavigationFunction()
 	local UseTokensResult = UseTokensFunction()
 	local UseContextResult = ReactModule.useContext(LocalizationRoactContext)
@@ -105,7 +107,14 @@ return function(p1)
 						VerticalAlignment = Enum.VerticalAlignment.Center
 					}
 				}, {
-					Faces = ReactModule.createElement(PartyFacePileModule, { layoutOrder = 1, userIds = p1.playingUserIds }),
+					Faces = ReactModule.createElement(AvatarIconGroup, {
+						LayoutOrder = 1,
+						testId = "party-game-card-faces",
+						avatars = p1.playingUserIds,
+						backplateStyle = UseTokensResult.Color.None,
+						size = AvatarIconSize.Small,
+						type = AvatarGroupType.Stacked
+					}),
 					Playing = ReactModule.createElement(FoundationModule.Text, {
 						tag = "auto-xy",
 						LayoutOrder = 2,

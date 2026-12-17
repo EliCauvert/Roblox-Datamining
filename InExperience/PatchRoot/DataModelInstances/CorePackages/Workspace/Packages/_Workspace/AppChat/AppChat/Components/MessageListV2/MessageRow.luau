@@ -5,8 +5,10 @@ local ReactModule = require(Parent.React)
 local ChatMessageModule = require(AppChat.Components.ChatConversation.ChatMessage)
 local CustomMessageEntryContainerModule = require(AppChat.Components.ChatConversation.CustomMessageEntryContainer)
 local EnumMessageTypesModule = require(AppChat.Components.ChatConversation.EnumMessageTypes)
+local IsPartyExposureAnchorEnabledModule = require(AppChat.Components.ChatConversation.PartyCards.isPartyExposureAnchorEnabled)
 local MessageListContextModule = require(script.Parent.MessageListContext)
 local MessageModelModule = require(AppChat.Models.MessageModel)
+local PartyExposureAnchorModule = require(AppChat.Components.ChatConversation.PartyCards.PartyExposureAnchor)
 local SystemMessageModule = require(AppChat.Components.ChatConversation.SystemMessage)
 local SystemMessageContainerModule = require(AppChat.Components.ChatConversation.SystemMessageContainer)
 local GetFFlagEnableSocialCardsFunction = require(Parent.SharedFlags).GetFFlagEnableSocialCards
@@ -16,22 +18,38 @@ local function _(Custom, System): boolean
 	return if System == MessageModelModule.SenderTypes.System then Custom == EnumMessageTypesModule.System elseif System == MessageModelModule.SenderTypes.User then Custom == EnumMessageTypesModule.PlainText or Custom == EnumMessageTypesModule.Link else Custom == EnumMessageTypesModule.Custom
 end
 
+local _ = function(p1, p2)
+	-- upvalues: ReactModule (copy), PartyExposureAnchorModule (copy)
+	return ReactModule.createElement(ReactModule.Fragment, nil, p1, if p2 then ReactModule.createElement(PartyExposureAnchorModule) else false)
+end
+
 return function(p1)
-	-- upvalues: ReactModule (copy), MessageListContextModule (copy), MessageModelModule (copy), EnumMessageTypesModule (copy), SystemMessageModule (copy), CustomMessageEntryContainerModule (copy), SystemMessageContainerModule (copy), GetFFlagEnableSocialCardsFunction (copy), CryoModule (copy), ChatMessageModule (copy)
+	-- upvalues: ReactModule (copy), MessageListContextModule (copy), IsPartyExposureAnchorEnabledModule (copy), MessageModelModule (copy), EnumMessageTypesModule (copy), SystemMessageModule (copy), PartyExposureAnchorModule (copy), CustomMessageEntryContainerModule (copy), SystemMessageContainerModule (copy), GetFFlagEnableSocialCardsFunction (copy), CryoModule (copy), ChatMessageModule (copy)
 	local UseContextResult = ReactModule.useContext(MessageListContextModule)
 	assert(UseContextResult ~= nil, "MessageRow must be rendered inside a MessageListContext provider")
 	local Item = p1.item
+	local PartyExposureAnchorIds = if IsPartyExposureAnchorEnabledModule() then UseContextResult.partyExposureAnchorIds else nil
+	local IsPartyExposureAnchorId = if PartyExposureAnchorIds == nil then nil else PartyExposureAnchorIds[Item.messageId] == true
 	local MessageType = Item.messageType
 	local SenderType = Item.senderType
 	
-	if if SenderType == MessageModelModule.SenderTypes.System then MessageType == EnumMessageTypesModule.System elseif SenderType == MessageModelModule.SenderTypes.User then MessageType == EnumMessageTypesModule.PlainText or MessageType == EnumMessageTypesModule.Link else MessageType == EnumMessageTypesModule.Custom then
-		local StringValue = if UseContextResult.isDebugEnabled then ReactModule.createElement("StringValue", { Value = tostring(Item.messageId) }) else nil
+	if not (if SenderType == MessageModelModule.SenderTypes.System then MessageType == EnumMessageTypesModule.System elseif SenderType == MessageModelModule.SenderTypes.User then MessageType == EnumMessageTypesModule.PlainText or MessageType == EnumMessageTypesModule.Link else MessageType == EnumMessageTypesModule.Custom) then
+		local Element = ReactModule.createElement(SystemMessageModule, { Text = UseContextResult.invalidMessageTypeText })
 		
-		return if Item.messageType == EnumMessageTypesModule.Custom then ReactModule.createElement(CustomMessageEntryContainerModule, {
+		return if IsPartyExposureAnchorId == nil then Element else ReactModule.createElement(ReactModule.Fragment, nil, Element, if IsPartyExposureAnchorId then ReactModule.createElement(PartyExposureAnchorModule) else false)
+	end
+	local StringValue = if UseContextResult.isDebugEnabled then ReactModule.createElement("StringValue", { Value = tostring(Item.messageId) }) else nil
+	
+	if Item.messageType == EnumMessageTypesModule.Custom then
+		local Element = ReactModule.createElement(CustomMessageEntryContainerModule, {
 			openViewProfile = UseContextResult.openViewProfile,
 			customEntryType = Item.customEntryType,
 			conversationId = UseContextResult.conversationId
-		}) elseif Item.messageType == EnumMessageTypesModule.System then ReactModule.createElement(SystemMessageContainerModule, {
+		})
+		
+		return if IsPartyExposureAnchorId == nil then Element else ReactModule.createElement(ReactModule.Fragment, nil, Element, if IsPartyExposureAnchorId then ReactModule.createElement(PartyExposureAnchorModule) else false)
+	elseif Item.messageType == EnumMessageTypesModule.System then
+		local Element = ReactModule.createElement(SystemMessageContainerModule, {
 			cards = if GetFFlagEnableSocialCardsFunction() then Item.cards else nil,
 			text = Item.content,
 			parentWidth = UseContextResult.width,
@@ -41,7 +59,11 @@ return function(p1)
 			senderTargetId = if GetFFlagEnableSocialCardsFunction() then Item.senderTargetId else nil,
 			conversationId = UseContextResult.conversationId,
 			debugElement = StringValue
-		}) else ReactModule.createElement(ChatMessageModule, {
+		})
+		
+		return if IsPartyExposureAnchorId == nil then Element else ReactModule.createElement(ReactModule.Fragment, nil, Element, if IsPartyExposureAnchorId then ReactModule.createElement(PartyExposureAnchorModule) else false)
+	else
+		local Element = ReactModule.createElement(ChatMessageModule, {
 			additionalProps = CryoModule.Dictionary.join(Item.additionalProps or {}, {
 				onDetailsOpened = if Item.additionalProps == nil then nil else UseContextResult.onDetailsOpened,
 				openGameDetailsPage = UseContextResult.openGameDetailsPage,
@@ -82,7 +104,7 @@ return function(p1)
 			repliesTo = Item.repliesTo,
 			visibility = Item.visibility
 		})
-	else
-		return ReactModule.createElement(SystemMessageModule, { Text = UseContextResult.invalidMessageTypeText })
+		
+		return if IsPartyExposureAnchorId == nil then Element else ReactModule.createElement(ReactModule.Fragment, nil, Element, if IsPartyExposureAnchorId then ReactModule.createElement(PartyExposureAnchorModule) else false)
 	end
 end

@@ -1,6 +1,7 @@
 ﻿local FriendsCalling = script:FindFirstAncestor("FriendsCalling")
 local SignalsModule = require(FriendsCalling.Parent.Signals)
 local FFlagFriendsCallingCallEndedSnackbarModule = require(FriendsCalling.Flags.FFlagFriendsCallingCallEndedSnackbar)
+local FFlagFriendsCallingCallVolumeSliderFollowsEngineModule = require(FriendsCalling.Flags.FFlagFriendsCallingCallVolumeSliderFollowsEngine)
 local FFlagFriendsCallingDebugTraceLuaModule = require(FriendsCalling.Flags.FFlagFriendsCallingDebugTraceLua)
 local LogFriendsCallingTelemetryModule = require(FriendsCalling.Telemetry.logFriendsCallingTelemetry)
 local FriendsCallingTelemetryEventModule = require(FriendsCalling.Enums.FriendsCallingTelemetryEvent)
@@ -111,7 +112,7 @@ local function disconnectObservedCall(p1)
 end
 
 return function(Object)
-	-- upvalues: SignalsModule (copy), FFlagFriendsCallingCallEndedSnackbarModule (copy), readCall (copy), FriendsCallingPhase (copy), IsRingingForSomeoneElseModule (copy), LoggerModule (copy), shouldShowCallEndedSnackbar (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), LogFriendsCallingTelemetryModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FriendsCallingTelemetryEventModule (copy), FriendsCallingTelemetryEventTypeModule (copy), disconnectObservedCall (copy), config (copy)
+	-- upvalues: SignalsModule (copy), FFlagFriendsCallingCallVolumeSliderFollowsEngineModule (copy), FriendsCallingPhase (copy), FFlagFriendsCallingCallEndedSnackbarModule (copy), readCall (copy), IsRingingForSomeoneElseModule (copy), LoggerModule (copy), shouldShowCallEndedSnackbar (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), LogFriendsCallingTelemetryModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FriendsCallingTelemetryEventModule (copy), FriendsCallingTelemetryEventTypeModule (copy), disconnectObservedCall (copy), config (copy)
 	local Signal, Signal2 = SignalsModule.createSignal({})
 	local Signal1, Signal2_1 = SignalsModule.createSignal(nil)
 	local Signal3, Signal2_2 = SignalsModule.createSignal(true)
@@ -125,6 +126,14 @@ return function(Object)
 		-- upvalues: Signal1 (copy)
 		return Signal1(p2) ~= nil
 	end)
+	local Computed2 = if FFlagFriendsCallingCallVolumeSliderFollowsEngineModule then SignalsModule.createComputed(function(p2)
+		-- upvalues: Signal1 (copy), FriendsCallingPhase (upval)
+		local SignalResult = Signal1(p2)
+		
+		return if SignalResult and SignalResult.phase == FriendsCallingPhase.Active then SignalResult.volume else nil
+	end) else function(_)
+		return nil
+	end
 	local List = {}
 	local ArrivalOrder = 0
 	local v1 = nil
@@ -562,8 +571,23 @@ return function(Object)
 		getCall = Signal1,
 		getCallId = Computed,
 		getHasCall = Computed1,
+		getActiveCallVolume = Computed2,
 		getCallEndedReason = Signal4,
 		getIsExpanded = Signal3,
+		setVolume = function(Volume)
+			-- upvalues: Object (copy), LoggerModule (upval)
+			local Success, Result = pcall(function()
+				-- upvalues: Object (copy), Volume (copy)
+				Object:SetVolume(Volume)
+				
+				return nil
+			end)
+			
+			if not Success then
+				LoggerModule:warning("{} - SetVolume failed: {}", script.Name, (tostring(Result)))
+			end
+			return Success
+		end,
 		expand = function()
 			-- upvalues: Signal2_2 (copy)
 			Signal2_2(true)

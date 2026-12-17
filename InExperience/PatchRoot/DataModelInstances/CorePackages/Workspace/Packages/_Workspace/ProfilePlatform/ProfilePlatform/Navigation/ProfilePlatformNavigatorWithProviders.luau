@@ -10,10 +10,12 @@ local UseProfileWrapperContextModule = require(ProfilePlatform.Contexts.useProfi
 local ProfileScrollContextProviderModule = require(ProfilePlatform.Contexts.ProfileScrollContext.ProfileScrollContextProvider)
 local HttpService = game:GetService("HttpService")
 local FFlagProfilePlatformEnableImpressions = require(Parent.SharedFlags).FFlagProfilePlatformEnableImpressions
+local FFlagProfilePlatformCTASnackbar = require(Parent.SharedFlags).FFlagProfilePlatformCTASnackbar
+local ProfileSnackbarProviderModule = if FFlagProfilePlatformCTASnackbar then require(ProfilePlatform.Contexts.ProfileSnackbarContext.ProfileSnackbarProvider) else nil
 local ProfilePlatformNavigatorModule = require(script.Parent.ProfilePlatformNavigator)
 
-local function v13(p1)
-	-- upvalues: FFlagProfilePlatformEnableImpressions (copy), ReactModule (copy), UseProfileWrapperContextModule (copy), AppCommonLibModule (copy), HttpService (copy), InitializeProfileAnalyticsModule (copy), SubPages (copy), CryoModule (copy), ProfileAnalyticsContextModule (copy), ProfileScrollContextProviderModule (copy), ProfilePlatformNavigatorModule (copy)
+local function v15(p1)
+	-- upvalues: FFlagProfilePlatformEnableImpressions (copy), ReactModule (copy), UseProfileWrapperContextModule (copy), AppCommonLibModule (copy), HttpService (copy), InitializeProfileAnalyticsModule (copy), SubPages (copy), CryoModule (copy), ProfileAnalyticsContextModule (copy), ProfileScrollContextProviderModule (copy), FFlagProfilePlatformCTASnackbar (copy), ProfileSnackbarProviderModule (copy), ProfilePlatformNavigatorModule (copy)
 	local Ref = if FFlagProfilePlatformEnableImpressions then nil else ReactModule.createRef()
 	local UseProfileWrapperContextModuleResult = UseProfileWrapperContextModule()
 	local ProfileId = UseProfileWrapperContextModuleResult.profileId
@@ -40,16 +42,16 @@ local function v13(p1)
 		})
 	}, {
 		ReactModule.createElement(ProfileScrollContextProviderModule, nil, {
-			ReactModule.createElement(ProfilePlatformNavigatorModule, p1)
+			if FFlagProfilePlatformCTASnackbar then ReactModule.createElement(ProfileSnackbarProviderModule, nil, ReactModule.createElement(ProfilePlatformNavigatorModule, p1)) else ReactModule.createElement(ProfilePlatformNavigatorModule, p1)
 		})
 	})
 end
 
 local ProfilePlatformNavigatorWithProviders = ReactModule.PureComponent:extend("ProfilePlatformNavigatorWithProviders")
 
-function ProfilePlatformNavigatorWithProviders.render(p1)
-	-- upvalues: ReactModule (copy), v13 (copy)
-	return ReactModule.createElement(v13, p1.props)
+function ProfilePlatformNavigatorWithProviders.render(p2)
+	-- upvalues: ReactModule (copy), v15 (copy)
+	return ReactModule.createElement(v15, p2.props)
 end
 
 ProfilePlatformNavigatorWithProviders.router = ProfilePlatformNavigatorModule.router

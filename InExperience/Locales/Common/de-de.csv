@@ -2171,12 +2171,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,Freigabelink
 Feature.Build.Action.ShowMore,
+Feature.Build.Action.StartCreating,Beginne zu erstellen
 Feature.Build.Action.Stats,Statistiken
 Feature.Build.Action.Stop,Anhalten
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,Bewertung aktualisieren
 Feature.Build.Action.UpdateWithChanges,Mit Änderungen aktualisieren
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,Boost anzeigen
 Feature.Build.Action.ViewUsage,Kontingent anzeigen
 Feature.Build.Analytics.Action.AddFunnelTracking,Funnel-Tracking hinzufügen
 Feature.Build.Analytics.AnalyzeChatPrompt,Analysiere mein/e/n {analyzeName} für die letzten {days} Tage. Warum ist diese Metrik wichtig und wie kann ich sie verbessern?
@@ -2312,6 +2314,9 @@ Feature.Build.Description.PlaytestLatest,"Du testest gerade die neueste Version.
 Feature.Build.Description.PlaytestLocked,"Du kannst mit dem Spieltest beginnen, nachdem du dein erstes Spiel erstellt hast."
 Feature.Build.Description.PlaytesterAccess,"Lade Freunde als Vorabtester ein oder ändere die Zielgruppeneinstellung deines Spiels, damit mehr Personen spielen können."
 Feature.Build.Description.PricingRules,Preisgestaltungsregeln festlegen
+Feature.Build.Description.PromoSheetBody,"Wir haben einige Creator ausgewählt, die Build noch mehr nutzen können – und du bist dabei. Nutze die Gelegenheit, bevor sie vorbei ist."
+Feature.Build.Description.PromoUsageTooltipBody,"Zusätzliche Nutzung für die Feiertage. Verwende es, bevor es am {date} abläuft."
+Feature.Build.Description.PromoUsageTooltipBodyNoDate,"Zusätzliche Nutzung für die Feiertage. Verwende es, bevor es weg ist."
 Feature.Build.Description.PromoteGameFree,Präsentiere dein Spiel mit nur einem Fingertipp mehr Spielern.
 Feature.Build.Description.PromoteGamePaid,"Erstelle eine Werbeanzeige, um dein Spiel Millionen von Spielern zu präsentieren."
 Feature.Build.Description.PromoteGameWithAdCampaign,"Schalte eine {durationDays}-tägige Werbung, damit mehr Leute dein Spiel finden können."
@@ -2365,6 +2370,8 @@ Feature.Build.Header.MoreSettings,Weitere Einstellungen
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Frühere Werbung
 Feature.Build.Header.UpdateDetails,Details aktualisieren
+Feature.Build.Heading.PromoSheetTitle,Du hast einen Urlaubs-Boost erhalten!
+Feature.Build.Heading.PromoUsageTooltipTitle,Feiertagsbonus
 Feature.Build.Label.Access,Zugriff
 Feature.Build.Label.AdClicks,Anzeigenklicks
 Feature.Build.Label.AdViews,Anzeigenaufrufe
@@ -2456,6 +2463,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,Preisgestaltung
 Feature.Build.Label.PricingOptions,Preisgestaltungsoptionen
 Feature.Build.Label.Private,Privat
+Feature.Build.Label.PromoEndsDate,Endet am {date}
 Feature.Build.Label.Public,Öffentlich
 Feature.Build.Label.PubliclyUnavailable,Öffentlich nicht verfügbar
 Feature.Build.Label.Published,
@@ -5147,7 +5155,7 @@ Feature.VIPServer.Message.TooManyTotalActiveFreeServers,Du kannst keine zusätzl
 Feature.VerificationUpsell.Action.AddPhone,Handy hinzufügen
 Feature.VerificationUpsell.Action.AddPhoneNumber,Telefonnummer hinzufügen
 Feature.VerificationUpsell.Action.AddPhoneVoice,Telefon für Sprachchat hinzufügen
-Feature.VerificationUpsell.Action.ChangePhoneNumber,Handynummer entfernen
+Feature.VerificationUpsell.Action.ChangePhoneNumber,Telefonnummer ändern
 Feature.VerificationUpsell.Action.CodeResent,Code gesendet
 Feature.VerificationUpsell.Action.ConfirmLeave,Verlassen bestätigen
 Feature.VerificationUpsell.Action.Continue,

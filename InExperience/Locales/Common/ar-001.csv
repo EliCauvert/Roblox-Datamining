@@ -2182,12 +2182,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,مشاركة الرابط
 Feature.Build.Action.ShowMore,
+Feature.Build.Action.StartCreating,ابدأ في الإنشاء
 Feature.Build.Action.Stats,الإحصائيات
 Feature.Build.Action.Stop,إيقاف
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,تحديث التصنيف
 Feature.Build.Action.UpdateWithChanges,التحديث بالتغييرات
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,عرض التعزيز
 Feature.Build.Action.ViewUsage,عرض الاستخدام
 Feature.Build.Analytics.Action.AddFunnelTracking,إضافة تتبّع مسارات التحويل
 Feature.Build.Analytics.AnalyzeChatPrompt,تحليل {analyzeName} خلال {days} من الأيام الماضية. ما سبب أهمية هذا المقياس وكيف يمكنني تحسينه؟
@@ -2323,6 +2325,9 @@ Feature.Build.Description.PlaytestLatest,أنت تختبر اللعب على أ�
 Feature.Build.Description.PlaytestLocked,يمكنك بدء اختبار اللعب بعد إنشاء لعبتك الأولى.
 Feature.Build.Description.PlaytesterAccess,يمكنك دعوة الأصدقاء كمختبري لعب مبكرين أو تغيير إعدادات جمهور لعبتك للسماح لمزيد من الأشخاص باللعب.
 Feature.Build.Description.PricingRules,إعداد قواعد التسعير
+Feature.Build.Description.PromoSheetBody,اخترنا بعض المبدعين للحصول على استخدام إضافي لـ Build، وأنت من بينهم. استفد منه قدر الإمكان قبل انتهاء العرض.
+Feature.Build.Description.PromoUsageTooltipBody,استخدام إضافي خلال العطلات. استخدمه قبل أن ينتهي في {date}.
+Feature.Build.Description.PromoUsageTooltipBodyNoDate,استخدام إضافي خلال العطلات. استخدمه قبل أن ينتهي.
 Feature.Build.Description.PromoteGameFree,اعرض لعبتك أمام عدد أكبر من اللاعبين بضغطة واحدة.
 Feature.Build.Description.PromoteGamePaid,أنشئ إعلانًا لعرض لعبتك أمام الملايين من اللاعبين.
 Feature.Build.Description.PromoteGameWithAdCampaign,اعرض إعلانًا لمدة {durationDays} من الأيام ليتمكن المزيد من الأشخاص من العثور على لعبتك.
@@ -2376,6 +2381,8 @@ Feature.Build.Header.MoreSettings,المزيد من الإعدادات
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,الإعلانات السابقة
 Feature.Build.Header.UpdateDetails,تحديث التفاصيل
+Feature.Build.Heading.PromoSheetTitle,حصلت على تعزيز للعطلات!
+Feature.Build.Heading.PromoUsageTooltipTitle,تعزيز العطلات
 Feature.Build.Label.Access,الوصول
 Feature.Build.Label.AdClicks,عدد مرات الضغط على الإعلان
 Feature.Build.Label.AdViews,عدد مرات عرض الإعلان
@@ -2467,6 +2474,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,التسعير
 Feature.Build.Label.PricingOptions,خيارات التسعير
 Feature.Build.Label.Private,خاص
+Feature.Build.Label.PromoEndsDate,ينتهي في {date}
 Feature.Build.Label.Public,عامّ
 Feature.Build.Label.PubliclyUnavailable,غير متاحة علنًا
 Feature.Build.Label.Published,منشور
@@ -3734,6 +3742,8 @@ Feature.Friends.TrustedFriend.Toast.IsATrustedFriendNow,أصبح {name} الآن
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRemoved,تم إزالة الصديق الموثوق
 Feature.Friends.TrustedFriend.Toast.TrustedFriendRequestSent,تم إرسال طلب إضافة كصديق موثوق
 Feature.FriendsActivityFeed.Label.ViewRecentActivity,عرض النشاط الأخير
+Feature.FriendsCalling.Label.SomethingWentWrong,
+Feature.FriendsCalling.Label.YourCallEnded,انتهت مكالمتك
 Feature.FriendsMenu.Label.SelectedFriendsCount,تم تحديد {numerator}/{denominator} من الأصدقاء
 Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,تم تحديد {selectedCount} من الأصدقاء
 Feature.GameBadges.Label.Experience,
@@ -4412,6 +4422,7 @@ Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,{username} لي�
 Feature.PrivateServers.Description.AnyFriendCanJoin,"يمكن لأي صديق الانضمام في أي وقت دون الحاجة إلى دعوة. يعمل هذا الخيار بنفس طريقة خيار ""السماح للأصدقاء"" في إعدادات الخادم."
 Feature.PrivateServers.Description.FriendsAllowed,يمكن لأي شخص في قائمة أصدقائك الانضمام دون دعوة
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,عمليات شراء الخوادم الخاصة غير مدعومة في Studio.
+Feature.PrivateServers.Description.PurchaseRenewalTerms,"بالضغط على ""{ctaText}""، فإنك توافق على {linkStart}شروط الاستخدام{linkEnd}. سيتم تحصيل الرسوم منك تلقائيًا كل شهر، ويمكنك الإلغاء في أي وقت."
 Feature.PrivateServers.Description.VipServersNotSupported,لا تدعم هذه اللعبة الخوادم الخاصة.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,تهيئة الخادم الخاص
 Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,هل تريد إضافة {player} إلى خادمك الخاص؟
@@ -4499,6 +4510,10 @@ Feature.Profile.Label.AgedUpDisplayNameModalCaption,"يمكنك تغيير اس�
 "
 Feature.Profile.Label.AgedUpDisplayNameTooShort,لا بد أن يكون اسم العرض 3 أحرف على الأقل.
 Feature.Profile.Label.Cancel,
+Feature.Profile.Label.CommunityFollowerCountPlural,{count} من المتابعين
+Feature.Profile.Label.CommunityFollowerCountSingular,{count} متابع
+Feature.Profile.Label.CommunityMemberCountPlural,{count} من الأعضاء
+Feature.Profile.Label.CommunityMemberCountSingular,{count} عضو
 Feature.Profile.Label.CustomName,اسم مخصص
 Feature.Profile.Label.CustomizeName,تخصيص الاسم
 Feature.Profile.Label.CustomizeNamePlaceholder,
@@ -5154,7 +5169,7 @@ Feature.VerificationUpsell.Action.AddPhone,إضافة هاتف
 Feature.VerificationUpsell.Action.AddPhoneNumber,إضافة رقم هاتف
 Feature.VerificationUpsell.Action.AddPhoneVoice,إضافة هاتف للمحادثة الصوتية
 Feature.VerificationUpsell.Action.ChangePhoneNumber,تغيير رقم الهاتف
-Feature.VerificationUpsell.Action.CodeResent,تم إرسال الرمز
+Feature.VerificationUpsell.Action.CodeResent,تم إرسال الكود
 Feature.VerificationUpsell.Action.ConfirmLeave,تأكيد المغادرة
 Feature.VerificationUpsell.Action.Continue,
 Feature.VerificationUpsell.Action.DontLeave,عدم المغادرة
@@ -5167,7 +5182,7 @@ Feature.VerificationUpsell.Action.NotNow.2,
 Feature.VerificationUpsell.Action.Ok,
 Feature.VerificationUpsell.Action.Privacy,
 Feature.VerificationUpsell.Action.PrivacyPolicy,
-Feature.VerificationUpsell.Action.ResendCode,إعادة إرسال الرمز
+Feature.VerificationUpsell.Action.ResendCode,إعادة إرسال الكود
 Feature.VerificationUpsell.Action.ReturnWithVoice,العودة مع تمكين المحادثة الصوتية
 Feature.VerificationUpsell.Action.SMSTerms,شروط الرسائل القصيرة
 Feature.VerificationUpsell.Action.TermsOfUse,
@@ -5190,7 +5205,7 @@ Feature.VerificationUpsell.Heading.DontLoseAccess,لا تفقد الوصول إ�
 Feature.VerificationUpsell.Heading.PhoneNumberVerified,تم التحقق من رقم الهاتف!
 Feature.VerificationUpsell.Heading.TryVoiceChat,تجربة المحادثة الصوتية
 Feature.VerificationUpsell.Heading.UnlockVoiceChat,تفعيل المحادثة الصوتية
-Feature.VerificationUpsell.Heading.VerificationCode,رمز التحقق
+Feature.VerificationUpsell.Heading.VerificationCode,كود التحقق
 Feature.VerificationUpsell.Heading.VerifiedSuccessfully.V2,تم التحقق بنجاح!
 Feature.VerificationUpsell.Heading.VerifyYourPhone,تحقق من هاتفك
 Feature.VerificationUpsell.Heading.VoiceChatEnabledMobile,المحادثة الصوتية ممكّنة! جربها الآن في تجربة ما.

@@ -8,8 +8,8 @@ local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalizati
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local FFlagBuildExperienceFreeTrialResetPeriodModule = require(BuildExperience.Flags.FFlagBuildExperienceFreeTrialResetPeriod)
 local FFlagBuildMegaCookBonus = require(Parent.SharedFlags).FFlagBuildMegaCookBonus
-local BonusUsageBarModule = if FFlagBuildMegaCookBonus then require(BuildExperience.Components.BuildPromo.BonusUsageBar) else nil
 local Button = FoundationModule.Button
+local EducationalTooltip = FoundationModule.EducationalTooltip
 local Icon = FoundationModule.Icon
 local Progress = FoundationModule.Progress
 local Text = FoundationModule.Text
@@ -19,8 +19,13 @@ local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local IconName = FoundationModule.Enums.IconName
 local IconSize = FoundationModule.Enums.IconSize
 local InputSize = FoundationModule.Enums.InputSize
+local PopoverAlign = FoundationModule.Enums.PopoverAlign
+local PopoverSide = FoundationModule.Enums.PopoverSide
 local ProgressShape = FoundationModule.Enums.ProgressShape
 local ProgressSize = FoundationModule.Enums.ProgressSize
+local StateLayer = {
+	affordance = FoundationModule.Enums.StateLayerAffordance.None
+}
 
 local function noop() end
 
@@ -33,8 +38,57 @@ local _ = function(Value: number)
 	return NumberLocalization.localize(string.format("%.0f", (math.floor(Value))), LocalizationService.RobloxLocaleId)
 end
 
-local function FreeUsageCard(Frame)
-	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildExperienceFreeTrialResetPeriodModule (copy), FFlagBuildMegaCookBonus (copy), ReactModule (copy), View (copy), Text (copy), BonusUsageBarModule (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy)
+local function PromoTooltipCard(Frame)
+	-- upvalues: ReactModule (copy), UseLocalizationFunction (copy), LocalizationStringsModule (copy), View (copy), StateLayer (copy), EducationalTooltip (copy), PopoverSide (copy), PopoverAlign (copy)
+	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
+	local UseRefResult = ReactModule.useRef(nil)
+	local UseResult = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult2 (copy)
+		UseStateResult2(false)
+	end, {})
+	local OnOpenPromoTooltipFunction = Frame.onOpenPromoTooltip
+	local UseResult1 = ReactModule.useCallback(function()
+		-- upvalues: UseStateResult (copy), UseStateResult2 (copy), OnOpenPromoTooltipFunction (copy)
+		local NoUseStateResult = not UseStateResult
+		UseStateResult2(NoUseStateResult)
+		
+		if NoUseStateResult and OnOpenPromoTooltipFunction ~= nil then
+			OnOpenPromoTooltipFunction()
+		end
+	end, { UseStateResult, OnOpenPromoTooltipFunction })
+	local UseLocalizationResult = UseLocalizationFunction({
+		title = LocalizationStringsModule.PROMO_USAGE_TOOLTIP_TITLE,
+		body = if Frame.promoEndDateText == nil then LocalizationStringsModule.PROMO_USAGE_TOOLTIP_BODY_NO_DATE else {
+			LocalizationStringsModule.PROMO_USAGE_TOOLTIP_BODY,
+			date = Frame.promoEndDateText
+		}
+	})
+	
+	return ReactModule.createElement(ReactModule.Fragment, nil, {
+		Card = ReactModule.createElement(View, {
+			tag = "col gap-small size-full-0 auto-y padding-large radius-large bg-shift-100",
+			testId = "creator-credit-page-free-usage-card",
+			LayoutOrder = Frame.LayoutOrder,
+			ref = UseRefResult,
+			onActivated = UseResult1,
+			stateLayer = StateLayer
+		}, Frame.children),
+		PromoTooltip = ReactModule.createElement(EducationalTooltip, {
+			hasArrow = true,
+			testId = "creator-credit-page-promo-tooltip",
+			title = UseLocalizationResult.title,
+			text = UseLocalizationResult.body,
+			isOpen = UseStateResult,
+			anchorRef = UseRefResult,
+			onPressedOutside = UseResult,
+			side = PopoverSide.Bottom,
+			align = PopoverAlign.Center
+		})
+	})
+end
+
+local function FreeUsageCard(Frame: Frame)
+	-- upvalues: UseLocalizationFunction (copy), LocalizationStringsModule (copy), FFlagBuildExperienceFreeTrialResetPeriodModule (copy), ReactModule (copy), Text (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), FFlagBuildMegaCookBonus (copy), PromoTooltipCard (copy), View (copy)
 	local PctUsed: number = Frame.pctUsed
 	local PctUsed1 = if PctUsed < 0 then 0 elseif PctUsed > 100 then 100 else PctUsed
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -63,13 +117,7 @@ local function FreeUsageCard(Frame)
 		local Caption = UseLocalizationResult.caption
 		ResetHours = if math.floor(PctUsed1 + 0.5) > 0 and Frame.resetHours ~= nil then UseLocalizationResult.resetHours else Caption
 	end
-	local IsShowPromoBar: boolean = FFlagBuildMegaCookBonus and Frame.showPromoBar == true
-	
-	return ReactModule.createElement(View, {
-		tag = "col gap-small size-full-0 auto-y padding-large radius-large bg-shift-100",
-		testId = "creator-credit-page-free-usage-card",
-		LayoutOrder = Frame.LayoutOrder
-	}, {
+	local config = {
 		Label = ReactModule.createElement(Text, {
 			LayoutOrder = 1,
 			tag = "size-full-0 auto-y text-title-medium text-align-x-left content-emphasis",
@@ -82,11 +130,7 @@ local function FreeUsageCard(Frame)
 			testId = "creator-credit-page-free-usage-value",
 			Text = PercentUsed
 		}),
-		Bar = if IsShowPromoBar then ReactModule.createElement(BonusUsageBarModule, {
-			LayoutOrder = 3,
-			testId = "creator-credit-page-daily-progress",
-			pctUsed = PctUsed1
-		}) else ReactModule.createElement(Progress, {
+		Bar = ReactModule.createElement(Progress, {
 			LayoutOrder = 3,
 			testId = "creator-credit-page-daily-progress",
 			shape = ProgressShape.Bar,
@@ -100,7 +144,17 @@ local function FreeUsageCard(Frame)
 			testId = "creator-credit-page-free-usage-reset",
 			Text = ResetHours
 		})
-	})
+	}
+	
+	return if FFlagBuildMegaCookBonus and Frame.showPromoTooltip == true then ReactModule.createElement(PromoTooltipCard, {
+		LayoutOrder = Frame.LayoutOrder,
+		promoEndDateText = Frame.promoEndDateText,
+		onOpenPromoTooltip = Frame.onOpenPromoTooltip
+	}, config) else ReactModule.createElement(View, {
+		tag = "col gap-small size-full-0 auto-y padding-large radius-large bg-shift-100",
+		testId = "creator-credit-page-free-usage-card",
+		LayoutOrder = Frame.LayoutOrder
+	}, config)
 end
 
 local function RobuxLine(Frame)
@@ -282,7 +336,7 @@ local function AdditionalUsageCard(Frame)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), View (copy), FreeUsageCard (copy), AdditionalUsageCard (copy)
+	-- upvalues: ReactModule (copy), View (copy), FreeUsageCard (copy), FFlagBuildMegaCookBonus (copy), AdditionalUsageCard (copy)
 	return ReactModule.createElement(View, {
 		tag = "col gap-medium size-full-0 auto-y padding-y-xlarge",
 		testId = p1.testId or "creator-credit-page"
@@ -292,7 +346,9 @@ return function(p1)
 			pctUsed = p1.dailyPctUsed,
 			resetHours = p1.resetHours,
 			resetPeriod = p1.resetPeriod,
-			showPromoBar = p1.showPromoBar
+			showPromoTooltip = if FFlagBuildMegaCookBonus then p1.showPromoTooltip else nil,
+			promoEndDateText = if FFlagBuildMegaCookBonus then p1.promoEndDateText else nil,
+			onOpenPromoTooltip = if FFlagBuildMegaCookBonus then p1.onOpenPromoTooltip else nil
 		}),
 		AdditionalUsage = ReactModule.createElement(AdditionalUsageCard, {
 			LayoutOrder = 2,

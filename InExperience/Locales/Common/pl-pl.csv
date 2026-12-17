@@ -2246,12 +2246,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,Udostępnij link
 Feature.Build.Action.ShowMore,Wyświetl więcej
+Feature.Build.Action.StartCreating,Zacznij tworzyć
 Feature.Build.Action.Stats,Statystyki
 Feature.Build.Action.Stop,Zatrzymaj
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,Zaktualizuj ocenę
 Feature.Build.Action.UpdateWithChanges,Zaktualizuj ze zmianami
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,Zobacz wzmocnienie
 Feature.Build.Action.ViewUsage,Wyświetl wykorzystanie
 Feature.Build.Analytics.Action.AddFunnelTracking,Dodaj śledzenie lejka
 Feature.Build.Analytics.AnalyzeChatPrompt,Przeanalizuj mój wynik wskaźnika {analyzeName} za ostatnie {days} dni. Dlaczego ten wskaźnik jest ważny i jak mogę go poprawić?
@@ -2387,6 +2389,9 @@ Feature.Build.Description.PlaytestLatest,"Testujesz swoją najnowszą wersję. O
 Feature.Build.Description.PlaytestLocked,Możesz rozpocząć testowanie rozgrywki po utworzeniu swojej pierwszej gry.
 Feature.Build.Description.PlaytesterAccess,"Zaproś znajomych jako testerów wczesnej wersji lub zmień w swojej grze ustawienie Odbiorcy, aby umożliwić grę większej liczbie osób."
 Feature.Build.Description.PricingRules,Ustaw zasady dotyczące cen
+Feature.Build.Description.PromoSheetBody,"Wybraliśmy kilku twórców, którzy otrzymają dodatkowy limit korzystania z Build. Jesteś wśród nich! Wykorzystaj go, zanim wygaśnie."
+Feature.Build.Description.PromoUsageTooltipBody,"Dodatkowe wykorzystanie na święta. Użyj go przed {date}, zanim się skończy."
+Feature.Build.Description.PromoUsageTooltipBodyNoDate,"Dodatkowy limit na święta. Wykorzystaj go, zanim zniknie."
 Feature.Build.Description.PromoteGameFree,Zaprezentuj swoją grę większej liczbie graczy jednym kliknięciem.
 Feature.Build.Description.PromoteGamePaid,"Stwórz reklamę, aby zaprezentować swoją grę milionom graczy."
 Feature.Build.Description.PromoteGameWithAdCampaign,"Wyświetlaj {durationDays}-dniową reklamę, aby więcej osób mogło znaleźć Twoją grę."
@@ -2440,6 +2445,8 @@ Feature.Build.Header.MoreSettings,Więcej ustawień
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Wcześniejsze reklamy
 Feature.Build.Header.UpdateDetails,Zaktualizuj szczegóły
+Feature.Build.Heading.PromoSheetTitle,Otrzymałeś bonus świąteczny!
+Feature.Build.Heading.PromoUsageTooltipTitle,Świąteczny bonus
 Feature.Build.Label.Access,Dostęp
 Feature.Build.Label.AdClicks,Kliknięcia reklam
 Feature.Build.Label.AdViews,Wyświetlenia reklam
@@ -2531,6 +2538,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,Ceny
 Feature.Build.Label.PricingOptions,Opcje cen
 Feature.Build.Label.Private,Prywatny
+Feature.Build.Label.PromoEndsDate,Koniec: {date}
 Feature.Build.Label.Public,Publiczny
 Feature.Build.Label.PubliclyUnavailable,Niedostępna publicznie
 Feature.Build.Label.Published,

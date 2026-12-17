@@ -2389,7 +2389,9 @@ Feature.Build.Description.PlaytestLatest,You're playtesting your latest version.
 Feature.Build.Description.PlaytestLocked,You can start playtesting after you create your first game.
 Feature.Build.Description.PlaytesterAccess,Invite friends as early testers or change your game's Audience setting to let more people play.
 Feature.Build.Description.PricingRules,Set pricing rules
-Feature.Build.Description.PromoSheetBody,We added extra usage to your account so you can try Build. Make the most of it before it's gone.
+Feature.Build.Description.PromoSheetBody,"’Tis the season for creating. We added extra usage to your account, so go make something fun in Build before it’s gone."
+Feature.Build.Description.PromoUsageTooltipBody,Extra usage for the holidays. Use it before it's gone on {date}.
+Feature.Build.Description.PromoUsageTooltipBodyNoDate,Extra usage for the holidays. Use it before it's gone.
 Feature.Build.Description.PromoteGameFree,Get your game in front of more players in one tap.
 Feature.Build.Description.PromoteGamePaid,Create an ad to get your game in front of millions of players.
 Feature.Build.Description.PromoteGameWithAdCampaign,Run a {durationDays}-day ad so more people can find your game.
@@ -2444,6 +2446,7 @@ Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Past ads
 Feature.Build.Header.UpdateDetails,Update details
 Feature.Build.Heading.PromoSheetTitle,You got a holiday boost!
+Feature.Build.Heading.PromoUsageTooltipTitle,Holiday boost
 Feature.Build.Label.Access,Access
 Feature.Build.Label.AdClicks,Ad clicks
 Feature.Build.Label.AdViews,Ad views
@@ -3391,6 +3394,8 @@ Feature.Chat.Label.NotSet,Not Set
 Feature.Chat.Label.OneToOne.ThemRepliedToThem,Replied to themself
 Feature.Chat.Label.OneToOne.ThemRepliedToYou,Replied to you
 Feature.Chat.Label.OneToOne.YouRepliedToThem,You replied
+Feature.Chat.Label.PartyInvited,Party · Invited
+Feature.Chat.Label.PartyOngoing,Party · Ongoing
 Feature.Chat.Label.Pending,
 Feature.Chat.Label.PrivacySettings,Privacy Settings
 Feature.Chat.Label.Reactions,Reactions
@@ -5108,6 +5113,7 @@ Feature.Squads.Description.YouAddedTwoToChat,You added {username1} and {username
 Feature.Squads.Description.YouHaveNoScheduledParties,You have no upcoming parties
 Feature.Squads.Description.upsellInviteText,No responses. You can invite them again
 Feature.Squads.Label.AddFriends,Add Friends?
+Feature.Squads.Label.ArePlaying,are playing
 Feature.Squads.Label.Audio,
 Feature.Squads.Label.Connecting,Connecting
 Feature.Squads.Label.DeleteScheduledParty,Delete Scheduled Party
@@ -5137,6 +5143,7 @@ Feature.Squads.Label.PartyCountStatus,{partyCount} in the party
 Feature.Squads.Label.PartyEnded,Party has ended
 Feature.Squads.Label.PartyEndedText,Party ended
 Feature.Squads.Label.PartyFull,Party is full
+Feature.Squads.Label.PartyInGame,Party in {gameName}
 Feature.Squads.Label.PartyOperationFailed,Party operation failed
 Feature.Squads.Label.PartyStartedText,Party started
 Feature.Squads.Label.PartyVolume,Party volume

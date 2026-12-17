@@ -11,6 +11,7 @@
 	RequestToJoinPartyAccept = "RequestToJoinPartyAccept",
 	AcceptPartyJoinRequestAccept = "AcceptPartyJoinRequestAccept",
 	PartyNudgeAccept = "PartyNudgeAccept",
+	PartyNudgeAcceptSkipped = "PartyNudgeAcceptSkipped",
 	PartyNudgeButtonDismiss = "PartyNudgeButtonDismiss",
 	PartyNudgeGeneralDismiss = "PartyNudgeGeneralDismiss",
 	PartyNudgeDisplay = "PartyNudgeDisplay",

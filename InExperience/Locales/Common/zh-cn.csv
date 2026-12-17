@@ -2227,12 +2227,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,分享链接
 Feature.Build.Action.ShowMore,查看更多
+Feature.Build.Action.StartCreating,开始创作
 Feature.Build.Action.Stats,统计数据
 Feature.Build.Action.Stop,停止
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,更新评级
 Feature.Build.Action.UpdateWithChanges,应用更改
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,查看加成
 Feature.Build.Action.ViewUsage,查看使用额度
 Feature.Build.Analytics.Action.AddFunnelTracking,添加漏斗跟踪
 Feature.Build.Analytics.AnalyzeChatPrompt,分析过去 {days} 天我的“{analyzeName}”指标。为什么这个指标很重要？我该如何改进？
@@ -2368,6 +2370,9 @@ Feature.Build.Description.PlaytestLatest,你正在对最新版本进行游戏测
 Feature.Build.Description.PlaytestLocked,创建你的第一款游戏后，你就可以开始游戏测试。
 Feature.Build.Description.PlaytesterAccess,邀请好友成为初期测试玩家，或更改游戏的受众设置，允许更多人游玩。
 Feature.Build.Description.PricingRules,设置定价规则
+Feature.Build.Description.PromoSheetBody,我们挑选了部分创作者，赠送额外的 Build 使用额度，你就是其中之一。趁额度到期前，尽情使用吧！
+Feature.Build.Description.PromoUsageTooltipBody,节日期间的额外使用机会。请在{date}之前使用。
+Feature.Build.Description.PromoUsageTooltipBodyNoDate,节日期间的额外使用机会。请在机会消失前使用。
 Feature.Build.Description.PromoteGameFree,只需轻点一下，即可让你的游戏面向更多玩家展示。
 Feature.Build.Description.PromoteGamePaid,创建广告，让你的游戏面向数百万玩家展示。
 Feature.Build.Description.PromoteGameWithAdCampaign,投放为期 {durationDays} 天的广告，让更多人找到你的游戏。
@@ -2421,6 +2426,8 @@ Feature.Build.Header.MoreSettings,更多设置
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,过去的广告
 Feature.Build.Header.UpdateDetails,更新详情
+Feature.Build.Heading.PromoSheetTitle,你获得了节日加成！
+Feature.Build.Heading.PromoUsageTooltipTitle,节日加成
 Feature.Build.Label.Access,访问权限
 Feature.Build.Label.AdClicks,广告点击次数
 Feature.Build.Label.AdViews,广告观看次数
@@ -2512,6 +2519,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,定价
 Feature.Build.Label.PricingOptions,定价选项
 Feature.Build.Label.Private,私人
+Feature.Build.Label.PromoEndsDate,将于{date}结束
 Feature.Build.Label.Public,公开
 Feature.Build.Label.PubliclyUnavailable,不公开
 Feature.Build.Label.Published,

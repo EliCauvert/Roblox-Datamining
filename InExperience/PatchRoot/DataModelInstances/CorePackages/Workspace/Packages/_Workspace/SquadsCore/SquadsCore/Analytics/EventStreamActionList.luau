@@ -151,6 +151,7 @@ return {
 			partyAttemptId = DashModule.identity,
 			nudgeId = DashModule.identity,
 			nudgeType = DashModule.identity,
+			skipReason = DashModule.identity,
 			squadId = DashModule.identity,
 			squadLocation = DashModule.identity,
 			toastAction = DashModule.identity,

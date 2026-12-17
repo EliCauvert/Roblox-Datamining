@@ -2232,6 +2232,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Publicar la más reciente
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,Reiniciar
 Feature.Build.Action.QueueSendNow,Enviar ahora
 Feature.Build.Action.Reject,Rechazar
 Feature.Build.Action.Restore,Restaurar
@@ -2246,12 +2247,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,Compartir enlace
 Feature.Build.Action.ShowMore,Ver más
+Feature.Build.Action.StartCreating,Empezar a crear
 Feature.Build.Action.Stats,Estadísticas
 Feature.Build.Action.Stop,Detener
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,Actualizar la clasificación
 Feature.Build.Action.UpdateWithChanges,Actualización con cambios
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,Ver impulso
 Feature.Build.Action.ViewUsage,Ver uso
 Feature.Build.Analytics.Action.AddFunnelTracking,Añadir seguimiento del embudo
 Feature.Build.Analytics.AnalyzeChatPrompt,Analiza mi {analyzeName} de los últimos {days} días. ¿Por qué es importante esta métrica y cómo puedo mejorarla?
@@ -2387,6 +2390,9 @@ Feature.Build.Description.PlaytestLatest,Estás probando tu última versión. Pu
 Feature.Build.Description.PlaytestLocked,Puedes comenzar la prueba de juego después de crear tu primer juego.
 Feature.Build.Description.PlaytesterAccess,Invita a amistades como evaluadores o cambia la configuración de público de tu juego para permitir que más personas jueguen.
 Feature.Build.Description.PricingRules,Establecer reglas de precios
+Feature.Build.Description.PromoSheetBody,"Elegimos a algunos creadores para que reciban uso adicional de Build, y tú eres uno de ellos. Aprovéchalo antes de que se acabe."
+Feature.Build.Description.PromoUsageTooltipBody,Uso adicional por las fiestas. Aprovéchalo antes de que caduque el {date}.
+Feature.Build.Description.PromoUsageTooltipBodyNoDate,Uso adicional para las fiestas. Úsalo antes de que se acabe.
 Feature.Build.Description.PromoteGameFree,Muestra tu juego a más jugadores con un solo toque.
 Feature.Build.Description.PromoteGamePaid,Crea un anuncio para mostrar tu juego a millones de jugadores.
 Feature.Build.Description.PromoteGameWithAdCampaign,Publica un anuncio de {durationDays} días para que más personas puedan encontrar tu juego.
@@ -2440,6 +2446,8 @@ Feature.Build.Header.MoreSettings,Más ajustes
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Anuncios anteriores
 Feature.Build.Header.UpdateDetails,Actualizar detalles
+Feature.Build.Heading.PromoSheetTitle,¡Has conseguido un impulso navideño!
+Feature.Build.Heading.PromoUsageTooltipTitle,Impulso navideño
 Feature.Build.Label.Access,Acceso
 Feature.Build.Label.AdClicks,Clics en anuncios
 Feature.Build.Label.AdViews,Vistas del anuncio
@@ -2531,6 +2539,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,
 Feature.Build.Label.PricingOptions,Opciones de precios
 Feature.Build.Label.Private,Privada
+Feature.Build.Label.PromoEndsDate,Termina el {date}
 Feature.Build.Label.Public,Público
 Feature.Build.Label.PubliclyUnavailable,No disponible públicamente
 Feature.Build.Label.Published,
@@ -4635,7 +4644,7 @@ Feature.ReportAbuse.Heading.ReportAbuse,
 Feature.ReportAbuse.Heading.ReportUsingSelectInScene,Reportar con el modo de resaltado
 Feature.ReportAbuse.Heading.SelectInSceneErrorTitle,Error: Máximo 5 círculos
 Feature.ReportAbuse.Label.Avatar,
-Feature.ReportAbuse.Label.CantSelectSubtitle,Selecciona Siguiente para denunciar la experiencia completa.
+Feature.ReportAbuse.Label.CantSelectSubtitle,Selecciona Continuar para denunciar la experiencia completa.
 Feature.ReportAbuse.Label.CantSelectTitle,¿No puedes resaltar algo?
 Feature.ReportAbuse.Label.CategoryBullyingV2,"Intimidación, acoso, discriminación"
 Feature.ReportAbuse.Label.CategoryContent,"Conten. inadecuado: lugar, imagen, modelo"
@@ -5527,7 +5536,7 @@ InGame.ConnectionError.Action.Continue,
 InGame.ConnectionError.Action.JoinNewServer,Unirse a un nuevo servidor
 InGame.ConnectionError.Action.JoinTheLine,Unirse a la fila
 InGame.ConnectionError.Action.Ok,
-InGame.ConnectionError.Action.Restart,Reiniciar
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Action.ViewCollaborators,Ver colaboradores
 InGame.ConnectionError.AndroidAnticheatKick,Roblox detectó archivos faltantes o dañados. Desinstala Roblox y vuelve a instalarlo desde una tienda oficial de aplicaciones.
 InGame.ConnectionError.AndroidEmulatorKick,"No permitimos emuladores para cuentas sin acceso a la edición de lugar. Si no estás usando un emulador, ponte en contacto con el servicio de atención al cliente con este código de error para hacernos saber."
