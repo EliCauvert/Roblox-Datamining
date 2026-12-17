@@ -2544,6 +2544,9 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,pengguna aktif harian
 Feature.Build.Analytics.AnalyzeName.PayerConversion,rasio konversi pengguna nongratis
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,tingkat penyelesaian
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,total waktu main
+Feature.Build.Analytics.CompactDurationMinutes,{minutes} mnt
+Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes} mnt {seconds} dtk
+Feature.Build.Analytics.CompactDurationSeconds,{seconds} dtk
 Feature.Build.Analytics.Description.Arppu,Rata-rata pendapatan per pengguna berbayar adalah total Robux yang diperoleh dibagi jumlah pemain berbayar. Ini menunjukkan jumlah rata-rata yang dibelanjakan setiap pembeli.
 Feature.Build.Analytics.Description.D1Retention,Retensi hari pertama mengukur berapa banyak pemain yang baru pertama kali bermain yang kembali 1 hari kemudian. Ini adalah indikator awal seberapa menarik pengalaman virtualmu.
 Feature.Build.Analytics.Description.DailyActiveUsers,Pengguna aktif harian menghitung pemain unik yang meluncurkan pengalaman virtualmu setiap hari. Lacak untuk melihat berapa banyak orang yang terus kembali dan untuk melihat pertumbuhan atau penurunan.
@@ -2670,7 +2673,7 @@ Feature.Build.Description.PlaytestLatest,Kamu sedang melakukan playtest pada ver
 Feature.Build.Description.PlaytestLocked,Kamu dapat memulai playtest setelah membuat game pertamamu.
 Feature.Build.Description.PlaytesterAccess,Undang teman sebagai penguji tahap awal atau ubah pengaturan Audiens game-mu agar lebih banyak pengguna dapat memainkannya.
 Feature.Build.Description.PricingRules,Tetapkan aturan harga
-Feature.Build.Description.PromoSheetBody,"Kami memilih beberapa kreator untuk mendapatkan kuota penggunaan Build tambahan, dan kamu salah satunya. Manfaatkan sebaik mungkin sebelum hangus."
+Feature.Build.Description.PromoSheetBody2,"Ini adalah musim untuk berkarya. Kami menambahkan penggunaan ekstra ke akun Anda, jadi buatlah sesuatu yang menyenangkan di Build sebelum kesempatan ini berakhir."
 Feature.Build.Description.PromoUsageTooltipBody,Penggunaan ekstra untuk hari libur. Gunakan sebelum habis pada {date}.
 Feature.Build.Description.PromoUsageTooltipBodyNoDate,Penggunaan ekstra untuk hari libur. Gunakan sebelum habis.
 Feature.Build.Description.PromoteGameFree,Tampilkan game-mu kepada lebih banyak pemain dengan sekali ketuk.
@@ -4629,7 +4632,7 @@ Feature.Moments.Label.DeleteMomentTitle,Hapus Moment?
 Feature.Moments.Label.DeleteVoiceoverBody,Ini akan menghapus teks dan voiceover-mu. Kamu dapat memulai dari awal kapan saja.
 Feature.Moments.Label.DeleteVoiceoverTitle,Hapus voiceover?
 Feature.Moments.Label.DragHereToDelete,Tarik ke sini untuk menghapus
-Feature.Moments.Label.DurationSeconds,{seconds} dtk
+Feature.Moments.Label.DurationSeconds,
 Feature.Moments.Label.Engagement,Interaksi
 Feature.Moments.Label.Error,
 Feature.Moments.Label.ExceedsCharacterLimit,Melebihi batas karakter

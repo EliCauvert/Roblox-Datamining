@@ -2527,6 +2527,9 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,
 Feature.Build.Analytics.AnalyzeName.PayerConversion,
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,อัตราการเล่นจนจบ
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,เวลาเล่นรวม
+Feature.Build.Analytics.CompactDurationMinutes,{minutes} นาที
+Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes} นาที {seconds} วินาที
+Feature.Build.Analytics.CompactDurationSeconds,{seconds} วินาที
 Feature.Build.Analytics.Description.Arppu,รายรับเฉลี่ยต่อผู้ใช้ที่ชำระเงินคือ Robux ที่ได้รับทั้งหมดหารด้วยจำนวนผู้เล่นที่ชำระเงิน ซึ่งแสดงให้เห็นว่าโดยเฉลี่ยแล้วผู้ซื้อแต่ละรายใช้จ่ายไปมากน้อยแค่ไหน
 Feature.Build.Analytics.Description.D1Retention,จำนวนผู้ที่กลับมาใช้งานในวันที่ 1 เป็นตัวชี้วัดจำนวนผู้เล่นครั้งแรกที่กลับมาในวันถัดไป ซึ่งถือเป็นสัญญาณแรกที่บ่งบอกว่าประสบการณ์ของคุณน่าดึงดูดแค่ไหน
 Feature.Build.Analytics.Description.DailyActiveUsers,จำนวนผู้ใช้งานต่อวันจะนับผู้เล่นที่ไม่ซ้ำกันซึ่งเปิดใช้ประสบการณ์ของคุณในแต่ละวัน โดยติดตามดูว่ามีผู้ใช้กลับมาเล่นอีกครั้งมากน้อยแค่ไหน รวมถึงสังเกตการเติบโตหรือการลดลงของผู้เล่น
@@ -2653,7 +2656,7 @@ Feature.Build.Description.PlaytestLatest,คุณกำลังทดลอง
 Feature.Build.Description.PlaytestLocked,คุณสามารถเริ่มทดลองเล่นได้หลังจากที่สร้างเกมแรกของคุณ
 Feature.Build.Description.PlaytesterAccess,เชิญเพื่อนเป็นผู้ทดลองเล่นระยะแรก หรือเปลี่ยนการตั้งค่ากลุ่มเป้าหมายของเกมเพื่อให้ผู้ใช้มาเล่นมากขึ้น
 Feature.Build.Description.PricingRules,ตั้งกฎการตั้งราคา
-Feature.Build.Description.PromoSheetBody,เราเลือกผู้สร้างบางคนเพื่อรับสิทธิ์ใช้งาน Build เพิ่มเติม และคุณเป็นหนึ่งในนั้น. ใช้ประโยชน์จากมันให้มากที่สุดก่อนที่มันจะหายไป
+Feature.Build.Description.PromoSheetBody2,ถึงเทศกาลแห่งการสร้างสรรค์แล้ว! เราเพิ่มโควตาการใช้งานให้บัญชีของคุณแล้ว ไปสร้างอะไรสนุกๆ ใน Build ก่อนโควตาพิเศษจะหมดอายุกันเลย
 Feature.Build.Description.PromoUsageTooltipBody,สิทธิ์ใช้งานเพิ่มเติมสำหรับช่วงวันหยุด ใช้ก่อนหมดเขตวันที่ {date}
 Feature.Build.Description.PromoUsageTooltipBodyNoDate,การใช้งานเพิ่มเติมในช่วงวันหยุด ใช้ก่อนที่มันจะหมดลง
 Feature.Build.Description.PromoteGameFree,นำเสนอเกมของคุณให้ผู้เล่นเห็นมากขึ้นได้ในคลิกเดียว
@@ -4620,7 +4623,7 @@ Feature.Moments.Label.DeleteMomentTitle,ลบโมเมนต์ใช่ไ�
 Feature.Moments.Label.DeleteVoiceoverBody,การดำเนินการนี้จะล้างข้อความและเสียงบรรยายของคุณ คุณสามารถเริ่มต้นใหม่ได้ทุกเมื่อ
 Feature.Moments.Label.DeleteVoiceoverTitle,ลบเสียงบรรยายใช่ไหม?
 Feature.Moments.Label.DragHereToDelete,ลากมาที่นี่เพื่อลบ
-Feature.Moments.Label.DurationSeconds,{seconds} วินาที
+Feature.Moments.Label.DurationSeconds,
 Feature.Moments.Label.Engagement,การมีส่วนร่วม
 Feature.Moments.Label.Error,
 Feature.Moments.Label.ExceedsCharacterLimit,เกินจำนวนอักขระที่กำหนด

@@ -2526,6 +2526,9 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,dagelijks actieve gebruiker
 Feature.Build.Analytics.AnalyzeName.PayerConversion,conversiepercentage betalende gebruikers/spelers
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,playthrough-percentage
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,totale speeltijd
+Feature.Build.Analytics.CompactDurationMinutes,{minutes} min
+Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes} min {seconds} s
+Feature.Build.Analytics.CompactDurationSeconds,{seconds} s
 Feature.Build.Analytics.Description.Arppu,De gemiddelde omzet per betalende gebruiker deelt de totale verdiende Robux door het aantal betalende spelers. Dit geeft aan hoeveel elke koper gemiddeld uitgeeft.
 Feature.Build.Analytics.Description.D1Retention,Dag-1-retentie meet hoeveel spelers die voor het eerst spelen een dag later terugkomen. Het is een vroeg signaal van hoe boeiend je ervaring is.
 Feature.Build.Analytics.Description.DailyActiveUsers,Dagelijks actieve gebruikers telt het aantal unieke spelers dat je ervaring elke dag heeft gestart. Houd dit bij om te zien hoeveel mensen steeds weer terugkomen en om groei of afname te signaleren.
@@ -2652,7 +2655,7 @@ Feature.Build.Description.PlaytestLatest,Je bent je nieuwste versie aan het test
 Feature.Build.Description.PlaytestLocked,Je kunt beginnen met playtesten nadat je je eerste spel hebt gemaakt.
 Feature.Build.Description.PlaytesterAccess,Nodig vrienden uit als vroege testers of wijzig de instelling Doelgroep van je spel om meer mensen te laten spelen.
 Feature.Build.Description.PricingRules,Prijsregels instellen
-Feature.Build.Description.PromoSheetBody,"We hebben een paar makers uitgekozen die Build extra mogen gebruiken, en jij bent er een van. Haal er alles uit voordat het voorbij is."
+Feature.Build.Description.PromoSheetBody2,"Het is tijd om te creëren. Je krijgt tijdelijk extra gebruikstegoed, dus maak iets leuks in Build voordat het op is."
 Feature.Build.Description.PromoUsageTooltipBody,Extra gebruik voor de feestdagen. Gebruik het voordat het op {date} is afgelopen.
 Feature.Build.Description.PromoUsageTooltipBodyNoDate,Extra gebruik voor de feestdagen. Gebruik het voordat het weg is.
 Feature.Build.Description.PromoteGameFree,Breng je spel met één tik onder de aandacht van meer spelers.

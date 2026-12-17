@@ -2544,6 +2544,9 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,
 Feature.Build.Analytics.AnalyzeName.PayerConversion,有料ユーザーのコンバージョン率
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,プレイスルー率
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,合計プレイ時間
+Feature.Build.Analytics.CompactDurationMinutes,{minutes}分
+Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes}分{seconds}秒
+Feature.Build.Analytics.CompactDurationSeconds,{seconds}秒
 Feature.Build.Analytics.Description.Arppu,有料ユーザーあたりの平均収益は、獲得したRobuxの合計を支払いプレイヤー数で割ったものです。各購入者が平均でどれだけRobuxを使っているかを示します。
 Feature.Build.Analytics.Description.D1Retention,1日目のリテンションは、初回プレイヤーのうち、1日後に再びプレイした人数を測定します。バーチャル空間が継続してプレイされる可能性を早い段階で示す指標です。
 Feature.Build.Analytics.Description.DailyActiveUsers,1日あたりのアクティブユーザー数は、毎日バーチャル空間を起動したユニークプレイヤーの数です。この指標を追跡することで、再訪するプレイヤーの数や、その増減を把握できます。
@@ -2670,7 +2673,7 @@ Feature.Build.Description.PlaytestLatest,最新バージョンのプレイテス
 Feature.Build.Description.PlaytestLocked,プレイテストは、最初のゲームを制作した後に開始可能です。
 Feature.Build.Description.PlaytesterAccess,友達を早期テスターとして招待するか、ゲームのオーディエンス設定を変更して、より多くの人にプレイしてもらいましょう。
 Feature.Build.Description.PricingRules,価格設定ルールを設定
-Feature.Build.Description.PromoSheetBody,一部のクリエイターにBuildの追加利用枠をプレゼント。あなたもその一人に選ばれました。期間が終わる前に、ぜひご活用ください。
+Feature.Build.Description.PromoSheetBody2,創作を楽しむ季節です。アカウントに利用枠を追加しました。期限が切れる前に、Buildで楽しいものを作りましょう。
 Feature.Build.Description.PromoUsageTooltipBody,ホリデー期間の追加使用。{date}までに使い切ってください。
 Feature.Build.Description.PromoUsageTooltipBodyNoDate,ホリデーシーズン限定の追加利用枠です。期限が切れる前にご利用ください。
 Feature.Build.Description.PromoteGameFree,ワンタップで、より多くのプレイヤーにゲームをアピールしましょう。
@@ -4637,7 +4640,7 @@ Feature.Moments.Label.DeleteMomentTitle,モーメントを削除しますか？
 Feature.Moments.Label.DeleteVoiceoverBody,これにより、テキストとボイスオーバーが消去されます。この操作はいつでもやり直せます。
 Feature.Moments.Label.DeleteVoiceoverTitle,ボイスオーバーを削除しますか？
 Feature.Moments.Label.DragHereToDelete,ここにドラッグして削除
-Feature.Moments.Label.DurationSeconds,{seconds}秒
+Feature.Moments.Label.DurationSeconds,
 Feature.Moments.Label.Engagement,エンゲージメント
 Feature.Moments.Label.Error,
 Feature.Moments.Label.ExceedsCharacterLimit,文字数制限を超過しています

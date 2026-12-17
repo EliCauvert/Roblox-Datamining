@@ -2544,6 +2544,9 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,usuários ativos diários
 Feature.Build.Analytics.AnalyzeName.PayerConversion,taxa de conversão de pagadores
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,taxa de conclusão
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,tempo total de jogo
+Feature.Build.Analytics.CompactDurationMinutes,{minutes} min
+Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes} min {seconds} seg
+Feature.Build.Analytics.CompactDurationSeconds,{seconds} seg
 Feature.Build.Analytics.Description.Arppu,A Média de Ganhos por Usuário Pagante divide o total de Robux ganho pelo número de jogadores pagantes. Ela mostra quanto cada comprador gasta em média.
 Feature.Build.Analytics.Description.D1Retention,A retenção do dia 1 determina quantos jogadores iniciantes retornam um dia depois. É um sinal preliminar de quão cativante é a sua experiência.
 Feature.Build.Analytics.Description.DailyActiveUsers,Os Usuários Ativos Diários contam os jogadores distintos que iniciaram sua experiência a cada dia. Acompanhe para ver quantas pessoas continuam voltando e para identificar crescimento ou queda.
@@ -2670,7 +2673,7 @@ Feature.Build.Description.PlaytestLatest,Você está testando sua versão mais r
 Feature.Build.Description.PlaytestLocked,Você pode começar o teste de jogo depois de criar seu primeiro jogo.
 Feature.Build.Description.PlaytesterAccess,Convide amizades para serem os primeiros a testar o jogo ou altere a configuração de público do seu jogo para permitir que mais pessoas joguem.
 Feature.Build.Description.PricingRules,Definir regras de preços
-Feature.Build.Description.PromoSheetBody,"Selecionamos alguns criadores para receber uso extra do Build, e você é um deles. Aproveite antes que acabe."
+Feature.Build.Description.PromoSheetBody2,"É a época de criar. Adicionamos uso extra à sua conta, então vá fazer algo divertido no Build antes que acabe."
 Feature.Build.Description.PromoUsageTooltipBody,Uso extra para as festas. Aproveite antes que expire em {date}.
 Feature.Build.Description.PromoUsageTooltipBodyNoDate,Uso extra para as festas. Use antes que acabe.
 Feature.Build.Description.PromoteGameFree,Coloque seu jogo em destaque para mais jogadores com apenas um toque.

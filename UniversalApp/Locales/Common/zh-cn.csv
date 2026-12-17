@@ -2525,6 +2525,9 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,
 Feature.Build.Analytics.AnalyzeName.PayerConversion,付费用户转换率
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,通关率
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,总游戏时间
+Feature.Build.Analytics.CompactDurationMinutes,{minutes} 分钟
+Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes} 分 {seconds} 秒
+Feature.Build.Analytics.CompactDurationSeconds,{seconds} 秒
 Feature.Build.Analytics.Description.Arppu,每位付费用户平均收入是将 Robux 总收入除以付费玩家人数得出。该指标反映每位购买者的平均消费金额。
 Feature.Build.Analytics.Description.D1Retention,第 1 天留存率衡量有多少首次玩游戏的玩家在一天后再次回来游玩。这是衡量游戏体验粘性的一项早期指标。
 Feature.Build.Analytics.Description.DailyActiveUsers,日活跃用户统计每天启动游戏体验的去重玩家数量。跟踪此指标可以了解回访玩家规模，并发现增长或流失趋势。
@@ -2651,7 +2654,7 @@ Feature.Build.Description.PlaytestLatest,你正在对最新版本进行游戏测
 Feature.Build.Description.PlaytestLocked,创建你的第一款游戏后，你就可以开始游戏测试。
 Feature.Build.Description.PlaytesterAccess,邀请好友成为初期测试玩家，或更改游戏的受众设置，允许更多人游玩。
 Feature.Build.Description.PricingRules,设置定价规则
-Feature.Build.Description.PromoSheetBody,我们挑选了部分创作者，赠送额外的 Build 使用额度，你就是其中之一。趁额度到期前，尽情使用吧！
+Feature.Build.Description.PromoSheetBody2,创作好时节！我们已为你的账户添加额外用量，快趁用量到期前，用 Build 创作有趣的作品吧。
 Feature.Build.Description.PromoUsageTooltipBody,节日期间的额外使用机会。请在{date}之前使用。
 Feature.Build.Description.PromoUsageTooltipBodyNoDate,节日期间的额外使用机会。请在机会消失前使用。
 Feature.Build.Description.PromoteGameFree,只需轻点一下，即可让你的游戏面向更多玩家展示。
@@ -4615,7 +4618,7 @@ Feature.Moments.Label.DeleteMomentTitle,是否删除精彩瞬间？
 Feature.Moments.Label.DeleteVoiceoverBody,此操作将清除你的文本和旁白。你可以随时重新开始。
 Feature.Moments.Label.DeleteVoiceoverTitle,要删除旁白吗？
 Feature.Moments.Label.DragHereToDelete,拖动到此处以删除
-Feature.Moments.Label.DurationSeconds,{seconds} 秒
+Feature.Moments.Label.DurationSeconds,
 Feature.Moments.Label.Engagement,参与度
 Feature.Moments.Label.Error,
 Feature.Moments.Label.ExceedsCharacterLimit,超出字符数限制

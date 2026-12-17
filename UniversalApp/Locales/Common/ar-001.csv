@@ -2480,6 +2480,9 @@ Feature.Build.Analytics.AnalyzeName.DailyActiveUsers,المستخدمون الن
 Feature.Build.Analytics.AnalyzeName.PayerConversion,معدل تحويل الدافعين
 Feature.Build.Analytics.AnalyzeName.PlaythroughRate,معدل إكمال جلسة اللعب
 Feature.Build.Analytics.AnalyzeName.TotalPlaytime,إجمالي مدة اللعب
+Feature.Build.Analytics.CompactDurationMinutes,{minutes} د
+Feature.Build.Analytics.CompactDurationMinutesSeconds,{minutes} د {seconds} ث
+Feature.Build.Analytics.CompactDurationSeconds,{seconds} ث
 Feature.Build.Analytics.Description.Arppu,"يُقسّم ""متوسط العائد لكل مستخدم يقوم بالدفع"" إجمالي عملات Robux المكتسبة على عدد اللاعبين الدافعين. وهو يوضح متوسط ما ينفقه كل مشتري."
 Feature.Build.Analytics.Description.D1Retention,"يقيس ""الاحتفاظ في اليوم الأول"" عدد اللاعبين لأول مرة الذين يرجعون بعد يوم واحد. وهو مؤشر مبكر لمدى جاذبية تجربتك."
 Feature.Build.Analytics.Description.DailyActiveUsers,"يحسب ""المستخدمون النشطون يوميًا"" عدد اللاعبين الفريدين الذين يفتحون تجربتك يوميًا. تتبّع هذا المؤشر لمعرفة عدد الأشخاص الذين يواصلون الرجوع ولرصد حالات النمو أو التراجع."
@@ -2606,7 +2609,7 @@ Feature.Build.Description.PlaytestLatest,أنت تختبر اللعب على أ�
 Feature.Build.Description.PlaytestLocked,يمكنك بدء اختبار اللعب بعد إنشاء لعبتك الأولى.
 Feature.Build.Description.PlaytesterAccess,يمكنك دعوة الأصدقاء كمختبري لعب مبكرين أو تغيير إعدادات جمهور لعبتك للسماح لمزيد من الأشخاص باللعب.
 Feature.Build.Description.PricingRules,إعداد قواعد التسعير
-Feature.Build.Description.PromoSheetBody,اخترنا بعض المبدعين للحصول على استخدام إضافي لـ Build، وأنت من بينهم. استفد منه قدر الإمكان قبل انتهاء العرض.
+Feature.Build.Description.PromoSheetBody2,إنه موسم الإبداع! أضفنا رصيد استخدام إضافيًا إلى حسابك، فابتكر شيئًا ممتعًا في Build قبل نفاده.
 Feature.Build.Description.PromoUsageTooltipBody,استخدام إضافي خلال العطلات. استخدمه قبل أن ينتهي في {date}.
 Feature.Build.Description.PromoUsageTooltipBodyNoDate,استخدام إضافي خلال العطلات. استخدمه قبل أن ينتهي.
 Feature.Build.Description.PromoteGameFree,اعرض لعبتك أمام عدد أكبر من اللاعبين بضغطة واحدة.
