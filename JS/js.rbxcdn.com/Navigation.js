@@ -2,10 +2,10 @@
     try {
         var e = "u" > typeof window ? window : "u" > typeof global ? global : "u" > typeof globalThis ? globalThis : "u" > typeof self ? self : {};
         e.SENTRY_RELEASE = {
-            id: "845b4e397aa345f1b0a3e887486b59efc20b0941"
+            id: "53f4c59a98e0f2fb6e42555a6ed4d6e1a8ffbe5a"
         };
         var t = (new e.Error).stack;
-        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "1ce51f87-4a0f-4779-95e5-31baad5b6def", e._sentryDebugIdIdentifier = "sentry-dbid-1ce51f87-4a0f-4779-95e5-31baad5b6def")
+        t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "727e5d5c-fffb-452e-8d74-448c23b7df43", e._sentryDebugIdIdentifier = "sentry-dbid-727e5d5c-fffb-452e-8d74-448c23b7df43")
     } catch (e) {}
 }(),
 function() {
@@ -43659,20 +43659,18 @@ function() {
                     })
                 },
                 I$ = function() {
-                    var e = (void 0 === tN && (tN = Io()), tN);
-                    if (!(null == e ? void 0 : e.purple)) return null;
-                    var t = e.purple;
-                    return (0, tO.jsx)("li", {
+                    var e, t = (null !== (void 0 === tN && (tN = Io()), e = tN) && void 0 !== e ? e : {}).purple;
+                    return t ? (0, tO.jsx)("li", {
                         children: (0, tO.jsx)("a", {
                             href: t,
                             className: "flex",
                             children: (0, tO.jsx)("img", {
-                                src: Nt("https://images.rbxcdn.com/a6da136297107110.webp"),
-                                alt: "Check out Plus Days",
+                                src: Nt("https://images.rbxcdn.com/b95e58acef9396f3.webp"),
+                                alt: "Giftsplosion",
                                 className: "width-full radius-medium"
                             })
                         })
-                    }, t)
+                    }, t) : null
                 },
                 I0 = function(e, t) {
                     return e > t ? "".concat(t, "+") : e.toString()
@@ -48890,4 +48888,4 @@ function() {
             })
         }()
 }(), window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected(document.currentScript && document.currentScript.getAttribute("data-bundlename") || "Navigation");
-//# sourceMappingURL=https://sourcemaps.rbxcdn.com/navigation-0e9af90b659b812f.js.map
+//# sourceMappingURL=https://sourcemaps.rbxcdn.com/navigation-a216193d0a03b5dc.js.map

@@ -3,7 +3,7 @@
     try {
         var e = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof global ? global : "undefined" != typeof window ? window : "undefined" != typeof self ? self : {},
             n = (new e.Error).stack;
-        n && ((e._debugIds || (e._debugIds = {}))[n] = "ed85d969-68b8-9d77-e340-f69b926e2f7f")
+        n && ((e._debugIds || (e._debugIds = {}))[n] = "ace0d4bd-f1a0-960c-318e-992f99facbb8")
     } catch (e) {}
 }();
 (globalThis.TURBOPACK || (globalThis.TURBOPACK = [])).push(["object" == typeof document ? document.currentScript : void 0, (() => {
@@ -10560,7 +10560,7 @@
         };
         var kF = a.i(37819),
             kG = a.i(673386);
-        let kH = "".concat("".concat("https://assets.create.roblox.com/be30429bd9e25ff583d7ac20437b9a23f011b688/assets", "/opengraph"), "/global_og_image.png"),
+        let kH = "".concat("".concat("https://assets.create.roblox.com/9626c8ddcdef84f1037d0d1e3430556e618247fb/assets", "/opengraph"), "/global_og_image.png"),
             kI = (0, g$.K)(a => {
                 let {
                     openGraphMetadata: {
@@ -10919,24 +10919,21 @@
                     let {
                         enabled: b
                     } = a, {
-                        ageExperience: c = "default",
-                        ixp: d
-                    } = le(), e = (0, jO.f)({
+                        ixp: c
+                    } = le();
+                    return (0, jO.f)({
                         queryKey: ["ixp/".concat(ln)],
                         queryFn: async () => {
-                            if (!d) return {};
+                            if (!c) return {};
                             try {
-                                return await d.fetchLayer(ln)
+                                return await c.fetchLayer(ln)
                             } catch (a) {
                                 return {}
                             }
                         },
                         staleTime: 1 / 0,
-                        enabled: b && !!d
-                    }), f = e.data && "FFlagKidsNotApprovedPageTreatment2" in e.data;
-                    return (0, gM.useEffect)(() => {
-                        "kids" === c && f && (null == d || d.logExposure(ln))
-                    }, [c, f, d]), e
+                        enabled: b && !!c
+                    })
                 })({
                     enabled: b
                 }), {
@@ -10960,7 +10957,7 @@
                         },
                         staleTime: 3e5
                     })
-                })(), n = "kids" === e && b && (null == i ? void 0 : i.FFlagKidsNotApprovedPageTreatment2) === !0, o = (null == f ? void 0 : f.punishedUserId) ? f : void 0, p = (0, gM.useMemo)(() => {
+                })(), n = "kids" === e, o = (null == f ? void 0 : f.punishedUserId) ? f : void 0, p = (0, gM.useMemo)(() => {
                     var a;
                     let b, c = new Set;
                     (null == o ? void 0 : o.violation) && lm(o) ? o.violation.abuseTypeTranslationKeys.forEach(a => {
@@ -11012,27 +11009,24 @@
                 platform: b,
                 readOnly: c
             } = le(), {
-                isKidsTreatment: d,
-                ixpData: e
-            } = ls(), f = (null == e ? void 0 : e.FFlagKidsNotApprovedPageTreatment2) === !0;
-            return (0, gM.useCallback)((e, g) => {
-                var h, i;
-                h = null != c && c, i = {
-                    ...g,
-                    ...f ? {
-                        isKidsTreatment: d
-                    } : {}
-                }, h || a({
+                isKidsTreatment: d
+            } = ls();
+            return (0, gM.useCallback)((e, f) => {
+                var g, h;
+                g = null != c && c, h = {
+                    ...f,
+                    isKidsTreatment: d
+                }, g || a({
                     eventName: "NotApprovedPageEvent",
                     context: "NotApprovedPageV2",
                     properties: {
                         eventType: e,
                         timestamp: Date.now(),
                         platform: b,
-                        ...i
+                        ...h
                     }
                 })
-            }, [a, b, c, d, f])
+            }, [a, b, c, d])
         }
         var lu = ((m = lu || {}).Warn = "Warn", m.Delete = "Delete", m.Hour1 = "Ban 1 Hour", m.Hour6 = "Ban 6 Hours", m.Day1 = "Ban 1 Day", m.Day3 = "Ban 3 Days", m.Day7 = "Ban 7 Days", m.Day14 = "Ban 14 Days", m.Day30 = "Ban 30 Days", m.Day60 = "Ban 60 Days", m.Month6 = "Ban 6 Months", m.Year1 = "Ban 1 Year", m),
             lv = {
@@ -12889,7 +12883,7 @@
                 return "moderated" === a ? (0, s.jsx)(mL, {}) : null
             };
         var mN = a.i(637181),
-            mO = a.i(326792);
+            mO = a.i(674698);
         let mP = (0, mN.default)(() => a.A(14667), {
                 loadableGenerated: {
                     modules: [573249]
@@ -16434,5 +16428,5 @@
     })
 }]);
 
-//# debugId=ed85d969-68b8-9d77-e340-f69b926e2f7f
-//# sourceMappingURL=3vn5fzqwbi8pm.js.map
+//# debugId=ace0d4bd-f1a0-960c-318e-992f99facbb8
+//# sourceMappingURL=2w8clssgeabhs.js.map
