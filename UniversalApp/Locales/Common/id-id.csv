@@ -324,6 +324,7 @@ Authentication.Login.Action.Leave,Keluar
 Authentication.Login.Action.LogInEmailOneTimeCode,Kirimi Saya Kode Sekali Pakai
 Authentication.Login.Action.NeedHelp,Butuh bantuan?
 Authentication.Login.Action.Next,
+Authentication.Login.Action.Passkey,Passkey
 Authentication.Login.Action.QQLogin,Log In QQ
 Authentication.Login.Action.QrCode,Kode QR
 Authentication.Login.Action.QuickSignIn,Log in cepat
@@ -336,6 +337,7 @@ Authentication.Login.Action.SignInSentenceCase,
 Authentication.Login.Action.SignInWithQrCode,
 Authentication.Login.Action.UsePasskey,Gunakan Passkey
 Authentication.Login.Action.UsernameAndPassword,Nama pengguna & password
+Authentication.Login.Action.ViewMoreOptions,Lihat opsi lainnya
 Authentication.Login.Action.WeChatLogin,Log In WeChat
 Authentication.Login.Button.CloseAndSwitchPlatformAccount,Keluar dari Roblox untuk beralih ke akun {platformAccountName}
 Authentication.Login.Button.UseDifferentRobloxAccount,Gunakan akun Roblox lain
@@ -354,6 +356,7 @@ Authentication.Login.Description.PasskeyMobileOnly,Passkey hanya tersedia di pon
 Authentication.Login.Description.SigningInWith,Log in dengan <b>{identifier}</b>
 Authentication.Login.Description.SsoLinkMultiple,"Kami menemukan beberapa akun Roblox yang menggunakan email ini. Pilih salah satu untuk dihubungkan dengan {provider} agar kamu bisa log in lebih cepat, atau buat akun baru."
 Authentication.Login.Description.SsoLinkSingle,"Kami menemukan akun Roblox yang menggunakan email ini. Hubungkan ke {provider} untuk log in lebih cepat, atau buat akun baru."
+Authentication.Login.Description.SwitchXboxAccountClearsInfo,"Jika kamu berganti akun, kami akan menghapus info yang sudah kamu masukkan."
 Authentication.Login.Description.UsernameHandle,@<b>{username}</b>
 Authentication.Login.Description.VerificationCodeSentTo,"Jika ada akun Roblox, kamu akan menerima kode verifikasi di {email}"
 Authentication.Login.Error.PasskeyOnlyAccount,Akunmu hanya memiliki passkey yang diatur untuk log in. Coba log in dengan passkey atau pulihkan akunmu.
@@ -366,11 +369,13 @@ Authentication.Login.Heading.IncompatibleAccounts,Akun Tidak Kompatibel
 Authentication.Login.Heading.Login,
 Authentication.Login.Heading.LoginRoblox,Log in ke Roblox
 Authentication.Login.Heading.LoginRobloxAccountSwitching,Log In ke Akun yang Sudah Ada
+Authentication.Login.Heading.MoreOptionsToSignIn,Opsi lainnya untuk log in
 Authentication.Login.Heading.NewAppAvailable,Download Aplikasi Roblox Baru
 Authentication.Login.Heading.SignIn,
 Authentication.Login.Heading.SignInAnotherWay,Log in dengan cara lain
 Authentication.Login.Heading.SignInToRoblox,
 Authentication.Login.Heading.SignInWithRoblox,Log in dengan Roblox
+Authentication.Login.Heading.SwitchXboxAccount,Ganti akun Xbox?
 Authentication.Login.Label.AccountSelectorTitle,Pilih Akun untuk Log In
 Authentication.Login.Label.AgedUpUsername,Tambahkan @namapengguna yang unik
 Authentication.Login.Label.ConnectionError.RetryDisabled,"Maaf, terjadi eror saat menghubungi server kami.
@@ -2418,6 +2423,7 @@ Feature.Avatar.Title.SelectSet,Pilih set
 Feature.Avatar.Title.SingleDeleteOutfit,"Hapus ""{outfitName}""?"
 Feature.Avatar.Title.TrendingItemWidget,Item sedang Tren
 Feature.Avatar.Title.TrendingLooksWidget,Gaya yang Sedang Tren
+Feature.Avatar.Title.TrendingSearchWidget,Nuansa Minggu Ini
 Feature.Avatar.Title.UnsavedChanges,Perubahan Tidak Tersimpan
 Feature.Avatar.Title.UpdateMakeupLook,Update tampilan ini?
 Feature.Avatar.Title.YourTryOns,Item yang Kamu Coba
@@ -3901,6 +3907,7 @@ Feature.FlyoutSidePanel.Description.SwitchAccountsHere,Sekarang kamu bisa berali
 Feature.FlyoutSidePanel.Label.TooltipBody,"Profil, konten, dan pengaturanmu telah dipindahkan ke lokasi baru."
 Feature.FlyoutSidePanel.Label.TooltipTitle,<b>{itemName}</b> telah dipindahkan
 Feature.FlyoutSidePanel.Title.AccountSwitcherMoved,Pengalih akun dipindahkan
+Feature.ForcePasswordlessLogin.ForcePasswordlessLogin.EmailOtp,Kode email
 Feature.Friends.Action.AcceptFriend,Terima teman
 Feature.Friends.Action.AccountDeleted,Akun dihapus
 Feature.Friends.Action.Add,
@@ -3974,7 +3981,6 @@ Feature.Friends.Label.ConnectionRequest,Permintaan pertemanan
 Feature.Friends.Label.ContactsCaption,"Untuk membantu kamu dan temanmu bertemu satu sama lain di Roblox, Roblox akan secara berkala menyinkronkan kontakmu dan menyimpan pengguna yang juga merupakan kontakmu. Kamu dapat mengubah ini kapan saja di pengaturan akun."
 Feature.Friends.Label.FAEEligibleBanner.Body,
 Feature.Friends.Label.FewestInteractions,Interaksi Paling Jarang
-Feature.Friends.Label.FindFriendsHintBody,Terhubung dengan teman kamu atau berteman dengan orang baru di Roblox.
 Feature.Friends.Label.Followed,Diikuti
 Feature.Friends.Label.Follower,Pengikut
 Feature.Friends.Label.Followers,
@@ -4260,6 +4266,7 @@ Feature.Groups.Heading.MyGroups,Komunitas Saya
 Feature.Groups.Heading.Primary,Utama
 Feature.Groups.Heading.Rank,Peringkat
 Feature.Groups.Heading.RemovePrimaryGroup,Hapus Komunitas Utama
+Feature.Groups.Heading.Roles,Peran
 Feature.Groups.Heading.SocialLinksNew,Link media sosial
 Feature.Groups.Heading.SocialMedia,Media Sosial
 Feature.Groups.Heading.VerificationRequired,Verifikasi Akun Diperlukan
@@ -4324,6 +4331,7 @@ Feature.Groups.Modal.ContentTextMedium,"Verifikasi akunmu untuk bergabung di kom
 - Tambahkan Nomor Ponsel DAN Tambahkan Email
 - Verifikasi Identitas
 3. Selesaikan proses verifikasi"
+Feature.Groups.NetworkError,Terjadi kesalahan. Coba lagi nanti
 Feature.Groups.Notification.FailedToFollow,Gagal mengikuti profil. Coba lagi nanti.
 Feature.Groups.Notification.FailedToJoin,Gagal bergabung ke komunitas. Coba lagi nanti.
 Feature.Groups.Notification.FailedToLoad,Gagal me-load komunitas. Coba lagi nanti.
@@ -5769,7 +5777,6 @@ Feature.SocialShare.Label.InviterNotHereError,Pengundang Tidak di Sini
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,Coba lagi nanti.
 Feature.SocialShare.ShareWithPeopleYouKnow,Bagikan kepada orang yang kamu kenal
-Feature.SocialTab.Label.AddFriendHintBody,Teman bikin Roblox jadi seru!
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,Buat dan jelajahi komunitas
 Feature.SocialTab.Label.Groups,

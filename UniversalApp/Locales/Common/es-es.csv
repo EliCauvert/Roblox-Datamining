@@ -324,6 +324,7 @@ Authentication.Login.Action.Leave,Salir
 Authentication.Login.Action.LogInEmailOneTimeCode,Envíame un código de un solo uso
 Authentication.Login.Action.NeedHelp,¿Necesitas ayuda?
 Authentication.Login.Action.Next,
+Authentication.Login.Action.Passkey,Llave de acceso
 Authentication.Login.Action.QQLogin,Inicio de sesión QQ
 Authentication.Login.Action.QrCode,Código QR
 Authentication.Login.Action.QuickSignIn,
@@ -336,6 +337,7 @@ Authentication.Login.Action.SignInSentenceCase,
 Authentication.Login.Action.SignInWithQrCode,
 Authentication.Login.Action.UsePasskey,Usar llave de acceso
 Authentication.Login.Action.UsernameAndPassword,Nombre de usuario y contraseña
+Authentication.Login.Action.ViewMoreOptions,Ver más opciones
 Authentication.Login.Action.WeChatLogin,Inicio de sesión de WeChat
 Authentication.Login.Button.CloseAndSwitchPlatformAccount,Sal de Roblox para cambiar la cuenta de {platformAccountName}
 Authentication.Login.Button.UseDifferentRobloxAccount,Usar una cuenta Roblox diferente
@@ -354,6 +356,7 @@ Authentication.Login.Description.PasskeyMobileOnly,Las llaves de acceso solo est
 Authentication.Login.Description.SigningInWith,Iniciando sesión con <b>{identifier}</b>
 Authentication.Login.Description.SsoLinkMultiple,Encontramos varias cuentas de Roblox que usan este correo electrónico. Elige una para vincularla a {provider} para que puedas iniciar sesión más rápido o crea una cuenta nueva.
 Authentication.Login.Description.SsoLinkSingle,Encontramos una cuenta de Roblox que usa este correo electrónico. Víncula la cuenta a {provider} para iniciar sesión más rápido o crea una cuenta nueva.
+Authentication.Login.Description.SwitchXboxAccountClearsInfo,"Si cambias de cuenta, borraremos la información que ya ingresaste."
 Authentication.Login.Description.UsernameHandle,@<b>{username}</b>
 Authentication.Login.Description.VerificationCodeSentTo,"Si existe una cuenta de Roblox, recibirás un código de verificación en {email}"
 Authentication.Login.Error.PasskeyOnlyAccount,Tu cuenta solo tiene una llave de acceso configurada para iniciar sesión. Intenta iniciar sesión con tu llave o recupera la cuenta.
@@ -366,11 +369,13 @@ Authentication.Login.Heading.IncompatibleAccounts,Cuentas incompatibles
 Authentication.Login.Heading.Login,
 Authentication.Login.Heading.LoginRoblox,Iniciar sesión en Roblox
 Authentication.Login.Heading.LoginRobloxAccountSwitching,
+Authentication.Login.Heading.MoreOptionsToSignIn,Más opciones para iniciar sesión
 Authentication.Login.Heading.NewAppAvailable,Descarga la nueva aplicación de Roblox
 Authentication.Login.Heading.SignIn,
 Authentication.Login.Heading.SignInAnotherWay,Inicia sesión de otra manera
 Authentication.Login.Heading.SignInToRoblox,Inicia sesión en Roblox
 Authentication.Login.Heading.SignInWithRoblox,Inicia sesión con Roblox
+Authentication.Login.Heading.SwitchXboxAccount,¿Quieres cambiar la cuenta de Xbox?
 Authentication.Login.Label.AccountSelectorTitle,Seleccionar cuenta para iniciar sesión
 Authentication.Login.Label.AgedUpUsername,Añade un @nombredeusuario único
 Authentication.Login.Label.ConnectionError.RetryDisabled,"Lo sentimos, hubo un problema al conectar a nuestros servidores.
@@ -2419,6 +2424,7 @@ Feature.Avatar.Title.SelectSet,Elegir conjunto
 Feature.Avatar.Title.SingleDeleteOutfit,¿Quieres eliminar {outfitName}?
 Feature.Avatar.Title.TrendingItemWidget,Objetos populares
 Feature.Avatar.Title.TrendingLooksWidget,Estilos en tendencia
+Feature.Avatar.Title.TrendingSearchWidget,Las vibras de esta semana
 Feature.Avatar.Title.UnsavedChanges,Cambios sin guardar
 Feature.Avatar.Title.UpdateMakeupLook,¿Quieres cambiar de estilo?
 Feature.Avatar.Title.YourTryOns,Tus accesorios de prueba
@@ -3903,6 +3909,7 @@ Feature.FlyoutSidePanel.Description.SwitchAccountsHere,Ahora puedes cambiar de c
 Feature.FlyoutSidePanel.Label.TooltipBody,"Tu perfil, contenido y configuración se movieron a una nueva ubicación."
 Feature.FlyoutSidePanel.Label.TooltipTitle,<b>{itemName}</b> se movió
 Feature.FlyoutSidePanel.Title.AccountSwitcherMoved,Se movió el conmutador de cuentas
+Feature.ForcePasswordlessLogin.ForcePasswordlessLogin.EmailOtp,Código de correo electrónico
 Feature.Friends.Action.AcceptFriend,
 Feature.Friends.Action.AccountDeleted,Cuenta eliminada
 Feature.Friends.Action.Add,
@@ -3976,7 +3983,6 @@ Feature.Friends.Label.ConnectionRequest,Solicitud de conexión
 Feature.Friends.Label.ContactsCaption,Roblox sincroniza regularmente tus contactos para ayudarte a ti y a tus amistades a encontrarse en Roblox. Roblox sincronizará regularmente tus contactos y almacenará con qué usuarios coincides. Puedes cambiar esta función en cualquier momento en Configuración de la cuenta.
 Feature.Friends.Label.FAEEligibleBanner.Body,
 Feature.Friends.Label.FewestInteractions,Menor número de interacciones
-Feature.Friends.Label.FindFriendsHintBody,Conecta con personas que ya conoces o encuentra nuevas.
 Feature.Friends.Label.Followed,Siguiendo
 Feature.Friends.Label.Follower,Seguidor(a)
 Feature.Friends.Label.Followers,Seguidores
@@ -4262,6 +4268,7 @@ Feature.Groups.Heading.MyGroups,Mis comunidades
 Feature.Groups.Heading.Primary,Principal
 Feature.Groups.Heading.Rank,Rango
 Feature.Groups.Heading.RemovePrimaryGroup,Eliminar comunidad principal
+Feature.Groups.Heading.Roles,Roles
 Feature.Groups.Heading.SocialLinksNew,Enlaces de redes sociales
 Feature.Groups.Heading.SocialMedia,
 Feature.Groups.Heading.VerificationRequired,Verificación de cuenta obligatoria
@@ -4326,6 +4333,7 @@ Feature.Groups.Modal.ContentTextMedium,"Verifica tu cuenta para unirte a esta co
   - Añade un número de teléfono y un correo electrónico
   - Verifica mi identidad
 3. Completa el proceso de verificación."
+Feature.Groups.NetworkError,
 Feature.Groups.Notification.FailedToFollow,Error al seguir el perfil. Inténtalo de nuevo más tarde.
 Feature.Groups.Notification.FailedToJoin,Error al unirte a la comunidad. Inténtalo de nuevo más tarde.
 Feature.Groups.Notification.FailedToLoad,Error al cargar la comunidad. Inténtalo de nuevo más tarde.
@@ -5771,7 +5779,6 @@ Feature.SocialShare.Label.InviterNotHereError,La persona que te invitó no está
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,Inténtalo de nuevo más tarde.
 Feature.SocialShare.ShareWithPeopleYouKnow,Comparte con gente que conoces
-Feature.SocialTab.Label.AddFriendHintBody,¡Roblox es más divertido con amigos!
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,Crear y explorar comunidades
 Feature.SocialTab.Label.Groups,

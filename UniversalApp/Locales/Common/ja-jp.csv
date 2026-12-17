@@ -324,6 +324,7 @@ Authentication.Login.Action.Leave,
 Authentication.Login.Action.LogInEmailOneTimeCode,ワンタイムコードをメールで送信
 Authentication.Login.Action.NeedHelp,ヘルプが必要ですか？
 Authentication.Login.Action.Next,
+Authentication.Login.Action.Passkey,パスキー
 Authentication.Login.Action.QQLogin,テンセントQQログイン
 Authentication.Login.Action.QrCode,QRコード
 Authentication.Login.Action.QuickSignIn,クイックサインイン
@@ -336,6 +337,7 @@ Authentication.Login.Action.SignInSentenceCase,
 Authentication.Login.Action.SignInWithQrCode,
 Authentication.Login.Action.UsePasskey,パスキーを使用
 Authentication.Login.Action.UsernameAndPassword,ユーザーネームとパスワード
+Authentication.Login.Action.ViewMoreOptions,さらにオプションを表示
 Authentication.Login.Action.WeChatLogin,WeChatログイン
 Authentication.Login.Button.CloseAndSwitchPlatformAccount,Robloxから退出して {platformAccountName} のアカウントを切り替え
 Authentication.Login.Button.UseDifferentRobloxAccount,別のRobloxアカウントを使用
@@ -354,6 +356,7 @@ Authentication.Login.Description.PasskeyMobileOnly,パスキーはモバイル�
 Authentication.Login.Description.SigningInWith,<b>{identifier}</b>でログイン中
 Authentication.Login.Description.SsoLinkMultiple,このメールアドレスを使用しているRobloxアカウントが複数見つかりました。ログインをスムーズにするには、{provider}と連携するアカウントを1つ選んでください。新しいアカウントを作成することもできます。
 Authentication.Login.Description.SsoLinkSingle,このメールアドレスを使用しているRobloxアカウントが見つかりました。{provider}と連携してより早くログインするか、新しいアカウントを作成してください。
+Authentication.Login.Description.SwitchXboxAccountClearsInfo,アカウントを切りかえると、すでに入力した情報が消去されます。
 Authentication.Login.Description.UsernameHandle,@<b>{username}</b>
 Authentication.Login.Description.VerificationCodeSentTo,Robloxアカウントが存在する場合、{email}に認証コードが届きます
 Authentication.Login.Error.PasskeyOnlyAccount,アカウントにはログイン用のパスキーが設定されています。パスキーでログインするか、アカウントを回復してください。
@@ -366,11 +369,13 @@ Authentication.Login.Heading.IncompatibleAccounts,アカウントに互換性が
 Authentication.Login.Heading.Login,
 Authentication.Login.Heading.LoginRoblox,ロブロックスにログイン
 Authentication.Login.Heading.LoginRobloxAccountSwitching,
+Authentication.Login.Heading.MoreOptionsToSignIn,その他のログインオプション
 Authentication.Login.Heading.NewAppAvailable,新しいRobloxアプリをダウンロード
 Authentication.Login.Heading.SignIn,
 Authentication.Login.Heading.SignInAnotherWay,別の方法でログイン
 Authentication.Login.Heading.SignInToRoblox,Robloxにログイン
 Authentication.Login.Heading.SignInWithRoblox,Robloxでログイン
+Authentication.Login.Heading.SwitchXboxAccount,Xboxアカウントを切りかえますか？
 Authentication.Login.Label.AccountSelectorTitle,ログインするアカウントを選ぶ
 Authentication.Login.Label.AgedUpUsername,一意の @ユーザーネーム を追加
 Authentication.Login.Label.ConnectionError.RetryDisabled,"申し訳ありませんが、サーバーへの接続中に問題が発生しました。
@@ -401,7 +406,7 @@ Authentication.Login.Label.ForgotYourPassword,パスワードをお忘れです�
 Authentication.Login.Label.GetOneTimeCode,ワンタイムコードを取得
 Authentication.Login.Label.LearnMore,もっと詳しく
 Authentication.Login.Label.LinkAccountWarning,お持ちのRobloxアカウントは、{platform} にリンクされ、次に参加するときに自動的にログインされます！設定画面でアカウントの連携をいつでも解除できます。新しいアカウントと連携できるようになるまでクールダウン期間があるかもしれません。
-Authentication.Login.Label.OtherSignInOptions,その他のログインオプション
+Authentication.Login.Label.OtherSignInOptions,
 Authentication.Login.Label.PasskeyIncompatible,パスキーと互換性がありません
 Authentication.Login.Label.Password,パスワード
 Authentication.Login.Label.Phone,
@@ -2418,6 +2423,7 @@ Feature.Avatar.Title.SelectSet,セットを選択
 Feature.Avatar.Title.SingleDeleteOutfit,「{outfitName}」を削除しますか？
 Feature.Avatar.Title.TrendingItemWidget,人気急上昇アイテム
 Feature.Avatar.Title.TrendingLooksWidget,人気のスタイル
+Feature.Avatar.Title.TrendingSearchWidget,今週のバイブス
 Feature.Avatar.Title.UnsavedChanges,未保存の変更内容
 Feature.Avatar.Title.UpdateMakeupLook,このルックを更新しますか？
 Feature.Avatar.Title.YourTryOns,あなたの試着
@@ -2506,6 +2512,7 @@ Feature.Build.Action.Publish,公開する
 Feature.Build.Action.PublishLatest,最新のものを公開
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,再開
 Feature.Build.Action.QueueSendNow,今すぐ送信
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,復元
@@ -2969,7 +2976,11 @@ Feature.Build.Message.FilesTrunatedSingular,1つのファイルを追加しま�
 Feature.Build.Message.FilesTruncated,{count}個のファイルを追加しました。残りのファイルは次のメッセージで追加してください。
 Feature.Build.Message.FinishedTitle,{TITLE}が完了しました
 Feature.Build.Message.FriendsLoadFailed,友達を読み込めませんでした。もう一度お試しください。
+Feature.Build.Message.FtuxHintArtStyle,どのような見た目にしますか？
+Feature.Build.Message.FtuxHintCoreLoop,プレイヤーは何をしますか？
+Feature.Build.Message.FtuxHintGenre,どのようなゲームを作りたいですか？
 Feature.Build.Message.FtuxHintSend,詳細を追加するか、準備ができたら送信してください。
+Feature.Build.Message.FtuxHintWorld,舞台はどこですか？
 Feature.Build.Message.GameNotCreated,ゲームは作成されませんでした。もう一度お試しください。
 Feature.Build.Message.GamePublishFailed,ゲームを公開できませんでした。もう一度お試しください。
 Feature.Build.Message.GameShared,ゲームをシェアしました
@@ -3902,6 +3913,7 @@ Feature.FlyoutSidePanel.Description.SwitchAccountsHere,こちらでアカウン�
 Feature.FlyoutSidePanel.Label.TooltipBody,プロフィール、コンテンツ、設定が新しい場所に移動しました。
 Feature.FlyoutSidePanel.Label.TooltipTitle,<b>{itemName}</b>は移動しました
 Feature.FlyoutSidePanel.Title.AccountSwitcherMoved,アカウント切り替えボタンが移動しました
+Feature.ForcePasswordlessLogin.ForcePasswordlessLogin.EmailOtp,メールアドレスによるコード
 Feature.Friends.Action.AcceptFriend,
 Feature.Friends.Action.AccountDeleted,アカウントが削除されました
 Feature.Friends.Action.Add,
@@ -3975,7 +3987,6 @@ Feature.Friends.Label.ConnectionRequest,
 Feature.Friends.Label.ContactsCaption,Roblox上で友達同士がお互いを見つけられるように、Robloxはあなたの連絡先を定期的に同期し、対象となるユーザーを保存します。これは、アカウント設定でいつでも変更できます。
 Feature.Friends.Label.FAEEligibleBanner.Body,
 Feature.Friends.Label.FewestInteractions,やりとりが少なかった友達
-Feature.Friends.Label.FindFriendsHintBody,すでに知っている友達とつながったり、新しい友達を見つけたりしましょう。
 Feature.Friends.Label.Followed,フォロー中
 Feature.Friends.Label.Follower,フォロワー
 Feature.Friends.Label.Followers,
@@ -4081,6 +4092,8 @@ Feature.FriendsActivityFeed.Timestamp.OneHourAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneMinuteAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneWeekAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.WeeksAbbreviatedPlural,
+Feature.FriendsCalling.Label.SomethingWentWrong,
+Feature.FriendsCalling.Label.YourCallEnded,通話が終了しました
 Feature.FriendsMenu.Label.SelectedFriendsCount,選択済みの友達（ {numerator}/{denominator} ）
 Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,選択済みの友達（{selectedCount}人）
 Feature.GameBadges.Label.Experience,
@@ -4261,6 +4274,7 @@ Feature.Groups.Heading.MyGroups,マイコミュニティ
 Feature.Groups.Heading.Primary,メイン
 Feature.Groups.Heading.Rank,ランク
 Feature.Groups.Heading.RemovePrimaryGroup,
+Feature.Groups.Heading.Roles,役割
 Feature.Groups.Heading.SocialLinksNew,SNSリンク
 Feature.Groups.Heading.SocialMedia,ソーシャルメディア
 Feature.Groups.Heading.VerificationRequired,アカウント認証が必要です
@@ -4325,6 +4339,7 @@ Feature.Groups.Modal.ContentTextMedium,"このコミュニティに参加する�
     - [電話番号を追加] と [メールアドレスを追加]
     - [年齢を確認]
 3. 認証（確認）プロセスを完了してください"
+Feature.Groups.NetworkError,
 Feature.Groups.Notification.FailedToFollow,プロフィールをフォローできませんでした。後でもう一度お試しください。
 Feature.Groups.Notification.FailedToJoin,コミュニティに参加できませんでした。後でもう一度お試しください。
 Feature.Groups.Notification.FailedToLoad,コミュニティを読み込めませんでした。後でもう一度お試しください。
@@ -5290,6 +5305,7 @@ Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,{username}さん
 Feature.PrivateServers.Description.AnyFriendCanJoin,友達なら誰でも、招待なしでいつでも参加できます。サーバー設定の「友達の参加を許可」と同じ設定です。
 Feature.PrivateServers.Description.FriendsAllowed,友達リストにいる人は誰でも招待なしで参加できます
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studioは、プライベートサーバーの購入には対応していません。
+Feature.PrivateServers.Description.PurchaseRenewalTerms,「{ctaText}」をクリックすると、{linkStart}利用規約{linkEnd}に同意したものとみなされます。毎月自動的に料金が課金され、いつでもキャンセルできます。
 Feature.PrivateServers.Description.VipServersNotSupported,このゲームはプライベートサーバーに対応していません。
 Feature.PrivateServers.Heading.ConfigurePrivateServer,プライベートサーバーの設定
 Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,{player}さんをプライベートサーバーに追加しますか？
@@ -5378,6 +5394,10 @@ Feature.Profile.Label.AgedUpDisplayNameModalCaption,"名前は7日に1回しか�
 "
 Feature.Profile.Label.AgedUpDisplayNameTooShort,
 Feature.Profile.Label.Cancel,
+Feature.Profile.Label.CommunityFollowerCountPlural,フォロワー{count}人
+Feature.Profile.Label.CommunityFollowerCountSingular,
+Feature.Profile.Label.CommunityMemberCountPlural,メンバー{count}人
+Feature.Profile.Label.CommunityMemberCountSingular,
 Feature.Profile.Label.CustomName,カスタム名
 Feature.Profile.Label.CustomizeName,名前をカスタマイズ
 Feature.Profile.Label.CustomizeNamePlaceholder,
@@ -5651,7 +5671,7 @@ Feature.Schools.Heading.EnterUniversityEmail,
 Feature.Schools.Heading.InviteYourClassmates,クラスメートを招待する
 Feature.Schools.Heading.InviteYourFriends,友達を招待する
 Feature.Schools.Heading.JoinClassmates,
-Feature.Schools.Heading.MembersWithCount,メンバー{count}人
+Feature.Schools.Heading.MembersWithCount,
 Feature.Schools.Heading.RemoveYourSchool,
 Feature.Schools.Heading.SchoolIsLive,あなたの学校が公開されました
 Feature.Schools.Heading.SchoolUnavailable,あなたの学校は利用できません
@@ -5768,7 +5788,6 @@ Feature.SocialShare.Label.InviterNotHereError,ここには招待者がいませ�
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,また後でお試しください。
 Feature.SocialShare.ShareWithPeopleYouKnow,知り合いと共有する
-Feature.SocialTab.Label.AddFriendHintBody,友達とロブロックスを楽しみましょう！
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,コミュニティを作って活用
 Feature.SocialTab.Label.Groups,

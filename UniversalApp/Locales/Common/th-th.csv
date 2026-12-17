@@ -307,6 +307,7 @@ Authentication.Login.Action.Leave,ออก
 Authentication.Login.Action.LogInEmailOneTimeCode,ส่งรหัสแบบใช้ครั้งเดียวให้ฉันทางอีเมล
 Authentication.Login.Action.NeedHelp,ต้องการความช่วยเหลือใช่หรือไม่?
 Authentication.Login.Action.Next,
+Authentication.Login.Action.Passkey,พาสคีย์
 Authentication.Login.Action.QQLogin,ลงชื่อเข้าใช้ด้วย QQ
 Authentication.Login.Action.QrCode,รหัส QR
 Authentication.Login.Action.QuickSignIn,
@@ -319,6 +320,7 @@ Authentication.Login.Action.SignInSentenceCase,
 Authentication.Login.Action.SignInWithQrCode,
 Authentication.Login.Action.UsePasskey,ใช้พาสคีย์
 Authentication.Login.Action.UsernameAndPassword,ชื่อผู้ใช้และรหัสผ่าน
+Authentication.Login.Action.ViewMoreOptions,ดูตัวเลือกอื่นๆ
 Authentication.Login.Action.WeChatLogin,ลงชื่อเข้าใช้ด้วย WeChat
 Authentication.Login.Button.CloseAndSwitchPlatformAccount,ออกจาก Roblox เพื่อสลับไปใช้บัญชี {platformAccountName}
 Authentication.Login.Button.UseDifferentRobloxAccount,ใช้บัญชี Roblox บัญชีอื่น
@@ -337,6 +339,7 @@ Authentication.Login.Description.PasskeyMobileOnly,ใช้พาสคีย�
 Authentication.Login.Description.SigningInWith,กำลังลงชื่อเข้าใช้ด้วย <b>{identifier}</b>
 Authentication.Login.Description.SsoLinkMultiple,เราพบบัญชี Roblox หลายบัญชีที่ใช้อีเมลนี้ เลือกบัญชีที่ต้องการเชื่อมโยงกับ {provider} เพื่อลงชื่อเข้าใช้ได้เร็วขึ้น หรือสร้างบัญชีใหม่
 Authentication.Login.Description.SsoLinkSingle,เราพบบัญชี Roblox ที่ใช้อีเมลนี้ เชื่อมโยงบัญชีกับ {provider} เพื่อลงชื่อเข้าใช้ได้เร็วขึ้น หรือสร้างบัญชีใหม่
+Authentication.Login.Description.SwitchXboxAccountClearsInfo,หากสลับบัญชี เราจะล้างข้อมูลที่คุณกรอกไว้
 Authentication.Login.Description.UsernameHandle,@<b>{username}</b>
 Authentication.Login.Description.VerificationCodeSentTo,หากมีบัญชี Roblox คุณจะได้รับรหัสการตรวจสอบยืนยันที่ {email}
 Authentication.Login.Error.PasskeyOnlyAccount,บัญชีของคุณตั้งค่าให้ลงชื่อเข้าใช้ด้วยพาสคีย์เท่านั้น ลองลงชื่อเข้าใช้ด้วยพาสคีย์หรือกู้คืนบัญชี
@@ -349,11 +352,13 @@ Authentication.Login.Heading.IncompatibleAccounts,บัญชีที่เข
 Authentication.Login.Heading.Login,
 Authentication.Login.Heading.LoginRoblox,ลงชื่อเข้าใช้ Roblox
 Authentication.Login.Heading.LoginRobloxAccountSwitching,ลงชื่อเข้าใช้บัญชีที่มีอยู่แล้ว
+Authentication.Login.Heading.MoreOptionsToSignIn,ตัวเลือกอื่นๆ ในการลงชื่อเข้าใช้
 Authentication.Login.Heading.NewAppAvailable,ดาวน์โหลดแอป Roblox เวอร์ชันใหม่
 Authentication.Login.Heading.SignIn,
 Authentication.Login.Heading.SignInAnotherWay,ลงชื่อเข้าใช้ด้วยวิธีอื่น
 Authentication.Login.Heading.SignInToRoblox,
 Authentication.Login.Heading.SignInWithRoblox,ลงชื่อเข้าใช้ด้วย Roblox
+Authentication.Login.Heading.SwitchXboxAccount,สลับบัญชี Xbox ใช่ไหม?
 Authentication.Login.Label.AccountSelectorTitle,เลือกบัญชีเพื่อลงชื่อเข้าใช้
 Authentication.Login.Label.AgedUpUsername,"เพิ่ม ""@ชื่อผู้ใช้"" ที่ไม่ซ้ำใคร"
 Authentication.Login.Label.ConnectionError.RetryDisabled,"ขออภัย เกิดปัญหาในการติดต่อกับเซิร์ฟเวอร์ของเรา
@@ -2401,6 +2406,7 @@ Feature.Avatar.Title.SelectSet,เลือกเซ็ต
 Feature.Avatar.Title.SingleDeleteOutfit,"ลบ ""{outfitName}"" ใช่ไหม?"
 Feature.Avatar.Title.TrendingItemWidget,ไอเท็มที่กำลังนิยม
 Feature.Avatar.Title.TrendingLooksWidget,สไตล์ที่กำลังนิยม
+Feature.Avatar.Title.TrendingSearchWidget,บรรยากาศประจำสัปดาห์นี้
 Feature.Avatar.Title.UnsavedChanges,การเปลี่ยนแปลงที่ยังไม่ได้บันทึก
 Feature.Avatar.Title.UpdateMakeupLook,อัปเดตลุคนี้ใช่ไหม?
 Feature.Avatar.Title.YourTryOns,ไอเท็มที่คุณลองสวม
@@ -2489,6 +2495,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,เผยแพร่เวอร์ชันล่าสุด
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,รีสตาร์ท
 Feature.Build.Action.QueueSendNow,ส่งเลย
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,กู้คืน
@@ -2952,7 +2959,11 @@ Feature.Build.Message.FilesTrunatedSingular,เราเพิ่มไว้แ
 Feature.Build.Message.FilesTruncated,เราเพิ่มไว้แล้ว {count} ไฟล์ โปรดเพิ่มไฟล์ที่เหลือในข้อความถัดไป
 Feature.Build.Message.FinishedTitle,{TITLE}เสร็จแล้ว
 Feature.Build.Message.FriendsLoadFailed,ไม่สามารถโหลดเพื่อนได้ โปรดลองอีกครั้ง
+Feature.Build.Message.FtuxHintArtStyle,สไตล์ภาพของเกมควรเป็นอย่างไร?
+Feature.Build.Message.FtuxHintCoreLoop,ผู้เล่นจะได้ทำอะไรบ้าง?
+Feature.Build.Message.FtuxHintGenre,คุณต้องการสร้างสรรค์เกมประเภทไหน?
 Feature.Build.Message.FtuxHintSend,เพิ่มรายละเอียดอีก หรือพร้อมเมื่อไรก็ส่งได้เลย
+Feature.Build.Message.FtuxHintWorld,เกมนี้จะมีฉากอยู่ที่ไหน?
 Feature.Build.Message.GameNotCreated,สร้างเกมของคุณไม่สำเร็จ โปรดลองอีกครั้ง
 Feature.Build.Message.GamePublishFailed,ไม่สามารถเผยแพร่เกมของคุณได้ โปรดลองอีกครั้ง
 Feature.Build.Message.GameShared,แชร์เกมแล้ว
@@ -3885,6 +3896,7 @@ Feature.FlyoutSidePanel.Description.SwitchAccountsHere,จากนี้คุ�
 Feature.FlyoutSidePanel.Label.TooltipBody,โปรไฟล์ เนื้อหา และการตั้งค่าของคุณได้ย้ายไปที่ใหม่แล้ว
 Feature.FlyoutSidePanel.Label.TooltipTitle,<b>{itemName}</b>ย้ายไปแล้ว
 Feature.FlyoutSidePanel.Title.AccountSwitcherMoved,มีการย้ายตัวสลับบัญชี
+Feature.ForcePasswordlessLogin.ForcePasswordlessLogin.EmailOtp,รหัสทางอีเมล
 Feature.Friends.Action.AcceptFriend,
 Feature.Friends.Action.AccountDeleted,ลบบัญชีแล้ว
 Feature.Friends.Action.Add,
@@ -3958,7 +3970,6 @@ Feature.Friends.Label.ConnectionRequest,ขอเป็นเพื่อน
 Feature.Friends.Label.ContactsCaption,เพื่อช่วยให้คุณและเพื่อนของคุณสามารถหากันเจอบน Roblox ได้ Roblox จะซิงค์รายชื่อผู้ติดต่อของคุณอย่างสม่ำเสมอ และหากพบผู้ติดต่อของคุณที่ตรงกับผู้ใช้ Roblox ก็จะทำการจัดเก็บไว้ คุณสามารถเปลี่ยนการตั้งค่านี้ได้ทุกเมื่อในการตั้งค่าบัญชี
 Feature.Friends.Label.FAEEligibleBanner.Body,
 Feature.Friends.Label.FewestInteractions,มีการโต้ตอบน้อยที่สุด
-Feature.Friends.Label.FindFriendsHintBody,เชื่อมต่อกับเพื่อนที่คุณรู้จักอยู่แล้วหรือหาเพื่อนใหม่ๆ
 Feature.Friends.Label.Followed,ติดตามแล้ว
 Feature.Friends.Label.Follower,ผู้ติดตาม
 Feature.Friends.Label.Followers,
@@ -4064,6 +4075,8 @@ Feature.FriendsActivityFeed.Timestamp.OneHourAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneMinuteAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneWeekAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.WeeksAbbreviatedPlural,
+Feature.FriendsCalling.Label.SomethingWentWrong,
+Feature.FriendsCalling.Label.YourCallEnded,การโทรสิ้นสุดแล้ว
 Feature.FriendsMenu.Label.SelectedFriendsCount,เลือกเพื่อนแล้ว {numerator} จาก {denominator} คน
 Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,เลือกเพื่อนแล้ว {selectedCount} คน
 Feature.GameBadges.Label.Experience,
@@ -4244,6 +4257,7 @@ Feature.Groups.Heading.MyGroups,ชุมชนของฉัน
 Feature.Groups.Heading.Primary,กลุ่มหลัก
 Feature.Groups.Heading.Rank,สถานะ
 Feature.Groups.Heading.RemovePrimaryGroup,
+Feature.Groups.Heading.Roles,หน้าที่
 Feature.Groups.Heading.SocialLinksNew,ลิงก์โซเชียล
 Feature.Groups.Heading.SocialMedia,โซเชียลมีเดีย
 Feature.Groups.Heading.VerificationRequired,ต้องตรวจสอบยืนยันบัญชี
@@ -4308,6 +4322,7 @@ Feature.Groups.Modal.ContentTextMedium,"ตรวจสอบยืนยัน�
     - เพิ่มหมายเลขโทรศัพท์และอีเมล
     - ตรวจสอบยืนยันตัวตน
 3. ดำเนินการตามขั้นตอนตรวจสอบยืนยันให้เสร็จสิ้น"
+Feature.Groups.NetworkError,
 Feature.Groups.Notification.FailedToFollow,ติดตามโปรไฟล์ไม่สำเร็จ โปรดลองอีกครั้งในภายหลัง
 Feature.Groups.Notification.FailedToJoin,เข้าร่วมชุมชนไม่สำเร็จ โปรดลองอีกครั้งในภายหลัง
 Feature.Groups.Notification.FailedToLoad,โหลดชุมชนไม่สำเร็จ โปรดลองอีกครั้งในภายหลัง
@@ -5275,6 +5290,7 @@ Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,{username} ย�
 Feature.PrivateServers.Description.AnyFriendCanJoin,"เพื่อนทุกคนเข้าร่วมได้ทุกเมื่อโดยไม่ต้องมีคำเชิญ เช่นเดียวกับการเปิด ""อนุญาตให้เพื่อนเข้าร่วม"" ในการตั้งค่าเซิร์ฟเวอร์"
 Feature.PrivateServers.Description.FriendsAllowed,ทุกคนในรายชื่อเพื่อนของคุณสามารถเข้าร่วมได้โดยไม่ต้องมีคำเชิญ
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studio ไม่รองรับการซื้อเซิร์ฟเวอร์ส่วนตัว
+Feature.PrivateServers.Description.PurchaseRenewalTerms,"การคลิก ""{ctaText}"" จะถือว่าคุณยอมรับ{linkStart}ข้อกำหนดการใช้งาน{linkEnd} จะมีการเรียกเก็บเงินจากคุณโดยอัตโนมัติทุกเดือน ซึ่งยกเลิกได้ทุกเมื่อ"
 Feature.PrivateServers.Description.VipServersNotSupported,เกมนี้ไม่รองรับเซิร์ฟเวอร์ส่วนตัว
 Feature.PrivateServers.Heading.ConfigurePrivateServer,กำหนดค่าเซิร์ฟเวอร์ส่วนตัว
 Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,เพิ่ม {player} ในเซิร์ฟเวอร์ส่วนตัวของคุณไหม?
@@ -5363,6 +5379,10 @@ Feature.Profile.Label.AgedUpDisplayNameModalCaption,"คุณสามารถ
 "
 Feature.Profile.Label.AgedUpDisplayNameTooShort,
 Feature.Profile.Label.Cancel,
+Feature.Profile.Label.CommunityFollowerCountPlural,ผู้ติดตาม {count} ราย
+Feature.Profile.Label.CommunityFollowerCountSingular,
+Feature.Profile.Label.CommunityMemberCountPlural,สมาชิก {count} ราย
+Feature.Profile.Label.CommunityMemberCountSingular,
 Feature.Profile.Label.CustomName,ชื่อที่กำหนดเอง
 Feature.Profile.Label.CustomizeName,กำหนดชื่อด้วยตัวเอง
 Feature.Profile.Label.CustomizeNamePlaceholder,
@@ -5636,7 +5656,7 @@ Feature.Schools.Heading.EnterUniversityEmail,
 Feature.Schools.Heading.InviteYourClassmates,เชิญเพื่อนร่วมชั้น
 Feature.Schools.Heading.InviteYourFriends,เชิญเพื่อนของคุณ
 Feature.Schools.Heading.JoinClassmates,
-Feature.Schools.Heading.MembersWithCount,สมาชิก {count} ราย
+Feature.Schools.Heading.MembersWithCount,
 Feature.Schools.Heading.RemoveYourSchool,ลบโรงเรียนของคุณ
 Feature.Schools.Heading.SchoolIsLive,โรงเรียนของคุณเปิดแล้ว
 Feature.Schools.Heading.SchoolUnavailable,โรงเรียนของคุณไม่พร้อมใช้งาน
@@ -5753,7 +5773,6 @@ Feature.SocialShare.Label.InviterNotHereError,ผู้เชิญไม่อ�
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,
 Feature.SocialShare.ShareWithPeopleYouKnow,แชร์กับคนที่คุณรู้จัก
-Feature.SocialTab.Label.AddFriendHintBody,เพื่อนทำให้ Roblox สนุกยิ่งขึ้น!
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,สร้างและสำรวจชุมชน
 Feature.SocialTab.Label.Groups,
@@ -6286,7 +6305,7 @@ InGame.CommonUI.Button.Retry,
 InGame.CommonUI.Label.FAQWebviewTitle,คำถามที่พบบ่อยเกี่ยวกับเสียง
 InGame.ConnectionError.Action.JoinNewServer,เข้าร่วมเซิร์ฟเวอร์ใหม่
 InGame.ConnectionError.Action.JoinTheLine,เข้าคิว
-InGame.ConnectionError.Action.Restart,รีสตาร์ท
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Description.DontWantToWait,ไม่ต้องการรอใช่ไหม?
 InGame.ConnectionError.Description.FriendsServerIsFullJoiningNewServer,เซิร์ฟเวอร์ของเพื่อนคุณเต็มแล้ว กำลังเข้าร่วมเซิร์ฟเวอร์ใหม่
 InGame.ConnectionError.Description.FriendsServerIsFullWaitingToJoin,เซิร์ฟเวอร์ของเพื่อนเต็มแล้ว กำลังรอเข้าร่วม

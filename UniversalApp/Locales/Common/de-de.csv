@@ -324,6 +324,7 @@ Authentication.Login.Action.Leave,Verlassen
 Authentication.Login.Action.LogInEmailOneTimeCode,Einmaligen Code per E-Mail senden
 Authentication.Login.Action.NeedHelp,Brauchst du Hilfe?
 Authentication.Login.Action.Next,
+Authentication.Login.Action.Passkey,Passkey
 Authentication.Login.Action.QQLogin,QQ-Anmeldung
 Authentication.Login.Action.QrCode,QR-Code
 Authentication.Login.Action.QuickSignIn,
@@ -336,6 +337,7 @@ Authentication.Login.Action.SignInSentenceCase,
 Authentication.Login.Action.SignInWithQrCode,
 Authentication.Login.Action.UsePasskey,Passkey nutzen
 Authentication.Login.Action.UsernameAndPassword,Benutzername und Passwort
+Authentication.Login.Action.ViewMoreOptions,Weitere Optionen anzeigen
 Authentication.Login.Action.WeChatLogin,WeChat-Anmeldung
 Authentication.Login.Button.CloseAndSwitchPlatformAccount,"Roblox verlassen, um dich bei einem anderen {platformAccountName}-Konto anzumelden"
 Authentication.Login.Button.UseDifferentRobloxAccount,Ein anderes Roblox-Konto verwenden
@@ -354,6 +356,7 @@ Authentication.Login.Description.PasskeyMobileOnly,"Passkeys sind nur auf Mobilg
 Authentication.Login.Description.SigningInWith,Mit <b>{identifier}</b> anmelden
 Authentication.Login.Description.SsoLinkMultiple,"Wir haben mehrere Roblox-Konten gefunden, die diese E-Mail-Adresse verwenden. Wähle eines aus, um es mit {provider} zu verknüpfen, damit du dich schneller anmelden kannst, oder erstelle ein neues Konto."
 Authentication.Login.Description.SsoLinkSingle,"Wir haben ein Roblox-Konto gefunden, das diese E-Mail-Adresse verwendet. Verknüpfe es mit {provider}, um dich schneller anzumelden, oder erstelle ein neues Konto."
+Authentication.Login.Description.SwitchXboxAccountClearsInfo,"Wenn du das Konto wechselst, löschen wir die von dir bereits eingegebenen Informationen."
 Authentication.Login.Description.UsernameHandle,@<b>{username}</b>
 Authentication.Login.Description.VerificationCodeSentTo,"Wenn das Roblox-Konto existiert, erhältst du einen Verifizierungscode an {email}"
 Authentication.Login.Error.PasskeyOnlyAccount,"Für dein Konto ist nur ein Passkey für die Anmeldung eingerichtet. Versuche, dich mit deinem Passkey anzumelden, oder stelle dein Konto wieder her."
@@ -366,11 +369,13 @@ Authentication.Login.Heading.IncompatibleAccounts,Konten nicht kompatibel
 Authentication.Login.Heading.Login,
 Authentication.Login.Heading.LoginRoblox,Bei Roblox anmelden
 Authentication.Login.Heading.LoginRobloxAccountSwitching,Bei vorhandenem Konto anmelden
+Authentication.Login.Heading.MoreOptionsToSignIn,Weitere Anmeldeoptionen
 Authentication.Login.Heading.NewAppAvailable,Neue Roblox-App herunterladen
 Authentication.Login.Heading.SignIn,
 Authentication.Login.Heading.SignInAnotherWay,Auf andere Weise anmelden
 Authentication.Login.Heading.SignInToRoblox,
 Authentication.Login.Heading.SignInWithRoblox,Mit Roblox anmelden
+Authentication.Login.Heading.SwitchXboxAccount,Xbox-Konto wechseln?
 Authentication.Login.Label.AccountSelectorTitle,Wähle Konto zum Anmelden
 Authentication.Login.Label.AgedUpUsername,Füge einen eindeutigen @Benutzernamen hinzu
 Authentication.Login.Label.ConnectionError.RetryDisabled,"Sorry, es gab ein Problem mit der Verbindung zu den Servern.
@@ -401,7 +406,7 @@ Authentication.Login.Label.ForgotYourPassword,
 Authentication.Login.Label.GetOneTimeCode,Einmaligen Code erhalten
 Authentication.Login.Label.LearnMore,Mehr erfahren
 Authentication.Login.Label.LinkAccountWarning,"Dein Roblox-Konto wird mit deinem Konto auf {platform} verknüpft und du wirst beim nächsten Mal automatisch eingeloggt! Du kannst die Verknüpfung jederzeit in den Einstellungen aufheben. Es kann eine Wartezeit geben, bevor die Verknüpfung mit einem neuen Konto möglich ist."
-Authentication.Login.Label.OtherSignInOptions,Weitere Anmeldeoptionen
+Authentication.Login.Label.OtherSignInOptions,
 Authentication.Login.Label.PasskeyIncompatible,Passkey nicht kompatibel
 Authentication.Login.Label.Password,Passwort
 Authentication.Login.Label.Phone,
@@ -2408,6 +2413,7 @@ Feature.Avatar.Title.SelectSet,Set auswählen
 Feature.Avatar.Title.SingleDeleteOutfit,Möchtest du „{outfitName}“ löschen?
 Feature.Avatar.Title.TrendingItemWidget,Populäre Artikel
 Feature.Avatar.Title.TrendingLooksWidget,Beliebte Styles
+Feature.Avatar.Title.TrendingSearchWidget,Die Vibes dieser Woche
 Feature.Avatar.Title.UnsavedChanges,Ungespeicherte Änderungen
 Feature.Avatar.Title.UpdateMakeupLook,Möchtest du diesen Look aktualisieren?
 Feature.Avatar.Title.YourTryOns,Deine Try-Ons
@@ -2496,6 +2502,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Neueste Version veröffentlichen
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,Neu starten
 Feature.Build.Action.QueueSendNow,Jetzt senden
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,Wiederherstellen
@@ -2959,7 +2966,11 @@ Feature.Build.Message.FilesTrunatedSingular,Wir haben 1 Datei hinzugefügt. Fü
 Feature.Build.Message.FilesTruncated,Wir haben {count} Dateien hinzugefügt. Füge die restlichen in deiner nächsten Nachricht hinzu.
 Feature.Build.Message.FinishedTitle,{TITLE} abgeschlossen
 Feature.Build.Message.FriendsLoadFailed,Freunde konnten nicht geladen werden. Bitte versuche es erneut.
+Feature.Build.Message.FtuxHintArtStyle,Wie soll es aussehen?
+Feature.Build.Message.FtuxHintCoreLoop,Was sollen die Spieler im Spiel tun?
+Feature.Build.Message.FtuxHintGenre,Welche Art von Spiel möchtest du erstellen?
 Feature.Build.Message.FtuxHintSend,"Füge weitere Details hinzu oder sende deine Idee ab, wenn du bereit bist."
+Feature.Build.Message.FtuxHintWorld,Wo soll das Spiel stattfinden?
 Feature.Build.Message.GameNotCreated,Dein Spiel wurde nicht erstellt. Bitte versuche es erneut.
 Feature.Build.Message.GamePublishFailed,Dein Spiel konnten nicht veröffentlicht werden. Bitte versuche es erneut.
 Feature.Build.Message.GameShared,Spiel wurde geteilt
@@ -3892,6 +3903,7 @@ Feature.FlyoutSidePanel.Description.SwitchAccountsHere,Du kannst jetzt hier zwis
 Feature.FlyoutSidePanel.Label.TooltipBody,"Dein Profil, deine Inhalte und deine Einstellungen wurden an einen neuen Ort verschoben."
 Feature.FlyoutSidePanel.Label.TooltipTitle,<b>{itemName}</b> wurde verschoben
 Feature.FlyoutSidePanel.Title.AccountSwitcherMoved,Kontowechsler verschoben
+Feature.ForcePasswordlessLogin.ForcePasswordlessLogin.EmailOtp,
 Feature.Friends.Action.AcceptFriend,
 Feature.Friends.Action.AccountDeleted,Konto gelöscht
 Feature.Friends.Action.Add,
@@ -3965,7 +3977,6 @@ Feature.Friends.Label.ConnectionRequest,Freundschaftsanfrage
 Feature.Friends.Label.ContactsCaption,"Um dir und deinen Freunden zu helfen, euch gegenseitig auf Roblox zu finden, wird Roblox deine Kontakte regelmäßig synchronisieren und Benutzer speichern, mit denen es Übereinstimmungen gibt. Du kannst dies jederzeit in den Kontoeinstellungen ändern."
 Feature.Friends.Label.FAEEligibleBanner.Body,
 Feature.Friends.Label.FewestInteractions,Wenigste Interaktionen
-Feature.Friends.Label.FindFriendsHintBody,"Verbinde dich mit Freunden, die du bereits kennst, oder schließe neue Freundschaften."
 Feature.Friends.Label.Followed,Gefolgt
 Feature.Friends.Label.Follower,Follower
 Feature.Friends.Label.Followers,
@@ -4071,6 +4082,8 @@ Feature.FriendsActivityFeed.Timestamp.OneHourAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneMinuteAbbreviated,1 Min.
 Feature.FriendsActivityFeed.Timestamp.OneWeekAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.WeeksAbbreviatedPlural,
+Feature.FriendsCalling.Label.SomethingWentWrong,
+Feature.FriendsCalling.Label.YourCallEnded,Dein Anruf wurde beendet
 Feature.FriendsMenu.Label.SelectedFriendsCount,{numerator}/{denominator} Freunde ausgewählt
 Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,{selectedCount} Freunde ausgewählt
 Feature.GameBadges.Label.Experience,
@@ -4251,6 +4264,7 @@ Feature.Groups.Heading.MyGroups,Meine Communitys
 Feature.Groups.Heading.Primary,Hauptgruppe
 Feature.Groups.Heading.Rank,Rang
 Feature.Groups.Heading.RemovePrimaryGroup,Hauptcommunity entfernen
+Feature.Groups.Heading.Roles,Rollen
 Feature.Groups.Heading.SocialLinksNew,Links zu sozialen Netzwerken
 Feature.Groups.Heading.SocialMedia,Soziale Medien
 Feature.Groups.Heading.VerificationRequired,Kontoverifizierung erforderlich
@@ -4315,6 +4329,7 @@ Feature.Groups.Modal.ContentTextMedium,"Verifiziere dein Konto, um dieser Commun
     – Telefonnummer hinzufügen UND E-Mail-Adresse hinzufügen,
     – Identität verifizieren
 3. Schließe den Verifizierungsvorgang ab"
+Feature.Groups.NetworkError,Etwas ist schiefgelaufen. Bitte versuche es später erneut
 Feature.Groups.Notification.FailedToFollow,Du kannst dem Profil im Moment nicht folgen. Bitte versuche es später erneut.
 Feature.Groups.Notification.FailedToJoin,Beitritt zur Community fehlgeschlagen. Bitte versuche es später erneut.
 Feature.Groups.Notification.FailedToLoad,Community konnte nicht geladen werden. Bitte versuche es später erneut.
@@ -5282,6 +5297,7 @@ Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} steh
 Feature.PrivateServers.Description.AnyFriendCanJoin,Alle Freunde können jederzeit ohne Einladung mitmachen. Dies funktioniert genauso wie die Option “Freunde erlaubt” in deinen Servereinstellungen.
 Feature.PrivateServers.Description.FriendsAllowed,Jede Person auf deiner Freundschaftsliste kann ohne Einladung mitmachen
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Käufe von privaten Servern werden in Studio nicht unterstützt.
+Feature.PrivateServers.Description.PurchaseRenewalTerms,"Indem du auf ""{ctaText}"" klickst, stimmst du den {linkStart}Nutzungsbedingungen{linkEnd} zu. Dir wird jeden Monat automatisch eine Gebühr berechnet und du kannst jederzeit kündigen."
 Feature.PrivateServers.Description.VipServersNotSupported,Dieses Spiel unterstützt keine privaten Server.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Privaten Server konfigurieren
 Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,Möchtest du {player} zu deinem privaten Server hinzufügen?
@@ -5368,6 +5384,10 @@ Feature.Profile.Label.AgedUpDisplayNameFriendsCaption,"Dies ist der primäre öf
 Feature.Profile.Label.AgedUpDisplayNameModalCaption,Dein Name kann nur alle 7 Tage geändert werden.
 Feature.Profile.Label.AgedUpDisplayNameTooShort,Name muss mindestens 3 Zeichen lang sein.
 Feature.Profile.Label.Cancel,
+Feature.Profile.Label.CommunityFollowerCountPlural,{count} Follower
+Feature.Profile.Label.CommunityFollowerCountSingular,
+Feature.Profile.Label.CommunityMemberCountPlural,{count} Mitglieder
+Feature.Profile.Label.CommunityMemberCountSingular,{count} Mitglied
 Feature.Profile.Label.CustomName,Benutzerdefinierter Name
 Feature.Profile.Label.CustomizeName,Namen anpassen
 Feature.Profile.Label.CustomizeNamePlaceholder,
@@ -5640,7 +5660,7 @@ Feature.Schools.Heading.EnterUniversityEmail,Gib deine Universitäts-E-Mail-Adre
 Feature.Schools.Heading.InviteYourClassmates,Lade deine Mitschüler ein
 Feature.Schools.Heading.InviteYourFriends,Lade deine Freunde ein
 Feature.Schools.Heading.JoinClassmates,
-Feature.Schools.Heading.MembersWithCount,{count} Mitglieder
+Feature.Schools.Heading.MembersWithCount,
 Feature.Schools.Heading.RemoveYourSchool,Deine Schule entfernen
 Feature.Schools.Heading.SchoolIsLive,Deine Schule ist jetzt geöffnet
 Feature.Schools.Heading.SchoolUnavailable,Deine Schule ist nicht verfügbar
@@ -5755,7 +5775,6 @@ Feature.SocialShare.Label.InviterNotHereError,Einlader nicht hier
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,Versuche es später erneut.
 Feature.SocialShare.ShareWithPeopleYouKnow,"Mit Leuten teilen, die du kennst"
-Feature.SocialTab.Label.AddFriendHintBody,Mit Freunden macht Roblox extra Spaß!
 Feature.SocialTab.Label.Connect,Verbinden
 Feature.SocialTab.Label.CreateAndExploreGroups,Erstelle und entdecke Communitys
 Feature.SocialTab.Label.Groups,
@@ -6288,7 +6307,7 @@ InGame.CommonUI.Button.Retry,
 InGame.CommonUI.Label.FAQWebviewTitle,Sprach-FAQ
 InGame.ConnectionError.Action.JoinNewServer,Neuem Server beitreten
 InGame.ConnectionError.Action.JoinTheLine,Warteschlange beitreten
-InGame.ConnectionError.Action.Restart,Neu starten
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Description.DontWantToWait,Du möchtest nicht warten?
 InGame.ConnectionError.Description.FriendsServerIsFullJoiningNewServer,Der Server deines Freundes ist voll. Beitritt zu einem neuen Server.
 InGame.ConnectionError.Description.FriendsServerIsFullWaitingToJoin,Der Server deines Freundes ist voll. Warten auf Beitritt.

@@ -325,6 +325,7 @@ Authentication.Login.Action.Leave,Leave
 Authentication.Login.Action.LogInEmailOneTimeCode,Email Me a One-Time Code
 Authentication.Login.Action.NeedHelp,Need help?
 Authentication.Login.Action.Next,
+Authentication.Login.Action.Passkey,Passkey
 Authentication.Login.Action.QQLogin,QQ Login
 Authentication.Login.Action.QrCode,QR code
 Authentication.Login.Action.QuickSignIn,Quick sign-in
@@ -337,6 +338,7 @@ Authentication.Login.Action.SignInSentenceCase,
 Authentication.Login.Action.SignInWithQrCode,
 Authentication.Login.Action.UsePasskey,Use passkey
 Authentication.Login.Action.UsernameAndPassword,Username & password
+Authentication.Login.Action.ViewMoreOptions,View more options
 Authentication.Login.Action.WeChatLogin,WeChat Login
 Authentication.Login.Button.CloseAndSwitchPlatformAccount,Exit Roblox to switch account for {platformAccountName}
 Authentication.Login.Button.UseDifferentRobloxAccount,Use a different Roblox account
@@ -355,6 +357,7 @@ Authentication.Login.Description.PasskeyMobileOnly,Passkeys are only available o
 Authentication.Login.Description.SigningInWith,Signing in with <b>{identifier}</b>
 Authentication.Login.Description.SsoLinkMultiple,"We found multiple Roblox accounts that use this email. Choose one to link with {provider} so you can sign in faster, or create a new account."
 Authentication.Login.Description.SsoLinkSingle,"We found a Roblox account that uses this email. Link it to {provider} to sign in faster, or create a new account."
+Authentication.Login.Description.SwitchXboxAccountClearsInfo,"If you switch accounts, we'll clear the info you've already entered."
 Authentication.Login.Description.UsernameHandle,@<b>{username}</b>
 Authentication.Login.Description.VerificationCodeSentTo,"If a Roblox account exists, you'll receive a verification code at {email}"
 Authentication.Login.Error.PasskeyOnlyAccount,Your account only has a passkey set up for sign-in. Try signing in with your passkey or recover your account.
@@ -367,11 +370,13 @@ Authentication.Login.Heading.IncompatibleAccounts,Incompatible Accounts
 Authentication.Login.Heading.Login,Login
 Authentication.Login.Heading.LoginRoblox,Login to Roblox
 Authentication.Login.Heading.LoginRobloxAccountSwitching,Login To Existing Account
+Authentication.Login.Heading.MoreOptionsToSignIn,More options to sign in
 Authentication.Login.Heading.NewAppAvailable,Download New Roblox App
 Authentication.Login.Heading.SignIn,
 Authentication.Login.Heading.SignInAnotherWay,Sign in another way
 Authentication.Login.Heading.SignInToRoblox,Sign in to Roblox
 Authentication.Login.Heading.SignInWithRoblox,Sign in with Roblox
+Authentication.Login.Heading.SwitchXboxAccount,Switch Xbox account?
 Authentication.Login.Label.AccountSelectorTitle,Select Account to Log In
 Authentication.Login.Label.AgedUpUsername,Add a unique @username
 Authentication.Login.Label.ConnectionError.RetryDisabled,"Sorry, there was a problem reaching our servers.
@@ -2529,12 +2534,14 @@ Feature.Build.Action.Settings,
 Feature.Build.Action.Share,
 Feature.Build.Action.ShareLink,Share link
 Feature.Build.Action.ShowMore,View more
+Feature.Build.Action.StartCreating,Start creating
 Feature.Build.Action.Stats,Stats
 Feature.Build.Action.Stop,Stop
 Feature.Build.Action.Submit,
 Feature.Build.Action.UpdateRating,Update rating
 Feature.Build.Action.UpdateWithChanges,Update with changes
 Feature.Build.Action.View,
+Feature.Build.Action.ViewBoost,View boost
 Feature.Build.Action.ViewUsage,View usage
 Feature.Build.Analytics.Action.AddFunnelTracking,Add funnel tracking
 Feature.Build.Analytics.AnalyzeChatPrompt,Analyze my {analyzeName} for the past {days} days. Why does this metric matter and how can I improve it?
@@ -2670,6 +2677,7 @@ Feature.Build.Description.PlaytestLatest,You're playtesting your latest version.
 Feature.Build.Description.PlaytestLocked,You can start playtesting after you create your first game.
 Feature.Build.Description.PlaytesterAccess,Invite friends as early testers or change your game's Audience setting to let more people play.
 Feature.Build.Description.PricingRules,Set pricing rules
+Feature.Build.Description.PromoSheetBody,We added extra usage to your account so you can try Build. Make the most of it before it's gone.
 Feature.Build.Description.PromoteGameFree,Get your game in front of more players in one tap.
 Feature.Build.Description.PromoteGamePaid,Create an ad to get your game in front of millions of players.
 Feature.Build.Description.PromoteGameWithAdCampaign,Run a {durationDays}-day ad so more people can find your game.
@@ -2723,6 +2731,7 @@ Feature.Build.Header.MoreSettings,More Settings
 Feature.Build.Header.Overview,
 Feature.Build.Header.PastCampaigns,Past ads
 Feature.Build.Header.UpdateDetails,Update details
+Feature.Build.Heading.PromoSheetTitle,You got a holiday boost!
 Feature.Build.Label.Access,Access
 Feature.Build.Label.AdClicks,Ad clicks
 Feature.Build.Label.AdViews,Ad views
@@ -2814,6 +2823,7 @@ Feature.Build.Label.PriceUnavailable,--
 Feature.Build.Label.Pricing,Pricing
 Feature.Build.Label.PricingOptions,Pricing options
 Feature.Build.Label.Private,Private
+Feature.Build.Label.PromoEndsDate,Ends {date}
 Feature.Build.Label.Public,Public
 Feature.Build.Label.PubliclyUnavailable,Publicly unavailable
 Feature.Build.Label.Published,
@@ -3915,6 +3925,7 @@ Feature.FlyoutSidePanel.Description.SwitchAccountsHere,You can now switch accoun
 Feature.FlyoutSidePanel.Label.TooltipBody,"Your profile, content and settings have moved to a new location."
 Feature.FlyoutSidePanel.Label.TooltipTitle,<b>{itemName}</b> has moved
 Feature.FlyoutSidePanel.Title.AccountSwitcherMoved,Account switcher moved
+Feature.ForcePasswordlessLogin.ForcePasswordlessLogin.EmailOtp,Email code
 Feature.Friends.Action.AcceptFriend,Accept friend
 Feature.Friends.Action.AccountDeleted,Account deleted
 Feature.Friends.Action.Add,
@@ -3988,7 +3999,6 @@ Feature.Friends.Label.ConnectionRequest,Friend request
 Feature.Friends.Label.ContactsCaption,"To help you and your friends find each other on Roblox, Roblox will regularly sync your contacts and store which users you match with. You can change this any time in account settings."
 Feature.Friends.Label.FAEEligibleBanner.Body,
 Feature.Friends.Label.FewestInteractions,Fewest Interactions
-Feature.Friends.Label.FindFriendsHintBody,Connect with friends you already know or discover new ones.
 Feature.Friends.Label.Followed,Followed
 Feature.Friends.Label.Follower,Follower
 Feature.Friends.Label.Followers,Followers
@@ -4094,6 +4104,8 @@ Feature.FriendsActivityFeed.Timestamp.OneHourAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneMinuteAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneWeekAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.WeeksAbbreviatedPlural,
+Feature.FriendsCalling.Label.SomethingWentWrong,
+Feature.FriendsCalling.Label.YourCallEnded,Your call ended
 Feature.FriendsMenu.Label.SelectedFriendsCount,{numerator}/{denominator} friends selected
 Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,{selectedCount} friends selected
 Feature.GameBadges.Label.Experience,
@@ -4274,6 +4286,7 @@ Feature.Groups.Heading.MyGroups,My Communities
 Feature.Groups.Heading.Primary,Primary
 Feature.Groups.Heading.Rank,Rank
 Feature.Groups.Heading.RemovePrimaryGroup,Remove Primary Community
+Feature.Groups.Heading.Roles,Roles
 Feature.Groups.Heading.SocialLinksNew,Social links
 Feature.Groups.Heading.SocialMedia,Social Media
 Feature.Groups.Heading.VerificationRequired,Account Verification Required
@@ -4338,6 +4351,7 @@ Feature.Groups.Modal.ContentTextMedium,"Verify your account to join this communi
     - Add Phone AND Add Email
     - ID Verify
 3. Complete the verification process"
+Feature.Groups.NetworkError,Something went wrong. Please try again later
 Feature.Groups.Notification.FailedToFollow,Failed to follow profile. Please try again later.
 Feature.Groups.Notification.FailedToJoin,Failed to join community. Please try again later.
 Feature.Groups.Notification.FailedToLoad,Failed to load community. Please try again later.
@@ -5311,6 +5325,7 @@ Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} isn'
 Feature.PrivateServers.Description.AnyFriendCanJoin,Any friend can join at any time without an invite. This works the same as Friends allowed in your server settings.
 Feature.PrivateServers.Description.FriendsAllowed,Anyone on your friends list can join without an invite
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Private server purchases are not supported in Studio.
+Feature.PrivateServers.Description.PurchaseRenewalTerms,"By clicking ""{ctaText}"", you agree to the {linkStart}Terms of Use{linkEnd}. You will be automatically charged each month and can cancel at any time."
 Feature.PrivateServers.Description.VipServersNotSupported,This game doesn't support private servers.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Configure Private Server
 Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,Add {player} to your private server?
@@ -5793,7 +5808,6 @@ Feature.SocialShare.Label.InviterNotHereError,Inviter Not Here
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,Try again later.
 Feature.SocialShare.ShareWithPeopleYouKnow,Share with people you know
-Feature.SocialTab.Label.AddFriendHintBody,Friends make Roblox fun!
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,Create and explore communities
 Feature.SocialTab.Label.Groups,
@@ -6018,8 +6032,8 @@ Feature.VerificationUpsell.Action.AddPhone,
 Feature.VerificationUpsell.Action.AddPhoneVoice,Add Phone for Voice Chat
 Feature.VerificationUpsell.Action.ChangeEmail,
 Feature.VerificationUpsell.Action.ChangeNumber,Change Number
-Feature.VerificationUpsell.Action.ChangePhoneNumber,Change Phone Number
-Feature.VerificationUpsell.Action.CodeResent,
+Feature.VerificationUpsell.Action.ChangePhoneNumber,Change phone number
+Feature.VerificationUpsell.Action.CodeResent,Code sent
 Feature.VerificationUpsell.Action.Continue,
 Feature.VerificationUpsell.Action.ContinueLogOut,Continue to log out
 Feature.VerificationUpsell.Action.Edit,
@@ -6032,7 +6046,7 @@ Feature.VerificationUpsell.Action.NotNow,
 Feature.VerificationUpsell.Action.NotNow.2,
 Feature.VerificationUpsell.Action.Ok,
 Feature.VerificationUpsell.Action.PrivacyPolicy,
-Feature.VerificationUpsell.Action.ResendCode,Resend Code
+Feature.VerificationUpsell.Action.ResendCode,
 Feature.VerificationUpsell.Action.ResendConfirmationEmail,Resend email
 Feature.VerificationUpsell.Action.SendConfirmationEmail,Send Confirmation Email
 Feature.VerificationUpsell.Action.TermsOfUse,
@@ -6062,7 +6076,7 @@ Feature.VerificationUpsell.Heading.AddEmail,"First, Verify Your Account"
 Feature.VerificationUpsell.Heading.FinishAccountSetup,Finish Account Setup
 Feature.VerificationUpsell.Heading.PhoneNumberVerified,Phone number verified!
 Feature.VerificationUpsell.Heading.TryVoiceChat,Try Voice Chat
-Feature.VerificationUpsell.Heading.VerificationCode,Verification Code
+Feature.VerificationUpsell.Heading.VerificationCode,
 Feature.VerificationUpsell.Heading.VerifiedSuccessfully.V2,Verified successfully!
 Feature.VerificationUpsell.Heading.VerifyEmail,Check Your Email
 Feature.VerificationUpsell.Heading.VerifyOnLogout,Don't Get Locked Out!
@@ -6078,7 +6092,7 @@ Feature.VerificationUpsell.Label.EnterCode,Enter the code we just sent to {phone
 Feature.VerificationUpsell.Label.PasswordInputPlaceholder,Verify Account Password
 Feature.VerificationUpsell.Label.PhoneNumber,Phone number
 Feature.VerificationUpsell.Label.SixDigitCode,
-Feature.VerificationUpsell.Label.VerifyPhoneNumber,Verify Phone Number
+Feature.VerificationUpsell.Label.VerifyPhoneNumber,Verify phone number
 Feature.VerificationUpsell.Label.Verifying,Verifying
 Feature.VerificationUpsell.Message.Confirmation,We'll text your verification code to {phoneNumber}. SMS fees may apply.
 Feature.VerificationUpsell.Message.ConfirmationEmailNotSent,Confirmation email not sent. Please try again later.

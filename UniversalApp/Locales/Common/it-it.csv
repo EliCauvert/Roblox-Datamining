@@ -308,6 +308,7 @@ Authentication.Login.Action.Leave,Esci
 Authentication.Login.Action.LogInEmailOneTimeCode,Inviami un codice monouso
 Authentication.Login.Action.NeedHelp,Hai bisogno d'aiuto?
 Authentication.Login.Action.Next,
+Authentication.Login.Action.Passkey,Passkey
 Authentication.Login.Action.QQLogin,Accesso a QQ
 Authentication.Login.Action.QrCode,Codice QR
 Authentication.Login.Action.QuickSignIn,
@@ -320,6 +321,7 @@ Authentication.Login.Action.SignInSentenceCase,
 Authentication.Login.Action.SignInWithQrCode,
 Authentication.Login.Action.UsePasskey,Usa Passkey
 Authentication.Login.Action.UsernameAndPassword,Nome utente e password
+Authentication.Login.Action.ViewMoreOptions,Mostra altre opzioni
 Authentication.Login.Action.WeChatLogin,Accesso a WeChat
 Authentication.Login.Button.CloseAndSwitchPlatformAccount,Esci da Roblox per cambiare l'account {platformAccountName}
 Authentication.Login.Button.UseDifferentRobloxAccount,Usa un altro account Roblox
@@ -338,6 +340,7 @@ Authentication.Login.Description.PasskeyMobileOnly,Le passkey sono disponibili s
 Authentication.Login.Description.SigningInWith,Accesso con <b>{identifier}</b>
 Authentication.Login.Description.SsoLinkMultiple,Abbiamo trovato più account Roblox che usano questa email. Scegline uno da collegare a {provider} per accedere più velocemente o crea un nuovo account.
 Authentication.Login.Description.SsoLinkSingle,Abbiamo trovato un account Roblox che utilizza questo indirizzo email. Collegalo a {provider} per accedere più velocemente o crea un nuovo account.
+Authentication.Login.Description.SwitchXboxAccountClearsInfo,"Se cambi account, cancelleremo le informazioni che hai già inserito."
 Authentication.Login.Description.UsernameHandle,@<b>{username}</b>
 Authentication.Login.Description.VerificationCodeSentTo,"Se esiste un account Roblox associato, riceverai un codice di verifica all'indirizzo {email}"
 Authentication.Login.Error.PasskeyOnlyAccount,Il tuo account dispone solo di una passkey configurata per l'accesso. Prova ad accedere con la passkey o ripristina l'account.
@@ -350,11 +353,13 @@ Authentication.Login.Heading.IncompatibleAccounts,Account incompatibili
 Authentication.Login.Heading.Login,Accesso
 Authentication.Login.Heading.LoginRoblox,Accedi a Roblox
 Authentication.Login.Heading.LoginRobloxAccountSwitching,
+Authentication.Login.Heading.MoreOptionsToSignIn,Più opzioni per accedere
 Authentication.Login.Heading.NewAppAvailable,Scarica la nuova app Roblox
 Authentication.Login.Heading.SignIn,
 Authentication.Login.Heading.SignInAnotherWay,Accedi in un altro modo
 Authentication.Login.Heading.SignInToRoblox,
 Authentication.Login.Heading.SignInWithRoblox,Accedi con Roblox
+Authentication.Login.Heading.SwitchXboxAccount,Cambiare account Xbox?
 Authentication.Login.Label.AccountSelectorTitle,Seleziona l'account da accedere
 Authentication.Login.Label.AgedUpUsername,Aggiungi un @username originale
 Authentication.Login.Label.ConnectionError.RetryDisabled,"Siamo spiacenti, si è verificato un problema raggiungendo i nostri server.
@@ -2400,6 +2405,7 @@ Feature.Avatar.Title.SelectSet,Seleziona set
 Feature.Avatar.Title.SingleDeleteOutfit,"Vuoi eliminare ""{outfitName}""?"
 Feature.Avatar.Title.TrendingItemWidget,Articoli di tendenza
 Feature.Avatar.Title.TrendingLooksWidget,Stili in tendenza
+Feature.Avatar.Title.TrendingSearchWidget,Le vibrazioni di questa settimana
 Feature.Avatar.Title.UnsavedChanges,Modifiche non salvate
 Feature.Avatar.Title.UpdateMakeupLook,Vuoi aggiornare questo look?
 Feature.Avatar.Title.YourTryOns,Le tue prove
@@ -2952,7 +2958,11 @@ Feature.Build.Message.FilesTrunatedSingular,Abbiamo aggiunto 1 file. Includi gli
 Feature.Build.Message.FilesTruncated,Abbiamo aggiunto {count} file. Aggiungi gli altri nel tuo prossimo messaggio.
 Feature.Build.Message.FinishedTitle,{TITLE} terminato
 Feature.Build.Message.FriendsLoadFailed,Impossibile caricare gli amici. Riprova.
+Feature.Build.Message.FtuxHintArtStyle,Che aspetto dovrebbe avere?
+Feature.Build.Message.FtuxHintCoreLoop,Cosa fanno i giocatori?
+Feature.Build.Message.FtuxHintGenre,Che tipo di gioco vuoi creare?
 Feature.Build.Message.FtuxHintSend,Aggiungi altri dettagli o invia quando è tutto pronto.
+Feature.Build.Message.FtuxHintWorld,Dove si svolge?
 Feature.Build.Message.GameNotCreated,Il tuo gioco non è stato creato. Riprova.
 Feature.Build.Message.GamePublishFailed,Non è stato possibile pubblicare il gioco. Riprova.
 Feature.Build.Message.GameShared,Gioco condiviso
@@ -3885,6 +3895,7 @@ Feature.FlyoutSidePanel.Description.SwitchAccountsHere,Ora puoi cambiare account
 Feature.FlyoutSidePanel.Label.TooltipBody,"Il tuo profilo, i contenuti e le impostazioni sono stati spostati in una nuova posizione."
 Feature.FlyoutSidePanel.Label.TooltipTitle,<b>{itemName}</b> è stato spostato
 Feature.FlyoutSidePanel.Title.AccountSwitcherMoved,Abbiamo modificato la posizione del pulsante Cambia account
+Feature.ForcePasswordlessLogin.ForcePasswordlessLogin.EmailOtp,Codice via email
 Feature.Friends.Action.AcceptFriend,Accetta amicizia
 Feature.Friends.Action.AccountDeleted,Account eliminato
 Feature.Friends.Action.Add,
@@ -3958,7 +3969,6 @@ Feature.Friends.Label.ConnectionRequest,Richiesta di amicizia
 Feature.Friends.Label.ContactsCaption,"Per aiutare te e i tuoi amici a trovarvi a vicenda su Roblox, Roblox sincronizzerà regolarmente i vostri contatti e memorizzerà quali utenti si abbinano. È possibile modificare questo in qualsiasi momento nelle impostazioni dell'account."
 Feature.Friends.Label.FAEEligibleBanner.Body,
 Feature.Friends.Label.FewestInteractions,Meno Interazioni
-Feature.Friends.Label.FindFriendsHintBody,Connettiti con amici che conosci già o scoprine di nuovi.
 Feature.Friends.Label.Followed,Seguito
 Feature.Friends.Label.Follower,Follower
 Feature.Friends.Label.Followers,Followers
@@ -4064,6 +4074,8 @@ Feature.FriendsActivityFeed.Timestamp.OneHourAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneMinuteAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneWeekAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.WeeksAbbreviatedPlural,
+Feature.FriendsCalling.Label.SomethingWentWrong,
+Feature.FriendsCalling.Label.YourCallEnded,La tua chiamata è terminata
 Feature.FriendsMenu.Label.SelectedFriendsCount,{numerator}/{denominator} amici selezionati
 Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,{selectedCount} amici selezionati
 Feature.GameBadges.Label.Experience,
@@ -4244,6 +4256,7 @@ Feature.Groups.Heading.MyGroups,Le mie community
 Feature.Groups.Heading.Primary,Primario
 Feature.Groups.Heading.Rank,Grado
 Feature.Groups.Heading.RemovePrimaryGroup,Rimuovi community primaria
+Feature.Groups.Heading.Roles,Ruoli
 Feature.Groups.Heading.SocialLinksNew,Collegamenti ai social
 Feature.Groups.Heading.SocialMedia,Social media
 Feature.Groups.Heading.VerificationRequired,Verifica dell'account obbligatoria
@@ -4308,6 +4321,7 @@ Feature.Groups.Modal.ContentTextMedium,"Verifica il tuo account per unirti a que
 - Aggiungi numero di telefono E email
 - Verifica la tua età tramite documento
 3. Completa il processo di verifica"
+Feature.Groups.NetworkError,"Qualcosa è andato storto, per favore riprova più tardi"
 Feature.Groups.Notification.FailedToFollow,Impossibile seguire il profilo. Riprova più tardi.
 Feature.Groups.Notification.FailedToJoin,Impossibile unirsi alla community. Riprova più tardi.
 Feature.Groups.Notification.FailedToLoad,Impossibile caricare la community. Riprova più tardi.
@@ -5273,6 +5287,7 @@ Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} non 
 Feature.PrivateServers.Description.AnyFriendCanJoin,Qualsiasi amico può unirsi in qualsiasi momento senza un invito. Funziona allo stesso modo dell'opzione Amici consentiti nelle impostazioni del server.
 Feature.PrivateServers.Description.FriendsAllowed,Chiunque nella tua lista di amici può unirsi senza un invito
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Gli acquisti di server privati non sono supportati in Studio.
+Feature.PrivateServers.Description.PurchaseRenewalTerms,"Cliccando su ""{ctaText}"", accetti i {linkStart}Termini di utilizzo{linkEnd}. Ti verrà addebitato automaticamente un importo a cadenza mensile e potrai disdire l'abbonamento in qualsiasi momento."
 Feature.PrivateServers.Description.VipServersNotSupported,Questo gioco non supporta i server privati.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Configura server privato
 Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,Vuoi aggiungere {player} al tuo server privato?
@@ -5361,6 +5376,10 @@ Feature.Profile.Label.AgedUpDisplayNameModalCaption,"Il tuo nome visualizzato pu
 "
 Feature.Profile.Label.AgedUpDisplayNameTooShort,Il nome visualizzato deve essere di almeno 3 caratteri.
 Feature.Profile.Label.Cancel,
+Feature.Profile.Label.CommunityFollowerCountPlural,{count} follower
+Feature.Profile.Label.CommunityFollowerCountSingular,
+Feature.Profile.Label.CommunityMemberCountPlural,{count} membri
+Feature.Profile.Label.CommunityMemberCountSingular,{count} membro
 Feature.Profile.Label.CustomName,Nome personalizzato
 Feature.Profile.Label.CustomizeName,Personalizza nome
 Feature.Profile.Label.CustomizeNamePlaceholder,
@@ -5634,7 +5653,7 @@ Feature.Schools.Heading.EnterUniversityEmail,Inserisci la tua email universitari
 Feature.Schools.Heading.InviteYourClassmates,Invita i tuoi compagni di classe
 Feature.Schools.Heading.InviteYourFriends,Invita i tuoi amici
 Feature.Schools.Heading.JoinClassmates,
-Feature.Schools.Heading.MembersWithCount,{count} membri
+Feature.Schools.Heading.MembersWithCount,
 Feature.Schools.Heading.RemoveYourSchool,Rimuovi la tua scuola
 Feature.Schools.Heading.SchoolIsLive,La tua scuola è finalmente disponibile
 Feature.Schools.Heading.SchoolUnavailable,La tua scuola non è disponibile
@@ -5751,7 +5770,6 @@ Feature.SocialShare.Label.InviterNotHereError,L'invitatore non è qui
 Feature.SocialShare.Response.Error,Qualcosa è andato storto.
 Feature.SocialShare.Response.Error.Subtext,Riprova più tardi.
 Feature.SocialShare.ShareWithPeopleYouKnow,Condividi con persone che conosci
-Feature.SocialTab.Label.AddFriendHintBody,Gli amici rendono Roblox più divertente!
 Feature.SocialTab.Label.Connect,Collegare
 Feature.SocialTab.Label.CreateAndExploreGroups,Crea ed esplora community
 Feature.SocialTab.Label.Groups,
@@ -5976,7 +5994,7 @@ Feature.VerificationUpsell.Action.AddPhoneVoice,Aggiungi telefono per la chat vo
 Feature.VerificationUpsell.Action.ChangeEmail,Modifica e-mail
 Feature.VerificationUpsell.Action.ChangeNumber,Cambia numero
 Feature.VerificationUpsell.Action.ChangePhoneNumber,Cambia numero di telefono
-Feature.VerificationUpsell.Action.CodeResent,Codice Inviato
+Feature.VerificationUpsell.Action.CodeResent,
 Feature.VerificationUpsell.Action.Continue,
 Feature.VerificationUpsell.Action.ContinueLogOut,Continua per uscire
 Feature.VerificationUpsell.Action.Edit,
@@ -5989,7 +6007,7 @@ Feature.VerificationUpsell.Action.NotNow,
 Feature.VerificationUpsell.Action.NotNow.2,
 Feature.VerificationUpsell.Action.Ok,
 Feature.VerificationUpsell.Action.PrivacyPolicy,
-Feature.VerificationUpsell.Action.ResendCode,Reinvia codice
+Feature.VerificationUpsell.Action.ResendCode,
 Feature.VerificationUpsell.Action.ResendConfirmationEmail,Invia nuovamente email
 Feature.VerificationUpsell.Action.SendConfirmationEmail,Invia e-mail di conferma
 Feature.VerificationUpsell.Action.TermsOfUse,

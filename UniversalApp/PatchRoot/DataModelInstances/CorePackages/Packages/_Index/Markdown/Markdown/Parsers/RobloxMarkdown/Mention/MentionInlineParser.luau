@@ -1,6 +1,10 @@
-﻿local CommonMarkModule = require(script:FindFirstAncestor("Markdown").Parent.CommonMark)
+﻿local Markdown = script:FindFirstAncestor("Markdown")
+local CommonMarkModule = require(Markdown.Parent.CommonMark)
+local FlagsModule = require(Markdown.Flags)
 local MentionModule = require(script.Parent.Mention)
 local _ = string.byte
+local END = CommonMarkModule.Parser.Beta.Scanner.END
+local IsWhitespaceCodePointFunction = CommonMarkModule.Text.Characters.isWhitespaceCodePoint
 local BuildResult = CommonMarkModule.Text.AsciiMatcher.builder():range(48, 57):build()
 local BuildResult1 = CommonMarkModule.Text.AsciiMatcher.builder():range(65, 90):range(97, 122):range(48, 57):c(95):build()
 local MentionInlineParserModule = {}
@@ -11,8 +15,22 @@ function MentionInlineParserModule.new()
 	return (setmetatable({}, MentionInlineParserModule))
 end
 
+local function scanDisplayName(ScannerResult): boolean
+	-- upvalues: IsWhitespaceCodePointFunction (copy), END (copy)
+	if IsWhitespaceCodePointFunction(ScannerResult:peekCodePoint()) then
+		return false
+	end
+	local PositionResult = ScannerResult:position()
+	local PeekResult = ScannerResult:peek()
+	while PeekResult ~= 60 and (PeekResult ~= 62 and PeekResult ~= 10 and PeekResult ~= END) do
+		ScannerResult:next()
+		PeekResult = ScannerResult:peek()
+	end
+	return not ScannerResult:position():equals(PositionResult) and not IsWhitespaceCodePointFunction(ScannerResult:peekPreviousCodePoint())
+end
+
 function MentionInlineParserModule:tryParse(p1)
-	-- upvalues: CommonMarkModule (copy), BuildResult (copy), BuildResult1 (copy), MentionModule (copy)
+	-- upvalues: CommonMarkModule (copy), BuildResult (copy), FlagsModule (copy), scanDisplayName (copy), BuildResult1 (copy), MentionModule (copy)
 	local ScannerResult = p1:scanner()
 	ScannerResult:next()
 	
@@ -30,7 +48,11 @@ function MentionInlineParserModule:tryParse(p1)
 	if ScannerResult:nextChar(58) then
 		local PositionResult1 = ScannerResult:position()
 		
-		if ScannerResult:match(BuildResult1) == 0 then
+		if FlagsModule.FFlagMarkdownMentionDisplayNames then
+			if not scanDisplayName(ScannerResult) then
+				return CommonMarkModule.Parser.Beta.ParsedInline.none()
+			end
+		elseif ScannerResult:match(BuildResult1) == 0 then
 			return CommonMarkModule.Parser.Beta.ParsedInline.none()
 		end
 		Content1 = ScannerResult:getSource(PositionResult1, ScannerResult:position()):getContent()

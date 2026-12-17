@@ -307,6 +307,7 @@ Authentication.Login.Action.Leave,छोड़ें
 Authentication.Login.Action.LogInEmailOneTimeCode,मुझे वन-टाइम कोड ईमेल करें
 Authentication.Login.Action.NeedHelp,मदद चाहिए?
 Authentication.Login.Action.Next,
+Authentication.Login.Action.Passkey,पास-की
 Authentication.Login.Action.QQLogin,QQ लॉग इन
 Authentication.Login.Action.QrCode,QR कोड
 Authentication.Login.Action.QuickSignIn,क्विक साइन-इन करें
@@ -319,6 +320,7 @@ Authentication.Login.Action.SignInSentenceCase,
 Authentication.Login.Action.SignInWithQrCode,
 Authentication.Login.Action.UsePasskey,पास-की का इस्तेमाल करें
 Authentication.Login.Action.UsernameAndPassword,यूज़रनेम और पासवर्ड
+Authentication.Login.Action.ViewMoreOptions,और विकल्प देखें
 Authentication.Login.Action.WeChatLogin,WeChat से लॉग इन करें
 Authentication.Login.Button.CloseAndSwitchPlatformAccount,{platformAccountName} के अकाउंट पर स्विच करने के लिए Roblox से बाहर निकलें
 Authentication.Login.Button.UseDifferentRobloxAccount,किसी दूसरे Roblox अकाउंट का इस्तेमाल करें
@@ -337,6 +339,7 @@ Authentication.Login.Description.PasskeyMobileOnly,पास-की सिर्
 Authentication.Login.Description.SigningInWith,<b>{identifier}</b> से साइन-इन किया जा रहा है
 Authentication.Login.Description.SsoLinkMultiple,"हमें एक से ज़्यादा ऐसे Roblox अकाउंट मिले हैं, जिनमें इस ईमेल पते का इस्तेमाल किया गया है. ज़ल्दी साइन-इन करने के लिए, किसी एक अकाउंट को {provider} से लिंक करें या नया अकाउंट क्रिएट करें."
 Authentication.Login.Description.SsoLinkSingle,"हमें एक Roblox अकाउंट मिला है, जिसमें इस ईमेल पते का इस्तेमाल किया गया है. ज़ल्दी साइन-इन करने के लिए, इसे {provider} से लिंक करें या नया अकाउंट क्रिएट करें."
+Authentication.Login.Description.SwitchXboxAccountClearsInfo,"अकाउंट बदलने पर, हम आपकी पहले से डाली गई जानकारी डिलीट कर देंगे."
 Authentication.Login.Description.UsernameHandle,@<b>{username}</b>
 Authentication.Login.Description.VerificationCodeSentTo,"अगर कोई Roblox अकाउंट मौजूद है, तो आपको {email} पर एक वेरिफ़िकेशन कोड मिलेगा"
 Authentication.Login.Error.PasskeyOnlyAccount,"आपके अकाउंट में साइन-इन करने के लिए सिर्फ़ पास-की सेटअप है. अपने अकाउंट को वापस पाने के लिए, अपनी पास-की से साइन-इन करके देखें."
@@ -349,11 +352,13 @@ Authentication.Login.Heading.IncompatibleAccounts,अकाउंट कंप�
 Authentication.Login.Heading.Login,लॉग इन करें
 Authentication.Login.Heading.LoginRoblox,Roblox में लॉग इन करें
 Authentication.Login.Heading.LoginRobloxAccountSwitching,मौजूदा अकाउंट में लॉग इन करें
+Authentication.Login.Heading.MoreOptionsToSignIn,साइन-इन करने के लिए और विकल्प
 Authentication.Login.Heading.NewAppAvailable,नया Roblox ऐप डाउनलोड करें
 Authentication.Login.Heading.SignIn,
 Authentication.Login.Heading.SignInAnotherWay,दूसरे तरीके से साइन-इन करें
 Authentication.Login.Heading.SignInToRoblox,Roblox में साइन-इन करें
 Authentication.Login.Heading.SignInWithRoblox,Roblox से साइन-इन करें
+Authentication.Login.Heading.SwitchXboxAccount,Xbox अकाउंट बदलना है?
 Authentication.Login.Label.AccountSelectorTitle,लॉग इन करने के लिए अकाउंट चुनें
 Authentication.Login.Label.AgedUpUsername,कोई यूनीक @यूज़रनेम जोड़ें
 Authentication.Login.Label.ConnectionError.RetryDisabled,"माफ़ करें, हमारे सर्वर तक पहुँचने में कोई समस्या हुई.
@@ -2399,6 +2404,7 @@ Feature.Avatar.Title.SelectSet,सेट चुनें
 Feature.Avatar.Title.SingleDeleteOutfit,"""{outfitName}"" को डिलीट करना है?"
 Feature.Avatar.Title.TrendingItemWidget,ट्रेंडिंग आइटम
 Feature.Avatar.Title.TrendingLooksWidget,ट्रेंडिंग स्टाइल
+Feature.Avatar.Title.TrendingSearchWidget,इस हफ़्ते की वाइब्स
 Feature.Avatar.Title.UnsavedChanges,बदलाव सेव नहीं किए गए हैं
 Feature.Avatar.Title.UpdateMakeupLook,इस लुक को अपडेट करना है?
 Feature.Avatar.Title.YourTryOns,आपके ट्राइ-ऑन
@@ -2487,6 +2493,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,सबसे नया पब्लिश करें
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,रीस्टार्ट करें
 Feature.Build.Action.QueueSendNow,अभी भेजें
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,रीस्टोर करें
@@ -3883,6 +3890,7 @@ Feature.FlyoutSidePanel.Description.SwitchAccountsHere,अब यहाँ स�
 Feature.FlyoutSidePanel.Label.TooltipBody,"आपकी प्रोफ़ाइल, कॉन्टेंट और सेटिंग नई जगह चली गई हैं."
 Feature.FlyoutSidePanel.Label.TooltipTitle,<b>{itemName}</b> को मूव कर दिया गया है
 Feature.FlyoutSidePanel.Title.AccountSwitcherMoved,अकाउंट स्विचर को दूसरी जगह मूव कर दिया गया है
+Feature.ForcePasswordlessLogin.ForcePasswordlessLogin.EmailOtp,ईमेल कोड
 Feature.Friends.Action.AcceptFriend,
 Feature.Friends.Action.AccountDeleted,अकाउंट डिलीट किया गया
 Feature.Friends.Action.Add,
@@ -3956,7 +3964,6 @@ Feature.Friends.Label.ConnectionRequest,
 Feature.Friends.Label.ContactsCaption,"Roblox पर आप और आपके फ़्रेंड्स एक-दूसरे को खोज सकें, इसके लिए Roblox नियमित रूप से आपके कॉन्टैक्ट्स को सिंक करेगा. साथ ही, उन यूज़र्स को स्टोर करेगा, जिनसे आप मैच करते हैं. इस सेटिंग को किसी भी समय अकाउंट सेटिंग में बदला जा सकता है."
 Feature.Friends.Label.FAEEligibleBanner.Body,
 Feature.Friends.Label.FewestInteractions,सबसे कम इंटरैक्शन
-Feature.Friends.Label.FindFriendsHintBody,"उन फ़्रेंड्स से जुड़ें, जिनसे आप पहले से जानते हैं या नए फ़्रेंड्स खोजें"
 Feature.Friends.Label.Followed,फ़ॉलो किया गया
 Feature.Friends.Label.Follower,फ़ॉलोअर
 Feature.Friends.Label.Followers,फ़ॉलोअर्स
@@ -4242,6 +4249,7 @@ Feature.Groups.Heading.MyGroups,मेरी कम्यूनिटी
 Feature.Groups.Heading.Primary,प्राइमरी
 Feature.Groups.Heading.Rank,रैंक
 Feature.Groups.Heading.RemovePrimaryGroup,प्राइमरी कम्यूनिटी को हटाएँ
+Feature.Groups.Heading.Roles,रोल्स
 Feature.Groups.Heading.SocialLinksNew,सोशल लिंक्स
 Feature.Groups.Heading.SocialMedia,सोशल मीडिया
 Feature.Groups.Heading.VerificationRequired,अकाउंट वेरिफ़िकेशन ज़रूरी है
@@ -4306,6 +4314,7 @@ Feature.Groups.Modal.ContentTextMedium,"इस कम्यूनिटी म�
     - फ़ोन नंबर जोड़ें और ईमेल जोड़ें
     - ID वेरिफ़ाई करें
 3. वेरिफ़िकेशन प्रोसेस पूरा करें"
+Feature.Groups.NetworkError,
 Feature.Groups.Notification.FailedToFollow,प्रोफ़ाइल फ़ॉलो नहीं की जा सकी. बाद में कोशिश करें.
 Feature.Groups.Notification.FailedToJoin,कम्यूनिटी जॉइन नहीं की जा सकी. बाद में कोशिश करें.
 Feature.Groups.Notification.FailedToLoad,कम्यूनिटी लोड नहीं की जा सकी. बाद में कोशिश करें.
@@ -5750,7 +5759,6 @@ Feature.SocialShare.Label.InviterNotHereError,इनवाइट करने �
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,बाद में कोशिश करें.
 Feature.SocialShare.ShareWithPeopleYouKnow,"ऐसे लोगों से शेयर करें, जिनसे आप परिचित हैं"
-Feature.SocialTab.Label.AddFriendHintBody,फ़्रेंड्स Roblox को मज़ेदार बनाते हैं!
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,कम्यूनिटी बनाएँ और एक्सप्लोर करें
 Feature.SocialTab.Label.Groups,
@@ -6283,7 +6291,7 @@ InGame.CommonUI.Button.Retry,
 InGame.CommonUI.Label.FAQWebviewTitle,वॉइस FAQ
 InGame.ConnectionError.Action.JoinNewServer,नया सर्वर जॉइन करें
 InGame.ConnectionError.Action.JoinTheLine,लाइन जॉइन करें
-InGame.ConnectionError.Action.Restart,रीस्टार्ट करें
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Description.DontWantToWait,इंतज़ार नहीं करना है?
 InGame.ConnectionError.Description.FriendsServerIsFullJoiningNewServer,आपके फ़्रेंड का सर्वर फ़ुल है. नए सर्वर में जॉइन किया जा रहा है.
 InGame.ConnectionError.Description.FriendsServerIsFullWaitingToJoin,फ़्रेंड का सर्वर फ़ुल है. जॉइन करने का इंतज़ार है.

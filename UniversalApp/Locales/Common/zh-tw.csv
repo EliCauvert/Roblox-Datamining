@@ -323,6 +323,7 @@ Authentication.Login.Action.Leave,離開
 Authentication.Login.Action.LogInEmailOneTimeCode,透過電子郵件給我一次性驗證碼
 Authentication.Login.Action.NeedHelp,需要幫助嗎？
 Authentication.Login.Action.Next,
+Authentication.Login.Action.Passkey,密碼金鑰
 Authentication.Login.Action.QQLogin,QQ 登入
 Authentication.Login.Action.QrCode,QR 碼
 Authentication.Login.Action.QuickSignIn,
@@ -335,6 +336,7 @@ Authentication.Login.Action.SignInSentenceCase,
 Authentication.Login.Action.SignInWithQrCode,
 Authentication.Login.Action.UsePasskey,使用密碼金鑰
 Authentication.Login.Action.UsernameAndPassword,使用者名稱和密碼
+Authentication.Login.Action.ViewMoreOptions,檢視更多選項
 Authentication.Login.Action.WeChatLogin,微信登入
 Authentication.Login.Button.CloseAndSwitchPlatformAccount,離開 Roblox 以切換成 {platformAccountName} 帳號
 Authentication.Login.Button.UseDifferentRobloxAccount,使用其他 Roblox 帳號
@@ -353,6 +355,7 @@ Authentication.Login.Description.PasskeyMobileOnly,密碼金鑰僅適用於行�
 Authentication.Login.Description.SigningInWith,使用 <b>{identifier}</b> 登入
 Authentication.Login.Description.SsoLinkMultiple,我們發現多個 Roblox 帳號使用此電子郵件地址。選擇一個帳號並將其連結至 {provider} 以便更快登入，或建立新帳號。
 Authentication.Login.Description.SsoLinkSingle,我們發現了一個使用此電子郵件地址的 Roblox 帳號。將其連結至 {provider} 以便更快登入，或建立新帳號。
+Authentication.Login.Description.SwitchXboxAccountClearsInfo,若切換帳號，我們會清除你已輸入的資訊。
 Authentication.Login.Description.UsernameHandle,@<b>{username}</b>
 Authentication.Login.Description.VerificationCodeSentTo,若已擁有 Roblox 帳號，你將透過 {email} 收到驗證碼
 Authentication.Login.Error.PasskeyOnlyAccount,您的帳號只有一組密碼金鑰可用於登入。請嘗試使用密碼金鑰登入或恢復帳號。
@@ -365,11 +368,13 @@ Authentication.Login.Heading.IncompatibleAccounts,帳號不相容
 Authentication.Login.Heading.Login,
 Authentication.Login.Heading.LoginRoblox,登入 Roblox
 Authentication.Login.Heading.LoginRobloxAccountSwitching,登入現有帳戶
+Authentication.Login.Heading.MoreOptionsToSignIn,更多登入選項
 Authentication.Login.Heading.NewAppAvailable,下載新版 Roblox App
 Authentication.Login.Heading.SignIn,
 Authentication.Login.Heading.SignInAnotherWay,使用其他方式登入
 Authentication.Login.Heading.SignInToRoblox,
 Authentication.Login.Heading.SignInWithRoblox,使用 Roblox 登入
+Authentication.Login.Heading.SwitchXboxAccount,要切換 Xbox 帳號嗎？
 Authentication.Login.Label.AccountSelectorTitle,選擇要登入的帳號
 Authentication.Login.Label.AgedUpUsername,新增獨特的 @使用者名稱
 Authentication.Login.Label.ConnectionError.RetryDisabled,"對不起，連線到伺服器時發生問題。
@@ -2417,6 +2422,7 @@ Feature.Avatar.Title.SelectSet,選擇組合
 Feature.Avatar.Title.SingleDeleteOutfit,要刪除「{outfitName}」嗎？
 Feature.Avatar.Title.TrendingItemWidget,熱門項目
 Feature.Avatar.Title.TrendingLooksWidget,熱門造型
+Feature.Avatar.Title.TrendingSearchWidget,本週氛圍
 Feature.Avatar.Title.UnsavedChanges,變更尚未儲存
 Feature.Avatar.Title.UpdateMakeupLook,要更新此造型嗎？
 Feature.Avatar.Title.YourTryOns,您的試穿
@@ -2505,6 +2511,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,發佈最新版本
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,重新啟動
 Feature.Build.Action.QueueSendNow,立即傳送
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,復原
@@ -3901,6 +3908,7 @@ Feature.FlyoutSidePanel.Description.SwitchAccountsHere,你現在可以在此處�
 Feature.FlyoutSidePanel.Label.TooltipBody,你的個人檔案、內容和設定已移至新位置。
 Feature.FlyoutSidePanel.Label.TooltipTitle,<b>{itemName}</b> 已移動
 Feature.FlyoutSidePanel.Title.AccountSwitcherMoved,帳號切換工具已變更位置
+Feature.ForcePasswordlessLogin.ForcePasswordlessLogin.EmailOtp,電子郵件驗證碼
 Feature.Friends.Action.AcceptFriend,接受好友邀請
 Feature.Friends.Action.AccountDeleted,已刪除帳號
 Feature.Friends.Action.Add,
@@ -3974,7 +3982,6 @@ Feature.Friends.Label.ConnectionRequest,
 Feature.Friends.Label.ContactsCaption,為了幫助您和好友在 Roblox 找到彼此，Roblox 將會定期同步您的聯絡人並儲存對應到的 Roblox 使用者。您可以隨時在設定頁面管理此設定。
 Feature.Friends.Label.FAEEligibleBanner.Body,
 Feature.Friends.Label.FewestInteractions,互動最少
-Feature.Friends.Label.FindFriendsHintBody,尋找您認識的好友或結交新的朋友。
 Feature.Friends.Label.Followed,已追蹤
 Feature.Friends.Label.Follower,追蹤者
 Feature.Friends.Label.Followers,
@@ -4260,6 +4267,7 @@ Feature.Groups.Heading.MyGroups,我的社群
 Feature.Groups.Heading.Primary,主要
 Feature.Groups.Heading.Rank,階級
 Feature.Groups.Heading.RemovePrimaryGroup,移除主要社群
+Feature.Groups.Heading.Roles,身分
 Feature.Groups.Heading.SocialLinksNew,社交連結
 Feature.Groups.Heading.SocialMedia,社交媒體
 Feature.Groups.Heading.VerificationRequired,必須驗證帳號
@@ -4324,6 +4332,7 @@ Feature.Groups.Modal.ContentTextMedium,"請驗證帳號以加入此社群。
     - 「新增電話號碼」和「新增電子郵件」
     - 「身分驗證」
 3. 完成驗證程序"
+Feature.Groups.NetworkError,
 Feature.Groups.Notification.FailedToFollow,無法追蹤個人檔案，請稍後再試。
 Feature.Groups.Notification.FailedToJoin,無法加入社群，請稍後再試。
 Feature.Groups.Notification.FailedToLoad,無法載入社群，請稍後再試。
@@ -5769,7 +5778,6 @@ Feature.SocialShare.Label.InviterNotHereError,邀請人不在此
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,請稍後再試。
 Feature.SocialShare.ShareWithPeopleYouKnow,與認識的人分享
-Feature.SocialTab.Label.AddFriendHintBody,Roblox 跟朋友玩才好玩！
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,建立和探索社群
 Feature.SocialTab.Label.Groups,
@@ -6302,7 +6310,7 @@ InGame.CommonUI.Button.Retry,
 InGame.CommonUI.Label.FAQWebviewTitle,語音常見問題集
 InGame.ConnectionError.Action.JoinNewServer,加入新伺服器
 InGame.ConnectionError.Action.JoinTheLine,加入佇列
-InGame.ConnectionError.Action.Restart,重新啟動
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Description.DontWantToWait,不想等待嗎？
 InGame.ConnectionError.Description.FriendsServerIsFullJoiningNewServer,好友的伺服器已滿，正在加入新伺服器。
 InGame.ConnectionError.Description.FriendsServerIsFullWaitingToJoin,好友的伺服器已滿，正在等待加入。

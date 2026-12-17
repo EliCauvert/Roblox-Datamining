@@ -324,6 +324,7 @@ Authentication.Login.Action.Leave,Wyjdź
 Authentication.Login.Action.LogInEmailOneTimeCode,Wyślij kod jednorazowy na mój adres e-mail
 Authentication.Login.Action.NeedHelp,Potrzebujesz pomocy?
 Authentication.Login.Action.Next,
+Authentication.Login.Action.Passkey,Klucz dostępu
 Authentication.Login.Action.QQLogin,Logowanie – QQ
 Authentication.Login.Action.QrCode,Kod QR
 Authentication.Login.Action.QuickSignIn,
@@ -336,6 +337,7 @@ Authentication.Login.Action.SignInSentenceCase,
 Authentication.Login.Action.SignInWithQrCode,
 Authentication.Login.Action.UsePasskey,Użyj klucza dostępu
 Authentication.Login.Action.UsernameAndPassword,Nazwa użytkownika i hasło
+Authentication.Login.Action.ViewMoreOptions,Wyświetl więcej opcji
 Authentication.Login.Action.WeChatLogin,Logowanie – WeChat
 Authentication.Login.Button.CloseAndSwitchPlatformAccount,"Wyjdź z Robloxa, aby przełączyć konto na {platformAccountName}"
 Authentication.Login.Button.UseDifferentRobloxAccount,Użyj innego konta Roblox
@@ -354,6 +356,7 @@ Authentication.Login.Description.PasskeyMobileOnly,Klucze dostępu są dostępne
 Authentication.Login.Description.SigningInWith,Logujesz się za pomocą <b>{identifier}</b>
 Authentication.Login.Description.SsoLinkMultiple,"Znaleźliśmy wiele kont Roblox, które używają tego adresu e-mail. Wybierz jedno z nich i połącz je z {provider}, aby szybciej się logować, lub utwórz nowe konto."
 Authentication.Login.Description.SsoLinkSingle,"Znaleźliśmy konto Roblox, które korzysta z tego adresu e-mail. Połącz je z {provider}, aby szybciej się logować, lub utwórz nowe konto."
+Authentication.Login.Description.SwitchXboxAccountClearsInfo,"Jeśli przełączysz konto, usuniemy już wprowadzone przez Ciebie informacje."
 Authentication.Login.Description.UsernameHandle,@<b>{username}</b>
 Authentication.Login.Description.VerificationCodeSentTo,"Jeżeli istnieje konto Roblox, otrzymasz kod weryfikacyjny na {email}"
 Authentication.Login.Error.PasskeyOnlyAccount,Na Twoim koncie skonfigurowano wyłącznie logowanie za pomocą klucza dostępu. Spróbuj zalogować się za pomocą klucza dostępu lub odzyskaj konto.
@@ -366,11 +369,13 @@ Authentication.Login.Heading.IncompatibleAccounts,Niezgodne konta
 Authentication.Login.Heading.Login,Logowanie
 Authentication.Login.Heading.LoginRoblox,Zaloguj się na platformie Roblox
 Authentication.Login.Heading.LoginRobloxAccountSwitching,
+Authentication.Login.Heading.MoreOptionsToSignIn,Więcej opcji logowania
 Authentication.Login.Heading.NewAppAvailable,Pobierz nową aplikację Roblox
 Authentication.Login.Heading.SignIn,
 Authentication.Login.Heading.SignInAnotherWay,Zaloguj się w inny sposób
 Authentication.Login.Heading.SignInToRoblox,Zaloguj się na Robloxie
 Authentication.Login.Heading.SignInWithRoblox,
+Authentication.Login.Heading.SwitchXboxAccount,Zmienić konto Xbox?
 Authentication.Login.Label.AccountSelectorTitle,"Wybierz konto, na które chcesz się zalogować"
 Authentication.Login.Label.AgedUpUsername,Dodaj niepowtarzalną @nazwę_użytkownika
 Authentication.Login.Label.ConnectionError.RetryDisabled,"Wystąpił problem z nawiązaniem połączenia z naszymi serwerami.
@@ -2418,6 +2423,7 @@ Feature.Avatar.Title.SelectSet,Wybierz zestaw
 Feature.Avatar.Title.SingleDeleteOutfit,Usunąć „{outfitName}”?
 Feature.Avatar.Title.TrendingItemWidget,Popularne przedmioty
 Feature.Avatar.Title.TrendingLooksWidget,Popularne style
+Feature.Avatar.Title.TrendingSearchWidget,Klimat tego tygodnia
 Feature.Avatar.Title.UnsavedChanges,Niezapisane zmiany
 Feature.Avatar.Title.UpdateMakeupLook,Zaktualizować ten wygląd?
 Feature.Avatar.Title.YourTryOns,Przymierzone
@@ -2506,6 +2512,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Opublikuj najnowsze
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,Uruchom ponownie
 Feature.Build.Action.QueueSendNow,Wyślij teraz
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,
@@ -3902,6 +3909,7 @@ Feature.FlyoutSidePanel.Description.SwitchAccountsHere,Teraz możesz się przeł
 Feature.FlyoutSidePanel.Label.TooltipBody,Twój profil oraz Twoje treści i ustawienia zostały przeniesione do nowej lokalizacji.
 Feature.FlyoutSidePanel.Label.TooltipTitle,Przeniesiono <b>{itemName}</b>
 Feature.FlyoutSidePanel.Title.AccountSwitcherMoved,Przeniesiono przełącznik kont
+Feature.ForcePasswordlessLogin.ForcePasswordlessLogin.EmailOtp,Kod wysłany e-mailem
 Feature.Friends.Action.AcceptFriend,
 Feature.Friends.Action.AccountDeleted,Konto usunięte
 Feature.Friends.Action.Add,
@@ -3975,7 +3983,6 @@ Feature.Friends.Label.ConnectionRequest,Prośba o dodanie do znajomych
 Feature.Friends.Label.ContactsCaption,"Aby pomóc tobie i twoim znajomym odnaleźć się na platformie Roblox, twoje kontakty będą regularnie synchronizowane i przechowywane wraz z wyszukanymi dzięki nim użytkownikami. Możesz to zmienić w każdej chwili w ustawieniach konta."
 Feature.Friends.Label.FAEEligibleBanner.Body,"Aby dodać zaufanych znajomych, najpierw przejdź weryfikację wieku."
 Feature.Friends.Label.FewestInteractions,Najmniej interakcji
-Feature.Friends.Label.FindFriendsHintBody,Połącz się ze swoimi znajomymi lub nawiąż nowe znajomości.
 Feature.Friends.Label.Followed,Obserwujesz
 Feature.Friends.Label.Follower,Obserwujący
 Feature.Friends.Label.Followers,
@@ -4261,6 +4268,7 @@ Feature.Groups.Heading.MyGroups,Moje społeczności
 Feature.Groups.Heading.Primary,Główna
 Feature.Groups.Heading.Rank,Ranga
 Feature.Groups.Heading.RemovePrimaryGroup,Usuń społeczność główną
+Feature.Groups.Heading.Roles,Role
 Feature.Groups.Heading.SocialLinksNew,Linki do mediów społecznościowych
 Feature.Groups.Heading.SocialMedia,Media społecznościowe
 Feature.Groups.Heading.VerificationRequired,Wymagana jest weryfikacja konta
@@ -4325,6 +4333,7 @@ Feature.Groups.Modal.ContentTextMedium,"Zweryfikuj konto, aby dołączyć do tej
     – Dodaj numer telefonu ORAZ Dodaj adres e-mail.
     – Zweryfikuj tożsamość.
 3. Dokończ proces weryfikacji."
+Feature.Groups.NetworkError,Coś poszło nie tak. Spróbuj ponownie później
 Feature.Groups.Notification.FailedToFollow,Nie udało się zaobserwować profilu. Spróbuj ponownie później.
 Feature.Groups.Notification.FailedToJoin,Nie udało się dołączyć do społeczności. Spróbuj ponownie później.
 Feature.Groups.Notification.FailedToLoad,Nie udało się załadować społeczności. Spróbuj ponownie później.
@@ -5770,7 +5779,6 @@ Feature.SocialShare.Label.InviterNotHereError,Zapraszającego tu nie ma
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,Spróbuj ponownie później.
 Feature.SocialShare.ShareWithPeopleYouKnow,
-Feature.SocialTab.Label.AddFriendHintBody,Zabawa na platformie Roblox jest lepsza ze znajomymi!
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,Twórz i eksploruj społeczności
 Feature.SocialTab.Label.Groups,
@@ -6303,7 +6311,7 @@ InGame.CommonUI.Button.Retry,
 InGame.CommonUI.Label.FAQWebviewTitle,Często zadawane pytania – głos
 InGame.ConnectionError.Action.JoinNewServer,Dołącz do nowego serwera
 InGame.ConnectionError.Action.JoinTheLine,Dołącz do kolejki
-InGame.ConnectionError.Action.Restart,Uruchom ponownie
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Description.DontWantToWait,Nie chcesz czekać?
 InGame.ConnectionError.Description.FriendsServerIsFullJoiningNewServer,Na serwerze Twojego znajomego nie ma wolnych miejsc. Dołączam do nowego serwera.
 InGame.ConnectionError.Description.FriendsServerIsFullWaitingToJoin,Na serwerze znajomego nie ma wolnych miejsc. Czekam na dołączenie.

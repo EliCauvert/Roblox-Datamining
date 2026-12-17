@@ -307,6 +307,7 @@ Authentication.Login.Action.Leave,Afsluiten
 Authentication.Login.Action.LogInEmailOneTimeCode,Stuur me een unieke code per e-mail
 Authentication.Login.Action.NeedHelp,Hulp nodig?
 Authentication.Login.Action.Next,
+Authentication.Login.Action.Passkey,Toegangssleutel
 Authentication.Login.Action.QQLogin,Inloggen met QQ
 Authentication.Login.Action.QrCode,QR-code
 Authentication.Login.Action.QuickSignIn,
@@ -319,6 +320,7 @@ Authentication.Login.Action.SignInSentenceCase,
 Authentication.Login.Action.SignInWithQrCode,
 Authentication.Login.Action.UsePasskey,Toegangssleutel gebruiken
 Authentication.Login.Action.UsernameAndPassword,Gebruikersnaam en wachtwoord
+Authentication.Login.Action.ViewMoreOptions,Meer opties bekijken
 Authentication.Login.Action.WeChatLogin,Inloggen met WeChat
 Authentication.Login.Button.CloseAndSwitchPlatformAccount,Roblox afsluiten om van account te wisselen voor {platformAccountName}
 Authentication.Login.Button.UseDifferentRobloxAccount,Een ander Roblox-account gebruiken
@@ -337,6 +339,7 @@ Authentication.Login.Description.PasskeyMobileOnly,Toegangssleutels zijn alleen 
 Authentication.Login.Description.SigningInWith,Aanmelden met <b>{identifier}</b>
 Authentication.Login.Description.SsoLinkMultiple,"We hebben meerdere Roblox-accounts gevonden die dit e-mailadres gebruiken. Kies er een om te koppelen aan {provider} zodat je je sneller kunt aanmelden, of maak een nieuw account aan."
 Authentication.Login.Description.SsoLinkSingle,We hebben een Roblox-account gevonden dat dit e-mailadres gebruikt. Koppel het aan {provider} om je sneller aan te melden of maak een nieuw account.
+Authentication.Login.Description.SwitchXboxAccountClearsInfo,"Als je van account wisselt, wissen we de gegevens die je al hebt ingevoerd."
 Authentication.Login.Description.UsernameHandle,@<b>{username}</b>
 Authentication.Login.Description.VerificationCodeSentTo,"Als er een Roblox-account bestaat, ontvang je een verificatiecode op {email}"
 Authentication.Login.Error.PasskeyOnlyAccount,Voor je account is alleen een toegangssleutel ingesteld om je aan te melden. Probeer je aan te melden met je toegangssleutel of herstel je account.
@@ -349,11 +352,13 @@ Authentication.Login.Heading.IncompatibleAccounts,Incompatibele accounts
 Authentication.Login.Heading.Login,Inloggen
 Authentication.Login.Heading.LoginRoblox,Inloggen bij Roblox
 Authentication.Login.Heading.LoginRobloxAccountSwitching,
+Authentication.Login.Heading.MoreOptionsToSignIn,Meer opties om je aan te melden
 Authentication.Login.Heading.NewAppAvailable,Nieuwe Roblox-app downloaden
 Authentication.Login.Heading.SignIn,
 Authentication.Login.Heading.SignInAnotherWay,Op een andere manier aanmelden
 Authentication.Login.Heading.SignInToRoblox,Aanmelden bij Roblox
 Authentication.Login.Heading.SignInWithRoblox,Aanmelden met Roblox
+Authentication.Login.Heading.SwitchXboxAccount,Van Xbox-account wisselen?
 Authentication.Login.Label.AccountSelectorTitle,Selecteer het account om in te loggen
 Authentication.Login.Label.AgedUpUsername,Voeg een unieke @gebruikersnaam toe
 Authentication.Login.Label.ConnectionError.RetryDisabled,"Sorry, er is een probleem opgetreden bij het bereiken van onze servers.
@@ -3890,6 +3895,7 @@ Feature.FlyoutSidePanel.Description.SwitchAccountsHere,Je kunt nu hier van accou
 Feature.FlyoutSidePanel.Label.TooltipBody,"Je profiel, content en instellingen zijn verplaatst."
 Feature.FlyoutSidePanel.Label.TooltipTitle,<b>{itemName}</b> is verplaatst
 Feature.FlyoutSidePanel.Title.AccountSwitcherMoved,Accountwisselaar is verplaatst
+Feature.ForcePasswordlessLogin.ForcePasswordlessLogin.EmailOtp,Code per e-mail
 Feature.Friends.Action.AcceptFriend,Vriend accepteren
 Feature.Friends.Action.AccountDeleted,Account verwijderd
 Feature.Friends.Action.Add,
@@ -3963,7 +3969,6 @@ Feature.Friends.Label.ConnectionRequest,Vriendschapsverzoek
 Feature.Friends.Label.ContactsCaption,"Om jou en je vrienden te helpen elkaar te vinden op Roblox, synchroniseert Roblox regelmatig je contactpersonen en slaat het de gebruikers met wie je matcht op. Je kunt dit op elk moment wijzigen via je accountinstellingen."
 Feature.Friends.Label.FAEEligibleBanner.Body,
 Feature.Friends.Label.FewestInteractions,Minst interacties
-Feature.Friends.Label.FindFriendsHintBody,Maak contact met vrienden die je al kent of ontdek nieuwe vrienden.
 Feature.Friends.Label.Followed,Gevolgd
 Feature.Friends.Label.Follower,Volger
 Feature.Friends.Label.Followers,Volgers
@@ -4069,6 +4074,8 @@ Feature.FriendsActivityFeed.Timestamp.OneHourAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneMinuteAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneWeekAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.WeeksAbbreviatedPlural,
+Feature.FriendsCalling.Label.SomethingWentWrong,
+Feature.FriendsCalling.Label.YourCallEnded,Je gesprek is beëindigd
 Feature.FriendsMenu.Label.SelectedFriendsCount,{numerator}/{denominator} vrienden geselecteerd
 Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,{selectedCount} vrienden geselecteerd
 Feature.GameBadges.Label.Experience,
@@ -4249,6 +4256,7 @@ Feature.Groups.Heading.MyGroups,Mijn community's
 Feature.Groups.Heading.Primary,Primair
 Feature.Groups.Heading.Rank,Rangschikking
 Feature.Groups.Heading.RemovePrimaryGroup,Primaire community verwijderen
+Feature.Groups.Heading.Roles,Rollen
 Feature.Groups.Heading.SocialLinksNew,Sociale links
 Feature.Groups.Heading.SocialMedia,Sociale media
 Feature.Groups.Heading.VerificationRequired,Accountverificatie vereist
@@ -4313,6 +4321,7 @@ Feature.Groups.Modal.ContentTextMedium,"Verifieer je account om lid te worden va
     - Telefoon toevoegen EN e-mail toevoegen
     - Identiteitsverificatie
 3. Voltooi het verificatieproces"
+Feature.Groups.NetworkError,Er is iets misgegaan. Probeer het later opnieuw
 Feature.Groups.Notification.FailedToFollow,Kan profiel niet volgen. Probeer het later opnieuw.
 Feature.Groups.Notification.FailedToJoin,Lid worden van community mislukt. Probeer het later opnieuw.
 Feature.Groups.Notification.FailedToLoad,Kan community niet laden. Probeer het later opnieuw.
@@ -5280,6 +5289,7 @@ Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} staa
 Feature.PrivateServers.Description.AnyFriendCanJoin,Elke vriend kan op elk moment deelnemen zonder uitnodiging. Dit werkt hetzelfde als Vrienden toestaan in je serverinstellingen.
 Feature.PrivateServers.Description.FriendsAllowed,Iedereen op je vriendenlijst kan deelnemen zonder uitnodiging
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Aankopen van privéservers worden niet ondersteund in Studio.
+Feature.PrivateServers.Description.PurchaseRenewalTerms,"Door op '{ctaText}' te klikken, ga je akkoord met de {linkStart}Gebruiksvoorwaarden{linkEnd}. Er worden elke maand automatisch kosten in rekening gebracht en je kunt op elk moment opzeggen."
 Feature.PrivateServers.Description.VipServersNotSupported,Deze game ondersteunt geen privéservers.
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Privéserver configureren
 Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,{player} toevoegen aan je privéserver?
@@ -5368,6 +5378,10 @@ Feature.Profile.Label.AgedUpDisplayNameModalCaption,"Je naam kan slechts één k
 "
 Feature.Profile.Label.AgedUpDisplayNameTooShort,Naam moet ten minste 3 tekens bevatten.
 Feature.Profile.Label.Cancel,
+Feature.Profile.Label.CommunityFollowerCountPlural,{count} volgers
+Feature.Profile.Label.CommunityFollowerCountSingular,{count} volger
+Feature.Profile.Label.CommunityMemberCountPlural,{count} leden
+Feature.Profile.Label.CommunityMemberCountSingular,{count} lid
 Feature.Profile.Label.CustomName,Aangepaste naam
 Feature.Profile.Label.CustomizeName,Naam aanpassen
 Feature.Profile.Label.CustomizeNamePlaceholder,
@@ -5641,7 +5655,7 @@ Feature.Schools.Heading.EnterUniversityEmail,Voer het e-mailadres van je univers
 Feature.Schools.Heading.InviteYourClassmates,Je klasgenoten uitnodigen
 Feature.Schools.Heading.InviteYourFriends,Je vrienden uitnodigen
 Feature.Schools.Heading.JoinClassmates,
-Feature.Schools.Heading.MembersWithCount,{count} leden
+Feature.Schools.Heading.MembersWithCount,
 Feature.Schools.Heading.RemoveYourSchool,Je school verwijderen
 Feature.Schools.Heading.SchoolIsLive,Je school is nu beschikbaar
 Feature.Schools.Heading.SchoolUnavailable,Je school is niet beschikbaar
@@ -5758,7 +5772,6 @@ Feature.SocialShare.Label.InviterNotHereError,Organisator niet aanwezig
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,Probeer het later nog een keer.
 Feature.SocialShare.ShareWithPeopleYouKnow,Delen met personen die je kent
-Feature.SocialTab.Label.AddFriendHintBody,Vrienden maken Roblox leuk!
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,Creëer en ontdek community's
 Feature.SocialTab.Label.Groups,

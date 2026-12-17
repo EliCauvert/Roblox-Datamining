@@ -307,6 +307,7 @@ Authentication.Login.Action.Leave,مغادرة
 Authentication.Login.Action.LogInEmailOneTimeCode,إرسال رمز صالح لمرة واحدة عبر البريد إلكتروني
 Authentication.Login.Action.NeedHelp,بحاجة إلى مساعدة؟
 Authentication.Login.Action.Next,
+Authentication.Login.Action.Passkey,مفتاح المرور
 Authentication.Login.Action.QQLogin,تسجيل دخول QQ
 Authentication.Login.Action.QrCode,كود QR
 Authentication.Login.Action.QuickSignIn,
@@ -319,6 +320,7 @@ Authentication.Login.Action.SignInSentenceCase,
 Authentication.Login.Action.SignInWithQrCode,
 Authentication.Login.Action.UsePasskey,استخدام مفتاح مرور
 Authentication.Login.Action.UsernameAndPassword,اسم المستخدم وكلمة المرور
+Authentication.Login.Action.ViewMoreOptions,عرض المزيد من الخيارات
 Authentication.Login.Action.WeChatLogin,تسجيل دخول عبر WeChat
 Authentication.Login.Button.CloseAndSwitchPlatformAccount,يجب الخروج من منصة Roblox للتبديل إلى الحساب على منصة {platformAccountName}
 Authentication.Login.Button.UseDifferentRobloxAccount,استخدِم حساب Roblox مختلف
@@ -337,6 +339,7 @@ Authentication.Login.Description.PasskeyMobileOnly,مفاتيح المرور م�
 Authentication.Login.Description.SigningInWith,جارٍ تسجيل الدخول باستخدام <b>{identifier}</b>
 Authentication.Login.Description.SsoLinkMultiple,وجدنا عدة حسابات على Roblox تستخدم هذا البريد الإلكتروني. اختر واحدًا لربطه بـ {provider} حتى تتمكن من تسجيل الدخول بشكل أسرع، أو أنشئ حسابًا جديدًا.
 Authentication.Login.Description.SsoLinkSingle,وجدنا حسابًا على Roblox يستخدم هذا البريد الإلكتروني. اربطه بـ {provider} لتسجيل الدخول بشكل أسرع، أو أنشئ حسابًا جديدًا.
+Authentication.Login.Description.SwitchXboxAccountClearsInfo,إذا قمت بتبديل الحسابات، فسنمسح المعلومات التي أدخلتها بالفعل.
 Authentication.Login.Description.UsernameHandle,@<b>{username}</b>
 Authentication.Login.Description.VerificationCodeSentTo,إذا كان هناك حساب على منصّة Roblox، فستتلقى كود تحقق على البريد الإلكتروني {email}
 Authentication.Login.Error.PasskeyOnlyAccount,تم إعداد حسابك لتسجيل الدخول باستخدام مفتاح مرور فقط. جرِّب تسجيل الدخول باستخدام مفتاح المرور أو استعادة حسابك.
@@ -349,11 +352,13 @@ Authentication.Login.Heading.IncompatibleAccounts,حسابات غير متواف
 Authentication.Login.Heading.Login,
 Authentication.Login.Heading.LoginRoblox,تسجيل الدخول إلى Roblox
 Authentication.Login.Heading.LoginRobloxAccountSwitching,تسجيل الدخول إلى حساب حاليّ
+Authentication.Login.Heading.MoreOptionsToSignIn,طرق أخرى لتسجيل الدخول
 Authentication.Login.Heading.NewAppAvailable,تنزيل تطبيق Roblox الجديد
 Authentication.Login.Heading.SignIn,
 Authentication.Login.Heading.SignInAnotherWay,تسجيل الدخول بطريقة أخرى
 Authentication.Login.Heading.SignInToRoblox,تسجيل الدخول إلى منصّة Roblox
 Authentication.Login.Heading.SignInWithRoblox,تسجيل الدخول باستخدام Roblox
+Authentication.Login.Heading.SwitchXboxAccount,هل تريد تبديل حساب Xbox؟
 Authentication.Login.Label.AccountSelectorTitle,حدد حسابًا لتسجيل الدخول إليه
 Authentication.Login.Label.AgedUpUsername,أضف username@ فريد
 Authentication.Login.Label.ConnectionError.RetryDisabled,"عذراً، حدثت مشكلة في الوصول إلى خوادمنا.
@@ -2354,7 +2359,7 @@ Feature.Avatar.Title.SelectSet,تحديد المجموعة
 Feature.Avatar.Title.SingleDeleteOutfit,"هل تريد حذف ""{outfitName}""؟"
 Feature.Avatar.Title.TrendingItemWidget,عناصر دارجة
 Feature.Avatar.Title.TrendingLooksWidget,الأنماط الرائجة
-Feature.Avatar.Title.TrendingSearchWidget,المواضيع الرائجة
+Feature.Avatar.Title.TrendingSearchWidget,أجواء هذا الأسبوع
 Feature.Avatar.Title.UnsavedChanges,التغييرات غير محفوظة
 Feature.Avatar.Title.UpdateMakeupLook,هل تريد تحديث هذه الإطلالة؟
 Feature.Avatar.Title.YourTryOns,تجريباتك
@@ -3844,6 +3849,7 @@ Feature.FlyoutSidePanel.Description.SwitchAccountsHere,يمكنك الآن ال�
 Feature.FlyoutSidePanel.Label.TooltipBody,تم نقل ملفك الشخصي والمحتوى والإعدادات إلى موقع جديد.
 Feature.FlyoutSidePanel.Label.TooltipTitle,تم نقل <b>{itemName}</b>
 Feature.FlyoutSidePanel.Title.AccountSwitcherMoved,تم نقل مبدّل الحسابات
+Feature.ForcePasswordlessLogin.ForcePasswordlessLogin.EmailOtp,كود البريد الإلكتروني
 Feature.Friends.Action.AcceptFriend,
 Feature.Friends.Action.AccountDeleted,تم حذف الحساب
 Feature.Friends.Action.Add,
@@ -3917,7 +3923,6 @@ Feature.Friends.Label.ConnectionRequest,طلب صداقة
 Feature.Friends.Label.ContactsCaption,لمساعدتك وأصدقائك في العثور على بعضكم على Roblox، سيقوم Roblox بمزامنة جهات اتصالك بانتظام وتخزين المستخدمين الذين تتطابق معهم. يمكنك تغيير هذا الخيار متى ما شئت في إعدادات الحساب.
 Feature.Friends.Label.FAEEligibleBanner.Body,
 Feature.Friends.Label.FewestInteractions,تفاعلات أقلّ
-Feature.Friends.Label.FindFriendsHintBody,اتصل بالأصدقاء الذين تعرفهم بالفعل أو اكتشف أصدقاء جدد.
 Feature.Friends.Label.Followed,تمت المتابعة
 Feature.Friends.Label.Follower,متابع
 Feature.Friends.Label.Followers,المتابعون لي
@@ -4203,6 +4208,7 @@ Feature.Groups.Heading.MyGroups,مجتمعاتي
 Feature.Groups.Heading.Primary,اساسي
 Feature.Groups.Heading.Rank,الرتبة
 Feature.Groups.Heading.RemovePrimaryGroup,إزالة المجتمع الأساسي
+Feature.Groups.Heading.Roles,الأدوار
 Feature.Groups.Heading.SocialLinksNew,روابط التواصل الاجتماعي
 Feature.Groups.Heading.SocialMedia,وسائل التواصل الاجتماعي
 Feature.Groups.Heading.VerificationRequired,التحقُّق من الحساب مطلوب
@@ -4267,6 +4273,7 @@ Feature.Groups.Modal.ContentTextMedium,"تحقَّق من حسابك للانض�
     - إضافة هاتف وإضافة بريد إلكتروني
     - التحقّق من الهوية
 3. أكمِل عملية التحقُّق"
+Feature.Groups.NetworkError,حدث خطأ ما. الرجاء المحاولة لاحقًا
 Feature.Groups.Notification.FailedToFollow,تعذّرت متابعة الملف الشخصي. يُرجى المحاولة مرة أخرى لاحقًا.
 Feature.Groups.Notification.FailedToJoin,تعذّر الانضمام إلى المجتمع. يُرجى المحاولة مرة أخرى لاحقًا.
 Feature.Groups.Notification.FailedToLoad,تعذّر تحميل المجتمع. يُرجى المحاولة مرة أخرى لاحقًا.
@@ -5711,7 +5718,6 @@ Feature.SocialShare.Label.InviterNotHereError,المدعو لم يعد متوف�
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,حاول مرة أخرى لاحقًا.
 Feature.SocialShare.ShareWithPeopleYouKnow,المشاركة مع الناس الذين تعرفهم
-Feature.SocialTab.Label.AddFriendHintBody,Roblox ممتع أكثر مع الأصدقاء!
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,إنشاء المجتمعات واستكشافها
 Feature.SocialTab.Label.Groups,

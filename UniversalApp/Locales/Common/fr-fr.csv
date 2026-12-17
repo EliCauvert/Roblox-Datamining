@@ -324,6 +324,7 @@ Authentication.Login.Action.Leave,
 Authentication.Login.Action.LogInEmailOneTimeCode,Envoyez-moi un code unique par email
 Authentication.Login.Action.NeedHelp,Besoin d'aide?
 Authentication.Login.Action.Next,
+Authentication.Login.Action.Passkey,Passkey
 Authentication.Login.Action.QQLogin,Connexion QQ
 Authentication.Login.Action.QrCode,Code QR
 Authentication.Login.Action.QuickSignIn,
@@ -336,6 +337,7 @@ Authentication.Login.Action.SignInSentenceCase,
 Authentication.Login.Action.SignInWithQrCode,
 Authentication.Login.Action.UsePasskey,Utiliser le passkey
 Authentication.Login.Action.UsernameAndPassword,Nom d'utilisateur et mot de passe
+Authentication.Login.Action.ViewMoreOptions,Voir plus d'options
 Authentication.Login.Action.WeChatLogin,Connexion WeChat
 Authentication.Login.Button.CloseAndSwitchPlatformAccount,Quitter Roblox pour changer de compte pour {platformAccountName}
 Authentication.Login.Button.UseDifferentRobloxAccount,Utiliser un compte Roblox différent
@@ -354,6 +356,7 @@ Authentication.Login.Description.PasskeyMobileOnly,Les passkeys sont uniquement 
 Authentication.Login.Description.SigningInWith,Connexion avec <b>{identifier}</b>
 Authentication.Login.Description.SsoLinkMultiple,"Plusieurs comptes Roblox utilisent cette adresse e-mail. Choisis-en un à lier à {provider} pour te connecter plus rapidement, ou crée un nouveau compte."
 Authentication.Login.Description.SsoLinkSingle,Un compte Roblox utilise déjà cette adresse e-mail. Lie-le à {provider} pour te connecter plus rapidement ou crée un nouveau compte.
+Authentication.Login.Description.SwitchXboxAccountClearsInfo,"Si tu changes de compte, les informations que tu as déjà saisies seront effacées."
 Authentication.Login.Description.UsernameHandle,@<b>{username}</b>
 Authentication.Login.Description.VerificationCodeSentTo,"Si tu as déjà un compte Roblox, un code de vérification te sera envoyé à l'adresse {email} "
 Authentication.Login.Error.PasskeyOnlyAccount,Ton compte n'a qu'un passkey configuré pour te connecter. Essaie de te connecter avec ton mot de passe ou de récupérer ton compte.
@@ -366,11 +369,13 @@ Authentication.Login.Heading.IncompatibleAccounts,Comptes incompatibles
 Authentication.Login.Heading.Login,Connexion
 Authentication.Login.Heading.LoginRoblox,Connexion à Roblox
 Authentication.Login.Heading.LoginRobloxAccountSwitching,Se connecter au compte existant
+Authentication.Login.Heading.MoreOptionsToSignIn,Plus d'options de connexion
 Authentication.Login.Heading.NewAppAvailable,Télécharge la nouvelle application Roblox
 Authentication.Login.Heading.SignIn,
 Authentication.Login.Heading.SignInAnotherWay,Se connecter d'une autre manière
 Authentication.Login.Heading.SignInToRoblox,Connecte-toi à Roblox
 Authentication.Login.Heading.SignInWithRoblox,Se connecter avec Roblox
+Authentication.Login.Heading.SwitchXboxAccount,Changer de compte Xbox ?
 Authentication.Login.Label.AccountSelectorTitle,Sélectionner le compte pour te connecter
 Authentication.Login.Label.AgedUpUsername,Ajouter un @nomdutilisateur unique
 Authentication.Login.Label.ConnectionError.RetryDisabled,"Désolé, il y a un problème pour atteindre nos serveurs.
@@ -2418,6 +2423,7 @@ Feature.Avatar.Title.SelectSet,Sélectionner un ensemble
 Feature.Avatar.Title.SingleDeleteOutfit,Supprimer « {outfitName} » ?
 Feature.Avatar.Title.TrendingItemWidget,Items tendance
 Feature.Avatar.Title.TrendingLooksWidget,Styles tendance
+Feature.Avatar.Title.TrendingSearchWidget,Les ambiances de cette semaine
 Feature.Avatar.Title.UnsavedChanges,Changements non sauvegardés
 Feature.Avatar.Title.UpdateMakeupLook,Mettre à jour ce look ?
 Feature.Avatar.Title.YourTryOns,Tes essais
@@ -2506,6 +2512,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Publier la dernière version
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,Redémarrer
 Feature.Build.Action.QueueSendNow,Envoyer maintenant
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,Restaurer
@@ -3902,6 +3909,7 @@ Feature.FlyoutSidePanel.Description.SwitchAccountsHere,Tu peux maintenant change
 Feature.FlyoutSidePanel.Label.TooltipBody,"Votre profil, votre contenu et vos paramètres ont été déplacés vers un nouvel emplacement."
 Feature.FlyoutSidePanel.Label.TooltipTitle,<b>{itemName}</b> a été déplacé
 Feature.FlyoutSidePanel.Title.AccountSwitcherMoved,Commutateur de compte déplacé
+Feature.ForcePasswordlessLogin.ForcePasswordlessLogin.EmailOtp,Envoyer le code par e-mail
 Feature.Friends.Action.AcceptFriend,Accepter la demande d'ami
 Feature.Friends.Action.AccountDeleted,Compte supprimé
 Feature.Friends.Action.Add,
@@ -3975,7 +3983,6 @@ Feature.Friends.Label.ConnectionRequest,Demande d'amitié
 Feature.Friends.Label.ContactsCaption,"Pour t'aider, toi et tes amis, à te retrouver sur Roblox, Roblox synchronisera régulièrement tes contacts et stockera les utilisateurs avec lesquels tu t'associes. Tu peux changer cela à tout moment dans les paramètres du compte."
 Feature.Friends.Label.FAEEligibleBanner.Body,
 Feature.Friends.Label.FewestInteractions,Moins d'interactions
-Feature.Friends.Label.FindFriendsHintBody,Connecte-toi avec tes amis que tu connais déjà ou découvre-en de nouveaux.
 Feature.Friends.Label.Followed,Suivi
 Feature.Friends.Label.Follower,Follower
 Feature.Friends.Label.Followers,Abonnés
@@ -4261,6 +4268,7 @@ Feature.Groups.Heading.MyGroups,Mes communautés
 Feature.Groups.Heading.Primary,Principal
 Feature.Groups.Heading.Rank,Rang
 Feature.Groups.Heading.RemovePrimaryGroup,Supprimer la communauté principale
+Feature.Groups.Heading.Roles,Rôles
 Feature.Groups.Heading.SocialLinksNew,Liens sociaux
 Feature.Groups.Heading.SocialMedia,
 Feature.Groups.Heading.VerificationRequired,Vérification du compte requise
@@ -4325,6 +4333,7 @@ Feature.Groups.Modal.ContentTextMedium,"Vérifie ton compte pour rejoindre cette
      – Ajouter un téléphone ET Ajouter une adresse e-mail
      – Vérifier mon identité
 3. Termine la procédure de vérification"
+Feature.Groups.NetworkError,Un problème est survenu. Réessayer plus tard
 Feature.Groups.Notification.FailedToFollow,Impossible de suivre le profil. Réessaie plus tard.
 Feature.Groups.Notification.FailedToJoin,Impossible de rejoindre la communauté. Réessaie plus tard.
 Feature.Groups.Notification.FailedToLoad,Impossible de charger la communauté. Réessaie plus tard.
@@ -5770,7 +5779,6 @@ Feature.SocialShare.Label.InviterNotHereError,L'invitant n'est pas ici
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,Réessayer plus tard.
 Feature.SocialShare.ShareWithPeopleYouKnow,Partager avec des personnes que tu connais
-Feature.SocialTab.Label.AddFriendHintBody,Les amis rendent Roblox amusant !
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,Créer et découvrir des communautés
 Feature.SocialTab.Label.Groups,
@@ -6303,7 +6311,7 @@ InGame.CommonUI.Button.Retry,Réessaye
 InGame.CommonUI.Label.FAQWebviewTitle,FAQ sur les voix
 InGame.ConnectionError.Action.JoinNewServer,Rejoins un nouveau serveur
 InGame.ConnectionError.Action.JoinTheLine,Rejoins la file d'attente
-InGame.ConnectionError.Action.Restart,Redémarrer
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Description.DontWantToWait,Tu ne veux pas attendre ?
 InGame.ConnectionError.Description.FriendsServerIsFullJoiningNewServer,Le serveur de ton ami est complet. Connexion à un nouveau serveur…
 InGame.ConnectionError.Description.FriendsServerIsFullWaitingToJoin,Le serveur de ton ami est complet. Connexion en attente…

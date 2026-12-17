@@ -324,6 +324,7 @@ Authentication.Login.Action.Leave,Ayrıl
 Authentication.Login.Action.LogInEmailOneTimeCode,Tek Kullanımlık Kodu Bana E-postayla Gönder
 Authentication.Login.Action.NeedHelp,Yardıma mı ihtiyacın var?
 Authentication.Login.Action.Next,
+Authentication.Login.Action.Passkey,Geçiş Anahtarı
 Authentication.Login.Action.QQLogin,QQ Girişi
 Authentication.Login.Action.QrCode,QR kodu
 Authentication.Login.Action.QuickSignIn,
@@ -336,6 +337,7 @@ Authentication.Login.Action.SignInSentenceCase,
 Authentication.Login.Action.SignInWithQrCode,
 Authentication.Login.Action.UsePasskey,Geçiş anahtarı kullan
 Authentication.Login.Action.UsernameAndPassword,Kullanıcı adı ve şifre
+Authentication.Login.Action.ViewMoreOptions,Daha fazla seçenek görüntüle
 Authentication.Login.Action.WeChatLogin,WeChat Girişi
 Authentication.Login.Button.CloseAndSwitchPlatformAccount,{platformAccountName} hesabını değiştirmek için Roblox'tan çıkış yap
 Authentication.Login.Button.UseDifferentRobloxAccount,Farklı bir Roblox hesabı kullan
@@ -354,6 +356,7 @@ Authentication.Login.Description.PasskeyMobileOnly,Geçiş anahtarları yalnızc
 Authentication.Login.Description.SigningInWith,<b>{identifier}</b> ile giriş yapılıyor
 Authentication.Login.Description.SsoLinkMultiple,Bu e-posta adresini kullanan birden fazla Roblox hesabı bulduk. Daha hızlı giriş yapabilmek için {provider} ile bağlayacağın bir hesap seç veya yeni bir hesap oluştur.
 Authentication.Login.Description.SsoLinkSingle,Bu e-posta adresini kullanan bir Roblox hesabı bulduk. Daha hızlı giriş yapmak için bu hesabı {provider} ile bağla veya yeni bir hesap oluştur.
+Authentication.Login.Description.SwitchXboxAccountClearsInfo,Hesap değiştirirsen daha önce girdiğin bilgileri sileceğiz.
 Authentication.Login.Description.UsernameHandle,@<b>{username}</b>
 Authentication.Login.Description.VerificationCodeSentTo,Bir Roblox hesabı varsa {email} adresine bir doğrulama kodu alacaksın
 Authentication.Login.Error.PasskeyOnlyAccount,Hesabına yalnızca giriş yapmak için bir geçiş anahtarı ayarlanmış. Geçiş anahtarınla giriş yapmayı dene veya hesabını kurtar.
@@ -366,11 +369,13 @@ Authentication.Login.Heading.IncompatibleAccounts,Uyumsuz Hesaplar
 Authentication.Login.Heading.Login,
 Authentication.Login.Heading.LoginRoblox,Roblox'a Giriş Yap
 Authentication.Login.Heading.LoginRobloxAccountSwitching,Mevcut Hesaba Giriş
+Authentication.Login.Heading.MoreOptionsToSignIn,Giriş yapmak için daha fazla seçenek
 Authentication.Login.Heading.NewAppAvailable,Yeni Roblox Uygulamasını İndir
 Authentication.Login.Heading.SignIn,
 Authentication.Login.Heading.SignInAnotherWay,Başka bir yöntemle giriş yap
 Authentication.Login.Heading.SignInToRoblox,Roblox'a giriş yap
 Authentication.Login.Heading.SignInWithRoblox,Roblox ile giriş yap
+Authentication.Login.Heading.SwitchXboxAccount,Xbox hesabı değiştirilsin mi?
 Authentication.Login.Label.AccountSelectorTitle,Giriş Yapılacak Hesabı Seç
 Authentication.Login.Label.AgedUpUsername,Eşsiz bir @kullanıcıadı ekle
 Authentication.Login.Label.ConnectionError.RetryDisabled,"Üzgünüz, sunucularımıza ulaşırken bir sorun oluştu.
@@ -2374,6 +2379,7 @@ Feature.Avatar.Title.SelectSet,Set seç
 Feature.Avatar.Title.SingleDeleteOutfit,"""{outfitName}"" silinsin mi?"
 Feature.Avatar.Title.TrendingItemWidget,Popüler Öğeler
 Feature.Avatar.Title.TrendingLooksWidget,Popüler Tarzlar
+Feature.Avatar.Title.TrendingSearchWidget,Bu Haftanın Hissiyatı
 Feature.Avatar.Title.UnsavedChanges,Kaydedilmemiş Değişiklikler
 Feature.Avatar.Title.UpdateMakeupLook,Bu görünüm güncellensin mi?
 Feature.Avatar.Title.YourTryOns,Üstünde Denediklerin
@@ -2462,6 +2468,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,En sonuncuyu yayınla
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,Yeniden Başlat
 Feature.Build.Action.QueueSendNow,Şimdi gönder
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,Geri Yükle
@@ -2925,7 +2932,11 @@ Feature.Build.Message.FilesTrunatedSingular,1 dosya ekledik. Geri kalanını bir
 Feature.Build.Message.FilesTruncated,{count} dosya ekledik. Geri kalanını bir sonraki mesajında ekle.
 Feature.Build.Message.FinishedTitle,{TITLE} tamamlandı
 Feature.Build.Message.FriendsLoadFailed,Arkadaşlar yüklenemedi. Tekrar dene.
+Feature.Build.Message.FtuxHintArtStyle,Nasıl görünmeli?
+Feature.Build.Message.FtuxHintCoreLoop,Oyuncular ne yapıyor?
+Feature.Build.Message.FtuxHintGenre,Ne tür bir oyun yapmak istiyorsun?
 Feature.Build.Message.FtuxHintSend,Daha fazla ayrıntı ekle veya hazır olduğunda gönder.
+Feature.Build.Message.FtuxHintWorld,Nerede geçiyor?
 Feature.Build.Message.GameNotCreated,Oyunun oluşturulmadı. Tekrar dene.
 Feature.Build.Message.GamePublishFailed,Oyunun yayınlanamadı. Tekrar dene.
 Feature.Build.Message.GameShared,Oyun paylaşıldı
@@ -3858,6 +3869,7 @@ Feature.FlyoutSidePanel.Description.SwitchAccountsHere,Artık buradan hesap değ
 Feature.FlyoutSidePanel.Label.TooltipBody,"Profilin, içeriğin ve ayarların yeni bir konuma taşındı."
 Feature.FlyoutSidePanel.Label.TooltipTitle,<b>{itemName}</b> taşındı
 Feature.FlyoutSidePanel.Title.AccountSwitcherMoved,Hesap değiştirici taşındı
+Feature.ForcePasswordlessLogin.ForcePasswordlessLogin.EmailOtp,E-posta kodu
 Feature.Friends.Action.AcceptFriend,Arkadaşı kabul et
 Feature.Friends.Action.AccountDeleted,Hesap silindi
 Feature.Friends.Action.Add,
@@ -3931,7 +3943,6 @@ Feature.Friends.Label.ConnectionRequest,Arkadaşlık isteği
 Feature.Friends.Label.ContactsCaption,"Senin ve arkadaşlarının birbirinizi Roblox'ta bulmanıza yardımcı olmak için Roblox, rehberini düzenli olarak senkronize eder ve hangi kullanıcılarla eşleştiğini kaydeder. Bunu hesap ayarlarından istediğin zaman değiştirebilirsin."
 Feature.Friends.Label.FAEEligibleBanner.Body,Güvenilir arkadaşları eklemek için önce yaş kontrolünü tamamla.
 Feature.Friends.Label.FewestInteractions,En Az Etkileşim
-Feature.Friends.Label.FindFriendsHintBody,Hâlihazırda tanıdığın arkadaşlarınla bağlantı kur veya yeni arkadaşlar keşfet.
 Feature.Friends.Label.Followed,Takip Edilen
 Feature.Friends.Label.Follower,Takipçi
 Feature.Friends.Label.Followers,Takipçiler
@@ -4037,6 +4048,8 @@ Feature.FriendsActivityFeed.Timestamp.OneHourAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneMinuteAbbreviated,1 dk.
 Feature.FriendsActivityFeed.Timestamp.OneWeekAbbreviated,1 hft.
 Feature.FriendsActivityFeed.Timestamp.WeeksAbbreviatedPlural,{num_weeks} hft.
+Feature.FriendsCalling.Label.SomethingWentWrong,
+Feature.FriendsCalling.Label.YourCallEnded,Aramanız sona erdi
 Feature.FriendsMenu.Label.SelectedFriendsCount,{numerator}/{denominator} arkadaş seçildi
 Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,{selectedCount} arkadaş seçildi
 Feature.GameBadges.Label.Experience,
@@ -4217,6 +4230,7 @@ Feature.Groups.Heading.MyGroups,Topluluklarım
 Feature.Groups.Heading.Primary,Ana
 Feature.Groups.Heading.Rank,Rütbe
 Feature.Groups.Heading.RemovePrimaryGroup,Ana Topluluktan kaldır
+Feature.Groups.Heading.Roles,Roller
 Feature.Groups.Heading.SocialLinksNew,Sosyal bağlantılar
 Feature.Groups.Heading.SocialMedia,Sosyal Medya
 Feature.Groups.Heading.VerificationRequired,Hesap doğrulaması gerekli
@@ -4281,6 +4295,7 @@ Feature.Groups.Modal.ContentTextMedium,"Bu topluluğa katılmak için hesabını
    - Telefon Ekle VE E-posta Ekle
    - Kimlik Doğrulama
 3. Doğrulama işlemini tamamla"
+Feature.Groups.NetworkError,Bir şeyler yanlış gitti. Lütfen daha sonra tekrar dene
 Feature.Groups.Notification.FailedToFollow,Profil takip edilemedi. Lütfen daha sonra tekrar dene.
 Feature.Groups.Notification.FailedToJoin,Topluluğa katılım başarısız oldu. Lütfen daha sonra tekrar dene.
 Feature.Groups.Notification.FailedToLoad,Topluluk yüklenemedi. Lütfen daha sonra tekrar dene.
@@ -5248,6 +5263,7 @@ Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,"{username} hen�
 Feature.PrivateServers.Description.AnyFriendCanJoin,"Arkadaşların davet edilmeden de istedikleri zaman katılabilir. Bunun işleyişi, sunucu ayarlarındaki ""İzin verilen arkadaşlar"" ile aynıdır."
 Feature.PrivateServers.Description.FriendsAllowed,Arkadaş listendeki herkes davet edilmeden katılabilir
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Özel sunucu satın alma işlemleri Studio'da desteklenmiyor.
+Feature.PrivateServers.Description.PurchaseRenewalTerms,"""{ctaText}"" düğmesine tıklayarak {linkStart}Kullanım Koşulları{linkEnd}'nı kabul etmiş olursun. Her ay senden otomatik olarak ücret alınır ve dilediğin zaman iptal edebilirsin."
 Feature.PrivateServers.Description.VipServersNotSupported,"Bu oyun, özel sunucuları desteklemiyor."
 Feature.PrivateServers.Heading.ConfigurePrivateServer,Özel Sunucuyu Yapılandır
 Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,{player} özel sunucuna eklensin mi?
@@ -5336,6 +5352,10 @@ Feature.Profile.Label.AgedUpDisplayNameModalCaption,"Adın yalnızca 7 günde bi
 "
 Feature.Profile.Label.AgedUpDisplayNameTooShort,Ad en az 3 karakterden oluşmalı.
 Feature.Profile.Label.Cancel,
+Feature.Profile.Label.CommunityFollowerCountPlural,{count} Takipçi
+Feature.Profile.Label.CommunityFollowerCountSingular,
+Feature.Profile.Label.CommunityMemberCountPlural,{count} Üye
+Feature.Profile.Label.CommunityMemberCountSingular,
 Feature.Profile.Label.CustomName,Özel Ad
 Feature.Profile.Label.CustomizeName,Adı özelleştir
 Feature.Profile.Label.CustomizeNamePlaceholder,
@@ -5726,7 +5746,6 @@ Feature.SocialShare.Label.InviterNotHereError,Davet Eden Burada Değil
 Feature.SocialShare.Response.Error,Bir şeyler yanlış gitti.
 Feature.SocialShare.Response.Error.Subtext,Daha sonra tekrar dene.
 Feature.SocialShare.ShareWithPeopleYouKnow,Tanıdığın kişilerle paylaş
-Feature.SocialTab.Label.AddFriendHintBody,Roblox'u eğlenceli kılan şey arkadaşlardır!
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,Topluluklar oluştur ve keşfet
 Feature.SocialTab.Label.Groups,
@@ -5950,8 +5969,8 @@ Feature.VerificationUpsell.Action.AddPhone,
 Feature.VerificationUpsell.Action.AddPhoneVoice,Sesli Sohbet için Telefon ekle
 Feature.VerificationUpsell.Action.ChangeEmail,E-posta Adresini Değiştir
 Feature.VerificationUpsell.Action.ChangeNumber,Numarayı Değiştir
-Feature.VerificationUpsell.Action.ChangePhoneNumber,Telefon Numarasını Değiştir
-Feature.VerificationUpsell.Action.CodeResent,
+Feature.VerificationUpsell.Action.ChangePhoneNumber,Telefon numarasını değiştir
+Feature.VerificationUpsell.Action.CodeResent,Kod gönderildi
 Feature.VerificationUpsell.Action.Continue,
 Feature.VerificationUpsell.Action.ContinueLogOut,Çıkış yapmaya devam et
 Feature.VerificationUpsell.Action.Edit,
@@ -5964,7 +5983,7 @@ Feature.VerificationUpsell.Action.NotNow,
 Feature.VerificationUpsell.Action.NotNow.2,
 Feature.VerificationUpsell.Action.Ok,
 Feature.VerificationUpsell.Action.PrivacyPolicy,
-Feature.VerificationUpsell.Action.ResendCode,Kodu Tekrar Gönder
+Feature.VerificationUpsell.Action.ResendCode,
 Feature.VerificationUpsell.Action.ResendConfirmationEmail,E-postayı tekrar gönder
 Feature.VerificationUpsell.Action.SendConfirmationEmail,Onay E-postası Gönder
 Feature.VerificationUpsell.Action.TermsOfUse,
@@ -5994,7 +6013,7 @@ Feature.VerificationUpsell.Heading.AddEmail,Önce Hesabını Doğrula
 Feature.VerificationUpsell.Heading.FinishAccountSetup,Hesap Kurulumunu Tamamla
 Feature.VerificationUpsell.Heading.PhoneNumberVerified,Telefon numarası doğrulandı!
 Feature.VerificationUpsell.Heading.TryVoiceChat,Sesli sohbeti dene
-Feature.VerificationUpsell.Heading.VerificationCode,Doğrulama Kodu
+Feature.VerificationUpsell.Heading.VerificationCode,
 Feature.VerificationUpsell.Heading.VerifiedSuccessfully.V2,Başarıyla doğrulandı!
 Feature.VerificationUpsell.Heading.VerifyEmail,E-postanı Kontrol Et
 Feature.VerificationUpsell.Heading.VerifyOnLogout,Hesabın Kilitlenmesin!
@@ -6010,7 +6029,7 @@ Feature.VerificationUpsell.Label.EnterCode,Az önce {phoneNumber} numarasına g�
 Feature.VerificationUpsell.Label.PasswordInputPlaceholder,Hesap Şifresini Doğrula
 Feature.VerificationUpsell.Label.PhoneNumber,Telefon numarası
 Feature.VerificationUpsell.Label.SixDigitCode,
-Feature.VerificationUpsell.Label.VerifyPhoneNumber,Telefon Numarasını Doğrula
+Feature.VerificationUpsell.Label.VerifyPhoneNumber,Telefon numarasını doğrula
 Feature.VerificationUpsell.Label.Verifying,Doğrulanıyor
 Feature.VerificationUpsell.Message.Confirmation,Doğrulama kodunu {phoneNumber} numarasına kısa mesajla göndereceğiz. SMS ücretleri uygulanabilir.
 Feature.VerificationUpsell.Message.ConfirmationEmailNotSent,Onay e-postası gönderilmedi. Lütfen daha sonra tekrar dene.
@@ -6259,7 +6278,7 @@ InGame.CommonUI.Button.Retry,
 InGame.CommonUI.Label.FAQWebviewTitle,Ses SSS
 InGame.ConnectionError.Action.JoinNewServer,Yeni sunucuya katıl
 InGame.ConnectionError.Action.JoinTheLine,Sıraya katıl
-InGame.ConnectionError.Action.Restart,Yeniden Başlat
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Description.DontWantToWait,Beklemek istemiyor musun?
 InGame.ConnectionError.Description.FriendsServerIsFullJoiningNewServer,Arkadaşının sunucusu dolu. Yeni sunucuya katılıyorsun.
 InGame.ConnectionError.Description.FriendsServerIsFullWaitingToJoin,Arkadaşının sunucusu dolu. Katılmak için bekleniyor.

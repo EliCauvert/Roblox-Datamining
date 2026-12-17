@@ -307,6 +307,7 @@ Authentication.Login.Action.Leave,离开
 Authentication.Login.Action.LogInEmailOneTimeCode,通过电子邮件向我发送一次性验证码
 Authentication.Login.Action.NeedHelp,需要帮助？
 Authentication.Login.Action.Next,
+Authentication.Login.Action.Passkey,通行密钥
 Authentication.Login.Action.QQLogin,QQ 登录
 Authentication.Login.Action.QrCode,二维码
 Authentication.Login.Action.QuickSignIn,
@@ -319,6 +320,7 @@ Authentication.Login.Action.SignInSentenceCase,
 Authentication.Login.Action.SignInWithQrCode,
 Authentication.Login.Action.UsePasskey,使用通行密钥
 Authentication.Login.Action.UsernameAndPassword,用户名和密码
+Authentication.Login.Action.ViewMoreOptions,查看更多选项
 Authentication.Login.Action.WeChatLogin,微信登录
 Authentication.Login.Button.CloseAndSwitchPlatformAccount,退出 Roblox 以切换为 {platformAccountName} 帐户
 Authentication.Login.Button.UseDifferentRobloxAccount,使用其他 Roblox 帐户
@@ -337,6 +339,7 @@ Authentication.Login.Description.PasskeyMobileOnly,通行密钥仅适用于移�
 Authentication.Login.Description.SigningInWith,通过 <b>{identifier}</b> 登录
 Authentication.Login.Description.SsoLinkMultiple,我们发现了多个使用此邮箱的 Roblox 帐户。你可以选择一个邮箱并关联至 {provider}，以便更快登录，也可以创建新帐户。
 Authentication.Login.Description.SsoLinkSingle,我们发现了一个使用此邮箱的 Roblox 帐户。你可以将其关联至 {provider} ，以便更快登录，也可以创建一个新帐户。
+Authentication.Login.Description.SwitchXboxAccountClearsInfo,如果切换帐户，我们将清除你已输入的信息。
 Authentication.Login.Description.UsernameHandle,@<b>{username}</b>
 Authentication.Login.Description.VerificationCodeSentTo,如果 Roblox 帐户存在，你将通过 {email} 收到验证码
 Authentication.Login.Error.PasskeyOnlyAccount,你的帐户只设置了登录密码。请尝试使用你的通行密钥登录，或恢复你的帐户。
@@ -349,11 +352,13 @@ Authentication.Login.Heading.IncompatibleAccounts,帐户不兼容
 Authentication.Login.Heading.Login,
 Authentication.Login.Heading.LoginRoblox,登录 Roblox
 Authentication.Login.Heading.LoginRobloxAccountSwitching,登录至现有帐户
+Authentication.Login.Heading.MoreOptionsToSignIn,更多登录选项
 Authentication.Login.Heading.NewAppAvailable,下载新的 Roblox App
 Authentication.Login.Heading.SignIn,
 Authentication.Login.Heading.SignInAnotherWay,以其他方式登录
 Authentication.Login.Heading.SignInToRoblox,
 Authentication.Login.Heading.SignInWithRoblox,使用 Roblox 登录
+Authentication.Login.Heading.SwitchXboxAccount,要切换 Xbox 帐户吗？
 Authentication.Login.Label.AccountSelectorTitle,选择要登录的帐户
 Authentication.Login.Label.AgedUpUsername,添加一个独特的 @username
 Authentication.Login.Label.ConnectionError.RetryDisabled,"抱歉，连接服务器时发生问题。
@@ -2399,7 +2404,7 @@ Feature.Avatar.Title.SelectSet,选择集合
 Feature.Avatar.Title.SingleDeleteOutfit,要删除“{outfitName}”吗？
 Feature.Avatar.Title.TrendingItemWidget,热门道具
 Feature.Avatar.Title.TrendingLooksWidget,热门造型
-Feature.Avatar.Title.TrendingSearchWidget,热门话题
+Feature.Avatar.Title.TrendingSearchWidget,本周人气精选
 Feature.Avatar.Title.UnsavedChanges,未保存的更改
 Feature.Avatar.Title.UpdateMakeupLook,要更新这个造型吗？
 Feature.Avatar.Title.YourTryOns,你的试穿
@@ -2488,6 +2493,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,发布最新版本
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,重启
 Feature.Build.Action.QueueSendNow,立即发送
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,恢复
@@ -2951,7 +2957,11 @@ Feature.Build.Message.FilesTrunatedSingular,我们添加了 1 个文件。请在
 Feature.Build.Message.FilesTruncated,我们添加了 {count} 个文件。请在下一条信息中添加其余文件。
 Feature.Build.Message.FinishedTitle,{TITLE}已完成
 Feature.Build.Message.FriendsLoadFailed,无法加载好友。请重试。
+Feature.Build.Message.FtuxHintArtStyle,游戏的美术风格应该是什么样子？
+Feature.Build.Message.FtuxHintCoreLoop,玩家要做些什么？
+Feature.Build.Message.FtuxHintGenre,你想制作哪种类型的游戏？
 Feature.Build.Message.FtuxHintSend,添加更多详细信息，或在准备就绪后发送。
+Feature.Build.Message.FtuxHintWorld,游戏发生在什么地方？
 Feature.Build.Message.GameNotCreated,你的游戏未创建。请重试。
 Feature.Build.Message.GamePublishFailed,你的游戏无法发布。请重试。
 Feature.Build.Message.GameShared,游戏已分享
@@ -3882,6 +3892,7 @@ Feature.FlyoutSidePanel.Description.SwitchAccountsHere,你现在可以在这里�
 Feature.FlyoutSidePanel.Label.TooltipBody,你的个人资料、内容和设置已移至新位置。
 Feature.FlyoutSidePanel.Label.TooltipTitle,“<b>{itemName}</b>”已移动
 Feature.FlyoutSidePanel.Title.AccountSwitcherMoved,帐户切换器已更改位置
+Feature.ForcePasswordlessLogin.ForcePasswordlessLogin.EmailOtp,
 Feature.Friends.Action.AcceptFriend,
 Feature.Friends.Action.AccountDeleted,帐户已被删除
 Feature.Friends.Action.Add,
@@ -3955,7 +3966,6 @@ Feature.Friends.Label.ConnectionRequest,
 Feature.Friends.Label.ContactsCaption,为了帮助你和好友在 Roblox 上找到对方。Roblox 将定期同步你的联系人信息并存储相应的 Roblox 用户。你可以随时在设置页面修改此设置。
 Feature.Friends.Label.FAEEligibleBanner.Body,
 Feature.Friends.Label.FewestInteractions,最少互动
-Feature.Friends.Label.FindFriendsHintBody,与你已经认识的朋友联系，或者发现更多新朋友。
 Feature.Friends.Label.Followed,已关注
 Feature.Friends.Label.Follower,粉丝
 Feature.Friends.Label.Followers,
@@ -4061,6 +4071,8 @@ Feature.FriendsActivityFeed.Timestamp.OneHourAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneMinuteAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneWeekAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.WeeksAbbreviatedPlural,
+Feature.FriendsCalling.Label.SomethingWentWrong,
+Feature.FriendsCalling.Label.YourCallEnded,你的通话已结束
 Feature.FriendsMenu.Label.SelectedFriendsCount,已选择 {numerator}/{denominator} 位好友
 Feature.FriendsMenu.Label.SelectedFriendsCountNoLimit,已选择 {selectedCount} 位好友
 Feature.GameBadges.Label.Experience,
@@ -4241,6 +4253,7 @@ Feature.Groups.Heading.MyGroups,我的社区
 Feature.Groups.Heading.Primary,主要
 Feature.Groups.Heading.Rank,等级
 Feature.Groups.Heading.RemovePrimaryGroup,移除主要社区
+Feature.Groups.Heading.Roles,
 Feature.Groups.Heading.SocialLinksNew,社交链接
 Feature.Groups.Heading.SocialMedia,社交媒体
 Feature.Groups.Heading.VerificationRequired,需要帐户验证
@@ -4304,6 +4317,7 @@ Feature.Groups.Modal.ContentTextMedium,"请验证你的帐户以加入此社区�
  -添加手机号并添加邮箱
  -完成年龄验证
 3. 完成整个验证流程即可加入"
+Feature.Groups.NetworkError,发生错误，请稍后重试
 Feature.Groups.Notification.FailedToFollow,关注个人资料失败。请稍后重试。
 Feature.Groups.Notification.FailedToJoin,加入社区失败。请稍后重试。
 Feature.Groups.Notification.FailedToLoad,加载社区失败。请稍后重试。
@@ -5271,6 +5285,7 @@ Feature.PrivateServers.Description.AddPlayerToYourPrivateServer,{username} 尚�
 Feature.PrivateServers.Description.AnyFriendCanJoin,任何好友都可以随时加入，无需邀请。此功能与服务器设置中“允许好友加入”的运作方式相同。
 Feature.PrivateServers.Description.FriendsAllowed,你的好友列表中的任何人都无需邀请即可加入
 Feature.PrivateServers.Description.PrivateServerPurchaseUnavailableInStudio,Studio 中不支持购买私人服务器。
+Feature.PrivateServers.Description.PurchaseRenewalTerms,点按“{ctaText}”，即表示你同意{linkStart}使用条款{linkEnd}。系统将自动按月向你收取费用，你可以随时取消。
 Feature.PrivateServers.Description.VipServersNotSupported,此游戏不支持私人服务器。
 Feature.PrivateServers.Heading.ConfigurePrivateServer,配置私人服务器
 Feature.PrivateServers.Label.AddPlayerToYourPrivateServer,要将 {player} 添加到你的私人服务器吗？
@@ -5359,6 +5374,10 @@ Feature.Profile.Label.AgedUpDisplayNameModalCaption,"您的名称每 7 天只能
 "
 Feature.Profile.Label.AgedUpDisplayNameTooShort,名称应至少包含 3 个字符。
 Feature.Profile.Label.Cancel,
+Feature.Profile.Label.CommunityFollowerCountPlural,{count} 名粉丝
+Feature.Profile.Label.CommunityFollowerCountSingular,
+Feature.Profile.Label.CommunityMemberCountPlural, {count} 名成员
+Feature.Profile.Label.CommunityMemberCountSingular,{count} 名成员
 Feature.Profile.Label.CustomName,自定义名称
 Feature.Profile.Label.CustomizeName,
 Feature.Profile.Label.CustomizeNamePlaceholder,
@@ -5632,7 +5651,7 @@ Feature.Schools.Heading.EnterUniversityEmail,输入你的大学电子邮箱
 Feature.Schools.Heading.InviteYourClassmates,邀请你的同学
 Feature.Schools.Heading.InviteYourFriends,邀请你的好友
 Feature.Schools.Heading.JoinClassmates,
-Feature.Schools.Heading.MembersWithCount,{count} 名成员
+Feature.Schools.Heading.MembersWithCount,
 Feature.Schools.Heading.RemoveYourSchool,移除你的学校
 Feature.Schools.Heading.SchoolIsLive,添加学校功能现已上线
 Feature.Schools.Heading.SchoolUnavailable,学校不可用
@@ -5749,7 +5768,6 @@ Feature.SocialShare.Label.InviterNotHereError,邀请者不在这里
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,请稍后重试。
 Feature.SocialShare.ShareWithPeopleYouKnow,分享给你认识的人
-Feature.SocialTab.Label.AddFriendHintBody,好友可让 Roblox 更加有趣！
 Feature.SocialTab.Label.Connect,
 Feature.SocialTab.Label.CreateAndExploreGroups,创建和探索社区
 Feature.SocialTab.Label.Groups,
@@ -6282,7 +6300,7 @@ InGame.CommonUI.Button.Retry,
 InGame.CommonUI.Label.FAQWebviewTitle,语音常见问题
 InGame.ConnectionError.Action.JoinNewServer,加入新服务器
 InGame.ConnectionError.Action.JoinTheLine,加入队列
-InGame.ConnectionError.Action.Restart,重启
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Description.DontWantToWait,不想等待？
 InGame.ConnectionError.Description.FriendsServerIsFullJoiningNewServer,好友的服务器已满。正在加入新服务器。
 InGame.ConnectionError.Description.FriendsServerIsFullWaitingToJoin,好友的服务器已满。正在等待加入。
@@ -6353,7 +6371,7 @@ Notifications.DesktopPushNotificationPrompts.Description.SystemTrayPrompt,Roblox
 Notifications.DesktopPushNotificationPrompts.Heading.EnablePrompt,在后台保持连接
 Notifications.DesktopPushNotificationPrompts.Heading.SystemTrayPrompt,Roblox 始终触手可及
 Notifications.DesktopPushNotificationPrompts.Label.GetNotifications,接收通知
-Notifications.Moments.Body.MomentPostFailed,发生错误，请稍后重试
+Notifications.Moments.Body.MomentPostFailed,
 Notifications.Moments.Body.MomentPostModerated,你发布的精彩瞬间违反了我们的社区准则
 Notifications.Moments.Body.MomentPostSuccess,其他人现在可以观看并做出反应
 Notifications.Moments.Title.MomentPostFailed,精彩瞬间未发布

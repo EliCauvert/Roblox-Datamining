@@ -324,6 +324,7 @@ Authentication.Login.Action.Leave,Rời khỏi
 Authentication.Login.Action.LogInEmailOneTimeCode,Gửi mã một lần cho tôi qua email
 Authentication.Login.Action.NeedHelp,Bạn cần trợ giúp?
 Authentication.Login.Action.Next,
+Authentication.Login.Action.Passkey,Mã xác nhận
 Authentication.Login.Action.QQLogin,Đăng nhập bằng QQ
 Authentication.Login.Action.QrCode,Mã QR
 Authentication.Login.Action.QuickSignIn,Đăng nhập nhanh
@@ -336,6 +337,7 @@ Authentication.Login.Action.SignInSentenceCase,
 Authentication.Login.Action.SignInWithQrCode,
 Authentication.Login.Action.UsePasskey,Sử dụng mã xác nhận
 Authentication.Login.Action.UsernameAndPassword,Tên người dùng và mật khẩu
+Authentication.Login.Action.ViewMoreOptions,Xem những cách khác
 Authentication.Login.Action.WeChatLogin,Đăng nhập bằng WeChat
 Authentication.Login.Button.CloseAndSwitchPlatformAccount,Thoát Roblox để chuyển tài khoản sang {platformAccountName}
 Authentication.Login.Button.UseDifferentRobloxAccount,Sử dụng tài khoản Roblox khác
@@ -354,6 +356,7 @@ Authentication.Login.Description.PasskeyMobileOnly,Mã xác nhận chỉ dùng �
 Authentication.Login.Description.SigningInWith,Đăng nhập bằng <b>{identifier}</b>
 Authentication.Login.Description.SsoLinkMultiple,"Chúng tôi tìm thấy nhiều tài khoản Roblox đang dùng email này. Hãy chọn một tài khoản để liên kết với {provider} giúp đăng nhập nhanh hơn, hoặc hãy tạo tài khoản mới."
 Authentication.Login.Description.SsoLinkSingle,"Chúng tôi tìm thấy một tài khoản Roblox đang dùng email này. Hãy liên kết tài khoản đó với {provider} để đăng nhập nhanh hơn, hoặc hãy tạo tài khoản mới."
+Authentication.Login.Description.SwitchXboxAccountClearsInfo,"Nếu bạn đổi sang tài khoản khác, chúng tôi sẽ xóa thông tin bạn đã nhập."
 Authentication.Login.Description.UsernameHandle,@<b>{username}</b>
 Authentication.Login.Description.VerificationCodeSentTo,"Nếu tài khoản Roblox tồn tại, bạn sẽ nhận được mã xác minh tại địa chỉ {email}"
 Authentication.Login.Error.PasskeyOnlyAccount,Tài khoản của bạn được thiết lập ở chế độ chỉ cho phép đăng nhập bằng khóa bảo mật. Hãy đăng nhập bằng khóa bảo mật hoặc tiến hành khôi phục tài khoản.
@@ -366,11 +369,13 @@ Authentication.Login.Heading.IncompatibleAccounts,Tài khoản không phù hợp
 Authentication.Login.Heading.Login,
 Authentication.Login.Heading.LoginRoblox,Đăng nhập vào Roblox
 Authentication.Login.Heading.LoginRobloxAccountSwitching,Đăng nhập vào tài khoản hiện có
+Authentication.Login.Heading.MoreOptionsToSignIn,Đăng nhập bằng cách khác
 Authentication.Login.Heading.NewAppAvailable,Tải ứng dụng Roblox mới
 Authentication.Login.Heading.SignIn,
-Authentication.Login.Heading.SignInAnotherWay,Đăng nhập bằng cách khác
+Authentication.Login.Heading.SignInAnotherWay,
 Authentication.Login.Heading.SignInToRoblox,
 Authentication.Login.Heading.SignInWithRoblox,Đăng nhập bằng Roblox
+Authentication.Login.Heading.SwitchXboxAccount,Đổi tài khoản Xbox?
 Authentication.Login.Label.AccountSelectorTitle,Chọn tài khoản để đăng nhập
 Authentication.Login.Label.AgedUpUsername,Thêm một @ten_nguoi_dung độc nhất
 Authentication.Login.Label.ConnectionError.RetryDisabled,"Rất tiếc, tiến trình kết nối với máy chủ của chúng tôi đã xảy ra vấn đề.
@@ -2418,6 +2423,7 @@ Feature.Avatar.Title.SelectSet,Chọn bộ
 Feature.Avatar.Title.SingleDeleteOutfit,"Xóa ""{outfitName}""?"
 Feature.Avatar.Title.TrendingItemWidget,Vật Phẩm Thịnh Hành
 Feature.Avatar.Title.TrendingLooksWidget,Phong cách thịnh hành
+Feature.Avatar.Title.TrendingSearchWidget,Bầu Không Khí Tuần Này
 Feature.Avatar.Title.UnsavedChanges,Các Thay Đổi Chưa Lưu
 Feature.Avatar.Title.UpdateMakeupLook,Bạn muốn cập nhật kiểu trang điểm này?
 Feature.Avatar.Title.YourTryOns,Đồ Mặc Thử Của Bạn
@@ -2506,6 +2512,7 @@ Feature.Build.Action.Publish,
 Feature.Build.Action.PublishLatest,Đăng bản mới nhất
 Feature.Build.Action.QueueEdit,
 Feature.Build.Action.QueueRemove,
+Feature.Build.Action.QueueResume,Khởi động lại
 Feature.Build.Action.QueueSendNow,Gửi ngay
 Feature.Build.Action.Reject,
 Feature.Build.Action.Restore,Khôi phục
@@ -3902,6 +3909,7 @@ Feature.FlyoutSidePanel.Description.SwitchAccountsHere,"Bây giờ, bạn có th
 Feature.FlyoutSidePanel.Label.TooltipBody,"Hồ sơ, nội dung và tùy chọn cài đặt của bạn đã được di chuyển đến địa điểm mới."
 Feature.FlyoutSidePanel.Label.TooltipTitle,<b>{itemName}</b> đã được di chuyển
 Feature.FlyoutSidePanel.Title.AccountSwitcherMoved,Đã dời vị trí bộ chuyển tài khoản
+Feature.ForcePasswordlessLogin.ForcePasswordlessLogin.EmailOtp,
 Feature.Friends.Action.AcceptFriend,
 Feature.Friends.Action.AccountDeleted,Tài Khoản Đã Bị Xoá
 Feature.Friends.Action.Add,
@@ -3975,7 +3983,6 @@ Feature.Friends.Label.ConnectionRequest,Yêu cầu kết bạn
 Feature.Friends.Label.ContactsCaption,"Để giúp bạn và bạn bè tìm thấy nhau trên Roblox, Roblox sẽ thường xuyên đồng bộ hóa danh bạ của bạn và lưu những người chơi tương thích với bạn. Bạn có thể thay đổi điều này bất kỳ lúc nào trong cài đặt tài khoản."
 Feature.Friends.Label.FAEEligibleBanner.Body,
 Feature.Friends.Label.FewestInteractions,Ít Tương Tác Nhất
-Feature.Friends.Label.FindFriendsHintBody,Kết nối với bạn bè mà bạn biết hoặc khám phá những bạn mới.
 Feature.Friends.Label.Followed,Đã theo dõi
 Feature.Friends.Label.Follower,Người Theo Dõi
 Feature.Friends.Label.Followers,
@@ -4261,6 +4268,7 @@ Feature.Groups.Heading.MyGroups,Cộng Đồng của Tôi
 Feature.Groups.Heading.Primary,Chính
 Feature.Groups.Heading.Rank,Xếp Hạng
 Feature.Groups.Heading.RemovePrimaryGroup,Xóa Bỏ Cộng Đồng Chính
+Feature.Groups.Heading.Roles,Vai Trò
 Feature.Groups.Heading.SocialLinksNew,Liên kết mạng xã hội
 Feature.Groups.Heading.SocialMedia,Mạng xã hội
 Feature.Groups.Heading.VerificationRequired,Yêu cầu xác minh tài khoản
@@ -4325,6 +4333,7 @@ Feature.Groups.Modal.ContentTextMedium,"Xác minh tài khoản của bạn để
     - Thêm số điện thoại VÀ thêm email
     - Xác minh danh tính
 3. Hoàn thành quy trình xác minh"
+Feature.Groups.NetworkError,Đã xảy ra sự cố. Vui lòng thử lại sau
 Feature.Groups.Notification.FailedToFollow,Không thể theo dõi hồ sơ. Vui lòng thử lại sau.
 Feature.Groups.Notification.FailedToJoin,Không thể tham gia cộng đồng. Vui lòng thử lại sau.
 Feature.Groups.Notification.FailedToLoad,Không thể tải cộng đồng. Vui lòng thử lại sau.
@@ -5770,7 +5779,6 @@ Feature.SocialShare.Label.InviterNotHereError,Người Mời Không Có Ở Đâ
 Feature.SocialShare.Response.Error,
 Feature.SocialShare.Response.Error.Subtext,Hãy thử lại sau.
 Feature.SocialShare.ShareWithPeopleYouKnow,Chia sẻ với những người bạn biết
-Feature.SocialTab.Label.AddFriendHintBody,Có bạn thì chơi Roblox mới vui!
 Feature.SocialTab.Label.Connect,Kết Nối
 Feature.SocialTab.Label.CreateAndExploreGroups,Tạo và khám phá các cộng đồng
 Feature.SocialTab.Label.Groups,
@@ -6303,7 +6311,7 @@ InGame.CommonUI.Button.Retry,
 InGame.CommonUI.Label.FAQWebviewTitle,Câu Hỏi Thường Gặp về Giọng Nói
 InGame.ConnectionError.Action.JoinNewServer,Tham gia máy chủ mới
 InGame.ConnectionError.Action.JoinTheLine,Tham gia hàng đợi
-InGame.ConnectionError.Action.Restart,Khởi động lại
+InGame.ConnectionError.Action.Restart,
 InGame.ConnectionError.Description.DontWantToWait,Bạn không muốn chờ?
 InGame.ConnectionError.Description.FriendsServerIsFullJoiningNewServer,Máy chủ của bạn bè bạn đã đầy. Đang tham gia máy chủ mới.
 InGame.ConnectionError.Description.FriendsServerIsFullWaitingToJoin,Máy chủ của bạn bè đã đầy. Đang chờ tham gia.
