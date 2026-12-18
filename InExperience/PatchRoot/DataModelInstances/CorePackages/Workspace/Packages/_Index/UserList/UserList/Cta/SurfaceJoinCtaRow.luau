@@ -11,10 +11,9 @@ local InGame = DataHydrationModule.Presence.PresenceEnums.PresenceType.InGame
 local UseCtaForRowModule = require(UserList.Hooks.useCtaForRow)
 local UseProfileCtaModule = require(UserList.Hooks.useProfileCta)
 local ComposeCtaRowModule = require(script.Parent.composeCtaRow)
-local FFlagUserListCanonicalCtaAnalyticsModule = require(UserList.Flags.FFlagUserListCanonicalCtaAnalytics)
 
 return ReactModule.memo(function(p1)
-	-- upvalues: UseProfileCtaModule (copy), UseGetPresenceByUserIdFunction (copy), InGame (copy), ReactModule (copy), UseCtaForRowModule (copy), FFlagUserListCanonicalCtaAnalyticsModule (copy), EnumsModule (copy), ComposeCtaRowModule (copy), FFlagUserRowCtaAnalytics (copy)
+	-- upvalues: UseProfileCtaModule (copy), UseGetPresenceByUserIdFunction (copy), InGame (copy), ReactModule (copy), UseCtaForRowModule (copy), EnumsModule (copy), ComposeCtaRowModule (copy), FFlagUserRowCtaAnalytics (copy)
 	local Id = p1.entity.id
 	local CtaConfig = p1.ctaConfig
 	local Join = CtaConfig.join
@@ -33,7 +32,7 @@ return ReactModule.memo(function(p1)
 			end,
 			isInExperience = IsNotUniverseIdMatch
 		}
-	end, { Id, IsNotUniverseIdMatch, OnActivatedFunction }), if FFlagUserListCanonicalCtaAnalyticsModule then p1.index else nil)
+	end, { Id, IsNotUniverseIdMatch, OnActivatedFunction }), p1.index)
 	local PrimaryCta = UseCtaForRowModuleResult.primaryCta
 	
 	if PrimaryCta and PrimaryCta.type == EnumsModule.ButtonTypes.Join and Join.isVisible and not Join.isVisible(UseGetPresenceByUserIdResult) then

@@ -8,13 +8,14 @@ local View = FoundationModule.View
 local Text = FoundationModule.Text
 local MarqueeTextMotionModule = require(script.Parent.MarqueeTextMotion)
 local MarqueePlayStatus = require(SocialCarousel.Common.Enums).MarqueePlayStatus
+local FFlagSocialCarouselSubtitleLineHeightModule = require(SocialCarousel.Flags.FFlagSocialCarouselSubtitleLineHeight)
 
-local function renderCopy(Text1, FontStyle, XOffset1, XOffset)
+local function renderCopy(Text1, UseMemoResult, XOffset1, XOffset)
 	-- upvalues: ReactModule (copy), Text (copy)
 	return ReactModule.createElement(Text, {
 		tag = "auto-y text-align-x-left content-default",
 		Text = Text1,
-		fontStyle = FontStyle,
+		fontStyle = UseMemoResult,
 		TextTruncate = Enum.TextTruncate.None,
 		Size = UDim2.fromOffset(XOffset, 0),
 		Position = UDim2.fromOffset(XOffset1, 0)
@@ -22,10 +23,21 @@ local function renderCopy(Text1, FontStyle, XOffset1, XOffset)
 end
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), UsePreferencesFunction (copy), MarqueeTextMotionModule (copy), MarqueePlayStatus (copy), ReactModule (copy), View (copy), renderCopy (copy), Text (copy)
+	-- upvalues: UseTokensFunction (copy), UsePreferencesFunction (copy), FFlagSocialCarouselSubtitleLineHeightModule (copy), ReactModule (copy), MarqueeTextMotionModule (copy), MarqueePlayStatus (copy), View (copy), renderCopy (copy), Text (copy)
 	local UseTokensResult = UseTokensFunction()
 	local UsePreferencesResult = UsePreferencesFunction()
 	local FontStyle = Frame.fontStyle or UseTokensResult.Typography.LabelSmall
+	local UseMemoResult = if FFlagSocialCarouselSubtitleLineHeightModule then ReactModule.useMemo(function()
+		-- upvalues: FontStyle (copy)
+		if FontStyle.LineHeight == nil or FontStyle.LineHeight >= 1 then
+			return FontStyle
+		else
+			local Copy = table.clone(FontStyle)
+			Copy.LineHeight = 1
+			
+			return Copy
+		end
+	end, { FontStyle }) else FontStyle
 	local DEFAULTSPEED = if Frame.speed == nil then MarqueeTextMotionModule.DEFAULT_SPEED else Frame.speed
 	local DEFAULTMAXLOOPS = if Frame.maxLoops == nil then MarqueeTextMotionModule.DEFAULT_MAX_LOOPS else Frame.maxLoops
 	local PlayStatus = Frame.playStatus or MarqueePlayStatus.Playing
@@ -148,7 +160,7 @@ return function(Frame)
 			TextTransparency = 1,
 			tag = "size-0 auto-x",
 			Text = Frame.text,
-			fontStyle = FontStyle,
+			fontStyle = UseMemoResult,
 			TextTruncate = Enum.TextTruncate.None,
 			onAbsoluteSizeChanged = function(Frame)
 				-- upvalues: UseStateResult2 (copy)
@@ -161,12 +173,12 @@ return function(Frame)
 			AnchorPoint = if IsDirectionMatch then Vector2.new(1, 0) else Vector2.new(0, 0),
 			Position = MapResult
 		}, {
-			Leading = renderCopy(Frame.text, FontStyle, if IsDirectionMatch then TravelDistanceResult else 0, UseStateResult),
-			Trailing = renderCopy(Frame.text, FontStyle, if IsDirectionMatch then 0 else TravelDistanceResult, UseStateResult)
+			Leading = renderCopy(Frame.text, UseMemoResult, if IsDirectionMatch then TravelDistanceResult else 0, UseStateResult),
+			Trailing = renderCopy(Frame.text, UseMemoResult, if IsDirectionMatch then 0 else TravelDistanceResult, UseStateResult)
 		}) else ReactModule.createElement(Text, {
 			testId = "marquee-text",
 			Text = Frame.text,
-			fontStyle = FontStyle,
+			fontStyle = UseMemoResult,
 			TextTruncate = if OverflowsResult3 then Enum.TextTruncate.AtEnd else Enum.TextTruncate.None,
 			tag = {
 				["size-full-0 auto-y text-align-x-center text-truncate-end content-default"] = OverflowsResult3,

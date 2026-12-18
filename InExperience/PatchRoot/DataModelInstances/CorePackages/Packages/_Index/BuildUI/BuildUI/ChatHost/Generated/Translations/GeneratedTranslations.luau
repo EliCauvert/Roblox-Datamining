@@ -68,6 +68,11 @@
 		}
 	},
 	{
+		Key = "Feature.Build.Action.Files",
+		Source = "Files",
+		Values = { ["en-us"] = "Files" }
+	},
+	{
 		Key = "Feature.Build.Action.KeepBuilding",
 		Source = "Keep going",
 		Values = {
@@ -120,6 +125,11 @@
 			["zh-tw"] = "繼續",
 			["zh-cjv"] = "下一个"
 		}
+	},
+	{
+		Key = "Feature.Build.Action.Photos",
+		Source = "Photos",
+		Values = { ["en-us"] = "Photos" }
 	},
 	{
 		Key = "Feature.Build.Action.Stop",
@@ -201,6 +211,16 @@
 			["zh-tw"] = "檢視",
 			["zh-cjv"] = "查看"
 		}
+	},
+	{
+		Key = "Feature.Build.Description.AdvancedModel",
+		Source = "Stronger reasoning for complex tasks.",
+		Values = { ["en-us"] = "Stronger reasoning for complex tasks." }
+	},
+	{
+		Key = "Feature.Build.Description.DefaultModel",
+		Source = "Fast and balanced for everyday building.",
+		Values = { ["en-us"] = "Fast and balanced for everyday building." }
 	},
 	{
 		Key = "Feature.Build.Description.StopBuild",
@@ -311,6 +331,16 @@
 		}
 	},
 	{
+		Key = "Feature.Build.Label.AdvancedModel",
+		Source = "Advanced",
+		Values = { ["en-us"] = "Advanced" }
+	},
+	{
+		Key = "Feature.Build.Label.DefaultModel",
+		Source = "Default",
+		Values = { ["en-us"] = "Default" }
+	},
+	{
 		Key = "Feature.Build.Label.DescribeIdea",
 		Source = "Describe an idea",
 		Values = {
@@ -336,6 +366,11 @@
 			["zh-tw"] = "描述想法",
 			["zh-cjv"] = "描述一个创意"
 		}
+	},
+	{
+		Key = "Feature.Build.Label.ModelUnavailable",
+		Source = "Unavailable",
+		Values = { ["en-us"] = "Unavailable" }
 	},
 	{
 		Key = "Feature.Build.Label.SelectOption",
@@ -1166,6 +1201,13 @@
 		}
 	},
 	{
+		Key = "Feature.Build.Message.AttachmentsLoadFailed",
+		Source = "Couldn't load attachment. Remove it to send.",
+		Values = {
+			["en-us"] = "Couldn't load attachment. Remove it to send."
+		}
+	},
+	{
 		Key = "Feature.Build.Message.BuildAccountBlocked",
 		Source = "Build isn't available for your account right now.",
 		Values = {
@@ -1571,6 +1613,18 @@
 		}
 	},
 	{
+		Key = "Feature.Build.Message.FileTypesNotSupported",
+		Source = "That file type isn't supported. Remove it to send.",
+		Values = {
+			["en-us"] = "That file type isn't supported. Remove it to send."
+		}
+	},
+	{
+		Key = "Feature.Build.Message.FilesExceedSizeLimit",
+		Source = "That file is too large. Remove it to send.",
+		Values = { ["en-us"] = "That file is too large. Remove it to send." }
+	},
+	{
 		Key = "Feature.Build.Message.FinishedTitle",
 		Source = "Finished {TITLE}",
 		Values = {
@@ -1598,6 +1652,23 @@
 		}
 	},
 	{
+		Key = "Feature.Build.Message.ImageModRejected",
+		Source = "Image was rejected by moderation. Remove it to send.",
+		Values = {
+			["en-us"] = "Image was rejected by moderation. Remove it to send."
+		}
+	},
+	{
+		Key = "Feature.Build.Message.ImageUploadFailed",
+		Source = "Image failed to upload.",
+		Values = { ["en-us"] = "Image failed to upload." }
+	},
+	{
+		Key = "Feature.Build.Message.ImageUploadFailedClickRetry",
+		Source = "Image failed to upload. Click to retry.",
+		Values = { ["en-us"] = "Image failed to upload. Click to retry." }
+	},
+	{
 		Key = "Feature.Build.Message.InvalidMessage",
 		Source = "Something went wrong with your message. Edit it and try again.",
 		Values = {
@@ -1622,6 +1693,20 @@
 			["zh-cn"] = "信息出错了。请编辑并重试。",
 			["zh-tw"] = "你的訊息發生錯誤。請編輯後再試一次。",
 			["zh-cjv"] = "信息出错了。请编辑并重试。"
+		}
+	},
+	{
+		Key = "Feature.Build.Message.MaxFiles",
+		Source = "You've reached the maximum number of file attachments.",
+		Values = {
+			["en-us"] = "You've reached the maximum number of file attachments."
+		}
+	},
+	{
+		Key = "Feature.Build.Message.MaxImages",
+		Source = "You've reached the maximum number of image attachments.",
+		Values = {
+			["en-us"] = "You've reached the maximum number of image attachments."
 		}
 	},
 	{
@@ -1974,6 +2059,16 @@
 			["zh-tw"] = "組建有一些問題",
 			["zh-cjv"] = "Build 提出了一些问题"
 		}
+	},
+	{
+		Key = "Feature.Build.Title.ChooseModel",
+		Source = "Choose model",
+		Values = { ["en-us"] = "Choose model" }
+	},
+	{
+		Key = "Feature.Build.Title.PastedText",
+		Source = "Pasted text",
+		Values = { ["en-us"] = "Pasted text" }
 	},
 	{
 		Key = "Feature.Build.Title.StopBuild",

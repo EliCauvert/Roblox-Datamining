@@ -3,6 +3,7 @@ local AcpProtocolModule = require(script.Parent.AcpProtocol)
 local CreateEventReceiverModule = require(script.Parent.createEventReceiver)
 local DebugModule = require(script.Parent.Parent.debug)
 local ParseFrameModule = require(script.Parent.parseFrame)
+local FFlagBuildExperiencePromptQueue = require(script.Parent.Parent.Flags).FFlagBuildExperiencePromptQueue
 local _ = require(script.Parent.Parent.types)
 local v1 = nil
 local Count = 0
@@ -102,11 +103,14 @@ local function describeParsedFrame(p2)
 	return config
 end
 
-local _ = function(p2, SequenceNumber, SeqByNamespace)
-	-- upvalues: DebugModule (copy), AcpProtocolModule (copy)
+local function onCapConnectionState(p2, p3, SequenceNumber, SeqByNamespace)
+	-- upvalues: FFlagBuildExperiencePromptQueue (copy), DebugModule (copy), AcpProtocolModule (copy)
+	if FFlagBuildExperiencePromptQueue and p2.noteRtnConnectionState ~= nil then
+		p2.noteRtnConnectionState(p3.Name)
+	end
 	DebugModule.log("info", "CAP RTN connection state", {
 		namespace = AcpProtocolModule.CapRtnNamespace,
-		connectionState = tostring(p2),
+		connectionState = tostring(p3),
 		sequenceNumber = SequenceNumber,
 		seqByNamespace = SeqByNamespace
 	})
@@ -200,42 +204,32 @@ local function onCapEvent(p2, p3, DetailType)
 	end
 end
 
-local _ = function(p2, p3, SequenceNumber, SeqByNamespace)
-	-- upvalues: DebugModule (copy), AcpProtocolModule (copy), onCapEvent (copy)
+local _ = function(p2, p3, DetailType, SeqByNamespace)
+	-- upvalues: onCapConnectionState (copy), onCapEvent (copy)
 	if typeof(p3) == "EnumItem" and p3.EnumType == Enum.ConnectionState then
-		DebugModule.log("info", "CAP RTN connection state", {
-			namespace = AcpProtocolModule.CapRtnNamespace,
-			connectionState = tostring(p3),
-			sequenceNumber = SequenceNumber,
-			seqByNamespace = SeqByNamespace
-		})
+		onCapConnectionState(p2, p3, DetailType, SeqByNamespace)
 		
 		return
 	else
-		onCapEvent(p2, p3, SequenceNumber)
+		onCapEvent(p2, p3, DetailType)
 	end
 end
 
 local function subscribeCapNamespace(p2, p3)
-	-- upvalues: AcpProtocolModule (copy), DebugModule (copy), onCapEvent (copy), onSignalRConnectionState (copy)
+	-- upvalues: AcpProtocolModule (copy), DebugModule (copy), onCapConnectionState (copy), onCapEvent (copy), onSignalRConnectionState (copy)
 	local CapRtnNamespace = AcpProtocolModule.CapRtnNamespace
 	DebugModule.log("info", "listening on CAP RTN namespace (SignalR topic)", {
 		via = "NotificationService.RobloxEventReceived + RobloxConnectionChanged",
 		namespace = CapRtnNamespace
 	})
-	local ObserveEventResult = p3:observeEvent(CapRtnNamespace, function(p4, SequenceNumber, SeqByNamespace)
-		-- upvalues: p2 (copy), DebugModule (upval), AcpProtocolModule (upval), onCapEvent (upval)
+	local ObserveEventResult = p3:observeEvent(CapRtnNamespace, function(p4, DetailType, SeqByNamespace)
+		-- upvalues: p2 (copy), onCapConnectionState (upval), onCapEvent (upval)
 		if typeof(p4) == "EnumItem" and p4.EnumType == Enum.ConnectionState then
-			DebugModule.log("info", "CAP RTN connection state", {
-				namespace = AcpProtocolModule.CapRtnNamespace,
-				connectionState = tostring(p4),
-				sequenceNumber = SequenceNumber,
-				seqByNamespace = SeqByNamespace
-			})
+			onCapConnectionState(p2, p4, DetailType, SeqByNamespace)
 			
 			return
 		else
-			onCapEvent(p2, p4, SequenceNumber)
+			onCapEvent(p2, p4, DetailType)
 		end
 	end)
 	local SignalR = p3:observeEvent("signalR", function(p4, SequenceNumber, p5)

@@ -11,5 +11,12 @@ return function(p1): boolean
 			return true
 		end
 	end
+	if p1.devProductByToolCallId ~= nil then
+		for i2 in p1.devProductByToolCallId do
+			if not p1.submittedToolCallIds[i2] then
+				return true
+			end
+		end
+	end
 	return false
 end

@@ -4,8 +4,12 @@ local FFlagBuildExperienceManageSubscription = FlagsModule.FFlagBuildExperienceM
 local FFlagBuildExperienceManageMonetizationTool = FlagsModule.FFlagBuildExperienceManageMonetizationTool
 
 return {
-	FFlagBuildAgentAdCampaignCard = require(script.Flags).FFlagBuildAgentAdCampaignCard,
-	FFlagBuildExperienceThoughtStatus = require(script.Flags).FFlagBuildExperienceThoughtStatus,
+	FFlagBuildAgentAdCampaignCard = FlagsModule.FFlagBuildAgentAdCampaignCard,
+	FFlagBuildExperienceThoughtStatus = FlagsModule.FFlagBuildExperienceThoughtStatus,
+	FFlagBuildExperiencePromptQueue = FlagsModule.FFlagBuildExperiencePromptQueue,
+	FFlagBuildExperienceGameListLiveHeader = FlagsModule.FFlagBuildExperienceGameListLiveHeader,
+	FFlagBuildExperienceGameListSaveTitle = FlagsModule.FFlagBuildExperienceGameListSaveTitle,
+	FFlagBuildExperienceSavePlaceTool = FlagsModule.FFlagBuildExperienceSavePlaceTool,
 	getCreatorAgentChatStore = function()
 		return require(script.getCreatorAgentChatStore)()
 	end,
@@ -13,6 +17,7 @@ return {
 	createEventReceiver = require(script.Acp.createEventReceiver),
 	wireCapDelivery = require(script.Acp.wireCapDelivery),
 	CapRtnNamespace = require(script.Acp.AcpProtocol).CapRtnNamespace,
+	QueueClientMarker = require(script.Acp.AcpProtocol).QueueClientMarker,
 	loadConversationHistory = require(script.loadConversationHistory),
 	formatConversationHistory = require(script.formatConversationHistory),
 	createMockStore = require(script.createMockStore),

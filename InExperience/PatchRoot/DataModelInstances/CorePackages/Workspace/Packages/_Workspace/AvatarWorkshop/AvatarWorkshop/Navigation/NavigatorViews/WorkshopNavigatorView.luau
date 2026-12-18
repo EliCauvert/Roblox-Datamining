@@ -26,6 +26,11 @@ local FFlagAlignSideSheetWindowCloseRight = require(Parent.SharedFlags).FFlagAli
 local FFlagAvatarWorkshopAlignCloseRightModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopAlignCloseRight)
 local FFlagAlignSideSheetWindowCloseRight1 = FFlagAlignSideSheetWindowCloseRight or FFlagAvatarWorkshopAlignCloseRightModule
 local FFlagAvatarWorkshopCustomizeCloseButtonModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopCustomizeCloseButton)
+local FFlagAvatarWorkshopUnifiedEventsModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopUnifiedEvents)
+local ScreensModule = require(AvatarWorkshop.Navigation.Screens)
+local TelemetryModule = require(AvatarWorkshop.Constants.Telemetry)
+local SendUnifiedEventModule = if FFlagAvatarWorkshopUnifiedEventsModule then require(AvatarWorkshop.Telemetry.sendUnifiedEvent) else nil
+local UnifiedEventElementsModule = if FFlagAvatarWorkshopUnifiedEventsModule then require(AvatarWorkshop.Telemetry.UnifiedEventElements) else nil
 local FFlagAvatarWorkshopCustomizeCloseButtonModule1 = FFlagAvatarWorkshopAlignCloseRightModule and FFlagAvatarWorkshopCustomizeCloseButtonModule
 
 local function withFocusRoot(GoBack, Content, RouteName, Element)
@@ -37,7 +42,7 @@ local function withFocusRoot(GoBack, Content, RouteName, Element)
 end
 
 local function WorkshopLayout(p1)
-	-- upvalues: ReactModule (copy), WorkshopWindowContextModule (copy), FFlagAvatarWorkshopCompatibilityWarningsModule (copy), UseAvatarCompatibilityModule (copy), GetActiveRouteModule (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy), GetActiveLeafRouteModule (copy), FFlagAlignSideSheetWindowCloseRight1 (copy), FFlagAvatarWorkshopCustomizeCloseButtonModule1 (copy), TopBarModule (copy), ScreenTitlesModule (copy), RoactNavigationModule (copy), AvatarCompatibilityStateModule (copy), FFlagAvatarWorkshopGamepadSupportModule (copy), withFocusRoot (copy), VerticalLayoutModule (copy), CurrentAvatarPreviewModule (copy), FoundationModule (copy), HorizontalLayoutModule (copy)
+	-- upvalues: ReactModule (copy), WorkshopWindowContextModule (copy), FFlagAvatarWorkshopCompatibilityWarningsModule (copy), UseAvatarCompatibilityModule (copy), GetActiveRouteModule (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy), GetActiveLeafRouteModule (copy), FFlagAlignSideSheetWindowCloseRight1 (copy), FFlagAvatarWorkshopCustomizeCloseButtonModule1 (copy), FFlagAvatarWorkshopUnifiedEventsModule (copy), SendUnifiedEventModule (copy), UnifiedEventElementsModule (copy), ScreensModule (copy), TelemetryModule (copy), TopBarModule (copy), ScreenTitlesModule (copy), RoactNavigationModule (copy), AvatarCompatibilityStateModule (copy), FFlagAvatarWorkshopGamepadSupportModule (copy), withFocusRoot (copy), VerticalLayoutModule (copy), CurrentAvatarPreviewModule (copy), FoundationModule (copy), HorizontalLayoutModule (copy)
 	local UseContextResult = ReactModule.useContext(WorkshopWindowContextModule)
 	local UseAvatarCompatibilityModuleResult = if FFlagAvatarWorkshopCompatibilityWarningsModule then UseAvatarCompatibilityModule() else nil
 	local Navigation = p1.navigation
@@ -64,9 +69,16 @@ local function WorkshopLayout(p1)
 		end
 	end
 	
+	local UseResult = if FFlagAvatarWorkshopUnifiedEventsModule then ReactModule.useCallback(function()
+		-- upvalues: SendUnifiedEventModule (upval), UnifiedEventElementsModule (upval), RouteName (copy), ScreensModule (upval), TelemetryModule (upval), OnCloseFunction (copy)
+		SendUnifiedEventModule(UnifiedEventElementsModule.CLOSE_BUTTON, {
+			view = if RouteName == ScreensModule.Workshop.Customize then TelemetryModule.Views.Customize else TelemetryModule.Views.YourAvatars
+		})
+		OnCloseFunction()
+	end, { OnCloseFunction, RouteName }) else nil
 	local Element = ReactModule.createElement(TopBarModule, {
 		titleKey = ScreenTitlesModule[RouteName],
-		onClose = OnCloseFunction,
+		onClose = if FFlagAvatarWorkshopUnifiedEventsModule then UseResult else OnCloseFunction,
 		onBack = if RouteName == RouteName1 then nil else goBack,
 		hideClose = if FFlagAlignSideSheetWindowCloseRight1 then FFlagAvatarWorkshopCustomizeCloseButtonModule1_1 else nil
 	})
@@ -91,7 +103,7 @@ local function WorkshopLayout(p1)
 		}, { ActionBar = Element2 }) else nil
 	})) else withFocusRoot(goBack, Content, RouteName, ReactModule.createElement(HorizontalLayoutModule, {
 		headerSlot = Element,
-		onClose = if FFlagAvatarWorkshopCustomizeCloseButtonModule1_1 then UseContextResult.onClose else nil,
+		onClose = if FFlagAvatarWorkshopCustomizeCloseButtonModule1_1 then if FFlagAvatarWorkshopUnifiedEventsModule then UseResult else OnCloseFunction else nil,
 		leftItemSlot = ReactModule.createElement(FoundationModule.View, { tag = "size-full-full", ref = Ref }, { Content = Element1 }),
 		rightItemSlot = ReactModule.createElement(FoundationModule.View, { tag = "col size-full-full" }, {
 			Preview = ReactModule.createElement(FoundationModule.View, { tag = "fill size-full-0", LayoutOrder = 1 }, {

@@ -12,6 +12,7 @@ local PartyExposureAnchorModule = require(AppChat.Components.ChatConversation.Pa
 local SystemMessageModule = require(AppChat.Components.ChatConversation.SystemMessage)
 local SystemMessageContainerModule = require(AppChat.Components.ChatConversation.SystemMessageContainer)
 local GetFFlagEnableSocialCardsFunction = require(Parent.SharedFlags).GetFFlagEnableSocialCards
+local FFlagAppChatReactionChipOnLastSegmentModule = require(AppChat.Flags.FFlagAppChatReactionChipOnLastSegment)
 
 local function _(Custom, System): boolean
 	-- upvalues: MessageModelModule (copy), EnumMessageTypesModule (copy)
@@ -24,7 +25,7 @@ local _ = function(p1, p2)
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), MessageListContextModule (copy), IsPartyExposureAnchorEnabledModule (copy), MessageModelModule (copy), EnumMessageTypesModule (copy), SystemMessageModule (copy), PartyExposureAnchorModule (copy), CustomMessageEntryContainerModule (copy), SystemMessageContainerModule (copy), GetFFlagEnableSocialCardsFunction (copy), CryoModule (copy), ChatMessageModule (copy)
+	-- upvalues: ReactModule (copy), MessageListContextModule (copy), IsPartyExposureAnchorEnabledModule (copy), MessageModelModule (copy), EnumMessageTypesModule (copy), SystemMessageModule (copy), PartyExposureAnchorModule (copy), CustomMessageEntryContainerModule (copy), SystemMessageContainerModule (copy), GetFFlagEnableSocialCardsFunction (copy), CryoModule (copy), ChatMessageModule (copy), FFlagAppChatReactionChipOnLastSegmentModule (copy)
 	local UseContextResult = ReactModule.useContext(MessageListContextModule)
 	assert(UseContextResult ~= nil, "MessageRow must be rendered inside a MessageListContext provider")
 	local Item = p1.item
@@ -79,6 +80,7 @@ return function(p1)
 			isSending = Item.isSending,
 			isUnfiltered = Item.moderationType == MessageModelModule.ModerationTypes.TrustedComms,
 			isLastMessageInMessageGroup = Item.isLastMessageInMessageGroup,
+			isLastMessageSegment = if FFlagAppChatReactionChipOnLastSegmentModule then Item.isLastMessageSegment else nil,
 			isLastIncomingChatMessage = Item.messageId == UseContextResult.lastIncomingChatMessageId,
 			messageDefaultNoticeText = UseContextResult.messageDefaultNoticeText,
 			conversationId = UseContextResult.conversationId,

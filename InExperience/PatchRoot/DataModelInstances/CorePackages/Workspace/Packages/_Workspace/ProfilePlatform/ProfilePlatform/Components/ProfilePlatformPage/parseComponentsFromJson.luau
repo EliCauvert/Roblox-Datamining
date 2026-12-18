@@ -43,7 +43,6 @@ local FFlagProfilePlatformEnableLazyLoadingComponentsModule = require(ProfilePla
 local FFlagAddEventsToCommunityProfileModule = require(ProfilePlatform.Flags.FFlagAddEventsToCommunityProfile)
 local FFlagGroupAnnouncementsSdui = require(Parent.SharedFlags).FFlagGroupAnnouncementsSdui
 local FFlagGroupForumsDiscoverySdui = require(Parent.SharedFlags).FFlagGroupForumsDiscoverySdui
-local FFlagProfilePlatformAddCurrentlyPlayingModule = require(ProfilePlatform.Flags.FFlagProfilePlatformAddCurrentlyPlaying)
 local FFlagAboutBeforeActionClientModule = require(ProfilePlatform.Flags.FFlagAboutBeforeActionClient)
 local FFlagProfilePlatformEnableMomentsModule = require(ProfilePlatform.Flags.FFlagProfilePlatformEnableMoments)
 local FFlagProfilePlatformSeededPymk = require(Parent.SharedFlags).FFlagProfilePlatformSeededPymk
@@ -51,7 +50,7 @@ local FFlagLuaProfileWebParity = require(Parent.SharedFlags).FFlagLuaProfileWebP
 local FFlagProfileExistingCarouselsToTDUI = require(Parent.SharedFlags).FFlagProfileExistingCarouselsToTDUI
 
 local function orderWithAboutBeforeActions(Abouts)
-	-- upvalues: FFlagAboutBeforeActionClientModule (copy), EnumsModule (copy), FFlagProfilePlatformAddCurrentlyPlayingModule (copy), CryoModule (copy)
+	-- upvalues: FFlagAboutBeforeActionClientModule (copy), EnumsModule (copy), CryoModule (copy)
 	if not FFlagAboutBeforeActionClientModule then
 		return Abouts
 	end
@@ -64,7 +63,7 @@ local function orderWithAboutBeforeActions(Abouts)
 			v1 = i
 		elseif about == EnumsModule.Components.Actions then
 			v2 = i
-		elseif FFlagProfilePlatformAddCurrentlyPlayingModule and about == EnumsModule.Components.CurrentlyPlaying then
+		elseif about == EnumsModule.Components.CurrentlyPlaying then
 			v3 = i
 		end
 	end
@@ -73,7 +72,7 @@ local function orderWithAboutBeforeActions(Abouts)
 	end
 	local JoinResult = CryoModule.List.join({}, Abouts)
 	
-	if FFlagProfilePlatformAddCurrentlyPlayingModule and v3 then
+	if v3 then
 		local JoinResultEntry = JoinResult[v3]
 		local JoinResultEntry1 = JoinResult[v2]
 		JoinResult[v3] = JoinResult[v1]
@@ -129,7 +128,7 @@ local config = {
 	[EnumsModule.Components.Inventory] = if FFlagProfilePlatformEnableInventory then InventoryModule else nil,
 	[EnumsModule.Components.Store] = if FFlagProfilePlatformEnableStore then StoreModule else nil,
 	[EnumsModule.Components.ProfileCompletion] = if FFlagEnableProfileCompletion then ProfileCompletionModule else nil,
-	[EnumsModule.Components.CurrentlyPlaying] = if FFlagProfilePlatformAddCurrentlyPlayingModule then CurrentlyPlayingModule else nil,
+	[EnumsModule.Components.CurrentlyPlaying] = CurrentlyPlayingModule,
 	[EnumsModule.Components.Moments] = if FFlagProfilePlatformEnableMomentsModule then MomentsModule else nil,
 	[EnumsModule.Components.SeededPymk] = if FFlagProfilePlatformSeededPymk then SeededPymkCarouselContainerModule else nil
 }

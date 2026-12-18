@@ -1,20 +1,26 @@
 ﻿local HttpService = game:GetService("HttpService")
 local DebugModule = require(script.Parent.debug)
 local _ = require(script.Parent.types)
-local list = {
+local FFlagBuildExperienceSavePlaceTool = require(script.Parent.Flags).FFlagBuildExperienceSavePlaceTool
+local List = {
 	"studio_save_and_publish",
 	"cas_save_and_publish",
 	"save_and_publish"
 }
+
+if FFlagBuildExperienceSavePlaceTool then
+	table.insert(List, "save_place")
+end
 local t = {}
 
-for _, value in list do
+for _, value in List do
 	t[string.lower((string.gsub(value, "[_%-%s]", "")))] = true
 end
 local config = {
 	save_and_publish = true,
 	cas_save_and_publish = true,
-	studio_save_and_publish = true
+	studio_save_and_publish = true,
+	save_place = if FFlagBuildExperienceSavePlaceTool then true else nil
 }
 
 local function _(Text: string): string
@@ -149,7 +155,7 @@ local _ = function(Text: string)
 	return if Match == nil then nil else tonumber(Match)
 end
 
-local list1 = { "version", "versionNumber", "publishedVersionNumber" }
+local list = { "version", "versionNumber", "publishedVersionNumber" }
 local config1 = { failed = true, failure = true, error = true }
 
 local _ = function(p3)
@@ -160,7 +166,7 @@ local _ = function(p3)
 end
 
 local function readVersionField(Content)
-	-- upvalues: config1 (copy), list1 (copy)
+	-- upvalues: config1 (copy), list (copy)
 	if typeof(Content) ~= "table" then
 		return nil
 	end
@@ -168,7 +174,7 @@ local function readVersionField(Content)
 		return nil
 	end
 	local Number = nil
-	for _, value in list1 do
+	for _, value in list do
 		local ContentEntry = Content[value]
 		Number = if typeof(ContentEntry) == "number" or typeof(ContentEntry) == "string" then tonumber(ContentEntry) else nil
 		
@@ -225,7 +231,7 @@ local function getToolCallPublishedVersionNumber(p3, p4)
 end
 
 return {
-	PUBLISH_PLACE_TOOL_IDENTIFIERS = list,
+	PUBLISH_PLACE_TOOL_IDENTIFIERS = List,
 	includesPublishPlaceTool = function(p5): boolean
 		-- upvalues: toolCallMatchesPublishPlace (copy)
 		for _, toolCall in p5.toolCalls do

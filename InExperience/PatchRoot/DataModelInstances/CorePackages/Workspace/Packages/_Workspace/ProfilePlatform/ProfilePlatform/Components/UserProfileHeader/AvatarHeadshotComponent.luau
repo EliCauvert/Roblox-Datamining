@@ -23,7 +23,6 @@ local EventNamesModule = require(ProfilePlatform.Analytics.EventNames)
 local UseProfileAnalyticsContextModule = require(ProfilePlatform.Contexts.useProfileAnalyticsContext)
 local ProfileBottomSnackbarModule = require(ProfilePlatform.Components.ProfileBottomSnackbar.ProfileBottomSnackbar)
 local FFlagEnableFontStylisticAlternativesOnSocialScreens = require(Parent.SharedFlags).FFlagEnableFontStylisticAlternativesOnSocialScreens
-local FFlagDisableCopyUsernameOnConsole = require(Parent.SharedFlags).FFlagDisableCopyUsernameOnConsole
 local FFlagEnableUserRecentActivityEntryPoint = require(Parent.SharedFlags).FFlagEnableUserRecentActivityEntryPoint
 local ResponsiveModule = require(Parent.Responsive)
 local AppPage = require(Parent.RobloxAppEnums).AppPage
@@ -34,7 +33,7 @@ local UseIsRobloxSubscriberFunction = require(Parent.UserProfiles).Hooks.useIsRo
 local GetBuilderIconForCurrentPlatformFunction = FoundationModule.Utility.getBuilderIconForCurrentPlatform
 
 return function(p1)
-	-- upvalues: UseTokensFunction (copy), FFlagTrustedFriendStarEnabled (copy), UseDynamicSizeMarginModule (copy), UseLocalUserIdFunction (copy), ConvertToFoundationPresenceEnumFunction (copy), FFlagEnableFontStylisticAlternativesOnSocialScreens (copy), UseDispatchFunction (copy), UseProfileAnalyticsContextModule (copy), ReactModule (copy), UseLocalizationFunction (copy), TextKeysModule (copy), GetBuilderIconForCurrentPlatformFunction (copy), UseIsRobloxSubscriberFunction (copy), FFlagDisableCopyUsernameOnConsole (copy), ResponsiveModule (copy), FFlagEnableUserRecentActivityEntryPoint (copy), UseCurrentProfileFriendStatusModule (copy), EnumsModule (copy), UseNavigationFunction (copy), AppPage (copy), Default (copy), Contexts (copy), EventNamesModule (copy), SetCurrentToastMessageFunction (copy), IconsActionsEditCopy (copy), FFlagProfileInspectAvatarSlideIn (copy), ConstantsModule (copy), UserTile (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FoundationModule (copy), LayoutMode (copy), ProfileBottomSnackbarModule (copy)
+	-- upvalues: UseTokensFunction (copy), FFlagTrustedFriendStarEnabled (copy), UseDynamicSizeMarginModule (copy), UseLocalUserIdFunction (copy), ConvertToFoundationPresenceEnumFunction (copy), FFlagEnableFontStylisticAlternativesOnSocialScreens (copy), UseDispatchFunction (copy), UseProfileAnalyticsContextModule (copy), ReactModule (copy), UseLocalizationFunction (copy), TextKeysModule (copy), GetBuilderIconForCurrentPlatformFunction (copy), UseIsRobloxSubscriberFunction (copy), ResponsiveModule (copy), FFlagEnableUserRecentActivityEntryPoint (copy), UseCurrentProfileFriendStatusModule (copy), EnumsModule (copy), UseNavigationFunction (copy), AppPage (copy), Default (copy), Contexts (copy), EventNamesModule (copy), SetCurrentToastMessageFunction (copy), IconsActionsEditCopy (copy), FFlagProfileInspectAvatarSlideIn (copy), ConstantsModule (copy), UserTile (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FoundationModule (copy), LayoutMode (copy), ProfileBottomSnackbarModule (copy)
 	local UseTokensResult = UseTokensFunction()
 	local IsShowInsignia: boolean = FFlagTrustedFriendStarEnabled and p1.showInsignia == true
 	local UseDynamicSizeMarginModuleResult, UseDynamicSizeMarginModuleResult2 = UseDynamicSizeMarginModule()
@@ -59,7 +58,7 @@ return function(p1)
 		return GetBuilderIconForCurrentPlatformFunction()
 	end, {})
 	local UseIsRobloxSubscriberResult = UseIsRobloxSubscriberFunction(UserId)
-	local IsUsePreferredInputResultMatch: boolean = if FFlagDisableCopyUsernameOnConsole then ResponsiveModule.usePreferredInput() == ResponsiveModule.Input.Directional else false
+	local IsUsePreferredInputResultMatch = ResponsiveModule.usePreferredInput() == ResponsiveModule.Input.Directional
 	local UseCurrentProfileFriendStatusModuleResult = if FFlagEnableUserRecentActivityEntryPoint then UseCurrentProfileFriendStatusModule() else nil
 	local IsUserIdMatch1: boolean = if FFlagEnableUserRecentActivityEntryPoint then IsUserIdMatch or UseCurrentProfileFriendStatusModuleResult == EnumsModule.FriendStatus.Friends else false
 	local UseNavigationResult = if FFlagEnableUserRecentActivityEntryPoint then UseNavigationFunction() else nil

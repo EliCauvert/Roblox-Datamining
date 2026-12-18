@@ -24,6 +24,8 @@ FriendTile.validateProps = T.strictInterface({
 	user = T.table,
 	index = T.number,
 	openPlayerProfileHandle = T.callback,
+	openChat = T.optional(T.callback),
+	showChatButton = T.optional(T.boolean),
 	pageLoadingTimeReport = T.optional(T.callback),
 	createRow = T.optional(T.callback),
 	selected = T.optional(T.boolean),
@@ -70,6 +72,13 @@ function FriendTile.init(p1)
 		return string.gsub(tostring(p2 or ""), "PresenceType%.", "") or SocialCommonModule.Enums.PresenceTypes.Offline
 	end else nil
 	
+	function p1.openChatHandle()
+		-- upvalues: p1 (copy)
+		if p1.props.openChat then
+			p1.props.openChat(p1.props.user.id)
+		end
+	end
+	
 	function p1.openProfilePeekViewHandle()
 		-- upvalues: p1 (copy)
 		return p1.props.openPlayerProfileHandle(p1.props.user.id, p1.props.index, p1.props.user)
@@ -114,8 +123,8 @@ function FriendTile.render(p1)
 					primaryCta = if FFlagFriendsPageUserListCtaEnabledModule then nil elseif FFlagFriendsPageViewBtnEnabled then {
 						minWidth = 64,
 						maxWidth = 90,
-						type = ButtonTypes.View,
-						onActivated = p1.openProfilePeekViewHandle,
+						type = if p1.props.showChatButton then ButtonTypes.Chat else ButtonTypes.View,
+						onActivated = if p1.props.showChatButton then p1.openChatHandle else p1.openProfilePeekViewHandle,
 						variant = ButtonVariant.Standard
 					} else nil
 				})

@@ -6,13 +6,16 @@ return function()
 	local Signal, Signal2 = SignalsModule.createSignal({
 		submittedToolCallIds = {},
 		askUserByToolCallId = {},
-		planByToolCallId = {}
+		planByToolCallId = {},
+		devProductByToolCallId = {}
 	})
 	local Signal1, Signal2_1 = SignalsModule.createSignal({
 		onAnswerSelectedByToolCallId = {},
 		onAnswerConfirmedByToolCallId = {},
 		onAnswerBackByToolCallId = {},
-		onPlanAcceptedByToolCallId = {}
+		onPlanAcceptedByToolCallId = {},
+		onDevProductApprovedByToolCallId = {},
+		onDevProductRejectedByToolCallId = {}
 	})
 	
 	local function updateOptimistic(Callback: (any) -> ())
@@ -21,7 +24,8 @@ return function()
 		local config = {
 			submittedToolCallIds = table.clone(SignalResult.submittedToolCallIds),
 			askUserByToolCallId = table.clone(SignalResult.askUserByToolCallId),
-			planByToolCallId = table.clone(SignalResult.planByToolCallId)
+			planByToolCallId = table.clone(SignalResult.planByToolCallId),
+			devProductByToolCallId = if SignalResult.devProductByToolCallId == nil then {} else table.clone(SignalResult.devProductByToolCallId)
 		}
 		Callback(config)
 		Signal2(config)
@@ -33,8 +37,10 @@ return function()
 		local config = {
 			onAnswerSelectedByToolCallId = table.clone(SignalResult.onAnswerSelectedByToolCallId),
 			onAnswerConfirmedByToolCallId = table.clone(SignalResult.onAnswerConfirmedByToolCallId),
-			onAnswerBackByToolCallId = if SignalResult.onAnswerBackByToolCallId == nil then nil else table.clone(SignalResult.onAnswerBackByToolCallId),
-			onPlanAcceptedByToolCallId = table.clone(SignalResult.onPlanAcceptedByToolCallId)
+			onAnswerBackByToolCallId = if SignalResult.onAnswerBackByToolCallId == nil then {} else table.clone(SignalResult.onAnswerBackByToolCallId),
+			onPlanAcceptedByToolCallId = table.clone(SignalResult.onPlanAcceptedByToolCallId),
+			onDevProductApprovedByToolCallId = if SignalResult.onDevProductApprovedByToolCallId == nil then {} else table.clone(SignalResult.onDevProductApprovedByToolCallId),
+			onDevProductRejectedByToolCallId = if SignalResult.onDevProductRejectedByToolCallId == nil then {} else table.clone(SignalResult.onDevProductRejectedByToolCallId)
 		}
 		Callback(config)
 		Signal2_1(config)
@@ -96,9 +102,6 @@ return function()
 				else
 					p5.onAnswerConfirmedByToolCallId[p1] = p3
 				end
-				if p5.onAnswerBackByToolCallId == nil then
-					p5.onAnswerBackByToolCallId = {}
-				end
 				local OnAnswerBackByToolCallId = p5.onAnswerBackByToolCallId
 				
 				if p4 == nil then
@@ -116,10 +119,7 @@ return function()
 				-- upvalues: p1 (copy)
 				p2.onAnswerSelectedByToolCallId[p1] = nil
 				p2.onAnswerConfirmedByToolCallId[p1] = nil
-				
-				if p2.onAnswerBackByToolCallId ~= nil then
-					p2.onAnswerBackByToolCallId[p1] = nil
-				end
+				p2.onAnswerBackByToolCallId[p1] = nil
 			end)
 		end,
 		setPlanAction = function(p1, p2)
@@ -134,6 +134,36 @@ return function()
 			updateActions(function(p2)
 				-- upvalues: p1 (copy)
 				p2.onPlanAcceptedByToolCallId[p1] = nil
+			end)
+		end,
+		setDevProductTool = function(p1)
+			-- upvalues: updateOptimistic (copy)
+			updateOptimistic(function(p2)
+				-- upvalues: p1 (copy)
+				p2.devProductByToolCallId[p1.toolCallId] = p1
+			end)
+		end,
+		removeDevProductTool = function(p1)
+			-- upvalues: updateOptimistic (copy)
+			updateOptimistic(function(p2)
+				-- upvalues: p1 (copy)
+				p2.devProductByToolCallId[p1] = nil
+			end)
+		end,
+		setDevProductAction = function(p1, p2, p3)
+			-- upvalues: updateActions (copy)
+			updateActions(function(p4)
+				-- upvalues: p1 (copy), p2 (copy), p3 (copy)
+				p4.onDevProductApprovedByToolCallId[p1] = p2
+				p4.onDevProductRejectedByToolCallId[p1] = p3
+			end)
+		end,
+		removeDevProductAction = function(p1)
+			-- upvalues: updateActions (copy)
+			updateActions(function(p2)
+				-- upvalues: p1 (copy)
+				p2.onDevProductApprovedByToolCallId[p1] = nil
+				p2.onDevProductRejectedByToolCallId[p1] = nil
 			end)
 		end
 	}

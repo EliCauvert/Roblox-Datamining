@@ -13,7 +13,7 @@ return function(Frame: Frame)
 	local LocalToolActions = Frame.localToolActions
 	local ToolCallId = Segment.toolCallId
 	
-	return if Segment.answeredPrompts == nil or #Segment.answeredPrompts <= 0 then if Segment.answerStackPrompt == nil then if Segment.planProposal == nil then nil else ReactModule.createElement(PlanProposalCardModule, {
+	return if Segment.answeredPrompts == nil or #Segment.answeredPrompts <= 0 then if Segment.answerStackPrompt == nil then if Segment.planProposal == nil then if Segment.devProductProposal == nil or Frame.renderDevProductCard == nil then nil else Frame.renderDevProductCard(Segment.devProductProposal, Segment.isActive, if Frame.isReadOnly == true or LocalToolActions.onDevProductApprovedByToolCallId == nil then nil else LocalToolActions.onDevProductApprovedByToolCallId[ToolCallId], if Frame.isReadOnly == true or LocalToolActions.onDevProductRejectedByToolCallId == nil then nil else LocalToolActions.onDevProductRejectedByToolCallId[ToolCallId], Frame.LayoutOrder) else ReactModule.createElement(PlanProposalCardModule, {
 		LayoutOrder = Frame.LayoutOrder,
 		planProposal = Segment.planProposal,
 		isActive = Segment.isActive,

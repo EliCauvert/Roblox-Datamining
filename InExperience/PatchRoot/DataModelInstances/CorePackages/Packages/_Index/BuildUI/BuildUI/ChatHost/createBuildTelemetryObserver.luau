@@ -294,9 +294,22 @@ return function(p1)
 			end
 			logEvent("TURN_WORK_TOGGLE", p3, config)
 		end,
+		onTurnWorkOpenTime = function(p3, p4)
+			-- upvalues: logEvent (copy)
+			local config = {
+				target = p4.target,
+				openMs = tostring(p4.openMs),
+				whileRunning = tostring(p4.whileRunning)
+			}
+			
+			if p4.stepIndex ~= nil then
+				config.stepIndex = tostring(p4.stepIndex)
+			end
+			logEvent("TURN_WORK_OPEN_TIME", p3, config)
+		end,
 		onTurnWorkFinished = function(p3, p4)
 			-- upvalues: logEvent (copy)
-			logEvent("TURN_WORK_FINISHED", p3, {
+			local config = {
 				completed = tostring(p4.completed),
 				outcome = tostring(p4.outcome),
 				turnMs = tostring(p4.turnMs),
@@ -307,7 +320,27 @@ return function(p1)
 				headerExpanded = tostring(p4.headerExpanded),
 				headerToggleCount = tostring(p4.headerToggleCount),
 				stepToggleCount = tostring(p4.stepToggleCount)
-			})
+			}
+			
+			if p4.titleHeading ~= nil then
+				config.titleHeading = tostring(p4.titleHeading)
+			end
+			if p4.titleSummary ~= nil then
+				config.titleSummary = tostring(p4.titleSummary)
+			end
+			if p4.titleFallback ~= nil then
+				config.titleFallback = tostring(p4.titleFallback)
+			end
+			if p4.titleFailed ~= nil then
+				config.titleFailed = tostring(p4.titleFailed)
+			end
+			if p4.titleAskedUser ~= nil then
+				config.titleAskedUser = tostring(p4.titleAskedUser)
+			end
+			if p4.fallbackTools ~= nil then
+				config.fallbackTools = p4.fallbackTools
+			end
+			logEvent("TURN_WORK_FINISHED", p3, config)
 		end,
 		onMarkdownError = P3.onMarkdownError or function(p3, p4, p5)
 			-- upvalues: TelemetryService (copy), config3 (copy)

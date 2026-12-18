@@ -2,16 +2,21 @@
 local Parent = ExpChat.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
-local EmojiListModule = require(Parent.EmojiList)
+local FFlagExpChatLoadEmojiListOnFirstUseModule = require(ExpChat.Flags.FFlagExpChatLoadEmojiListOnFirstUse)
+local EmojiListModule = if FFlagExpChatLoadEmojiListOnFirstUseModule then nil else require(Parent.EmojiList)
 local UseCursorFunction = require(Parent.UIBlox).App.SelectionCursor.useCursor
 local ConfigModule = require(ExpChat.Config)
 local PresetEntryTextModule = require(ExpChat.Autocomplete.PresetEntryText)
 local HighlightMatchedTextModule = require(ExpChat.Autocomplete.highlightMatchedText)
 
 return function(p1)
-	-- upvalues: FoundationModule (copy), UseCursorFunction (copy), HighlightMatchedTextModule (copy), PresetEntryTextModule (copy), ReactModule (copy), ConfigModule (copy), EmojiListModule (copy)
+	-- upvalues: FoundationModule (copy), UseCursorFunction (copy), FFlagExpChatLoadEmojiListOnFirstUseModule (copy), EmojiListModule (ref), Parent (copy), HighlightMatchedTextModule (copy), PresetEntryTextModule (copy), ReactModule (copy), ConfigModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseCursorResult = UseCursorFunction()
+	
+	if FFlagExpChatLoadEmojiListOnFirstUseModule and p1.autocompleteType == "emojis" then
+		EmojiListModule = require(Parent.EmojiList)
+	end
 	local ChatInputBarSettings = p1.chatInputBarSettings
 	local IsLayoutOrderMatch = p1.layoutOrder == p1.selectedIndex
 	local Size1000 = UseTokensResult.Size.Size_1000

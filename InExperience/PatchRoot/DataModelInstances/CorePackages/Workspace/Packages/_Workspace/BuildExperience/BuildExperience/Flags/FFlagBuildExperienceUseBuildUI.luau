@@ -1,1 +1,1 @@
-﻿return game:DefineFastFlag("BuildExperienceUseBuildUI", false)
+﻿return require(script:FindFirstAncestor("BuildExperience").Parent.DataHydration.FFlagBuildExperienceUseBuildUI)

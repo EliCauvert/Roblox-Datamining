@@ -1,5 +1,6 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
-local CreatorAgentChatModule = require(BuildExperience.Parent.DataHydration.CreatorAgentChat)
+local Parent = BuildExperience.Parent
+local CreatorAgentChatModule = require(Parent.DataHydration.CreatorAgentChat)
 local LocalizationStringsModule = require(BuildExperience.LocalizationStrings)
 local _ = require(script.Parent.chatTypes)
 local TurnDisplayModule = require(script.Parent.turnDisplay)
@@ -14,6 +15,8 @@ local StepSentencesModule = if FFlagBuildExperienceStepListModule then require(s
 local LocalToolStepsModule = if FFlagBuildExperienceStepListModule then require(script.Parent.localToolSteps) else nil
 local DevProductCallModule = if FFlagBuildExperienceStepListModule then require(script.Parent.devProductCall) else nil
 local FFlagBuildExperienceThoughtStatus = CreatorAgentChatModule.FFlagBuildExperienceThoughtStatus
+local FFlagBuildExperienceOptimisticAnsweredQuestionStepModule1 = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI) and (FFlagBuildExperienceStepListModule and (FFlagBuildExperienceThoughtStatus and (FFlagBuildExperienceToolDisplaySummaryModule and FFlagBuildExperienceOptimisticAnsweredQuestionStepModule)))
+local TurnProjection = if FFlagBuildExperienceOptimisticAnsweredQuestionStepModule1 then require(Parent.BuildUI).ChatCore.turnProjection else nil
 local GetThoughtHeadingFunction = require(script.Parent.thoughtHeading).getThoughtHeading
 local SplitThoughtFunction = require(script.Parent.thoughtHeading).splitThought
 local PublishToolUtils = CreatorAgentChatModule.PublishToolUtils
@@ -63,14 +66,21 @@ local function getAssistantMessageTexts(p1)
 	return List
 end
 
-local function _(p2, p3)
-	if p3.turnKey == nil then
-		local SessionId = p3.sessionId or (if p2 == nil then "pending-session" else p2.sessionId)
-		local SequenceId = if p3.turnFeedbackIds == nil or typeof(p3.turnFeedbackIds) == "function" then nil else p3.turnFeedbackIds.sequenceId
+local function getFinalAssistantMessageText(p2)
+	-- upvalues: getAssistantMessageTexts (copy)
+	local AssistantMessageTexts = getAssistantMessageTexts(p2)
+	
+	return AssistantMessageTexts[#AssistantMessageTexts]
+end
+
+local function _(p2, BuildUIProjectOptions)
+	if BuildUIProjectOptions.turnKey == nil then
+		local SessionId = BuildUIProjectOptions.sessionId or (if p2 == nil then "pending-session" else p2.sessionId)
+		local SequenceId = if BuildUIProjectOptions.turnFeedbackIds == nil or typeof(BuildUIProjectOptions.turnFeedbackIds) == "function" then nil else BuildUIProjectOptions.turnFeedbackIds.sequenceId
 		
 		return if SequenceId == nil then SessionId else `{SessionId}:{SequenceId}`
 	else
-		return p3.turnKey
+		return BuildUIProjectOptions.turnKey
 	end
 end
 
@@ -925,18 +935,18 @@ local function addAgentAdCampaignCardSegments(List, p17, TurnKey)
 	end
 end
 
-local function projectTurnSegments(p18, p19, OptimisticLocalTools)
+local function projectTurnSegments(p18, BuildUIProjectOptions, OptimisticLocalTools)
 	-- upvalues: projectWorkSegments (copy), FFlagBuildExperienceStepTimerServerTimeModule (copy), GetLocalToolWaitSecondsFunction (copy), makeTurnWorkSegment (copy), addTerminalAssistantMessageSegments (copy), FFlagBuildAgentAdCampaignCardModule (copy), addAgentAdCampaignCardSegments (copy), LocalizationStringsModule (copy), makeSegmentKey (copy), ASSISTANTSTOPPEDTEXT (copy), PublishToolUtils (copy)
 	local TurnKey = nil
-	if p19.turnKey == nil then
-		local SessionId = p19.sessionId or (if p18 == nil then "pending-session" else p18.sessionId)
-		local SequenceId = if p19.turnFeedbackIds == nil or typeof(p19.turnFeedbackIds) == "function" then nil else p19.turnFeedbackIds.sequenceId
+	if BuildUIProjectOptions.turnKey == nil then
+		local SessionId = BuildUIProjectOptions.sessionId or (if p18 == nil then "pending-session" else p18.sessionId)
+		local SequenceId = if BuildUIProjectOptions.turnFeedbackIds == nil or typeof(BuildUIProjectOptions.turnFeedbackIds) == "function" then nil else BuildUIProjectOptions.turnFeedbackIds.sequenceId
 		TurnKey = if SequenceId == nil then SessionId else `{SessionId}:{SequenceId}`
 	else
-		TurnKey = p19.turnKey
+		TurnKey = BuildUIProjectOptions.turnKey
 	end
 	local List = {}
-	local TurnWorkSegment = makeTurnWorkSegment(TurnKey, projectWorkSegments(p18, TurnKey, OptimisticLocalTools, not p18.isDone, if FFlagBuildExperienceStepTimerServerTimeModule then p19.startSequenceId else nil), p18.eventMetaBySequenceId, p19.startSequenceId, p19.endSequenceId, (GetLocalToolWaitSecondsFunction(p18)))
+	local TurnWorkSegment = makeTurnWorkSegment(TurnKey, projectWorkSegments(p18, TurnKey, OptimisticLocalTools, not p18.isDone, if FFlagBuildExperienceStepTimerServerTimeModule then BuildUIProjectOptions.startSequenceId else nil), p18.eventMetaBySequenceId, BuildUIProjectOptions.startSequenceId, BuildUIProjectOptions.endSequenceId, (GetLocalToolWaitSecondsFunction(p18)))
 	
 	if TurnWorkSegment ~= nil then
 		table.insert(List, TurnWorkSegment)
@@ -975,7 +985,7 @@ local function projectTurnSegments(p18, p19, OptimisticLocalTools)
 			table.insert(List, Config)
 		end
 	end
-	if p18.isDone and PublishToolUtils.includesPublishPlaceTool(p18) and p19.showPlaytestCta == true then
+	if p18.isDone and PublishToolUtils.includesPublishPlaceTool(p18) and BuildUIProjectOptions.showPlaytestCta == true then
 		table.insert(List, {
 			kind = "playtest_cta",
 			key = makeSegmentKey(TurnKey, "playtest-cta")
@@ -984,28 +994,55 @@ local function projectTurnSegments(p18, p19, OptimisticLocalTools)
 	return List
 end
 
+local function extractAgentAdCampaignCardSegments(p18, p19)
+	-- upvalues: addAgentAdCampaignCardSegments (copy)
+	local t = {}
+	addAgentAdCampaignCardSegments(t, p18, p19)
+	
+	return t
+end
+
+local function makeBuildUIProjectOptions(p18)
+	-- upvalues: FFlagBuildExperienceStepListModule (copy), FFlagBuildExperienceStepTimerServerTimeModule (copy), FFlagBuildExperienceManageDevProductModule (copy), DevProductCallModule (copy), FFlagBuildAgentAdCampaignCardModule (copy), extractAgentAdCampaignCardSegments (copy)
+	local P105 = p18 or {}
+	
+	return {
+		turnKey = P105.turnKey,
+		universeId = P105.universeId,
+		sessionId = P105.sessionId,
+		startSequenceId = P105.startSequenceId,
+		endSequenceId = P105.endSequenceId,
+		turnFeedbackIds = P105.turnFeedbackIds,
+		optimisticLocalTools = P105.optimisticLocalTools,
+		showPlaytestCta = P105.showPlaytestCta,
+		inlineLocalToolSteps = FFlagBuildExperienceStepListModule,
+		includeServerEmittedTime = FFlagBuildExperienceStepTimerServerTimeModule,
+		includeDevProductTools = FFlagBuildExperienceManageDevProductModule,
+		getDevProductFields = if FFlagBuildExperienceStepListModule then DevProductCallModule.getFields else nil,
+		extractExtraSegments = if FFlagBuildAgentAdCampaignCardModule then extractAgentAdCampaignCardSegments else nil
+	}
+end
+
 return {
-	getFinalAssistantMessageText = function(p18)
-		-- upvalues: getAssistantMessageTexts (copy)
-		local AssistantMessageTexts = getAssistantMessageTexts(p18)
-		
-		return AssistantMessageTexts[#AssistantMessageTexts]
-	end,
+	getFinalAssistantMessageText = if FFlagBuildExperienceOptimisticAnsweredQuestionStepModule1 and TurnProjection ~= nil then TurnProjection.getFinalAssistantMessageText else getFinalAssistantMessageText,
 	projectActiveTurnSegments = function(p18, p19)
-		-- upvalues: projectTurnSegments (copy), config (copy)
-		return (projectTurnSegments(p18, p19 or {}, if p19 and p19.optimisticLocalTools then p19.optimisticLocalTools else config))
+		-- upvalues: FFlagBuildExperienceOptimisticAnsweredQuestionStepModule1 (copy), TurnProjection (copy), makeBuildUIProjectOptions (copy), projectTurnSegments (copy), config (copy)
+		return if FFlagBuildExperienceOptimisticAnsweredQuestionStepModule1 and TurnProjection ~= nil then TurnProjection.projectActiveTurnSegments(p18, (makeBuildUIProjectOptions(p19))) else projectTurnSegments(p18, p19 or {}, if p19 and p19.optimisticLocalTools then p19.optimisticLocalTools else config)
 	end,
-	projectLoadingTurnSegments = function(p18)
-		-- upvalues: makeActiveActivitySummary (copy), makeSegmentKey (copy), countActionsInSegments (copy), LocalizationStringsModule (copy)
+	projectLoadingTurnSegments = function(BuildUIProjectOptions)
+		-- upvalues: FFlagBuildExperienceOptimisticAnsweredQuestionStepModule1 (copy), TurnProjection (copy), makeBuildUIProjectOptions (copy), makeActiveActivitySummary (copy), makeSegmentKey (copy), countActionsInSegments (copy), LocalizationStringsModule (copy)
+		if FFlagBuildExperienceOptimisticAnsweredQuestionStepModule1 and TurnProjection ~= nil then
+			return (TurnProjection.projectLoadingTurnSegments((makeBuildUIProjectOptions(BuildUIProjectOptions))))
+		end
 		local TurnKey = nil
-		if p18 == nil then
+		if BuildUIProjectOptions == nil then
 			TurnKey = "loading"
-		elseif p18.turnKey == nil then
-			local SessionId = p18.sessionId or "pending-session"
-			local SequenceId = if p18.turnFeedbackIds == nil or typeof(p18.turnFeedbackIds) == "function" then nil else p18.turnFeedbackIds.sequenceId
+		elseif BuildUIProjectOptions.turnKey == nil then
+			local SessionId = BuildUIProjectOptions.sessionId or "pending-session"
+			local SequenceId = if BuildUIProjectOptions.turnFeedbackIds == nil or typeof(BuildUIProjectOptions.turnFeedbackIds) == "function" then nil else BuildUIProjectOptions.turnFeedbackIds.sequenceId
 			TurnKey = if SequenceId == nil then SessionId else `{SessionId}:{SequenceId}`
 		else
-			TurnKey = p18.turnKey
+			TurnKey = BuildUIProjectOptions.turnKey
 		end
 		local ActiveActivitySummary = makeActiveActivitySummary({}, true, makeSegmentKey(TurnKey, "activity-trailing"), nil)
 		local Segments = {}
@@ -1035,17 +1072,20 @@ return {
 		end
 		return if v7 == nil then {} else { v7 }
 	end,
-	projectSetupErrorSegments = function(Text, p18)
-		-- upvalues: makeSegmentKey (copy)
+	projectSetupErrorSegments = function(Text, BuildUIProjectOptions)
+		-- upvalues: FFlagBuildExperienceOptimisticAnsweredQuestionStepModule1 (copy), TurnProjection (copy), makeBuildUIProjectOptions (copy), makeSegmentKey (copy)
+		if FFlagBuildExperienceOptimisticAnsweredQuestionStepModule1 and TurnProjection ~= nil then
+			return (TurnProjection.projectSetupErrorSegments(Text, (makeBuildUIProjectOptions(BuildUIProjectOptions))))
+		end
 		local TurnKey = nil
-		if p18 == nil then
+		if BuildUIProjectOptions == nil then
 			TurnKey = "setup-error"
-		elseif p18.turnKey == nil then
-			local SessionId = p18.sessionId or "pending-session"
-			local SequenceId = if p18.turnFeedbackIds == nil or typeof(p18.turnFeedbackIds) == "function" then nil else p18.turnFeedbackIds.sequenceId
+		elseif BuildUIProjectOptions.turnKey == nil then
+			local SessionId = BuildUIProjectOptions.sessionId or "pending-session"
+			local SequenceId = if BuildUIProjectOptions.turnFeedbackIds == nil or typeof(BuildUIProjectOptions.turnFeedbackIds) == "function" then nil else BuildUIProjectOptions.turnFeedbackIds.sequenceId
 			TurnKey = if SequenceId == nil then SessionId else `{SessionId}:{SequenceId}`
 		else
-			TurnKey = p18.turnKey
+			TurnKey = BuildUIProjectOptions.turnKey
 		end
 		return {
 			{

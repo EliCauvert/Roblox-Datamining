@@ -2,16 +2,17 @@
 local ExpChat = script:FindFirstAncestor("ExpChat")
 local Parent = ExpChat.Parent
 local ReactModule = require(Parent.React)
-local EmojiListModule = require(Parent.EmojiList)
+local FFlagExpChatLoadEmojiListOnFirstUseModule = require(ExpChat.Flags.FFlagExpChatLoadEmojiListOnFirstUse)
+local EmojiListModule = if FFlagExpChatLoadEmojiListOnFirstUseModule then nil else require(Parent.EmojiList)
 local ExpChatSharedModule = require(Parent.ExpChatShared)
 local ConstantsModule = require(ExpChat.PresetChat.Constants)
 local EmojiUnicodeToIdModule = require(ExpChat.PresetChat.emojiUnicodeToId)
 
 return function(p1, Tbl, p2)
-	-- upvalues: ReactModule (copy), EmojiUnicodeToIdModule (copy), EmojiListModule (copy), ExpChatSharedModule (copy), ConstantsModule (copy), HttpService (copy)
+	-- upvalues: ReactModule (copy), FFlagExpChatLoadEmojiListOnFirstUseModule (copy), EmojiListModule (ref), Parent (copy), EmojiUnicodeToIdModule (copy), ExpChatSharedModule (copy), ConstantsModule (copy), HttpService (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseResult = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult (copy), p2 (copy), EmojiUnicodeToIdModule (upval), EmojiListModule (upval), ExpChatSharedModule (upval), ConstantsModule (upval), HttpService (upval)
+		-- upvalues: UseRefResult (copy), FFlagExpChatLoadEmojiListOnFirstUseModule (upval), EmojiListModule (upval), Parent (upval), p2 (copy), EmojiUnicodeToIdModule (upval), ExpChatSharedModule (upval), ConstantsModule (upval), HttpService (upval)
 		local Current = UseRefResult.current
 		
 		if Current == nil then return end
@@ -19,6 +20,9 @@ return function(p1, Tbl, p2)
 		
 		for i, lastVisibleResult in Current.lastVisibleResults do
 			t[lastVisibleResult] = i - 1
+		end
+		if FFlagExpChatLoadEmojiListOnFirstUseModule then
+			EmojiListModule = require(Parent.EmojiList)
 		end
 		local Current1 = if p2 then p2.current else nil
 		local List = {}

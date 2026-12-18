@@ -3,6 +3,7 @@ local Parent = BuildUI.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local _ = require(BuildUI.ChatCore.chatTypes)
+local GetChatImageContentFunction = require(BuildUI.ChatCore).getChatImageContent
 local Icon = FoundationModule.Icon
 local IconButton = FoundationModule.IconButton
 local Progress = FoundationModule.Progress
@@ -16,7 +17,7 @@ local ProgressSize = FoundationModule.Enums.ProgressSize
 local UseTokensFunction = FoundationModule.Hooks.useTokens
 
 return ReactModule.memo(function(Frame)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), Icon (copy), IconName (copy), IconSize (copy), IconButton (copy), InputSize (copy), ButtonVariant (copy), View (copy)
+	-- upvalues: UseTokensFunction (copy), GetChatImageContentFunction (copy), ReactModule (copy), View (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), Icon (copy), IconName (copy), IconSize (copy), IconButton (copy), InputSize (copy), ButtonVariant (copy)
 	local UseTokensResult = UseTokensFunction()
 	local TestId = Frame.testId or "ChatUI.ImagePreviewList"
 	local ItemTestIdPrefix = Frame.itemTestIdPrefix or `{TestId}.Image`
@@ -25,14 +26,16 @@ return ReactModule.memo(function(Frame)
 	for LayoutOrder, image in Frame.images do
 		local IsUploading = image.uploadStatus == "uploading"
 		local IsFailed = image.uploadStatus == "failed"
-		local Content = if typeof(image.capture) == "Object" then Content.fromObject(image.capture) elseif image.previewContent == nil then nil else image.previewContent
+		local ChatImageContent = GetChatImageContentFunction(image)
+		local ChatImageContent1 = if typeof(ChatImageContent) == "string" then ChatImageContent else ""
+		local ChatImageContent2 = if ChatImageContent == nil or typeof(ChatImageContent) == "string" then nil else ChatImageContent
 		local Text: string = `{ItemTestIdPrefix}.{LayoutOrder}`
 		ImageLabels[`Image{LayoutOrder}`] = ReactModule.createElement("ImageLabel", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			ClipsDescendants = true,
-			Image = Content == nil and image.uri or "",
-			ImageContent = Content,
+			Image = ChatImageContent1,
+			ImageContent = ChatImageContent2,
 			LayoutOrder = LayoutOrder,
 			ScaleType = Enum.ScaleType.Crop,
 			Size = UDim2.fromOffset(UseTokensResult.Size.Size_2400, UseTokensResult.Size.Size_2400),
@@ -40,6 +43,17 @@ return ReactModule.memo(function(Frame)
 		}, {
 			Corner = ReactModule.createElement("UICorner", {
 				CornerRadius = UDim.new(0, UseTokensResult.Size.Size_200)
+			}),
+			Press = if IsUploading or IsFailed or Frame.onActivate == nil then nil else ReactModule.createElement(View, {
+				tag = "size-full radius-medium",
+				ZIndex = 1,
+				onActivated = function()
+					-- upvalues: Frame (copy), LayoutOrder (copy)
+					if Frame.onActivate ~= nil then
+						Frame.onActivate(LayoutOrder)
+					end
+				end,
+				testId = `{Text}.Press`
 			}),
 			FailedStroke = if IsFailed then ReactModule.createElement("UIStroke", {
 				ApplyStrokeMode = Enum.ApplyStrokeMode.Border,

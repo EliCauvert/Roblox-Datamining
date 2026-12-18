@@ -10,11 +10,15 @@ local ActionBarModule = require(script.Parent.ActionBar)
 local FFlagAvatarWorkshopGamepadSupportModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopGamepadSupport)
 local FFlagAXAvatarWorkshopPinningModule = require(AvatarWorkshop.Flags.FFlagAXAvatarWorkshopPinning)
 local PinAvatarContainerModule = require(AvatarWorkshop.Components.PinAvatar.PinAvatarContainer)
+local FFlagAvatarWorkshopUnifiedEventsModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopUnifiedEvents)
+local TelemetryModule = require(AvatarWorkshop.Constants.Telemetry)
+local SendUnifiedEventModule = if FFlagAvatarWorkshopUnifiedEventsModule then require(AvatarWorkshop.Telemetry.sendUnifiedEvent) else nil
+local UnifiedEventElementsModule = if FFlagAvatarWorkshopUnifiedEventsModule then require(AvatarWorkshop.Telemetry.UnifiedEventElements) else nil
 
 return function()
-	-- upvalues: UseNavigationModule (copy), UseContinueActionModule (copy), UseLocalizationFunction (copy), ReactModule (copy), ScreensModule (copy), ActionBarModule (copy), FoundationModule (copy), FFlagAvatarWorkshopGamepadSupportModule (copy), FFlagAXAvatarWorkshopPinningModule (copy), PinAvatarContainerModule (copy)
+	-- upvalues: UseNavigationModule (copy), UseContinueActionModule (copy), FFlagAvatarWorkshopUnifiedEventsModule (copy), TelemetryModule (copy), UseLocalizationFunction (copy), ReactModule (copy), SendUnifiedEventModule (copy), UnifiedEventElementsModule (copy), ScreensModule (copy), ActionBarModule (copy), FoundationModule (copy), FFlagAvatarWorkshopGamepadSupportModule (copy), FFlagAXAvatarWorkshopPinningModule (copy), PinAvatarContainerModule (copy)
 	local UseNavigationModuleResult = UseNavigationModule()
-	local UseContinueActionModuleResult = UseContinueActionModule()
+	local UseContinueActionModuleResult = UseContinueActionModule(if FFlagAvatarWorkshopUnifiedEventsModule then TelemetryModule.Views.YourAvatars else nil)
 	local UseLocalizationResult = UseLocalizationFunction({
 		["continue"] = "Feature.AvatarSwitcher.Action.Continue",
 		editAvatar = "Feature.AvatarWorkshop.Action.EditAvatar"
@@ -35,7 +39,10 @@ return function()
 				testId = "avatar-workshop-edit-avatar-button",
 				text = UseLocalizationResult.editAvatar,
 				onActivated = ReactModule.useCallback(function()
-					-- upvalues: UseNavigationModuleResult (copy), ScreensModule (upval)
+					-- upvalues: FFlagAvatarWorkshopUnifiedEventsModule (upval), SendUnifiedEventModule (upval), UnifiedEventElementsModule (upval), UseNavigationModuleResult (copy), ScreensModule (upval)
+					if FFlagAvatarWorkshopUnifiedEventsModule then
+						SendUnifiedEventModule(UnifiedEventElementsModule.EDIT_AVATAR_BUTTON)
+					end
 					UseNavigationModuleResult.navigate(ScreensModule.Workshop.Customize)
 				end, { UseNavigationModuleResult }),
 				variant = FoundationModule.Enums.ButtonVariant.Standard,

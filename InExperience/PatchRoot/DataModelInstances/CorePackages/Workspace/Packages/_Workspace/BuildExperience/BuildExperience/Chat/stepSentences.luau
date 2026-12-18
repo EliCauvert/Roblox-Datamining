@@ -1,6 +1,8 @@
 ﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
 local FFlagBuildExperienceTurnWorkTelemetryModule = require(BuildExperience.Flags.FFlagBuildExperienceTurnWorkTelemetry)
 local FFlagBuildExperienceStepTimerServerTimeModule = require(BuildExperience.Flags.FFlagBuildExperienceStepTimerServerTime)
+local FFlagBuildExperienceStepTimerServerTimeModule1 = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI) and (FFlagBuildExperienceTurnWorkTelemetryModule and FFlagBuildExperienceStepTimerServerTimeModule)
 local _ = require(script.Parent.chatTypes)
 local ThoughtHeadingModule = require(script.Parent.thoughtHeading)
 
@@ -184,7 +186,7 @@ local function buildStepRows(p3, p4, p5, Enabled, p6, Callback)
 	return List
 end
 
-return {
+local config = {
 	sameTitle = function(p7, p8): boolean
 		-- upvalues: normalize (copy)
 		local NormalizeResult = normalize(p7)
@@ -202,3 +204,5 @@ return {
 		return p7.kind == "tool_call" and (p7.status == "pending" or (p7.status == "in_progress" or p7.status == nil))
 	end
 }
+
+return if FFlagBuildExperienceStepTimerServerTimeModule1 then require(Parent.BuildUI).ChatCore.stepSentences else config

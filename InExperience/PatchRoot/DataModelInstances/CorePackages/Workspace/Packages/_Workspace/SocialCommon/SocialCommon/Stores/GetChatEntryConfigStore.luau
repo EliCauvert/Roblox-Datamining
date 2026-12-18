@@ -1,0 +1,1 @@
+﻿return require(script:FindFirstAncestor("SocialCommon").Parent.Signals).createComputed((require(script.createChatEntryConfigStore)))

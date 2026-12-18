@@ -15,6 +15,8 @@ return function(p1)
 				localToolHandlers = nil,
 				prepareSend = nil,
 				draftStorage = nil,
+				selectionSource = nil,
+				attachmentHost = nil,
 				store = CreatorAgentChatModule.getCreatorAgentChatStore()
 			}
 		end, {})

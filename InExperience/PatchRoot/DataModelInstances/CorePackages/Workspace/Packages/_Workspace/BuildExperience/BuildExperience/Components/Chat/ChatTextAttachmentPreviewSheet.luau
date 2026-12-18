@@ -1,11 +1,13 @@
-﻿local Parent = script:FindFirstAncestor("BuildExperience").Parent
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
+local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
 local Sheet = FoundationModule.Sheet
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 
-return function(p1)
+local function ChatTextAttachmentPreviewSheet(p1)
 	-- upvalues: ReactModule (copy), Sheet (copy), Text (copy), View (copy)
 	local TestId = p1.testId or "ChatTextAttachmentPreviewSheet"
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
@@ -45,3 +47,5 @@ return function(p1)
 		})
 	})
 end
+
+return if FFlagBuildExperienceUseBuildUIModule then require(Parent.BuildUI).ChatUI.ChatTextAttachmentPreviewSheet else ChatTextAttachmentPreviewSheet

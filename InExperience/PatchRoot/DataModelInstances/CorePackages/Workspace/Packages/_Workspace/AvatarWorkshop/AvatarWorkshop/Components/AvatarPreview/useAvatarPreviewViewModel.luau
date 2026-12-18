@@ -3,6 +3,7 @@ local Parent = AvatarWorkshop.Parent
 local ModelViewportModule = require(Parent.ModelViewport)
 local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
+local FFlagAvatarWorkshopGamepadSupportModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopGamepadSupport)
 local FFlagAvatarWorkshopBuildPageModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopBuildPage)
 local FFlagAvatarWorkshopPreviewDynamicHeadMoodModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewDynamicHeadMood)
 local FFlagAvatarWorkshopPreviewAnimationsModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopPreviewAnimations)
@@ -74,7 +75,7 @@ local config2 = {
 }
 
 return function(Frame)
-	-- upvalues: ReactModule (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy), UseAvatarPreviewFocusModule (copy), AvatarPreviewConstantsModule (copy), Transition (copy), config (copy), ModelViewportModule (copy), FFlagAvatarWorkshopPreviewPanZoomModule (copy), config2 (copy), config1 (copy), FFlagAvatarWorkshopPreviewAnimationsModule (copy), SignalsReactModule (copy), GetUiStateStoreModule (copy), CreateAvatarModelPoolModule (copy), CreatePreviewAnimationPlayerModule (copy), AvatarPreviewUtilsModule (copy), FFlagAvatarWorkshopBuildPageModule (copy), getFilteredState (copy), FFlagAvatarWorkshopPreviewDynamicHeadMoodModule (copy), t (copy)
+	-- upvalues: ReactModule (copy), FFlagAvatarWorkshopPreviewCategoryFocusModule (copy), UseAvatarPreviewFocusModule (copy), AvatarPreviewConstantsModule (copy), Transition (copy), config (copy), FFlagAvatarWorkshopPreviewPanZoomModule (copy), config2 (copy), config1 (copy), FFlagAvatarWorkshopGamepadSupportModule (copy), ModelViewportModule (copy), FFlagAvatarWorkshopPreviewAnimationsModule (copy), SignalsReactModule (copy), GetUiStateStoreModule (copy), CreateAvatarModelPoolModule (copy), CreatePreviewAnimationPlayerModule (copy), AvatarPreviewUtilsModule (copy), FFlagAvatarWorkshopBuildPageModule (copy), getFilteredState (copy), FFlagAvatarWorkshopPreviewDynamicHeadMoodModule (copy), t (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local IsFollowsCategory: boolean = FFlagAvatarWorkshopPreviewCategoryFocusModule and Frame.followsCategory == true
 	local v1 = nil
@@ -92,10 +93,26 @@ return function(Frame)
 			transition = Transition
 		}
 	end, { UseAvatarPreviewFocusModuleResult }) else nil
+	local UseMemoResult1 = if IsFollowsCategory and UseMemoResult then UseMemoResult else config
+	local Config = if FFlagAvatarWorkshopPreviewPanZoomModule and IsFollowsCategory and Frame.allowsPanZoom then config2 else config1
+	local UseMemoResult2 = Config
+	
+	if FFlagAvatarWorkshopGamepadSupportModule then
+		local GamepadActionName = Frame.gamepadActionName
+		UseMemoResult2 = ReactModule.useMemo(function()
+			-- upvalues: GamepadActionName (copy), Config (copy)
+			return if GamepadActionName == nil then Config else {
+				rotation = Config.rotation,
+				zoom = Config.zoom,
+				pan = Config.pan,
+				gamepad = { zoomStepsPerSecond = 0, actionName = GamepadActionName }
+			}
+		end, { GamepadActionName, Config })
+	end
 	local UseModelViewportResult = ModelViewportModule.useModelViewport({
 		model = UseStateResult,
-		framing = if IsFollowsCategory and UseMemoResult then UseMemoResult else config,
-		interaction = if FFlagAvatarWorkshopPreviewPanZoomModule and IsFollowsCategory and Frame.allowsPanZoom then config2 else config1
+		framing = UseMemoResult1,
+		interaction = UseMemoResult2
 	})
 	local SceneRefs = UseModelViewportResult.sceneRefs
 	local RefitFunction = UseModelViewportResult.refit
@@ -278,9 +295,9 @@ return function(Frame)
 						local Success, Result = pcall(getFilteredState, p2)
 						
 						if not Success or Flag1 or v3 ~= p2 then return end
-						local V63 = v8 or v4
+						local V68 = v8 or v4
 						
-						if V63 == nil or (V63.rigType ~= Result.rigType or AvatarPreviewUtilsModule.needsClusterComposition(Result, V63.humanoidDescription) and not (FFlagAvatarWorkshopBuildPageModule and AvatarPreviewUtilsModule.recomposesOnlyForScales(Result, V63.humanoidDescription))) then
+						if V68 == nil or (V68.rigType ~= Result.rigType or AvatarPreviewUtilsModule.needsClusterComposition(Result, V68.humanoidDescription) and not (FFlagAvatarWorkshopBuildPageModule and AvatarPreviewUtilsModule.recomposesOnlyForScales(Result, V68.humanoidDescription))) then
 							UseStateResult2_1(true)
 						end
 					end)

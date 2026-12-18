@@ -432,6 +432,7 @@ return {
 		}
 		
 		if p10 ~= nil then
+			config.model = p10.model
 			config.sendConfiguration = p10.sendConfiguration
 			config.expectedSessionId = p10.expectedSessionId
 			config.isCancelled = p10.isCancelled

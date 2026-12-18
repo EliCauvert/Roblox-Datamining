@@ -5,8 +5,6 @@ local ReactModule = require(Parent.React)
 local FFlagUserRowCtaAnalytics = require(Parent.SharedFlags).FFlagUserRowCtaAnalytics
 local EnumsModule = require(UserList.Common.Enums)
 local EnteredChatFromEntryPointFunction = require(Parent.SocialCommon).Actions.EnteredChatFromEntryPoint
-local FFlagUserListCtaAnalyticsEnabled = require(Parent.SharedFlags).FFlagUserListCtaAnalyticsEnabled
-local FFlagUserListCanonicalCtaAnalyticsModule = require(UserList.Flags.FFlagUserListCanonicalCtaAnalytics)
 local ReportCtaActivatedModule = require(UserList.Analytics.reportCtaActivated)
 local FFlagUserListRowViewCtaModule = require(UserList.Flags.FFlagUserListRowViewCta)
 local UseEntitySelectionHandlerModule = require(UserList.Hooks.useEntitySelectionHandler)
@@ -22,7 +20,7 @@ local SetCurrentToastMessageFunction = require(Parent.ToastRodux).Actions.SetCur
 local NotificationTypeList = GuiService:GetNotificationTypeList()
 
 return function(p1)
-	-- upvalues: UseDispatchFunction (copy), ReactModule (copy), UseLocalizationFunction (copy), TextKeysModule (copy), FFlagUserListCtaAnalyticsEnabled (copy), FFlagUserRowCtaAnalytics (copy), FFlagUserListCanonicalCtaAnalyticsModule (copy), FFlagUserListRowViewCtaModule (copy), UseEntitySelectionHandlerModule (copy), FFlagUserListClientRowProps (copy), SetCurrentToastMessageFunction (copy), FriendingActionsModule (copy), UseFriendingHandlersModule (copy), ButtonTypes (copy), ReportCtaActivatedModule (copy), EnteredChatFromEntryPointFunction (copy), GuiService (copy), NotificationTypeList (copy), EnumsModule (copy)
+	-- upvalues: UseDispatchFunction (copy), ReactModule (copy), UseLocalizationFunction (copy), TextKeysModule (copy), FFlagUserRowCtaAnalytics (copy), FFlagUserListRowViewCtaModule (copy), UseEntitySelectionHandlerModule (copy), FFlagUserListClientRowProps (copy), SetCurrentToastMessageFunction (copy), FriendingActionsModule (copy), UseFriendingHandlersModule (copy), ButtonTypes (copy), ReportCtaActivatedModule (copy), EnteredChatFromEntryPointFunction (copy), GuiService (copy), NotificationTypeList (copy), EnumsModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseRefResult = ReactModule.useRef({})
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -41,8 +39,8 @@ return function(p1)
 	})
 	local FriendshipOriginSourceType = if p1 then p1.friendshipOriginSourceType else nil
 	local ChatEntryPoint = if p1 then p1.chatEntryPoint else nil
-	local OnCtaActivated = if FFlagUserListCtaAnalyticsEnabled and not FFlagUserRowCtaAnalytics and p1 then p1.onCtaActivated else nil
-	local Analytics = if FFlagUserListCanonicalCtaAnalyticsModule and p1 then p1.analytics else nil
+	local OnCtaActivated = if FFlagUserRowCtaAnalytics then nil elseif p1 then p1.onCtaActivated else nil
+	local Analytics = if p1 then p1.analytics else nil
 	local UseEntitySelectionHandlerModuleResult = if FFlagUserListRowViewCtaModule then UseEntitySelectionHandlerModule(nil, (ReactModule.useMemo(function()
 		-- upvalues: FriendshipOriginSourceType (copy)
 		return { friendshipOriginSourceType = FriendshipOriginSourceType }
@@ -60,30 +58,36 @@ return function(p1)
 	}) else nil
 	
 	return ReactModule.useMemo(function()
-		-- upvalues: ButtonTypes (upval), FFlagUserListCtaAnalyticsEnabled (upval), OnCtaActivated (ref), FFlagUserListCanonicalCtaAnalyticsModule (upval), FFlagUserRowCtaAnalytics (upval), ReportCtaActivatedModule (upval), Analytics (ref), ChatEntryPoint (copy), UseDispatchResult (copy), EnteredChatFromEntryPointFunction (upval), GuiService (upval), NotificationTypeList (upval), UseRefResult (copy), FFlagUserListClientRowProps (upval), UseFriendingHandlersModuleResult (ref), FriendingActionsModule (upval), FriendshipOriginSourceType (copy), UseLocalizationResult (copy), FFlagUserListRowViewCtaModule (upval), UseEntitySelectionHandlerModuleResult (ref), EnumsModule (upval)
+		-- upvalues: ButtonTypes (upval), OnCtaActivated (ref), FFlagUserRowCtaAnalytics (upval), ReportCtaActivatedModule (upval), Analytics (copy), ChatEntryPoint (copy), UseDispatchResult (copy), EnteredChatFromEntryPointFunction (upval), p1 (copy), GuiService (upval), NotificationTypeList (upval), UseRefResult (copy), FFlagUserListClientRowProps (upval), UseFriendingHandlersModuleResult (ref), FriendingActionsModule (upval), FriendshipOriginSourceType (copy), UseLocalizationResult (copy), FFlagUserListRowViewCtaModule (upval), UseEntitySelectionHandlerModuleResult (ref), EnumsModule (upval)
 		return {
 			[ButtonTypes.Chat] = function(UserId, p2)
-				-- upvalues: FFlagUserListCtaAnalyticsEnabled (upval), OnCtaActivated (upval), ButtonTypes (upval), FFlagUserListCanonicalCtaAnalyticsModule (upval), FFlagUserRowCtaAnalytics (upval), ReportCtaActivatedModule (upval), Analytics (upval), ChatEntryPoint (upval), UseDispatchResult (upval), EnteredChatFromEntryPointFunction (upval), GuiService (upval), NotificationTypeList (upval)
-				if FFlagUserListCtaAnalyticsEnabled and OnCtaActivated ~= nil then
+				-- upvalues: OnCtaActivated (upval), ButtonTypes (upval), FFlagUserRowCtaAnalytics (upval), ReportCtaActivatedModule (upval), Analytics (upval), ChatEntryPoint (upval), UseDispatchResult (upval), EnteredChatFromEntryPointFunction (upval), p1 (upval), GuiService (upval), NotificationTypeList (upval)
+				if OnCtaActivated ~= nil then
 					OnCtaActivated({ buttonType = ButtonTypes.Chat, userId = UserId })
 				end
-				if FFlagUserListCanonicalCtaAnalyticsModule and not FFlagUserRowCtaAnalytics then
+				if not FFlagUserRowCtaAnalytics then
 					ReportCtaActivatedModule(Analytics, ButtonTypes.Chat, UserId, p2)
 				end
 				if ChatEntryPoint ~= nil then
 					UseDispatchResult(EnteredChatFromEntryPointFunction(ChatEntryPoint))
 				end
-				GuiService:BroadcastNotification(UserId, NotificationTypeList.LAUNCH_CONVERSATION)
+				if p1 == nil or p1.openChat == nil then
+					GuiService:BroadcastNotification(UserId, NotificationTypeList.LAUNCH_CONVERSATION)
+					
+					return
+				else
+					p1.openChat(UserId, UseDispatchResult)
+				end
 			end,
 			[ButtonTypes.Add] = function(TargetUserId, p2)
-				-- upvalues: UseRefResult (upval), FFlagUserListCtaAnalyticsEnabled (upval), OnCtaActivated (upval), ButtonTypes (upval), FFlagUserListCanonicalCtaAnalyticsModule (upval), FFlagUserRowCtaAnalytics (upval), ReportCtaActivatedModule (upval), Analytics (upval), FFlagUserListClientRowProps (upval), UseFriendingHandlersModuleResult (upval), FriendingActionsModule (upval), UseDispatchResult (upval), FriendshipOriginSourceType (upval), UseLocalizationResult (upval)
+				-- upvalues: UseRefResult (upval), OnCtaActivated (upval), ButtonTypes (upval), FFlagUserRowCtaAnalytics (upval), ReportCtaActivatedModule (upval), Analytics (upval), FFlagUserListClientRowProps (upval), UseFriendingHandlersModuleResult (upval), FriendingActionsModule (upval), UseDispatchResult (upval), FriendshipOriginSourceType (upval), UseLocalizationResult (upval)
 				if UseRefResult.current[TargetUserId] then return end
 				UseRefResult.current[TargetUserId] = true
 				
-				if FFlagUserListCtaAnalyticsEnabled and OnCtaActivated ~= nil then
+				if OnCtaActivated ~= nil then
 					OnCtaActivated({ buttonType = ButtonTypes.Add, userId = TargetUserId })
 				end
-				if FFlagUserListCanonicalCtaAnalyticsModule and not FFlagUserRowCtaAnalytics then
+				if not FFlagUserRowCtaAnalytics then
 					ReportCtaActivatedModule(Analytics, ButtonTypes.Add, TargetUserId, p2)
 				end
 				if FFlagUserListClientRowProps then
@@ -109,14 +113,14 @@ return function(p1)
 				end
 			end,
 			[ButtonTypes.Accept] = function(TargetUserId, p2)
-				-- upvalues: UseRefResult (upval), FFlagUserListCtaAnalyticsEnabled (upval), OnCtaActivated (upval), ButtonTypes (upval), FFlagUserListCanonicalCtaAnalyticsModule (upval), FFlagUserRowCtaAnalytics (upval), ReportCtaActivatedModule (upval), Analytics (upval), FFlagUserListClientRowProps (upval), UseFriendingHandlersModuleResult (upval), FriendingActionsModule (upval), UseDispatchResult (upval), UseLocalizationResult (upval)
+				-- upvalues: UseRefResult (upval), OnCtaActivated (upval), ButtonTypes (upval), FFlagUserRowCtaAnalytics (upval), ReportCtaActivatedModule (upval), Analytics (upval), FFlagUserListClientRowProps (upval), UseFriendingHandlersModuleResult (upval), FriendingActionsModule (upval), UseDispatchResult (upval), UseLocalizationResult (upval)
 				if UseRefResult.current[TargetUserId] then return end
 				UseRefResult.current[TargetUserId] = true
 				
-				if FFlagUserListCtaAnalyticsEnabled and OnCtaActivated ~= nil then
+				if OnCtaActivated ~= nil then
 					OnCtaActivated({ buttonType = ButtonTypes.Accept, userId = TargetUserId })
 				end
-				if FFlagUserListCanonicalCtaAnalyticsModule and not FFlagUserRowCtaAnalytics then
+				if not FFlagUserRowCtaAnalytics then
 					ReportCtaActivatedModule(Analytics, ButtonTypes.Accept, TargetUserId, p2)
 				end
 				if FFlagUserListClientRowProps then
@@ -141,14 +145,14 @@ return function(p1)
 				end
 			end,
 			[ButtonTypes.Dismiss] = function(TargetUserId, p2)
-				-- upvalues: UseRefResult (upval), FFlagUserListCtaAnalyticsEnabled (upval), OnCtaActivated (upval), ButtonTypes (upval), FFlagUserListCanonicalCtaAnalyticsModule (upval), FFlagUserRowCtaAnalytics (upval), ReportCtaActivatedModule (upval), Analytics (upval), FFlagUserListClientRowProps (upval), UseFriendingHandlersModuleResult (upval), FriendingActionsModule (upval), UseDispatchResult (upval), UseLocalizationResult (upval)
+				-- upvalues: UseRefResult (upval), OnCtaActivated (upval), ButtonTypes (upval), FFlagUserRowCtaAnalytics (upval), ReportCtaActivatedModule (upval), Analytics (upval), FFlagUserListClientRowProps (upval), UseFriendingHandlersModuleResult (upval), FriendingActionsModule (upval), UseDispatchResult (upval), UseLocalizationResult (upval)
 				if UseRefResult.current[TargetUserId] then return end
 				UseRefResult.current[TargetUserId] = true
 				
-				if FFlagUserListCtaAnalyticsEnabled and OnCtaActivated ~= nil then
+				if OnCtaActivated ~= nil then
 					OnCtaActivated({ buttonType = ButtonTypes.Dismiss, userId = TargetUserId })
 				end
-				if FFlagUserListCanonicalCtaAnalyticsModule and not FFlagUserRowCtaAnalytics then
+				if not FFlagUserRowCtaAnalytics then
 					ReportCtaActivatedModule(Analytics, ButtonTypes.Dismiss, TargetUserId, p2)
 				end
 				if FFlagUserListClientRowProps then
@@ -173,11 +177,11 @@ return function(p1)
 				end
 			end,
 			[ButtonTypes.View] = if FFlagUserListRowViewCtaModule then function(UserId, p2)
-				-- upvalues: FFlagUserListCtaAnalyticsEnabled (upval), OnCtaActivated (upval), ButtonTypes (upval), FFlagUserListCanonicalCtaAnalyticsModule (upval), FFlagUserRowCtaAnalytics (upval), ReportCtaActivatedModule (upval), Analytics (upval), UseEntitySelectionHandlerModuleResult (upval), EnumsModule (upval)
-				if FFlagUserListCtaAnalyticsEnabled and OnCtaActivated ~= nil then
+				-- upvalues: OnCtaActivated (upval), ButtonTypes (upval), FFlagUserRowCtaAnalytics (upval), ReportCtaActivatedModule (upval), Analytics (upval), UseEntitySelectionHandlerModuleResult (upval), EnumsModule (upval)
+				if OnCtaActivated ~= nil then
 					OnCtaActivated({ buttonType = ButtonTypes.View, userId = UserId })
 				end
-				if FFlagUserListCanonicalCtaAnalyticsModule and not FFlagUserRowCtaAnalytics then
+				if not FFlagUserRowCtaAnalytics then
 					ReportCtaActivatedModule(Analytics, ButtonTypes.View, UserId, p2)
 				end
 				UseEntitySelectionHandlerModuleResult(UserId, EnumsModule.EntityType.User)

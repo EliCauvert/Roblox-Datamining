@@ -5,6 +5,7 @@ return {
 	chatTabNavigationSignal = require(script.chatTabNavigationSignal),
 	["jest.config"] = script["jest.config"],
 	["jest.bench.config"] = script["jest.bench.config"],
+	["jest.profile.config"] = script["jest.profile.config"],
 	MessageLayoutContainer = require(script.Components.MessageLayoutContainer.MessageLayoutContainer),
 	useMessagePool = require(script.Components.MessageLayoutContainer.useMessagePool),
 	Utils = {

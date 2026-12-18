@@ -5,9 +5,7 @@ local FoundationModule = require(Parent.Foundation)
 local IconName = FoundationModule.Enums.IconName
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local ReactModule = require(Parent.React)
-local RoactUtilsModule = require(Parent.RoactUtils)
-local UseDispatchFunction = RoactUtilsModule.Hooks.RoactRodux.useDispatch
-local UseEffectOnceFunction = RoactUtilsModule.Hooks.useEffectOnce
+local UseDispatchFunction = require(Parent.RoactUtils).Hooks.RoactRodux.useDispatch
 local NavigateDownFunction = require(Parent.NavigationRodux).Thunks.NavigateDown
 local FFlagSignalsNavP3Dispatch = require(Parent.SharedFlags).FFlagSignalsNavP3Dispatch
 local NavigationCommands = if FFlagSignalsNavP3Dispatch then require(Parent.RobloxAppNavigation).NavigationCommands else nil
@@ -19,7 +17,6 @@ local FFlagEnableProfilePlatformDisabledActions = require(Parent.SharedFlags).FF
 local FFlagEnableCommunityVerificationModalModule = require(ProfilePlatform.Flags.FFlagEnableCommunityVerificationModal)
 local FFlagPortEnableCommunityVerificationModalModule = require(ProfilePlatform.Flags.FFlagPortEnableCommunityVerificationModal)
 local FFlagEnableProfilePlatformDisabledReasonTextModule = require(ProfilePlatform.Flags.FFlagEnableProfilePlatformDisabledReasonText)
-local FFlagProfilePlatformAddCurrentlyPlayingModule = require(ProfilePlatform.Flags.FFlagProfilePlatformAddCurrentlyPlaying)
 local FFlagJoinabilityCTARefactor = require(Parent.SharedFlags).FFlagJoinabilityCTARefactor
 local GetResult = require(Parent.DataHydration).Presence.PresenceStore.get()
 local UseProfileAnalyticsContextModule = require(ProfilePlatform.Contexts.useProfileAnalyticsContext)
@@ -81,30 +78,23 @@ local function hasJoinExperience(Buttons): boolean
 end
 
 return function(p2)
-	-- upvalues: UseDispatchFunction (copy), UseProfileJsonComponentModule (copy), EnumsModule (copy), UseProfileActionsModule (copy), UseProfileWrapperContextModule (copy), UseProfileAnalyticsContextModule (copy), FFlagProfilePlatformAddCurrentlyPlayingModule (copy), ReactModule (copy), hasJoinExperience (copy), GetResult (copy), UseEffectOnceFunction (copy), contextualMenuItemsFromJsonActions (copy), FFlagEnableProfilePlatformDisabledActions (copy), FFlagEnableCommunityVerificationModalModule (copy), FFlagPortEnableCommunityVerificationModalModule (copy), IconName (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), FFlagEnableProfilePlatformDisabledReasonTextModule (copy), ButtonVariant (copy), profileMenuItemFromResolvedAction (copy), EventNamesModule (copy)
+	-- upvalues: UseDispatchFunction (copy), UseProfileJsonComponentModule (copy), EnumsModule (copy), UseProfileActionsModule (copy), UseProfileWrapperContextModule (copy), UseProfileAnalyticsContextModule (copy), ReactModule (copy), hasJoinExperience (copy), GetResult (copy), contextualMenuItemsFromJsonActions (copy), FFlagEnableProfilePlatformDisabledActions (copy), FFlagEnableCommunityVerificationModalModule (copy), FFlagPortEnableCommunityVerificationModalModule (copy), IconName (copy), FFlagSignalsNavP3Dispatch (copy), NavigationCommands (copy), NavigateDownFunction (copy), FFlagEnableProfilePlatformDisabledReasonTextModule (copy), ButtonVariant (copy), profileMenuItemFromResolvedAction (copy), EventNamesModule (copy)
 	local UseDispatchResult = UseDispatchFunction()
 	local UseProfileJsonComponentModuleResult = UseProfileJsonComponentModule(EnumsModule.Components.Actions) or {}
 	local UseProfileActionsModuleResult = UseProfileActionsModule(EnumsModule.ButtonSurface.Actions)
 	local ProfileType = UseProfileWrapperContextModule().profileType
 	local UseProfileAnalyticsContextModuleResult = UseProfileAnalyticsContextModule()
-	
-	if FFlagProfilePlatformAddCurrentlyPlayingModule then
-		ReactModule.useEffect(function()
-			-- upvalues: UseProfileJsonComponentModuleResult (copy), hasJoinExperience (upval), GetResult (upval), p2 (copy)
-			if UseProfileJsonComponentModuleResult.buttons and hasJoinExperience(UseProfileJsonComponentModuleResult.buttons) then
-				GetResult.RefreshPresenceByUserId(p2)
-			end
-		end, {
-			UseProfileJsonComponentModuleResult.buttons,
-			UseDispatchResult,
-			p2
-		})
-	else
-		UseEffectOnceFunction(function()
-			-- upvalues: GetResult (upval), p2 (copy)
+	ReactModule.useEffect(function()
+		-- upvalues: UseProfileJsonComponentModuleResult (copy), hasJoinExperience (upval), GetResult (upval), p2 (copy)
+		if UseProfileJsonComponentModuleResult.buttons and hasJoinExperience(UseProfileJsonComponentModuleResult.buttons) then
 			GetResult.RefreshPresenceByUserId(p2)
-		end, UseProfileJsonComponentModuleResult.buttons ~= nil and (hasJoinExperience(UseProfileJsonComponentModuleResult.buttons) and true))
-	end
+		end
+	end, {
+		UseProfileJsonComponentModuleResult.buttons,
+		UseDispatchResult,
+		p2
+	})
+	
 	return (ReactModule.useMemo(function()
 		-- upvalues: UseProfileJsonComponentModuleResult (copy), UseProfileActionsModuleResult (copy), contextualMenuItemsFromJsonActions (upval), ProfileType (copy), FFlagEnableProfilePlatformDisabledActions (upval), FFlagEnableCommunityVerificationModalModule (upval), EnumsModule (upval), FFlagPortEnableCommunityVerificationModalModule (upval), IconName (upval), FFlagSignalsNavP3Dispatch (upval), NavigationCommands (upval), UseDispatchResult (copy), NavigateDownFunction (upval), FFlagEnableProfilePlatformDisabledReasonTextModule (upval), ButtonVariant (upval), profileMenuItemFromResolvedAction (upval), UseProfileAnalyticsContextModuleResult (copy), EventNamesModule (upval)
 		local List = {}

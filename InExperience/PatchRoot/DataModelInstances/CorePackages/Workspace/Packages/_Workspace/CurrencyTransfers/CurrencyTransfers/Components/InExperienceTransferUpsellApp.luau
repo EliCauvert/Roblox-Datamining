@@ -3,9 +3,11 @@ local ReactModule = require(CurrencyTransfers.Parent.React)
 local FFlagEnableRobuxTransferSubscriptionUpsellV2ListenerModule = require(CurrencyTransfers.Flags.FFlagEnableRobuxTransferSubscriptionUpsellV2Listener)
 local InExperienceRobuxTransferSubscriptionUpsellModule = require(CurrencyTransfers.Components.InExperienceRobuxTransferSubscriptionUpsell)
 local UseRobuxTransferSubscriptionUpsellListenerEffectModule = require(CurrencyTransfers.Hooks.useRobuxTransferSubscriptionUpsellListenerEffect)
+local TransferVisualProvidersModule = require(CurrencyTransfers.Components.TransferVisualProviders)
+local FFlagCurrencyTransferDeferVisualProvidersModule = require(CurrencyTransfers.Flags.FFlagCurrencyTransferDeferVisualProviders)
 
 return function()
-	-- upvalues: ReactModule (copy), FFlagEnableRobuxTransferSubscriptionUpsellV2ListenerModule (copy), UseRobuxTransferSubscriptionUpsellListenerEffectModule (copy), InExperienceRobuxTransferSubscriptionUpsellModule (copy)
+	-- upvalues: ReactModule (copy), FFlagEnableRobuxTransferSubscriptionUpsellV2ListenerModule (copy), UseRobuxTransferSubscriptionUpsellListenerEffectModule (copy), InExperienceRobuxTransferSubscriptionUpsellModule (copy), FFlagCurrencyTransferDeferVisualProvidersModule (copy), TransferVisualProvidersModule (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(nil)
 	local UseResult = ReactModule.useCallback(function()
@@ -24,14 +26,20 @@ return function()
 		UseStateResult2(true)
 	end, {})))
 	
-	return if UseStateResult then ReactModule.createElement("ScreenGui", {
-		DisplayOrder = 8,
-		ScreenInsets = Enum.ScreenInsets.None,
-		ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-	}, {
-		SubscriptionUpsell = ReactModule.createElement(InExperienceRobuxTransferSubscriptionUpsellModule, {
-			onClose = UseResult,
-			failureReason = if FFlagEnableRobuxTransferSubscriptionUpsellV2ListenerModule then UseStateResult1 else nil
+	if UseStateResult then
+		local ScreenGui = ReactModule.createElement("ScreenGui", {
+			DisplayOrder = 8,
+			ScreenInsets = Enum.ScreenInsets.None,
+			ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+		}, {
+			SubscriptionUpsell = ReactModule.createElement(InExperienceRobuxTransferSubscriptionUpsellModule, {
+				onClose = UseResult,
+				failureReason = if FFlagEnableRobuxTransferSubscriptionUpsellV2ListenerModule then UseStateResult1 else nil
+			})
 		})
-	}) else nil
+		
+		return if FFlagCurrencyTransferDeferVisualProvidersModule then ReactModule.createElement(TransferVisualProvidersModule, nil, { UpsellScreen = ScreenGui }) else ScreenGui
+	else
+		return nil
+	end
 end

@@ -3,6 +3,9 @@ local SignalsModule = require(FriendsCalling.Parent.Signals)
 local FFlagFriendsCallingCallEndedSnackbarModule = require(FriendsCalling.Flags.FFlagFriendsCallingCallEndedSnackbar)
 local FFlagFriendsCallingCallVolumeSliderFollowsEngineModule = require(FriendsCalling.Flags.FFlagFriendsCallingCallVolumeSliderFollowsEngine)
 local FFlagFriendsCallingDebugTraceLuaModule = require(FriendsCalling.Flags.FFlagFriendsCallingDebugTraceLua)
+local GetCallSnackbarStoreModule = require(FriendsCalling.Stores.GetCallSnackbarStore)
+local _ = require(FriendsCalling.Components.CallSnackbar.CallSnackbarMessage)
+local GetCallEndedSnackbarMessageModule = require(FriendsCalling.Components.CallSnackbar.getCallEndedSnackbarMessage)
 local LogFriendsCallingTelemetryModule = require(FriendsCalling.Telemetry.logFriendsCallingTelemetry)
 local FriendsCallingTelemetryEventModule = require(FriendsCalling.Enums.FriendsCallingTelemetryEvent)
 local FriendsCallingTelemetryEventTypeModule = require(FriendsCalling.Enums.FriendsCallingTelemetryEventType)
@@ -111,24 +114,24 @@ local function disconnectObservedCall(p1)
 	end
 end
 
-return function(Object)
-	-- upvalues: SignalsModule (copy), FFlagFriendsCallingCallVolumeSliderFollowsEngineModule (copy), FriendsCallingPhase (copy), FFlagFriendsCallingCallEndedSnackbarModule (copy), readCall (copy), IsRingingForSomeoneElseModule (copy), LoggerModule (copy), shouldShowCallEndedSnackbar (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), LogFriendsCallingTelemetryModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FriendsCallingTelemetryEventModule (copy), FriendsCallingTelemetryEventTypeModule (copy), disconnectObservedCall (copy), config (copy)
+return function(Object, p2)
+	-- upvalues: SignalsModule (copy), FFlagFriendsCallingCallVolumeSliderFollowsEngineModule (copy), FriendsCallingPhase (copy), readCall (copy), IsRingingForSomeoneElseModule (copy), LoggerModule (copy), FFlagFriendsCallingCallEndedSnackbarModule (copy), shouldShowCallEndedSnackbar (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), LogFriendsCallingTelemetryModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FriendsCallingTelemetryEventModule (copy), FriendsCallingTelemetryEventTypeModule (copy), disconnectObservedCall (copy), GetCallEndedSnackbarMessageModule (copy), GetCallSnackbarStoreModule (copy), config (copy)
 	local Signal, Signal2 = SignalsModule.createSignal({})
 	local Signal1, Signal2_1 = SignalsModule.createSignal(nil)
 	local Signal3, Signal2_2 = SignalsModule.createSignal(true)
-	local Computed = SignalsModule.createComputed(function(p2)
+	local Computed = SignalsModule.createComputed(function(p3)
 		-- upvalues: Signal1 (copy)
-		local SignalResult = Signal1(p2)
+		local SignalResult = Signal1(p3)
 		
 		return if SignalResult then SignalResult.callId else nil
 	end)
-	local Computed1 = SignalsModule.createComputed(function(p2): boolean
+	local Computed1 = SignalsModule.createComputed(function(p3): boolean
 		-- upvalues: Signal1 (copy)
-		return Signal1(p2) ~= nil
+		return Signal1(p3) ~= nil
 	end)
-	local Computed2 = if FFlagFriendsCallingCallVolumeSliderFollowsEngineModule then SignalsModule.createComputed(function(p2)
+	local Computed2 = if FFlagFriendsCallingCallVolumeSliderFollowsEngineModule then SignalsModule.createComputed(function(p3)
 		-- upvalues: Signal1 (copy), FriendsCallingPhase (upval)
-		local SignalResult = Signal1(p2)
+		local SignalResult = Signal1(p3)
 		
 		return if SignalResult and SignalResult.phase == FriendsCallingPhase.Active then SignalResult.volume else nil
 	end) else function(_)
@@ -137,22 +140,6 @@ return function(Object)
 	local List = {}
 	local ArrivalOrder = 0
 	local v1 = nil
-	local Signal2_3 = nil
-	
-	if FFlagFriendsCallingCallEndedSnackbarModule then
-		local Signal4
-		Signal4, Signal2_3 = SignalsModule.createSignal(nil)
-	else
-		local function Signal4(_)
-			return nil
-		end
-		
-		Signal2_3 = function(_) end
-	end
-	local function clearCallEndedReason()
-		-- upvalues: Signal2_3 (ref)
-		Signal2_3(nil)
-	end
 	
 	local function publish()
 		-- upvalues: List (copy), readCall (upval), FriendsCallingPhase (upval), IsRingingForSomeoneElseModule (upval), v1 (ref), Signal2 (copy), Signal2_1 (copy), Signal2_2 (copy), LoggerModule (upval)
@@ -185,7 +172,7 @@ return function(Object)
 	end
 	
 	local function unobserveCall(FriendsCallingInstance)
-		-- upvalues: List (copy), v1 (ref), FFlagFriendsCallingCallEndedSnackbarModule (upval), FriendsCallingPhase (upval), shouldShowCallEndedSnackbar (upval), LoggerModule (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), disconnectObservedCall (upval), Signal2_3 (ref), publish (copy)
+		-- upvalues: List (copy), v1 (ref), FFlagFriendsCallingCallEndedSnackbarModule (upval), FriendsCallingPhase (upval), shouldShowCallEndedSnackbar (upval), LoggerModule (upval), FFlagFriendsCallingDebugTraceLuaModule (upval), LogFriendsCallingTelemetryModule (upval), FriendsCallingTelemetrySurfaceModule (upval), FriendsCallingTelemetryEventModule (upval), FriendsCallingTelemetryEventTypeModule (upval), disconnectObservedCall (upval), GetCallEndedSnackbarMessageModule (upval), p2 (copy), GetCallSnackbarStoreModule (upval), publish (copy)
 		for i, value in List do
 			if value.instance == FriendsCallingInstance then
 				local EndReason = if FFlagFriendsCallingCallEndedSnackbarModule and FriendsCallingInstance.Phase == FriendsCallingPhase.Ended and shouldShowCallEndedSnackbar(FriendsCallingInstance.EndReason, FriendsCallingInstance.InitiatorUserId, v1 ~= nil and v1 ~= value) then FriendsCallingInstance.EndReason else nil
@@ -240,7 +227,11 @@ return function(Object)
 				table.remove(List, i)
 				
 				if EndReason ~= nil then
-					Signal2_3(EndReason)
+					local CallEndedSnackbarMessageModule = GetCallEndedSnackbarMessageModule(EndReason)
+					
+					if CallEndedSnackbarMessageModule ~= nil then
+						(p2 or GetCallSnackbarStoreModule(false)).show(CallEndedSnackbarMessageModule)
+					end
 				end
 				publish()
 				break
@@ -348,13 +339,13 @@ return function(Object)
 			end
 		end
 		
-		local _ = function(p2)
+		local _ = function(p3)
 			-- upvalues: config1 (copy)
-			local ParticipantConnection = config1.participantConnections[p2]
+			local ParticipantConnection = config1.participantConnections[p3]
 			
 			if ParticipantConnection then
 				ParticipantConnection:Disconnect()
-				config1.participantConnections[p2] = nil
+				config1.participantConnections[p3] = nil
 			end
 		end
 		
@@ -572,7 +563,6 @@ return function(Object)
 		getCallId = Computed,
 		getHasCall = Computed1,
 		getActiveCallVolume = Computed2,
-		getCallEndedReason = Signal4,
 		getIsExpanded = Signal3,
 		setVolume = function(Volume)
 			-- upvalues: Object (copy), LoggerModule (upval)
@@ -596,9 +586,8 @@ return function(Object)
 			-- upvalues: Signal2_2 (copy)
 			Signal2_2(false)
 		end,
-		clearCallEndedReason = clearCallEndedReason,
 		cleanup = function()
-			-- upvalues: LoggerModule (upval), ChildAddedConnection (copy), ChildRemovedConnection (copy), List (copy), disconnectObservedCall (upval), v1 (ref), Signal2 (copy), Signal2_1 (copy), Signal2_2 (copy), FFlagFriendsCallingCallEndedSnackbarModule (upval), Signal2_3 (ref)
+			-- upvalues: LoggerModule (upval), ChildAddedConnection (copy), ChildRemovedConnection (copy), List (copy), disconnectObservedCall (upval), v1 (ref), Signal2 (copy), Signal2_1 (copy), Signal2_2 (copy)
 			LoggerModule:debug("{} - store cleanup", script.Name)
 			ChildAddedConnection:Disconnect()
 			ChildRemovedConnection:Disconnect()
@@ -614,9 +603,6 @@ return function(Object)
 			
 			if v4 then
 				Signal2_2(true)
-			end
-			if FFlagFriendsCallingCallEndedSnackbarModule then
-				Signal2_3(nil)
 			end
 		end
 	}

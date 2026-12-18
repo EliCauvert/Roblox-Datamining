@@ -6,6 +6,7 @@ local ReactModule = require(Parent.React)
 local SignalsReactModule = require(Parent.SignalsReact)
 local BodyShapeMappingModule = require(script.Parent.BodyShapeMapping)
 local _ = require(script.Parent.BodyShapePageView)
+local FFlagAvatarWorkshopKeepAvatarTypeToggleEnabledModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopKeepAvatarTypeToggleEnabled)
 local ApplyScalesModule = require(AvatarWorkshop.Utils.applyScales)
 local GetAvatarStateStoreModule = require(AvatarWorkshop.Stores.Getters.getAvatarStateStore)
 local GetEffectiveRigTypeModule = require(AvatarWorkshop.Utils.AvatarCompatibility.getEffectiveRigType)
@@ -23,7 +24,7 @@ local function readInExperienceAvatarSettings()
 end
 
 return function()
-	-- upvalues: UseSignalStateFunction (copy), GetAvatarStateStoreModule (copy), GetAvatarSettingsStore (copy), ReactModule (copy), readInExperienceAvatarSettings (copy), GetExperienceAvatarSupportStoreModule (copy), GetEffectiveRigTypeModule (copy), UseLocalizationFunction (copy), BodyShapeMappingModule (copy), ApplyScalesModule (copy), _Vector2 (copy), _Vector2_1 (copy)
+	-- upvalues: UseSignalStateFunction (copy), GetAvatarStateStoreModule (copy), GetAvatarSettingsStore (copy), ReactModule (copy), readInExperienceAvatarSettings (copy), GetExperienceAvatarSupportStoreModule (copy), GetEffectiveRigTypeModule (copy), UseLocalizationFunction (copy), BodyShapeMappingModule (copy), ApplyScalesModule (copy), _Vector2 (copy), _Vector2_1 (copy), FFlagAvatarWorkshopKeepAvatarTypeToggleEnabledModule (copy)
 	local UseSignalStateResult = UseSignalStateFunction(GetAvatarStateStoreModule)
 	local UseSignalStateResult1 = UseSignalStateFunction(UseSignalStateResult.getHumanoidDescription)
 	local UseSignalStateResult2 = UseSignalStateFunction(UseSignalStateResult.getRigType)
@@ -137,8 +138,7 @@ return function()
 		}, UseSignalStateResult3.width, UseSignalStateResult3.height)
 	end
 	local IsRMatch = (EffectiveRigTypeModule or UseSignalStateResult2) == Enum.HumanoidRigType.R15
-	
-	return {
+	local config = {
 		bodyTypeLabel = UseLocalizationResult.bodyType,
 		bodySizeLabel = UseLocalizationResult.bodySize,
 		avatarTypeLabel = UseLocalizationResult.avatarType,
@@ -153,4 +153,10 @@ return function()
 		isAvatarTypeDisabled = UseSignalStateResult2 == nil or EffectiveRigTypeModule ~= nil,
 		onAvatarTypeToggled = UseResult4
 	}
+	
+	if FFlagAvatarWorkshopKeepAvatarTypeToggleEnabledModule then
+		config.isR15 = UseSignalStateResult2 == Enum.HumanoidRigType.R15
+		config.isAvatarTypeDisabled = UseSignalStateResult2 == nil
+	end
+	return config
 end

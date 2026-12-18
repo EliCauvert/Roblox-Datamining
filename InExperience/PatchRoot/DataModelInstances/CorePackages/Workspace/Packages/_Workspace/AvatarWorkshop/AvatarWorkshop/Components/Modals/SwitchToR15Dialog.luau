@@ -1,12 +1,15 @@
-﻿local Parent = script:FindFirstAncestor("AvatarWorkshop").Parent
+﻿local AvatarWorkshop = script:FindFirstAncestor("AvatarWorkshop")
+local Parent = AvatarWorkshop.Parent
 local ReactModule = require(Parent.React)
+local UseDialogGamepadFocusModule = require(AvatarWorkshop.Hooks.useDialogGamepadFocus)
+local FFlagAvatarWorkshopGamepadSupportModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopGamepadSupport)
 local FoundationModule = require(Parent.Foundation)
 local Dialog = FoundationModule.Dialog
 local ButtonVariant = FoundationModule.Enums.ButtonVariant
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 
 return function(p1)
-	-- upvalues: UseLocalizationFunction (copy), ButtonVariant (copy), ReactModule (copy), Dialog (copy), FoundationModule (copy)
+	-- upvalues: UseLocalizationFunction (copy), ButtonVariant (copy), FFlagAvatarWorkshopGamepadSupportModule (copy), UseDialogGamepadFocusModule (copy), ReactModule (copy), Dialog (copy), FoundationModule (copy)
 	local FeatureAvatarLabelSwitchToR15 = UseLocalizationFunction({
 		title = "Feature.Avatar.Label.SwitchToR15",
 		body = "Feature.Avatar.Label.LayeredClothingR15Warning",
@@ -18,6 +21,7 @@ return function(p1)
 		disablePortal = false,
 		hasBackdrop = true,
 		testId = "avatar-workshop-switch-to-r15-dialog",
+		ref = if FFlagAvatarWorkshopGamepadSupportModule then UseDialogGamepadFocusModule(p1.onClose) else nil,
 		size = FoundationModule.Enums.DialogSize.Small,
 		onClose = p1.onClose
 	}, {

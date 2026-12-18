@@ -9,9 +9,12 @@ local RespawnDialogModule = require(script.Parent.RespawnDialog)
 local FFlagAvatarWorkshopTelemetryModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopTelemetry)
 local TelemetryModule = require(AvatarWorkshop.Constants.Telemetry)
 local SendCounterModule = if FFlagAvatarWorkshopTelemetryModule then require(AvatarWorkshop.Telemetry.sendCounter) else nil
+local FFlagAvatarWorkshopUnifiedEventsModule = require(AvatarWorkshop.Flags.FFlagAvatarWorkshopUnifiedEvents)
+local SendUnifiedEventModule = if FFlagAvatarWorkshopUnifiedEventsModule then require(AvatarWorkshop.Telemetry.sendUnifiedEvent) else nil
+local UnifiedEventElementsModule = if FFlagAvatarWorkshopUnifiedEventsModule then require(AvatarWorkshop.Telemetry.UnifiedEventElements) else nil
 
 return function()
-	-- upvalues: ReactModule (copy), WorkshopWindowContextModule (copy), UseSignalStateFunction (copy), GetAvatarStateStoreModule (copy), GetUiStateStoreModule (copy), FFlagAvatarWorkshopTelemetryModule (copy), SendCounterModule (copy), TelemetryModule (copy), RespawnDialogModule (copy)
+	-- upvalues: ReactModule (copy), WorkshopWindowContextModule (copy), UseSignalStateFunction (copy), GetAvatarStateStoreModule (copy), GetUiStateStoreModule (copy), FFlagAvatarWorkshopTelemetryModule (copy), FFlagAvatarWorkshopUnifiedEventsModule (copy), SendUnifiedEventModule (copy), UnifiedEventElementsModule (copy), SendCounterModule (copy), TelemetryModule (copy), RespawnDialogModule (copy)
 	local UseContextResult = ReactModule.useContext(WorkshopWindowContextModule)
 	local UseSignalStateResult = UseSignalStateFunction(GetAvatarStateStoreModule)
 	local UseSignalStateResult1 = UseSignalStateFunction(GetUiStateStoreModule)
@@ -28,7 +31,7 @@ return function()
 	end, {})
 	local OnCloseFunction = UseContextResult.onClose
 	local RespawnFunction = UseContextResult.respawn
-	local RespawnEnabled = if FFlagAvatarWorkshopTelemetryModule then UseContextResult.respawnEnabled else nil
+	local RespawnEnabled = if FFlagAvatarWorkshopTelemetryModule or FFlagAvatarWorkshopUnifiedEventsModule then UseContextResult.respawnEnabled else nil
 	local SetIsRespawnDialogOpenFunction = UseSignalStateResult1.setIsRespawnDialogOpen
 	local UseResult = ReactModule.useCallback(function()
 		-- upvalues: SetIsRespawnDialogOpenFunction (copy)
@@ -36,10 +39,13 @@ return function()
 	end, { SetIsRespawnDialogOpenFunction })
 	local UseRefResult1 = ReactModule.useRef(false)
 	local UseResult1 = ReactModule.useCallback(function(p1)
-		-- upvalues: UseRefResult1 (copy), FFlagAvatarWorkshopTelemetryModule (upval), SendCounterModule (upval), TelemetryModule (upval), RespawnEnabled (copy), UseStateResult2 (copy), UseSignalStateResult (copy), UseRefResult (copy), UseResult (copy), OnCloseFunction (copy), RespawnFunction (copy)
+		-- upvalues: UseRefResult1 (copy), FFlagAvatarWorkshopUnifiedEventsModule (upval), SendUnifiedEventModule (upval), UnifiedEventElementsModule (upval), RespawnEnabled (copy), FFlagAvatarWorkshopTelemetryModule (upval), SendCounterModule (upval), TelemetryModule (upval), UseStateResult2 (copy), UseSignalStateResult (copy), UseRefResult (copy), UseResult (copy), OnCloseFunction (copy), RespawnFunction (copy)
 		if UseRefResult1.current then return end
 		UseRefResult1.current = true
 		
+		if FFlagAvatarWorkshopUnifiedEventsModule then
+			SendUnifiedEventModule(if p1 == "Respawn" then UnifiedEventElementsModule.CONFIRM_SWITCH_AVATAR_BUTTON elseif RespawnEnabled then UnifiedEventElementsModule.DEFER_SWITCH_AVATAR_BUTTON else UnifiedEventElementsModule.DEFER_SWITCH_AVATAR_RESPAWN_DISABLED_BUTTON)
+		end
 		if FFlagAvatarWorkshopTelemetryModule then
 			SendCounterModule(TelemetryModule.Counters.RespawnChoice, {
 				choice = if p1 == "Respawn" then TelemetryModule.RespawnChoices.Respawn else TelemetryModule.RespawnChoices.Later,

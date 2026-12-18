@@ -16,7 +16,9 @@ return {
 					application = Host.application,
 					localToolHandlers = Host.localToolHandlers or t,
 					prepareSend = Host.prepareSend,
-					draftStorage = Host.draftStorage
+					draftStorage = Host.draftStorage,
+					selectionSource = Host.selectionSource,
+					attachmentHost = Host.attachmentHost
 				}
 			end, { p1.host })
 		}, p1.children)
@@ -28,7 +30,9 @@ return {
 			application = p1.application,
 			localToolHandlers = p1.localToolHandlers or t,
 			prepareSend = p1.prepareSend,
-			draftStorage = p1.draftStorage
+			draftStorage = p1.draftStorage,
+			selectionSource = p1.selectionSource,
+			attachmentHost = p1.attachmentHost
 		}
 	end
 }

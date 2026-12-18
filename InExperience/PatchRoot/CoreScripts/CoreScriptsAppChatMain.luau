@@ -1,7 +1,9 @@
 ﻿local CorePackages = game:GetService("CorePackages")
 local CoreGui = game:GetService("CoreGui")
 local RobloxGui = CoreGui:WaitForChild("RobloxGui")
-local ChatEntryPointNames = require(CorePackages.Workspace.Packages.SocialCommon).Enums.ChatEntryPointNames
+local SocialCommonModule = require(CorePackages.Workspace.Packages.SocialCommon)
+local ChatEntryPointNames = SocialCommonModule.Enums.ChatEntryPointNames
+SocialCommonModule.Utils.TempSharedChatState.enable()
 local ApolloClientModule = require(CoreGui.RobloxGui.Modules.ApolloClient)
 local FFlagRemoveLoadingTimeoutModule = require(RobloxGui.Modules.Flags.FFlagRemoveLoadingTimeout)
 local EnabledResult = require(CorePackages.Workspace.Packages.Chrome).Enabled()

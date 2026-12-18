@@ -1,19 +1,34 @@
 ﻿local BuildUI = script:FindFirstAncestor("BuildUI")
 local SignalsModule = require(BuildUI.Parent.Signals)
 local _ = require(script.Parent.Parent.Types.model)
-local FFlagBuildExperienceModelPickerData = require(BuildUI.CASDataHydration.Flags).FFlagBuildExperienceModelPickerData
+local _ = require(script.Parent.Parent.Types.acpSession)
+local FlagsModule = require(BuildUI.CASDataHydration.Flags)
+local FFlagDataHydrationAccountReset = FlagsModule.FFlagDataHydrationAccountReset
+local FFlagBuildExperiencePromptQueue = FlagsModule.FFlagBuildExperiencePromptQueue
+
+local function getNoQueueCapability(_)
+	return nil
+end
+
+local function noopSetQueueCapability(_) end
 
 return {
 	createSessionScalarState = function(p1)
-		-- upvalues: FFlagBuildExperienceModelPickerData (copy), SignalsModule (copy)
+		-- upvalues: FFlagDataHydrationAccountReset (copy), SignalsModule (copy), getNoQueueCapability (copy), noopSetQueueCapability (copy), FFlagBuildExperiencePromptQueue (copy)
 		local GetModels = nil
 		local SetModels = nil
 		local HasObservedModels = nil
 		local SetHasObservedModels = nil
 		
-		if FFlagBuildExperienceModelPickerData then
+		if FFlagDataHydrationAccountReset then
 			GetModels, SetModels = SignalsModule.createSignal(nil)
 			HasObservedModels, SetHasObservedModels = SignalsModule.createSignal(false)
+		end
+		local GetQueueCapability = getNoQueueCapability
+		local SetQueueCapability = noopSetQueueCapability
+		
+		if FFlagBuildExperiencePromptQueue then
+			GetQueueCapability, SetQueueCapability = SignalsModule.createSignal(nil)
 		end
 		local Signal, Signal2 = SignalsModule.createSignal(p1)
 		local Signal1, Signal2_1 = SignalsModule.createSignal(false)
@@ -28,6 +43,8 @@ return {
 			hasObservedModels = HasObservedModels,
 			setHasObservedModels = SetHasObservedModels,
 			setModels = SetModels,
+			getQueueCapability = GetQueueCapability,
+			setQueueCapability = SetQueueCapability,
 			getCasSessionId = Signal,
 			setCasSessionId = Signal2,
 			getHasLoadedHistory = Signal1,

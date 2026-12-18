@@ -14,7 +14,7 @@ local FFlagFriendsCallingDebugTraceLuaModule = require(FriendsCalling.Flags.FFla
 local FFlagFriendsCallingPipRequiresCallIdModule = require(FriendsCalling.Flags.FFlagFriendsCallingPipRequiresCallId)
 local BugBashReportContainerModule = if FFlagFriendsCallingBugBashReportModule then require(FriendsCalling.Components.BugBashReport.BugBashReportContainer) else nil
 local GetFriendsCallingStoreModule = require(FriendsCalling.Stores.GetFriendsCallingStore)
-local CallEndedSnackbarContainerModule = require(FriendsCalling.Components.CallEndedSnackbar.CallEndedSnackbarContainer)
+local CallSnackbarContainerModule = require(FriendsCalling.Components.CallSnackbar.CallSnackbarContainer)
 local LogFriendsCallingTelemetryModule = require(FriendsCalling.Telemetry.logFriendsCallingTelemetry)
 local FriendsCallingTelemetryEventModule = require(FriendsCalling.Enums.FriendsCallingTelemetryEvent)
 local FriendsCallingTelemetryEventTypeModule = require(FriendsCalling.Enums.FriendsCallingTelemetryEventType)
@@ -35,7 +35,7 @@ local function createThemeRoot(Elements, Light)
 end
 
 return function(p1)
-	-- upvalues: UseSignalStateFunction (copy), GetFriendsCallingStoreModule (copy), FFlagFriendsCallingPipRequiresCallIdModule (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), ReactModule (copy), LogFriendsCallingTelemetryModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FriendsCallingTelemetryEventModule (copy), FriendsCallingTelemetryEventTypeModule (copy), FFlagFriendsCallingCallPipExclusiveThemesModule (copy), UseSelectedThemeFunction (copy), ColorMode (copy), FFlagFriendsCallingBugBashReportModule (copy), BugBashReportContainerModule (copy), FFlagFriendsCallingBugBashReportInChatModule (copy), FriendsChatOverlayDisplayOrder (copy), FFlagFriendsCallingCallEndedSnackbarModule (copy), createThemeRoot (copy), CallPipContainerModule (copy), CallEndedSnackbarContainerModule (copy)
+	-- upvalues: UseSignalStateFunction (copy), GetFriendsCallingStoreModule (copy), FFlagFriendsCallingPipRequiresCallIdModule (copy), FFlagFriendsCallingDebugTraceLuaModule (copy), ReactModule (copy), LogFriendsCallingTelemetryModule (copy), FriendsCallingTelemetrySurfaceModule (copy), FriendsCallingTelemetryEventModule (copy), FriendsCallingTelemetryEventTypeModule (copy), FFlagFriendsCallingCallPipExclusiveThemesModule (copy), UseSelectedThemeFunction (copy), ColorMode (copy), FFlagFriendsCallingBugBashReportModule (copy), BugBashReportContainerModule (copy), FFlagFriendsCallingBugBashReportInChatModule (copy), FriendsChatOverlayDisplayOrder (copy), FFlagFriendsCallingCallEndedSnackbarModule (copy), createThemeRoot (copy), CallPipContainerModule (copy), CallSnackbarContainerModule (copy)
 	local UseSignalStateResult = UseSignalStateFunction(GetFriendsCallingStoreModule(false).getCall)
 	local UseSignalStateResult1 = if FFlagFriendsCallingPipRequiresCallIdModule and (UseSignalStateResult == nil or UseSignalStateResult.callId == "") then nil else UseSignalStateResult
 	
@@ -70,7 +70,7 @@ return function(p1)
 	if UseSignalStateResult1 ~= nil then
 		Elements[UseSignalStateResult1.callId] = ReactModule.createElement(CallPipContainerModule, { call = UseSignalStateResult1, host = p1.host })
 	end
-	Elements.CallEndedSnackbar = ReactModule.createElement(CallEndedSnackbarContainerModule, { displayOrder = p1.host.displayOrder + 1 })
+	Elements.CallSnackbar = ReactModule.createElement(CallSnackbarContainerModule, { displayOrder = p1.host.displayOrder + 1 })
 	
 	if FFlagFriendsCallingBugBashReportModule then
 		Elements.BugBashReport = Element

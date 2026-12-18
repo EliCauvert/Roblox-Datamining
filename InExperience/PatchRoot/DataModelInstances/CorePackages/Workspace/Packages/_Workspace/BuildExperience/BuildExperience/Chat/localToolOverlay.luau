@@ -1,7 +1,10 @@
-﻿local SignalsModule = require(script:FindFirstAncestor("BuildExperience").Parent.Signals)
+﻿local BuildExperience = script:FindFirstAncestor("BuildExperience")
+local Parent = BuildExperience.Parent
+local FFlagBuildExperienceUseBuildUIModule = require(BuildExperience.Flags.FFlagBuildExperienceUseBuildUI)
+local SignalsModule = require(Parent.Signals)
 local _ = require(script.Parent.chatTypes)
 
-return function()
+local function createLocalToolOverlay()
 	-- upvalues: SignalsModule (copy)
 	local Signal, Signal2 = SignalsModule.createSignal({
 		submittedToolCallIds = {},
@@ -166,3 +169,5 @@ return function()
 		end
 	}
 end
+
+return if FFlagBuildExperienceUseBuildUIModule then require(Parent.BuildUI).ChatCore.createLocalToolOverlay else createLocalToolOverlay

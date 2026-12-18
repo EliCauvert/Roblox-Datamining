@@ -15,6 +15,7 @@ local ExperienceService = game:GetService("ExperienceService")
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
 local FFlagEnableLuaAppsFollowUserId = SharedFlagsModule.FFlagEnableLuaAppsFollowUserId
+local FFlagTiltLoadingScreenHoldAutoTranslate = SharedFlagsModule.FFlagTiltLoadingScreenHoldAutoTranslate
 local FFlagLoadingScreenSharedUniverseId = SharedFlagsModule.FFlagLoadingScreenSharedUniverseId
 local CreateDataCacheFunction = DataHydrationModule.createDataCache
 local CreateDataResolverFunction = DataHydrationModule.createDataResolver
@@ -67,7 +68,7 @@ local function _()
 end
 
 return function(p1: number, p2, p3)
-	-- upvalues: ExperienceService (copy), GuiService (copy), defaultFetchUniverseId (copy), defaultFetchProductInfo (copy), CachedPolicyServiceModule (copy), defaultFetchPlayerLocalizationChoice (copy), MarketplaceGetMarketplaceAssetStoreModule (copy), CreateDataCacheFunction (copy), CreateDataResolverFunction (copy), LoadingScreenTelemetryModule (copy), SignalsModule (copy), FFlagLoadingScreenSharedUniverseId (copy), PlaceJoinStateEnabledEngineFeature (copy), QueueExperimentation (copy), ConstantsModule (copy), FFlagEnableLuaAppsFollowUserId1 (copy), QueuePositionEnabledEngineFeature (copy), UserInputService (copy)
+	-- upvalues: ExperienceService (copy), GuiService (copy), defaultFetchUniverseId (copy), defaultFetchProductInfo (copy), CachedPolicyServiceModule (copy), defaultFetchPlayerLocalizationChoice (copy), MarketplaceGetMarketplaceAssetStoreModule (copy), CreateDataCacheFunction (copy), CreateDataResolverFunction (copy), LoadingScreenTelemetryModule (copy), SignalsModule (copy), FFlagLoadingScreenSharedUniverseId (copy), PlaceJoinStateEnabledEngineFeature (copy), QueueExperimentation (copy), ConstantsModule (copy), FFlagTiltLoadingScreenHoldAutoTranslate (copy), FFlagEnableLuaAppsFollowUserId1 (copy), QueuePositionEnabledEngineFeature (copy), UserInputService (copy)
 	local DataModel = if p2 and p2.dataModel then p2.dataModel else game
 	local ExperienceService1 = if p2 and p2.experienceService then p2.experienceService else ExperienceService
 	local GuiService1 = if p2 and p2.guiService then p2.guiService else GuiService
@@ -137,6 +138,7 @@ return function(p1: number, p2, p3)
 	local Signal7, Signal2_5 = SignalsModule.createSignal(0)
 	local Signal8, Signal2_6 = SignalsModule.createSignal(false)
 	local Flag = false
+	local IsPlayerChoiceEnabled = nil
 	local Flag1 = false
 	local Flag2 = false
 	local Connection = nil
@@ -370,10 +372,10 @@ return function(p1: number, p2, p3)
 	local _ = function(p4: number)
 		-- upvalues: DeferredThread (ref), FetchProductInfo (copy), Flag2 (ref), Signal (copy), MarketplaceGetMarketplaceAssetStoreModuleResult (copy), GetJoiningUniverseId (copy), Callback (copy), DeferredThread1 (ref), FetchUniverseId (copy), Signal2_1 (copy), Connection1 (ref)
 		if p4 <= 0 then return end
-		local Thread1 = DeferredThread
+		local Thread = DeferredThread
 		
-		if Thread1 and coroutine.status(Thread1) ~= "dead" then
-			task.cancel(Thread1)
+		if Thread and coroutine.status(Thread) ~= "dead" then
+			task.cancel(Thread)
 		end
 		DeferredThread = task.defer(function()
 			-- upvalues: FetchProductInfo (upval), p4 (copy), Flag2 (upval), Signal (upval), MarketplaceGetMarketplaceAssetStoreModuleResult (upval)
@@ -398,10 +400,10 @@ return function(p1: number, p2, p3)
 		
 		if not GetJoiningUniverseId then
 			if Callback(false) > 0 then return end
-			local Thread = DeferredThread1
+			local Thread1 = DeferredThread1
 			
-			if Thread and coroutine.status(Thread) ~= "dead" then
-				task.cancel(Thread)
+			if Thread1 and coroutine.status(Thread1) ~= "dead" then
+				task.cancel(Thread1)
 			end
 			DeferredThread1 = task.defer(function()
 				-- upvalues: FetchUniverseId (upval), p4 (copy), Flag2 (upval), Signal (upval), Callback (upval), Signal2_1 (upval), Connection1 (upval)
@@ -503,19 +505,26 @@ return function(p1: number, p2, p3)
 		end),
 		getFollowUserId = Signal7,
 		getIsAutoTranslated = SignalsModule.createComputed(function(p4)
-			-- upvalues: Callback (copy), Flag (ref), LoadingScreenTelemetryModule (upval), DataResolver (copy)
+			-- upvalues: Callback (copy), Flag (ref), LoadingScreenTelemetryModule (upval), DataResolver (copy), FFlagTiltLoadingScreenHoldAutoTranslate (upval), IsPlayerChoiceEnabled (ref)
 			local CallbackResult: number = Callback(p4)
 			
-			if CallbackResult > 0 then
+			if CallbackResult <= 0 then
+				if not Flag then
+					Flag = true
+					LoadingScreenTelemetryModule.countAutoTranslateZeroUniverseId()
+				end
+				return nil
+			else
 				local DataResult = DataResolver.getAndFetchItem((tostring(CallbackResult))).data(p4)
 				
+				if FFlagTiltLoadingScreenHoldAutoTranslate then
+					if DataResult == nil then
+						return IsPlayerChoiceEnabled
+					end
+					IsPlayerChoiceEnabled = DataResult.IsPlayerChoiceEnabled
+				end
 				return if DataResult then DataResult.IsPlayerChoiceEnabled else nil
 			end
-			if not Flag then
-				Flag = true
-				LoadingScreenTelemetryModule.countAutoTranslateZeroUniverseId()
-			end
-			return nil
 		end),
 		getIsSubjectToChinaPolicies = Signal8,
 		getJoinState = Signal4,

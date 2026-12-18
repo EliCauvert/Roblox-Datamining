@@ -72,6 +72,7 @@ local MemoResult = ReactModule.memo(function(Frame: Frame)
 		renderMarkdown = Frame.renderMarkdown,
 		renderTurnFooter = Frame.renderTurnFooter,
 		renderCustomSegment = Frame.renderCustomSegment,
+		renderDevProductCard = Frame.renderDevProductCard,
 		onTurnFeedback = Frame.onTurnFeedback
 	})
 end, function(Frame, Frame1)
@@ -79,7 +80,7 @@ end, function(Frame, Frame1)
 	local Message = Frame.message
 	local Message1 = Frame1.message
 	
-	return Message.id ~= nil and Message.id == Message1.id and (Message.kind == Message1.kind and Frame.LayoutOrder == Frame1.LayoutOrder and (if Message1.kind == "user_message" then Message.text == Message1.text and (areUserImagesEqual(Message.images, Message1.images) and areResourceAttachmentsEqual(Message.resourceAttachments, Message1.resourceAttachments)) else Frame.renderMarkdown == Frame1.renderMarkdown and Frame.renderTurnFooter == Frame1.renderTurnFooter and Frame.renderCustomSegment == Frame1.renderCustomSegment and Frame.onTurnFeedback == Frame1.onTurnFeedback and Frame.hideActiveAskUserCard == Frame1.hideActiveAskUserCard and Frame.isReadOnly == Frame1.isReadOnly and Message.isLatestPublishTurn == Message1.isLatestPublishTurn and (not Message.isOptimisticallyCancelled and not Message1.isOptimisticallyCancelled and (Message.isDone == true and Message1.isDone == true))))
+	return Message.id ~= nil and Message.id == Message1.id and (Message.kind == Message1.kind and Frame.LayoutOrder == Frame1.LayoutOrder and (if Message1.kind == "user_message" then Message.text == Message1.text and (areUserImagesEqual(Message.images, Message1.images) and areResourceAttachmentsEqual(Message.resourceAttachments, Message1.resourceAttachments)) else Frame.renderMarkdown == Frame1.renderMarkdown and Frame.renderTurnFooter == Frame1.renderTurnFooter and Frame.renderCustomSegment == Frame1.renderCustomSegment and Frame.renderDevProductCard == Frame1.renderDevProductCard and Frame.onTurnFeedback == Frame1.onTurnFeedback and Frame.hideActiveAskUserCard == Frame1.hideActiveAskUserCard and Frame.isReadOnly == Frame1.isReadOnly and Message.isLatestPublishTurn == Message1.isLatestPublishTurn and (not Message.isOptimisticallyCancelled and not Message1.isOptimisticallyCancelled and (Message.isDone == true and Message1.isDone == true))))
 end)
 
 return function(Frame)
@@ -187,6 +188,7 @@ return function(Frame)
 				renderMarkdown = Frame.renderMarkdown,
 				renderTurnFooter = Frame.renderTurnFooter,
 				renderCustomSegment = Frame.renderCustomSegment,
+				renderDevProductCard = Frame.renderDevProductCard,
 				onTurnFeedback = Frame.onTurnFeedback
 			})
 			local NoRenderMessageListItemAddon = Frame.renderMessageListItemAddon == nil

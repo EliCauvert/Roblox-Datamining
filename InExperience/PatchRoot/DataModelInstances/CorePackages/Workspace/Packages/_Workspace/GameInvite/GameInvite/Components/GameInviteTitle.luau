@@ -30,6 +30,7 @@ local GetLocalizedStringsFunction = require(Parent.NotificationsCommon).Localiza
 local UseAppPolicyFunction = require(Parent.UniversalAppPolicy).useAppPolicy
 local SharedFlagsModule = require(Parent.SharedFlags)
 local GetFFlagEnableGameInviteModalVRSupportFunction = SharedFlagsModule.GetFFlagEnableGameInviteModalVRSupport
+local FFlagLuaAppAddTestIdsForArrow = SharedFlagsModule.FFlagLuaAppAddTestIdsForArrow
 local FFlagAlignSideSheetWindowCloseRight = SharedFlagsModule.FFlagAlignSideSheetWindowCloseRight
 local IsSideSheetEnabledModule = if FFlagAlignSideSheetWindowCloseRight then require(Parent.InExperienceSideSheetUtils.isSideSheetEnabled) else false
 local TitleIconSize = GameInviteConstantsModule.Layout.TitleIconSize
@@ -43,13 +44,13 @@ local config = {
 	joinOrInviteFriends = if FFlagGameInviteInExpJoinCtaModule or IsGameInviteJoinForPioneerEnabled then "CoreScripts.InGameMenu.PageTitle.JoinOrInviteFriends" else nil
 }
 
-local function v32(UseContextResult, IsConsole, p1)
+local function v33(UseContextResult, IsConsole, p1)
 	-- upvalues: GetFFlagEnableGameInviteModalVRSupportFunction (copy), IsVRAppBuildFunction (copy), IsExperienceOlderThanOneWeekModule (copy)
 	return if GetFFlagEnableGameInviteModalVRSupportFunction() then not IsVRAppBuildFunction() and (p1 and (not IsConsole and (UseContextResult and (UseContextResult.isCoreScript and (UseContextResult.serverType == "StandardServer" and IsExperienceOlderThanOneWeekModule(UseContextResult.gameDetails)))))) else not IsConsole and (p1 and (UseContextResult and (UseContextResult.isCoreScript and (UseContextResult.serverType == "StandardServer" and IsExperienceOlderThanOneWeekModule(UseContextResult.gameDetails)))))
 end
 
 return function(p1)
-	-- upvalues: UseStyleFunction (copy), ReactModule (copy), GameInviteModalLayoutContextModule (copy), GameDetailsContextModule (copy), FriendsListContext (copy), InviteFriendContext (copy), GetLocalizedStringsFunction (copy), config (copy), FFlagGameInviteInExpJoinCtaModule (copy), IsGameInviteJoinForPioneerEnabled (copy), ShouldShowJoinCtaModule (copy), UseAppPolicyFunction (copy), DeviceInfo (copy), v32 (copy), GetTextSizeFunction (copy), TitleIconSize (copy), FFlagAlignSideSheetWindowCloseRight (copy), IsSideSheetEnabledModule (copy), GameInviteConstantsModule (copy), GameInviteModalManagerModule (copy), SidePadding (copy), ImageSetButton (copy), IconsNavigationClose (copy), NormalizeFontFaceFunction (copy), IconsMenuSearch (copy), ShareGameInviteLinkModule (copy), FriendsMenuSearch (copy), GameInviteAnalyticsManagerModule (copy)
+	-- upvalues: UseStyleFunction (copy), ReactModule (copy), GameInviteModalLayoutContextModule (copy), GameDetailsContextModule (copy), FriendsListContext (copy), InviteFriendContext (copy), GetLocalizedStringsFunction (copy), config (copy), FFlagGameInviteInExpJoinCtaModule (copy), IsGameInviteJoinForPioneerEnabled (copy), ShouldShowJoinCtaModule (copy), UseAppPolicyFunction (copy), DeviceInfo (copy), v33 (copy), GetTextSizeFunction (copy), TitleIconSize (copy), FFlagAlignSideSheetWindowCloseRight (copy), IsSideSheetEnabledModule (copy), GameInviteConstantsModule (copy), GameInviteModalManagerModule (copy), SidePadding (copy), ImageSetButton (copy), IconsNavigationClose (copy), FFlagLuaAppAddTestIdsForArrow (copy), NormalizeFontFaceFunction (copy), IconsMenuSearch (copy), ShareGameInviteLinkModule (copy), FriendsMenuSearch (copy), GameInviteAnalyticsManagerModule (copy)
 	local UseStyleResult = UseStyleFunction()
 	local UseContextResult = ReactModule.useContext(GameInviteModalLayoutContextModule)
 	local UseContextResult1 = ReactModule.useContext(GameDetailsContextModule)
@@ -62,7 +63,7 @@ return function(p1)
 	local IsCompact = UseContextResult.modalMode == "compact"
 	local IsFullWidth = UseContextResult.isFullWidth
 	local IsDesktopDevice = DeviceInfo.isDesktopDevice()
-	local v1 = v32(UseContextResult1, DeviceInfo.isConsole(), (UseAppPolicyFunction(function(p2)
+	local v1 = v33(UseContextResult1, DeviceInfo.isConsole(), (UseAppPolicyFunction(function(p2)
 		return p2.getExperienceInviteShareLinkEnabled()
 	end)))
 	local NoIsFullWidth: boolean = IsDesktopDevice and not IsFullWidth
@@ -96,17 +97,17 @@ return function(p1)
 		end
 		XOffset += TitleIconSize
 	end
-	local function v53()
+	local function v54()
 		-- upvalues: GameInviteModalManagerModule (upval), UseContextResult3 (copy)
 		GameInviteModalManagerModule:closeModal(UseContextResult3.getMaxRecipientRowNum())
 	end
 	
-	local function v54()
+	local function v55()
 		-- upvalues: UseStateResult2 (copy)
 		UseStateResult2(true)
 	end
 	
-	local function v55()
+	local function v56()
 		-- upvalues: UseStateResult2 (copy), SearchFriendsFunction (copy)
 		UseStateResult2(false)
 		SearchFriendsFunction("")
@@ -117,7 +118,7 @@ return function(p1)
 		SearchFriendsFunction("")
 	end
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: ReactModule (upval), SidePadding (upval), XOffset (ref), p1 (copy), NoHideCloseButton (copy), ImageSetButton (upval), TitleIconSize (upval), v53 (copy), IconsNavigationClose (upval), UseStyleResult (copy), JoinOrInviteFriends (copy), ScaledBaseSize (copy), NormalizeFontFaceFunction (upval), IsCompact (copy), v54 (copy), IconsMenuSearch (upval), v1 (copy), ShareGameInviteLinkModule (upval), IsDesktopDevice (copy), NoIsFullWidth (copy), Size (ref)
+		-- upvalues: ReactModule (upval), SidePadding (upval), XOffset (ref), p1 (copy), NoHideCloseButton (copy), ImageSetButton (upval), TitleIconSize (upval), v54 (copy), IconsNavigationClose (upval), UseStyleResult (copy), FFlagLuaAppAddTestIdsForArrow (upval), JoinOrInviteFriends (copy), ScaledBaseSize (copy), NormalizeFontFaceFunction (upval), IsCompact (copy), v55 (copy), IconsMenuSearch (upval), v1 (copy), ShareGameInviteLinkModule (upval), IsDesktopDevice (copy), NoIsFullWidth (copy), Size (ref)
 		return {
 			UIPadding = ReactModule.createElement("UIPadding", {
 				PaddingLeft = UDim.new(0, SidePadding),
@@ -143,23 +144,25 @@ return function(p1)
 				CloseButton = if p1.hideCloseButton or NoHideCloseButton then nil else ReactModule.createElement(ImageSetButton, {
 					BackgroundTransparency = 1,
 					Size = UDim2.new(0, TitleIconSize, 0, TitleIconSize),
-					[ReactModule.Event.Activated] = v53,
+					[ReactModule.Event.Activated] = v54,
 					Image = IconsNavigationClose,
 					ImageColor3 = UseStyleResult.Theme.IconEmphasis.Color,
 					ImageTransparency = UseStyleResult.Theme.IconEmphasis.Transparency,
-					BorderSizePixel = 0
+					BorderSizePixel = 0,
+					[ReactModule.Tag] = if FFlagLuaAppAddTestIdsForArrow then "data-testid=--game-invite-close-button" else nil
 				})
 			}),
 			Title = ReactModule.createElement("TextLabel", {
 				BackgroundTransparency = 1,
-				TextWrapped = true,
-				LayoutOrder = 1,
 				Text = JoinOrInviteFriends,
 				TextSize = ScaledBaseSize,
+				TextWrapped = true,
 				TextXAlignment = Enum.TextXAlignment.Center,
 				TextColor3 = UseStyleResult.Theme.TextEmphasis.Color,
 				FontFace = NormalizeFontFaceFunction(UseStyleResult.Tokens.Typography.TitleLarge.Font),
-				Size = UDim2.new(1, XOffset * 2 * -1, 1, 0)
+				Size = UDim2.new(1, XOffset * 2 * -1, 1, 0),
+				LayoutOrder = 1,
+				[ReactModule.Tag] = if FFlagLuaAppAddTestIdsForArrow then "data-testid=--game-invite-title" else nil
 			}),
 			RightActionContainer = ReactModule.createElement("Frame", {
 				LayoutOrder = 2,
@@ -178,11 +181,12 @@ return function(p1)
 					BackgroundTransparency = 1,
 					AnchorPoint = Vector2.new(0.5, 0.5),
 					Size = UDim2.new(0, TitleIconSize, 0, TitleIconSize),
-					[ReactModule.Event.Activated] = v54,
+					[ReactModule.Event.Activated] = v55,
 					Image = IconsMenuSearch,
 					ImageColor3 = UseStyleResult.Theme.IconEmphasis.Color,
 					ImageTransparency = UseStyleResult.Theme.IconEmphasis.Transparency,
-					BorderSizePixel = 0
+					BorderSizePixel = 0,
+					[ReactModule.Tag] = if FFlagLuaAppAddTestIdsForArrow then "data-testid=--game-invite-search-button" else nil
 				}) or nil,
 				ShareGameInviteLink = v1 and ReactModule.createElement(ShareGameInviteLinkModule, {
 					layoutOrder = 1,
@@ -194,11 +198,12 @@ return function(p1)
 					LayoutOrder = 2,
 					BackgroundTransparency = 1,
 					Size = UDim2.new(0, TitleIconSize, 0, TitleIconSize),
-					[ReactModule.Event.Activated] = v53,
+					[ReactModule.Event.Activated] = v54,
 					Image = IconsNavigationClose,
 					ImageColor3 = UseStyleResult.Theme.IconEmphasis.Color,
 					ImageTransparency = UseStyleResult.Theme.IconEmphasis.Transparency,
-					BorderSizePixel = 0
+					BorderSizePixel = 0,
+					[ReactModule.Tag] = if FFlagLuaAppAddTestIdsForArrow then "data-testid=--game-invite-close-button" else nil
 				}) else nil
 			})
 		}
@@ -207,7 +212,7 @@ return function(p1)
 		JoinOrInviteFriends, NoHideCloseButton
 	})
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: ReactModule (upval), FriendsMenuSearch (upval), GameInviteAnalyticsManagerModule (upval), ScaledBaseSize1 (copy), UseStyleResult (copy), LocalizedStrings (copy), NormalizeFontFaceFunction (upval), v55 (copy)
+		-- upvalues: ReactModule (upval), FriendsMenuSearch (upval), GameInviteAnalyticsManagerModule (upval), ScaledBaseSize1 (copy), UseStyleResult (copy), LocalizedStrings (copy), NormalizeFontFaceFunction (upval), v56 (copy)
 		return {
 			UIListLayout = ReactModule.createElement("UIListLayout", {
 				FillDirection = Enum.FillDirection.Horizontal,
@@ -235,7 +240,7 @@ return function(p1)
 				TextColor3 = UseStyleResult.Theme.UIDefault.Color,
 				Text = LocalizedStrings.cancelText,
 				FontFace = NormalizeFontFaceFunction(UseStyleResult.Tokens.Typography.BodyLarge.Font),
-				[ReactModule.Event.Activated] = v55
+				[ReactModule.Event.Activated] = v56
 			})
 		}
 	end, { UseStateResult })

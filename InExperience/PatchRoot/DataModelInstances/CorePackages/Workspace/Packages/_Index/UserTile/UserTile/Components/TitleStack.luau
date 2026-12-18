@@ -3,6 +3,7 @@ local Parent = UserTile.Parent
 local ReactModule = require(Parent.React)
 local FoundationModule = require(Parent.Foundation)
 local UseTokensFunction = FoundationModule.Hooks.useTokens
+local UseTextSizeOffsetFunction = FoundationModule.Hooks.useTextSizeOffset
 local Llama = require(Parent.LuaSocialLibrariesDeps).llama
 local UseLocalizationFunction = require(Parent.Localization).Hooks.useLocalization
 local VerifiedBadgeModule = require(Parent.VerifiedBadges.VerifiedBadge)
@@ -20,6 +21,7 @@ local Radius = Enums.Radius
 local IconSize = Enums.IconSize
 local IdentityIndicatorSize = Enums.IdentityIndicatorSize
 local FFlagProfilePlatformNewProfileHeader = require(Parent.SharedFlags).FFlagProfilePlatformNewProfileHeader
+local FFlagUserTileFixTruncatedTitleHeightModule = require(UserTile.Flags.FFlagUserTileFixTruncatedTitleHeight)
 local FFlagHidePremiumIconography = require(Parent.SharedFlags).FFlagHidePremiumIconography
 local FFlagUserTileTitleStackAddExtraInfo = require(Parent.SharedFlags).FFlagUserTileTitleStackAddExtraInfo
 local FFlagSocialCarouselInGameTitleMarquee = require(Parent.SharedFlags).FFlagSocialCarouselInGameTitleMarquee
@@ -28,7 +30,7 @@ local FFlagTrustedFriendStarEnabled = require(Parent.SharedFlags).FFlagTrustedFr
 local config = { layoutOrder = 2 }
 
 return function(p1)
-	-- upvalues: Llama (copy), config (copy), UseTokensFunction (copy), LayoutModeModule (copy), ReactModule (copy), Image (copy), FFlagSocialCarouselInGameTitleMarquee (copy), FFlagUserTileTitleStackAddExtraInfo (copy), ConstantsModule (copy), FFlagHidePremiumIconography (copy), UseLocalizationFunction (copy), TextKeysModule (copy), FFlagTrustedFriendStarEnabled (copy), IconSize (copy), IdentityIndicatorSize (copy), View (copy), Skeleton (copy), Radius (copy), FFlagProfilePlatformNewProfileHeader (copy), Text (copy), VerifiedBadgeModule (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FoundationModule (copy), StateLayerAffordance (copy), Icon (copy)
+	-- upvalues: Llama (copy), config (copy), UseTokensFunction (copy), LayoutModeModule (copy), ReactModule (copy), Image (copy), FFlagSocialCarouselInGameTitleMarquee (copy), FFlagUserTileTitleStackAddExtraInfo (copy), ConstantsModule (copy), FFlagUserTileFixTruncatedTitleHeightModule (copy), UseTextSizeOffsetFunction (copy), FFlagHidePremiumIconography (copy), UseLocalizationFunction (copy), TextKeysModule (copy), FFlagTrustedFriendStarEnabled (copy), IconSize (copy), IdentityIndicatorSize (copy), View (copy), Skeleton (copy), Radius (copy), FFlagProfilePlatformNewProfileHeader (copy), Text (copy), VerifiedBadgeModule (copy), FFlagProfilePlatformUniformIdentityBadgeSize (copy), FoundationModule (copy), StateLayerAffordance (copy), Icon (copy)
 	local JoinResult = Llama.Dictionary.join(config, p1 or {})
 	local UseTokensResult = UseTokensFunction()
 	local AlignXCenter: string = if JoinResult.layoutMode == LayoutModeModule.compact then "align-x-center" else "align-x-left"
@@ -44,9 +46,9 @@ return function(p1)
 	local FontSizeDelta1 = (JoinResult.subtitleStyle or UseTokensResult.Typography.BodyMedium).FontSize - UseTokensResult.Padding.XSmall * 2
 	local FontSizeDelta2 = (JoinResult.contextualInfoStyle or UseTokensResult.Typography.BodySmall).FontSize - UseTokensResult.Padding.XSmall * 2
 	local FontSizeDelta3 = if FFlagUserTileTitleStackAddExtraInfo then (JoinResult.extraInfoStyle or UseTokensResult.Typography.BodySmall).FontSize - UseTokensResult.Padding.XSmall * 2 else 0
+	local CONTEXTUALINFOSHIMMERWIDTHSCALECOMPACT = nil
 	local TITLESHIMMERWIDTHSCALECOMPACT = nil
 	local SUBTITLESHIMMERWIDTHSCALECOMPACT = nil
-	local CONTEXTUALINFOSHIMMERWIDTHSCALECOMPACT = nil
 	local EXTRAINFOSHIMMERWIDTHSCALECOMPACT = nil
 	
 	if JoinResult.layoutMode == LayoutModeModule.compact then
@@ -63,6 +65,9 @@ return function(p1)
 	local AlignXCenter1: string = if JoinResult.layoutMode == LayoutModeModule.compact then "align-x-center" else "align-x-left"
 	local SizeFull: string = if JoinResult.layoutMode == LayoutModeModule.compact then "size-full-0" else "grow"
 	local CustomTextTruncation = JoinResult.customTextTruncation or Enum.TextTruncate.AtEnd
+	local TitleStyle = JoinResult.titleStyle or UseTokensResult.Typography.TitleMedium
+	local UseTextSizeOffsetResult = if FFlagUserTileFixTruncatedTitleHeightModule then UseTextSizeOffsetFunction() else 0
+	local Ceiled = if FFlagUserTileFixTruncatedTitleHeightModule and CustomTextTruncation ~= Enum.TextTruncate.None and type(TitleStyle) == "table" and TitleStyle.FontSize and TitleStyle.LineHeight then math.ceil((TitleStyle.FontSize + UseTextSizeOffsetResult) * TitleStyle.LineHeight) else nil
 	local IsIsRobloxSubscriber = JoinResult.isRobloxSubscriber == true
 	local NoIsIsRobloxSubscriber: boolean = not FFlagHidePremiumIconography and (JoinResult.isPremium and not IsIsRobloxSubscriber)
 	local UseLocalizationResult = UseLocalizationFunction({
@@ -105,12 +110,19 @@ return function(p1)
 					LayoutOrder = 1,
 					RichText = true,
 					testId = "--title-stack-title",
-					tag = {
+					tag = if FFlagUserTileFixTruncatedTitleHeightModule then {
+						["shrink content-default"] = true,
+						["auto-xy"] = Ceiled == nil,
+						["auto-x"] = Ceiled ~= nil,
+						["text-align-x-left"] = JoinResult.layoutMode == LayoutModeModule.wide,
+						["text-align-x-center"] = JoinResult.layoutMode == LayoutModeModule.compact
+					} else {
 						["shrink content-default auto-xy"] = true,
 						["text-align-x-left"] = JoinResult.layoutMode == LayoutModeModule.wide,
 						["text-align-x-center"] = JoinResult.layoutMode == LayoutModeModule.compact
 					},
-					fontStyle = JoinResult.titleStyle or UseTokensResult.Typography.TitleMedium,
+					Size = if FFlagUserTileFixTruncatedTitleHeightModule and Ceiled then UDim2.fromOffset(0, Ceiled) else nil,
+					fontStyle = TitleStyle,
 					Text = JoinResult.title,
 					TextTruncate = CustomTextTruncation
 				}),
@@ -153,12 +165,19 @@ return function(p1)
 				LayoutOrder = 2,
 				RichText = true,
 				testId = "--title-stack-title",
-				tag = {
+				tag = if FFlagUserTileFixTruncatedTitleHeightModule then {
+					["content-emphasis"] = true,
+					["auto-xy text-align-x-center"] = JoinResult.layoutMode == LayoutModeModule.compact and Ceiled == nil,
+					["auto-x text-align-x-center"] = JoinResult.layoutMode == LayoutModeModule.compact and Ceiled ~= nil,
+					["size-full-0 auto-y text-align-x-left"] = JoinResult.layoutMode == LayoutModeModule.wide and Ceiled == nil,
+					["text-align-x-left"] = JoinResult.layoutMode == LayoutModeModule.wide and Ceiled ~= nil
+				} else {
 					["content-emphasis"] = true,
 					["auto-xy text-align-x-center"] = JoinResult.layoutMode == LayoutModeModule.compact,
 					["auto-y size-full-0 text-align-x-left"] = JoinResult.layoutMode == LayoutModeModule.wide
 				},
-				fontStyle = JoinResult.titleStyle or UseTokensResult.Typography.TitleMedium,
+				Size = if FFlagUserTileFixTruncatedTitleHeightModule and Ceiled then UDim2.new(if JoinResult.layoutMode == LayoutModeModule.wide then 1 else 0, 0, 0, Ceiled) else nil,
+				fontStyle = TitleStyle,
 				Text = JoinResult.title,
 				TextTruncate = CustomTextTruncation
 			}) or nil

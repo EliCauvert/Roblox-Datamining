@@ -16,6 +16,7 @@ local GetConversationMessageViewModelStoreModule = require(AppChat.Stores.GetCon
 local _ = require(AppChat.MessageData.Types)
 local EnumsModule = require(AppChat.MessageData.Enums)
 local FFlagAppChatUseSignalsForConversationsModule = require(AppChat.Flags.FFlagAppChatUseSignalsForConversations)
+local FFlagAppChatReactionChipOnLastSegmentModule = require(AppChat.Flags.FFlagAppChatReactionChipOnLastSegment)
 local AppChatPerfTrackerModule = require(AppChat.Telemetry.AppChatPerfTracker)
 local MessageStatus = EnumsModule.MessageStatus
 local MessageType = EnumsModule.MessageType
@@ -191,7 +192,7 @@ local _ = function(p1, First)
 	return p1
 end
 
-local function buildPopulatedMessage(p1, First, p2, p3, p4, Users, LocalUserId, p5)
+local function buildPopulatedMessage(p1, First, p2, p3, p4, Users, LocalUserId, Count)
 	-- upvalues: PopulateMessageWithStateModule (copy), EnumsModule (copy)
 	local PopulateMessageWithStateModuleResult = PopulateMessageWithStateModule({ Users = Users, LocalUserId = LocalUserId }, p1, p1.id, p4, p2, p1.isSending == true, p3)
 	
@@ -212,18 +213,22 @@ local function buildPopulatedMessage(p1, First, p2, p3, p4, Users, LocalUserId, 
 			PopulateMessageWithStateModuleResult.isLastMessageInMessageGroup = true
 		end
 	end
-	PopulateMessageWithStateModuleResult.stable_key = `{PopulateMessageWithStateModuleResult.stableKey or PopulateMessageWithStateModuleResult.messageId}_{p5}`
+	PopulateMessageWithStateModuleResult.stable_key = `{PopulateMessageWithStateModuleResult.stableKey or PopulateMessageWithStateModuleResult.messageId}_{Count}`
 	
 	return PopulateMessageWithStateModuleResult
 end
 
 local function buildMessageRows(LegacyMessage, LegacyMessage1, Row, GroupedVariant, p1, Users, LocalUserId)
-	-- upvalues: FilterForLinksWithPolicyModule (copy), buildPopulatedMessage (copy)
+	-- upvalues: FilterForLinksWithPolicyModule (copy), buildPopulatedMessage (copy), FFlagAppChatReactionChipOnLastSegmentModule (copy)
 	local FilterForLinksWithPolicyModuleResult = FilterForLinksWithPolicyModule(LegacyMessage)
 	local Buffer = table.create(#FilterForLinksWithPolicyModuleResult)
 	
 	for i, value in FilterForLinksWithPolicyModuleResult do
 		local PopulatedMessage = buildPopulatedMessage(value, if #FilterForLinksWithPolicyModuleResult == 1 then GroupedVariant else nil, Row, FilterForLinksWithPolicyModuleResult[i + 1] or LegacyMessage1, p1, Users, LocalUserId, i)
+		
+		if FFlagAppChatReactionChipOnLastSegmentModule then
+			PopulatedMessage.isLastMessageSegment = i == #FilterForLinksWithPolicyModuleResult
+		end
 		table.insert(Buffer, PopulatedMessage)
 		Row = PopulatedMessage
 	end
@@ -470,7 +475,7 @@ return {
 					local v3 = nil
 					
 					if FFlagAppChatFilterPartyMessagesModule and GetFFlagEnableSocialCardsFunction() then
-						OrderedIds, v125 = PartyMessageVisibilityModule.filterPartyMessageIds(OrderedIds, MessagesResult, PartyStatesInChat.FFlagPartyStatesInChat)
+						OrderedIds, v126 = PartyMessageVisibilityModule.filterPartyMessageIds(OrderedIds, MessagesResult, PartyStatesInChat.FFlagPartyStatesInChat)
 					end
 					local Conversation = UseItemListInputsResult.getConversation(p11)
 					UseItemListInputsResult.getKnownSenderIds(p11)
