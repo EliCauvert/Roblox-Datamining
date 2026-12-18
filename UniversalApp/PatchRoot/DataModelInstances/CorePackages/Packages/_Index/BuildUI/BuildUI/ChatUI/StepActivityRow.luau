@@ -4,6 +4,7 @@ local FoundationModule = require(Parent.Foundation)
 local MarkdownModule = require(Parent.Markdown)
 local ReactModule = require(Parent.React)
 local ChatCoreModule = require(BuildUI.ChatCore)
+local ChatDensityContextModule = require(script.Parent.ChatDensityContext)
 local ChatScrollAnchorContextModule = require(script.Parent.ChatScrollAnchorContext)
 local EscapeRichTextModule = require(script.Parent.escapeRichText)
 local GetMarkdownRendererPropsModule = require(script.Parent.getMarkdownRendererProps)
@@ -69,16 +70,16 @@ local function createBody(p1, p2)
 		Content = ReactModule.createElement(View, { LayoutOrder = 2, tag = "col gap-small fill auto-y" }, {
 			Text = if p1.bodyText == nil then nil else ReactModule.createElement(Text, {
 				LayoutOrder = 1,
-				tag = "size-full-0 auto-y text-body-small text-wrap text-align-x-left content-muted",
 				RichText = p1.hasAnswers,
 				Text = p1.bodyText,
-				testId = if p2 then nil else `{TestIdPrefix}.Body`
+				testId = if p2 then nil else `{TestIdPrefix}.Body`,
+				tag = `size-full-0 auto-y {p1.bodyTag} text-wrap text-align-x-left content-muted`
 			}),
 			Markdown = if p1.markdown == nil then nil else ReactModule.createElement(p1.markdownViewerComponent, {
 				Markdown = p1.markdown,
 				WrapperProps = {
 					LayoutOrder = 2,
-					tag = "col size-full-0 auto-y text-body-small content-muted",
+					tag = `col size-full-0 auto-y {p1.bodyTag} content-muted`,
 					testId = if p2 then nil else `{TestIdPrefix}.Markdown`
 				},
 				MarkdownRendererProps = p1.markdownRendererProps
@@ -88,12 +89,14 @@ local function createBody(p1, p2)
 end
 
 return function(Frame)
-	-- upvalues: FoundationModule (copy), ReactModule (copy), ChatScrollAnchorContextModule (copy), ChatCoreModule (copy), getBodyText (copy), GetMarkdownRendererPropsModule (copy), EscapeRichTextModule (copy), MarkdownViewer (copy), createBody (copy), View (copy), StateLayer (copy), Icon (copy), IconName (copy), IconSize (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), Text (copy)
+	-- upvalues: FoundationModule (copy), ReactModule (copy), ChatScrollAnchorContextModule (copy), ChatCoreModule (copy), ChatDensityContextModule (copy), getBodyText (copy), GetMarkdownRendererPropsModule (copy), EscapeRichTextModule (copy), MarkdownViewer (copy), createBody (copy), View (copy), StateLayer (copy), Icon (copy), IconName (copy), IconSize (copy), Progress (copy), ProgressShape (copy), ProgressSize (copy), Text (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local UseBindingResult = ReactModule.useBinding(0)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseContextResult = ReactModule.useContext(ChatScrollAnchorContextModule)
 	local UseContextResult1 = ReactModule.useContext(ChatCoreModule.TurnWorkTelemetryContext)
+	local UseChatDensityResult = ChatDensityContextModule.useChatDensity()
+	local UseChatTypographyTagsResult = ChatDensityContextModule.useChatTypographyTags()
 	local TestIdPrefix = Frame.testIdPrefix or "ChatUI.StepActivityRow"
 	local Size500 = UseTokensResult.Size.Size_500
 	local Answers = Frame.answers
@@ -102,9 +105,9 @@ return function(Frame)
 	local Markdown = if Frame.markdown == nil or Frame.markdown == "" then nil else Frame.markdown
 	local HasBodyText: boolean = BodyText ~= nil or Markdown ~= nil
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: GetMarkdownRendererPropsModule (upval), UseTokensResult (copy)
-		return GetMarkdownRendererPropsModule(UseTokensResult, UseTokensResult.Color.Content.Muted)
-	end, { UseTokensResult })
+		-- upvalues: GetMarkdownRendererPropsModule (upval), UseTokensResult (copy), UseChatDensityResult (copy)
+		return GetMarkdownRendererPropsModule(UseTokensResult, UseTokensResult.Color.Content.Muted, UseChatDensityResult)
+	end, { UseTokensResult, UseChatDensityResult })
 	local IsIsExpanded = Frame.isExpanded == true
 	local OnToggleFunction = Frame.onToggle
 	local Index = Frame.index
@@ -153,6 +156,7 @@ return function(Frame)
 		showRail = Frame.isLast ~= true or HasAnswers,
 		hasAnswers = HasAnswers,
 		bodyText = BodyText,
+		bodyTag = UseChatTypographyTagsResult.body,
 		markdown = Markdown,
 		markdownRendererProps = UseMemoResult,
 		markdownViewerComponent = if Frame.MarkdownViewerComponent == nil then MarkdownViewer else Frame.MarkdownViewerComponent,
@@ -204,19 +208,19 @@ return function(Frame)
 			Title = ReactModule.createElement(Text, {
 				LayoutOrder = 2,
 				RichText = true,
-				tag = "fill auto-y text-body-medium text-wrap text-align-x-left content-emphasis",
 				Text = Text1,
+				tag = `fill auto-y {UseChatTypographyTagsResult.body} text-wrap text-align-x-left content-emphasis`,
 				testId = `{TestIdPrefix}.Title`
 			}),
 			Chevron = if HasBodyText then ReactModule.createElement(View, {
 				LayoutOrder = 3,
-				Size = UDim2.fromOffset(UseTokensResult.Size.Size_300, Size500)
+				Size = UDim2.fromOffset(Size500, Size500)
 			}, {
 				Icon = ReactModule.createElement(Icon, {
 					AnchorPoint = Vector2.new(0.5, 0.5),
 					Position = UDim2.fromScale(0.5, 0.5),
 					name = if IsIsExpanded then IconName.ChevronSmallUp else IconName.ChevronSmallDown,
-					size = IconSize.XSmall,
+					size = IconSize.Medium,
 					style = UseTokensResult.Color.Content.Muted,
 					testId = `{TestIdPrefix}.Chevron`
 				}),

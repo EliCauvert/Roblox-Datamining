@@ -4083,6 +4083,8 @@ Feature.FriendsActivityFeed.Timestamp.OneHourAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneMinuteAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneWeekAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.WeeksAbbreviatedPlural,
+Feature.FriendsCalling.Label.CantCall,คุณโทรไม่ได้ในตอนนี้
+Feature.FriendsCalling.Label.CantConnect,ไม่สามารถต่อสายได้
 Feature.FriendsCalling.Label.SomethingWentWrong,
 Feature.FriendsCalling.Label.YourCallEnded,การโทรสิ้นสุดแล้ว
 Feature.FriendsMenu.Label.SelectedFriendsCount,เลือกเพื่อนแล้ว {numerator} จาก {denominator} คน
@@ -4479,9 +4481,7 @@ Feature.Item.Message.ItemNotDeleted,ยังไม่ได้ลบไอเ�
 Feature.Landing.Action.PlayNow,เล่นเลย
 Feature.Landing.Action.SignInWithRoblox,
 Feature.Landing.Description.ContinuedTermsDisclaimer,การดำเนินการต่อถือว่าคุณยอมรับ{startTermsTag}ข้อกำหนด{endTermsTag}ของเรา รวมถึงอนุญาโตตุลาการ และรับทราบ{startPrivacyTag}นโยบายความเป็นส่วนตัว{endPrivacyTag}ของเรา หากคุณมีอายุต่ำกว่า 18 ปี พ่อแม่หรือผู้ปกครองของคุณต้องอนุญาตให้คุณสร้างบัญชีและยอมรับข้อกำหนดของเรา
-Feature.Landing.Label.BrazilContentDescriptorInappropriateLanguage,ภาษาที่ไม่เหมาะสม
 Feature.Landing.Label.BrazilContentDescriptorViolence,ความรุนแรง
-Feature.Landing.Label.BrazilContentRatingLogoTitle,เหมาะสำหรับอายุ: 12 ปี
 Feature.Landing.Label.BrazilContentRatingLogoTitleSixteen,เหมาะสำหรับอายุ: 16 ปี
 Feature.Landing.Label.BrazilInteractiveElementDescriptorInGamePurchases,การซื้อในเกม (รวมไอเท็มแบบสุ่มด้วย)
 Feature.Landing.Label.BrazilInteractiveElementDescriptorUsersInteract,โต้ตอบกับผู้ใช้อื่น

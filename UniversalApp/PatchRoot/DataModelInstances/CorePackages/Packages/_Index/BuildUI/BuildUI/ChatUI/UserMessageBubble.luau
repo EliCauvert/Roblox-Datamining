@@ -3,6 +3,7 @@ local Parent = BuildUI.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local _ = require(BuildUI.ChatCore)
+local ChatDensityContextModule = require(script.Parent.ChatDensityContext)
 local ChatHostModule = require(BuildUI.ChatHost)
 local ChatImagePreviewListModule = require(script.Parent.ChatImagePreviewList)
 local ChatResourceAttachmentListModule = require(script.Parent.ChatResourceAttachmentList)
@@ -23,8 +24,9 @@ local StateLayer = {
 }
 
 local function CopyableBubble(Frame)
-	-- upvalues: UseTokensFunction (copy), ReactModule (copy), EscapeRichTextModule (copy), ChatHostModule (copy), IconName (copy), Menu (copy), PopoverAlign (copy), PopoverSide (copy), InputSize (copy), Text (copy), StateLayer (copy)
+	-- upvalues: UseTokensFunction (copy), ChatDensityContextModule (copy), ReactModule (copy), EscapeRichTextModule (copy), ChatHostModule (copy), IconName (copy), Menu (copy), PopoverAlign (copy), PopoverSide (copy), InputSize (copy), Text (copy), StateLayer (copy)
 	local UseTokensResult = UseTokensFunction()
+	local UseChatTypographyTagsResult = ChatDensityContextModule.useChatTypographyTags()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(false)
 	local CopyLabel = Frame.copyLabel or ChatHostModule.Translator:FormatByKey(ChatHostModule.ChatStringKeys.CHAT_COPY_TEXT)
 	local OnCopyTextFunction = Frame.onCopyText
@@ -65,7 +67,6 @@ local function CopyableBubble(Frame)
 		Bubble = ReactModule.createElement(Text, {
 			LayoutOrder = 1,
 			RichText = true,
-			tag = "auto-xy padding-medium text-body-medium text-wrap text-align-x-left bg-shift-200 content-emphasis",
 			cornerRadius = UDim.new(0, UseTokensResult.Size.Size_500),
 			onSecondaryActivated = ReactModule.useCallback(function()
 				-- upvalues: OnSecondaryActivatedFunction (copy), UseStateResult2 (copy)
@@ -79,6 +80,7 @@ local function CopyableBubble(Frame)
 				-- upvalues: EscapeRichTextModule (upval), Frame (copy)
 				return EscapeRichTextModule(Frame.messageText)
 			end, { Frame.messageText }),
+			tag = `auto-xy padding-medium {UseChatTypographyTagsResult.body} text-wrap text-align-x-left bg-shift-200 content-emphasis`,
 			testId = Frame.bubbleTestId or "ChatUI.UserMessage.Bubble"
 		})
 	})

@@ -12,6 +12,7 @@ local HttpModule = require(script.Parent.Http)
 local _ = require(script.Parent.types)
 local ClassifyRequestFailureModule = require(script.Parent.classifyRequestFailure)
 local CreateTurnHandleModule = require(script.Parent.createTurnHandle)
+local DecodePromoActiveResultModule = require(script.Parent.decodePromoActiveResult)
 local ExperimentOverrideModule = require(script.Parent.experimentOverride)
 local GetFundingErrorModule = require(script.Parent.getFundingError)
 local HistoryIngestModule = require(script.Parent.CasStore.historyIngest)
@@ -73,7 +74,7 @@ local config = {
 }
 
 return function(p1)
-	-- upvalues: AcpProtocolModule (copy), config (copy), HttpModule (copy), FFlagDataHydrationAccountReset (copy), SignalsModule (copy), RpcDecoderModule (copy), FFlagBuildExperienceChatOpenId (copy), OnTerminalModule (copy), appendSessionListEntries (copy), FFlagBuildExperiencePromptQueue (copy), getNoRtnConnectionState (copy), noopSetRtnConnectionState (copy), FFlagBuildAgentAdCampaignCard (copy), DecodeAdCampaignToolCallStatusResultModule (copy), CreateTurnHandleModule (copy), ExperimentOverrideModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), ClassifyRequestFailureModule (copy), GetFundingErrorModule (copy), HistoryIngestModule (copy), FFlagBuildExperienceGameListLiveHeader (copy), SessionRegistryModule (copy), ConstantsModule (copy), IngestFrameHandlerModule (copy), FFlagBuildAgentAdCampaignToolCallStatusFallback (copy)
+	-- upvalues: AcpProtocolModule (copy), config (copy), HttpModule (copy), FFlagDataHydrationAccountReset (copy), SignalsModule (copy), RpcDecoderModule (copy), DecodePromoActiveResultModule (copy), FFlagBuildExperienceChatOpenId (copy), OnTerminalModule (copy), appendSessionListEntries (copy), FFlagBuildExperiencePromptQueue (copy), getNoRtnConnectionState (copy), noopSetRtnConnectionState (copy), FFlagBuildAgentAdCampaignCard (copy), DecodeAdCampaignToolCallStatusResultModule (copy), CreateTurnHandleModule (copy), ExperimentOverrideModule (copy), FFlagBuildExperienceLibrary (copy), FFlagBuildExperiencePromptFailureTelemetry (copy), ClassifyRequestFailureModule (copy), GetFundingErrorModule (copy), HistoryIngestModule (copy), FFlagBuildExperienceGameListLiveHeader (copy), SessionRegistryModule (copy), ConstantsModule (copy), IngestFrameHandlerModule (copy), FFlagBuildAgentAdCampaignToolCallStatusFallback (copy)
 	assert(typeof(p1) == "table", "createCreatorAgentChatStore requires a config")
 	assert(p1.network ~= nil, "createCreatorAgentChatStore requires config.network")
 	local Network = p1.network
@@ -236,6 +237,18 @@ return function(p1)
 			universeId = p2.universeId,
 			event = p2.event
 		})
+	end
+	
+	local function promoActive()
+		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval), DecodePromoActiveResultModule (upval)
+		return rpcCallSync(AcpProtocolModule.Methods.PromoActive, {}, DecodePromoActiveResultModule)
+	end
+	
+	local function promoDismiss(p2)
+		-- upvalues: rpcCallSync (copy), AcpProtocolModule (upval)
+		assert(typeof(p2.promoId) == "string" and p2.promoId ~= "", "promoId is required")
+		
+		return rpcCallSync(AcpProtocolModule.Methods.PromoDismiss, { promoId = p2.promoId })
 	end
 	
 	local function sessionNew(p2)
@@ -653,7 +666,7 @@ return function(p1)
 				local v4 = nil
 				
 				if FFlagDataHydrationAccountReset then
-					v3, v143 = GetFundingErrorModule(RpcCallResult.state(false))
+					v3, v146 = GetFundingErrorModule(RpcCallResult.state(false))
 				end
 				ActiveBySessionEntry.fail(p3, p4, ClassifyRequestFailureModuleResult, v3, v4)
 				
@@ -727,6 +740,8 @@ return function(p1)
 		unreadSummary = unreadSummary,
 		unreadList = unreadList,
 		unreadAck = unreadAck,
+		promoActive = promoActive,
+		promoDismiss = promoDismiss,
 		sessionNew = sessionNew,
 		sessionList = sessionList,
 		getSessionListStore = function()

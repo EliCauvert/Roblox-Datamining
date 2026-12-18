@@ -34,6 +34,8 @@ return {
 		UnreadSummary = "_roblox/unread/summary",
 		UnreadList = "_roblox/unread/list",
 		UnreadAck = "_roblox/unread/ack",
+		PromoActive = "_roblox/promo/active",
+		PromoDismiss = "_roblox/promo/dismiss",
 		QueueGet = "_roblox/queue/get",
 		QueueApply = "_roblox/queue/apply",
 		AdCampaignEligibility = "_roblox/ad_campaign/eligibility",

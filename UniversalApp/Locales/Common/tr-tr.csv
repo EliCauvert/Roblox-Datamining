@@ -4056,6 +4056,8 @@ Feature.FriendsActivityFeed.Timestamp.OneHourAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneMinuteAbbreviated,1 dk.
 Feature.FriendsActivityFeed.Timestamp.OneWeekAbbreviated,1 hft.
 Feature.FriendsActivityFeed.Timestamp.WeeksAbbreviatedPlural,{num_weeks} hft.
+Feature.FriendsCalling.Label.CantCall,Şu anda arama yapamazsın
+Feature.FriendsCalling.Label.CantConnect,Aramanız bağlanamıyor
 Feature.FriendsCalling.Label.SomethingWentWrong,
 Feature.FriendsCalling.Label.YourCallEnded,Aramanız sona erdi
 Feature.FriendsMenu.Label.SelectedFriendsCount,{numerator}/{denominator} arkadaş seçildi
@@ -4452,9 +4454,7 @@ Feature.Item.Message.ItemNotDeleted,Öğe silinmedi
 Feature.Landing.Action.PlayNow,Hemen oyna
 Feature.Landing.Action.SignInWithRoblox,
 Feature.Landing.Description.ContinuedTermsDisclaimer,Devam ederek tahkim dâhil olmak üzere {startTermsTag}Koşullarımızı{endTermsTag} kabul etmiş ve {startPrivacyTag}Gizlilik Politikamızı{endPrivacyTag} onaylamış olursun. 18 yaşından küçüksen ebeveyninin veya vasinin hesap açmana izin vermesi ve Koşullarımızı kabul etmesi gerekir.
-Feature.Landing.Label.BrazilContentDescriptorInappropriateLanguage,Uygunsuz Dil
 Feature.Landing.Label.BrazilContentDescriptorViolence,Şiddet
-Feature.Landing.Label.BrazilContentRatingLogoTitle,TAVSİYE EDİLEN YAŞ SINIRLAMASI: 12 YAŞ
 Feature.Landing.Label.BrazilContentRatingLogoTitleSixteen,TAVSİYE EDİLEN YAŞ SINIRLAMASI: 16 YAŞ
 Feature.Landing.Label.BrazilInteractiveElementDescriptorInGamePurchases,Oyun İçi Satın Alımlar (Rastgele öğeleri içerir)
 Feature.Landing.Label.BrazilInteractiveElementDescriptorUsersInteract,Kullanıcılar Etkileşimde

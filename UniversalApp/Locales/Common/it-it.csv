@@ -4082,6 +4082,8 @@ Feature.FriendsActivityFeed.Timestamp.OneHourAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneMinuteAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneWeekAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.WeeksAbbreviatedPlural,
+Feature.FriendsCalling.Label.CantCall,Non puoi chiamare in questo momento
+Feature.FriendsCalling.Label.CantConnect,Impossibile stabilire la connessione per la tua chiamata
 Feature.FriendsCalling.Label.SomethingWentWrong,
 Feature.FriendsCalling.Label.YourCallEnded,La tua chiamata è terminata
 Feature.FriendsMenu.Label.SelectedFriendsCount,{numerator}/{denominator} amici selezionati
@@ -4478,9 +4480,7 @@ Feature.Item.Message.ItemNotDeleted,L'articolo non è stato eliminato
 Feature.Landing.Action.PlayNow,Gioca ora
 Feature.Landing.Action.SignInWithRoblox,
 Feature.Landing.Description.ContinuedTermsDisclaimer,"Proseguendo accetti le nostre {startTermsTag}Condizioni{endTermsTag}, incluso l'arbitrato, e dichiari di accettare la nostra {startPrivacyTag}Politica sulla riservatezza{endPrivacyTag}. Se hai meno di 18 anni, il tuo genitore o tutore deve autorizzare il tuo account e accettare le nostre Condizioni."
-Feature.Landing.Label.BrazilContentDescriptorInappropriateLanguage,Linguaggio inappropriato
 Feature.Landing.Label.BrazilContentDescriptorViolence,Violenza
-Feature.Landing.Label.BrazilContentRatingLogoTitle,CLASSIFICAZIONE INDICATIVA: 12 ANNI
 Feature.Landing.Label.BrazilContentRatingLogoTitleSixteen,CLASSIFICAZIONE INDICATIVA: 16 ANNI
 Feature.Landing.Label.BrazilInteractiveElementDescriptorInGamePurchases,Acquisti all'interno del gioco (include articoli casuali)
 Feature.Landing.Label.BrazilInteractiveElementDescriptorUsersInteract,Interazione tra utenti

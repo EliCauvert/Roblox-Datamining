@@ -4471,9 +4471,7 @@ Feature.Item.Message.ItemNotDeleted,आइटम डिलीट नहीं �
 Feature.Landing.Action.PlayNow,अभी खेलें
 Feature.Landing.Action.SignInWithRoblox,
 Feature.Landing.Description.ContinuedTermsDisclaimer,"जारी रखने का मतलब है कि आप आर्बिट्रेशन सहित हमारी {startTermsTag}शर्तों{endTermsTag} से सहमत हैं और आपको हमारी {startPrivacyTag}प्राइवेसी पॉलिसी{endPrivacyTag} स्वीकार है. अगर आपकी उम्र 18 साल से कम है, तो आपके पेरेंट या गार्जियन को आपके अकाउंट के लिए परमिशन देनी होगी और हमारी शर्तों से सहमत होना होगा."
-Feature.Landing.Label.BrazilContentDescriptorInappropriateLanguage,अनुचित भाषा
 Feature.Landing.Label.BrazilContentDescriptorViolence,हिंसा
-Feature.Landing.Label.BrazilContentRatingLogoTitle,एडवाइज़री रेटिंग : 12 साल
 Feature.Landing.Label.BrazilContentRatingLogoTitleSixteen,एडवाइज़री रेटिंग : 16 साल
 Feature.Landing.Label.BrazilInteractiveElementDescriptorInGamePurchases,इन-एक्सपीरिएंस खरीदारियाँ (रैंडम आइटम सहित)
 Feature.Landing.Label.BrazilInteractiveElementDescriptorUsersInteract,यूज़र्स इंटरैक्ट

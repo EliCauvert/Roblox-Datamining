@@ -4490,9 +4490,7 @@ Feature.Item.Message.ItemNotDeleted,Vật phẩm chưa bị xóa
 Feature.Landing.Action.PlayNow,Chơi ngay
 Feature.Landing.Action.SignInWithRoblox,
 Feature.Landing.Description.ContinuedTermsDisclaimer,"Khi tiếp tục, bạn đồng ý với {startTermsTag}Điều khoản{endTermsTag} của chúng tôi (bao gồm điều khoản trọng tài) và xác nhận {startPrivacyTag}Chính sách quyền riêng tư{endPrivacyTag} của chúng tôi. Nếu bạn dưới 18 tuổi, cha mẹ hoặc người giám hộ của bạn phải cho phép bạn tạo tài khoản và đồng ý với Điều khoản của chúng tôi."
-Feature.Landing.Label.BrazilContentDescriptorInappropriateLanguage,Ngôn ngữ không phù hợp
 Feature.Landing.Label.BrazilContentDescriptorViolence,Bạo lực
-Feature.Landing.Label.BrazilContentRatingLogoTitle,ĐỘ TUỔI KHUYẾN NGHỊ: 12 TUỔI
 Feature.Landing.Label.BrazilContentRatingLogoTitleSixteen,ĐỘ TUỔI KHUYẾN NGHỊ: 16 TUỔI
 Feature.Landing.Label.BrazilInteractiveElementDescriptorInGamePurchases,Mua hàng trong trò chơi (Có vật phẩm ngẫu nhiên)
 Feature.Landing.Label.BrazilInteractiveElementDescriptorUsersInteract,Tương tác với người dùng

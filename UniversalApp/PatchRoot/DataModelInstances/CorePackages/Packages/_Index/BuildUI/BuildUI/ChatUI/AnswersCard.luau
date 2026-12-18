@@ -3,6 +3,7 @@ local Parent = BuildUI.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local _ = require(BuildUI.CASDataHydration)
+local ChatDensityContextModule = require(script.Parent.ChatDensityContext)
 local ChatHostModule = require(BuildUI.ChatHost)
 local Divider = FoundationModule.Divider
 local Text = FoundationModule.Text
@@ -27,7 +28,8 @@ local function getAnswers(p1)
 end
 
 return function(Frame)
-	-- upvalues: ReactModule (copy), getAnswers (copy), View (copy), Text (copy), Divider (copy), ChatHostModule (copy)
+	-- upvalues: ChatDensityContextModule (copy), ReactModule (copy), getAnswers (copy), View (copy), Text (copy), Divider (copy), ChatHostModule (copy)
+	local UseChatTypographyTagsResult = ChatDensityContextModule.useChatTypographyTags()
 	local TestId = Frame.testId or "ChatUI.AnswersCard"
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
 	local UseResult = ReactModule.useCallback(function(Frame)
@@ -52,13 +54,13 @@ return function(Frame)
 			}, {
 				Title = ReactModule.createElement(Text, {
 					LayoutOrder = 1,
-					tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-emphasis",
-					Text = value.title
+					Text = value.title,
+					tag = `size-full-0 auto-y {UseChatTypographyTagsResult.body} text-wrap text-align-x-left content-emphasis`
 				}),
 				Description = if value.description == nil then nil else ReactModule.createElement(Text, {
 					LayoutOrder = 2,
-					tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-default",
-					Text = value.description
+					Text = value.description,
+					tag = `size-full-0 auto-y {UseChatTypographyTagsResult.body} text-wrap text-align-x-left content-default`
 				})
 			})
 		end
@@ -73,8 +75,8 @@ return function(Frame)
 			}, {
 				Question = ReactModule.createElement(Text, {
 					LayoutOrder = 1,
-					tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-muted",
-					Text = prompt.question.question
+					Text = prompt.question.question,
+					tag = `size-full-0 auto-y {UseChatTypographyTagsResult.body} text-wrap text-align-x-left content-muted`
 				}),
 				Answers = ReactModule.createElement(View, {
 					LayoutOrder = 2,

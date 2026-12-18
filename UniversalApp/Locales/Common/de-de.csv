@@ -4090,6 +4090,8 @@ Feature.FriendsActivityFeed.Timestamp.OneHourAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneMinuteAbbreviated,1 Min.
 Feature.FriendsActivityFeed.Timestamp.OneWeekAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.WeeksAbbreviatedPlural,
+Feature.FriendsCalling.Label.CantCall,Du kannst derzeit nicht anrufen
+Feature.FriendsCalling.Label.CantConnect,Dein Anruf kann nicht verbunden werden
 Feature.FriendsCalling.Label.SomethingWentWrong,
 Feature.FriendsCalling.Label.YourCallEnded,Dein Anruf wurde beendet
 Feature.FriendsMenu.Label.SelectedFriendsCount,{numerator}/{denominator} Freunde ausgewählt
@@ -4486,9 +4488,7 @@ Feature.Item.Message.ItemNotDeleted,Der Artikel wurde nicht gelöscht
 Feature.Landing.Action.PlayNow,Jetzt spielen
 Feature.Landing.Action.SignInWithRoblox,
 Feature.Landing.Description.ContinuedTermsDisclaimer,"Wenn du fortfährst, stimmst du unseren {startTermsTag}Bedingungen{endTermsTag}, einschließlich Schiedsverfahren, zu und erkennst unsere {startPrivacyTag}Datenschutzrichtlinie{endPrivacyTag} an. Wenn du unter 18 Jahre alt bist, muss ein Elternteil oder Erziehungsberechtigter dein Konto genehmigen und unseren Bedingungen zustimmen."
-Feature.Landing.Label.BrazilContentDescriptorInappropriateLanguage,Unangemessene Sprache
 Feature.Landing.Label.BrazilContentDescriptorViolence,Gewalt
-Feature.Landing.Label.BrazilContentRatingLogoTitle,VORGESCHLAGENE ALTERSEINSTUFUNG: 12 JAHRE
 Feature.Landing.Label.BrazilContentRatingLogoTitleSixteen,EMPFOHLENE ALTERSFREIGABE: 16 JAHRE
 Feature.Landing.Label.BrazilInteractiveElementDescriptorInGamePurchases,Käufe im Spiel (einschließlich zufälliger Artikel)
 Feature.Landing.Label.BrazilInteractiveElementDescriptorUsersInteract,Benutzer interagieren

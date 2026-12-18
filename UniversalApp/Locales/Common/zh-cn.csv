@@ -4079,6 +4079,8 @@ Feature.FriendsActivityFeed.Timestamp.OneHourAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneMinuteAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneWeekAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.WeeksAbbreviatedPlural,
+Feature.FriendsCalling.Label.CantCall,你当前无法通话
+Feature.FriendsCalling.Label.CantConnect,你的通话无法接通
 Feature.FriendsCalling.Label.SomethingWentWrong,
 Feature.FriendsCalling.Label.YourCallEnded,你的通话已结束
 Feature.FriendsMenu.Label.SelectedFriendsCount,已选择 {numerator}/{denominator} 位好友
@@ -4474,9 +4476,7 @@ Feature.Item.Message.ItemNotDeleted,道具未删除
 Feature.Landing.Action.PlayNow,立即游玩
 Feature.Landing.Action.SignInWithRoblox,
 Feature.Landing.Description.ContinuedTermsDisclaimer,继续操作即表示你同意我们的{startTermsTag}条款{endTermsTag}（包括仲裁条款），并确认已知悉我们的{startPrivacyTag}隐私政策{endPrivacyTag}。若你未满 18 岁，则你的父母或监护人必须同意你创建帐户，并同意我们的条款。
-Feature.Landing.Label.BrazilContentDescriptorInappropriateLanguage,不当语言
 Feature.Landing.Label.BrazilContentDescriptorViolence,暴力
-Feature.Landing.Label.BrazilContentRatingLogoTitle,建议评级：12 岁
 Feature.Landing.Label.BrazilContentRatingLogoTitleSixteen,建议评级：16 岁
 Feature.Landing.Label.BrazilInteractiveElementDescriptorInGamePurchases,游戏内购买（包括随机道具）
 Feature.Landing.Label.BrazilInteractiveElementDescriptorUsersInteract,用户互动

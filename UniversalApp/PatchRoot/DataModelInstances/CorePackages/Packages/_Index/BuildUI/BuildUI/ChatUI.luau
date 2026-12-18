@@ -13,6 +13,7 @@ return {
 	ChatCardEmphasis = require(script.ChatCardEmphasis),
 	ChatComposerAttachmentRow = require(script.ChatComposerAttachmentRow),
 	ChatComposerView = require(script.ChatComposerView),
+	ChatDensityContext = require(script.ChatDensityContext),
 	ChatHistoryLoadingState = require(script.ChatHistoryLoadingState),
 	ChatImageAttachmentPreviewSheet = require(script.ChatImageAttachmentPreviewSheet),
 	ChatImagePreviewList = require(script.ChatImagePreviewList),

@@ -4036,6 +4036,8 @@ Feature.FriendsActivityFeed.Timestamp.OneHourAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneMinuteAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneWeekAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.WeeksAbbreviatedPlural,
+Feature.FriendsCalling.Label.CantCall,لا يمكنك إجراء مكالمة الآن
+Feature.FriendsCalling.Label.CantConnect,تعذَّر توصيل مكالمتك
 Feature.FriendsCalling.Label.SomethingWentWrong,
 Feature.FriendsCalling.Label.YourCallEnded,انتهت مكالمتك
 Feature.FriendsMenu.Label.SelectedFriendsCount,تم تحديد {numerator}/{denominator} من الأصدقاء
@@ -4432,9 +4434,7 @@ Feature.Item.Message.ItemNotDeleted,لم يتم حذف العنصر
 Feature.Landing.Action.PlayNow,العب الآن
 Feature.Landing.Action.SignInWithRoblox,
 Feature.Landing.Description.ContinuedTermsDisclaimer,من خلال المتابعة، فإنك توافق على {startTermsTag}شروطنا{endTermsTag}، بما في ذلك بند التحكيم، وتقر {startPrivacyTag}بسياسة الخصوصية{endPrivacyTag} السارية لدينا. إذا كان عمرك أقل من 18 عامًا، يجب على أحد والديك أو الوصي عليك السماح بحسابك والموافقة على شروطنا.
-Feature.Landing.Label.BrazilContentDescriptorInappropriateLanguage,لغة غير لائقة
 Feature.Landing.Label.BrazilContentDescriptorViolence,العنف
-Feature.Landing.Label.BrazilContentRatingLogoTitle,تصنيف العمر: 12 سنة
 Feature.Landing.Label.BrazilContentRatingLogoTitleSixteen,تصنيف العمر الإرشادي: 16 سنة
 Feature.Landing.Label.BrazilInteractiveElementDescriptorInGamePurchases,عمليات الشراء داخل اللعبة (تشمل العناصر العشوائية)
 Feature.Landing.Label.BrazilInteractiveElementDescriptorUsersInteract,تفاعل المستخدمين

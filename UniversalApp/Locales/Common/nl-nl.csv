@@ -4082,6 +4082,8 @@ Feature.FriendsActivityFeed.Timestamp.OneHourAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneMinuteAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneWeekAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.WeeksAbbreviatedPlural,
+Feature.FriendsCalling.Label.CantCall,Je kunt nu niet bellen
+Feature.FriendsCalling.Label.CantConnect,Je gesprek kan niet worden verbonden
 Feature.FriendsCalling.Label.SomethingWentWrong,
 Feature.FriendsCalling.Label.YourCallEnded,Je gesprek is beëindigd
 Feature.FriendsMenu.Label.SelectedFriendsCount,{numerator}/{denominator} vrienden geselecteerd
@@ -4478,9 +4480,7 @@ Feature.Item.Message.ItemNotDeleted,Item is niet verwijderd
 Feature.Landing.Action.PlayNow,Speel nu
 Feature.Landing.Action.SignInWithRoblox,
 Feature.Landing.Description.ContinuedTermsDisclaimer,"Door verder te gaan, ga je akkoord met onze {startTermsTag}Gebruiksvoorwaarden{endTermsTag}, inclusief arbitrage, en erken je ons {startPrivacyTag}Privacybeleid{endPrivacyTag}. Als je jonger bent dan 18, moet je ouder of voogd toestemming geven voor je account en akkoord gaan met onze Gebruiksvoorwaarden."
-Feature.Landing.Label.BrazilContentDescriptorInappropriateLanguage,Ongepast taalgebruik
 Feature.Landing.Label.BrazilContentDescriptorViolence,Geweld
-Feature.Landing.Label.BrazilContentRatingLogoTitle,LEEFTIJDSADVIES: 12 JAAR
 Feature.Landing.Label.BrazilContentRatingLogoTitleSixteen,LEEFTIJDSADVIES: 16 JAAR
 Feature.Landing.Label.BrazilInteractiveElementDescriptorInGamePurchases,Aankopen binnen een spel (inclusief willekeurige items)
 Feature.Landing.Label.BrazilInteractiveElementDescriptorUsersInteract,Gebruikers hebben contact

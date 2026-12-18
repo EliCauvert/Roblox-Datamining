@@ -4490,9 +4490,7 @@ Feature.Item.Message.ItemNotDeleted,O item não foi excluído
 Feature.Landing.Action.PlayNow,Jogue agora
 Feature.Landing.Action.SignInWithRoblox,
 Feature.Landing.Description.ContinuedTermsDisclaimer,"Ao continuar, você aceita nossos {startTermsTag}Termos{endTermsTag}, incluindo a cláusula de arbitragem, e concorda com nossa {startPrivacyTag}Política de Privacidade{endPrivacyTag}. Se tiver menos de 18 anos, seus pais ou responsáveis devem dar permissão para a criação da sua conta e aceitar nossos Termos."
-Feature.Landing.Label.BrazilContentDescriptorInappropriateLanguage,Linguagem inapropriada
 Feature.Landing.Label.BrazilContentDescriptorViolence,Violência
-Feature.Landing.Label.BrazilContentRatingLogoTitle,CLASSIFICAÇÃO INDICATIVA: 12 ANOS
 Feature.Landing.Label.BrazilContentRatingLogoTitleSixteen,CLASSIFICAÇÃO INDICATIVA: 16 ANOS
 Feature.Landing.Label.BrazilInteractiveElementDescriptorInGamePurchases,Compras no jogo (Inclui itens aleatórios)
 Feature.Landing.Label.BrazilInteractiveElementDescriptorUsersInteract,Interação entre usuários

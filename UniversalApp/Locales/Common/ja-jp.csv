@@ -4100,6 +4100,8 @@ Feature.FriendsActivityFeed.Timestamp.OneHourAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneMinuteAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.OneWeekAbbreviated,
 Feature.FriendsActivityFeed.Timestamp.WeeksAbbreviatedPlural,
+Feature.FriendsCalling.Label.CantCall,現在、通話できません
+Feature.FriendsCalling.Label.CantConnect,通話が接続できません
 Feature.FriendsCalling.Label.SomethingWentWrong,
 Feature.FriendsCalling.Label.YourCallEnded,通話が終了しました
 Feature.FriendsMenu.Label.SelectedFriendsCount,選択済みの友達（ {numerator}/{denominator} ）
@@ -4496,9 +4498,7 @@ Feature.Item.Message.ItemNotDeleted,アイテムは削除されませんでし�
 Feature.Landing.Action.PlayNow,今すぐプレイ
 Feature.Landing.Action.SignInWithRoblox,
 Feature.Landing.Description.ContinuedTermsDisclaimer,続行すると、仲裁条項を含む当社の{startTermsTag}利用規約{endTermsTag}に同意し、当社の{startPrivacyTag}プライバシーポリシー{endPrivacyTag}を確認したものとみなされます。18歳未満の場合は、保護者がアカウントの作成を許可し、当社の利用規約に同意する必要があります。
-Feature.Landing.Label.BrazilContentDescriptorInappropriateLanguage,不適切な表現
 Feature.Landing.Label.BrazilContentDescriptorViolence,暴力
-Feature.Landing.Label.BrazilContentRatingLogoTitle,推奨レーティング：12歳
 Feature.Landing.Label.BrazilContentRatingLogoTitleSixteen,推奨レーティング：16歳
 Feature.Landing.Label.BrazilInteractiveElementDescriptorInGamePurchases,ゲーム内購入（ランダムアイテムを含む）
 Feature.Landing.Label.BrazilInteractiveElementDescriptorUsersInteract,ユーザーが交流・接触

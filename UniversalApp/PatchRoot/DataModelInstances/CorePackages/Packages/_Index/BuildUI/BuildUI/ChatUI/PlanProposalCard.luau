@@ -4,6 +4,7 @@ local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local _ = require(BuildUI.CASDataHydration)
 local ChatCardEmphasisModule = require(script.Parent.ChatCardEmphasis)
+local ChatDensityContextModule = require(script.Parent.ChatDensityContext)
 local ChatHostModule = require(BuildUI.ChatHost)
 local _ = require(script.Parent.types)
 local MarkdownMessageViewModule = require(script.Parent.MarkdownMessageView)
@@ -19,8 +20,9 @@ local ChatCardPriority = ChatCardEmphasisModule.ChatCardPriority
 local UseChatCardEmphasisFunction = ChatCardEmphasisModule.useChatCardEmphasis
 
 local function PlanProposalSheet(p1)
-	-- upvalues: UseTokensFunction (copy), ChatHostModule (copy), ReactModule (copy), MarkdownMessageViewModule (copy), Sheet (copy), Text (copy), View (copy)
+	-- upvalues: UseTokensFunction (copy), ChatDensityContextModule (copy), ChatHostModule (copy), ReactModule (copy), MarkdownMessageViewModule (copy), Sheet (copy), Text (copy), View (copy)
 	local UseTokensResult = UseTokensFunction()
+	local UseChatTypographyTagsResult = ChatDensityContextModule.useChatTypographyTags()
 	local SheetContentTestId = p1.sheetContentTestId or "ChatUI.PlanProposal.Sheet.Content"
 	local Element = if p1.renderMarkdown == nil then ReactModule.createElement(MarkdownMessageViewModule, {
 		LayoutOrder = 2,
@@ -41,9 +43,9 @@ local function PlanProposalSheet(p1)
 		Header = ReactModule.createElement(Sheet.Header, nil, {
 			Title = ReactModule.createElement(Text, {
 				LayoutOrder = 1,
-				tag = "size-full-0 auto-y margin-x-small padding-y-small text-heading-small text-wrap text-align-x-left content-emphasis",
 				testId = "ChatUI.PlanProposal.Sheet.Title",
-				Text = p1.title
+				Text = p1.title,
+				tag = `size-full-0 auto-y margin-x-small padding-y-small {UseChatTypographyTagsResult.heading} text-wrap text-align-x-left content-emphasis`
 			})
 		}),
 		Content = ReactModule.createElement(Sheet.Content, nil, {
@@ -52,8 +54,8 @@ local function PlanProposalSheet(p1)
 			}, {
 				Overview = ReactModule.createElement(Text, {
 					LayoutOrder = 1,
-					tag = "size-full-0 auto-y text-title-medium text-wrap text-align-x-left content-default",
-					Text = p1.overviewLabel or ChatHostModule.Translator:FormatByKey(ChatHostModule.ChatStringKeys.AGENT_PLAN_OVERVIEW)
+					Text = p1.overviewLabel or ChatHostModule.Translator:FormatByKey(ChatHostModule.ChatStringKeys.AGENT_PLAN_OVERVIEW),
+					tag = `size-full-0 auto-y {UseChatTypographyTagsResult.title} text-wrap text-align-x-left content-default`
 				}),
 				Body = if p1.renderMarkdown == nil then Element else ReactModule.createElement(View, {
 					LayoutOrder = 2,
@@ -66,8 +68,9 @@ local function PlanProposalSheet(p1)
 end
 
 return function(Frame)
-	-- upvalues: UseTokensFunction (copy), UseChatCardEmphasisFunction (copy), ChatCardPriority (copy), ReactModule (copy), Text (copy), MarkdownMessageViewModule (copy), ButtonVariant (copy), ChatHostModule (copy), View (copy), Button (copy), InputSize (copy), FillBehavior (copy), PlanProposalSheet (copy)
+	-- upvalues: UseTokensFunction (copy), ChatDensityContextModule (copy), UseChatCardEmphasisFunction (copy), ChatCardPriority (copy), ReactModule (copy), Text (copy), MarkdownMessageViewModule (copy), ButtonVariant (copy), ChatHostModule (copy), View (copy), Button (copy), InputSize (copy), FillBehavior (copy), PlanProposalSheet (copy)
 	local UseTokensResult = UseTokensFunction()
+	local UseChatTypographyTagsResult = ChatDensityContextModule.useChatTypographyTags()
 	local PlanProposal = Frame.planProposal
 	local IsNotFeedbackTextMatch: boolean = PlanProposal.feedbackText ~= nil and PlanProposal.feedbackText ~= ""
 	local IsIsActive: boolean = not (PlanProposal.isAccepted == true) and (not IsNotFeedbackTextMatch and Frame.isActive ~= false)
@@ -85,9 +88,9 @@ return function(Frame)
 		}, {
 			Title = if PlanProposal.title == "" then nil else ReactModule.createElement(Text, {
 				LayoutOrder = 1,
-				tag = "size-full-0 auto-y text-title-medium text-align-x-left text-truncate-end content-emphasis",
 				testId = "ChatUI.PlanProposal.Title",
-				Text = PlanProposal.title
+				Text = PlanProposal.title,
+				tag = `size-full-0 auto-y {UseChatTypographyTagsResult.title} text-align-x-left text-truncate-end content-emphasis`
 			}),
 			Body = ReactModule.createElement(View, { LayoutOrder = 2, tag = "size-full-0 auto-y" }, {
 				Content = if Frame.renderMarkdown == nil or PlanProposal.summary ~= nil and PlanProposal.summary ~= "" then if PlanProposal.summary == nil or PlanProposal.summary == "" then ReactModule.createElement(MarkdownMessageViewModule, {
@@ -98,8 +101,8 @@ return function(Frame)
 					testId = SummaryTestId
 				}) else ReactModule.createElement(Text, {
 					RichText = true,
-					tag = "size-full-2000 text-body-medium text-wrap text-align-x-left text-align-y-top text-truncate-end content-emphasis",
 					Text = TextContent,
+					tag = `size-full-2000 {UseChatTypographyTagsResult.body} text-wrap text-align-x-left text-align-y-top text-truncate-end content-emphasis`,
 					testId = SummaryTestId
 				}) else Frame.renderMarkdown(TextContent)
 			}),

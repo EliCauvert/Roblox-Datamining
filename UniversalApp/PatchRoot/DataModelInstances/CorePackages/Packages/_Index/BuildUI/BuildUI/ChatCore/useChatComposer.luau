@@ -38,13 +38,16 @@ return function(p1)
 	local UseRefResult1 = ReactModule.useRef("")
 	local UseRefResult2 = ReactModule.useRef(nil)
 	local UseRefResult3 = ReactModule.useRef(nil)
-	local UseRefResult4 = ReactModule.useRef(DraftKey)
-	local UseRefResult5 = ReactModule.useRef(nil)
-	UseRefResult4.current = DraftKey
+	local UseRefResult4 = ReactModule.useRef(nil)
+	local UseRefResult5 = ReactModule.useRef(DraftStorage)
+	UseRefResult5.current = DraftStorage
+	local UseRefResult6 = ReactModule.useRef(DraftKey)
+	local UseRefResult7 = ReactModule.useRef(nil)
+	UseRefResult6.current = DraftKey
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState({})
-	local UseRefResult6 = ReactModule.useRef({})
-	local UseRefResult7 = ReactModule.useRef(p1.projectKey)
-	local UseRefResult8 = ReactModule.useRef(nil)
+	local UseRefResult8 = ReactModule.useRef({})
+	local UseRefResult9 = ReactModule.useRef(p1.projectKey)
+	local UseRefResult10 = ReactModule.useRef(nil)
 	local UseResult = ReactModule.useCallback(function(p2)
 		-- upvalues: UseStateResult2 (copy), UseStateResult2_1 (copy)
 		UseStateResult2(p2)
@@ -63,23 +66,26 @@ return function(p1)
 		UseResult(nil)
 	end, { UseBindingResult2, UseResult })
 	local UseResult3 = ReactModule.useCallback(function()
-		-- upvalues: UseRefResult3 (copy)
+		-- upvalues: UseRefResult3 (copy), UseRefResult4 (copy)
 		if UseRefResult3.current ~= nil then
 			task.cancel(UseRefResult3.current)
 			UseRefResult3.current = nil
 		end
+		UseRefResult4.current = nil
 	end, {})
 	local UseResult4 = ReactModule.useCallback(function(Current)
-		-- upvalues: DraftStorage (copy), UseRefResult1 (copy), UseResult3 (copy), UseRefResult4 (copy), UseRefResult3 (copy)
+		-- upvalues: DraftStorage (copy), UseRefResult1 (copy), UseResult3 (copy), UseRefResult6 (copy), UseRefResult4 (copy), UseRefResult3 (copy)
 		if DraftStorage == nil then return end
 		UseRefResult1.current = Current
 		UseResult3()
-		local Current1 = UseRefResult4.current
+		local Current1 = UseRefResult6.current
 		
 		if Current1 ~= nil and Current1 ~= "" then
+			UseRefResult4.current = { key = Current1, text = Current }
 			UseRefResult3.current = task.delay(0.5, function()
-				-- upvalues: UseRefResult3 (upval), DraftStorage (upval), Current1 (copy), Current (copy)
+				-- upvalues: UseRefResult3 (upval), UseRefResult4 (upval), DraftStorage (upval), Current1 (copy), Current (copy)
 				UseRefResult3.current = nil
+				UseRefResult4.current = nil
 				DraftStorage.set(Current1, Current)
 			end)
 			
@@ -87,9 +93,9 @@ return function(p1)
 		end
 	end, { DraftStorage, UseResult3 })
 	local UseResult5 = ReactModule.useCallback(function(Current)
-		-- upvalues: DraftStorage (copy), UseRefResult4 (copy), UseRefResult1 (copy), UseResult3 (copy)
+		-- upvalues: DraftStorage (copy), UseRefResult6 (copy), UseRefResult1 (copy), UseResult3 (copy)
 		if DraftStorage == nil then return end
-		local Current1 = UseRefResult4.current
+		local Current1 = UseRefResult6.current
 		
 		if Current1 ~= nil and Current1 ~= "" then
 			UseRefResult1.current = Current
@@ -130,10 +136,10 @@ return function(p1)
 		UseResult2(LimitComposerTextModuleResult)
 	end, { UseResult2 })
 	ReactModule.useEffect(function()
-		-- upvalues: DraftStorage (copy), DraftKey (copy), UseRefResult5 (copy), UseResult3 (copy), UseRefResult (copy), UseRefResult2 (copy), UseRefResult1 (copy), LimitComposerTextModule (upval), UseResult2 (copy), UseRefResult3 (copy)
+		-- upvalues: DraftStorage (copy), DraftKey (copy), UseRefResult7 (copy), UseResult3 (copy), UseRefResult (copy), UseRefResult2 (copy), UseRefResult1 (copy), LimitComposerTextModule (upval), UseResult2 (copy), UseRefResult3 (copy)
 		if DraftStorage == nil or DraftKey == nil or DraftKey == "" then return end
-		local Current = UseRefResult5.current
-		UseRefResult5.current = DraftKey
+		local Current = UseRefResult7.current
+		UseRefResult7.current = DraftKey
 		UseResult3()
 		
 		if Current == nil and UseRefResult.current ~= "" and UseRefResult.current == UseRefResult2.current then
@@ -156,15 +162,27 @@ return function(p1)
 			end
 		end
 	end, { DraftStorage, DraftKey, UseResult3, UseResult2 })
+	ReactModule.useEffect(function()
+		-- upvalues: UseRefResult4 (copy), UseResult3 (copy), UseRefResult5 (copy)
+		return function()
+			-- upvalues: UseRefResult4 (upval), UseResult3 (upval), UseRefResult5 (upval)
+			local Current = UseRefResult4.current
+			UseResult3()
+			
+			if Current ~= nil and UseRefResult5.current ~= nil then
+				UseRefResult5.current.set(Current.key, Current.text)
+			end
+		end
+	end, { UseResult3 })
 	local UseResult9 = ReactModule.useCallback(function(Current)
-		-- upvalues: UseRefResult6 (copy), UseStateResult2_2 (copy), UseResult (copy)
-		UseRefResult6.current = Current
+		-- upvalues: UseRefResult8 (copy), UseStateResult2_2 (copy), UseResult (copy)
+		UseRefResult8.current = Current
 		UseStateResult2_2(Current)
 		UseResult(nil)
 	end, { UseResult })
 	local UseResult10 = ReactModule.useCallback(function(ResourceAttachmentUri)
-		-- upvalues: UseRefResult6 (copy), ChatTypesModule (upval)
-		for i, value in UseRefResult6.current do
+		-- upvalues: UseRefResult8 (copy), ChatTypesModule (upval)
+		for i, value in UseRefResult8.current do
 			if ChatTypesModule.getResourceAttachmentUri(value) == ResourceAttachmentUri then
 				return i
 			end
@@ -172,14 +190,14 @@ return function(p1)
 		return nil
 	end, {})
 	local UseResult11 = ReactModule.useCallback(function(p2)
-		-- upvalues: UseRefResult6 (copy), UseResult9 (copy)
-		local Copy = table.clone(UseRefResult6.current)
+		-- upvalues: UseRefResult8 (copy), UseResult9 (copy)
+		local Copy = table.clone(UseRefResult8.current)
 		table.insert(Copy, p2)
 		UseResult9(Copy)
 	end, { UseResult9 })
 	local UseResult12 = ReactModule.useCallback(function(Index)
-		-- upvalues: UseRefResult6 (copy), UseResult9 (copy)
-		local Copy = table.clone(UseRefResult6.current)
+		-- upvalues: UseRefResult8 (copy), UseResult9 (copy)
+		local Copy = table.clone(UseRefResult8.current)
 		table.remove(Copy, Index)
 		UseResult9(Copy)
 	end, { UseResult9 })
@@ -188,20 +206,20 @@ return function(p1)
 		UseResult9({})
 	end, { UseResult9 })
 	ReactModule.useLayoutEffect(function()
-		-- upvalues: UseRefResult7 (copy), p1 (copy), UseResult9 (copy)
-		if UseRefResult7.current ~= p1.projectKey then
+		-- upvalues: UseRefResult9 (copy), p1 (copy), UseResult9 (copy)
+		if UseRefResult9.current ~= p1.projectKey then
 			UseResult9({})
 		end
-		UseRefResult7.current = p1.projectKey
+		UseRefResult9.current = p1.projectKey
 	end, { p1.projectKey, UseResult9 })
 	local AutoFocusComposer = p1.autoFocusComposer ~= nil and p1.autoFocusComposer
 	local AutoFocusComposer1 = if p1.focusComposerWhen == nil then AutoFocusComposer else p1.focusComposerWhen
 	ReactModule.useEffect(function()
-		-- upvalues: AutoFocusComposer (copy), AutoFocusComposer1 (copy), UseRefResult8 (copy)
+		-- upvalues: AutoFocusComposer (copy), AutoFocusComposer1 (copy), UseRefResult10 (copy)
 		if not AutoFocusComposer or not AutoFocusComposer1 then return end
 		local Flag = false
 		
-		local function v56()
+		local function v59()
 			-- upvalues: Flag (ref)
 			return Flag
 		end
@@ -209,9 +227,9 @@ return function(p1)
 		local v1 = 8
 		
 		local function tryFocus()
-			-- upvalues: v56 (copy), UseRefResult8 (copy), v1 (ref), tryFocus (copy)
-			if v56() then return end
-			local Current = UseRefResult8.current
+			-- upvalues: v59 (copy), UseRefResult10 (copy), v1 (ref), tryFocus (copy)
+			if v59() then return end
+			local Current = UseRefResult10.current
 			
 			if Current ~= nil then
 				Current.focus()
@@ -246,12 +264,12 @@ return function(p1)
 		flushDraft = UseResult5,
 		clearSentDraft = UseResult6,
 		composerResourceAttachments = UseStateResult3,
-		composerResourceAttachmentsRef = UseRefResult6,
+		composerResourceAttachmentsRef = UseRefResult8,
 		setComposerResourceAttachments = UseResult9,
 		findComposerResourceAttachmentIndexByUri = UseResult10,
 		addComposerResourceAttachment = UseResult11,
 		removeComposerResourceAttachmentAtIndex = UseResult12,
 		clearComposerResourceAttachments = UseResult13,
-		textBoxRef = UseRefResult8
+		textBoxRef = UseRefResult10
 	}
 end

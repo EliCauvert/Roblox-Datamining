@@ -5,6 +5,7 @@ local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
 local _ = require(BuildUI.CASDataHydration)
 local _ = require(BuildUI.ChatCore)
+local ChatDensityContextModule = require(script.Parent.ChatDensityContext)
 local ChatHostModule = require(BuildUI.ChatHost)
 local Chip = FoundationModule.Chip
 local Sheet = FoundationModule.Sheet
@@ -17,7 +18,9 @@ local IconName = FoundationModule.Enums.IconName
 local ChatStringKeys = ChatHostModule.ChatStringKeys
 
 local function OptionRow(Frame)
-	-- upvalues: ReactModule (copy), View (copy), CursorType (copy), Text (copy)
+	-- upvalues: ChatDensityContextModule (copy), ReactModule (copy), View (copy), CursorType (copy), Text (copy)
+	local UseChatTypographyTagsResult = ChatDensityContextModule.useChatTypographyTags()
+	
 	return ReactModule.createElement(View, {
 		LayoutOrder = Frame.LayoutOrder,
 		onActivated = Frame.onActivated,
@@ -34,19 +37,20 @@ local function OptionRow(Frame)
 	}, {
 		Label = ReactModule.createElement(Text, {
 			LayoutOrder = 1,
-			tag = "size-full-0 auto-y text-title-medium text-wrap text-align-x-left content-emphasis",
-			Text = Frame.label
+			Text = Frame.label,
+			tag = `size-full-0 auto-y {UseChatTypographyTagsResult.title} text-wrap text-align-x-left content-emphasis`
 		}),
 		Description = if Frame.description == nil then nil else ReactModule.createElement(Text, {
 			LayoutOrder = 2,
-			tag = "size-full-0 auto-y text-body-medium text-wrap text-align-x-left content-default",
-			Text = Frame.description
+			Text = Frame.description,
+			tag = `size-full-0 auto-y {UseChatTypographyTagsResult.body} text-wrap text-align-x-left content-default`
 		})
 	})
 end
 
 return function(Frame)
-	-- upvalues: ReactModule (copy), ChatHostModule (copy), ChatStringKeys (copy), UserInputService (copy), OptionRow (copy), View (copy), Chip (copy), IconName (copy), ChipSize (copy), ChipVariant (copy), Sheet (copy), Text (copy)
+	-- upvalues: ChatDensityContextModule (copy), ReactModule (copy), ChatHostModule (copy), ChatStringKeys (copy), UserInputService (copy), OptionRow (copy), View (copy), Chip (copy), IconName (copy), ChipSize (copy), ChipVariant (copy), Sheet (copy), Text (copy)
+	local UseChatTypographyTagsResult = ChatDensityContextModule.useChatTypographyTags()
 	local TestId = Frame.testId or "ChatUI.ModelPicker"
 	local Config = Frame.config
 	local IsIsDisabled: boolean = Frame.isDisabled == true or Config.isDisabled == true
@@ -144,8 +148,8 @@ return function(Frame)
 		}, {
 			Header = ReactModule.createElement(Sheet.Header, { hasCloseAffordance = true }, {
 				Title = ReactModule.createElement(Text, {
-					tag = "shrink auto-xy text-heading-small text-wrap text-align-x-left content-emphasis",
-					Text = FormatByKeyResult
+					Text = FormatByKeyResult,
+					tag = `shrink auto-xy {UseChatTypographyTagsResult.heading} text-wrap text-align-x-left content-emphasis`
 				})
 			}),
 			Content = ReactModule.createElement(Sheet.Content, nil, { Body = Element })

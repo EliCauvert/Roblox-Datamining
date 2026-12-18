@@ -5,6 +5,7 @@ local ReactModule = require(Parent.React)
 local ChatCardEmphasisModule = require(script.Parent.ChatCardEmphasis)
 local ChatComposerViewModule = require(script.Parent.ChatComposerView)
 local ChatCoreModule = require(BuildUI.ChatCore)
+local ChatDensityContextModule = require(script.Parent.ChatDensityContext)
 local ChatMessageListModule = require(script.Parent.ChatMessageList)
 local _ = require(script.Parent.types)
 local StopAssistantResponseDialogModule = require(script.Parent.StopAssistantResponseDialog)
@@ -16,7 +17,7 @@ local config = {
 }
 
 local function ChatPanelView(Frame)
-	-- upvalues: ReactModule (copy), ChatCoreModule (copy), ChatComposerViewModule (copy), ChatCardEmphasisModule (copy), View (copy), ChatMessageListModule (copy), config (copy), StopAssistantResponseDialogModule (copy)
+	-- upvalues: ReactModule (copy), ChatCoreModule (copy), ChatComposerViewModule (copy), ChatCardEmphasisModule (copy), View (copy), ChatMessageListModule (copy), config (copy), StopAssistantResponseDialogModule (copy), ChatDensityContextModule (copy)
 	local Session = Frame.session
 	local Renderers = Frame.renderers or {}
 	local IsConfirmOnStop = Frame.confirmOnStop ~= false
@@ -87,6 +88,7 @@ local function ChatPanelView(Frame)
 		hasSendableAttachments = Session.hasSendableAttachments,
 		attachmentMenuItems = Session.attachmentMenuItems,
 		modelPicker = if Frame.showModelPicker == false then nil else Session.modelPicker,
+		density = Frame.density,
 		layout = Frame.composerLayout,
 		isSingleLine = Frame.isSingleLineComposer,
 		minLines = Frame.composerMinLines,
@@ -108,8 +110,7 @@ local function ChatPanelView(Frame)
 	local RenderPanelHeaderResult = if Renderers.renderPanelHeader == nil then nil else Renderers.renderPanelHeader()
 	local RenderAboveComposerResult = if Renderers.renderAboveComposer == nil then nil else Renderers.renderAboveComposer()
 	local RenderBelowComposerResult = if HasAnswerForm or Renderers.renderBelowComposer == nil then nil else Renderers.renderBelowComposer()
-	
-	return ReactModule.createElement(ChatCardEmphasisModule.ChatCardEmphasisProvider, nil, ReactModule.createElement(View, {
+	local Element = ReactModule.createElement(ChatCardEmphasisModule.ChatCardEmphasisProvider, nil, ReactModule.createElement(View, {
 		tag = "col size-full fill bg-surface-0",
 		testId = "ChatUI.Panel",
 		LayoutOrder = Frame.LayoutOrder
@@ -158,6 +159,8 @@ local function ChatPanelView(Frame)
 		}, { Content = RenderBelowComposerResult }),
 		StopConfirmationDialog = if UseStateResult then ReactModule.createElement(StopAssistantResponseDialogModule, { onCancel = UseResult2, onConfirm = UseResult1 }) else nil
 	}))
+	
+	return if Frame.density == nil then Element else ReactModule.createElement(ChatDensityContextModule.ChatDensityContext.Provider, { value = Frame.density }, Element)
 end
 
 return {
@@ -196,6 +199,7 @@ return {
 			showScrollToBottom = Frame.showScrollToBottom,
 			allowsTypingWhileResponding = Frame.allowsTypingWhileResponding,
 			showModelPicker = Frame.showModelPicker,
+			density = Frame.density,
 			composerLayout = Frame.composerLayout,
 			isSingleLineComposer = Frame.isSingleLineComposer,
 			composerMinLines = Frame.composerMinLines,

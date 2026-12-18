@@ -5,6 +5,7 @@ local ReactModule = require(Parent.React)
 local _ = require(BuildUI.CASDataHydration)
 local ChatCardEmphasisModule = require(script.Parent.ChatCardEmphasis)
 local ChatCoreModule = require(BuildUI.ChatCore)
+local ChatDensityContextModule = require(script.Parent.ChatDensityContext)
 local ChatHostModule = require(BuildUI.ChatHost)
 local ChatScrollAnchorContextModule = require(script.Parent.ChatScrollAnchorContext)
 local _ = require(BuildUI.ChatCore.chatTypes)
@@ -147,6 +148,10 @@ local function TurnStepCounter(p1)
 	return nil
 end
 
+local _ = function(p1): boolean
+	return p1.body ~= nil or p1.isRunning ~= true and (p1.answers ~= nil and #p1.answers > 0)
+end
+
 local function TurnStepList(Frame)
 	-- upvalues: UseReactiveValueModule (copy), t (copy), ReactModule (copy), ChatCoreModule (copy), formatToolLabel (copy), getLocalToolBody (copy), StepActivityRowModule (copy), View (copy)
 	local Segment = Frame.segment
@@ -163,6 +168,24 @@ local function TurnStepList(Frame)
 		IsCompleted,
 		Segment.localToolSteps
 	})
+	local Key = nil
+	
+	for i = #UseMemoResult, 1, -1 do
+		local UseMemoResultEntry = UseMemoResult[i]
+		
+		if UseMemoResultEntry.body == nil and (UseMemoResultEntry.isRunning == true or (UseMemoResultEntry.answers == nil or #UseMemoResultEntry.answers <= 0)) then
+			continue
+		end
+		Key = UseMemoResult[i].key
+		break
+	end
+	local OnNewestSummaryFunction = Frame.onNewestSummary
+	ReactModule.useLayoutEffect(function()
+		-- upvalues: OnNewestSummaryFunction (copy), Segment (copy), Key (ref)
+		OnNewestSummaryFunction(Segment.key, Key)
+		
+		return nil
+	end, { OnNewestSummaryFunction, Segment.key, Key })
 	
 	if #UseMemoResult == 0 then
 		return nil
@@ -172,6 +195,8 @@ local function TurnStepList(Frame)
 	for LayoutOrder, value in UseMemoResult do
 		local IsIsRunning = value.isRunning == true
 		local Text: string = `{Segment.key}:{value.key}`
+		local OpenRow = Frame.openRows[Text]
+		local IsTextMatch = if OpenRow == nil then Text == Frame.autoOpenRowId else OpenRow
 		Elements[value.key] = ReactModule.createElement(StepActivityRowModule, {
 			LayoutOrder = LayoutOrder,
 			index = Frame.startIndex + LayoutOrder,
@@ -182,10 +207,10 @@ local function TurnStepList(Frame)
 			isRunning = IsIsRunning,
 			isFailed = value.isFailed,
 			isLast = Frame.isLastList and LayoutOrder == #UseMemoResult,
-			isExpanded = Frame.openRows[Text] == true,
+			isExpanded = IsTextMatch,
 			onToggle = function()
-				-- upvalues: Frame (copy), Text (copy)
-				Frame.onToggleRow(Text)
+				-- upvalues: Frame (copy), Text (copy), IsTextMatch (copy)
+				Frame.onToggleRow(Text, not IsTextMatch)
 			end
 		})
 	end
@@ -197,8 +222,9 @@ local function TurnStepList(Frame)
 end
 
 local function WorkAgentMessage(Frame: Frame)
-	-- upvalues: UseTokensFunction (copy), UseReactiveValueModule (copy), Translator (copy), ChatStringKeys (copy), ReactModule (copy), View (copy), Icon (copy), IconName (copy), IconVariant (copy), IconSize (copy), Text (copy), MarkdownMessageViewModule (copy)
+	-- upvalues: UseTokensFunction (copy), ChatDensityContextModule (copy), UseReactiveValueModule (copy), Translator (copy), ChatStringKeys (copy), ReactModule (copy), View (copy), Icon (copy), IconName (copy), IconVariant (copy), IconSize (copy), Text (copy), MarkdownMessageViewModule (copy)
 	local UseTokensResult = UseTokensFunction()
+	local UseChatTypographyTagsResult = ChatDensityContextModule.useChatTypographyTags()
 	local UseReactiveValueModuleResult = UseReactiveValueModule(Frame.segment.text)
 	
 	if UseReactiveValueModuleResult == "" then
@@ -226,8 +252,8 @@ local function WorkAgentMessage(Frame: Frame)
 		}),
 		Text = ReactModule.createElement(Text, {
 			LayoutOrder = 2,
-			tag = "fill auto-y text-body-medium text-wrap text-align-x-left content-emphasis",
-			Text = FormatByKeyResult
+			Text = FormatByKeyResult,
+			tag = `fill auto-y {UseChatTypographyTagsResult.body} text-wrap text-align-x-left content-emphasis`
 		})
 	}) else ReactModule.createElement(View, {
 		tag = "size-full-0 auto-y",
@@ -243,7 +269,7 @@ local function WorkAgentMessage(Frame: Frame)
 end
 
 local function TurnWorkHeader(Frame)
-	-- upvalues: UseTokensFunction (copy), UseReactiveValueModule (copy), t (copy), ReactModule (copy), ChatCoreModule (copy), formatToolLabel (copy), getLocalToolBody (copy), config2 (copy), Translator (copy), ChatStringKeys (copy), formatTitleForDuration (copy), View (copy), config (copy), Icon (copy), IconName (copy), IconSize (copy), Text (copy)
+	-- upvalues: UseTokensFunction (copy), UseReactiveValueModule (copy), t (copy), ReactModule (copy), ChatCoreModule (copy), formatToolLabel (copy), getLocalToolBody (copy), config2 (copy), Translator (copy), ChatStringKeys (copy), formatTitleForDuration (copy), ChatDensityContextModule (copy), View (copy), config (copy), Icon (copy), IconName (copy), IconSize (copy), Text (copy)
 	local UseTokensResult = UseTokensFunction()
 	local Segment = Frame.segment
 	local UseReactiveValueModuleResult = UseReactiveValueModule(Segment.label or "")
@@ -293,6 +319,11 @@ local function TurnWorkHeader(Frame)
 	if ClockBinding ~= nil and (UseRefResult.current == nil or UseRefResult.current.id ~= Text1) then
 		UseRefResult.current = { id = Text1, startedAt = ClockBinding:getValue() }
 	end
+	local StartEmittedTime = if v1 == nil then if UseReactiveValueModuleResult == ChatCoreModule.chatConstants.ASSISTANT_LOADING_TEXT then Segment.startEmittedTime else nil else v1.startEmittedTime
+	local UseMemoResult1 = ReactModule.useMemo(function()
+		-- upvalues: ChatCoreModule (upval), StartEmittedTime (copy)
+		return ChatCoreModule.turnDisplay.parseEmittedTimeMillis(StartEmittedTime)
+	end, { StartEmittedTime })
 	local IsUseReactiveValueModuleResultMatch = UseReactiveValueModuleResult == ChatCoreModule.chatConstants.ASSISTANT_LOADING_TEXT
 	local FormatByKeyResult1 = Translator:FormatByKey(ChatStringKeys.CHAT_ASSISTANT_TAKING_LONGER)
 	local DoneText = Frame.doneText
@@ -319,12 +350,11 @@ local function TurnWorkHeader(Frame)
 		}) else nil,
 		Label = ReactModule.createElement(Text, {
 			LayoutOrder = 2,
-			tag = "fill auto-y text-body-medium text-wrap text-align-x-left content-muted",
 			testId = "ChatUI.TurnWork.Label",
 			Text = ReactModule.useMemo(function()
-				-- upvalues: Frame (copy), DoneText (copy), ClockBinding (copy), FormatByKeyResult (ref), IsUseReactiveValueModuleResultMatch (copy), IsIsWaitingForLocalTool (copy), Current (copy), ChatCoreModule (upval), FormatByKeyResult1 (copy), UseRefResult (copy), formatTitleForDuration (upval)
+				-- upvalues: Frame (copy), DoneText (copy), ClockBinding (copy), FormatByKeyResult (ref), IsUseReactiveValueModuleResultMatch (copy), IsIsWaitingForLocalTool (copy), Current (copy), ChatCoreModule (upval), FormatByKeyResult1 (copy), UseRefResult (copy), UseMemoResult1 (copy), formatTitleForDuration (upval)
 				return if Frame.isDone then DoneText elseif ClockBinding == nil then FormatByKeyResult else ClockBinding:map(function(p1)
-					-- upvalues: IsUseReactiveValueModuleResultMatch (upval), IsIsWaitingForLocalTool (upval), Current (upval), ChatCoreModule (upval), FormatByKeyResult1 (upval), FormatByKeyResult (upval), UseRefResult (upval), formatTitleForDuration (upval)
+					-- upvalues: IsUseReactiveValueModuleResultMatch (upval), IsIsWaitingForLocalTool (upval), Current (upval), ChatCoreModule (upval), FormatByKeyResult1 (upval), FormatByKeyResult (upval), UseRefResult (upval), UseMemoResult1 (upval), formatTitleForDuration (upval)
 					if IsUseReactiveValueModuleResultMatch and not IsIsWaitingForLocalTool then
 						local LastProgressAt = Current.lastProgressAt or p1
 						Current.lastProgressAt = LastProgressAt
@@ -337,14 +367,17 @@ local function TurnWorkHeader(Frame)
 						return FormatByKeyResult
 					else
 						local Current1 = UseRefResult.current
+						local StartedAt = if Current1 == nil then p1 else Current1.startedAt
 						
-						return formatTitleForDuration(FormatByKeyResult, (math.max(0, (math.floor(p1 - (if Current1 == nil then p1 else Current1.startedAt))))))
+						return formatTitleForDuration(FormatByKeyResult, if UseMemoResult1 == nil then math.max(0, (math.floor(p1 - StartedAt))) else math.max(0, (math.floor((DateTime.now().UnixTimestampMillis - UseMemoResult1) / 1000))))
 					end
 				end)
 			end, {
 				Frame.isDone, DoneText, FormatByKeyResult, IsUseReactiveValueModuleResultMatch,
-				IsIsWaitingForLocalTool, FormatByKeyResult1, Current, ClockBinding
-			})
+				IsIsWaitingForLocalTool, FormatByKeyResult1, Current, ClockBinding,
+				UseMemoResult1
+			}),
+			tag = `fill auto-y {ChatDensityContextModule.useChatTypographyTags().body} text-wrap text-align-x-left content-muted`
 		})
 	})
 end
@@ -358,21 +391,42 @@ return function(Frame)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 	local UseStateResult3, UseStateResult2_2 = ReactModule.useState({})
 	local UseStateResult4, UseStateResult2_3 = ReactModule.useState({})
+	local UseStateResult5, UseStateResult2_4 = ReactModule.useState({})
 	local LocalToolActions = Frame.localToolActions or config1
 	local Segment = Frame.segment
 	local UseReactiveValueModuleResult = UseReactiveValueModule(Segment.segments)
 	local FormatDoneLabelResult = formatDoneLabel(Segment, (UseReactiveValueModule(Segment.label or "")))
-	local UseResult = ReactModule.useCallback(function(p1)
+	local UseResult = ReactModule.useCallback(function(p1, p2)
 		-- upvalues: UseStateResult2_3 (copy)
 		UseStateResult2_3(function(Tbl)
-			-- upvalues: p1 (copy)
+			-- upvalues: p1 (copy), p2 (copy)
 			local Copy = table.clone(Tbl)
-			Copy[p1] = Tbl[p1] ~= true
+			Copy[p1] = p2
 			
 			return Copy
 		end)
 	end, {})
 	local UseResult1 = ReactModule.useCallback(function(p1, p2)
+		-- upvalues: UseStateResult2_4 (copy)
+		UseStateResult2_4(function(Tbl)
+			-- upvalues: p1 (copy), p2 (copy)
+			if Tbl[p1] == p2 then
+				return Tbl
+			end
+			local Copy = table.clone(Tbl)
+			
+			if p2 == nil then
+				Copy[p1] = nil
+				
+				return Copy
+			else
+				Copy[p1] = p2
+				
+				return Copy
+			end
+		end)
+	end, {})
+	local UseResult2 = ReactModule.useCallback(function(p1, p2)
 		-- upvalues: UseStateResult2_2 (copy)
 		UseStateResult2_2(function(Tbl)
 			-- upvalues: p1 (copy), p2 (copy)
@@ -399,6 +453,7 @@ return function(Frame)
 	local Flag = false
 	local Totals = {}
 	local Key = nil
+	local AutoOpenRowId: string? = nil
 	local Total = 0
 	
 	for _, value in UseReactiveValueModuleResult do
@@ -418,6 +473,11 @@ return function(Frame)
 			if UseStateResultEntry > 0 then
 				Total += UseStateResultEntry
 				Key = value.key
+			end
+			local UseStateResultEntry1 = UseStateResult5[value.key]
+			
+			if UseStateResultEntry1 ~= nil then
+				AutoOpenRowId = `{value.key}:{UseStateResultEntry1}`
 			end
 		end
 	end
@@ -451,7 +511,7 @@ return function(Frame)
 			return UseContextResult.closeHeaderSpan
 		end
 	end, { UseContextResult, NoIsDone1 })
-	local UseResult2 = ReactModule.useCallback(function()
+	local UseResult3 = ReactModule.useCallback(function()
 		-- upvalues: HasSegment (copy), IsTotalAbove1 (copy), UseContextResult1 (copy), UseRefResult (copy), NoIsDone (copy), UseStateResult2 (copy), UseContextResult (copy)
 		if not HasSegment or not IsTotalAbove1 then return end
 		if UseContextResult1 ~= nil then
@@ -479,7 +539,7 @@ return function(Frame)
 			Elements[Segment11.key] = ReactModule.createElement(TurnStepCounter, {
 				segment = Segment11,
 				isTurnDone = Frame.isDone,
-				onRowCount = UseResult1
+				onRowCount = UseResult2
 			})
 			
 			if not IsDone then
@@ -490,7 +550,9 @@ return function(Frame)
 					startIndex = Totals[Segment11.key] or 0,
 					isLastList = Segment11.key == Key,
 					openRows = UseStateResult4,
-					onToggleRow = UseResult
+					autoOpenRowId = AutoOpenRowId,
+					onToggleRow = UseResult,
+					onNewestSummary = UseResult1
 				})
 				LayoutOrder += 1
 			end
@@ -532,7 +594,7 @@ return function(Frame)
 			agentMessageCount = AgentMessageCount,
 			isExpanded = NoIsDone,
 			isInteractive = IsTotalAbove1,
-			onActivated = UseResult2,
+			onActivated = UseResult3,
 			summaryRef = UseRefResult,
 			clockBinding = Frame.clockBinding
 		}),
