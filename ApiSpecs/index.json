@@ -1,0 +1,23 @@
+{
+  "updatedAt": "2026-12-18T22:58:41Z",
+  "apis": [
+    {
+      "name": "OpenCloud",
+      "kind": "openapi",
+      "url": "https://create.roblox.com/docs/cloud/openapi.json",
+      "title": "Roblox API",
+      "documentVersion": "3.0.4",
+      "specVersion": "1.0.0",
+      "fingerprint": "469b438f8162fab738f99019606c733f0cb3e917fba5180a42a817755f825ac6",
+      "changedAt": "2026-12-18T22:58:41Z",
+      "totals": {
+        "paths": 1066,
+        "operations": 1251,
+        "schemas": 2247
+      },
+      "lastChange": {
+        "at": "2026-12-18T22:58:41Z"
+      }
+    }
+  ]
+}

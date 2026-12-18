@@ -1,0 +1,5 @@
+OpenCloud - OpenAPI 3.0.4, spec 1.0.0
+Changed 2026-12-18T22:58:41Z, fingerprint 469b438f8162fab7
+Totals: 1066 paths, 1251 operations, 2247 schemas
+
+First tracked version: no previous copy to compare against. Later runs write the diff of what moved here.
